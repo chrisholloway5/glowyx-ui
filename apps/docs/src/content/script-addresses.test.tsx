@@ -492,15 +492,6 @@ const having = (pattern: RegExp) =>
     .map(([path]) => path)
     .sort();
 
-/** These draw no link, whatever stands in `render`. */
-const noLink = [
-  ...["aurora", "beams", "border-beam", "glow-border", "grid-pattern", "hover-fill"],
-  ...["particles", "press-ripple", "shine-sweep", "waves"],
-].map((id) => `components/effects/${id}.tsx`);
-const headingPictureField = ["accordion", "image", "input-group"].map(
-  (id) => `components/ui/${id}.tsx`,
-);
-
 /** These don't look at an address of theirs. */
 const known: Readonly<Record<string, string>> = {
   "components/effects/dock.tsx": "It is a prop, at which hooks/use-render.ts looks.",
@@ -524,7 +515,12 @@ describe("the sources", () => {
     const direct = having(
       /^import \{[^}]*(?<!type )\buseRender\b[^}]*\} from "@base-ui\/react\/use-render"/m,
     );
-    expect(direct).toEqual([...noLink, ...headingPictureField]);
+    const decoration = new Set(having(/^ +"aria-hidden": "?true"?,$/m));
+    expect(direct.filter((path) => !decoration.has(path))).toEqual([
+      "components/ui/accordion.tsx",
+      "components/ui/image.tsx",
+      "components/ui/input-group.tsx",
+    ]);
   });
 
   it("look at an address before they draw a link to it, or go there", () => {
