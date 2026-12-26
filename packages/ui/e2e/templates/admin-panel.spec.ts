@@ -92,7 +92,7 @@ test.describe("the list of orders", () => {
     await expect(page.getByRole("searchbox", { name: "Search orders" })).toHaveValue("kitchen");
 
     await page.getByRole("searchbox", { name: "Search orders" }).fill("no such workshop");
-    await expect(page.getByText("No order is like that")).toBeVisible();
+    await expect(page.getByText("No order is like that").first()).toBeVisible();
     await page.getByRole("button", { name: "Show all orders" }).click();
     await expect(rows(page)).toHaveCount(50);
   });
@@ -168,7 +168,7 @@ test.describe("the list of orders", () => {
     await bar.getByRole("button", { name: `Select all ${all}` }).click();
     await bar.getByRole("button", { name: "Do the next step" }).click();
     await expect(said(page, `${all} orders marked as delivered`)).toBeVisible();
-    await expect(page.getByText("No order is like that")).toBeVisible();
+    await expect(page.getByText("No order is like that").first()).toBeVisible();
     await said(page, `${all} orders marked as delivered`)
       .getByRole("button", { name: "Undo" })
       .click();
@@ -328,9 +328,11 @@ test("keeps the message about the last step clear of the bar for what is ticked"
   for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 800 });
     const pick = () => rows(page).first().getByRole("checkbox").click();
+    const [first = ""] = await numbers(page);
     await pick();
     await bar.getByRole("button", { name: "Do the next step" }).click();
     await expect(said(page, /packed/).first()).toBeVisible();
+    await expect.poll(() => numbers(page)).not.toContain(first);
     await pick();
     await expect
       .poll(async () => {
