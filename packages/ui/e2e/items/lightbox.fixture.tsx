@@ -1,5 +1,5 @@
 import { Lightbox, LightboxContent, type LightboxItem, LightboxTrigger } from "glowyx-ui";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const draw = (name: string, color: string, width: number, height: number): LightboxItem => ({
   src: `data:image/svg+xml,${encodeURIComponent(
@@ -15,6 +15,37 @@ const items = [
   draw("Green", "#373", 2400, 1200),
   { ...draw("Small", "#337", 240, 160), caption: "A small one" },
 ];
+
+function Order() {
+  const field = useRef<HTMLInputElement>(null);
+  useEffect(() => field.current?.focus(), []);
+  return <input ref={field} aria-label="How many" />;
+}
+
+/** It closes for something else in the page. */
+export function LeadsOn() {
+  const [open, setOpen] = useState(false);
+  const [orders, setOrders] = useState(false);
+  return (
+    <>
+      <Lightbox items={items} open={open} onOpenChange={setOpen}>
+        <LightboxTrigger index={0}>Red</LightboxTrigger>
+        <LightboxContent>
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              setOrders(true);
+            }}
+          >
+            Order a print
+          </button>
+        </LightboxContent>
+      </Lightbox>
+      {orders && <Order />}
+    </>
+  );
+}
 
 export function Gallery() {
   const [open, setOpen] = useState(false);
