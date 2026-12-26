@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { installObserverMocks } from "../../../../../packages/ui/test/observers";
@@ -15,6 +15,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   sessionStorage.clear();
+  localStorage.clear();
 });
 
 const { labels, tree } = data;
@@ -180,4 +181,21 @@ it("is no second main in a layout that has one", () => {
     </main>,
   );
   expect(screen.getAllByRole("main")).toHaveLength(1);
+});
+
+it("notes that it was opened only where it is asked to, as the list writes its address", async () => {
+  const noted = () => JSON.parse(localStorage.getItem("docs-read") ?? "null")?.value;
+  const { unmount } = render(<DocsPage path="/docs/keys" />);
+  await new Promise((resolve) => setTimeout(resolve, 300));
+  expect(noted()).toBeUndefined();
+  unmount();
+  const { rerender } = render(<DocsPage remember path="/docs/install/?from=mail" />);
+  await waitFor(() => expect(noted()?.last).toBe("/docs/install"));
+  rerender(<DocsPage remember path="/docs/keys" />);
+  rerender(<DocsPage remember path="/docs/install" />);
+  await waitFor(() => expect(noted()?.seen).toEqual(["/docs/install", "/docs/keys"]));
+  // A page that the list lacks isn't one to come back to.
+  rerender(<DocsPage remember path="/docs/nowhere" />);
+  await new Promise((resolve) => setTimeout(resolve, 300));
+  expect(noted()?.last).toBe("/docs/install");
 });

@@ -62,6 +62,10 @@ export default function Page() {
       code: '<DocsPage notice={{ text: "This page isn\'t translated yet.", link: { label: "Translate it", href: "/translate" } }} />',
     },
     {
+      text: "`remember` notes in the reader's browser which pages were opened, so that Documentation Home Page can offer the last one again. Nothing is sent. It is off until you turn it on.",
+      code: "<DocsPage remember />",
+    },
+    {
       text: "`inMain` is for a layout that has a `main` round its pages already.",
       code: "<DocsPage inMain />",
     },

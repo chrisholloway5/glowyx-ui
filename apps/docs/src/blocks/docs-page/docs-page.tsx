@@ -29,7 +29,8 @@ import {
   tree as ourTree,
   text,
 } from "./docs-page-data";
-import { placeInTree } from "./docs-page-places";
+import { pagesIn, placeInTree, plainPath } from "./docs-page-places";
+import { DocsPageRead } from "./docs-page-read";
 import { DocsPageText } from "./docs-page-text";
 import { DocsTreeButton, DocsTreeColumn } from "./docs-page-tree";
 
@@ -51,6 +52,8 @@ export interface DocsPageProps extends Omit<ContainerProps, "title" | "children"
   handbook?: { title: string; href: string } | null;
   /** At the end of the text, such as Documentation Footer. Left out, links to the pages before and after. */
   foot?: ReactNode;
+  /** Notes in the reader's browser that the page was opened, for Documentation Home Page. Default false. */
+  remember?: boolean;
   /** For a layout that has a `main` already: the text then brings none. Default false. */
   inMain?: boolean;
   headingLevel?: 1 | 2 | 3 | 4;
@@ -69,6 +72,7 @@ export function DocsPage({
   notice = null,
   handbook = ourHandbook,
   foot,
+  remember = false,
   inMain = false,
   headingLevel = 1,
   labels: ownLabels,
@@ -83,6 +87,8 @@ export function DocsPage({
     ...above,
   ];
   const hasTree = tree.some(({ pages }) => pages.length > 0);
+  // As the list writes it, since the home page looks it up in the same list.
+  const address = pagesIn(tree).find(({ href }) => plainPath(href) === plainPath(path))?.href;
   const Main = inMain ? "div" : "main";
   const mainId = inMain ? "docs-text" : "main";
 
@@ -98,6 +104,7 @@ export function DocsPage({
         className,
       )}
     >
+      {remember && address && <DocsPageRead page={address} />}
       {hasTree && <DocsTreeColumn tree={tree} path={path} labels={labels} skipTo={`#${mainId}`} />}
       <div className="min-w-0 xl:grid xl:grid-cols-[minmax(0,1fr)_min(14rem,17vw)] xl:gap-x-12 print:block">
         {hasTree && <DocsTreeButton tree={tree} path={path} labels={labels} title={title} />}
