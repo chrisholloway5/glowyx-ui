@@ -887,6 +887,7 @@ import signaturePictureItem from "../content/items/signature-picture.ts";
 import signupFormItem from "../content/items/signup-form.ts";
 import siteFooterItem from "../content/items/site-footer.ts";
 import siteFooterColumnsItem from "../content/items/site-footer-columns.ts";
+import siteHeaderMenusItem from "../content/items/site-header-menus.ts";
 import sitePageItem from "../content/items/site-page.ts";
 import skeletonItem from "../content/items/skeleton.ts";
 import skeletonLayoutsItem from "../content/items/skeleton-layouts.ts";
@@ -953,6 +954,7 @@ import tagsInputItem from "../content/items/tags-input.ts";
 import taskPartsItem from "../content/items/task-parts.ts";
 import taskStatusIconItem from "../content/items/task-status-icon.ts";
 import taskTrayItem from "../content/items/task-tray.ts";
+import testimonialsGridItem from "../content/items/testimonials-grid.ts";
 import textItem from "../content/items/text.ts";
 import textCopiesItem from "../content/items/text-copies.ts";
 import textHighlightItem from "../content/items/text-highlight.ts";
@@ -1716,6 +1718,8 @@ export const items = listOf(
   pricingCardsItem,
   pricingTableItem,
   siteFooterColumnsItem,
+  siteHeaderMenusItem,
+  testimonialsGridItem,
   analyticsDashboardItem,
   presetBrandItem,
   modeSignalsItem,

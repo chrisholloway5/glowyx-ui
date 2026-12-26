@@ -6189,6 +6189,38 @@
       ]
     },
     {
+      "name": "site-header-menus",
+      "type": "registry:block",
+      "title": "Site Header with Menus",
+      "description": "Links that open small panels of pages, each with an icon and a line of text.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/site-header-menus/site-header-menus.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-header-menus/site-header-menus-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "testimonials-grid",
+      "type": "registry:block",
+      "title": "Testimonials in a Grid",
+      "description": "Three to nine customer quotes in cards of equal height, each with a name and a role.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/testimonials-grid/testimonials-grid.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/testimonials-grid/testimonials-grid-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "analytics-dashboard",
       "type": "registry:block",
       "title": "Analytics dashboard",

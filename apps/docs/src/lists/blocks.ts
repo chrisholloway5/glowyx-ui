@@ -38,4 +38,12 @@ export const blocks = {
     import("../blocks/site-footer-columns/site-footer-columns.tsx").then((file) => ({
       default: file.SiteFooterColumns,
     })),
+  "site-header-menus": () =>
+    import("../blocks/site-header-menus/site-header-menus.tsx").then((file) => ({
+      default: file.SiteHeaderMenus,
+    })),
+  "testimonials-grid": () =>
+    import("../blocks/testimonials-grid/testimonials-grid.tsx").then((file) => ({
+      default: file.TestimonialsGrid,
+    })),
 } as const satisfies Readonly<Record<string, () => Promise<{ default: ComponentType }>>>;
