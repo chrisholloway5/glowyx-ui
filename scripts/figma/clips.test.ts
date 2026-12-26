@@ -41,8 +41,14 @@ describe("a clip path", () => {
     expect(at("inset(4px round 8px)")).toEqual([4, 4, 196, 76]);
     expect(paneOf("inset(4px round 8px)")).toBeUndefined();
   });
+  it("may be a path already", () => {
+    const [data, rule] = ["M 0 20 c 40 20 80 20 100 0 V 80 H 0 Z", "NONZERO"];
+    expect(cutOf(`path("${data}")`, box)).toEqual({ data, rule });
+    expect(cutOf(`path(evenodd, "${data}")`, box)).toEqual({ data, rule: "EVENODD" });
+    expect(paneOf('path("M 4 4 h 9 v 9 h -9 l 1 2 Z")')).toBeUndefined();
+  });
   it("of another kind is said to be strange", () => {
-    for (const css of ["path('M0 0')", "inset(4px round 8px 2px)", "polygon(1em 0, 0 0, 0 1em)"])
+    for (const css of ["url('#a')", "inset(4px round 8px 2px)", "polygon(1em 0, 0 0, 0 1em)"])
       expect(cutOf(css, box)).toBe("strange");
   });
   it("leaves a gradient running across the whole box", () => {

@@ -68,9 +68,12 @@ export function cutOf(css: string, box: Rect): Cut {
   const [, kind, inside = ""] = /^(\w+)\((.*)\)$/s.exec(css) ?? [];
   if (kind === "inset") return insetOf(inside, box);
   if (kind === "circle" || kind === "ellipse") return roundOf(kind, inside, box);
+  const [, word, list = inside] = /^(evenodd|nonzero),\s*(.*)$/s.exec(inside) ?? [];
+  const rule = word === "evenodd" ? "EVENODD" : "NONZERO";
+  const [, data] = /^(["'])(.+)\1$/s.exec(list)?.slice(1) ?? [];
+  if (kind === "path" && data) return { data, rule };
   if (kind !== "polygon") return "strange";
   const [, , width, height] = box;
-  const [, rule, list = inside] = /^(evenodd|nonzero),\s*(.*)$/s.exec(inside) ?? [];
   const points = list.split(/,(?![^(]*\))/).map((pair) => {
     const [x = "", y = ""] = wordsOf(pair);
     return [lengthOf(x, width), lengthOf(y, height)] as const;
@@ -78,16 +81,14 @@ export function cutOf(css: string, box: Rect): Cut {
   if (points.length < 3 || points.some(([x, y]) => x === undefined || y === undefined))
     return "strange";
   const [first, ...rest] = points.map(([x, y]) => `${x} ${y}`);
-  return {
-    data: `M ${first} ${rest.map((point) => `L ${point}`).join(" ")} Z`,
-    rule: rule === "evenodd" ? "EVENODD" : "NONZERO",
-  };
+  return { data: `M ${first} ${rest.map((point) => `L ${point}`).join(" ")} Z`, rule };
 }
 
 /** The rectangle that a path is, in its own coordinates, or undefined when it is another shape. */
 export function rectangleOf(cut: Exclude<Cut, string>): Rect | undefined {
   const numbers = (cut.data.match(/-?[\d.]+(?:e-?\d+)?/g) ?? []).map(Number);
-  if (numbers.length !== 8 && numbers.length !== 10) return undefined;
+  if (/[^MLZ\d.e\s-]/.test(cut.data) || (numbers.length !== 8 && numbers.length !== 10))
+    return undefined;
   const xs = numbers.filter((_, at) => at % 2 === 0);
   const ys = numbers.filter((_, at) => at % 2 === 1);
   const [left, right] = [Math.min(...xs), Math.max(...xs)];
