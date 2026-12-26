@@ -118,6 +118,26 @@ describe("with an app", () => {
   });
 });
 
+// As `Number(reply.headers.get("retry-after"))` gives it, without that header or with a date in it.
+it.each([0, Number.NaN])(
+  "waits after one try too many, also without a number (%s)",
+  async (retryAfter) => {
+    const user = userEvent.setup();
+    const { unmount } = render(
+      <TwoStepSetup onStart={starting()} onConfirm={confirming({ ok: false, retryAfter })} />,
+    );
+    await user.click(button(labels.next));
+    await waitFor(() => expect(heading()).toHaveTextContent(labels.appTitle));
+    await enter(user, "123456");
+    expect(await screen.findByText(/one try too many\. It goes on at/)).toBeInTheDocument();
+    expect(boxes()[0]).not.toHaveAttribute("aria-invalid", "true");
+    unmount();
+    render(<TwoStepSetup only="codes" onMakeCodes={async () => ({ ok: false, retryAfter })} />);
+    await user.click(button(labels.makeCodes));
+    expect(await screen.findByText(/one try too many\. It goes on at/)).toBeInTheDocument();
+  },
+);
+
 it("with text messages sends the first code to the number, whole", async () => {
   const onStart = vi.fn<TwoStepStart>(async () => ({ ok: true }));
   const onConfirm = confirming({ ok: false, expired: true });

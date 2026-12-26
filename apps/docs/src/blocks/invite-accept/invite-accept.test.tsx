@@ -166,6 +166,18 @@ it("warns of somebody whose address was never confirmed, and shows a name as wor
   expect(screen.queryByRole("link", { name: /evil/ })).toBeNull();
 });
 
+// As `Number(reply.headers.get("retry-after"))` gives it, without that header or with a date in it.
+it.each([0, Number.NaN])(
+  "waits after one try too many, also without a number (%s)",
+  async (retryAfter) => {
+    render(<InviteAccept onJoin={joining({ ok: false, retryAfter })} />);
+    await userEvent.setup().click(button(labels.join));
+    await waitFor(() =>
+      expect(screen.getByRole("alert")).toHaveTextContent(/one try too many\. It goes on at/),
+    );
+  },
+);
+
 it("keeps what was typed when no answer came, and says when it goes on", async () => {
   const log = vi.spyOn(console, "error").mockImplementation(() => {});
   const onSignUp = vi

@@ -27,6 +27,7 @@ import {
   ItemTitle,
   OTPField,
   safeUrl,
+  secondsToWait,
   type UsePasskeyOptions,
   useFormSubmit,
   useGoneOn,
@@ -254,7 +255,8 @@ export function TwoStepChallengeForm({
             );
       if (answer.ok || signal.aborted) return answer;
       setNumber(null);
-      const { triesLeft, expired, denied, message, retryAfter } = answer;
+      const { triesLeft, expired, denied, message } = answer;
+      const retryAfter = secondsToWait(answer.retryAfter);
       if (message || retryAfter) return { ok: false, message, retryAfter };
       if (kind === "tap" || kind === "passkey") {
         const { tap } = labels;
@@ -538,10 +540,9 @@ export function TwoStepChallengeForm({
           send={async (signal) => {
             const answer = await (onSend ?? pretendToSend)({ way: one.id }, { signal });
             if (!answer.ok) {
-              return {
-                ...answer,
-                message: answer.message ?? (answer.retryAfter ? labels.resend.tooMany : undefined),
-              };
+              const retryAfter = secondsToWait(answer.retryAfter);
+              const message = answer.message ?? (retryAfter && labels.resend.tooMany);
+              return { ok: false, message: message || undefined, retryAfter };
             }
             if (!signal.aborted) {
               ask.reset();

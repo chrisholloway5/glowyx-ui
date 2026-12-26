@@ -31,6 +31,7 @@ import {
   RadioGroup,
   Stepper,
   safeUrl,
+  secondsToWait,
   type UsePasskeyOptions,
   useFormSubmit,
   useGoneOn,
@@ -131,6 +132,10 @@ export interface TwoStepSetupFormProps {
   titleId: string;
 }
 
+/** One try too many always has a time to wait, also when the server names none. */
+const withWait = <Answer extends { ok: true } | Refusal>(answer: Answer): Answer =>
+  answer.ok ? answer : { ...answer, retryAfter: secondsToWait(answer.retryAfter) };
+
 const icons: Record<TwoStepKind, LucideIcon> = {
   app: SmartphoneIcon,
   passkey: KeyRoundIcon,
@@ -215,7 +220,8 @@ export function TwoStepSetupForm({
   };
 
   const start = useFormSubmit<{ kind: "app" | "text"; phone?: string }, { uri: string }>(
-    (values, options) => (onStart ?? pretendToStart)({ ...values, account }, options),
+    async (values, options) =>
+      withWait(await (onStart ?? pretendToStart)({ ...values, account }, options)),
     {
       onDone: (data, values) => {
         if (data) setUri(data.uri);
@@ -234,7 +240,8 @@ export function TwoStepSetupForm({
         options,
       );
       if (answer.ok) return answer;
-      const { message, retryAfter } = answer;
+      const { message } = answer;
+      const retryAfter = secondsToWait(answer.retryAfter);
       if (message || retryAfter) return { ok: false, message, retryAfter };
       const isOver = "expired" in answer && answer.expired && kind === "text";
       return { ok: false, errors: { code: isOver ? labels.expired : labels.wrong[kind] } };
@@ -243,7 +250,7 @@ export function TwoStepSetupForm({
   );
 
   const make = useFormSubmit<null, { codes?: readonly string[] | undefined }>(
-    (_, options) => (onMakeCodes ?? (() => pretendToMake()))(options),
+    async (_, options) => withWait(await (onMakeCodes ?? (() => pretendToMake()))(options)),
     { onDone: isOn, offlineMessage: labels.offline },
   );
 
@@ -542,11 +549,9 @@ export function TwoStepSetupForm({
                   { signal },
                 );
                 if (!answer.ok) {
-                  const { message, retryAfter } = answer;
-                  return {
-                    ...answer,
-                    message: message ?? (retryAfter ? labels.resend.tooMany : undefined),
-                  };
+                  const retryAfter = secondsToWait(answer.retryAfter);
+                  const message = answer.message ?? (retryAfter && labels.resend.tooMany);
+                  return { ok: false, message: message || undefined, retryAfter };
                 }
                 if (!signal.aborted) {
                   confirm.reset();

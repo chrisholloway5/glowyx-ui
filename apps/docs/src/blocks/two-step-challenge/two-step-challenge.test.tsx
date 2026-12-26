@@ -241,6 +241,17 @@ describe("a code", () => {
     expect(onDone.mock.calls).toEqual([["/orders"]]);
   });
 
+  // As `Number(reply.headers.get("retry-after"))` gives it, without that header or with a date in it.
+  it.each([0, Number.NaN])(
+    "doesn't call a code wrong that nobody has looked at (%s)",
+    async (retryAfter) => {
+      render(<TwoStepChallenge onCheck={checking({ ok: false, retryAfter })} />);
+      await enter(userEvent.setup(), "123456{Enter}");
+      await waitFor(() => expect(said()).toMatch(/one try too many\. It goes on at/));
+      expect(boxes()[0]).not.toHaveAttribute("aria-invalid", "true");
+    },
+  );
+
   it("says when it goes on after too many tries, and when no answer came", async () => {
     vi.useFakeTimers({ now: new Date("2026-06-18T14:30:10"), shouldAdvanceTime: true });
     const onCheck = vi

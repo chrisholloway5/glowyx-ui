@@ -30,14 +30,16 @@ import {
   type PlainDate,
   passwordRule,
   safeUrl,
+  secondsToWait,
   useFormSubmit,
   useGoneOn,
   useReturnPath,
+  useReturns,
   useStepFocus,
   useWaitUntil,
   withReturnPath,
 } from "glowyx-ui";
-import { type ReactNode, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { type ReactNode, useRef, useState, useSyncExternalStore } from "react";
 import { labels as ourLabels, strength as ourStrength } from "./invite-accept-data";
 import { pretendToAsk, pretendToJoin, sampleNote } from "./invite-accept-sample";
 
@@ -205,14 +207,14 @@ export function InviteAcceptForm({
         ? (onJoin ?? pretendToJoin)(values, options)
         : (onSignUp ?? pretendToJoin)(values, options));
       if (answer.ok || options.signal.aborted) return answer as FormResult<{ href?: string }>;
-      const { state, errors, message, retryAfter } = answer;
+      const { state, errors, message } = answer;
       if (state) setBecame(state);
       setRefused(Boolean(errors?.password));
       return {
         ok: false,
         errors: errors as Record<string, string> | undefined,
         message,
-        retryAfter,
+        retryAfter: secondsToWait(answer.retryAfter),
         // The page says it, with another title.
         ...(state && { canceled: true }),
       };
@@ -239,14 +241,7 @@ export function InviteAcceptForm({
 
   // Back from the next page with the back button: the browser shows this one as it was left, with the
   // password in it. A new field is empty.
-  const [visit, setVisit] = useState(0);
-  useEffect(() => {
-    const onPageShow = ({ persisted }: PageTransitionEvent) => {
-      if (persisted) setVisit((last) => last + 1);
-    };
-    window.addEventListener("pageshow", onPageShow);
-    return () => window.removeEventListener("pageshow", onPageShow);
-  }, []);
+  const visit = useReturns();
 
   const form = useRef<HTMLFormElement>(null);
   /** From the page itself: a password manager may have filled it in before the script was there. */
@@ -300,11 +295,9 @@ export function InviteAcceptForm({
       send={async (signal) => {
         const answer = await (onAsk ?? pretendToAsk)({ for: what }, { signal });
         if (answer.ok) return answer;
-        const { message, retryAfter } = answer;
-        return {
-          ...answer,
-          message: message ?? (retryAfter ? labels.ask.tooMany : undefined),
-        } as FormResult;
+        const retryAfter = secondsToWait(answer.retryAfter);
+        const message = answer.message ?? (retryAfter && labels.ask.tooMany);
+        return { ok: false, message: message || undefined, retryAfter };
       }}
       labels={{ ...labels.ask, again: text }}
       // As wide as the other buttons, with the time beside it.
