@@ -1,0 +1,14 @@
+{
+  "id": "puzzle-minus",
+  "title": "Puzzle piece with minus",
+  "category": "development",
+  "tags": [
+    "remove extension",
+    "take away extension",
+    "fewer extension",
+    "less extension",
+    "remove plugin",
+    "take away plugin"
+  ],
+  "shapes": [{ "part": "puzzle" }, { "part": "badge-minus" }]
+}

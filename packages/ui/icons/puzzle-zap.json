@@ -1,0 +1,14 @@
+{
+  "id": "puzzle-zap",
+  "title": "Puzzle piece with bolt",
+  "category": "development",
+  "tags": [
+    "fast extension",
+    "instant extension",
+    "extension power",
+    "extension automation",
+    "fast plugin",
+    "instant plugin"
+  ],
+  "shapes": [{ "part": "puzzle" }, { "part": "badge-bolt" }]
+}
