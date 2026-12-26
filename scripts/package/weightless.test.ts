@@ -60,16 +60,21 @@ const meant = new Set([
   "components/ui/result.tsx",
 ]);
 
+/** Tailwind's own, which build.css says once more behind the reset. */
+const saidTwice = new Set(["divide-x"]);
+
 describe("the stylesheet", () => {
   // styles.css has the reset last, and it weighs nothing either. `[:where(&)>:not(br)]:py-3` fits the
   // same elements as `[:where(&)>*]:py-3` and wins, and a class on the element itself still does too.
   it("has no margin, padding or line that the reset takes away", async () => {
     const writers = writersOf();
-    const found = weightless(await compileStyles()).flatMap(({ utility, selector }) =>
-      writers(utility)
-        .filter((file) => !meant.has(file))
-        .map((file) => `${file}: ${utility ?? selector}`),
-    );
+    const found = weightless(await compileStyles())
+      .filter(({ utility = "" }) => !saidTwice.has(utility))
+      .flatMap(({ utility, selector }) =>
+        writers(utility)
+          .filter((file) => !meant.has(file))
+          .map((file) => `${file}: ${utility ?? selector}`),
+      );
     expect(found).toEqual([]);
   }, 60_000);
 });

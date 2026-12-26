@@ -108,6 +108,11 @@
   border-style: solid;
 }
 
+/* The lines of divide-x between parts of ours, which the above takes away. */
+:where(.divide-x) > :not(br):where([data-slot]:not(:last-child)) {
+  border-inline-end-width: 1px;
+}
+
 /* A Table with a pinned cell gives the cells of its other rows a line, whose width goes by the above. */
 :where([data-slot="table"])
   > :where(thead)
