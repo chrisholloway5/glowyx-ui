@@ -265,12 +265,12 @@ For 0.3.0. It gathers on [a branch](https://github.com/chrisholloway5/glowyx-ui/
 
 - [x] A script that reads the components in a browser and writes down their boxes, colours, sizes and variants.
 - [x] A plugin that draws the kit from it: colours, sizes and corners as variables for light and dark, styles for text and shadows, the icons, and the components with their states.
-- [x] A check that holds each drawing against the browser's picture. It covers the components of 0.2.0: 11 of the 416 are left out, each with a reason.
+- [x] A check that holds each drawing against the browser's picture. It covers every component there is: 13 of the 605 are left out, each with a reason, such as a video or a canvas.
 - [x] A page for the docs, a readme for designers, and the steps to publish it.
-- [ ] The newest components in it, and one whole run from start to end.
-- [ ] Its size: how long it takes to load, and whether it fits into a free plan.
-- [ ] Mending the drawings that differ most, and looking at twenty or more beside the browser's.
-- [ ] The first run in Figma itself, light and dark. So far it has only drawn into a stand-in for Figma.
+- [x] The newest components in it, and one whole run from start to end: 592 components with 13,913 variants, 1,139 variables and 1,245 icons.
+- [x] Its size: 219,000 layers on a free plan, where each component is there twice, light and dark. If that is too much for Figma, a tick in the plugin's window leaves out the dark ones.
+- [x] Mending the drawings that differ most, and looking at more than a hundred beside the browser's.
+- [ ] The first run in Figma itself, light and dark: how long it takes, and how much of Figma's memory it needs. So far it has only drawn into a stand-in for Figma.
 - [ ] Publishing it to Figma's Community, so that designers get it without the plugin.
 - [ ] A last run with all that is in 0.3.0.
 
