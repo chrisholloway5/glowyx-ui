@@ -1,0 +1,7 @@
+{
+  // As scripts/tsconfig.json has it, but a template's own files leave out the ending of what they import.
+  "extends": "../../../../scripts/tsconfig.json",
+  "compilerOptions": { "module": "ESNext", "moduleResolution": "bundler" },
+  "include": ["*.ts"],
+  "exclude": []
+}
