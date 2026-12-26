@@ -70,6 +70,43 @@ export function Tails() {
   );
 }
 
+const fitted: Record<string, CSSProperties> = {
+  float: { float: "left" },
+  "inline-block": { display: "inline-block" },
+  "fit-content": { width: "fit-content" },
+  "flex item": {},
+};
+
+/** Boxes that are as wide as their words, and the same words in the middle of a line, each in the effect and plain. */
+export function Fitted() {
+  const words = "Working on it now";
+  return (
+    <>
+      {Object.entries(fitted).map(([box, style]) => (
+        <div key={box} style={{ display: box === "flex item" ? "flex" : "flow-root" }}>
+          <div data-box={box} style={style}>
+            <ShimmerText>{words}</ShimmerText>
+          </div>
+          <div data-box={box} style={style}>
+            <ShimmerText className="mx-0 px-0">{words}</ShimmerText>
+          </div>
+          <div data-box={box} style={style}>
+            <span>{words}</span>
+          </div>
+        </div>
+      ))}
+      <p>
+        <ShimmerText>{words}</ShimmerText>
+        <i data-after="">.</i>
+      </p>
+      <p>
+        {words}
+        <i data-after="">.</i>
+      </p>
+    </>
+  );
+}
+
 /** Components of ours with a background of their own, inside the light. */
 export function Labels() {
   return (

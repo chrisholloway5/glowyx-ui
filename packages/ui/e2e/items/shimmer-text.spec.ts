@@ -99,6 +99,27 @@ test("keeps the tails and slanted ends of a tight line", { tag: "@engines" }, as
   expect(Math.abs(lit.width - black.width), "the slanted f").toBeLessThanOrEqual(1);
 });
 
+test("stays on one line in a box that is as wide as its words", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page, "Fitted");
+  for (const box of ["float", "inline-block", "fit-content", "flex item"]) {
+    const lines = await page.locator(`[data-box="${box}"] > span`).evaluateAll((spans) =>
+      spans.map((span) => {
+        const words = document.createRange();
+        words.selectNodeContents(span);
+        return new Set([...words.getClientRects()].map(({ top }) => Math.round(top))).size;
+      }),
+    );
+    expect(lines, box).toEqual([1, 1, 1]);
+  }
+  // The room for slanted letters pushes nothing aside.
+  const [after, plain] = await page
+    .locator("[data-after]")
+    .evaluateAll((dots) => dots.map((dot) => dot.getBoundingClientRect().x));
+  expect(after).toBeCloseTo(plain ?? Number.NaN, 0);
+});
+
 test("holds its place off screen, goes out when paused, and starts from the beginning", {
   tag: "@engines",
 }, async ({ page }) => {

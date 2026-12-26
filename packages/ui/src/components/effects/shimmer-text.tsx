@@ -58,7 +58,11 @@ export const ShimmerText = forwardRef<HTMLElement, ShimmerTextProps>(function Sh
       "bg-[length:calc(200%_+_7em)_100%] bg-[position:var(--glowyx-shimmer-text-from,100%)_0]",
       "rtl:[--glowyx-shimmer-text-angle:-105deg] rtl:[--glowyx-shimmer-text-from:0%] rtl:[--glowyx-shimmer-text-to:100%]",
       // Room for slanted letters and for tails: the gradient is only painted inside the box.
-      "-mx-[0.22em] px-[0.22em] py-[0.15em]",
+      "-ms-[0.22em] me-(--glowyx-shimmer-text-end) px-[0.22em] py-[0.15em]",
+      // Firefox takes that room off the line before the margin gives it back, so in a box that is as wide
+      // as its words the last one went onto a second line. A percentage is nothing while a box looks for
+      // its width: there the box takes the room in, and everywhere else this is -0.22em too.
+      "[--glowyx-shimmer-text-end:-0.22em] supports-[-moz-appearance:none]:[--glowyx-shimmer-text-end:max(-0.22em,-100%)]",
       "selection:[-webkit-text-fill-color:currentColor]",
       "forced-colors:bg-none forced-colors:[-webkit-text-fill-color:currentColor]",
       // Browsers leave backgrounds out of a printed page, and here the background is the words.
