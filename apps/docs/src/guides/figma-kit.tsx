@@ -31,10 +31,18 @@ export const guide: Guide = {
               . With the plugin you can also draw it into a file of your own.
             </P>
           )}
+          {!COMMUNITY_URL && (
+            <P>
+              The plugin is new, and hasn't run in Figma itself yet. It was tested in a stand-in
+              that refuses what Figma refuses. If something goes wrong,{" "}
+              <A href={`${GITHUB_URL}/issues`}>please tell us</A>.
+            </P>
+          )}
           <P>
             From version 0.3.0 on, <A href={`${GITHUB_URL}/releases`}>each release on GitHub</A> has
             the plugin among its files, as <InlineCode>glowyx-ui-figma-kit.zip</InlineCode>.
-            Download it and unpack it. You need nothing else, and no code.
+            Download it, and unpack it to a place where it can stay, for Figma opens the plugin from
+            there. You need no code.
           </P>
           <P>
             You also need Figma's desktop app, as the browser can't open a plugin from your disk.
@@ -42,13 +50,18 @@ export const guide: Guide = {
           <ol className="flex max-w-[36rem] list-decimal flex-col gap-2 text-pretty ps-5 leading-7 marker:text-muted-foreground">
             <li>Open a new, empty design file.</li>
             <li>
-              In the menu, choose Plugins, Development, then Import new plugin from manifest, and
-              take <InlineCode>manifest.json</InlineCode> from the folder.
+              Open the Figma menu at the top left. Choose Plugins, Development, then Import new
+              plugin from manifest, and take <InlineCode>manifest.json</InlineCode> from the folder.
+              You do this only once.
             </li>
-            <li>Choose Plugins, Development, Glowyx UI kit.</li>
+            <li>In the same menu, choose Plugins, Development, Glowyx UI kit. A window opens.</li>
             <li>
-              Tick what you want and press Make the kit. With all of it, let it work for a while.
-              You can stop it and go on later.
+              For a first look, take away the tick at Everything, set the one at Overlays, and press
+              Make the kit.
+            </li>
+            <li>
+              Press Back, tick Everything or what you want of it, and press Make the kit again. All
+              of it takes a while. You can stop it and go on later.
             </li>
           </ol>
           <P>
@@ -67,16 +80,21 @@ export const guide: Guide = {
             properties are the props of the code, so what you choose is what a developer writes.
           </li>
           <li>
-            For the dark look, choose the mode Dark of the collection Colours on a frame or a page.
-            On{" "}
+            In many components the words are properties too, such as <InlineCode>title</InlineCode>{" "}
+            or <InlineCode>label</InlineCode>. All others you change on the layer itself.
+          </li>
+          <li>
+            For the dark look, select a frame, and under Appearance choose the mode Dark of the
+            collection Colours. With nothing selected, you choose it for the whole page. On{" "}
             <GuideLink to="figma-kit" hash="the-free-plan">
               the free plan
             </GuideLink>
             , take the component whose name ends in "dark".
           </li>
           <li>
-            For your own colours, change a variable, and every component that uses it follows. The{" "}
-            <A href="/theme/">theme maker</A> shows which colours go together.
+            For your own colours, open Variables in the bar on the left and change one. Every
+            component that uses it follows. The <A href="/theme/">theme maker</A> shows which
+            colours go together.
           </li>
           <li>
             A component's description says what it is for, and links to its page here, with the

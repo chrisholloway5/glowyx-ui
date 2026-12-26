@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { beforeAll, describe, expect, it } from "vitest";
 import { kitFonts } from "../../../../scripts/figma/fonts";
+import { categories } from "../content/kinds";
 import { readRepo } from "../content/repo";
 import { type DrawnGuide, drawnGuide } from "../site/drawn-guide.test-util";
 
@@ -26,10 +27,23 @@ describe("Figma kit", () => {
 
   it("calls the plugin, its button and its fonts by their names", () => {
     const { name } = JSON.parse(readRepo("apps/figma/manifest.json")) as { name: string };
-    expect(guide.text).toContain(`Choose Plugins, Development, ${name}.`);
+    expect(guide.text).toContain(`choose Plugins, Development, ${name}.`);
     expect(readRepo("apps/figma/src/ui/window.html")).toContain("Make the kit</button>");
     expect(guide.text).toContain("press Make the kit");
+    expect(readRepo("apps/figma/src/ui/window.html")).toContain("<span>Everything</span>");
+    expect(guide.text).toContain("set the one at Overlays");
+    expect(Object.values(categories)).toContain("Overlays");
     for (const font of Object.values(kitFonts)) expect(guide.text).toContain(font);
+  });
+
+  it("says that the plugin hasn't run in Figma until there is a file that it made", () => {
+    const isOut = !/COMMUNITY_URL: string \| undefined = undefined;/.test(
+      readRepo("apps/docs/src/guides/figma-kit.tsx"),
+    );
+    expect(guide.text.includes("hasn't run in Figma itself yet")).toBe(!isOut);
+    expect(readRepo("apps/figma/README.md").includes("hasn't run in Figma itself yet")).toBe(
+      !isOut,
+    );
   });
 
   it("says what the variables are about", () => {
