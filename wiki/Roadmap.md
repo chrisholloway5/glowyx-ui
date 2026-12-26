@@ -316,7 +316,7 @@ For 0.2.2.
 This needs no version.
 
 - [x] The entries for the shadcn registry directory and for lists of React libraries are written.
-- [ ] A repair of our registry's list, so that `npx shadcn search` can read it. It is written and has to be joined. Adding a component by its name works already.
+- [ ] A repair of our registry's list, so that `npx shadcn search` can read it. It is in [a pull request](https://github.com/chrisholloway5/glowyx-ui/pull/28), and has to be tried once against the live site after that. Adding a component by its name works already.
 - [ ] Sending the entries, one after another.
 - [ ] A small starter app that opens in the browser. It is written, and nobody has opened it there yet. Then the readme leads to it.
 - [ ] Small tasks for people who want to help, as issues, and a first word in the discussions.
