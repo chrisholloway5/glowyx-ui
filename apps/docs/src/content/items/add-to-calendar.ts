@@ -161,8 +161,11 @@ export default {
     {
       component: "AddToCalendar",
       rows: button,
-      inherits:
-        "It takes every prop of Button but children and render. The look is “outline” unless you pass a variant.",
+      inherits: {
+        text: "The look is outline unless you pass a variant. Also takes every prop but children and render of",
+        label: "Button",
+        href: "/docs/components/button/",
+      },
     },
     { component: "CalendarLinkEvent", rows: event },
     { component: "CalendarLink", rows: link },
