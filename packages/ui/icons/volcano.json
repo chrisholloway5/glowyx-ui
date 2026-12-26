@@ -2,7 +2,7 @@
   "id": "volcano",
   "title": "Volcano",
   "category": "nature",
-  "tags": ["eruption", "lava", "hazard", "geology"],
+  "tags": ["eruption", "lava", "hazard", "geology", "magma"],
   "shapes": [
     {
       "role": "body",

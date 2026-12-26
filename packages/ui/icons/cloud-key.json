@@ -1,0 +1,14 @@
+{
+  "id": "cloud-key",
+  "title": "Cloud with key",
+  "category": "cloud",
+  "tags": [
+    "hosting access",
+    "hosting permission",
+    "unlock hosting",
+    "hosting credentials",
+    "online storage access",
+    "online storage permission"
+  ],
+  "shapes": [{ "part": "cloud" }, { "part": "badge-key" }]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "file-upload-area",
+  "title": "File upload area",
+  "category": "interface",
+  "tags": ["drop files", "drag and drop", "attach", "form", "drop zone"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[3.75, 6.75], [3.75, 3.75, 3], [6.75, 3.75]],
+      "repeat": [4, 12, 12]
+    },
+    { "role": "line", "line": [11, 3.75, 13, 3.75], "repeat": [4, 12, 12], "soft": true },
+    { "role": "line", "line": [12, 8.25, 12, 15.75] },
+    { "role": "line", "points": [[8.25, 12], [12, 8.25], [15.75, 12]] }
+  ]
+}

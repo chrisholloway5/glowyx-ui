@@ -1,0 +1,17 @@
+{
+  "id": "gavel-bell",
+  "title": "Gavel with bell",
+  "category": "law",
+  "tags": [
+    "auction reminder",
+    "auction notification",
+    "auction alarm",
+    "notify about auction",
+    "verdict reminder",
+    "verdict notification"
+  ],
+  "shapes": [
+    { "part": "gavel" },
+    { "part": "badge-bell", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

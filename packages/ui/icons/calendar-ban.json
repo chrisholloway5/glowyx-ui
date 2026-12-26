@@ -1,0 +1,14 @@
+{
+  "id": "calendar-ban",
+  "title": "Calendar with stop sign",
+  "category": "time",
+  "tags": [
+    "blocked event",
+    "no event",
+    "forbidden event",
+    "not allowed event",
+    "blocked date",
+    "no date"
+  ],
+  "shapes": [{ "part": "calendar" }, { "part": "badge-ban" }]
+}

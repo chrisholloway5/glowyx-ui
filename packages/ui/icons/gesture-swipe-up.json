@@ -1,0 +1,11 @@
+{
+  "id": "gesture-swipe-up",
+  "title": "Swipe up",
+  "category": "gestures",
+  "tags": ["gesture", "more", "touch", "story"],
+  "shapes": [
+    { "role": "line", "line": [5.25, 2.75, 5.25, 12.75] },
+    { "role": "line", "points": [[2.75, 5.25], [5.25, 2.75], [7.75, 5.25]] },
+    { "part": "finger-beside" }
+  ]
+}

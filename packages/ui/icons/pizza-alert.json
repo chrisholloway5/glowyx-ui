@@ -1,0 +1,14 @@
+{
+  "id": "pizza-alert",
+  "title": "Pizza with alert",
+  "category": "food",
+  "tags": [
+    "pizza warning",
+    "pizza problem",
+    "pizza error",
+    "check pizza",
+    "slice warning",
+    "slice problem"
+  ],
+  "shapes": [{ "part": "pizza" }, { "part": "badge-alert" }]
+}

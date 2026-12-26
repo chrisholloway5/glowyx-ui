@@ -1,0 +1,14 @@
+{
+  "id": "wallet-code",
+  "title": "Wallet with angle brackets",
+  "category": "payments",
+  "tags": [
+    "purse code",
+    "purse source",
+    "embed purse",
+    "developer purse",
+    "balance code",
+    "balance source"
+  ],
+  "shapes": [{ "part": "wallet-beside" }, { "part": "badge-code" }]
+}

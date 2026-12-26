@@ -1,0 +1,7 @@
+{
+  "id": "brush-plus",
+  "title": "Brush with plus",
+  "category": "design",
+  "tags": ["add brush", "new brush", "create brush", "extra brush", "add painting", "new painting"],
+  "shapes": [{ "part": "brush" }, { "part": "badge-plus" }]
+}

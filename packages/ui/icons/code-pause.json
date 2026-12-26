@@ -1,0 +1,14 @@
+{
+  "id": "code-pause",
+  "title": "Code with pause",
+  "category": "development",
+  "tags": [
+    "pause code",
+    "code on hold",
+    "hold code",
+    "suspended code",
+    "pause source",
+    "source on hold"
+  ],
+  "shapes": [{ "part": "code-beside" }, { "part": "badge-pause" }]
+}

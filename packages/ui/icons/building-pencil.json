@@ -1,0 +1,14 @@
+{
+  "id": "building-pencil",
+  "title": "Building edit",
+  "category": "buildings",
+  "tags": [
+    "edit company",
+    "change company",
+    "rename company",
+    "write company",
+    "edit office",
+    "change office"
+  ],
+  "shapes": [{ "part": "building" }, { "part": "badge-pencil" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "scanner-off",
+  "title": "Scanner off",
+  "category": "hardware",
+  "tags": [
+    "no scanner",
+    "scanner disabled",
+    "turn off scanner",
+    "without scanner",
+    "no scan",
+    "scan disabled"
+  ],
+  "shapes": [{ "part": "scanner" }, { "part": "slash" }]
+}

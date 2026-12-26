@@ -1,0 +1,23 @@
+{
+  "id": "shape-tetromino-l",
+  "title": "L tetromino",
+  "category": "shapes",
+  "tags": ["four squares with a foot", "geometry", "figure", "polygon", "form"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [6.75, 2.25, 1],
+        [12.75, 2.25, 1],
+        [12.75, 14.25],
+        [18.75, 14.25, 1],
+        [18.75, 20.25, 1],
+        [6.75, 20.25, 1]
+      ],
+      "close": true
+    },
+    { "role": "cut", "line": [6.75, 8.25, 12.75, 8.25] },
+    { "role": "cut", "line": [6.75, 14.25, 12.75, 14.25] },
+    { "role": "cut", "line": [12.75, 14.25, 12.75, 20.25] }
+  ]
+}

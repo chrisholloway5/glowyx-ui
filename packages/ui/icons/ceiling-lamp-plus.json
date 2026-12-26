@@ -1,0 +1,10 @@
+{
+  "id": "ceiling-lamp-plus",
+  "title": "Ceiling lamp with plus",
+  "category": "furniture",
+  "tags": ["add light", "new light", "create light", "extra light", "add lamp", "new lamp"],
+  "shapes": [
+    { "part": "ceiling-lamp-beside" },
+    { "part": "badge-plus", "clear": 0, "move": [-6.75, 0] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "hard-hat-shield",
+  "title": "Hard hat with shield",
+  "category": "construction",
+  "tags": [
+    "safety helmet protection",
+    "safe safety helmet",
+    "safety helmet security",
+    "insured safety helmet",
+    "construction site protection",
+    "safe construction site"
+  ],
+  "shapes": [{ "part": "hard-hat" }, { "part": "badge-shield" }]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "shield-wifi",
+  "title": "Shield with wireless signal",
+  "category": "security",
+  "tags": [
+    "wireless protection",
+    "connected protection",
+    "smart protection",
+    "protection online",
+    "wireless security",
+    "connected security"
+  ],
+  "shapes": [
+    { "part": "shield" },
+    { "part": "badge-wifi", "inside": true, "scale": 1.25, "move": [-6.75, -7.5] }
+  ]
+}

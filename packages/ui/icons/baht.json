@@ -1,0 +1,11 @@
+{
+  "id": "baht",
+  "title": "Baht",
+  "category": "payments",
+  "tags": ["thb", "thailand", "money", "currency"],
+  "shapes": [
+    { "role": "line", "path": "M8.25 5.25v13.5h5.25a3.75 3.75 0 0 0 0-7.5h-5.25 5a3 3 0 0 0 0-6z" },
+    { "role": "line", "line": [12, 2.25, 12, 5.25] },
+    { "role": "line", "line": [12, 18.75, 12, 21.75] }
+  ]
+}

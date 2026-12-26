@@ -1,0 +1,14 @@
+{
+  "id": "battery-flame",
+  "title": "Battery with flame",
+  "category": "hardware",
+  "tags": [
+    "hot battery",
+    "battery heat",
+    "popular battery",
+    "trending battery",
+    "hot charge",
+    "charge heat"
+  ],
+  "shapes": [{ "part": "battery" }, { "part": "badge-flame" }]
+}

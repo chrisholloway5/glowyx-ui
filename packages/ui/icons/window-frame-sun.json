@@ -1,0 +1,14 @@
+{
+  "id": "window-frame-sun",
+  "title": "Window frame with sun",
+  "category": "buildings",
+  "tags": [
+    "window by day",
+    "sunny window",
+    "summer window",
+    "daylight window",
+    "glazing by day",
+    "sunny glazing"
+  ],
+  "shapes": [{ "part": "window-frame" }, { "part": "badge-sun" }]
+}

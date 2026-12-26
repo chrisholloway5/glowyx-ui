@@ -1,0 +1,17 @@
+{
+  "id": "hexagon-up",
+  "title": "Hexagon with arrow up",
+  "category": "shapes",
+  "tags": [
+    "upload hexagon",
+    "hexagon up",
+    "send hexagon",
+    "raise hexagon",
+    "upload block",
+    "block up"
+  ],
+  "shapes": [
+    { "part": "hexagon" },
+    { "part": "badge-arrow-up", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

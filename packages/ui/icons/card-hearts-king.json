@@ -1,0 +1,11 @@
+{
+  "id": "card-hearts-king",
+  "title": "King of hearts",
+  "category": "games",
+  "tags": ["k of hearts", "playing card", "king card", "hearts", "poker"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 2.25, 16.5, 19.5, 3] },
+    { "role": "cut", "letters": ["K", 8.25, 5.25] },
+    { "part": "pip-heart" }
+  ]
+}

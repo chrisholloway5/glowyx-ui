@@ -1,0 +1,14 @@
+{
+  "id": "invoice-trend",
+  "title": "Invoice with line going up",
+  "category": "billing",
+  "tags": [
+    "bill growth",
+    "rising bill",
+    "bill trend",
+    "bill performance",
+    "invoice growth",
+    "rising invoice"
+  ],
+  "shapes": [{ "part": "invoice-beside" }, { "part": "badge-trend" }]
+}

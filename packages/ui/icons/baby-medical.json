@@ -1,0 +1,14 @@
+{
+  "id": "baby-medical",
+  "title": "Baby with medical cross",
+  "category": "people",
+  "tags": [
+    "medical baby",
+    "health baby",
+    "baby for patients",
+    "emergency baby",
+    "medical infant",
+    "health infant"
+  ],
+  "shapes": [{ "part": "baby-beside" }, { "part": "badge-medical" }]
+}

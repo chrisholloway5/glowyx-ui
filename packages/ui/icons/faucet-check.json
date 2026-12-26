@@ -1,0 +1,14 @@
+{
+  "id": "faucet-check",
+  "title": "Faucet with check",
+  "category": "bathroom",
+  "tags": [
+    "tap done",
+    "approved tap",
+    "confirmed tap",
+    "tap complete",
+    "water tap done",
+    "approved water tap"
+  ],
+  "shapes": [{ "part": "faucet-beside" }, { "part": "badge-check" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "mouse-x",
+  "title": "Mouse with cross",
+  "category": "devices",
+  "tags": [
+    "delete computer mouse",
+    "cancel computer mouse",
+    "computer mouse failed",
+    "close computer mouse",
+    "delete pointer",
+    "cancel pointer"
+  ],
+  "shapes": [{ "part": "mouse" }, { "part": "badge-cross" }]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "circle-snow",
+  "title": "Circle with snowflake",
+  "category": "shapes",
+  "tags": [
+    "cold round",
+    "frozen round",
+    "winter round",
+    "round cooling",
+    "cold circle",
+    "frozen circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-snow", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

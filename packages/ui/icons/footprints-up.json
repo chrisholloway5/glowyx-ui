@@ -1,0 +1,7 @@
+{
+  "id": "footprints-up",
+  "title": "Footprints with arrow up",
+  "category": "health",
+  "tags": ["upload steps", "steps up", "send steps", "raise steps", "upload walking", "walking up"],
+  "shapes": [{ "part": "footprints-beside" }, { "part": "badge-arrow-up" }]
+}

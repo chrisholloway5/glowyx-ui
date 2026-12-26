@@ -1,0 +1,10 @@
+{
+  "id": "pallet-up",
+  "title": "Pallet with arrow up",
+  "category": "logistics",
+  "tags": ["upload pallet", "pallet up", "send pallet", "raise pallet", "upload load", "load up"],
+  "shapes": [
+    { "part": "pallet-beside" },
+    { "part": "badge-arrow-up", "clear": 0, "move": [-1.5, -10.5] }
+  ]
+}

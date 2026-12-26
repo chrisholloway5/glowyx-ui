@@ -1,0 +1,15 @@
+{
+  "id": "calendar-left",
+  "title": "Calendar with arrow left",
+  "category": "time",
+  "tags": [
+    "previous event",
+    "event back",
+    "incoming event",
+    "receive event",
+    "previous date",
+    "date back"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "calendar" }, { "part": "badge-arrow-left" }]
+}

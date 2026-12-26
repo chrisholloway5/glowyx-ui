@@ -1,0 +1,14 @@
+{
+  "id": "settings-sparkle",
+  "title": "Settings with spark",
+  "category": "interface",
+  "tags": [
+    "preferences with ai",
+    "generate preferences",
+    "smart preferences",
+    "magic preferences",
+    "options with ai",
+    "generate options"
+  ],
+  "shapes": [{ "part": "settings" }, { "part": "badge-sparkle" }]
+}

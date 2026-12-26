@@ -1,0 +1,14 @@
+{
+  "id": "robot-vacuum-home",
+  "title": "Robot vacuum with house",
+  "category": "cleaning",
+  "tags": [
+    "home robot vacuum",
+    "robot vacuum at home",
+    "household robot vacuum",
+    "house robot vacuum",
+    "home cleaner",
+    "cleaner at home"
+  ],
+  "shapes": [{ "part": "robot-vacuum" }, { "part": "badge-home" }]
+}

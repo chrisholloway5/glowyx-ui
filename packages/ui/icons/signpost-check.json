@@ -1,0 +1,14 @@
+{
+  "id": "signpost-check",
+  "title": "Signpost with check",
+  "category": "maps",
+  "tags": [
+    "signpost done",
+    "approved signpost",
+    "confirmed signpost",
+    "signpost complete",
+    "directions done",
+    "approved directions"
+  ],
+  "shapes": [{ "part": "signpost" }, { "part": "badge-check" }]
+}

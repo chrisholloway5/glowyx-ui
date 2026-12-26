@@ -1,0 +1,14 @@
+{
+  "id": "tram-clock",
+  "title": "Tram with clock",
+  "category": "rail",
+  "tags": [
+    "tram history",
+    "recent tram",
+    "scheduled tram",
+    "tram time",
+    "streetcar history",
+    "recent streetcar"
+  ],
+  "shapes": [{ "part": "tram" }, { "part": "badge-clock" }]
+}

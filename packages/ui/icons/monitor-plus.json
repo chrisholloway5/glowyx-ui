@@ -1,0 +1,14 @@
+{
+  "id": "monitor-plus",
+  "title": "Monitor with plus",
+  "category": "devices",
+  "tags": [
+    "add screen",
+    "new screen",
+    "create screen",
+    "extra screen",
+    "add desktop",
+    "new desktop"
+  ],
+  "shapes": [{ "part": "monitor" }, { "part": "badge-plus", "inside": true, "move": [-6.75, -9] }]
+}

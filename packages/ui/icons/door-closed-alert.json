@@ -1,0 +1,14 @@
+{
+  "id": "door-closed-alert",
+  "title": "Door with alert",
+  "category": "buildings",
+  "tags": [
+    "door warning",
+    "door problem",
+    "door error",
+    "check door",
+    "entrance warning",
+    "entrance problem"
+  ],
+  "shapes": [{ "part": "door-beside" }, { "part": "badge-alert" }]
+}

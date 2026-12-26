@@ -1,0 +1,14 @@
+{
+  "id": "certificate-seal-leaf",
+  "title": "Seal with leaf",
+  "category": "law",
+  "tags": [
+    "green award",
+    "eco award",
+    "sustainable award",
+    "natural award",
+    "green quality mark",
+    "eco quality mark"
+  ],
+  "shapes": [{ "part": "rosette" }, { "part": "badge-leaf", "inside": true, "move": [-6.75, -9] }]
+}

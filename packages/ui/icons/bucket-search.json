@@ -1,0 +1,14 @@
+{
+  "id": "bucket-search",
+  "title": "Bucket search",
+  "category": "cleaning",
+  "tags": [
+    "find bucket",
+    "look for bucket",
+    "browse bucket",
+    "bucket lookup",
+    "find cleaning",
+    "look for cleaning"
+  ],
+  "shapes": [{ "part": "bucket-beside" }, { "part": "badge-search" }]
+}

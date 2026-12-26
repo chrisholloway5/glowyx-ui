@@ -1,0 +1,14 @@
+{
+  "id": "laptop-chart",
+  "title": "Laptop with bars",
+  "category": "devices",
+  "tags": [
+    "notebook computer statistics",
+    "notebook computer report",
+    "notebook computer analytics",
+    "notebook computer numbers",
+    "computer statistics",
+    "computer report"
+  ],
+  "shapes": [{ "part": "laptop" }, { "part": "badge-chart", "inside": true, "move": [-6.75, -9] }]
+}

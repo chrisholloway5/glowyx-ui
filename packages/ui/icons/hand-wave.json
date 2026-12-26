@@ -1,7 +1,7 @@
 {
   "id": "hand-wave",
   "title": "Waving hand",
-  "category": "people",
+  "category": "gestures",
   "tags": ["hello", "hi", "goodbye", "welcome", "greeting"],
   "shapes": [
     {

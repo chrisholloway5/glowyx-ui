@@ -1,0 +1,14 @@
+{
+  "id": "leaf-zap",
+  "title": "Leaf with bolt",
+  "category": "plants",
+  "tags": [
+    "fast nature",
+    "instant nature",
+    "nature power",
+    "nature automation",
+    "fast organic",
+    "instant organic"
+  ],
+  "shapes": [{ "part": "leaf" }, { "part": "badge-bolt" }]
+}

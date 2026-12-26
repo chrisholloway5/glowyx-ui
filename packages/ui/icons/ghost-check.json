@@ -1,0 +1,14 @@
+{
+  "id": "ghost-check",
+  "title": "Ghost with check",
+  "category": "games",
+  "tags": [
+    "ghost done",
+    "approved ghost",
+    "confirmed ghost",
+    "ghost complete",
+    "spooky done",
+    "approved spooky"
+  ],
+  "shapes": [{ "part": "ghost" }, { "part": "badge-check" }]
+}

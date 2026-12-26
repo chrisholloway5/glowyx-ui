@@ -1,0 +1,14 @@
+{
+  "id": "presentation-lock",
+  "title": "Presentation with lock",
+  "category": "work",
+  "tags": [
+    "private slides",
+    "locked slides",
+    "protected slides",
+    "secure slides",
+    "private pitch",
+    "locked pitch"
+  ],
+  "shapes": [{ "part": "board" }, { "part": "badge-lock", "inside": true, "move": [-6.75, -9] }]
+}

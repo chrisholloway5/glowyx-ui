@@ -1,0 +1,14 @@
+{
+  "id": "map-route-alert",
+  "title": "Route with alert",
+  "category": "maps",
+  "tags": [
+    "route warning",
+    "route problem",
+    "route error",
+    "check route",
+    "directions warning",
+    "directions problem"
+  ],
+  "shapes": [{ "part": "route-beside" }, { "part": "badge-alert" }]
+}

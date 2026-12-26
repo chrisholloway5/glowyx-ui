@@ -1,0 +1,8 @@
+{
+  "id": "disc",
+  "title": "Disc",
+  "category": "audio",
+  "names": ["record", "album"],
+  "shapes": [{ "part": "record" }],
+  "badges": ["plus", "check", "x", "alert", "minus", "star", "play", "heart", "pause"]
+}

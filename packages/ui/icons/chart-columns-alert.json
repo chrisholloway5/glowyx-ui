@@ -1,0 +1,14 @@
+{
+  "id": "chart-columns-alert",
+  "title": "Column chart with alert",
+  "category": "charts",
+  "tags": [
+    "chart warning",
+    "chart problem",
+    "chart error",
+    "check chart",
+    "report warning",
+    "report problem"
+  ],
+  "shapes": [{ "part": "chart-columns" }, { "part": "badge-alert" }]
+}

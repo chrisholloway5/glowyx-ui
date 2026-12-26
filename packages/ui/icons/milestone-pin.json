@@ -1,0 +1,15 @@
+{
+  "id": "milestone-pin",
+  "title": "Milestone with map pin",
+  "category": "work",
+  "tags": [
+    "milestone location",
+    "milestone place",
+    "nearby milestone",
+    "track milestone",
+    "checkpoint location",
+    "checkpoint place"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "milestone" }, { "part": "badge-pin" }]
+}

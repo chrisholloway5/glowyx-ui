@@ -1,0 +1,14 @@
+{
+  "id": "elevator-user",
+  "title": "Elevator with person",
+  "category": "buildings",
+  "tags": [
+    "my lift",
+    "assigned lift",
+    "lift owner",
+    "personal lift",
+    "my elevator",
+    "assigned elevator"
+  ],
+  "shapes": [{ "part": "elevator" }, { "part": "badge-user" }]
+}

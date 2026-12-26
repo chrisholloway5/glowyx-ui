@@ -1,0 +1,17 @@
+{
+  "id": "tablet-down",
+  "title": "Tablet with arrow down",
+  "category": "devices",
+  "tags": [
+    "download tablet",
+    "tablet down",
+    "save tablet",
+    "lower tablet",
+    "download pad",
+    "pad down"
+  ],
+  "shapes": [
+    { "part": "tablet" },
+    { "part": "badge-arrow-down", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
+}

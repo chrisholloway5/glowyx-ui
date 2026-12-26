@@ -1,0 +1,8 @@
+{
+  "id": "lipstick",
+  "title": "Lipstick",
+  "category": "beauty",
+  "names": ["makeup", "cosmetics"],
+  "shapes": [{ "part": "lipstick" }],
+  "badges": ["plus", "check", "x", "alert", "dollar", "star", "percent", "heart", "leaf"]
+}

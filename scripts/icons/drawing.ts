@@ -20,50 +20,106 @@ import {
   polyline,
   rect,
   type Subpath,
+  scaled,
   starCorners,
   transform,
   turned,
 } from "./geometry.ts";
+import { letterHeights, letterSigns, letters } from "./letters.ts";
 
 export const roles = ["body", "hole", "cut", "line", "dot"] as const;
 export type Role = (typeof roles)[number];
 
 export const categories = [
+  "accessibility",
   "ai",
+  "animals",
+  "appliances",
   "arrows",
   "audio",
+  "aviation",
+  "bathroom",
+  "beauty",
+  "billing",
   "buildings",
   "business",
+  "calls",
   "charts",
+  "cleaning",
+  "cloud",
   "commerce",
   "communication",
   "connectivity",
+  "construction",
+  "crafts",
   "data",
   "design",
   "development",
   "devices",
+  "diagrams",
+  "drinks",
   "education",
+  "electronics",
+  "emergency",
+  "emotions",
+  "energy",
+  "events",
+  "fantasy",
   "fashion",
+  "favorites",
   "files",
   "food",
+  "furniture",
   "games",
+  "garden",
+  "gestures",
+  "hardware",
   "health",
   "home",
   "interface",
+  "kitchen",
+  "landmarks",
+  "law",
   "layout",
+  "letters",
+  "logistics",
+  "mail",
+  "manufacturing",
   "maps",
+  "marine",
+  "marketing",
   "math",
   "media",
+  "medicine",
+  "music",
   "nature",
+  "notifications",
+  "offers",
+  "outdoors",
+  "payments",
   "people",
+  "photography",
+  "places",
+  "plants",
+  "produce",
+  "professions",
+  "rail",
+  "roads",
+  "science",
   "security",
+  "shapes",
+  "signs",
+  "social",
+  "space",
   "sports",
   "status",
   "text",
   "time",
   "tools",
+  "toys",
   "transport",
   "travel",
+  "video",
   "weather",
   "work",
 ] as const;
@@ -85,6 +141,8 @@ interface Geometry {
   /** From one angle to another, clockwise in degrees; 0 is on the right, 270 on top. */
   arc?: [cx: number, cy: number, r: number, from: number, to: number];
   path?: string;
+  /** A word in capitals and digits, 6 units high or 7.5: the middle of the word, and its topmost line. */
+  letters?: [word: string, cx: number, y: number, height?: number];
 }
 interface Placing {
   move?: [dx: number, dy: number];
@@ -92,6 +150,8 @@ interface Placing {
   /** Degrees clockwise, around the middle of the grid or around a point. */
   turn?: number | [degrees: number, cx: number, cy: number];
 }
+/** The middle of a badge, which stays where it is when the badge is made larger. */
+const BADGE = 18.75;
 export interface ShapeSource extends Geometry, Placing {
   role?: Role;
   part?: string;
@@ -102,6 +162,12 @@ export interface ShapeSource extends Geometry, Placing {
   only?: "lines" | "solid";
   /** In duotone, a line in the pale tone. */
   soft?: boolean;
+  /** For letters: a line that stays fine where the style has a thicker pen, so that they stay open. */
+  fine?: boolean;
+  /** For a part that lies on a body, such as a badge in the middle of a circle: its lines are cut out, and it needs no gap. */
+  inside?: boolean;
+  /** For a badge: so many times as large around its own middle. The pens stay as they are. */
+  scale?: number;
 }
 export interface PartSource {
   title: string;
@@ -125,6 +191,9 @@ export interface Shape {
   clear?: number | Subpath[];
   only?: "lines" | "solid";
   soft?: boolean;
+  fine?: boolean;
+  /** The word it writes, if it is one. */
+  word?: string;
   /** Which of the file's shapes it is: the shapes of one part keep no gap among themselves. */
   group: number;
   /** The parts it comes from, the outermost first. */
@@ -132,6 +201,11 @@ export interface Shape {
   /** Whether it was placed by a turn that leaves the grid. */
   turned: boolean;
 }
+
+/** Whether a shape is a badge's: a small sign that says more about the thing it stands at. */
+export const isBadge = ({ parts }: Pick<Shape, "parts">) =>
+  parts.some((part) => part.startsWith("badge-"));
+
 export interface Drawing extends Omit<DrawingSource, "shapes"> {
   shapes: Shape[];
   /** Everything wrong with the file, each with what to do about it. */
@@ -160,6 +234,7 @@ const kinds = [
   "cog",
   "arc",
   "path",
+  "letters",
   "part",
 ] as const;
 const sizes = {
@@ -184,6 +259,9 @@ const known = new Set<string>([
   "clear",
   "only",
   "soft",
+  "fine",
+  "inside",
+  "scale",
 ]);
 
 const isNumber = (value: unknown): value is number =>
@@ -243,6 +321,22 @@ function build(source: Geometry, report: (problem: string) => void): Subpath[] {
     const start = (from * Math.PI) / 180;
     const sweep = ((to - from) * Math.PI) / 180;
     return [{ segments: [arc([cx, cy], r, start, sweep)], closed: false }];
+  }
+  if (source.letters) {
+    const [word, x, y, height] = source.letters;
+    if (typeof word !== "string" || !isNumber(x) || !isNumber(y)) {
+      report('letters needs a word, x and y: ["PDF", 12, 14.25]');
+      return [];
+    }
+    grid([x, y]);
+    if (height !== undefined && !letterHeights.includes(height)) {
+      report("letters are 6 high, or 7.5 for one or two in a frame");
+      return [];
+    }
+    for (const char of new Set(word.toUpperCase())) {
+      if (!letterSigns.includes(char)) report(`there is no small "${char}": see letters.ts`);
+    }
+    return letters(word, x, y, height);
   }
   const { r = 0 } = source;
   const even = source.polygon
@@ -363,15 +457,30 @@ function expand(
       say('"repeat" is [how many, cx, cy]');
       return [];
     }
+    if (source.scale !== undefined) {
+      if (source.part === undefined) {
+        say('"scale" is for a part: draw the shape itself larger');
+        return [];
+      }
+      if (!isNumber(source.scale) || source.scale < 1 || source.scale > 1.5) {
+        say('"scale" is a number from 1 to 1.5');
+        return [];
+      }
+    }
     const steps = placing(source);
+    if (source.scale) steps.unshift(scaled(source.scale, BADGE, BADGE));
     const copies = Array.from({ length: repeat?.[0] ?? 1 }, (_, copy) =>
       repeat && copy > 0
         ? [...steps, turned((360 / repeat[0]) * copy, repeat[1], repeat[2])]
         : steps,
     );
     const offGrid = leavesGrid(source) || (repeat !== undefined && 360 % (repeat[0] * 90) !== 0);
-    const { clear: gap, only, soft } = source;
+    const { clear: gap, only, soft, fine, inside } = source;
     if (soft !== undefined && soft !== true) say('"soft" is true, or left out');
+    if (fine !== undefined && fine !== true) say('"fine" is true, or left out');
+    if (inside !== undefined && (inside !== true || source.part === undefined || gap)) {
+      say('"inside" is true, or left out, and is for a part that has no "clear"');
+    }
     let clear: Shape["clear"];
     if (isNumber(gap)) clear = gap;
     else if (gap) clear = build(gap, say);
@@ -399,17 +508,19 @@ function expand(
       return copies.flatMap((matrices) =>
         inner.map((shape): Shape => {
           // A gap given with the part replaces the part's own.
-          const own = clear ?? shape.clear;
+          const own = inside ? undefined : (clear ?? shape.clear);
           const kept = Array.isArray(own) ? place(own, matrices) : own;
+          const { clear: _, ...rest } = shape;
           return {
-            ...shape,
-            role: source.role ?? shape.role,
+            ...rest,
+            role: source.role ?? (inside && shape.role === "line" ? "cut" : shape.role),
             subpaths: place(shape.subpaths, matrices),
             group: index,
             turned: shape.turned || offGrid,
             ...(kept !== undefined && { clear: kept }),
             ...(only && { only }),
             ...(soft && { soft }),
+            ...(fine && { fine }),
           };
         }),
       );
@@ -421,6 +532,10 @@ function expand(
     }
     const subpaths = build(source, say);
     if (subpaths.length === 0) return [];
+    if (source.letters && source.role !== "line" && source.role !== "cut") {
+      say('letters are lines: give them the role "line", or "cut" on a body');
+      return [];
+    }
     if (source.role === "body" || source.role === "hole" || source.role === "dot") {
       if (subpaths.some((subpath) => !subpath.closed)) {
         say(`a ${source.role} is a closed shape: end the path with Z, or set "close": true`);
@@ -439,6 +554,8 @@ function expand(
         }),
         ...(only && { only }),
         ...(soft && { soft }),
+        ...((fine || source.letters) && { fine: true }),
+        ...(source.letters && { word: source.letters[0].toUpperCase() }),
       }),
     );
   });

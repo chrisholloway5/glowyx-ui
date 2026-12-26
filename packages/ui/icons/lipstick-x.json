@@ -1,0 +1,14 @@
+{
+  "id": "lipstick-x",
+  "title": "Lipstick with cross",
+  "category": "beauty",
+  "tags": [
+    "delete makeup",
+    "cancel makeup",
+    "makeup failed",
+    "close makeup",
+    "delete cosmetics",
+    "cancel cosmetics"
+  ],
+  "shapes": [{ "part": "lipstick" }, { "part": "badge-cross" }]
+}

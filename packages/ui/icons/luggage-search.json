@@ -1,0 +1,17 @@
+{
+  "id": "luggage-search",
+  "title": "Luggage search",
+  "category": "travel",
+  "tags": [
+    "find suitcase",
+    "look for suitcase",
+    "browse suitcase",
+    "suitcase lookup",
+    "find baggage",
+    "look for baggage"
+  ],
+  "shapes": [
+    { "part": "luggage-blank" },
+    { "part": "badge-search", "inside": true, "scale": 1.25, "move": [-6.75, -5.25] }
+  ]
+}

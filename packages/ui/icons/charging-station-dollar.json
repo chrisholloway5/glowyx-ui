@@ -1,0 +1,14 @@
+{
+  "id": "charging-station-dollar",
+  "title": "Charging station with dollar sign",
+  "category": "roads",
+  "tags": [
+    "ev charger price",
+    "ev charger cost",
+    "paid ev charger",
+    "ev charger payment",
+    "charging point price",
+    "charging point cost"
+  ],
+  "shapes": [{ "part": "charging-station" }, { "part": "badge-dollar" }]
+}

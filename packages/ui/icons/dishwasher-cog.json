@@ -1,0 +1,17 @@
+{
+  "id": "dishwasher-cog",
+  "title": "Dishwasher settings",
+  "category": "appliances",
+  "tags": [
+    "dishwasher settings",
+    "configure dishwasher",
+    "manage dishwasher",
+    "dishwasher options",
+    "dishes settings",
+    "configure dishes"
+  ],
+  "shapes": [
+    { "part": "dishwasher-beside" },
+    { "part": "badge-gear", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

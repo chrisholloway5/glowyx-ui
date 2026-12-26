@@ -1,0 +1,14 @@
+{
+  "id": "keyboard-clock",
+  "title": "Keyboard with clock",
+  "category": "devices",
+  "tags": [
+    "keyboard history",
+    "recent keyboard",
+    "scheduled keyboard",
+    "keyboard time",
+    "typing history",
+    "recent typing"
+  ],
+  "shapes": [{ "part": "keyboard" }, { "part": "badge-clock" }]
+}

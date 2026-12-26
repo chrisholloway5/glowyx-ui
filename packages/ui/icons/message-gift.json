@@ -1,0 +1,17 @@
+{
+  "id": "message-gift",
+  "title": "Message with present",
+  "category": "communication",
+  "tags": [
+    "comment gift",
+    "free comment",
+    "comment reward",
+    "bonus comment",
+    "chat gift",
+    "free chat"
+  ],
+  "shapes": [
+    { "part": "message" },
+    { "part": "badge-gift", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "bird-star",
+  "title": "Bird with star",
+  "category": "animals",
+  "tags": [
+    "favorite bird",
+    "featured bird",
+    "best bird",
+    "rate bird",
+    "favorite wildlife",
+    "featured wildlife"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "bird-beside" }, { "part": "badge-star" }]
+}

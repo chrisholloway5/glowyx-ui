@@ -1,7 +1,7 @@
 {
   "id": "hearing-aid",
   "title": "Hearing aid",
-  "category": "health",
+  "category": "accessibility",
   "tags": ["assistive listening", "deaf", "hard of hearing", "accessibility"],
   "shapes": [
     {

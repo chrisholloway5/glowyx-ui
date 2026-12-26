@@ -1,0 +1,14 @@
+{
+  "id": "task-swap",
+  "title": "Task with two arrows",
+  "category": "work",
+  "tags": [
+    "transfer task",
+    "exchange task",
+    "swap task",
+    "replace task",
+    "transfer to-do",
+    "exchange to-do"
+  ],
+  "shapes": [{ "part": "task" }, { "part": "badge-swap" }]
+}

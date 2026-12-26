@@ -1,0 +1,14 @@
+{
+  "id": "bank-check",
+  "title": "Bank with check",
+  "category": "payments",
+  "tags": [
+    "bank done",
+    "approved bank",
+    "confirmed bank",
+    "bank complete",
+    "financial institution done",
+    "approved financial institution"
+  ],
+  "shapes": [{ "part": "bank" }, { "part": "badge-check" }]
+}

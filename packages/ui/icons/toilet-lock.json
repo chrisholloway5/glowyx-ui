@@ -1,0 +1,18 @@
+{
+  "id": "toilet-lock",
+  "title": "Toilet with lock",
+  "category": "bathroom",
+  "tags": [
+    "private toilet",
+    "locked toilet",
+    "protected toilet",
+    "secure toilet",
+    "private wc",
+    "locked wc"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "toilet" },
+    { "part": "badge-lock", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "utensils",
+  "title": "Fork and knife",
+  "category": "food",
+  "names": ["restaurant", "meal"],
+  "shapes": [{ "part": "utensils" }],
+  "badges": ["plus", "check", "x", "alert", "user", "star", "heart", "music"]
+}

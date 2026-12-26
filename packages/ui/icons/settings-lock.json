@@ -1,0 +1,14 @@
+{
+  "id": "settings-lock",
+  "title": "Settings with lock",
+  "category": "interface",
+  "tags": [
+    "private preferences",
+    "locked preferences",
+    "protected preferences",
+    "secure preferences",
+    "private options",
+    "locked options"
+  ],
+  "shapes": [{ "part": "settings" }, { "part": "badge-lock" }]
+}

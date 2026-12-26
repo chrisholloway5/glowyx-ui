@@ -1,0 +1,14 @@
+{
+  "id": "lungs-heart",
+  "title": "Lungs with heart",
+  "category": "medicine",
+  "tags": [
+    "loved breathing",
+    "liked breathing",
+    "breathing wishlist",
+    "health breathing",
+    "loved respiration",
+    "liked respiration"
+  ],
+  "shapes": [{ "part": "lungs" }, { "part": "badge-heart" }]
+}

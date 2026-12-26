@@ -1,0 +1,17 @@
+{
+  "id": "video-pause",
+  "title": "Video with pause",
+  "category": "video",
+  "tags": [
+    "pause video camera",
+    "video camera on hold",
+    "hold video camera",
+    "suspended video camera",
+    "pause film",
+    "film on hold"
+  ],
+  "shapes": [
+    { "part": "video" },
+    { "part": "badge-pause", "inside": true, "scale": 1.25, "move": [-9.75, -6.75] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "chart-columns-x",
+  "title": "Column chart with cross",
+  "category": "charts",
+  "tags": [
+    "delete chart",
+    "cancel chart",
+    "chart failed",
+    "close chart",
+    "delete report",
+    "cancel report"
+  ],
+  "shapes": [{ "part": "chart-columns" }, { "part": "badge-cross" }]
+}

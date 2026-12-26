@@ -1,0 +1,14 @@
+{
+  "id": "bomb-search",
+  "title": "Bomb search",
+  "category": "games",
+  "tags": [
+    "find bomb",
+    "look for bomb",
+    "browse bomb",
+    "bomb lookup",
+    "find explosion",
+    "look for explosion"
+  ],
+  "shapes": [{ "part": "bomb" }, { "part": "badge-search" }]
+}

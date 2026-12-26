@@ -1,0 +1,10 @@
+{
+  "id": "number-square-eight",
+  "title": "Eight in a square",
+  "category": "letters",
+  "tags": ["8", "number 8", "key 8", "level 8"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 16.5, 3.75] },
+    { "role": "cut", "letters": ["8", 12, 8.25, 7.5] }
+  ]
+}

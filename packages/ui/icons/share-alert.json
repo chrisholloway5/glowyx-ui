@@ -1,0 +1,15 @@
+{
+  "id": "share-alert",
+  "title": "Share nodes with alert",
+  "category": "interface",
+  "tags": [
+    "share warning",
+    "share problem",
+    "share error",
+    "check share",
+    "social warning",
+    "social problem"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "share-beside" }, { "part": "badge-alert" }]
+}

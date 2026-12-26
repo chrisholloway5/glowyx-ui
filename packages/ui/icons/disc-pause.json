@@ -1,0 +1,14 @@
+{
+  "id": "disc-pause",
+  "title": "Disc with pause",
+  "category": "audio",
+  "tags": [
+    "pause record",
+    "record on hold",
+    "hold record",
+    "suspended record",
+    "pause album",
+    "album on hold"
+  ],
+  "shapes": [{ "part": "record" }, { "part": "badge-pause" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "brain-star",
+  "title": "Brain with star",
+  "category": "ai",
+  "tags": [
+    "favorite brain",
+    "featured brain",
+    "best brain",
+    "rate brain",
+    "favorite mind",
+    "featured mind"
+  ],
+  "shapes": [{ "part": "brain" }, { "part": "badge-star" }]
+}

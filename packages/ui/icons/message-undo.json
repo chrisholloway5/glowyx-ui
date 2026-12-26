@@ -1,0 +1,18 @@
+{
+  "id": "message-undo",
+  "title": "Reply to a message",
+  "category": "communication",
+  "tags": [
+    "restore comment",
+    "undo comment",
+    "return comment",
+    "revert comment",
+    "restore chat",
+    "undo chat"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "message" },
+    { "part": "badge-undo", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
+}

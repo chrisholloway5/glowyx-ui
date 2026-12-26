@@ -1,7 +1,7 @@
 {
   "id": "credit-card-plus",
   "title": "Credit card with plus",
-  "category": "commerce",
+  "category": "payments",
   "tags": ["add card", "new payment method", "link card", "save card"],
   "shapes": [
     {

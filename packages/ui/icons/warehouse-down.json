@@ -1,0 +1,14 @@
+{
+  "id": "warehouse-down",
+  "title": "Warehouse with arrow down",
+  "category": "logistics",
+  "tags": [
+    "download warehouse",
+    "warehouse down",
+    "save warehouse",
+    "lower warehouse",
+    "download stock",
+    "stock down"
+  ],
+  "shapes": [{ "part": "warehouse" }, { "part": "badge-arrow-down" }]
+}

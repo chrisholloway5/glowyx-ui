@@ -1,0 +1,14 @@
+{
+  "id": "calendar-home",
+  "title": "Calendar with house",
+  "category": "time",
+  "tags": [
+    "home event",
+    "event at home",
+    "household event",
+    "house event",
+    "home date",
+    "date at home"
+  ],
+  "shapes": [{ "part": "calendar" }, { "part": "badge-home" }]
+}

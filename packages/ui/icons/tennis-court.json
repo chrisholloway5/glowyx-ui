@@ -1,0 +1,15 @@
+{
+  "id": "tennis-court",
+  "title": "Tennis court",
+  "category": "sports",
+  "tags": ["ground", "net", "service line", "match"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 5.25, 19.5, 13.5, 1] },
+    { "role": "line", "line": [12, 2.25, 12, 5.25] },
+    { "role": "line", "line": [12, 18.75, 12, 21.75] },
+    { "role": "cut", "line": [12, 5.25, 12, 18.75] },
+    { "role": "cut", "line": [6.75, 5.25, 6.75, 18.75] },
+    { "role": "cut", "line": [17.25, 5.25, 17.25, 18.75] },
+    { "role": "cut", "line": [6.75, 12, 17.25, 12] }
+  ]
+}

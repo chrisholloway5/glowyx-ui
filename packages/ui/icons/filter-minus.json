@@ -1,0 +1,14 @@
+{
+  "id": "filter-minus",
+  "title": "Filter with minus",
+  "category": "interface",
+  "tags": [
+    "remove funnel",
+    "take away funnel",
+    "fewer funnel",
+    "less funnel",
+    "remove filters",
+    "take away filters"
+  ],
+  "shapes": [{ "part": "filter" }, { "part": "badge-minus" }]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "pressure-gauge",
+  "title": "Pressure gauge",
+  "category": "manufacturing",
+  "tags": ["bar", "psi", "meter", "boiler"],
+  "shapes": [
+    { "role": "body", "circle": [12, 9, 6.75] },
+    { "role": "cut", "line": [12, 9, 14.75, 6.25] },
+    { "role": "dot", "circle": [12, 9, 1.5] },
+    { "role": "line", "line": [12, 15.75, 12, 20.25] },
+    { "role": "line", "line": [3.75, 20.25, 20.25, 20.25] }
+  ]
+}

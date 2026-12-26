@@ -1,0 +1,13 @@
+{
+  "id": "relation-zero-or-many",
+  "title": "Relation to any number",
+  "category": "diagrams",
+  "tags": ["entity relationship", "er diagram", "optional many", "database schema"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 12, 4.5, 12] },
+    { "role": "line", "circle": [7.5, 12, 3] },
+    { "role": "line", "line": [10.5, 12, 20.25, 12] },
+    { "role": "line", "line": [20.25, 3.75, 20.25, 20.25] },
+    { "role": "line", "points": [[20.25, 6], [14.25, 12], [20.25, 18]] }
+  ]
+}

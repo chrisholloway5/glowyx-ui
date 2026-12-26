@@ -1,0 +1,7 @@
+{
+  "id": "language-no",
+  "title": "Norwegian",
+  "category": "letters",
+  "tags": ["no", "language", "norway", "norsk", "nordic"],
+  "shapes": [{ "part": "bubble-word" }, { "role": "cut", "letters": ["NO", 12, 7.5] }]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "smartphone-alert",
+  "title": "Smartphone with alert",
+  "category": "devices",
+  "tags": [
+    "mobile phone warning",
+    "mobile phone problem",
+    "mobile phone error",
+    "check mobile phone",
+    "cell phone warning",
+    "cell phone problem"
+  ],
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-alert", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "ticket-clock",
+  "title": "Ticket with clock",
+  "category": "travel",
+  "tags": [
+    "ticket history",
+    "recent ticket",
+    "scheduled ticket",
+    "ticket time",
+    "admission history",
+    "recent admission"
+  ],
+  "shapes": [
+    { "part": "ticket-stub" },
+    { "part": "badge-clock", "inside": true, "move": [-6, -6.75] }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "sign-uneven-road",
+  "title": "Uneven road",
+  "category": "roads",
+  "tags": ["bump", "road sign", "traffic sign", "warning", "caution"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "role": "dot", "path": "M7.5 17.25v-1a2.25 2.25 0 0 1 4.5 0 2.25 2.25 0 0 1 4.5 0v1z" }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "plant-static-mixer",
+  "title": "Static mixer",
+  "category": "manufacturing",
+  "tags": ["blend", "process plant", "piping diagram", "machine", "flow"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[2.25, 6.75], [21.75, 6.75], [21.75, 17.25], [2.25, 17.25]],
+      "close": true
+    },
+    { "role": "cut", "line": [2.25, 6.75, 12, 17.25] },
+    { "role": "cut", "line": [12, 6.75, 2.25, 17.25] },
+    { "role": "cut", "line": [12, 6.75, 21.75, 17.25] },
+    { "role": "cut", "line": [21.75, 6.75, 12, 17.25] }
+  ]
+}

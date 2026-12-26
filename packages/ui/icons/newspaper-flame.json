@@ -1,0 +1,7 @@
+{
+  "id": "newspaper-flame",
+  "title": "Newspaper with flame",
+  "category": "education",
+  "tags": ["hot news", "news heat", "popular news", "trending news", "hot press", "press heat"],
+  "shapes": [{ "part": "newspaper" }, { "part": "badge-flame" }]
+}

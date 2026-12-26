@@ -1,0 +1,17 @@
+{
+  "id": "tablet-alert",
+  "title": "Tablet with alert",
+  "category": "devices",
+  "tags": [
+    "tablet warning",
+    "tablet problem",
+    "tablet error",
+    "check tablet",
+    "pad warning",
+    "pad problem"
+  ],
+  "shapes": [
+    { "part": "tablet" },
+    { "part": "badge-alert", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
+}

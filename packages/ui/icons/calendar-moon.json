@@ -1,0 +1,14 @@
+{
+  "id": "calendar-moon",
+  "title": "Calendar with moon",
+  "category": "time",
+  "tags": [
+    "event at night",
+    "night event",
+    "sleeping event",
+    "event do not disturb",
+    "date at night",
+    "night date"
+  ],
+  "shapes": [{ "part": "calendar" }, { "part": "badge-moon" }]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "card-hearts-eight",
+  "title": "Eight of hearts",
+  "category": "games",
+  "tags": ["8 of hearts", "playing card", "eight card", "hearts", "poker"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 2.25, 16.5, 19.5, 3] },
+    { "role": "cut", "letters": ["8", 8.25, 5.25] },
+    { "part": "pip-heart" }
+  ]
+}

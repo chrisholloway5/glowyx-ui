@@ -1,0 +1,14 @@
+{
+  "id": "stamp-search",
+  "title": "Rubber stamp search",
+  "category": "law",
+  "tags": [
+    "find approval",
+    "look for approval",
+    "browse approval",
+    "approval lookup",
+    "find stamp",
+    "look for stamp"
+  ],
+  "shapes": [{ "part": "stamp" }, { "part": "badge-search" }]
+}

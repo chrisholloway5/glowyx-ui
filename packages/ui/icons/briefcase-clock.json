@@ -1,0 +1,14 @@
+{
+  "id": "briefcase-clock",
+  "title": "Briefcase with clock",
+  "category": "business",
+  "tags": [
+    "job history",
+    "recent job",
+    "scheduled job",
+    "job time",
+    "portfolio history",
+    "recent portfolio"
+  ],
+  "shapes": [{ "part": "briefcase-beside" }, { "part": "badge-clock" }]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "moon",
+  "title": "Moon",
+  "category": "weather",
+  "names": ["night", "dark mode"],
+  "shapes": [{ "part": "moon" }],
+  "badges": ["plus", "check", "x", "alert", "minus", "heart", "music"],
+  "corner": "top"
+}

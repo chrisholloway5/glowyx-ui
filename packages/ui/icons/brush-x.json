@@ -1,0 +1,14 @@
+{
+  "id": "brush-x",
+  "title": "Brush with cross",
+  "category": "design",
+  "tags": [
+    "delete brush",
+    "cancel brush",
+    "brush failed",
+    "close brush",
+    "delete painting",
+    "cancel painting"
+  ],
+  "shapes": [{ "part": "brush" }, { "part": "badge-cross" }]
+}

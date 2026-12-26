@@ -1,0 +1,13 @@
+{
+  "id": "football-pitch",
+  "title": "Football pitch",
+  "category": "sports",
+  "tags": ["soccer field", "ground", "stadium", "match"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 3.75, 19.5, 16.5, 1.5] },
+    { "role": "cut", "line": [12, 3.75, 12, 20.25] },
+    { "role": "cut", "circle": [12, 12, 2.75] },
+    { "role": "cut", "points": [[2.25, 9.75], [5.25, 9.75], [5.25, 14.25], [2.25, 14.25]] },
+    { "role": "cut", "points": [[21.75, 9.75], [18.75, 9.75], [18.75, 14.25], [21.75, 14.25]] }
+  ]
+}

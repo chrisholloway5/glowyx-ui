@@ -1,0 +1,11 @@
+{
+  "title": "Cursor, beside a badge",
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[2.25, 2.25], [19.5, 8.25], [11.25, 11.25], [8.25, 19.5]],
+      "r": 1,
+      "close": true
+    }
+  ]
+}

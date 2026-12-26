@@ -1,0 +1,14 @@
+{
+  "id": "telescope-check",
+  "title": "Telescope with check",
+  "category": "space",
+  "tags": [
+    "telescope done",
+    "approved telescope",
+    "confirmed telescope",
+    "telescope complete",
+    "observation done",
+    "approved observation"
+  ],
+  "shapes": [{ "part": "telescope" }, { "part": "badge-check" }]
+}

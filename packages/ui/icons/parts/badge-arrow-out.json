@@ -1,0 +1,11 @@
+{
+  "title": "Badge: arrow pointing up and out",
+  "shapes": [
+    {
+      "role": "line",
+      "line": [16, 21.5, 21.75, 15.75],
+      "clear": { "rect": [13.5, 13.5, 12, 12, 5] }
+    },
+    { "role": "line", "points": [[17.25, 15.75], [21.75, 15.75], [21.75, 20.25]] }
+  ]
+}

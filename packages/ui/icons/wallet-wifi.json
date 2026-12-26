@@ -1,0 +1,14 @@
+{
+  "id": "wallet-wifi",
+  "title": "Wallet with wireless signal",
+  "category": "payments",
+  "tags": [
+    "wireless purse",
+    "connected purse",
+    "smart purse",
+    "purse online",
+    "wireless balance",
+    "connected balance"
+  ],
+  "shapes": [{ "part": "wallet-beside" }, { "part": "badge-wifi" }]
+}

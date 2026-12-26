@@ -1,0 +1,14 @@
+{
+  "id": "battery-plus",
+  "title": "Battery with plus",
+  "category": "hardware",
+  "tags": [
+    "add battery",
+    "new battery",
+    "create battery",
+    "extra battery",
+    "add charge",
+    "new charge"
+  ],
+  "shapes": [{ "part": "battery" }, { "part": "badge-plus" }]
+}

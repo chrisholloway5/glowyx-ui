@@ -1,0 +1,14 @@
+{
+  "id": "briefcase-medical",
+  "title": "Briefcase with medical cross",
+  "category": "business",
+  "tags": [
+    "medical job",
+    "health job",
+    "job for patients",
+    "emergency job",
+    "medical portfolio",
+    "health portfolio"
+  ],
+  "shapes": [{ "part": "briefcase-beside" }, { "part": "badge-medical" }]
+}

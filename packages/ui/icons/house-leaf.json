@@ -1,0 +1,14 @@
+{
+  "id": "house-leaf",
+  "title": "House with leaf",
+  "category": "home",
+  "tags": [
+    "green home",
+    "eco home",
+    "sustainable home",
+    "natural home",
+    "green property",
+    "eco property"
+  ],
+  "shapes": [{ "part": "home-beside" }, { "part": "badge-leaf" }]
+}

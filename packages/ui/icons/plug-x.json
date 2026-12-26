@@ -1,0 +1,14 @@
+{
+  "id": "plug-x",
+  "title": "Plug with cross",
+  "category": "energy",
+  "tags": [
+    "delete plug",
+    "cancel plug",
+    "plug failed",
+    "close plug",
+    "delete power connection",
+    "cancel power connection"
+  ],
+  "shapes": [{ "part": "plug" }, { "part": "badge-cross" }]
+}

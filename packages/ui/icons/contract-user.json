@@ -1,0 +1,14 @@
+{
+  "id": "contract-user",
+  "title": "Contract with person",
+  "category": "business",
+  "tags": [
+    "my agreement",
+    "assigned agreement",
+    "agreement owner",
+    "personal agreement",
+    "my contract",
+    "assigned contract"
+  ],
+  "shapes": [{ "part": "contract" }, { "part": "badge-user" }]
+}

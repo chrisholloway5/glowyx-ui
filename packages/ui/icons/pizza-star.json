@@ -1,0 +1,14 @@
+{
+  "id": "pizza-star",
+  "title": "Pizza with star",
+  "category": "food",
+  "tags": [
+    "favorite pizza",
+    "featured pizza",
+    "best pizza",
+    "rate pizza",
+    "favorite slice",
+    "featured slice"
+  ],
+  "shapes": [{ "part": "pizza" }, { "part": "badge-star" }]
+}

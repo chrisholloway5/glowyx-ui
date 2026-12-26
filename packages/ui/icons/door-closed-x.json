@@ -1,0 +1,14 @@
+{
+  "id": "door-closed-x",
+  "title": "Door with cross",
+  "category": "buildings",
+  "tags": [
+    "delete door",
+    "cancel door",
+    "door failed",
+    "close door",
+    "delete entrance",
+    "cancel entrance"
+  ],
+  "shapes": [{ "part": "door-beside" }, { "part": "badge-cross" }]
+}

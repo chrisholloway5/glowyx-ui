@@ -1,0 +1,14 @@
+{
+  "id": "chart-pie-alert",
+  "title": "Pie chart with alert",
+  "category": "charts",
+  "tags": [
+    "pie chart warning",
+    "pie chart problem",
+    "pie chart error",
+    "check pie chart",
+    "share of total warning",
+    "share of total problem"
+  ],
+  "shapes": [{ "part": "chart-pie" }, { "part": "badge-alert" }]
+}

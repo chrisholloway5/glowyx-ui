@@ -1,0 +1,17 @@
+{
+  "id": "memory-card-check",
+  "title": "Memory card with check",
+  "category": "hardware",
+  "tags": [
+    "sd card done",
+    "approved sd card",
+    "confirmed sd card",
+    "sd card complete",
+    "memory done",
+    "approved memory"
+  ],
+  "shapes": [
+    { "part": "memory-card" },
+    { "part": "badge-check", "inside": true, "move": [-6.75, -3] }
+  ]
+}

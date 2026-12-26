@@ -1,0 +1,14 @@
+{
+  "id": "contract-down",
+  "title": "Contract with arrow down",
+  "category": "business",
+  "tags": [
+    "download agreement",
+    "agreement down",
+    "save agreement",
+    "lower agreement",
+    "download contract",
+    "contract down"
+  ],
+  "shapes": [{ "part": "contract" }, { "part": "badge-arrow-down" }]
+}

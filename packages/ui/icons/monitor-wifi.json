@@ -1,0 +1,17 @@
+{
+  "id": "monitor-wifi",
+  "title": "Monitor with wireless signal",
+  "category": "devices",
+  "tags": [
+    "video live",
+    "wireless screen",
+    "connected screen",
+    "smart screen",
+    "screen online",
+    "wireless desktop",
+    "stream",
+    "broadcast",
+    "on air"
+  ],
+  "shapes": [{ "part": "monitor" }, { "part": "badge-wifi", "inside": true, "move": [-6.75, -9] }]
+}

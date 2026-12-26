@@ -1,0 +1,38 @@
+{
+  "id": "bicycle",
+  "title": "Bicycle",
+  "category": "transport",
+  "names": ["bike", "cycling"],
+  "mirror": true,
+  "shapes": [{ "part": "bicycle-beside" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "share",
+    "percent",
+    "clock",
+    "swap",
+    "user",
+    "search",
+    "zap",
+    "star"
+  ],
+  "own": {
+    "zap": {
+      "tags": [
+        "bicycle electric",
+        "fast bike",
+        "instant bike",
+        "bike power",
+        "bike automation",
+        "fast cycling",
+        "e-bike",
+        "battery",
+        "ride"
+      ]
+    }
+  },
+  "corner": "top"
+}

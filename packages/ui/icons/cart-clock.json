@@ -1,0 +1,18 @@
+{
+  "id": "cart-clock",
+  "title": "Cart with clock",
+  "category": "commerce",
+  "tags": [
+    "shopping cart abandoned",
+    "basket history",
+    "recent basket",
+    "scheduled basket",
+    "basket time",
+    "shopping history",
+    "left basket",
+    "recover",
+    "forgotten"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "cart" }, { "part": "badge-clock" }]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "cheese",
+  "title": "Cheese",
+  "category": "food",
+  "names": ["cheese", "dairy"],
+  "shapes": [{ "part": "cheese" }],
+  "badges": ["plus", "check", "x", "alert", "leaf", "star", "ban", "heart", "percent"]
+}

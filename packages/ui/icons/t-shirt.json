@@ -2,7 +2,7 @@
   "id": "t-shirt",
   "title": "T-shirt",
   "category": "fashion",
-  "tags": ["clothing", "clothes", "apparel", "tee", "fashion"],
+  "tags": ["clothing", "clothes", "apparel", "tee", "fashion", "shirt"],
   "shapes": [
     {
       "role": "body",

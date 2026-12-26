@@ -1,0 +1,10 @@
+{
+  "id": "warning-mail",
+  "title": "Suspicious mail",
+  "category": "status",
+  "tags": ["phishing", "spam", "fake sender", "email scam"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "part": "badge-mail", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

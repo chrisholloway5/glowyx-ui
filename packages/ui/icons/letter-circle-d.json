@@ -1,0 +1,10 @@
+{
+  "id": "letter-circle-d",
+  "title": "Letter D in a circle",
+  "category": "letters",
+  "tags": ["d", "capital d", "option d", "answer d"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "letters": ["D", 12, 8.25, 7.5] }
+  ]
+}

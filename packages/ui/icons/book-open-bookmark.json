@@ -1,0 +1,14 @@
+{
+  "id": "book-open-bookmark",
+  "title": "Open book with ribbon",
+  "category": "education",
+  "tags": [
+    "saved reading",
+    "bookmark reading",
+    "keep reading",
+    "reading for later",
+    "saved story",
+    "bookmark story"
+  ],
+  "shapes": [{ "part": "book-open" }, { "part": "badge-bookmark" }]
+}

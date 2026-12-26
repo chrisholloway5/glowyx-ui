@@ -1,0 +1,17 @@
+{
+  "id": "circle-filter",
+  "title": "Circle with funnel",
+  "category": "shapes",
+  "tags": [
+    "filter round",
+    "sort round",
+    "narrow round",
+    "round criteria",
+    "filter circle",
+    "sort circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-filter", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

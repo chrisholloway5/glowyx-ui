@@ -1,0 +1,14 @@
+{
+  "id": "baby-search",
+  "title": "Baby search",
+  "category": "people",
+  "tags": [
+    "find baby",
+    "look for baby",
+    "browse baby",
+    "baby lookup",
+    "find infant",
+    "look for infant"
+  ],
+  "shapes": [{ "part": "baby-beside" }, { "part": "badge-search" }]
+}

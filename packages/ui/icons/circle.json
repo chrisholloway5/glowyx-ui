@@ -1,7 +1,7 @@
 {
   "id": "circle",
   "title": "Circle",
-  "category": "status",
+  "category": "shapes",
   "tags": ["round", "shape", "unselected radio", "empty", "to do"],
   "shapes": [
     {

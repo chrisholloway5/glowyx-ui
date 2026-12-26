@@ -1,0 +1,18 @@
+{
+  "id": "stairs-ban",
+  "title": "Stairs with stop sign",
+  "category": "buildings",
+  "tags": [
+    "blocked stairs",
+    "no stairs",
+    "forbidden stairs",
+    "not allowed stairs",
+    "blocked steps",
+    "no steps"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "stairs-beside" },
+    { "part": "badge-ban", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

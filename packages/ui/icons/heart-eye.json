@@ -1,0 +1,7 @@
+{
+  "id": "heart-eye",
+  "title": "Heart with eye",
+  "category": "favorites",
+  "tags": ["view like", "preview like", "watch like", "visible like", "view love", "preview love"],
+  "shapes": [{ "part": "heart" }, { "part": "badge-eye" }]
+}

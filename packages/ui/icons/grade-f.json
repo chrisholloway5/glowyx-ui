@@ -1,0 +1,11 @@
+{
+  "id": "grade-f",
+  "title": "Grade F",
+  "category": "education",
+  "tags": ["failed", "bad mark", "test", "result"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 2.25, 16.5, 19.5, 3] },
+    { "role": "cut", "letters": ["F", 12, 5.75, 7.5] },
+    { "role": "cut", "line": [7.5, 17.25, 16.5, 17.25] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "banknote-clock",
+  "title": "Banknote with clock",
+  "category": "payments",
+  "tags": [
+    "cash history",
+    "recent cash",
+    "scheduled cash",
+    "cash time",
+    "bill history",
+    "recent bill"
+  ],
+  "shapes": [{ "part": "banknote" }, { "part": "badge-clock" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "bookmark-off",
+  "title": "Bookmark off",
+  "category": "favorites",
+  "tags": [
+    "no saved item",
+    "saved item disabled",
+    "turn off saved item",
+    "without saved item",
+    "no reading list",
+    "reading list disabled"
+  ],
+  "shapes": [{ "part": "bookmark" }, { "part": "slash" }]
+}

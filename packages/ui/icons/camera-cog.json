@@ -1,0 +1,14 @@
+{
+  "id": "camera-cog",
+  "title": "Camera settings",
+  "category": "photography",
+  "tags": [
+    "photo camera settings",
+    "configure photo camera",
+    "manage photo camera",
+    "photo camera options",
+    "photos settings",
+    "configure photos"
+  ],
+  "shapes": [{ "part": "camera" }, { "part": "badge-gear" }]
+}

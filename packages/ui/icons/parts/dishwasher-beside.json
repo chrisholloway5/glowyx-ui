@@ -1,0 +1,9 @@
+{
+  "title": "Dishwasher with its handle at the left, for a badge above",
+  "shapes": [
+    { "role": "body", "rect": [3.75, 2.25, 16.5, 19.5, 3] },
+    { "role": "cut", "line": [6.75, 5.25, 9.75, 5.25] },
+    { "role": "cut", "circle": [10, 14.25, 3.25] },
+    { "role": "cut", "arc": [14, 14.25, 3.25, -65, 65] }
+  ]
+}

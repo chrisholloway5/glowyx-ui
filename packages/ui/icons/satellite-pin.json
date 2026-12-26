@@ -1,0 +1,14 @@
+{
+  "id": "satellite-pin",
+  "title": "Satellite with map pin",
+  "category": "space",
+  "tags": [
+    "satellite location",
+    "satellite place",
+    "nearby satellite",
+    "track satellite",
+    "orbit location",
+    "orbit place"
+  ],
+  "shapes": [{ "part": "satellite-beside" }, { "part": "badge-pin" }]
+}

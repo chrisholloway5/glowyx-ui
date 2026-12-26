@@ -1,0 +1,10 @@
+{
+  "id": "warning-flame",
+  "title": "Flammable",
+  "category": "status",
+  "tags": ["fire hazard", "burns", "danger of fire", "chemical"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "part": "badge-flame", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

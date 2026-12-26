@@ -1,0 +1,14 @@
+{
+  "id": "warehouse-check",
+  "title": "Warehouse with check",
+  "category": "logistics",
+  "tags": [
+    "warehouse done",
+    "approved warehouse",
+    "confirmed warehouse",
+    "warehouse complete",
+    "stock done",
+    "approved stock"
+  ],
+  "shapes": [{ "part": "warehouse" }, { "part": "badge-check" }]
+}

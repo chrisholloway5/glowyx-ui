@@ -1,0 +1,17 @@
+{
+  "id": "hexagon-globe",
+  "title": "Hexagon with globe",
+  "category": "shapes",
+  "tags": [
+    "hexagon online",
+    "public hexagon",
+    "world hexagon",
+    "hexagon language",
+    "block online",
+    "public block"
+  ],
+  "shapes": [
+    { "part": "hexagon" },
+    { "part": "badge-globe", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

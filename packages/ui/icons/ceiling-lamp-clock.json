@@ -1,0 +1,17 @@
+{
+  "id": "ceiling-lamp-clock",
+  "title": "Ceiling lamp with clock",
+  "category": "furniture",
+  "tags": [
+    "light history",
+    "recent light",
+    "scheduled light",
+    "light time",
+    "lamp history",
+    "recent lamp"
+  ],
+  "shapes": [
+    { "part": "ceiling-lamp-beside" },
+    { "part": "badge-clock", "clear": 0, "move": [-6.75, 0] }
+  ]
+}

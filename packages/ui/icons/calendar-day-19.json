@@ -1,0 +1,7 @@
+{
+  "id": "calendar-day-19",
+  "title": "19th of the month",
+  "category": "time",
+  "tags": ["19", "day 19", "date 19", "19th day"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["19", 12, 12.75] }]
+}

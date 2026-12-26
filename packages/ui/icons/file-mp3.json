@@ -1,0 +1,7 @@
+{
+  "id": "file-mp3",
+  "title": "MP3 file",
+  "category": "files",
+  "tags": ["song", "sound", "audio format", "listen"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["MP3", 12, 14.25] }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "palette-pencil",
+  "title": "Palette edit",
+  "category": "design",
+  "tags": [
+    "edit colors",
+    "change colors",
+    "rename colors",
+    "write colors",
+    "edit theme",
+    "change theme"
+  ],
+  "shapes": [{ "part": "palette" }, { "part": "badge-pencil" }]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "plant-heat-exchanger",
+  "title": "Heat exchanger",
+  "category": "manufacturing",
+  "tags": ["warm and cool", "process plant", "piping diagram", "machine", "flow"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    {
+      "role": "cut",
+      "points": [[2.25, 12], [6.75, 12], [9.75, 6.75], [14.25, 17.25], [17.25, 12], [21.75, 12]]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "bug-check",
+  "title": "Bug with check",
+  "category": "development",
+  "tags": [
+    "bug done",
+    "approved bug",
+    "confirmed bug",
+    "bug complete",
+    "defect done",
+    "approved defect"
+  ],
+  "shapes": [{ "part": "bug" }, { "part": "badge-check" }]
+}

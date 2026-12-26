@@ -1,0 +1,14 @@
+{
+  "id": "wallet-dollar",
+  "title": "Wallet with dollar sign",
+  "category": "payments",
+  "tags": [
+    "purse price",
+    "purse cost",
+    "paid purse",
+    "purse payment",
+    "balance price",
+    "balance cost"
+  ],
+  "shapes": [{ "part": "wallet-beside" }, { "part": "badge-dollar" }]
+}

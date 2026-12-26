@@ -1,0 +1,7 @@
+{
+  "title": "Flat ceiling lamp, for a badge under it",
+  "shapes": [
+    { "role": "line", "line": [12, 2.25, 12, 5.25] },
+    { "role": "body", "path": "M2.25 12.75a9.75 7.5 0 0 1 19.5 0z" }
+  ]
+}

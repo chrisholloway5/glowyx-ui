@@ -1,0 +1,14 @@
+{
+  "id": "coupon-mail",
+  "title": "Coupon with envelope",
+  "category": "offers",
+  "tags": [
+    "voucher by mail",
+    "email voucher",
+    "voucher newsletter",
+    "send voucher by post",
+    "promo code by mail",
+    "email promo code"
+  ],
+  "shapes": [{ "part": "coupon-beside" }, { "part": "badge-mail" }]
+}

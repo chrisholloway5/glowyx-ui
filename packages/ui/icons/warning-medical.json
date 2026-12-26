@@ -1,0 +1,10 @@
+{
+  "id": "warning-medical",
+  "title": "Health warning",
+  "category": "status",
+  "tags": ["risk", "side effects", "hospital", "disease"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "part": "badge-medical", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

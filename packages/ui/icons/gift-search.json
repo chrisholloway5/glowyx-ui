@@ -1,0 +1,14 @@
+{
+  "id": "gift-search",
+  "title": "Gift search",
+  "category": "offers",
+  "tags": [
+    "find present",
+    "look for present",
+    "browse present",
+    "present lookup",
+    "find gift",
+    "look for gift"
+  ],
+  "shapes": [{ "part": "gift" }, { "part": "badge-search" }]
+}

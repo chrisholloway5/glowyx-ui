@@ -1,0 +1,14 @@
+{
+  "id": "contract-medical",
+  "title": "Contract with medical cross",
+  "category": "business",
+  "tags": [
+    "medical agreement",
+    "health agreement",
+    "agreement for patients",
+    "emergency agreement",
+    "medical contract",
+    "health contract"
+  ],
+  "shapes": [{ "part": "contract" }, { "part": "badge-medical" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "cloud-search",
+  "title": "Cloud search",
+  "category": "cloud",
+  "tags": [
+    "find hosting",
+    "look for hosting",
+    "browse hosting",
+    "hosting lookup",
+    "find online storage",
+    "look for online storage"
+  ],
+  "shapes": [{ "part": "cloud" }, { "part": "badge-search" }]
+}

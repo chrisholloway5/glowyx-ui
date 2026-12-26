@@ -1,0 +1,14 @@
+{
+  "id": "thermometer-up",
+  "title": "Thermometer with arrow up",
+  "category": "medicine",
+  "tags": [
+    "upload temperature",
+    "temperature up",
+    "send temperature",
+    "raise temperature",
+    "upload fever",
+    "fever up"
+  ],
+  "shapes": [{ "part": "thermometer" }, { "part": "badge-arrow-up" }]
+}

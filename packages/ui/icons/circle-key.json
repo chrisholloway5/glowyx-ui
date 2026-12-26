@@ -1,0 +1,17 @@
+{
+  "id": "circle-key",
+  "title": "Circle with key",
+  "category": "shapes",
+  "tags": [
+    "round access",
+    "round permission",
+    "unlock round",
+    "round credentials",
+    "circle access",
+    "circle permission"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-key", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

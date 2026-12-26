@@ -1,0 +1,17 @@
+{
+  "id": "square-bookmark",
+  "title": "Square with ribbon",
+  "category": "shapes",
+  "tags": [
+    "saved box",
+    "bookmark box",
+    "keep box",
+    "box for later",
+    "saved square",
+    "bookmark square"
+  ],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-bookmark", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

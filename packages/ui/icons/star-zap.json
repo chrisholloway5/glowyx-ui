@@ -1,0 +1,14 @@
+{
+  "id": "star-zap",
+  "title": "Star with bolt",
+  "category": "favorites",
+  "tags": [
+    "fast favorite",
+    "instant favorite",
+    "favorite power",
+    "favorite automation",
+    "fast rating",
+    "instant rating"
+  ],
+  "shapes": [{ "part": "star" }, { "part": "badge-bolt" }]
+}

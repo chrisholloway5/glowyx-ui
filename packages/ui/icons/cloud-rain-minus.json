@@ -1,0 +1,14 @@
+{
+  "id": "cloud-rain-minus",
+  "title": "Rain cloud with minus",
+  "category": "weather",
+  "tags": [
+    "remove rain",
+    "take away rain",
+    "fewer rain",
+    "less rain",
+    "remove shower",
+    "take away shower"
+  ],
+  "shapes": [{ "part": "cloud-rain" }, { "part": "badge-minus" }]
+}

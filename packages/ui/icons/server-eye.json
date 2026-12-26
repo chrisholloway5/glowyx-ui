@@ -1,0 +1,14 @@
+{
+  "id": "server-eye",
+  "title": "Server with eye",
+  "category": "cloud",
+  "tags": [
+    "view host",
+    "preview host",
+    "watch host",
+    "visible host",
+    "view machine",
+    "preview machine"
+  ],
+  "shapes": [{ "part": "server" }, { "part": "badge-eye" }]
+}

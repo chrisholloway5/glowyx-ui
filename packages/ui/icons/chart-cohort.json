@@ -1,0 +1,18 @@
+{
+  "id": "chart-cohort",
+  "title": "Cohort chart",
+  "category": "charts",
+  "tags": ["retention", "chart", "data", "statistics", "report"],
+  "shapes": [
+    { "role": "dot", "rect": [2.25, 2.25, 3.75, 3.75, 0.75] },
+    { "role": "dot", "rect": [7.5, 2.25, 3.75, 3.75, 0.75] },
+    { "role": "dot", "rect": [12.75, 2.25, 3.75, 3.75, 0.75] },
+    { "role": "dot", "rect": [18, 2.25, 3.75, 3.75, 0.75] },
+    { "role": "dot", "rect": [2.25, 7.5, 3.75, 3.75, 0.75] },
+    { "role": "dot", "rect": [7.5, 7.5, 3.75, 3.75, 0.75] },
+    { "role": "dot", "rect": [12.75, 7.5, 3.75, 3.75, 0.75] },
+    { "role": "dot", "rect": [2.25, 12.75, 3.75, 3.75, 0.75] },
+    { "role": "dot", "rect": [7.5, 12.75, 3.75, 3.75, 0.75] },
+    { "role": "dot", "rect": [2.25, 18, 3.75, 3.75, 0.75] }
+  ]
+}

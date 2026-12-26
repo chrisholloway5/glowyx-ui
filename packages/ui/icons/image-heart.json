@@ -1,0 +1,14 @@
+{
+  "id": "image-heart",
+  "title": "Image with heart",
+  "category": "photography",
+  "tags": [
+    "loved photo",
+    "liked photo",
+    "photo wishlist",
+    "health photo",
+    "loved picture",
+    "liked picture"
+  ],
+  "shapes": [{ "part": "image" }, { "part": "badge-heart" }]
+}

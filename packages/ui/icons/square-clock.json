@@ -1,0 +1,17 @@
+{
+  "id": "square-clock",
+  "title": "Square with clock",
+  "category": "shapes",
+  "tags": [
+    "box history",
+    "recent box",
+    "scheduled box",
+    "box time",
+    "square history",
+    "recent square"
+  ],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-clock", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "house-flag",
+  "title": "House with flag",
+  "category": "home",
+  "tags": [
+    "report home",
+    "mark home",
+    "flagged home",
+    "important home",
+    "report property",
+    "mark property"
+  ],
+  "shapes": [{ "part": "home-beside" }, { "part": "badge-flag" }]
+}

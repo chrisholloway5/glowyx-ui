@@ -1,0 +1,15 @@
+{
+  "id": "arrow-zigzag",
+  "title": "Zigzag arrow",
+  "category": "arrows",
+  "tags": ["jagged", "bounce", "direction", "path"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[2.25, 15.75], [6, 8.25], [10.5, 15.75], [12.75, 12], [21.75, 12]],
+      "r": 0.75
+    },
+    { "role": "line", "points": [[17.25, 7.5], [21.75, 12], [17.25, 16.5]] }
+  ]
+}

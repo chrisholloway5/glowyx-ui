@@ -1,0 +1,14 @@
+{
+  "id": "window-stop",
+  "title": "Window with stop",
+  "category": "interface",
+  "tags": [
+    "stop browser window",
+    "end browser window",
+    "halt browser window",
+    "browser window ended",
+    "stop program",
+    "end program"
+  ],
+  "shapes": [{ "part": "window" }, { "part": "badge-stop", "inside": true, "move": [-6.75, -4.5] }]
+}

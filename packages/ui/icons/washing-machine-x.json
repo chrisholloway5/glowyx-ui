@@ -1,0 +1,17 @@
+{
+  "id": "washing-machine-x",
+  "title": "Washing machine with cross",
+  "category": "appliances",
+  "tags": [
+    "delete washer",
+    "cancel washer",
+    "washer failed",
+    "close washer",
+    "delete laundry",
+    "cancel laundry"
+  ],
+  "shapes": [
+    { "part": "washing-machine-beside" },
+    { "part": "badge-cross", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

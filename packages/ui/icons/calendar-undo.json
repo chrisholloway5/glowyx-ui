@@ -1,0 +1,15 @@
+{
+  "id": "calendar-undo",
+  "title": "Calendar with arrow back",
+  "category": "time",
+  "tags": [
+    "restore event",
+    "undo event",
+    "return event",
+    "revert event",
+    "restore date",
+    "undo date"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "calendar" }, { "part": "badge-undo" }]
+}

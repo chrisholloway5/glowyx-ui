@@ -1,0 +1,7 @@
+{
+  "id": "beer-pin",
+  "title": "Beer mug with map pin",
+  "category": "drinks",
+  "tags": ["beer location", "beer place", "nearby beer", "track beer", "pub location", "pub place"],
+  "shapes": [{ "part": "beer-beside" }, { "part": "badge-pin" }]
+}

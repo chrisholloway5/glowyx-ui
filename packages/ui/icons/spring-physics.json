@@ -1,0 +1,24 @@
+{
+  "id": "spring-physics",
+  "title": "Elastic spring",
+  "category": "science",
+  "tags": ["elastic", "coil", "bounce", "force"],
+  "shapes": [
+    { "role": "line", "line": [6, 2.25, 18, 2.25] },
+    { "role": "line", "line": [6, 21.75, 18, 21.75] },
+    {
+      "role": "line",
+      "points": [
+        [12, 2.25],
+        [12, 4.5],
+        [7.5, 6],
+        [16.5, 9],
+        [7.5, 12],
+        [16.5, 15],
+        [7.5, 18],
+        [12, 19.5],
+        [12, 21.75]
+      ]
+    }
+  ]
+}

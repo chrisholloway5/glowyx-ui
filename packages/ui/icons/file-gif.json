@@ -1,0 +1,7 @@
+{
+  "id": "file-gif",
+  "title": "GIF file",
+  "category": "files",
+  "tags": ["animation", "picture", "loop", "web"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["GIF", 12, 14.25] }]
+}

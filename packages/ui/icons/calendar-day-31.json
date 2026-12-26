@@ -1,0 +1,7 @@
+{
+  "id": "calendar-day-31",
+  "title": "31st of the month",
+  "category": "time",
+  "tags": ["31", "day 31", "date 31", "31st day"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["31", 12, 12.75] }]
+}

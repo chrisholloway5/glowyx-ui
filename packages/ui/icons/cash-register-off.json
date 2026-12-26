@@ -1,0 +1,14 @@
+{
+  "id": "cash-register-off",
+  "title": "Cash register off",
+  "category": "payments",
+  "tags": [
+    "no checkout",
+    "checkout disabled",
+    "turn off checkout",
+    "without checkout",
+    "no till",
+    "till disabled"
+  ],
+  "shapes": [{ "part": "cash-register" }, { "part": "slash" }]
+}

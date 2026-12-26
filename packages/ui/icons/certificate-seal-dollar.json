@@ -1,0 +1,14 @@
+{
+  "id": "certificate-seal-dollar",
+  "title": "Seal with dollar sign",
+  "category": "law",
+  "tags": [
+    "award price",
+    "award cost",
+    "paid award",
+    "award payment",
+    "quality mark price",
+    "quality mark cost"
+  ],
+  "shapes": [{ "part": "rosette" }, { "part": "badge-dollar", "inside": true, "move": [-6.75, -9] }]
+}

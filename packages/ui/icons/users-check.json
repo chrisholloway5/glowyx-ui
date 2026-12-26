@@ -1,0 +1,18 @@
+{
+  "id": "users-check",
+  "title": "Users with check",
+  "category": "people",
+  "tags": [
+    "people done",
+    "approved people",
+    "confirmed people",
+    "people complete",
+    "team done",
+    "approved team"
+  ],
+  "shapes": [
+    { "part": "user-beside", "move": [6, 0] },
+    { "part": "user-beside", "clear": 1.5 },
+    { "part": "badge-check" }
+  ]
+}

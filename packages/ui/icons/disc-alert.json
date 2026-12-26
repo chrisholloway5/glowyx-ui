@@ -1,0 +1,14 @@
+{
+  "id": "disc-alert",
+  "title": "Disc with alert",
+  "category": "audio",
+  "tags": [
+    "record warning",
+    "record problem",
+    "record error",
+    "check record",
+    "album warning",
+    "album problem"
+  ],
+  "shapes": [{ "part": "record" }, { "part": "badge-alert" }]
+}

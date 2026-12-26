@@ -1,0 +1,7 @@
+{
+  "id": "language-cs",
+  "title": "Czech",
+  "category": "letters",
+  "tags": ["cs", "language", "czechia", "cestina", "slavic"],
+  "shapes": [{ "part": "bubble-word" }, { "role": "cut", "letters": ["CS", 12, 7.5] }]
+}

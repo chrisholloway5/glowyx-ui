@@ -1,0 +1,8 @@
+{
+  "id": "robot-vacuum",
+  "title": "Robot vacuum",
+  "category": "cleaning",
+  "names": ["robot vacuum", "cleaner"],
+  "shapes": [{ "part": "robot-vacuum" }],
+  "badges": ["plus", "check", "x", "alert", "stop", "cog", "home", "clock", "pin", "wifi", "drop"]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "energy-meter-home",
+  "title": "Energy meter with house",
+  "category": "energy",
+  "tags": [
+    "home electricity meter",
+    "electricity meter at home",
+    "household electricity meter",
+    "house electricity meter",
+    "home consumption",
+    "consumption at home"
+  ],
+  "shapes": [{ "part": "energy-meter-beside" }, { "part": "badge-home" }]
+}

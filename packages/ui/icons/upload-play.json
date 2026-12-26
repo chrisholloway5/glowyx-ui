@@ -1,0 +1,14 @@
+{
+  "id": "upload-play",
+  "title": "Upload with play",
+  "category": "interface",
+  "tags": [
+    "start upload",
+    "run upload",
+    "play upload",
+    "resume upload",
+    "start send file",
+    "run send file"
+  ],
+  "shapes": [{ "part": "upload" }, { "part": "badge-play" }]
+}

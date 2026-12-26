@@ -1,0 +1,14 @@
+{
+  "id": "camera-eye",
+  "title": "Camera with eye",
+  "category": "photography",
+  "tags": [
+    "view photo camera",
+    "preview photo camera",
+    "watch photo camera",
+    "visible photo camera",
+    "view photos",
+    "preview photos"
+  ],
+  "shapes": [{ "part": "camera" }, { "part": "badge-eye" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "flask-plus",
+  "title": "Flask with plus",
+  "category": "science",
+  "tags": [
+    "add experiment",
+    "new experiment",
+    "create experiment",
+    "extra experiment",
+    "add laboratory",
+    "new laboratory"
+  ],
+  "shapes": [{ "part": "flask-beside" }, { "part": "badge-plus" }]
+}

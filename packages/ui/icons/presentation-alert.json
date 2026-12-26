@@ -1,0 +1,14 @@
+{
+  "id": "presentation-alert",
+  "title": "Presentation with alert",
+  "category": "work",
+  "tags": [
+    "slides warning",
+    "slides problem",
+    "slides error",
+    "check slides",
+    "pitch warning",
+    "pitch problem"
+  ],
+  "shapes": [{ "part": "board" }, { "part": "badge-alert", "inside": true, "move": [-6.75, -9] }]
+}

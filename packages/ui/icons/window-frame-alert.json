@@ -1,0 +1,14 @@
+{
+  "id": "window-frame-alert",
+  "title": "Window frame with alert",
+  "category": "buildings",
+  "tags": [
+    "window warning",
+    "window problem",
+    "window error",
+    "check window",
+    "glazing warning",
+    "glazing problem"
+  ],
+  "shapes": [{ "part": "window-frame" }, { "part": "badge-alert" }]
+}

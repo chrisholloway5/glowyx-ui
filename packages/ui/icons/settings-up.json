@@ -1,0 +1,14 @@
+{
+  "id": "settings-up",
+  "title": "Settings with arrow up",
+  "category": "interface",
+  "tags": [
+    "upload preferences",
+    "preferences up",
+    "send preferences",
+    "raise preferences",
+    "upload options",
+    "options up"
+  ],
+  "shapes": [{ "part": "settings" }, { "part": "badge-arrow-up" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "package-sparkle",
+  "title": "Package with spark",
+  "category": "logistics",
+  "tags": [
+    "parcel with ai",
+    "generate parcel",
+    "smart parcel",
+    "magic parcel",
+    "box with ai",
+    "generate box"
+  ],
+  "shapes": [{ "part": "package" }, { "part": "badge-sparkle" }]
+}

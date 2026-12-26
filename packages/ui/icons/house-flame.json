@@ -1,0 +1,14 @@
+{
+  "id": "house-flame",
+  "title": "House with flame",
+  "category": "home",
+  "tags": [
+    "hot home",
+    "home heat",
+    "popular home",
+    "trending home",
+    "hot property",
+    "property heat"
+  ],
+  "shapes": [{ "part": "home-beside" }, { "part": "badge-flame" }]
+}

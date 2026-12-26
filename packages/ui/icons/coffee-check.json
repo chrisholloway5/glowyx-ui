@@ -1,0 +1,14 @@
+{
+  "id": "coffee-check",
+  "title": "Coffee cup with check",
+  "category": "drinks",
+  "tags": [
+    "coffee done",
+    "approved coffee",
+    "confirmed coffee",
+    "coffee complete",
+    "hot drink done",
+    "approved hot drink"
+  ],
+  "shapes": [{ "part": "coffee-beside" }, { "part": "badge-check" }]
+}

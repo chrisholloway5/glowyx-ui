@@ -1,0 +1,15 @@
+{
+  "id": "shopping-list-check",
+  "title": "Shopping list with check",
+  "category": "commerce",
+  "tags": [
+    "shopping list done",
+    "approved shopping list",
+    "confirmed shopping list",
+    "shopping list complete",
+    "groceries done",
+    "approved groceries"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "shopping-list" }, { "part": "badge-check" }]
+}

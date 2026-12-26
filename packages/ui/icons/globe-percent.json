@@ -1,0 +1,14 @@
+{
+  "id": "globe-percent",
+  "title": "Globe with percent sign",
+  "category": "connectivity",
+  "tags": [
+    "website discount",
+    "website rate",
+    "website offer",
+    "website sale",
+    "internet discount",
+    "internet rate"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-percent" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "drive-x",
+  "title": "Drive with cross",
+  "category": "hardware",
+  "tags": [
+    "delete hard drive",
+    "cancel hard drive",
+    "hard drive failed",
+    "close hard drive",
+    "delete disk",
+    "cancel disk"
+  ],
+  "shapes": [{ "part": "drive-beside" }, { "part": "badge-cross" }]
+}

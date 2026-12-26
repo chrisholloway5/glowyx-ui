@@ -1,0 +1,7 @@
+{
+  "id": "cursor-wait",
+  "title": "Waiting cursor",
+  "category": "interface",
+  "tags": ["busy", "loading", "hourglass", "hold"],
+  "shapes": [{ "part": "cursor-beside" }, { "part": "badge-clock" }]
+}

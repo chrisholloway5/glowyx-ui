@@ -12,19 +12,40 @@ export type NameRow = readonly [
   flags: string,
 ];
 
-/** Made ready once for each list. */
-const ready = new WeakMap<readonly NameRow[], NameList>();
+/** Made ready once for each list, as far as `next`. */
+const ready = new WeakMap<readonly NameRow[], { list: NameList; next: number }>();
 
-/** The names of a list, ready to be searched. Its first call takes some milliseconds. */
-export function readyList(rows: readonly NameRow[]): NameList {
-  let list = ready.get(rows);
-  if (!list) {
-    list = new NameList(
-      rows.map(([, title, words]) => namesOf(title, words ? words.split(", ") : [])),
-    );
-    ready.set(rows, list);
+function readyTo(rows: readonly NameRow[], end: number): NameList {
+  const known = ready.get(rows) ?? { list: new NameList(), next: 0 };
+  ready.set(rows, known);
+  if (known.next < end) {
+    const more = rows.slice(known.next, end);
+    known.list.add(more.map(([, title, words]) => namesOf(title, words ? words.split(", ") : [])));
+    known.next = end;
   }
-  return list;
+  return known.list;
+}
+
+/** The names of a list, ready to be searched. Its first call takes some milliseconds for a hundred names. */
+export const readyList = (rows: readonly NameRow[]): NameList => readyTo(rows, rows.length);
+
+/** So many names take about as long as a frame. */
+const STEP = 400;
+
+/**
+ * Makes a list of thousands ready in steps, with a `pause` before each, so that keys and scrolling
+ * aren't held up. Who searches meanwhile does the rest at once. Ends early when `gone` says so.
+ */
+export async function readyInSteps(
+  rows: readonly NameRow[],
+  pause: () => Promise<void>,
+  gone: () => boolean = () => false,
+): Promise<void> {
+  for (let end = STEP; end < rows.length + STEP; end += STEP) {
+    await pause();
+    if (gone()) return;
+    readyTo(rows, Math.min(end, rows.length));
+  }
 }
 
 /**

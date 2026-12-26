@@ -1,0 +1,14 @@
+{
+  "id": "presentation-star",
+  "title": "Presentation with star",
+  "category": "work",
+  "tags": [
+    "favorite slides",
+    "featured slides",
+    "best slides",
+    "rate slides",
+    "favorite pitch",
+    "featured pitch"
+  ],
+  "shapes": [{ "part": "board" }, { "part": "badge-star", "inside": true, "move": [-6.75, -9] }]
+}

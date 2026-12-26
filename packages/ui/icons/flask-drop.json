@@ -1,0 +1,14 @@
+{
+  "id": "flask-drop",
+  "title": "Flask with drop",
+  "category": "science",
+  "tags": [
+    "experiment water",
+    "wet experiment",
+    "experiment moisture",
+    "experiment liquid",
+    "laboratory water",
+    "wet laboratory"
+  ],
+  "shapes": [{ "part": "flask-beside" }, { "part": "badge-drop" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "bag-eye",
+  "title": "Shopping bag with eye",
+  "category": "commerce",
+  "tags": [
+    "view purchase",
+    "preview purchase",
+    "watch purchase",
+    "visible purchase",
+    "view order",
+    "preview order"
+  ],
+  "shapes": [{ "part": "bag" }, { "part": "badge-eye" }]
+}

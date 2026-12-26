@@ -1,0 +1,17 @@
+{
+  "id": "circle-bell",
+  "title": "Circle with bell",
+  "category": "shapes",
+  "tags": [
+    "round reminder",
+    "round notification",
+    "round alarm",
+    "notify about round",
+    "circle reminder",
+    "circle notification"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-bell", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

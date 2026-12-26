@@ -1,0 +1,14 @@
+{
+  "id": "laptop-search",
+  "title": "Laptop search",
+  "category": "devices",
+  "tags": [
+    "find notebook computer",
+    "look for notebook computer",
+    "browse notebook computer",
+    "notebook computer lookup",
+    "find computer",
+    "look for computer"
+  ],
+  "shapes": [{ "part": "laptop" }, { "part": "badge-search", "inside": true, "move": [-6.75, -9] }]
+}

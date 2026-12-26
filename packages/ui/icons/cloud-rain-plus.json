@@ -1,0 +1,7 @@
+{
+  "id": "cloud-rain-plus",
+  "title": "Rain cloud with plus",
+  "category": "weather",
+  "tags": ["add rain", "new rain", "create rain", "extra rain", "add shower", "new shower"],
+  "shapes": [{ "part": "cloud-rain" }, { "part": "badge-plus" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "crown-minus",
+  "title": "Crown with minus",
+  "category": "favorites",
+  "tags": [
+    "remove crown",
+    "take away crown",
+    "fewer crown",
+    "less crown",
+    "remove premium",
+    "take away premium"
+  ],
+  "shapes": [{ "part": "crown" }, { "part": "badge-minus" }]
+}

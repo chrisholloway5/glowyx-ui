@@ -1,0 +1,17 @@
+{
+  "id": "map-pin-wrench",
+  "title": "Map pin with wrench",
+  "category": "maps",
+  "tags": [
+    "repair location",
+    "fix location",
+    "location maintenance",
+    "service location",
+    "repair place",
+    "fix place"
+  ],
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-wrench", "inside": true, "scale": 1.25, "move": [-6.75, -8.25] }
+  ]
+}

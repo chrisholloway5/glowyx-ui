@@ -1,7 +1,7 @@
 {
   "id": "crib",
   "title": "Crib",
-  "category": "home",
+  "category": "furniture",
   "tags": ["cot", "nursery", "baby", "bedroom"],
   "allow": {
     "pixels": "the bars stand evenly between the posts"

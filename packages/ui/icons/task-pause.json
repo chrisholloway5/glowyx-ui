@@ -1,0 +1,14 @@
+{
+  "id": "task-pause",
+  "title": "Task with pause",
+  "category": "work",
+  "tags": [
+    "pause task",
+    "task on hold",
+    "hold task",
+    "suspended task",
+    "pause to-do",
+    "to-do on hold"
+  ],
+  "shapes": [{ "part": "task" }, { "part": "badge-pause" }]
+}

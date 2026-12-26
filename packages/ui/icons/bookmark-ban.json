@@ -1,0 +1,14 @@
+{
+  "id": "bookmark-ban",
+  "title": "Bookmark with stop sign",
+  "category": "favorites",
+  "tags": [
+    "blocked saved item",
+    "no saved item",
+    "forbidden saved item",
+    "not allowed saved item",
+    "blocked reading list",
+    "no reading list"
+  ],
+  "shapes": [{ "part": "bookmark" }, { "part": "badge-ban", "inside": true, "move": [-6.75, -9] }]
+}

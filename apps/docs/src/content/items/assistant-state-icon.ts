@@ -24,7 +24,7 @@ export default {
   title: "Assistant State Icon",
   description: "One sign for an assistant that rests, listens, thinks, speaks or needs you.",
   category: "icons",
-  keywords: ["ai", "chatbot", "agent", "voice", "listening", "thinking", "status", "spark"],
+  keywords: ["ai", "agent", "voice", "listening", "thinking", "status", "spark"],
   imports: ["AssistantStateIcon"],
   usage:
     'export function AssistantLine({ isBusy }: { isBusy: boolean }) {\n  return (\n    <p role="status" className="flex items-center gap-2">\n      <AssistantStateIcon state={isBusy ? "thinking" : "idle"} />\n      {isBusy ? "Thinking" : "Ready"}\n    </p>\n  );\n}',

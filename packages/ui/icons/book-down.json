@@ -1,0 +1,14 @@
+{
+  "id": "book-down",
+  "title": "Book with arrow down",
+  "category": "education",
+  "tags": [
+    "download book",
+    "book down",
+    "save book",
+    "lower book",
+    "download manual",
+    "manual down"
+  ],
+  "shapes": [{ "part": "book" }, { "part": "badge-arrow-down" }]
+}

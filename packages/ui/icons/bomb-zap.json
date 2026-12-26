@@ -1,0 +1,14 @@
+{
+  "id": "bomb-zap",
+  "title": "Bomb with bolt",
+  "category": "games",
+  "tags": [
+    "fast bomb",
+    "instant bomb",
+    "bomb power",
+    "bomb automation",
+    "fast explosion",
+    "instant explosion"
+  ],
+  "shapes": [{ "part": "bomb" }, { "part": "badge-bolt" }]
+}

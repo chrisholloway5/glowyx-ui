@@ -1,0 +1,13 @@
+{
+  "id": "combobox",
+  "title": "Combobox",
+  "category": "interface",
+  "tags": ["select", "type to filter", "dropdown", "form"],
+  "mirror": true,
+  "shapes": [
+    { "role": "body", "rect": [2.25, 3.75, 19.5, 7.5, 2.25] },
+    { "role": "cut", "points": [[14.25, 6.5], [16.25, 8.5], [18.25, 6.5]] },
+    { "role": "line", "line": [3.75, 15.75, 20.25, 15.75] },
+    { "role": "line", "line": [3.75, 20.25, 14.25, 20.25] }
+  ]
+}

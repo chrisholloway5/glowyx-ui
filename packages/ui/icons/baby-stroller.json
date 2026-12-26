@@ -1,0 +1,16 @@
+{
+  "id": "baby-stroller",
+  "title": "Baby stroller",
+  "category": "people",
+  "tags": ["buggy", "pushchair", "walk", "toddler"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M3.75 11.25a7.5 7.5 0 0 1 7.5-7.5v7.5h9a4.5 4.5 0 0 1-4.5 4.5h-7.5a4.5 4.5 0 0 1-4.5-4.5z"
+    },
+    { "role": "line", "points": [[20.25, 11.25], [21.75, 6.75, 1.5], [18.75, 5.25]] },
+    { "role": "body", "circle": [8.25, 20.25, 1.5] },
+    { "role": "body", "circle": [15.75, 20.25, 1.5] }
+  ]
+}

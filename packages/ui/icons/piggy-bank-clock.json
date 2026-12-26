@@ -1,0 +1,15 @@
+{
+  "id": "piggy-bank-clock",
+  "title": "Piggy bank with clock",
+  "category": "payments",
+  "tags": [
+    "savings history",
+    "recent savings",
+    "scheduled savings",
+    "savings time",
+    "money box history",
+    "recent money box"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "piggy-bank", "flip": "x" }, { "part": "badge-clock" }]
+}

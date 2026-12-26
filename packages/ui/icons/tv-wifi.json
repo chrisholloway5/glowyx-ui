@@ -1,0 +1,14 @@
+{
+  "id": "tv-wifi",
+  "title": "Television with wireless signal",
+  "category": "video",
+  "tags": [
+    "wireless television",
+    "connected television",
+    "smart television",
+    "television online",
+    "wireless tv set",
+    "connected tv set"
+  ],
+  "shapes": [{ "part": "tv" }, { "part": "badge-wifi", "inside": true, "move": [-9, -4.5] }]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "code-plus",
+  "title": "Code with plus",
+  "category": "development",
+  "tags": ["add code", "new code", "create code", "extra code", "add source", "new source"],
+  "shapes": [{ "part": "code-beside" }, { "part": "badge-plus" }]
+}

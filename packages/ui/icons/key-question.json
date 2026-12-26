@@ -1,0 +1,14 @@
+{
+  "id": "key-question",
+  "title": "Key with question mark",
+  "category": "security",
+  "tags": [
+    "access key help",
+    "unknown access key",
+    "access key missing",
+    "which access key",
+    "credential help",
+    "unknown credential"
+  ],
+  "shapes": [{ "part": "key-beside" }, { "part": "badge-question" }]
+}

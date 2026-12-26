@@ -1,0 +1,12 @@
+{
+  "id": "toggle-group",
+  "title": "Toggle group",
+  "category": "interface",
+  "tags": ["segmented control", "options", "view", "choose"],
+  "shapes": [
+    { "part": "field" },
+    { "role": "dot", "rect": [8.25, 6.75, 7.5, 10.5, 0], "only": "lines" },
+    { "role": "hole", "rect": [3.75, 8.25, 4.5, 7.5, 1.5], "only": "solid" },
+    { "role": "hole", "rect": [15.75, 8.25, 4.5, 7.5, 1.5], "only": "solid" }
+  ]
+}

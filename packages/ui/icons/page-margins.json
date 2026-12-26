@@ -1,0 +1,7 @@
+{
+  "id": "page-margins",
+  "title": "Page margins",
+  "category": "text",
+  "tags": ["print", "layout", "document", "edges"],
+  "shapes": [{ "part": "page" }, { "role": "dot", "rect": [9, 6, 6, 12, 0.75] }]
+}

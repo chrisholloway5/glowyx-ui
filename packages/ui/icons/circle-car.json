@@ -1,0 +1,17 @@
+{
+  "id": "circle-car",
+  "title": "Circle with car",
+  "category": "shapes",
+  "tags": [
+    "round by car",
+    "round for drivers",
+    "car round",
+    "round ride",
+    "circle by car",
+    "circle for drivers"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-car", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

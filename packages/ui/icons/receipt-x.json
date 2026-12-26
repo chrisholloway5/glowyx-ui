@@ -1,0 +1,14 @@
+{
+  "id": "receipt-x",
+  "title": "Receipt with cross",
+  "category": "billing",
+  "tags": [
+    "delete receipt",
+    "cancel receipt",
+    "receipt failed",
+    "close receipt",
+    "delete proof of purchase",
+    "cancel proof of purchase"
+  ],
+  "shapes": [{ "part": "receipt" }, { "part": "badge-cross" }]
+}

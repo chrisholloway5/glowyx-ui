@@ -1,0 +1,14 @@
+{
+  "id": "tag-flame",
+  "title": "Tag with flame",
+  "category": "offers",
+  "tags": [
+    "hot label",
+    "label heat",
+    "popular label",
+    "trending label",
+    "hot price tag",
+    "price tag heat"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "badge-flame" }]
+}

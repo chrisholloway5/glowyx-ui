@@ -1,0 +1,7 @@
+{
+  "id": "road-plus",
+  "title": "Road with plus",
+  "category": "roads",
+  "tags": ["add road", "new road", "create road", "extra road", "add street", "new street"],
+  "shapes": [{ "part": "road" }, { "part": "badge-plus" }]
+}

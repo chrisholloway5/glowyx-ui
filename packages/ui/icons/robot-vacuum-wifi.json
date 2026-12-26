@@ -1,0 +1,14 @@
+{
+  "id": "robot-vacuum-wifi",
+  "title": "Robot vacuum with wireless signal",
+  "category": "cleaning",
+  "tags": [
+    "wireless robot vacuum",
+    "connected robot vacuum",
+    "smart robot vacuum",
+    "robot vacuum online",
+    "wireless cleaner",
+    "connected cleaner"
+  ],
+  "shapes": [{ "part": "robot-vacuum" }, { "part": "badge-wifi" }]
+}

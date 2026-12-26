@@ -1,0 +1,14 @@
+{
+  "id": "train-x",
+  "title": "Train with cross",
+  "category": "rail",
+  "tags": [
+    "delete train",
+    "cancel train",
+    "train failed",
+    "close train",
+    "delete railway",
+    "cancel railway"
+  ],
+  "shapes": [{ "part": "train" }, { "part": "badge-cross" }]
+}

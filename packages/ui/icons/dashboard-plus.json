@@ -1,0 +1,14 @@
+{
+  "id": "dashboard-plus",
+  "title": "Dashboard with plus",
+  "category": "layout",
+  "tags": [
+    "add overview",
+    "new overview",
+    "create overview",
+    "extra overview",
+    "add widgets",
+    "new widgets"
+  ],
+  "shapes": [{ "part": "dashboard" }, { "part": "badge-plus" }]
+}

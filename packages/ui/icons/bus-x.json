@@ -1,0 +1,7 @@
+{
+  "id": "bus-x",
+  "title": "Bus with cross",
+  "category": "transport",
+  "tags": ["delete bus", "cancel bus", "bus failed", "close bus", "delete coach", "cancel coach"],
+  "shapes": [{ "part": "bus" }, { "part": "badge-cross" }]
+}

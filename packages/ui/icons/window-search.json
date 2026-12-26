@@ -1,0 +1,17 @@
+{
+  "id": "window-search",
+  "title": "Window search",
+  "category": "interface",
+  "tags": [
+    "find browser window",
+    "look for browser window",
+    "browse browser window",
+    "browser window lookup",
+    "find program",
+    "look for program"
+  ],
+  "shapes": [
+    { "part": "window" },
+    { "part": "badge-search", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

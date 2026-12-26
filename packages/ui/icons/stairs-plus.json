@@ -1,0 +1,11 @@
+{
+  "id": "stairs-plus",
+  "title": "Stairs with plus",
+  "category": "buildings",
+  "tags": ["add stairs", "new stairs", "create stairs", "extra stairs", "add steps", "new steps"],
+  "mirror": true,
+  "shapes": [
+    { "part": "stairs-beside" },
+    { "part": "badge-plus", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "delivery-scooter-x",
+  "title": "Delivery scooter with cross",
+  "category": "logistics",
+  "tags": [
+    "delete courier",
+    "cancel courier",
+    "courier failed",
+    "close courier",
+    "delete food delivery",
+    "cancel food delivery"
+  ],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[2.25, 12.75], [9.75, 12.75, 1.5], [12, 15.75, 1], [13.5, 15.75, 1], [17.25, 9.75]]
+    },
+    { "role": "line", "points": [[12.75, 3.75], [15.75, 3.75, 1], [18.75, 15.75]] },
+    { "role": "body", "circle": [6.75, 18.75, 2.25], "clear": 1.5 },
+    { "role": "body", "circle": [18.75, 18.75, 2.25], "clear": 1.5 },
+    { "part": "badge-cross", "clear": 0, "move": [-12, -12] }
+  ]
+}

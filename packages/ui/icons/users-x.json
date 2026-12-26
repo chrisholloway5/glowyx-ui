@@ -1,0 +1,18 @@
+{
+  "id": "users-x",
+  "title": "Users with cross",
+  "category": "people",
+  "tags": [
+    "delete people",
+    "cancel people",
+    "people failed",
+    "close people",
+    "delete team",
+    "cancel team"
+  ],
+  "shapes": [
+    { "part": "user-beside", "move": [6, 0] },
+    { "part": "user-beside", "clear": 1.5 },
+    { "part": "badge-cross" }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "toolbox-plus",
+  "title": "Toolbox with plus",
+  "category": "tools",
+  "tags": [
+    "add toolbox",
+    "new toolbox",
+    "create toolbox",
+    "extra toolbox",
+    "add tools",
+    "new tools"
+  ],
+  "shapes": [{ "part": "toolbox" }, { "part": "badge-plus" }]
+}

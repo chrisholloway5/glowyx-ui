@@ -1,0 +1,14 @@
+{
+  "id": "satellite-x",
+  "title": "Satellite with cross",
+  "category": "space",
+  "tags": [
+    "delete satellite",
+    "cancel satellite",
+    "satellite failed",
+    "close satellite",
+    "delete orbit",
+    "cancel orbit"
+  ],
+  "shapes": [{ "part": "satellite-beside" }, { "part": "badge-cross" }]
+}

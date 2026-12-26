@@ -1,0 +1,11 @@
+{
+  "id": "math-vector",
+  "title": "Vector",
+  "category": "math",
+  "tags": ["arrow", "linear algebra", "direction", "length"],
+  "shapes": [
+    { "role": "line", "line": [5.25, 5.25, 18.75, 5.25] },
+    { "role": "line", "points": [[15.75, 2.25], [18.75, 5.25], [15.75, 8.25]] },
+    { "role": "line", "points": [[6.75, 11.25], [12, 20.25], [17.25, 11.25]] }
+  ]
+}

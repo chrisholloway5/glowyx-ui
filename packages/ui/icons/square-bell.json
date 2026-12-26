@@ -1,0 +1,17 @@
+{
+  "id": "square-bell",
+  "title": "Square with bell",
+  "category": "shapes",
+  "tags": [
+    "box reminder",
+    "box notification",
+    "box alarm",
+    "notify about box",
+    "square reminder",
+    "square notification"
+  ],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-bell", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

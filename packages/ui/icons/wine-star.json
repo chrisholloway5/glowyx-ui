@@ -1,0 +1,14 @@
+{
+  "id": "wine-star",
+  "title": "Wine glass with star",
+  "category": "drinks",
+  "tags": [
+    "favorite wine",
+    "featured wine",
+    "best wine",
+    "rate wine",
+    "favorite drink",
+    "featured drink"
+  ],
+  "shapes": [{ "part": "wine" }, { "part": "badge-star" }]
+}

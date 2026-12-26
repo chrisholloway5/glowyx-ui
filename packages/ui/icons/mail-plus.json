@@ -1,7 +1,7 @@
 {
   "id": "mail-plus",
   "title": "Mail with plus",
-  "category": "communication",
+  "category": "mail",
   "tags": ["new email", "compose", "invite", "subscribe"],
   "shapes": [
     {

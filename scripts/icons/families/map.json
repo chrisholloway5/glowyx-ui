@@ -1,0 +1,20 @@
+{
+  "id": "map",
+  "title": "Map",
+  "category": "maps",
+  "names": ["map", "area"],
+  "shapes": [{ "part": "map" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "minus",
+    "pencil",
+    "question",
+    "clock",
+    "info",
+    "user",
+    "zap"
+  ]
+}

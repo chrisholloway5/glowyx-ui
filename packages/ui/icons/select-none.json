@@ -1,0 +1,16 @@
+{
+  "id": "select-none",
+  "title": "Select none",
+  "category": "interface",
+  "tags": ["deselect", "clear selection", "unmark", "list"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[3.75, 6.75], [3.75, 3.75, 3], [6.75, 3.75]],
+      "repeat": [4, 12, 12]
+    },
+    { "role": "line", "line": [11, 3.75, 13, 3.75], "repeat": [4, 12, 12], "soft": true },
+    { "role": "line", "line": [9, 9, 15, 15] },
+    { "role": "line", "line": [15, 9, 9, 15] }
+  ]
+}

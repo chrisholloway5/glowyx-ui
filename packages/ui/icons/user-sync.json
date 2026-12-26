@@ -1,0 +1,14 @@
+{
+  "id": "user-sync",
+  "title": "User with round arrow",
+  "category": "people",
+  "tags": [
+    "refresh person",
+    "sync person",
+    "update person",
+    "renew person",
+    "refresh account",
+    "sync account"
+  ],
+  "shapes": [{ "part": "user" }, { "part": "badge-sync" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "hard-hat-check",
+  "title": "Hard hat with check",
+  "category": "construction",
+  "tags": [
+    "safety helmet done",
+    "approved safety helmet",
+    "confirmed safety helmet",
+    "safety helmet complete",
+    "construction site done",
+    "approved construction site"
+  ],
+  "shapes": [{ "part": "hard-hat" }, { "part": "badge-check" }]
+}

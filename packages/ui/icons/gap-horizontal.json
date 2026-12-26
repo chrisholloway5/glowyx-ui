@@ -1,0 +1,13 @@
+{
+  "id": "gap-horizontal",
+  "title": "Horizontal gap",
+  "category": "layout",
+  "tags": ["spacing", "between", "css layout", "distance"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 3.75, 1.5, 16.5, 0.75] },
+    { "role": "body", "rect": [20.25, 3.75, 1.5, 16.5, 0.75] },
+    { "role": "line", "line": [7.5, 12, 16.5, 12] },
+    { "role": "line", "points": [[10.5, 9], [7.5, 12], [10.5, 15]] },
+    { "role": "line", "points": [[13.5, 9], [16.5, 12], [13.5, 15]] }
+  ]
+}

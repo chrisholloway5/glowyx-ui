@@ -1,0 +1,17 @@
+{
+  "id": "circle-drop",
+  "title": "Circle with drop",
+  "category": "shapes",
+  "tags": [
+    "round water",
+    "wet round",
+    "round moisture",
+    "round liquid",
+    "circle water",
+    "wet circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-drop", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

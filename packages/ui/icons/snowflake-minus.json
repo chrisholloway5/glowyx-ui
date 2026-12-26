@@ -1,0 +1,14 @@
+{
+  "id": "snowflake-minus",
+  "title": "Snowflake with minus",
+  "category": "weather",
+  "tags": [
+    "remove snow",
+    "take away snow",
+    "fewer snow",
+    "less snow",
+    "remove freezing",
+    "take away freezing"
+  ],
+  "shapes": [{ "part": "snowflake" }, { "part": "badge-minus" }]
+}

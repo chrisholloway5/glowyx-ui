@@ -1,0 +1,14 @@
+{
+  "id": "heart-trend",
+  "title": "Heart with line going up",
+  "category": "favorites",
+  "tags": [
+    "like growth",
+    "rising like",
+    "like trend",
+    "like performance",
+    "love growth",
+    "rising love"
+  ],
+  "shapes": [{ "part": "heart" }, { "part": "badge-trend" }]
+}

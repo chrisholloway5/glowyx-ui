@@ -1,0 +1,15 @@
+{
+  "id": "file-undo",
+  "title": "File with arrow back",
+  "category": "files",
+  "tags": [
+    "restore document",
+    "undo document",
+    "return document",
+    "revert document",
+    "restore page",
+    "undo page"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "file" }, { "part": "badge-undo" }]
+}

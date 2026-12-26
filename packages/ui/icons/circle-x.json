@@ -2,7 +2,7 @@
   "id": "circle-x",
   "title": "Cross in circle",
   "category": "status",
-  "tags": ["failed", "error", "clear input", "rejected", "cancel"],
+  "tags": ["failed", "error", "clear input", "rejected", "cancel", "no stopping"],
   "shapes": [
     {
       "part": "disc"

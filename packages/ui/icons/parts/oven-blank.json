@@ -1,0 +1,10 @@
+{
+  "title": "Oven with room for a mark",
+  "shapes": [
+    { "role": "body", "rect": [3.75, 2.25, 16.5, 19.5, 3] },
+    { "role": "dot", "circle": [7.5, 5.25, 1] },
+    { "role": "dot", "circle": [12, 5.25, 1] },
+    { "role": "dot", "circle": [16.5, 5.25, 1] },
+    { "role": "cut", "line": [6.75, 9.75, 17.25, 9.75] }
+  ]
+}

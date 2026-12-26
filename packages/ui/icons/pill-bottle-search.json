@@ -1,0 +1,17 @@
+{
+  "id": "pill-bottle-search",
+  "title": "Pill bottle search",
+  "category": "medicine",
+  "tags": [
+    "find medication",
+    "look for medication",
+    "browse medication",
+    "medication lookup",
+    "find prescription",
+    "look for prescription"
+  ],
+  "shapes": [
+    { "part": "pill-bottle-blank" },
+    { "part": "badge-search", "inside": true, "scale": 1.25, "move": [-6.75, -4.5] }
+  ]
+}

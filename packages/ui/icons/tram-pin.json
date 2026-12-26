@@ -1,0 +1,14 @@
+{
+  "id": "tram-pin",
+  "title": "Tram with map pin",
+  "category": "rail",
+  "tags": [
+    "tram location",
+    "tram place",
+    "nearby tram",
+    "track tram",
+    "streetcar location",
+    "streetcar place"
+  ],
+  "shapes": [{ "part": "tram" }, { "part": "badge-pin" }]
+}

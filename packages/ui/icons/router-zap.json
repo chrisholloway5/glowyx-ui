@@ -1,0 +1,14 @@
+{
+  "id": "router-zap",
+  "title": "Router with bolt",
+  "category": "connectivity",
+  "tags": [
+    "fast router",
+    "instant router",
+    "router power",
+    "router automation",
+    "fast hotspot",
+    "instant hotspot"
+  ],
+  "shapes": [{ "part": "router" }, { "part": "badge-bolt" }]
+}

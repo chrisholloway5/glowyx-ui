@@ -1,0 +1,14 @@
+{
+  "id": "robot-check",
+  "title": "Robot with check",
+  "category": "ai",
+  "tags": [
+    "robot done",
+    "approved robot",
+    "confirmed robot",
+    "robot complete",
+    "chatbot done",
+    "approved chatbot"
+  ],
+  "shapes": [{ "part": "robot-beside" }, { "part": "badge-check" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "database-minus",
+  "title": "Database with minus",
+  "category": "data",
+  "tags": [
+    "remove records",
+    "take away records",
+    "fewer records",
+    "less records",
+    "remove storage",
+    "take away storage"
+  ],
+  "shapes": [{ "part": "database" }, { "part": "badge-minus" }]
+}

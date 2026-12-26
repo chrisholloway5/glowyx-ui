@@ -1,0 +1,15 @@
+{
+  "id": "fish-leaf",
+  "title": "Fish with leaf",
+  "category": "animals",
+  "tags": [
+    "green fish",
+    "eco fish",
+    "sustainable fish",
+    "natural fish",
+    "green seafood",
+    "eco seafood"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "fish" }, { "part": "badge-leaf" }]
+}

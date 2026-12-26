@@ -1,0 +1,12 @@
+{
+  "id": "card-diamonds-jack",
+  "title": "Jack of diamonds",
+  "category": "games",
+  "tags": ["j of diamonds", "playing card", "jack card", "diamonds", "poker"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 2.25, 16.5, 19.5, 3] },
+    { "role": "cut", "letters": ["J", 8.25, 5.25] },
+    { "part": "pip-diamond" }
+  ],
+  "allow": { "double": "The sign of the suit tells them apart." }
+}

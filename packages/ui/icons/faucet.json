@@ -1,8 +1,8 @@
 {
   "id": "faucet",
   "title": "Faucet",
-  "category": "home",
-  "tags": ["tap", "water", "sink", "plumbing", "bathroom"],
+  "category": "bathroom",
+  "tags": ["tap", "water", "sink", "plumbing", "bathroom", "water tap"],
   "shapes": [
     {
       "role": "body",
@@ -16,21 +16,9 @@
       ],
       "close": true
     },
-    {
-      "role": "line",
-      "line": [2.25, 6, 2.25, 15]
-    },
-    {
-      "role": "line",
-      "line": [9.75, 8.25, 9.75, 3.75]
-    },
-    {
-      "role": "line",
-      "line": [6.75, 3.75, 12.75, 3.75]
-    },
-    {
-      "role": "dot",
-      "path": "M18 17.25c1 1.25 2 2.25 2 3.25a2 2 0 0 1-4 0c0-1 1-2 2-3.25z"
-    }
+    { "role": "line", "line": [2.25, 6, 2.25, 15] },
+    { "role": "line", "line": [9.75, 8.25, 9.75, 3.75] },
+    { "role": "line", "line": [6.75, 3.75, 12.75, 3.75] },
+    { "role": "dot", "path": "M18 17.25c1 1.25 2 2.25 2 3.25a2 2 0 0 1-4 0c0-1 1-2 2-3.25z" }
   ]
 }

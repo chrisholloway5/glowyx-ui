@@ -1,0 +1,29 @@
+{
+  "id": "contract",
+  "title": "Contract",
+  "category": "business",
+  "names": ["agreement", "contract"],
+  "shapes": [{ "part": "contract" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "pencil",
+    "minus",
+    "question",
+    "search",
+    "sync",
+    "clock",
+    "undo",
+    "user",
+    "swap",
+    "star",
+    "home",
+    "lock",
+    "zap",
+    "share",
+    "medical",
+    "down"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "tooth-heart",
+  "title": "Tooth with heart",
+  "category": "medicine",
+  "tags": [
+    "loved dentist",
+    "liked dentist",
+    "dentist wishlist",
+    "health dentist",
+    "loved teeth",
+    "liked teeth"
+  ],
+  "shapes": [{ "part": "tooth" }, { "part": "badge-heart" }]
+}

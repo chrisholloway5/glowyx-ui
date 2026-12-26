@@ -1,0 +1,14 @@
+{
+  "id": "sun-down",
+  "title": "Sun with arrow down",
+  "category": "weather",
+  "tags": [
+    "download sun",
+    "sun down",
+    "save sun",
+    "lower sun",
+    "download daylight",
+    "daylight down"
+  ],
+  "shapes": [{ "part": "sun" }, { "part": "badge-arrow-down" }]
+}

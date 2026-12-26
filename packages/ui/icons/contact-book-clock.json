@@ -1,0 +1,14 @@
+{
+  "id": "contact-book-clock",
+  "title": "Contact book with clock",
+  "category": "people",
+  "tags": [
+    "contacts history",
+    "recent contacts",
+    "scheduled contacts",
+    "contacts time",
+    "address book history",
+    "recent address book"
+  ],
+  "shapes": [{ "part": "contact-book" }, { "part": "badge-clock" }]
+}

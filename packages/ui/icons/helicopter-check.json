@@ -1,0 +1,15 @@
+{
+  "id": "helicopter-check",
+  "title": "Helicopter with check",
+  "category": "aviation",
+  "tags": [
+    "helicopter done",
+    "approved helicopter",
+    "confirmed helicopter",
+    "helicopter complete",
+    "chopper done",
+    "approved chopper"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "helicopter-beside" }, { "part": "badge-check" }]
+}

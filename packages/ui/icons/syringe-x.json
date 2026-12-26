@@ -1,0 +1,14 @@
+{
+  "id": "syringe-x",
+  "title": "Syringe with cross",
+  "category": "medicine",
+  "tags": [
+    "delete vaccine",
+    "cancel vaccine",
+    "vaccine failed",
+    "close vaccine",
+    "delete injection",
+    "cancel injection"
+  ],
+  "shapes": [{ "part": "syringe-beside" }, { "part": "badge-cross" }]
+}

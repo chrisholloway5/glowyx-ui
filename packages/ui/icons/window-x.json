@@ -1,7 +1,7 @@
 {
   "id": "window-x",
   "title": "Window with cross",
-  "category": "layout",
+  "category": "interface",
   "tags": ["close window", "quit", "page error", "exit app"],
   "shapes": [
     {

@@ -1,0 +1,23 @@
+{
+  "id": "arrow-big-left",
+  "title": "Big arrow left",
+  "category": "arrows",
+  "tags": ["previous", "go back", "hollow", "block arrow"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [12, 2.25, 1.5],
+        [22.5, 12.75, 1.5],
+        [15.75, 12.75],
+        [15.75, 21.75, 2.25],
+        [8.25, 21.75, 2.25],
+        [8.25, 12.75],
+        [1.5, 12.75, 1.5]
+      ],
+      "close": true,
+      "turn": 270
+    }
+  ]
+}

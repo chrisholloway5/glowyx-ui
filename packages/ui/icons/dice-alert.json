@@ -1,0 +1,14 @@
+{
+  "id": "dice-alert",
+  "title": "Dice with alert",
+  "category": "games",
+  "tags": [
+    "dice warning",
+    "dice problem",
+    "dice error",
+    "check dice",
+    "chance warning",
+    "chance problem"
+  ],
+  "shapes": [{ "part": "dice" }, { "part": "badge-alert" }]
+}

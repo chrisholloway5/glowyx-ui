@@ -1,0 +1,17 @@
+{
+  "id": "shelves-check",
+  "title": "Shelves with check",
+  "category": "logistics",
+  "tags": [
+    "shelf done",
+    "approved shelf",
+    "confirmed shelf",
+    "shelf complete",
+    "stock done",
+    "approved stock"
+  ],
+  "shapes": [
+    { "part": "shelves-beside" },
+    { "part": "badge-check", "clear": 0, "move": [-1.5, -13.5] }
+  ]
+}

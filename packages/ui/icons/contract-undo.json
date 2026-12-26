@@ -1,0 +1,15 @@
+{
+  "id": "contract-undo",
+  "title": "Contract with arrow back",
+  "category": "business",
+  "tags": [
+    "restore agreement",
+    "undo agreement",
+    "return agreement",
+    "revert agreement",
+    "restore contract",
+    "undo contract"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "contract" }, { "part": "badge-undo" }]
+}

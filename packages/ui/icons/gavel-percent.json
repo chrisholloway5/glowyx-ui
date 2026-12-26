@@ -1,0 +1,17 @@
+{
+  "id": "gavel-percent",
+  "title": "Gavel with percent sign",
+  "category": "law",
+  "tags": [
+    "auction discount",
+    "auction rate",
+    "auction offer",
+    "auction sale",
+    "verdict discount",
+    "verdict rate"
+  ],
+  "shapes": [
+    { "part": "gavel" },
+    { "part": "badge-percent", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

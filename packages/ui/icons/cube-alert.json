@@ -1,0 +1,14 @@
+{
+  "id": "cube-alert",
+  "title": "Cube with alert",
+  "category": "design",
+  "tags": [
+    "3d model warning",
+    "3d model problem",
+    "3d model error",
+    "check 3d model",
+    "object warning",
+    "object problem"
+  ],
+  "shapes": [{ "part": "cube" }, { "part": "badge-alert" }]
+}

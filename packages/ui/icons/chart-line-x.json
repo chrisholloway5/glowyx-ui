@@ -1,0 +1,14 @@
+{
+  "id": "chart-line-x",
+  "title": "Line chart with cross",
+  "category": "charts",
+  "tags": [
+    "delete line chart",
+    "cancel line chart",
+    "line chart failed",
+    "close line chart",
+    "delete trend report",
+    "cancel trend report"
+  ],
+  "shapes": [{ "part": "chart-line" }, { "part": "badge-cross" }]
+}

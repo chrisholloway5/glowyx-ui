@@ -1,0 +1,14 @@
+{
+  "id": "window-code",
+  "title": "Window with angle brackets",
+  "category": "interface",
+  "tags": [
+    "browser window code",
+    "browser window source",
+    "embed browser window",
+    "developer browser window",
+    "program code",
+    "program source"
+  ],
+  "shapes": [{ "part": "window" }, { "part": "badge-code", "inside": true, "move": [-6.75, -4.5] }]
+}

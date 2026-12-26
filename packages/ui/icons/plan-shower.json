@@ -1,0 +1,14 @@
+{
+  "id": "plan-shower",
+  "title": "Shower on a plan",
+  "category": "construction",
+  "tags": ["floor plan", "architect", "bathroom", "tray"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 16.5, 1] },
+    { "role": "cut", "circle": [12, 12, 2.25] },
+    { "role": "cut", "line": [4, 4, 10.5, 10.5] },
+    { "role": "cut", "line": [20, 4, 13.5, 10.5] },
+    { "role": "cut", "line": [4, 20, 10.5, 13.5] },
+    { "role": "cut", "line": [20, 20, 13.5, 13.5] }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "slot-machine",
+  "title": "Slot machine",
+  "category": "games",
+  "tags": ["casino", "jackpot", "lever", "spin"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 3.75, 15, 16.5, 3] },
+    { "role": "cut", "letters": ["7", 9.75, 8.25, 7.5] },
+    { "role": "line", "points": [[17.25, 14.25], [21, 14.25, 1.5], [21, 7.5]] },
+    { "role": "dot", "circle": [21, 6, 1.5] }
+  ]
+}

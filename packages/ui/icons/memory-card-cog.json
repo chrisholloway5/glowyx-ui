@@ -1,0 +1,17 @@
+{
+  "id": "memory-card-cog",
+  "title": "Memory card settings",
+  "category": "hardware",
+  "tags": [
+    "sd card settings",
+    "configure sd card",
+    "manage sd card",
+    "sd card options",
+    "memory settings",
+    "configure memory"
+  ],
+  "shapes": [
+    { "part": "memory-card" },
+    { "part": "badge-gear", "inside": true, "move": [-6.75, -3] }
+  ]
+}

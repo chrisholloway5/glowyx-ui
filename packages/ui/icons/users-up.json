@@ -1,0 +1,11 @@
+{
+  "id": "users-up",
+  "title": "Users with arrow up",
+  "category": "people",
+  "tags": ["upload people", "people up", "send people", "raise people", "upload team", "team up"],
+  "shapes": [
+    { "part": "user-beside", "move": [6, 0] },
+    { "part": "user-beside", "clear": 1.5 },
+    { "part": "badge-arrow-up" }
+  ]
+}

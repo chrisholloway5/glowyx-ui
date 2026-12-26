@@ -1,0 +1,14 @@
+{
+  "id": "terminal-search",
+  "title": "Terminal search",
+  "category": "development",
+  "tags": [
+    "find command line",
+    "look for command line",
+    "browse command line",
+    "command line lookup",
+    "find console",
+    "look for console"
+  ],
+  "shapes": [{ "part": "terminal-beside" }, { "part": "badge-search" }]
+}

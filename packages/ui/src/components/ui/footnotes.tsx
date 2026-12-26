@@ -19,7 +19,7 @@ import {
 } from "react";
 import {
   DocumentOrder,
-  type OrderLookup,
+  type OrderedItem,
   useDocumentOrder,
   useOrderLookup,
 } from "../../hooks/use-document-order.js";
@@ -104,52 +104,81 @@ const markOf: Record<Marks, (count: number) => string> = {
     (signs[(count - 1) % signs.length] as string).repeat(Math.ceil(count / signs.length)),
 };
 
-/** The notes that have something to say, in the order in which the text comes to them. */
-function notesIn({ items }: OrderLookup<Use>, { given, marks }: Shared): Map<string, Note> {
-  const contents = new Map(given);
-  for (const { data } of items) {
-    if (data?.content !== undefined && !contents.has(data.note))
-      contents.set(data.note, data.content);
+/** What the places in the text come to, as far as they have been looked at. */
+interface Tally {
+  shared: Shared;
+  contents: Map<string, ReactNode>;
+  /** Pointed to, but nobody has written them yet. */
+  awaited: Set<string>;
+  notes: Map<string, Note>;
+  /** How many places have been looked at, and the last of them. */
+  count: number;
+  last: OrderedItem<Use> | undefined;
+}
+
+/** By the first place. All references ask for the same, and an order that has changed has new items. */
+const tallies = new WeakMap<OrderedItem<Use>, Tally>();
+
+/**
+ * The notes that have something to say, in the order in which the text comes to them. A server asks at each
+ * reference, when one more has come: it goes on from there and doesn't begin again.
+ */
+function notesIn(places: readonly OrderedItem<Use>[], shared: Shared): ReadonlyMap<string, Note> {
+  const [first] = places;
+  if (!first) return new Map();
+  let tally = tallies.get(first);
+  // The last one is where it was, and so are all before it.
+  if (tally?.shared !== shared || places[tally.count - 1] !== tally.last) {
+    tally = {
+      shared,
+      contents: new Map(shared.given),
+      awaited: new Set(),
+      notes: new Map(),
+      count: 0,
+      last: undefined,
+    };
+    tallies.set(first, tally);
   }
-  const notes = new Map<string, Note>();
-  for (const { id: use, data } of items) {
+  const { contents, awaited } = tally;
+  let from = tally.count;
+  for (const { data } of places.slice(from)) {
+    if (data?.content === undefined || contents.has(data.note)) continue;
+    contents.set(data.note, data.content);
+    // Its words come after the first place that points to it, which moves all numbers behind that one.
+    if (awaited.has(data.note)) from = 0;
+  }
+  if (from === 0) {
+    tally.notes = new Map();
+    awaited.clear();
+  }
+  const { notes } = tally;
+  const { marks } = shared;
+  for (const { id: use, data } of places.slice(from)) {
     const id = data?.note;
-    if (id === undefined || !contents.has(id)) continue;
+    if (id === undefined) continue;
     const known = notes.get(id);
-    if (known) {
-      known.uses.push(use);
-      continue;
-    }
-    const count = notes.size + 1;
-    notes.set(id, {
-      id,
-      content: contents.get(id),
-      mark: markOf[marks](count),
-      name: marks === "symbols" ? String(count) : markOf[marks](count),
-      uses: [use],
-    });
+    if (known) known.uses.push(use);
+    else if (contents.has(id)) {
+      const count = notes.size + 1;
+      notes.set(id, {
+        id,
+        content: contents.get(id),
+        mark: markOf[marks](count),
+        name: marks === "symbols" ? String(count) : markOf[marks](count),
+        uses: [use],
+      });
+    } else awaited.add(id);
   }
+  tally.count = places.length;
+  tally.last = places.at(-1);
   return notes;
 }
 
-interface Answer {
-  shared: Shared;
-  notes: Map<string, Note>;
+function useNotes(shared: Shared) {
+  const { items, get } = useOrderLookup<Use>(KIND);
   /** Whether a place has been counted yet. One that comes later is so right after its first render. */
-  hasCounted: (use: string) => boolean;
-}
-
-/** Every reference asks for them, and the answer is the same for all until something changes. */
-const answers = new WeakMap<OrderLookup<Use>, Answer>();
-
-function useNotes(shared: Shared): Answer {
-  const lookup = useOrderLookup<Use>(KIND);
-  const known = answers.get(lookup);
-  if (known?.shared === shared) return known;
-  const notes = notesIn(lookup, shared);
-  const answer = { shared, notes, hasCounted: (use: string) => lookup.get(use) !== undefined };
-  answers.set(lookup, answer);
-  return answer;
+  const hasCounted = (use: string) => get(use) !== undefined;
+  return { notes: notesIn(items, shared), hasCounted };
 }
 
 function useShared(part: string): Shared {

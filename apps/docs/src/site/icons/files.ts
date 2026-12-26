@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import type { CategoryShapes, IconStyle, Shapes } from "./art";
+import { type Art, type IconStyle, iconStyles, type Shapes } from "./art";
+import { entriesOf, type IconList } from "./rows";
 
 const COMMAND = "node scripts/docs/write-assets.ts";
 
@@ -12,19 +13,36 @@ function read<T>(name: string): T | undefined {
     throw new Error(`There is no public/icons/${name}.json yet: ${COMMAND}`);
 }
 
-/** The first shapes in outline of a page, which stand in its HTML. */
-export function firstShapes(ids: readonly string[]): Shapes {
-  const all = read<Shapes>("outline") ?? {};
-  return Object.fromEntries(ids.flatMap((id) => (all[id] ? [[id, all[id]]] : [])));
+const shapesOf = (style: IconStyle, category: string) => read<Shapes>(`${style}/${category}`);
+
+/** The shapes in outline of a list, which stand in its page's HTML. */
+export function firstShapes(list: IconList): Shapes {
+  const files = new Map(list.map(([category]) => [category, shapesOf("outline", category)]));
+  return Object.fromEntries(
+    entriesOf(list).flatMap(({ icon: [id], category }) => {
+      const art = files.get(category)?.[id];
+      return art ? [[id, art]] : [];
+    }),
+  );
 }
 
 /** One icon in every style, for the switch between them. */
-export const sampleOf = (id: string, category: string) =>
-  read<CategoryShapes>(`categories/${category}`)?.[id];
+export function sampleOf(
+  id: string,
+  category: string,
+): Readonly<Record<IconStyle, Art>> | undefined {
+  const arts = iconStyles.flatMap((style) => {
+    const art = shapesOf(style, category)?.[id];
+    return art ? [[style, art] as const] : [];
+  });
+  return arts.length === iconStyles.length
+    ? (Object.fromEntries(arts) as Record<IconStyle, Art>)
+    : undefined;
+}
 
-/** The address of an archive, and how much it is to download when that is known. */
-export function archive(style?: IconStyle): { href: `/${string}`; size?: string } {
-  const name = `glowyx-icons${style ? `-${style}` : ""}.zip`;
+/** The address of a style's archive, and how much it is to download when that is known. */
+export function archive(style: IconStyle): { href: `/${string}`; size?: string } {
+  const name = `glowyx-icons-${style}.zip`;
   const path = join(process.cwd(), "public", "icons", name);
   const href = `/icons/${name}` as const;
   if (!existsSync(path)) return { href };

@@ -1,0 +1,14 @@
+{
+  "id": "server-key",
+  "title": "Server with key",
+  "category": "cloud",
+  "tags": [
+    "host access",
+    "host permission",
+    "unlock host",
+    "host credentials",
+    "machine access",
+    "machine permission"
+  ],
+  "shapes": [{ "part": "server" }, { "part": "badge-key" }]
+}

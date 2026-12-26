@@ -1,0 +1,14 @@
+{
+  "id": "utensils-heart",
+  "title": "Fork and knife with heart",
+  "category": "food",
+  "tags": [
+    "loved restaurant",
+    "liked restaurant",
+    "restaurant wishlist",
+    "health restaurant",
+    "loved meal",
+    "liked meal"
+  ],
+  "shapes": [{ "part": "utensils" }, { "part": "badge-heart" }]
+}

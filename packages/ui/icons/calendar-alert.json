@@ -1,0 +1,14 @@
+{
+  "id": "calendar-alert",
+  "title": "Calendar with alert",
+  "category": "time",
+  "tags": [
+    "event warning",
+    "event problem",
+    "event error",
+    "check event",
+    "date warning",
+    "date problem"
+  ],
+  "shapes": [{ "part": "calendar" }, { "part": "badge-alert" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "banknote-alert",
+  "title": "Banknote with alert",
+  "category": "payments",
+  "tags": [
+    "cash warning",
+    "cash problem",
+    "cash error",
+    "check cash",
+    "bill warning",
+    "bill problem"
+  ],
+  "shapes": [{ "part": "banknote" }, { "part": "badge-alert" }]
+}

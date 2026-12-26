@@ -1,0 +1,14 @@
+{
+  "id": "disc-heart",
+  "title": "Disc with heart",
+  "category": "audio",
+  "tags": [
+    "loved record",
+    "liked record",
+    "record wishlist",
+    "health record",
+    "loved album",
+    "liked album"
+  ],
+  "shapes": [{ "part": "record" }, { "part": "badge-heart" }]
+}

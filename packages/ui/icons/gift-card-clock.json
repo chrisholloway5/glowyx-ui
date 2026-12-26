@@ -1,0 +1,17 @@
+{
+  "id": "gift-card-clock",
+  "title": "Gift card with clock",
+  "category": "offers",
+  "tags": [
+    "gift card history",
+    "recent gift card",
+    "scheduled gift card",
+    "gift card time",
+    "voucher history",
+    "recent voucher"
+  ],
+  "shapes": [
+    { "part": "gift-card-blank" },
+    { "part": "badge-clock", "inside": true, "move": [-3.75, -4.5] }
+  ]
+}

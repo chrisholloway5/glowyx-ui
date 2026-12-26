@@ -1,0 +1,7 @@
+{
+  "id": "file-dwg",
+  "title": "DWG file",
+  "category": "files",
+  "tags": ["drawing", "plan", "architecture", "blueprint"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["DWG", 12, 14.25] }]
+}

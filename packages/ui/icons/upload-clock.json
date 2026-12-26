@@ -1,0 +1,14 @@
+{
+  "id": "upload-clock",
+  "title": "Upload with clock",
+  "category": "interface",
+  "tags": [
+    "upload history",
+    "recent upload",
+    "scheduled upload",
+    "upload time",
+    "send file history",
+    "recent send file"
+  ],
+  "shapes": [{ "part": "upload" }, { "part": "badge-clock" }]
+}

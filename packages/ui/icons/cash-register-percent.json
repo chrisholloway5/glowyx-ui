@@ -1,0 +1,14 @@
+{
+  "id": "cash-register-percent",
+  "title": "Cash register with percent sign",
+  "category": "payments",
+  "tags": [
+    "checkout discount",
+    "checkout rate",
+    "checkout offer",
+    "checkout sale",
+    "till discount",
+    "till rate"
+  ],
+  "shapes": [{ "part": "cash-register" }, { "part": "badge-percent" }]
+}

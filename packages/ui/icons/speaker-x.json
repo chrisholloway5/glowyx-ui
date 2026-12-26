@@ -1,0 +1,14 @@
+{
+  "id": "speaker-x",
+  "title": "Speaker with cross",
+  "category": "audio",
+  "tags": [
+    "delete loudspeaker",
+    "cancel loudspeaker",
+    "loudspeaker failed",
+    "close loudspeaker",
+    "delete sound box",
+    "cancel sound box"
+  ],
+  "shapes": [{ "part": "speaker" }, { "part": "badge-cross" }]
+}

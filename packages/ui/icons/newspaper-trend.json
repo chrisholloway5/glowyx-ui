@@ -1,0 +1,14 @@
+{
+  "id": "newspaper-trend",
+  "title": "Newspaper with line going up",
+  "category": "education",
+  "tags": [
+    "news growth",
+    "rising news",
+    "news trend",
+    "news performance",
+    "press growth",
+    "rising press"
+  ],
+  "shapes": [{ "part": "newspaper" }, { "part": "badge-trend" }]
+}

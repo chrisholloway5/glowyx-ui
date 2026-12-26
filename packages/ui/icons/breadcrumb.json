@@ -1,0 +1,12 @@
+{
+  "id": "breadcrumb",
+  "title": "Breadcrumb",
+  "category": "interface",
+  "tags": ["navigation path", "hierarchy", "where am i", "trail"],
+  "mirror": true,
+  "shapes": [
+    { "role": "dot", "circle": [4.25, 12, 2.75] },
+    { "role": "line", "points": [[9, 6.75], [14.25, 12], [9, 17.25]] },
+    { "role": "line", "line": [18, 12, 21.75, 12] }
+  ]
+}

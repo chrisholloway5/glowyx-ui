@@ -1,0 +1,14 @@
+{
+  "id": "charging-station-search",
+  "title": "Charging station search",
+  "category": "roads",
+  "tags": [
+    "find ev charger",
+    "look for ev charger",
+    "browse ev charger",
+    "ev charger lookup",
+    "find charging point",
+    "look for charging point"
+  ],
+  "shapes": [{ "part": "charging-station" }, { "part": "badge-search" }]
+}

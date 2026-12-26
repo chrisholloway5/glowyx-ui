@@ -1,0 +1,14 @@
+{
+  "id": "wine-check",
+  "title": "Wine glass with check",
+  "category": "drinks",
+  "tags": [
+    "wine done",
+    "approved wine",
+    "confirmed wine",
+    "wine complete",
+    "drink done",
+    "approved drink"
+  ],
+  "shapes": [{ "part": "wine" }, { "part": "badge-check" }]
+}

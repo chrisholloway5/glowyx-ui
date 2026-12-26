@@ -1,0 +1,8 @@
+{
+  "id": "list-book",
+  "title": "Bibliography",
+  "category": "text",
+  "tags": ["references", "reading list", "sources", "works cited", "literature"],
+  "mirror": true,
+  "shapes": [{ "part": "list" }, { "part": "badge-book" }]
+}

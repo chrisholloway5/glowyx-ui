@@ -1,0 +1,23 @@
+{
+  "id": "flow-preparation",
+  "title": "Preparation step",
+  "category": "diagrams",
+  "tags": ["flowchart", "set up", "hexagon", "initialise"],
+  "shapes": [
+    { "role": "line", "line": [12, 2.25, 12, 6.75] },
+    {
+      "role": "body",
+      "points": [
+        [6.75, 6.75],
+        [17.25, 6.75],
+        [21.75, 12],
+        [17.25, 17.25],
+        [6.75, 17.25],
+        [2.25, 12]
+      ],
+      "close": true,
+      "r": 0.75
+    },
+    { "role": "line", "line": [12, 17.25, 12, 21.75] }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "settings",
+  "title": "Settings",
+  "category": "interface",
+  "names": ["preferences", "options"],
+  "shapes": [{ "part": "settings" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "star",
+    "user",
+    "down",
+    "lock",
+    "up",
+    "off",
+    "sync",
+    "undo",
+    "code",
+    "key",
+    "zap",
+    "share",
+    "shield",
+    "pencil",
+    "clock",
+    "question",
+    "info",
+    "list",
+    "bell",
+    "sparkle",
+    "play",
+    "pause"
+  ],
+  "own": {
+    "sync": {
+      "tags": [
+        "production",
+        "refresh preferences",
+        "sync preferences",
+        "update preferences",
+        "renew preferences",
+        "refresh options",
+        "output",
+        "industry",
+        "manufacture"
+      ]
+    }
+  }
+}

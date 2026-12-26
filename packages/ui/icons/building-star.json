@@ -1,0 +1,14 @@
+{
+  "id": "building-star",
+  "title": "Building with star",
+  "category": "buildings",
+  "tags": [
+    "favorite company",
+    "featured company",
+    "best company",
+    "rate company",
+    "favorite office",
+    "featured office"
+  ],
+  "shapes": [{ "part": "building" }, { "part": "badge-star" }]
+}

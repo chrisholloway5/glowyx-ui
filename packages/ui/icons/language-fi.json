@@ -1,0 +1,7 @@
+{
+  "id": "language-fi",
+  "title": "Finnish",
+  "category": "letters",
+  "tags": ["fi", "language", "finland", "suomi", "nordic"],
+  "shapes": [{ "part": "bubble-word" }, { "role": "cut", "letters": ["FI", 12, 7.5] }]
+}

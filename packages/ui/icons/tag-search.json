@@ -1,0 +1,14 @@
+{
+  "id": "tag-search",
+  "title": "Tag search",
+  "category": "offers",
+  "tags": [
+    "find label",
+    "look for label",
+    "browse label",
+    "label lookup",
+    "find price tag",
+    "look for price tag"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "badge-search" }]
+}

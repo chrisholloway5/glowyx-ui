@@ -1,0 +1,7 @@
+{
+  "id": "file-tsx",
+  "title": "TSX file",
+  "category": "files",
+  "tags": ["component", "typed", "frontend", "code"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["TSX", 12, 14.25] }]
+}

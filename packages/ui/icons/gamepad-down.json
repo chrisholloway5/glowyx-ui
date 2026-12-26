@@ -1,0 +1,14 @@
+{
+  "id": "gamepad-down",
+  "title": "Game controller with arrow down",
+  "category": "games",
+  "tags": [
+    "download game controller",
+    "game controller down",
+    "save game controller",
+    "lower game controller",
+    "download games",
+    "games down"
+  ],
+  "shapes": [{ "part": "gamepad" }, { "part": "badge-arrow-down" }]
+}

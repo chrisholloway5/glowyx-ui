@@ -2,7 +2,7 @@
   "id": "cogs",
   "title": "Cogs",
   "category": "tools",
-  "tags": ["mechanism", "process", "automation", "machinery", "engine"],
+  "tags": ["mechanism", "process", "automation", "machinery", "engine", "gears"],
   "shapes": [
     {
       "role": "body",

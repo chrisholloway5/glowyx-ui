@@ -1,0 +1,14 @@
+{
+  "id": "dashboard-x",
+  "title": "Dashboard with cross",
+  "category": "layout",
+  "tags": [
+    "delete overview",
+    "cancel overview",
+    "overview failed",
+    "close overview",
+    "delete widgets",
+    "cancel widgets"
+  ],
+  "shapes": [{ "part": "dashboard" }, { "part": "badge-cross" }]
+}

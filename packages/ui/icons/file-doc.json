@@ -1,0 +1,7 @@
+{
+  "id": "file-doc",
+  "title": "Text document",
+  "category": "files",
+  "tags": ["word processing", "doc", "write", "office"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["DOC", 12, 14.25] }]
+}

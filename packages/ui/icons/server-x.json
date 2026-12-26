@@ -1,0 +1,14 @@
+{
+  "id": "server-x",
+  "title": "Server with cross",
+  "category": "cloud",
+  "tags": [
+    "delete host",
+    "cancel host",
+    "host failed",
+    "close host",
+    "delete machine",
+    "cancel machine"
+  ],
+  "shapes": [{ "part": "server" }, { "part": "badge-cross" }]
+}

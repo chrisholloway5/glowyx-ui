@@ -1,0 +1,14 @@
+{
+  "id": "telescope-star",
+  "title": "Telescope with star",
+  "category": "space",
+  "tags": [
+    "favorite telescope",
+    "featured telescope",
+    "best telescope",
+    "rate telescope",
+    "favorite observation",
+    "featured observation"
+  ],
+  "shapes": [{ "part": "telescope" }, { "part": "badge-star" }]
+}

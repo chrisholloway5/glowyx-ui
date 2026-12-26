@@ -1,0 +1,14 @@
+{
+  "id": "briefcase-down",
+  "title": "Briefcase with arrow down",
+  "category": "business",
+  "tags": [
+    "download job",
+    "job down",
+    "save job",
+    "lower job",
+    "download portfolio",
+    "portfolio down"
+  ],
+  "shapes": [{ "part": "briefcase-beside" }, { "part": "badge-arrow-down" }]
+}

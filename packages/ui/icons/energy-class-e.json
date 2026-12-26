@@ -1,0 +1,15 @@
+{
+  "id": "energy-class-e",
+  "title": "Energy class E",
+  "category": "energy",
+  "tags": ["e", "efficiency label", "appliance rating", "poor"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[2.25, 5.25], [15, 5.25], [21.75, 12], [15, 18.75], [2.25, 18.75]],
+      "close": true,
+      "r": 1.5
+    },
+    { "role": "cut", "letters": ["E", 9, 8.25, 7.5] }
+  ]
+}

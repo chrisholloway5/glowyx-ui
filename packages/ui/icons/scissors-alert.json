@@ -1,0 +1,14 @@
+{
+  "id": "scissors-alert",
+  "title": "Scissors with alert",
+  "category": "design",
+  "tags": [
+    "cut warning",
+    "cut problem",
+    "cut error",
+    "check cut",
+    "haircut warning",
+    "haircut problem"
+  ],
+  "shapes": [{ "part": "scissors-beside" }, { "part": "badge-alert" }]
+}

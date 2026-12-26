@@ -1,0 +1,17 @@
+{
+  "id": "hexagon-info",
+  "title": "Hexagon with info",
+  "category": "shapes",
+  "tags": [
+    "about hexagon",
+    "hexagon details",
+    "hexagon information",
+    "more about hexagon",
+    "about block",
+    "block details"
+  ],
+  "shapes": [
+    { "part": "hexagon" },
+    { "part": "badge-info", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

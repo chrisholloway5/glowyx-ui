@@ -1,0 +1,7 @@
+{
+  "id": "presentation-stop",
+  "title": "Presentation with stop",
+  "category": "work",
+  "tags": ["stop slides", "end slides", "halt slides", "slides ended", "stop pitch", "end pitch"],
+  "shapes": [{ "part": "board" }, { "part": "badge-stop", "inside": true, "move": [-6.75, -9] }]
+}

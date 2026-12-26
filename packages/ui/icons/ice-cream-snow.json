@@ -1,0 +1,14 @@
+{
+  "id": "ice-cream-snow",
+  "title": "Ice cream with snowflake",
+  "category": "food",
+  "tags": [
+    "cold ice cream",
+    "frozen ice cream",
+    "winter ice cream",
+    "ice cream cooling",
+    "cold dessert",
+    "frozen dessert"
+  ],
+  "shapes": [{ "part": "ice-cream" }, { "part": "badge-snow" }]
+}

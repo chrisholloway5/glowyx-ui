@@ -1,0 +1,14 @@
+{
+  "id": "message-voice",
+  "title": "Voice message",
+  "category": "communication",
+  "tags": ["voice message", "audio", "record", "listen"],
+  "shapes": [
+    { "part": "message" },
+    { "role": "cut", "line": [5.25, 9, 5.25, 10.5] },
+    { "role": "cut", "line": [8.25, 6.75, 8.25, 12.75] },
+    { "role": "cut", "line": [12, 8.25, 12, 11.25] },
+    { "role": "cut", "line": [15.75, 6, 15.75, 13.5] },
+    { "role": "cut", "line": [18.75, 9, 18.75, 10.5] }
+  ]
+}

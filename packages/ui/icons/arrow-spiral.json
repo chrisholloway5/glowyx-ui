@@ -1,0 +1,13 @@
+{
+  "id": "arrow-spiral",
+  "title": "Spiral arrow",
+  "category": "arrows",
+  "tags": ["swirl", "wind", "direction", "inward"],
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M8.25 12A2.25 2.25 0 0 1 12.75 12A4.5 4.5 0 0 1 3.75 12A6.75 6.75 0 0 1 17.25 12V20.25"
+    },
+    { "role": "line", "points": [[14.25, 17.25], [17.25, 20.25], [20.25, 17.25]] }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "helicopter-x",
+  "title": "Helicopter with cross",
+  "category": "aviation",
+  "tags": [
+    "delete helicopter",
+    "cancel helicopter",
+    "helicopter failed",
+    "close helicopter",
+    "delete chopper",
+    "cancel chopper"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "helicopter-beside" }, { "part": "badge-cross" }]
+}

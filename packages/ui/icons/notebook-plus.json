@@ -1,0 +1,14 @@
+{
+  "id": "notebook-plus",
+  "title": "Notebook with plus",
+  "category": "work",
+  "tags": [
+    "add journal",
+    "new journal",
+    "create journal",
+    "extra journal",
+    "add notes",
+    "new notes"
+  ],
+  "shapes": [{ "part": "notebook" }, { "part": "badge-plus" }]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "warning-cog",
+  "title": "Moving parts",
+  "category": "status",
+  "tags": ["machine", "gears", "crush", "keep clear"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "part": "badge-gear", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

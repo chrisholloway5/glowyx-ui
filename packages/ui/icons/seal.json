@@ -1,0 +1,7 @@
+{
+  "id": "seal",
+  "title": "Seal",
+  "category": "shapes",
+  "tags": ["quality seal", "award badge", "verified", "wavy edge"],
+  "shapes": [{ "part": "seal" }]
+}

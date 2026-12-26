@@ -1,0 +1,17 @@
+{
+  "id": "bookmark-question",
+  "title": "Bookmark with question mark",
+  "category": "favorites",
+  "tags": [
+    "saved item help",
+    "unknown saved item",
+    "saved item missing",
+    "which saved item",
+    "reading list help",
+    "unknown reading list"
+  ],
+  "shapes": [
+    { "part": "bookmark" },
+    { "part": "badge-question", "inside": true, "move": [-6.75, -9] }
+  ]
+}

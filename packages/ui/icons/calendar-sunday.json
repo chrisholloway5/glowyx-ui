@@ -1,0 +1,7 @@
+{
+  "id": "calendar-sunday",
+  "title": "Sunday",
+  "category": "time",
+  "tags": ["sun", "weekday", "every sunday", "day of the week"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["SU", 12, 12.75] }]
+}

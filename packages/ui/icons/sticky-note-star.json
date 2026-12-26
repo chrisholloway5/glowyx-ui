@@ -1,0 +1,17 @@
+{
+  "id": "sticky-note-star",
+  "title": "Sticky note with star",
+  "category": "work",
+  "tags": [
+    "favorite note",
+    "featured note",
+    "best note",
+    "rate note",
+    "favorite memo",
+    "featured memo"
+  ],
+  "shapes": [
+    { "part": "sticky-note" },
+    { "part": "badge-star", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

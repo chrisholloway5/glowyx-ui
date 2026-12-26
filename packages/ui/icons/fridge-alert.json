@@ -1,0 +1,17 @@
+{
+  "id": "fridge-alert",
+  "title": "Fridge with alert",
+  "category": "appliances",
+  "tags": [
+    "refrigerator warning",
+    "refrigerator problem",
+    "refrigerator error",
+    "check refrigerator",
+    "fridge warning",
+    "fridge problem"
+  ],
+  "shapes": [
+    { "part": "fridge-blank" },
+    { "part": "badge-alert", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "wine-leaf",
+  "title": "Wine glass with leaf",
+  "category": "drinks",
+  "tags": [
+    "green wine",
+    "eco wine",
+    "sustainable wine",
+    "natural wine",
+    "green drink",
+    "eco drink"
+  ],
+  "shapes": [{ "part": "wine" }, { "part": "badge-leaf" }]
+}

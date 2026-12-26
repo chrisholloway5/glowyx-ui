@@ -1,0 +1,17 @@
+{
+  "id": "cpu-zap",
+  "title": "Processor with bolt",
+  "category": "hardware",
+  "tags": [
+    "fast processor",
+    "instant processor",
+    "processor power",
+    "processor automation",
+    "fast chip",
+    "instant chip"
+  ],
+  "shapes": [
+    { "part": "chip" },
+    { "part": "badge-bolt", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

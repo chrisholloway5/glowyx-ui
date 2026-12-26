@@ -1,0 +1,14 @@
+{
+  "id": "globe-home",
+  "title": "Globe with house",
+  "category": "connectivity",
+  "tags": [
+    "home website",
+    "website at home",
+    "household website",
+    "house website",
+    "home internet",
+    "internet at home"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-home" }]
+}

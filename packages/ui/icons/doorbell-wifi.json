@@ -1,0 +1,14 @@
+{
+  "id": "doorbell-wifi",
+  "title": "Doorbell with wireless signal",
+  "category": "security",
+  "tags": [
+    "wireless doorbell",
+    "connected doorbell",
+    "smart doorbell",
+    "doorbell online",
+    "wireless ring",
+    "connected ring"
+  ],
+  "shapes": [{ "part": "doorbell-beside" }, { "part": "badge-wifi" }]
+}

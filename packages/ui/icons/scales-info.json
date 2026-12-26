@@ -1,0 +1,14 @@
+{
+  "id": "scales-info",
+  "title": "Scales with info",
+  "category": "law",
+  "tags": [
+    "about law",
+    "law details",
+    "law information",
+    "more about law",
+    "about justice",
+    "justice details"
+  ],
+  "shapes": [{ "part": "scales-beside" }, { "part": "badge-info" }]
+}

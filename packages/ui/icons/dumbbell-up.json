@@ -1,0 +1,7 @@
+{
+  "id": "dumbbell-up",
+  "title": "Dumbbell with arrow up",
+  "category": "sports",
+  "tags": ["upload workout", "workout up", "send workout", "raise workout", "upload gym", "gym up"],
+  "shapes": [{ "part": "dumbbell" }, { "part": "badge-arrow-up" }]
+}

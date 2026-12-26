@@ -1,0 +1,10 @@
+{
+  "id": "bed",
+  "title": "Bed",
+  "category": "furniture",
+  "names": ["bed", "bedroom"],
+  "mirror": true,
+  "shapes": [{ "part": "bed" }],
+  "badges": ["plus", "check", "x", "alert", "minus", "cog", "percent", "clock", "medical", "wifi"],
+  "corner": "top"
+}

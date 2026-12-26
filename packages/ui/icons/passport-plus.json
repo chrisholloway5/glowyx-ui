@@ -1,0 +1,14 @@
+{
+  "id": "passport-plus",
+  "title": "Passport with plus",
+  "category": "travel",
+  "tags": [
+    "add passport",
+    "new passport",
+    "create passport",
+    "extra passport",
+    "add travel document",
+    "new travel document"
+  ],
+  "shapes": [{ "part": "passport" }, { "part": "badge-plus" }]
+}

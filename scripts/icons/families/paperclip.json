@@ -1,0 +1,8 @@
+{
+  "id": "paperclip",
+  "title": "Paperclip",
+  "category": "files",
+  "names": ["attachment", "attached file"],
+  "shapes": [{ "part": "paperclip" }],
+  "badges": ["plus", "check", "x", "alert", "minus", "search", "down", "clock", "up"]
+}

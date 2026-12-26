@@ -1,0 +1,14 @@
+{
+  "id": "smoke-detector-lock",
+  "title": "Smoke detector with lock",
+  "category": "security",
+  "tags": [
+    "private smoke alarm",
+    "locked smoke alarm",
+    "protected smoke alarm",
+    "secure smoke alarm",
+    "private fire alarm",
+    "locked fire alarm"
+  ],
+  "shapes": [{ "part": "smoke-detector-beside" }, { "part": "badge-lock" }]
+}

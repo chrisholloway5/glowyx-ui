@@ -1,0 +1,18 @@
+{
+  "id": "circle-sparkle",
+  "title": "Circle with spark",
+  "category": "shapes",
+  "tags": [
+    "round with ai",
+    "generate round",
+    "smart round",
+    "magic round",
+    "circle with ai",
+    "generate circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-sparkle", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ],
+  "allow": { "double": "a sparkle has four points, a plus has four blunt arms" }
+}

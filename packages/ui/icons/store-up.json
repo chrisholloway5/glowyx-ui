@@ -1,0 +1,14 @@
+{
+  "id": "store-up",
+  "title": "Store with arrow up",
+  "category": "commerce",
+  "tags": [
+    "upload shop",
+    "shop up",
+    "send shop",
+    "raise shop",
+    "upload storefront",
+    "storefront up"
+  ],
+  "shapes": [{ "part": "store-beside" }, { "part": "badge-arrow-up" }]
+}

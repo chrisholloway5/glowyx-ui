@@ -1,0 +1,14 @@
+{
+  "id": "key-minus",
+  "title": "Key with minus",
+  "category": "security",
+  "tags": [
+    "remove access key",
+    "take away access key",
+    "fewer access key",
+    "less access key",
+    "remove credential",
+    "take away credential"
+  ],
+  "shapes": [{ "part": "key-beside" }, { "part": "badge-minus" }]
+}

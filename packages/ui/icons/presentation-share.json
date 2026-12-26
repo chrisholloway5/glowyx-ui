@@ -1,0 +1,17 @@
+{
+  "id": "presentation-share",
+  "title": "Presentation with arrow out",
+  "category": "work",
+  "tags": [
+    "share slides",
+    "open slides",
+    "export slides",
+    "external slides",
+    "share pitch",
+    "open pitch"
+  ],
+  "shapes": [
+    { "part": "board" },
+    { "part": "badge-arrow-out", "inside": true, "move": [-6.75, -9] }
+  ]
+}

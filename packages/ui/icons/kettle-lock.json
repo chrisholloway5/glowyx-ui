@@ -1,0 +1,14 @@
+{
+  "id": "kettle-lock",
+  "title": "Kettle with lock",
+  "category": "appliances",
+  "tags": [
+    "private kettle",
+    "locked kettle",
+    "protected kettle",
+    "secure kettle",
+    "private boiling water",
+    "locked boiling water"
+  ],
+  "shapes": [{ "part": "kettle-beside" }, { "part": "badge-lock" }]
+}

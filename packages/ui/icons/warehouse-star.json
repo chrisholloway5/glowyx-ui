@@ -1,0 +1,14 @@
+{
+  "id": "warehouse-star",
+  "title": "Warehouse with star",
+  "category": "logistics",
+  "tags": [
+    "favorite warehouse",
+    "featured warehouse",
+    "best warehouse",
+    "rate warehouse",
+    "favorite stock",
+    "featured stock"
+  ],
+  "shapes": [{ "part": "warehouse" }, { "part": "badge-star" }]
+}

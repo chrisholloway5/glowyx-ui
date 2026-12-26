@@ -1,0 +1,14 @@
+{
+  "id": "robot-lock",
+  "title": "Robot with lock",
+  "category": "ai",
+  "tags": [
+    "private robot",
+    "locked robot",
+    "protected robot",
+    "secure robot",
+    "private chatbot",
+    "locked chatbot"
+  ],
+  "shapes": [{ "part": "robot-beside" }, { "part": "badge-lock" }]
+}

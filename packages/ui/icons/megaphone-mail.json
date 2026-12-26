@@ -1,0 +1,15 @@
+{
+  "id": "megaphone-mail",
+  "title": "Megaphone with envelope",
+  "category": "marketing",
+  "tags": [
+    "announcement by mail",
+    "email announcement",
+    "announcement newsletter",
+    "send announcement by post",
+    "campaign by mail",
+    "email campaign"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "megaphone" }, { "part": "badge-mail" }]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "number-square-seven",
+  "title": "Seven in a square",
+  "category": "letters",
+  "tags": ["7", "number 7", "key 7", "level 7"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 16.5, 3.75] },
+    { "role": "cut", "letters": ["7", 12, 8.25, 7.5] }
+  ]
+}

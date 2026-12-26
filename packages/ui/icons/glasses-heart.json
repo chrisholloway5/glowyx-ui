@@ -1,0 +1,17 @@
+{
+  "id": "glasses-heart",
+  "title": "Glasses with heart",
+  "category": "medicine",
+  "tags": [
+    "loved spectacles",
+    "liked spectacles",
+    "spectacles wishlist",
+    "health spectacles",
+    "loved reading glasses",
+    "liked reading glasses"
+  ],
+  "shapes": [
+    { "part": "glasses-beside" },
+    { "part": "badge-heart", "clear": 0, "move": [-6.75, -13.5] }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "burger",
+  "title": "Burger",
+  "category": "food",
+  "names": ["hamburger", "fast food"],
+  "shapes": [{ "part": "burger-beside" }],
+  "badges": ["plus", "check", "x", "alert", "pin", "star", "home", "heart", "user"]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "package-star",
+  "title": "Package with star",
+  "category": "logistics",
+  "tags": [
+    "favorite parcel",
+    "featured parcel",
+    "best parcel",
+    "rate parcel",
+    "favorite box",
+    "featured box"
+  ],
+  "shapes": [{ "part": "package" }, { "part": "badge-star" }]
+}

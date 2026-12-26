@@ -1,0 +1,17 @@
+{
+  "id": "gift-clock",
+  "title": "Gift with clock",
+  "category": "offers",
+  "tags": [
+    "present history",
+    "recent present",
+    "scheduled present",
+    "present time",
+    "gift history",
+    "recent gift"
+  ],
+  "shapes": [{ "part": "gift" }, { "part": "badge-clock" }],
+  "allow": {
+    "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+  }
+}

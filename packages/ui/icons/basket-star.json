@@ -1,0 +1,14 @@
+{
+  "id": "basket-star",
+  "title": "Basket with star",
+  "category": "commerce",
+  "tags": [
+    "favorite shopping basket",
+    "featured shopping basket",
+    "best shopping basket",
+    "rate shopping basket",
+    "favorite groceries",
+    "featured groceries"
+  ],
+  "shapes": [{ "part": "basket" }, { "part": "badge-star" }]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "letter-circle-p",
+  "title": "Letter P in a circle",
+  "category": "letters",
+  "tags": ["p", "capital p", "option p", "answer p"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "letters": ["P", 12, 8.25, 7.5] }
+  ]
+}

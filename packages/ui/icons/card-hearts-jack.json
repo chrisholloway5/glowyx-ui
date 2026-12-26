@@ -1,0 +1,11 @@
+{
+  "id": "card-hearts-jack",
+  "title": "Jack of hearts",
+  "category": "games",
+  "tags": ["j of hearts", "playing card", "jack card", "hearts", "poker"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 2.25, 16.5, 19.5, 3] },
+    { "role": "cut", "letters": ["J", 8.25, 5.25] },
+    { "part": "pip-heart" }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "credit-card-key",
+  "title": "Credit card with key",
+  "category": "payments",
+  "tags": [
+    "bank card access",
+    "bank card permission",
+    "unlock bank card",
+    "bank card credentials",
+    "payment card access",
+    "payment card permission"
+  ],
+  "shapes": [{ "part": "card" }, { "part": "badge-key" }]
+}

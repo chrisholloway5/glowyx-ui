@@ -1,0 +1,17 @@
+{
+  "id": "store-search",
+  "title": "Store search",
+  "category": "commerce",
+  "tags": [
+    "find shop",
+    "look for shop",
+    "browse shop",
+    "shop lookup",
+    "find storefront",
+    "look for storefront"
+  ],
+  "shapes": [{ "part": "store-beside" }, { "part": "badge-search" }],
+  "allow": {
+    "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+  }
+}

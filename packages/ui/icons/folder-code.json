@@ -1,0 +1,14 @@
+{
+  "id": "folder-code",
+  "title": "Folder with angle brackets",
+  "category": "files",
+  "tags": [
+    "directory code",
+    "directory source",
+    "embed directory",
+    "developer directory",
+    "files code",
+    "files source"
+  ],
+  "shapes": [{ "part": "folder" }, { "part": "badge-code" }]
+}

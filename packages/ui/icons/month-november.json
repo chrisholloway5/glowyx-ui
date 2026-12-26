@@ -1,0 +1,7 @@
+{
+  "id": "month-november",
+  "title": "November",
+  "category": "time",
+  "tags": ["nov", "month 11", "calendar page", "autumn"],
+  "shapes": [{ "part": "calendar-top" }, { "role": "cut", "letters": ["NOV", 12, 14.25] }]
+}

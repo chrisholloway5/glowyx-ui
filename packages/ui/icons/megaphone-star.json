@@ -1,0 +1,15 @@
+{
+  "id": "megaphone-star",
+  "title": "Megaphone with star",
+  "category": "marketing",
+  "tags": [
+    "favorite announcement",
+    "featured announcement",
+    "best announcement",
+    "rate announcement",
+    "favorite campaign",
+    "featured campaign"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "megaphone" }, { "part": "badge-star" }]
+}

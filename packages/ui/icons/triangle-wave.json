@@ -1,0 +1,9 @@
+{
+  "id": "triangle-wave",
+  "title": "Triangle wave",
+  "category": "electronics",
+  "tags": ["signal", "synthesizer", "oscillator", "zigzag"],
+  "shapes": [
+    { "role": "line", "points": [[2.25, 17.25], [8.75, 6.75], [15.25, 17.25], [21.75, 6.75]] }
+  ]
+}

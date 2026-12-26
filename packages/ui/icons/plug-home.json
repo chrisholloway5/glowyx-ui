@@ -1,0 +1,14 @@
+{
+  "id": "plug-home",
+  "title": "Plug with house",
+  "category": "energy",
+  "tags": [
+    "home plug",
+    "plug at home",
+    "household plug",
+    "house plug",
+    "home power connection",
+    "power connection at home"
+  ],
+  "shapes": [{ "part": "plug" }, { "part": "badge-home" }]
+}

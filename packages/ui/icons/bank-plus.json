@@ -1,0 +1,14 @@
+{
+  "id": "bank-plus",
+  "title": "Bank with plus",
+  "category": "payments",
+  "tags": [
+    "add bank",
+    "new bank",
+    "create bank",
+    "extra bank",
+    "add financial institution",
+    "new financial institution"
+  ],
+  "shapes": [{ "part": "bank" }, { "part": "badge-plus" }]
+}

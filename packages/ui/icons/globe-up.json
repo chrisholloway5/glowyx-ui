@@ -1,0 +1,14 @@
+{
+  "id": "globe-up",
+  "title": "Globe with arrow up",
+  "category": "connectivity",
+  "tags": [
+    "upload website",
+    "website up",
+    "send website",
+    "raise website",
+    "upload internet",
+    "internet up"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-arrow-up" }]
+}

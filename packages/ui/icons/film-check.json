@@ -1,0 +1,14 @@
+{
+  "id": "film-check",
+  "title": "Film with check",
+  "category": "video",
+  "tags": [
+    "movie done",
+    "approved movie",
+    "confirmed movie",
+    "movie complete",
+    "film done",
+    "approved film"
+  ],
+  "shapes": [{ "part": "film" }, { "part": "badge-check" }]
+}

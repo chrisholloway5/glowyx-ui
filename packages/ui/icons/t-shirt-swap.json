@@ -1,0 +1,17 @@
+{
+  "id": "t-shirt-swap",
+  "title": "T-shirt with two arrows",
+  "category": "fashion",
+  "tags": [
+    "transfer clothes",
+    "exchange clothes",
+    "swap clothes",
+    "replace clothes",
+    "transfer shirt",
+    "exchange shirt"
+  ],
+  "shapes": [
+    { "part": "t-shirt-blank" },
+    { "part": "badge-swap", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

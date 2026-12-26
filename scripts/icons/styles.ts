@@ -2,7 +2,7 @@
  * The styles of the icon set, all computed from one drawing. The line styles stay strokes; the solid
  * style is one filled outline; duotone puts a pale tone under the outline style.
  */
-import type { Drawing, Shape } from "./drawing.ts";
+import { type Drawing, isBadge, type Shape } from "./drawing.ts";
 import {
   distance,
   distanceToPoints,
@@ -28,6 +28,8 @@ export const pens = {
   /** Lines beside the mass in the solid style, and whole drawings that have no mass. */
   beside: 2.25,
   heavy: 3,
+  /** Lines that are marked as fine, where the pen is thicker: letters stay open. */
+  fine: 1.75,
   /** The pale line behind a duotone drawing that has no mass. */
   halo: 5,
 };
@@ -51,39 +53,58 @@ export const isLinesOnly = (shapes: readonly Shape[]) =>
 const isClosed = (shape: Shape) => shape.role !== "cut" && shape.role !== "line";
 
 /** A test for points where a line of some width would come too near to a shape in front. */
-function blocker(front: Shape, width: number): ((point: Point) => boolean) | undefined {
+function blocker(
+  front: Shape,
+  width: number,
+  frontWidth: number,
+): ((point: Point) => boolean) | undefined {
   if (front.clear === undefined) return;
   if (Array.isArray(front.clear)) {
     const outlines = front.clear.map((subpath) => flatten(subpath));
+    // The place is made for the pen of the outline style: a line in it that gets thicker needs more.
+    const reach = width / 2 + (front.role === "dot" ? 0 : (frontWidth - pens.outline) / 2);
     return (point) =>
       isInside(point, outlines) ||
-      outlines.some((points) => distanceToPoints(point, points) < width / 2);
+      outlines.some((points) => distanceToPoints(point, points) < reach);
   }
   const outlines = front.subpaths.map((subpath) => flatten(subpath));
   // A dot has no pen around it.
-  const reach = front.clear + width / 2 + (front.role === "dot" ? 0 : width / 2);
+  const reach = front.clear + width / 2 + (front.role === "dot" ? 0 : frontWidth / 2);
   return (point) =>
     (isClosed(front) && isInside(point, outlines)) ||
     outlines.some((points) => distanceToPoints(point, points) < reach);
 }
 
+/** What is left of a shape's line, or of a dot, when all that is in front of it has its gap. */
+function cutBack(
+  shape: Shape,
+  inFront: readonly Shape[],
+  width: number,
+  widthOf: (front: Shape) => number,
+): Shape[] {
+  // Outline says whether a dot stays: bold, with its wider gap, would take a cat's eye away.
+  const pen = (one: number) => (shape.role === "dot" ? Math.min(one, pens.outline) : one);
+  const blockers = inFront
+    .filter((front) => front.group !== shape.group)
+    .map((front) => blocker(front, pen(width), pen(widthOf(front))))
+    .filter((test) => test !== undefined);
+  if (blockers.length === 0) return [shape];
+  const blocked = (point: Point) => blockers.some((test) => test(point));
+  if (shape.role === "dot") {
+    return flatten(shape.subpaths[0] as Subpath).some(blocked) ? [] : [shape];
+  }
+  const subpaths = keepWhere(shape.subpaths, blocked);
+  return subpaths.length > 0 ? [{ ...shape, subpaths }] : [];
+}
+
 /** The shapes of the line styles, with what lies behind others cut back to leave the gap. */
-export function visibleShapes(shapes: readonly Shape[], width: number): Shape[] {
+export function visibleShapes(
+  shapes: readonly Shape[],
+  width: number,
+  widthOf: (front: Shape) => number = () => width,
+): Shape[] {
   const drawn = shapes.filter((shape) => shape.only !== "solid");
-  return drawn.flatMap((shape, index) => {
-    const blockers = drawn
-      .slice(index + 1)
-      .filter((front) => front.group !== shape.group)
-      .map((front) => blocker(front, width))
-      .filter((test) => test !== undefined);
-    if (blockers.length === 0) return [shape];
-    const blocked = (point: Point) => blockers.some((test) => test(point));
-    if (shape.role === "dot") {
-      return flatten(shape.subpaths[0] as Subpath).some(blocked) ? [] : [shape];
-    }
-    const subpaths = keepWhere(shape.subpaths, blocked);
-    return subpaths.length > 0 ? [{ ...shape, subpaths }] : [];
-  });
+  return drawn.flatMap((shape, index) => cutBack(shape, drawn.slice(index + 1), width, widthOf));
 }
 
 /** What a shape in front takes away from the filled shapes behind it. */
@@ -145,23 +166,40 @@ function pastEdges(cut: Shape, bodies: readonly Shape[]): Subpath[] {
 
 /** The solid style: the mass with everything that lies on it taken out, and the lines beside it. */
 export function solidRegion(shapes: readonly Shape[]): Region {
-  return layered(
-    shapes.filter((shape) => shape.only !== "lines"),
-    (shape) => (shape.role === "body" ? pens.outline : pens.beside),
-    (behind, shape) => {
-      const { role, subpaths } = shape;
-      if (role === "cut") {
-        const before = shapes.slice(0, shapes.indexOf(shape));
-        const bodies = before.filter((other) => other.role === "body" && other.only !== "lines");
-        return behind.minus(Region.stroke(pastEdges(shape, bodies), pens.outline));
-      }
-      if (role === "line") return behind.plus(Region.stroke(subpaths, pens.beside));
-      const inside = Region.fill(subpaths);
-      if (role === "hole") return behind.minus(inside);
-      if (role === "dot") return behind.minus(inside).plus(inside.minus(behind));
-      return behind.plus(inside).plus(Region.stroke(subpaths, pens.outline));
-    },
+  const widthOf = ({ role }: Shape) => (role === "body" ? pens.outline : pens.beside);
+  const drawn = shapes.filter((shape) => shape.only !== "lines");
+  // A line is cut back as in the line styles, so that it ends round and leaves no crumbs.
+  const solid = drawn.flatMap((shape, index) =>
+    shape.role === "line" ? cutBack(shape, drawn.slice(index + 1), pens.beside, widthOf) : [shape],
   );
+  /** What some of the shapes leave behind when the holes and the cuts are taken out of it. */
+  const inkOf = (lay: (behind: Region, shape: Shape) => Region) =>
+    layered(solid, widthOf, (behind, shape) => {
+      if (shape.role === "hole") return behind.minus(Region.fill(shape.subpaths));
+      if (shape.role !== "cut") return lay(behind, shape);
+      const bodies = solid.slice(0, solid.indexOf(shape)).filter(({ role }) => role === "body");
+      return behind.minus(Region.stroke(pastEdges(shape, bodies), pens.outline));
+    });
+  const layBody = (behind: Region, { role, subpaths }: Shape) =>
+    role === "body"
+      ? behind.plus(Region.fill(subpaths)).plus(Region.stroke(subpaths, pens.outline))
+      : behind;
+  const has = (some: Shape["role"]) => solid.some(({ role }) => role === some);
+  const mass = inkOf(layBody);
+  // A dot is taken out of the mass, or of another dot, and is ink where there is none.
+  const dotted = has("dot")
+    ? inkOf((behind, shape) => {
+        if (shape.role !== "dot") return layBody(behind, shape);
+        const inside = Region.fill(shape.subpaths);
+        return behind.minus(inside).plus(inside.minus(behind));
+      })
+    : mass;
+  if (!has("line")) return dotted;
+  const lines = inkOf((behind, { role, subpaths }) =>
+    role === "line" ? behind.plus(Region.stroke(subpaths, pens.beside)) : behind,
+  );
+  // On a line beside the mass a dot stays: only what it took out of the mass is taken out of lines.
+  return dotted.plus(has("dot") ? lines.minus(mass.minus(dotted)) : lines);
 }
 
 /** Duotone's pale part: the mass without its holes, cut back where something stands in front. */
@@ -191,13 +229,28 @@ export function art({ shapes }: Pick<Drawing, "shapes">, style: Style): Art {
   }
   const width = style === "solid" ? pens.heavy : style === "duotone" ? pens.outline : pens[style];
   // Thin is cut back like outline: with a finer pen, crumbs would show that outline doesn't have.
-  const visible = visibleShapes(shapes, Math.max(width, pens.outline));
+  const reach = Math.max(width, pens.outline);
+  // Beside lines alone, a badge stays as thick as beside a mass: a heavy one runs together.
+  const penOf = (shape: Shape) =>
+    shape.fine
+      ? Math.min(width, pens.fine)
+      : style === "solid" && isBadge(shape)
+        ? pens.beside
+        : width;
+  const isLight = (shape: Shape) => penOf(shape) < width;
+  const visible = visibleShapes(shapes, reach, (shape) => Math.max(penOf(shape), pens.outline));
   const isSoft = (shape: Shape) => style === "duotone" && shape.soft === true;
-  const strokes = pathOf(visible.filter((shape) => shape.role !== "dot" && !isSoft(shape)));
-  const dots = pathOf(visible.filter((shape) => shape.role === "dot"));
+  const lines = visible.filter((shape) => shape.role !== "dot" && !isSoft(shape));
+  const strokes = pathOf(lines.filter((shape) => !isLight(shape)));
+  const lighter = [pens.beside, pens.fine].map((pen) => {
+    const same = lines.filter((shape) => isLight(shape) && penOf(shape) === pen);
+    const subpaths = same.flatMap((shape) => shape.subpaths);
+    return subpaths.length > 0 ? toPathData(Region.stroke(subpaths, pen).outline()) : "";
+  });
+  const fill = pathOf(visible.filter((shape) => shape.role === "dot")) + lighter.join("");
   const drawn: Art = {
     ...(strokes && { stroke: { d: strokes, width } }),
-    ...(dots && { fill: dots }),
+    ...(fill && { fill }),
   };
   if (style !== "duotone") return drawn;
   const soft = pathOf(visible.filter(isSoft));

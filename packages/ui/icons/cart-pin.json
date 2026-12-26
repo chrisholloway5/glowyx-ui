@@ -1,0 +1,15 @@
+{
+  "id": "cart-pin",
+  "title": "Cart with map pin",
+  "category": "commerce",
+  "tags": [
+    "basket location",
+    "basket place",
+    "nearby basket",
+    "track basket",
+    "shopping location",
+    "shopping place"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "cart" }, { "part": "badge-pin" }]
+}

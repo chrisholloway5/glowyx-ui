@@ -1,0 +1,14 @@
+{
+  "id": "receipt-alert",
+  "title": "Receipt with alert",
+  "category": "billing",
+  "tags": [
+    "receipt warning",
+    "receipt problem",
+    "receipt error",
+    "check receipt",
+    "proof of purchase warning",
+    "proof of purchase problem"
+  ],
+  "shapes": [{ "part": "receipt" }, { "part": "badge-alert" }]
+}

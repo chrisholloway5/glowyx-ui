@@ -1,0 +1,14 @@
+{
+  "id": "house-share",
+  "title": "House with arrow out",
+  "category": "home",
+  "tags": [
+    "share home",
+    "open home",
+    "export home",
+    "external home",
+    "share property",
+    "open property"
+  ],
+  "shapes": [{ "part": "home-beside" }, { "part": "badge-arrow-out" }]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "belt-drive",
+  "title": "Belt drive",
+  "category": "manufacturing",
+  "tags": ["pulleys", "machine part", "drive", "transmission", "mechanics"],
+  "shapes": [
+    { "role": "body", "path": "M10 6.25l8.75 2.75a3 3 0 0 1 0 6L10 17.75a6 6 0 1 1 0-11.5z" },
+    { "role": "dot", "circle": [8.25, 12, 2.25] },
+    { "role": "dot", "circle": [18.25, 12, 1.25] }
+  ]
+}

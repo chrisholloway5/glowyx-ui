@@ -1,0 +1,14 @@
+{
+  "id": "solar-panel-leaf",
+  "title": "Solar panel with leaf",
+  "category": "energy",
+  "tags": [
+    "green solar power",
+    "eco solar power",
+    "sustainable solar power",
+    "natural solar power",
+    "green photovoltaic",
+    "eco photovoltaic"
+  ],
+  "shapes": [{ "part": "solar-panel" }, { "part": "badge-leaf" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "traffic-light-camera",
+  "title": "Traffic light with camera",
+  "category": "roads",
+  "tags": [
+    "photo of traffic light",
+    "traffic light picture",
+    "scan traffic light",
+    "traffic light snapshot",
+    "photo of signal",
+    "signal picture"
+  ],
+  "shapes": [{ "part": "traffic-light-beside" }, { "part": "badge-camera" }]
+}

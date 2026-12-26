@@ -1,0 +1,14 @@
+{
+  "id": "safe-home",
+  "title": "Safe with house",
+  "category": "security",
+  "tags": [
+    "home strongbox",
+    "strongbox at home",
+    "household strongbox",
+    "house strongbox",
+    "home vault",
+    "vault at home"
+  ],
+  "shapes": [{ "part": "safe" }, { "part": "badge-home" }]
+}

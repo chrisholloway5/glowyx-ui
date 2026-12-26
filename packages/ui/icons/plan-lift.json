@@ -1,0 +1,12 @@
+{
+  "id": "plan-lift",
+  "title": "Lift on a plan",
+  "category": "construction",
+  "tags": ["floor plan", "architect", "elevator", "shaft"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 2.25, 16.5, 15, 0.5] },
+    { "role": "cut", "line": [3.75, 2.25, 20.25, 17.25] },
+    { "role": "cut", "line": [20.25, 2.25, 3.75, 17.25] },
+    { "role": "line", "line": [6.75, 21.75, 17.25, 21.75] }
+  ]
+}

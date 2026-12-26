@@ -1,0 +1,14 @@
+{
+  "id": "doorbell-alert",
+  "title": "Doorbell with alert",
+  "category": "security",
+  "tags": [
+    "doorbell warning",
+    "doorbell problem",
+    "doorbell error",
+    "check doorbell",
+    "ring warning",
+    "ring problem"
+  ],
+  "shapes": [{ "part": "doorbell-beside" }, { "part": "badge-alert" }]
+}

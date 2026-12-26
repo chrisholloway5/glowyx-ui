@@ -1,0 +1,27 @@
+{
+  "id": "building",
+  "title": "Building",
+  "category": "buildings",
+  "names": ["company", "office"],
+  "shapes": [{ "part": "building" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "pencil",
+    "sync",
+    "down",
+    "clock",
+    "up",
+    "star",
+    "swap",
+    "heart",
+    "trend",
+    "dollar",
+    "chart",
+    "user",
+    "message",
+    "lock"
+  ]
+}

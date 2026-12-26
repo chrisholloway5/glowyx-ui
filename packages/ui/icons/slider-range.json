@@ -1,0 +1,18 @@
+{
+  "id": "slider-range",
+  "title": "Range slider",
+  "category": "interface",
+  "tags": ["minimum maximum", "price filter", "two handles", "interval"],
+  "shapes": [
+    { "role": "body", "circle": [7.5, 9.75, 3] },
+    { "role": "body", "circle": [16.5, 9.75, 3] },
+    { "role": "line", "line": [2.25, 9.75, 4.5, 9.75], "soft": true },
+    { "role": "line", "line": [10.5, 9.75, 13.5, 9.75] },
+    { "role": "line", "line": [19.5, 9.75, 21.75, 9.75], "soft": true },
+    { "role": "line", "line": [3.75, 17.25, 3.75, 18.75], "soft": true },
+    { "role": "line", "line": [8.25, 17.25, 8.25, 18.75], "soft": true },
+    { "role": "line", "line": [12, 17.25, 12, 18.75], "soft": true },
+    { "role": "line", "line": [15.75, 17.25, 15.75, 18.75], "soft": true },
+    { "role": "line", "line": [20.25, 17.25, 20.25, 18.75], "soft": true }
+  ]
+}

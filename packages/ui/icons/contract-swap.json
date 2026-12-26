@@ -1,0 +1,14 @@
+{
+  "id": "contract-swap",
+  "title": "Contract with two arrows",
+  "category": "business",
+  "tags": [
+    "transfer agreement",
+    "exchange agreement",
+    "swap agreement",
+    "replace agreement",
+    "transfer contract",
+    "exchange contract"
+  ],
+  "shapes": [{ "part": "contract" }, { "part": "badge-swap" }]
+}

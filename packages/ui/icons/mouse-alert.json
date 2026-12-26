@@ -1,0 +1,14 @@
+{
+  "id": "mouse-alert",
+  "title": "Mouse with alert",
+  "category": "devices",
+  "tags": [
+    "computer mouse warning",
+    "computer mouse problem",
+    "computer mouse error",
+    "check computer mouse",
+    "pointer warning",
+    "pointer problem"
+  ],
+  "shapes": [{ "part": "mouse" }, { "part": "badge-alert" }]
+}

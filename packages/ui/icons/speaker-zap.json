@@ -1,0 +1,14 @@
+{
+  "id": "speaker-zap",
+  "title": "Speaker with bolt",
+  "category": "audio",
+  "tags": [
+    "fast loudspeaker",
+    "instant loudspeaker",
+    "loudspeaker power",
+    "loudspeaker automation",
+    "fast sound box",
+    "instant sound box"
+  ],
+  "shapes": [{ "part": "speaker" }, { "part": "badge-bolt" }]
+}

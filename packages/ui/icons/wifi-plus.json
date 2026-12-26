@@ -1,0 +1,14 @@
+{
+  "id": "wifi-plus",
+  "title": "Wi-Fi with plus",
+  "category": "connectivity",
+  "tags": [
+    "add wireless",
+    "new wireless",
+    "create wireless",
+    "extra wireless",
+    "add network",
+    "new network"
+  ],
+  "shapes": [{ "part": "wifi" }, { "part": "badge-plus" }]
+}

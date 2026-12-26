@@ -1,0 +1,16 @@
+{
+  "id": "chart-violin",
+  "title": "Violin chart",
+  "category": "charts",
+  "tags": ["distribution", "chart", "data", "statistics", "report"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M7.5 2.25c0 4.5-3.75 5.25-3.75 9s3.75 6 3.75 10.5c0-4.5 3.75-6.75 3.75-10.5S7.5 6.75 7.5 2.25z"
+    },
+    {
+      "role": "body",
+      "path": "M17.25 2.25c0 3-3 6.75-3 11.25s3 5.25 3 8.25c0-3 3-3.75 3-8.25s-3-8.25-3-11.25z"
+    }
+  ]
+}

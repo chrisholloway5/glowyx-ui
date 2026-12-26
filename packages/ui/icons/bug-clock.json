@@ -1,0 +1,14 @@
+{
+  "id": "bug-clock",
+  "title": "Bug with clock",
+  "category": "development",
+  "tags": [
+    "bug history",
+    "recent bug",
+    "scheduled bug",
+    "bug time",
+    "defect history",
+    "recent defect"
+  ],
+  "shapes": [{ "part": "bug" }, { "part": "badge-clock" }]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "language-ko",
+  "title": "Korean",
+  "category": "letters",
+  "tags": ["ko", "language", "korea", "hangul", "seoul"],
+  "shapes": [{ "part": "bubble-word" }, { "role": "cut", "letters": ["KO", 12, 7.5] }]
+}

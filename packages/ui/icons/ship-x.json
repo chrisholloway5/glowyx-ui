@@ -1,0 +1,17 @@
+{
+  "id": "ship-x",
+  "title": "Ship with cross",
+  "category": "marine",
+  "tags": [
+    "delete ship",
+    "cancel ship",
+    "ship failed",
+    "close ship",
+    "delete cruise",
+    "cancel cruise"
+  ],
+  "shapes": [
+    { "part": "ship-beside" },
+    { "part": "badge-cross", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

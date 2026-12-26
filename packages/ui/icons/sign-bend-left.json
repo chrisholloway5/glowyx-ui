@@ -1,0 +1,11 @@
+{
+  "id": "sign-bend-left",
+  "title": "Bend to the left",
+  "category": "roads",
+  "tags": ["curve left", "road sign", "traffic sign", "warning", "caution"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "role": "cut", "points": [[13.5, 17.25], [13.5, 14.25], [10.5, 11.25]] },
+    { "role": "cut", "points": [[13.25, 11.25], [10.5, 11.25], [10.5, 14]] }
+  ]
+}

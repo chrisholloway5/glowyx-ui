@@ -1,0 +1,14 @@
+{
+  "id": "glass-water-alert",
+  "title": "Glass of water with alert",
+  "category": "drinks",
+  "tags": [
+    "water warning",
+    "water problem",
+    "water error",
+    "check water",
+    "glass warning",
+    "glass problem"
+  ],
+  "shapes": [{ "part": "glass-water" }, { "part": "badge-alert" }]
+}

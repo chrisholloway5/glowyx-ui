@@ -1,0 +1,14 @@
+{
+  "id": "music-note-star",
+  "title": "Music note with star",
+  "category": "audio",
+  "tags": [
+    "favorite song",
+    "featured song",
+    "best song",
+    "rate song",
+    "favorite track",
+    "featured track"
+  ],
+  "shapes": [{ "part": "music-note" }, { "part": "badge-star" }]
+}

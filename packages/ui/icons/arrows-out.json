@@ -1,0 +1,11 @@
+{
+  "id": "arrows-out",
+  "title": "Expand arrows",
+  "category": "arrows",
+  "tags": ["grow", "outwards", "spread", "all sides"],
+  "shapes": [
+    { "role": "body", "rect": [9.75, 9.75, 4.5, 4.5, 1.5] },
+    { "role": "line", "line": [17.25, 12, 21.75, 12], "repeat": [4, 12, 12] },
+    { "role": "line", "points": [[19.5, 9.75], [21.75, 12], [19.5, 14.25]], "repeat": [4, 12, 12] }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "shape-torus",
+  "title": "Torus",
+  "category": "shapes",
+  "tags": ["3d", "donut", "geometry", "solid"],
+  "shapes": [
+    { "role": "body", "ellipse": [12, 12, 9.75, 7] },
+    { "role": "cut", "path": "M6.75 10.25c2.75 4.75 7.75 4.75 10.5 0" },
+    { "role": "cut", "path": "M8.5 12.5c1.5-3 5.5-3 7 0" }
+  ]
+}

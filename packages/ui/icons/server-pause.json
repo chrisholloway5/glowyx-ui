@@ -1,0 +1,14 @@
+{
+  "id": "server-pause",
+  "title": "Server with pause",
+  "category": "cloud",
+  "tags": [
+    "pause host",
+    "host on hold",
+    "hold host",
+    "suspended host",
+    "pause machine",
+    "machine on hold"
+  ],
+  "shapes": [{ "part": "server" }, { "part": "badge-pause" }]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "bow-tie",
+  "title": "Bow tie",
+  "category": "fashion",
+  "tags": ["formal", "party", "tuxedo", "wear"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[2.25, 5.25, 2.25], [12, 11.25], [12, 12.75], [2.25, 18.75, 2.25]],
+      "close": true
+    },
+    {
+      "role": "body",
+      "points": [[21.75, 5.25, 2.25], [12, 11.25], [12, 12.75], [21.75, 18.75, 2.25]],
+      "close": true
+    },
+    { "role": "body", "rect": [9.75, 9.75, 4.5, 4.5, 1.5], "clear": 1.5 }
+  ]
+}

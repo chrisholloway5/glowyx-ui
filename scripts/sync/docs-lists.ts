@@ -1,5 +1,6 @@
 /** The lists that the docs site reads, apps/docs/src/lists. */
 import { posix } from "node:path";
+import { iconTitle } from "../../apps/docs/src/content/icon-word.ts";
 import type { Item, Kind } from "../../apps/docs/src/content/item.ts";
 import { categories, kinds, type ThemeSort, themeSort } from "../../apps/docs/src/content/kinds.ts";
 import { countLooks } from "../../apps/docs/src/content/variants.ts";
@@ -125,9 +126,6 @@ const variablesByGroup = ({ items, root }: Pick<Library, "items" | "root">) => {
 };
 
 const sum = (numbers: readonly number[]) => numbers.reduce((total, number) => total + number, 0);
-
-/** "ai" as "AI", "arrows" as "Arrows". */
-const iconTitle = (id: string) => (id === "ai" ? "AI" : id.charAt(0).toUpperCase() + id.slice(1));
 
 /** The groups with pages of their own that aren't made of pieces. */
 export function groupsList(library: Library): string {

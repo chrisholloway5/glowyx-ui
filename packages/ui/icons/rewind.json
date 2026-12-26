@@ -2,7 +2,7 @@
   "id": "rewind",
   "title": "Rewind",
   "category": "media",
-  "tags": ["back", "seek back", "reverse", "replay"],
+  "tags": ["seek back", "reverse", "replay", "back"],
   "shapes": [
     {
       "role": "body",

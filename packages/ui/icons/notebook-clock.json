@@ -1,0 +1,14 @@
+{
+  "id": "notebook-clock",
+  "title": "Notebook with clock",
+  "category": "work",
+  "tags": [
+    "journal history",
+    "recent journal",
+    "scheduled journal",
+    "journal time",
+    "notes history",
+    "recent notes"
+  ],
+  "shapes": [{ "part": "notebook" }, { "part": "badge-clock" }]
+}

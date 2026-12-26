@@ -1,0 +1,12 @@
+{
+  "id": "small-caps",
+  "title": "Small caps",
+  "category": "text",
+  "tags": ["typography", "capital letters", "style", "heading"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 3.75, 14.25, 3.75] },
+    { "role": "line", "line": [8.25, 3.75, 8.25, 20.25] },
+    { "role": "line", "line": [15.75, 11.25, 21.75, 11.25] },
+    { "role": "line", "line": [18.75, 11.25, 18.75, 20.25] }
+  ]
+}

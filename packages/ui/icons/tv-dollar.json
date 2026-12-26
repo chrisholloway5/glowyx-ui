@@ -1,0 +1,14 @@
+{
+  "id": "tv-dollar",
+  "title": "Television with dollar sign",
+  "category": "video",
+  "tags": [
+    "television price",
+    "television cost",
+    "paid television",
+    "television payment",
+    "tv set price",
+    "tv set cost"
+  ],
+  "shapes": [{ "part": "tv" }, { "part": "badge-dollar", "inside": true, "move": [-9, -4.5] }]
+}

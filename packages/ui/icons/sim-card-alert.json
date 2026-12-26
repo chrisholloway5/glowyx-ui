@@ -1,0 +1,14 @@
+{
+  "id": "sim-card-alert",
+  "title": "SIM card with alert",
+  "category": "calls",
+  "tags": [
+    "sim warning",
+    "sim problem",
+    "sim error",
+    "check sim",
+    "mobile plan warning",
+    "mobile plan problem"
+  ],
+  "shapes": [{ "part": "sim-card-beside" }, { "part": "badge-alert" }]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "piggy-bank-plus",
+  "title": "Piggy bank with plus",
+  "category": "payments",
+  "tags": [
+    "add savings",
+    "new savings",
+    "create savings",
+    "extra savings",
+    "add money box",
+    "new money box"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "piggy-bank", "flip": "x" }, { "part": "badge-plus" }]
+}

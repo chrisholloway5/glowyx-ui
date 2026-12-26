@@ -1,0 +1,7 @@
+{
+  "id": "train-up",
+  "title": "Train with arrow up",
+  "category": "rail",
+  "tags": ["upload train", "train up", "send train", "raise train", "upload railway", "railway up"],
+  "shapes": [{ "part": "train" }, { "part": "badge-arrow-up" }]
+}

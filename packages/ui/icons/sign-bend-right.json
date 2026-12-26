@@ -1,0 +1,11 @@
+{
+  "id": "sign-bend-right",
+  "title": "Bend to the right",
+  "category": "roads",
+  "tags": ["curve", "road sign", "traffic sign", "warning", "caution"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "role": "cut", "points": [[10.5, 17.25], [10.5, 14.25], [13.5, 11.25]] },
+    { "role": "cut", "points": [[10.75, 11.25], [13.5, 11.25], [13.5, 14]] }
+  ]
+}

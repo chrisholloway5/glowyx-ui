@@ -1,0 +1,11 @@
+{
+  "id": "weather-balloon",
+  "title": "Weather balloon",
+  "category": "science",
+  "tags": ["measure", "atmosphere", "meteorology", "rise"],
+  "shapes": [
+    { "role": "body", "circle": [12, 8.25, 6] },
+    { "role": "line", "line": [12, 14.25, 12, 18] },
+    { "role": "body", "rect": [9.75, 18, 4.5, 3.75, 0.75] }
+  ]
+}

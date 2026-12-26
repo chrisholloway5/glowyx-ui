@@ -1,0 +1,17 @@
+{
+  "id": "phone-lock",
+  "title": "Phone with lock",
+  "category": "calls",
+  "tags": [
+    "private call",
+    "locked call",
+    "protected call",
+    "secure call",
+    "private telephone",
+    "locked telephone"
+  ],
+  "shapes": [
+    { "part": "phone" },
+    { "part": "badge-lock", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

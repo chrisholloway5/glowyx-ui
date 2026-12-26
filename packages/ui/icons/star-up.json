@@ -1,0 +1,14 @@
+{
+  "id": "star-up",
+  "title": "Star with arrow up",
+  "category": "favorites",
+  "tags": [
+    "upload favorite",
+    "favorite up",
+    "send favorite",
+    "raise favorite",
+    "upload rating",
+    "rating up"
+  ],
+  "shapes": [{ "part": "star" }, { "part": "badge-arrow-up" }]
+}

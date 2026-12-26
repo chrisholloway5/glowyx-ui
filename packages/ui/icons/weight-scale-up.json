@@ -1,0 +1,8 @@
+{
+  "id": "weight-scale-up",
+  "title": "Weighing scale with arrow up",
+  "category": "health",
+  "tags": ["upload weight", "weight up", "send weight", "raise weight", "upload scale", "scale up"],
+  "shapes": [{ "part": "weight-scale" }, { "part": "badge-arrow-up" }],
+  "allow": { "line": "the needle stands in the dial's hole, where the solid style shows it" }
+}

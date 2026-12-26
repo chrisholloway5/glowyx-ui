@@ -1,0 +1,14 @@
+{
+  "id": "umbrella-x",
+  "title": "Umbrella with cross",
+  "category": "weather",
+  "tags": [
+    "delete insurance",
+    "cancel insurance",
+    "insurance failed",
+    "close insurance",
+    "delete rain cover",
+    "cancel rain cover"
+  ],
+  "shapes": [{ "part": "umbrella-beside" }, { "part": "badge-cross" }]
+}

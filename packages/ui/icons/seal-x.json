@@ -1,0 +1,17 @@
+{
+  "id": "seal-x",
+  "title": "Quality seal with cross",
+  "category": "shapes",
+  "tags": [
+    "delete quality seal",
+    "cancel quality seal",
+    "quality seal failed",
+    "close quality seal",
+    "delete award badge",
+    "cancel award badge"
+  ],
+  "shapes": [
+    { "part": "seal" },
+    { "part": "badge-cross", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

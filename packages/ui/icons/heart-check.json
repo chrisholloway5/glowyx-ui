@@ -1,0 +1,14 @@
+{
+  "id": "heart-check",
+  "title": "Heart with check",
+  "category": "favorites",
+  "tags": [
+    "like done",
+    "approved like",
+    "confirmed like",
+    "like complete",
+    "love done",
+    "approved love"
+  ],
+  "shapes": [{ "part": "heart" }, { "part": "badge-check" }]
+}

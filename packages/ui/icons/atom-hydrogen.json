@@ -1,0 +1,11 @@
+{
+  "id": "atom-hydrogen",
+  "title": "Hydrogen atom",
+  "category": "science",
+  "tags": ["one electron", "orbit", "nucleus", "physics"],
+  "shapes": [
+    { "role": "line", "circle": [12, 12, 9] },
+    { "role": "dot", "circle": [12, 12, 2.75] },
+    { "role": "dot", "circle": [18.5, 5.75, 2.25] }
+  ]
+}

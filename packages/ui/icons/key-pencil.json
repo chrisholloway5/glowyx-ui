@@ -1,0 +1,14 @@
+{
+  "id": "key-pencil",
+  "title": "Key edit",
+  "category": "security",
+  "tags": [
+    "edit access key",
+    "change access key",
+    "rename access key",
+    "write access key",
+    "edit credential",
+    "change credential"
+  ],
+  "shapes": [{ "part": "key-beside" }, { "part": "badge-pencil" }]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "tenge",
+  "title": "Tenge",
+  "category": "payments",
+  "tags": ["kzt", "kazakhstan", "money", "currency"],
+  "shapes": [
+    { "role": "line", "line": [5.25, 3.75, 18.75, 3.75] },
+    { "role": "line", "line": [5.25, 8.25, 18.75, 8.25] },
+    { "role": "line", "line": [12, 8.25, 12, 20.25] }
+  ]
+}

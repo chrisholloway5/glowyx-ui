@@ -1,0 +1,14 @@
+{
+  "id": "image-dollar",
+  "title": "Image with dollar sign",
+  "category": "photography",
+  "tags": [
+    "photo price",
+    "photo cost",
+    "paid photo",
+    "photo payment",
+    "picture price",
+    "picture cost"
+  ],
+  "shapes": [{ "part": "image" }, { "part": "badge-dollar" }]
+}

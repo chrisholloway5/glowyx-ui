@@ -1,0 +1,17 @@
+{
+  "id": "fridge-wifi",
+  "title": "Fridge with wireless signal",
+  "category": "appliances",
+  "tags": [
+    "wireless refrigerator",
+    "connected refrigerator",
+    "smart refrigerator",
+    "refrigerator online",
+    "wireless fridge",
+    "connected fridge"
+  ],
+  "shapes": [
+    { "part": "fridge-blank" },
+    { "part": "badge-wifi", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

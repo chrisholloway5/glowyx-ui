@@ -519,13 +519,25 @@ export const moved = (dx: number, dy: number): Matrix => [1, 0, 0, 1, dx, dy];
 export const flipped = (axis: "x" | "y"): Matrix =>
   axis === "x" ? [-1, 0, 0, 1, 24, 0] : [1, 0, 0, -1, 0, 24];
 
-/** Applies a move, a turn or a flip. Anything that stretches would spoil the arcs. */
+/** Larger or smaller around a point. */
+export const scaled = (by: number, cx: number, cy: number): Matrix => [
+  by,
+  0,
+  0,
+  by,
+  cx - by * cx,
+  cy - by * cy,
+];
+
+/** Applies a move, a turn, a flip or a scale. Anything that stretches one way would spoil the arcs. */
 export function transform(subpaths: readonly Subpath[], m: Matrix): Subpath[] {
   const at = ([x, y]: Point): Point => [
     tidy(m[0] * x + m[2] * y + m[4]),
     tidy(m[1] * x + m[3] * y + m[5]),
   ];
-  const mirrored = m[0] * m[3] - m[1] * m[2] < 0;
+  const area = m[0] * m[3] - m[1] * m[2];
+  const mirrored = area < 0;
+  const by = Math.sqrt(Math.abs(area));
   return subpaths.map((subpath) => ({
     closed: subpath.closed,
     segments: subpath.segments.map((segment): Segment => {
@@ -542,6 +554,7 @@ export function transform(subpaths: readonly Subpath[], m: Matrix): Subpath[] {
         from,
         to,
         center,
+        radius: tidy(segment.radius * by),
         start,
         sweep: mirrored ? -segment.sweep : segment.sweep,
       };
@@ -637,10 +650,63 @@ function joined(numbers: readonly string[]): string {
   return text;
 }
 
-/** Rounded ends would move the middle of an arc that nearly meets itself, so it is written as two. */
-function halved(segment: Segment): Segment[] {
-  if (segment.kind !== "arc" || Math.abs(segment.sweep) < 4.4) return [segment];
-  return [slice(segment, 0, 0.5), slice(segment, 0.5, 1)];
+const rounded = (point: Point, digits: number): Point => [
+  Number(point[0].toFixed(digits)),
+  Number(point[1].toFixed(digits)),
+];
+
+/** How far the middle of an arc may move because its numbers are rounded, in units. */
+const STEADY = 0.02;
+
+/**
+ * An arc for path data, which has its ends, its radius and which way round it goes. Once the ends are
+ * rounded, the true radius draws another arc: half a disc of 21.75 units lost a third of a unit. So
+ * the radius here is the one that leads through the true middle, with as few digits as keep it there.
+ * An arc that nearly meets itself turns with its ends, so that one is written as two.
+ */
+function steady(
+  segment: Extract<Segment, { kind: "arc" }>,
+  digits: number,
+): { to: Point; radius: string; large: boolean }[] {
+  const from = rounded(segment.from, digits);
+  const to = rounded(segment.to, digits);
+  const half = distance(from, to) / 2;
+  if (half > 0) {
+    // The arc's middle as it is seen from the middle between its ends.
+    const center = mix(from, to, 0.5);
+    const middle = pointAt(segment, 0.5);
+    const [x, y] = [middle[0] - center[0], middle[1] - center[1]];
+    const [dx, dy] = [(to[0] - center[0]) / half, (to[1] - center[1]) / half];
+    const aside = x * dx + y * dy;
+    const height = Math.abs(x * dy - y * dx);
+    const holds = (radius: number) => {
+      // A radius that is too short for its ends draws half a circle.
+      const apothem = Math.sqrt(Math.max(0, radius ** 2 - half ** 2));
+      const drawn = Math.max(radius, half) + (height > half ? apothem : -apothem);
+      return Math.hypot(aside, drawn - height) < STEADY;
+    };
+    const through = (height ** 2 + half ** 2) / (2 * height);
+    for (let more = digits; more < digits + 3; more++) {
+      const unit = 10 ** more;
+      const radius = [
+        segment.radius,
+        Math.floor(through * unit) / unit,
+        Math.ceil(through * unit) / unit,
+      ]
+        .map((near) => Number(near.toFixed(more)))
+        .find(holds);
+      if (radius === undefined) continue;
+      return [
+        { to: segment.to, radius: short(radius, more), large: height > half && radius > half },
+      ];
+    }
+  }
+  if (lengthOf(segment) < 0.1) {
+    return [{ to: segment.to, radius: short(segment.radius, digits), large: false }];
+  }
+  return [slice(segment, 0, 0.5), slice(segment, 0.5, 1)].flatMap((part) =>
+    part.kind === "arc" ? steady(part, digits) : [],
+  );
 }
 
 /** Subpaths as path data, every command relative or absolute, whichever is shorter. */
@@ -665,7 +731,7 @@ export function toPathData(subpaths: readonly Subpath[], digits = 2): string {
     lastCommand = letter;
   };
   const go = (to: Point) => {
-    here = [Number(to[0].toFixed(digits)), Number(to[1].toFixed(digits))];
+    here = rounded(to, digits);
   };
   const pair = (point: Point) => [f(point[0]), f(point[1])];
   const offset = (point: Point) => {
@@ -679,9 +745,19 @@ export function toPathData(subpaths: readonly Subpath[], digits = 2): string {
     write("M", pair(start), text ? offset(start) : pair(start));
     go(start);
     const last = segments.at(-1);
-    for (const segment of segments.flatMap(halved)) {
+    for (const segment of segments) {
       // The closing command draws the last straight side.
       if (closed && segment === last && segment.kind === "line") continue;
+      if (segment.kind === "arc") {
+        for (const { to, radius, large } of steady(segment, digits)) {
+          const by = offset(to);
+          if (by.every((value) => value === "0")) continue;
+          const way = [radius, radius, "0", large ? "1" : "0", segment.sweep > 0 ? "1" : "0"];
+          write("A", [...way, ...pair(to)], [...way, ...by]);
+          go(to);
+        }
+        continue;
+      }
       const { to } = segment;
       const [dx = "0", dy = "0"] = offset(to);
       if (segment.kind === "line") {
@@ -689,12 +765,6 @@ export function toPathData(subpaths: readonly Subpath[], digits = 2): string {
         if (dy === "0") write("H", [f(to[0])], [dx]);
         else if (dx === "0") write("V", [f(to[1])], [dy]);
         else write("L", pair(to), [dx, dy]);
-      } else if (segment.kind === "arc") {
-        if (dx === "0" && dy === "0") continue;
-        const radius = f(segment.radius);
-        const large = Math.abs(segment.sweep) > Math.PI + 1e-6 ? "1" : "0";
-        const flags = [radius, radius, "0", large, segment.sweep > 0 ? "1" : "0"];
-        write("A", [...flags, ...pair(to)], [...flags, dx, dy]);
       } else {
         write(
           "C",

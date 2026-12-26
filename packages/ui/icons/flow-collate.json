@@ -1,0 +1,12 @@
+{
+  "id": "flow-collate",
+  "title": "Collate step",
+  "category": "diagrams",
+  "tags": ["flowchart", "arrange", "hourglass shape", "put in order"],
+  "shapes": [
+    { "role": "line", "line": [12, 2.25, 12, 5.25] },
+    { "role": "body", "points": [[4.5, 5.25], [19.5, 5.25], [12, 12]], "close": true },
+    { "role": "body", "points": [[12, 12], [19.5, 18.75], [4.5, 18.75]], "close": true },
+    { "role": "line", "line": [12, 18.75, 12, 21.75] }
+  ]
+}

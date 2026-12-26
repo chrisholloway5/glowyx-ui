@@ -1,0 +1,14 @@
+{
+  "id": "parking-pin",
+  "title": "Parking with map pin",
+  "category": "roads",
+  "tags": [
+    "parking lot location",
+    "parking lot place",
+    "nearby parking lot",
+    "track parking lot",
+    "car park location",
+    "car park place"
+  ],
+  "shapes": [{ "part": "parking" }, { "part": "badge-pin" }]
+}

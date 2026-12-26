@@ -1,0 +1,14 @@
+{
+  "id": "compass-pin",
+  "title": "Compass with map pin",
+  "category": "maps",
+  "tags": [
+    "compass location",
+    "compass place",
+    "nearby compass",
+    "track compass",
+    "direction location",
+    "direction place"
+  ],
+  "shapes": [{ "part": "compass-beside" }, { "part": "badge-pin" }]
+}

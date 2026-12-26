@@ -1,0 +1,14 @@
+{
+  "id": "notebook-minus",
+  "title": "Notebook with minus",
+  "category": "work",
+  "tags": [
+    "remove journal",
+    "take away journal",
+    "fewer journal",
+    "less journal",
+    "remove notes",
+    "take away notes"
+  ],
+  "shapes": [{ "part": "notebook" }, { "part": "badge-minus" }]
+}

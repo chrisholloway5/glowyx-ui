@@ -1,0 +1,14 @@
+{
+  "id": "quote-block",
+  "title": "Block quote",
+  "category": "text",
+  "tags": ["citation", "testimonial", "editor", "indent"],
+  "mirror": true,
+  "shapes": [
+    { "role": "dot", "rect": [2.25, 3, 3, 18, 1.5] },
+    { "role": "line", "line": [9.75, 5.25, 21.75, 5.25] },
+    { "role": "line", "line": [9.75, 9.75, 18.75, 9.75] },
+    { "role": "line", "line": [9.75, 14.25, 21.75, 14.25] },
+    { "role": "line", "line": [9.75, 18.75, 15.75, 18.75] }
+  ]
+}

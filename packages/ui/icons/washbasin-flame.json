@@ -1,0 +1,7 @@
+{
+  "id": "washbasin-flame",
+  "title": "Washbasin with flame",
+  "category": "bathroom",
+  "tags": ["hot sink", "sink heat", "popular sink", "trending sink", "hot basin", "basin heat"],
+  "shapes": [{ "part": "washbasin" }, { "part": "badge-flame" }]
+}

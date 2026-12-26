@@ -1,0 +1,14 @@
+{
+  "id": "basket-clock",
+  "title": "Basket with clock",
+  "category": "commerce",
+  "tags": [
+    "shopping basket history",
+    "recent shopping basket",
+    "scheduled shopping basket",
+    "shopping basket time",
+    "groceries history",
+    "recent groceries"
+  ],
+  "shapes": [{ "part": "basket" }, { "part": "badge-clock" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "microscope-x",
+  "title": "Microscope with cross",
+  "category": "science",
+  "tags": [
+    "delete microscope",
+    "cancel microscope",
+    "microscope failed",
+    "close microscope",
+    "delete research",
+    "cancel research"
+  ],
+  "shapes": [{ "part": "microscope-beside" }, { "part": "badge-cross" }]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "sunglasses-star",
+  "title": "Sunglasses with star",
+  "category": "fashion",
+  "tags": [
+    "favorite glasses",
+    "featured glasses",
+    "best glasses",
+    "rate glasses",
+    "favorite shades",
+    "featured shades"
+  ],
+  "shapes": [
+    { "part": "sunglasses-beside" },
+    { "part": "badge-star", "clear": 0, "move": [-6.75, -13.5] }
+  ]
+}

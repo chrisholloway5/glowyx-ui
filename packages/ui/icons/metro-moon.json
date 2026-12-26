@@ -1,0 +1,14 @@
+{
+  "id": "metro-moon",
+  "title": "Metro with moon",
+  "category": "rail",
+  "tags": [
+    "subway at night",
+    "night subway",
+    "sleeping subway",
+    "subway do not disturb",
+    "underground at night",
+    "night underground"
+  ],
+  "shapes": [{ "part": "metro" }, { "part": "badge-moon" }]
+}

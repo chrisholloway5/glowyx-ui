@@ -1,0 +1,14 @@
+{
+  "id": "cloud-rain-search",
+  "title": "Rain cloud search",
+  "category": "weather",
+  "tags": [
+    "find rain",
+    "look for rain",
+    "browse rain",
+    "rain lookup",
+    "find shower",
+    "look for shower"
+  ],
+  "shapes": [{ "part": "cloud-rain" }, { "part": "badge-search" }]
+}

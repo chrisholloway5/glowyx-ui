@@ -1,0 +1,14 @@
+{
+  "id": "wifi-zap",
+  "title": "Wi-Fi with bolt",
+  "category": "connectivity",
+  "tags": [
+    "fast wireless",
+    "instant wireless",
+    "wireless power",
+    "wireless automation",
+    "fast network",
+    "instant network"
+  ],
+  "shapes": [{ "part": "wifi" }, { "part": "badge-bolt" }]
+}

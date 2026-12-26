@@ -1,0 +1,11 @@
+{
+  "id": "dry-clean-gentle",
+  "title": "Gentle dry clean",
+  "category": "cleaning",
+  "tags": ["solvent", "professional care", "mild", "care symbol", "laundry label"],
+  "shapes": [
+    { "role": "body", "circle": [12, 9.75, 7.5] },
+    { "role": "cut", "letters": ["P", 12, 6.75] },
+    { "role": "line", "line": [6.75, 21.75, 17.25, 21.75] }
+  ]
+}

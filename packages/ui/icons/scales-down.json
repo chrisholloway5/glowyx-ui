@@ -1,0 +1,7 @@
+{
+  "id": "scales-down",
+  "title": "Scales with arrow down",
+  "category": "law",
+  "tags": ["download law", "law down", "save law", "lower law", "download justice", "justice down"],
+  "shapes": [{ "part": "scales-beside" }, { "part": "badge-arrow-down" }]
+}

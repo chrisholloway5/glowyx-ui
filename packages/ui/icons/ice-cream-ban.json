@@ -1,0 +1,14 @@
+{
+  "id": "ice-cream-ban",
+  "title": "Ice cream with stop sign",
+  "category": "food",
+  "tags": [
+    "blocked ice cream",
+    "no ice cream",
+    "forbidden ice cream",
+    "not allowed ice cream",
+    "blocked dessert",
+    "no dessert"
+  ],
+  "shapes": [{ "part": "ice-cream" }, { "part": "badge-ban" }]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "bottling",
+  "title": "Bottling",
+  "category": "manufacturing",
+  "tags": ["filling line", "drinks", "brewery", "production"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 20.25, 21.75, 20.25] },
+    { "role": "body", "path": "M5.25 3.75h3v3.75l1.5 2.25v7.5h-6v-7.5L5.25 7.5z" },
+    { "role": "body", "path": "M14.25 3.75h3v3.75l1.5 2.25v7.5h-6v-7.5L14.25 7.5z" }
+  ]
+}

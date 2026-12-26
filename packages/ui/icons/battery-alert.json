@@ -1,0 +1,14 @@
+{
+  "id": "battery-alert",
+  "title": "Battery with alert",
+  "category": "hardware",
+  "tags": [
+    "battery warning",
+    "battery problem",
+    "battery error",
+    "check battery",
+    "charge warning",
+    "charge problem"
+  ],
+  "shapes": [{ "part": "battery" }, { "part": "badge-alert" }]
+}

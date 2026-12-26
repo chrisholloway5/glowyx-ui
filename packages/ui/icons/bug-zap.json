@@ -1,0 +1,14 @@
+{
+  "id": "bug-zap",
+  "title": "Bug with bolt",
+  "category": "development",
+  "tags": [
+    "fast bug",
+    "instant bug",
+    "bug power",
+    "bug automation",
+    "fast defect",
+    "instant defect"
+  ],
+  "shapes": [{ "part": "bug" }, { "part": "badge-bolt" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "bag-clock",
+  "title": "Shopping bag with clock",
+  "category": "commerce",
+  "tags": [
+    "purchase history",
+    "recent purchase",
+    "scheduled purchase",
+    "purchase time",
+    "order history",
+    "recent order"
+  ],
+  "shapes": [{ "part": "bag" }, { "part": "badge-clock" }]
+}

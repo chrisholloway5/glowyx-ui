@@ -1,0 +1,15 @@
+{
+  "id": "wind-turbine-clock",
+  "title": "Wind turbine with clock",
+  "category": "energy",
+  "tags": [
+    "wind power history",
+    "recent wind power",
+    "scheduled wind power",
+    "wind power time",
+    "wind energy history",
+    "recent wind energy"
+  ],
+  "shapes": [{ "part": "wind-turbine-beside" }, { "part": "badge-clock" }],
+  "allow": { "gap": "the blades and the tower meet at the hub" }
+}

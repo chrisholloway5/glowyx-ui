@@ -1,0 +1,14 @@
+{
+  "id": "shape-trapezoid",
+  "title": "Trapezoid",
+  "category": "shapes",
+  "tags": ["geometry", "four sides", "form", "slanted"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[7.5, 5.25], [16.5, 5.25], [21.75, 18.75], [2.25, 18.75]],
+      "close": true,
+      "r": 2.25
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "server-question",
+  "title": "Server with question mark",
+  "category": "cloud",
+  "tags": [
+    "host help",
+    "unknown host",
+    "host missing",
+    "which host",
+    "machine help",
+    "unknown machine"
+  ],
+  "shapes": [{ "part": "server" }, { "part": "badge-question" }]
+}

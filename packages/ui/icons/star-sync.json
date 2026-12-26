@@ -1,0 +1,14 @@
+{
+  "id": "star-sync",
+  "title": "Star with round arrow",
+  "category": "favorites",
+  "tags": [
+    "refresh favorite",
+    "sync favorite",
+    "update favorite",
+    "renew favorite",
+    "refresh rating",
+    "sync rating"
+  ],
+  "shapes": [{ "part": "star" }, { "part": "badge-sync" }]
+}

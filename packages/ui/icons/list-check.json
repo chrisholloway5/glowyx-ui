@@ -1,0 +1,15 @@
+{
+  "id": "list-check",
+  "title": "List with check",
+  "category": "text",
+  "tags": [
+    "list done",
+    "approved list",
+    "confirmed list",
+    "list complete",
+    "items done",
+    "approved items"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "list" }, { "part": "badge-check" }]
+}

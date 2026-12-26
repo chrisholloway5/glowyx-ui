@@ -1,0 +1,14 @@
+{
+  "id": "user-trend",
+  "title": "User with line going up",
+  "category": "people",
+  "tags": [
+    "person growth",
+    "rising person",
+    "person trend",
+    "person performance",
+    "account growth",
+    "rising account"
+  ],
+  "shapes": [{ "part": "user" }, { "part": "badge-trend" }]
+}

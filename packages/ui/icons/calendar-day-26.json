@@ -1,0 +1,7 @@
+{
+  "id": "calendar-day-26",
+  "title": "26th of the month",
+  "category": "time",
+  "tags": ["26", "day 26", "date 26", "26th day"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["26", 12, 12.75] }]
+}

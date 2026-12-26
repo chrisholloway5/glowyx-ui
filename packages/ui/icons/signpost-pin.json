@@ -1,0 +1,14 @@
+{
+  "id": "signpost-pin",
+  "title": "Signpost with map pin",
+  "category": "maps",
+  "tags": [
+    "signpost location",
+    "signpost place",
+    "nearby signpost",
+    "track signpost",
+    "directions location",
+    "directions place"
+  ],
+  "shapes": [{ "part": "signpost" }, { "part": "badge-pin" }]
+}

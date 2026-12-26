@@ -1,0 +1,14 @@
+{
+  "id": "flask-search",
+  "title": "Flask search",
+  "category": "science",
+  "tags": [
+    "find experiment",
+    "look for experiment",
+    "browse experiment",
+    "experiment lookup",
+    "find laboratory",
+    "look for laboratory"
+  ],
+  "shapes": [{ "part": "flask-beside" }, { "part": "badge-search" }]
+}

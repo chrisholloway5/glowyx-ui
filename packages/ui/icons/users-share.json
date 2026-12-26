@@ -1,0 +1,21 @@
+{
+  "id": "users-share",
+  "title": "Users with arrow out",
+  "category": "people",
+  "tags": [
+    "group leave",
+    "share people",
+    "open people",
+    "export people",
+    "external people",
+    "share team",
+    "exit",
+    "quit community",
+    "leave chat"
+  ],
+  "shapes": [
+    { "part": "user-beside", "move": [6, 0] },
+    { "part": "user-beside", "clear": 1.5 },
+    { "part": "badge-arrow-out" }
+  ]
+}

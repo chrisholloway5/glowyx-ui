@@ -1,0 +1,7 @@
+{
+  "id": "day-today",
+  "title": "Today",
+  "category": "time",
+  "tags": ["current date", "now", "calendar", "mark"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "circle": [12, 15.25, 2.75] }]
+}

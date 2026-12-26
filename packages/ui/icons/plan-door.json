@@ -1,0 +1,11 @@
+{
+  "id": "plan-door",
+  "title": "Door on a plan",
+  "category": "construction",
+  "tags": ["floor plan", "architect", "swing", "opening"],
+  "shapes": [
+    { "role": "line", "points": [[2.25, 20.25], [5.25, 20.25], [5.25, 5.25]] },
+    { "role": "line", "path": "M5.25 5.25a15 15 0 0 1 15 15" },
+    { "role": "line", "line": [20.25, 20.25, 21.75, 20.25] }
+  ]
+}

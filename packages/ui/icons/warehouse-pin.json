@@ -1,0 +1,14 @@
+{
+  "id": "warehouse-pin",
+  "title": "Warehouse with map pin",
+  "category": "logistics",
+  "tags": [
+    "warehouse location",
+    "warehouse place",
+    "nearby warehouse",
+    "track warehouse",
+    "stock location",
+    "stock place"
+  ],
+  "shapes": [{ "part": "warehouse" }, { "part": "badge-pin" }]
+}

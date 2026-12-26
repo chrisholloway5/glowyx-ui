@@ -1,0 +1,14 @@
+{
+  "id": "vending-machine-x",
+  "title": "Vending machine with cross",
+  "category": "commerce",
+  "tags": [
+    "delete vending machine",
+    "cancel vending machine",
+    "vending machine failed",
+    "close vending machine",
+    "delete snacks",
+    "cancel snacks"
+  ],
+  "shapes": [{ "part": "vending-machine" }, { "part": "badge-cross" }]
+}

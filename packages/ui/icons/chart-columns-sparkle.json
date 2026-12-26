@@ -1,0 +1,14 @@
+{
+  "id": "chart-columns-sparkle",
+  "title": "Column chart with spark",
+  "category": "charts",
+  "tags": [
+    "chart with ai",
+    "generate chart",
+    "smart chart",
+    "magic chart",
+    "report with ai",
+    "generate report"
+  ],
+  "shapes": [{ "part": "chart-columns" }, { "part": "badge-sparkle" }]
+}

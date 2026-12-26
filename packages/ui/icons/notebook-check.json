@@ -1,0 +1,14 @@
+{
+  "id": "notebook-check",
+  "title": "Notebook with check",
+  "category": "work",
+  "tags": [
+    "journal done",
+    "approved journal",
+    "confirmed journal",
+    "journal complete",
+    "notes done",
+    "approved notes"
+  ],
+  "shapes": [{ "part": "notebook" }, { "part": "badge-check" }]
+}

@@ -1,7 +1,7 @@
 {
   "id": "cloud-off",
   "title": "Cloud off",
-  "category": "connectivity",
+  "category": "cloud",
   "tags": ["offline", "no connection", "not synced", "unavailable"],
   "shapes": [
     {

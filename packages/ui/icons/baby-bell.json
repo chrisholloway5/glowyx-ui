@@ -1,0 +1,14 @@
+{
+  "id": "baby-bell",
+  "title": "Baby with bell",
+  "category": "people",
+  "tags": [
+    "baby reminder",
+    "baby notification",
+    "baby alarm",
+    "notify about baby",
+    "infant reminder",
+    "infant notification"
+  ],
+  "shapes": [{ "part": "baby-beside" }, { "part": "badge-bell" }]
+}

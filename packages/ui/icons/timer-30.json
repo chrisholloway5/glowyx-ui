@@ -1,0 +1,12 @@
+{
+  "id": "timer-30",
+  "title": "Timer for 30",
+  "category": "time",
+  "tags": ["30", "30 seconds", "30 minutes", "countdown 30"],
+  "shapes": [
+    { "role": "body", "circle": [12, 13.5, 8.25] },
+    { "role": "line", "line": [12, 2.25, 12, 5.25] },
+    { "role": "line", "line": [9.75, 2.25, 14.25, 2.25] },
+    { "role": "cut", "letters": ["30", 12, 10.5] }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "ticket-music",
+  "title": "Ticket with note",
+  "category": "travel",
+  "tags": [
+    "ticket music",
+    "ticket song",
+    "ticket sound",
+    "ticket audio",
+    "admission music",
+    "admission song"
+  ],
+  "shapes": [
+    { "part": "ticket-stub" },
+    { "part": "badge-music", "inside": true, "move": [-6, -6.75] }
+  ]
+}

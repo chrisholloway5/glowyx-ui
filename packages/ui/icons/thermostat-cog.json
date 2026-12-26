@@ -1,0 +1,14 @@
+{
+  "id": "thermostat-cog",
+  "title": "Thermostat settings",
+  "category": "appliances",
+  "tags": [
+    "thermostat settings",
+    "configure thermostat",
+    "manage thermostat",
+    "thermostat options",
+    "room temperature settings",
+    "configure room temperature"
+  ],
+  "shapes": [{ "part": "thermostat" }, { "part": "badge-gear" }]
+}

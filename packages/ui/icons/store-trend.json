@@ -1,0 +1,14 @@
+{
+  "id": "store-trend",
+  "title": "Store with line going up",
+  "category": "commerce",
+  "tags": [
+    "shop growth",
+    "rising shop",
+    "shop trend",
+    "shop performance",
+    "storefront growth",
+    "rising storefront"
+  ],
+  "shapes": [{ "part": "store-beside" }, { "part": "badge-trend" }]
+}

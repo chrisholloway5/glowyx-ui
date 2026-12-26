@@ -1,0 +1,12 @@
+{
+  "title": "Drone with three rotors, for a badge",
+  "shapes": [
+    { "role": "line", "line": [7.5, 7.5, 9.5, 9.5] },
+    { "role": "line", "line": [16.5, 7.5, 14.5, 9.5] },
+    { "role": "line", "line": [7.5, 16.5, 9.5, 14.5] },
+    { "role": "body", "circle": [5.25, 5.25, 3] },
+    { "role": "body", "circle": [18.75, 5.25, 3] },
+    { "role": "body", "circle": [5.25, 18.75, 3] },
+    { "role": "body", "rect": [9, 9, 6, 6, 2.25] }
+  ]
+}

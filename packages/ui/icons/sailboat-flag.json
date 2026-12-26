@@ -1,0 +1,18 @@
+{
+  "id": "sailboat-flag",
+  "title": "Sailboat with flag",
+  "category": "marine",
+  "tags": [
+    "report sailing boat",
+    "mark sailing boat",
+    "flagged sailing boat",
+    "important sailing boat",
+    "report yacht",
+    "mark yacht"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "sailboat-beside" },
+    { "part": "badge-flag", "clear": 0, "move": [-1.5, -10.5] }
+  ]
+}

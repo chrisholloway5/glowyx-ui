@@ -1,0 +1,14 @@
+{
+  "id": "perfume-x",
+  "title": "Perfume with cross",
+  "category": "beauty",
+  "tags": [
+    "delete fragrance",
+    "cancel fragrance",
+    "fragrance failed",
+    "close fragrance",
+    "delete scent",
+    "cancel scent"
+  ],
+  "shapes": [{ "part": "perfume" }, { "part": "badge-cross" }]
+}

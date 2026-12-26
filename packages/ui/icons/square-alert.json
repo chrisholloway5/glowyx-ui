@@ -1,0 +1,17 @@
+{
+  "id": "square-alert",
+  "title": "Square with alert",
+  "category": "shapes",
+  "tags": [
+    "box warning",
+    "box problem",
+    "box error",
+    "check box",
+    "square warning",
+    "square problem"
+  ],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-alert", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

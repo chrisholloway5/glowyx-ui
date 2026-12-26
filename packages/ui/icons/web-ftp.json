@@ -1,0 +1,7 @@
+{
+  "id": "web-ftp",
+  "title": "File transfer",
+  "category": "development",
+  "tags": ["ftp", "upload files", "server", "protocol", "sftp"],
+  "shapes": [{ "part": "window-top" }, { "role": "cut", "letters": ["FTP", 12, 14.25] }]
+}

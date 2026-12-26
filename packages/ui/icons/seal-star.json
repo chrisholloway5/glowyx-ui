@@ -1,0 +1,17 @@
+{
+  "id": "seal-star",
+  "title": "Quality seal with star",
+  "category": "shapes",
+  "tags": [
+    "favorite quality seal",
+    "featured quality seal",
+    "best quality seal",
+    "rate quality seal",
+    "favorite award badge",
+    "featured award badge"
+  ],
+  "shapes": [
+    { "part": "seal" },
+    { "part": "badge-star", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

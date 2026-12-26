@@ -1,0 +1,15 @@
+{
+  "id": "milestone-alert",
+  "title": "Milestone with alert",
+  "category": "work",
+  "tags": [
+    "milestone warning",
+    "milestone problem",
+    "milestone error",
+    "check milestone",
+    "checkpoint warning",
+    "checkpoint problem"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "milestone" }, { "part": "badge-alert" }]
+}

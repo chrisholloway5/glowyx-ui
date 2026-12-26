@@ -1,0 +1,14 @@
+{
+  "id": "playlist-pause",
+  "title": "Playlist with pause",
+  "category": "audio",
+  "tags": [
+    "pause playlist",
+    "playlist on hold",
+    "hold playlist",
+    "suspended playlist",
+    "pause queue",
+    "queue on hold"
+  ],
+  "shapes": [{ "part": "playlist" }, { "part": "badge-pause" }]
+}

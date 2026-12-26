@@ -1,7 +1,7 @@
 {
   "id": "phone-off",
   "title": "Phone off",
-  "category": "communication",
+  "category": "calls",
   "tags": ["no calls", "call ended", "do not call", "unavailable"],
   "shapes": [
     {

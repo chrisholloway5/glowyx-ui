@@ -68,8 +68,10 @@ export const limits = {
   // The dashboard's lists: its files, each with a button to copy it, and all the pieces in it.
   template: { title: "Template", script: 240 * kB, html: 130 * kB, gz: 22 * kB },
   alone: { title: "Template alone", script: 314 * kB, html: 166 * kB, gz: 23 * kB },
-  // The names of 1,245 icons, to find one as you type, and a select and a slider for their look. A list
-  // of 500 typefaces packs to a little more.
+  // Interface has 268 icons, and a category may have 300. Each is drawn in the HTML, and once more in
+  // what React wakes up with: a kilobyte for one.
+  icons: { title: "Icons", script: 315 * kB, html: 465 * kB, gz: 64 * kB },
+  // Fonts has every typeface in its own letters. A list of 500 typefaces packs to a little more.
   list: { title: "List", script: 323 * kB, html: 420 * kB, gz: 46 * kB },
   // Getting Started has a dialog to try, and the steps for each way to begin.
   guide: { title: "Guide", script: 260 * kB, html: 240 * kB, gz: 35 * kB },
@@ -92,7 +94,14 @@ const later: readonly { title: string; files: RegExp; most: number; together?: t
   { title: "Search: sentences", files: /^search\/texts\.json$/, most: 60 * kB },
   // About 120 bytes for each piece.
   { title: "Search: props and headings", files: /^search\/parts\.json$/, most: 105 * kB },
-  { title: "Icons in one style", files: /^icons\/[^/]+\.json$/, most: 250 * kB },
+  // Ten thousand icons have 90 kB of names and 235 kB of tags, which come after the names.
+  { title: "Icons: names, tags", files: /^icons\/[^/]+\.json$/, most: 250 * kB },
+  // A window shows some of one or two categories, and what a search finds may be of many.
+  {
+    title: "Icons of a category in one style",
+    files: /^icons\/[^/]+\/[^/]+\.json$/,
+    most: 40 * kB,
+  },
   { title: "Code file", files: /^code\/.+\/.+\.json$/, most: 60 * kB },
 ];
 
@@ -104,9 +113,10 @@ export function kindOf(path: string, items: ReadonlyMap<string, Item>): PageKind
   if (path === "index.html") return "landing";
   if (/^blocks\/[^/]+\//.test(path)) return "alone";
   if (path.startsWith("theme/")) return "tool";
+  if (path.startsWith("docs/icons/")) return "icons";
   const item = items.get(path);
   if (item) return isDrawn(item) ? "drawn" : item.kind === "block" ? "template" : "plain";
-  const list = /^docs\/(?:components|blocks|hooks|themes|fonts|icons|variables|categories)\//;
+  const list = /^docs\/(?:components|blocks|hooks|themes|fonts|variables|categories)\//;
   return list.test(path) ? "list" : "guide";
 }
 

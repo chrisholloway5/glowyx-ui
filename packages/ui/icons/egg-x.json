@@ -1,0 +1,14 @@
+{
+  "id": "egg-x",
+  "title": "Egg with cross",
+  "category": "food",
+  "tags": [
+    "delete egg",
+    "cancel egg",
+    "egg failed",
+    "close egg",
+    "delete protein",
+    "cancel protein"
+  ],
+  "shapes": [{ "part": "egg" }, { "part": "badge-cross" }]
+}

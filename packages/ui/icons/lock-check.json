@@ -1,0 +1,14 @@
+{
+  "id": "lock-check",
+  "title": "Lock with check",
+  "category": "security",
+  "tags": [
+    "password done",
+    "approved password",
+    "confirmed password",
+    "password complete",
+    "access done",
+    "approved access"
+  ],
+  "shapes": [{ "part": "lock" }, { "part": "badge-check" }]
+}

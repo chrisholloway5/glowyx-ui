@@ -1,0 +1,17 @@
+{
+  "id": "headphones-alert",
+  "title": "Headphones with alert",
+  "category": "audio",
+  "tags": [
+    "headphones warning",
+    "headphones problem",
+    "headphones error",
+    "check headphones",
+    "headset warning",
+    "headset problem"
+  ],
+  "shapes": [
+    { "part": "headphones-around" },
+    { "part": "badge-alert", "clear": 0, "move": [-6.75, -3] }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "shape-steps",
+  "title": "Stepped shape",
+  "category": "shapes",
+  "tags": ["staircase", "blocks", "layout", "levels"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [2.25, 20.25],
+        [2.25, 14.25],
+        [8.75, 14.25],
+        [8.75, 9],
+        [15.25, 9],
+        [15.25, 3.75],
+        [21.75, 3.75],
+        [21.75, 20.25]
+      ],
+      "close": true,
+      "r": 1
+    }
+  ]
+}

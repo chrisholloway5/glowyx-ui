@@ -1,0 +1,17 @@
+{
+  "id": "microwave-check",
+  "title": "Microwave with check",
+  "category": "appliances",
+  "tags": [
+    "microwave done",
+    "approved microwave",
+    "confirmed microwave",
+    "microwave complete",
+    "reheat done",
+    "approved reheat"
+  ],
+  "shapes": [
+    { "part": "microwave-blank" },
+    { "part": "badge-check", "inside": true, "move": [-9, -7.5] }
+  ]
+}

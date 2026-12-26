@@ -1,0 +1,15 @@
+{
+  "id": "cart-ban",
+  "title": "Cart with stop sign",
+  "category": "commerce",
+  "tags": [
+    "blocked basket",
+    "no basket",
+    "forbidden basket",
+    "not allowed basket",
+    "blocked shopping",
+    "no shopping"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "cart" }, { "part": "badge-ban" }]
+}

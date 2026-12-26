@@ -1,0 +1,56 @@
+{
+  "id": "bag",
+  "title": "Shopping bag",
+  "category": "commerce",
+  "names": ["purchase", "order"],
+  "shapes": [{ "part": "bag" }],
+  "badges": [
+    "x",
+    "alert",
+    "minus",
+    "search",
+    "clock",
+    "star",
+    "heart",
+    "user",
+    "lock",
+    "dollar",
+    "percent",
+    "share",
+    "down",
+    "up",
+    "sync",
+    "undo",
+    "right",
+    "left",
+    "question",
+    "cog",
+    "pin",
+    "home",
+    "shield",
+    "bell",
+    "ban",
+    "sparkle",
+    "crown",
+    "flag",
+    "info",
+    "eye",
+    "off",
+    "dot"
+  ],
+  "own": {
+    "share": {
+      "tags": [
+        "checkout",
+        "share purchase",
+        "open purchase",
+        "export purchase",
+        "external purchase",
+        "share order",
+        "finish order",
+        "pay",
+        "buy now"
+      ]
+    }
+  }
+}

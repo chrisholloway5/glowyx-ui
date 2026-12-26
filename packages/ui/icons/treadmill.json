@@ -1,0 +1,10 @@
+{
+  "id": "treadmill",
+  "title": "Treadmill",
+  "category": "sports",
+  "tags": ["run", "gym", "cardio", "machine"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 17.25, 19.5, 4.5, 2.25] },
+    { "role": "line", "points": [[18.75, 17.25], [17.25, 3.75, 1.5], [12, 3.75]] }
+  ]
+}

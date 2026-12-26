@@ -1,0 +1,11 @@
+{
+  "id": "valve-three-way",
+  "title": "Three-way valve",
+  "category": "manufacturing",
+  "tags": ["divert", "process plant", "piping diagram", "valve", "pipe"],
+  "shapes": [
+    { "role": "body", "points": [[2.25, 3, 1], [12, 8.25], [2.25, 13.5, 1]], "close": true },
+    { "role": "body", "points": [[21.75, 3, 1], [12, 8.25], [21.75, 13.5, 1]], "close": true },
+    { "role": "body", "points": [[6.75, 20.25, 1], [12, 8.25], [17.25, 20.25, 1]], "close": true }
+  ]
+}

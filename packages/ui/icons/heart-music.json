@@ -1,0 +1,7 @@
+{
+  "id": "heart-music",
+  "title": "Heart with note",
+  "category": "favorites",
+  "tags": ["like music", "like song", "like sound", "like audio", "love music", "love song"],
+  "shapes": [{ "part": "heart" }, { "part": "badge-music" }]
+}

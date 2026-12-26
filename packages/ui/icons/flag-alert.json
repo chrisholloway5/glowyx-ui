@@ -1,0 +1,14 @@
+{
+  "id": "flag-alert",
+  "title": "Flag with alert",
+  "category": "favorites",
+  "tags": [
+    "flag warning",
+    "flag problem",
+    "flag error",
+    "check flag",
+    "goal warning",
+    "goal problem"
+  ],
+  "shapes": [{ "part": "flag" }, { "part": "badge-alert" }]
+}

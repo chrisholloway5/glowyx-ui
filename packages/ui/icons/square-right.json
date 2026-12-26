@@ -1,0 +1,11 @@
+{
+  "id": "square-right",
+  "title": "Square with arrow right",
+  "category": "shapes",
+  "tags": ["next box", "forward box", "outgoing box", "move box", "next square", "forward square"],
+  "mirror": true,
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-arrow-right", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

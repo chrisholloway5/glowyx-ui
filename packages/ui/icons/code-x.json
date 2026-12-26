@@ -1,0 +1,14 @@
+{
+  "id": "code-x",
+  "title": "Code with cross",
+  "category": "development",
+  "tags": [
+    "delete code",
+    "cancel code",
+    "code failed",
+    "close code",
+    "delete source",
+    "cancel source"
+  ],
+  "shapes": [{ "part": "code-beside" }, { "part": "badge-cross" }]
+}

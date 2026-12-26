@@ -1,0 +1,8 @@
+{
+  "id": "dumbbell",
+  "title": "Dumbbell",
+  "category": "sports",
+  "names": ["workout", "gym"],
+  "shapes": [{ "part": "dumbbell" }],
+  "badges": ["plus", "check", "x", "alert", "flame", "star", "up", "heart", "trend", "search"]
+}

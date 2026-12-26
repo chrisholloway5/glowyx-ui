@@ -1,0 +1,17 @@
+{
+  "id": "message-dollar",
+  "title": "Message with dollar sign",
+  "category": "communication",
+  "tags": [
+    "comment price",
+    "comment cost",
+    "paid comment",
+    "comment payment",
+    "chat price",
+    "chat cost"
+  ],
+  "shapes": [
+    { "part": "message" },
+    { "part": "badge-dollar", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "file-share",
+  "title": "File with arrow out",
+  "category": "files",
+  "tags": [
+    "share document",
+    "open document",
+    "export document",
+    "external document",
+    "share page",
+    "open page"
+  ],
+  "shapes": [{ "part": "file" }, { "part": "badge-arrow-out" }]
+}

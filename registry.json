@@ -640,6 +640,18 @@
       ]
     },
     {
+      "name": "query-builder",
+      "type": "registry:ui",
+      "title": "Query Builder",
+      "description": "Builds conditions with all, any and nested groups, for segments and rules.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/query-builder.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "question-flow",
       "type": "registry:ui",
       "title": "Question Flow",
@@ -1025,6 +1037,18 @@
       ]
     },
     {
+      "name": "add-to-calendar",
+      "type": "registry:ui",
+      "title": "Add to Calendar",
+      "description": "Puts an event into the reader's own calendar, as a file or by a link.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/add-to-calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "appointment-picker",
       "type": "registry:ui",
       "title": "Appointment Picker",
@@ -1272,6 +1296,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/event-calendar-week.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "event-tray",
+      "type": "registry:ui",
+      "title": "Event Tray",
+      "description": "What has no time yet, beside a calendar, to drag onto its day or place by keyboard.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/event-tray.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1854,6 +1890,18 @@
       ]
     },
     {
+      "name": "link-preview",
+      "type": "registry:ui",
+      "title": "Link Preview",
+      "description": "Shows what a web address leads to: site, title, a line of text and a picture.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/link-preview.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "meter",
       "type": "registry:ui",
       "title": "Meter",
@@ -2065,6 +2113,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/timeline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tree-view",
+      "type": "registry:ui",
+      "title": "Tree View",
+      "description": "Things inside things: folders, categories, places, with choosing and ticking.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/tree-view.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3751,6 +3811,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/locked-content.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "notification-center",
+      "type": "registry:ui",
+      "title": "Notification Center",
+      "description": "A bell with a count that opens the notifications, as a popover, a sheet on phones, or a drawer.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/notification-center.tsx",
           "type": "registry:ui"
         }
       ]
@@ -6026,6 +6098,18 @@
       ]
     },
     {
+      "name": "citation",
+      "type": "registry:ui",
+      "title": "Citation",
+      "description": "A small number in a sentence that shows which source backs it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/citation.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "conversation",
       "type": "registry:ui",
       "title": "Conversation",
@@ -6141,6 +6225,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/message-editor.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message-versions",
+      "type": "registry:ui",
+      "title": "Message Versions",
+      "description": "Steps between the versions of an answer that was asked for again, or of a prompt.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/message-versions.tsx",
           "type": "registry:ui"
         }
       ]
@@ -6273,6 +6369,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/response-comparison.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sandbox-preview",
+      "type": "registry:ui",
+      "title": "Sandbox Preview",
+      "description": "Runs a page the assistant wrote in a closed frame, with reload, widths and errors.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/sandbox-preview.tsx",
           "type": "registry:ui"
         }
       ]
@@ -19328,6 +19436,18 @@
       ]
     },
     {
+      "name": "calendar-links",
+      "type": "registry:lib",
+      "title": "Calendar Links",
+      "description": "Addresses that open an event in a calendar on the web, for its reader to save.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/calendar-links.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "call-grid-seats",
       "type": "registry:lib",
       "title": "Call Grid Seats",
@@ -20684,6 +20804,18 @@
       ]
     },
     {
+      "name": "event-tray-time",
+      "type": "registry:lib",
+      "title": "Event Tray Time",
+      "description": "Finds when something without a time can be, on a day of a calendar.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/event-tray-time.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "expanding-card-flight",
       "type": "registry:lib",
       "title": "Expanding Card Flight",
@@ -21387,6 +21519,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/link-click.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "link-preview-address",
+      "type": "registry:lib",
+      "title": "Link Preview Address",
+      "description": "Writes a web address in the few letters that people read, with its real site.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/link-preview-address.ts",
           "type": "registry:lib"
         }
       ]
@@ -22184,6 +22328,18 @@
       ]
     },
     {
+      "name": "query-builder-tree",
+      "type": "registry:lib",
+      "title": "Query Builder Tree",
+      "description": "Adds, removes, moves, groups and copies the rules of Query Builder, and gives a rule another field.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/query-builder-tree.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "query-conditions",
       "type": "registry:lib",
       "title": "Query Conditions",
@@ -22503,6 +22659,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/sample-tasks.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "sandbox-page",
+      "type": "registry:lib",
+      "title": "Sandbox Page",
+      "description": "Makes the document for a frame in which a page by a stranger runs, cut off.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/sandbox-page.ts",
           "type": "registry:lib"
         }
       ]
@@ -23420,6 +23588,18 @@
       ]
     },
     {
+      "name": "tree-view-search",
+      "type": "registry:lib",
+      "title": "Tree View Search",
+      "description": "Finds the names in a tree, and leaves of it what they are in and what is in them.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/tree-view-search.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "treemap-layout",
       "type": "registry:lib",
       "title": "Treemap layout",
@@ -23643,6 +23823,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-demo-chat.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-event-calendar-outlet",
+      "type": "registry:hook",
+      "title": "useEventCalendarOutlet",
+      "description": "What the views of an Event Calendar and a list beside them tell each other.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-event-calendar-outlet.ts",
           "type": "registry:hook"
         }
       ]

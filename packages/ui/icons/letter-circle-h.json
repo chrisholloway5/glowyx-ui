@@ -1,0 +1,11 @@
+{
+  "id": "letter-circle-h",
+  "title": "Letter H in a circle",
+  "category": "letters",
+  "tags": ["h", "capital h", "option h", "answer h"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "letters": ["H", 12, 8.25, 7.5] }
+  ],
+  "allow": { "double": "the line across makes it an H, and a pause has none" }
+}

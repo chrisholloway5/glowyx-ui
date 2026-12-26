@@ -1,0 +1,17 @@
+{
+  "id": "store-pencil",
+  "title": "Store edit",
+  "category": "commerce",
+  "tags": [
+    "edit shop",
+    "change shop",
+    "rename shop",
+    "write shop",
+    "edit storefront",
+    "change storefront"
+  ],
+  "shapes": [{ "part": "store-beside" }, { "part": "badge-pencil" }],
+  "allow": {
+    "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "inbox-x",
+  "title": "Inbox with cross",
+  "category": "mail",
+  "tags": [
+    "delete inbox",
+    "cancel inbox",
+    "inbox failed",
+    "close inbox",
+    "delete incoming mail",
+    "cancel incoming mail"
+  ],
+  "shapes": [{ "part": "inbox" }, { "part": "badge-cross" }]
+}

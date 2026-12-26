@@ -1,0 +1,14 @@
+{
+  "id": "road-lock",
+  "title": "Road with lock",
+  "category": "roads",
+  "tags": [
+    "private road",
+    "locked road",
+    "protected road",
+    "secure road",
+    "private street",
+    "locked street"
+  ],
+  "shapes": [{ "part": "road" }, { "part": "badge-lock" }]
+}

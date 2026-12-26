@@ -1,0 +1,14 @@
+{
+  "id": "star-plus",
+  "title": "Star with plus",
+  "category": "favorites",
+  "tags": [
+    "add favorite",
+    "new favorite",
+    "create favorite",
+    "extra favorite",
+    "add rating",
+    "new rating"
+  ],
+  "shapes": [{ "part": "star" }, { "part": "badge-plus" }]
+}

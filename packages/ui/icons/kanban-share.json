@@ -1,0 +1,14 @@
+{
+  "id": "kanban-share",
+  "title": "Kanban board with arrow out",
+  "category": "work",
+  "tags": [
+    "share board",
+    "open board",
+    "export board",
+    "external board",
+    "share sprint",
+    "open sprint"
+  ],
+  "shapes": [{ "part": "kanban" }, { "part": "badge-arrow-out" }]
+}

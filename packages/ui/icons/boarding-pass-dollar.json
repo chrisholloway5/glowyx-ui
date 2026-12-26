@@ -1,0 +1,14 @@
+{
+  "id": "boarding-pass-dollar",
+  "title": "Boarding pass with dollar sign",
+  "category": "aviation",
+  "tags": [
+    "boarding pass price",
+    "boarding pass cost",
+    "paid boarding pass",
+    "boarding pass payment",
+    "flight ticket price",
+    "flight ticket cost"
+  ],
+  "shapes": [{ "part": "boarding-pass" }, { "part": "badge-dollar" }]
+}

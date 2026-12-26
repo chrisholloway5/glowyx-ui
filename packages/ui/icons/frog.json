@@ -1,0 +1,16 @@
+{
+  "id": "frog",
+  "title": "Frog",
+  "category": "animals",
+  "tags": ["toad", "pond", "amphibian", "green"],
+  "shapes": [
+    { "role": "body", "circle": [6.75, 6.75, 3.75] },
+    { "role": "body", "circle": [17.25, 6.75, 3.75] },
+    { "role": "body", "ellipse": [12, 13.5, 9.75, 7.5] },
+    {
+      "role": "dot",
+      "path": "M5.5 6.75a1.25 1.25 0 1 1 2.5 0a1.25 1.25 0 1 1-2.5 0zM16 6.75a1.25 1.25 0 1 1 2.5 0a1.25 1.25 0 1 1-2.5 0z"
+    },
+    { "role": "cut", "path": "M7.5 14.25c1 2 2.75 3 4.5 3s3.5-1 4.5-3" }
+  ]
+}

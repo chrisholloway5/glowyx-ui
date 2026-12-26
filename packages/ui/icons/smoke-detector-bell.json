@@ -1,0 +1,14 @@
+{
+  "id": "smoke-detector-bell",
+  "title": "Smoke detector with bell",
+  "category": "security",
+  "tags": [
+    "smoke alarm reminder",
+    "smoke alarm notification",
+    "smoke alarm alarm",
+    "notify about smoke alarm",
+    "fire alarm reminder",
+    "fire alarm notification"
+  ],
+  "shapes": [{ "part": "smoke-detector-beside" }, { "part": "badge-bell" }]
+}

@@ -9,6 +9,7 @@ import activityFeedItem from "../content/items/activity-feed.ts";
 import activityGroupsItem from "../content/items/activity-groups.ts";
 import addOnPickerItem from "../content/items/add-on-picker.ts";
 import addOnRulesItem from "../content/items/add-on-rules.ts";
+import addToCalendarItem from "../content/items/add-to-calendar.ts";
 import addToCartButtonItem from "../content/items/add-to-cart-button.ts";
 import addressCheckItem from "../content/items/address-check.ts";
 import addressCheckDiffItem from "../content/items/address-check-diff.ts";
@@ -126,6 +127,7 @@ import calendarControlItem from "../content/items/calendar-control.ts";
 import calendarHeatmapItem from "../content/items/calendar-heatmap.ts";
 import calendarHeatmapDaysItem from "../content/items/calendar-heatmap-days.ts";
 import calendarHeatmapGridItem from "../content/items/calendar-heatmap-grid.ts";
+import calendarLinksItem from "../content/items/calendar-links.ts";
 import calendarPartsItem from "../content/items/calendar-parts.ts";
 import callGridItem from "../content/items/call-grid.ts";
 import callGridSeatsItem from "../content/items/call-grid-seats.ts";
@@ -205,6 +207,7 @@ import choiceChipsItem from "../content/items/choice-chips.ts";
 import choiceStylesItem from "../content/items/choice-styles.ts";
 import chordLayoutItem from "../content/items/chord-layout.ts";
 import circularProgressItem from "../content/items/circular-progress.ts";
+import citationItem from "../content/items/citation.ts";
 import clickBurstItem from "../content/items/click-burst.ts";
 import clipWhileMovingItem from "../content/items/clip-while-moving.ts";
 import cloudStateIconItem from "../content/items/cloud-state-icon.ts";
@@ -366,6 +369,8 @@ import eventCalendarWeekItem from "../content/items/event-calendar-week.ts";
 import eventDragMathItem from "../content/items/event-drag-math.ts";
 import eventLayoutItem from "../content/items/event-layout.ts";
 import eventTimeTextItem from "../content/items/event-time-text.ts";
+import eventTrayItem from "../content/items/event-tray.ts";
+import eventTrayTimeItem from "../content/items/event-tray-time.ts";
 import expandingButtonItem from "../content/items/expanding-button.ts";
 import expandingCardItem from "../content/items/expanding-card.ts";
 import expandingCardFlightItem from "../content/items/expanding-card-flight.ts";
@@ -1102,6 +1107,8 @@ import linkItem from "../content/items/link.ts";
 import linkClickItem from "../content/items/link-click.ts";
 import linkGuardItem from "../content/items/link-guard.ts";
 import linkOverlayItem from "../content/items/link-overlay.ts";
+import linkPreviewItem from "../content/items/link-preview.ts";
+import linkPreviewAddressItem from "../content/items/link-preview-address.ts";
 import liquidGaugeItem from "../content/items/liquid-gauge.ts";
 import listItem from "../content/items/list.ts";
 import listDetailItem from "../content/items/list-detail.ts";
@@ -1158,6 +1165,7 @@ import messageEditorItem from "../content/items/message-editor.ts";
 import messageFormItem from "../content/items/message-form.ts";
 import messageFormMailItem from "../content/items/message-form-mail.ts";
 import messageStateIconItem from "../content/items/message-state-icon.ts";
+import messageVersionsItem from "../content/items/message-versions.ts";
 import meterItem from "../content/items/meter.ts";
 import microphonePickerItem from "../content/items/microphone-picker.ts";
 import mirrorBarChartItem from "../content/items/mirror-bar-chart.ts";
@@ -1182,6 +1190,7 @@ import navbarItem from "../content/items/navbar.ts";
 import navigationMenuItem from "../content/items/navigation-menu.ts";
 import nearControlItem from "../content/items/near-control.ts";
 import notFoundPageItem from "../content/items/not-found-page.ts";
+import notificationCenterItem from "../content/items/notification-center.ts";
 import notificationListItem from "../content/items/notification-list.ts";
 import numberFieldItem from "../content/items/number-field.ts";
 import numberPadItem from "../content/items/number-pad.ts";
@@ -1312,6 +1321,8 @@ import qrCodeItem from "../content/items/qr-code.ts";
 import qrCodeRefreshItem from "../content/items/qr-code-refresh.ts";
 import qrEncodeItem from "../content/items/qr-encode.ts";
 import quantityStepperItem from "../content/items/quantity-stepper.ts";
+import queryBuilderItem from "../content/items/query-builder.ts";
+import queryBuilderTreeItem from "../content/items/query-builder-tree.ts";
 import queryConditionsItem from "../content/items/query-conditions.ts";
 import questionFlowItem from "../content/items/question-flow.ts";
 import questionListItem from "../content/items/question-list.ts";
@@ -1374,6 +1385,8 @@ import samplePortraitsItem from "../content/items/sample-portraits.ts";
 import sampleScenesItem from "../content/items/sample-scenes.ts";
 import sampleSeriesItem from "../content/items/sample-series.ts";
 import sampleTasksItem from "../content/items/sample-tasks.ts";
+import sandboxPageItem from "../content/items/sandbox-page.ts";
+import sandboxPreviewItem from "../content/items/sandbox-preview.ts";
 import sankeyLayoutItem from "../content/items/sankey-layout.ts";
 import saveBarItem from "../content/items/save-bar.ts";
 import saveStatusItem from "../content/items/save-status.ts";
@@ -1583,6 +1596,8 @@ import treeDataItem from "../content/items/tree-data.ts";
 import treeLayoutItem from "../content/items/tree-layout.ts";
 import treeSelectItem from "../content/items/tree-select.ts";
 import treeSelectOptionsItem from "../content/items/tree-select-options.ts";
+import treeViewItem from "../content/items/tree-view.ts";
+import treeViewSearchItem from "../content/items/tree-view-search.ts";
 import treemapLayoutItem from "../content/items/treemap-layout.ts";
 import truncateItem from "../content/items/truncate.ts";
 import typeClassesItem from "../content/items/type-classes.ts";
@@ -1635,6 +1650,7 @@ import useElapsedItem from "../content/items/use-elapsed.ts";
 import useElementSizeItem from "../content/items/use-element-size.ts";
 import useEnterExitItem from "../content/items/use-enter-exit.ts";
 import useEventCalendarDragItem from "../content/items/use-event-calendar-drag.ts";
+import useEventCalendarOutletItem from "../content/items/use-event-calendar-outlet.ts";
 import useEventDragItem from "../content/items/use-event-drag.ts";
 import useEventListenerItem from "../content/items/use-event-listener.ts";
 import useFaviconItem from "../content/items/use-favicon.ts";
@@ -1837,6 +1853,7 @@ export const items = listOf(
   passwordFieldItem,
   phoneInputItem,
   preferenceMatrixItem,
+  queryBuilderItem,
   questionFlowItem,
   questionMatrixItem,
   radioGroupItem,
@@ -1869,6 +1886,7 @@ export const items = listOf(
   transferListItem,
   treeSelectItem,
   unitInputItem,
+  addToCalendarItem,
   appointmentPickerItem,
   calendarItem,
   calendarPartsItem,
@@ -1890,6 +1908,7 @@ export const items = listOf(
   eventCalendarAgendaItem,
   eventCalendarMonthItem,
   eventCalendarWeekItem,
+  eventTrayItem,
   localTimeItem,
   monthPickerItem,
   openingHoursItem,
@@ -1938,6 +1957,7 @@ export const items = listOf(
   itemListItem,
   kanbanItem,
   kbdItem,
+  linkPreviewItem,
   meterItem,
   personPartsItem,
   pollItem,
@@ -1956,6 +1976,7 @@ export const items = listOf(
   tableItem,
   tagItem,
   timelineItem,
+  treeViewItem,
   virtualListItem,
   voteItem,
   audioPlayerItem,
@@ -2096,6 +2117,7 @@ export const items = listOf(
   loadStateItem,
   loadingOverlayItem,
   lockedContentItem,
+  notificationCenterItem,
   notificationListItem,
   passwordStrengthItem,
   permissionPromptItem,
@@ -2285,6 +2307,7 @@ export const items = listOf(
   attachmentItem,
   changeReviewItem,
   chatNoticeItem,
+  citationItem,
   conversationItem,
   conversationListItem,
   conversationMarkerItem,
@@ -2295,6 +2318,7 @@ export const items = listOf(
   messageItem,
   messageActionsItem,
   messageEditorItem,
+  messageVersionsItem,
   microphonePickerItem,
   modelMarkItem,
   modelPickerItem,
@@ -2306,6 +2330,7 @@ export const items = listOf(
   promptTemplateItem,
   reasoningItem,
   responseComparisonItem,
+  sandboxPreviewItem,
   sourcesItem,
   streamingTextItem,
   thinkingIndicatorItem,
@@ -3167,6 +3192,7 @@ export const items = listOf(
   calendarControlItem,
   calendarHeatmapDaysItem,
   calendarHeatmapGridItem,
+  calendarLinksItem,
   callGridSeatsItem,
   candlestickRowsItem,
   cardClassesItem,
@@ -3281,6 +3307,7 @@ export const items = listOf(
   eventDragMathItem,
   eventLayoutItem,
   eventTimeTextItem,
+  eventTrayTimeItem,
   expandingCardFlightItem,
   feedXmlItem,
   fieldStylesItem,
@@ -3340,6 +3367,7 @@ export const items = listOf(
   linearGaugeLayoutItem,
   linearGaugeTextsItem,
   linkClickItem,
+  linkPreviewAddressItem,
   liveChartMathItem,
   looseDateItem,
   mapFrameItem,
@@ -3406,6 +3434,7 @@ export const items = listOf(
   pyramidLayersItem,
   qrCodeRefreshItem,
   qrEncodeItem,
+  queryBuilderTreeItem,
   queryConditionsItem,
   questionListTextItem,
   radarChartLayoutItem,
@@ -3433,6 +3462,7 @@ export const items = listOf(
   sampleScenesItem,
   sampleSeriesItem,
   sampleTasksItem,
+  sandboxPageItem,
   sankeyLayoutItem,
   schemaFormFieldsItem,
   screenPartsItem,
@@ -3509,6 +3539,7 @@ export const items = listOf(
   treeDataItem,
   treeLayoutItem,
   treeSelectOptionsItem,
+  treeViewSearchItem,
   treemapLayoutItem,
   typeClassesItem,
   typeScaleItem,
@@ -3528,6 +3559,7 @@ export const items = listOf(
   useChartSizeItem,
   useCurrentLinkItem,
   useDemoChatItem,
+  useEventCalendarOutletItem,
   useFocusHandoverItem,
   useFocusInSightItem,
   useFormatLocaleItem,

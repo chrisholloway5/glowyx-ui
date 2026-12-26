@@ -1,0 +1,13 @@
+{
+  "id": "transistor-pnp",
+  "title": "PNP transistor",
+  "category": "electronics",
+  "tags": ["circuit symbol", "amplifier", "switch", "schematic diagram"],
+  "shapes": [
+    { "role": "line", "line": [3.75, 12, 9.75, 12] },
+    { "role": "line", "line": [9.75, 5.25, 9.75, 18.75] },
+    { "role": "line", "points": [[9.75, 9], [18.75, 5.25], [18.75, 2.25]] },
+    { "role": "line", "points": [[9.75, 15], [18.75, 18.75], [18.75, 21.75]] },
+    { "role": "line", "points": [[11.5, 18.75], [9.75, 15], [13.75, 13.75]] }
+  ]
+}

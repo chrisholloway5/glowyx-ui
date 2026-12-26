@@ -1,0 +1,11 @@
+{
+  "id": "line-dry",
+  "title": "Line dry",
+  "category": "cleaning",
+  "tags": ["hang up", "laundry", "label", "care"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 2.25, 19.5, 19.5, 2.25] },
+    { "role": "cut", "line": [12, 6, 12, 18] }
+  ],
+  "allow": { "weight": "the square of a care label, as large as the dryer's" }
+}

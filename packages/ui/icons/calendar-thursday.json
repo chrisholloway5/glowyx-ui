@@ -1,0 +1,7 @@
+{
+  "id": "calendar-thursday",
+  "title": "Thursday",
+  "category": "time",
+  "tags": ["thu", "weekday", "every thursday", "day of the week"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["TH", 12, 12.75] }]
+}

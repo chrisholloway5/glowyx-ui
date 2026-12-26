@@ -1,0 +1,13 @@
+{
+  "id": "storage-tank",
+  "title": "Storage tank",
+  "category": "manufacturing",
+  "tags": ["liquid", "chemical", "oil", "gas"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 3.75, 19.5, 11.25, 5.25] },
+    { "role": "cut", "line": [8.25, 3.75, 8.25, 15] },
+    { "role": "cut", "line": [15.75, 3.75, 15.75, 15] },
+    { "role": "line", "line": [8.25, 15, 6.75, 20.25] },
+    { "role": "line", "line": [15.75, 15, 17.25, 20.25] }
+  ]
+}

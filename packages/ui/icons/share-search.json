@@ -1,0 +1,15 @@
+{
+  "id": "share-search",
+  "title": "Share nodes search",
+  "category": "interface",
+  "tags": [
+    "find share",
+    "look for share",
+    "browse share",
+    "share lookup",
+    "find social",
+    "look for social"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "share-beside" }, { "part": "badge-search" }]
+}

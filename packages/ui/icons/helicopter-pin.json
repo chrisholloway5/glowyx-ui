@@ -1,0 +1,15 @@
+{
+  "id": "helicopter-pin",
+  "title": "Helicopter with map pin",
+  "category": "aviation",
+  "tags": [
+    "helicopter location",
+    "helicopter place",
+    "nearby helicopter",
+    "track helicopter",
+    "chopper location",
+    "chopper place"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "helicopter-beside" }, { "part": "badge-pin" }]
+}

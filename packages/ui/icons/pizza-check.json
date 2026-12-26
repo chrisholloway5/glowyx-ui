@@ -1,0 +1,14 @@
+{
+  "id": "pizza-check",
+  "title": "Pizza with check",
+  "category": "food",
+  "tags": [
+    "pizza done",
+    "approved pizza",
+    "confirmed pizza",
+    "pizza complete",
+    "slice done",
+    "approved slice"
+  ],
+  "shapes": [{ "part": "pizza" }, { "part": "badge-check" }]
+}

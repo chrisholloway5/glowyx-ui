@@ -1,0 +1,14 @@
+{
+  "id": "plug-clock",
+  "title": "Plug with clock",
+  "category": "energy",
+  "tags": [
+    "plug history",
+    "recent plug",
+    "scheduled plug",
+    "plug time",
+    "power connection history",
+    "recent power connection"
+  ],
+  "shapes": [{ "part": "plug" }, { "part": "badge-clock" }]
+}

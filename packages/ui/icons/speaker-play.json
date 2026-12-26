@@ -1,0 +1,14 @@
+{
+  "id": "speaker-play",
+  "title": "Speaker with play",
+  "category": "audio",
+  "tags": [
+    "start loudspeaker",
+    "run loudspeaker",
+    "play loudspeaker",
+    "resume loudspeaker",
+    "start sound box",
+    "run sound box"
+  ],
+  "shapes": [{ "part": "speaker" }, { "part": "badge-play" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "battery-off",
+  "title": "Battery off",
+  "category": "hardware",
+  "tags": [
+    "no battery",
+    "battery disabled",
+    "turn off battery",
+    "without battery",
+    "no charge",
+    "charge disabled"
+  ],
+  "shapes": [{ "part": "battery" }, { "part": "slash" }]
+}

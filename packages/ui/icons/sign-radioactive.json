@@ -1,0 +1,21 @@
+{
+  "id": "sign-radioactive",
+  "title": "Radioactive",
+  "category": "signs",
+  "tags": ["danger", "nuclear", "rays", "triangle"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "role": "dot", "circle": [12, 13.5, 1] },
+    { "role": "dot", "path": "M13 11.25a2.5 2.5 0 0 0-2 0L9.75 9a4.75 4.75 0 0 1 4.5 0z" },
+    {
+      "role": "dot",
+      "path": "M13 11.25a2.5 2.5 0 0 0-2 0L9.75 9a4.75 4.75 0 0 1 4.5 0z",
+      "turn": [120, 12, 13.5]
+    },
+    {
+      "role": "dot",
+      "path": "M13 11.25a2.5 2.5 0 0 0-2 0L9.75 9a4.75 4.75 0 0 1 4.5 0z",
+      "turn": [240, 12, 13.5]
+    }
+  ]
+}

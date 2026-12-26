@@ -1,0 +1,17 @@
+{
+  "id": "cpu-code",
+  "title": "Processor with angle brackets",
+  "category": "hardware",
+  "tags": [
+    "processor code",
+    "processor source",
+    "embed processor",
+    "developer processor",
+    "chip code",
+    "chip source"
+  ],
+  "shapes": [
+    { "part": "chip" },
+    { "part": "badge-code", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "toilet-search",
+  "title": "Toilet search",
+  "category": "bathroom",
+  "tags": [
+    "find toilet",
+    "look for toilet",
+    "browse toilet",
+    "toilet lookup",
+    "find wc",
+    "look for wc"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "toilet" },
+    { "part": "badge-search", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

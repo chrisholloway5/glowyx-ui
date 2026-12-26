@@ -1,0 +1,14 @@
+{
+  "id": "code-share",
+  "title": "Code with arrow out",
+  "category": "development",
+  "tags": [
+    "share code",
+    "open code",
+    "export code",
+    "external code",
+    "share source",
+    "open source"
+  ],
+  "shapes": [{ "part": "code-beside" }, { "part": "badge-arrow-out" }]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "speaker-minus",
+  "title": "Speaker with minus",
+  "category": "audio",
+  "tags": [
+    "volume minus",
+    "remove loudspeaker",
+    "take away loudspeaker",
+    "fewer loudspeaker",
+    "less loudspeaker",
+    "remove sound box",
+    "quieter",
+    "decrease",
+    "sound"
+  ],
+  "shapes": [{ "part": "speaker" }, { "part": "badge-minus" }]
+}

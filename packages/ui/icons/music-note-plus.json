@@ -1,0 +1,7 @@
+{
+  "id": "music-note-plus",
+  "title": "Music note with plus",
+  "category": "audio",
+  "tags": ["add song", "new song", "create song", "extra song", "add track", "new track"],
+  "shapes": [{ "part": "music-note" }, { "part": "badge-plus" }]
+}

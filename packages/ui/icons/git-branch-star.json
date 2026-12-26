@@ -1,0 +1,14 @@
+{
+  "id": "git-branch-star",
+  "title": "Git branch with star",
+  "category": "development",
+  "tags": [
+    "favorite branch",
+    "featured branch",
+    "best branch",
+    "rate branch",
+    "favorite version control",
+    "featured version control"
+  ],
+  "shapes": [{ "part": "git-branch" }, { "part": "badge-star" }]
+}

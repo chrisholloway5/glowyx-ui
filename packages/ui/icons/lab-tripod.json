@@ -1,0 +1,12 @@
+{
+  "id": "lab-tripod",
+  "title": "Tripod stand",
+  "category": "science",
+  "tags": ["heat", "laboratory", "chemistry", "experiment", "glassware"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 5.25, 21.75, 5.25] },
+    { "role": "line", "line": [5.25, 5.25, 3, 19.5] },
+    { "role": "line", "line": [18.75, 5.25, 21, 19.5] },
+    { "part": "badge-flame", "inside": true, "scale": 1.5, "move": [-6.75, -4.5] }
+  ]
+}

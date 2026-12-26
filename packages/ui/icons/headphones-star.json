@@ -1,0 +1,17 @@
+{
+  "id": "headphones-star",
+  "title": "Headphones with star",
+  "category": "audio",
+  "tags": [
+    "favorite headphones",
+    "featured headphones",
+    "best headphones",
+    "rate headphones",
+    "favorite headset",
+    "featured headset"
+  ],
+  "shapes": [
+    { "part": "headphones-around" },
+    { "part": "badge-star", "clear": 0, "move": [-6.75, -3] }
+  ]
+}

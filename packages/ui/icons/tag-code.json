@@ -1,0 +1,14 @@
+{
+  "id": "tag-code",
+  "title": "Tag with angle brackets",
+  "category": "offers",
+  "tags": [
+    "label code",
+    "label source",
+    "embed label",
+    "developer label",
+    "price tag code",
+    "price tag source"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "badge-code" }]
+}

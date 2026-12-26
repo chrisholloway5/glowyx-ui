@@ -1,0 +1,17 @@
+{
+  "id": "sneaker-x",
+  "title": "Sneaker with cross",
+  "category": "fashion",
+  "tags": [
+    "delete shoe",
+    "cancel shoe",
+    "shoe failed",
+    "close shoe",
+    "delete trainers",
+    "cancel trainers"
+  ],
+  "shapes": [
+    { "part": "sneaker-beside" },
+    { "part": "badge-cross", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "stethoscope-check",
+  "title": "Stethoscope with check",
+  "category": "medicine",
+  "tags": [
+    "doctor done",
+    "approved doctor",
+    "confirmed doctor",
+    "doctor complete",
+    "check-up done",
+    "approved check-up"
+  ],
+  "shapes": [{ "part": "stethoscope-beside" }, { "part": "badge-check" }]
+}

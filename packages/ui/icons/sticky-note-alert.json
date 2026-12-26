@@ -1,0 +1,17 @@
+{
+  "id": "sticky-note-alert",
+  "title": "Sticky note with alert",
+  "category": "work",
+  "tags": [
+    "note warning",
+    "note problem",
+    "note error",
+    "check note",
+    "memo warning",
+    "memo problem"
+  ],
+  "shapes": [
+    { "part": "sticky-note" },
+    { "part": "badge-alert", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

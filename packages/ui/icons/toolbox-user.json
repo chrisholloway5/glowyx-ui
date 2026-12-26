@@ -1,0 +1,14 @@
+{
+  "id": "toolbox-user",
+  "title": "Toolbox with person",
+  "category": "tools",
+  "tags": [
+    "my toolbox",
+    "assigned toolbox",
+    "toolbox owner",
+    "personal toolbox",
+    "my tools",
+    "assigned tools"
+  ],
+  "shapes": [{ "part": "toolbox" }, { "part": "badge-user" }]
+}

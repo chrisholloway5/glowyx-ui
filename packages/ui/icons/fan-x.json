@@ -1,0 +1,14 @@
+{
+  "id": "fan-x",
+  "title": "Fan with cross",
+  "category": "appliances",
+  "tags": [
+    "delete fan",
+    "cancel fan",
+    "fan failed",
+    "close fan",
+    "delete ventilation",
+    "cancel ventilation"
+  ],
+  "shapes": [{ "part": "fan-beside" }, { "part": "badge-cross" }]
+}

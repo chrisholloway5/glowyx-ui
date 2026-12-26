@@ -1,0 +1,18 @@
+{
+  "id": "users-sparkle",
+  "title": "Users with spark",
+  "category": "people",
+  "tags": [
+    "people with ai",
+    "generate people",
+    "smart people",
+    "magic people",
+    "team with ai",
+    "generate team"
+  ],
+  "shapes": [
+    { "part": "user-beside", "move": [6, 0] },
+    { "part": "user-beside", "clear": 1.5 },
+    { "part": "badge-sparkle" }
+  ]
+}

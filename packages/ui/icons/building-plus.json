@@ -1,0 +1,14 @@
+{
+  "id": "building-plus",
+  "title": "Building with plus",
+  "category": "buildings",
+  "tags": [
+    "add company",
+    "new company",
+    "create company",
+    "extra company",
+    "add office",
+    "new office"
+  ],
+  "shapes": [{ "part": "building" }, { "part": "badge-plus" }]
+}

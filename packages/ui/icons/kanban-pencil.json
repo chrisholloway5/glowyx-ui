@@ -1,0 +1,14 @@
+{
+  "id": "kanban-pencil",
+  "title": "Kanban board edit",
+  "category": "work",
+  "tags": [
+    "edit board",
+    "change board",
+    "rename board",
+    "write board",
+    "edit sprint",
+    "change sprint"
+  ],
+  "shapes": [{ "part": "kanban" }, { "part": "badge-pencil" }]
+}

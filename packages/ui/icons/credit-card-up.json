@@ -1,0 +1,14 @@
+{
+  "id": "credit-card-up",
+  "title": "Credit card with arrow up",
+  "category": "payments",
+  "tags": [
+    "upload bank card",
+    "bank card up",
+    "send bank card",
+    "raise bank card",
+    "upload payment card",
+    "payment card up"
+  ],
+  "shapes": [{ "part": "card" }, { "part": "badge-arrow-up" }]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "suit-clubs",
+  "title": "Suit of clubs",
+  "category": "games",
+  "tags": ["suit clubs", "cards", "poker", "bridge", "black"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M9 21.75l1.25-4.5a4.5 4.5 0 1 1-2-7.25 4.5 4.5 0 1 1 7.5 0 4.5 4.5 0 1 1-2 7.25l1.25 4.5z"
+    }
+  ]
+}

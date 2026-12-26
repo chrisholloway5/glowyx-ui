@@ -1,0 +1,14 @@
+{
+  "id": "webcam-plus",
+  "title": "Webcam with plus",
+  "category": "video",
+  "tags": [
+    "add webcam",
+    "new webcam",
+    "create webcam",
+    "extra webcam",
+    "add video call",
+    "new video call"
+  ],
+  "shapes": [{ "part": "webcam" }, { "part": "badge-plus" }]
+}

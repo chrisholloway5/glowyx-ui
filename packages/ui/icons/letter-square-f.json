@@ -1,0 +1,10 @@
+{
+  "id": "letter-square-f",
+  "title": "Letter F in a square",
+  "category": "letters",
+  "tags": ["f", "letter f", "key f", "grade f"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 16.5, 3.75] },
+    { "role": "cut", "letters": ["F", 12, 8.25, 7.5] }
+  ]
+}

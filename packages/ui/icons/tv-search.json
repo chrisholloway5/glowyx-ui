@@ -1,0 +1,14 @@
+{
+  "id": "tv-search",
+  "title": "Television search",
+  "category": "video",
+  "tags": [
+    "find television",
+    "look for television",
+    "browse television",
+    "television lookup",
+    "find tv set",
+    "look for tv set"
+  ],
+  "shapes": [{ "part": "tv" }, { "part": "badge-search", "inside": true, "move": [-9, -4.5] }]
+}

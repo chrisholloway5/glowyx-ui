@@ -1,0 +1,14 @@
+{
+  "id": "kettle-alert",
+  "title": "Kettle with alert",
+  "category": "appliances",
+  "tags": [
+    "kettle warning",
+    "kettle problem",
+    "kettle error",
+    "check kettle",
+    "boiling water warning",
+    "boiling water problem"
+  ],
+  "shapes": [{ "part": "kettle-beside" }, { "part": "badge-alert" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "mic-lock",
+  "title": "Microphone with lock",
+  "category": "audio",
+  "tags": [
+    "private microphone",
+    "locked microphone",
+    "protected microphone",
+    "secure microphone",
+    "private recording",
+    "locked recording"
+  ],
+  "shapes": [{ "part": "mic" }, { "part": "badge-lock" }]
+}

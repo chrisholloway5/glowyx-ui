@@ -1,0 +1,7 @@
+{
+  "id": "gem-user",
+  "title": "Gem with person",
+  "category": "games",
+  "tags": ["my gem", "assigned gem", "gem owner", "personal gem", "my jewel", "assigned jewel"],
+  "shapes": [{ "part": "gem" }, { "part": "badge-user" }]
+}

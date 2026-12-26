@@ -1,0 +1,14 @@
+{
+  "id": "inbox-share",
+  "title": "Inbox with arrow out",
+  "category": "mail",
+  "tags": [
+    "share inbox",
+    "open inbox",
+    "export inbox",
+    "external inbox",
+    "share incoming mail",
+    "open incoming mail"
+  ],
+  "shapes": [{ "part": "inbox" }, { "part": "badge-arrow-out" }]
+}

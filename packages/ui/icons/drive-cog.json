@@ -1,0 +1,14 @@
+{
+  "id": "drive-cog",
+  "title": "Drive settings",
+  "category": "hardware",
+  "tags": [
+    "hard drive settings",
+    "configure hard drive",
+    "manage hard drive",
+    "hard drive options",
+    "disk settings",
+    "configure disk"
+  ],
+  "shapes": [{ "part": "drive-beside" }, { "part": "badge-gear" }]
+}

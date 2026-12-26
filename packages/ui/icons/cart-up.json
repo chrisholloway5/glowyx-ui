@@ -1,0 +1,15 @@
+{
+  "id": "cart-up",
+  "title": "Cart with arrow up",
+  "category": "commerce",
+  "tags": [
+    "upload basket",
+    "basket up",
+    "send basket",
+    "raise basket",
+    "upload shopping",
+    "shopping up"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "cart" }, { "part": "badge-arrow-up" }]
+}

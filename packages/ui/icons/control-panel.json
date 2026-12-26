@@ -1,0 +1,16 @@
+{
+  "id": "control-panel",
+  "title": "Control panel",
+  "category": "manufacturing",
+  "tags": ["switches", "machine operator", "industry", "buttons"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 3.75, 19.5, 16.5, 2.25] },
+    { "role": "cut", "circle": [8.25, 9.75, 2.25] },
+    {
+      "role": "dot",
+      "path": "M13.75 8.25a1.25 1.25 0 1 1 2.5 0a1.25 1.25 0 1 1-2.5 0zM17 8.25a1.25 1.25 0 1 1 2.5 0a1.25 1.25 0 1 1-2.5 0z"
+    },
+    { "role": "cut", "line": [14.25, 12, 18, 12] },
+    { "role": "cut", "line": [6, 16.5, 18, 16.5] }
+  ]
+}

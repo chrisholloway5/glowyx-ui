@@ -1,0 +1,14 @@
+{
+  "id": "light-switch-zap",
+  "title": "Light switch with bolt",
+  "category": "energy",
+  "tags": [
+    "fast light switch",
+    "instant light switch",
+    "light switch power",
+    "light switch automation",
+    "fast lighting",
+    "instant lighting"
+  ],
+  "shapes": [{ "part": "light-switch-beside" }, { "part": "badge-bolt" }]
+}

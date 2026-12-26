@@ -1,0 +1,14 @@
+{
+  "id": "burger-pin",
+  "title": "Burger with map pin",
+  "category": "food",
+  "tags": [
+    "hamburger location",
+    "hamburger place",
+    "nearby hamburger",
+    "track hamburger",
+    "fast food location",
+    "fast food place"
+  ],
+  "shapes": [{ "part": "burger-beside" }, { "part": "badge-pin" }]
+}

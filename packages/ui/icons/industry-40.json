@@ -1,0 +1,25 @@
+{
+  "id": "industry-40",
+  "title": "Connected factory",
+  "category": "manufacturing",
+  "tags": ["automation", "smart factory", "iot", "digital"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [2.25, 21.75, 1],
+        [2.25, 11.25, 0.5],
+        [8.25, 14.25],
+        [8.25, 11.25, 0.5],
+        [14.25, 14.25],
+        [14.25, 11.25, 0.5],
+        [21.75, 14.25, 0.5],
+        [21.75, 21.75, 1]
+      ],
+      "close": true
+    },
+    { "role": "dot", "circle": [12, 9, 1.25] },
+    { "role": "line", "arc": [12, 9, 3.75, 225, 315] },
+    { "role": "line", "arc": [12, 9, 6.75, 225, 315] }
+  ]
+}

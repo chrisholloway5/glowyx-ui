@@ -1,0 +1,17 @@
+{
+  "id": "ceiling-lamp-check",
+  "title": "Ceiling lamp with check",
+  "category": "furniture",
+  "tags": [
+    "light done",
+    "approved light",
+    "confirmed light",
+    "light complete",
+    "lamp done",
+    "approved lamp"
+  ],
+  "shapes": [
+    { "part": "ceiling-lamp-beside" },
+    { "part": "badge-check", "clear": 0, "move": [-6.75, 0] }
+  ]
+}

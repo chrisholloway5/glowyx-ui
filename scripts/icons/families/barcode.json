@@ -1,0 +1,46 @@
+{
+  "id": "barcode",
+  "title": "Barcode",
+  "category": "commerce",
+  "names": ["barcode", "product code"],
+  "shapes": [{ "part": "barcode" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "down",
+    "search",
+    "dollar",
+    "clock",
+    "camera",
+    "lock",
+    "sync",
+    "cog",
+    "question",
+    "pencil",
+    "percent"
+  ],
+  "own": {
+    "plus": { "category": "offers" },
+    "check": { "category": "offers" },
+    "x": { "category": "offers" },
+    "alert": { "category": "offers" },
+    "down": { "category": "offers" },
+    "search": { "category": "offers" },
+    "dollar": { "category": "offers" },
+    "clock": { "category": "offers" },
+    "camera": { "category": "offers" },
+    "lock": {
+      "category": "offers",
+      "allow": {
+        "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+      }
+    },
+    "sync": { "category": "offers" },
+    "cog": { "category": "offers" },
+    "question": { "category": "offers" },
+    "pencil": { "category": "offers" },
+    "percent": { "category": "offers" }
+  }
+}

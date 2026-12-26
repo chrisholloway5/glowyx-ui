@@ -1,0 +1,14 @@
+{
+  "id": "horse-x",
+  "title": "Horse with cross",
+  "category": "animals",
+  "tags": [
+    "delete horse",
+    "cancel horse",
+    "horse failed",
+    "close horse",
+    "delete riding",
+    "cancel riding"
+  ],
+  "shapes": [{ "part": "horse" }, { "part": "badge-cross" }]
+}

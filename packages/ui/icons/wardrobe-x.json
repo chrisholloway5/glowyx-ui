@@ -1,0 +1,14 @@
+{
+  "id": "wardrobe-x",
+  "title": "Wardrobe with cross",
+  "category": "furniture",
+  "tags": [
+    "delete closet",
+    "cancel closet",
+    "closet failed",
+    "close closet",
+    "delete wardrobe",
+    "cancel wardrobe"
+  ],
+  "shapes": [{ "part": "wardrobe" }, { "part": "badge-cross" }]
+}

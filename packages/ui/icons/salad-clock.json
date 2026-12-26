@@ -1,0 +1,17 @@
+{
+  "id": "salad-clock",
+  "title": "Salad with clock",
+  "category": "food",
+  "tags": [
+    "salad history",
+    "recent salad",
+    "scheduled salad",
+    "salad time",
+    "healthy food history",
+    "recent healthy food"
+  ],
+  "shapes": [
+    { "part": "salad-beside" },
+    { "part": "badge-clock", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

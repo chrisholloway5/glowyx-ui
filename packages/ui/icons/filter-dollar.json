@@ -1,0 +1,14 @@
+{
+  "id": "filter-dollar",
+  "title": "Filter with dollar sign",
+  "category": "interface",
+  "tags": [
+    "funnel price",
+    "funnel cost",
+    "paid funnel",
+    "funnel payment",
+    "filters price",
+    "filters cost"
+  ],
+  "shapes": [{ "part": "filter" }, { "part": "badge-dollar" }]
+}

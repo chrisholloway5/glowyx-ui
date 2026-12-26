@@ -1,0 +1,14 @@
+{
+  "id": "vending-machine-plus",
+  "title": "Vending machine with plus",
+  "category": "commerce",
+  "tags": [
+    "add vending machine",
+    "new vending machine",
+    "create vending machine",
+    "extra vending machine",
+    "add snacks",
+    "new snacks"
+  ],
+  "shapes": [{ "part": "vending-machine" }, { "part": "badge-plus" }]
+}

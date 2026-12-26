@@ -1,0 +1,14 @@
+{
+  "id": "wardrobe-check",
+  "title": "Wardrobe with check",
+  "category": "furniture",
+  "tags": [
+    "closet done",
+    "approved closet",
+    "confirmed closet",
+    "closet complete",
+    "wardrobe done",
+    "approved wardrobe"
+  ],
+  "shapes": [{ "part": "wardrobe" }, { "part": "badge-check" }]
+}

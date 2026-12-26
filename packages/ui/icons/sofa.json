@@ -1,7 +1,7 @@
 {
   "id": "sofa",
   "title": "Sofa",
-  "category": "home",
+  "category": "furniture",
   "tags": ["couch", "living room", "furniture", "lounge"],
   "shapes": [
     {

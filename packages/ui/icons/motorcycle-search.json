@@ -1,0 +1,18 @@
+{
+  "id": "motorcycle-search",
+  "title": "Motorcycle search",
+  "category": "transport",
+  "tags": [
+    "find motorbike",
+    "look for motorbike",
+    "browse motorbike",
+    "motorbike lookup",
+    "find bike",
+    "look for bike"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "motorcycle-beside" },
+    { "part": "badge-search", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

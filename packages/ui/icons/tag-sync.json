@@ -1,0 +1,14 @@
+{
+  "id": "tag-sync",
+  "title": "Tag with round arrow",
+  "category": "offers",
+  "tags": [
+    "refresh label",
+    "sync label",
+    "update label",
+    "renew label",
+    "refresh price tag",
+    "sync price tag"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "badge-sync" }]
+}

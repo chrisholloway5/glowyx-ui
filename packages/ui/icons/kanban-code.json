@@ -1,0 +1,14 @@
+{
+  "id": "kanban-code",
+  "title": "Kanban board with angle brackets",
+  "category": "work",
+  "tags": [
+    "board code",
+    "board source",
+    "embed board",
+    "developer board",
+    "sprint code",
+    "sprint source"
+  ],
+  "shapes": [{ "part": "kanban" }, { "part": "badge-code" }]
+}

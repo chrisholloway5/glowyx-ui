@@ -1,0 +1,14 @@
+{
+  "id": "terminal-code",
+  "title": "Terminal with angle brackets",
+  "category": "development",
+  "tags": [
+    "command line code",
+    "command line source",
+    "embed command line",
+    "developer command line",
+    "console code",
+    "console source"
+  ],
+  "shapes": [{ "part": "terminal-beside" }, { "part": "badge-code" }]
+}

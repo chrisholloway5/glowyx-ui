@@ -1,0 +1,18 @@
+{
+  "id": "bed-medical",
+  "title": "Bed with medical cross",
+  "category": "furniture",
+  "tags": [
+    "medical bed",
+    "health bed",
+    "bed for patients",
+    "emergency bed",
+    "medical bedroom",
+    "health bedroom"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "bed" },
+    { "part": "badge-medical", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

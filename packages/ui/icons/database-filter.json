@@ -1,0 +1,14 @@
+{
+  "id": "database-filter",
+  "title": "Database with funnel",
+  "category": "data",
+  "tags": [
+    "filter records",
+    "sort records",
+    "narrow records",
+    "records criteria",
+    "filter storage",
+    "sort storage"
+  ],
+  "shapes": [{ "part": "database" }, { "part": "badge-filter" }]
+}

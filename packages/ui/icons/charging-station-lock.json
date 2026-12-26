@@ -1,0 +1,14 @@
+{
+  "id": "charging-station-lock",
+  "title": "Charging station with lock",
+  "category": "roads",
+  "tags": [
+    "private ev charger",
+    "locked ev charger",
+    "protected ev charger",
+    "secure ev charger",
+    "private charging point",
+    "locked charging point"
+  ],
+  "shapes": [{ "part": "charging-station" }, { "part": "badge-lock" }]
+}

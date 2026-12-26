@@ -1,0 +1,14 @@
+{
+  "id": "tv-lock",
+  "title": "Television with lock",
+  "category": "video",
+  "tags": [
+    "private television",
+    "locked television",
+    "protected television",
+    "secure television",
+    "private tv set",
+    "locked tv set"
+  ],
+  "shapes": [{ "part": "tv" }, { "part": "badge-lock", "inside": true, "move": [-9, -4.5] }]
+}

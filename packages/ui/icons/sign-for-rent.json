@@ -1,0 +1,14 @@
+{
+  "id": "sign-for-rent",
+  "title": "To let",
+  "category": "signs",
+  "tags": ["property", "house", "board", "key"],
+  "shapes": [
+    { "role": "line", "line": [5.25, 2.25, 5.25, 21.75] },
+    { "role": "line", "line": [2.25, 5.25, 20.25, 5.25] },
+    { "role": "body", "rect": [8.25, 8.25, 13.5, 9, 2.25] },
+    { "role": "dot", "circle": [12.25, 12.75, 1.75] },
+    { "role": "cut", "line": [13, 12.75, 18, 12.75] },
+    { "role": "cut", "line": [17.25, 12.75, 17.25, 14.5] }
+  ]
+}

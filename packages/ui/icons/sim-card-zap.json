@@ -1,0 +1,14 @@
+{
+  "id": "sim-card-zap",
+  "title": "SIM card with bolt",
+  "category": "calls",
+  "tags": [
+    "fast sim",
+    "instant sim",
+    "sim power",
+    "sim automation",
+    "fast mobile plan",
+    "instant mobile plan"
+  ],
+  "shapes": [{ "part": "sim-card-beside" }, { "part": "badge-bolt" }]
+}

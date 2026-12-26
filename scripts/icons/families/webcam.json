@@ -1,0 +1,26 @@
+{
+  "id": "webcam",
+  "title": "Webcam",
+  "category": "video",
+  "names": ["webcam", "video call"],
+  "shapes": [{ "part": "webcam" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "wifi",
+    "search",
+    "user",
+    "clock",
+    "eye",
+    "lock",
+    "zap",
+    "cog",
+    "moon",
+    "off",
+    "ban",
+    "play",
+    "question"
+  ]
+}

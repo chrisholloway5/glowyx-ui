@@ -1,0 +1,20 @@
+{
+  "id": "pill-bottle-clock",
+  "title": "Pill bottle with clock",
+  "category": "medicine",
+  "tags": [
+    "medication history",
+    "recent medication",
+    "scheduled medication",
+    "medication time",
+    "prescription history",
+    "recent prescription"
+  ],
+  "shapes": [
+    { "part": "pill-bottle-blank" },
+    { "part": "badge-clock", "inside": true, "scale": 1.25, "move": [-6.75, -4.5] }
+  ],
+  "allow": {
+    "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+  }
+}

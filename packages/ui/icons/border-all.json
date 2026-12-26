@@ -1,0 +1,11 @@
+{
+  "id": "border-all",
+  "title": "All borders",
+  "category": "layout",
+  "tags": ["table lines", "frame", "cells", "outline"],
+  "shapes": [
+    { "role": "line", "rect": [3.75, 3.75, 16.5, 16.5, 0.75] },
+    { "role": "line", "line": [12, 3.75, 12, 20.25] },
+    { "role": "line", "line": [3.75, 12, 20.25, 12] }
+  ]
+}

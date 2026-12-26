@@ -1,0 +1,14 @@
+{
+  "id": "tent-x",
+  "title": "Tent with cross",
+  "category": "outdoors",
+  "tags": [
+    "delete camping",
+    "cancel camping",
+    "camping failed",
+    "close camping",
+    "delete campsite",
+    "cancel campsite"
+  ],
+  "shapes": [{ "part": "tent" }, { "part": "badge-cross" }]
+}

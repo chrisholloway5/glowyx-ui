@@ -1,0 +1,11 @@
+{
+  "id": "toilet-drop",
+  "title": "Toilet with drop",
+  "category": "bathroom",
+  "tags": ["toilet water", "wet toilet", "toilet moisture", "toilet liquid", "wc water", "wet wc"],
+  "mirror": true,
+  "shapes": [
+    { "part": "toilet" },
+    { "part": "badge-drop", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

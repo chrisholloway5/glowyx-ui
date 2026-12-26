@@ -1,7 +1,7 @@
 {
   "id": "wheat",
   "title": "Wheat",
-  "category": "nature",
+  "category": "plants",
   "tags": ["grain", "gluten", "harvest", "cereal", "agriculture"],
   "shapes": [
     {

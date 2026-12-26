@@ -1,7 +1,7 @@
 {
   "id": "dog",
   "title": "Dog",
-  "category": "nature",
+  "category": "animals",
   "tags": ["pet", "puppy", "animal", "vet"],
   "shapes": [
     {

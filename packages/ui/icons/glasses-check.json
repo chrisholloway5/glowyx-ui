@@ -1,0 +1,17 @@
+{
+  "id": "glasses-check",
+  "title": "Glasses with check",
+  "category": "medicine",
+  "tags": [
+    "spectacles done",
+    "approved spectacles",
+    "confirmed spectacles",
+    "spectacles complete",
+    "reading glasses done",
+    "approved reading glasses"
+  ],
+  "shapes": [
+    { "part": "glasses-beside" },
+    { "part": "badge-check", "clear": 0, "move": [-6.75, -13.5] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "target-down",
+  "title": "Target with arrow down",
+  "category": "charts",
+  "tags": [
+    "download goal",
+    "goal down",
+    "save goal",
+    "lower goal",
+    "download objective",
+    "objective down"
+  ],
+  "shapes": [{ "part": "target" }, { "part": "badge-arrow-down" }]
+}

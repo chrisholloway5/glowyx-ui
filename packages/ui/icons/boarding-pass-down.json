@@ -1,0 +1,14 @@
+{
+  "id": "boarding-pass-down",
+  "title": "Boarding pass with arrow down",
+  "category": "aviation",
+  "tags": [
+    "download boarding pass",
+    "boarding pass down",
+    "save boarding pass",
+    "lower boarding pass",
+    "download flight ticket",
+    "flight ticket down"
+  ],
+  "shapes": [{ "part": "boarding-pass" }, { "part": "badge-arrow-down" }]
+}

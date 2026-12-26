@@ -1,0 +1,15 @@
+{
+  "id": "wind-turbine-alert",
+  "title": "Wind turbine with alert",
+  "category": "energy",
+  "tags": [
+    "wind power warning",
+    "wind power problem",
+    "wind power error",
+    "check wind power",
+    "wind energy warning",
+    "wind energy problem"
+  ],
+  "shapes": [{ "part": "wind-turbine-beside" }, { "part": "badge-alert" }],
+  "allow": { "gap": "the blades and the tower meet at the hub" }
+}

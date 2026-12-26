@@ -1,0 +1,8 @@
+{
+  "id": "milk",
+  "title": "Milk",
+  "category": "drinks",
+  "names": ["milk", "dairy"],
+  "shapes": [{ "part": "milk" }],
+  "badges": ["plus", "check", "x", "alert", "leaf", "star", "ban", "heart", "percent"]
+}

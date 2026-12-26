@@ -1,0 +1,14 @@
+{
+  "id": "book-open-search",
+  "title": "Open book search",
+  "category": "education",
+  "tags": [
+    "find reading",
+    "look for reading",
+    "browse reading",
+    "reading lookup",
+    "find story",
+    "look for story"
+  ],
+  "shapes": [{ "part": "book-open" }, { "part": "badge-search" }]
+}

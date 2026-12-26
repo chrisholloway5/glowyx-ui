@@ -1,0 +1,17 @@
+{
+  "id": "settings-sync",
+  "title": "Settings with round arrow",
+  "category": "interface",
+  "tags": [
+    "production",
+    "refresh preferences",
+    "sync preferences",
+    "update preferences",
+    "renew preferences",
+    "refresh options",
+    "output",
+    "industry",
+    "manufacture"
+  ],
+  "shapes": [{ "part": "settings" }, { "part": "badge-sync" }]
+}

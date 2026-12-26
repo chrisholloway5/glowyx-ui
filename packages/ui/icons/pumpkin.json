@@ -1,0 +1,12 @@
+{
+  "id": "pumpkin",
+  "title": "Pumpkin",
+  "category": "produce",
+  "tags": ["squash", "autumn", "halloween", "soup"],
+  "shapes": [
+    { "role": "body", "ellipse": [6.75, 14.25, 4.5, 7.5] },
+    { "role": "body", "ellipse": [17.25, 14.25, 4.5, 7.5] },
+    { "role": "body", "ellipse": [12, 14.25, 4.5, 7.5], "clear": 1.5 },
+    { "role": "line", "path": "M12 6.75c0-2.25.75-3.75 3-4.5" }
+  ]
+}

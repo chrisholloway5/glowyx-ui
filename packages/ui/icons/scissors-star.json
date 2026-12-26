@@ -1,0 +1,14 @@
+{
+  "id": "scissors-star",
+  "title": "Scissors with star",
+  "category": "design",
+  "tags": [
+    "favorite cut",
+    "featured cut",
+    "best cut",
+    "rate cut",
+    "favorite haircut",
+    "featured haircut"
+  ],
+  "shapes": [{ "part": "scissors-beside" }, { "part": "badge-star" }]
+}

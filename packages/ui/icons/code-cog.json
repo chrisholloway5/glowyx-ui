@@ -1,0 +1,14 @@
+{
+  "id": "code-cog",
+  "title": "Code settings",
+  "category": "development",
+  "tags": [
+    "code settings",
+    "configure code",
+    "manage code",
+    "code options",
+    "source settings",
+    "configure source"
+  ],
+  "shapes": [{ "part": "code-beside" }, { "part": "badge-gear" }]
+}

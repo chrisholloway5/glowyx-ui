@@ -1,0 +1,14 @@
+{
+  "id": "wrench-search",
+  "title": "Wrench search",
+  "category": "tools",
+  "tags": [
+    "find repair",
+    "look for repair",
+    "browse repair",
+    "repair lookup",
+    "find maintenance",
+    "look for maintenance"
+  ],
+  "shapes": [{ "part": "wrench" }, { "part": "badge-search" }]
+}

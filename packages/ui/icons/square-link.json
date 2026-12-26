@@ -1,0 +1,10 @@
+{
+  "id": "square-link",
+  "title": "Square with chain link",
+  "category": "shapes",
+  "tags": ["box link", "linked box", "connect box", "box url", "square link", "linked square"],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-link", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

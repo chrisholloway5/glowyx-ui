@@ -1,0 +1,17 @@
+{
+  "id": "certificate-seal-percent",
+  "title": "Seal with percent sign",
+  "category": "law",
+  "tags": [
+    "award discount",
+    "award rate",
+    "award offer",
+    "award sale",
+    "quality mark discount",
+    "quality mark rate"
+  ],
+  "shapes": [
+    { "part": "rosette" },
+    { "part": "badge-percent", "inside": true, "move": [-6.75, -9] }
+  ]
+}

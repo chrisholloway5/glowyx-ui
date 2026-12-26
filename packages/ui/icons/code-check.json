@@ -1,0 +1,14 @@
+{
+  "id": "code-check",
+  "title": "Code with check",
+  "category": "development",
+  "tags": [
+    "code done",
+    "approved code",
+    "confirmed code",
+    "code complete",
+    "source done",
+    "approved source"
+  ],
+  "shapes": [{ "part": "code-beside" }, { "part": "badge-check" }]
+}

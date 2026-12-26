@@ -1,0 +1,17 @@
+{
+  "id": "bathtub-lock",
+  "title": "Bathtub with lock",
+  "category": "bathroom",
+  "tags": [
+    "private bath",
+    "locked bath",
+    "protected bath",
+    "secure bath",
+    "private tub",
+    "locked tub"
+  ],
+  "shapes": [
+    { "part": "bathtub" },
+    { "part": "badge-lock", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}
