@@ -1,0 +1,14 @@
+{
+  "id": "light-switch-heart",
+  "title": "Light switch with heart",
+  "category": "energy",
+  "tags": [
+    "loved light switch",
+    "liked light switch",
+    "light switch wishlist",
+    "health light switch",
+    "loved lighting",
+    "liked lighting"
+  ],
+  "shapes": [{ "part": "light-switch-beside" }, { "part": "badge-heart" }]
+}

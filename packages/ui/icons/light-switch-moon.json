@@ -1,0 +1,14 @@
+{
+  "id": "light-switch-moon",
+  "title": "Light switch with moon",
+  "category": "energy",
+  "tags": [
+    "light switch at night",
+    "night light switch",
+    "sleeping light switch",
+    "light switch do not disturb",
+    "lighting at night",
+    "night lighting"
+  ],
+  "shapes": [{ "part": "light-switch-beside" }, { "part": "badge-moon" }]
+}
