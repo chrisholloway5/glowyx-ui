@@ -624,7 +624,7 @@ export const CarouselViewport = forwardRef<HTMLElement, CarouselViewportProps>(
           );
         }),
       },
-      useMergedRefs<HTMLElement>(viewport, ref),
+      useMergedRefs<HTMLElement>(viewport as RefObject<HTMLElement>, ref),
       {
         role: "group",
         "aria-label": words.slides,
@@ -801,7 +801,7 @@ export const CarouselRotation = forwardRef<HTMLElement, CarouselRotationProps>(
           : cn("col-2 row-(--glowyx-carousel-bar)", isVertical && "justify-self-center"),
       ),
       { ...props, children: children ?? (advance.playing ? <PauseIcon /> : <PlayIcon />) },
-      useMergedRefs<HTMLElement>(rotation, ref),
+      useMergedRefs<HTMLElement>(rotation as RefObject<HTMLElement>, ref),
       {
         type: "button",
         // What a press does, and so no aria-pressed beside it.
@@ -861,7 +861,9 @@ const Thumbnail = memo(function Thumbnail({
       onClick={() => goTo(at)}
       className={cn(
         "box-border size-16 shrink-0 cursor-(--glowyx-cursor-action,pointer) overflow-clip rounded-(--glowyx-carousel-thumbnail-radius,--theme(--radius-md)) border-0 bg-muted p-0 text-foreground text-sm *:size-full *:object-cover focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
-        isCurrent ? "cursor-default outline-2 outline-offset-2 outline-primary" : "outline-hidden",
+        isCurrent
+          ? "cursor-default outline-2 outline-offset-2 outline-primary"
+          : "focus-visible:outline-hidden",
         isOver && "shadow-[0_0_0_1px_rgb(0_0_0/0.5)]",
         isOver && isCurrent && "outline-white",
       )}

@@ -447,7 +447,7 @@ export const PhotoGrid = forwardRef<HTMLElement, PhotoGridProps>(function PhotoG
     onPhotoClick?.(index, event),
   );
   const heights = stepsOf(rowHeight, (height) => (isHeight(height) ? height : undefined));
-  const row = Math.max(0, ...Object.values(heights)) || ROW;
+  const row = Math.max(0, ...Object.values(heights).map((height) => height ?? 0)) || ROW;
   const isLong = pieces.length > LONG;
   const sheet = useMemo<Sheet>(
     () => ({
