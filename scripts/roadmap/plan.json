@@ -2289,14 +2289,14 @@
         "title": "Documentation",
         "for": "Projects with an interface or a library that has to be explained.",
         "pages": {
-          "Front door": "Begin here, find a guide, see what is new.",
+          "Front door": "Begin here, find a sheet, see what is new.",
           "Guide": "Tree, contents that follow, next and previous, copies code, was it helpful.",
-          "Interface": "Every call with examples in three languages that switch together; a try-out.",
-          "Search": "Finds words inside pages, offline, from an index made at build time.",
-          "Versions": "One page for each version, with what breaks on top.",
-          "Support by version": "Filters by the version one has."
+          "Reference": "Every call with examples whose languages switch together.",
+          "Search": "Finds words inside the sheets, in the browser, from an index made at build time.",
+          "Versions": "What is new in each, with what people have to change on top, and the sheets of an older one.",
+          "Not found": "Guesses the sheet that was meant."
         },
-        "parts": "site-header-docs docs-home-page site-footer-docs docs-page api-reference-page request-builder search-results-page changelog-page support-table command-palette theme-toggle steps-row section-parts heading-anchor heading parameter-list tabs-sync key-value-editor site-footer-directory site-header-simple page-intro-plain media-backdrop backdrop pause-motion signup-form status-button site-footer-simple footnotes"
+        "parts": "changelog-page not-found-page navbar mobile-nav menu nav-list command-palette theme-toggle table-of-contents heading-anchor prose code-block tabs-sync callout figure list table feedback-prompt previous-next search-field search-highlight choice-chips section-parts link-overlay skip-link"
       },
       "software-site": {
         "title": "Software Product",

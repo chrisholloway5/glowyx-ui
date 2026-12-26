@@ -456,7 +456,8 @@ Accounts and Billing, Admin Panel, Agency, AI Chat, Magazine, Online Shop, Resta
 
 - [x] What all ten share: how one is built, checked, and kept in step with its sections.
 - [ ] [Software Product](#the-first-whole-template-software-product) is finished first, and the way to build one is mended by it.
-- [ ] Portfolio, Documentation and AI Chat, which lack the fewest parts.
+- [x] Portfolio and Documentation, which lacked the fewest parts.
+- [ ] AI Chat.
 - [ ] Restaurant, Magazine and Agency.
 - [ ] Admin Panel, Online Shop, and Accounts and Billing, which need the data table and the pages to sign in.
 
