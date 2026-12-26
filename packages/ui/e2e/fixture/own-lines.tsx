@@ -1,6 +1,11 @@
-// Lines that an app gives our parts with a class, and tables in a Table's cell, for
+// Lines that an app gives our parts with a class, and parts of an app's own inside ours, for
 // both-stylesheets.spec.ts.
 import {
+  HoverCard,
+  HoverCardContent,
+  HoverCardHeader,
+  HoverCardMedia,
+  HoverCardTrigger,
   Stack,
   Table,
   TableBody,
@@ -131,6 +136,20 @@ function App() {
           </TimePickerContent>
         </TimePicker>
       ))}
+      <HoverCard defaultOpen>
+        <HoverCardTrigger href="#ada">Ada</HoverCardTrigger>
+        <HoverCardContent>
+          <HoverCardMedia />
+          <HoverCardHeader
+            name="Ada"
+            avatar={
+              <span data-slot="avatar" data-testid="avatar" className="rounded-full">
+                AL
+              </span>
+            }
+          />
+        </HoverCardContent>
+      </HoverCard>
     </main>
   );
 }

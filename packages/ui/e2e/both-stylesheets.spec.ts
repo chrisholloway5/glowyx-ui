@@ -137,6 +137,12 @@ for (const route of ["styles.css", "Tailwind"]) {
       const parts = "[data-slot=stack] > [data-slot=stack]";
       expect(await linesIn(page, "parts", parts, "right")).toEqual([line, "none"]);
     });
+
+    test("a picture of the app's own reaches into the cover of a HoverCard", async ({ page }) => {
+      const avatar = page.getByTestId("avatar");
+      await expect(avatar).toHaveCSS("margin-top", "-36px");
+      expect(await avatar.evaluate((el) => getComputedStyle(el).boxShadow)).toContain("4px");
+    });
   });
 }
 
