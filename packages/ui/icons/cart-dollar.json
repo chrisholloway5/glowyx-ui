@@ -10,6 +10,5 @@
     "shopping price",
     "shopping cost"
   ],
-  "mirror": true,
   "shapes": [{ "part": "cart" }, { "part": "badge-dollar" }]
 }

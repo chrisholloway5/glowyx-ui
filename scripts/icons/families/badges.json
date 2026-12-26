@@ -192,13 +192,15 @@
     "part": "badge-dollar",
     "title": "with dollar sign",
     "tags": ["{} price", "{} cost", "paid {}", "{} payment"],
-    "shows": "what it costs"
+    "shows": "what it costs",
+    "reads": true
   },
   "percent": {
     "part": "badge-percent",
     "title": "with percent sign",
     "tags": ["{} discount", "{} rate", "{} offer", "{} sale"],
-    "shows": "a discount or a rate"
+    "shows": "a discount or a rate",
+    "reads": true
   },
   "play": {
     "part": "badge-play",
@@ -246,7 +248,8 @@
     "part": "badge-music",
     "title": "with note",
     "tags": ["{} music", "{} song", "{} sound", "{} audio"],
-    "shows": "its music"
+    "shows": "its music",
+    "reads": true
   },
   "drop": {
     "part": "badge-drop",

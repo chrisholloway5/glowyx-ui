@@ -10,6 +10,5 @@
     "shopping discount",
     "shopping rate"
   ],
-  "mirror": true,
   "shapes": [{ "part": "cart" }, { "part": "badge-percent" }]
 }

@@ -10,5 +10,6 @@
     "edit groceries",
     "change groceries"
   ],
+  "mirror": true,
   "shapes": [{ "part": "shopping-list" }, { "part": "badge-pencil" }]
 }

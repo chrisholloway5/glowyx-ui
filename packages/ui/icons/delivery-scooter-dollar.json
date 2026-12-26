@@ -10,7 +10,6 @@
     "food delivery price",
     "food delivery cost"
   ],
-  "mirror": true,
   "shapes": [
     {
       "role": "line",

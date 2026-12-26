@@ -3,6 +3,7 @@
   "title": "Value chain",
   "category": "diagrams",
   "tags": ["margin", "thinking", "planning", "chart", "method"],
+  "mirror": true,
   "shapes": [
     {
       "role": "body",

@@ -3,6 +3,7 @@
   "title": "School bus",
   "category": "buildings",
   "tags": ["pupils", "transport", "yellow", "children"],
+  "mirror": true,
   "shapes": [
     {
       "role": "body",

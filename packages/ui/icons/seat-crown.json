@@ -10,6 +10,7 @@
     "premium place to sit",
     "vip place to sit"
   ],
+  "mirror": true,
   "shapes": [
     { "part": "seat" },
     { "part": "badge-crown", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }

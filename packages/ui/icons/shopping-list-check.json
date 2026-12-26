@@ -10,5 +10,6 @@
     "groceries done",
     "approved groceries"
   ],
+  "mirror": true,
   "shapes": [{ "part": "shopping-list" }, { "part": "badge-check" }]
 }

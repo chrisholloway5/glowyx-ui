@@ -10,5 +10,6 @@
     "groceries history",
     "recent groceries"
   ],
+  "mirror": true,
   "shapes": [{ "part": "shopping-list" }, { "part": "badge-clock" }]
 }

@@ -10,6 +10,5 @@
     "money box price",
     "money box cost"
   ],
-  "mirror": true,
   "shapes": [{ "part": "piggy-bank", "flip": "x" }, { "part": "badge-dollar" }]
 }

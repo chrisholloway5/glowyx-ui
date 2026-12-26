@@ -10,5 +10,6 @@
     "groceries warning",
     "groceries problem"
   ],
+  "mirror": true,
   "shapes": [{ "part": "shopping-list" }, { "part": "badge-alert" }]
 }

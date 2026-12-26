@@ -3,6 +3,7 @@
   "title": "Wheelbarrow",
   "category": "plants",
   "tags": ["garden cart", "soil", "construction", "barrow"],
+  "mirror": true,
   "shapes": [
     {
       "role": "body",

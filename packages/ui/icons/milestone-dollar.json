@@ -10,6 +10,5 @@
     "checkpoint price",
     "checkpoint cost"
   ],
-  "mirror": true,
   "shapes": [{ "part": "milestone" }, { "part": "badge-dollar" }]
 }

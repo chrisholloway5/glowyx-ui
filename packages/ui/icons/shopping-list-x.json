@@ -10,5 +10,6 @@
     "delete groceries",
     "cancel groceries"
   ],
+  "mirror": true,
   "shapes": [{ "part": "shopping-list" }, { "part": "badge-cross" }]
 }

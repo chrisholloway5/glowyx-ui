@@ -10,6 +10,7 @@
     "place to sit warning",
     "place to sit problem"
   ],
+  "mirror": true,
   "shapes": [
     { "part": "seat" },
     { "part": "badge-alert", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
