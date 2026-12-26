@@ -32,7 +32,7 @@ const set = (name: string, value: string) => `--glowyx-view-swap-${name}:${value
 // Transitions and not keyframes: a view that is called back on its way out turns round where it is.
 const styles = [
   // All three on every panel, or a View Swap in one would move as the outer one does. How far a view is
-  // from its place before it comes: forward it comes from there, and the other goes as far to the other side.
+  // from its place before it comes: forward it comes from there, and the other goes a third as far to the other side.
   `${panel}{${set("x", "0px")};${set("y", "0px")};${set("size", "0")};`,
   `transition:opacity ${v("time")} cubic-bezier(.2,.8,.2,1);transition-property:opacity,translate,scale}`,
   `${panel}[data-variant=slide]{${set("x", `calc(24px*${v("way")})`)}}`,
@@ -41,9 +41,9 @@ const styles = [
   `${panel}[data-variant=zoom]{${set("size", `calc(.04*${v("way")})`)}}`,
   // At once, for a view that was there unseen would first have to go to where it starts.
   `${panel}[data-starting-style]{opacity:0;translate:${v("x")} ${v("y")};scale:calc(1 - ${v("size")});transition:none}`,
-  // Gone before the other one is quite there, or two texts would lie over each other.
-  `${panel}[data-ending-style]{opacity:0;translate:calc(-1*${v("x")}) calc(-1*${v("y")});scale:calc(1 + ${v("size")});`,
-  `transition-duration:calc(${v("time")}*.6);transition-timing-function:ease-out;pointer-events:none}`,
+  // Gone long before the other one is there, or two texts would lie over each other.
+  `${panel}[data-ending-style]{opacity:0;translate:calc(${v("x")}/-3) calc(${v("y")}/-3);scale:calc(1 + ${v("size")}/3);`,
+  `transition-duration:calc(${v("time")}*.4);transition-timing-function:ease-out;pointer-events:none}`,
   // Out of the flow, so that the box has the height of the new one at once.
   `${panel}[data-ending-style]:not([data-tallest]){position:absolute;inset-inline:0;top:0}`,
   `${panel}[data-tallest=held]{visibility:hidden;transition:none}`,
