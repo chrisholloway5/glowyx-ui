@@ -245,4 +245,17 @@ export default {
     limit: 5100,
     why: "The frame, its buttons with arrows and the whole screen, the line about the key and a minimap that can be dragged go by one view, and each of them draws only what it shows.",
   },
+  variables: [
+    {
+      name: "--glowyx-pan-zoom-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-media, calc(var(--radius) * 1.25))",
+      description: "The corner.",
+    },
+    {
+      name: "--glowyx-pan-zoom-max-height",
+      default: "75svh",
+      description: "The most height of a picture that is given as `src`.",
+    },
+  ],
 } as const satisfies Item;

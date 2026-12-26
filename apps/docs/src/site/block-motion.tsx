@@ -11,7 +11,7 @@ const endless = () =>
     .filter(({ effect }) => effect?.getComputedTiming().iterations === Number.POSITIVE_INFINITY);
 
 /**
- * Lets a template stand still while motion is paused on this site. Effects learn it from the scope,
+ * Lets a section stand still while motion is paused on this site. Effects learn it from the scope,
  * and what the stylesheet moves without end is stopped here. In a frame the head script hears of the
  * pause of the page around it (site/theme-script.tsx).
  */

@@ -328,10 +328,10 @@ export const AddressCheck = forwardRef<HTMLDivElement, AddressCheckProps>(functi
       value={String(at)}
       size={size}
       className={cn(
-        "items-start!",
+        "items-start! rounded-(--glowyx-address-check-radius,--theme(--radius-lg))",
         // In one frame. The chosen one lies above, so that its line shows all around.
         single &&
-          "rounded-none after:rounded-none first:rounded-t-lg first:after:rounded-t-[calc(var(--radius)-1px)] last:rounded-b-lg last:after:rounded-b-[calc(var(--radius)-1px)] not-first:-mt-px has-[>[data-checked]]:z-1",
+          "rounded-none after:rounded-none first:rounded-t-(--glowyx-address-check-radius,--theme(--radius-lg)) first:after:rounded-t-[calc(var(--glowyx-address-check-radius,var(--radius))-1px)] last:rounded-b-(--glowyx-address-check-radius,--theme(--radius-lg)) last:after:rounded-b-[calc(var(--glowyx-address-check-radius,var(--radius))-1px)] not-first:-mt-px has-[>[data-checked]]:z-1",
       )}
     >
       <ChoiceCardTitle className="font-normal">
@@ -448,7 +448,7 @@ export const AddressCheck = forwardRef<HTMLDivElement, AddressCheckProps>(functi
         <div
           data-slot="address-check-address"
           className={cn(
-            "min-w-0 rounded-lg border border-border bg-muted/50 wrap-anywhere",
+            "min-w-0 rounded-(--glowyx-address-check-radius,--theme(--radius-lg)) border border-border bg-muted/50 wrap-anywhere",
             size === "sm" ? "px-3 py-2.5" : "px-4 py-3",
             textSizes[size],
           )}

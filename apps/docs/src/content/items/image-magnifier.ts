@@ -145,4 +145,13 @@ export default {
     limit: 3900,
     why: "Mouse, finger and arrow keys move one detail, which has three places to be shown, one of them measured.",
   },
+  variables: [
+    {
+      name: "--glowyx-image-magnifier-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description:
+        "The corner of the enlarged part beside the picture. The picture's own is `--glowyx-image-radius`.",
+    },
+  ],
 } as const satisfies Item;

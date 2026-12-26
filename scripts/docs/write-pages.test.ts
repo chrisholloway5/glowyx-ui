@@ -113,6 +113,19 @@ describe("generatedFiles", () => {
     );
   });
 
+  it("gives a whole template its page and leads its live address above to the list", () => {
+    const [template] = all.filter((item) => item.kind === "template");
+    if (!template) throw new Error("no template is there");
+    const files = generatedFiles([template]);
+    expect(files.get(page(`templates/${template.id}`))).toContain("<TemplatePage item={item} />");
+    expect(files.get(page("templates"))).toContain("<TemplatesPage />");
+    expect(files.get("app/templates/(pieces)/page.tsx")).toContain(
+      '<Moved to="/docs/templates/" />',
+    );
+    expect(files.get("generated/nav.ts")).toContain('["templates/","Templates",1]');
+    expect(generatedFiles([block]).has(page("templates"))).toBe(false);
+  });
+
   it("gives a font a page that asks no other host for it", () => {
     const text = generatedFiles([font]).get(page("fonts/jetbrains-mono"));
     expect(text).toContain("<FontPage item={item} />");
@@ -126,7 +139,7 @@ describe("generatedFiles", () => {
     expect(files.has(page("hooks"))).toBe(false);
     expect(files.get(page("fonts"))).toContain('pageMetadata("/docs/fonts/")');
     const nav = files.get("generated/nav.ts") ?? "";
-    expect(nav).toContain('["blocks/","Templates",1]');
+    expect(nav).toContain('["blocks/","Sections",1]');
     expect(nav).toContain('["fonts/","Fonts",1]');
     // Nobody finds one of hundreds in a column.
     expect(nav).not.toContain("blocks/pricing-3/");

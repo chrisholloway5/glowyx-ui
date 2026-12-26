@@ -218,7 +218,7 @@ export const OrderCard = forwardRef<HTMLElement, OrderCardProps>(function OrderC
         className={cn(
           // The container and the box of the link's surface are one element, or the first would hold the
           // second. So its width can't come from what is in it.
-          "@container box-border block w-full min-w-0 rounded-xl border border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs",
+          "@container box-border block w-full min-w-0 rounded-(--glowyx-order-card-radius,--theme(--radius-xl)) border border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs",
           className,
         )}
         {...(props as PartProps<"div">)}
@@ -232,11 +232,11 @@ export const OrderCard = forwardRef<HTMLElement, OrderCardProps>(function OrderC
           >
             <span
               data-slot="order-card-track"
-              className="block h-0.75 bg-primary/15 [print-color-adjust:exact]"
+              className="block h-0.75 bg-[color-mix(in_oklab,var(--glowyx-order-card-fill,--theme(--color-primary))_15%,transparent)] [print-color-adjust:exact]"
             >
               <span
                 data-slot="order-card-indicator"
-                className="block h-full rounded-e-full bg-primary shadow-[0_0_0.75rem_color-mix(in_oklab,--theme(--color-primary)_calc(80%_*_var(--glow-dark,0)),transparent)] transition-[width] duration-300 motion-reduce:transition-none forced-colors:bg-[Highlight]"
+                className="block h-full rounded-e-full bg-(--glowyx-order-card-fill,--theme(--color-primary)) shadow-[0_0_0.75rem_color-mix(in_oklab,var(--glowyx-order-card-fill,--theme(--color-primary))_calc(80%_*_var(--glow-dark,0)),transparent)] transition-[width] duration-300 motion-reduce:transition-none forced-colors:bg-[Highlight]"
                 style={{ width: `${done * 100}%` }}
               />
             </span>
@@ -246,7 +246,9 @@ export const OrderCard = forwardRef<HTMLElement, OrderCardProps>(function OrderC
           data-slot="order-card-body"
           className={cn(
             "flex min-w-0 flex-col",
-            isSmall ? "gap-3 p-3" : "gap-4 p-4",
+            isSmall
+              ? "gap-3 p-(--glowyx-order-card-pad,--spacing(3))"
+              : "gap-4 p-(--glowyx-order-card-pad,--spacing(4))",
             // Actions that don't fit beside the rest go below it.
             isRow &&
               "@min-[30rem]:flex-row @min-[30rem]:flex-wrap @min-[30rem]:items-center @min-[30rem]:gap-x-5 @min-[30rem]:gap-y-3",

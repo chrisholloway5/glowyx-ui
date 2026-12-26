@@ -164,4 +164,22 @@ return <AudioRecorder recorder={recorder} maxDuration={60} value={note} onValueC
     limit: 6000,
     why: "The recorder with its two layouts, six ways to fail, the countdown, the question before deleting, the form and all their words are one job here. Apps that don't import it don't carry it.",
   },
+  variables: [
+    {
+      name: "--glowyx-audio-recorder-radius",
+      type: "radius",
+      default: "1.75rem",
+      description: "The corner of the bar and of the card.",
+    },
+    {
+      name: "--glowyx-audio-recorder-pad",
+      default: "1.25rem",
+      description: "The space inside the card.",
+    },
+    {
+      name: "--glowyx-audio-recorder-height",
+      default: "7rem",
+      description: "The height of the part of the card where the sound is drawn.",
+    },
+  ],
 } as const satisfies Item;

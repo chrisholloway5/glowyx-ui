@@ -188,4 +188,11 @@ export default {
     limit: 5400,
     why: "Five kinds of control that each tell a set value from a default, and the rules for limits, for other models and for settings that exclude each other.",
   },
+  variables: [
+    {
+      name: "--glowyx-model-settings-gap",
+      default: "1.25rem",
+      description: "The space between two settings.",
+    },
+  ],
 } as const satisfies Item;

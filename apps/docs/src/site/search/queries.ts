@@ -129,11 +129,14 @@ export const queries: readonly (readonly [
   ["theme generator", ["/theme/"], "a tool by its other name"],
   ["css variables", ["/docs/variables/"], "a gallery by its other name"],
 
-  ["templates", "/docs/blocks/", "a gallery"],
-  ["dashboard", "analytics-dashboard", "a template, over the fonts that suit one"],
+  ["templates", "/docs/templates/", "a gallery"],
+  ["nextjs template", "/docs/templates/", "a gallery by its other name"],
+  ["sections", "/docs/blocks/", "a gallery"],
+  ["software template", "software-site", "a whole template by what it is for"],
+  ["dashboard", "analytics-dashboard", "a section, over the fonts that suit one"],
   ["dashboard template", "analytics-dashboard", "the word says which kind is meant"],
   ["dashboard page", "analytics-dashboard", "so does this one"],
-  ["dashboard install", "analytics-dashboard", "a template's section"],
+  ["dashboard install", "analytics-dashboard", "a part of its page"],
 
   ["calendar icon", "icon:calendar", "the word says which kind is meant"],
   ["icon for delete", "icon:trash", "a drawing by the job it does"],

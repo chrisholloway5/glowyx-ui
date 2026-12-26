@@ -293,4 +293,13 @@ export default {
     limit: 7_000,
     why: "A combobox with chips that are measured, new items, a limit and a list that draws only what is in view.",
   },
+  variables: [
+    {
+      name: "--glowyx-multi-select-radius",
+      type: "radius",
+      default:
+        "var(--glowyx-fields-corner, var(--glowyx-radius-field, calc(var(--radius) * 0.875)))",
+      description: "The corner of the field.",
+    },
+  ],
 } as const satisfies Item;

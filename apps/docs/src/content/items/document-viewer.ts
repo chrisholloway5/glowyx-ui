@@ -209,4 +209,17 @@ export function Report() {
     limit: 8600,
     why: "Scrolling, zooming, a toolbar for wide and narrow frames, the words over a page and every way a file can fail are one job here. Apps that don't import it don't carry it.",
   },
+  variables: [
+    {
+      name: "--glowyx-document-viewer-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner.",
+    },
+    {
+      name: "--glowyx-document-viewer-height",
+      default: "70svh",
+      description: "The height, unless it fills the screen.",
+    },
+  ],
 } as const satisfies Item;

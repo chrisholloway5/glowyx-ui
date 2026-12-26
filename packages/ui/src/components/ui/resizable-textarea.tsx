@@ -330,6 +330,7 @@ export const ResizableTextarea = forwardRef<HTMLTextAreaElement, ResizableTextar
         className={cn(
           frameClasses,
           fieldVariants[variant],
+          "rounded-(--glowyx-resizable-textarea-radius,var(--glowyx-radius-field,--theme(--radius-md)))",
           // The handle's own strip, so that no line of the text runs under it.
           resize === "vertical" && "pb-3 print:pb-0",
           className,

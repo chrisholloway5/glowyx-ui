@@ -560,6 +560,7 @@ export {
   type ClickBurstOwnProps,
   type ClickBurstProps,
 } from "./components/effects/click-burst.js";
+export { Confetti, type ConfettiProps } from "./components/effects/confetti.js";
 export { CountUp, type CountUpOwnProps, type CountUpProps } from "./components/effects/count-up.js";
 export {
   CurtainReveal,
@@ -793,6 +794,14 @@ export {
   type SidewaysScrollOwnProps,
   type SidewaysScrollProps,
 } from "./components/effects/sideways-scroll.js";
+export {
+  SmoothList,
+  SmoothListItem,
+  type SmoothListItemOwnProps,
+  type SmoothListItemProps,
+  type SmoothListOwnProps,
+  type SmoothListProps,
+} from "./components/effects/smooth-list.js";
 export {
   SplitText,
   type SplitTextOwnProps,
@@ -3272,6 +3281,16 @@ export {
   type AnchorHeadingProps,
 } from "./components/ui/heading-anchor.js";
 export {
+  HeadingEyebrow,
+  type HeadingEyebrowOwnProps,
+  type HeadingEyebrowProps,
+  HeadingGroup,
+  type HeadingGroupOwnProps,
+  type HeadingGroupProps,
+  HeadingLead,
+  type HeadingLeadProps,
+} from "./components/ui/heading-group.js";
+export {
   HelpLink,
   type HelpLinkOwnProps,
   type HelpLinkProps,
@@ -3388,6 +3407,17 @@ export {
   type UseImageCropperReturn,
   useImageCropper,
 } from "./components/ui/image-cropper.js";
+export {
+  ImageGallery,
+  type ImageGalleryItem,
+  type ImageGalleryLabels,
+  type ImageGalleryOwnProps,
+  type ImageGalleryProps,
+  ImageGalleryStage,
+  type ImageGalleryStageProps,
+  ImageGalleryThumbnails,
+  type ImageGalleryThumbnailsProps,
+} from "./components/ui/image-gallery.js";
 export {
   ImageMagnifier,
   type ImageMagnifierOwnProps,
@@ -4949,6 +4979,15 @@ export {
   type ProductCardTitleProps,
 } from "./components/ui/product-card.js";
 export {
+  ProductCompare,
+  type ProductCompareGroup,
+  type ProductCompareItem,
+  type ProductCompareLabels,
+  type ProductCompareOwnProps,
+  type ProductCompareProps,
+  type ProductCompareRow,
+} from "./components/ui/product-compare.js";
+export {
   ProductFilterApplied,
   type ProductFilterAppliedOwnProps,
   type ProductFilterAppliedProps,
@@ -6382,6 +6421,14 @@ export {
   type UseTaskTrayReturn,
   useTaskTray,
 } from "./components/ui/task-tray.js";
+export {
+  TaxIdField,
+  type TaxIdFieldChangeDetails,
+  type TaxIdFieldLabels,
+  type TaxIdFieldOwnProps,
+  type TaxIdFieldProps,
+  type TaxIdResult,
+} from "./components/ui/tax-id-field.js";
 export { Text, type TextOwnProps, type TextProps } from "./components/ui/text.js";
 export { Textarea, type TextareaOwnProps, type TextareaProps } from "./components/ui/textarea.js";
 export {
@@ -7965,6 +8012,12 @@ export {
 export { type FormatBytesOptions, formatBytes } from "./lib/file-size.js";
 export { type FindTextOptions, findText, type TextRange } from "./lib/find-text.js";
 export {
+  type ConfettiOptions,
+  type ConfettiPreset,
+  type ConfettiShape,
+  fireConfetti,
+} from "./lib/fire-confetti.js";
+export {
   type FontFallback,
   type FontFallbackOptions,
   type FontMetrics,
@@ -8375,6 +8428,7 @@ export {
   pivotRows,
 } from "./lib/table-totals.js";
 export type { TabsListLabels } from "./lib/tabs-row.js";
+export { normalizeTaxId, type TaxIdFormat, taxIdCountry, taxIdFormat } from "./lib/tax-id.js";
 export { textCopies } from "./lib/text-copies.js";
 export { type Hue, hueClasses, hueFor } from "./lib/text-hue.js";
 export {

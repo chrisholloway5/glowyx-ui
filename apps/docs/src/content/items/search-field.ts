@@ -142,4 +142,13 @@ export default {
     "It is an `input` of type `search`. Name it with a FieldLabel or `aria-label`: a placeholder goes away with the first letter. The shortcut is in `aria-keyshortcuts`, and the drawn key is hidden from screen readers. `resultText` is read about a second after the last key, so that it doesn't cut off the letters. The clear button is there only while there is something to clear, and leaves the focus in the field.",
   motion:
     "The border changes colour over 150 ms and the spinner turns; with reduced motion both stand still.",
+  variables: [
+    {
+      name: "--glowyx-search-field-radius",
+      type: "radius",
+      default:
+        "var(--glowyx-input-group-radius, var(--glowyx-fields-corner, var(--glowyx-radius-field, calc(var(--radius) * 0.875))))",
+      description: "The corner.",
+    },
+  ],
 } as const satisfies Item;

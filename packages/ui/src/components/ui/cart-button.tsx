@@ -89,7 +89,7 @@ const countClasses = {
 
 /** On a filled button it has the page's colours, or it would be lost on the fill. */
 const badgeColors = {
-  page: "bg-primary text-primary-foreground ring-background",
+  page: "bg-(--glowyx-cart-button-fill,--theme(--color-primary)) text-primary-foreground ring-background",
   filled: "bg-background text-foreground ring-primary",
 };
 

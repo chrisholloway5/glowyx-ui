@@ -241,4 +241,17 @@ function SaveButton() {
     limit: 8200,
     why: "Mouse, fingers, wheel and keys for two modes, four controls and every word of them are one job here. Apps that don't import it don't carry it.",
   },
+  variables: [
+    {
+      name: "--glowyx-image-cropper-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-media, calc(var(--radius) * 1.25))",
+      description: "The corner of the place for the picture.",
+    },
+    {
+      name: "--glowyx-image-cropper-max-height",
+      default: "70svh",
+      description: "The most height of the picture.",
+    },
+  ],
 } as const satisfies Item;

@@ -195,7 +195,10 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(functi
       disabled={disabled}
       readOnly={readOnly}
       // An icon and a button fit beside the text in any width.
-      className={cn("flex-nowrap", className)}
+      className={cn(
+        "flex-nowrap rounded-(--glowyx-search-field-radius,var(--glowyx-input-group-radius,var(--glowyx-fields-corner,var(--glowyx-radius-field,--theme(--radius-md)))))",
+        className,
+      )}
     >
       <InputGroupAddon data-slot="search-field-icon">
         {loading ? <Spinner label={loadingLabel} /> : <SearchIcon aria-hidden="true" />}

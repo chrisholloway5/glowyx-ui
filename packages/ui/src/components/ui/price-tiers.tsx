@@ -482,8 +482,8 @@ export const PriceTiers = forwardRef<HTMLDivElement, PriceTiersProps>(function P
       );
     });
     const layout = isCard
-      ? "grid grid-cols-[repeat(auto-fill,minmax(min(100%,8.5rem),1fr))] gap-3"
-      : "flex flex-row flex-wrap gap-2";
+      ? "grid grid-cols-[repeat(auto-fill,minmax(min(100%,8.5rem),1fr))] gap-(--glowyx-price-tiers-gap,--spacing(3))"
+      : "flex flex-row flex-wrap gap-(--glowyx-price-tiers-gap,--spacing(2))";
     drawing = canChoose ? (
       <div data-slot="price-tiers-steps" className={layout}>
         {frames}

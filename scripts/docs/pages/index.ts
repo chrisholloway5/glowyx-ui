@@ -10,6 +10,7 @@ import { overviewPages } from "./overview.ts";
 import { panels } from "./panels.ts";
 import { pictureList } from "./pictures.ts";
 import { searchStart } from "./search.ts";
+import { templatePages } from "./template.ts";
 import { themePages } from "./theme.ts";
 import { themeData } from "./theme-data.ts";
 import type { PageWriter } from "./types.ts";
@@ -23,6 +24,7 @@ export const pageWriters = {
   nav: navList,
   search: searchStart,
   block: blockPages,
+  template: templatePages,
   theme: themePages,
   "theme-data": themeData,
   variables: variablePages,

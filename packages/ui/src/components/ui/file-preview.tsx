@@ -498,7 +498,7 @@ export const FilePreview = forwardRef<HTMLDivElement, FilePreviewProps>(function
   return usePart(
     "div",
     "file-preview",
-    "relative flex w-full min-w-0 flex-col overflow-clip rounded-xl border border-border bg-card text-card-foreground",
+    "relative flex w-full min-w-0 flex-col overflow-clip rounded-(--glowyx-file-preview-radius,--theme(--radius-xl)) border border-border bg-card text-card-foreground",
     {
       ...props,
       style: {

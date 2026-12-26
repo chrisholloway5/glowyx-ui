@@ -141,7 +141,7 @@ function holdsAny(children: ReactNode): boolean {
 
 const rootClasses: Record<Variant, string> = {
   line: "relative w-full min-w-0",
-  card: "relative w-full min-w-0 rounded-lg border border-border bg-card shadow-foreground/6 shadow-xs",
+  card: "relative w-full min-w-0 rounded-(--glowyx-reasoning-radius,--theme(--radius-lg)) border border-border bg-card shadow-foreground/6 shadow-xs",
 };
 
 /**

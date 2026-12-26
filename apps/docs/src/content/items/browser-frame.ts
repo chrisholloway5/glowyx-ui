@@ -164,4 +164,17 @@ export default {
   accessibility:
     "Dots, tabs and address are decoration. By default the content is inert and the whole is one image with the name you give as label: say what it shows, not that it is a window. A window that scrolls, or is interactive, is a group with that name. Two windows that make one picture get one name, on an element around them. With interactive leave out screenWidth or choose a wide place, so that targets keep at least 24px.",
   motion: "Nothing moves by itself. A video in the window is yours to stop.",
+  variables: [
+    {
+      name: "--glowyx-browser-frame-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner of the window.",
+    },
+    {
+      name: "--glowyx-browser-frame-bar-height",
+      default: "2.5rem",
+      description: "The least height of the bar with the address.",
+    },
+  ],
 } as const satisfies Item;

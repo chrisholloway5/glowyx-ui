@@ -106,4 +106,16 @@ export default {
     "Put it right after the question that decides, so that the new ones come next in reading and with Tab. The focus stays on the answer, and a short message says that more follows. Radio buttons and checkboxes get no aria-expanded, which isn't allowed on them. ref, className and every other prop go to the fieldset around the questions, which is no group to a screen reader: for one with a name, put a Fieldset in it.",
   motion:
     "The questions open over 150 ms with a light fade, and nothing moves on the first paint. With reduced motion they are there at once.",
+  variables: [
+    {
+      name: "--glowyx-conditional-fields-indent",
+      default: "1.5rem",
+      description: "How far the fields stand in, with a line before them or without.",
+    },
+    {
+      name: "--glowyx-conditional-fields-gap",
+      default: "1rem",
+      description: "The space between the fields.",
+    },
+  ],
 } as const satisfies Item;

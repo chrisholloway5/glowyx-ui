@@ -126,10 +126,14 @@ const Group = forwardRef<HTMLDivElement, SegmentedControlProps>(function Segment
             !vertical && "auto-cols-[1fr] grid-flow-col",
             // Up to four are as wide as the widest. More would take too much room that way.
             !vertical && !fullWidth && "has-[>:nth-of-type(5)]:auto-cols-auto",
-            variant === "track" && "border border-transparent bg-muted p-[3px]",
             variant === "track" &&
-              (vertical ? "rounded-xl" : "rounded-(--glowyx-radius-control,calc(var(--radius)*4))"),
-            variant !== "track" && "rounded-md",
+              "border border-transparent bg-muted p-(--glowyx-segmented-control-pad,3px)",
+            variant === "track" &&
+              (vertical
+                ? "rounded-(--glowyx-segmented-control-radius,--theme(--radius-xl))"
+                : "rounded-(--glowyx-segmented-control-radius,var(--glowyx-radius-control,calc(var(--radius)*4)))"),
+            variant !== "track" &&
+              "rounded-(--glowyx-segmented-control-radius,--theme(--radius-md))",
             "data-invalid:border-destructive data-invalid:ring-(length:--glowyx-ring-width,3px) data-invalid:ring-destructive/25",
             "aria-invalid:border-destructive aria-invalid:ring-(length:--glowyx-ring-width,3px) aria-invalid:ring-destructive/25",
             // Forced colours paint over the red and draw no ring.
@@ -216,16 +220,16 @@ export const SegmentedControlItem = forwardRef<HTMLElement, SegmentedControlItem
               itemClasses.height[variant][size],
               variant === "track" &&
                 (vertical
-                  ? "rounded-lg"
-                  : "rounded-(--glowyx-radius-control,calc(var(--radius)*4))"),
+                  ? "rounded-(--glowyx-segmented-control-radius,--theme(--radius-lg))"
+                  : "rounded-(--glowyx-segmented-control-radius,var(--glowyx-radius-control,calc(var(--radius)*4)))"),
               // The row cuts off what sticks out, so the ring is inside.
               variant === "line" && "rounded-md focus-visible:ring-inset",
               variant === "outline" &&
                 "border border-input focus-visible:ring-inset data-checked:z-10 [[aria-invalid=true]>&]:border-destructive",
               variant === "outline" &&
                 (vertical
-                  ? "not-first-of-type:-mt-px first-of-type:rounded-t-md last-of-type:rounded-b-md"
-                  : "not-first-of-type:-ms-px first-of-type:rounded-s-md last-of-type:rounded-e-md"),
+                  ? "not-first-of-type:-mt-px first-of-type:rounded-t-(--glowyx-segmented-control-radius,--theme(--radius-md)) last-of-type:rounded-b-(--glowyx-segmented-control-radius,--theme(--radius-md))"
+                  : "not-first-of-type:-ms-px first-of-type:rounded-s-(--glowyx-segmented-control-radius,--theme(--radius-md)) last-of-type:rounded-e-(--glowyx-segmented-control-radius,--theme(--radius-md))"),
               "data-readonly:cursor-default data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50",
               "not-forced-colors:data-disabled:not-data-checked:hover:text-muted-foreground",
               // Forced colours drop the fills and the ring, so the chosen one is drawn as a selection.

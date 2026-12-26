@@ -11,7 +11,7 @@ import { loadTheme, ownTheme, showTheme, useVisitTheme } from "./theme/apply";
 const OWN = { value: ownTheme.id, label: "Glowyx" };
 
 /**
- * Dresses the template, and the site round it, in one of the themes. The list is fetched when somebody
+ * Dresses the section, and the site round it, in one of the themes. The list is fetched when somebody
  * reaches for it. The header has the way back too.
  */
 export function ThemeChoice({ className }: { className?: string }) {

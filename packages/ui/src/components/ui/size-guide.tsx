@@ -651,7 +651,7 @@ export const SizeGuideTable = forwardRef<HTMLElement, SizeGuideTableProps>(funct
               data-slot="size-guide-list-size"
               data-selected={size.id === value || undefined}
               onClick={press(size)}
-              className="rounded-lg border border-border p-3 data-selected:border-primary data-selected:bg-primary/12"
+              className="rounded-(--glowyx-size-guide-radius,--theme(--radius-lg)) border border-border p-3 data-selected:border-primary data-selected:bg-primary/12"
             >
               <div data-slot="size-guide-list-head" className="pb-2 font-medium">
                 <Name size={size} breaks />
@@ -860,7 +860,7 @@ export const SizeGuideFinder = forwardRef<HTMLDivElement, SizeGuideFinderProps>(
           <div
             data-slot="size-guide-answer"
             data-reason={answer?.reason}
-            className="flex min-h-16 min-w-0 flex-wrap items-center gap-x-4 gap-y-2 rounded-lg bg-muted px-4 py-3"
+            className="flex min-h-16 min-w-0 flex-wrap items-center gap-x-4 gap-y-2 rounded-(--glowyx-size-guide-radius,--theme(--radius-lg)) bg-muted px-4 py-3"
           >
             {found !== null && (
               <span

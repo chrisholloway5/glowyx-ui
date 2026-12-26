@@ -207,4 +207,17 @@ export default {
     limit: 4100,
     why: "The line, the fade, both sides beside each other and what is printed are one structure, and links under the line go on working.",
   },
+  variables: [
+    {
+      name: "--glowyx-image-compare-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner.",
+    },
+    {
+      name: "--glowyx-image-compare-handle-size",
+      default: "2.5rem",
+      description: "How large the round handle on the line is.",
+    },
+  ],
 } as const satisfies Item;

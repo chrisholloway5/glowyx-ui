@@ -103,5 +103,12 @@ export default {
       default: "0.5rem",
       description: "The dot of the chosen one.",
     },
+    {
+      name: "--glowyx-radio-group-fill",
+      type: "color",
+      default: "var(--primary)",
+      description:
+        "The circle and its edge once it is chosen. The dot stays `--primary-foreground`.",
+    },
   ],
 } as const satisfies Item;

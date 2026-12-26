@@ -447,7 +447,7 @@ function MentionsInputList({
         collisionPadding={8}
         // The focus stays in the text, and with it the keyboard of a phone.
         onMouseDown={(event) => event.preventDefault()}
-        className="w-72 overflow-visible p-0 data-loading:text-muted-foreground max-sm:w-[min(calc(100vw-1rem),26rem)]"
+        className="w-(--glowyx-mentions-input-list-width,--spacing(72)) overflow-visible p-0 data-loading:text-muted-foreground max-sm:w-[min(calc(100vw-1rem),26rem)]"
       >
         {failed && (
           <p
@@ -465,7 +465,7 @@ function MentionsInputList({
             data-slot="mentions-input-options"
             // Browsers let Tab stop at whatever scrolls. While there is a row, Tab chooses it.
             tabIndex={0}
-            className="max-h-[min(18rem,var(--available-height))] scroll-py-1 overflow-y-auto overscroll-contain rounded-[inherit] p-1 [scrollbar-color:var(--input)_transparent] focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-inset focus-visible:ring-ring"
+            className="max-h-[min(var(--glowyx-mentions-input-list-height,18rem),var(--available-height))] scroll-py-1 overflow-y-auto overscroll-contain rounded-[inherit] p-1 [scrollbar-color:var(--input)_transparent] focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-inset focus-visible:ring-ring"
           >
             {rows.map((row) => (
               // biome-ignore lint/a11y/useKeyWithClickEvents: the keys go to the text box

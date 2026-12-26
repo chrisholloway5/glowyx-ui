@@ -102,6 +102,7 @@ import barsLoaderItem from "../content/items/bars-loader.ts";
 import beamConnectorItem from "../content/items/beam-connector.ts";
 import beamConnectorPathItem from "../content/items/beam-connector-path.ts";
 import beamsItem from "../content/items/beams.ts";
+import bentoGalleryItem from "../content/items/bento-gallery.ts";
 import bentoGridItem from "../content/items/bento-grid.ts";
 import bentoGridPlanItem from "../content/items/bento-grid-plan.ts";
 import blockquoteItem from "../content/items/blockquote.ts";
@@ -232,11 +233,13 @@ import commitGraphItem from "../content/items/commit-graph.ts";
 import commitGraphLanesItem from "../content/items/commit-graph-lanes.ts";
 import completeMarkdownItem from "../content/items/complete-markdown.ts";
 import conditionalFieldsItem from "../content/items/conditional-fields.ts";
+import confettiItem from "../content/items/confetti.ts";
 import confirmItem from "../content/items/confirm.ts";
 import confirmPopoverItem from "../content/items/confirm-popover.ts";
 import connectionNoticeItem from "../content/items/connection-notice.ts";
 import consentRecordItem from "../content/items/consent-record.ts";
 import contactDetailsItem from "../content/items/contact-details.ts";
+import contactProjectItem from "../content/items/contact-project.ts";
 import contactSplitItem from "../content/items/contact-split.ts";
 import containerItem from "../content/items/container.ts";
 import contextMenuItem from "../content/items/context-menu.ts";
@@ -267,6 +270,7 @@ import ctaBarItem from "../content/items/cta-bar.ts";
 import ctaCenteredItem from "../content/items/cta-centered.ts";
 import currencyInputItem from "../content/items/currency-input.ts";
 import curtainRevealItem from "../content/items/curtain-reveal.ts";
+import cvPageItem from "../content/items/cv-page.ts";
 import dashboardMathItem from "../content/items/dashboard-math.ts";
 import dashboardPartsItem from "../content/items/dashboard-parts.ts";
 import dataTableBulkBarItem from "../content/items/data-table-bulk-bar.ts";
@@ -401,6 +405,7 @@ import fileUploadItem from "../content/items/file-upload.ts";
 import filterBarItem from "../content/items/filter-bar.ts";
 import filterBarConditionsItem from "../content/items/filter-bar-conditions.ts";
 import findTextItem from "../content/items/find-text.ts";
+import fireConfettiItem from "../content/items/fire-confetti.ts";
 import fitTextItem from "../content/items/fit-text.ts";
 import flipCardItem from "../content/items/flip-card.ts";
 import floatingCardItem from "../content/items/floating-card.ts";
@@ -1023,6 +1028,7 @@ import gridPatternItem from "../content/items/grid-pattern.ts";
 import handFocusOnItem from "../content/items/hand-focus-on.ts";
 import headingItem from "../content/items/heading.ts";
 import headingAnchorItem from "../content/items/heading-anchor.ts";
+import headingGroupItem from "../content/items/heading-group.ts";
 import headingIdItem from "../content/items/heading-id.ts";
 import heatmapItem from "../content/items/heatmap.ts";
 import heatmapValuesItem from "../content/items/heatmap-values.ts";
@@ -1055,6 +1061,7 @@ import imageCompareItem from "../content/items/image-compare.ts";
 import imageCoverItem from "../content/items/image-cover.ts";
 import imageCropperItem from "../content/items/image-cropper.ts";
 import imageExportItem from "../content/items/image-export.ts";
+import imageGalleryItem from "../content/items/image-gallery.ts";
 import imageMagnifierItem from "../content/items/image-magnifier.ts";
 import imageMarksItem from "../content/items/image-marks.ts";
 import imageMarkupItem from "../content/items/image-markup.ts";
@@ -1298,6 +1305,8 @@ import pricingTableItem from "../content/items/pricing-table.ts";
 import printAreaItem from "../content/items/print-area.ts";
 import processStepsItem from "../content/items/process-steps.ts";
 import productCardItem from "../content/items/product-card.ts";
+import productCompareItem from "../content/items/product-compare.ts";
+import productCompareRowsItem from "../content/items/product-compare-rows.ts";
 import productFiltersItem from "../content/items/product-filters.ts";
 import productGridItem from "../content/items/product-grid.ts";
 import productIllustrationsItem from "../content/items/product-illustrations.ts";
@@ -1466,6 +1475,7 @@ import slopeChartLinesItem from "../content/items/slope-chart-lines.ts";
 import slugifyItem from "../content/items/slugify.ts";
 import smallMultiplesItem from "../content/items/small-multiples.ts";
 import smallMultiplesDataItem from "../content/items/small-multiples-data.ts";
+import smoothListItem from "../content/items/smooth-list.ts";
 import softwareSiteItem from "../content/items/software-site.ts";
 import sortIconItem from "../content/items/sort-icon.ts";
 import sortableListItem from "../content/items/sortable-list.ts";
@@ -1527,6 +1537,8 @@ import taskListItem from "../content/items/task-list.ts";
 import taskPartsItem from "../content/items/task-parts.ts";
 import taskStatusIconItem from "../content/items/task-status-icon.ts";
 import taskTrayItem from "../content/items/task-tray.ts";
+import taxIdItem from "../content/items/tax-id.ts";
+import taxIdFieldItem from "../content/items/tax-id-field.ts";
 import testimonialSingleItem from "../content/items/testimonial-single.ts";
 import testimonialsGridItem from "../content/items/testimonials-grid.ts";
 import textItem from "../content/items/text.ts";
@@ -1609,6 +1621,7 @@ import unitInputItem from "../content/items/unit-input.ts";
 import unwrapElementItem from "../content/items/unwrap-element.ts";
 import useActivePlaceItem from "../content/items/use-active-place.ts";
 import useAddressStateItem from "../content/items/use-address-state.ts";
+import useAfterPressItem from "../content/items/use-after-press.ts";
 import useAnnounceItem from "../content/items/use-announce.ts";
 import useAppointmentSlotsItem from "../content/items/use-appointment-slots.ts";
 import useAppointmentViewItem from "../content/items/use-appointment-view.ts";
@@ -1995,6 +2008,7 @@ export const items = listOf(
   imageCompareItem,
   imageCoverItem,
   imageCropperItem,
+  imageGalleryItem,
   imageMagnifierItem,
   imageMarkupItem,
   imagePlaceholderItem,
@@ -2236,6 +2250,7 @@ export const items = listOf(
   beamConnectorItem,
   borderBeamItem,
   clickBurstItem,
+  confettiItem,
   curtainRevealItem,
   dockItem,
   expandingCardItem,
@@ -2258,6 +2273,7 @@ export const items = listOf(
   scrollStageItem,
   scrollStoryItem,
   sidewaysScrollItem,
+  smoothListItem,
   spotlightCardItem,
   stickyCardsItem,
   tiltCardItem,
@@ -2375,6 +2391,7 @@ export const items = listOf(
   priceItem,
   priceTiersItem,
   productCardItem,
+  productCompareItem,
   productFiltersItem,
   productGridItem,
   quantityStepperItem,
@@ -2389,6 +2406,7 @@ export const items = listOf(
   stockStatusItem,
   storeCreditItem,
   subscriptionOptionsItem,
+  taxIdFieldItem,
   transferDetailsItem,
   variantMatrixItem,
   variantPickerItem,
@@ -2396,11 +2414,14 @@ export const items = listOf(
   wishlistButtonItem,
   softwareSiteItem,
   articleEndItem,
+  bentoGalleryItem,
   blogListItem,
   ctaBarItem,
   ctaCenteredItem,
   changelogPageItem,
   contactSplitItem,
+  contactProjectItem,
+  cvPageItem,
   featuresSplitItem,
   featuresGridItem,
   featuresRowsItem,
@@ -2645,6 +2666,7 @@ export const items = listOf(
   fontHanumanItem,
   headingItem,
   headingAnchorItem,
+  headingGroupItem,
   fontPairingHebrewItem,
   fontHeeboItem,
   fontHeptaSlabItem,
@@ -3319,6 +3341,7 @@ export const items = listOf(
   fileSizeItem,
   filterBarConditionsItem,
   findTextItem,
+  fireConfettiItem,
   focusAfterMenuItem,
   fontFallbacksItem,
   fontListItem,
@@ -3430,6 +3453,7 @@ export const items = listOf(
   portraitFiguresItem,
   pricingMathItem,
   printAreaItem,
+  productCompareRowsItem,
   promptTemplatePartsItem,
   pyramidLayersItem,
   qrCodeRefreshItem,
@@ -3511,6 +3535,7 @@ export const items = listOf(
   tabsRowItem,
   tabsVariantsItem,
   taskPartsItem,
+  taxIdItem,
   textCopiesItem,
   textHueItem,
   textMaskItem,
@@ -3548,6 +3573,7 @@ export const items = listOf(
   useActivePlaceItem,
   useHeatmapPlaceItem,
   useSortableTreeDragItem,
+  useAfterPressItem,
   useAppointmentSlotsItem,
   useAppointmentViewItem,
   useAttachItem,

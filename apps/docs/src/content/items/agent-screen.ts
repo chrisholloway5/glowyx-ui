@@ -252,4 +252,22 @@ export default {
     limit: 8400,
     why: "The live picture, the pointer, the keys and presses of a person, also from a phone, the log and the thumbnail are one piece of work.",
   },
+  variables: [
+    {
+      name: "--glowyx-agent-screen-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner of the screen, and of the small picture of it.",
+    },
+    {
+      name: "--glowyx-agent-screen-thumb-width",
+      default: "16rem",
+      description: "How wide the small picture is.",
+    },
+    {
+      name: "--glowyx-agent-screen-list-height",
+      default: "14rem",
+      description: "The most height of the list of steps before it scrolls.",
+    },
+  ],
 } as const satisfies Item;

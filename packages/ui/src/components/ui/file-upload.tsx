@@ -859,15 +859,15 @@ export type FileUploadDropzoneProps = FileUploadDropzoneOwnProps &
   Omit<PartProps<"div">, "children">;
 
 const areaSizes: Record<Size, string> = {
-  sm: "gap-2 p-4 text-[0.8125rem]/5",
-  md: "gap-3 p-6 text-sm/5",
-  lg: "gap-4 p-10 text-base/6",
+  sm: "gap-2 p-(--glowyx-file-upload-pad,--spacing(4)) text-[0.8125rem]/5",
+  md: "gap-3 p-(--glowyx-file-upload-pad,--spacing(6)) text-sm/5",
+  lg: "gap-4 p-(--glowyx-file-upload-pad,--spacing(10)) text-base/6",
 };
 
 const rowSizes: Record<Size, string> = {
-  sm: "gap-x-2.5 gap-y-2 p-2 text-[0.8125rem]/5",
-  md: "gap-x-3 gap-y-2 p-3 text-sm/5",
-  lg: "gap-x-4 gap-y-3 p-4 text-base/6",
+  sm: "gap-x-2.5 gap-y-2 p-(--glowyx-file-upload-pad,--spacing(2)) text-[0.8125rem]/5",
+  md: "gap-x-3 gap-y-2 p-(--glowyx-file-upload-pad,--spacing(3)) text-sm/5",
+  lg: "gap-x-4 gap-y-3 p-(--glowyx-file-upload-pad,--spacing(4)) text-base/6",
 };
 
 const held =
@@ -937,7 +937,7 @@ export const FileUploadDropzone = forwardRef<HTMLElement, FileUploadDropzoneProp
       isPage
         ? "pointer-events-none fixed inset-0 z-50 flex bg-background/80 p-4 sm:p-6"
         : cn(
-            "flex min-w-0 rounded-lg border border-input border-dashed bg-background wrap-anywhere",
+            "flex min-w-0 rounded-(--glowyx-file-upload-radius,--theme(--radius-lg)) border border-input border-dashed bg-background wrap-anywhere",
             "transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
             isRow
               ? ["flex-wrap items-center text-start", rowSizes[size]]
@@ -955,7 +955,7 @@ export const FileUploadDropzone = forwardRef<HTMLElement, FileUploadDropzoneProp
           <span
             data-slot="file-upload-page"
             className={cn(
-              "flex flex-1 flex-col items-center justify-center gap-3 rounded-lg border-2 text-center text-base/6",
+              "flex flex-1 flex-col items-center justify-center gap-3 rounded-(--glowyx-file-upload-radius,--theme(--radius-lg)) border-2 text-center text-base/6",
               isWrong ? heldWrong : held,
             )}
           >
@@ -1034,7 +1034,12 @@ export const FileUploadList = forwardRef<HTMLUListElement, FileUploadListProps>(
     const list = usePart(
       "ul",
       "file-upload-list",
-      cn("min-w-0", layout === "grid" ? ["grid gap-3", tiles[size]] : "flex flex-col gap-2"),
+      cn(
+        "min-w-0",
+        layout === "grid"
+          ? ["grid gap-(--glowyx-file-upload-gap,--spacing(3))", tiles[size]]
+          : "flex flex-col gap-(--glowyx-file-upload-gap,--spacing(2))",
+      ),
       {
         ...props,
         children: files.map((file) => (
@@ -1149,7 +1154,7 @@ const OwnItem = forwardRef<HTMLElement, PartProps<"li"> & { file: UploadFile }>(
   const item = usePart(
     "li",
     "file-upload-item",
-    "relative flex min-w-0 items-center gap-3 rounded-lg border border-border bg-card p-2.5 text-card-foreground text-sm wrap-anywhere focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-offset-2 data-[state=error]:border-destructive",
+    "relative flex min-w-0 items-center gap-3 rounded-(--glowyx-file-upload-radius,--theme(--radius-lg)) border border-border bg-card p-2.5 text-card-foreground text-sm wrap-anywhere focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-offset-2 data-[state=error]:border-destructive",
     {
       ...props,
       children: (

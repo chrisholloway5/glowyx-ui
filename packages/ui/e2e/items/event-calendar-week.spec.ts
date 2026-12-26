@@ -137,6 +137,30 @@ test("Space picks up, and neither it nor Enter opens anything", everywhere, asyn
   await expect(page.getByText("Pressed: Lunch")).toBeVisible();
 });
 
+test("the times of a held event fit in a narrow column", everywhere, async ({ page }) => {
+  await open(page);
+  await page.getByRole("button", { name: "American" }).click();
+  await event(page, "Lunch").focus();
+  await page.keyboard.press("Space");
+  const lunch = page.locator("[data-event-id=lunch]");
+  const fits = async (text: Locator) => {
+    const [box, own] = await Promise.all([boxOf(lunch), boxOf(text)]);
+    expect(own.x).toBeGreaterThanOrEqual(box.x);
+    expect(own.x + own.width).toBeLessThanOrEqual(box.x + box.width);
+    expect(own.y + own.height).toBeLessThanOrEqual(box.y + box.height);
+  };
+  const times = lunch.locator("[data-slot=event-calendar-week-times]");
+  const begin = lunch.locator("[data-slot=event-calendar-week-start]");
+  // An hour has room for the time at which it begins,
+  await expect(begin).toHaveText(/^12:00\sPM$/);
+  await expect(times).toBeHidden();
+  await fits(begin);
+  // and a longer one for both, below each other.
+  for (let step = 0; step < 4; step++) await page.keyboard.press("Shift+ArrowDown");
+  await expect(times).toHaveText(/^12:00.+2:00\sPM$/);
+  await fits(times);
+});
+
 test("a covered event comes to the front in the full width", everywhere, async ({ page }) => {
   await open(page);
   const [talk, call] = [event(page, "Long talk"), event(page, "Short call")];

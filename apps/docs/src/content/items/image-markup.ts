@@ -205,4 +205,17 @@ function SendButton() {
     limit: 8000,
     why: "Six kinds of marks to draw, move and resize by hand, finger and key, a field for text, the steps back and the file are one job here. Apps that don't import it don't carry it.",
   },
+  variables: [
+    {
+      name: "--glowyx-image-markup-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner of the picture.",
+    },
+    {
+      name: "--glowyx-image-markup-max-height",
+      default: "70svh",
+      description: "The most height of the picture.",
+    },
+  ],
 } as const satisfies Item;

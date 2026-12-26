@@ -70,7 +70,7 @@ const FrameContext = createContext<{ label?: string | undefined; interactive: bo
 
 const barSizes = {
   sm: {
-    row: "min-h-8 gap-2 px-2.5 text-[0.6875rem]",
+    row: "min-h-(--glowyx-browser-frame-bar-height,--spacing(8)) gap-2 px-2.5 text-[0.6875rem]",
     dots: "gap-1 [&>span]:size-2",
     signs: "gap-2.5 [&_svg]:size-3",
     pill: "h-5 px-2",
@@ -78,7 +78,7 @@ const barSizes = {
     besideTabs: "pt-2",
   },
   md: {
-    row: "min-h-10 gap-3 px-3.5 text-xs",
+    row: "min-h-(--glowyx-browser-frame-bar-height,--spacing(10)) gap-3 px-3.5 text-xs",
     dots: "gap-1.5 [&>span]:size-2.5",
     signs: "gap-3 [&_svg]:size-3.5",
     pill: "h-6 px-3",
@@ -86,7 +86,7 @@ const barSizes = {
     besideTabs: "pt-2",
   },
   lg: {
-    row: "min-h-12 gap-4 px-4 text-sm",
+    row: "min-h-(--glowyx-browser-frame-bar-height,--spacing(12)) gap-4 px-4 text-sm",
     dots: "gap-2 [&>span]:size-3",
     signs: "gap-4 [&_svg]:size-4",
     pill: "h-8 px-4",
@@ -226,7 +226,7 @@ export const BrowserFrame = forwardRef<HTMLElement, BrowserFrameProps>(function 
     "browser-frame",
     cn(
       // A layer of its own, or Safari lets a moving video out of the round corners.
-      "relative isolate flex w-full min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-background text-foreground",
+      "relative isolate flex w-full min-w-0 flex-col overflow-hidden rounded-(--glowyx-browser-frame-radius,--theme(--radius-xl)) border border-border bg-background text-foreground",
       !isOutline && "shadow-[shadow:var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2))]",
       glow &&
         "shadow-[0_1rem_4rem_-1rem_color-mix(in_oklab,var(--glow-1,--theme(--color-primary))_calc(45%_+_25%_*_var(--glow-dark,0)),transparent)]",

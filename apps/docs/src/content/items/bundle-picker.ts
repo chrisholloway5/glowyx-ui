@@ -201,4 +201,12 @@ export default {
     "A fieldset named by its title, with a checkbox for each item that is named by product and price. The product of the page is checked and out of use, with “This product” as the reason, and what is sold out says so. The plus signs are hidden. After a press the new total is read out politely, once the price has settled.",
   motion:
     "The picture of what is left out fades over 150 ms. With reduced motion it does so at once.",
+  variables: [
+    {
+      name: "--glowyx-bundle-picker-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner of the pictures.",
+    },
+  ],
 } as const satisfies Item;

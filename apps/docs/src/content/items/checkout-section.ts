@@ -230,4 +230,17 @@ export default {
     'Each step is a section with a heading, which says its number and where it stands: "2, Delivery, done". The open one has aria-current="step". Change is named with the title of its step. Steps that wait are plain headings and not disabled buttons. After Continue and Change the focus goes to the title of the step that opens, and only then: a page that changes the step by itself doesn\'t take the focus from where somebody is. The title stops below a sticky header that sets --glowyx-sticky-top.',
   motion:
     "A step folds and opens in 150 ms, and the page scrolls only as far as needed to show the next title. With reduced motion it opens at once.",
+  variables: [
+    {
+      name: "--glowyx-checkout-section-pad",
+      default: "1.25rem",
+      description: "The space over and under each section.",
+    },
+    {
+      name: "--glowyx-checkout-section-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The number of the open section: its circle and its edge.",
+    },
+  ],
 } as const satisfies Item;

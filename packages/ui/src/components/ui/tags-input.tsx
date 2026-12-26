@@ -793,6 +793,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
           fieldClasses.box,
           fieldClasses.frameStates,
           fieldVariants[variant ?? inherited],
+          "rounded-(--glowyx-tags-input-radius,var(--glowyx-fields-corner,var(--glowyx-radius-field,--theme(--radius-md))))",
           chipClasses.row[size],
           showClear && canTouch && tags.length > 0 && "pe-9",
           isOut && "cursor-(--glowyx-cursor-disabled,not-allowed)",

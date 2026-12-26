@@ -173,4 +173,18 @@ export default {
     limit: 4000,
     why: "Two sides, five grounds and the rules for numbers and dates, drawn without a picture.",
   },
+  variables: [
+    {
+      name: "--glowyx-payment-card-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner of the card. Never more than 6% of its longer side.",
+    },
+    {
+      name: "--glowyx-payment-card-width",
+      default: "18.75rem",
+      description:
+        "The longer side. The other one follows, and so does what is written on the card.",
+    },
+  ],
 } as const satisfies Item;

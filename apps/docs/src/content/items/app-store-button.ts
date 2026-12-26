@@ -177,4 +177,22 @@ export default {
   accessibility:
     "It is one link, named by both lines: “Get it for Android”. The icon is hidden. With a QR code on a computer it is a button that opens a dialog. The dialog has the same name, says in words what to do with the code, and holds the link for everybody who can't scan. A link to a new tab says so.",
   motion: "Only the colour changes, for 150 ms. With reduced motion it changes at once.",
+  variables: [
+    {
+      name: "--glowyx-app-store-button-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner.",
+    },
+    {
+      name: "--glowyx-app-store-button-height",
+      default: "2.75rem",
+      description: "The least height.",
+    },
+    {
+      name: "--glowyx-app-store-button-gap",
+      default: "0.75rem",
+      description: "The space between the buttons of a group.",
+    },
+  ],
 } as const satisfies Item;

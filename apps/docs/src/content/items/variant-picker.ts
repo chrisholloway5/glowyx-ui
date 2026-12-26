@@ -236,7 +236,25 @@ export function ShirtOptions() {
     'Each option is a radio group with its own name, or a list with `look="select"`. The name of a value holds its state: "XL, sold out", "Blue, not made in XL". The label\'s line shows the chosen name, and the name of the value that a mouse or the keys are at, since a dot can\'t tell rust from brick. A chosen value has a line around it and a tick, one that is sold out a line through it, one that isn\'t made a dashed border: never a colour alone. After a change one polite message gives the variant, its price and its stock. In forced colours the swatches keep their colours.',
   motion: "Borders change in 150 ms; with reduced motion at once.",
   size: {
-    limit: 5000,
+    limit: 5100,
     why: "Four looks, the rules for pairs that were never made, folding, the message and the form, in one file.",
   },
+  variables: [
+    {
+      name: "--glowyx-variant-picker-radius",
+      type: "radius",
+      default: "min(calc(var(--radius) * 0.625), 0.75rem)",
+      description: "The corner of a chip and of a picture.",
+    },
+    {
+      name: "--glowyx-variant-picker-picture-size",
+      default: "4rem",
+      description: "How large a picture to choose by is.",
+    },
+    {
+      name: "--glowyx-variant-picker-gap",
+      default: "0.5rem",
+      description: "The space between two values of an option.",
+    },
+  ],
 } as const satisfies Item;

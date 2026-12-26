@@ -301,6 +301,12 @@ describe("the templates of this repository", () => {
     }
   });
 
+  it.each(all)("$id has only pictures that every browser we support shows", ({ id }) => {
+    // Edge shows AVIF from 121 on, and we promise 111. WebP does, and so do JPEG, PNG and SVG.
+    const files = filesIn(repo, `templates/${id}`);
+    expect(files.filter((path) => /\.(avif|jxl|heic|tiff?)$/i.test(path))).toEqual([]);
+  });
+
   it.each(all)("$id uses each of its sections", ({ id, pages }) => {
     const code = filesIn(repo, `templates/${id}`)
       .filter((path) => /\.tsx?$/.test(path))

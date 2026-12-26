@@ -100,7 +100,10 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progr
   const isKnown = value !== null && Number.isFinite(value);
   const text = steps && isKnown ? stepText(Math.min(steps, Math.max(0, value)), steps) : undefined;
   const height = sizeClasses[size];
-  const fill = tone === "brand" ? "bg-primary" : "bg-(--glowyx-tone)";
+  const fill =
+    tone === "brand"
+      ? "bg-(--glowyx-progress-fill,--theme(--color-primary))"
+      : "bg-(--glowyx-tone)";
   const ahead = ((buffer ?? min) - min) / (max - min);
 
   return (

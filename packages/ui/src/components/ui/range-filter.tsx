@@ -644,7 +644,7 @@ export const RangeFilterHistogram = forwardRef<HTMLDivElement, RangeFilterHistog
         ref={ref}
         data-slot="range-filter-histogram"
         className={cn(
-          "h-12 select-none",
+          "h-(--glowyx-range-filter-height,--spacing(12)) select-none",
           histogramInset[filter.size],
           // Down to the track: over the gap between the parts, and the slider's own room for fingers.
           "has-[+[data-slot=range-filter-slider]]:-mb-5",
@@ -674,7 +674,7 @@ export const RangeFilterHistogram = forwardRef<HTMLDivElement, RangeFilterHistog
               )}
             >
               {bars(
-                "bg-[color-mix(in_oklab,var(--chart-1)_60%,var(--background))] forced-colors:bg-[Highlight]",
+                "bg-[var(--glowyx-range-filter-fill,color-mix(in_oklab,var(--chart-1)_60%,var(--background)))] forced-colors:bg-[Highlight]",
               )}
             </div>
           </div>

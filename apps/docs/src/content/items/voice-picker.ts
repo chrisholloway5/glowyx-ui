@@ -216,4 +216,11 @@ export default {
     limit: 6400,
     why: "It is a picker in two layouts with a player, a search in two languages, and the browser's own voices.",
   },
+  variables: [
+    {
+      name: "--glowyx-voice-picker-list-height",
+      default: "24rem",
+      description: "The most height of the popup before its list scrolls.",
+    },
+  ],
 } as const satisfies Item;

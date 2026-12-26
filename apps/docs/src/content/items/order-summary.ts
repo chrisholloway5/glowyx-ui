@@ -234,4 +234,16 @@ export default {
     'A section named by its heading. The rows are a description list, so "Delivery" and "€4.90" are read together. A discount has the minus of the language and its label, not only a colour. The bar is a button that says whether it is unfolded, and its name holds the total: "Order summary, total €64.90". The total isn\'t read out by itself when it changes. With `announce` it is, once, after `busy` ends. Info buttons open by touch too.',
   motion:
     "Only the arrows turn, over 150 ms, and the figures fade to grey while new ones are on their way. With reduced motion both change at once.",
+  variables: [
+    {
+      name: "--glowyx-order-summary-pad",
+      default: "1.25rem",
+      description: "The space inside the card.",
+    },
+    {
+      name: "--glowyx-order-summary-gap",
+      default: "0.625rem",
+      description: "The space between two rows of the sums.",
+    },
+  ],
 } as const satisfies Item;

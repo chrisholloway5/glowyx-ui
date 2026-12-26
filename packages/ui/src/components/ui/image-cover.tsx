@@ -132,7 +132,7 @@ export const ImageCoverContent = forwardRef<HTMLElement, ImageCoverContentProps>
         isCentred ? "items-center text-center" : "items-start",
         placement === "start" && !isPanel && "@lg/image-cover:self-center",
         isPanel
-          ? "rounded-b-(--glowyx-radius-media,--theme(--radius-xl)) border border-border bg-card text-card-foreground @md/image-cover:max-w-md @md/image-cover:rounded-(--glowyx-radius-card,--theme(--radius-xl)) @md/image-cover:p-6 @md/image-cover:shadow-lg"
+          ? "rounded-b-(--glowyx-image-cover-radius,var(--glowyx-radius-media,--theme(--radius-xl))) border border-border bg-card text-card-foreground @md/image-cover:max-w-md @md/image-cover:rounded-(--glowyx-radius-card,--theme(--radius-xl)) @md/image-cover:p-6 @md/image-cover:shadow-lg"
           : [
               "@lg/image-cover:p-8 @4xl/image-cover:p-12",
               // A grey that can be read on a card can't on a photo, and nor can a link in the brand's colour.
@@ -202,7 +202,7 @@ export const ImageCover = forwardRef<HTMLElement, ImageCoverProps>(function Imag
       data-tone={tone}
       {...props}
       className={cn(
-        "group/image-cover @container/image-cover grid w-full min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)_auto] overflow-clip rounded-(--glowyx-radius-media,--theme(--radius-xl))",
+        "group/image-cover @container/image-cover grid w-full min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)_auto] overflow-clip rounded-(--glowyx-image-cover-radius,var(--glowyx-radius-media,--theme(--radius-xl)))",
         "focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-offset-2",
         // It lies in one cell with the picture and the words, whose row is as high as the highest of the
         // three, or as a height of the app's own. The picture only fills it: Safari forgets the ratio of a

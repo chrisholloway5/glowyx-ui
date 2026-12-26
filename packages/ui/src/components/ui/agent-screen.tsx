@@ -382,7 +382,11 @@ function modifiersOf(
 
 const positive = (value: number, otherwise: number) => (value > 0 ? value : otherwise);
 
-const thumbnailWidths: Record<Size, string> = { sm: "w-48", md: "w-64", lg: "w-80" };
+const thumbnailWidths: Record<Size, string> = {
+  sm: "w-(--glowyx-agent-screen-thumb-width,--spacing(48))",
+  md: "w-(--glowyx-agent-screen-thumb-width,--spacing(64))",
+  lg: "w-(--glowyx-agent-screen-thumb-width,--spacing(80))",
+};
 
 const focusRing =
   "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
@@ -551,11 +555,11 @@ export const AgentScreen = forwardRef<HTMLElement, AgentScreenProps>(function Ag
       focusRing,
       isThumbnail
         ? [
-            "block max-w-full cursor-(--glowyx-cursor-action,pointer) rounded-lg border-0 bg-transparent p-0 text-start",
+            "block max-w-full cursor-(--glowyx-cursor-action,pointer) rounded-(--glowyx-agent-screen-radius,--theme(--radius-lg)) border-0 bg-transparent p-0 text-start",
             thumbnailWidths[size],
           ]
         : [
-            "@container/agent-screen flex w-full flex-col rounded-xl",
+            "@container/agent-screen flex w-full flex-col rounded-(--glowyx-agent-screen-radius,--theme(--radius-xl))",
             // A container has no width of its own: without this one, it is 0 wide in a parent that shrinks to fit.
             "[contain-intrinsic-inline-size:min(20rem,65vw)]",
           ],
@@ -1393,7 +1397,12 @@ function ActionList({ label }: { label: string }) {
   const settings = useDateSettings({ locale: rest.locale, timeZone: rest.timeZone });
   const { viewportRef, contentRef } = useStickToBottom({ enabled: past === undefined });
   return (
-    <ScrollBox axis="y" label={label} ref={viewportRef} className="max-h-56 px-1.5 pb-1.5">
+    <ScrollBox
+      axis="y"
+      label={label}
+      ref={viewportRef}
+      className="max-h-(--glowyx-agent-screen-list-height,--spacing(56)) px-1.5 pb-1.5"
+    >
       <ol ref={contentRef} data-slot="agent-screen-actions" className="m-0 list-none p-0">
         {actions.map((action) => (
           <ActionRow

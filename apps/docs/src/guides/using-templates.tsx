@@ -8,17 +8,19 @@ import { Picture } from "../site/picture";
 import { InlineCode, P, PartLink } from "../site/prose";
 import type { Guide } from "./types";
 
-/** The template that the guide copies. */
+/** The section that the guide copies. */
 const ID = "analytics-dashboard";
-const template = items.filter((item) => item.kind === "block").find(({ id }) => id === ID);
-if (!template) throw new Error(`Using templates copies "${ID}", which isn't there`);
-const page = itemHref(template);
+const section = items.filter((item) => item.kind === "block").find(({ id }) => id === ID);
+if (!section) throw new Error(`Using sections copies "${ID}", which isn't there`);
+const page = itemHref(section);
 
 export const guide: Guide = {
   lead: (
     <>
-      A template is a section or a whole page made of the components. Copy its files into your app,
-      put your own words in, and it is yours to change.
+      A section is a part of a page, or a whole one, made of the components. Copy its files into
+      your app, put your own words in, and it is yours to change. To begin with a whole site, take a{" "}
+      <A href="/docs/templates/">template</A>: its pages are put together from these sections
+      already.
     </>
   ),
   sections: [
@@ -28,13 +30,13 @@ export const guide: Guide = {
       content: (
         <>
           <P>
-            This one is <A href={page}>{template.title}</A>, and the rest of this guide copies it:
+            This one is <A href={page}>{section.title}</A>, and the rest of this guide copies it:
           </P>
           <BlockThumbnail id={ID} screen="desktop">
             <Picture id={ID} width={1280} />
           </BlockThumbnail>
           <P>
-            Choose yours in <A href="/docs/blocks/">Templates</A>. Each opens in a page of its own,
+            Choose yours in <A href="/docs/blocks/">Sections</A>. Each opens in a page of its own,
             so you can try it at every width before you take it. With the CLI, one command brings
             its files and the components they use. You need Tailwind CSS v4 and our registry in{" "}
             <InlineCode>components.json</InlineCode>:{" "}
@@ -49,17 +51,17 @@ export const guide: Guide = {
           </P>
           <InstallCommand
             command={`npx shadcn@latest add @glowyx/${ID}`}
-            what="the command for a template"
+            what="the command for a section"
             choice
           />
           <P>
-            The files go into a folder with the template's name. If you have components of the same
+            The files go into a folder with the section's name. If you have components of the same
             names from shadcn/ui, such as <InlineCode>card.tsx</InlineCode>, the CLI asks before it
-            replaces them. The template needs ours.
+            replaces them. The section needs ours.
           </P>
           <P>
             If you installed the package, copy the files from the Package tab of{" "}
-            <A href={page}>the template's page</A>. Those import from{" "}
+            <A href={page}>the section's page</A>. Those import from{" "}
             <InlineCode>glowyx-ui</InlineCode>, and nothing of yours is replaced.
           </P>
         </>
@@ -84,9 +86,9 @@ export default function DashboardPage() {
 }`}
           />
           <P>
-            In a Vite app, write the same in <InlineCode>src/App.tsx</InlineCode>. The template
-            needs no props to begin with, and takes a <InlineCode>className</InlineCode>. Its width
-            is that of the place you give it, so it also fits beside a sidebar.
+            In a Vite app, write the same in <InlineCode>src/App.tsx</InlineCode>. The section needs
+            no props to begin with, and takes a <InlineCode>className</InlineCode>. Its width is
+            that of the place you give it, so it also fits beside a sidebar.
           </P>
         </>
       ),
@@ -110,8 +112,8 @@ export default function DashboardPage() {
               Totals and changes are worked out from the rows. Change the rows, not the totals.
             </li>
             <li>
-              For figures from a server, make what the template imports from that file its props,
-              and pass them in. The part "Make it yours" on a template's page says where.
+              For figures from a server, make what the section imports from that file its props, and
+              pass them in. The part "Make it yours" on a section's page says where.
             </li>
           </List>
         </>
@@ -140,11 +142,11 @@ export default function DashboardPage() {
       title: "Keep it accessible",
       content: (
         <>
-          <P>We check each template as it comes. What you change is yours to check:</P>
+          <P>We check each section as it comes. What you change is yours to check:</P>
           <List>
             <li>
-              One <InlineCode>h1</InlineCode> on a page. Where you put two templates on one, turn
-              the second one's into an <InlineCode>h2</InlineCode>, and what is under it a step down
+              One <InlineCode>h1</InlineCode> on a page. Where you put two sections on one, turn the
+              second one's into an <InlineCode>h2</InlineCode>, and what is under it a step down
               with it.
             </li>
             <li>
@@ -188,9 +190,9 @@ export default function DashboardPage() {
       title: "Updates",
       content: (
         <P>
-          A copy is yours: nothing changes it but you. To see what is new, add the template again in
+          A copy is yours: nothing changes it but you. To see what is new, add the section again in
           a branch and compare. Those who <PartLink to="copy-one">use the package</PartLink> get the
-          newest components with npm, and their copy of the template goes on as it is.
+          newest components with npm, and their copy of the section goes on as it is.
         </P>
       ),
     },

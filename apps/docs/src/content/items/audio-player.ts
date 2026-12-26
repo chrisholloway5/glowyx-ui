@@ -213,4 +213,18 @@ export default {
     limit: 4600,
     why: "It is four finished layouts, the repair of recordings without a length, and the system's media panel.",
   },
+  variables: [
+    {
+      name: "--glowyx-audio-player-radius",
+      type: "radius",
+      default: "1.75rem",
+      description: "The corner of a player that looks like a bubble.",
+    },
+    {
+      name: "--glowyx-audio-player-picture-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.875)",
+      description: "The corner of the picture.",
+    },
+  ],
 } as const satisfies Item;

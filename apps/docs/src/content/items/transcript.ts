@@ -218,7 +218,21 @@ export default {
   motion:
     "The text glides to the present line when that leaves the upper three quarters of the box. With reduced motion it is there at once.",
   size: {
-    limit: 5600,
+    limit: 5700,
     why: "It follows, searches and groups, and each of the three has to know the lines.",
   },
+  variables: [
+    {
+      name: "--glowyx-transcript-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-card, calc(var(--radius) * 1.25))",
+      description: "The corner of the frame.",
+    },
+    {
+      name: "--glowyx-transcript-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "What is being said: the line beside it and its ground.",
+    },
+  ],
 } as const satisfies Item;

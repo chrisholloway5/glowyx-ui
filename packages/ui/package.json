@@ -672,6 +672,10 @@
       "types": "./dist/components/ui/conditional-fields.d.ts",
       "default": "./dist/components/ui/conditional-fields.js"
     },
+    "./confetti": {
+      "types": "./dist/components/effects/confetti.d.ts",
+      "default": "./dist/components/effects/confetti.js"
+    },
     "./confirm": {
       "types": "./dist/components/ui/confirm.d.ts",
       "default": "./dist/components/ui/confirm.js"
@@ -1136,6 +1140,10 @@
       "types": "./dist/lib/find-text.d.ts",
       "default": "./dist/lib/find-text.js"
     },
+    "./fire-confetti": {
+      "types": "./dist/lib/fire-confetti.d.ts",
+      "default": "./dist/lib/fire-confetti.js"
+    },
     "./fit-text": {
       "types": "./dist/components/ui/fit-text.d.ts",
       "default": "./dist/components/ui/fit-text.js"
@@ -1244,6 +1252,10 @@
       "types": "./dist/components/ui/heading-anchor.d.ts",
       "default": "./dist/components/ui/heading-anchor.js"
     },
+    "./heading-group": {
+      "types": "./dist/components/ui/heading-group.d.ts",
+      "default": "./dist/components/ui/heading-group.js"
+    },
     "./heading-id": {
       "types": "./dist/lib/heading-id.d.ts",
       "default": "./dist/lib/heading-id.js"
@@ -1343,6 +1355,10 @@
     "./image-export": {
       "types": "./dist/lib/image-export.d.ts",
       "default": "./dist/lib/image-export.js"
+    },
+    "./image-gallery": {
+      "types": "./dist/components/ui/image-gallery.d.ts",
+      "default": "./dist/components/ui/image-gallery.js"
     },
     "./image-magnifier": {
       "types": "./dist/components/ui/image-magnifier.d.ts",
@@ -2008,6 +2024,10 @@
       "types": "./dist/components/ui/product-card.d.ts",
       "default": "./dist/components/ui/product-card.js"
     },
+    "./product-compare": {
+      "types": "./dist/components/ui/product-compare.d.ts",
+      "default": "./dist/components/ui/product-compare.js"
+    },
     "./product-filters": {
       "types": "./dist/components/ui/product-filters.d.ts",
       "default": "./dist/components/ui/product-filters.js"
@@ -2516,6 +2536,10 @@
       "types": "./dist/components/charts/small-multiples.d.ts",
       "default": "./dist/components/charts/small-multiples.js"
     },
+    "./smooth-list": {
+      "types": "./dist/components/effects/smooth-list.d.ts",
+      "default": "./dist/components/effects/smooth-list.js"
+    },
     "./sort-icon": {
       "types": "./dist/components/icons/sort-icon.d.ts",
       "default": "./dist/components/icons/sort-icon.js"
@@ -2715,6 +2739,14 @@
     "./task-tray": {
       "types": "./dist/components/ui/task-tray.d.ts",
       "default": "./dist/components/ui/task-tray.js"
+    },
+    "./tax-id": {
+      "types": "./dist/lib/tax-id.d.ts",
+      "default": "./dist/lib/tax-id.js"
+    },
+    "./tax-id-field": {
+      "types": "./dist/components/ui/tax-id-field.d.ts",
+      "default": "./dist/components/ui/tax-id-field.js"
     },
     "./text": {
       "types": "./dist/components/ui/text.d.ts",

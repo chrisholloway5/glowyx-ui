@@ -249,4 +249,23 @@ export default {
   motion:
     "The line at the top grows for 300 ms, and the edge lights up under the pointer for 150 ms. With reduced motion both change at once.",
   size: { limit: 4500, why: "It has five parts, with folding actions, links and dates." },
+  variables: [
+    {
+      name: "--glowyx-order-card-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner of the card.",
+    },
+    {
+      name: "--glowyx-order-card-pad",
+      default: "1rem",
+      description: "The space inside the card.",
+    },
+    {
+      name: "--glowyx-order-card-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The line along the top that shows how far the order is.",
+    },
+  ],
 } as const satisfies Item;

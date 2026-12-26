@@ -411,7 +411,7 @@ export const VideoThumbnail = forwardRef<HTMLElement, VideoThumbnailProps>(funct
       data-watched={isWatched ? "" : undefined}
       data-previewing={running ? "" : undefined}
       className={cn(
-        "group/thumbnail @container/thumbnail relative isolate block w-full min-w-0 rounded-xl",
+        "group/thumbnail @container/thumbnail relative isolate block w-full min-w-0 rounded-(--glowyx-video-thumbnail-radius,--theme(--radius-xl))",
         // The link by its place and not by its data-slot: the trigger of a dialog puts its own there.
         "has-[>:focus-visible]:ring-(length:--glowyx-ring-width,3px) has-[>:focus-visible]:ring-ring has-[>:focus-visible]:ring-offset-[length:var(--glowyx-ring-offset,2px)] has-[>:focus-visible]:ring-offset-background",
         className,
@@ -505,7 +505,7 @@ export const VideoThumbnail = forwardRef<HTMLElement, VideoThumbnailProps>(funct
           >
             <span
               data-slot="video-thumbnail-progress-part"
-              className="block h-full bg-primary forced-colors:bg-[Highlight]"
+              className="block h-full bg-(--glowyx-video-thumbnail-fill,--theme(--color-primary)) forced-colors:bg-[Highlight]"
               style={{ width: `${isWatched ? 100 : share * 100}%` }}
             />
           </span>

@@ -169,4 +169,23 @@ export default {
   accessibility:
     'The first box has the name of the field, from FieldLabel, `aria-label` or `aria-labelledby`, and the others say their place. The description and the error belong to the group, so they aren\'t read again at each box. Codes run from left to right on a right-to-left page too, as people write them there; only with `validationType="none"` do the boxes follow the page.',
   motion: "Borders change colour over 150 ms; at once with reduced motion. Nothing moves.",
+  variables: [
+    {
+      name: "--glowyx-otp-field-size",
+      default: "2.5rem",
+      description: "The height of a box, and the most width of it.",
+    },
+    {
+      name: "--glowyx-otp-field-gap",
+      default: "0.5rem",
+      description: "The space between two boxes that don't touch.",
+    },
+    {
+      name: "--glowyx-otp-field-radius",
+      type: "radius",
+      default:
+        "var(--glowyx-fields-corner, var(--glowyx-radius-field, calc(var(--radius) * 0.875)))",
+      description: "The corner of a box, and of both ends of a `joined` row.",
+    },
+  ],
 } as const satisfies Item;

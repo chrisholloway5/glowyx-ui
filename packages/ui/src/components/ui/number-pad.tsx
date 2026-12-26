@@ -171,11 +171,15 @@ const PadContext = createContext<PadState | null>(null);
 const HOLD = 500;
 
 const padClasses = {
-  sm: "max-w-56 gap-2",
-  md: "max-w-72 gap-3",
-  lg: "max-w-88 gap-3",
+  sm: "max-w-(--glowyx-number-pad-width,--spacing(56)) gap-(--glowyx-number-pad-gap,--spacing(2))",
+  md: "max-w-(--glowyx-number-pad-width,--spacing(72)) gap-(--glowyx-number-pad-gap,--spacing(3))",
+  lg: "max-w-(--glowyx-number-pad-width,--spacing(88)) gap-(--glowyx-number-pad-gap,--spacing(3))",
 };
-const keyClasses = { sm: "min-h-12", md: "min-h-15", lg: "min-h-18" };
+const keyClasses = {
+  sm: "min-h-(--glowyx-number-pad-height,--spacing(12))",
+  md: "min-h-(--glowyx-number-pad-height,--spacing(15))",
+  lg: "min-h-(--glowyx-number-pad-height,--spacing(18))",
+};
 const variantClasses = {
   plain: "border-transparent",
   outline: "border-input bg-background group-data-invalid/number-pad:border-destructive",
@@ -632,7 +636,7 @@ export const NumberPadKey = forwardRef<HTMLButtonElement, NumberPadKeyProps>(fun
     "button",
     "number-pad-key",
     cn(
-      "relative box-border inline-flex min-w-0 cursor-(--glowyx-cursor-action,pointer) select-none items-center justify-center rounded-(--glowyx-radius-control,calc(var(--radius)*4)) border p-0 font-medium text-2xl text-foreground tabular-nums",
+      "relative box-border inline-flex min-w-0 cursor-(--glowyx-cursor-action,pointer) select-none items-center justify-center rounded-(--glowyx-number-pad-radius,var(--glowyx-radius-control,calc(var(--radius)*4))) border p-0 font-medium text-2xl text-foreground tabular-nums",
       // Two quick taps are two digits, and no zoom. A long press opens no menu.
       "touch-manipulation [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]",
       // At once when it is pressed, and slowly back.

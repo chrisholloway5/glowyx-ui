@@ -292,7 +292,9 @@ export const FreeShippingMeter = forwardRef<HTMLDivElement, FreeShippingMeterPro
           data-slot="free-shipping-meter-shine"
           className={cn(
             "pointer-events-none absolute inset-x-0 top-0 overflow-hidden rounded-full",
-            isSmall ? "h-1" : "h-2",
+            isSmall
+              ? "h-(--glowyx-free-shipping-meter-height,--spacing(1))"
+              : "h-(--glowyx-free-shipping-meter-height,--spacing(2))",
           )}
         >
           <span

@@ -56,7 +56,7 @@ describe("the rows", () => {
     const [blocks, pages] = entriesOf([group("blocks", 9, 34), group("pages", 7, 7)]);
     expect(blocks?.items).toHaveLength(6);
     expect(blocks?.items.at(-1)).toMatchObject({
-      label: "All 34 templates for “pri cing”",
+      label: "All 34 sections for “pri cing”",
       href: "/docs/blocks/?q=pri%20cing",
     });
     // The other pages have no gallery.
@@ -65,7 +65,7 @@ describe("the rows", () => {
 
   it("are counted by their kind, or as results", () => {
     expect(sayCount([])).toBe("No results");
-    expect(sayCount([group("blocks", 9, 34)])).toBe("5 of 34 templates");
+    expect(sayCount([group("blocks", 9, 34)])).toBe("5 of 34 sections");
     expect(sayCount([group("icons", 1, 1)])).toBe("1 icon");
     expect(sayCount([group("blocks", 9, 34), group("icons", 2, 1200)])).toBe("7 of 1,234 results");
   });

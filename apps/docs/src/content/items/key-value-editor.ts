@@ -192,4 +192,11 @@ export default {
   ],
   accessibility:
     "It is a group with a list of rows, and takes its name from the FieldLabel, or give it an aria-label. Each field has a whole name of its own, such as “Name, row 2” and “Value of PORT”, and so has each button: “Remove PORT”. The heads above the columns are for the eye alone. Rows that come and go are spoken, values never are. After a row is removed, the focus is on the next one's button. A wrong name is marked, and its message is read with the field.",
+  variables: [
+    {
+      name: "--glowyx-key-value-editor-gap",
+      default: "0.375rem",
+      description: "The space between two pairs.",
+    },
+  ],
 } as const satisfies Item;

@@ -80,4 +80,12 @@ export default {
   },
   accessibility:
     'A mention is read as part of the sentence, with its sign. The sign and the heavier letters mark it as well as the colour. A name in a script that runs the other way keeps its own order, and the words around it theirs. Where people write in several languages, pass `dir="auto"`. If you draw a link or a button, the name is its name: give it no other.',
+  variables: [
+    {
+      name: "--glowyx-mention-text-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The tint of a mention, and the text on it.",
+    },
+  ],
 } as const satisfies Item;

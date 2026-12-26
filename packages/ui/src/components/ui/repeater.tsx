@@ -301,9 +301,24 @@ const EngineContext = createContext<Engine | null>(null);
 const PlaceContext = createContext<Place | null>(null);
 
 const sizes = {
-  sm: { gap: "gap-3", pad: "p-3", row: "@3xs/repeater:gap-2", icon: "icon-sm" },
-  md: { gap: "gap-4", pad: "p-4", row: "@3xs/repeater:gap-3", icon: "icon" },
-  lg: { gap: "gap-5", pad: "p-5", row: "@3xs/repeater:gap-4", icon: "icon-lg" },
+  sm: {
+    gap: "gap-(--glowyx-repeater-gap,--spacing(3))",
+    pad: "p-(--glowyx-repeater-pad,--spacing(3))",
+    row: "@3xs/repeater:gap-2",
+    icon: "icon-sm",
+  },
+  md: {
+    gap: "gap-(--glowyx-repeater-gap,--spacing(4))",
+    pad: "p-(--glowyx-repeater-pad,--spacing(4))",
+    row: "@3xs/repeater:gap-3",
+    icon: "icon",
+  },
+  lg: {
+    gap: "gap-(--glowyx-repeater-gap,--spacing(5))",
+    pad: "p-(--glowyx-repeater-pad,--spacing(5))",
+    row: "@3xs/repeater:gap-4",
+    icon: "icon-lg",
+  },
 } as const;
 
 /** From so many rem on a row is one line: room for its buttons, and for each of its fields. */
@@ -677,7 +692,7 @@ export type RepeaterItemProps = Omit<PartProps<"li">, keyof RepeaterItemOwnProps
   RepeaterItemOwnProps;
 
 const card =
-  "rounded-(--glowyx-radius-card,--theme(--radius-xl)) border-(length:--glowyx-line,1px) border-border bg-card text-card-foreground";
+  "rounded-(--glowyx-repeater-radius,var(--glowyx-radius-card,--theme(--radius-xl))) border-(length:--glowyx-line,1px) border-border bg-card text-card-foreground";
 
 // One line of fields. The label, the control, the description and the error of every field have a
 // line of the grid each, so that the controls and the buttons stand on one, whatever is above or below.
@@ -787,7 +802,7 @@ export const RepeaterItem = forwardRef<HTMLLIElement, RepeaterItemProps>(functio
     cn(
       "relative min-w-0",
       gone
-        ? "flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-(--glowyx-radius-card,--theme(--radius-xl)) border-(length:--glowyx-line,1px) border-border border-dashed py-1.5 ps-4 pe-1.5 text-muted-foreground text-sm"
+        ? "flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-(--glowyx-repeater-radius,var(--glowyx-radius-card,--theme(--radius-xl))) border-(length:--glowyx-line,1px) border-border border-dashed py-1.5 ps-4 pe-1.5 text-muted-foreground text-sm"
         : [card, sizes[size].pad, row && line.item],
       "data-dragging:z-1 data-dragging:shadow-lg",
       engine.fresh === id &&

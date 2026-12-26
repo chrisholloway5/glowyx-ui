@@ -262,4 +262,17 @@ export default {
   accessibility:
     "A real table with a caption, and heads for its rows and columns. A row such as “of which saturates” is read as “Fat, of which saturates”, “<0.5 g” as “less than 0.5 g” and an empty share as “None”. The tiles are a description list in a group with a name. Allergens are strong elements, which most screen readers don't announce, so they are named again in a sentence: in sight with `contains`, and otherwise for screen readers alone.",
   motion: "Nothing moves.",
+  variables: [
+    {
+      name: "--glowyx-nutrition-table-tile-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner of one of the Nutrition Tiles.",
+    },
+    {
+      name: "--glowyx-nutrition-table-tile-gap",
+      default: "0.5rem",
+      description: "The space between two Nutrition Tiles.",
+    },
+  ],
 } as const satisfies Item;

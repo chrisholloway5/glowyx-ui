@@ -46,7 +46,8 @@ describe("where a page belongs", () => {
     expect(at("/docs/fonts/inter/")).toBe("/docs/themes/");
     expect(at("/docs/getting-started")).toBe("/docs/getting-started/");
     expect(at("/docs/registry/")).toBe("/docs/getting-started/");
-    expect(at("/blocks/")).toBe("/docs/blocks/");
+    expect(at("/blocks/")).toBe("/docs/templates/");
+    expect(at("/docs/templates/software-site/")).toBe("/docs/templates/");
     expect(at("/docs-of-others/")).toBeUndefined();
   });
 });

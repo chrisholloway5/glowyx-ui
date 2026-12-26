@@ -336,7 +336,7 @@ const CueText = memo(function CueText({ cue }: { cue: MediaCue }) {
         "box-decoration-clone rounded-[3px]",
         seekable && "cursor-(--glowyx-cursor-action,pointer) hover:bg-muted",
         // A line of its own is marked as a whole.
-        "group-data-[cues=many]/line:aria-[current=true]:bg-primary/15 forced-colors:aria-[current=true]:underline",
+        "group-data-[cues=many]/line:aria-[current=true]:bg-[color-mix(in_oklab,var(--glowyx-transcript-fill,--theme(--color-primary))_15%,transparent)] forced-colors:aria-[current=true]:underline",
       )}
     >
       {renderCue ? renderCue(cue, { current, text }) : text}
@@ -351,8 +351,8 @@ type LineProps = PartProps<"div"> & {
 
 const lineClasses = [
   "group/line relative flex gap-3 rounded-md py-1.5 ps-4 pe-2",
-  "before:absolute before:inset-y-1.5 before:start-1 before:w-[3px] before:rounded-full has-[[aria-current=true]]:before:bg-primary forced-colors:has-[[aria-current=true]]:before:bg-[Highlight]",
-  "data-[cues=one]:has-[[aria-current=true]]:bg-primary/10",
+  "before:absolute before:inset-y-1.5 before:start-1 before:w-[3px] before:rounded-full has-[[aria-current=true]]:before:bg-(--glowyx-transcript-fill,--theme(--color-primary)) forced-colors:has-[[aria-current=true]]:before:bg-[Highlight]",
+  "data-[cues=one]:has-[[aria-current=true]]:bg-[color-mix(in_oklab,var(--glowyx-transcript-fill,--theme(--color-primary))_10%,transparent)]",
 ];
 
 const Line = forwardRef<HTMLElement, LineProps>(function Line({ cues, speaker, ...props }, ref) {
@@ -786,7 +786,7 @@ export const Transcript = forwardRef<HTMLElement, TranscriptProps>(function Tran
           cn(
             "relative flex min-w-0 flex-col text-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
             outline &&
-              "overflow-hidden rounded-(--glowyx-radius-card,--theme(--radius-xl)) border-(length:--glowyx-line,1px) border-border bg-card text-card-foreground",
+              "overflow-hidden rounded-(--glowyx-transcript-radius,var(--glowyx-radius-card,--theme(--radius-xl))) border-(length:--glowyx-line,1px) border-border bg-card text-card-foreground",
           ),
           {
             ...props,

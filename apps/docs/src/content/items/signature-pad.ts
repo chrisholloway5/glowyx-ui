@@ -214,4 +214,17 @@ export default {
   accessibility:
     "Nobody can draw with a keyboard or a screen reader, so typing a name counts in full and is offered from the start. The pad is a group named by its label, and the drawing area says whether it is empty or signed. Undo, Clear and a picture that was read are said once. After a try to send without a signature the focus goes to the pad, or to the name while typing. While somebody signs, a finger draws and doesn't scroll the page; beside the pad it scrolls.",
   motion: "Nothing moves but the ink, which follows the pen at once.",
+  variables: [
+    {
+      name: "--glowyx-signature-pad-height",
+      default: "11.25rem",
+      description: "The height of the area to sign in.",
+    },
+    {
+      name: "--glowyx-signature-pad-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-field, calc(var(--radius) * 0.875))",
+      description: "The corner of that area.",
+    },
+  ],
 } as const satisfies Item;

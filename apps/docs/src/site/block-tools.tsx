@@ -12,13 +12,23 @@ const words = {
   failed: "Couldn't copy",
 };
 
-/** The command that brings the template into an app, for whoever has seen enough. */
-export function CopyInstall({ command }: { command: string }) {
+/** The command that brings what is shown into an app, for whoever has seen enough. */
+export function CopyInstall({
+  command,
+  where = "Run it in the folder of your app.",
+  section = "Installation",
+}: {
+  command: string;
+  /** Said once it is copied. */
+  where?: string;
+  /** The section of the page that shows it too. */
+  section?: string;
+}) {
   const { copy, status } = useCopy();
   const Sign = status === "copied" ? Check : Copy;
   return (
     <>
-      {/* The one thing with colour here beside the template: what somebody came for. */}
+      {/* The one thing with colour here beside the preview: what somebody came for. */}
       <Button
         size="sm"
         data-needs-script=""
@@ -30,8 +40,8 @@ export function CopyInstall({ command }: { command: string }) {
         {words[status]}
       </Button>
       <span role="status" className="sr-only">
-        {status === "copied" ? "Copied. Run it in the folder of your app." : ""}
-        {status === "failed" ? "Couldn't copy. The command stands under Installation." : ""}
+        {status === "copied" ? `Copied. ${where}` : ""}
+        {status === "failed" ? `Couldn't copy. The command stands under ${section}.` : ""}
       </span>
     </>
   );

@@ -86,7 +86,7 @@ export default {
     "syntax highlighting",
   ],
   size: {
-    limit: 6300,
+    limit: 6400,
     why: "It draws its lines, moves indents, follows the caret, lists problems and has a JSON reader of its own.",
   },
   imports: ["CodeField", "Field", "FieldLabel", "jsonRules"],
@@ -158,4 +158,12 @@ export default {
   accessibility:
     "It is a textarea with spelling off; the numbers and the coloured copy are hidden from screen readers. Tab lets people through who only come by, and indents once they have typed, moved the caret or pressed in the text. The way out from there is part of the description, and is shown below the field once Tab has indented. The first Escape doesn't close a dialog around it, the second does. Problems are text below the field and part of its description; the first one is read when it turns up. A press on one puts the caret there. The marks at the lines are for the eye.",
   motion: "The frame's border and ring change over 150 ms; at once with reduced motion.",
+  variables: [
+    {
+      name: "--glowyx-code-field-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-field, calc(var(--radius) * 0.875))",
+      description: "The corner.",
+    },
+  ],
 } as const satisfies Item;

@@ -448,8 +448,8 @@ export const guide: Guide = {
               say when it needs a name.
             </li>
             <li>
-              <GuideLink to="using-templates">Using templates</GuideLink>: copy a whole section or
-              page and put your own words in.
+              <GuideLink to="using-templates">Using sections</GuideLink>: copy a part of a page, or
+              a whole one, and put your own words in.
             </li>
             <Moved id="dark-mode" to="Dark mode">
               : put the class <InlineCode>dark</InlineCode> on the <InlineCode>html</InlineCode>{" "}

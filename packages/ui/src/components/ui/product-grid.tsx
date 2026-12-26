@@ -204,7 +204,7 @@ export type ProductGridProps = ProductGridOwnProps &
 const whole = (count: number | undefined) =>
   count !== undefined && count >= 1 && count < 1000 ? Math.floor(count) : undefined;
 
-const gap = "var(--glowyx-product-grid-gap-x)";
+const gap = "var(--product-grid-gap-x)";
 /** How narrow one of two columns may get on a small phone, in px at the usual size of text. */
 const SMALL = 112;
 
@@ -237,9 +237,9 @@ const wideFrom = [
 
 const densities = {
   comfortable:
-    "[--glowyx-product-grid-gap-x:1.5rem] [--glowyx-product-grid-gap-y:2rem] [--glowyx-product-grid-height:24rem]",
+    "[--product-grid-gap-x:var(--glowyx-product-grid-gap-x,1.5rem)] [--product-grid-gap-y:var(--glowyx-product-grid-gap-y,2rem)] [--glowyx-product-grid-height:24rem]",
   compact:
-    "[--glowyx-product-grid-gap-x:0.75rem] [--glowyx-product-grid-gap-y:1rem] [--glowyx-product-grid-height:18rem]",
+    "[--product-grid-gap-x:var(--glowyx-product-grid-gap-x,0.75rem)] [--product-grid-gap-y:var(--glowyx-product-grid-gap-y,1rem)] [--glowyx-product-grid-height:18rem]",
 } as const;
 
 /**
@@ -325,7 +325,7 @@ export const ProductGrid = forwardRef<HTMLElement, ProductGridProps>(function Pr
       aria-labelledby={labelledBy}
       aria-busy={busy || isLoading || undefined}
       className={cn(
-        "m-0 grid min-w-0 list-none gap-x-(--glowyx-product-grid-gap-x) gap-y-(--glowyx-product-grid-gap-y) p-0",
+        "m-0 grid min-w-0 list-none gap-x-(--product-grid-gap-x) gap-y-(--product-grid-gap-y) p-0",
         isList
           ? "grid-cols-[minmax(0,1fr)]"
           : [
@@ -372,8 +372,8 @@ export const ProductGrid = forwardRef<HTMLElement, ProductGridProps>(function Pr
         isList && "[--glowyx-product-grid-height:9rem]",
         isList &&
           (isCompact
-            ? "[--glowyx-product-grid-gap-y:0.75rem]"
-            : "[--glowyx-product-grid-gap-y:1.5rem]"),
+            ? "[--product-grid-gap-y:var(--glowyx-product-grid-gap-y,0.75rem)]"
+            : "[--product-grid-gap-y:var(--glowyx-product-grid-gap-y,1.5rem)]"),
         "*:data-[slot=loading-overlay-content]:*:data-[slot=load-more]:mt-4",
         // Pale once the overlay says that it has lasted long enough to show.
         "*:data-[slot=loading-overlay-content]:*:transition-opacity *:data-[slot=loading-overlay-content]:*:duration-150 motion-reduce:*:data-[slot=loading-overlay-content]:*:transition-none",

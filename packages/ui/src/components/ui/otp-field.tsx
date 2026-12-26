@@ -349,7 +349,7 @@ export const OTPFieldGroup = forwardRef<HTMLDivElement, OTPFieldGroupProps>(
       "div",
       "otp-field-group",
       // As narrow as its boxes can be before it goes to a line of its own, and never wider than they are.
-      `flex max-w-max [flex:1_1_min-content] ${variant === "joined" ? "" : "gap-2"}`,
+      `flex max-w-max [flex:1_1_min-content] ${variant === "joined" ? "" : "gap-(--glowyx-otp-field-gap,--spacing(2))"}`,
       props,
       ref as ForwardedRef<HTMLElement>,
     );
@@ -359,14 +359,15 @@ export const OTPFieldGroup = forwardRef<HTMLDivElement, OTPFieldGroupProps>(
 const slotClasses = {
   // The width gives way before the row breaks. The text is never under 16px, or iOS would zoom in.
   size: {
-    sm: "h-9 max-w-9 text-base",
-    md: "h-10 max-w-10 text-lg",
-    lg: "h-12 max-w-12 text-xl",
+    sm: "h-(--glowyx-otp-field-size,--spacing(9)) max-w-(--glowyx-otp-field-size,--spacing(9)) text-base",
+    md: "h-(--glowyx-otp-field-size,--spacing(10)) max-w-(--glowyx-otp-field-size,--spacing(10)) text-lg",
+    lg: "h-(--glowyx-otp-field-size,--spacing(12)) max-w-(--glowyx-otp-field-size,--spacing(12)) text-xl",
   },
   variant: {
-    separate: "min-w-8",
+    separate:
+      "min-w-8 rounded-(--glowyx-otp-field-radius,var(--glowyx-fields-corner,var(--glowyx-radius-field,--theme(--radius-md))))",
     joined:
-      "min-w-7 rounded-none not-first:-ms-px first:rounded-s-md last:rounded-e-md focus-visible:z-10",
+      "min-w-7 rounded-none not-first:-ms-px first:rounded-s-(--glowyx-otp-field-radius,--theme(--radius-md)) last:rounded-e-(--glowyx-otp-field-radius,--theme(--radius-md)) focus-visible:z-10",
     line: "min-w-8 rounded-none border-x-0 border-t-0 border-b-2 [--field-bg:transparent] shadow-none focus-visible:rounded-sm",
   },
 };

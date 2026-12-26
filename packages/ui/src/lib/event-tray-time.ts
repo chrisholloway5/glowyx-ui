@@ -32,7 +32,7 @@ export interface FreeStartOptions {
 
 /**
  * The first moment of a day at which nothing else is, from nine o'clock or from now on. On a day without
- * room it is the first of them all, whatever else is there.
+ * room it is the first of them all, whatever else is there. In the last minutes of today it is tomorrow.
  */
 export function freeStart(
   events: readonly CalendarEvent[],
@@ -44,6 +44,10 @@ export function freeStart(
   const [today, time = ""] = toWallTime(now, timeZone).split("T");
   const [hours, rest] = time.split(":").map(Number);
   const next = today === date ? up(Number(hours) * 60 + Number(rest)) : 0;
+  // The last time of today is over.
+  if (next > up(DAY) - step) {
+    return freeStart(events, addDays(date, 1), { duration }, { timeZone, now, step });
+  }
   const first = Math.min(Math.max(next, MORNING), up(DAY) - step);
   const minutes = typeof duration === "number" ? duration : 0;
 

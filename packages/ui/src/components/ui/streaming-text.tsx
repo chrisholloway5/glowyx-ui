@@ -65,8 +65,8 @@ const caretBase = [
 ].join(" ");
 
 const caretLooks: Record<CaretLook, string> = {
-  dot: "[&_[data-glowyx-caret]]:after:ms-[0.3em] [&_[data-glowyx-caret]]:after:size-[0.5em] [&_[data-glowyx-caret]]:after:rounded-full [&_[data-glowyx-caret]]:after:bg-primary [&_[data-glowyx-caret]]:after:shadow-[0_0_calc(var(--glow-dark,0)*0.6em)_--theme(--color-primary)]",
-  line: "[&_[data-glowyx-caret]]:after:ms-px [&_[data-glowyx-caret]]:after:h-[1.1em] [&_[data-glowyx-caret]]:after:w-0.5 [&_[data-glowyx-caret]]:after:bg-primary [&_[data-glowyx-caret]]:after:align-text-bottom",
+  dot: "[&_[data-glowyx-caret]]:after:ms-[0.3em] [&_[data-glowyx-caret]]:after:size-[0.5em] [&_[data-glowyx-caret]]:after:rounded-full [&_[data-glowyx-caret]]:after:bg-(--glowyx-streaming-text-caret-fill,--theme(--color-primary)) [&_[data-glowyx-caret]]:after:shadow-[0_0_calc(var(--glow-dark,0)*0.6em)_var(--glowyx-streaming-text-caret-fill,--theme(--color-primary))]",
+  line: "[&_[data-glowyx-caret]]:after:ms-px [&_[data-glowyx-caret]]:after:h-[1.1em] [&_[data-glowyx-caret]]:after:w-0.5 [&_[data-glowyx-caret]]:after:bg-(--glowyx-streaming-text-caret-fill,--theme(--color-primary)) [&_[data-glowyx-caret]]:after:align-text-bottom",
   block:
     "[&_[data-glowyx-caret]]:after:ms-px [&_[data-glowyx-caret]]:after:h-[1.1em] [&_[data-glowyx-caret]]:after:w-[0.55em] [&_[data-glowyx-caret]]:after:bg-current [&_[data-glowyx-caret]]:after:align-text-bottom",
 };

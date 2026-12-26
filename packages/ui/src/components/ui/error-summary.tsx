@@ -238,7 +238,10 @@ const variants = {
   plain: "",
 };
 
-const sizes = { sm: "gap-2.5 p-3", md: "gap-3 p-4" };
+const sizes = {
+  sm: "gap-2.5 p-(--glowyx-error-summary-pad,--spacing(3))",
+  md: "gap-3 p-(--glowyx-error-summary-pad,--spacing(4))",
+};
 
 function joined({ label, message }: ErrorSummaryEntry): string | undefined {
   if (!label || !message) return message || label;
@@ -557,7 +560,7 @@ export const ErrorSummary = forwardRef<HTMLElement, ErrorSummaryProps>(function 
     // Always in the page, because from here it finds its form.
     isShown
       ? cn(
-          "flex min-w-0 scroll-my-24 items-start rounded-lg text-foreground text-sm leading-6",
+          "flex min-w-0 scroll-my-24 items-start rounded-(--glowyx-error-summary-radius,--theme(--radius-lg)) text-foreground text-sm leading-6",
           "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
           sizes[size],
           variants[variant],

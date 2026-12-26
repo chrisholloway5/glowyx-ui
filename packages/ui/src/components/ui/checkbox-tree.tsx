@@ -541,7 +541,7 @@ export const CheckboxTree = forwardRef<HTMLDivElement, CheckboxTreeProps>(functi
         <div
           data-slot="checkbox-tree-name"
           className={cn(
-            "relative flex min-w-0 flex-1 items-start ps-[calc(var(--glowyx-checkbox-tree-depth)*var(--glowyx-checkbox-tree-indent)+var(--glowyx-checkbox-tree-edge))]",
+            "relative flex min-w-0 flex-1 items-start ps-[calc(var(--glowyx-checkbox-tree-depth)*var(--checkbox-tree-indent)+var(--glowyx-checkbox-tree-edge))]",
             // The names stay while the boxes scroll below them.
             isGrid && "pe-2",
             isGrid && overflowing && "sticky start-0 z-10 border-border border-e bg-background",
@@ -555,7 +555,7 @@ export const CheckboxTree = forwardRef<HTMLDivElement, CheckboxTreeProps>(functi
               data-slot="checkbox-tree-guide"
               className="absolute inset-y-0 border-border border-s"
               style={{
-                insetInlineStart: `calc(${each} * var(--glowyx-checkbox-tree-indent) + var(--glowyx-checkbox-tree-edge) + ${hasArrows ? "0.75rem" : "0.5rem"})`,
+                insetInlineStart: `calc(${each} * var(--checkbox-tree-indent) + var(--glowyx-checkbox-tree-edge) + ${hasArrows ? "0.75rem" : "0.5rem"})`,
               }}
             />
           ))}
@@ -778,9 +778,9 @@ export const CheckboxTree = forwardRef<HTMLDivElement, CheckboxTreeProps>(functi
             }
             data-slot="checkbox-tree-body"
             className={cn(
-              "[--glowyx-checkbox-tree-edge:0rem] [--glowyx-checkbox-tree-indent:1.5rem]",
+              "[--glowyx-checkbox-tree-edge:0rem] [--checkbox-tree-indent:var(--glowyx-checkbox-tree-indent,1.5rem)]",
               isGrid &&
-                "[--glowyx-checkbox-tree-column:3rem] [--glowyx-checkbox-tree-edge:0.5rem] [--glowyx-checkbox-tree-indent:1rem] @md/checkbox-tree:[--glowyx-checkbox-tree-column:5.5rem] @md/checkbox-tree:[--glowyx-checkbox-tree-indent:1.5rem]",
+                "[--glowyx-checkbox-tree-column:3rem] [--glowyx-checkbox-tree-edge:0.5rem] [--checkbox-tree-indent:var(--glowyx-checkbox-tree-indent,1rem)] @md/checkbox-tree:[--glowyx-checkbox-tree-column:5.5rem] @md/checkbox-tree:[--checkbox-tree-indent:var(--glowyx-checkbox-tree-indent,1.5rem)]",
             )}
             onFocus={field.onFocus}
             onBlur={field.onBlur}

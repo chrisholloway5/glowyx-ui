@@ -300,4 +300,18 @@ export default {
     limit: 8000,
     why: "It is twelve parts and the state that they share. A player needs most of them.",
   },
+  variables: [
+    {
+      name: "--glowyx-media-player-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-media, calc(var(--radius) * 1.25))",
+      description: "The corner of a film, and of the card round a sound.",
+    },
+    {
+      name: "--glowyx-media-player-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The played part of the line.",
+    },
+  ],
 } as const satisfies Item;

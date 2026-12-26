@@ -208,4 +208,12 @@ export default {
     "The label is the button's name, and the badge's words are its description, so the name stays the same while a count changes. The tooltip isn't read a second time. While a menu or a dialog of the button's own is open it shows no tooltip, which would cover it. A tooltip needs a pointer or a keyboard: on a touch screen nobody sees it, so put a word beside an icon that isn't known to everybody. The smallest size is 24px, the least that WCAG 2.2 asks for.",
   motion:
     "The tooltip fades in over 150 ms, and at once with reduced motion. The spinner then stands still.",
+  variables: [
+    {
+      name: "--glowyx-icon-button-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.625)",
+      description: "The corner of a `square` one.",
+    },
+  ],
 } as const satisfies Item;

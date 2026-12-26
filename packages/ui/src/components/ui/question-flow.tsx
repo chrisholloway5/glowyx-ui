@@ -519,8 +519,10 @@ export const QuestionFlow = forwardRef<HTMLFormElement, QuestionFlowProps>(funct
         // The browser's own check would stop at questions that don't show. Without scripts all do.
         noValidate={hydrated}
         className={cn(
-          "relative mx-auto flex w-full max-w-160 flex-col",
-          size === "md" ? "gap-6" : "gap-8",
+          "relative mx-auto flex w-full max-w-(--glowyx-question-flow-width,--spacing(160)) flex-col",
+          size === "md"
+            ? "gap-(--glowyx-question-flow-gap,--spacing(6))"
+            : "gap-(--glowyx-question-flow-gap,--spacing(8))",
           className,
         )}
         {...props}

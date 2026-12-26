@@ -187,4 +187,11 @@ export default {
     "The sentence is plain text, and the bar is hidden from screen readers because it says the same. When a goal is reached that is said once, politely, and so is one that is lost again. Nothing is said at first load or for the amounts in between. The steps are a list, and each says “reached” or how much is to go. A check stands beside the words when it is done, so the colour is never the only sign.",
   motion:
     "The bar moves for 300 ms. When a goal is reached a light runs along it once. With reduced motion the bar is there at once, without the light.",
+  variables: [
+    {
+      name: "--glowyx-free-shipping-meter-height",
+      default: "0.5rem",
+      description: "How thick the bar is.",
+    },
+  ],
 } as const satisfies Item;

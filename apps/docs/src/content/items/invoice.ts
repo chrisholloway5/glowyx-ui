@@ -311,4 +311,23 @@ export default {
   accessibility:
     "An article named by what it is and its number, such as “Invoice 2027-014”. The lines and the taxes are tables with heads and a name, on a phone too. The totals are a description list with the currency in each amount. The status is a word, and the one across a void sheet is hidden from screen readers. The tables take the focus only where they are wider than their place.",
   motion: "Nothing moves.",
+  variables: [
+    {
+      name: "--glowyx-invoice-radius",
+      type: "radius",
+      default: "var(--glowyx-card-radius, var(--glowyx-radius-card, calc(var(--radius) * 1.25)))",
+      description: "The corner of the sheet.",
+    },
+    {
+      name: "--glowyx-invoice-pad",
+      default: "3rem",
+      description:
+        "The space from the edge of the sheet on the screen. On paper it's the printer's margin.",
+    },
+    {
+      name: "--glowyx-invoice-gap",
+      default: "2.5rem",
+      description: "The space between two parts of the sheet.",
+    },
+  ],
 } as const satisfies Item;

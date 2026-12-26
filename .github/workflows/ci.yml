@@ -325,6 +325,12 @@ jobs:
             apps/docs/public/share
           key: glowyx-pictures-${{ github.run_id }}
           restore-keys: glowyx-pictures-
+      # The live templates of the last deploy too: only those that changed since are built again.
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .templates/site
+          key: glowyx-templates-${{ github.run_id }}
+          restore-keys: glowyx-templates-
       # Share images are drawn in it, from those pictures.
       - run: bash scripts/repo/browsers.sh chromium
       # As docs.yml builds it, which looks for dead links and for those that would leave the site.
@@ -334,7 +340,7 @@ jobs:
       # What it weighs, page by page: the table is on the run's page.
       - run: node scripts/docs/limits.ts apps/docs/out
       # One of each sort of picture. docs.yml takes them all after the merge, where a mistake holds nothing back.
-      - run: node scripts/docs/pictures.ts button dialog tooltip waves blur-text click-burst analytics-dashboard --out pictures
+      - run: node scripts/docs/pictures.ts button dialog tooltip waves blur-text click-burst analytics-dashboard software-site --out pictures
       # For the job below: the site, and the package that it was built with.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -411,6 +417,8 @@ jobs:
           restore-keys: glowyx-fonts-
       - run: npm run build
       - run: node scripts/templates/build.ts "$ONLY_PIECES"
+      # As somebody gets it who downloads it: unpacked in an empty folder, installed, built and opened.
+      - run: node scripts/templates/try.ts "$ONLY_PIECES"
       - run: bash scripts/repo/browsers.sh chromium
       - run: npx playwright test --project=templates --workers=2
       - if: failure()

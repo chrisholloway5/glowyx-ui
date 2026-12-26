@@ -195,7 +195,9 @@ export const CartLine = forwardRef<HTMLElement, CartLineProps>(function CartLine
     "cart-line",
     cn(
       "relative @container block w-full min-w-0 list-none border-border not-first:border-t text-sm",
-      compact ? "py-3" : "py-4",
+      compact
+        ? "py-(--glowyx-cart-line-pad,--spacing(3))"
+        : "py-(--glowyx-cart-line-pad,--spacing(4))",
     ),
     {
       ...props,
@@ -239,10 +241,10 @@ export const CartLine = forwardRef<HTMLElement, CartLineProps>(function CartLine
                 // empty box keeps its rows, or a list of a set would come before the quantity.
                 "grid min-w-0 grid-flow-row-dense grid-cols-[var(--glowyx-cart-line-start)_auto_minmax(0,1fr)_auto] grid-rows-[repeat(11,auto)_1fr] items-start [--glowyx-cart-line-start:0px]",
                 "before:col-start-1 before:row-span-12 before:row-start-1 before:content-['']",
-                "has-[>[data-slot=cart-line-image]]:[--glowyx-cart-line-start:calc(var(--glowyx-cart-line-picture)+0.75rem)]",
+                "has-[>[data-slot=cart-line-image]]:[--glowyx-cart-line-start:calc(var(--cart-line-picture)+0.75rem)]",
                 compact
-                  ? "[--glowyx-cart-line-picture:56px]"
-                  : "[--glowyx-cart-line-picture:72px] @sm:has-[>[data-slot=cart-line-image]]:[--glowyx-cart-line-start:calc(var(--glowyx-cart-line-picture)+1rem)] @sm:[--glowyx-cart-line-picture:88px]",
+                  ? "[--cart-line-picture:var(--glowyx-cart-line-picture-size,56px)]"
+                  : "[--cart-line-picture:var(--glowyx-cart-line-picture-size,72px)] @sm:has-[>[data-slot=cart-line-image]]:[--glowyx-cart-line-start:calc(var(--cart-line-picture)+1rem)] @sm:[--cart-line-picture:var(--glowyx-cart-line-picture-size,88px)]",
                 // What isn't a part of ours, such as the list of a set, has a row of its own.
                 "[&>:not([data-slot^=cart-line-])]:col-span-full",
                 compact
@@ -284,7 +286,7 @@ export const CartLineImage = forwardRef<HTMLImageElement, CartLineImageProps>(
     return (
       <span
         data-slot="cart-line-image"
-        className="relative col-start-1 row-span-12 row-start-1 block w-(--glowyx-cart-line-picture)"
+        className="relative col-start-1 row-span-12 row-start-1 block w-(--cart-line-picture)"
       >
         <Image
           ref={ref}

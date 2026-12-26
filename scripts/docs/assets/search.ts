@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { familyTitle, templateWords } from "../../../apps/docs/src/content/families.ts";
+import { familyTitle, templateWords, tradeTitle } from "../../../apps/docs/src/content/families.ts";
 import type { DrawnItem, HookItem, Item, PageItem } from "../../../apps/docs/src/content/item.ts";
 import {
   categories,
@@ -23,7 +23,7 @@ import { iconFacts, listOf, tagsOf } from "../icons.ts";
 import type { AssetWriter } from "../pages/types.ts";
 
 /** The folders of /docs/ whose pages are pieces. Each has a list of names, and so do the other pages. */
-const folders = ["components", "hooks", "blocks", "themes", "fonts"] as const;
+const folders = ["components", "hooks", "templates", "blocks", "themes", "fonts"] as const;
 
 const sorts = { theme: "Theme", preset: "Preset", mode: "Mode", style: "Style" };
 const fontClasses = {
@@ -51,6 +51,7 @@ function tagOf(item: PageItem): string {
   if (item.kind === "theme") return sorts[themeSort(item.id)];
   if (item.kind === "font") return item.about ? fontClasses[item.about.class] : "Pairing";
   if (item.kind === "block" && item.family) return familyTitle(item.family);
+  if (item.kind === "template") return "Whole site";
   return categories[item.category];
 }
 
@@ -62,12 +63,18 @@ const listed = (id: string, names: readonly string[]) =>
 /** What else people call it. */
 function wordsOf(item: PageItem): string {
   if (item.kind === "block") return listed(item.id, templateWords(item));
+  if (item.kind === "template")
+    return listed(item.id, [
+      ...item.keywords,
+      ...(item.trades ?? []).map((trade) => tradeTitle(trade)),
+    ]);
   const sort = item.kind === "font" && item.about ? fontWords[item.about.class] : [];
   return listed(item.id, [...item.keywords, ...sort]);
 }
 
 function rowOf(item: PageItem, pictures: string): NameRow {
-  const shot = item.kind === "block" ? `${item.id}-1280-light.webp` : `${item.id}-light.webp`;
+  const wide = item.kind === "block" || item.kind === "template";
+  const shot = wide ? `${item.id}-1280-light.webp` : `${item.id}-light.webp`;
   const fresh = (isDrawn(item) || item.kind === "hook") && isNew(item.id);
   const flags = `${existsSync(join(pictures, shot)) ? "p" : ""}${fresh ? "n" : ""}${plays(item) ? "m" : ""}`;
   return [item.id, item.title, wordsOf(item), tagOf(item), flags];

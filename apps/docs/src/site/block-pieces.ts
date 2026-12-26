@@ -1,10 +1,10 @@
-/** What a template is made of, from its files. For server files. */
+/** What a section is made of, from its files. For server files. */
 import type { Item } from "../content/item.ts";
 import { isDrawn } from "../content/kinds.ts";
 import type { BlockFile } from "./block-files";
 import { importedNames, pieceWith } from "./public-names";
 
-/** The pieces that a template's files import, by title. */
+/** The pieces that a section's files import, by title. */
 export function importedBy(files: readonly Pick<BlockFile, "code">[]): Item[] {
   const pieces = files.flatMap(({ code }) => importedNames(code, "glowyx-ui")).map(pieceWith);
   return [...new Set(pieces)].sort((a, b) => a.title.localeCompare(b.title));

@@ -571,7 +571,11 @@ export const SignaturePadModes = forwardRef<HTMLDivElement, SignaturePadModesPro
   },
 );
 
-const heights = { sm: "h-35", md: "h-45", lg: "h-60" };
+const heights = {
+  sm: "h-(--glowyx-signature-pad-height,--spacing(35))",
+  md: "h-(--glowyx-signature-pad-height,--spacing(45))",
+  lg: "h-(--glowyx-signature-pad-height,--spacing(60))",
+};
 
 /** The area one signs in, with its line. */
 function Frame({
@@ -602,6 +606,7 @@ function Frame({
         fieldClasses.box,
         fieldClasses.area,
         fieldVariants[variant],
+        "rounded-(--glowyx-signature-pad-radius,var(--glowyx-radius-field,--theme(--radius-md)))",
         heights[size],
         "group-focus-visible/signature-pad:outline-hidden group-focus-visible/signature-pad:border-ring group-focus-visible/signature-pad:ring-(length:--glowyx-ring-width,3px) group-focus-visible/signature-pad:ring-ring",
         "has-[>input:focus-visible]:outline-hidden has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:ring-(length:--glowyx-ring-width,3px) has-[>input:focus-visible]:ring-ring",

@@ -2346,6 +2346,18 @@
       ]
     },
     {
+      "name": "image-gallery",
+      "type": "registry:ui",
+      "title": "Image Gallery",
+      "description": "One large picture with thumbnails to switch it, as on a product page.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/image-gallery.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "image-magnifier",
       "type": "registry:ui",
       "title": "Image Magnifier",
@@ -5246,6 +5258,18 @@
       ]
     },
     {
+      "name": "confetti",
+      "type": "registry:ui",
+      "title": "Confetti",
+      "description": "Paper and streamers for a moment worth celebrating, once and gone.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/confetti.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "curtain-reveal",
       "type": "registry:ui",
       "title": "Curtain Reveal",
@@ -5505,6 +5529,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/effects/sideways-scroll.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "smooth-list",
+      "type": "registry:ui",
+      "title": "Smooth List",
+      "description": "A list or grid whose items glide to their new places when it is sorted or filtered.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/smooth-list.tsx",
           "type": "registry:ui"
         }
       ]
@@ -6914,6 +6950,18 @@
       ]
     },
     {
+      "name": "product-compare",
+      "type": "registry:ui",
+      "title": "Product Compare",
+      "description": "Sets products or plans side by side, row by row, and shows what differs.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/product-compare.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "product-filters",
       "type": "registry:ui",
       "title": "Product Filters",
@@ -7082,6 +7130,18 @@
       ]
     },
     {
+      "name": "tax-id-field",
+      "type": "registry:ui",
+      "title": "Tax ID Field",
+      "description": "A company's VAT or tax number in its country's shape, checked by your server.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/tax-id-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "transfer-details",
       "type": "registry:ui",
       "title": "Transfer Details",
@@ -7157,6 +7217,30 @@
         },
         {
           "path": "apps/docs/src/blocks/article-end/article-end-question.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "bento-gallery",
+      "type": "registry:block",
+      "title": "Bento: Picture Mosaic",
+      "description": "Pictures of mixed sizes with short captions, for places, projects and events.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/bento-gallery/bento-gallery.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/bento-gallery/bento-gallery-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/bento-gallery/bento-gallery-grid.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/bento-gallery/bento-gallery-pictures.ts",
           "type": "registry:component"
         }
       ]
@@ -7245,6 +7329,50 @@
         },
         {
           "path": "apps/docs/src/blocks/contact-split/contact-split-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contact-project",
+      "type": "registry:block",
+      "title": "Contact: About a Project",
+      "description": "An enquiry with services, dates, budget and files, for those who sell their work.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/contact-project/contact-project.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/contact-project/contact-project-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/contact-project/contact-project-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cv-page",
+      "type": "registry:block",
+      "title": "CV Page",
+      "description": "One person's working life on a page that reads in a minute and prints on two sheets.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/cv-page/cv-page.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/cv-page/cv-page-contact.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/cv-page/cv-page-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/cv-page/cv-page-private.ts",
           "type": "registry:component"
         }
       ]
@@ -11171,6 +11299,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/heading-anchor.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "heading-group",
+      "type": "registry:ui",
+      "title": "Heading Group",
+      "description": "A section's opening: a small line above, the heading and an introduction below.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/heading-group.tsx",
           "type": "registry:ui"
         }
       ]
@@ -20948,6 +21088,18 @@
       ]
     },
     {
+      "name": "fire-confetti",
+      "type": "registry:lib",
+      "title": "Fire Confetti",
+      "description": "Throws the confetti, on one canvas that all shots share and that goes with the last piece.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/fire-confetti.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "focus-after-menu",
       "type": "registry:lib",
       "title": "Focus After Menu",
@@ -22280,6 +22432,18 @@
       ]
     },
     {
+      "name": "product-compare-rows",
+      "type": "registry:lib",
+      "title": "Product Compare Rows",
+      "description": "Whether a row of Product Compare is the same for all, and which value is best.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/product-compare-rows.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "prompt-template-parts",
       "type": "registry:lib",
       "title": "Prompt Template Parts",
@@ -23252,6 +23416,18 @@
       ]
     },
     {
+      "name": "tax-id",
+      "type": "registry:lib",
+      "title": "Tax ID",
+      "description": "The shapes of companies' tax numbers by country, and how to tidy one.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/tax-id.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "text-copies",
       "type": "registry:lib",
       "title": "Text Copies",
@@ -23691,6 +23867,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-sortable-tree-drag.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-after-press",
+      "type": "registry:hook",
+      "title": "useAfterPress",
+      "description": "Waits until the mouse is let go, so that nothing moves away from under a press.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-after-press.ts",
           "type": "registry:hook"
         }
       ]

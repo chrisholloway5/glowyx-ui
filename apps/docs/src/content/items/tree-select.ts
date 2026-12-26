@@ -349,4 +349,16 @@ export default {
     limit: 6_500,
     why: "A field, a search and a tree in one: ticks, branches that load, and rows that are drawn only when in view.",
   },
+  variables: [
+    {
+      name: "--glowyx-tree-select-list-height",
+      default: "20rem",
+      description: "The most height of the tree before it scrolls.",
+    },
+    {
+      name: "--glowyx-tree-select-indent",
+      default: "1rem",
+      description: "How far each level stands in from the one above it.",
+    },
+  ],
 } as const satisfies Item;

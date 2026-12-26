@@ -240,6 +240,8 @@ interface Week {
   dayName: (date: PlainDate) => string;
   /** From when to when, for one that is on its way. */
   timesOf: (event: CalendarEvent) => string;
+  /** When it begins, for a place without room for both. */
+  startOf: (event: CalendarEvent) => string;
   /** Draws a new event, from a press in an empty place. */
   onPointerDown: ((down: PointerEvent<HTMLElement>) => void) | undefined;
   /** Shows the hours of some events of a day, and goes to the first of them. */
@@ -251,7 +253,7 @@ const LINE = 16;
 
 /** An event among the hours. */
 function HourEvent({ week, box }: { week: Week; box: DayEventBox }) {
-  const { calendar, drag, hours, timesOf } = week;
+  const { calendar, drag, hours, timesOf, startOf } = week;
   const { event, startsBefore, endsAfter, column, columns, span } = box;
   const [isNear, setIsNear] = useState(false);
   const isLifted = drag.lifted?.id === event.id;
@@ -261,6 +263,9 @@ function HourEvent({ week, box }: { week: Week; box: DayEventBox }) {
   const isLine = room < 2.5 * LINE;
   const lines = Math.floor((room - LINE / 2) / LINE);
   const isCovered = span < columns;
+  // From when to when, in one line or in two below the title. Else only the first of both.
+  const isShort = lines < 3;
+  const isHalfDays = calendar.settings.hourCycle === 12;
   // Only over its own place. So the pointer comes to the events beside it, which it covers.
   const come = ({ currentTarget, clientX, pointerType }: PointerEvent<HTMLElement>) => {
     const place = currentTarget.parentElement?.getBoundingClientRect();
@@ -313,8 +318,9 @@ function HourEvent({ week, box }: { week: Week; box: DayEventBox }) {
             : "[&_[data-slot=event-calendar-event-time]]:max-w-full [&_[data-slot=event-calendar-event-time]]:truncate [&_[data-slot=event-calendar-event-title]]:line-clamp-(--glowyx-event-calendar-week-lines)",
           // "10:0…" says less than its place among the hours.
           !isLine &&
-            calendar.settings.hourCycle === 12 &&
+            isHalfDays &&
             "@max-[4.25rem]/event:[&_[data-slot=event-calendar-event-time]]:hidden",
+          isLifted && "@max-[8rem]/event:[&_[data-slot=event-calendar-event-title]]:line-clamp-1",
           startsBefore && "rounded-t-none",
           endsAfter && "rounded-b-none",
         )}
@@ -323,9 +329,25 @@ function HourEvent({ week, box }: { week: Week; box: DayEventBox }) {
           <bdi
             aria-hidden="true"
             data-slot="event-calendar-week-times"
-            className="shrink-0 whitespace-nowrap tabular-nums"
+            className={cn(
+              "text-start tabular-nums",
+              isShort && "shrink-0 whitespace-nowrap",
+              isShort && (isHalfDays ? "@max-[8rem]/event:hidden" : "@max-[6rem]/event:hidden"),
+            )}
           >
             {timesOf(event)}
+          </bdi>
+        )}
+        {isLifted && isShort && (
+          <bdi
+            aria-hidden="true"
+            data-slot="event-calendar-week-start"
+            className={cn(
+              "shrink-0 whitespace-nowrap tabular-nums",
+              isHalfDays ? "@min-[8rem]/event:hidden" : "@min-[6rem]/event:hidden",
+            )}
+          >
+            {startOf(event)}
           </bdi>
         )}
       </EventCalendarPiece>
@@ -550,6 +572,7 @@ export const EventCalendarWeek = forwardRef<HTMLDivElement, EventCalendarWeekPro
       formatDate(day, { locale, parts: { weekday: "long", day: "numeric", month: "long" } });
     const timeOf = (minute: number) =>
       formatTimeOfDay(minutesToTime(minute), { locale, hourCycle });
+    const startOf = (event: CalendarEvent) => timeOf(eventSpan(event, zone).startMinute);
     const timesOf = (event: CalendarEvent) => {
       const { startMinute, endMinute } = eventSpan(event, zone);
       if (hourCycle === 24 || endMinute === DAY || endMinute < startMinute) {
@@ -702,7 +725,7 @@ export const EventCalendarWeek = forwardRef<HTMLDivElement, EventCalendarWeekPro
     };
 
     const week: Week = {
-      ...{ calendar, drag, words, dates, hours, dayName, timesOf },
+      ...{ calendar, drag, words, dates, hours, dayName, timesOf, startOf },
       onPointerDown:
         draw &&
         ((down) => {

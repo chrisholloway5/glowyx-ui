@@ -182,11 +182,13 @@ export const WorkflowNode = forwardRef<HTMLElement, WorkflowNodeProps>(function 
     "div",
     "workflow-node",
     cn(
-      "group/workflow-node relative flex min-w-0 max-w-full flex-col rounded-lg border border-border bg-card text-start text-card-foreground shadow-foreground/6 shadow-xs",
+      "group/workflow-node relative flex min-w-0 max-w-full flex-col rounded-(--glowyx-workflow-node-radius,--theme(--radius-lg)) border border-border bg-card text-start text-card-foreground shadow-foreground/6 shadow-xs",
       "transition-[border-color,box-shadow] duration-150 motion-reduce:transition-none",
       "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
       "[&:is(button,a)]:cursor-(--glowyx-cursor-action,pointer) [&:is(button,a)]:hover:border-input [&:is(button,a)]:hover:bg-muted",
-      size === "sm" ? "w-48" : "w-60",
+      size === "sm"
+        ? "w-(--glowyx-workflow-node-width,--spacing(48))"
+        : "w-(--glowyx-workflow-node-width,--spacing(60))",
       status && statusClasses[status],
       disabled && "border-dashed border-input text-muted-foreground shadow-none",
       selected &&
@@ -265,7 +267,9 @@ export const WorkflowNodeHeader = forwardRef<HTMLElement, WorkflowNodeHeaderProp
       "workflow-node-header",
       cn(
         "flex min-w-0 items-start",
-        small ? "gap-2 p-2" : "gap-2.5 p-3",
+        small
+          ? "gap-2 p-(--glowyx-workflow-node-pad,--spacing(2))"
+          : "gap-2.5 p-(--glowyx-workflow-node-pad,--spacing(3))",
         // A finger that starts here moves the step and not the page.
         canvas &&
           "cursor-(--glowyx-cursor-drag,grab) touch-none select-none active:cursor-grabbing",

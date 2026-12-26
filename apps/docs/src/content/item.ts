@@ -268,8 +268,8 @@ export interface TemplatePage {
   title: string;
   /** What people can do there, in a sentence. */
   does: string;
-  /** The ids of its sections, from the top down. */
-  sections: Filled<string>;
+  /** The ids of its sections, from the top down. None where it is made of components alone. */
+  sections: readonly string[];
 }
 
 /** What makes it look like itself: settings of the presets, and the fonts of a pairing. */

@@ -347,7 +347,7 @@ export const CheckoutSection = forwardRef<HTMLDivElement, CheckoutSectionProps>(
           // Asked for by a wrong field in a closed step, when the form around all of them is sent.
           onOpenChange={(open) => open && checkout.open(value)}
           className={mergeClassName(
-            "border-border py-5 not-first:border-t first:pt-0 last:pb-0",
+            "border-border py-(--glowyx-checkout-section-pad,--spacing(5)) not-first:border-t first:pt-0 last:pb-0",
             className,
           )}
         />
@@ -358,7 +358,7 @@ export const CheckoutSection = forwardRef<HTMLDivElement, CheckoutSectionProps>(
 
 const markClasses: Record<CheckoutSectionStatus, string> = {
   waiting: "border-input text-muted-foreground",
-  open: "border-primary bg-primary text-primary-foreground",
+  open: "border-(color:--glowyx-checkout-section-fill,--theme(--color-primary)) bg-(--glowyx-checkout-section-fill,--theme(--color-primary)) text-primary-foreground",
   done: "border-primary text-primary",
   error: "border-destructive text-destructive",
 };

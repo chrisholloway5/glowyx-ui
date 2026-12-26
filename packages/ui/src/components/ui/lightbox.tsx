@@ -1669,7 +1669,7 @@ export const LightboxThumbnails = forwardRef<HTMLDivElement, LightboxThumbnailsP
                 onClick={() => goTo(i)}
                 data-slot="lightbox-thumbnail"
                 className={cn(
-                  "relative grid size-14 shrink-0 cursor-(--glowyx-cursor-action,pointer) place-items-center overflow-hidden rounded-md bg-muted p-0 text-foreground",
+                  "relative grid size-(--glowyx-lightbox-thumb-size,--spacing(14)) shrink-0 cursor-(--glowyx-cursor-action,pointer) place-items-center overflow-hidden rounded-(--glowyx-lightbox-thumb-radius,--theme(--radius-md)) bg-muted p-0 text-foreground",
                   "outline-ring focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-offset-2",
                   "opacity-65 transition-opacity duration-150 hover:opacity-100 focus-visible:opacity-100 motion-reduce:transition-none forced-colors:border",
                   // A line inside it is dark, so that the bright one shows on a bright picture too.

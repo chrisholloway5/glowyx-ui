@@ -146,9 +146,9 @@ export type RankingListProps = RankingListOwnProps &
   Omit<HTMLAttributes<HTMLDivElement>, keyof RankingListOwnProps | "children">;
 
 const rowSizes = {
-  sm: "min-h-10 gap-2 px-1.5 py-1 text-[0.8125rem]/snug",
-  md: "min-h-12 gap-2.5 px-2 py-1.5 text-sm/snug",
-  lg: "min-h-14 gap-3 px-2.5 py-2 text-base/snug",
+  sm: "min-h-(--glowyx-ranking-list-height,--spacing(10)) gap-2 px-1.5 py-1 text-[0.8125rem]/snug",
+  md: "min-h-(--glowyx-ranking-list-height,--spacing(12)) gap-2.5 px-2 py-1.5 text-sm/snug",
+  lg: "min-h-(--glowyx-ranking-list-height,--spacing(14)) gap-3 px-2.5 py-2 text-base/snug",
 };
 // Wide enough for two digits, and a pill with three. iOS zooms into a field with less than 16px.
 const numberSizes = {
@@ -631,7 +631,7 @@ function Lists({
         data-slot="ranking-list-item"
         data-value={value}
         className={cn(
-          "relative flex items-center rounded-md border border-input bg-background text-foreground",
+          "relative flex items-center rounded-(--glowyx-ranking-list-radius,--theme(--radius-md)) border border-input bg-background text-foreground",
           rowSizes[size],
           readOnly && "bg-muted",
           field.invalid && "border-destructive forced-colors:border-dashed",
@@ -770,7 +770,7 @@ function Lists({
         {...itemProps(value)}
         data-slot="ranking-list-item"
         data-value={value}
-        className="rounded-md bg-background data-dragging:shadow-[shadow:var(--glowyx-shadow-drag,var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2)))]"
+        className="rounded-(--glowyx-ranking-list-radius,--theme(--radius-md)) bg-background data-dragging:shadow-[shadow:var(--glowyx-shadow-drag,var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2)))]"
       >
         {readOnly ? (
           // Nothing to press, so no stop for the Tab key either.
@@ -827,7 +827,8 @@ function Lists({
   const slots = !choosing || free <= 0 ? 0 : max !== undefined && most <= 5 ? free : 1;
   const heading = "flex flex-wrap items-baseline gap-x-2 font-medium text-foreground text-sm";
   const aside = "font-normal text-muted-foreground text-xs";
-  const rows = "relative m-0 flex list-none flex-col gap-2 p-0";
+  const rows =
+    "relative m-0 flex list-none flex-col gap-(--glowyx-ranking-list-gap,--spacing(2)) p-0";
 
   return (
     // biome-ignore lint/a11y/useSemanticElements: a fieldset takes its name from a legend only, and a Field has a label
@@ -876,7 +877,7 @@ function Lists({
             aria-hidden="true"
             data-slot="ranking-list-slot"
             className={cn(
-              "flex items-center rounded-md border border-input border-dashed text-muted-foreground",
+              "flex items-center rounded-(--glowyx-ranking-list-radius,--theme(--radius-md)) border border-input border-dashed text-muted-foreground",
               rowSizes[size],
               field.invalid && "border-destructive",
             )}
@@ -897,7 +898,7 @@ function Lists({
             ref={frame as RefObject<HTMLLIElement>}
             aria-hidden="true"
             data-slot="ranking-list-frame"
-            className="pointer-events-none absolute inset-x-0 rounded-md border border-ring border-dashed bg-muted/50"
+            className="pointer-events-none absolute inset-x-0 rounded-(--glowyx-ranking-list-radius,--theme(--radius-md)) border border-ring border-dashed bg-muted/50"
           />
         )}
       </ol>

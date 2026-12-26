@@ -314,7 +314,7 @@ export async function takePiece(browser: Browser, item: DrawnItem): Promise<Pict
   return taken;
 }
 
-/** The pictures of a template: its first window on a desktop, a tablet and a phone. */
+/** The pictures of a section: its first window on a desktop, a tablet and a phone. */
 export async function takeTemplate(
   browser: Browser,
   { id }: BlockItem,
@@ -325,7 +325,7 @@ export async function takeTemplate(
     const width = shot.width ?? 1280;
     const size = pictureSizes[width];
     const window = { width, height: Math.round((width * size.height) / size.width) };
-    // A page of its own for each: some templates look at the window once.
+    // A page of its own for each: some sections look at the window once.
     const page = await open(browser, { id, show: "block" }, window, width === 360 ? 2 : 1);
     try {
       await page.waitForTimeout(600);
@@ -337,6 +337,41 @@ export async function takeTemplate(
       }
     } finally {
       await page.close();
+    }
+  }
+  return taken;
+}
+
+/** The pictures of a whole template: the first window of each of its pages on a desktop, from the site that it is. */
+export async function takeLive(
+  browser: Browser,
+  /** Where the site stands, with a slash at its end. */
+  live: string,
+  shots: readonly Shot[],
+): Promise<Pictures> {
+  const taken: Pictures = new Map();
+  for (const shot of shots) {
+    const size = pictureSizes[shot.width ?? 1280];
+    const width = shot.width ?? 1280;
+    const window = { width, height: Math.round((width * size.height) / size.width) };
+    for (const mode of modes) {
+      // With less motion nothing is on its way into the page any more.
+      const page = await browser.newPage({ viewport: window, reducedMotion: "reduce" });
+      try {
+        // The key of ThemeProvider for whoever gives it none.
+        await page.addInitScript((mode) => localStorage.setItem("theme", mode), mode);
+        const path = (shot.page ?? "/").slice(1);
+        const answer = await page.goto(`${live}${path && `${path}/`}`, {
+          waitUntil: "networkidle",
+        });
+        if (!answer?.ok()) throw new Error(`${path || "its first page"}: ${answer?.status()}`);
+        await page.evaluate(() => document.fonts.ready.then(() => undefined));
+        await page.waitForTimeout(600);
+        const image = await photograph(page, { x: 0, y: 0, ...window });
+        taken.set(pictureFile(shot, mode), await small(image, size));
+      } finally {
+        await page.close();
+      }
     }
   }
   return taken;

@@ -301,4 +301,16 @@ export default {
   accessibility:
     "A list with a name, so that screen readers say how many products it has. The button for more stands in a group named “24 of 312 products”, and what it has brought is said once. ProductGridCount says its number after a change of filters, not when more were loaded. While other products are on their way the list is marked as busy, and what is in it can't be reached. A ProductGridEmpty is read when it comes in the place of products.",
   motion: "While busy the products turn pale in 150ms, at once with reduced motion.",
+  variables: [
+    {
+      name: "--glowyx-product-grid-gap-x",
+      default: "1.5rem",
+      description: "The space between two products of a row.",
+    },
+    {
+      name: "--glowyx-product-grid-gap-y",
+      default: "2rem",
+      description: "The space between two rows.",
+    },
+  ],
 } as const satisfies Item;

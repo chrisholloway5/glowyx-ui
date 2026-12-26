@@ -11,6 +11,9 @@ const corners: Record<string, string> = {
   md: "calc(var(--radius) * 0.875)",
   lg: "var(--radius)",
   xl: "calc(var(--radius) * 1.25)",
+  // The core has none for these: they are Tailwind's own.
+  "2xl": "1rem",
+  "3xl": "1.5rem",
 };
 
 const of = (scale: Record<string, number>, name: string, unit: string, whole: string) => {

@@ -320,4 +320,11 @@ export default {
     "Each group is a fieldset with its label as the name, and the label is a button that says whether it is open and how many are chosen. Options are checkboxes, or radio buttons in a group of one, named “Linen 12 products”. An option without products is marked as disabled and still takes the focus, so that nobody who has just taken it off loses their place. A chip is a button “Remove filter: Linen”. `results` is read when it changes.",
   motion:
     "A group opens and closes in 150ms, and its arrow turns. With reduced motion both happen at once.",
+  variables: [
+    {
+      name: "--glowyx-product-filters-height",
+      default: "2.25rem",
+      description: "The least height of a line to tick. Under a finger it's 44px at least.",
+    },
+  ],
 } as const satisfies Item;

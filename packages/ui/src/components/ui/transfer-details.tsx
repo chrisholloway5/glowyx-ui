@@ -381,8 +381,11 @@ export const TransferDetails = forwardRef<HTMLDivElement, TransferDetailsProps>(
       cn(
         "@container/transfer block w-full min-w-0 text-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
         variant === "card" &&
-          "rounded-(--glowyx-radius-card,--theme(--radius-xl)) border-(length:--glowyx-line,1px) border-border bg-card shadow-foreground/6 shadow-xs print:shadow-none",
-        variant === "card" && (size === "sm" ? "p-3.5" : "p-5"),
+          "rounded-(--glowyx-transfer-details-radius,var(--glowyx-radius-card,--theme(--radius-xl))) border-(length:--glowyx-line,1px) border-border bg-card shadow-foreground/6 shadow-xs print:shadow-none",
+        variant === "card" &&
+          (size === "sm"
+            ? "p-(--glowyx-transfer-details-pad,--spacing(3.5))"
+            : "p-(--glowyx-transfer-details-pad,--spacing(5))"),
       ),
       {
         role: "group",
@@ -497,7 +500,7 @@ export const TransferDetails = forwardRef<HTMLDivElement, TransferDetailsProps>(
                         shapeRendering="crispEdges"
                         data-slot="transfer-details-drawing"
                         // Dark on white in a dark theme too, or many apps can't read it.
-                        className="block size-40 rounded-md bg-white text-black ring-1 ring-border [print-color-adjust:exact] forced-color-adjust-none"
+                        className="block size-(--glowyx-transfer-details-code-size,--spacing(40)) rounded-md bg-white text-black ring-1 ring-border [print-color-adjust:exact] forced-color-adjust-none"
                       >
                         <path fill="currentColor" d={drawing.path} />
                       </svg>

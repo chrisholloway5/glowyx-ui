@@ -94,9 +94,9 @@ const variantClasses = {
 };
 
 const sizeClasses = {
-  sm: "min-h-9 gap-2 px-3 py-0.5 [&_svg:not([class*='size-'])]:size-4.5",
-  md: "min-h-11 gap-2.5 px-3.5 py-1 [&_svg:not([class*='size-'])]:size-5.5",
-  lg: "min-h-13 gap-3 px-4 py-1.5 [&_svg:not([class*='size-'])]:size-6.5",
+  sm: "min-h-(--glowyx-app-store-button-height,--spacing(9)) gap-2 px-3 py-0.5 [&_svg:not([class*='size-'])]:size-4.5",
+  md: "min-h-(--glowyx-app-store-button-height,--spacing(11)) gap-2.5 px-3.5 py-1 [&_svg:not([class*='size-'])]:size-5.5",
+  lg: "min-h-(--glowyx-app-store-button-height,--spacing(13)) gap-3 px-4 py-1.5 [&_svg:not([class*='size-'])]:size-6.5",
 };
 const labelClasses = { sm: "text-[0.625rem]", md: "text-[0.6875rem]", lg: "text-xs" };
 const titleClasses = { sm: "text-sm", md: "text-base", lg: "text-lg" };
@@ -198,7 +198,7 @@ export const AppStoreButton = forwardRef<HTMLElement, AppStoreButtonProps>(funct
   );
 
   const classes = cn(
-    "glowyx relative box-border inline-flex max-w-full items-center rounded-xl align-middle no-underline",
+    "glowyx relative box-border inline-flex max-w-full items-center rounded-(--glowyx-app-store-button-radius,--theme(--radius-xl)) align-middle no-underline",
     children
       ? // The clear space that the owners of badges ask for, or most of them: a quarter of the height.
         "p-2.5 [&_:is(img,svg)]:block [&_:is(img,svg)]:h-auto [&_:is(img,svg)]:max-w-full"
@@ -342,7 +342,7 @@ export const AppStoreButtons = forwardRef<HTMLDivElement, AppStoreButtonsProps>(
         ref={setRoot}
         data-slot="app-store-buttons"
         className={cn(
-          "grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,11rem),13rem))] gap-3 [&>*]:w-full",
+          "grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,11rem),13rem))] gap-(--glowyx-app-store-button-gap,--spacing(3)) [&>*]:w-full",
           className,
         )}
         {...props}

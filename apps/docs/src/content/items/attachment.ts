@@ -255,4 +255,17 @@ export default {
     'A list, in which each file is read with its name, its kind and its size in full words: "Lease.pdf, PDF, 248 kilobytes". A picture has the name as its alternative text. The ring is a progress bar named after the file. When a file is there or has failed while it was watched, that is said once. Remove is always there for a finger, and shows under a mouse and with the focus. After a removal with the keyboard the focus goes to the next file, else to the one before, else to where `onEmptyFocus` puts it. A mouse leaves it where it was, such as in the text field.',
   motion:
     "The ring grows in 150 milliseconds, and turns while nobody knows how far it is. Remove fades in within 150 milliseconds. A row that scrolls glides to a file that was added. With reduced motion all of it is there at once, and the ring stands still in dashes.",
+  variables: [
+    {
+      name: "--glowyx-attachment-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner.",
+    },
+    {
+      name: "--glowyx-attachment-tile-size",
+      default: "4rem",
+      description: "How large a `tile` is.",
+    },
+  ],
 } as const satisfies Item;

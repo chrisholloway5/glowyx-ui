@@ -263,4 +263,17 @@ export default {
     limit: 5200,
     why: "The steps, the checks, sending and the receipt belong to one form.",
   },
+  variables: [
+    {
+      name: "--glowyx-agent-question-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner.",
+    },
+    {
+      name: "--glowyx-agent-question-pad",
+      default: "1rem",
+      description: "The space inside the frame.",
+    },
+  ],
 } as const satisfies Item;

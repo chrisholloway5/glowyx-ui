@@ -229,4 +229,22 @@ export default {
     limit: 6800,
     why: "Scopes, a typed word, a reason, a deadline, corrections, the lock after a change and the receipt share the state of one answer.",
   },
+  variables: [
+    {
+      name: "--glowyx-tool-approval-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner.",
+    },
+    {
+      name: "--glowyx-tool-approval-pad",
+      default: "1rem",
+      description: "The space inside the frame.",
+    },
+    {
+      name: "--glowyx-tool-approval-list-height",
+      default: "20rem",
+      description: "The most height of a command or of a file before it scrolls.",
+    },
+  ],
 } as const satisfies Item;

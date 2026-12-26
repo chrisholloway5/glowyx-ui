@@ -237,4 +237,11 @@ export default {
   ],
   accessibility:
     'A fieldset with a checkbox for each source, named "Gift card ending in 4242". The balance, what stays on it and what is used are read after the name, and so is the reason why one can\'t be used. The amount is named after its source. What is left to pay is read out once a choice has rested for half a second. When a card is taken out, the focus goes to the source after it, or to the button that adds one.',
+  variables: [
+    {
+      name: "--glowyx-store-credit-gap",
+      default: "0.75rem",
+      description: "The space between two cards.",
+    },
+  ],
 } as const satisfies Item;

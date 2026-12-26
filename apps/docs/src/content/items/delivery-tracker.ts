@@ -250,4 +250,16 @@ export default {
     limit: 5_400,
     why: "It is a header, the steps in two forms and the list of events, and it reads the times of many zones.",
   },
+  variables: [
+    {
+      name: "--glowyx-delivery-tracker-gap",
+      default: "1.5rem",
+      description: "The space between the parts: the heading, the steps and the events.",
+    },
+    {
+      name: "--glowyx-delivery-tracker-mark-size",
+      default: "1.75rem",
+      description: "How large the circle of a step is.",
+    },
+  ],
 } as const satisfies Item;

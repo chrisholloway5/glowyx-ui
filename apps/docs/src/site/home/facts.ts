@@ -49,11 +49,12 @@ export const facts: readonly Fact[] = [
     several: "effects",
     href: "/docs/components/?kind=effect",
   },
+  { count: counts.kinds.block, one: "section", several: "sections", href: "/docs/blocks/" },
   {
-    count: counts.kinds.block,
+    count: counts.kinds.template,
     one: "template",
     several: "templates",
-    href: "/docs/blocks/",
+    href: "/docs/templates/",
   },
   {
     count: counts.drawings,
@@ -320,7 +321,7 @@ export function pick(
   return [...first, ...rest].slice(0, count);
 }
 
-export const templates = items.filter(({ kind }) => kind === "block");
+export const sections = items.filter(({ kind }) => kind === "block");
 /** The themes for everything, but for our own, which the page wears already. */
 export const themes = items.filter(
   ({ kind, id }) => kind === "theme" && id !== "theme" && themeSort(id) === "theme",

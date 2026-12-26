@@ -63,12 +63,12 @@ interface Group {
 const GroupContext = createContext<Group | null>(null);
 
 const listClasses: Record<Layout, string> = {
-  wrap: "flex flex-wrap gap-2",
+  wrap: "flex flex-wrap gap-(--glowyx-prompt-suggestions-gap,--spacing(2))",
   scroll:
-    "flex gap-2 data-overflowing:pb-1 [scrollbar-color:--theme(--color-input)_transparent] [scrollbar-width:thin]",
-  stack: "flex flex-col gap-2",
+    "flex gap-(--glowyx-prompt-suggestions-gap,--spacing(2)) data-overflowing:pb-1 [scrollbar-color:--theme(--color-input)_transparent] [scrollbar-width:thin]",
+  stack: "flex flex-col gap-(--glowyx-prompt-suggestions-gap,--spacing(2))",
   // Four columns from 56rem on, two from about 29, else one. The big number turns a width into a yes or no.
-  grid: "grid auto-rows-fr gap-3 [grid-template-columns:repeat(auto-fit,minmax(clamp(25%_-_0.75rem,(56rem_-_100%)*999,max(50%_-_0.5rem,min(100%,14rem))),1fr))]",
+  grid: "grid auto-rows-fr gap-(--glowyx-prompt-suggestions-gap,--spacing(3)) [grid-template-columns:repeat(auto-fit,minmax(clamp(25%_-_var(--glowyx-prompt-suggestions-gap,--spacing(3)),(56rem_-_100%)*999,max(50%_-_var(--glowyx-prompt-suggestions-gap,--spacing(3))*2/3,min(100%,14rem))),1fr))]",
 };
 
 const itemClasses: Record<Layout, string> = {
@@ -80,9 +80,9 @@ const itemClasses: Record<Layout, string> = {
 };
 
 const chipSize: Record<Size, string> = {
-  sm: "min-h-8 gap-1.5 rounded-[min(calc(var(--radius)*4),1rem)] px-3 py-1 text-[0.8125rem]/5",
-  md: "min-h-9 gap-2 rounded-[min(calc(var(--radius)*4),1.125rem)] px-3.5 py-1.5 text-sm/5",
-  lg: "min-h-11 gap-2 rounded-[min(calc(var(--radius)*4),1.375rem)] px-4.5 py-2 text-base/6",
+  sm: "min-h-8 gap-1.5 rounded-(--glowyx-prompt-suggestions-radius,min(calc(var(--radius)*4),1rem)) px-3 py-1 text-[0.8125rem]/5",
+  md: "min-h-9 gap-2 rounded-(--glowyx-prompt-suggestions-radius,min(calc(var(--radius)*4),1.125rem)) px-3.5 py-1.5 text-sm/5",
+  lg: "min-h-11 gap-2 rounded-(--glowyx-prompt-suggestions-radius,min(calc(var(--radius)*4),1.375rem)) px-4.5 py-2 text-base/6",
 };
 
 /** Half of its height rounds a chip of one line like a pill, and leaves one of two its corners. */
@@ -90,29 +90,37 @@ const sizeClasses: Record<Layout, Record<Size, string>> = {
   wrap: chipSize,
   scroll: chipSize,
   stack: {
-    sm: "min-h-9 gap-2 rounded-lg px-3 py-1.5 text-[0.8125rem]/5",
-    md: "min-h-11 gap-2.5 rounded-lg px-3.5 py-2.5 text-sm/5",
-    lg: "min-h-12 gap-3 rounded-lg px-4 py-2.5 text-base/6",
+    sm: "min-h-9 gap-2 rounded-(--glowyx-prompt-suggestions-radius,--theme(--radius-lg)) px-3 py-1.5 text-[0.8125rem]/5",
+    md: "min-h-11 gap-2.5 rounded-(--glowyx-prompt-suggestions-radius,--theme(--radius-lg)) px-3.5 py-2.5 text-sm/5",
+    lg: "min-h-12 gap-3 rounded-(--glowyx-prompt-suggestions-radius,--theme(--radius-lg)) px-4 py-2.5 text-base/6",
   },
   grid: {
-    sm: "flex-col gap-2 rounded-lg p-3 text-[0.8125rem]/5 [&_svg:not([class*='size-'])]:size-4",
-    md: "flex-col gap-3 rounded-xl p-4 text-sm/5 [&_svg:not([class*='size-'])]:size-5",
-    lg: "flex-col gap-3 rounded-xl p-5 text-base/6 [&_svg:not([class*='size-'])]:size-5",
+    sm: "flex-col gap-2 rounded-(--glowyx-prompt-suggestions-radius,--theme(--radius-lg)) p-3 text-[0.8125rem]/5 [&_svg:not([class*='size-'])]:size-4",
+    md: "flex-col gap-3 rounded-(--glowyx-prompt-suggestions-radius,--theme(--radius-xl)) p-4 text-sm/5 [&_svg:not([class*='size-'])]:size-5",
+    lg: "flex-col gap-3 rounded-(--glowyx-prompt-suggestions-radius,--theme(--radius-xl)) p-5 text-base/6 [&_svg:not([class*='size-'])]:size-5",
   },
 };
 
 const emptyChip: Record<Size, string> = {
-  sm: "h-8 rounded-[min(calc(var(--radius)*4),1rem)]",
-  md: "h-9 rounded-[min(calc(var(--radius)*4),1.125rem)]",
-  lg: "h-11 rounded-[min(calc(var(--radius)*4),1.375rem)]",
+  sm: "h-8 rounded-(--glowyx-prompt-suggestions-radius,min(calc(var(--radius)*4),1rem))",
+  md: "h-9 rounded-(--glowyx-prompt-suggestions-radius,min(calc(var(--radius)*4),1.125rem))",
+  lg: "h-11 rounded-(--glowyx-prompt-suggestions-radius,min(calc(var(--radius)*4),1.375rem))",
 };
 
 const emptyClasses: Record<Layout, Record<Size, string>> = {
   wrap: emptyChip,
   scroll: emptyChip,
-  stack: { sm: "h-9 rounded-lg", md: "h-11 rounded-lg", lg: "h-12 rounded-lg" },
+  stack: {
+    sm: "h-9 rounded-(--glowyx-prompt-suggestions-radius,--theme(--radius-lg))",
+    md: "h-11 rounded-(--glowyx-prompt-suggestions-radius,--theme(--radius-lg))",
+    lg: "h-12 rounded-(--glowyx-prompt-suggestions-radius,--theme(--radius-lg))",
+  },
   // As a card with an icon, a title and one line below it.
-  grid: { sm: "h-22.5 rounded-lg", md: "h-26.5 rounded-xl", lg: "h-30.5 rounded-xl" },
+  grid: {
+    sm: "h-22.5 rounded-(--glowyx-prompt-suggestions-radius,--theme(--radius-lg))",
+    md: "h-26.5 rounded-(--glowyx-prompt-suggestions-radius,--theme(--radius-xl))",
+    lg: "h-30.5 rounded-(--glowyx-prompt-suggestions-radius,--theme(--radius-xl))",
+  },
 };
 
 /** Words differ in length, and so do these. */

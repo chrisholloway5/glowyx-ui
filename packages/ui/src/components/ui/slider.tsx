@@ -124,7 +124,10 @@ const sizeClasses = {
 };
 
 const toneClasses = {
-  primary: { range: "bg-primary", thumb: "border-primary" },
+  primary: {
+    range: "bg-(--glowyx-slider-fill,--theme(--color-primary))",
+    thumb: "border-(color:--glowyx-slider-fill,--theme(--color-primary))",
+  },
   gradient: {
     range: [
       "bg-linear-to-r from-[var(--glow-1,oklch(0.58_0.22_265))] to-[var(--glow-2,oklch(0.7_0.19_30))] rtl:bg-linear-to-l",

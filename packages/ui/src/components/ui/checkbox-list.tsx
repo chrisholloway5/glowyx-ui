@@ -181,10 +181,16 @@ const contentsOnly = (props: { children?: ReactNode }) => <>{props.children}</>;
 const plain = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
 const sizes = {
-  sm: { row: "text-[0.8125rem]/5 [--glowyx-checkbox-list-pad:--spacing(1)]", box: "" },
-  md: { row: "text-sm/5 [--glowyx-checkbox-list-pad:--spacing(1.5)]", box: "" },
+  sm: {
+    row: "text-[0.8125rem]/5 [--checkbox-list-pad:var(--glowyx-checkbox-list-pad,--spacing(1))]",
+    box: "",
+  },
+  md: {
+    row: "text-sm/5 [--checkbox-list-pad:var(--glowyx-checkbox-list-pad,--spacing(1.5))]",
+    box: "",
+  },
   lg: {
-    row: "text-base/6 [--glowyx-checkbox-list-pad:--spacing(2)]",
+    row: "text-base/6 [--checkbox-list-pad:var(--glowyx-checkbox-list-pad,--spacing(2))]",
     box: "size-5 [--glowyx-checkbox-list-box:1.25rem]",
   },
 };
@@ -543,7 +549,7 @@ function Row({
         {...box}
         id={`${id}-input`}
         className={cn(
-          "mt-[calc((1lh-var(--glowyx-checkbox-list-box,1rem))/2+var(--glowyx-checkbox-list-pad))]",
+          "mt-[calc((1lh-var(--glowyx-checkbox-list-box,1rem))/2+var(--checkbox-list-pad))]",
           sizes[size].box,
         )}
         render={(own) => <span {...own} {...names} />}
@@ -554,7 +560,7 @@ function Row({
           htmlFor={`${id}-input`}
           data-slot="checkbox-list-label"
           className={cn(
-            "block cursor-(--glowyx-cursor-action,pointer) select-none py-(--glowyx-checkbox-list-pad) ps-2 wrap-anywhere",
+            "block cursor-(--glowyx-cursor-action,pointer) select-none py-(--checkbox-list-pad) ps-2 wrap-anywhere",
             // Not the description, which may be what says why.
             "[:has([data-disabled])>*>&]:cursor-(--glowyx-cursor-disabled,not-allowed) [:has([data-disabled])>*>&]:opacity-50",
             "forced-colors:[:has([data-disabled])>*>&]:text-[GrayText] forced-colors:[:has([data-disabled])>*>&]:opacity-100",
@@ -567,7 +573,7 @@ function Row({
           <div
             id={`${id}-description`}
             data-slot="checkbox-list-description"
-            className="-mt-1 ps-2 pb-(--glowyx-checkbox-list-pad) text-muted-foreground text-[0.875em]/[1.45] wrap-anywhere"
+            className="-mt-1 ps-2 pb-(--checkbox-list-pad) text-muted-foreground text-[0.875em]/[1.45] wrap-anywhere"
           >
             {description}
           </div>

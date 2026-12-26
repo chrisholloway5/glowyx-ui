@@ -344,7 +344,7 @@ test.describe("the lamp", () => {
     await expect.poll(() => token(page, "--primary")).toBe(yellow);
   });
 
-  test("lights the templates too, which are pages of their own", async ({ page }) => {
+  test("lights the sections too, which are pages of their own", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/");
     await light(page, 100);

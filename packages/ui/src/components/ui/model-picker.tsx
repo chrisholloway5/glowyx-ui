@@ -361,9 +361,9 @@ const contentClasses = {
   positioner:
     "max-sm:fixed! max-sm:inset-x-0! max-sm:top-auto! max-sm:bottom-[var(--glowyx-keyboard-inset,0px)]! max-sm:w-auto! max-sm:transform-none!",
   popup: [
-    "flex max-h-[min(var(--available-height),26rem)] w-80 flex-col",
+    "flex max-h-[min(var(--available-height),var(--glowyx-model-picker-list-height,26rem))] w-(--glowyx-model-picker-list-width,--spacing(80)) flex-col",
     // Above the trigger it keeps its height while people search, or the search would move from under their eyes.
-    "sm:data-[side=top]:min-h-[min(var(--combobox-height,0px),var(--available-height),26rem)]",
+    "sm:data-[side=top]:min-h-[min(var(--combobox-height,0px),var(--available-height),var(--glowyx-model-picker-list-height,26rem))]",
     "max-sm:max-h-[calc(85dvh-var(--glowyx-keyboard-inset,0px))] max-sm:w-full max-sm:max-w-none max-sm:rounded-b-none max-sm:rounded-t-xl max-sm:border-x-0 max-sm:border-b-0 max-sm:pb-[max(0.25rem,env(safe-area-inset-bottom))]",
     "max-sm:transition-transform max-sm:data-ending-style:translate-y-full max-sm:data-ending-style:scale-100 max-sm:data-ending-style:opacity-100 max-sm:data-starting-style:translate-y-full max-sm:data-starting-style:scale-100 max-sm:data-starting-style:opacity-100",
   ].join(" "),

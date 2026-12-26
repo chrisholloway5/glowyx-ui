@@ -232,4 +232,17 @@ export default {
     limit: 4500,
     why: "It has four parts with their fields, checks, a preview and a summary.",
   },
+  variables: [
+    {
+      name: "--glowyx-gift-options-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner of the frame.",
+    },
+    {
+      name: "--glowyx-gift-options-pad",
+      default: "1rem",
+      description: "The space inside the frame.",
+    },
+  ],
 } as const satisfies Item;

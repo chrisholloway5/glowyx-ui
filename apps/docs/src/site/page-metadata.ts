@@ -87,7 +87,7 @@ export function pageMetadata(path: string): Metadata {
   };
 }
 
-/** For a template where it stands alone, which search engines leave out: its docs page is the one to find. */
+/** For a section where it stands alone, which search engines leave out: its docs page is the one to find. */
 export function fullPageMetadata(path: string): Metadata {
   const page = pageAt(path);
   return {

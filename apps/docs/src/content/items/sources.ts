@@ -209,4 +209,12 @@ export default {
   accessibility:
     "A button that says how many sources there are and whether they are open, and an ordered list. A link is named after its title and its site, and says if it opens a new tab. How well a passage fits is written in percent, not only drawn as a bar. The icons are left out for screen readers. More than eight tiles stand in one row that scrolls, and that the arrow keys move once it has the focus.",
   motion: "The list unfolds as Collapsible does, and opens at once with reduced motion.",
+  variables: [
+    {
+      name: "--glowyx-sources-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner of the frame, or of each card.",
+    },
+  ],
 } as const satisfies Item;

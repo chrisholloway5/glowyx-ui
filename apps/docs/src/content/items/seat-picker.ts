@@ -250,4 +250,18 @@ export default {
   accessibility:
     "A grid with one stop for Tab. A seat's name says all that is seen: Row F, seat 12, Stalls, €45.00, free, limited view. Taken seats can be reached, and say why they can't be chosen. States differ by shape as well as by colour: free seats are filled with a tint, taken ones small and hollow, held ones hatched, chosen ones ticked. A lost seat, the limit and what best has chosen are shown in a line and said once. The list can take every seat out without the plan. The plan isn't mirrored on a page from right to left, since it shows a room.",
   motion: "The zoom glides for 200 ms, and jumps with reduced motion. Nothing else moves.",
+  variables: [
+    {
+      name: "--glowyx-seat-picker-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner of the frame round the plan.",
+    },
+    {
+      name: "--glowyx-seat-picker-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "A seat that was chosen.",
+    },
+  ],
 } as const satisfies Item;

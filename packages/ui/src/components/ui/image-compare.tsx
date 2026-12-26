@@ -296,7 +296,7 @@ export const ImageCompare = forwardRef<HTMLElement, ImageCompareProps>(function 
     "div",
     "image-compare",
     cn(
-      "group/image-compare relative isolate w-full min-w-0 rounded-xl",
+      "group/image-compare relative isolate w-full min-w-0 rounded-(--glowyx-image-compare-radius,--theme(--radius-xl))",
       mode === "side-by-side"
         ? "flex flex-wrap gap-2"
         : [
@@ -447,7 +447,7 @@ const ringClasses =
 
 const handleClasses =
   // Where there is an ImageCompareHandle, this one only holds the input.
-  "absolute flex size-10 items-center justify-center touch-none print:hidden group-has-[[data-slot=image-compare-handle]:not([data-default])]/image-compare:pointer-events-none";
+  "absolute flex size-(--glowyx-image-compare-handle-size,--spacing(10)) items-center justify-center touch-none print:hidden group-has-[[data-slot=image-compare-handle]:not([data-default])]/image-compare:pointer-events-none";
 
 function Knob({ orientation }: { orientation: Orientation }) {
   return (
@@ -456,7 +456,7 @@ function Knob({ orientation }: { orientation: Orientation }) {
       data-slot="image-compare-knob"
       className={cn(
         ringClasses,
-        "flex size-10 items-center justify-center bg-white text-black/75 [&_svg]:size-4 [&_svg]:shrink-0 [box-shadow:0_0_0_1px_rgb(0_0_0/0.12),0_2px_10px_rgb(0_0_0/0.35)]",
+        "flex size-(--glowyx-image-compare-handle-size,--spacing(10)) items-center justify-center bg-white text-black/75 [&_svg]:size-4 [&_svg]:shrink-0 [box-shadow:0_0_0_1px_rgb(0_0_0/0.12),0_2px_10px_rgb(0_0_0/0.35)]",
         orientation === "vertical" && "flex-col",
         "group-has-[[data-slot=image-compare-handle]:not([data-default])]/image-compare:hidden",
         "group-has-[[data-slot=image-compare-input]:disabled]/image-compare:bg-neutral-200 group-has-[[data-slot=image-compare-input]:disabled]/image-compare:text-black/35",

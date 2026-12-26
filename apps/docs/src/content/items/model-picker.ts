@@ -311,4 +311,16 @@ export default {
     "The button's name holds the choice, such as Model: Nova 3; in a Field it is the label and the choice. It opens a dialog with a search and a list. What a model is good at, how much it holds and why it can't be used are part of its description, and a model that can't be used is still reached with the arrow keys. How many match is said once people stop typing. The effort is a group of radio buttons below the list, and each says what it means.",
   motion:
     "The list opens as a Combobox does. On a phone it comes up from the lower edge as a sheet. With reduced motion both appear at once.",
+  variables: [
+    {
+      name: "--glowyx-model-picker-list-width",
+      default: "20rem",
+      description: "How wide the popup is.",
+    },
+    {
+      name: "--glowyx-model-picker-list-height",
+      default: "26rem",
+      description: "The most height of the popup before its list scrolls.",
+    },
+  ],
 } as const satisfies Item;

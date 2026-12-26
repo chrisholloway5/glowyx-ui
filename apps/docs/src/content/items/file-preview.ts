@@ -208,4 +208,12 @@ export default {
   },
   motion:
     "A small ring turns when a file takes longer than 200 milliseconds. With reduced motion it stands still.",
+  variables: [
+    {
+      name: "--glowyx-file-preview-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner.",
+    },
+  ],
 } as const satisfies Item;

@@ -328,7 +328,11 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
     <div
       ref={ref}
       data-slot="color-picker"
-      className={cn("relative max-w-full", hasTrigger ? "w-fit" : "w-64", className)}
+      className={cn(
+        "relative max-w-full",
+        hasTrigger ? "w-fit" : "w-(--glowyx-color-picker-width,--spacing(64))",
+        className,
+      )}
       {...props}
     >
       <FormValue
@@ -385,7 +389,7 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
                       // The popup belongs to the field, though it stands elsewhere in the page.
                       if (!popup.current?.contains(event.relatedTarget)) field.onBlur(event);
                     }}
-                    className="flex min-w-0 flex-col gap-3 forced-colors:data-disabled:text-[GrayText]"
+                    className="flex min-w-0 flex-col gap-(--glowyx-color-picker-gap,--spacing(3)) forced-colors:data-disabled:text-[GrayText]"
                   >
                     {children ?? <StandardParts />}
                   </div>
@@ -544,7 +548,10 @@ export const ColorPickerContent = forwardRef<HTMLDivElement, ColorPickerContentP
         aria-label={labelledBy ? undefined : (label ?? labels.open)}
         aria-labelledby={labelledBy}
         data-slot="color-picker-content"
-        className={mergeClassName("w-64 gap-3 p-3 max-sm:w-(--available-width)", className)}
+        className={mergeClassName(
+          "w-(--glowyx-color-picker-width,--spacing(64)) gap-(--glowyx-color-picker-gap,--spacing(3)) p-3 max-sm:w-(--available-width)",
+          className,
+        )}
         {...props}
       >
         {children ?? <StandardParts />}
@@ -687,7 +694,7 @@ export const ColorPickerArea = forwardRef<HTMLDivElement, ColorPickerAreaProps>(
         // A finger that drags in it moves the thumb, and not a drawer around it.
         data-base-ui-swipe-ignore=""
         className={cn(
-          "group/drag relative h-36 w-full rounded-md forced-color-adjust-none inset-ring inset-ring-foreground/15 [print-color-adjust:exact]",
+          "group/drag relative h-(--glowyx-color-picker-height,--spacing(36)) w-full rounded-(--glowyx-color-picker-radius,--theme(--radius-md)) forced-color-adjust-none inset-ring inset-ring-foreground/15 [print-color-adjust:exact]",
           field.disabled ? "opacity-50" : !readOnly && "cursor-crosshair",
           toEnd,
           className,

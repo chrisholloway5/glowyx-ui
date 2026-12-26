@@ -1,6 +1,7 @@
 /**
  * Builds the docs site end to end: the package, the registry into apps/docs/public/r, the other
- * files beside it, then the static Next.js export in apps/docs/out. Environment:
+ * files beside it, the whole templates as sites of their own, then the static Next.js export in
+ * apps/docs/out, into which those go. Environment:
  *   DOCS_BASE_PATH     URL prefix of the site (default "": the site has an address of its own)
  *   REGISTRY_BASE_URL  absolute URL the registry items point at (default http://localhost:4320)
  *   NPM_VERSION, NPM_EXPORTS  what npm has today (scripts/docs/ask-npm.ts); without them, everything
@@ -17,9 +18,11 @@ import { join } from "node:path";
 import type { Item } from "../../apps/docs/src/content/item.ts";
 import { SITE_URL } from "../../apps/docs/src/content/site.ts";
 import { blockFiles, loadLibrary } from "../items/library.ts";
+import { templatesIn } from "../templates/files.ts";
 import { siteProblems, siteSettings } from "./deployed.ts";
 import { foundProblems } from "./found.ts";
 import { guideTwins } from "./guide-twins.ts";
+import { buildLive, putLive, putZips } from "./live-templates.ts";
 import { madeUpLinks } from "./made-up-links.ts";
 import { removeSegments } from "./remove-segments.ts";
 import { searchProblems } from "./search-links.ts";
@@ -50,6 +53,13 @@ run(process.execPath, [
 ]);
 run(process.execPath, [join(repo, "scripts", "docs", "write-assets.ts")]);
 const library = await loadLibrary();
+// Each template is a site of its own. They come first, because a mistake in one shows sooner than in ours.
+const templates = templatesIn(library);
+const began = performance.now();
+const built = await buildLive(library, templates);
+console.log(
+  `\ntemplates: ${built.length} of ${templates.length} built in ${((performance.now() - began) / 1000).toFixed(1)} s`,
+);
 // From the pictures that are there, so after them; without one a page has the site's own image.
 const shares = await writeShares(library.items);
 console.log(`share images: ${shares.written} drawn, ${shares.removed} removed`);
@@ -59,6 +69,11 @@ console.log(`\nguides as Markdown: ${await guideTwins(out)}`);
 
 const { files, bytes } = await removeSegments(out);
 console.log(`\nremoved ${files} files that no link fetches, ${(bytes / 1e6).toFixed(1)} MB`);
+
+// After the last step: a template's own links do fetch ahead.
+putLive(out, templates);
+const zipped = putZips(out, templates);
+console.log(`templates: ${templates.length} live, ${zipped.length} to download`);
 
 // What the pictures were made of, for the next run of their scripts.
 for (const folder of ["pictures", "share"]) {

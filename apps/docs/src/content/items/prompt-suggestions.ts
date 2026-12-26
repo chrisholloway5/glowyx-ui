@@ -152,4 +152,17 @@ export default {
     "A list with a name, and in it one button for each suggestion, named after all its words, a second line included. Icons are hidden. Nothing is announced when suggestions appear, since they are an offer and no result. While they load the list is aria-busy and the placeholders are hidden. With disabled on the list, the buttons can still be reached and say that they are out of use.",
   motion:
     "The suggestions fade in one after the other, all within 270 ms. With reduced motion they are there at once, and the placeholders don't pulse.",
+  variables: [
+    {
+      name: "--glowyx-prompt-suggestions-radius",
+      type: "radius",
+      default: "min(calc(var(--radius) * 4), 1.125rem)",
+      description: "The corner of a suggestion, in every `layout`.",
+    },
+    {
+      name: "--glowyx-prompt-suggestions-gap",
+      default: "0.5rem",
+      description: "The space between two suggestions.",
+    },
+  ],
 } as const satisfies Item;

@@ -555,8 +555,13 @@ const chipSizes = {
   md: "min-h-10 min-w-10 px-3.5 text-sm",
   lg: "min-h-11 min-w-11 px-4 text-base",
 };
-const pictureSizes = { sm: "size-12", md: "size-16", lg: "size-20" };
-const chipCorners = "rounded-[min(calc(var(--radius)*0.625),0.75rem)]";
+const pictureSizes = {
+  sm: "size-(--glowyx-variant-picker-picture-size,--spacing(12))",
+  md: "size-(--glowyx-variant-picker-picture-size,--spacing(16))",
+  lg: "size-(--glowyx-variant-picker-picture-size,--spacing(20))",
+};
+const chipCorners =
+  "rounded-(--glowyx-variant-picker-radius,min(calc(var(--radius)*0.625),0.75rem))";
 
 const frameClasses = [
   "relative isolate inline-flex max-w-full shrink-0 cursor-(--glowyx-cursor-action,pointer) select-none items-center justify-center border",
@@ -701,7 +706,7 @@ export const VariantOptionValue = forwardRef<HTMLElement, VariantOptionValueProp
                 "relative flex items-center justify-center",
                 drawn === "swatch"
                   ? "rounded-full"
-                  : "size-full rounded-[min(calc(var(--radius)*0.5),0.625rem)] bg-muted",
+                  : "size-full rounded-[calc(var(--glowyx-variant-picker-radius,min(calc(var(--radius)*0.5+2px),calc(0.625rem+2px)))-2px)] bg-muted",
                 state !== "available" && "opacity-70",
               )}
             >
@@ -835,7 +840,9 @@ export const VariantOptionValues = forwardRef<HTMLDivElement, VariantOptionValue
           className={cn(
             // It holds the hidden inputs of its radio buttons.
             "relative flex min-w-0 flex-wrap items-center",
-            look === "swatch" ? "gap-1.5" : "gap-2",
+            look === "swatch"
+              ? "gap-(--glowyx-variant-picker-gap,--spacing(1.5))"
+              : "gap-(--glowyx-variant-picker-gap,--spacing(2))",
             "forced-colors:aria-invalid:outline-2 forced-colors:aria-invalid:outline-dashed forced-colors:aria-invalid:outline-offset-4",
             className,
           )}

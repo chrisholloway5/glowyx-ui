@@ -245,4 +245,17 @@ export default {
     'A list in a group with a name. Each checkbox is named by the product, its choices and how many were bought: "Wool socks 3 bought". What opens follows directly and is a group with the name of the product. What can\'t go back has a disabled checkbox, described by the reason. Return all has a mixed state. A new refund is said once it has settled, and an error stands at its row and takes the focus.',
   motion:
     "What a row asks opens over 200 ms, and the row takes on its colour in 150 ms. With reduced motion both are there at once. An old refund fades to grey while a new one is worked out.",
+  variables: [
+    {
+      name: "--glowyx-returns-picker-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner of the frame round the things to send back.",
+    },
+    {
+      name: "--glowyx-returns-picker-gap",
+      default: "1.5rem",
+      description: "The space between two steps.",
+    },
+  ],
 } as const satisfies Item;

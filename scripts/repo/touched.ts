@@ -47,6 +47,10 @@ const WORDS: readonly string[] = [
 const TEMPLATES: readonly string[] = [
   "scripts/templates/",
   "packages/ui/e2e/templates/",
+  "apps/docs/src/content/template-look.ts",
+  // The archive that people download, and the package to try it with.
+  "scripts/docs/local-package.ts",
+  "scripts/docs/zip.ts",
   // The stylesheet with its fonts, and their files.
   "apps/docs/src/site/fonts/family.ts",
   "apps/docs/src/site/fonts/install.ts",

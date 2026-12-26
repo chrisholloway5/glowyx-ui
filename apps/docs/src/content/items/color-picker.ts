@@ -267,4 +267,27 @@ export default {
     limit: 8_000,
     why: "The mathematics of four colour formats, a popup, an area, two sliders and the reading of any colour somebody types.",
   },
+  variables: [
+    {
+      name: "--glowyx-color-picker-width",
+      default: "16rem",
+      description: "How wide the picker is, on the page and in its popup.",
+    },
+    {
+      name: "--glowyx-color-picker-height",
+      default: "9rem",
+      description: "The height of the area with the shades of a colour.",
+    },
+    {
+      name: "--glowyx-color-picker-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.875)",
+      description: "The corner of the area with the shades.",
+    },
+    {
+      name: "--glowyx-color-picker-gap",
+      default: "0.75rem",
+      description: "The space between the area, the sliders and the fields.",
+    },
+  ],
 } as const satisfies Item;

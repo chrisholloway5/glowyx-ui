@@ -327,7 +327,7 @@ export const PanZoom = forwardRef<HTMLElement, PanZoomProps>(function PanZoom(
     "div",
     "pan-zoom",
     cn(
-      "@container/pan-zoom relative isolate min-h-0 w-full min-w-0 overflow-clip rounded-(--glowyx-radius-media,--theme(--radius-xl)) bg-muted text-foreground [&:fullscreen]:rounded-none",
+      "@container/pan-zoom relative isolate min-h-0 w-full min-w-0 overflow-clip rounded-(--glowyx-pan-zoom-radius,var(--glowyx-radius-media,--theme(--radius-xl))) bg-muted text-foreground [&:fullscreen]:rounded-none",
       // On paper it has the content's shape as far as the paper goes, and all of it shows.
       "print:aspect-auto! print:h-auto! print:break-inside-avoid print:bg-transparent",
     ),
@@ -441,7 +441,7 @@ export const PanZoomContent = forwardRef<HTMLElement, PanZoomContentProps>(funct
       <span
         data-slot="pan-zoom-shape"
         aria-hidden="true"
-        className="block max-h-[75svh] min-h-64 w-full print:min-h-0"
+        className="block max-h-(--glowyx-pan-zoom-max-height,75svh) min-h-64 w-full print:min-h-0"
         style={{ aspectRatio: `${width} / ${height}` }}
       />
       {/* biome-ignore lint/a11y/useSemanticElements: it holds no fields of a form */}

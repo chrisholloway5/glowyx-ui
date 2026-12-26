@@ -253,7 +253,7 @@ function placedIn(children: ReactNode): string[] {
 
 const nothing: StoreCreditValue = {};
 const noSources: readonly StoreCreditBalance[] = [];
-const lists = { cards: "gap-3", rows: "gap-0" };
+const lists = { cards: "gap-(--glowyx-store-credit-gap,--spacing(3))", rows: "gap-0" };
 
 /**
  * Pays a part of an order with gift cards, credit and points. The total stays what it is, and so do

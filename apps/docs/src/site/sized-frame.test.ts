@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { sizeOf, spreadOf, widthFrom, widthOf } from "./block-frame";
+import { sizeOf, spreadOf, widthFrom, widthOf } from "./sized-frame";
 
 it.each([414, 700, 926, 1278])("the hand can choose each width, with room for %i px", (room) => {
   for (const width of [320, 360, 768, 1000, 1280])

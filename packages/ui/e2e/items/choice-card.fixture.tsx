@@ -86,5 +86,18 @@ createRoot(document.getElementById("root") as HTMLElement).render(
     <div id="cards">{cards}</div>
     <div id="inside">{inside}</div>
     <div id="corners">{corners}</div>
+    <div id="beside" style={{ display: "flex", gap: 16 }}>
+      <RadioGroup aria-label="Size" style={{ display: "contents" }}>
+        <ChoiceCardGroup>
+          <RadioCard value="s">
+            <ChoiceCardTitle>Small</ChoiceCardTitle>
+          </RadioCard>
+          <RadioCard value="l">
+            <ChoiceCardTitle>Large</ChoiceCardTitle>
+          </RadioCard>
+        </ChoiceCardGroup>
+      </RadioGroup>
+      <div style={{ width: 20, height: 600 }} />
+    </div>
   </>,
 );

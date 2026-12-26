@@ -231,4 +231,17 @@ return <CameraCapture camera={camera} facing="environment" guide="square" />;`,
     limit: 7000,
     why: "The camera with its six ways to fail, the preview, the guides, the countdown, the review and all their words are one job here. Apps that don't import it don't carry it.",
   },
+  variables: [
+    {
+      name: "--glowyx-camera-capture-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner.",
+    },
+    {
+      name: "--glowyx-camera-capture-max-height",
+      default: "70svh",
+      description: "The most height of the picture.",
+    },
+  ],
 } as const satisfies Item;

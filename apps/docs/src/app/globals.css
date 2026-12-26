@@ -60,7 +60,7 @@ body {
   color: var(--foreground);
 }
 
-/* In a frame a template stands alone (site/theme-script.tsx sets the class). */
+/* In a frame a section stands alone (site/theme-script.tsx sets the class). */
 .framed body > :is(header, [href="#content"]) {
   display: none;
 }

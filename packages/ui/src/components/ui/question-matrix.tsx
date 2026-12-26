@@ -278,8 +278,8 @@ const markClasses = "not-focus-visible:aria-invalid:ring-0 not-focus-visible:dat
 const tracks = "grid-cols-[minmax(0,2fr)_minmax(0,3fr)]";
 
 const sizes = {
-  sm: "text-[0.8125rem]/5 [--glowyx-question-matrix-row:--spacing(10)]",
-  md: "text-sm/5 [--glowyx-question-matrix-row:--spacing(12)]",
+  sm: "text-[0.8125rem]/5 [--glowyx-question-matrix-row:var(--glowyx-question-matrix-height,--spacing(10))]",
+  md: "text-sm/5 [--glowyx-question-matrix-row:var(--glowyx-question-matrix-height,--spacing(12))]",
 };
 
 /**

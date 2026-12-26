@@ -170,7 +170,7 @@ export const FormSectionContent = forwardRef<HTMLElement, FormSectionContentProp
     return usePart(
       "div",
       "form-section-content",
-      cn("flex min-w-0 flex-col gap-6", holdHiddenInputs),
+      cn("flex min-w-0 flex-col gap-(--glowyx-form-layout-gap,--spacing(6))", holdHiddenInputs),
       props,
       ref,
     );
