@@ -5,6 +5,7 @@ import { expect, type Page, test } from "@playwright/test";
 import { repo } from "../../../../scripts/items/load.ts";
 import { pathOf, SITE } from "../../../../scripts/templates/build.ts";
 import { filesIn, folderOf } from "../../../../scripts/templates/files.ts";
+import { features } from "../../../../templates/software-site/content/features.ts";
 import { contents, prices, priceText } from "../../../../templates/software-site/content/prices.ts";
 import { site } from "../../../../templates/software-site/content/site.ts";
 import { serve } from "../pieces/page.ts";
@@ -33,6 +34,18 @@ test("has its name in one file, so that a site of another name says it everywher
 test("names its plans in one file, so that another name or another plan holds everywhere", () => {
   for (const { name } of Object.values(prices)) {
     expect(filesWith(name)).toEqual(["content/prices.ts"]);
+  }
+});
+
+test("names its features in one file, and every menu has them all", async ({ page }) => {
+  for (const { name, title } of Object.values(features)) {
+    expect(filesWith(title)).toEqual(["content/features.ts"]);
+    expect(filesWith(name)).toEqual(["content/features.ts"]);
+  }
+  await open(page, "/");
+  for (const { id, name } of Object.values(features)) {
+    const link = page.locator(`footer a[href$="/features/${id}"]`);
+    await expect(link).toHaveText(name);
   }
 });
 
