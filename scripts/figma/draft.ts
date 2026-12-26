@@ -1,0 +1,651 @@
+/**
+ * The first half of the way from a page to layers: what the reader saw becomes a tree of things to draw,
+ * in the page's own coordinates, with what the sheet says of their sizes. place.ts then lays it out.
+ */
+import type { Hold, KitPath, KitRun, KitVector } from "../../apps/figma/src/kit.ts";
+import { type Cut, cropped, cutOf, rectangleOf } from "./clips.ts";
+import type { Reading } from "./open.ts";
+import { said } from "./page/props.ts";
+import type { RawBox, RawKid, RawLabel, RawShape, RawText, Rect } from "./page/read.ts";
+import { Look, type Palette, svgGradient } from "./paints.ts";
+import { boundsOf, closeAll, moved, pathData } from "./shapes.ts";
+
+export type Axis = 0 | 1;
+/** What a sheet says of a width or a height: nothing, all there is, or a length. */
+export type Said = "auto" | "full" | "set";
+
+interface Common {
+  name: string;
+  /** Where it lies in the page. */
+  box: Rect;
+  said: readonly [Said, Said];
+  /** Whether it takes what room is left beside the others. */
+  grows: boolean;
+  /** Sides on which an automatic margin pushes it away: top, right, bottom, left. */
+  pushed: readonly [boolean, boolean, boolean, boolean];
+  loose?: { under: boolean; hold?: readonly [Hold, Hold] };
+  look?: Look;
+  opacity: number;
+}
+
+export interface TextDraft extends Common {
+  is: "text";
+  /** The letters alone, without the room to their sides. */
+  ink: Rect;
+  runs: KitRun[];
+  lines: number;
+  cut?: number;
+  align?: "CENTER" | "RIGHT";
+}
+
+export interface ArtDraft extends Common {
+  is: "art";
+  /** Vectors and labels, from the corner of the box. */
+  parts: (KitVector | TextDraft | BoxDraft)[];
+}
+
+export interface BoxDraft extends Common {
+  is: "box";
+  look: Look;
+  kids: Draft[];
+  image?: string;
+  /** Only shows what of its content lies inside it, and nothing of its own. */
+  cuts?: true;
+}
+
+export type Draft = TextDraft | ArtDraft | BoxDraft;
+
+export interface Drafting {
+  reading: Reading;
+  palette: Palette;
+  /** Hears what of the piece can't be shown as it is. */
+  odd: (what: string) => void;
+  /** What the names of its pictures begin with. */
+  names?: string;
+}
+
+const NONE: readonly [boolean, boolean, boolean, boolean] = [false, false, false, false];
+const union = (boxes: readonly Rect[]): Rect => {
+  const left = Math.min(...boxes.map(([x]) => x));
+  const top = Math.min(...boxes.map(([, y]) => y));
+  const right = Math.max(...boxes.map(([x, , w]) => x + w));
+  const bottom = Math.max(...boxes.map(([, y, , h]) => y + h));
+  return [left, top, right - left, bottom - top];
+};
+
+export { union };
+
+const familyOf = (css: string): KitRun["family"] => {
+  const first = css.split(",")[0]?.trim().toLowerCase() ?? "";
+  if (/mono|consolas|menlo|courier/.test(first)) return "mono";
+  return /serif/.test(first) && !/sans/.test(first) ? "serif" : "sans";
+};
+
+/** What a sheet says of a size, in one word. */
+function saidOf(look: Look, name: "width" | "height"): Said {
+  const text = said(look.light, name);
+  if (text === "" || text === "auto" || /content/.test(text)) return "auto";
+  return text === "100%" ? "full" : "set";
+}
+
+export class Drafter {
+  readonly #reading: Reading;
+  readonly #palette: Palette;
+  readonly #odd: (what: string) => void;
+  readonly #looks = new Map<string, Look>();
+  /** The part of the component that each element is, or is in. */
+  readonly #slots = new Map<string, string>();
+  /** The pictures it met: their names, and how large they are shown. */
+  readonly pictures = new Map<string, { source: string; width: number; height: number }>();
+
+  readonly #names: string;
+
+  constructor({ reading, palette, odd, names = "picture" }: Drafting) {
+    this.#names = names;
+    this.#reading = reading;
+    this.#palette = palette;
+    this.#odd = odd;
+  }
+
+  look(key: string): Look {
+    const look = this.#looks.get(key) ?? new Look(this.#reading, this.#palette, key);
+    this.#looks.set(key, look);
+    return look;
+  }
+
+  #common(look: Look, box: Rect, name: string): Common & { look: Look } {
+    const margin = (side: "top" | "right" | "bottom" | "left") =>
+      said(look.light, `margin-${side}`) === "auto";
+    const position = look.of("position");
+    const loose = position === "absolute" || position === "fixed";
+    return {
+      name,
+      box,
+      said: [saidOf(look, "width"), saidOf(look, "height")],
+      grows: Number(look.of("flex-grow")) > 0,
+      pushed: [margin("top"), margin("right"), margin("bottom"), margin("left")],
+      look,
+      opacity: Number(look.of("opacity") || 1),
+      ...(loose && { loose: { under: Number(look.of("z-index")) < 0 } }),
+    };
+  }
+
+  #run(key: string, text: string): KitRun {
+    const look = this.look(key);
+    const size = look.px("font-size");
+    const line = look.of("line-height");
+    const spacing = look.px("letter-spacing");
+    const decoration = look.of("text-decoration-line");
+    const [sizeVariable, weightVariable] = [look.length("font-size"), look.weight()];
+    return {
+      text,
+      family: familyOf(look.of("font-family")),
+      weight: Number(look.of("font-weight")) || 400,
+      size,
+      fill: look.colour("color") ?? { kind: "solid", color: [0, 0, 0, 0] },
+      ...(look.of("font-style") !== "normal" && { italic: true as const }),
+      ...(Math.abs(spacing) > 0.001 && { spacing }),
+      ...(line !== "normal" && line !== "" && { line: Number.parseFloat(line) }),
+      ...(decoration.includes("underline") && { underline: true as const }),
+      ...(decoration.includes("line-through") && { strike: true as const }),
+      ...(look.of("text-transform") === "uppercase" && { upper: true as const }),
+      ...(sizeVariable && { sizeVariable }),
+      ...(weightVariable && { weightVariable }),
+    };
+  }
+
+  /** Text that is only text: no fill, no line, no picture in it. */
+  #isPlain(kid: RawKid): kid is RawText | RawBox {
+    if (kid.is === "text") return true;
+    if (kid.is !== "box" || kid.field || kid.tag === "svg" || kid.image) return false;
+    const look = this.look(kid.key);
+    if (look.of("display") !== "inline" || /absolute|fixed/.test(look.of("position"))) return false;
+    const sides = ["top", "right", "bottom", "left"] as const;
+    if (sides.some((side) => look.px(`padding-${side}`) + look.px(`border-${side}-width`) > 0))
+      return false;
+    if (look.colour("background-color") || look.of("background-image") !== "none") return false;
+    if (this.#pseudos(kid.key).length > 0 || Number(look.of("opacity")) < 1) return false;
+    return kid.kids.every((inner) => this.#isPlain(inner));
+  }
+
+  #texts(kid: RawText | RawBox): RawText[] {
+    return kid.is === "text"
+      ? [kid]
+      : (kid.kids as (RawText | RawBox)[]).flatMap((k) => this.#texts(k));
+  }
+
+  /** One text of all that follows on another, in the element `of`. */
+  #paragraph(
+    texts: readonly RawText[],
+    of: Look,
+    room?: Rect,
+    lineHeight = of.of("line-height"),
+  ): TextDraft | undefined {
+    const runs: { key: string; text: string }[] = [];
+    for (const { key, text } of texts) {
+      const before = runs.at(-1);
+      const clean =
+        /\s$/.test(before?.text ?? " ") && !of.of("white-space").startsWith("pre")
+          ? text.replace(/^ +/, "")
+          : text;
+      if (clean === "") continue;
+      if (before && text === "\n") before.text = before.text.replace(/ +$/, "");
+      if (before?.key === key) before.text += clean;
+      else runs.push({ key, text: clean });
+    }
+    const last = runs.at(-1);
+    if (last) last.text = last.text.replace(/\s+$/, "");
+    const real = runs.filter(({ text }) => text !== "");
+    const rects = texts.flatMap(({ lines }) => lines);
+    if (real.length === 0 || rects.length === 0) return undefined;
+
+    const middles: number[] = [];
+    for (const [, y, , h] of rects) {
+      const middle = y + h / 2;
+      if (!middles.some((other) => Math.abs(other - middle) < h * 0.6)) middles.push(middle);
+    }
+    middles.sort((a, b) => a - b);
+    const drawn = real.map(({ key, text }) => this.#run(key, text));
+    const letters = union(rects);
+    const given = Number.parseFloat(lineHeight);
+    const line = Number.isNaN(given) ? undefined : given;
+    // The browser puts whole pixels above the letters when it shares out what the line has more.
+    const [, high = 0, , tall = 0] = rects[0] ?? [];
+    const top = line === undefined ? letters[1] : high - Math.floor((line - tall) / 2 + 0.001);
+    const height = line === undefined ? letters[3] : line * middles.length;
+    for (const run of drawn) {
+      if (line === undefined) delete run.line;
+      else run.line = line;
+    }
+
+    const [x, , width] = letters;
+    const wide = room ? room[2] : width;
+    const clamp = Number(of.of("-webkit-line-clamp"));
+    const over = room !== undefined && width > wide + 0.6;
+    const cut = clamp > 0 ? clamp : over && of.of("text-overflow") === "ellipsis" ? 1 : undefined;
+    const ink: Rect = [over ? (room?.[0] ?? x) : x, top, over ? wide : width, height];
+    const align = of.of("text-align");
+    const right = align === "right" || align === "end";
+    return {
+      is: "text",
+      // The part it is, and not its words: Figma keeps what was changed on an instance when another
+      // variant is chosen, for layers that have the same name in both.
+      name: this.#slots.get(of.key) ?? "text",
+      box: room ? [room[0], top, wide, height] : ink,
+      ink,
+      said: ["auto", "auto"],
+      grows: false,
+      pushed: NONE,
+      opacity: 1,
+      runs: drawn,
+      lines: middles.length,
+      ...(cut && { cut }),
+      ...(align === "center" && { align: "CENTER" as const }),
+      ...(right && { align: "RIGHT" as const }),
+    };
+  }
+
+  /** Where the content of an element goes: its box without its lines and paddings. */
+  room(look: Look, [x, y, width, height]: Rect): Rect {
+    const side = (name: "top" | "right" | "bottom" | "left") =>
+      look.px(`padding-${name}`) +
+      (look.of(`border-${name}-style`) === "none" ? 0 : look.px(`border-${name}-width`));
+    const [top, right, bottom, left] = [side("top"), side("right"), side("bottom"), side("left")];
+    return [x + left, y + top, width - left - right, height - top - bottom];
+  }
+
+  #pseudos(key: string): string[] {
+    return ["before", "after"]
+      .map((which) => `${key}::${which}`)
+      .filter((at) => at in this.#reading.pseudos);
+  }
+
+  /** A `::before` or `::after`. */
+  #pseudo(key: string): Draft[] {
+    const about = this.#reading.pseudos[key];
+    if (!about) return [];
+    const look = this.look(key);
+    const { box, turned } = about;
+    const [, , width, height] = box;
+    const content = /^"(.*)"$/s.exec(look.of("content"))?.[1] ?? "";
+    const common = this.#common(look, box, key.replace(/^.*::/, ""));
+    if (content.trim() !== "") {
+      const text = this.#paragraph([{ is: "text", key, text: content, lines: [box] }], look);
+      return text ? [{ ...text, ...(common.loose && { loose: common.loose }) }] : [];
+    }
+    if (width < 0.05 || height < 0.05 || !this.paints(look, box)) return [];
+    if (turned) this.#odd("a turned decoration");
+    return [{ ...common, is: "box", kids: [], look }];
+  }
+
+  /** Whether a box shows anything by itself. */
+  paints(look: Look, box: Rect): boolean {
+    const deaf = () => {};
+    const { soft, rings } = look.shadows();
+    const line = look.border(box, deaf)?.paint;
+    return (
+      look.fills(box, deaf).length > 0 ||
+      (line !== undefined && (line.kind !== "solid" || line.color[3] > 0)) ||
+      soft.length + rings.length > 0 ||
+      (look.of("outline-style") !== "none" && look.px("outline-width") > 0)
+    );
+  }
+
+  /** A box without content that is cut to a shape: the shape, with the box's fills. */
+  #cut(cut: Exclude<Cut, string>, raw: RawBox, look: Look, common: Common): Draft[] {
+    const subpaths = moved(cut.data, [1, 0, 0, 1, 0, 0]);
+    const { left, top, right, bottom } = boundsOf(subpaths);
+    const [width, height] = [right - left, bottom - top];
+    const fills = look.fills(raw.box, this.#odd);
+    if (fills.length === 0 || width < 0.05 || height < 0.05) return [];
+    const vector: KitVector = {
+      kind: "vector",
+      name: "shape",
+      ...{ x: left, y: top, width, height },
+      across: "FIXED",
+      down: "FIXED",
+      paths: [{ data: pathData(subpaths, -left, -top), rule: cut.rule }],
+      fills: fills.map((fill) => cropped(fill, [left, top, width, height], raw.box)),
+    };
+    return [{ ...common, is: "art", parts: [vector] }];
+  }
+
+  #strange(raw: RawBox, look: Look): void {
+    if (raw.tag === "canvas") this.#odd("a canvas");
+    if (raw.tag === "video" || raw.tag === "iframe") this.#odd(`a ${raw.tag}`);
+    if (raw.turned) this.#odd("a turned box");
+    if (look.of("filter") !== "none") this.#odd("a filter");
+    if (look.of("mask-image") !== "none") this.#odd("a mask");
+    if (look.of("mix-blend-mode") !== "normal") this.#odd("a blend mode");
+    if (look.of("background-clip") === "text") this.#odd("letters with a gradient");
+    if (look.of("writing-mode") !== "horizontal-tb") this.#odd("upright text");
+    if (raw.tag === "input" && look.of("appearance") !== "none" && !raw.field) {
+      const [, , width, height] = raw.box;
+      if (width > 2 && height > 2 && look.of("appearance") !== "textfield")
+        this.#odd("a control that the browser draws");
+    }
+  }
+
+  /** What an element is as something to draw: often one thing, several when it is only a wrapper. */
+  draft(raw: RawBox, root = false, part?: string): Draft[] {
+    const look = this.look(raw.key);
+    const own = raw.slot ?? part;
+    if (own) this.#slots.set(raw.key, own);
+    if (look.of("display") === "contents") {
+      return raw.kids.flatMap((kid) => (kid.is === "box" ? this.draft(kid, false, own) : []));
+    }
+    this.#strange(raw, look);
+    const common = this.#common(look, raw.box, raw.slot ?? raw.tag);
+    if (look.of("visibility") === "hidden" && raw.kids.length === 0) return [];
+    if (raw.tag === "svg") return this.#art(raw, common);
+    const clip = look.of("clip-path");
+    const cut = clip.startsWith("url") ? "whole" : cutOf(clip, raw.box);
+    if (typeof cut === "object" && raw.kids.length === 0) return this.#cut(cut, raw, look, common);
+    // Around content only a plain rectangle can cut: a frame that hides what lies outside it.
+    const pane = typeof cut === "object" ? rectangleOf(cut) : undefined;
+    if (cut !== "whole" && (!pane || this.paints(look, raw.box))) this.#odd("a clip path");
+    if (raw.image) {
+      const known = [...this.pictures].find(([, { source }]) => source === raw.image)?.[0];
+      const name = known ?? `${this.#names}-${this.pictures.size}`;
+      const [, , width, height] = raw.box;
+      if (width < 0.5 || height < 0.5) return [];
+      const before = this.pictures.get(name);
+      this.pictures.set(name, {
+        source: raw.image,
+        width: Math.max(width, before?.width ?? 0),
+        height: Math.max(height, before?.height ?? 0),
+      });
+      return [{ ...common, is: "box", look, kids: [], image: name }];
+    }
+    const room = this.room(look, raw.box);
+    const kids = raw.field ? this.#field(raw, look, room) : this.#kids(raw, look, room);
+    if (pane) {
+      const [x, y] = raw.box;
+      const box: Rect = [pane[0] + x, pane[1] + y, pane[2], pane[3]];
+      return kids.length > 0 ? [{ ...common, is: "box", look, kids, box, cuts: true }] : [];
+    }
+    if (root) return [{ ...common, is: "box", look, kids }];
+
+    const visible = look.of("visibility") !== "hidden" && this.paints(look, raw.box);
+    const clips = look.of("overflow-x") !== "visible";
+    const [, , width, height] = raw.box;
+    if (kids.length === 0) {
+      return visible && width > 0.05 && height > 0.05 ? [{ ...common, is: "box", look, kids }] : [];
+    }
+    const [kid] = kids;
+    const bare = room.every((side, at) => Math.abs(side - (raw.box[at] ?? 0)) < 0.05);
+    if (!visible && kids.length === 1 && kid && bare && !kid.loose) {
+      const same = (at: 1 | 3) => Math.abs(kid.box[at] - raw.box[at]) < 0.6;
+      // A wrapper around one thing says how that thing is laid out, and is no layer of its own.
+      if (kid.is === "text" && same(1) && same(3)) {
+        const { name: _, ...rest } = common;
+        return [{ ...kid, ...rest, box: [raw.box[0], kid.box[1], width, kid.box[3]] }];
+      }
+      const exact = [0, 2].every((at) => Math.abs((kid.box[at] ?? 0) - (raw.box[at] ?? 0)) < 0.6);
+      if (kid.is !== "text" && exact && same(1) && same(3) && !clips) {
+        const { grows, pushed, loose } = common;
+        const saidBoth = kid.said.map((own, at) => (own === "set" ? own : common.said[at])) as [
+          Said,
+          Said,
+        ];
+        return [
+          {
+            ...kid,
+            grows,
+            pushed,
+            said: saidBoth,
+            opacity: kid.opacity * common.opacity,
+            ...(loose && { loose }),
+          },
+        ];
+      }
+    }
+    return [{ ...common, is: "box", look, kids }];
+  }
+
+  #kids(raw: RawBox, look: Look, room: Rect): Draft[] {
+    const kids: Draft[] = [];
+    const [before, after] = [`${raw.key}::before`, `${raw.key}::after`];
+    kids.push(...this.#pseudo(before));
+    let run: (RawText | RawBox)[] = [];
+    const whole = raw.kids.every((kid) => this.#isPlain(kid));
+    const flows = !/flex|grid/.test(look.of("display"));
+    const flush = () => {
+      const texts = run.flatMap((kid) => this.#texts(kid));
+      run = [];
+      if (whole || texts.every(({ lines }) => lines.length <= 1)) {
+        const text = this.#paragraph(texts, look, whole && flows ? room : undefined);
+        if (text) kids.push(text);
+        return;
+      }
+      // Text beside pictures and boxes, in several lines: a layer for each line.
+      for (const { key, lines, broken = [] } of texts) {
+        for (const [at, line] of lines.entries()) {
+          const text = broken[at];
+          const part = text && this.#paragraph([{ is: "text", key, text, lines: [line] }], look);
+          if (part) kids.push(part);
+        }
+      }
+    };
+    for (const kid of raw.kids) {
+      if (kid.is !== "text" && kid.is !== "box") continue;
+      if (this.#isPlain(kid)) run.push(kid);
+      else {
+        flush();
+        kids.push(...this.draft(kid as RawBox, false, this.#slots.get(raw.key)));
+      }
+    }
+    flush();
+    kids.push(...this.#pseudo(after));
+    return kids;
+  }
+
+  /** The words in a text field. */
+  #field(raw: RawBox, look: Look, room: Rect): Draft[] {
+    const { text, placeholder, width, height } = raw.field ?? {
+      ...{ text: "", placeholder: false, width: 0, height: 0 },
+    };
+    const [x, y, wide, high] = room;
+    const size = look.px("font-size");
+    const area = raw.tag === "textarea";
+    // Whatever the sheet says of the line, an <input> lays its words out in the font's own.
+    const own = raw.tag === "input" ? "normal" : look.of("line-height");
+    const line = own === "normal" ? height : Number.parseFloat(own) || size * 1.21;
+    const lines = area ? Math.max(1, Math.ceil(width / Math.max(1, wide))) : 1;
+    const top = area ? y : y + (high - line) / 2;
+    const long = Math.min(width, wide);
+    const align = look.of("text-align");
+    const start =
+      align === "center" ? x + (wide - long) / 2 : /right|end/.test(align) ? x + wide - long : x;
+    const rects = Array.from(
+      { length: lines },
+      (_, at): Rect => [start, top + at * line, long, line],
+    );
+    const draft = this.#paragraph(
+      [{ is: "text", key: raw.key, text, lines: rects }],
+      look,
+      room,
+      own,
+    );
+    if (!draft) return [];
+    const [run] = draft.runs;
+    const colour = placeholder ? this.look(`${raw.key}::placeholder`).colour("color") : undefined;
+    if (run && colour) run.fill = colour;
+    return [{ ...draft, said: ["full", "auto"], ...(!area && width > wide + 0.6 && { cut: 1 }) }];
+  }
+
+  /** The words that stand in an SVG. */
+  #label(raw: RawLabel): TextDraft | undefined {
+    if (raw.turned) this.#odd("turned text in a drawing");
+    const look = this.look(raw.key);
+    const run = this.#run(raw.key, raw.text);
+    const { line: _, ...rest } = run;
+    const fill = look.colour("fill");
+    const opacity = raw.within.reduce(
+      (all, key) => all * Number(this.look(key).of("opacity") || 1),
+      Number(look.of("opacity") || 1),
+    );
+    return {
+      is: "text",
+      name: this.#slots.get(raw.key) ?? "label",
+      box: raw.box,
+      ink: raw.box,
+      said: ["auto", "auto"],
+      grows: false,
+      pushed: NONE,
+      opacity,
+      lines: 1,
+      runs: [{ ...rest, size: run.size * raw.scale, ...(fill && { fill }) }],
+    };
+  }
+
+  #art(raw: RawBox, common: Common): Draft[] {
+    const [left, top, width, height] = raw.box;
+    if (width < 0.05 || height < 0.05) return [];
+    const parts: ArtDraft["parts"] = [];
+    for (const kid of raw.kids) {
+      if (kid.is === "shape") {
+        const vector = this.#vector(kid, left, top);
+        const before = parts.at(-1);
+        // Lines that are drawn alike are one layer: an icon is then one thing to colour.
+        const joined = vector && before && "kind" in before ? together(before, vector) : undefined;
+        if (joined) parts[parts.length - 1] = joined;
+        else if (vector) parts.push(vector);
+      } else if (kid.is === "label") {
+        const label = this.#label(kid);
+        if (label) parts.push(label);
+      } else if (kid.is === "box") {
+        parts.push(...this.draft(kid, false, raw.slot).filter((part) => part.is !== "art"));
+      }
+    }
+    if (parts.length === 0) return [];
+    const icon = /\blucide-([a-z\d-]+)/.exec(raw.classes ?? "")?.[1];
+    const name = icon ? `icon ${icon}` : (raw.slot ?? "drawing");
+    return [{ ...common, name, is: "art", parts, said: ["set", "set"] }];
+  }
+
+  #vector(shape: RawShape, left: number, top: number): KitVector | undefined {
+    const look = this.look(shape.key);
+    const [a, b, c, d, e, f] = shape.matrix;
+    const subpaths = moved(shape.data, [a, b, c, d, e - left, f - top]);
+    if (subpaths.length === 0) return undefined;
+    if (look.of("filter") !== "none") this.#odd("a filter");
+    if (look.of("mask-image") !== "none") this.#odd("a mask");
+    const { left: x, top: y, right, bottom } = boundsOf(subpaths);
+    const [width, height] = [right - x, bottom - y];
+    const box: Rect = [x + left, y + top, width, height];
+    const scale = Math.sqrt(Math.abs(a * d - b * c)) || 1;
+
+    const painted = (name: "fill" | "stroke") => {
+      const id = /^url\("?#([^")]+)"?\)/.exec(look.of(name))?.[1];
+      if (id !== undefined) {
+        const gradient = this.#reading.gradients[id];
+        // Its units are those of the drawing, which the page moves and stretches.
+        const paint =
+          gradient &&
+          svgGradient(gradient, (key) => this.look(key), [
+            (box[0] - e) / a,
+            (box[1] - f) / d,
+            width / a,
+            height / d,
+          ]);
+        if (!paint) this.#odd("a pattern or a round gradient in a drawing");
+        return paint;
+      }
+      const solid = look.colour(name);
+      const opacity = Number(look.of(`${name}-opacity`) || 1);
+      return solid && opacity > 0.001 ? look.thin(solid, opacity) : undefined;
+    };
+    // A straight line has no inside, though the browser gives it the black that every shape begins with.
+    const flat = width < 0.01 || height < 0.01;
+    const fill = flat ? undefined : painted("fill");
+    const line = painted("stroke");
+    const stretch = look.of("vector-effect") === "non-scaling-stroke" ? 1 : scale;
+    const pen = look.px("stroke-width") * stretch;
+    const drawn = line !== undefined && pen > 0;
+    if (!fill && !drawn) return undefined;
+    const opacity = shape.within.reduce(
+      (all, key) => all * Number(this.look(key).of("opacity") || 1),
+      Number(look.of("opacity") || 1),
+    );
+    const dashes = look.of("stroke-dasharray");
+    const cap = look.of("stroke-linecap");
+    const join = look.of("stroke-linejoin");
+    const rule = look.of("fill-rule") === "evenodd" ? "EVENODD" : "NONZERO";
+    // Only a line may stay open. A fill closes it, and then the line would close too.
+    const open = subpaths.some(({ closed }) => !closed);
+    if (fill && drawn && open) this.#odd("an open line with a fill");
+    const paths: KitPath[] = [
+      {
+        data: pathData(fill && open ? closeAll(subpaths) : subpaths, -x, -y),
+        rule: fill ? rule : "NONE",
+      },
+    ];
+    if (shape.clip) this.#clipped(shape.clip, box, drawn ? pen / 2 : 0);
+    return {
+      kind: "vector",
+      name: "shape",
+      ...{ x, y, width, height },
+      across: "FIXED",
+      down: "FIXED",
+      paths,
+      ...(opacity < 0.999 && { opacity }),
+      ...(fill && { fills: [fill] }),
+      ...(drawn && {
+        stroke: {
+          paint: line,
+          weight: pen,
+          align: "CENTER" as const,
+          cap:
+            cap === "round"
+              ? ("ROUND" as const)
+              : cap === "square"
+                ? ("SQUARE" as const)
+                : ("NONE" as const),
+          join:
+            join === "round"
+              ? ("ROUND" as const)
+              : join === "bevel"
+                ? ("BEVEL" as const)
+                : ("MITER" as const),
+          ...(dashes !== "none" &&
+            dashes !== "" && {
+              dash: dashes.split(/[\s,]+/).map((dash) => Number.parseFloat(dash) * stretch),
+            }),
+        },
+      }),
+    };
+  }
+
+  /** A clip that cuts nothing off is no matter. */
+  #clipped([x, y, width, height]: Rect, box: Rect, pen: number): void {
+    const inside =
+      box[0] - pen >= x - 1 &&
+      box[1] - pen >= y - 1 &&
+      box[0] + box[2] + pen <= x + width + 1 &&
+      box[1] + box[3] + pen <= y + height + 1;
+    if (!inside) this.#odd("a drawing that is cut off");
+  }
+}
+
+/** Two vectors as one, when they are drawn with the same pen and the same fill. */
+function together(a: KitVector, b: KitVector): KitVector | undefined {
+  const alike = (one: KitVector) => JSON.stringify([one.fills, one.stroke, one.opacity]);
+  if (alike(a) !== alike(b)) return undefined;
+  // A gradient runs across the box of its own shape.
+  if (
+    [...(a.fills ?? []), ...(a.stroke ? [a.stroke.paint] : [])].some(({ kind }) => kind !== "solid")
+  )
+    return undefined;
+  // What is see-through shows where two shapes lie over one another.
+  if (a.opacity !== undefined || (a.fills && a.paths.length > 0)) return undefined;
+  const [x, y] = [Math.min(a.x, b.x), Math.min(a.y, b.y)];
+  const width = Math.max(a.x + a.width, b.x + b.width) - x;
+  const height = Math.max(a.y + a.height, b.y + b.height) - y;
+  const shift = (one: KitVector) =>
+    one.paths.map(({ data, rule }) => ({
+      rule,
+      data: pathData(moved(data, [1, 0, 0, 1, one.x - x, one.y - y])),
+    }));
+  return { ...a, x, y, width, height, paths: [...shift(a), ...shift(b)] };
+}

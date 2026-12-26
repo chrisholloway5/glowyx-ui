@@ -1,0 +1,823 @@
+/**
+ * The second half of the way from a page to layers: lays a draft out with Figma's auto layout. Where
+ * things lie decides, not how the sheet got them there: a flex row, a grid of one line and words beside
+ * an icon are all a row. The sheet is asked only for what a place can't say: whether a width was set,
+ * follows from the content, or takes what room there is.
+ *
+ * Whatever comes out is tried in the stand-in (scripts/figma/try.ts). A frame whose children would lie
+ * elsewhere there keeps them where they are instead, without auto layout.
+ */
+import type {
+  Hold,
+  KitFrame,
+  KitLayout,
+  KitNode,
+  KitRect,
+  KitShadow,
+  KitStroke,
+  KitText,
+  Sizing,
+} from "../../apps/figma/src/kit.ts";
+import type { ArtDraft, Axis, BoxDraft, Draft, Drafter, Said, TextDraft } from "./draft.ts";
+import { union } from "./draft.ts";
+import type { Rect } from "./page/read.ts";
+import type { Look } from "./paints.ts";
+
+/** Less than anybody sees, and more than rounding makes. */
+const NEAR = 0.6;
+/** A corner that is always round. */
+const ROUND = 9999;
+const near = (a: number, b: number, off = NEAR) => Math.abs(a - b) <= off;
+const round = (x: number) => Math.round(x * 100) / 100 + 0;
+
+const start = (box: Rect, axis: Axis) => box[axis];
+const size = (box: Rect, axis: Axis) => box[axis === 0 ? 2 : 3];
+const end = (box: Rect, axis: Axis) => start(box, axis) + size(box, axis);
+
+/** Several things that belong together: a line of a grid, or what is closer to one another than to the rest. */
+interface Group {
+  is: "group";
+  name: string;
+  box: Rect;
+  said: readonly [Said, Said];
+  grows: boolean;
+  pushed: readonly [boolean, boolean, boolean, boolean];
+  loose?: undefined;
+  opacity: number;
+  row: Row;
+}
+type Item = Draft | Group;
+
+/** What a frame does with its children: a row or a column of them. */
+interface Row {
+  axis: Axis;
+  gap: number;
+  gapVariable?: string;
+  main: KitLayout["main"];
+  /** Room before the first and after the last, beyond the padding. */
+  before: number;
+  after: number;
+  items: Item[];
+}
+
+interface Hints {
+  axis?: Axis;
+  /** The gap the sheet asks for. */
+  gap: number;
+  gapVariable?: string;
+  /** Whether what is left over is put between the children. */
+  between: boolean;
+  /** Whether the children share the room, as the cells of a grid do. */
+  cells: boolean;
+}
+
+/** The way along which things lie one behind the other, if there is one. */
+function wayOf(items: readonly Item[], wanted?: Axis): Axis | undefined {
+  if (items.length < 2) return wanted ?? 0;
+  const follows = (axis: Axis) => {
+    const sorted = [...items].sort((a, b) => start(a.box, axis) - start(b.box, axis));
+    return sorted.every((item, at) => {
+      const before = sorted[at - 1];
+      // The sheet may pull things over one another, such as a pile of pictures.
+      const slack = axis === wanted ? size(item.box, axis) : 0;
+      return !before || start(item.box, axis) >= end(before.box, axis) - NEAR - slack;
+    });
+  };
+  const ways = ([wanted, 1, 0] as const).filter((axis) => axis !== undefined);
+  return ways.find(follows);
+}
+
+/** Lines of things that lie beside one another. */
+function linesOf(items: readonly Item[]): Item[][] | undefined {
+  const sorted = [...items].sort((a, b) => start(a.box, 1) - start(b.box, 1));
+  const lines: { items: Item[]; bottom: number }[] = [];
+  for (const item of sorted) {
+    const line = lines.at(-1);
+    if (line && start(item.box, 1) < line.bottom - NEAR) {
+      line.items.push(item);
+      line.bottom = Math.max(line.bottom, end(item.box, 1));
+    } else lines.push({ items: [item], bottom: end(item.box, 1) });
+  }
+  if (lines.length < 2 || lines.some(({ items }) => wayOf(items, 0) !== 0)) return undefined;
+  return lines.map(({ items }) => items);
+}
+
+function groupOf(items: Item[], row: Row, name: string): Group {
+  return {
+    is: "group",
+    name,
+    box: union(items.map(({ box }) => box)),
+    said: ["auto", "auto"],
+    grows: items.some(({ grows }) => grows),
+    pushed: [
+      items[0]?.pushed[0] ?? false,
+      items.at(-1)?.pushed[1] ?? false,
+      items.at(-1)?.pushed[2] ?? false,
+      items[0]?.pushed[3] ?? false,
+    ],
+    opacity: 1,
+    row,
+  };
+}
+
+/** Puts things in a row, or gives up when they lie across one another. */
+function rowOf(items: readonly Item[], hints: Hints, room: Rect): Row | undefined {
+  const axis = wayOf(items, hints.axis);
+  if (axis === undefined) {
+    const lines = linesOf(items);
+    if (!lines) return undefined;
+    const groups = lines.map((line): Item => {
+      const [only] = line;
+      if (line.length === 1 && only) return only;
+      const row = rowOf(line, { ...hints, axis: 0 }, union(line.map(({ box }) => box))) as Row;
+      return groupOf(line, row, "row");
+    });
+    return rowOf(groups, { ...hints, axis: 1 }, room);
+  }
+  const sorted = [...items].sort((a, b) => start(a.box, axis) - start(b.box, axis));
+  const gapsOf = (list: readonly Item[]) =>
+    list.slice(1).map((item, at) => start(item.box, axis) - end((list[at] as Item).box, axis));
+  const same = (gaps: readonly number[]) =>
+    gaps.every((gap) => near(gap, gaps[0] ?? 0, 0.3)) || gaps.every((gap) => near(gap, hints.gap));
+
+  let list = sorted;
+  let gaps = gapsOf(list);
+  if (!same(gaps)) {
+    // Unequal gaps: what is closer together becomes a group of its own, until the gaps are equal.
+    const most = Math.max(...gaps);
+    const parts: Item[][] = [[]];
+    list.forEach((item, at) => {
+      if (at > 0 && near(gaps[at - 1] ?? 0, most, 0.3)) parts.push([]);
+      parts.at(-1)?.push(item);
+    });
+    list = parts.map((part) => {
+      const [only] = part;
+      if (part.length === 1 && only) return only;
+      const row = rowOf(part, { ...hints, axis }, union(part.map(({ box }) => box))) as Row;
+      return groupOf(part, row, "group");
+    });
+    gaps = gapsOf(list);
+  }
+  const gap = gaps.length > 0 ? gaps.reduce((sum, each) => sum + each, 0) / gaps.length : hints.gap;
+  const [first, last] = [list[0], list.at(-1)];
+  const before = first ? start(first.box, axis) - start(room, axis) : 0;
+  const after = last ? end(room, axis) - end(last.box, axis) : 0;
+  const stretched =
+    list.length > 1 &&
+    near(before, 0) &&
+    near(after, 0) &&
+    gap > hints.gap + NEAR &&
+    (hints.between ||
+      list.some(({ pushed }, at) =>
+        axis === 0
+          ? (at > 0 && pushed[3]) || (at < list.length - 1 && pushed[1])
+          : (at > 0 && pushed[0]) || (at < list.length - 1 && pushed[2]),
+      ));
+  const row = { axis, items: list };
+  if (stretched) return { ...row, gap: hints.gap, main: "SPACE_BETWEEN", before: 0, after: 0 };
+  const asked = near(gap, hints.gap) && list.length > 1;
+  const spacing = {
+    gap: asked ? hints.gap : gap,
+    ...(asked && hints.gapVariable && { gapVariable: hints.gapVariable }),
+  };
+  if (before > NEAR && near(before, after, 1))
+    return { ...row, ...spacing, main: "CENTER", before: 0, after: 0 };
+  if (before > NEAR && near(after, 0))
+    return { ...row, ...spacing, main: "MAX", before: 0, after: 0 };
+  return { ...row, ...spacing, main: "MIN", before: near(before, 0) ? 0 : before, after };
+}
+
+/** Whether something of a layer shows outside the frame it is in: itself, what it holds, a line around it or its shadow. */
+function pokesOut(node: KitNode, width: number, height: number, dx = 0, dy = 0): boolean {
+  if (node.kind === "frame" && !node.clips) {
+    const [x, y] = [dx + node.x, dy + node.y];
+    if (node.children.some((child) => pokesOut(child, width, height, x, y))) return true;
+  }
+  const line =
+    "stroke" in node && node.stroke?.align === "OUTSIDE" ? Number(node.stroke.weight) : 0;
+  const shadows = ("shadows" in node && node.shadows) || [];
+  const reach = (side: "x" | "y", way: 1 | -1) =>
+    Math.max(
+      line,
+      ...shadows.map((one) => (one.inner ? 0 : one.blur + one.spread + way * one[side])),
+    );
+  return (
+    dx + node.x - reach("x", -1) < -0.5 ||
+    dy + node.y - reach("y", -1) < -0.5 ||
+    dx + node.x + node.width + reach("x", 1) > width + 0.5 ||
+    dy + node.y + node.height + reach("y", 1) > height + 0.5
+  );
+}
+
+const isFlex = (look: Look) => /flex/.test(look.of("display"));
+const isGrid = (look: Look) => /grid/.test(look.of("display"));
+
+function hintsOf(look: Look): Hints {
+  if (!isFlex(look) && !isGrid(look)) return { gap: 0, between: false, cells: false };
+  const axis: Axis | undefined = isGrid(look)
+    ? undefined
+    : look.of("flex-direction").startsWith("column")
+      ? 1
+      : 0;
+  const name = axis === 0 ? "column-gap" : "row-gap";
+  const gapVariable = look.length(name);
+  return {
+    ...(axis !== undefined && { axis }),
+    gap: look.px(name),
+    ...(gapVariable && { gapVariable }),
+    between: look.of("justify-content") === "space-between",
+    cells: isGrid(look),
+  };
+}
+
+export class Placer {
+  readonly #drafter: Drafter;
+  readonly #odd: (what: string) => void;
+  /** What each thing would be as wide or as high as, if only its content counted. */
+  readonly #natural = new Map<Item, readonly [number | null, number | null]>();
+  readonly #rows = new Map<BoxDraft, Row | undefined>();
+
+  constructor(drafter: Drafter, odd: (what: string) => void) {
+    this.#drafter = drafter;
+    this.#odd = odd;
+  }
+
+  #flow(box: BoxDraft): Draft[] {
+    return box.kids.filter(({ loose }) => !loose);
+  }
+
+  #row(box: BoxDraft): Row | undefined {
+    if (box.cuts) return undefined;
+    if (!this.#rows.has(box)) {
+      const items = this.#flow(box);
+      const room = this.#drafter.room(box.look, box.box);
+      const row = items.length > 0 ? rowOf(items, hintsOf(box.look), room) : undefined;
+      // One that is scrolled begins before its frame does, and no layout of Figma's does that.
+      this.#rows.set(box, row && row.before > -NEAR ? row : undefined);
+    }
+    return this.#rows.get(box);
+  }
+
+  /** The size that the content alone gives, or null when something else has to give it. */
+  #content(item: Item): readonly [number | null, number | null] {
+    const known = this.#natural.get(item);
+    if (known) return known;
+    let found: readonly [number | null, number | null];
+    if (item.is === "text") {
+      found = [item.lines === 1 && !item.cut ? item.ink[2] : null, item.ink[3]];
+    } else if (item.is === "art") {
+      found = [item.box[2], item.box[3]];
+    } else {
+      const row = item.is === "group" ? item.row : this.#row(item);
+      if (!row) found = [item.box[2], item.box[3]];
+      else {
+        const edges = [0, 1].map((axis) =>
+          item.is === "group"
+            ? 0
+            : size(item.box, axis as Axis) -
+              size(this.#drafter.room(item.look, item.box), axis as Axis),
+        );
+        const along = ([0, 1] as const).map((axis): number | null => {
+          const own = row.items.map((child) => this.#own(child, axis));
+          const edge = edges[axis] ?? 0;
+          if (axis === row.axis) {
+            if (row.main === "SPACE_BETWEEN" || own.includes(null)) return null;
+            const sum = (own as number[]).reduce((all, each) => all + each, 0);
+            return edge + row.before + sum + row.gap * (row.items.length - 1);
+          }
+          const known = own.filter((each) => each !== null);
+          return known.length === 0 ? null : edge + Math.max(...known);
+        });
+        found = [along[0] ?? null, along[1] ?? null];
+      }
+    }
+    this.#natural.set(item, found);
+    return found;
+  }
+
+  /** What an item gives its parent to hug: a set size as it is, else the size of its content. */
+  #own(item: Item, axis: Axis): number | null {
+    if (item.said[axis] === "set") return size(item.box, axis);
+    return this.#content(item)[axis];
+  }
+
+  /** Whether a frame is just as large as its content makes it. */
+  hugs(item: Item, axis: Axis): boolean {
+    if (item.said[axis] === "set" || item.is === "art") return false;
+    if (item.is === "box" && !this.#row(item)) return false;
+    const content = this.#content(item)[axis];
+    return content !== null && near(content, size(item.box, axis));
+  }
+
+  /** Whether something in a frame takes all the room there is, one way or the other. */
+  #stretches(item: Item, axis: Axis): boolean {
+    const row = item.is === "group" ? item.row : item.is === "box" ? this.#row(item) : undefined;
+    if (!row || axis === row.axis) return false;
+    const room = item.is === "box" ? this.#drafter.room(item.look, item.box) : item.box;
+    return row.items.some(
+      (child) =>
+        child.is !== "text" &&
+        child.said[axis] !== "set" &&
+        near(size(child.box, axis), size(room, axis)) &&
+        (!this.hugs(child, axis) || this.#stretches(child, axis)),
+    );
+  }
+
+  /**
+   * How a frame that nothing stretches gets its length. In Figma a frame can't take its size from its
+   * children while they take theirs from it, as CSS lets them: a menu is as wide as its longest line,
+   * and all lines as wide as the menu. Such a frame gets the size it had, and its children fill it.
+   */
+  #alone(item: Item, axis: Axis): Sizing {
+    return this.hugs(item, axis) && !this.#stretches(item, axis) ? "HUG" : "FIXED";
+  }
+
+  /** The outermost frame of a component. */
+  root(draft: BoxDraft): KitFrame {
+    const sizing = ([0, 1] as const).map((axis) => this.#alone(draft, axis));
+    const box = this.#box(draft, sizing as [Sizing, Sizing], draft.box);
+    // A component is a frame, also when it is only a line or a plate.
+    return box.kind === "rect" ? { ...box, kind: "frame", children: [] } : box;
+  }
+
+  #node(item: Item, sizing: readonly [Sizing, Sizing], from: Rect): KitNode[] {
+    if (item.is === "text") return [this.#text(item, sizing, from)];
+    if (item.is === "art") return [this.#art(item, sizing, from)];
+    if (item.is === "group") return [this.#group(item, sizing, from)];
+    return [this.#box(item, sizing, from)];
+  }
+
+  #base(
+    item: { name: string; box: Rect; opacity: number },
+    sizing: readonly [Sizing, Sizing],
+    from: Rect,
+  ) {
+    const [x, y, width, height] = item.box;
+    return {
+      name: item.name,
+      x: round(x - from[0]),
+      y: round(y - from[1]),
+      width: round(width),
+      height: round(height),
+      across: sizing[0],
+      down: sizing[1],
+      ...(item.opacity < 0.999 && { opacity: round(item.opacity) }),
+    };
+  }
+
+  #text(item: TextDraft, sizing: readonly [Sizing, Sizing], from: Rect): KitText {
+    const { runs, align, lines, cut } = item;
+    return {
+      kind: "text",
+      ...this.#base({ ...item, box: sizing[0] === "HUG" ? item.ink : item.box }, sizing, from),
+      runs,
+      lines,
+      ...(align && { align }),
+      ...(cut && { cut }),
+    };
+  }
+
+  #art(item: ArtDraft, sizing: readonly [Sizing, Sizing], from: Rect): KitFrame {
+    const [left, top, width, height] = item.box;
+    const children = item.parts.flatMap((part): KitNode[] => {
+      if ("kind" in part) {
+        const hold = ["SCALE", "SCALE"] as const;
+        const { x, y } = part;
+        return [
+          {
+            ...part,
+            x: round(x),
+            y: round(y),
+            width: round(part.width),
+            height: round(part.height),
+            hold,
+          },
+        ];
+      }
+      if (part.is === "text") return [this.#text(part, ["HUG", "HUG"], item.box)];
+      return this.#node(part, ["FIXED", "FIXED"], item.box);
+    });
+    // Whatever draws over the edge of an svg is shown, as the library lets it.
+    const inside = children.every(
+      (child) =>
+        child.x > -1 &&
+        child.y > -1 &&
+        child.x + child.width < width + 1 &&
+        child.y + child.height < height + 1,
+    );
+    if (!inside && item.look?.of("overflow-x") !== "visible")
+      this.#odd("a drawing that is cut off");
+    return {
+      kind: "frame",
+      ...this.#base({ ...item, box: [left, top, width, height] }, sizing, from),
+      children,
+    };
+  }
+
+  /** How a child gets its length along one side of its parent. */
+  #sizing(item: Item, axis: Axis, main: boolean, parent: Sizing, room: Rect): Sizing {
+    if (item.is === "text" && axis === 1) return "HUG";
+    if (item.said[axis] === "set") return "FIXED";
+    const spans =
+      near(start(item.box, axis), start(room, axis)) && near(end(item.box, axis), end(room, axis));
+    const hugs =
+      item.is === "text"
+        ? item.lines === 1 && !item.cut && (!main || near(item.ink[2], item.box[2]))
+        : this.#alone(item, axis) === "HUG";
+    if (main) {
+      const wants = item.grows || item.said[axis] === "full";
+      if (wants && parent !== "HUG") return "FILL";
+      return hugs ? "HUG" : "FIXED";
+    }
+    // As large as its content and as large as the room: what the sheet stretches goes on filling it.
+    if (spans && parent !== "HUG") return "FILL";
+    return hugs ? "HUG" : "FIXED";
+  }
+
+  #children(row: Row, sizing: readonly [Sizing, Sizing], room: Rect, from: Rect) {
+    const { axis, items } = row;
+    const across = (1 - axis) as Axis;
+    const parent = (which: Axis) => sizing[which];
+    const chosen = items.map((item) => {
+      const both = ([0, 1] as const).map((which) =>
+        this.#sizing(item, which, which === axis, parent(which), room),
+      ) as [Sizing, Sizing];
+      return { item, both };
+    });
+    // Those that fill share the room equally in Figma. Where they don't here, they keep their sizes.
+    const fill = chosen.filter(({ both }) => both[axis] === "FILL");
+    const [first] = fill;
+    if (
+      first &&
+      !fill.every(({ item }) => near(size(item.box, axis), size(first.item.box, axis), 1))
+    )
+      for (const { item, both } of fill) both[axis] = this.#alone(item, axis);
+
+    const shown = (item: Item, both: readonly [Sizing, Sizing]) =>
+      item.is === "text" && both[0] === "HUG" ? item.ink : item.box;
+    const free = chosen.filter(({ both }) => both[across] !== "FILL");
+    const offs = (box: Rect) => ({
+      before: start(box, across) - start(room, across),
+      after: end(room, across) - end(box, across),
+    });
+    const fits: Record<KitLayout["cross"], (box: Rect) => boolean> = {
+      MIN: (box) => near(offs(box).before, 0),
+      CENTER: (box) => near(offs(box).before, offs(box).after, 1.05),
+      MAX: (box) => near(offs(box).after, 0),
+    };
+    const score = (cross: KitLayout["cross"]) =>
+      free.filter(({ item, both }) => fits[cross](shown(item, both))).length;
+    const [cross] = (["MIN", "CENTER", "MAX"] as const)
+      .map((cross) => [cross, score(cross)] as const)
+      .sort((a, b) => b[1] - a[1])[0] as [KitLayout["cross"], number];
+    const children = chosen.flatMap(({ item, both }) => {
+      const box = shown(item, both);
+      if (both[across] === "FILL" || fits[cross](box)) return this.#node(item, both, from);
+      return [this.#aside(item, both, { across, room, from, parent: parent(across) })];
+    });
+    return { cross, children };
+  }
+
+  /** A child that lies elsewhere than its neighbours, in a frame that holds it there: Figma lines all children up alike. */
+  #aside(
+    item: Item,
+    both: [Sizing, Sizing],
+    { across, room, from, parent }: { across: Axis; room: Rect; from: Rect; parent: Sizing },
+  ): KitFrame {
+    const shown = item.is === "text" && both[0] === "HUG" ? item.ink : item.box;
+    const box = [...shown] as [number, number, number, number];
+    box[across] = start(room, across);
+    box[across === 0 ? 2 : 3] = size(room, across);
+    const before = Math.max(0, start(shown, across) - start(room, across));
+    const after = Math.max(0, end(room, across) - end(shown, across));
+    const late = after < NEAR;
+    const middle = near(before, after, 1.05);
+    const main = middle ? "CENTER" : late ? "MAX" : "MIN";
+    const lead = main === "MIN" ? before : 0;
+    const sizing: [Sizing, Sizing] = [...both];
+    sizing[across] = parent === "HUG" ? "FIXED" : "FILL";
+    const along = (1 - across) as Axis;
+    // What fills its room goes on filling this frame.
+    const inner = [...both] as [Sizing, Sizing];
+    if (both[along] === "FIXED") sizing[along] = "HUG";
+    return {
+      kind: "frame",
+      ...this.#base({ name: "place", box, opacity: 1 }, sizing, from),
+      layout: {
+        direction: across === 0 ? "HORIZONTAL" : "VERTICAL",
+        gap: 0,
+        padding: across === 0 ? [0, 0, 0, round(lead)] : [round(lead), 0, 0, 0],
+        main,
+        cross: "MIN",
+      },
+      children: this.#node(item, inner, box),
+    };
+  }
+
+  #group(item: Group, sizing: readonly [Sizing, Sizing], from: Rect): KitFrame {
+    const { row, box } = item;
+    const { cross, children } = this.#children(row, sizing, box, box);
+    return {
+      kind: "frame",
+      ...this.#base(item, sizing, from),
+      ...(row.gapVariable && { bound: { itemSpacing: row.gapVariable } }),
+      layout: {
+        direction: row.axis === 0 ? "HORIZONTAL" : "VERTICAL",
+        gap: round(row.gap),
+        padding: [0, 0, 0, 0],
+        main: row.main,
+        cross,
+      },
+      children,
+    };
+  }
+
+  #box(item: BoxDraft, sizing: readonly [Sizing, Sizing], from: Rect): KitFrame | KitRect {
+    const { look, box } = item;
+    if (item.cuts) return this.#pane(item, sizing, from);
+    const [, , width, height] = box;
+    const fills = item.image
+      ? [
+          ...look.fills(box, this.#odd),
+          {
+            kind: "image" as const,
+            picture: item.image,
+            fit: look.of("object-fit") === "contain" ? ("FIT" as const) : ("FILL" as const),
+          },
+        ]
+      : look.fills(box, this.#odd);
+    let stroke = look.border(box, this.#odd);
+    const { soft, rings, style } = look.shadows();
+    const radius = (["top-left", "top-right", "bottom-right", "bottom-left"] as const).map(
+      (corner) =>
+        // Tailwind's endless corner is a number that nobody could read.
+        round(Math.min(ROUND, look.px(`border-${corner}-radius`))),
+    ) as [number, number, number, number];
+    const bound: Record<string, string> = {};
+    const bind = (field: string, variable: string | undefined) => {
+      if (variable) bound[field] = variable;
+    };
+    const cornerFields = [
+      "topLeftRadius",
+      "topRightRadius",
+      "bottomRightRadius",
+      "bottomLeftRadius",
+    ];
+    (["top-left", "top-right", "bottom-right", "bottom-left"] as const).forEach((corner, at) => {
+      if (radius[at]) bind(cornerFields[at] as string, look.length(`border-${corner}-radius`));
+    });
+    if (item.said[0] === "set" && sizing[0] === "FIXED") bind("width", look.length("width"));
+    if (item.said[1] === "set" && sizing[1] === "FIXED") bind("height", look.length("height"));
+    if (stroke) {
+      const names = ["top", "right", "bottom", "left"] as const;
+      const fields = [
+        "strokeTopWeight",
+        "strokeRightWeight",
+        "strokeBottomWeight",
+        "strokeLeftWeight",
+      ];
+      const weights = typeof stroke.weight === "number" ? undefined : stroke.weight;
+      if (!weights) bind("strokeWeight", look.length("border-top-width", true));
+      else
+        names.forEach((side, at) => {
+          if (weights[at]) bind(fields[at] as string, look.length(`border-${side}-width`, true));
+        });
+    }
+
+    const clips = look.of("overflow-x") !== "visible";
+    // One inside that is as thick as the box covers it whole: a tint, which CSS paints under the words.
+    const covers = ({ inner, spread }: KitShadow) => inner && spread * 2 >= Math.min(width, height);
+    for (const { color, variable } of rings.filter(covers).reverse())
+      fills.push({ kind: "solid", color, ...(variable && { variable }) });
+    const lines = rings.filter((ring) => !covers(ring));
+    const extra = this.#rings(look, lines, box, radius, stroke !== undefined, clips);
+    stroke ??= extra.stroke;
+    const blur = /blur\(([\d.]+)px\)/.exec(look.of("backdrop-filter"))?.[1];
+    const row = this.#row(item);
+    const base = this.#base(item, sizing, from);
+    const paint = {
+      ...(fills.length > 0 && { fills }),
+      ...(stroke && { stroke }),
+      ...(radius.some((corner) => corner > 0) && { radius }),
+      ...(soft.length > 0 && { shadows: soft }),
+      ...(style && { shadowStyle: style }),
+      // CSS gives the width of the blur's bell, Figma twice that, as both do for a shadow.
+      ...(blur && Number(blur) > 0 && { backdrop: 2 * Number(blur) }),
+    };
+    const loose = item.kids.filter((kid) => kid.loose);
+    if (item.kids.length === 0 && extra.layers.length === 0)
+      return { kind: "rect", ...base, ...paint, ...(Object.keys(bound).length > 0 && { bound }) };
+
+    const room = this.#drafter.room(look, box);
+    let layout: KitLayout | undefined;
+    let flow: KitNode[] = [];
+    if (row) {
+      const placed = this.#children(row, sizing, room, box);
+      flow = placed.children;
+      const padding = [0, 0, 0, 0] as [number, number, number, number];
+      const fields = ["paddingTop", "paddingRight", "paddingBottom", "paddingLeft"];
+      const edge = stroke?.align === "INSIDE" ? stroke.weight : 0;
+      (["top", "right", "bottom", "left"] as const).forEach((name, at) => {
+        padding[at] = look.px(`padding-${name}`);
+        if (padding[at]) bind(fields[at] as string, look.length(`padding-${name}`));
+        // A side of the border without a colour isn't drawn beside the others, and is room all the same.
+        const drawn = typeof edge === "number" ? edge : (edge[at] ?? 0);
+        const line =
+          look.of(`border-${name}-style`) === "none" ? 0 : look.px(`border-${name}-width`);
+        if (line > drawn) {
+          padding[at] += line - drawn;
+          delete bound[fields[at] as string];
+        }
+      });
+      if (row.before) {
+        padding[row.axis === 0 ? 3 : 0] += row.before;
+        delete bound[row.axis === 0 ? "paddingLeft" : "paddingTop"];
+      }
+      bind("itemSpacing", row.gapVariable);
+      layout = {
+        direction: row.axis === 0 ? "HORIZONTAL" : "VERTICAL",
+        gap: round(row.gap),
+        padding: padding.map(round) as [number, number, number, number],
+        main: row.main,
+        cross: placed.cross,
+      };
+    } else {
+      flow = this.#flow(item).flatMap((kid) => this.#fixed(kid, box));
+    }
+    const above = loose.filter((kid) => !kid.loose?.under).flatMap((kid) => this.#loose(kid, box));
+    const under = loose.filter((kid) => kid.loose?.under).flatMap((kid) => this.#loose(kid, box));
+    const content = [...under, ...flow, ...above];
+    // Only where something would be cut off: a frame that cuts hides the rings around it too.
+    const cuts = clips && content.some((child) => pokesOut(child, width, height));
+    const frame: KitFrame = {
+      kind: "frame",
+      ...base,
+      ...paint,
+      ...(cuts && { clips: true as const }),
+      ...(layout && { layout }),
+      ...(Object.keys(bound).length > 0 && { bound }),
+      children: cuts ? content : [...content, ...extra.layers],
+    };
+    const whole =
+      soft.some(({ spread }) => spread !== 0) && !(cuts && fills.length > 0)
+        ? this.#surfaced(frame)
+        : frame;
+    return cuts && extra.layers.length > 0 ? this.#ringed(whole, extra.layers) : whole;
+  }
+
+  /** A frame that cuts off what lies outside it, in one that doesn't and has its rings. */
+  #ringed(frame: KitFrame, rings: readonly KitRect[]): KitFrame {
+    const { name, x, y, width, height, across, down, opacity, ...rest } = frame;
+    const inner = (sizing: Sizing) => (sizing === "HUG" ? "HUG" : "FILL");
+    return {
+      kind: "frame",
+      ...{ name, x, y, width, height, across, down },
+      ...(opacity !== undefined && { opacity }),
+      layout: { direction: "HORIZONTAL", gap: 0, padding: [0, 0, 0, 0], main: "MIN", cross: "MIN" },
+      children: [
+        {
+          ...rest,
+          ...{ name: "content", x: 0, y: 0, width, height },
+          across: inner(across),
+          down: inner(down),
+        },
+        ...rings,
+      ],
+    };
+  }
+
+  /** A frame that only hides what of its content lies outside it. */
+  #pane(item: BoxDraft, sizing: readonly [Sizing, Sizing], from: Rect): KitFrame {
+    return {
+      kind: "frame",
+      ...this.#base(item, sizing, from),
+      clips: true,
+      children: item.kids.flatMap((kid) => this.#loose(kid, item.box)),
+    };
+  }
+
+  /**
+   * In Figma the shadow of a frame can only be wider or narrower than the frame when it has a fill and
+   * cuts off what lies outside. Where nothing lies outside, cutting is no matter. Else the fill and the
+   * shadow go to a rectangle under everything.
+   */
+  #surfaced(frame: KitFrame): KitFrame {
+    const { fills, radius, shadows, shadowStyle, backdrop, bound = {}, ...rest } = frame;
+    if (!fills) {
+      this.#odd("a shadow without a surface");
+      return { ...rest, ...(radius && { radius }), bound };
+    }
+    const { width, height } = frame;
+    if (!frame.children.some((child) => pokesOut(child, width, height)))
+      return { ...frame, clips: true };
+    const corners = Object.entries(bound).filter(([field]) => field.endsWith("Radius"));
+    const surface: KitRect = {
+      kind: "rect",
+      name: "surface",
+      ...{ x: 0, y: 0, width, height },
+      across: "FIXED",
+      down: "FIXED",
+      loose: true,
+      hold: ["STRETCH", "STRETCH"],
+      fills,
+      ...(radius && { radius }),
+      ...(shadows && { shadows }),
+      ...(shadowStyle && { shadowStyle }),
+      ...(backdrop && { backdrop }),
+      ...(corners.length > 0 && { bound: Object.fromEntries(corners) }),
+    };
+    return {
+      ...rest,
+      ...(radius && { radius }),
+      ...(Object.keys(bound).length > 0 && { bound }),
+      children: [surface, ...frame.children],
+    };
+  }
+
+  /** A child of a frame without auto layout. */
+  #fixed(item: Draft, from: Rect): KitNode[] {
+    const sizing = ([0, 1] as const).map(
+      (axis): Sizing =>
+        item.is === "text"
+          ? axis === 1 || (item.lines === 1 && !item.cut)
+            ? "HUG"
+            : "FIXED"
+          : this.#alone(item, axis),
+    ) as [Sizing, Sizing];
+    return this.#node(item, sizing, from);
+  }
+
+  #loose(item: Draft, parent: Rect): KitNode[] {
+    const hold = ([0, 1] as const).map((axis): Hold => {
+      const before = start(item.box, axis) - start(parent, axis);
+      const after = end(parent, axis) - end(item.box, axis);
+      if (near(before, after, 1) && size(item.box, axis) >= size(parent, axis) * 0.8)
+        return "STRETCH";
+      if (near(before, after, 1)) return "CENTER";
+      return after < before ? "MAX" : "MIN";
+    }) as [Hold, Hold];
+    return this.#fixed(item, parent).map((node) => ({ ...node, loose: true as const, hold }));
+  }
+
+  /**
+   * Rings: shadows without a blur that are only wider than the box, and outlines. In Figma they are lines
+   * outside the box, for a shadow there can't be wider than a frame without a fill.
+   */
+  #rings(
+    look: Look,
+    rings: readonly KitShadow[],
+    [, , width, height]: Rect,
+    radius: readonly [number, number, number, number],
+    hasStroke: boolean,
+    clips: boolean,
+  ): { stroke?: KitStroke; layers: KitRect[] } {
+    const layers: KitRect[] = [];
+    let stroke: KitStroke | undefined;
+    const least = Math.min(width, height);
+    const add = (
+      off: number,
+      weight: number,
+      paint: KitStroke["paint"],
+      align: "INSIDE" | "OUTSIDE",
+    ) => {
+      const line: KitStroke = { paint, weight, align };
+      if (off === 0 && !hasStroke && !stroke && (align === "OUTSIDE" || clips)) {
+        stroke = line;
+        return;
+      }
+      const corner = (own: number) => (own > 0 ? round(Math.min(own, least / 2) + off) : 0);
+      layers.push({
+        kind: "rect",
+        name: "ring",
+        x: round(-off),
+        y: round(-off),
+        width: round(width + 2 * off),
+        height: round(height + 2 * off),
+        across: "FIXED",
+        down: "FIXED",
+        loose: true,
+        hold: ["STRETCH", "STRETCH"],
+        ...(radius.some((own) => own > 0) && {
+          radius: radius.map(corner) as [number, number, number, number],
+        }),
+        stroke: line,
+      });
+    };
+    let covered = 0;
+    for (const { inner, spread, color, variable } of rings) {
+      const paint = { kind: "solid" as const, color, ...(variable && { variable }) };
+      if (inner) {
+        add(0, spread, paint, "INSIDE");
+        continue;
+      }
+      if (spread <= covered + 0.01) continue;
+      add(covered, spread - covered, paint, "OUTSIDE");
+      covered = spread;
+    }
+    if (look.of("outline-style") !== "none" && look.px("outline-width") > 0) {
+      const paint = look.colour("outline-color");
+      if (paint) add(look.px("outline-offset"), look.px("outline-width"), paint, "OUTSIDE");
+    }
+    return { ...(stroke && { stroke }), layers };
+  }
+}
