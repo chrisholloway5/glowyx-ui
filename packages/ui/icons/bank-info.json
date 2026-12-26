@@ -1,0 +1,14 @@
+{
+  "id": "bank-info",
+  "title": "Bank with info",
+  "category": "payments",
+  "tags": [
+    "about bank",
+    "bank details",
+    "bank information",
+    "more about bank",
+    "about financial institution",
+    "financial institution details"
+  ],
+  "shapes": [{ "part": "bank" }, { "part": "badge-info" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "bank-trend",
+  "title": "Bank with line going up",
+  "category": "payments",
+  "tags": [
+    "bank growth",
+    "rising bank",
+    "bank trend",
+    "bank performance",
+    "financial institution growth",
+    "rising financial institution"
+  ],
+  "shapes": [{ "part": "bank" }, { "part": "badge-trend" }]
+}

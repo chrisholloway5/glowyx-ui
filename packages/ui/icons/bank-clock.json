@@ -1,0 +1,14 @@
+{
+  "id": "bank-clock",
+  "title": "Bank with clock",
+  "category": "payments",
+  "tags": [
+    "bank history",
+    "recent bank",
+    "scheduled bank",
+    "bank time",
+    "financial institution history",
+    "recent financial institution"
+  ],
+  "shapes": [{ "part": "bank" }, { "part": "badge-clock" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "bank-chart",
+  "title": "Bank with bars",
+  "category": "payments",
+  "tags": [
+    "bank statistics",
+    "bank report",
+    "bank analytics",
+    "bank numbers",
+    "financial institution statistics",
+    "financial institution report"
+  ],
+  "shapes": [{ "part": "bank" }, { "part": "badge-chart" }]
+}

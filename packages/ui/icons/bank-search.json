@@ -1,0 +1,14 @@
+{
+  "id": "bank-search",
+  "title": "Bank search",
+  "category": "payments",
+  "tags": [
+    "find bank",
+    "look for bank",
+    "browse bank",
+    "bank lookup",
+    "find financial institution",
+    "look for financial institution"
+  ],
+  "shapes": [{ "part": "bank" }, { "part": "badge-search" }]
+}

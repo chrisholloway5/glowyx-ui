@@ -1,0 +1,14 @@
+{
+  "id": "bank-heart",
+  "title": "Bank with heart",
+  "category": "payments",
+  "tags": [
+    "loved bank",
+    "liked bank",
+    "bank wishlist",
+    "health bank",
+    "loved financial institution",
+    "liked financial institution"
+  ],
+  "shapes": [{ "part": "bank" }, { "part": "badge-heart" }]
+}

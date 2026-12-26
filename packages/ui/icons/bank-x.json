@@ -1,0 +1,14 @@
+{
+  "id": "bank-x",
+  "title": "Bank with cross",
+  "category": "payments",
+  "tags": [
+    "delete bank",
+    "cancel bank",
+    "bank failed",
+    "close bank",
+    "delete financial institution",
+    "cancel financial institution"
+  ],
+  "shapes": [{ "part": "bank" }, { "part": "badge-cross" }]
+}

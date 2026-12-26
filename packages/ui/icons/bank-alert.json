@@ -1,0 +1,14 @@
+{
+  "id": "bank-alert",
+  "title": "Bank with alert",
+  "category": "payments",
+  "tags": [
+    "bank warning",
+    "bank problem",
+    "bank error",
+    "check bank",
+    "financial institution warning",
+    "financial institution problem"
+  ],
+  "shapes": [{ "part": "bank" }, { "part": "badge-alert" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "bank-up",
+  "title": "Bank with arrow up",
+  "category": "payments",
+  "tags": [
+    "upload bank",
+    "bank up",
+    "send bank",
+    "raise bank",
+    "upload financial institution",
+    "financial institution up"
+  ],
+  "shapes": [{ "part": "bank" }, { "part": "badge-arrow-up" }]
+}

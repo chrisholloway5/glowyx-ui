@@ -1,0 +1,14 @@
+{
+  "id": "bank-lock",
+  "title": "Bank with lock",
+  "category": "payments",
+  "tags": [
+    "private bank",
+    "locked bank",
+    "protected bank",
+    "secure bank",
+    "private financial institution",
+    "locked financial institution"
+  ],
+  "shapes": [{ "part": "bank" }, { "part": "badge-lock" }]
+}

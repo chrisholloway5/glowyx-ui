@@ -1,0 +1,28 @@
+{
+  "id": "bank",
+  "title": "Bank",
+  "category": "payments",
+  "names": ["bank", "financial institution"],
+  "shapes": [{ "part": "bank" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "swap",
+    "down",
+    "search",
+    "up",
+    "clock",
+    "mail",
+    "star",
+    "chart",
+    "heart",
+    "trend",
+    "dollar",
+    "user",
+    "lock",
+    "cog",
+    "info"
+  ]
+}
