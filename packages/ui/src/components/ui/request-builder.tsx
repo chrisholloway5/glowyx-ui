@@ -724,8 +724,11 @@ export const RequestBuilder = forwardRef<HTMLElement, RequestBuilderProps>(funct
               aria-label={words.sendTo(button, method, pathInAddress(url))}
               className="@max-[27rem]/request-builder:w-full"
               onClick={(event) => {
+                if (!pending) return;
+                // It is a Send button again before the browser is done with this click, and would send.
+                event.preventDefault();
                 // The second click of two would stop what the first has sent.
-                if (pending && event.detail <= 1) stop();
+                if (event.detail <= 1) stop();
               }}
             >
               {pending ? <SquareIcon aria-hidden="true" /> : <SendIcon aria-hidden="true" />}

@@ -11,7 +11,7 @@ const box = async (locator: Locator) => {
 const address = (page: Page) => page.getByRole("textbox", { name: "Address" });
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
 const tab = (page: Page, name: RegExp) => page.getByRole("tab", { name });
-const sent = async (page: Page) => JSON.parse(await page.locator("#sent").innerText());
+const sent = async (page: Page) => JSON.parse((await page.locator("#sent").textContent()) ?? "[]");
 const awake = (page: Page) => page.locator("html[data-hydrated]").waitFor({ state: "attached" });
 const url = "https://api.example.com/v1/orders";
 const isWider = (page: Page) =>
@@ -122,12 +122,12 @@ test("stands in one line where there is room", async ({ page }) => {
   await page.setViewportSize({ width: 1920, height: 900 });
   await open(page, "Whole");
   const [method, field, send] = await Promise.all([
-    box(page.getByRole("combobox", { name: "Method" })),
+    box(page.locator("[data-slot=request-builder-target] [data-slot=native-select]")),
     box(address(page)),
     box(button(page, "Send POST /v1/orders")),
   ]);
-  expect(new Set([method.y, field.y, send.y].map(Math.round)).size).toBe(1);
-  expect(new Set([method.height, field.height, send.height].map(Math.round)).size).toBe(1);
+  expect([method, field].map(({ y }) => Math.round(y))).toEqual(Array(2).fill(Math.round(send.y)));
+  expect([method, field].map(({ height }) => height)).toEqual(Array(2).fill(send.height));
 });
 
 test("copies without secrets, and with them when somebody asks", async ({
