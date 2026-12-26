@@ -42,7 +42,9 @@ function Stage({
               ...(wide.includes(step) && name === "Oak" && { gridColumn: "span 2", height: 90 }),
             }}
           >
-            <button type="button">{name}</button>
+            <button type="button" style={{ color: "inherit" }}>
+              {name}
+            </button>
           </SmoothListItem>
         ))}
       </SmoothList>
