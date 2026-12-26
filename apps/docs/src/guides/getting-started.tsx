@@ -319,8 +319,7 @@ ${sourceLine(files.button ?? [])}`}
           <P>
             The shadcn CLI can also connect your editor to it. Run this, then ask for a piece by
             what it does. In place of <InlineCode>vscode</InlineCode> it takes{" "}
-            <InlineCode>cursor</InlineCode>, <InlineCode>claude</InlineCode>,{" "}
-            <InlineCode>codex</InlineCode> and <InlineCode>opencode</InlineCode>.
+            <InlineCode>cursor</InlineCode> and the names of other editors, which its help lists.
           </P>
           <InstallCommand
             command="npx shadcn@latest mcp init --client vscode"
