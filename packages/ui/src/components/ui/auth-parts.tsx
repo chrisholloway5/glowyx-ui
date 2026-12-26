@@ -354,7 +354,7 @@ export const AuthIdentity = forwardRef<HTMLElement, AuthIdentityProps>(function 
     "aria-describedby": id,
     className: cn(
       linkClasses,
-      "inline-flex min-h-6 cursor-(--glowyx-cursor-action,pointer) items-center",
+      "wrap-anywhere inline-flex min-h-6 min-w-0 cursor-(--glowyx-cursor-action,pointer) items-center text-start",
     ),
   };
   return usePart(
