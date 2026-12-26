@@ -1,0 +1,11 @@
+{
+  "id": "sign-end-of-limits",
+  "title": "End of all limits",
+  "category": "roads",
+  "tags": ["speed", "road sign", "traffic sign", "driving", "prohibited"],
+  "shapes": [
+    { "part": "disc" },
+    { "role": "cut", "line": [4, 17.75, 17.75, 4] },
+    { "role": "cut", "line": [6.25, 20, 20, 6.25] }
+  ]
+}

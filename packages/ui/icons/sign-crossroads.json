@@ -1,0 +1,11 @@
+{
+  "id": "sign-crossroads",
+  "title": "Crossroads ahead",
+  "category": "roads",
+  "tags": ["junction", "road sign", "traffic sign", "warning", "caution"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "role": "cut", "line": [12, 9, 12, 17.25] },
+    { "role": "cut", "line": [8.25, 13.5, 15.75, 13.5] }
+  ]
+}

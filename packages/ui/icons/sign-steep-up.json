@@ -1,0 +1,10 @@
+{
+  "id": "sign-steep-up",
+  "title": "Steep way up",
+  "category": "roads",
+  "tags": ["climb", "road sign", "traffic sign", "warning", "caution"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "role": "dot", "points": [[15.75, 11.75], [15.75, 17.25], [7, 17.25]], "close": true }
+  ]
+}

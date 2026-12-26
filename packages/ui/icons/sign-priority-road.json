@@ -1,0 +1,15 @@
+{
+  "id": "sign-priority-road",
+  "title": "Priority road",
+  "category": "roads",
+  "tags": ["right of way", "road sign", "traffic sign", "driving", "direction"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[12, 1.75], [22.25, 12], [12, 22.25], [1.75, 12]],
+      "close": true,
+      "r": 1.5
+    },
+    { "role": "cut", "points": [[12, 6.75], [17.25, 12], [12, 17.25], [6.75, 12]], "close": true }
+  ]
+}
