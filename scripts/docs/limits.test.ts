@@ -125,7 +125,7 @@ it("tells a template's file on its page from a few lines to change", () => {
 });
 
 describe("judge", () => {
-  const { script, html, gz, average } = limits.drawn;
+  const { script, html, gz, frame } = limits.drawn;
   const page = (path: string, weights: Partial<Page> = {}): Page => ({
     path,
     kind: "drawn",
@@ -135,6 +135,9 @@ describe("judge", () => {
     script: 200_000,
     ...weights,
   });
+  /** Pages with little on them but the site's own frame. */
+  const lightest = (weights?: Partial<Page>) =>
+    Array.from({ length: 10 }, (_, i) => page(`docs/components/light-${i}/index.html`, weights));
   const weights = (more: Partial<Weights>): Weights => ({
     pages: [],
     files: new Map(),
@@ -157,8 +160,7 @@ describe("judge", () => {
           page("docs/components/a/index.html", { script: script + 1 }),
           page("docs/components/b/index.html", { gz: 0.95 * gz }),
           page("docs/components/c/index.html", { html: 0.94 * html }),
-          // Light ones beside them keep the averages within their limits.
-          ...["d", "e", "f"].map((id) => page(`docs/components/${id}/index.html`)),
+          ...lightest(),
         ],
       }),
     );
@@ -169,25 +171,28 @@ describe("judge", () => {
     expect(rows[0]?.largest[0]).toEqual({ name: "/docs/components/a/", size: script + 1 });
   });
 
-  it("finds what has grown on every page in the average, where no single one is over", () => {
-    const heavier = {
-      script: average.script + 1,
-      html: average.html + 1,
-      data: average.data + 1,
-    };
-    const { rows, problems } = judge(
-      weights({ pages: ["a", "b"].map((id) => page(`docs/components/${id}/index.html`, heavier)) }),
+  it("finds what has grown on every page, however heavy the pieces are that come", () => {
+    const heavy = Array.from({ length: 90 }, (_, i) =>
+      page(`docs/components/${i}/index.html`, {
+        script: 0.9 * script,
+        html: 0.9 * html,
+        data: 500_000,
+      }),
     );
+    expect(judge(weights({ pages: [...heavy, ...lightest()] })).problems).toEqual([]);
+
+    const grown = { script: frame.script + 1, html: frame.html + 1, data: frame.data + 1 };
+    const { rows, problems } = judge(weights({ pages: [...heavy, ...lightest(grown)] }));
     expect(problems).toEqual([
-      `Component: script, gzipped, on average: ${show(average.script)} of script, gzipped, over ${show(average.script)}`,
-      `Component: HTML on average: ${show(average.html)} of HTML, over ${show(average.html)}`,
-      `Component: data for a link on average: ${show(average.data)} of data, over ${show(average.data)}`,
+      `Component: script, gzipped, of the ten lightest: ${show(frame.script)} on average, over ${show(frame.script)}`,
+      `Component: HTML of the ten lightest: ${show(frame.html)} on average, over ${show(frame.html)}`,
+      `Component: data for a link of the ten lightest: ${show(frame.data)} on average, over ${show(frame.data)}`,
     ]);
-    const over = rows.filter(({ state }) => state === "over").map(({ title }) => title);
-    expect(over).toEqual([
-      "Component: script, gzipped, on average",
-      "Component: HTML on average",
-      "Component: data for a link on average",
+    const over = rows.filter(({ state }) => state === "over");
+    expect(over.map(({ count, average }) => [count, average])).toEqual([
+      [10, grown.script],
+      [10, grown.html],
+      [10, grown.data],
     ]);
   });
 

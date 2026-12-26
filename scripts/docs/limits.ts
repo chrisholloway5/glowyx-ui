@@ -22,10 +22,12 @@ interface Limit {
   html: number;
   gz: number;
   /**
-   * What may be on average of script, of HTML, and of React's data, which a link to the page fetches in
-   * place of it: what grows on every page of the kind shows here first.
+   * What the ten lightest pages of the kind weigh on average: their script, their HTML, and React's data,
+   * which a link to a page fetches in place of it. They have little but the site's own frame, so what
+   * grows on every page shows here first. An average of all pages would rise with each heavy piece that
+   * comes, and nobody could help it.
    */
-  average?: { script: number; html: number; data: number };
+  frame?: { script: number; html: number; data: number };
 }
 
 const kB = 1_000;
@@ -35,9 +37,9 @@ const MB = 1_000_000;
  * What a page may weigh, by its kind: what the heaviest one weighs, and 5 to 10% of room. Script is
  * what a visitor waits for. Every page has 137 kB of Next.js and React and about 40 of our header,
  * and one in the docs 12 more for the sidebar. HTML travels gzipped, at a seventh of its size: about a
- * third of it is the class names of our components. As it is, it counts for the whole site, by its
- * average. What the site's own frame draws on every page weighs that much on each of them, which is why
- * it has its looks by name (apps/docs/src/site/looks.ts).
+ * third of it is the class names of our components. As it is, it counts for the whole site. What the
+ * site's own frame draws on every page weighs that much on each of them, which is why it has its looks
+ * by name (apps/docs/src/site/looks.ts).
  */
 export const limits = {
   drawn: {
@@ -48,7 +50,8 @@ export const limits = {
     html: 1_000 * kB,
     // The curves and the tables of four Ridgeline Charts: numbers that differ hardly shrink.
     gz: 96 * kB,
-    average: { script: 288 * kB, html: 260 * kB, data: 79 * kB },
+    // Skeleton, Separator, Label.
+    frame: { script: 242 * kB, html: 122 * kB, data: 48 * kB },
   },
   plain: {
     title: "Hook, theme, font",
@@ -58,13 +61,15 @@ export const limits = {
     html: 615 * kB,
     // The code of all the files that Use Data Table brings along.
     gz: 37 * kB,
-    average: { script: 252 * kB, html: 137 * kB, data: 48 * kB },
+    // Pairings of fonts, and small hooks.
+    frame: { script: 230 * kB, html: 90 * kB, data: 37 * kB },
   },
   // The dashboard's lists: its files, each with a button to copy it, and all the pieces in it.
   template: { title: "Template", script: 240 * kB, html: 130 * kB, gz: 22 * kB },
   alone: { title: "Template alone", script: 314 * kB, html: 166 * kB, gz: 23 * kB },
-  // The names of 1,245 icons, to find one as you type, and a select and a slider for their look.
-  list: { title: "List", script: 323 * kB, html: 420 * kB, gz: 44 * kB },
+  // The names of 1,245 icons, to find one as you type, and a select and a slider for their look. A list
+  // of 500 typefaces packs to a little more.
+  list: { title: "List", script: 323 * kB, html: 420 * kB, gz: 46 * kB },
   // Getting Started has a dialog to try, and the steps for each way to begin.
   guide: { title: "Guide", script: 260 * kB, html: 240 * kB, gz: 35 * kB },
   // Its fields, sliders and selects, the sums of its colours, and the pieces that wear them at once.
@@ -84,7 +89,8 @@ const later: readonly { title: string; files: RegExp; most: number; together?: t
     together: true,
   },
   { title: "Search: sentences", files: /^search\/texts\.json$/, most: 60 * kB },
-  { title: "Search: props and headings", files: /^search\/parts\.json$/, most: 80 * kB },
+  // About 120 bytes for each piece.
+  { title: "Search: props and headings", files: /^search\/parts\.json$/, most: 105 * kB },
   { title: "Icons in one style", files: /^icons\/[^/]+\.json$/, most: 250 * kB },
   { title: "Code file", files: /^code\/.+\/.+\.json$/, most: 60 * kB },
 ];
@@ -288,6 +294,9 @@ export interface Row {
 
 const total = (sizes: readonly number[]) => sizes.reduce((sum, size) => sum + size, 0);
 
+/** So many of a kind's lightest pages stand for what is on all of them. */
+const LIGHT = 10;
+
 const NEAR = 0.95;
 const stateOf = (used: number, limit: number): Row["state"] =>
   used > limit ? "over" : used >= NEAR * limit ? "near" : "good";
@@ -333,17 +342,20 @@ export function judge({ pages, files, late, problems: found }: Weights) {
       row(`${limit.title}: HTML`, by("html"), limit.html),
       row(`${limit.title}: HTML, gzipped`, by("gz"), limit.gz),
     );
-    for (const [key, what, unit] of [
-      ["script", "script, gzipped,", "of script, gzipped"],
-      ["html", "HTML", "of HTML"],
-      ["data", "data for a link", "of data"],
+    for (const [key, what] of [
+      ["script", "script, gzipped,"],
+      ["html", "HTML"],
+      ["data", "data for a link"],
     ] as const) {
-      const most = limit.average?.[key];
+      const most = limit.frame?.[key];
       if (!most) continue;
-      const average = total(own.map((page) => page[key])) / own.length;
-      const title = `${limit.title}: ${what} on average`;
-      rows.push(row(title, by(key), most, average));
-      over(title, average, most, unit);
+      const light = by(key)
+        .sort((a, b) => a[1] - b[1])
+        .slice(0, LIGHT);
+      const average = total(light.map(([, size]) => size)) / light.length;
+      const title = `${limit.title}: ${what} of the ten lightest`;
+      rows.push(row(title, light, most, average));
+      over(title, average, most, "on average");
     }
     for (const { path, script, html, gz } of own) {
       over(nameOf(path), script, limit.script, "of script, gzipped");
