@@ -6,9 +6,13 @@
 import { createElement, isValidElement, type ReactNode } from "react";
 import { unwrapElement } from "./unwrap-element.js";
 
+/** Whether React writes it out as text: a string, a `URL`, and a list that JSON held in place of a string. */
+const hasText = (place: unknown) =>
+  typeof place === "string" || (typeof place === "object" && place !== null && "toString" in place);
+
 /** Browsers skip spaces and control characters in front of an address, and line breaks and tabs within. */
 export function runsScript(place: unknown): boolean {
-  if (typeof place !== "string" && !(place instanceof URL)) return false;
+  if (!hasText(place)) return false;
   const address = String(place).replace(/[\t\n\r]/g, "");
   let start = 0;
   while (start < address.length && address.charAt(start) <= " ") start++;

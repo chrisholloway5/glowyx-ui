@@ -21,6 +21,9 @@ const name = "Harbour";
 const RouterLink = ({ to, ...props }: { to: string } & ComponentPropsWithoutRef<"a">) =>
   createElement("a", { "data-router": "", ...props, href: to.toString() });
 
+/** Another router's link: its place is an object. */
+const PlaceLink = ({ to }: { to: { pathname: string } }) => <a href={to.pathname}>{name}</a>;
+
 const plainLink = createElement("a", { href: script });
 
 interface Given {
@@ -304,6 +307,35 @@ describe("an address that runs a script", () => {
     ])("leaves out the address of %s in render", (_, link) => {
       check((drawn[part] as (link: ReactElement) => ReactElement)(link));
     });
+  });
+
+  // React writes them out as their text, and JSON from a stranger may hold a list where a text should be.
+  describe.each([
+    ["a list", [script]],
+    ["a list in a list", [[script]]],
+    ["a URL", new URL(script)],
+    ["an object with a text of its own", { toString: () => script }],
+  ])("in %s", (_, address) => {
+    const href = address as unknown as string;
+    it.each(["Link", "BreadcrumbsLink", "Tag", "PageHeaderAction", "SiteFooterSocial"])(
+      "is left out by %s",
+      (part) => {
+        const draw = parts[part] as (link: Given) => ReactElement;
+        check(draw({ href }));
+        check(draw({ render: createElement("a", { href }) }));
+      },
+    );
+
+    it("is left out by Button and FigureCredit", () => {
+      check((drawn.Button as (link: ReactElement) => ReactElement)(createElement("a", { href })));
+      check(<Ui.FigureCredit href={href}>{name}</Ui.FigureCredit>);
+    });
+  });
+
+  it("is no reason to fail for a router's place that has no text", () => {
+    const to = Object.assign(Object.create(null), { pathname: "/notes" });
+    render(<Ui.Badge render={<PlaceLink to={to} />} />);
+    expect(screen.getByText(name)).toHaveAttribute("href", "/notes");
   });
 
   it.each(["NavListLink", "MenuLinkItem", "Link"])(
