@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->487 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->492 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -17,12 +17,12 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Navigation](#navigation) (31) ·
 [Layout](#layout) (19) ·
 [Overlays](#overlays) (22) ·
-[Feedback](#feedback) (35) ·
+[Feedback](#feedback) (39) ·
 [Charts](#charts) (68) ·
 [Text effects](#text-effects) (9) ·
 [Background effects](#background-effects) (7) ·
 [Interactive effects](#interactive-effects) (26) ·
-[Animated icons](#animated-icons) (20) ·
+[Animated icons](#animated-icons) (21) ·
 [Chat and AI](#chat-and-ai) (26) ·
 [Commerce](#commerce) (36) ·
 [App templates](#app-templates) (1) ·
@@ -322,15 +322,18 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Alert Actions](https://glowyx-ui.com/docs/components/alert-actions/) | Buttons, a close button and three looks for Alert. |
 | [Anchored Toast](https://glowyx-ui.com/docs/components/anchored-toast/) | A short word such as Copied, right at the button that was pressed. |
 | [Banner](https://glowyx-ui.com/docs/components/banner/) | A message for the whole app or page, across its full width. |
+| [Bars Loader](https://glowyx-ui.com/docs/components/bars-loader/) | Upright bars that rise and fall while something loads or plays. |
 | [Callout](https://glowyx-ui.com/docs/components/callout/) | A note, tip or warning set apart from the text around it, part of the page. |
 | [Circular Progress](https://glowyx-ui.com/docs/components/circular-progress/) | How far something has got, as a ring, with the number or an icon in it. |
 | [Connection Notice](https://glowyx-ui.com/docs/components/connection-notice/) | Says that the connection is gone, when it tries again, and that it is back. |
 | [Cookie Consent](https://glowyx-ui.com/docs/components/cookie-consent/) | Asks which cookies may be set, keeps the answer and lets people change it. |
+| [Dots Loader](https://glowyx-ui.com/docs/components/dots-loader/) | Three dots that move while something is on its way. |
 | [Edit Notice](https://glowyx-ui.com/docs/components/edit-notice/) | Says that someone else is editing, or has changed what you are working on. |
 | [Empty State](https://glowyx-ui.com/docs/components/empty-state/) | What stands in a list, table or page with nothing in it yet, and what to do. |
 | [Error Boundary](https://glowyx-ui.com/docs/components/error-boundary/) | Keeps a crash in one part of a page from taking the rest with it. |
 | [Feedback Prompt](https://glowyx-ui.com/docs/components/feedback-prompt/) | Asks how something was: thumbs, faces or 0 to 10, and why, if one wants to say. |
 | [Floating Card](https://glowyx-ui.com/docs/components/floating-card/) | A small card in a corner for news or a question, that leaves the page in use. |
+| [Grid Loader](https://glowyx-ui.com/docs/components/grid-loader/) | Small squares that light up in a pattern while work goes on. |
 | [Inline Message](https://glowyx-ui.com/docs/components/inline-message/) | One short line with a status icon, next to the thing it is about. |
 | [Load State](https://glowyx-ui.com/docs/components/load-state/) | Switches a region between loading, content, empty and failed, and says so once. |
 | [Loading Overlay](https://glowyx-ui.com/docs/components/loading-overlay/) | Covers one part of a page while it works, and keeps clicks and keys out. |
@@ -339,6 +342,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Presence](https://glowyx-ui.com/docs/components/presence/) | Whether somebody is there: online, away, busy or gone, on an avatar or in text. |
 | [Process Steps](https://glowyx-ui.com/docs/components/process-steps/) | Follows a job that runs in steps: what is done, what runs, what failed. |
 | [Progress](https://glowyx-ui.com/docs/components/progress/) | A bar that shows how far a task has got, or that it is under way. |
+| [Pulse Loader](https://glowyx-ui.com/docs/components/pulse-loader/) | Rings of light that spread from a point while something is found or connected. |
 | [Quick Exit](https://glowyx-ui.com/docs/components/quick-exit/) | Leaves a sensitive page at once, for people who must not be seen reading it. |
 | [Result](https://glowyx-ui.com/docs/components/result/) | Says how something ended: paid, sent, failed, not found, no access. |
 | [Result Mark](https://glowyx-ui.com/docs/components/result-mark/) | A large tick, cross or sign that draws itself for the end of a task. |
@@ -488,6 +492,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 | Name | What it is |
 |---|---|
+| [Animated Arrows](https://glowyx-ui.com/docs/components/animated-arrows/) | Arrows and chevrons that lean the way they point. |
 | [Animated Health Icons](https://glowyx-ui.com/docs/components/animated-health/) | Heartbeat, medicine, sport and food for clinics and fitness. |
 | [Animated Icon](https://glowyx-ui.com/docs/components/animated-icon/) | The base of every animated icon, and a way to bring your own drawing to life. |
 | [Animated Weather Icons](https://glowyx-ui.com/docs/components/animated-weather/) | Sun, moon, rain, snow, storm and wind, for forecasts and travel pages. |

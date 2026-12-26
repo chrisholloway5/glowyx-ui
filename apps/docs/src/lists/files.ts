@@ -435,6 +435,23 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/chart-utils",
     "lib/hotkey",
   ],
+  "animated-arrows": [
+    "components/icons/animated-arrows",
+    "components/icons/animated-icon",
+    "hooks/use-attach",
+    "hooks/use-icon-motion",
+    "hooks/use-in-view",
+    "hooks/use-isomorphic-layout-effect",
+    "hooks/use-merged-refs",
+    "hooks/use-motion-scope",
+    "hooks/use-page-visible",
+    "hooks/use-reduced-motion",
+    "hooks/use-running",
+    "hooks/use-stable-callback",
+    "lib/effect-numbers",
+    "lib/icon-parts",
+    "lib/state-icon",
+  ],
   "animated-health": [
     "components/icons/animated-health",
     "components/icons/animated-icon",
@@ -1036,6 +1053,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/state-icon",
     "lib/status-styles",
   ],
+  "bars-loader": ["components/ui/bars-loader", "hooks/use-loader", "hooks/use-part"],
   "beam-connector": [
     "components/effects/beam-connector",
     "hooks/use-attach",
@@ -3658,6 +3676,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/tone-styles",
   ],
+  "dots-loader": ["components/ui/dots-loader", "hooks/use-loader", "hooks/use-part"],
   drawer: [
     "components/ui/drawer",
     "hooks/use-announce",
@@ -4483,6 +4502,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-page-visible",
   ],
   grid: ["components/ui/grid", "hooks/use-part", "lib/layout-props"],
+  "grid-loader": ["components/ui/grid-loader", "hooks/use-loader", "hooks/use-part"],
   "grid-pattern": [
     "components/effects/grid-pattern",
     "hooks/use-in-view",
@@ -6946,6 +6966,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/merge-class-name",
     "lib/scroll-range",
   ],
+  "pulse-loader": ["components/ui/pulse-loader", "hooks/use-loader", "hooks/use-part"],
   "pulse-ring": [
     "components/effects/pulse-ring",
     "hooks/use-attach",

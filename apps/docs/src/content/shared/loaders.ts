@@ -1,5 +1,6 @@
 import type { LoaderOwnProps } from "glowyx-ui";
-import type { Note, PropDocs } from "../types.ts";
+import type { Note } from "../item.ts";
+import type { PropDocs } from "../types.ts";
 
 /** What the entries of the loaders say in the same words. */
 

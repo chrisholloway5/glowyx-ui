@@ -2986,6 +2986,18 @@
       ]
     },
     {
+      "name": "bars-loader",
+      "type": "registry:ui",
+      "title": "Bars Loader",
+      "description": "Upright bars that rise and fall while something loads or plays.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/bars-loader.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "callout",
       "type": "registry:ui",
       "title": "Callout",
@@ -3029,6 +3041,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/cookie-consent.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dots-loader",
+      "type": "registry:ui",
+      "title": "Dots Loader",
+      "description": "Three dots that move while something is on its way.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/dots-loader.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3089,6 +3113,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/floating-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "grid-loader",
+      "type": "registry:ui",
+      "title": "Grid Loader",
+      "description": "Small squares that light up in a pattern while work goes on.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/grid-loader.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3185,6 +3221,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pulse-loader",
+      "type": "registry:ui",
+      "title": "Pulse Loader",
+      "description": "Rings of light that spread from a point while something is found or connected.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/pulse-loader.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4675,6 +4723,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/effects/tilt-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "animated-arrows",
+      "type": "registry:ui",
+      "title": "Animated Arrows",
+      "description": "Arrows and chevrons that lean the way they point.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/animated-arrows.tsx",
           "type": "registry:ui"
         }
       ]

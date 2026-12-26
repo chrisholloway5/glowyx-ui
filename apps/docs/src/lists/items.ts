@@ -24,6 +24,7 @@ import alertDialogItem from "../content/items/alert-dialog.ts";
 import analyticsDashboardItem from "../content/items/analytics-dashboard.ts";
 import anchoredToastItem from "../content/items/anchored-toast.ts";
 import angleSliderItem from "../content/items/angle-slider.ts";
+import animatedArrowsItem from "../content/items/animated-arrows.ts";
 import animatedHealthItem from "../content/items/animated-health.ts";
 import animatedIconItem from "../content/items/animated-icon.ts";
 import animatedListItem from "../content/items/animated-list.ts";
@@ -65,6 +66,7 @@ import barChartAdditionsItem from "../content/items/bar-chart-additions.ts";
 import barListItem from "../content/items/bar-list.ts";
 import barRaceChartItem from "../content/items/bar-race-chart.ts";
 import barRaceChartRanksItem from "../content/items/bar-race-chart-ranks.ts";
+import barsLoaderItem from "../content/items/bars-loader.ts";
 import beamConnectorItem from "../content/items/beam-connector.ts";
 import beamConnectorPathItem from "../content/items/beam-connector-path.ts";
 import beamsItem from "../content/items/beams.ts";
@@ -271,6 +273,7 @@ import donutChartItem from "../content/items/donut-chart.ts";
 import dotMapItem from "../content/items/dot-map.ts";
 import dotMapDrawingItem from "../content/items/dot-map-drawing.ts";
 import dotMapMathItem from "../content/items/dot-map-math.ts";
+import dotsLoaderItem from "../content/items/dots-loader.ts";
 import downloadFileItem from "../content/items/download-file.ts";
 import drawerItem from "../content/items/drawer.ts";
 import drawerLayoutItem from "../content/items/drawer-layout.ts";
@@ -500,6 +503,7 @@ import gradientCssItem from "../content/items/gradient-css.ts";
 import gradientTextItem from "../content/items/gradient-text.ts";
 import graphDataItem from "../content/items/graph-data.ts";
 import gridItem from "../content/items/grid.ts";
+import gridLoaderItem from "../content/items/grid-loader.ts";
 import gridPatternItem from "../content/items/grid-pattern.ts";
 import headingItem from "../content/items/heading.ts";
 import heatmapItem from "../content/items/heatmap.ts";
@@ -726,6 +730,7 @@ import promptTemplateItem from "../content/items/prompt-template.ts";
 import promptTemplatePartsItem from "../content/items/prompt-template-parts.ts";
 import pullQuoteItem from "../content/items/pull-quote.ts";
 import pullToRefreshItem from "../content/items/pull-to-refresh.ts";
+import pulseLoaderItem from "../content/items/pulse-loader.ts";
 import pulseRingItem from "../content/items/pulse-ring.ts";
 import pyramidDiagramItem from "../content/items/pyramid-diagram.ts";
 import pyramidLayersItem from "../content/items/pyramid-layers.ts";
@@ -1395,15 +1400,18 @@ export const items = listOf(
   alertActionsItem,
   anchoredToastItem,
   bannerItem,
+  barsLoaderItem,
   calloutItem,
   circularProgressItem,
   connectionNoticeItem,
   cookieConsentItem,
+  dotsLoaderItem,
   editNoticeItem,
   emptyStateItem,
   errorBoundaryItem,
   feedbackPromptItem,
   floatingCardItem,
+  gridLoaderItem,
   inlineMessageItem,
   loadStateItem,
   loadingOverlayItem,
@@ -1412,6 +1420,7 @@ export const items = listOf(
   presenceItem,
   processStepsItem,
   progressItem,
+  pulseLoaderItem,
   quickExitItem,
   resultItem,
   resultMarkItem,
@@ -1536,6 +1545,7 @@ export const items = listOf(
   scrollStageItem,
   spotlightCardItem,
   tiltCardItem,
+  animatedArrowsItem,
   animatedHealthItem,
   animatedIconItem,
   animatedWeatherItem,

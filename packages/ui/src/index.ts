@@ -774,6 +774,21 @@ export {
 } from "./components/effects/typewriter.js";
 export { Waves, type WavesOwnProps, type WavesProps } from "./components/effects/waves.js";
 export {
+  AnimatedArrowDownIcon,
+  type AnimatedArrowIconProps,
+  AnimatedArrowLeftIcon,
+  AnimatedArrowLeftRightIcon,
+  AnimatedArrowRightIcon,
+  AnimatedArrowUpDownIcon,
+  AnimatedArrowUpIcon,
+  AnimatedArrowUpRightIcon,
+  AnimatedChevronDownIcon,
+  AnimatedChevronRightIcon,
+  AnimatedChevronsUpDownIcon,
+  AnimatedCornerDownLeftIcon,
+  AnimatedExternalLinkIcon,
+} from "./components/icons/animated-arrows.js";
+export {
   AnimatedAppleIcon,
   AnimatedBandageIcon,
   AnimatedDropletIcon,
@@ -1276,6 +1291,11 @@ export {
   type BannerOwnProps,
   type BannerProps,
 } from "./components/ui/banner.js";
+export {
+  BarsLoader,
+  type BarsLoaderOwnProps,
+  type BarsLoaderProps,
+} from "./components/ui/bars-loader.js";
 export {
   Blockquote,
   type BlockquoteOwnProps,
@@ -2249,6 +2269,11 @@ export {
   useDocumentViewer,
 } from "./components/ui/document-viewer.js";
 export {
+  DotsLoader,
+  type DotsLoaderOwnProps,
+  type DotsLoaderProps,
+} from "./components/ui/dots-loader.js";
+export {
   Drawer,
   DrawerClose,
   type DrawerCloseProps,
@@ -2583,6 +2608,11 @@ export {
   type GiftWrap,
 } from "./components/ui/gift-options.js";
 export { Grid, type GridOwnProps, type GridProps } from "./components/ui/grid.js";
+export {
+  GridLoader,
+  type GridLoaderOwnProps,
+  type GridLoaderProps,
+} from "./components/ui/grid-loader.js";
 export { Heading, type HeadingOwnProps, type HeadingProps } from "./components/ui/heading.js";
 export {
   HelpLink,
@@ -3929,6 +3959,11 @@ export {
   type PullToRefreshOwnProps,
   type PullToRefreshProps,
 } from "./components/ui/pull-to-refresh.js";
+export {
+  PulseLoader,
+  type PulseLoaderOwnProps,
+  type PulseLoaderProps,
+} from "./components/ui/pulse-loader.js";
 export {
   type DownloadQrCodeOptions,
   downloadQrCode,

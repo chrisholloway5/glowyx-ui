@@ -85,6 +85,10 @@
       "types": "./dist/components/ui/angle-slider.d.ts",
       "default": "./dist/components/ui/angle-slider.js"
     },
+    "./animated-arrows": {
+      "types": "./dist/components/icons/animated-arrows.d.ts",
+      "default": "./dist/components/icons/animated-arrows.js"
+    },
     "./animated-health": {
       "types": "./dist/components/icons/animated-health.d.ts",
       "default": "./dist/components/icons/animated-health.js"
@@ -204,6 +208,10 @@
     "./bar-race-chart": {
       "types": "./dist/components/charts/bar-race-chart.d.ts",
       "default": "./dist/components/charts/bar-race-chart.js"
+    },
+    "./bars-loader": {
+      "types": "./dist/components/ui/bars-loader.d.ts",
+      "default": "./dist/components/ui/bars-loader.js"
     },
     "./beam-connector": {
       "types": "./dist/components/effects/beam-connector.d.ts",
@@ -781,6 +789,10 @@
       "types": "./dist/components/charts/dot-map.d.ts",
       "default": "./dist/components/charts/dot-map.js"
     },
+    "./dots-loader": {
+      "types": "./dist/components/ui/dots-loader.d.ts",
+      "default": "./dist/components/ui/dots-loader.js"
+    },
     "./download-file": {
       "types": "./dist/lib/download-file.d.ts",
       "default": "./dist/lib/download-file.js"
@@ -1008,6 +1020,10 @@
     "./grid": {
       "types": "./dist/components/ui/grid.d.ts",
       "default": "./dist/components/ui/grid.js"
+    },
+    "./grid-loader": {
+      "types": "./dist/components/ui/grid-loader.d.ts",
+      "default": "./dist/components/ui/grid-loader.js"
     },
     "./grid-pattern": {
       "types": "./dist/components/effects/grid-pattern.d.ts",
@@ -1656,6 +1672,10 @@
     "./pull-to-refresh": {
       "types": "./dist/components/ui/pull-to-refresh.d.ts",
       "default": "./dist/components/ui/pull-to-refresh.js"
+    },
+    "./pulse-loader": {
+      "types": "./dist/components/ui/pulse-loader.d.ts",
+      "default": "./dist/components/ui/pulse-loader.js"
     },
     "./pulse-ring": {
       "types": "./dist/components/effects/pulse-ring.d.ts",
