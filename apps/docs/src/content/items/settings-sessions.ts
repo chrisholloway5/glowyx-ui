@@ -34,7 +34,7 @@ export default {
       text: "More than nine rows fold to eight and a button for the rest: `shown` sets that. `unusedAfter` is the number of days from which on a row says that nobody uses it.",
     },
     {
-      text: "Give back how many were signed out, and the line says the number of your server.",
+      text: "Give back how many were signed out, and the line says the number of your server; without it, it says none. One that is used after it was signed out comes back into the list with the next `sessions`.",
       code: "return { ok: true, data: { signedOut: 4 } };",
     },
     {

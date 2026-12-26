@@ -102,10 +102,13 @@ export const labels = {
   askAllText:
     "Phones and programs stop at once, and have to sign in again. You stay signed in here.",
   doAll: (count: number) => (count === 1 ? "Sign it out" : `Sign out all ${count}`),
-  signedOutAll: (count: number) =>
-    count === 1
-      ? "One device was signed out. Only this one is left."
-      : `${count} devices were signed out. Only this one is left.`,
+  /** `count` is what the server has counted, `null` if it didn't. */
+  signedOutAll: (count: number | null) =>
+    count === null
+      ? "All other devices were signed out. Only this one is left."
+      : count === 1
+        ? "One device was signed out. Only this one is left."
+        : `${count} devices were signed out. Only this one is left.`,
   cancel: "Cancel",
   retry: "Try again",
   /** In place of a button, when there is nothing else. */
@@ -114,6 +117,8 @@ export const labels = {
   /** What a screen reader hears before an error, since it can't see the sign. */
   error: "Error:",
   offline: "No answer came, so it may still be signed in. Try again.",
+  /** When the server says that it was too often. */
+  wait: "That was too often, so it is still signed in. Wait a while, and try again.",
   /** In place of the other messages, as long as nobody signs anything out. */
   sample: "This is a sample: nothing was signed out.",
 };

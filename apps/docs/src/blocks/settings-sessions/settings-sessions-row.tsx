@@ -7,6 +7,7 @@ import {
   formatRelativeTime,
   InlineMessage,
   RelativeTime,
+  secondsToWait,
   useFormSubmit,
 } from "glowyx-ui";
 import {
@@ -28,6 +29,15 @@ const icons = {
 
 /** What people call it, for the names of buttons and for what is said. */
 export const nameOf = ({ device, app }: Session) => `${device}, ${app}`;
+
+/** Why it didn't work, in words. Only what came with none at all counts as no answer. */
+export const whyNot = (
+  { message, errors, retryAfter }: Extract<FormResult, { ok: false }>,
+  labels: typeof ourLabels,
+) =>
+  message ||
+  Object.values(errors ?? {})[0] ||
+  (secondsToWait(retryAfter) === undefined ? labels.offline : labels.wait);
 
 const DAY = 86_400_000;
 
@@ -63,10 +73,13 @@ export function SessionRow({
   timeZone,
 }: SessionRowProps) {
   const { device, app, kind, place, address, lastActiveAt, isCurrent } = session;
-  const { submit, pending, message } = useFormSubmit<null, never>((_, options) => end(options), {
-    offlineMessage: labels.offline,
-    onDone: onEnded,
-  });
+  const { submit, pending, message } = useFormSubmit<null, never>(
+    async (_, options) => {
+      const answer = await end(options);
+      return answer.ok ? answer : { ...answer, message: whyNot(answer, labels) };
+    },
+    { offlineMessage: labels.offline, onDone: onEnded },
+  );
   const Icon = icons[kind];
   const isUnused = today - Date.parse(lastActiveAt) > unusedAfter * DAY;
   // The words around it may stand in another order in another language.
@@ -120,7 +133,7 @@ export function SessionRow({
                 <>
                   {before}
                   {now ? (
-                    <time dateTime={lastActiveAt}>
+                    <time dateTime={lastActiveAt} suppressHydrationWarning>
                       {formatRelativeTime(lastActiveAt, { now, locale, timeZone })}
                     </time>
                   ) : (
@@ -139,7 +152,9 @@ export function SessionRow({
               <p className="text-muted-foreground tabular-nums">
                 <bdi>{address ?? labels.noAddress}</bdi>
                 <br />
-                <time dateTime={lastActiveAt}>{exact}</time>
+                <time dateTime={lastActiveAt} suppressHydrationWarning>
+                  {exact}
+                </time>
               </p>
             )}
           </div>
@@ -156,13 +171,7 @@ export function SessionRow({
             </Button>
           )}
         </div>
-        <InlineMessage
-          size="md"
-          tone="error"
-          toneLabel={labels.error}
-          live="assertive"
-          className="empty:hidden"
-        >
+        <InlineMessage size="md" tone="error" toneLabel={labels.error} live="assertive">
           {message}
         </InlineMessage>
       </div>

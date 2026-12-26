@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import "../../../../../packages/ui/test/setup";
-import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
@@ -37,6 +37,7 @@ testSectionContract(SettingsSessions, {
     labels.onlyHere,
     labels.error,
     labels.offline,
+    labels.wait,
     labels.sample,
     ...sessions.map(({ address }) => address ?? ""),
     // They stand in one text with the browser, and near a place.
@@ -105,6 +106,50 @@ describe("signing one out", () => {
     expect(rows()[1]).toHaveTextContent("The server is asleep.");
     expect(out(names.phone)).toHaveFocus();
   });
+
+  it("leaves the focus where somebody is by then, or Enter would sign out another one", async () => {
+    let agree = () => {};
+    const onSignOut = () =>
+      new Promise<void>((resolve) => {
+        agree = resolve;
+      });
+    render(<SettingsSessions sessions={sessions} onSignOut={onSignOut} />);
+    await userEvent.setup().click(out(names.phone));
+    act(() => out(names.unknown).focus());
+    agree();
+    expect(await screen.findByText(labels.signedOut(names.phone))).toBeInTheDocument();
+    expect(out(names.unknown)).toHaveFocus();
+  });
+
+  it("shows one again that was used after that, as it wasn't signed out", async () => {
+    const { rerender } = render(<SettingsSessions sessions={sessions} onSignOut={fine} />);
+    await userEvent.setup().click(out(names.phone));
+    await waitFor(() => expect(rows()).toHaveLength(4));
+    rerender(<SettingsSessions sessions={[...sessions]} onSignOut={fine} />);
+    expect(rows()).toHaveLength(4);
+    const used = sessions.map((one) =>
+      one.id === "phone" ? { ...one, lastActiveAt: "2026-06-18T10:29:00Z" } : one,
+    );
+    rerender(<SettingsSessions sessions={used} onSignOut={fine} />);
+    expect(rows()).toHaveLength(5);
+  });
+
+  it("tells a limit without a word of its own as one", async () => {
+    render(
+      <SettingsSessions
+        sessions={sessions}
+        onSignOut={async () => ({ ok: false, retryAfter: 0 })}
+        onSignOutOthers={async () => ({ ok: false, retryAfter: 30 })}
+      />,
+    );
+    const user = userEvent.setup();
+    await user.click(out(names.phone));
+    await waitFor(() => expect(rows()[1]).toHaveTextContent(labels.wait));
+    await user.click(screen.getByRole("button", { name: labels.signOutAll(4) }));
+    const ask = await screen.findByRole("dialog", { name: labels.askAll(4) });
+    await user.click(within(ask).getByRole("button", { name: labels.doAll(4) }));
+    expect((await within(ask).findAllByText(labels.wait))[0]).toBeInTheDocument();
+  });
 });
 
 describe("signing out everywhere else", () => {
@@ -122,6 +167,16 @@ describe("signing out everywhere else", () => {
     expect(rows()).toHaveLength(1);
     await waitFor(() => expect(screen.getByRole("heading", { name: text.title })).toHaveFocus());
   });
+});
+
+it("gives no number of its own when the server has counted none", async () => {
+  render(<SettingsSessions sessions={sessions} onSignOut={fine} onSignOutOthers={fine} />);
+  const user = userEvent.setup();
+  await user.click(screen.getByRole("button", { name: labels.signOutAll(4) }));
+  await user.click(await screen.findByRole("button", { name: labels.doAll(4) }));
+  expect(
+    await screen.findByText("All other devices were signed out. Only this one is left."),
+  ).toBeInTheDocument();
 });
 
 it("folds a long list, and goes on where it was cut", async () => {

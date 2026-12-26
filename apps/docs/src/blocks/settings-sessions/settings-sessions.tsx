@@ -26,7 +26,7 @@ import {
   type Session,
   text,
 } from "./settings-sessions-data";
-import { nameOf, SessionRow } from "./settings-sessions-row";
+import { nameOf, SessionRow, whyNot } from "./settings-sessions-row";
 import { pretendToSignOut, pretendToSignOutOthers } from "./settings-sessions-sample";
 
 interface Options {
@@ -88,14 +88,20 @@ export function SettingsSessions({
   const panel = useRef<HTMLElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
 
-  // What was signed out here is gone, also before the page hears of it.
-  const [gone, setGone] = useState<ReadonlySet<string>>(new Set());
+  /**
+   * What was signed out here is gone, also before the page hears of it. With each stands when it was last
+   * used: one that was used since then is still signed in, whatever the answer was.
+   */
+  const [gone, setGone] = useState<ReadonlyMap<string, string>>(new Map());
   const [isWhole, setIsWhole] = useState(false);
   const [hasDetails, setHasDetails] = useState(false);
   const [said, setSaid] = useState("");
   const [today] = useState(() => (now ? Date.parse(now) : Date.now()));
   const all = sessions
-    .filter((session) => !gone.has(session.id))
+    .filter(({ id, lastActiveAt }) => {
+      const last = gone.get(id);
+      return last === undefined || Date.parse(lastActiveAt) > Date.parse(last);
+    })
     .sort(
       (a, b) =>
         Number(b.isCurrent ?? false) - Number(a.isCurrent ?? false) ||
@@ -108,8 +114,11 @@ export function SettingsSessions({
   /** The row whose button takes the focus once the page has changed, or the title if there is none. */
   const [next, setNext] = useState<{ id: string | undefined }>();
   useEffect(() => {
-    if (!next) return;
-    const rows = panel.current?.querySelectorAll<HTMLElement>("[data-session]") ?? [];
+    if (!next || !panel.current) return;
+    const { activeElement, body } = panel.current.ownerDocument;
+    // Somebody may be at another button by the time the answer is there, and press Enter just then.
+    if (activeElement && activeElement !== body) return;
+    const rows = panel.current.querySelectorAll<HTMLElement>("[data-session]");
     const row = [...rows].find(({ dataset }) => dataset.session === next.id);
     (row?.querySelector("button") ?? heading.current)?.focus();
   }, [next]);
@@ -144,7 +153,7 @@ export function SettingsSessions({
               onEnded={() => {
                 const at = others.indexOf(session);
                 setNext({ id: (others[at + 1] ?? others[at - 1])?.id });
-                setGone((last) => new Set([...last, session.id]));
+                setGone((last) => new Map([...last, [session.id, session.lastActiveAt]]));
                 setSaid(isSample ? labels.sample : labels.signedOut(nameOf(session)));
               }}
               {...{ hasDetails, unusedAfter, now, today, labels, locale, timeZone }}
@@ -176,12 +185,7 @@ export function SettingsSessions({
             {hasDetails ? labels.hideDetails : labels.showDetails}
           </Button>
         </div>
-        <InlineMessage
-          size="md"
-          tone={isSample ? "info" : "success"}
-          live="polite"
-          className="empty:hidden"
-        >
+        <InlineMessage size="md" tone={isSample ? "info" : "success"} live="polite">
           {said}
         </InlineMessage>
       </SettingsPanelBody>
@@ -190,18 +194,23 @@ export function SettingsSessions({
           <ConfirmPopover
             onConfirm={async () => {
               setSaid("");
-              const count = others.length;
               const { signal } = new AbortController();
               const answer = await (onSignOutOthers ?? pretendToSignOutOthers)({ signal });
               if (answer && !answer.ok) {
                 if (answer.canceled) return;
-                throw new Error(answer.message ?? labels.offline);
+                throw new Error(whyNot(answer, labels));
               }
-              setGone((last) => new Set([...last, ...others.map((session) => session.id)]));
+              setGone(
+                (last) =>
+                  new Map([
+                    ...last,
+                    ...others.map(({ id, lastActiveAt }) => [id, lastActiveAt] as const),
+                  ]),
+              );
               setNext({ id: undefined });
               setSaid(
                 onSignOutOthers
-                  ? labels.signedOutAll(answer?.data?.signedOut ?? count)
+                  ? labels.signedOutAll(answer?.data?.signedOut ?? null)
                   : labels.sample,
               );
             }}
