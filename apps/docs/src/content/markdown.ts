@@ -277,7 +277,8 @@ const block = (item: BlockItem): Parts => {
     "## Usage",
     fence(
       "tsx",
-      `import { ${name} } from "@/components/${item.id}/${item.id}";\n\nexport default function Page() {\n  return (\n    <main>\n      <${name} />\n    </main>\n  );\n}`,
+      item.usage ??
+        `import { ${name} } from "@/components/${item.id}/${item.id}";\n\nexport default function Page() {\n  return (\n    <main>\n      <${name} />\n    </main>\n  );\n}`,
     ),
     "## Built with",
     item.builtWith

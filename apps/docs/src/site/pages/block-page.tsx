@@ -152,7 +152,7 @@ export function BlockPage({ item }: { item: BlockItem }) {
           title: "Usage",
           content: (
             <>
-              <CodeBlock lang="tsx" code={blockUsage(item.id)} />
+              <CodeBlock lang="tsx" code={item.usage ?? blockUsage(item.id)} />
               <P>
                 The CLI puts the section at that path. If you copied its files yourself, import it
                 from the folder you put them in, such as{" "}

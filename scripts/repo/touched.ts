@@ -82,6 +82,7 @@ export const SHARED: readonly string[] = [
   "apps/docs/src/examples/",
   // A browser test draws letters with one of them.
   "apps/docs/src/fonts/",
+  "apps/docs/src/stages/",
   "apps/docs/src/variants/",
   // Vite follows it for each example.
   "apps/docs/tsconfig.json",
@@ -94,7 +95,7 @@ const OWN: readonly RegExp[] = [
   new RegExp(`^${SOURCES}/(?:${FOLDERS.join("|")})/[\\w-]+(?:\\.test)?\\.tsx?$`),
   /^packages\/ui\/e2e\/items\/[\w-]+\.(?:spec\.ts|fixture\.tsx)$/,
   new RegExp(`^${EXAMPLES}[\\w-]+\\.tsx$`),
-  /^apps\/docs\/src\/variants\/[\w-]+\.tsx$/,
+  /^apps\/docs\/src\/(?:stages|variants)\/[\w-]+\.tsx$/,
   new RegExp(`^${ENTRIES}/[\\w-]+\\.ts$`),
   new RegExp(`^${BLOCKS}/[\\w-]+/`),
 ];

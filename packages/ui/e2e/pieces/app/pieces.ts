@@ -22,6 +22,10 @@ const blocks = import.meta.glob<Record<string, ComponentType>>([
   "../../../../../apps/docs/src/blocks/*/*.tsx",
   "!**/*.test.tsx",
 ]);
+// The pages round those that show little alone.
+const stages = import.meta.glob<ComponentType>("../../../../../apps/docs/src/stages/*.tsx", {
+  import: "default",
+});
 const entries = import.meta.glob<Item>("../../../../../apps/docs/src/content/items/*.ts", {
   import: "default",
 });
@@ -69,6 +73,8 @@ async function loadVariants(id: string): Promise<ComponentType> {
 }
 
 async function loadBlock(id: string): Promise<ComponentType> {
+  const stage = `stages/${id}.tsx`;
+  if (Object.hasOwn(stages, `${docs}/${stage}`)) return load(stages, stage);
   const module = await load(blocks, `blocks/${id}/${id}.tsx`);
   const Block = module[inCapitals(id)];
   if (!Block) throw new Error(`apps/docs/src/blocks/${id}/${id}.tsx exports no ${inCapitals(id)}`);

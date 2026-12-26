@@ -109,6 +109,22 @@ const wrong: [string, Record<string, string>, string[], string[]?][] = [
     ],
   ],
   [
+    "a section without its stage, one that keeps quiet about it, and a stage that nobody has",
+    {
+      ...entry("block", "page", { stage: true }),
+      [`${blocks}/page/page.tsx`]: "export const Page = 1;",
+      ...entry("block", "wall"),
+      [`${blocks}/wall/wall.tsx`]: "export const Wall = 1;",
+      "apps/docs/src/stages/wall.tsx": "",
+      "apps/docs/src/stages/gone.tsx": "",
+    },
+    [
+      `${ENTRIES}/page.ts: it is drawn on a stage, and there is no apps/docs/src/stages/page.tsx`,
+      `${ENTRIES}/wall.ts: it says nothing of its stage, apps/docs/src/stages/wall.tsx`,
+      `apps/docs/src/stages/gone.tsx: has no entry: ${ENTRIES}/gone.ts`,
+    ],
+  ],
+  [
     "names of pieces and examples that aren't there",
     {
       ...entry("component", "menu", {
