@@ -230,7 +230,7 @@ const opens: Readonly<
   "setup-checklist": ["setup-checklist-floating", press],
   "task-tray": ["task-tray-uploads", (page) => page.getByRole("button").first().click()],
   "tool-picker": ["tool-picker-basic", press],
-  "time-zone-select": ["time-zone-select-basic", (page) => page.getByRole("combobox").click()],
+  "time-zone-select": ["variants", (page) => page.getByRole("combobox").first().click()],
   "tree-select": ["tree-select-basic", (page) => page.getByRole("combobox").click()],
   "user-menu": ["user-menu-basic", press],
   "voice-picker": ["voice-picker-basic", press],
