@@ -7786,6 +7786,10 @@
         {
           "path": "apps/docs/src/blocks/article-page/article-page-progress.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/article-page/article-page-words.ts",
+          "type": "registry:component"
         }
       ]
     },
@@ -7877,6 +7881,10 @@
         },
         {
           "path": "apps/docs/src/blocks/blog-magazine/blog-magazine-sample.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/blog-magazine/blog-magazine-words.ts",
           "type": "registry:component"
         },
         {

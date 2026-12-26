@@ -163,15 +163,14 @@ export const exceptions: Readonly<
     why: "Three second steps in one: a QR code made in the page, a passkey, and a phone number with all countries to search in, then the recovery codes to copy, save and print.",
   },
   "/blocks/article-page/": {
-    script: 365 * kB,
-    html: 325 * kB,
-    gz: 47 * kB,
-    why: "A whole article with its contents, notes that open in the text, a table and coloured code, 38 kB of script by itself, and React's data has all of it again. Its pictures are drawn, 20 kB that photos don't need.",
+    html: 280 * kB,
+    gz: 44 * kB,
+    why: "A whole article with its contents, notes that open in the text, a table and a button to copy at each heading, and React's data has all of it again. Its two pictures and two portraits are drawn, 40 kB that photos don't need.",
   },
   "/blocks/blog-magazine/": {
-    html: 275 * kB,
-    gz: 35 * kB,
-    why: "The front page of a magazine: about thirty pieces with their dates and links, the pictures of six drawn in the page, and React's data has them again.",
+    html: 210 * kB,
+    gz: 30 * kB,
+    why: "The front page of a magazine. Its four pictures and two portraits are drawn, and React's data has them again, 60 kB in all that photos don't need.",
   },
   "/blocks/site-header-publication/": {
     html: 185 * kB,
