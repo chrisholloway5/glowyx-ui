@@ -1,5 +1,5 @@
 import { articles } from "@/lib/articles";
-import { textOf } from "@/lib/markdown";
+import { textOf, wordsOf } from "@/lib/markdown";
 
 export const dynamic = "force-static";
 
@@ -7,6 +7,14 @@ export const dynamic = "force-static";
 export const GET = () =>
   Response.json(
     Object.fromEntries(
-      articles().map(({ id, summary, blocks }) => [id, `${summary} ${textOf(blocks)}`]),
+      articles().map(({ id, summary, blocks, notes, updates, corrections }) => [
+        id,
+        [
+          summary,
+          textOf(blocks),
+          ...[...notes.values()].map(wordsOf),
+          ...[...updates, ...corrections].map(({ inside }) => textOf(inside)),
+        ].join(" "),
+      ]),
     ),
   );

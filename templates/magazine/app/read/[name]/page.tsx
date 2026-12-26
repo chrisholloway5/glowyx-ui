@@ -21,7 +21,7 @@ import {
   writtenBy,
 } from "@/lib/articles";
 import { dataOf } from "@/lib/facts";
-import { metadataOf } from "@/lib/metadata";
+import { metadataOfArticle } from "@/lib/metadata";
 import { StructuredData } from "@/lib/structured-data";
 
 export const dynamicParams = false;
@@ -40,7 +40,7 @@ async function find({ params }: Props): Promise<Piece> {
 
 export async function generateMetadata(props: Props) {
   const piece = await find(props);
-  return metadataOf(pageAt(piece.href));
+  return metadataOfArticle(pageAt(piece.href), piece);
 }
 
 /** News of a story that goes on, above its text. */
@@ -126,6 +126,9 @@ export default async function ArticleRoute(props: Props) {
       >
         <Updates updates={updates} />
         <Blocks blocks={blocks} notes={notes} />
+        <p className="hidden text-sm print:block">
+          {words.printed(paper.name, new URL(href, paper.url).href)}
+        </p>
       </ArticlePage>
       <ArticleAuthor
         authors={authors.flatMap(({ id: writer }) => {

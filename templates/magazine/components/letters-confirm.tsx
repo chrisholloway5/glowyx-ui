@@ -77,9 +77,12 @@ export function LettersConfirm({
         <>
           <h2 className="text-3xl/9">{words.ask}</h2>
           <ul className="mt-4 list-disc ps-5 text-lg/8">
-            {reader.letters.map((id) => (
-              <li key={id}>{names[id] ?? id}</li>
-            ))}
+            {/* In the order of the paper, and not in that of the presses. */}
+            {Object.keys(names)
+              .filter((id) => reader.letters.includes(id))
+              .map((id) => (
+                <li key={id}>{names[id]}</li>
+              ))}
           </ul>
           <p className="wrap-anywhere mt-4 text-muted-foreground">{words.to(reader.email)}</p>
           <div className="mt-6 flex flex-wrap gap-3">

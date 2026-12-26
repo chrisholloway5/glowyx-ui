@@ -1,7 +1,8 @@
-import { paper } from "@/content/paper";
+import { addressOf, paper } from "@/content/paper";
 import { pages } from "@/content/site";
 import type { Writer } from "@/content/writers";
 import type { Piece } from "./articles";
+import { pictureOf } from "./metadata";
 import { articleSchema, breadcrumbSchema } from "./structured-data";
 
 const whole = (href: string) => new URL(href, paper.url).href;
@@ -31,7 +32,8 @@ export function dataOf(piece: Piece) {
     { site: paper.url },
   );
   const article = articleSchema(
-    { ...piece, summary: piece.summary },
+    // Search engines take no drawing as SVG, so they get the picture of a shared link.
+    { ...piece, picture: addressOf(`/share/${pictureOf(piece)}`) },
     {
       type: "NewsArticle",
       publisher: { name: paper.name, href: pages.home.href },

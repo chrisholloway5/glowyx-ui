@@ -52,6 +52,12 @@ export default async function TopicRoute(props: Props) {
       <StructuredData
         data={breadcrumbSchema([...trail, { label: name, href }], { site: paper.url })}
       />
+      <link
+        rel="alternate"
+        type="application/atom+xml"
+        title={words.feed(name)}
+        href={feeds.of(id)}
+      />
       <BlogTopic
         className="afloat"
         title={name}

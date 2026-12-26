@@ -36,6 +36,12 @@ export default async function WriterRoute(props: Props) {
     <Frame path={href}>
       <StructuredData data={profileOf(writer)} />
       {band && <Band name={band} alt="" />}
+      <link
+        rel="alternate"
+        type="application/atom+xml"
+        title={`${name}: ${paper.name}`}
+        href={feeds.of(id)}
+      />
       <BlogAuthor
         person={{
           id,

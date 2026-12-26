@@ -107,6 +107,13 @@ html {
   }
 }
 
+/* A form can't send without scripts. The page of the letters says then how else to reach the paper. */
+@media (scripting: none) {
+  form[data-slot="signup-form"] {
+    display: none;
+  }
+}
+
 /* A word that is wider than a phone breaks, and doesn't push the page wider. */
 h1,
 h2,
