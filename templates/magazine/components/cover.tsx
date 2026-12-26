@@ -21,7 +21,7 @@ export function Cover({ piece }: { piece: Piece }) {
           </p>
           <h2
             id="cover"
-            className="mt-3 text-balance text-5xl/[1.02] tracking-tight sm:text-6xl/[1]"
+            className="mt-3 w-full text-balance text-5xl/[1.02] tracking-tight sm:text-6xl/[1]"
           >
             <LinkOverlay href={href}>{title}</LinkOverlay>
           </h2>
@@ -35,7 +35,10 @@ export function Cover({ piece }: { piece: Piece }) {
           >
             <span>{labels.minutes(readingMinutes(words))}</span>
           </ArticleByline>
-          <span aria-hidden="true" className={`${buttonVariants({ size: "lg" })} mt-7`}>
+          <span
+            aria-hidden="true"
+            className={`${buttonVariants({ size: "lg" })} mt-7 print:hidden`}
+          >
             {front.read}
           </span>
         </div>

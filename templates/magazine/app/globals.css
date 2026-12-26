@@ -107,8 +107,15 @@ html {
   }
 }
 
-/* A form can't send without scripts. The page of the letters says then how else to reach the paper. */
+/* A form can't send without scripts, and WithoutScripts says beside it how else to reach us. Nor can it on paper. */
 @media (scripting: none) {
+  footer form[data-slot="signup-form"],
+  form[data-slot="signup-form"]
+    :is([data-slot="field-label"], [data-slot="input-group"], [data-slot="status-button"]) {
+    display: none;
+  }
+}
+@media print {
   form[data-slot="signup-form"] {
     display: none;
   }
@@ -147,6 +154,8 @@ h4 {
   white-space: nowrap;
   /* The room that the first letter has at its left. */
   margin-left: -0.045em;
+  /* Its box is larger than its letters, and lies over the links above it. */
+  pointer-events: none;
 }
 .name > span {
   display: block;
@@ -168,12 +177,17 @@ h4 {
   overflow: clip;
 }
 .front .piece-below {
+  /* The same water once more, for whatever measures how well these words can be read. */
+  background-color: var(--water);
   color: var(--muted-foreground);
 }
 .front > [data-slot="container"] > [data-slot="navbar"] {
   background: none;
   backdrop-filter: none;
   border-block-color: var(--border);
+}
+.front > [data-slot="container"] [data-slot="navbar-item"] {
+  background-color: var(--water);
 }
 .name::before {
   position: absolute;
@@ -227,6 +241,38 @@ h4 {
     var(--sky) calc(var(--cut) + var(--strip))
   );
   content: "";
+}
+/* A browser leaves the ground off the paper, so there is no water there, and the words in it are dark. */
+@media print {
+  .in-water,
+  .front .piece-below,
+  .front > [data-slot="container"] {
+    --water: #ffffff;
+    --background: #ffffff;
+    --foreground: #0d2a33;
+    --muted-foreground: #37484a;
+    --card: #ffffff;
+    --card-foreground: #0d2a33;
+    --border: rgb(13 42 51 / 0.28);
+  }
+  .name-below {
+    color: #37484a;
+  }
+}
+/* Whoever sets the colours has the name whole. A browser would lay a ground behind it, and over what is near. */
+@media (forced-colors: active) {
+  .name {
+    forced-color-adjust: none;
+    color: CanvasText;
+  }
+  .name-above {
+    color: inherit;
+    clip-path: none;
+  }
+  .name-below,
+  .name::before {
+    display: none;
+  }
 }
 @media print, (forced-colors: active) {
   .afloat h1 {

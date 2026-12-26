@@ -11,6 +11,7 @@ import { Blocks } from "@/components/article-text";
 import { Frame } from "@/components/frame";
 import { NewsletterInline } from "@/components/newsletter-inline/newsletter-inline";
 import { PageHead } from "@/components/page-head";
+import { WithoutScripts } from "@/components/without-scripts";
 import { nextLetter } from "@/content/newsletters";
 import { addressOf, paper } from "@/content/paper";
 import { pageAt, pages } from "@/content/site";
@@ -76,6 +77,7 @@ export default async function LetterRoute(props: Props) {
         locale={paper.locale}
         className="print:hidden noscript:hidden"
       />
+      <WithoutScripts />
     </Frame>
   );
 }

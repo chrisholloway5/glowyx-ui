@@ -86,6 +86,15 @@ test.describe("the front page", () => {
     }
   });
 
+  test("lets a press on the row above the name through, over which its box lies", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await open(page, "/");
+    await page.locator("header a[href*='/archive']").first().click();
+    await expect(page).toHaveURL(/\/archive\/?$/);
+  });
+
   test("has the name as its only h1, and a small one once that has gone", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await open(page, "/");
@@ -354,15 +363,17 @@ test.describe("letters by mail", () => {
     expect(await kept(page)).toBeNull();
   });
 
-  test("gives an address to write to where no script runs, and shows no form", async ({
+  test("gives an address to write to where no script runs, and no field for one", async ({
     browser,
   }) => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
-    for (const show of ["/letters/", "/letters/confirm/", "/letters/yours/"]) {
+    const shows = ["/", "/letters/", "/letters/41/", "/letters/confirm/", "/letters/yours/"];
+    for (const show of shows) {
       await openTemplate(page, { id, show }, { scripts: false });
       await expect(page.locator("main a[href^='mailto:']:visible").first(), show).toBeVisible();
-      await expect(page.locator("form:visible"), show).toHaveCount(0);
+      const fields = page.locator("[type=email]:visible, [type=submit]:visible");
+      await expect(fields, show).toHaveCount(0);
     }
     await context.close();
   });

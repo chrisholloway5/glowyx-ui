@@ -4,6 +4,7 @@ import { Cover } from "@/components/cover";
 import { Frame } from "@/components/frame";
 import { NewsletterPreview } from "@/components/newsletter-preview/newsletter-preview";
 import { Picture } from "@/components/picture";
+import { WithoutScripts } from "@/components/without-scripts";
 import { now, paper } from "@/content/paper";
 import { pages } from "@/content/site";
 import { topics } from "@/content/topics";
@@ -53,26 +54,29 @@ export default function FrontPage() {
         timeZone={paper.timeZone}
       />
       {latest && (
-        <NewsletterPreview
-          className="in-sky"
-          latest={{
-            number: latest.number,
-            subject: latest.subject,
-            sent: latest.sent,
-            href: latest.href,
-            from: latest.from.name,
-            paragraphs: latest.blocks.flatMap((block) =>
-              block.kind === "paragraph" ? [textOf([block])] : [],
-            ),
-            ...(latest.drawing && { picture: <Picture name={latest.drawing} /> }),
-          }}
-          earlier={earlier
-            .slice(0, 4)
-            .map(({ number, subject, sent, href }) => ({ number, subject, sent, href }))}
-          first={articleDay(now, { timeZone: paper.timeZone })}
-          privacyHref={pages.privacy.href}
-          locale={paper.locale}
-        />
+        <>
+          <NewsletterPreview
+            className="in-sky"
+            latest={{
+              number: latest.number,
+              subject: latest.subject,
+              sent: latest.sent,
+              href: latest.href,
+              from: latest.from.name,
+              paragraphs: latest.blocks.flatMap((block) =>
+                block.kind === "paragraph" ? [textOf([block])] : [],
+              ),
+              ...(latest.drawing && { picture: <Picture name={latest.drawing} /> }),
+            }}
+            earlier={earlier
+              .slice(0, 4)
+              .map(({ number, subject, sent, href }) => ({ number, subject, sent, href }))}
+            first={articleDay(now, { timeZone: paper.timeZone })}
+            privacyHref={pages.privacy.href}
+            locale={paper.locale}
+          />
+          <WithoutScripts className="pt-16" />
+        </>
       )}
     </Frame>
   );
