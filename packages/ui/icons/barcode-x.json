@@ -1,0 +1,14 @@
+{
+  "id": "barcode-x",
+  "title": "Barcode with cross",
+  "category": "offers",
+  "tags": [
+    "delete barcode",
+    "cancel barcode",
+    "barcode failed",
+    "close barcode",
+    "delete product code",
+    "cancel product code"
+  ],
+  "shapes": [{ "part": "barcode" }, { "part": "badge-cross" }]
+}

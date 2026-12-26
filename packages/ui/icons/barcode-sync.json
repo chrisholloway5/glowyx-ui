@@ -1,0 +1,14 @@
+{
+  "id": "barcode-sync",
+  "title": "Barcode with round arrow",
+  "category": "offers",
+  "tags": [
+    "refresh barcode",
+    "sync barcode",
+    "update barcode",
+    "renew barcode",
+    "refresh product code",
+    "sync product code"
+  ],
+  "shapes": [{ "part": "barcode" }, { "part": "badge-sync" }]
+}

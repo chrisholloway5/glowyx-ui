@@ -1,0 +1,17 @@
+{
+  "id": "barcode-lock",
+  "title": "Barcode with lock",
+  "category": "offers",
+  "tags": [
+    "private barcode",
+    "locked barcode",
+    "protected barcode",
+    "secure barcode",
+    "private product code",
+    "locked product code"
+  ],
+  "shapes": [{ "part": "barcode" }, { "part": "badge-lock" }],
+  "allow": {
+    "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+  }
+}

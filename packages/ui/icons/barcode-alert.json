@@ -1,0 +1,14 @@
+{
+  "id": "barcode-alert",
+  "title": "Barcode with alert",
+  "category": "offers",
+  "tags": [
+    "barcode warning",
+    "barcode problem",
+    "barcode error",
+    "check barcode",
+    "product code warning",
+    "product code problem"
+  ],
+  "shapes": [{ "part": "barcode" }, { "part": "badge-alert" }]
+}

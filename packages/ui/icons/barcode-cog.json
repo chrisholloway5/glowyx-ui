@@ -1,0 +1,14 @@
+{
+  "id": "barcode-cog",
+  "title": "Barcode settings",
+  "category": "offers",
+  "tags": [
+    "barcode settings",
+    "configure barcode",
+    "manage barcode",
+    "barcode options",
+    "product code settings",
+    "configure product code"
+  ],
+  "shapes": [{ "part": "barcode" }, { "part": "badge-gear" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "barcode-camera",
+  "title": "Barcode with camera",
+  "category": "offers",
+  "tags": [
+    "photo of barcode",
+    "barcode picture",
+    "scan barcode",
+    "barcode snapshot",
+    "photo of product code",
+    "product code picture"
+  ],
+  "shapes": [{ "part": "barcode" }, { "part": "badge-camera" }]
+}

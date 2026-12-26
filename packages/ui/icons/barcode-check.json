@@ -1,0 +1,14 @@
+{
+  "id": "barcode-check",
+  "title": "Barcode with check",
+  "category": "offers",
+  "tags": [
+    "barcode done",
+    "approved barcode",
+    "confirmed barcode",
+    "barcode complete",
+    "product code done",
+    "approved product code"
+  ],
+  "shapes": [{ "part": "barcode" }, { "part": "badge-check" }]
+}

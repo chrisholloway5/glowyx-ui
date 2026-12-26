@@ -1,0 +1,14 @@
+{
+  "id": "barcode-pencil",
+  "title": "Barcode edit",
+  "category": "offers",
+  "tags": [
+    "edit barcode",
+    "change barcode",
+    "rename barcode",
+    "write barcode",
+    "edit product code",
+    "change product code"
+  ],
+  "shapes": [{ "part": "barcode" }, { "part": "badge-pencil" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "barcode-percent",
+  "title": "Barcode with percent sign",
+  "category": "offers",
+  "tags": [
+    "barcode discount",
+    "barcode rate",
+    "barcode offer",
+    "barcode sale",
+    "product code discount",
+    "product code rate"
+  ],
+  "shapes": [{ "part": "barcode" }, { "part": "badge-percent" }]
+}

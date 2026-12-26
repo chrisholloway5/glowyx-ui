@@ -1,0 +1,14 @@
+{
+  "id": "barcode-plus",
+  "title": "Barcode with plus",
+  "category": "offers",
+  "tags": [
+    "add barcode",
+    "new barcode",
+    "create barcode",
+    "extra barcode",
+    "add product code",
+    "new product code"
+  ],
+  "shapes": [{ "part": "barcode" }, { "part": "badge-plus" }]
+}
