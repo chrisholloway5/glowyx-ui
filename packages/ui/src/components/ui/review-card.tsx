@@ -187,8 +187,10 @@ export const ReviewCard = forwardRef<HTMLElement, ReviewCardProps>(function Revi
       "relative flex min-w-0 flex-col",
       size === "sm" ? "gap-2.5 text-sm" : "gap-3 text-[0.9375rem]/relaxed",
       variant === "card" && [
-        "rounded-xl border border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs",
-        size === "sm" ? "p-4" : "p-5",
+        "rounded-(--glowyx-review-card-radius,--theme(--radius-xl)) border border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs",
+        size === "sm"
+          ? "p-(--glowyx-review-card-pad,--spacing(4))"
+          : "p-(--glowyx-review-card-pad,--spacing(5))",
       ],
     ),
     {
@@ -502,7 +504,9 @@ export const ReviewCardPhotos = forwardRef<HTMLElement, ReviewCardPhotosProps>(
     const rest = photos.length - shown.length;
     const tile = cn(
       "relative block overflow-hidden rounded-[min(calc(var(--radius)*0.625),0.75rem)] border border-border bg-muted",
-      size === "sm" ? "size-14" : "size-18",
+      size === "sm"
+        ? "size-(--glowyx-review-card-photo-size,--spacing(14))"
+        : "size-(--glowyx-review-card-photo-size,--spacing(18))",
     );
     const element = usePart(
       "ul",
@@ -790,7 +794,10 @@ export const ReviewList = forwardRef<HTMLDivElement, ReviewListProps>(function R
             role="list"
             aria-label={label}
             data-slot="review-list-items"
-            className={cn("m-0 flex min-w-0 list-none flex-col p-0", variant === "card" && "gap-4")}
+            className={cn(
+              "m-0 flex min-w-0 list-none flex-col p-0",
+              variant === "card" && "gap-(--glowyx-review-card-gap,--spacing(4))",
+            )}
           >
             {reviews.map((review, index) => (
               <li
@@ -798,7 +805,8 @@ export const ReviewList = forwardRef<HTMLDivElement, ReviewListProps>(function R
                 data-slot="review-list-item"
                 className={cn(
                   "min-w-0",
-                  variant === "plain" && "border-border not-first:border-t not-first:pt-6 pb-6",
+                  variant === "plain" &&
+                    "border-border not-first:border-t not-first:pt-(--glowyx-review-card-gap,--spacing(6)) pb-(--glowyx-review-card-gap,--spacing(6))",
                 )}
               >
                 {review}

@@ -644,7 +644,7 @@ const seatClasses = [
   "[&_[data-seat]>:first-child]:transition-[fill] [&_[data-seat]>:first-child]:duration-150 motion-reduce:[&_[data-seat]>:first-child]:transition-none",
   "[&_[data-status]>:first-child]:fill-transparent [&_[data-status]>:first-child]:stroke-muted-foreground/60 [&_[data-status]>:first-child]:stroke-1 [&_[data-status=blocked]>:first-child]:[stroke-dasharray:1.5_2]",
   "[&_[data-hatch]]:stroke-1 [&_[data-hatch]]:stroke-muted-foreground",
-  "[&_[data-selected]>:first-child]:fill-primary [&_[data-selected]>:first-child]:stroke-primary [&_[data-selected]>:first-child]:[stroke-dasharray:none] [&_[data-selected]>:first-child]:[filter:drop-shadow(0_0_2.5px_color-mix(in_oklab,var(--primary)_calc(35%_+_35%_*_var(--glow-dark,0)),transparent))]",
+  "[&_[data-selected]>:first-child]:fill-(--glowyx-seat-picker-fill,--theme(--color-primary)) [&_[data-selected]>:first-child]:stroke-(color:--glowyx-seat-picker-fill,--theme(--color-primary)) [&_[data-selected]>:first-child]:[stroke-dasharray:none] [&_[data-selected]>:first-child]:[filter:drop-shadow(0_0_2.5px_color-mix(in_oklab,var(--glowyx-seat-picker-fill,var(--primary))_calc(35%_+_35%_*_var(--glow-dark,0)),transparent))]",
   "[&_[data-seat]_svg]:text-foreground [&_[data-selected]_svg]:text-primary-foreground [&_[data-seat]_text]:fill-foreground [&_[data-seat]_text]:font-medium [&_[data-seat]_text]:text-[8px] [&_[data-dot]]:fill-foreground [&_[data-dot]]:stroke-[1.5] [&_[data-dot]]:stroke-card",
   "[print-color-adjust:exact] forced-colors:[&_[data-seat]>:first-child]:fill-[Canvas] forced-colors:[&_[data-seat]>:first-child]:stroke-[CanvasText] forced-colors:[&_[data-status]>:first-child]:stroke-[GrayText] forced-colors:[&_[data-hatch]]:stroke-[GrayText]",
   "forced-colors:[&_[data-selected]>:first-child]:fill-[Highlight] forced-colors:[&_[data-selected]>:first-child]:stroke-[Highlight] forced-colors:[&_[data-selected]_svg]:text-[HighlightText]",
@@ -1013,7 +1013,7 @@ export const SeatPickerMap = forwardRef<HTMLDivElement, SeatPickerMapProps>(func
         onPointerDown={onPointerDown}
         onClick={onClick}
         data-slot="seat-picker-frame"
-        className="w-full rounded-lg border border-border bg-card has-[[data-seat]:focus-visible]:border-ring forced-colors:has-[[data-seat]:focus-visible]:border-[Highlight]"
+        className="w-full rounded-(--glowyx-seat-picker-radius,--theme(--radius-lg)) border border-border bg-card has-[[data-seat]:focus-visible]:border-ring forced-colors:has-[[data-seat]:focus-visible]:border-[Highlight]"
         style={{
           ...frameProps.style,
           height: `max(${high(15)}, min(${high(32)}, ${(100 * box.height) / box.width}cqw))`,

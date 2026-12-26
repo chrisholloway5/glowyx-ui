@@ -31,8 +31,10 @@ const shadow = (role: string) =>
  * size, on a phone, under the pointer, or because the app's --popup-shadow comes first.
  */
 const elsewhere: Record<string, readonly string[]> = {
+  "glowyx-address-display-card-pad": ["0.75rem"],
   "glowyx-alert-gap": ["0.625rem"],
   "glowyx-alert-pad": ["0.75rem"],
+  "glowyx-app-store-button-height": ["2.25rem", "3.25rem"],
   "glowyx-avatar-overlap": ["0.25rem", "0.375rem", "0.75rem", "1.25rem"],
   "glowyx-breadcrumbs-gap": ["0.25rem"],
   "glowyx-breadcrumbs-text": ["0.75rem"],
@@ -43,6 +45,8 @@ const elsewhere: Record<string, readonly string[]> = {
     "var(--glowyx-control-gap-lg, 0.5rem)",
   ],
   "glowyx-button-icon": ["var(--glowyx-icon-sm, 0.875rem)"],
+  "glowyx-cart-line-pad": ["0.75rem"],
+  "glowyx-cart-line-picture-size": ["56px", "88px"],
   "glowyx-chart-grid-line": ["revert-layer"],
   "glowyx-chart-line-width": ["revert-layer"],
   "glowyx-checkbox-list-pad": ["0.25rem", "0.5rem"],
@@ -60,6 +64,7 @@ const elsewhere: Record<string, readonly string[]> = {
   "glowyx-color-swatch-picker-radius": ["calc(var(--radius) * 0.875)"],
   "glowyx-combobox-list-height": ["22.25rem"],
   "glowyx-control-md": ["2.25rem"],
+  "glowyx-delivery-tracker-mark-size": ["1.5rem"],
   "glowyx-dialog-shadow": [shadow("dialog")],
   "glowyx-error-summary-pad": ["0.75rem"],
   "glowyx-fields-line-area": ["var(--glowyx-fields-line-hover, var(--input))"],
@@ -70,6 +75,8 @@ const elsewhere: Record<string, readonly string[]> = {
   "glowyx-filter-bar-radius": [
     "var(--glowyx-button-radius, var(--glowyx-radius-control, calc(var(--radius) * 4)))",
   ],
+  "glowyx-free-shipping-meter-height": ["0.25rem"],
+  "glowyx-gift-options-pad": ["0.75rem"],
   "glowyx-icon-button-radius": [
     "calc(var(--radius) * 0.375)",
     "calc(var(--radius) * 0.5)",
@@ -79,6 +86,8 @@ const elsewhere: Record<string, readonly string[]> = {
     "var(--glowyx-control-text-sm, 0.8125rem)",
     "var(--glowyx-control-text-lg, 1rem)",
   ],
+  "glowyx-invoice-gap": ["1.75rem"],
+  "glowyx-invoice-pad": ["1rem", "1.25rem"],
   "glowyx-key-value-editor-gap": ["0.75rem"],
   "glowyx-like-button-fill": [
     "color-mix(in oklab, var(--glow-3, oklch(0.87 0.16 95)) calc(64% + var(--glow-dark, 0) * 36%), var(--foreground))",
@@ -90,11 +99,29 @@ const elsewhere: Record<string, readonly string[]> = {
   "glowyx-number-pad-gap": ["0.5rem"],
   "glowyx-number-pad-height": ["3rem", "4.5rem"],
   "glowyx-number-pad-width": ["14rem", "22rem"],
+  "glowyx-nutrition-table-tile-gap": ["0.375rem"],
+  "glowyx-nutrition-table-tile-radius": ["calc(var(--radius) * 0.875)"],
+  "glowyx-order-card-pad": ["0.75rem"],
+  "glowyx-order-summary-gap": ["0.5rem"],
   "glowyx-otp-field-radius": ["calc(var(--radius) * 0.875)"],
   "glowyx-otp-field-size": ["2.25rem", "3rem"],
   "glowyx-pad-page": ["1rem", "2rem"],
   "glowyx-pagination-size": ["var(--glowyx-control-md, 2.25rem)"],
+  "glowyx-payment-card-width": [
+    "12.5rem",
+    "23.75rem",
+    "7.885rem * 1.5858",
+    "11.83rem * 1.5858",
+    "14.98rem * 1.5858",
+  ],
+  "glowyx-payment-mark-radius": ["calc(var(--radius) * 0.1875)", "calc(var(--radius) * 0.375)"],
   "glowyx-popover-shadow": [shadow("popup")],
+  "glowyx-price-tiers-gap": ["0.75rem"],
+  "glowyx-product-card-pad": ["0.75rem", "1.25rem"],
+  "glowyx-product-card-picture-size": ["5rem", "9rem"],
+  "glowyx-product-card-radius": ["var(--radius) * 1.25"],
+  "glowyx-product-grid-gap-x": ["0.75rem"],
+  "glowyx-product-grid-gap-y": ["1rem", "0.75rem", "1.5rem"],
   "glowyx-question-flow-gap": ["2rem"],
   "glowyx-question-matrix-height": ["2.5rem"],
   "glowyx-radius-field": ["var(--radius)"],
@@ -104,8 +131,12 @@ const elsewhere: Record<string, readonly string[]> = {
     "calc(var(--radius) * 1.25)",
   ],
   "glowyx-ranking-list-height": ["2.5rem", "3.5rem"],
+  "glowyx-rating-summary-height": ["0.375rem", "0.625rem"],
   "glowyx-repeater-gap": ["0.75rem", "1.25rem"],
   "glowyx-repeater-pad": ["0.75rem", "1.25rem"],
+  "glowyx-review-card-gap": ["1.5rem"],
+  "glowyx-review-card-pad": ["1rem"],
+  "glowyx-review-card-photo-size": ["3.5rem"],
   "glowyx-scroll-area-bar-size": ["0.5rem"],
   "glowyx-segmented-control-radius": [
     "calc(var(--radius) * 1.25)",
@@ -115,6 +146,7 @@ const elsewhere: Record<string, readonly string[]> = {
   "glowyx-signature-pad-height": ["8.75rem", "15rem"],
   "glowyx-slider-thumb": ["1rem", "1.5rem"],
   "glowyx-slider-track": ["0.25rem", "0.5rem"],
+  "glowyx-stock-status-dot-size": ["0.375rem"],
   "glowyx-table-cell-x": [
     "min(var(--glowyx-pad-cell, 0.75rem), 0.5rem)",
     "max(var(--glowyx-pad-cell, 0.75rem), 1rem)",
@@ -136,6 +168,11 @@ const elsewhere: Record<string, readonly string[]> = {
   "glowyx-toast-shadow": [shadow("popup")],
   "glowyx-tooltip-pad": ["0.75rem"],
   "glowyx-tooltip-text": ["0.875rem"],
+  "glowyx-transfer-details-pad": ["0.875rem"],
+  "glowyx-variant-picker-gap": ["0.375rem"],
+  "glowyx-variant-picker-picture-size": ["3rem", "5rem"],
+  "glowyx-variant-picker-radius": ["min(calc(var(--radius) * 0.5+2px), calc(0.625rem+2px))"],
+  "glowyx-voucher-pad": ["0.875rem"],
 };
 /** A row's corner goes by the popup's: that corner without the space between them. */
 const item =

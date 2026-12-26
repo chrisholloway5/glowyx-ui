@@ -201,4 +201,17 @@ export default {
     "The score is read once, as 4.6 out of 5 and 312 reviews, and its stars are hidden. Rows that filter are toggle buttons in a group named Filter by stars, each read as 5 stars, 70%, 218 reviews. Rows to read are a list, and a chosen one is its current item. The bars are drawings beside the same numbers, and a scale is read as words, such as Slightly small.",
   motion:
     "The bars grow once, for 700 ms, when they are first seen. With reduced motion they are there at once.",
+  variables: [
+    {
+      name: "--glowyx-rating-summary-height",
+      default: "0.5rem",
+      description: "How thick a bar is.",
+    },
+    {
+      name: "--glowyx-rating-summary-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-control, calc(var(--radius) * 4))",
+      description: "The corner of a bar.",
+    },
+  ],
 } as const satisfies Item;
