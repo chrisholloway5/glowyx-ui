@@ -1,0 +1,14 @@
+{
+  "id": "presentation-search",
+  "title": "Presentation search",
+  "category": "work",
+  "tags": [
+    "find slides",
+    "look for slides",
+    "browse slides",
+    "slides lookup",
+    "find pitch",
+    "look for pitch"
+  ],
+  "shapes": [{ "part": "board" }, { "part": "badge-search", "inside": true, "move": [-6.75, -9] }]
+}
