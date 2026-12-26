@@ -47,13 +47,17 @@ export function exampleOf(fields: readonly ApiField[]): Record<string, unknown> 
 
 /** The request of a call, with its examples in their places. */
 export function requestOf(
-  { method, path, inPath = [], inQuery = [], inHeaders = [], body }: ApiCall,
+  { method, path, inPath = [], inQuery = [], inHeaders = [], body, bodyExample }: ApiCall,
   base: string,
   credential: { name: string; value: string } | null,
 ): ApiRequest {
-  const places = exampleOf(inPath);
+  // A place without an example stays one: a word of ours would look like an address.
+  const places = Object.fromEntries(inPath.map(({ name, example }) => [name, example]));
   const query = new URLSearchParams(
-    Object.entries(exampleOf(inQuery)).map(([name, value]) => [name, String(value)]),
+    // A list is sent as its name again and again.
+    Object.entries(exampleOf(inQuery)).flatMap(([name, value]) =>
+      [value].flat().map((each) => [name, String(each)]),
+    ),
   ).toString();
   const filled = path.replace(/\{(.+?)\}/g, (place, name: string) =>
     places[name] === undefined ? place : encodeURIComponent(String(places[name])),
@@ -68,7 +72,7 @@ export function requestOf(
       ),
       ...(body ? [["Content-Type", "application/json"] as const] : []),
     ],
-    ...(body && { body: exampleOf(body) }),
+    ...(body && { body: bodyExample ?? exampleOf(body) }),
   };
 }
 
@@ -76,6 +80,8 @@ interface Style {
   step: string;
   list: readonly [string, string];
   map: readonly [string, string];
+  /** An object with nothing in it, where the marks alone would mean a list. */
+  emptyMap?: string;
   /** The name of a field with what stands behind it. */
   key: (name: string) => string;
   /** A word, a number, yes, no or nothing. */
@@ -93,7 +99,7 @@ function literal(value: unknown, style: Style, indent = ""): string {
     : Object.entries(value as object).map(
         ([name, each]) => `${style.key(name)}${literal(each, style, inner)}`,
       );
-  if (entries.length === 0) return `${open}${close}`;
+  if (entries.length === 0) return (!isArray && style.emptyMap) || `${open}${close}`;
   return `${open}\n${entries.map((entry) => `${inner}${entry},\n`).join("")}${indent}${close}`;
 }
 
@@ -125,6 +131,7 @@ const php: Style = {
   step: "    ",
   list: ["[", "]"],
   map: ["[", "]"],
+  emptyMap: "new stdClass()",
   key: (name) => `${phpWord(name)} => `,
   value: (value) => (typeof value === "string" ? phpWord(value) : quoted(value)),
 };

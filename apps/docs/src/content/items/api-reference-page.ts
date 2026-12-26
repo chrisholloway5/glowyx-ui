@@ -36,8 +36,8 @@ export default function Page() {
 }`,
   makeItYours: [
     {
-      text: "`fromOpenApi` turns an OpenAPI 3.1 file into all that the page draws. Run it on your server or in your build. It follows references within the file, makes one of `allOf` and takes `oneOf` as a choice. Where it meets a rule that it doesn't read, it stops and names the place.",
-      code: 'import file from "./openapi.json";\nimport { fromOpenApi } from "@/components/api-reference-page/api-reference-page-openapi";\n\n<ApiReferencePage {...fromOpenApi(file)} />',
+      text: "`fromOpenApi` turns an OpenAPI 3.0 or 3.1 file into the title, the address and every call. Run it on your server or in your build. It follows references within the file, makes one of `allOf` and takes `oneOf` as a choice. Where it meets a rule that it doesn't read, or a call that sends something other than JSON, it stops and names the place. In the file's own words only what stands between backticks is drawn as code, and other Markdown stays as it is. `basics` and `credential` aren't in such a file and are yours to write.",
+      code: 'import file from "./openapi.json";\nimport { fromOpenApi } from "@/components/api-reference-page/api-reference-page-openapi";\n\n<ApiReferencePage {...fromOpenApi(file)} basics={[]} credential={null} />',
     },
     {
       text: "Without such a file, write the calls by hand as in `api-reference-page-data.tsx`. The code beside a call is made from the `example` of each field, so the two can't drift apart.",

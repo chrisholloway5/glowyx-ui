@@ -378,10 +378,14 @@ function Call({ call, base, credential, languages, labels, level, partLevel }: C
 }
 
 function Answer({ answer, labels }: { answer: ApiAnswer; labels: typeof ourLabels }) {
-  const { status, fields, example } = answer;
+  const { status, fields, example, kind } = answer;
   const body = example ?? (fields && exampleOf(fields));
   if (body === undefined)
-    return <p className="px-4 py-3 text-muted-foreground text-sm">{labels.empty}</p>;
+    return (
+      <p className="px-4 py-3 text-muted-foreground text-sm">
+        {kind ? labels.kind(kind) : labels.empty}
+      </p>
+    );
   return (
     <CallCode
       code={JSON.stringify(body, null, 2)}

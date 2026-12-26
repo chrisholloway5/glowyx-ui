@@ -31,6 +31,8 @@ export interface ApiAnswer {
   fields?: readonly ApiField[];
   /** What the code shows. Left out, it is written from the examples of `fields`. */
   example?: unknown;
+  /** What it is where it isn't JSON, such as "image/png". */
+  kind?: string;
 }
 
 export interface ApiCall {
@@ -47,6 +49,8 @@ export interface ApiCall {
   inQuery?: readonly ApiField[];
   inHeaders?: readonly ApiField[];
   body?: readonly ApiField[];
+  /** What the code sends. Left out, it is written from the examples of `body`. */
+  bodyExample?: unknown;
   answers: readonly ApiAnswer[];
   /** `true`, or what to use instead. */
   deprecated?: string | true;
@@ -558,4 +562,6 @@ export const labels = {
   /** The name of the box with the code of a call, while it is higher than the window. */
   codeOf: (call: string) => `Code: ${call}`,
   empty: "Nothing comes back but the status.",
+  /** In place of the code of an answer that isn't JSON. */
+  kind: (kind: string) => `Comes as ${kind}.`,
 };

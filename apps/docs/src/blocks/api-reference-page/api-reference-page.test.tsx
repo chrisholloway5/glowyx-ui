@@ -169,6 +169,36 @@ describe("the code", () => {
     expect(php).toContain("'words' => 'it\\'s \\\\ \"so\"',");
   });
 
+  it("leaves a place in the path to be seen that has no example", () => {
+    const inPath: data.ApiField[] = [
+      { name: "owner", type: "string", isRequired: true },
+      { name: "number", type: "integer", isRequired: true, example: 7 },
+    ];
+    const call = { ...callOf("get-payment"), path: "/{owner}/{number}", inPath };
+    expect(requestOf(call, "", null).url).toBe("/{owner}/7");
+  });
+
+  it("repeats the name of a list in the query, and sends the body that a call names", () => {
+    const { url, body } = requestOf(
+      {
+        ...callOf("create-payment"),
+        inQuery: [{ name: "expand", type: "array of strings", example: ["customer", "a b"] }],
+        bodyExample: [1, 2],
+      },
+      "",
+      null,
+    );
+    expect(url).toBe("/payments?expand=customer&expand=a+b");
+    expect(body).toEqual([1, 2]);
+  });
+
+  it("keeps an empty object one in PHP, where the same marks are a list", () => {
+    const request = { method: "POST", url: "/", headers: [], body: { options: {}, tags: [] } };
+    const php = languages.find(({ name }) => name === "PHP")?.write(request);
+    expect(php).toContain("'options' => new stdClass(),");
+    expect(php).toContain("'tags' => [],");
+  });
+
   it("changes its language in every call at once", async () => {
     render(<ApiReferencePage />);
     const [first] = screen.getAllByRole("tab", { name: "Python" });
@@ -301,6 +331,112 @@ describe("fromOpenApi", () => {
       '"#/components/schemas/None" leads nowhere at paths./pets/{id}.put.requestBody',
     );
     expect(() => fromOpenApi(fileWith({ $ref: "other.json" }))).toThrow("is in another file");
-    expect(() => fromOpenApi(fileWith({ type: "string" }))).toThrow("a body without named fields");
+    expect(() => fromOpenApi({ swagger: "2.0" })).toThrow("version 2.0 isn't read at openapi");
+    const upload = { content: { "image/png": {} } };
+    const file = { openapi: "3.1.0", paths: { "/a": { post: { requestBody: upload } } } };
+    expect(() => fromOpenApi(file)).toThrow("no JSON, but image/png at paths./a.post.requestBody");
+  });
+
+  const bodyOf = (schema: object, more: object = {}) =>
+    fromOpenApi({ ...fileWith(schema), ...more }).resources[0]?.calls[0]?.body;
+  const fieldWith = (schema: object, more?: object) =>
+    bodyOf({ type: "object", properties: { it: schema } }, more)?.[0];
+
+  it("tells the choices, the fields and the rules of what a list or a map holds", () => {
+    const [cat, dog] = ["cat", "dog"].map((title) => ({
+      title,
+      type: "object",
+      properties: { [title]: { type: "string" } },
+    }));
+    expect(fieldWith({ type: "array", items: { oneOf: [cat, dog] } })).toEqual({
+      name: "it",
+      type: "array of objects",
+      choices: [
+        { name: "cat", fields: [{ name: "cat", type: "string" }] },
+        { name: "dog", fields: [{ name: "dog", type: "string" }] },
+      ],
+    });
+    expect(fieldWith({ type: "array", items: { type: "string", maxLength: 5 } })?.rule).toBe(
+      "Each entry: At most 5 characters",
+    );
+    const dates = { type: "array", items: { type: "string", format: "date" } };
+    expect(fieldWith({ type: "array", items: dates })?.type).toBe(
+      "array of arrays of strings (date)",
+    );
+    expect(fieldWith({ type: "object", additionalProperties: dates.items })?.type).toBe(
+      "object of strings (date), each under a name of your own",
+    );
+    expect(fieldWith({ type: "object", additionalProperties: cat })?.fields).toEqual([
+      { name: "a-name-of-yours", type: "object", fields: [{ name: "cat", type: "string" }] },
+    ]);
+  });
+
+  it("tells every rule for a number, in 3.0 as in 3.1", () => {
+    expect(fieldWith({ type: "number", exclusiveMinimum: 0, maximum: 9, multipleOf: 3 })).toEqual({
+      name: "it",
+      type: "number",
+      rule: "More than 0. At most 9. In steps of 3",
+    });
+    const old = { type: "integer", minimum: 0, exclusiveMinimum: true, nullable: true };
+    expect(fieldWith(old, { openapi: "3.0.4" })).toEqual({
+      name: "it",
+      type: "integer or null",
+      rule: "More than 0",
+    });
+    expect(fieldWith({})?.type).toBe("anything");
+  });
+
+  it("says which of its fields a body needs, and leaves out what only an answer has", () => {
+    const properties = {
+      id: { type: "string", readOnly: true },
+      mail: { type: "string" },
+      phone: { type: "string", writeOnly: true },
+    };
+    const needs = [{ required: ["mail"] }, { required: ["phone"] }];
+    const file = fileWith({ type: "object", properties, anyOf: needs });
+    const call = fromOpenApi(file).resources[0]?.calls[0];
+    expect(call?.text).toBe("It needs `mail` or `phone`.");
+    expect(call?.body?.map(({ name }) => name)).toEqual(["mail", "phone"]);
+    const back = call?.answers.find(({ status }) => status === 200)?.fields?.[0]?.fields;
+    expect(back?.map(({ name }) => name)).toEqual(["id", "mail"]);
+  });
+
+  it("takes a list as a body, and the file's own example before one put together", () => {
+    const schema = { type: "array", items: { type: "string" } };
+    const own = {
+      content: { "application/json": { schema, examples: { one: { value: ["x"] } } } },
+    };
+    const file = { openapi: "3.1.0", paths: { "/a": { post: { requestBody: own } } } };
+    const call = fromOpenApi(file).resources[0]?.calls[0];
+    expect(call?.body?.[0]?.type).toBe("array of strings");
+    expect(call && requestOf(call, "", null).body).toEqual(["x"]);
+  });
+
+  it("says what an answer is that isn't JSON", () => {
+    const answers = { 200: { description: "The code.", content: { "image/png": {} } } };
+    const file = { openapi: "3.1.0", paths: { "/qr": { get: { responses: answers } } } };
+    const { resources: found } = fromOpenApi(file);
+    expect(found[0]?.calls[0]?.answers).toEqual([
+      { status: 200, text: "The code.", kind: "image/png" },
+    ]);
+    render(<ApiReferencePage resources={found} />);
+    expect(screen.getByText(labels.kind("image/png"))).toBeDefined();
+    expect(screen.queryByText(labels.empty)).toBeNull();
+  });
+
+  it("gives everything an address of its own, in any script, and joins the paths to the base", () => {
+    const get = (tag: string, operationId: string) => ({ tags: [tag], operationId });
+    const { base, resources: found } = fromOpenApi({
+      openapi: "3.1.0",
+      servers: [{ url: "https://{zone}.example/v1/", variables: { zone: { default: "eu" } } }],
+      paths: {
+        "/a": { get: get("支払い", "refunds") },
+        "/b": { get: get("Refunds", "main") },
+        "/c": { get: get("Prüfung", "refunds") },
+      },
+    });
+    expect(base).toBe("https://eu.example/v1");
+    const ids = found.flatMap(({ id, calls: own }) => [id, ...own.map((call) => call.id)]);
+    expect(ids).toEqual(["支払い", "refunds", "refunds-2", "main-2", "prüfung", "refunds-3"]);
   });
 });
