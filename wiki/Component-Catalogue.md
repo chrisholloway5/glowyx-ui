@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->479 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->481 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -12,7 +12,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 [Forms and inputs](#forms-and-inputs) (75) ·
 [Dates and times](#dates-and-times) (32) ·
-[Data display](#data-display) (33) ·
+[Data display](#data-display) (35) ·
 [Media](#media) (26) ·
 [Navigation](#navigation) (31) ·
 [Layout](#layout) (19) ·
@@ -168,6 +168,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Data Table Toolbar](https://glowyx-ui.com/docs/components/data-table-toolbar/) | The bar above a table: search, filters, view options and actions, folding on phones. |
 | [Data Table Views](https://glowyx-ui.com/docs/components/data-table-views/) | Named views of a table: a set of filters, sorting and columns to come back to. |
 | [Description List](https://glowyx-ui.com/docs/components/description-list/) | Names and values of one thing, such as an order's number, date and address. |
+| [Diff Viewer](https://glowyx-ui.com/docs/components/diff-viewer/) | Shows what changed between two texts, side by side or in one column. |
 | [File Item](https://glowyx-ui.com/docs/components/file-item/) | A file with its kind, name, size and state, as a row, a tile or a chip. |
 | [File Type Icon](https://glowyx-ui.com/docs/components/file-type-icon/) | A sheet that shows what kind of file something is. |
 | [Icon Tile](https://glowyx-ui.com/docs/components/icon-tile/) | An icon on a tinted shape, for features, lists, cards and empty states. |
@@ -182,6 +183,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Reactions](https://glowyx-ui.com/docs/components/reactions/) | Small reactions with counts below a message, a comment or a post. |
 | [Show More](https://glowyx-ui.com/docs/components/show-more/) | Folds a long text or block after some lines and opens it with a button. |
 | [Sortable List](https://glowyx-ui.com/docs/components/sortable-list/) | A list people put in order by dragging, by a menu or with the keyboard. |
+| [Sortable Tree](https://glowyx-ui.com/docs/components/sortable-tree/) | A nested list people arrange by dragging, from a menu or with the keyboard. |
 | [Stat](https://glowyx-ui.com/docs/components/stat/) | One figure with its name, its change and room for a small chart. |
 | [Status](https://glowyx-ui.com/docs/components/status/) | A dot or icon with a word: online, delayed, failed, or any state of your own. |
 | [Success Illustrations](https://glowyx-ui.com/docs/components/success-illustrations/) | Pictures for done, sent, paid, welcome and other good moments. |

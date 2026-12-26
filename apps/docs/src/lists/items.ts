@@ -255,6 +255,8 @@ import dialogFrameItem from "../content/items/dialog-frame.ts";
 import dialogHostItem from "../content/items/dialog-host.ts";
 import dialogLayoutItem from "../content/items/dialog-layout.ts";
 import diffLinesItem from "../content/items/diff-lines.ts";
+import diffViewerItem from "../content/items/diff-viewer.ts";
+import diffViewerRowsItem from "../content/items/diff-viewer-rows.ts";
 import differenceChartItem from "../content/items/difference-chart.ts";
 import directionProviderItem from "../content/items/direction-provider.ts";
 import dockItem from "../content/items/dock.ts";
@@ -844,6 +846,8 @@ import slugifyItem from "../content/items/slugify.ts";
 import smallMultiplesItem from "../content/items/small-multiples.ts";
 import smallMultiplesDataItem from "../content/items/small-multiples-data.ts";
 import sortableListItem from "../content/items/sortable-list.ts";
+import sortableTreeItem from "../content/items/sortable-tree.ts";
+import sortableTreePlacesItem from "../content/items/sortable-tree-places.ts";
 import spamTrapItem from "../content/items/spam-trap.ts";
 import sparklineItem from "../content/items/sparkline.ts";
 import speedDialItem from "../content/items/speed-dial.ts";
@@ -1071,6 +1075,7 @@ import useScrollStateItem from "../content/items/use-scroll-state.ts";
 import useSectionPointerItem from "../content/items/use-section-pointer.ts";
 import useSeekSliderItem from "../content/items/use-seek-slider.ts";
 import useSmoothTextItem from "../content/items/use-smooth-text.ts";
+import useSortableTreeDragItem from "../content/items/use-sortable-tree-drag.ts";
 import useSoundItem from "../content/items/use-sound.ts";
 import useStableCallbackItem from "../content/items/use-stable-callback.ts";
 import useSteadyPendingItem from "../content/items/use-steady-pending.ts";
@@ -1253,6 +1258,7 @@ export const items = listOf(
   dataTableToolbarItem,
   dataTableViewsItem,
   descriptionListItem,
+  diffViewerItem,
   fileItemItem,
   fileTypeIconItem,
   iconTileItem,
@@ -1267,6 +1273,7 @@ export const items = listOf(
   reactionsItem,
   showMoreItem,
   sortableListItem,
+  sortableTreeItem,
   statItem,
   statusItem,
   successIllustrationsItem,
@@ -2000,6 +2007,7 @@ export const items = listOf(
   useDialogBodyItem,
   dialogFrameItem,
   diffLinesItem,
+  diffViewerRowsItem,
   directionProviderItem,
   dockLensItem,
   documentViewerLayoutItem,
@@ -2172,6 +2180,7 @@ export const items = listOf(
   slopeChartLinesItem,
   slugifyItem,
   smallMultiplesDataItem,
+  sortableTreePlacesItem,
   sphereItem,
   splitInputMathItem,
   springItem,
@@ -2221,6 +2230,7 @@ export const items = listOf(
   unwrapElementItem,
   useActivePlaceItem,
   useHeatmapPlaceItem,
+  useSortableTreeDragItem,
   useAttachItem,
   useBrowserDictationItem,
   useChartCursorItem,

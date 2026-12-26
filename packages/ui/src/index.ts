@@ -2159,6 +2159,23 @@ export {
 } from "./components/ui/dialog-host.js";
 export { DialogBody, type DialogBodyProps } from "./components/ui/dialog-layout.js";
 export {
+  DiffComments,
+  type DiffCommentsProps,
+  DiffFile,
+  type DiffFileOwnProps,
+  type DiffFileProps,
+  type DiffLinePlace,
+  type DiffNote,
+  type DiffSide,
+  DiffStats,
+  type DiffStatsOwnProps,
+  type DiffStatsProps,
+  DiffViewer,
+  type DiffViewerLabels,
+  type DiffViewerOwnProps,
+  type DiffViewerProps,
+} from "./components/ui/diff-viewer.js";
+export {
   type DocumentHighlight,
   type DocumentPicture,
   type DocumentRotation,
@@ -4571,6 +4588,15 @@ export {
   type SortableListProps,
   type SortableOptions,
 } from "./components/ui/sortable-list.js";
+export {
+  SortableTree,
+  type SortableTreeLabels,
+  type SortableTreeMove,
+  type SortableTreeNode,
+  type SortableTreeOwnProps,
+  type SortableTreeProps,
+  type SortableTreeState,
+} from "./components/ui/sortable-tree.js";
 export { SpamTrap, type SpamTrapOwnProps, type SpamTrapProps } from "./components/ui/spam-trap.js";
 export {
   FloatingButton,

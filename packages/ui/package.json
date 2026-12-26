@@ -733,6 +733,10 @@
       "types": "./dist/lib/diff-lines.d.ts",
       "default": "./dist/lib/diff-lines.js"
     },
+    "./diff-viewer": {
+      "types": "./dist/components/ui/diff-viewer.d.ts",
+      "default": "./dist/components/ui/diff-viewer.js"
+    },
     "./difference-chart": {
       "types": "./dist/components/charts/difference-chart.d.ts",
       "default": "./dist/components/charts/difference-chart.js"
@@ -2004,6 +2008,10 @@
     "./sortable-list": {
       "types": "./dist/components/ui/sortable-list.d.ts",
       "default": "./dist/components/ui/sortable-list.js"
+    },
+    "./sortable-tree": {
+      "types": "./dist/components/ui/sortable-tree.d.ts",
+      "default": "./dist/components/ui/sortable-tree.js"
     },
     "./spam-trap": {
       "types": "./dist/components/ui/spam-trap.d.ts",

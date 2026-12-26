@@ -755,8 +755,8 @@ function List({
 }: {
   views: readonly View[];
   label: string;
-  isInside?: boolean;
-  hidden?: boolean;
+  isInside?: boolean | undefined;
+  hidden?: boolean | undefined;
   look: Look;
 }) {
   const { variant, size, indent } = look;

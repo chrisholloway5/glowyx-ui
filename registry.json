@@ -1433,6 +1433,18 @@
       ]
     },
     {
+      "name": "diff-viewer",
+      "type": "registry:ui",
+      "title": "Diff Viewer",
+      "description": "Shows what changed between two texts, side by side or in one column.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/diff-viewer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "file-item",
       "type": "registry:ui",
       "title": "File Item",
@@ -1596,6 +1608,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/sortable-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sortable-tree",
+      "type": "registry:ui",
+      "title": "Sortable Tree",
+      "description": "A nested list people arrange by dragging, from a menu or with the keyboard.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/sortable-tree.tsx",
           "type": "registry:ui"
         }
       ]
@@ -11025,6 +11049,18 @@
       ]
     },
     {
+      "name": "diff-viewer-rows",
+      "type": "registry:lib",
+      "title": "Diff Viewer Rows",
+      "description": "Works out which lines of a comparison show, in which rows, and in which pieces.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/diff-viewer-rows.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "dock-lens",
       "type": "registry:lib",
       "title": "Dock lens",
@@ -13077,6 +13113,18 @@
       ]
     },
     {
+      "name": "sortable-tree-places",
+      "type": "registry:lib",
+      "title": "Sortable Tree Places",
+      "description": "Works out where a node of a tree may go from a pointer, a key or a menu.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/sortable-tree-places.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "sphere",
       "type": "registry:lib",
       "title": "Sphere",
@@ -13660,6 +13708,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-heatmap-place.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-sortable-tree-drag",
+      "type": "registry:hook",
+      "title": "Use Sortable Tree Drag",
+      "description": "Follows a mouse, a pen or a finger that takes a row of a tree along.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-sortable-tree-drag.ts",
           "type": "registry:hook"
         }
       ]

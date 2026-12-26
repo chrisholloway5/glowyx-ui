@@ -353,7 +353,7 @@ function LineNumber({
   line: DiffLine | undefined;
   side: DiffSide;
   /** Whether Tab leads to it. */
-  isStop?: boolean;
+  isStop?: boolean | undefined;
 }) {
   const { split, labels, onLineClick, file } = sheet;
   const value = line?.[side];
@@ -377,10 +377,12 @@ function LineNumber({
         !split && !sheet.wrap && "sticky z-1",
         // It lies on the line that shows the focus of its row, so it draws its own part of that.
         !split &&
-          !sheet.wrap &&
-          (side === "before"
-            ? "group-focus-visible/diff-row:shadow-[inset_0_3px_--theme(--color-ring),inset_0_-3px_--theme(--color-ring),inset_3px_0_--theme(--color-ring)]"
-            : "group-focus-visible/diff-row:shadow-[inset_0_3px_--theme(--color-ring),inset_0_-3px_--theme(--color-ring)]"),
+          !sheet.wrap && [
+            "group-focus-visible/diff-row:shadow-ring",
+            side === "before"
+              ? "group-focus-visible/diff-row:[box-shadow:inset_0_var(--glowyx-ring-width,3px)_var(--tw-shadow-color),inset_0_calc(var(--glowyx-ring-width,3px)*-1)_var(--tw-shadow-color),inset_var(--glowyx-ring-width,3px)_0_var(--tw-shadow-color)]"
+              : "group-focus-visible/diff-row:[box-shadow:inset_0_var(--glowyx-ring-width,3px)_var(--tw-shadow-color),inset_0_calc(var(--glowyx-ring-width,3px)*-1)_var(--tw-shadow-color)]",
+          ],
         !split && !sheet.wrap && (side === "before" ? "left-0" : "left-(--glowyx-diff-viewer-old)"),
         split && side === "after" && "border-border border-l",
       )}
@@ -639,7 +641,7 @@ const Row = memo(function Row({
             tabIndex: isStop ? 0 : -1,
             "aria-label": labels.change(change, changes as number),
           })}
-        className="group/diff-row scroll-my-16 outline-ring focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:-outline-offset-[3px]"
+        className="group/diff-row scroll-my-16 outline-ring focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-offset-[calc(var(--glowyx-ring-width,3px)*-1)]"
       >
         {split ? (
           <>
