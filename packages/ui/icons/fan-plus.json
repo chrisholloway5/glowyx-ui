@@ -1,0 +1,7 @@
+{
+  "id": "fan-plus",
+  "title": "Fan with plus",
+  "category": "appliances",
+  "tags": ["add fan", "new fan", "create fan", "extra fan", "add ventilation", "new ventilation"],
+  "shapes": [{ "part": "fan-beside" }, { "part": "badge-plus" }]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "fan",
+  "title": "Fan",
+  "category": "appliances",
+  "names": ["fan", "ventilation"],
+  "shapes": [{ "part": "fan-beside" }],
+  "badges": ["plus", "check", "x", "alert", "sync", "cog", "clock", "wifi", "zap", "leaf", "lock"]
+}

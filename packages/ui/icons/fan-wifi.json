@@ -1,0 +1,14 @@
+{
+  "id": "fan-wifi",
+  "title": "Fan with wireless signal",
+  "category": "appliances",
+  "tags": [
+    "wireless fan",
+    "connected fan",
+    "smart fan",
+    "fan online",
+    "wireless ventilation",
+    "connected ventilation"
+  ],
+  "shapes": [{ "part": "fan-beside" }, { "part": "badge-wifi" }]
+}

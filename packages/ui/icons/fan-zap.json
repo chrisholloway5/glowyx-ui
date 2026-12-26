@@ -1,0 +1,14 @@
+{
+  "id": "fan-zap",
+  "title": "Fan with bolt",
+  "category": "appliances",
+  "tags": [
+    "fast fan",
+    "instant fan",
+    "fan power",
+    "fan automation",
+    "fast ventilation",
+    "instant ventilation"
+  ],
+  "shapes": [{ "part": "fan-beside" }, { "part": "badge-bolt" }]
+}
