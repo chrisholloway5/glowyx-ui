@@ -1,17 +1,9 @@
 import { expect, type Page, test } from "@playwright/test";
 import { openPiece } from "./page.js";
 
+// The docs show it on a page, above an article with the id "ferry".
 const show = { id: "site-header-publication", show: "block" };
 const topics = ["Boats", "Workshop", "Kitchen", "Garden", "Harbour", "People", "Books", "Letters"];
-
-/** A page to scroll through, below the header. */
-const addPage = (page: Page) =>
-  page.evaluate(() => {
-    const article = document.createElement("article");
-    article.id = "planks";
-    article.innerHTML = `<h1>Two new planks</h1>${"<p style='margin:2rem 0'>Larch, and four minutes to bend it.</p>".repeat(60)}`;
-    document.querySelector("header")?.parentElement?.append(article);
-  });
 
 const links = (page: Page) => page.locator("header").getByRole("link", { name: "Boats" });
 
@@ -20,24 +12,27 @@ test("shows a slim bar once the name has gone, and the page keeps its height", {
 }, async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 700 });
   await openPiece(page, show);
-  await addPage(page);
   const height = () => page.evaluate(() => document.documentElement.scrollHeight);
+  const inPage = page.getByRole("navigation", { name: "Sections", exact: true });
+  const inBar = page.getByRole("navigation", { name: "Sections, in the bar" });
   const before = await height();
-  await expect(links(page)).toHaveCount(1);
-  const large = await links(page).boundingBox();
+  const large = await inPage.boundingBox();
   expect(large?.y).toBeGreaterThan(100);
+  await expect(inBar).toHaveCount(0);
 
-  await page.evaluate(() => window.scrollTo(0, 900));
-  await expect(links(page)).toHaveCount(1);
-  await expect.poll(async () => (await links(page).boundingBox())?.y).toBeLessThan(60);
+  await page.evaluate(() => window.scrollTo(0, 600));
+  await expect(inBar.getByRole("link", { name: "Boats" })).toBeInViewport();
+  expect((await inBar.boundingBox())?.y).toBeLessThan(60);
+  await expect(inPage).not.toBeInViewport();
   expect(await height()).toBe(before);
 
   await page.evaluate(() => window.scrollTo(0, 0));
-  await expect(links(page)).toHaveCount(1);
-  await expect.poll(async () => (await links(page).boundingBox())?.y).toBe(large?.y);
+  await expect(inBar).toHaveCount(0);
+  expect((await inPage.boundingBox())?.y).toBe(large?.y);
 });
 
-test("is passed once by Tab", async ({ page }) => {
+test("is passed once by Tab", async ({ page, browserName }) => {
+  test.skip(browserName === "webkit", "Its Tab passes by links");
   await page.setViewportSize({ width: 1280, height: 700 });
   await openPiece(page, show);
   await page.locator("header a").first().focus();
@@ -84,12 +79,11 @@ test("begins on a phone with the current section in sight", { tag: "@engines" },
 
 test("swaps the sections for the title while one reads", { tag: "@engines" }, async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 700 });
-  await openPiece(page, show, { props: { article: { id: "planks", title: "Two new planks" } } });
-  await addPage(page);
-  const title = page.locator("header p", { hasText: "Two new planks" });
+  await openPiece(page, show, { props: { article: { id: "ferry", title: "The ferry" } } });
+  const title = page.locator("header p", { hasText: "The ferry" });
   await expect(links(page)).toBeVisible();
   await expect(title).toBeHidden();
-  await page.evaluate(() => window.scrollTo(0, 1200));
+  await page.evaluate(() => window.scrollTo(0, 700));
   await expect(title).toBeVisible();
   await expect(links(page)).toHaveCount(0);
 });

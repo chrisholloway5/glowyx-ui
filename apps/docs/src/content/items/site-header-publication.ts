@@ -8,6 +8,7 @@ export default {
   title: "Publication Header",
   description: "The name large at first, then the sections, and a slim bar once the name has gone.",
   keywords: ["masthead", "nameplate", "magazine header", "newspaper", "blog header", "sections"],
+  stage: true,
   makeItYours: [
     {
       text: "Name, motto, sections and the two notes beside the name stand in `site-header-publication-data.tsx`. The name fills the width it has, whatever its length. For lettering of your own, pass an `svg` as `lettering`.",
@@ -20,7 +21,7 @@ export default {
     },
     {
       text: "Over an article, pass its id and title. The slim bar is there from the start, shows the title once the article's own has gone, and has a line for how far one has read.",
-      code: '<SiteHeaderPublication article={{ id: "planks", title: "Two new planks" }} />',
+      code: '<SiteHeaderPublication article={{ id: "ferry", title: "The ferry will stop here again" }} />',
     },
     {
       text: "While something is going on, `breaking` puts one line with a link above everything.",
