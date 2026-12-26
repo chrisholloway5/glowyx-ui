@@ -234,8 +234,20 @@ const parts: Record<string, (link: Given) => ReactElement> = {
   VideoThumbnail: (link) => <Ui.VideoThumbnail src="/a.png" title={name} {...link} />,
 };
 
-/** Those that only take a link in `render`. */
+/** One row, whose link is drawn by a router of the app's own. */
+function RowOf({ link }: { link: ReactElement }) {
+  const table = Ui.useDataTable({
+    rows: [{ id: "a", name }],
+    columns: [{ id: "name", header: "Name" }],
+    getRowId: ({ id }) => id,
+  });
+  return <Ui.DataTable table={table} label="Rows" rowHref={() => "/a"} renderLink={() => link} />;
+}
+
+/** Those that only take a link in `render`, or in a part that is named otherwise. */
 const drawn: Record<string, (link: ReactElement) => ReactElement> = {
+  DataTable: (link) => <RowOf link={link} />,
+  OrgChartNode: (link) => <Ui.OrgChartNode name={name} href="/a" linkRender={link} />,
   Button: (link) => (
     <Ui.Button nativeButton={false} render={link}>
       {name}
