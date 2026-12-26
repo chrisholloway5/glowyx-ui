@@ -8,4 +8,68 @@ export const blocks = {
     import("../blocks/analytics-dashboard/analytics-dashboard.tsx").then((file) => ({
       default: file.AnalyticsDashboard,
     })),
+  "changelog-page": () =>
+    import("../blocks/changelog-page/changelog-page.tsx").then((file) => ({
+      default: file.ChangelogPage,
+    })),
+  "contact-split": () =>
+    import("../blocks/contact-split/contact-split.tsx").then((file) => ({
+      default: file.ContactSplit,
+    })),
+  "cta-bar": () =>
+    import("../blocks/cta-bar/cta-bar.tsx").then((file) => ({ default: file.CtaBar })),
+  "cta-centered": () =>
+    import("../blocks/cta-centered/cta-centered.tsx").then((file) => ({
+      default: file.CtaCentered,
+    })),
+  "features-grid": () =>
+    import("../blocks/features-grid/features-grid.tsx").then((file) => ({
+      default: file.FeaturesGrid,
+    })),
+  "features-rows": () =>
+    import("../blocks/features-rows/features-rows.tsx").then((file) => ({
+      default: file.FeaturesRows,
+    })),
+  "features-split": () =>
+    import("../blocks/features-split/features-split.tsx").then((file) => ({
+      default: file.FeaturesSplit,
+    })),
+  "features-tabs": () =>
+    import("../blocks/features-tabs/features-tabs.tsx").then((file) => ({
+      default: file.FeaturesTabs,
+    })),
+  "hero-screen-below": () =>
+    import("../blocks/hero-screen-below/hero-screen-below.tsx").then((file) => ({
+      default: file.HeroScreenBelow,
+    })),
+  "logos-row": () =>
+    import("../blocks/logos-row/logos-row.tsx").then((file) => ({ default: file.LogosRow })),
+  "page-intro-plain": () =>
+    import("../blocks/page-intro-plain/page-intro-plain.tsx").then((file) => ({
+      default: file.PageIntroPlain,
+    })),
+  "pricing-cards": () =>
+    import("../blocks/pricing-cards/pricing-cards.tsx").then((file) => ({
+      default: file.PricingCards,
+    })),
+  "pricing-table": () =>
+    import("../blocks/pricing-table/pricing-table.tsx").then((file) => ({
+      default: file.PricingTable,
+    })),
+  "questions-accordion": () =>
+    import("../blocks/questions-accordion/questions-accordion.tsx").then((file) => ({
+      default: file.QuestionsAccordion,
+    })),
+  "site-footer-columns": () =>
+    import("../blocks/site-footer-columns/site-footer-columns.tsx").then((file) => ({
+      default: file.SiteFooterColumns,
+    })),
+  "site-header-menus": () =>
+    import("../blocks/site-header-menus/site-header-menus.tsx").then((file) => ({
+      default: file.SiteHeaderMenus,
+    })),
+  "testimonials-grid": () =>
+    import("../blocks/testimonials-grid/testimonials-grid.tsx").then((file) => ({
+      default: file.TestimonialsGrid,
+    })),
 } as const satisfies Readonly<Record<string, () => Promise<{ default: ComponentType }>>>;

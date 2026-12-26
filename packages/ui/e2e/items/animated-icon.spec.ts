@@ -18,23 +18,43 @@ const countRuns = (root: Locator) =>
       };
     }
   });
+/** Stops each movement of the icon's parts on its way, where the arrow is furthest from its place. */
+const holdRuns = (icon: Locator) =>
+  icon.evaluate((svg) => {
+    for (const part of svg.querySelectorAll("[data-part]")) {
+      const { animate } = Element.prototype;
+      part.animate = (...args) => {
+        const run = animate.apply(part, args);
+        run.pause();
+        run.currentTime = 240;
+        return run;
+      };
+    }
+  });
 
 test("moves when the edge of its button is hovered, and ends at rest", { tag: "@engines" }, async ({
   page,
 }) => {
   await open(page);
   const button = page.getByTestId("button");
+  const icon = button.locator("svg");
   const place = () =>
-    button.locator("[data-part='0']").evaluate((part) => part.getBoundingClientRect().x);
+    icon.locator("[data-part='0']").evaluate((part) => part.getBoundingClientRect().x);
   const rest = await place();
   const box = await button.boundingBox();
   if (!box) throw new Error("no button");
+  // Without a graphics card WebKit takes longer for a frame than the icon for its whole movement.
+  await holdRuns(icon);
   await page.mouse.move(box.x + box.width - 12, box.y + box.height / 2);
-  await expect.poll(() => moving(button)).toBeGreaterThan(0);
+  await expect.poll(place).toBeGreaterThan(rest);
   await page.mouse.move(0, 0);
+  await expect.poll(() => button.evaluate((el) => el.matches(":hover"))).toBe(false);
   // It isn't cut off when the pointer leaves.
-  expect(await moving(button)).toBeGreaterThan(0);
-  await expect.poll(() => moving(button)).toBe(0);
+  expect(await place()).toBeGreaterThan(rest);
+  await icon.evaluate((svg) => {
+    for (const run of svg.getAnimations({ subtree: true })) run.play();
+  });
+  await expect.poll(() => moving(icon)).toBe(0);
   expect(await place()).toBe(rest);
 });
 

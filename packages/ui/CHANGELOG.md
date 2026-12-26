@@ -1,5 +1,40 @@
 # glowyx-ui
 
+## 0.2.1
+
+Only fixes: no new components, and nothing in your app has to change.
+
+- **One thing looks different:** a Checkbox or a Radio that stands in a line of text sits about 4 pixels lower, in the middle of the words. How to put it back is said below. In a Field, or in a flex or grid box, nothing moves.
+- **Copied components stay as they are.** To update them, copy all of yours again together, because they share files that have changed.
+
+### Charts
+
+- Bring the line under the mouse of a Bump Chart forward with the first move after the arrow keys. Until now it took a second one. When the mouse leaves a name in the legend, the line that the arrow keys are on stands out again.
+- Bring the right line of a Bump Chart forward when the mouse goes quickly from a line to a name in the legend, or back. Until now all lines could stay as they are for as long as the mouse rested there.
+- Keep the step of an arrow key, and the click that pins a tooltip, when new rows come into a chart in the same moment. Until now the tooltip went back to the row from before.
+- Keep a Horizon Chart's row and a Bump Chart's line marked under a mouse that rests while ChartZoom zooms or moves the chart. Until now the mark went out until the mouse moved, and the tooltip of a long Horizon Chart jumped to its top.
+- Zoom with `+`, `-` and `0` round the row under a mouse that rests on the plot, and keep the tooltip on it. Until now each press put the tooltip on another row, and zoomed away from the one that was read. The tooltip also stays when a key presses a button of the zoom. When a stretch is marked with the mouse it no longer jumps to another row: it stays on its own, or goes out until the mouse moves if that row lies outside of the stretch.
+- Keep the tooltip on the row under the mouse when the mouse moves a little while ChartZoom zooms by wheel or pinch. Until now it could jump to a row far from the mouse, and stay there until the next move.
+- Keep Live Chart's tooltip and slider on their row when you come back from another tab, or scroll the chart into view again. Until now they could jump to a later row.
+- Keep Live Chart's tooltip on the row under the pointer for as long as that row is in the window, also when the pointer moves or taps in the very moment the window moves on. Until now the tooltip could stay on the row from before, or show the one beside it, until the next move.
+
+### Forms and shops
+
+- Show the first step of a Checkout open from the start when your steps stand in components of your own. It unfolded as the page loaded and pushed everything below it down, so a press there could miss. On a page that a server renders, go on passing the first step as `defaultValue`: the server can't see steps inside your own components.
+- Keep a Checkbox or a Radio in a line of text where it is when somebody chooses it. A checkbox jumped by 1 pixel and a radio by 4. Both now stand beside the middle of the words: an empty one about 4 pixels lower than before, a chosen checkbox about 3, and a chosen radio where it was. The line itself can get up to 3 pixels less high, or 4 with `density-touch`. These numbers are for text of 14 to 18 pixels. In a flex or grid box, as in Field, nothing moves. To put one back, set `style={{ verticalAlign: "baseline" }}`.
+- Keep Wheel Picker, Date Wheel and Time Wheel on their row when somebody presses an arrow key and at once the other one. When the page was busy at that moment, the wheel ended one row further on and told that value.
+- Let a Wheel Picker, Date Wheel or Time Wheel roll on when the next key comes just as it arrives at a row. In Chrome it could jump to the row after that instead.
+
+### Moving parts and layout
+
+- Close only the Floating Card with Escape when it stands in a dialog. The dialog closed with it.
+- A `FlipCard` with `flipOn="hover"` now turns again when the mouse comes back just as the card turns to its front. Before, it could lie on its front with the mouse on it.
+- `ExpandingPanels` now opens the panel that the mouse rests on, also when the mouse came to it just as another one opened. Before, the other one then stayed open until the mouse left the panel and came back.
+- A `Sidebar` with `peek` and `folds="icons"` now also goes when the mouse leaves it just as it comes up. Before, it could stay over the page until the mouse had been back to it.
+- Keep what people read in an `AnimatedList` where it is when an item comes or goes above the window while others are still arriving or making room. Before, it jumped by a whole row.
+- Keep Magnetic's light off the words around it while the button springs into place. Until now the light swung along, and for a moment small print 16 pixels away had a contrast of 4.3:1, where 4.5:1 is the least.
+- Find an entry of List Detail where it was left also when it closes right after it has scrolled, as with Tab to a link further down and then Escape on a busy page. It was at its top then. The same goes for every `ScrollBox` with a `restoreKey`.
+
 ## 0.2.0
 
 Glowyx UI now has 416 components, charts, effects and animated icons. 0.1.0 had 46.

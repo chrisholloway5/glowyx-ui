@@ -92,6 +92,70 @@ describe("Progress", () => {
     ]);
   });
 
+  it("counts steps, in words, and fills a step that is under way in part", () => {
+    render(
+      <Progress value={2.5} steps={5}>
+        <ProgressLabel>Set up your shop</ProgressLabel>
+        <ProgressValue />
+      </Progress>,
+    );
+    const bar = screen.getByRole("progressbar", { name: "Set up your shop" });
+    expect(bar).toHaveAttribute("aria-valuetext", "Step 2 of 5");
+    expect(bar).toHaveAttribute("aria-valuemax", "5");
+    expect(document.querySelector("[data-slot=progress-value]")).toHaveTextContent("Step 2 of 5");
+    const fills = [...document.querySelectorAll<HTMLElement>("[data-slot=progress-step-fill]")];
+    expect(fills.map(({ style }) => style.width)).toEqual(["100%", "100%", "50%", "0%", "0%"]);
+  });
+
+  it("takes other words for the steps, and keeps to their number", () => {
+    render(
+      <Progress value={9} steps={4} stepText={(value, steps) => `${value} von ${steps}`}>
+        <ProgressValue>{(text) => `Schritt ${text}`}</ProgressValue>
+      </Progress>,
+    );
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuetext", "4 von 4");
+    expect(document.querySelector("[data-slot=progress-value]")).toHaveTextContent(
+      "Schritt 4 von 4",
+    );
+  });
+
+  it("is one bar when there are too many steps, none, or no known value", () => {
+    const { rerender } = render(<Progress value={50} steps={200} aria-label="Pages" />);
+    const pieces = () => document.querySelectorAll("[data-slot=progress-step]");
+    expect(pieces()).toHaveLength(0);
+    expect(document.querySelector("[data-slot=progress-indicator]")).toHaveStyle({ width: "25%" });
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuetext", "Step 50 of 200");
+    rerender(<Progress value={50} steps={0} aria-label="Pages" />);
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuemax", "100");
+    rerender(<Progress value={null} steps={5} aria-label="Pages" />);
+    expect(pieces()).toHaveLength(0);
+    expect(document.querySelector("[data-indeterminate]")).not.toBeNull();
+  });
+
+  it("draws a buffer behind the bar, within the track, and doesn't read it", () => {
+    const buffer = () => document.querySelector<HTMLElement>("[data-slot=progress-buffer]");
+    const { rerender } = render(<Progress value={30} min={20} max={40} buffer={35} />);
+    expect(buffer()?.style.width).toBe("75%");
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "30");
+    rerender(<Progress value={30} min={20} max={40} buffer={90} />);
+    expect(buffer()?.style.width).toBe("100%");
+    rerender(<Progress value={30} />);
+    expect(buffer()).toBeNull();
+  });
+
+  it("has a size and a tone, and is as before without them", () => {
+    const { rerender } = render(<Progress value={30} />);
+    const track = () => document.querySelector("[data-slot=progress-track]");
+    const indicator = () => document.querySelector("[data-slot=progress-indicator]");
+    expect(track()).toHaveClass("h-(--glowyx-progress-size,--spacing(2))", "bg-muted");
+    expect(indicator()).toHaveClass("bg-primary");
+    rerender(<Progress value={30} size="lg" tone="success" />);
+    expect(track()).toHaveClass("h-4");
+    expect(track()).not.toHaveClass("h-(--glowyx-progress-size,--spacing(2))");
+    expect(indicator()).not.toHaveClass("bg-primary");
+    expect(screen.getByRole("progressbar")).toHaveAttribute("data-tone", "success");
+  });
+
   it("server-renders without touching window", () => {
     expect(() => renderToString(<Example value={60} />)).not.toThrow();
     expect(() => renderToString(<Example value={null} />)).not.toThrow();

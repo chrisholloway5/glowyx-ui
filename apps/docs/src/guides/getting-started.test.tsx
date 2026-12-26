@@ -9,8 +9,6 @@ import { compile } from "tailwindcss";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { movedSections } from "../content/moved";
 import { shadcnFiles } from "../content/shadcn-files";
-import { sourceLine } from "../content/source-line";
-import { files } from "../lists/files";
 import { type DrawnGuide, drawnGuide, throughPostcss } from "../site/drawn-guide.test-util";
 import { EditProfile } from "../snippets/first-dialog";
 import { DialogStill } from "./dialog-still";
@@ -86,14 +84,18 @@ describe("Getting started", () => {
     expect(css).toMatch(/\.rounded-lg \{\s*border-radius: var\(--radius\)/);
   });
 
-  // light-way.test.ts compiles the same lines in an app: it gets what the pieces need and no more.
-  it("names Button's files, with the rest of the package left out above them", () => {
-    const lines = snippetWith("theme-only.css").split("\n");
-    expect(lines.filter((line) => line.startsWith("@"))).toEqual([
+  // light-way.test.ts compiles these lines in an app: it gets what its pieces need and no more.
+  it("has the command write the file that the stylesheet imports", () => {
+    const { scripts } = JSON.parse(`{${snippetWith("glowyx-ui sources")}}`);
+    const command = "glowyx-ui sources app/glowyx-ui.css";
+    expect(scripts).toEqual({
+      dev: `${command} --all && next dev`,
+      build: `${command} && next build`,
+    });
+    expect(snippetWith("theme-only.css").trim().split("\n")).toEqual([
       '@import "tailwindcss";',
       '@import "glowyx-ui/theme-only.css";',
-      '@source not "../node_modules/glowyx-ui";',
-      sourceLine(files.button ?? []),
+      '@import "./glowyx-ui.css";',
     ]);
   });
 

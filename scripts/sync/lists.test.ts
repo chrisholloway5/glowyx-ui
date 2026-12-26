@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { repo } from "../items/load.ts";
 import { entry, example, folderOf, shell } from "../items/made-up.ts";
 import { writeFiles } from "./files.ts";
-import { lists, written } from "./lists.ts";
+import { byHand, lists, written } from "./lists.ts";
 
 const src = "packages/ui/src";
 const madeUp = {
@@ -72,7 +72,7 @@ describe("the lists", () => {
     expect(first.pieces).toBe(7);
     // Four of Switch and one of Bar Chart.
     expect(first.looks).toBe(5);
-    expect([...first.outOfDate.keys()].sort()).toEqual([...written].sort());
+    expect([...first.outOfDate.keys()].sort()).toEqual(written(root).sort());
     expect([...(await lists(root)).outOfDate.keys()]).toEqual([]);
 
     writeFileSync(join(root, "wiki/Home.md"), read("wiki/Home.md").replace("5 comp", "6 comp"));
@@ -85,7 +85,7 @@ describe("the lists", () => {
   });
 
   it("start with a line that says who writes them", () => {
-    for (const path of written.filter((path) => path.endsWith(".ts"))) {
+    for (const path of written(root).filter((path) => path.endsWith(".ts"))) {
       expect(read(path), path).toMatch(
         /^\/\/ Written by `npm run sync` from the pieces' own files\. Don't edit it\.\n\n\S/,
       );
@@ -306,7 +306,6 @@ export type { Side } from "./lib/types.js";
     expect(counts).toContain("themes: { theme: 1, preset: 1, mode: 0, style: 1 },");
     expect(counts).toContain("pairings: 0,");
     expect(counts).toContain("drawings: 2,");
-    expect(counts).toContain("drawnIcons: 10,");
     // The theme's two and the dock's.
     expect(counts).toContain("variables: 3,");
     const groups = outOfDate.get("apps/docs/src/lists/groups.ts");
@@ -342,7 +341,39 @@ export type { Side } from "./lib/types.js";
       cwd: repo,
       encoding: "utf8",
     });
-    expect(stdout.trim().split("\n")).toEqual(written);
+    expect(stdout.trim().split("\n")).toEqual(written());
+  });
+});
+
+describe("what people wrote in a file", () => {
+  it("is nothing of a list, and all of a file that isn't one", () => {
+    expect(byHand("packages/ui/src/index.ts", "export {};")).toBe("");
+    expect(byHand("packages/ui/src/styles/tokens.css", ":root {}")).toBe("");
+    expect(byHand("SECURITY.md", "<!-- sync:pieces -->3<!-- /sync:pieces -->")).toContain("3");
+  });
+
+  it("is a page without its counts and its tables", () => {
+    const page = (count: number, words = "of") =>
+      `It has <!-- sync:pieces -->${count}<!-- /sync:pieces --> ${words}\n<!-- sync:groups -->\n| ${count} |\n<!-- /sync:groups -->\n`;
+    expect(byHand("README.md", page(4))).toBe(byHand("README.md", page(3)));
+    expect(byHand("README.md", page(3, "or"))).not.toBe(byHand("README.md", page(3)));
+  });
+
+  it("is the manifest without its exports, and the registry without its items", () => {
+    const [manifest, registry] = ["packages/ui/package.json", "registry.json"];
+    const one = '{ "version": "1.0.0", "exports": { "./one": "./one.js" } }';
+    expect(byHand(manifest, one)).toBe(byHand(manifest, one.replaceAll("one", "two")));
+    expect(byHand(manifest, one)).not.toBe(byHand(manifest, one.replace("1.0.0", "1.0.1")));
+    expect(byHand(registry, '{ "name": "a", "items": [1] }')).toBe('{"name":"a"}');
+    // After a merge that went wrong, or before there was one.
+    expect(byHand(registry, "<<<<<<< HEAD")).toBe("<<<<<<< HEAD");
+  });
+
+  it("is less than all of it in every file that sync writes", () => {
+    for (const path of written()) {
+      const text = readFileSync(join(repo, path), "utf8");
+      expect(byHand(path, text).length, path).toBeLessThan(text.length);
+    }
   });
 });
 

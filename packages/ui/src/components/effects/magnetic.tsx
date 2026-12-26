@@ -17,7 +17,7 @@ const idle = ":disabled,[data-disabled],[aria-disabled=true]";
 const styles = [
   // The light goes further than the button, so it shows on the pointer's side. It is a shadow, because
   // a browser never paints one inside its own box: words without a background stay readable.
-  "[data-magnetic-light]{box-shadow:calc(var(--glowyx-magnetic-x,0px)*.75) calc(var(--glowyx-magnetic-y,0px)*.75) 18px -4px var(--glowyx-magnetic-color);opacity:var(--glowyx-magnetic-light,0)}",
+  "[data-magnetic-light]{box-shadow:var(--glowyx-magnetic-light-x,0) var(--glowyx-magnetic-light-y,0) 18px -4px var(--glowyx-magnetic-color);opacity:var(--glowyx-magnetic-light,0)}",
   "[data-magnetic-light],[data-magnetic-pull]{transform:translate3d(var(--glowyx-magnetic-x,0),var(--glowyx-magnetic-y,0),0)}",
   // Nothing follows the pointer without script or under reduced motion: the light comes up on hover.
   "[data-glowyx-magnetic]:not([data-following]) [data-magnetic-light]{transition:opacity .2s ease-out}",
@@ -67,9 +67,17 @@ export const Magnetic = forwardRef<HTMLElement, MagneticProps>(function Magnetic
     ({ x, y, presence, box }) => {
       const set = (name: string, value: string) =>
         ref.current?.style.setProperty(`--glowyx-magnetic-${name}`, value);
-      set("x", `${lean(x, box.width, near, far, presence).toFixed(2)}px`);
-      set("y", `${lean(y, box.height, near, far, presence).toFixed(2)}px`);
-      set("light", Math.max(0, Math.min(1, presence) * 0.8).toFixed(3));
+      // The button springs past its place and back. Its light goes no further than where it rests, or
+      // it would fall on words that are far enough away.
+      const held = Math.min(1, presence);
+      const along = (axis: "x" | "y", at: number, size: number) => {
+        const moved = lean(at, size, near, far, presence);
+        set(axis, `${moved.toFixed(2)}px`);
+        set(`light-${axis}`, `${(lean(at, size, near, far, held) * 1.75 - moved).toFixed(2)}px`);
+      };
+      along("x", x, box.width);
+      along("y", y, box.height);
+      set("light", Math.max(0, held * 0.8).toFixed(3));
     },
     {
       reach: near,

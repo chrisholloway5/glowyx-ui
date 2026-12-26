@@ -1,0 +1,48 @@
+# Adding a whole template
+
+A **template** is a finished site to start from: its own look, its pages, its words, made of the library's sections and pieces. It is a project in `templates/<id>/`, and people get it with one command, as a download, or section by section. A part of a page is a [section](adding-a-piece.md), and that is what most templates still need first.
+
+## In short
+
+```bash
+npm run new -- template flower-shop      # writes the entry and the first files, and names what is left to do
+npm run build                            # the package, once
+node scripts/templates/build.ts flower-shop
+npx playwright test --project=templates  # every page of every built template
+```
+
+`build.ts` makes a site of plain files in `.templates/site/templates/flower-shop/`, in about ten seconds, with the package of this repository and not the one on npm.
+
+## The files
+
+**Written by `npm run sync`** from the entry, so never change them by hand. They are in Git, because people copy the folder as it is:
+
+| File in `templates/<id>/` | Where it comes from |
+|---|---|
+| `package.json` | What its files import, in the versions that this repository tests |
+| `content/look.ts`, `app/look.css`, `app/font-fallbacks.css` | `look` in the entry: the presets, and a pairing of fonts |
+| `components/<section>/` | The sections that the entry names. The `-data` file is the template's own: sync writes it once, and then leaves it |
+| `next.config.ts`, `lib/metadata.ts`, `app/sitemap.ts`, `app/share/…` and other shared files | `scripts/templates/base/` |
+
+**Yours:**
+
+| File | What it holds |
+|---|---|
+| `apps/docs/src/content/items/<id>.ts` | **The entry**: what it is for, its pages with their sections, its look, how to make it one's own |
+| `content/site.ts` | The name, the address, and **one list of pages**, from which the menu, the footer, the titles, the site map and the pictures for shared links are made |
+| `components/<section>/<section>-data.tsx` | The words and pictures of each section |
+| `app/` | A page for each address, a page for wrong ones, `icon.svg` and `globals.css` |
+| `README.md` | For whoever starts with it: the first ten minutes |
+
+## What a good one has
+
+- **Words that could be true.** One invented business with its own prices, places and people, the same on every page. No filler, no praise of itself, no names or pictures of anybody real.
+- **Each fact once.** A price stands in one file, and every page takes it from there.
+- **A look of its own:** another pairing and another colour than the templates that are there. A test compares them.
+- **Every link leads somewhere**, forms say what happened, and nothing pretends: where a server is needed, the code says so in a comment, and the README too.
+
+## What is checked by itself
+
+`npm run sync` says what is wrong with an entry or its files. In a browser, every page of every template is opened, by day and by night, at 320, 768, 1280 and 1920 pixels, with text twice as large, with less motion and without a script. It has to have a title, a description and a picture of its own, links that lead somewhere, a visible focus, nothing in the console, nothing that jumps while it loads, and it must not be heavy. A pull request checks the templates that it touches, also through one of their pieces.
+
+What only this template promises goes into a test of its own, `packages/ui/e2e/templates/<id>.spec.ts`.

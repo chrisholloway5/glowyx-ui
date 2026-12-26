@@ -4,12 +4,15 @@ import { holds } from "./entry-points.ts";
 export type PackageFiles = ReadonlyMap<string, string>;
 
 export interface Manifest {
+  bin?: Record<string, string>;
   types?: string;
   exports?: Record<string, string | Record<string, string>>;
 }
 
 const DOCUMENTS = ["package.json", "README.md", "LICENSE", "CHANGELOG.md"];
 const BUILT = /^dist\/(.+(\.js|\.d\.ts|\.css)|tokens(\.resolver)?\.json)$/;
+/** What the package's command runs, as it is. Nobody imports it, so it has no types. */
+const COMMAND = /^bin\/[\w-]+\.js$/;
 const TEST = /\.(test|spec)\./;
 
 /** One line per problem with the packed files, which map each path to its text. */
@@ -23,7 +26,8 @@ export function packedProblems(files: PackageFiles, manifest: Manifest): string[
   const entries = Object.values(manifest.exports ?? {}).flatMap((entry) =>
     typeof entry === "string" ? [entry] : Object.values(entry),
   );
-  for (const entry of new Set([manifest.types ?? "./dist/index.d.ts", ...entries])) {
+  const commands = Object.values(manifest.bin ?? {});
+  for (const entry of new Set([manifest.types ?? "./dist/index.d.ts", ...commands, ...entries])) {
     const path = entry.replace(/^\.\//, "");
     if (!DOCUMENTS.includes(path) && !holds(files.keys(), path)) {
       problems.push(`${path} is missing, and package.json points to it`);
@@ -31,6 +35,7 @@ export function packedProblems(files: PackageFiles, manifest: Manifest): string[
   }
 
   for (const [path, text] of files) {
+    if (COMMAND.test(path) && commands.length > 0) continue;
     if (!DOCUMENTS.includes(path) && (!BUILT.test(path) || TEST.test(path))) {
       problems.push(`${path} should not be there`);
       continue;

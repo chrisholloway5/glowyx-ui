@@ -5,6 +5,7 @@ import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it } from "vitest";
 import { triggerIntersection } from "../../../test/observers.js";
 import { defaultThemeCss } from "../../../test/themes.js";
+import { MotionScopeContext } from "../../hooks/use-motion-scope.js";
 import { GradientText } from "./gradient-text.js";
 
 function setVisibility(state: DocumentVisibilityState): void {
@@ -145,6 +146,20 @@ describe("GradientText", () => {
     expect(el).toHaveAttribute("data-paused");
   });
 
+  it("is held with the part of the page around it", () => {
+    const scoped = (paused: boolean) => (
+      <MotionScopeContext.Provider value={{ paused, setPaused() {} }}>
+        <GradientText data-testid="g">x</GradientText>
+      </MotionScopeContext.Provider>
+    );
+    const { rerender } = render(scoped(true));
+    const el = screen.getByTestId("g");
+    act(() => triggerIntersection(el, true));
+    expect(el).toHaveAttribute("data-paused");
+    rerender(scoped(false));
+    expect(el).not.toHaveAttribute("data-paused");
+  });
+
   it("goes on when render puts the words in another element", () => {
     const { rerender } = render(<GradientText data-testid="g">x</GradientText>);
     act(() => triggerIntersection(screen.getByTestId("g"), true));
@@ -171,12 +186,13 @@ describe("GradientText", () => {
     expect(el).toHaveAttribute("data-paused");
   });
 
-  it("opts out of animation under reduced motion", () => {
-    render(<GradientText data-testid="g">x</GradientText>);
-    expect(screen.getByTestId("g").className).toContain("motion-reduce:animate-none");
+  it("moves only for readers who haven't asked for less motion", () => {
+    render(<GradientText>x</GradientText>);
     const css = [...document.querySelectorAll("style")].map((s) => s.textContent).join("\n");
-    expect(css).toContain("@keyframes glowyx-gradient-text-pan");
-    expect(css).toContain("prefers-reduced-motion: no-preference");
+    expect(css.split("animation:")).toHaveLength(2);
+    expect(css).toMatch(
+      /@media \(prefers-reduced-motion: no-preference\)\{\[data-glowyx-gradient-text\]\{animation:/,
+    );
   });
 
   // React 18 escapes & < > " ' in a server-rendered <style>, and browsers do not decode them

@@ -143,6 +143,13 @@ describe("a package", () => {
     ]);
   });
 
+  it("comes to an end when a size in it is below 0", () => {
+    const head = Buffer.alloc(512);
+    head.write("package/a.txt", 0);
+    head.write("-1000", 124);
+    expect(filesInTar(head).get("a.txt")).toHaveLength(0);
+  });
+
   it("that isn't the one we named is refused, and nothing of it is kept", async () => {
     vi.stubGlobal("fetch", async () => new Response("something else"));
     const open = openPackage(

@@ -930,9 +930,10 @@ export const ToolbarToggle = forwardRef<HTMLElement, ToolbarToggleProps>(functio
       {children}
     </ToolShell>
   );
-  // forwardRef drops the type parameter, which checks `value` against the group's values.
+  // forwardRef drops the type parameter, which checks `value` against the group's values. Base UI's props
+  // have a ref too, and beside it only a ref for a button would do.
 }) as <Value extends string = string>(
-  props: ToolbarToggleProps<Value> & RefAttributes<HTMLElement>,
+  props: Omit<ToolbarToggleProps<Value>, "ref"> & RefAttributes<HTMLElement>,
 ) => ReactElement;
 
 export type ToolbarLinkOwnProps = ToolProps;

@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.2.1",
   "pieces": {
     "component": [
       "accordion",
@@ -704,7 +704,7 @@
   },
   "counts": {
     "looks": 20184,
-    "icons": 6225,
+    "icons": 1245,
     "styles": 152,
     "variables": 636
   }

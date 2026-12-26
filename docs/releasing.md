@@ -2,7 +2,7 @@
 
 For the owner. This is how a version of `glowyx-ui` gets from `main` to npm.
 
-You publish a GitHub Release. The [Release workflow](../.github/workflows/release.yml) tests that commit, packs it and **stages** it on npm, which means it waits there where nobody can install it. You approve it on npmjs.com with your second factor, and only that makes it public. No workflow can publish by itself, and no npm token is stored anywhere.
+You publish a GitHub Release. The [Release workflow](../.github/workflows/release.yml) tests that commit, packs it and **stages** it on npm, which means it waits there where nobody can install it. You approve it on npmjs.com with your second factor, and only that makes it public. No workflow can publish on npm by itself, and no npm token is stored anywhere.
 
 The examples use 0.2.0, the release after 0.1.0. For another one, use its number.
 
@@ -50,12 +50,14 @@ The last command works out the next version from the notes in `.changeset/`. Wit
 - the new version in `packages/ui/package.json` and `package-lock.json`
 - a new section at the top of `packages/ui/CHANGELOG.md`
 - the notes gone from `.changeset/`
-- the version's numbers in `wiki/Roadmap.md` as plain text, so that they stay as they are when the library grows
+- the version's section in `ROADMAP.md` moved from **What comes next** to **What is out**, with its numbers as plain text, so that they stay as they are when the library grows. `wiki/Roadmap.md` is a copy of that file, which `npm run sync` writes.
 - its pieces in `scripts/release/released.json`, from which the next version counts what is new. Nobody edits that list by hand.
 
 If the version isn't the one you expect, look at the notes: one `minor` makes 0.1.0 into 0.2.0, and `patch` alone makes it 0.1.1. Before 1.0 no note may say `major`, because that makes 1.0.0. To start again, run `git restore .`, correct the note and repeat the command.
 
-Read the new section as someone who uses the library, and edit it until it reads well.
+If it stops with "0.2.0 has entries without a tick", the plan in `ROADMAP.md` doesn't fit what you release. Run `git restore .`, tick what is in the version, move the rest to a later one, commit that, and repeat the command.
+
+Read the new section of the changelog as someone who uses the library, and edit it until it reads well. Do the same with the version's section in `ROADMAP.md`, then run `npm run sync`.
 
 - Up to twelve notes are a plain list. More of them get headings: **Before you update** for the notes that start with "Breaking:", **New** by group, and **Changes and fixes**.
 - Replace the line `### Minor Changes` with a few sentences of your own: what this version is, and what somebody who updates has to know that no note says, such as a stylesheet that has grown a lot.
@@ -69,7 +71,7 @@ git push -u origin release-0.2.0
 gh pr create --base main --title "Release 0.2.0" --body "Sets the version and puts the release notes in the changelog."
 ```
 
-Merge it when CI is green, which takes about half an hour. If something else with a changeset is merged before it, close it and start this step again from the new `main`, with another branch name such as `release-0.2.0-2`.
+Merge it when CI is green. It sets the version, so CI checks every piece, which takes about half an hour. If something else with a changeset is merged before it, close it and start this step again from the new `main`, with another branch name such as `release-0.2.0-2`.
 
 **One pull request is enough** if the whole version is still in an open one: run the commands on its branch, and make "Release 0.2.0" its last commit. If something with a changeset has to follow after all, undo that commit with `git revert`, add the rest, and run the commands again.
 
@@ -81,7 +83,7 @@ On GitHub, open **Actions → Release → Run workflow** and run it on `main`. I
 
 ### 3. Publish the GitHub Release
 
-Wait until **CI** and **Docs site** are green for the merge, under **Actions**. The release needs the same machines, so beside them it takes longer.
+Wait until **CI** and **Docs site** are green for the merge, under **Actions**. A pull request checks only the pieces that it touches, and CI on `main` checks all of them. If it is red there, see [the table below](#when-something-goes-wrong). The release needs the same machines, so beside them it takes longer.
 
 Then open **Releases → Draft a new release**.
 
@@ -116,6 +118,19 @@ npm view glowyx-ui version   # 0.2.0
 - In an empty folder, run `npm init -y && npm install glowyx-ui react react-dom`. It should end without errors.
 - [The roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap) in the wiki has this version. If it doesn't, open **Actions → Wiki → Run workflow** and run it on `main`: after a merge of more than 3,000 files GitHub may not start it by itself.
 - The page of each component that is new in this version still says it isn't on npm yet. That goes by itself within a day. To have it gone now, open **Actions → Docs site → Run workflow** and run it on `main`.
+- **Packages**, on the right of [the repository's page](https://github.com/chrisholloway5/glowyx-ui), shows a copy named `@chrisholloway5/glowyx-ui`, because GitHub lists only what it stores itself. [GitHub Packages](../.github/workflows/github-packages.yml) copies each new version from npm within a day. To have it there now, open **Actions → GitHub Packages → Run workflow** and run it on `main`.
+
+## The roadmap between two releases
+
+New parts gather on the branch `pieces`. There `npm run sync` counts them, and writes how far the next version is into `scripts/release/ready.json`. `main` has none of them, so its [ROADMAP.md](../ROADMAP.md) shows what that file says. To bring it up to date, take the file over in a branch from `main`:
+
+```bash
+git fetch
+git checkout origin/pieces -- scripts/release/ready.json
+npm run sync
+```
+
+The ticks are set by hand: a point gets one when all of it is finished. A release stops while its version has points without one.
 
 ## The site is broken
 
@@ -150,6 +165,7 @@ The run's page says what happened in plain words. Until you approve a version on
 | **Unable to download artifact(s)**, in the log of Stage on npm | Nothing was staged. Choose **Re-run all jobs**. If it comes back, stop, and find out what replaced the file. Don't publish the one on the run's page by hand. |
 | **Unable to download artifact(s)**, in the log of a test | The tests share one built copy of the docs, which GitHub keeps for a day. Choose **Re-run all jobs**. |
 | **… has exceeded the maximum execution time** | Something hung, most often npm or GitHub. If it was Stage on npm, look under **Staged Packages** first: the version may be there. If it isn't, choose **Re-run failed jobs**. |
+| **CI is red on `main`**, though the pull request was green | One of the last merges broke a piece that its pull request didn't check. The log names the piece. If it fails on a second try too, look for the merge that broke it, and fix it on `main` with a pull request before you publish the Release: the Release checks every piece again, and stages nothing while one fails. |
 | A test fails | If it passes on a second try, carry on. If not, fix it on `main` with a pull request. If the fix needs a note, write it in the 0.2.0 section of the changelog and not in `.changeset/`, because 0.2.0 isn't public yet. Then delete the GitHub Release and its tag, and publish the Release again. |
 | **Staging failed** | Choose **Re-run failed jobs** once. If it fails again, publish by hand. |
 

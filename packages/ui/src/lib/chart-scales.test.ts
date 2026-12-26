@@ -205,6 +205,8 @@ describe("valueScale", () => {
     expect(valueScale([-5], { max: -100 }).domain[1]).toBe(-100);
     expect(valueScale([5], { min: 20, max: 20 }).domain).toEqual([18, 22]);
     expect(valueScale([5], { kind: "log", max: 1 }).domain[1]).toBe(1);
+    // Too small to be divided, so there is room beside it as beside 0.
+    expect(valueScale([-5e-324], { min: -3e-323 }).ticks).toEqual([0, 0.25, 0.5, 0.75, 1]);
   });
 
   it("gives equal values and empty lists a finite domain", () => {
@@ -231,6 +233,24 @@ describe("valueScale", () => {
     expect(valueScale([110, 190], { kind: "log" }).ticks).toEqual([100, 120, 140, 160, 180, 200]);
     expect(valueScale([1, 9], { kind: "log", min: 2.1, max: 4.9 }).ticks).toEqual([3, 4]);
     expect(valueScale([], { kind: "log" }).domain).toEqual([1, 10]);
+  });
+
+  it("never begins a log scale at 0, also where one stretch is asked for", () => {
+    const { domain, ticks, at } = valueScale([6.01, 12], { kind: "log", ticks: 1 });
+    expect(domain).toEqual([5, 15]);
+    expect(ticks).toEqual([5, 10, 15]);
+    expect(at(12)).toBeCloseTo(79.7, 1);
+  });
+
+  it("keeps a single stretch of a log scale that begins above 0", () => {
+    expect(valueScale([100], { kind: "log", ticks: 1 }).domain).toEqual([80, 120]);
+    expect(valueScale([100, 150], { kind: "log", ticks: 1 }).ticks).toEqual([100, 150]);
+  });
+
+  it("counts what is too small to be told from 0 as 0, and stays on its side", () => {
+    for (const values of [[1e-306, 3e-306], [2.3e-308], [0]])
+      expect(valueScale(values).domain).toEqual([0, 1]);
+    expect(valueScale([-1e-306]).domain).toEqual([-1, 0]);
   });
 
   it("puts 0.5 and 2 equally far from 1 on a log scale", () => {
@@ -491,7 +511,7 @@ describe("indexScale by number", () => {
   });
 
   it("holds for one number of any size", () => {
-    for (const value of [0, 7, -1e-9, 1e20, 1e300]) {
+    for (const value of [0, 7, -1e-9, 1e20, 1e300, 5e-324, -1.5e-323]) {
       for (const mode of ["point", "band"] as const) {
         const scale = indexScale([value], { kind: "number", mode });
         expect(scale.at(value)).toBeCloseTo(50, 9);

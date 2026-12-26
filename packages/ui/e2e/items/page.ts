@@ -91,6 +91,8 @@ export interface OpenOptions {
   hydrate?: "now" | "never" | number;
   /** `"none"`: no base styles. `"reset"`: an ordinary unlayered reset. Default `"none"`. */
   host?: "none" | "reset";
+  /** A scene for the end of the head: a script that has to run before the first frame. */
+  head?: string;
   dark?: boolean;
   dir?: "ltr" | "rtl";
 }
@@ -137,7 +139,7 @@ export function itemPage(slug: string) {
     async open(
       page: Page,
       scene: string,
-      { hydrate = "now", host = "none", dark = false, dir = "ltr" }: OpenOptions = {},
+      { hydrate = "now", host = "none", head, dark = false, dir = "ltr" }: OpenOptions = {},
     ): Promise<Locator> {
       // A real address, so that the page has a first paint of its own and init scripts run.
       const url = `http://127.0.0.1:4320/items-fixture/${slug}/${scene}`;
@@ -157,7 +159,7 @@ export function itemPage(slug: string) {
             `<!doctype html><html lang="en" dir="${dir}" class="${dark ? "dark" : ""}"><head>` +
             `<meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${scene}</title><link rel="icon" href="data:,">` +
             `<style>${styles}</style><style>body{margin:0;background:var(--background);` +
-            `color:var(--foreground);font-family:Georgia,serif}${host === "reset" ? reset : ""}</style></head>` +
+            `color:var(--foreground);font-family:Georgia,serif}${host === "reset" ? reset : ""}</style>${head ? built.html(head) : ""}</head>` +
             `<body><div id="root" data-scene="${scene}">${built.html(scene)}</div>${load}</body></html>`,
         }),
       );
@@ -196,6 +198,41 @@ export function animations(root: Locator) {
 
 export const states = async (root: Locator) =>
   (await animations(root)).map((animation) => animation.state);
+
+/** The room above and at the start of what stands in a box: a margin, and a padding for a list's marks. */
+export const gapsIn = (box: Locator): Promise<string[]> =>
+  box.evaluate((el) =>
+    [...el.querySelectorAll(":scope > *, li")].map((part) => {
+      const { marginTop, paddingLeft } = getComputedStyle(part);
+      return `${part.tagName.toLowerCase()} ${marginTop} ${paddingLeft}`;
+    }),
+  );
+
+/** On how many lines the words of each element stand. */
+export const linesOf = (elements: Locator): Promise<number[]> =>
+  elements.evaluateAll((all) =>
+    all.map((el) => {
+      const words = document.createRange();
+      words.selectNodeContents(el);
+      return new Set([...words.getClientRects()].map(({ top }) => Math.round(top))).size;
+    }),
+  );
+
+/** The letters of a text as they are seen from left to right: a page from right to left makes "3+" of "+3". */
+export const seenFromLeft = (element: Locator): Promise<string> =>
+  element.evaluate((el) => {
+    const text = document.createTreeWalker(el, NodeFilter.SHOW_TEXT).nextNode() as Text;
+    const letters = [...text.data].map((letter, at) => {
+      const place = document.createRange();
+      place.setStart(text, at);
+      place.setEnd(text, at + 1);
+      return { letter, x: place.getBoundingClientRect().x };
+    });
+    return letters
+      .sort((a, b) => a.x - b.x)
+      .map(({ letter }) => letter)
+      .join("");
+  });
 
 /** Pauses a CSS effect a while after its start, and expects it to hold its frame and go on from there. */
 export async function expectGoesOnFromPause(page: Page, root: Locator): Promise<void> {

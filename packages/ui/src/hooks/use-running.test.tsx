@@ -1,9 +1,10 @@
 import { act, render, renderHook, screen } from "@testing-library/react";
-import { useRef } from "react";
+import { type ReactNode, useRef } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it } from "vitest";
 import { triggerIntersection } from "../../test/observers.js";
-import { pausedValue, useRunning, useSpeed } from "./use-running.js";
+import { MotionScopeContext } from "./use-motion-scope.js";
+import { pausedValue, useRunning, useSpeed, useStopped } from "./use-running.js";
 
 function Probe({ stopped }: { stopped?: boolean }) {
   const ref = useRef<HTMLParagraphElement>(null);
@@ -53,6 +54,32 @@ describe("useRunning", () => {
     expect(el).toHaveTextContent("false");
     rerender(<Probe stopped={false} />);
     expect(el).toHaveTextContent("true");
+  });
+});
+
+describe("useStopped", () => {
+  const inScope = (paused: boolean) => ({
+    wrapper: ({ children }: { children: ReactNode }) => (
+      <MotionScopeContext.Provider value={{ paused, setPaused: () => {} }}>
+        {children}
+      </MotionScopeContext.Provider>
+    ),
+  });
+
+  it("is what the effect's own prop says, outside a scope and in one that runs", () => {
+    for (const options of [undefined, inScope(false)]) {
+      expect(renderHook(() => useStopped(true), options).result.current).toBe(true);
+      expect(renderHook(() => useStopped(false), options).result.current).toBe(false);
+    }
+  });
+
+  it("is true in a scope that is paused, whatever the prop says", () => {
+    expect(renderHook(() => useStopped(false), inScope(true)).result.current).toBe(true);
+    // Every effect with a speed asks through useSpeed.
+    expect(renderHook(() => useSpeed(2), inScope(true)).result.current).toEqual({
+      rate: 2,
+      stopped: true,
+    });
   });
 });
 

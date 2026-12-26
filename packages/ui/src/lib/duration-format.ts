@@ -147,7 +147,8 @@ const fold = (text: string) =>
       .toLowerCase(),
   ).trim();
 
-const bare = (word: string) => word.replace(/\.+$/, "");
+/** Looks from the first point of a row only: from each of them, a long row would take too long. */
+const bare = (word: string) => word.replace(/(?<!\.)\.+$/, "");
 
 interface Words {
   /** Every name of a unit. `alone` is its number where the language says it in the word: "ساعتان" is 2 hours. */
@@ -316,7 +317,12 @@ function readIso(text: string): number | undefined {
 
 /** Seconds from "1:30", "1:04:07", and with days before it. */
 function readClock(text: string, smallest: DurationUnit, words: Words): number | undefined {
-  const [, days, time = ""] = /^(.*?)(?<!\d)(\d+:[\d:.,]+)$/.exec(text) ?? [];
+  // The end is cut off first: to look for it from each place in a long text takes too long.
+  const end = text.split(/[^\d:.,]/).at(-1) ?? "";
+  const [, time = ""] = /(?<!\d)(\d+:.+)$/.exec(end) ?? [];
+  const days = time ? text.slice(0, -time.length) : undefined;
+  // Rows pasted together are no days with a time.
+  if (days && /[\n\r\u2028\u2029]/.test(days)) return undefined;
   const seconds = parseClock(time);
   if (seconds === undefined) return undefined;
   const isHours = smallest !== "second" && time.split(":").length === 2;

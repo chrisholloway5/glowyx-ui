@@ -30,11 +30,16 @@ export function Page() {
   );
 }
 
-/** With its script before all that is drawn, as an app has it in the head. */
+/** For the head of the page, as in an app. */
+export function Script() {
+  return <ThemeScript />;
+}
+
+/** With a script for React to take over too, which it doesn't do in the head here. */
 export function WithScript() {
   return (
     <>
-      <ThemeScript />
+      <Script />
       <Page />
     </>
   );

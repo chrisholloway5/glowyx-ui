@@ -2,14 +2,15 @@ import { text } from "node:stream/consumers";
 import { renderToStaticMarkup } from "react-dom/server";
 import { prerenderToNodeStream } from "react-dom/static";
 import { afterEach, expect, it, vi } from "vitest";
+import { betweenTags } from "../../../../../scripts/docs/html.ts";
 import { items } from "../../lists/items.ts";
 import { ThemePage } from "../pages/theme-page";
-import { NpmNote } from "./theme-install";
+import { NpmNote, ThemeCommand } from "./theme-install";
 
 afterEach(() => vi.unstubAllEnvs());
 
 const note = (id: string, title: string) =>
-  renderToStaticMarkup(<NpmNote item={{ id, title }} />).replace(/<[^>]+>/g, "");
+  betweenTags(renderToStaticMarkup(<NpmNote item={{ id, title }} />));
 
 it("says which theme npm doesn't have yet, by the file that the package would hand out", () => {
   vi.stubEnv("NPM_VERSION", "0.2.0");
@@ -28,6 +29,10 @@ it("offers a theme in the words of every package manager, and says before the fi
   if (item?.kind !== "theme") throw new Error("Our own theme has gone.");
   // Its code is coloured on the way, so the page takes a moment.
   const page = await text((await prerenderToNodeStream(<ThemePage item={item} />)).prelude);
-  expect(page).toContain('aria-label="Package manager"');
+  // It stands in a tab that is closed at first: the choice comes with the press that opens it.
+  const words = page.split(/<[^>]+>/).join("");
+  expect(words).toMatch(/npx shadcn@latest add \S+\/theme\.json/);
+  const command = renderToStaticMarkup(<ThemeCommand item={item} />);
+  expect(command).toContain('aria-label="Package manager"');
   expect(page).toMatch(/The package isn(?:'|&#x27;)t on npm yet/);
 });

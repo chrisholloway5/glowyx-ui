@@ -56,11 +56,12 @@ test("marking a text with the mouse chooses nothing, and neither does a link", a
   await expect(team).toBeChecked();
 });
 
-/** What a card looks like, without its place and size. */
+/** What a card looks like, without its place and size, once its ring and colours have come or gone. */
 const look = (page: Page, id: string) =>
-  page.getByTestId(id).evaluate((control) => {
+  page.getByTestId(id).evaluate(async (control) => {
     const card = control.closest("[data-slot=choice-card]") as HTMLElement;
     const title = card.querySelector("[data-slot=choice-card-title]") as HTMLElement;
+    await Promise.all(card.getAnimations().map((animation) => animation.finished));
     const { borderColor, backgroundColor, boxShadow, cursor, opacity } = getComputedStyle(card);
     return [
       borderColor,
@@ -85,7 +86,7 @@ test("what is on or disabled inside of a card is no state of the card", async ({
   await expect.poll(() => look(page, "switch")).toEqual(plain);
   await page.keyboard.press("Shift+Tab");
   await expect(page.getByTestId("switch")).toBeFocused();
-  await expect.poll(() => look(page, "switch")).not.toEqual(plain);
+  expect(await look(page, "switch")).not.toEqual(plain);
 });
 
 test("a long title stays clear of the control in the corner", async ({ page }) => {

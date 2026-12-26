@@ -53,6 +53,7 @@ import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { useSteadyPending } from "../../hooks/use-steady-pending.js";
 import { useThemeScope } from "../../hooks/use-theme-scope.js";
 import { buttonVariants } from "../../lib/button-variants.js";
+import { hasFocusGoneOn } from "../../lib/focus-after-menu.js";
 import { isEditable } from "../../lib/hotkey.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { safeUrl } from "../../lib/safe-url.js";
@@ -506,7 +507,10 @@ const Content = forwardRef<HTMLDivElement, LightboxContentProps>(function Conten
         aria-label={label}
         // Not a button: Space would press it, and its ring would be the first thing people see.
         initialFocus={popup}
-        finalFocus={() => triggerOf(index) ?? opener.current.trigger ?? true}
+        finalFocus={() =>
+          !hasFocusGoneOn("[data-slot=lightbox-content]") &&
+          (triggerOf(index) ?? opener.current.trigger ?? true)
+        }
         className={mergeClassName(
           [
             // The dark tokens in light mode too, for everything in it.

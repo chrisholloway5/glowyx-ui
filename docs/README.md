@@ -7,13 +7,14 @@ How to use Glowyx UI is at [glowyx-ui.com](https://glowyx-ui.com/), and how it i
 | Document | What it is for |
 |---|---|
 | [Adding a piece](adding-a-piece.md) | A new component, chart, effect, animated icon, hook, template, theme or font, from its first file to its checks |
+| [Adding a whole template](adding-a-template.md) | A finished site to start from: its files, its look and its checks |
 | [Drawing icons](icons.md) | The grid and the rules of the icon set, and how to add a drawing |
 | [Releasing](releasing.md) | How a version gets from `main` to npm |
 | [Getting Glowyx UI seen](visibility-plan.md) | Where the library is listed, and where it could be |
 
 ## Records
 
-The library was designed and planned in these documents on 22 and 23 December 2026. The plans are finished. The documents stay as they were written, because they give the reasons for many decisions, so numbers, names and addresses in them can be out of date. The wiki says how things are today: [Roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap), [Architecture](https://github.com/chrisholloway5/glowyx-ui/wiki/Architecture) and [Design principles](https://github.com/chrisholloway5/glowyx-ui/wiki/Design-Principles).
+The library was designed and planned in these documents on 22 and 23 December 2026. The plans are finished. The documents stay as they were written, because they give the reasons for many decisions, so numbers, names and addresses in them can be out of date. For how things are today, see the [Roadmap](../ROADMAP.md), and in the wiki [Architecture](https://github.com/chrisholloway5/glowyx-ui/wiki/Architecture) and [Design principles](https://github.com/chrisholloway5/glowyx-ui/wiki/Design-Principles).
 
 | Part | Design | Plan |
 |---|---|---|

@@ -4,7 +4,6 @@ import type { Item, Kind } from "../../apps/docs/src/content/item.ts";
 import { categories, kinds, type ThemeSort, themeSort } from "../../apps/docs/src/content/kinds.ts";
 import { countLooks } from "../../apps/docs/src/content/variants.ts";
 import { categories as iconCategories } from "../icons/drawing.ts";
-import { styles as iconStyles } from "../icons/styles.ts";
 import { byPath, type Library, neededFiles } from "../items/library.ts";
 import { groupWords, variableRows } from "../items/variables.ts";
 import { themeCounts } from "../theme/write-lists.ts";
@@ -183,9 +182,8 @@ export const counts = {
   components: ${components},
   /** Each of them in each combination of its variants. */
   looks: ${looks},
-  /** Icons, and the same in each of their styles. */
+  /** Icons. Each counts once, however many styles it has. */
   drawings: ${drawings},
-  drawnIcons: ${drawings * iconStyles.length},
   /** CSS variables that an app may set. */
   variables: ${variables},
   /** Ready values for them: the colours of each theme, by day and by night, and each named shadow. */

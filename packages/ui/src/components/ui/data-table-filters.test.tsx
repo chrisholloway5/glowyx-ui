@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import type { ReactNode } from "react";
+import { createRef, type ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import {
@@ -127,6 +127,16 @@ describe("ColumnFilterButton", () => {
     // The popover stays, and so does the focus.
     expect(button("Clear")).toHaveFocus();
     expect(button("Clear")).toHaveAttribute("aria-disabled", "true");
+  });
+
+  it("takes a ref of any kind of element, as the other parts of a table do", () => {
+    const ref = createRef<HTMLElement>();
+    render(
+      <Table>
+        {(table) => <ColumnFilterButton ref={ref} table={table} column="status" locale="en-GB" />}
+      </Table>,
+    );
+    expect(ref.current).toBe(button("Filter by Status"));
   });
 
   it("counts without the column's own filter, and with those of the others", async () => {

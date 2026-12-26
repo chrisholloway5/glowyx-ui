@@ -2,7 +2,7 @@
 
 Thanks for wanting to help! Glowyx UI is a free, open-source React component library. Every component ships two ways: as an npm package and as copy-paste source through the shadcn CLI.
 
-**Code contributions are welcome.** Please [open or find an issue first](#making-a-change) so we can agree on the approach, and follow the steps under "Making a change". Ideas, component requests and feedback on the design help just as much. The [roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap) shows what is planned.
+**Code contributions are welcome.** Please [open or find an issue first](#making-a-change) so we can agree on the approach, and follow the steps under "Making a change". Ideas, component requests and feedback on the design help just as much. The [roadmap](ROADMAP.md) shows what is planned.
 
 ## Ways to help
 
@@ -34,7 +34,7 @@ npm run docs:dev         # starts the docs site on http://localhost:4321
 
 If something else has port 4321 already, ask for another: `npm run docs:dev -- --port 4322`.
 
-After you change a component, run `npm run build` again and reload the page. When you add, rename or remove a file or an export, run `npm run sync` first: it writes the lists that the package and the docs read. Don't commit those lists: whoever merges writes them again ([how](docs/adding-a-piece.md#the-lists)).
+After you change a component, run `npm run build` again and reload the page. The site's own tabs and buttons follow when you start `npm run docs:dev` again. When you add, rename or remove a file or an export, run `npm run sync` first: it writes the lists that the package and the docs read. Don't commit those lists: whoever merges writes them again ([how](docs/adding-a-piece.md#the-lists)).
 
 [Architecture](https://github.com/chrisholloway5/glowyx-ui/wiki/Architecture) says what is where.
 
@@ -43,7 +43,7 @@ npm run sync        # writes the lists, which the unit tests check
 npm test            # runs the unit tests
 npm run lint        # lint + format check
 npm run typecheck
-npm run verify      # what CI runs, except the tests on React 18 and the weighing of the docs site
+npm run verify      # what CI runs on main, except the tests on React 18 and the weighing of the docs site
 npm run media       # takes the README's pictures again, after a change to how things look
 ```
 
@@ -60,13 +60,47 @@ After `npm run docs:build`, `node scripts/docs/limits.ts apps/docs/out` says wha
 
 Requirements: Node.js 22.18 or newer and npm 10 or newer.
 
+### Fuzz tests
+
+What people type, paste or send can be anything. The code that reads it has rules that hold for every text: it never throws, it is done at once, and it reads back what it wrote itself. The fuzz tests try such rules on inputs that nobody thought of, with [fast-check](https://fast-check.dev). They are in `packages/ui/test/fuzz/` and in `scripts/*.fuzz.ts`.
+
+`npm test` runs them for some seconds, always on the same inputs, so that no pull request fails by chance. Once a week the [Fuzzing workflow](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/fuzz.yml) tries other inputs, half a minute for each rule. You can do the same:
+
+```bash
+npx vitest run --project fuzz                                        # as npm test does
+FUZZ_SECONDS=10 FUZZ_SEED=$RANDOM npx vitest run --project fuzz      # other inputs, ten seconds for each rule
+```
+
+In PowerShell, set such a variable first: `$env:FUZZ_SECONDS = 10`.
+
+A rule that breaks names an input for it, made as short as possible, and the line that tries this input again. This is what it says when quotes in a CSV file aren't doubled:
+
+```text
+Error: Property failed after 2 tests
+Counterexample: [[["\"\""]],",",false]
+
+Again:
+FUZZ_SEED=20261226 FUZZ_PATH="1:4:2:2" npx vitest run --project fuzz -t "parseCsv reads whatever toCsv writes"
+```
+
+Mend the code, and put the input into a plain test beside it, so that it stays mended. If the rule asked for too much, say in a comment what it leaves out, and why.
+
+New code that reads a text gets rules too. In `packages/ui/test/fuzz/fuzz.ts`, `reads` tries any text and very long ones, and `holds` takes a rule of your own.
+
 ## Making a change
 
 1. **Open or find an issue first** for anything bigger than a typo, so we can agree on the approach before you put in the work.
 2. Fork the repo and create a branch: `git checkout -b feat/tooltip-delay`.
 3. Make your change with tests. For a new component, chart, effect, animated icon, hook, template, theme or font, follow [Adding a piece](docs/adding-a-piece.md): `npm run new` writes its files, `npm run item` checks it alone, and no list is edited by hand. For a new drawing in the icon set, follow [Drawing icons](docs/icons.md).
 4. Add a changeset: run `npx changeset` and describe the change for the people who use the library. Choose `patch` for a fix and `minor` for anything new. **Before 1.0, a breaking change is `minor` too, never `major`**; start its text with "Breaking:". Skip this if the change is only to the docs, the tests or CI.
-5. Open a pull request and fill in the template. CI must be green.
+5. Open a pull request and fill in the template. CI must be green. It checks the pieces that your change touches, and every piece when shared code changed. The page of the run says which, and [Architecture](https://github.com/chrisholloway5/glowyx-ui/wiki/Architecture#what-ci-checks) says how it chooses. To run the same on your machine:
+
+   ```bash
+   node scripts/repo/touched.ts main                                # names the pieces that your commits touch
+   npm run build                                                    # the browser tests need the package
+   ONLY_PIECES="button dialog" npx playwright test --project=pieces --project=items
+   ONLY_PIECES="button dialog" npm test
+   ```
 
 ### Commit messages
 

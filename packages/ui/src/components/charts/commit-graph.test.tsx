@@ -42,6 +42,13 @@ const many = (count: number, from = 0): CommitGraphCommit[] =>
   }));
 
 describe("CommitGraph", () => {
+  it("counts the names without room, the plus first from right to left too", () => {
+    render(graph());
+    const [count] = slots("ref-count");
+    expect(count).toHaveTextContent("+2");
+    expect(count).toHaveAttribute("dir", "ltr");
+  });
+
   it("is a table with a header for each column, in a figure with a name", () => {
     render(graph());
     expect(screen.getByRole("figure", { name: "History" })).toBeInTheDocument();

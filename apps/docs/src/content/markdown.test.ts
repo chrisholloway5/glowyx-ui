@@ -70,9 +70,10 @@ describe("a piece's page as Markdown", () => {
 
   it("names every piece that its code needs, and only pieces there are", () => {
     const named = (text: string) =>
-      [...text.matchAll(new RegExp(`${REGISTRY_URL}/([\\w-]+)\\.json`, "g"))].map(
-        ([, id = ""]) => id,
-      );
+      text
+        .split(`${REGISTRY_URL}/`)
+        .slice(1)
+        .flatMap((rest) => /^([\w-]+)\.json/.exec(rest)?.[1] ?? []);
     expect(
       wrong(
         (text, { id }) => !named(text).includes(id) || named(text).some((each) => !ids.has(each)),

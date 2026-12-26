@@ -43,7 +43,7 @@ describe("Magnetic", () => {
     document.body.dispatchEvent(
       new PointerEvent("pointermove", { bubbles: true, clientX, clientY, pointerType }),
     );
-  const read = (id: string, name: "x" | "y" | "light") =>
+  const read = (id: string, name: "x" | "y" | "light" | "light-x" | "light-y") =>
     Number.parseFloat(
       document.getElementById(id)?.style.getPropertyValue(`--glowyx-magnetic-${name}`) || "0",
     );
@@ -87,6 +87,25 @@ describe("Magnetic", () => {
     move(67, 150);
     settle();
     expect([read("a", "x"), read("a", "y"), read("a", "light")]).toEqual([0, 0, 0]);
+  });
+
+  it("springs past its place and back, and its light doesn't go along", () => {
+    render(<Magnetic id="a">Start</Magnetic>);
+    move(300, 190);
+    const most = { x: 0, y: 0, lightX: 0, lightY: 0 };
+    settle(() => {
+      const [x, y] = [read("a", "x"), read("a", "y")];
+      most.x = Math.max(most.x, x);
+      most.y = Math.max(most.y, y);
+      // Its shadow is counted from the button.
+      most.lightX = Math.max(most.lightX, x + read("a", "light-x"));
+      most.lightY = Math.max(most.lightY, y + read("a", "light-y"));
+    });
+    const [x, y] = [read("a", "x"), read("a", "y")];
+    expect(most.x).toBeGreaterThan(x * 1.15);
+    expect(most.y).toBeGreaterThan(y * 1.15);
+    expect(most.lightX).toBeCloseTo(x * 1.75, 1);
+    expect(most.lightY).toBeCloseTo(y * 1.75, 1);
   });
 
   it("never moves further than the pointer is off centre", () => {

@@ -488,6 +488,8 @@ export function useGridCells(options: UseGridCellsOptions): UseGridCellsReturn {
     if (control || shiftKey) return;
     if (key === "Escape" && range) {
       done();
+      // Of a drag too, or the next move of the mouse would mark again.
+      held.current.endDrag?.();
       setRange(null);
     } else if (key === "F2" || (key === "Enter" && target === cell)) {
       // They are out of the Tab order until somebody is in the cell.

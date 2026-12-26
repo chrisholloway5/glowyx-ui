@@ -1,4 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
+import { onlyPieces, specsOf } from "./scripts/items/only.ts";
 
 const chromium = devices["Desktop Chrome"];
 
@@ -22,6 +23,13 @@ const asked = process.argv.flatMap((arg, at) => {
 });
 const opensDocs = asked.length === 0 || asked.some((name) => name === "docs" || name.includes("*"));
 
+const only = onlyPieces();
+/** What the pieces prove by themselves: all of it, or the files of those that ONLY_PIECES names. */
+const items = {
+  testDir: "packages/ui/e2e/items",
+  ...(only && { testMatch: specsOf(only).map((name) => `**/e2e/items/${name}`) }),
+};
+
 /** These show the pieces' app, which is built once for each run. */
 const withApp = { dependencies: ["pieces-app"] };
 
@@ -32,6 +40,9 @@ const withApp = { dependencies: ["pieces-app"] };
  * npm run build).
  * items: what a piece proves by itself, in e2e/items/<id>.spec.ts (needs npm run build). The tests
  * tagged @engines run in Firefox and WebKit as well.
+ * templates: the whole templates, each page of each as a site (needs npm run build, and then
+ * node scripts/templates/build.ts).
+ * ONLY_PIECES="button dialog" leaves `pieces` and `items` with those two (scripts/items/only.ts).
  */
 export default defineConfig({
   // Every test opens its own page, so the tests of one file can run on several workers.
@@ -48,7 +59,7 @@ export default defineConfig({
     {
       name: "package",
       testDir: "packages/ui/e2e",
-      testIgnore: ["**/e2e/pieces/**", "**/e2e/items/**"],
+      testIgnore: ["**/e2e/pieces/**", "**/e2e/items/**", "**/e2e/templates/**"],
       use: chromium,
     },
     { name: "pieces-app", testDir: "packages/ui/e2e/pieces", testMatch: "app.setup.ts" },
@@ -58,10 +69,17 @@ export default defineConfig({
       ...withApp,
       use: engine("Desktop Chrome"),
     },
-    { name: "items", testDir: "packages/ui/e2e/items", ...withApp, use: engine("Desktop Chrome") },
+    { name: "templates-app", testDir: "packages/ui/e2e/templates", testMatch: "app.setup.ts" },
+    {
+      name: "templates",
+      testDir: "packages/ui/e2e/templates",
+      dependencies: ["templates-app"],
+      use: engine("Desktop Chrome"),
+    },
+    { name: "items", ...items, ...withApp, use: engine("Desktop Chrome") },
     ...(["firefox", "webkit"] as const).map((name) => ({
       name: `items-${name}`,
-      testDir: "packages/ui/e2e/items",
+      ...items,
       grep: /@engines/,
       ...withApp,
       use: engine(name === "firefox" ? "Desktop Firefox" : "Desktop Safari"),

@@ -42,6 +42,17 @@ test("letters arrive in the first colour, cool through the second, and end in th
   expect(low.top - (await at(word, 10_640)).top).toBeCloseTo(16, 0); // .4em of 40 px
 });
 
+test("opens from the middle of the word", { tag: "@engines" }, async ({ page }) => {
+  const letters = (await open(page, "Middle")).locator("[data-split-text-letter]");
+  const opacities = (ms: number) =>
+    Promise.all([0, 1, 2, 3, 4].map(async (i) => (await at(letters.nth(i), ms)).opacity));
+  const [first, second, middle, fourth, last] = await opacities(10_150);
+  expect(middle).toBeGreaterThan(0.8);
+  expect(second).toBeCloseTo(0.28, 1);
+  expect(fourth).toBeCloseTo(second ?? 0, 5);
+  expect([first, last]).toEqual([0.003, 0.003]);
+});
+
 test("new colours show at once, in mid-flight", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Slow");
   await page.getByRole("button", { name: "Other colours" }).click();

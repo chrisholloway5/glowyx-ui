@@ -140,6 +140,17 @@ describe("pageParts", () => {
     });
   });
 
+  it("shows the counts as badges at the top of both READMEs", async () => {
+    const parts = await partsOf(entry("component", "field"), entry("icon", "theme-icon"));
+    const { badges } = parts["README.md"] ?? {};
+    expect(badges).toBe(parts["packages/ui/README.md"]?.badges);
+    const { lines } = badges as { lines: string };
+    expect(lines.split("\n")).toHaveLength(7);
+    expect(lines).toContain(
+      `[![1 animated icons](https://img.shields.io/badge/animated%20icons-1-7c3aed)](${site}/categories/icons/)`,
+    );
+  });
+
   it("names eight of a group: its picks, then the first of the list", async () => {
     const pieces = Array.from({ length: 9 }, (_, i) =>
       entry("component", `a${i + 1}`, { title: `A${i + 1}` }),
@@ -169,7 +180,7 @@ describe("pageParts", () => {
       entry("block", "dashboard", { title: "Dashboard" }),
     );
     expect(parts["packages/ui/README.md"]?.groups).toEqual({
-      lines: `- [**App templates** (1)](${site}/blocks/): Dashboard
+      lines: `- [**App sections** (1)](${site}/blocks/): Dashboard
 - [**Themes and styles** (1)](${site}/themes/): Our theme
 - [**Typography** (1)](${site}/categories/typography/): Link
 - [**Fonts and pairings** (1)](${site}/fonts/): Inter`,

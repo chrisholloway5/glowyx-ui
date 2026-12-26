@@ -218,14 +218,15 @@ for (const dark of [false, true]) {
   test(`small print 16 px away stays readable under its light, ${dark ? "dark" : "light"}`, {
     tag: "@engines",
   }, async ({ page }) => {
+    // The page's clock stands still for each picture: the button springs past its place and back.
+    await page.clock.install();
     const root = await open(page, "Caption", { dark });
+    await page.clock.pauseAt(Date.now() + 60_000);
     const { x, y, width, height } = await boxOf(root);
-    await page.mouse.move(x + width / 2, y + height + 30);
-    await expect.poll(async () => (await drawn(root)).light).toBeCloseTo(0.8, 2);
-    // The light lies over the words too, so the ink takes its colour as the paper does. Read both
-    // as plain areas: edges of letters would count as neither.
     const caption = page.getByText("No card required");
     const area = await boxOf(caption);
+    // The light lies over the words too, so the ink takes its colour as the paper does. Read both
+    // as plain areas: edges of letters would count as neither.
     const fill = async (background: string) => {
       await caption.evaluate((el, value) => {
         el.style.color = "transparent";
@@ -233,17 +234,33 @@ for (const dark of [false, true]) {
       }, background);
       return picture(page, area);
     };
-    const ink = await fill("var(--muted-foreground)");
-    const paper = await fill("transparent");
-    let worst = Number.POSITIVE_INFINITY;
-    for (let row = 0; row < ink.height; row++)
-      for (let column = 0; column < ink.width; column++) {
-        const a = luminance(ink.at(column, row));
-        const b = luminance(paper.at(column, row));
-        worst = Math.min(worst, (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05));
-      }
-    // A picture has only whole steps of each colour.
-    expect(worst).toBeGreaterThanOrEqual(4.48);
+    const contrast = async () => {
+      const ink = await fill("var(--muted-foreground)");
+      const paper = await fill("transparent");
+      let worst = Number.POSITIVE_INFINITY;
+      for (let row = 0; row < ink.height; row++)
+        for (let column = 0; column < ink.width; column++) {
+          const a = luminance(ink.at(column, row));
+          const b = luminance(paper.at(column, row));
+          worst = Math.min(worst, (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05));
+        }
+      return worst;
+    };
+    /** Lets one frame pass, and says how far down the button leans then. */
+    const next = async () => {
+      await page.clock.runFor(16);
+      return (await drawn(root)).y;
+    };
+    await page.mouse.move(x + width / 2, y + height + 30);
+    await expect.poll(next).toBeGreaterThan(0);
+    let top = 0;
+    for (let now = await next(); now > top; now = await next()) top = now;
+    expect(await contrast(), "at the top of its swing").toBeGreaterThanOrEqual(4.5);
+    await page.clock.runFor(1500);
+    const rest = await drawn(root);
+    expect(rest.light).toBe(0.8);
+    expect(top).toBeGreaterThan(rest.y * 1.15);
+    expect(await contrast(), "at rest").toBeGreaterThanOrEqual(4.5);
   });
 }
 

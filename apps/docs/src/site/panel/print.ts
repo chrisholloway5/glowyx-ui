@@ -218,6 +218,10 @@ function restOfLine(pieces: Template["pieces"], index: number): number {
   return sum;
 }
 
+/** Brackets round an element that is all a function gives back. The formatter wants none round a single line. */
+const OPENING = /(?:return|=>) \(\n *$/;
+const CLOSING = /^\n *\)/;
+
 export interface Printed {
   runs: readonly Run[];
   /** The number of runs before the component. */
@@ -233,14 +237,31 @@ export function print(
   const runs: Run[] = [];
   let start = 0;
   let column = 0;
+  let isOpen = false;
   pieces.forEach((piece, index) => {
     if (index === head) start = runs.length;
-    let more: readonly Run[] = [piece as Run];
+    let more: readonly Run[];
     if (isSlot(piece)) {
       const props = given[piece.part];
       more = props
         ? filledSlot(piece, props, written, column, restOfLine(pieces, index))
         : piece.raw;
+      const next = pieces[index + 1];
+      const [ink, before] = runs.at(-1) ?? ["f", ""];
+      if (props && next && !isSlot(next) && CLOSING.test(next[1])) {
+        const above = codeOf(runs);
+        const code = codeOf(more);
+        const line = above.replace(/\(\n *$/, "").replace(/^.*\n/s, "");
+        const after = next[1].replace(CLOSING, "").split("\n")[0] ?? "";
+        isOpen =
+          OPENING.test(above) &&
+          !code.includes("\n") &&
+          line.length + code.length + after.length <= WIDTH;
+        if (isOpen) runs[runs.length - 1] = [ink, before.replace(/\(\n *$/, "")];
+      }
+    } else {
+      more = isOpen ? [[piece[0], piece[1].replace(CLOSING, "")]] : [piece];
+      isOpen = false;
     }
     for (const run of more) {
       runs.push(run);

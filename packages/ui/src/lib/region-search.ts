@@ -92,6 +92,20 @@ function languageOf(code: string): string {
   }
 }
 
+const shortNames = new Map<string, Intl.DisplayNames>();
+
+/** What people write for a country in a language: "Hong Kong", where its name is "Hong Kong SAR China". */
+function shortName(code: string, language: string): string {
+  let names = shortNames.get(language);
+  try {
+    names ??= new Intl.DisplayNames(language, { type: "region", style: "short" });
+    shortNames.set(language, names);
+    return names.of(code) ?? "";
+  } catch {
+    return "";
+  }
+}
+
 function symbolOf(code: string, currencyDisplay: "symbol" | "narrowSymbol"): string | undefined {
   const format = new Intl.NumberFormat("en", {
     style: "currency",
@@ -141,6 +155,7 @@ export function regionSearch<Code extends string>(
       const spoken = kind === "country" ? [...languages, languageOf(code)] : languages;
       const names = [
         ...spoken.map((language) => named(code, language)),
+        ...(kind === "country" ? spoken.map((language) => shortName(code, language)) : []),
         ...(otherNames[code as CountryCode]?.split(",") ?? []),
       ];
       return {

@@ -195,6 +195,16 @@ describe("InlineEdit", () => {
     expect(field()).toHaveValue("Two lines");
   });
 
+  it("makes one line at once of a text with a long row of spaces", async () => {
+    render(<Title />);
+    await userEvent.click(editButton());
+    const spaces = " ".repeat(100_000);
+    const began = performance.now();
+    fireEvent.change(field(), { target: { value: `Two${spaces}lines\nhere` } });
+    expect(performance.now() - began).toBeLessThan(1000);
+    expect(field()).toHaveValue(`Two${spaces}lines here`);
+  });
+
   it("leaves the Enter alone that confirms a word", async () => {
     const onSave = vi.fn();
     render(<Title onSave={onSave} />);
