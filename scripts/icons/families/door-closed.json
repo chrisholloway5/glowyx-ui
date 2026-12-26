@@ -1,0 +1,20 @@
+{
+  "id": "door-closed",
+  "title": "Door",
+  "category": "buildings",
+  "names": ["door", "entrance"],
+  "shapes": [{ "part": "door-beside" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "minus",
+    "heart",
+    "user",
+    "search",
+    "key",
+    "clock",
+    "wifi"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "door-closed-check",
+  "title": "Door with check",
+  "category": "buildings",
+  "tags": [
+    "door done",
+    "approved door",
+    "confirmed door",
+    "door complete",
+    "entrance done",
+    "approved entrance"
+  ],
+  "shapes": [{ "part": "door-beside" }, { "part": "badge-check" }]
+}
