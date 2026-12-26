@@ -243,10 +243,10 @@ export function moveRow(list: HTMLElement, px: number | null): void {
   list.style.transform = px === null || timelineClass() ? "" : shifted(list, px);
 }
 
-/** Sets the light on its line. It is `part` of the line long. */
+/** Sets the light on its line, in a box as long as that. It is `part` of the line long. */
 export function moveLight(light: HTMLElement, share: number, part: number): void {
   const side = isRtl(light) ? -1 : 1;
-  light.style.transform = `translateX(${side * share * (1 / part - 1) * 100}%)`;
+  light.style.transform = `translateX(${side * share * (1 - part) * 100}%)`;
 }
 
 /** What the last frame was drawn by. */

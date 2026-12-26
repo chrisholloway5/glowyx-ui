@@ -206,7 +206,8 @@ export const SidewaysScroll = forwardRef<HTMLElement, SidewaysScrollProps>(funct
   const follow = useStableCallback((hash: string) => {
     const known = gone.current;
     gone.current = hash;
-    const target = known !== null && known !== hash && document.getElementById(hash);
+    // Without a link there is no id, and Firefox warns of an empty one.
+    const target = hash && known !== null && known !== hash && document.getElementById(hash);
     const top = target && placeOf(target, true);
     if (target && top !== null) viewOf(target)?.page.scrollTo({ top: Number(top) });
   });
@@ -267,12 +268,15 @@ export const SidewaysScroll = forwardRef<HTMLElement, SidewaysScrollProps>(funct
               )}
             >
               {overflows && (
-                <span
-                  ref={light}
-                  data-sideways-scroll-light=""
-                  className="glowyx block h-full rounded-full bg-(--glow-1,oklch(0.58_0.22_265)) forced-colors:bg-[Highlight]"
-                  style={{ width: `${part * 100}%` }}
-                />
+                // As long as the line, and the light at its start. Safari rounds the length that a
+                // percentage is of, and a short light would stop before the end.
+                <span ref={light} className="glowyx block h-full">
+                  <span
+                    data-sideways-scroll-light=""
+                    className="glowyx block h-full rounded-full bg-(--glow-1,oklch(0.58_0.22_265)) forced-colors:bg-[Highlight]"
+                    style={{ width: `${part * 100}%` }}
+                  />
+                </span>
               )}
             </div>
           )}
