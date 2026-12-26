@@ -79,7 +79,7 @@ export default {
   },
   makeItYours: [
     {
-      text: "All words stand in `content/` and all pictures in `public/work/`. The name, the address and every page are in `content/site.ts`, and the menus, the sitemap and the pictures of shared links follow from it.",
+      text: "Nearly all words stand in `content/`, and all pictures in `public/work/`. The name, the address and every page are in `content/site.ts`, and the menus, the sitemap and the pictures of shared links follow from it.",
     },
     {
       text: "The works are one list, `content/projects.ts`. A new one in it gets its page, its place in the filter and in the sitemap by itself. The kinds stand at the top of that file: rename them, and TypeScript names every work that still has an old one.",

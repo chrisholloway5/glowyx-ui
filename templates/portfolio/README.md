@@ -11,17 +11,17 @@ Open http://localhost:3000. It runs without a key, an account or a server. Only 
 
 ## Make it yours
 
-Wenna Tarrock doesn't exist, and nor do the works, their customers and the places. All words and pictures stand in `content/` and `public/work/`, so you can make the site yours without opening a component:
+Wenna Tarrock doesn't exist, and nor do the works, their customers and the places. Nearly all words stand in `content/`, and all pictures in `public/work/`, so you can make the site yours and open only the two files of components that points 9 and 10 name:
 
 1. **Name and address:** `content/site.ts` has the name, the trade, the web address, the mail address, when you are free and how soon you answer. Menus, titles, the sitemap and the pictures beside shared links follow it.
-2. **Works:** `content/projects.ts` is one list, the newest first. A new work in it gets its page, its place on the first page, in the filter and in the sitemap by itself. `kinds` at its top are the words of the filter: name them as you like, and TypeScript shows you every work that still has an old one.
+2. **Works:** `content/projects.ts` is one list, the newest first. A new work in it gets its page, its place on the first page, in the filter and in the sitemap by itself. `kinds` at its top are the words of the filter: name them as you like, and TypeScript shows you every work that still has an old one. Each work has at least one row of pictures.
 3. **First page:** `content/home.tsx` has the large sentence, whose words lead to the works of a kind, and how many works hang below it.
-4. **About you:** `content/life.ts` has the sentence, the story, the years and how long things take. The button on that page prints the story, the years and the works on two sheets.
-5. **Notes:** `content/notes.tsx`. They stand by their dates, the newest first. If you don't write, leave the list empty: the menu and the first page then go without them.
+4. **About you:** `content/life.ts` has the sentence, the story, the years and how long things take. The button on that page prints the story, the years and the works on two sheets. The picture at its top is `desk`, at the foot of `content/projects.ts`: a photograph of you does as well.
+5. **Notes:** `content/notes.tsx`. They stand by their dates, the newest first. If you don't write, leave the list empty: the menu, the first page and the sitemap then go without them.
 6. **Letters:** `content/contact.ts` has what people can choose in the form, which files they can add, and what happens after they have written.
-7. **Small words:** `content/words.ts` has what stands on buttons, above lists and in the margin, and the language of the site.
+7. **Small words:** `content/words.ts` has what stands on buttons, above lists and in the margin. For a site in another language, change `language`, `locale` and `inText` at its top, then the words, and at last `labels` at its foot: there go the words that the form and the large pictures bring along, such as “optional” and “Enter your name.”, which are English until you write your own.
 8. **Look:** `content/look.ts` names the settings, and `app/look.css` has their colours, corners and typefaces. The [theme maker](https://glowyx-ui.com/theme/) of Glowyx UI writes a new one for you. A new colour goes into two more places by hand: `colour` in `content/site.ts`, for the pictures beside shared links and the bar on a phone, and `app/icon.svg`.
-9. **Privacy:** `content/privacy.tsx` is a sample, and a notice above it says so. It shows how such a text can be built. It is no legal advice, and nobody has checked whether it is enough anywhere. Put your own in its place, have a lawyer read it, and then empty `notices`.
+9. **Privacy:** `content/privacy.tsx` is a sample, and a notice above it says so. It shows how such a text can be built. It is no legal advice, and nobody has checked whether it is enough anywhere. Put your own in its place, have a lawyer read it, and then empty `notices`. The small words of that page, such as “Contents”, are in `components/legal-page/legal-page-data.tsx`.
 10. **A wrong address:** `components/not-found-page/not-found-page-data.tsx` has the words of that page. If you take a work down, write it into `removed` there, and an old link still leads on.
 
 ## Your pictures
