@@ -9,7 +9,9 @@ const field = (page: Page, name: string) => page.getByRole("textbox", { name, ex
 
 /** An empty page at the address that a test goes to. */
 const answer = (page: Page, url: string) =>
-  page.route(url, (route) => route.fulfill({ contentType: "text/html", body: "Here" }));
+  page.route(url, (route) =>
+    route.fulfill({ contentType: "text/html", body: "<!doctype html>Here" }),
+  );
 
 async function changeAll(page: Page) {
   await page.getByRole("switch").click();
