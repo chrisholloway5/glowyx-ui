@@ -138,6 +138,11 @@ export const exceptions: Readonly<
     script: 385 * kB,
     why: "The whole frame of an app: a sidebar and its drawer, menus for workspaces and the account, and a search over all pages. The list of notices comes with the first press on the bell.",
   },
+  "/blocks/site-header-shop/": {
+    script: 345 * kB,
+    html: 235 * kB,
+    why: "A search that answers while people type, a panel for each of seven departments, and all of them again in a sheet for a phone. Their 35 links are there without scripts, and three fifths of its HTML are the class names of those.",
+  },
   "/blocks/product-list/": {
     script: 455 * kB,
     html: 285 * kB,
