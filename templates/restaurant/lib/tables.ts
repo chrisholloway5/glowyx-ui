@@ -109,10 +109,10 @@ export function freeTimes(
     end: time(end),
   }));
   return open.flatMap(({ start, end }) => {
+    const [from, to] = [time(start), time(end)];
     const free = chairsOf.flatMap((chairs, table) => {
       const isTaken = sittings.some(
-        (sitting) =>
-          sitting.table === table && sitting.start < time(end) && sitting.end > time(start),
+        (sitting) => sitting.table === table && sitting.start < to && sitting.end > from,
       );
       return suits(chairs, people) && !isTaken ? [table] : [];
     });

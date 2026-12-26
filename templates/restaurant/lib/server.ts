@@ -101,11 +101,14 @@ function others(day: PlainDate): Sitting[] {
   const weekday = new Date(`${day}T12:00:00Z`).getUTCDay();
   const crowd =
     weekday === 6 && dice() < 0.6 ? 1 : ([0.72, 0, 0, 0.5, 0.6, 0.8, 0.86][weekday] ?? 0);
+  const begins = ["12:00", "14:00", "17:30", "19:30", "21:30"].map((from) =>
+    new Date(toInstant(`${day}T${from}`, hours.timeZone)).getTime(),
+  );
   return chairsOf.flatMap((_, table) =>
-    ["12:00", "14:00", "17:30", "19:30", "21:30"].flatMap((from) => {
+    begins.flatMap((from) => {
       const late = crowd < 1 && dice() < 0.4 ? 30 : 0;
       if (dice() >= crowd) return [];
-      const start = new Date(toInstant(`${day}T${from}`, hours.timeZone)).getTime() + late * 60_000;
+      const start = from + late * 60_000;
       return [{ table, start, end: start + tables.stay * 60_000 }];
     }),
   );
