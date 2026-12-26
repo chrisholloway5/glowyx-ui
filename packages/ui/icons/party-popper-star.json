@@ -1,0 +1,14 @@
+{
+  "id": "party-popper-star",
+  "title": "Party popper with star",
+  "category": "events",
+  "tags": [
+    "favorite celebration",
+    "featured celebration",
+    "best celebration",
+    "rate celebration",
+    "favorite confetti",
+    "featured confetti"
+  ],
+  "shapes": [{ "part": "party-popper" }, { "part": "badge-star" }]
+}

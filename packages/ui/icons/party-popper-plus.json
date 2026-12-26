@@ -1,0 +1,14 @@
+{
+  "id": "party-popper-plus",
+  "title": "Party popper with plus",
+  "category": "events",
+  "tags": [
+    "add celebration",
+    "new celebration",
+    "create celebration",
+    "extra celebration",
+    "add confetti",
+    "new confetti"
+  ],
+  "shapes": [{ "part": "party-popper" }, { "part": "badge-plus" }]
+}

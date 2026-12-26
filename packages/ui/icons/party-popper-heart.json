@@ -1,0 +1,14 @@
+{
+  "id": "party-popper-heart",
+  "title": "Party popper with heart",
+  "category": "events",
+  "tags": [
+    "loved celebration",
+    "liked celebration",
+    "celebration wishlist",
+    "health celebration",
+    "loved confetti",
+    "liked confetti"
+  ],
+  "shapes": [{ "part": "party-popper" }, { "part": "badge-heart" }]
+}
