@@ -56,6 +56,8 @@ const made = await loadLibrary(
     ...entry("lib", "bundled"),
     [`${SOURCES}/lib/bundled.ts`]: "export const bundled = 1;",
     [`${items}/bundled.spec.ts`]: 'const entry = join(lib, "shade.ts");',
+    [`${items}/chip.probe.ts`]: "export const probe = 1;",
+    [`${items}/chip.spec.ts`]: 'const entry = join(import.meta.dirname, "chip.probe.ts");',
     // Its entry says that it needs another, and none of its files does.
     ...entry("component", "beside", { needs: ["tested"] }),
     [`${ui}/beside.tsx`]: "export const Beside = 1;",
