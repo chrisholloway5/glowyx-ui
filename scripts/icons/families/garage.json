@@ -1,0 +1,43 @@
+{
+  "id": "garage",
+  "title": "Garage",
+  "category": "buildings",
+  "names": ["garage", "carport"],
+  "shapes": [{ "part": "garage-open" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "wifi",
+    "heart",
+    "key",
+    "search",
+    "user",
+    "clock",
+    "zap"
+  ],
+  "inside": [12, 15.75],
+  "own": {
+    "alert": {
+      "allow": {
+        "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+      }
+    },
+    "clock": {
+      "allow": {
+        "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+      }
+    },
+    "heart": {
+      "allow": {
+        "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+      }
+    },
+    "user": {
+      "allow": {
+        "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+      }
+    }
+  }
+}

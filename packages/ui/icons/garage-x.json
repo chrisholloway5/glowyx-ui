@@ -1,0 +1,17 @@
+{
+  "id": "garage-x",
+  "title": "Garage with cross",
+  "category": "buildings",
+  "tags": [
+    "delete garage",
+    "cancel garage",
+    "garage failed",
+    "close garage",
+    "delete carport",
+    "cancel carport"
+  ],
+  "shapes": [
+    { "part": "garage-open" },
+    { "part": "badge-cross", "inside": true, "move": [-6.75, -3] }
+  ]
+}

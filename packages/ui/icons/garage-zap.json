@@ -1,0 +1,17 @@
+{
+  "id": "garage-zap",
+  "title": "Garage with bolt",
+  "category": "buildings",
+  "tags": [
+    "fast garage",
+    "instant garage",
+    "garage power",
+    "garage automation",
+    "fast carport",
+    "instant carport"
+  ],
+  "shapes": [
+    { "part": "garage-open" },
+    { "part": "badge-bolt", "inside": true, "move": [-6.75, -3] }
+  ]
+}

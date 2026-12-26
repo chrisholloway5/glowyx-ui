@@ -1,0 +1,17 @@
+{
+  "id": "garage-key",
+  "title": "Garage with key",
+  "category": "buildings",
+  "tags": [
+    "garage access",
+    "garage permission",
+    "unlock garage",
+    "garage credentials",
+    "carport access",
+    "carport permission"
+  ],
+  "shapes": [
+    { "part": "garage-open" },
+    { "part": "badge-key", "inside": true, "move": [-6.75, -3] }
+  ]
+}
