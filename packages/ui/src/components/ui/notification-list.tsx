@@ -641,7 +641,7 @@ export const NotificationContent = forwardRef<HTMLElement, NotificationContentPr
         isCompact && "line-clamp-2 @md/notifications:line-clamp-1",
         isPressed &&
           // Over all of the row. The buttons lie above that.
-          "static cursor-(--glowyx-cursor-action,pointer) border-0 bg-transparent p-0 text-inherit no-underline [font:inherit] after:absolute after:inset-0 after:content-[''] focus-visible:underline focus-visible:underline-offset-4 focus-visible:outline-none",
+          "static cursor-(--glowyx-cursor-action,pointer) border-0 bg-transparent p-0 text-inherit no-underline [font:inherit] after:absolute after:inset-0 after:content-[''] focus-visible:underline focus-visible:underline-offset-4 outline-none",
       ),
       {
         ...(href && (renderLink ? { render: renderLink({ href }) } : { href })),
