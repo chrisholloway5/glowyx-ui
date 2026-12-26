@@ -81,6 +81,29 @@ describe("fontFallbackCss", () => {
     expect(all.map((each) => each["font-weight"])).toEqual(["100 900"]);
   });
 
+  it("has a rule of its own for a weight that is much wider or narrower", () => {
+    const sizes = (widths: FontMetrics["widths"]) =>
+      rules(fontFallbackCss({ ...acme, widths }, { from: ["Arial"] }).css).map((each) => [
+        each["font-weight"],
+        each["size-adjust"],
+        /Bold/.test(each.src ?? ""),
+      ]);
+    expect(sizes({ 600: 440, 800: 780 })).toEqual([
+      ["100 500", "112.16%", false],
+      ["600", "91.67%", true],
+      ["700", "108.34%", true],
+      // The heaviest one measured also stands in for those that are heavier still.
+      ["800 900", "162.51%", true],
+    ]);
+    expect(sizes({ 300: 460, 500: 540 })).toEqual([
+      ["100 300", "103.19%", false],
+      ["400", "112.16%", false],
+      ["500", "121.13%", false],
+      ["600 900", "108.34%", true],
+    ]);
+    expect(sizes({})).toEqual(sizes(undefined));
+  });
+
   it("matches only the height of a font for another script", () => {
     const { css } = fontFallbackCss("font-noto-sans-arabic");
     expect(css).toContain("ascent-override: 137.4%");
@@ -125,6 +148,20 @@ describe("fontFallbackCss", () => {
 });
 
 describe("the metrics", () => {
+  it("know every weight of Syne, whose letters grow with it", () => {
+    const sizes = Object.fromEntries(
+      rules(fontFallbackCss("font-syne", { from: ["Arial"] }).css).map((each) => [
+        each["font-weight"],
+        Number.parseFloat(each["size-adjust"] ?? "") / 100,
+      ]),
+    );
+    // The widths of its letters in thousandths, against Arial's.
+    expect(sizes["100 400"]).toBeCloseTo(0.439 / (913 / 2048), 2);
+    expect(sizes["600"]).toBeCloseTo(0.508 / (983 / 2048), 2);
+    expect(sizes["700"]).toBeCloseTo(0.548 / (983 / 2048), 2);
+    expect(sizes["800 900"]).toBeCloseTo(0.789 / (983 / 2048), 2);
+  });
+
   it("are there for every font of the list", () => {
     expect(Object.keys(fontFallbacks)).toEqual(fontList.map(({ id }) => id));
   });
@@ -147,6 +184,7 @@ describe("the metrics", () => {
         "six-caps",
         "sixtyfour",
         "syncopate",
+        "syne",
         "ultra",
       ].map((name) => `font-${name}`),
     );
