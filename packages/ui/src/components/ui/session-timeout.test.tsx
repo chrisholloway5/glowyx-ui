@@ -69,6 +69,12 @@ function Owned() {
   return <SessionTimeout expiresAt={end} onExtend={() => setEnd(START + 30 * MINUTE)} />;
 }
 
+/** An app that shows its own sign-in once somebody has signed out. */
+function SigningOut() {
+  const [end, setEnd] = useState<number | null>(START + MINUTE);
+  return <SessionTimeout expiresAt={end} onSignOut={() => setEnd(null)} />;
+}
+
 describe("SessionTimeout", () => {
   it("warns two minutes before the end, and not earlier", async () => {
     show({ expiresAt: START + 10 * MINUTE });
@@ -264,6 +270,18 @@ describe("SessionTimeout", () => {
     ).toHaveLength(2);
   });
 
+  it("goes away when the app takes the end away in onSignOut", async () => {
+    const there = vi.fn();
+    render(<SigningOut />);
+    render(<SessionTimeout expiresAt={START + 30 * MINUTE} onExpire={there} title="Other tab" />);
+    await pass(0);
+    await press("Sign out now");
+    await settle();
+    expect(there).toHaveBeenCalledTimes(1);
+    // Only the other tab says it.
+    expect(screen.getAllByRole("alertdialog", { hidden: true })).toHaveLength(1);
+  });
+
   it("closes the other tabs' warning, but not that of another app", async () => {
     show({ expiresAt: START + MINUTE, onExtend: () => START + 30 * MINUTE });
     render(<SessionTimeout expiresAt={START + MINUTE} title="Second tab" />);
@@ -307,6 +325,19 @@ describe("SessionTimeout", () => {
     expect(dialog()).not.toBeNull();
     await pass(2 * MINUTE);
     expect(dialog()).toHaveAccessibleName("You were signed out");
+  });
+
+  it("takes an idle time of 0 for none", async () => {
+    show({ idle: 0 });
+    await pass(60 * MINUTE);
+    expect(dialog()).toBeNull();
+  });
+
+  it("keeps the focus in the window when nothing in it can take it afterwards", async () => {
+    show({ expiresAt: START + MINUTE, expired: <p>Ask the desk for a new code.</p> });
+    await pass(MINUTE);
+    expect(dialog()).toHaveTextContent("Ask the desk");
+    expect(dialog()).toHaveFocus();
   });
 
   it("ends at whichever comes first", async () => {

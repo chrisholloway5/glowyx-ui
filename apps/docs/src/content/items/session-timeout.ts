@@ -13,7 +13,7 @@ const own: PropDocs<SessionTimeoutOwnProps & Pick<SessionTimeoutProps, "containe
   idle: {
     type: "number",
     description:
-      "Ends the session after so many minutes in which nobody has pressed, typed, scrolled or moved the mouse, in any tab. Together with expiresAt, whichever comes first.",
+      "Ends the session after so many minutes in which nobody has pressed, typed, scrolled or moved the mouse, in any tab. Together with expiresAt, whichever comes first. 0 is no limit.",
   },
   warnBefore: {
     type: "number",
@@ -24,11 +24,12 @@ const own: PropDocs<SessionTimeoutOwnProps & Pick<SessionTimeoutProps, "containe
   onExtend: {
     type: "() => SessionMoment | void | Promise<…>",
     description:
-      "Asks the server for more time. Return the new end, or a promise of it, or pass a later expiresAt. While it runs the button loads. When it throws, people can try again.",
+      "Asks the server for more time. Needed with expiresAt: return the new end, or a promise of it, or pass a later expiresAt. While it runs the button loads. When it throws, people can try again.",
   },
   onSignOut: {
     type: "() => unknown",
-    description: "Signs out at once. Without it there is no button for it.",
+    description:
+      "Signs out at once. Without it there is no button for it. Afterwards the window says so, unless you change expiresAt meanwhile, such as to null.",
   },
   onExpire: {
     type: "() => void",
@@ -176,7 +177,7 @@ export default {
       id: "after",
       title: "After the end",
       text: "The page is covered and stays as it was, so a half-written form isn't lost. Let people sign in again in `onSignIn`, or in the window itself with `expired`. What is under the window can still be seen: if it is private, leave the page in `onExpire`.",
-      code: '<SessionTimeout expiresAt={expiresAt} onExpire={() => router.replace("/sign-in")} />',
+      code: '<SessionTimeout\n  expiresAt={expiresAt}\n  onExtend={extendSession}\n  onExpire={() => router.replace("/sign-in")}\n/>',
     },
   ],
   props: [

@@ -64,7 +64,7 @@ export interface SessionTimeoutOwnProps {
   expiresAt?: SessionMoment | null | undefined;
   /**
    * Ends the session after so many minutes in which nobody has pressed, typed, scrolled or moved the
-   * mouse, in any tab. Together with `expiresAt`, whichever comes first.
+   * mouse, in any tab. Together with `expiresAt`, whichever comes first. `0` is no limit.
    */
   idle?: number | undefined;
   /**
@@ -73,11 +73,14 @@ export interface SessionTimeoutOwnProps {
    */
   warnBefore?: number | undefined;
   /**
-   * Asks the server for more time. Return the new end, or a promise of it, or pass a later
-   * `expiresAt`. While it runs the button loads. When it throws, people can try again.
+   * Asks the server for more time. Needed with `expiresAt`: return the new end, or a promise of it, or
+   * pass a later `expiresAt`. While it runs the button loads. When it throws, people can try again.
    */
   onExtend?: (() => NextEnd | Promise<NextEnd>) | undefined;
-  /** Signs out at once. Without it there is no button for it. */
+  /**
+   * Signs out at once. Without it there is no button for it. Afterwards the window says so, unless you
+   * change `expiresAt` meanwhile, such as to `null`.
+   */
   onSignOut?: (() => unknown) | undefined;
   /** Called once when the session is over, but not in the tab where somebody pressed Sign out now. */
   onExpire?: (() => void) | undefined;
@@ -217,23 +220,26 @@ export const SessionTimeout = forwardRef<HTMLDivElement, SessionTimeoutProps>(
       setSession({ given, end: given, lead, out: false });
     }
 
-    const span = Math.max(1000, (idle ?? 0) * MINUTE);
+    const isTimed = idle !== undefined && idle > 0;
+    const span = isTimed ? Math.max(1000, idle * MINUTE) : 0;
     const idleLead = leadOf(warn, span);
     /** The last sign of life, once it is so long ago that the warning is due. */
     const [since, setSince] = useState<number | null>(null);
     useIdle(Math.max(0, span - idleLead), {
-      enabled: idle !== undefined,
+      enabled: isTimed,
       tabs: channel ?? undefined,
       onIdle: setSince,
     });
 
-    const idleEnd = idle === undefined || since === null ? null : since + span;
+    const idleEnd = !isTimed || since === null ? null : since + span;
     const isIdle = idleEnd !== null && (session.end === null || idleEnd < session.end);
     const end = isIdle ? idleEnd : session.end;
     const lead = isIdle ? idleLead : session.lead;
 
     type Act = "extend" | "signOut" | "signIn";
     const [act, setAct] = useState<Act>("extend");
+    /** `expiresAt` as it was when the button was pressed. */
+    const before = useRef(given);
     const work = useAsyncAction<NextEnd, [Act]>(
       async (_, act) => {
         if (act === "signOut") await onSignOut?.();
@@ -242,7 +248,9 @@ export const SessionTimeout = forwardRef<HTMLDivElement, SessionTimeoutProps>(
       {
         onSuccess: (next, act) => {
           if (act === "signOut") {
-            setSession((last) => ({ ...last, out: true }));
+            const { current } = before;
+            // An app that has changed the end meanwhile shows by itself that nobody is signed in.
+            setSession((last) => (last.given === current ? { ...last, out: true } : last));
             tell({ type: "out" });
           } else renew(next);
         },
@@ -251,6 +259,7 @@ export const SessionTimeout = forwardRef<HTMLDivElement, SessionTimeoutProps>(
     const run = (next: Act) => {
       // An extension that never answered mustn't stand in the way of signing in.
       if (next === "signIn" && act !== "signIn") work.cancel();
+      before.current = given;
       setAct(next);
       void work.run(next);
     };
@@ -348,7 +357,7 @@ export const SessionTimeout = forwardRef<HTMLDivElement, SessionTimeoutProps>(
       const { activeElement } = box.getRootNode() as Document | ShadowRoot;
       // The button that had the focus has just gone.
       if (activeElement === null || !box.contains(activeElement)) {
-        (main.current ?? tabbableIn(box)[0])?.focus();
+        (main.current ?? tabbableIn(box)[0] ?? box).focus();
       }
     }, [isOver]);
 
@@ -386,7 +395,7 @@ export const SessionTimeout = forwardRef<HTMLDivElement, SessionTimeoutProps>(
             if (phase === "warning") run("extend");
           }}
         >
-          <div data-slot="session-timeout-head" className="flex items-start gap-4">
+          <div data-slot="session-timeout-head" className="flex flex-wrap items-start gap-4">
             {isOver ? (
               <span
                 data-slot="session-timeout-icon"
@@ -417,7 +426,8 @@ export const SessionTimeout = forwardRef<HTMLDivElement, SessionTimeoutProps>(
                 </span>
               )
             )}
-            <AlertDialogHeader className="min-w-0 flex-1">
+            {/* Under the ring where it would be narrower than this, as with large text on a phone. */}
+            <AlertDialogHeader className="min-w-[min(9rem,100%)] flex-1">
               <AlertDialogTitle>{isOver ? words.expiredTitle : title}</AlertDialogTitle>
               {!isOver && (
                 <AlertDialogDescription render={<div />} className="text-pretty">
