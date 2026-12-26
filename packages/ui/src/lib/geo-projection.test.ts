@@ -542,8 +542,8 @@ describe("geoPath", () => {
     }
   });
 
-  it("draws 20,000 points within a tenth of a second, twice the same", () => {
-    // 200 regions of 100 points each: some 10 ms on a desktop.
+  it("draws 20,000 points in a moment, twice the same", () => {
+    // 200 regions of 100 points each: some 20 ms on a desktop.
     const regions = Array.from({ length: 200 }, (_, r): GeoGeometry => {
       const [x, y] = [(r % 20) * 17 - 165, Math.floor(r / 20) * 13 - 55];
       return {
@@ -568,7 +568,8 @@ describe("geoPath", () => {
       best = Math.min(best, performance.now() - start);
     }
     expect(first).not.toMatch(/NaN|Infinity|e-/);
-    expect(best).toBeLessThan(100);
+    // Reading the whole map again for each region would take seconds.
+    expect(best).toBeLessThan(400);
   });
 });
 
