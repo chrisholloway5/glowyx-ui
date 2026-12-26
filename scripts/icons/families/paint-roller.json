@@ -1,0 +1,8 @@
+{
+  "id": "paint-roller",
+  "title": "Paint roller",
+  "category": "construction",
+  "names": ["painting", "decorating"],
+  "shapes": [{ "part": "paint-roller" }],
+  "badges": ["plus", "check", "x", "alert", "home", "star", "user", "heart", "dollar"]
+}

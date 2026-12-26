@@ -1,0 +1,14 @@
+{
+  "id": "paint-roller-alert",
+  "title": "Paint roller with alert",
+  "category": "construction",
+  "tags": [
+    "painting warning",
+    "painting problem",
+    "painting error",
+    "check painting",
+    "decorating warning",
+    "decorating problem"
+  ],
+  "shapes": [{ "part": "paint-roller" }, { "part": "badge-alert" }]
+}
