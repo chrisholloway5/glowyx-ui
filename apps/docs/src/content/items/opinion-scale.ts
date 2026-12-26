@@ -177,6 +177,7 @@ export default {
       type: "radius",
       default: "min(calc(var(--radius) / 2), 0.625rem)",
       description: "The corner of a step in a box.",
+      part: "opinion-scale-step",
     },
   ],
 } as const satisfies Item;

@@ -201,6 +201,7 @@ export default {
       type: "radius",
       default: "1rem",
       description: "The corner of an applied code.",
+      part: "coupon-field-chip-pill",
     },
   ],
 } as const satisfies Item;

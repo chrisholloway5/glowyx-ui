@@ -319,6 +319,7 @@ export default {
       name: "--glowyx-toolbar-height",
       default: "2.25rem",
       description: "The height of a button.",
+      part: ["toolbar-button", "toolbar-toggle"],
     },
     {
       name: "--glowyx-toolbar-radius",

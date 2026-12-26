@@ -175,11 +175,13 @@ return <AudioRecorder recorder={recorder} maxDuration={60} value={note} onValueC
       name: "--glowyx-audio-recorder-pad",
       default: "1.25rem",
       description: "The space inside the card.",
+      part: "audio-recorder-card",
     },
     {
       name: "--glowyx-audio-recorder-height",
       default: "7rem",
       description: "The height of the part of the card where the sound is drawn.",
+      part: "audio-recorder-stage",
     },
   ],
 } as const satisfies Item;

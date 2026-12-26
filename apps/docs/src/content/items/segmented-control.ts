@@ -151,6 +151,7 @@ export default {
       type: "radius",
       default: "var(--glowyx-radius-control, calc(var(--radius) * 4))",
       description: "The corner of the track and of the choices in it, or of the whole row.",
+      part: ["segmented-control", "segmented-control-item"],
     },
     {
       name: "--glowyx-segmented-control-pad",

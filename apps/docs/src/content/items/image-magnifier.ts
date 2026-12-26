@@ -152,6 +152,7 @@ export default {
       default: "calc(var(--radius) * 1.25)",
       description:
         "The corner of the enlarged part beside the picture. The picture's own is `--glowyx-image-radius`.",
+      part: "image-magnifier-panel",
     },
   ],
 } as const satisfies Item;

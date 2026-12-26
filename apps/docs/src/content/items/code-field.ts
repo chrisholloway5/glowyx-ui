@@ -164,6 +164,7 @@ export default {
       type: "radius",
       default: "var(--glowyx-radius-field, calc(var(--radius) * 0.875))",
       description: "The corner.",
+      part: "code-field-frame",
     },
   ],
 } as const satisfies Item;

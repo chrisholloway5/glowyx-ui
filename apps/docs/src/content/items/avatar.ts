@@ -100,6 +100,7 @@ export default {
       type: "radius",
       default: "calc(infinity * 1px)",
       description: "The corner of a round one, for people as squares.",
+      part: ["avatar", "avatar-fallback"],
     },
     {
       name: "--glowyx-avatar-ring",
@@ -110,6 +111,7 @@ export default {
       name: "--glowyx-avatar-overlap",
       default: "0.5rem",
       description: "How far a group's pictures lie over each other, at every size.",
+      part: "avatar-group",
     },
   ],
 } as const satisfies Item;

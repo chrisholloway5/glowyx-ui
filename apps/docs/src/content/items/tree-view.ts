@@ -252,6 +252,7 @@ export function Places() {
       name: "--glowyx-tree-view-step",
       default: "1.25rem",
       description: "How far each level stands in.",
+      part: "tree-item",
     },
   ],
   variants: {

@@ -233,11 +233,13 @@ export default {
       default: "var(--glowyx-radius-control, calc(var(--radius) * 4))",
       description:
         "The corner of a chip and of the button that adds one. Never more than half a chip's height.",
+      part: ["filter-chip", "filter-add"],
     },
     {
       name: "--glowyx-filter-bar-gap",
       default: "0.5rem",
       description: "The space between two chips.",
+      part: "filter-bar-row",
     },
   ],
 } as const satisfies Item;

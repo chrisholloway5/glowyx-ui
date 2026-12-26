@@ -233,6 +233,7 @@ export default {
       name: "--glowyx-voucher-pad",
       default: "1.25rem",
       description: "The space inside the ticket or the card.",
+      part: "voucher-grid",
     },
     {
       name: "--glowyx-voucher-radius",

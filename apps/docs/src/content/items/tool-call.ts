@@ -254,6 +254,7 @@ export default {
       name: "--glowyx-tool-call-height",
       default: "16rem",
       description: "How high a value gets before it scrolls.",
+      part: "tool-call-value",
     },
   ],
   size: {

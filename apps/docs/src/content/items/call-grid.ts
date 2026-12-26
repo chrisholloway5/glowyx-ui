@@ -359,6 +359,7 @@ export default {
       type: "radius",
       default: "var(--glowyx-radius-media, calc(var(--radius) * 1.25))",
       description: "The corner of a picture.",
+      part: "call-tile",
     },
   ],
 } as const satisfies Item;

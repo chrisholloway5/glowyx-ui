@@ -262,6 +262,7 @@ export default {
       name: "--glowyx-question-matrix-height",
       default: "3rem",
       description: "The least height of a row, where the questions stand in a table.",
+      part: "question-matrix-statement",
     },
   ],
 } as const satisfies Item;

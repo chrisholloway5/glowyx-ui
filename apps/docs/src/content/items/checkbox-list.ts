@@ -236,6 +236,7 @@ export default {
       name: "--glowyx-checkbox-list-pad",
       default: "0.375rem",
       description: "The space over and under each row.",
+      part: "checkbox-list-label",
     },
   ],
 } as const satisfies Item;

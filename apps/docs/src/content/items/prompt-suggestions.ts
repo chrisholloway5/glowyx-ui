@@ -158,6 +158,7 @@ export default {
       type: "radius",
       default: "min(calc(var(--radius) * 4), 1.125rem)",
       description: "The corner of a suggestion, in every `layout`.",
+      part: ["prompt-suggestion", "skeleton"],
     },
     {
       name: "--glowyx-prompt-suggestions-gap",

@@ -258,16 +258,19 @@ export default {
       type: "radius",
       default: "calc(var(--radius) * 1.25)",
       description: "The corner of the screen, and of the small picture of it.",
+      part: ["agent-screen", "dialog-trigger"],
     },
     {
       name: "--glowyx-agent-screen-thumb-width",
       default: "16rem",
       description: "How wide the small picture is.",
+      part: "dialog-trigger",
     },
     {
       name: "--glowyx-agent-screen-list-height",
       default: "14rem",
       description: "The most height of the list of steps before it scrolls.",
+      part: "scroll-box",
     },
   ],
 } as const satisfies Item;

@@ -193,11 +193,13 @@ export default {
       type: "radius",
       default: "var(--glowyx-radius-mark, min(calc(var(--radius) / 3), 0.375rem))",
       description: "The corner of a square swatch, and of both ends of a bar.",
+      part: ["color-swatch-picker-face", "color-swatch-picker-line"],
     },
     {
       name: "--glowyx-color-swatch-picker-gap",
       default: "0.625rem",
       description: "The space between two swatches, and between two lines of a bar.",
+      part: "color-swatch-picker-colors",
     },
   ],
 } as const satisfies Item;

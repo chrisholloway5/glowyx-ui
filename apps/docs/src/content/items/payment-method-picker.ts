@@ -253,6 +253,7 @@ export default {
       name: "--glowyx-payment-method-picker-gap",
       default: "0.75rem",
       description: "The space between two cards.",
+      part: "radio-group",
     },
   ],
 } as const satisfies Item;

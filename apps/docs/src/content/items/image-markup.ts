@@ -211,11 +211,13 @@ function SendButton() {
       type: "radius",
       default: "calc(var(--radius) * 1.25)",
       description: "The corner of the picture.",
+      part: "image-markup-canvas",
     },
     {
       name: "--glowyx-image-markup-max-height",
       default: "70svh",
       description: "The most height of the picture.",
+      part: "image-markup-canvas",
     },
   ],
 } as const satisfies Item;

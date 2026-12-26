@@ -245,6 +245,7 @@ export default {
       name: "--glowyx-tool-approval-list-height",
       default: "20rem",
       description: "The most height of a command or of a file before it scrolls.",
+      part: "tool-approval-details",
     },
   ],
 } as const satisfies Item;

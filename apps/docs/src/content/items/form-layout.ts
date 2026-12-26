@@ -178,6 +178,7 @@ export default {
       name: "--glowyx-form-layout-gap",
       default: "1.5rem",
       description: "The space between the fields of a section.",
+      part: "form-section-content",
     },
   ],
 } as const satisfies Item;

@@ -252,6 +252,7 @@ export default {
       name: "--glowyx-checkbox-tree-indent",
       default: "1.5rem",
       description: "How far each level stands in from the one above it.",
+      part: "checkbox-tree-name",
     },
   ],
 } as const satisfies Item;

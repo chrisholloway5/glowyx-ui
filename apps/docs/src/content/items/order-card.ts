@@ -260,12 +260,14 @@ export default {
       name: "--glowyx-order-card-pad",
       default: "1rem",
       description: "The space inside the card.",
+      part: "order-card-body",
     },
     {
       name: "--glowyx-order-card-fill",
       type: "color",
       default: "var(--primary)",
       description: "The line along the top that shows how far the order is.",
+      part: "order-card-indicator",
     },
   ],
 } as const satisfies Item;

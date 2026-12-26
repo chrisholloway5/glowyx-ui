@@ -179,6 +179,7 @@ export default {
       name: "--glowyx-prompt-queue-list-height",
       default: "12rem",
       description: "The most height of the prompts before they scroll.",
+      part: "prompt-queue-list",
     },
   ],
 } as const satisfies Item;

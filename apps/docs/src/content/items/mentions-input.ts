@@ -210,11 +210,13 @@ export default {
       name: "--glowyx-mentions-input-list-height",
       default: "18rem",
       description: "The most height of the list of names before it scrolls.",
+      part: "mentions-input-options",
     },
     {
       name: "--glowyx-mentions-input-list-width",
       default: "18rem",
       description: "How wide the list of names is, but on a phone.",
+      part: "mentions-input-list",
     },
   ],
 } as const satisfies Item;

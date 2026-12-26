@@ -187,6 +187,7 @@ export default {
       name: "--glowyx-bottom-nav-height",
       default: "3.5rem",
       description: "The least height of a tab. On a phone that lies it's less.",
+      part: "bottom-nav-item",
     },
     {
       name: "--glowyx-bottom-nav-radius",
@@ -204,6 +205,7 @@ export default {
       type: "color",
       default: "var(--primary)",
       description: "The round button in the middle.",
+      part: "bottom-nav-action",
     },
   ],
 } as const satisfies Item;

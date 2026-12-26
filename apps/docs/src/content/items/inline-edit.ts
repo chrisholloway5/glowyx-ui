@@ -185,6 +185,7 @@ export default {
       type: "radius",
       default: "calc(var(--radius) * 0.875)",
       description: "The corner of the text under the pointer, and of the field in its place.",
+      part: ["inline-edit-preview", "inline-edit-field"],
     },
   ],
 } as const satisfies Item;

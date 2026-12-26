@@ -236,6 +236,7 @@ export default {
       name: "--glowyx-stepper-mark-size",
       default: "2rem",
       description: "How large the circle of a step is.",
+      part: "stepper-indicator",
     },
   ],
 } as const satisfies Item;

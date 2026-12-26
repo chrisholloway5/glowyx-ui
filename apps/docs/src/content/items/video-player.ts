@@ -207,6 +207,7 @@ export default {
       type: "color",
       default: "var(--primary)",
       description: "The large button in the middle.",
+      part: ["video-player-sign", "video-player-play"],
     },
   ],
 } as const satisfies Item;

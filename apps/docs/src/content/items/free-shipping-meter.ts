@@ -192,6 +192,7 @@ export default {
       name: "--glowyx-free-shipping-meter-height",
       default: "0.5rem",
       description: "How thick the bar is.",
+      part: "meter-track",
     },
   ],
 } as const satisfies Item;

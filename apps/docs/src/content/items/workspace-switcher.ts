@@ -325,6 +325,7 @@ export default {
       name: "--glowyx-workspace-switcher-width",
       default: "16rem",
       description: "The least width of the menu.",
+      part: "combobox-content",
     },
   ],
 } as const satisfies Item;

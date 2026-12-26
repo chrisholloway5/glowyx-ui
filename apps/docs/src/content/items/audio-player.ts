@@ -219,12 +219,14 @@ export default {
       type: "radius",
       default: "1.75rem",
       description: "The corner of a player that looks like a bubble.",
+      part: "media-player",
     },
     {
       name: "--glowyx-audio-player-picture-radius",
       type: "radius",
       default: "calc(var(--radius) * 0.875)",
       description: "The corner of the picture.",
+      part: "image",
     },
   ],
 } as const satisfies Item;

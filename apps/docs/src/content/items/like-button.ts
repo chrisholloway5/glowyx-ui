@@ -160,6 +160,7 @@ export default {
       default:
         "color-mix(in oklab, var(--glow-2, oklch(0.7 0.19 30)) calc(88% + var(--glow-dark, 0) * 12%), var(--foreground))",
       description: "The icon once it is pressed, whichever `icon` it is.",
+      part: "heart-toggle-icon",
     },
   ],
 } as const satisfies Item;

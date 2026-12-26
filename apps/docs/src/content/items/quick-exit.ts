@@ -141,6 +141,7 @@ export default {
       type: "radius",
       default: "var(--glowyx-radius-control, calc(var(--radius) * 4))",
       description: "The corner.",
+      part: "quick-exit-link",
     },
   ],
 } as const satisfies Item;

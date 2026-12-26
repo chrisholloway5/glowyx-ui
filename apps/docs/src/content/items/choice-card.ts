@@ -204,6 +204,7 @@ export default {
       name: "--glowyx-choice-card-gap",
       default: "0.75rem",
       description: "The space between the cards of a group.",
+      part: "choice-card-group",
     },
   ],
 } as const satisfies Item;

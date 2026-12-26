@@ -118,6 +118,7 @@ export default {
       type: "color",
       default: "var(--primary)",
       description: "The line that shows how far the page was read.",
+      part: "back-to-top-progress",
     },
   ],
 } as const satisfies Item;

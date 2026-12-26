@@ -311,6 +311,7 @@ export default {
       name: "--glowyx-task-tray-list-height",
       default: "20rem",
       description: "The most height of the tasks before they scroll.",
+      part: "task-tray-body",
     },
   ],
 } as const satisfies Item;

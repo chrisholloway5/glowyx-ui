@@ -123,7 +123,12 @@ export default {
       default: "var(--glowyx-line, 1px)",
       description: "The line around the box.",
     },
-    { name: "--glowyx-checkbox-mark", default: "0.875rem", description: "The tick." },
+    {
+      name: "--glowyx-checkbox-mark",
+      default: "0.875rem",
+      description: "The tick.",
+      part: "checkbox-indicator>svg",
+    },
     {
       name: "--glowyx-checkbox-fill",
       type: "color",

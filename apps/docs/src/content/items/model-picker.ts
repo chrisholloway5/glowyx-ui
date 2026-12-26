@@ -316,11 +316,13 @@ export default {
       name: "--glowyx-model-picker-list-width",
       default: "20rem",
       description: "How wide the popup is.",
+      part: "combobox-content",
     },
     {
       name: "--glowyx-model-picker-list-height",
       default: "26rem",
       description: "The most height of the popup before its list scrolls.",
+      part: "combobox-content",
     },
   ],
 } as const satisfies Item;

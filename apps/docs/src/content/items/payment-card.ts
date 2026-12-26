@@ -179,6 +179,7 @@ export default {
       type: "radius",
       default: "var(--radius)",
       description: "The corner of the card. Never more than 6% of its longer side.",
+      part: ["payment-card-front", "payment-card-back"],
     },
     {
       name: "--glowyx-payment-card-width",

@@ -300,6 +300,7 @@ export default {
       default:
         "var(--glowyx-fields-corner, var(--glowyx-radius-field, calc(var(--radius) * 0.875)))",
       description: "The corner of the field.",
+      part: "multi-select-frame",
     },
   ],
 } as const satisfies Item;

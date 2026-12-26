@@ -183,6 +183,7 @@ export default {
       type: "color",
       default: "var(--primary)",
       description: "The line that shows how much was watched.",
+      part: "video-thumbnail-progress-part",
     },
   ],
 } as const satisfies Item;

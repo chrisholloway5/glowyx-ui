@@ -413,16 +413,19 @@ export default {
       type: "radius",
       default: "var(--radius)",
       description: "The corner of the area for files, and of each file below it.",
+      part: ["file-upload-dropzone", "file-upload-item"],
     },
     {
       name: "--glowyx-file-upload-pad",
       default: "1.5rem",
       description: "The space inside the area for files.",
+      part: "file-upload-dropzone",
     },
     {
       name: "--glowyx-file-upload-gap",
       default: "0.5rem",
       description: "The space between two files.",
+      part: "file-upload-list",
     },
   ],
 } as const satisfies Item;

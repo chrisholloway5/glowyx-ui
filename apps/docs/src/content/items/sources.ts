@@ -215,6 +215,7 @@ export default {
       type: "radius",
       default: "var(--radius)",
       description: "The corner of the frame, or of each card.",
+      part: ["source-item", "sources-list"],
     },
   ],
 } as const satisfies Item;

@@ -313,6 +313,7 @@ export default {
       name: "--glowyx-wizard-gap",
       default: "1.5rem",
       description: "The space between the steps, the page and the buttons.",
+      part: "wizard-layout",
     },
   ],
 } as const satisfies Item;

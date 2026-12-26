@@ -151,6 +151,7 @@ export default {
       name: "--glowyx-transfer-details-code-size",
       default: "10rem",
       description: "How large the code to scan is.",
+      part: "transfer-details-drawing",
     },
   ],
 } as const satisfies Item;

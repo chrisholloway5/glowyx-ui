@@ -251,11 +251,13 @@ export default {
       type: "radius",
       default: "var(--radius)",
       description: "The corner of the frame round the things to send back.",
+      part: ["returns-picker-item", "returns-picker-box"],
     },
     {
       name: "--glowyx-returns-picker-gap",
       default: "1.5rem",
       description: "The space between two steps.",
+      part: "returns-picker-main",
     },
   ],
 } as const satisfies Item;

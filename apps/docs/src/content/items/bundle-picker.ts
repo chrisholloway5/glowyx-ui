@@ -207,6 +207,7 @@ export default {
       type: "radius",
       default: "var(--radius)",
       description: "The corner of the pictures.",
+      part: "bundle-picker-picture",
     },
   ],
 } as const satisfies Item;

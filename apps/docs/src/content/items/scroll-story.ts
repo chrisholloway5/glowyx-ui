@@ -131,11 +131,13 @@ export function Harvest() {
       name: "--glowyx-scroll-story-gap",
       default: "40svh",
       description: "The air between two steps.",
+      part: "scroll-box>ol",
     },
     {
       name: "--glowyx-scroll-story-height",
       default: "100svh",
       description: "How high the picture behind the steps is, with the bars above it.",
+      part: "scroll-box>div",
     },
   ],
   panel: { controls: { ScrollStory: { line: { range: [0.2, 0.8, 0.1] }, value: false } } },

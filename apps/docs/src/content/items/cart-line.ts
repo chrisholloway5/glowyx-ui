@@ -248,6 +248,7 @@ export default {
       name: "--glowyx-cart-line-picture-size",
       default: "72px",
       description: "How wide the picture is.",
+      part: "cart-line-image",
     },
   ],
 } as const satisfies Item;

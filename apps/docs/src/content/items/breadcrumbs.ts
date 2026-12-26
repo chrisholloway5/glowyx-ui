@@ -75,7 +75,13 @@ export default {
       name: "--glowyx-breadcrumbs-gap",
       default: "0.375rem",
       description: "Between the steps and their arrows.",
+      part: "breadcrumbs-list",
     },
-    { name: "--glowyx-breadcrumbs-text", default: "0.875rem", description: "The text." },
+    {
+      name: "--glowyx-breadcrumbs-text",
+      default: "0.875rem",
+      description: "The text.",
+      part: "breadcrumbs-list",
+    },
   ],
 } as const satisfies Item;

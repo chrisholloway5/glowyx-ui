@@ -245,16 +245,19 @@ export function ShirtOptions() {
       type: "radius",
       default: "min(calc(var(--radius) * 0.625), 0.75rem)",
       description: "The corner of a chip and of a picture.",
+      part: ["variant-option-value", "variant-option-picture"],
     },
     {
       name: "--glowyx-variant-picker-picture-size",
       default: "4rem",
       description: "How large a picture to choose by is.",
+      part: "variant-option-picture",
     },
     {
       name: "--glowyx-variant-picker-gap",
       default: "0.5rem",
       description: "The space between two values of an option.",
+      part: "variant-option-values",
     },
   ],
 } as const satisfies Item;

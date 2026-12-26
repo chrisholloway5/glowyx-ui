@@ -148,11 +148,13 @@ export default {
       type: "radius",
       default: "calc(var(--radius) * 1.25)",
       description: "The corner of the whole.",
+      part: "photo-collage-list",
     },
     {
       name: "--glowyx-photo-collage-gap",
       default: "0.125rem",
       description: "The space between two photos.",
+      part: "photo-collage-list",
     },
   ],
 } as const satisfies Item;

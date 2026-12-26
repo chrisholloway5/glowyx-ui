@@ -111,11 +111,13 @@ export default {
       name: "--glowyx-conditional-fields-indent",
       default: "1.5rem",
       description: "How far the fields stand in, with a line before them or without.",
+      part: "conditional-fields-body",
     },
     {
       name: "--glowyx-conditional-fields-gap",
       default: "1rem",
       description: "The space between the fields.",
+      part: "conditional-fields-body",
     },
   ],
 } as const satisfies Item;

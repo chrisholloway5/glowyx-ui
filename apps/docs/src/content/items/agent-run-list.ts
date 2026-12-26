@@ -235,6 +235,7 @@ export default {
       type: "radius",
       default: "calc(var(--radius) * 1.25)",
       description: "The corner of the frame, or of each card.",
+      part: ["agent-run-list-items", "agent-run"],
     },
   ],
 } as const satisfies Item;

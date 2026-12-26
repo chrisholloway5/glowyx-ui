@@ -139,11 +139,13 @@ export default {
       default: "3.25rem",
       description:
         "The width of the column with the numbers of the first two levels. A phone and the size sm take a part of it: 77 % and 85 %, and both together 70 %.",
+      part: "clauses",
     },
     {
       name: "--glowyx-numbered-clauses-inner",
       default: "2rem",
       description: "The same for the levels below.",
+      part: "clause",
     },
   ],
   size: {

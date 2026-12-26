@@ -211,6 +211,7 @@ export default {
       name: "--glowyx-mobile-nav-width",
       default: "24rem",
       description: "How wide the panel gets at the side. A strip of the page always stays.",
+      part: "mobile-nav-content",
     },
   ],
 } as const satisfies Item;

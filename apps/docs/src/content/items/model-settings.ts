@@ -193,6 +193,7 @@ export default {
       name: "--glowyx-model-settings-gap",
       default: "1.25rem",
       description: "The space between two settings.",
+      part: "model-settings-body",
     },
   ],
 } as const satisfies Item;

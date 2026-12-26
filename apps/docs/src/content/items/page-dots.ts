@@ -152,6 +152,7 @@ export default {
       type: "color",
       default: "var(--primary)",
       description: "The dot of the page that shows. On a picture it stays white.",
+      part: "page-dots-fill",
     },
   ],
 } as const satisfies Item;

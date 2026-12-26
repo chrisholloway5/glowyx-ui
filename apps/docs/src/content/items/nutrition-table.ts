@@ -268,11 +268,13 @@ export default {
       type: "radius",
       default: "var(--radius)",
       description: "The corner of one of the Nutrition Tiles.",
+      part: "nutrition-tile",
     },
     {
       name: "--glowyx-nutrition-table-tile-gap",
       default: "0.5rem",
       description: "The space between two Nutrition Tiles.",
+      part: "nutrition-tiles",
     },
   ],
 } as const satisfies Item;

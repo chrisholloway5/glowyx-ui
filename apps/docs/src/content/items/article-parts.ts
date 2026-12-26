@@ -263,6 +263,7 @@ export function Latest() {
       type: "radius",
       default: "var(--radius)",
       description: "The corner of the pictures.",
+      part: "article-media",
     },
   ],
 } as const satisfies Item;

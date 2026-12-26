@@ -189,12 +189,14 @@ export default {
       type: "number",
       default: "1",
       description: "Multiplies the space above and below every section.",
+      part: "section",
     },
     {
       name: "--glowyx-section-parts-panel-radius",
       type: "radius",
       default: "calc(var(--radius) * 1.75)",
       description: "The corner of a panel in a section.",
+      part: "section-panel",
     },
   ],
 } as const satisfies Item;

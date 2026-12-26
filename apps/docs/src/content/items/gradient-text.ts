@@ -61,6 +61,7 @@ export default {
       type: "time",
       default: "6s",
       description: "How long the colours take to pass once; the duration prop comes before it.",
+      part: ">span",
     },
   ],
 } as const satisfies Item;

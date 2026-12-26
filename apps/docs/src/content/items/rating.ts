@@ -178,6 +178,7 @@ export default {
       default: "var(--warning)",
       description:
         "The stars that count, unless `tone` names another colour. Their edge is a darker shade of it by day.",
+      part: "rating-full",
     },
   ],
 } as const satisfies Item;

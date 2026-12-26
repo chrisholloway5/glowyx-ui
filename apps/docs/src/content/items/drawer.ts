@@ -106,21 +106,25 @@ export default {
       type: "radius",
       default: "calc(var(--radius) * 1.25)",
       description: "The corners on the side of the page.",
+      part: "drawer-content",
     },
     {
       name: "--glowyx-drawer-size",
       default: "var(--glowyx-width-sheet, 24rem)",
       description: "The width of one at a side, which leaves 3rem of a narrow screen.",
+      part: "drawer-content",
     },
     {
       name: "--glowyx-drawer-pad",
       default: "var(--glowyx-pad-dialog, 1.5rem)",
       description: "The space inside.",
+      part: "drawer-inner",
     },
     {
       name: "--glowyx-drawer-handle",
       default: "0.25rem",
       description: "How thick the edge is by which it is made wider.",
+      part: "drawer-content",
     },
   ],
 } as const satisfies Item;

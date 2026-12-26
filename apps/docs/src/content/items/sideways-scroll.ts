@@ -123,6 +123,7 @@ export default {
       default: "0.375rem",
       description:
         "How far the row runs over the room at both sides, while its ends line up with the heading.",
+      part: [">div", ">ul"],
     },
   ],
   panel: {

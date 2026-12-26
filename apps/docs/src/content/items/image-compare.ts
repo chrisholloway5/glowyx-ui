@@ -218,6 +218,7 @@ export default {
       name: "--glowyx-image-compare-handle-size",
       default: "2.5rem",
       description: "How large the round handle on the line is.",
+      part: "image-compare-knob",
     },
   ],
 } as const satisfies Item;

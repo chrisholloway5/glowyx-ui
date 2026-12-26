@@ -255,6 +255,7 @@ export function Gallery() {
       type: "radius",
       default: "calc(var(--radius) * 0.75)",
       description: "The corner of the photos.",
+      part: "photo-grid-frame",
     },
   ],
   size: {

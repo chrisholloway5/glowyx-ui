@@ -110,6 +110,7 @@ export default {
       type: "radius",
       default: "calc(var(--radius, 1rem) * 1.5)",
       description: "The corners of a small one, and of the light behind the others.",
+      part: "scroll-box>span",
     },
   ],
   accessibility:

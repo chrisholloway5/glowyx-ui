@@ -121,6 +121,7 @@ export default {
       name: "--glowyx-scroll-progress-height",
       default: "0.125rem",
       description: "How thick the line is.",
+      part: "scroll-progress-track",
     },
   ],
 } as const satisfies Item;

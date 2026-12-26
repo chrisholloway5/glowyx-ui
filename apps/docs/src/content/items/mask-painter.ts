@@ -198,12 +198,14 @@ function SendButton() {
       type: "radius",
       default: "calc(var(--radius) * 1.25)",
       description: "The corner of the picture.",
+      part: "mask-painter-canvas",
     },
     {
       name: "--glowyx-mask-painter-bar-radius",
       type: "radius",
       default: "1.5rem",
       description: "The corner of the bar with the tools.",
+      part: "mask-painter-tools",
     },
   ],
 } as const satisfies Item;

@@ -173,16 +173,19 @@ export default {
       type: "radius",
       default: "calc(var(--radius) * 0.875)",
       description: "The corner of a row.",
+      part: "ranking-list-item",
     },
     {
       name: "--glowyx-ranking-list-gap",
       default: "0.5rem",
       description: "The space between two rows.",
+      part: ["ranking-list-ranked", "ranking-list-rest"],
     },
     {
       name: "--glowyx-ranking-list-height",
       default: "3rem",
       description: "The least height of a row.",
+      part: "ranking-list-item",
     },
   ],
 } as const satisfies Item;

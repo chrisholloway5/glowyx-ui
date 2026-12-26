@@ -242,6 +242,7 @@ export default {
       name: "--glowyx-store-credit-gap",
       default: "0.75rem",
       description: "The space between two cards.",
+      part: "store-credit-list",
     },
   ],
 } as const satisfies Item;

@@ -256,6 +256,7 @@ export default {
       name: "--glowyx-pan-zoom-max-height",
       default: "75svh",
       description: "The most height of a picture that is given as `src`.",
+      part: "pan-zoom-shape",
     },
   ],
 } as const satisfies Item;

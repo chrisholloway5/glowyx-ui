@@ -164,6 +164,7 @@ export default {
       type: "color",
       default: "var(--primary)",
       description: "The badge with the number of things, unless the button is filled.",
+      part: "cart-button-badge",
     },
   ],
 } as const satisfies Item;

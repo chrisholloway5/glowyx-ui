@@ -206,12 +206,14 @@ export default {
       name: "--glowyx-rating-summary-height",
       default: "0.5rem",
       description: "How thick a bar is.",
+      part: "rating-summary-track",
     },
     {
       name: "--glowyx-rating-summary-radius",
       type: "radius",
       default: "var(--glowyx-radius-control, calc(var(--radius) * 4))",
       description: "The corner of a bar.",
+      part: ["rating-summary-track", "rating-summary-fill"],
     },
   ],
 } as const satisfies Item;

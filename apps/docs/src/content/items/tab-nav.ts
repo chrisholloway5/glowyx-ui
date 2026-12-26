@@ -193,12 +193,14 @@ export default {
       type: "radius",
       default: "var(--glowyx-radius-control, calc(var(--radius) * 4))",
       description: "The corner of a pill, and of the track round all of them.",
+      part: ["tab-nav-list", "tab-nav-link", "tab-nav-more"],
     },
     {
       name: "--glowyx-tab-nav-fill",
       type: "color",
       default: "var(--primary)",
       description: "The line under the current link.",
+      part: "tab-nav-mark",
     },
   ],
 } as const satisfies Item;

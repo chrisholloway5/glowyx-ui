@@ -208,11 +208,13 @@ export default {
       default:
         "var(--glowyx-fields-corner, var(--glowyx-radius-field, calc(var(--radius) * 0.875)))",
       description: "The corner of the field.",
+      part: "autocomplete-frame",
     },
     {
       name: "--glowyx-autocomplete-list-height",
       default: "19.5rem",
       description: "The most height of the list before it scrolls.",
+      part: "autocomplete-content",
     },
   ],
 } as const satisfies Item;

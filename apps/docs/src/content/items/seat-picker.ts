@@ -256,12 +256,14 @@ export default {
       type: "radius",
       default: "var(--radius)",
       description: "The corner of the frame round the plan.",
+      part: "seat-picker-frame",
     },
     {
       name: "--glowyx-seat-picker-fill",
       type: "color",
       default: "var(--primary)",
       description: "A seat that was chosen.",
+      part: ["seat-picker-seat>circle", "seat-picker-seat>rect"],
     },
   ],
 } as const satisfies Item;

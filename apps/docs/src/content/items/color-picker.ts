@@ -277,17 +277,20 @@ export default {
       name: "--glowyx-color-picker-height",
       default: "9rem",
       description: "The height of the area with the shades of a colour.",
+      part: "color-picker-area",
     },
     {
       name: "--glowyx-color-picker-radius",
       type: "radius",
       default: "calc(var(--radius) * 0.875)",
       description: "The corner of the area with the shades.",
+      part: "color-picker-area",
     },
     {
       name: "--glowyx-color-picker-gap",
       default: "0.75rem",
       description: "The space between the area, the sliders and the fields.",
+      part: "color-picker-parts",
     },
   ],
 } as const satisfies Item;

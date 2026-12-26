@@ -215,6 +215,7 @@ export default {
       name: "--glowyx-tool-picker-list-width",
       default: "20rem",
       description: "How wide the popup is.",
+      part: "tool-picker-content",
     },
   ],
 } as const satisfies Item;

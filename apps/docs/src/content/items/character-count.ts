@@ -108,6 +108,7 @@ export default {
       type: "color",
       default: "var(--primary)",
       description: "The filled part of the bar and of the ring, as long as there is room left.",
+      part: "character-count-fill",
     },
   ],
 } as const satisfies Item;

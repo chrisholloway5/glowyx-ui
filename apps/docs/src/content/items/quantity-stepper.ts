@@ -209,6 +209,12 @@ export default {
       type: "radius",
       default: "var(--glowyx-radius-control, calc(var(--radius) * 4))",
       description: "The corner of the frame, of its buttons and of the number.",
+      part: [
+        "quantity-stepper-control",
+        "quantity-stepper-decrement",
+        "quantity-stepper-increment",
+        "quantity-stepper-input",
+      ],
     },
   ],
 } as const satisfies Item;

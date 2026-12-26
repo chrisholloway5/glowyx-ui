@@ -147,6 +147,7 @@ export default {
       name: "--glowyx-progress-sections-height",
       default: "var(--glowyx-progress-size, 0.5rem)",
       description: "How thick the bar is.",
+      part: "progress-sections-track",
     },
   ],
 } as const satisfies Item;

@@ -300,12 +300,14 @@ export default {
       name: "--glowyx-carousel-inset",
       default: "0.75rem",
       description: "How far from the edge the buttons and dots are that lie over the slides.",
+      part: ["carousel-previous", "carousel-next", "carousel-indicator"],
     },
     {
       name: "--glowyx-carousel-thumbnail-radius",
       type: "radius",
       default: "calc(var(--radius) * 0.875)",
       description: "The corner of the small pictures.",
+      part: "carousel-thumbnail",
     },
   ],
   size: {

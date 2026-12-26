@@ -271,6 +271,7 @@ export default {
       type: "color",
       default: "var(--primary)",
       description: "The line beside the current link, and the tint behind its icon.",
+      part: ["nav-rail-mark", "nav-rail-icon"],
     },
   ],
 } as const satisfies Item;

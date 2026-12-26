@@ -312,6 +312,7 @@ export default {
       type: "color",
       default: "var(--primary)",
       description: "The played part of the line.",
+      part: "media-seek-played",
     },
   ],
 } as const satisfies Item;

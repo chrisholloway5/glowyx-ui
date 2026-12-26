@@ -244,6 +244,7 @@ export default {
       name: "--glowyx-order-summary-gap",
       default: "0.625rem",
       description: "The space between two rows of the sums.",
+      part: "order-summary-rows",
     },
   ],
 } as const satisfies Item;

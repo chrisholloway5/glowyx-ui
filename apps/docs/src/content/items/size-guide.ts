@@ -283,6 +283,7 @@ export default {
       type: "radius",
       default: "var(--radius)",
       description: "The corner of the field with the answer, and of a size on a narrow screen.",
+      part: "size-guide-answer",
     },
   ],
 } as const satisfies Item;

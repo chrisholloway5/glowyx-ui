@@ -242,6 +242,7 @@ return <CameraCapture camera={camera} facing="environment" guide="square" />;`,
       name: "--glowyx-camera-capture-max-height",
       default: "70svh",
       description: "The most height of the picture.",
+      part: "camera-capture-stage",
     },
   ],
 } as const satisfies Item;

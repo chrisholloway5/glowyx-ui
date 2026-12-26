@@ -86,6 +86,7 @@ export default {
       type: "color",
       default: "var(--primary)",
       description: "The tint of a mention, and the text on it.",
+      part: "mention-text-mention",
     },
   ],
 } as const satisfies Item;

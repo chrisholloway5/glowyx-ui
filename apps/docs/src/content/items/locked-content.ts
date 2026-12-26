@@ -170,12 +170,14 @@ export default {
       type: "radius",
       default: "var(--glowyx-radius-popup, calc(var(--radius) * 1.25))",
       description: "The corner of the card over it.",
+      part: "locked-content-message",
     },
     {
       name: "--glowyx-locked-content-width",
       default: "24rem",
       description:
         "How wide the card over it gets, unless the content is so low that the card is one line.",
+      part: "locked-content-message",
     },
   ],
 } as const satisfies Item;

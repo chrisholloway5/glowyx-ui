@@ -238,6 +238,7 @@ export default {
       name: "--glowyx-shipping-options-gap",
       default: "0.75rem",
       description: "The space between two cards.",
+      part: "radio-group",
     },
   ],
 } as const satisfies Item;

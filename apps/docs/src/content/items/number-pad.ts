@@ -191,11 +191,13 @@ export default {
       type: "radius",
       default: "var(--glowyx-radius-control, calc(var(--radius) * 4))",
       description: "The corner of a key.",
+      part: "number-pad-key",
     },
     {
       name: "--glowyx-number-pad-height",
       default: "3.75rem",
       description: "The least height of a key.",
+      part: "number-pad-key",
     },
     {
       name: "--glowyx-number-pad-gap",

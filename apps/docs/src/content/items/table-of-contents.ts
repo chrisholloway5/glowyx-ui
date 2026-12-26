@@ -181,6 +181,7 @@ export default {
       type: "color",
       default: "var(--primary)",
       description: "The line beside the current heading, and the one that shows how much was read.",
+      part: ["table-of-contents-light", "table-of-contents-read", "table-of-contents-dot"],
     },
   ],
 } as const satisfies Item;

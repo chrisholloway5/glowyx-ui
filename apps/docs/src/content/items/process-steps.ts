@@ -176,6 +176,7 @@ export default {
       name: "--glowyx-process-steps-mark-size",
       default: "1.5rem",
       description: "How large the mark of a step is.",
+      part: "process-step-mark",
     },
   ],
 } as const satisfies Item;

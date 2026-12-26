@@ -234,6 +234,7 @@ export default {
       type: "radius",
       default: "var(--radius)",
       description: "The corner of the frame round the rows, and of the cards.",
+      part: ["add-on-list", "add-on-option"],
     },
     {
       name: "--glowyx-add-on-picker-gap",

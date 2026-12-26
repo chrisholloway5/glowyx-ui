@@ -269,11 +269,13 @@ export default {
       name: "--glowyx-setup-checklist-pad",
       default: "1.25rem",
       description: "The space inside the card and the popup.",
+      part: ["setup-checklist", "setup-checklist-popup"],
     },
     {
       name: "--glowyx-setup-checklist-list-width",
       default: "24rem",
       description: "How wide the popup is.",
+      part: "setup-checklist-popup",
     },
   ],
 } as const satisfies Item;

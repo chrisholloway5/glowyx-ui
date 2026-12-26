@@ -113,12 +113,14 @@ export default {
       type: "color",
       default: "transparent",
       description: "Lies over the picture, to calm it: part of the text's colour, for example.",
+      part: [">p", ">span"],
     },
     {
       name: "--glowyx-media-text-panel",
       type: "color",
       default: "var(--background)",
       description: "The colour round the letters with media. The panel prop sets it for a card.",
+      part: ">feFlood",
     },
   ],
   panel: {

@@ -354,11 +354,13 @@ export default {
       name: "--glowyx-tree-select-list-height",
       default: "20rem",
       description: "The most height of the tree before it scrolls.",
+      part: "tree-select-scroller",
     },
     {
       name: "--glowyx-tree-select-indent",
       default: "1rem",
       description: "How far each level stands in from the one above it.",
+      part: "tree-select-item",
     },
   ],
 } as const satisfies Item;

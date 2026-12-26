@@ -283,11 +283,13 @@ export default {
       name: "--glowyx-nav-list-pad",
       default: "0.75rem",
       description: "The space at both sides of a link.",
+      part: "nav-list-link",
     },
     {
       name: "--glowyx-nav-list-height",
       default: "2.25rem",
       description: "The height of a link of one line. Under a finger it's 44px at least.",
+      part: "nav-list-link",
     },
   ],
 } as const satisfies Item;

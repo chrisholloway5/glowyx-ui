@@ -45,6 +45,7 @@ export default {
       name: "--glowyx-card-pad",
       default: "var(--glowyx-pad-card, 1.5rem)",
       description: "The space inside, on all four sides.",
+      part: ["card-header", "card-content", "card-footer"],
     },
     {
       name: "--glowyx-card-gap",
@@ -56,12 +57,18 @@ export default {
       default: "var(--glowyx-line, 1px)",
       description: "The line around it; 0px takes it away.",
     },
-    { name: "--glowyx-card-title-text", default: "1.125rem", description: "The title's text." },
+    {
+      name: "--glowyx-card-title-text",
+      default: "1.125rem",
+      description: "The title's text.",
+      part: "card-title",
+    },
     {
       name: "--glowyx-card-title-weight",
       type: "number",
       default: "600",
       description: "How bold the title is.",
+      part: "card-title",
     },
   ],
 } as const satisfies Item;

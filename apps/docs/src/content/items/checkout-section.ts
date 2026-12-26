@@ -241,6 +241,7 @@ export default {
       type: "color",
       default: "var(--primary)",
       description: "The number of the open section: its circle and its edge.",
+      part: "checkout-section-mark",
     },
   ],
 } as const satisfies Item;

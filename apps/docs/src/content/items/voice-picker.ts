@@ -221,6 +221,7 @@ export default {
       name: "--glowyx-voice-picker-list-height",
       default: "24rem",
       description: "The most height of the popup before its list scrolls.",
+      part: "popover-content",
     },
   ],
 } as const satisfies Item;

@@ -295,6 +295,7 @@ export default {
       type: "radius",
       default: "var(--radius)",
       description: "The corner of the card variant and of the tile.",
+      part: ["artifact", "artifact-card"],
     },
     {
       name: "--glowyx-artifact-height",

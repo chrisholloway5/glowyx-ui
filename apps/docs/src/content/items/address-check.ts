@@ -155,6 +155,7 @@ export default {
       type: "radius",
       default: "var(--radius)",
       description: "The corner of an address, or of the frame round both.",
+      part: ["choice-card", "address-check-address"],
     },
   ],
 } as const satisfies Item;

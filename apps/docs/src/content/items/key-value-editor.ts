@@ -197,6 +197,7 @@ export default {
       name: "--glowyx-key-value-editor-gap",
       default: "0.375rem",
       description: "The space between two pairs.",
+      part: "key-value-editor-list",
     },
   ],
 } as const satisfies Item;

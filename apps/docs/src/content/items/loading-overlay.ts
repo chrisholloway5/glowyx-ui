@@ -145,6 +145,7 @@ export default {
       type: "radius",
       default: "calc(var(--radius) * 1.75)",
       description: "The corner of the card with the words.",
+      part: "loading-overlay-spinner",
     },
   ],
 } as const satisfies Item;

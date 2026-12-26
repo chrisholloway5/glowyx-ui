@@ -115,11 +115,13 @@ export default {
       type: "radius",
       default: "var(--radius)",
       description: "The corner of a card.",
+      part: ["previous-link", "next-link"],
     },
     {
       name: "--glowyx-previous-next-pad",
       default: "1rem",
       description: "The space inside a card.",
+      part: ["previous-link", "next-link"],
     },
   ],
 } as const satisfies Item;

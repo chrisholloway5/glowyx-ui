@@ -80,6 +80,7 @@ export default {
       type: "radius",
       default: "2.5rem",
       description: "The round corners of the front.",
+      part: "scroll-box>div",
     },
     {
       name: "--glowyx-curtain-reveal-rim",
@@ -87,6 +88,7 @@ export default {
       default:
         "color-mix(in oklab, var(--glow-1, oklch(0.58 0.22 265)) calc(25% + 45% * var(--glow-dark, 0)), transparent)",
       description: "The line of light on the edge of the front.",
+      part: "scroll-box>div",
     },
   ],
   // At the other end the parts would have to change places too.

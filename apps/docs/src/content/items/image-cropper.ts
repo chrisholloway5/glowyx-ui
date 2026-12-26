@@ -247,11 +247,13 @@ function SaveButton() {
       type: "radius",
       default: "var(--glowyx-radius-media, calc(var(--radius) * 1.25))",
       description: "The corner of the place for the picture.",
+      part: "image-cropper-area",
     },
     {
       name: "--glowyx-image-cropper-max-height",
       default: "70svh",
       description: "The most height of the picture.",
+      part: "image-cropper-area",
     },
   ],
 } as const satisfies Item;

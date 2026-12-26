@@ -214,6 +214,7 @@ export default {
       name: "--glowyx-conversation-width",
       default: "48rem",
       description: "How wide the narrow column gets. The wide one gets a third wider.",
+      part: "conversation-content",
     },
   ],
   size: { limit: 3600, why: "Following, turns, older messages and speech are one area." },

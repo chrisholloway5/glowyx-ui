@@ -174,11 +174,13 @@ export default {
       name: "--glowyx-otp-field-size",
       default: "2.5rem",
       description: "The height of a box, and the most width of it.",
+      part: "otp-field-slot",
     },
     {
       name: "--glowyx-otp-field-gap",
       default: "0.5rem",
       description: "The space between two boxes that don't touch.",
+      part: "otp-field-group",
     },
     {
       name: "--glowyx-otp-field-radius",
@@ -186,6 +188,7 @@ export default {
       default:
         "var(--glowyx-fields-corner, var(--glowyx-radius-field, calc(var(--radius) * 0.875)))",
       description: "The corner of a box, and of both ends of a `joined` row.",
+      part: "otp-field-slot",
     },
   ],
 } as const satisfies Item;

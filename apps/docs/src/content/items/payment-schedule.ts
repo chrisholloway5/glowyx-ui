@@ -190,6 +190,7 @@ export default {
       type: "color",
       default: "var(--primary)",
       description: "The circle of a payment that was made, and the edge of the next one's.",
+      part: "payment-schedule-mark",
     },
   ],
 } as const satisfies Item;

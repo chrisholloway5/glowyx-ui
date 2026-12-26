@@ -96,17 +96,20 @@ export default {
       name: "--glowyx-sticky-cards-top",
       default: "1.5rem",
       description: "How far below the top the first card is held. The top prop sets it.",
+      part: "scroll-box>li",
     },
     {
       name: "--glowyx-sticky-cards-peek",
       default: "1rem",
       description:
         "How much of each card stays in sight above the next one. The peek prop sets it.",
+      part: "scroll-box>ul",
     },
     {
       name: "--glowyx-sticky-cards-gap",
       default: "3rem",
       description: "The space between two cards before they are held. The gap prop sets it.",
+      part: "scroll-box>ul",
     },
     {
       name: "--glowyx-sticky-cards-rim",
@@ -114,6 +117,7 @@ export default {
       default:
         "color-mix(in oklab, var(--glow-1, oklch(0.58 0.22 265)) calc(40% + 30% * var(--glow-dark, 0)), transparent)",
       description: "The line of light on the upper edge of a card.",
+      part: "scroll-box>span",
     },
   ],
   variants: {

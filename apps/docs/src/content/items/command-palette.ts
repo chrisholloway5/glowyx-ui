@@ -245,12 +245,14 @@ export default {
       name: "--glowyx-command-palette-width",
       default: "40rem",
       description: "How wide the window gets.",
+      part: "command-palette-content",
     },
     {
       name: "--glowyx-command-palette-trigger-radius",
       type: "radius",
       default: "calc(var(--radius) * 0.875)",
       description: "The corner of the button that looks like a search field.",
+      part: "command-palette-trigger",
     },
   ],
 } as const satisfies Item;

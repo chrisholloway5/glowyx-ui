@@ -221,11 +221,13 @@ export default {
       type: "radius",
       default: "var(--radius)",
       description: "The corner of the note in place of what broke.",
+      part: "error-fallback",
     },
     {
       name: "--glowyx-error-boundary-pad",
       default: "1rem",
       description: "The space inside that note.",
+      part: "error-fallback",
     },
   ],
 } as const satisfies Item;

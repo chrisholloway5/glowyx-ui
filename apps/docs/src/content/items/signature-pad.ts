@@ -219,12 +219,14 @@ export default {
       name: "--glowyx-signature-pad-height",
       default: "11.25rem",
       description: "The height of the area to sign in.",
+      part: "signature-pad-canvas",
     },
     {
       name: "--glowyx-signature-pad-radius",
       type: "radius",
       default: "var(--glowyx-radius-field, calc(var(--radius) * 0.875))",
       description: "The corner of that area.",
+      part: "signature-pad-canvas",
     },
   ],
 } as const satisfies Item;

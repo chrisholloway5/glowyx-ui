@@ -206,17 +206,20 @@ export default {
       type: "radius",
       default: "1rem",
       description: "The corner of a chip, whatever its `shape`.",
+      part: ["choice-chip", "choice-chips-more"],
     },
     {
       name: "--glowyx-choice-chips-gap",
       default: "0.5rem",
       description: "The space between two chips.",
+      part: "choice-chips-row",
     },
     {
       name: "--glowyx-choice-chips-fill",
       type: "color",
       default: "var(--primary)",
       description: "A chosen chip: its edge and its tint, and all of a `solid` one.",
+      part: "choice-chip",
     },
   ],
 } as const satisfies Item;

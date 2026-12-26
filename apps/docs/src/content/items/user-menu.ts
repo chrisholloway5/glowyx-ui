@@ -261,6 +261,7 @@ export default {
       name: "--glowyx-user-menu-width",
       default: "15rem",
       description: "The least width of the menu.",
+      part: "user-menu-content",
     },
   ],
 } as const satisfies Item;

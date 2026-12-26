@@ -346,16 +346,19 @@ export default {
       type: "radius",
       default: "var(--glowyx-radius-card, calc(var(--radius) * 1.25))",
       description: "The corner of an item that has a frame.",
+      part: "repeater-item",
     },
     {
       name: "--glowyx-repeater-pad",
       default: "1rem",
       description: "The space inside an item that has a frame.",
+      part: "repeater-item",
     },
     {
       name: "--glowyx-repeater-gap",
       default: "1rem",
       description: "The space between two items, and between the fields of one.",
+      part: ["repeater", "repeater-list", "repeater-item-fields"],
     },
   ],
 } as const satisfies Item;

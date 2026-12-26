@@ -239,17 +239,20 @@ export default {
       type: "radius",
       default: "calc(var(--radius) * 1.25)",
       description: "The corner of the card, and of a picture that stands alone.",
+      part: ["product-card", "product-card-media"],
     },
     {
       name: "--glowyx-product-card-pad",
       default: "1rem",
       description:
         "The space inside a card with a frame, and between a picture and the words beside it.",
+      part: "product-card-body",
     },
     {
       name: "--glowyx-product-card-picture-size",
       default: "7rem",
       description: "How wide the picture beside the words is.",
+      part: "product-card-media",
     },
   ],
 } as const satisfies Item;

@@ -234,12 +234,14 @@ export function Gallery() {
       name: "--glowyx-lightbox-thumb-size",
       default: "3.5rem",
       description: "How large a small picture in the strip is.",
+      part: "lightbox-thumbnail",
     },
     {
       name: "--glowyx-lightbox-thumb-radius",
       type: "radius",
       default: "calc(var(--radius) * 0.875)",
       description: "The corner of a small picture in the strip.",
+      part: "lightbox-thumbnail",
     },
   ],
 } as const satisfies Item;

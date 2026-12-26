@@ -220,11 +220,13 @@ export function Company() {
       name: "--glowyx-org-chart-card",
       default: "13.75rem",
       description: "How wide a card is in the chart. 11rem with sm and 16rem with lg.",
+      part: "org-chart-card",
     },
     {
       name: "--glowyx-org-chart-line",
       default: "1.5px",
       description: "How thick the lines are.",
+      part: "org-chart-item",
     },
   ],
   variants: {

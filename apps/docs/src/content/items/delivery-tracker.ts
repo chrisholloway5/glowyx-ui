@@ -260,6 +260,7 @@ export default {
       name: "--glowyx-delivery-tracker-mark-size",
       default: "1.75rem",
       description: "How large the circle of a step is.",
+      part: "delivery-tracker-mark",
     },
   ],
 } as const satisfies Item;

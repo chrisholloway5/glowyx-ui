@@ -137,6 +137,7 @@ export default {
       type: "radius",
       default: "min(calc(var(--radius) * 4), 0.875rem)",
       description: "The corner of a frame round a day or a note.",
+      part: "conversation-marker-content",
     },
   ],
 } as const satisfies Item;

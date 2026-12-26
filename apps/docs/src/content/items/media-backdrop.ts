@@ -146,12 +146,14 @@ export default {
       default: "44rem",
       description:
         "The room that the words take from the side, or in the middle, their margin included.",
+      part: ">div",
     },
     {
       name: "--glowyx-media-backdrop-height",
       default: "max(20rem, 104rem - 400vw)",
       description:
         "The room that they take from the bottom, or in the middle: 20rem, and more on a phone with large text.",
+      part: ">div",
     },
   ],
   panel: {

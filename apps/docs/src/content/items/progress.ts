@@ -126,18 +126,21 @@ export default {
       name: "--glowyx-progress-size",
       default: "0.5rem",
       description: "How thick the bar is at the size md, in Progress Sections too.",
+      part: ["progress-track", "progress-step"],
     },
     {
       name: "--glowyx-progress-radius",
       type: "radius",
       default: "calc(var(--radius) * 4)",
       description: "The corner of track and bar, in Progress Sections too.",
+      part: ["progress-track", "progress-indicator", "progress-step"],
     },
     {
       name: "--glowyx-progress-fill",
       type: "color",
       default: "var(--primary)",
       description: "The filled part, unless `tone` names another colour.",
+      part: ["progress-indicator", "progress-step-fill"],
     },
   ],
 } as const satisfies Item;

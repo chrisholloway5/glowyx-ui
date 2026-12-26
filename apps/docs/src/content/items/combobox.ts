@@ -216,11 +216,13 @@ export default {
       default:
         "var(--glowyx-fields-corner, var(--glowyx-radius-field, calc(var(--radius) * 0.875)))",
       description: "The corner of the field.",
+      part: "combobox-frame",
     },
     {
       name: "--glowyx-combobox-list-height",
       default: "19.5rem",
       description: "The most height of the open list.",
+      part: "combobox-content",
     },
   ],
 } as const satisfies Item;

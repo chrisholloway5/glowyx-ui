@@ -101,6 +101,7 @@ export default {
       name: "--glowyx-stock-status-dot-size",
       default: "0.5rem",
       description: "How large the dot is.",
+      part: "stock-status-dot",
     },
   ],
 } as const satisfies Item;

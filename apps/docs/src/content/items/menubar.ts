@@ -144,6 +144,7 @@ export default {
       name: "--glowyx-menubar-height",
       default: "2.5rem",
       description: "The height of a button of a bar that lies.",
+      part: "menubar-trigger",
     },
     {
       name: "--glowyx-menubar-radius",

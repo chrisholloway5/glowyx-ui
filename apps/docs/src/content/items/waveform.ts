@@ -185,12 +185,14 @@ export default {
       name: "--glowyx-waveform-height",
       default: "2.5rem",
       description: "The height, unless the element around a Waveform has one.",
+      part: ["waveform-picture", "live-waveform"],
     },
     {
       name: "--glowyx-waveform-marker-fill",
       type: "color",
       default: "var(--primary)",
       description: "The line at the place that is playing.",
+      part: "waveform-thumb",
     },
   ],
 } as const satisfies Item;

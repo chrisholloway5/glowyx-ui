@@ -257,6 +257,7 @@ export default {
       type: "color",
       default: "var(--primary)",
       description: "The line under the current link.",
+      part: "navigation-menu-mark",
     },
   ],
 } as const satisfies Item;

@@ -168,11 +168,13 @@ export default {
       type: "radius",
       default: "var(--radius)",
       description: "The corner of an Address Card.",
+      part: "address-card",
     },
     {
       name: "--glowyx-address-display-card-pad",
       default: "1rem",
       description: "The space inside an Address Card.",
+      part: "address-card",
     },
   ],
 } as const satisfies Item;

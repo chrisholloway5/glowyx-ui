@@ -323,11 +323,13 @@ export default {
       default: "3rem",
       description:
         "The space from the edge of the sheet on the screen. On paper it's the printer's margin.",
+      part: "invoice-sheet",
     },
     {
       name: "--glowyx-invoice-gap",
       default: "2.5rem",
       description: "The space between two parts of the sheet.",
+      part: ["invoice-header", "table-container"],
     },
   ],
 } as const satisfies Item;

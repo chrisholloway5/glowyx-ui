@@ -138,6 +138,7 @@ export default {
       type: "color",
       default: "var(--primary)",
       description: "The mark behind the last word, unless it is a `block`.",
+      part: "streaming-text-paragraph",
     },
   ],
 } as const satisfies Item;

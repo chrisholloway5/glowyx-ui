@@ -175,6 +175,7 @@ export default {
       name: "--glowyx-browser-frame-bar-height",
       default: "2.5rem",
       description: "The least height of the bar with the address.",
+      part: "browser-frame-row",
     },
   ],
 } as const satisfies Item;

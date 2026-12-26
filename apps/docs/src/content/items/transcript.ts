@@ -233,6 +233,7 @@ export default {
       type: "color",
       default: "var(--primary)",
       description: "What is being said: the line beside it and its ground.",
+      part: "transcript-cue",
     },
   ],
 } as const satisfies Item;

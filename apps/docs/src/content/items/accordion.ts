@@ -107,6 +107,7 @@ export default {
       name: "--glowyx-accordion-pad",
       default: "1rem",
       description: "The space above and below in a section.",
+      part: ["accordion-trigger", "accordion-body"],
     },
     {
       name: "--glowyx-accordion-gap",
@@ -117,6 +118,7 @@ export default {
       name: "--glowyx-accordion-line",
       default: "var(--glowyx-line, 1px)",
       description: "The line between the sections.",
+      part: "accordion-item",
     },
   ],
 } as const satisfies Item;

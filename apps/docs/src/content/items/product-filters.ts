@@ -325,6 +325,7 @@ export default {
       name: "--glowyx-product-filters-height",
       default: "2.25rem",
       description: "The least height of a line to tick. Under a finger it's 44px at least.",
+      part: "product-filter-option",
     },
   ],
 } as const satisfies Item;

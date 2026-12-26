@@ -92,16 +92,19 @@ export default {
       name: "--glowyx-radio-group-size",
       default: "1rem",
       description: "The circle of a choice; what can be pressed around it stays 24px.",
+      part: "radio-group-item",
     },
     {
       name: "--glowyx-radio-group-line",
       default: "var(--glowyx-line, 1px)",
       description: "The line around the circle.",
+      part: "radio-group-item",
     },
     {
       name: "--glowyx-radio-group-mark",
       default: "0.5rem",
       description: "The dot of the chosen one.",
+      part: "radio-group-dot",
     },
     {
       name: "--glowyx-radio-group-fill",
@@ -109,6 +112,7 @@ export default {
       default: "var(--primary)",
       description:
         "The circle and its edge once it is chosen. The dot stays `--primary-foreground`.",
+      part: "radio-group-item",
     },
   ],
 } as const satisfies Item;

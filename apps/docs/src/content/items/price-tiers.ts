@@ -150,6 +150,7 @@ export default {
       name: "--glowyx-price-tiers-gap",
       default: "0.5rem",
       description: "The space between two steps.",
+      part: "price-tiers-steps",
     },
   ],
 } as const satisfies Item;

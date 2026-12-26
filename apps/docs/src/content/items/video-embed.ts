@@ -147,6 +147,7 @@ export default {
       type: "color",
       default: "var(--primary)",
       description: "The button that plays it.",
+      part: "video-embed-mark",
     },
   ],
 } as const satisfies Item;

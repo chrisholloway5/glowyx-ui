@@ -193,6 +193,7 @@ export default {
       name: "--glowyx-app-store-button-gap",
       default: "0.75rem",
       description: "The space between the buttons of a group.",
+      part: "app-store-buttons",
     },
   ],
 } as const satisfies Item;

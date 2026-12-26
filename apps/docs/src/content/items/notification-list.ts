@@ -312,6 +312,7 @@ export default {
       type: "color",
       default: "var(--primary)",
       description: "The mark of what wasn't read, and its tint.",
+      part: ["notification-row", "notification-dot"],
     },
   ],
 } as const satisfies Item;

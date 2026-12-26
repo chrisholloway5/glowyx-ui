@@ -149,21 +149,25 @@ export default {
       type: "radius",
       default: "calc(var(--radius) * 1.25)",
       description: "The corner of a bar that stands off the edges.",
+      part: "sticky-buy-bar-surface",
     },
     {
       name: "--glowyx-sticky-buy-bar-height",
       default: "4rem",
       description: "The least height.",
+      part: "sticky-buy-bar-row",
     },
     {
       name: "--glowyx-sticky-buy-bar-width",
       default: "--theme(--container-7xl)",
       description: "How wide what is in it gets.",
+      part: "sticky-buy-bar-row",
     },
     {
       name: "--glowyx-sticky-buy-bar-picture-size",
       default: "2.5rem",
       description: "How large the picture is.",
+      part: "sticky-buy-bar-picture",
     },
   ],
 } as const satisfies Item;

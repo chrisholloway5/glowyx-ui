@@ -259,6 +259,7 @@ export default {
       name: "--glowyx-workflow-node-pad",
       default: "0.75rem",
       description: "The space inside it.",
+      part: "workflow-node-header",
     },
   ],
 } as const satisfies Item;
