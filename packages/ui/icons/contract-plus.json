@@ -1,0 +1,14 @@
+{
+  "id": "contract-plus",
+  "title": "Contract with plus",
+  "category": "business",
+  "tags": [
+    "add agreement",
+    "new agreement",
+    "create agreement",
+    "extra agreement",
+    "add contract",
+    "new contract"
+  ],
+  "shapes": [{ "part": "contract" }, { "part": "badge-plus" }]
+}

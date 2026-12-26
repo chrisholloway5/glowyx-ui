@@ -1,0 +1,14 @@
+{
+  "id": "contract-minus",
+  "title": "Contract with minus",
+  "category": "business",
+  "tags": [
+    "remove agreement",
+    "take away agreement",
+    "fewer agreement",
+    "less agreement",
+    "remove contract",
+    "take away contract"
+  ],
+  "shapes": [{ "part": "contract" }, { "part": "badge-minus" }]
+}
