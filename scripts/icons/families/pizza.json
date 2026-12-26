@@ -1,0 +1,8 @@
+{
+  "id": "pizza",
+  "title": "Pizza",
+  "category": "food",
+  "names": ["pizza", "slice"],
+  "shapes": [{ "part": "pizza" }],
+  "badges": ["plus", "check", "x", "alert", "pin", "star", "home", "heart", "user"]
+}
