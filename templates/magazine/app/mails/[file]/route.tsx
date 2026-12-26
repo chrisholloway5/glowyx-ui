@@ -1,10 +1,8 @@
-import { type RenderedEmail, renderEmail } from "glowyx-ui";
 import { ImageResponse } from "next/og";
-import type { ReactElement } from "react";
-import { ConfirmMail, LetterMail } from "@/components/mails";
 import { isSample, paper } from "@/content/paper";
 import { read, sizeOfPicture } from "@/lib/files";
 import { letters, picturesIn } from "@/lib/letters";
+import { confirmMail, letterMail } from "@/lib/mails";
 
 /*
  * The mails as files: letter-41.html and letter-41.txt for whatever sends your letters, confirm.html and
@@ -25,12 +23,6 @@ export const generateStaticParams = () => [
   ]),
   ...[...new Set(drawings())].map((name) => ({ file: name.replace(/svg$/, "png") })),
 ];
-
-const mailOf = (name: string): ReactElement | null => {
-  if (name === "confirm") return <ConfirmMail letters={["sunday", "kitchen"]} />;
-  const letter = letters().find(({ number }) => name === `letter-${number}`);
-  return letter ? <LetterMail letter={letter} /> : null;
-};
 
 /** The middle of a drawing, three wide and two high, twice as large as a letter shows it. */
 function pngOf(name: string) {
@@ -53,24 +45,18 @@ function pngOf(name: string) {
   );
 }
 
-const textOf = ({ html, text }: RenderedEmail, ending: string) => {
-  if (ending === "txt") return text;
-  // Varrowby has no site of its own, so its links and pictures are those of wherever this one stands.
-  return isSample ? html.replaceAll(`"${paper.url}/`, '"/') : html;
-};
-
 export async function GET(_: Request, { params }: { params: Promise<{ file: string }> }) {
   const { file } = await params;
   const [, name = "", ending = ""] = /^(.+)\.(\w+)$/.exec(file) ?? [];
   if (ending === "png") return pngOf(`${name}.svg`);
-  const mail = mailOf(name);
+  const mail = await (name === "confirm"
+    ? confirmMail(["sunday", "kitchen"])
+    : letterMail(Number(name.replace("letter-", ""))));
   if (!mail) return new Response(null, { status: 404 });
-  const sent = await renderEmail(mail);
-  // Whatever a mail program would show wrongly stops the build, and not the reader.
-  if (sent.problems.length > 0) throw new Error(`${file}: ${sent.problems.join("\n")}`);
-  return new Response(textOf(sent, ending), {
-    headers: {
-      "Content-Type": `text/${ending === "txt" ? "plain" : "html"}; charset=utf-8`,
-    },
+  const isText = ending === "txt";
+  // Varrowby has no site of its own, so its links and pictures are those of wherever this one stands.
+  const html = isSample ? mail.html.replaceAll(`"${paper.url}/`, '"/') : mail.html;
+  return new Response(isText ? mail.text : html, {
+    headers: { "Content-Type": `text/${isText ? "plain" : "html"}; charset=utf-8` },
   });
 }

@@ -36,7 +36,7 @@ function unfit(blocks: readonly Block[]): string | undefined {
   return undefined;
 }
 
-/** The files of the pictures in some blocks. */
+/** The files of the pictures in a letter. */
 export const picturesIn = (blocks: readonly Block[]): string[] =>
   blocks.flatMap((block) => (block.kind === "picture" ? block.src : []));
 

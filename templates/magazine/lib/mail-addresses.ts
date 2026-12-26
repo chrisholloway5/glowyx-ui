@@ -1,8 +1,5 @@
 import { addressOf, paper } from "@/content/paper";
 
-/** Stands at the end of the links that know who has the mail. Your server puts the reader's own sign in its place. */
-export const SIGN = "SIGN";
-
 /** An address with its site before it: a mail has none of its own. */
 export const whole = (href: string) => new URL(href, paper.url).href;
 

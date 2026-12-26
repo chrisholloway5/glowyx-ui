@@ -17,7 +17,7 @@ import { newsletters } from "@/content/newsletters";
 import { paper } from "@/content/paper";
 import { pages } from "@/content/site";
 import type { SentLetter } from "@/lib/letters";
-import { pictureInMail, SIGN, whole } from "@/lib/mail-addresses";
+import { pictureInMail, whole } from "@/lib/mail-addresses";
 import type { Block, Inline } from "@/lib/markdown";
 
 /*
@@ -213,7 +213,7 @@ const sender = {
 };
 
 /** A letter as it goes out, from the same file as its page. */
-export function LetterMail({ letter }: { letter: SentLetter }) {
+export function LetterMail({ letter, sign }: { letter: SentLetter; sign: string }) {
   const { number, subject, sent, from, href, blocks, preview } = letter;
   const day = formatDate(sent, { locale: paper.locale, dateStyle: "long" });
   return (
@@ -224,7 +224,7 @@ export function LetterMail({ letter }: { letter: SentLetter }) {
         <EmailFoot
           sender={sender}
           reason={words.foot.letter}
-          unsubscribe={whole(`${pages.yours.href}#${SIGN}`)}
+          unsubscribe={whole(`${pages.yours.href}#${sign}`)}
           links={[
             { label: words.foot.asPage, href: whole(href) },
             { label: words.foot.privacy, href: whole(pages.privacy.href) },
@@ -243,7 +243,7 @@ export function LetterMail({ letter }: { letter: SentLetter }) {
 }
 
 /** Asks for the press that makes an address certain. `letters` are the ids of those that somebody chose. */
-export function ConfirmMail({ letters }: { letters: readonly string[] }) {
+export function ConfirmMail({ letters, sign }: { letters: readonly string[]; sign: string }) {
   const { subject, preview, text, button, until, unasked } = words.confirm;
   const chosen = newsletters().filter(({ id }) => letters.includes(id));
   return (
@@ -268,7 +268,7 @@ export function ConfirmMail({ letters }: { letters: readonly string[] }) {
           </Fragment>
         ))}
       />
-      <EmailButton href={whole(`${pages.confirm.href}#${SIGN}`)} size="lg">
+      <EmailButton href={whole(`${pages.confirm.href}#${sign}`)} size="lg">
         {button}
       </EmailButton>
       <EmailText size="sm" tone="muted" space={8}>
