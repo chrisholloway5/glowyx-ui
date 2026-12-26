@@ -1,0 +1,19 @@
+{
+  "id": "traffic-light",
+  "title": "Traffic light",
+  "category": "transport",
+  "names": ["traffic light", "signal"],
+  "shapes": [{ "part": "traffic-light-beside" }],
+  "badges": ["plus", "check", "x", "alert", "pin", "search", "zap", "clock", "camera"],
+  "own": {
+    "plus": { "category": "roads" },
+    "check": { "category": "roads" },
+    "x": { "category": "roads" },
+    "alert": { "category": "roads" },
+    "pin": { "category": "roads" },
+    "search": { "category": "roads" },
+    "zap": { "category": "roads" },
+    "clock": { "category": "roads" },
+    "camera": { "category": "roads" }
+  }
+}
