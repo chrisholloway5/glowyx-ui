@@ -530,7 +530,13 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/toggle-style",
     "lib/tone-styles",
   ],
-  "anchored-toast": ["components/ui/anchored-toast", "hooks/use-announce"],
+  "anchored-toast": [
+    "components/ui/anchored-toast",
+    "hooks/use-announce",
+    "hooks/use-theme-scope",
+    "lib/theme-scope-context",
+    "lib/theme-settings",
+  ],
   "angle-slider": [
     "components/ui/angle-slider",
     "components/ui/form-value",
