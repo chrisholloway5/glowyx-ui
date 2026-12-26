@@ -290,6 +290,26 @@ describe("rings", () => {
   });
 });
 
+describe("a frame with round corners that cuts off what is in it", () => {
+  const cut = async (corner: string) => {
+    const from = page();
+    const round = (length: string) =>
+      Object.fromEntries(
+        ["top-left", "top-right", "bottom-right", "bottom-left"].map((at) => [
+          `border-${at}-radius`,
+          length,
+        ]),
+      );
+    const picture = from.box([0, 0, 40, 40], { look: { ...fill, ...round(corner) } });
+    const look = { "overflow-x": "hidden", ...round("8px") };
+    return (await layersOf(from, from.box([0, 0, 40, 40], { look }, [picture]))).kit;
+  };
+  it("cuts a picture that fills it, but not one that is as round as it", async () => {
+    expect((await cut("0px")).clips).toBe(true);
+    expect((await cut("8px")).clips).toBeUndefined();
+  });
+});
+
 describe("a shadow inside a box that is thicker than the box", () => {
   it("is a tint under the words, where Figma would draw the shadow over them", async () => {
     const from = page();

@@ -228,6 +228,7 @@ export class Drafter {
     const clamp = Number(of.of("-webkit-line-clamp"));
     const over = room !== undefined && width > wide + 0.6;
     const cut = clamp > 0 ? clamp : over && of.of("text-overflow") === "ellipsis" ? 1 : undefined;
+    if (cut && over && of.of("direction") === "rtl") this.#odd("dots at the left end of a line");
     const ink: Rect = [over ? (room?.[0] ?? x) : x, top, over ? wide : width, height];
     const align = of.of("text-align");
     const right = align === "right" || align === "end";
@@ -277,6 +278,9 @@ export class Drafter {
     if (content.trim() !== "") {
       const text = this.#paragraph([{ is: "text", key, text: content, lines: [box] }], look);
       const { loose, stack } = common;
+      // The page doesn't say how long its words are, only that they get dots where the room ends.
+      if (look.of("overflow-x") !== "visible" && look.of("text-overflow") === "ellipsis" && text)
+        text.cut = 1;
       return text ? [{ ...text, ...(stack && { stack }), ...(loose && { loose }) }] : [];
     }
     if (width < 0.05 || height < 0.05 || !this.paints(look, box)) return [];

@@ -220,6 +220,40 @@ function pokesOut(node: KitNode, width: number, height: number, dx = 0, dy = 0):
   );
 }
 
+const NO_CORNERS = [0, 0, 0, 0] as const;
+
+/** Whether a round corner of a frame cuts something off that is painted in it: a picture, a bar along its edge. */
+function rounded(
+  node: KitNode,
+  [width, height]: readonly [number, number],
+  corners: readonly number[],
+  dx = 0,
+  dy = 0,
+): boolean {
+  if (node.kind === "text") return false;
+  const [x, y] = [dx + node.x, dy + node.y];
+  if (node.kind === "frame" && !node.clips) {
+    if (node.children.some((child) => rounded(child, [width, height], corners, x, y))) return true;
+  }
+  const painted = (node.fills?.length ?? 0) > 0 || (node.kind !== "vector" && node.stroke);
+  if (!painted) return false;
+  const own = node.kind === "vector" ? NO_CORNERS : (node.radius ?? NO_CORNERS);
+  const [right, bottom] = [width - x - node.width, height - y - node.height];
+  const off = [
+    [x, y],
+    [right, y],
+    [right, bottom],
+    [x, bottom],
+  ] as const;
+  return off.some(([across, down], at) => {
+    const corner = Math.min(corners[at] ?? 0, width / 2, height / 2);
+    // Where its own corner is as round as the frame's, it lies inside.
+    const bend = Math.min(own[at] ?? 0, node.width / 2, node.height / 2, corner);
+    const left = [across, down].map((side) => Math.max(0, corner - side - bend));
+    return Math.hypot(...left) + bend > corner + 0.3;
+  });
+}
+
 const isFlex = (look: Look) => /flex/.test(look.of("display"));
 const isGrid = (look: Look) => /grid/.test(look.of("display"));
 
@@ -722,7 +756,11 @@ export class Placer {
         .flatMap((kid) => (kid.loose ? this.#loose(kid, box) : this.#fixed(kid, box)));
     }
     // Only where something would be cut off: a frame that cuts hides the rings around it too.
-    const cuts = clips && content.some((child) => pokesOut(child, width, height));
+    const cuts =
+      clips &&
+      content.some(
+        (child) => pokesOut(child, width, height) || rounded(child, [width, height], radius),
+      );
     const frame: KitFrame = {
       kind: "frame",
       ...base,
