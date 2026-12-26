@@ -161,7 +161,8 @@ function writeMain(app: string, names: readonly string[]): { drawn: number; left
     ...files.map((path, i) => `import * as file${i} from "${aliasOf(path)}";`),
     ...drawn.map((file, i) => `import Example${i} from "@/examples/${basename(file, ".tsx")}";`),
     "",
-    `console.log([${files.map((_, i) => `file${i}`).join(", ")}].map((file) => Object.keys(file)));`,
+    // One by one: a list of so many different modules is too much for TypeScript.
+    `console.log(${files.map((_, i) => `Object.keys(file${i})`).join(", ")});`,
     'const root = document.getElementById("root");',
     "if (root)",
     "  createRoot(root).render(",
