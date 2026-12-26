@@ -292,3 +292,145 @@ describe("stretchEvent", () => {
     expect(stretchEvent(slots, holiday, day("2026-12-24"), "back", rules)).toBeNull();
   });
 });
+
+// Hours side by side, as they really pass. In Berlin the clocks go from 3 back to 2 on 25 October.
+describe("a line of hours", () => {
+  const along = { orientation: "horizontal" } as const;
+  const hours = (date: string, startMinute: number, endMinute: number, offset: number) => ({
+    ...{ ...along, date, startMinute, endMinute, offset, resourceId: "ana" },
+  });
+  const summer = hours("2026-10-25", 0, 180, 120);
+  const winter = hours("2026-10-25", 120, 1440, 60);
+  const monday = hours("2026-10-26", 0, 1440, 60);
+  const line = [summer, winter, monday];
+  const half = { slot: winter, minute: 150 };
+
+  describe("on the night the clocks go back", () => {
+    const tour = event("2026-10-25T06:00:00Z", "2026-10-25T07:00:00Z", { resourceId: "ana" });
+    const moved = (from: EventSpot, to: EventSpot, one = tour) => {
+      const { start, end } = moveEvent(one, from, to, rules);
+      return [start, end].map((text) => text.slice(8, 16)).join(" ");
+    };
+
+    it("tells the two equal hours apart", () => {
+      const held = { slot: winter, minute: 430 };
+      expect(moved(held, { slot: winter, minute: 160 })).toBe("25T01:30 25T02:30");
+      expect(moved(held, { slot: summer, minute: 160 })).toBe("25T00:30 25T01:30");
+      expect(resizeEvent(tour, "start", half, rules)?.start).toBe("2026-10-25T01:30:00Z");
+      const item = { id: "t", title: "T" };
+      expect(placeItem(item, half, rules)?.start).toBe("2026-10-25T01:30:00Z");
+      expect(drawEvent({ slot: summer, minute: 130 }, half, rules)).toMatchObject({
+        ...{ start: "2026-10-25T00:00:00Z", end: "2026-10-25T01:30:00Z" },
+      });
+    });
+
+    it("goes as far as the pointer, wherever it was taken hold of", () => {
+      const night = event("2026-10-24T22:00:00Z", "2026-10-25T02:00:00Z");
+      // From midnight, a day on, it is midnight again and not an hour before it.
+      expect(moved(half, { slot: monday, minute: 150 }, night)).toBe("25T23:00 26T03:00");
+      expect(moved(half, { slot: summer, minute: 150 }, night)).toBe("24T22:00 25T02:00");
+      const later = event("2026-10-25T00:00:00Z", "2026-10-25T02:00:00Z");
+      expect(moved(half, { slot: summer, minute: 150 }, later)).toBe("24T23:00 25T01:00");
+    });
+
+    it("goes through both with the keys, and back", () => {
+      const go = (minutes: number[], key: "back" | "forward", isReal: boolean, from: EventSpot) =>
+        minutes.map(() => {
+          const next = stepSpot(line, from, key, 30, isReal);
+          if (next) from = next;
+          return next && `${next.slot.offset} ${next.minute}`;
+        });
+      const steps = [1, 2, 3, 4];
+      const first = { slot: summer, minute: 120 };
+      expect(go(steps, "forward", true, first)).toEqual(["120 150", "60 120", "60 150", "60 180"]);
+      expect(go(steps, "back", true, { slot: winter, minute: 180 })).toEqual([
+        ...["60 150", "60 120", "120 150", "120 120"],
+      ]);
+      // Without a zone there is no saying which of the two it is, so there is only one.
+      expect(go([1, 2, 3], "forward", false, first)).toEqual(["120 150", "60 180", "60 210"]);
+      expect(go([1, 2, 3], "back", false, half)).toEqual(["60 120", "120 90", "120 60"]);
+    });
+
+    it("stretches through both", () => {
+      const rule = { ...rules, snap: 30 };
+      const ends = (one: CalendarEvent, minute: number) => {
+        const found: (string | undefined)[] = [];
+        for (let i = 0; i < 4; i++) {
+          const spot = { slot: summer, minute };
+          const next = stretchEvent(line, one, spot, "forward", rule);
+          if (next) one = { ...one, ...next };
+          found.push(next?.end.slice(11, 16));
+        }
+        return found;
+      };
+      const zoned = event("2026-10-24T23:00:00Z", "2026-10-25T00:30:00Z", { resourceId: "ana" });
+      expect(ends(zoned, 60)).toEqual(["01:00", "01:30", "02:00", "02:30"]);
+      const floating = event("2026-10-25T01:00", "2026-10-25T02:30", { resourceId: "ana" });
+      expect(ends(floating, 60)).toEqual(["03:00", "03:30", "04:00", "04:30"]);
+    });
+  });
+
+  it("goes over the hour that is missing in spring", () => {
+    const slots = [hours("2026-03-29", 0, 120, 60), hours("2026-03-29", 180, 1440, 120)] as const;
+    for (const isReal of [true, false]) {
+      const last = { slot: slots[0], minute: 105 };
+      expect(stepSpot(slots, last, "forward", 15, isReal)).toEqual({ slot: slots[1], minute: 180 });
+      expect(stepSpot(slots, { slot: slots[1], minute: 180 }, "back", 15, isReal)).toEqual(last);
+    }
+  });
+
+  it("goes on over midnight, and up and down to the same day of another row", () => {
+    const ben = line.map((slot) => ({ ...slot, resourceId: "ben" }));
+    const slots = [...line, ...ben];
+    const late = { slot: winter, minute: 1425 };
+    expect(stepSpot(slots, late, "forward", 15)).toEqual({ slot: monday, minute: 0 });
+    expect(stepSpot(slots, { slot: monday, minute: 0 }, "back", 15)).toEqual(late);
+    expect(stepSpot(slots, { slot: monday, minute: 1425 }, "forward", 15)).toBeNull();
+    expect(stepSpot(slots, late, "down", 15)).toEqual({ slot: ben[1], minute: 1425 });
+    expect(stepSpot(slots, { slot: ben[1] as EventSlot, minute: 600 }, "down", 15)).toBeNull();
+    const shift = event("2026-10-25T20:00", "2026-10-26T00:00", { resourceId: "ana" });
+    const spot = { slot: winter, minute: 1200 };
+    const longer = stretchEvent(slots, shift, spot, "forward", rules);
+    expect(longer?.end).toBe("2026-10-26T00:15");
+    const back = stretchEvent(slots, { ...shift, ...longer }, spot, "back", rules);
+    expect(back?.end).toBe("2026-10-26T00:00");
+  });
+
+  it("goes from the last hour that is shown to the first of the next day", () => {
+    const slots = [hours("2026-12-14", 480, 1080, 60), hours("2026-12-15", 480, 1080, 60)] as const;
+    const [first, second] = slots;
+    for (const isReal of [true, false]) {
+      expect(stepSpot(slots, { slot: first, minute: 1065 }, "forward", 15, isReal)).toEqual({
+        ...{ slot: second, minute: 480 },
+      });
+    }
+    const tour = event("2026-12-14T16:00:00Z", "2026-12-14T17:00:00Z", { resourceId: "ana" });
+    const spot = { slot: first, minute: 1020 };
+    const longer = stretchEvent(slots, tour, spot, "forward", rules);
+    expect(longer?.end).toBe("2026-12-15T07:15:00Z");
+    const back = stretchEvent(slots, { ...tour, ...longer }, spot, "back", rules);
+    expect(back?.end).toBe("2026-12-15T07:00:00Z");
+    expect(stretchEvent(slots, { ...tour, ...back }, spot, "back", rules)?.end).toBe(tour.end);
+    const short = { ...tour, end: "2026-12-14T16:05:00Z" };
+    expect(stretchEvent(slots, short, spot, "back", rules)).toBeNull();
+  });
+
+  it("leaves a whole day one: it goes from day to day", () => {
+    const leave = event("2026-10-25", "2026-10-26", { resourceId: "ana" });
+    const from = { slot: winter, minute: 600 };
+    const ben = { ...winter, resourceId: "ben" };
+    expect(moveEvent(leave, from, { slot: ben, minute: 700 }, rules)).toEqual({
+      ...{ start: "2026-10-25", end: "2026-10-26", resourceId: "ben" },
+    });
+    const next = stepSpot(line, from, "forward", 1440);
+    expect(next?.slot).toBe(monday);
+    expect(next && moveEvent(leave, from, next, rules).start).toBe("2026-10-26");
+    expect(stepSpot(line, { slot: monday, minute: 0 }, "back", 1440)?.slot.date).toBe("2026-10-25");
+    const one = { ...leave, end: "2026-10-25" };
+    expect(stretchEvent(line, one, from, "forward", rules)?.end).toBe("2026-10-26");
+    expect(stretchEvent(line, leave, from, "forward", rules)).toBeNull();
+    const item = { id: "t", title: "T", duration: { days: 2 } };
+    expect(placeItem(item, half, rules)).toMatchObject({ start: "2026-10-25", end: "2026-10-26" });
+    expect(firstSpot(line, item, "2026-10-26", 15)?.slot).toBe(monday);
+  });
+});
