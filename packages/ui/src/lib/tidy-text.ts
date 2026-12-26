@@ -130,6 +130,9 @@ const unclear = /[—–\-…/*_]/;
 /** A quote before one of these ends. */
 const after = /[\s.,;:!?…)\]}”’»›—–\-\ue002]/;
 
+/** How many quotes can be open at once. */
+const DEEPEST = 12;
+
 /** Gives the quotes of one paragraph their direction. Speech that goes on in the next has no end in this one. */
 function curl(text: string, { marks, space, cut }: Rules): string {
   const cutWord = cut && new RegExp(`'(?:${cut})(?![\\p{L}\\p{N}])`, "iuy");
@@ -196,6 +199,8 @@ function curl(text: string, { marks, space, cut }: Rules): string {
       const usual = single ? 1 : 0;
       const level = open.at(-1)?.level === usual ? ((1 - usual) as 0 | 1) : usual;
       open.push({ sign, level });
+      // Nobody puts more quotes into one another. Of a long text full of quotes without an end, all would stay.
+      if (open.length > DEEPEST) open.shift();
       opened = at;
       return mark(level, false);
     }
@@ -253,7 +258,8 @@ function dashed(prose: string, { dash }: Rules, hold: boolean): string {
   const said =
     dash === "es"
       ? prose.replace(
-          /(?<=^[ \t]*|\ue001)--(?!-)([ \t]*)(?=\S)/gm,
+          // The hyphens first: looking back from each space of a long row would take too long.
+          /--(?<=(?:^[ \t]*|\ue001)--)(?!-)([ \t]*)(?=\S)/gm,
           (all, space: string, at: number) =>
             space || !word.test(prose[at + 2] ?? "") || isPaired(prose, at + 2) ? "—" : all,
         )
@@ -268,7 +274,7 @@ function dashed(prose: string, { dash }: Rules, hold: boolean): string {
         const begins =
           left !== "" ||
           before.test(previous) ||
-          (/["'’”]/.test(previous) && before.test(whole[at - 2] ?? " "));
+          (/["'’”]/.test(previous) && /[\s([{“‘„‚«‹¿¡—–\ue001]/.test(whole[at - 2] ?? " "));
         if (begins && !right && word.test(next)) {
           // An option of a command, --watch, or in Spanish the first dash of a pair: --dice--.
           if (dash !== "es" || !isPaired(whole, at + all.length)) return all;

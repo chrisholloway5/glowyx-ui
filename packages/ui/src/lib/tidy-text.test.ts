@@ -225,7 +225,7 @@ describe("tidyText", () => {
     `See https://example.com/a--b, "report.pdf" and \`it's\`; "'nested' here"....`,
     `"" ' " '' -- ... "`,
     `<p>L'"été" -- **"Note" :** ¿"Qué"? <br>--Hola --dijo-- 'nen</p>`,
-    `Pages 10-12--or 13--15-17, a -- -- and '--b`,
+    `Pages 10-12--or 13--15-17, a -- -- and '--b -- '--c`,
   ];
 
   it("changes nothing more the second time, in any language", () => {
@@ -268,9 +268,9 @@ describe("tidyText", () => {
     expect(performance.now() - began).toBeLessThan(1500);
   });
 
-  it.each(["'", `"'`])("is quick with a long row of %s", (quotes) => {
+  it.each(["'", `"'`, `x'"`, " "])("is quick with a long row of %j", (part) => {
     const began = performance.now();
-    tidyText(`${quotes.repeat(60_000 / quotes.length)}(<b>`, { locale: "en" });
+    tidyText(`${part.repeat(120_000 / part.length)}(<b>`, { locale: "es" });
     expect(performance.now() - began).toBeLessThan(1500);
   });
 });
