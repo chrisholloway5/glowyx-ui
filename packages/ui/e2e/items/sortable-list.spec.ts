@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { fingersOn } from "./fingers.js";
 import type {} from "./sortable-list.fixture.js";
 
 const open = fixture("../items/sortable-list.fixture");
@@ -113,12 +114,9 @@ test.describe("with a finger", () => {
     const long = page.getByTestId("long");
     const scroller = long.locator("[data-slot=sortable-list]");
     const { x, y } = await boxOf(itemOf(long, "m2"));
-    const client = await page.context().newCDPSession(page);
+    const glass = await fingersOn(page);
     const finger = (type: "touchStart" | "touchMove" | "touchEnd", at = 0) =>
-      client.send("Input.dispatchTouchEvent", {
-        type,
-        touchPoints: type === "touchEnd" ? [] : [{ x: x + 200, y: y + 20 - at }],
-      });
+      glass(type, type === "touchEnd" ? [] : [{ x: x + 200, y: y + 20 - at }]);
     await finger("touchStart");
     for (let at = 10; at <= 80; at += 10) await finger("touchMove", at);
     await finger("touchEnd");

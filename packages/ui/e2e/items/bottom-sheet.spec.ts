@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { fingersOn } from "./fingers.js";
 
 const load = fixture("../items/bottom-sheet.fixture");
 
@@ -42,12 +43,9 @@ async function show(page: Page, name: string) {
 async function slide(page: Page, element: Locator, at: number, distance: number) {
   const box = await element.boundingBox();
   if (!box) throw new Error("It isn't drawn");
-  const cdp = await page.context().newCDPSession(page);
+  const glass = await fingersOn(page);
   const finger = (type: "touchStart" | "touchMove" | "touchEnd", y?: number) =>
-    cdp.send("Input.dispatchTouchEvent", {
-      type,
-      touchPoints: y === undefined ? [] : [{ x: 200, y }],
-    });
+    glass(type, y === undefined ? [] : [{ x: 200, y }]);
   const from = box.y + at;
   await finger("touchStart", from);
   const step = Math.sign(distance) * 10;

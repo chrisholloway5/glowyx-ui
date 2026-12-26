@@ -1,5 +1,6 @@
 import { type Browser, expect, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { fingersOn } from "./fingers.js";
 
 const open = fixture("../items/chart-zoom.fixture");
 
@@ -110,24 +111,22 @@ test("the keys zoom around the row of the cursor, and move along", async ({ page
   await expect(slider).toBeFocused();
 });
 
-/** Fingers, as the browser itself sends them on: only Chromium lets a test do that. */
+/** Fingers, as the browser itself sends them on. */
 async function touchPage(browser: Browser) {
   const page = await browser.newPage({ hasTouch: true, viewport: { width: 390, height: 700 } });
   await open(page);
-  const session = await page.context().newCDPSession(page);
+  const glass = await fingersOn(page);
   const touch = (type: "touchStart" | "touchMove" | "touchEnd", ...points: [number, number][]) =>
-    session.send("Input.dispatchTouchEvent", {
+    glass(
       type,
-      touchPoints: points.map(([x, y], id) => ({ x, y, id })),
-    });
+      points.map(([x, y], id) => ({ x, y, id })),
+    );
   return { page, touch };
 }
 
 test("two fingers zoom the chart and not the page, and one scrolls the page", async ({
   browser,
-  browserName,
 }) => {
-  test.skip(browserName !== "chromium", "Only Chromium sends a test's fingers on.");
   const { page, touch } = await touchPage(browser);
   const { x, y, width: length } = await plot(page);
   const at = (share: number): [number, number] => [x + share * length, y + 60];

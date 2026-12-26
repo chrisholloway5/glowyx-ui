@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { fingersOn } from "./fingers.js";
 import { itemPage } from "./page.js";
 
 const { open } = itemPage("action-sheet");
@@ -236,20 +237,13 @@ test.describe("under a finger", () => {
     await expect(page.locator("output")).toHaveText("rename");
   });
 
-  test("a swipe that starts on an item closes the sheet and chooses nothing", async ({
-    page,
-    browserName,
-  }) => {
-    test.skip(browserName !== "chromium", "Only Chromium lets a test move a finger");
+  test("a swipe that starts on an item closes the sheet and chooses nothing", async ({ page }) => {
     await open(page, "Closed");
     await triggerOf(page).tap();
     const { x, y } = await restOf(page.getByRole("button", { name: "Rename" }));
-    const cdp = await page.context().newCDPSession(page);
+    const glass = await fingersOn(page);
     const finger = (type: "touchStart" | "touchMove" | "touchEnd", down?: number) =>
-      cdp.send("Input.dispatchTouchEvent", {
-        type,
-        touchPoints: down === undefined ? [] : [{ x: x + 60, y: y + 20 + down }],
-      });
+      glass(type, down === undefined ? [] : [{ x: x + 60, y: y + 20 + down }]);
     await finger("touchStart", 0);
     for (let down = 10; down <= 60; down += 10) await finger("touchMove", down);
     // It follows the finger.

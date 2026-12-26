@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { fingersOn } from "./fingers.js";
 
 const open = fixture("../items/use-drag-gesture.fixture", "body { margin: 0 }");
 
@@ -101,11 +102,9 @@ test("sets how a finger scrolls, and gives that back", { tag: "@engines" }, asyn
 test.describe("with a finger", () => {
   test.use({ hasTouch: true });
 
-  /** Real touches, which the browser may take to scroll. Chromium only. */
+  /** Real touches, which the browser may take to scroll. */
   async function swipe(page: Page, [x, y]: [number, number], [dx, dy]: [number, number]) {
-    const session = await page.context().newCDPSession(page);
-    const touch = (type: "touchStart" | "touchMove" | "touchEnd", points: object[]) =>
-      session.send("Input.dispatchTouchEvent", { type, touchPoints: points as never });
+    const touch = await fingersOn(page);
     await touch("touchStart", [{ x, y }]);
     for (let i = 1; i <= 10; i++) {
       await touch("touchMove", [{ x: x + (dx * i) / 10, y: y + (dy * i) / 10 }]);

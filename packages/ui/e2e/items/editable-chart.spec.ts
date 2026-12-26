@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { fingersOn } from "./fingers.js";
 
 const open = fixture("../items/editable-chart.fixture");
 const chart = (page: Page, name: string) => page.getByRole("group", { name });
@@ -74,12 +75,9 @@ test("a click on a handle opens a field, which one Escape closes under the point
 test("a finger scrolls the page over the chart, and drags a handle", async ({ browser }) => {
   const page = await browser.newPage({ hasTouch: true, viewport: { width: 400, height: 700 } });
   await open(page);
-  const session = await page.context().newCDPSession(page);
+  const glass = await fingersOn(page);
   const touch = (type: "touchStart" | "touchMove" | "touchEnd", x = 0, y = 0) =>
-    session.send("Input.dispatchTouchEvent", {
-      type,
-      touchPoints: type === "touchEnd" ? [] : [{ x, y }],
-    });
+    glass(type, type === "touchEnd" ? [] : [{ x, y }]);
   const slide = async (x: number, y: number, by: number) => {
     for (let i = 1; i <= 8; i++) await touch("touchMove", x, y + (by * i) / 8);
   };

@@ -1,10 +1,12 @@
 import { expect, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { needs, wideScrollbars } from "./engines.js";
+import { fingersOn } from "./fingers.js";
 
 // Playwright hides them, and a drag of one is a press on what scrolls.
 test.use({ launchOptions: { ignoreDefaultArgs: ["--hide-scrollbars"] } });
 
-const open = fixture("../items/use-click-outside.fixture");
+const open = fixture("../items/use-click-outside.fixture", wideScrollbars);
 const tag = "@engines";
 
 const calls = (page: Page) => expect(page.getByTestId("calls"));
@@ -63,7 +65,8 @@ test("hears a press into a frame once, and no Tab into it", { tag }, async ({ pa
   await calls(page).toHaveText("blur");
 });
 
-test("takes a press on a scrollbar for none", async ({ page }) => {
+test("takes a press on a scrollbar for none", async ({ page, browserName }) => {
+  needs("scrollbars that take room", browserName);
   await open(page);
   const scroller = page.getByTestId("scroller");
   const bar = await scroller.evaluate((el) => (el as HTMLElement).offsetWidth - el.clientWidth);
@@ -100,12 +103,12 @@ test.describe("by touch", () => {
   test("lets a finger scroll", async ({ page }) => {
     await open(page);
     const { x, y } = await middle(page, "scroller");
-    const session = await page.context().newCDPSession(page);
+    const glass = await fingersOn(page);
     const touch = (type: "touchStart" | "touchMove" | "touchEnd", ...at: number[]) =>
-      session.send("Input.dispatchTouchEvent", {
+      glass(
         type,
-        touchPoints: at.map((up) => ({ x, y: y - up })),
-      });
+        at.map((up) => ({ x, y: y - up })),
+      );
     await touch("touchStart", 0);
     for (const up of [10, 20, 30, 40, 50]) await touch("touchMove", up);
     await touch("touchEnd");

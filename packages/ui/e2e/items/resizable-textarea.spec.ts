@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { fingersOn } from "./fingers.js";
 import { itemPage } from "./page.js";
 
 const { open } = itemPage("resizable-textarea");
@@ -54,12 +55,9 @@ test("is dragged by a finger, while the page stays where it is", async ({ browse
   const area = await handle(page).boundingBox();
   if (!area) throw new Error("There is no handle.");
   const [x, y] = [area.x + 100, area.y + 12];
-  const client = await context.newCDPSession(page);
+  const glass = await fingersOn(page);
   const touch = (type: "touchStart" | "touchMove" | "touchEnd", at?: number) =>
-    client.send("Input.dispatchTouchEvent", {
-      type,
-      touchPoints: at === undefined ? [] : [{ x, y: at }],
-    });
+    glass(type, at === undefined ? [] : [{ x, y: at }]);
   await touch("touchStart", y);
   for (const way of [20, 60, 100]) await touch("touchMove", y + way);
   await touch("touchEnd");

@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { fingersOn } from "./fingers.js";
 
 const open = fixture("../items/number-scrub.fixture", "body{margin:0}");
 const field = (page: Page, name = "Width") => page.getByRole("textbox", { name });
@@ -80,13 +81,10 @@ test.describe("with a finger", () => {
   test("goes sideways without scrolling, and scrolls up and down", async ({ page }) => {
     await open(page);
     const [x, y] = await middle(page, 0);
-    const session = await page.context().newCDPSession(page);
+    const glass = await fingersOn(page);
     const swipe = async (dx: number, dy: number) => {
       const touch = (type: "touchStart" | "touchMove" | "touchEnd", part: number) =>
-        session.send("Input.dispatchTouchEvent", {
-          type,
-          touchPoints: type === "touchEnd" ? [] : [{ x: x + dx * part, y: y + dy * part }],
-        });
+        glass(type, type === "touchEnd" ? [] : [{ x: x + dx * part, y: y + dy * part }]);
       await touch("touchStart", 0);
       for (let i = 1; i <= 8; i++) await touch("touchMove", i / 8);
       await touch("touchEnd", 1);

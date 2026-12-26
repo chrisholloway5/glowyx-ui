@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { fingersOn } from "./fingers.js";
 import { itemPage, type OpenOptions } from "./page.js";
 
 const fixture = itemPage("event-tray");
@@ -131,20 +132,16 @@ test("a day and a time do the same, and turn the calendar there", engines, async
   await expect(card(page, "Call")).toBeFocused();
 });
 
-test("a finger scrolls the list, and picks up an item where it rests", async ({
-  browser,
-  browserName,
-}) => {
-  test.skip(browserName !== "chromium", "only Chromium takes real touches from a test");
+test("a finger scrolls the list, and picks up an item where it rests", async ({ browser }) => {
   const context = await browser.newContext({
     ...{ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } },
   });
   const page = await context.newPage();
   await open(page, "Long");
   const items = page.locator("[data-slot=event-tray-items]");
-  const session = await context.newCDPSession(page);
+  const glass = await fingersOn(page);
   const touch = (type: "touchStart" | "touchMove" | "touchEnd", points: Point[]) =>
-    session.send("Input.dispatchTouchEvent", { type, touchPoints: points });
+    glass(type, points);
   const from = await middle(card(page, "1 "));
   const go = async (to: Point) => {
     for (let i = 1; i <= 8; i++) {

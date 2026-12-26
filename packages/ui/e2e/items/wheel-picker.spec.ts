@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { fingersOn } from "./fingers.js";
 import { itemPage } from "./page.js";
 
 const { open } = itemPage("wheel-picker");
@@ -98,21 +99,14 @@ test("the 31st rolls back to the 28th", async ({ page }) => {
   await expect(told(page)).toHaveText("2026-02-28");
 });
 
-test("a roll stops under a finger, and tells nothing before it is lifted", async ({
-  page,
-  browserName,
-}) => {
-  test.skip(browserName !== "chromium", "fingers that move need Chromium's own protocol");
+test("a roll stops under a finger, and tells nothing before it is lifted", async ({ page }) => {
   await open(page, "OnAPage");
-  const cdp = await page.context().newCDPSession(page);
+  const glass = await fingersOn(page);
   const box = await column(page, "Letter").boundingBox();
   if (!box) throw new Error("no column");
   const x = box.x + box.width / 2;
   const touch = (type: "touchStart" | "touchMove" | "touchEnd", y?: number) =>
-    cdp.send("Input.dispatchTouchEvent", {
-      type,
-      touchPoints: y === undefined ? [] : [{ x, y }],
-    });
+    glass(type, y === undefined ? [] : [{ x, y }]);
   const y = box.y + 120;
   await touch("touchStart", y);
   for (let by = 10; by <= 90; by += 10) await touch("touchMove", y - by);
@@ -123,11 +117,7 @@ test("a roll stops under a finger, and tells nothing before it is lifted", async
   expect(await inTheMiddle(page, "Letter")).toBe(await told(page).textContent());
 });
 
-test("a finger on a wheel at its end doesn't pull the drawer around it", async ({
-  page,
-  browserName,
-}) => {
-  test.skip(browserName !== "chromium", "fingers that move need Chromium's own protocol");
+test("a finger on a wheel at its end doesn't pull the drawer around it", async ({ page }) => {
   await open(page, "InADrawer");
   const drawer = page.getByRole("dialog");
   const top = () => drawer.evaluate((panel) => Math.round(panel.getBoundingClientRect().top));
@@ -138,16 +128,13 @@ test("a finger on a wheel at its end doesn't pull the drawer around it", async (
   const start = await top();
   const box = await column(page, "Letter").boundingBox();
   if (!box) throw new Error("no column");
-  const cdp = await page.context().newCDPSession(page);
+  const glass = await fingersOn(page);
   const x = box.x + box.width / 2;
   for (let by = 0; by <= 80; by += 10) {
-    await cdp.send("Input.dispatchTouchEvent", {
-      type: by === 0 ? "touchStart" : "touchMove",
-      touchPoints: [{ x, y: box.y + 60 + by }],
-    });
+    await glass(by === 0 ? "touchStart" : "touchMove", [{ x, y: box.y + 60 + by }]);
   }
   expect(await top()).toBe(start);
-  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await glass("touchEnd", []);
   await expect(drawer).toBeVisible();
 });
 

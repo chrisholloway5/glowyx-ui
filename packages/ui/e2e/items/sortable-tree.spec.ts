@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { fingersOn } from "./fingers.js";
 import { itemPage } from "./page.js";
 import type {} from "./sortable-tree.fixture.js";
 
@@ -121,12 +122,9 @@ test.describe("with a finger", () => {
     const scroller = long.locator("[data-slot=sortable-tree]");
     await long.scrollIntoViewIfNeeded();
     const { x } = await boxOf(long);
-    const client = await page.context().newCDPSession(page);
+    const glass = await fingersOn(page);
     const finger = (type: "touchStart" | "touchMove" | "touchEnd", y = 0) =>
-      client.send("Input.dispatchTouchEvent", {
-        type,
-        touchPoints: type === "touchEnd" ? [] : [{ x: x + 200, y }],
-      });
+      glass(type, type === "touchEnd" ? [] : [{ x: x + 200, y }]);
     const middleOf = async (item: string) => {
       const { y, height } = await boxOf(rowOf(long, item));
       return y + height / 2;
