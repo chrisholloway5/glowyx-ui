@@ -465,10 +465,10 @@ export type DateFilterProps = Omit<
   DateFilterOwnProps;
 
 const triggerClasses = [
-  "inline-flex min-w-0 max-w-full cursor-pointer select-none items-center gap-1.5 rounded-full border text-sm",
+  "inline-flex min-w-0 max-w-full cursor-(--glowyx-cursor-action,pointer) select-none items-center gap-1.5 rounded-full border text-sm",
   "transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
   "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
-  "disabled:cursor-not-allowed disabled:opacity-50",
+  "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) disabled:opacity-50",
   "forced-colors:disabled:border-[GrayText] forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100",
   "[&_svg]:pointer-events-none [&_svg]:size-3.5 [&_svg]:shrink-0",
 ];
@@ -586,7 +586,7 @@ export const DateFilter = forwardRef<HTMLButtonElement, DateFilterProps>(functio
           data-slot="date-filter-clear"
           aria-label={(labels?.clearFilter ?? english.clearFilter)(label)}
           className={cn(
-            "absolute inset-y-0 my-auto inline-flex size-6 cursor-pointer items-center justify-center rounded-full text-muted-foreground",
+            "absolute inset-y-0 my-auto inline-flex size-6 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-full text-muted-foreground",
             "transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
             "hover:bg-foreground/12 hover:text-foreground",
             "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
