@@ -34,11 +34,12 @@ Below them it is Markdown: headings with `##` and `###`, lists, tables, **strong
 | A note | `> [!NOTE] Its title`, and its text in the lines below, each with `>`. There are also `TIP`, `WARNING` and `CAUTION` |
 | A picture | `![What it shows](pen-height.svg "What stands below it")`, from `public/pictures/` |
 | A drawing | `![What it shows](drawing:order "What stands below it")`, from `content/drawings.tsx` |
+| An address that is its own words | `<https://example.com>` |
 | A link to another sheet | `[Sizes](../1-start/2-paper-and-coordinates.md#sizes)`, so that an editor can follow it too |
 
 While `npm run dev` runs, load the page anew to see what you have changed in a sheet.
 
-A mistake stops the build and names the file and the line: a link to a sheet or a heading that isn't there, a picture without words for people who don't see it, a block of code that never ends.
+A mistake stops the build and names the file and the line: a link to a sheet or a heading that isn't there, a picture without words for people who don't see it, a block of code that never ends. The same goes for what isn't read here, such as HTML or a table without `|` at both ends of its rows.
 
 ## Make it yours
 
@@ -46,16 +47,16 @@ Nibfarer doesn't exist, and nor do its machines. In this order you never see hal
 
 1. **Name and address:** `content/product.ts` has the name, the web address, the mail address and the versions. Titles, the sitemap, the feed and the pictures beside shared links follow it.
 2. **Sheets:** write yours into `content/handbook/3/`, and delete the ones that came with it.
-3. **First page:** `content/home.ts` has its words. The drawing on it comes from `content/figure.ts`, where the numbers in the code beside it and those of the drawing are the same. For a picture of your product, put an `<img>` in the place of `<PlottedSheet>` in `app/page.tsx`.
-4. **Small words:** what stands on buttons, above lists and below each sheet is in `content/words.ts`. For another language, change `language` and `locale` there as well.
+3. **First page:** `content/home.ts` has its words. The drawing on it comes from `content/figure.ts`, where the numbers in the code beside it and those of the drawing are the same. For a picture of your product, put an `<img>` in the place of `<PlottedSheet>` in `app/page.tsx`, and write the caption and the code beside it anew: both tell of the drawing. `app/drawing.css` can go then, with its line in `app/globals.css`, as soon as no sheet shows a drawing.
+4. **Small words:** what stands on buttons, above lists and below each sheet is in `content/words.ts`. For another language, change `language` and `locale` there as well. One that is written from right to left also takes `dir="rtl"` on `<html>` in `app/layout.tsx`: the pages turn round, and code and drawings stay as they are.
 5. **What's new:** `components/changelog-page/changelog-page-data.tsx` has the versions, the newest first. The page, its search and the feed at `/changelog/feed.xml` write themselves from it, and the first page shows the one on top. The `id` of a version stands in its address and in the feed, so keep it when the title changes.
-6. **A wrong address:** `components/not-found-page/not-found-page-data.tsx` has the words of that page. It guesses among all sheets. When you take one out or rename it, write it into `removed` there, and an old link still leads on.
+6. **A wrong address:** `components/not-found-page/not-found-page-data.tsx` has the words of that page. It guesses among all sheets. When you take one out or rename it, write it into `removed` there, and an old link still leads on. What most people look for, the list `popular`, is yours to choose. The build stops when one of these links leads nowhere.
 7. **Logo:** `components/brand.tsx` has the one at the top, and `app/icon.svg` the sign in the browser's tab.
 8. **Look:** `content/look.ts` names the settings, and `app/look.css` has their colours, corners, lines and typefaces. The [theme maker](https://glowyx-ui.com/theme/) of Glowyx UI writes a new one for you. The colour of the paper and the size of the headings stand at the top of `app/globals.css`. A new main colour goes into two more places by hand: `colour` in `content/product.ts`, for the pictures beside shared links and the bar on a phone, and `app/icon.svg`.
 
 ## Another version
 
-When version 4 begins, copy the folder `content/handbook/3` to `content/handbook/4` and put it first in `versions` in `content/product.ts`. The newest version has the short addresses, `/docs/start/first-plot`, and an older one has its folder in them, `/docs/3/start/first-plot`. Each of its sheets then says that it is an older one and leads to the same sheet of today. The menu of versions stays on the sheet that somebody reads, as long as the other version has one with the same chapter and name.
+When version 4 begins, copy the folder `content/handbook/3` to `content/handbook/4` and put it first in `versions` in `content/product.ts`. The newest version has the short addresses, `/docs/start/first-plot`, and an older one has its folder in them, `/docs/3/start/first-plot`. Each of its sheets then says that it is an older one and leads to the same sheet of today. Write the version at the top of What's new as well (step 5 above). The menu of versions stays on the sheet that somebody reads, as long as the other version has one with the same chapter and name.
 
 With one version alone, delete the folder `2` and its line in `versions`: the menu goes too.
 
