@@ -8,6 +8,7 @@ import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { useEventCalendarDrag } from "../../hooks/use-event-calendar-drag.js";
 import type { EventDragItem } from "../../lib/event-drag-math.js";
 import type { CalendarEvent } from "../../lib/event-layout.js";
+import { isResourceFree } from "../../lib/resource-schedule.js";
 import {
   EventCalendar,
   EventCalendarContent,
@@ -19,6 +20,7 @@ import {
 } from "./event-calendar.js";
 import { EventCalendarAgenda } from "./event-calendar-agenda.js";
 import { EventTray, type EventTrayProps } from "./event-tray.js";
+import { ResourceScheduler } from "./resource-scheduler.js";
 
 const gate: EventDragItem = { id: "gate", title: "Paint the gate", duration: 90 };
 const call: EventDragItem = { id: "call", title: "Call the bank", duration: 15, tone: "warning" };
@@ -462,6 +464,57 @@ describe("with a day and a time", () => {
     expect(put()).toHaveAttribute("aria-disabled", "true");
     await userEvent.click(put());
     expect(onEventPlace).not.toHaveBeenCalled();
+  });
+
+  describe("beside rows of people or things", () => {
+    const vans = [
+      { id: "v1", label: "Van 1" },
+      { id: "cold", label: "Cooled", children: [{ id: "v2", label: "Van 2" }] },
+    ];
+    const tour = (id: string, resourceId: string, from: string, to: string): CalendarEvent => ({
+      ...{ id, resourceId, title: "Tour", start: `2026-12-24T${from}`, end: `2026-12-24T${to}` },
+    });
+    const events = [tour("a", "v1", "09:00", "10:00"), tour("b", "v2", "09:00", "14:00")];
+    const calendar: Partial<EventCalendarProps> = {
+      ...{ events, views: ["resources"] },
+      canDrop: (event, { events }) =>
+        isResourceFree(event, events, { timeZone: "Europe/London" }) || "Out then",
+    };
+    const children = <ResourceScheduler resources={vans} scale="hour" labels={{ row: "Van" }} />;
+    const van = () => screen.getByRole("combobox", { name: "Van" });
+
+    it("asks for the row, and offers the first gap in it", async () => {
+      render(<Frame items={[gate]} {...{ calendar, children }} />);
+      await open("Paint the gate");
+      expect(van()).toHaveValue("v1");
+      expect(within(van()).getByRole("group", { name: "Cooled" })).toBeInTheDocument();
+      expect(when()).toHaveTextContent("Thursday 24 December, 10:00 to 11:30");
+      await userEvent.selectOptions(van(), "Van 2");
+      expect(when()).toHaveTextContent("Thursday 24 December, 14:00 to 15:30");
+      await userEvent.click(put());
+      expect(onEventPlace.mock.calls[0]?.[1]).toEqual({
+        ...{ start: "2026-12-24T14:00:00Z", end: "2026-12-24T15:30:00Z", resourceId: "v2" },
+      });
+      await hears("Paint the gate, added on Thursday 24 December, 14:00 to 15:30, Van 2");
+    });
+
+    it("keeps a time that somebody has chosen, and says when the row isn't free then", async () => {
+      render(<Frame items={[{ ...gate, resourceId: "v2" }]} {...{ calendar, children }} />);
+      const dialog = await open("Paint the gate");
+      expect(van()).toHaveValue("v2");
+      const times = within(dialog).getByRole("listbox", { name: "Times on 24 December 2026" });
+      await userEvent.click(within(times).getByRole("option", { name: "12:15" }));
+      expect(when()).toHaveTextContent("Out then");
+      await userEvent.selectOptions(van(), "Van 1");
+      expect(when()).toHaveTextContent("Thursday 24 December, 12:15 to 13:45");
+    });
+
+    it("says the row aloud while an item is moved with the keys", async () => {
+      render(<Frame items={[gate]} {...{ calendar, children }} />);
+      act(() => card("Paint").focus());
+      await userEvent.keyboard(" {ArrowRight}");
+      await hears("10:45, Van 1");
+    });
   });
 
   it("has words for a refusal without a reason", async () => {

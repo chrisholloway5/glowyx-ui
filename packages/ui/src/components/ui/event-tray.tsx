@@ -38,6 +38,7 @@ import { Button } from "./button.js";
 import { Calendar } from "./calendar.js";
 import { DayAndTimes, timesLayouts } from "./date-time-picker-times.js";
 import { useEventCalendar } from "./event-calendar.js";
+import { EventCalendarRowField } from "./event-calendar-row-field.js";
 import { IconButton } from "./icon-button.js";
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "./popover.js";
 
@@ -156,18 +157,30 @@ const anyTime: Omit<DateTimeRules, "zone"> = {
   ...{ isDateDisabled: undefined, isTimeDisabled: undefined },
 };
 
-/** Asks for a day, and for a time unless it is as long as whole days. It opens at the first free one. */
+/**
+ * Asks for a day, and for a time unless it is as long as whole days. It opens at the first free one. Beside
+ * rows of people or things it asks for one of them too, and only what is in that row counts.
+ */
 function Plan<Data>({ item, snap, words, onPlan }: PlanProps<Data>) {
-  const { settings, dragOptions, date, today, events } = useEventCalendar<Data>();
+  const { settings, dragOptions, date, today, events, resources, size } = useEventCalendar<Data>();
   const { timeZone } = settings;
   const whenOf = useWhen();
   const isDays = typeof item.duration === "object";
-  const freeOn = (day: PlainDate) =>
-    freeStart(events, day, item, { timeZone, now: Date.now(), step: snap });
+  const rows = resources?.list ?? [];
+  const [resourceId, setResourceId] = useState(
+    () => (rows.find(({ id }) => id === item.resourceId) ?? rows[0])?.id ?? item.resourceId,
+  );
+  const freeOn = (day: PlainDate, row = resourceId) =>
+    freeStart(
+      rows.length > 0 ? events.filter((event) => event.resourceId === row) : events,
+      ...([day, item, { timeZone, now: Date.now(), step: snap }] as const),
+    );
   const [start, setStart] = useState<string | null>(() => {
     const day = date && today && date < today ? today : (date ?? today);
     return !day || isDays ? day : freeOn(day);
   });
+  /** The time is somebody's own, and no longer the first gap. */
+  const [isChosen, setIsChosen] = useState(false);
 
   const rules = { ...anyTime, zone: timeZone };
   const [day = null, time = null] = start && !isDays ? wallOf(start, rules).split("T") : [];
@@ -175,18 +188,28 @@ function Plan<Data>({ item, snap, words, onPlan }: PlanProps<Data>) {
   const setWall = (onDay: PlainDate, atTime: PlainTime) =>
     setStart(valueAt(`${onDay}T${atTime}`, rules, start).value);
 
-  const change = start === null ? null : placeAt(item, start);
+  const change = start === null ? null : placeAt({ ...item, resourceId }, start);
   const event = change && eventOf(item, change);
   const answer =
     event &&
     (dragOptions.canDrop?.(event, {
-      ...{ reason: "place", from: undefined },
+      ...{ reason: "place", from: undefined, events },
       slot: { date: eventSpan(event, timeZone).startDate, resourceId: event.resourceId },
     }) ??
       true);
   return (
     <div data-slot="event-tray-plan" className="flex min-w-0 flex-col gap-3">
       <PopoverTitle className="wrap-anywhere px-1">{words.plan(item.title)}</PopoverTitle>
+      {resources && rows.length > 0 && (
+        <EventCalendarRowField
+          {...{ resources, size }}
+          value={resourceId ?? ""}
+          onValueChange={(row) => {
+            setResourceId(row);
+            if (day && !isChosen) setStart(freeOn(day, row));
+          }}
+        />
+      )}
       {isDays ? (
         <Calendar
           className="mx-auto"
@@ -202,7 +225,10 @@ function Plan<Data>({ item, snap, words, onPlan }: PlanProps<Data>) {
             today={today ?? undefined}
             step={Math.max(15, snap)}
             onDay={(next) => (time ? setWall(next, time) : setStart(freeOn(next)))}
-            onTime={(next) => day && setWall(day, next)}
+            onTime={(next) => {
+              setIsChosen(true);
+              if (day) setWall(day, next);
+            }}
           />
         </div>
       )}
@@ -442,6 +468,7 @@ function TrayWithRef<Data>(
   const calendar = useEventCalendar<Data>();
   const { contentRef, dragOptions, setGuest, settings, range, setDate, size, headingLevel } =
     calendar;
+  const { resources } = calendar;
   const { timeZone } = settings;
   const whenOf = useWhen();
   const lengthOf = useLength();
@@ -500,7 +527,10 @@ function TrayWithRef<Data>(
         settle();
         announce(words.failed(item.title));
       };
-      announce(words.planned(item.title, whenOf(event)));
+      const when = whenOf(event);
+      const row = resources?.list.find(({ id }) => id === event.resourceId)?.label;
+      const place = dragOptions.labels?.at?.(when, row) ?? (row ? `${when}, ${row}` : when);
+      announce(words.planned(item.title, place));
       // It would be put where nobody sees it.
       const { startDate } = eventSpan(event, timeZone);
       if (range && (startDate < range.start || startDate > range.end)) setDate(startDate);
