@@ -1,13 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
-import { fixture } from "../support.js";
+import { fixture, settled } from "../support.js";
 
 const open = fixture("../items/sort-icon.fixture");
-
-const settled = (page: Page) =>
-  page.evaluate(async () => {
-    await new Promise(requestAnimationFrame);
-    await Promise.all(document.getAnimations().map(({ finished }) => finished));
-  });
 
 /** What can be seen of a part, and the middle of it in units of the icon's grid. */
 const parts = (page: Page, kind: string) =>

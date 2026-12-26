@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { fixture } from "../support.js";
+import { fixture, settled } from "../support.js";
 
 const open = fixture("../items/icon-swap.fixture");
 
@@ -7,12 +7,6 @@ const size = (page: Page, id: string) =>
   page.getByTestId(id).evaluate((element) => {
     const { width, height } = element.getBoundingClientRect();
     return [width, height];
-  });
-
-const settled = (page: Page) =>
-  page.evaluate(async () => {
-    await new Promise(requestAnimationFrame);
-    await Promise.all(document.getAnimations().map(({ finished }) => finished));
   });
 
 /** The icons that can be seen, by their names. */

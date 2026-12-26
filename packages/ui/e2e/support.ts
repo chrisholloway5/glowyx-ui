@@ -30,6 +30,17 @@ async function bundle(name: string): Promise<string> {
 export const srOnly =
   ".sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}";
 
+/**
+ * Waits until nothing on the page moves any more. An animation that is stopped refuses its promise,
+ * and another may stand in its place, so it is asked again until there is none.
+ */
+export const settled = (page: Page) =>
+  page.evaluate(async () => {
+    await new Promise(requestAnimationFrame);
+    const moving = () => document.getAnimations().filter((one) => one.playState === "running");
+    while (moving().length > 0) await Promise.allSettled(moving().map((one) => one.finished));
+  });
+
 /** A CSS colour, such as `var(--ring)` or `GrayText`, as this page computes it. */
 export function computedColor(page: Page, color: string): Promise<string> {
   return page.evaluate((color) => {

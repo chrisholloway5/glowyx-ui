@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { fixture } from "../support.js";
+import { fixture, settled } from "../support.js";
 
 const open = fixture("../items/copy-check-icon.fixture");
 const shapes = ["sheets", "link", "clipboard"];
@@ -20,12 +20,6 @@ const shown = (page: Page, id: string) =>
   });
 
 const press = (page: Page) => page.getByRole("button", { name: "Switch" }).click();
-
-const settled = (page: Page) =>
-  page.evaluate(async () => {
-    await new Promise(requestAnimationFrame);
-    await Promise.all(document.getAnimations().map(({ finished }) => finished));
-  });
 
 test("shows the drawing or the tick, never both once it is still", { tag: "@engines" }, async ({
   page,

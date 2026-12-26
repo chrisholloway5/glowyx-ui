@@ -1,6 +1,6 @@
 import { expect, type Locator, test } from "@playwright/test";
 import sharp from "sharp";
-import { fixture } from "../support.js";
+import { fixture, settled } from "../support.js";
 
 const open = fixture("../items/repeat-mode-icon.fixture");
 
@@ -37,10 +37,9 @@ test("the shuffle arrows cross while their toggle is pressed", { tag: "@engines"
 }) => {
   await open(page);
   /** Where both middle lines end, in units of the grid. */
-  const ends = () =>
-    page.getByTestId("shuffle").evaluate(async (svg) => {
-      await new Promise(requestAnimationFrame);
-      await Promise.all(document.getAnimations().map(({ finished }) => finished));
+  const ends = async () => {
+    await settled(page);
+    return page.getByTestId("shuffle").evaluate((svg) => {
       const box = (svg as SVGSVGElement).getScreenCTM();
       return Array.from(svg.querySelectorAll("[data-slot$=crossing]"), (line) => {
         const path = line as SVGPathElement;
@@ -52,6 +51,7 @@ test("the shuffle arrows cross while their toggle is pressed", { tag: "@engines"
         return [Math.round(end.x * 10) / 10, Math.round(end.y * 10) / 10];
       });
     });
+  };
   expect(await ends()).toEqual([
     [15.5, 6],
     [15.5, 16],

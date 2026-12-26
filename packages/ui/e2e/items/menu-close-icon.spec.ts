@@ -1,5 +1,5 @@
-import { expect, type Locator, type Page, test } from "@playwright/test";
-import { fixture } from "../support.js";
+import { expect, type Locator, test } from "@playwright/test";
+import { fixture, settled } from "../support.js";
 
 const open = fixture("../items/menu-close-icon.fixture");
 
@@ -16,12 +16,6 @@ const ends = (icon: Locator) =>
         return [grid(point.x - box.left), grid(point.y - box.top)];
       });
     });
-  });
-
-const settled = (page: Page) =>
-  page.evaluate(async () => {
-    await new Promise(requestAnimationFrame);
-    await Promise.all(document.getAnimations().map(({ finished }) => finished));
   });
 
 const menu = [
