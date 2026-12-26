@@ -955,7 +955,7 @@ export function useSettingsChanges(): number {
  */
 export function useSettingsBar(): Pick<
   SaveBarProps,
-  "forms" | "dirty" | "saving" | "error" | "onDiscard"
+  "forms" | "dirty" | "saving" | "error" | "onDiscard" | "guard"
 > {
   const all = useSyncExternalStore(
     settingsForms.subscribe,
@@ -972,5 +972,7 @@ export function useSettingsBar(): Pick<
     onDiscard: () => {
       for (const { discard } of dirty) discard();
     },
+    // A panel with a Save of its own asks for the whole page already.
+    guard: !askingForm(),
   };
 }

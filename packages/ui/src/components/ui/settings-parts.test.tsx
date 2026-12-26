@@ -481,6 +481,34 @@ describe("SettingsForm", () => {
     expect(screen.queryByRole("alertdialog")).toBeNull();
   });
 
+  it("asks once where one panel has a Save of its own and another leaves it to the bar", async () => {
+    const onLeave = vi.fn((event: Event) => event.preventDefault());
+    render(
+      <>
+        <Panel title="Profile" values={{ name: "Ada" }} action={ok} save="bar" />
+        <Panel title="Address" values={{ city: "Leeds" }} action={ok} />
+        <a href="/plans">Plans</a>
+        <Bar />
+      </>,
+    );
+    const link = screen.getByRole("link");
+    link.addEventListener("click", onLeave);
+    await type("name", "Bo");
+    await type("city", "York");
+    await reaches("Address", "changed");
+    await userEvent.click(link);
+    await userEvent.click(await screen.findByRole("button", { name: "Leave" }));
+    await waitFor(() => expect(onLeave).toHaveBeenCalledTimes(1));
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+    // The bar asks for itself once the other is saved.
+    await save("Address");
+    await reaches("Address", "saved");
+    await act(() => new Promise((done) => setTimeout(done, 1200)));
+    await userEvent.click(link);
+    expect(await screen.findAllByRole("alertdialog")).toHaveLength(1);
+    expect(onLeave).toHaveBeenCalledTimes(1);
+  });
+
   it("goes on asking when the panel that asks is saved and another isn't", async () => {
     const onLeave = vi.fn((event: Event) => event.preventDefault());
     let answer = () => {};
