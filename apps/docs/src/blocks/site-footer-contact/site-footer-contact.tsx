@@ -132,16 +132,22 @@ export function SiteFooterContact({
         {(address || where) && (
           <section className="min-w-0">
             <Heading className={heading}>{labels.visit}</Heading>
-            <ContactDetails
-              place={place}
-              show={["address"]}
-              from={address?.country}
-              directionsHref={false}
-              {...facts}
-              labels={words}
-              className="[&_dt]:sr-only"
-            />
-            {where && <p className="m-0 mt-2 text-pretty text-muted-foreground">{where}</p>}
+            {address && (
+              <ContactDetails
+                place={place}
+                show={["address"]}
+                from={address.country}
+                directionsHref={false}
+                {...facts}
+                labels={words}
+                className="[&_dt]:sr-only"
+              />
+            )}
+            {where && (
+              <p className={cn("m-0 text-pretty text-muted-foreground", address && "mt-2")}>
+                {where}
+              </p>
+            )}
             {wayHref && (
               <Link
                 href={wayHref}
@@ -192,7 +198,7 @@ export function SiteFooterContact({
           <div className="relative isolate h-52 min-w-0 overflow-hidden rounded-xl border border-border bg-background @[40rem]/foot:order-first @[40rem]/foot:col-span-full @[64rem]/foot:col-span-1 @[64rem]/foot:col-start-1 @[64rem]/foot:row-start-1 @[64rem]/foot:h-auto @[64rem]/foot:min-h-60 print:hidden">
             <SiteFooterContactPlan
               plan={plan}
-              label={labels.map(where)}
+              label={labels.map(where || place.name)}
               title={place.name}
               address={line}
             />

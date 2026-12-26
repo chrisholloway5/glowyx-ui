@@ -56,6 +56,19 @@ it("leads to the address, without a word on where somebody comes from", () => {
   );
 });
 
+it("calls the number and not its extension, which is dialled after it", () => {
+  render(<ContactMap place={{ ...place, phone: "+44 (0)1632 960 172 ext. 5" }} />);
+  const call = screen.getByRole("link", { name: /^Call / });
+  expect(call.getAttribute("href")).toBe("tel:+441632960172;ext=5");
+});
+
+it("names the map after the place where nobody has said where it is, and has no empty list", () => {
+  const { address: _, ...nowhere } = place;
+  render(<ContactMap place={nowhere} where="" />);
+  expect(screen.getByRole("figure", { name: labels.map(place.name) })).toBeTruthy();
+  expect(document.querySelector("dl:empty")).toBeNull();
+});
+
 it("says whether it is open by the clock of the place, and on a holiday that it isn't", () => {
   const { rerender } = render(<ContactMap at="2027-03-11T18:45:00Z" />);
   expect(screen.getByText(/^Closes soon, at 19:00/)).toBeTruthy();

@@ -8,7 +8,7 @@ export interface FooterLink {
 
 export const text = {
   /** When somebody answers. A promise, so only one that you keep. */
-  replies: "Somebody answers until six, and after that the machine does.",
+  replies: "Somebody answers while we are open, and after that the machine does.",
   /** Where the door is, in words: what the plan shows. */
   where: "On Mill Lane, near the bridge. Ring at the blue door.",
   /** The year as text: a clock would write another one on the server than in the browser each New Year's Eve. */

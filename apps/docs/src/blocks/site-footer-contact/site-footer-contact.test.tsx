@@ -7,7 +7,7 @@ import * as data from "./site-footer-contact-data";
 
 afterEach(cleanup);
 
-const { place, plan } = data;
+const { labels, place, plan } = data;
 const { hours: _, ...withoutHours } = place;
 const { phone: __, email: ___, ...withoutPhone } = place;
 const other = {
@@ -49,6 +49,22 @@ it("marks today where the shop is, and names a holiday that is near", () => {
   rerender(<SiteFooterContact at="2027-03-23T10:00:00Z" />);
   expect(today()).toBe("Monday to Thursday");
   expect(screen.getByText("Good Friday")).toBeTruthy();
+});
+
+it("rings the number and not its extension, and has no empty list without an address", () => {
+  const { address: _, ...nowhere } = place;
+  render(<SiteFooterContact place={{ ...nowhere, phone: "+44 1632 960 118 ext. 3" }} where="" />);
+  const [ring] = screen.getAllByRole("link", { name: /^Ring / });
+  expect(ring?.getAttribute("href")).toBe("tel:+441632960118;ext=3");
+  expect(screen.getByRole("figure", { name: labels.map(place.name) })).toBeTruthy();
+  expect(document.querySelector("dl:empty")).toBeNull();
+});
+
+it("says where it is without an address too", () => {
+  const { address: _, ...nowhere } = place;
+  render(<SiteFooterContact place={nowhere} />);
+  expect(screen.getByText(data.text.where)).toBeTruthy();
+  expect(document.querySelector("dl:empty")).toBeNull();
 });
 
 it("rings and shows the way under names that say the number and the street", () => {

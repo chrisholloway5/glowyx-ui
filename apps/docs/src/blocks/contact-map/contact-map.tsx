@@ -100,18 +100,20 @@ export function ContactMap({
             </p>
           )}
         </div>
-        <ContactDetails
-          place={place}
-          show={["address"]}
-          icons={false}
-          size="sm"
-          from={place.address?.country}
-          directionsHref={false}
-          copy={false}
-          locale={locale}
-          labels={{ address: labels.address }}
-          className="[&_dt]:sr-only"
-        />
+        {place.address && (
+          <ContactDetails
+            place={place}
+            show={["address"]}
+            icons={false}
+            size="sm"
+            from={place.address.country}
+            directionsHref={false}
+            copy={false}
+            locale={locale}
+            labels={{ address: labels.address }}
+            className="[&_dt]:sr-only"
+          />
+        )}
         <div className="flex min-w-0 flex-wrap gap-3 empty:hidden *:max-w-full *:grow @2xl/section:*:grow-0">
           {wayHref && (
             <a href={wayHref} className={buttonVariants({ size: "lg" })}>
@@ -161,7 +163,7 @@ export function ContactMap({
             plan && (
               <ContactMapPlan
                 plan={plan}
-                label={labels.map(where)}
+                label={labels.map(where || name)}
                 title={name}
                 note={labels.pin}
               />
