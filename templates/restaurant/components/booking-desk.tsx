@@ -294,7 +294,13 @@ function BookingForm({ day: asked, moving, onStay, onDone }: BookingFormProps) {
                 ? words.choice(people, sayDay(day), clockOf(chosen.start))
                 : words.none}
             </p>
-            <Button type="submit" size="lg" loading={isSending} disabled={!chosen}>
+            <Button
+              type="submit"
+              size="lg"
+              loading={isSending}
+              disabled={!chosen}
+              className="h-auto min-h-11 max-w-full whitespace-normal py-2"
+            >
               {moving ? words.move : words.take}
             </Button>
             {moving && (

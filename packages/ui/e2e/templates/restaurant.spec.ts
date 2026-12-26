@@ -772,6 +772,17 @@ for (const path of ["/", "/menu/", "/order/"]) {
   });
 }
 
+test("the button that takes a table breaks its words on a narrow phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await open(page, "/book/");
+  const wider = await button(page, "Take this table").evaluate((each) => {
+    const words = document.createTreeWalker(each, NodeFilter.SHOW_TEXT).nextNode() as Text;
+    words.data = "Diesen Tisch jetzt verbindlich für uns reservieren";
+    return document.documentElement.scrollWidth - innerWidth;
+  });
+  expect(wider).toBeLessThanOrEqual(0);
+});
+
 for (const width of [320, 390, 640, 1280]) {
   test(`a long name stands whole in the header at ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 700 });
