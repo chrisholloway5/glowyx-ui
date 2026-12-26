@@ -51,6 +51,7 @@ export const groups: readonly FooterGroup[] = [
     links: [
       { label: "Prices", href: pages.pricing.href },
       { label: "Start a plan", href: onPages.start },
+      { label: pages.news.title, href: pages.news.href },
       { label: "Contact", href: pages.contact.href },
     ],
   },

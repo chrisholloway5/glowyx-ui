@@ -47,6 +47,11 @@ export const pages = {
     "Contact",
     `Ask before you start, or when something is stuck. ${site.reply}`,
   ),
+  news: page(
+    "/changelog",
+    "What's new",
+    `What has changed in ${name}, release by release, and what it means for your next event.`,
+  ),
 };
 
 /** The page of each feature in features.ts. */
@@ -59,6 +64,9 @@ export const featurePages = Object.fromEntries(
 
 /** For the sitemap and the pictures of shared links. */
 export const allPages = (): Page[] => [...Object.values(pages), ...Object.values(featurePages)];
+
+/** What is new, for feed readers: app/changelog/feed.xml/ writes it. */
+export const newsFeed = addressOf("/changelog/feed.xml");
 
 /** Places on a page that others lead to: an `id` there. */
 export const places = {

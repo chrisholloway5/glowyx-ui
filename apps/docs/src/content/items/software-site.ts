@@ -51,7 +51,14 @@ export default {
       does: "Says who answers and when. The form keeps what somebody wrote when it can't be sent, and offers to send it as an email.",
       sections: ["contact-split"],
     },
+    {
+      path: "/changelog",
+      title: "What's new",
+      does: "Says what has changed and what it means for people's next event. They can search it, look at one kind of change, and follow it by feed.",
+      sections: ["changelog-page"],
+    },
   ],
+  libs: ["feed-xml"],
   look: {
     pairing: "font-pairing-launch",
     settings: { brand: "violet", gray: "gray", corners: "large", depth: "soft" },
@@ -65,6 +72,9 @@ export default {
     },
     {
       text: "Prices, currency and what is in each plan stand once, in `content/prices.ts`: the cards, the table, the form and the sentences about the free plan take them from there. The features stand in `content/features.ts`, and what their pages say in `content/feature-pages.tsx`.",
+    },
+    {
+      text: "The news stands in `components/changelog-page/changelog-page-data.tsx`, the newest release first. The page and its feed, `/changelog/feed.xml`, are both written from it.",
     },
     {
       text: "The pictures of the product lie in `public/product/`, by day and by night, and with a part of each for phones. Put yours there under the same names, and say in `content/pictures.ts` what they show.",

@@ -15,7 +15,7 @@ import {
   prices,
   priceText,
 } from "../../../../templates/software-site/content/prices.ts";
-import { site } from "../../../../templates/software-site/content/site.ts";
+import { newsFeed, pages, site } from "../../../../templates/software-site/content/site.ts";
 import { serve } from "../pieces/page.ts";
 import { needsBuild, openTemplate } from "./page.ts";
 
@@ -210,6 +210,56 @@ test("keeps to one address for mail, and says that the message of a sample goes 
   await message.getByLabel("Message").fill("Can we bring our own chairs?");
   await message.getByRole("button", { name: "Send message" }).click();
   await expect(page.locator("main")).toContainText("This is a sample, and nothing was sent.");
+});
+
+test("finds a change by the keyboard alone, and says how many it found", async ({ page }) => {
+  await open(page, "/changelog/");
+  const releases = page.locator("main ol > li");
+  await expect(releases.first()).toBeVisible();
+  const before = await releases.count();
+  const search = page.getByRole("searchbox", { name: "Search the changes" });
+  await search.focus();
+  await page.keyboard.type("quotation");
+  await expect(page.getByRole("status").filter({ hasText: "1 of" })).toBeVisible();
+  await expect(releases).toHaveCount(1);
+  await expect(page).toHaveURL(/[?&]q=quotation/);
+  const reset = page.getByRole("button", { name: "Show everything" });
+  await reset.focus();
+  await page.keyboard.press("Enter");
+  await expect(releases).toHaveCount(before);
+  await expect(search).toHaveValue("");
+});
+
+test("tells feed readers the news of the page, each at its own place there", async ({ page }) => {
+  await open(page, "/changelog/");
+  const feed = `${pathOf(id)}/changelog/feed.xml`;
+  await expect(page.locator('main a[href$="/feed.xml"]')).toHaveAttribute("href", feed);
+  // Without the path that this build stands below, as `newsFeed` is read here outside of it.
+  await expect(page.locator('head link[type="application/atom+xml"]')).toHaveAttribute(
+    "href",
+    `${site.url}${pathOf(id)}${newsFeed}`,
+  );
+  const text = readFileSync(join(SITE, feed), "utf8");
+  const entries = await page.evaluate((xml) => {
+    const read = new DOMParser().parseFromString(xml, "application/xml");
+    if (read.querySelector("parsererror")) throw new Error("The feed is no XML.");
+    return [...read.querySelectorAll("entry")].map((entry) => ({
+      title: entry.querySelector("title")?.textContent,
+      href: entry.querySelector("link")?.getAttribute("href"),
+      content: entry.querySelector("content")?.textContent,
+    }));
+  }, text);
+  expect(entries.length).toBeGreaterThan(4);
+  const places = await page
+    .locator("main ol > li")
+    .evaluateAll((all) => all.map((each) => [each.id, each.querySelector("h2")?.textContent]));
+  expect(entries.map(({ title, href }) => [new URL(href ?? "").hash.slice(1), title])).toEqual(
+    places,
+  );
+  for (const { href, content } of entries) {
+    expect(href?.startsWith(`${site.url}${pathOf(id)}${pages.news.href}#`)).toBe(true);
+    expect(content).toMatch(/^<p>.*<li>/s);
+  }
 });
 
 test("has each picture of the product by day and by night, in its size and light", async () => {

@@ -58,6 +58,7 @@ export const entries: readonly (HeaderLink | HeaderGroup)[] = [
     })),
   },
   { label: "Prices", href: pages.pricing.href },
+  { label: pages.news.title, href: pages.news.href },
   { label: "Contact", href: pages.contact.href },
 ];
 

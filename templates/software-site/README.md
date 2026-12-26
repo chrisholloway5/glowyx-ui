@@ -20,7 +20,8 @@ Loomferry doesn't exist, and nor do its customers. In this order you never see h
 5. **Prices:** `content/prices.ts` is the one place for sums, currency and what is in each plan. The cards, the table, the form and the questions take them from there.
 6. **Phone, street and hours:** `components/contact-split/contact-split-data.tsx`.
 7. **Words of a section:** the file that ends in `-data.tsx`, beside the section in `components/`. Where a page gives a section words of its own, they stand with the page in `app/`.
-8. **Customers:** the names in `components/logos-row/logos-row-data.tsx` are invented, and the quotes in `components/testimonials-grid/testimonials-grid-data.tsx` are samples. The page says so with the word Sample until no `sample: true` is left in both files. Put in customers who agreed to stand there and what they have said, or take both sections out of `app/page.tsx`.
+8. **What's new:** `components/changelog-page/changelog-page-data.tsx` has the releases, the newest first. The page, its search and the feed at `/changelog/feed.xml` write themselves from it. The `id` of a release stands in its address and in the feed, so keep it when the title changes.
+9. **Customers:** the names in `components/logos-row/logos-row-data.tsx` are invented, and the quotes in `components/testimonials-grid/testimonials-grid-data.tsx` are samples. The page says so with the word Sample until no `sample: true` is left in both files. Put in customers who agreed to stand there and what they have said, or take both sections out of `app/page.tsx`.
 
 ## Pictures of your product
 
@@ -46,6 +47,7 @@ Both work as they stand, send nothing, and say so to whoever tries them. No addr
 - [ ] `url` in `content/site.ts` is your address. Until then every page tells search engines that it belongs to `loomferry.example`, and a shared link has no picture.
 - [ ] `email` there, and the phone number, the street and the hours of the contact page, are yours.
 - [ ] What the site promises is true: `reply` in `content/site.ts` says how soon you answer, `content/prices.ts` what is in each plan, and `components/questions-accordion/questions-accordion-data.tsx` how people leave and when you delete what they had.
+- [ ] The releases on the page What's new are yours.
 - [ ] Both forms reach your server.
 - [ ] The logo and `app/icon.svg` are yours.
 - [ ] Nobody invented is left among the customers. Search for `sample` in the project, in small and large letters: it finds the quotes, the forms, the logos and the drawn portraits.
