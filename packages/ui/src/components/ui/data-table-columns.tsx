@@ -567,5 +567,6 @@ const Columns = forwardRef<HTMLElement, DataTableColumnsProps>(function DataTabl
  * is in the table's state, so a saved view and an address carry it.
  */
 export const DataTableColumns = Columns as unknown as <Row>(
-  props: DataTableColumnsProps<Row> & RefAttributes<HTMLElement>,
+  // The button's own ref beside this one would leave room for a ref for a button only.
+  props: Omit<DataTableColumnsProps<Row>, "ref"> & RefAttributes<HTMLElement>,
 ) => ReactElement;

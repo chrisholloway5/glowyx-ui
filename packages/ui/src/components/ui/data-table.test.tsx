@@ -76,7 +76,7 @@ const days: DataColumn<Day>[] = [
     id: "own",
     header: "Own",
     value: ({ year }) => year,
-    cell: (_, { value }) => <b>{value}</b>,
+    cell: (_, { value }) => <b>{String(value)}</b>,
   },
 ];
 function Days() {
@@ -579,9 +579,9 @@ describe("DataTable: drawing", () => {
             <DataTableHeader className="bg-muted" />
             <DataTableBody<Invoice>>
               {(entry) =>
-                entry.row.id === "INV-2" ? (
+                entry.row?.id === "INV-2" ? (
                   <DataTableRow entry={entry} ref={ref} id="second">
-                    <TableCell>Own {entry.row.id}</TableCell>
+                    <TableCell>Own {entry.row?.id}</TableCell>
                   </DataTableRow>
                 ) : undefined
               }
@@ -613,7 +613,7 @@ describe("DataTable: drawing", () => {
       columns: (list) => list.slice(0, 2),
       head: ({ id }) => id === "customer" && <button type="button">Options</button>,
       headProps: ({ id }) => ({ title: id }),
-      rowProps: ({ row }) => ({ "data-paid": row.paid }) as object,
+      rowProps: ({ row }) => ({ "data-paid": row?.paid }) as object,
       cellProps: (_, { column }) => ({ className: `of-${column.id}` }),
       cell: (_, { column }, content) => (column.id === "id" ? <i>{content}</i> : content),
       tableProps: () => ({ "aria-rowcount": 40 }),

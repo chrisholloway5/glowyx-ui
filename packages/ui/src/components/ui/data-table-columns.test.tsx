@@ -1,6 +1,6 @@
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { createRef, type RefAttributes } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import {
@@ -37,14 +37,16 @@ type Options = Partial<UseDataTableOptions<Room>>;
 function List({
   options,
   ...props
-}: Partial<ColumnListProps<Room>> & { options?: Options | undefined }) {
+}: Partial<ColumnListProps<Room>> &
+  RefAttributes<HTMLDivElement> & { options?: Options | undefined }) {
   model = useDataTable({ rows, columns, getRowId: ({ id }) => id, ...options });
   return <ColumnList table={model} {...props} />;
 }
 function Popup({
   options,
   ...props
-}: Partial<DataTableColumnsProps<Room>> & { options?: Options | undefined }) {
+}: Partial<Omit<DataTableColumnsProps<Room>, "ref">> &
+  RefAttributes<HTMLElement> & { options?: Options | undefined }) {
   model = useDataTable({ rows, columns, getRowId: ({ id }) => id, ...options });
   return <DataTableColumns table={model} locale="en" {...props} />;
 }

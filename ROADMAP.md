@@ -372,7 +372,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 - [x] **6,000 or more icons,** many of them in families, such as files, folders, people and calendars with the marks that apps need.
 - [ ] **1,450 or more CSS variables,** to change single components and not only the whole theme.
 - [ ] **A smaller stylesheet:** a command that tells Tailwind CSS which components an app uses, so that it loads the styles of those alone.
-- [ ] **More components,** among them a data table.
+- [ ] **More components,** among them a record panel and a support table.
 - [ ] **Repairs:** the [faults that we know](#faults-that-we-know).
 - [x] **Calendars for events:** a month, a week or a few days, with events to move and to stretch.
 - [x] **Dates in more ways:** typed as people say them, such as "next friday", together with a time, as free times to book, and as a countdown.
@@ -482,7 +482,7 @@ Accounts and Billing, Admin Panel, Agency, AI Chat, Magazine, Online Shop, Resta
 - [x] Portfolio and Documentation, which lacked the fewest parts.
 - [ ] AI Chat.
 - [ ] Restaurant, Magazine and Agency.
-- [ ] Admin Panel, Online Shop, and Accounts and Billing, which need the data table and the pages to sign in.
+- [ ] Admin Panel, Online Shop, and Accounts and Billing, which need the pages to sign in.
 
 Each of them goes through the same steps:
 

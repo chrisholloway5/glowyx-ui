@@ -56,8 +56,9 @@ const tableRows: PropDocs<DataTableOwnProps<unknown>> = {
       "Called when a row is pressed, but not on a link, a button or a field in it. The cell that names the row becomes a button, for the keyboard.",
   },
   rowTone: {
-    type: '(row: Row) => "default" | "success" | "warning" | "error" | undefined',
-    description: "Marks a row that needs a look. Say why in one of its cells, too.",
+    type: "(row: Row) => TableRowProps['tone']",
+    description:
+      "Marks a row that needs a look: success, warning or error. Say why in one of its cells, too.",
   },
   rowActions: {
     type: "(row: Row) => ReactNode",

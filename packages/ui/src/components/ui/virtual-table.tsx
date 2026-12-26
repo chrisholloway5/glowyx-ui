@@ -112,7 +112,7 @@ function VirtualBody({
   handleRef,
 }: VirtualBodyProps) {
   const body = useRef<HTMLTableSectionElement>(null);
-  const scroller = useRef<HTMLElement>(null);
+  const scroller = useRef<HTMLElement | null>(null);
   const [byPage, setByPage] = useState(false);
   const count = entries.length;
   const all = count <= FEW;
