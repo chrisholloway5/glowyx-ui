@@ -116,9 +116,17 @@ export const blocks = {
     import("../blocks/pricing-table/pricing-table.tsx").then((file) => ({
       default: file.PricingTable,
     })),
+  "product-details": () =>
+    import("../blocks/product-details/product-details.tsx").then((file) => ({
+      default: file.ProductDetails,
+    })),
   "product-list": () =>
     import("../blocks/product-list/product-list.tsx").then((file) => ({
       default: file.ProductList,
+    })),
+  "product-reviews": () =>
+    import("../blocks/product-reviews/product-reviews.tsx").then((file) => ({
+      default: file.ProductReviews,
     })),
   "product-shelf": () =>
     import("../blocks/product-shelf/product-shelf.tsx").then((file) => ({

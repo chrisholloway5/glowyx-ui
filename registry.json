@@ -8470,6 +8470,26 @@
       ]
     },
     {
+      "name": "product-details",
+      "type": "registry:block",
+      "title": "Product Details",
+      "description": "The story, facts, care and papers of a product, open enough to be found.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/product-details/product-details.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/product-details/product-details-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/product-details/product-details-units.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "product-list",
       "type": "registry:block",
       "title": "Product List",
@@ -8493,6 +8513,30 @@
         },
         {
           "path": "apps/docs/src/blocks/product-list/product-list-view.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "product-reviews",
+      "type": "registry:block",
+      "title": "Product Reviews",
+      "description": "What buyers say: the spread of stars, their pictures, filters and the reviews.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/product-reviews/product-reviews.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/product-reviews/product-reviews-browse.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/product-reviews/product-reviews-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/product-reviews/product-reviews-filter.ts",
           "type": "registry:component"
         }
       ]

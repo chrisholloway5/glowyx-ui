@@ -1363,10 +1363,12 @@ import processStepsItem from "../content/items/process-steps.ts";
 import productCardItem from "../content/items/product-card.ts";
 import productCompareItem from "../content/items/product-compare.ts";
 import productCompareRowsItem from "../content/items/product-compare-rows.ts";
+import productDetailsItem from "../content/items/product-details.ts";
 import productFiltersItem from "../content/items/product-filters.ts";
 import productGridItem from "../content/items/product-grid.ts";
 import productIllustrationsItem from "../content/items/product-illustrations.ts";
 import productListItem from "../content/items/product-list.ts";
+import productReviewsItem from "../content/items/product-reviews.ts";
 import productShelfItem from "../content/items/product-shelf.ts";
 import progressItem from "../content/items/progress.ts";
 import progressRingItem from "../content/items/progress-ring.ts";
@@ -2595,7 +2597,9 @@ export const items = listOf(
   testimonialsGridItem,
   analyticsDashboardItem,
   categoryTilesItem,
+  productDetailsItem,
   productListItem,
+  productReviewsItem,
   productShelfItem,
   shopCampaignItem,
   presetBrandItem,

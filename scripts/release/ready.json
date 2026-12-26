@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 710,
+    "components": 712,
     "templates": 5,
     "icons": 7085,
     "fonts": 532,
@@ -359,7 +359,9 @@
     },
     "sections-shop": {
       "category-tiles": "Category Tiles | The departments of a shop as pictures with names, in a grid without a hole.",
+      "product-details": "Product Details | The story, facts, care and papers of a product, open enough to be found.",
       "product-list": "Product List | A department of a shop: filters with the number behind each, an order, and more.",
+      "product-reviews": "Product Reviews | What buyers say: the spread of stars, their pictures, filters and the reviews.",
       "product-shelf": "Product Shelf | A handful of products and why they stand there: seen last, new, goes well with.",
       "shop-campaign": "Shop Campaign | A season or a sale: a picture, a sentence, its terms, and goods that it is about."
     },

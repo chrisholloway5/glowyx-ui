@@ -100,7 +100,7 @@ test("a value stands near its name, however wide the page is", async ({ page }) 
   await page.setViewportSize({ width: 1440, height: 900 });
   for (const look of ["columns", "sheet", "folded"]) {
     await openPiece(page, show, { props: { look } });
-    const pairs = page.locator("dl > div", { visible: true });
+    const pairs = page.locator("dl > div").filter({ visible: true });
     await expect(pairs.first()).toBeVisible();
     const widest = await pairs.evaluateAll((all) =>
       Math.max(...all.map((it) => it.getBoundingClientRect().width)),
