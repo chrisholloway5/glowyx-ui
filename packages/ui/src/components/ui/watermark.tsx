@@ -34,7 +34,12 @@ export interface WatermarkOwnProps {
 export interface WatermarkProps extends WatermarkOwnProps, PartProps<"div"> {}
 
 const sizes = { sm: "text-sm", md: "text-lg", lg: "text-2xl" };
-const tones = { default: "text-foreground", brand: "text-primary", error: "text-destructive" };
+const tones = {
+  // From dark mode the letters would be white on white paper.
+  default: "text-foreground print:text-[black]",
+  brand: "text-primary",
+  error: "text-destructive",
+};
 /** Between two marks of a row, and between two rows, in letter heights. */
 const gaps = { sm: [2, 1.6], md: [4, 3.2], lg: [8, 6.4] } as const;
 
@@ -158,7 +163,7 @@ export const Watermark = forwardRef<HTMLElement, WatermarkProps>(function Waterm
       data-slot="watermark-marks"
       className={cn(
         // The letters have an edge in the page's colour, which only shows over a picture or a dark part.
-        "stroke-background [paint-order:stroke] [stroke-width:0.08em]",
+        "stroke-background print:stroke-[white] [paint-order:stroke] [stroke-width:0.08em]",
         "pointer-events-none absolute inset-0 size-full select-none rounded-[inherit] font-medium tracking-[0.04em] [print-color-adjust:exact] forced-colors:hidden",
         sizes[size],
         tones[tone],
