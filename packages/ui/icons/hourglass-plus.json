@@ -1,0 +1,15 @@
+{
+  "id": "hourglass-plus",
+  "title": "Hourglass with plus",
+  "category": "time",
+  "tags": [
+    "add waiting",
+    "new waiting",
+    "create waiting",
+    "extra waiting",
+    "add time left",
+    "new time left"
+  ],
+  "shapes": [{ "part": "hourglass-beside" }, { "part": "badge-plus" }],
+  "allow": { "line": "the caps reach past the glass on both sides, and that shows in solid" }
+}

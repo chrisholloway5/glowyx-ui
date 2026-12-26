@@ -1,0 +1,37 @@
+{
+  "id": "hourglass",
+  "title": "Hourglass",
+  "category": "time",
+  "names": ["waiting", "time left"],
+  "shapes": [{ "part": "hourglass-beside" }],
+  "badges": ["plus", "check", "x", "alert", "minus", "heart", "zap", "clock", "pause"],
+  "own": {
+    "alert": {
+      "allow": { "line": "the caps reach past the glass on both sides, and that shows in solid" }
+    },
+    "check": {
+      "allow": { "line": "the caps reach past the glass on both sides, and that shows in solid" }
+    },
+    "clock": {
+      "allow": { "line": "the caps reach past the glass on both sides, and that shows in solid" }
+    },
+    "heart": {
+      "allow": { "line": "the caps reach past the glass on both sides, and that shows in solid" }
+    },
+    "minus": {
+      "allow": { "line": "the caps reach past the glass on both sides, and that shows in solid" }
+    },
+    "pause": {
+      "allow": { "line": "the caps reach past the glass on both sides, and that shows in solid" }
+    },
+    "plus": {
+      "allow": { "line": "the caps reach past the glass on both sides, and that shows in solid" }
+    },
+    "x": {
+      "allow": { "line": "the caps reach past the glass on both sides, and that shows in solid" }
+    },
+    "zap": {
+      "allow": { "line": "the caps reach past the glass on both sides, and that shows in solid" }
+    }
+  }
+}
