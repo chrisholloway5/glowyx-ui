@@ -52,6 +52,15 @@ describe("membersOf", () => {
     expect(plus?.shapes[1]).toEqual({ part: "badge-plus", inside: true, move: [-6.75, -9] });
   });
 
+  it("puts a badge at the top right of a thing that has its room there", () => {
+    const badge = { move: [0, -13.5], clear: { rect: [13.5, 12, 12, 12, 3.75] } };
+    const slash = { slash: { ...badges.plus, part: "slash" } } as unknown as Badges;
+    const all = { ...badges, ...slash };
+    const [plus, off] = membersOf({ ...family, badges: ["plus", "slash"], corner: "top" }, all);
+    expect(plus?.shapes[1]).toEqual({ part: "badge-plus", ...badge });
+    expect(off?.shapes[1]).toEqual({ part: "slash" });
+  });
+
   it("takes what is different for one badge", () => {
     const own = { plus: { title: "New file" } };
     expect(membersOf({ ...family, own }, badges)[0]).toMatchObject({
