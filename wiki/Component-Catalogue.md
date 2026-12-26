@@ -27,7 +27,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Commerce](#commerce) (62) ·
 [Templates](#templates) (6) ·
 [Website sections](#website-sections) (69) ·
-[App sections](#app-sections) (12) ·
+[App sections](#app-sections) (18) ·
 [Shop sections](#shop-sections) (11) ·
 [Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (24) ·
@@ -838,11 +838,17 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | Name | What it is |
 |---|---|
 | [Accept an Invitation](https://glowyx-ui.com/docs/blocks/invite-accept/) | Says who invites whom into what, with a way for the wrong account and a dead link. |
+| [Account Settings](https://glowyx-ui.com/docs/blocks/settings-account/) | The address you sign in with, the ones that get you back in, a phone number, and the end. |
 | [Analytics dashboard](https://glowyx-ui.com/docs/blocks/analytics-dashboard/) | A sales dashboard you install and make your own: key numbers, charts, a target and recent orders, built from Glowyx's charts and components. |
 | [Check Your Inbox](https://glowyx-ui.com/docs/blocks/check-inbox/) | Says which mail to look for, sends it again and lets people mend a wrong address. |
+| [Devices and Sessions](https://glowyx-ui.com/docs/blocks/settings-sessions/) | Every device and program that is signed in, and one press to end any of it. |
 | [Figures in a Row](https://glowyx-ui.com/docs/blocks/figures-row/) | Three to six key figures side by side, each with its change and a small line. |
 | [Forgot Password](https://glowyx-ui.com/docs/blocks/forgot-password/) | Asks for the address and sends a link, without telling who has an account. |
 | [New Password](https://glowyx-ui.com/docs/blocks/new-password/) | Sets a new password from the link in the mail, and says what happens to other devices. |
+| [Password Settings](https://glowyx-ui.com/docs/blocks/settings-password/) | Changes the password, or adds a first one for people who came in through a provider. |
+| [Profile Settings](https://glowyx-ui.com/docs/blocks/settings-profile/) | Picture, name, short name and a few lines about yourself, beside the card that others see. |
+| [Security Settings](https://glowyx-ui.com/docs/blocks/settings-security/) | What protects the account at a glance, the next thing to do, and what happened lately. |
+| [Settings Shell](https://glowyx-ui.com/docs/blocks/settings-shell/) | The frame of a settings area: grouped pages, a search, and a list of its own on phones. |
 | [Sidebar Shell](https://glowyx-ui.com/docs/blocks/shell-sidebar/) | An app's frame with a sidebar: workspace, grouped pages, search, account and content. |
 | [Sign-in Card](https://glowyx-ui.com/docs/blocks/sign-in-card/) | Address, password, passkey and two providers in one quiet card: what most apps need. |
 | [Sign-up Card](https://glowyx-ui.com/docs/blocks/sign-up-card/) | Name, address and one password with honest advice: an account in under a minute. |

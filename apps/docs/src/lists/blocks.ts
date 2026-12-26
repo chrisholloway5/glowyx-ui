@@ -218,6 +218,30 @@ export const blocks = {
     import("../blocks/search-results-page/search-results-page.tsx").then((file) => ({
       default: file.SearchResultsPage,
     })),
+  "settings-account": () =>
+    import("../blocks/settings-account/settings-account.tsx").then((file) => ({
+      default: file.SettingsAccount,
+    })),
+  "settings-password": () =>
+    import("../blocks/settings-password/settings-password.tsx").then((file) => ({
+      default: file.SettingsPassword,
+    })),
+  "settings-profile": () =>
+    import("../blocks/settings-profile/settings-profile.tsx").then((file) => ({
+      default: file.SettingsProfile,
+    })),
+  "settings-security": () =>
+    import("../blocks/settings-security/settings-security.tsx").then((file) => ({
+      default: file.SettingsSecurity,
+    })),
+  "settings-sessions": () =>
+    import("../blocks/settings-sessions/settings-sessions.tsx").then((file) => ({
+      default: file.SettingsSessions,
+    })),
+  "settings-shell": () =>
+    import("../blocks/settings-shell/settings-shell.tsx").then((file) => ({
+      default: file.SettingsShell,
+    })),
   "shell-sidebar": () =>
     import("../blocks/shell-sidebar/shell-sidebar.tsx").then((file) => ({
       default: file.ShellSidebar,

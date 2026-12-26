@@ -1531,9 +1531,15 @@ import sequenceDiagramItem from "../content/items/sequence-diagram.ts";
 import sequenceDiagramLinesItem from "../content/items/sequence-diagram-lines.ts";
 import sequenceDiagramRowsItem from "../content/items/sequence-diagram-rows.ts";
 import sessionTimeoutItem from "../content/items/session-timeout.ts";
+import settingsAccountItem from "../content/items/settings-account.ts";
 import settingsFormsItem from "../content/items/settings-forms.ts";
 import settingsListItem from "../content/items/settings-list.ts";
 import settingsPartsItem from "../content/items/settings-parts.ts";
+import settingsPasswordItem from "../content/items/settings-password.ts";
+import settingsProfileItem from "../content/items/settings-profile.ts";
+import settingsSecurityItem from "../content/items/settings-security.ts";
+import settingsSessionsItem from "../content/items/settings-sessions.ts";
+import settingsShellItem from "../content/items/settings-shell.ts";
 import setupChecklistItem from "../content/items/setup-checklist.ts";
 import shareActionsItem from "../content/items/share-actions.ts";
 import shareBarItem from "../content/items/share-bar.ts";
@@ -2666,11 +2672,17 @@ export const items = listOf(
   testimonialSplitItem,
   testimonialsGridItem,
   inviteAcceptItem,
+  settingsAccountItem,
   analyticsDashboardItem,
   checkInboxItem,
+  settingsSessionsItem,
   figuresRowItem,
   forgotPasswordItem,
   newPasswordItem,
+  settingsPasswordItem,
+  settingsProfileItem,
+  settingsSecurityItem,
+  settingsShellItem,
   shellSidebarItem,
   signInCardItem,
   signUpCardItem,

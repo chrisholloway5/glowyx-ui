@@ -42,7 +42,12 @@ export function ProfileCard({ profile, picture, title, noName }: ProfileCardProp
           ) : (
             <p className="text-base text-muted-foreground leading-snug">{noName}</p>
           )}
-          {handle && <p className="text-muted-foreground">@{handle}</p>}
+          {handle && (
+            <p className="text-muted-foreground">
+              {/* Or its sign would stand behind it in a page from right to left. */}
+              <bdi dir="ltr">@{handle}</bdi>
+            </p>
+          )}
           {job.trim() && <p>{job}</p>}
         </div>
         {about.trim() && (

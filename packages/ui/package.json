@@ -2616,6 +2616,10 @@
       "types": "./dist/components/ui/settings-list.d.ts",
       "default": "./dist/components/ui/settings-list.js"
     },
+    "./settings-parts": {
+      "types": "./dist/components/ui/settings-parts.d.ts",
+      "default": "./dist/components/ui/settings-parts.js"
+    },
     "./setup-checklist": {
       "types": "./dist/components/ui/setup-checklist.d.ts",
       "default": "./dist/components/ui/setup-checklist.js"

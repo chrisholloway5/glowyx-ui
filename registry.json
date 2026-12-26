@@ -8950,6 +8950,38 @@
       ]
     },
     {
+      "name": "settings-account",
+      "type": "registry:block",
+      "title": "Account Settings",
+      "description": "The address you sign in with, the ones that get you back in, a phone number, and the end.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/settings-account/settings-account.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-account/settings-account-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-account/settings-account-emails.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-account/settings-account-parts.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-account/settings-account-phone.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-account/settings-account-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "analytics-dashboard",
       "type": "registry:block",
       "title": "Analytics dashboard",
@@ -8985,6 +9017,30 @@
         },
         {
           "path": "apps/docs/src/blocks/check-inbox/check-inbox-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-sessions",
+      "type": "registry:block",
+      "title": "Devices and Sessions",
+      "description": "Every device and program that is signed in, and one press to end any of it.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/settings-sessions/settings-sessions.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-sessions/settings-sessions-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-sessions/settings-sessions-row.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-sessions/settings-sessions-sample.ts",
           "type": "registry:component"
         }
       ]
@@ -9053,6 +9109,110 @@
         },
         {
           "path": "apps/docs/src/blocks/new-password/new-password-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-password",
+      "type": "registry:block",
+      "title": "Password Settings",
+      "description": "Changes the password, or adds a first one for people who came in through a provider.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/settings-password/settings-password.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-password/settings-password-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-password/settings-password-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-profile",
+      "type": "registry:block",
+      "title": "Profile Settings",
+      "description": "Picture, name, short name and a few lines about yourself, beside the card that others see.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/settings-profile/settings-profile.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-profile/settings-profile-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-profile/settings-profile-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-profile/settings-profile-handle.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-profile/settings-profile-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-security",
+      "type": "registry:block",
+      "title": "Security Settings",
+      "description": "What protects the account at a glance, the next thing to do, and what happened lately.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/settings-security/settings-security.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-security/settings-security-advice.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-security/settings-security-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-security/settings-security-odd.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-security/settings-security-sample.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-security/settings-security-when.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-shell",
+      "type": "registry:block",
+      "title": "Settings Shell",
+      "description": "The frame of a settings area: grouped pages, a search, and a list of its own on phones.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/settings-shell/settings-shell.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-shell/settings-shell-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-shell/settings-shell-sample.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-shell/settings-shell-search.ts",
           "type": "registry:component"
         }
       ]
