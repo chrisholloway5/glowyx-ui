@@ -112,6 +112,7 @@ export function DocsPage({
             // From one edge of a phone to the other, with room at its start for the button of the list.
             "max-xl:-mx-(--glowyx-container-side) max-xl:w-[calc(100%+2*var(--glowyx-container-side))] max-xl:noscript:mx-0 max-xl:noscript:w-full max-xl:noscript:pt-6",
             "max-xl:[&_[data-slot=table-of-contents-trigger]]:px-(--glowyx-container-side)",
+            "[&_[data-slot=table-of-contents-trigger-label]]:truncate",
             hasTree && "max-lg:[&_[data-slot=table-of-contents-trigger]]:ps-[45%]",
             // Beside the page's name there is room for the heading or for what it is, not for both.
             "max-lg:[&_[data-slot=table-of-contents-trigger-label]:has(+[data-slot=table-of-contents-current]:not(:empty))]:sr-only",
