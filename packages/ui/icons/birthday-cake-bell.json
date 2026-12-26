@@ -1,0 +1,14 @@
+{
+  "id": "birthday-cake-bell",
+  "title": "Birthday cake with bell",
+  "category": "events",
+  "tags": [
+    "birthday reminder",
+    "birthday notification",
+    "birthday alarm",
+    "notify about birthday",
+    "celebration reminder",
+    "celebration notification"
+  ],
+  "shapes": [{ "part": "birthday-cake" }, { "part": "badge-bell" }]
+}
