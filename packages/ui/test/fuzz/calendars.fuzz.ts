@@ -169,8 +169,12 @@ holds(
       expect(box.top).toBeGreaterThanOrEqual(0);
       expect(box.top + box.height).toBeLessThanOrEqual(1440);
       expect(box.column + box.span).toBeLessThanOrEqual(box.columns);
+      const isBeside = (other: typeof box) =>
+        other !== box && other.top < box.top + box.height && box.top < other.top + other.height;
+      // With no other beside it, it has all of the width.
+      if (!boxes.some(isBeside)) expect(box.span).toBe(box.columns);
       for (const other of boxes.slice(i + 1)) {
-        if (other.top >= box.top + box.height || box.top >= other.top + other.height) continue;
+        if (!isBeside(other)) continue;
         expect(other.columns).toBe(box.columns);
         expect(
           other.column >= box.column + box.span || box.column >= other.column + other.span,
