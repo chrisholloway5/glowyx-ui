@@ -4,6 +4,7 @@ import { FeaturesSplit } from "@/components/features-split/features-split";
 import { PageIntroPlain } from "@/components/page-intro-plain/page-intro-plain";
 import { featureContent } from "@/content/feature-pages";
 import { type Feature, features } from "@/content/features";
+import { freeEvents } from "@/content/prices";
 import { featurePages, pages, places } from "@/content/site";
 import { metadataOf } from "@/lib/metadata";
 
@@ -40,7 +41,7 @@ export default async function FeaturePage({ params }: Params) {
       <FeaturesGrid {...small} />
       <CtaBar
         title="See it with your own evening in it"
-        description="Two events a year cost nothing. You need an address, and no card."
+        description={`Free for ${freeEvents} events a year. You need an address, and no card.`}
         action={{ label: "Start a plan", href: places.start }}
         secondAction={{ label: "Compare the plans", href: pages.pricing.href }}
       />

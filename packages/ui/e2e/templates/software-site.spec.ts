@@ -5,7 +5,7 @@ import { expect, type Page, test } from "@playwright/test";
 import { repo } from "../../../../scripts/items/load.ts";
 import { pathOf } from "../../../../scripts/templates/build.ts";
 import { filesIn, folderOf } from "../../../../scripts/templates/files.ts";
-import { prices, priceText } from "../../../../templates/software-site/content/prices.ts";
+import { contents, prices, priceText } from "../../../../templates/software-site/content/prices.ts";
 import { site } from "../../../../templates/software-site/content/site.ts";
 import { openTemplate } from "./page.ts";
 
@@ -27,6 +27,24 @@ const filesWith = (word: string) =>
 test("has its name in one file, so that a site of another name says it everywhere", () => {
   expect(filesWith(site.name)).toEqual(["content/site.ts"]);
   expect(filesWith(new URL(site.url).host)).toEqual(["content/site.ts"]);
+});
+
+test("names its plans in one file, so that another name or another plan holds everywhere", () => {
+  for (const { name } of Object.values(prices)) {
+    expect(filesWith(name)).toEqual(["content/prices.ts"]);
+  }
+});
+
+test("a card holds what the table says that its plan has more of", async ({ page }) => {
+  await open(page, "/pricing/");
+  const card = page.locator("main li", { has: page.locator('a[href*="plan=town"]') });
+  await expect(card).toContainText(`Everything in ${prices.house.name}, and`);
+  const added = contents
+    .flatMap(({ lines }) => lines)
+    .filter(({ values }) => values.town && values.town !== values.house);
+  expect(added.length).toBeGreaterThan(3);
+  await expect(card.locator("[data-slot=plan-feature]")).toHaveCount(added.length);
+  for (const { name } of added) await expect(card).toContainText(name);
 });
 
 test("writes a price in one place: cards, table and form say the same", async ({ page }) => {

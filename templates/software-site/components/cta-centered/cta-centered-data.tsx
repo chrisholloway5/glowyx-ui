@@ -1,3 +1,4 @@
+import { freeEvents } from "@/content/prices";
 import { places } from "@/content/site";
 
 export interface CallLink {
@@ -22,5 +23,5 @@ export const text: {
   description: "Bring last year's list. You only change what is different this time.",
   action: { label: "Start a plan", href: places.start },
   secondAction: { label: "See a finished one", href: places.example },
-  note: "Free for two events a year. No card.",
+  note: `Free for ${freeEvents} events a year. No card.`,
 };
