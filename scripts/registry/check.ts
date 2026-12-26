@@ -1,11 +1,13 @@
 /**
  * Installs registry items into fresh apps through the shadcn CLI, and checks what it wrote by one set
  * of rules for every item (installed.ts). `node scripts/registry/check.ts` runs
+ * - the list of all items, and each item, by shadcn's own schemas;
  * - the tokens of every item by itself, without an app;
  * - every item in one Vite app, with the examples of all of them, linted, type-checked as in a new
  *   Next.js app, and built;
  * - one item of each kind alone, so that nothing another item brings can hide what it lacks;
  * - some items in an app that already has shadcn's own components, which must keep them;
+ * - `shadcn search`, `view` and `add` by the short names, `@glowyx/button`;
  * - a theme and fonts, in a Vite app and in a Next.js one.
  *
  * `--only <id>[,<id>]` installs those items alone in one app. `--port <n>` serves the registry there.
@@ -23,11 +25,14 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, relative } from "node:path";
+import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import {
   add,
+  ask,
   buildApp,
   expectNone,
   install,
@@ -58,6 +63,7 @@ import {
   SRC_ROOT,
   splitBarrelImports,
 } from "./lib.ts";
+import { type Schemas, schemaProblems } from "./listed.ts";
 import { serveDir } from "./serve.ts";
 
 const PORT = 4319;
@@ -249,6 +255,48 @@ async function tryAlone(names: readonly string[], packages: string, lint = false
   ]);
 }
 
+/** Holds the list of all items, and each item, against the schemas of the shadcn that the apps have. */
+async function checkSchemas(packages: string): Promise<void> {
+  const file = createRequire(join(packages, "package.json")).resolve("shadcn/schema");
+  const schemas = (await import(pathToFileURL(file).href)) as Schemas;
+  const list = JSON.parse(readFileSync(join(registryOut, "r/registry.json"), "utf8"));
+  expectNone(schemaProblems(list, served, schemas));
+}
+
+/**
+ * Does what somebody does whose components.json says where `@glowyx` is: searches our list, looks at
+ * these items and adds them, by their short names.
+ */
+async function tryShortNames(names: readonly string[], packages: string): Promise<void> {
+  const { app, npm } = smallApp(packages, "short-names");
+  const file = join(app, "components.json");
+  const config = JSON.parse(readFileSync(file, "utf8"));
+  const registries = { "@glowyx": addressOf("{name}") };
+  writeFileSync(file, JSON.stringify({ ...config, registries }));
+  const short = names.map((name) => `@glowyx/${name}`);
+  const lacking = (what: string, wanted: readonly string[], items: unknown) => {
+    const found = new Set((items as { name: string }[]).map(({ name }) => name));
+    return wanted.filter((name) => !found.has(name)).map((name) => `${what}: doesn't find ${name}`);
+  };
+  const search = async (wanted: readonly string[], ...args: string[]) => {
+    const answer = await ask(app, ["search", "@glowyx", "--json", "--limit", "0", ...args]);
+    const { items } = answer as { items: unknown };
+    expectNone(lacking(["shadcn search", ...args].join(" "), wanted, items));
+  };
+  const steps = [
+    () => search(manifest.items.map(({ name }) => name)),
+    () => search(["dialog", "alert-dialog"], "--query", "dialog"),
+    async () => expectNone(lacking("shadcn view", names, await ask(app, ["view", ...short]))),
+    async () => {
+      await add(app, short, { flags: ["--yes"], env: npm.env });
+      expectInstalled(app, names);
+      expectAsked(names, npm.asked());
+    },
+  ];
+  // Others run beside this one.
+  await together(steps, 2);
+}
+
 /** Installs a theme over the fixture's plain one, and builds the app with it. */
 async function tryTheme(names: readonly string[], packages: string): Promise<void> {
   const { app, npm } = smallApp(packages, "theme");
@@ -412,6 +460,7 @@ async function checkOnly(names: readonly string[]): Promise<void> {
       .map((name) => `registry.json: has no item called "${name}"`),
   );
   const packages = await sharedPackages(allPackages());
+  await checkSchemas(packages);
   const themes = names.filter((name) => types.get(name) === "registry:theme");
   const fonts = names.filter((name) => types.get(name) === "registry:font");
   const rest = names.filter((name) => !themes.includes(name) && !fonts.includes(name));
@@ -515,6 +564,7 @@ async function checkAll(): Promise<void> {
   } as unknown as RegistryItem);
 
   const packages = await sharedPackages(allPackages());
+  await checkSchemas(packages);
   const { app, npm } = smallApp(packages, "all");
   const options = { flags: ["--yes", "--overwrite"], env: npm.env };
   await add(app, [addressOf(everything)], options);
@@ -527,6 +577,10 @@ async function checkAll(): Promise<void> {
   expectNone(left.map((path) => `${path}: imports what no item brings`));
   say(`${names.length} items together with ${drawn} examples`);
 
+  // The files that no alias has a folder for: the CLI's schema wants a target for each of them.
+  const plainFiles = items
+    .filter(({ files }) => files.some(({ type }) => type === "registry:file"))
+    .map(({ name }) => name);
   await together([
     () => lintInstalled(app),
     () => typecheck(app),
@@ -535,6 +589,7 @@ async function checkAll(): Promise<void> {
       expectBuiltCss(app, [".bg-success", ".text-destructive-foreground"]);
     },
     () => addBesideShadcn(packages, app),
+    () => tryShortNames([...new Set([...oneOfEach(items), ...plainFiles])], packages),
     () => tryTheme([invented.theme], packages),
     () => tryFonts(invented.fonts, packages),
     ...oneOfEach(items).map((name) => () => tryAlone([name], packages)),
