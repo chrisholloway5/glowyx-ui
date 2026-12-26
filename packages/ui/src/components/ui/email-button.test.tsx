@@ -116,7 +116,7 @@ describe("EmailButtonRow", () => {
   it("puts them beside each other, in a row of Outlook's own", async () => {
     const { html, text } = await send(<EmailSection>{row()}</EmailSection>);
     expect(html.match(/<!--\[if mso\]><td valign="top"><!\[endif\]-->/g)).toHaveLength(2);
-    expect(html).toContain('<table role="presentation" cellpadding="0"');
+    expect(html).toContain('<table role="presentation" dir="ltr" cellpadding="0"');
     expect(html.match(/display:inline-block;max-width:100%/g)).toHaveLength(2);
     expect(html).toContain("margin-right:8px");
     expect(text).toBe(
@@ -127,7 +127,7 @@ describe("EmailButtonRow", () => {
   it("stands in the middle in Outlook too", async () => {
     const { html } = await send(row("center"));
     expect(html).toContain(
-      '<!--[if mso]><table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0"><tr><![endif]--><div style="text-align:center">',
+      '<!--[if mso]><table role="presentation" dir="ltr" align="center" cellpadding="0" cellspacing="0" border="0"><tr><![endif]--><div style="text-align:center">',
     );
   });
 });

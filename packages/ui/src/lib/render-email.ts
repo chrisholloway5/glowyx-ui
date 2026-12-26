@@ -160,11 +160,13 @@ function openAt(stack: readonly Open[], tag: string): number {
 
 /**
  * Tables for Outlook on Windows, which knows no max-width and puts no boxes beside each other. A row stands
- * where the text around it does, and a cell in it on the height that its style says.
+ * where the text around it does, and runs its way: it begins before the element that says it. A cell in it
+ * stands on the height that its style says.
  */
 function forOutlook(
   what: string,
   align: string,
+  dir: Direction,
   style: string,
 ): readonly [before: string, after: string] {
   // It shows a picture that has display:none.
@@ -173,7 +175,8 @@ function forOutlook(
   if (!kind) return ["", ""];
   const wide = width ? ` width="${width}"` : "";
   const middle = kind === "box" || align === "center" ? ' align="center"' : "";
-  const table = `<table role="presentation"${middle}${wide} cellpadding="0" cellspacing="0" border="0"><tr>`;
+  const way = kind === "row" ? ` dir="${dir}"` : "";
+  const table = `<table role="presentation"${way}${middle}${wide} cellpadding="0" cellspacing="0" border="0"><tr>`;
   const height = /vertical-align:\s*middle/.test(style) ? "middle" : "top";
   const [open, close] = {
     box: [`${table}<td>`, "</td></tr></table>"],
@@ -577,7 +580,7 @@ export async function renderEmail(mail: ReactElement): Promise<RenderedEmail> {
         style = `text-align:${align};${style ?? ""}`;
       }
     }
-    const [before, after] = forOutlook(outlook, align, style ?? "");
+    const [before, after] = forOutlook(outlook, align, dir, style ?? "");
     if (style !== undefined) {
       const { style: sent, name: night } = plain(style, dir);
       attributes.set("style", sent.replace(/&/g, "&amp;"));

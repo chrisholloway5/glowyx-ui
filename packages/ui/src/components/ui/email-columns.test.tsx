@@ -91,6 +91,27 @@ describe("EmailColumns", () => {
     ).toHaveLength(2);
   });
 
+  it("stands in Outlook in the same order as elsewhere", async () => {
+    /** The way of the row and of each place in it, and what stands there, as Outlook on Windows reads it. */
+    const inOutlook = async (first: "start" | "end", dir: "ltr" | "rtl") => {
+      const { html } = await send(
+        <EmailColumns first={first} dir={dir}>
+          <EmailText>One</EmailText>
+          <EmailText>Two</EmailText>
+        </EmailColumns>,
+        dir,
+      );
+      const row = /<!--\[if mso\]><table role="presentation" dir="(ltr|rtl)"[^>]*><tr>/.exec(html);
+      const words = [...html.matchAll(/>(One|Two)</g)].map(([, word]) => word);
+      // From left to right.
+      return row?.[1] === "rtl" ? words.reverse() : words;
+    };
+    expect(await inOutlook("start", "ltr")).toEqual(["One", "Two"]);
+    expect(await inOutlook("end", "ltr")).toEqual(["One", "Two"]);
+    expect(await inOutlook("start", "rtl")).toEqual(["Two", "One"]);
+    expect(await inOutlook("end", "rtl")).toEqual(["Two", "One"]);
+  });
+
   it("begins at the right in a mail that runs from right to left", async () => {
     const { html } = await send(
       <EmailColumns>
