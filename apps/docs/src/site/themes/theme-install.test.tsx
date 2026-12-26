@@ -4,7 +4,7 @@ import { prerenderToNodeStream } from "react-dom/static";
 import { afterEach, expect, it, vi } from "vitest";
 import { items } from "../../lists/items.ts";
 import { ThemePage } from "../pages/theme-page";
-import { NpmNote } from "./theme-install";
+import { NpmNote, ThemeCommand } from "./theme-install";
 
 afterEach(() => vi.unstubAllEnvs());
 
@@ -28,6 +28,9 @@ it("offers a theme in the words of every package manager, and says before the fi
   if (item?.kind !== "theme") throw new Error("Our own theme has gone.");
   // Its code is coloured on the way, so the page takes a moment.
   const page = await text((await prerenderToNodeStream(<ThemePage item={item} />)).prelude);
-  expect(page).toContain('aria-label="Package manager"');
+  // It stands in a tab that is closed at first: the choice comes with the press that opens it.
+  expect(page.replace(/<[^>]+>/g, "")).toMatch(/npx shadcn@latest add \S+\/theme\.json/);
+  const command = renderToStaticMarkup(<ThemeCommand item={item} />);
+  expect(command).toContain('aria-label="Package manager"');
   expect(page).toMatch(/The package isn(?:'|&#x27;)t on npm yet/);
 });
