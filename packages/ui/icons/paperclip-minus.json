@@ -1,0 +1,14 @@
+{
+  "id": "paperclip-minus",
+  "title": "Paperclip with minus",
+  "category": "files",
+  "tags": [
+    "remove attachment",
+    "take away attachment",
+    "fewer attachment",
+    "less attachment",
+    "remove attached file",
+    "take away attached file"
+  ],
+  "shapes": [{ "part": "paperclip" }, { "part": "badge-minus" }]
+}
