@@ -3,7 +3,7 @@ import type { DrawnItem } from "../../apps/docs/src/content/item.ts";
 import { isDrawn } from "../../apps/docs/src/content/kinds.ts";
 import { combinations } from "../../apps/docs/src/content/variants.ts";
 import { loadItems } from "../items/load.ts";
-import { MOST, ordered, recipeFor, thinned } from "./recipes.ts";
+import { MOST, named, ordered, recipeFor, thinned } from "./recipes.ts";
 
 const combine = (axes: Readonly<Record<string, readonly string[]>>) =>
   Object.entries(axes).reduce<Record<string, string>[]>(
@@ -66,6 +66,14 @@ const shownByExample = (item: DrawnItem) =>
   recipeFor(item).takes[0]?.pages.every(({ show }) => show !== "variants") ?? false;
 
 describe("every component of the library", () => {
+  it("is called in the lists as the library calls it, and has the example that shows its part", () => {
+    for (const { id, show } of named) {
+      const item = items.find((one) => one.id === id);
+      expect(item, id).toBeDefined();
+      if (show) expect(item?.examples, id).toContain(show);
+    }
+  });
+
   it("fits into its sets", () => {
     for (const item of items)
       for (const { id, pages } of recipeFor(item).takes) {

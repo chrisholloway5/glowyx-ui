@@ -24,6 +24,8 @@ export async function openUp(
 ): Promise<void> {
   const place = within === undefined ? page.locator("main") : page.locator(VARIANTS).nth(within);
   const trigger = place.locator('[data-slot$="trigger"], button').first();
+  // Some examples open by a key alone, and show nothing before.
+  if ((await trigger.count()) === 0) return;
   if (how === "press") {
     await trigger.click();
     // What opens may come under the pointer, and would look pointed at.

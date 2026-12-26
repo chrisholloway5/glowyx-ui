@@ -40,6 +40,7 @@ const opened: Readonly<Record<string, readonly [Opening, slot: string]>> = {
   menu: ["press", "menu-content"],
   popover: ["press", "popover-content"],
   "preview-card": ["hover", "preview-card-content"],
+  "shortcuts-help": ["press", "shortcuts-help-content"],
   "dialog-host": ["press", "dialog-content"],
   toast: ["press", "toast"],
   "toast-extras": ["press", "toast"],
@@ -49,8 +50,10 @@ const opened: Readonly<Record<string, readonly [Opening, slot: string]>> = {
 
 /** The same for those whose variants are all closed on their page, for they can't be open at once. */
 const openedEach: Readonly<Record<string, readonly [Opening, ...slots: string[]]>> = {
-  "bottom-sheet": ["press", "bottom-sheet-content"],
+  "action-sheet": ["press", "menu-content", "bottom-sheet-content"],
   // Its arrow lies beside it, in the box that places both.
+  "anchored-toast": ["press", "anchored-toast-positioner"],
+  "bottom-sheet": ["press", "bottom-sheet-content"],
   "confirm-popover": ["press", "popover-positioner"],
   "dialog-layout": ["press", "dialog-content"],
   "drawer-layout": ["press", "drawer-content"],
@@ -58,17 +61,31 @@ const openedEach: Readonly<Record<string, readonly [Opening, ...slots: string[]]
   "hover-card": ["press", "hover-card-content"],
   "mobile-nav": ["press", "mobile-nav-content"],
   "responsive-dialog": ["press", "dialog-content", "bottom-sheet-content"],
+  "responsive-popover": ["press", "popover-positioner", "bottom-sheet-content"],
+  "session-timeout": ["press", "alert-dialog-content"],
 };
 /** Each of them is a page of its own to open and to read. */
 const MOST_OPENED = 24;
 
 /** Parts that only show when something is opened, beside the component itself. */
 const parts: Readonly<Record<string, { id: string; name: string; show: string; slot: string }>> = {
+  "avatar-group": {
+    ...{ id: "people", name: "Avatar group people", show: "avatar-group-basic" },
+    slot: "avatar-group-popover-content",
+  },
   "breadcrumbs-menu": {
     ...{ id: "menu", name: "Breadcrumbs menu list", show: "breadcrumbs-menu-fold" },
     slot: "menu-content",
   },
+  "chart-export": {
+    ...{ id: "menu", name: "Chart export menu", show: "chart-export-basic" },
+    slot: "chart-export-menu",
+  },
   combobox: { id: "list", name: "Combobox list", show: "combobox-basic", slot: "combobox-content" },
+  "command-palette": {
+    ...{ id: "panel", name: "Command palette panel", show: "command-palette-basic" },
+    slot: "command-palette-content",
+  },
   "country-select": {
     ...{ id: "list", name: "Country select list", show: "country-select-basic" },
     slot: "combobox-content",
@@ -85,10 +102,26 @@ const parts: Readonly<Record<string, { id: string; name: string; show: string; s
     ...{ id: "calendar", name: "Date range picker calendar", show: "date-range-picker-basic" },
     slot: "date-range-picker-content",
   },
+  "date-time-picker": {
+    ...{ id: "calendar", name: "Date time picker calendar", show: "date-time-picker-basic" },
+    slot: "date-time-picker-content",
+  },
+  "edit-notice": {
+    ...{ id: "conflict", name: "Edit notice conflict", show: "edit-notice-conflict" },
+    slot: "dialog-content",
+  },
   menubar: { id: "menu", name: "Menubar menu", show: "menubar-basic", slot: "menu-content" },
+  "model-picker": {
+    ...{ id: "list", name: "Model picker list", show: "model-picker-basic" },
+    slot: "combobox-content",
+  },
   "month-picker": {
     ...{ id: "months", name: "Month picker months", show: "month-picker-basic" },
     slot: "popover-content",
+  },
+  "navigation-menu": {
+    ...{ id: "panel", name: "Navigation menu panel", show: "navigation-menu-basic" },
+    slot: "navigation-menu-popup",
   },
   "period-picker": {
     ...{ id: "calendar", name: "Period picker calendar", show: "period-picker-dashboard" },
@@ -99,6 +132,10 @@ const parts: Readonly<Record<string, { id: string; name: string; show: string; s
     slot: "combobox-content",
   },
   select: { id: "list", name: "Select list", show: "select-basic", slot: "select-content" },
+  "share-actions": {
+    ...{ id: "menu", name: "Share actions menu", show: "share-actions-menu" },
+    slot: "menu-content",
+  },
   "speed-dial": {
     ...{ id: "actions", name: "Speed dial actions", show: "speed-dial-basic" },
     slot: "speed-dial-content",
@@ -123,7 +160,17 @@ const parts: Readonly<Record<string, { id: string; name: string; show: string; s
     ...{ id: "calendar", name: "Week picker calendar", show: "week-picker-basic" },
     slot: "week-picker-content",
   },
+  "workspace-switcher": {
+    ...{ id: "list", name: "Workspace switcher list", show: "workspace-switcher-basic" },
+    slot: "combobox-content",
+  },
 };
+
+/** Every component that one of the lists above names, and the example that shows its part. */
+export const named: readonly { id: string; show?: string }[] = [
+  ...[opened, openedEach].flatMap((list) => Object.keys(list).map((id) => ({ id }))),
+  ...Object.entries(parts).map(([id, { show }]) => ({ id, show })),
+];
 
 const word = (value: string | number | boolean) => String(value);
 
