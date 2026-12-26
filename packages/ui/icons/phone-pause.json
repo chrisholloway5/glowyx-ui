@@ -1,0 +1,20 @@
+{
+  "id": "phone-pause",
+  "title": "Phone with pause",
+  "category": "calls",
+  "tags": [
+    "call hold",
+    "pause call",
+    "call on hold",
+    "hold call",
+    "suspended call",
+    "pause telephone",
+    "on hold",
+    "wait",
+    "pause"
+  ],
+  "shapes": [
+    { "part": "phone" },
+    { "part": "badge-pause", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

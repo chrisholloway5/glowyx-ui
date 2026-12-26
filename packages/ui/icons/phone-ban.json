@@ -1,0 +1,20 @@
+{
+  "id": "phone-ban",
+  "title": "Phone with stop sign",
+  "category": "calls",
+  "tags": [
+    "call block",
+    "blocked call",
+    "no call",
+    "forbidden call",
+    "not allowed call",
+    "blocked telephone",
+    "reject",
+    "unwanted",
+    "spam"
+  ],
+  "shapes": [
+    { "part": "phone" },
+    { "part": "badge-ban", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

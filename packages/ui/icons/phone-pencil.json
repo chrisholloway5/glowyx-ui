@@ -1,0 +1,17 @@
+{
+  "id": "phone-pencil",
+  "title": "Phone edit",
+  "category": "calls",
+  "tags": [
+    "edit call",
+    "change call",
+    "rename call",
+    "write call",
+    "edit telephone",
+    "change telephone"
+  ],
+  "shapes": [
+    { "part": "phone" },
+    { "part": "badge-pencil", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

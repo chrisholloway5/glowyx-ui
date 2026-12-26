@@ -1,0 +1,17 @@
+{
+  "id": "phone-moon",
+  "title": "Phone with moon",
+  "category": "calls",
+  "tags": [
+    "call at night",
+    "night call",
+    "sleeping call",
+    "call do not disturb",
+    "telephone at night",
+    "night telephone"
+  ],
+  "shapes": [
+    { "part": "phone" },
+    { "part": "badge-moon", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

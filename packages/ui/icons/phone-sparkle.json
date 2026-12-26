@@ -1,0 +1,17 @@
+{
+  "id": "phone-sparkle",
+  "title": "Phone with spark",
+  "category": "calls",
+  "tags": [
+    "call with ai",
+    "generate call",
+    "smart call",
+    "magic call",
+    "telephone with ai",
+    "generate telephone"
+  ],
+  "shapes": [
+    { "part": "phone" },
+    { "part": "badge-sparkle", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

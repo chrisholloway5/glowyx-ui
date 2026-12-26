@@ -1,0 +1,17 @@
+{
+  "id": "phone-eye",
+  "title": "Phone with eye",
+  "category": "calls",
+  "tags": [
+    "view call",
+    "preview call",
+    "watch call",
+    "visible call",
+    "view telephone",
+    "preview telephone"
+  ],
+  "shapes": [
+    { "part": "phone" },
+    { "part": "badge-eye", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

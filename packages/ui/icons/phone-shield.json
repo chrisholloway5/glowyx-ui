@@ -1,0 +1,17 @@
+{
+  "id": "phone-shield",
+  "title": "Phone with shield",
+  "category": "calls",
+  "tags": [
+    "call protection",
+    "safe call",
+    "call security",
+    "insured call",
+    "telephone protection",
+    "safe telephone"
+  ],
+  "shapes": [
+    { "part": "phone" },
+    { "part": "badge-shield", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

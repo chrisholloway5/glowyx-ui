@@ -1,0 +1,20 @@
+{
+  "id": "phone-dollar",
+  "title": "Phone with dollar sign",
+  "category": "calls",
+  "tags": [
+    "cost per minute",
+    "call price",
+    "call cost",
+    "paid call",
+    "call payment",
+    "telephone price",
+    "tariff",
+    "charge",
+    "price"
+  ],
+  "shapes": [
+    { "part": "phone" },
+    { "part": "badge-dollar", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

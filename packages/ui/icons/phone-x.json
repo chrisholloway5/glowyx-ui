@@ -1,0 +1,17 @@
+{
+  "id": "phone-x",
+  "title": "Phone with cross",
+  "category": "calls",
+  "tags": [
+    "delete call",
+    "cancel call",
+    "call failed",
+    "close call",
+    "delete telephone",
+    "cancel telephone"
+  ],
+  "shapes": [
+    { "part": "phone" },
+    { "part": "badge-cross", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}
