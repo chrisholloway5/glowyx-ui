@@ -62,6 +62,8 @@ export function ReturnRequestView({
 }: ReturnRequestViewProps) {
   const labels = { ...ourLabels, ...ownLabels };
   const [found, setFound] = useState<ReturnableOrder>();
+  /** The clock of the visitor, for a page without `now`. */
+  const [opened] = useState(() => Date.now());
   const line = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
     if (found) line.current?.focus();
@@ -120,7 +122,7 @@ export function ReturnRequestView({
           {...steps}
           {...{ order, timeZone, locale, labels, headingLevel }}
           back={back}
-          now={now ?? Date.now()}
+          now={now ?? opened}
         />
       )}
     </>

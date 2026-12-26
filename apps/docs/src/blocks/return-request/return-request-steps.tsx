@@ -175,12 +175,12 @@ export function ReturnRequestSteps({
     wait: 200,
   });
   const { found, restore } = draft;
-  // biome-ignore lint/correctness/useExhaustiveDependencies: once, as it is found
   useEffect(() => {
     if (!found) return;
+    // eslint-disable-next-line -- only an effect can read the browser's store
     setEntered({ ...nothing, ...restore() });
     setRestored(true);
-  }, [found]);
+  }, [found, restore]);
 
   const money = (amount: string) => formatMoney(amount, { currency, locale });
   const day = (date: string) =>
@@ -357,7 +357,12 @@ export function ReturnRequestSteps({
           <WizardTitle headingLevel={level} className="mb-5" />
           <ReturnsPicker
             items={items}
-            value={entered.goods.map(({ photos: _, ...line }) => line)}
+            value={entered.goods.map(({ id, quantity, reason, note }) => ({
+              id,
+              quantity,
+              reason,
+              note,
+            }))}
             onValueChange={(goods) => {
               setCorrected(undefined);
               change({ goods, id: null });
