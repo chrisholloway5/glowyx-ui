@@ -19,6 +19,7 @@ import alertItem from "../content/items/alert.ts";
 import alertActionsItem from "../content/items/alert-actions.ts";
 import alertDialogItem from "../content/items/alert-dialog.ts";
 import analyticsDashboardItem from "../content/items/analytics-dashboard.ts";
+import angleSliderItem from "../content/items/angle-slider.ts";
 import animatedHealthItem from "../content/items/animated-health.ts";
 import animatedIconItem from "../content/items/animated-icon.ts";
 import animatedListItem from "../content/items/animated-list.ts";
@@ -260,6 +261,7 @@ import effectNumbersItem from "../content/items/effect-numbers.ts";
 import effectShadowsItem from "../content/items/effect-shadows.ts";
 import emailFieldItem from "../content/items/email-field.ts";
 import emailFieldSuggestItem from "../content/items/email-field-suggest.ts";
+import emojiEnItem from "../content/items/emoji-en.ts";
 import emptyStateItem from "../content/items/empty-state.ts";
 import emptyStateAnnouncerItem from "../content/items/empty-state-announcer.ts";
 import errorBoundaryItem from "../content/items/error-boundary.ts";
@@ -290,6 +292,7 @@ import findTextItem from "../content/items/find-text.ts";
 import fitTextItem from "../content/items/fit-text.ts";
 import flipCardItem from "../content/items/flip-card.ts";
 import floatingCardItem from "../content/items/floating-card.ts";
+import floatingLabelItem from "../content/items/floating-label.ts";
 import focusAfterMenuItem from "../content/items/focus-after-menu.ts";
 import fontAbrilFatfaceItem from "../content/items/font-abril-fatface.ts";
 import fontAlfaSlabOneItem from "../content/items/font-alfa-slab-one.ts";
@@ -800,6 +803,8 @@ import speedDialItem from "../content/items/speed-dial.ts";
 import sphereItem from "../content/items/sphere.ts";
 import spinnerItem from "../content/items/spinner.ts";
 import splitButtonItem from "../content/items/split-button.ts";
+import splitInputItem from "../content/items/split-input.ts";
+import splitInputMathItem from "../content/items/split-input-math.ts";
 import splitLayoutItem from "../content/items/split-layout.ts";
 import splitTextItem from "../content/items/split-text.ts";
 import spotlightCardItem from "../content/items/spotlight-card.ts";
@@ -1073,6 +1078,7 @@ import zoomControlsItem from "../content/items/zoom-controls.ts";
 
 /** Every piece, in the order of every list. For server code and tests: a page that sends it to the browser sends everything. */
 export const items = listOf(
+  angleSliderItem,
   autocompleteItem,
   buttonItem,
   buttonGroupItem,
@@ -1097,6 +1103,7 @@ export const items = listOf(
   fieldItem,
   fieldTriggerItem,
   fileUploadItem,
+  floatingLabelItem,
   formItem,
   formLayoutItem,
   iconButtonItem,
@@ -1138,6 +1145,7 @@ export const items = listOf(
   sliderScaleItem,
   spamTrapItem,
   splitButtonItem,
+  splitInputItem,
   switchItem,
   tagsInputItem,
   textareaItem,
@@ -1904,6 +1912,7 @@ export const items = listOf(
   editableChartValuesItem,
   effectNumbersItem,
   emailFieldSuggestItem,
+  emojiEnItem,
   emptyStateAnnouncerItem,
   eventLayoutItem,
   expandingCardFlightItem,
@@ -2054,6 +2063,7 @@ export const items = listOf(
   slugifyItem,
   smallMultiplesDataItem,
   sphereItem,
+  splitInputMathItem,
   springItem,
   statFigureItem,
   stateIconItem,

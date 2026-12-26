@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->442 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->102 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->445 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->102 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -10,7 +10,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 <!-- sync:contents -->
 
-[Forms and inputs](#forms-and-inputs) (72) ·
+[Forms and inputs](#forms-and-inputs) (75) ·
 [Dates and times](#dates-and-times) (21) ·
 [Data display](#data-display) (33) ·
 [Media](#media) (26) ·
@@ -39,6 +39,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 | Name | What it is |
 |---|---|
+| [Angle Slider](https://glowyx-ui.com/docs/components/angle-slider/) | Turns a dial to choose an angle, or a value on a knob. |
 | [Autocomplete](https://glowyx-ui.com/docs/components/autocomplete/) | A text input that suggests as you type, but accepts anything you write. |
 | [Button](https://glowyx-ui.com/docs/components/button/) | A button in six variants, three heights and four icon sizes, with a loading state that keeps focus and its name. |
 | [Button Group](https://glowyx-ui.com/docs/components/button-group/) | Joins buttons, inputs and selects that act together into one shape. |
@@ -63,6 +64,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Field](https://glowyx-ui.com/docs/components/field/) | Wires a control to its label, description and error message, and groups controls in a fieldset. |
 | [Field Trigger](https://glowyx-ui.com/docs/components/field-trigger/) | The closed look of a select for any popup: a table, a tree, a map or your own list. |
 | [File Upload](https://glowyx-ui.com/docs/components/file-upload/) | Chooses files by button, drop or paste, checks them and shows how each upload goes. |
+| [Floating Label](https://glowyx-ui.com/docs/components/floating-label/) | A field with its label inside the frame, that moves up and stays readable. |
 | [Form](https://glowyx-ui.com/docs/components/form/) | A form that shows the error of every wrong field on submit and focuses the first. |
 | [Form Layout](https://glowyx-ui.com/docs/components/form-layout/) | Sections, columns and action rows that keep long forms easy to read. |
 | [Icon Button](https://glowyx-ui.com/docs/components/icon-button/) | A button with only an icon, that always has a name and shows it in a tooltip. |
@@ -104,6 +106,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Slider Scale](https://glowyx-ui.com/docs/components/slider-scale/) | Adds marks, labels, a value bubble and a number field to a slider. |
 | [Spam Trap](https://glowyx-ui.com/docs/components/spam-trap/) | Keeps simple robots out of a form without a puzzle for people. |
 | [Split Button](https://glowyx-ui.com/docs/components/split-button/) | A main action with a second button that opens the other ways to do it. |
+| [Split Input](https://glowyx-ui.com/docs/components/split-input/) | Shares 100 percent, or any total, between several lines, and says what is left. |
 | [Switch](https://glowyx-ui.com/docs/components/switch/) | An on/off control for settings that take effect at once. |
 | [Tags Input](https://glowyx-ui.com/docs/components/tags-input/) | Turns typed or pasted words into tags: labels, keywords, e-mail addresses. |
 | [Textarea](https://glowyx-ui.com/docs/components/textarea/) | A multi-line text field that can grow with its content. |

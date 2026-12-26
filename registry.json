@@ -4,6 +4,18 @@
   "homepage": "https://glowyx-ui.com",
   "items": [
     {
+      "name": "angle-slider",
+      "type": "registry:ui",
+      "title": "Angle Slider",
+      "description": "Turns a dial to choose an angle, or a value on a knob.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/angle-slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "autocomplete",
       "type": "registry:ui",
       "title": "Autocomplete",
@@ -287,6 +299,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/file-upload.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "floating-label",
+      "type": "registry:ui",
+      "title": "Floating Label",
+      "description": "A field with its label inside the frame, that moves up and stays readable.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/floating-label.tsx",
           "type": "registry:ui"
         }
       ]
@@ -780,6 +804,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/split-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "split-input",
+      "type": "registry:ui",
+      "title": "Split Input",
+      "description": "Shares 100 percent, or any total, between several lines, and says what is left.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/split-input.tsx",
           "type": "registry:ui"
         }
       ]
@@ -10593,6 +10629,18 @@
       ]
     },
     {
+      "name": "emoji-en",
+      "type": "registry:lib",
+      "title": "Emoji Names",
+      "description": "English names, other words and groups of all emoji, loaded only when needed.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/emoji-en.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "empty-state-announcer",
       "type": "registry:component",
       "title": "Empty State Announcer",
@@ -12388,6 +12436,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/sphere.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "split-input-math",
+      "type": "registry:lib",
+      "title": "Split Input Math",
+      "description": "Shares a total between several in whole steps, without losing any of it.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/split-input-math.ts",
           "type": "registry:lib"
         }
       ]

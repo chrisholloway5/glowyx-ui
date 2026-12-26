@@ -65,6 +65,10 @@
       "types": "./dist/components/ui/alert-dialog.d.ts",
       "default": "./dist/components/ui/alert-dialog.js"
     },
+    "./angle-slider": {
+      "types": "./dist/components/ui/angle-slider.d.ts",
+      "default": "./dist/components/ui/angle-slider.js"
+    },
     "./animated-health": {
       "types": "./dist/components/icons/animated-health.d.ts",
       "default": "./dist/components/icons/animated-health.js"
@@ -832,6 +836,10 @@
     "./floating-card": {
       "types": "./dist/components/ui/floating-card.d.ts",
       "default": "./dist/components/ui/floating-card.js"
+    },
+    "./floating-label": {
+      "types": "./dist/components/ui/floating-label.d.ts",
+      "default": "./dist/components/ui/floating-label.js"
     },
     "./font-fallbacks": {
       "types": "./dist/lib/font-fallbacks.d.ts",
@@ -1856,6 +1864,14 @@
     "./split-button": {
       "types": "./dist/components/ui/split-button.d.ts",
       "default": "./dist/components/ui/split-button.js"
+    },
+    "./split-input": {
+      "types": "./dist/components/ui/split-input.d.ts",
+      "default": "./dist/components/ui/split-input.js"
+    },
+    "./split-input-math": {
+      "types": "./dist/lib/split-input-math.d.ts",
+      "default": "./dist/lib/split-input-math.js"
     },
     "./split-layout": {
       "types": "./dist/components/ui/split-layout.d.ts",

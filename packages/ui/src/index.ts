@@ -1002,6 +1002,18 @@ export {
   type AlertDialogTriggerProps,
 } from "./components/ui/alert-dialog.js";
 export {
+  AngleSlider,
+  type AngleSliderChangeDetails,
+  AngleSliderMark,
+  type AngleSliderMarkOwnProps,
+  type AngleSliderMarkProps,
+  type AngleSliderOwnProps,
+  type AngleSliderProps,
+  AngleSliderValue,
+  type AngleSliderValueOwnProps,
+  type AngleSliderValueProps,
+} from "./components/ui/angle-slider.js";
+export {
   AppShell,
   AppShellBody,
   type AppShellBodyProps,
@@ -2199,6 +2211,14 @@ export {
   FloatingCardTitle,
   type FloatingCardTitleProps,
 } from "./components/ui/floating-card.js";
+export {
+  FloatingField,
+  type FloatingFieldOwnProps,
+  type FloatingFieldProps,
+  FloatingLabel,
+  type FloatingLabelOwnProps,
+  type FloatingLabelProps,
+} from "./components/ui/floating-label.js";
 export { Form, type FormProps } from "./components/ui/form.js";
 export {
   FieldMark,
@@ -4151,6 +4171,15 @@ export {
   type SplitButtonTriggerProps,
 } from "./components/ui/split-button.js";
 export {
+  SplitInput,
+  type SplitInputChangeDetails,
+  type SplitInputItem,
+  type SplitInputLabels,
+  type SplitInputOwnProps,
+  type SplitInputProps,
+  type SplitInputValue,
+} from "./components/ui/split-input.js";
+export {
   SplitLayout,
   SplitLayoutAside,
   type SplitLayoutAsideOwnProps,
@@ -5901,6 +5930,7 @@ export type {
 } from "./lib/sequence-diagram-rows.js";
 export type { SliderScale } from "./lib/slider-math.js";
 export { type SlugifyOptions, slugify } from "./lib/slugify.js";
+export { splitEvenly } from "./lib/split-input-math.js";
 export {
   iconSizes,
   iconWeights,

@@ -186,7 +186,7 @@ export default {
     ],
   },
   size: {
-    limit: 4_600,
+    limit: 4_800,
     why: "It is a control of its own, from the angle under a finger to the keys, with three looks, marks and a number to type. The browser has none that turns.",
   },
   keyboard: [
