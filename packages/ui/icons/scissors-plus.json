@@ -1,0 +1,7 @@
+{
+  "id": "scissors-plus",
+  "title": "Scissors with plus",
+  "category": "design",
+  "tags": ["add cut", "new cut", "create cut", "extra cut", "add haircut", "new haircut"],
+  "shapes": [{ "part": "scissors-beside" }, { "part": "badge-plus" }]
+}
