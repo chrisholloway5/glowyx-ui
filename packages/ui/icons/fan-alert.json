@@ -1,0 +1,14 @@
+{
+  "id": "fan-alert",
+  "title": "Fan with alert",
+  "category": "appliances",
+  "tags": [
+    "fan warning",
+    "fan problem",
+    "fan error",
+    "check fan",
+    "ventilation warning",
+    "ventilation problem"
+  ],
+  "shapes": [{ "part": "fan-beside" }, { "part": "badge-alert" }]
+}

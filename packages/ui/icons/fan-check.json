@@ -1,0 +1,14 @@
+{
+  "id": "fan-check",
+  "title": "Fan with check",
+  "category": "appliances",
+  "tags": [
+    "fan done",
+    "approved fan",
+    "confirmed fan",
+    "fan complete",
+    "ventilation done",
+    "approved ventilation"
+  ],
+  "shapes": [{ "part": "fan-beside" }, { "part": "badge-check" }]
+}

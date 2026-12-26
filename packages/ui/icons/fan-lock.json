@@ -1,0 +1,14 @@
+{
+  "id": "fan-lock",
+  "title": "Fan with lock",
+  "category": "appliances",
+  "tags": [
+    "private fan",
+    "locked fan",
+    "protected fan",
+    "secure fan",
+    "private ventilation",
+    "locked ventilation"
+  ],
+  "shapes": [{ "part": "fan-beside" }, { "part": "badge-lock" }]
+}

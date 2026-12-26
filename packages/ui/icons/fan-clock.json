@@ -1,0 +1,14 @@
+{
+  "id": "fan-clock",
+  "title": "Fan with clock",
+  "category": "appliances",
+  "tags": [
+    "fan history",
+    "recent fan",
+    "scheduled fan",
+    "fan time",
+    "ventilation history",
+    "recent ventilation"
+  ],
+  "shapes": [{ "part": "fan-beside" }, { "part": "badge-clock" }]
+}

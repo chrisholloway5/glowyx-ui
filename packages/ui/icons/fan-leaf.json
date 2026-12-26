@@ -1,0 +1,14 @@
+{
+  "id": "fan-leaf",
+  "title": "Fan with leaf",
+  "category": "appliances",
+  "tags": [
+    "green fan",
+    "eco fan",
+    "sustainable fan",
+    "natural fan",
+    "green ventilation",
+    "eco ventilation"
+  ],
+  "shapes": [{ "part": "fan-beside" }, { "part": "badge-leaf" }]
+}
