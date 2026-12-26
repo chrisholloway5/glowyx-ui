@@ -156,6 +156,30 @@ describe("the whole set", () => {
     ]);
   });
 
+  it("compares the members of a family by their badges, not by the thing they share", async () => {
+    const thing = { part: "mail" };
+    copy("file-plus", {
+      id: "mail-heart",
+      title: "One",
+      shapes: [thing, { part: "badge-heart" }],
+    });
+    copy("file-plus", {
+      id: "mail-shield",
+      title: "Two",
+      shapes: [thing, { part: "badge-shield" }],
+    });
+    expect((await look()).mends).toEqual([]);
+    // The same badge on the same thing stays a double, and so does a badge that only looks like it.
+    const badge = join(folder, "parts", "badge-shield.json");
+    writeFileSync(join(folder, "parts", "badge-ward.json"), readFileSync(badge, "utf8"));
+    copy("file-plus", {
+      id: "mail-ward",
+      title: "Three",
+      shapes: [thing, { part: "badge-ward" }],
+    });
+    expect((await look()).mends).toEqual(["mail-shield: double", "mail-ward: double"]);
+  });
+
   it("looks again at what has changed alone, and compares it with all others", async () => {
     expect((await look()).fresh).toHaveLength(4);
     expect((await look()).fresh).toEqual([]);
@@ -197,5 +221,5 @@ it("compares only pictures with as much ink, and still finds every pair", async 
   const quick = [...alike(prints, 0.3)].flatMap(([id, others]) => others.map((o) => `${id} ${o}`));
   expect(slow.length).toBeGreaterThan(20);
   expect(quick.sort()).toEqual(slow.sort());
-  expect(doubles(all).size).toBe(0);
+  expect((await doubles(all)).size).toBe(0);
 });
