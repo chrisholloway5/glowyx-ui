@@ -19,7 +19,7 @@ const variant = (name: string, declaration: string) =>
 // A transition and not keyframes: turned round on the way, it goes back from where it is.
 const styles = [
   // All four on every root, or one inside another would take over how the outer one moves.
-  `${root}{${set("x", "0px")};${set("y", "0px")};${set("size", "1")};${set("filter", "none")};`,
+  `${root}{${set("x", "0px")};${set("y", "0px")};${set("size", "1")};${set("haze", "none")};`,
   `transition:opacity ${v("time")} cubic-bezier(.2,.8,.2,1) ${v("delay")};`,
   "transition-property:opacity,translate,scale,filter}",
   variant("rise", set("y", "8px")),
@@ -27,11 +27,11 @@ const styles = [
   variant("zoom", set("size", ".96")),
   variant("slide", set("x", "-8px")),
   `${root}[data-variant=slide]${rtl}{${set("x", "8px")}}`,
-  variant("blur", set("filter", "blur(6px)")),
-  `${root}[data-starting-style]{opacity:0;translate:${v("x")} ${v("y")};scale:${v("size")};filter:${v("filter")}}`,
+  variant("blur", set("haze", "blur(6px)")),
+  `${root}[data-starting-style]{opacity:0;translate:${v("x")} ${v("y")};scale:${v("size")};filter:${v("haze")}}`,
   // Nobody waits to see something go: a shorter time, and half the way.
   `${root}[data-ending-style]{opacity:0;translate:calc(${v("x")}/2) calc(${v("y")}/2);scale:calc((1 + ${v("size")})/2);`,
-  `filter:${v("filter")};transition-duration:calc(${v("time")}*.75);transition-timing-function:ease-in;transition-delay:0s;pointer-events:none}`,
+  `filter:${v("haze")};transition-duration:calc(${v("time")}*.75);transition-timing-function:ease-in;transition-delay:0s;pointer-events:none}`,
   `${root}[hidden]{display:none!important}`,
   "@media (prefers-reduced-motion:reduce){",
   `${root}{transition-property:opacity;transition-duration:min(.1s,${v("time")})}`,

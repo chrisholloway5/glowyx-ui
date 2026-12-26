@@ -14,6 +14,8 @@ import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { safeSeconds, within } from "../../lib/effect-numbers.js";
 import { cobalt, sun } from "../../lib/glow.js";
 
+// Physical sides: left-0. The band is moved from there in pixels, in either direction of writing.
+
 /** What answers a pointer as one thing, however deep in it the light lies. */
 const control = "a,button,summary,[role=button]";
 
