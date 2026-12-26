@@ -126,6 +126,13 @@ export async function buildTemplate(id: string): Promise<string> {
   await run("node_modules/next/dist/bin/next", ["build"], folder, {
     NEXT_PUBLIC_BASE_PATH: pathOf(id),
   });
+  // Next adds what it misses there, and would also change the file of whoever begins with the template.
+  const [own, now] = [join(repo, folderOf(id)), folder].map((place) =>
+    readFileSync(join(place, "tsconfig.json"), "utf8"),
+  );
+  if (own !== now) {
+    throw new Error(`Next has changed the tsconfig.json of ${id}. The one in base/ needs:\n${now}`);
+  }
   const out = join(folder, "out");
   for (const name of NOT_BELOW_A_PATH) rmSync(join(out, name), { force: true });
   for (const path of readdirSync(out, { recursive: true, encoding: "utf8" })) {
