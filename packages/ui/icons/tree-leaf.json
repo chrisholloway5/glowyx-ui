@@ -1,0 +1,14 @@
+{
+  "id": "tree-leaf",
+  "title": "Tree with leaf",
+  "category": "plants",
+  "tags": [
+    "green tree",
+    "eco tree",
+    "sustainable tree",
+    "natural tree",
+    "green forest",
+    "eco forest"
+  ],
+  "shapes": [{ "part": "tree" }, { "part": "badge-leaf" }]
+}

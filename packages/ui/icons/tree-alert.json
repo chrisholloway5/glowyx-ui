@@ -1,0 +1,14 @@
+{
+  "id": "tree-alert",
+  "title": "Tree with alert",
+  "category": "plants",
+  "tags": [
+    "tree warning",
+    "tree problem",
+    "tree error",
+    "check tree",
+    "forest warning",
+    "forest problem"
+  ],
+  "shapes": [{ "part": "tree" }, { "part": "badge-alert" }]
+}

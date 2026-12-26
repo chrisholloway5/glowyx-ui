@@ -1,0 +1,14 @@
+{
+  "id": "tree-home",
+  "title": "Tree with house",
+  "category": "plants",
+  "tags": [
+    "home tree",
+    "tree at home",
+    "household tree",
+    "house tree",
+    "home forest",
+    "forest at home"
+  ],
+  "shapes": [{ "part": "tree" }, { "part": "badge-home" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "tree-heart",
+  "title": "Tree with heart",
+  "category": "plants",
+  "tags": [
+    "loved tree",
+    "liked tree",
+    "tree wishlist",
+    "health tree",
+    "loved forest",
+    "liked forest"
+  ],
+  "shapes": [{ "part": "tree" }, { "part": "badge-heart" }]
+}

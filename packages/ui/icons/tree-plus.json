@@ -1,0 +1,7 @@
+{
+  "id": "tree-plus",
+  "title": "Tree with plus",
+  "category": "plants",
+  "tags": ["add tree", "new tree", "create tree", "extra tree", "add forest", "new forest"],
+  "shapes": [{ "part": "tree" }, { "part": "badge-plus" }]
+}
