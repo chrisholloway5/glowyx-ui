@@ -173,7 +173,7 @@ export default {
     {
       id: "judged",
       title: "What it goes by",
-      text: "A capital, a digit and a sign don't make a password strong: `Password1!` is among the first to be tried. So there is one rule, the length, and the level comes from how one would guess: some 200 common words, also written as `p4$$w0rd`, repeats, rows of letters and keys, dates, and the words of `context`. It takes no request and about 2 KB.",
+      text: "A capital, a digit and a sign don't make a password strong: `Password1!` is among the first to be tried. So there is one rule, the length, and the level comes from how one would guess: some 200 common words, also written as `p4$$w0rd`, repeats, rows of letters and keys, dates, and the words of `context`. It takes no request and about 3 KB.",
     },
     {
       id: "validate",
