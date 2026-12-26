@@ -550,6 +550,19 @@ describe("when something is in the way", () => {
     expect(rest).toMatchObject({ stopped: false, components: 2, drawn: 1 });
   });
 
+  it("rests between the icons of a large category, where it can be stopped too", async () => {
+    const many = Array.from({ length: 90 }, (_, at) => icon(`square-${at}`));
+    const kit = smallKit({ iconSets: { shapes: many } });
+    const standIn = makeStandIn();
+    let rests = 0;
+    const report = await makeKit(standIn.figma, sourceOf(kit), all, async (what) => {
+      if (what.startsWith("Icons")) rests += 1;
+      return rests < 3;
+    });
+    expect(report).toMatchObject({ stopped: true, icons: 80, drawn: 80, components: 0 });
+    expect(await run(standIn, kit)).toMatchObject({ stopped: false, icons: 90 });
+  });
+
   it("names a component that fails and makes the others", async () => {
     const kit = smallKit();
     const parts = { button: kit.parts.button } as Kit["parts"];

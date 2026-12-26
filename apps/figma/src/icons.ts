@@ -49,18 +49,22 @@ function draw(
   }
 }
 
-/** Makes the icons of one category in a section of their own. Says how many were drawn. */
-export function makeIcons(
+/** Figma stands still while a plugin draws, so it gets a rest after so many icons. */
+export const ICONS_AT_ONCE = 40;
+
+/** Makes the icons of one category in a section of their own. Says how many it came to, and how many it drew. */
+export async function makeIcons(
   figma: Figma,
   supply: Supply,
   ground: Ground,
-  category: { id: string; title: string },
+  { id, title }: { id: string; title: string },
   icons: readonly KitIcon[],
-): number {
-  const { id, title } = category;
+  next: () => Promise<boolean>,
+): Promise<{ done: number; drawn: number }> {
   const section = ground.section(ground.home("icons"), `section:icons:${id}`, title);
   let drawn = 0;
   for (const [at, icon] of icons.entries()) {
+    if (at % ICONS_AT_ONCE === 0 && !(await next())) return { done: at, drawn };
     const key = `icon:${icon.id}`;
     const before = ground.made.get(key) as ComponentSetNode | undefined;
     const print = icon.print;
@@ -104,5 +108,5 @@ export function makeIcons(
     128 + columns * (iconSetWidth + GAP) - GAP,
     128 + rows * (iconSetHeight + GAP) - GAP,
   );
-  return drawn;
+  return { done: icons.length, drawn };
 }

@@ -7,7 +7,7 @@ import type { Figma, FrameNode, SceneNode, Variable } from "./api.ts";
 import { Pen } from "./draw.ts";
 import { Fonts } from "./fonts.ts";
 import { Ground, stack } from "./ground.ts";
-import { makeIcons } from "./icons.ts";
+import { ICONS_AT_ONCE, makeIcons } from "./icons.ts";
 import type { KitHead, KitIcon, KitPart, KitSet, KitVariable } from "./kit.ts";
 import { byMark, mark, printOf, setPrint } from "./marks.ts";
 import type { Light, Supply } from "./paint.ts";
@@ -112,7 +112,10 @@ export async function makeKit(
     .filter(({ components }) => components.length > 0);
   const works =
     3 +
-    (wish.icons ? head.icons.length : 0) +
+    (wish.icons ? head.icons : []).reduce(
+      (sum, { count }) => sum + Math.ceil(count / ICONS_AT_ONCE),
+      0,
+    ) +
     wanted.reduce((sum, { components }) => sum + components.length, 0);
   let done = 0;
   const next = async (what: string) => {
@@ -147,12 +150,14 @@ export async function makeKit(
   await makeStart(figma, ground, head, modes, pen);
 
   for (const category of wish.icons ? head.icons : []) {
-    if (!(await next(`Icons: ${category.title}`))) return report;
     const icons = await source.icons(category.id);
-    const drawn = makeIcons(figma, shelf, ground, category, icons);
-    report.icons += icons.length;
+    const { done, drawn } = await makeIcons(figma, shelf, ground, category, icons, () =>
+      next(`Icons: ${category.title}`),
+    );
+    report.icons += done;
     report.drawn += drawn;
-    report.kept += icons.length - drawn;
+    report.kept += done - drawn;
+    if (report.stopped) return report;
   }
 
   for (const { id, title, components } of wanted) {
