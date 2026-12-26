@@ -266,6 +266,12 @@ describe("tidyText", () => {
     tidyText(text, { locale: "en", keepLast: true });
     expect(performance.now() - began).toBeLessThan(1500);
   });
+
+  it.each(["'", `"'`])("is quick with a long row of %s", (quotes) => {
+    const began = performance.now();
+    tidyText(`${quotes.repeat(60_000 / quotes.length)}(<b>`, { locale: "en" });
+    expect(performance.now() - began).toBeLessThan(1500);
+  });
 });
 
 describe("noOrphan", () => {

@@ -138,10 +138,15 @@ function curl(text: string, { marks, space, cut }: Rules): string {
     rule.lastIndex = at;
     return rule.test(text);
   };
+  /** The row of quotes that was looked at last: from its first to behind its last. */
+  let row = [0, 0] as [from: number, to: number];
   const isEnd = (at: number) => {
-    // In a row of quotes, what follows the last one decides.
+    // In a row of quotes, what follows the last one decides. What is known of the row isn't gone through again.
     let next = at + 1;
-    while (text[next] === '"' || text[next] === "'") next++;
+    while (text[next] === '"' || text[next] === "'") {
+      next = row[0] <= next && next < row[1] ? row[1] : next + 1;
+    }
+    row = [row[1] === next ? Math.min(at, row[0]) : at, next];
     return next >= text.length || after.test(text[next] ?? "");
   };
   const couldClose = (at: number) =>
