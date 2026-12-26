@@ -243,7 +243,11 @@ export default {
       action: "Choose another option, where one can be chosen. Nothing is sent.",
     },
     { keys: "Space", action: "Chooses an option, or ticks one of several." },
-    { keys: "Enter", action: "In the text field: goes on to the next question, or sends." },
+    {
+      keys: "Enter",
+      action:
+        "In the text field: goes on to the next question, or sends. With another option chosen, it chooses the words first.",
+    },
     { keys: "Shift + Enter", action: "In the text field: makes a new line." },
   ],
   accessibility:

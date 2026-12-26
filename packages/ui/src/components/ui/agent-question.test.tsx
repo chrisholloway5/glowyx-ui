@@ -1,6 +1,7 @@
 import { act, render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
+import { createPortal } from "react-dom";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
@@ -108,6 +109,43 @@ describe("AgentQuestion", () => {
       region: { values: [], other: "In Porto" },
     });
     expect(screen.getByText("In Porto")).toBeVisible();
+  });
+
+  it("keeps own words that it began with when another option is chosen", async () => {
+    render(<One defaultValue={{ region: { values: [], other: "In Porto" } }} />);
+    await userEvent.click(radio("Dublin"));
+    expect(other()).toHaveValue("In Porto");
+  });
+
+  it("doesn't send another option from a field with words in it", async () => {
+    const onAnswer = vi.fn();
+    render(<One onAnswer={onAnswer} />);
+    await userEvent.type(other(), "In Porto");
+    await userEvent.click(radio("Dublin"));
+    act(() => other().focus());
+    await userEvent.keyboard("{Enter}");
+    expect(onAnswer).not.toHaveBeenCalled();
+    expect(radio("Something else")).toBeChecked();
+    await userEvent.click(radio("Dublin"));
+    // A press into the field means it, as a press beside it does.
+    await userEvent.click(other());
+    expect(radio("Something else")).toBeChecked();
+    await userEvent.keyboard("{Enter}");
+    expect(onAnswer).toHaveBeenCalledExactlyOnceWith({
+      region: { values: [], other: "In Porto" },
+    });
+  });
+
+  it("doesn't submit a form that its dialog was opened from", async () => {
+    const onSubmit = vi.fn();
+    const onAnswer = vi.fn();
+    render(
+      <form onSubmit={onSubmit}>{createPortal(<One onAnswer={onAnswer} />, document.body)}</form>,
+    );
+    await userEvent.click(radio("Dublin"));
+    await press("Send");
+    expect(onAnswer).toHaveBeenCalledOnce();
+    expect(onSubmit).not.toHaveBeenCalled();
   });
 
   it("says what is missing and goes there", async () => {

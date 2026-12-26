@@ -414,6 +414,8 @@ function Frame({
                 // A form in a dialog that an option opened bubbles up to here, in React.
                 if (event.target !== event.currentTarget) return;
                 event.preventDefault();
+                // React hands it on to a form around a dialog that this stands in.
+                event.stopPropagation();
                 goOn(answers);
               }}
             >
@@ -510,6 +512,8 @@ export const AgentQuestionItem = forwardRef<HTMLElement, AgentQuestionItemProps>
 
     const choose = (values: readonly string[]) => {
       const isOther = values.includes(OTHER);
+      // Those it began with, too.
+      setKept(text);
       question.answer(
         name,
         { values: values.filter((value) => value !== OTHER), other: isOther ? text : null },
@@ -712,7 +716,7 @@ export interface AgentQuestionOtherProps extends Pick<ChoiceCardOwnProps, "class
 }
 
 /**
- * An answer in one's own words. Writing chooses it, and the words stay when another option is chosen.
+ * An answer in one's own words. A press into the field or writing chooses it, and the words stay when another option is chosen.
  * The ref is that of the text field, which grows with its text.
  */
 export const AgentQuestionOther = forwardRef<HTMLTextAreaElement, AgentQuestionOtherProps>(
@@ -759,12 +763,17 @@ export const AgentQuestionOther = forwardRef<HTMLTextAreaElement, AgentQuestionO
               "resize-none overflow-hidden bg-transparent text-foreground focus-visible:outline-hidden placeholder:text-muted-foreground",
             )}
             onChange={(event) => write(event.currentTarget.value)}
+            onClick={() => {
+              if (answer.other === null) write(text);
+            }}
             onKeyDown={(event: KeyboardEvent<HTMLTextAreaElement>) => {
               // At the end of the text an arrow key would go on to the next option and choose it.
               if (/^(Arrow|Home|End)/.test(event.key)) event.stopPropagation();
               if (!isSubmitKey(event)) return;
               event.preventDefault();
-              event.currentTarget.form?.requestSubmit();
+              // Or what is chosen would be sent, and not the words that somebody is looking at.
+              if (answer.other === null && text.trim()) write(text);
+              else event.currentTarget.form?.requestSubmit();
             }}
           />
         </ChoiceCardDescription>
