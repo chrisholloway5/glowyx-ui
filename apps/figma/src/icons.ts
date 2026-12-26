@@ -73,11 +73,13 @@ export async function makeIcons(
       drawn += 1;
       const old = byMark(before?.children ?? []);
       const nodes = iconStyles.map((style, place): ComponentNode => {
-        const node = (old.get(`variant:${style}`) ?? figma.createComponent()) as ComponentNode;
-        draw(figma, supply, node, icon.styles[style]);
+        const known = old.get(`variant:${style}`) as ComponentNode | undefined;
+        const node = known ?? figma.createComponent();
         node.name = `style=${style}`;
+        // Figma puts it on the page that is open, and makes a set only of what is on the set's own page.
+        if (!known) (before ?? section).appendChild(node);
+        draw(figma, supply, node, icon.styles[style]);
         mark(node, `variant:${style}`);
-        if (before && !old.has(`variant:${style}`)) before.appendChild(node);
         node.x = PAD + place * PER_STYLE;
         node.y = PAD;
         return node;

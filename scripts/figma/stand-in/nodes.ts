@@ -70,6 +70,13 @@ export class Marked {
 
 export type AnyParent = StandInPage | StandInSection | StandInFrame;
 
+/** The page that a layer is on, or null for one that is on none. */
+export function pageOf(node: AnyParent | StandInNode): StandInPage | null {
+  let at: AnyParent | StandInNode | null = node;
+  while (at && at.type !== "PAGE") at = (at as StandInNode).parent;
+  return at as StandInPage | null;
+}
+
 /** Whether a layer is in a component, or is one. */
 const inComponent = (node: AnyParent | null): boolean => {
   for (

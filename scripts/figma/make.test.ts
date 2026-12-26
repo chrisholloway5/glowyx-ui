@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 import type { SolidPaint } from "../../apps/figma/src/api.ts";
-import type { Kit, KitFrame, KitNode, KitPart, KitVariable } from "../../apps/figma/src/kit.ts";
+import type {
+  Kit,
+  KitFrame,
+  KitNode,
+  KitPart,
+  KitVariable,
+  KitVariant,
+} from "../../apps/figma/src/kit.ts";
 import { makeKit, type Wish } from "../../apps/figma/src/make.ts";
 import { markOf } from "../../apps/figma/src/marks.ts";
 import { sourceOf } from "./gather.ts";
@@ -569,6 +576,44 @@ describe("when something is in the way", () => {
     const { report } = await made({}, smallKit({ parts }));
     expect(report.components).toBe(1);
     expect(report.notes).toEqual([expect.stringMatching(/^card could not be made: /)]);
+  });
+
+  it("leaves nothing behind of a component whose drawing fails, and makes it in the next run", async () => {
+    const kit = smallKit();
+    const [first, ...rest] = buttonSet().variants as [KitVariant, ...KitVariant[]];
+    const broken: KitNode = {
+      ...{ kind: "vector", name: "shape", x: 0, y: 0, width: 10, height: 10 },
+      ...{ across: "FIXED", down: "FIXED", paths: [{ data: "H 10", rule: "NONZERO" }] },
+    };
+    const bad = variant(rest.at(-1)?.values ?? {}, button([broken]));
+    const parts = {
+      ...kit.parts,
+      button: {
+        ...kit.parts.button,
+        component: {
+          ...kit.parts.button?.component,
+          sets: [buttonSet({ variants: [first, ...rest.slice(0, -1), bad] })],
+        },
+      },
+    } as Kit["parts"];
+    const standIn = makeStandIn();
+    const report = await run(standIn, smallKit({ parts }));
+    expect(report.notes).toEqual([expect.stringMatching(/^button could not be made: .*path/)]);
+    const strays = () =>
+      layers(standIn.document).filter(
+        (node) => node.type === "COMPONENT" && node.parent?.type !== "COMPONENT_SET",
+      );
+    expect(strays().map(({ name }) => name)).toEqual(["Card"]);
+    expect((await run(standIn)).notes).toEqual([]);
+    expect(marked(standIn.document, "set:button").children).toHaveLength(4);
+    expect(strays()).toHaveLength(1);
+  });
+
+  it("makes the components though the icons of a category fail", async () => {
+    const kit = smallKit({ iconSets: { shapes: [icon("square"), icon("box", "A 1 2 3")] } });
+    const { report } = await made({}, kit);
+    expect(report).toMatchObject({ components: 2, stopped: false });
+    expect(report.notes).toEqual([expect.stringMatching(/^The icons "Shapes" could not all/)]);
   });
 
   it("shows another font's texts in Inter and says so", async () => {

@@ -7,6 +7,7 @@
 import type { Effect, Figma, FontName, SolidPaint } from "../../../apps/figma/src/api.ts";
 import { Document, type Measure, type Plan, plans, standInFonts } from "./document.ts";
 import {
+  pageOf,
   StandInComponent,
   StandInComponentSet,
   StandInFrame,
@@ -116,6 +117,9 @@ export function makeStandIn({
         throw new Refused(where, "every node has to be a component");
       if (nodes.some((node) => node.parent instanceof StandInComponentSet))
         throw new Refused(where, "a component is in a set already");
+      // A new layer is on the page that is open, wherever its set is to go.
+      if (nodes.some((node) => pageOf(node) !== pageOf(parent)))
+        throw new Refused(where, "Grouped nodes must be in the same page as the parent");
       const set = new StandInComponentSet(document);
       parent.appendChild(set);
       const left = Math.min(...nodes.map(({ x }) => x));

@@ -116,28 +116,45 @@ export async function makeSet({
   const { found, gone } = match(kit.variants, old);
   let drawn = 0;
   const nodes: ComponentNode[] = [];
-  for (const variant of kit.variants) {
-    const known = found.get(variant);
-    const node = known ?? figma.createComponent();
-    const print = `${variant.print}/${light}`;
-    if (!known || printOf(known) !== print) {
-      await pen.draw(node, variant.node);
-      setPrint(node, print);
-      drawn += 1;
+  const fresh: ComponentNode[] = [];
+  try {
+    for (const variant of kit.variants) {
+      const known = found.get(variant);
+      const node = known ?? figma.createComponent();
+      if (!known) {
+        fresh.push(node);
+        // Figma puts it on the page that is open, and makes a set only of what is on the set's own page.
+        place.appendChild(node);
+      }
+      const print = `${variant.print}/${light}`;
+      if (!known || printOf(known) !== print) {
+        await pen.draw(node, variant.node);
+        setPrint(node, print);
+        drawn += 1;
+      }
+      node.name = nameOf(variant.values) || kit.name;
+      mark(node, `variant:${nameOf(variant.values)}`);
+      nodes.push(node);
     }
-    node.name = nameOf(variant.values) || kit.name;
-    mark(node, `variant:${nameOf(variant.values)}`);
-    nodes.push(node);
+  } catch (error) {
+    // Half a set would lie about, and the next run would make another beside it.
+    for (const node of fresh) node.remove();
+    throw error;
   }
 
   const name = dark ? `${kit.name}, dark` : kit.name;
+  const key = `set:${kit.id}${dark ? "/dark" : ""}`;
   const single = nodes.length === 1 && Object.keys(kit.variants[0]?.values ?? {}).length === 0;
   let made: Made;
   if (single && !isSet(before)) {
     made = nodes[0] as ComponentNode;
     if (made.parent?.id !== place.id) place.appendChild(made);
   } else {
+    // One that was alone may have been moved to another page.
+    if (!isSet(before))
+      for (const node of nodes) if (node.parent?.id !== place.id) place.appendChild(node);
     const set = isSet(before) ? before : figma.combineAsVariants(nodes, place);
+    mark(set, key);
     if (set.parent?.id !== place.id) place.appendChild(set);
     const order = set.children.map(({ id }) => id);
     if (nodes.some(({ id }, at) => order[at] !== id))
@@ -158,7 +175,7 @@ export async function makeSet({
   made.name = name;
   made.description = kit.description;
   made.documentationLinks = [{ uri: kit.link }];
-  mark(made, `set:${kit.id}${dark ? "/dark" : ""}`);
+  mark(made, key);
   return { node: made, drawn, kept: kit.variants.length - drawn };
 }
 

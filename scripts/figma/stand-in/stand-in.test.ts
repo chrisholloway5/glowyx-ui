@@ -128,6 +128,16 @@ describe("the stand-in refuses what Figma refuses", () => {
     expect(() => figma.combineAsVariants([frame], figma.currentPage)).toThrow(/component/);
   });
 
+  it("a set on one page of components that lie on another, as every new one does", async () => {
+    const { figma } = makeStandIn();
+    const page = figma.createPage();
+    await page.loadAsync();
+    const node = figma.createComponent();
+    expect(() => figma.combineAsVariants([node], page)).toThrow(/same page as the parent/);
+    page.appendChild(node);
+    expect(figma.combineAsVariants([node], page).parent?.id).toBe(page.id);
+  });
+
   it("the properties of a set whose variants have unequal ones or are there twice", () => {
     const { figma } = makeStandIn();
     const nodes = ["size=sm", "size=md, state=default"].map((name) => {

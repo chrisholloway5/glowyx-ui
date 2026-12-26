@@ -150,13 +150,17 @@ export async function makeKit(
   await makeStart(figma, ground, head, modes, pen);
 
   for (const category of wish.icons ? head.icons : []) {
-    const icons = await source.icons(category.id);
-    const { done, drawn } = await makeIcons(figma, shelf, ground, category, icons, () =>
-      next(`Icons: ${category.title}`),
-    );
-    report.icons += done;
-    report.drawn += drawn;
-    report.kept += done - drawn;
+    try {
+      const icons = await source.icons(category.id);
+      const { done, drawn } = await makeIcons(figma, shelf, ground, category, icons, () =>
+        next(`Icons: ${category.title}`),
+      );
+      report.icons += done;
+      report.drawn += drawn;
+      report.kept += done - drawn;
+    } catch (error) {
+      report.notes.push(`The icons "${category.title}" could not all be made: ${reason(error)}`);
+    }
     if (report.stopped) return report;
   }
 
