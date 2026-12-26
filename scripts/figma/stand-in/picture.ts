@@ -232,7 +232,11 @@ export class Picture {
     return `<div style='position:absolute;left:0;top:0;width:${hugs ? "max-content" : `${n(node.width)}px`};${style.join(";")}'>${spans.join("")}</div>`;
   }
 
-  #vector(node: StandInVector): string {
+  /**
+   * A vector where it lies in its frame. The browser puts every <svg> on a whole pixel, and a drawing of
+   * several vectors would come apart, so it is moved within one that begins where the frame does.
+   */
+  #vector(node: StandInVector, [x, y]: readonly [number, number]): string {
     const { width, height } = node;
     const [fill] = node.fills;
     const [stroke] = node.strokes;
@@ -247,19 +251,22 @@ export class Picture {
       const filled = inside && windingRule !== "NONE" ? inside.value : "none";
       return `<path d="${data}" fill="${filled}" fill-rule="${windingRule === "EVENODD" ? "evenodd" : "nonzero"}"${pen}/>`;
     });
-    return this.#svg(`${inside?.defs ?? ""}${line?.defs ?? ""}${paths.join("")}`);
+    return this.#svg(
+      `${inside?.defs ?? ""}${line?.defs ?? ""}<g transform="translate(${n(x)} ${n(y)})">${paths.join("")}</g>`,
+    );
   }
 
   /** A layer and all in it. Its corner goes where it is told, or where the layer lies in its parent. */
   draw(node: StandInNode, [x, y]: readonly [number, number] = [node.x, node.y]): string {
     const { width, height } = node;
+    const [left, top] = node instanceof StandInVector ? [0, 0] : [x, y];
     const style = [
-      `position:absolute;left:${n(x)}px;top:${n(y)}px;width:${n(width)}px;height:${n(height)}px`,
+      `position:absolute;left:${n(left)}px;top:${n(top)}px;width:${n(width)}px;height:${n(height)}px`,
       ...(node.opacity < 1 ? [`opacity:${n(node.opacity)}`] : []),
     ];
     let inside = "";
     if (node instanceof StandInText) inside = this.#text(node);
-    else if (node instanceof StandInVector) inside = this.#vector(node);
+    else if (node instanceof StandInVector) inside = this.#vector(node, [x, y]);
     else {
       const box = node as StandInBox;
       const corners: Four = [
