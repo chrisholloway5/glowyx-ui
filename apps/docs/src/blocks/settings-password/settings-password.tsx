@@ -24,8 +24,10 @@ import {
   SettingsPanelLock,
   type SettingsPanelProps,
   SettingsPanelTitle,
-  useDeadline,
+  secondsToWait,
   useFormSubmit,
+  useReturns,
+  useWaitUntil,
 } from "glowyx-ui";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import {
@@ -40,6 +42,10 @@ import {
 import { pretendToSave, pretendToSend } from "./settings-password-sample";
 
 const saidNow = (text: string) => ({ text, at: Date.now() });
+
+/** A limit counts as one also when the server doesn't say how long it lasts. */
+const heard = <Said extends FormResult<{ signedOut?: number }> | undefined>(said: Said) =>
+  said && !said.ok ? { ...said, retryAfter: secondsToWait(said.retryAfter) } : said;
 
 export interface PasswordChange {
   /** `null` for a first password. */
@@ -59,7 +65,7 @@ export interface SettingsPasswordProps extends Omit<SettingsPanelProps, "childre
   /** What somebody without a password signs in with, such as "Northpass". */
   provider?: string;
   changedAt?: string | null;
-  /** How many other devices are signed in. With `0` there is no tick. */
+  /** How many other devices are signed in. With `0` there is no tick, nor for a first password. */
   devices?: number;
   /**
    * Changes it. `{ ok: true, data: { signedOut: 3 } }` says how many devices it has signed out. A wrong
@@ -122,7 +128,10 @@ export function SettingsPassword({
   const [last, setLast] = useState<{ of: boolean; has: boolean }>();
   const has = last?.of === hasPassword ? last.has : hasPassword;
   useEffect(() => {
-    if (done) line.current?.focus();
+    if (!done || !line.current) return;
+    const { activeElement, body } = line.current.ownerDocument;
+    // Unless somebody has gone on to something else while the answer was on its way.
+    if (!activeElement || activeElement === body) line.current.focus();
   }, [done]);
   useEffect(() => {
     if (isAgain) form.current?.querySelector<HTMLElement>("input:not([hidden])")?.focus();
@@ -131,26 +140,38 @@ export function SettingsPassword({
   const { submit, pending, errors, message, retryAt } = useFormSubmit<
     PasswordChange,
     { signedOut?: number }
-  >(onSave ?? pretendToSave, {
-    offlineMessage: labels.offline,
-    onDone: (data, change) => {
-      const signedOut = data?.signedOut ?? (change.signOutOthers ? devices : 0);
-      const text = change.current === null ? labels.doneFirst : labels.done(signedOut);
-      setDone(saidNow(isSample ? labels.sample : text));
-      setIsAgain(false);
-      if (!isSample) setLast({ of: hasPassword, has: true });
+  >(
+    async (change, options) =>
+      heard((await (onSave ?? pretendToSave)(change, options)) ?? undefined),
+    {
+      offlineMessage: labels.offline,
+      onDone: (data, change) => {
+        // How many there were is for the server to say: more may have come since the page was made.
+        const signedOut = data?.signedOut ?? (change.signOutOthers ? null : 0);
+        const text = change.current === null ? labels.doneFirst : labels.done(signedOut);
+        setDone(saidNow(isSample ? labels.sample : text));
+        setIsAgain(false);
+        if (!isSample) setLast({ of: hasPassword, has: true });
+      },
     },
-  });
-  const { expired } = useDeadline(retryAt);
-  const isWaiting = retryAt !== null && !expired;
-  const time = (moment: number) =>
-    new Intl.DateTimeFormat(locale, { timeStyle: "short", timeZone }).format(moment);
+  );
+  // By the clock on their own wall, whatever `timeZone` the page writes its dates in.
+  const { waiting: isWaiting, time } = useWaitUntil(retryAt, locale);
 
   const [sent, setSent] = useState("");
-  const forgot = useFormSubmit<null, never>((_, options) => (onForgot ?? pretendToSend)(options), {
-    offlineMessage: labels.offline,
-    onDone: () => setSent(onForgot ? labels.forgotSent(account) : labels.sample),
-  });
+  const forgot = useFormSubmit<null, never>(
+    async (_, options) => heard((await (onForgot ?? pretendToSend)(options)) ?? undefined),
+    {
+      offlineMessage: labels.offline,
+      onDone: () => setSent(onForgot ? labels.forgotSent(account) : labels.sample),
+    },
+  );
+  const again = useWaitUntil(forgot.retryAt, locale);
+  const noLink = forgot.message ?? (again.waiting ? labels.wait(again.time) : null);
+
+  // Back with the back button, the browser shows the page as it was left, and the next person at this
+  // computer would find both passwords in it.
+  const visit = useReturns();
 
   // A field that somebody passes by is no mistake. It is one after a press on the button.
   const pressed = useRef(false);
@@ -161,7 +182,7 @@ export function SettingsPassword({
     hidden: labels.passwordHidden,
     capsLock: labels.capsLock,
   };
-  const problem = message ?? (isWaiting ? labels.wait(time(retryAt)) : null);
+  const problem = message ?? (isWaiting ? labels.wait(time) : null);
   const isOpen = !locked && !done;
   const at = done && !isSample ? done.at : changedAt;
 
@@ -198,6 +219,7 @@ export function SettingsPassword({
       {isOpen && (
         <SettingsPanelBody>
           <Form
+            key={visit}
             ref={form}
             id={formId}
             aria-label={has ? labels.title : labels.firstTitle}
@@ -232,27 +254,32 @@ export function SettingsPassword({
               <Field name="current" validate={(value) => (value ? null : labels.noCurrent)}>
                 <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <FieldLabel className="wrap-anywhere min-w-0">{labels.current}</FieldLabel>
-                  {!sent && (
-                    <Button
-                      variant="link"
-                      size="sm"
-                      loading={forgot.pending}
-                      onClick={() => forgot.submit(null)}
-                      className="wrap-anywhere h-auto min-h-6 max-w-full whitespace-normal p-0"
-                    >
-                      {labels.forgot}
-                    </Button>
-                  )}
+                  <Button
+                    variant="link"
+                    size="sm"
+                    loading={forgot.pending}
+                    onClick={() => {
+                      setSent("");
+                      forgot.submit(null);
+                    }}
+                    className="wrap-anywhere h-auto min-h-6 max-w-full whitespace-normal p-0"
+                  >
+                    {labels.forgot}
+                  </Button>
                 </div>
-                <PasswordField aria-required autoComplete="current-password" labels={eye} />
+                <PasswordField
+                  aria-required
+                  autoComplete="current-password"
+                  readOnly={pending}
+                  labels={eye}
+                />
                 <FieldError />
                 <InlineMessage
-                  tone={forgot.message ? "error" : "info"}
-                  toneLabel={forgot.message ? labels.error : undefined}
+                  tone={noLink ? "error" : "info"}
+                  toneLabel={noLink ? labels.error : undefined}
                   live="polite"
-                  className="empty:hidden"
                 >
-                  {forgot.message ?? sent}
+                  {noLink ?? sent}
                 </InlineMessage>
               </Field>
             )}
@@ -274,6 +301,8 @@ export function SettingsPassword({
                 aria-required
                 autoComplete="new-password"
                 passwordRules={`minlength: ${minLength};`}
+                // What is typed after the press wouldn't be the password that was sent.
+                readOnly={pending}
                 labels={eye}
               />
               <FieldError />
@@ -286,7 +315,7 @@ export function SettingsPassword({
                 className="[&_[data-slot=password-strength-advice]]:min-h-[2lh]"
               />
             </Field>
-            {devices > 0 && (
+            {has && devices > 0 && (
               <Field name="signOutOthers">
                 <FieldItem>
                   <FieldLabel>
@@ -297,13 +326,7 @@ export function SettingsPassword({
                 </FieldItem>
               </Field>
             )}
-            <InlineMessage
-              size="md"
-              tone="error"
-              toneLabel={labels.error}
-              live="assertive"
-              className="empty:hidden"
-            >
+            <InlineMessage size="md" tone="error" toneLabel={labels.error} live="assertive">
               {problem}
             </InlineMessage>
           </Form>

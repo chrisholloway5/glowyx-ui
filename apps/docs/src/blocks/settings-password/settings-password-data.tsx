@@ -59,14 +59,16 @@ export const labels = {
   submit: "Change password",
   submitFirst: "Add the password",
   changed: (when: string) => `Last changed ${when}`,
-  /** In place of the form. `signedOut` is how many devices were. */
-  done: (signedOut: number) =>
+  /** In place of the form. `signedOut` is how many devices were, `null` if the server didn't count. */
+  done: (signedOut: number | null) =>
     `Your password is changed.${
       signedOut === 0
         ? ""
-        : signedOut === 1
-          ? " One other device was signed out."
-          : ` ${signedOut} other devices were signed out.`
+        : signedOut === null
+          ? " All other devices were signed out."
+          : signedOut === 1
+            ? " One other device was signed out."
+            : ` ${signedOut} other devices were signed out.`
     }`,
   doneFirst: "You can sign in with your password too from now on.",
   again: "Change it again",
@@ -75,7 +77,7 @@ export const labels = {
   passwordShown: "Password is shown",
   passwordHidden: "Password is hidden",
   capsLock: "Caps Lock is on",
-  /** After too many tries. `time` is a time of day, such as "2:32 PM". */
+  /** After too many tries. `time` is a time of day, such as "2:32 PM", for a long wait with its day. */
   wait: (time: string) => `That was one try too many. It goes on at ${time}.`,
   /** What a screen reader hears before an error, since it can't see the sign. */
   error: "Error:",

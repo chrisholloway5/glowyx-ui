@@ -33,6 +33,10 @@ export default {
       code: '<SettingsPassword hasPassword={false} provider="Northpass" />',
     },
     {
+      text: "Ask who is there before you save a first password. Nothing on the page asks for it, and whoever sits at an unlocked computer would have a way in of their own. Let `onSave` answer `{ ok: false, stepUp: true }` and wrap it with `useStepUp`: the question comes up, and the password is saved after it.",
+      code: 'const protect = useStepUp();\n\n<SettingsPassword\n  hasPassword={false}\n  onSave={(change) => protect(() => addPassword(change), { action: "add a password" })}\n/>',
+    },
+    {
       text: "`onForgot` sends the link of your Forgot Password page to the address that is known. It signs nobody out.",
     },
     {

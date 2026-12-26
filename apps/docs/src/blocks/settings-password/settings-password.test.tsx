@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import "../../../../../packages/ui/test/setup";
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
@@ -106,6 +106,17 @@ it("has a link sent to people who forgot it, and signs nobody out", async () => 
   expect(onForgot).toHaveBeenCalledTimes(1);
   expect(onSave).not.toHaveBeenCalled();
   expect(password()).toBeInTheDocument();
+  // The mail may get lost, and the focus mustn't: the button stays, and sends another one.
+  const button = screen.getByRole("button", { name: labels.forgot });
+  expect(button).toHaveFocus();
+  await userEvent.setup().click(button);
+  await waitFor(() => expect(onForgot).toHaveBeenCalledTimes(2));
+});
+
+it("says so when a link was asked for too often", async () => {
+  render(<SettingsPassword onForgot={async () => ({ ok: false, retryAfter: 60 })} />);
+  await userEvent.setup().click(screen.getByRole("button", { name: labels.forgot }));
+  expect(await screen.findByText(/^That was one try too many/)).toBeInTheDocument();
 });
 
 it("asks for no present password where there is none", async () => {
@@ -113,9 +124,11 @@ it("asks for no present password where there is none", async () => {
   render(<SettingsPassword hasPassword={false} provider="Northpass" onSave={onSave} />);
   expect(screen.getByText(labels.firstText("Northpass"))).toBeInTheDocument();
   expect(screen.queryByLabelText(labels.current)).not.toBeInTheDocument();
+  // Nobody can know an old password where there was none.
+  expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
   await change(null);
   expect(await screen.findByText(labels.doneFirst)).toBeInTheDocument();
-  expect(onSave.mock.calls[0]?.[0].current).toBeNull();
+  expect(onSave.mock.calls[0]?.[0]).toMatchObject({ current: null, signOutOthers: false });
 });
 
 it("says when it goes on after too many tries, and sends nothing until then", async () => {
@@ -126,6 +139,80 @@ it("says when it goes on after too many tries, and sends nothing until then", as
   await user.click(screen.getByRole("button", { name: labels.submit }));
   await user.type(current(), "{Enter}");
   expect(onSave).toHaveBeenCalledTimes(1);
+});
+
+it("waits a minute when the server doesn't say how long, and names the day of a long wait", async () => {
+  const { unmount } = render(
+    <SettingsPassword onSave={async () => ({ ok: false, retryAfter: 0 })} />,
+  );
+  await change("guess");
+  expect(await screen.findByText(/^That was one try too many/)).toBeInTheDocument();
+  unmount();
+  const seconds = 48 * 60 * 60;
+  render(<SettingsPassword onSave={async () => ({ ok: false, retryAfter: seconds })} />);
+  await change("guess");
+  const day = new Date(Date.now() + seconds * 1000).toLocaleDateString("en-US", {
+    weekday: "long",
+  });
+  expect(await screen.findByText(/^That was one try too many/)).toHaveTextContent(day);
+});
+
+describe("while the answer is on its way", () => {
+  function later() {
+    let settle = () => {};
+    const answer = new Promise<void>((resolve) => {
+      settle = resolve;
+    });
+    return { onSave: () => answer, settle: () => settle() };
+  }
+
+  it("takes no more letters, so that the password is the one that is there", async () => {
+    const { onSave, settle } = later();
+    render(<SettingsPassword onSave={onSave} />);
+    const user = await change("the old one");
+    await user.type(password(), "!");
+    await user.type(current(), "!");
+    expect([current().value, password().value]).toEqual(["the old one", good]);
+    settle();
+    expect(await screen.findByText(/^Your password is changed/)).toBeInTheDocument();
+  });
+
+  it("leaves the focus with somebody who has gone on to something else", async () => {
+    const { onSave, settle } = later();
+    render(
+      <>
+        <SettingsPassword onSave={onSave} />
+        <input aria-label="Elsewhere" />
+      </>,
+    );
+    const user = await change("the old one");
+    const elsewhere = screen.getByLabelText("Elsewhere");
+    await user.click(elsewhere);
+    settle();
+    expect(await screen.findByText(/^Your password is changed/)).toBeInTheDocument();
+    expect(elsewhere).toHaveFocus();
+  });
+});
+
+it("tells of devices only as many as the server has counted", async () => {
+  render(<SettingsPassword onSave={async () => {}} devices={4} />);
+  await change("the old one");
+  expect(
+    await screen.findByText("Your password is changed. All other devices were signed out."),
+  ).toBeInTheDocument();
+});
+
+it("empties both when somebody comes back with the back button", async () => {
+  render(<SettingsPassword />);
+  const user = userEvent.setup();
+  await user.type(current(), "the old one");
+  await user.type(password(), good);
+  const back = new Event("pageshow");
+  Object.defineProperty(back, "persisted", { value: true });
+  act(() => {
+    window.dispatchEvent(back);
+  });
+  expect([current().value, password().value]).toEqual(["", ""]);
 });
 
 it("tells password managers which field is which, and whose it is", () => {
