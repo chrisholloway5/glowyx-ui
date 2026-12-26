@@ -284,6 +284,14 @@
       "types": "./dist/components/effects/beams.d.ts",
       "default": "./dist/components/effects/beams.js"
     },
+    "./bento-grid": {
+      "types": "./dist/components/ui/bento-grid.d.ts",
+      "default": "./dist/components/ui/bento-grid.js"
+    },
+    "./bento-grid-plan": {
+      "types": "./dist/lib/bento-grid-plan.d.ts",
+      "default": "./dist/lib/bento-grid-plan.js"
+    },
     "./blockquote": {
       "types": "./dist/components/ui/blockquote.d.ts",
       "default": "./dist/components/ui/blockquote.js"
@@ -371,6 +379,10 @@
     "./card": {
       "types": "./dist/components/ui/card.d.ts",
       "default": "./dist/components/ui/card.js"
+    },
+    "./carousel": {
+      "types": "./dist/components/ui/carousel.d.ts",
+      "default": "./dist/components/ui/carousel.js"
     },
     "./cart": {
       "types": "./dist/components/ui/cart.d.ts",
@@ -723,6 +735,10 @@
     "./currency-input": {
       "types": "./dist/components/ui/currency-input.d.ts",
       "default": "./dist/components/ui/currency-input.js"
+    },
+    "./curtain-reveal": {
+      "types": "./dist/components/effects/curtain-reveal.d.ts",
+      "default": "./dist/components/effects/curtain-reveal.js"
     },
     "./data-table-bulk-bar": {
       "types": "./dist/components/ui/data-table-bulk-bar.d.ts",
@@ -1080,6 +1096,10 @@
       "types": "./dist/lib/font-list.d.ts",
       "default": "./dist/lib/font-list.js"
     },
+    "./footnotes": {
+      "types": "./dist/components/ui/footnotes.d.ts",
+      "default": "./dist/components/ui/footnotes.js"
+    },
     "./force-layout": {
       "types": "./dist/lib/force-layout.d.ts",
       "default": "./dist/lib/force-layout.js"
@@ -1151,6 +1171,14 @@
     "./heading": {
       "types": "./dist/components/ui/heading.d.ts",
       "default": "./dist/components/ui/heading.js"
+    },
+    "./heading-anchor": {
+      "types": "./dist/components/ui/heading-anchor.d.ts",
+      "default": "./dist/components/ui/heading-anchor.js"
+    },
+    "./heading-id": {
+      "types": "./dist/lib/heading-id.d.ts",
+      "default": "./dist/lib/heading-id.js"
     },
     "./heatmap": {
       "types": "./dist/components/charts/heatmap.d.ts",
@@ -1596,6 +1624,10 @@
       "types": "./dist/components/ui/number-text.d.ts",
       "default": "./dist/components/ui/number-text.js"
     },
+    "./nutrition-table": {
+      "types": "./dist/components/ui/nutrition-table.d.ts",
+      "default": "./dist/components/ui/nutrition-table.js"
+    },
     "./observe-size": {
       "types": "./dist/lib/observe-size.d.ts",
       "default": "./dist/lib/observe-size.js"
@@ -1760,6 +1792,10 @@
       "types": "./dist/components/ui/photo-collage.d.ts",
       "default": "./dist/components/ui/photo-collage.js"
     },
+    "./photo-grid": {
+      "types": "./dist/components/ui/photo-grid.d.ts",
+      "default": "./dist/components/ui/photo-grid.js"
+    },
     "./pickup-picker": {
       "types": "./dist/components/ui/pickup-picker.d.ts",
       "default": "./dist/components/ui/pickup-picker.js"
@@ -1832,6 +1868,10 @@
       "types": "./dist/components/ui/product-card.d.ts",
       "default": "./dist/components/ui/product-card.js"
     },
+    "./product-filters": {
+      "types": "./dist/components/ui/product-filters.d.ts",
+      "default": "./dist/components/ui/product-filters.js"
+    },
     "./product-grid": {
       "types": "./dist/components/ui/product-grid.d.ts",
       "default": "./dist/components/ui/product-grid.js"
@@ -1875,6 +1915,10 @@
     "./prompt-template-parts": {
       "types": "./dist/lib/prompt-template-parts.d.ts",
       "default": "./dist/lib/prompt-template-parts.js"
+    },
+    "./prose": {
+      "types": "./dist/components/ui/prose.d.ts",
+      "default": "./dist/components/ui/prose.js"
     },
     "./pull-quote": {
       "types": "./dist/components/ui/pull-quote.d.ts",
@@ -2140,6 +2184,10 @@
       "types": "./dist/components/ui/scroll-fade.d.ts",
       "default": "./dist/components/ui/scroll-fade.js"
     },
+    "./scroll-progress": {
+      "types": "./dist/components/ui/scroll-progress.d.ts",
+      "default": "./dist/components/ui/scroll-progress.js"
+    },
     "./scroll-range": {
       "types": "./dist/lib/scroll-range.d.ts",
       "default": "./dist/lib/scroll-range.js"
@@ -2268,6 +2316,10 @@
       "types": "./dist/components/ui/site-footer.d.ts",
       "default": "./dist/components/ui/site-footer.js"
     },
+    "./size-guide": {
+      "types": "./dist/components/ui/size-guide.d.ts",
+      "default": "./dist/components/ui/size-guide.js"
+    },
     "./skeleton": {
       "types": "./dist/components/ui/skeleton.d.ts",
       "default": "./dist/components/ui/skeleton.js"
@@ -2355,6 +2407,10 @@
     "./split-text": {
       "types": "./dist/components/effects/split-text.d.ts",
       "default": "./dist/components/effects/split-text.js"
+    },
+    "./spoiler-text": {
+      "types": "./dist/components/effects/spoiler-text.d.ts",
+      "default": "./dist/components/effects/spoiler-text.js"
     },
     "./spotlight-card": {
       "types": "./dist/components/effects/spotlight-card.d.ts",
@@ -3235,6 +3291,10 @@
     "./watermark": {
       "types": "./dist/components/ui/watermark.d.ts",
       "default": "./dist/components/ui/watermark.js"
+    },
+    "./wave-text": {
+      "types": "./dist/components/effects/wave-text.d.ts",
+      "default": "./dist/components/effects/wave-text.js"
     },
     "./waveform": {
       "types": "./dist/components/ui/waveform.d.ts",

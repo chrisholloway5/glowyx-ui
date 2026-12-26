@@ -39,6 +39,8 @@ export type BillingPeriod = "month" | "year";
 interface Billing {
   period: BillingPeriod;
   setPeriod: (period: BillingPeriod) => void;
+  /** What those who share the period would say of a change, for a provider without words of its own. */
+  words: { current: BillingPeriodProviderOwnProps["changeLabel"] };
 }
 
 const BillingContext = createContext<Billing | null>(null);
@@ -46,12 +48,15 @@ const BillingContext = createContext<Billing | null>(null);
 export interface BillingPeriodProviderOwnProps {
   /** The period, when you hold it yourself. */
   value?: BillingPeriod | undefined;
-  /** The period to begin with. The server draws its prices. Default `"month"`. */
+  /**
+   * The period to begin with. The server draws its prices. Default: that of a provider around this one,
+   * or else `"month"`.
+   */
   defaultValue?: BillingPeriod | undefined;
   onValueChange?: ((period: BillingPeriod) => void) | undefined;
   /**
-   * What a screen reader hears once the prices have changed, for the whole section. Default "Prices
-   * for yearly billing shown".
+   * What a screen reader hears once the prices have changed, for the whole section. Default: the words
+   * of a provider inside that shares the period, or else "Prices for yearly billing shown".
    */
   changeLabel?: ((period: BillingPeriod) => string) | undefined;
 }
@@ -65,35 +70,43 @@ const defaultChangeLabel = (period: BillingPeriod) =>
 /**
  * Holds the period for every switch, price and button inside. It is an element of its own, so that
  * what it says to screen readers has a place in the page: `render` makes it the section itself.
+ *
+ * One around several sections holds the period for all of them, and speaks for all of them. A provider
+ * inside it that has a `value` or a `defaultValue` keeps its own.
  */
 export const BillingPeriodProvider = forwardRef<HTMLDivElement, BillingPeriodProviderProps>(
   function BillingPeriodProvider(
-    {
-      value,
-      defaultValue = "month",
-      onValueChange,
-      changeLabel = defaultChangeLabel,
-      children,
-      ...props
-    },
+    { value, defaultValue, onValueChange, changeLabel, children, ...props },
     ref,
   ) {
+    const around = useContext(BillingContext);
+    const shared = value === undefined && defaultValue === undefined ? around : null;
     const [period, setPeriod] = useControllableState<BillingPeriod>({
-      value,
-      defaultValue,
-      onValueChange,
+      value: shared ? shared.period : value,
+      defaultValue: defaultValue ?? "month",
+      onValueChange: (next) => {
+        shared?.setPeriod(next);
+        onValueChange?.(next);
+      },
     });
     const { announce, region } = useAnnounce();
     const last = useRef(period);
+    const ownWords = useRef<BillingPeriodProviderOwnProps["changeLabel"]>(undefined);
+    const words = shared ? shared.words : ownWords;
 
     // After the change and not in the event: an owner may refuse it, or make it without a switch.
     useEffect(() => {
+      if (shared) {
+        // Before the one around speaks: the effects inside run first.
+        if (changeLabel) words.current = changeLabel;
+        return;
+      }
       if (last.current === period) return;
       last.current = period;
-      announce(changeLabel(period));
-    }, [period, announce, changeLabel]);
+      announce((changeLabel ?? words.current ?? defaultChangeLabel)(period));
+    }, [period, announce, changeLabel, shared, words]);
 
-    const billing = useMemo(() => ({ period, setPeriod }), [period, setPeriod]);
+    const billing = useMemo(() => ({ period, setPeriod, words }), [period, setPeriod, words]);
     const element = usePart(
       "div",
       "billing-period",
@@ -103,7 +116,7 @@ export const BillingPeriodProvider = forwardRef<HTMLDivElement, BillingPeriodPro
         children: (
           <>
             {children}
-            {region}
+            {!shared && region}
           </>
         ),
       },

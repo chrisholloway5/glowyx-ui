@@ -1,13 +1,15 @@
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import type { TemplateItem } from "../../apps/docs/src/content/item.ts";
 import { loadLibrary } from "../items/library.ts";
 import { repo } from "../items/load.ts";
 import { entry, folderOf as folder, shell } from "../items/made-up.ts";
 import { writeFiles } from "../sync/files.ts";
 import { byHand, lists, written } from "../sync/lists.ts";
 import { Problems } from "../sync/problems.ts";
-import { filesIn, isWritten, packagesIn, sectionsOf } from "./files.ts";
+import { BASE, filesIn, isWritten, packagesIn, SHARED_FILES, sectionsOf } from "./files.ts";
+import { templateProblems } from "./problems.ts";
 
 const blocks = "apps/docs/src/blocks";
 const site = "templates/shop";
@@ -119,6 +121,12 @@ describe("sync of a template", () => {
     expect(css).not.toContain("preset-density");
   });
 
+  it("names beside the look where else the main colour stands", () => {
+    const [, comment = ""] = /\/\*\*([\s\S]*?)\*\//.exec(read("content/look.ts")) ?? [];
+    expect(comment).toContain("`colour` in content/site.ts");
+    expect(comment).toContain("app/icon.svg");
+  });
+
   it("puts a font of the device in the place of one that is on its way, in the same size", () => {
     expect(read("app/look.css")).toContain('@import "./font-fallbacks.css";');
     expect(read("app/look.css")).toContain('"Inter Variable", "Inter Fallback", ');
@@ -210,6 +218,27 @@ describe("what is wrong with a template", () => {
   });
 });
 
+describe("a file that all templates have in common", () => {
+  it("is on the list of them, on which its name stays", () => {
+    const now = filesIn(repo, BASE).map((path) => path.slice(BASE.length + 1));
+    expect(now.filter((path) => !SHARED_FILES.includes(path))).toEqual([]);
+  });
+
+  it("is said to be left over where it still is, once base/ hasn't got it", async () => {
+    const library = await loadLibrary(folder({ ...files, [`${site}/lib/old.ts`]: "export {};\n" }));
+    const said: string[] = [];
+    templateProblems(
+      library,
+      library.byId.get("shop") as TemplateItem,
+      (path, what) => said.push(`${path}: ${what}`),
+      ["lib/older.ts", "lib/old.ts", "lib/metadata.ts"],
+    );
+    expect(said).toEqual([
+      "templates/shop/lib/old.ts: is left from scripts/templates/base, which hasn't got it any more",
+    ]);
+  });
+});
+
 describe("packagesIn", () => {
   it.each([
     ['import a from "next/link";', ["next"]],
@@ -234,9 +263,10 @@ describe("packagesIn", () => {
 const all = (await loadLibrary()).items.filter((item) => item.kind === "template");
 
 describe("the templates of this repository", () => {
-  it("don't look like each other", () => {
-    const looks = all.map(({ look }) => JSON.stringify([look.pairing, look.settings.brand]));
-    expect(new Set(looks).size).toBe(looks.length);
+  it("don't look like each other: each has another pairing, and another colour", () => {
+    const twice = (values: unknown[]) => values.filter((value, at) => values.indexOf(value) !== at);
+    expect(twice(all.map(({ look }) => look.pairing))).toEqual([]);
+    expect(twice(all.map(({ look }) => look.settings.brand))).toEqual([]);
   });
 
   it.each(all)("$id says TODO nowhere", ({ id }) => {

@@ -43,6 +43,6 @@ npx playwright test --project=templates  # every page of every built template
 
 ## What is checked by itself
 
-`npm run sync` says what is wrong with an entry or its files. In a browser, every page of every template is opened, by day and by night, at 320, 768, 1280 and 1920 pixels, with text twice as large, with less motion and without a script. It has to have a title, a description and a picture of its own, links that lead somewhere, a visible focus, nothing in the console, nothing that jumps while it loads, and it must not be heavy. A pull request checks the templates that it touches, also through one of their pieces.
+`npm run sync` says what is wrong with an entry or its files, and `build.ts` stops at a type error. In a browser, every page of every template is opened, by day and by night, at 320, 768, 1280 and 1920 pixels, with text twice as large, with less motion and without a script. It has to have a title, a description and a picture of its own, links that lead somewhere, a visible focus, nothing in the console, nothing that jumps while it loads, and it must not be heavy. A pull request checks the templates that it touches, also through one of their pieces.
 
 What only this template promises goes into a test of its own, `packages/ui/e2e/templates/<id>.spec.ts`.

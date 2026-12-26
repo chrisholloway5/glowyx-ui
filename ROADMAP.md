@@ -27,11 +27,11 @@ Glowyx UI is a free set of ready-made parts for websites and apps that are built
 
 | | Released | Ready for <!-- sync:next-version -->0.3.0<!-- /sync:next-version --> | Goal | Planned for |
 |:---|---:|---:|---:|:---|
-| **React components**, with sections and pages to copy | <!-- sync:components-released -->417<!-- /sync:components-released --> | <!-- sync:components-ready -->580<!-- /sync:components-ready --> | 2,000 or more | 0.6.0 |
+| **React components**, with sections and pages to copy | <!-- sync:components-released -->417<!-- /sync:components-released --> | <!-- sync:components-ready -->593<!-- /sync:components-ready --> | 2,000 or more | 0.6.0 |
 | **Whole templates**: a finished website or app to start from | <!-- sync:templates-released -->0<!-- /sync:templates-released --> | <!-- sync:templates-ready -->0<!-- /sync:templates-ready --> | 10 or more | 0.3.0 |
 | **Icons**, each in five styles and counted once | <!-- sync:icons-released -->1,245<!-- /sync:icons-released --> | <!-- sync:icons-ready -->1,245<!-- /sync:icons-ready --> | 10,000 or more | 0.5.0 |
 | **Fonts** | <!-- sync:fonts-released -->130<!-- /sync:fonts-released --> | <!-- sync:fonts-ready -->532<!-- /sync:fonts-ready --> | 500 or more | 0.3.0 |
-| **CSS variables**: settings for colours, sizes and corners | <!-- sync:variables-released -->636<!-- /sync:variables-released --> | <!-- sync:variables-ready -->650<!-- /sync:variables-ready --> | 2,000 or more | 0.6.0 |
+| **CSS variables**: settings for colours, sizes and corners | <!-- sync:variables-released -->636<!-- /sync:variables-released --> | <!-- sync:variables-ready -->658<!-- /sync:variables-ready --> | 2,000 or more | 0.6.0 |
 | **A Figma kit** for designers | none | none | one | 0.3.0 |
 | **Themes**: ready-made looks | <!-- sync:themes-released -->1<!-- /sync:themes-released --> | <!-- sync:themes-ready -->1<!-- /sync:themes-ready --> | 60 or more | 0.6.0 |
 | **Hooks**: small helpers for developers | <!-- sync:hooks-released -->102<!-- /sync:hooks-released --> | <!-- sync:hooks-ready -->104<!-- /sync:hooks-ready --> | 200 or more | no version yet |
@@ -165,38 +165,38 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 
 <!-- sync:next -->
 
-**Ready so far, and not released yet: 163 more React components, 402 more fonts, 14 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
+**Ready so far, and not released yet: 176 more React components, 402 more fonts, 22 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
-| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 562 | 146 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 26,964 | 6,780 | Every combination that you can ask for with props |
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 575 | 159 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 27,203 | 7,019 | Every combination that you can ask for with props |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 104 | 2 | Among the new ones: useEventDrag, useRouterLinks |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 18 | 17 | Parts of a page and whole pages, to copy |
 | [Fonts](https://glowyx-ui.com/docs/fonts/) | 586 | 436 | 532 typefaces, and 54 pairings of them |
-| [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 650 | 14 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
+| [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 658 | 22 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 
 <details>
-<summary>The 562 by group</summary>
+<summary>The 575 by group</summary>
 
 | Group | In all | New | Among the new ones |
 |:---|---:|---:|:---|
 | [Forms and inputs](https://glowyx-ui.com/docs/categories/forms/) | 82 | 16 | Message Form, Repeater, Unit Input, Schema Form, Signup Form, Checkbox Tree |
 | [Dates and times](https://glowyx-ui.com/docs/categories/dates/) | 37 | 16 | Countdown, Event Calendar, Date Text Input, Date Time Picker, Event Calendar Week, Time Grid |
 | [Data display](https://glowyx-ui.com/docs/categories/data-display/) | 48 | 15 | Quote Parts, Person Parts, Barcode, Diff Viewer, Activity Feed, Article Parts |
-| [Media](https://glowyx-ui.com/docs/categories/media/) | 28 | 4 | Logo, Image Cover, File Preview, Audio Recorder |
-| [Navigation](https://glowyx-ui.com/docs/categories/navigation/) | 37 | 9 | Navigation Menu, Pull to Refresh, Workspace Switcher, Wizard, User Menu, Command Palette |
-| [Layout](https://glowyx-ui.com/docs/categories/layout/) | 19 | 2 | Backdrop, Section Parts |
+| [Media](https://glowyx-ui.com/docs/categories/media/) | 30 | 6 | Carousel, Photo Grid, Logo, Image Cover, File Preview, Audio Recorder |
+| [Navigation](https://glowyx-ui.com/docs/categories/navigation/) | 38 | 10 | Navigation Menu, Pull to Refresh, Workspace Switcher, Wizard, User Menu, Command Palette |
+| [Layout](https://glowyx-ui.com/docs/categories/layout/) | 20 | 3 | Backdrop, Bento Grid, Section Parts |
 | [Overlays](https://glowyx-ui.com/docs/categories/overlays/) | 23 | 4 | Help Panel, Action Sheet, Session Timeout, Responsive Popover |
 | [Feedback](https://glowyx-ui.com/docs/categories/feedback/) | 42 | 13 | Watermark, Password Strength, Task Tray, Quick Exit, Edit Notice, Status Button |
 | [Charts](https://glowyx-ui.com/docs/categories/charts/) | 68 | 12 | Share Bar, Slope Chart, Chart Export, Drill-Down Bar Chart, Radar Chart, Venn Diagram |
-| [Text effects](https://glowyx-ui.com/docs/categories/text-effects/) | 12 | 3 | Outline Text, Text Ring, Media Text |
+| [Text effects](https://glowyx-ui.com/docs/categories/text-effects/) | 14 | 5 | Outline Text, Text Ring, Media Text, Wave Text, Spoiler Text |
 | [Background effects](https://glowyx-ui.com/docs/categories/background-effects/) | 8 | 2 | Pause Motion, Media Backdrop |
-| [Interactive effects](https://glowyx-ui.com/docs/categories/interactive-effects/) | 27 | 4 | Preview List, Scroll Stage, Floating Reactions, Sticky Cards |
+| [Interactive effects](https://glowyx-ui.com/docs/categories/interactive-effects/) | 28 | 5 | Preview List, Scroll Stage, Floating Reactions, Sticky Cards, Curtain Reveal |
 | [Animated icons](https://glowyx-ui.com/docs/categories/icons/) | 33 | 13 | Level Icons, Cart Fill Icon, Animated Alerts, Animated Arrows, Animated Actions, Cloud State Icon |
 | [Chat and AI](https://glowyx-ui.com/docs/categories/ai/) | 37 | 15 | Tool Call, Attachment, Agent Question, Reasoning, Chat Notice, Agent Screen |
-| [Commerce](https://glowyx-ui.com/docs/categories/commerce/) | 45 | 13 | Cart, Voucher, Product Grid, Review Form, Address Form, Store Credit |
-| [Typography](https://glowyx-ui.com/docs/categories/typography/) | 16 | 5 | Blockquote, Text, Heading, Icon Text, Inline Code |
+| [Commerce](https://glowyx-ui.com/docs/categories/commerce/) | 48 | 16 | Cart, Voucher, Product Grid, Product Filters, Size Guide, Review Form |
+| [Typography](https://glowyx-ui.com/docs/categories/typography/) | 19 | 8 | Prose, Blockquote, Text, Heading, Icon Text, Inline Code |
 
 </details>
 
