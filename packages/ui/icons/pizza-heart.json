@@ -1,0 +1,14 @@
+{
+  "id": "pizza-heart",
+  "title": "Pizza with heart",
+  "category": "food",
+  "tags": [
+    "loved pizza",
+    "liked pizza",
+    "pizza wishlist",
+    "health pizza",
+    "loved slice",
+    "liked slice"
+  ],
+  "shapes": [{ "part": "pizza" }, { "part": "badge-heart" }]
+}

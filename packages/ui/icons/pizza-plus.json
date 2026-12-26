@@ -1,0 +1,7 @@
+{
+  "id": "pizza-plus",
+  "title": "Pizza with plus",
+  "category": "food",
+  "tags": ["add pizza", "new pizza", "create pizza", "extra pizza", "add slice", "new slice"],
+  "shapes": [{ "part": "pizza" }, { "part": "badge-plus" }]
+}
