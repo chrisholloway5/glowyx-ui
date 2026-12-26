@@ -1,0 +1,14 @@
+{
+  "id": "building-dollar",
+  "title": "Building with dollar sign",
+  "category": "buildings",
+  "tags": [
+    "company price",
+    "company cost",
+    "paid company",
+    "company payment",
+    "office price",
+    "office cost"
+  ],
+  "shapes": [{ "part": "building" }, { "part": "badge-dollar" }]
+}

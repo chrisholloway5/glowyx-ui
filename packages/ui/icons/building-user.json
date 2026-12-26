@@ -1,0 +1,14 @@
+{
+  "id": "building-user",
+  "title": "Building with person",
+  "category": "buildings",
+  "tags": [
+    "my company",
+    "assigned company",
+    "company owner",
+    "personal company",
+    "my office",
+    "assigned office"
+  ],
+  "shapes": [{ "part": "building" }, { "part": "badge-user" }]
+}

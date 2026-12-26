@@ -1,0 +1,14 @@
+{
+  "id": "building-heart",
+  "title": "Building with heart",
+  "category": "buildings",
+  "tags": [
+    "loved company",
+    "liked company",
+    "company wishlist",
+    "health company",
+    "loved office",
+    "liked office"
+  ],
+  "shapes": [{ "part": "building" }, { "part": "badge-heart" }]
+}

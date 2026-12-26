@@ -1,0 +1,14 @@
+{
+  "id": "building-swap",
+  "title": "Building with two arrows",
+  "category": "buildings",
+  "tags": [
+    "transfer company",
+    "exchange company",
+    "swap company",
+    "replace company",
+    "transfer office",
+    "exchange office"
+  ],
+  "shapes": [{ "part": "building" }, { "part": "badge-swap" }]
+}

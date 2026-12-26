@@ -1,0 +1,14 @@
+{
+  "id": "building-sync",
+  "title": "Building with round arrow",
+  "category": "buildings",
+  "tags": [
+    "refresh company",
+    "sync company",
+    "update company",
+    "renew company",
+    "refresh office",
+    "sync office"
+  ],
+  "shapes": [{ "part": "building" }, { "part": "badge-sync" }]
+}

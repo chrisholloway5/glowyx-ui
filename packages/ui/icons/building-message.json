@@ -1,0 +1,14 @@
+{
+  "id": "building-message",
+  "title": "Building with speech bubble",
+  "category": "buildings",
+  "tags": [
+    "company comment",
+    "company chat",
+    "company feedback",
+    "discuss company",
+    "office comment",
+    "office chat"
+  ],
+  "shapes": [{ "part": "building" }, { "part": "badge-message" }]
+}
