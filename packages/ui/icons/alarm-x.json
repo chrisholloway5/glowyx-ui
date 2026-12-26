@@ -1,0 +1,14 @@
+{
+  "id": "alarm-x",
+  "title": "Alarm clock with cross",
+  "category": "time",
+  "tags": [
+    "delete alarm",
+    "cancel alarm",
+    "alarm failed",
+    "close alarm",
+    "delete wake-up call",
+    "cancel wake-up call"
+  ],
+  "shapes": [{ "part": "alarm" }, { "part": "badge-cross" }]
+}

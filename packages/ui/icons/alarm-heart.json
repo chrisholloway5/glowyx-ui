@@ -1,0 +1,14 @@
+{
+  "id": "alarm-heart",
+  "title": "Alarm clock with heart",
+  "category": "time",
+  "tags": [
+    "loved alarm",
+    "liked alarm",
+    "alarm wishlist",
+    "health alarm",
+    "loved wake-up call",
+    "liked wake-up call"
+  ],
+  "shapes": [{ "part": "alarm" }, { "part": "badge-heart" }]
+}
