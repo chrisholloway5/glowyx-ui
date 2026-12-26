@@ -3,7 +3,7 @@
  * same mail as text. For a server, a script or a test.
  */
 import type { ReactElement } from "react";
-import { contrastRatio, parseColor } from "./color-math.js";
+import { contrastRatio, convertColor, formatColor, parseColor } from "./color-math.js";
 
 export interface RenderedEmail {
   /** The whole document, from its doctype to the end. */
@@ -14,6 +14,7 @@ export interface RenderedEmail {
   problems: string[];
 }
 
+/** By their names in small letters, each value as it stands in the markup. */
 type Attributes = Map<string, string>;
 type Direction = "ltr" | "rtl";
 
@@ -22,9 +23,12 @@ const GMAIL_CUTS_AT = 102 * 1024;
 
 /** An element that isn't closed yet. */
 interface Open {
+  tag: string;
   /** What comes after its end. */
   after: string;
   dir: Direction;
+  /** Its `text-align`, which it hands on. */
+  align: string;
   /** The text version has nothing of what is in it. */
   silent: boolean;
   /** Whether the table around it only places things. */
@@ -32,28 +36,79 @@ interface Open {
   done?: () => void;
 }
 
-const pieces = /<!--[\s\S]*?-->|<(\/?)([a-z][\w-]*)((?:[^>"]|"[^"]*")*)>|[^<]+/gi;
-const attribute = /([^\s=/"]+)(?:="([^"]*)")?/g;
-/** One declaration of a style: a semicolon between quotation marks or brackets doesn't end it. */
-const declaration = /(?:[^;"'(]|"[^"]*"|'[^']*'|\((?:[^()]|\([^()]*\))*\))+/g;
-const empty = new Set(["area", "br", "col", "hr", "img", "input", "link", "meta", "wbr"]);
+/**
+ * What a mail is made of: a comment, a script or a style with all that is in it, a tag, words, and a
+ * sign that opens nothing. React writes only the plainest of it, but `dangerouslySetInnerHTML` may bring
+ * all that HTML allows.
+ */
+const pieces =
+  /<!--[\s\S]*?-->|<!(?!--)[^>]*>|<(script|style)(?=[\s>])[\s\S]*?<\/\1\s*>|<(\/?)([a-z][\w:-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>|[^<]+|</gi;
+const attribute = /([^\s=/"'>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g;
+const empty = /^(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)$/;
 
-const signs: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', nbsp: "\u00a0" };
+const signs = new Map(
+  "amp & lt < gt > quot \" apos ' nbsp \u00a0 copy © reg ® trade ™ euro € pound £ hellip … ndash – mdash — lsquo ‘ rsquo ’ sbquo ‚ ldquo “ rdquo ” bdquo „ laquo « raquo » bull • middot · times × deg ° szlig ß"
+    .split(" ")
+    .reduce<[string, string][]>((all, word, at, words) => {
+      if (at % 2) all.push([words[at - 1] ?? "", word]);
+      return all;
+    }, []),
+);
+/** Many editors write "&eacute;" for é: a letter and its accent. */
+const accents: Record<string, string> = {
+  grave: "\u0300",
+  acute: "\u0301",
+  circ: "\u0302",
+  tilde: "\u0303",
+  uml: "\u0308",
+  ring: "\u030a",
+  cedil: "\u0327",
+};
 const decode = (text: string) =>
-  text.replace(/&(?:#x([\da-f]+)|#(\d+)|(\w+));/gi, (whole, hex, number, name) =>
-    name ? (signs[name] ?? whole) : String.fromCodePoint(hex ? Number.parseInt(hex, 16) : +number),
+  text.replace(
+    /&(?:#x([\da-f]+)|#(\d+)|([a-z])(grave|acute|circ|tilde|uml|ring|cedil)|(\w+));/gi,
+    (whole, hex, number, letter, accent, name) => {
+      if (letter) return (letter + accents[accent.toLowerCase()]).normalize();
+      if (name) return signs.get(name) ?? whole;
+      const code = hex ? Number.parseInt(hex, 16) : Number(number);
+      return code > 0x10ffff ? "\ufffd" : String.fromCodePoint(code);
+    },
   );
-const encode = (text: string) =>
-  text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const quote = (text: string) =>
+  text.replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const encode = (text: string) => quote(text.replace(/&/g, "&amp;"));
 
 const write = (attributes: Attributes) =>
-  [...attributes].map(([name, value]) => ` ${name}="${encode(value)}"`).join("");
+  [...attributes].map(([name, value]) => ` ${name}="${quote(value)}"`).join("");
+
+/** The declarations of a style. A semicolon between quotation marks or brackets ends none. */
+function declarationsOf(style: string): string[] {
+  const found: string[] = [];
+  let from = 0;
+  let depth = 0;
+  let mark = "";
+  for (let at = 0; at < style.length; at++) {
+    const sign = style.charAt(at);
+    if (sign === "\\") at++;
+    else if (mark) mark = sign === mark ? "" : mark;
+    else if (sign === '"' || sign === "'") mark = sign;
+    else if (sign === "(") depth++;
+    else if (sign === ")") depth = Math.max(0, depth - 1);
+    else if (sign === ";" && !depth) {
+      found.push(style.slice(from, at).trim());
+      from = at + 1;
+    }
+  }
+  // What is still open ends with the style, as in a browser. In the rule for the dark it would go on.
+  found.push(style.slice(from).trim() + mark + ")".repeat(depth));
+  return found.filter(Boolean);
+}
 
 /** What the frame says about each variable, by day and by night. */
 function valuesOf(style: string): Map<string, readonly [light: string, dark: string]> {
   const values = new Map<string, readonly [string, string]>();
-  for (const [text] of style.matchAll(declaration)) {
-    const [, name, value] = /^\s*(--glowyx-email-[\w-]+):([\s\S]*)$/.exec(text) ?? [];
+  for (const text of declarationsOf(style)) {
+    const [, name, value] = /^(--glowyx-email-[\w-]+):([\s\S]*)$/.exec(text) ?? [];
     if (!name || value === undefined) continue;
     const both = /^var\(--glowyx-if-light, (.*)\) var\(--glowyx-if-dark, (.*)\)$/.exec(value);
     values.set(name, both ? [both[1] ?? "", both[2] ?? ""] : [value, value]);
@@ -61,12 +116,46 @@ function valuesOf(style: string): Map<string, readonly [light: string, dark: str
   return values;
 }
 
+const sideOf = (at: string, dir: Direction) =>
+  (at === "start") === (dir === "ltr") ? "left" : "right";
+
 /** Many programs know left and right only. */
 function withSides(text: string, dir: Direction): string {
-  const side = (at: string) => ((at === "start") === (dir === "ltr") ? "left" : "right");
+  const side = (way: string, at: string) =>
+    way === "inline" ? sideOf(at, dir) : at === "start" ? "top" : "bottom";
   return text
-    .replace(/^(margin|padding|border)-inline-(start|end)/, (_, what, at) => `${what}-${side(at)}`)
-    .replace(/^text-align:(start|end)$/, (_, at) => `text-align:${side(at)}`);
+    .replace(
+      /^(margin|padding|border)-(inline|block)-(start|end)/,
+      (_, what, way, at) => `${what}-${side(way, at)}`,
+    )
+    .replace(
+      /^(margin|padding)-(inline|block):\s*([^\s()]+)(?:\s+([^\s()]+))?$/,
+      (_, what, way, start, end = start) =>
+        `${what}-${side(way, "start")}:${start};${what}-${side(way, "end")}:${end}`,
+    )
+    .replace(/^text-align:\s*(start|end)\b/, (_, at) => `text-align:${sideOf(at, dir)}`);
+}
+
+/** A colour as old programs read it. Gmail drops the whole style of an element that has a newer form. */
+function plainColor(written: string): string {
+  const color = parseColor(written);
+  if (!color) return written;
+  if (color.alpha === 1) return formatColor(color);
+  const { r, g, b } = convertColor(color, "rgb");
+  return `rgba(${[r, g, b].map(Math.round).join(",")},${Number(color.alpha.toFixed(3))})`;
+}
+
+/** Which of the open elements a tag closes. As in a browser, none of those around its cell or its table. */
+function openAt(stack: readonly Open[], tag: string): number {
+  const walls = /^(table|tbody|thead|tfoot|tr|td|th|caption)$/.test(tag)
+    ? /^table$/
+    : /^(table|td|th|caption)$/;
+  for (let at = stack.length - 1; at >= 0; at--) {
+    const { tag: open } = stack[at] as Open;
+    if (open === tag) return at;
+    if (walls.test(open)) break;
+  }
+  return -1;
 }
 
 /** Tables for Outlook on Windows, which knows no max-width and puts no boxes beside each other. */
@@ -85,84 +174,156 @@ function forOutlook(what: string): readonly [before: string, after: string] {
   return [`<!--[if mso]>${open}<![endif]-->`, `<!--[if mso]>${close}<![endif]-->`];
 }
 
-/** Writes the text version while the mail goes by. */
+const listTag = /^[ou]l$/;
+const wideTag = /^(p|h[1-6]|blockquote|pre|dl|figure)$/;
+const blockTag =
+  /^(div|table|caption|tr|li|hr|d[dt]|figcaption|address|section|article|aside|header|footer|main|nav|form|center)$/;
+
+/**
+ * Writes the text version while the mail goes by. What stands between two words is kept until the second
+ * comes, so nothing is ever read again: the time grows with the length and no faster.
+ */
 function textWriter() {
-  let text = "";
-  const lists: number[] = [];
-  /** Ends the line, and leaves `lines - 1` empty ones. */
-  const gap = (lines: number) => {
-    text = text.replace(/[ \u00a0]+$/, "");
-    if (!text) return;
-    const there = /\n*$/.exec(text)?.[0].length ?? 0;
-    text += "\n".repeat(Math.max(0, lines - there));
+  const said: (readonly [before: string, words: string])[] = [];
+  /** The number of the next point of each list around, and none for a list without numbers. */
+  const lists: (number | undefined)[] = [];
+  /**
+   * What comes before the next word: line breaks, or else a space, and then the sign of a point or the
+   * room between two cells.
+   */
+  let lines = 0;
+  let room = "";
+  let point = "";
+  let afterPicture = false;
+  /** Where the row of a table begins. */
+  let row = 0;
+
+  const put = (words: string) => {
+    said.push([(said.length ? "\n".repeat(lines) || room : "") + point, words]);
+    lines = 0;
+    room = "";
+    point = "";
+  };
+  /** Ends the line, and leaves `least - 1` empty ones. */
+  const gap = (least: number) => {
+    room = "";
+    // What is in a point or in a cell begins on its line.
+    if (!point) lines = Math.max(lines, least);
   };
   const add = (words: string) => {
-    const line = words.replace(/[ \t\r\n]+/g, " ").replace(/[\u00ad\u200b\u2060\ufeff]/g, "");
-    text += !text || /[\s]$/.test(text) ? line.trimStart() : line;
+    const line = words.replace(/[\u00ad\u200b\u2060\ufeff]/g, "").replace(/[ \t\r\n]+/g, " ");
+    if (!line) return;
+    const inner = line.trim();
+    if (!inner) {
+      room ||= " ";
+      return;
+    }
+    room ||= line.slice(0, line.length - line.trimStart().length);
+    if (afterPicture && /^[\p{L}\p{N}]/u.test(inner)) room ||= " ";
+    afterPicture = false;
+    put(inner);
+    room = line.slice(line.trimEnd().length);
   };
-  const space = (tag: string) =>
-    /^(p|h[1-6]|blockquote)$/.test(tag)
-      ? 2
-      : /^[ou]l$/.test(tag)
-        ? lists.length > 1
-          ? 1
-          : 2
-        : /^(div|table|tr|li|hr)$/.test(tag)
-          ? 1
-          : 0;
+  const space = (tag: string) => {
+    const lone = wideTag.test(tag) || (listTag.test(tag) && lists.length < 2);
+    if (lone) gap(2);
+    else if (blockTag.test(tag) || listTag.test(tag)) gap(1);
+  };
   return {
     add,
     gap,
-    open(tag: string) {
-      if (/^[ou]l$/.test(tag)) lists.push(tag === "ol" ? 1 : 0);
-      const lines = space(tag);
-      if (lines) gap(lines);
-      if (tag === "br") text = `${text.trimEnd()}\n`;
-      if (tag === "li" && lists.length) {
-        const at = lists.length - 1;
-        const number = lists[at] ?? 0;
-        text += `${"  ".repeat(at)}${number ? `${number}.` : "-"} `;
-        if (number) lists[at] = number + 1;
+    open(tag: string, start?: string) {
+      if (listTag.test(tag))
+        lists.push(tag === "ol" ? Number.parseInt(start ?? "1", 10) || 0 : undefined);
+      space(tag);
+      if (tag === "br") {
+        room = "";
+        if (!point) lines = Math.min(lines + 1, 2);
+      } else if (tag === "hr") {
+        put("----------");
+        gap(1);
+      } else if (tag === "tr") {
+        row = said.length;
+      } else if (tag === "li") {
+        const at = Math.max(0, lists.length - 1);
+        const number = lists[at];
+        point = `${"  ".repeat(at)}${number === undefined ? "-" : `${number}.`} `;
+        if (number !== undefined) lists[at] = number + 1;
       }
     },
     close(tag: string) {
-      const lines = space(tag);
-      if (lines) gap(lines);
-      if (/^[ou]l$/.test(tag)) lists.pop();
+      // A point or a cell with nothing in it.
+      if (tag === "li" || tag === "tr" || listTag.test(tag)) point = "";
+      space(tag);
+      if (listTag.test(tag)) lists.pop();
     },
-    /** Between two figures of a row. */
+    /** Its words stand for a picture, and a word right beside it isn't one with them. */
+    picture(alt: string) {
+      if (!alt.trim()) return;
+      room ||= " ";
+      add(alt);
+      afterPicture = true;
+    },
+    /** Between two cells of a row, whatever stands in them. */
     apart() {
-      text = `${text.trimEnd()}  `;
+      if (said.length === row) return;
+      lines = 0;
+      point = "  ";
     },
-    length: () => text.length,
+    at: () => said.length,
     /** Puts the address behind the words of a link, unless they are the address. */
     link(from: number, href: string) {
-      const address = href.replace(/^(mailto|tel):/i, "");
-      const words = text.slice(from).trim();
+      const address = href
+        .trim()
+        .replace(/^mailto:([^?]*).*$/is, "$1")
+        .replace(/^tel:/i, "");
+      const words = said
+        .slice(from)
+        .map(([before, word], at) => (at ? before + word : word))
+        .join("");
       const bare = (place: string) => place.replace(/^https?:\/\//i, "").replace(/\/$/, "");
-      if (bare(words) === bare(address)) return;
-      text = `${text.trimEnd()}${words ? ` (${address})` : address}`;
+      if (!words) put(address);
+      else if (bare(words) !== bare(address)) said.push(["", ` (${address})`]);
     },
-    end: () => (text.trim() ? `${text.replace(/\u00a0/g, " ").trim()}\n` : ""),
+    end: () => {
+      const text = said.map(([before, words]) => before + words).join("");
+      return text && `${text.replace(/\u00a0/g, " ")}\n`;
+    },
   };
 }
 
-const runsScript = (address: string) =>
-  /^javascript:/i.test(
-    Array.from(address)
-      .filter((sign) => sign > " ")
-      .join(""),
-  );
+/** The attributes that take an address, and whether it is that of a picture. */
+const addresses = new Map([
+  ["href", false],
+  ["xlink:href", false],
+  ["action", false],
+  ["formaction", false],
+  ["src", true],
+  ["srcset", true],
+  ["poster", true],
+  ["background", true],
+]);
 
-/** What is wrong with an address, for a mail that is read far from your site. */
-function addressProblem(address: string, picture: boolean): string | undefined {
-  if (runsScript(address)) return `"${address.trim()}" runs a script. It was left out.`;
-  if (picture && /^data:/i.test(address)) {
-    return "A picture is written into the mail (data:), which Gmail doesn't show. Put it on your site and give its address.";
+const short = (text: string) => (text.length > 90 ? `${text.slice(0, 90)}…` : text);
+
+/** What is wrong with an address, for a mail that is read far from your site, and whether it stays out. */
+function addressProblem(address: string, picture: boolean): [problem?: string, out?: boolean] {
+  // Browsers skip spaces and control characters in front of it, and line breaks within.
+  const place = Array.from(address)
+    .filter((sign) => sign > " ")
+    .join("");
+  const name = `"${short(address.trim())}"`;
+  if (/^javascript:/i.test(place)) return [`${name} runs a script. It was left out.`, true];
+  if (picture && /^data:image\//i.test(place)) {
+    return [
+      "A picture is written into the mail (data:), which Gmail doesn't show. Put it on your site and give its address.",
+    ];
   }
-  return /^[a-z][a-z\d+.-]*:/i.test(address)
-    ? undefined
-    : `"${address}" leads nowhere in a mail. Write the whole address, with https:// and your site.`;
+  if (/^data:/i.test(place))
+    return [`${name} is a file written out (data:) and no address. It was left out.`, true];
+  return /^[a-z][a-z\d+.-]*:/i.test(place)
+    ? []
+    : [`${name} leads nowhere in a mail. Write the whole address, with https:// and your site.`];
 }
 
 /** Which text stands on what. */
@@ -196,6 +357,8 @@ function contrastProblems(values: ReturnType<typeof valuesOf>, dark: boolean): s
   }
   return [...found.values()];
 }
+
+const NO_SCRIPT = "A script runs in no mail program. It was left out.";
 
 /** What a bundler puts in: a copied file must compile without Node's types. */
 declare const process: { env: { NODE_ENV?: string } };
@@ -233,145 +396,215 @@ export async function renderEmail(mail: ReactElement): Promise<RenderedEmail> {
 
   const problems = new Set<string>();
   const words = textWriter();
-  /** The class of each declaration that is another one in the dark. */
+  /** The class for each set of declarations that are others in the dark. */
   const dark = new Map<string, string>();
   const stack: Open[] = [];
   let values: ReturnType<typeof valuesOf> | undefined;
   let frame = { lang: "en", dir: "ltr" as Direction, title: "", mode: "", ground: "" };
   let body = "";
-  /** Whether the next cell of a table for figures is the first of its row. */
-  let first = true;
+  let styles = "";
 
-  /** One style as it is sent, and the classes for its night. */
+  /** Whether an address goes into the mail. */
+  const goes = (address: string, picture: boolean) => {
+    const [problem, out] = addressProblem(address, picture);
+    if (problem) problems.add(problem);
+    return !out;
+  };
+
+  /** Pictures and colours of one declaration as they are sent. */
+  const plainValue = (text: string) =>
+    text.replace(
+      /url\(\s*("[^"]*"|'[^']*'|[^()"']*)\s*\)|#(?:[\da-f]{4}){1,2}\b|\b(?:rgb|hsl|oklch)a?\([^()]*\)/gi,
+      (written, address?: string) =>
+        address === undefined
+          ? plainColor(written)
+          : goes(address.trim().replace(/^(["'])(.*)\1$/s, "$2"), true)
+            ? written
+            : "none",
+    );
+
+  /** One style as it is sent, and the class for its night. */
   const plain = (style: string, dir: Direction) => {
-    const classes: string[] = [];
-    const lines = [...style.matchAll(declaration)].flatMap(([text]) => {
-      if (/^\s*--glowyx-/.test(text)) return [];
-      const [day, night] = ([0, 1] as const).map((mode) =>
+    const day: string[] = [];
+    const night: string[] = [];
+    const others: string[] = [];
+    for (const text of declarationsOf(style)) {
+      if (text.startsWith("--glowyx-")) continue;
+      const [light, dusk] = ([0, 1] as const).map((mode) =>
         withSides(
-          text
-            .trim()
-            .replace(
+          plainValue(
+            text.replace(
               /var\((--glowyx-email-[\w-]+)\)/g,
               (_, name) => values?.get(name)?.[mode] ?? "inherit",
             ),
+          ),
           dir,
         ),
       ) as [string, string];
-      if (day !== night && !/[<>{}]/.test(night)) {
-        const name = dark.get(night) ?? `dark-${dark.size + 1}`;
-        dark.set(night, name);
-        classes.push(name);
+      if (/\b(?:var|color-mix|light-dark|(?:ok)?lab|lch|hwb|color)\(/i.test(light)) {
+        problems.add(
+          `"${short(light)}" has a value that Gmail and Outlook don't know. Write it out, such as "#2351de".`,
+        );
       }
-      return day === "display:none" ? [day, "mso-hide:all"] : [day];
-    });
-    return { style: lines.join(";"), classes };
+      day.push(light);
+      if (light === "display:none") day.push("mso-hide:all");
+      // What comes later takes a part of it back, as "border-top" does of "border": then also at night.
+      const [property = ""] = light.split(":");
+      const again = others.some(
+        (other) => property.startsWith(`${other}-`) || other.startsWith(`${property}-`),
+      );
+      // A sign that would end the rule or the whole stylesheet.
+      if ((light === dusk && !again) || /[<>{}\r\n]|\/\*/.test(dusk)) continue;
+      others.push(property);
+      night.push(...dusk.split(/;(?=(?:margin|padding)-)/));
+    }
+    const rule = night.map((line) => `${line.replace(/\s*!important$/i, "")} !important`).join(";");
+    if (rule && !dark.has(rule)) dark.set(rule, `dark-${dark.size + 1}`);
+    return { style: day.join(";"), name: dark.get(rule) };
   };
 
-  for (const [piece, closes, name, rest] of markup.matchAll(pieces)) {
+  for (const [piece, whole, closes, name, rest = ""] of markup.matchAll(pieces)) {
     const around = stack.at(-1);
+    if (whole) {
+      if (!around) continue;
+      // Gmail reads a stylesheet in the head only.
+      if (whole.toLowerCase() === "style") styles += piece;
+      else problems.add(NO_SCRIPT);
+      continue;
+    }
     if (name === undefined) {
       if (!around) continue;
-      body += piece;
-      if (!piece.startsWith("<!--") && !around.silent) words.add(decode(piece));
+      body += piece === "<" ? "&lt;" : piece;
+      if (!piece.startsWith("<!") && !around.silent) words.add(decode(piece));
       continue;
     }
     const tag = name.toLowerCase();
     if (closes) {
-      const ended = stack.pop();
-      if (!ended) continue;
-      ended.done?.();
-      if (!ended.silent) words.close(tag);
-      body += `</${tag}>${ended.after}`;
+      const at = openAt(stack, tag);
+      // It closes nothing that is open.
+      if (at < 0) continue;
+      // HTML needs no end for some, such as a paragraph before the next one.
+      for (const ended of stack.splice(at).reverse()) {
+        ended.done?.();
+        if (!ended.silent) words.close(ended.tag);
+        body += (ended.tag === tag ? `</${tag}>` : "") + ended.after;
+      }
       // What follows the frame isn't part of the mail.
       if (!stack.length) break;
       continue;
     }
 
-    const attributes: Attributes = new Map(
-      [...(rest ?? "").matchAll(attribute)].map(([, key = "", value = ""]) => [key, decode(value)]),
-    );
-    const take = (key: string) => {
+    const attributes: Attributes = new Map();
+    for (const [, key = "", ...found] of rest.matchAll(attribute)) {
+      const small = key.toLowerCase();
+      if (!attributes.has(small)) attributes.set(small, found.find((value) => value) ?? "");
+    }
+    const read = (key: string) => {
       const value = attributes.get(key);
+      return value === undefined ? undefined : decode(value);
+    };
+    const take = (key: string) => {
+      const value = read(key);
       attributes.delete(key);
       return value;
     };
     if (!around) {
       // React 19 writes hints for pictures in front of all.
       if (!attributes.has("data-email-frame")) continue;
-      values = valuesOf(attributes.get("style") ?? "");
+      values = valuesOf(read("style") ?? "");
       frame = {
-        lang: attributes.get("lang") ?? "en",
-        dir: attributes.get("dir") === "rtl" ? "rtl" : "ltr",
+        lang: read("lang") ?? "en",
+        dir: read("dir") === "rtl" ? "rtl" : "ltr",
         title: take("data-email-title") ?? "",
         mode: take("data-email-frame") ?? "",
         ground: "",
       };
     }
-    const dir = /^(ltr|rtl)$/.test(attributes.get("dir") ?? "")
-      ? (attributes.get("dir") as Direction)
-      : (around?.dir ?? "ltr");
+    if (tag === "script") {
+      problems.add(NO_SCRIPT);
+      continue;
+    }
+    const written = read("dir")?.toLowerCase();
+    const dir = written === "ltr" || written === "rtl" ? written : (around?.dir ?? "ltr");
     const own = take("data-email-text");
     const said = take("data-email-problem");
     for (const problem of said ? said.split("\n") : []) problems.add(problem);
     const [before, after] = forOutlook(take("data-email-outlook") ?? "");
-    for (const key of [...attributes.keys()]) if (key.startsWith("data-")) attributes.delete(key);
+    for (const key of [...attributes.keys()]) {
+      if (key.startsWith("on")) problems.add(NO_SCRIPT);
+      if (/^(data-|on)/.test(key)) attributes.delete(key);
+    }
 
-    for (const key of ["href", "src"] as const) {
-      const address = attributes.get(key);
-      if (address === undefined) continue;
-      const problem = addressProblem(address, key === "src");
-      if (problem) problems.add(problem);
-      if (runsScript(address)) attributes.delete(key);
+    for (const [key, picture] of addresses) {
+      const value = read(key);
+      if (value === undefined) continue;
+      const all =
+        key === "srcset"
+          ? [...value.matchAll(/(?:^|,)\s*([^\s,]\S*)/g)].map(([, address = ""]) => address)
+          : [value];
+      // What was looked at is what is written.
+      if (all.map((address) => goes(address, picture)).every(Boolean)) {
+        attributes.set(key, value.replace(/&/g, "&amp;"));
+      } else attributes.delete(key);
     }
     if (tag === "img" && !attributes.has("alt")) {
       problems.add(
-        `The picture "${attributes.get("src")}" has no alt. Say what it shows, or alt="" for decoration.`,
+        `The picture "${short(read("src") ?? "")}" has no alt. Say what it shows, or alt="" for decoration.`,
       );
     }
 
-    const style = attributes.get("style");
-    if (style !== undefined) {
-      const { style: sent, classes } = plain(style, dir);
-      attributes.set("style", sent);
-      if (classes.length) {
-        attributes.set("class", [attributes.get("class"), ...classes].filter(Boolean).join(" "));
+    let style = read("style");
+    let align =
+      /(?:^|;)\s*text-align:\s*([\w-]+)/.exec(style ?? "")?.[1] ?? attributes.get("align");
+    if (align === undefined) {
+      align = around?.align ?? "start";
+      // "start" is handed on as a side by now, and that is another one here.
+      if (around && around.dir !== dir && /^(start|end)$/.test(align)) {
+        style = `text-align:${align};${style ?? ""}`;
       }
+    }
+    if (style !== undefined) {
+      const { style: sent, name: night } = plain(style, dir);
+      attributes.set("style", sent.replace(/&/g, "&amp;"));
+      if (night) attributes.set("class", `${attributes.get("class") ?? ""} ${night}`.trim());
       if (!around) {
-        frame.ground = `${classes.length ? ` class="${classes.join(" ")}"` : ""} style="margin:0;padding:0;${encode(sent)}"`;
+        // Of all that the frame has, only its ground is that of the whole page.
+        const ground = declarationsOf(style).filter((line) => line.startsWith("background"));
+        const page = plain(ground.join(";"), dir);
+        frame.ground = `${page.name ? ` class="${page.name}"` : ""} style="margin:0;padding:0;${encode(page.style)}"`;
       }
     }
 
-    const silent = around?.silent === true || own !== undefined;
-    if (own !== undefined && !around?.silent) {
-      if (own) {
-        words.open(tag);
-        words.add(own);
-        words.gap(1);
-      }
-    } else if (!silent) {
+    const silent =
+      around?.silent === true || own !== undefined || tag === "title" || tag === "template";
+    if (own && !around?.silent) {
       words.open(tag);
-      if (tag === "img") words.add(attributes.get("alt") ?? "");
-      if (tag === "tr") first = true;
+      words.add(own);
+      words.gap(1);
+    } else if (!silent) {
       if (tag === "td" || tag === "th") {
         if (around?.layout) words.gap(1);
-        else if (!first) words.apart();
-        first = false;
+        else words.apart();
       }
+      words.open(tag, read("start"));
+      if (tag === "img") words.picture(read("alt") ?? "");
     }
-    body += `${before}<${tag}${write(attributes)}>`;
-    if (empty.has(tag)) {
+    // Inside a drawing an element may end with its own tag.
+    const shut = /(^|[\s"'])\/$/.test(rest) ? "/" : "";
+    body += `${before}<${tag}${write(attributes)}${shut}>`;
+    if (empty.test(tag)) {
       body += after;
       continue;
     }
-    const from = words.length();
-    const href = attributes.get("href");
+    const from = words.at();
+    const href = read("href");
     stack.push({
+      tag,
       after,
       dir,
+      align,
       silent,
-      layout:
-        tag === "table" ? attributes.get("role") === "presentation" : (around?.layout ?? false),
+      layout: tag === "table" ? read("role") === "presentation" : (around?.layout ?? false),
       ...(tag === "a" && href && !silent ? { done: () => words.link(from, href) } : {}),
     });
   }
@@ -380,7 +613,7 @@ export async function renderEmail(mail: ReactElement): Promise<RenderedEmail> {
 
   const both = frame.mode === "both";
   const scheme = both ? "light dark" : frame.mode;
-  const night = [...dark].map(([line, name]) => `.${name}{${line}!important}`).join("");
+  const night = [...dark].map(([rule, name]) => `.${name}{${rule}}`).join("");
   const html = [
     "<!doctype html>",
     `<html lang="${encode(frame.lang)}" dir="${frame.dir}" xmlns:o="urn:schemas-microsoft-com:office:office">`,
@@ -394,7 +627,7 @@ export async function renderEmail(mail: ReactElement): Promise<RenderedEmail> {
     '<meta name="x-apple-disable-message-reformatting">',
     `<title>${encode(frame.title)}</title>`,
     "<!--[if mso]><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml><![endif]-->",
-    `<style>:root{color-scheme:${scheme}}${night && `@media (prefers-color-scheme:dark){${night}}`}</style>`,
+    `<style>:root{color-scheme:${scheme}}${night && `@media (prefers-color-scheme:dark){${night}}`}</style>${styles}`,
     "</head>",
     `<body${frame.ground}>`,
     body,
