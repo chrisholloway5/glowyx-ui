@@ -1,0 +1,17 @@
+{
+  "id": "desk-check",
+  "title": "Desk with check",
+  "category": "furniture",
+  "tags": [
+    "desk done",
+    "approved desk",
+    "confirmed desk",
+    "desk complete",
+    "workplace done",
+    "approved workplace"
+  ],
+  "shapes": [
+    { "part": "desk" },
+    { "part": "badge-check", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

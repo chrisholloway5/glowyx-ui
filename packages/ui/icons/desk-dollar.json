@@ -1,0 +1,17 @@
+{
+  "id": "desk-dollar",
+  "title": "Desk with dollar sign",
+  "category": "furniture",
+  "tags": [
+    "desk price",
+    "desk cost",
+    "paid desk",
+    "desk payment",
+    "workplace price",
+    "workplace cost"
+  ],
+  "shapes": [
+    { "part": "desk" },
+    { "part": "badge-dollar", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}
