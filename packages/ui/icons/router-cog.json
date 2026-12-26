@@ -1,0 +1,14 @@
+{
+  "id": "router-cog",
+  "title": "Router settings",
+  "category": "connectivity",
+  "tags": [
+    "router settings",
+    "configure router",
+    "manage router",
+    "router options",
+    "hotspot settings",
+    "configure hotspot"
+  ],
+  "shapes": [{ "part": "router" }, { "part": "badge-gear" }]
+}

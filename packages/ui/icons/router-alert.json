@@ -1,0 +1,14 @@
+{
+  "id": "router-alert",
+  "title": "Router with alert",
+  "category": "connectivity",
+  "tags": [
+    "router warning",
+    "router problem",
+    "router error",
+    "check router",
+    "hotspot warning",
+    "hotspot problem"
+  ],
+  "shapes": [{ "part": "router" }, { "part": "badge-alert" }]
+}

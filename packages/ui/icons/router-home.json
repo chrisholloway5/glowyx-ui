@@ -1,0 +1,14 @@
+{
+  "id": "router-home",
+  "title": "Router with house",
+  "category": "connectivity",
+  "tags": [
+    "home router",
+    "router at home",
+    "household router",
+    "house router",
+    "home hotspot",
+    "hotspot at home"
+  ],
+  "shapes": [{ "part": "router" }, { "part": "badge-home" }]
+}
