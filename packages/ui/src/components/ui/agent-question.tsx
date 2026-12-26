@@ -388,7 +388,7 @@ function Frame({
         ? [
             status === "skipped" ? "gap-0.5" : "gap-2",
             receiptClasses,
-            "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+            "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           ]
         : variantClasses[variant],
     ),
@@ -572,7 +572,7 @@ export const AgentQuestionItem = forwardRef<HTMLElement, AgentQuestionItemProps>
                     id={titleId}
                     data-slot="agent-question-title"
                     tabIndex={-1}
-                    className="relative rounded-sm font-medium text-base leading-snug wrap-break-word focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+                    className="relative rounded-sm font-medium text-base leading-snug wrap-break-word focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
                   >
                     {count > 1 && (
                       <span data-slot="agent-question-position" className="sr-only">

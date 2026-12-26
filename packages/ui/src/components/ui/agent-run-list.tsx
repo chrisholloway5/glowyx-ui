@@ -564,8 +564,8 @@ export const AgentRun = forwardRef<HTMLLIElement, AgentRunProps>(function AgentR
       "wrap-anywhere min-w-0 rounded-sm border-0 bg-transparent p-0 text-start font-medium text-foreground leading-5 no-underline focus-visible:outline-hidden",
       isPressable
         ? // The whole row takes the press, and wears the ring inside its edge, where nothing cuts it off.
-          "cursor-pointer after:absolute after:inset-0 after:rounded-xl focus-visible:after:inset-ring-[3px] focus-visible:after:inset-ring-ring forced-colors:focus-visible:after:outline-[3px] forced-colors:focus-visible:after:-outline-offset-3 forced-colors:focus-visible:after:outline-[Highlight]"
-        : "focus-visible:ring-[3px] focus-visible:ring-ring",
+          "cursor-(--glowyx-cursor-action,pointer) after:absolute after:inset-0 after:rounded-xl focus-visible:after:inset-ring-(length:--glowyx-ring-width,3px) focus-visible:after:inset-ring-ring forced-colors:focus-visible:after:outline-[3px] forced-colors:focus-visible:after:-outline-offset-3 forced-colors:focus-visible:after:outline-[Highlight]"
+        : "focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
     ),
     {
       ...(isLink ? { href, render } : open ? { type: "button", onClick: () => open(value) } : {}),
