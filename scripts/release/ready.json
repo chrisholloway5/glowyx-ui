@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 701,
+    "components": 705,
     "templates": 5,
     "icons": 7085,
     "fonts": 532,
@@ -68,6 +68,7 @@
       "data-table-columns": "Data Table Columns | A panel where people choose which columns a table shows, their order and pins.",
       "data-table-export": "Data Table Export | A menu to download or copy a table's rows, or to print them all.",
       "diff-viewer": "Diff Viewer | Shows what changed between two texts, side by side or in one column.",
+      "email-code": "Email Code | A code in a mail that is easy to read, and is copied without spaces.",
       "empty-illustrations": "Empty Illustrations | Pictures for lists, searches, inboxes and carts with nothing in them.",
       "error-illustrations": "Error Illustrations | Pictures for pages not found, broken, offline, closed or forbidden.",
       "feed": "Feed | A stream of posts or news that grows as people read, with a notice of new ones.",
@@ -118,6 +119,7 @@
     "layout": {
       "backdrop": "Backdrop | A part of a page with an effect or a picture behind its content.",
       "bento-grid": "Bento Grid | Tiles of different sizes that always close to a full rectangle.",
+      "email-columns": "Email Columns | Two or three columns in a mail that stand below each other on a phone.",
       "email-frame": "Email Frame | The outer page of a mail, and the function that writes the HTML to send.",
       "masonry": "Masonry | Packs cards of different heights into columns without holes between them.",
       "section-parts": "Section Parts | The width, space, ground and heading that every section of a website shares."
@@ -249,6 +251,8 @@
       "cart": "Cart | The shopping cart: its lines, what was removed, its total and the way to pay.",
       "checkout-parts": "Checkout Parts | The page of a checkout: contact, address, delivery and payment, with the order beside them.",
       "delivery-estimate": "Delivery Estimate | Says on the product page when it would arrive, and until when to order for that.",
+      "email-button": "Email Button | A button for a mail that can be pressed anywhere on its face, without a picture.",
+      "email-lines": "Email Lines | What was bought with picture, number and price, and the sums beneath, in a mail.",
       "invoice": "Invoice | A bill people can read, print and check, with several tax rates and any currency.",
       "journey-card": "Journey Card | One connection by train, bus or plane, with its times, its changes and its price.",
       "nutrition-table": "Nutrition Table | What is in a food by 100 g and by portion, with its ingredients and allergens.",

@@ -3089,6 +3089,28 @@ export {
   type EditNoticeStatus,
 } from "./components/ui/edit-notice.js";
 export {
+  EmailButton,
+  type EmailButtonOwnProps,
+  type EmailButtonProps,
+  EmailButtonRow,
+  type EmailButtonRowOwnProps,
+  type EmailButtonRowProps,
+} from "./components/ui/email-button.js";
+export {
+  EmailCode,
+  type EmailCodeLabels,
+  type EmailCodeOwnProps,
+  type EmailCodeProps,
+} from "./components/ui/email-code.js";
+export {
+  EmailColumn,
+  type EmailColumnOwnProps,
+  type EmailColumnProps,
+  EmailColumns,
+  type EmailColumnsOwnProps,
+  type EmailColumnsProps,
+} from "./components/ui/email-columns.js";
+export {
   EmailField,
   type EmailFieldChangeDetails,
   type EmailFieldLabels,
@@ -3125,6 +3147,21 @@ export {
   type EmailLogoProps,
   type EmailPerson,
 } from "./components/ui/email-image.js";
+export {
+  type EmailFact,
+  EmailFacts,
+  type EmailFactsOwnProps,
+  type EmailFactsProps,
+  type EmailLine,
+  EmailLines,
+  type EmailLinesLabels,
+  type EmailLinesOwnProps,
+  type EmailLinesProps,
+  type EmailTotal,
+  EmailTotals,
+  type EmailTotalsOwnProps,
+  type EmailTotalsProps,
+} from "./components/ui/email-lines.js";
 export {
   EmailDivider,
   type EmailDividerProps,
