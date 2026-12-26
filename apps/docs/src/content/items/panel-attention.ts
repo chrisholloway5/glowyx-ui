@@ -29,7 +29,7 @@ export default {
 }`,
     },
     {
-      text: "`onAct`, `onLater` and `onDismiss` do the work on your server, and `onUndo` takes it back. While a promise that they return is on its way the button works, and if it fails the row stays and says so. What you leave out isn't offered.",
+      text: "`onAct`, `onLater` and `onDismiss` do the work on your server, and `onUndo` takes it back. While a promise that they return is on its way the button works. If it fails or comes back with `{ ok: false, message }`, the row stays and says so. What you leave out isn't offered.",
       code: `<PanelAttention
   items={items}
   onAct={(id) => post("/tasks/done", { id })}

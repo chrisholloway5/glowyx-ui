@@ -155,7 +155,8 @@ export const labels = {
   left: (done: string, count: number) =>
     count === 0 ? `${done}. Nothing is left` : `${done}. ${count} left`,
   back: "Back in the list",
-  failed: "That didn't work, and nothing has changed.",
+  /** Without an answer nobody knows what has changed, so it claims nothing. */
+  failed: "That didn't work. Try again.",
   notUndone: "It couldn't be taken back.",
   nothing: "Nothing needs you",
   checked: (time: string) => `Checked at ${time}`,

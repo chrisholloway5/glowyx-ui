@@ -118,12 +118,102 @@ describe("PanelAttention", () => {
     const onAct = vi.fn().mockRejectedValueOnce(new Error("503")).mockResolvedValue(undefined);
     render(<PanelAttention items={[item("a")]} onAct={onAct} />);
     await press("Do it: a");
-    expect(screen.getByText("That didn't work, and nothing has changed.")).toBeTruthy();
-    expect(await said()).toBe("That didn't work, and nothing has changed.");
+    expect(screen.getByText(data.labels.failed)).toBeTruthy();
+    expect(await said()).toBe(data.labels.failed);
     await press("Do it: a");
     const row = within(screen.getAllByRole("listitem")[0] as HTMLElement);
-    expect(row.queryByText("That didn't work, and nothing has changed.")).toBeNull();
+    expect(row.queryByText(data.labels.failed)).toBeNull();
     expect(row.getByText("Done")).toBeTruthy();
+  });
+
+  it("takes a no that is returned for one, and says why", async () => {
+    const onAct = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, message: "The card has run out." })
+      .mockResolvedValueOnce({ ok: false, canceled: true });
+    render(<PanelAttention items={[item("a")]} onAct={onAct} />);
+    await press("Do it: a");
+    expect(screen.queryByText("Done")).toBeNull();
+    expect(screen.getByText("The card has run out.")).toBeTruthy();
+    expect(await said()).toBe("The card has run out.");
+    // Called off at the question who is there: there is nothing to say.
+    await press("Do it: a");
+    expect(screen.getByRole("button", { name: "Do it: a" })).toBeTruthy();
+    expect(screen.queryByText(data.labels.failed)).toBeNull();
+    expect(await said()).not.toBe(data.labels.failed);
+  });
+
+  it("offers no second thing while the first is on its way, and says no failure of it", async () => {
+    const onDismiss = vi.fn();
+    render(
+      <PanelAttention
+        items={[item("a")]}
+        onAct={() => new Promise(() => {})}
+        onDismiss={onDismiss}
+      />,
+    );
+    await press("Do it: a");
+    await press("More for: Task a");
+    const choice = screen.getByRole("menuitem", { name: "Not a problem" });
+    expect(choice.getAttribute("aria-disabled")).toBe("true");
+    await act(async () => void fireEvent.click(choice));
+    expect(onDismiss).not.toHaveBeenCalled();
+    expect(await said()).toBe("");
+  });
+
+  it("counts what is left when the answer comes, and not when the button was pressed", async () => {
+    const answers: (() => void)[] = [];
+    const onAct = () => new Promise<void>((resolve) => answers.push(resolve));
+    render(<PanelAttention items={[item("a"), item("b"), item("c")]} onAct={onAct} />);
+    screen.getByRole("button", { name: "Do it: a" }).focus();
+    await press("Do it: a");
+    await press("Do it: b");
+    await act(async () => answers[1]?.());
+    await act(async () => answers[0]?.());
+    expect(await said()).toBe("Done. 1 left");
+    expect((document.activeElement as HTMLElement).dataset.key).toMatch(/^c /);
+  });
+
+  it("opens a row again though the newer list doesn't have it yet", async () => {
+    const [a, b] = [item("a"), item("b")];
+    const page = (items: data.Attention[]) => (
+      <PanelAttention items={items} onAct={() => {}} onUndo={() => {}} />
+    );
+    const { rerender } = render(page([a, b]));
+    await press("Do it: a");
+    rerender(page([b]));
+    await press("Undo: Task a");
+    expect(screen.getByRole("button", { name: "Do it: a" })).toBeTruthy();
+    expect(screen.queryByText("By somebody else")).toBeNull();
+    rerender(page([b]));
+    expect(screen.queryByText("By somebody else")).toBeNull();
+    // It is in the list again, and then somebody else is quicker.
+    rerender(page([a, b]));
+    rerender(page([b]));
+    expect(screen.getByText("By somebody else")).toBeTruthy();
+  });
+
+  it("lets handled rows go after an Undo by keyboard too", async () => {
+    render(<PanelAttention items={[item("a"), item("b")]} onAct={() => {}} onUndo={() => {}} />);
+    await press("Do it: a");
+    act(() => screen.getByRole("button", { name: "Undo: Task a" }).focus());
+    await press("Undo: Task a");
+    await press("Do it: b");
+    await wait(STAYS + 10);
+    expect(titles()).toEqual(["a"]);
+  });
+
+  it("leaves the focus with whoever has gone on while something is taken back", async () => {
+    let done = () => {};
+    const onUndo = () => new Promise<void>((resolve) => (done = resolve));
+    render(<PanelAttention items={[item("a"), item("b")]} onAct={() => {}} onUndo={onUndo} />);
+    await press("Do it: a");
+    act(() => screen.getByRole("button", { name: "Undo: Task a" }).focus());
+    await press("Undo: Task a");
+    act(() => screen.getByRole("button", { name: "Do it: b" }).focus());
+    await act(async () => done());
+    await wait(100);
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Do it: b" }));
   });
 
   it("takes a step back, at once and after its row has gone", async () => {

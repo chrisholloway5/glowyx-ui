@@ -88,7 +88,10 @@ export interface PanelAttentionProps
   onRetry?: () => unknown;
   /** When the list was last asked for: an ISO text with its zone. */
   checkedAt?: string | null;
-  /** Does the next step of a row. If the promise that it returns fails, the row stays and says so. */
+  /**
+   * Does the next step of a row. If the promise that it returns fails, or comes back with `{ ok: false }`,
+   * the row stays and says so, in the words of a `message` if there is one. So do the three below.
+   */
   onAct?: (id: string) => unknown;
   /** Puts a row off until a moment, an ISO text. Without it there is no "Remind me". */
   onLater?: (id: string, until: string) => unknown;
@@ -107,6 +110,8 @@ export interface PanelAttentionProps
 }
 
 const none: readonly Attention[] = [];
+/** What somebody has asked for is open until the answer comes. */
+const isOpen = ({ deed, isGone }: Row) => !isGone && (!deed || deed.phase === "busy");
 const tones = { now: "error", today: "warning", soon: "info" } as const;
 /** New rows are counted aloud no more often than this, in milliseconds. */
 const SAY_AGAIN = 60_000;
@@ -167,13 +172,18 @@ export function PanelAttention({
   };
 
   let count = 0;
-  const shown = rows.filter(({ deed, isGone }) => {
-    const isOpen = !isGone && deed?.phase !== "done" && deed?.phase !== "undoing";
-    if (isOpen) count++;
-    return isOpen ? count <= limit : deed !== undefined || count < limit;
+  const shown = rows.filter((row) => {
+    if (!isOpen(row)) return row.deed !== undefined || count < limit;
+    count++;
+    return count <= limit;
   });
   const open = count;
   const hidden = Math.max(0, open - limit);
+  /** By the time an answer comes the rows are others. */
+  const latest = useRef({ shown, rows });
+  useEffect(() => {
+    latest.current = { shown, rows };
+  });
 
   const saidAt = useRef(0);
   const freshCount = fresh.length;
@@ -213,16 +223,18 @@ export function PanelAttention({
     const element = Array.from(list.current?.children ?? []).find(
       (one) => (one as HTMLElement).dataset.key === row.key,
     );
-    const isDone = await queue.handle(row, how, run, labels.failed, until);
-    if (!isDone) {
-      announce(labels.failed);
+    const outcome = await queue.handle(row, how, run, labels.failed, until);
+    if (!outcome.isDone) {
+      if (outcome.problem) announce(outcome.problem);
       return;
     }
-    const at = shown.indexOf(row);
-    const next = [...shown.slice(at + 1), ...shown.slice(0, at)].find(
+    const now = latest.current;
+    const at = now.shown.findIndex(({ key }) => key === row.key);
+    const next = [...now.shown.slice(at + 1), ...now.shown.slice(0, Math.max(at, 0))].find(
       (one) => !one.deed && !one.isGone,
     );
-    announce(labels.left(labels.over[how], open - 1));
+    const left = now.rows.filter((one) => one.key !== row.key && isOpen(one)).length;
+    announce(labels.left(labels.over[how], left));
     const { activeElement } = document;
     // Whoever has gone on to something else meanwhile stays there.
     if (activeElement === document.body || element?.contains(activeElement)) focusRow(next?.key);
@@ -230,9 +242,16 @@ export function PanelAttention({
 
   async function undo(row: Row) {
     const run = () => (onUndo ?? pretend)(row.item.id, row.deed?.how ?? "act");
-    const isBack = await queue.undo(row, run, labels.notUndone);
-    announce(isBack ? labels.back : labels.notUndone);
-    if (isBack) requestAnimationFrame(() => focusRow(row.key));
+    const from = document.activeElement;
+    const outcome = await queue.undo(row, run, labels.notUndone);
+    const said = outcome.isDone ? labels.back : outcome.problem;
+    if (said) announce(said);
+    if (!outcome.isDone) return;
+    // The button is gone by then. Whoever has gone on to something else meanwhile stays there.
+    const isWaiting = document.activeElement === from;
+    requestAnimationFrame(() => {
+      if (isWaiting || document.activeElement === document.body) focusRow(row.key);
+    });
   }
 
   const mayUndo = isSample || Boolean(onUndo);
@@ -353,8 +372,10 @@ export function PanelAttention({
               role="list"
               aria-labelledby={`${listId}-title`}
               className="-mx-2 list-none"
-              onPointerEnter={(event) => event.pointerType === "mouse" && queue.hold(true)}
-              onPointerLeave={() => queue.hold(false)}
+              onPointerEnter={(event) =>
+                event.pointerType === "mouse" && queue.hold("pointer", true)
+              }
+              onPointerLeave={() => queue.hold("pointer", false)}
             >
               {shown.map((row) => (
                 <li
@@ -386,7 +407,7 @@ export function PanelAttention({
                       doDismiss && (() => handle(row, "dismiss", () => doDismiss(row.item.id)))
                     }
                     onUndo={mayUndo ? () => undo(row) : undefined}
-                    onHold={queue.hold}
+                    onHold={(isHeld) => queue.hold("focus", isHeld)}
                   />
                 </li>
               ))}
@@ -493,6 +514,8 @@ function RowContent({
   const { title, detail, urgency, href, action, blocked, objects } = item;
   const isOver = isGone || deed?.phase === "done" || deed?.phase === "undoing";
   const hasMenu = !isOver && (later.length > 0 || onDismiss);
+  // It has been asked for something, and nobody knows yet what becomes of it.
+  const isBusy = deed?.phase === "busy";
   const button =
     "@max-2xl/panel:w-full h-auto min-h-8 max-w-full whitespace-normal py-1 text-center wrap-anywhere @max-2xl/panel:min-h-11";
   return (
@@ -622,14 +645,18 @@ function RowContent({
               <MenuGroup>
                 <MenuGroupLabel>{labels.remind}</MenuGroupLabel>
                 {later.map((choice) => (
-                  <MenuItem key={choice.id} onClick={() => onLater(choice)}>
+                  <MenuItem key={choice.id} disabled={isBusy} onClick={() => onLater(choice)}>
                     {choice.label}
                   </MenuItem>
                 ))}
               </MenuGroup>
             )}
             {later.length > 0 && onDismiss && <MenuSeparator />}
-            {onDismiss && <MenuItem onClick={onDismiss}>{labels.dismiss}</MenuItem>}
+            {onDismiss && (
+              <MenuItem disabled={isBusy} onClick={onDismiss}>
+                {labels.dismiss}
+              </MenuItem>
+            )}
           </MenuContent>
         </Menu>
       )}

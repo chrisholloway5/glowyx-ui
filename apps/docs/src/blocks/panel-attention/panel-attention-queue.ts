@@ -1,10 +1,32 @@
 "use client";
 
 import { addDays, daysBetween, startOfWeek, toInstant, toWallTime } from "glowyx-ui";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Attention, Later } from "./panel-attention-data";
 
 export type How = "act" | "later" | "dismiss";
+
+/** What became of a press: `problem` is why it didn't work, and `null` where there is nothing to say of it. */
+export type Outcome = { isDone: true } | { isDone: false; problem: string | null };
+
+/**
+ * Does it, and hears the answer. A server says no by a promise that is rejected, or as to the forms of this
+ * library, with `{ ok: false }`: to take that for a yes would be a lie.
+ */
+async function outcomeOf(run: () => unknown, problem: string): Promise<Outcome> {
+  try {
+    const answer = (await run()) as
+      | { ok?: unknown; message?: unknown; canceled?: unknown }
+      | null
+      | undefined;
+    if (answer?.ok !== false) return { isDone: true };
+    // Called off by the person, such as at the question who is there.
+    if (answer.canceled) return { isDone: false, problem: null };
+    return { isDone: false, problem: String(answer.message || problem) };
+  } catch {
+    return { isDone: false, problem };
+  }
+}
 
 /** What somebody here has done with a row. Without one it is open. */
 export interface Deed {
@@ -45,6 +67,8 @@ export function momentOf(choice: Later, now: number, zone: string): string {
   return toInstant(`${addDays(today, days)}T${choice.at}`, zone);
 }
 
+const noneReopened = { list: "", keys: [] };
+
 /** How long a handled row stays where it was, with its Undo. */
 export const STAYS = 8000;
 
@@ -60,7 +84,11 @@ export function useQueue(items: readonly Attention[]) {
   const [problems, setProblems] = useState<Readonly<Record<string, string>>>({});
   /** Handled ones whose place is closed. */
   const [closed, setClosed] = useState<ReadonlySet<string>>(new Set());
-  const [held, setHeld] = useState(false);
+  /** What keeps handled rows where they are: a pointer in the list, or the focus on an Undo. */
+  const [held, setHeld] = useState({ pointer: false, focus: false });
+  const isHeld = held.pointer || held.focus;
+  /** Rows opened again that the list lacks. Until there is another list, they aren't gone. */
+  const [reopened, setReopened] = useState<{ list: string; keys: readonly string[] }>(noneReopened);
 
   // Worked out while rendering, so that no frame shows a row twice or not at all.
   if (seen !== items) {
@@ -68,11 +96,18 @@ export function useQueue(items: readonly Attention[]) {
     setKnown((last) => new Map([...last, ...items.map((item) => [keyOf(item), item] as const)]));
   }
   const present = new Set(items.map(keyOf));
+  const listed = [...present].join("\n");
+  if (reopened.keys.length > 0 && reopened.list !== listed) setReopened(noneReopened);
   const rows: Row[] = order.flatMap((key) => {
     const item = known.get(key);
     if (!item || closed.has(key)) return [];
     const deed = deeds[key];
-    return [{ key, item, deed, problem: problems[key], isGone: !deed && !present.has(key) }];
+    const isGone = !deed && !present.has(key) && !reopened.keys.includes(key);
+    return [{ key, item, deed, problem: problems[key], isGone }];
+  });
+  const latest = useRef(listed);
+  useEffect(() => {
+    latest.current = listed;
   });
   const fresh = items.filter((item) => !order.includes(keyOf(item)));
 
@@ -93,55 +128,55 @@ export function useQueue(items: readonly Attention[]) {
     .map(({ key }) => key)
     .join("\n");
   useEffect(() => {
-    if (!over || held) return;
+    if (!over || isHeld) return;
     const timer = setTimeout(
       () => setClosed((last) => new Set([...last, ...over.split("\n")])),
       STAYS,
     );
     return () => clearTimeout(timer);
-  }, [over, held]);
+  }, [over, isHeld]);
 
   const setDeed = (key: string, deed: Deed | null) => setDeeds((last) => changed(last, key, deed));
   const setProblem = (key: string, problem: string | null) =>
     setProblems((last) => changed(last, key, problem));
 
-  /** Does it, and tells whether it worked. */
+  /** Does it, and tells what became of it. */
   async function handle(
     { key }: Row,
     how: How,
     run: () => unknown,
     problem: string,
     until?: string,
-  ): Promise<boolean> {
+  ): Promise<Outcome> {
     // A second press while the first is on its way does nothing.
-    if (deeds[key]) return false;
+    if (deeds[key]) return { isDone: false, problem: null };
     setProblem(key, null);
     setDeed(key, { how, phase: "busy", ...(until && { until }) });
-    try {
-      await run();
-      setDeed(key, { how, phase: "done", ...(until && { until }) });
-      return true;
-    } catch {
+    const outcome = await outcomeOf(run, problem);
+    if (outcome.isDone) setDeed(key, { how, phase: "done", ...(until && { until }) });
+    else {
       setDeed(key, null);
-      setProblem(key, problem);
-      return false;
+      setProblem(key, outcome.problem);
     }
+    return outcome;
   }
 
-  async function undo({ key, deed }: Row, run: () => unknown, problem: string): Promise<boolean> {
-    if (deed?.phase !== "done") return false;
+  async function undo({ key, deed }: Row, run: () => unknown, problem: string): Promise<Outcome> {
+    if (deed?.phase !== "done") return { isDone: false, problem: null };
     setProblem(key, null);
     setDeed(key, { ...deed, phase: "undoing" });
-    try {
-      await run();
+    const outcome = await outcomeOf(run, problem);
+    if (outcome.isDone) {
+      setReopened(({ keys }) => ({ list: latest.current, keys: [...keys, key] }));
       setDeed(key, null);
       setClosed((last) => new Set([...last].filter((one) => one !== key)));
-      return true;
-    } catch {
+      // The button goes with the focus on it, and then nobody hears that the focus has left.
+      setHeld((last) => ({ ...last, focus: false }));
+    } else {
       setDeed(key, deed);
-      setProblem(key, problem);
-      return false;
+      setProblem(key, outcome.problem);
     }
+    return outcome;
   }
 
   const handled: Row[] = order.flatMap((key) => {
@@ -157,7 +192,8 @@ export function useQueue(items: readonly Attention[]) {
     /** What was handled here and has left the list. */
     handled,
     /** A pointer in the list or a focus on a handled row keeps all where it is. */
-    hold: setHeld,
+    hold: (by: "pointer" | "focus", isHeld: boolean) =>
+      setHeld((last) => ({ ...last, [by]: isHeld })),
     handle,
     undo,
   };
