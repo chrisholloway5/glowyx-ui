@@ -136,6 +136,14 @@ export const guideList = [
       "Copy a template, put your own words and data in it, and keep it accessible while you do.",
     keywords: ["copy a template", "starter page", "change the text", "blocks"],
   },
+  {
+    slug: "figma-kit",
+    title: "Figma kit",
+    searchTitle: "Figma kit: components, icons and variables",
+    description:
+      "Put the components, icons and colours of the library into a Figma file, with the same names as in the code.",
+    keywords: ["figma", "design file", "ui kit", "figma plugin", "figma variables", "designer"],
+  },
 ] as const satisfies readonly GuideData[];
 
 export type GuideSlug = (typeof guideList)[number]["slug"];
