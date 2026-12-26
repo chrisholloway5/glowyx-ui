@@ -1,0 +1,14 @@
+{
+  "id": "table-pencil",
+  "title": "Table edit",
+  "category": "text",
+  "tags": [
+    "edit table",
+    "change table",
+    "rename table",
+    "write table",
+    "edit spreadsheet",
+    "change spreadsheet"
+  ],
+  "shapes": [{ "part": "table" }, { "part": "badge-pencil" }]
+}
