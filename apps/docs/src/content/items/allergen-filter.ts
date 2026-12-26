@@ -169,16 +169,15 @@ export default {
     "allergens",
     "allergy",
     "food",
-    "menu",
     "restaurant",
     "diet",
     "vegan",
     "gluten free",
     "traces",
   ],
-  imports: ["AllergenFilter", "AllergenMarks", "allergenFit"],
+  imports: ["AllergenFilter", "AllergenMarks"],
   usage:
-    '<>\n  <AllergenFilter value={choice} onValueChange={setChoice} />\n  <AllergenMarks contains={["milk"]} traces={["nuts"]} avoid={choice} />\n</>',
+    '<>\n  <AllergenFilter storageKey="allergens" />\n  <AllergenMarks contains={["milk"]} traces={["nuts"]} />\n</>',
   examples: [
     "allergen-filter-basic",
     "allergen-filter-hide",

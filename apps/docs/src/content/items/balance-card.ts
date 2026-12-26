@@ -136,13 +136,12 @@ export default {
     "bank",
     "balance",
     "wallet",
-    "available",
     "overdraft",
     "hide amounts",
     "privacy",
     "iban",
   ],
-  imports: ["BalanceCard", "BalanceCardActions"],
+  imports: ["BalanceCard", "BalanceCardActions", "Button"],
   usage:
     '<BalanceCard\n  name="Everyday"\n  kind="Current account"\n  balance="1240.50"\n  available="1190.50"\n  currency="EUR"\n>\n  <BalanceCardActions>\n    <Button size="sm">Send</Button>\n  </BalanceCardActions>\n</BalanceCard>',
   examples: [
