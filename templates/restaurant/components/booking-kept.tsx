@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  AddToCalendar,
   AlertDialog,
   AlertDialogClose,
   AlertDialogContent,
@@ -11,12 +12,8 @@ import {
   AlertDialogTrigger,
   Button,
   CopyButton,
-  downloadFile,
   InlineMessage,
-  icsBlob,
-  toIcs,
 } from "glowyx-ui";
-import { CalendarPlus } from "lucide-react";
 import { type Ref, useEffect, useState } from "react";
 import { hours, tables } from "@/content/house";
 import { bookingAt, site } from "@/content/site";
@@ -47,20 +44,16 @@ const endOf = ({ start }: Booking) =>
 /** The whole address of a booking, for a letter and for a calendar. */
 const linkTo = (code: string) => new URL(bookingAt(code), window.location.href).href;
 
-function putIntoCalendar(booking: Booking) {
-  const { code, start, people } = booking;
-  const event = {
-    id: `table-${code}`,
-    title: `${site.name}, ${words.guests(people)}`,
-    start,
-    end: endOf(booking),
-    description: linkTo(code),
-    location: whereWeAre,
-    alarmMinutes: 120,
-  };
-  const text = toIcs([event], { domain: calendarDomain, timeZone: hours.timeZone });
-  downloadFile(icsBlob(text), `${site.name}-${dayOf(start)}.ics`);
-}
+const eventOf = (booking: Booking) => ({
+  id: `table-${booking.code}`,
+  title: `${site.name}, ${words.guests(booking.people)}`,
+  start: booking.start,
+  end: endOf(booking),
+  timeZone: hours.timeZone,
+  description: linkTo(booking.code),
+  location: whereWeAre,
+  alarmMinutes: 120,
+});
 
 /** A booking as its link shows it: when, for how many, and how to move it or give it back. */
 export function BookingKept({
@@ -117,10 +110,13 @@ export function BookingKept({
         </div>
         {note && <p className="mt-6 text-center text-muted-foreground">“{note}”</p>}
         <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <Button onClick={() => putIntoCalendar(booking)}>
-            <CalendarPlus aria-hidden="true" />
-            {words.calendar}
-          </Button>
+          <AddToCalendar
+            event={eventOf(booking)}
+            fileName={`${site.name}-${dayOf(start)}`}
+            domain={calendarDomain}
+            variant="default"
+            labels={{ add: words.calendar, over: words.over }}
+          />
           <CopyButton value={() => Promise.resolve(linkTo(code))} label={words.link} showLabel />
         </div>
       </SupperCard>
