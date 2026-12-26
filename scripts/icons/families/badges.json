@@ -355,5 +355,227 @@
     "title": "off",
     "tags": ["no {}", "{} disabled", "turn off {}", "without {}"],
     "shows": "one that is turned off"
+  },
+  "euro": {
+    "part": "badge-euro",
+    "title": "with euro sign",
+    "tags": ["{} in euro", "euro {}", "{} price", "{} cost"],
+    "shows": "its price in euro"
+  },
+  "pound": {
+    "part": "badge-pound",
+    "title": "with pound sign",
+    "tags": ["{} in pounds", "sterling {}", "{} price", "{} cost"],
+    "shows": "its price in pounds"
+  },
+  "yen": {
+    "part": "badge-yen",
+    "title": "with yen sign",
+    "tags": ["{} in yen", "yuan {}", "{} price", "{} cost"],
+    "shows": "its price in yen or yuan"
+  },
+  "hash": {
+    "part": "badge-hash",
+    "title": "with number sign",
+    "tags": ["{} number", "{} channel", "numbered {}", "{} topic"],
+    "shows": "its number or its channel"
+  },
+  "at": {
+    "part": "badge-at",
+    "title": "with at sign",
+    "tags": ["{} mention", "{} address", "{} handle", "tag in {}"],
+    "shows": "a mention"
+  },
+  "trash": {
+    "part": "badge-trash",
+    "title": "with bin",
+    "tags": ["delete {}", "throw away {}", "remove {}", "discard {}"],
+    "shows": "throwing it away"
+  },
+  "globe": {
+    "part": "badge-globe",
+    "title": "with globe",
+    "tags": ["{} online", "public {}", "world {}", "{} language"],
+    "shows": "one that is public or on the web"
+  },
+  "gift": {
+    "part": "badge-gift",
+    "title": "with present",
+    "tags": ["{} gift", "free {}", "{} reward", "bonus {}"],
+    "shows": "one that is given away"
+  },
+  "cart": {
+    "part": "badge-cart",
+    "title": "with cart",
+    "tags": ["buy {}", "order {}", "{} in cart", "shop for {}"],
+    "shows": "buying it"
+  },
+  "phone": {
+    "part": "badge-phone",
+    "title": "with phone",
+    "tags": ["call {}", "{} by phone", "{} hotline", "ring {}"],
+    "shows": "calling about it"
+  },
+  "image": {
+    "part": "badge-image",
+    "title": "with picture",
+    "tags": ["{} picture", "{} photo", "{} thumbnail", "{} cover"],
+    "shows": "its picture"
+  },
+  "link": {
+    "part": "badge-link",
+    "title": "with chain link",
+    "tags": ["{} link", "linked {}", "connect {}", "{} url"],
+    "shows": "a link to it"
+  },
+  "cloud": {
+    "part": "badge-cloud",
+    "title": "with cloud",
+    "tags": ["{} in the cloud", "cloud {}", "hosted {}", "{} backup"],
+    "shows": "one that is kept online"
+  },
+  "sun": {
+    "part": "badge-sun",
+    "title": "with sun",
+    "tags": ["{} by day", "sunny {}", "summer {}", "daylight {}"],
+    "shows": "the one for the day"
+  },
+  "briefcase": {
+    "part": "badge-briefcase",
+    "title": "with briefcase",
+    "tags": ["{} for work", "business {}", "{} job", "office {}"],
+    "shows": "the one for work"
+  },
+  "wrench": {
+    "part": "badge-wrench",
+    "title": "with wrench",
+    "tags": ["repair {}", "fix {}", "{} maintenance", "service {}"],
+    "shows": "mending it"
+  },
+  "car": {
+    "part": "badge-car",
+    "title": "with car",
+    "tags": ["{} by car", "{} for drivers", "car {}", "{} ride"],
+    "shows": "the one for cars"
+  },
+  "bus": {
+    "part": "badge-bus",
+    "title": "with bus",
+    "tags": ["{} by bus", "bus {}", "{} stop", "{} coach"],
+    "shows": "the one for buses"
+  },
+  "plane": {
+    "part": "badge-plane",
+    "title": "with plane",
+    "tags": ["{} by air", "flight {}", "{} airport", "travel {}"],
+    "shows": "the one for flights"
+  },
+  "bed": {
+    "part": "badge-bed",
+    "title": "with bed",
+    "tags": ["{} to sleep", "hotel {}", "overnight {}", "{} stay"],
+    "shows": "the one for the night's stay"
+  },
+  "coffee": {
+    "part": "badge-coffee",
+    "title": "with cup",
+    "tags": ["{} break", "coffee {}", "cafe {}", "{} for drinks"],
+    "shows": "a break or a cafe"
+  },
+  "utensils": {
+    "part": "badge-utensils",
+    "title": "with fork and knife",
+    "tags": ["{} for lunch", "restaurant {}", "{} for dinner", "food {}"],
+    "shows": "a meal or a restaurant"
+  },
+  "fuel": {
+    "part": "badge-fuel",
+    "title": "with fuel pump",
+    "tags": ["petrol {}", "gas {}", "fuel {}", "{} filling station"],
+    "shows": "where one fills up"
+  },
+  "tree": {
+    "part": "badge-tree",
+    "title": "with tree",
+    "tags": ["park {}", "forest {}", "outdoor {}", "{} in nature"],
+    "shows": "a park or the outdoors"
+  },
+  "book": {
+    "part": "badge-book",
+    "title": "with book",
+    "tags": ["{} to read", "library {}", "{} guide", "{} manual"],
+    "shows": "something to read about it"
+  },
+  "school": {
+    "part": "badge-school",
+    "title": "with graduation cap",
+    "tags": ["school {}", "student {}", "{} course", "learning {}"],
+    "shows": "the one for learning"
+  },
+  "anchor": {
+    "part": "badge-anchor",
+    "title": "with anchor",
+    "tags": ["harbor {}", "port {}", "{} for boats", "marina {}"],
+    "shows": "a harbor"
+  },
+  "paw": {
+    "part": "badge-paw",
+    "title": "with paw",
+    "tags": ["pet {}", "animal {}", "{} for dogs", "vet {}"],
+    "shows": "the one for pets"
+  },
+  "scissors": {
+    "part": "badge-scissors",
+    "title": "with scissors",
+    "tags": ["hairdresser {}", "barber {}", "cut {}", "{} salon"],
+    "shows": "cutting, or a hairdresser"
+  },
+  "dumbbell": {
+    "part": "badge-dumbbell",
+    "title": "with dumbbell",
+    "tags": ["gym {}", "fitness {}", "training {}", "workout {}"],
+    "shows": "the one for training"
+  },
+  "palette": {
+    "part": "badge-palette",
+    "title": "with palette",
+    "tags": ["art {}", "{} theme", "{} colors", "design {}"],
+    "shows": "its colors or an artist"
+  },
+  "ticket": {
+    "part": "badge-ticket",
+    "title": "with ticket",
+    "tags": ["{} ticket", "event {}", "{} booking", "admission {}"],
+    "shows": "a booking"
+  },
+  "toilet": {
+    "part": "badge-toilet",
+    "title": "with toilet",
+    "tags": ["restroom {}", "wc {}", "bathroom {}", "toilet {}"],
+    "shows": "a restroom"
+  },
+  "wheelchair": {
+    "part": "badge-wheelchair",
+    "title": "with wheelchair",
+    "tags": ["accessible {}", "step-free {}", "{} for wheelchairs", "disabled {}"],
+    "shows": "one without steps"
+  },
+  "bank": {
+    "part": "badge-bank",
+    "title": "with bank",
+    "tags": ["bank {}", "financial {}", "{} branch", "{} loan"],
+    "shows": "a bank"
+  },
+  "store": {
+    "part": "badge-store",
+    "title": "with shop",
+    "tags": ["shop {}", "store {}", "retail {}", "{} pickup"],
+    "shows": "a shop"
+  },
+  "building": {
+    "part": "badge-building",
+    "title": "with building",
+    "tags": ["office {}", "company {}", "business {}", "city {}"],
+    "shows": "the one at the office"
   }
 }
