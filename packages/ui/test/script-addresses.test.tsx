@@ -379,6 +379,28 @@ describe("an address that runs a script", () => {
     );
   });
 
+  // SECURITY.md tells people to put it there, as such a part leaves a link of the app's own as it is.
+  it("is left out by Link in the place of a tab, of a popup's button and in a function in render", () => {
+    const link = <Ui.Link href={script}>{name}</Ui.Link>;
+    check(
+      <>
+        <Ui.Tooltip>
+          <Ui.TooltipTrigger render={link} />
+        </Ui.Tooltip>
+        <Ui.Dialog>
+          <Ui.DialogTrigger nativeButton={false} render={link} />
+        </Ui.Dialog>
+        <Ui.Tabs defaultValue="a">
+          <Ui.TabsList>
+            <Ui.TabsTrigger value="a" nativeButton={false} render={link} />
+          </Ui.TabsList>
+        </Ui.Tabs>
+        <Ui.Badge render={() => link} />
+      </>,
+    );
+    expect(screen.getAllByText(name)).toHaveLength(4);
+  });
+
   it("is no reason to fail for a router's place that has no text", () => {
     const to = Object.assign(Object.create(null), { pathname: "/notes" });
     render(<Ui.Badge render={<PlaceLink to={to} />} />);
