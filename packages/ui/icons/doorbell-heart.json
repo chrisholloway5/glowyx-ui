@@ -1,0 +1,14 @@
+{
+  "id": "doorbell-heart",
+  "title": "Doorbell with heart",
+  "category": "security",
+  "tags": [
+    "loved doorbell",
+    "liked doorbell",
+    "doorbell wishlist",
+    "health doorbell",
+    "loved ring",
+    "liked ring"
+  ],
+  "shapes": [{ "part": "doorbell-beside" }, { "part": "badge-heart" }]
+}

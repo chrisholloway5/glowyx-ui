@@ -1,0 +1,14 @@
+{
+  "id": "doorbell-search",
+  "title": "Doorbell search",
+  "category": "security",
+  "tags": [
+    "find doorbell",
+    "look for doorbell",
+    "browse doorbell",
+    "doorbell lookup",
+    "find ring",
+    "look for ring"
+  ],
+  "shapes": [{ "part": "doorbell-beside" }, { "part": "badge-search" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "doorbell-user",
+  "title": "Doorbell with person",
+  "category": "security",
+  "tags": [
+    "my doorbell",
+    "assigned doorbell",
+    "doorbell owner",
+    "personal doorbell",
+    "my ring",
+    "assigned ring"
+  ],
+  "shapes": [{ "part": "doorbell-beside" }, { "part": "badge-user" }]
+}
