@@ -12,10 +12,11 @@ import {
 } from "glowyx-ui";
 import { useEffect, useRef, useState } from "react";
 import type { GetRowsOptions } from "./export-dialog";
+import { isRefused, type Refused } from "./export-dialog-answer";
 import type { ExportColumn, labels as ourLabels, Row } from "./export-dialog-data";
 import { type FileFormat, type FileOptions, sizeOf, textOf } from "./export-dialog-file";
 
-type GetRows = (scope: string, options: GetRowsOptions) => Promise<readonly Row[]>;
+type GetRows = (scope: string, options: GetRowsOptions) => Promise<readonly Row[] | Refused>;
 
 export interface FirstRows {
   rows: readonly Row[] | null;
@@ -23,11 +24,12 @@ export interface FirstRows {
   retry: () => void;
 }
 
-/** The first five of the chosen rows, asked for anew when others are chosen. */
-export function useFirstRows(getRows: GetRows, scope: string, wanted: boolean): FirstRows {
+/** The first of the chosen rows, five at most, asked for anew when others are chosen. */
+export function useFirstRows(getRows: GetRows, scope: string, wanted: number): FirstRows {
   const [answer, setAnswer] = useState<{ to: string; rows: readonly Row[] | null } | null>(null);
   const [round, setRound] = useState(0);
-  const question = `${scope} ${round}`;
+  const limit = Math.min(wanted, 5);
+  const question = `${scope} ${limit} ${round}`;
   // A function written anew in each render asks nothing new.
   const ask = useRef(getRows);
   useEffect(() => {
@@ -35,15 +37,21 @@ export function useFirstRows(getRows: GetRows, scope: string, wanted: boolean): 
   });
 
   useEffect(() => {
-    if (!wanted) return;
+    if (limit === 0) return;
     const control = new AbortController();
     const { signal } = control;
-    ask.current(scope, { limit: 5, signal }).then(
-      (rows) => !signal.aborted && setAnswer({ to: question, rows: rows.slice(0, 5) }),
+    ask.current(scope, { limit, signal }).then(
+      (rows) =>
+        !signal.aborted &&
+        setAnswer({ to: question, rows: isRefused(rows) ? null : rows.slice(0, limit) }),
       () => !signal.aborted && setAnswer({ to: question, rows: null }),
     );
-    return () => control.abort();
-  }, [question, scope, wanted]);
+    return () => {
+      control.abort();
+      // The next time the table may have another filter, and these would be the lines of the last one.
+      setAnswer(null);
+    };
+  }, [question, scope, limit]);
 
   const isNew = answer?.to === question;
   return {
@@ -71,14 +79,17 @@ export interface ExportLookProps {
 export function ExportLook(props: ExportLookProps) {
   const { first, columns, format, options, name, count, missing, onRetry, labels } = props;
   const { rows, failed } = first;
+  const region = useRef<HTMLElement>(null);
   const whole = rows && !missing ? textOf(rows, columns, format, options) : null;
   const none = textOf([], columns, format, options);
 
   return (
     <section
+      ref={region}
       aria-label={labels.look}
+      tabIndex={-1}
       // It stays in sight while the columns are ticked and moved.
-      className="flex min-w-0 flex-col gap-2 md:sticky md:top-0 md:self-start"
+      className="flex min-w-0 flex-col gap-2 rounded-lg focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring md:sticky md:top-0 md:self-start"
     >
       <p aria-hidden="true" className="font-medium text-sm">
         {labels.look}
@@ -90,8 +101,16 @@ export function ExportLook(props: ExportLookProps) {
       ) : failed ? (
         <div className="flex flex-col items-start gap-3 rounded-lg border border-border p-4 text-sm">
           <p>{labels.noLook}</p>
-          <Button variant="outline" size="sm" onClick={onRetry}>
-            {labels.again}
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              // The button goes while it is asked again.
+              region.current?.focus();
+              onRetry();
+            }}
+          >
+            {labels.retry}
           </Button>
         </div>
       ) : whole === null || rows === null ? (

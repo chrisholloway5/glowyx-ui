@@ -32,6 +32,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { type Heard, heard, isRefused, type Refused } from "./export-dialog-answer";
 import { ExportChoices } from "./export-dialog-choices";
 import {
   columns as ourColumns,
@@ -48,7 +49,7 @@ import {
 } from "./export-dialog-data";
 import { kindOf, textOf } from "./export-dialog-file";
 import { ExportLook, useFirstRows } from "./export-dialog-look";
-import { sampleNote, sampleRows } from "./export-dialog-sample";
+import { sampleForm, sampleNote, sampleRows } from "./export-dialog-sample";
 
 export interface GetRowsOptions {
   /** How many are wanted, from the first on. */
@@ -79,10 +80,16 @@ export interface ExportDialogProps
   /** What the file is called, before the day and the ending. */
   fileName?: string;
   /** Gives the rows, the first five for the look and all of them for the file. */
-  getRows?: (scope: string, options: GetRowsOptions) => Promise<readonly Row[]>;
-  /** Keeps a form of the file under a name. `null` takes the button away. */
+  getRows?: (scope: string, options: GetRowsOptions) => Promise<readonly Row[] | Refused>;
+  /**
+   * Keeps a form of the file under a name. If the promise that it returns fails, or comes back with
+   * `{ ok: false, message }`, the field stays and says so. Without it there is no button.
+   */
   onRemember?: ((form: SavedForm) => unknown) | null;
-  /** Has a file made on your server, when it has more than `atOnce` rows. Without it all are made here. */
+  /**
+   * Has a file made on your server, when it has more than `atOnce` rows. It says no as `onRemember` does.
+   * Without it all are made here.
+   */
   onAsk?: (request: ExportRequest) => Promise<unknown>;
   /** The most rows that are made in the browser when there is `onAsk`. */
   atOnce?: number;
@@ -97,9 +104,13 @@ export interface ExportDialogProps
 
 type Phase =
   | { is: "choosing"; note?: { tone: "error" | "info"; text: string } }
-  | { is: "making"; done: number }
-  | { is: "ready"; name: string; text: string; type: string }
+  | { is: "making"; done: number; of: number; isAsking: boolean }
+  | { is: "ready"; name: string; text: string; type: string; rows: number; of: number }
   | { is: "asked" };
+
+/** The second at the start, or another one that has rows. */
+const firstOf = (scopes: typeof ourScopes) =>
+  (scopes.slice(1).find(({ count }) => count > 0) ?? scopes[0])?.value ?? "";
 
 /** The question before an export: which rows, which columns, what kind of file, and a look at it. */
 export function ExportDialog({
@@ -110,8 +121,8 @@ export function ExportDialog({
   forms = ourForms,
   start = ourStart,
   fileName = ourFileName,
-  getRows = sampleRows,
-  onRemember,
+  getRows: givenRows,
+  onRemember: givenRemember,
   onAsk,
   atOnce = 5000,
   open: givenOpen,
@@ -123,17 +134,35 @@ export function ExportDialog({
   ...props
 }: ExportDialogProps) {
   const labels = { ...ourLabels, ...ownLabels };
+  const isSample = givenRows === undefined;
+  const getRows = givenRows ?? sampleRows;
+  // What nobody keeps isn't offered.
+  const onRemember = givenRemember ?? (isSample && givenRemember !== null ? () => {} : null);
   const [ownOpen, setOwnOpen] = useState(false);
   const open = givenOpen ?? ownOpen;
-  const [scope, setScope] = useState(
-    () => (scopes.slice(1).find(({ count }) => count > 0) ?? scopes[0])?.value ?? "",
-  );
+  const [scope, setScope] = useState(() => firstOf(scopes));
   const [form, setFormState] = useState(start);
+  /** Those that were kept here, until the page hands them in. */
+  const [kept, setKept] = useState<readonly SavedForm[]>([]);
+  const allForms = [
+    ...forms,
+    ...kept.filter(({ name }) => !forms.some((one) => one.name === name)),
+  ];
   const [phase, setPhase] = useState<Phase>({ is: "choosing" });
+  const isAsking = phase.is === "making" && phase.isAsking;
   const [wasOpen, setWasOpen] = useState(open);
+  const [closedAt, setClosedAt] = useState<Phase | null>(null);
   if (open !== wasOpen) {
     setWasOpen(open);
-    if (open) setPhase({ is: "choosing" });
+    if (!open) setClosedAt(phase);
+    else {
+      // What your server has said since, when a file was asked for, is still to be seen.
+      if (!isAsking && (closedAt === null || phase === closedAt)) setPhase({ is: "choosing" });
+      // The table may have other rows than the last time.
+      if (!scopes.some(({ value, count }) => value === scope && count > 0)) {
+        setScope(firstOf(scopes));
+      }
+    }
   }
   const today = useToday({ timeZone });
   const stop = useRef<AbortController | null>(null);
@@ -151,7 +180,11 @@ export function ExportDialog({
   }, [phase]);
   // Nobody waits any more once the dialog or the page has gone.
   useEffect(() => {
-    if (open) return () => stop.current?.abort();
+    if (!open) return;
+    return () => {
+      stop.current?.abort();
+      stop.current = null;
+    };
   }, [open]);
 
   const chosen = scopes.find(({ value }) => value === scope);
@@ -161,7 +194,7 @@ export function ExportDialog({
     (id) => columns.find((column) => column.id === id && !column.locked) ?? [],
   );
   const options = { locale, timeZone };
-  const first = useFirstRows(getRows, scope, open && count > 0);
+  const first = useFirstRows(getRows, scope, open ? count : 0);
   const kind = kindOf(form.format);
   const name = `${fileName}${today ? `-${today}` : ""}.${kind.ending}`;
   const isLarge = onAsk !== undefined && count > atOnce;
@@ -177,41 +210,73 @@ export function ExportDialog({
     onOpenChange?.(next);
   }
 
-  async function make() {
-    if (missing) {
-      setPhase({ is: "choosing", note: { tone: "error", text: missing } });
-      return;
-    }
+  function begin(note?: string | null, tone: "error" | "info" = "error") {
+    wants.current = "main";
+    setPhase({ is: "choosing", ...(note && { note: { tone, text: note } }) });
+  }
+
+  function make() {
+    if (missing) return begin(missing);
+    wants.current = "main";
+    setPhase({ is: "making", done: 0, of: count, isAsking: isLarge });
+    void (isLarge ? askForIt(onAsk) : makeIt());
+  }
+
+  async function askForIt(ask: NonNullable<typeof onAsk>) {
+    const request = { scope, columns: used.map(({ id }) => id), format: form.format };
+    const result = await heard(() => ask(request), labels.notAsked);
+    if (!result.ok) return begin(result.note);
+    wants.current = "title";
+    setPhase({ is: "asked" });
+  }
+
+  async function makeIt() {
     const control = new AbortController();
     const { signal } = control;
     stop.current = control;
-    wants.current = "main";
-    setPhase({ is: "making", done: 0 });
+    // After Stop, and once the dialog has gone, nothing that comes late counts.
+    const isWanted = () => stop.current === control;
+    const onProgress = (done: number) => {
+      if (!isWanted()) return;
+      setPhase((now) => (now.is === "making" ? { ...now, done: Math.min(done, now.of) } : now));
+    };
+    let note: string | null = labels.failed;
     try {
-      if (isLarge) {
-        await onAsk({ scope, columns: used.map(({ id }) => id), format: form.format });
-        wants.current = "title";
-        setPhase({ is: "asked" });
+      const rows = await getRows(scope, { limit: count, signal, onProgress });
+      if (!isWanted()) return;
+      if (!isRefused(rows)) {
+        const whole = textOf(rows, used, form.format, options);
+        downloadText(whole, name, kind.type);
+        stop.current = null;
+        wants.current = "main";
+        const { type } = kind;
+        setPhase({ is: "ready", name, text: whole, type, rows: rows.length, of: count });
         return;
       }
-      const onProgress = (done: number) =>
-        !signal.aborted && setPhase({ is: "making", done: Math.min(done, count) });
-      const rows = await getRows(scope, { limit: count, signal, onProgress });
-      signal.throwIfAborted();
-      const whole = textOf(rows, used, form.format, options);
-      downloadText(whole, name, kind.type);
-      wants.current = "main";
-      setPhase({ is: "ready", name, text: whole, type: kind.type });
+      note = rows.message || (rows.canceled ? null : labels.failed);
     } catch {
-      // Whoever has closed the dialog meanwhile finds it as it was at the start.
-      wants.current = "main";
-      setPhase({
-        is: "choosing",
-        note: signal.aborted
-          ? { tone: "info", text: labels.stopped }
-          : { tone: "error", text: labels.failed },
-      });
+      if (!isWanted()) return;
     }
+    stop.current = null;
+    begin(note);
+  }
+
+  /** At once, also where `getRows` doesn't heed its signal. */
+  function halt() {
+    stop.current?.abort();
+    stop.current = null;
+    begin(labels.stopped, "info");
+  }
+
+  async function remember(as: string): Promise<Heard<unknown>> {
+    const saved = { ...form, name: as };
+    const result = await heard(async () => onRemember?.(saved), labels.notSaved);
+    if (!result.ok) return result;
+    setKept((last) => [...last.filter(({ name }) => name !== as), saved]);
+    // Whoever has chosen something else meanwhile keeps that.
+    setFormState((now) => (now === form ? saved : now));
+    if (isSample) setPhase({ is: "choosing", note: { tone: "info", text: sampleForm } });
+    return result;
   }
 
   const isDone = phase.is === "ready" || phase.is === "asked";
@@ -252,8 +317,14 @@ export function ExportDialog({
                     {phase.is === "ready" ? labels.ready(phase.name) : labels.asked}
                   </ResultTitle>
                   <ResultDescription>
-                    {phase.is === "ready" ? labels.readyText : labels.askedText}
-                    {getRows === sampleRows && ` ${sampleNote}`}
+                    {phase.is === "ready"
+                      ? `${labels.readyRows(
+                          phase.rows,
+                          number.format(phase.rows),
+                          phase.rows === phase.of ? null : number.format(phase.of),
+                        )} ${labels.readyText}`
+                      : labels.askedText}
+                    {isSample && ` ${sampleNote}`}
                   </ResultDescription>
                 </Result>
               </ResponsiveDialogBody>
@@ -286,22 +357,14 @@ export function ExportDialog({
                   <fieldset disabled={phase.is === "making"} className="contents">
                     <div className="flex min-w-0 flex-col gap-6">
                       <ExportChoices
-                        {...{ scopes, scope, columns, forms, form, setForm, labels, locale }}
+                        {...{ scopes, scope, columns, form, setForm, labels, locale }}
+                        forms={allForms}
                         setScope={(next) => {
                           setScope(next);
                           setPhase({ is: "choosing" });
                         }}
                       />
-                      {onRemember !== null && (
-                        <Remember
-                          labels={labels}
-                          onSave={(as) => {
-                            const saved = { ...form, name: as };
-                            onRemember?.(saved);
-                            setFormState(saved);
-                          }}
-                        />
-                      )}
+                      {onRemember && <Remember labels={labels} onSave={remember} />}
                     </div>
                   </fieldset>
                   <ExportLook
@@ -315,13 +378,13 @@ export function ExportDialog({
               <ResponsiveDialogFooter className="flex-row flex-wrap items-center max-sm:[&>button]:flex-1">
                 {phase.is === "making" ? (
                   <Progress
-                    value={isLarge ? null : phase.done}
-                    max={count}
+                    value={isAsking ? null : phase.done}
+                    max={phase.of}
                     locale={locale}
                     className="min-w-40 flex-1"
                   >
                     <ProgressLabel>{labels.making}</ProgressLabel>
-                    {!isLarge && <ProgressValue />}
+                    {!isAsking && <ProgressValue />}
                   </Progress>
                 ) : (
                   <InlineMessage
@@ -332,13 +395,18 @@ export function ExportDialog({
                     {phase.note?.text ?? (isLarge && labels.large(number.format(count)))}
                   </InlineMessage>
                 )}
-                {phase.is === "making" && isLarge ? (
+                {isAsking ? (
                   // What a server has been asked for can't be stopped from here.
                   <Button ref={main} loading>
                     {labels.ask}
                   </Button>
                 ) : phase.is === "making" ? (
-                  <Button ref={main} variant="outline" onClick={() => stop.current?.abort()}>
+                  <Button
+                    ref={main}
+                    variant="outline"
+                    // It stands where Export stood: the second press of a double click isn't meant.
+                    onClick={(event) => event.detail < 2 && halt()}
+                  >
                     {labels.stop}
                   </Button>
                 ) : (
@@ -346,7 +414,7 @@ export function ExportDialog({
                     <Button variant="outline" onClick={() => change(false)}>
                       {labels.cancel}
                     </Button>
-                    <Button ref={main} onClick={() => void make()}>
+                    <Button ref={main} onClick={make}>
                       {isLarge
                         ? labels.ask
                         : count === 1
@@ -370,9 +438,11 @@ function Remember({
   onSave,
 }: {
   labels: typeof ourLabels;
-  onSave: (name: string) => void;
+  onSave: (name: string) => Promise<Heard<unknown>>;
 }) {
   const [name, setName] = useState<string | null>(null);
+  const [problem, setProblem] = useState<string | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
   const field = useRef<HTMLInputElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
 
@@ -380,11 +450,19 @@ function Remember({
     setName("");
     requestAnimationFrame(() => field.current?.focus());
   }
-  function save() {
+  async function save() {
+    if (isSaving) return;
     if (!name?.trim()) return field.current?.focus();
-    onSave(name.trim());
+    const from = document.activeElement;
+    setIsSaving(true);
+    setProblem(null);
+    const result = await onSave(name.trim());
+    setIsSaving(false);
+    if (!result.ok) return setProblem(result.note);
+    // The field goes. Whoever has gone on to something else meanwhile stays there.
+    const isWaiting = document.activeElement === from || document.activeElement === document.body;
     setName(null);
-    requestAnimationFrame(() => opener.current?.focus());
+    if (isWaiting) requestAnimationFrame(() => opener.current?.focus());
   }
 
   if (name === null) {
@@ -405,13 +483,16 @@ function Remember({
           value={name}
           onValueChange={setName}
           onKeyDown={(event) => {
-            if (event.key === "Enter") save();
+            if (event.key === "Enter") void save();
           }}
         />
-        <Button variant="outline" onClick={save}>
+        <Button variant="outline" loading={isSaving} onClick={() => void save()}>
           {labels.save}
         </Button>
       </div>
+      <InlineMessage tone="error" live="assertive">
+        {problem}
+      </InlineMessage>
     </Field>
   );
 }

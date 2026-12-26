@@ -44,7 +44,7 @@ describe("textOf", () => {
   it("writes for spreadsheets what the region expects", () => {
     const german = { locale: "de-DE", timeZone: "Europe/Berlin" };
     expect(textOf([row], all, "spreadsheet", german)).toBe(
-      '\ufeffNumber;Day;Left the yard;Customer;Volume in m³;Delivery note;Remark\r\nL-1;08.11.2026;"08.11.2026, 23:40";"Åsen; Boats";"3,25";"\t003404341610940215";\'=1+1\r\n',
+      '\ufeffNumber;Day;Left the yard;Customer;Volume in m³;Delivery note;Remark\r\nL-1;08.11.2026;08.11.2026 23:40;"Åsen; Boats";"3,25";"\t003404341610940215";\'=1+1\r\n',
     );
     const american = { locale: "en-US", timeZone: "UTC" };
     const text = textOf([row], all, "spreadsheet", american);
@@ -69,6 +69,38 @@ describe("textOf", () => {
     expect(text).toMatch(/2026/);
     expect(text).toContain("3.25");
     expect(decimalOf("fr-FR")).toBe(",");
+  });
+
+  it("writes moments so that a spreadsheet takes them for moments", () => {
+    const left = (locale: string) =>
+      textOf([row], pick("left"), "spreadsheet", { locale, timeZone: "UTC" }).split("\r\n")[1];
+    // A comma, a narrow space or the marks of Arabic between them, and Excel reads a text.
+    expect(left("en-US")).toBe("11/08/2026 10:40 PM");
+    expect(left("en-GB")).toBe("08/11/2026 22:40");
+    expect(left("ar-EG")).toMatch(/^[\d/]+ 10:40 [^\u200e\u200f]+$/);
+  });
+
+  it("leaves a date that is none as it came", () => {
+    const bad = { ...row, day: "", left: "soon" };
+    const options = { locale: "en-US", timeZone: "UTC" };
+    for (const format of ["spreadsheet", "programs"] as const) {
+      expect(textOf([bad], pick("number", "day", "left"), format, options)).toContain("L-1,,soon");
+    }
+  });
+
+  it("takes an amount that comes as a text for a number", () => {
+    const text = textOf([{ volume: "12.50" }], pick("volume"), "spreadsheet", { locale: "de-DE" });
+    expect(text).toContain('"12,5"');
+  });
+
+  it("keeps texts of digits as they are, which a spreadsheet would make a number or a day of", () => {
+    const remarks = ["1-2", "1.10", "12E4", "3/4", "10:30", "50%", "003", "123456789012"];
+    const cell = (remark: string) =>
+      textOf([{ remark, place: "x" }], pick("remark", "place"), "spreadsheet", {
+        locale: "en-US",
+      }).split("\r\n")[1];
+    for (const remark of remarks) expect(cell(remark)).toBe(`"\t${remark}",x`);
+    for (const remark of ["7", "0", "12 boards", "L-1"]) expect(cell(remark)).toBe(`${remark},x`);
   });
 
   it("reckons the size from a few rows", () => {
@@ -194,6 +226,122 @@ describe("ExportDialog", () => {
     expect(screen.getByText(labels.noLook)).toBeTruthy();
     await press("Export 340 rows");
     expect(screen.getByText(labels.failed)).toBeTruthy();
+  });
+
+  it("asks for no more lines than there are rows, and for new ones each time it opens", async () => {
+    let filter = "Lund";
+    const answers: (() => void)[] = [];
+    const slow = vi.fn(
+      (_: string, { limit }: GetRowsOptions) =>
+        new Promise<data.Row[]>((done) => {
+          const customer = filter;
+          answers.push(() => done(rowsFor(limit).map((one) => ({ ...one, customer }))));
+        }),
+    );
+    render(<ExportDialog getRows={slow} />);
+    await press(labels.open);
+    await act(async () => answers.at(-1)?.());
+    expect(look().textContent).toContain("Lund");
+    await choose(/The ones you ticked/);
+    await act(async () => answers.at(-1)?.());
+    expect(within(look()).getAllByRole("row")).toHaveLength(4);
+    await press(labels.cancel);
+    filter = "Ystad";
+    await press(labels.open);
+    // Until the new ones are there nothing is shown, least of all the lines of the last filter.
+    expect(look().textContent).not.toContain("Lund");
+    await act(async () => answers.at(-1)?.());
+    expect(look().textContent).toContain("Ystad");
+  });
+
+  it("says how many rows the file has, above all when they are others than was said", async () => {
+    saved();
+    const { rerender } = render(<ExportDialog getRows={getRows} />);
+    await press(labels.open);
+    await press("Export 340 rows");
+    expect(screen.getByText(/It has 340 rows\./)).toBeTruthy();
+    await press(labels.back);
+    rerender(<ExportDialog getRows={async (_, { limit }) => rowsFor(Math.min(limit, 338))} />);
+    await press("Export 340 rows");
+    expect(screen.getByText(/It has 338 rows, and not 340\./)).toBeTruthy();
+  });
+
+  it("chooses rows that there are when it opens", async () => {
+    const [chosen, matching] = data.scopes as [data.Scope, data.Scope];
+    const page = (count: number) => (
+      <ExportDialog
+        getRows={getRows}
+        scopes={[
+          { ...chosen, count: 0 },
+          { ...matching, count },
+        ]}
+      />
+    );
+    const { rerender } = render(page(0));
+    rerender(page(12));
+    await press(labels.open);
+    expect(screen.getByRole("button", { name: "Export 12 rows" })).toBeTruthy();
+  });
+
+  it("stops at once, also when the rows come all the same", async () => {
+    const { click } = saved();
+    let come: (rows: data.Row[]) => void = () => {};
+    const deaf = (_: string, { limit }: GetRowsOptions) =>
+      limit === 5 ? Promise.resolve(rowsFor(5)) : new Promise<data.Row[]>((done) => (come = done));
+    render(<ExportDialog getRows={deaf} />);
+    await press(labels.open);
+    await press("Export 340 rows");
+    await press(labels.stop);
+    expect(screen.getByText(labels.stopped)).toBeTruthy();
+    const late = come;
+    await press("Export 340 rows");
+    await act(async () => late(rowsFor(340)));
+    expect(click).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: labels.stop })).toBeTruthy();
+  });
+
+  it("takes a no that is returned for one", async () => {
+    const no = { ok: false as const, message: "Your export limit is reached." };
+    const { rerender } = render(<ExportDialog getRows={async () => no} />);
+    await press(labels.open);
+    expect(screen.getByText(labels.noLook)).toBeTruthy();
+    expect(screen.getByRole("button", { name: labels.retry })).toBeTruthy();
+    await press("Export 340 rows");
+    expect(screen.getByText(no.message)).toBeTruthy();
+    rerender(<ExportDialog getRows={getRows} onAsk={async () => no} atOnce={10} />);
+    await press(labels.ask);
+    expect(screen.queryByText(labels.asked)).toBeNull();
+    expect(screen.getByText(no.message)).toBeTruthy();
+  });
+
+  it("still tells what became of a file that was asked for when it was closed meanwhile", async () => {
+    let fail: (reason: unknown) => void = () => {};
+    const onAsk = () => new Promise((_, reject) => (fail = reject));
+    const page = (open: boolean) => (
+      <ExportDialog getRows={getRows} onAsk={onAsk} atOnce={10} open={open} />
+    );
+    const { rerender } = render(page(true));
+    await press(labels.ask);
+    rerender(page(false));
+    await act(async () => fail(new TypeError("Failed to fetch")));
+    rerender(page(true));
+    expect(screen.getByText(labels.notAsked)).toBeTruthy();
+  });
+
+  it("offers to remember the choices only where somebody keeps them, and says when it failed", async () => {
+    const { rerender } = render(<ExportDialog getRows={getRows} />);
+    await press(labels.open);
+    expect(screen.queryByRole("button", { name: labels.remember })).toBeNull();
+    const onRemember = vi.fn().mockResolvedValueOnce({ ok: false }).mockResolvedValueOnce({});
+    rerender(<ExportDialog getRows={getRows} onRemember={onRemember} />);
+    await press(labels.remember);
+    const name = screen.getByRole("textbox", { name: labels.rememberAs });
+    await act(async () => void fireEvent.change(name, { target: { value: "Mine" } }));
+    await press(labels.save);
+    expect(screen.getByText(labels.notSaved)).toBeTruthy();
+    expect(screen.getByRole("combobox", { name: labels.form }).textContent).toBe(labels.noForm);
+    await press(labels.save);
+    expect(screen.getByRole("combobox", { name: labels.form }).textContent).toBe("Mine");
   });
 
   it("has a large file made on the server, and can then be closed", async () => {

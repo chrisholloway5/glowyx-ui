@@ -17,23 +17,52 @@ export const decimalOf = (locale: string) =>
     ? ","
     : ".";
 
-const twoDigits = { day: "2-digit", month: "2-digit", year: "numeric" } as const;
-
-/** A day or a moment as the region writes it: all the digits of the year, and none of its own script. */
-function dateFor({ locale, timeZone }: FileOptions, kind: "day" | "moment") {
-  return new Intl.DateTimeFormat(`${locale.replace(/-u-.*$/, "")}-u-nu-latn-ca-gregory`, {
-    ...twoDigits,
-    ...(kind === "day" ? { timeZone: "UTC" } : { timeZone, hour: "2-digit", minute: "2-digit" }),
-  });
-}
+const days = { day: "2-digit", month: "2-digit", year: "numeric" } as const;
+const times = { hour: "2-digit", minute: "2-digit" } as const;
 
 /**
- * A number that is a name: with so many digits, or with a zero in front, a spreadsheet would change it. A
- * tab in front keeps it a text, and isn't seen in the cell.
+ * How a spreadsheet of the region reads a day or a moment: all the digits of the year, none of its own
+ * script, and between the day and the time a space. With a comma there, with the narrow space before "AM" or
+ * with the marks that Arabic puts between the numbers, Excel takes it for a text and can't sort it.
  */
-const isName = (text: string) => /^(0\d+|\d{12,})$/.test(text);
-/** `toCsv` takes every tab for the beginning of a formula. Before digits alone it is none. */
-const guardedName = /(^|[,;])"'(\t\d+")/gm;
+function dateFor({ locale, timeZone }: FileOptions, kind: "day" | "moment") {
+  const region = `${locale.replace(/-u-.*$/, "")}-u-nu-latn-ca-gregory`;
+  const zone = kind === "day" ? "UTC" : timeZone;
+  const parts = (kind === "day" ? [days] : [days, times]).map(
+    (part) => new Intl.DateTimeFormat(region, { ...part, timeZone: zone }),
+  );
+  return (value: string) => {
+    const date = new Date(kind === "day" ? `${value}T00:00:00Z` : value);
+    // What is no date is left as it came: one bad row mustn't take the file from all the others.
+    if (Number.isNaN(date.getTime())) return value;
+    return parts
+      .map((part) => part.format(date))
+      .join(" ")
+      .replace(/[\u200e\u200f\u061c]/g, "")
+      .replace(/\s/g, " ");
+  };
+}
+
+/** The same everywhere, or as it came where it is no moment. */
+function utcOf(value: string): string {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? value : date.toISOString();
+}
+
+/** A short whole number, which a spreadsheet leaves as it is. */
+const isPlain = (text: string) => /^(0|[1-9]\d{0,10})$/.test(text);
+/**
+ * A text of digits that is a name: of "0034…" or 18 digits a spreadsheet would make another number, of "1-2"
+ * the first of February, of "1.10" 1.1 and of "12E4" 120000. A tab in front keeps it a text.
+ */
+const isName = (text: string) =>
+  /^\d[\d.,:/\-\s]*%?$|^\d+(\.\d+)?e[+-]?\d+$/i.test(text) && !isPlain(text);
+/** `toCsv` takes every tab for the beginning of a formula. Before a digit it is none. */
+const guardedName = /(^|[,;])"'(\t\d)/gm;
+
+/** Some servers send an amount as a text, "12.50", which a spreadsheet in Germany takes for a date. */
+const numberOf = (value: string) =>
+  value.trim() !== "" && Number.isFinite(Number(value)) ? Number(value) : value;
 
 /**
  * The file's text. The look at its first lines is made by this as well, from fewer rows, so that the two
@@ -58,11 +87,11 @@ export function textOf(
       label: isSheet ? label : id,
       value: (row) => {
         const value = row[id] ?? null;
-        if (value === null || typeof value === "number" || !isSheet) {
-          return kind === "moment" && value !== null ? new Date(value).toISOString() : value;
-        }
-        if (kind === "day") return day.format(new Date(`${value}T00:00:00Z`));
-        if (kind === "moment") return moment.format(new Date(value));
+        if (typeof value !== "string") return value;
+        if (!isSheet) return kind === "moment" ? utcOf(value) : value;
+        if (kind === "day") return day(value);
+        if (kind === "moment") return moment(value);
+        if (kind === "number") return numberOf(value);
         return isName(value) ? `\t${value}` : value;
       },
     }),

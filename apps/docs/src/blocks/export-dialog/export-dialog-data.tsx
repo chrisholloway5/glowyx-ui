@@ -123,9 +123,11 @@ export const labels = {
   remember: "Remember these choices",
   rememberAs: "Name of the form",
   save: "Save",
+  notSaved: "It could not be saved. Try again.",
   // The look
-  look: "First five lines",
+  look: "First lines",
   noLook: "The first lines could not be loaded.",
+  retry: "Try again",
   /** `name` is the file's, `size` such as "48 kB". */
   about: (name: string, size: string) => `${name}, about ${size}`,
   // What is missing
@@ -139,12 +141,20 @@ export const labels = {
   stopped: "Stopped. No file was made.",
   failed: "The file could not be made. Try again.",
   ready: (name: string) => `${name} is ready`,
-  readyText: "Your browser has put it where it keeps downloads.",
+  readyText: "Your browser keeps it with the downloads, or asks you where to.",
+  /** How many rows it has, and how many it should have had where these are others. */
+  readyRows: (count: number, rows: string, counted: string | null) =>
+    `It has ${rows} ${count === 1 ? "row" : "rows"}${
+      counted === null
+        ? "."
+        : `, and not ${counted}. The list may have changed since it was counted.`
+    }`,
   again: "Download again",
   back: "Change the choices",
   large: (count: string) =>
     `${count} rows are made on the server. You can go on working, and we tell you when the file is there.`,
   ask: "Have it made",
+  notAsked: "Nobody has answered, so it may not be made. Try again.",
   asked: "The file is being made",
   askedText: "You can close this. We tell you when it is there.",
 };

@@ -35,3 +35,4 @@ export async function sampleRows(
 }
 
 export const sampleNote = "This is a sample: the rows are invented. Pass getRows.";
+export const sampleForm = "This is a sample: it is kept until you leave the page. Pass onRemember.";
