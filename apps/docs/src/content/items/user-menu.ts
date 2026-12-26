@@ -168,7 +168,7 @@ export default {
     "UserMenuTrigger",
   ],
   usage:
-    '<UserMenu name={user.name} email={user.email} image={user.image}>\n  <UserMenuTrigger />\n  <UserMenuContent>\n    <UserMenuHeader />\n    <MenuSeparator />\n    <MenuLinkItem href="/settings">Settings</MenuLinkItem>\n    <MenuSeparator />\n    <UserMenuSignOut onSignOut={signOut} />\n  </UserMenuContent>\n</UserMenu>',
+    'export function AccountMenu({ signOut }: { signOut: () => Promise<void> }) {\n  return (\n    <UserMenu name="Ada Berg" email="ada.berg@example.com">\n      <UserMenuTrigger />\n      <UserMenuContent>\n        <UserMenuHeader />\n        <MenuSeparator />\n        <MenuLinkItem href="/settings">Settings</MenuLinkItem>\n        <MenuSeparator />\n        <UserMenuSignOut onSignOut={signOut} />\n      </UserMenuContent>\n    </UserMenu>\n  );\n}',
   clientUsage: true,
   examples: [
     "user-menu-basic",

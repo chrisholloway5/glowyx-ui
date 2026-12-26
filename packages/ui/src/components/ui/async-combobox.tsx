@@ -163,7 +163,12 @@ export interface AsyncComboboxOwnProps<
     | ((open: boolean, details: BaseCombobox.Root.ChangeEventDetails) => void)
     | undefined;
   /** Where the list is put. Default: the end of the page. */
-  container?: BaseCombobox.Portal.Props["container"] | undefined;
+  container?:
+    | HTMLElement
+    | ShadowRoot
+    | null
+    | RefObject<HTMLElement | ShadowRoot | null>
+    | undefined;
 }
 
 export type AsyncComboboxProps<
@@ -654,7 +659,7 @@ function RetryButton({
 }): ReactElement {
   return (
     <Button
-      ref={buttonRef}
+      ref={buttonRef as RefObject<HTMLButtonElement>}
       data-slot="async-combobox-retry"
       variant="ghost"
       size="sm"

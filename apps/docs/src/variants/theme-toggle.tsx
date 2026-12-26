@@ -9,6 +9,7 @@ export default function ThemeToggleVariant({
   ...look
 }: CombinationOf<typeof themeToggle>) {
   const props = { ...look, showLabel: content === "word" };
-  if (button === "menu") return <ThemeMenu {...props} value={theme} />;
-  return <ThemeToggle {...props} value={theme === "dark" ? "dark" : "light"} />;
+  // Not `value`, which counts only once React runs in the page: the server's HTML would be the same for each.
+  if (button === "menu") return <ThemeMenu {...props} defaultValue={theme} />;
+  return <ThemeToggle {...props} defaultValue={theme === "dark" ? "dark" : "light"} />;
 }

@@ -147,7 +147,7 @@ export default {
   imports: ["AsyncCombobox", "Field", "FieldLabel"],
   clientUsage: true,
   usage:
-    'interface Customer {\n  id: string;\n  name: string;\n}\n\nexport function CustomerField() {\n  return (\n    <Field>\n      <FieldLabel>Customer</FieldLabel>\n      <AsyncCombobox<Customer>\n        name="customer"\n        load={async ({ query, cursor, signal }) => {\n          const search = new URLSearchParams({ query, cursor: cursor ?? "" });\n          const answer = await fetch("/api/customers?" + search, { signal });\n          if (!answer.ok) throw new Error("The customers could not be loaded");\n          return answer.json();\n        }}\n        itemToStringLabel={(customer) => customer.name}\n        itemToStringValue={(customer) => customer.id}\n      />\n    </Field>\n  );\n}',
+    'interface Customer {\n  id: string;\n  name: string;\n}\n\nexport function CustomerField() {\n  return (\n    <Field>\n      <FieldLabel>Customer</FieldLabel>\n      <AsyncCombobox\n        name="customer"\n        load={async ({ query, cursor, signal }) => {\n          const search = new URLSearchParams({ query, cursor: cursor ?? "" });\n          const answer = await fetch("/api/customers?" + search, { signal });\n          if (!answer.ok) throw new Error("The customers could not be loaded");\n          return answer.json();\n        }}\n        itemToStringLabel={(customer: Customer) => customer.name}\n        itemToStringValue={(customer: Customer) => customer.id}\n      />\n    </Field>\n  );\n}',
   examples: [
     "async-combobox-basic",
     "async-combobox-pages",
