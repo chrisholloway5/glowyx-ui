@@ -15,7 +15,7 @@ const parts = (page: Page, kind: string) =>
     const box = (heading.querySelector("svg") as SVGSVGElement).getBoundingClientRect();
     return Array.from(heading.querySelectorAll("path"), (path) => {
       const at = path.getBoundingClientRect();
-      const grid = (px: number) => Math.round((px / box.height) * 24);
+      const grid = (px: number) => (px / box.height) * 24;
       return {
         seen: Number(getComputedStyle(path).opacity),
         x: grid(at.x + at.width / 2 - box.x),
@@ -23,6 +23,9 @@ const parts = (page: Page, kind: string) =>
       };
     });
   });
+
+/** Within half a unit, since engines measure a line a little differently. */
+const about = (units: number) => expect.closeTo(units, 0);
 
 const widths = (page: Page) =>
   page
@@ -37,12 +40,12 @@ test("follows aria-sort, and no column changes its width", { tag: "@engines" }, 
   const before = await widths(page);
   const sort = page.getByRole("button", { name: "Sort" });
   const middle = (up: number, down: number) => [
-    expect.objectContaining({ seen: up, x: 12 }),
-    expect.objectContaining({ seen: down, x: 12 }),
+    expect.objectContaining({ seen: up, x: about(12) }),
+    expect.objectContaining({ seen: down, x: about(12) }),
   ];
   expect((await parts(page, "arrows")).map(({ seen, x }) => [seen, x])).toEqual([
-    [1, 8],
-    [1, 17],
+    [1, about(7.5)],
+    [1, about(16.5)],
   ]);
 
   await sort.click();
@@ -50,10 +53,9 @@ test("follows aria-sort, and no column changes its width", { tag: "@engines" }, 
   expect(await parts(page, "arrows")).toEqual(middle(1, 0));
   expect(await parts(page, "chevrons")).toEqual(middle(1, 0));
   // A over Z.
-  let [first, last] = await parts(page, "letters");
-  expect([first, last]).toEqual([
-    { seen: 1, x: 12, y: 6 },
-    { seen: 1, x: 12, y: 18 },
+  expect(await parts(page, "letters")).toEqual([
+    { seen: 1, x: about(12), y: about(6) },
+    { seen: 1, x: about(12), y: about(18) },
   ]);
   expect(await widths(page)).toEqual(before);
 
@@ -61,8 +63,7 @@ test("follows aria-sort, and no column changes its width", { tag: "@engines" }, 
   await settled(page);
   expect(await parts(page, "arrows")).toEqual(middle(0, 1));
   expect(await parts(page, "chevrons")).toEqual(middle(0, 1));
-  [first, last] = await parts(page, "letters");
-  expect([first?.y, last?.y]).toEqual([18, 6]);
+  expect((await parts(page, "letters")).map(({ y }) => y)).toEqual([about(18), about(6)]);
   expect(await widths(page)).toEqual(before);
 });
 
