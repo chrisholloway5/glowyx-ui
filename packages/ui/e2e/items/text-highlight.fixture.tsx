@@ -1,9 +1,8 @@
-import { Fragment, type ReactNode } from "react";
+import { type CSSProperties, Fragment, type ReactNode } from "react";
 import {
   TextHighlight,
   type TextHighlightProps,
 } from "../../src/components/effects/text-highlight.js";
-import { FittedWords } from "./fitted.js";
 
 const Page = ({ children }: { children: ReactNode }) => (
   <div style={{ width: 300, padding: 20, fontSize: 20, lineHeight: 1.6 }}>{children}</div>
@@ -96,6 +95,28 @@ export const Tight = () => (
   </h2>
 );
 
+const boxes: CSSProperties[] = [
+  { float: "left" },
+  { display: "inline-block" },
+  { width: "fit-content" },
+  {},
+];
+/** Words in boxes that are as wide as they are: a float, a block in a line, a fitted block and a flex item. */
+export const Fitted = () =>
+  variants.flatMap((variant) =>
+    boxes.map((style, i) => (
+      <div
+        // biome-ignore lint/suspicious/noArrayIndexKey: the boxes stay as they are.
+        key={`${variant} ${i}`}
+        style={{ display: i === 3 ? "flex" : "flow-root" }}
+      >
+        <div style={style}>
+          <TextHighlight variant={variant}>before noon on Friday</TextHighlight>
+        </div>
+      </div>
+    )),
+  );
+
 export const Links = () => (
   <Page>
     <a href="#quay">
@@ -118,21 +139,4 @@ export const Below = () => (
     <TextHighlight>before noon</TextHighlight>
     <div style={{ height: 1000 }} />
   </Page>
-);
-
-const fitted = "leaves before noon";
-export const Fitted = () => (
-  <FittedWords
-    ways={[
-      ...variants.map((variant) => (
-        <TextHighlight key={variant} variant={variant} trigger="none">
-          {fitted}
-        </TextHighlight>
-      )),
-      <TextHighlight key="without its room" className="mx-0 px-0" trigger="none">
-        {fitted}
-      </TextHighlight>,
-    ]}
-    plain={fitted}
-  />
 );

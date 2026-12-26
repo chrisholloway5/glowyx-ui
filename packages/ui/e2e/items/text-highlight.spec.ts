@@ -2,9 +2,9 @@ import { expect, type Locator, type Page, test } from "@playwright/test";
 import {
   animations,
   contrastNextToText,
-  expectFitted,
   expectNothingMoves,
   itemPage,
+  linesOf,
   picture,
   pieces,
 } from "./page.js";
@@ -100,13 +100,6 @@ test("moves no letter", { tag: "@engines" }, async ({ page }) => {
   expect(places[0]).toEqual(places[1]);
 });
 
-test("stays on one line in a box that is as wide as its words", { tag: "@engines" }, async ({
-  page,
-}) => {
-  await open(page, "Fitted");
-  await expectFitted(page);
-});
-
 for (const dark of [false, true]) {
   test(`keeps 4.5:1 on every tone (${dark ? "dark" : "light"})`, async ({ page }) => {
     await page.setViewportSize({ width: 1000, height: 700 });
@@ -116,6 +109,13 @@ for (const dark of [false, true]) {
     expect(Math.min(...worst)).toBeGreaterThan(4.5);
   });
 }
+
+test("stays on one line in a box that is as wide as its words", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page, "Fitted");
+  expect(await linesOf(page.locator("[data-glowyx-text-highlight]"))).toEqual(Array(12).fill(1));
+});
 
 test("doesn't add up where the lines of a heading are close together", async ({ page }) => {
   const root = await open(page, "Tight", { dark: true });

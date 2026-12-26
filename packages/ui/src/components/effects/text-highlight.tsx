@@ -53,27 +53,18 @@ const tones = {
   neutral: ["var(--foreground, oklch(0.18 0.02 265))", 12, 8],
 } as const;
 
-// They stick out by less than half a space, or two that follow each other would add up between them.
-// Firefox takes that room off the line before the margin gives it back, so in a box that is as wide as
-// its words the last one went onto a second line. A percentage is nothing while a box looks for its
-// width: there the box takes the room in, and everywhere else the end is the same as the start.
-const room = cn(
-  "-ms-(--glowyx-text-highlight-room) me-(--glowyx-text-highlight-end) px-(--glowyx-text-highlight-room)",
-  "[--glowyx-text-highlight-end:calc(var(--glowyx-text-highlight-room)*-1)] supports-[-moz-appearance:none]:[--glowyx-text-highlight-end:max(var(--glowyx-text-highlight-room)*-1,-100%)]",
-);
-
+// They stick out by less than half a space, or two that follow each other would add up between them. In
+// Firefox the margin at the end is a percentage while a box looks for its width, which is nothing then:
+// it takes that room off the line before the margin gives it back, so in a box that is as wide as its
+// words the last one went onto a second line.
 const looks = {
-  marker: [
-    room,
-    "[--glowyx-text-highlight-height:66%] [--glowyx-text-highlight-room:0.1em] rounded-[0.18em] text-foreground",
-  ],
+  marker:
+    "[--glowyx-text-highlight-height:66%] -ms-[0.1em] me-(--glowyx-text-highlight-end) [--glowyx-text-highlight-end:-0.1em] supports-[-moz-appearance:none]:[--glowyx-text-highlight-end:max(-0.1em,-100%)] rounded-[0.18em] px-[0.1em] text-foreground",
   underline: "[--glowyx-text-highlight-height:0.18em] text-inherit",
   // No higher than the line: in a tight heading the bands of two lines would add up too.
-  block: [
-    room,
-    "[--glowyx-text-highlight-height:min(100%,1lh)] [--glowyx-text-highlight-y:50%] [--glowyx-text-highlight-room:0.12em] rounded-[0.2em] py-[0.06em] text-foreground",
-  ],
-  fade: [room, "[--glowyx-text-highlight-room:0.1em] rounded-[0.3em] text-foreground"],
+  block:
+    "[--glowyx-text-highlight-height:min(100%,1lh)] [--glowyx-text-highlight-y:50%] -ms-[0.12em] me-(--glowyx-text-highlight-end) [--glowyx-text-highlight-end:-0.12em] supports-[-moz-appearance:none]:[--glowyx-text-highlight-end:max(-0.12em,-100%)] rounded-[0.2em] px-[0.12em] py-[0.06em] text-foreground",
+  fade: "-ms-[0.1em] me-(--glowyx-text-highlight-end) [--glowyx-text-highlight-end:-0.1em] supports-[-moz-appearance:none]:[--glowyx-text-highlight-end:max(-0.1em,-100%)] rounded-[0.3em] px-[0.1em] text-foreground",
 };
 
 const sweep =

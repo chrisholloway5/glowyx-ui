@@ -41,14 +41,11 @@ describe("TextHighlight", () => {
   it("sticks out a little, which a class can take away", () => {
     const margins = () => [...mark().classList].filter((name) => /^-?m[a-z]-/.test(name));
     const { rerender } = show();
-    expect(mark()).toHaveClass("px-(--glowyx-text-highlight-room)");
-    expect(margins()).toEqual([
-      "-ms-(--glowyx-text-highlight-room)",
-      "me-(--glowyx-text-highlight-end)",
-    ]);
+    expect(mark()).toHaveClass("px-[0.1em]");
+    expect(margins()).toEqual(["-ms-[0.1em]", "me-(--glowyx-text-highlight-end)"]);
     rerender(<TextHighlight className="mx-0 px-0">before noon</TextHighlight>);
     expect(margins()).toEqual(["mx-0"]);
-    expect(mark()).not.toHaveClass("px-(--glowyx-text-highlight-room)");
+    expect(mark()).not.toHaveClass("px-[0.1em]");
     rerender(<TextHighlight variant="underline">before noon</TextHighlight>);
     expect(margins()).toEqual([]);
   });

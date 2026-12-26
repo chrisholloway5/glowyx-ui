@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
 import {
   animations,
-  expectFitted,
   expectGoesOnFromPause,
   itemPage,
+  linesOf,
   picture,
   states,
   testEffectPage,
@@ -52,7 +52,7 @@ test("Gradient Text stays on one line in a box that is as wide as its words", {
   tag: "@engines",
 }, async ({ page }) => {
   await open(page, "Fitted");
-  await expectFitted(page);
+  expect(await linesOf(page.locator("[data-glowyx-gradient-text]"))).toEqual([1, 1, 1, 1]);
 });
 
 // Browsers leave backgrounds out of a printed page, and on screen these words are nothing else.

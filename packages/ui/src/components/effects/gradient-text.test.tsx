@@ -73,7 +73,7 @@ describe("GradientText", () => {
     const root = () => screen.getByTestId("g");
     const margins = () => [...root().classList].filter((name) => /^-?m[a-z]-/.test(name));
     expect(root()).toHaveClass("px-[0.22em]");
-    expect(margins()).toEqual(["-ms-[0.22em]", "me-(--glowyx-gradient-text-end)"]);
+    expect(margins()).toEqual(["-ms-[0.22em]", "me-[var(--glowyx-gradient-text-end,-0.22em)]"]);
     rerender(
       <GradientText data-testid="g" className="mx-0 px-0">
         x

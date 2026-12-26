@@ -199,6 +199,16 @@ export function animations(root: Locator) {
 export const states = async (root: Locator) =>
   (await animations(root)).map((animation) => animation.state);
 
+/** On how many lines the words of each element stand. */
+export const linesOf = (elements: Locator): Promise<number[]> =>
+  elements.evaluateAll((all) =>
+    all.map((el) => {
+      const words = document.createRange();
+      words.selectNodeContents(el);
+      return new Set([...words.getClientRects()].map(({ top }) => Math.round(top))).size;
+    }),
+  );
+
 /** Pauses a CSS effect a while after its start, and expects it to hold its frame and go on from there. */
 export async function expectGoesOnFromPause(page: Page, root: Locator): Promise<void> {
   await expect.poll(async () => (await animations(root))[0]?.at ?? 0).toBeGreaterThan(300);
@@ -259,20 +269,9 @@ export async function picture(
 
 /** On a page of `FittedWords`: no words go onto a second line, and what follows them stands where it would. */
 export async function expectFitted(page: Page): Promise<void> {
-  const lines = await page.locator("[data-fitted]").evaluateAll((boxes) =>
-    boxes.map((box) => {
-      const tops = new Set<number>();
-      const texts = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
-      const words = document.createRange();
-      while (texts.nextNode()) {
-        words.selectNodeContents(texts.currentNode);
-        for (const { top } of words.getClientRects()) tops.add(Math.round(top));
-      }
-      return `${box.getAttribute("data-fitted")}: ${tops.size}`;
-    }),
-  );
+  const lines = await linesOf(page.locator("[data-fitted] > *"));
   expect(lines.length).toBeGreaterThan(0);
-  expect(lines.filter((line) => !line.endsWith(": 1"))).toEqual([]);
+  expect(lines).toEqual(lines.map(() => 1));
   const [after, plain] = await page
     .locator("[data-after]")
     .evaluateAll((dots) => dots.map((dot) => dot.getBoundingClientRect().x));
