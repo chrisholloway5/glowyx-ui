@@ -420,8 +420,8 @@ export type PreviewListItemProps = PreviewListItemOwnProps &
   Omit<PartProps<"a">, keyof PreviewListItemOwnProps>;
 
 const rowSizes = {
-  md: "gap-x-6 py-4 text-lg",
-  lg: "gap-x-8 py-6 text-2xl font-medium tracking-tight",
+  md: "gap-x-6 py-(--glowyx-preview-list-pad,--spacing(4)) text-lg",
+  lg: "gap-x-8 py-(--glowyx-preview-list-pad,--spacing(6)) text-2xl font-medium tracking-tight",
 } as const;
 
 /** One row, a link over its whole width. Its props go to the link. */
@@ -475,7 +475,7 @@ export const PreviewListItem = forwardRef<HTMLElement, PreviewListItemProps>(
                   data-preview-list-thumb=""
                   data-preview-list-picture=""
                   aria-hidden="true"
-                  className="glowyx relative w-18 flex-none overflow-hidden rounded-md bg-muted"
+                  className="glowyx relative w-(--glowyx-preview-list-thumbnail-width,--spacing(18)) flex-none overflow-hidden rounded-md bg-muted"
                   style={{ aspectRatio: "var(--glowyx-preview-list-ratio)" }}
                 >
                   {small !== false && preview}

@@ -78,7 +78,11 @@ const pointerStyles = [
 const run: Keyframe[] = [{ clipPath: shut }, { clipPath: open }];
 
 /** The width of the line, in em. It is never less than a pixel. */
-const widths = { thin: 0.012, medium: 0.02, thick: 0.04 };
+const widths = {
+  thin: "var(--glowyx-outline-text-line,max(1px,0.012em))",
+  medium: "var(--glowyx-outline-text-line,max(1px,0.02em))",
+  thick: "var(--glowyx-outline-text-line,max(1px,0.04em))",
+};
 
 /**
  * Where on its way through the window the word has to be full: in the middle, or as far as it gets.
@@ -222,7 +226,7 @@ export const OutlineText = forwardRef<HTMLElement, OutlineTextProps>(function Ou
     "data-empty": does("none") || does("hover") ? "" : undefined,
     "data-reveal": does("view") && state !== "auto" ? state : undefined,
     className: cn(
-      "glowyx [-webkit-text-fill-color:var(--glowyx-outline-text-surface)] [-webkit-text-stroke:var(--glowyx-outline-text-line)_currentColor] [paint-order:stroke_fill]",
+      "glowyx [-webkit-text-fill-color:var(--glowyx-outline-text-surface)] [-webkit-text-stroke:var(--glowyx-outline-text-stroke)_currentColor] [paint-order:stroke_fill]",
       "selection:[-webkit-text-fill-color:currentColor]",
       "forced-colors:[-webkit-text-fill-color:currentColor] forced-colors:[-webkit-text-stroke:0]",
       // Paper is white whatever the theme. Browsers darken pale text there, the inside too.
@@ -233,7 +237,7 @@ export const OutlineText = forwardRef<HTMLElement, OutlineTextProps>(function Ou
     style: {
       color,
       "--glowyx-outline-text-surface": surface,
-      "--glowyx-outline-text-line": `max(${half}px, ${half * widths[thickness]}em)`,
+      "--glowyx-outline-text-stroke": `calc(${widths[thickness]} * ${half})`,
       "--glowyx-outline-text-duration": seconds(duration),
       "--glowyx-outline-text-delay": seconds(delay),
       ...style,

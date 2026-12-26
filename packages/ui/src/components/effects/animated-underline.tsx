@@ -36,7 +36,7 @@ const lined = `${root}:is([data-variant=retreat],[data-variant=lift],[data-varia
 // into the lines of text, so a link on two lines has both underlined, one after the other. One number
 // says whether it is on, and sizes and places follow from it: a quick leave turns the line round where it is.
 const styles = [
-  `${root}{--glowyx-animated-underline-on:0;padding-bottom:calc(.04em + ${v("thick")});background:${line} no-repeat;`,
+  `${root}{--glowyx-animated-underline-on:0;padding-bottom:calc(var(--glowyx-animated-underline-offset,.04em) + ${v("thick")});background:${line} no-repeat;`,
   `background-size:${grown("100%")} ${v("thick")};background-position:${v("from")} 100%;`,
   `transition:background-size ${time},background-position ${time}}`,
   of("center", "background-position-x:50%"),
@@ -76,7 +76,11 @@ const styles = [
 ].join("");
 
 /** Pixels, and from type of some 32 px on a share of its size. */
-const thick = { thin: "max(1px,.035em)", medium: "max(2px,.065em)", thick: "max(4px,.12em)" };
+const thick = {
+  thin: "var(--glowyx-animated-underline-line,max(1px,.035em))",
+  medium: "var(--glowyx-animated-underline-line,max(2px,.065em))",
+  thick: "var(--glowyx-animated-underline-line,max(4px,.12em))",
+};
 
 export interface AnimatedUnderlineOwnProps {
   /**
@@ -110,7 +114,7 @@ export const AnimatedUnderline = forwardRef<HTMLElement, AnimatedUnderlineProps>
       thickness = "thin",
       active = false,
       color = "currentColor",
-      duration = 0.3,
+      duration,
       render,
       className,
       style,
@@ -132,7 +136,10 @@ export const AnimatedUnderline = forwardRef<HTMLElement, AnimatedUnderlineProps>
       style: {
         "--glowyx-animated-underline-color": color,
         "--glowyx-animated-underline-thick": thick[thickness] ?? thick.thin,
-        "--glowyx-animated-underline-time": seconds(within(duration, 0, 5, 0.3)),
+        "--glowyx-animated-underline-time":
+          duration === undefined
+            ? "var(--glowyx-animated-underline-duration,0.3s)"
+            : seconds(within(duration, 0, 5, 0.3)),
         ...style,
       } as CSSProperties,
       children: (

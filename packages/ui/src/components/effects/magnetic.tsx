@@ -99,7 +99,7 @@ export const Magnetic = forwardRef<HTMLElement, MagneticProps>(function Magnetic
         <span
           data-magnetic-light=""
           aria-hidden="true"
-          className="glowyx pointer-events-none absolute inset-0 -z-10 rounded-[calc(var(--radius,1rem)*4)]"
+          className="glowyx pointer-events-none absolute inset-0 -z-10 rounded-(--glowyx-magnetic-radius,calc(var(--radius,1rem)*4))"
         />
         <span data-magnetic-pull="" className="glowyx grid min-w-0 flex-auto">
           {children}

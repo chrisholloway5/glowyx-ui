@@ -103,4 +103,20 @@ export default {
     'It says nothing by itself. A message that has to be heard goes into an element with `role="status"` that is there before, as in the usage above. On its way out it is `inert` and hidden from screen readers. If somebody closes it with a button inside it from the keyboard, the focus goes on to what follows, unless you move it yourself.',
   motion:
     "Only opacity, place, size and blur change, so nothing is laid out again on the way. With reduced motion it is a short fade without any movement.",
+  variables: [
+    {
+      name: "--glowyx-enter-exit-distance",
+      default: "8px",
+      description: "How far from its place it begins with `rise`, `drop` and `slide`.",
+      part: ">div",
+    },
+    {
+      name: "--glowyx-enter-exit-duration",
+      type: "time",
+      default: "0.2s",
+      description:
+        "How long it takes to come in; the duration prop comes before it. To leave takes three quarters of it.",
+      part: ">div",
+    },
+  ],
 } as const satisfies Item;

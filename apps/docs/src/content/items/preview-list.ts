@@ -155,4 +155,18 @@ export default {
     limit: 4_200,
     why: "It is three ways of showing a picture and a fourth for phones, in one file: a frame that follows the pointer, finds its side of the window and stands still for the keyboard, one beside the list, rows that open, and small pictures. Half of it is CSS.",
   },
+  variables: [
+    {
+      name: "--glowyx-preview-list-pad",
+      default: "1rem",
+      description: "The space above and below the words of a row.",
+      part: "preview-list-item>div",
+    },
+    {
+      name: "--glowyx-preview-list-thumbnail-width",
+      default: "4.5rem",
+      description: "How wide the small picture at the end of a row is.",
+      part: "preview-list-item>div",
+    },
+  ],
 } as const satisfies Item;

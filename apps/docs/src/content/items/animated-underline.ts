@@ -99,4 +99,25 @@ export default {
     "The keyboard's focus moves the line as a pointer does, beside the focus ring and never in its place. The words stay one text, and the link's name is theirs. A tap leaves nothing behind on a touch screen. In forced colours, and on paper where the line has to be seen, a plain underline takes its place.",
   motion:
     "The line grows or slides as a background, and nothing is laid out again. When the pointer leaves on the way, it turns round where it is. With reduced motion it is there at once.",
+  variables: [
+    {
+      name: "--glowyx-animated-underline-line",
+      default: "max(1px, 0.035em)",
+      description: 'How thick the line is. `"lift"` adds 1px to it.',
+      part: ">span",
+    },
+    {
+      name: "--glowyx-animated-underline-offset",
+      default: ".04em",
+      description: 'The space between the words and the line. A `"wave"` keeps its own.',
+      part: ">span",
+    },
+    {
+      name: "--glowyx-animated-underline-duration",
+      type: "time",
+      default: "0.3s",
+      description: "How long the line takes; the duration prop comes before it.",
+      part: ">span",
+    },
+  ],
 } as const satisfies Item;

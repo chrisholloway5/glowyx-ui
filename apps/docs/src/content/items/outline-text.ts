@@ -138,4 +138,12 @@ export default {
     "The words are ordinary text: they are read, found and copied once. The ink is hidden from screen readers. The line needs a contrast of 4.5:1 with what is around it, which the theme's text colour has; check a colour of your own. The state of a menu isn't told by the ink, so give the current link aria-current. Forced colours show normal letters.",
   motion:
     "With view the ink runs in once, when the words are first seen, and it starts without JavaScript. With hover it turns back from where it is. With scroll the letters are full until the script runs, so keep it for words below the first screen. With reduced motion the letters are full at once with view and scroll, hover switches without a run, and the pointer lights nothing. On paper the outline is printed without its ink.",
+  variables: [
+    {
+      name: "--glowyx-outline-text-line",
+      default: "max(1px, 0.02em)",
+      description: "How thick the line round the letters is.",
+      part: ">span",
+    },
+  ],
 } as const satisfies Item;

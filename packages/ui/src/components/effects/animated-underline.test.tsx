@@ -19,8 +19,8 @@ describe("Animated Underline", () => {
     expect(line()).toHaveAttribute("data-variant", "draw");
     expect(line()).not.toHaveAttribute("data-active");
     expect(variable("color")).toBe("currentColor");
-    expect(variable("thick")).toMatch(/^max\(1px,/);
-    expect(variable("time")).toBe("0.3s");
+    expect(variable("thick")).toMatch(/^var\(--glowyx-animated-underline-line,max\(1px,/);
+    expect(variable("time")).toBe("var(--glowyx-animated-underline-duration,0.3s)");
   });
 
   it("takes a colour, a thickness, a time and a line that stays", () => {
@@ -31,7 +31,7 @@ describe("Animated Underline", () => {
     );
     expect(line()).toHaveAttribute("data-active", "");
     expect(variable("color")).toBe("var(--primary)");
-    expect(variable("thick")).toMatch(/^max\(4px,/);
+    expect(variable("thick")).toMatch(/^var\(--glowyx-animated-underline-line,max\(4px,/);
     expect(variable("time")).toBe("0.5s");
   });
 

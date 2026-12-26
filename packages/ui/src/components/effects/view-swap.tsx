@@ -37,9 +37,9 @@ const styles = [
   // from its place before it comes: forward it comes from there, and the other goes a third as far to the other side.
   `${panel}{${set("x", "0px")};${set("y", "0px")};${set("size", "0")};`,
   `transition:opacity ${v("time")} cubic-bezier(.2,.8,.2,1);transition-property:opacity,translate,scale}`,
-  `${panel}[data-variant=slide]{${set("x", `calc(24px*${v("way")})`)}}`,
-  `${panel}[data-variant=slide]:where(:dir(rtl),[dir=rtl],[dir=rtl] *){${set("x", `calc(-24px*${v("way")})`)}}`,
-  `${panel}[data-variant=rise]{${set("y", `calc(12px*${v("way")})`)}}`,
+  `${panel}[data-variant=slide]{${set("x", `calc(var(--glowyx-view-swap-distance,24px)*${v("way")})`)}}`,
+  `${panel}[data-variant=slide]:where(:dir(rtl),[dir=rtl],[dir=rtl] *){${set("x", `calc(var(--glowyx-view-swap-distance,24px)*-1*${v("way")})`)}}`,
+  `${panel}[data-variant=rise]{${set("y", `calc(var(--glowyx-view-swap-distance,24px)/2*${v("way")})`)}}`,
   `${panel}[data-variant=zoom]{${set("size", `calc(.04*${v("way")})`)}}`,
   // At once, for a view that was there unseen would first have to go to where it starts.
   `${panel}[data-starting-style]{opacity:0;translate:${v("x")} ${v("y")};scale:calc(1 - ${v("size")});transition:none}`,

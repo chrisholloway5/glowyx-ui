@@ -17,7 +17,7 @@ const styles = [
   "[data-image-trail-print=still]{transform:translate(-50%,-50%) rotate(var(--glowyx-image-trail-lean));transition:opacity .4s ease-out}",
   "[data-image-trail-layer][data-following] [data-image-trail-print=still]{opacity:0}",
   "[data-image-trail-print] img{display:block;width:100%;height:auto;max-width:none;",
-  "border-radius:calc(var(--radius,1rem)*.75);box-shadow:0 0 0 1px color-mix(in oklab,var(--foreground) 14%,transparent),0 8px 24px -12px rgb(0 0 0/.45)}",
+  "border-radius:var(--glowyx-image-trail-radius,calc(var(--radius,1rem)*.75));box-shadow:0 0 0 1px color-mix(in oklab,var(--foreground) 14%,transparent),0 8px 24px -12px rgb(0 0 0/.45)}",
   "@media (prefers-reduced-motion:reduce){[data-image-trail-print=moving]{display:none}[data-image-trail-print=still]{transition:none}}",
   "@media print{[data-image-trail-print=moving]{display:none}}",
 ].join("");

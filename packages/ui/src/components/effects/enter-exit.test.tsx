@@ -137,7 +137,10 @@ describe("EnterExit", () => {
 
   it("writes its times as CSS, and takes nonsense for none", () => {
     const { rerender } = render(<Message text="Saved" />);
-    expect([variable("time"), variable("delay")]).toEqual(["0.2s", "0s"]);
+    expect([variable("time"), variable("delay")]).toEqual([
+      "var(--glowyx-enter-exit-duration,0.2s)",
+      "0s",
+    ]);
     rerender(<Message text="Saved" duration={0.5} delay={1} />);
     expect([variable("time"), variable("delay")]).toEqual(["0.5s", "1s"]);
     rerender(<Message text="Saved" duration={Number.NaN} delay={-1} />);

@@ -129,7 +129,7 @@ export const TiltCard = forwardRef<HTMLElement, TiltCardProps>(function TiltCard
         <span
           aria-hidden="true"
           data-tilt-card-shadow=""
-          className="glowyx pointer-events-none absolute inset-0 -z-30 rounded-[inherit] shadow-[0_18px_36px_-18px_oklch(0_0_0/calc(0.3_+_0.7_*_var(--glow-dark,0)))]"
+          className="glowyx pointer-events-none absolute inset-0 -z-30 rounded-[inherit] shadow-(shadow:--glowyx-tilt-card-shadow,0_18px_36px_-18px_oklch(0_0_0/calc(0.3_+_0.7_*_var(--glow-dark,0))))"
         />
         {glare && (
           <>

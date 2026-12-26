@@ -101,4 +101,13 @@ export default {
     "Covered, it is a button that is named by `label`, and a screen reader isn't told the words. A press, Enter or Space opens it. Then it is plain text with the focus on it, so it is what is read next. With `hideAgain` a button follows, which covers the words and gives the focus back to the cover. The cover wraps over lines like the words under it. In forced colours each variant is a bar.",
   motion:
     "The grains stand still. When it opens they blow away in a quarter of a second, towards the place that was pressed. With reduced motion the words are there at once.",
+  variables: [
+    {
+      name: "--glowyx-spoiler-text-radius",
+      type: "radius",
+      default: "0.25em",
+      description: "The corner of the cover.",
+      part: ">span",
+    },
+  ],
 } as const satisfies Item;

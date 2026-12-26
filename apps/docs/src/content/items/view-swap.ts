@@ -120,4 +120,13 @@ export default {
     'A press on a button outside leaves the focus where it is, and View Swap announces nothing. Say what has changed in a line of your own with `role="status"`, such as Step 2 of 3 in the first example. If the focus was inside the view that leaves, or in a list that opened from it, the new panel gets it, so a screen reader reads on from its start. Begin each view with a heading. The view that leaves is `inert` and hidden from screen readers at once.',
   motion:
     "Opacity, place and size change, and the height of the box. With reduced motion one view takes the place of the other at once.",
+  variables: [
+    {
+      name: "--glowyx-view-swap-distance",
+      default: "24px",
+      description:
+        "How far from its place a view begins with `slide`. With `rise` it is half of that.",
+      part: "card-content>div",
+    },
+  ],
 } as const satisfies Item;

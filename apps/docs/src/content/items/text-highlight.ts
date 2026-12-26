@@ -118,4 +118,19 @@ export default {
     "It is a native mark element. Most screen readers don't mention marks, so the sentence has to say what matters without the colour. The words can be read before the band comes and while it runs. On every tone they keep 4.5:1 in light and dark mode, also in a muted paragraph, except with fade on tight lines. Forced colours use the system's own colours for marked text.",
   motion:
     "It runs once, when it is first seen, and no letter moves. It starts without JavaScript. With reduced motion, and on paper, the band is there from the start.",
+  variables: [
+    {
+      name: "--glowyx-text-highlight-radius",
+      type: "radius",
+      default: "0.18em",
+      description: "The corner of the colour behind the words, but for an `underline`.",
+      part: ">mark",
+    },
+    {
+      name: "--glowyx-text-highlight-line",
+      default: "0.18em",
+      description: "How thick an `underline` is.",
+      part: ">mark",
+    },
+  ],
 } as const satisfies Item;

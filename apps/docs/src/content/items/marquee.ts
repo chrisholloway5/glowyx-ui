@@ -111,4 +111,12 @@ export default {
     'Screen readers and the Tab key meet each item once; the repeats that fill the row are hidden from both but still work with a mouse. Tabbing to a link stops the row and brings the link into view. Stopping on hover is not enough for people who can\'t hover, so give the page a pause button, as in the first example. While `paused` is set the row can be scrolled by hand, and a column with the up and down arrows, so nothing in it is out of reach. If nothing in it takes focus, as with quotes, the paused row is a Tab stop itself: give it `role="group"` and an `aria-label`, so that the stop has a name.',
   motion:
     "One transform moves the whole row, at the same pace however much it holds. It pauses while it is off-screen or the tab is hidden. When the visitor has asked their system for reduced motion, the items stand still and wrap onto as many lines as they need. A column then becomes a wall as high as its items, whatever height you gave it.",
+  variables: [
+    {
+      name: "--glowyx-marquee-gap",
+      default: "48px",
+      description: "The space between two items; the gap prop comes before it.",
+      part: ">div",
+    },
+  ],
 } as const satisfies Item;

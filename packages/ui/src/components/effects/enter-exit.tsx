@@ -23,11 +23,11 @@ const styles = [
   `${root}{${set("x", "0px")};${set("y", "0px")};${set("size", "1")};${set("haze", "none")};`,
   `transition:opacity ${v("time")} cubic-bezier(.2,.8,.2,1) ${v("delay")};`,
   "transition-property:opacity,translate,scale,filter}",
-  variant("rise", set("y", "8px")),
-  variant("drop", set("y", "-8px")),
+  variant("rise", set("y", "var(--glowyx-enter-exit-distance,8px)")),
+  variant("drop", set("y", "calc(var(--glowyx-enter-exit-distance,8px)*-1)")),
   variant("zoom", set("size", ".96")),
-  variant("slide", set("x", "-8px")),
-  `${root}[data-variant=slide]${rtl}{${set("x", "8px")}}`,
+  variant("slide", set("x", "calc(var(--glowyx-enter-exit-distance,8px)*-1)")),
+  `${root}[data-variant=slide]${rtl}{${set("x", "var(--glowyx-enter-exit-distance,8px)")}}`,
   variant("blur", set("haze", "blur(6px)")),
   `${root}[data-starting-style]{opacity:0;translate:${v("x")} ${v("y")};scale:${v("size")};filter:${v("haze")}}`,
   // Nobody waits to see something go: a shorter time, and half the way.
@@ -74,7 +74,7 @@ export const EnterExit = forwardRef<HTMLElement, EnterExitProps>(function EnterE
   {
     show,
     variant = "rise",
-    duration = 0.2,
+    duration,
     delay = 0,
     appear = false,
     keepMounted = false,
@@ -111,7 +111,10 @@ export const EnterExit = forwardRef<HTMLElement, EnterExitProps>(function EnterE
     hidden: mounted ? undefined : true,
     className: cn("glowyx", className),
     style: {
-      "--glowyx-enter-exit-time": seconds(safeSeconds(duration)),
+      "--glowyx-enter-exit-time":
+        duration === undefined
+          ? "var(--glowyx-enter-exit-duration,0.2s)"
+          : seconds(safeSeconds(duration)),
       "--glowyx-enter-exit-delay": seconds(safeSeconds(delay)),
       ...style,
     } as CSSProperties,

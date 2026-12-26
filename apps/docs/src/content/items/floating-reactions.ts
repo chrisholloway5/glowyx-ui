@@ -163,4 +163,12 @@ export default {
     "What rises is hidden from screen readers. They are told how many came and which, politely: first after one second, then every ten seconds at most, and not at all with announce={false}. Say it on the button or beside it as well when a reaction counts, since nothing stays of one that has risen.",
   motion:
     "Each rises for 2.4 seconds, 480 pixels at most, sways a little and fades, and is then taken out of the page. Only transform and opacity change. Nothing moves by itself. With reduced motion they don't rise: each appears in its place, stays for about a second and fades.",
+  variables: [
+    {
+      name: "--glowyx-floating-reactions-size",
+      default: "1.75rem",
+      description: "How large they are, a little more or less for each.",
+      part: ">span",
+    },
+  ],
 } as const satisfies Item;

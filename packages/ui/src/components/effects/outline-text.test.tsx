@@ -110,11 +110,11 @@ describe("OutlineText", () => {
 
   it("draws the line twice as wide where the inside covers half of it, and once where nothing does", () => {
     const { rerender } = show();
-    expect(own("line")).toBe("max(2px, 0.04em)");
+    expect(own("stroke")).toBe("calc(var(--glowyx-outline-text-line,max(1px,0.02em)) * 2)");
     rerender(<OutlineText thickness="thick">Harbour</OutlineText>);
-    expect(own("line")).toBe("max(2px, 0.08em)");
+    expect(own("stroke")).toBe("calc(var(--glowyx-outline-text-line,max(1px,0.04em)) * 2)");
     rerender(<OutlineText surface="transparent">Harbour</OutlineText>);
-    expect(own("line")).toBe("max(1px, 0.02em)");
+    expect(own("stroke")).toBe("calc(var(--glowyx-outline-text-line,max(1px,0.02em)) * 1)");
     expect(own("surface")).toBe("transparent");
   });
 

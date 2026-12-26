@@ -73,4 +73,14 @@ export default {
     'It is ordinary text. If it tells people that something is loading, put it in an element with role="status". The default colours keep their contrast in light and dark mode. Check your own.',
   motion:
     "It stops off screen and when paused is set. With reduced motion or paused, the light is out and the text rests in its own colour. If it stays for more than five seconds, give people a button that sets paused, or take it away when the work is done.",
+  variables: [
+    {
+      name: "--glowyx-shimmer-text-duration",
+      type: "time",
+      default: "3.2s",
+      description:
+        "How long a cycle takes, in which the light crosses and rests; the duration prop comes before it.",
+      part: ">span",
+    },
+  ],
 } as const satisfies Item;

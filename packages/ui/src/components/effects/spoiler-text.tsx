@@ -157,7 +157,7 @@ export const SpoilerText = forwardRef<HTMLElement, SpoilerTextProps>(function Sp
     // The focus stays here when it opens, or it would fall back to the top of the page.
     tabIndex: covered ? 0 : -1,
     className: cn(
-      "glowyx relative rounded-[0.25em] box-decoration-clone",
+      "glowyx relative rounded-(--glowyx-spoiler-text-radius,0.25em) box-decoration-clone",
       // At least 24px high in any font, though browsers cut a border down to whole pixels. Only the
       // inner part is painted.
       "border-0 border-y-[max(0px,calc(13px_-_0.56em))] border-transparent border-solid bg-clip-padding",

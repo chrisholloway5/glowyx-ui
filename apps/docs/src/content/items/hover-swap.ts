@@ -103,4 +103,19 @@ export default {
     "The children are read once, as one text, and name the button. What comes in is hidden from screen readers. Keyboard focus rolls the words as hovering does. The box is as wide as the longer text from the start, so the button never changes its size under the pointer.",
   motion:
     "A short roll, all in CSS: it works before a script has loaded, and turns round where it is when the pointer leaves early. With reduced motion the words stay, and the second text isn't shown.",
+  variables: [
+    {
+      name: "--glowyx-hover-swap-gap",
+      default: ".5em",
+      description: "The space between the words and the arrow.",
+      part: "button>span",
+    },
+    {
+      name: "--glowyx-hover-swap-duration",
+      type: "time",
+      default: "0.3s",
+      description: "How long the roll takes; the duration prop comes before it.",
+      part: "button>span",
+    },
+  ],
 } as const satisfies Item;

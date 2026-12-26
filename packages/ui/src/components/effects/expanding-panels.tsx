@@ -39,25 +39,25 @@ const pictured = `${panel}:not([data-plain])`;
 const stacked = (at: string) =>
   [
     `${at} ${part("row")}{flex-direction:column;overflow:hidden auto}`,
-    `${at} ${panel}{min-width:0;min-height:3rem;--glowyx-expanding-panels-open:100%}`,
+    `${at} ${panel}{min-width:0;min-height:var(--glowyx-expanding-panels-closed-width,3rem);--glowyx-expanding-panels-open:100%}`,
     `${at} ${panel}[data-open]{min-height:min(15rem,75%)}`,
     `${at} ${part("side")}{writing-mode:horizontal-tb;rotate:none;translate:0 -50%;inset:50% 0 auto;`,
-    "width:auto;max-height:none;padding:0 1.25rem}",
+    "width:auto;max-height:none;padding:0 var(--glowyx-expanding-panels-pad,1.25rem)}",
     `${at} ${part("shade")}{background:rgb(0 0 0/.6)}`,
   ].join("");
 
 const count = "var(--glowyx-expanding-panels-count)";
 const styles = [
   `${root}{container-type:inline-size}`,
-  `${part("row")}{display:flex;height:100%;gap:var(--glowyx-expanding-panels-gap);overflow:auto hidden;scrollbar-width:thin}`,
+  `${part("row")}{display:flex;height:100%;gap:var(--glowyx-expanding-panels-space);overflow:auto hidden;scrollbar-width:thin}`,
   // A share of the room and not a width, so that whatever is on its way, they fill the row together.
   `${panel}{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;`,
-  "box-sizing:border-box;overflow:hidden;flex:1 1 0;min-width:3rem;min-height:0;",
+  "box-sizing:border-box;overflow:hidden;flex:1 1 0;min-width:var(--glowyx-expanding-panels-closed-width,3rem);min-height:0;",
   // The width that it has when it is open. The words and the picture have it at all times: they are
   // uncovered, and never laid out anew on the way.
-  `--glowyx-expanding-panels-room:(100cqi - (${count} - 1)*var(--glowyx-expanding-panels-gap));`,
+  `--glowyx-expanding-panels-room:(100cqi - (${count} - 1)*var(--glowyx-expanding-panels-space));`,
   "--glowyx-expanding-panels-open:max(min(16rem,80cqi),var(--glowyx-expanding-panels-room) - ",
-  `(${count} - 1)*max(3rem,var(--glowyx-expanding-panels-room)/(var(--glowyx-expanding-panels-grow) + ${count} - 1)))}`,
+  `(${count} - 1)*max(var(--glowyx-expanding-panels-closed-width,3rem),var(--glowyx-expanding-panels-room)/(var(--glowyx-expanding-panels-grow) + ${count} - 1)))}`,
   `${panel}[data-open]{flex-grow:var(--glowyx-expanding-panels-grow);min-width:min(16rem,80cqi)}`,
   `${part("picture")}{position:absolute;z-index:-2;inset:0 auto 0 50%;translate:-50%;width:calc(var(--glowyx-expanding-panels-open) + 2px)}`,
   `${part("picture")} :is(img,video,[data-slot=image]){position:absolute;inset:0;display:block;`,
@@ -69,7 +69,7 @@ const styles = [
   `${panel}[data-open] ${part("shade")}{opacity:0}`,
   `${part("body")}{box-sizing:border-box;flex:none;width:var(--glowyx-expanding-panels-open);max-height:100%;`,
   "display:grid;overflow:hidden}",
-  `${part("words")}{box-sizing:border-box;grid-area:1/1;min-width:0;padding:1.25rem;overflow-wrap:anywhere}`,
+  `${part("words")}{box-sizing:border-box;grid-area:1/1;min-width:0;padding:var(--glowyx-expanding-panels-pad,1.25rem);overflow-wrap:anywhere}`,
   `${panel}[data-open] ${part("body")}{overflow:hidden auto}`,
   `${pictured} ${part("words")}{padding-top:5rem}`,
   // Behind the words and as high as they are. Not positioned, so that the button can cover the panel.
@@ -85,7 +85,7 @@ const styles = [
   `${panel}[data-open] ${part("button")}::after{visibility:hidden}`,
   `${panel}[data-open] ${part("button")}{cursor:default}`,
   `${part("side")}{position:absolute;inset:auto auto 0 50%;translate:-50%;rotate:180deg;writing-mode:vertical-rl;`,
-  "box-sizing:border-box;width:3rem;max-height:75%;padding:1.25rem 0;line-height:3rem;font-size:.9375rem;font-weight:500;",
+  "box-sizing:border-box;width:var(--glowyx-expanding-panels-closed-width,3rem);max-height:75%;padding:var(--glowyx-expanding-panels-pad,1.25rem) 0;line-height:var(--glowyx-expanding-panels-closed-width,3rem);font-size:.9375rem;font-weight:500;",
   "white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}",
   `${closed} :is(${part("title")},${part("content")},${part("scrim")}),${panel}[data-open] ${part("side")}{opacity:0}`,
   // Out of reach for the keyboard and for screen readers as well.
@@ -98,7 +98,7 @@ const styles = [
   // In forced colours the browser lays a plate under words, across vertical ones and under unseen ones too.
   `@media (forced-colors:active){${pictured} ${part("side")}{background:Canvas;color:CanvasText;forced-color-adjust:none;margin-bottom:-1px}${closed}:not([data-plain]) ${part("button")}{forced-color-adjust:none}}`,
   "@media screen and (prefers-reduced-motion:no-preference){",
-  `${panel}{transition:flex-grow .5s cubic-bezier(.3,.7,.2,1),min-width .5s cubic-bezier(.3,.7,.2,1),min-height .5s cubic-bezier(.3,.7,.2,1)}`,
+  `${panel}{transition:flex-grow var(--glowyx-expanding-panels-duration,.5s) cubic-bezier(.3,.7,.2,1),min-width var(--glowyx-expanding-panels-duration,.5s) cubic-bezier(.3,.7,.2,1),min-height var(--glowyx-expanding-panels-duration,.5s) cubic-bezier(.3,.7,.2,1)}`,
   `${part("title")},${part("side")},${part("content")}{transition:opacity .2s,visibility .2s}`,
   `${panel}[data-open] :is(${part("title")},${part("content")}),${closed} ${part("side")}{transition-delay:.15s}`,
   `${part("shade")},${part("scrim")}{transition:opacity .4s}}`,
@@ -106,7 +106,7 @@ const styles = [
   `@media print{${root}{height:auto}${root} ${part("row")}{display:block;height:auto;overflow:visible}`,
   `${root} ${panel}{display:block;margin-bottom:.5rem;border:1px solid;background:none;color:#000;`,
   "break-inside:avoid;--glowyx-expanding-panels-open:100%}",
-  `${pictured} ${part("words")}{padding-top:1.25rem}`,
+  `${pictured} ${part("words")}{padding-top:var(--glowyx-expanding-panels-pad,1.25rem)}`,
   `${part("picture")},${part("dim")},${part("scrim")},${part("side")}{display:none}`,
   `${closed} :is(${part("title")},${part("content")}){opacity:1;visibility:visible}}`,
 ].join("");
@@ -180,7 +180,7 @@ export const ExpandingPanels = forwardRef<HTMLElement, ExpandingPanelsProps>(
       expandOn = "hover",
       direction = "row",
       grow = 4,
-      gap = 8,
+      gap,
       narrow = "column",
       headingLevel = 3,
       render,
@@ -239,7 +239,10 @@ export const ExpandingPanels = forwardRef<HTMLElement, ExpandingPanelsProps>(
       style: {
         "--glowyx-expanding-panels-count": Math.max(1, panels.length),
         "--glowyx-expanding-panels-grow": within(grow, 1, 20, 4),
-        "--glowyx-expanding-panels-gap": `${within(gap, 0, 64, 8)}px`,
+        "--glowyx-expanding-panels-space":
+          gap === undefined
+            ? "var(--glowyx-expanding-panels-gap,8px)"
+            : `${within(gap, 0, 64, 8)}px`,
         ...style,
       } as CSSProperties,
       children: (
@@ -299,7 +302,7 @@ export const ExpandingPanel = forwardRef<HTMLElement, ExpandingPanelProps>(funct
     "div",
     "expanding-panel",
     cn(
-      "rounded-xl",
+      "rounded-(--glowyx-expanding-panels-radius,--theme(--radius-xl))",
       plain ? "bg-muted text-foreground forced-colors:border" : "bg-black text-white",
     ),
     {

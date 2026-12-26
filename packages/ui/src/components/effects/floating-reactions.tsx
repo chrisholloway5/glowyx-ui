@@ -69,7 +69,11 @@ const KNOWN = 1000;
 /** The furthest that one rises, in a layer as high as a page. */
 const HIGHEST = 480;
 
-const sizes = { sm: "1.25rem", md: "1.75rem", lg: "2.5rem" };
+const sizes = {
+  sm: "var(--glowyx-floating-reactions-size,1.25rem)",
+  md: "var(--glowyx-floating-reactions-size,1.75rem)",
+  lg: "var(--glowyx-floating-reactions-size,2.5rem)",
+};
 
 export type FloatingReactionsPlace = "start" | "center" | "end" | Element;
 

@@ -17,7 +17,7 @@ const plain = "background-image:none;-webkit-text-fill-color:currentColor";
 // data-paused stand outside @media, in this order: the second has the last word on what was asked.
 const styles = [
   "@keyframes glowyx-shimmer-text-sweep{0%{background-position:var(--glowyx-shimmer-text-from,100%) 0}60%,100%{background-position:var(--glowyx-shimmer-text-to,0%) 0}}",
-  "@media screen and (prefers-reduced-motion: no-preference){[data-glowyx-shimmer-text]{animation:glowyx-shimmer-text-sweep var(--glowyx-shimmer-text-duration) cubic-bezier(.45,0,.55,1) infinite}}",
+  "@media screen and (prefers-reduced-motion: no-preference){[data-glowyx-shimmer-text]{animation:glowyx-shimmer-text-sweep var(--glowyx-shimmer-text-time) cubic-bezier(.45,0,.55,1) infinite}}",
   "[data-glowyx-shimmer-text][data-paused]{animation-play-state:paused}",
   `[data-glowyx-shimmer-text][data-paused=asked]{animation:none;${plain}}`,
   `@media (prefers-reduced-motion: reduce),(scripting: none){[data-glowyx-shimmer-text]{${plain}}}`,
@@ -38,12 +38,12 @@ export type ShimmerTextProps = Omit<UseRenderComponentProps<"span">, "ref"> & Sh
 
 /** Muted text with a light that crosses it, rests, and crosses again. The words stay ordinary, selectable text. */
 export const ShimmerText = forwardRef<HTMLElement, ShimmerTextProps>(function ShimmerText(
-  { colors, duration = 3.2, paused = false, render, className, style, children, ...props },
+  { colors, duration, paused = false, render, className, style, children, ...props },
   forwardedRef,
 ) {
   const ref = useRef<HTMLElement>(null);
   const still = useStopped(paused);
-  const stopped = still || safeSeconds(duration) === 0;
+  const stopped = still || (duration !== undefined && safeSeconds(duration) === 0);
   const running = useRunning(ref, stopped);
   // Between the two the blend is lighter than either. With coral at 70% it would fall below 4.5:1.
   const [body, edge] = pickColors(colors, [deepen(cobalt, 90), deepen(coral, 68)]);
@@ -74,7 +74,8 @@ export const ShimmerText = forwardRef<HTMLElement, ShimmerTextProps>(function Sh
     style: {
       "--glowyx-shimmer-text-body": body,
       "--glowyx-shimmer-text-edge": edge,
-      "--glowyx-shimmer-text-duration": seconds(duration),
+      "--glowyx-shimmer-text-time":
+        duration === undefined ? "var(--glowyx-shimmer-text-duration,3.2s)" : seconds(duration),
       ...style,
     } as CSSProperties,
     children: (

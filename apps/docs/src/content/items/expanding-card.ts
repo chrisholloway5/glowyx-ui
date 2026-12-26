@@ -142,4 +142,19 @@ export default {
     "The view is a modal dialog, named by ExpandingCardTitle. The focus moves into it and comes back to the title of the card, and the page behind it is out of reach meanwhile. The button in the card is named by the words in it and not by everything the card holds.",
   motion:
     "The surface and the shared pictures travel from their place in the card to their place in the view, and the rest follows a moment later. They are taken out of the page's layout for that time, and nothing is scaled. The card keeps its room, so the page stays still. Closing reads anew where the card is, and turns round if the view is still on its way. With reduced motion the view only fades.",
+  variables: [
+    {
+      name: "--glowyx-expanding-card-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner of the large view. On a phone it has none.",
+      part: "expanding-card-content",
+    },
+    {
+      name: "--glowyx-expanding-card-width",
+      default: "32rem",
+      description: "How wide the large view gets at most, but for the size `full`.",
+      part: "expanding-card-content",
+    },
+  ],
 } as const satisfies Item;
