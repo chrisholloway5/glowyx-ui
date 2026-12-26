@@ -20,7 +20,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 10 of 17 points finished | 373 finished, 4 being made, 47 to come, 436 fonts and pairings finished |
+| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 11 of 17 points finished | 373 finished, 4 being made, 47 to come, 436 fonts and pairings finished |
 | [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 1,083 to come |
 | [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 778 to come |
 | [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 643 to come |
@@ -364,11 +364,11 @@ Finished too, beside these pieces:
 | What | For | Steps done |
 |:---|:---|:---|
 | [Components that are being made](#components-that-are-being-made) | 0.3.0 | 1 of 5 |
-| [The first whole template: Software Product](#the-first-whole-template-software-product) | 0.3.0 | 8 of 14 |
+| [The first whole template: Software Product](#the-first-whole-template-software-product) | 0.3.0 | 9 of 14 |
 | [From 2,000 to 6,000 React components](#from-2000-to-6000-react-components) | 0.4.0 | 5 of 12 |
 | [Icons: from 1,245 to 30,000](#icons-from-1245-to-30000) | 0.3.0 | 9 of 12 |
 | [The Figma kit](#the-figma-kit) | 0.3.0 | 8 of 11 |
-| [A stylesheet with only what an app uses](#a-stylesheet-with-only-what-an-app-uses) | 0.3.0 | 2 of 4 |
+| [A stylesheet with only what an app uses](#a-stylesheet-with-only-what-an-app-uses) | 0.3.0 | 3 of 4 |
 | [The rich text editor](#the-rich-text-editor) | 0.4.0 | 1 of 5 |
 
 <!-- /sync:begun -->
