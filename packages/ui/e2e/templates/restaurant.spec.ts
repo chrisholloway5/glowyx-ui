@@ -376,6 +376,26 @@ test.describe("a table", () => {
     await expect(page.getByRole("textbox", { name: "Name" })).toBeFocused();
   });
 
+  test("is never shown as an empty form first, when its link is opened", async ({ page }) => {
+    await openTemplate(page, { id, show: "/contact/" });
+    // The page as it is while its scripts are on their way.
+    let release = () => {};
+    const held = new Promise<void>((done) => {
+      release = done;
+    });
+    await page.route(/\.js(\?|$)/, async (route) => {
+      await held;
+      await route.fallback();
+    });
+    const link = page.url().replace("/contact/", "/book/?booking=NOBODY");
+    await page.goto(link, { waitUntil: "commit" });
+    await expect(title(page)).toHaveText("A table");
+    await expect(title(page)).toBeHidden();
+    release();
+    await expect(title(page)).toHaveText("We don't know this booking");
+    await expect(title(page)).toBeVisible();
+  });
+
   test("that nobody knows is said", async ({ page }) => {
     await open(page, "/book/?booking=NOBODY");
     await expect(title(page)).toHaveText("We don't know this booking");
