@@ -25,7 +25,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Animated icons](#animated-icons) (33) ·
 [Chat and AI](#chat-and-ai) (34) ·
 [Commerce](#commerce) (40) ·
-[Website sections](#website-sections) (16) ·
+[Website sections](#website-sections) (17) ·
 [App sections](#app-sections) (1) ·
 [Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (16) ·
@@ -641,6 +641,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 |---|---|
 | [Call to Action in One Row](https://glowyx-ui.com/docs/blocks/cta-bar/) | A slim band with a sentence at one end and the button at the other. |
 | [Centred Call to Action](https://glowyx-ui.com/docs/blocks/cta-centered/) | One sentence and one button in a panel in the middle: the usual end of a page. |
+| [Changelog](https://glowyx-ui.com/docs/blocks/changelog-page/) | What changed and when: releases by date, with a search and kinds to filter. |
 | [Contact Form and Facts](https://glowyx-ui.com/docs/blocks/contact-split/) | The ways to reach you on one side, and a form on the other. |
 | [Feature Beside a Picture](https://glowyx-ui.com/docs/blocks/features-split/) | One benefit told in full: the words and a checklist beside a large picture. |
 | [Features in a Grid](https://glowyx-ui.com/docs/blocks/features-grid/) | Three to nine short features with an icon each, in a calm grid. |

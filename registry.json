@@ -6333,6 +6333,26 @@
       ]
     },
     {
+      "name": "changelog-page",
+      "type": "registry:block",
+      "title": "Changelog",
+      "description": "What changed and when: releases by date, with a search and kinds to filter.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/changelog-page/changelog-page.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/changelog-page/changelog-page-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/changelog-page/changelog-page-list.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "contact-split",
       "type": "registry:block",
       "title": "Contact Form and Facts",

@@ -118,6 +118,7 @@ import cartFillIconItem from "../content/items/cart-fill-icon.ts";
 import cartLineItem from "../content/items/cart-line.ts";
 import causeDiagramItem from "../content/items/cause-diagram.ts";
 import changeDetailsItem from "../content/items/change-details.ts";
+import changelogPageItem from "../content/items/changelog-page.ts";
 import characterCountItem from "../content/items/character-count.ts";
 import chartAnnotationsItem from "../content/items/chart-annotations.ts";
 import chartAxisItem from "../content/items/chart-axis.ts";
@@ -1766,6 +1767,7 @@ export const items = listOf(
   wishlistButtonItem,
   ctaBarItem,
   ctaCenteredItem,
+  changelogPageItem,
   contactSplitItem,
   featuresSplitItem,
   featuresGridItem,
