@@ -312,7 +312,7 @@ describe("a chip", () => {
   test("one of a field that is gone stays, says so and can be removed", async () => {
     const lost: QueryCondition = { id: "x", field: "colour", operator: "is", value: "red" };
     const { user, last } = setUp({ defaultValue: [lost, ada] });
-    const chip = group("colour is red. This filter has no effect");
+    const chip = group("colour is red. Has no effect");
     expect(within(chip).getAllByRole("button")).toHaveLength(1);
     // What is done to the others leaves it as it is.
     await user.click(button("Remove filter: Customer"));
@@ -459,13 +459,13 @@ describe("other ways", () => {
     };
     await choose(user, "Customer");
     await user.keyboard("Ada{Enter}");
-    await says("Filter added: Customer contains Ada. 2 filters");
+    await says("Filter added: Customer contains Ada. 2 filters.");
     await user.click(button("Change value: Open"));
     await user.click(await screen.findByRole("option", { name: "Paid" }));
     await user.keyboard("{Escape}");
-    await says("Filter changed: Status is Open or Paid. 2 filters");
+    await says("Filter changed: Status is Open or Paid. 2 filters.");
     await user.click(button("Remove filter: Customer"));
-    await says("Filter removed: Customer contains Ada. 1 filter");
+    await says("Filter removed: Customer contains Ada. 1 filter.");
     await user.click(button("Clear all"));
     await says("All filters removed");
   });

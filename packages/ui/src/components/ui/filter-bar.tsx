@@ -98,7 +98,7 @@ export interface FilterBarLabels {
   remove: (field: string) => string;
   /** Read with a condition that can't be tested, such as one on a field that is gone. */
   broken: string;
-  /** Said aloud afterwards. Default "Filter added: Status is Open. 2 filters". */
+  /** Said aloud afterwards. Default "Filter added: Status is Open. 2 filters." */
   added: (filter: string, count: number) => string;
   changed: (filter: string, count: number) => string;
   removed: (filter: string, count: number) => string;
@@ -106,7 +106,7 @@ export interface FilterBarLabels {
   cleared: string;
 }
 
-const filters = (count: number) => (count === 1 ? "1 filter" : `${count} filters`);
+const filters = (count: number) => (count === 1 ? "1 filter." : `${count} filters.`);
 
 const english: FilterBarLabels = {
   filters: "Filters",
@@ -126,7 +126,7 @@ const english: FilterBarLabels = {
   changeOperator: (operator) => `Change operator: ${operator}`,
   changeValue: (value) => `Change value: ${value}`,
   remove: (field) => `Remove filter: ${field}`,
-  broken: "This filter has no effect",
+  broken: "Has no effect",
   added: (filter, count) => `Filter added: ${filter}. ${filters(count)}`,
   changed: (filter, count) => `Filter changed: ${filter}. ${filters(count)}`,
   removed: (filter, count) => `Filter removed: ${filter}. ${filters(count)}`,

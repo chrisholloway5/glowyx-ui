@@ -97,7 +97,7 @@ const buttonRows = (words: string): Record<"children" | "disabled" | "className"
 const buttonNote = {
   text: "Also takes every prop of",
   label: "Button",
-  href: "/docs/components/button",
+  href: "/docs/components/button/",
 };
 
 export default {
