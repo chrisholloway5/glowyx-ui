@@ -1956,12 +1956,13 @@ export const MediaPickerContent = forwardRef<HTMLDivElement, MediaPickerContentP
     const { library, value, commit, use } = usePicker("MediaPickerContent");
     const { words, chosen } = library;
     const search = useRef<HTMLInputElement>(null);
+    const popup = useRef<HTMLDivElement>(null);
     return (
       <DialogContent
-        ref={ref}
+        ref={useMergedRefs(popup, ref)}
         size="xl"
         // A finger would get the keyboard at once, over half of the files.
-        initialFocus={(way) => (way === "touch" ? true : (search.current ?? true))}
+        initialFocus={(way) => (way === "touch" ? popup : search).current ?? true}
         {...props}
         scroll="body"
         className={mergeClassName("h-[min(46rem,100cqh)]", className)}

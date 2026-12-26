@@ -335,3 +335,19 @@ test("the focus stays in the window when the upload that has it ends", async ({ 
   await expect(cancel).toHaveCount(0);
   await expect(files(page).locator(":focus")).toHaveCount(1);
 });
+
+test.describe("with a finger", () => {
+  test.use({ hasTouch: true });
+
+  test("the search doesn't take the focus, which would open the keyboard", async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 640 });
+    await open(page);
+    await page.getByRole("button", { name: "Cover", exact: true }).tap();
+    await expect(files(page)).toBeVisible();
+    await expect(dialog(page)).toBeFocused();
+    await file(page, 3).tap();
+    await dialog(page).getByRole("button", { name: "Use", exact: true }).tap();
+    await expect(dialog(page)).toHaveCount(0);
+    await expect(page.locator("#cover")).toHaveText("f3");
+  });
+});
