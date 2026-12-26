@@ -1,0 +1,14 @@
+{
+  "id": "plane-music",
+  "title": "Plane with note",
+  "category": "aviation",
+  "tags": [
+    "flight music",
+    "flight song",
+    "flight sound",
+    "flight audio",
+    "airplane music",
+    "airplane song"
+  ],
+  "shapes": [{ "part": "plane" }, { "part": "badge-music" }]
+}

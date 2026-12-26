@@ -1,0 +1,61 @@
+{
+  "id": "plane",
+  "title": "Plane",
+  "category": "travel",
+  "names": ["flight", "airplane"],
+  "shapes": [{ "part": "plane" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "moon",
+    "swap",
+    "clock",
+    "percent",
+    "user",
+    "camera",
+    "search",
+    "music"
+  ],
+  "own": {
+    "plus": { "category": "aviation" },
+    "check": { "category": "aviation" },
+    "x": {
+      "category": "aviation",
+      "tags": [
+        "airplane cancel",
+        "delete flight",
+        "cancel flight",
+        "flight failed",
+        "close flight",
+        "delete airplane",
+        "flight dropped",
+        "refund",
+        "cross"
+      ]
+    },
+    "alert": { "category": "aviation" },
+    "moon": { "category": "aviation" },
+    "swap": { "category": "aviation" },
+    "clock": {
+      "category": "aviation",
+      "tags": [
+        "airplane delay",
+        "flight history",
+        "recent flight",
+        "scheduled flight",
+        "flight time",
+        "airplane history",
+        "late flight",
+        "wait",
+        "board"
+      ]
+    },
+    "percent": { "category": "aviation" },
+    "user": { "category": "aviation" },
+    "camera": { "category": "aviation" },
+    "search": { "category": "aviation" },
+    "music": { "category": "aviation" }
+  }
+}
