@@ -1,0 +1,14 @@
+{
+  "id": "stopwatch-x",
+  "title": "Stopwatch with cross",
+  "category": "time",
+  "tags": [
+    "delete stopwatch",
+    "cancel stopwatch",
+    "stopwatch failed",
+    "close stopwatch",
+    "delete lap time",
+    "cancel lap time"
+  ],
+  "shapes": [{ "part": "stopwatch-beside" }, { "part": "badge-cross" }]
+}

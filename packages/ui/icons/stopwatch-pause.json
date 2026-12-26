@@ -1,0 +1,14 @@
+{
+  "id": "stopwatch-pause",
+  "title": "Stopwatch with pause",
+  "category": "time",
+  "tags": [
+    "pause stopwatch",
+    "stopwatch on hold",
+    "hold stopwatch",
+    "suspended stopwatch",
+    "pause lap time",
+    "lap time on hold"
+  ],
+  "shapes": [{ "part": "stopwatch-beside" }, { "part": "badge-pause" }]
+}

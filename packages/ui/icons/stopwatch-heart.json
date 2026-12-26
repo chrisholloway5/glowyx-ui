@@ -1,0 +1,14 @@
+{
+  "id": "stopwatch-heart",
+  "title": "Stopwatch with heart",
+  "category": "time",
+  "tags": [
+    "loved stopwatch",
+    "liked stopwatch",
+    "stopwatch wishlist",
+    "health stopwatch",
+    "loved lap time",
+    "liked lap time"
+  ],
+  "shapes": [{ "part": "stopwatch-beside" }, { "part": "badge-heart" }]
+}
