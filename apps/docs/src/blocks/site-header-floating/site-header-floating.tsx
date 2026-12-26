@@ -133,7 +133,8 @@ export function SiteHeaderFloating({
       {hasMenu && (
         <NavbarContent align="center" showFrom="md" label={labels.main}>
           {links.map(({ label, href }) => (
-            <NavbarLink key={label} href={href}>
+            // Many stand closer together on a tablet, where a wide font would push the action out.
+            <NavbarLink key={label} href={href} className={cn(links.length > 5 && "max-lg:px-2")}>
               {label}
             </NavbarLink>
           ))}

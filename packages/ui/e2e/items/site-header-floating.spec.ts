@@ -103,6 +103,8 @@ test("stands wider rather than cutting many links, and inside the window", async
   );
   for (const width of [768, 1024, 1280]) {
     await open(page, width, { links });
+    // Of the fonts that are on most computers, the one with the widest letters.
+    await page.addStyleTag({ content: "body{font-family:Verdana,'DejaVu Sans',sans-serif}" });
     await scrollTo(page, 300);
     await page.waitForTimeout(400);
     const bar = await row(page).boundingBox();
