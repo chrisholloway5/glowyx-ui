@@ -29,6 +29,7 @@ import {
   Line,
   useAct,
   useFocusOn,
+  whyNot,
 } from "./settings-account-parts";
 
 /** The address that somebody signs in with. While another one waits, both stand here. */
@@ -47,7 +48,7 @@ export function EmailPanel({
   /** The address whose first mail went out just now: the next has to wait. */
   const [fresh, setFresh] = useState<string>();
   const { act, pending, said, hush, say } = useAct(labels, isSample);
-  const { email, waiting, others } = account;
+  const { email, isConfirmed = true, waiting, others } = account;
   const isFree = !locked && !waiting;
 
   return (
@@ -60,9 +61,21 @@ export function EmailPanel({
       <SettingsPanelBody>
         <Line
           title={<Address>{email}</Address>}
-          state={{ label: labels.confirmed, isGood: true }}
-          text={waiting && labels.worksUntil}
+          state={{
+            label: isConfirmed ? labels.confirmed : labels.notConfirmed,
+            isGood: isConfirmed,
+          }}
+          text={waiting ? labels.worksUntil : !isConfirmed && labels.waitingText}
         >
+          {!isConfirmed && !waiting && (
+            <SendAgain
+              labels={labels}
+              startWaiting={false}
+              send={(signal) => actions.sendAgain(email, { signal })}
+              onSent={() => say(isSample ? labels.sample : labels.sentAgain(email))}
+              onFail={say}
+            />
+          )}
           {isFree && !isOpen && (
             <Button
               variant="outline"
@@ -93,8 +106,9 @@ export function EmailPanel({
               if (isSample) say(labels.sample);
               focusOn("waiting");
             }}
-            onCancel={() => {
+            onCancel={(isSent) => {
               setIsOpen(false);
+              if (isSent) say(labels.stopped);
               focusOn("change");
             }}
           >
@@ -180,7 +194,7 @@ function SendAgain({ labels, startWaiting, send, onSent, onFail }: SendAgainProp
       const answer = await send(signal);
       if (signal.aborted) return answer;
       if (!answer || answer.ok) onSent();
-      else onFail(answer.message ?? labels.offline);
+      else if (!answer.canceled) onFail(whyNot(answer, labels));
       return answer;
     },
   });
@@ -217,8 +231,10 @@ export function OthersPanel({
   const [isOpen, setIsOpen] = useState(false);
   const { act, pending, said, hush, say } = useAct(labels, isSample);
   const { email, others } = account;
-  const isKnown = (address: string) =>
-    isSame(address, email) || others.some((other) => isSame(address, other.address));
+  const refuse = (address: string) => {
+    if (isSame(address, email)) return labels.isMainAlready;
+    return others.some((other) => isSame(address, other.address)) ? labels.isThereAlready : null;
+  };
 
   return (
     <SettingsPanel ref={panel}>
@@ -331,8 +347,9 @@ export function OthersPanel({
               say(isSample ? labels.sample : labels.added(address));
               focusOn("add");
             }}
-            onCancel={() => {
+            onCancel={(isSent) => {
               setIsOpen(false);
+              if (isSent) say(labels.stopped);
               focusOn("add");
             }}
           >
@@ -340,7 +357,7 @@ export function OthersPanel({
               label={labels.newEmail}
               hint={labels.addEmailHint}
               labels={labels}
-              refuse={(address) => (isKnown(address) ? labels.sameEmail : null)}
+              refuse={refuse}
             />
           </InPlace>
         )}

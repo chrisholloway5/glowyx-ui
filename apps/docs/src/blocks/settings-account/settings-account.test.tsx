@@ -28,6 +28,7 @@ testSectionContract(SettingsAccount, {
     ...[labels.waiting, labels.waitingText, labels.sendAgain, labels.cancelChange],
     ...[labels.noOthers, labels.addEmailHint, labels.makeMain, labels.sendLinkAgain],
     ...[labels.noEmail, labels.invalidEmail, labels.sameEmail, labels.knownEmail],
+    ...[labels.isMainAlready, labels.isThereAlready, labels.wait, labels.stopped],
     ...[labels.noPhone, labels.addPhone, labels.newPhone, labels.savePhone, labels.noNumber],
     ...[labels.removePhoneAsk, labels.removePhoneText, labels.phoneRemoved, labels.phoneNeeded],
     ...[labels.findCountry, labels.suggested, labels.noCountry, labels.onlyDigits],
@@ -244,6 +245,109 @@ describe("closing the account", () => {
       data.closeHref,
     );
   });
+});
+
+describe("an answer that takes its time", () => {
+  /** An answer that comes when the test says so. */
+  function later() {
+    let settle = () => {};
+    const answer = new Promise<void>((resolve) => {
+      settle = resolve;
+    });
+    return { answer: () => answer, settle: () => settle() };
+  }
+
+  it("leaves the focus with somebody who has gone on to another field meanwhile", async () => {
+    const { answer, settle } = later();
+    render(<SettingsAccount actions={actions({ makeMain: answer })} />);
+    const user = userEvent.setup();
+    const [first] = account.others;
+    await user.click(button(labels.more(first?.address ?? "")));
+    await user.click(await screen.findByRole("menuitem", { name: labels.makeMain }));
+    await user.click(button(labels.changePhone));
+    const field = screen.getByRole("textbox", { name: labels.newPhone });
+    await waitFor(() => expect(field).toHaveFocus());
+    settle();
+    expect(await screen.findByText(labels.isMain(first?.address ?? ""))).toBeInTheDocument();
+    expect(field).toHaveFocus();
+  });
+
+  it("says that it may have gone through when somebody closes the field before it came", async () => {
+    const { answer } = later();
+    render(<SettingsAccount actions={actions({ changeEmail: answer })} />);
+    const user = await change("ada@tolmere.example");
+    expect(screen.queryByText(labels.stopped)).not.toBeInTheDocument();
+    await user.keyboard("{Escape}");
+    expect(await screen.findByText(labels.stopped)).toBeInTheDocument();
+    // Closed before anything was sent, there is nothing to say.
+    await user.click(button(labels.changeEmail));
+    await user.keyboard("{Escape}");
+    expect(screen.queryByText(labels.stopped)).not.toBeInTheDocument();
+  });
+});
+
+describe("a refusal", () => {
+  it.each([
+    ["a limit without a number", { ok: false as const, retryAfter: 0 }, labels.wait],
+    ["a limit with one", { ok: false as const, retryAfter: 60 }, labels.wait],
+    [
+      "what is wrong with a field",
+      { ok: false as const, errors: { email: "Not this.", phone: "Not this." } },
+      "Not this.",
+    ],
+  ])("is told in every place, also %s", async (_, answer, said) => {
+    const no = async () => answer;
+    const own = actions({ changeEmail: no, removeEmail: no, sendAgain: no, savePhone: no });
+    const { unmount } = render(
+      <SettingsAccount actions={own} account={{ ...account, waiting: "b@tolmere.example" }} />,
+    );
+    const user = userEvent.setup();
+    await user.click(button(labels.more(account.others[0]?.address ?? "")));
+    await user.click(await screen.findByRole("menuitem", { name: labels.remove }));
+    expect(await panel(labels.others).findByText(said)).toBeInTheDocument();
+    await user.click(button(labels.sendAgain));
+    expect(await panel(labels.email).findByText(said)).toBeInTheDocument();
+    await user.click(button(labels.removePhone));
+    const ask = await screen.findByRole("dialog", { name: labels.removePhoneAsk });
+    await user.click(within(ask).getByRole("button", { name: labels.remove }));
+    expect((await within(ask).findAllByText(said))[0]).toBeInTheDocument();
+    unmount();
+    render(<SettingsAccount actions={own} />);
+    await change("ada@tolmere.example");
+    expect((await panel(labels.email).findAllByText(said))[0]).toBeInTheDocument();
+  });
+});
+
+it("keeps what has worked when the page draws itself again with the same account in a new object", async () => {
+  const own = actions();
+  const { rerender } = render(<SettingsAccount actions={own} account={{ ...account }} />);
+  await change("ada@tolmere.example");
+  expect(await screen.findByText(labels.waiting)).toBeInTheDocument();
+  rerender(<SettingsAccount actions={own} account={{ ...account }} />);
+  expect(screen.getByText(labels.waiting)).toBeInTheDocument();
+});
+
+it("says which address is there already when somebody adds one", async () => {
+  render(<SettingsAccount actions={actions()} />);
+  const user = userEvent.setup();
+  await user.click(button(labels.addEmail));
+  await user.keyboard(`${account.email}{Enter}`);
+  expect(await screen.findByText("You sign in with this one already.")).toBeInTheDocument();
+  await user.clear(screen.getByLabelText(labels.newEmail));
+  await user.keyboard(`${account.others[0]?.address}{Enter}`);
+  expect(await screen.findByText("This one is in the list already.")).toBeInTheDocument();
+});
+
+it("doesn't call the main address confirmed when it isn't, and sends its link again", async () => {
+  const own = actions();
+  render(
+    <SettingsAccount actions={own} account={{ ...account, isConfirmed: false, others: [] }} />,
+  );
+  expect(screen.queryByText(labels.confirmed)).not.toBeInTheDocument();
+  expect(panel(labels.email).getByText(labels.notConfirmed)).toBeInTheDocument();
+  await userEvent.setup().click(button(labels.sendAgain));
+  expect(own.sendAgain).toHaveBeenCalledWith(account.email, signal);
+  expect(await screen.findByText(labels.sentAgain(account.email))).toBeInTheDocument();
 });
 
 it("says that it is a sample as long as it has no server", async () => {

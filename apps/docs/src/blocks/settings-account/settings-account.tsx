@@ -40,6 +40,7 @@ export interface AccountActions {
   /** Sends a link to one more address. */
   addEmail: (address: string, options: Options) => Answer;
   removeEmail: (address: string, options: Options) => Answer;
+  /** The old one stays as another address, and a change that still waits ends with it. */
   makeMain: (address: string, options: Options) => Answer;
   /** Sends the link once more, to an address that isn't confirmed yet. */
   sendAgain: (address: string, options: Options) => Answer;
@@ -96,15 +97,17 @@ export function SettingsAccount({
 }: SettingsAccountProps) {
   const labels = { ...ourLabels, ...ownLabels };
   const Heading = `h${headingLevel}` as "h2";
-  // What has worked here counts until the page hears of something newer.
-  const [last, setLast] = useState({ of: account, is: account });
-  const now = last.of === account ? last.is : account;
+  // What has worked here counts until the page hears of something newer. The same in a new object, as
+  // when the page only draws itself again, is nothing newer.
+  const of = JSON.stringify(account);
+  const [last, setLast] = useState({ of, is: account });
+  const now = last.of === of ? last.is : account;
   const panel: PanelProps = {
     account: now,
     update: (change) =>
       setLast((before) => {
-        const is = before.of === account ? before.is : account;
-        return { of: account, is: { ...is, ...change(is) } };
+        const is = before.of === of ? before.is : account;
+        return { of, is: { ...is, ...change(is) } };
       }),
     actions: actions ?? pretend,
     isSample: actions === undefined,

@@ -19,7 +19,7 @@ import {
 } from "glowyx-ui";
 import { useRef, useState } from "react";
 import type { PanelProps } from "./settings-account";
-import { breaks, InPlace, Line, useAct, useFocusOn } from "./settings-account-parts";
+import { breaks, InPlace, Line, useAct, useFocusOn, whyNot } from "./settings-account-parts";
 
 interface PhonePanelProps extends PanelProps {
   isNeeded: boolean;
@@ -89,7 +89,7 @@ export function PhonePanel({
                     });
                     if (answer && !answer.ok) {
                       if (answer.canceled) return;
-                      throw new Error(answer.message ?? labels.offline);
+                      throw new Error(whyNot(answer, labels));
                     }
                     update(() => ({ phone: null }));
                     say(isSample ? labels.sample : labels.phoneRemoved);
@@ -134,8 +134,9 @@ export function PhonePanel({
               say(isSample ? labels.sample : labels.phoneSaved(formatPhoneNumber(number)));
               focusOn("change");
             }}
-            onCancel={() => {
+            onCancel={(isSent) => {
               setIsOpen(false);
+              if (isSent) say(labels.stopped);
               focusOn("change");
             }}
           >

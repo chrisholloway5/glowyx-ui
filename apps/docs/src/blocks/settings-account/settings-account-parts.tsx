@@ -11,6 +11,7 @@ import {
   Form,
   type FormResult,
   InlineMessage,
+  secondsToWait,
   useFormSubmit,
 } from "glowyx-ui";
 import { type ReactNode, type RefObject, useEffect, useRef, useState } from "react";
@@ -25,6 +26,19 @@ interface Options {
   /** Aborted once nobody waits for the answer. */
   signal: AbortSignal;
 }
+type Refusal = Extract<FormResult, { ok: false }>;
+
+/** Why it didn't work, in words. Only what came with none at all counts as no answer. */
+export const whyNot = ({ message, errors, retryAfter }: Refusal, labels: Labels) =>
+  message ||
+  Object.values(errors ?? {})[0] ||
+  (secondsToWait(retryAfter) === undefined ? labels.offline : labels.wait);
+
+/** The answer to something that has no field: whatever is wrong is said below it. */
+const inWords = async (answer: Answer, labels: Labels) => {
+  const said = await answer;
+  return said && !said.ok ? { ...said, errors: undefined, message: whyNot(said, labels) } : said;
+};
 
 /** What a button does, and what is said once that has worked. */
 interface Act {
@@ -36,7 +50,7 @@ interface Act {
 export function useAct(labels: Labels, isSample: boolean) {
   const [note, setNote] = useState("");
   const { submit, pending, message, reset } = useFormSubmit<Act, never>(
-    ({ run }, options) => run(options),
+    ({ run }, options) => inWords(run(options), labels),
     {
       onDone: (_, { done }) => {
         const said = done();
@@ -63,7 +77,6 @@ export function useAct(labels: Labels, isSample: boolean) {
         tone={message ? "error" : isSample ? "info" : "success"}
         toneLabel={message ? labels.error : undefined}
         live="polite"
-        className="empty:hidden"
       >
         {message ?? note}
       </InlineMessage>
@@ -71,11 +84,17 @@ export function useAct(labels: Labels, isSample: boolean) {
   };
 }
 
-/** Puts the focus on a `data-part` of `root`, once what was pressed has gone and that has come. */
+/**
+ * Puts the focus on a `data-part` of `root`, once what was pressed has gone and that has come. Whoever
+ * has gone on to something else while the answer was on its way stays there.
+ */
 export function useFocusOn(root: RefObject<HTMLElement | null>) {
   const [wanted, setWanted] = useState<{ part: string }>();
   useEffect(() => {
-    if (wanted) root.current?.querySelector<HTMLElement>(`[data-part=${wanted.part}]`)?.focus();
+    if (!wanted || !root.current) return;
+    const { activeElement, body } = root.current.ownerDocument;
+    if (activeElement && activeElement !== body) return;
+    root.current.querySelector<HTMLElement>(`[data-part=${wanted.part}]`)?.focus();
   }, [wanted, root]);
   return (part: string) => setWanted({ part });
 }
@@ -138,7 +157,8 @@ interface InPlaceProps {
   title: string;
   onSend: (value: string, options: Options) => Answer;
   onDone: (value: string) => void;
-  onCancel: () => void;
+  /** `isSent` says whether an answer was still to come: it may have worked all the same. */
+  onCancel: (isSent: boolean) => void;
   children: ReactNode;
 }
 
@@ -154,10 +174,13 @@ export function InPlace({
   children,
 }: InPlaceProps) {
   const form = useRef<HTMLFormElement>(null);
-  const { submit, pending, errors, message } = useFormSubmit<string, never>(onSend, {
-    onDone: (_, value) => onDone(value),
-    offlineMessage: labels.offline,
-  });
+  const { submit, pending, errors, message, retryAt } = useFormSubmit<string, never>(
+    async (value, options) => {
+      const said = await onSend(value, options);
+      return said && !said.ok ? { ...said, retryAfter: secondsToWait(said.retryAfter) } : said;
+    },
+    { onDone: (_, value) => onDone(value), offlineMessage: labels.offline },
+  );
   useEffect(() => {
     // Not the input that some fields keep out of sight for the form.
     form.current?.querySelector<HTMLElement>("input:not([type=hidden], [aria-hidden])")?.focus();
@@ -172,26 +195,20 @@ export function InPlace({
         const isInList = !event.currentTarget.contains(event.target as Node);
         if (event.key !== "Escape" || event.defaultPrevented || isInList) return;
         event.stopPropagation();
-        onCancel();
+        onCancel(pending);
       }}
       onFormSubmit={(values) => submit(String(values[name] ?? "").trim())}
       className="max-w-md gap-4"
     >
       {children}
-      <InlineMessage
-        size="md"
-        tone="error"
-        toneLabel={labels.error}
-        live="assertive"
-        className="empty:hidden"
-      >
-        {message}
+      <InlineMessage size="md" tone="error" toneLabel={labels.error} live="assertive">
+        {message ?? (retryAt === null ? null : labels.wait)}
       </InlineMessage>
       <div className="flex min-w-0 flex-wrap gap-2">
         <Button type="submit" size="sm" loading={pending} className={breaks}>
           {submitLabel}
         </Button>
-        <Button variant="ghost" size="sm" onClick={onCancel} className={breaks}>
+        <Button variant="ghost" size="sm" onClick={() => onCancel(pending)} className={breaks}>
           {labels.cancel}
         </Button>
       </div>

@@ -9,6 +9,8 @@ export interface OtherAddress {
 export interface Account {
   /** The address that somebody signs in with, and that mails go to. */
   email: string;
+  /** Whether it is confirmed. Leave it out where nobody gets in without that. */
+  isConfirmed?: boolean;
   /** The one that takes its place as soon as its link was opened. */
   waiting: string | null;
   others: readonly OtherAddress[];
@@ -96,6 +98,9 @@ export const labels = {
   invalidEmail: "Check the address. It should look like name@example.com.",
   sameEmail: "That is the address you have now.",
   knownEmail: "You have added this one already. Make it your main address below.",
+  /** The same where one more is added. */
+  isMainAlready: "You sign in with this one already.",
+  isThereAlready: "This one is in the list already.",
   /** Under an address with a slip in it. `email` is a button that takes the other one. */
   suggestion: (email: ReactNode): ReactNode => <>Did you mean {email}?</>,
   useEmail: (email: string) => `Use ${email}`,
@@ -140,6 +145,11 @@ export const labels = {
   /** What a screen reader hears before an error, since it can't see the sign. */
   error: "Error:",
   offline: "No answer came, so it may not have changed. Check your connection and try again.",
+  /** When the server says that it was too often. */
+  wait: "That was too often. Wait a while, and try again.",
+  /** When somebody closes a field while the answer is still on its way. */
+  stopped:
+    "You closed it before an answer came, so it may have changed. Load the page again to see.",
   retry: "Try again",
   /** In place of the other messages, as long as no `actions` are given. */
   sample: "This is a sample: nothing was sent or saved.",
