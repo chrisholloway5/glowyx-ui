@@ -2,10 +2,10 @@ import { cn } from "cn";
 import {
   Badge,
   buttonVariants,
+  formatMoney,
   Link,
   LinkArea,
   LinkOverlay,
-  Price,
   Section,
   SectionActions,
   SectionDescription,
@@ -109,6 +109,22 @@ export function FeaturesServices({
   );
 }
 
+/**
+ * A sum, with the words that a language puts around it in smaller letters. Written on the server: a Price
+ * runs in the browser, and a server can't hand it a function such as `labels.from`.
+ */
+function Sum({ sum, words = (text) => text }: { sum: string; words?: typeof ourLabels.from }) {
+  const [before = "", after = ""] = words(sum).split(sum);
+  const lesser = "font-normal text-muted-foreground text-sm";
+  return (
+    <span dir="auto" className="font-semibold text-base">
+      {before && <span className={lesser}>{before}</span>}
+      <span className="whitespace-nowrap">{sum}</span>
+      {after && <span className={lesser}>{after}</span>}
+    </span>
+  );
+}
+
 interface RowProps {
   service: Service;
   priceId: string;
@@ -150,13 +166,9 @@ function Row({ service, priceId, currency, locale, labels }: RowProps) {
               {typeof price === "string" ? (
                 price
               ) : (
-                <Price
-                  value={price.amount}
-                  from={price.from}
-                  currency={currency}
-                  locale={locale}
-                  trimZeros
-                  labels={{ from: labels.from }}
+                <Sum
+                  words={price.from ? labels.from : undefined}
+                  sum={formatMoney(price.amount, { currency, locale, trimZeros: true })}
                 />
               )}
             </span>
