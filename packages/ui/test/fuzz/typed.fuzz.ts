@@ -20,7 +20,9 @@ import {
 import { formatDuration, parseDuration } from "../../src/lib/duration-format.js";
 import { formatClock, parseClock } from "../../src/lib/media-time.js";
 import { fromMinor, percentOff, splitMoney, sumMoney, toMinor } from "../../src/lib/money.js";
+import { cleanPhone, readPhone } from "../../src/lib/phone-entry.js";
 import { formatPhoneNumber, isPossiblePhone, parsePhone } from "../../src/lib/phone-number.js";
+import { phoneHref } from "../../src/lib/place-facts.js";
 import { applyMask, caretAfter, isMaskComplete, unmask } from "../../src/lib/text-mask.js";
 import { holds, reads, textOf } from "./fuzz.js";
 
@@ -144,6 +146,28 @@ const phone = [..."0123456789+()-./ x", "00", "+49", "(0)", "tel:", "ext", "٣",
 reads("parsePhone", phone, (text) => {
   for (const number of [parsePhone(text), parsePhone(text, "DE"), parsePhone(text, "US")])
     if (number) expect(number.value).toMatch(/^\+\d+$/);
+});
+reads("cleanPhone", [...phone, "Tel. ", "\n"], (text) => {
+  for (const isPasted of [false, true]) {
+    const clean = cleanPhone(text, isPasted);
+    expect(cleanPhone(clean, isPasted)).toBe(clean);
+    expect(readPhone(clean, "DE").value).toMatch(/^(?:\+\d+)?$/);
+  }
+});
+reads("phoneHref", phone, (text) => {
+  let href: string;
+  try {
+    href = phoneHref(text);
+  } catch (error) {
+    // It refuses what isn't one number, since a wrong link would call a stranger.
+    if (error instanceof RangeError && error.message.endsWith("in digits")) return;
+    throw error;
+  }
+  expect(href).toMatch(/^tel:[+*]?\d+(?:;ext=\d+)?$/);
+  // It dials what stands there, but for a 0 in brackets.
+  const plain = asciiDigits(text.normalize("NFKC"));
+  if (!/[([]\s*0\s*[)\]]/.test(plain))
+    expect(href.replace(/\D/g, "")).toBe(plain.replace(/\D/g, ""));
 });
 holds(
   "parsePhone reads whatever formatPhoneNumber writes",
