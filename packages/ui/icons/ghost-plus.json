@@ -1,0 +1,7 @@
+{
+  "id": "ghost-plus",
+  "title": "Ghost with plus",
+  "category": "games",
+  "tags": ["add ghost", "new ghost", "create ghost", "extra ghost", "add spooky", "new spooky"],
+  "shapes": [{ "part": "ghost" }, { "part": "badge-plus" }]
+}

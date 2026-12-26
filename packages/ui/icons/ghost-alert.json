@@ -1,0 +1,14 @@
+{
+  "id": "ghost-alert",
+  "title": "Ghost with alert",
+  "category": "games",
+  "tags": [
+    "ghost warning",
+    "ghost problem",
+    "ghost error",
+    "check ghost",
+    "spooky warning",
+    "spooky problem"
+  ],
+  "shapes": [{ "part": "ghost" }, { "part": "badge-alert" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "ghost-ban",
+  "title": "Ghost with stop sign",
+  "category": "games",
+  "tags": [
+    "blocked ghost",
+    "no ghost",
+    "forbidden ghost",
+    "not allowed ghost",
+    "blocked spooky",
+    "no spooky"
+  ],
+  "shapes": [{ "part": "ghost" }, { "part": "badge-ban" }]
+}
