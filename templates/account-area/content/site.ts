@@ -137,6 +137,11 @@ export const inside = {
     "Recovery codes",
     "Ten codes to print or to put away, for the day on which your phone is gone.",
   ),
+  closeAccount: page(
+    "/settings/profile/close",
+    "Close your account",
+    "What goes with your account and what stays, before it is closed for good.",
+  ),
   members: page(
     "/settings/members",
     "Members",

@@ -1,0 +1,60 @@
+import { Callout } from "glowyx-ui";
+import { Front } from "@/components/front";
+import { Part, Sheet } from "@/components/sheet";
+import { pages, site } from "@/content/site";
+import { metadataOf } from "@/lib/metadata";
+
+export const metadata = metadataOf(pages.privacy);
+
+export default function PrivacyPage() {
+  return (
+    <Front>
+      <Sheet page={pages.privacy}>
+        <Callout tone="info">
+          This is a sample and no legal advice. What it says of these pages is true of them as they
+          come. What your own services keep has to be added by you.
+        </Callout>
+        <Part id="cookies" title="In your browser">
+          <ul>
+            <li>
+              A cookie that says that you are signed in. It goes when you close the browser, or
+              after 30 days if you have ticked “Stay signed in”.
+            </li>
+            <li>
+              A cookie that knows this browser again after a second step, for 30 days, and one for
+              each errand under way: a sign-up, a new password, an invitation. They end with it.
+            </li>
+            <li>
+              How you want the pages to look: light or dark, and the size of the text. This lies in
+              the storage of the browser and goes nowhere.
+            </li>
+          </ul>
+          <p>
+            None of it follows you to other sites, and there is nothing here that counts visitors.
+          </p>
+        </Part>
+        <Part id="server" title="On our server">
+          <p>
+            Your name, your address and what you write into your profile. Of your password only a
+            mark from which nobody can work it out. Of each sign-in the device, the rough place and
+            the network address, for 90 days, so that you can see whether it was you.
+          </p>
+        </Part>
+        <Part id="others" title="Who else sees it">
+          <p>
+            The people of your place see your name, your picture and which keys you have. Whoever
+            takes care of our mails and of the payments gets what that needs, and no more. We never
+            see the number of a card.
+          </p>
+        </Part>
+        <Part id="rights" title="What you can ask for">
+          <p>
+            Change what is wrong in your <a href={pages.profile.href}>profile</a>, or{" "}
+            <a href={pages.closeAccount.href}>close your account</a>: we delete it within 30 days.
+            For a copy of everything write to <a href={`mailto:${site.email}`}>{site.email}</a>.
+          </p>
+        </Part>
+      </Sheet>
+    </Front>
+  );
+}

@@ -1,6 +1,5 @@
 import { site } from "@/content/site";
 import type { AccountService } from "@/lib/acts";
-import type { Service } from "@/server/caller";
 import {
   addressIn,
   begin,
@@ -18,7 +17,7 @@ import {
   wordsIn,
 } from "./common";
 import type { Database, Person } from "./database";
-import { act } from "./one-by-one";
+import { served } from "./one-by-one";
 import { DAY } from "./sample";
 import { appCodeOf, appUri, markOf, recoveryCodesOf } from "./secrets";
 import { checkNewPassword, sendConfirm } from "./sign-in";
@@ -55,8 +54,8 @@ function dropLinks(data: Database, person: Person, address: string): void {
   );
 }
 
-export const accountService: Service<AccountService> = {
-  profile: act(async (data, _, caller) => {
+export const accountService = served<AccountService>({
+  profile: async (data, _, caller) => {
     const { person, place } = await present(data, caller);
     const { profile, email, waiting, others, phone } = person;
     return {
@@ -68,9 +67,9 @@ export const accountService: Service<AccountService> = {
           ? `You are the only owner of ${place.name}. Make somebody else an owner first, or nobody could look after it.`
           : null,
     };
-  }),
+  },
 
-  saveProfile: act(async (data, input, caller) => {
+  saveProfile: async (data, input, caller) => {
     const { person } = await present(data, caller);
     const { profile } = person;
     const name = input.name === undefined ? profile.name : wordsIn(input.name, 80);
@@ -103,15 +102,15 @@ export const accountService: Service<AccountService> = {
         .filter((each) => /^https?:\/\//.test(each)),
     };
     return person.profile;
-  }),
+  },
 
-  isHandleFree: act(async (data, input, caller) => {
+  isHandleFree: async (data, input, caller) => {
     const { person } = await present(data, caller);
     const handle = wordsIn(input.handle, 40);
     return !data.people.some((other) => other !== person && other.profile.handle === handle);
-  }),
+  },
 
-  changeEmail: act(async (data, input, caller) => {
+  changeEmail: async (data, input, caller) => {
     const now = await present(data, caller);
     const { person } = now;
     const address = addressIn(input.address);
@@ -124,16 +123,16 @@ export const accountService: Service<AccountService> = {
     askToConfirm(data, person, address);
     tell(data, person, "address-changes");
     return undefined;
-  }),
+  },
 
-  cancelEmailChange: act(async (data, _, caller) => {
+  cancelEmailChange: async (data, _, caller) => {
     const { person } = await present(data, caller);
     if (person.waiting) dropLinks(data, person, person.waiting);
     person.waiting = null;
     return undefined;
-  }),
+  },
 
-  addEmail: act(async (data, input, caller) => {
+  addEmail: async (data, input, caller) => {
     const now = await present(data, caller);
     const { person } = now;
     const address = addressIn(input.address);
@@ -149,18 +148,18 @@ export const accountService: Service<AccountService> = {
     person.others = [...person.others, { address, isConfirmed: false }];
     askToConfirm(data, person, address);
     return undefined;
-  }),
+  },
 
-  removeEmail: act(async (data, input, caller) => {
+  removeEmail: async (data, input, caller) => {
     const now = await present(data, caller);
     proven(now);
     const address = wordsIn(input.address, 254);
     dropLinks(data, now.person, address);
     now.person.others = now.person.others.filter((other) => !isSame(other.address, address));
     return undefined;
-  }),
+  },
 
-  makeMainEmail: act(async (data, input, caller) => {
+  makeMainEmail: async (data, input, caller) => {
     const now = await present(data, caller);
     const { person } = now;
     const other = person.others.find(({ address }) => isSame(address, wordsIn(input.address, 254)));
@@ -177,9 +176,9 @@ export const accountService: Service<AccountService> = {
     person.waiting = null;
     remember(person, `Address changed to ${other.address}`);
     return undefined;
-  }),
+  },
 
-  sendEmailLink: act(async (data, input, caller) => {
+  sendEmailLink: async (data, input, caller) => {
     const { person } = await present(data, caller);
     const address = wordsIn(input.address, 254);
     const isTheirs =
@@ -189,9 +188,9 @@ export const accountService: Service<AccountService> = {
     await sparing(data, `address ${person.id}`);
     askToConfirm(data, person, address);
     return undefined;
-  }),
+  },
 
-  savePhone: act(async (data, input, caller) => {
+  savePhone: async (data, input, caller) => {
     const now = await present(data, caller);
     const phone = input.phone === null ? null : wordsIn(input.phone, 20);
     if (phone !== null && !/^\+\d{7,15}$/.test(phone)) {
@@ -199,9 +198,9 @@ export const accountService: Service<AccountService> = {
     }
     now.person.phone = phone;
     return undefined;
-  }),
+  },
 
-  closeAccount: act(async (data, _, caller) => {
+  closeAccount: async (data, _, caller) => {
     const now = await present(data, caller);
     const { person, place } = now;
     if (isLastOwner(data, person.id) && place.members.length > 1) {
@@ -219,9 +218,9 @@ export const accountService: Service<AccountService> = {
     }
     caller.setCookie("session", null);
     return undefined;
-  }),
+  },
 
-  security: act(async (data, _, caller) => {
+  security: async (data, _, caller) => {
     const { person, visit } = await present(data, caller);
     const visits = visitsOf(data, person.id);
     const changedAt = person.passwordChangedAt;
@@ -247,18 +246,18 @@ export const accountService: Service<AccountService> = {
       })),
       passwordChangedAt: changedAt === null ? null : new Date(changedAt).toISOString(),
     };
-  }),
+  },
 
-  thatWasMe: act(async (data, input, caller) => {
+  thatWasMe: async (data, input, caller) => {
     const now = await present(data, caller);
     // Whoever sits at a computer that was left open mustn't be able to quiet the warning about themselves.
     proven(now);
     const event = now.person.events.find(({ id }) => id === input.id);
     if (event) event.isOdd = false;
     return undefined;
-  }),
+  },
 
-  endSession: act(async (data, input, caller) => {
+  endSession: async (data, input, caller) => {
     const { person, visit } = await present(data, caller);
     const other = data.visits.find(
       ({ id, person: whose }) => id === input.id && whose === person.id,
@@ -267,18 +266,18 @@ export const accountService: Service<AccountService> = {
       throw new Refused({ message: "This is the device in front of you. Sign out here." });
     if (other) other.isEnded = true;
     return undefined;
-  }),
+  },
 
-  endOtherSessions: act(async (data, input, caller) => {
+  endOtherSessions: async (data, input, caller) => {
     const { person, visit } = await present(data, caller);
     const others = visitsOf(data, person.id).filter((each) => each !== visit);
     for (const other of others) other.isEnded = true;
     const event = person.events.find(({ id }) => id === input.oddEvent);
     if (event) event.isOdd = false;
     return { signedOut: others.length };
-  }),
+  },
 
-  changePassword: act(async (data, input, caller) => {
+  changePassword: async (data, input, caller) => {
     const { person, visit } = await present(data, caller);
     const limit = await counted(data, `prove ${person.id}`);
     if ((await markOf(String(input.current ?? "").slice(0, 1000))) !== person.mark) {
@@ -294,17 +293,17 @@ export const accountService: Service<AccountService> = {
     remember(person, "Password changed");
     tell(data, person, "password-changed");
     return { signedOut: input.signOutOthers ? others.length : 0 };
-  }),
+  },
 
-  startSecondStep: act(async (data, _, caller) => {
+  startSecondStep: async (data, _, caller) => {
     const now = await present(data, caller);
     proven(now);
     const { person } = now;
     if (person.app !== null) throw new Refused({ message: "You have a second step already." });
     return { uri: await appUri(person.id, 2, person.email, site.name) };
-  }),
+  },
 
-  confirmSecondStep: act(async (data, input, caller) => {
+  confirmSecondStep: async (data, input, caller) => {
     const now = await present(data, caller);
     proven(now);
     const { person } = now;
@@ -325,9 +324,9 @@ export const accountService: Service<AccountService> = {
     remember(person, "Second step turned on");
     tell(data, person, "second-step-on");
     return { codes: await recoveryCodesOf(person.id, person.codes.batch) };
-  }),
+  },
 
-  endSecondStep: act(async (data, _, caller) => {
+  endSecondStep: async (data, _, caller) => {
     const now = await present(data, caller);
     proven(now);
     const { person } = now;
@@ -336,9 +335,9 @@ export const accountService: Service<AccountService> = {
     remember(person, "Second step turned off");
     tell(data, person, "second-step-off");
     return undefined;
-  }),
+  },
 
-  makeRecoveryCodes: act(async (data, _, caller) => {
+  makeRecoveryCodes: async (data, _, caller) => {
     const now = await present(data, caller);
     proven(now);
     const { person } = now;
@@ -347,5 +346,5 @@ export const accountService: Service<AccountService> = {
     remember(person, "New recovery codes made");
     tell(data, person, "recovery-codes");
     return { codes: await recoveryCodesOf(person.id, person.codes.batch) };
-  }),
-};
+  },
+});

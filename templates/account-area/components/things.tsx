@@ -104,3 +104,20 @@ export const NewKey = () => (
     <circle cx="37" cy="107" r="3.5" fill="oklch(0.45 0.02 80)" />
   </Drawing>
 );
+
+/** A telephone on a hook that shows a number for half a minute. */
+export const Phone = () => (
+  <Drawing className={hangs}>
+    <path fill="none" stroke={iron} strokeWidth="5" strokeLinecap="round" d="M80 14v22" />
+    <circle cx="80" cy="12" r="5" fill={iron} />
+    <rect x="34" y="34" width="92" height="172" rx="14" fill={iron} />
+    <rect x="42" y="50" width="76" height="136" rx="5" fill="oklch(0.42 0.13 278)" />
+    <circle cx="80" cy="98" r="25" fill="none" stroke="oklch(0.6 0.12 278)" strokeWidth="7" />
+    <path fill="none" stroke="var(--lamp)" strokeWidth="7" d="M80 73a25 25 0 0 1 22 37" />
+    <g fill="oklch(0.97 0.01 90)">
+      {[50, 60, 70, 86, 96, 106].map((x) => (
+        <circle key={x} cx={x + 2} cy="152" r="3.6" />
+      ))}
+    </g>
+  </Drawing>
+);

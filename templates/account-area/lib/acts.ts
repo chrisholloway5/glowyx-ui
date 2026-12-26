@@ -22,6 +22,10 @@ export interface Refusal {
   errors?: Record<string, string>;
   /** The seconds until it is worth another try. */
   retryAfter?: number;
+  /** Of a code: how many tries are left with it. */
+  triesLeft?: number;
+  /** Of a code: it has run out. */
+  expired?: true;
   /** The server first wants to know that it is still the same person. */
   stepUp?: true;
   /** The session has ended. The page asks somebody to sign in again, and then does it once more. */
@@ -35,6 +39,8 @@ export type Answer<Data = undefined> = Promise<{ ok: true; data: Data } | Refusa
 /** Where to go on. The server says it, as it knows whether a second step is still missing. */
 export interface GoOn {
   href: string;
+  /** After a recovery code: how many are left. */
+  left?: number;
 }
 
 /** Why a link out of a mail doesn't work any more. */
@@ -110,6 +116,8 @@ export interface Me {
   place: string;
   /** How many are in it. */
   people: number;
+  /** Whom to ask for what one may not do: an owner. */
+  keeper: { name: string; href: string };
   /** When the session ends if nothing happens: a moment. */
   endsAt: string;
   /** How they can show that it is still them. */
@@ -142,6 +150,8 @@ export interface SignInService {
   /** Whom the last mail went to, and what became of it. `null` when nobody has signed up here. */
   inbox(input: null): Answer<Inbox | null>;
   sendInboxAgain(input: null): Answer;
+  /** The same account at another address, for whoever has mistyped it. The link in the first mail is dead then. */
+  changeSignUp(input: { email: string }): Answer<{ id: string }>;
 
   /** Always answers the same, too. */
   askNewPassword(input: { email: string }): Answer;

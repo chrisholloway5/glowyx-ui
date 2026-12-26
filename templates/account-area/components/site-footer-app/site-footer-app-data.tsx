@@ -1,20 +1,22 @@
+import { pages, site } from "@/content/site";
+
 export interface FooterLink {
   label: string;
   href: string;
 }
 
-/** Your page with the state of the service. */
-export const statusHref = "/status";
+/** Your page with the state of the service, or `null` without one. */
+export const statusHref = null;
 
 /** What is running, and where: what support asks for. An empty text shows none. */
-export const version = "4.12.0";
-export const region = "eu-west";
+export const version = "";
+export const region = "";
 
 /** Two to four. */
 export const links: readonly FooterLink[] = [
-  { label: "Help", href: "/help" },
-  { label: "Shortcuts", href: "/help/shortcuts" },
-  { label: "Language", href: "/settings/language" },
+  { label: pages.terms.title, href: pages.terms.href },
+  { label: pages.privacy.title, href: pages.privacy.href },
+  { label: site.email, href: `mailto:${site.email}` },
 ];
 
 export const labels = {

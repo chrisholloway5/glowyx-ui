@@ -1,38 +1,36 @@
 import type { AuthProviderOption } from "glowyx-ui";
 import type { ReactNode } from "react";
+import { pages, site } from "@/content/site";
 
 export const text = {
-  title: "Sign in to Tolmere",
+  title: `Sign in to ${site.name}`,
 };
 
 /** Where new people go. */
 export const signUp = {
-  question: "New to Tolmere?",
+  question: `New to ${site.name}?`,
   action: "Create an account",
-  href: "/sign-up",
+  href: pages.signUp.href,
 };
 
 /**
- * Accounts from elsewhere. Give each the `href` where signing in with it begins on your server: it is a
- * link then and works without a script. Its mark comes from the files that the provider gives out for this.
+ * Accounts from elsewhere. Give each an `id`, its `name`, and the `href` where signing in with it begins on your
+ * server: it is a link then and works without a script.
  */
-export const providers: readonly AuthProviderOption[] = [
-  { id: "northpass", name: "Northpass" },
-  { id: "keyring", name: "Keyring" },
-];
+export const providers: readonly AuthProviderOption[] = [];
 
 /** Where people go who have lost their password. */
-export const forgotHref = "/forgot-password";
+export const forgotHref = pages.forgotPassword.href;
 
 export const legal: ReactNode = (
   <>
-    By signing in you accept our <a href="/terms">terms</a>. What we keep about you is in the{" "}
-    <a href="/privacy">privacy notes</a>.
+    By signing in you accept our <a href={pages.terms.href}>terms</a>. What we keep about you is in
+    the <a href={pages.privacy.href}>privacy notes</a>.
   </>
 );
 
 /** The language of the time at which it goes on after too many tries. */
-export const locale = "en-US";
+export const locale = site.locale;
 
 export const labels = {
   /** The name of the form, for a screen reader. */

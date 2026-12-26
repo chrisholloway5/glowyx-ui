@@ -1,5 +1,6 @@
-import { SampleLogo } from "glowyx-ui";
 import type { ReactNode } from "react";
+import { pages } from "@/content/site";
+import { Brand } from "../brand";
 
 export interface FocusStep {
   /** One or two words: "Your dates". */
@@ -21,26 +22,17 @@ export const labels = {
   finished: "All done",
 };
 
-/** An `img` with the company's name as its `alt` does as well. */
-export const brand: ReactNode = <SampleLogo name="Harthollow" mark={5} size="sm" />;
+export const brand: ReactNode = <Brand />;
 
-/** Two to five steps, or an empty list. */
-export const steps: readonly FocusStep[] = [
-  { label: "Dates", href: "#dates" },
-  { label: "Guests", href: "#guests" },
-  { label: "Extras", href: "#extras" },
-  { label: "Pay" },
-];
+/** Two to five steps of one errand, or none as here. */
+export const steps: readonly FocusStep[] = [];
 
 /** Somebody to ask, or `null`. `label` is read out, and `detail` is what people see where there is room. */
 export const help: { label: string; detail: string; href: string } | null = {
-  label: "Help by telephone",
-  detail: "+1 212 555 0142",
-  href: "tel:+12125550142",
+  label: pages.help.title,
+  detail: "Get help",
+  href: pages.help.href,
 };
 
-/** The way out, or `null`. Say in it what becomes of the answers. */
-export const leave: { label: string; href: string } | null = {
-  label: "Save and leave",
-  href: "#bookings",
-};
+/** The way out, or `null`. The sign with the name is one already. */
+export const leave: { label: string; href: string } | null = null;

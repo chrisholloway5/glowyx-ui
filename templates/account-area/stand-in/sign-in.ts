@@ -1,7 +1,7 @@
 import { goOnTo, inside, pages, passwordLength, site } from "@/content/site";
 import type { Dead, GoOn, Link, LinkKind, Me, SignInService } from "@/lib/acts";
 import { rightsOf, roleOf } from "@/lib/rights";
-import type { Caller, CookieName, Service } from "@/server/caller";
+import type { Caller, CookieName } from "@/server/caller";
 import {
   addressIn,
   begin,
@@ -26,10 +26,11 @@ import {
   wordsIn,
 } from "./common";
 import type { Database, Errand, Person, Visit } from "./database";
-import { act } from "./one-by-one";
+import { served } from "./one-by-one";
 import { DAY, MINUTE } from "./sample";
 import { appCodeOf, codeOf, markOf, recoveryCodesOf, secretOf } from "./secrets";
 
+const over = "That was wrong too often, or took too long. Go back and sign in once more.";
 const CODE = 10 * MINUTE;
 const PASSWORD_LINK = 30 * MINUTE;
 
@@ -218,8 +219,8 @@ export async function inviteOf(data: Database, caller: Caller, id: string) {
   };
 }
 
-export const signInService: Service<SignInService> = {
-  signIn: act(async (data, input, caller) => {
+export const signInService = served<SignInService>({
+  signIn: async (data, input, caller) => {
     const username = wordsIn(input.username);
     const limit = await counted(data, `password ${username} ${caller.address}`);
     const person = personAt(data, username);
@@ -234,9 +235,9 @@ export const signInService: Service<SignInService> = {
       throw new Refused({ message: "Your way in is paused. Ask an owner of your place." });
     }
     return goOn(data, caller, person, username, input.remember === true, goOnTo(input.next));
-  }),
+  },
 
-  secondStep: act(async (data, _, caller) => {
+  secondStep: async (data, _, caller) => {
     const errand = errandIn(data, await idIn(caller, "sign-in"));
     const person = personIn(data, errand?.person ?? null);
     if (!errand?.by || !person || errand.isUsed || errand.tries >= 5) return null;
@@ -250,50 +251,50 @@ export const signInService: Service<SignInService> = {
       of: 10,
       expiresIn: Math.max(0, left),
     };
-  }),
+  },
 
-  sendCode: act(async (data, _, caller) => {
+  sendCode: async (data, _, caller) => {
     const errand = errandIn(data, await idIn(caller, "sign-in"));
     const person = personIn(data, errand?.person ?? null);
     if (!errand || !person || errand.isUsed || errand.by !== "mail") return nothing();
     await sparing(data, `code ${person.id}`);
     sendCode(data, person, errand);
     return { expiresIn: CODE / 1000 };
-  }),
+  },
 
-  checkCode: act(async (data, input, caller) => {
+  checkCode: async (data, input, caller) => {
     const errand = errandIn(data, await idIn(caller, "sign-in"));
     const person = personIn(data, errand?.person ?? null);
     if (!errand || !person || errand.isUsed || errand.tries >= 5) {
-      throw new Refused({
-        message: "That took too long, or was wrong too often. Sign in once more.",
-      });
+      throw new Refused({ triesLeft: 0, message: over });
     }
+    // Counted for the person as well: whoever knows the password could begin again after each five tries.
+    const limit = await counted(data, `second ${person.id}`, 10);
     const typed = wordsIn(input.code, 40);
+    if (errand.by === "mail" && errand.until <= Date.now()) throw new Refused({ expired: true });
     const isRight =
       errand.by === "mail"
-        ? errand.until > Date.now() &&
-          typed.replace(/\s/g, "") === (await codeOf(`${errand.id} ${errand.round}`))
+        ? typed.replace(/\s/g, "") === (await codeOf(`${errand.id} ${errand.round}`))
         : await isRightCode(data, person, input.way, typed);
     if (!isRight) {
+      limit.wrong();
       errand.tries += 1;
-      const left = 5 - errand.tries;
-      throw new Refused({
-        message:
-          left > 0
-            ? `That code isn’t right. You have ${left === 1 ? "one try" : `${left} tries`} left.`
-            : "That was wrong too often. Sign in once more.",
-      });
+      const triesLeft = 5 - errand.tries;
+      throw new Refused({ triesLeft, ...(triesLeft === 0 && { message: over }) });
     }
+    limit.right();
     errand.isUsed = true;
     caller.setCookie("sign-in", null);
     // A code from the mail says enough for the next time. For one from the app somebody decides.
     const knows = errand.by === "mail" || input.remember === true;
     await letIn(data, caller, person, { remembers: errand.remember ?? false, knows });
-    return { href: goOnTo(errand.next) };
-  }),
+    return {
+      href: goOnTo(errand.next),
+      ...(input.way === "recovery" && { left: 10 - (person.codes?.used.length ?? 10) }),
+    };
+  },
 
-  signUp: act(async (data, input, caller) => {
+  signUp: async (data, input, caller) => {
     const email = addressIn(input.email);
     const name = wordsIn(input.name, 80);
     if (!name) throw new Refused({ errors: { name: "Enter your name." } });
@@ -303,9 +304,9 @@ export const signInService: Service<SignInService> = {
     await giveId(caller, "sign-up", errand.id);
     sendSignUp(data, errand);
     return undefined;
-  }),
+  },
 
-  inbox: act(async (data, _, caller) => {
+  inbox: async (data, _, caller) => {
     const errand = errandIn(data, await idIn(caller, "sign-up"));
     if (errand?.kind !== "sign-up") return null;
     const isOver = errand.until <= Date.now();
@@ -314,18 +315,31 @@ export const signInService: Service<SignInService> = {
       email: errand.email,
       status: errand.isUsed ? "confirmed" : isOver ? "expired" : "sent",
     };
-  }),
+  },
 
-  sendInboxAgain: act(async (data, _, caller) => {
+  sendInboxAgain: async (data, _, caller) => {
     const errand = errandIn(data, await idIn(caller, "sign-up"));
     if (errand?.kind !== "sign-up" || errand.isUsed) return nothing();
     await sparing(data, `sign-up ${errand.email}`);
     errand.until = Date.now() + DAY;
     sendSignUp(data, errand);
     return undefined;
-  }),
+  },
 
-  askNewPassword: act(async (data, input, caller) => {
+  changeSignUp: async (data, input, caller) => {
+    const errand = errandIn(data, await idIn(caller, "sign-up"));
+    if (errand?.kind !== "sign-up" || errand.isUsed) return nothing();
+    const email = addressIn(input.email);
+    await sparing(data, `sign-up ${caller.address}`);
+    errand.isReplaced = true;
+    const { person, name, mark } = errand;
+    const next = begin(data, { kind: "sign-up", person, email, name, mark }, DAY);
+    await giveId(caller, "sign-up", next.id);
+    sendSignUp(data, next);
+    return { id: next.id };
+  },
+
+  askNewPassword: async (data, input, caller) => {
     const email = addressIn(input.email);
     // By the address alone, whoever it belongs to: else the wait would tell that it has an account.
     await sparing(data, `password ${email}`);
@@ -333,9 +347,9 @@ export const signInService: Service<SignInService> = {
     const person = personAt(data, email);
     if (person) sendPasswordLink(data, person);
     return undefined;
-  }),
+  },
 
-  openLink: act(async (data, input, caller) => {
+  openLink: async (data, input, caller) => {
     const kind = input.kind in cookieOf ? input.kind : "password";
     const secret = wordsIn(input.secret, 100);
     const id = secret.split(".")[0] ?? "";
@@ -346,14 +360,14 @@ export const signInService: Service<SignInService> = {
     }
     await giveId(caller, cookieOf[kind], id, 1);
     return linkOf(data, caller, kind, id);
-  }),
+  },
 
-  openedLink: act(async (data, input, caller) => {
+  openedLink: async (data, input, caller) => {
     const id = await idIn(caller, cookieOf[input.kind] ?? "link-password");
     return id ? linkOf(data, caller, input.kind, id) : null;
-  }),
+  },
 
-  sendLinkAgain: act(async (data, input, caller) => {
+  sendLinkAgain: async (data, input, caller) => {
     const errand = errandIn(data, await idIn(caller, cookieOf[input.kind] ?? "link-password"));
     if (!errand) return nothing();
     await sparing(data, `again ${errand.email}`);
@@ -367,9 +381,9 @@ export const signInService: Service<SignInService> = {
       sendConfirm(data, person, errand);
     } else return nothing();
     return undefined;
-  }),
+  },
 
-  setPassword: act(async (data, input, caller) => {
+  setPassword: async (data, input, caller) => {
     const id = await idIn(caller, "link-password");
     const link = id ? await linkOf(data, caller, "password", id) : { dead: "unknown" as const };
     const errand = errandIn(data, id);
@@ -393,9 +407,9 @@ export const signInService: Service<SignInService> = {
     }
     await letIn(data, caller, person, { knows: true });
     return { href: inside.keys.href };
-  }),
+  },
 
-  confirm: act(async (data, input, caller) => {
+  confirm: async (data, input, caller) => {
     const id = await idIn(caller, "link-confirm");
     const link = id ? await linkOf(data, caller, "confirm", id) : { dead: "unknown" as const };
     const errand = errandIn(data, id);
@@ -449,11 +463,13 @@ export const signInService: Service<SignInService> = {
     caller.setCookie("link-confirm", null);
     await letIn(data, caller, person, { knows: true });
     return { href: inside.keys.href };
-  }),
+  },
 
-  me: act(async (data, _, caller): Promise<Me> => {
+  me: async (data, _, caller): Promise<Me> => {
     const { person, place, belonging, visit } = await present(data, { ...caller, as: null });
     const { name, nickname, picture } = person.profile;
+    const first = place.members.find(({ role, status }) => role === "owner" && status === "active");
+    const owner = personIn(data, first?.person ?? null) ?? person;
     return {
       id: person.id,
       name,
@@ -464,27 +480,28 @@ export const signInService: Service<SignInService> = {
       rights: rightsOf(belonging.role),
       place: place.name,
       people: place.members.length,
+      keeper: { name: owner.profile.name, href: `mailto:${owner.email}` },
       endsAt: new Date(visit.endsAt).toISOString(),
       proofs: person.app === null ? ["password"] : ["password", "code"],
       marks: person.events.some(({ isOdd }) => isOdd)
         ? { [inside.security.href]: "Look at a sign-in" }
         : {},
     };
-  }),
+  },
 
-  stay: act(async (data, _, caller) => {
+  stay: async (data, _, caller) => {
     const { visit } = await present(data, caller);
     return { endsAt: new Date(visit.endsAt).toISOString() };
-  }),
+  },
 
-  signOut: act(async (data, _, caller) => {
+  signOut: async (data, _, caller) => {
     const id = await idIn(caller, "session");
     data.visits = data.visits.filter((visit) => visit.id !== id);
     caller.setCookie("session", null);
     return undefined;
-  }),
+  },
 
-  signInAgain: act(async (data, input, caller) => {
+  signInAgain: async (data, input, caller) => {
     const id = await idIn(caller, "session");
     const visit = data.visits.find((each) => each.id === id);
     const person = personIn(data, visit?.person ?? null);
@@ -512,9 +529,9 @@ export const signInService: Service<SignInService> = {
     limit.right();
     const fresh = await letIn(data, caller, person, { remembers: visit.remembers });
     return { endsAt: new Date(fresh.endsAt).toISOString() };
-  }),
+  },
 
-  prove: act(async (data, input, caller) => {
+  prove: async (data, input, caller) => {
     const { person, visit } = await present(data, caller);
     const limit = await counted(data, `prove ${person.id}`);
     const isRight =
@@ -530,8 +547,8 @@ export const signInService: Service<SignInService> = {
     limit.right();
     visit.provenAt = Date.now();
     return undefined;
-  }),
-};
+  },
+});
 
 /** A password as it was typed, spaces and all. */
 const wordsOf = (value: unknown) => (typeof value === "string" ? value.slice(0, 1000) : "");

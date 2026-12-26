@@ -1,0 +1,25 @@
+"use client";
+
+import { pages, passwordLength } from "@/content/site";
+import { ask } from "@/lib/ask";
+import { openMailLink, useOtherMail } from "@/lib/mail-link";
+import { NewPassword } from "./new-password/new-password";
+
+/** Where the mail for a new password leads. lib/mail-link.ts has taken the secret out of the address. */
+export function PasswordLink() {
+  const round = useOtherMail();
+  return (
+    <NewPassword
+      key={round}
+      minLength={passwordLength}
+      home={pages.keys.href}
+      onCheckLink={async () => {
+        const link = await openMailLink("password");
+        if (link === null) return { ok: false, dead: "unknown" };
+        return "dead" in link ? { ok: false, dead: link.dead } : { ok: true, ...link };
+      }}
+      onNewLink={() => ask("sendLinkAgain", { kind: "password" })}
+      onSave={({ password, signOutOthers }) => ask("setPassword", { password, signOutOthers })}
+    />
+  );
+}

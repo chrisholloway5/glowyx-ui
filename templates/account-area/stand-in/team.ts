@@ -1,9 +1,8 @@
 import { inside } from "@/content/site";
 import type { TeamService } from "@/lib/acts";
-import type { Service } from "@/server/caller";
 import { idIn, isSame, personAt, personIn, present, Refused, sparing, wordsIn } from "./common";
 import type { Database, Place } from "./database";
-import { act } from "./one-by-one";
+import { served } from "./one-by-one";
 import { markOf } from "./secrets";
 import { checkNewPassword, inviteOf, letIn, newPerson } from "./sign-in";
 
@@ -26,8 +25,8 @@ function moveIn(data: Database, place: Place, person: string, role: string): voi
   place.members.push({ person, role, status: "active", lastActiveAt: Date.now() });
 }
 
-export const teamService: Service<TeamService> = {
-  keys: act(async (data, _, caller) => {
+export const teamService = served<TeamService>({
+  keys: async (data, _, caller) => {
     const { place, person, belonging } = await present(data, caller);
     return place.keys
       .filter((key) => belonging.role !== "guest" || key.for === person.id)
@@ -37,9 +36,9 @@ export const teamService: Service<TeamService> = {
         holder: holder && (personIn(data, holder)?.profile.name ?? null),
         since,
       }));
-  }),
+  },
 
-  joinPlace: act(async (data, _, caller) => {
+  joinPlace: async (data, _, caller) => {
     const { place, invited } = await invitedBy(data, await idIn(caller, "link-invite"));
     const { person } = await present(data, { ...caller, as: null });
     if (!isSame(person.email, invited.email)) {
@@ -51,9 +50,9 @@ export const teamService: Service<TeamService> = {
     place.invited = place.invited.filter((each) => each !== invited);
     caller.setCookie("link-invite", null);
     return { href: inside.keys.href };
-  }),
+  },
 
-  joinAsNew: act(async (data, input, caller) => {
+  joinAsNew: async (data, input, caller) => {
     const { place, invited } = await invitedBy(data, await idIn(caller, "link-invite"));
     if (personAt(data, invited.email)) {
       throw new Refused({ message: "This address has an account. Sign in with it first." });
@@ -68,13 +67,13 @@ export const teamService: Service<TeamService> = {
     caller.setCookie("link-invite", null);
     await letIn(data, caller, person, { knows: true });
     return { href: inside.keys.href };
-  }),
+  },
 
-  askInviter: act(async (data, _, caller) => {
+  askInviter: async (data, _, caller) => {
     const id = await idIn(caller, "link-invite");
     const link = id && (await inviteOf(data, caller, id));
     if (!link || "dead" in link) throw new Refused({ message: over });
     await sparing(data, `invite ${id}`);
     return undefined;
-  }),
-};
+  },
+});
