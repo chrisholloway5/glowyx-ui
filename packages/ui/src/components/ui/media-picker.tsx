@@ -445,9 +445,6 @@ interface Refusal {
   problem: FileProblem;
 }
 
-const isSameFile = (a: File, b: File) =>
-  a.name === b.name && a.size === b.size && a.lastModified === b.lastModified;
-
 let made = 0;
 
 function useUploads(
@@ -524,9 +521,12 @@ function useUploads(
       });
       if (next.length === 0) return;
       // One that failed and is sent anew stands there once.
-      const isAnew = ({ state, file }: Upload) =>
-        state === "error" && next.some((each) => isSameFile(each.file, file));
-      setUploads((all) => [...all.filter((each) => !isAnew(each)), ...next]);
+      const isAnew = (file: File) =>
+        checkFiles([file], { current: result.accepted }).refused.length > 0;
+      setUploads((all) => [
+        ...all.filter(({ state, file }) => state !== "error" || !isAnew(file)),
+        ...next,
+      ]);
     },
     forgetRefused: () => setRefused([]),
     cancel(id: string) {
@@ -786,11 +786,6 @@ function useLibrary(
     find,
     filesOf,
     missing,
-    /** For a window that opens anew. */
-    begin() {
-      setOnly(null);
-      uploading.forgetRefused();
-    },
   };
 }
 
@@ -1848,7 +1843,8 @@ export function MediaPicker<Multiple extends boolean = false>(props: MediaPicker
     // Each time it starts from what is in use, whatever was left behind the last time.
     if (isOpen) {
       setDraft(ids);
-      library.begin();
+      library.setOnly(false);
+      library.uploading.forgetRefused();
     }
   }
 
