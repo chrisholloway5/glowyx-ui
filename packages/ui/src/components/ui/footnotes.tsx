@@ -252,12 +252,18 @@ interface PreviewProps extends Pick<PopoverProps, "onOpenChange"> {
 function Preview({ id, shared, note, link, open, onOpenChange, onClose, onJump }: PreviewProps) {
   // Closed for a moment, or it would be there at once instead of growing out of its mark.
   const [isReady, setIsReady] = useState(false);
-  // eslint-disable-next-line -- the second render is the one that opens it
-  useEffect(() => setIsReady(true), []);
   const popup = useRef<HTMLDivElement>(null);
   const isLeaving = useRef(false);
   const listed = noteId(shared, note.id);
-  const [hasList] = useState(() => document.getElementById(listed) !== null);
+  const [hasList, setHasList] = useState(false);
+  // It stays when it closes, so each opening looks anew.
+  // eslint-disable-next-line -- the second render is the one that opens it
+  useEffect(() => {
+    if (!open) return;
+    isLeaving.current = false;
+    setHasList(document.getElementById(listed) !== null);
+    setIsReady(true);
+  }, [open, listed]);
   return (
     <Popover open={open && isReady} onOpenChange={onOpenChange}>
       <PopoverContent

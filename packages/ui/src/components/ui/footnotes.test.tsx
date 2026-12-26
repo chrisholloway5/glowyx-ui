@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef, useState } from "react";
+import { createRef, type ReactNode, useState } from "react";
 import { renderToStaticMarkup, renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -251,6 +251,38 @@ describe("a press on a mark", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(items()[1]).toHaveFocus();
     expect(location.hash).toBe("#lamp-far");
+  });
+
+  it("gives the focus back also when one has been to the list before", async () => {
+    const user = userEvent.setup();
+    recordAnimate();
+    render(<Lamp />);
+    await user.click(mark("Note 2"));
+    await user.click(await screen.findByRole("link", { name: "All notes" }));
+    await waitFor(() => expect(items()[1]).toHaveFocus());
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await user.click(mark("Note 2"));
+    await waitFor(() => expect(screen.getByRole("dialog")).toHaveFocus());
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(mark("Note 2")).toHaveFocus());
+  });
+
+  it("offers a list that has come since the last time", async () => {
+    const user = userEvent.setup();
+    const text = (list?: ReactNode) => (
+      <Footnotes>
+        <FootnoteRef id="a">Ants</FootnoteRef>
+        {list}
+      </Footnotes>
+    );
+    const { rerender } = render(text());
+    await user.click(mark("Note 1"));
+    await waitFor(() => expect(screen.getByRole("dialog")).toHaveFocus());
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    rerender(text(<FootnoteList />));
+    await user.click(mark("Note 1"));
+    expect(await screen.findByRole("link", { name: "All notes" })).toBeInTheDocument();
   });
 
   it("has no link to a list that isn't there", async () => {
