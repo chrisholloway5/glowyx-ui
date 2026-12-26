@@ -1,7 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import { openPiece } from "./page.js";
 
-const open = (page: Page, props: object = {}, more: object = {}) =>
+const open = (page: Page, props: Record<string, unknown> = {}, more: object = {}) =>
   openPiece(page, { id: "delivery-returns", show: "block" }, { props, ...more });
 
 const top = async (page: Page, name: string) =>

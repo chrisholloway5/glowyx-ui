@@ -1,7 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import { openPiece } from "./page.js";
 
-const open = (page: Page, props: object = {}) =>
+const open = (page: Page, props: Record<string, unknown> = {}) =>
   openPiece(page, { id: "product-page", show: "block" }, { props });
 
 const button = (page: Page) =>

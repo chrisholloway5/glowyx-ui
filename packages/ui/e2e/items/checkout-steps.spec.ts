@@ -10,7 +10,7 @@ const ida = {
   "delivery.country": "AT",
 };
 
-const open = (page: Page, props: object = {}) =>
+const open = (page: Page, props: Record<string, unknown> = {}) =>
   openPiece(page, { id: "checkout-steps", show: "block" }, { props });
 
 const step = (page: Page, name: string) =>

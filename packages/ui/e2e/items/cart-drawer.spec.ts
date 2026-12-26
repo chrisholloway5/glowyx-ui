@@ -1,7 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import { openPiece } from "./page.js";
 
-const open = (page: Page, props: object = {}, more: object = {}) =>
+const open = (page: Page, props: Record<string, unknown> = {}, more: object = {}) =>
   openPiece(page, { id: "cart-drawer", show: "block" }, { props, ...more });
 
 const opener = (page: Page) => page.getByRole("button", { name: /^Cart, / });
