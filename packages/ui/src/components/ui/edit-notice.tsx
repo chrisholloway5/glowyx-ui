@@ -184,7 +184,7 @@ const looks: Record<
 const isUrgent = (status: EditNoticeStatus | null) => status === "locked" || status === "deleted";
 
 const noticeClasses = {
-  base: "wrap-break-word relative flex min-w-0 flex-wrap items-center focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+  base: "wrap-break-word relative flex min-w-0 flex-wrap items-center focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
   variant: {
     inline: "w-fit max-w-full rounded-lg",
     bar: "w-full border-x-0 focus-visible:ring-inset",
@@ -195,9 +195,12 @@ const noticeClasses = {
   },
   // The avatars and the icon are 24px high: as high as a line, or a little more than a small one.
   content: {
-    sm: "flex min-w-0 max-w-full flex-auto items-start gap-2.5 [&>:first-child]:-my-0.5",
-    md: "flex min-w-0 max-w-full flex-auto items-start gap-3",
+    base: "flex min-w-0 max-w-full flex-auto flex-wrap items-start",
+    sm: "gap-x-2.5 gap-y-1.5 [&>:first-child]:-my-0.5",
+    md: "gap-x-3 gap-y-1",
   },
+  // Under the icon where it would have less room than this, as with large text on a phone.
+  text: "min-w-[min(8rem,100%)] flex-1",
 };
 const smallButton = "h-7 px-3 text-xs";
 
@@ -255,7 +258,7 @@ export const EditNotice = forwardRef<HTMLDivElement, EditNoticeProps>(function E
   }, [live.key, isNew, atOnce, catchUp]);
   const shown = isNew ? drawn : live;
 
-  const names = shown.people.map(({ name }) => name);
+  const names = shown.people.map(({ name }) => name || words.somebody);
   const who = names.length > 0 ? words.names(names) : words.somebody;
   const sentence = shown.status && words[shown.status](who, Math.max(names.length, 1));
 
@@ -321,7 +324,10 @@ export const EditNotice = forwardRef<HTMLDivElement, EditNoticeProps>(function E
       {look && Icon && (
         <>
           {/* In a narrow place the buttons go below first, and only then does the sentence wrap. */}
-          <div data-slot="edit-notice-content" className={noticeClasses.content[size]}>
+          <div
+            data-slot="edit-notice-content"
+            className={cn(noticeClasses.content.base, noticeClasses.content[size])}
+          >
             {isThere && shown.people.length > 0 ? (
               <AvatarGroup
                 data-slot="edit-notice-people"
@@ -344,7 +350,7 @@ export const EditNotice = forwardRef<HTMLDivElement, EditNoticeProps>(function E
                 <Icon />
               </span>
             )}
-            <div data-slot="edit-notice-text" className="min-w-0 flex-1">
+            <div data-slot="edit-notice-text" className={noticeClasses.text}>
               {sentence}
               {since != null && (
                 <span data-slot="edit-notice-since" className="text-muted-foreground">
@@ -374,7 +380,10 @@ export const EditNotice = forwardRef<HTMLDivElement, EditNoticeProps>(function E
                       action={words.takeOver}
                       cancel={words.cancel}
                       labels={{ failed: words.failed }}
-                      onConfirm={() => handlers.takeOver?.()}
+                      onConfirm={async () => {
+                        await handlers.takeOver?.();
+                        setAnswered(shown.key);
+                      }}
                     >
                       <Button {...button} variant="outline" disabled={pending}>
                         {words.takeOver}
@@ -714,7 +723,7 @@ function ConflictForm({
                     {/* The label covers the card, so that a press anywhere on it chooses. */}
                     <label
                       data-slot="edit-conflict-side"
-                      className="flex cursor-pointer items-center gap-2 font-medium text-muted-foreground after:absolute after:inset-0 has-data-checked:text-foreground"
+                      className="flex cursor-(--glowyx-cursor-action,pointer) items-center gap-2 font-medium text-muted-foreground after:absolute after:inset-0 has-data-checked:text-foreground"
                     >
                       <RadioGroupItem
                         value={side}

@@ -26,6 +26,11 @@ function Answered() {
   return <EditNotice status={status} onReload={() => setStatus(null)} />;
 }
 
+function Taken() {
+  const [status, setStatus] = useState<"locked" | null>("locked");
+  return <EditNotice status={status} people={[ana]} onTakeOver={() => setStatus(null)} />;
+}
+
 const fields: EditConflictField[] = [
   { name: "title", label: "Title", base: "Plan", mine: "Summer plan", theirs: "Plan 2027" },
   { name: "price", label: "Price", base: 10, mine: 12, theirs: 14, render: (v) => `${v} euros` },
@@ -215,6 +220,8 @@ describe("EditNotice", () => {
     expect(document.querySelectorAll("[data-slot=avatar]")).toHaveLength(3);
     rerender(<EditNotice key="0" status="viewing" />);
     expect(text()).toBe("Somebody is looking at this too");
+    rerender(<EditNotice key="nameless" status="deleted" people={[{ id: "x", name: "" }]} />);
+    expect(text()).toBe("Somebody deleted this");
   });
 
   it("says since when", () => {
@@ -317,6 +324,16 @@ describe("EditNotice", () => {
     expect(onTakeOver).not.toHaveBeenCalled();
     await user.click(within(question).getByRole("button", { name: "Take over" }));
     expect(onTakeOver).toHaveBeenCalledTimes(1);
+  });
+
+  it("goes at once when somebody has taken over", async () => {
+    const user = setup();
+    render(<Taken />);
+    await user.click(button("Take over"));
+    const question = await screen.findByRole("alertdialog");
+    await user.click(within(question).getByRole("button", { name: "Take over" }));
+    await wait(0);
+    expect(text()).toBeNull();
   });
 
   it("asks once, and says that it did", async () => {
