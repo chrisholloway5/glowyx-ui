@@ -71,7 +71,7 @@ export function FileList() {
           ))}
         </ul>
       </section>
-      <section aria-labelledby="yours" className="noscript:hidden">
+      <section aria-labelledby="yours">
         <h2 id="yours" className="font-extrabold font-heading text-xl">
           Yours
         </h2>
@@ -117,7 +117,7 @@ export function FileList() {
           labels={{
             rules: ({ maxSize }) => `Files of text: notes, tables, code. Up to ${maxSize} each`,
           }}
-          className="mt-4"
+          className="mt-4 noscript:hidden"
         >
           <FileUploadDropzone>
             <FileUploadTrigger />

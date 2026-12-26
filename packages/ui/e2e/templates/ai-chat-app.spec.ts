@@ -1216,7 +1216,7 @@ test("every page that needs a script says so without one, and shows nothing that
     ["/", "A script takes your question along"],
     ["/chat/", "a script has to fetch it from there"],
     ["/chats/", "a script has to fetch them from there"],
-    ["/files/", "A script has to open"],
+    ["/files/", "A script has to open a file"],
     ["/settings/", "a script has to put them there"],
   ] as const) {
     await open(page, path, { scripts: false });

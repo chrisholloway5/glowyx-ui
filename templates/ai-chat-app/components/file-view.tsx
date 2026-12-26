@@ -40,9 +40,7 @@ export function AllFiles() {
       title={pages.files.title}
       intro="Every source under an answer leads here, to the passage that it stands on."
     >
-      <WithoutScripts>
-        These are the names. A script has to open what stands behind them.
-      </WithoutScripts>
+      <WithoutScripts>A script has to open a file, and to add one of yours.</WithoutScripts>
       <FileList />
     </SheetPage>
   );
