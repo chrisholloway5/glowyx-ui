@@ -2,9 +2,9 @@
 
 For the owner. This is how a version of `glowyx-ui` gets from `main` to npm.
 
-You publish a GitHub Release. The [Release workflow](../.github/workflows/release.yml) tests that commit, packs it and **stages** it on npm, which means it waits there where nobody can install it. You approve it on npmjs.com with your second factor, and only that makes it public. No workflow can publish on npm by itself, and no npm token is stored anywhere.
+You publish a GitHub Release. The [Release workflow](../.github/workflows/release.yml) tests that commit, packs it and **stages** it on npm, which means it waits there where nobody can install it. You approve it on npmjs.com with your second factor, and only that makes it public on npm. No workflow can publish on npm by itself, and no npm token is stored anywhere.
 
-Once npm has the file, the workflow adds two files to the GitHub Release: the same package, `glowyx-ui-0.2.0.tgz`, and a signed record of the workflow and the commit that built it, `glowyx-ui-0.2.0.tgz.intoto.jsonl`. That record is its **provenance**. [SECURITY.md](../SECURITY.md#check-the-package-you-have) says how anybody checks one with the other.
+As soon as npm has the file, the workflow adds two files to the GitHub Release. It doesn't wait for your approval, and anybody can download them there: the same package, `glowyx-ui-0.2.0.tgz`, and a signed record of the workflow and the commit that built it, `glowyx-ui-0.2.0.tgz.intoto.jsonl`. That record is its **provenance**. [SECURITY.md](../SECURITY.md#check-the-package-you-have) says how anybody checks one with the other.
 
 The examples use 0.2.0, the release after 0.1.0. For another one, use its number.
 
@@ -104,7 +104,7 @@ Approve only a version whose GitHub Release you have just published yourself. Re
 1. Check that the docs site is up to date, because the npm page links to it: under **Actions → Docs site** the latest run is green, and [the Calendar page](https://glowyx-ui.com/docs/components/calendar/), new in 0.2.0, opens. If the run failed, choose **Re-run failed jobs**.
 2. Sign in to npmjs.com, open your account settings, then **Staged Packages**.
 3. Find `glowyx-ui` 0.2.0. Compare its SHASUM with the one on the run's page.
-4. Click **Approve** and confirm with your second factor. If anything looks wrong, click **Reject**: nothing was public, and you can stage the same version again. The GitHub Release keeps its two files until the next run replaces them, so delete it if there won't be one. If the code needs a fix first, follow **A test fails** in the table below.
+4. Click **Approve** and confirm with your second factor. If anything looks wrong, click **Reject**: nobody could install it from npm, and you can use the same version number again. But the same file is on the GitHub Release already, so delete that Release and its tag too. Then, once it is put right, publish the Release again. If the code needs a fix first, follow **A test fails** in the table below.
 
 If **Approve** is greyed out, npm is still checking the file. Wait, then refresh the page.
 
