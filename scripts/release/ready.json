@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 692,
+    "components": 698,
     "templates": 5,
     "icons": 7085,
     "fonts": 532,
@@ -288,7 +288,8 @@
     },
     "sections-heroes": {
       "hero-screen-below": "Hero with a Screen Below | Centred words with a wide product screen beneath, the top of it above the fold.",
-      "hero-portfolio": "Portfolio Hero | Somebody's own page: who, what, free from when, and the newest work in a row."
+      "hero-portfolio": "Portfolio Hero | Somebody's own page: who, what, free from when, and the newest work in a row.",
+      "hero-statement": "Statement Hero | One sentence as large as the page, with small pictures between its words."
     },
     "sections-frames": {
       "site-footer-directory": "Directory Footer | A site map for a large site: many groups set like an index, and a field to find a page.",
@@ -311,6 +312,8 @@
       "features-rows": "Features in Rows | Three or four features in turn, picture and text changing sides from row to row.",
       "features-tabs": "Features in Tabs | Switch between a few features; each shows its own picture and points.",
       "features-projects": "Features: Selected Work | Finished projects as large pictures with name, year and kind, to filter by kind.",
+      "features-services": "Features: Services List | What a business offers, one wide row each with a price from and a link.",
+      "steps-timeline": "How It Works: Down the Page | The steps of something long, one below the other, each with its share of the whole time.",
       "steps-row": "Steps in a Row | Three to five numbered steps on one line, each with the time that it takes."
     },
     "sections-pricing": {
@@ -320,12 +323,15 @@
     "sections-proof": {
       "testimonials-cases": "Customer Stories | Stories of customers as cards: who, what was done, one result, and the way to read it.",
       "logos-row": "Logos in a Row | A quiet row of customer or partner marks under a short sentence.",
+      "logos-marquee": "Logos: Moving Rows | Marks that glide past in one or two rows, with a button that stops them.",
       "numbers-row": "Numbers in a Row | Two to five large figures side by side, each with what it counts.",
+      "numbers-split": "Numbers: With a Story | A few figures with a sentence each, beside the words that say why these are counted.",
       "testimonial-single": "Single Testimonial | One strong quote alone, large, with the person and their company.",
       "testimonials-grid": "Testimonials in a Grid | Three to nine customer quotes in cards of equal height, each with a name and a role."
     },
     "sections-contact": {
       "cta-bar": "Call to Action in One Row | A slim band with a sentence at one end and the button at the other.",
+      "cta-light": "Call to Action: Over Light | A dark panel with moving light behind one large sentence, for the end of a showy page.",
       "cta-centered": "Centred Call to Action | One sentence and one button in a panel in the middle: the usual end of a page.",
       "contact-split": "Contact Form and Facts | The ways to reach you on one side, and a form on the other.",
       "contact-project": "Contact: About a Project | An enquiry with services, dates, budget and files, for those who sell their work.",

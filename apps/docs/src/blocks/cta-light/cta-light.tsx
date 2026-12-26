@@ -59,7 +59,7 @@ export function CtaLight({
           {(eyebrow || light) && (
             <div className="mb-auto flex min-h-10 min-w-0 items-start justify-between gap-6">
               {eyebrow && (
-                <p className="min-w-0 max-w-[36ch] text-pretty pt-2 font-medium">{eyebrow}</p>
+                <p className="min-w-0 max-w-[36ch] text-balance pt-2 font-medium">{eyebrow}</p>
               )}
               {light && (
                 <PauseMotionButton
