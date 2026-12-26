@@ -106,6 +106,15 @@ const CheckoutContext = createContext<CheckoutContextValue>({
   keep: () => {},
 });
 
+/** Tells the page what a draft has put back, or what went with it. Its total depends on that. */
+function useRetell(tell: () => void) {
+  const { turn } = useContext(CheckoutContext);
+  const retell = useStableCallback(tell);
+  useEffect(() => {
+    if (turn > 0) retell();
+  }, [turn, retell]);
+}
+
 interface OrderContextValue {
   total: MoneyAmount | null | undefined;
   busy: boolean;
@@ -159,7 +168,7 @@ export const CheckoutFrame = forwardRef<HTMLElement, CheckoutFrameProps>(functio
   return usePart(
     "div",
     "checkout-frame",
-    "@container/checkout flex w-full min-w-0 flex-col bg-(--glowyx-checkout-surface,--theme(--color-background)) text-foreground",
+    "@container/checkout flex w-full min-w-0 flex-col bg-(--glowyx-checkout-parts-surface,--theme(--color-background)) text-foreground",
     {
       ...props,
       children: (
@@ -336,7 +345,7 @@ export const CheckoutAside = forwardRef<HTMLElement, CheckoutAsideProps>(functio
     "div",
     "checkout-aside",
     cn(
-      "min-w-0 bg-(--glowyx-checkout-aside,--theme(--color-muted)) px-4 py-8 @2xl/checkout:px-8 @5xl/checkout:border-border @5xl/checkout:border-s @5xl/checkout:py-12",
+      "min-w-0 bg-(--glowyx-checkout-parts-aside,--theme(--color-muted)) px-4 py-8 @2xl/checkout:px-8 @5xl/checkout:border-border @5xl/checkout:border-s @5xl/checkout:py-12",
       "@max-5xl/checkout:group-has-[>[data-slot=checkout-summary-bar]]/checkout-grid:hidden",
     ),
     {
@@ -381,7 +390,7 @@ export const CheckoutSummaryBar = forwardRef<HTMLElement, CheckoutSummaryBarProp
     return usePart(
       "div",
       "checkout-summary-bar",
-      "min-w-0 border-border border-b bg-(--glowyx-checkout-aside,--theme(--color-muted)) px-4 py-3 @2xl/checkout:px-8 @5xl/checkout:hidden",
+      "min-w-0 border-border border-b bg-(--glowyx-checkout-parts-aside,--theme(--color-muted)) px-4 py-3 @2xl/checkout:px-8 @5xl/checkout:hidden",
       {
         ...props,
         children: (
@@ -419,6 +428,9 @@ export type CheckoutGroupProps = GroupProps;
 
 const GroupContext = createContext("");
 
+/** Below what is seen. A form begins with parts that aren't, such as an Error Summary without errors. */
+const spaceAbove = "[:not([hidden],[data-slot=form-live-error])~&]:mt-4";
+
 function useGroup(
   slot: string,
   { title, headingLevel = 2, action, children, ...props }: CheckoutGroupProps,
@@ -433,7 +445,7 @@ function useGroup(
   return usePart(
     "section",
     slot,
-    "flex min-w-0 flex-col gap-4 not-first:mt-4",
+    cn("flex min-w-0 flex-col gap-4", spaceAbove),
     {
       ...props,
       children: (
@@ -633,7 +645,10 @@ export interface CheckoutAddressOwnProps
   saved?: readonly CheckoutSavedAddress[] | undefined;
   /** Whether it asks if the billing address is the same, which is ticked. Default `true`. */
   billing?: boolean | undefined;
-  /** Called with the address of the delivery as it changes, so that you can ask what it costs. */
+  /**
+   * Called with the address of the delivery as it changes, and when a draft puts one back, so that you
+   * can ask what it costs.
+   */
   onAddressChange?: ((address: Address) => void) | undefined;
   /** The words, for another language. */
   labels?: Partial<CheckoutAddressLabels> | undefined;
@@ -695,6 +710,8 @@ function AddressFields({
   // One that was taken off the list can't be sent any more.
   const isGone = chosen !== null && chosen !== ANOTHER && !saved.some(({ id }) => id === chosen);
   const current = isGone ? null : chosen;
+  const addressOf = (id: string | null) => saved.find((each) => each.id === id)?.address ?? address;
+  useRetell(() => onAddressChange?.(addressOf(current)));
   const named = titleId
     ? { "aria-labelledby": titleId }
     : { "aria-label": typeof name === "string" ? name : undefined };
@@ -710,7 +727,7 @@ function AddressFields({
             onValueChange={(next: string | null) => {
               setChosen(next);
               keep({ "delivery.saved": next ?? undefined });
-              onAddressChange?.(saved.find(({ id }) => id === next)?.address ?? address);
+              onAddressChange?.(addressOf(next));
             }}
           >
             <ChoiceCardGroup columns={2}>
@@ -867,7 +884,10 @@ export interface CheckoutDeliveryOwnProps
       | "timeZone"
       | "now"
     > {
-  /** Called with the delivery that is chosen, and with `null` when it isn't possible any more. */
+  /**
+   * Called with the delivery that is chosen, also when a draft puts it back, and with `null` when it
+   * isn't possible any more.
+   */
   onOptionChange?: ((option: string | null) => void) | undefined;
   /** What shows when somebody comes for it: a Pickup Picker. With it people choose between the two. */
   pickup?: ReactNode | undefined;
@@ -903,6 +923,13 @@ function DeliveryFields({
   const titleId = useContext(GroupContext) || undefined;
   const [ownWay, setOwnWay] = useState<CheckoutWay>(initial.way === "pickup" ? "pickup" : "ship");
   const way = givenWay ?? ownWay;
+  // What the options begin with, also when they come back from behind the pickup.
+  const [start, setStart] = useState(text(initial.shipping) || null);
+  const option = useRef(start);
+  useRetell(() => {
+    onWayChange?.(ownWay);
+    onOptionChange?.(option.current);
+  });
   const hasPickup = pickup != null && pickup !== false;
   return (
     <>
@@ -913,6 +940,7 @@ function DeliveryFields({
             value={way}
             onValueChange={(next: CheckoutWay) => {
               setOwnWay(next);
+              setStart(option.current);
               keep({ way: next });
               onWayChange?.(next);
             }}
@@ -935,10 +963,11 @@ function DeliveryFields({
             {...shipping}
             labels={optionLabels}
             required
-            defaultValue={text(initial.shipping) || null}
-            onValueChange={(option) => {
-              keep({ shipping: option ?? undefined });
-              onOptionChange?.(option);
+            defaultValue={start}
+            onValueChange={(next) => {
+              option.current = next;
+              keep({ shipping: next ?? undefined });
+              onOptionChange?.(next);
             }}
           />
           <Message missing={words.missing} />
@@ -1096,7 +1125,7 @@ export const CheckoutPlaceOrder = forwardRef<HTMLElement, CheckoutPlaceOrderProp
         action={action}
         amount={amount === undefined ? total : amount}
         status={status}
-        className={cn("not-first:mt-4", className)}
+        className={cn(spaceAbove, className)}
         onPay={
           onPlaceOrder &&
           ((sum) => {

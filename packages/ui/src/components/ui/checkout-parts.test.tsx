@@ -229,6 +229,20 @@ describe("CheckoutDelivery", () => {
   });
 });
 
+it("still has the delivery after a look at the shops", async () => {
+  render(
+    <Form aria-label="Way">
+      <CheckoutDelivery options={deliveries} currency="EUR" pickup={<p>Our two shops</p>} />
+    </Form>,
+  );
+  await userEvent.click(screen.getByRole("radio", { name: /By courier/ }));
+  await userEvent.click(screen.getByRole("radio", { name: "I pick it up" }));
+  await userEvent.click(screen.getByRole("radio", { name: "Deliver it to me" }));
+  expect(screen.getByRole("radio", { name: /By courier/ })).toBeChecked();
+  const form = screen.getByRole("form", { name: "Way" }) as HTMLFormElement;
+  expect(new FormData(form).get("shipping")).toBe("courier");
+});
+
 describe("CheckoutPayment", () => {
   it("has no field of its own", () => {
     render(<CheckoutPayment />);
@@ -332,6 +346,30 @@ function Kept({ name = "test" }: { name?: string }) {
   );
 }
 
+/** What its page wants to hear of. */
+interface SentProps {
+  option: (option: string | null) => void;
+  way: (way: string) => void;
+  address: (address: object) => void;
+}
+
+function Sent({ option, way, address }: SentProps) {
+  return (
+    <CheckoutFrame draft={useCheckoutDraft("sent")}>
+      <CheckoutMain>
+        <CheckoutAddress countries={["IE"]} onAddressChange={address} />
+        <CheckoutDelivery
+          options={deliveries}
+          currency="EUR"
+          pickup={<p>Our two shops</p>}
+          onOptionChange={option}
+          onWayChange={way}
+        />
+      </CheckoutMain>
+    </CheckoutFrame>
+  );
+}
+
 /** As a reload does it. */
 function leave(unmount: () => void) {
   act(() => void window.dispatchEvent(new Event("pagehide")));
@@ -371,6 +409,27 @@ describe("useCheckoutDraft", () => {
     leave(unmount);
     expect(stored()).toContain("ida@example.com");
     expect(stored()).not.toMatch(/4242|payment/);
+  });
+
+  it("tells the page what came back, since the total depends on it", async () => {
+    const heard = { option: vi.fn(), way: vi.fn(), address: vi.fn() };
+    const first = render(<Sent {...heard} />);
+    // Nothing is told of an empty page.
+    for (const each of Object.values(heard)) expect(each).not.toHaveBeenCalled();
+    await userEvent.type(screen.getByRole("textbox", { name: "Full name" }), "Ida");
+    await userEvent.click(screen.getByRole("radio", { name: /By courier/ }));
+    leave(first.unmount);
+    for (const each of Object.values(heard)) each.mockClear();
+
+    render(<Sent {...heard} />);
+    expect(heard.option).toHaveBeenLastCalledWith("courier");
+    expect(heard.way).toHaveBeenLastCalledWith("ship");
+    expect(heard.address).toHaveBeenLastCalledWith(expect.objectContaining({ name: "Ida" }));
+    await userEvent.click(screen.getByRole("button", { name: "Start afresh" }));
+    expect(heard.option).toHaveBeenLastCalledWith(null);
+    expect(heard.address).toHaveBeenLastCalledWith(
+      expect.not.objectContaining({ name: expect.anything() }),
+    );
   });
 
   it("isn't disturbed by typing: a field keeps its focus and its text", async () => {

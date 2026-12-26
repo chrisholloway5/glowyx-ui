@@ -146,7 +146,7 @@ const address: PropDocs<CheckoutAddressOwnProps> = {
   onAddressChange: {
     type: "(address: Address) => void",
     description:
-      "Called with the address of the delivery as it changes, so that you can ask what it costs.",
+      "Called with the address of the delivery as it changes, and when a draft puts one back, so that you can ask what it costs.",
   },
   countries: {
     type: "readonly CountryCode[]",
@@ -206,7 +206,7 @@ const delivery: PropDocs<CheckoutDeliveryOwnProps> = {
   onOptionChange: {
     type: "(option: string | null) => void",
     description:
-      "Called with the delivery that is chosen, and with null when it isn't possible any more.",
+      "Called with the delivery that is chosen, also when a draft puts it back, and with null when it isn't possible any more.",
   },
   pickup: {
     type: "ReactNode",
@@ -456,13 +456,13 @@ export default {
   motion: "Nothing moves by itself. The bar unfolds at once.",
   variables: [
     {
-      name: "--glowyx-checkout-surface",
+      name: "--glowyx-checkout-parts-surface",
       type: "color",
       default: "var(--background)",
       description: "The ground of the page.",
     },
     {
-      name: "--glowyx-checkout-aside",
+      name: "--glowyx-checkout-parts-aside",
       type: "color",
       default: "var(--muted)",
       description: "The ground of the aside, and of the bar on a narrow page.",
