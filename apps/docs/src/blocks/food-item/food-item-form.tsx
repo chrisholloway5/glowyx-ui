@@ -253,7 +253,7 @@ export function FoodItemForm({
             "sticky bottom-0 z-10 border-border border-t bg-background pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]",
         )}
       >
-        <div aria-live="polite" className="min-w-0 basis-full empty:hidden">
+        <div aria-live="polite" className="min-w-0 basis-full empty:sr-only">
           {closed ? (
             <InlineMessage tone="warning" toneLabel={null} live={false}>
               {closed}

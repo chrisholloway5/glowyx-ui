@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 768,
+    "components": 773,
     "templates": 6,
     "icons": 7085,
     "fonts": 532,
@@ -298,6 +298,7 @@
       "cv-page": "CV Page | One person's working life on a page that reads in a minute and prints on two sheets."
     },
     "sections-heroes": {
+      "hero-picture-full": "Full Picture Hero | A picture over the whole width, with words at its foot that can be read on any.",
       "hero-screen-below": "Hero with a Screen Below | Centred words with a wide product screen beneath, the top of it above the fold.",
       "hero-portfolio": "Portfolio Hero | Somebody's own page: who, what, free from when, and the newest work in a row.",
       "hero-statement": "Statement Hero | One sentence as large as the page, with small pictures between its words."
@@ -321,6 +322,7 @@
       "site-header-simple": "Simple Site Header | Logo, a handful of links and two buttons in one row, with a sheet on a phone.",
       "site-footer-columns": "Site Footer with Columns | Your pages in four named columns, with logo, a line of text and the legal row.",
       "site-header-focus": "Site Header for One Task | Only the logo, the step that people are at, somebody to ask and a way out: no other link.",
+      "site-header-over-hero": "Site Header over a Picture | See-through on the opening picture, solid as soon as the picture has gone.",
       "site-header-menus": "Site Header with Menus | Links that open small panels of pages, each with an icon and a line of text."
     },
     "sections-features": {
@@ -393,12 +395,17 @@
       "category-tiles": "Category Tiles | The departments of a shop as pictures with names, in a grid without a hole.",
       "checkout-steps": "Checkout in Steps | A checkout that asks one thing at a time and folds each answer into a line.",
       "delivery-returns": "Delivery and Returns | What sending costs and how long it takes, by country, and how to send something back.",
+      "food-item": "Dish Options | One dish with its sizes, extras and wishes, priced as you choose.",
       "product-details": "Product Details | The story, facts, care and papers of a product, open enough to be found.",
       "product-list": "Product List | A department of a shop: filters with the number behind each, an order, and more.",
       "product-page": "Product Page | One product with its pictures, choices, delivery day and the way into the cart.",
       "product-reviews": "Product Reviews | What buyers say: the spread of stars, their pictures, filters and the reviews.",
       "product-shelf": "Product Shelf | A handful of products and why they stand there: seen last, new, goes well with.",
+      "food-menu": "Restaurant Menu to Order | A kitchen's menu with sections that follow the scroll and the order beside it.",
       "shop-campaign": "Shop Campaign | A season or a sale: a picture, a sentence, its terms, and goods that it is about."
+    },
+    "sections-bookings": {
+      "table-booking": "Table Booking | A table for some people, on a day, at a time: booked in three presses."
     },
     "sections-dashboards": {
       "figures-row": "Figures in a Row | Three to six key figures side by side, each with its change and a small line.",

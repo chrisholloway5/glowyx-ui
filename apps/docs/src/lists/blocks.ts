@@ -130,9 +130,17 @@ export const blocks = {
     })),
   "figures-row": () =>
     import("../blocks/figures-row/figures-row.tsx").then((file) => ({ default: file.FiguresRow })),
+  "food-item": () =>
+    import("../blocks/food-item/food-item.tsx").then((file) => ({ default: file.FoodItem })),
+  "food-menu": () =>
+    import("../blocks/food-menu/food-menu.tsx").then((file) => ({ default: file.FoodMenu })),
   "forgot-password": () =>
     import("../blocks/forgot-password/forgot-password.tsx").then((file) => ({
       default: file.ForgotPassword,
+    })),
+  "hero-picture-full": () =>
+    import("../blocks/hero-picture-full/hero-picture-full.tsx").then((file) => ({
+      default: file.HeroPictureFull,
     })),
   "hero-portfolio": () =>
     import("../blocks/hero-portfolio/hero-portfolio.tsx").then((file) => ({
@@ -344,6 +352,10 @@ export const blocks = {
     import("../blocks/site-header-one-page/site-header-one-page.tsx").then((file) => ({
       default: file.SiteHeaderOnePage,
     })),
+  "site-header-over-hero": () =>
+    import("../blocks/site-header-over-hero/site-header-over-hero.tsx").then((file) => ({
+      default: file.SiteHeaderOverHero,
+    })),
   "site-header-publication": () =>
     import("../blocks/site-header-publication/site-header-publication.tsx").then((file) => ({
       default: file.SiteHeaderPublication,
@@ -357,6 +369,10 @@ export const blocks = {
   "steps-timeline": () =>
     import("../blocks/steps-timeline/steps-timeline.tsx").then((file) => ({
       default: file.StepsTimeline,
+    })),
+  "table-booking": () =>
+    import("../blocks/table-booking/table-booking.tsx").then((file) => ({
+      default: file.TableBooking,
     })),
   "team-grid": () =>
     import("../blocks/team-grid/team-grid.tsx").then((file) => ({ default: file.TeamGrid })),

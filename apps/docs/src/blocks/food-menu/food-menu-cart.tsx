@@ -145,7 +145,7 @@ export function FoodMenuCart({
           })}
         </ul>
       )}
-      <div role="status" className="min-w-0 empty:hidden">
+      <div role="status" className="min-w-0 empty:sr-only">
         {out && (
           <p className="m-0 flex flex-wrap items-center justify-between gap-x-3 text-sm">
             <span className="min-w-0 wrap-anywhere">{labels.removed(nameOf(out.line))}</span>
@@ -200,7 +200,7 @@ export function FoodMenuCart({
           >
             {way === "delivery" ? labels.send : labels.sendCollect}
           </StatusButton>
-          <div aria-live="polite" className="min-w-0 empty:hidden">
+          <div aria-live="polite" className="min-w-0 empty:sr-only">
             {answer && (
               <InlineMessage tone={answer.isFine ? "info" : "error"} toneLabel={null}>
                 {answer.text}

@@ -1058,6 +1058,8 @@ import fontZenKakuGothicNewItem from "../content/items/font-zen-kaku-gothic-new.
 import fontZenMaruGothicItem from "../content/items/font-zen-maru-gothic.ts";
 import fontZenOldMinchoItem from "../content/items/font-zen-old-mincho.ts";
 import fontZillaSlabItem from "../content/items/font-zilla-slab.ts";
+import foodItemItem from "../content/items/food-item.ts";
+import foodMenuItem from "../content/items/food-menu.ts";
 import footnotesItem from "../content/items/footnotes.ts";
 import forceLayoutItem from "../content/items/force-layout.ts";
 import forgotPasswordItem from "../content/items/forgot-password.ts";
@@ -1095,6 +1097,7 @@ import heatmapItem from "../content/items/heatmap.ts";
 import heatmapValuesItem from "../content/items/heatmap-values.ts";
 import helpPanelItem from "../content/items/help-panel.ts";
 import heroPartsItem from "../content/items/hero-parts.ts";
+import heroPictureFullItem from "../content/items/hero-picture-full.ts";
 import heroPortfolioItem from "../content/items/hero-portfolio.ts";
 import heroScreenBelowItem from "../content/items/hero-screen-below.ts";
 import heroStatementItem from "../content/items/hero-statement.ts";
@@ -1593,6 +1596,7 @@ import siteHeaderFocusItem from "../content/items/site-header-focus.ts";
 import siteHeaderFullscreenItem from "../content/items/site-header-fullscreen.ts";
 import siteHeaderMenusItem from "../content/items/site-header-menus.ts";
 import siteHeaderOnePageItem from "../content/items/site-header-one-page.ts";
+import siteHeaderOverHeroItem from "../content/items/site-header-over-hero.ts";
 import siteHeaderPublicationItem from "../content/items/site-header-publication.ts";
 import siteHeaderSimpleItem from "../content/items/site-header-simple.ts";
 import sitePageItem from "../content/items/site-page.ts";
@@ -1663,6 +1667,7 @@ import tabNavItem from "../content/items/tab-nav.ts";
 import tabbableItem from "../content/items/tabbable.ts";
 import tableItem from "../content/items/table.ts";
 import tableAddressItem from "../content/items/table-address.ts";
+import tableBookingItem from "../content/items/table-booking.ts";
 import tableFileItem from "../content/items/table-file.ts";
 import tableHeaderRowsItem from "../content/items/table-header-rows.ts";
 import tableModelItem from "../content/items/table-model.ts";
@@ -2654,6 +2659,7 @@ export const items = listOf(
   siteFooterEmailItem,
   siteFooterWordmarkItem,
   siteFooterNewsletterItem,
+  heroPictureFullItem,
   siteHeaderFullscreenItem,
   heroScreenBelowItem,
   stepsTimelineItem,
@@ -2683,6 +2689,7 @@ export const items = listOf(
   testimonialSingleItem,
   siteFooterColumnsItem,
   siteHeaderFocusItem,
+  siteHeaderOverHeroItem,
   siteHeaderMenusItem,
   searchResultsPageItem,
   heroStatementItem,
@@ -2719,12 +2726,15 @@ export const items = listOf(
   categoryTilesItem,
   checkoutStepsItem,
   deliveryReturnsItem,
+  foodItemItem,
   productDetailsItem,
   productListItem,
   productPageItem,
   productReviewsItem,
   productShelfItem,
+  foodMenuItem,
   shopCampaignItem,
+  tableBookingItem,
   presetBrandItem,
   modeSignalsItem,
   presetRadiusItem,

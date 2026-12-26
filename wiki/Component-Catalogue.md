@@ -26,9 +26,9 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Chat and AI](#chat-and-ai) (45) ·
 [Commerce](#commerce) (62) ·
 [Templates](#templates) (6) ·
-[Website sections](#website-sections) (75) ·
+[Website sections](#website-sections) (77) ·
 [App sections](#app-sections) (22) ·
-[Shop sections](#shop-sections) (11) ·
+[Shop sections](#shop-sections) (14) ·
 [Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (24) ·
 [Fonts and pairings](#fonts-and-pairings) (586) ·
@@ -801,6 +801,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Footer with Email Address](https://glowyx-ui.com/docs/blocks/site-footer-email/) | The end of a page as one address, as large as it fits, to write to or to copy. |
 | [Footer with Large Name](https://glowyx-ui.com/docs/blocks/site-footer-wordmark/) | The name as wide as the page at the very end, with a few links above it. |
 | [Footer with Newsletter](https://glowyx-ui.com/docs/blocks/site-footer-newsletter/) | Links beside a field for the newsletter, with what people get, how often, and a letter to look at first. |
+| [Full Picture Hero](https://glowyx-ui.com/docs/blocks/hero-picture-full/) | A picture over the whole width, with words at its foot that can be read on any. |
 | [Full Screen Menu Header](https://glowyx-ui.com/docs/blocks/site-header-fullscreen/) | Only a logo and the word Menu; pressing it opens a stage with huge links. |
 | [Hero with a Screen Below](https://glowyx-ui.com/docs/blocks/hero-screen-below/) | Centred words with a wide product screen beneath, the top of it above the fold. |
 | [How It Works: Down the Page](https://glowyx-ui.com/docs/blocks/steps-timeline/) | The steps of something long, one below the other, each with its share of the whole time. |
@@ -830,6 +831,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Single Testimonial](https://glowyx-ui.com/docs/blocks/testimonial-single/) | One strong quote alone, large, with the person and their company. |
 | [Site Footer with Columns](https://glowyx-ui.com/docs/blocks/site-footer-columns/) | Your pages in four named columns, with logo, a line of text and the legal row. |
 | [Site Header for One Task](https://glowyx-ui.com/docs/blocks/site-header-focus/) | Only the logo, the step that people are at, somebody to ask and a way out: no other link. |
+| [Site Header over a Picture](https://glowyx-ui.com/docs/blocks/site-header-over-hero/) | See-through on the opening picture, solid as soon as the picture has gone. |
 | [Site Header with Menus](https://glowyx-ui.com/docs/blocks/site-header-menus/) | Links that open small panels of pages, each with an icon and a line of text. |
 | [Site Search Results](https://glowyx-ui.com/docs/blocks/search-results-page/) | Results of a website's search with the words marked, kinds to filter and a way on. |
 | [Statement Hero](https://glowyx-ui.com/docs/blocks/hero-statement/) | One sentence as large as the page, with small pictures between its words. |
@@ -876,12 +878,15 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Category Tiles](https://glowyx-ui.com/docs/blocks/category-tiles/) | The departments of a shop as pictures with names, in a grid without a hole. |
 | [Checkout in Steps](https://glowyx-ui.com/docs/blocks/checkout-steps/) | A checkout that asks one thing at a time and folds each answer into a line. |
 | [Delivery and Returns](https://glowyx-ui.com/docs/blocks/delivery-returns/) | What sending costs and how long it takes, by country, and how to send something back. |
+| [Dish Options](https://glowyx-ui.com/docs/blocks/food-item/) | One dish with its sizes, extras and wishes, priced as you choose. |
 | [Product Details](https://glowyx-ui.com/docs/blocks/product-details/) | The story, facts, care and papers of a product, open enough to be found. |
 | [Product List](https://glowyx-ui.com/docs/blocks/product-list/) | A department of a shop: filters with the number behind each, an order, and more. |
 | [Product Page](https://glowyx-ui.com/docs/blocks/product-page/) | One product with its pictures, choices, delivery day and the way into the cart. |
 | [Product Reviews](https://glowyx-ui.com/docs/blocks/product-reviews/) | What buyers say: the spread of stars, their pictures, filters and the reviews. |
 | [Product Shelf](https://glowyx-ui.com/docs/blocks/product-shelf/) | A handful of products and why they stand there: seen last, new, goes well with. |
+| [Restaurant Menu to Order](https://glowyx-ui.com/docs/blocks/food-menu/) | A kitchen's menu with sections that follow the scroll and the order beside it. |
 | [Shop Campaign](https://glowyx-ui.com/docs/blocks/shop-campaign/) | A season or a sale: a picture, a sentence, its terms, and goods that it is about. |
+| [Table Booking](https://glowyx-ui.com/docs/blocks/table-booking/) | A table for some people, on a day, at a time: booked in three presses. |
 
 ## Themes and styles
 

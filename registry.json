@@ -8414,6 +8414,22 @@
       ]
     },
     {
+      "name": "hero-picture-full",
+      "type": "registry:block",
+      "title": "Full Picture Hero",
+      "description": "A picture over the whole width, with words at its foot that can be read on any.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/hero-picture-full/hero-picture-full.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/hero-picture-full/hero-picture-full-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "site-header-fullscreen",
       "type": "registry:block",
       "title": "Full Screen Menu Header",
@@ -8945,6 +8961,22 @@
         },
         {
           "path": "apps/docs/src/blocks/site-header-focus/site-header-focus-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "site-header-over-hero",
+      "type": "registry:block",
+      "title": "Site Header over a Picture",
+      "description": "See-through on the opening picture, solid as soon as the picture has gone.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/site-header-over-hero/site-header-over-hero.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-header-over-hero/site-header-over-hero-data.tsx",
           "type": "registry:component"
         }
       ]
@@ -9770,6 +9802,34 @@
       ]
     },
     {
+      "name": "food-item",
+      "type": "registry:block",
+      "title": "Dish Options",
+      "description": "One dish with its sizes, extras and wishes, priced as you choose.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/food-item/food-item.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/food-item/food-item-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/food-item/food-item-dialog.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/food-item/food-item-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/food-item/food-item-sum.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "product-details",
       "type": "registry:block",
       "title": "Product Details",
@@ -9878,6 +9938,42 @@
       ]
     },
     {
+      "name": "food-menu",
+      "type": "registry:block",
+      "title": "Restaurant Menu to Order",
+      "description": "A kitchen's menu with sections that follow the scroll and the order beside it.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/food-menu/food-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/food-menu/food-menu-board.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/food-menu/food-menu-cart.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/food-menu/food-menu-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/food-menu/food-menu-dish.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/food-menu/food-menu-options.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/food-menu/food-menu-order.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "shop-campaign",
       "type": "registry:block",
       "title": "Shop Campaign",
@@ -9893,6 +9989,42 @@
         },
         {
           "path": "apps/docs/src/blocks/shop-campaign/shop-campaign-goods.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "table-booking",
+      "type": "registry:block",
+      "title": "Table Booking",
+      "description": "A table for some people, on a day, at a time: booked in three presses.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/table-booking/table-booking.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/table-booking/table-booking-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/table-booking/table-booking-desk.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/table-booking/table-booking-details.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/table-booking/table-booking-hours.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/table-booking/table-booking-kept.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/table-booking/table-booking-times.ts",
           "type": "registry:component"
         }
       ]
