@@ -1,0 +1,14 @@
+{
+  "id": "bell-lock",
+  "title": "Bell with lock",
+  "category": "communication",
+  "tags": [
+    "private notification",
+    "locked notification",
+    "protected notification",
+    "secure notification",
+    "private reminder",
+    "locked reminder"
+  ],
+  "shapes": [{ "part": "bell" }, { "part": "badge-lock" }]
+}

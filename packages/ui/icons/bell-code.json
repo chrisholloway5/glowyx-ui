@@ -1,0 +1,14 @@
+{
+  "id": "bell-code",
+  "title": "Bell with angle brackets",
+  "category": "communication",
+  "tags": [
+    "notification code",
+    "notification source",
+    "embed notification",
+    "developer notification",
+    "reminder code",
+    "reminder source"
+  ],
+  "shapes": [{ "part": "bell" }, { "part": "badge-code" }]
+}

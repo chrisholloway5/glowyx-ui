@@ -1,0 +1,14 @@
+{
+  "id": "bell-home",
+  "title": "Bell with house",
+  "category": "communication",
+  "tags": [
+    "home notification",
+    "notification at home",
+    "household notification",
+    "house notification",
+    "home reminder",
+    "reminder at home"
+  ],
+  "shapes": [{ "part": "bell" }, { "part": "badge-home" }]
+}

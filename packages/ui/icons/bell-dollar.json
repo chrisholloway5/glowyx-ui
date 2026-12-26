@@ -1,0 +1,14 @@
+{
+  "id": "bell-dollar",
+  "title": "Bell with dollar sign",
+  "category": "communication",
+  "tags": [
+    "notification price",
+    "notification cost",
+    "paid notification",
+    "notification payment",
+    "reminder price",
+    "reminder cost"
+  ],
+  "shapes": [{ "part": "bell" }, { "part": "badge-dollar" }]
+}

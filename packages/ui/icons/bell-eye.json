@@ -1,0 +1,14 @@
+{
+  "id": "bell-eye",
+  "title": "Bell with eye",
+  "category": "communication",
+  "tags": [
+    "view notification",
+    "preview notification",
+    "watch notification",
+    "visible notification",
+    "view reminder",
+    "preview reminder"
+  ],
+  "shapes": [{ "part": "bell" }, { "part": "badge-eye" }]
+}

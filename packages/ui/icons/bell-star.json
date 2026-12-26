@@ -1,0 +1,14 @@
+{
+  "id": "bell-star",
+  "title": "Bell with star",
+  "category": "communication",
+  "tags": [
+    "favorite notification",
+    "featured notification",
+    "best notification",
+    "rate notification",
+    "favorite reminder",
+    "featured reminder"
+  ],
+  "shapes": [{ "part": "bell" }, { "part": "badge-star" }]
+}

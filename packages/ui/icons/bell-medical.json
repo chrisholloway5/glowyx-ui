@@ -1,0 +1,14 @@
+{
+  "id": "bell-medical",
+  "title": "Bell with medical cross",
+  "category": "communication",
+  "tags": [
+    "medical notification",
+    "health notification",
+    "notification for patients",
+    "emergency notification",
+    "medical reminder",
+    "health reminder"
+  ],
+  "shapes": [{ "part": "bell" }, { "part": "badge-medical" }]
+}

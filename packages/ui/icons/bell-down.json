@@ -1,0 +1,14 @@
+{
+  "id": "bell-down",
+  "title": "Bell with arrow down",
+  "category": "communication",
+  "tags": [
+    "download notification",
+    "notification down",
+    "save notification",
+    "lower notification",
+    "download reminder",
+    "reminder down"
+  ],
+  "shapes": [{ "part": "bell" }, { "part": "badge-arrow-down" }]
+}

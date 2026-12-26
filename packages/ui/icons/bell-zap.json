@@ -1,0 +1,14 @@
+{
+  "id": "bell-zap",
+  "title": "Bell with bolt",
+  "category": "communication",
+  "tags": [
+    "fast notification",
+    "instant notification",
+    "notification power",
+    "notification automation",
+    "fast reminder",
+    "instant reminder"
+  ],
+  "shapes": [{ "part": "bell" }, { "part": "badge-bolt" }]
+}

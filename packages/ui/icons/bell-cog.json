@@ -1,0 +1,14 @@
+{
+  "id": "bell-cog",
+  "title": "Bell settings",
+  "category": "communication",
+  "tags": [
+    "notification settings",
+    "configure notification",
+    "manage notification",
+    "notification options",
+    "reminder settings",
+    "configure reminder"
+  ],
+  "shapes": [{ "part": "bell" }, { "part": "badge-gear" }]
+}
