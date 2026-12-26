@@ -229,7 +229,7 @@ export type { Side } from "./lib/types.js";
     );
     expect(text(`${src}/styles/theme-only.css`)).toContain("--radius-sm: 0.5rem;");
     expect(text("apps/docs/src/lists/groups.ts")).toContain(
-      'colors: { title: "Colours", count: 2 }, more: { title: "Sizes", count: 1 }, components: { title: "Components", count: 1 },',
+      'colors: { title: "Colours", count: 2 }, more: { title: "Sizes", count: 1 }, "components-forms": { title: "Components: Forms and inputs", count: 1 },',
     );
     expect(text("apps/docs/src/lists/counts.ts")).toContain("variables: 4,");
 
