@@ -1,20 +1,135 @@
+<!-- Written by `npm run sync` from ROADMAP.md. Don't edit it. -->
+
 # Roadmap
 
-What each release holds, and what comes next. There are no fixed dates. The [changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) has the details of every release.
+Glowyx UI is a free set of ready-made parts for websites and apps that are built with React: buttons, calendars, charts, whole pages and more. This page says what it has today, what comes in each version, and what each version has brought.
 
-## 0.1.0: the first release
+**Out now:** version 0.2.1. It is what `npm install glowyx-ui` gives you.
 
-46 components, on npm and as source you copy with the shadcn CLI:
+**Planned,** in this order:
 
-- **40 core components:** forms and inputs, data display, overlays and feedback, navigation and layout. The [Component Catalogue](Component-Catalogue) lists them all.
-- **4 charts:** Line Chart, Bar Chart, Donut Chart and Sparkline.
-- **2 animated effects:** Aurora and Gradient Text.
+- [0.2.2: fixes](#022-fixes)
+- [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit)
+- [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes)
+- [0.5.0: maps, networks and 10,000 icons](#050-maps-networks-and-10000-icons)
+- [0.6.0: 2,000 React components](#060-2000-react-components)
 
-With them come a theme in CSS variables, for light and dark mode, and [docs](https://glowyx-ui.com/) with a live preview, the props and accessibility notes for every component.
+## The goals
 
-The copy registry also has the [Analytics dashboard](https://glowyx-ui.com/docs/blocks/analytics-dashboard/), a whole page built from the components.
+| | Released | Ready for 0.3.0 | Goal | Planned for |
+|:---|---:|---:|---:|:---|
+| **React components**, with sections and pages to copy | 417 | 417 | 2,000 or more | 0.6.0 |
+| **Whole templates**: a finished website or app to start from | 0 | 0 | 10 or more | 0.3.0 |
+| **Icons**, each in five styles and counted once | 1,245 | 1,245 | 10,000 or more | 0.5.0 |
+| **Fonts** | 130 | 130 | 500 or more | 0.3.0 |
+| **CSS variables**: settings for colours, sizes and corners | 636 | 636 | 2,000 or more | 0.6.0 |
+| **A Figma kit** for designers | none | none | one | 0.3.0 |
+| **Themes**: ready-made looks | 1 | 1 | 60 or more | 0.6.0 |
+| **Hooks**: small helpers for developers | 102 | 102 | 200 or more | no version yet |
 
-## 0.2.0: from 46 components to 416
+- **Released** is what the version on npm holds.
+- **Ready** is that and what is new in this copy of the code. New parts come into `main` many at a time, so the number can stand still for a while. Those that are finished and not in `main` yet are on the branch [`pieces`](https://github.com/chrisholloway5/glowyx-ui/tree/pieces).
+- Only what somebody can use counts. The same component in another size or colour isn't a new one. The first row is a little higher than the number in the readme, which leaves out the sections and pages.
+
+## What comes next
+
+Nothing in this part is released yet. A tick means that it is finished and waits for its version. The rest is still to do. There are no dates: a version comes out when it is finished and checked, and until then something can move to another one.
+
+### 0.2.2: fixes
+
+**Goal:** repairs only. No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
+
+- [x] **Heatmap:** its cells are always drawn when the names of its columns stand upright, and no letter of the names is cut off.
+- [x] **Time Zone Select:** it also opens in a browser that is older than one of the time zones.
+- [ ] **Speed:** typing, opening a menu and adding a row stay quick on a page with a long table.
+- [ ] **Very long texts:** one that is pasted or loaded, with thousands of words or signs in a single line, doesn't stop the page.
+- [ ] **Charts:** they cope with numbers that are extremely small, and with years that no calendar has.
+- [ ] **Description List:** it has its lines and its spacing without Tailwind CSS too.
+- [ ] **Shimmer Text:** several words stay on one line in Firefox.
+
+### 0.3.0: whole templates, sections, fonts and a Figma kit
+
+**Goal:** 750 or more React components, 10 whole templates, 500 or more fonts, 6,000 or more icons, 1,450 or more CSS variables and a Figma kit.
+
+- [ ] **Ten whole templates:** Software Product, Portfolio, Documentation, Agency, Magazine, Restaurant, Accounts and Billing, Admin Panel, Online Shop and AI Chat. Each will be a finished website or app with 5 to 10 pages, to start with one command or to download.
+- [ ] **About 150 sections and pages to copy:** for websites, such as menus, prices and questions; for apps, such as sign-in, settings and dashboards; and for shops, such as product, cart and checkout.
+- [ ] **A Figma kit,** made from the components themselves: the colours, sizes and corners as variables for light and dark, the text and shadow styles, the icons, and the components with their variants.
+- [ ] **500 or more fonts,** also for more of the world's scripts, with more pairings that go well together.
+- [ ] **6,000 or more icons,** many of them in families, such as files, folders, people and calendars with the marks that apps need.
+- [ ] **1,450 or more CSS variables,** to change single components and not only the whole theme.
+- [ ] **A smaller stylesheet:** a command that tells Tailwind CSS which components an app uses, so that it loads the styles of those alone.
+- [ ] **More components,** among them a rich text editor, a carousel, an image gallery and a notification center.
+- [x] **Calendars for events:** a month, a week or a few days, with events to move and to stretch.
+- [x] **Dates in more ways:** typed as people say them, such as "next friday", together with a time, as free times to book, and as a countdown.
+- [x] **Forms:** long ones step by step, rows of fields to add and to sort, a signature, names after an @, units that convert, and how safe a new password is.
+- [x] **Chats with an assistant:** the conversation, an answer that grows while it is written, its sources, its thinking, the tools it used, and a choice of models.
+- [x] **Shops:** addresses in the form of each country, ways to deliver and to pay, instalments, vouchers and bank transfers.
+- [x] **Charts:** radar, radial bars, slopes, overlapping circles, a pyramid and more, and a button that saves a chart as a picture or as a table.
+- [x] **Help inside an app:** a search for every page and command, a list of the keyboard shortcuts, a help panel, and a corner that shows what is still running.
+- [x] **Movement:** more icons that move, signs that something is loading, and a button that stops everything moving on a page.
+
+### 0.4.0: boards, data grids, effects and colour themes
+
+**Goal:** 1,050 or more React components, 14 whole templates, 8,000 or more icons, 1,600 or more CSS variables and 12 themes.
+
+- [ ] **Four more whole templates:** Event, Course, Help Desk and Project Tool.
+- [ ] **About 180 more sections and pages:** front pages for different trades, dashboards for money, sales, people and projects, mail and chat apps, and pages for tickets and bookings.
+- [ ] **About 100 components** for tables, boards, maps and files, among them a data grid, a kanban, a tree view, a file tree, a street map and a tour.
+- [ ] **More charts,** among them a scatter chart, a gauge, a treemap, a histogram and a sankey chart.
+- [ ] **About 30 effects,** among them sparkles, confetti, parallax and a globe.
+- [ ] **Eleven colour themes** beside the default one, and a small panel in which people choose one.
+
+### 0.5.0: maps, networks and 10,000 icons
+
+**Goal:** 1,550 or more React components, 10,000 or more icons, 1,900 or more CSS variables and 40 or more themes.
+
+- [ ] **All 10,000 icons.**
+- [ ] **About 150 more sections for websites,** for many trades and in more shapes.
+- [ ] **About 200 components** for work, travel, health and money, among them a terminal, an org chart, an emoji picker, a seating plan and a drawing pad.
+- [ ] **About 20 charts,** among them a network graph, a region map, a sunburst chart and a word cloud.
+- [ ] **About 65 effects** for text, scrolling and backgrounds, and about 30 sets of icons that move.
+- [ ] **About 30 themes,** and a builder that makes one from a few choices.
+
+### 0.6.0: 2,000 React components
+
+**Goal:** 2,000 or more React components, 2,000 or more CSS variables and 60 or more themes.
+
+- [ ] **About 270 sections and pages for apps and shops,** such as dashboards for single trades, tills, bookings and marketplaces.
+- [ ] **About 180 components** for media, games and single trades, among them a pivot table, an image editor, a video recorder, a crossword and a boarding pass.
+- [ ] **About 25 charts,** among them a stock chart, a family tree, a tournament bracket and a flame graph.
+- [ ] **About 30 effects,** and about 30 sets of icons that move.
+
+### Without a version yet
+
+- [ ] **200 or more hooks.**
+- [ ] **A listing in the shadcn registry directory,** so that the shadcn CLI finds the components without their full address.
+
+### Something missing?
+
+Is there something that isn't on this page? [Open a component request](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=component_request.yml), or 👍 it if somebody already has.
+
+## What is out
+
+The [changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) has every detail, and the [Component Catalogue](Component-Catalogue) names every component.
+
+### 0.2.1: fixes
+
+No new components, and an app that uses 0.2.0 doesn't have to change.
+
+- **[Live Chart](https://glowyx-ui.com/docs/components/live-chart/):** the tooltip stays on the row under the pointer when new rows come, and when you come back from another tab.
+- **[Chart Zoom](https://glowyx-ui.com/docs/components/chart-zoom/):** the tooltip and the marked row or line stay under the mouse while the chart zooms. The keys `+`, `-` and `0` zoom round the row under the mouse.
+- **[Bump Chart](https://glowyx-ui.com/docs/components/bump-chart/):** the right line comes forward when the mouse goes quickly between the plot and the legend, or follows the arrow keys.
+- **Charts whose rows change:** a step with an arrow key, and a click that pins the tooltip, hold when new rows come in the same moment.
+- **[Floating Card](https://glowyx-ui.com/docs/components/floating-card/):** Escape closes only the card, not the dialog it stands in.
+- **[Expanding Panels](https://glowyx-ui.com/docs/components/expanding-panels/), [Flip Card](https://glowyx-ui.com/docs/components/flip-card/) and [Sidebar](https://glowyx-ui.com/docs/components/sidebar/):** they follow the mouse also when it comes or goes just as they change.
+- **[Checkbox](https://glowyx-ui.com/docs/components/checkbox/) and [Radio Group](https://glowyx-ui.com/docs/components/radio-group/):** in a line of text, a box or a button stays where it is when it is chosen.
+- **[Wheel Picker](https://glowyx-ui.com/docs/components/wheel-picker/), with its Date Wheel and Time Wheel:** the wheel rolls on when the next key comes just as it arrives, and goes back to its row when the other arrow key follows at once.
+- **[Checkout Section](https://glowyx-ui.com/docs/components/checkout-section/):** the first step of a checkout is open from the start, also when the steps are components of your own.
+- **[List Detail](https://glowyx-ui.com/docs/components/list-detail/) and `ScrollBox`:** they find the place where you were also when they close right after a scroll.
+- **[Animated List](https://glowyx-ui.com/docs/components/animated-list/):** what you read stays where it is when a row comes or goes above it while others still move.
+- **[Magnetic](https://glowyx-ui.com/docs/components/magnetic/):** its light stays off the words around it while the button springs into place.
+
+### 0.2.0: from 46 components to 416
 
 | In 0.2.0 | In all | New | What they are |
 |:---|---:|---:|:---|
@@ -22,13 +137,14 @@ The copy registry also has the [Analytics dashboard](https://glowyx-ui.com/docs/
 | The same in every variant, size and state | 20,184 |  | Every combination that you can ask for with props |
 | [Icons](https://glowyx-ui.com/docs/icons/) | 1,245 | 1,245 | Each in 5 styles: outline, thin, bold, solid and duotone |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 102 | 99 | Among the new ones: [useCopy](https://glowyx-ui.com/docs/hooks/use-copy/), [useHotkey](https://glowyx-ui.com/docs/hooks/use-hotkey/), [useMediaQuery](https://glowyx-ui.com/docs/hooks/use-media-query/), [useUndo](https://glowyx-ui.com/docs/hooks/use-undo/) |
-| [Theme presets](https://glowyx-ui.com/docs/themes/#presets) | 10 | 10 | One trait at a time, over any theme: [Brand colour presets](https://glowyx-ui.com/docs/themes/preset-brand/), [Corner presets](https://glowyx-ui.com/docs/themes/preset-radius/), [Density presets](https://glowyx-ui.com/docs/themes/preset-density/), [Depth presets](https://glowyx-ui.com/docs/themes/preset-shadow/), [Field presets](https://glowyx-ui.com/docs/themes/preset-field/), [Focus presets](https://glowyx-ui.com/docs/themes/preset-focus/), [Grey presets](https://glowyx-ui.com/docs/themes/preset-gray/), [Motion presets](https://glowyx-ui.com/docs/themes/preset-motion/), [Night presets](https://glowyx-ui.com/docs/themes/preset-night/), [Text size presets](https://glowyx-ui.com/docs/themes/preset-text/) |
-| [Theme modes](https://glowyx-ui.com/docs/themes/#modes) | 2 | 2 | Each a class that goes over any theme: [Clear signals mode](https://glowyx-ui.com/docs/themes/mode-signals/), [More contrast mode](https://glowyx-ui.com/docs/themes/mode-contrast/) |
+| [Theme presets](https://glowyx-ui.com/docs/themes/#presets) | 10 | 10 | One trait at a time, such as the corners, over any theme |
+| [Theme modes](https://glowyx-ui.com/docs/themes/#modes) | 2 | 2 | Each a class that goes over any theme |
 | [Fonts](https://glowyx-ui.com/docs/fonts/) | 150 | 150 | 130 typefaces, and 20 pairings of them |
 | [Ready-made styles](https://glowyx-ui.com/docs/themes/) | 152 | 152 | 48 [shadows](https://glowyx-ui.com/docs/themes/effect-shadows/), 72 [gradients](https://glowyx-ui.com/docs/themes/effect-gradients/), 12 [frosted surfaces](https://glowyx-ui.com/docs/themes/effect-glass/), 14 [edges](https://glowyx-ui.com/docs/themes/effect-lines/) and 6 [dividers](https://glowyx-ui.com/docs/themes/effect-lines/) |
 | [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 636 |  | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 
-The 416 by group:
+<details>
+<summary>The 416 by group</summary>
 
 | Group | In all | New | Among the new ones |
 |:---|---:|---:|:---|
@@ -49,9 +165,9 @@ The 416 by group:
 | [Commerce](https://glowyx-ui.com/docs/categories/commerce/) | 32 | 32 | [Product Card](https://glowyx-ui.com/docs/components/product-card/), [Price](https://glowyx-ui.com/docs/components/price/), [Variant Picker](https://glowyx-ui.com/docs/components/variant-picker/), [Cart Line](https://glowyx-ui.com/docs/components/cart-line/), [Order Summary](https://glowyx-ui.com/docs/components/order-summary/), [Delivery Tracker](https://glowyx-ui.com/docs/components/delivery-tracker/) |
 | [Typography](https://glowyx-ui.com/docs/categories/typography/) | 11 | 11 | [Link](https://glowyx-ui.com/docs/components/link/), [List](https://glowyx-ui.com/docs/components/list/), [Truncate](https://glowyx-ui.com/docs/components/truncate/), [Fit Text](https://glowyx-ui.com/docs/components/fit-text/), [Drop Cap](https://glowyx-ui.com/docs/components/drop-cap/), [Pull Quote](https://glowyx-ui.com/docs/components/pull-quote/) |
 
-The [Component Catalogue](Component-Catalogue) names them all.
+</details>
 
-### New docs
+#### New docs
 
 The [docs](https://glowyx-ui.com/) are built anew:
 
@@ -61,51 +177,14 @@ The [docs](https://glowyx-ui.com/) are built anew:
 - **Guides:** to [Next.js](https://glowyx-ui.com/docs/nextjs/), [Vite](https://glowyx-ui.com/docs/vite/), [theming](https://glowyx-ui.com/docs/theming/), [dark mode](https://glowyx-ui.com/docs/dark-mode/), [motion](https://glowyx-ui.com/docs/motion/), [accessibility](https://glowyx-ui.com/docs/accessibility/), [right to left](https://glowyx-ui.com/docs/right-to-left/) and more.
 - **Galleries:** all [icons](https://glowyx-ui.com/docs/icons/) and all [fonts](https://glowyx-ui.com/docs/fonts/), to search, try and copy.
 
-## 0.2.1: fixes
+### 0.1.0: the first release
 
-No new components, and an app that uses 0.2.0 doesn't have to change.
+46 components, on npm and as source you copy with the shadcn CLI:
 
-- **[Live Chart](https://glowyx-ui.com/docs/components/live-chart/):** the tooltip stays on the row under the pointer when new rows come, and when you come back from another tab.
-- **[Chart Zoom](https://glowyx-ui.com/docs/components/chart-zoom/):** the tooltip and the marked row or line stay under the mouse while the chart zooms. The keys `+`, `-` and `0` zoom round the row under the mouse.
-- **[Bump Chart](https://glowyx-ui.com/docs/components/bump-chart/):** the right line comes forward when the mouse goes quickly between the plot and the legend, or follows the arrow keys.
-- **Charts whose rows change:** a step with an arrow key, and a click that pins the tooltip, hold when new rows come in the same moment.
-- **[Floating Card](https://glowyx-ui.com/docs/components/floating-card/):** Escape closes only the card, not the dialog it stands in.
-- **[Expanding Panels](https://glowyx-ui.com/docs/components/expanding-panels/), [Flip Card](https://glowyx-ui.com/docs/components/flip-card/) and [Sidebar](https://glowyx-ui.com/docs/components/sidebar/):** they follow the mouse also when it comes or goes just as they change.
-- **[Checkbox](https://glowyx-ui.com/docs/components/checkbox/) and [Radio Group](https://glowyx-ui.com/docs/components/radio-group/):** in a line of text, a box or a button stays where it is when it is chosen.
-- **[Wheel Picker](https://glowyx-ui.com/docs/components/wheel-picker/), with its Date Wheel and Time Wheel:** the wheel rolls on when the next key comes just as it arrives, and goes back to its row when the other arrow key follows at once.
-- **[Checkout Section](https://glowyx-ui.com/docs/components/checkout-section/):** the first step of a checkout is open from the start, also when the steps are components of your own.
-- **[List Detail](https://glowyx-ui.com/docs/components/list-detail/) and `ScrollBox`:** they find the place where you were also when they close right after a scroll.
-- **[Animated List](https://glowyx-ui.com/docs/components/animated-list/):** what you read stays where it is when a row comes or goes above it while others still move.
-- **[Magnetic](https://glowyx-ui.com/docs/components/magnetic/):** its light stays off the words around it while the button springs into place.
+- **40 core components:** forms and inputs, data display, overlays and feedback, navigation and layout.
+- **4 charts:** Line Chart, Bar Chart, Donut Chart and Sparkline.
+- **2 animated effects:** Aurora and Gradient Text.
 
-<!-- sync:next -->
-<!-- /sync:next -->
+With them come a theme in CSS variables, for light and dark mode, and [docs](https://glowyx-ui.com/) with a live preview, the props and accessibility notes for every component.
 
-## What is planned
-
-The library is going to grow a lot. It comes in steps, a version at a time, from 0.3.0 on:
-
-| | In 0.2.0 | The goal |
-|:---|---:|---:|
-| React components, with ready-made sections and pages to copy | 416 | 2,000 or more |
-| Whole templates, such as a shop, a dashboard and a website for a product | 1 | 10 or more |
-| Icons, each in five styles | 1,245 | 10,000 or more |
-| Fonts | 130 | 500 or more |
-| CSS variables to set | 636 | 2,000 or more |
-| Hooks | 102 | 200 or more |
-| Themes to choose from | 1 | 60 or more |
-| A Figma kit | none | with 0.3.0 |
-
-Only what somebody can use counts: a component in another size or colour isn't a new one.
-
-First come:
-
-- **Page templates to copy:** sections for websites, such as heroes and pricing; screens for apps, such as sign-in, settings and dashboards; and pages for shops, such as product, cart and checkout. The first one is there: the [Analytics dashboard](https://glowyx-ui.com/docs/blocks/analytics-dashboard/).
-- **A Figma kit,** made from the components themselves: the colours, sizes and corners as variables for light and dark, the text and shadow styles, the icons, and components with their variants. It comes with 0.3.0.
-- **More themes** to choose from, beside the default one.
-- **More components and charts,** among them an event calendar, a rich text editor, a carousel, a tree view, a data grid with cells to edit, a radar chart and a scatter chart.
-- **A listing in the shadcn registry directory,** so that the shadcn CLI finds the components without their full address.
-
-## Something missing?
-
-Is there something that isn't on this page? [Open a component request](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=component_request.yml), or 👍 it if somebody already has.
+The copy registry also has the [Analytics dashboard](https://glowyx-ui.com/docs/blocks/analytics-dashboard/), a whole page built from the components.

@@ -21,6 +21,7 @@ import { byHand, written } from "../sync/lists.ts";
 const WORDS: readonly string[] = [
   "CODE_OF_CONDUCT.md",
   "CONTRIBUTING.md",
+  "ROADMAP.md",
   "SECURITY.md",
   "SUPPORT.md",
   "docs/",
