@@ -1,0 +1,37 @@
+{
+  "id": "tram",
+  "title": "Tram",
+  "category": "transport",
+  "names": ["tram", "streetcar"],
+  "shapes": [{ "part": "tram" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "pin",
+    "star",
+    "user",
+    "search",
+    "zap",
+    "clock",
+    "wifi",
+    "lock",
+    "moon"
+  ],
+  "own": {
+    "plus": { "category": "rail" },
+    "check": { "category": "rail" },
+    "x": { "category": "rail" },
+    "alert": { "category": "rail" },
+    "pin": { "category": "rail" },
+    "star": { "category": "rail" },
+    "user": { "category": "rail" },
+    "search": { "category": "rail" },
+    "zap": { "category": "rail" },
+    "clock": { "category": "rail" },
+    "wifi": { "category": "rail" },
+    "lock": { "category": "rail" },
+    "moon": { "category": "rail" }
+  }
+}
