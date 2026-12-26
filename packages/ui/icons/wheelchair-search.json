@@ -1,0 +1,15 @@
+{
+  "id": "wheelchair-search",
+  "title": "Wheelchair search",
+  "category": "accessibility",
+  "tags": [
+    "find wheelchair",
+    "look for wheelchair",
+    "browse wheelchair",
+    "wheelchair lookup",
+    "find disabled access",
+    "look for disabled access"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "wheelchair" }, { "part": "badge-search" }]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "wheelchair-plus",
+  "title": "Wheelchair with plus",
+  "category": "accessibility",
+  "tags": [
+    "add wheelchair",
+    "new wheelchair",
+    "create wheelchair",
+    "extra wheelchair",
+    "add disabled access",
+    "new disabled access"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "wheelchair" }, { "part": "badge-plus" }]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "wheelchair-user",
+  "title": "Wheelchair with person",
+  "category": "accessibility",
+  "tags": [
+    "my wheelchair",
+    "assigned wheelchair",
+    "wheelchair owner",
+    "personal wheelchair",
+    "my disabled access",
+    "assigned disabled access"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "wheelchair" }, { "part": "badge-user" }]
+}
