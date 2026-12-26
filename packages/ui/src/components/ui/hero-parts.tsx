@@ -27,9 +27,9 @@ export type HeroProps = PartProps<"section"> & HeroOwnProps;
 const tones: Readonly<Record<NonNullable<HeroOwnProps["tone"]>, string>> = {
   default: "",
   muted: "bg-muted/50",
-  inverse: "dark bg-card text-foreground",
+  inverse: "dark bg-card text-foreground [print-color-adjust:exact]",
   // Its ground shows until the picture is there, and when it never comes.
-  "over-media": "dark bg-background text-foreground",
+  "over-media": "dark bg-background text-foreground [print-color-adjust:exact]",
 };
 
 /**

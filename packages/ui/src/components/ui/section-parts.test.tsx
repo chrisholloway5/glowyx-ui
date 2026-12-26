@@ -138,6 +138,21 @@ describe("heading levels", () => {
 });
 
 describe("the parts", () => {
+  it("print a dark ground, since paper would leave it out and keep the pale words", () => {
+    for (const tone of ["inverse", "primary"] as const) {
+      const { container, unmount } = render(
+        <Section tone={tone}>
+          <SectionPanel tone={tone} />
+        </Section>,
+      );
+      for (const slot of ["section", "section-panel"])
+        expect(container.querySelector(`[data-slot=${slot}]`)).toHaveClass(
+          "[print-color-adjust:exact]",
+        );
+      unmount();
+    }
+  });
+
   it("say what they are in data attributes", () => {
     render(
       <Section tone="inverse" spacing="lg" separate>
