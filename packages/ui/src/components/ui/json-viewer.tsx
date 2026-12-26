@@ -76,6 +76,8 @@ export interface JsonViewerLabels {
   matches: (current: number, total: number, isMore: boolean) => string;
   /** Default `"No matches"`. */
   noMatches: string;
+  /** Where a search in a very large value has stopped. Default `"No matches in the first 1,000,000 lines"`. */
+  noMatchesYet: (lines: number) => string;
   /** Default `"Previous match"`. */
   previous: string;
   /** Default `"Next match"`. */
@@ -158,6 +160,7 @@ const defaultLabels: JsonViewerLabels = {
   matches: (current, total, isMore) =>
     `${write(current)} of ${isMore ? "more than " : ""}${write(total)}`,
   noMatches: "No matches",
+  noMatchesYet: (lines) => `No matches in the first ${write(lines)} lines`,
   previous: "Previous match",
   next: "Next match",
   openAll: "Open all",
@@ -172,14 +175,14 @@ const defaultLabels: JsonViewerLabels = {
 };
 
 const surfaceClasses = {
-  card: "rounded-(--glowyx-radius-card,--theme(--radius-xl)) border border-border bg-card text-card-foreground",
+  card: "rounded-(--glowyx-json-viewer-radius,var(--glowyx-radius-card,--theme(--radius-xl))) border border-border bg-card text-card-foreground",
   muted:
-    "rounded-(--glowyx-radius-card,--theme(--radius-xl)) bg-muted text-foreground forced-colors:border",
+    "rounded-(--glowyx-json-viewer-radius,var(--glowyx-radius-card,--theme(--radius-xl))) bg-muted text-foreground forced-colors:border",
   plain: "text-foreground",
 };
 const sizeClasses = {
-  sm: "text-xs [--glowyx-json-viewer-step:0.875rem]",
-  md: "text-[0.8125rem] [--glowyx-json-viewer-step:1rem]",
+  sm: "text-xs [--glowyx-json-viewer-step:var(--glowyx-json-viewer-indent,0.875rem)]",
+  md: "text-[0.8125rem] [--glowyx-json-viewer-step:var(--glowyx-json-viewer-indent,1rem)]",
 };
 const rowSizes = { sm: "min-h-6 leading-5 py-0.5", md: "min-h-7 leading-5 py-1" };
 const estimates = { sm: 24, md: 28 };
@@ -202,9 +205,11 @@ const tokens: Readonly<Record<JsonKind, CodeTokenKind>> = {
 const FEW = 200;
 /** Where `Open all` stops: nobody reads more, and a browser would stand still. */
 const MOST = 10_000;
-/** The search stops after so many matches, and after reading so many lines. */
+/** The search stops after so many matches, and after reading so many lines: a file of some 15 megabytes. */
 const MATCHES = 1000;
-const READ = 200_000;
+const READ = 1_000_000;
+/** How much of a text is drawn once it is opened. A picture in one would stop the page. */
+const LONGEST = 50_000;
 /** How much of a broken text is shown on either side of the fault. */
 const AROUND = 10_000;
 
@@ -248,12 +253,27 @@ interface Found {
 const nothing: readonly JsonNode[] = [];
 const noMatch: Found = { matches: nothing, isMore: false };
 
+const plain = /^[!-~]+$/;
+
+/**
+ * Whether a text holds what is searched for, as Search Highlight will mark it. Of plain letters that is
+ * simple, and ten times as fast, which counts in a file of some megabytes.
+ */
+function finder(query: string): (text: string) => boolean {
+  const isPlain = plain.test(query);
+  const small = query.toLowerCase();
+  return (text) =>
+    isPlain && plain.test(text)
+      ? text.toLowerCase().includes(small)
+      : findText(text, [query], { limit: 1 }).length > 0;
+}
+
 /** The lines that a search finds, top to bottom, also in what is closed. */
 function find({ root, childrenOf }: JsonTree, query: string): Found {
   if (!query) return noMatch;
   const matches: JsonNode[] = [];
   let left = READ;
-  const has = (text: string) => findText(text, [query], { limit: 1 }).length > 0;
+  const has = finder(query);
   const waiting = [root];
   for (let node = waiting.pop(); node && matches.length <= MATCHES; node = waiting.pop()) {
     if (left === 0) return { matches, isMore: true };
@@ -419,7 +439,8 @@ export const JsonViewer = forwardRef<HTMLDivElement, JsonViewerProps>(function J
     }
   });
   const turn = (by: 1 | -1) => total > 0 && goTo((at + by + total) % total);
-  const count = !query ? "" : total > 0 ? words.matches(at + 1, total, isMore) : words.noMatches;
+  const none = isMore ? words.noMatchesYet(READ) : words.noMatches;
+  const count = !query ? "" : total > 0 ? words.matches(at + 1, total, isMore) : none;
   /** From the search into the tree: to the match, or to where Tab would go. */
   const enter = () => {
     const drawn = drawnRows();
@@ -497,16 +518,18 @@ export const JsonViewer = forwardRef<HTMLDivElement, JsonViewerProps>(function J
     if (kind === "circular") return words.circular(placeName(node.value as string));
     const text = writtenValue(node);
     if (kind !== "text") return marked(text);
-    const isCut = isLong(node) && !full.has(node.id);
+    const isOpen = full.has(node.id);
+    const isCut = isLong(node) && !(isOpen && text.length <= LONGEST);
+    const most = isOpen ? LONGEST : maxStringLength;
     const quote = quotes ? '"' : "";
     // Escaped as in the file, or a text of several lines would look like several.
     // Of one that is cut the start will do, unless a match far behind it is to be shown.
-    const part = isCut && !query ? text.slice(0, maxStringLength + 100) : text;
+    const part = isCut && !query ? text.slice(0, most + 100) : text;
     const shown = quotes ? JSON.stringify(part).slice(1, -1) : part;
     return (
       <>
         {quote}
-        {marked(shown, isCut ? maxStringLength : undefined)}
+        {marked(shown, isCut ? most : undefined)}
         {quote}
         {isCut && (
           <span data-slot="json-viewer-length" className="text-muted-foreground">
@@ -545,9 +568,9 @@ export const JsonViewer = forwardRef<HTMLDivElement, JsonViewerProps>(function J
         data-slot="json-viewer-row"
         data-current={query && node === current ? "" : undefined}
         className={cn(
-          "group/row relative flex rounded-(--glowyx-radius-field,--theme(--radius-md)) [padding-inline-start:min(var(--glowyx-json-viewer-indent),40%)] hover:bg-foreground/4 focus-visible:z-1 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset pointer-coarse:py-2",
+          "group/row relative flex rounded-(--glowyx-radius-field,--theme(--radius-md)) [padding-inline-start:min(var(--glowyx-json-viewer-start),40%)] hover:bg-foreground/4 focus-visible:z-1 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset pointer-coarse:py-2",
           // A hairline for each level that it stands in, under the arrow of that level.
-          "before:pointer-events-none before:absolute before:inset-y-0 before:start-0 before:w-[min(var(--glowyx-json-viewer-indent),40%)] before:bg-[repeating-linear-gradient(to_right,transparent_0_calc(var(--glowyx-json-viewer-step)/2-1px),--theme(--color-border)_calc(var(--glowyx-json-viewer-step)/2-1px)_calc(var(--glowyx-json-viewer-step)/2),transparent_calc(var(--glowyx-json-viewer-step)/2)_var(--glowyx-json-viewer-step))]",
+          "before:pointer-events-none before:absolute before:inset-y-0 before:start-0 before:w-[min(var(--glowyx-json-viewer-start),40%)] before:bg-[repeating-linear-gradient(to_right,transparent_0_calc(var(--glowyx-json-viewer-step)/2-1px),--theme(--color-border)_calc(var(--glowyx-json-viewer-step)/2-1px)_calc(var(--glowyx-json-viewer-step)/2),transparent_calc(var(--glowyx-json-viewer-step)/2)_var(--glowyx-json-viewer-step))]",
           "data-current:bg-primary/10 forced-colors:data-current:outline-2 forced-colors:data-current:outline-[Highlight] forced-colors:data-current:-outline-offset-2",
           isActive && "cursor-(--glowyx-cursor-action,pointer)",
           copies !== "none" && "pe-8",
@@ -555,7 +578,7 @@ export const JsonViewer = forwardRef<HTMLDivElement, JsonViewerProps>(function J
         )}
         style={
           {
-            "--glowyx-json-viewer-indent": `calc(${level - 1} * var(--glowyx-json-viewer-step))`,
+            "--glowyx-json-viewer-start": `calc(${level - 1} * var(--glowyx-json-viewer-step))`,
             marginTop: item.gap || undefined,
           } as CSSProperties
         }
@@ -581,14 +604,21 @@ export const JsonViewer = forwardRef<HTMLDivElement, JsonViewerProps>(function J
             <>
               <span
                 data-slot="json-viewer-name"
-                className={node.isIndex ? "text-muted-foreground" : "font-medium"}
+                // By itself, or signs that turn the direction in a key would turn the value after it.
+                className={cn(
+                  "[unicode-bidi:isolate]",
+                  node.isIndex ? "text-muted-foreground" : "font-medium",
+                )}
               >
                 {node.isIndex || !node.name ? name : marked(name)}
               </span>
               {node.kind !== "part" && <span className={codeTokenClasses.punctuation}>: </span>}
             </>
           )}
-          <span data-slot="json-viewer-value" className={codeTokenClasses[tokens[node.kind]]}>
+          <span
+            data-slot="json-viewer-value"
+            className={cn("[unicode-bidi:isolate]", codeTokenClasses[tokens[node.kind]])}
+          >
             {draw(node)}
           </span>
           {word && (
@@ -688,7 +718,7 @@ export const JsonViewer = forwardRef<HTMLDivElement, JsonViewerProps>(function J
     "div",
     "json-viewer",
     cn(
-      "flex max-h-128 min-w-0 flex-col overflow-hidden",
+      "flex max-h-(--glowyx-json-viewer-max-height,--spacing(128)) min-w-0 flex-col overflow-hidden",
       surfaceClasses[surface],
       sizeClasses[size],
     ),

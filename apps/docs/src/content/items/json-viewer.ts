@@ -135,7 +135,7 @@ export default {
     {
       id: "large",
       title: "Large values",
-      text: "A line is made when somebody opens what it stands in, and of more than 200 lines only those near the view are in the page. A long list opens in parts, named by their first and last place. Open all stops at about 10,000 lines, a search at 1,000 matches or after 200,000 lines. It is 32rem high at most and then scrolls: pass another `max-h-` class for more or less.",
+      text: "A line is made when somebody opens what it stands in, and of more than 200 lines only those near the view are in the page. A long list opens in parts, named by their first and last place. Open all stops at about 10,000 lines, a search at 1,000 matches or after a million lines, and says so. It is 32rem high at most and then scrolls: pass another `max-h-` class for more or less. A text of five megabytes is read in a fraction of a second, but it is read where you draw it: load one that large only when somebody asks for it.",
     },
     {
       id: "paths",
@@ -145,7 +145,7 @@ export default {
     {
       id: "own-values",
       title: "Your own values",
-      text: "What `renderValue` gives is for the eyes. The search and what is copied go by the value itself, so take a secret out of the value rather than only drawing dots over it.",
+      text: "What `renderValue` gives is for the eyes. The search and what is copied go by the value itself, so take a secret out of the value rather than only drawing dots over it. Make a link only of an address that begins with https://, as the example does, or that `safeUrl` lets through: one with javascript: in front would run in your page.",
     },
   ],
   props: [{ component: "JsonViewer", rows, inherits: renderNote("div") }],
@@ -182,4 +182,23 @@ export default {
   accessibility:
     'A tree with one stop for Tab. Each line is called by what stands in it and by what that is: name: "Ana Silva", text. The colours tell that only to the eye. The search says how many matches there are and which line is the current one. Copying is announced. The copy button in a line isn\'t a stop of its own: Ctrl+C and the menu of the line do the same.',
   motion: "The arrow of a line turns. With reduced motion it is simply turned.",
+  variables: [
+    {
+      name: "--glowyx-json-viewer-indent",
+      default: "1rem",
+      description: "How far each level stands in.",
+      part: "json-viewer-row",
+    },
+    {
+      name: "--glowyx-json-viewer-max-height",
+      default: "32rem",
+      description: "How high it gets before it scrolls.",
+    },
+    {
+      name: "--glowyx-json-viewer-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-card, calc(var(--radius) * 1.25))",
+      description: "The corners of the card and of the tint.",
+    },
+  ],
 } as const satisfies Item;

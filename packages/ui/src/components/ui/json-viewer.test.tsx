@@ -238,6 +238,19 @@ describe("JsonViewer", () => {
     expect(lines()[1]).toContain("303 characters");
   });
 
+  it("never draws all of a text that is as long as a picture, and copies all of it", async () => {
+    const actions = user();
+    const picture = "QUJD".repeat(50_000);
+    draw({ value: { picture } });
+    await actions.click(row(/^picture/));
+    const drawn = lines()[1] ?? "";
+    expect(drawn.length).toBeGreaterThan(50_000);
+    expect(drawn.length).toBeLessThan(51_000);
+    expect(drawn).toContain("200,000 characters");
+    await actions.keyboard("{Control>}c{/Control}");
+    await waitFor(() => expect(clipboard === picture).toBe(true));
+  });
+
   it("writes a line break in a text as the file does, or as it is without quotes", () => {
     const { rerender } = draw({ value: ["a\n\u201cb\u201d"] });
     expect(lines()[1]).toBe('0: "a\\n\u201cb\u201d"');

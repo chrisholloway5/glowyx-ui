@@ -120,3 +120,54 @@ test("scrolls to where a long text breaks", { tag: "@engines" }, async ({ page }
   expect(await isInside(mark, text)).toBe(true);
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
 });
+
+test("forty levels stay readable at 320 px", { tag: "@engines" }, async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await open(page, "Deep");
+  await rows(page).first().focus();
+  await page.keyboard.press("End");
+  const last = row(page, 'end: "the bottom", text');
+  await expect(last).toBeFocused();
+  const line = await last.locator("[data-slot=json-viewer-line]").boundingBox();
+  expect(line?.width).toBeGreaterThan(100);
+  expect((line?.x ?? 0) + (line?.width ?? 0)).toBeLessThanOrEqual(320);
+  expect(await scroller(page).evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
+});
+
+test("shows what a stranger sent, and runs none of it", { tag: "@engines" }, async ({ page }) => {
+  await open(page, "Hostile");
+  await expect(row(page, 'site: "javascript:window.ran=1", text')).toBeVisible();
+  await expect(page.getByText("123456789012345678901234567890")).toBeVisible();
+  expect(await page.evaluate(() => "ran" in window)).toBe(false);
+  expect(await scroller(page).locator("a, img, script").count()).toBe(0);
+  // The colon stands behind the key, although a sign in the key turns what follows it.
+  const turned = rows(page).nth(3);
+  const [key, value] = await Promise.all(
+    ["name", "value"].map((part) =>
+      turned.locator(`[data-slot=json-viewer-${part}]`).boundingBox(),
+    ),
+  );
+  expect((key?.x ?? 0) + (key?.width ?? 0)).toBeLessThan(value?.x ?? 0);
+  const colon = await turned.locator("[data-slot=json-viewer-line]").evaluate((line) => {
+    const text = [...line.querySelectorAll("span")].find((one) => one.textContent === ": ");
+    return text?.getBoundingClientRect().left ?? 0;
+  });
+  expect(colon).toBeGreaterThanOrEqual((key?.x ?? 0) + (key?.width ?? 0) - 1);
+});
+
+test("reads and searches five megabytes", { tag: "@engines" }, async ({ page }) => {
+  await open(page, "Large");
+  await page.getByRole("button", { name: "Load", exact: true }).click();
+  await expect(page.locator("output")).toHaveText(/^\d{7}$/);
+  expect(Number(await page.locator("output").textContent())).toBeGreaterThan(5_000_000);
+  expect(await rows(page).count()).toBeLessThan(120);
+  const count = page.locator("[data-slot=json-viewer-count]");
+  await page.getByRole("searchbox").fill("p39999@");
+  await expect(count).toHaveText("1 of 1");
+  await expect(page.locator("[data-slot=json-viewer-row][data-current]")).toHaveAttribute(
+    "data-tree-row",
+    "[39999].email",
+  );
+  await page.getByRole("button", { name: "Load zeros" }).click();
+  await expect(count).toHaveText("No matches in the first 1,000,000 lines");
+});

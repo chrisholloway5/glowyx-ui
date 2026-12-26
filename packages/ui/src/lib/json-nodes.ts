@@ -58,21 +58,24 @@ export interface JsonFault {
 }
 
 const space = /[ \t\n\r]*/y;
-// Any sign from the space on, but a quote and a backslash, which has something after it.
-const signs = /(?:[ !#-[\]-\u{10ffff}]|\\(?:["\\/bfnrt]|u[\da-fA-F]{4}))*/uy;
-const string = new RegExp(`"${signs.source}"`, "uy");
+// Without a group around it: a browser remembers the way back out of each turn of one, and a picture of
+// five megabytes in one text would be too much for it.
+// eslint-disable-next-line -- a text in JSON holds no control sign, so they are what ends it
+// biome-ignore lint/suspicious/noControlCharactersInRegex: as said above
+const plainSigns = /[^"\\\u0000-\u001f]*/y;
+const escaped = /\\(?:["\\/bfnrt]|u[\da-fA-F]{4})/y;
 const number = /-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/y;
 const word = /true|false|null/y;
 const words: Readonly<Record<string, unknown>> = { true: true, false: false, null: null };
 
-/** Written this way also for `__proto__`, which would be no key with a plain `=`. */
-const put = (target: object, key: string, value: unknown) =>
-  Object.defineProperty(target, key, {
-    value,
-    enumerable: true,
-    writable: true,
-    configurable: true,
-  });
+/** Written this way for `__proto__`, which would be no key with a plain `=`. */
+function put(target: Record<string, unknown>, key: string, value: unknown) {
+  if (key !== "__proto__") target[key] = value;
+  else {
+    const own = { value, enumerable: true, writable: true, configurable: true };
+    Object.defineProperty(target, key, own);
+  }
+}
 
 /**
  * Reads JSON as `JSON.parse` does, but keeps the digits of every number, and says in every browser where
@@ -92,11 +95,33 @@ export function parseJson(text: string): { value: unknown } | { fault: JsonFault
       fault: { offset: at, line: before.length, column: (before.at(-1)?.length ?? 0) + 1 },
     };
   };
+  /** Goes to where the signs of a string end, and says whether all of them were plain. */
+  const passSigns = () => {
+    let isPlain = true;
+    take(plainSigns);
+    while (take(escaped) !== undefined) {
+      isPlain = false;
+      take(plainSigns);
+    }
+    return isPlain;
+  };
+  const readString = (): string | undefined => {
+    if (text[at] !== '"') return undefined;
+    const start = at;
+    at += 1;
+    const isPlain = passSigns();
+    if (text[at] !== '"') {
+      at = start;
+      return undefined;
+    }
+    at += 1;
+    return isPlain ? text.slice(start + 1, at - 1) : JSON.parse(text.slice(start, at));
+  };
   /** Goes as far into a string or a word as it is right, so that the fault is where it breaks. */
   const breaks = () => {
     if (text[at] === '"') {
       at += 1;
-      take(signs);
+      passSigns();
     } else if (text[at] === "-") at += 1;
     else {
       const start = Object.keys(words).find((one) => one[0] === text[at]) ?? "";
@@ -108,7 +133,7 @@ export function parseJson(text: string): { value: unknown } | { fault: JsonFault
   };
 
   /** The lists and objects that are open. */
-  const open: { target: unknown[] | object; key: string }[] = [];
+  const open: { target: unknown[] | Record<string, unknown>; key: string }[] = [];
   let result: unknown;
   const settle = (value: unknown) => {
     const inner = open.at(-1);
@@ -118,9 +143,9 @@ export function parseJson(text: string): { value: unknown } | { fault: JsonFault
   };
   /** Reads `"key":`, and says whether it is there. */
   const readKey = (inner: { key: string }) => {
-    const key = take(string);
+    const key = readString();
     if (key === undefined) return false;
-    inner.key = JSON.parse(key);
+    inner.key = key;
     take(space);
     if (text[at] !== ":") return false;
     at += 1;
@@ -145,14 +170,15 @@ export function parseJson(text: string): { value: unknown } | { fault: JsonFault
         continue;
       }
     } else {
-      const quoted = take(string);
-      const digits = quoted === undefined ? take(number) : undefined;
-      const named = quoted ?? digits ?? take(word);
-      if (named === undefined) return breaks();
-      if (quoted !== undefined) settle(JSON.parse(quoted));
+      const string = readString();
+      const digits = string === undefined ? take(number) : undefined;
+      const named = string === undefined && digits === undefined ? take(word) : undefined;
+      if (string !== undefined) settle(string);
       else if (digits !== undefined) {
-        settle(String(Number(digits)) === digits ? Number(digits) : new JsonNumber(digits));
-      } else settle(words[named]);
+        const read = Number(digits);
+        settle(String(read) === digits ? read : new JsonNumber(digits));
+      } else if (named !== undefined) settle(words[named]);
+      else return breaks();
     }
     // A value has ended. What it stands in goes on with a comma, or ends too.
     for (;;) {
@@ -364,41 +390,76 @@ export function writtenValue({ value, kind }: JsonNode): string {
 
 // ---- Copying.
 
-/** The value as JSON, indented by two. What JSON doesn't know is written as a text, or left out as `JSON.stringify` does. */
+/** Deeper than so many levels the lines stand in no further: the spaces alone would fill the memory. */
+const DEEPEST = 200;
+
+/** What is written for a value that holds no others, and undefined for what JSON leaves out. */
+function plainText(item: unknown, kind: JsonKind): string | undefined {
+  if (item instanceof JsonNumber) return item.text;
+  if (typeof item === "bigint") return String(item);
+  if (kind === "function" || item === undefined || typeof item === "symbol") return undefined;
+  if (kind === "date")
+    return Number.isNaN((item as Date).getTime()) ? "null" : JSON.stringify(item);
+  if (kind === "other") return JSON.stringify(writtenValue({ value: item, kind } as JsonNode));
+  return JSON.stringify(item);
+}
+
+/**
+ * The value as JSON, indented by two. What JSON doesn't know is written as a text, or left out as
+ * `JSON.stringify` does. Like `parseJson` it doesn't call itself.
+ */
 export function jsonText(value: unknown): string {
-  const above: unknown[] = [];
-  function write(item: unknown, indent: string): string | undefined {
-    if (item instanceof JsonNumber) return item.text;
-    if (typeof item === "bigint") return String(item);
+  /** What is being written, from the outside in. */
+  const open: {
+    item: unknown;
+    entries: Iterator<[unknown, unknown]>;
+    isList: boolean;
+    count: number;
+  }[] = [];
+  const above = new Set<unknown>();
+  let text = "";
+  /** Writes a value, or its first bracket, and says whether there was something to write. */
+  const begin = (item: unknown, before: string): boolean => {
     const kind = kindOf(item);
-    if (kind === "function" || item === undefined || typeof item === "symbol") return undefined;
-    if (kind === "date")
-      return Number.isNaN((item as Date).getTime()) ? "null" : JSON.stringify(item);
-    if (kind === "other") {
-      return JSON.stringify(writtenValue({ value: item, kind } as JsonNode));
+    if (kind !== "object" && kind !== "list") {
+      const own = plainText(item, kind);
+      if (own !== undefined) text += before + own;
+      return own !== undefined;
     }
-    if (kind !== "object" && kind !== "list") return JSON.stringify(item);
-    if (above.includes(item)) return '"[circular]"';
-    above.push(item);
-    const inner = `${indent}  `;
-    let lines: string[];
-    if (kind === "list") {
-      const list = Array.from(item as Iterable<unknown>);
-      lines = list.map((one) => write(one, inner) ?? "null");
-    } else {
-      const entries: Iterable<[unknown, unknown]> =
-        item instanceof Map
+    if (above.has(item)) text += `${before}"[circular]"`;
+    else {
+      const isList = kind === "list";
+      const entries: Iterable<[unknown, unknown]> = isList
+        ? Array.from(item as Iterable<unknown>, (one): [unknown, unknown] => [null, one])
+        : item instanceof Map
           ? item
           : Object.keys(item as object).map((key) => [key, read(item as object, key)]);
-      lines = Array.from(entries).flatMap(([key, one]) => {
-        const text = write(one, inner);
-        return text === undefined ? [] : [`${JSON.stringify(String(key))}: ${text}`];
-      });
+      text += before + (isList ? "[" : "{");
+      above.add(item);
+      open.push({ item, entries: entries[Symbol.iterator](), isList, count: 0 });
     }
-    above.pop();
-    const [first, last] = kind === "list" ? "[]" : "{}";
-    if (lines.length === 0) return `${first}${last}`;
-    return `${first}\n${inner}${lines.join(`,\n${inner}`)}\n${indent}${last}`;
+    return true;
+  };
+  const line = () => `\n${"  ".repeat(Math.min(open.length, DEEPEST))}`;
+
+  if (!begin(value, "")) return String(value);
+  for (let inner = open.at(-1); inner; inner = open.at(-1)) {
+    const { item, entries, isList, count } = inner;
+    const next = entries.next();
+    if (next.done) {
+      open.pop();
+      above.delete(item);
+      if (count > 0) text += line();
+      text += isList ? "]" : "}";
+      continue;
+    }
+    const [key, one] = next.value;
+    const before = `${count > 0 ? "," : ""}${line()}${isList ? "" : `${JSON.stringify(String(key))}: `}`;
+    if (begin(one, before)) inner.count += 1;
+    else if (isList) {
+      text += `${before}null`;
+      inner.count += 1;
+    }
   }
-  return write(value, "") ?? String(value);
+  return text;
 }

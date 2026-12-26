@@ -81,8 +81,16 @@ describe("parseJson", () => {
     }
   });
 
-  it("reads twenty thousand lists in each other", () => {
-    expect(faultOf("[".repeat(20_000) + "]".repeat(20_000))).toBeNull();
+  it("reads twenty thousand lists in each other, and writes them again", () => {
+    const text = "[".repeat(20_000) + "]".repeat(20_000);
+    expect(faultOf(text)).toBeNull();
+    expect(jsonText(parsed(text)).replace(/\s/g, "")).toBe(text);
+  });
+
+  it("reads a text as long as a picture, plain or full of line breaks", () => {
+    for (const long of ["A".repeat(5_000_000), 'é\n"'.repeat(1_000_000)]) {
+      expect((parsed(JSON.stringify([long])) as string[])[0] === long).toBe(true);
+    }
   });
 });
 
