@@ -267,7 +267,11 @@ export function SiteHeaderPublication({
         <div className="flex min-h-14 flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2">
           {/* A phone has room for the day and not for its name. */}
           {day && date && (
-            <time dateTime={date} className="text-muted-foreground text-sm tabular-nums">
+            <time
+              dateTime={date}
+              className="text-muted-foreground text-sm tabular-nums"
+              suppressHydrationWarning
+            >
               {day}
             </time>
           )}

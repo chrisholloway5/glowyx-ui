@@ -108,7 +108,11 @@ export function BlogMagazine({
     const clock = clockOf(moment, timeZone);
     const isThisYear = day.slice(0, 4) === today.slice(0, 4);
     return (
-      <time dir="auto" dateTime={clock && day === today ? `${day}T${clock}` : day}>
+      <time
+        dir="auto"
+        dateTime={clock && day === today ? `${day}T${clock}` : day}
+        suppressHydrationWarning
+      >
         {clock && day === today
           ? formatTimeOfDay(clock, { locale })
           : formatArticleDate(moment, {

@@ -186,6 +186,7 @@ export function SiteFooterPublication({
                   <time
                     dateTime={piece.published}
                     className="col-start-1 row-start-1 text-muted-foreground text-sm tabular-nums"
+                    suppressHydrationWarning
                   >
                     {day(piece.published)}
                   </time>
@@ -226,7 +227,10 @@ export function SiteFooterPublication({
       {correction && (
         <p className="border-border border-t py-4 text-pretty text-muted-foreground text-sm/6">
           <strong className="font-medium text-foreground">
-            {labels.putRight}, <time dateTime={correction.date}>{day(correction.date)}</time>
+            {labels.putRight},{" "}
+            <time dateTime={correction.date} suppressHydrationWarning>
+              {day(correction.date)}
+            </time>
           </strong>{" "}
           {correction.text}
           {correction.link && (
