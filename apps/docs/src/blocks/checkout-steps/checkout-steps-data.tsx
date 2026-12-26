@@ -264,6 +264,11 @@ export const labels = {
   },
   methods: { name: "How you pay" },
   methodMissing: "Choose how you pay.",
+  /** The shops and the ways to pay come after the page. This is for a network that is gone by then. */
+  choiceLost: "This part of the page couldn't be loaded. What you entered is still there.",
+  again: "Try again",
+  /** For somebody who goes on before they are there. */
+  notYet: "One moment, there is still something to choose here.",
   /** The grey fields that stand for those of your payment provider. */
   card: ["Card number", "Valid until", "Security code"],
   /** The last step says all of it again. */
