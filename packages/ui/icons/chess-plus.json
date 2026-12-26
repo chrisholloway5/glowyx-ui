@@ -1,0 +1,7 @@
+{
+  "id": "chess-plus",
+  "title": "Chess piece with plus",
+  "category": "games",
+  "tags": ["add chess", "new chess", "create chess", "extra chess", "add strategy", "new strategy"],
+  "shapes": [{ "part": "chess" }, { "part": "badge-plus" }]
+}

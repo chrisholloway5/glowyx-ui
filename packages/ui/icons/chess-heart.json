@@ -1,0 +1,14 @@
+{
+  "id": "chess-heart",
+  "title": "Chess piece with heart",
+  "category": "games",
+  "tags": [
+    "loved chess",
+    "liked chess",
+    "chess wishlist",
+    "health chess",
+    "loved strategy",
+    "liked strategy"
+  ],
+  "shapes": [{ "part": "chess" }, { "part": "badge-heart" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "chess-x",
+  "title": "Chess piece with cross",
+  "category": "games",
+  "tags": [
+    "delete chess",
+    "cancel chess",
+    "chess failed",
+    "close chess",
+    "delete strategy",
+    "cancel strategy"
+  ],
+  "shapes": [{ "part": "chess" }, { "part": "badge-cross" }]
+}
