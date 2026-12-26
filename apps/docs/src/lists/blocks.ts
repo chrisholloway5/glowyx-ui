@@ -18,6 +18,10 @@ export const blocks = {
     import("../blocks/features-rows/features-rows.tsx").then((file) => ({
       default: file.FeaturesRows,
     })),
+  "features-split": () =>
+    import("../blocks/features-split/features-split.tsx").then((file) => ({
+      default: file.FeaturesSplit,
+    })),
   "features-tabs": () =>
     import("../blocks/features-tabs/features-tabs.tsx").then((file) => ({
       default: file.FeaturesTabs,

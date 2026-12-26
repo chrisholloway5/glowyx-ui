@@ -332,6 +332,7 @@ import expandingCardFlightItem from "../content/items/expanding-card-flight.ts";
 import expandingPanelsItem from "../content/items/expanding-panels.ts";
 import favoriteIconsItem from "../content/items/favorite-icons.ts";
 import featuresRowsItem from "../content/items/features-rows.ts";
+import featuresSplitItem from "../content/items/features-split.ts";
 import featuresTabsItem from "../content/items/features-tabs.ts";
 import feedItem from "../content/items/feed.ts";
 import feedXmlItem from "../content/items/feed-xml.ts";
@@ -1750,6 +1751,7 @@ export const items = listOf(
   wishlistButtonItem,
   ctaBarItem,
   ctaCenteredItem,
+  featuresSplitItem,
   featuresRowsItem,
   featuresTabsItem,
   heroScreenBelowItem,

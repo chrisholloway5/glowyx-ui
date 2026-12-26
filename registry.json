@@ -6273,6 +6273,22 @@
       ]
     },
     {
+      "name": "features-split",
+      "type": "registry:block",
+      "title": "Feature Beside a Picture",
+      "description": "One benefit told in full: the words and a checklist beside a large picture.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/features-split/features-split.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/features-split/features-split-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "features-rows",
       "type": "registry:block",
       "title": "Features in Rows",
