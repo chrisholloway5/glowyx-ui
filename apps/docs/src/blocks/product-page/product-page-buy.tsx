@@ -17,11 +17,6 @@ import {
   BuyBoxRating,
   BuyBoxStock,
   buttonVariants,
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
   ImageGallery,
   type ImageGalleryItem,
   ImageGalleryStage,
@@ -39,10 +34,10 @@ import {
   ShopPicture,
   type ShopProduct,
   type ShopVariant,
-  SizeGuide,
   StickyBuyBar,
   useAddressState,
   useBuyBox,
+  useSteadyPending,
   VariantOption,
 } from "glowyx-ui";
 import { type ReactNode, type RefObject, useMemo, useRef, useState } from "react";
@@ -62,6 +57,7 @@ import {
   timeZone as ourTimeZone,
   type ProductPageSizes,
 } from "./product-page-data";
+import type { ProductPageGuide, ProductPageGuideProps } from "./product-page-sizes";
 
 type Labels = typeof ourLabels;
 /** Some of the words, also within a group of them. */
@@ -172,43 +168,49 @@ function Bar({ target, photo, labels }: BarProps) {
   );
 }
 
-interface GuideProps {
-  guide: ProductPageSizes;
-  name: string;
-  value: string | undefined;
-  /** The sizes that there are of what is chosen besides. */
-  available: readonly string[];
-  onChoose: (size: string) => void;
-  locale: string;
-  labels: Labels;
-}
+type GuideProps = Omit<ProductPageGuideProps, "open" | "onOpenChange" | "opener">;
 
-/** The table of sizes. A press on one of them chooses it, and closes the table. */
-function Guide({ guide, name, value, available, onChoose, locale, labels }: GuideProps) {
+/** The way to the table of sizes. Most people know their size, so the table comes with the first press. */
+function Guide(props: GuideProps) {
+  const { labels } = props;
+  const [Table, setTable] = useState<typeof ProductPageGuide | null>(null);
   const [open, setOpen] = useState(false);
+  const [state, setState] = useState<"rest" | "loading" | "lost">("rest");
+  const isSlow = useSteadyPending(state === "loading");
+  const opener = useRef<HTMLButtonElement>(null);
+  const press = async () => {
+    if (Table) return setOpen(true);
+    if (state === "loading") return;
+    setState("loading");
+    try {
+      const loaded = await import("./product-page-sizes");
+      setTable(() => loaded.ProductPageGuide);
+      setState("rest");
+      setOpen(true);
+    } catch {
+      // As without a network. The next press tries again.
+      setState("lost");
+    }
+  };
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<Button variant="link" size="sm" className="h-6 px-0" />}>
+    <>
+      <Button
+        ref={opener}
+        variant="link"
+        size="sm"
+        className="h-6 px-0"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        loading={isSlow}
+        onClick={press}
+      >
         {labels.guide}
-      </DialogTrigger>
-      <DialogContent closeLabel={labels.close}>
-        <DialogHeader>
-          <DialogTitle>{labels.guideTitle(name)}</DialogTitle>
-        </DialogHeader>
-        <SizeGuide
-          sizes={guide.sizes}
-          measures={guide.measures}
-          value={value ?? null}
-          available={available}
-          onValueChange={(size) => {
-            onChoose(size);
-            setOpen(false);
-          }}
-          locale={locale}
-          labels={labels.sizes}
-        />
-      </DialogContent>
-    </Dialog>
+      </Button>
+      <InlineMessage tone="error" live="polite" className="basis-full empty:hidden">
+        {state === "lost" ? labels.guideLost : null}
+      </InlineMessage>
+      {Table && <Table {...props} open={open} onOpenChange={setOpen} opener={opener} />}
+    </>
   );
 }
 
