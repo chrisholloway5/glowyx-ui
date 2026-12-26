@@ -1,5 +1,3 @@
-import { cn } from "cn";
-import { buttonVariants } from "glowyx-ui";
 import type { Metadata } from "next";
 import { MissingAddress } from "../site/missing-address";
 import { PageHeader } from "../site/prose";
@@ -11,10 +9,10 @@ export const metadata: Metadata = {
   description: "There is no page at this address.",
 };
 
-/** On a small screen with large text a button is higher rather than wider than its place. */
-const WRAPS = "h-auto min-h-9 max-w-full whitespace-normal text-center py-1";
-
-/** The page for any address that isn't there: the export's 404.html, which GitHub Pages serves. */
+/**
+ * The page for any address that isn't there: the export's 404.html, which GitHub Pages serves. Next.js
+ * puts it into the data of every page as well, so it is to stay small.
+ */
 export default function NotFound() {
   return (
     <>
@@ -29,13 +27,10 @@ export default function NotFound() {
             The page may have moved, or the link may be mistyped.
           </PageHeader>
           <div className="flex flex-wrap gap-3">
-            <SiteLink href="/docs/components/" className={cn(buttonVariants(), WRAPS)}>
+            <SiteLink href="/docs/components/" className="look-door">
               All components
             </SiteLink>
-            <SiteLink
-              href="/docs/getting-started/"
-              className={cn(buttonVariants({ variant: "outline" }), WRAPS)}
-            >
+            <SiteLink href="/docs/getting-started/" className="look-other-door">
               Getting started
             </SiteLink>
           </div>
