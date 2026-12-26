@@ -73,7 +73,7 @@ export interface LegalPoint {
   part: string;
 }
 export const summary: readonly LegalPoint[] = [
-  { text: "What you write in Loomferry stays yours.", part: "content" },
+  { text: "What you write in Loomferry stays yours.", part: "your-texts" },
   {
     text: "You pay for a month or a year ahead, and can stop before the next one.",
     part: "paying",
@@ -129,7 +129,7 @@ export const parts: readonly LegalPart[] = [
     ],
   },
   {
-    id: "content",
+    id: "your-texts",
     title: "What you write",
     note: "Your plans are yours. We may only do with them what is needed to show them to you and your team.",
     clauses: [
