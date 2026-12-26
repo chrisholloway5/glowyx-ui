@@ -126,6 +126,11 @@ export default {
       text: "The privacy notice is a sample for a magazine that doesn't exist, and no legal advice. Put your own into `content/privacy.tsx`, and have a lawyer read it.",
     },
   ],
+  size: {
+    limit: 385_000,
+    styles: 95_000,
+    why: "An article is the heaviest page: its contents follow the reader, its notes open beside the line, and each of its headings can be sent to somebody. The bar above has a sheet for a phone, and a menu for the subjects without room. The eleven kinds of pages use some seventy pieces, whose styles are one file.",
+  },
   accessibility:
     "Each page has one h1 and a title of its own, and begins with a link to its content. A picture has words for whoever doesn't see it, and the build stops where they are missing. What the water covers in a title is still text of enough contrast.",
 } as const satisfies Item;
