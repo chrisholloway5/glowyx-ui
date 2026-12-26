@@ -44,7 +44,7 @@ const props: PropDocs<TransactionListOwnProps> = {
     type: '"none" | "sum" | "balance"',
     default: '"none"',
     description:
-      "What the heading says at its end: what the day moved, or what was left after it. A day with two currencies says nothing.",
+      "What the heading says at its end: what the day moved, or what was left after it. A day with two currencies says nothing, nor does the sum of the oldest one while hasMore.",
   },
   showTime: {
     type: "boolean",
@@ -137,7 +137,8 @@ const item: PropDocs<TransactionItem> = {
   status: {
     type: '"done" | "pending" | "declined" | "returned"',
     default: '"done"',
-    description: "How far it has come. Pending and declined ones count in no sum.",
+    description:
+      "How far it has come. Pending and declined ones count in no sum. A returned one does: it is the money that came back.",
   },
   original: {
     type: "{ amount, currency }",
@@ -285,12 +286,12 @@ export default {
     {
       id: "sums",
       title: "What counts in a sum",
-      text: "What is pending or declined has moved no money, so it isn't in the sum, and the heading says when some are pending. A day with two currencies has no sum. When only a part of a day is loaded, its sum grows with Load more: load whole days, or leave `groupTotal` out.",
+      text: "What is pending or declined has moved no money, so it isn't in the sum, and the heading says when some are pending. A day with two currencies has no sum, and neither has the oldest day while `hasMore`: a part of it may not be there yet. A balance is that of the latest payment, and stays away when that one has none.",
     },
     {
       id: "days",
       title: "Whose day it was",
-      text: "A payment at half past eleven in the evening in New York is one of the next day in London. Pass the account's `timeZone`, so that the list, the statement and the mail have the same day. A plain day such as `2026-12-24` stays as it is.",
+      text: "A payment at half past eleven in the evening in New York is one of the next day in London. Pass the account's `timeZone`, so that the list, the statement and the mail have the same day. A plain day such as `2026-12-24` stays as it is, and what is on it keeps your order: the latest first. A list that runs from old to new is turned round.",
     },
     {
       id: "returned",

@@ -179,6 +179,27 @@ describe("TransactionList", () => {
     expect(screen.getByText("Balance minus €12.00")).toBeInTheDocument();
   });
 
+  it("has no sum for the oldest day while a part of it may not be loaded", () => {
+    const lost = { ...tram, id: "lost", at: "soon" };
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const paid = { ...bakery, status: "done" as const };
+    const shown = (props: TransactionListProps) => {
+      const { container, unmount } = render(
+        <List items={[paid, salary, tram, lost]} onLoadMore={async () => {}} {...props} />,
+      );
+      const found = totals(container);
+      unmount();
+      return found;
+    };
+    expect(shown({ groupTotal: "sum" })).toEqual(["−€4.80", "+€2,476.80", "−€3.20"]);
+    expect(shown({ groupTotal: "sum", hasMore: true })).toEqual(["−€4.80", "−€3.20"]);
+    expect(shown({ groupTotal: "sum", hasMore: true, group: "month" })).toEqual(["−€3.20"]);
+    // What was left in the evening doesn't change with what is older.
+    const items = [paid, { ...salary, balance: 2500 }];
+    expect(shown({ groupTotal: "balance", hasMore: true, items })).toEqual(["Balance €2,500.00"]);
+    warn.mockRestore();
+  });
+
   it("writes each currency and each language its own way", () => {
     const yen = { ...tram, amount: -500, currency: "JPY" };
     const { container, rerender } = render(<List items={[yen]} locale="ja-JP" />);
@@ -357,6 +378,27 @@ describe("its other states", () => {
     expect(day().className).toContain("content-visibility:auto");
     rerender(<List items={many.slice(1)} />);
     expect(day().className).not.toContain("content-visibility");
+  });
+
+  it("takes over what a server of another age wrote, without a word", async () => {
+    const page = (
+      <List
+        items={[bakery, { ...tram, original: { amount: 550, currency: "JPY" } }]}
+        now="2026-12-24T12:00:00Z"
+        group="none"
+        showTime
+        onItemClick={() => {}}
+      />
+    );
+    const root = document.createElement("div");
+    root.innerHTML = renderToString(page).replaceAll("€", "EUR ").replaceAll(" Dec", " Dec.");
+    const onRecoverableError = vi.fn();
+    const button = root.querySelector("button");
+    await act(async () => {
+      hydrateRoot(root, page, { onRecoverableError });
+    });
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    expect(root.querySelector("button")).toBe(button);
   });
 
   it("is the same on the server and in the browser, and knows today from the server's clock", async () => {

@@ -186,16 +186,26 @@ function Figure({
   const { dir } = useLook("Transaction");
   return (
     // In an Arabic page the minus of an English amount would move to its other end.
-    <span data-slot={slot} dir={dir} className={cn("wrap-anywhere tabular-nums", className)}>
+    <span
+      data-slot={slot}
+      dir={dir}
+      className={cn("wrap-anywhere tabular-nums", className)}
+      // The same words in every browser's data can't be promised, here and below.
+      suppressHydrationWarning
+    >
       {seen === read ? (
         seen
       ) : (
         <>
           {/* Not selected, or both would be copied. */}
-          <span data-slot="transaction-read" className="sr-only select-none">
+          <span
+            data-slot="transaction-read"
+            className="sr-only select-none"
+            suppressHydrationWarning
+          >
             {read}
           </span>
-          <span data-slot="transaction-seen" aria-hidden="true">
+          <span data-slot="transaction-seen" aria-hidden="true" suppressHydrationWarning>
             {seen}
           </span>
         </>
@@ -302,7 +312,12 @@ export const Transaction = forwardRef<HTMLElement, TransactionProps>(function Tr
     parts.push({
       key: "time",
       node: (
-        <time data-slot="transaction-time" dateTime={machine} dir={look.dir}>
+        <time
+          data-slot="transaction-time"
+          dateTime={machine}
+          dir={look.dir}
+          suppressHydrationWarning
+        >
           {stamps.join(", ")}
         </time>
       ),
@@ -361,6 +376,7 @@ export const Transaction = forwardRef<HTMLElement, TransactionProps>(function Tr
       <ItemContent>
         <ItemTitle
           aria-label={said}
+          suppressHydrationWarning
           render={href !== undefined ? renderLink?.({ href }) : undefined}
           // Nothing opens that would show the whole of it, so all of it stands here.
           className={isPressed ? undefined : "text-clip"}
@@ -532,7 +548,7 @@ export interface TransactionListOwnProps
   group?: Group | undefined;
   /**
    * What the heading says at its end: what the day moved, or what was left after it. A day with two
-   * currencies says nothing. Default `"none"`.
+   * currencies says nothing, nor does the sum of the oldest one while `hasMore`. Default `"none"`.
    */
   groupTotal?: "none" | "sum" | "balance" | undefined;
   /** Lines between the rows, or a card for each day. Default `"plain"`. */
@@ -656,6 +672,8 @@ export const TransactionList = forwardRef<HTMLElement, TransactionListProps>(
       () => groupTransactions(items, { timeZone, group }),
       [items, timeZone, group],
     );
+    /** The day that older ones may still be loaded into. Its sum would be wrong until then. */
+    const unfinished = hasMore && groupTotal === "sum" && groups.filter(({ date }) => date).at(-1);
     const ids = useMemo(() => groups.flatMap(({ items }) => items.map(({ id }) => id)), [groups]);
     useWayOn(root, ids);
 
@@ -709,8 +727,9 @@ export const TransactionList = forwardRef<HTMLElement, TransactionListProps>(
           <LookContext.Provider value={look}>
             {isOwn && children}
             {!isOwn &&
-              groups.map(({ date, items: rows }) =>
-                group === "none" ? (
+              groups.map((one) => {
+                const { date, items: rows } = one;
+                return group === "none" ? (
                   <ItemList key="all" variant={variant === "card" ? "card" : "lines"} size={size}>
                     {rows.map(draw)}
                   </ItemList>
@@ -718,7 +737,7 @@ export const TransactionList = forwardRef<HTMLElement, TransactionListProps>(
                   <TransactionListDay
                     key={date ?? "none"}
                     date={date}
-                    total={totalText(rows)}
+                    total={one === unfinished ? null : totalText(rows)}
                     {...(items.length > MANY && {
                       className: "[content-visibility:auto] print:[content-visibility:visible]",
                       // What its rows will take, so that the scrollbar is right before they are drawn.
@@ -729,8 +748,8 @@ export const TransactionList = forwardRef<HTMLElement, TransactionListProps>(
                   >
                     {rows.map(draw)}
                   </TransactionListDay>
-                ),
-              )}
+                );
+              })}
             {isEmpty && loading && (
               <TransactionListSkeleton variant={variant} size={size} label={labels?.loading} />
             )}

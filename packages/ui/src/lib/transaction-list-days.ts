@@ -3,7 +3,10 @@ import { type MoneyAmount, sumMoney } from "./money.js";
 import { groupByDay } from "./relative-format.js";
 import { epochOf, type InstantLike, type TimeZoneId } from "./time-zone.js";
 
-/** How far a payment has come. A pending or declined one hasn't moved any money. */
+/**
+ * How far a payment has come. A pending or declined one hasn't moved any money. A returned one is the
+ * money that came back, as an entry of its own beside the first.
+ */
 export type TransactionStatus = "done" | "pending" | "declined" | "returned";
 
 /** What the sums and the order of a list depend on. */
@@ -36,16 +39,21 @@ export interface GroupTransactionsOptions {
 export const isBooked = ({ status = "done" }: Pick<TransactionFigures, "status">) =>
   status === "done" || status === "returned";
 
-/** The newest day first, in it what is pending, and then the latest. What is equal keeps its order. */
+/**
+ * The newest day first, in it what is pending, and then the latest. What is equal keeps its order, or is
+ * turned round with the rest when the whole list runs from old to new.
+ */
 export function groupTransactions<Item extends TransactionFigures>(
   items: readonly Item[],
   { timeZone, group }: GroupTransactionsOptions,
 ): TransactionGroup<Item>[] {
   const days = groupByDay(items, ({ at }) => at, { timeZone, order: "descending" });
+  const place = (day = days[0]) => items.indexOf(day?.items[0] as Item);
+  const isRising = place() > place(days.filter(({ date }) => date).at(-1));
   const groups: TransactionGroup<Item>[] = [];
   for (const { date, items } of days) {
     // One with only a day has no place among the hours: it comes after them.
-    const sorted = items
+    const sorted = (isRising ? [...items].reverse() : items)
       .map((item) => ({
         item,
         waits: item.status === "pending" ? 1 : 0,
@@ -70,7 +78,8 @@ export interface TransactionTotal {
 
 /**
  * What a group moved, or what was left after it. `null` when nothing in it is booked, when it has more
- * than one currency, or when one of its amounts can't be read: no figure rather than a wrong one.
+ * than one currency, when one of its amounts can't be read, or when the latest doesn't say what was left:
+ * no figure rather than a wrong one.
  */
 export function totalOf(
   items: readonly TransactionFigures[],
@@ -84,7 +93,7 @@ export function totalOf(
   const pending = items.filter(({ status }) => status === "pending").length;
   if (kind === "balance") {
     // They stand with the latest first.
-    const amount = booked.find(({ balance }) => balance !== undefined)?.balance;
+    const amount = booked[0]?.balance;
     return amount === undefined ? null : { amount, currency: code, pending };
   }
   try {

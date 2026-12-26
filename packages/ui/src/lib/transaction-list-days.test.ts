@@ -43,8 +43,8 @@ describe("groupTransactions", () => {
 
   it("puts the newest first, whatever the order given, and keeps that of the same moment", () => {
     const items = [
-      row("a", "2026-12-23T08:00:00Z"),
       row("b", "2026-12-24T08:00:00Z"),
+      row("a", "2026-12-23T08:00:00Z"),
       row("c", "2026-12-24T09:00:00Z"),
       row("d", "2026-12-24T08:00:00Z"),
     ];
@@ -87,6 +87,22 @@ describe("groupTransactions", () => {
     ];
     expect(shape(items)).toEqual([["2026-12-24", "hour day other"]]);
     expect(shape(items, "Pacific/Kiritimati")).toEqual([["2026-12-24", "hour day other"]]);
+  });
+
+  it("turns a day without hours round when the whole list runs from old to new", () => {
+    const items = [
+      row("fee", "2026-12-01"),
+      row("roof", "2026-12-03"),
+      row("water", "2026-12-03"),
+      row("print", "2026-12-03"),
+    ];
+    expect(shape(items)).toEqual([
+      ["2026-12-03", "print water roof"],
+      ["2026-12-01", "fee"],
+    ]);
+    expect(shape([...items].reverse())).toEqual(shape(items));
+    // One day alone doesn't say which way it runs.
+    expect(shape(items.slice(1))).toEqual([["2026-12-03", "roof water print"]]);
   });
 
   it("keeps one whose moment can't be read, at the end", () => {
@@ -144,15 +160,19 @@ describe("totalOf", () => {
   it("has what was left after the latest that is booked", () => {
     const items = [
       row("c", 3, -5, { status: "pending", balance: "1.00" }),
-      row("b", 2, -5),
+      row("b", 2, -5, { balance: "90.00" }),
       row("a", 1, -5, { balance: "95.00" }),
     ];
     expect(totalOf(items, "balance", "EUR")).toEqual({
-      amount: "95.00",
+      amount: "90.00",
       currency: "EUR",
       pending: 1,
     });
-    expect(totalOf(items.slice(1, 2), "balance", "EUR")).toBeNull();
+  });
+
+  it("has no balance when the latest doesn't say it, rather than an older one", () => {
+    const items = [row("b", 2, -5), row("a", 1, -5, { balance: "95.00" })];
+    expect(totalOf(items, "balance", "EUR")).toBeNull();
   });
 
   it("has none when an amount can't be read", () => {
