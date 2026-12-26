@@ -1,0 +1,7 @@
+{
+  "id": "faucet-plus",
+  "title": "Faucet with plus",
+  "category": "bathroom",
+  "tags": ["add tap", "new tap", "create tap", "extra tap", "add water tap", "new water tap"],
+  "shapes": [{ "part": "faucet-beside" }, { "part": "badge-plus" }]
+}
