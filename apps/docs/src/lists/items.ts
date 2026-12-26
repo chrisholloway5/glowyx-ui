@@ -60,6 +60,7 @@ import arcPathItem from "../content/items/arc-path.ts";
 import areaChartItem from "../content/items/area-chart.ts";
 import articleDataItem from "../content/items/article-data.ts";
 import articleEndItem from "../content/items/article-end.ts";
+import articleHeaderItem from "../content/items/article-header.ts";
 import articlePartsItem from "../content/items/article-parts.ts";
 import artifactItem from "../content/items/artifact.ts";
 import askSelectionItem from "../content/items/ask-selection.ts";
@@ -1364,6 +1365,7 @@ import questionListItem from "../content/items/question-list.ts";
 import questionListTextItem from "../content/items/question-list-text.ts";
 import questionMatrixItem from "../content/items/question-matrix.ts";
 import questionsAccordionItem from "../content/items/questions-accordion.ts";
+import questionsSplitItem from "../content/items/questions-split.ts";
 import quickExitItem from "../content/items/quick-exit.ts";
 import quotePartsItem from "../content/items/quote-parts.ts";
 import radarChartItem from "../content/items/radar-chart.ts";
@@ -1490,9 +1492,12 @@ import signaturePictureItem from "../content/items/signature-picture.ts";
 import signupFormItem from "../content/items/signup-form.ts";
 import siteFooterItem from "../content/items/site-footer.ts";
 import siteFooterColumnsItem from "../content/items/site-footer-columns.ts";
+import siteFooterDirectoryItem from "../content/items/site-footer-directory.ts";
 import siteFooterEmailItem from "../content/items/site-footer-email.ts";
+import siteFooterSimpleItem from "../content/items/site-footer-simple.ts";
 import siteHeaderFloatingItem from "../content/items/site-header-floating.ts";
 import siteHeaderMenusItem from "../content/items/site-header-menus.ts";
+import siteHeaderSimpleItem from "../content/items/site-header-simple.ts";
 import sitePageItem from "../content/items/site-page.ts";
 import sizeGuideItem from "../content/items/size-guide.ts";
 import sizeGuideMeasuresItem from "../content/items/size-guide-measures.ts";
@@ -1575,6 +1580,7 @@ import taskTrayItem from "../content/items/task-tray.ts";
 import taxIdItem from "../content/items/tax-id.ts";
 import taxIdFieldItem from "../content/items/tax-id-field.ts";
 import testimonialSingleItem from "../content/items/testimonial-single.ts";
+import testimonialsCasesItem from "../content/items/testimonials-cases.ts";
 import testimonialsGridItem from "../content/items/testimonials-grid.ts";
 import textItem from "../content/items/text.ts";
 import textCopiesItem from "../content/items/text-copies.ts";
@@ -2473,6 +2479,7 @@ export const items = listOf(
   docsSiteItem,
   portfolioItem,
   softwareSiteItem,
+  articleHeaderItem,
   articleEndItem,
   bentoGalleryItem,
   blogListItem,
@@ -2481,7 +2488,9 @@ export const items = listOf(
   changelogPageItem,
   contactSplitItem,
   contactProjectItem,
+  testimonialsCasesItem,
   cvPageItem,
+  siteFooterDirectoryItem,
   featuresSplitItem,
   featuresGridItem,
   featuresRowsItem,
@@ -2499,6 +2508,9 @@ export const items = listOf(
   pricingCardsItem,
   pricingTableItem,
   questionsAccordionItem,
+  questionsSplitItem,
+  siteFooterSimpleItem,
+  siteHeaderSimpleItem,
   testimonialSingleItem,
   siteFooterColumnsItem,
   siteHeaderMenusItem,

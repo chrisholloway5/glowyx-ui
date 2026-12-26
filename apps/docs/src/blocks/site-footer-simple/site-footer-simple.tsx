@@ -67,7 +67,7 @@ export function SiteFooterSimple({
           <nav
             aria-label={labels.links}
             className={cn(
-              "min-w-0",
+              "min-w-0 max-w-full",
               isRow && "@[40rem]/foot:justify-self-end @[60rem]/foot:me-auto",
               isRow && !brand && "@[40rem]/foot:col-span-full @[40rem]/foot:justify-self-start",
             )}

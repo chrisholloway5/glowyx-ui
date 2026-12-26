@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 669,
+    "components": 675,
     "templates": 3,
     "icons": 7085,
     "fonts": 532,
@@ -280,10 +280,13 @@
       "hero-portfolio": "Portfolio Hero | Somebody's own page: who, what, free from when, and the newest work in a row."
     },
     "sections-frames": {
+      "site-footer-directory": "Directory Footer | A site map for a large site: many groups set like an index, and a field to find a page.",
       "site-header-floating": "Floating Site Header | A pill above the page that draws together as people scroll, and unrolls on a phone.",
       "site-footer-email": "Footer with Email Address | The end of a page as one address, as large as it fits, to write to or to copy.",
       "page-intro-plain": "Page Opening | The top of an inside page: where people are, its title and one sentence.",
       "page-intro-facts": "Page Opening with Facts | Title at the start, a list of hard facts at the end: for projects, services and jobs.",
+      "site-footer-simple": "Simple Footer | One line: whose site it is, the few links the law wants, and where else to look.",
+      "site-header-simple": "Simple Site Header | Logo, a handful of links and two buttons in one row, with a sheet on a phone.",
       "site-footer-columns": "Site Footer with Columns | Your pages in four named columns, with logo, a line of text and the legal row.",
       "site-header-menus": "Site Header with Menus | Links that open small panels of pages, each with an icon and a line of text."
     },
@@ -300,6 +303,7 @@
       "pricing-table": "Pricing Table | Every feature of every plan in one table whose heads stay in view."
     },
     "sections-proof": {
+      "testimonials-cases": "Customer Stories | Stories of customers as cards: who, what was done, one result, and the way to read it.",
       "logos-row": "Logos in a Row | A quiet row of customer or partner marks under a short sentence.",
       "testimonial-single": "Single Testimonial | One strong quote alone, large, with the person and their company.",
       "testimonials-grid": "Testimonials in a Grid | Three to nine customer quotes in cards of equal height, each with a name and a role."
@@ -309,9 +313,11 @@
       "cta-centered": "Centred Call to Action | One sentence and one button in a panel in the middle: the usual end of a page.",
       "contact-split": "Contact Form and Facts | The ways to reach you on one side, and a form on the other.",
       "contact-project": "Contact: About a Project | An enquiry with services, dates, budget and files, for those who sell their work.",
-      "questions-accordion": "Questions in One Column | Six to ten common questions in a centred column, each opening to its answer."
+      "questions-accordion": "Questions in One Column | Six to ten common questions in a centred column, each opening to its answer.",
+      "questions-split": "Questions with a Person | Questions at one side, and at the other the title and somebody to ask, who stays in view."
     },
     "sections-writing": {
+      "article-header": "Article Opening | Topic, title, summary, byline and picture: the top of an article in four layouts.",
       "article-end": "Article: Ending | Topics, sharing, a short \"Was this useful?\" and the way to the piece before and after.",
       "blog-list": "Blog: Titles and Dates | Articles as plain lines with date, title and a sentence, without any pictures.",
       "changelog-page": "Changelog | What changed and when: releases by date, with a search and kinds to filter."

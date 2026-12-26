@@ -7395,6 +7395,22 @@
       ]
     },
     {
+      "name": "article-header",
+      "type": "registry:block",
+      "title": "Article Opening",
+      "description": "Topic, title, summary, byline and picture: the top of an article in four layouts.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/article-header/article-header.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/article-header/article-header-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "article-end",
       "type": "registry:block",
       "title": "Article: Ending",
@@ -7547,6 +7563,22 @@
       ]
     },
     {
+      "name": "testimonials-cases",
+      "type": "registry:block",
+      "title": "Customer Stories",
+      "description": "Stories of customers as cards: who, what was done, one result, and the way to read it.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/testimonials-cases/testimonials-cases.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/testimonials-cases/testimonials-cases-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "cv-page",
       "type": "registry:block",
       "title": "CV Page",
@@ -7566,6 +7598,22 @@
         },
         {
           "path": "apps/docs/src/blocks/cv-page/cv-page-private.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "site-footer-directory",
+      "type": "registry:block",
+      "title": "Directory Footer",
+      "description": "A site map for a large site: many groups set like an index, and a field to find a page.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/site-footer-directory/site-footer-directory.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-footer-directory/site-footer-directory-data.tsx",
           "type": "registry:component"
         }
       ]
@@ -7854,6 +7902,54 @@
         },
         {
           "path": "apps/docs/src/blocks/questions-accordion/questions-accordion-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "questions-split",
+      "type": "registry:block",
+      "title": "Questions with a Person",
+      "description": "Questions at one side, and at the other the title and somebody to ask, who stays in view.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/questions-split/questions-split.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/questions-split/questions-split-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "site-footer-simple",
+      "type": "registry:block",
+      "title": "Simple Footer",
+      "description": "One line: whose site it is, the few links the law wants, and where else to look.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/site-footer-simple/site-footer-simple.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-footer-simple/site-footer-simple-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "site-header-simple",
+      "type": "registry:block",
+      "title": "Simple Site Header",
+      "description": "Logo, a handful of links and two buttons in one row, with a sheet on a phone.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/site-header-simple/site-header-simple.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-header-simple/site-header-simple-data.tsx",
           "type": "registry:component"
         }
       ]

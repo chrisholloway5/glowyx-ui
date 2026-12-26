@@ -10,6 +10,10 @@ export const blocks = {
     })),
   "article-end": () =>
     import("../blocks/article-end/article-end.tsx").then((file) => ({ default: file.ArticleEnd })),
+  "article-header": () =>
+    import("../blocks/article-header/article-header.tsx").then((file) => ({
+      default: file.ArticleHeader,
+    })),
   "bento-gallery": () =>
     import("../blocks/bento-gallery/bento-gallery.tsx").then((file) => ({
       default: file.BentoGallery,
@@ -92,13 +96,25 @@ export const blocks = {
     import("../blocks/questions-accordion/questions-accordion.tsx").then((file) => ({
       default: file.QuestionsAccordion,
     })),
+  "questions-split": () =>
+    import("../blocks/questions-split/questions-split.tsx").then((file) => ({
+      default: file.QuestionsSplit,
+    })),
   "site-footer-columns": () =>
     import("../blocks/site-footer-columns/site-footer-columns.tsx").then((file) => ({
       default: file.SiteFooterColumns,
     })),
+  "site-footer-directory": () =>
+    import("../blocks/site-footer-directory/site-footer-directory.tsx").then((file) => ({
+      default: file.SiteFooterDirectory,
+    })),
   "site-footer-email": () =>
     import("../blocks/site-footer-email/site-footer-email.tsx").then((file) => ({
       default: file.SiteFooterEmail,
+    })),
+  "site-footer-simple": () =>
+    import("../blocks/site-footer-simple/site-footer-simple.tsx").then((file) => ({
+      default: file.SiteFooterSimple,
     })),
   "site-header-floating": () =>
     import("../blocks/site-header-floating/site-header-floating.tsx").then((file) => ({
@@ -108,9 +124,17 @@ export const blocks = {
     import("../blocks/site-header-menus/site-header-menus.tsx").then((file) => ({
       default: file.SiteHeaderMenus,
     })),
+  "site-header-simple": () =>
+    import("../blocks/site-header-simple/site-header-simple.tsx").then((file) => ({
+      default: file.SiteHeaderSimple,
+    })),
   "testimonial-single": () =>
     import("../blocks/testimonial-single/testimonial-single.tsx").then((file) => ({
       default: file.TestimonialSingle,
+    })),
+  "testimonials-cases": () =>
+    import("../blocks/testimonials-cases/testimonials-cases.tsx").then((file) => ({
+      default: file.TestimonialsCases,
     })),
   "testimonials-grid": () =>
     import("../blocks/testimonials-grid/testimonials-grid.tsx").then((file) => ({

@@ -31,6 +31,20 @@ test("stands in one row on a wide page, in two on a tablet, and never sticks out
   }
 });
 
+test("breaks words that are wider than a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  const links = ["a", "b", "c"].map((end) => ({
+    label: `Donaudampfschifffahrtsgesellschaftskapitänsmützenabzeichen${end}`,
+    href: `/${end}`,
+  }));
+  for (const look of ["row", "centered"]) {
+    await openPiece(page, show, { props: { look, links } });
+    const { x = -1, width = 0 } = (await page.locator("footer nav").boundingBox()) ?? {};
+    expect(x, look).toBeGreaterThanOrEqual(0);
+    expect(x + width, look).toBeLessThanOrEqual(320);
+  }
+});
+
 test("gives a thumb 44 px for each link on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await openPiece(page, show);
