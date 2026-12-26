@@ -1,0 +1,20 @@
+{
+  "id": "washbasin",
+  "title": "Washbasin",
+  "category": "bathroom",
+  "names": ["sink", "basin"],
+  "shapes": [{ "part": "washbasin" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "drop",
+    "heart",
+    "flame",
+    "search",
+    "snow",
+    "clock",
+    "leaf"
+  ]
+}

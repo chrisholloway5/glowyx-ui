@@ -1,0 +1,14 @@
+{
+  "id": "washbasin-search",
+  "title": "Washbasin search",
+  "category": "bathroom",
+  "tags": [
+    "find sink",
+    "look for sink",
+    "browse sink",
+    "sink lookup",
+    "find basin",
+    "look for basin"
+  ],
+  "shapes": [{ "part": "washbasin" }, { "part": "badge-search" }]
+}
