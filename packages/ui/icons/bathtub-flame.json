@@ -1,0 +1,10 @@
+{
+  "id": "bathtub-flame",
+  "title": "Bathtub with flame",
+  "category": "bathroom",
+  "tags": ["hot bath", "bath heat", "popular bath", "trending bath", "hot tub", "tub heat"],
+  "shapes": [
+    { "part": "bathtub" },
+    { "part": "badge-flame", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}
