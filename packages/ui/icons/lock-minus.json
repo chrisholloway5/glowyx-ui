@@ -1,0 +1,14 @@
+{
+  "id": "lock-minus",
+  "title": "Lock with minus",
+  "category": "security",
+  "tags": [
+    "remove password",
+    "take away password",
+    "fewer password",
+    "less password",
+    "remove access",
+    "take away access"
+  ],
+  "shapes": [{ "part": "lock" }, { "part": "badge-minus" }]
+}

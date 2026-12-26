@@ -1,0 +1,14 @@
+{
+  "id": "lock-off",
+  "title": "Lock off",
+  "category": "security",
+  "tags": [
+    "no password",
+    "password disabled",
+    "turn off password",
+    "without password",
+    "no access",
+    "access disabled"
+  ],
+  "shapes": [{ "part": "lock" }, { "part": "slash" }]
+}

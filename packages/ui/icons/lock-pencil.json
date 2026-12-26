@@ -1,0 +1,14 @@
+{
+  "id": "lock-pencil",
+  "title": "Lock edit",
+  "category": "security",
+  "tags": [
+    "edit password",
+    "change password",
+    "rename password",
+    "write password",
+    "edit access",
+    "change access"
+  ],
+  "shapes": [{ "part": "lock" }, { "part": "badge-pencil" }]
+}

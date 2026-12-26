@@ -1,0 +1,14 @@
+{
+  "id": "lock-sparkle",
+  "title": "Lock with spark",
+  "category": "security",
+  "tags": [
+    "password with ai",
+    "generate password",
+    "smart password",
+    "magic password",
+    "access with ai",
+    "generate access"
+  ],
+  "shapes": [{ "part": "lock" }, { "part": "badge-sparkle" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "lock-cog",
+  "title": "Lock settings",
+  "category": "security",
+  "tags": [
+    "password settings",
+    "configure password",
+    "manage password",
+    "password options",
+    "access settings",
+    "configure access"
+  ],
+  "shapes": [{ "part": "lock" }, { "part": "badge-gear" }]
+}

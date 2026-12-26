@@ -1,0 +1,14 @@
+{
+  "id": "lock-code",
+  "title": "Lock with angle brackets",
+  "category": "security",
+  "tags": [
+    "password code",
+    "password source",
+    "embed password",
+    "developer password",
+    "access code",
+    "access source"
+  ],
+  "shapes": [{ "part": "lock" }, { "part": "badge-code" }]
+}

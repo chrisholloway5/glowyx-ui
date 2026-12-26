@@ -1,0 +1,15 @@
+{
+  "id": "lock-undo",
+  "title": "Lock with arrow back",
+  "category": "security",
+  "tags": [
+    "restore password",
+    "undo password",
+    "return password",
+    "revert password",
+    "restore access",
+    "undo access"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "lock" }, { "part": "badge-undo" }]
+}

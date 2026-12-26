@@ -1,0 +1,14 @@
+{
+  "id": "lock-search",
+  "title": "Lock search",
+  "category": "security",
+  "tags": [
+    "find password",
+    "look for password",
+    "browse password",
+    "password lookup",
+    "find access",
+    "look for access"
+  ],
+  "shapes": [{ "part": "lock" }, { "part": "badge-search" }]
+}

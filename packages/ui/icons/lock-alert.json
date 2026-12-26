@@ -1,0 +1,14 @@
+{
+  "id": "lock-alert",
+  "title": "Lock with alert",
+  "category": "security",
+  "tags": [
+    "password warning",
+    "password problem",
+    "password error",
+    "check password",
+    "access warning",
+    "access problem"
+  ],
+  "shapes": [{ "part": "lock" }, { "part": "badge-alert" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "lock-share",
+  "title": "Lock with arrow out",
+  "category": "security",
+  "tags": [
+    "share password",
+    "open password",
+    "export password",
+    "external password",
+    "share access",
+    "open access"
+  ],
+  "shapes": [{ "part": "lock" }, { "part": "badge-arrow-out" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "lock-dollar",
+  "title": "Lock with dollar sign",
+  "category": "security",
+  "tags": [
+    "password price",
+    "password cost",
+    "paid password",
+    "password payment",
+    "access price",
+    "access cost"
+  ],
+  "shapes": [{ "part": "lock" }, { "part": "badge-dollar" }]
+}

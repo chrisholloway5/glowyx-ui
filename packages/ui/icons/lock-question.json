@@ -1,0 +1,14 @@
+{
+  "id": "lock-question",
+  "title": "Lock with question mark",
+  "category": "security",
+  "tags": [
+    "password help",
+    "unknown password",
+    "password missing",
+    "which password",
+    "access help",
+    "unknown access"
+  ],
+  "shapes": [{ "part": "lock" }, { "part": "badge-question" }]
+}
