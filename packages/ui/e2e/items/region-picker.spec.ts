@@ -90,6 +90,36 @@ test(
   },
 );
 
+test(
+  "it stays while it saves, keeps the focus, and says when that failed",
+  everywhere,
+  async ({ page }) => {
+    // The shop's own error log takes what was refused.
+    await page.addInitScript(() =>
+      addEventListener("unhandledrejection", (event) => event.preventDefault()),
+    );
+    for (const scene of ["Fails", "FailsInADialog"]) {
+      await open(page, scene);
+      await button(page).click();
+      await field(page, "Deliver to").fill("Germany");
+      await page.keyboard.press("Enter");
+      const save = popup(page).getByRole("button", { name: "Save" });
+      await save.focus();
+      await page.keyboard.press("Enter");
+      await expect(field(page, "Deliver to")).toBeDisabled();
+      await page.keyboard.press("Escape");
+      await page.mouse.click(8, 690);
+      await expect(popup(page), scene).toBeVisible();
+      await expect(popup(page).getByRole("alert")).toHaveText("That wasn't saved. Try again.");
+      await expect(field(page, "Deliver to")).toHaveValue("Germany");
+      await page.keyboard.press("Escape");
+      await expect(popup(page), scene).toBeHidden();
+      await expect(button(page)).toHaveAccessibleName("Region: Switzerland, English, Swiss Franc");
+      await expect(button(page)).toBeFocused();
+    }
+  },
+);
+
 test("the links are followed, and found by a name of their own", everywhere, async ({ page }) => {
   await open(page, "Shops");
   await button(page).click();

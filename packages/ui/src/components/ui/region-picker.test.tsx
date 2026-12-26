@@ -143,9 +143,31 @@ describe("the fields", () => {
         ),
       ).toContain("Language is now Japanese. Currency is now Japanese Yen."),
     );
+  });
+
+  it("has what somebody chose again after a country that hadn't it", async () => {
+    render(<Picker defaultValue={{ country: "CH", language: "it", currency: "CHF" }} />);
+    await open();
+    // A slip: with the euro of Germany, Switzerland would go on in euros without a word.
+    await moveTo("Germany");
+    expect(note()).toBe("Language is now German. Currency is now Euro.");
     await moveTo("Switzerland");
-    // Yen and Japanese can't stay there either.
-    expect(note()).toBe("Language is now German. Currency is now Swiss Franc.");
+    expect(note()).toBe("Language is now Italian. Currency is now Swiss Franc.");
+    // What is chosen here counts just as much as what was set before.
+    await userEvent.click(currency());
+    await userEvent.click(await screen.findByRole("option", { name: /Euro/ }));
+    expect(note()).toBe("");
+    await moveTo("Japan");
+    await moveTo("Switzerland");
+    expect(currency()).toHaveTextContent("EUR");
+    expect(language()).toHaveTextContent("Italiano");
+  });
+
+  it("says what follows the country, also when it can't be set here", async () => {
+    render(<Picker fields={["country"]} />);
+    await userEvent.click(screen.getByRole("button", { name: "Deliver to: Switzerland" }));
+    await moveTo("Japan");
+    expect(note()).toBe("Language is now Japanese. Currency is now Japanese Yen.");
   });
 
   it.each(["Germany", "Deutschland", "DE"])("finds a country by %s", async (typed) => {
@@ -217,6 +239,37 @@ describe("the fields", () => {
     expect(trigger()).toHaveAccessibleName("Region: Germany, English, Euro");
     // It reaches your error log all the same.
     expect(caught).toHaveBeenCalledTimes(1);
+    process.off("unhandledRejection", caught);
+  });
+
+  it("stays open and as it is while it saves, or nobody would see it fail", async () => {
+    let refuse = (_: Error) => {};
+    const onValueChange = vi.fn(
+      () =>
+        new Promise<void>((_, no) => {
+          refuse = no;
+        }),
+    );
+    const caught = vi.fn();
+    process.on("unhandledRejection", caught);
+    render(<Picker onValueChange={onValueChange} />);
+    await open();
+    await moveTo("Germany");
+    await userEvent.click(save());
+    expect(country()).toBeDisabled();
+    expect(language()).toBeDisabled();
+    await userEvent.keyboard("{Escape}");
+    await userEvent.click(document.body);
+    expect(screen.getByRole("dialog", { name: "Region" })).toBeVisible();
+    await act(async () => refuse(new Error("offline")));
+    expect(screen.getByRole("alert")).toHaveTextContent("That wasn't saved. Try again.");
+    expect(country()).toBeEnabled();
+    expect(country()).toHaveValue("Germany");
+    expect(onValueChange).toHaveBeenCalledTimes(1);
+    // Once it is over, it closes as ever.
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(trigger()).toHaveAccessibleName("Region: Switzerland, English, Swiss Franc");
     process.off("unhandledRejection", caught);
   });
 
@@ -301,6 +354,33 @@ describe("one field alone", () => {
   });
 });
 
+describe("one field alone, on a slow line", () => {
+  it("takes no second one while the first is saved, and goes back when that fails", async () => {
+    let refuse = (_: Error) => {};
+    const onValueChange = vi.fn(
+      () =>
+        new Promise<void>((_, no) => {
+          refuse = no;
+        }),
+    );
+    const caught = vi.fn();
+    process.on("unhandledRejection", caught);
+    render(<Picker fields={["currency"]} onValueChange={onValueChange} />);
+    await userEvent.click(screen.getByRole("button", { name: "Currency: Swiss Franc" }));
+    const option = (name: RegExp) => screen.getByRole("option", { name });
+    await screen.findByRole("listbox");
+    await userEvent.click(option(/Euro/));
+    expect(option(/Euro/)).toHaveAttribute("aria-selected", "true");
+    await userEvent.click(option(/Yen/));
+    expect(option(/Euro/)).toHaveAttribute("aria-selected", "true");
+    expect(onValueChange).toHaveBeenCalledTimes(1);
+    await act(async () => refuse(new Error("offline")));
+    expect(screen.getByRole("alert")).toHaveTextContent("That wasn't saved. Try again.");
+    expect(option(/Franc/)).toHaveAttribute("aria-selected", "true");
+    process.off("unhandledRejection", caught);
+  });
+});
+
 describe("with a shop for each region", () => {
   const shops = regions.map((one) => ({ ...one, href: `/${one.country.toLowerCase()}/` }));
 
@@ -337,6 +417,41 @@ describe("with a shop for each region", () => {
       language: "de",
       currency: "CHF",
     });
+  });
+
+  it("marks the shop somebody is in, whichever of its languages they read, and leaves them that", async () => {
+    const onValueChange = vi.fn();
+    const inFrench = { country: "CH", language: "fr", currency: "EUR" };
+    const more = [...shops, { ...regions[1], languages: ["fr"], href: "/ch-fr/" }];
+    const { unmount } = render(
+      <Picker
+        variant="inline"
+        regions={shops}
+        defaultValue={inFrench}
+        onValueChange={onValueChange}
+      />,
+    );
+    const marked = () =>
+      screen
+        .getAllByRole("link")
+        .filter((one) => one.hasAttribute("aria-current"))
+        .map((one) => one.getAttribute("href"));
+    expect(marked()).toEqual(["/ch/"]);
+    const stay = (event: Event) => event.preventDefault();
+    document.addEventListener("click", stay);
+    await userEvent.click(screen.getByRole("link", { name: /Switzerland/ }));
+    document.removeEventListener("click", stay);
+    expect(onValueChange).toHaveBeenLastCalledWith(inFrench);
+    unmount();
+    // Of two that would do, it is the one in this language.
+    render(
+      <Picker
+        variant="inline"
+        regions={more as RegionPickerRegion[]}
+        defaultValue={{ ...inFrench, currency: "CHF" }}
+      />,
+    );
+    expect(marked()).toEqual(["/ch-fr/"]);
   });
 
   it("has a search over many, and no address that runs a script", async () => {

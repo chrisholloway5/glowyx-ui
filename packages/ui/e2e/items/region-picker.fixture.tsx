@@ -77,6 +77,24 @@ export const InADialog = () => (
     <Picker variant="dialog" />
   </Bar>
 );
+/** A server that says no, after a while in which one can press a lot. */
+const refuse = async () => {
+  await new Promise((done) => setTimeout(done, 1200));
+  throw new Error("offline");
+};
+const Failing = (props: Partial<RegionPickerProps>) => (
+  <Bar>
+    <RegionPicker
+      regions={regions}
+      locale="en"
+      defaultValue={{ country: "CH", language: "en", currency: "CHF" }}
+      onValueChange={refuse}
+      {...props}
+    />
+  </Bar>
+);
+export const Fails = () => <Failing />;
+export const FailsInADialog = () => <Failing variant="dialog" />;
 export const One = () => (
   <Bar>
     <Picker fields={["currency"]}>

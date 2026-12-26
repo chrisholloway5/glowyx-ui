@@ -27,12 +27,13 @@ const props: PropDocs<RegionPickerOwnProps> = {
   onValueChange: {
     type: "(value) => void | Promise<unknown>",
     description:
-      "Runs once with all three when somebody saves. Return a promise, and Save waits for it. When it is rejected, all stays open and says so.",
+      "Runs once with all three when somebody saves. Return a promise, and it stays open until that settles. When it is rejected, it says so and nothing is lost.",
   },
   fields: {
     type: '("country" | "language" | "currency")[]',
     default: "all three",
-    description: "Which can be set. A single one is applied at once, without Save.",
+    description:
+      "Which can be set. A language or a currency alone opens as a list that applies at once, without Save.",
   },
   first: {
     type: "string[]",
@@ -204,12 +205,12 @@ export default {
     {
       id: "three",
       title: "Three things, not one",
-      text: "Somebody may live in Switzerland, read English and pay in euros. So the three are set each for itself. When the country changes, language and currency stay if it has them. If not, its usual ones are taken, and a line says so.",
+      text: "Somebody may live in Switzerland, read English and pay in euros. So the three are set each for itself. When the country changes, language and currency stay if it has them. If not, its usual ones are taken, and a line says so. What somebody chose comes back with a country that has it.",
     },
     {
       id: "saving",
       title: "Saved together",
-      text: "Each change could load your shop again, so nothing happens until Save. Return a promise from `onValueChange` while your server works. Closing without saving forgets what was chosen.",
+      text: "Each change could load your shop again, so nothing happens until Save. Return a promise from `onValueChange` while your server works: until then it stays open and can't be changed, and let the promise fail after some seconds rather than never. Closing without saving forgets what was chosen.",
     },
     {
       id: "links",
@@ -270,7 +271,7 @@ export default {
   accessibility:
     "The button's name has what is set, “Region: Germany, English, Euro”, with the codes left to the eyes. Each language carries its own `lang`, so that it is pronounced right. When another country changes the language or the currency, that is said politely and stays there to read. The notice is a landmark in the page and takes no focus.",
   size: {
-    limit: 4700,
-    why: "It has five looks in one: three fields with Save, one short list, links with a search, the button, and the notice.",
+    limit: 4800,
+    why: "It has five looks in one: three fields with Save, one short list, links with a search, the button, and the notice. It also remembers what somebody chose while they try another country, and stays as it is while it saves.",
   },
 } as const satisfies Item;

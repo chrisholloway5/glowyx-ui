@@ -11,6 +11,7 @@ import {
   useContext,
   useId,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
@@ -138,11 +139,14 @@ export interface RegionPickerOwnProps {
   /** What is set at first. Default: the first region with its usual language and currency. */
   defaultValue?: RegionPickerValue | undefined;
   /**
-   * Called once with all three when somebody saves. Return a promise, and the button waits for it. When it is
-   * rejected, everything stays open and says so. With links it runs before the browser follows one.
+   * Called once with all three when somebody saves. Return a promise, and it stays open until that settles.
+   * When it is rejected, it says so and nothing is lost. With links it runs before the browser follows one.
    */
   onValueChange?: ((value: RegionPickerValue) => unknown) | undefined;
-  /** Which of the three can be set. One is applied at once, without Save. Default: all three. */
+  /**
+   * Which of the three can be set. A language or a currency alone opens as a list that applies at once,
+   * without Save. Default: all three.
+   */
   fields?: readonly RegionPickerFieldName[] | undefined;
   /** The likely countries, on top of the list. */
   first?: readonly string[] | undefined;
@@ -187,12 +191,18 @@ export function RegionPicker({
     defaultValue: defaultValue ?? firstChoice(regions),
     name: "value",
   });
-  const [isOpen, setOpen] = useControllableState({
+  const [isOpen, setIsOpen] = useControllableState({
     value: openProp,
     defaultValue: defaultOpen,
     onValueChange: onOpenChange,
     name: "open",
   });
+
+  const isSaving = useRef(false);
+  // Closed meanwhile, nobody would learn that it went wrong.
+  const setOpen = (open: boolean) => {
+    if (open || !isSaving.current) setIsOpen(open);
+  };
 
   const only = fields.length === 1 ? fields[0] : undefined;
   const words = { ...english, ...labels };
@@ -201,9 +211,14 @@ export function RegionPicker({
     open: fields.filter((field) => regionOptions(regions, field).length > 1),
     hasLinks: regions.some(({ href }) => href !== undefined),
     save: async (next) => {
-      // Kept only once it is saved: a shop that says no goes on as it was.
-      await onValueChange?.(next);
-      setValue(next);
+      isSaving.current = true;
+      try {
+        // Kept only once it is saved: a shop that says no goes on as it was.
+        await onValueChange?.(next);
+        setValue(next);
+      } finally {
+        isSaving.current = false;
+      }
     },
     close: () => setOpen(false),
     words: { ...words, title: labels?.title ?? (only ? words[only] : "Region") },
@@ -221,7 +236,7 @@ export function RegionPicker({
       {variant === "inline" ? (
         parts
       ) : (
-        <Root open={isOpen} onOpenChange={(open: boolean) => setOpen(open)}>
+        <Root open={isOpen} onOpenChange={setOpen}>
           {parts}
         </Root>
       )}
@@ -255,7 +270,9 @@ export const RegionPickerTrigger = forwardRef<HTMLButtonElement, RegionPickerTri
     const codes = { ...value, language: value.language.toUpperCase() };
     const isIcon = show === "icon";
     // A short one with three codes would be long: the language is what one reads already.
-    const seen = show === "code" && fields.length === 3 ? ["country", "currency"] : fields;
+    const seen = fields.filter(
+      (field) => show !== "code" || fields.length < 3 || field !== "language",
+    );
 
     const face = (
       <>
@@ -274,24 +291,22 @@ export const RegionPickerTrigger = forwardRef<HTMLButtonElement, RegionPickerTri
             aria-hidden="true"
             className="flex min-w-0 flex-wrap items-center gap-x-1.5 text-start tabular-nums"
           >
-            {fields
-              .filter((field) => seen.includes(field))
-              .map((field, at, all) => (
+            {seen.map((field, at) => (
+              <span
+                key={field}
+                data-slot="region-picker-part"
+                className="flex min-w-0 items-center gap-x-1.5"
+              >
                 <span
-                  key={field}
-                  data-slot="region-picker-part"
-                  className="flex min-w-0 items-center gap-x-1.5"
+                  data-slot="region-picker-word"
+                  className="min-w-0 wrap-anywhere"
+                  suppressHydrationWarning
                 >
-                  <span
-                    data-slot="region-picker-word"
-                    className="min-w-0 wrap-anywhere"
-                    suppressHydrationWarning
-                  >
-                    {show === "code" || field === "currency" ? codes[field] : names[field]}
-                  </span>
-                  {at < all.length - 1 && dot}
+                  {show === "code" || field === "currency" ? codes[field] : names[field]}
                 </span>
-              ))}
+                {at < seen.length - 1 && dot}
+              </span>
+            ))}
           </span>
         )}
       </>
@@ -478,6 +493,13 @@ function RegionLinks() {
   );
   const found = search(typed);
   const rows = found.flatMap((code) => regions.filter(({ country }) => country === code));
+  const here = regions.filter(
+    ({ country, languages, currencies }) =>
+      country === value.country &&
+      languages.includes(value.language) &&
+      currencies.includes(value.currency),
+  );
+  const current = here.find(({ languages }) => languages[0] === value.language) ?? here[0];
   return (
     <div data-slot="region-picker-links" className="relative grid min-w-0 gap-3">
       {regions.length > FEW && (
@@ -511,16 +533,17 @@ function RegionLinks() {
       >
         {rows.map((region) => {
           const { country, languages, currencies, href } = region;
-          const choice = {
+          const isCurrent = region === current;
+          const usual = {
             country,
             language: languages[0] ?? value.language,
             currency: currencies[0] ?? value.currency,
           };
-          const isCurrent = isSameChoice(choice, value);
           const go = (event: MouseEvent) => {
             if (opensElsewhere(event)) return;
-            void save(choice);
             close();
+            // Who goes back to their own shop goes on in the language they read there.
+            void save(isCurrent ? value : usual);
           };
           return (
             <li
@@ -580,25 +603,29 @@ function RegionFields() {
   const { regions, value, save, open, first, variant, size, locale, words, close } =
     usePicker("RegionPickerContent");
   const [draft, setDraft] = useState(value);
+  // What somebody chose themselves: a country that hasn't it doesn't make them choose it again.
+  const [chosen, setChosen] = useState(value);
+  const [note, setNote] = useState("");
   // Saved elsewhere meanwhile: what one sees here would be old.
   const [before, setBefore] = useState(value);
   if (!isSameChoice(before, value)) {
     setBefore(value);
     setDraft(value);
+    setChosen(value);
+    setNote("");
   }
-  const [note, setNote] = useState("");
   const [state, setState] = useState<"idle" | "saving" | "failed">("idle");
   const { announce, region: spoken } = useAnnounce();
   const id = useId();
   const isInline = variant === "inline";
   const isChanged = !isSameChoice(draft, value);
+  const isSaving = state === "saving";
 
   const run = async (next: RegionPickerValue) => {
     setState("saving");
     try {
       await save(next);
       setState("idle");
-      setNote("");
       close();
     } catch (error) {
       setState("failed");
@@ -611,17 +638,14 @@ function RegionFields() {
     if (field !== "country") {
       setNote("");
       setDraft({ ...draft, [field]: code });
+      setChosen({ ...chosen, [field]: code });
       return;
     }
-    const next = moveToCountry(regions, draft, code);
+    const next = moveToCountry(regions, chosen, code);
     const names = namesOf(next, locale);
     const said = [
-      open.includes("language") && next.language !== draft.language
-        ? words.languageChanged(names.language, names)
-        : "",
-      open.includes("currency") && next.currency !== draft.currency
-        ? words.currencyChanged(names.currency, names)
-        : "",
+      next.language !== draft.language && words.languageChanged(names.language, names),
+      next.currency !== draft.currency && words.currencyChanged(names.currency, names),
     ]
       .filter(Boolean)
       .join(" ");
@@ -643,12 +667,17 @@ function RegionFields() {
   const only = open.length === 1 ? open[0] : undefined;
   if (only && only !== "country" && !isInline) {
     return (
-      <div data-slot="region-picker-single" className="grid min-w-0" aria-busy={state === "saving"}>
+      <div
+        data-slot="region-picker-single"
+        className="grid min-w-0 aria-busy:*:opacity-60"
+        aria-busy={isSaving}
+      >
         <Single
           field={only}
           options={regionOptions(regions, only)}
           value={draft[only]}
           onChange={(code) => {
+            if (isSaving) return;
             const next = { ...value, [only]: code };
             setDraft(next);
             // It wasn't taken: the mark goes back to what is still set.
@@ -689,7 +718,7 @@ function RegionFields() {
         )}
       >
         {open.map((field) => (
-          <Field key={field}>
+          <Field key={field} disabled={isSaving}>
             <FieldLabel>{words[field]}</FieldLabel>
             {field === "country" ? (
               <CountrySelect
@@ -729,7 +758,7 @@ function RegionFields() {
       >
         <Button
           size={size}
-          loading={state === "saving"}
+          loading={isSaving}
           className="h-auto min-h-8 max-w-full whitespace-normal py-1.5"
           onClick={() => (isChanged ? run(draft) : close())}
         >
