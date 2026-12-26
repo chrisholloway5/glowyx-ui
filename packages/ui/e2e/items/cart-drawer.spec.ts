@@ -58,6 +58,37 @@ test("the focus goes to the title, and back to the button that opened it", async
   await expect(opener(page)).toBeFocused();
 });
 
+test("the focus goes back to the button also after a press with the pointer", async ({ page }) => {
+  await open(page);
+  await opener(page).click();
+  await expect(drawer(page)).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(drawer(page)).toBeHidden();
+  await expect(opener(page)).toBeFocused();
+  await expect(opener(page)).toHaveAttribute("aria-expanded", "false");
+});
+
+test("the drawer slides in, also the first time", async ({ page }) => {
+  await open(page);
+  // The place of the drawer, picture by picture, from the press on.
+  const places = await page.evaluate(async () => {
+    const seen: number[] = [];
+    const button = [...document.querySelectorAll("button")].find((one) =>
+      one.getAttribute("aria-label")?.startsWith("Cart, "),
+    );
+    button?.click();
+    const end = performance.now() + 3000;
+    while (performance.now() < end) {
+      await new Promise((done) => requestAnimationFrame(done));
+      const box = document.querySelector("[role=dialog]")?.getBoundingClientRect();
+      if (box) seen.push(Math.round(box.left));
+      if (seen.length > 3 && seen.at(-1) === seen.at(-2) && seen.at(-1) !== seen[0]) break;
+    }
+    return seen;
+  });
+  expect(new Set(places).size).toBeGreaterThan(3);
+});
+
 test("with thirty lines on a small phone the sum and the way to pay stay in view", async ({
   page,
 }) => {

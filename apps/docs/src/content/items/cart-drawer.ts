@@ -17,8 +17,8 @@ export default {
   ],
   makeItYours: [
     {
-      text: "The goods on the page are there to try it. In your shop, set `CartDrawerPanel` into the header, around the button that opens it, and hand in the cart that all pages share.",
-      code: '"use client";\n\nexport function HeaderCart() {\n  const cart = useYourCart();\n  const [open, setOpen] = useState(false);\n  return (\n    <CartDrawerPanel cart={cart} open={open} onOpenChange={setOpen}>\n      <DrawerTrigger render={<CartButton count={cart.count} />} />\n    </CartDrawerPanel>\n  );\n}',
+      text: "The goods on the page are there to try it. In your shop, set `CartDrawerButton` into the header, and hand in the cart that all pages share. The drawer behind it is fetched when somebody is about to open it, so your pages don't carry it.",
+      code: '"use client";\n\nexport function HeaderCart() {\n  const cart = useYourCart();\n  const [open, setOpen] = useState(false);\n  return (\n    <CartDrawerButton cart={cart} open={open} onOpenChange={setOpen} />\n  );\n}',
     },
     {
       text: 'It opens by itself for the first thing that is put in, and after that the number on the button says enough. `openOnAdd="always"` opens it each time, and `"never"` leaves it to the button.',
