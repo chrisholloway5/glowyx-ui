@@ -72,11 +72,6 @@
   ],
   "inside": [12, 12, 1.25],
   "own": {
-    "drop": {
-      "allow": {
-        "lucide": "the circle is plain geometry, and what stands in it is the set's own badge"
-      }
-    },
     "eye": {
       "allow": {
         "lucide": "the circle is plain geometry, and what stands in it is the set's own badge"
