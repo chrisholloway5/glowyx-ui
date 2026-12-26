@@ -1,0 +1,18 @@
+{
+  "id": "sailboat-user",
+  "title": "Sailboat with person",
+  "category": "marine",
+  "tags": [
+    "my sailing boat",
+    "assigned sailing boat",
+    "sailing boat owner",
+    "personal sailing boat",
+    "my yacht",
+    "assigned yacht"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "sailboat-beside" },
+    { "part": "badge-user", "clear": 0, "move": [-1.5, -10.5] }
+  ]
+}

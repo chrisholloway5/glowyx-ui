@@ -1,0 +1,24 @@
+{
+  "id": "sailboat",
+  "title": "Sailboat",
+  "category": "marine",
+  "names": ["sailing boat", "yacht"],
+  "mirror": true,
+  "shapes": [{ "part": "sailboat-beside" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "pin",
+    "star",
+    "user",
+    "heart",
+    "key",
+    "search",
+    "dollar",
+    "clock",
+    "flag"
+  ],
+  "at": [17.25, 8.25]
+}

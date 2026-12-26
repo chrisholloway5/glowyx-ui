@@ -1,0 +1,18 @@
+{
+  "id": "sailboat-key",
+  "title": "Sailboat with key",
+  "category": "marine",
+  "tags": [
+    "sailing boat access",
+    "sailing boat permission",
+    "unlock sailing boat",
+    "sailing boat credentials",
+    "yacht access",
+    "yacht permission"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "sailboat-beside" },
+    { "part": "badge-key", "clear": 0, "move": [-1.5, -10.5] }
+  ]
+}
