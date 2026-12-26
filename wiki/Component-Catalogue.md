@@ -25,7 +25,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Animated icons](#animated-icons) (38) ·
 [Chat and AI](#chat-and-ai) (45) ·
 [Commerce](#commerce) (55) ·
-[Templates](#templates) (4) ·
+[Templates](#templates) (5) ·
 [Website sections](#website-sections) (36) ·
 [App sections](#app-sections) (1) ·
 [Themes and styles](#themes-and-styles) (17) ·
@@ -737,6 +737,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 | Name | What it is |
 |---|---|
+| [Admin Panel](https://glowyx-ui.com/docs/templates/admin-panel/) | The inside of a shop or a product: lists to work through, records and figures. |
 | [Documentation](https://glowyx-ui.com/docs/templates/docs-site/) | A handbook for a product: guides and reference from Markdown files, with a search. |
 | [Portfolio](https://glowyx-ui.com/docs/templates/portfolio/) | A website for one person who shows their work and wants to be asked for more. |
 | [Restaurant](https://glowyx-ui.com/docs/templates/restaurant/) | A website for a restaurant, with a menu, tables to book and dishes to take home. |

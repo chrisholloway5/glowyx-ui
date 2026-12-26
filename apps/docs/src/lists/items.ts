@@ -19,6 +19,7 @@ import addressFormFieldsItem from "../content/items/address-form-fields.ts";
 import addressFormatsItem from "../content/items/address-formats.ts";
 import adjacencyMatrixItem from "../content/items/adjacency-matrix.ts";
 import adjacencyMatrixViewItem from "../content/items/adjacency-matrix-view.ts";
+import adminPanelItem from "../content/items/admin-panel.ts";
 import agendaRowsItem from "../content/items/agenda-rows.ts";
 import agentPlanItem from "../content/items/agent-plan.ts";
 import agentPlanTasksItem from "../content/items/agent-plan-tasks.ts";
@@ -2494,6 +2495,7 @@ export const items = listOf(
   variantPickerItem,
   voucherItem,
   wishlistButtonItem,
+  adminPanelItem,
   docsSiteItem,
   portfolioItem,
   restaurantItem,

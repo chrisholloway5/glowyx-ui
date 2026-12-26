@@ -173,8 +173,8 @@ export default {
     },
   ],
   size: {
-    limit: 5000,
-    why: "Five parts: the bar with its focus, Escape and place, and a row whose actions are drawn a second time in a menu.",
+    limit: 5100,
+    why: "Five parts: the bar with its focus, Escape and place, and a row whose actions are drawn a second time in a menu. It also keeps the button for all in its place until a press beside it is over.",
   },
   props: [
     {

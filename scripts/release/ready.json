@@ -2,7 +2,7 @@
   "version": "0.3.0",
   "counts": {
     "components": 682,
-    "templates": 4,
+    "templates": 5,
     "icons": 7085,
     "fonts": 532,
     "variables": 951,
@@ -334,6 +334,7 @@
       "not-found-page": "Page Not Found | Says the address leads nowhere, guesses what was meant and offers a search."
     },
     "templates": {
+      "admin-panel": "Admin Panel | The inside of a shop or a product: lists to work through, records and figures.",
       "docs-site": "Documentation | A handbook for a product: guides and reference from Markdown files, with a search.",
       "portfolio": "Portfolio | A website for one person who shows their work and wants to be asked for more.",
       "restaurant": "Restaurant | A website for a restaurant, with a menu, tables to book and dishes to take home.",
