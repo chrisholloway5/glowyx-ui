@@ -37,7 +37,7 @@ import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { choiceClasses } from "../../lib/choice-styles.js";
 import { cobalt, coral, sun } from "../../lib/glow.js";
 import { isActive, type RunStatus, toRunStatus } from "../../lib/run-status.js";
-import { linkTo } from "../../lib/script-address.js";
+import { linkTo, runsScript } from "../../lib/script-address.js";
 import { Button } from "./button.js";
 import { IconButton } from "./icon-button.js";
 import { RadioGroup } from "./radio-group.js";
@@ -734,6 +734,7 @@ const endings: Record<string, string> = {
 
 /** Saves a picture. By way of a blob: browsers don't save long data addresses, nor files of other sites. */
 async function save(src: string, name: string) {
+  if (runsScript(src)) return;
   const link = document.createElement("a");
   link.download = name;
   let made: string | undefined;
