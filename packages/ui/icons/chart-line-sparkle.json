@@ -1,0 +1,14 @@
+{
+  "id": "chart-line-sparkle",
+  "title": "Line chart with spark",
+  "category": "charts",
+  "tags": [
+    "line chart with ai",
+    "generate line chart",
+    "smart line chart",
+    "magic line chart",
+    "trend report with ai",
+    "generate trend report"
+  ],
+  "shapes": [{ "part": "chart-line" }, { "part": "badge-sparkle" }]
+}
