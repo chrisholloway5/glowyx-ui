@@ -258,7 +258,7 @@ export const NavbarBrand = forwardRef<HTMLElement, NavbarBrandProps>(function Na
   const link = usePart(
     "a",
     "navbar-brand",
-    "relative inline-flex min-h-8 min-w-0 max-w-full items-center gap-2 rounded-sm font-semibold text-foreground no-underline focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring [&_svg]:shrink-0",
+    "relative inline-flex min-h-8 min-w-0 max-w-full items-center gap-2 rounded-sm font-semibold text-foreground no-underline focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring [&_svg]:shrink-0",
     {
       ...props,
       href,
