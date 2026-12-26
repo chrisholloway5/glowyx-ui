@@ -1,4 +1,7 @@
-/** Two bars of a chart: the short one has no room for its number, and its label squeezes itself to nothing. */
+/**
+ * Two bars of a chart: the short one has no room for its number, and its label squeezes itself to nothing. So does the
+ * turned name of a slice, whose box is still a few pixels wide and high on the page.
+ */
 export default function SoundSqueezed() {
   return (
     <div style={{ width: 200 }}>
@@ -20,6 +23,13 @@ export default function SoundSqueezed() {
           <span className="sr-only">{share} percent</span>
         </div>
       ))}
+      <span
+        aria-hidden="true"
+        style={{ display: "block", maxWidth: 0, overflow: "clip", rotate: "40deg" }}
+      >
+        Power
+      </span>
+      <span className="sr-only">Power, 12 percent</span>
     </div>
   );
 }

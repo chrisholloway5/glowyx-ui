@@ -129,7 +129,10 @@ function waits(text: Element, by: Element, box: DOMRect): boolean {
     box.bottom <= clip.top + 1 ||
     box.top >= clip.bottom - 1;
   // A label that has no room is squeezed to nothing by its own box: a chart's, say, whose table has the number.
-  if ((clip.width <= 1.5 || clip.height <= 1.5) && text.closest("[aria-hidden=true]")) return true;
+  // One that is turned stands in a wider and higher place on the page than its box is.
+  const { offsetWidth = clip.width, offsetHeight = clip.height } = by as Partial<HTMLElement>;
+  const least = Math.min(clip.width, clip.height, offsetWidth, offsetHeight);
+  if (least <= 1.5 && text.closest("[aria-hidden=true]")) return true;
   // Letters that an effect hides from screen readers are still there to be read, so not when half shows.
   // The name of a picture says what stands in it.
   if (outside && text.closest("[aria-hidden=true], [role=img]")) return true;
