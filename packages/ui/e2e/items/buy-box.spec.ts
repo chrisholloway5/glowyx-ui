@@ -76,3 +76,18 @@ test("very long words stay inside a phone of 320 px", async ({ page }) => {
   await goDown(page);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
+
+test("by keyboard: Enter leads to the size and to the email field, and presses nothing there", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page, "Coat");
+  await radio(page, "Moss").click();
+  await inPage(page).press("Enter");
+  await expect(radio(page, "S")).toBeFocused();
+  await expect(radio(page, "S")).not.toBeChecked();
+  await radio(page, /^L/).click();
+  await inPage(page).press("Enter");
+  await expect(page.getByRole("textbox", { name: "Your email" })).toBeFocused();
+  // An empty address isn't sent by the same press.
+  await expect(page.locator("[data-slot=field-error]")).toHaveCount(0);
+});
