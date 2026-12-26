@@ -670,7 +670,7 @@ export interface CheckoutAddressOwnProps
   /** The words, for another language. */
   labels?: Partial<CheckoutAddressLabels> | undefined;
   /** Those of the Address Form. */
-  fieldLabels?: AddressFormOwnProps["labels"];
+  fieldLabels?: AddressFormOwnProps["labels"] | undefined;
 }
 
 export type CheckoutAddressProps = GroupProps<CheckoutAddressOwnProps>;
@@ -910,7 +910,7 @@ export interface CheckoutDeliveryOwnProps
   /** The words, for another language. */
   labels?: Partial<CheckoutDeliveryLabels> | undefined;
   /** Those of the Shipping Options. */
-  optionLabels?: ShippingOptionsOwnProps["labels"];
+  optionLabels?: ShippingOptionsOwnProps["labels"] | undefined;
 }
 
 export type CheckoutDeliveryProps = GroupProps<CheckoutDeliveryOwnProps>;

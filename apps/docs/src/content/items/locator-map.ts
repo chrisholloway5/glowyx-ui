@@ -169,6 +169,11 @@ export default {
     { keys: "Tab", action: "Goes through the pins, in the order of the list." },
     { keys: "Enter, Space", action: "Opens the note of a pin, or chooses a row." },
     { keys: "Esc", action: "Closes the note and goes back to the pin." },
+    {
+      keys: "+, -, 0, Arrow keys",
+      action:
+        "With interactive, while the map itself has the focus: enlarge it, make it smaller, show all of it and move it. A pin that Tab reaches out of view comes into view.",
+    },
   ],
   accessibility:
     "The map is a figure with the name you give it, and the land is hidden from screen readers. Each pin is a button with the name of its place and what it is, at least 24 px large. The list holds the same places with the same notes, so nobody needs the map. The chosen place is marked as the current one in both. The map isn't mirrored on a page that is written from right to left.",

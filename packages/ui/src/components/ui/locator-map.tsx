@@ -18,6 +18,7 @@ import {
 } from "react";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
 import { useElementSize } from "../../hooks/use-element-size.js";
+import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
@@ -324,7 +325,19 @@ export const LocatorMap = forwardRef<HTMLElement, LocatorMapProps>(function Loca
     );
   });
 
-  const [isBroken, setBroken] = useState(false);
+  /** The place that the focus is at, or was at before its pin joined another one or came apart from it. */
+  const focused = useRef<string | null>(null);
+  useFocusHandover(stage, groups.map(({ members }) => members.join()).join(" "), () => {
+    const at = groups.findIndex(({ members }) =>
+      members.some((member) => places[member]?.value === focused.current),
+    );
+    const all = stage.current?.querySelectorAll<HTMLElement>("[data-slot=locator-map-place]");
+    return all?.[at]?.querySelector("button");
+  });
+
+  const picture = typeof map !== "string" && "src" in map ? map : undefined;
+  const [broken, setBroken] = useState<string | null>(null);
+  const isBroken = picture !== undefined && picture.src === broken;
   const [lists, setLists] = useState(0);
   const context: MapValue = {
     ...{ label, words, places, value },
@@ -346,7 +359,6 @@ export const LocatorMap = forwardRef<HTMLElement, LocatorMapProps>(function Loca
     },
   };
 
-  const picture = typeof map !== "string" && "src" in map ? map : undefined;
   const share = (part: number, whole: number) => `${round((100 * part) / whole)}%`;
   const drawing = (
     // A map isn't turned round for a language that is written from right to left.
@@ -375,7 +387,7 @@ export const LocatorMap = forwardRef<HTMLElement, LocatorMapProps>(function Loca
               width: share(picture.width, viewBox[2]),
               height: share(picture.height, viewBox[3]),
             }}
-            onStatusChange={(status) => setBroken(status === "error")}
+            onStatusChange={(status) => setBroken(status === "error" ? picture.src : null)}
           />
         </div>
       ) : (
@@ -408,12 +420,16 @@ export const LocatorMap = forwardRef<HTMLElement, LocatorMapProps>(function Loca
         const place = places[first] as Place;
         const isChosen = members.some((member) => places[member]?.value === value);
         return (
+          // biome-ignore lint/a11y/noStaticElementInteractions: it only remembers where the focus is
           <div
             key={place.value}
             data-slot="locator-map-place"
             data-fixed-size=""
             className={cn("absolute size-0", isChosen ? "z-2" : "z-1 focus-within:z-3 hover:z-3")}
             style={{ insetInlineStart: share(x, 1), top: share(y, 1) }}
+            onFocus={() => {
+              focused.current = place.value;
+            }}
           >
             {members.length > 1 ? (
               <Joined

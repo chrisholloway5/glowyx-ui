@@ -67,6 +67,63 @@ test("enlarged, a pin keeps its size and its place, and pins that stood as one c
   }).toPass();
 });
 
+test("the focus stays with a place while its pin comes apart from another, and joins it again", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page, "Interactive");
+  const frame = page.locator("[data-slot=pan-zoom-frame]");
+  await frame.focus();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  await expect(pin(page, joined)).toBeFocused();
+  // Somebody else's hand, or the other one: the wheel turns while the pin has the focus.
+  await frame.hover({ position: { x: 300, y: 200 } });
+  await page.keyboard.down("Control");
+  for (let i = 0; i < 4; i++) await page.mouse.wheel(0, -200);
+  await expect(pin(page, "2, Bakery")).toBeFocused();
+  for (let i = 0; i < 6; i++) await page.mouse.wheel(0, 200);
+  await expect(pin(page, joined)).toBeFocused();
+  await page.keyboard.up("Control");
+});
+
+test("by keyboard: the map is enlarged and moved, and Tab brings a pin into view", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page, "Interactive");
+  const frame = page.locator("[data-slot=pan-zoom-frame]");
+  await frame.focus();
+  for (let i = 0; i < 4; i++) await page.keyboard.press("+");
+  await expect(pin(page, joined)).toHaveCount(0);
+  for (let i = 0; i < 8; i++) await page.keyboard.press("ArrowRight");
+  await expect(pin(page, "Mill shop")).not.toBeInViewport();
+  // The first pin of the list, wherever the map is.
+  await page.keyboard.press("Tab");
+  await expect(pin(page, "Mill shop")).toBeFocused();
+  await expect(pin(page, "Mill shop")).toBeInViewport({ ratio: 1 });
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  await expect(pin(page, "3, Café")).toBeFocused();
+  await expect(pin(page, "3, Café")).toBeInViewport({ ratio: 1 });
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("dialog", { name: "Café" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(pin(page, "3, Café")).toBeFocused();
+});
+
+test("Tab brings a pin into view in a window that is lower than the map", async ({ page }) => {
+  await page.setViewportSize({ width: 664, height: 300 });
+  await open(page, "Interactive");
+  const frame = page.locator("[data-slot=pan-zoom-frame]");
+  await frame.focus();
+  for (let i = 0; i < 4; i++) await page.keyboard.press("+");
+  for (let i = 0; i < 8; i++) await page.keyboard.press("ArrowUp");
+  for (const name of ["Mill shop", "2, Bakery", "3, Café", "Market stall"]) {
+    await page.keyboard.press("Tab");
+    await expect(pin(page, name)).toBeFocused();
+    await expect(pin(page, name)).toBeInViewport({ ratio: 1 });
+  }
+});
+
 test("a row brings its pin into view when it is out of it, and else leaves the map", {
   tag: "@engines",
 }, async ({ page }) => {

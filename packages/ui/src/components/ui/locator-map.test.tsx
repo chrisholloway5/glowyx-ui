@@ -225,6 +225,30 @@ describe("LocatorMap", () => {
     expect(document.querySelector("[data-slot=locator-map-stage]")).toBeNull();
   });
 
+  it("shows the next picture after one that couldn't be loaded", async () => {
+    const town = (src: string) =>
+      ({ src, width: 600, height: 400, bounds: [-10, 38, -8, 39] }) as const;
+    const { rerender } = render(<Offices map={town("/old.webp")} pins={[lisbon]} />);
+    fireEvent.error(document.querySelector("[data-slot=locator-map-picture] img") as Element);
+    await waitFor(() => expect(document.querySelector("img")).toBeNull());
+    rerender(<Offices map={town("/new.webp")} pins={[lisbon]} />);
+    expect(document.querySelector("img")).toHaveAttribute("src", "/new.webp");
+    expect(screen.queryByRole("list")).toBeNull();
+  });
+
+  it("hands the focus on when pins join or come apart", () => {
+    const { rerender } = render(<Offices pins={[lisbon, vienna, bratislava]} />);
+    pin("2 places: Vienna, Bratislava").focus();
+    rerender(<Offices pins={[lisbon, vienna]} />);
+    expect(pin("Vienna")).toHaveFocus();
+    rerender(<Offices pins={[lisbon, bratislava, vienna]} />);
+    expect(pin("2 places: Bratislava, Vienna")).toHaveFocus();
+    // Not from somebody who is elsewhere.
+    pin("Lisbon").focus();
+    rerender(<Offices pins={[lisbon, vienna]} />);
+    expect(pin("Lisbon")).toHaveFocus();
+  });
+
   it("doesn't show a second list beside one of the page's own", async () => {
     const town = { src: "/a.webp", width: 6, height: 4, bounds: [-10, 38, -8, 39] } as const;
     render(

@@ -1020,6 +1020,8 @@ export const tokenNames = [
   "--glowyx-cart-button-fill",
   "--glowyx-cart-line-pad",
   "--glowyx-cart-line-picture-size",
+  "--glowyx-checkout-parts-surface",
+  "--glowyx-checkout-parts-aside",
   "--glowyx-checkout-section-pad",
   "--glowyx-checkout-section-fill",
   "--glowyx-coupon-field-radius",
