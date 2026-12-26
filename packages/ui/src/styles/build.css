@@ -108,6 +108,25 @@
   border-style: solid;
 }
 
+/* A Table with a pinned cell gives the cells of its other rows a line, whose width goes by the above. */
+:where([data-slot="table"])
+  > :where(thead)
+  > :where(tr)
+  > :where(td, th):where(:not(:not([data-slot]))),
+:where([data-slot="table"])
+  > :where(tbody, tfoot)
+  > :where(tr:not(:last-child))
+  > :where(td, th):where(:not(:not([data-slot]))) {
+  border-bottom-width: var(--glowyx-table-cell-line, 0);
+}
+
+:where([data-slot="table"])
+  > :where(tfoot)
+  > :where(tr:first-child)
+  > :where(td, th):where(:not(:not([data-slot]))) {
+  border-top-width: var(--glowyx-table-cell-line, 0);
+}
+
 /* Room for the shadow of a card in `depth-hard`, which preset-shadow.css can only ask for in a layer. */
 :where([data-slot][class~="bg-card"][class~="shadow-xs"]) {
   margin-inline-end: var(--glowyx-depth-room, 0);

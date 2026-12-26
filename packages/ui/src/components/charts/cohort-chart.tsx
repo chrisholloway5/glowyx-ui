@@ -324,7 +324,7 @@ export const CohortChart = forwardRef<HTMLElement, CohortChartProps>(function Co
             </TableRow>
           </TableBody>
         ) : null}
-        <TableBody className={average ? "[&>tr:first-child>*]:pt-2" : undefined}>
+        <TableBody className={average ? "[&>tr:first-child>:where(td,th)]:pt-2" : undefined}>
           {data.map((cohort, row) => {
             const id = ids[row] as string;
             const isPicked = picked === id;
