@@ -304,6 +304,7 @@ export const drawings = {
   "payment-field-frame": () => import("../variants/payment-field-frame.tsx"),
   "payment-mark": () => import("../variants/payment-mark.tsx"),
   "payment-method-picker": () => import("../variants/payment-method-picker.tsx"),
+  "payment-schedule": () => import("../variants/payment-schedule.tsx"),
   "period-picker": () => import("../variants/period-picker.tsx"),
   "period-stepper": () => import("../variants/period-stepper.tsx"),
   "permission-prompt": () => import("../variants/permission-prompt.tsx"),
