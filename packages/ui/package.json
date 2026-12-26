@@ -1660,6 +1660,10 @@
       "types": "./dist/components/ui/payment-method-picker.d.ts",
       "default": "./dist/components/ui/payment-method-picker.js"
     },
+    "./payment-schedule": {
+      "types": "./dist/components/ui/payment-schedule.d.ts",
+      "default": "./dist/components/ui/payment-schedule.js"
+    },
     "./pdf-source": {
       "types": "./dist/lib/pdf-source.d.ts",
       "default": "./dist/lib/pdf-source.js"

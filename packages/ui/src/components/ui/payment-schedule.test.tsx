@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -242,6 +242,6 @@ describe("PaymentScheduleTeaser", () => {
     expect(popup).toHaveTextContent("One payment each month, the first when you order.");
     expect(within(popup).getByRole("link", { name: "The terms" })).toBeVisible();
     await userEvent.keyboard("{Escape}");
-    expect(button).toHaveFocus();
+    await waitFor(() => expect(button).toHaveFocus());
   });
 });

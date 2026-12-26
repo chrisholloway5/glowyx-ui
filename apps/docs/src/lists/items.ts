@@ -726,6 +726,7 @@ import paymentCardItem from "../content/items/payment-card.ts";
 import paymentFieldFrameItem from "../content/items/payment-field-frame.ts";
 import paymentMarkItem from "../content/items/payment-mark.ts";
 import paymentMethodPickerItem from "../content/items/payment-method-picker.ts";
+import paymentScheduleItem from "../content/items/payment-schedule.ts";
 import pdfSourceItem from "../content/items/pdf-source.ts";
 import periodPickerItem from "../content/items/period-picker.ts";
 import periodStepperItem from "../content/items/period-stepper.ts";
@@ -1744,6 +1745,7 @@ export const items = listOf(
   paymentFieldFrameItem,
   paymentMarkItem,
   paymentMethodPickerItem,
+  paymentScheduleItem,
   pickupPickerItem,
   priceItem,
   priceTiersItem,

@@ -6073,6 +6073,18 @@
       ]
     },
     {
+      "name": "payment-schedule",
+      "type": "registry:ui",
+      "title": "Payment Schedule",
+      "description": "Shows what is due when: instalments, a deposit and the rest, or coming renewals.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/payment-schedule.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "pickup-picker",
       "type": "registry:ui",
       "title": "Pickup Picker",
