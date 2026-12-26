@@ -1,0 +1,14 @@
+{
+  "id": "balloon-alert",
+  "title": "Balloon with alert",
+  "category": "events",
+  "tags": [
+    "balloon warning",
+    "balloon problem",
+    "balloon error",
+    "check balloon",
+    "party warning",
+    "party problem"
+  ],
+  "shapes": [{ "part": "balloon" }, { "part": "badge-alert" }]
+}
