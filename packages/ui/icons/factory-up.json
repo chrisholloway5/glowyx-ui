@@ -1,0 +1,14 @@
+{
+  "id": "factory-up",
+  "title": "Factory with arrow up",
+  "category": "manufacturing",
+  "tags": [
+    "upload factory",
+    "factory up",
+    "send factory",
+    "raise factory",
+    "upload plant",
+    "plant up"
+  ],
+  "shapes": [{ "part": "factory" }, { "part": "badge-arrow-up" }]
+}

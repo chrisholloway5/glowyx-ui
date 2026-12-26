@@ -1,0 +1,14 @@
+{
+  "id": "factory-check",
+  "title": "Factory with check",
+  "category": "manufacturing",
+  "tags": [
+    "factory done",
+    "approved factory",
+    "confirmed factory",
+    "factory complete",
+    "plant done",
+    "approved plant"
+  ],
+  "shapes": [{ "part": "factory" }, { "part": "badge-check" }]
+}

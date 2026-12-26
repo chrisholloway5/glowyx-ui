@@ -1,0 +1,14 @@
+{
+  "id": "factory-plus",
+  "title": "Factory with plus",
+  "category": "manufacturing",
+  "tags": [
+    "add factory",
+    "new factory",
+    "create factory",
+    "extra factory",
+    "add plant",
+    "new plant"
+  ],
+  "shapes": [{ "part": "factory" }, { "part": "badge-plus" }]
+}

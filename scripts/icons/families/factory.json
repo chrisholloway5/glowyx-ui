@@ -1,0 +1,8 @@
+{
+  "id": "factory",
+  "title": "Factory",
+  "category": "manufacturing",
+  "names": ["factory", "plant"],
+  "shapes": [{ "part": "factory" }],
+  "badges": ["plus", "check", "x", "alert", "flame", "pin", "drop", "search", "down", "clock", "up"]
+}

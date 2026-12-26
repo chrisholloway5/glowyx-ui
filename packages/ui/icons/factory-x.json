@@ -1,0 +1,14 @@
+{
+  "id": "factory-x",
+  "title": "Factory with cross",
+  "category": "manufacturing",
+  "tags": [
+    "delete factory",
+    "cancel factory",
+    "factory failed",
+    "close factory",
+    "delete plant",
+    "cancel plant"
+  ],
+  "shapes": [{ "part": "factory" }, { "part": "badge-cross" }]
+}

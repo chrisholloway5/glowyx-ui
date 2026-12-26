@@ -1,0 +1,14 @@
+{
+  "id": "factory-drop",
+  "title": "Factory with drop",
+  "category": "manufacturing",
+  "tags": [
+    "factory water",
+    "wet factory",
+    "factory moisture",
+    "factory liquid",
+    "plant water",
+    "wet plant"
+  ],
+  "shapes": [{ "part": "factory" }, { "part": "badge-drop" }]
+}

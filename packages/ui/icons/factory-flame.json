@@ -1,0 +1,14 @@
+{
+  "id": "factory-flame",
+  "title": "Factory with flame",
+  "category": "manufacturing",
+  "tags": [
+    "hot factory",
+    "factory heat",
+    "popular factory",
+    "trending factory",
+    "hot plant",
+    "plant heat"
+  ],
+  "shapes": [{ "part": "factory" }, { "part": "badge-flame" }]
+}

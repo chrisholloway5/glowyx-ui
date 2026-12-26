@@ -1,0 +1,14 @@
+{
+  "id": "factory-clock",
+  "title": "Factory with clock",
+  "category": "manufacturing",
+  "tags": [
+    "factory history",
+    "recent factory",
+    "scheduled factory",
+    "factory time",
+    "plant history",
+    "recent plant"
+  ],
+  "shapes": [{ "part": "factory" }, { "part": "badge-clock" }]
+}
