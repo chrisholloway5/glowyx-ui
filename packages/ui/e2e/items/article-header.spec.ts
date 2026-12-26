@@ -16,10 +16,16 @@ const article = (title: string) => ({
   words: 2070,
 });
 
-for (const width of [390, 1280]) {
+const usual = "A boat that waited thirty years";
+for (const [width, title] of [
+  [390, usual],
+  [1280, usual],
+  // One word that is wider than the part of the picture with a dark ground.
+  [1024, "Donaudampfschifffahrtsgesellschaftskapitänsmützenabzeichen"],
+] as const) {
   test(`can be read on a white picture, at ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await openPiece(page, show, { props: { look: "cover" } });
+    await openPiece(page, show, { props: { look: "cover", article: article(title) } });
     await page.addStyleTag({
       content:
         "figure svg{background:#fff!important}figure > div > div:first-child svg *{fill:#fff!important}",
@@ -36,21 +42,24 @@ for (const width of [390, 1280]) {
   });
 }
 
-test("puts a long title below the picture on a phone, and on it on a wide page", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 390, height: 900 });
-  await openPiece(page, show, { props: { look: "cover", article: article(long) } });
-  const title = page.getByRole("heading");
-  const picture = page.locator("figure svg").first();
-  const isOnIt = async () => {
-    const [words, ground] = [await title.boundingBox(), await picture.boundingBox()];
-    return (words?.y ?? 0) < (ground?.y ?? 0) + (ground?.height ?? 0);
-  };
-  expect(await isOnIt()).toBe(false);
-  await page.setViewportSize({ width: 1280, height: 900 });
-  expect(await isOnIt()).toBe(true);
-});
+const japanese =
+  "三十年間待ち続けた小さな木造船を一冬かけて直すべきかどうかを午後の数時間で見分ける方法";
+for (const [language, words] of Object.entries({ English: long, Japanese: japanese }))
+  test(`puts a long title below the picture on a phone, and on it on a wide page: ${language}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await openPiece(page, show, { props: { look: "cover", article: article(words) } });
+    const title = page.getByRole("heading");
+    const picture = page.locator("figure svg").first();
+    const isOnIt = async () => {
+      const [words, ground] = [await title.boundingBox(), await picture.boundingBox()];
+      return (words?.y ?? 0) < (ground?.y ?? 0) + (ground?.height ?? 0);
+    };
+    expect(await isOnIt()).toBe(false);
+    await page.setViewportSize({ width: 1280, height: 900 });
+    expect(await isOnIt()).toBe(true);
+  });
 
 test("runs to both edges of a phone with its picture, and with nothing else", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 });
