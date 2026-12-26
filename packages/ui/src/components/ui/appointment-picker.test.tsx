@@ -349,7 +349,53 @@ it("holds a time before it is the value, and lets the last one go", async () => 
   expect(onValueChange).toHaveBeenCalledWith({ start: slot(24, 10), end: slot(24, 10, 30) });
   expect(holds[1]?.signal.aborted).toBe(false);
   await user.click(screen.getByRole("radio", { name: "10:00" }));
+  // The new one may be refused yet.
+  expect(holds[1]?.signal.aborted).toBe(false);
+  await holds[2]?.done();
   expect(holds[1]?.signal.aborted).toBe(true);
+  expect(holds[2]?.signal.aborted).toBe(false);
+});
+
+it("still holds the last time when the next one is refused, or left again", async () => {
+  const user = userEvent.setup();
+  const onValueChange = vi.fn();
+  const asked: { start: string; signal: AbortSignal; refuse: () => Promise<void> }[] = [];
+  render(
+    <AppointmentPicker
+      {...berlin}
+      slots={[slot(24, 9), slot(24, 10)]}
+      onError={() => {}}
+      onValueChange={onValueChange}
+      reserve={({ start }, { signal }) => {
+        if (asked.length === 0) {
+          asked.push({ start, signal, refuse: async () => {} });
+          return;
+        }
+        return new Promise<void>((_, reject) => {
+          asked.push({ start, signal, refuse: () => act(async () => reject(new Error("409"))) });
+        });
+      }}
+    />,
+  );
+  const radio = (name: string) => screen.getByRole("radio", { name });
+  await user.click(radio("10:00"));
+  await settle();
+  expect(onValueChange).toHaveBeenCalledTimes(1);
+
+  await user.click(radio("11:00"));
+  expect(radio("11:00")).toBeChecked();
+  await asked[1]?.refuse();
+  expect(radio("10:00")).toBeChecked();
+  expect(asked[0]?.signal.aborted).toBe(false);
+
+  // Whoever goes back to it while the next one is asked for doesn't have to ask for it again.
+  await user.click(radio("11:00"));
+  await user.click(radio("10:00"));
+  expect(asked.map(({ start }) => start)).toEqual([slot(24, 9), slot(24, 10), slot(24, 10)]);
+  expect(asked[2]?.signal.aborted).toBe(true);
+  expect(asked[0]?.signal.aborted).toBe(false);
+  expect(radio("10:00")).toBeChecked();
+  expect(onValueChange).toHaveBeenCalledTimes(1);
 });
 
 it("keeps the time it holds in the list, as the server counts it as taken", async () => {

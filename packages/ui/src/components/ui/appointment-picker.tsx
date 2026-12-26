@@ -162,7 +162,8 @@ export interface AppointmentPickerOwnProps
   layout?: "columns" | "stacked" | "strip" | undefined;
   /**
    * Holds a time on your server while a form is filled in. `onValueChange` waits for its promise.
-   * `signal` is aborted when another time is chosen: let this one go then.
+   * `signal` is aborted when the time isn't wanted any more: let it go then. A time that is held stays so
+   * until another one is held in its place.
    */
   reserve?: ((value: Appointment, context: { signal: AbortSignal }) => unknown) | undefined;
   /** Puts a button beside the chosen time. With a promise it turns until that is done. */
@@ -388,17 +389,23 @@ export const AppointmentPicker = forwardRef<HTMLDivElement, AppointmentPickerPro
       setHeld(next);
       onValueChange?.(next);
     };
-    const letGo = () => {
-      for (const hold of [asking, holding]) {
-        hold.current?.abort();
-        hold.current = null;
-      }
+    /** Takes back what is asked for just now. */
+    const stopAsking = () => {
+      asking.current?.abort();
+      asking.current = null;
       setPending(null);
-      setKept(null);
       setProblem("");
+    };
+    const letGo = () => {
+      stopAsking();
+      holding.current?.abort();
+      holding.current = null;
+      setKept(null);
     };
     // The page may have rendered anew by the time that the server answers.
     const keep = useStableCallback((next: Appointment) => {
+      // Not before: when the new time is refused, the last one is still held for them.
+      holding.current?.abort();
       holding.current = asking.current;
       asking.current = null;
       setPending(null);
@@ -416,12 +423,15 @@ export const AppointmentPicker = forwardRef<HTMLDivElement, AppointmentPickerPro
       view.refresh();
     });
     const choose = (start: string | null) => {
-      letGo();
       const next = start === null ? null : appointmentAt(start);
       if (!next || !reserve) {
+        letGo();
         commit(next);
         return;
       }
+      stopAsking();
+      // Back to the one that is theirs already. A server would say that it is taken.
+      if (kept !== null && kept === start && value?.start === start) return;
       const asked = new AbortController();
       const { signal } = asked;
       asking.current = asked;

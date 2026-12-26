@@ -48,7 +48,7 @@ const rows: PropDocs<AppointmentPickerOwnProps> = {
   reserve: {
     type: "(value: Appointment, { signal }) => unknown",
     description:
-      "Holds a time on your server while a form is filled in. onValueChange waits for its promise. When it throws, the time isn't chosen. signal is aborted when another time is chosen: let this one go then.",
+      "Holds a time on your server while a form is filled in. onValueChange waits for its promise. When it throws, the time isn't chosen, and the last one that was held stays. signal is aborted when a time isn't wanted any more, as when another is held in its place: let it go then.",
   },
   onConfirm: {
     type: "(value: Appointment) => unknown",
