@@ -233,8 +233,11 @@ describe("AnswerFeedback", () => {
     const { rerender } = render(<Rated maxLength={10} />);
     await press(thumb());
     expect(document.querySelector("[data-slot=character-count]")).toBeNull();
+    const box = screen.getByRole("textbox", { name: /Anything/ });
+    expect(box).not.toHaveAttribute("aria-describedby");
     write("12345678");
     expect(document.querySelector("[data-slot=character-count]")).toBeInTheDocument();
+    expect(box).toHaveAccessibleDescription();
     rerender(<Rated note={false} disclosure="The chat is sent along." />);
     expect(screen.queryByRole("textbox", { name: /Anything/ })).toBeNull();
     expect(screen.getByText("The chat is sent along.")).toBeInTheDocument();

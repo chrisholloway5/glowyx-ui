@@ -174,6 +174,7 @@ const Question = forwardRef<HTMLElement, QuestionProps>(function Question(
     },
   );
   const isEmpty = reasons.length === 0 && note.trim() === "";
+  const isNearLimit = note.length >= maxLength * 0.8;
   const send = () => {
     if (!isEmpty && !pending) submit({ rating, reasons, note: note.trim() });
   };
@@ -291,7 +292,7 @@ const Question = forwardRef<HTMLElement, QuestionProps>(function Question(
                       autoGrow
                       rows={2}
                       aria-label={words.note}
-                      aria-describedby={`${id}-count`}
+                      aria-describedby={isNearLimit ? `${id}-count` : undefined}
                       placeholder={words.note}
                       maxLength={maxLength}
                       readOnly={pending}
@@ -304,7 +305,7 @@ const Question = forwardRef<HTMLElement, QuestionProps>(function Question(
                         send();
                       }}
                     />
-                    {note.length >= maxLength * 0.8 && (
+                    {isNearLimit && (
                       <CharacterCount
                         id={`${id}-count`}
                         unit="code-units"
