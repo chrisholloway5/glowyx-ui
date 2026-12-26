@@ -1,0 +1,14 @@
+{
+  "id": "ruler-horizontal",
+  "title": "Ruler horizontal",
+  "category": "text",
+  "tags": ["measure", "document", "units", "scale"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 6.75, 19.5, 10.5, 2.25] },
+    { "role": "cut", "line": [5.25, 6.75, 5.25, 9.75] },
+    { "role": "cut", "line": [8.25, 6.75, 8.25, 9.75] },
+    { "role": "cut", "line": [12, 6.75, 12, 12.75] },
+    { "role": "cut", "line": [15.75, 6.75, 15.75, 9.75] },
+    { "role": "cut", "line": [18.75, 6.75, 18.75, 9.75] }
+  ]
+}

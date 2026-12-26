@@ -1,0 +1,14 @@
+{
+  "id": "redact",
+  "title": "Redact",
+  "category": "text",
+  "tags": ["black out", "censor", "confidential", "hide text"],
+  "mirror": true,
+  "shapes": [
+    { "role": "line", "line": [2.25, 3.75, 6.75, 3.75] },
+    { "role": "dot", "rect": [10.5, 1.5, 12, 4.5, 1] },
+    { "role": "dot", "rect": [1.5, 9.75, 13.5, 4.5, 1] },
+    { "role": "line", "line": [18.75, 12, 21.75, 12] },
+    { "role": "line", "line": [2.25, 20.25, 15.75, 20.25] }
+  ]
+}

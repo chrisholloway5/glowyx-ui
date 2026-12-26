@@ -1,0 +1,13 @@
+{
+  "id": "grammar",
+  "title": "Grammar",
+  "category": "text",
+  "tags": ["proofread", "language", "sentence", "correct"],
+  "mirror": true,
+  "shapes": [
+    { "role": "line", "line": [2.25, 3.75, 21.75, 3.75], "soft": true },
+    { "role": "line", "line": [2.25, 8.25, 14.25, 8.25], "soft": true },
+    { "role": "line", "path": "M2.25 16.5c1.25-2.25 2.75-2.25 4 0s2.75 2.25 4 0" },
+    { "part": "badge-check" }
+  ]
+}
