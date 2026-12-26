@@ -660,8 +660,10 @@ export function MatrixCells({
                     data-active={column === activeColumn ? "" : undefined}
                     className={cn(
                       "min-w-0 overflow-hidden whitespace-nowrap leading-4 data-active:text-foreground",
+                      // As narrow as the letters are high, but with room for the tail of a "g", which would be cut off. In
+                      // turned text my and py are the left and the right side.
                       upright
-                        ? "max-h-32 rotate-180 justify-self-center text-ellipsis leading-none [writing-mode:vertical-rl]"
+                        ? "-my-0.5 max-h-32 rotate-180 justify-self-center text-ellipsis py-0.5 leading-none [writing-mode:vertical-rl]"
                         : stride > 1
                           ? "text-ellipsis text-start"
                           : "text-ellipsis text-center",

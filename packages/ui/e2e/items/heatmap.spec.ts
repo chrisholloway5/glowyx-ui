@@ -113,3 +113,22 @@ test("the cells fill their columns under upright names, with and without their n
   // Both at once is what this is about.
   expect(seen).toContain("upright, numbers");
 });
+
+test("an upright name shows whole letters, also below the line", async ({ page }) => {
+  await page.setViewportSize({ width: 240, height: 700 });
+  await open(page);
+  const names = await chart(page, "Long names")
+    .locator('[data-slot="heatmap-column-name"]:not([data-hidden])')
+    .evaluateAll((all) =>
+      all.map((name) => {
+        const letters = (name.firstElementChild as Element).getBoundingClientRect();
+        const box = name.getBoundingClientRect();
+        return {
+          mode: getComputedStyle(name).writingMode,
+          // The left side is under the letters: they run from the bottom to the top. A hair more is rounding.
+          isCut: Math.max(box.left - letters.left, letters.right - box.right) > 0.5,
+        };
+      }),
+    );
+  expect(names).toEqual(Array(4).fill({ mode: "vertical-rl", isCut: false }));
+});
