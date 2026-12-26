@@ -147,7 +147,8 @@ const fold = (text: string) =>
       .toLowerCase(),
   ).trim();
 
-const bare = (word: string) => word.replace(/\.+$/, "");
+/** Looks from the first point of a row only: from each of them, a long row would take too long. */
+const bare = (word: string) => word.replace(/(?<!\.)\.+$/, "");
 
 interface Words {
   /** Every name of a unit. `alone` is its number where the language says it in the word: "ساعتان" is 2 hours. */

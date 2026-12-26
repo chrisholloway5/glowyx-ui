@@ -162,9 +162,9 @@ describe("parseDuration", () => {
     }
   });
 
-  it("is quick with a long row of numbers and colons", () => {
+  it.each([":1", "."])("is quick with a long row of %s", (part) => {
     const start = performance.now();
-    expect(read(`1${":1".repeat(200_000)}h9`)).toBe("unknown");
+    expect(read(`1${part.repeat(200_000)}h9`)).toBe("unknown");
     expect(performance.now() - start).toBeLessThan(1000);
   });
 
