@@ -1,12 +1,15 @@
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { runInNewContext } from "node:vm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import type { Report } from "../../apps/figma/src/make.ts";
 import type { FromWindow, ToWindow } from "../../apps/figma/src/talk.ts";
 import { Asking } from "../../apps/figma/src/talk.ts";
 import { unpack } from "../../apps/figma/src/ui/unpack.ts";
 import { buildPlugin, pack, partsOf } from "./plugin.ts";
 import { smallKit } from "./small-kit.ts";
+import { makeStandIn } from "./stand-in/figma.ts";
 
 describe("the kit's data", () => {
   it("comes out of the window as it went in", async () => {
@@ -82,5 +85,38 @@ describe("the built plugin", () => {
     const code = file("code.js");
     // What the build turns into older code. A private field or "??" left in it would stop the plugin.
     expect(code).not.toMatch(/\?\?=|\?\.\[|\bthis\.#/);
+  });
+
+  it("has no words in its main code that Figma takes for loading a module, not even in a comment", () => {
+    expect(file("code.js")).not.toMatch(/^(.*)\bimport\s*(\(|\/\/|\/\*|<!--|-->)/m);
+  });
+
+  it("makes the kit with nothing but the language, a clock and Figma", async () => {
+    const { figma, document } = makeStandIn();
+    const parts = partsOf(smallKit());
+    const report = await new Promise<Report>((done, failed) => {
+      const ui = {
+        onmessage: (_: FromWindow) => {},
+        /** The window: it hands over a part when it is asked for one. */
+        async postMessage(message: ToWindow) {
+          if (message.is === "need")
+            ui.onmessage({
+              ...{ is: "part", name: message.name },
+              data: await unpack(parts[message.name] ?? ""),
+            });
+          if (message.is === "done") done(message.report);
+          if (message.is === "failed") failed(new Error(message.why));
+        },
+      };
+      const more = { ui, showUI: () => {}, commitUndo: () => {} };
+      // A context has what the language has, and neither TextEncoder nor structuredClone, as in Figma.
+      runInNewContext(file("code.js"), {
+        ...{ figma: Object.assign(figma, more), __html__: file("ui.html") },
+        setTimeout,
+      });
+      ui.onmessage({ is: "make", wish: { icons: true, components: "all" } });
+    });
+    expect(report).toMatchObject({ icons: 2, components: 2, notes: [], stopped: false });
+    expect(document.pages).toHaveLength(4);
   });
 });
