@@ -162,6 +162,7 @@ export const ScrollProgress = forwardRef<HTMLElement, ScrollProgressProps>(funct
   const lights = useId();
   const track = useRef<HTMLDivElement>(null);
   const still = useReducedMotion();
+  const [element, setElement] = useState<Element | null>(null);
   const [scroller, setScroller] = useState<Element | null>(null);
   const [scrolls, setScrolls] = useState(false);
   const area = useMemo(() => ({ current: scroller }), [scroller]);
@@ -170,15 +171,16 @@ export const ScrollProgress = forwardRef<HTMLElement, ScrollProgressProps>(funct
   const ids = variant === "steps" ? (sections ?? []) : [];
   const names = ids.join(" ");
 
-  // After every render: only so is an article found that came later. The same answer renders nothing.
-  // eslint-disable-next-line -- it settles at once, since the scroller doesn't depend on it
+  // After every render: only so is an article found that came later, or in place of another one. The same
+  // answer renders nothing.
+  // eslint-disable-next-line -- it settles at once, since neither of the two depends on it
   useEffect(() => {
-    const element = target ? target.current : pageOf(document.documentElement);
-    setScroller(element && scrollerFor(element, axis));
+    const found = target ? target.current : pageOf(document.documentElement);
+    setElement(found);
+    setScroller(found && scrollerFor(found, axis));
   });
 
   useEffect(() => {
-    const element = target ? target.current : scroller;
     const box = track.current;
     if (!scroller || !element || !box || !overflowing) return;
     const bars = [...box.querySelectorAll("[data-slot=scroll-progress-fill]")];
@@ -239,7 +241,7 @@ export const ScrollProgress = forwardRef<HTMLElement, ScrollProgressProps>(funct
       sizes.disconnect();
       for (const { animation } of drawn) animation.cancel();
     };
-  }, [target, scroller, overflowing, axis, kind, names, label, still, subscribe]);
+  }, [element, scroller, overflowing, axis, kind, names, label, still, subscribe]);
 
   const fill = "scroll-progress-fill";
   return usePart(

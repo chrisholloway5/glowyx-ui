@@ -15,13 +15,17 @@ const fills = () => [...document.querySelectorAll("[data-slot=scroll-progress-fi
 const track = () => document.querySelector("[data-slot=scroll-progress-track]") as HTMLElement;
 const frame = () => act(() => vi.advanceTimersByTime(16));
 
-function Area({ article = false, ...props }: ScrollProgressProps & { article?: boolean }) {
+function Area({
+  article = false,
+  post,
+  ...props
+}: ScrollProgressProps & { article?: boolean; post?: string }) {
   const box = useRef<HTMLDivElement>(null);
   const text = useRef<HTMLElement>(null);
   return (
     <div ref={box} data-testid="area" style={{ overflowY: "auto" }}>
       <ScrollProgress target={article ? text : box} {...props} />
-      <article ref={text}>
+      <article key={post} ref={text}>
         {["first", "second", "third"].map((id) => (
           <h2 key={id} id={id}>
             {id}
@@ -110,6 +114,22 @@ describe("ScrollProgress", () => {
     expect(shares()).toEqual([1]);
     scrollTo(2900);
     expect(shares()).toEqual([1]);
+  });
+
+  it("goes on with the article that comes in place of another", () => {
+    Object.assign(layout, { length: 3000, article: [200, 1301] });
+    // An article that has left the page has no box.
+    vi.mocked(Element.prototype.getClientRects).mockImplementation(function (this: Element) {
+      return (this.isConnected ? [{}] : []) as unknown as DOMRectList;
+    });
+    const { rerender } = render(<Area article post="first" label="Read" />);
+    scrollTo(700);
+    expect(shares()).toEqual([0.5]);
+    rerender(<Area article post="second" label="Read" />);
+    expect(track()).not.toHaveClass("invisible");
+    scrollTo(450);
+    expect(track()).toHaveAttribute("aria-valuenow", "25");
+    expect(shares()).toEqual([0.25]);
   });
 
   it("fills up at once for an article shorter than the view, when its end comes into view", () => {
