@@ -85,6 +85,10 @@ export default {
       text: "There is no sign-in, and whoever reaches the address can ask at your cost. `app/api/chat/route.ts` is the place to look who asks, and how often. The privacy notice is a sample and no legal advice.",
     },
   ],
+  size: {
+    limit: 450_000,
+    why: "A conversation has the area that keeps its place while an answer grows, the box that takes files, the actions and sources of each answer and the list of all conversations beside it. The colours of code, the register, the choice of how to answer, a question for leave and the passage behind a source come after the page.",
+  },
   accessibility:
     "Each question is a heading, so a screen reader goes from one to the next by its own key. A short answer is read out once it is whole, of a long one only that it is there. Text from the assistant is drawn as text: no HTML of it runs, and a link that isn't safe stays words.",
 } as const satisfies Item;

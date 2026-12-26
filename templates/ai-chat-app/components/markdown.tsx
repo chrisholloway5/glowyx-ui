@@ -2,8 +2,6 @@
 
 import {
   Citation,
-  Code,
-  CodeBlock,
   Link,
   ProseSkip,
   safeUrl,
@@ -13,11 +11,13 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  Code as Word,
 } from "glowyx-ui";
 import { createContext, Fragment, memo, type ReactNode, useContext } from "react";
 import { type Block, blocksOf, type Inline } from "@/lib/markdown";
 import { citationOf } from "@/lib/source";
 import type { Source } from "@/lib/types";
+import { Code } from "./code";
 
 /** The sources of the answer that is drawn, and what a press on one of them does. */
 export const SourcesContext = createContext<{
@@ -56,7 +56,7 @@ function BlockView({ block }: { block: Block }) {
     case "code":
       return (
         <ProseSkip className="my-4">
-          <CodeBlock code={block.text} language={block.language} maxLines={24} surface="muted" />
+          <Code code={block.text} language={block.language} />
         </ProseSkip>
       );
     case "quote":
@@ -130,7 +130,7 @@ function Words({ children }: { children: readonly Inline[] }): ReactNode {
       case "text":
         return <Fragment key={key}>{part.text}</Fragment>;
       case "code":
-        return <Code key={key}>{part.text}</Code>;
+        return <Word key={key}>{part.text}</Word>;
       case "strong":
       case "em":
       case "del": {

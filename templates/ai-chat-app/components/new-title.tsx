@@ -2,22 +2,20 @@
 
 import { InlineEdit, InlineEditInput } from "glowyx-ui";
 
-interface TitleProps {
+interface NewTitleProps {
   title: string;
-  isNaming: boolean;
-  onNaming: (isNaming: boolean) => void;
+  onDone: () => void;
   onRename: (title: string) => void;
 }
 
-/** The title of a conversation, and the field for another one. */
-export function Title({ title, isNaming, onNaming, onRename }: TitleProps) {
-  if (!isNaming) return title;
+/** The field for another title, in the place of the one before. */
+export function NewTitle({ title, onDone, onRename }: NewTitleProps) {
   return (
     <InlineEdit
       label="title"
       value={title}
       editing
-      onEditingChange={onNaming}
+      onEditingChange={(isEditing) => !isEditing && onDone()}
       onSave={onRename}
       validate={(name) => (name.trim() ? null : "A conversation needs a title.")}
       size="sm"

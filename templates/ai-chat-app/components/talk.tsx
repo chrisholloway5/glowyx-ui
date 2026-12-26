@@ -46,13 +46,13 @@ import { DeskBar } from "./desk-bar";
 import { SourcesContext } from "./markdown";
 import { PromptBox } from "./prompt-box";
 import { QuestionTabs } from "./question-tabs";
-import { Register } from "./register";
 import { RunningCard } from "./running-card";
 import { StandInNote } from "./stand-in-note";
-import { Title } from "./title";
 import { Turns } from "./turns";
 
-/** It comes along when somebody opens a source. */
+/** These come along when somebody wants them. */
+const Register = dynamic(() => import("./register").then((file) => file.Register));
+const NewTitle = dynamic(() => import("./new-title").then((file) => file.NewTitle));
 const SourceDrawer = dynamic(() => import("./source-drawer").then((file) => file.SourceDrawer));
 
 /** The longest answer that a screen reader reads out by itself, in letters. That is about a minute. */
@@ -179,12 +179,15 @@ function Inside({ chat, turns, status, viewport }: InsideProps) {
         <DeskBar
           size="line"
           title={
-            <Title
-              title={chat.title}
-              isNaming={isNaming}
-              onNaming={setNaming}
-              onRename={(name) => void rename(id, name)}
-            />
+            isNaming ? (
+              <NewTitle
+                title={chat.title}
+                onDone={() => setNaming(false)}
+                onRename={(name) => void rename(id, name)}
+              />
+            ) : (
+              chat.title
+            )
           }
           actions={
             <div className="flex shrink-0 items-center gap-0.5 @2xl/talk:pe-12 @min-[60rem]/talk:pe-52">

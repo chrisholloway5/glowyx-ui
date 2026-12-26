@@ -7,7 +7,6 @@ import {
   AttachmentMedia,
   AttachmentRemove,
   type ChatStatus,
-  ModelPicker,
   PromptInput,
   PromptInputAttach,
   PromptInputHeader,
@@ -17,16 +16,18 @@ import {
   type PromptInputTextareaProps,
   PromptInputToolbar,
 } from "glowyx-ui";
-import { Lightbulb, Zap } from "lucide-react";
+import dynamic from "next/dynamic";
 import { type RefObject, useState } from "react";
 import { site } from "@/content/site";
-import { isWay, ways } from "@/content/ways";
 import { accepted, takeFiles, useFiles } from "@/lib/files";
 import { limits } from "@/lib/limits";
-import { set, useSettings } from "@/lib/settings";
+import { useSettings } from "@/lib/settings";
 
-const marks = { quick: <Zap />, thorough: <Lightbulb /> };
-const models = ways.map((way) => ({ ...way, mark: marks[way.id] }));
+/** It comes along once one can write, which it need not be waited for. */
+const WayPicker = dynamic(() => import("./way-picker").then((file) => file.WayPicker), {
+  ssr: false,
+  loading: () => <span className="h-8 w-24" />,
+});
 
 interface PromptBoxProps
   extends Pick<PromptInputProps, "draftKey" | "onStop" | "label">,
@@ -51,7 +52,7 @@ export function PromptBox({
   ...props
 }: PromptBoxProps) {
   const { files: own } = useFiles();
-  const { way, send } = useSettings();
+  const { send } = useSettings();
   const [ids, setIds] = useState(first);
   const [trouble, setTrouble] = useState("");
   const files = ids.flatMap((id) => own.find((file) => file.id === id) ?? []);
@@ -143,17 +144,7 @@ export function PromptBox({
         />
         <PromptInputToolbar>
           <PromptInputAttach tooltip="Attach, drop or paste files of text" />
-          <ModelPicker
-            models={models}
-            value={way}
-            onValueChange={(id) => isWay(id) && set({ way: id })}
-            disabled={isBusy}
-            labels={{
-              title: "How to answer",
-              trigger: (name) => `How to answer: ${name}`,
-              placeholder: "How to answer",
-            }}
-          />
+          <WayPicker disabled={isBusy} />
           <PromptInputSubmit sendLabel="Ask" />
         </PromptInputToolbar>
       </PromptInput>
