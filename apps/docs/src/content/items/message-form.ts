@@ -359,8 +359,8 @@ export default {
     ],
   },
   size: {
-    limit: 6500,
-    why: "The fields of a contact form with their words, the sending and all its outcomes, and the answer that takes the form's place.",
+    limit: 5000,
+    why: "The fields of a contact form with their words and their counts, and all that can go wrong with sending.",
   },
   keyboard: [
     {

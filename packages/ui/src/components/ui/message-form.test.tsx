@@ -5,19 +5,17 @@ import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import {
+  type MessageFormAnswer,
+  type MessageFormSend,
+  type MessageFormValues,
+  useMessageForm,
+} from "../../hooks/use-message-form.js";
 import { FileUpload } from "./file-upload.js";
 import { Form } from "./form.js";
 import { Input } from "./input.js";
-import {
-  MessageForm,
-  type MessageFormAnswer,
-  MessageFormFields,
-  type MessageFormProps,
-  type MessageFormSend,
-  MessageFormSent,
-  type MessageFormValues,
-  useMessageForm,
-} from "./message-form.js";
+import { MessageForm, MessageFormFields, type MessageFormProps } from "./message-form.js";
+import { MessageFormSent } from "./message-form-sent.js";
 import { PhoneInput } from "./phone-input.js";
 
 const form = () => screen.getByRole("form", { name: "Send message" });
@@ -99,17 +97,6 @@ function Question({ onSend }: { onSend: MessageFormSend }) {
       <p>{message}</p>
       <button type="submit">{status}</button>
     </Form>
-  );
-}
-
-/** Sends without a form. */
-function Bare({ onSend }: { onSend: MessageFormSend }) {
-  const { submit } = useMessageForm(onSend);
-  const values = { message: "Hello", tags: ["a", "b"], agreed: true, no: false, nothing: null };
-  return (
-    <button type="button" onClick={() => submit(values)}>
-      Go
-    </button>
   );
 }
 
@@ -801,52 +788,5 @@ describe("a layout of your own", () => {
     expect(field("Where to?")).toHaveAccessibleDescription("Unknown.");
     expect(screen.getByText("Closed.")).toBeVisible();
     expect(screen.getByRole("button", { name: "error" })).toBeVisible();
-  });
-
-  it("makes the form's data of the values where there is no form", async () => {
-    const seen: [string, FormDataEntryValue][] = [];
-    render(
-      <Bare
-        onSend={(_, { formData }) => {
-          seen.push(...formData.entries());
-        }}
-      />,
-    );
-    await userEvent.click(screen.getByRole("button"));
-    expect(seen).toEqual([
-      ["message", "Hello"],
-      ["tags", "a"],
-      ["tags", "b"],
-      ["agreed", "on"],
-    ]);
-  });
-
-  it("draws the answer alone", async () => {
-    const onAgain = vi.fn();
-    const ref = createRef<HTMLElement>();
-    const { container, rerender } = render(
-      <MessageFormSent
-        ref={ref}
-        className="mt-8"
-        email="<img src=x onerror=alert(1)>"
-        reply="We answer on Monday."
-        headingLevel={3}
-        onAgain={onAgain}
-      >
-        <p>Your number is 77.</p>
-      </MessageFormSent>,
-    );
-    expect(ref.current).toHaveClass("mt-8");
-    expect(screen.getByRole("heading", { level: 3 })).toHaveTextContent("We have your message");
-    expect(ref.current).toHaveTextContent("The answer goes to <img src=x onerror=alert(1)>.");
-    expect(ref.current?.querySelector("img")).toBeNull();
-    expect(screen.getByText("Your number is 77.")).toBeVisible();
-    await userEvent.click(screen.getByRole("button", { name: "Send another" }));
-    expect(onAgain).toHaveBeenCalledOnce();
-    expect(document.body).not.toBe(ref.current);
-    await expectNoA11yViolations(container);
-    rerender(<MessageFormSent />);
-    expect(screen.queryByRole("button")).toBeNull();
-    expect(container).toHaveTextContent(/^We have your message$/);
   });
 });
