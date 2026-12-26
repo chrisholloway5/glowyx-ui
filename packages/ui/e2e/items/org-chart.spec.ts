@@ -302,6 +302,38 @@ test("a card is pressed anywhere, but for the button of its team", everywhere, a
   expect(stops).toEqual(["7 under Ana Silva", "Tom Baker", "2 under Tom Baker", "Lea Fischer"]);
 });
 
+test("shows the same people when a list becomes a chart", everywhere, async ({ page }) => {
+  const [phone, turned] = [
+    { width: 500, height: 900 },
+    { width: 900, height: 500 },
+  ];
+  for (const [scene, id] of [
+    ["Many", "top"],
+    ["ManyFocused", "12 c"],
+  ] as const) {
+    await page.setViewportSize(phone);
+    await open(page, scene);
+    for (let turn = 0; turn < 2; turn++) {
+      await page.setViewportSize(turned);
+      await expect(async () => {
+        const [one, outer] = [await boxOf(card(page, id)), await boxOf(box(page))];
+        expect(one.middle).toBeCloseTo(outer.middle, -1);
+      }).toPass({ timeout: 3000 });
+      await page.setViewportSize(phone);
+      await expect(page.locator("ul[data-kind=row]").first()).toHaveCSS("display", "block");
+    }
+  }
+  // Somebody who has the focus is what people look at.
+  const button = toggle(page, "Lead 3");
+  await button.focus();
+  await page.setViewportSize(turned);
+  await expect(async () => {
+    const [one, outer] = [await boxOf(button), await boxOf(box(page))];
+    expect(one.x).toBeGreaterThan(outer.x);
+    expect(one.x + one.width).toBeLessThan(outer.x + outer.width);
+  }).toPass({ timeout: 3000 });
+});
+
 test("begins in the middle in a dialog that opens later", async ({ page }) => {
   await page.setViewportSize({ width: 900, height: 800 });
   await open(page, "InADialog");

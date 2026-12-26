@@ -22,6 +22,7 @@ import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-eff
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
+import { useResizeObserver } from "../../hooks/use-resize-observer.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { initialsOf } from "../../lib/avatar-initials.js";
 import { orgChartCss } from "../../lib/org-chart-lines.js";
@@ -416,6 +417,27 @@ const Root = forwardRef<HTMLElement, OrgChartProps>(function OrgChart(
     const moved = was.button.getBoundingClientRect().left - was.left;
     was.button.closest("[data-slot=scroll-box]")?.scrollBy?.({ left: moved, behavior: "instant" });
   }, [open]);
+
+  // ---- A list that becomes a chart, as when a phone is turned, is all at once wider than its box.
+
+  const wasChart = useRef(false);
+  useResizeObserver(root, ({ width }) => {
+    const list = root.current?.querySelector("[data-slot=org-chart-list]");
+    const box = list?.closest("[data-slot=scroll-box]");
+    const isChart = width > 0 && !!list && getComputedStyle(list).flexDirection === "row";
+    if (isChart && !wasChart.current && box) {
+      const card =
+        list.querySelector("[data-slot=org-chart-card]:focus-within") ??
+        list.querySelector("[aria-current]>[data-slot=org-chart-card]") ??
+        list.querySelector("[data-slot=org-chart-card]");
+      const [outer, inner] = [box, card ?? box].map((each) => each.getBoundingClientRect());
+      if (outer && inner && (inner.left < outer.left || inner.right > outer.right)) {
+        const left = (inner.left + inner.right - outer.left - outer.right) / 2;
+        box.scrollBy?.({ left, behavior: "instant" });
+      }
+    }
+    wasChart.current = isChart;
+  });
 
   const chart: ChartContextValue = {
     open: useMemo(() => new Set(open), [open]),
