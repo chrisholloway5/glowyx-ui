@@ -3,6 +3,7 @@
 import { cn } from "cn";
 import {
   Children,
+  type CSSProperties,
   Fragment,
   forwardRef,
   isValidElement,
@@ -291,7 +292,10 @@ const Wall = forwardRef<HTMLElement, MasonryProps>(function Masonry(
   const guesses =
     isDrawn && estimate && minItemWidth === undefined
       ? // Whole numbers, and none without a height: two cards would lie on each other.
-        items.map((item, at) => Math.max(1, Math.round(estimate(item, at)) || 1))
+        items.map((item, at) => {
+          const guess = estimate(item, at);
+          return Number.isFinite(guess) ? Math.max(1, Math.round(guess)) : 1;
+        })
       : [];
   const isGuessed = guesses.length > 0;
   const counts = stepsOf(columns, (count) =>
@@ -339,11 +343,13 @@ const Wall = forwardRef<HTMLElement, MasonryProps>(function Masonry(
         wall.classes,
         className,
       )}
-      style={{
-        "--glowyx-masonry-tolerance": Number.isFinite(slack) ? `${slack}px` : "infinite",
-        ...wall.style,
-        ...style,
-      }}
+      style={
+        {
+          "--glowyx-masonry-tolerance": Number.isFinite(slack) ? `${slack}px` : "infinite",
+          ...wall.style,
+          ...style,
+        } as CSSProperties
+      }
     >
       {cards.map(([key, card], at) => {
         const own = layoutWriter(props.respondTo);

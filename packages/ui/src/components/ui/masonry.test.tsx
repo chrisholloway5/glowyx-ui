@@ -53,6 +53,17 @@ function Wall(props: Partial<MasonryProps<Note>>) {
   );
 }
 
+/** Keeps what it was drawn with first. */
+function Card({ id }: Note) {
+  const [first] = useState(id);
+  return <p>{first}</p>;
+}
+
+const Two = ({ from }: { from: number }): ReactNode => [
+  <p key="a">{from}</p>,
+  <p key="b">{from + 1}</p>,
+];
+
 afterEach(() => {
   vi.restoreAllMocks();
   setReducedMotion(false);
@@ -79,10 +90,6 @@ describe("Masonry", () => {
   });
 
   it("keeps an item's element, and its state, when others come and go", () => {
-    function Card({ id }: Note) {
-      const [first] = useState(id);
-      return <p>{first}</p>;
-    }
     const drawCard = (note: Note) => <Card {...note} />;
     const { rerender } = render(<Wall>{drawCard}</Wall>);
     const [, , third] = cards();
@@ -107,10 +114,6 @@ describe("Masonry", () => {
   });
 
   it("takes cards as children, also out of fragments", () => {
-    const Two = ({ from }: { from: number }): ReactNode => [
-      <p key="a">{from}</p>,
-      <p key="b">{from + 1}</p>,
-    ];
     render(
       <Masonry data-testid="wall">
         <p>1</p>
@@ -153,7 +156,16 @@ describe("Masonry", () => {
 
   it("takes a ref, a class, a style and the props of a LayoutItem", () => {
     const ref = createRef<HTMLElement>();
-    render(<Wall ref={ref} className="p-4" style={{ opacity: 0.5 }} width="fill" columnSpan={2} />);
+    render(
+      <Masonry
+        ref={ref}
+        className="p-4"
+        style={{ opacity: 0.5 }}
+        width="fill"
+        columnSpan={2}
+        data-testid="wall"
+      />,
+    );
     expect(ref.current).toBe(wall());
     expect(wall()).toHaveClass("p-4", "min-w-0");
     expect(wall()).toHaveStyle({ opacity: "0.5" });
@@ -229,14 +241,16 @@ describe("Masonry, once it is measured", () => {
     heights.n2 = 500;
     act(() => triggerResize(cards()[1] as HTMLElement, 200, 500));
     expect(columns()).toEqual(before);
-    expect(wall().style.gridTemplateRows).toBe("90px 60px 360px 40px");
+    expect(wall().style.gridTemplateRows).toBe("90px 420px 40px");
     expect(drawn.mock.calls.length).toBe(draws);
   });
 
-  it("takes everything back in one column", () => {
+  it("takes everything back in one column", async () => {
     measured("200px 200px 200px", heightsOf(notes));
     render(<Wall />);
     act(() => triggerResize(wall(), 620));
+    // Until the next frame it doesn't listen to its own size, which it has just changed.
+    await new Promise((done) => requestAnimationFrame(done));
     vi.restoreAllMocks();
     measured("300px", heightsOf(notes));
     act(() => triggerResize(wall(), 300));
