@@ -1,0 +1,14 @@
+{
+  "id": "trophy-x",
+  "title": "Trophy with cross",
+  "category": "sports",
+  "tags": [
+    "delete trophy",
+    "cancel trophy",
+    "trophy failed",
+    "close trophy",
+    "delete winner",
+    "cancel winner"
+  ],
+  "shapes": [{ "part": "trophy" }, { "part": "badge-cross" }]
+}

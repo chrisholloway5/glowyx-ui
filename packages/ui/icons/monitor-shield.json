@@ -1,0 +1,14 @@
+{
+  "id": "monitor-shield",
+  "title": "Monitor with shield",
+  "category": "devices",
+  "tags": [
+    "screen protection",
+    "safe screen",
+    "screen security",
+    "insured screen",
+    "desktop protection",
+    "safe desktop"
+  ],
+  "shapes": [{ "part": "monitor" }, { "part": "badge-shield", "inside": true, "move": [-6.75, -9] }]
+}

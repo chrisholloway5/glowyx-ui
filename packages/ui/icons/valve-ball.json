@@ -1,0 +1,19 @@
+{
+  "id": "valve-ball",
+  "title": "Ball valve",
+  "category": "manufacturing",
+  "tags": ["quarter turn", "process plant", "piping diagram", "valve", "pipe"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[2.25, 5.25, 1], [9, 10], [9, 14], [2.25, 18.75, 1]],
+      "close": true
+    },
+    {
+      "role": "body",
+      "points": [[21.75, 5.25, 1], [15, 10], [15, 14], [21.75, 18.75, 1]],
+      "close": true
+    },
+    { "role": "line", "circle": [12, 12, 3] }
+  ]
+}

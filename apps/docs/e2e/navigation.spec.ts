@@ -152,6 +152,7 @@ test("the header says which part of the site you are in", async ({ page }) => {
   for (const [path, title] of [
     ["/docs/components/dialog/", "Components"],
     ["/docs/categories/charts/", "Components"],
+    ["/docs/templates/", "Templates"],
     ["/docs/blocks/", "Templates"],
     ["/docs/fonts/", "Themes"],
     ["/docs/getting-started/", "Guides"],

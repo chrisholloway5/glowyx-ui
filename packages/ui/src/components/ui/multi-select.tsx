@@ -793,6 +793,7 @@ export const MultiSelectField = forwardRef<HTMLInputElement, MultiSelectFieldPro
             fieldClasses.frameStates,
             frameHeight[size],
             fieldVariants[variant ?? inherited],
+            "rounded-(--glowyx-multi-select-radius,var(--glowyx-fields-corner,var(--glowyx-radius-field,--theme(--radius-md))))",
           ],
           className,
         )}

@@ -1,0 +1,15 @@
+{
+  "id": "megaphone-search",
+  "title": "Megaphone search",
+  "category": "marketing",
+  "tags": [
+    "find announcement",
+    "look for announcement",
+    "browse announcement",
+    "announcement lookup",
+    "find campaign",
+    "look for campaign"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "megaphone" }, { "part": "badge-search" }]
+}

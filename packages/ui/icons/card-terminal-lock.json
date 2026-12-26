@@ -1,0 +1,14 @@
+{
+  "id": "card-terminal-lock",
+  "title": "Card terminal with lock",
+  "category": "payments",
+  "tags": [
+    "private card reader",
+    "locked card reader",
+    "protected card reader",
+    "secure card reader",
+    "private payment terminal",
+    "locked payment terminal"
+  ],
+  "shapes": [{ "part": "card-terminal" }, { "part": "badge-lock" }]
+}

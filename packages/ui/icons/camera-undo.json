@@ -1,0 +1,15 @@
+{
+  "id": "camera-undo",
+  "title": "Camera with arrow back",
+  "category": "photography",
+  "tags": [
+    "restore photo camera",
+    "undo photo camera",
+    "return photo camera",
+    "revert photo camera",
+    "restore photos",
+    "undo photos"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "camera" }, { "part": "badge-undo" }]
+}

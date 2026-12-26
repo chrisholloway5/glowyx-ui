@@ -1,0 +1,7 @@
+{
+  "id": "newspaper-pencil",
+  "title": "Newspaper edit",
+  "category": "education",
+  "tags": ["edit news", "change news", "rename news", "write news", "edit press", "change press"],
+  "shapes": [{ "part": "newspaper" }, { "part": "badge-pencil" }]
+}

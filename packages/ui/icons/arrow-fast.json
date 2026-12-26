@@ -1,0 +1,14 @@
+{
+  "id": "arrow-fast",
+  "title": "Fast arrow",
+  "category": "arrows",
+  "tags": ["speed lines", "quick", "direction", "rush"],
+  "mirror": true,
+  "shapes": [
+    { "role": "line", "line": [9.75, 12, 21.75, 12] },
+    { "role": "line", "points": [[15, 5.25], [21.75, 12], [15, 18.75]] },
+    { "role": "line", "line": [4.5, 6.75, 9.75, 6.75], "soft": true },
+    { "role": "line", "line": [2.25, 12, 5.25, 12], "soft": true },
+    { "role": "line", "line": [4.5, 17.25, 9.75, 17.25], "soft": true }
+  ]
+}

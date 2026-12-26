@@ -1,0 +1,13 @@
+{
+  "id": "relation-many-to-many",
+  "title": "Many to many",
+  "category": "diagrams",
+  "tags": ["entity relationship", "er diagram", "join table", "database model"],
+  "shapes": [
+    { "role": "line", "line": [3.75, 3.75, 3.75, 20.25] },
+    { "role": "line", "line": [3.75, 12, 20.25, 12] },
+    { "role": "line", "line": [20.25, 3.75, 20.25, 20.25] },
+    { "role": "line", "points": [[20.25, 6], [14.25, 12], [20.25, 18]] },
+    { "role": "line", "points": [[3.75, 6], [9.75, 12], [3.75, 18]] }
+  ]
+}

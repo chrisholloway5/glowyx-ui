@@ -1,0 +1,14 @@
+{
+  "id": "basket-plus",
+  "title": "Basket with plus",
+  "category": "commerce",
+  "tags": [
+    "add shopping basket",
+    "new shopping basket",
+    "create shopping basket",
+    "extra shopping basket",
+    "add groceries",
+    "new groceries"
+  ],
+  "shapes": [{ "part": "basket" }, { "part": "badge-plus" }]
+}

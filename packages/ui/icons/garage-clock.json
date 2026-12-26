@@ -1,0 +1,20 @@
+{
+  "id": "garage-clock",
+  "title": "Garage with clock",
+  "category": "buildings",
+  "tags": [
+    "garage history",
+    "recent garage",
+    "scheduled garage",
+    "garage time",
+    "carport history",
+    "recent carport"
+  ],
+  "shapes": [
+    { "part": "garage-open" },
+    { "part": "badge-clock", "inside": true, "move": [-6.75, -3] }
+  ],
+  "allow": {
+    "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+  }
+}

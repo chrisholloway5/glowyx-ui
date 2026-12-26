@@ -1,0 +1,14 @@
+{
+  "id": "road-x",
+  "title": "Road with cross",
+  "category": "roads",
+  "tags": [
+    "delete road",
+    "cancel road",
+    "road failed",
+    "close road",
+    "delete street",
+    "cancel street"
+  ],
+  "shapes": [{ "part": "road" }, { "part": "badge-cross" }]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "circle-globe",
+  "title": "Circle with globe",
+  "category": "shapes",
+  "tags": [
+    "round online",
+    "public round",
+    "world round",
+    "round language",
+    "circle online",
+    "public circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-globe", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

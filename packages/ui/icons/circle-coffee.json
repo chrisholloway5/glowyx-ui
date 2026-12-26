@@ -1,0 +1,17 @@
+{
+  "id": "circle-coffee",
+  "title": "Circle with cup",
+  "category": "shapes",
+  "tags": [
+    "round break",
+    "coffee round",
+    "cafe round",
+    "round for drinks",
+    "circle break",
+    "coffee circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-coffee", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

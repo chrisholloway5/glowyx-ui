@@ -1,0 +1,14 @@
+{
+  "id": "pizza-home",
+  "title": "Pizza with house",
+  "category": "food",
+  "tags": [
+    "home pizza",
+    "pizza at home",
+    "household pizza",
+    "house pizza",
+    "home slice",
+    "slice at home"
+  ],
+  "shapes": [{ "part": "pizza" }, { "part": "badge-home" }]
+}

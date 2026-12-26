@@ -1,0 +1,14 @@
+{
+  "id": "building-down",
+  "title": "Building with arrow down",
+  "category": "buildings",
+  "tags": [
+    "download company",
+    "company down",
+    "save company",
+    "lower company",
+    "download office",
+    "office down"
+  ],
+  "shapes": [{ "part": "building" }, { "part": "badge-arrow-down" }]
+}

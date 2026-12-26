@@ -1,0 +1,12 @@
+{
+  "id": "chart-slope",
+  "title": "Slope chart",
+  "category": "charts",
+  "tags": ["before and after", "chart", "data", "statistics", "report"],
+  "shapes": [
+    { "role": "line", "line": [3.75, 2.25, 3.75, 21.75] },
+    { "role": "line", "line": [20.25, 2.25, 20.25, 21.75] },
+    { "role": "line", "line": [3.75, 6.75, 20.25, 15.75] },
+    { "role": "line", "line": [3.75, 17.25, 20.25, 6.75] }
+  ]
+}

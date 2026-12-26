@@ -1,0 +1,17 @@
+{
+  "id": "square-info",
+  "title": "Square with info",
+  "category": "shapes",
+  "tags": [
+    "about box",
+    "box details",
+    "box information",
+    "more about box",
+    "about square",
+    "square details"
+  ],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-info", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

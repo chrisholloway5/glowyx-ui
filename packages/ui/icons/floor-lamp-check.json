@@ -1,0 +1,14 @@
+{
+  "id": "floor-lamp-check",
+  "title": "Floor lamp with check",
+  "category": "furniture",
+  "tags": [
+    "lamp done",
+    "approved lamp",
+    "confirmed lamp",
+    "lamp complete",
+    "reading light done",
+    "approved reading light"
+  ],
+  "shapes": [{ "part": "floor-lamp" }, { "part": "badge-check" }]
+}

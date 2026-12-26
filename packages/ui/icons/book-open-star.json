@@ -1,0 +1,14 @@
+{
+  "id": "book-open-star",
+  "title": "Open book with star",
+  "category": "education",
+  "tags": [
+    "favorite reading",
+    "featured reading",
+    "best reading",
+    "rate reading",
+    "favorite story",
+    "featured story"
+  ],
+  "shapes": [{ "part": "book-open" }, { "part": "badge-star" }]
+}

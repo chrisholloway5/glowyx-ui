@@ -1,0 +1,15 @@
+{
+  "id": "hourglass-check",
+  "title": "Hourglass with check",
+  "category": "time",
+  "tags": [
+    "waiting done",
+    "approved waiting",
+    "confirmed waiting",
+    "waiting complete",
+    "time left done",
+    "approved time left"
+  ],
+  "shapes": [{ "part": "hourglass-beside" }, { "part": "badge-check" }],
+  "allow": { "line": "the caps reach past the glass on both sides, and that shows in solid" }
+}

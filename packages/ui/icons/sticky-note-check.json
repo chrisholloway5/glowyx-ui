@@ -1,0 +1,17 @@
+{
+  "id": "sticky-note-check",
+  "title": "Sticky note with check",
+  "category": "work",
+  "tags": [
+    "note done",
+    "approved note",
+    "confirmed note",
+    "note complete",
+    "memo done",
+    "approved memo"
+  ],
+  "shapes": [
+    { "part": "sticky-note" },
+    { "part": "badge-check", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

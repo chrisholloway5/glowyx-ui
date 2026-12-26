@@ -1,0 +1,14 @@
+{
+  "id": "factory-search",
+  "title": "Factory search",
+  "category": "buildings",
+  "tags": [
+    "find factory",
+    "look for factory",
+    "browse factory",
+    "factory lookup",
+    "find plant",
+    "look for plant"
+  ],
+  "shapes": [{ "part": "factory" }, { "part": "badge-search" }]
+}

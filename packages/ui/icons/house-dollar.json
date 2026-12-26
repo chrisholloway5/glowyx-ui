@@ -1,0 +1,17 @@
+{
+  "id": "house-dollar",
+  "title": "House with dollar sign",
+  "category": "home",
+  "tags": [
+    "mortgage",
+    "household budget",
+    "home price",
+    "home cost",
+    "paid home",
+    "home payment",
+    "home loan",
+    "house",
+    "bank"
+  ],
+  "shapes": [{ "part": "home-beside" }, { "part": "badge-dollar" }]
+}

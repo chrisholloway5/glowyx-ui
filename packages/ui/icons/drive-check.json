@@ -1,0 +1,14 @@
+{
+  "id": "drive-check",
+  "title": "Drive with check",
+  "category": "hardware",
+  "tags": [
+    "hard drive done",
+    "approved hard drive",
+    "confirmed hard drive",
+    "hard drive complete",
+    "disk done",
+    "approved disk"
+  ],
+  "shapes": [{ "part": "drive-beside" }, { "part": "badge-check" }]
+}

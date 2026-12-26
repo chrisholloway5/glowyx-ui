@@ -3,18 +3,5 @@
   "title": "Cheese",
   "category": "food",
   "tags": ["dairy", "milk product", "snack", "lactose"],
-  "shapes": [
-    {
-      "role": "body",
-      "path": "M2.25 11.25l10-6.5a3 3 0 0 1 2.75-.25l4.75 2a3 3 0 0 1 2 2.75v9.5a1.5 1.5 0 0 1-1.5 1.5h-2.25a2.25 2.25 0 0 0-4.5 0h-9.75a1.5 1.5 0 0 1-1.5-1.5z"
-    },
-    {
-      "role": "cut",
-      "line": [2.25, 11.25, 21.75, 11.25]
-    },
-    {
-      "role": "dot",
-      "circle": [8.25, 15.75, 1.5]
-    }
-  ]
+  "shapes": [{ "part": "cheese" }]
 }

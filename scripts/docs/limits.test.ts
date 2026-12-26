@@ -25,6 +25,7 @@ const items = [
   { kind: "hook", id: "use-hover" },
   { kind: "theme", id: "theme-sea" },
   { kind: "block", id: "shop-home" },
+  { kind: "template", id: "shop" },
   { kind: "lib", id: "look" },
 ] as unknown as Item[];
 
@@ -50,6 +51,10 @@ it("knows a page's kind by its address", () => {
     "docs/themes/theme-sea/index.html",
     "docs/blocks/shop-home/index.html",
     "blocks/shop-home/index.html",
+    "docs/templates/shop/index.html",
+    "docs/templates/index.html",
+    // A site of its own, held by its own tests.
+    "templates/shop/index.html",
     "docs/components/index.html",
     "docs/categories/forms/index.html",
     "docs/icons/arrows/index.html",
@@ -63,9 +68,12 @@ it("knows a page's kind by its address", () => {
     "plain",
     "template",
     "alone",
+    "whole",
+    "list",
+    undefined,
     "list",
     "list",
-    "list",
+    "icons",
     "guide",
     "tool",
   ]);
@@ -108,7 +116,7 @@ it("finds the one chunk that has these words", async () => {
   await expect(chunkWith("Type", out)).rejects.toThrow('2 chunks hold "Type"');
 });
 
-it("tells a template's file on its page from a few lines to change", () => {
+it("tells a section's file on its page from a few lines to change", () => {
   const file = [
     'import { Button } from "@/components/ui/button";',
     'export function ShopHome({ title = "All bikes" }: Props) {',
@@ -201,7 +209,7 @@ describe("judge", () => {
       weights({
         late: new Map([
           ["search/components.json", 60_000],
-          ["search/icons.json", 41_000],
+          ["search/fonts.json", 41_000],
           ["search/texts.json", 60_000],
           ["code/ours/a.tsx.json", 59_000],
           ["code/ours/b.tsx.json", 61_000],
@@ -228,6 +236,19 @@ describe("judge", () => {
     const all = rows.find(({ title }) => title === "Whole site, by folder");
     expect(all?.largest[0]).toEqual({ name: "/docs/", size: 740_000_000 });
     expect(rows.at(-1)).toMatchObject({ unit: "files", count: 3 });
+  });
+
+  it("holds each live template by itself, with all of its files", () => {
+    const files = new Map([
+      ["templates/shop/index.html", 5_000_000],
+      ["templates/shop/_next/static/a.js", 9_000_000],
+      ["templates/cafe/index.html", 1_000_000],
+      ["templates/shop.zip", 9_000_000],
+      ["templates/index.html", 9_000],
+    ]);
+    const { rows, problems } = judge(weights({ files }));
+    expect(problems).toEqual(["/templates/shop/: 14 MB as a live site, over 12 MB"]);
+    expect(rows.find(({ title }) => title === "Live template")).toMatchObject({ count: 2 });
   });
 
   it("prints a table for the terminal and one for a run's summary", () => {
@@ -269,7 +290,7 @@ it("reads an export", async () => {
   expect([...weights.late.keys()]).toEqual(["search/components.json"]);
   expect(weights.problems).toHaveLength(2);
   expect(weights.problems.join()).toMatch(/button.*gone\.js/);
-  expect(weights.problems.join()).toContain("shop-home/index.html holds a file of the template");
+  expect(weights.problems.join()).toContain("shop-home/index.html holds a file of the section");
 });
 
 it("writes sizes as people read them", () => {

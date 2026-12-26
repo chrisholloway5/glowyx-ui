@@ -1,0 +1,17 @@
+{
+  "id": "sneaker-star",
+  "title": "Sneaker with star",
+  "category": "fashion",
+  "tags": [
+    "favorite shoe",
+    "featured shoe",
+    "best shoe",
+    "rate shoe",
+    "favorite trainers",
+    "featured trainers"
+  ],
+  "shapes": [
+    { "part": "sneaker-beside" },
+    { "part": "badge-star", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

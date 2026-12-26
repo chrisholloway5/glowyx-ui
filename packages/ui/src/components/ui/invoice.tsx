@@ -172,7 +172,7 @@ const sheets: Record<InvoicePaper, { root: string; inner: string }> = {
   none: { root: "", inner: "" },
 };
 const frame =
-  "rounded-(--glowyx-card-radius,var(--glowyx-radius-card,--theme(--radius-xl))) border-(length:--glowyx-card-line,var(--glowyx-line,1px)) border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs";
+  "rounded-(--glowyx-invoice-radius,var(--glowyx-card-radius,var(--glowyx-radius-card,--theme(--radius-xl)))) border-(length:--glowyx-card-line,var(--glowyx-line,1px)) border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs";
 
 /**
  * Paper is white, from a dark page too, whoever prints it: the browser's own menu, or usePrint, which
@@ -289,8 +289,9 @@ export const Invoice = forwardRef<HTMLElement, InvoiceProps>(function Invoice(
                 data-slot="invoice-sheet"
                 className={cn(
                   // Blocks one after the other, for a page can't end inside of anything else.
-                  "space-y-7 @min-[34rem]/invoice:space-y-10 print:aspect-auto print:p-0",
-                  paper !== "none" && "p-4 @min-[20rem]/invoice:p-5 @min-[34rem]/invoice:p-12",
+                  "space-y-(--glowyx-invoice-gap,--spacing(7)) @min-[34rem]/invoice:space-y-(--glowyx-invoice-gap,--spacing(10)) print:aspect-auto print:p-0",
+                  paper !== "none" &&
+                    "p-(--glowyx-invoice-pad,--spacing(4)) @min-[20rem]/invoice:p-(--glowyx-invoice-pad,--spacing(5)) @min-[34rem]/invoice:p-(--glowyx-invoice-pad,--spacing(12))",
                   sheet.inner,
                 )}
               >

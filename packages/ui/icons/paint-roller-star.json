@@ -1,0 +1,14 @@
+{
+  "id": "paint-roller-star",
+  "title": "Paint roller with star",
+  "category": "construction",
+  "tags": [
+    "favorite painting",
+    "featured painting",
+    "best painting",
+    "rate painting",
+    "favorite decorating",
+    "featured decorating"
+  ],
+  "shapes": [{ "part": "paint-roller" }, { "part": "badge-star" }]
+}

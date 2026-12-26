@@ -1,0 +1,14 @@
+{
+  "id": "mic-pause",
+  "title": "Microphone with pause",
+  "category": "audio",
+  "tags": [
+    "pause microphone",
+    "microphone on hold",
+    "hold microphone",
+    "suspended microphone",
+    "pause recording",
+    "recording on hold"
+  ],
+  "shapes": [{ "part": "mic" }, { "part": "badge-pause" }]
+}

@@ -1,5 +1,5 @@
 /**
- * Takes the pictures of components, charts, effects, animated icons and templates that the docs site
+ * Takes the pictures of components, charts, effects, animated icons, sections and templates that the docs site
  * shows in its lists, into apps/docs/public/pictures. Needs the built package (npm run build).
  *   node scripts/docs/pictures.ts                    those that are missing or out of date
  *   node scripts/docs/pictures.ts button dialog      these, whether they are out of date or not
@@ -11,7 +11,8 @@
  *   node scripts/docs/pictures.ts --tidy             removes those of pieces that are gone
  * A piece opens with its first example. What opens over the page is opened first. Where that says too
  * little, the piece's entry has a word on it: `picture` in content/item.ts. A piece without a picture
- * is no mistake: the site shows an empty plate.
+ * is no mistake: the site shows an empty plate. A template is shown on each of its pages, as the site that
+ * it is (scripts/docs/live-templates.ts).
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { cpus } from "node:os";
@@ -20,7 +21,11 @@ import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import type { Item } from "../../apps/docs/src/content/item.ts";
 import { isDrawn } from "../../apps/docs/src/content/kinds.ts";
-import { loadLibrary } from "../items/library.ts";
+import { type Library, loadLibrary } from "../items/library.ts";
+import { serveDir } from "../registry/serve.ts";
+import { pathOf, SITE } from "../templates/build.ts";
+import { templatesIn } from "../templates/files.ts";
+import { buildLive } from "./live-templates.ts";
 import { workThrough } from "./pictures/queue.ts";
 import {
   hashes,
@@ -50,26 +55,33 @@ interface Options {
 
 /** Takes the pictures of these pieces, some at a time. Gives a line for each that failed. */
 async function take(
+  library: Library,
   items: readonly Item[],
   hash: (item: Item) => string,
   { folder, minutes, note }: Options,
 ): Promise<{ taken: string[]; failed: string[] }> {
-  const [{ chromium }, { buildApp }, { takePiece, takeTemplate }] = await Promise.all([
+  const [{ chromium }, { buildApp }, { takeLive, takePiece, takeTemplate }] = await Promise.all([
     import("@playwright/test"),
     import("../../packages/ui/e2e/pieces/build.ts"),
     import("./pictures/take.ts"),
   ]);
   const began = performance.now();
-  await buildApp();
+  const templates = templatesIn({ items: [...items] });
+  if (templates.length < items.length) await buildApp();
+  await buildLive(library, templates);
+  const live = await serveDir(SITE, 0);
   mkdirSync(folder, { recursive: true });
   // Smooth letters without coloured edges, which would show on another screen.
   const browser = await chromium.launch({ args: ["--disable-lcd-text"] });
   const { done: taken, failed } = await workThrough(
     items,
     async (item) => {
+      const shots = picturesOf(item);
       const pictures = isDrawn(item)
         ? await takePiece(browser, item)
-        : await takeTemplate(browser, item as Extract<Item, { kind: "block" }>, picturesOf(item));
+        : item.kind === "template"
+          ? await takeLive(browser, `http://${live.address}:${live.port}${pathOf(item.id)}/`, shots)
+          : await takeTemplate(browser, item as Extract<Item, { kind: "block" }>, shots);
       for (const [name, image] of pictures) writeFileSync(join(folder, name), image);
     },
     {
@@ -78,6 +90,7 @@ async function take(
     },
   );
   await browser.close();
+  await live.close();
   const byId = new Map(items.map((item) => [item.id, item]));
   const now = taken.map((id) => [id, hash(byId.get(id) as Item)] as const);
   const before = note === "made.json" ? readMade(folder) : {};
@@ -123,7 +136,7 @@ async function main(): Promise<number> {
   const began = performance.now();
   const { taken, failed } =
     mine.length > 0
-      ? await take(mine, hash, {
+      ? await take(library, mine, hash, {
           folder,
           minutes: Number(values.minutes),
           note: values.out ? `made-${part}.json` : "made.json",

@@ -1,0 +1,14 @@
+{
+  "id": "footprints-flag",
+  "title": "Footprints with flag",
+  "category": "health",
+  "tags": [
+    "report steps",
+    "mark steps",
+    "flagged steps",
+    "important steps",
+    "report walking",
+    "mark walking"
+  ],
+  "shapes": [{ "part": "footprints-beside" }, { "part": "badge-flag" }]
+}

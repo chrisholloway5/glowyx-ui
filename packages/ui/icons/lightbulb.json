@@ -3,22 +3,5 @@
   "title": "Light bulb",
   "category": "business",
   "tags": ["idea", "tip", "insight", "suggestion", "light"],
-  "shapes": [
-    {
-      "role": "body",
-      "path": "M9 18.75V18c0-1.25-1.25-2-2.25-3A7.5 7.5 0 1 1 17.25 15c-1 1-2.25 1.75-2.25 3v.75z"
-    },
-    {
-      "role": "cut",
-      "points": [[9.75, 11.25], [12, 13.5], [14.25, 11.25]]
-    },
-    {
-      "role": "cut",
-      "line": [12, 13.5, 12, 18.75]
-    },
-    {
-      "role": "line",
-      "line": [10.5, 21.75, 13.5, 21.75]
-    }
-  ]
+  "shapes": [{ "part": "lightbulb" }]
 }

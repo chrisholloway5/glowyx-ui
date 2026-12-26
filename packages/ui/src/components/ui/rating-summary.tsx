@@ -489,16 +489,20 @@ export const RatingSummaryBars = forwardRef<HTMLElement, RatingSummaryBarsProps>
   },
 );
 
-const trackSizes = { sm: "h-1.5", md: "h-2", lg: "h-2.5" };
+const trackSizes = {
+  sm: "h-(--glowyx-rating-summary-height,--spacing(1.5))",
+  md: "h-(--glowyx-rating-summary-height,--spacing(2))",
+  lg: "h-(--glowyx-rating-summary-height,--spacing(2.5))",
+};
 
 const trackClasses = [
-  "relative block w-full overflow-hidden rounded-(--glowyx-radius-control,calc(var(--radius)*4)) bg-muted",
+  "relative block w-full overflow-hidden rounded-(--glowyx-rating-summary-radius,var(--glowyx-radius-control,calc(var(--radius)*4))) bg-muted",
   "[print-color-adjust:exact] print:border print:border-input print:bg-transparent",
   "forced-colors:border forced-colors:border-[CanvasText]",
 ].join(" ");
 
 const fillClasses =
-  "block h-full rounded-(--glowyx-radius-control,calc(var(--radius)*4)) bg-(--glowyx-tone) shadow-[0_0_8px_color-mix(in_oklab,var(--glowyx-tone)_calc(var(--glow-dark,0)*60%),transparent)] forced-colors:bg-[Highlight]";
+  "block h-full rounded-(--glowyx-rating-summary-radius,var(--glowyx-radius-control,calc(var(--radius)*4))) bg-(--glowyx-tone) shadow-[0_0_8px_color-mix(in_oklab,var(--glowyx-tone)_calc(var(--glow-dark,0)*60%),transparent)] forced-colors:bg-[Highlight]";
 
 const growClasses = [
   "rtl:[--glowyx-rating-summary-dir:-1]",

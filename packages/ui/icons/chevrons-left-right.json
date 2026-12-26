@@ -1,0 +1,10 @@
+{
+  "id": "chevrons-left-right",
+  "title": "Chevrons left right",
+  "category": "arrows",
+  "tags": ["resize", "slide", "expand", "sideways"],
+  "shapes": [
+    { "role": "line", "points": [[9, 5.25], [2.25, 12], [9, 18.75]] },
+    { "role": "line", "points": [[15, 5.25], [21.75, 12], [15, 18.75]] }
+  ]
+}

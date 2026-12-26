@@ -1,0 +1,14 @@
+{
+  "id": "newspaper-mail",
+  "title": "Newspaper with envelope",
+  "category": "education",
+  "tags": [
+    "news by mail",
+    "email news",
+    "news newsletter",
+    "send news by post",
+    "press by mail",
+    "email press"
+  ],
+  "shapes": [{ "part": "newspaper" }, { "part": "badge-mail" }]
+}

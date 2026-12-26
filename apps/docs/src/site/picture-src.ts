@@ -1,6 +1,6 @@
 import { withBasePath } from "./base-path.ts";
 
-/** The width of the window in which a template was shot. All other pieces have one picture. */
+/** The width of the window in which a section was shot. All other pieces have one picture. */
 export type Width = 1280 | 768 | 360;
 
 /** The size of each picture, in CSS pixels. */

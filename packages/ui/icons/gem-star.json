@@ -1,0 +1,14 @@
+{
+  "id": "gem-star",
+  "title": "Gem with star",
+  "category": "games",
+  "tags": [
+    "favorite gem",
+    "featured gem",
+    "best gem",
+    "rate gem",
+    "favorite jewel",
+    "featured jewel"
+  ],
+  "shapes": [{ "part": "gem" }, { "part": "badge-star" }]
+}

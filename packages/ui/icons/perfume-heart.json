@@ -1,0 +1,14 @@
+{
+  "id": "perfume-heart",
+  "title": "Perfume with heart",
+  "category": "beauty",
+  "tags": [
+    "loved fragrance",
+    "liked fragrance",
+    "fragrance wishlist",
+    "health fragrance",
+    "loved scent",
+    "liked scent"
+  ],
+  "shapes": [{ "part": "perfume" }, { "part": "badge-heart" }]
+}

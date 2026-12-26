@@ -1,0 +1,7 @@
+{
+  "title": "Badge: letter i",
+  "shapes": [
+    { "role": "dot", "circle": [18.75, 16, 1], "clear": { "rect": [13.5, 13.5, 12, 12, 5.25] } },
+    { "role": "dot", "rect": [18, 18, 1.5, 4.5, 0.75] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "sim-card-check",
+  "title": "SIM card with check",
+  "category": "calls",
+  "tags": [
+    "sim done",
+    "approved sim",
+    "confirmed sim",
+    "sim complete",
+    "mobile plan done",
+    "approved mobile plan"
+  ],
+  "shapes": [{ "part": "sim-card-beside" }, { "part": "badge-check" }]
+}

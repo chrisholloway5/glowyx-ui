@@ -16,7 +16,7 @@ import {
 } from "react";
 import {
   DocumentOrder,
-  type OrderLookup,
+  type OrderedItem,
   useDocumentOrder,
   useOrderLookup,
 } from "../../hooks/use-document-order.js";
@@ -144,10 +144,19 @@ function nameOf(path: Path, wording: Wording): string {
   return outer + rest.map((n, depth) => (depth === 0 ? `(${n})` : inner(n, depth - 1))).join("");
 }
 
-/** The place of each clause, by its id. A clause stands after the one it is in. */
-function pathsOf(facts: Iterable<Fact>, start: number): ReadonlyMap<string, Path> {
-  const last = new Map<string | null, number>([[null, start - 1]]);
-  const paths = new Map<string, Path>();
+/** The place of each clause, by its id, and the last number in each clause that has some in it. */
+interface Reckoning {
+  start: number;
+  last: Map<string | null, number>;
+  paths: Map<string, Path>;
+}
+const reckonFrom = (start: number): Reckoning => ({
+  start,
+  last: new Map([[null, start - 1]]),
+  paths: new Map(),
+});
+/** Goes on with more clauses. A clause stands after the one it is in. */
+function reckon({ last, paths }: Reckoning, facts: Iterable<Fact>): ReadonlyMap<string, Path> {
   for (const { id, parent, value } of facts) {
     const own = value ?? (last.get(parent) ?? 0) + 1;
     last.set(parent, own);
@@ -200,20 +209,30 @@ function useTerms(part: string): Terms {
   return terms;
 }
 
-/** All clauses share one reckoning: it is made anew only when a clause has come, gone or moved. */
-const reckoned = new WeakMap<OrderLookup, { start: number; paths: ReadonlyMap<string, Path> }>();
+type Counted = OrderedItem<Omit<Fact, "id">>;
+/**
+ * All clauses share one reckoning, kept by the first of them: an order that has changed has new items. A
+ * server asks at each clause, when one more has come, and goes on from the last that it has reckoned with.
+ */
+const reckoned = new WeakMap<Counted, Reckoning & { count: number; latest: Counted | undefined }>();
 function usePaths(start: number): ReadonlyMap<string, Path> {
-  const lookup = useOrderLookup<Omit<Fact, "id">>(KIND);
-  const known = reckoned.get(lookup);
-  if (known?.start === start) return known.paths;
-  const facts = lookup.items.map(({ id, data }) => ({
+  const { items } = useOrderLookup<Omit<Fact, "id">>(KIND);
+  const [first] = items;
+  if (!first) return new Map();
+  let known = reckoned.get(first);
+  // The latest is where it was, and so are all before it.
+  if (known?.start !== start || items[known.count - 1] !== known.latest) {
+    known = { ...reckonFrom(start), count: 0, latest: undefined };
+    reckoned.set(first, known);
+  }
+  const added = items.slice(known.count).map(({ id, data }) => ({
     id,
     parent: data?.parent ?? null,
     value: data?.value,
   }));
-  const paths = pathsOf(facts, start);
-  reckoned.set(lookup, { start, paths });
-  return paths;
+  known.count = items.length;
+  known.latest = items.at(-1);
+  return reckon(known, added);
 }
 
 /* ------------------------------------------------------------------ Layout */
@@ -322,7 +341,7 @@ export const Clauses = forwardRef<HTMLElement, ClausesProps>(function Clauses(
   },
   ref,
 ) {
-  const planned = useMemo(() => pathsOf(written(children), start), [children, start]);
+  const planned = useMemo(() => reckon(reckonFrom(start), written(children)), [children, start]);
   const terms = useMemo<Terms>(
     () => ({
       scheme,

@@ -1,0 +1,14 @@
+{
+  "id": "dumbbell-search",
+  "title": "Dumbbell search",
+  "category": "sports",
+  "tags": [
+    "find workout",
+    "look for workout",
+    "browse workout",
+    "workout lookup",
+    "find gym",
+    "look for gym"
+  ],
+  "shapes": [{ "part": "dumbbell" }, { "part": "badge-search" }]
+}

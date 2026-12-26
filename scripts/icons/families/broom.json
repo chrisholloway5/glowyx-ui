@@ -1,0 +1,8 @@
+{
+  "id": "broom",
+  "title": "Broom",
+  "category": "cleaning",
+  "names": ["sweep", "clean up"],
+  "shapes": [{ "part": "broom" }],
+  "badges": ["plus", "check", "x", "alert", "sparkle", "zap", "sync"]
+}

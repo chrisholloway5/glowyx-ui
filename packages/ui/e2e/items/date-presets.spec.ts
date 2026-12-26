@@ -46,3 +46,10 @@ test.describe("in forced colours", () => {
     await expect(row).toHaveCSS("background-color", await computedColor(page, "Highlight"));
   });
 });
+
+test("its rows stay together beside something higher", async ({ page }) => {
+  const rows = page.getByRole("radiogroup", { name: "Beside something higher" }).getByRole("radio");
+  for (const height of await rows.evaluateAll((all) => all.map((row) => row.clientHeight))) {
+    expect(height).toBeLessThan(50);
+  }
+});

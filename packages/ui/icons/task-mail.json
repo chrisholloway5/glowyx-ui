@@ -1,0 +1,14 @@
+{
+  "id": "task-mail",
+  "title": "Task with envelope",
+  "category": "work",
+  "tags": [
+    "task by mail",
+    "email task",
+    "task newsletter",
+    "send task by post",
+    "to-do by mail",
+    "email to-do"
+  ],
+  "shapes": [{ "part": "task" }, { "part": "badge-mail" }]
+}

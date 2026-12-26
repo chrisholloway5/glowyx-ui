@@ -1,0 +1,8 @@
+{
+  "id": "thermometer",
+  "title": "Thermometer",
+  "category": "medicine",
+  "names": ["temperature", "fever"],
+  "shapes": [{ "part": "thermometer" }],
+  "badges": ["plus", "check", "x", "alert", "minus", "down", "search", "up", "clock"]
+}

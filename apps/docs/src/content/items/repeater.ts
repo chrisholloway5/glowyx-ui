@@ -340,4 +340,22 @@ export default {
     limit: 6_100,
     why: "It keeps text, focus, names and errors with their item through adding, removing, undo and moving, for an owner's list as for its own, and draws an item as a card or as a line that lines up.",
   },
+  variables: [
+    {
+      name: "--glowyx-repeater-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-card, calc(var(--radius) * 1.25))",
+      description: "The corner of an item that has a frame.",
+    },
+    {
+      name: "--glowyx-repeater-pad",
+      default: "1rem",
+      description: "The space inside an item that has a frame.",
+    },
+    {
+      name: "--glowyx-repeater-gap",
+      default: "1rem",
+      description: "The space between two items, and between the fields of one.",
+    },
+  ],
 } as const satisfies Item;

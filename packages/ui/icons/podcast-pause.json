@@ -1,0 +1,14 @@
+{
+  "id": "podcast-pause",
+  "title": "Podcast with pause",
+  "category": "audio",
+  "tags": [
+    "pause podcast",
+    "podcast on hold",
+    "hold podcast",
+    "suspended podcast",
+    "pause episode",
+    "episode on hold"
+  ],
+  "shapes": [{ "part": "podcast-beside" }, { "part": "badge-pause" }]
+}

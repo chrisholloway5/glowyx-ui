@@ -1,0 +1,44 @@
+{
+  "id": "presentation",
+  "title": "Presentation",
+  "category": "work",
+  "names": ["slides", "pitch"],
+  "shapes": [{ "part": "board" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "pencil",
+    "minus",
+    "play",
+    "search",
+    "pause",
+    "clock",
+    "stop",
+    "user",
+    "sparkle",
+    "star",
+    "chart",
+    "lock",
+    "share",
+    "list",
+    "down"
+  ],
+  "inside": [12, 9.75],
+  "own": {
+    "chart": {
+      "tags": [
+        "chart on a board",
+        "slides statistics",
+        "slides report",
+        "slides analytics",
+        "slides numbers",
+        "pitch statistics",
+        "report",
+        "meeting",
+        "slides"
+      ]
+    }
+  }
+}

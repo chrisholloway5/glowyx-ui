@@ -198,7 +198,21 @@ export default {
     'Name the input with FieldLabel or `aria-label`. The focus stays in it while the arrow keys move through the list, and a screen reader hears how many suggestions there are; `statusLabel` puts that into your language. An `AutocompleteStatus` says it for everybody, or says your own words, such as "Loading". It belongs below the field: a line in the popup isn\'t there before the popup is.',
   motion: "The list fades and scales in over 150 ms; with reduced motion it appears at once.",
   size: {
-    limit: 3700,
+    limit: 3800,
     why: "Ten parts, and it completes words in the field, which Base UI doesn't do while somebody types.",
   },
+  variables: [
+    {
+      name: "--glowyx-autocomplete-radius",
+      type: "radius",
+      default:
+        "var(--glowyx-fields-corner, var(--glowyx-radius-field, calc(var(--radius) * 0.875)))",
+      description: "The corner of the field.",
+    },
+    {
+      name: "--glowyx-autocomplete-list-height",
+      default: "19.5rem",
+      description: "The most height of the list before it scrolls.",
+    },
+  ],
 } as const satisfies Item;

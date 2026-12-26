@@ -1,0 +1,14 @@
+{
+  "id": "palette-check",
+  "title": "Palette with check",
+  "category": "design",
+  "tags": [
+    "colors done",
+    "approved colors",
+    "confirmed colors",
+    "colors complete",
+    "theme done",
+    "approved theme"
+  ],
+  "shapes": [{ "part": "palette" }, { "part": "badge-check" }]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "archive-down",
+  "title": "Archive box with arrow down",
+  "category": "files",
+  "tags": [
+    "download archive",
+    "archive down",
+    "save archive",
+    "lower archive",
+    "download stored files",
+    "stored files down"
+  ],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 6.75, 16.5, 13.5, 3] },
+    { "role": "body", "rect": [2.25, 3.75, 19.5, 4.5, 1.5], "clear": 1.5 },
+    { "part": "badge-arrow-down", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "bone-heart",
+  "title": "Bone with heart",
+  "category": "medicine",
+  "tags": [
+    "loved bone",
+    "liked bone",
+    "bone wishlist",
+    "health bone",
+    "loved skeleton",
+    "liked skeleton"
+  ],
+  "shapes": [{ "part": "bone" }, { "part": "badge-heart" }]
+}

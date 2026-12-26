@@ -1,0 +1,17 @@
+{
+  "id": "circle-briefcase",
+  "title": "Circle with briefcase",
+  "category": "shapes",
+  "tags": [
+    "round for work",
+    "business round",
+    "round job",
+    "office round",
+    "circle for work",
+    "business circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-briefcase", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

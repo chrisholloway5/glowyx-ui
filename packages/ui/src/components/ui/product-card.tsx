@@ -42,7 +42,8 @@ const CardContext = createContext<
 
 const FitContext = createContext<"cover" | "contain">("cover");
 
-const rootClasses = "group/product-card flex w-full min-w-0 flex-col rounded-xl text-sm";
+const rootClasses =
+  "group/product-card flex w-full min-w-0 flex-col rounded-(--glowyx-product-card-radius,--theme(--radius-xl)) text-sm";
 
 const variantClasses = {
   plain: "",
@@ -52,24 +53,24 @@ const variantClasses = {
 } as const;
 
 const sizeClasses = {
-  sm: "[--glowyx-product-card-pad:0.75rem] [--glowyx-product-card-picture:5rem]",
-  md: "[--glowyx-product-card-pad:1rem] [--glowyx-product-card-picture:7rem]",
-  lg: "[--glowyx-product-card-pad:1.25rem] [--glowyx-product-card-picture:9rem]",
+  sm: "[--product-card-pad:var(--glowyx-product-card-pad,0.75rem)] [--product-card-picture:var(--glowyx-product-card-picture-size,5rem)]",
+  md: "[--product-card-pad:var(--glowyx-product-card-pad,1rem)] [--product-card-picture:var(--glowyx-product-card-picture-size,7rem)]",
+  lg: "[--product-card-pad:var(--glowyx-product-card-pad,1.25rem)] [--product-card-picture:var(--glowyx-product-card-picture-size,9rem)]",
 } as const;
 
 /** Places by name, so that the picture can come last in the document and first on the page. */
 const layoutClasses = {
   vertical: "grid-cols-1 grid-rows-[auto_1fr_auto] [grid-template-areas:'media'_'body'_'footer']",
   horizontal:
-    "grid-cols-[min(var(--glowyx-product-card-picture),34%)_minmax(0,1fr)] grid-rows-[1fr_auto] [grid-template-areas:'media_body'_'media_footer']",
-  auto: "grid-cols-1 grid-rows-[auto_1fr_auto] [grid-template-areas:'media'_'body'_'footer'] @xs:grid-cols-[min(var(--glowyx-product-card-picture),34%)_minmax(0,1fr)] @xs:grid-rows-[1fr_auto] @xs:[grid-template-areas:'media_body'_'media_footer']",
+    "grid-cols-[min(var(--product-card-picture),34%)_minmax(0,1fr)] grid-rows-[1fr_auto] [grid-template-areas:'media_body'_'media_footer']",
+  auto: "grid-cols-1 grid-rows-[auto_1fr_auto] [grid-template-areas:'media'_'body'_'footer'] @xs:grid-cols-[min(var(--product-card-picture),34%)_minmax(0,1fr)] @xs:grid-rows-[1fr_auto] @xs:[grid-template-areas:'media_body'_'media_footer']",
 } as const;
 
 /** The room inside a frame. A picture above the text runs to its edges. */
 const framedClasses = {
-  vertical: "pb-(--glowyx-product-card-pad)",
-  horizontal: "p-(--glowyx-product-card-pad)",
-  auto: "pb-(--glowyx-product-card-pad) @xs:p-(--glowyx-product-card-pad)",
+  vertical: "pb-(--product-card-pad)",
+  horizontal: "p-(--product-card-pad)",
+  auto: "pb-(--product-card-pad) @xs:p-(--product-card-pad)",
 } as const;
 
 /** The grid is an element of its own: a box can't ask for its own width. */
@@ -80,7 +81,7 @@ function Layout({ children }: { children: ReactNode }) {
       data-slot="product-card-layout"
       className={cn(
         // Without a picture there is no column for one.
-        "grid min-w-0 grow not-has-[>[data-slot=product-card-media]]:[--glowyx-product-card-picture:0px]",
+        "grid min-w-0 grow not-has-[>[data-slot=product-card-media]]:[--product-card-picture:0px]",
         layoutClasses[orientation],
         variant !== "plain" && framedClasses[orientation],
       )}
@@ -185,7 +186,9 @@ export const ProductCardMedia = forwardRef<HTMLDivElement, ProductCardMediaProps
         "relative aspect-(--glowyx-product-card-ratio) overflow-hidden [grid-area:media]",
         fit === "contain" ? lightGround : "bg-muted",
         // The corners of the frame, less its line.
-        variant === "plain" ? "rounded-xl" : "rounded-t-[calc(var(--radius)*1.25-1px)]",
+        variant === "plain"
+          ? "rounded-(--glowyx-product-card-radius,--theme(--radius-xl))"
+          : "rounded-t-[calc(var(--glowyx-product-card-radius,var(--radius)*1.25)-1px)]",
         mediaClasses[orientation],
         "[&>:not([data-slot=product-card-badges])]:transition-[scale,opacity] [&>:not([data-slot=product-card-badges])]:duration-300 motion-reduce:[&>:not([data-slot=product-card-badges])]:transition-none",
         "motion-safe:group-has-[[data-slot=link-overlay]]/product-card:group-hover/product-card:[&>:not([data-slot=product-card-badges])]:scale-103",
@@ -329,8 +332,8 @@ const actionPlace = {
     framed: {
       vertical: "start-2 top-2",
       horizontal:
-        "start-[calc(var(--glowyx-product-card-pad)+0.25rem)] top-[calc(var(--glowyx-product-card-pad)+0.25rem)]",
-      auto: "start-2 top-2 @xs:start-[calc(var(--glowyx-product-card-pad)+0.25rem)] @xs:top-[calc(var(--glowyx-product-card-pad)+0.25rem)]",
+        "start-[calc(var(--product-card-pad)+0.25rem)] top-[calc(var(--product-card-pad)+0.25rem)]",
+      auto: "start-2 top-2 @xs:start-[calc(var(--product-card-pad)+0.25rem)] @xs:top-[calc(var(--product-card-pad)+0.25rem)]",
     },
   },
   end: {
@@ -372,13 +375,13 @@ export const ProductCardAction = forwardRef<HTMLDivElement, ProductCardActionPro
 const bodyClasses = {
   plain: {
     vertical: "pt-3",
-    horizontal: "ps-(--glowyx-product-card-pad)",
-    auto: "pt-3 @xs:ps-(--glowyx-product-card-pad) @xs:pt-0",
+    horizontal: "ps-(--product-card-pad)",
+    auto: "pt-3 @xs:ps-(--product-card-pad) @xs:pt-0",
   },
   framed: {
-    vertical: "px-(--glowyx-product-card-pad) pt-(--glowyx-product-card-pad)",
-    horizontal: "ps-(--glowyx-product-card-pad)",
-    auto: "px-(--glowyx-product-card-pad) pt-(--glowyx-product-card-pad) @xs:pe-0 @xs:pt-0",
+    vertical: "px-(--product-card-pad) pt-(--product-card-pad)",
+    horizontal: "ps-(--product-card-pad)",
+    auto: "px-(--product-card-pad) pt-(--product-card-pad) @xs:pe-0 @xs:pt-0",
   },
 } as const;
 
@@ -473,13 +476,13 @@ export const ProductCardMeta = forwardRef<HTMLDivElement, ProductCardMetaProps>(
 const footerClasses = {
   plain: {
     vertical: "",
-    horizontal: "ps-(--glowyx-product-card-pad)",
-    auto: "@xs:ps-(--glowyx-product-card-pad)",
+    horizontal: "ps-(--product-card-pad)",
+    auto: "@xs:ps-(--product-card-pad)",
   },
   framed: {
-    vertical: "px-(--glowyx-product-card-pad)",
-    horizontal: "ps-(--glowyx-product-card-pad)",
-    auto: "px-(--glowyx-product-card-pad) @xs:pe-0",
+    vertical: "px-(--product-card-pad)",
+    horizontal: "ps-(--product-card-pad)",
+    auto: "px-(--product-card-pad) @xs:pe-0",
   },
 } as const;
 

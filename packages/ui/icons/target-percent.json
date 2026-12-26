@@ -1,0 +1,14 @@
+{
+  "id": "target-percent",
+  "title": "Target with percent sign",
+  "category": "charts",
+  "tags": [
+    "goal discount",
+    "goal rate",
+    "goal offer",
+    "goal sale",
+    "objective discount",
+    "objective rate"
+  ],
+  "shapes": [{ "part": "target" }, { "part": "badge-percent" }]
+}

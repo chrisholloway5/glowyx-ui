@@ -1,0 +1,14 @@
+{
+  "id": "energy-meter-lock",
+  "title": "Energy meter with lock",
+  "category": "energy",
+  "tags": [
+    "private electricity meter",
+    "locked electricity meter",
+    "protected electricity meter",
+    "secure electricity meter",
+    "private consumption",
+    "locked consumption"
+  ],
+  "shapes": [{ "part": "energy-meter-beside" }, { "part": "badge-lock" }]
+}

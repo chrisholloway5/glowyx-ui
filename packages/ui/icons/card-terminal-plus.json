@@ -1,0 +1,14 @@
+{
+  "id": "card-terminal-plus",
+  "title": "Card terminal with plus",
+  "category": "payments",
+  "tags": [
+    "add card reader",
+    "new card reader",
+    "create card reader",
+    "extra card reader",
+    "add payment terminal",
+    "new payment terminal"
+  ],
+  "shapes": [{ "part": "card-terminal" }, { "part": "badge-plus" }]
+}

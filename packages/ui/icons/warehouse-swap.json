@@ -1,0 +1,14 @@
+{
+  "id": "warehouse-swap",
+  "title": "Warehouse with two arrows",
+  "category": "logistics",
+  "tags": [
+    "transfer warehouse",
+    "exchange warehouse",
+    "swap warehouse",
+    "replace warehouse",
+    "transfer stock",
+    "exchange stock"
+  ],
+  "shapes": [{ "part": "warehouse" }, { "part": "badge-swap" }]
+}

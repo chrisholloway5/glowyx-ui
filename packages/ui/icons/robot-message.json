@@ -1,0 +1,14 @@
+{
+  "id": "robot-message",
+  "title": "Robot with speech bubble",
+  "category": "ai",
+  "tags": [
+    "robot comment",
+    "robot chat",
+    "robot feedback",
+    "discuss robot",
+    "chatbot comment",
+    "chatbot chat"
+  ],
+  "shapes": [{ "part": "robot-beside" }, { "part": "badge-message" }]
+}

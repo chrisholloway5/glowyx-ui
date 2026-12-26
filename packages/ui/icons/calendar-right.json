@@ -1,0 +1,15 @@
+{
+  "id": "calendar-right",
+  "title": "Calendar with arrow right",
+  "category": "time",
+  "tags": [
+    "next event",
+    "forward event",
+    "outgoing event",
+    "move event",
+    "next date",
+    "forward date"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "calendar" }, { "part": "badge-arrow-right" }]
+}

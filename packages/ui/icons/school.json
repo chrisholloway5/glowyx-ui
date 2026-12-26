@@ -4,16 +4,8 @@
   "category": "buildings",
   "tags": ["education", "classroom", "college", "campus"],
   "shapes": [
-    {
-      "role": "line",
-      "line": [12, 2.25, 12, 6.5],
-      "only": "lines"
-    },
-    {
-      "role": "dot",
-      "rect": [12, 1.5, 5.25, 3, 0.5],
-      "only": "lines"
-    },
+    { "role": "line", "line": [12, 2.25, 12, 6.5], "only": "lines" },
+    { "role": "dot", "rect": [12, 1.5, 5.25, 3, 0.5], "only": "lines" },
     {
       "role": "body",
       "points": [[12, 2.25], [16.5, 2.25], [16.5, 3.75], [12.25, 3.75], [12.25, 7], [12, 7]],
@@ -35,10 +27,7 @@
       ],
       "close": true
     },
-    {
-      "role": "dot",
-      "circle": [12, 11.75, 1.5]
-    },
+    { "role": "dot", "circle": [12, 11.75, 1.5] },
     {
       "role": "cut",
       "points": [[9.75, 21.75], [9.75, 17.25], [14.25, 17.25], [14.25, 21.75]],

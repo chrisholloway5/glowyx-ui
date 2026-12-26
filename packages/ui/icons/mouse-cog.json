@@ -1,0 +1,14 @@
+{
+  "id": "mouse-cog",
+  "title": "Mouse settings",
+  "category": "devices",
+  "tags": [
+    "computer mouse settings",
+    "configure computer mouse",
+    "manage computer mouse",
+    "computer mouse options",
+    "pointer settings",
+    "configure pointer"
+  ],
+  "shapes": [{ "part": "mouse" }, { "part": "badge-gear" }]
+}

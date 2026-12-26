@@ -1,0 +1,14 @@
+{
+  "id": "webcam-moon",
+  "title": "Webcam with moon",
+  "category": "video",
+  "tags": [
+    "webcam at night",
+    "night webcam",
+    "sleeping webcam",
+    "webcam do not disturb",
+    "video call at night",
+    "night video call"
+  ],
+  "shapes": [{ "part": "webcam" }, { "part": "badge-moon" }]
+}

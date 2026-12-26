@@ -1,0 +1,14 @@
+{
+  "id": "safe-cog",
+  "title": "Safe settings",
+  "category": "security",
+  "tags": [
+    "strongbox settings",
+    "configure strongbox",
+    "manage strongbox",
+    "strongbox options",
+    "vault settings",
+    "configure vault"
+  ],
+  "shapes": [{ "part": "safe" }, { "part": "badge-gear" }]
+}

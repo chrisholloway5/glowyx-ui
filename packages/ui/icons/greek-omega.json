@@ -1,0 +1,7 @@
+{
+  "id": "greek-omega",
+  "title": "Omega, a Greek letter",
+  "category": "math",
+  "tags": ["omega", "ohm", "resistance", "last", "special character", "insert symbol", "symbols"],
+  "shapes": [{ "role": "line", "path": "M3.75 20.25H9v-3.5a7.5 7.5 0 1 1 6 0v3.5h5.25" }]
+}

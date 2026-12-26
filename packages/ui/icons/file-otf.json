@@ -1,0 +1,7 @@
+{
+  "id": "file-otf",
+  "title": "OTF file",
+  "category": "files",
+  "tags": ["font", "opentype", "typeface", "install font"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["OTF", 12, 14.25] }]
+}

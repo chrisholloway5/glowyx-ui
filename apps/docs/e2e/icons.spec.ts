@@ -35,40 +35,79 @@ for (const path of [PAGE, "/docs/icons/time/", "/docs/icons/ai/"]) {
   });
 }
 
-test("every icon is a button with its name, and only those near the window are drawn", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1280, height: 2000 });
-  await open(page);
+test("a category has every icon as a button with its name", async ({ page }) => {
+  await open(page, "/docs/icons/time/");
   const client = await page.context().newCDPSession(page);
   const { nodes } = await client.send("Accessibility.getFullAXTree");
   const buttons = nodes.filter(({ role, name }) => role?.value === "button" && name?.value);
-  expect(buttons.length).toBeGreaterThanOrEqual(counts.drawings);
+  expect(buttons.length).toBeGreaterThanOrEqual(iconGroups.time?.count ?? 0);
+});
 
-  await page.mouse.move(800, 1000);
-  for (let turn = 0; turn < 6; turn += 1) {
-    await expect.poll(() => drawn(page)).toBeGreaterThan(60);
-    expect(await drawn(page)).toBeLessThanOrEqual(400);
-    await page.mouse.wheel(0, 1700);
-    await page.waitForTimeout(100);
+/** The places of the lists in the window that have no drawing: in the middle of each box. */
+const emptyPlaces = (page: Page) =>
+  page.evaluate(() => {
+    const empty: string[] = [];
+    for (const list of document.querySelectorAll("main section > ul")) {
+      const { top, left, width, height } = list.getBoundingClientRect();
+      const { gridTemplateColumns, gridAutoRows } = getComputedStyle(list);
+      const columns = gridTemplateColumns.split(" ").length;
+      const row = Number.parseFloat(gridAutoRows);
+      const heading = list.parentElement?.querySelector("h2 > span")?.textContent ?? "";
+      const count = Number(heading.replaceAll(",", ""));
+      if (Math.abs(Math.ceil(count / columns) * row + 2 - height) > 1) empty.push("its height");
+      for (let at = 0; at < count; at += 1) {
+        const x = left + ((at % columns) + 0.5) * (width / columns);
+        const y = top + (Math.floor(at / columns) + 0.5) * row;
+        if (y < 0 || y > innerHeight) continue;
+        const there = document
+          .elementsFromPoint(x, y)
+          .find((one) => one.matches("[data-icon]") && one.querySelector("path"));
+        // What stays at the top covers some, and those are there all the same.
+        if (!there) empty.push(`${heading}: ${at}`);
+      }
+    }
+    return empty;
+  });
+
+test("of all icons those near the window are there, wherever it has come to", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 2000 });
+  await open(page);
+  await expect(page.locator("main section")).toHaveCount(Object.keys(iconGroups).length);
+  const whole = await page.evaluate(() => document.body.scrollHeight);
+  for (const top of [0, 900, 2600, 9000, whole, 5000, 300]) {
+    await page.evaluate((to) => scrollTo({ top: to, behavior: "instant" }), top);
+    await expect.poll(() => emptyPlaces(page)).toEqual([]);
+    expect(await page.locator("[data-icon]").count()).toBeLessThanOrEqual(700);
+    expect(await page.evaluate(() => document.body.scrollHeight)).toBe(whole);
   }
-  // What the window shows is drawn, wherever it has come to.
-  const empty = () =>
-    page.locator("[data-icon]").evaluateAll(
-      (cells) =>
-        cells.filter((cell) => {
-          const { top, bottom } = cell.getBoundingClientRect();
-          return bottom > 0 && top < innerHeight && !cell.querySelector("path");
-        }).length,
-    );
-  await expect.poll(empty).toBe(0);
+  // Another size moves every row.
+  await page.getByRole("slider", { name: "Size" }).press("End");
+  await expect.poll(() => emptyPlaces(page)).toEqual([]);
+});
+
+test("an icon far from the window gets the focus back", async ({ page }) => {
+  await open(page);
+  await words(page).press("ArrowDown");
+  const first = await focused(page);
+  await page.keyboard.press("Control+End");
+  expect(await focused(page)).not.toBe(first);
+  await page.keyboard.press("Enter");
+  const sheet = page.getByRole("dialog");
+  // Until the focus is inside, an arrow key still belongs to the list.
+  await expect(sheet.getByRole("button", { name: "Copy component" })).toBeFocused();
+  // Round to the first one, whose button is far above.
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Escape");
+  await expect(sheet).toBeHidden();
+  await expect.poll(() => focused(page)).toBe(first);
+  await expect(page.locator(":focus")).toBeInViewport();
 });
 
 test("an icon is found by its use, and what is chosen stays in the address", async ({ page }) => {
   await open(page);
   await expect(found(page)).toHaveText(`${counts.drawings.toLocaleString("en")} icons`);
   await words(page).fill("delete");
-  await expect(found(page)).toHaveText(/^\d+ of 1,\d+ icons$/);
+  await expect(found(page)).toHaveText(/^[\d,]+ of [\d,]+ icons$/);
   // The plain thing before its variations.
   await expect(page.locator("[data-icon]").first()).toHaveText("Trash");
 
@@ -116,9 +155,11 @@ withClipboard(
     await page.keyboard.press("ArrowLeft");
     expect(await focused(page)).toBe(first);
     // Down through the rows of the first category into the next one.
-    for (let row = 0; row < 3; row += 1) await page.keyboard.press("ArrowDown");
-    expect(await focused(page)).toBe("arrow-down");
-    await expect(icon(page, "Arrow down")).toBeInViewport();
+    const second = page.locator("main section").nth(1).locator("[data-icon]:focus");
+    await expect(async () => {
+      await page.keyboard.press("ArrowDown");
+      await expect(second).toBeInViewport({ timeout: 100 });
+    }).toPass();
     await page.keyboard.press("Control+End");
     await expect(page.locator("[data-icon]").last()).toBeFocused();
 
@@ -217,8 +258,13 @@ test("the Back button closes an icon and keeps what was typed and chosen", async
 
 test("from an open icon there is a way to the next one", async ({ page }) => {
   await open(page, `${PAGE}?q=calendar`);
-  const names = await page.locator("[data-icon]").allTextContents();
-  const [first = "", second = ""] = names;
+  await expect(found(page)).toHaveText(/ of /);
+  const [first = "", second = ""] = await page.locator("[data-icon]").allTextContents();
+  // The last one comes into the page only when somebody goes there.
+  await words(page).press("ArrowDown");
+  await page.keyboard.press("Control+End");
+  const last = (await page.locator("[data-icon]:focus").textContent()) ?? "";
+  await page.keyboard.press("Control+Home");
   await icon(page, first).click();
   const sheet = page.getByRole("dialog");
   await sheet.getByRole("button", { name: `Next: ${second}` }).click();
@@ -227,7 +273,7 @@ test("from an open icon there is a way to the next one", async ({ page }) => {
   await expect(sheet).toHaveAccessibleName(first);
   // Round to the last one.
   await page.keyboard.press("ArrowLeft");
-  await expect(sheet).toHaveAccessibleName(names.at(-1) ?? "");
+  await expect(sheet).toHaveAccessibleName(last);
   await page.keyboard.press("Escape");
   await expect(page.locator("[data-icon]").last()).toBeFocused();
 });
@@ -237,7 +283,7 @@ test("nothing is copied of a drawing that hasn't come yet", async ({ page }) => 
   const waited = new Promise<void>((done) => {
     come = done;
   });
-  await page.route("**/icons/categories/time.json", async (route) => {
+  await page.route("**/icons/*/time.json", async (route) => {
     await waited;
     await route.continue();
   });
@@ -253,7 +299,7 @@ test("a style that is on its way says so", async ({ page }) => {
   const waited = new Promise<void>((done) => {
     come = done;
   });
-  await page.route("**/icons/solid.json", async (route) => {
+  await page.route("**/icons/solid/*.json", async (route) => {
     await waited;
     await route.continue();
   });
@@ -274,7 +320,7 @@ test("words of the address that mean nothing are left out", async ({ page }) => 
 test("a phone shows icons in its first view, and has every setting", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await open(page);
-  await expect(icon(page, "Agent steps")).toBeInViewport({ ratio: 1 });
+  await expect(page.locator("[data-icon]").first()).toBeInViewport({ ratio: 1 });
   await expect(page.getByRole("combobox", { name: "Category" })).toBeVisible();
   await page.getByRole("button", { name: "Duotone" }).click();
   await page.getByRole("button", { name: "Size and colour, 24 px" }).click();
@@ -287,20 +333,19 @@ test("a phone shows icons in its first view, and has every setting", async ({ pa
 });
 
 test("shapes that don't come can be asked for again", async ({ page }) => {
-  await page.route("**/icons/solid.json", (route) => route.abort());
+  await page.route("**/icons/solid/*.json", (route) => route.abort());
   await open(page);
   await page.getByRole("button", { name: "Solid" }).click();
   await expect(page.getByText("This style couldn't load.")).toBeVisible();
-  await page.unroute("**/icons/solid.json");
+  await page.unroute("**/icons/solid/*.json");
   await page.getByRole("button", { name: "Try again" }).click();
   await expect(page.locator('[data-drawn^="solid"]').first()).toBeAttached();
 });
 
 test("the archives are there", async ({ page, request }) => {
   await page.goto(PAGE);
-  await page.getByText("Or one style").click();
   const links = page.locator("main a[download]");
-  await expect(links).toHaveCount(6);
+  await expect(links).toHaveCount(5);
   for (const link of await links.all()) {
     const answer = await request.head((await link.getAttribute("href")) as string);
     expect(answer.ok()).toBe(true);

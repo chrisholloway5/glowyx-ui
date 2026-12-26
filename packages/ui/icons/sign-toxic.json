@@ -1,0 +1,15 @@
+{
+  "id": "sign-toxic",
+  "title": "Poison",
+  "category": "signs",
+  "tags": ["danger", "skull", "chemical", "triangle"],
+  "shapes": [
+    { "part": "warning-sign" },
+    {
+      "role": "dot",
+      "path": "M12 8.75a3.75 3.75 0 0 1 3.75 3.75c0 1.25-.5 2-1.5 2.75v1.25a1 1 0 0 1-1 1h-2.5a1 1 0 0 1-1-1v-1.25c-1-.75-1.5-1.5-1.5-2.75A3.75 3.75 0 0 1 12 8.75z"
+    },
+    { "role": "dot", "circle": [10.5, 12.75, 1] },
+    { "role": "dot", "circle": [13.5, 12.75, 1] }
+  ]
+}

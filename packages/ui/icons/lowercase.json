@@ -1,0 +1,12 @@
+{
+  "id": "lowercase",
+  "title": "Lowercase",
+  "category": "text",
+  "tags": ["small letters", "change case", "typography", "minuscule"],
+  "shapes": [
+    { "role": "line", "circle": [6, 15, 3.75] },
+    { "role": "line", "line": [9.75, 11.25, 9.75, 18.75] },
+    { "role": "line", "line": [14.25, 5.25, 14.25, 18.75] },
+    { "role": "line", "circle": [18, 15, 3.75] }
+  ]
+}

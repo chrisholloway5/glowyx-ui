@@ -1,0 +1,14 @@
+{
+  "id": "calendar-down",
+  "title": "Calendar with arrow down",
+  "category": "time",
+  "tags": [
+    "download event",
+    "event down",
+    "save event",
+    "lower event",
+    "download date",
+    "date down"
+  ],
+  "shapes": [{ "part": "calendar" }, { "part": "badge-arrow-down" }]
+}

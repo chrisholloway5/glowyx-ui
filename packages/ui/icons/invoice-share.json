@@ -1,0 +1,14 @@
+{
+  "id": "invoice-share",
+  "title": "Invoice with arrow out",
+  "category": "billing",
+  "tags": [
+    "share bill",
+    "open bill",
+    "export bill",
+    "external bill",
+    "share invoice",
+    "open invoice"
+  ],
+  "shapes": [{ "part": "invoice-beside" }, { "part": "badge-arrow-out" }]
+}

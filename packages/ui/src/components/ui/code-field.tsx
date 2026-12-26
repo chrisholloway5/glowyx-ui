@@ -472,6 +472,7 @@ export const CodeField = forwardRef<HTMLTextAreaElement, CodeFieldProps>(functio
           fieldClasses.area,
           fieldClasses.frameStates,
           fieldVariants[look],
+          "rounded-(--glowyx-code-field-radius,var(--glowyx-radius-field,--theme(--radius-md)))",
           "isolate cursor-text overflow-auto overscroll-x-contain [--code-leading:1.5rem] [--code-text:1rem]",
           textSizes[size],
           // After the sizes of a wide screen, which a tablet has as well.

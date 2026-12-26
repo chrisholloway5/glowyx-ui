@@ -1,0 +1,29 @@
+{
+  "id": "notebook",
+  "title": "Notebook",
+  "category": "work",
+  "names": ["journal", "notes"],
+  "shapes": [{ "part": "notebook" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "pencil",
+    "minus",
+    "sparkle",
+    "search",
+    "bookmark",
+    "clock",
+    "code",
+    "user",
+    "dollar",
+    "star",
+    "list",
+    "lock",
+    "music",
+    "share",
+    "leaf",
+    "down"
+  ]
+}

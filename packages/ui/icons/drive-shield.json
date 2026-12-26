@@ -1,0 +1,14 @@
+{
+  "id": "drive-shield",
+  "title": "Drive with shield",
+  "category": "hardware",
+  "tags": [
+    "hard drive protection",
+    "safe hard drive",
+    "hard drive security",
+    "insured hard drive",
+    "disk protection",
+    "safe disk"
+  ],
+  "shapes": [{ "part": "drive-beside" }, { "part": "badge-shield" }]
+}

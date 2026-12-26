@@ -1,0 +1,14 @@
+{
+  "id": "robot-vacuum-alert",
+  "title": "Robot vacuum with alert",
+  "category": "cleaning",
+  "tags": [
+    "robot vacuum warning",
+    "robot vacuum problem",
+    "robot vacuum error",
+    "check robot vacuum",
+    "cleaner warning",
+    "cleaner problem"
+  ],
+  "shapes": [{ "part": "robot-vacuum" }, { "part": "badge-alert" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "presentation-pause",
+  "title": "Presentation with pause",
+  "category": "work",
+  "tags": [
+    "pause slides",
+    "slides on hold",
+    "hold slides",
+    "suspended slides",
+    "pause pitch",
+    "pitch on hold"
+  ],
+  "shapes": [{ "part": "board" }, { "part": "badge-pause", "inside": true, "move": [-6.75, -9] }]
+}

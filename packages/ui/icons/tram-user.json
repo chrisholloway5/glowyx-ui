@@ -1,0 +1,14 @@
+{
+  "id": "tram-user",
+  "title": "Tram with person",
+  "category": "rail",
+  "tags": [
+    "my tram",
+    "assigned tram",
+    "tram owner",
+    "personal tram",
+    "my streetcar",
+    "assigned streetcar"
+  ],
+  "shapes": [{ "part": "tram" }, { "part": "badge-user" }]
+}

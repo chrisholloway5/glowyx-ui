@@ -1,0 +1,14 @@
+{
+  "id": "bank-dollar",
+  "title": "Bank with dollar sign",
+  "category": "payments",
+  "tags": [
+    "bank price",
+    "bank cost",
+    "paid bank",
+    "bank payment",
+    "financial institution price",
+    "financial institution cost"
+  ],
+  "shapes": [{ "part": "bank" }, { "part": "badge-dollar" }]
+}

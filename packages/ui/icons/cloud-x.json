@@ -1,0 +1,14 @@
+{
+  "id": "cloud-x",
+  "title": "Cloud with cross",
+  "category": "cloud",
+  "tags": [
+    "delete hosting",
+    "cancel hosting",
+    "hosting failed",
+    "close hosting",
+    "delete online storage",
+    "cancel online storage"
+  ],
+  "shapes": [{ "part": "cloud" }, { "part": "badge-cross" }]
+}

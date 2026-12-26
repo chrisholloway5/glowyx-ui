@@ -1,0 +1,14 @@
+{
+  "id": "speaker-alert",
+  "title": "Speaker with alert",
+  "category": "audio",
+  "tags": [
+    "loudspeaker warning",
+    "loudspeaker problem",
+    "loudspeaker error",
+    "check loudspeaker",
+    "sound box warning",
+    "sound box problem"
+  ],
+  "shapes": [{ "part": "speaker" }, { "part": "badge-alert" }]
+}

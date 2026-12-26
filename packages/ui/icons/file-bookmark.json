@@ -1,0 +1,14 @@
+{
+  "id": "file-bookmark",
+  "title": "File with ribbon",
+  "category": "files",
+  "tags": [
+    "saved document",
+    "bookmark document",
+    "keep document",
+    "document for later",
+    "saved page",
+    "bookmark page"
+  ],
+  "shapes": [{ "part": "file" }, { "part": "badge-bookmark" }]
+}

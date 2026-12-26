@@ -1,0 +1,10 @@
+{
+  "id": "letter-circle-j",
+  "title": "Letter J in a circle",
+  "category": "letters",
+  "tags": ["j", "capital j", "option j", "answer j"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "letters": ["J", 12, 8.25, 7.5] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "lightbulb-flag",
+  "title": "Light bulb with flag",
+  "category": "business",
+  "tags": [
+    "report idea",
+    "mark idea",
+    "flagged idea",
+    "important idea",
+    "report suggestion",
+    "mark suggestion"
+  ],
+  "shapes": [{ "part": "lightbulb" }, { "part": "badge-flag" }]
+}

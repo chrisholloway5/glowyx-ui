@@ -1,0 +1,14 @@
+{
+  "id": "scanner-search",
+  "title": "Scanner search",
+  "category": "hardware",
+  "tags": [
+    "find scanner",
+    "look for scanner",
+    "browse scanner",
+    "scanner lookup",
+    "find scan",
+    "look for scan"
+  ],
+  "shapes": [{ "part": "scanner" }, { "part": "badge-search" }]
+}

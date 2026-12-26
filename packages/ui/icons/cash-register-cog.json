@@ -1,0 +1,14 @@
+{
+  "id": "cash-register-cog",
+  "title": "Cash register settings",
+  "category": "payments",
+  "tags": [
+    "checkout settings",
+    "configure checkout",
+    "manage checkout",
+    "checkout options",
+    "till settings",
+    "configure till"
+  ],
+  "shapes": [{ "part": "cash-register" }, { "part": "badge-gear" }]
+}

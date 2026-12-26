@@ -640,6 +640,18 @@
       ]
     },
     {
+      "name": "query-builder",
+      "type": "registry:ui",
+      "title": "Query Builder",
+      "description": "Builds conditions with all, any and nested groups, for segments and rules.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/query-builder.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "question-flow",
       "type": "registry:ui",
       "title": "Question Flow",
@@ -1025,6 +1037,18 @@
       ]
     },
     {
+      "name": "add-to-calendar",
+      "type": "registry:ui",
+      "title": "Add to Calendar",
+      "description": "Puts an event into the reader's own calendar, as a file or by a link.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/add-to-calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "appointment-picker",
       "type": "registry:ui",
       "title": "Appointment Picker",
@@ -1272,6 +1296,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/event-calendar-week.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "event-tray",
+      "type": "registry:ui",
+      "title": "Event Tray",
+      "description": "What has no time yet, beside a calendar, to drag onto its day or place by keyboard.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/event-tray.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1854,6 +1890,18 @@
       ]
     },
     {
+      "name": "link-preview",
+      "type": "registry:ui",
+      "title": "Link Preview",
+      "description": "Shows what a web address leads to: site, title, a line of text and a picture.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/link-preview.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "meter",
       "type": "registry:ui",
       "title": "Meter",
@@ -2070,6 +2118,18 @@
       ]
     },
     {
+      "name": "tree-view",
+      "type": "registry:ui",
+      "title": "Tree View",
+      "description": "Things inside things: folders, categories, places, with choosing and ticking.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/tree-view.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "virtual-list",
       "type": "registry:ui",
       "title": "Virtual List",
@@ -2281,6 +2341,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/image-cropper.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "image-gallery",
+      "type": "registry:ui",
+      "title": "Image Gallery",
+      "description": "One large picture with thumbnails to switch it, as on a product page.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/image-gallery.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3756,6 +3828,18 @@
       ]
     },
     {
+      "name": "notification-center",
+      "type": "registry:ui",
+      "title": "Notification Center",
+      "description": "A bell with a count that opens the notifications, as a popover, a sheet on phones, or a drawer.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/notification-center.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "notification-list",
       "type": "registry:ui",
       "title": "Notification List",
@@ -5174,6 +5258,18 @@
       ]
     },
     {
+      "name": "confetti",
+      "type": "registry:ui",
+      "title": "Confetti",
+      "description": "Paper and streamers for a moment worth celebrating, once and gone.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/confetti.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "curtain-reveal",
       "type": "registry:ui",
       "title": "Curtain Reveal",
@@ -5438,6 +5534,18 @@
       ]
     },
     {
+      "name": "smooth-list",
+      "type": "registry:ui",
+      "title": "Smooth List",
+      "description": "A list or grid whose items glide to their new places when it is sorted or filtered.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/smooth-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "spotlight-card",
       "type": "registry:ui",
       "title": "Spotlight Card",
@@ -5522,6 +5630,18 @@
       ]
     },
     {
+      "name": "animated-files",
+      "type": "registry:ui",
+      "title": "Animated Files",
+      "description": "Files, folders, archives, clipboards and attachments.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/animated-files.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "animated-health",
       "type": "registry:ui",
       "title": "Animated Health Icons",
@@ -5558,6 +5678,18 @@
       ]
     },
     {
+      "name": "animated-people",
+      "type": "registry:ui",
+      "title": "Animated People",
+      "description": "People, faces, keys and shields for teams, profiles and safety.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/animated-people.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "animated-transfers",
       "type": "registry:ui",
       "title": "Animated Transfers",
@@ -5577,6 +5709,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/icons/animated-weather.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "assistant-state-icon",
+      "type": "registry:ui",
+      "title": "Assistant State Icon",
+      "description": "One sign for an assistant that rests, listens, thinks, speaks or needs you.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/assistant-state-icon.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5714,6 +5858,18 @@
       ]
     },
     {
+      "name": "mood-face-icon",
+      "type": "registry:ui",
+      "title": "Mood Face Icon",
+      "description": "A face whose mouth follows a value from unhappy to happy.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/mood-face-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "open-close-icons",
       "type": "registry:ui",
       "title": "Open Close Icons",
@@ -5733,6 +5889,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/icons/parcel-state-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pie-progress-icon",
+      "type": "registry:ui",
+      "title": "Pie Progress Icon",
+      "description": "A disc that fills like a cake with what is done, at the size of text.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/pie-progress-icon.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5966,6 +6134,18 @@
       ]
     },
     {
+      "name": "citation",
+      "type": "registry:ui",
+      "title": "Citation",
+      "description": "A small number in a sentence that shows which source backs it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/citation.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "conversation",
       "type": "registry:ui",
       "title": "Conversation",
@@ -6081,6 +6261,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/message-editor.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message-versions",
+      "type": "registry:ui",
+      "title": "Message Versions",
+      "description": "Steps between the versions of an answer that was asked for again, or of a prompt.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/message-versions.tsx",
           "type": "registry:ui"
         }
       ]
@@ -6213,6 +6405,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/response-comparison.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sandbox-preview",
+      "type": "registry:ui",
+      "title": "Sandbox Preview",
+      "description": "Runs a page the assistant wrote in a closed frame, with reload, widths and errors.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/sandbox-preview.tsx",
           "type": "registry:ui"
         }
       ]
@@ -6746,6 +6950,18 @@
       ]
     },
     {
+      "name": "product-compare",
+      "type": "registry:ui",
+      "title": "Product Compare",
+      "description": "Sets products or plans side by side, row by row, and shows what differs.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/product-compare.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "product-filters",
       "type": "registry:ui",
       "title": "Product Filters",
@@ -6909,6 +7125,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/subscription-options.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tax-id-field",
+      "type": "registry:ui",
+      "title": "Tax ID Field",
+      "description": "A company's VAT or tax number in its country's shape, checked by your server.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/tax-id-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -11003,6 +11231,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/heading-anchor.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "heading-group",
+      "type": "registry:ui",
+      "title": "Heading Group",
+      "description": "A section's opening: a small line above, the heading and an introduction below.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/heading-group.tsx",
           "type": "registry:ui"
         }
       ]
@@ -19268,6 +19508,18 @@
       ]
     },
     {
+      "name": "calendar-links",
+      "type": "registry:lib",
+      "title": "Calendar Links",
+      "description": "Addresses that open an event in a calendar on the web, for its reader to save.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/calendar-links.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "call-grid-seats",
       "type": "registry:lib",
       "title": "Call Grid Seats",
@@ -20624,6 +20876,18 @@
       ]
     },
     {
+      "name": "event-tray-time",
+      "type": "registry:lib",
+      "title": "Event Tray Time",
+      "description": "Finds when something without a time can be, on a day of a calendar.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/event-tray-time.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "expanding-card-flight",
       "type": "registry:lib",
       "title": "Expanding Card Flight",
@@ -20751,6 +21015,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/find-text.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "fire-confetti",
+      "type": "registry:lib",
+      "title": "Fire Confetti",
+      "description": "Throws the confetti, on one canvas that all shots share and that goes with the last piece.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/fire-confetti.ts",
           "type": "registry:lib"
         }
       ]
@@ -21327,6 +21603,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/link-click.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "link-preview-address",
+      "type": "registry:lib",
+      "title": "Link Preview Address",
+      "description": "Writes a web address in the few letters that people read, with its real site.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/link-preview-address.ts",
           "type": "registry:lib"
         }
       ]
@@ -22076,6 +22364,18 @@
       ]
     },
     {
+      "name": "product-compare-rows",
+      "type": "registry:lib",
+      "title": "Product Compare Rows",
+      "description": "Whether a row of Product Compare is the same for all, and which value is best.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/product-compare-rows.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "prompt-template-parts",
       "type": "registry:lib",
       "title": "Prompt Template Parts",
@@ -22119,6 +22419,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/qr-encode.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "query-builder-tree",
+      "type": "registry:lib",
+      "title": "Query Builder Tree",
+      "description": "Adds, removes, moves, groups and copies the rules of Query Builder, and gives a rule another field.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/query-builder-tree.ts",
           "type": "registry:lib"
         }
       ]
@@ -22443,6 +22755,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/sample-tasks.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "sandbox-page",
+      "type": "registry:lib",
+      "title": "Sandbox Page",
+      "description": "Makes the document for a frame in which a page by a stranger runs, cut off.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/sandbox-page.ts",
           "type": "registry:lib"
         }
       ]
@@ -23024,6 +23348,18 @@
       ]
     },
     {
+      "name": "tax-id",
+      "type": "registry:lib",
+      "title": "Tax ID",
+      "description": "The shapes of companies' tax numbers by country, and how to tidy one.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/tax-id.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "text-copies",
       "type": "registry:lib",
       "title": "Text Copies",
@@ -23360,6 +23696,18 @@
       ]
     },
     {
+      "name": "tree-view-search",
+      "type": "registry:lib",
+      "title": "Tree View Search",
+      "description": "Finds the names in a tree, and leaves of it what they are in and what is in them.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/tree-view-search.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "treemap-layout",
       "type": "registry:lib",
       "title": "Treemap layout",
@@ -23451,6 +23799,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-sortable-tree-drag.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-after-press",
+      "type": "registry:hook",
+      "title": "useAfterPress",
+      "description": "Waits until the mouse is let go, so that nothing moves away from under a press.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-after-press.ts",
           "type": "registry:hook"
         }
       ]
@@ -23583,6 +23943,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-demo-chat.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-event-calendar-outlet",
+      "type": "registry:hook",
+      "title": "useEventCalendarOutlet",
+      "description": "What the views of an Event Calendar and a list beside them tell each other.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-event-calendar-outlet.ts",
           "type": "registry:hook"
         }
       ]

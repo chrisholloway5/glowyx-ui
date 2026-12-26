@@ -1,0 +1,14 @@
+{
+  "id": "mail-code",
+  "title": "Mail with angle brackets",
+  "category": "mail",
+  "tags": [
+    "email code",
+    "email source",
+    "embed email",
+    "developer email",
+    "message code",
+    "message source"
+  ],
+  "shapes": [{ "part": "mail" }, { "part": "badge-code" }]
+}

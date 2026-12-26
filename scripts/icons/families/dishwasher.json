@@ -1,0 +1,9 @@
+{
+  "id": "dishwasher",
+  "title": "Dishwasher",
+  "category": "appliances",
+  "names": ["dishwasher", "dishes"],
+  "shapes": [{ "part": "dishwasher-beside" }],
+  "badges": ["plus", "check", "x", "alert", "stop", "cog", "down", "clock", "wifi", "zap", "leaf"],
+  "corner": "top"
+}

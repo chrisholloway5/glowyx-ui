@@ -1,0 +1,14 @@
+{
+  "id": "credit-card-ban",
+  "title": "Credit card with stop sign",
+  "category": "payments",
+  "tags": [
+    "blocked bank card",
+    "no bank card",
+    "forbidden bank card",
+    "not allowed bank card",
+    "blocked payment card",
+    "no payment card"
+  ],
+  "shapes": [{ "part": "card" }, { "part": "badge-ban" }]
+}

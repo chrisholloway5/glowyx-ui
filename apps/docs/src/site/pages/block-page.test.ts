@@ -14,7 +14,7 @@ const item = (id: string, family?: BlockItem["family"]): BlockItem => ({
   accessibility: "",
 });
 
-it("names a template's component after its files", () => {
+it("names a section's component after its files", () => {
   expect(blockUsage("pricing-3-plans")).toContain(
     'import { Pricing3Plans } from "@/components/pricing-3-plans/pricing-3-plans";',
   );

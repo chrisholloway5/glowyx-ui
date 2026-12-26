@@ -1,0 +1,14 @@
+{
+  "id": "fuel-search",
+  "title": "Fuel pump search",
+  "category": "roads",
+  "tags": [
+    "find petrol",
+    "look for petrol",
+    "browse petrol",
+    "petrol lookup",
+    "find gas station",
+    "look for gas station"
+  ],
+  "shapes": [{ "part": "fuel" }, { "part": "badge-search" }]
+}

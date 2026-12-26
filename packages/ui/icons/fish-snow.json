@@ -1,0 +1,15 @@
+{
+  "id": "fish-snow",
+  "title": "Fish with snowflake",
+  "category": "animals",
+  "tags": [
+    "cold fish",
+    "frozen fish",
+    "winter fish",
+    "fish cooling",
+    "cold seafood",
+    "frozen seafood"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "fish" }, { "part": "badge-snow" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "receipt-mail",
+  "title": "Receipt with envelope",
+  "category": "billing",
+  "tags": [
+    "receipt by mail",
+    "email receipt",
+    "receipt newsletter",
+    "send receipt by post",
+    "proof of purchase by mail",
+    "email proof of purchase"
+  ],
+  "shapes": [{ "part": "receipt" }, { "part": "badge-mail" }]
+}

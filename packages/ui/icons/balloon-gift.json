@@ -1,0 +1,14 @@
+{
+  "id": "balloon-gift",
+  "title": "Balloon with present",
+  "category": "events",
+  "tags": [
+    "balloon gift",
+    "free balloon",
+    "balloon reward",
+    "bonus balloon",
+    "party gift",
+    "free party"
+  ],
+  "shapes": [{ "part": "balloon" }, { "part": "badge-gift" }]
+}

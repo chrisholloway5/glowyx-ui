@@ -1,0 +1,17 @@
+{
+  "id": "pallet-down",
+  "title": "Pallet with arrow down",
+  "category": "logistics",
+  "tags": [
+    "download pallet",
+    "pallet down",
+    "save pallet",
+    "lower pallet",
+    "download load",
+    "load down"
+  ],
+  "shapes": [
+    { "part": "pallet-beside" },
+    { "part": "badge-arrow-down", "clear": 0, "move": [-1.5, -10.5] }
+  ]
+}

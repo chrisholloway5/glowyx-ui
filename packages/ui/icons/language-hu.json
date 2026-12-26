@@ -1,0 +1,7 @@
+{
+  "id": "language-hu",
+  "title": "Hungarian",
+  "category": "letters",
+  "tags": ["hu", "language", "hungary", "magyar", "budapest"],
+  "shapes": [{ "part": "bubble-word" }, { "role": "cut", "letters": ["HU", 12, 7.5] }]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "cpu-flame",
+  "title": "Processor with flame",
+  "category": "hardware",
+  "tags": [
+    "hot processor",
+    "processor heat",
+    "popular processor",
+    "trending processor",
+    "hot chip",
+    "chip heat"
+  ],
+  "shapes": [
+    { "part": "chip" },
+    { "part": "badge-flame", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

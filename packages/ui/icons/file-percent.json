@@ -1,0 +1,14 @@
+{
+  "id": "file-percent",
+  "title": "File with percent sign",
+  "category": "files",
+  "tags": [
+    "document discount",
+    "document rate",
+    "document offer",
+    "document sale",
+    "page discount",
+    "page rate"
+  ],
+  "shapes": [{ "part": "file" }, { "part": "badge-percent" }]
+}

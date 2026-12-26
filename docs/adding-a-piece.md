@@ -1,6 +1,6 @@
 # Adding a piece
 
-A piece is a component, a chart, an effect, an animated icon, a hook, a template (a `block`), a theme or a font. It has a short name, its **id**, and **it adds files of its own only**: many people add pieces at the same time, and nobody edits a list. A script writes the lists.
+A piece is a component, a chart, an effect, an animated icon, a hook, a section (a `block`), a theme or a font. It has a short name, its **id**, and **it adds files of its own only**: many people add pieces at the same time, and nobody edits a list. A script writes the lists.
 
 ## In short
 
@@ -12,7 +12,7 @@ npm run item -- moon-phase --pictures                  # also takes pictures of 
 
 `item` tests in browsers: install them once with `npx playwright install chromium firefox webkit`.
 
-`npm run new` alone shows how to call it. A component, an effect and a template need `--category`: leave it out, and it names the categories. The id of a hook starts with `use-`, that of a theme with `theme-`.
+`npm run new` alone shows how to call it. A component, an effect and a section need `--category`: leave it out, and it names the categories. The id of a hook starts with `use-`, that of a theme with `theme-`.
 
 Replace every `TODO:` it wrote: `item` fails while one is left. It fails on a file that isn't formatted too: `npx biome check --write <files>` puts that right.
 
@@ -39,9 +39,9 @@ In `apps/docs/src`:
 | `content/items/<id>.ts` | **The entry**: title, description, category, props, keys, variants. The page, the registry item and every list are made from it |
 | `examples/<id>-<name>.tsx` | Its examples. The entry names them, and the first one opens the page |
 | `variants/<id>.tsx` | Draws one combination of its variants, if it has some |
-| `blocks/<id>/` | A template: its component `<id>.tsx`, its texts and pictures in `<id>-data.tsx`, and its unit tests |
+| `blocks/<id>/` | A section: its component `<id>.tsx`, its texts and pictures in `<id>-data.tsx`, and its unit tests |
 
-And `.changeset/<id>.md`: a line or two for the changelog. A template and a font have none, because the package doesn't hold them, and shared code only when it is public.
+And `.changeset/<id>.md`: a line or two for the changelog. A section and a font have none, because the package doesn't hold them, and shared code only when it is public.
 
 - **Everything a component's file exports is public**, and no two files export the same name.
 - **Code that several pieces share** is a piece too: `npm run new -- lib <id>` makes a file in `lib/` or `hooks/` with a short entry and no page. Its `exports` names what people may import from `glowyx-ui`. Without it, all of the file is our own business.
@@ -52,7 +52,7 @@ Good ones to read first: [Button](../packages/ui/src/components/ui/button.tsx) w
 
 ## A section of a page
 
-A section is a template that stands on a page with others, such as [Features in Rows](../apps/docs/src/blocks/features-rows/features-rows.tsx). `npm run new -- block <id> --category website-templates` writes one that passes. All sections keep the same rules, so that any two can stand on one page:
+Most sections stand on a page with others, such as [Features in Rows](../apps/docs/src/blocks/features-rows/features-rows.tsx). `npm run new -- block <id> --category website-templates` writes one that passes. All sections keep the same rules, so that any two can stand on one page:
 
 - **`Section` is the frame.** It brings the width, the space above and below, the tones and the levels of the headings. Its props are the section's props too, and what the section doesn't use itself goes on to it.
 - **Columns go by the room that the section has**, with `@2xl:` and `@5xl:`, not by the window. It has to hold at 220 px, and with text twice as large.
@@ -79,11 +79,11 @@ A section is a template that stands on a page with others, such as [Features in 
 
 ## What is checked by itself
 
-Every example, every template and every table of variants goes through the same checks, so you don't write tests for these:
+Every example, every section and every table of variants goes through the same checks, so you don't write tests for these:
 
 - nothing in the console, in React's strict mode, and no request to another server
 - axe with the WCAG 2.2 AA rules, in light, dark and wireframe mode
-- no sideways scrolling on a screen of 320 px, with text twice as large, or from right to left. A template is also checked at 768 and 1280 px
+- no sideways scrolling on a screen of 320 px, with text twice as large, or from right to left. A section is also checked at 768 and 1280 px
 - everything that takes focus shows it and has a name
 - with the prebuilt stylesheet, every element of ours that has a class is marked as ours, as `usePart` and `data-slot` do
 - nothing keeps moving with reduced motion, and nothing vanishes in forced colours
@@ -105,6 +105,7 @@ Every CSS variable stands in one list: a file for each group in `packages/ui/src
 - **The text on a chart's colours** (`--chart-on-1` and so on) is worked out: a theme needn't state it.
 - **A colour names its partners**: `text` lists the surfaces it is read on, at 4.5:1 or more, and `edge` those it has to stand out from, at 3:1. A test measures them in every theme and mode.
 - **Names:** what a theme paints has a plain name, as in shadcn/ui. Every other begins with `--glowyx-`, and a component's own with `--glowyx-<id>-`.
+- **A component's own** is for what somebody would want to change in that component alone: a corner, a width, the room in it. The last word says what it does, the same in every component: `radius`, `pad` (from the edge), `gap` (between the parts), `height`, `width`, `size` (both), `indent` (how far a level stands in), `list-height` (where the list in a popup begins to scroll), `fill` (the colour of the default tone), `shadow` and `duration`. The code reads it in place, with today's value behind the comma: `rounded-(--glowyx-choice-card-radius,--theme(--radius-lg))`. Declare it nowhere, and give it no value in the component. Every variant and size has to follow, and so has a number in JavaScript that stands for the same thing. `component-variables.spec.ts` sets each one and looks at what changes.
 - **A theme** is `src/themes/theme-<name>.css` with the class `.theme-<name>`: `npm run new -- theme theme-<name>` writes it with the default theme's values, and you choose others. Each colour has a line for day and one for night, and a third that takes the right one. Leave the third alone. A theme states every variable that has `light` and `dark` in the list, or a `theme`, and none that only `derives`: such a one would stay light in a dark part of the theme.
 - **A test that needs a theme's values** takes them from `packages/ui/test/themes.ts`, not from `tokens.css`.
 

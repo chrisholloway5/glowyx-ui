@@ -540,7 +540,9 @@ export const FilterBar = forwardRef<HTMLElement, FilterBarProps>(function Filter
   );
   const row = cn(
     "flex min-w-0 items-center",
-    size === "sm" ? "gap-1.5" : "gap-2",
+    size === "sm"
+      ? "gap-(--glowyx-filter-bar-gap,--spacing(1.5))"
+      : "gap-(--glowyx-filter-bar-gap,--spacing(2))",
     overflow === "scroll"
       ? // The room keeps the focus ring of a chip from being cut off.
         "-m-1.5 p-1.5 [scrollbar-width:none] *:shrink-0 [&::-webkit-scrollbar]:hidden"
@@ -902,7 +904,7 @@ const chipHeights = {
 const chipClasses = [
   "inline-flex min-w-0 max-w-full items-stretch overflow-clip border-(length:--glowyx-line,1px) text-foreground",
   // With a second line the corners stay those of one.
-  "rounded-[min(var(--glowyx-radius-control,calc(var(--radius)*4)),calc(var(--filter-height)/2))]",
+  "rounded-[min(var(--glowyx-filter-bar-radius,var(--glowyx-radius-control,calc(var(--radius)*4))),calc(var(--filter-height)/2))]",
 ].join(" ");
 
 const chipLooks = {
@@ -1114,7 +1116,7 @@ export const FilterAdd = forwardRef<HTMLButtonElement, FilterAddProps>(function 
           variant="outline"
           size="sm"
           className={cn(
-            "gap-1 border-dashed bg-transparent ps-2.5 pe-3 font-normal text-muted-foreground",
+            "gap-1 rounded-(--glowyx-filter-bar-radius,var(--glowyx-button-radius,var(--glowyx-radius-control,calc(var(--radius)*4)))) border-dashed bg-transparent ps-2.5 pe-3 font-normal text-muted-foreground",
             heights[bar.size],
             className,
           )}

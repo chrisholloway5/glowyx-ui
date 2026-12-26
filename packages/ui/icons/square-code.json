@@ -1,0 +1,10 @@
+{
+  "id": "square-code",
+  "title": "Square with angle brackets",
+  "category": "shapes",
+  "tags": ["box code", "box source", "embed box", "developer box", "square code", "square source"],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-code", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

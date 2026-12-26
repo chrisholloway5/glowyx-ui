@@ -1,0 +1,14 @@
+{
+  "id": "tooth-alert",
+  "title": "Tooth with alert",
+  "category": "medicine",
+  "tags": [
+    "dentist warning",
+    "dentist problem",
+    "dentist error",
+    "check dentist",
+    "teeth warning",
+    "teeth problem"
+  ],
+  "shapes": [{ "part": "tooth" }, { "part": "badge-alert" }]
+}

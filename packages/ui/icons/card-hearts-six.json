@@ -1,0 +1,11 @@
+{
+  "id": "card-hearts-six",
+  "title": "Six of hearts",
+  "category": "games",
+  "tags": ["6 of hearts", "playing card", "six card", "hearts", "poker"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 2.25, 16.5, 19.5, 3] },
+    { "role": "cut", "letters": ["6", 8.25, 5.25] },
+    { "part": "pip-heart" }
+  ]
+}

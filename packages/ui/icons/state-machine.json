@@ -1,0 +1,14 @@
+{
+  "id": "state-machine",
+  "title": "State machine",
+  "category": "diagrams",
+  "tags": ["finite states", "transition", "automaton", "workflow states"],
+  "shapes": [
+    { "role": "body", "circle": [5.25, 12, 3] },
+    { "role": "body", "circle": [18.75, 12, 3] },
+    { "role": "line", "path": "M7.5 6.75c2.5-3 6.5-3 9 0" },
+    { "role": "line", "points": [[16.75, 3], [16.5, 6.75], [12.75, 6.5]] },
+    { "role": "line", "path": "M16.5 17.25c-2.5 3-6.5 3-9 0" },
+    { "role": "line", "points": [[7.25, 21], [7.5, 17.25], [11.25, 17.5]] }
+  ]
+}

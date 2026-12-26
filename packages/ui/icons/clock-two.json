@@ -1,0 +1,10 @@
+{
+  "id": "clock-two",
+  "title": "Two o'clock",
+  "category": "time",
+  "tags": ["2 hours", "two am", "two pm", "hour", "2 o'clock"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "points": [[12, 5.25], [12, 12], [16, 9.75]], "r": 0 }
+  ]
+}

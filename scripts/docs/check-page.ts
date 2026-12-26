@@ -15,11 +15,11 @@ export interface Expected {
   panel?: boolean;
   /** Has a table of variants to open. */
   variants?: boolean;
-  /** A template alone, as it would be in an app. Its headings are its own, and a row of logos has none. */
+  /** A section alone, as it would be in an app. Its headings are its own, and a row of logos has none. */
   alone?: boolean;
 }
 
-/** The pages of a piece. A template also has one where it stands alone. */
+/** The pages of a piece. A section also has one where it stands alone. */
 export function pagesOf(item: PageItem): Expected[] {
   const drawn = isDrawn(item);
   const own = {
@@ -62,7 +62,7 @@ export async function pageProblems(page: Page, expected: Expected): Promise<stri
     const drawing = page.locator("main :is(h1, h2, h3, p, li, a, button, input, img, svg)");
     await missing("content", drawing.filter({ visible: true }).first().waitFor());
   } else {
-    // A template's page may have two: its own, and the template's.
+    // A section's page may have two: its own, and the section's.
     await missing("heading", page.locator("main h1").first().waitFor());
   }
   if (drawn) {

@@ -1,0 +1,7 @@
+{
+  "id": "music-note-pencil",
+  "title": "Music note edit",
+  "category": "audio",
+  "tags": ["edit song", "change song", "rename song", "write song", "edit track", "change track"],
+  "shapes": [{ "part": "music-note" }, { "part": "badge-pencil" }]
+}

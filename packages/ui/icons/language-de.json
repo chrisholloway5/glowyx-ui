@@ -1,0 +1,7 @@
+{
+  "id": "language-de",
+  "title": "German",
+  "category": "letters",
+  "tags": ["de", "language", "germany", "austria", "deutsch"],
+  "shapes": [{ "part": "bubble-word" }, { "role": "cut", "letters": ["DE", 12, 7.5] }]
+}

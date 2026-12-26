@@ -1,0 +1,14 @@
+{
+  "id": "satellite-sync",
+  "title": "Satellite with round arrow",
+  "category": "space",
+  "tags": [
+    "refresh satellite",
+    "sync satellite",
+    "update satellite",
+    "renew satellite",
+    "refresh orbit",
+    "sync orbit"
+  ],
+  "shapes": [{ "part": "satellite-beside" }, { "part": "badge-sync" }]
+}

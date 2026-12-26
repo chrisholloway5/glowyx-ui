@@ -1,0 +1,17 @@
+{
+  "id": "hexagon-alert",
+  "title": "Hexagon with alert",
+  "category": "shapes",
+  "tags": [
+    "hexagon warning",
+    "hexagon problem",
+    "hexagon error",
+    "check hexagon",
+    "block warning",
+    "block problem"
+  ],
+  "shapes": [
+    { "part": "hexagon" },
+    { "part": "badge-alert", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

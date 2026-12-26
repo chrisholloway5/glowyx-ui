@@ -1,0 +1,14 @@
+{
+  "id": "broom-alert",
+  "title": "Broom with alert",
+  "category": "cleaning",
+  "tags": [
+    "sweep warning",
+    "sweep problem",
+    "sweep error",
+    "check sweep",
+    "clean up warning",
+    "clean up problem"
+  ],
+  "shapes": [{ "part": "broom" }, { "part": "badge-alert" }]
+}

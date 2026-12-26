@@ -1,0 +1,14 @@
+{
+  "id": "tram-x",
+  "title": "Tram with cross",
+  "category": "rail",
+  "tags": [
+    "delete tram",
+    "cancel tram",
+    "tram failed",
+    "close tram",
+    "delete streetcar",
+    "cancel streetcar"
+  ],
+  "shapes": [{ "part": "tram" }, { "part": "badge-cross" }]
+}

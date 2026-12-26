@@ -1,0 +1,17 @@
+{
+  "id": "video-check",
+  "title": "Video with check",
+  "category": "video",
+  "tags": [
+    "video camera done",
+    "approved video camera",
+    "confirmed video camera",
+    "video camera complete",
+    "film done",
+    "approved film"
+  ],
+  "shapes": [
+    { "part": "video" },
+    { "part": "badge-check", "inside": true, "scale": 1.25, "move": [-9.75, -6.75] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "bug-cog",
+  "title": "Bug settings",
+  "category": "development",
+  "tags": [
+    "bug settings",
+    "configure bug",
+    "manage bug",
+    "bug options",
+    "defect settings",
+    "configure defect"
+  ],
+  "shapes": [{ "part": "bug" }, { "part": "badge-gear" }]
+}

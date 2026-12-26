@@ -1,0 +1,14 @@
+{
+  "id": "playlist-play",
+  "title": "Playlist with play",
+  "category": "audio",
+  "tags": [
+    "start playlist",
+    "run playlist",
+    "play playlist",
+    "resume playlist",
+    "start queue",
+    "run queue"
+  ],
+  "shapes": [{ "part": "playlist" }, { "part": "badge-play" }]
+}

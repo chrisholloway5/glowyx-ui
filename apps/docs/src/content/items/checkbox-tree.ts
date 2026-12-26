@@ -247,4 +247,11 @@ export default {
   accessibility:
     'Checkboxes in nested lists, each list named by its branch, so people read and Tab through it as text. Name the whole with FieldLabel, or with `aria-label`. A branch says that it is mixed, and its count is read with it. In the grid each box has a whole name, "Invoices, Write". What a rule has changed beyond the box that was pressed is spoken: "Read was ticked too".',
   motion: "Branches open within 150 ms. With reduced motion they open at once.",
+  variables: [
+    {
+      name: "--glowyx-checkbox-tree-indent",
+      default: "1.5rem",
+      description: "How far each level stands in from the one above it.",
+    },
+  ],
 } as const satisfies Item;

@@ -1,0 +1,7 @@
+{
+  "id": "calendar-quarter-3",
+  "title": "Third quarter",
+  "category": "time",
+  "tags": ["q3", "quarter 3", "report", "financial year"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["Q3", 12, 12.75] }]
+}

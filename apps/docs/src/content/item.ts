@@ -268,7 +268,7 @@ export interface TemplatePage {
   title: string;
   /** What people can do there, in a sentence. */
   does: string;
-  /** The ids of its sections, from the top down. `[]` where all of a page is the template's own. */
+  /** The ids of its sections, from the top down. None where it is made of components alone. */
   sections: readonly string[];
 }
 

@@ -3,5 +3,6 @@
   "title": "Alert in a circle",
   "category": "status",
   "tags": ["error", "warning", "attention", "important", "problem"],
-  "shapes": [{ "part": "disc" }, { "part": "mark-alert" }]
+  "shapes": [{ "part": "disc" }, { "part": "mark-alert" }],
+  "allow": { "double": "the dot under the line makes it an exclamation mark" }
 }

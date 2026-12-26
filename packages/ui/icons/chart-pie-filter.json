@@ -1,0 +1,14 @@
+{
+  "id": "chart-pie-filter",
+  "title": "Pie chart with funnel",
+  "category": "charts",
+  "tags": [
+    "filter pie chart",
+    "sort pie chart",
+    "narrow pie chart",
+    "pie chart criteria",
+    "filter share of total",
+    "sort share of total"
+  ],
+  "shapes": [{ "part": "chart-pie" }, { "part": "badge-filter" }]
+}

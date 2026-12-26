@@ -1,0 +1,14 @@
+{
+  "id": "briefcase-lock",
+  "title": "Briefcase with lock",
+  "category": "business",
+  "tags": [
+    "private job",
+    "locked job",
+    "protected job",
+    "secure job",
+    "private portfolio",
+    "locked portfolio"
+  ],
+  "shapes": [{ "part": "briefcase-beside" }, { "part": "badge-lock" }]
+}

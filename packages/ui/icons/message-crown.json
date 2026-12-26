@@ -1,0 +1,17 @@
+{
+  "id": "message-crown",
+  "title": "Message with crown",
+  "category": "communication",
+  "tags": [
+    "premium comment",
+    "vip comment",
+    "comment leader",
+    "top comment",
+    "premium chat",
+    "vip chat"
+  ],
+  "shapes": [
+    { "part": "message" },
+    { "part": "badge-crown", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
+}

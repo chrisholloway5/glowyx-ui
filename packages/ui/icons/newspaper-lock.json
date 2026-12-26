@@ -1,0 +1,14 @@
+{
+  "id": "newspaper-lock",
+  "title": "Newspaper with lock",
+  "category": "education",
+  "tags": [
+    "private news",
+    "locked news",
+    "protected news",
+    "secure news",
+    "private press",
+    "locked press"
+  ],
+  "shapes": [{ "part": "newspaper" }, { "part": "badge-lock" }]
+}

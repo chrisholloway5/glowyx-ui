@@ -181,7 +181,7 @@ const defaultSubmitOn = ["enter", "blur"] as const;
 // The side comes from the page and not from the language of the text: English on an Arabic page would
 // stand at the right in the narrow box of the text and at the left in the wide one of the field.
 const boxClasses = [
-  "-ms-1.5 min-w-0 rounded-md py-1 ps-1.5 pe-8 [font:inherit] [letter-spacing:inherit]",
+  "-ms-1.5 min-w-0 rounded-(--glowyx-inline-edit-radius,--theme(--radius-md)) py-1 ps-1.5 pe-8 [font:inherit] [letter-spacing:inherit]",
   "[text-align:-webkit-match-parent] supports-[text-align:match-parent]:[text-align:match-parent]",
 ];
 const lineClasses = "whitespace-pre-wrap wrap-break-word [unicode-bidi:plaintext]";
@@ -605,7 +605,7 @@ export const InlineEditInput = forwardRef<HTMLTextAreaElement, InlineEditInputPr
       "inline-edit-input",
       cn(
         "absolute inset-0 m-0 block size-full resize-none overflow-hidden border-0 bg-background text-inherit",
-        "rounded-md py-1 ps-1.5 pe-8 [font:inherit] [letter-spacing:inherit] [text-align:inherit]",
+        "rounded-(--glowyx-inline-edit-radius,--theme(--radius-md)) py-1 ps-1.5 pe-8 [font:inherit] [letter-spacing:inherit] [text-align:inherit]",
         lineClasses,
         // The frame is drawn outside, where it takes no room from the letters.
         "outline-1 outline-input",

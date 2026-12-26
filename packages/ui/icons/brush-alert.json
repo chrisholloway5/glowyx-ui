@@ -1,0 +1,14 @@
+{
+  "id": "brush-alert",
+  "title": "Brush with alert",
+  "category": "design",
+  "tags": [
+    "brush warning",
+    "brush problem",
+    "brush error",
+    "check brush",
+    "painting warning",
+    "painting problem"
+  ],
+  "shapes": [{ "part": "brush" }, { "part": "badge-alert" }]
+}

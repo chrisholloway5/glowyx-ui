@@ -1,0 +1,14 @@
+{
+  "id": "umbrella-check",
+  "title": "Umbrella with check",
+  "category": "weather",
+  "tags": [
+    "insurance done",
+    "approved insurance",
+    "confirmed insurance",
+    "insurance complete",
+    "rain cover done",
+    "approved rain cover"
+  ],
+  "shapes": [{ "part": "umbrella-beside" }, { "part": "badge-check" }]
+}

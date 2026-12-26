@@ -1,12 +1,17 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { icons } from "../../generated/icons";
 import { iconStyles } from "../icons/art";
+import type { IconList } from "../icons/rows";
 import { IconFinder } from "./icon-finder";
 
 const load = vi.hoisted(() => ({
+  loadNames: vi.fn<() => Promise<IconList>>(),
   loadTags: vi.fn<() => Promise<Record<string, string[]>>>(),
+  loadShapes: vi.fn(),
   loadIcon: vi.fn(),
+  iconHere: vi.fn(),
 }));
 vi.mock("../icons/load", () => load);
 
@@ -20,6 +25,8 @@ const first = [
 ];
 
 beforeEach(() => {
+  load.loadNames.mockResolvedValue(icons);
+  load.loadShapes.mockResolvedValue({});
   load.loadTags.mockResolvedValue({ trash: ["delete", "bin"] });
   load.loadIcon.mockImplementation(async (id: string) => every(id));
 });

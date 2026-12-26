@@ -1,0 +1,14 @@
+{
+  "id": "bank-star",
+  "title": "Bank with star",
+  "category": "payments",
+  "tags": [
+    "favorite bank",
+    "featured bank",
+    "best bank",
+    "rate bank",
+    "favorite financial institution",
+    "featured financial institution"
+  ],
+  "shapes": [{ "part": "bank" }, { "part": "badge-star" }]
+}

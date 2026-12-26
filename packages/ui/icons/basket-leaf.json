@@ -1,0 +1,14 @@
+{
+  "id": "basket-leaf",
+  "title": "Basket with leaf",
+  "category": "commerce",
+  "tags": [
+    "green shopping basket",
+    "eco shopping basket",
+    "sustainable shopping basket",
+    "natural shopping basket",
+    "green groceries",
+    "eco groceries"
+  ],
+  "shapes": [{ "part": "basket" }, { "part": "badge-leaf" }]
+}

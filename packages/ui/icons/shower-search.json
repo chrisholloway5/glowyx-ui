@@ -1,0 +1,14 @@
+{
+  "id": "shower-search",
+  "title": "Shower search",
+  "category": "bathroom",
+  "tags": [
+    "find shower",
+    "look for shower",
+    "browse shower",
+    "shower lookup",
+    "find bathroom",
+    "look for bathroom"
+  ],
+  "shapes": [{ "part": "shower-beside" }, { "part": "badge-search", "clear": 0, "move": [-4.5, 0] }]
+}

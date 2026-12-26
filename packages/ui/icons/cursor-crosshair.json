@@ -1,0 +1,10 @@
+{
+  "id": "cursor-crosshair",
+  "title": "Crosshair cursor",
+  "category": "interface",
+  "tags": ["precise", "aim", "select", "capture"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 12, 8.25, 12], "repeat": [4, 12, 12] },
+    { "role": "dot", "circle": [12, 12, 1.5] }
+  ]
+}

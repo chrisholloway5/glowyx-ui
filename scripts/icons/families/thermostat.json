@@ -1,0 +1,8 @@
+{
+  "id": "thermostat",
+  "title": "Thermostat",
+  "category": "appliances",
+  "names": ["thermostat", "room temperature"],
+  "shapes": [{ "part": "thermostat" }],
+  "badges": ["plus", "check", "x", "alert", "down", "cog", "up", "clock", "sync", "wifi", "home"]
+}

@@ -200,4 +200,23 @@ export default {
     "A radio group for one choice, and a group of checkboxes for several. With `clearable`, one choice is made of checkboxes too, since keys can't take a radio button off. Name the group with FieldLabel, or with `aria-label`. A count is read with the name, as Vegetarian, 12. A tick marks a chosen chip as well as the colour. The button for the rest moves the focus to the first chip that it brings. A right-to-left page needs DirectionProvider around it as well as `dir`, or the arrow keys run the wrong way.",
   motion:
     "The tick draws itself in 120 ms while the text makes room for it. A chip keeps its width, so nothing beside it moves. With reduced motion both are instant.",
+  variables: [
+    {
+      name: "--glowyx-choice-chips-radius",
+      type: "radius",
+      default: "1rem",
+      description: "The corner of a chip, whatever its `shape`.",
+    },
+    {
+      name: "--glowyx-choice-chips-gap",
+      default: "0.5rem",
+      description: "The space between two chips.",
+    },
+    {
+      name: "--glowyx-choice-chips-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "A chosen chip: its edge and its tint, and all of a `solid` one.",
+    },
+  ],
 } as const satisfies Item;

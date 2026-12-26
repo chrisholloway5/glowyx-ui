@@ -1,0 +1,14 @@
+{
+  "id": "wallet-heart",
+  "title": "Wallet with heart",
+  "category": "payments",
+  "tags": [
+    "loved purse",
+    "liked purse",
+    "purse wishlist",
+    "health purse",
+    "loved balance",
+    "liked balance"
+  ],
+  "shapes": [{ "part": "wallet-beside" }, { "part": "badge-heart" }]
+}

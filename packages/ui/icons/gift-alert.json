@@ -1,0 +1,17 @@
+{
+  "id": "gift-alert",
+  "title": "Gift with alert",
+  "category": "offers",
+  "tags": [
+    "present warning",
+    "present problem",
+    "present error",
+    "check present",
+    "gift warning",
+    "gift problem"
+  ],
+  "shapes": [{ "part": "gift" }, { "part": "badge-alert" }],
+  "allow": {
+    "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+  }
+}

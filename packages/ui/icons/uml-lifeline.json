@@ -1,0 +1,12 @@
+{
+  "id": "uml-lifeline",
+  "title": "Lifeline",
+  "category": "diagrams",
+  "tags": ["sequence", "uml", "software design", "model", "architecture diagram"],
+  "shapes": [
+    { "role": "body", "rect": [5.25, 2.25, 13.5, 6, 1.5] },
+    { "role": "line", "line": [12, 8.25, 12, 11.25] },
+    { "role": "body", "rect": [9.75, 11.25, 4.5, 7.5, 0.75] },
+    { "role": "line", "line": [12, 18.75, 12, 21.75] }
+  ]
+}

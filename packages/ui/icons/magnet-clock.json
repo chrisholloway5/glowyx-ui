@@ -1,0 +1,14 @@
+{
+  "id": "magnet-clock",
+  "title": "Magnet with clock",
+  "category": "design",
+  "tags": [
+    "snapping history",
+    "recent snapping",
+    "scheduled snapping",
+    "snapping time",
+    "attraction history",
+    "recent attraction"
+  ],
+  "shapes": [{ "part": "magnet-beside" }, { "part": "badge-clock" }]
+}

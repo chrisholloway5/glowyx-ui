@@ -1,0 +1,14 @@
+{
+  "id": "certificate-seal-user",
+  "title": "Seal with person",
+  "category": "law",
+  "tags": [
+    "my award",
+    "assigned award",
+    "award owner",
+    "personal award",
+    "my quality mark",
+    "assigned quality mark"
+  ],
+  "shapes": [{ "part": "rosette" }, { "part": "badge-user", "inside": true, "move": [-6.75, -9] }]
+}

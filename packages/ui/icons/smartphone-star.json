@@ -1,0 +1,17 @@
+{
+  "id": "smartphone-star",
+  "title": "Smartphone with star",
+  "category": "devices",
+  "tags": [
+    "favorite mobile phone",
+    "featured mobile phone",
+    "best mobile phone",
+    "rate mobile phone",
+    "favorite cell phone",
+    "featured cell phone"
+  ],
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-star", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}

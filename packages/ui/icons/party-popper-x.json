@@ -1,0 +1,14 @@
+{
+  "id": "party-popper-x",
+  "title": "Party popper with cross",
+  "category": "events",
+  "tags": [
+    "delete celebration",
+    "cancel celebration",
+    "celebration failed",
+    "close celebration",
+    "delete confetti",
+    "cancel confetti"
+  ],
+  "shapes": [{ "part": "party-popper" }, { "part": "badge-cross" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "banknote-minus",
+  "title": "Banknote with minus",
+  "category": "payments",
+  "tags": [
+    "remove cash",
+    "take away cash",
+    "fewer cash",
+    "less cash",
+    "remove bill",
+    "take away bill"
+  ],
+  "shapes": [{ "part": "banknote" }, { "part": "badge-minus" }]
+}

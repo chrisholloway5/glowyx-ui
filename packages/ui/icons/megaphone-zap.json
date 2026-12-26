@@ -1,0 +1,15 @@
+{
+  "id": "megaphone-zap",
+  "title": "Megaphone with bolt",
+  "category": "marketing",
+  "tags": [
+    "fast announcement",
+    "instant announcement",
+    "announcement power",
+    "announcement automation",
+    "fast campaign",
+    "instant campaign"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "megaphone" }, { "part": "badge-bolt" }]
+}

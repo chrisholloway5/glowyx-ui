@@ -1,0 +1,14 @@
+{
+  "id": "newspaper-x",
+  "title": "Newspaper with cross",
+  "category": "education",
+  "tags": [
+    "delete news",
+    "cancel news",
+    "news failed",
+    "close news",
+    "delete press",
+    "cancel press"
+  ],
+  "shapes": [{ "part": "newspaper" }, { "part": "badge-cross" }]
+}

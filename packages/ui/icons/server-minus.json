@@ -1,0 +1,14 @@
+{
+  "id": "server-minus",
+  "title": "Server with minus",
+  "category": "cloud",
+  "tags": [
+    "remove host",
+    "take away host",
+    "fewer host",
+    "less host",
+    "remove machine",
+    "take away machine"
+  ],
+  "shapes": [{ "part": "server" }, { "part": "badge-minus" }]
+}

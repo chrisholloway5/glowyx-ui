@@ -1,0 +1,15 @@
+{
+  "id": "milestone-clock",
+  "title": "Milestone with clock",
+  "category": "work",
+  "tags": [
+    "milestone history",
+    "recent milestone",
+    "scheduled milestone",
+    "milestone time",
+    "checkpoint history",
+    "recent checkpoint"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "milestone" }, { "part": "badge-clock" }]
+}

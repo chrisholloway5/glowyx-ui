@@ -1,0 +1,14 @@
+{
+  "id": "robot-share",
+  "title": "Robot with arrow out",
+  "category": "ai",
+  "tags": [
+    "share robot",
+    "open robot",
+    "export robot",
+    "external robot",
+    "share chatbot",
+    "open chatbot"
+  ],
+  "shapes": [{ "part": "robot-beside" }, { "part": "badge-arrow-out" }]
+}

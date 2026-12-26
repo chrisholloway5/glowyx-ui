@@ -23,7 +23,7 @@ interface Group {
   items: readonly BlockItem[];
 }
 
-/** The kinds that have templates, each with its families. What has no family stands under its category. */
+/** The kinds that have sections, each with its families. What has no family stands under its category. */
 function groupsOf(templates: readonly BlockItem[]) {
   const byTitle = (a: BlockItem, b: BlockItem) => a.title.localeCompare(b.title, "en");
   const kinds = blockKinds.map((kind) => ({
@@ -51,12 +51,12 @@ function groupsOf(templates: readonly BlockItem[]) {
     .filter(({ groups }) => groups.length > 0);
 }
 
-/** Every template as a link, by kind and family: for whoever knows its name, and for a page without script. */
+/** Every section as a link, by kind and family: for whoever knows its name, and for a page without script. */
 function EveryTemplate({ templates }: { templates: readonly BlockItem[] }) {
   return (
-    <section aria-labelledby="every-template" className="mt-10 flex flex-col gap-2">
-      <h2 id="every-template" className="font-bold text-2xl tracking-tight">
-        Every template by name
+    <section aria-labelledby="every-section" className="mt-10 flex flex-col gap-2">
+      <h2 id="every-section" className="font-bold text-2xl tracking-tight">
+        Every section by name
       </h2>
       {/* The classes stand here once and not on each link: there are hundreds. */}
       <div className="[&_a:focus-visible]:outline-hidden [&_a:focus-visible]:ring-[3px] [&_a:focus-visible]:ring-ring [&_a:hover]:underline [&_a]:rounded-sm [&_a]:underline-offset-4">
@@ -98,15 +98,13 @@ function EveryTemplate({ templates }: { templates: readonly BlockItem[] }) {
   );
 }
 
-/** The gallery of templates. */
+/** The gallery of sections. */
 export function BlocksPage() {
   const templates = items.filter((item) => item.kind === "block");
   const used = new Set(templates.flatMap(tradesOf));
   return (
     <div data-full-width="" className="flex flex-col gap-8">
-      <PageHeader title="Templates">
-        Sections and whole pages, to copy and make your own.
-      </PageHeader>
+      <PageHeader title="Sections">Sections and whole pages, to copy and make your own.</PageHeader>
       <BlockGallery
         first={inGalleryOrder(templates)
           .slice(0, PAGE)

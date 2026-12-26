@@ -1,0 +1,7 @@
+{
+  "id": "calendar-monday",
+  "title": "Monday",
+  "category": "time",
+  "tags": ["mon", "weekday", "every monday", "day of the week"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["MO", 12, 12.75] }]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "fuel-canister",
+  "title": "Fuel canister",
+  "category": "roads",
+  "tags": ["petrol", "reserve", "jerry can", "red"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [5.25, 9, 1],
+        [9, 5.25, 1],
+        [18.75, 5.25, 1.5],
+        [18.75, 21.75, 1.5],
+        [5.25, 21.75, 1.5]
+      ],
+      "close": true
+    },
+    {
+      "role": "line",
+      "points": [[11.25, 5.25], [11.25, 2.25, 0.75], [16.5, 2.25, 0.75], [16.5, 5.25]]
+    },
+    { "role": "line", "line": [7, 7, 4.5, 4.5] },
+    { "role": "cut", "line": [9, 11.25, 15, 17.25] },
+    { "role": "cut", "line": [15, 11.25, 9, 17.25] }
+  ]
+}

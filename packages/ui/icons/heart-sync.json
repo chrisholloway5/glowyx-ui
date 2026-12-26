@@ -1,0 +1,7 @@
+{
+  "id": "heart-sync",
+  "title": "Heart with round arrow",
+  "category": "favorites",
+  "tags": ["refresh like", "sync like", "update like", "renew like", "refresh love", "sync love"],
+  "shapes": [{ "part": "heart" }, { "part": "badge-sync" }]
+}

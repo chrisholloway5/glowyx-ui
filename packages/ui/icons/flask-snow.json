@@ -1,0 +1,14 @@
+{
+  "id": "flask-snow",
+  "title": "Flask with snowflake",
+  "category": "science",
+  "tags": [
+    "cold experiment",
+    "frozen experiment",
+    "winter experiment",
+    "experiment cooling",
+    "cold laboratory",
+    "frozen laboratory"
+  ],
+  "shapes": [{ "part": "flask-beside" }, { "part": "badge-snow" }]
+}

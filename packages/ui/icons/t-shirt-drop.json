@@ -1,0 +1,17 @@
+{
+  "id": "t-shirt-drop",
+  "title": "T-shirt with drop",
+  "category": "fashion",
+  "tags": [
+    "clothes water",
+    "wet clothes",
+    "clothes moisture",
+    "clothes liquid",
+    "shirt water",
+    "wet shirt"
+  ],
+  "shapes": [
+    { "part": "t-shirt-blank" },
+    { "part": "badge-drop", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

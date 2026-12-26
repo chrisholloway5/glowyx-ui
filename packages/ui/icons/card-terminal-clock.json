@@ -1,0 +1,14 @@
+{
+  "id": "card-terminal-clock",
+  "title": "Card terminal with clock",
+  "category": "payments",
+  "tags": [
+    "card reader history",
+    "recent card reader",
+    "scheduled card reader",
+    "card reader time",
+    "payment terminal history",
+    "recent payment terminal"
+  ],
+  "shapes": [{ "part": "card-terminal" }, { "part": "badge-clock" }]
+}

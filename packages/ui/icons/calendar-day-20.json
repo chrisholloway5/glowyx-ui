@@ -1,0 +1,7 @@
+{
+  "id": "calendar-day-20",
+  "title": "20th of the month",
+  "category": "time",
+  "tags": ["20", "day 20", "date 20", "20th day"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["20", 12, 12.75] }]
+}

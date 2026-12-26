@@ -1,0 +1,14 @@
+{
+  "id": "chart-columns-pencil",
+  "title": "Column chart edit",
+  "category": "charts",
+  "tags": [
+    "edit chart",
+    "change chart",
+    "rename chart",
+    "write chart",
+    "edit report",
+    "change report"
+  ],
+  "shapes": [{ "part": "chart-columns" }, { "part": "badge-pencil" }]
+}

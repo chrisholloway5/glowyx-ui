@@ -1,0 +1,14 @@
+{
+  "id": "pill-x",
+  "title": "Pill with cross",
+  "category": "medicine",
+  "tags": [
+    "delete medicine",
+    "cancel medicine",
+    "medicine failed",
+    "close medicine",
+    "delete tablet",
+    "cancel tablet"
+  ],
+  "shapes": [{ "part": "pill" }, { "part": "badge-cross" }]
+}

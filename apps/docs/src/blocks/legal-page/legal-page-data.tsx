@@ -73,7 +73,7 @@ export interface LegalPoint {
   part: string;
 }
 export const summary: readonly LegalPoint[] = [
-  { text: "What you write in Loomferry stays yours.", part: "content" },
+  { text: "What you write in Loomferry stays yours.", part: "your-texts" },
   {
     text: "You pay for a month or a year ahead, and can stop before the next one.",
     part: "paying",
@@ -111,7 +111,7 @@ export const parts: readonly LegalPart[] = [
     id: "us",
     title: "Who we are",
     clauses: [
-      "Loomferry is a service for planning events. The company behind it is Loomferry Ltd, 4 Harbour Row, Pellingrove.",
+      "Loomferry is a service for planning events. The company behind it is Loomferry, 48 Loftwater Street, New York.",
       "In these terms, a plan is an event with its jobs, places, times and people. A team is everybody who can open your plans.",
     ],
   },
@@ -129,7 +129,7 @@ export const parts: readonly LegalPart[] = [
     ],
   },
   {
-    id: "content",
+    id: "your-texts",
     title: "What you write",
     note: "Your plans are yours. We may only do with them what is needed to show them to you and your team.",
     clauses: [

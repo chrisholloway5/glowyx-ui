@@ -1,0 +1,7 @@
+{
+  "id": "file-stl",
+  "title": "STL file",
+  "category": "files",
+  "tags": ["3d printing", "model", "mesh", "slicer"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["STL", 12, 14.25] }]
+}

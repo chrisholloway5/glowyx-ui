@@ -1,0 +1,14 @@
+{
+  "id": "satellite-cog",
+  "title": "Satellite settings",
+  "category": "space",
+  "tags": [
+    "satellite settings",
+    "configure satellite",
+    "manage satellite",
+    "satellite options",
+    "orbit settings",
+    "configure orbit"
+  ],
+  "shapes": [{ "part": "satellite-beside" }, { "part": "badge-gear" }]
+}

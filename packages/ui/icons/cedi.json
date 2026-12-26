@@ -1,0 +1,10 @@
+{
+  "id": "cedi",
+  "title": "Cedi",
+  "category": "payments",
+  "tags": ["ghs", "ghana", "money", "currency"],
+  "shapes": [
+    { "role": "line", "arc": [12.75, 12, 7.5, 50, 310] },
+    { "role": "line", "line": [12.75, 2.25, 12.75, 21.75] }
+  ]
+}

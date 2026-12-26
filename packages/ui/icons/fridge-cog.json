@@ -1,0 +1,17 @@
+{
+  "id": "fridge-cog",
+  "title": "Fridge settings",
+  "category": "appliances",
+  "tags": [
+    "refrigerator settings",
+    "configure refrigerator",
+    "manage refrigerator",
+    "refrigerator options",
+    "fridge settings",
+    "configure fridge"
+  ],
+  "shapes": [
+    { "part": "fridge-blank" },
+    { "part": "badge-gear", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

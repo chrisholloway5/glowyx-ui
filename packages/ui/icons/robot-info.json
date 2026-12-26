@@ -1,0 +1,14 @@
+{
+  "id": "robot-info",
+  "title": "Robot with info",
+  "category": "ai",
+  "tags": [
+    "about robot",
+    "robot details",
+    "robot information",
+    "more about robot",
+    "about chatbot",
+    "chatbot details"
+  ],
+  "shapes": [{ "part": "robot-beside" }, { "part": "badge-info" }]
+}

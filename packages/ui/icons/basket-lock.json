@@ -1,0 +1,14 @@
+{
+  "id": "basket-lock",
+  "title": "Basket with lock",
+  "category": "commerce",
+  "tags": [
+    "private shopping basket",
+    "locked shopping basket",
+    "protected shopping basket",
+    "secure shopping basket",
+    "private groceries",
+    "locked groceries"
+  ],
+  "shapes": [{ "part": "basket" }, { "part": "badge-lock" }]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "iron-medium",
+  "title": "Iron at medium heat",
+  "category": "cleaning",
+  "tags": ["two dots", "warm iron", "150 degrees", "care symbol", "laundry label"],
+  "shapes": [
+    { "role": "body", "path": "M2.25 18.75c0-5.25 4-9 9.75-9h7.5l2.25 9z" },
+    { "role": "line", "path": "M9 5.25h7.5a2.25 2.25 0 0 1 2.25 1.75l.75 2.75" },
+    { "role": "dot", "circle": [10.5, 14.25, 1.25] },
+    { "role": "dot", "circle": [15, 14.25, 1.25] }
+  ],
+  "allow": { "double": "the dots say how hot it may be" }
+}

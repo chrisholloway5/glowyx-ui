@@ -1,0 +1,17 @@
+{
+  "id": "luggage-x",
+  "title": "Luggage with cross",
+  "category": "travel",
+  "tags": [
+    "delete suitcase",
+    "cancel suitcase",
+    "suitcase failed",
+    "close suitcase",
+    "delete baggage",
+    "cancel baggage"
+  ],
+  "shapes": [
+    { "part": "luggage-blank" },
+    { "part": "badge-cross", "inside": true, "scale": 1.25, "move": [-6.75, -5.25] }
+  ]
+}

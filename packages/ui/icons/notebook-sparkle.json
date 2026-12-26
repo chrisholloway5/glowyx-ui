@@ -1,0 +1,14 @@
+{
+  "id": "notebook-sparkle",
+  "title": "Notebook with spark",
+  "category": "work",
+  "tags": [
+    "journal with ai",
+    "generate journal",
+    "smart journal",
+    "magic journal",
+    "notes with ai",
+    "generate notes"
+  ],
+  "shapes": [{ "part": "notebook" }, { "part": "badge-sparkle" }]
+}

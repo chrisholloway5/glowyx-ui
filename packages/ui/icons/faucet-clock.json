@@ -1,0 +1,14 @@
+{
+  "id": "faucet-clock",
+  "title": "Faucet with clock",
+  "category": "bathroom",
+  "tags": [
+    "tap history",
+    "recent tap",
+    "scheduled tap",
+    "tap time",
+    "water tap history",
+    "recent water tap"
+  ],
+  "shapes": [{ "part": "faucet-beside" }, { "part": "badge-clock" }]
+}

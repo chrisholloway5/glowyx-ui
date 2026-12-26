@@ -1,0 +1,11 @@
+{
+  "id": "road-slippery",
+  "title": "Slippery road",
+  "category": "roads",
+  "tags": ["wet", "skid", "warning", "ice"],
+  "shapes": [
+    { "part": "badge-car", "inside": true, "scale": 1.25, "move": [-6.75, -12] },
+    { "role": "line", "path": "M8.25 13.5c-2.5 2.5 2.5 5 0 8.25" },
+    { "role": "line", "path": "M15.75 13.5c-2.5 2.5 2.5 5 0 8.25" }
+  ]
+}

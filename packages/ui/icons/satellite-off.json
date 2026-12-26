@@ -1,0 +1,14 @@
+{
+  "id": "satellite-off",
+  "title": "Satellite off",
+  "category": "space",
+  "tags": [
+    "no satellite",
+    "satellite disabled",
+    "turn off satellite",
+    "without satellite",
+    "no orbit",
+    "orbit disabled"
+  ],
+  "shapes": [{ "part": "satellite-beside" }, { "part": "slash" }]
+}

@@ -513,7 +513,8 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(function Carousel
     "section",
     "carousel",
     cn(
-      "isolate grid min-w-0 items-center gap-y-4",
+      // Beside something higher its rows stay together.
+      "isolate grid min-w-0 content-start items-center gap-y-4",
       isVertical ? "grid-cols-[minmax(0,1fr)_auto]" : "grid-cols-[minmax(0,1fr)_auto_auto_auto]",
       controls === "below" && apart[orientation],
       // The slides, and what is over them, are in one row, and what is below them in the next. What

@@ -1,0 +1,7 @@
+{
+  "id": "newspaper-down",
+  "title": "Newspaper with arrow down",
+  "category": "education",
+  "tags": ["download news", "news down", "save news", "lower news", "download press", "press down"],
+  "shapes": [{ "part": "newspaper" }, { "part": "badge-arrow-down" }]
+}

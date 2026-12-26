@@ -1,0 +1,14 @@
+{
+  "id": "air-conditioner-down",
+  "title": "Air conditioner with arrow down",
+  "category": "appliances",
+  "tags": [
+    "download air conditioning",
+    "air conditioning down",
+    "save air conditioning",
+    "lower air conditioning",
+    "download cooling",
+    "cooling down"
+  ],
+  "shapes": [{ "part": "air-conditioner" }, { "part": "badge-arrow-down" }]
+}

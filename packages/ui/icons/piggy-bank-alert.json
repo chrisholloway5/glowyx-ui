@@ -1,0 +1,15 @@
+{
+  "id": "piggy-bank-alert",
+  "title": "Piggy bank with alert",
+  "category": "payments",
+  "tags": [
+    "savings warning",
+    "savings problem",
+    "savings error",
+    "check savings",
+    "money box warning",
+    "money box problem"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "piggy-bank", "flip": "x" }, { "part": "badge-alert" }]
+}

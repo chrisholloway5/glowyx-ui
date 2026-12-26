@@ -1,0 +1,14 @@
+{
+  "id": "skull-heart",
+  "title": "Skull with heart",
+  "category": "games",
+  "tags": [
+    "loved danger",
+    "liked danger",
+    "danger wishlist",
+    "health danger",
+    "loved death",
+    "liked death"
+  ],
+  "shapes": [{ "part": "skull-beside" }, { "part": "badge-heart" }]
+}

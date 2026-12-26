@@ -1,0 +1,14 @@
+{
+  "id": "puzzle-x",
+  "title": "Puzzle piece with cross",
+  "category": "development",
+  "tags": [
+    "delete extension",
+    "cancel extension",
+    "extension failed",
+    "close extension",
+    "delete plugin",
+    "cancel plugin"
+  ],
+  "shapes": [{ "part": "puzzle" }, { "part": "badge-cross" }]
+}

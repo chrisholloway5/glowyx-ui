@@ -1,0 +1,13 @@
+{
+  "id": "arrow-dotted-circle",
+  "title": "Loop back",
+  "category": "arrows",
+  "tags": ["round trip", "return", "circle", "direction"],
+  "shapes": [
+    { "role": "line", "arc": [11.25, 12, 7.5, 180, 360] },
+    { "role": "line", "points": [[16.5, 9.75], [18.75, 12], [21, 9.75]] },
+    { "role": "dot", "circle": [16.5, 17.25, 1] },
+    { "role": "dot", "circle": [11.25, 19.5, 1] },
+    { "role": "dot", "circle": [6, 17.25, 1] }
+  ]
+}

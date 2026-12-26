@@ -1,0 +1,7 @@
+{
+  "id": "book-pencil",
+  "title": "Book edit",
+  "category": "education",
+  "tags": ["edit book", "change book", "rename book", "write book", "edit manual", "change manual"],
+  "shapes": [{ "part": "book" }, { "part": "badge-pencil" }]
+}

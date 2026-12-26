@@ -1,0 +1,7 @@
+{
+  "id": "file-dmg",
+  "title": "DMG file",
+  "category": "files",
+  "tags": ["disc image", "mac installer", "mount", "program"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["DMG", 12, 14.25] }]
+}

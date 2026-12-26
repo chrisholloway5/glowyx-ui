@@ -1,0 +1,10 @@
+{
+  "id": "letter-square-c",
+  "title": "Letter C in a square",
+  "category": "letters",
+  "tags": ["c", "letter c", "key c", "grade c"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 16.5, 3.75] },
+    { "role": "cut", "letters": ["C", 12, 8.25, 7.5] }
+  ]
+}

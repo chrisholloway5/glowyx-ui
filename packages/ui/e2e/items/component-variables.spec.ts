@@ -1,22 +1,44 @@
 import { expect, type Page, test } from "@playwright/test";
 import { loadLibrary } from "../../../../scripts/items/library.ts";
+import { onlyPieces } from "../../../../scripts/items/only.ts";
 import { componentGroups, loadGroups, type Token } from "../../../../scripts/theme/tokens.ts";
+import { pagesOf } from "../pieces/list.js";
 import { fixture } from "../support.js";
+import { openPiece } from "./page.js";
 
 /**
  * Each variable of space, size, corner and line, set at the root: a component's own changes that
- * component and nothing else, and one that several share changes what its name says.
+ * component and nothing else, and one that several share changes what its name says. What isn't in the
+ * fixture is looked at on the pages of its own examples and variants, where each variable has to change
+ * what it is called after: a "radius" a corner, a "gap" the space between two parts.
  */
 
 const everywhere = { tag: "@engines" };
 const still =
-  "*,*::before,*::after{transition:none!important;animation-play-state:paused!important}";
+  "*,*::before,*::after{transition-property:none!important;animation-play-state:paused!important}";
 const openPage = fixture("../items/component-variables.fixture", still);
 
 /** What opens over the page, and is drawn alone. */
 const overIt = new Set([
   ...["select", "combobox", "toast", "dialog", "drawer", "popover", "preview-card", "tooltip"],
   "menu",
+]);
+/** What stands in the fixture and has variables of its own. */
+const together = new Set([
+  ...overIt,
+  ...["button", "checkbox", "field", "field-trigger", "form", "input", "label", "number-field"],
+  ...["radio-group", "slider", "switch", "textarea", "toggle", "toggle-group", "avatar", "badge"],
+  ...["card", "kbd", "table", "accordion", "breadcrumbs", "pagination", "tabs", "scroll-area"],
+  ...[
+    "separator",
+    "alert",
+    "progress",
+    "skeleton",
+    "spinner",
+    "gradient-text",
+    "aurora",
+    "sidenote",
+  ],
 ]);
 /** What is made of another piece, and takes its variables too. */
 const follows: Readonly<Record<string, readonly string[]>> = {
@@ -37,59 +59,66 @@ function sample({ name, type }: Token): string {
   return "37px";
 }
 
-/** Keeps what every element looks like, and says later which pieces look another way. */
+interface Change {
+  /** The pieces of the fixture that look another way, by name. */
+  pieces: string[];
+  /** The CSS properties that did it. */
+  properties: string[];
+}
+type Watched = typeof globalThis & {
+  changesBy: (name: string, value: string, everywhere: boolean) => Change;
+};
+
+/** Keeps what every element looks like, and says later what looks another way, and where. */
 const watch = (page: Page) =>
   page.evaluate(() => {
     const properties = [
-      ...["width", "height", "min-width", "min-height", "max-width", "max-height", "cursor"],
-      ...[
-        "padding-top",
-        "padding-right",
-        "padding-bottom",
-        "padding-left",
-        "row-gap",
-        "column-gap",
-      ],
-      ...["margin-top", "margin-right", "margin-bottom", "margin-left", "font-size", "font-weight"],
-      ...["border-top-width", "border-right-width", "border-bottom-width", "border-left-width"],
-      ...["border-top-left-radius", "border-bottom-right-radius", "color", "background-color"],
-      ...["box-shadow", "stroke-width", "fill-opacity", "opacity", "filter", "animation-duration"],
-      ...["top", "right", "bottom", "left", "--tw-ring-offset-width"],
-    ];
+      "width height min-width min-height max-width max-height top right bottom left cursor",
+      "padding-top padding-right padding-bottom padding-left row-gap column-gap",
+      "margin-top margin-right margin-bottom margin-left font-size font-weight line-height",
+      "border-top-width border-right-width border-bottom-width border-left-width",
+      "border-top-left-radius border-bottom-right-radius border-top-color border-bottom-color",
+      "color background-color background-image mask-image fill stroke stroke-width fill-opacity",
+      "flood-color box-shadow opacity filter animation-duration transition-duration",
+      "--tw-ring-offset-width",
+    ].flatMap((names) => names.split(" "));
     const pieceOf = (element: Element) =>
       element.closest("[data-piece]")?.getAttribute("data-piece") ?? "over the page";
+    const elements = [...document.body.querySelectorAll("*:not(script,style)")];
     const look = () =>
-      [...document.body.querySelectorAll("*:not(script,style)")].map((element) => ({
-        element,
-        look: ["", "::before", "::after"]
-          .map((part) => {
-            const style = getComputedStyle(element, part || undefined);
-            return properties.map((name) => style.getPropertyValue(name)).join(";");
-          })
-          .join("|"),
-      }));
+      elements.map((element) =>
+        ["", "::before", "::after"].flatMap((part) => {
+          const style = getComputedStyle(element, part || undefined);
+          return properties.map((name) => style.getPropertyValue(name));
+        }),
+      );
     const before = look();
-    const { style } = document.documentElement;
-    Object.assign(globalThis, {
-      changedBy(name: string, value: string) {
-        style.setProperty(name, value);
-        const after = look();
-        style.removeProperty(name);
-        const changed = after.filter(({ look }, i) => look !== before[i]?.look);
-        return [...new Set(changed.map(({ element }) => pieceOf(element)))].sort();
-      },
-    });
+    const sheet = document.head.appendChild(document.createElement("style"));
+    (globalThis as Watched).changesBy = (name, value, everywhere) => {
+      const at = everywhere ? "*" : ":root";
+      sheet.textContent = `${at}{${name}:${value}${everywhere ? "!important" : ""}}`;
+      const after = look();
+      sheet.textContent = "";
+      const pieces = new Set<string>();
+      const changed = new Set<string>();
+      for (const [i, element] of elements.entries()) {
+        for (const [at, now] of (after[i] ?? []).entries()) {
+          if (now === before[i]?.[at]) continue;
+          pieces.add(pieceOf(element));
+          changed.add(properties[at % properties.length] as string);
+        }
+      }
+      return { pieces: [...pieces].sort(), properties: [...changed] };
+    };
   });
 
-const changedBy = (page: Page, token: Token) =>
+/** `everywhere`: also below an example that gives the variable a value itself. */
+const changesBy = (page: Page, token: Token, everywhere = false) =>
   page.evaluate(
-    ([name, value]) =>
-      (globalThis as unknown as { changedBy: (n: string, v: string) => string[] }).changedBy(
-        name,
-        value,
-      ),
-    [`--${token.name}`, sample(token)] as const,
+    ([name, value, everywhere]) => (globalThis as Watched).changesBy(name, value, everywhere),
+    [`--${token.name}`, sample(token), everywhere] as const,
   );
+const changedBy = async (page: Page, token: Token) => (await changesBy(page, token)).pieces;
 
 async function show(page: Page, id: string) {
   await page.evaluate(
@@ -108,7 +137,7 @@ test(
   async ({ page }) => {
     await openPage(page);
     await watch(page);
-    for (const { id, tokens } of own) {
+    for (const { id, tokens } of own.filter(({ id }) => together.has(id))) {
       for (const token of tokens) {
         const expected = overIt.has(id) ? [] : [id, ...(follows[id] ?? [])];
         const changed = await changedBy(page, token);
@@ -128,6 +157,59 @@ for (const { id, tokens } of own.filter(({ id }) => overIt.has(id))) {
     for (const token of tokens) {
       expect.soft(await changedBy(page, token), `--${token.name}`).toEqual(["over the page"]);
     }
+  });
+}
+
+/** What has to change for the last word of a name to be true. Other names say it in words of their own. */
+const meant: Readonly<Record<string, RegExp>> = {
+  radius: /radius$/,
+  pad: /^(padding|margin|top|right|bottom|left)/,
+  gap: /^(row-gap|column-gap|padding|margin|width)/,
+  indent: /^(padding|margin|width|left|right)/,
+  height: /(height|^mask-image)$/,
+  width: /(width|^mask-image)$/,
+  size: /^(max-|min-)?(width|height)$/,
+  fill: /^(color|background|border-.*-color|fill|stroke|box-shadow)/,
+  shadow: /^(box-shadow|filter)$/,
+  duration: /duration$/,
+};
+
+/** What is there only after a press or a word: the example, and how it opens. */
+const opens: Readonly<
+  Record<string, readonly [show: string, open: (page: Page) => Promise<void>]>
+> = {
+  autocomplete: ["autocomplete-basic", (page) => page.getByRole("combobox").fill("B")],
+  "mentions-input": [
+    "mentions-input-basic",
+    (page) => page.getByRole("textbox").pressSequentially(" @"),
+  ],
+  "tree-select": ["tree-select-basic", (page) => page.getByRole("combobox").click()],
+};
+
+const only = onlyPieces();
+for (const { id, tokens } of own) {
+  if (together.has(id) || only?.has(id) === false) continue;
+  const item = items.find((each) => each.id === id);
+  test(`the variables of its own do to ${id} what they are called`, async ({ page }) => {
+    const [show, open] = opens[id] ?? [];
+    const shows = item ? pagesOf(item).map((each) => each.show) : [];
+    let left = tokens;
+    // The table of variants first: it has the most to change.
+    for (const each of [...shows.reverse(), ...(show ? [show] : [])]) {
+      if (left.length === 0) break;
+      await openPiece(page, { id, show: each });
+      await page.addStyleTag({ content: still });
+      if (each === show) await open?.(page);
+      await watch(page);
+      const missing: Token[] = [];
+      for (const token of left) {
+        const { properties } = await changesBy(page, token, true);
+        const says = meant[token.name.split("-").at(-1) ?? ""] ?? /./;
+        if (!properties.some((name) => says.test(name))) missing.push(token);
+      }
+      left = missing;
+    }
+    expect(left.map(({ name }) => `--${name}`)).toEqual([]);
   });
 }
 

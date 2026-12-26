@@ -1,0 +1,14 @@
+{
+  "id": "floor-lamp-wifi",
+  "title": "Floor lamp with wireless signal",
+  "category": "furniture",
+  "tags": [
+    "wireless lamp",
+    "connected lamp",
+    "smart lamp",
+    "lamp online",
+    "wireless reading light",
+    "connected reading light"
+  ],
+  "shapes": [{ "part": "floor-lamp" }, { "part": "badge-wifi" }]
+}

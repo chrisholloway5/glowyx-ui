@@ -1,0 +1,14 @@
+{
+  "id": "stopwatch-plus",
+  "title": "Stopwatch with plus",
+  "category": "time",
+  "tags": [
+    "add stopwatch",
+    "new stopwatch",
+    "create stopwatch",
+    "extra stopwatch",
+    "add lap time",
+    "new lap time"
+  ],
+  "shapes": [{ "part": "stopwatch-beside" }, { "part": "badge-plus" }]
+}

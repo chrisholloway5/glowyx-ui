@@ -55,20 +55,20 @@ const icons = {
   heart: {
     Icon: HeartToggleIcon,
     chosen:
-      "[--glowyx-like-button-chosen:color-mix(in_oklab,var(--glow-2,oklch(0.7_0.19_30))_calc(88%_+_var(--glow-dark,0)*12%),var(--foreground))]",
+      "[--glowyx-like-button-chosen:var(--glowyx-like-button-fill,color-mix(in_oklab,var(--glow-2,oklch(0.7_0.19_30))_calc(88%_+_var(--glow-dark,0)*12%),var(--foreground)))]",
   },
   star: {
     Icon: StarToggleIcon,
     chosen:
-      "[--glowyx-like-button-chosen:color-mix(in_oklab,var(--glow-3,oklch(0.87_0.16_95))_calc(64%_+_var(--glow-dark,0)*36%),var(--foreground))] [--glowyx-like-button-fill:var(--glow-3,oklch(0.87_0.16_95))]",
+      "[--glowyx-like-button-chosen:var(--glowyx-like-button-fill,color-mix(in_oklab,var(--glow-3,oklch(0.87_0.16_95))_calc(64%_+_var(--glow-dark,0)*36%),var(--foreground)))] [--like-button-inside:var(--glowyx-like-button-fill,var(--glow-3,oklch(0.87_0.16_95)))]",
   },
   bookmark: {
     Icon: BookmarkToggleIcon,
-    chosen: "[--glowyx-like-button-chosen:var(--primary)]",
+    chosen: "[--glowyx-like-button-chosen:var(--glowyx-like-button-fill,var(--primary))]",
   },
   thumb: {
     Icon: ThumbToggleIcon,
-    chosen: "[--glowyx-like-button-chosen:var(--primary)]",
+    chosen: "[--glowyx-like-button-chosen:var(--glowyx-like-button-fill,var(--primary))]",
   },
 };
 
@@ -294,7 +294,7 @@ export const LikeButton = forwardRef<HTMLButtonElement, LikeButtonProps>(functio
         cn(
           // Holds hidden text, which would otherwise escape a box that scrolls.
           "relative inline-flex shrink-0 cursor-(--glowyx-cursor-action,pointer) select-none items-center justify-center whitespace-nowrap",
-          "rounded-(--glowyx-radius-control,calc(var(--radius)*4)) border font-medium text-muted-foreground data-pressed:text-foreground",
+          "rounded-(--glowyx-like-button-radius,var(--glowyx-radius-control,calc(var(--radius)*4))) border font-medium text-muted-foreground data-pressed:text-foreground",
           "transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
           "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
           // Still while it is out of use, in a disabled fieldset too, as in Toggle.
@@ -330,7 +330,7 @@ export const LikeButton = forwardRef<HTMLButtonElement, LikeButtonProps>(functio
           // Forced colours leave a colour that is set on an svg as it is.
           className={
             pressed
-              ? "text-(--glowyx-like-button-chosen) forced-colors:text-inherit [&_[data-slot$=-fill]]:fill-(--glowyx-like-button-fill,currentColor) forced-colors:[&_[data-slot$=-fill]]:fill-current"
+              ? "text-(--glowyx-like-button-chosen) forced-colors:text-inherit [&_[data-slot$=-fill]]:fill-(--like-button-inside,currentColor) forced-colors:[&_[data-slot$=-fill]]:fill-current"
               : ""
           }
         />

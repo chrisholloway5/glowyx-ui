@@ -1,0 +1,14 @@
+{
+  "id": "signpost-x",
+  "title": "Signpost with cross",
+  "category": "maps",
+  "tags": [
+    "delete signpost",
+    "cancel signpost",
+    "signpost failed",
+    "close signpost",
+    "delete directions",
+    "cancel directions"
+  ],
+  "shapes": [{ "part": "signpost" }, { "part": "badge-cross" }]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "lightbulb",
+  "title": "Light bulb",
+  "category": "business",
+  "names": ["idea", "suggestion"],
+  "shapes": [{ "part": "lightbulb" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "zap",
+    "minus",
+    "pencil",
+    "search",
+    "sparkle",
+    "clock",
+    "question",
+    "user",
+    "info",
+    "star",
+    "dollar",
+    "lock",
+    "leaf",
+    "share",
+    "flag",
+    "down"
+  ],
+  "own": {
+    "question": {
+      "tags": [
+        "hypothesis",
+        "idea help",
+        "unknown idea",
+        "idea missing",
+        "which idea",
+        "suggestion help",
+        "assumption",
+        "science",
+        "question"
+      ]
+    },
+    "leaf": {
+      "tags": [
+        "energy saving",
+        "green idea",
+        "eco idea",
+        "sustainable idea",
+        "natural idea",
+        "green suggestion",
+        "efficient",
+        "eco",
+        "lower bill"
+      ]
+    }
+  }
+}

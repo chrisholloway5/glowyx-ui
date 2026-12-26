@@ -1,0 +1,14 @@
+{
+  "id": "newspaper-info",
+  "title": "Newspaper with info",
+  "category": "education",
+  "tags": [
+    "about news",
+    "news details",
+    "news information",
+    "more about news",
+    "about press",
+    "press details"
+  ],
+  "shapes": [{ "part": "newspaper" }, { "part": "badge-info" }]
+}

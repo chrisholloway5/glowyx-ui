@@ -1,0 +1,14 @@
+{
+  "id": "fan-cog",
+  "title": "Fan settings",
+  "category": "appliances",
+  "tags": [
+    "fan settings",
+    "configure fan",
+    "manage fan",
+    "fan options",
+    "ventilation settings",
+    "configure ventilation"
+  ],
+  "shapes": [{ "part": "fan-beside" }, { "part": "badge-gear" }]
+}

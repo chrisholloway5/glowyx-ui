@@ -1,0 +1,14 @@
+{
+  "id": "trash-x",
+  "title": "Trash with cross",
+  "category": "interface",
+  "tags": [
+    "delete trash",
+    "cancel trash",
+    "trash failed",
+    "close trash",
+    "delete bin",
+    "cancel bin"
+  ],
+  "shapes": [{ "part": "bin" }, { "part": "badge-cross", "inside": true, "move": [-6.75, -4.5] }]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "calendar-play",
+  "title": "Calendar with play",
+  "category": "time",
+  "tags": ["start event", "run event", "play event", "resume event", "start date", "run date"],
+  "shapes": [{ "part": "calendar" }, { "part": "badge-play" }]
+}

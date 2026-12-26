@@ -1,0 +1,17 @@
+{
+  "id": "sheep",
+  "title": "Sheep",
+  "category": "animals",
+  "tags": ["wool", "farm animal", "flock", "lamb"],
+  "mirror": true,
+  "shapes": [
+    { "role": "line", "line": [6.75, 15.75, 6.75, 20.25] },
+    { "role": "line", "line": [12.75, 15.75, 12.75, 20.25] },
+    {
+      "role": "body",
+      "path": "M6 16.5a3.75 3.75 0 0 1-1.5-7a3.75 3.75 0 0 1 4.75-4.5a3.75 3.75 0 0 1 6 .25a3.75 3.75 0 0 1 2.5 5.5a3.25 3.25 0 0 1-3 5.75z"
+    },
+    { "role": "body", "rect": [15.75, 6.75, 6, 7.5, 3], "clear": 1.5 },
+    { "role": "dot", "circle": [18.75, 9.75, 1] }
+  ]
+}

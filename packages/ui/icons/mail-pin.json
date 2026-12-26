@@ -1,0 +1,14 @@
+{
+  "id": "mail-pin",
+  "title": "Mail with map pin",
+  "category": "mail",
+  "tags": [
+    "email location",
+    "email place",
+    "nearby email",
+    "track email",
+    "message location",
+    "message place"
+  ],
+  "shapes": [{ "part": "mail" }, { "part": "badge-pin" }]
+}

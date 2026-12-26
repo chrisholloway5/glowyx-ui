@@ -1,0 +1,14 @@
+{
+  "id": "alarm-plus",
+  "title": "Alarm clock with plus",
+  "category": "time",
+  "tags": [
+    "add alarm",
+    "new alarm",
+    "create alarm",
+    "extra alarm",
+    "add wake-up call",
+    "new wake-up call"
+  ],
+  "shapes": [{ "part": "alarm" }, { "part": "badge-plus" }]
+}

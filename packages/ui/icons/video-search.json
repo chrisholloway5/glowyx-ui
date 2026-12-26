@@ -1,0 +1,17 @@
+{
+  "id": "video-search",
+  "title": "Video search",
+  "category": "video",
+  "tags": [
+    "find video camera",
+    "look for video camera",
+    "browse video camera",
+    "video camera lookup",
+    "find film",
+    "look for film"
+  ],
+  "shapes": [
+    { "part": "video" },
+    { "part": "badge-search", "inside": true, "scale": 1.25, "move": [-9.75, -6.75] }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "chart-line",
+  "title": "Line chart",
+  "category": "charts",
+  "names": ["line chart", "trend report"],
+  "shapes": [{ "part": "chart-line" }],
+  "badges": ["plus", "check", "x", "alert", "pencil", "minus", "sparkle", "search", "filter"]
+}

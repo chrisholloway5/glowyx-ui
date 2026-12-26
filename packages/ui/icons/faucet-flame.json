@@ -1,0 +1,7 @@
+{
+  "id": "faucet-flame",
+  "title": "Faucet with flame",
+  "category": "bathroom",
+  "tags": ["hot tap", "tap heat", "popular tap", "trending tap", "hot water tap", "water tap heat"],
+  "shapes": [{ "part": "faucet-beside" }, { "part": "badge-flame" }]
+}

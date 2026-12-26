@@ -1,0 +1,14 @@
+{
+  "id": "tv-sync",
+  "title": "Television with round arrow",
+  "category": "video",
+  "tags": [
+    "refresh television",
+    "sync television",
+    "update television",
+    "renew television",
+    "refresh tv set",
+    "sync tv set"
+  ],
+  "shapes": [{ "part": "tv" }, { "part": "badge-sync", "inside": true, "move": [-9, -4.5] }]
+}

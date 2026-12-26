@@ -1,0 +1,14 @@
+{
+  "id": "snowflake-zap",
+  "title": "Snowflake with bolt",
+  "category": "weather",
+  "tags": [
+    "fast snow",
+    "instant snow",
+    "snow power",
+    "snow automation",
+    "fast freezing",
+    "instant freezing"
+  ],
+  "shapes": [{ "part": "snowflake" }, { "part": "badge-bolt" }]
+}

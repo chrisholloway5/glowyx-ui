@@ -1,0 +1,14 @@
+{
+  "id": "download-plus",
+  "title": "Download with plus",
+  "category": "interface",
+  "tags": [
+    "add download",
+    "new download",
+    "create download",
+    "extra download",
+    "add save file",
+    "new save file"
+  ],
+  "shapes": [{ "part": "download" }, { "part": "badge-plus" }]
+}

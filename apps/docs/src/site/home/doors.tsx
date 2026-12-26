@@ -5,7 +5,7 @@ import { type Screen, screens } from "../block-screens";
 import { LiveFrames } from "../block-thumbnail";
 import { Picture } from "../picture";
 import { SiteLink } from "../site-link";
-import { fontCount, inDigits, isThere, pick, templates } from "./facts";
+import { fontCount, inDigits, isThere, pick, sections } from "./facts";
 import { firstIcons, firstSample } from "./icon-picks";
 import { Later } from "./later";
 import { AllOf, allOf } from "./links";
@@ -48,7 +48,8 @@ const rowsOfScreens: readonly (readonly Screen[])[] = [
 ];
 
 export function TemplatesDoor() {
-  const count = templates.length;
+  const count = sections.length;
+  const sites: number = isThere("/docs/templates/") ? counts.kinds.template : 0;
   const shown = pick(
     [
       "landing-restaurant",
@@ -58,9 +59,9 @@ export function TemplatesDoor() {
       "pricing-page",
       "chat-app",
     ],
-    templates,
+    sections,
     6,
-  ).map((id) => templates.find((item) => item.id === id) ?? templates[0]);
+  ).map((id) => sections.find((item) => item.id === id) ?? sections[0]);
   // With fewer than six, one shows itself at all three widths.
   const alone = shown.length < 6;
   const rows = rowsOfScreens
@@ -75,12 +76,21 @@ export function TemplatesDoor() {
       words={
         count === 1
           ? "An analytics dashboard, put together from the charts and the controls. See it at phone, tablet and desktop width, then copy it."
-          : `${inDigits(count)} templates, from a sign-in form to a shop. See one at phone, tablet and desktop width, then copy it.`
+          : `${inDigits(count)} sections, from a sign-in form to a shop. See one at phone, tablet and desktop width, then copy it.${
+              sites > 0 ? " Or begin with a whole site, its pages already linked." : ""
+            }`
       }
       all={
-        <AllOf href="/docs/blocks/">
-          {count === 1 ? "The template" : `All ${inDigits(count)} templates`}
-        </AllOf>
+        <>
+          <AllOf href="/docs/blocks/">
+            {count === 1 ? "The section" : `All ${inDigits(count)} sections`}
+          </AllOf>{" "}
+          {sites > 0 ? (
+            <AllOf href="/docs/templates/">
+              {sites === 1 ? "The template" : `All ${inDigits(sites)} templates`}
+            </AllOf>
+          ) : null}
+        </>
       }
     >
       {/* A row at a time. With two, a picture in cobalt would stand between two in the visitor's colour. */}

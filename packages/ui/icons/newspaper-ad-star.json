@@ -1,0 +1,15 @@
+{
+  "id": "newspaper-ad-star",
+  "title": "Advert with star",
+  "category": "marketing",
+  "tags": [
+    "favorite advertisement",
+    "featured advertisement",
+    "best advertisement",
+    "rate advertisement",
+    "favorite sponsored post",
+    "featured sponsored post"
+  ],
+  "shapes": [{ "part": "ad-beside" }, { "part": "badge-star" }],
+  "allow": { "opening": "the eye of the A may close: the letters are read all the same" }
+}

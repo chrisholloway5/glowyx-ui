@@ -1,0 +1,7 @@
+{
+  "id": "image-up",
+  "title": "Image with arrow up",
+  "category": "photography",
+  "tags": ["upload photo", "photo up", "send photo", "raise photo", "upload picture", "picture up"],
+  "shapes": [{ "part": "image" }, { "part": "badge-arrow-up" }]
+}

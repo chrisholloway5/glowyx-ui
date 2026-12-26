@@ -1,0 +1,14 @@
+{
+  "id": "map-route-pin",
+  "title": "Route with map pin",
+  "category": "maps",
+  "tags": [
+    "route location",
+    "route place",
+    "nearby route",
+    "track route",
+    "directions location",
+    "directions place"
+  ],
+  "shapes": [{ "part": "route-beside" }, { "part": "badge-pin" }]
+}

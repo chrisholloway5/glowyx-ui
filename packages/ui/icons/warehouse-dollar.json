@@ -1,0 +1,14 @@
+{
+  "id": "warehouse-dollar",
+  "title": "Warehouse with dollar sign",
+  "category": "logistics",
+  "tags": [
+    "warehouse price",
+    "warehouse cost",
+    "paid warehouse",
+    "warehouse payment",
+    "stock price",
+    "stock cost"
+  ],
+  "shapes": [{ "part": "warehouse" }, { "part": "badge-dollar" }]
+}

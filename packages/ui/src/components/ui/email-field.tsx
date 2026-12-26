@@ -10,13 +10,13 @@ import {
   forwardRef,
   type KeyboardEvent,
   type ReactNode,
-  type RefObject,
   useContext,
   useEffect,
   useRef,
   useState,
 } from "react";
 import { FieldVariantContext } from "../../hooks/field-variant-provider.js";
+import { useAfterPress } from "../../hooks/use-after-press.js";
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useFormReset } from "../../hooks/use-form-reset.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
@@ -155,44 +155,6 @@ function writeInto(input: HTMLInputElement, text: string) {
 }
 
 /**
- * Runs something once no button of the mouse is down. A press on Save takes the focus away first: a
- * line that came at that moment would move Save away from under the mouse, and nothing would be
- * pressed.
- */
-function useAfterPress(element: RefObject<HTMLElement>) {
-  const isDown = useRef(false);
-  const waiting = useRef<(() => void) | null>(null);
-  useEffect(() => {
-    const page = element.current?.ownerDocument;
-    if (!page) return;
-    const onDown = () => {
-      isDown.current = true;
-    };
-    const onDone = () => {
-      isDown.current = false;
-      const run = waiting.current;
-      waiting.current = null;
-      run?.();
-    };
-    // A click comes right after this, or never, if the mouse has moved on to something else.
-    const onUp = () => {
-      setTimeout(onDone, 0);
-    };
-    page.addEventListener("mousedown", onDown, true);
-    page.addEventListener("mouseup", onUp, true);
-    return () => {
-      waiting.current = null;
-      page.removeEventListener("mousedown", onDown, true);
-      page.removeEventListener("mouseup", onUp, true);
-    };
-  }, [element]);
-  return (run: (() => void) | null) => {
-    if (run && !isDown.current) run();
-    else waiting.current = run;
-  };
-}
-
-/**
  * An input for one e-mail address. After somebody has left it, it asks whether another provider was
  * meant if the domain looks mistyped, and changes nothing by itself. `className` styles the box
  * around it all; `ref` and every other prop go to the input.
@@ -240,7 +202,7 @@ export const EmailField = forwardRef<HTMLInputElement, EmailFieldProps>(function
   const [typed, setTyped] = useState(defaultValue ?? "");
   const [isListOpen, setIsListOpen] = useState(false);
   const { announce, region } = useAnnounce();
-  const afterPress = useAfterPress(input as RefObject<HTMLElement>);
+  const afterPress = useAfterPress(input);
 
   const allowed = allowedDomains?.map(plainDomain);
   const blocked = blockedDomains?.map(plainDomain);

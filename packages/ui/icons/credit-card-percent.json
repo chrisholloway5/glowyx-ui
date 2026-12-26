@@ -1,0 +1,14 @@
+{
+  "id": "credit-card-percent",
+  "title": "Credit card with percent sign",
+  "category": "payments",
+  "tags": [
+    "bank card discount",
+    "bank card rate",
+    "bank card offer",
+    "bank card sale",
+    "payment card discount",
+    "payment card rate"
+  ],
+  "shapes": [{ "part": "card" }, { "part": "badge-percent" }]
+}

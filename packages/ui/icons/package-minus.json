@@ -1,0 +1,14 @@
+{
+  "id": "package-minus",
+  "title": "Package with minus",
+  "category": "logistics",
+  "tags": [
+    "remove parcel",
+    "take away parcel",
+    "fewer parcel",
+    "less parcel",
+    "remove box",
+    "take away box"
+  ],
+  "shapes": [{ "part": "package" }, { "part": "badge-minus" }]
+}

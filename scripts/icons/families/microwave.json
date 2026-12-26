@@ -1,0 +1,9 @@
+{
+  "id": "microwave",
+  "title": "Microwave",
+  "category": "appliances",
+  "names": ["microwave", "reheat"],
+  "shapes": [{ "part": "microwave-blank" }],
+  "badges": ["plus", "check", "x", "alert", "bell", "cog", "stop", "clock", "wifi", "zap", "leaf"],
+  "inside": [9.75, 11.25]
+}

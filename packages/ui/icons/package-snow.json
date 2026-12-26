@@ -1,0 +1,14 @@
+{
+  "id": "package-snow",
+  "title": "Package with snowflake",
+  "category": "logistics",
+  "tags": [
+    "cold parcel",
+    "frozen parcel",
+    "winter parcel",
+    "parcel cooling",
+    "cold box",
+    "frozen box"
+  ],
+  "shapes": [{ "part": "package" }, { "part": "badge-snow" }]
+}

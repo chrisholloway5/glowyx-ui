@@ -1,0 +1,14 @@
+{
+  "id": "mail-lock",
+  "title": "Mail with lock",
+  "category": "mail",
+  "tags": [
+    "private email",
+    "locked email",
+    "protected email",
+    "secure email",
+    "private message",
+    "locked message"
+  ],
+  "shapes": [{ "part": "mail" }, { "part": "badge-lock" }]
+}

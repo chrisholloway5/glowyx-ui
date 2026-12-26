@@ -1,7 +1,7 @@
 {
   "id": "coins",
   "title": "Coins",
-  "category": "commerce",
+  "category": "payments",
   "tags": ["money", "change", "credits", "points", "tokens"],
   "shapes": [
     {

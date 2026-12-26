@@ -1,0 +1,10 @@
+{
+  "id": "greek-theta",
+  "title": "Theta, a Greek letter",
+  "category": "math",
+  "tags": ["theta", "angle", "temperature", "science"],
+  "shapes": [
+    { "role": "line", "rect": [6.75, 2.25, 10.5, 19.5, 5.25] },
+    { "role": "line", "line": [6.75, 12, 17.25, 12] }
+  ]
+}

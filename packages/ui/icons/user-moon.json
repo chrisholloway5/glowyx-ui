@@ -1,0 +1,17 @@
+{
+  "id": "user-moon",
+  "title": "User with moon",
+  "category": "people",
+  "tags": [
+    "shift night",
+    "person at night",
+    "night person",
+    "sleeping person",
+    "person do not disturb",
+    "account at night",
+    "late shift",
+    "schedule",
+    "dark"
+  ],
+  "shapes": [{ "part": "user" }, { "part": "badge-moon" }]
+}

@@ -179,4 +179,12 @@ export default {
     'The text itself isn\'t a button, so a heading stays a heading. Beside it stands a real button, named after your label: "Edit title". It shows on hover and with the focus, always on touch screens, and is always there for screen readers. After saving or cancelling the focus goes back to it, but not when people have left the field for something else. Saved, failed and taken back are read aloud, and an error belongs to the field as its description.',
   motion:
     "The fill and the pencil fade in over 150 ms, at once with reduced motion. A spinner turns when saving takes longer than 200 ms; with reduced motion it stands still.",
+  variables: [
+    {
+      name: "--glowyx-inline-edit-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.875)",
+      description: "The corner of the text under the pointer, and of the field in its place.",
+    },
+  ],
 } as const satisfies Item;

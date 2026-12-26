@@ -1,0 +1,14 @@
+{
+  "id": "tram-wifi",
+  "title": "Tram with wireless signal",
+  "category": "rail",
+  "tags": [
+    "wireless tram",
+    "connected tram",
+    "smart tram",
+    "tram online",
+    "wireless streetcar",
+    "connected streetcar"
+  ],
+  "shapes": [{ "part": "tram" }, { "part": "badge-wifi" }]
+}

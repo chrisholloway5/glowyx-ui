@@ -1,0 +1,17 @@
+{
+  "id": "heart-zap",
+  "title": "Heart with bolt",
+  "category": "favorites",
+  "tags": [
+    "heart attack",
+    "fast like",
+    "instant like",
+    "like power",
+    "like automation",
+    "fast love",
+    "cardiac",
+    "emergency",
+    "pain"
+  ],
+  "shapes": [{ "part": "heart" }, { "part": "badge-bolt" }]
+}

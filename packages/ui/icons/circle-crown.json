@@ -1,0 +1,17 @@
+{
+  "id": "circle-crown",
+  "title": "Circle with crown",
+  "category": "shapes",
+  "tags": [
+    "premium round",
+    "vip round",
+    "round leader",
+    "top round",
+    "premium circle",
+    "vip circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-crown", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

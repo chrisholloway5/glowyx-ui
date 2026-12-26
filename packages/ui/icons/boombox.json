@@ -1,0 +1,15 @@
+{
+  "id": "boombox",
+  "title": "Boombox",
+  "category": "devices",
+  "tags": ["radio cassette", "80s", "party", "portable stereo"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 8.25, 19.5, 12, 3] },
+    {
+      "role": "line",
+      "points": [[5.25, 8.25], [5.25, 3.75, 1.5], [18.75, 3.75, 1.5], [18.75, 8.25]]
+    },
+    { "role": "cut", "circle": [7.5, 14.25, 2.25] },
+    { "role": "cut", "circle": [16.5, 14.25, 2.25] }
+  ]
+}

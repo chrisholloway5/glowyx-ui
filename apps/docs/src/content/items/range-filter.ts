@@ -197,4 +197,17 @@ export default {
     limit: 4_000,
     why: "Four parts that hold one range together: fields that may cross for a moment, a slider and bars.",
   },
+  variables: [
+    {
+      name: "--glowyx-range-filter-height",
+      default: "3rem",
+      description: "The height of the bars above the slider.",
+    },
+    {
+      name: "--glowyx-range-filter-fill",
+      type: "color",
+      default: "color-mix(in oklab, var(--chart-1) 60%, var(--background))",
+      description: "The bars inside the range.",
+    },
+  ],
 } as const satisfies Item;

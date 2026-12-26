@@ -1,0 +1,14 @@
+{
+  "id": "overflow-hidden",
+  "title": "Overflow hidden",
+  "category": "layout",
+  "tags": ["clip", "css", "cut off", "content"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 2.25, 13.5, 13.5, 2.25] },
+    { "role": "dot", "path": "M13.5 9.5a6.5 6.5 0 0 0-4 4h3.25a0.75 0.75 0 0 0 0.75-0.75z" },
+    {
+      "role": "dot",
+      "path": "M19 11.5a1 1 0 1 1 2 0a1 1 0 1 1-2 0zM20.5 15.75a1 1 0 1 1 2 0a1 1 0 1 1-2 0zM19 20a1 1 0 1 1 2 0a1 1 0 1 1-2 0zM14.75 21.5a1 1 0 1 1 2 0a1 1 0 1 1-2 0zM10.5 20a1 1 0 1 1 2 0a1 1 0 1 1-2 0z"
+    }
+  ]
+}

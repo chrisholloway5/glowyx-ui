@@ -1,0 +1,14 @@
+{
+  "id": "satellite-camera",
+  "title": "Satellite with camera",
+  "category": "space",
+  "tags": [
+    "photo of satellite",
+    "satellite picture",
+    "scan satellite",
+    "satellite snapshot",
+    "photo of orbit",
+    "orbit picture"
+  ],
+  "shapes": [{ "part": "satellite-beside" }, { "part": "badge-camera" }]
+}

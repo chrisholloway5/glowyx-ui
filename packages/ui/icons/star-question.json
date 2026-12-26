@@ -1,0 +1,14 @@
+{
+  "id": "star-question",
+  "title": "Star with question mark",
+  "category": "favorites",
+  "tags": [
+    "favorite help",
+    "unknown favorite",
+    "favorite missing",
+    "which favorite",
+    "rating help",
+    "unknown rating"
+  ],
+  "shapes": [{ "part": "star" }, { "part": "badge-question" }]
+}

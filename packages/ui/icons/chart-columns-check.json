@@ -1,0 +1,14 @@
+{
+  "id": "chart-columns-check",
+  "title": "Column chart with check",
+  "category": "charts",
+  "tags": [
+    "chart done",
+    "approved chart",
+    "confirmed chart",
+    "chart complete",
+    "report done",
+    "approved report"
+  ],
+  "shapes": [{ "part": "chart-columns" }, { "part": "badge-check" }]
+}

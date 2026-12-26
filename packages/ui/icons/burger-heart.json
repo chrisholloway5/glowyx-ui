@@ -1,0 +1,14 @@
+{
+  "id": "burger-heart",
+  "title": "Burger with heart",
+  "category": "food",
+  "tags": [
+    "loved hamburger",
+    "liked hamburger",
+    "hamburger wishlist",
+    "health hamburger",
+    "loved fast food",
+    "liked fast food"
+  ],
+  "shapes": [{ "part": "burger-beside" }, { "part": "badge-heart" }]
+}

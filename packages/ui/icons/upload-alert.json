@@ -1,0 +1,14 @@
+{
+  "id": "upload-alert",
+  "title": "Upload with alert",
+  "category": "interface",
+  "tags": [
+    "upload warning",
+    "upload problem",
+    "upload error",
+    "check upload",
+    "send file warning",
+    "send file problem"
+  ],
+  "shapes": [{ "part": "upload" }, { "part": "badge-alert" }]
+}

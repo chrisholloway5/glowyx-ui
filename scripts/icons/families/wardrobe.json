@@ -1,0 +1,20 @@
+{
+  "id": "wardrobe",
+  "title": "Wardrobe",
+  "category": "furniture",
+  "names": ["closet", "wardrobe"],
+  "shapes": [{ "part": "wardrobe" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "minus",
+    "star",
+    "home",
+    "heart",
+    "dollar",
+    "search",
+    "key"
+  ]
+}

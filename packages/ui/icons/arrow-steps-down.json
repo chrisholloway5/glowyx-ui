@@ -1,0 +1,16 @@
+{
+  "id": "arrow-steps-down",
+  "title": "Stepped arrow down",
+  "category": "arrows",
+  "tags": ["stairs", "decline", "fall", "lower"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[2.25, 20.25], [9.75, 20.25], [9.75, 12.75], [17.25, 12.75], [17.25, 3.75]],
+      "r": 0.75,
+      "flip": "y"
+    },
+    { "role": "line", "points": [[12.75, 8.25], [17.25, 3.75], [21.75, 8.25]], "flip": "y" }
+  ]
+}

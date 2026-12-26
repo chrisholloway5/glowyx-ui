@@ -1,0 +1,14 @@
+{
+  "id": "gift-zap",
+  "title": "Gift with bolt",
+  "category": "offers",
+  "tags": [
+    "fast present",
+    "instant present",
+    "present power",
+    "present automation",
+    "fast gift",
+    "instant gift"
+  ],
+  "shapes": [{ "part": "gift" }, { "part": "badge-bolt" }]
+}

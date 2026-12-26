@@ -1,0 +1,14 @@
+{
+  "id": "settings-share",
+  "title": "Settings with arrow out",
+  "category": "interface",
+  "tags": [
+    "share preferences",
+    "open preferences",
+    "export preferences",
+    "external preferences",
+    "share options",
+    "open options"
+  ],
+  "shapes": [{ "part": "settings" }, { "part": "badge-arrow-out" }]
+}

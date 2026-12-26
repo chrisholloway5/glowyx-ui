@@ -1,0 +1,7 @@
+{
+  "id": "dice-plus",
+  "title": "Dice with plus",
+  "category": "games",
+  "tags": ["add dice", "new dice", "create dice", "extra dice", "add chance", "new chance"],
+  "shapes": [{ "part": "dice" }, { "part": "badge-plus" }]
+}

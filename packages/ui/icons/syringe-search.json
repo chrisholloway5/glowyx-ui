@@ -1,0 +1,14 @@
+{
+  "id": "syringe-search",
+  "title": "Syringe search",
+  "category": "medicine",
+  "tags": [
+    "find vaccine",
+    "look for vaccine",
+    "browse vaccine",
+    "vaccine lookup",
+    "find injection",
+    "look for injection"
+  ],
+  "shapes": [{ "part": "syringe-beside" }, { "part": "badge-search" }]
+}

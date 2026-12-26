@@ -1,0 +1,14 @@
+{
+  "id": "pizza-pin",
+  "title": "Pizza with map pin",
+  "category": "food",
+  "tags": [
+    "pizza location",
+    "pizza place",
+    "nearby pizza",
+    "track pizza",
+    "slice location",
+    "slice place"
+  ],
+  "shapes": [{ "part": "pizza" }, { "part": "badge-pin" }]
+}

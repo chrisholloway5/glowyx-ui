@@ -1,0 +1,14 @@
+{
+  "id": "pill-alert",
+  "title": "Pill with alert",
+  "category": "medicine",
+  "tags": [
+    "medicine warning",
+    "medicine problem",
+    "medicine error",
+    "check medicine",
+    "tablet warning",
+    "tablet problem"
+  ],
+  "shapes": [{ "part": "pill" }, { "part": "badge-alert" }]
+}

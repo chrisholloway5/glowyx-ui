@@ -1,0 +1,17 @@
+{
+  "id": "seal-code",
+  "title": "Quality seal with angle brackets",
+  "category": "shapes",
+  "tags": [
+    "quality seal code",
+    "quality seal source",
+    "embed quality seal",
+    "developer quality seal",
+    "award badge code",
+    "award badge source"
+  ],
+  "shapes": [
+    { "part": "seal" },
+    { "part": "badge-code", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

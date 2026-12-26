@@ -1,0 +1,14 @@
+{
+  "id": "music-note-x",
+  "title": "Music note with cross",
+  "category": "audio",
+  "tags": [
+    "delete song",
+    "cancel song",
+    "song failed",
+    "close song",
+    "delete track",
+    "cancel track"
+  ],
+  "shapes": [{ "part": "music-note" }, { "part": "badge-cross" }]
+}

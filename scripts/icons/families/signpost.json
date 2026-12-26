@@ -1,0 +1,22 @@
+{
+  "id": "signpost",
+  "title": "Signpost",
+  "category": "maps",
+  "names": ["signpost", "directions"],
+  "shapes": [{ "part": "signpost" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "pin",
+    "star",
+    "info",
+    "heart",
+    "question",
+    "search",
+    "flag",
+    "clock",
+    "pencil"
+  ]
+}

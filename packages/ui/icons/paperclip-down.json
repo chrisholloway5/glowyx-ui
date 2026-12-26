@@ -1,0 +1,14 @@
+{
+  "id": "paperclip-down",
+  "title": "Paperclip with arrow down",
+  "category": "files",
+  "tags": [
+    "download attachment",
+    "attachment down",
+    "save attachment",
+    "lower attachment",
+    "download attached file",
+    "attached file down"
+  ],
+  "shapes": [{ "part": "paperclip" }, { "part": "badge-arrow-down" }]
+}

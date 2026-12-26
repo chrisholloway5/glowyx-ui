@@ -1,22 +1,40 @@
 /**
  * Checks drawings against docs/icons.md and says what to do about each complaint. Run:
- * `node scripts/icons/check.ts [ids]`, without ids for the whole set. "mend" has to be put right and
- * makes the script fail; "look" asks for a second look. Given ids, it reads those drawings alone and
- * compares them with one another; add `--set` to look for doubles in the whole set too.
+ * `node scripts/icons/check.ts [ids or categories]`, without any for the whole set. "mend" has to be
+ * put right and makes the script fail; "look" asks for a second look.
+ *
+ * It looks only at drawings that have changed since they were last checked, but it always compares
+ * every drawing with all others. It lists the "look" remarks of those it has looked at; `--all` looks
+ * at every drawing again and lists everything.
  */
+import { createHash } from "node:crypto";
+import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { type Drawing, drawingIds, readDrawing, type Shape } from "./drawing.ts";
-import { distanceToPoints, flatten, isInside, lengthOf, type Point, sample } from "./geometry.ts";
-import { lucideTraces, nearest, trace } from "./lucide.ts";
 import {
-  blurred,
+  type Drawing,
+  drawing,
+  drawingIds,
+  iconsFolder,
+  isBadge,
+  readDrawing,
+  type Shape,
+} from "./drawing.ts";
+import { distanceToPoints, flatten, isInside, lengthOf, type Point, sample } from "./geometry.ts";
+import { hashesOf, hashOfScript, Kept, notesFile } from "./kept.ts";
+import { lucideTraces, lucideVersion, nearest, trace } from "./lucide.ts";
+import {
+  alike,
   coverage,
   difference,
   type Picture,
+  type Print,
   patches,
   pictureOf,
+  printFrom,
+  printOf,
   slivers,
 } from "./pictures.ts";
+import { forEach } from "./pool.ts";
 import { art, isLinesOnly, pens, visibleShapes } from "./styles.ts";
 
 export interface Complaint {
@@ -34,6 +52,8 @@ export const limits = {
   /** The larger side of a drawing's ink. */
   reach: 18,
   shapes: 12,
+  /** The box around a dot that a badge may take away: a wheel or a light, but not what a thing is known by. */
+  hidden: 10,
   /** Between two shapes that don't touch. */
   gap: 1.25,
   outline: [0.08, 0.31],
@@ -63,6 +83,24 @@ export function inkBox(shapes: readonly Shape[]) {
   return { left, top, right, bottom, width: right - left, height: bottom - top };
 }
 
+/** In the line styles a dot goes whole where a badge touches it, and with it perhaps what the thing is known by. */
+function checkHidden(one: Drawing, shapes: readonly Shape[], report: Report): void {
+  if (!one.shapes.some(isBadge)) return;
+  const seen = new Set(shapes);
+  const hidden = one.shapes.filter((shape) => {
+    if (shape.role !== "dot" || shape.only === "solid" || seen.has(shape)) return false;
+    const { width, height } = inkBox([shape]);
+    return width * height > limits.hidden;
+  });
+  if (hidden.length > 0) {
+    report(
+      "hidden",
+      "mend",
+      "the badge takes a dot away in the line styles: move the dot out of its reach, or leave it out",
+    );
+  }
+}
+
 function checkPlace(one: Drawing, shapes: readonly Shape[], report: Report): void {
   const { left, top, right, bottom, width, height } = inkBox(shapes);
   const { margin, reach } = limits;
@@ -88,15 +126,16 @@ function checkPlace(one: Drawing, shapes: readonly Shape[], report: Report): voi
       `only ${width.toFixed(1)} × ${height.toFixed(1)}: make it fill a keyline (circle 21, square 18, upright 15 × 21, lying 21 × 15)`,
     );
   }
-  // With a badge, the thing itself stays where it is without one.
+  // With a badge, the thing stays where it is without one, or makes room and the two are in the middle.
   const thing = inkBox(
     one.shapes.filter(
-      ({ only, parts }) =>
-        only !== "solid" && !parts.some((part) => part.startsWith("badge-") || part === "slash"),
+      (shape) => shape.only !== "solid" && !isBadge(shape) && !shape.parts.includes("slash"),
     ),
   );
-  const x = (thing.left + thing.right) / 2 - 12;
-  const y = (thing.top + thing.bottom) / 2 - 12;
+  const nearest = (alone: number, both: number) =>
+    Math.abs(alone / 2 - 12) < Math.abs(both / 2 - 12) ? alone / 2 - 12 : both / 2 - 12;
+  const x = nearest(thing.left + thing.right, left + right);
+  const y = nearest(thing.top + thing.bottom, top + bottom);
   const off = Math.max(Math.abs(x), Math.abs(y));
   if (off > 0.8) {
     report(
@@ -216,11 +255,23 @@ async function checkPictures(one: Drawing, report: Report): Promise<void> {
   const inOutline = openings(outline);
   const inBold = openings(bold);
   if (inBold.length < inOutline.length) {
-    const lost = inOutline.filter(
-      (a) => !inBold.some((b) => Math.hypot(a.x - b.x, a.y - b.y) < Math.sqrt(a.area)),
-    );
-    const near = lost.map(({ x, y }) => `${x},${y}`).join(" and ") || "a narrow place";
-    report("opening", "mend", `an opening near ${near} closes in bold: make it 2.25 or wider`);
+    // Each opening in bold is the nearest one of the outline style, and of no other.
+    const left = new Set(inOutline);
+    for (const b of inBold) {
+      const away = (a: { x: number; y: number }) => Math.hypot(a.x - b.x, a.y - b.y);
+      const [nearest] = [...left].sort((a, other) => away(a) - away(other));
+      if (nearest && away(nearest) < Math.sqrt(nearest.area)) left.delete(nearest);
+    }
+    const lost = [...left];
+    // The wider gap around a badge may also open one to the outside, which does no harm.
+    const closed = lost.filter(({ pixels }) => {
+      const blank = pixels.filter((at) => (bold.ink[at] as number) < 0.5).length;
+      return blank < pixels.length / 4;
+    });
+    if (closed.length > 0 || lost.length === 0) {
+      const near = closed.map(({ x, y }) => `${x},${y}`).join(" and ") || "a narrow place";
+      report("opening", "mend", `an opening near ${near} closes in bold: make it 2.25 or wider`);
+    }
   }
 
   const thin = slivers(solid, 0.7);
@@ -274,40 +325,64 @@ async function checkOriginal(one: Drawing, shapes: readonly Shape[], report: Rep
   }
 }
 
-/**
- * Everything there is to say about one drawing. `twins` are the drawings it can hardly be told apart
- * from; without them, nothing is said about doubles.
- */
-export async function inspect(one: Drawing, twins?: readonly string[]): Promise<Complaint[]> {
+/** Everything there is to say about a drawing by itself, with what its file allows. */
+export async function examine(one: Drawing): Promise<Complaint[]> {
   if (one.problems.length > 0) {
     return one.problems.map((text) => ({ name: "file", level: "mend", text }));
   }
   const complaints: Complaint[] = [];
   const report: Report = (name, level, text) => complaints.push({ name, level, text });
   const shapes = visibleShapes(one.shapes, pens.outline);
-  if (one.shapes.length > limits.shapes) {
+  // A badge has been looked at by itself: the thing it stands on is counted.
+  const count = one.shapes.filter((shape) => !isBadge(shape)).length;
+  if (count > limits.shapes) {
     report(
       "shapes",
       "mend",
-      `${one.shapes.length} shapes, at most ${limits.shapes}: leave out what isn't needed to know it`,
+      `${count} shapes, at most ${limits.shapes}: leave out what isn't needed to know it`,
     );
   }
   checkPlace(one, shapes, report);
+  checkHidden(one, shapes, report);
   checkPixels(shapes, report);
   checkGaps(shapes, report);
   if (!isLinesOnly(one.shapes)) checkRoles(one.shapes, report);
   await checkPictures(one, report);
   await checkOriginal(one, shapes, report);
-  if (twins && twins.length > 0) {
-    report(
-      "double",
-      "mend",
-      `looks like ${twins.join(", ")}: make the difference larger, or drop one`,
-    );
-  }
+  return complaints;
+}
 
-  const allowed = one.allow ?? {};
-  for (const name of Object.keys(allowed)) {
+/** What others have to do with a drawing. Left out where nobody has looked. */
+export interface Neighbours {
+  /** The drawings it can hardly be told apart from. */
+  twins?: readonly string[] | undefined;
+  /** The drawings with the same title. */
+  namesakes?: readonly string[] | undefined;
+}
+
+/** Adds what the others give reason for, and takes out what the drawing's file allows. */
+export function judge(
+  { allow = {} }: Pick<Drawing, "allow">,
+  examined: readonly Complaint[],
+  { twins, namesakes = [] }: Neighbours = {},
+): Complaint[] {
+  if (examined.some(({ name }) => name === "file")) return [...examined];
+  const complaints = [...examined];
+  if (twins && twins.length > 0) {
+    complaints.push({
+      name: "double",
+      level: "mend",
+      text: `looks like ${twins.join(", ")}: make the difference larger, or drop one`,
+    });
+  }
+  if (namesakes.length > 0) {
+    complaints.push({
+      name: "title",
+      level: "mend",
+      text: `has the same title as ${namesakes.join(", ")}: say what sets it apart`,
+    });
+  }
+  for (const name of Object.keys(allow)) {
     if (name === "double" && !twins) continue;
     if (!complaints.some((complaint) => complaint.name === name)) {
       complaints.push({
@@ -317,56 +392,198 @@ export async function inspect(one: Drawing, twins?: readonly string[]): Promise<
       });
     }
   }
-  return complaints.filter(({ name }) => !(name in allowed));
+  return complaints.filter(({ name }) => !(name in allow));
 }
 
-/** Drawings that can hardly be told apart, by id. */
+/** What the check knows of a drawing, and keeps until it changes. */
+export interface Checked {
+  title: string;
+  category: string;
+  allow: Record<string, string>;
+  complaints: Complaint[];
+  /** Its picture, unless the file is wrong. */
+  ink?: Uint16Array;
+  /** Its badge, and a mark of all that isn't the badge: members of a family have the same one. */
+  badge?: string;
+  thing?: string;
+  /** What it says in letters. */
+  word?: string;
+}
+
+/** A drawing's badge and what it stands on. */
+function badgeOf({ shapes }: Drawing): Pick<Checked, "badge" | "thing"> {
+  const badge = shapes.find(isBadge)?.parts.find((part) => part.startsWith("badge-"));
+  if (!badge) return {};
+  const thing = shapes.filter((shape) => !isBadge(shape)).map(({ parts: _, ...own }) => own);
+  return { badge, thing: createHash("sha1").update(JSON.stringify(thing)).digest("hex") };
+}
+
+/** Works out everything about one drawing. pool.ts calls it by its name. */
+export async function check(id: string, folder = iconsFolder): Promise<Checked> {
+  const one = readDrawing(id, folder);
+  const words = one.shapes.flatMap(({ word }) => word ?? []);
+  return {
+    title: one.title,
+    category: one.category,
+    allow: one.allow ?? {},
+    complaints: await examine(one),
+    ...(one.problems.length === 0 && { ink: (await printOf(art(one, "outline"))).ink }),
+    ...badgeOf(one),
+    ...(words.length > 0 && { word: words.join(" ") }),
+  };
+}
+
+/**
+ * Drawings that can hardly be told apart, by id. Members of a family differ in a small badge on a
+ * thing that is the same, so there the badges are compared by themselves. Two different words are
+ * always told apart: it is the job of letters.ts that no two signs look the same.
+ */
 export async function doubles(
-  drawings: readonly Drawing[],
-  others: readonly Drawing[] = drawings,
+  all: ReadonlyMap<string, Checked>,
+  folder = iconsFolder,
 ): Promise<Map<string, string[]>> {
-  const pictures = new Map<string, Picture>();
-  for (const one of new Set([...drawings, ...others])) {
-    if (one.problems.length > 0) continue;
-    pictures.set(one.id, blurred(await pictureOf(art(one, "outline"), 24)));
-  }
-  const found = new Map<string, string[]>();
-  for (const { id } of drawings) {
-    const own = pictures.get(id);
-    if (!own) continue;
-    const same = others.filter((other) => {
-      const theirs = other.id === id ? undefined : pictures.get(other.id);
-      return theirs && difference(own, theirs) < limits.double;
-    });
-    if (same.length > 0)
-      found.set(
-        id,
-        same.map((other) => other.id),
-      );
+  const prints = [...all].flatMap(([id, { ink }]) => (ink ? [[id, printFrom(ink)] as const] : []));
+  const found = alike(new Map(prints), limits.double);
+  const badges = new Map<string, Promise<Print>>();
+  const printOfBadge = (part: string) => {
+    const shapes = () => drawing({ shapes: [{ part }] }, part, folder).shapes;
+    const print = badges.get(part) ?? printOf(art({ shapes: shapes() }, "outline"));
+    badges.set(part, print);
+    return print;
+  };
+  for (const [id, others] of found) {
+    const { badge, thing, word } = all.get(id) as Checked;
+    if (!badge && !word) continue;
+    const twins: string[] = [];
+    for (const other of others) {
+      const its = all.get(other) as Checked;
+      if (word && its.word && its.word !== word) continue;
+      const isMember = badge && its.badge && its.badge !== badge && its.thing === thing;
+      const isTwin =
+        !isMember ||
+        difference(await printOfBadge(badge), await printOfBadge(its.badge as string)) <
+          limits.double;
+      if (isTwin) twins.push(other);
+    }
+    if (twins.length > 0) found.set(id, twins);
+    else found.delete(id);
   }
   return found;
 }
 
-async function run(args: string[]): Promise<void> {
-  const ids = args.filter((arg) => !arg.startsWith("--"));
-  const drawings = (ids.length > 0 ? ids : drawingIds()).map((id) => readDrawing(id));
-  const others = args.includes("--set") ? drawingIds().map((id) => readDrawing(id)) : drawings;
-  const same = await doubles(drawings, others);
-  // Only beside the whole set is it known that a drawing has no double.
-  const isWhole = others.length === drawingIds().length;
-  let bad = 0;
-  for (const one of drawings) {
-    const complaints = await inspect(one, same.get(one.id) ?? (isWhole ? [] : undefined));
-    for (const { name, level, text } of complaints) {
-      console.log(`${one.id}: ${level} [${name}] ${text}`);
-    }
-    if (complaints.some(({ level }) => level === "mend")) bad++;
+/** Drawings with the same title, by id. */
+export function sameTitles(all: ReadonlyMap<string, Checked>): Map<string, string[]> {
+  const byTitle = new Map<string, string[]>();
+  for (const [id, { title }] of all) {
+    const name = title.toLowerCase();
+    byTitle.set(name, [...(byTitle.get(name) ?? []), id]);
   }
-  const count = `${drawings.length} drawing${drawings.length === 1 ? "" : "s"}`;
-  console.log(bad > 0 ? `${count}, ${bad} to mend` : `${count} ok`);
+  return new Map(
+    [...byTitle.values()]
+      .filter((ids) => ids.length > 1)
+      .flatMap((ids) => ids.map((id) => [id, ids.filter((other) => other !== id)] as const)),
+  );
+}
+
+export interface CheckOptions {
+  folder?: string;
+  /** Looks at every drawing again. */
+  again?: boolean;
+  /** Where results are kept. Default: node_modules/.cache. */
+  kept?: string;
+  threads?: number;
+  onProgress?: (done: number, of: number) => void;
+}
+
+/** Checks the whole set. `fresh` are the drawings it has looked at, the others hadn't changed. */
+export async function checkSet({
+  folder = iconsFolder,
+  again = false,
+  kept: keptIn,
+  threads,
+  onProgress,
+}: CheckOptions = {}): Promise<{
+  all: Map<string, Checked>;
+  complaints: Map<string, Complaint[]>;
+  fresh: Set<string>;
+}> {
+  const ids = drawingIds(folder);
+  const script = hashOfScript(join(import.meta.dirname, "check.ts"), [
+    `lucide-react ${lucideVersion()}`,
+  ]);
+  const kept = new Kept<Checked>("icons-check", script, keptIn);
+  const hashes = hashesOf(ids, folder, folder === iconsFolder ? notesFile : undefined);
+  const known = (id: string) => kept.get(id, hashes.get(id) as string);
+  const fresh = ids.filter((id) => again || !known(id));
+  const found = await forEach(new URL(import.meta.url), check, fresh, folder, {
+    ...(threads && { threads }),
+    onDone: (done) => onProgress?.(done, fresh.length),
+  });
+  fresh.forEach((id, at) => {
+    kept.set(id, hashes.get(id) as string, found[at] as Checked);
+  });
+  kept.save();
+  const all = new Map(ids.map((id) => [id, known(id) as Checked]));
+  const twins = await doubles(all, folder);
+  const namesakes = sameTitles(all);
+  const complaints = new Map(
+    Array.from(all, ([id, one]) => {
+      const others = { twins: twins.get(id) ?? [], namesakes: namesakes.get(id) };
+      return [id, judge(one, one.complaints, others)] as const;
+    }),
+  );
+  return { all, complaints, fresh: new Set(fresh) };
+}
+
+const count = (number: number) => `${number} drawing${number === 1 ? "" : "s"}`;
+
+async function run(args: string[]): Promise<void> {
+  const names = args.filter((arg) => !arg.startsWith("--"));
+  const again = args.includes("--all");
+  const unknown = args.find((arg) => arg.startsWith("--") && arg !== "--all");
+  if (unknown) throw new Error(`${unknown} isn't an option: there is --all`);
+  let shown = 0;
+  const { all, complaints, fresh } = await checkSet({
+    again,
+    onProgress: (done, of) => {
+      if (done - shown < 1000) return;
+      shown = done;
+      console.error(`${done} of ${of}`);
+    },
+  });
+  const picked = names.flatMap((name) => {
+    if (all.has(name)) return [name];
+    const members = [...all].filter(([, { category }]) => category === name).map(([id]) => id);
+    if (members.length === 0) throw new Error(`"${name}" is neither a drawing nor a category`);
+    return members;
+  });
+  const shownIds = names.length > 0 ? [...new Set(picked)] : [...all.keys()];
+  let bad = 0;
+  let quiet = 0;
+  for (const id of shownIds) {
+    const own = complaints.get(id) ?? [];
+    for (const { name, level, text } of own) {
+      if (level === "mend" || names.length > 0 || fresh.has(id)) {
+        console.log(`${id}: ${level} [${name}] ${text}`);
+      } else quiet++;
+    }
+    if (own.some(({ level }) => level === "mend")) bad++;
+  }
+  console.log(
+    bad > 0 ? `${count(shownIds.length)}, ${bad} to mend` : `${count(shownIds.length)} ok`,
+  );
+  if (names.length === 0 && fresh.size < all.size) {
+    const looks = quiet > 0 ? `, with ${quiet} for a second look: --all lists them` : "";
+    console.log(`${fresh.size} looked at, the others hadn't changed${looks}`);
+  }
   if (bad > 0) process.exitCode = 1;
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
-  await run(process.argv.slice(2));
+  try {
+    await run(process.argv.slice(2));
+  } catch (error) {
+    console.error((error as Error).message);
+    process.exitCode = 1;
+  }
 }

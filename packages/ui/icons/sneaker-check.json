@@ -1,0 +1,17 @@
+{
+  "id": "sneaker-check",
+  "title": "Sneaker with check",
+  "category": "fashion",
+  "tags": [
+    "shoe done",
+    "approved shoe",
+    "confirmed shoe",
+    "shoe complete",
+    "trainers done",
+    "approved trainers"
+  ],
+  "shapes": [
+    { "part": "sneaker-beside" },
+    { "part": "badge-check", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

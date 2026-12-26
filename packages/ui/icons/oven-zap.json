@@ -1,0 +1,17 @@
+{
+  "id": "oven-zap",
+  "title": "Oven with bolt",
+  "category": "appliances",
+  "tags": [
+    "fast oven",
+    "instant oven",
+    "oven power",
+    "oven automation",
+    "fast stove",
+    "instant stove"
+  ],
+  "shapes": [
+    { "part": "oven-blank" },
+    { "part": "badge-bolt", "inside": true, "move": [-6.75, -3] }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "cnc-machine",
+  "title": "CNC machine",
+  "category": "manufacturing",
+  "tags": ["milling", "precision", "metal", "computer controlled"],
+  "shapes": [
+    { "role": "body", "rect": [6.75, 2.25, 10.5, 6, 1] },
+    { "role": "dot", "points": [[9.75, 8.25], [14.25, 8.25], [12, 14.25]], "close": true },
+    {
+      "role": "body",
+      "points": [
+        [2.25, 15.75, 1],
+        [8.25, 15.75],
+        [8.25, 18],
+        [15.75, 18],
+        [15.75, 15.75],
+        [21.75, 15.75, 1],
+        [21.75, 21.75, 1],
+        [2.25, 21.75, 1]
+      ],
+      "close": true
+    }
+  ]
+}

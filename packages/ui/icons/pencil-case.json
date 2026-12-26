@@ -1,0 +1,21 @@
+{
+  "id": "pencil-case",
+  "title": "Pencil case",
+  "category": "education",
+  "tags": ["school", "pens", "pouch", "zipper"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 9.75, 19.5, 10.5, 2.25] },
+    {
+      "role": "body",
+      "points": [[5.25, 9.75], [5.25, 5.5], [7.5, 2.25], [9.75, 5.5], [9.75, 9.75]],
+      "close": true
+    },
+    {
+      "role": "body",
+      "points": [[14.25, 9.75], [14.25, 3.75], [18.75, 3.75], [18.75, 9.75]],
+      "close": true
+    },
+    { "role": "cut", "line": [2.25, 14.25, 13.5, 14.25] },
+    { "role": "dot", "circle": [17.25, 14.25, 1.5] }
+  ]
+}

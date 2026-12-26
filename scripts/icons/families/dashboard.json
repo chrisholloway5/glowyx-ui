@@ -1,0 +1,8 @@
+{
+  "id": "dashboard",
+  "title": "Dashboard",
+  "category": "layout",
+  "names": ["overview", "widgets"],
+  "shapes": [{ "part": "dashboard" }],
+  "badges": ["plus", "check", "x", "alert", "pencil", "minus", "sparkle", "search", "sync"]
+}

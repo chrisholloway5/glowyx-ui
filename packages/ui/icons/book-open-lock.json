@@ -1,0 +1,14 @@
+{
+  "id": "book-open-lock",
+  "title": "Open book with lock",
+  "category": "education",
+  "tags": [
+    "private reading",
+    "locked reading",
+    "protected reading",
+    "secure reading",
+    "private story",
+    "locked story"
+  ],
+  "shapes": [{ "part": "book-open" }, { "part": "badge-lock" }]
+}

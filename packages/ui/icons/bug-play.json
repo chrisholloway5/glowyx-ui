@@ -1,0 +1,17 @@
+{
+  "id": "bug-play",
+  "title": "Bug with play",
+  "category": "development",
+  "tags": [
+    "debugger",
+    "start bug",
+    "run bug",
+    "play bug",
+    "resume bug",
+    "start defect",
+    "step through",
+    "breakpoint",
+    "find bug"
+  ],
+  "shapes": [{ "part": "bug" }, { "part": "badge-play" }]
+}

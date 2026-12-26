@@ -1,0 +1,17 @@
+{
+  "id": "hand-coin-user",
+  "title": "Hand with coin with person",
+  "category": "payments",
+  "tags": [
+    "my payout",
+    "assigned payout",
+    "payout owner",
+    "personal payout",
+    "my donation",
+    "assigned donation"
+  ],
+  "shapes": [
+    { "part": "hand-coin-beside" },
+    { "part": "badge-user", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "language-it",
+  "title": "Italian",
+  "category": "letters",
+  "tags": ["it", "language", "italy", "italiano", "switzerland"],
+  "shapes": [{ "part": "bubble-word" }, { "role": "cut", "letters": ["IT", 12, 7.5] }]
+}

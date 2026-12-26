@@ -411,7 +411,7 @@ function Day({
       data-column={column}
       data-outside={isOutside ? "" : undefined}
       data-target={isTarget ? "" : undefined}
-      data-refused={isTarget && !drag.preview?.allowed ? "" : undefined}
+      data-refused={isTarget && drag.refused ? "" : undefined}
       {...slot}
       onPointerDown={
         slot.onPointerDown &&

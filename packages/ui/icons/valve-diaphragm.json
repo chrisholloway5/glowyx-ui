@@ -1,0 +1,12 @@
+{
+  "id": "valve-diaphragm",
+  "title": "Diaphragm valve",
+  "category": "manufacturing",
+  "tags": ["control valve", "process plant", "piping diagram", "valve", "pipe"],
+  "shapes": [
+    { "role": "body", "points": [[2.25, 11.25, 1], [12, 16.5], [2.25, 21.75, 1]], "close": true },
+    { "role": "body", "points": [[21.75, 11.25, 1], [12, 16.5], [21.75, 21.75, 1]], "close": true },
+    { "role": "body", "path": "M6.75 6.75a5.25 4.5 0 0 1 10.5 0z" },
+    { "role": "line", "line": [12, 6.75, 12, 16.5] }
+  ]
+}

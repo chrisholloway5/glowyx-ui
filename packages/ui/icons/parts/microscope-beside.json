@@ -1,0 +1,10 @@
+{
+  "title": "Microscope that looks to the right, for a badge",
+  "shapes": [
+    { "role": "body", "rect": [12.5, 3, 5, 8, 1.5], "turn": [-30, 15, 7] },
+    { "role": "line", "line": [17, 10.5, 17.75, 12] },
+    { "role": "line", "path": "M12.75 8.25H12A6.75 6.75 0 0 0 12 21.75" },
+    { "role": "line", "line": [12.75, 17.25, 20.25, 17.25] },
+    { "role": "line", "line": [3.75, 21.75, 20.25, 21.75] }
+  ]
+}

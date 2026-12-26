@@ -1,0 +1,14 @@
+{
+  "id": "notebook-leaf",
+  "title": "Notebook with leaf",
+  "category": "work",
+  "tags": [
+    "green journal",
+    "eco journal",
+    "sustainable journal",
+    "natural journal",
+    "green notes",
+    "eco notes"
+  ],
+  "shapes": [{ "part": "notebook" }, { "part": "badge-leaf" }]
+}

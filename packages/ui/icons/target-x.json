@@ -1,0 +1,14 @@
+{
+  "id": "target-x",
+  "title": "Target with cross",
+  "category": "charts",
+  "tags": [
+    "delete goal",
+    "cancel goal",
+    "goal failed",
+    "close goal",
+    "delete objective",
+    "cancel objective"
+  ],
+  "shapes": [{ "part": "target" }, { "part": "badge-cross" }]
+}

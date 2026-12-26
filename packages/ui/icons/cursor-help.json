@@ -1,0 +1,7 @@
+{
+  "id": "cursor-help",
+  "title": "Help cursor",
+  "category": "interface",
+  "tags": ["question", "what is this", "assist", "hint"],
+  "shapes": [{ "part": "cursor-beside" }, { "part": "badge-question" }]
+}

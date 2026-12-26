@@ -205,4 +205,18 @@ export default {
   accessibility:
     'The group has no role: the label names the input, as with a plain Input. An InputGroupText is added to the input\'s description, so "kg" is read with the question. A press on an icon or a text goes to the input. Give each button with only an icon an aria-label, and hide icons with aria-hidden.',
   motion: "Borders and fills change colour over 150 ms; at once with reduced motion.",
+  variables: [
+    {
+      name: "--glowyx-input-group-radius",
+      type: "radius",
+      default:
+        "var(--glowyx-fields-corner, var(--glowyx-radius-field, calc(var(--radius) * 0.875)))",
+      description: "The corner.",
+    },
+    {
+      name: "--glowyx-input-group-gap",
+      default: "0.5rem",
+      description: "The space between the field and what stands beside it.",
+    },
+  ],
 } as const satisfies Item;

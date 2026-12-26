@@ -1,0 +1,10 @@
+{
+  "id": "letter-circle-q",
+  "title": "Letter Q in a circle",
+  "category": "letters",
+  "tags": ["q", "capital q", "option q", "answer q"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "letters": ["Q", 12, 8.25, 7.5] }
+  ]
+}

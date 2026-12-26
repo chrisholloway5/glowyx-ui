@@ -1,0 +1,13 @@
+{
+  "id": "petri-net",
+  "title": "Petri net",
+  "category": "diagrams",
+  "tags": ["tokens", "thinking", "planning", "chart", "method"],
+  "shapes": [
+    { "role": "body", "circle": [6, 12, 3.75] },
+    { "role": "dot", "circle": [6, 12, 1.5] },
+    { "role": "line", "line": [9.75, 12, 17.25, 12] },
+    { "role": "line", "line": [14.25, 6.75, 14.25, 17.25] },
+    { "role": "body", "circle": [19.5, 12, 2.25] }
+  ]
+}

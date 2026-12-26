@@ -1,0 +1,14 @@
+{
+  "id": "user-down",
+  "title": "User with arrow down",
+  "category": "people",
+  "tags": [
+    "download person",
+    "person down",
+    "save person",
+    "lower person",
+    "download account",
+    "account down"
+  ],
+  "shapes": [{ "part": "user" }, { "part": "badge-arrow-down" }]
+}

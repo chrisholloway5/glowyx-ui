@@ -1,0 +1,14 @@
+{
+  "id": "server-share",
+  "title": "Server with arrow out",
+  "category": "cloud",
+  "tags": [
+    "share host",
+    "open host",
+    "export host",
+    "external host",
+    "share machine",
+    "open machine"
+  ],
+  "shapes": [{ "part": "server" }, { "part": "badge-arrow-out" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "column-remove",
+  "title": "Remove column",
+  "category": "layout",
+  "tags": ["table", "delete column", "cells", "edit"],
+  "mirror": true,
+  "shapes": [
+    { "role": "body", "rect": [3.75, 2.25, 7.5, 19.5, 2.25] },
+    { "role": "cut", "line": [3.75, 8.25, 11.25, 8.25] },
+    { "role": "cut", "line": [3.75, 15.75, 11.25, 15.75] },
+    { "role": "line", "line": [14.75, 9.5, 19.75, 14.5] },
+    { "role": "line", "line": [19.75, 9.5, 14.75, 14.5] }
+  ]
+}

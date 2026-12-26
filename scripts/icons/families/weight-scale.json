@@ -1,0 +1,40 @@
+{
+  "id": "weight-scale",
+  "title": "Weighing scale",
+  "category": "health",
+  "names": ["weight", "scale"],
+  "shapes": [{ "part": "weight-scale" }],
+  "badges": ["plus", "check", "x", "alert", "minus", "heart", "down", "search", "up", "clock"],
+  "own": {
+    "alert": {
+      "allow": { "line": "the needle stands in the dial's hole, where the solid style shows it" }
+    },
+    "check": {
+      "allow": { "line": "the needle stands in the dial's hole, where the solid style shows it" }
+    },
+    "clock": {
+      "allow": { "line": "the needle stands in the dial's hole, where the solid style shows it" }
+    },
+    "down": {
+      "allow": { "line": "the needle stands in the dial's hole, where the solid style shows it" }
+    },
+    "heart": {
+      "allow": { "line": "the needle stands in the dial's hole, where the solid style shows it" }
+    },
+    "minus": {
+      "allow": { "line": "the needle stands in the dial's hole, where the solid style shows it" }
+    },
+    "plus": {
+      "allow": { "line": "the needle stands in the dial's hole, where the solid style shows it" }
+    },
+    "search": {
+      "allow": { "line": "the needle stands in the dial's hole, where the solid style shows it" }
+    },
+    "up": {
+      "allow": { "line": "the needle stands in the dial's hole, where the solid style shows it" }
+    },
+    "x": {
+      "allow": { "line": "the needle stands in the dial's hole, where the solid style shows it" }
+    }
+  }
+}

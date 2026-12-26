@@ -1,0 +1,17 @@
+{
+  "id": "luggage-medical",
+  "title": "Luggage with medical cross",
+  "category": "travel",
+  "tags": [
+    "medical suitcase",
+    "health suitcase",
+    "suitcase for patients",
+    "emergency suitcase",
+    "medical baggage",
+    "health baggage"
+  ],
+  "shapes": [
+    { "part": "luggage-blank" },
+    { "part": "badge-medical", "inside": true, "scale": 1.25, "move": [-6.75, -5.25] }
+  ]
+}

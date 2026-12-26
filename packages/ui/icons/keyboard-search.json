@@ -1,0 +1,14 @@
+{
+  "id": "keyboard-search",
+  "title": "Keyboard search",
+  "category": "devices",
+  "tags": [
+    "find keyboard",
+    "look for keyboard",
+    "browse keyboard",
+    "keyboard lookup",
+    "find typing",
+    "look for typing"
+  ],
+  "shapes": [{ "part": "keyboard" }, { "part": "badge-search" }]
+}

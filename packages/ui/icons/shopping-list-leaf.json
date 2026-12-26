@@ -1,0 +1,15 @@
+{
+  "id": "shopping-list-leaf",
+  "title": "Shopping list with leaf",
+  "category": "commerce",
+  "tags": [
+    "green shopping list",
+    "eco shopping list",
+    "sustainable shopping list",
+    "natural shopping list",
+    "green groceries",
+    "eco groceries"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "shopping-list" }, { "part": "badge-leaf" }]
+}

@@ -2,7 +2,7 @@
   "id": "thumbs-up",
   "title": "Thumbs up",
   "category": "interface",
-  "tags": ["like", "approve", "good", "agree", "vote up"],
+  "tags": ["like", "approve", "good", "agree", "vote up", "like button"],
   "shapes": [
     { "role": "line", "line": [2.25, 11.25, 2.25, 20.25] },
     {

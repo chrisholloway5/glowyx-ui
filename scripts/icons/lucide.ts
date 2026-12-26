@@ -41,15 +41,23 @@ export function nodeSubpaths(nodes: readonly Node[]): Subpath[] {
 
 let traces: Map<string, Trace> | undefined;
 
-/** The traces of all of lucide's icons, kept in node_modules/.cache after the first time. */
-export async function lucideTraces(): Promise<Map<string, Trace>> {
-  if (traces) return traces;
+/** Where lucide's package is installed. */
+function lucideFolder(): string {
   const require = createRequire(import.meta.url);
   const entry = require.resolve("lucide-react", {
     paths: [join(import.meta.dirname, "..", "..", "packages", "ui")],
   });
-  const folder = entry.slice(0, entry.replaceAll("\\", "/").lastIndexOf("/dist/"));
-  const { version } = JSON.parse(readFileSync(join(folder, "package.json"), "utf8"));
+  return entry.slice(0, entry.replaceAll("\\", "/").lastIndexOf("/dist/"));
+}
+export function lucideVersion(folder = lucideFolder()): string {
+  return JSON.parse(readFileSync(join(folder, "package.json"), "utf8")).version;
+}
+
+/** The traces of all of lucide's icons, kept in node_modules/.cache after the first time. */
+export async function lucideTraces(): Promise<Map<string, Trace>> {
+  if (traces) return traces;
+  const folder = lucideFolder();
+  const version = lucideVersion(folder);
   const cache = join(folder, "..", ".cache", "glowyx-icons", `lucide-${version}.json`);
   if (existsSync(cache)) {
     traces = new Map(JSON.parse(readFileSync(cache, "utf8")) as [string, Trace][]);
@@ -70,41 +78,45 @@ export async function lucideTraces(): Promise<Map<string, Trace>> {
   );
   const found = read.filter((one) => one !== undefined);
   if (found.length < 1000) throw new Error("lucide's icons couldn't be read: has it changed?");
-  traces = new Map(found);
+  const rounded = (_: string, value: unknown) =>
+    typeof value === "number" ? Math.round(value * 100) / 100 : value;
+  const text = JSON.stringify(found, rounded);
+  // Read from the text, so that the first run comes to the same results as all others.
+  traces = new Map(JSON.parse(text) as [string, Trace][]);
   // Written aside and renamed, because others may be starting at the same moment.
   mkdirSync(dirname(cache), { recursive: true });
   const aside = `${cache}.${process.pid}`;
-  const rounded = (_: string, value: unknown) =>
-    typeof value === "number" ? Math.round(value * 100) / 100 : value;
-  writeFileSync(aside, JSON.stringify(found, rounded));
+  writeFileSync(aside, text);
   renameSync(aside, cache);
   return traces;
 }
 
 const CELLS = 97;
-/** How far each quarter unit of the grid is from a trace. */
-function field(points: Trace): Float32Array {
-  const near = new Float32Array(CELLS * CELLS).fill(99);
+/** Which quarter units of the grid lie within half a unit of a trace: 1 for each that does. */
+function field(points: Trace): Uint8Array {
+  const near = new Uint8Array(CELLS * CELLS);
   for (const [px, py] of points) {
     const [cx, cy] = [Math.round(px * 4), Math.round(py * 4)];
-    for (let y = Math.max(0, cy - 4); y <= Math.min(CELLS - 1, cy + 4); y++) {
-      for (let x = Math.max(0, cx - 4); x <= Math.min(CELLS - 1, cx + 4); x++) {
-        const away = Math.hypot(x / 4 - px, y / 4 - py);
-        if (away < (near[y * CELLS + x] as number)) near[y * CELLS + x] = away;
+    for (let y = Math.max(0, cy - 3); y <= Math.min(CELLS - 1, cy + 3); y++) {
+      for (let x = Math.max(0, cx - 3); x <= Math.min(CELLS - 1, cx + 3); x++) {
+        const [dx, dy] = [x / 4 - px, y / 4 - py];
+        if (dx * dx + dy * dy <= 0.25 + 3e-8) near[y * CELLS + x] = 1;
       }
     }
   }
   return near;
 }
-/** The share of a trace that lies within half a unit of a field's lines. */
-function shareOn(points: Trace, near: Float32Array): number {
-  let on = 0;
-  for (const [x, y] of points) {
+/** The field's cell under each point of a trace, or the one after the last where a point lies outside. */
+const cellsOf = (points: Trace) =>
+  Uint16Array.from(points, ([x, y]) => {
     const [cx, cy] = [Math.round(x * 4), Math.round(y * 4)];
-    const inside = cx >= 0 && cy >= 0 && cx < CELLS && cy < CELLS;
-    if (inside && (near[cy * CELLS + cx] as number) <= 0.5) on++;
-  }
-  return on / points.length;
+    return cx >= 0 && cy >= 0 && cx < CELLS && cy < CELLS ? cy * CELLS + cx : CELLS * CELLS;
+  });
+/** The share of a trace that lies on a field, or of every `step`th of its points. */
+function shareOn(cells: Uint16Array, near: Uint8Array, step = 1): number {
+  let on = 0;
+  for (let at = 0; at < cells.length; at += step) on += near[cells[at] as number] ?? 0;
+  return on / Math.ceil(cells.length / step);
 }
 
 /** A trace moved and scaled to fill the grid, so that a drawing made smaller is still found. */
@@ -116,32 +128,49 @@ function fitted(points: Trace): Trace {
   return points.map(([x, y]) => [2 + ((x - left) * 20) / size, 2 + ((y - top) * 20) / size]);
 }
 
-/** Collections seen before, with each trace also fitted to the grid. */
-const views = new WeakMap<ReadonlyMap<string, Trace>, [name: string, asIs: Trace, fit: Trace][]>();
+/** One way to look at a trace, as it is or fitted, with what comparing it takes. */
+class View {
+  readonly cells: Uint16Array;
+  readonly #points: Trace;
+  #field: Uint8Array | undefined;
+  constructor(points: Trace) {
+    this.#points = points;
+    this.cells = cellsOf(points);
+  }
+  /** Worked out when it is asked for: most icons are told apart without theirs. */
+  get field(): Uint8Array {
+    this.#field ??= field(this.#points);
+    return this.#field;
+  }
+}
+const viewsOf = (points: Trace) => [new View(points), new View(fitted(points))] as const;
+
+/** Collections seen before, with both views of each trace. */
+const views = new WeakMap<
+  ReadonlyMap<string, Trace>,
+  [name: string, both: ReturnType<typeof viewsOf>][]
+>();
 
 /** The icons of a collection that are nearest to a trace, the nearest first. */
 export function nearest(points: Trace, others: ReadonlyMap<string, Trace>, count = 1): Likeness[] {
   if (points.length === 0) return [];
   let seen = views.get(others);
   if (!seen) {
-    seen = Array.from(others, ([name, one]) => [name, one, fitted(one)]);
+    seen = Array.from(others, ([name, one]) => [name, viewsOf(one)]);
     views.set(others, seen);
   }
-  const own = [points, fitted(points)] as const;
-  const fields = own.map(field) as [Float32Array, Float32Array];
+  const own = viewsOf(points);
   const found: Likeness[] = [];
-  for (const [name, asIs, fit] of seen) {
-    const share = Math.max(
-      ...([asIs, fit] as const).map((theirs, view) => {
-        const near = fields[view] as Float32Array;
-        // A few of their points tell most icons apart.
-        const some = theirs.filter((_, index) => index % 8 === 0);
-        if (shareOn(some, near) < 0.5) return 0;
-        const one = shareOn(theirs, near);
-        // Only worth looking the other way round when this way is near.
-        return one > 0.6 ? Math.min(one, shareOn(own[view] as Trace, field(theirs))) : 0;
-      }),
-    );
+  for (const [name, both] of seen) {
+    let share = 0;
+    both.forEach((theirs, at) => {
+      const mine = own[at] as View;
+      // A few of their points tell most icons apart.
+      if (shareOn(theirs.cells, mine.field, 8) < 0.5) return;
+      const one = shareOn(theirs.cells, mine.field);
+      // Only worth looking the other way round when this way is near.
+      if (one > 0.6) share = Math.max(share, Math.min(one, shareOn(mine.cells, theirs.field)));
+    });
     if (share > 0) found.push({ name, share });
   }
   return found.sort((a, b) => b.share - a.share).slice(0, count);

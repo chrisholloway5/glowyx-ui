@@ -1,0 +1,14 @@
+{
+  "id": "coupon-plus",
+  "title": "Coupon with plus",
+  "category": "offers",
+  "tags": [
+    "add voucher",
+    "new voucher",
+    "create voucher",
+    "extra voucher",
+    "add promo code",
+    "new promo code"
+  ],
+  "shapes": [{ "part": "coupon-beside" }, { "part": "badge-plus" }]
+}

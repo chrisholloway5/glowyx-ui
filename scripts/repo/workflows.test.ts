@@ -45,7 +45,12 @@ it("every cache is found again: one key, one list of folders", () => {
     const [, paths] = /^ +path: ((?:\|\n(?: {12}.+\n)+)|.+\n)/m.exec(step) ?? [];
     if (key) kept.set(key, new Set([...(kept.get(key) ?? []), paths ?? ""]));
   }
-  expect([...kept.keys()].sort()).toEqual(["glowyx-code", "glowyx-fonts", "glowyx-pictures"]);
+  expect([...kept.keys()].sort()).toEqual([
+    "glowyx-code",
+    "glowyx-fonts",
+    "glowyx-pictures",
+    "glowyx-templates",
+  ]);
   for (const [key, paths] of kept) expect([...paths], key).toHaveLength(1);
 });
 

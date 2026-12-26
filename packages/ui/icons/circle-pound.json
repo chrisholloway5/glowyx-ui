@@ -1,0 +1,17 @@
+{
+  "id": "circle-pound",
+  "title": "Circle with pound sign",
+  "category": "shapes",
+  "tags": [
+    "round in pounds",
+    "sterling round",
+    "round price",
+    "round cost",
+    "circle in pounds",
+    "sterling circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-pound", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

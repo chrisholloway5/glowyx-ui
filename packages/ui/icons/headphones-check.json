@@ -1,0 +1,17 @@
+{
+  "id": "headphones-check",
+  "title": "Headphones with check",
+  "category": "audio",
+  "tags": [
+    "headphones done",
+    "approved headphones",
+    "confirmed headphones",
+    "headphones complete",
+    "headset done",
+    "approved headset"
+  ],
+  "shapes": [
+    { "part": "headphones-around" },
+    { "part": "badge-check", "clear": 0, "move": [-6.75, -3] }
+  ]
+}

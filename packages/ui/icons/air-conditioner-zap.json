@@ -1,0 +1,14 @@
+{
+  "id": "air-conditioner-zap",
+  "title": "Air conditioner with bolt",
+  "category": "appliances",
+  "tags": [
+    "fast air conditioning",
+    "instant air conditioning",
+    "air conditioning power",
+    "air conditioning automation",
+    "fast cooling",
+    "instant cooling"
+  ],
+  "shapes": [{ "part": "air-conditioner" }, { "part": "badge-bolt" }]
+}

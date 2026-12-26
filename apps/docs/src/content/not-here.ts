@@ -26,12 +26,6 @@ export const notHere: readonly NotHere[] = [
     title: "Textarea",
   },
   {
-    names: ["file tree"],
-    note: "There’s no file tree yet. useTree holds the state and the keys for one of your own.",
-    href: "/docs/hooks/use-tree/",
-    title: "useTree",
-  },
-  {
     names: [
       "login",
       "login form",
@@ -48,9 +42,9 @@ export const notHere: readonly NotHere[] = [
   },
   {
     names: ["team section", "profile page"],
-    note: "There’s no such section to copy yet. Templates shows those that are there.",
+    note: "There’s no such section to copy yet. Sections shows those that are there.",
     href: "/docs/blocks/",
-    title: "Templates",
+    title: "Sections",
   },
   {
     names: ["zod", "yup", "react hook form", "formik"],

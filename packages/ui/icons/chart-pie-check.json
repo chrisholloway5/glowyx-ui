@@ -1,0 +1,14 @@
+{
+  "id": "chart-pie-check",
+  "title": "Pie chart with check",
+  "category": "charts",
+  "tags": [
+    "pie chart done",
+    "approved pie chart",
+    "confirmed pie chart",
+    "pie chart complete",
+    "share of total done",
+    "approved share of total"
+  ],
+  "shapes": [{ "part": "chart-pie" }, { "part": "badge-check" }]
+}

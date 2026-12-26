@@ -8,7 +8,8 @@ A **template** is a finished site to start from: its own look, its pages, its wo
 npm run new -- template flower-shop      # writes the entry and the first files, and names what is left to do
 npm run build                            # the package, once
 node scripts/templates/build.ts flower-shop
-npx playwright test --project=templates  # every page of every built template
+npx playwright test --project=templates   # every page of every built template
+node scripts/templates/try.ts flower-shop # as somebody gets it: unpacked, installed, built and opened
 ```
 
 `build.ts` makes a site of plain files in `.templates/site/templates/flower-shop/`, in about ten seconds, with the package of this repository and not the one on npm.
@@ -23,7 +24,7 @@ npx playwright test --project=templates  # every page of every built template
 | `content/look.ts`, `app/look.css`, `app/font-fallbacks.css` | `look` in the entry: the presets, and a pairing of fonts |
 | `components/<section>/` | The sections that the entry names. The `-data` file is the template's own: sync writes it once, and then leaves it |
 | `lib/<id>.ts` | Code that the package doesn't hold, such as `feed-xml`. The entry names it in `libs` |
-| `next.config.ts`, `lib/metadata.ts`, `app/sitemap.ts`, `app/share/…` and other shared files | `scripts/templates/base/` |
+| `LICENSE`, `next.config.ts`, `lib/metadata.ts`, `app/sitemap.ts`, `app/share/…` and other shared files | `scripts/templates/base/` |
 
 **Yours:**
 
@@ -45,6 +46,16 @@ A page that shows a product needs more than drawings. The screens of Software Pr
 - **Each fact once.** A price stands in one file, and every page takes it from there.
 - **A look of its own:** another pairing and another colour than the templates that are there. A test compares them.
 - **Every link leads somewhere**, forms say what happened, and nothing pretends: where a server is needed, the code says so in a comment, and the README too.
+
+## Its page on the site
+
+Nobody writes it. `/docs/templates/flower-shop/` is made of the entry and of the template's files: the site in a frame, its pages, what it is made of, how to get it, what to change first, the licence. The live site stands at `/templates/flower-shop/`. The command and the download show once npm has the version in the entry's `since`; until then the page says which version it waits for.
+
+```bash
+npm run docs:pictures -- flower-shop     # a picture of each page, by day and by night
+npm run docs:build                       # the docs site with the live template in it
+node scripts/docs/serve-out.ts           # look at it on port 4320
+```
 
 ## What is checked by itself
 

@@ -1,0 +1,17 @@
+{
+  "id": "microwave-cog",
+  "title": "Microwave settings",
+  "category": "appliances",
+  "tags": [
+    "microwave settings",
+    "configure microwave",
+    "manage microwave",
+    "microwave options",
+    "reheat settings",
+    "configure reheat"
+  ],
+  "shapes": [
+    { "part": "microwave-blank" },
+    { "part": "badge-gear", "inside": true, "move": [-9, -7.5] }
+  ]
+}

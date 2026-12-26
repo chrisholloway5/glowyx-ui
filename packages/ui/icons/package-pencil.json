@@ -1,0 +1,14 @@
+{
+  "id": "package-pencil",
+  "title": "Package edit",
+  "category": "logistics",
+  "tags": [
+    "edit parcel",
+    "change parcel",
+    "rename parcel",
+    "write parcel",
+    "edit box",
+    "change box"
+  ],
+  "shapes": [{ "part": "package" }, { "part": "badge-pencil" }]
+}

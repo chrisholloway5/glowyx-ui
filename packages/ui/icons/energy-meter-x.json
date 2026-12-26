@@ -1,0 +1,14 @@
+{
+  "id": "energy-meter-x",
+  "title": "Energy meter with cross",
+  "category": "energy",
+  "tags": [
+    "delete electricity meter",
+    "cancel electricity meter",
+    "electricity meter failed",
+    "close electricity meter",
+    "delete consumption",
+    "cancel consumption"
+  ],
+  "shapes": [{ "part": "energy-meter-beside" }, { "part": "badge-cross" }]
+}

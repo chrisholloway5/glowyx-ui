@@ -1,0 +1,14 @@
+{
+  "id": "telescope-plus",
+  "title": "Telescope with plus",
+  "category": "space",
+  "tags": [
+    "add telescope",
+    "new telescope",
+    "create telescope",
+    "extra telescope",
+    "add observation",
+    "new observation"
+  ],
+  "shapes": [{ "part": "telescope" }, { "part": "badge-plus" }]
+}

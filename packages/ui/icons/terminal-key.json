@@ -1,0 +1,14 @@
+{
+  "id": "terminal-key",
+  "title": "Terminal with key",
+  "category": "development",
+  "tags": [
+    "command line access",
+    "command line permission",
+    "unlock command line",
+    "command line credentials",
+    "console access",
+    "console permission"
+  ],
+  "shapes": [{ "part": "terminal-beside" }, { "part": "badge-key" }]
+}

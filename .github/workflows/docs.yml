@@ -54,6 +54,12 @@ jobs:
             apps/docs/public/share
           key: glowyx-pictures-${{ github.run_id }}
           restore-keys: glowyx-pictures-
+      # Each template is a site of its own, and one that didn't change needn't be built again.
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .templates/site
+          key: glowyx-templates-${{ github.run_id }}
+          restore-keys: glowyx-templates-
       # The pictures are taken in it, and the share images drawn.
       - run: bash scripts/repo/browsers.sh chromium
       - run: node scripts/docs/pictures.ts --tidy
@@ -86,6 +92,11 @@ jobs:
             apps/docs/public/pictures
             apps/docs/public/share
           key: glowyx-pictures-${{ github.run_id }}-${{ github.run_attempt }}
+      - if: ${{ !cancelled() }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .templates/site
+          key: glowyx-templates-${{ github.run_id }}-${{ github.run_attempt }}
       - run: node scripts/docs/limits.ts apps/docs/out
       - id: live
         run: |

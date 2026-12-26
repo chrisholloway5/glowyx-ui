@@ -1,0 +1,14 @@
+{
+  "id": "package-drop",
+  "title": "Package with drop",
+  "category": "logistics",
+  "tags": [
+    "parcel water",
+    "wet parcel",
+    "parcel moisture",
+    "parcel liquid",
+    "box water",
+    "wet box"
+  ],
+  "shapes": [{ "part": "package" }, { "part": "badge-drop" }]
+}

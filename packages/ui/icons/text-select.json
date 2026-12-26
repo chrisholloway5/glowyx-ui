@@ -1,0 +1,16 @@
+{
+  "id": "text-select",
+  "title": "Select text",
+  "category": "text",
+  "tags": ["highlight", "copy", "mark", "cursor"],
+  "shapes": [
+    { "role": "body", "rect": [6.75, 8.25, 10.5, 7.5, 0] },
+    { "role": "cut", "line": [10.5, 12, 13.5, 12] },
+    { "role": "line", "line": [6.75, 8.25, 6.75, 5.25] },
+    { "role": "dot", "circle": [6.75, 3.75, 2.25] },
+    { "role": "line", "line": [17.25, 15.75, 17.25, 18.75] },
+    { "role": "dot", "circle": [17.25, 20.25, 2.25] },
+    { "role": "line", "line": [2.25, 12, 3, 12], "soft": true },
+    { "role": "line", "line": [21, 12, 21.75, 12], "soft": true }
+  ]
+}

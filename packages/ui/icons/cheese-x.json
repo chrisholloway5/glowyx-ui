@@ -1,0 +1,14 @@
+{
+  "id": "cheese-x",
+  "title": "Cheese with cross",
+  "category": "food",
+  "tags": [
+    "delete cheese",
+    "cancel cheese",
+    "cheese failed",
+    "close cheese",
+    "delete dairy",
+    "cancel dairy"
+  ],
+  "shapes": [{ "part": "cheese" }, { "part": "badge-cross" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "settings-shield",
+  "title": "Settings with shield",
+  "category": "interface",
+  "tags": [
+    "preferences protection",
+    "safe preferences",
+    "preferences security",
+    "insured preferences",
+    "options protection",
+    "safe options"
+  ],
+  "shapes": [{ "part": "settings" }, { "part": "badge-shield" }]
+}

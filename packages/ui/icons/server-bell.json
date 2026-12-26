@@ -1,0 +1,14 @@
+{
+  "id": "server-bell",
+  "title": "Server with bell",
+  "category": "cloud",
+  "tags": [
+    "host reminder",
+    "host notification",
+    "host alarm",
+    "notify about host",
+    "machine reminder",
+    "machine notification"
+  ],
+  "shapes": [{ "part": "server" }, { "part": "badge-bell" }]
+}

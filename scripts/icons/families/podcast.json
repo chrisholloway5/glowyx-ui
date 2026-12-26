@@ -1,0 +1,8 @@
+{
+  "id": "podcast",
+  "title": "Podcast",
+  "category": "audio",
+  "names": ["podcast", "episode"],
+  "shapes": [{ "part": "podcast-beside" }],
+  "badges": ["plus", "check", "x", "alert", "play", "star", "pause", "heart", "stop"]
+}

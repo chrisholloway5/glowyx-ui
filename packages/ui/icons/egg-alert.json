@@ -1,0 +1,14 @@
+{
+  "id": "egg-alert",
+  "title": "Egg with alert",
+  "category": "food",
+  "tags": [
+    "egg warning",
+    "egg problem",
+    "egg error",
+    "check egg",
+    "protein warning",
+    "protein problem"
+  ],
+  "shapes": [{ "part": "egg" }, { "part": "badge-alert" }]
+}

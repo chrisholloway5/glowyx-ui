@@ -1,0 +1,14 @@
+{
+  "id": "stethoscope-info",
+  "title": "Stethoscope with info",
+  "category": "medicine",
+  "tags": [
+    "about doctor",
+    "doctor details",
+    "doctor information",
+    "more about doctor",
+    "about check-up",
+    "check-up details"
+  ],
+  "shapes": [{ "part": "stethoscope-beside" }, { "part": "badge-info" }]
+}

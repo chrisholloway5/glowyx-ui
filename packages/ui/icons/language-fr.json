@@ -1,0 +1,7 @@
+{
+  "id": "language-fr",
+  "title": "French",
+  "category": "letters",
+  "tags": ["fr", "language", "france", "canada", "francais"],
+  "shapes": [{ "part": "bubble-word" }, { "role": "cut", "letters": ["FR", 12, 7.5] }]
+}

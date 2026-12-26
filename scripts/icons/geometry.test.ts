@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  arc,
   circle,
   crampedSides,
+  distance,
   flatten,
   isInside,
   keepWhere,
@@ -9,6 +11,7 @@ import {
   parsePath,
   polyline,
   rect,
+  sample,
   subpathLength,
   toPathData,
   transform,
@@ -61,6 +64,35 @@ describe("path data", () => {
     const steps = Array.from({ length: 300 }, () => "l.004 .004").join("");
     const written = parsePath(toPathData(parsePath(`M0 0${steps}`)));
     expect(written[0]?.segments.at(-1)?.to[0]).toBeCloseTo(1.2, 2);
+  });
+});
+
+describe("a written arc", () => {
+  it("stays where it is, although its ends and its radius are rounded", () => {
+    const center = [12.003, 11.996] as const;
+    for (const radius of [0.8, 1.125, 3.375, 10.875]) {
+      for (const sweep of [0.5, 3, Math.PI, 3.3, 4.5, 6.2]) {
+        for (let start = 0; start < 6; start += 0.7) {
+          const segments = [arc(center, radius, start, sweep)];
+          const written = parsePath(toPathData([{ segments, closed: false }]));
+          const off = written
+            .flatMap((one) => sample(one))
+            .map((point) => Math.abs(distance(point, center) - radius));
+          expect(Math.max(...off), `${radius} ${sweep} ${start}`).toBeLessThan(0.03);
+        }
+      }
+    }
+  });
+
+  it("has a radius a little too short for its ends where it is half a circle", () => {
+    expect(toPathData([circle(12, 12, 10.875)])).toBe(
+      "M1.13 12a10.87 10.87 0 0 1 21.75 0A10.87 10.87 0 0 1 1.13 12Z",
+    );
+  });
+
+  it("has a radius with another digit where two would move it", () => {
+    const nearlyHalf = { segments: [arc([12, 12], 7.125, 0, 3)], closed: false };
+    expect(toPathData([nearlyHalf])).toMatch(/^M19\.13 12A(7\.\d{3,}) \1 0 0 1 4\.95 13\.01$/);
   });
 });
 

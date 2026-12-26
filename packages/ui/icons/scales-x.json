@@ -1,0 +1,14 @@
+{
+  "id": "scales-x",
+  "title": "Scales with cross",
+  "category": "law",
+  "tags": [
+    "delete law",
+    "cancel law",
+    "law failed",
+    "close law",
+    "delete justice",
+    "cancel justice"
+  ],
+  "shapes": [{ "part": "scales-beside" }, { "part": "badge-cross" }]
+}

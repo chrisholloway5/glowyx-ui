@@ -1,0 +1,14 @@
+{
+  "id": "plane-search",
+  "title": "Plane search",
+  "category": "aviation",
+  "tags": [
+    "find flight",
+    "look for flight",
+    "browse flight",
+    "flight lookup",
+    "find airplane",
+    "look for airplane"
+  ],
+  "shapes": [{ "part": "plane" }, { "part": "badge-search" }]
+}

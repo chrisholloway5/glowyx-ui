@@ -1,0 +1,10 @@
+{
+  "id": "square-filter",
+  "title": "Square with funnel",
+  "category": "shapes",
+  "tags": ["filter box", "sort box", "narrow box", "box criteria", "filter square", "sort square"],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-filter", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "window-frame-wifi",
+  "title": "Window frame with wireless signal",
+  "category": "buildings",
+  "tags": [
+    "wireless window",
+    "connected window",
+    "smart window",
+    "window online",
+    "wireless glazing",
+    "connected glazing"
+  ],
+  "shapes": [{ "part": "window-frame" }, { "part": "badge-wifi" }]
+}

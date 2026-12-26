@@ -1,0 +1,14 @@
+{
+  "id": "keyboard-question",
+  "title": "Keyboard with question mark",
+  "category": "devices",
+  "tags": [
+    "keyboard help",
+    "unknown keyboard",
+    "keyboard missing",
+    "which keyboard",
+    "typing help",
+    "unknown typing"
+  ],
+  "shapes": [{ "part": "keyboard" }, { "part": "badge-question" }]
+}

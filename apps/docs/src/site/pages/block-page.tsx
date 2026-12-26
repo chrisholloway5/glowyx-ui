@@ -15,8 +15,8 @@ import { ComponentLinks } from "../component-links";
 import { DocsPage, type DocsSection } from "../docs-page";
 import { PageFoot } from "../page-foot";
 import { Picture } from "../picture";
-import { InlineCode, P, TextLink, TextWithCode } from "../prose";
-import { accessibilitySection, motionSection, noteSections } from "./sections";
+import { InlineCode, P, TextLink } from "../prose";
+import { accessibilitySection, makeItYoursSection, motionSection, noteSections } from "./sections";
 
 const GALLERY = "/docs/blocks/";
 
@@ -37,7 +37,7 @@ export default function Page() {
 const manyThemes =
   items.filter(({ id, kind }) => kind === "theme" && themeSort(id) === "theme").length > 1;
 
-/** "Templates / Pricing / Pricing plans": the gallery, and the gallery with only those. */
+/** "Sections / Pricing / Pricing plans": the gallery, and the gallery with only those. */
 function Path({ family, category }: Pick<BlockItem, "family" | "category">) {
   const steps: (readonly [title: string, href: string])[] = family
     ? [
@@ -47,7 +47,7 @@ function Path({ family, category }: Pick<BlockItem, "family" | "category">) {
     : [[categories[category], `${GALLERY}#all-${category}`]];
   return (
     <nav aria-label="Path" className="flex flex-wrap gap-x-2">
-      {[["Templates", GALLERY] as const, ...steps].map(([title, href], index) => (
+      {[["Sections", GALLERY] as const, ...steps].map(([title, href], index) => (
         <Fragment key={href}>
           {index > 0 ? <span aria-hidden="true">/</span> : null}
           <TextLink href={href} className="not-hover:no-underline hover:text-foreground">
@@ -154,7 +154,7 @@ export function BlockPage({ item }: { item: BlockItem }) {
             <>
               <CodeBlock lang="tsx" code={blockUsage(item.id)} />
               <P>
-                The CLI puts the template at that path. If you copied its files yourself, import it
+                The CLI puts the section at that path. If you copied its files yourself, import it
                 from the folder you put them in, such as{" "}
                 <InlineCode>{`./${item.id}/${item.id}`}</InlineCode>.
               </P>
@@ -184,18 +184,7 @@ export function BlockPage({ item }: { item: BlockItem }) {
             </P>
           ),
         },
-        {
-          id: "make-it-yours",
-          title: "Make it yours",
-          content: item.makeItYours.map(({ text, code, lang }) => (
-            <div key={text} className="flex flex-col gap-3">
-              <P>
-                <TextWithCode>{text}</TextWithCode>
-              </P>
-              {code ? <CodeBlock lang={lang ?? "tsx"} code={code} /> : null}
-            </div>
-          )),
-        },
+        makeItYoursSection(item.makeItYours),
         ...noteSections(item.notes),
         ...accessibilitySection(item.accessibility, item.keyboard),
         ...motionSection(item.motion),

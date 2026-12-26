@@ -3,7 +3,12 @@ import { memo, type ReactNode, StrictMode, Suspense } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { DocumentOrder, useDocumentOrder, useOrderLookup } from "./use-document-order.js";
+import {
+  DocumentOrder,
+  type OrderLookup,
+  useDocumentOrder,
+  useOrderLookup,
+} from "./use-document-order.js";
 
 const renders = vi.fn();
 
@@ -284,5 +289,53 @@ describe("useOrderLookup", () => {
     rerender(page());
     rerender(page());
     expect(seen.size).toBe(first);
+  });
+
+  it("gives a server's part what came before it, and that doesn't grow later", () => {
+    const seen: OrderLookup[] = [];
+    const look = <Look onRender={(found) => seen.push(found as OrderLookup)} />;
+    renderToString(
+      inOrder(
+        <>
+          {look}
+          <Item id="a" />
+          {look}
+          {look}
+          <Item id="b" />
+          {look}
+        </>,
+      ),
+    );
+    expect(seen.map(({ items }) => items.map(({ id }) => id).join(""))).toEqual([
+      "",
+      "a",
+      "a",
+      "ab",
+    ]);
+    expect(seen.map(({ get }) => get("b")?.index)).toEqual([undefined, undefined, undefined, 1]);
+    expect(seen[1]).toBe(seen[2]);
+    expect(seen[1]?.items).toBe(seen[2]?.items);
+    expect(seen[3]?.get("a")).toBe(seen[3]?.items[0]);
+  });
+
+  it("costs a server four times the work for four times as many, and not sixteen times", () => {
+    /** All that is written into a Map while a page with so many marks is made. */
+    const work = (count: number) => {
+      const set = vi.spyOn(Map.prototype, "set");
+      renderToString(
+        inOrder(
+          Array.from({ length: count }, (_, i) => `n${i}`).map((id) => (
+            <p key={id}>
+              <Item id={id} />
+              <Pointer to={id} />
+            </p>
+          )),
+        ),
+      );
+      const calls = set.mock.calls.length;
+      set.mockRestore();
+      return calls;
+    };
+    expect(work(400)).toBeLessThan(5 * work(100));
   });
 });

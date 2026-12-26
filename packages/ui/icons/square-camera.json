@@ -1,0 +1,17 @@
+{
+  "id": "square-camera",
+  "title": "Square with camera",
+  "category": "shapes",
+  "tags": [
+    "photo of box",
+    "box picture",
+    "scan box",
+    "box snapshot",
+    "photo of square",
+    "square picture"
+  ],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-camera", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

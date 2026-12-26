@@ -1,0 +1,17 @@
+{
+  "id": "map-pin-lock",
+  "title": "Map pin with lock",
+  "category": "maps",
+  "tags": [
+    "private location",
+    "locked location",
+    "protected location",
+    "secure location",
+    "private place",
+    "locked place"
+  ],
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-lock", "inside": true, "scale": 1.25, "move": [-6.75, -8.25] }
+  ]
+}

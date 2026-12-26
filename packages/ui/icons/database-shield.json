@@ -1,0 +1,14 @@
+{
+  "id": "database-shield",
+  "title": "Database with shield",
+  "category": "data",
+  "tags": [
+    "records protection",
+    "safe records",
+    "records security",
+    "insured records",
+    "storage protection",
+    "safe storage"
+  ],
+  "shapes": [{ "part": "database" }, { "part": "badge-shield" }]
+}

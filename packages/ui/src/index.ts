@@ -560,6 +560,7 @@ export {
   type ClickBurstOwnProps,
   type ClickBurstProps,
 } from "./components/effects/click-burst.js";
+export { Confetti, type ConfettiProps } from "./components/effects/confetti.js";
 export { CountUp, type CountUpOwnProps, type CountUpProps } from "./components/effects/count-up.js";
 export {
   CurtainReveal,
@@ -794,6 +795,14 @@ export {
   type SidewaysScrollProps,
 } from "./components/effects/sideways-scroll.js";
 export {
+  SmoothList,
+  SmoothListItem,
+  type SmoothListItemOwnProps,
+  type SmoothListItemProps,
+  type SmoothListOwnProps,
+  type SmoothListProps,
+} from "./components/effects/smooth-list.js";
+export {
   SplitText,
   type SplitTextOwnProps,
   type SplitTextProps,
@@ -897,6 +906,19 @@ export {
   AnimatedReplyIcon,
 } from "./components/icons/animated-communication.js";
 export {
+  AnimatedArchiveIcon,
+  AnimatedAttachmentIcon,
+  AnimatedClipboardIcon,
+  AnimatedFileCheckIcon,
+  AnimatedFileIcon,
+  AnimatedFilePlusIcon,
+  type AnimatedFilesIconProps,
+  AnimatedFileTextIcon,
+  AnimatedFolderIcon,
+  AnimatedFolderPlusIcon,
+  AnimatedPrinterIcon,
+} from "./components/icons/animated-files.js";
+export {
   AnimatedAppleIcon,
   AnimatedBandageIcon,
   AnimatedDropletIcon,
@@ -936,6 +958,21 @@ export {
   AnimatedRouteIcon,
 } from "./components/icons/animated-navigation.js";
 export {
+  AnimatedFaceScanIcon,
+  AnimatedFingerprintIcon,
+  AnimatedHandWaveIcon,
+  AnimatedKeyIcon,
+  type AnimatedPeopleIconProps,
+  AnimatedShieldAlertIcon,
+  AnimatedShieldCheckIcon,
+  AnimatedSmileIcon,
+  AnimatedUserCheckIcon,
+  AnimatedUserIcon,
+  AnimatedUserPlusIcon,
+  AnimatedUsersIcon,
+  AnimatedUserXIcon,
+} from "./components/icons/animated-people.js";
+export {
   AnimatedCloudDownloadIcon,
   AnimatedCloudUploadIcon,
   AnimatedDownloadIcon,
@@ -965,6 +1002,11 @@ export {
   type AnimatedWeatherIconProps,
   AnimatedWindIcon,
 } from "./components/icons/animated-weather.js";
+export {
+  AssistantStateIcon,
+  type AssistantStateIconOwnProps,
+  type AssistantStateIconProps,
+} from "./components/icons/assistant-state-icon.js";
 export {
   CartFillIcon,
   type CartFillIconOwnProps,
@@ -1046,6 +1088,11 @@ export {
   type MessageStateIconProps,
 } from "./components/icons/message-state-icon.js";
 export {
+  MoodFaceIcon,
+  type MoodFaceIconOwnProps,
+  type MoodFaceIconProps,
+} from "./components/icons/mood-face-icon.js";
+export {
   BookToggleIcon,
   type BookToggleIconProps,
   BoxToggleIcon,
@@ -1070,6 +1117,11 @@ export {
   type ParcelStateIconOwnProps,
   type ParcelStateIconProps,
 } from "./components/icons/parcel-state-icon.js";
+export {
+  PieProgressIcon,
+  type PieProgressIconOwnProps,
+  type PieProgressIconProps,
+} from "./components/icons/pie-progress-icon.js";
 export {
   PlayPauseIcon,
   type PlayPauseIconOwnProps,
@@ -1224,6 +1276,12 @@ export {
   type AddOnPickerProps,
   type AddOnPickerValue,
 } from "./components/ui/add-on-picker.js";
+export {
+  AddToCalendar,
+  type AddToCalendarLabels,
+  type AddToCalendarOwnProps,
+  type AddToCalendarProps,
+} from "./components/ui/add-to-calendar.js";
 export {
   type AddToCartAvailability,
   AddToCartButton,
@@ -2079,6 +2137,16 @@ export {
   CircularProgressValue,
   type CircularProgressValueProps,
 } from "./components/ui/circular-progress.js";
+export {
+  Citation,
+  CitationGroup,
+  type CitationGroupOwnProps,
+  type CitationGroupProps,
+  type CitationLabels,
+  type CitationOwnProps,
+  type CitationProps,
+  type CitationSource,
+} from "./components/ui/citation.js";
 export {
   CodeBlock,
   CodeBlockContent,
@@ -2941,6 +3009,13 @@ export {
   type EventCalendarWeekProps,
 } from "./components/ui/event-calendar-week.js";
 export {
+  EventTray,
+  type EventTrayLabels,
+  type EventTrayOwnProps,
+  type EventTrayProps,
+  type EventTrayUnplaceDetails,
+} from "./components/ui/event-tray.js";
+export {
   ExpandingButton,
   type ExpandingButtonOwnProps,
   type ExpandingButtonProps,
@@ -3206,6 +3281,16 @@ export {
   type AnchorHeadingProps,
 } from "./components/ui/heading-anchor.js";
 export {
+  HeadingEyebrow,
+  type HeadingEyebrowOwnProps,
+  type HeadingEyebrowProps,
+  HeadingGroup,
+  type HeadingGroupOwnProps,
+  type HeadingGroupProps,
+  HeadingLead,
+  type HeadingLeadProps,
+} from "./components/ui/heading-group.js";
+export {
   HelpLink,
   type HelpLinkOwnProps,
   type HelpLinkProps,
@@ -3322,6 +3407,17 @@ export {
   type UseImageCropperReturn,
   useImageCropper,
 } from "./components/ui/image-cropper.js";
+export {
+  ImageGallery,
+  type ImageGalleryItem,
+  type ImageGalleryLabels,
+  type ImageGalleryOwnProps,
+  type ImageGalleryProps,
+  ImageGalleryStage,
+  type ImageGalleryStageProps,
+  ImageGalleryThumbnails,
+  type ImageGalleryThumbnailsProps,
+} from "./components/ui/image-gallery.js";
 export {
   ImageMagnifier,
   type ImageMagnifierOwnProps,
@@ -3580,6 +3676,15 @@ export {
   LinkOverlay,
   type LinkOverlayProps,
 } from "./components/ui/link-overlay.js";
+export {
+  LinkPreview,
+  type LinkPreviewLabels,
+  type LinkPreviewOwnProps,
+  type LinkPreviewProps,
+  LinkPreviewSkeleton,
+  type LinkPreviewSkeletonOwnProps,
+  type LinkPreviewSkeletonProps,
+} from "./components/ui/link-preview.js";
 export {
   List,
   ListItem,
@@ -3928,6 +4033,11 @@ export {
   useMessageForm,
 } from "./components/ui/message-form.js";
 export {
+  MessageVersions,
+  type MessageVersionsOwnProps,
+  type MessageVersionsProps,
+} from "./components/ui/message-versions.js";
+export {
   Meter,
   MeterLabel,
   type MeterLabelProps,
@@ -4194,6 +4304,29 @@ export {
   NavigationMenuTrigger,
   type NavigationMenuTriggerProps,
 } from "./components/ui/navigation-menu.js";
+export {
+  NotificationCenter,
+  NotificationCenterBody,
+  type NotificationCenterBodyOwnProps,
+  type NotificationCenterBodyProps,
+  NotificationCenterContent,
+  type NotificationCenterContentProps,
+  NotificationCenterFooter,
+  type NotificationCenterFooterProps,
+  NotificationCenterHeader,
+  type NotificationCenterHeaderOwnProps,
+  type NotificationCenterHeaderProps,
+  type NotificationCenterLabels,
+  type NotificationCenterOwnProps,
+  type NotificationCenterProps,
+  type NotificationCenterTab,
+  NotificationCenterTabs,
+  type NotificationCenterTabsOwnProps,
+  type NotificationCenterTabsProps,
+  NotificationCenterTrigger,
+  type NotificationCenterTriggerOwnProps,
+  type NotificationCenterTriggerProps,
+} from "./components/ui/notification-center.js";
 export {
   NotificationActions,
   type NotificationActionsOwnProps,
@@ -4846,6 +4979,15 @@ export {
   type ProductCardTitleProps,
 } from "./components/ui/product-card.js";
 export {
+  ProductCompare,
+  type ProductCompareGroup,
+  type ProductCompareItem,
+  type ProductCompareLabels,
+  type ProductCompareOwnProps,
+  type ProductCompareProps,
+  type ProductCompareRow,
+} from "./components/ui/product-compare.js";
+export {
   ProductFilterApplied,
   type ProductFilterAppliedOwnProps,
   type ProductFilterAppliedProps,
@@ -5038,6 +5180,18 @@ export {
   type QuantityStepperOwnProps,
   type QuantityStepperProps,
 } from "./components/ui/quantity-stepper.js";
+export {
+  QueryBuilder,
+  type QueryBuilderLabels,
+  type QueryBuilderOwnProps,
+  type QueryBuilderProps,
+  QueryGroup,
+  type QueryGroupOwnProps,
+  type QueryGroupProps,
+  QueryRule,
+  type QueryRuleOwnProps,
+  type QueryRuleProps,
+} from "./components/ui/query-builder.js";
 export {
   FlowActions,
   type FlowActionsProps,
@@ -5444,6 +5598,19 @@ export {
   type SceneProps,
   SceneTable,
 } from "./components/ui/sample-scenes.js";
+export {
+  SandboxPreview,
+  SandboxPreviewBar,
+  type SandboxPreviewBarProps,
+  SandboxPreviewConsole,
+  type SandboxPreviewConsoleProps,
+  type SandboxPreviewDevice,
+  SandboxPreviewFrame,
+  type SandboxPreviewFrameProps,
+  type SandboxPreviewLabels,
+  type SandboxPreviewOwnProps,
+  type SandboxPreviewProps,
+} from "./components/ui/sandbox-preview.js";
 export {
   SaveBar,
   SaveBarActions,
@@ -6254,6 +6421,14 @@ export {
   type UseTaskTrayReturn,
   useTaskTray,
 } from "./components/ui/task-tray.js";
+export {
+  TaxIdField,
+  type TaxIdFieldChangeDetails,
+  type TaxIdFieldLabels,
+  type TaxIdFieldOwnProps,
+  type TaxIdFieldProps,
+  type TaxIdResult,
+} from "./components/ui/tax-id-field.js";
 export { Text, type TextOwnProps, type TextProps } from "./components/ui/text.js";
 export { Textarea, type TextareaOwnProps, type TextareaProps } from "./components/ui/textarea.js";
 export {
@@ -6620,6 +6795,25 @@ export {
   type TreeSelectTriggerOwnProps,
   type TreeSelectTriggerProps,
 } from "./components/ui/tree-select.js";
+export {
+  TreeItem,
+  TreeItemCheck,
+  type TreeItemCheckProps,
+  TreeItemIcon,
+  type TreeItemIconProps,
+  TreeItemLabel,
+  type TreeItemLabelProps,
+  TreeItemMenu,
+  type TreeItemMenuProps,
+  type TreeItemProps,
+  TreeItemToggle,
+  type TreeItemToggleProps,
+  TreeView,
+  type TreeViewActions,
+  type TreeViewLabels,
+  type TreeViewOwnProps,
+  type TreeViewProps,
+} from "./components/ui/tree-view.js";
 export { Truncate, type TruncateOwnProps, type TruncateProps } from "./components/ui/truncate.js";
 export {
   toastUndo,
@@ -7504,6 +7698,12 @@ export {
 } from "./lib/bento-grid-plan.js";
 export { buttonVariants } from "./lib/button-variants.js";
 export {
+  type CalendarLink,
+  type CalendarLinkEvent,
+  type CalendarLinkName,
+  calendarLinks,
+} from "./lib/calendar-links.js";
+export {
   type CanvasPoint,
   type CanvasPointStyle,
   type ChartCanvasView,
@@ -7812,6 +8012,12 @@ export {
 export { type FormatBytesOptions, formatBytes } from "./lib/file-size.js";
 export { type FindTextOptions, findText, type TextRange } from "./lib/find-text.js";
 export {
+  type ConfettiOptions,
+  type ConfettiPreset,
+  type ConfettiShape,
+  fireConfetti,
+} from "./lib/fire-confetti.js";
+export {
   type FontFallback,
   type FontFallbackOptions,
   type FontMetrics,
@@ -7934,6 +8140,7 @@ export {
   type Size,
   type Space,
 } from "./lib/layout-props.js";
+export { shortAddress } from "./lib/link-preview-address.js";
 export {
   type LooseDateReading,
   type ParseLooseDateOptions,
@@ -8123,6 +8330,16 @@ export {
 } from "./lib/safe-return-path.js";
 export { type SafeUrl, type SafeUrlOptions, safeUrl, sourceHost } from "./lib/safe-url.js";
 export {
+  type SandboxNews,
+  type SandboxPageLine,
+  type SandboxPageOptions,
+  type SandboxRight,
+  sandboxNews,
+  sandboxPage,
+  sandboxPolicy,
+  sandboxTokens,
+} from "./lib/sandbox-page.js";
+export {
   type FormFieldOption,
   type FormFieldSpec,
   type FormSectionSpec,
@@ -8211,6 +8428,7 @@ export {
   pivotRows,
 } from "./lib/table-totals.js";
 export type { TabsListLabels } from "./lib/tabs-row.js";
+export { normalizeTaxId, type TaxIdFormat, taxIdCountry, taxIdFormat } from "./lib/tax-id.js";
 export { textCopies } from "./lib/text-copies.js";
 export { type Hue, hueClasses, hueFor } from "./lib/text-hue.js";
 export {

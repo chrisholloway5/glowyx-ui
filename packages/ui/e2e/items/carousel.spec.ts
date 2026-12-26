@@ -44,6 +44,18 @@ const swipe = (page: Page, by: number, axis: "left" | "top" = "left") =>
     axis,
   ] as const);
 
+test("keeps its height and its dots beside something higher", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page, "Beside");
+  const slide = await page.getByTestId("Slide 1").boundingBox();
+  const dots = await page.getByTestId("dots").boundingBox();
+  if (!slide || !dots) throw new Error("not drawn");
+  // A card of 160 px, and the room for the rings around it.
+  expect(slide.height).toBeLessThan(180);
+  expect(dots.y - (slide.y + slide.height)).toBeLessThan(40);
+});
+
 test("the buttons, the dots and the keys move it", { tag: "@engines" }, async ({ page }) => {
   await open(page, "One");
   expect(await shown(page)).toBe("1");

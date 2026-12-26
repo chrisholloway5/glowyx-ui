@@ -261,13 +261,15 @@ export const Prose = forwardRef<HTMLElement, ProseProps>(function Prose(
     "div",
     "prose",
     cn(
-      "wrap-break-word min-w-0 text-foreground leading-[calc(var(--glowyx-prose-line,1.7)+var(--glowyx-text-leading-extra,0))] print:text-black",
+      "wrap-break-word min-w-0 text-foreground print:text-black",
       hyphens === undefined
         ? "[hyphens:var(--glowyx-text-hyphens,manual)]"
         : hyphens
           ? "hyphens-auto"
           : "hyphens-manual",
       sizes[size],
+      // After the size: tailwind-merge takes a line height away that stands before one.
+      "leading-[calc(var(--glowyx-prose-line,1.7)+var(--glowyx-text-leading-extra,0))]",
       spacings[spacing],
       measures[measure],
       faces[headings],

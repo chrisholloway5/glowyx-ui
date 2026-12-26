@@ -1,0 +1,14 @@
+{
+  "id": "webcam-off",
+  "title": "Webcam off",
+  "category": "video",
+  "tags": [
+    "no webcam",
+    "webcam disabled",
+    "turn off webcam",
+    "without webcam",
+    "no video call",
+    "video call disabled"
+  ],
+  "shapes": [{ "part": "webcam" }, { "part": "slash" }]
+}

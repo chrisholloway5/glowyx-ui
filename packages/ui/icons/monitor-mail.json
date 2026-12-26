@@ -1,0 +1,14 @@
+{
+  "id": "monitor-mail",
+  "title": "Monitor with envelope",
+  "category": "devices",
+  "tags": [
+    "screen by mail",
+    "email screen",
+    "screen newsletter",
+    "send screen by post",
+    "desktop by mail",
+    "email desktop"
+  ],
+  "shapes": [{ "part": "monitor" }, { "part": "badge-mail", "inside": true, "move": [-6.75, -9] }]
+}

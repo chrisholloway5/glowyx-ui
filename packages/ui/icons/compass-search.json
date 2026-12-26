@@ -1,0 +1,14 @@
+{
+  "id": "compass-search",
+  "title": "Compass search",
+  "category": "maps",
+  "tags": [
+    "find compass",
+    "look for compass",
+    "browse compass",
+    "compass lookup",
+    "find direction",
+    "look for direction"
+  ],
+  "shapes": [{ "part": "compass-beside" }, { "part": "badge-search" }]
+}

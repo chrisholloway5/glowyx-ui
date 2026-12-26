@@ -1,0 +1,14 @@
+{
+  "id": "newspaper-minus",
+  "title": "Newspaper with minus",
+  "category": "education",
+  "tags": [
+    "remove news",
+    "take away news",
+    "fewer news",
+    "less news",
+    "remove press",
+    "take away press"
+  ],
+  "shapes": [{ "part": "newspaper" }, { "part": "badge-minus" }]
+}

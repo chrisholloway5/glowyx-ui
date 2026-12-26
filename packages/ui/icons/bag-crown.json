@@ -1,0 +1,14 @@
+{
+  "id": "bag-crown",
+  "title": "Shopping bag with crown",
+  "category": "commerce",
+  "tags": [
+    "premium purchase",
+    "vip purchase",
+    "purchase leader",
+    "top purchase",
+    "premium order",
+    "vip order"
+  ],
+  "shapes": [{ "part": "bag" }, { "part": "badge-crown" }]
+}

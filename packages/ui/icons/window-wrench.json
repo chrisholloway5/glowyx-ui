@@ -1,0 +1,10 @@
+{
+  "id": "window-wrench",
+  "title": "Window with wrench",
+  "category": "interface",
+  "tags": ["maintenance page", "under construction", "back soon", "downtime", "site repair"],
+  "shapes": [
+    { "part": "window" },
+    { "part": "badge-wrench", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

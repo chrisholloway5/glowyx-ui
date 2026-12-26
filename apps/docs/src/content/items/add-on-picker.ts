@@ -228,4 +228,17 @@ export default {
     'Each group is named by its label and its rule: "Toppings, 2 of 3 chosen". The price is in the name of an option: "Olives, plus €1.50". At the limit nothing is taken out of use: a press says what to do first, on the page and to a screen reader. What is missing is a text linked to the group and its options, and the focus goes there. An option that is sold out keeps its row and is read with the reason.',
   motion:
     "What opens below an option fades in over 150 ms. With reduced motion it is there at once.",
+  variables: [
+    {
+      name: "--glowyx-add-on-picker-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner of the frame round the rows, and of the cards.",
+    },
+    {
+      name: "--glowyx-add-on-picker-gap",
+      default: "1.5rem",
+      description: "The space between two groups.",
+    },
+  ],
 } as const satisfies Item;

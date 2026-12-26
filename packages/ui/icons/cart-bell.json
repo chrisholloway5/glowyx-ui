@@ -1,0 +1,15 @@
+{
+  "id": "cart-bell",
+  "title": "Cart with bell",
+  "category": "commerce",
+  "tags": [
+    "basket reminder",
+    "basket notification",
+    "basket alarm",
+    "notify about basket",
+    "shopping reminder",
+    "shopping notification"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "cart" }, { "part": "badge-bell" }]
+}

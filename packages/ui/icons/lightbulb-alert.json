@@ -1,0 +1,14 @@
+{
+  "id": "lightbulb-alert",
+  "title": "Light bulb with alert",
+  "category": "business",
+  "tags": [
+    "idea warning",
+    "idea problem",
+    "idea error",
+    "check idea",
+    "suggestion warning",
+    "suggestion problem"
+  ],
+  "shapes": [{ "part": "lightbulb" }, { "part": "badge-alert" }]
+}

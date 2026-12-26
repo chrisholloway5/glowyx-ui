@@ -1,0 +1,14 @@
+{
+  "id": "bomb-x",
+  "title": "Bomb with cross",
+  "category": "games",
+  "tags": [
+    "delete bomb",
+    "cancel bomb",
+    "bomb failed",
+    "close bomb",
+    "delete explosion",
+    "cancel explosion"
+  ],
+  "shapes": [{ "part": "bomb" }, { "part": "badge-cross" }]
+}

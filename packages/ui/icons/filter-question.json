@@ -1,0 +1,14 @@
+{
+  "id": "filter-question",
+  "title": "Filter with question mark",
+  "category": "interface",
+  "tags": [
+    "funnel help",
+    "unknown funnel",
+    "funnel missing",
+    "which funnel",
+    "filters help",
+    "unknown filters"
+  ],
+  "shapes": [{ "part": "filter" }, { "part": "badge-question" }]
+}

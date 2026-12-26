@@ -1,0 +1,14 @@
+{
+  "id": "stamp-alert",
+  "title": "Rubber stamp with alert",
+  "category": "law",
+  "tags": [
+    "approval warning",
+    "approval problem",
+    "approval error",
+    "check approval",
+    "stamp warning",
+    "stamp problem"
+  ],
+  "shapes": [{ "part": "stamp" }, { "part": "badge-alert" }]
+}

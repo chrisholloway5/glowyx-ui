@@ -1,0 +1,17 @@
+{
+  "id": "bookmark-filter",
+  "title": "Bookmark with funnel",
+  "category": "favorites",
+  "tags": [
+    "filter saved item",
+    "sort saved item",
+    "narrow saved item",
+    "saved item criteria",
+    "filter reading list",
+    "sort reading list"
+  ],
+  "shapes": [
+    { "part": "bookmark" },
+    { "part": "badge-filter", "inside": true, "move": [-6.75, -9] }
+  ]
+}

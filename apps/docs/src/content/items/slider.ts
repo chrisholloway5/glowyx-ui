@@ -133,7 +133,7 @@ export default {
     "Name it with SliderLabel. Without a visible label, aria-label or aria-labelledby on Slider names its one thumb, and aria-describedby describes it. A range needs a name for each thumb: pass thumbLabels, and SliderLabel, aria-label or aria-labelledby names the group. A right-to-left page needs DirectionProvider around it as well as dir: without it the pointer and the arrow keys run the wrong way. Getting started shows how.",
   motion: "The thumb's focus ring changes over 150 ms; at once with reduced motion.",
   size: {
-    limit: 3_500,
+    limit: 3_600,
     why: "It also holds what Slider Scale's parts take from it: uneven steps, snapping and the value of each thumb.",
   },
   variables: [
@@ -153,6 +153,12 @@ export default {
       type: "radius",
       default: "calc(var(--radius) * 4)",
       description: "The corner of track and thumb.",
+    },
+    {
+      name: "--glowyx-slider-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The filled part and the edge of the thumb, unless `tone` names another colour.",
     },
   ],
 } as const satisfies Item;

@@ -1,0 +1,14 @@
+{
+  "id": "heart-pulse-x",
+  "title": "Heart rate with cross",
+  "category": "health",
+  "tags": [
+    "delete pulse",
+    "cancel pulse",
+    "pulse failed",
+    "close pulse",
+    "delete heartbeat",
+    "cancel heartbeat"
+  ],
+  "shapes": [{ "part": "heart-pulse" }, { "part": "badge-cross" }]
+}

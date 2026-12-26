@@ -1,0 +1,17 @@
+{
+  "id": "dishwasher-wifi",
+  "title": "Dishwasher with wireless signal",
+  "category": "appliances",
+  "tags": [
+    "wireless dishwasher",
+    "connected dishwasher",
+    "smart dishwasher",
+    "dishwasher online",
+    "wireless dishes",
+    "connected dishes"
+  ],
+  "shapes": [
+    { "part": "dishwasher-beside" },
+    { "part": "badge-wifi", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

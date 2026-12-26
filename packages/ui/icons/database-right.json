@@ -1,0 +1,15 @@
+{
+  "id": "database-right",
+  "title": "Database with arrow right",
+  "category": "data",
+  "tags": [
+    "next records",
+    "forward records",
+    "outgoing records",
+    "move records",
+    "next storage",
+    "forward storage"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "database" }, { "part": "badge-arrow-right" }]
+}

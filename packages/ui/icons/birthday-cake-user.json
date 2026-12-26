@@ -1,0 +1,14 @@
+{
+  "id": "birthday-cake-user",
+  "title": "Birthday cake with person",
+  "category": "events",
+  "tags": [
+    "my birthday",
+    "assigned birthday",
+    "birthday owner",
+    "personal birthday",
+    "my celebration",
+    "assigned celebration"
+  ],
+  "shapes": [{ "part": "birthday-cake" }, { "part": "badge-user" }]
+}

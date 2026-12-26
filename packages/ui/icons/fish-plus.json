@@ -1,0 +1,8 @@
+{
+  "id": "fish-plus",
+  "title": "Fish with plus",
+  "category": "animals",
+  "tags": ["add fish", "new fish", "create fish", "extra fish", "add seafood", "new seafood"],
+  "mirror": true,
+  "shapes": [{ "part": "fish" }, { "part": "badge-plus" }]
+}

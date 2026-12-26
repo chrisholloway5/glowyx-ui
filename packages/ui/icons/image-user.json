@@ -1,7 +1,7 @@
 {
   "id": "image-user",
   "title": "Portrait photo",
-  "category": "media",
+  "category": "photography",
   "tags": ["portrait mode", "passport photo", "headshot", "profile photo"],
   "shapes": [
     {

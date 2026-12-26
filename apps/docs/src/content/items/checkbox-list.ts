@@ -231,4 +231,11 @@ export default {
   ],
   accessibility:
     "A group of real checkboxes. Name it with FieldLabel, or with `aria-label`. The limit is part of the group's description from the start, and is spoken once it is reached. All says that it is mixed while only some are ticked, names the checkboxes that it controls, and speaks how many are ticked after it was used. During a search it is called All 4 shown, as it leaves the others alone. The button for the rest moves the focus to the first option that it brings, and ticking Other moves it into the text field.",
+  variables: [
+    {
+      name: "--glowyx-checkbox-list-pad",
+      default: "0.375rem",
+      description: "The space over and under each row.",
+    },
+  ],
 } as const satisfies Item;

@@ -1,0 +1,14 @@
+{
+  "id": "wardrobe-star",
+  "title": "Wardrobe with star",
+  "category": "furniture",
+  "tags": [
+    "favorite closet",
+    "featured closet",
+    "best closet",
+    "rate closet",
+    "favorite wardrobe",
+    "featured wardrobe"
+  ],
+  "shapes": [{ "part": "wardrobe" }, { "part": "badge-star" }]
+}

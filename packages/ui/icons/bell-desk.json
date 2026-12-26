@@ -1,7 +1,7 @@
 {
   "id": "bell-desk",
   "title": "Reception bell",
-  "category": "travel",
+  "category": "notifications",
   "tags": ["concierge", "hotel", "service", "front desk"],
   "shapes": [
     {

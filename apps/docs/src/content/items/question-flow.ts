@@ -295,4 +295,16 @@ export default {
     'Each question is a group named by its title. The focus goes there at every step, so a screen reader reads the question and its place, "Question 3 of about 8". Only a press or a letter goes on by itself, never the arrow keys, which would change the page for those who only look at the choices (WCAG 3.2.2). An error stops people there: the focus goes to the control, which the message describes, or the message is read if the focus is there already. Letters work only while the focus is in the question. The title is an h2; render changes that.',
   motion:
     "The next question fades in and slides 16px within 200 ms: from below on the way on, from above on the way back. With reduced motion it only fades.",
+  variables: [
+    {
+      name: "--glowyx-question-flow-width",
+      default: "40rem",
+      description: "The most width of the form.",
+    },
+    {
+      name: "--glowyx-question-flow-gap",
+      default: "1.5rem",
+      description: "The space between the progress, the question and the buttons.",
+    },
+  ],
 } as const satisfies Item;

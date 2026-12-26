@@ -1,0 +1,14 @@
+{
+  "id": "server-flag",
+  "title": "Server with flag",
+  "category": "cloud",
+  "tags": [
+    "report host",
+    "mark host",
+    "flagged host",
+    "important host",
+    "report machine",
+    "mark machine"
+  ],
+  "shapes": [{ "part": "server" }, { "part": "badge-flag" }]
+}

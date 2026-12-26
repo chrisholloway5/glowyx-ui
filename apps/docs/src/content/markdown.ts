@@ -294,23 +294,32 @@ const block = (item: BlockItem): Parts => {
 
 const template = (item: TemplateItem): Parts => [
   "## Start with it",
-  "A Next.js app with TypeScript and Tailwind CSS. One command puts it into a folder of its own, here `my-site`, and installs what it needs:",
-  fence("bash", startCommand(item)),
-  `Or download it: ${SITE_URL}${zipHref(item)}`,
-  ...(isOut(item) ? [] : [notOutYet(item)]),
-  "Then start it with `npm run dev` in that folder. It needs no key, no account and no server.",
+  ...(isOut(item)
+    ? [
+        "It is a Next.js app with TypeScript and Tailwind CSS. This puts it into a folder of its own, here `my-site`, and installs what it needs:",
+        fence("bash", startCommand(item)),
+        `Or download it as a ZIP file, unpack it, and run \`npm install\` in its folder: ${SITE_URL}${zipHref(item)}`,
+        "Then `npm run dev` starts it. It needs no key, no account and no server.",
+      ]
+    : [
+        `${notOutYet(item)} From then on, one command makes a project of your own from it. Until then, copy the sections that it is made of into an app:`,
+        fence("bash", add([...new Set(item.pages.flatMap(({ sections }) => [...sections]))])),
+        COPY_NEEDS,
+      ]),
   "## Its pages",
   `Each of them live: ${SITE_URL}${liveHref(item)}`,
   list(
     item.pages.map(
       ({ title, path, does, sections }) =>
-        `${title} (\`${path}\`): ${does} Its sections: ${words(links(sections))}.`,
+        `${title} (\`${path}\`): ${does}${sections.length > 0 ? ` Its sections: ${words(links(sections))}.` : ""}`,
     ),
   ),
   "## Its look",
-  `The fonts of ${links([item.look.pairing])[0]}, and these settings of the theme, which stand in \`app/layout.tsx\`:`,
+  `The fonts of ${links([item.look.pairing])[0]}, and these settings of the theme, which stand in \`content/look.ts\`:`,
   fence("json", JSON.stringify(item.look.settings, null, 2)),
   ...changes(item.makeItYours),
+  "## Licence",
+  `MIT, like all of Glowyx UI: ${sourceUrl("LICENSE")}. Its fonts have licences of their own, which their pages name.`,
   ...accessibility(item.accessibility),
   ...motion(item.motion),
 ];
@@ -513,27 +522,37 @@ export function listMarkdown(
   ]);
 }
 
-/** The page of all drawn icons as Markdown: how to import one, and the name of each. */
-export function iconsMarkdown(
-  { title, description, path }: SitePage,
-  drawings: readonly { id: string; category: string; tags: readonly string[] }[],
-): string {
-  const groups = Object.entries(iconGroups).map(([id, { title: name }]) => {
-    const own = drawings.filter(({ category }) => category === id);
-    return [
-      `## ${name}`,
-      list(own.map((each) => `${pascal(each.id)}Icon: ${each.tags.join(", ")}`)),
-    ];
-  });
+const ICONS = "/docs/icons/";
+
+/** The page of all drawn icons as Markdown: how to import one, and where the names of each category are. */
+export function iconsMarkdown({ title, description, path }: SitePage): string {
+  const groups = Object.entries(iconGroups).map(
+    ([id, { title: name, count }]) => `[${name}](${twinUrl(`${ICONS}${id}/`)}): ${count} icons`,
+  );
   return textOf([
     `# ${title}`,
     description,
     list([`Page: ${SITE_URL}${path}`]),
-    "Each icon comes in five styles, and each style is a component. The lists below name the outline ones. The others have the style's name before the word `Icon`: `CalendarIcon`, `CalendarThinIcon`, `CalendarBoldIcon`, `CalendarSolidIcon`, `CalendarDuotoneIcon`.",
+    "Each icon comes in five styles, and each style is a component. The files below name the outline ones. The others have the style's name before the word `Icon`: `CalendarIcon`, `CalendarThinIcon`, `CalendarBoldIcon`, `CalendarSolidIcon`, `CalendarDuotoneIcon`.",
     fence("bash", "npm install glowyx-ui"),
     fence("tsx", 'import { CalendarIcon } from "glowyx-ui/icons/calendar";'),
     "The path is the icon's name in small letters with hyphens. `glowyx-ui/icons` has all of them.",
-    ...groups.flat(),
+    "## Categories",
+    "Each leads to the names of its icons and what they are for.",
+    list(groups),
+  ]);
+}
+
+/** The page of one category of icons as Markdown: the name of each, and other words for it. */
+export function iconCategoryMarkdown(
+  { title, description, path }: SitePage,
+  drawings: readonly { id: string; tags: readonly string[] }[],
+): string {
+  return textOf([
+    `# ${title}`,
+    description,
+    list([`Page: ${SITE_URL}${path}`, `How to import one: ${twinUrl(ICONS)}`]),
+    list(drawings.map(({ id, tags }) => `${pascal(id)}Icon: ${tags.join(", ")}`)),
   ]);
 }
 
@@ -590,7 +609,7 @@ export function llmsText(
   ];
   return textOf([
     "# Glowyx UI",
-    "> Free, MIT-licensed React components, charts, animated effects and page templates, built on Base UI and Tailwind CSS v4.",
+    "> Free, MIT-licensed React components, charts, animated effects, page sections and whole templates, built on Base UI and Tailwind CSS v4.",
     `${isReleased() ? "" : "The package isn't on npm yet: until it is, copy the source. "}Install all components with \`npm install glowyx-ui\`, or copy the source of the ones you want. Import from \`glowyx-ui\`; each component also has a path of its own, such as \`glowyx-ui/button\`.`,
     `Every piece is a shadcn registry item too. Add one with \`${add(["button"])}\`. The full list: ${REGISTRY_URL}/registry.json`,
     "Every page of the docs has a Markdown copy at `index.md`, with all that is needed to install and use the piece: its code, its props, its keys.",

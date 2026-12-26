@@ -1,0 +1,14 @@
+{
+  "id": "eye-minus",
+  "title": "Eye with minus",
+  "category": "interface",
+  "tags": [
+    "remove view",
+    "take away view",
+    "fewer view",
+    "less view",
+    "remove sight",
+    "take away sight"
+  ],
+  "shapes": [{ "part": "eye-beside" }, { "part": "badge-minus" }]
+}

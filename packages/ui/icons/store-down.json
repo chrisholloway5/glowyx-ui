@@ -1,0 +1,14 @@
+{
+  "id": "store-down",
+  "title": "Store with arrow down",
+  "category": "commerce",
+  "tags": [
+    "download shop",
+    "shop down",
+    "save shop",
+    "lower shop",
+    "download storefront",
+    "storefront down"
+  ],
+  "shapes": [{ "part": "store-beside" }, { "part": "badge-arrow-down" }]
+}

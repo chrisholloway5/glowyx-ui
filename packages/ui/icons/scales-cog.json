@@ -1,0 +1,14 @@
+{
+  "id": "scales-cog",
+  "title": "Scales settings",
+  "category": "law",
+  "tags": [
+    "law settings",
+    "configure law",
+    "manage law",
+    "law options",
+    "justice settings",
+    "configure justice"
+  ],
+  "shapes": [{ "part": "scales-beside" }, { "part": "badge-gear" }]
+}

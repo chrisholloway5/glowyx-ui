@@ -1,0 +1,7 @@
+{
+  "id": "calendar-wednesday",
+  "title": "Wednesday",
+  "category": "time",
+  "tags": ["wed", "weekday", "every wednesday", "day of the week"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["WE", 12, 12.75] }]
+}

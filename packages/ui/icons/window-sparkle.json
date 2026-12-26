@@ -1,0 +1,20 @@
+{
+  "id": "window-sparkle",
+  "title": "Window with spark",
+  "category": "interface",
+  "tags": [
+    "window clean",
+    "browser window with ai",
+    "generate browser window",
+    "smart browser window",
+    "magic browser window",
+    "program with ai",
+    "glass",
+    "shine",
+    "housekeeping"
+  ],
+  "shapes": [
+    { "part": "window" },
+    { "part": "badge-sparkle", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

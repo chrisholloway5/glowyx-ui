@@ -1,0 +1,17 @@
+{
+  "id": "microwave-bell",
+  "title": "Microwave with bell",
+  "category": "appliances",
+  "tags": [
+    "microwave reminder",
+    "microwave notification",
+    "microwave alarm",
+    "notify about microwave",
+    "reheat reminder",
+    "reheat notification"
+  ],
+  "shapes": [
+    { "part": "microwave-blank" },
+    { "part": "badge-bell", "inside": true, "move": [-9, -7.5] }
+  ]
+}

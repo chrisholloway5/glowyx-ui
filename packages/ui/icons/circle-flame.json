@@ -1,0 +1,17 @@
+{
+  "id": "circle-flame",
+  "title": "Circle with flame",
+  "category": "shapes",
+  "tags": [
+    "hot round",
+    "round heat",
+    "popular round",
+    "trending round",
+    "hot circle",
+    "circle heat"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-flame", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

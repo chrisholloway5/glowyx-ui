@@ -1,0 +1,11 @@
+{
+  "id": "gesture-swipe-down",
+  "title": "Swipe down",
+  "category": "gestures",
+  "tags": ["gesture", "refresh", "touch", "close"],
+  "shapes": [
+    { "role": "line", "line": [5.25, 2.75, 5.25, 12.75] },
+    { "role": "line", "points": [[2.75, 10.25], [5.25, 12.75], [7.75, 10.25]] },
+    { "part": "finger-beside" }
+  ]
+}

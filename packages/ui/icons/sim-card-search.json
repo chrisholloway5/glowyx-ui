@@ -1,0 +1,14 @@
+{
+  "id": "sim-card-search",
+  "title": "SIM card search",
+  "category": "calls",
+  "tags": [
+    "find sim",
+    "look for sim",
+    "browse sim",
+    "sim lookup",
+    "find mobile plan",
+    "look for mobile plan"
+  ],
+  "shapes": [{ "part": "sim-card-beside" }, { "part": "badge-search" }]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "language-hi",
+  "title": "Hindi",
+  "category": "letters",
+  "tags": ["hi", "language", "india", "devanagari", "delhi"],
+  "shapes": [{ "part": "bubble-word" }, { "role": "cut", "letters": ["HI", 12, 7.5] }]
+}

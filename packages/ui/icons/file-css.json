@@ -1,0 +1,7 @@
+{
+  "id": "file-css",
+  "title": "CSS file",
+  "category": "files",
+  "tags": ["styles", "web design", "developer", "sheet"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["CSS", 12, 14.25] }]
+}

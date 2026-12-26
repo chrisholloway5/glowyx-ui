@@ -1,0 +1,9 @@
+{
+  "id": "sunglasses",
+  "title": "Sunglasses",
+  "category": "fashion",
+  "names": ["glasses", "shades"],
+  "shapes": [{ "part": "sunglasses-beside" }],
+  "badges": ["plus", "check", "x", "alert", "dollar", "star", "percent", "heart", "sparkle"],
+  "at": [12, 5.25]
+}

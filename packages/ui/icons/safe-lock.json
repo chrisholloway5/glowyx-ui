@@ -1,0 +1,14 @@
+{
+  "id": "safe-lock",
+  "title": "Safe with lock",
+  "category": "security",
+  "tags": [
+    "private strongbox",
+    "locked strongbox",
+    "protected strongbox",
+    "secure strongbox",
+    "private vault",
+    "locked vault"
+  ],
+  "shapes": [{ "part": "safe" }, { "part": "badge-lock" }]
+}

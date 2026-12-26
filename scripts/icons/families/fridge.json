@@ -1,0 +1,9 @@
+{
+  "id": "fridge",
+  "title": "Fridge",
+  "category": "appliances",
+  "names": ["refrigerator", "fridge"],
+  "shapes": [{ "part": "fridge-blank" }],
+  "badges": ["plus", "check", "x", "alert", "list", "cog", "down", "clock", "up", "wifi", "minus"],
+  "inside": [12, 14.25]
+}

@@ -8,15 +8,15 @@ import { type Screen, screens } from "./block-screens";
 import { dressFrame } from "./theme/apply";
 import { useWidth } from "./use-width";
 
-/** Holds the templates in it to a number of live ones of their own. Without it a page has up to six. */
+/** Holds the sections in it to a number of live ones of their own. Without it a page has up to six. */
 export function LiveFrames({ most, children }: { most: number; children: ReactNode }) {
   const [cards] = useState(() => new LiveCards(most));
   return <LiveContext value={cards}>{children}</LiveContext>;
 }
 
-// Physical sides: left-0. The template shrinks towards its top left corner, whichever way the page reads.
+// Physical sides: left-0. The section shrinks towards its top left corner, whichever way the page reads.
 
-/** The template itself, drawn as small as its box. */
+/** The section itself, drawn as small as its box. */
 function LiveFrame({ id, screen, onLoad }: { id: string; screen: Screen; onLoad: () => void }) {
   const [box, room] = useWidth<HTMLDivElement>();
   const [loaded, setLoaded] = useState(false);
@@ -51,8 +51,8 @@ const shape = {
 };
 
 /**
- * A template on a small screen: its picture, and over that the template itself while its card is one
- * of those nearest to the middle of the window (site/block-live.ts). It stands beside the template's
+ * A section on a small screen: its picture, and over that the section itself while its card is one
+ * of those nearest to the middle of the window (site/block-live.ts). It stands beside the section's
  * name, so it says nothing of its own, and neither Tab nor a screen reader goes into it.
  */
 export function BlockThumbnail({

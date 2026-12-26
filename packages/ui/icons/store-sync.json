@@ -1,0 +1,14 @@
+{
+  "id": "store-sync",
+  "title": "Store with round arrow",
+  "category": "commerce",
+  "tags": [
+    "refresh shop",
+    "sync shop",
+    "update shop",
+    "renew shop",
+    "refresh storefront",
+    "sync storefront"
+  ],
+  "shapes": [{ "part": "store-beside" }, { "part": "badge-sync" }]
+}

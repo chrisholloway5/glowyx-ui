@@ -1,0 +1,14 @@
+{
+  "id": "sim-card-x",
+  "title": "SIM card with cross",
+  "category": "calls",
+  "tags": [
+    "delete sim",
+    "cancel sim",
+    "sim failed",
+    "close sim",
+    "delete mobile plan",
+    "cancel mobile plan"
+  ],
+  "shapes": [{ "part": "sim-card-beside" }, { "part": "badge-cross" }]
+}

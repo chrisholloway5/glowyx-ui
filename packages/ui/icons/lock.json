@@ -2,6 +2,6 @@
   "id": "lock",
   "title": "Padlock",
   "category": "security",
-  "tags": ["locked", "private", "password", "secure"],
+  "tags": ["locked", "private", "password", "secure", "access"],
   "shapes": [{ "part": "lock" }]
 }

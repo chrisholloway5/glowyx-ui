@@ -1,7 +1,7 @@
 {
   "id": "server-off",
   "title": "Server off",
-  "category": "data",
+  "category": "cloud",
   "tags": ["offline", "outage", "down", "maintenance"],
   "shapes": [
     {

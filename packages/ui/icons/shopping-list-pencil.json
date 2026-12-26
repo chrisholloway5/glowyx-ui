@@ -1,0 +1,15 @@
+{
+  "id": "shopping-list-pencil",
+  "title": "Shopping list edit",
+  "category": "commerce",
+  "tags": [
+    "edit shopping list",
+    "change shopping list",
+    "rename shopping list",
+    "write shopping list",
+    "edit groceries",
+    "change groceries"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "shopping-list" }, { "part": "badge-pencil" }]
+}

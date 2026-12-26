@@ -1,0 +1,14 @@
+{
+  "id": "file-list",
+  "title": "File with list",
+  "category": "files",
+  "tags": [
+    "document list",
+    "document contents",
+    "all document",
+    "document index",
+    "page list",
+    "page contents"
+  ],
+  "shapes": [{ "part": "file" }, { "part": "badge-list" }]
+}

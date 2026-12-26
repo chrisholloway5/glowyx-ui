@@ -1,0 +1,11 @@
+{
+  "id": "phone-record",
+  "title": "Record a call",
+  "category": "calls",
+  "tags": ["record conversation", "dictate", "quality", "dot"],
+  "shapes": [
+    { "part": "phone" },
+    { "role": "line", "circle": [18, 6, 3.75] },
+    { "role": "dot", "circle": [18, 6, 1.25] }
+  ]
+}

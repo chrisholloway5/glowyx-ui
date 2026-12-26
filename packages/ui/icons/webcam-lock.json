@@ -1,0 +1,14 @@
+{
+  "id": "webcam-lock",
+  "title": "Webcam with lock",
+  "category": "video",
+  "tags": [
+    "private webcam",
+    "locked webcam",
+    "protected webcam",
+    "secure webcam",
+    "private video call",
+    "locked video call"
+  ],
+  "shapes": [{ "part": "webcam" }, { "part": "badge-lock" }]
+}

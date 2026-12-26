@@ -1,7 +1,7 @@
 {
   "id": "hand-clap",
   "title": "Clapping hands",
-  "category": "people",
+  "category": "gestures",
   "tags": ["applause", "bravo", "congratulations", "praise"],
   "shapes": [
     {

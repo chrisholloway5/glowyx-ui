@@ -1,0 +1,15 @@
+{
+  "id": "cart-info",
+  "title": "Cart with info",
+  "category": "commerce",
+  "tags": [
+    "about basket",
+    "basket details",
+    "basket information",
+    "more about basket",
+    "about shopping",
+    "shopping details"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "cart" }, { "part": "badge-info" }]
+}

@@ -259,7 +259,7 @@ export const DatePresets = forwardRef<HTMLDivElement, DatePresetsProps>(function
             "relative min-w-0 max-w-full",
             orientation === "horizontal"
               ? "flex gap-2 max-sm:overflow-x-auto max-sm:[scrollbar-width:none] sm:flex-wrap max-sm:[&::-webkit-scrollbar]:hidden"
-              : cn("grid gap-0.5", columns === 2 ? "grid-cols-2" : "grid-cols-1"),
+              : cn("grid content-start gap-0.5", columns === 2 ? "grid-cols-2" : "grid-cols-1"),
           ),
           className,
         )}

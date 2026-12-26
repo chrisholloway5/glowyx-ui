@@ -1,0 +1,14 @@
+{
+  "id": "bookmark-lock",
+  "title": "Bookmark with lock",
+  "category": "favorites",
+  "tags": [
+    "private saved item",
+    "locked saved item",
+    "protected saved item",
+    "secure saved item",
+    "private reading list",
+    "locked reading list"
+  ],
+  "shapes": [{ "part": "bookmark" }, { "part": "badge-lock", "inside": true, "move": [-6.75, -9] }]
+}

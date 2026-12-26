@@ -1,0 +1,14 @@
+{
+  "id": "webcam-question",
+  "title": "Webcam with question mark",
+  "category": "video",
+  "tags": [
+    "webcam help",
+    "unknown webcam",
+    "webcam missing",
+    "which webcam",
+    "video call help",
+    "unknown video call"
+  ],
+  "shapes": [{ "part": "webcam" }, { "part": "badge-question" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "blood-drop-minus",
+  "title": "Blood drop with minus",
+  "category": "medicine",
+  "tags": [
+    "remove blood",
+    "take away blood",
+    "fewer blood",
+    "less blood",
+    "remove donation",
+    "take away donation"
+  ],
+  "shapes": [{ "part": "blood-drop" }, { "part": "badge-minus" }]
+}

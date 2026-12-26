@@ -1,0 +1,17 @@
+{
+  "id": "phone-globe",
+  "title": "International call",
+  "category": "calls",
+  "tags": [
+    "call online",
+    "public call",
+    "world call",
+    "call language",
+    "telephone online",
+    "public telephone"
+  ],
+  "shapes": [
+    { "part": "phone" },
+    { "part": "badge-globe", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

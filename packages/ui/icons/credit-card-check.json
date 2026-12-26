@@ -1,7 +1,7 @@
 {
   "id": "credit-card-check",
   "title": "Credit card with check",
-  "category": "commerce",
+  "category": "payments",
   "tags": ["payment accepted", "paid", "card valid", "payment successful"],
   "shapes": [
     {

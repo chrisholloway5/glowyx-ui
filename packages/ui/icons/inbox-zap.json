@@ -1,0 +1,14 @@
+{
+  "id": "inbox-zap",
+  "title": "Inbox with bolt",
+  "category": "mail",
+  "tags": [
+    "fast inbox",
+    "instant inbox",
+    "inbox power",
+    "inbox automation",
+    "fast incoming mail",
+    "instant incoming mail"
+  ],
+  "shapes": [{ "part": "inbox" }, { "part": "badge-bolt" }]
+}

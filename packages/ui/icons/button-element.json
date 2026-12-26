@@ -1,0 +1,11 @@
+{
+  "id": "button-element",
+  "title": "Button",
+  "category": "interface",
+  "tags": ["click", "call to action", "press", "form"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 3.75, 19.5, 10.5, 3] },
+    { "role": "cut", "line": [6.75, 8.25, 14.25, 8.25] },
+    { "part": "cursor-mini" }
+  ]
+}

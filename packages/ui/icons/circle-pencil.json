@@ -1,0 +1,17 @@
+{
+  "id": "circle-pencil",
+  "title": "Circle edit",
+  "category": "shapes",
+  "tags": [
+    "edit round",
+    "change round",
+    "rename round",
+    "write round",
+    "edit circle",
+    "change circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-pencil", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

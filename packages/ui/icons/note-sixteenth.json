@@ -1,0 +1,12 @@
+{
+  "id": "note-sixteenth",
+  "title": "Sixteenth notes",
+  "category": "music",
+  "tags": ["music note", "fast", "melody", "beam"],
+  "shapes": [
+    { "role": "dot", "ellipse": [8.25, 18.5, 3.75, 3] },
+    { "role": "line", "line": [12, 2.25, 12, 18.5] },
+    { "role": "line", "path": "M12 2.25c1 3 5.25 3 5.25 7.5" },
+    { "role": "line", "path": "M12 8.25c1 3 5.25 3 5.25 7.5" }
+  ]
+}

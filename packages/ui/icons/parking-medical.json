@@ -1,0 +1,14 @@
+{
+  "id": "parking-medical",
+  "title": "Parking with medical cross",
+  "category": "roads",
+  "tags": [
+    "medical parking lot",
+    "health parking lot",
+    "parking lot for patients",
+    "emergency parking lot",
+    "medical car park",
+    "health car park"
+  ],
+  "shapes": [{ "part": "parking" }, { "part": "badge-medical" }]
+}

@@ -277,4 +277,12 @@ export default {
     "A real table with a caption that says the unit, and heads for its rows and columns. The box around it can be reached with Tab while it scrolls. The chosen row says “Your size” in words. A fraction is read as “37 and a half”, a range as “88 to 95”, and an empty cell as “Not given”. The finder's answer is read once people stop typing.",
   motion:
     "The mark of the unit slides to the other one, as in Segmented Control. With reduced motion it is there at once.",
+  variables: [
+    {
+      name: "--glowyx-size-guide-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner of the field with the answer, and of a size on a narrow screen.",
+    },
+  ],
 } as const satisfies Item;

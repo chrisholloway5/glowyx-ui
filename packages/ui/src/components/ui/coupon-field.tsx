@@ -133,7 +133,7 @@ export const CouponFieldChip = forwardRef<HTMLDivElement, CouponFieldChipProps>(
             <span
               data-slot="coupon-field-chip-pill"
               className={cn(
-                "inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-2xl border border-input border-dashed ps-2.5 text-[0.8125rem] leading-5",
+                "inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-(--glowyx-coupon-field-radius,--theme(--radius-2xl)) border border-input border-dashed ps-2.5 text-[0.8125rem] leading-5",
                 size === "sm" ? "min-h-7 py-px" : "min-h-8 py-[3px]",
                 removable ? "pe-1" : "pe-3",
                 isRefused && "border-destructive",

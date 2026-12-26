@@ -1,0 +1,13 @@
+{
+  "id": "proof-stet",
+  "title": "Let it stand mark",
+  "category": "text",
+  "tags": ["undo a correction", "proofreading", "correction", "editor", "manuscript"],
+  "shapes": [
+    { "role": "line", "letters": ["ABC", 12, 5.25, 7.5] },
+    {
+      "role": "dot",
+      "path": "M2.5 17.5a1.25 1.25 0 1 1 2.5 0a1.25 1.25 0 1 1-2.5 0zM8 17.5a1.25 1.25 0 1 1 2.5 0a1.25 1.25 0 1 1-2.5 0zM13.5 17.5a1.25 1.25 0 1 1 2.5 0a1.25 1.25 0 1 1-2.5 0zM19 17.5a1.25 1.25 0 1 1 2.5 0a1.25 1.25 0 1 1-2.5 0z"
+    }
+  ]
+}

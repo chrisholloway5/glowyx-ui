@@ -407,4 +407,22 @@ export default {
     "A real button opens the dialog. The dropzone is an extra for the pointer and no stop of its own. All of it is a group with the name of its FieldLabel, or the aria-label you give it. The button is described by the rules, so they are heard before choosing. What was added, refused, uploaded or failed is said once, and progress isn't read out step by step. When a file is removed, the focus goes to the next one, and at last to the button. A form that lacks a file moves the focus to the button.",
   motion:
     "The dropzone changes its colours in 150 ms. A bar without a number runs along its file, and with reduced motion it stands there in stripes.",
+  variables: [
+    {
+      name: "--glowyx-file-upload-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner of the area for files, and of each file below it.",
+    },
+    {
+      name: "--glowyx-file-upload-pad",
+      default: "1.5rem",
+      description: "The space inside the area for files.",
+    },
+    {
+      name: "--glowyx-file-upload-gap",
+      default: "0.5rem",
+      description: "The space between two files.",
+    },
+  ],
 } as const satisfies Item;

@@ -1,0 +1,14 @@
+{
+  "id": "cash-register-x",
+  "title": "Cash register with cross",
+  "category": "payments",
+  "tags": [
+    "delete checkout",
+    "cancel checkout",
+    "checkout failed",
+    "close checkout",
+    "delete till",
+    "cancel till"
+  ],
+  "shapes": [{ "part": "cash-register" }, { "part": "badge-cross" }]
+}

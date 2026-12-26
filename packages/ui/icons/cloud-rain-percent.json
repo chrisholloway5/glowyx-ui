@@ -1,0 +1,14 @@
+{
+  "id": "cloud-rain-percent",
+  "title": "Rain cloud with percent sign",
+  "category": "weather",
+  "tags": [
+    "rain discount",
+    "rain rate",
+    "rain offer",
+    "rain sale",
+    "shower discount",
+    "shower rate"
+  ],
+  "shapes": [{ "part": "cloud-rain" }, { "part": "badge-percent" }]
+}

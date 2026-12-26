@@ -1,0 +1,14 @@
+{
+  "id": "traffic-light-search",
+  "title": "Traffic light search",
+  "category": "roads",
+  "tags": [
+    "find traffic light",
+    "look for traffic light",
+    "browse traffic light",
+    "traffic light lookup",
+    "find signal",
+    "look for signal"
+  ],
+  "shapes": [{ "part": "traffic-light-beside" }, { "part": "badge-search" }]
+}

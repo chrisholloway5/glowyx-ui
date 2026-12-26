@@ -1,0 +1,14 @@
+{
+  "id": "presentation-clock",
+  "title": "Presentation with clock",
+  "category": "work",
+  "tags": [
+    "slides history",
+    "recent slides",
+    "scheduled slides",
+    "slides time",
+    "pitch history",
+    "recent pitch"
+  ],
+  "shapes": [{ "part": "board" }, { "part": "badge-clock", "inside": true, "move": [-6.75, -9] }]
+}

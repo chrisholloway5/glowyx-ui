@@ -1,0 +1,14 @@
+{
+  "id": "baby-check",
+  "title": "Baby with check",
+  "category": "people",
+  "tags": [
+    "baby done",
+    "approved baby",
+    "confirmed baby",
+    "baby complete",
+    "infant done",
+    "approved infant"
+  ],
+  "shapes": [{ "part": "baby-beside" }, { "part": "badge-check" }]
+}

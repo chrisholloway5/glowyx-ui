@@ -1,0 +1,28 @@
+{
+  "id": "zebra-crossing",
+  "title": "Zebra crossing",
+  "category": "roads",
+  "tags": ["pedestrian", "stripes", "street", "walk"],
+  "shapes": [
+    {
+      "role": "dot",
+      "points": [[5.75, 5.25], [7.25, 5.25], [4.5, 18.75], [1.5, 18.75]],
+      "close": true
+    },
+    {
+      "role": "dot",
+      "points": [[9.5, 5.25], [11, 5.25], [10.5, 18.75], [7.5, 18.75]],
+      "close": true
+    },
+    {
+      "role": "dot",
+      "points": [[13, 5.25], [14.5, 5.25], [16.5, 18.75], [13.5, 18.75]],
+      "close": true
+    },
+    {
+      "role": "dot",
+      "points": [[16.75, 5.25], [18.25, 5.25], [22.5, 18.75], [19.5, 18.75]],
+      "close": true
+    }
+  ]
+}

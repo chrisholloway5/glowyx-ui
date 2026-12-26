@@ -1,0 +1,15 @@
+{
+  "id": "tolerance-flatness",
+  "title": "Flatness",
+  "category": "manufacturing",
+  "tags": ["even surface", "technical drawing", "tolerance", "measurement", "engineering"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 5.25, 19.5, 13.5, 1.5] },
+    { "role": "cut", "line": [15.75, 5.25, 15.75, 18.75] },
+    {
+      "role": "cut",
+      "points": [[7.5, 9.75], [12.75, 9.75], [10.5, 14.25], [5.25, 14.25]],
+      "close": true
+    }
+  ]
+}

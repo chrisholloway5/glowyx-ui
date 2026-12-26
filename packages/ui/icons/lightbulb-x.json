@@ -1,0 +1,14 @@
+{
+  "id": "lightbulb-x",
+  "title": "Light bulb with cross",
+  "category": "business",
+  "tags": [
+    "delete idea",
+    "cancel idea",
+    "idea failed",
+    "close idea",
+    "delete suggestion",
+    "cancel suggestion"
+  ],
+  "shapes": [{ "part": "lightbulb" }, { "part": "badge-cross" }]
+}

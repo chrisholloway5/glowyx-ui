@@ -1,0 +1,15 @@
+{
+  "id": "piggy-bank-x",
+  "title": "Piggy bank with cross",
+  "category": "payments",
+  "tags": [
+    "delete savings",
+    "cancel savings",
+    "savings failed",
+    "close savings",
+    "delete money box",
+    "cancel money box"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "piggy-bank", "flip": "x" }, { "part": "badge-cross" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "bomb-minus",
+  "title": "Bomb with minus",
+  "category": "games",
+  "tags": [
+    "remove bomb",
+    "take away bomb",
+    "fewer bomb",
+    "less bomb",
+    "remove explosion",
+    "take away explosion"
+  ],
+  "shapes": [{ "part": "bomb" }, { "part": "badge-minus" }]
+}

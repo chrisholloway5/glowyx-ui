@@ -1,0 +1,14 @@
+{
+  "id": "target-zap",
+  "title": "Target with bolt",
+  "category": "charts",
+  "tags": [
+    "fast goal",
+    "instant goal",
+    "goal power",
+    "goal automation",
+    "fast objective",
+    "instant objective"
+  ],
+  "shapes": [{ "part": "target" }, { "part": "badge-bolt" }]
+}

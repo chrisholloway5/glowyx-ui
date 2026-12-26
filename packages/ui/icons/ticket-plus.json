@@ -1,0 +1,17 @@
+{
+  "id": "ticket-plus",
+  "title": "Ticket with plus",
+  "category": "travel",
+  "tags": [
+    "add ticket",
+    "new ticket",
+    "create ticket",
+    "extra ticket",
+    "add admission",
+    "new admission"
+  ],
+  "shapes": [
+    { "part": "ticket-stub" },
+    { "part": "badge-plus", "inside": true, "move": [-6, -6.75] }
+  ]
+}

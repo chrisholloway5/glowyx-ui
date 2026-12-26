@@ -1,0 +1,21 @@
+{
+  "id": "seat-check",
+  "title": "Seat with check",
+  "category": "travel",
+  "tags": [
+    "event seat",
+    "seat done",
+    "approved seat",
+    "confirmed seat",
+    "seat complete",
+    "place to sit done",
+    "reserve",
+    "theatre",
+    "row"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "seat" },
+    { "part": "badge-check", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

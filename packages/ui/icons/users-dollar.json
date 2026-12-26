@@ -1,0 +1,21 @@
+{
+  "id": "users-dollar",
+  "title": "Users with dollar sign",
+  "category": "people",
+  "tags": [
+    "crowdfunding",
+    "people price",
+    "people cost",
+    "paid people",
+    "people payment",
+    "team price",
+    "backers",
+    "raise money",
+    "campaign"
+  ],
+  "shapes": [
+    { "part": "user-beside", "move": [6, 0] },
+    { "part": "user-beside", "clear": 1.5 },
+    { "part": "badge-dollar" }
+  ]
+}

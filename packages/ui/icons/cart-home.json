@@ -1,0 +1,15 @@
+{
+  "id": "cart-home",
+  "title": "Cart with house",
+  "category": "commerce",
+  "tags": [
+    "home basket",
+    "basket at home",
+    "household basket",
+    "house basket",
+    "home shopping",
+    "shopping at home"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "cart" }, { "part": "badge-home" }]
+}

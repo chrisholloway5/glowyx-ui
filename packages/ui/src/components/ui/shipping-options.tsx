@@ -218,7 +218,7 @@ function optionsIn(children: ReactNode): (ShippingOptionOwnProps | null)[] {
   });
 }
 
-const lists = { cards: "gap-3", rows: "gap-0" };
+const lists = { cards: "gap-(--glowyx-shipping-options-gap,--spacing(3))", rows: "gap-0" };
 
 /**
  * How an order gets to people: each way with the day it arrives, first, and what it costs. The options

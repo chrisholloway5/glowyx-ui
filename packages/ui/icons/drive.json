@@ -1,8 +1,8 @@
 {
   "id": "drive",
   "title": "Drive",
-  "category": "files",
-  "tags": ["hard disk", "storage", "disk space", "volume"],
+  "category": "hardware",
+  "tags": ["hard disk", "storage", "disk space", "volume", "hard drive", "disk"],
   "shapes": [
     {
       "role": "body",
@@ -17,13 +17,7 @@
       "r": 3,
       "close": true
     },
-    {
-      "role": "cut",
-      "line": [2.25, 12.75, 21.75, 12.75]
-    },
-    {
-      "role": "dot",
-      "circle": [17.25, 15.75, 1]
-    }
+    { "role": "cut", "line": [2.25, 12.75, 21.75, 12.75] },
+    { "role": "dot", "circle": [17.25, 15.75, 1] }
   ]
 }

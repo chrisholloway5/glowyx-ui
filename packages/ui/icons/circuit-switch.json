@@ -1,0 +1,13 @@
+{
+  "id": "circuit-switch",
+  "title": "Open switch",
+  "category": "electronics",
+  "tags": ["open contact", "schematic", "circuit symbol", "on off"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 15.75, 4.5, 15.75] },
+    { "role": "line", "line": [19.5, 15.75, 21.75, 15.75] },
+    { "role": "line", "circle": [6.75, 15.75, 2.25] },
+    { "role": "line", "circle": [17.25, 15.75, 2.25] },
+    { "role": "line", "line": [8.25, 14.25, 16.5, 6] }
+  ]
+}

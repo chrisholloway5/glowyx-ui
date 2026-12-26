@@ -1,0 +1,14 @@
+{
+  "id": "laptop-camera",
+  "title": "Laptop with camera",
+  "category": "devices",
+  "tags": [
+    "photo of notebook computer",
+    "notebook computer picture",
+    "scan notebook computer",
+    "notebook computer snapshot",
+    "photo of computer",
+    "computer picture"
+  ],
+  "shapes": [{ "part": "laptop" }, { "part": "badge-camera", "inside": true, "move": [-6.75, -9] }]
+}

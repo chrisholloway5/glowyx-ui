@@ -1,0 +1,14 @@
+{
+  "id": "database-down",
+  "title": "Database with arrow down",
+  "category": "data",
+  "tags": [
+    "download records",
+    "records down",
+    "save records",
+    "lower records",
+    "download storage",
+    "storage down"
+  ],
+  "shapes": [{ "part": "database" }, { "part": "badge-arrow-down" }]
+}

@@ -299,7 +299,7 @@ export const CircularProgress = forwardRef<HTMLElement, CircularProgressProps>(
               toneRing[tone],
               // One cell for the ring and the middle, and the label below. The ring inherits the width,
               // also one of the caller's, and a wide label takes more room without widening the ring.
-              "inline-grid min-w-fit max-w-full shrink-0 items-center justify-items-center gap-y-2 align-middle [&>*]:[grid-area:1/1]",
+              "inline-grid min-w-fit max-w-full shrink-0 content-center items-center justify-items-center gap-y-2 align-middle [&>*]:[grid-area:1/1]",
               "[&>[data-slot=circular-progress-label]]:[grid-area:2/1]",
               small
                 ? "[&>:not([data-slot=circular-progress-ring],[data-slot=circular-progress-label],[role=presentation])]:hidden"

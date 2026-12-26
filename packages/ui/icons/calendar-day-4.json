@@ -1,0 +1,7 @@
+{
+  "id": "calendar-day-4",
+  "title": "4th of the month",
+  "category": "time",
+  "tags": ["4", "day 4", "date 4", "4th day"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["4", 12, 12.75] }]
+}

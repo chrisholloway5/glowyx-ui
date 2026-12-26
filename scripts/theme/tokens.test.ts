@@ -241,16 +241,24 @@ describe("the variables in the sources", () => {
 
   it("have no name that a component gives a value for itself, which would hide the theme's", () => {
     // The core's are set on purpose: a tone gives the buttons in it another --ring.
-    const roles = groups.filter(({ id }) => id !== "core").flatMap(({ tokens }) => tokens);
+    const roles = [
+      ...groups.filter(({ id }) => id !== "core"),
+      ...componentGroups(library.items),
+    ].flatMap(({ tokens }) => tokens);
     const known = new Set(roles.map(({ name }) => name));
+    // A prop of the same meaning says it for one of them.
+    for (const name of ["aurora-blur", "gradient-text-duration", "media-text-panel"])
+      known.delete(`glowyx-${name}`);
     // A field whose own `variant` says how it looks takes back what a `fields-…` class of the page says.
     const takenBack = (path: string, name: string) =>
       path.endsWith("lib/field-variants.ts") && name.startsWith("glowyx-fields-");
     const taken = library.sources.flatMap((path) =>
       Array.from(
         // `initial` gives nothing: it takes the role back to what it derives from the colours there.
-        codeOf(path).matchAll(/(?<![\w-])--([\w-]+)["'`]?\]?\s*:(?!initial\b)/g),
-        ([, name = ""]) => name,
+        codeOf(path).matchAll(
+          /(?<![\w-])--([\w-]+)["'`]?\]?\s*:(?!initial\b)|setProperty\(\s*["'`]--([\w-]+)/g,
+        ),
+        ([, name = "", put = ""]) => name || put,
       )
         .filter((name) => known.has(name) && !takenBack(path, name))
         .map((name) => `${path}: --${name}`),

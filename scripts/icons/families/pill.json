@@ -1,0 +1,23 @@
+{
+  "id": "pill",
+  "title": "Pill",
+  "category": "medicine",
+  "names": ["medicine", "tablet"],
+  "shapes": [{ "part": "pill" }],
+  "badges": ["plus", "check", "x", "alert", "minus", "heart", "bell", "search", "ban", "clock"],
+  "own": {
+    "clock": {
+      "tags": [
+        "medicine time",
+        "medicine history",
+        "recent medicine",
+        "scheduled medicine",
+        "tablet history",
+        "dose reminder",
+        "pill",
+        "clock",
+        "schedule"
+      ]
+    }
+  }
+}

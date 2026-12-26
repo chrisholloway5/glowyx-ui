@@ -1,0 +1,18 @@
+{
+  "id": "users-off",
+  "title": "Users off",
+  "category": "people",
+  "tags": [
+    "no people",
+    "people disabled",
+    "turn off people",
+    "without people",
+    "no team",
+    "team disabled"
+  ],
+  "shapes": [
+    { "part": "user-beside", "move": [6, 0] },
+    { "part": "user-beside", "clear": 1.5 },
+    { "part": "slash" }
+  ]
+}

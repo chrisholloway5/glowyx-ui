@@ -1,0 +1,14 @@
+{
+  "id": "pill-ban",
+  "title": "Pill with stop sign",
+  "category": "medicine",
+  "tags": [
+    "blocked medicine",
+    "no medicine",
+    "forbidden medicine",
+    "not allowed medicine",
+    "blocked tablet",
+    "no tablet"
+  ],
+  "shapes": [{ "part": "pill" }, { "part": "badge-ban" }]
+}

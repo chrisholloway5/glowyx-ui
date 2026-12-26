@@ -1,0 +1,15 @@
+{
+  "id": "key-undo",
+  "title": "Key with arrow back",
+  "category": "security",
+  "tags": [
+    "restore access key",
+    "undo access key",
+    "return access key",
+    "revert access key",
+    "restore credential",
+    "undo credential"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "key-beside" }, { "part": "badge-undo" }]
+}

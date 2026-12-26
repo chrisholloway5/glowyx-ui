@@ -1,0 +1,7 @@
+{
+  "id": "language-el",
+  "title": "Greek",
+  "category": "letters",
+  "tags": ["el", "language", "greece", "cyprus", "ellinika"],
+  "shapes": [{ "part": "bubble-word" }, { "role": "cut", "letters": ["EL", 12, 7.5] }]
+}

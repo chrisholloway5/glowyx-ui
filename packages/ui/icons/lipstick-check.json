@@ -1,0 +1,14 @@
+{
+  "id": "lipstick-check",
+  "title": "Lipstick with check",
+  "category": "beauty",
+  "tags": [
+    "makeup done",
+    "approved makeup",
+    "confirmed makeup",
+    "makeup complete",
+    "cosmetics done",
+    "approved cosmetics"
+  ],
+  "shapes": [{ "part": "lipstick" }, { "part": "badge-check" }]
+}

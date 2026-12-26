@@ -1,0 +1,14 @@
+{
+  "id": "cloud-rain-clock",
+  "title": "Rain cloud with clock",
+  "category": "weather",
+  "tags": [
+    "rain history",
+    "recent rain",
+    "scheduled rain",
+    "rain time",
+    "shower history",
+    "recent shower"
+  ],
+  "shapes": [{ "part": "cloud-rain" }, { "part": "badge-clock" }]
+}

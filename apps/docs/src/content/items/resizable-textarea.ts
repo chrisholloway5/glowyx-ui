@@ -156,4 +156,12 @@ export default {
     "Label it like Textarea. The handle comes after the text in the tab order. It is a separator with a value: screen readers say its name, how many lines there are, and the limits. Nothing needs dragging. Its target is 24 px high, though only a short line shows. It also works while the field is read-only or disabled, since it changes how much people see and not what is written.",
   motion:
     "The handle's line changes its colour over 150 ms, at once with reduced motion. The height follows by whole lines without an animation.",
+  variables: [
+    {
+      name: "--glowyx-resizable-textarea-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-field, calc(var(--radius) * 0.875))",
+      description: "The corner.",
+    },
+  ],
 } as const satisfies Item;

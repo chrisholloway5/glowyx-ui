@@ -1,0 +1,10 @@
+{
+  "id": "zodiac-taurus",
+  "title": "Taurus",
+  "category": "space",
+  "tags": ["bull", "april", "star sign", "horoscope"],
+  "shapes": [
+    { "role": "line", "circle": [12, 15, 5.25] },
+    { "role": "line", "path": "M5.25 3.75c.75 3.75 3 6 6.75 6s6-2.25 6.75-6" }
+  ]
+}

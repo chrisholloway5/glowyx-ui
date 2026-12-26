@@ -1,0 +1,7 @@
+{
+  "id": "calendar-day-13",
+  "title": "13th of the month",
+  "category": "time",
+  "tags": ["13", "day 13", "date 13", "13th day"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["13", 12, 12.75] }]
+}

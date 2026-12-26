@@ -1,0 +1,17 @@
+{
+  "id": "droplet-clock",
+  "title": "Drop with clock",
+  "category": "weather",
+  "tags": [
+    "water history",
+    "recent water",
+    "scheduled water",
+    "water time",
+    "liquid history",
+    "recent liquid"
+  ],
+  "shapes": [
+    { "part": "droplet-blank" },
+    { "part": "badge-clock", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "map-pin-store",
+  "title": "Map pin with shop",
+  "category": "maps",
+  "tags": [
+    "shop location",
+    "store location",
+    "retail location",
+    "location pickup",
+    "shop place",
+    "store place"
+  ],
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-store", "inside": true, "scale": 1.25, "move": [-6.75, -8.25] }
+  ]
+}

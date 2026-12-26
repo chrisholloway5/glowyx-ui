@@ -1,0 +1,25 @@
+{
+  "id": "trash",
+  "title": "Trash",
+  "category": "interface",
+  "names": ["trash", "bin"],
+  "shapes": [{ "part": "bin" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "undo",
+    "up",
+    "clock",
+    "down",
+    "lock",
+    "user",
+    "sync",
+    "question",
+    "leaf",
+    "zap",
+    "flame"
+  ],
+  "inside": [12, 14.25]
+}

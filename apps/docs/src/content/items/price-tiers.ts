@@ -145,4 +145,11 @@ export default {
   accessibility:
     "A table with the heads Quantity, Price each and You save, or a list. The step a quantity is in ends with the hidden words applies to your quantity, and has a line at its start or a border besides the fill. Steps that can be pressed are a radio group, each read as 11 to 49, €9.00 each, Save 10%. The hint is said once the quantity has rested for a second.",
   motion: "The border and the fill of a step change over 150 ms, and at once with reduced motion.",
+  variables: [
+    {
+      name: "--glowyx-price-tiers-gap",
+      default: "0.5rem",
+      description: "The space between two steps.",
+    },
+  ],
 } as const satisfies Item;

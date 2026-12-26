@@ -1,0 +1,10 @@
+{
+  "id": "layout-header",
+  "title": "Layout with header",
+  "category": "layout",
+  "tags": ["top bar", "page", "template", "navigation"],
+  "shapes": [
+    { "role": "dot", "rect": [1.5, 3, 21, 4.5, 1.5] },
+    { "role": "body", "rect": [2.25, 9.75, 19.5, 10.5, 2.25] }
+  ]
+}

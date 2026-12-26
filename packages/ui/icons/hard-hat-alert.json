@@ -1,0 +1,14 @@
+{
+  "id": "hard-hat-alert",
+  "title": "Hard hat with alert",
+  "category": "construction",
+  "tags": [
+    "safety helmet warning",
+    "safety helmet problem",
+    "safety helmet error",
+    "check safety helmet",
+    "construction site warning",
+    "construction site problem"
+  ],
+  "shapes": [{ "part": "hard-hat" }, { "part": "badge-alert" }]
+}

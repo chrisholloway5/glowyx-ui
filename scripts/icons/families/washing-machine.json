@@ -1,0 +1,9 @@
+{
+  "id": "washing-machine",
+  "title": "Washing machine",
+  "category": "appliances",
+  "names": ["washer", "laundry"],
+  "shapes": [{ "part": "washing-machine-beside" }],
+  "badges": ["plus", "check", "x", "alert", "stop", "cog", "moon", "clock", "drop", "wifi", "zap"],
+  "corner": "top"
+}

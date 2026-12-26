@@ -1,0 +1,20 @@
+{
+  "id": "chart-error-bar",
+  "title": "Error bars",
+  "category": "charts",
+  "tags": ["uncertainty", "deviation", "confidence", "range"],
+  "shapes": [
+    { "role": "line", "line": [5.25, 5.25, 5.25, 17.25] },
+    { "role": "line", "line": [3, 5.25, 7.5, 5.25] },
+    { "role": "line", "line": [3, 17.25, 7.5, 17.25] },
+    { "role": "dot", "circle": [5.25, 12, 2] },
+    { "role": "line", "line": [12, 2.25, 12, 12.75] },
+    { "role": "line", "line": [9.75, 2.25, 14.25, 2.25] },
+    { "role": "line", "line": [9.75, 12.75, 14.25, 12.75] },
+    { "role": "dot", "circle": [12, 7.5, 2] },
+    { "role": "line", "line": [18.75, 9.75, 18.75, 21.75] },
+    { "role": "line", "line": [16.5, 9.75, 21, 9.75] },
+    { "role": "line", "line": [16.5, 21.75, 21, 21.75] },
+    { "role": "dot", "circle": [18.75, 16.5, 2] }
+  ]
+}

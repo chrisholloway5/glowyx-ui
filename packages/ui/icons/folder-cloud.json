@@ -1,0 +1,14 @@
+{
+  "id": "folder-cloud",
+  "title": "Folder with cloud",
+  "category": "files",
+  "tags": [
+    "directory in the cloud",
+    "cloud directory",
+    "hosted directory",
+    "directory backup",
+    "files in the cloud",
+    "cloud files"
+  ],
+  "shapes": [{ "part": "folder" }, { "part": "badge-cloud" }]
+}

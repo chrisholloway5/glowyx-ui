@@ -1,0 +1,14 @@
+{
+  "id": "charging-station-pin",
+  "title": "Charging station with map pin",
+  "category": "roads",
+  "tags": [
+    "ev charger location",
+    "ev charger place",
+    "nearby ev charger",
+    "track ev charger",
+    "charging point location",
+    "charging point place"
+  ],
+  "shapes": [{ "part": "charging-station" }, { "part": "badge-pin" }]
+}

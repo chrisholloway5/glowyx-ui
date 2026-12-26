@@ -1,0 +1,14 @@
+{
+  "id": "terminal-stop",
+  "title": "Terminal with stop",
+  "category": "development",
+  "tags": [
+    "stop command line",
+    "end command line",
+    "halt command line",
+    "command line ended",
+    "stop console",
+    "end console"
+  ],
+  "shapes": [{ "part": "terminal-beside" }, { "part": "badge-stop" }]
+}

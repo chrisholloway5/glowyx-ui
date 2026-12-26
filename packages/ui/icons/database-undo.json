@@ -1,0 +1,15 @@
+{
+  "id": "database-undo",
+  "title": "Database with arrow back",
+  "category": "data",
+  "tags": [
+    "restore records",
+    "undo records",
+    "return records",
+    "revert records",
+    "restore storage",
+    "undo storage"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "database" }, { "part": "badge-undo" }]
+}

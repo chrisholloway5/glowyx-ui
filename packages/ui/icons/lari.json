@@ -1,0 +1,12 @@
+{
+  "id": "lari",
+  "title": "Lari",
+  "category": "payments",
+  "tags": ["gel", "georgia", "money", "currency"],
+  "shapes": [
+    { "role": "line", "line": [5.25, 20.25, 18.75, 20.25] },
+    { "role": "line", "arc": [12, 12.75, 7.5, 90, 360] },
+    { "role": "line", "line": [9.75, 2.25, 9.75, 12.75] },
+    { "role": "line", "line": [14.25, 2.25, 14.25, 12.75] }
+  ]
+}

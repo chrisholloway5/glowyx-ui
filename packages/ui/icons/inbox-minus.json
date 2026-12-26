@@ -1,0 +1,14 @@
+{
+  "id": "inbox-minus",
+  "title": "Inbox with minus",
+  "category": "mail",
+  "tags": [
+    "remove inbox",
+    "take away inbox",
+    "fewer inbox",
+    "less inbox",
+    "remove incoming mail",
+    "take away incoming mail"
+  ],
+  "shapes": [{ "part": "inbox" }, { "part": "badge-minus" }]
+}

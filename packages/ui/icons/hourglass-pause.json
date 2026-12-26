@@ -1,0 +1,15 @@
+{
+  "id": "hourglass-pause",
+  "title": "Hourglass with pause",
+  "category": "time",
+  "tags": [
+    "pause waiting",
+    "waiting on hold",
+    "hold waiting",
+    "suspended waiting",
+    "pause time left",
+    "time left on hold"
+  ],
+  "shapes": [{ "part": "hourglass-beside" }, { "part": "badge-pause" }],
+  "allow": { "line": "the caps reach past the glass on both sides, and that shows in solid" }
+}

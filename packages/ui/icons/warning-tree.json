@@ -1,0 +1,10 @@
+{
+  "id": "warning-tree",
+  "title": "Falling branches",
+  "category": "status",
+  "tags": ["forest", "storm damage", "trees", "footpath"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "part": "badge-tree", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "id": "phone-plus",
   "title": "Phone with plus",
-  "category": "communication",
+  "category": "calls",
   "tags": ["add number", "new call", "add caller", "new contact number"],
   "shapes": [
     {

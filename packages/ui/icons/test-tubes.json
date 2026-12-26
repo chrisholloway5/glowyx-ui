@@ -1,0 +1,23 @@
+{
+  "id": "test-tubes",
+  "title": "Test tubes",
+  "category": "science",
+  "tags": ["lab", "rack", "samples", "chemistry"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[5.25, 3.75], [9.75, 3.75], [9.75, 20.25, 2.25], [5.25, 20.25, 2.25]],
+      "close": true
+    },
+    {
+      "role": "body",
+      "points": [[14.25, 3.75], [18.75, 3.75], [18.75, 20.25, 2.25], [14.25, 20.25, 2.25]],
+      "close": true
+    },
+    { "role": "line", "line": [2.25, 8.25, 5.25, 8.25] },
+    { "role": "line", "line": [9.75, 8.25, 14.25, 8.25] },
+    { "role": "line", "line": [18.75, 8.25, 21.75, 8.25] },
+    { "role": "cut", "line": [5.25, 14.25, 9.75, 14.25] },
+    { "role": "cut", "line": [14.25, 12.75, 18.75, 12.75] }
+  ]
+}

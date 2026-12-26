@@ -1,0 +1,10 @@
+{
+  "id": "number-circle-eight",
+  "title": "Eight in a circle",
+  "category": "letters",
+  "tags": ["8", "digit", "step", "badge"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "letters": ["8", 12, 8.25, 7.5] }
+  ]
+}

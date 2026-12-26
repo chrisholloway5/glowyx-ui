@@ -1,0 +1,11 @@
+{
+  "id": "chart-donut-half",
+  "title": "Half donut",
+  "category": "charts",
+  "tags": ["gauge", "progress", "share", "graph"],
+  "shapes": [
+    { "role": "body", "path": "M2.25 17.25a9.75 9.75 0 0 1 19.5 0h-5.25a4.5 4.5 0 0 0-9 0z" },
+    { "role": "cut", "line": [14.25, 13.25, 17, 8.75] },
+    { "role": "cut", "line": [9.75, 13.25, 7, 8.75] }
+  ]
+}

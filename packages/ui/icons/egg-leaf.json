@@ -1,0 +1,14 @@
+{
+  "id": "egg-leaf",
+  "title": "Egg with leaf",
+  "category": "food",
+  "tags": [
+    "green egg",
+    "eco egg",
+    "sustainable egg",
+    "natural egg",
+    "green protein",
+    "eco protein"
+  ],
+  "shapes": [{ "part": "egg" }, { "part": "badge-leaf" }]
+}

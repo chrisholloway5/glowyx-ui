@@ -1,11 +1,11 @@
 /**
- * The one table by hand of the templates: what kinds there are, which families each kind has, and the
+ * The one table by hand of the sections: what kinds there are, which families each kind has, and the
  * trades a family is made for. An entry names its family, and its trades where they differ.
  * It imports nothing but types, so scripts and client files may both read it.
  */
 import type { BlockItem } from "./item.ts";
 
-/** What a template can be made for. */
+/** What a section can be made for. */
 export const tradeTitles = {
   agency: "Agencies and studios",
   building: "Building and trades",
@@ -34,7 +34,7 @@ export const trades = Object.keys(tradeTitles) as readonly Trade[];
 
 interface Family {
   title: string;
-  /** Only where it holds for most of the family. A template's own `trades` win. */
+  /** Only where it holds for most of the family. A section's own `trades` win. */
   trades?: readonly Trade[];
 }
 
@@ -338,12 +338,12 @@ export const kindOf = (id: BlockFamily): BlockKind => kindOfFamily.get(id) as Bl
 export const familiesOf = (id: BlockKind): readonly BlockFamily[] =>
   Object.keys(table[id].families) as BlockFamily[];
 
-/** The trades a template is made for: its own, else its family's. */
+/** The trades a section is made for: its own, else its family's. */
 export const tradesOf = (item: Pick<BlockItem, "family" | "trades">): readonly Trade[] =>
   item.trades ?? (item.family && families.get(item.family)?.trades) ?? [];
 
 /**
- * What finds a template beside its title, the names people type first. Search and the gallery both
+ * What finds a section beside its title, the names people type first. Search and the gallery both
  * look here, so that they find the same.
  */
 export function templateWords(item: Pick<BlockItem, "keywords" | "family" | "trades">): string[] {

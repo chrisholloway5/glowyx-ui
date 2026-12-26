@@ -1,0 +1,14 @@
+{
+  "id": "ghost-x",
+  "title": "Ghost with cross",
+  "category": "games",
+  "tags": [
+    "delete ghost",
+    "cancel ghost",
+    "ghost failed",
+    "close ghost",
+    "delete spooky",
+    "cancel spooky"
+  ],
+  "shapes": [{ "part": "ghost" }, { "part": "badge-cross" }]
+}

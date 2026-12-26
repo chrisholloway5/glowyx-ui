@@ -1,0 +1,14 @@
+{
+  "id": "cloud-bell",
+  "title": "Cloud with bell",
+  "category": "cloud",
+  "tags": [
+    "hosting reminder",
+    "hosting notification",
+    "hosting alarm",
+    "notify about hosting",
+    "online storage reminder",
+    "online storage notification"
+  ],
+  "shapes": [{ "part": "cloud" }, { "part": "badge-bell" }]
+}

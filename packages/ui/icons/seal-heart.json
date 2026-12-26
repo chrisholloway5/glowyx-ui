@@ -1,0 +1,17 @@
+{
+  "id": "seal-heart",
+  "title": "Quality seal with heart",
+  "category": "shapes",
+  "tags": [
+    "loved quality seal",
+    "liked quality seal",
+    "quality seal wishlist",
+    "health quality seal",
+    "loved award badge",
+    "liked award badge"
+  ],
+  "shapes": [
+    { "part": "seal" },
+    { "part": "badge-heart", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

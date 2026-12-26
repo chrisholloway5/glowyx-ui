@@ -3,15 +3,5 @@
   "title": "User search",
   "category": "people",
   "tags": ["find people", "recruit", "look up member", "candidate"],
-  "shapes": [
-    {
-      "part": "user"
-    },
-    {
-      "part": "badge-search"
-    }
-  ],
-  "allow": {
-    "gap": "the shared magnifying glass badge keeps its own gap, 1.19 at the nearest point"
-  }
+  "shapes": [{ "part": "user" }, { "part": "badge-search" }]
 }

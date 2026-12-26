@@ -1,0 +1,14 @@
+{
+  "id": "image-bell",
+  "title": "Image with bell",
+  "category": "photography",
+  "tags": [
+    "photo reminder",
+    "photo notification",
+    "photo alarm",
+    "notify about photo",
+    "picture reminder",
+    "picture notification"
+  ],
+  "shapes": [{ "part": "image" }, { "part": "badge-bell" }]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "banknote-heart",
+  "title": "Banknote with heart",
+  "category": "payments",
+  "tags": ["loved cash", "liked cash", "cash wishlist", "health cash", "loved bill", "liked bill"],
+  "shapes": [{ "part": "banknote" }, { "part": "badge-heart" }]
+}

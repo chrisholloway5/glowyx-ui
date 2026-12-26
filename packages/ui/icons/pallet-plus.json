@@ -1,0 +1,10 @@
+{
+  "id": "pallet-plus",
+  "title": "Pallet with plus",
+  "category": "logistics",
+  "tags": ["add pallet", "new pallet", "create pallet", "extra pallet", "add load", "new load"],
+  "shapes": [
+    { "part": "pallet-beside" },
+    { "part": "badge-plus", "clear": 0, "move": [-1.5, -10.5] }
+  ]
+}

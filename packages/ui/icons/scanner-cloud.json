@@ -1,0 +1,14 @@
+{
+  "id": "scanner-cloud",
+  "title": "Scanner with cloud",
+  "category": "hardware",
+  "tags": [
+    "scanner in the cloud",
+    "cloud scanner",
+    "hosted scanner",
+    "scanner backup",
+    "scan in the cloud",
+    "cloud scan"
+  ],
+  "shapes": [{ "part": "scanner" }, { "part": "badge-cloud" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "safe-check",
+  "title": "Safe with check",
+  "category": "security",
+  "tags": [
+    "strongbox done",
+    "approved strongbox",
+    "confirmed strongbox",
+    "strongbox complete",
+    "vault done",
+    "approved vault"
+  ],
+  "shapes": [{ "part": "safe" }, { "part": "badge-check" }]
+}

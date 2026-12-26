@@ -1,0 +1,14 @@
+{
+  "id": "light-switch-check",
+  "title": "Light switch with check",
+  "category": "energy",
+  "tags": [
+    "light switch done",
+    "approved light switch",
+    "confirmed light switch",
+    "light switch complete",
+    "lighting done",
+    "approved lighting"
+  ],
+  "shapes": [{ "part": "light-switch-beside" }, { "part": "badge-check" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "safe-shield",
+  "title": "Safe with shield",
+  "category": "security",
+  "tags": [
+    "strongbox protection",
+    "safe strongbox",
+    "strongbox security",
+    "insured strongbox",
+    "vault protection",
+    "safe vault"
+  ],
+  "shapes": [{ "part": "safe" }, { "part": "badge-shield" }]
+}

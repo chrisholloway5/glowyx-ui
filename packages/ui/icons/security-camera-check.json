@@ -1,0 +1,14 @@
+{
+  "id": "security-camera-check",
+  "title": "Security camera with check",
+  "category": "security",
+  "tags": [
+    "surveillance camera done",
+    "approved surveillance camera",
+    "confirmed surveillance camera",
+    "surveillance camera complete",
+    "cctv done",
+    "approved cctv"
+  ],
+  "shapes": [{ "part": "security-camera" }, { "part": "badge-check" }]
+}

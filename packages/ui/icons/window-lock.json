@@ -1,0 +1,14 @@
+{
+  "id": "window-lock",
+  "title": "Window with lock",
+  "category": "interface",
+  "tags": [
+    "private browser window",
+    "locked browser window",
+    "protected browser window",
+    "secure browser window",
+    "private program",
+    "locked program"
+  ],
+  "shapes": [{ "part": "window" }, { "part": "badge-lock", "inside": true, "move": [-6.75, -4.5] }]
+}

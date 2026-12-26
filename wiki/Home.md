@@ -1,14 +1,14 @@
 # Welcome to the Glowyx UI wiki
 
-**Glowyx UI** is a free, open-source library of <!-- sync:components -->600 components<!-- /sync:components --> for React:
+**Glowyx UI** is a free, open-source library of <!-- sync:components -->620 components<!-- /sync:components --> for React:
 
 - **Everyday components:** buttons, form controls, date pickers, dialogs, menus, tabs and tables, and pieces for chats and shops. They have light and dark mode, and take your own colours.
 - **Charts:** <!-- sync:charts -->68 charts<!-- /sync:charts -->, from lines, bars and donuts to heatmaps and funnels, without a chart library.
-- **Effects:** <!-- sync:effects -->52 effects<!-- /sync:effects --> for text, backgrounds and cards that respect reduced-motion settings, and <!-- sync:animated-icons -->33 animated icons<!-- /sync:animated-icons -->.
+- **Effects:** <!-- sync:effects -->54 effects<!-- /sync:effects --> for text, backgrounds and cards that respect reduced-motion settings, and <!-- sync:animated-icons -->38 animated icons<!-- /sync:animated-icons -->.
 
-Beside them are <!-- sync:icons -->1,245 icons<!-- /sync:icons --> in five styles, <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->, and <!-- sync:fonts -->532 fonts<!-- /sync:fonts --> with the lines that load them.
+Beside them are <!-- sync:icons -->7,085 icons<!-- /sync:icons --> in five styles, <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->, and <!-- sync:fonts -->532 fonts<!-- /sync:fonts --> with the lines that load them.
 
-Counted in every variant, size and state you can ask for with props, the library has <!-- sync:looks -->28,007 components and variants<!-- /sync:looks -->.
+Counted in every variant, size and state you can ask for with props, the library has <!-- sync:looks -->28,955 components and variants<!-- /sync:looks -->.
 
 Every component can be used **two ways**:
 
@@ -27,7 +27,7 @@ Until 1.0, names and props may change between minor versions, such as 0.2 and 0.
 
 - [Docs](https://glowyx-ui.com/): a page for every component, with its code, its props and notes on accessibility
 - [Theme maker](https://glowyx-ui.com/theme/): a whole theme from one colour
-- [Component Catalogue](Component-Catalogue): every component, hook, template, theme and font on one page, with what it is
+- [Component Catalogue](Component-Catalogue): every component, hook, section, template, theme and font on one page, with what it is
 - [Roadmap](Roadmap): what each release holds, and what comes next
 - [FAQ](FAQ): how Glowyx UI compares with shadcn/ui and MUI, and other questions
 - [Design Principles](Design-Principles): the rules every component follows

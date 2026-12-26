@@ -1,0 +1,14 @@
+{
+  "id": "filter-sparkle",
+  "title": "Filter with spark",
+  "category": "interface",
+  "tags": [
+    "funnel with ai",
+    "generate funnel",
+    "smart funnel",
+    "magic funnel",
+    "filters with ai",
+    "generate filters"
+  ],
+  "shapes": [{ "part": "filter" }, { "part": "badge-sparkle" }]
+}

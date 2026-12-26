@@ -1,0 +1,11 @@
+{
+  "id": "sign-laser-beam",
+  "title": "Laser beam",
+  "category": "signs",
+  "tags": ["light", "safety sign", "warning", "danger", "attention"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "role": "dot", "star": [10, 13.75, 3.5, 1.25, 8], "r": 0.25 },
+    { "role": "cut", "line": [10, 13.75, 16.25, 13.75] }
+  ]
+}

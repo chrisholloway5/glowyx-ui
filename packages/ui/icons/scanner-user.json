@@ -1,0 +1,14 @@
+{
+  "id": "scanner-user",
+  "title": "Scanner with person",
+  "category": "hardware",
+  "tags": [
+    "my scanner",
+    "assigned scanner",
+    "scanner owner",
+    "personal scanner",
+    "my scan",
+    "assigned scan"
+  ],
+  "shapes": [{ "part": "scanner" }, { "part": "badge-user" }]
+}

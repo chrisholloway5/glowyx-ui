@@ -1,0 +1,23 @@
+{
+  "id": "shape-cuboid",
+  "title": "Cuboid",
+  "category": "shapes",
+  "tags": ["3d", "block", "geometry", "solid", "deployment node"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [2.25, 9.75],
+        [6.75, 5.25],
+        [21.75, 5.25],
+        [21.75, 14.25],
+        [17.25, 18.75],
+        [2.25, 18.75]
+      ],
+      "close": true,
+      "r": 1
+    },
+    { "role": "cut", "points": [[2.25, 9.75], [17.25, 9.75], [17.25, 18.75]] },
+    { "role": "cut", "line": [17.25, 9.75, 21.75, 5.25] }
+  ]
+}

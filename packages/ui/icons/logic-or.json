@@ -1,0 +1,15 @@
+{
+  "id": "logic-or",
+  "title": "OR gate",
+  "category": "electronics",
+  "tags": ["logic or", "boolean", "digital circuit", "schematic"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 8.25, 6.5, 8.25] },
+    { "role": "line", "line": [2.25, 15.75, 6.5, 15.75] },
+    {
+      "role": "body",
+      "path": "M5.25 5.25h3.75c4.5 0 7.75 3 9.25 6.75c-1.5 3.75-4.75 6.75-9.25 6.75h-3.75c2.25-4.25 2.25-9.25 0-13.5z"
+    },
+    { "role": "line", "line": [18.25, 12, 21.75, 12] }
+  ]
+}

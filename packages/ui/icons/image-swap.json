@@ -1,0 +1,14 @@
+{
+  "id": "image-swap",
+  "title": "Image with two arrows",
+  "category": "photography",
+  "tags": [
+    "transfer photo",
+    "exchange photo",
+    "swap photo",
+    "replace photo",
+    "transfer picture",
+    "exchange picture"
+  ],
+  "shapes": [{ "part": "image" }, { "part": "badge-swap" }]
+}

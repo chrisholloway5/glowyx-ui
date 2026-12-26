@@ -1,0 +1,17 @@
+{
+  "id": "circle-school",
+  "title": "Circle with graduation cap",
+  "category": "shapes",
+  "tags": [
+    "school round",
+    "student round",
+    "round course",
+    "learning round",
+    "school circle",
+    "student circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-school", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

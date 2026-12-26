@@ -1,0 +1,14 @@
+{
+  "id": "newspaper-sparkle",
+  "title": "Newspaper with spark",
+  "category": "education",
+  "tags": [
+    "news with ai",
+    "generate news",
+    "smart news",
+    "magic news",
+    "press with ai",
+    "generate press"
+  ],
+  "shapes": [{ "part": "newspaper" }, { "part": "badge-sparkle" }]
+}

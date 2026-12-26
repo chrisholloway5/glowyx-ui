@@ -1,0 +1,7 @@
+{
+  "id": "calendar-day-15",
+  "title": "15th of the month",
+  "category": "time",
+  "tags": ["15", "day 15", "date 15", "15th day"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["15", 12, 12.75] }]
+}

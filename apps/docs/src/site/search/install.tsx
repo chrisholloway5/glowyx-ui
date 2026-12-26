@@ -5,11 +5,11 @@ import { REGISTRY_URL } from "../../content/site";
 import { inManager, useManager } from "../package-manager";
 import type { Entry } from "./entries";
 
-/** What brings the piece of a row into somebody's app. A drawing and a page have nothing of the kind. */
+/** What brings the piece of a row into somebody's app. A drawing and a page have nothing of the kind, and a template is an app itself. */
 export function commandFor(entry: Entry | undefined): string | undefined {
   if (entry?.kind !== "hit") return;
   const { folder, row } = entry.hit;
-  if (folder === "icons" || folder === "pages") return;
+  if (folder === "icons" || folder === "pages" || folder === "templates") return;
   return `npx shadcn@latest add ${REGISTRY_URL}/${row[0]}.json`;
 }
 

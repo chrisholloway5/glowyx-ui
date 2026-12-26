@@ -1,0 +1,14 @@
+{
+  "id": "image-play",
+  "title": "Image with play",
+  "category": "photography",
+  "tags": [
+    "start photo",
+    "run photo",
+    "play photo",
+    "resume photo",
+    "start picture",
+    "run picture"
+  ],
+  "shapes": [{ "part": "image" }, { "part": "badge-play" }]
+}

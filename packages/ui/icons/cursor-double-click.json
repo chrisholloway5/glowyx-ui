@@ -1,0 +1,24 @@
+{
+  "id": "cursor-double-click",
+  "title": "Double click",
+  "category": "interface",
+  "tags": ["open", "press twice", "mouse", "desktop"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [9.5, 9.5],
+        [21, 13.5],
+        [17.25, 15.5],
+        [21.5, 19.75],
+        [19.75, 21.5],
+        [15.5, 17.25],
+        [13.5, 21]
+      ],
+      "r": 0.75,
+      "close": true
+    },
+    { "role": "line", "arc": [10.5, 10.5, 4.5, 160, 290] },
+    { "role": "line", "arc": [10.5, 10.5, 7.5, 155, 295] }
+  ]
+}

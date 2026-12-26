@@ -1,0 +1,14 @@
+{
+  "id": "target-flag",
+  "title": "Target with flag",
+  "category": "charts",
+  "tags": [
+    "report goal",
+    "mark goal",
+    "flagged goal",
+    "important goal",
+    "report objective",
+    "mark objective"
+  ],
+  "shapes": [{ "part": "target" }, { "part": "badge-flag" }]
+}

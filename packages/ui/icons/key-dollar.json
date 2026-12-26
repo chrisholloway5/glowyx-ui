@@ -1,0 +1,14 @@
+{
+  "id": "key-dollar",
+  "title": "Key with dollar sign",
+  "category": "security",
+  "tags": [
+    "access key price",
+    "access key cost",
+    "paid access key",
+    "access key payment",
+    "credential price",
+    "credential cost"
+  ],
+  "shapes": [{ "part": "key-beside" }, { "part": "badge-dollar" }]
+}

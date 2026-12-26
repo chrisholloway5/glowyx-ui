@@ -1,0 +1,17 @@
+{
+  "id": "fridge-list",
+  "title": "Fridge with list",
+  "category": "appliances",
+  "tags": [
+    "refrigerator list",
+    "refrigerator contents",
+    "all refrigerator",
+    "refrigerator index",
+    "fridge list",
+    "fridge contents"
+  ],
+  "shapes": [
+    { "part": "fridge-blank" },
+    { "part": "badge-list", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

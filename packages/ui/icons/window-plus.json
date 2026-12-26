@@ -1,7 +1,7 @@
 {
   "id": "window-plus",
   "title": "Window with plus",
-  "category": "layout",
+  "category": "interface",
   "tags": ["new window", "open app", "add tab", "launch window"],
   "shapes": [
     {

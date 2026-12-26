@@ -1,0 +1,11 @@
+{
+  "id": "element-tile",
+  "title": "Chemical element",
+  "category": "science",
+  "tags": ["symbol", "periodic table", "chemistry", "atomic number"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 16.5, 3] },
+    { "role": "cut", "letters": ["1", 7.5, 6.75] },
+    { "role": "cut", "letters": ["H", 14.25, 9.75, 7.5] }
+  ]
+}

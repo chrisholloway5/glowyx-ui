@@ -1,0 +1,10 @@
+{
+  "id": "warning-user",
+  "title": "Pedestrians crossing",
+  "category": "status",
+  "tags": ["people on the road", "walkers", "crosswalk", "slow down"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "part": "badge-user", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

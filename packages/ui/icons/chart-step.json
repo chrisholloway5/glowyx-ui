@@ -1,0 +1,26 @@
+{
+  "id": "chart-step",
+  "title": "Step chart",
+  "category": "charts",
+  "tags": ["staircase", "levels", "trend", "graph"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[3.75, 3.75], [3.75, 20.25], [20.25, 20.25]],
+      "r": 3,
+      "soft": true
+    },
+    {
+      "role": "line",
+      "points": [
+        [7.5, 15.75],
+        [11.25, 15.75],
+        [11.25, 11.25],
+        [15.75, 11.25],
+        [15.75, 6.75],
+        [20.25, 6.75]
+      ],
+      "r": 0.75
+    }
+  ]
+}

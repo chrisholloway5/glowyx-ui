@@ -229,4 +229,27 @@ export default {
     "An article named by its title, or an item of your list. It has one link, and the ring of its focus goes round the whole card. The name is a heading. The picture has an empty alt by default, as the name says it already, and the second view is never read. A button that shows on demand appears with the focus too, and always on touch. The skeleton is hidden from screen readers: set aria-busy on the list.",
   motion:
     "Under a mouse the picture grows by 3% in 300 ms, a frame warms towards the primary colour, and a second view fades in over 200 ms. With reduced motion nothing grows or fades: the views change at once.",
+  size: {
+    limit: 3_100,
+    why: "Three layouts and three looks for nine parts, and a second picture, a badge and a press that reach over the whole card.",
+  },
+  variables: [
+    {
+      name: "--glowyx-product-card-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner of the card, and of a picture that stands alone.",
+    },
+    {
+      name: "--glowyx-product-card-pad",
+      default: "1rem",
+      description:
+        "The space inside a card with a frame, and between a picture and the words beside it.",
+    },
+    {
+      name: "--glowyx-product-card-picture-size",
+      default: "7rem",
+      description: "How wide the picture beside the words is.",
+    },
+  ],
 } as const satisfies Item;

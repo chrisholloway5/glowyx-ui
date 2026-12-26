@@ -1,0 +1,17 @@
+{
+  "id": "dishwasher-x",
+  "title": "Dishwasher with cross",
+  "category": "appliances",
+  "tags": [
+    "delete dishwasher",
+    "cancel dishwasher",
+    "dishwasher failed",
+    "close dishwasher",
+    "delete dishes",
+    "cancel dishes"
+  ],
+  "shapes": [
+    { "part": "dishwasher-beside" },
+    { "part": "badge-cross", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

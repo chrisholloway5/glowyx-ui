@@ -1,0 +1,7 @@
+{
+  "id": "brain-pencil",
+  "title": "Brain edit",
+  "category": "ai",
+  "tags": ["edit brain", "change brain", "rename brain", "write brain", "edit mind", "change mind"],
+  "shapes": [{ "part": "brain" }, { "part": "badge-pencil" }]
+}

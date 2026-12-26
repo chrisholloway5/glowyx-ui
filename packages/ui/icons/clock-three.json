@@ -1,0 +1,10 @@
+{
+  "id": "clock-three",
+  "title": "Three o'clock",
+  "category": "time",
+  "tags": ["3 hours", "three am", "three pm", "hour", "3 o'clock"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "points": [[12, 5.25], [12, 12], [16.5, 12]], "r": 0 }
+  ]
+}

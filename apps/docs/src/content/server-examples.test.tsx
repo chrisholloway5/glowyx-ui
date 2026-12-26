@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { beforeAll, expect, it, vi } from "vitest";
 
 /**
- * In Next.js an example or a template without "use client" is a server component. What it hands to a
+ * In Next.js an example or a section without "use client" is a server component. What it hands to a
  * client component arrives changed: an element can be in a wrapper, and a client component is only a
  * reference. A piece that looks at its children has to find the same in them, or the browser draws
  * something else than the server did, and parts aren't known for what they are. A function doesn't

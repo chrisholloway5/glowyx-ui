@@ -1,0 +1,17 @@
+{
+  "id": "gift-card-heart",
+  "title": "Gift card with heart",
+  "category": "offers",
+  "tags": [
+    "loved gift card",
+    "liked gift card",
+    "gift card wishlist",
+    "health gift card",
+    "loved voucher",
+    "liked voucher"
+  ],
+  "shapes": [
+    { "part": "gift-card-blank" },
+    { "part": "badge-heart", "inside": true, "move": [-3.75, -4.5] }
+  ]
+}

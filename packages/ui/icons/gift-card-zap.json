@@ -1,0 +1,17 @@
+{
+  "id": "gift-card-zap",
+  "title": "Gift card with bolt",
+  "category": "offers",
+  "tags": [
+    "fast gift card",
+    "instant gift card",
+    "gift card power",
+    "gift card automation",
+    "fast voucher",
+    "instant voucher"
+  ],
+  "shapes": [
+    { "part": "gift-card-blank" },
+    { "part": "badge-bolt", "inside": true, "move": [-3.75, -4.5] }
+  ]
+}

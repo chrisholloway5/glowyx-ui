@@ -1,0 +1,10 @@
+{
+  "title": "Stopwatch with its hand high, for a badge",
+  "shapes": [
+    { "role": "body", "circle": [12, 13.5, 8.25] },
+    { "role": "line", "line": [12, 2.25, 12, 5.25] },
+    { "role": "line", "line": [9.75, 2.25, 14.25, 2.25] },
+    { "role": "line", "line": [17.75, 7.75, 19.5, 6] },
+    { "role": "dot", "path": "M11.25 8.5a.75 .75 0 0 1 1.5 0v2.25a1.5 1.5 0 1 1-1.5 0z" }
+  ]
+}

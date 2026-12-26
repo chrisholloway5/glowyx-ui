@@ -134,6 +134,13 @@ describe("rank", () => {
     expect(top(small, "pricing page")?.row[0]).toBe("pricing-plans");
   });
 
+  it("puts a full title first, where a word of it means a kind too", () => {
+    const named: Library = {
+      rows: { icons: [row("file", "File"), row("file-svg", "SVG file")] },
+    };
+    expect(rank(named, "svg file")[0]?.hits.map((hit) => hit.row[1])).toEqual(["SVG file", "File"]);
+  });
+
   it("works before the later files are there", () => {
     const early = { rows: small.rows };
     expect(top(early, "modal")?.row[1]).toBe("Dialog");
@@ -145,11 +152,9 @@ describe("rank", () => {
 const files = await searchFiles(items);
 const file = (name: string) => JSON.parse(files.get(`search/${name}.json`) as string);
 const library: Library = {
-  // With the drawings, also while they have no page yet.
-  rows: {
-    ...Object.fromEntries(folders.map((folder) => [folder, file(folder)])),
-    icons: drawingRows(),
-  } as Library["rows"],
+  rows: Object.fromEntries(
+    folders.map((folder) => [folder, folder === "icons" ? drawingRows() : file(folder)]),
+  ),
   texts: file("texts"),
   parts: file("parts"),
 };
@@ -186,16 +191,23 @@ describe("what people type", () => {
 describe("the search files", () => {
   makeReady(library);
 
-  it("find every page by its own title", () => {
-    const lost = folders.flatMap((folder) =>
-      (library.rows[folder] ?? [])
-        .filter(([, title]) => {
-          const group = rank(library, title).find((each) => each.folder === folder);
-          const best = group?.hits[0]?.score ?? 0;
-          return !group?.hits.some((hit) => hit.row[1] === title && hit.score === best);
-        })
-        .map(([id]) => id),
-    );
+  // In parts, each with a time of its own: every title is looked for among all pages.
+  const some = 2000;
+  const parts = folders.flatMap((folder) => {
+    const rows = library.rows[folder] ?? [];
+    return Array.from({ length: Math.ceil(rows.length / some) }, (_, index) => {
+      const from = index * some;
+      return { folder, from: from + 1, rows: rows.slice(from, from + some) };
+    });
+  });
+  it.each(parts)("find every page by its own title: $folder from $from on", ({ folder, rows }) => {
+    const lost = rows
+      .filter(([, title]) => {
+        const group = rank(library, title).find((each) => each.folder === folder);
+        const best = group?.hits[0]?.score ?? 0;
+        return !group?.hits.some((hit) => hit.row[1] === title && hit.score === best);
+      })
+      .map(([id]) => id);
     expect(lost).toEqual([]);
   });
 

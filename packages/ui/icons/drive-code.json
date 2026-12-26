@@ -1,0 +1,14 @@
+{
+  "id": "drive-code",
+  "title": "Drive with angle brackets",
+  "category": "hardware",
+  "tags": [
+    "hard drive code",
+    "hard drive source",
+    "embed hard drive",
+    "developer hard drive",
+    "disk code",
+    "disk source"
+  ],
+  "shapes": [{ "part": "drive-beside" }, { "part": "badge-code" }]
+}

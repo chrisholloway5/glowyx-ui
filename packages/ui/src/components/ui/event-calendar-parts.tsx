@@ -44,13 +44,12 @@ export function EventCalendarPiece({
 }: EventCalendarPieceProps) {
   const { events } = useEventCalendar();
   // One that is only being drawn or saved is no event of the app yet, so nobody can open it.
-  const isNew = !events.some(({ id }) => id === event.id);
+  const isNew = drag.isSaving(event) || !events.some(({ id }) => id === event.id);
   return (
     <EventCalendarEvent
       event={event}
       {...props}
       {...drag.getEventProps(event)}
-      {...(drag.isSaving(event) && { "data-pending": "" })}
       {...(isNew && { onClick: (press) => press.preventDefault() })}
     >
       {children}

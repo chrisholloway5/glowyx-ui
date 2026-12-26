@@ -1,0 +1,17 @@
+{
+  "id": "passport-alert",
+  "title": "Passport with alert",
+  "category": "travel",
+  "tags": [
+    "passport warning",
+    "passport problem",
+    "passport error",
+    "check passport",
+    "travel document warning",
+    "travel document problem"
+  ],
+  "shapes": [{ "part": "passport" }, { "part": "badge-alert" }],
+  "allow": {
+    "weight": "a passport is known by its globe, and the globe stays clear beside the badge at 16 px"
+  }
+}

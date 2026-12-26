@@ -1,0 +1,15 @@
+{
+  "id": "hourglass-zap",
+  "title": "Hourglass with bolt",
+  "category": "time",
+  "tags": [
+    "fast waiting",
+    "instant waiting",
+    "waiting power",
+    "waiting automation",
+    "fast time left",
+    "instant time left"
+  ],
+  "shapes": [{ "part": "hourglass-beside" }, { "part": "badge-bolt" }],
+  "allow": { "line": "the caps reach past the glass on both sides, and that shows in solid" }
+}

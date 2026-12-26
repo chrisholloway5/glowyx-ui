@@ -1,0 +1,14 @@
+{
+  "id": "toolbox-alert",
+  "title": "Toolbox with alert",
+  "category": "tools",
+  "tags": [
+    "toolbox warning",
+    "toolbox problem",
+    "toolbox error",
+    "check toolbox",
+    "tools warning",
+    "tools problem"
+  ],
+  "shapes": [{ "part": "toolbox" }, { "part": "badge-alert" }]
+}

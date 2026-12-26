@@ -1,0 +1,30 @@
+{
+  "id": "toll-gate-up",
+  "title": "Barrier with arrow up",
+  "category": "roads",
+  "tags": [
+    "upload barrier",
+    "barrier up",
+    "send barrier",
+    "raise barrier",
+    "upload gate",
+    "gate up"
+  ],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[3.75, 12.75, 1.5], [9.75, 12.75, 1.5], [9.75, 21.75, 0], [3.75, 21.75, 0]],
+      "close": true
+    },
+    { "role": "line", "line": [2.25, 21.75, 11.25, 21.75] },
+    {
+      "role": "body",
+      "rect": [5.25, 8.25, 17.25, 3.75, 1.5],
+      "turn": [-24, 6.75, 10.5],
+      "clear": 1.5
+    },
+    { "role": "cut", "line": [11.25, 8.25, 11.25, 12], "turn": [-24, 6.75, 10.5] },
+    { "role": "cut", "line": [16.5, 8.25, 16.5, 12], "turn": [-24, 6.75, 10.5] },
+    { "part": "badge-arrow-up" }
+  ]
+}

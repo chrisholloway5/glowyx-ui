@@ -1,0 +1,10 @@
+{
+  "id": "chart-sparkline",
+  "title": "Sparkline",
+  "category": "charts",
+  "tags": ["mini graph", "trend", "inline", "small"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 5.25, 19.5, 13.5, 3] },
+    { "role": "cut", "points": [[5.25, 14.25], [9, 9.75], [13.5, 13.5], [18.75, 8.25]], "r": 0.75 }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "cloud-rain-x",
+  "title": "Rain cloud with cross",
+  "category": "weather",
+  "tags": [
+    "delete rain",
+    "cancel rain",
+    "rain failed",
+    "close rain",
+    "delete shower",
+    "cancel shower"
+  ],
+  "shapes": [{ "part": "cloud-rain" }, { "part": "badge-cross" }]
+}

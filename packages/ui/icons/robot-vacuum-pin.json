@@ -1,0 +1,14 @@
+{
+  "id": "robot-vacuum-pin",
+  "title": "Robot vacuum with map pin",
+  "category": "cleaning",
+  "tags": [
+    "robot vacuum location",
+    "robot vacuum place",
+    "nearby robot vacuum",
+    "track robot vacuum",
+    "cleaner location",
+    "cleaner place"
+  ],
+  "shapes": [{ "part": "robot-vacuum" }, { "part": "badge-pin" }]
+}

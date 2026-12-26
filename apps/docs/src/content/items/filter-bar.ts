@@ -226,4 +226,18 @@ export default {
     limit: 7_000,
     why: "Chips, and one popup with fields, operators and an editor for each of the five kinds.",
   },
+  variables: [
+    {
+      name: "--glowyx-filter-bar-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-control, calc(var(--radius) * 4))",
+      description:
+        "The corner of a chip and of the button that adds one. Never more than half a chip's height.",
+    },
+    {
+      name: "--glowyx-filter-bar-gap",
+      default: "0.5rem",
+      description: "The space between two chips.",
+    },
+  ],
 } as const satisfies Item;

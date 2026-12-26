@@ -1,0 +1,7 @@
+{
+  "id": "math-or",
+  "title": "Logical or",
+  "category": "math",
+  "tags": ["disjunction", "either", "boolean", "logic"],
+  "shapes": [{ "role": "line", "points": [[3.75, 3.75], [12, 20.25], [20.25, 3.75]] }]
+}

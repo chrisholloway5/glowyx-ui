@@ -1,0 +1,18 @@
+{
+  "id": "magic-hat",
+  "title": "Magic hat",
+  "category": "events",
+  "tags": ["rabbit", "trick", "show", "wand"],
+  "allow": { "line": "The brim stands out on both sides of the hat." },
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[5.25, 9.75], [18.75, 9.75], [17.25, 21.75, 2.25], [6.75, 21.75, 2.25]],
+      "close": true
+    },
+    { "role": "cut", "line": [6, 17.25, 18, 17.25] },
+    { "role": "line", "line": [2.25, 9.75, 21.75, 9.75] },
+    { "role": "body", "path": "M10.5 9.75C7.5 7.5 6.75 5.25 7.5 2.25c2.25.75 3 3 3 7.5z" },
+    { "role": "body", "path": "M13.5 9.75c3-2.25 3.75-4.5 3-7.5-2.25.75-3 3-3 7.5z" }
+  ]
+}

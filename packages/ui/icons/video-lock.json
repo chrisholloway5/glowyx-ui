@@ -1,0 +1,17 @@
+{
+  "id": "video-lock",
+  "title": "Video with lock",
+  "category": "video",
+  "tags": [
+    "private video camera",
+    "locked video camera",
+    "protected video camera",
+    "secure video camera",
+    "private film",
+    "locked film"
+  ],
+  "shapes": [
+    { "part": "video" },
+    { "part": "badge-lock", "inside": true, "scale": 1.25, "move": [-9.75, -6.75] }
+  ]
+}

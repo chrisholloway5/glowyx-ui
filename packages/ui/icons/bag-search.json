@@ -1,0 +1,14 @@
+{
+  "id": "bag-search",
+  "title": "Shopping bag search",
+  "category": "commerce",
+  "tags": [
+    "find purchase",
+    "look for purchase",
+    "browse purchase",
+    "purchase lookup",
+    "find order",
+    "look for order"
+  ],
+  "shapes": [{ "part": "bag" }, { "part": "badge-search" }]
+}

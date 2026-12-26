@@ -1,0 +1,8 @@
+{
+  "title": "Target",
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "circle": [12, 12, 5.25] },
+    { "role": "dot", "circle": [12, 12, 1.5] }
+  ]
+}

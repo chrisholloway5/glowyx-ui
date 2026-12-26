@@ -1,0 +1,14 @@
+{
+  "id": "vending-machine-check",
+  "title": "Vending machine with check",
+  "category": "commerce",
+  "tags": [
+    "vending machine done",
+    "approved vending machine",
+    "confirmed vending machine",
+    "vending machine complete",
+    "snacks done",
+    "approved snacks"
+  ],
+  "shapes": [{ "part": "vending-machine" }, { "part": "badge-check" }]
+}

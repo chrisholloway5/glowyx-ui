@@ -1,0 +1,10 @@
+{
+  "id": "droplet-up",
+  "title": "Drop with arrow up",
+  "category": "weather",
+  "tags": ["upload water", "water up", "send water", "raise water", "upload liquid", "liquid up"],
+  "shapes": [
+    { "part": "droplet-blank" },
+    { "part": "badge-arrow-up", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

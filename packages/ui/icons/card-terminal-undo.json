@@ -1,0 +1,15 @@
+{
+  "id": "card-terminal-undo",
+  "title": "Card terminal with arrow back",
+  "category": "payments",
+  "tags": [
+    "restore card reader",
+    "undo card reader",
+    "return card reader",
+    "revert card reader",
+    "restore payment terminal",
+    "undo payment terminal"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "card-terminal" }, { "part": "badge-undo" }]
+}

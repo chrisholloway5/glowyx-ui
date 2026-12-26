@@ -1,0 +1,10 @@
+{
+  "id": "number-square-three",
+  "title": "Three in a square",
+  "category": "letters",
+  "tags": ["3", "number 3", "key 3", "level 3"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 16.5, 3.75] },
+    { "role": "cut", "letters": ["3", 12, 8.25, 7.5] }
+  ]
+}

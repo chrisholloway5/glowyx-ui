@@ -1,0 +1,18 @@
+{
+  "id": "users-mail",
+  "title": "Users with envelope",
+  "category": "people",
+  "tags": [
+    "people by mail",
+    "email people",
+    "people newsletter",
+    "send people by post",
+    "team by mail",
+    "email team"
+  ],
+  "shapes": [
+    { "part": "user-beside", "move": [6, 0] },
+    { "part": "user-beside", "clear": 1.5 },
+    { "part": "badge-mail" }
+  ]
+}

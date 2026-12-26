@@ -1,0 +1,14 @@
+{
+  "id": "book-open-music",
+  "title": "Open book with note",
+  "category": "education",
+  "tags": [
+    "reading music",
+    "reading song",
+    "reading sound",
+    "reading audio",
+    "story music",
+    "story song"
+  ],
+  "shapes": [{ "part": "book-open" }, { "part": "badge-music" }]
+}

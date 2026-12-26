@@ -1,0 +1,14 @@
+{
+  "id": "task-question",
+  "title": "Task with question mark",
+  "category": "work",
+  "tags": [
+    "task help",
+    "unknown task",
+    "task missing",
+    "which task",
+    "to-do help",
+    "unknown to-do"
+  ],
+  "shapes": [{ "part": "task" }, { "part": "badge-question" }]
+}

@@ -64,7 +64,7 @@ export function Install() {
         </Route>
         <Route title="Copy the source">
           <p>
-            All {all}, and every template. The shadcn CLI puts the component in your project, with
+            All {all}, and every section. The shadcn CLI puts the component in your project, with
             anything it builds on. Edit every line.
           </p>
           <InstallCommand command={add("dialog")} what="the Dialog command" />

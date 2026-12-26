@@ -1,0 +1,14 @@
+{
+  "id": "router-x",
+  "title": "Router with cross",
+  "category": "connectivity",
+  "tags": [
+    "delete router",
+    "cancel router",
+    "router failed",
+    "close router",
+    "delete hotspot",
+    "cancel hotspot"
+  ],
+  "shapes": [{ "part": "router" }, { "part": "badge-cross" }]
+}

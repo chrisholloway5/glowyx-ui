@@ -203,6 +203,13 @@ const english = {
   failed: (title) => `${title} couldn't be saved and was put back`,
 } satisfies EventDragLabels;
 
+/** Safari marks the text and opens a menu for a finger that rests. */
+const still = {
+  WebkitTouchCallout: "none",
+  WebkitUserSelect: "none",
+  userSelect: "none",
+} as const;
+
 /** How far a mouse goes, and a finger may wander, in px, before it means something. */
 const FAR = 4;
 const WANDER = 10;
@@ -804,12 +811,6 @@ export function useEventDrag<Data = unknown>(
   const describedBy = `${id}-hint`;
   /** The one you gave, and not the copy that is drawn at its new place. */
   const ownOf = (event: CalendarEvent<Data>) => events.find(({ id }) => id === event.id) ?? event;
-  /** Safari marks the text and opens a menu for a finger that rests. */
-  const still = {
-    WebkitTouchCallout: "none",
-    WebkitUserSelect: "none",
-    userSelect: "none",
-  } as const;
   const onKeyUp = (event: ReactKeyboardEvent<HTMLElement>) => {
     // Firefox presses the button when Space is let go, whatever was done about the key going down.
     if (event.key === " " && event.target === event.currentTarget) event.preventDefault();

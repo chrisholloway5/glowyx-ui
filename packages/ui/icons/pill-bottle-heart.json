@@ -1,0 +1,17 @@
+{
+  "id": "pill-bottle-heart",
+  "title": "Pill bottle with heart",
+  "category": "medicine",
+  "tags": [
+    "loved medication",
+    "liked medication",
+    "medication wishlist",
+    "health medication",
+    "loved prescription",
+    "liked prescription"
+  ],
+  "shapes": [
+    { "part": "pill-bottle-blank" },
+    { "part": "badge-heart", "inside": true, "scale": 1.25, "move": [-6.75, -4.5] }
+  ]
+}

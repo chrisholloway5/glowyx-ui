@@ -1,0 +1,14 @@
+{
+  "id": "presentation-check",
+  "title": "Presentation with check",
+  "category": "work",
+  "tags": [
+    "slides done",
+    "approved slides",
+    "confirmed slides",
+    "slides complete",
+    "pitch done",
+    "approved pitch"
+  ],
+  "shapes": [{ "part": "board" }, { "part": "badge-check", "inside": true, "move": [-6.75, -9] }]
+}

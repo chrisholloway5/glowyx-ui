@@ -1,0 +1,14 @@
+{
+  "id": "sun-alert",
+  "title": "Sun with alert",
+  "category": "weather",
+  "tags": [
+    "sun warning",
+    "sun problem",
+    "sun error",
+    "check sun",
+    "daylight warning",
+    "daylight problem"
+  ],
+  "shapes": [{ "part": "sun" }, { "part": "badge-alert" }]
+}

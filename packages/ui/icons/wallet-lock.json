@@ -1,0 +1,14 @@
+{
+  "id": "wallet-lock",
+  "title": "Wallet with lock",
+  "category": "payments",
+  "tags": [
+    "private purse",
+    "locked purse",
+    "protected purse",
+    "secure purse",
+    "private balance",
+    "locked balance"
+  ],
+  "shapes": [{ "part": "wallet-beside" }, { "part": "badge-lock" }]
+}

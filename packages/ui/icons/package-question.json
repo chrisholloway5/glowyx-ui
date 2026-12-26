@@ -1,0 +1,17 @@
+{
+  "id": "package-question",
+  "title": "Package with question mark",
+  "category": "logistics",
+  "tags": [
+    "box lost",
+    "parcel help",
+    "unknown parcel",
+    "parcel missing",
+    "which parcel",
+    "box help",
+    "missing parcel",
+    "question",
+    "search"
+  ],
+  "shapes": [{ "part": "package" }, { "part": "badge-question" }]
+}

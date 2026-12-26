@@ -1,0 +1,14 @@
+{
+  "id": "paperclip-search",
+  "title": "Paperclip search",
+  "category": "files",
+  "tags": [
+    "find attachment",
+    "look for attachment",
+    "browse attachment",
+    "attachment lookup",
+    "find attached file",
+    "look for attached file"
+  ],
+  "shapes": [{ "part": "paperclip" }, { "part": "badge-search" }]
+}

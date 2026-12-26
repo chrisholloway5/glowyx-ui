@@ -46,7 +46,7 @@ const gallery: [string, string] = [
   }),
 ];
 
-/** The gallery of templates, each template's page, and the page where it stands alone. */
+/** The gallery of sections, each section's page, and the page where it stands alone. */
 export const blockPages: PageWriter = (all) => {
   const templates = all.filter((item) => item.kind === "block");
   return new Map(templates.length > 0 ? [gallery, ...templates.flatMap(pagesOf)] : []);

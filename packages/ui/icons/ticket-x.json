@@ -1,0 +1,17 @@
+{
+  "id": "ticket-x",
+  "title": "Ticket with cross",
+  "category": "travel",
+  "tags": [
+    "delete ticket",
+    "cancel ticket",
+    "ticket failed",
+    "close ticket",
+    "delete admission",
+    "cancel admission"
+  ],
+  "shapes": [
+    { "part": "ticket-stub" },
+    { "part": "badge-cross", "inside": true, "move": [-6, -6.75] }
+  ]
+}

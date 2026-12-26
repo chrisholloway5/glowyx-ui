@@ -1,0 +1,15 @@
+{
+  "id": "plant-turbine",
+  "title": "Turbine",
+  "category": "manufacturing",
+  "tags": ["expand steam", "process plant", "piping diagram", "machine", "flow"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[5.25, 9, 1], [18.75, 3.75, 1], [18.75, 20.25, 1], [5.25, 15, 1]],
+      "close": true
+    },
+    { "role": "line", "line": [2.25, 12, 5.25, 12] },
+    { "role": "line", "line": [18.75, 12, 21.75, 12] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "plane-swap",
+  "title": "Plane with two arrows",
+  "category": "aviation",
+  "tags": [
+    "transfer flight",
+    "exchange flight",
+    "swap flight",
+    "replace flight",
+    "transfer airplane",
+    "exchange airplane"
+  ],
+  "shapes": [{ "part": "plane" }, { "part": "badge-swap" }]
+}

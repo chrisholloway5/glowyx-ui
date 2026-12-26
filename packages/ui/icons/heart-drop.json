@@ -1,0 +1,7 @@
+{
+  "id": "heart-drop",
+  "title": "Heart with drop",
+  "category": "favorites",
+  "tags": ["like water", "wet like", "like moisture", "like liquid", "love water", "wet love"],
+  "shapes": [{ "part": "heart" }, { "part": "badge-drop" }]
+}

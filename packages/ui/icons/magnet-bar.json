@@ -1,0 +1,12 @@
+{
+  "id": "magnet-bar",
+  "title": "Bar magnet",
+  "category": "science",
+  "tags": ["north south", "poles", "physics", "attract"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 5.25, 19.5, 13.5, 1.5] },
+    { "role": "cut", "line": [12, 5.25, 12, 18.75] },
+    { "role": "cut", "letters": ["N", 7, 9] },
+    { "role": "cut", "letters": ["S", 17, 9] }
+  ]
+}

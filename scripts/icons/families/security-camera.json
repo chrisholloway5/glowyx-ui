@@ -1,0 +1,20 @@
+{
+  "id": "security-camera",
+  "title": "Security camera",
+  "category": "security",
+  "names": ["surveillance camera", "cctv"],
+  "shapes": [{ "part": "security-camera" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "wifi",
+    "minus",
+    "zap",
+    "search",
+    "play",
+    "clock",
+    "pause"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "stethoscope-clock",
+  "title": "Stethoscope with clock",
+  "category": "medicine",
+  "tags": [
+    "doctor history",
+    "recent doctor",
+    "scheduled doctor",
+    "doctor time",
+    "check-up history",
+    "recent check-up"
+  ],
+  "shapes": [{ "part": "stethoscope-beside" }, { "part": "badge-clock" }]
+}

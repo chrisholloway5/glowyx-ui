@@ -1,0 +1,13 @@
+{
+  "id": "relation-zero-or-one",
+  "title": "Relation to one or none",
+  "category": "diagrams",
+  "tags": ["entity relationship", "er diagram", "optional", "database schema"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 12, 5.25, 12] },
+    { "role": "line", "circle": [8.25, 12, 3] },
+    { "role": "line", "line": [11.25, 12, 20.25, 12] },
+    { "role": "line", "line": [20.25, 3.75, 20.25, 20.25] },
+    { "role": "line", "line": [15.75, 8.25, 15.75, 15.75] }
+  ]
+}

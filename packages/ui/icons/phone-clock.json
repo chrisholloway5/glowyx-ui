@@ -1,0 +1,17 @@
+{
+  "id": "phone-clock",
+  "title": "Phone with clock",
+  "category": "calls",
+  "tags": [
+    "call history",
+    "recent call",
+    "scheduled call",
+    "call time",
+    "telephone history",
+    "recent telephone"
+  ],
+  "shapes": [
+    { "part": "phone" },
+    { "part": "badge-clock", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

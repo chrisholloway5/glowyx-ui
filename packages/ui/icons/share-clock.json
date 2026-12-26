@@ -1,0 +1,15 @@
+{
+  "id": "share-clock",
+  "title": "Share nodes with clock",
+  "category": "interface",
+  "tags": [
+    "share history",
+    "recent share",
+    "scheduled share",
+    "share time",
+    "social history",
+    "recent social"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "share-beside" }, { "part": "badge-clock" }]
+}

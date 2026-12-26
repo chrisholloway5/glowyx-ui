@@ -1,0 +1,11 @@
+{
+  "id": "dry-flat",
+  "title": "Dry flat",
+  "category": "cleaning",
+  "tags": ["lay down", "laundry", "label", "care"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 2.25, 19.5, 19.5, 2.25] },
+    { "role": "cut", "line": [5.25, 12, 18.75, 12] }
+  ],
+  "allow": { "weight": "the square of a care label, as large as the dryer's" }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "bus-zap",
+  "title": "Bus with bolt",
+  "category": "transport",
+  "tags": ["fast bus", "instant bus", "bus power", "bus automation", "fast coach", "instant coach"],
+  "shapes": [{ "part": "bus" }, { "part": "badge-bolt" }]
+}

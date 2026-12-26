@@ -1,0 +1,15 @@
+{
+  "id": "piggy-bank-user",
+  "title": "Piggy bank with person",
+  "category": "payments",
+  "tags": [
+    "my savings",
+    "assigned savings",
+    "savings owner",
+    "personal savings",
+    "my money box",
+    "assigned money box"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "piggy-bank", "flip": "x" }, { "part": "badge-user" }]
+}

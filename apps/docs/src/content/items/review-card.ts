@@ -276,4 +276,28 @@ export default {
     limit: 4600,
     why: "Eight parts in one file, with votes that go back when they fail and translations that are fetched.",
   },
+  variables: [
+    {
+      name: "--glowyx-review-card-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner of a review with a frame.",
+    },
+    {
+      name: "--glowyx-review-card-pad",
+      default: "1.25rem",
+      description: "The space inside a review with a frame.",
+    },
+    {
+      name: "--glowyx-review-card-photo-size",
+      default: "4.5rem",
+      description: "How large the customer's pictures are.",
+    },
+    {
+      name: "--glowyx-review-card-gap",
+      default: "1rem",
+      description:
+        "The space between two reviews of a list, or on both sides of the line between them.",
+    },
+  ],
 } as const satisfies Item;

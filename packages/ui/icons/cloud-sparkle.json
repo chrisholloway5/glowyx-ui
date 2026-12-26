@@ -1,0 +1,14 @@
+{
+  "id": "cloud-sparkle",
+  "title": "Cloud with spark",
+  "category": "cloud",
+  "tags": [
+    "hosting with ai",
+    "generate hosting",
+    "smart hosting",
+    "magic hosting",
+    "online storage with ai",
+    "generate online storage"
+  ],
+  "shapes": [{ "part": "cloud" }, { "part": "badge-sparkle" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "chart-pie-sparkle",
+  "title": "Pie chart with spark",
+  "category": "charts",
+  "tags": [
+    "pie chart with ai",
+    "generate pie chart",
+    "smart pie chart",
+    "magic pie chart",
+    "share of total with ai",
+    "generate share of total"
+  ],
+  "shapes": [{ "part": "chart-pie" }, { "part": "badge-sparkle" }]
+}

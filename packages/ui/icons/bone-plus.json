@@ -1,0 +1,7 @@
+{
+  "id": "bone-plus",
+  "title": "Bone with plus",
+  "category": "medicine",
+  "tags": ["add bone", "new bone", "create bone", "extra bone", "add skeleton", "new skeleton"],
+  "shapes": [{ "part": "bone" }, { "part": "badge-plus" }]
+}

@@ -151,7 +151,7 @@ export default {
   accessibility:
     "A mark is a link named Note and its number, and 24 px high for a finger, while the line stays as it is. The open note is a dialog with the same name, so a screen reader reads it when it opens. The list is a region of end notes under its heading, and each way back says which place it leads to. After a jump the place has the focus and lights up for two seconds, or with reduced motion for as long as it has the focus. Without a script every mark leads to the list, which is in the server's HTML. On paper the ways back are left out.",
   size: {
-    limit: 3_500,
+    limit: 3_600,
     why: "It numbers the notes by their places, shows them where they are asked for and lists them with a way back to each place: three parts of one thing.",
   },
 } as const satisfies Item;

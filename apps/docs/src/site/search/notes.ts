@@ -16,7 +16,7 @@ export function missing(groups: readonly HitGroup[], query: string): NotHere | u
   const found = notHere.find(({ names }) => names.includes(typed));
   const has = groups.some(
     ({ folder, hits }) =>
-      (folder === "components" || folder === "blocks") &&
+      (folder === "components" || folder === "blocks" || folder === "templates") &&
       hits.some(({ score, section }) => score >= A_NAME && !section),
   );
   return has ? undefined : found;

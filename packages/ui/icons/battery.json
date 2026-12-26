@@ -1,7 +1,7 @@
 {
   "id": "battery",
   "title": "Battery empty",
-  "category": "devices",
+  "category": "hardware",
   "tags": ["power", "charge", "energy", "flat battery"],
   "shapes": [
     { "part": "battery" },

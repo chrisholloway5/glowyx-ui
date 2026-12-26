@@ -186,10 +186,10 @@ export function PieceNeighbours({ item }: { item: DrawnItem | HookItem }) {
   const users = usedIn(item.id);
   const templates = users.filter(({ kind }) => kind === "block");
   const others = users.filter(({ kind }) => kind !== "block");
-  // A template says itself what it is built with. Where nothing else uses the piece, some of them do.
+  // A section says itself what it is built with. Where nothing else uses the piece, some of them do.
   const shown = others.length > 0 ? others : templates.slice(0, SHOWN);
   const left = templates.length - (others.length > 0 ? 0 : shown.length);
-  const word = left === 1 ? "template" : "templates";
+  const word = left === 1 ? "section" : "sections";
   return (
     <div className="flex flex-col">
       <Related id="built-with" title="Built with" pieces={builtWith(item.id)} />

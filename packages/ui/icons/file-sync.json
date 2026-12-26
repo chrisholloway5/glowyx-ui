@@ -1,0 +1,14 @@
+{
+  "id": "file-sync",
+  "title": "File with round arrow",
+  "category": "files",
+  "tags": [
+    "refresh document",
+    "sync document",
+    "update document",
+    "renew document",
+    "refresh page",
+    "sync page"
+  ],
+  "shapes": [{ "part": "file" }, { "part": "badge-sync" }]
+}

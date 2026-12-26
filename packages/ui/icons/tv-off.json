@@ -1,0 +1,14 @@
+{
+  "id": "tv-off",
+  "title": "Television off",
+  "category": "video",
+  "tags": [
+    "no television",
+    "television disabled",
+    "turn off television",
+    "without television",
+    "no tv set",
+    "tv set disabled"
+  ],
+  "shapes": [{ "part": "tv" }, { "part": "slash" }]
+}

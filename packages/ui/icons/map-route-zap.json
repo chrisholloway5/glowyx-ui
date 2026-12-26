@@ -1,0 +1,14 @@
+{
+  "id": "map-route-zap",
+  "title": "Route with bolt",
+  "category": "maps",
+  "tags": [
+    "fast route",
+    "instant route",
+    "route power",
+    "route automation",
+    "fast directions",
+    "instant directions"
+  ],
+  "shapes": [{ "part": "route-beside" }, { "part": "badge-bolt" }]
+}

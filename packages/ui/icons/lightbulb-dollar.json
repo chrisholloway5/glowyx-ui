@@ -1,0 +1,14 @@
+{
+  "id": "lightbulb-dollar",
+  "title": "Light bulb with dollar sign",
+  "category": "business",
+  "tags": [
+    "idea price",
+    "idea cost",
+    "paid idea",
+    "idea payment",
+    "suggestion price",
+    "suggestion cost"
+  ],
+  "shapes": [{ "part": "lightbulb" }, { "part": "badge-dollar" }]
+}

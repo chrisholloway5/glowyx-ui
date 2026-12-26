@@ -1,0 +1,14 @@
+{
+  "id": "timer-minus",
+  "title": "Timer with minus",
+  "category": "time",
+  "tags": [
+    "remove countdown",
+    "take away countdown",
+    "fewer countdown",
+    "less countdown",
+    "remove timer",
+    "take away timer"
+  ],
+  "shapes": [{ "part": "timer-beside" }, { "part": "badge-minus" }]
+}

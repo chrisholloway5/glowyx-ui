@@ -1,0 +1,17 @@
+{
+  "id": "headphones-plus",
+  "title": "Headphones with plus",
+  "category": "audio",
+  "tags": [
+    "add headphones",
+    "new headphones",
+    "create headphones",
+    "extra headphones",
+    "add headset",
+    "new headset"
+  ],
+  "shapes": [
+    { "part": "headphones-around" },
+    { "part": "badge-plus", "clear": 0, "move": [-6.75, -3] }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "passport-clock",
+  "title": "Passport with clock",
+  "category": "travel",
+  "tags": [
+    "passport history",
+    "recent passport",
+    "scheduled passport",
+    "passport time",
+    "travel document history",
+    "recent travel document"
+  ],
+  "shapes": [{ "part": "passport" }, { "part": "badge-clock" }],
+  "allow": {
+    "weight": "a passport is known by its globe, and the globe stays clear beside the badge at 16 px"
+  }
+}

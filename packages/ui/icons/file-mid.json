@@ -1,0 +1,7 @@
+{
+  "id": "file-mid",
+  "title": "MID file",
+  "category": "files",
+  "tags": ["midi", "notes", "keyboard", "synthesizer"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["MID", 12, 14.25] }]
+}

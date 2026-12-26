@@ -1,0 +1,14 @@
+{
+  "id": "traffic-light-zap",
+  "title": "Traffic light with bolt",
+  "category": "roads",
+  "tags": [
+    "fast traffic light",
+    "instant traffic light",
+    "traffic light power",
+    "traffic light automation",
+    "fast signal",
+    "instant signal"
+  ],
+  "shapes": [{ "part": "traffic-light-beside" }, { "part": "badge-bolt" }]
+}

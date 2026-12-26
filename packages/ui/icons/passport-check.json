@@ -1,0 +1,14 @@
+{
+  "id": "passport-check",
+  "title": "Passport with check",
+  "category": "travel",
+  "tags": [
+    "passport done",
+    "approved passport",
+    "confirmed passport",
+    "passport complete",
+    "travel document done",
+    "approved travel document"
+  ],
+  "shapes": [{ "part": "passport" }, { "part": "badge-check" }]
+}

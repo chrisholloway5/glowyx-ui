@@ -1,0 +1,10 @@
+{
+  "id": "warning-scissors",
+  "title": "Sharp edges",
+  "category": "status",
+  "tags": ["cut", "blade", "injury", "careful"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "part": "badge-scissors", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

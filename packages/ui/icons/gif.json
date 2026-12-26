@@ -1,0 +1,10 @@
+{
+  "id": "gif",
+  "title": "GIF",
+  "category": "communication",
+  "tags": ["animated picture", "meme", "funny", "reaction"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 3.75, 19.5, 16.5, 3.75] },
+    { "role": "cut", "letters": ["GIF", 12, 9] }
+  ]
+}

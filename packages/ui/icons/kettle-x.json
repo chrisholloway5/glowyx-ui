@@ -1,0 +1,14 @@
+{
+  "id": "kettle-x",
+  "title": "Kettle with cross",
+  "category": "appliances",
+  "tags": [
+    "delete kettle",
+    "cancel kettle",
+    "kettle failed",
+    "close kettle",
+    "delete boiling water",
+    "cancel boiling water"
+  ],
+  "shapes": [{ "part": "kettle-beside" }, { "part": "badge-cross" }]
+}

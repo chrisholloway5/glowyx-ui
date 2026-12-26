@@ -1,7 +1,7 @@
 {
   "id": "bell-check",
   "title": "Bell with check",
-  "category": "interface",
+  "category": "notifications",
   "tags": ["subscribed", "all read", "alert set", "notifications on"],
   "shapes": [
     {

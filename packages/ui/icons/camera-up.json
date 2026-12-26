@@ -1,0 +1,14 @@
+{
+  "id": "camera-up",
+  "title": "Camera with arrow up",
+  "category": "photography",
+  "tags": [
+    "upload photo camera",
+    "photo camera up",
+    "send photo camera",
+    "raise photo camera",
+    "upload photos",
+    "photos up"
+  ],
+  "shapes": [{ "part": "camera" }, { "part": "badge-arrow-up" }]
+}

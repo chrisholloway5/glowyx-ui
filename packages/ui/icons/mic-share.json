@@ -1,0 +1,14 @@
+{
+  "id": "mic-share",
+  "title": "Microphone with arrow out",
+  "category": "audio",
+  "tags": [
+    "share microphone",
+    "open microphone",
+    "export microphone",
+    "external microphone",
+    "share recording",
+    "open recording"
+  ],
+  "shapes": [{ "part": "mic" }, { "part": "badge-arrow-out" }]
+}

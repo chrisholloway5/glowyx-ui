@@ -1,4 +1,4 @@
-/** What the gallery of templates knows of each: for the page, its data file and its tests alike. */
+/** What the gallery of sections knows of each: for the page, its data file and its tests alike. */
 import {
   type BlockFamily,
   type BlockKind,
@@ -27,7 +27,7 @@ export interface TemplateRow {
   pictures: readonly ScreenWidth[];
 }
 
-/** Where scripts/docs/assets/templates.ts writes the rows of all templates, in the gallery's order. */
+/** Where scripts/docs/assets/templates.ts writes the rows of all sections, in the gallery's order. */
 export const ROWS = "templates.json";
 
 /** How many cards the gallery has at first, and how many each press adds. All of its columns divide it. */
@@ -67,8 +67,8 @@ export function inTurn<T>(lists: readonly (readonly T[])[]): T[] {
 }
 
 /**
- * The order of the gallery: a template of every kind in turn, and in each kind one of every family.
- * So whoever only looks sees what there is, and not seven pages called "About". A template without a
+ * The order of the gallery: a section of every kind in turn, and in each kind one of every family.
+ * So whoever only looks sees what there is, and not seven pages called "About". A section without a
  * family comes after them.
  */
 export function inGalleryOrder<T extends { family?: BlockFamily | undefined }>(
@@ -96,7 +96,7 @@ export function rowOf(
   };
 }
 
-/** A template as the search knows it, so that both find the same. */
+/** A section as the search knows it, so that both find the same. */
 export const nameRow = (row: TemplateRow): NameRow => [
   row.id,
   row.title,
@@ -122,7 +122,7 @@ export function chosenKind(kind: string | undefined): BlockKind | undefined {
   return isFamily(kind) ? kindOf(kind) : undefined;
 }
 
-/** How many templates each kind and family has, those with none left out. */
+/** How many sections each kind and family has, those with none left out. */
 export type KindCounts = readonly (readonly [
   kind: BlockKind,
   count: number,

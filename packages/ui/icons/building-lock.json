@@ -1,0 +1,14 @@
+{
+  "id": "building-lock",
+  "title": "Building with lock",
+  "category": "buildings",
+  "tags": [
+    "private company",
+    "locked company",
+    "protected company",
+    "secure company",
+    "private office",
+    "locked office"
+  ],
+  "shapes": [{ "part": "building" }, { "part": "badge-lock" }]
+}

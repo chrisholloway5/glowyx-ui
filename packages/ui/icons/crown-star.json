@@ -1,0 +1,14 @@
+{
+  "id": "crown-star",
+  "title": "Crown with star",
+  "category": "favorites",
+  "tags": [
+    "favorite crown",
+    "featured crown",
+    "best crown",
+    "rate crown",
+    "favorite premium",
+    "featured premium"
+  ],
+  "shapes": [{ "part": "crown" }, { "part": "badge-star" }]
+}

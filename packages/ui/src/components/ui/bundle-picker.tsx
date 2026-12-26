@@ -389,7 +389,7 @@ export const BundlePickerItem = forwardRef<HTMLDivElement, BundlePickerItemProps
       <span
         data-slot="bundle-picker-picture"
         className={cn(
-          "block shrink-0 overflow-hidden rounded-lg bg-muted transition-opacity duration-150 motion-reduce:transition-none [&>*]:size-full [&>:is(img,svg)]:block",
+          "block shrink-0 overflow-hidden rounded-(--glowyx-bundle-picker-radius,--theme(--radius-lg)) bg-muted transition-opacity duration-150 motion-reduce:transition-none [&>*]:size-full [&>:is(img,svg)]:block",
           pictures[layout][size],
           !isTaken && "opacity-45",
         )}

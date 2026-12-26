@@ -1,0 +1,10 @@
+{
+  "id": "math-perpendicular",
+  "title": "Perpendicular to",
+  "category": "math",
+  "tags": ["geometry", "lines", "upright", "sign"],
+  "shapes": [
+    { "role": "line", "line": [12, 3.75, 12, 20.25] },
+    { "role": "line", "line": [3.75, 20.25, 20.25, 20.25] }
+  ]
+}

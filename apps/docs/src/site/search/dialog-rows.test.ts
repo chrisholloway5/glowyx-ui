@@ -1,9 +1,7 @@
 import { describe, expect, it } from "vitest";
-import {
-  drawingFiles,
-  drawingRows,
-  searchFiles,
-} from "../../../../../scripts/docs/assets/search.ts";
+import { drawingRows, searchFiles } from "../../../../../scripts/docs/assets/search.ts";
+import { iconFacts } from "../../../../../scripts/docs/icons.ts";
+import { iconCategory } from "../../content/icon-word.ts";
 import { notHere } from "../../content/not-here";
 import { allPages } from "../../content/pages.ts";
 import { doors, examples } from "../../generated/search";
@@ -17,7 +15,9 @@ import { folders } from "./rows";
 const files = await searchFiles(items);
 const file = (name: string) => JSON.parse(files.get(`search/${name}.json`) as string);
 const library: Library = {
-  rows: Object.fromEntries(folders.map((folder) => [folder, file(folder)])),
+  rows: Object.fromEntries(
+    folders.map((folder) => [folder, folder === "icons" ? drawingRows() : file(folder)]),
+  ),
   texts: file("texts"),
   parts: file("parts"),
 };
@@ -56,7 +56,7 @@ describe("the rows", () => {
     const [blocks, pages] = entriesOf([group("blocks", 9, 34), group("pages", 7, 7)]);
     expect(blocks?.items).toHaveLength(6);
     expect(blocks?.items.at(-1)).toMatchObject({
-      label: "All 34 templates for “pri cing”",
+      label: "All 34 sections for “pri cing”",
       href: "/docs/blocks/?q=pri%20cing",
     });
     // The other pages have no gallery.
@@ -65,21 +65,17 @@ describe("the rows", () => {
 
   it("are counted by their kind, or as results", () => {
     expect(sayCount([])).toBe("No results");
-    expect(sayCount([group("blocks", 9, 34)])).toBe("5 of 34 templates");
+    expect(sayCount([group("blocks", 9, 34)])).toBe("5 of 34 sections");
     expect(sayCount([group("icons", 1, 1)])).toBe("1 icon");
     expect(sayCount([group("blocks", 9, 34), group("icons", 2, 1200)])).toBe("7 of 1,234 results");
   });
 });
 
-it("every drawing is in the file of its row's tag", () => {
-  const drawn = drawingFiles();
-  const ofTag = new Map<string, Record<string, readonly string[]>>();
-  for (const [id, , , tag] of drawingRows()) {
-    if (!ofTag.has(tag)) {
-      ofTag.set(tag, JSON.parse(drawn.get(`search/drawings/${tag.toLowerCase()}.json`) ?? "{}"));
-    }
-    expect(ofTag.get(tag)?.[id]?.join(""), id).toBeTruthy();
-  }
+it("every drawing's row says in which files its shapes are", () => {
+  const categories = new Map(iconFacts().map(({ id, category }) => [id, category]));
+  const rows = drawingRows();
+  expect(rows).toHaveLength(categories.size);
+  for (const [id, , , tag] of rows) expect(iconCategory(tag), id).toBe(categories.get(id));
 });
 
 describe("the notes", () => {

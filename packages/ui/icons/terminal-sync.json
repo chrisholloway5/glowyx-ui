@@ -1,0 +1,14 @@
+{
+  "id": "terminal-sync",
+  "title": "Terminal with round arrow",
+  "category": "development",
+  "tags": [
+    "refresh command line",
+    "sync command line",
+    "update command line",
+    "renew command line",
+    "refresh console",
+    "sync console"
+  ],
+  "shapes": [{ "part": "terminal-beside" }, { "part": "badge-sync" }]
+}

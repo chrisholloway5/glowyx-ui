@@ -1,0 +1,29 @@
+{
+  "id": "inclined-plane",
+  "title": "Inclined plane",
+  "category": "science",
+  "tags": ["slope", "physics", "ramp", "force"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[2.25, 18.75], [21.75, 18.75], [21.75, 5.25]],
+      "close": true,
+      "r": 0.75
+    },
+    {
+      "role": "body",
+      "points": [[9.5, 13.75], [14.5, 10.25], [11, 5.25], [6, 8.75]],
+      "close": true,
+      "r": 0.75,
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "points": [[9.5, 13.75], [14.5, 10.25], [11, 5.25], [6, 8.75]],
+      "close": true,
+      "r": 0.75,
+      "only": "solid",
+      "clear": 1.25
+    }
+  ]
+}

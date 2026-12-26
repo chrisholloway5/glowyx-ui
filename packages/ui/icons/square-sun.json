@@ -1,0 +1,17 @@
+{
+  "id": "square-sun",
+  "title": "Square with sun",
+  "category": "shapes",
+  "tags": [
+    "box by day",
+    "sunny box",
+    "summer box",
+    "daylight box",
+    "square by day",
+    "sunny square"
+  ],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-sun", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

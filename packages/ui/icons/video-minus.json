@@ -1,0 +1,17 @@
+{
+  "id": "video-minus",
+  "title": "Video with minus",
+  "category": "video",
+  "tags": [
+    "remove video camera",
+    "take away video camera",
+    "fewer video camera",
+    "less video camera",
+    "remove film",
+    "take away film"
+  ],
+  "shapes": [
+    { "part": "video" },
+    { "part": "badge-minus", "inside": true, "scale": 1.25, "move": [-9.75, -6.75] }
+  ]
+}

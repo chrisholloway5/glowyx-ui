@@ -1,0 +1,14 @@
+{
+  "id": "battery-shield",
+  "title": "Battery with shield",
+  "category": "hardware",
+  "tags": [
+    "battery protection",
+    "safe battery",
+    "battery security",
+    "insured battery",
+    "charge protection",
+    "safe charge"
+  ],
+  "shapes": [{ "part": "battery" }, { "part": "badge-shield" }]
+}

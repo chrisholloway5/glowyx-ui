@@ -1,0 +1,14 @@
+{
+  "id": "lipstick-dollar",
+  "title": "Lipstick with dollar sign",
+  "category": "beauty",
+  "tags": [
+    "makeup price",
+    "makeup cost",
+    "paid makeup",
+    "makeup payment",
+    "cosmetics price",
+    "cosmetics cost"
+  ],
+  "shapes": [{ "part": "lipstick" }, { "part": "badge-dollar" }]
+}

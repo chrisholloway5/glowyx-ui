@@ -1,0 +1,14 @@
+{
+  "id": "gamepad-off",
+  "title": "Game controller off",
+  "category": "games",
+  "tags": [
+    "no game controller",
+    "game controller disabled",
+    "turn off game controller",
+    "without game controller",
+    "no games",
+    "games disabled"
+  ],
+  "shapes": [{ "part": "gamepad" }, { "part": "slash" }]
+}

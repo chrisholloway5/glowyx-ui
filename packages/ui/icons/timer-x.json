@@ -1,0 +1,14 @@
+{
+  "id": "timer-x",
+  "title": "Timer with cross",
+  "category": "time",
+  "tags": [
+    "delete countdown",
+    "cancel countdown",
+    "countdown failed",
+    "close countdown",
+    "delete timer",
+    "cancel timer"
+  ],
+  "shapes": [{ "part": "timer-beside" }, { "part": "badge-cross" }]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "square-globe",
+  "title": "Square with globe",
+  "category": "shapes",
+  "tags": [
+    "box online",
+    "public box",
+    "world box",
+    "box language",
+    "square online",
+    "public square"
+  ],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-globe", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "postcard-pin",
+  "title": "Postcard with map pin",
+  "category": "mail",
+  "tags": [
+    "postcard location",
+    "postcard place",
+    "nearby postcard",
+    "track postcard",
+    "greeting location",
+    "greeting place"
+  ],
+  "shapes": [{ "part": "postcard-beside" }, { "part": "badge-pin" }]
+}

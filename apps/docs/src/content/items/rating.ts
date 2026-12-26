@@ -171,4 +171,13 @@ export default {
     "A radio group to a screen reader, with a radio for each step and one for none. Name it with FieldLabel in a Field, or with `aria-label`. Full and empty differ by their fill, not only by colour. A right-to-left page needs DirectionProvider around it as well as `dir`, or the arrow keys run the wrong way.",
   motion:
     "The star that somebody chooses jumps once, for 250 ms, and stays still with reduced motion. A mouse sees the rating before it presses; a finger can slide along the stars.",
+  variables: [
+    {
+      name: "--glowyx-rating-fill",
+      type: "color",
+      default: "var(--warning)",
+      description:
+        "The stars that count, unless `tone` names another colour. Their edge is a darker shade of it by day.",
+    },
+  ],
 } as const satisfies Item;

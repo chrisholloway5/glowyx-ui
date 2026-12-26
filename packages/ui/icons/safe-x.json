@@ -1,0 +1,14 @@
+{
+  "id": "safe-x",
+  "title": "Safe with cross",
+  "category": "security",
+  "tags": [
+    "delete strongbox",
+    "cancel strongbox",
+    "strongbox failed",
+    "close strongbox",
+    "delete vault",
+    "cancel vault"
+  ],
+  "shapes": [{ "part": "safe" }, { "part": "badge-cross" }]
+}

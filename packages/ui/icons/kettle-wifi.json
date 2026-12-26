@@ -1,0 +1,14 @@
+{
+  "id": "kettle-wifi",
+  "title": "Kettle with wireless signal",
+  "category": "appliances",
+  "tags": [
+    "wireless kettle",
+    "connected kettle",
+    "smart kettle",
+    "kettle online",
+    "wireless boiling water",
+    "connected boiling water"
+  ],
+  "shapes": [{ "part": "kettle-beside" }, { "part": "badge-wifi" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "paperclip-up",
+  "title": "Paperclip with arrow up",
+  "category": "files",
+  "tags": [
+    "upload attachment",
+    "attachment up",
+    "send attachment",
+    "raise attachment",
+    "upload attached file",
+    "attached file up"
+  ],
+  "shapes": [{ "part": "paperclip" }, { "part": "badge-arrow-up" }]
+}

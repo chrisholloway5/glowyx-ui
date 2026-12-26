@@ -1,0 +1,14 @@
+{
+  "id": "paint-roller-dollar",
+  "title": "Paint roller with dollar sign",
+  "category": "construction",
+  "tags": [
+    "painting price",
+    "painting cost",
+    "paid painting",
+    "painting payment",
+    "decorating price",
+    "decorating cost"
+  ],
+  "shapes": [{ "part": "paint-roller" }, { "part": "badge-dollar" }]
+}

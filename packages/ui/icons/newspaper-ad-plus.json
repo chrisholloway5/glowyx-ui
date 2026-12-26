@@ -1,0 +1,15 @@
+{
+  "id": "newspaper-ad-plus",
+  "title": "Advert with plus",
+  "category": "marketing",
+  "tags": [
+    "add advertisement",
+    "new advertisement",
+    "create advertisement",
+    "extra advertisement",
+    "add sponsored post",
+    "new sponsored post"
+  ],
+  "shapes": [{ "part": "ad-beside" }, { "part": "badge-plus" }],
+  "allow": { "opening": "the eye of the A may close: the letters are read all the same" }
+}

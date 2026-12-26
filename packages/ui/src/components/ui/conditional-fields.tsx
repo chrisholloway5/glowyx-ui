@@ -78,14 +78,14 @@ export type ConditionalFieldsProps = ConditionalFieldsOwnProps &
 const bodyClasses = {
   base: [
     holdHiddenInputs,
-    "m-0 flex min-w-0 flex-col gap-4 border-0 p-0",
+    "m-0 flex min-w-0 flex-col gap-(--glowyx-conditional-fields-gap,--spacing(4)) border-0 p-0",
     "transition-opacity duration-150 motion-reduce:transition-none",
     "[[data-starting-style]>&]:opacity-0 [[data-ending-style]>&]:opacity-0",
   ].join(" "),
   variant: {
     // Under the middle of a radio button or a checkbox of 1rem, with the text under the label's.
-    line: "ms-[calc(0.5rem-1px)] border-border border-s-2 ps-[calc(1rem-1px)]",
-    indented: "ps-6",
+    line: "ms-[calc(0.5rem-1px)] border-border border-s-2 ps-[calc(var(--glowyx-conditional-fields-indent,1.5rem)-0.5rem-1px)]",
+    indented: "ps-(--glowyx-conditional-fields-indent,--spacing(6))",
     plain: "",
   },
 };
@@ -259,7 +259,7 @@ export const ConditionalFields = forwardRef<HTMLFieldSetElement, ConditionalFiel
       const isColumn =
         /grid/.test(display) || (/flex/.test(display) && /column/.test(flexDirection));
       const gap = isColumn ? Number.parseFloat(rowGap) || 0 : 0;
-      root.current?.style.setProperty("--glowyx-conditional-fields-gap", `${-gap}px`);
+      root.current?.style.setProperty("--conditional-fields-lift", `${-gap}px`);
     }, [shown]);
 
     const { announce, region } = useAnnounce();
@@ -355,8 +355,8 @@ export const ConditionalFields = forwardRef<HTMLFieldSetElement, ConditionalFiel
         className={cn(
           "min-w-0 not-has-[>[data-slot=conditional-fields-panel]:not([hidden])]:hidden",
           "transition-[margin] duration-150 ease-[cubic-bezier(0,0,0.2,1)] motion-reduce:transition-none",
-          "has-[>[data-starting-style]]:mt-(--glowyx-conditional-fields-gap)",
-          "has-[>[data-ending-style]]:mt-(--glowyx-conditional-fields-gap)",
+          "has-[>[data-starting-style]]:mt-(--conditional-fields-lift)",
+          "has-[>[data-ending-style]]:mt-(--conditional-fields-lift)",
           !settled && "transition-none",
         )}
       >

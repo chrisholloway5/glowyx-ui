@@ -1,0 +1,8 @@
+{
+  "id": "party-popper",
+  "title": "Party popper",
+  "category": "events",
+  "names": ["celebration", "confetti"],
+  "shapes": [{ "part": "party-popper" }],
+  "badges": ["plus", "check", "x", "alert", "music", "star", "user", "heart", "bell"]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "bone-zap",
+  "title": "Bone with bolt",
+  "category": "medicine",
+  "tags": [
+    "fast bone",
+    "instant bone",
+    "bone power",
+    "bone automation",
+    "fast skeleton",
+    "instant skeleton"
+  ],
+  "shapes": [{ "part": "bone" }, { "part": "badge-bolt" }]
+}

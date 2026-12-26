@@ -1,0 +1,14 @@
+{
+  "id": "book-open-sparkle",
+  "title": "Open book with spark",
+  "category": "education",
+  "tags": [
+    "reading with ai",
+    "generate reading",
+    "smart reading",
+    "magic reading",
+    "story with ai",
+    "generate story"
+  ],
+  "shapes": [{ "part": "book-open" }, { "part": "badge-sparkle" }]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "book-comic",
+  "title": "Comic book",
+  "category": "education",
+  "tags": ["graphic novel", "comics", "manga", "read"],
+  "shapes": [{ "part": "book" }, { "part": "badge-message", "inside": true, "move": [-4.5, -6.75] }]
+}

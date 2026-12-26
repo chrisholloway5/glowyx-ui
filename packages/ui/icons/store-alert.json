@@ -1,0 +1,17 @@
+{
+  "id": "store-alert",
+  "title": "Store with alert",
+  "category": "commerce",
+  "tags": [
+    "shop warning",
+    "shop problem",
+    "shop error",
+    "check shop",
+    "storefront warning",
+    "storefront problem"
+  ],
+  "shapes": [{ "part": "store-beside" }, { "part": "badge-alert" }],
+  "allow": {
+    "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+  }
+}

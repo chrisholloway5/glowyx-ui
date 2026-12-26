@@ -1,0 +1,14 @@
+{
+  "id": "doorbell-camera",
+  "title": "Doorbell with camera",
+  "category": "security",
+  "tags": [
+    "photo of doorbell",
+    "doorbell picture",
+    "scan doorbell",
+    "doorbell snapshot",
+    "photo of ring",
+    "ring picture"
+  ],
+  "shapes": [{ "part": "doorbell-beside" }, { "part": "badge-camera" }]
+}

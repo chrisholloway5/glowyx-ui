@@ -1,0 +1,14 @@
+{
+  "id": "receipt-down",
+  "title": "Receipt with arrow down",
+  "category": "billing",
+  "tags": [
+    "download receipt",
+    "receipt down",
+    "save receipt",
+    "lower receipt",
+    "download proof of purchase",
+    "proof of purchase down"
+  ],
+  "shapes": [{ "part": "receipt" }, { "part": "badge-arrow-down" }]
+}

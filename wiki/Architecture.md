@@ -22,7 +22,7 @@ glowyx-ui/
 │  ├─ src/content/items/       one entry for each piece
 │  ├─ src/examples/            the examples on the pages
 │  ├─ src/variants/            draws one combination of a piece's variants
-│  ├─ src/blocks/              templates
+│  ├─ src/blocks/              sections
 │  ├─ src/guides/              the guide pages, with the files they show in src/snippets/
 │  ├─ src/theme/               the theme maker
 │  ├─ src/site/                the site's own parts
@@ -36,7 +36,7 @@ glowyx-ui/
 
 ## Pieces
 
-A piece is a component, a chart, an effect, an animated icon, a hook, a template, a theme, a font, or code that several pieces share. It adds files of its own only, so that many people can add pieces at once. Its **entry**, `apps/docs/src/content/items/<id>.ts`, is data: kind, title, description, category, examples, props, variants and whatever else its page needs. Its page, its registry item and its place in every list are made from it.
+A piece is a component, a chart, an effect, an animated icon, a hook, a section, a theme, a font, or code that several pieces share. It adds files of its own only, so that many people can add pieces at once. Its **entry**, `apps/docs/src/content/items/<id>.ts`, is data: kind, title, description, category, examples, props, variants and whatever else its page needs. Its page, its registry item and its place in every list are made from it.
 
 `npm run new` writes a piece's files and `npm run item -- <id>` checks it alone. [Adding a piece](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/adding-a-piece.md) says how.
 
@@ -48,7 +48,7 @@ Every CSS variable is listed once: the shared ones in `packages/ui/src/tokens/`,
 
 ## Icons
 
-The icon set is drawn as data. `scripts/icons/build.ts`, part of `npm run build`, works out five styles from each drawing and writes a module for it, imported as `glowyx-ui/icons/<id>`. [Drawing icons](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/icons.md) has the rules.
+The icon set is drawn as data. `scripts/icons/build.ts`, part of `npm run build`, works out five styles from each drawing and writes them into modules that drawings share, so that thousands of icons stay a few hundred files. Each is imported as `glowyx-ui/icons/<id>`, and a build keeps only the icons it uses. [Drawing icons](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/icons.md) has the rules.
 
 ## Building blocks
 
@@ -77,7 +77,7 @@ The icon set is drawn as data. `scripts/icons/build.ts`, part of `npm run build`
 
 - Uses the shadcn registry format, served from the docs site at `/r/<name>.json`.
 - Items are built from the **same files** as the package. They declare their npm dependencies, other Glowyx items they need and any extra CSS variables.
-- Templates and fonts come by this route only.
+- Sections and fonts come by this route only.
 - CI installs the items into fresh apps through the shadcn CLI and builds them, so the copy route can't silently break.
 
 ## The docs site
@@ -104,7 +104,7 @@ The [CI workflow](https://github.com/chrisholloway5/glowyx-ui/blob/main/.github/
 | Package | Builds and checks the packed file, on Node 22 and 24 |
 | Copy registry | Installs items into fresh apps |
 | Pieces on a server | Renders and hydrates every example with React 18 and 19 |
-| Pieces | The same browser checks for every example, template and table of variants of the touched pieces: console, accessibility, narrow screens, large text, right to left, focus, reduced motion, forced colours and more |
+| Pieces | The same browser checks for every example, section and table of variants of the touched pieces: console, accessibility, narrow screens, large text, right to left, focus, reduced motion, forced colours and more |
 | Browser tests | The prebuilt stylesheet, and the touched pieces' own tests; some also in Firefox and WebKit |
 | Docs site, and in a browser | Builds the site as it goes online, weighs it and tests it |
 | CI passed | One result for all of the above. It is red when a job that had to run failed or was left out (`scripts/repo/passed.ts`) |

@@ -1,0 +1,15 @@
+{
+  "id": "megaphone-alert",
+  "title": "Megaphone with alert",
+  "category": "marketing",
+  "tags": [
+    "announcement warning",
+    "announcement problem",
+    "announcement error",
+    "check announcement",
+    "campaign warning",
+    "campaign problem"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "megaphone" }, { "part": "badge-alert" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "building-chart",
+  "title": "Building with bars",
+  "category": "buildings",
+  "tags": [
+    "company statistics",
+    "company report",
+    "company analytics",
+    "company numbers",
+    "office statistics",
+    "office report"
+  ],
+  "shapes": [{ "part": "building" }, { "part": "badge-chart" }]
+}

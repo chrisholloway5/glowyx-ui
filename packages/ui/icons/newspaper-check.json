@@ -1,0 +1,14 @@
+{
+  "id": "newspaper-check",
+  "title": "Newspaper with check",
+  "category": "education",
+  "tags": [
+    "news done",
+    "approved news",
+    "confirmed news",
+    "news complete",
+    "press done",
+    "approved press"
+  ],
+  "shapes": [{ "part": "newspaper" }, { "part": "badge-check" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "bag-shield",
+  "title": "Shopping bag with shield",
+  "category": "commerce",
+  "tags": [
+    "purchase protection",
+    "safe purchase",
+    "purchase security",
+    "insured purchase",
+    "order protection",
+    "safe order"
+  ],
+  "shapes": [{ "part": "bag" }, { "part": "badge-shield" }]
+}

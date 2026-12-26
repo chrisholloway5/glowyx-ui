@@ -1,0 +1,14 @@
+{
+  "id": "dice-sync",
+  "title": "Dice with round arrow",
+  "category": "games",
+  "tags": [
+    "refresh dice",
+    "sync dice",
+    "update dice",
+    "renew dice",
+    "refresh chance",
+    "sync chance"
+  ],
+  "shapes": [{ "part": "dice" }, { "part": "badge-sync" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "basket-alert",
+  "title": "Basket with alert",
+  "category": "commerce",
+  "tags": [
+    "shopping basket warning",
+    "shopping basket problem",
+    "shopping basket error",
+    "check shopping basket",
+    "groceries warning",
+    "groceries problem"
+  ],
+  "shapes": [{ "part": "basket" }, { "part": "badge-alert" }]
+}

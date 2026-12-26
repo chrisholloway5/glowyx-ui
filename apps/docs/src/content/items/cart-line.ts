@@ -238,4 +238,16 @@ export default {
     'A list item. Every control holds the name of the goods: "Remove Linen shirt", "Quantity, Linen shirt". The options are a description list, and notes describe the quantity, so they are read with it. Taking out and bringing back are each said once. An unavailable line keeps its Remove button and says that it isn\'t counted, in words and not by its grey alone.',
   motion:
     "A line folds to its Undo, and back, in 200 ms, so the lines below slide. With reduced motion it changes at once. While a change is being saved the price fades to grey, and nothing spins.",
+  variables: [
+    {
+      name: "--glowyx-cart-line-pad",
+      default: "1rem",
+      description: "The space over and under each line.",
+    },
+    {
+      name: "--glowyx-cart-line-picture-size",
+      default: "72px",
+      description: "How wide the picture is.",
+    },
+  ],
 } as const satisfies Item;

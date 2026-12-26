@@ -1,0 +1,11 @@
+{
+  "title": "Washing machine with its panel at the left, for a badge above",
+  "shapes": [
+    { "role": "body", "rect": [3.75, 2.25, 16.5, 19.5, 3] },
+    { "role": "dot", "circle": [7.5, 5.25, 1] },
+    { "role": "hole", "circle": [12, 14.25, 4.5], "only": "lines" },
+    { "role": "cut", "path": "M7.5 14.25c1.5-1.25 3-1.25 4.5 0s3 1.25 4.5 0", "only": "lines" },
+    { "role": "hole", "circle": [12, 14.25, 5.25], "only": "solid" },
+    { "role": "body", "path": "M9 14.25c1-.75 2-.75 3 0s2 .75 3 0a3 3 0 0 1-6 0z", "only": "solid" }
+  ]
+}

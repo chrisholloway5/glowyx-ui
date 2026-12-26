@@ -1,0 +1,14 @@
+{
+  "id": "notebook-user",
+  "title": "Notebook with person",
+  "category": "work",
+  "tags": [
+    "my journal",
+    "assigned journal",
+    "journal owner",
+    "personal journal",
+    "my notes",
+    "assigned notes"
+  ],
+  "shapes": [{ "part": "notebook" }, { "part": "badge-user" }]
+}

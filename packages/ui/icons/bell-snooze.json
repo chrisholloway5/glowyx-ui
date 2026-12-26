@@ -1,7 +1,7 @@
 {
   "id": "bell-snooze",
   "title": "Snoozed bell",
-  "category": "interface",
+  "category": "notifications",
   "tags": ["snooze", "later", "quiet hours", "pause alerts"],
   "shapes": [
     { "part": "bell" },

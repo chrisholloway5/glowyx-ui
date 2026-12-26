@@ -1,0 +1,10 @@
+{
+  "id": "sticky-note-question",
+  "title": "Sticky note with question mark",
+  "category": "work",
+  "tags": ["note help", "unknown note", "note missing", "which note", "memo help", "unknown memo"],
+  "shapes": [
+    { "part": "sticky-note" },
+    { "part": "badge-question", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

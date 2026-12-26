@@ -1,0 +1,10 @@
+{
+  "id": "greek-phi",
+  "title": "Phi, a Greek letter",
+  "category": "math",
+  "tags": ["phi", "golden ratio", "angle", "science"],
+  "shapes": [
+    { "role": "line", "circle": [12, 12, 6.75] },
+    { "role": "line", "line": [12, 2.25, 12, 21.75] }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "shape-flower",
+  "title": "Flower shape",
+  "category": "shapes",
+  "tags": ["six petals", "geometry", "figure", "polygon", "form"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M8.5 6A3.5 3.5 0 1 1 15.5 6A3.5 3.5 0 1 1 19 12A3.5 3.5 0 1 1 15.5 18A3.5 3.5 0 1 1 8.5 18A3.5 3.5 0 1 1 5 12A3.5 3.5 0 1 1 8.5 6Z"
+    }
+  ]
+}

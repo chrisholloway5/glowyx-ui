@@ -1,0 +1,7 @@
+{
+  "id": "web-url",
+  "title": "Web address",
+  "category": "development",
+  "tags": ["url", "link", "address bar", "domain", "website"],
+  "shapes": [{ "part": "window-top" }, { "role": "cut", "letters": ["URL", 12, 14.25] }]
+}

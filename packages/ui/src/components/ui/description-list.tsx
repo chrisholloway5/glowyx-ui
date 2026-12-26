@@ -218,7 +218,7 @@ export const DescriptionList = forwardRef<HTMLElement, DescriptionListProps>(
         textClasses[size],
         isInline
           ? "flex flex-wrap gap-x-6 gap-y-1"
-          : "@container/description-list grid w-full [:where(&>*)]:min-w-0",
+          : "@container/description-list grid w-full content-start [:where(&>*)]:min-w-0",
         layoutClasses[layout],
         layout === "stacked" && stackedTerms[size],
         isTable && cells[size],

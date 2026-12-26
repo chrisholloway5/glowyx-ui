@@ -1,0 +1,14 @@
+{
+  "id": "horse-alert",
+  "title": "Horse with alert",
+  "category": "animals",
+  "tags": [
+    "horse warning",
+    "horse problem",
+    "horse error",
+    "check horse",
+    "riding warning",
+    "riding problem"
+  ],
+  "shapes": [{ "part": "horse" }, { "part": "badge-alert" }]
+}

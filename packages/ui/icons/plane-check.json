@@ -1,0 +1,14 @@
+{
+  "id": "plane-check",
+  "title": "Plane with check",
+  "category": "aviation",
+  "tags": [
+    "flight done",
+    "approved flight",
+    "confirmed flight",
+    "flight complete",
+    "airplane done",
+    "approved airplane"
+  ],
+  "shapes": [{ "part": "plane" }, { "part": "badge-check" }]
+}

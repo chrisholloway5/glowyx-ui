@@ -1,0 +1,14 @@
+{
+  "id": "user-share",
+  "title": "User with arrow out",
+  "category": "people",
+  "tags": [
+    "share person",
+    "open person",
+    "export person",
+    "external person",
+    "share account",
+    "open account"
+  ],
+  "shapes": [{ "part": "user" }, { "part": "badge-arrow-out" }]
+}

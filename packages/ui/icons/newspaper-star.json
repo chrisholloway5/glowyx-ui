@@ -1,0 +1,14 @@
+{
+  "id": "newspaper-star",
+  "title": "Newspaper with star",
+  "category": "education",
+  "tags": [
+    "favorite news",
+    "featured news",
+    "best news",
+    "rate news",
+    "favorite press",
+    "featured press"
+  ],
+  "shapes": [{ "part": "newspaper" }, { "part": "badge-star" }]
+}

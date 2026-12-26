@@ -1,0 +1,14 @@
+{
+  "id": "download-clock",
+  "title": "Download with clock",
+  "category": "interface",
+  "tags": [
+    "download history",
+    "recent download",
+    "scheduled download",
+    "download time",
+    "save file history",
+    "recent save file"
+  ],
+  "shapes": [{ "part": "download" }, { "part": "badge-clock" }]
+}

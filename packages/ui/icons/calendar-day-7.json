@@ -1,0 +1,7 @@
+{
+  "id": "calendar-day-7",
+  "title": "7th of the month",
+  "category": "time",
+  "tags": ["7", "day 7", "date 7", "7th day"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["7", 12, 12.75] }]
+}

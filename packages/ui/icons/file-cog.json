@@ -1,0 +1,17 @@
+{
+  "id": "file-cog",
+  "title": "File settings",
+  "category": "files",
+  "tags": [
+    "file config",
+    "document settings",
+    "configure document",
+    "manage document",
+    "document options",
+    "page settings",
+    "settings file",
+    "environment",
+    "yaml"
+  ],
+  "shapes": [{ "part": "file" }, { "part": "badge-gear" }]
+}

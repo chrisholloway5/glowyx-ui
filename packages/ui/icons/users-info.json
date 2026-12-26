@@ -1,0 +1,18 @@
+{
+  "id": "users-info",
+  "title": "Users with info",
+  "category": "people",
+  "tags": [
+    "about people",
+    "people details",
+    "people information",
+    "more about people",
+    "about team",
+    "team details"
+  ],
+  "shapes": [
+    { "part": "user-beside", "move": [6, 0] },
+    { "part": "user-beside", "clear": 1.5 },
+    { "part": "badge-info" }
+  ]
+}

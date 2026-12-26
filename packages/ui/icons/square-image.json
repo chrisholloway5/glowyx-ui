@@ -1,0 +1,17 @@
+{
+  "id": "square-image",
+  "title": "Square with picture",
+  "category": "shapes",
+  "tags": [
+    "box picture",
+    "box photo",
+    "box thumbnail",
+    "box cover",
+    "square picture",
+    "square photo"
+  ],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-image", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "oven-wifi",
+  "title": "Oven with wireless signal",
+  "category": "appliances",
+  "tags": [
+    "wireless oven",
+    "connected oven",
+    "smart oven",
+    "oven online",
+    "wireless stove",
+    "connected stove"
+  ],
+  "shapes": [
+    { "part": "oven-blank" },
+    { "part": "badge-wifi", "inside": true, "move": [-6.75, -3] }
+  ]
+}

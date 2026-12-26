@@ -1,0 +1,14 @@
+{
+  "id": "tag-plus",
+  "title": "Tag with plus",
+  "category": "offers",
+  "tags": [
+    "add label",
+    "new label",
+    "create label",
+    "extra label",
+    "add price tag",
+    "new price tag"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "badge-plus" }]
+}

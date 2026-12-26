@@ -1,0 +1,14 @@
+{
+  "id": "file-bell",
+  "title": "File with bell",
+  "category": "files",
+  "tags": [
+    "document reminder",
+    "document notification",
+    "document alarm",
+    "notify about document",
+    "page reminder",
+    "page notification"
+  ],
+  "shapes": [{ "part": "file" }, { "part": "badge-bell" }]
+}

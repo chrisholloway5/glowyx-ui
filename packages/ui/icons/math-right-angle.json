@@ -1,0 +1,10 @@
+{
+  "id": "math-right-angle",
+  "title": "Right angle",
+  "category": "math",
+  "tags": ["ninety degrees", "geometry", "corner", "perpendicular"],
+  "shapes": [
+    { "role": "line", "points": [[3.75, 3.75], [3.75, 20.25], [20.25, 20.25]] },
+    { "role": "line", "points": [[3.75, 12.75], [11.25, 12.75], [11.25, 20.25]] }
+  ]
+}

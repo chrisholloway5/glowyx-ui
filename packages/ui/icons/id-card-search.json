@@ -1,0 +1,14 @@
+{
+  "id": "id-card-search",
+  "title": "ID card search",
+  "category": "people",
+  "tags": [
+    "find id card",
+    "look for id card",
+    "browse id card",
+    "id card lookup",
+    "find identification",
+    "look for identification"
+  ],
+  "shapes": [{ "part": "id-card" }, { "part": "badge-search" }]
+}

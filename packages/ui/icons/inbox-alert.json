@@ -1,0 +1,14 @@
+{
+  "id": "inbox-alert",
+  "title": "Inbox with alert",
+  "category": "mail",
+  "tags": [
+    "inbox warning",
+    "inbox problem",
+    "inbox error",
+    "check inbox",
+    "incoming mail warning",
+    "incoming mail problem"
+  ],
+  "shapes": [{ "part": "inbox" }, { "part": "badge-alert" }]
+}

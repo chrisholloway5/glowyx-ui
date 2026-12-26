@@ -1,0 +1,11 @@
+{
+  "id": "cent",
+  "title": "Cent",
+  "category": "payments",
+  "tags": ["penny", "coin", "money", "currency"],
+  "shapes": [
+    { "role": "line", "arc": [12, 12, 5.25, 45, 315] },
+    { "role": "line", "line": [12, 3.75, 12, 6.75] },
+    { "role": "line", "line": [12, 17.25, 12, 20.25] }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "cart-down",
+  "title": "Cart with arrow down",
+  "category": "commerce",
+  "tags": [
+    "download basket",
+    "basket down",
+    "save basket",
+    "lower basket",
+    "download shopping",
+    "shopping down"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "cart" }, { "part": "badge-arrow-down" }]
+}

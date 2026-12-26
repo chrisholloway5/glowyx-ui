@@ -158,4 +158,12 @@ export default {
     "The name says all there is: \"Cart, €147.00, 3 items\", with the true number where the badge says 99+. Badge and total aren't read a second time. The count isn't announced when it changes: say it where something is added. As the trigger of a Drawer or a Popover it tells that it opens one, and whether it is open. The badge has a ring in the page's colour, so it stands out from the icon.",
   motion:
     "The badge swells for 200 ms when the count rises, and stays as it is with reduced motion. The spinner of `busy` comes after 200 ms, and stands still with reduced motion.",
+  variables: [
+    {
+      name: "--glowyx-cart-button-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The badge with the number of things.",
+    },
+  ],
 } as const satisfies Item;

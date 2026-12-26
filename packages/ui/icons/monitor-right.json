@@ -1,0 +1,18 @@
+{
+  "id": "monitor-right",
+  "title": "Monitor with arrow right",
+  "category": "devices",
+  "tags": [
+    "next screen",
+    "forward screen",
+    "outgoing screen",
+    "move screen",
+    "next desktop",
+    "forward desktop"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "monitor" },
+    { "part": "badge-arrow-right", "inside": true, "move": [-6.75, -9] }
+  ]
+}

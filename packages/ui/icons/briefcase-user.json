@@ -1,0 +1,14 @@
+{
+  "id": "briefcase-user",
+  "title": "Briefcase with person",
+  "category": "business",
+  "tags": [
+    "my job",
+    "assigned job",
+    "job owner",
+    "personal job",
+    "my portfolio",
+    "assigned portfolio"
+  ],
+  "shapes": [{ "part": "briefcase-beside" }, { "part": "badge-user" }]
+}

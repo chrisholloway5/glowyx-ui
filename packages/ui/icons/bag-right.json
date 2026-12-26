@@ -1,0 +1,15 @@
+{
+  "id": "bag-right",
+  "title": "Shopping bag with arrow right",
+  "category": "commerce",
+  "tags": [
+    "next purchase",
+    "forward purchase",
+    "outgoing purchase",
+    "move purchase",
+    "next order",
+    "forward order"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "bag" }, { "part": "badge-arrow-right" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "smoke-detector-wifi",
+  "title": "Smoke detector with wireless signal",
+  "category": "security",
+  "tags": [
+    "wireless smoke alarm",
+    "connected smoke alarm",
+    "smart smoke alarm",
+    "smoke alarm online",
+    "wireless fire alarm",
+    "connected fire alarm"
+  ],
+  "shapes": [{ "part": "smoke-detector-beside" }, { "part": "badge-wifi" }]
+}

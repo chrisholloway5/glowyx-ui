@@ -1,0 +1,14 @@
+{
+  "id": "podcast-check",
+  "title": "Podcast with check",
+  "category": "audio",
+  "tags": [
+    "podcast done",
+    "approved podcast",
+    "confirmed podcast",
+    "podcast complete",
+    "episode done",
+    "approved episode"
+  ],
+  "shapes": [{ "part": "podcast-beside" }, { "part": "badge-check" }]
+}

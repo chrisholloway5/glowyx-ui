@@ -83,9 +83,9 @@ function warnOfLongInitials(initials: string) {
 
 /** In rem, so that a mark grows with the text beside it. Its corners go square in a square theme. */
 const boxSizes = {
-  sm: "h-4.5 w-7 rounded-[calc(var(--radius)*0.1875)]",
-  md: "h-6 w-9.5 rounded-[calc(var(--radius)*0.25)]",
-  lg: "h-8 w-12.5 rounded-[calc(var(--radius)*0.375)]",
+  sm: "h-4.5 w-7 rounded-(--glowyx-payment-mark-radius,calc(var(--radius)*0.1875))",
+  md: "h-6 w-9.5 rounded-(--glowyx-payment-mark-radius,calc(var(--radius)*0.25))",
+  lg: "h-8 w-12.5 rounded-(--glowyx-payment-mark-radius,calc(var(--radius)*0.375))",
 };
 
 const iconSizes = { sm: "size-3", md: "size-4", lg: "size-5" };

@@ -1,0 +1,14 @@
+{
+  "id": "tag-off",
+  "title": "Tag off",
+  "category": "offers",
+  "tags": [
+    "no label",
+    "label disabled",
+    "turn off label",
+    "without label",
+    "no price tag",
+    "price tag disabled"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "slash" }]
+}

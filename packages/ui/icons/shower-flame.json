@@ -1,0 +1,14 @@
+{
+  "id": "shower-flame",
+  "title": "Shower with flame",
+  "category": "bathroom",
+  "tags": [
+    "hot shower",
+    "shower heat",
+    "popular shower",
+    "trending shower",
+    "hot bathroom",
+    "bathroom heat"
+  ],
+  "shapes": [{ "part": "shower-beside" }, { "part": "badge-flame", "clear": 0, "move": [-4.5, 0] }]
+}

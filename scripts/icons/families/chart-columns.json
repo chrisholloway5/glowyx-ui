@@ -1,0 +1,8 @@
+{
+  "id": "chart-columns",
+  "title": "Column chart",
+  "category": "charts",
+  "names": ["chart", "report"],
+  "shapes": [{ "part": "chart-columns" }],
+  "badges": ["plus", "check", "x", "alert", "pencil", "minus", "sparkle", "search", "filter"]
+}

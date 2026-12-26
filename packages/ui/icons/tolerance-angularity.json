@@ -1,0 +1,11 @@
+{
+  "id": "tolerance-angularity",
+  "title": "Angularity",
+  "category": "manufacturing",
+  "tags": ["set angle", "technical drawing", "tolerance", "measurement", "engineering"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 5.25, 19.5, 13.5, 1.5] },
+    { "role": "cut", "line": [15.75, 5.25, 15.75, 18.75] },
+    { "role": "cut", "points": [[12.75, 8.25], [5.25, 15.75], [12.75, 15.75]] }
+  ]
+}

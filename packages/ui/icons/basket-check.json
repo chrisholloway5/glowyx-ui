@@ -1,0 +1,14 @@
+{
+  "id": "basket-check",
+  "title": "Basket with check",
+  "category": "commerce",
+  "tags": [
+    "shopping basket done",
+    "approved shopping basket",
+    "confirmed shopping basket",
+    "shopping basket complete",
+    "groceries done",
+    "approved groceries"
+  ],
+  "shapes": [{ "part": "basket" }, { "part": "badge-check" }]
+}

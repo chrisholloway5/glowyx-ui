@@ -1,0 +1,7 @@
+{
+  "id": "trophy-plus",
+  "title": "Trophy with plus",
+  "category": "sports",
+  "tags": ["add trophy", "new trophy", "create trophy", "extra trophy", "add winner", "new winner"],
+  "shapes": [{ "part": "trophy" }, { "part": "badge-plus" }]
+}

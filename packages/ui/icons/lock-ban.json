@@ -1,0 +1,14 @@
+{
+  "id": "lock-ban",
+  "title": "Lock with stop sign",
+  "category": "security",
+  "tags": [
+    "blocked password",
+    "no password",
+    "forbidden password",
+    "not allowed password",
+    "blocked access",
+    "no access"
+  ],
+  "shapes": [{ "part": "lock" }, { "part": "badge-ban" }]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "calendar-saturday",
+  "title": "Saturday",
+  "category": "time",
+  "tags": ["sat", "weekday", "every saturday", "day of the week"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["SA", 12, 12.75] }]
+}

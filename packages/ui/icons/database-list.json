@@ -1,0 +1,14 @@
+{
+  "id": "database-list",
+  "title": "Database with list",
+  "category": "data",
+  "tags": [
+    "records list",
+    "records contents",
+    "all records",
+    "records index",
+    "storage list",
+    "storage contents"
+  ],
+  "shapes": [{ "part": "database" }, { "part": "badge-list" }]
+}

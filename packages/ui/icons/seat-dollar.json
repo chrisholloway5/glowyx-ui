@@ -1,0 +1,17 @@
+{
+  "id": "seat-dollar",
+  "title": "Seat with dollar sign",
+  "category": "travel",
+  "tags": [
+    "seat price",
+    "seat cost",
+    "paid seat",
+    "seat payment",
+    "place to sit price",
+    "place to sit cost"
+  ],
+  "shapes": [
+    { "part": "seat" },
+    { "part": "badge-dollar", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

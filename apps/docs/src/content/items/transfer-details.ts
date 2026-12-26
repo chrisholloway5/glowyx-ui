@@ -135,4 +135,22 @@ export default {
   accessibility:
     "A named group with a description list, so each value is read with its label, and the IBAN in groups of four. The buttons are named “Copy the IBAN” and say “Copied”. The code is an image with a name, and never the only way. When the status changes, its sentence is read out politely.",
   motion: "Nothing moves.",
+  variables: [
+    {
+      name: "--glowyx-transfer-details-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-card, calc(var(--radius) * 1.25))",
+      description: "The corner of the card.",
+    },
+    {
+      name: "--glowyx-transfer-details-pad",
+      default: "1.25rem",
+      description: "The space inside the card.",
+    },
+    {
+      name: "--glowyx-transfer-details-code-size",
+      default: "10rem",
+      description: "How large the code to scan is.",
+    },
+  ],
 } as const satisfies Item;

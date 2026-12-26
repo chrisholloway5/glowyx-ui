@@ -1,0 +1,14 @@
+{
+  "id": "drone-alert",
+  "title": "Drone with alert",
+  "category": "aviation",
+  "tags": [
+    "drone warning",
+    "drone problem",
+    "drone error",
+    "check drone",
+    "quadcopter warning",
+    "quadcopter problem"
+  ],
+  "shapes": [{ "part": "drone-beside" }, { "part": "badge-alert" }]
+}

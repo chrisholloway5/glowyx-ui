@@ -1,0 +1,14 @@
+{
+  "id": "window-pause",
+  "title": "Window with pause",
+  "category": "interface",
+  "tags": [
+    "pause browser window",
+    "browser window on hold",
+    "hold browser window",
+    "suspended browser window",
+    "pause program",
+    "program on hold"
+  ],
+  "shapes": [{ "part": "window" }, { "part": "badge-pause", "inside": true, "move": [-6.75, -4.5] }]
+}

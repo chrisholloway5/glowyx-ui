@@ -1,0 +1,14 @@
+{
+  "id": "book-open-pause",
+  "title": "Open book with pause",
+  "category": "education",
+  "tags": [
+    "pause reading",
+    "reading on hold",
+    "hold reading",
+    "suspended reading",
+    "pause story",
+    "story on hold"
+  ],
+  "shapes": [{ "part": "book-open" }, { "part": "badge-pause" }]
+}

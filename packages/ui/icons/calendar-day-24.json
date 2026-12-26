@@ -1,0 +1,7 @@
+{
+  "id": "calendar-day-24",
+  "title": "24th of the month",
+  "category": "time",
+  "tags": ["24", "day 24", "date 24", "24th day"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["24", 12, 12.75] }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "balloon-music",
+  "title": "Balloon with note",
+  "category": "events",
+  "tags": [
+    "balloon music",
+    "balloon song",
+    "balloon sound",
+    "balloon audio",
+    "party music",
+    "party song"
+  ],
+  "shapes": [{ "part": "balloon" }, { "part": "badge-music" }]
+}

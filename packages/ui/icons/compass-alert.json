@@ -1,0 +1,14 @@
+{
+  "id": "compass-alert",
+  "title": "Compass with alert",
+  "category": "maps",
+  "tags": [
+    "compass warning",
+    "compass problem",
+    "compass error",
+    "check compass",
+    "direction warning",
+    "direction problem"
+  ],
+  "shapes": [{ "part": "compass-beside" }, { "part": "badge-alert" }]
+}

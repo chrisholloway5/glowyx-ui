@@ -1,0 +1,16 @@
+{
+  "id": "plant-filter",
+  "title": "Process filter",
+  "category": "manufacturing",
+  "tags": ["strain", "process plant", "piping diagram", "machine", "flow"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[3.75, 3.75, 1.5], [20.25, 3.75], [20.25, 20.25, 1.5], [3.75, 20.25]],
+      "close": true
+    },
+    { "role": "cut", "line": [3.75, 20.25, 7.25, 16.75] },
+    { "role": "cut", "line": [10.25, 13.75, 13.75, 10.25] },
+    { "role": "cut", "line": [16.75, 7.25, 20.25, 3.75] }
+  ]
+}

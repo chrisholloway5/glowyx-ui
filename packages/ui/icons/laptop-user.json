@@ -1,0 +1,14 @@
+{
+  "id": "laptop-user",
+  "title": "Laptop with person",
+  "category": "devices",
+  "tags": [
+    "my notebook computer",
+    "assigned notebook computer",
+    "notebook computer owner",
+    "personal notebook computer",
+    "my computer",
+    "assigned computer"
+  ],
+  "shapes": [{ "part": "laptop" }, { "part": "badge-user", "inside": true, "move": [-6.75, -9] }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "drive-heart",
+  "title": "Drive with heart",
+  "category": "hardware",
+  "tags": [
+    "loved hard drive",
+    "liked hard drive",
+    "hard drive wishlist",
+    "health hard drive",
+    "loved disk",
+    "liked disk"
+  ],
+  "shapes": [{ "part": "drive-beside" }, { "part": "badge-heart" }]
+}

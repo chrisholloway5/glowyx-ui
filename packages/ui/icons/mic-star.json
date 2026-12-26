@@ -1,0 +1,14 @@
+{
+  "id": "mic-star",
+  "title": "Microphone with star",
+  "category": "audio",
+  "tags": [
+    "favorite microphone",
+    "featured microphone",
+    "best microphone",
+    "rate microphone",
+    "favorite recording",
+    "featured recording"
+  ],
+  "shapes": [{ "part": "mic" }, { "part": "badge-star" }]
+}

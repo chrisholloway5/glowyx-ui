@@ -1,0 +1,7 @@
+{
+  "id": "file-aac",
+  "title": "AAC file",
+  "category": "files",
+  "tags": ["sound", "audio", "song", "compressed"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["AAC", 12, 14.25] }]
+}

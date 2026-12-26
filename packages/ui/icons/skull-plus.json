@@ -1,0 +1,7 @@
+{
+  "id": "skull-plus",
+  "title": "Skull with plus",
+  "category": "games",
+  "tags": ["add danger", "new danger", "create danger", "extra danger", "add death", "new death"],
+  "shapes": [{ "part": "skull-beside" }, { "part": "badge-plus" }]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "month-december",
+  "title": "December",
+  "category": "time",
+  "tags": ["dec", "month 12", "calendar page", "winter"],
+  "shapes": [{ "part": "calendar-top" }, { "role": "cut", "letters": ["DEC", 12, 14.25] }]
+}

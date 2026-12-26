@@ -102,4 +102,12 @@ export default {
   accessibility:
     "Screen readers get the limit with the field's description. What changes at each key is hidden from them. Half a second after the typing stops they hear the count, but only near the limit: from `threshold` on, or from 80% without one. Too many shows in words and weight, not only in red; a bar gets thicker, but has no words, so give its Field an error message.",
   motion: "The ring grows and the bar gets thicker over 150 ms; at once with reduced motion.",
+  variables: [
+    {
+      name: "--glowyx-character-count-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The filled part of the bar and of the ring, as long as there is room left.",
+    },
+  ],
 } as const satisfies Item;

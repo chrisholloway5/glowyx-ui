@@ -1,0 +1,14 @@
+{
+  "id": "book-open-pencil",
+  "title": "Open book edit",
+  "category": "education",
+  "tags": [
+    "edit reading",
+    "change reading",
+    "rename reading",
+    "write reading",
+    "edit story",
+    "change story"
+  ],
+  "shapes": [{ "part": "book-open" }, { "part": "badge-pencil" }]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "phone-medical",
+  "title": "Phone with medical cross",
+  "category": "calls",
+  "tags": [
+    "medical app",
+    "medical call",
+    "health call",
+    "call for patients",
+    "emergency call",
+    "medical telephone",
+    "telemedicine",
+    "phone",
+    "doctor"
+  ],
+  "shapes": [
+    { "part": "phone" },
+    { "part": "badge-medical", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "cloud-chart",
+  "title": "Cloud with bars",
+  "category": "cloud",
+  "tags": [
+    "hosting statistics",
+    "hosting report",
+    "hosting analytics",
+    "hosting numbers",
+    "online storage statistics",
+    "online storage report"
+  ],
+  "shapes": [{ "part": "cloud" }, { "part": "badge-chart" }]
+}

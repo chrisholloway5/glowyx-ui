@@ -203,4 +203,12 @@ export default {
     "A group named after the goods, with a text field and two buttons, all of them tab stops. Each button says what it is about: Increase quantity of Linen shirt. At the most the plus keeps the focus, is marked as disabled and says why it does nothing. A screen reader hears the new quantity once the presses rest for half a second. The buttons are 32 px, and 24 px at the size `sm`.",
   motion:
     "The Add button widens over 150 ms, and at once with reduced motion. The ring of `pending` comes after 200 ms and breathes, or stands still with reduced motion.",
+  variables: [
+    {
+      name: "--glowyx-quantity-stepper-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-control, calc(var(--radius) * 4))",
+      description: "The corner of the frame, of its buttons and of the number.",
+    },
+  ],
 } as const satisfies Item;

@@ -1,0 +1,14 @@
+{
+  "id": "robot-vacuum-x",
+  "title": "Robot vacuum with cross",
+  "category": "cleaning",
+  "tags": [
+    "delete robot vacuum",
+    "cancel robot vacuum",
+    "robot vacuum failed",
+    "close robot vacuum",
+    "delete cleaner",
+    "cancel cleaner"
+  ],
+  "shapes": [{ "part": "robot-vacuum" }, { "part": "badge-cross" }]
+}

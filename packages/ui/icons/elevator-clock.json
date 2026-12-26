@@ -1,0 +1,14 @@
+{
+  "id": "elevator-clock",
+  "title": "Elevator with clock",
+  "category": "buildings",
+  "tags": [
+    "lift history",
+    "recent lift",
+    "scheduled lift",
+    "lift time",
+    "elevator history",
+    "recent elevator"
+  ],
+  "shapes": [{ "part": "elevator" }, { "part": "badge-clock" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "drive-question",
+  "title": "Drive with question mark",
+  "category": "hardware",
+  "tags": [
+    "hard drive help",
+    "unknown hard drive",
+    "hard drive missing",
+    "which hard drive",
+    "disk help",
+    "unknown disk"
+  ],
+  "shapes": [{ "part": "drive-beside" }, { "part": "badge-question" }]
+}

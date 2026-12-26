@@ -1,0 +1,14 @@
+{
+  "id": "building-trend",
+  "title": "Building with line going up",
+  "category": "buildings",
+  "tags": [
+    "company growth",
+    "rising company",
+    "company trend",
+    "company performance",
+    "office growth",
+    "rising office"
+  ],
+  "shapes": [{ "part": "building" }, { "part": "badge-trend" }]
+}

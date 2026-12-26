@@ -1,0 +1,17 @@
+{
+  "id": "square-trend",
+  "title": "Square with line going up",
+  "category": "shapes",
+  "tags": [
+    "box growth",
+    "rising box",
+    "box trend",
+    "box performance",
+    "square growth",
+    "rising square"
+  ],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-trend", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

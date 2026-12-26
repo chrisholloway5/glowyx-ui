@@ -1,0 +1,14 @@
+{
+  "id": "user-ban",
+  "title": "User with stop sign",
+  "category": "people",
+  "tags": [
+    "blocked person",
+    "no person",
+    "forbidden person",
+    "not allowed person",
+    "blocked account",
+    "no account"
+  ],
+  "shapes": [{ "part": "user" }, { "part": "badge-ban" }]
+}

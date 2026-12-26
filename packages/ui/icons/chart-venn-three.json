@@ -1,0 +1,11 @@
+{
+  "id": "chart-venn-three",
+  "title": "Venn diagram of three",
+  "category": "charts",
+  "tags": ["chart venn three", "sets", "overlap", "common", "diagram"],
+  "shapes": [
+    { "role": "line", "circle": [12, 8.75, 6.5] },
+    { "role": "line", "circle": [8.75, 15.25, 6.5] },
+    { "role": "line", "circle": [15.25, 15.25, 6.5] }
+  ]
+}

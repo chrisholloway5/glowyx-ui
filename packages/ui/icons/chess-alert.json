@@ -1,0 +1,14 @@
+{
+  "id": "chess-alert",
+  "title": "Chess piece with alert",
+  "category": "games",
+  "tags": [
+    "chess warning",
+    "chess problem",
+    "chess error",
+    "check chess",
+    "strategy warning",
+    "strategy problem"
+  ],
+  "shapes": [{ "part": "chess" }, { "part": "badge-alert" }]
+}

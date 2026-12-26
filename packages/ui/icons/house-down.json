@@ -1,0 +1,14 @@
+{
+  "id": "house-down",
+  "title": "House with arrow down",
+  "category": "home",
+  "tags": [
+    "download home",
+    "home down",
+    "save home",
+    "lower home",
+    "download property",
+    "property down"
+  ],
+  "shapes": [{ "part": "home-beside" }, { "part": "badge-arrow-down" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "tent-star",
+  "title": "Tent with star",
+  "category": "outdoors",
+  "tags": [
+    "favorite camping",
+    "featured camping",
+    "best camping",
+    "rate camping",
+    "favorite campsite",
+    "featured campsite"
+  ],
+  "shapes": [{ "part": "tent" }, { "part": "badge-star" }]
+}

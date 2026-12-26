@@ -1,0 +1,14 @@
+{
+  "id": "code-zap",
+  "title": "Code with bolt",
+  "category": "development",
+  "tags": [
+    "fast code",
+    "instant code",
+    "code power",
+    "code automation",
+    "fast source",
+    "instant source"
+  ],
+  "shapes": [{ "part": "code-beside" }, { "part": "badge-bolt" }]
+}

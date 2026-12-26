@@ -1,0 +1,14 @@
+{
+  "id": "lightbulb-lock",
+  "title": "Light bulb with lock",
+  "category": "business",
+  "tags": [
+    "private idea",
+    "locked idea",
+    "protected idea",
+    "secure idea",
+    "private suggestion",
+    "locked suggestion"
+  ],
+  "shapes": [{ "part": "lightbulb" }, { "part": "badge-lock" }]
+}

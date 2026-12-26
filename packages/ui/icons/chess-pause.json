@@ -1,0 +1,14 @@
+{
+  "id": "chess-pause",
+  "title": "Chess piece with pause",
+  "category": "games",
+  "tags": [
+    "pause chess",
+    "chess on hold",
+    "hold chess",
+    "suspended chess",
+    "pause strategy",
+    "strategy on hold"
+  ],
+  "shapes": [{ "part": "chess" }, { "part": "badge-pause" }]
+}

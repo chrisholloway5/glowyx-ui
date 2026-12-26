@@ -1,0 +1,14 @@
+{
+  "id": "drive-user",
+  "title": "Drive with person",
+  "category": "hardware",
+  "tags": [
+    "my hard drive",
+    "assigned hard drive",
+    "hard drive owner",
+    "personal hard drive",
+    "my disk",
+    "assigned disk"
+  ],
+  "shapes": [{ "part": "drive-beside" }, { "part": "badge-user" }]
+}

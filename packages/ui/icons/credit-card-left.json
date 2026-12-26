@@ -1,0 +1,15 @@
+{
+  "id": "credit-card-left",
+  "title": "Credit card with arrow left",
+  "category": "payments",
+  "tags": [
+    "previous bank card",
+    "bank card back",
+    "incoming bank card",
+    "receive bank card",
+    "previous payment card",
+    "payment card back"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "card" }, { "part": "badge-arrow-left" }]
+}

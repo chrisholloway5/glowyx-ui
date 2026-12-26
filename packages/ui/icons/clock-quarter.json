@@ -1,0 +1,10 @@
+{
+  "id": "clock-quarter",
+  "title": "Fifteen minutes",
+  "category": "time",
+  "tags": ["quarter hour", "short", "time", "part"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "dot", "path": "M12 5.75a6.25 6.25 0 0 1 6.25 6.25h-5.5a.75.75 0 0 1-.75-.75z" }
+  ]
+}

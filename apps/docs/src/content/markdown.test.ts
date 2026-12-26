@@ -5,7 +5,7 @@ import { hasPage, isDrawn, themeSort } from "./kinds.ts";
 import { fence, listMarkdown, llmsText, neededFor, pieceMarkdown } from "./markdown.ts";
 import { allPages } from "./pages.ts";
 import { REGISTRY_URL, SITE_URL } from "./site.ts";
-import { startCommand } from "./templates.ts";
+import { isOut, startCommand } from "./templates.ts";
 import { hasTwin } from "./twins.ts";
 
 const pieces = items.filter(hasPage);
@@ -75,9 +75,11 @@ describe("a piece's page as Markdown", () => {
         .split(`${REGISTRY_URL}/`)
         .slice(1)
         .flatMap((rest) => /^([\w-]+)\.json/.exec(rest)?.[1] ?? []);
-    // A template is an app of its own and not in the registry: one command starts it.
+    // A template is an app of its own and not in the registry: one command starts it, once it works.
     const isNamed = (text: string, item: PageItem) =>
-      item.kind === "template" ? text.includes(startCommand(item)) : named(text).includes(item.id);
+      item.kind === "template"
+        ? text.includes(startCommand(item)) === isOut(item)
+        : named(text).includes(item.id);
     expect(
       wrong((text, item) => !isNamed(text, item) || named(text).some((each) => !ids.has(each))),
     ).toEqual([]);
@@ -89,6 +91,35 @@ describe("a piece's page as Markdown", () => {
       pieces: ["button"],
       packages: ["lucide-react"],
     });
+  });
+
+  it("gives a template's command and file once npm has its package, and its sections before", () => {
+    for (const item of pieces) {
+      if (item.kind !== "template") continue;
+      vi.stubEnv("NPM_VERSION", item.since);
+      const out = pieceMarkdown(item);
+      expect(out).toContain(`/tree/v${item.since}/templates/${item.id}"`);
+      expect(out).toContain(`${SITE_URL}/templates/${item.id}.zip`);
+      vi.stubEnv("NPM_VERSION", "0.0.1");
+      const before = pieceMarkdown(item);
+      expect(before).not.toMatch(/create-next-app|\.zip/);
+      for (const section of item.pages.flatMap(({ sections }) => sections)) {
+        expect(before).toContain(`${REGISTRY_URL}/${section}.json`);
+      }
+      for (const { path } of item.pages) expect(before).toContain(`(\`${path}\`)`);
+    }
+  });
+
+  it("names the sections of a template's page, and none where it has none", () => {
+    for (const item of pieces) {
+      if (item.kind !== "template") continue;
+      const [{ title, path, does }] = item.pages;
+      const line = `${title} (\`${path}\`): ${does}`;
+      const withSections = (...sections: string[]) =>
+        pieceMarkdown({ ...item, pages: [{ title, path, does, sections }] });
+      expect(withSections("legal-page")).toContain(`${line} Its sections: [`);
+      expect(withSections()).toContain(`${line}\n`);
+    }
   });
 
   it("marks the props that have to be there, and puts them first", () => {

@@ -1,0 +1,18 @@
+{
+  "id": "bicycle-user",
+  "title": "Bicycle with person",
+  "category": "transport",
+  "tags": [
+    "my bike",
+    "assigned bike",
+    "bike owner",
+    "personal bike",
+    "my cycling",
+    "assigned cycling"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "bicycle-beside" },
+    { "part": "badge-user", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

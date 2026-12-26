@@ -1,0 +1,14 @@
+{
+  "id": "globe-minus",
+  "title": "Globe with minus",
+  "category": "connectivity",
+  "tags": [
+    "remove website",
+    "take away website",
+    "fewer website",
+    "less website",
+    "remove internet",
+    "take away internet"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-minus" }]
+}

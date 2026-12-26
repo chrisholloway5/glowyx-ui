@@ -130,11 +130,11 @@ export const guideList = [
   },
   {
     slug: "using-templates",
-    title: "Using templates",
-    searchTitle: "Using a template in your app",
+    title: "Using sections",
+    searchTitle: "Using a section in your app",
     description:
-      "Copy a template, put your own words and data in it, and keep it accessible while you do.",
-    keywords: ["copy a template", "starter page", "change the text", "blocks"],
+      "Copy a section, put your own words and data in it, and keep it accessible while you do.",
+    keywords: ["copy a section", "starter page", "change the text", "blocks", "using templates"],
   },
 ] as const satisfies readonly GuideData[];
 

@@ -1,0 +1,7 @@
+{
+  "id": "file-mov",
+  "title": "MOV file",
+  "category": "files",
+  "tags": ["video", "clip", "movie", "camera"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["MOV", 12, 14.25] }]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "chair-minus",
+  "title": "Chair with minus",
+  "category": "furniture",
+  "tags": [
+    "remove chair",
+    "take away chair",
+    "fewer chair",
+    "less chair",
+    "remove seat",
+    "take away seat"
+  ],
+  "shapes": [
+    { "part": "chair-beside" },
+    { "part": "badge-minus", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

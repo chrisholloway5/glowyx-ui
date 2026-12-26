@@ -1,0 +1,14 @@
+{
+  "id": "globe-question",
+  "title": "Globe with question mark",
+  "category": "connectivity",
+  "tags": [
+    "website help",
+    "unknown website",
+    "website missing",
+    "which website",
+    "internet help",
+    "unknown internet"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-question" }]
+}

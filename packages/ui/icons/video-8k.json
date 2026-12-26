@@ -1,0 +1,10 @@
+{
+  "id": "video-8k",
+  "title": "8K video",
+  "category": "video",
+  "tags": ["ultra hd", "resolution", "screen", "sharp"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 5.25, 19.5, 13.5, 3] },
+    { "role": "cut", "letters": ["8K", 12, 8.25, 7.5] }
+  ]
+}

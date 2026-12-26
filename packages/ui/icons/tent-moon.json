@@ -1,0 +1,17 @@
+{
+  "id": "tent-moon",
+  "title": "Tent with moon",
+  "category": "outdoors",
+  "tags": [
+    "overnight camp",
+    "camping at night",
+    "night camping",
+    "sleeping camping",
+    "camping do not disturb",
+    "campsite at night",
+    "moon",
+    "camping",
+    "stars"
+  ],
+  "shapes": [{ "part": "tent" }, { "part": "badge-moon" }]
+}

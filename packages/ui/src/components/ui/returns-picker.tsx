@@ -484,7 +484,10 @@ const Picker = forwardRef<HTMLDivElement, Omit<ReturnsPickerProps, "currency" | 
               data-slot="returns-picker-layout"
               className="grid min-w-0 items-start gap-6 @3xl:has-[>[data-slot=returns-picker-aside]]:grid-cols-[minmax(0,1fr)_19rem] @3xl:gap-8"
             >
-              <div data-slot="returns-picker-main" className="flex min-w-0 flex-col gap-6">
+              <div
+                data-slot="returns-picker-main"
+                className="flex min-w-0 flex-col gap-(--glowyx-returns-picker-gap,--spacing(6))"
+              >
                 <Fieldset
                   data-slot="returns-picker-items"
                   disabled={disabled}
@@ -506,14 +509,14 @@ const Picker = forwardRef<HTMLDivElement, Omit<ReturnsPickerProps, "currency" | 
                     <div
                       ref={list}
                       data-slot="returns-picker-box"
-                      className="min-w-0 rounded-lg border border-border bg-card [&>:first-child>li:first-child]:rounded-t-[calc(var(--radius)-1px)]"
+                      className="min-w-0 rounded-(--glowyx-returns-picker-radius,--theme(--radius-lg)) border border-border bg-card [&>:first-child>li:first-child]:rounded-t-[calc(var(--glowyx-returns-picker-radius,var(--radius))-1px)]"
                     >
                       {open.length > 1 && (
                         <label
                           data-slot="returns-picker-all"
                           data-disabled={disabled ? "" : undefined}
                           className={cn(
-                            "flex min-w-0 cursor-(--glowyx-cursor-action,pointer) items-center gap-3 rounded-t-[calc(var(--radius)-1px)] border-border border-b px-3 transition-colors duration-150 data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) motion-reduce:transition-none",
+                            "flex min-w-0 cursor-(--glowyx-cursor-action,pointer) items-center gap-3 rounded-t-[calc(var(--glowyx-returns-picker-radius,var(--radius))-1px)] border-border border-b px-3 transition-colors duration-150 data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) motion-reduce:transition-none",
                             "[@media(hover:hover)]:[&:where(:hover:not([data-disabled]))]:bg-[--theme(--color-foreground/4%)]",
                             density === "compact" ? "min-h-9 py-1.5" : "min-h-11 py-2.5",
                           )}
@@ -779,7 +782,7 @@ export const ReturnsPickerItem = forwardRef<HTMLDivElement, ReturnsPickerItemPro
         data-disabled={disabled ? "" : undefined}
         className={cn(
           "min-w-0 border-border transition-colors duration-150 not-first:border-t motion-reduce:transition-none",
-          "last:rounded-b-[calc(var(--radius)-1px)]",
+          "last:rounded-b-[calc(var(--glowyx-returns-picker-radius,var(--radius))-1px)]",
           "data-selected:bg-[--theme(--color-primary/7%)]",
           className,
         )}

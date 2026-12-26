@@ -1,0 +1,7 @@
+{
+  "id": "beer-plus",
+  "title": "Beer mug with plus",
+  "category": "drinks",
+  "tags": ["add beer", "new beer", "create beer", "extra beer", "add pub", "new pub"],
+  "shapes": [{ "part": "beer-beside" }, { "part": "badge-plus" }]
+}

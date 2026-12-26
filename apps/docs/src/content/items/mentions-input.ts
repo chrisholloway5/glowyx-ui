@@ -205,4 +205,16 @@ export default {
     limit: 6900,
     why: "The text box, the mentions painted behind it, the keys, the clipboard and the list depend on each other.",
   },
+  variables: [
+    {
+      name: "--glowyx-mentions-input-list-height",
+      default: "18rem",
+      description: "The most height of the list of names before it scrolls.",
+    },
+    {
+      name: "--glowyx-mentions-input-list-width",
+      default: "18rem",
+      description: "How wide the list of names is, but on a phone.",
+    },
+  ],
 } as const satisfies Item;

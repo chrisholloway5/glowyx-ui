@@ -1,0 +1,17 @@
+{
+  "id": "tooth-zap",
+  "title": "Tooth with bolt",
+  "category": "medicine",
+  "tags": [
+    "toothache",
+    "fast dentist",
+    "instant dentist",
+    "dentist power",
+    "dentist automation",
+    "fast teeth",
+    "dentist",
+    "pain",
+    "cavity"
+  ],
+  "shapes": [{ "part": "tooth" }, { "part": "badge-bolt" }]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "web-crm",
+  "title": "Customer management",
+  "category": "development",
+  "tags": ["crm", "contacts", "sales", "leads", "accounts"],
+  "shapes": [{ "part": "window-top" }, { "role": "cut", "letters": ["CRM", 12, 14.25] }]
+}

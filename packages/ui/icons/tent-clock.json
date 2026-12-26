@@ -1,0 +1,14 @@
+{
+  "id": "tent-clock",
+  "title": "Tent with clock",
+  "category": "outdoors",
+  "tags": [
+    "camping history",
+    "recent camping",
+    "scheduled camping",
+    "camping time",
+    "campsite history",
+    "recent campsite"
+  ],
+  "shapes": [{ "part": "tent" }, { "part": "badge-clock" }]
+}

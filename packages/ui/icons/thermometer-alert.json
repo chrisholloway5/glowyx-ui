@@ -1,0 +1,14 @@
+{
+  "id": "thermometer-alert",
+  "title": "Thermometer with alert",
+  "category": "medicine",
+  "tags": [
+    "temperature warning",
+    "temperature problem",
+    "temperature error",
+    "check temperature",
+    "fever warning",
+    "fever problem"
+  ],
+  "shapes": [{ "part": "thermometer" }, { "part": "badge-alert" }]
+}

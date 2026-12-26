@@ -164,7 +164,25 @@ export default {
   motion:
     "The rows glide to their new places in 200 ms, and make room while one is dragged. With reduced motion they are there at once.",
   size: {
-    limit: 5_700,
+    limit: 5_800,
     why: "A question with two lists, whose rows can be dragged, typed, stepped, added and taken out, with the focus and the words for each.",
   },
+  variables: [
+    {
+      name: "--glowyx-ranking-list-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.875)",
+      description: "The corner of a row.",
+    },
+    {
+      name: "--glowyx-ranking-list-gap",
+      default: "0.5rem",
+      description: "The space between two rows.",
+    },
+    {
+      name: "--glowyx-ranking-list-height",
+      default: "3rem",
+      description: "The least height of a row.",
+    },
+  ],
 } as const satisfies Item;

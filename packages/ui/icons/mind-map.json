@@ -1,0 +1,13 @@
+{
+  "id": "mind-map",
+  "title": "Mind map",
+  "category": "diagrams",
+  "tags": ["branches", "thinking", "planning", "chart", "method"],
+  "shapes": [
+    { "role": "body", "rect": [6, 8.25, 12, 7.5, 3] },
+    { "role": "line", "path": "M9 8.25c0-3-1.25-4.5-3.75-4.5h-3" },
+    { "role": "line", "path": "M15 8.25c0-3 1.25-4.5 3.75-4.5h3" },
+    { "role": "line", "path": "M9 15.75c0 3-1.25 4.5-3.75 4.5h-3" },
+    { "role": "line", "path": "M15 15.75c0 3 1.25 4.5 3.75 4.5h3" }
+  ]
+}

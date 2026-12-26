@@ -1,0 +1,7 @@
+{
+  "id": "dumbbell-plus",
+  "title": "Dumbbell with plus",
+  "category": "sports",
+  "tags": ["add workout", "new workout", "create workout", "extra workout", "add gym", "new gym"],
+  "shapes": [{ "part": "dumbbell" }, { "part": "badge-plus" }]
+}

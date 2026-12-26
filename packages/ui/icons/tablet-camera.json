@@ -1,0 +1,17 @@
+{
+  "id": "tablet-camera",
+  "title": "Tablet with camera",
+  "category": "devices",
+  "tags": [
+    "photo of tablet",
+    "tablet picture",
+    "scan tablet",
+    "tablet snapshot",
+    "photo of pad",
+    "pad picture"
+  ],
+  "shapes": [
+    { "part": "tablet" },
+    { "part": "badge-camera", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
+}

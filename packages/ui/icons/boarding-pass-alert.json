@@ -1,0 +1,14 @@
+{
+  "id": "boarding-pass-alert",
+  "title": "Boarding pass with alert",
+  "category": "aviation",
+  "tags": [
+    "boarding pass warning",
+    "boarding pass problem",
+    "boarding pass error",
+    "check boarding pass",
+    "flight ticket warning",
+    "flight ticket problem"
+  ],
+  "shapes": [{ "part": "boarding-pass" }, { "part": "badge-alert" }]
+}

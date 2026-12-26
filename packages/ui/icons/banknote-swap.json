@@ -1,0 +1,14 @@
+{
+  "id": "banknote-swap",
+  "title": "Banknote with two arrows",
+  "category": "payments",
+  "tags": [
+    "transfer cash",
+    "exchange cash",
+    "swap cash",
+    "replace cash",
+    "transfer bill",
+    "exchange bill"
+  ],
+  "shapes": [{ "part": "banknote" }, { "part": "badge-swap" }]
+}

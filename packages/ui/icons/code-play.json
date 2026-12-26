@@ -1,0 +1,7 @@
+{
+  "id": "code-play",
+  "title": "Code with play",
+  "category": "development",
+  "tags": ["start code", "run code", "play code", "resume code", "start source", "run source"],
+  "shapes": [{ "part": "code-beside" }, { "part": "badge-play" }]
+}

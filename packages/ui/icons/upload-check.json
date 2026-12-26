@@ -1,0 +1,14 @@
+{
+  "id": "upload-check",
+  "title": "Upload with check",
+  "category": "interface",
+  "tags": [
+    "upload done",
+    "approved upload",
+    "confirmed upload",
+    "upload complete",
+    "send file done",
+    "approved send file"
+  ],
+  "shapes": [{ "part": "upload" }, { "part": "badge-check" }]
+}

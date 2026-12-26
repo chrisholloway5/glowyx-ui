@@ -1,0 +1,17 @@
+{
+  "id": "gift-heart",
+  "title": "Gift with heart",
+  "category": "offers",
+  "tags": [
+    "loved present",
+    "liked present",
+    "present wishlist",
+    "health present",
+    "loved gift",
+    "liked gift"
+  ],
+  "shapes": [{ "part": "gift" }, { "part": "badge-heart" }],
+  "allow": {
+    "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+  }
+}

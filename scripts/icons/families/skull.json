@@ -1,0 +1,8 @@
+{
+  "id": "skull",
+  "title": "Skull",
+  "category": "games",
+  "names": ["danger", "death"],
+  "shapes": [{ "part": "skull-beside" }],
+  "badges": ["plus", "check", "x", "alert", "ban", "star", "medical", "heart", "zap"]
+}

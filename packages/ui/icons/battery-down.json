@@ -1,0 +1,14 @@
+{
+  "id": "battery-down",
+  "title": "Battery with arrow down",
+  "category": "hardware",
+  "tags": [
+    "download battery",
+    "battery down",
+    "save battery",
+    "lower battery",
+    "download charge",
+    "charge down"
+  ],
+  "shapes": [{ "part": "battery" }, { "part": "badge-arrow-down" }]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "bookmark-pencil",
+  "title": "Bookmark edit",
+  "category": "favorites",
+  "tags": [
+    "edit saved item",
+    "change saved item",
+    "rename saved item",
+    "write saved item",
+    "edit reading list",
+    "change reading list"
+  ],
+  "shapes": [
+    { "part": "bookmark" },
+    { "part": "badge-pencil", "inside": true, "move": [-6.75, -9] }
+  ]
+}
