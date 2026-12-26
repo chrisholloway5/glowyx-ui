@@ -196,10 +196,19 @@ async function checkPiece(
         if (open) {
           await openUp(page, open, within);
           await page.addStyleTag({ content: alone(select) });
-          // On a finer screen what opens finds its place to a finer step.
-          const now = await page.locator(select).first().boundingBox();
-          if (now) for (const spot of spots) spot.box = [now.x, now.y, spot.box[2], spot.box[3]];
         } else await page.addStyleTag({ content: CLOSED });
+        // On a finer screen what opens finds its place to a finer step, and what comes and goes by
+        // itself moves what is under it.
+        const now = await page.locator(select).evaluateAll((all) =>
+          all.map((element) => {
+            const { x, y } = element.getBoundingClientRect();
+            return [x + window.scrollX, y + window.scrollY] as const;
+          }),
+        );
+        for (const spot of spots) {
+          const [x, y] = now[open ? 0 : spot.at] ?? spot.box;
+          spot.box = [x, y, spot.box[2], spot.box[3]];
+        }
         for (const state of [undefined, ...states]) {
           const own = spots.filter(({ held }) => held === state);
           if (own.length === 0) continue;
