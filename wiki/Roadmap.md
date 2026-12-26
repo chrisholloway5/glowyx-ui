@@ -50,7 +50,7 @@ On 26 December 2026 every goal was made three times as high as before. The earli
 | Whole templates | 0 | 10 | 18 | 24 | 30 |
 | Icons | 1,245 | 7,000 | 14,000 | 22,000 | 30,000 |
 | Fonts | 130 | 500 | 800 | 1,150 | 1,500 |
-| CSS variables | 636 | 1,450 | 2,500 | 4,200 | 6,000 |
+| CSS variables | 636 | 1,250 | 2,500 | 4,200 | 6,000 |
 | Themes | 1 | 1 | 40 | 110 | 180 |
 | Hooks | 102 | 105 | 250 | 430 | 600 |
 
@@ -540,14 +540,14 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 ### 0.3.0: whole templates, sections, fonts and a Figma kit
 
-**Goal:** 800 or more React components, 10 whole templates, 500 or more fonts, 7,000 or more icons, 1,450 or more CSS variables and a Figma kit.
+**Goal:** 800 or more React components, 10 whole templates, 500 or more fonts, 7,000 or more icons, 1,250 or more CSS variables and a Figma kit.
 
 - [ ] **Ten whole templates:** Software Product, Portfolio, Documentation, Agency, Magazine, Restaurant, Accounts and Billing, Admin Panel, Online Shop and AI Chat. Each will be a finished website or app with 5 to 10 pages, to start with one command or to download.
 - [ ] **About 150 sections and pages to copy:** for websites, such as menus, prices and questions; for apps, such as sign-in, settings and dashboards; and for shops, such as product, cart and checkout.
 - [ ] **A Figma kit,** made from the components themselves: the colours, sizes and corners as variables for light and dark, the text and shadow styles, the icons, and the components with their variants.
 - [x] **500 or more fonts,** also for more of the world's scripts, with more pairings that go well together.
 - [x] **7,000 or more icons,** many of them in families, such as files, folders, people and calendars with the marks that apps need.
-- [ ] **1,450 or more CSS variables,** to change single components and not only the whole theme.
+- [ ] **1,250 or more CSS variables,** to change single components and not only the whole theme. The goal was 1,450 until 26 December. Many components take their whole look from the theme, and a variable that nobody would set doesn't count.
 - [ ] **A smaller stylesheet:** a command that tells Tailwind CSS which components an app uses, so that it loads the styles of those alone.
 - [ ] **More components,** among them a record panel and a support table.
 - [ ] **Repairs:** the [faults that we know](#faults-that-we-know).
@@ -700,7 +700,7 @@ Each of them goes through the same steps:
 #### Before it can go out
 
 - [ ] Ten whole templates, or fewer with the rest named in 0.4.0, and each tried from its first command to a running website.
-- [ ] 800 React components, 500 fonts, 7,000 icons and 1,450 CSS variables, each with its second look. If a number changes, it is changed on this page first.
+- [ ] 800 React components, 500 fonts, 7,000 icons and 1,250 CSS variables, each with its second look. If a number changes, it is changed on this page first.
 - [ ] The Figma kit made once more from what is in the version, and published.
 - [ ] The repairs of 0.2.2 brought together with it: they ask for another style rule in eleven of the new components.
 - [ ] All of it through GitHub's checks in three browser engines, which has not happened yet.
@@ -755,7 +755,7 @@ Each of them goes through the same steps:
 - [ ] **About 30 effects,** among them sparkles, parallax and a globe.
 - [ ] **About 40 themes,** the first eleven of them named below, and a small panel in which people choose one.
 - [ ] **About 455 pieces that got their name on 26 December,** among them an editor made of blocks, panels that people dock where they like, and what [large companies need](#what-large-companies-need): roles and rights, approvals, logs and work on the same record.
-- [ ] **About 450 more React components** that still need a name, most of them charts, effects, animated icons, and sections for websites.
+- [ ] **About 60 more React components** that still need a name.
 - [ ] **About 7,000 more icons,** 3,000 of them from [the list](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/icons.md).
 - [ ] **About 270 more fonts,** first for scripts that have only a few so far. Only fonts that everybody may use for free in any work.
 - [ ] **About 145 more hooks,** each for a job that people otherwise solve by hand.
@@ -922,7 +922,7 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 - [ ] **About 8,000 more icons.**
 - [ ] **Six more whole templates:** Purchasing, Warehouse, Insurance Claims, Public Services, Charity and Podcast.
 - [ ] **About 80 pieces for buying, stock, claims, offices and documents,** and with them a pivot table and a form builder.
-- [ ] **About 1,450 more React components** that still need a name.
+- [ ] **About 1,250 more React components** that still need a name.
 - [ ] **About 150 more sections for websites,** for many trades and in more shapes.
 - [ ] **About 200 components** for work, travel, health and money, among them a terminal, an emoji picker, a seating plan and a drawing pad.
 - [ ] **About 25 charts,** among them a network graph, a region map and a word cloud.
@@ -1068,7 +1068,7 @@ Charity, Insurance Claims, Podcast, Public Services, Purchasing, Trip Companion,
 - [ ] **About 175 components** for media, games and single trades, among them an image editor, a video recorder, a crossword and a boarding pass.
 - [ ] **About 25 charts,** among them a stock chart, a family tree, a tournament bracket and a flame graph.
 - [ ] **About 35 effects,** and about 30 sets of icons that move.
-- [ ] **About 1,450 more React components** that still need a name.
+- [ ] **About 1,400 more React components** that still need a name.
 - [ ] **Six more whole templates:** Health Care, Banking, Hotel, Marketplace, Community and Smart Home.
 - [ ] **About 8,000 more icons, 350 more fonts, 170 more hooks and 70 more themes.**
 
