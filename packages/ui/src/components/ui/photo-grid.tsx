@@ -443,6 +443,8 @@ export const PhotoGrid = forwardRef<HTMLElement, PhotoGridProps>(function PhotoG
   }, [value, countLabel, announce]);
 
   const hasPress = onPhotoClick !== undefined;
+  /** Apart from what it holds: an object that is a new one each time would draw all photos again. */
+  const hasLightbox = Boolean(lightbox);
   const press = useStableCallback((index: number, event: MouseEvent<HTMLElement>) =>
     onPhotoClick?.(index, event),
   );
@@ -456,7 +458,7 @@ export const PhotoGrid = forwardRef<HTMLElement, PhotoGridProps>(function PhotoG
       row,
       eager,
       isLong,
-      hasLightbox: lightbox !== false,
+      hasLightbox,
       hasPress,
       selectable,
       name,
@@ -470,7 +472,7 @@ export const PhotoGrid = forwardRef<HTMLElement, PhotoGridProps>(function PhotoG
       row,
       eager,
       isLong,
-      lightbox,
+      hasLightbox,
       hasPress,
       selectable,
       name,
@@ -541,7 +543,7 @@ export const PhotoGrid = forwardRef<HTMLElement, PhotoGridProps>(function PhotoG
     { "data-layout": layout, "data-gap": gap },
   );
   if (pieces.length === 0) return null;
-  if (!lightbox) return root;
+  if (!hasLightbox) return root;
   return (
     <Lightbox items={photos} label={label}>
       {root}

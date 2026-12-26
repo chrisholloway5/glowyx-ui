@@ -273,9 +273,13 @@ describe("PhotoGrid", () => {
 
     it("draws one of a thousand again for a press on it", async () => {
       const many = Array.from({ length: 1000 }, (_, at) => ({ src: `/${at}.jpg`, alt: `${at}` }));
-      render(<PhotoGrid photos={many} selectable renderPhoto={counted} />);
+      const grid = (value: string[]) => (
+        <PhotoGrid photos={many} selectable value={value} renderPhoto={counted} lightbox={{}} />
+      );
+      const { rerender } = render(grid([]));
       drawn.mockClear();
-      fireEvent.click(check("Select 500"));
+      // Whoever holds the value makes new objects for the Lightbox as well.
+      rerender(grid(["/500.jpg"]));
       expect(drawn.mock.calls).toEqual([["/500.jpg"]]);
     });
   });
