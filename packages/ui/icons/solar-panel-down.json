@@ -1,0 +1,14 @@
+{
+  "id": "solar-panel-down",
+  "title": "Solar panel with arrow down",
+  "category": "energy",
+  "tags": [
+    "download solar power",
+    "solar power down",
+    "save solar power",
+    "lower solar power",
+    "download photovoltaic",
+    "photovoltaic down"
+  ],
+  "shapes": [{ "part": "solar-panel" }, { "part": "badge-arrow-down" }]
+}
