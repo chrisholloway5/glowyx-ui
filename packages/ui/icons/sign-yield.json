@@ -1,0 +1,16 @@
+{
+  "id": "sign-yield",
+  "title": "Give way",
+  "category": "signs",
+  "tags": ["priority", "traffic", "triangle", "down"],
+  "shapes": [
+    { "role": "body", "points": [[12, 22.25], [23, 3.75], [1, 3.75]], "r": 2.25, "close": true },
+    {
+      "role": "hole",
+      "points": [[12, 17], [17.75, 7.25], [6.25, 7.25]],
+      "close": true,
+      "r": 0.5,
+      "only": "solid"
+    }
+  ]
+}
