@@ -4,5 +4,5 @@
   "category": "plants",
   "names": ["nature", "organic"],
   "shapes": [{ "part": "leaf" }],
-  "badges": ["plus", "check", "x", "alert", "zap", "heart", "percent", "star", "dollar"]
+  "badges": ["plus", "check", "x", "alert", "zap", "heart", "percent", "star", "dollar", "sun"]
 }
