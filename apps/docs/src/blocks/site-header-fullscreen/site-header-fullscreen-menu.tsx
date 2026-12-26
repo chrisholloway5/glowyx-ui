@@ -88,7 +88,13 @@ export function FullscreenMenu({
   const [places, setPlaces] = useState({ bar: nowhere, button: nowhere });
   const measure = () => {
     bar.current = trigger.current?.closest("[data-slot=navbar]") ?? null;
-    setPlaces({ bar: placeOf(bar.current), button: placeOf(trigger.current) });
+    const [place, button] = [placeOf(bar.current), placeOf(trigger.current)];
+    // A bar far down in the window would leave no room for the links: then the stage has its own at the top.
+    const lift = place.top > innerHeight / 5 ? place.top : 0;
+    setPlaces({
+      bar: { ...place, top: place.top - lift },
+      button: { ...button, top: button.top - lift },
+    });
   };
   // Also when the page loses its scrollbar as the stage opens.
   useResizeObserver(bar, measure, { enabled: open });
@@ -174,6 +180,7 @@ export function FullscreenMenu({
             style={
               {
                 "--rows": links.length,
+                "--above": `${Math.max(0, places.bar.top)}px`,
                 "--widest": Math.max(1, ...links.map(({ label }) => widthOf(label))).toFixed(2),
               } as CSSProperties
             }
@@ -191,13 +198,15 @@ export function FullscreenMenu({
                   onFocus={() => setShown(index)}
                   style={{ "--index": index } as CSSProperties}
                   className={cn(
-                    "rounded-none px-0 py-[0.16em] font-[family-name:var(--font-heading,inherit)] font-[number:var(--glowyx-heading-weight,650)] leading-[1.1] tracking-[-0.03em]",
+                    "rounded-none px-0 py-[0.16em] font-[family-name:var(--font-heading,inherit)] font-[number:var(--glowyx-heading-weight,650)] tracking-[-0.03em]",
                     // The others step back, as no ground marks the one under the pointer.
                     "transition-colors duration-200 hover:bg-transparent! group-has-[a:hover]/list:not-hover:not-focus-visible:text-muted-foreground motion-reduce:transition-none",
-                    "text-[length:clamp(2rem,min((100dvh-17rem)/var(--rows)/1.45,90cqi/var(--widest)),var(--most))] [--most:3.25rem] @2xl/stage:[--most:4.5rem] @5xl/stage:[--most:6rem]",
+                    "text-[length:clamp(2rem,min((100dvh-17rem-var(--above))/var(--rows)/1.45,90cqi/var(--widest)),var(--most))] [--most:3.25rem] @2xl/stage:[--most:4.5rem] @5xl/stage:[--most:6rem]",
+                    // After the size, which would take a line height before it away.
+                    "leading-[1.1]",
                   )}
                 >
-                  <span className="flex flex-col @2xl/stage:flex-row @2xl/stage:flex-wrap @2xl/stage:items-baseline @2xl/stage:justify-between @2xl/stage:gap-x-6">
+                  <span className="flex flex-col gap-y-1.5 pb-1 @2xl/stage:flex-row @2xl/stage:pb-0 @2xl/stage:flex-wrap @2xl/stage:items-baseline @2xl/stage:justify-between @2xl/stage:gap-x-6">
                     <span className="min-w-0">{label}</span>
                     {note && (
                       <span className="min-w-0 font-normal text-muted-foreground text-sm/5 tracking-normal">

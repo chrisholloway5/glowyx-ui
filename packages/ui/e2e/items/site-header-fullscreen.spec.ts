@@ -85,6 +85,38 @@ test("the focus stays in the stage, and Escape and Back give it back to the butt
   expect(page.url()).toBe(address);
 });
 
+test("the whole menu fits a common window without scrolling, also below a bar that stands far down", {
+  tag: "@engines",
+}, async ({ page }) => {
+  for (const [width, height, above] of [
+    [1280, 800, 0],
+    [1280, 800, 120],
+    [390, 844, 0],
+    [1280, 800, 400],
+    [390, 844, 700],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    await openPiece(page, piece);
+    await page.addStyleTag({ content: `body { padding-top: ${above}px !important }` });
+    await open(page);
+    const about = `${width}, ${above} px down`;
+    for (const name of ["Contact", "A letter, four times a year"])
+      await expect(stage(page).getByRole("link", { name }), about).toBeInViewport({ ratio: 1 });
+    expect(
+      await stage(page).evaluate((dialog) =>
+        [dialog, ...dialog.querySelectorAll("*")].some(
+          (box) =>
+            box.scrollHeight > box.clientHeight + 1 &&
+            /auto|scroll/.test(getComputedStyle(box).overflowY),
+        ),
+      ),
+      about,
+    ).toBe(false);
+    await page.keyboard.press("Escape");
+    await expect(menuButton(page)).toBeFocused();
+  }
+});
+
 test("everything is reachable in a window 400 px high, and with text of twice the size on a phone", {
   tag: "@engines",
 }, async ({ page }) => {
