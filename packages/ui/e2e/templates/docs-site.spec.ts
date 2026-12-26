@@ -282,6 +282,62 @@ test("stops a link to a heading below all that sticks to the top, with scripts a
   await context.close();
 });
 
+test("shows nothing without scripts that needs one, and leads to every sheet all the same", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await openTemplate(page, { id, show: "/docs/guides/fill-an-area/" }, { scripts: false });
+    await expect(page.locator("[data-slot=navbar] button:visible")).toHaveCount(0);
+    await page.getByRole("link", { name: words.menu }).click();
+    await expect(page).toHaveURL(/\/#contents$/);
+    const inside = await page
+      .locator("main a:visible")
+      .evaluateAll((all) => all.map((link) => link.getAttribute("href")));
+    const first = filesOf(older)[0]?.path;
+    const expected = [...filesOf(newest.id).map(({ path }) => path), `${older}/${first}`];
+    expect(inside).toEqual(expect.arrayContaining(expected.map((path) => `${base}/docs/${path}`)));
+  }
+  await context.close();
+});
+
+test("names the key of the search as the reader's machine calls it", async ({ browser }) => {
+  for (const [userAgent, platform, keys] of [
+    ["Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)", "MacIntel", "⌘ K"],
+    ["Mozilla/5.0 (Windows NT 10.0; Win64; x64)", "Win32", "Ctrl K"],
+  ] as const) {
+    const context = await browser.newContext({ userAgent });
+    await context.addInitScript((platform) => {
+      Object.defineProperty(navigator, "platform", { get: () => platform });
+      Object.defineProperty(navigator, "userAgentData", { get: () => undefined });
+    }, platform);
+    const page = await context.newPage();
+    await open(page, "/");
+    await expect(page.locator("[data-slot=navbar] kbd")).toHaveText(keys);
+    await context.close();
+  }
+});
+
+test("draws the line of the pen beside the words on a page from right to left", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 800 });
+  await open(page, "/docs/guides/fill-an-area/");
+  await page.evaluate(() => document.documentElement.setAttribute("dir", "rtl"));
+  const contents = page.getByRole("navigation", { name: words.contents });
+  const [line, entry] = [contents.locator("li > svg > path").first(), contents.getByRole("link")];
+  await expect
+    .poll(async () => {
+      const [a, b] = [await line.boundingBox(), await entry.first().boundingBox()];
+      return a && b ? a.x - b.x - b.width : Number.NaN;
+    })
+    .toBeGreaterThan(0);
+  // "4 mm, 45°" would be read as "mm, 45° 4".
+  await expect(page.locator(".drawing ~ span bdi").first()).toHaveText("4 mm, 45°");
+});
+
 test("leaves the text of a sheet its room beside both lists where letters are twice as large", async ({
   page,
 }) => {
@@ -327,10 +383,14 @@ test("asks whether a sheet helped, says that nothing is sent, and says when it d
 }) => {
   await open(page, "/docs/start/first-plot/");
   const block = page.locator("main footer");
+  // Its code comes when somebody has nearly read to the end.
+  await expect(block.getByRole("radio")).toHaveCount(0);
+  await block.scrollIntoViewIfNeeded();
   await block.getByRole("radio").first().click();
   await expect(block).toContainText("nothing was sent");
 
   await open(page, "/docs/start/which-machines-work/");
+  await block.scrollIntoViewIfNeeded();
   await block.getByRole("radio").nth(1).click();
   const field = block.getByRole("textbox", { name: words.missing });
   await field.fill("offline");
@@ -361,6 +421,17 @@ test("guesses the sheet behind a wrong address, in the version that it names", a
   await expect(old).toContainText(`Plotter (${versions[1].name})`);
   await old.click();
   await expect(page).toHaveURL(new RegExp(`/docs/${older}/reference/plotter/?$`));
+
+  // An address that was cut short is no mistake: it leads to the first sheet below it.
+  for (const [folder, first] of [
+    ["/docs/", "start/first-plot"],
+    ["/docs/guides/", "guides/plot-an-svg-file"],
+    [`/docs/${older}/reference/`, `${older}/reference/sheet`],
+  ] as const) {
+    await ask(folder);
+    const begins = main.getByText(words.folder);
+    await expect(begins.getByRole("link")).toHaveAttribute("href", `${base}/docs/${first}`);
+  }
   expect(errors).toEqual([]);
 });
 
