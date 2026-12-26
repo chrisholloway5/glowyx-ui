@@ -57,3 +57,14 @@ for (const width of [320, 1280]) {
     expect(last.x + last.width).toBeLessThanOrEqual(width);
   });
 }
+
+test("a short name of wide letters stays on one line", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await open(page);
+  const names = await page
+    .getByRole("figure", { name: "Wide letters" })
+    .locator('[data-slot="slope-chart-name"]')
+    .evaluateAll((all) => all.map((name) => [name.textContent, name.clientHeight]));
+  expect(names).toHaveLength(6);
+  expect(names.filter(([, height]) => height !== 16)).toEqual([]);
+});

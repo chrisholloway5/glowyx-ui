@@ -113,7 +113,7 @@ export default {
   description: "Compares before and after for many things at once with one straight line each.",
   category: "charts",
   size: {
-    limit: 5_800,
+    limit: 5_900,
     why: "Labels that keep apart and drop out by weight, the names of the columns, lines over missing values, the distance to a line, rankings and what the slider says are all its own.",
   },
   keywords: [

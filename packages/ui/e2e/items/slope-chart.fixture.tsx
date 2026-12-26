@@ -41,6 +41,17 @@ function Page() {
         animate="none"
         style={{ maxWidth: "24rem" }}
       />
+      <SlopeChart
+        data={["WWW", "MWM", "Eva"].map((shop, i) => ({ shop, before: i, after: 9 - i * 3 }))}
+        index="shop"
+        columns={[
+          { key: "before", label: "Before" },
+          { key: "after", label: "After" },
+        ]}
+        label="Wide letters"
+        locale="en-US"
+        animate="none"
+      />
     </>
   );
 }

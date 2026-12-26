@@ -826,7 +826,8 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function SlopeChart(
   /** The room beside an axis: the longest value, and with names the longest of them. */
   const roomOf = (column: number) =>
     `calc(${longestText(slopes.map(({ texts }) => texts[column] ?? ""))}ch + 1rem)`;
-  const nameRoom = `calc(${named}ch + 0.375rem)`;
+  // More than the gap: a short name of wide letters is wider than so many digits.
+  const nameRoom = `calc(${named}ch + 1rem)`;
 
   return (
     <ChartFrame
