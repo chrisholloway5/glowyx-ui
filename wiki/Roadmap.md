@@ -756,7 +756,7 @@ Each of them goes through the same steps:
 | [Feedback](https://glowyx-ui.com/docs/categories/feedback/) | 44 | 15 | Notification List, Notification Center, Watermark, Password Strength, Task Tray, Quick Exit |
 | [Charts](https://glowyx-ui.com/docs/categories/charts/) | 71 | 15 | Histogram, Share Bar, Slope Chart, Chart Export, Drill-Down Bar Chart, Radar Chart |
 | [Text effects](https://glowyx-ui.com/docs/categories/text-effects/) | 16 | 7 | Outline Text, Text Ring, Media Text, Animated Underline, Wave Text, Weight Text |
-| [Background effects](https://glowyx-ui.com/docs/categories/background-effects/) | 9 | 3 | Texture, Pause Motion, Media Backdrop |
+| [Background effects](https://glowyx-ui.com/docs/categories/background-effects/) | 9 | 3 | Texture, Media Backdrop, Pause Motion |
 | [Interactive effects](https://glowyx-ui.com/docs/categories/interactive-effects/) | 35 | 12 | Confetti, Smooth List, Preview List, Scroll Stage, Sideways Scroll, Floating Reactions |
 | [Animated icons](https://glowyx-ui.com/docs/categories/icons/) | 38 | 18 | Level Icons, Mood Face Icon, Assistant State Icon, Animated Files, Cart Fill Icon, Animated Alerts |
 | [Chat and AI](https://glowyx-ui.com/docs/categories/ai/) | 45 | 23 | Tool Call, Attachment, Agent Question, Artifact, Citation, Reasoning |

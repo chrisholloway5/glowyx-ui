@@ -204,14 +204,14 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 - [**Feedback** (44)](https://glowyx-ui.com/docs/categories/feedback/): Toast, Alert, Banner, Progress, Spinner, Skeleton, Empty State, Cookie Consent
 - [**Charts** (71)](https://glowyx-ui.com/docs/categories/charts/): Line Chart, Bar Chart, Area Chart, Donut Chart, Sparkline, Heatmap, Candlestick Chart, Funnel Chart
 - [**Text effects** (16)](https://glowyx-ui.com/docs/categories/text-effects/): Typewriter, Gradient Text, Shimmer Text, Count Up, Blur Text, Split Text, Scramble Text, Rotating Text
-- [**Background effects** (9)](https://glowyx-ui.com/docs/categories/background-effects/): Aurora, Beams, Grid Pattern, Media Backdrop, Particles, Pause Motion, Seeded Art, Texture, Waves
+- [**Background effects** (9)](https://glowyx-ui.com/docs/categories/background-effects/): Aurora, Beams, Particles, Waves, Grid Pattern, Texture, Seeded Art, Media Backdrop, Pause Motion
 - [**Interactive effects** (35)](https://glowyx-ui.com/docs/categories/interactive-effects/): Spotlight Card, Tilt Card, Border Beam, Marquee, Dock, Magnetic, Flip Card, Scroll Scene
 - [**Animated icons** (38)](https://glowyx-ui.com/docs/categories/icons/): Menu Close Icon, Copy Check Icon, Theme Icon, Play Pause Icon, Favourite Icons, Chevron Toggle Icon, Task Status Icon, Animated Weather Icons
 - [**Chat and AI** (45)](https://glowyx-ui.com/docs/categories/ai/): Message, Prompt Input, Prompt Commands, Conversation List, Agent Plan, Tool Approval, Voice Input, Generated Image
 - [**Commerce** (62)](https://glowyx-ui.com/docs/categories/commerce/): Product Card, Price, Variant Picker, Cart Line, Order Summary, Delivery Tracker, Seat Picker, Review Card
 - [**Templates** (5)](https://glowyx-ui.com/docs/templates/): Admin Panel, Documentation, Portfolio, Restaurant, Software Product
 - [**Website sections** (66)](https://glowyx-ui.com/docs/blocks/): Hero with a Screen Below, Site Header with Menus, Features in Tabs, Pricing Cards, Testimonials in a Grid, Questions in One Column, Centred Call to Action, Site Footer with Columns
-- [**App sections** (12)](https://glowyx-ui.com/docs/blocks/): Accept an Invitation, Analytics dashboard, Check Your Inbox, Figures in a Row, Forgot Password, New Password, Sidebar Shell, Sign-in Card
+- [**App sections** (12)](https://glowyx-ui.com/docs/blocks/): Analytics dashboard, Sign-in Card, Sign-up Card, Forgot Password, Verify Code, Two-step Setup, Sidebar Shell, Figures in a Row
 - [**Shop sections** (6)](https://glowyx-ui.com/docs/blocks/): Category Tiles, Product Details, Product List, Product Reviews, Product Shelf, Shop Campaign
 - [**Themes and styles** (17)](https://glowyx-ui.com/docs/themes/): Glowyx theme, Brand colour presets, Density presets, Corner presets, More contrast mode, Gradients, Shadows, Frosted surfaces
 - [**Typography** (24)](https://glowyx-ui.com/docs/categories/typography/): Link, List, Truncate, Fit Text, Drop Cap, Pull Quote, Sidenote, Search Highlight
