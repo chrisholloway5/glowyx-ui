@@ -200,6 +200,9 @@ async function pass(page: Page, ms: number): Promise<void> {
   for (let left = ms; left > 0; left -= 250) await page.clock.runFor(Math.min(left, 250));
 }
 
+/** What a piece says of two equal ids. Drawn twice at once, a page with an id of its own has two of them. */
+const sameId = /^warning: Glowyx UI: two things on this page have the id /;
+
 /**
  * What is checked of every page of a piece, by the names in content/item.ts, which say what each one
  * proves. A check gives a line for everything that is wrong. ("server" runs in Node: server.ts.)
@@ -219,7 +222,12 @@ export const checks: Readonly<
     // Some complaints come later.
     await pass(page, 5000);
     await page.evaluate(() => window.probes.settle());
-    return said;
+    if (!said.some((line) => sameId.test(line))) return said;
+    // Only what it says when it is there once is a fault of its own.
+    const twice = said.splice(0).filter((line) => !sameId.test(line));
+    await open(page, shown);
+    await pass(page, 5000);
+    return [...twice, ...said.filter((line) => sameId.test(line))];
   },
 
   async axe(page, shown) {
