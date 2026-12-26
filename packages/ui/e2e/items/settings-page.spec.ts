@@ -106,7 +106,8 @@ test("a change waits for Save, and Discard takes it back", async ({ page }) => {
   await expect(remind).not.toBeChecked();
   await remind.click();
   await page.keyboard.press("Control+s");
-  await expect(bar(page)).toContainText("Saved");
+  // The sample keeps nothing, and its bar says so.
+  await expect(bar(page)).toContainText("This is a sample: nothing was kept or deleted.");
   await expect(remind).toBeChecked();
   await expect(bar(page)).toHaveCount(0);
 });
