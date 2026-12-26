@@ -1,6 +1,6 @@
 {
-  "id": "message-square",
-  "title": "Square speech bubble",
+  "id": "message-rectangle",
+  "title": "Rectangular speech bubble",
   "category": "communication",
   "tags": ["talk", "comment", "messenger", "square"],
   "shapes": [
