@@ -104,6 +104,16 @@ describe("matchColumns", () => {
     expect(matches(["", "#"], [text("a", "–")])).toEqual([[null, "none"]]);
     expect(matches([], [email], [["x", "a@example.com"]])).toEqual([[1, "likely"]]);
   });
+
+  it("is done at once with a letter in the place of a heading, and finds a name at its end", () => {
+    const letter = `${"The boat came back on time. ".repeat(300)}Yours, e-mail`;
+    const began = performance.now();
+    expect(matches([letter, "Fee"], [email, fee])).toEqual([
+      [0, "likely"],
+      [1, "exact"],
+    ]);
+    expect(performance.now() - began).toBeLessThan(1000);
+  });
 });
 
 describe("dates", () => {
