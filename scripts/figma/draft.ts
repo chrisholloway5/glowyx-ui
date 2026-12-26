@@ -196,6 +196,8 @@ export class Drafter {
     const sides = ["top", "right", "bottom", "left"] as const;
     if (sides.some((side) => look.px(`padding-${side}`) + look.px(`border-${side}-width`) > 0))
       return false;
+    const apart = (side: "left" | "right") => Number.parseFloat(said(look.light, `margin-${side}`));
+    if (Math.abs(apart("left")) + Math.abs(apart("right")) > 0.1) return false;
     if (look.colour("background-color") || look.of("background-image") !== "none") return false;
     if (this.#pseudos(kid.key).length > 0 || Number(look.of("opacity")) < 1) return false;
     return kid.kids.every((inner) => this.#isPlain(inner));
@@ -254,7 +256,10 @@ export class Drafter {
     const given = Number.parseFloat(lineHeight);
     const line = Number.isNaN(given) ? undefined : given;
     // The browser puts whole pixels above the letters when it shares out what the line has more.
-    const [, high = 0, , tall = 0] = rects[0] ?? [];
+    // Of words in two sizes it is the large ones that say where the line is.
+    const [, high = 0, , tall = 0] = rects
+      .filter(([, y, , h]) => Math.abs(y + h / 2 - (middles[0] ?? 0)) < h * 0.6)
+      .reduce((most, rect) => (rect[3] > most[3] ? rect : most));
     const top = line === undefined ? letters[1] : high - Math.floor((line - tall) / 2 + 0.001);
     const height = line === undefined ? letters[3] : line * middles.length;
     for (const run of drawn) {

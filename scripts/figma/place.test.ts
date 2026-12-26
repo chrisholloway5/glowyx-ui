@@ -300,8 +300,25 @@ describe("rings", () => {
     );
     const { kit } = await layersOf(from, from.box([0, 0, 40, 20], { look: lined }, [long]));
     expect(kit.clips).toBeUndefined();
-    expect(kit.children.map(({ name }) => name)).toEqual(["content", "ring"]);
-    expect(frame(kit.children[0]).clips).toBe(true);
+    expect(kit.children.map(({ name }) => name)).toEqual(["ring", "content"]);
+    expect(frame(kit.children[1]).clips).toBe(true);
+  });
+
+  it("lie under what is in the box when they are shadows, and over it when they are outlines", async () => {
+    const from = page();
+    const dot = from.box([30, 10, 20, 20], { look: { ...fill, position: "absolute" } });
+    const ringed = (look: Drawn["look"]) =>
+      layersOf(from, from.box([0, 0, 40, 20], { look: { ...fill, ...look } }, [dot]));
+    const names = ({ kit }: { kit: KitFrame }) => kit.children.map(({ name }) => name);
+    const shadow = "rgb(255, 0, 0) 0px 0px 0px 2px, rgb(0, 128, 0) 0px 0px 0px 4px";
+    expect(names(await ringed({ "box-shadow": shadow }))).toEqual(["ring", "div"]);
+    const outline = {
+      "outline-style": "solid",
+      "outline-width": "2px",
+      "outline-offset": "2px",
+      "outline-color": "rgb(255, 0, 0)",
+    };
+    expect(names(await ringed(outline))).toEqual(["div", "ring"]);
   });
 });
 

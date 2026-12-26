@@ -285,7 +285,7 @@ export class Picture {
         box.bottomRightRadius,
         box.bottomLeftRadius,
       ];
-      const own = rounded(0, 0, width, height, corners);
+      const edge = rounded(0, 0, width, height, corners);
       const shadows = box.effects.filter(
         (one): one is ShadowEffect => one.type !== "BACKGROUND_BLUR",
       );
@@ -297,7 +297,7 @@ export class Picture {
           .join("");
       const fills = box.fills.map((fill) => {
         const { value, defs } = this.#paint(fill, width, height);
-        return `${defs}<path d="${own}" fill="${value}"/>`;
+        return `${defs}<path d="${edge}" fill="${value}"/>`;
       });
       const blur = box.effects.find(({ type }) => type === "BACKGROUND_BLUR");
       const round = `border-radius:${corners.map((corner) => `${n(corner)}px`).join(" ")}`;
@@ -312,7 +312,11 @@ export class Picture {
         node instanceof StandInFrame && node.clipsContent && children
           ? `<div style="position:absolute;inset:0;overflow:hidden;${round}">${children}</div>`
           : children;
-      inside = `${behind}${this.#svg(of("DROP_SHADOW") + fills.join("") + of("INNER_SHADOW"))}${clipped}${this.#svg(this.#line(box, width, height, corners))}`;
+      // What is in a frame lies over the frame's line, unless the frame cuts its content off.
+      const line = this.#line(box, width, height, corners);
+      const isOver = node instanceof StandInFrame && node.clipsContent;
+      const own = of("DROP_SHADOW") + fills.join("") + of("INNER_SHADOW");
+      inside = `${behind}${this.#svg(own + (isOver ? "" : line))}${clipped}${isOver ? this.#svg(line) : ""}`;
     }
     return `<div data-name="${escaped(node.name)}" style="${style.join(";")}">${inside}</div>`;
   }

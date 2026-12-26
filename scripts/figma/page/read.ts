@@ -153,7 +153,8 @@ function pathOf(shape: SVGGeometryElement): string {
       const rx = shape.tagName === "circle" ? n("r") : n("rx");
       const ry = shape.tagName === "circle" ? n("r") : n("ry") || n("rx");
       if (rx <= 0 || ry <= 0) return "";
-      return `M${cx - rx} ${cy}A${rx} ${ry} 0 1 1 ${cx + rx} ${cy}A${rx} ${ry} 0 1 1 ${cx - rx} ${cy}Z`;
+      // Its line begins at the right, which shows where it has dashes.
+      return `M${cx + rx} ${cy}A${rx} ${ry} 0 1 1 ${cx - rx} ${cy}A${rx} ${ry} 0 1 1 ${cx + rx} ${cy}Z`;
     }
     case "rect": {
       const [x, y, w, h] = [n("x"), n("y"), n("width"), n("height")];

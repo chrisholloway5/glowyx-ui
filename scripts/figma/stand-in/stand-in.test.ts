@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import type { ComponentNode, Effect, FrameNode, TextNode } from "../../../apps/figma/src/api.ts";
 import { plans } from "./document.ts";
 import { makeStandIn } from "./figma.ts";
+import type { StandInFrame } from "./nodes.ts";
+import { Picture } from "./picture.ts";
 
 const INTER = { family: "Inter", style: "Regular" };
 const RED = { type: "SOLID", color: { r: 1, g: 0, b: 0 } } as const;
@@ -234,6 +236,22 @@ describe("the stand-in lays out as Figma does", () => {
     loose.layoutPositioning = "ABSOLUTE";
     loose.x = 3;
     expect([loose.x, child.x]).toEqual([3, 40]);
+  });
+
+  it("draws what is in a frame over its line, and under it when the frame cuts off", () => {
+    const { frame, document } = row();
+    frame.strokes = [RED];
+    frame.strokeTopWeight = 2;
+    frame.clipsContent = false;
+    const parts = () =>
+      [
+        ...new Picture(document, "Light")
+          .draw(frame as StandInFrame)
+          .matchAll(/data-name="Rectangle|evenodd/g),
+      ].map(([part]) => part.slice(0, 4));
+    expect(parts()).toEqual(["even", "data"]);
+    frame.clipsContent = true;
+    expect(parts()).toEqual(["data", "even"]);
   });
 
   it("asks how large a text is, and breaks it at the width it is given", async () => {

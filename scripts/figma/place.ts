@@ -690,7 +690,10 @@ export class Placer {
     for (const { color, variable } of rings.filter(covers).reverse())
       fills.push({ kind: "solid", color, ...(variable && { variable }) });
     const lines = rings.filter((ring) => !covers(ring));
-    const extra = this.#rings(look, lines, box, radius, stroke !== undefined, clips);
+    const extra = this.#rings(look, lines, box, radius, {
+      hasStroke: stroke !== undefined,
+      isEmpty: item.kids.length === 0,
+    });
     stroke ??= extra.stroke;
     const blur = /blur\(([\d.]+)px\)/.exec(look.of("backdrop-filter"))?.[1];
     const row = this.#row(item);
@@ -704,7 +707,8 @@ export class Placer {
       // CSS gives the width of the blur's bell, Figma twice that, as both do for a shadow.
       ...(blur && Number(blur) > 0 && { backdrop: 2 * Number(blur) }),
     };
-    if (item.kids.length === 0 && extra.layers.length === 0)
+    const { inner, outer, outlines } = extra;
+    if (item.kids.length + inner.length + outer.length + outlines.length === 0)
       return { kind: "rect", ...base, ...paint, ...(Object.keys(bound).length > 0 && { bound }) };
 
     const room = this.#drafter.room(look, box);
@@ -772,21 +776,21 @@ export class Placer {
       ...(cuts && { clips: true as const }),
       ...(layout && { layout }),
       ...(Object.keys(bound).length > 0 && { bound }),
-      children: cuts
-        ? content
-        : layout?.firstOnTop
-          ? [...extra.layers, ...content]
-          : [...content, ...extra.layers],
+      children: layout?.firstOnTop
+        ? [...(cuts ? [] : outlines), ...content, ...inner, ...(cuts ? [] : outer)]
+        : [...(cuts ? [] : outer), ...inner, ...content, ...(cuts ? [] : outlines)],
     };
     const whole =
       soft.some(({ spread }) => spread !== 0) && !(cuts && fills.length > 0)
         ? this.#surfaced(frame)
         : frame;
-    return cuts && extra.layers.length > 0 ? this.#ringed(whole, extra.layers) : whole;
+    return cuts && outer.length + outlines.length > 0
+      ? this.#ringed(whole, outer, outlines)
+      : whole;
   }
 
   /** A frame that cuts off what lies outside it, in one that doesn't and has its rings. */
-  #ringed(frame: KitFrame, rings: readonly KitRect[]): KitFrame {
+  #ringed(frame: KitFrame, under: readonly KitRect[], over: readonly KitRect[]): KitFrame {
     const { name, x, y, width, height, across, down, opacity, ...rest } = frame;
     const inner = (sizing: Sizing) => (sizing === "HUG" ? "HUG" : "FILL");
     return {
@@ -795,13 +799,14 @@ export class Placer {
       ...(opacity !== undefined && { opacity }),
       layout: { direction: "HORIZONTAL", gap: 0, padding: [0, 0, 0, 0], main: "MIN", cross: "MIN" },
       children: [
+        ...under,
         {
           ...rest,
           ...{ name: "content", x: 0, y: 0, width, height },
           across: inner(across),
           down: inner(down),
         },
-        ...rings,
+        ...over,
       ],
     };
   }
@@ -883,27 +888,29 @@ export class Placer {
 
   /**
    * Rings: shadows without a blur that are only wider than the box, and outlines. In Figma they are lines
-   * outside the box, for a shadow there can't be wider than a frame without a fill.
+   * outside the box, for a shadow there can't be wider than a frame without a fill. A browser draws a
+   * shadow under what is in the box and an outline over it. A line inside the box takes room in a layout,
+   * so it is the box's own line only where nothing is in it.
    */
   #rings(
     look: Look,
     rings: readonly KitShadow[],
     [, , width, height]: Rect,
     radius: readonly [number, number, number, number],
-    hasStroke: boolean,
-    clips: boolean,
-  ): { stroke?: KitStroke; layers: KitRect[] } {
-    const layers: KitRect[] = [];
+    { hasStroke, isEmpty }: { hasStroke: boolean; isEmpty: boolean },
+  ): { stroke?: KitStroke; inner: KitRect[]; outer: KitRect[]; outlines: KitRect[] } {
+    const [inside, outer, outlines] = [[], [], []] as [KitRect[], KitRect[], KitRect[]];
     let stroke: KitStroke | undefined;
     const least = Math.min(width, height);
     const add = (
+      layers: KitRect[],
       off: number,
       weight: number,
       paint: KitStroke["paint"],
       align: "INSIDE" | "OUTSIDE",
     ) => {
       const line: KitStroke = { paint, weight, align };
-      if (off === 0 && !hasStroke && !stroke && (align === "OUTSIDE" || clips)) {
+      if (off === 0 && !hasStroke && !stroke && (align === "OUTSIDE" || isEmpty)) {
         stroke = line;
         return;
       }
@@ -932,17 +939,18 @@ export class Placer {
       if (inner) {
         // It begins where the border ends.
         const line = look.of("border-top-style") === "none" ? 0 : look.px("border-top-width");
-        add(-line, spread, paint, "INSIDE");
+        add(inside, -line, spread, paint, "INSIDE");
         continue;
       }
       if (spread <= covered + 0.01) continue;
-      add(covered, spread - covered, paint, "OUTSIDE");
+      add(outer, covered, spread - covered, paint, "OUTSIDE");
       covered = spread;
     }
     if (look.of("outline-style") !== "none" && look.px("outline-width") > 0) {
       const paint = look.colour("outline-color");
-      if (paint) add(look.px("outline-offset"), look.px("outline-width"), paint, "OUTSIDE");
+      if (paint)
+        add(outlines, look.px("outline-offset"), look.px("outline-width"), paint, "OUTSIDE");
     }
-    return { ...(stroke && { stroke }), layers };
+    return { ...(stroke && { stroke }), inner: inside, outer, outlines };
   }
 }
