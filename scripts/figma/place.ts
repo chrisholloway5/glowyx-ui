@@ -646,11 +646,13 @@ export class Placer {
     const { soft, rings, style } = look.shadows();
     const radius = (["top-left", "top-right", "bottom-right", "bottom-left"] as const).map(
       (corner) => {
-        const own = look.px(`border-${corner}-radius`);
         // Figma has no corner that is wider than high, so a share is one of the shorter side.
-        const isShare = /^[\d.]+%/.test(look.of(`border-${corner}-radius`));
+        const share = /^([\d.]+)%/.exec(look.of(`border-${corner}-radius`))?.[1];
+        const own = share
+          ? (Number(share) / 100) * Math.min(width, height)
+          : look.px(`border-${corner}-radius`);
         // Tailwind's endless corner is a number that nobody could read.
-        return round(Math.min(ROUND, isShare ? (own / 100) * Math.min(width, height) : own));
+        return round(Math.min(ROUND, own));
       },
     ) as [number, number, number, number];
     const bound: Record<string, string> = {};

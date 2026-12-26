@@ -2,12 +2,13 @@
  * The first half of the way from a page to layers: what the reader saw becomes a tree of things to draw,
  * in the page's own coordinates, with what the sheet says of their sizes. place.ts then lays it out.
  */
-import type { KitPath, KitRun, KitVector } from "../../apps/figma/src/kit.ts";
+import type { KitPaint, KitPath, KitRun, KitVector } from "../../apps/figma/src/kit.ts";
+import { rect } from "../icons/geometry.ts";
 import { type Cut, cropped, cutOf, rectangleOf } from "./clips.ts";
 import type { Reading } from "./open.ts";
 import { type Stack, stackOf, wrapped } from "./order.ts";
 import { said } from "./page/props.ts";
-import type { RawBox, RawKid, RawLabel, RawShape, RawText, Rect } from "./page/read.ts";
+import type { RawBox, RawKid, RawLabel, RawShape, RawText, Rect, Turned } from "./page/read.ts";
 import { Look, type Palette, svgGradient } from "./paints.ts";
 import { boundsOf, closeAll, dashed, moved, pathData } from "./shapes.ts";
 
@@ -152,14 +153,14 @@ export class Drafter {
     if (line.includes("line-through")) return { strike: true };
     if (!line.includes("underline")) return {};
     const [offset, weight] = [
-      Number.parseFloat(look.of("text-underline-offset")),
-      Number.parseFloat(look.of("text-decoration-thickness")),
+      look.maybe("text-underline-offset"),
+      look.maybe("text-decoration-thickness"),
     ];
     const colour = look.colour("text-decoration-color");
     const isOwn = JSON.stringify(colour) !== JSON.stringify(look.colour("color"));
     const how = {
-      ...(Number.isFinite(offset) && { offset }),
-      ...(Number.isFinite(weight) && { weight }),
+      ...(offset !== undefined && { offset }),
+      ...(weight !== undefined && { weight }),
       ...(colour && isOwn && { paint: colour }),
     };
     return { underline: true, ...(Object.keys(how).length > 0 && { underlined: how }) };
@@ -168,7 +169,7 @@ export class Drafter {
   #run(key: string, text: string, lined = key): KitRun {
     const look = this.look(key);
     const size = look.px("font-size");
-    const line = look.of("line-height");
+    const line = look.maybe("line-height");
     const spacing = look.px("letter-spacing");
     const [sizeVariable, weightVariable] = [look.length("font-size"), look.weight()];
     return {
@@ -179,7 +180,7 @@ export class Drafter {
       fill: look.colour("color") ?? { kind: "solid", color: [0, 0, 0, 0] },
       ...(look.of("font-style") !== "normal" && { italic: true as const }),
       ...(Math.abs(spacing) > 0.001 && { spacing }),
-      ...(line !== "normal" && line !== "" && { line: Number.parseFloat(line) }),
+      ...(line !== undefined && { line }),
       ...this.#lined(this.look(lined)),
       ...(look.of("text-transform") === "uppercase" && { upper: true as const }),
       ...(sizeVariable && { sizeVariable }),
@@ -214,7 +215,7 @@ export class Drafter {
     texts: readonly RawText[],
     of: Look,
     room?: Rect,
-    lineHeight = of.of("line-height"),
+    line = of.maybe("line-height"),
   ): TextDraft | undefined {
     const runs: { key: string; text: string; lined?: string | undefined }[] = [];
     for (const { key, text, lined } of texts) {
@@ -253,8 +254,6 @@ export class Drafter {
     middles.sort((a, b) => a - b);
     const drawn = real.map(({ key, text, lined }) => this.#run(key, text, lined));
     const letters = union(rects);
-    const given = Number.parseFloat(lineHeight);
-    const line = Number.isNaN(given) ? undefined : given;
     // The browser puts whole pixels above the letters when it shares out what the line has more.
     // Of words in two sizes it is the large ones that say where the line is.
     const [, high = 0, , tall = 0] = rects
@@ -305,7 +304,7 @@ export class Drafter {
   }
 
   #pseudos(key: string): string[] {
-    return ["before", "after"]
+    return ["marker", "before", "after"]
       .map((which) => `${key}::${which}`)
       .filter((at) => at in this.#reading.pseudos);
   }
@@ -315,21 +314,71 @@ export class Drafter {
     const about = this.#reading.pseudos[key];
     if (!about) return [];
     const look = this.look(key);
-    const { box, turned } = about;
+    const { box, turned, words } = about;
     const [, , width, height] = box;
-    const content = /^"(.*)"$/s.exec(look.of("content"))?.[1] ?? "";
     const common = this.#common(look, box, key.replace(/^.*::/, ""));
-    if (content.trim() !== "") {
-      const text = this.#paragraph([{ is: "text", key, text: content, lines: [box] }], look);
-      const { loose, stack } = common;
-      // The page doesn't say how long its words are, only that they get dots where the room ends.
-      if (look.of("overflow-x") !== "visible" && look.of("text-overflow") === "ellipsis" && text)
-        text.cut = 1;
-      return text ? [{ ...text, ...(stack && { stack }), ...(loose && { loose }) }] : [];
+    if (words && words.text.trim() !== "") {
+      const { loose = key.endsWith("::marker") ? true : undefined, stack } = common;
+      const room = this.room(look, box);
+      // In a box that is wider than its words they lie at the side that the sheet says.
+      const isWider =
+        room[2] > union(words.lines)[2] + 0.6 && !/flex|grid/.test(look.of("display"));
+      const text = this.#paragraph(
+        [{ is: "text", key, text: words.text, lines: [...words.lines] }],
+        look,
+        isWider ? room : undefined,
+      );
+      if (!text) return [];
+      if (this.paints(look, box)) return [{ ...common, is: "box", look, kids: [text] }];
+      const isCut = look.of("overflow-x") !== "visible" && look.of("text-overflow") === "ellipsis";
+      if (isCut && union(words.lines)[2] > room[2] + 0.6) text.cut = 1;
+      return [{ ...text, ...(stack && { stack }), ...(loose && { loose }) }];
     }
     if (width < 0.05 || height < 0.05 || !this.paints(look, box)) return [];
-    if (turned) this.#odd("a turned decoration");
+    if (turned) return this.#turned(turned, box, look, common);
     return [{ ...common, is: "box", kids: [], look }];
+  }
+
+  /** A box without content that is turned, such as a small diamond: its shape as it stands there. */
+  #turned({ matrix, size }: Turned, box: Rect, look: Look, common: Common): Draft[] {
+    if (!this.paints(look, box)) return [];
+    const [[a, b, c, d], [width, height]] = [matrix, size];
+    const fills = look.fills(box, this.#odd);
+    const border = look.border(box, this.#odd);
+    const { rings, soft } = look.shadows();
+    const corner = look.px("border-top-left-radius");
+    const shape = (
+      off: number,
+      more: Pick<KitVector, "fills" | "stroke">,
+    ): KitVector | undefined => {
+      const [wide, high] = [width + 2 * off, height + 2 * off];
+      const round = corner > 0 ? Math.max(0, corner + off) : 0;
+      const outline = rect(-wide / 2, -high / 2, wide, high, round);
+      const subpaths = moved(pathData([outline]), [a, b, c, d, box[2] / 2, box[3] / 2]);
+      const { left, top, right, bottom } = boundsOf(subpaths);
+      return {
+        ...{ kind: "vector", name: "shape", x: left, y: top },
+        ...{ width: right - left, height: bottom - top, across: "FIXED", down: "FIXED" },
+        paths: [{ data: pathData(subpaths, -left, -top), rule: more.fills ? "NONZERO" : "NONE" }],
+        ...more,
+      };
+    };
+    const line = (off: number, weight: number, paint: KitPaint) =>
+      shape(off, { stroke: { paint, weight, align: "CENTER" } });
+    const weight = border?.weight ?? 0;
+    const isUneven =
+      typeof weight !== "number" || [...fills, border?.paint].some((one) => one?.kind === "linear");
+    if (isUneven || soft.length > 0) this.#odd("a turned box");
+    const parts = [
+      ...rings
+        .filter(({ inner }) => !inner)
+        .map(({ spread, color, variable }) =>
+          line(spread / 2, spread, { kind: "solid", color, ...(variable && { variable }) }),
+        ),
+      ...(fills.length > 0 ? [shape(0, { fills })] : []),
+      ...(border && !isUneven ? [line(-Number(weight) / 2, Number(weight), border.paint)] : []),
+    ].filter((part) => part !== undefined);
+    return [{ ...common, is: "art", parts, said: ["set", "set"] }];
   }
 
   /** Whether a box shows anything by itself. */
@@ -367,7 +416,7 @@ export class Drafter {
   #strange(raw: RawBox, look: Look): void {
     if (raw.tag === "canvas") this.#odd("a canvas");
     if (raw.tag === "video" || raw.tag === "iframe") this.#odd(`a ${raw.tag}`);
-    if (raw.turned) this.#odd("a turned box");
+    if (raw.turned && raw.kids.length > 0) this.#odd("a turned box");
     if (look.of("filter") !== "none") this.#odd("a filter");
     if (look.of("mask-image") !== "none") this.#odd("a mask");
     if (look.of("mix-blend-mode") !== "normal") this.#odd("a blend mode");
@@ -388,6 +437,7 @@ export class Drafter {
     const common = this.#common(look, raw.box, raw.slot ?? raw.tag);
     if (look.of("visibility") === "hidden" && raw.kids.length === 0) return [];
     if (raw.tag === "svg") return this.#art(raw, common);
+    if (raw.turned && raw.kids.length === 0) return this.#turned(raw.turned, raw.box, look, common);
     const clip = look.of("clip-path");
     const cut = clip.startsWith("url") ? "whole" : cutOf(clip, raw.box);
     if (typeof cut === "object" && raw.kids.length === 0) return this.#cut(cut, raw, look, common);
@@ -466,8 +516,8 @@ export class Drafter {
 
   #kids(raw: RawBox, look: Look, room: Rect): Draft[] {
     const kids: Draft[] = [];
-    const [before, after] = [`${raw.key}::before`, `${raw.key}::after`];
-    kids.push(...this.#pseudo(before));
+    const [marker, before, after] = ["marker", "before", "after"].map((at) => `${raw.key}::${at}`);
+    kids.push(...this.#pseudo(marker as string), ...this.#pseudo(before as string));
     let run: (RawText | RawBox)[] = [];
     const whole = raw.kids.every((kid) => this.#isPlain(kid));
     const flows = !/flex|grid/.test(look.of("display"));
@@ -498,7 +548,7 @@ export class Drafter {
       }
     }
     flush();
-    kids.push(...this.#pseudo(after));
+    kids.push(...this.#pseudo(after as string));
     return kids;
   }
 
@@ -536,8 +586,8 @@ export class Drafter {
     const size = look.px("font-size");
     const area = raw.tag === "textarea";
     // Whatever the sheet says of the line, an <input> lays its words out in the font's own.
-    const own = raw.tag === "input" ? "normal" : look.of("line-height");
-    const line = own === "normal" ? height : Number.parseFloat(own) || size * 1.21;
+    const own = raw.tag === "input" ? undefined : look.maybe("line-height");
+    const line = own ?? (height || size * 1.21);
     const lines = raw.field?.lines ?? 1;
     const top = area ? y : y + (high - line) / 2;
     const long = Math.min(width, wide);

@@ -93,7 +93,8 @@ export class SmallPage {
     return { is: "text", key: "", text, lines: [[x, y, width, height]] };
   }
 
-  reading(...roots: RawBox[]): Reading {
+  reading(root: RawBox, more: Partial<Reading> = {}): Reading {
+    const roots = [root];
     const styles = (pick: (drawn: Drawn) => (Said | undefined)[]): Styles =>
       Object.fromEntries(
         [...this.#drawn].map(([key, drawn]) => [
@@ -102,7 +103,7 @@ export class SmallPage {
         ]),
       );
     return {
-      ...{ roots, pseudos: {}, gradients: {} },
+      ...{ roots, pseudos: {}, gradients: {}, scales: {}, ...more },
       light: styles(({ look }) => [look]),
       dark: styles(({ look, night }) => [look, night]),
       coats: [0, 1].map((at) => ({

@@ -5,7 +5,7 @@ import { openPiece } from "../../packages/ui/e2e/pieces/page.ts";
 import type { Dyes } from "./dyes.ts";
 import { fontFiles } from "./fonts.ts";
 import type * as figmaRead from "./page/read.ts";
-import type { Changes, RawBox, RawGradient, Rect, Styles } from "./page/read.ts";
+import type { Changes, RawBox, RawGradient, Rect, Styles, Turned } from "./page/read.ts";
 
 declare global {
   interface Window {
@@ -15,10 +15,12 @@ declare global {
 
 export type Mode = "light" | "dark";
 
-/** A `::before` or `::after`, which only the browser's tools can measure. */
+/** A `::before`, an `::after` or the mark of a list, which only the browser's tools can measure. */
 export interface PseudoBox {
   box: Rect;
-  turned?: true;
+  /** What is written in it, with a place for each line. */
+  words?: { text: string; lines: readonly Rect[] };
+  turned?: Turned;
 }
 
 /** All that is known of some elements of a page. */
@@ -27,6 +29,8 @@ export interface Reading {
   roots: (RawBox | null)[];
   pseudos: Readonly<Record<string, PseudoBox>>;
   gradients: Readonly<Record<string, RawGradient>>;
+  /** How much larger or smaller than its sheet says an element is shown, where it isn't as large. */
+  scales: Readonly<Record<string, number>>;
   light: Styles;
   dark: Styles;
   /** The same with the variables dyed, for each coat. */
@@ -113,39 +117,72 @@ export async function calm(page: Page): Promise<void> {
         animation.cancel();
     }
     window.figmaRead.hold();
+    // A field that takes the focus by itself may lie further down.
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     await window.probes.frames(2);
   });
 }
 
-interface DomNode {
-  backendNodeId: number;
-  attributes?: string[];
-  children?: DomNode[];
-  pseudoElements?: (DomNode & { pseudoType?: string })[];
-  contentDocument?: DomNode;
+/** The words of pseudo-elements and where they stand, named "12::marker". Only a snapshot of the page tells. */
+async function pseudoWords(tools: CDPSession): Promise<{
+  words: Map<string, { text: string; lines: Rect[] }>;
+  ids: Map<string, number>;
+}> {
+  const { documents, strings } = await tools.send("DOMSnapshot.captureSnapshot", {
+    computedStyles: [],
+  });
+  const words = new Map<string, { text: string; lines: Rect[] }>();
+  const ids = new Map<string, number>();
+  const [page] = documents;
+  if (!page) return { words, ids };
+  const { nodes, layout, textBoxes } = page;
+  const word = (index: number | undefined) => strings[index ?? -1] ?? "";
+  const names = new Map<number, string>();
+  nodes.pseudoType?.index.forEach((node, at) => {
+    const about = nodes.attributes?.[nodes.parentIndex?.[node] ?? -1] ?? [];
+    const mark = about.findIndex((name, place) => place % 2 === 0 && word(name) === "data-figma");
+    if (mark < 0) return;
+    const name = `${word(about[mark + 1])}::${word(nodes.pseudoType?.value[at])}`;
+    names.set(node, name);
+    ids.set(name, nodes.backendNodeId?.[node] ?? -1);
+  });
+  // A stretch of letters may lie in several boxes, one for each line.
+  textBoxes.layoutIndex.forEach((place, at) => {
+    const name = names.get(layout.nodeIndex[place] ?? -1);
+    const [x = 0, y = 0, width = 0, height = 0] = textBoxes.bounds[at] ?? [];
+    if (name === undefined || width === 0) return;
+    const start = textBoxes.start[at] ?? 0;
+    const text = word(layout.text[place]).slice(start, start + (textBoxes.length[at] ?? 0));
+    const found = words.get(name) ?? { text: "", lines: [] };
+    words.set(name, found);
+    found.text += text;
+    const last = found.lines.at(-1);
+    if (last && Math.abs(last[1] - y) < 0.6)
+      found.lines.splice(-1, 1, [last[0], last[1], x + width - last[0], last[3]]);
+    else found.lines.push([x, y, width, height]);
+  });
+  return { words, ids };
 }
 
-/** The boxes of these pseudo-elements, named "12::before". */
+/** How a box is turned whose upper and whose left side run along these two. */
+function turnedBy(right: readonly [number, number], down: readonly [number, number]): Turned {
+  const [width, height] = [Math.hypot(...right) || 1, Math.hypot(...down) || 1];
+  const matrix = [right[0] / width, right[1] / width, down[0] / height, down[1] / height] as const;
+  return { matrix, size: [width, height] };
+}
+
+/** The boxes of these pseudo-elements, and what is written in them. */
 async function measurePseudos(
   tools: CDPSession,
   wanted: readonly string[],
 ): Promise<Record<string, PseudoBox>> {
   if (wanted.length === 0) return {};
-  const { root } = (await tools.send("DOM.getDocument", { depth: -1 })) as { root: DomNode };
-  const ids = new Map<string, number>();
-  const walk = (node: DomNode) => {
-    const at = node.attributes?.indexOf("data-figma") ?? -1;
-    if (at >= 0) {
-      for (const { pseudoType, backendNodeId } of node.pseudoElements ?? [])
-        ids.set(`${node.attributes?.[at + 1]}::${pseudoType}`, backendNodeId);
-    }
-    for (const child of node.children ?? []) walk(child);
-  };
-  walk(root);
+  const { words, ids } = await pseudoWords(tools);
   const found: Record<string, PseudoBox> = {};
   for (const key of wanted) {
     const backendNodeId = ids.get(key);
     if (backendNodeId === undefined) continue;
+    const said = words.get(key);
     try {
       const { model } = await tools.send("DOM.getBoxModel", { backendNodeId });
       const [x1 = 0, y1 = 0, x2 = 0, y2 = 0, x3 = 0, y3 = 0, x4 = 0, y4 = 0] = model.border;
@@ -154,7 +191,10 @@ async function measurePseudos(
       const [x, y] = [Math.min(...xs), Math.min(...ys)];
       found[key] = {
         box: [x, y, Math.max(...xs) - x, Math.max(...ys) - y],
-        ...((Math.abs(y1 - y2) > 0.01 || x2 < x1 || y4 < y1) && { turned: true as const }),
+        ...((Math.abs(y1 - y2) > 0.01 || x2 < x1 || y4 < y1) && {
+          turned: turnedBy([x2 - x1, y2 - y1], [x4 - x1, y4 - y1]),
+        }),
+        ...(said && { words: said }),
       };
     } catch {
       // It has no box: nothing of it is drawn.
@@ -225,10 +265,11 @@ export async function readPage(page: Page, selector: string, dyes: Dyes): Promis
       window.figmaRead.unfold();
       window.figmaRead.forget();
     });
-    const [roots, gradients, wanted] = await page.evaluate(
+    const [roots, scales, gradients, wanted] = await page.evaluate(
       (selector) =>
         [
           window.figmaRead.read(selector),
+          window.figmaRead.scales(),
           window.figmaRead.gradients(),
           window.figmaRead.pseudos(),
         ] as const,
@@ -264,7 +305,7 @@ export async function readPage(page: Page, selector: string, dyes: Dyes): Promis
       colours: { light: byDay[at] as Styles, dark: byNight[at] as Styles },
       sizes,
     }));
-    return { roots, pseudos, gradients, light, dark, coats };
+    return { roots, pseudos, gradients, scales, light, dark, coats };
   } finally {
     await tools.detach();
   }

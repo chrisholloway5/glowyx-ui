@@ -6,10 +6,10 @@ import { type Drawn, dyeOf, lengthsOf, SmallPage, smallPalette } from "./small-p
 const box: Rect = [0, 0, 100, 40];
 function lookOf(drawn: Drawn) {
   const page = new SmallPage();
-  const { key } = page.box(box, drawn);
+  const root = page.box(box, drawn);
   const palette = smallPalette();
   const odd: string[] = [];
-  const look = new Look(page.reading(), palette, key);
+  const look = new Look(page.reading(root), palette, root.key);
   return { look, palette, odd, hear: (what: string) => void odd.push(what) };
 }
 const blue = { "background-color": "rgb(0, 0, 255)" };

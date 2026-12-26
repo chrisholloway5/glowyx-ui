@@ -6,6 +6,12 @@ import { MAPPED, PROPS } from "./props.ts";
 
 export type Rect = readonly [x: number, y: number, width: number, height: number];
 
+/** How a box is turned, and how large it would be if it weren't. */
+export interface Turned {
+  matrix: readonly [number, number, number, number];
+  size: readonly [width: number, height: number];
+}
+
 /** An element that takes part in the layout. */
 export interface RawBox {
   is: "box";
@@ -16,8 +22,8 @@ export interface RawBox {
   classes?: string;
   role?: string;
   box: Rect;
-  /** Set when it is turned, flipped or stretched. */
-  turned?: true;
+  /** Set when it is turned, flipped or stretched to one side. */
+  turned?: Turned;
   /** An element in a line of text that takes several lines: its part on each. */
   pieces?: Rect[];
   /** The words of a text field, which are in no text node. */
@@ -99,6 +105,8 @@ export interface RawGradient {
 
 let keys = new WeakMap<Element, string>();
 let known: Element[] = [];
+/** How much larger or smaller than its sheet says an element is shown, by key, where it isn't as large. */
+let scaled: Record<string, number> = {};
 
 const keyOf = (element: Element): string => {
   const has = keys.get(element);
@@ -123,11 +131,28 @@ function isGone(element: Element, style: CSSStyleDeclaration): boolean {
   return Number(style.opacity) === 0;
 }
 
-const isPlainMatrix = (transform: string) => {
-  if (transform === "none") return true;
-  const { a, b, c, d } = new DOMMatrixReadOnly(transform);
-  return Math.abs(a - 1) + Math.abs(b) + Math.abs(c) + Math.abs(d - 1) < 0.001;
-};
+/** What an element does to itself, as a matrix: turning and stretching, however the sheet says it. */
+function matrixOf({ display, rotate, scale, transform, zoom }: CSSStyleDeclaration): DOMMatrix {
+  const matrix = new DOMMatrix();
+  matrix.scaleSelf(Number(zoom) || 1);
+  if (display === "inline") return matrix;
+  const turn = /^(-?[\d.]+)deg$/.exec(rotate)?.[1];
+  if (turn) matrix.rotateSelf(Number(turn));
+  // Around another axis than the one that points at us.
+  else if (rotate !== "none" && rotate !== "") matrix.skewXSelf(45);
+  if (scale !== "none" && scale !== "") {
+    const [x = 1, y = x] = scale.split(" ").map(Number);
+    matrix.scaleSelf(x, y);
+  }
+  return transform === "none" ? matrix : matrix.multiply(new DOMMatrix(transform));
+}
+
+const near = (a: number, b: number) => Math.abs(a - b) < 0.001;
+
+/** Whether a box is as good as not turned: its place says all, for there are no words in it. */
+const isQuarter = ({ a, b, c, d }: DOMMatrix, element: Element) =>
+  [a, b, c, d].every((each) => near(Math.abs(each), 1) || near(each, 0)) &&
+  !element.textContent?.trim();
 
 const number = (value: string) => Number.parseFloat(value) || 0;
 
@@ -244,7 +269,7 @@ function drawings(
       });
     } else if (element.tagName === "foreignObject") {
       for (const child of element.children) {
-        const box = readBox(child);
+        const box = readBox(child, 1);
         if (box) found.push(box);
       }
     } else if (element.tagName === "g" || element.tagName === "svg" || element.tagName === "a") {
@@ -375,9 +400,21 @@ function textOf(node: Text, style: CSSStyleDeclaration): RawText | undefined {
   };
 }
 
-function readBox(element: Element): RawBox | undefined {
+/** What is drawn of an element, in one that is shown so many times as large as its sheet says. */
+function readBox(element: Element, around: number): RawBox | undefined {
   const style = getComputedStyle(element);
   if (isGone(element, style)) return undefined;
+  const key = keyOf(element);
+  const isHtml = element instanceof HTMLElement;
+  const matrix = isHtml ? matrixOf(style) : new DOMMatrix();
+  const { a, b, c, d } = matrix;
+  const isPlain = a > 0 && near(a, d) && near(b, 0) && near(c, 0);
+  const scale = around * (isPlain ? a : 1);
+  if (isHtml && !near(scale, 1)) scaled[key] = scale;
+  const turned: Turned | undefined =
+    isHtml && !isPlain && !isQuarter(matrix, element)
+      ? { matrix: [a, b, c, d], size: [element.offsetWidth * scale, element.offsetHeight * scale] }
+      : undefined;
   const field = fieldOf(element, style);
   const kids: RawKid[] = [];
   if (element instanceof SVGSVGElement) drawings(element, [], undefined, kids);
@@ -389,7 +426,7 @@ function readBox(element: Element): RawBox | undefined {
       } else if (child instanceof HTMLBRElement) {
         kids.push({ is: "text", key: keyOf(element), text: "\n", lines: [] });
       } else if (child instanceof Element) {
-        const box = readBox(child);
+        const box = readBox(child, scale);
         if (box) kids.push(box);
       }
     }
@@ -403,14 +440,14 @@ function readBox(element: Element): RawBox | undefined {
       : [];
   return {
     is: "box",
-    key: keyOf(element),
+    key,
     tag: element.tagName.toLowerCase(),
     ...(slot && { slot }),
     ...(role && { role }),
     ...(classes && { classes }),
     box: rectOf(element.getBoundingClientRect()),
     ...(pieces.length > 1 && { pieces }),
-    ...(!isPlainMatrix(style.transform) && !(element instanceof SVGElement) && { turned: true }),
+    ...(turned && { turned }),
     ...(field && { field }),
     ...(isNative(element, style) && { native: true }),
     ...(element instanceof HTMLImageElement && { image: element.currentSrc || element.src }),
@@ -457,13 +494,16 @@ export function unfold(): void {
 export function forget(): void {
   keys = new WeakMap();
   known = [];
+  scaled = {};
 }
+
+export const scales = (): Record<string, number> => scaled;
 
 /** What is drawn in the first element that a selector finds, or in every one. */
 export const read = (selector: string): (RawBox | null)[] =>
-  Array.from(document.querySelectorAll(selector), (element) => readBox(element) ?? null);
+  Array.from(document.querySelectorAll(selector), (element) => readBox(element, 1) ?? null);
 
-/** The elements that have a visible `::before` or `::after`, by key, marked so that Node finds them. */
+/** The elements with a `::before`, an `::after` or a list's mark, by key, marked so that Node finds them. */
 export function pseudos(): string[] {
   return known.flatMap((element, at) => {
     const found = (["before", "after"] as const).filter((which) => {
@@ -471,9 +511,14 @@ export function pseudos(): string[] {
       if (style.content === "none" || style.content === "normal") return false;
       return style.display !== "none" && style.visibility !== "hidden" && style.opacity !== "0";
     });
-    if (found.length === 0 || !element.isConnected) return [];
+    const { display, listStyleType } = getComputedStyle(element);
+    const all = [
+      ...found,
+      ...(display === "list-item" && listStyleType !== "none" ? ["marker"] : []),
+    ];
+    if (all.length === 0 || !element.isConnected) return [];
     element.setAttribute("data-figma", String(at));
-    return found.map((which) => `${at}::${which}`);
+    return all.map((which) => `${at}::${which}`);
   });
 }
 

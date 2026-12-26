@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { KitFrame, KitNode } from "../../apps/figma/src/kit.ts";
 import { Drafter } from "./draft.ts";
+import type { Reading } from "./open.ts";
 import type { RawBox, RawKid, RawText, Rect } from "./page/read.ts";
 import { Placer } from "./place.ts";
 import { type Drawn, SmallPage, smallPalette } from "./small-page.ts";
@@ -9,10 +10,14 @@ import { makeBench, Ruler, settle } from "./try.ts";
 const page = () => new SmallPage();
 
 /** Makes layers of an element, tries them in the stand-in, and says which frames had to give up their layout. */
-async function layersOf(from: SmallPage, root: RawBox) {
+async function layersOf(from: SmallPage, root: RawBox, more: Partial<Reading> = {}) {
   const odd: string[] = [];
   const say = (what: string) => void odd.push(what);
-  const drafter = new Drafter({ reading: from.reading(root), palette: smallPalette(), odd: say });
+  const drafter = new Drafter({
+    reading: from.reading(root, more),
+    palette: smallPalette(),
+    odd: say,
+  });
   const [draft] = drafter.draft(root, true);
   if (draft?.is !== "box") throw new Error("nothing to draw");
   const node = { ...new Placer(drafter, say).root(draft), x: 0, y: 0 };
@@ -429,6 +434,48 @@ describe("words", () => {
           ? node.children.flatMap(texts)
           : [];
     expect(texts(kit).sort()).toEqual(["one", "two"]);
+  });
+});
+
+describe("a box that is turned", () => {
+  const side = Math.SQRT1_2;
+  const turned = { matrix: [side, side, -side, side], size: [10, 10] } as const;
+
+  it("is a shape as it stands there, when nothing is in it", async () => {
+    const from = page();
+    const diamond = from.box([3, 3, 14.142, 14.142], { look: fill }, [], { turned });
+    const { kit, odd } = await layersOf(from, from.box([0, 0, 40, 20], {}, [diamond]));
+    const vector = JSON.stringify(kit).match(/M [^"]*Z/)?.[0] ?? "";
+    const corners = vector.match(/-?[\d.]+ -?[\d.]+/g)?.map((pair) => pair.split(" ").map(Number));
+    expect(corners?.map((corner) => corner.map(Math.round))).toEqual([
+      ...[
+        [7, 0],
+        [14, 7],
+        [7, 14],
+        [0, 7],
+      ],
+    ]);
+    expect(odd).toEqual([]);
+  });
+
+  it("can't be shown with words in it", async () => {
+    const from = page();
+    const root = from.box([0, 0, 40, 40], {}, [
+      from.box([0, 0, 30, 30], { look: fill }, [from.text("New", [5, 5, 20])], { turned }),
+    ]);
+    expect((await layersOf(from, root)).odd).toEqual(["a turned box"]);
+  });
+});
+
+describe("a box that is made smaller", () => {
+  it("has smaller letters, corners and paddings than its sheet says", async () => {
+    const from = page();
+    const look = { ...fill, ...flex, ...pads(4, 8), "border-top-left-radius": "8px" };
+    const root = from.box([0, 0, 40, 14], { look }, [from.text("Save", [4, 2, 16, 8.5])]);
+    const drafted = await layersOf(from, root, { scales: { [root.key]: 0.5 } });
+    expect(drafted.kit).toMatchObject({ layout: { padding: [2, 4, 2, 4] }, radius: [4, 0, 0, 0] });
+    const [text] = drafted.kit.children;
+    expect(text?.kind === "text" && text.runs[0]).toMatchObject({ size: 7, line: 10 });
   });
 });
 

@@ -179,11 +179,13 @@ export class Look {
   readonly #reading: Reading;
   readonly #palette: Palette;
   readonly key: string;
+  readonly scale: number;
 
   constructor(reading: Reading, palette: Palette, key: string) {
     this.#reading = reading;
     this.#palette = palette;
     this.key = key;
+    this.scale = reading.scales[key.replace(/::.*$/, "")] ?? 1;
   }
 
   get light() {
@@ -195,22 +197,28 @@ export class Look {
   dark(name: Prop): string {
     return get(this.#reading.dark[this.key], name);
   }
+  /** A length in pixels as it is shown, which is another than the sheet's in a box that is made smaller. */
   px(name: Prop): number {
-    return px(this.light, name);
+    return px(this.light, name) * this.scale;
+  }
+  /** The same for one that may be no length but a word such as "normal". */
+  maybe(name: Prop): number | undefined {
+    const value = Number.parseFloat(this.of(name));
+    return Number.isNaN(value) ? undefined : value * this.scale;
   }
 
-  #number(name: Prop, find: "size" | "line" | "weight"): string | undefined {
-    const runs = this.#reading.coats.map(
+  #runs(name: Prop) {
+    return this.#reading.coats.map(
       ({ sizes: [a, b] }) => [px(a[this.key], name), px(b[this.key], name)] as const,
     );
-    return this.#palette.number(this.px(name), runs, find);
   }
   /** The variable behind a length, if there is one. `whole` for lines, which the browser cuts to whole pixels. */
   length(name: Prop, whole = false): string | undefined {
-    return this.#number(name, whole ? "line" : "size");
+    if (this.scale !== 1) return undefined;
+    return this.#palette.number(this.px(name), this.#runs(name), whole ? "line" : "size");
   }
   weight(): string | undefined {
-    return this.#number("font-weight", "weight");
+    return this.#palette.number(px(this.light, "font-weight"), this.#runs("font-weight"), "weight");
   }
 
   #dyed(name: Prop): Pair[] {
@@ -369,7 +377,10 @@ export class Look {
       );
       const paint = this.#palette.paint(shadow.colour, other.colour, dyed);
       if (!paint) return [];
-      const { inner, x, y, blur, spread } = shadow;
+      const { inner } = shadow;
+      const [x, y, blur, spread] = [shadow.x, shadow.y, shadow.blur, shadow.spread].map(
+        (length) => length * this.scale,
+      ) as [number, number, number, number];
       if (x === 0 && y === 0 && blur === 0 && spread === 0) return [];
       return [
         {
