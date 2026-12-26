@@ -143,9 +143,10 @@ function dayOf(cell: DateFilterCell, timeZone: string | undefined): PlainDate | 
   if (cell === null || cell === undefined || cell === "") return null;
   if (typeof cell === "string") {
     if (isPlainDate(cell)) return cell;
-    const [day, time] = String(cell).split("T");
-    // Without a zone it is what some clock showed, and that clock's day is the right one.
-    if (isPlainDate(day) && parseTime(time)) return day;
+    // Without a zone it is what some clock showed, and that clock's day is the right one. Databases
+    // write it with a space too, and with parts of a second.
+    const [day, time] = String(cell).split(/[T ]/);
+    if (isPlainDate(day) && parseTime(time?.replace(/(:\d\d:\d\d)\.\d+$/, "$1"))) return day;
   }
   try {
     return toWallTime(cell, timeZone ?? localTimeZone()).slice(0, 10);
@@ -245,7 +246,7 @@ export function describeDateFilter(
   value: DateFilterValue | null | undefined,
   options: DescribeDateFilterOptions = {},
 ): string {
-  if (!value) return "";
+  if (!value?.operator) return "";
   const { locale, dateStyle = "long", labels } = options;
   const { operator, amount, unit = "day" } = value;
   // Its name may come from an address, and be "constructor".

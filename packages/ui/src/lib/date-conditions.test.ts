@@ -63,6 +63,14 @@ describe("cells with a time", () => {
     expect(matches(is, "2026-12-24T23:59")).toEqual([true]);
   });
 
+  it("reads a time without a zone as databases write it", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const is = { operator: "is", date: today };
+    const cells = ["2026-12-24T23:59:59.123", "2026-12-24T23:59:59.123456", "2026-12-24 23:59:59"];
+    expect(matches(is, ...cells)).toEqual([true, true, true]);
+    expect(warn).not.toHaveBeenCalled();
+  });
+
   it("gives a range whose end does not belong to it, also for a day of 25 hours", () => {
     expect(dateFilterRange({ operator: "is", date: "2026-11-01" }, context)).toEqual({
       from: "2026-11-01T04:00:00.000Z",
@@ -142,6 +150,8 @@ describe("describeDateFilter", () => {
   it("says nothing of half a condition, and an unknown one by its name", () => {
     expect(say(null)).toBe("");
     expect(say({ operator: "before" })).toBe("");
+    // An address can hold any JSON.
+    expect(say(JSON.parse("{}"))).toBe("");
     expect(say({ operator: "this-fiscal-year" })).toBe("this-fiscal-year");
     expect(say({ operator: "constructor" })).toBe("constructor");
   });
