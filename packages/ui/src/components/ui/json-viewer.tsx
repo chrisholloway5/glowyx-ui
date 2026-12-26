@@ -532,7 +532,11 @@ export const JsonViewer = forwardRef<HTMLDivElement, JsonViewerProps>(function J
         {marked(shown, isCut ? most : undefined)}
         {quote}
         {isCut && (
-          <span data-slot="json-viewer-length" className="text-muted-foreground">
+          <span
+            data-slot="json-viewer-length"
+            className="text-muted-foreground"
+            suppressHydrationWarning
+          >
             {"  "}
             {words.characters(text.length)}
           </span>
@@ -618,12 +622,18 @@ export const JsonViewer = forwardRef<HTMLDivElement, JsonViewerProps>(function J
           <span
             data-slot="json-viewer-value"
             className={cn("[unicode-bidi:isolate]", codeTokenClasses[tokens[node.kind]])}
+            // How many it holds: a server of another age may write that number with other signs.
+            suppressHydrationWarning={node.kind === "object" || node.kind === "list"}
           >
             {draw(node)}
           </span>
           {word && (
             // Left out of what people mark and copy.
-            <span data-slot="json-viewer-kind" className="sr-only select-none">
+            <span
+              data-slot="json-viewer-kind"
+              className="sr-only select-none"
+              suppressHydrationWarning
+            >
               , {word}
             </span>
           )}
@@ -756,6 +766,7 @@ export const JsonViewer = forwardRef<HTMLDivElement, JsonViewerProps>(function J
                         <span
                           data-slot="json-viewer-count"
                           className="whitespace-nowrap px-1 text-muted-foreground text-xs tabular-nums"
+                          suppressHydrationWarning
                         >
                           {count}
                         </span>
