@@ -19,7 +19,7 @@ import {
 } from "glowyx-ui";
 import { PackageSearch, Plus } from "lucide-react";
 import { Suspense } from "react";
-import { pages } from "@/content/site";
+import { pages, site } from "@/content/site";
 import { act } from "@/lib/act";
 import {
   lastsFor,
@@ -182,6 +182,7 @@ function ProductsAt({
       <div className={`${gutter} border-border border-b print:hidden`}>
         <DataTableViews
           table={table}
+          locale={site.locale}
           size="sm"
           {...views}
           value={new URLSearchParams(search ?? "").get("view") ?? "all"}
@@ -204,12 +205,23 @@ function ProductsAt({
         />
         <DataTableFilters
           table={table}
+          locale={site.locale}
           counts={data?.counts ?? "none"}
           className="w-auto flex-1 basis-40"
         />
-        <DataTableExport table={table} fileName="products" formats={["csv", "copy"]} />
+        <DataTableExport
+          table={table}
+          locale={site.locale}
+          fileName="products"
+          formats={["csv", "copy"]}
+        />
       </DataTableToolbar>
-      <ActiveFilters table={table} size="sm" className={`${gutter} pb-2 empty:hidden`} />
+      <ActiveFilters
+        table={table}
+        locale={site.locale}
+        size="sm"
+        className={`${gutter} pb-2 empty:hidden`}
+      />
       <RecordsTable
         table={table}
         label="Products"

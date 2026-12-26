@@ -23,7 +23,7 @@ import {
 import { ListChecks, Play, SearchX } from "lucide-react";
 import dynamic from "next/dynamic";
 import { Suspense, useEffect } from "react";
-import { orderHref, pages } from "@/content/site";
+import { orderHref, pages, site } from "@/content/site";
 import { act } from "@/lib/act";
 import { orderColumns, orderViews, pageSizes, whenOf } from "@/lib/orders";
 import {
@@ -214,6 +214,7 @@ function OrdersAt({
       <div className={`${gutter} border-border border-b print:hidden`}>
         <DataTableViews
           table={table}
+          locale={site.locale}
           size="sm"
           {...views}
           value={new URLSearchParams(search ?? "").get("view") ?? "all"}
@@ -237,6 +238,7 @@ function OrdersAt({
         />
         <DataTableFilters
           table={table}
+          locale={site.locale}
           counts={data?.counts ?? "none"}
           className="w-auto flex-1 basis-40 @xl/data-table-toolbar:@max-4xl/data-table-toolbar:order-last @xl/data-table-toolbar:@max-4xl/data-table-toolbar:basis-full"
           loadOptions={{
@@ -246,6 +248,7 @@ function OrdersAt({
         />
         <DataTableExport
           table={table}
+          locale={site.locale}
           fileName="orders"
           formats={["csv", "copy"]}
           loadAll={async (state, { scope, signal }) => {
@@ -258,7 +261,12 @@ function OrdersAt({
           className="ms-auto"
         />
       </DataTableToolbar>
-      <ActiveFilters table={table} size="sm" className={`${gutter} pb-2 empty:hidden`} />
+      <ActiveFilters
+        table={table}
+        locale={site.locale}
+        size="sm"
+        className={`${gutter} pb-2 empty:hidden`}
+      />
 
       <RecordsTable
         table={table}
@@ -316,6 +324,7 @@ function OrdersAt({
       {data && data.count > 0 && (
         <DataTablePagination
           table={table}
+          locale={site.locale}
           size="sm"
           sticky
           pageSizes={[...pageSizes]}

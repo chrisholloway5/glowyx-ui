@@ -46,7 +46,12 @@ A list of orders is asked for with what is searched, filtered and sorted, and wi
 2. **Sign:** `components/brand.tsx`, and `app/icon.svg` for the browser's tab.
 3. **Look:** `content/look.ts` names the settings, and `app/look.css` has their colours, corners and typefaces. The [theme maker](https://glowyx-ui.com/theme/) of Glowyx UI writes a new one for you. `colour` in `content/site.ts` and `app/icon.svg` don't follow it by themselves.
 4. **Keys:** `content/keys.ts` has the letters that lead to pages, and the words of the help.
-5. **A new page:** a line in `pages` in `content/site.ts`, a folder in `app/`, and a line in `menu` in `components/shell.tsx`.
+5. **Words:** they stand where they are used, in `components/`, `lib/orders.ts`, `lib/products.ts` and `content/`. Another language means going through these, and giving the components of Glowyx UI their `labels`.
+6. **A new page:** a line in `pages` in `content/site.ts`, a folder in `app/`, and a line in `menu` in `components/shell.tsx`.
+
+## What the browser keeps
+
+The look that somebody has chosen, the views they have saved and a half-filled product stay in this browser (`localStorage`), also after they have gone. What was changed in the sample goes with the tab (`sessionStorage`).
 
 ## Before it goes live
 

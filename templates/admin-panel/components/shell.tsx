@@ -46,6 +46,7 @@ import { useMe } from "@/lib/use-me";
 import { useSettings } from "@/lib/use-settings";
 import { AccountMenu } from "./account-menu";
 import { Brand } from "./brand";
+import { numberText } from "./money";
 import { SampleMenu } from "./sample-menu";
 
 /** What opens now and then comes after the page, or when somebody asks for it. */
@@ -67,7 +68,12 @@ function WaitingBadge() {
   const { data } = useAnswer("piles:menu", (signal) => getPiles(waiting, signal));
   const count = data?.reduce((sum, pile) => sum + pile.count, 0);
   return count ? (
-    <NavListBadge variant="outline" value={count} label={`${count} wait for somebody`} />
+    <NavListBadge
+      variant="outline"
+      locale={site.locale}
+      value={count}
+      label={`${numberText(count)} wait for somebody`}
+    />
   ) : null;
 }
 

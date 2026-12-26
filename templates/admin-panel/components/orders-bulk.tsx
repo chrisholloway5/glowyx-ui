@@ -9,6 +9,7 @@ import {
   SelectionBarAction,
 } from "glowyx-ui";
 import { Ban, CirclePause, ListChecks } from "lucide-react";
+import { site } from "@/content/site";
 import { holdReasons } from "@/lib/orders";
 import type { HoldReason, Order } from "@/lib/types";
 
@@ -27,7 +28,7 @@ export function OrdersBulk({
   onCancel: (selection: DataTableBulkSelection) => Promise<unknown>;
 }) {
   return (
-    <DataTableBulkBar table={table}>
+    <DataTableBulkBar table={table} locale={site.locale}>
       {(selection) => (
         <>
           <SelectionBarAction
