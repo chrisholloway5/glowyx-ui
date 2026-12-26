@@ -1,0 +1,13 @@
+{
+  "id": "greek-lambda",
+  "title": "Lambda, a Greek letter",
+  "category": "math",
+  "tags": ["lambda", "wavelength", "function", "serverless"],
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M5.25 3.75h1.25c1.5 0 2.25.75 3 2.25l6.5 13c.5 1 1.25 1.25 2.75 1.25"
+    },
+    { "role": "line", "line": [11.25, 9.75, 5.25, 20.25] }
+  ]
+}

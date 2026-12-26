@@ -1,0 +1,12 @@
+{
+  "id": "greek-alpha",
+  "title": "Alpha, a Greek letter",
+  "category": "math",
+  "tags": ["alpha", "angle", "first", "science"],
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M20.25 4.5c-1.75 8-5.5 15-10.25 15-3.5 0-6.25-3-6.25-7.5S6.5 4.5 10 4.5c4.75 0 8.5 7 10.25 15"
+    }
+  ]
+}
