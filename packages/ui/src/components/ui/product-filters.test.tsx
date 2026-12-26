@@ -303,6 +303,14 @@ describe("the search in a group", () => {
   afterEach(() => vi.useRealTimers());
   const list = ["Malmö Glas", "Oslo Ull", ...Array.from({ length: 20 }, (_, i) => `Brand ${i}`)];
 
+  it("has the words of your language on the button that empties it", () => {
+    render(<Page list={list} labels={{ clearSearch: "Suche leeren" }} />);
+    const field = screen.getByRole("searchbox", { name: "Search in Brand" });
+    fireEvent.change(field, { target: { value: "malmo" } });
+    fireEvent.click(button("Suche leeren"));
+    expect(field).toHaveValue("");
+  });
+
   it("comes from 15 options on, and only filters what shows", () => {
     render(<Page list={list} defaultValue={{ brand: ["brand 15"] }} />);
     const field = screen.getByRole("searchbox", { name: "Search in Brand" });

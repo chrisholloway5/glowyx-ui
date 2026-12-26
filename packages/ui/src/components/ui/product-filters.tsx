@@ -71,6 +71,8 @@ export interface ProductFiltersLabels {
   fewer: string;
   /** The name of the search in a group, and its placeholder. Default "Search in Brand". */
   search: (group: string) => string;
+  /** The name of the button that empties that search. Default "Clear search". */
+  clearSearch: string;
   /** Read after a search. Default "4 found". */
   found: (count: number) => string;
   /** Shown when a search finds nothing. Default "Nothing matches “oslo”." */
@@ -99,6 +101,7 @@ const english: ProductFiltersLabels = {
   more: (count) => `Show ${count.toLocaleString("en")} more`,
   fewer: "Show fewer",
   search: (group) => `Search in ${group}`,
+  clearSearch: "Clear search",
   found: (count) => `${count.toLocaleString("en")} found`,
   noMatch: (query) => `Nothing matches “${query}”.`,
   applied: "Filters in use",
@@ -620,6 +623,7 @@ export const ProductFilterGroup = forwardRef<HTMLElement, ProductFilterGroupProp
             size="sm"
             aria-label={words.search(textOf(label))}
             placeholder={words.search(textOf(label))}
+            clearLabel={words.clearSearch}
             value={text}
             onValueChange={setText}
             resultText={query ? words.found(matches.length) : ""}

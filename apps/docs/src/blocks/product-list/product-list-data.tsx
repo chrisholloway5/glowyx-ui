@@ -89,6 +89,7 @@ export const labels = {
     fewer: "Show fewer",
     /** From fifteen options on, a group has a search. */
     search: (group: string) => `Search in ${group}`,
+    clearSearch: "Clear search",
     found: (count: number) => `${count} found`,
     noMatch: (query: string) => `Nothing matches “${query}”.`,
     applied: "Filters in use",
