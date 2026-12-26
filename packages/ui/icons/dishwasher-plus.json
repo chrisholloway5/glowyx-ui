@@ -1,0 +1,17 @@
+{
+  "id": "dishwasher-plus",
+  "title": "Dishwasher with plus",
+  "category": "appliances",
+  "tags": [
+    "add dishwasher",
+    "new dishwasher",
+    "create dishwasher",
+    "extra dishwasher",
+    "add dishes",
+    "new dishes"
+  ],
+  "shapes": [
+    { "part": "dishwasher-beside" },
+    { "part": "badge-plus", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

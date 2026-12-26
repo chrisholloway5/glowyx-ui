@@ -1,0 +1,17 @@
+{
+  "id": "dishwasher-leaf",
+  "title": "Dishwasher with leaf",
+  "category": "appliances",
+  "tags": [
+    "green dishwasher",
+    "eco dishwasher",
+    "sustainable dishwasher",
+    "natural dishwasher",
+    "green dishes",
+    "eco dishes"
+  ],
+  "shapes": [
+    { "part": "dishwasher-beside" },
+    { "part": "badge-leaf", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}
