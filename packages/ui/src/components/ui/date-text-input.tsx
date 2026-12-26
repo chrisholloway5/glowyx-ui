@@ -451,8 +451,9 @@ export const DateTextInput = forwardRef<HTMLInputElement, DateTextInputProps>(
               <AutocompleteContent>
                 <AutocompleteList>
                   {(row: Row) => (
-                    <AutocompleteItem key={row.value} value={row}>
-                      <span data-slot="date-text-input-option" className="min-w-0 flex-1">
+                    // With large text the distance goes below the date, before the date breaks.
+                    <AutocompleteItem key={row.value} value={row} className="flex-wrap gap-y-0">
+                      <span data-slot="date-text-input-option" className="min-w-0 flex-1 basis-40">
                         {row.label}
                       </span>
                       <span data-slot="date-text-input-distance" className="text-muted-foreground">
