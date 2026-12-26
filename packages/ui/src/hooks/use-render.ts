@@ -1,8 +1,4 @@
-import {
-  type UseRenderParameters,
-  type UseRenderReturnValue,
-  useRender as useBaseRender,
-} from "@base-ui/react/use-render";
+import * as Base from "@base-ui/react/use-render";
 import { withoutScript } from "../lib/script-address.js";
 
 /**
@@ -14,7 +10,7 @@ export function useRender<
   State extends Record<string, unknown>,
   Drawn extends Element,
   Enabled extends boolean | undefined = undefined,
->(params: UseRenderParameters<State, Drawn, Enabled>): UseRenderReturnValue<Enabled> {
+>(params: Base.UseRenderParameters<State, Drawn, Enabled>): Base.UseRenderReturnValue<Enabled> {
   const { render, ...props } = withoutScript({ ...params.props, render: params.render });
-  return useBaseRender({ ...params, render, props });
+  return Base.useRender({ ...params, render, props });
 }
