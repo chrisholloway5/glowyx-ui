@@ -1,0 +1,7 @@
+{
+  "id": "book-globe",
+  "title": "Atlas",
+  "category": "education",
+  "tags": ["maps", "world", "geography", "travel guide"],
+  "shapes": [{ "part": "book" }, { "part": "badge-globe", "inside": true, "move": [-4.5, -6.75] }]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "flashcards",
+  "title": "Flashcards",
+  "category": "education",
+  "tags": ["learn", "vocabulary", "memorise", "cards"],
+  "shapes": [
+    { "role": "body", "rect": [8.25, 2.25, 13.5, 15, 2.25] },
+    { "role": "body", "rect": [2.25, 6.75, 13.5, 15, 2.25], "clear": 1.5 },
+    { "role": "cut", "letters": ["A", 9, 10.5, 7.5] }
+  ]
+}

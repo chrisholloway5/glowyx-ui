@@ -1,0 +1,7 @@
+{
+  "id": "book-heart",
+  "title": "Favourite book",
+  "category": "education",
+  "tags": ["romance", "love story", "like", "reading"],
+  "shapes": [{ "part": "book" }, { "part": "badge-heart", "inside": true, "move": [-4.5, -6.75] }]
+}
