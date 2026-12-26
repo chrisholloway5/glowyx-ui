@@ -32,6 +32,9 @@ function sceneOf(id: string): string[] {
   return existsSync(join(repoRoot(), path)) ? [readRepo(path)] : [];
 }
 
+/** What an app is made with is there. To install it once more would bring its newest version. */
+const inEveryApp = new Set(["react", "react-dom", "next"]);
+
 /** What a page's own code, its usage and its examples, imports: our pieces, and npm packages. */
 function importedOn(item: DrawnItem | HookItem) {
   const pieces = new Set<string>();
@@ -40,9 +43,13 @@ function importedOn(item: DrawnItem | HookItem) {
     for (const name of importedNames(code, "glowyx-ui")) pieces.add(pieceWith(name).id);
     // "./api" is a file of the reader's own.
     for (const [, from = ""] of code.matchAll(/^import [^"]* from "([^"]+)";/gm))
-      if (from !== "glowyx-ui" && from !== "react" && !from.startsWith(".")) packages.add(from);
+      if (from !== "glowyx-ui" && !from.startsWith("."))
+        packages.add(/^(?:@[^/]+\/)?[^/]+/.exec(from)?.[0] ?? from);
   }
-  return { pieces: [...pieces], packages: [...packages] };
+  return {
+    pieces: [...pieces],
+    packages: [...packages].filter((name) => !inEveryApp.has(name)),
+  };
 }
 
 const sources = new Map(
