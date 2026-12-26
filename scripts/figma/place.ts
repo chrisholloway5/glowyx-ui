@@ -26,6 +26,7 @@ import { type Mask, maskLayer } from "./masks.ts";
 import { Order } from "./order.ts";
 import type { Rect } from "./page/read.ts";
 import type { Look } from "./paints.ts";
+import { cast, dent } from "./shadows.ts";
 
 /** Less than anybody sees, and more than rounding makes. */
 const NEAR = 0.6;
@@ -725,16 +726,27 @@ export class Placer {
     const blur = /blur\(([\d.]+)px\)/.exec(look.of("backdrop-filter"))?.[1];
     const row = this.#row(item);
     const base = this.#base(item, sizing, from);
+    const isFilled = fills.length > 0;
     const own = {
-      ...(fills.length > 0 && { fills }),
+      ...(isFilled && { fills }),
       ...(stroke && { stroke }),
       ...(radius.some((corner) => corner > 0) && { radius }),
-      ...(soft.length > 0 && { shadows: soft }),
-      ...(style && { shadowStyle: style }),
+      ...(isFilled && soft.length > 0 && { shadows: soft }),
+      ...(isFilled && style && { shadowStyle: style }),
       // CSS gives the width of the blur's bell, Figma twice that, as both do for a shadow.
       ...(blur && Number(blur) > 0 && { backdrop: 2 * Number(blur) }),
     };
-    const { inner, outer, outlines } = extra;
+    const loose = isFilled ? [] : soft;
+    const [under, dents] = [loose.filter((one) => !one.inner), loose.filter((one) => one.inner)];
+    const { outlines } = extra;
+    const outer: KitNode[] = [
+      ...(under.length > 0 ? [cast(under, style, [width, height], radius)] : []),
+      ...extra.outer,
+    ];
+    const inner: KitNode[] = [
+      ...dents.map((one) => dent(one, edge, [width, height], radius)).reverse(),
+      ...extra.inner,
+    ];
     const layers = [item.kids, behind, inner, outer, outlines];
     if (layers.every(({ length }) => length === 0))
       return { kind: "rect", ...base, ...own, ...(Object.keys(bound).length > 0 && { bound }) };
@@ -809,9 +821,7 @@ export class Placer {
         : [...(cuts ? [] : outer), ...behind, ...inner, ...content, ...(cuts ? [] : outlines)],
     };
     const whole =
-      soft.some(({ spread }) => spread !== 0) && !(cuts && fills.length > 0)
-        ? this.#surfaced(frame)
-        : frame;
+      isFilled && !cuts && soft.some(({ spread }) => spread !== 0) ? this.#surfaced(frame) : frame;
     return cuts && outer.length + outlines.length > 0
       ? this.#ringed(whole, outer, outlines)
       : whole;
@@ -854,7 +864,7 @@ export class Placer {
   }
 
   /** A frame that cuts off what lies outside it, in one that doesn't and has its rings. */
-  #ringed(frame: KitFrame, under: readonly KitRect[], over: readonly KitRect[]): KitFrame {
+  #ringed(frame: KitFrame, under: readonly KitNode[], over: readonly KitNode[]): KitFrame {
     const { name, x, y, width, height, across, down, opacity, ...rest } = frame;
     const inner = (sizing: Sizing) => (sizing === "HUG" ? "HUG" : "FILL");
     return {
@@ -906,10 +916,6 @@ export class Placer {
    */
   #surfaced(frame: KitFrame): KitFrame {
     const { fills, radius, shadows, shadowStyle, backdrop, bound = {}, ...rest } = frame;
-    if (!fills) {
-      this.#odd("a shadow without a surface");
-      return { ...rest, ...(radius && { radius }), bound };
-    }
     const { width, height } = frame;
     if (!frame.children.some((child) => pokesOut(child, width, height)))
       return { ...frame, clips: true };
@@ -922,7 +928,7 @@ export class Placer {
       down: "FIXED",
       loose: true,
       hold: ["STRETCH", "STRETCH"],
-      fills,
+      ...(fills && { fills }),
       ...(radius && { radius }),
       ...(shadows && { shadows }),
       ...(shadowStyle && { shadowStyle }),

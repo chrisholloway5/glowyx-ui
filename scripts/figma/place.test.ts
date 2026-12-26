@@ -753,6 +753,53 @@ describe("an element that is hidden in part", () => {
   });
 });
 
+describe("the shadow of a box without a fill", () => {
+  const shadowed = async (shadow: string, more: Drawn["look"] = {}) => {
+    const from = page();
+    const look = { "box-shadow": shadow, "border-top-left-radius": "4px", ...more };
+    const { kit, odd } = await layersOf(from, from.box([0, 0, 40, 20], { look }));
+    expect(odd).toEqual([]);
+    return kit;
+  };
+
+  it("comes from a plate that a mask hides, for in Figma it would be one of what is in the box", async () => {
+    const kit = await shadowed("rgba(0, 0, 0, 0.3) 0px 2px 8px 1px");
+    expect(kit).not.toHaveProperty("shadows");
+    const [shadow] = kit.children;
+    expect(frame(shadow)).toMatchObject({
+      ...{ name: "shadow", x: 0, y: 0, width: 40, height: 20 },
+      children: [
+        { kind: "vector", masks: "ALPHA", x: -16, y: -16, width: 72, height: 52 },
+        { kind: "rect", radius: [4, 0, 0, 0], shadows: [{ y: 2, blur: 8, spread: 1 }] },
+      ],
+    });
+    const [mask] = frame(shadow).children;
+    expect(mask).toMatchObject({ paths: [{ rule: "EVENODD" }] });
+  });
+
+  it("inside it is a soft frame round a hole", async () => {
+    const line = Object.fromEntries(
+      ["top", "right", "bottom", "left"].flatMap((side) => [
+        [`border-${side}-width`, "1px"],
+        [`border-${side}-style`, "solid"],
+      ]),
+    );
+    const kit = await shadowed("rgba(0, 0, 0, 0.3) 0px 2px 8px 0px inset", line);
+    expect(frame(kit.children[0])).toMatchObject({
+      name: "shadow",
+      children: [
+        { kind: "vector", masks: "ALPHA", x: 1, y: 1, width: 38, height: 18 },
+        {
+          kind: "vector",
+          blur: 8,
+          fills: [{ color: [0, 0, 0, 0.3] }],
+          paths: [{ rule: "EVENODD" }],
+        },
+      ],
+    });
+  });
+});
+
 describe("a filter", () => {
   const glow = "drop-shadow(rgb(0, 0, 255) 0px 0px 5px)";
 

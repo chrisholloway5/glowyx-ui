@@ -16,7 +16,6 @@ const UNFIT = [
   "a control that the browser draws",
   "a first letter that the lines run round",
   "a background that is no plain gradient",
-  "a shadow without a surface",
   "dots at the left end of a line",
   "a drawing with",
   "a pattern in a drawing",

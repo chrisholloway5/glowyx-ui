@@ -286,7 +286,8 @@ export class Picture {
     const end = after.findIndex(stops);
     const masked = after.slice(0, end < 0 ? after.length : end);
     // A mask may be larger than the frame, and show what lies outside it.
-    const more = 64;
+    const [right, bottom] = [mask.x + mask.width - width, mask.y + mask.height - height];
+    const more = Math.ceil(Math.max(64, -mask.x, -mask.y, right, bottom));
     const [wide, high] = [n(width + 2 * more), n(height + 2 * more)];
     const shown = this.draw(mask, [mask.x + more, mask.y + more]);
     const image = `<svg xmlns="http://www.w3.org/2000/svg" width="${wide}" height="${high}"><foreignObject width="${wide}" height="${high}"><div xmlns="http://www.w3.org/1999/xhtml">${shown}</div></foreignObject></svg>`;

@@ -158,6 +158,26 @@ export function maskOf(css: MaskCss, rooms: Rooms): Mask | undefined {
   return found;
 }
 
+/** A box with round corners, as path data. Corners that are too large for it shrink. */
+export function plateOf(
+  [x, y, width, height]: Rect,
+  corners: readonly [number, number, number, number],
+): string {
+  const most = Math.min(width, height) / 2;
+  const [a, b, c, d] = corners.map((corner) => Math.max(0, Math.min(corner, most))) as [
+    ...[number, number, number, number],
+  ];
+  const [right, bottom] = [x + width, y + height];
+  const bend = (corner: number, across: number, down: number) =>
+    corner > 0 ? ` A ${corner} ${corner} 0 0 1 ${across} ${down}` : "";
+  return [
+    `M ${x + a} ${y} L ${right - b} ${y}${bend(b, right, y + b)}`,
+    `L ${right} ${bottom - c}${bend(c, right - c, bottom)}`,
+    `L ${x + d} ${bottom}${bend(d, x, bottom - d)}`,
+    `L ${x} ${y + a}${bend(a, x + a, y)} Z`,
+  ].join(" ");
+}
+
 /** A mask that lets through what lies in a shape. */
 export const shapeMask = (data: string, rule: "NONZERO" | "EVENODD", box: Rect): Mask => ({
   is: "painted",
