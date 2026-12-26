@@ -227,7 +227,7 @@ it("shows one kind, and the numbers of the others stay", async () => {
   // The other words keep the kind, and have none of it.
   lookFor("pizza");
   await waitFor(() => expect(heading()).toBe("Nothing for “pizza” in Files"));
-  fireEvent.click(screen.getByRole("button", { name: "Show all 1" }));
+  fireEvent.click(screen.getByRole("link", { name: "Show all 1" }));
   await waitFor(() => expect(heading()).toBe("1 result for “pizza”"));
 });
 

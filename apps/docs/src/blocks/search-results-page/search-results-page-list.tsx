@@ -295,7 +295,8 @@ export function SearchResultsList({
                 setState({ kind: kinds.find((one) => one === chosen) ?? null }, { history: "push" })
               }
               locale={locale}
-              className="@5xl/section:*:data-[slot=choice-chips-row]:flex-col @5xl/section:*:data-[slot=choice-chips-row]:items-start"
+              // Without scripts the field and the pages still work, as a form and as links. These would not.
+              className="noscript:hidden @5xl/section:*:data-[slot=choice-chips-row]:flex-col @5xl/section:*:data-[slot=choice-chips-row]:items-start"
             >
               <ChoiceChip value="all" count={held ? everything : undefined}>
                 {labels.all}
@@ -379,16 +380,12 @@ export function SearchResultsList({
             )}
 
             {isAsked && isOtherKind && (
-              <Button
-                variant="outline"
-                className="mt-5"
-                onClick={() => {
-                  toHeading.current = true;
-                  setState({ kind: null }, { history: "push" });
-                }}
+              <a
+                {...to({ kind: null })}
+                className={cn(buttonVariants({ variant: "outline" }), "mt-5")}
               >
                 {labels.showAll(number.format(everything))}
-              </Button>
+              </a>
             )}
 
             {isAsked && !hasFailed && answer && total > 0 && (

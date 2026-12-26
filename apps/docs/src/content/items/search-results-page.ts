@@ -29,7 +29,7 @@ export default {
       text: "A site of some hundred pages needs no server for it: write the list in `search-results-page-index.ts` while you build the site. It comes along with this page only, and takes words in quotes as they stand.",
     },
     {
-      text: "Hand over the query of the address as `address`, and the answer to it as `first`. Then the results are in the server's HTML, and nobody waits for the script.",
+      text: "Hand over the query of the address as `address`, and the answer to it as `first`. Then the results are in the server's HTML, and the page works without scripts too: the field is a form, and the pages are links.",
       code: "const address = await searchParams;\n\n<SiteSearch address={address} first={await find(address)} />",
     },
     {
