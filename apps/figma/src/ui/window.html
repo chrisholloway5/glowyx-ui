@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Glowyx UI</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        font: 12px / 18px Inter, system-ui, sans-serif;
+        color: var(--figma-color-text, #1a1a1a);
+        background: var(--figma-color-bg, #fff);
+      }
+      main {
+        flex: 1;
+        overflow: auto;
+        padding: 16px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      fieldset {
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+      legend {
+        padding: 0 0 4px;
+        font-weight: 600;
+      }
+      label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 28px;
+      }
+      label span:last-child {
+        margin-left: auto;
+      }
+      .quiet {
+        color: var(--figma-color-text-secondary, #666);
+      }
+      footer {
+        padding: 12px 16px;
+        border-top: 1px solid var(--figma-color-border, #e5e5e5);
+      }
+      progress {
+        width: 100%;
+        height: 6px;
+        accent-color: var(--figma-color-bg-brand, #0b6bcb);
+      }
+      button {
+        width: 100%;
+        height: 32px;
+        font: inherit;
+        font-weight: 600;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        color: var(--figma-color-text-onbrand, #fff);
+        background: var(--figma-color-bg-brand, #0b6bcb);
+      }
+      button.plain {
+        color: inherit;
+        background: none;
+        border-color: var(--figma-color-border, #ccc);
+      }
+      button:disabled {
+        opacity: 0.5;
+      }
+      :focus-visible {
+        outline: 2px solid var(--figma-color-border-selected, #0b6bcb);
+        outline-offset: 1px;
+      }
+      ul {
+        margin: 0;
+        padding-left: 16px;
+      }
+      [hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <form id="choice">
+        <p>
+          Puts version <b id="version"></b> of the library into this file: variables, styles, icons
+          and components. Run it again at any time. It updates what it made and leaves the rest
+          alone.
+        </p>
+        <fieldset id="parts">
+          <legend>What to make</legend>
+        </fieldset>
+      </form>
+      <div id="outcome" tabindex="-1" hidden>
+        <p id="summary"></p>
+        <ul id="notes"></ul>
+      </div>
+    </main>
+    <footer>
+      <div id="working" hidden>
+        <progress id="share" max="1" value="0" aria-labelledby="step"></progress>
+        <p id="step" class="quiet"></p>
+      </div>
+      <button id="go" type="button" disabled>Make the kit</button>
+    </footer>
+    <script id="kit" type="application/json">{}</script>
+    <script>/* window */</script>
+  </body>
+</html>
