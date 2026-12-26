@@ -5,5 +5,19 @@
   "names": ["list", "items"],
   "mirror": true,
   "shapes": [{ "part": "list" }],
-  "badges": ["check", "alert", "pencil", "minus", "filter", "search", "sparkle", "clock", "sync"]
+  "badges": [
+    "check",
+    "alert",
+    "pencil",
+    "minus",
+    "filter",
+    "search",
+    "sparkle",
+    "clock",
+    "sync",
+    "trash"
+  ],
+  "own": {
+    "trash": { "tags": ["delete several", "bulk delete", "remove many", "clear a list", "batch"] }
+  }
 }
