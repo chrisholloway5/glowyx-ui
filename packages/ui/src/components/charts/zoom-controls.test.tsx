@@ -109,6 +109,19 @@ describe("ZoomControls", () => {
     expect(hint()).toBeNull();
   });
 
+  it("says nothing once the page has scrolled the drawing away from the pointer", () => {
+    vi.useFakeTimers();
+    render(<Controls />);
+    const around = screen.getByTestId("around");
+    fireEvent.pointerMove(around, { screenX: 1, screenY: 1 });
+    fireEvent.pointerMove(around, { screenX: 9, screenY: 1 });
+    fireEvent.wheel(around, { deltaY: 100 });
+    // React's own `pointerLeave` helper sends a pointerout, which no listener here hears.
+    fireEvent(around, new Event("pointerleave"));
+    act(() => vi.advanceTimersByTime(500));
+    expect(hint()).toBeNull();
+  });
+
   it("takes other words", () => {
     render(<Controls text={{ group: "Zoom: {label}", zoomIn: "Größer" }} />);
     expect(screen.getByRole("group", { name: "Zoom: Offices" })).toBeVisible();

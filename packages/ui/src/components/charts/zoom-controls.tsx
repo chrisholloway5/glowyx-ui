@@ -112,6 +112,9 @@ function watchWheel(frame: Element, show: (shown: boolean) => void): () => void 
     last = at;
   };
   const onLeave = () => {
+    // Often it was the page that went on: the hint would come up in a drawing that nobody looks at any more.
+    clearTimeout(timer);
+    show(false);
     came = false;
     last = "";
   };
