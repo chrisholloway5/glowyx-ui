@@ -1,0 +1,14 @@
+{
+  "id": "trash-clock",
+  "title": "Trash with clock",
+  "category": "interface",
+  "tags": [
+    "trash history",
+    "recent trash",
+    "scheduled trash",
+    "trash time",
+    "bin history",
+    "recent bin"
+  ],
+  "shapes": [{ "part": "bin" }, { "part": "badge-clock", "inside": true, "move": [-6.75, -4.5] }]
+}

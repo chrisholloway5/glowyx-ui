@@ -1,0 +1,14 @@
+{
+  "id": "trash-alert",
+  "title": "Trash with alert",
+  "category": "interface",
+  "tags": [
+    "trash warning",
+    "trash problem",
+    "trash error",
+    "check trash",
+    "bin warning",
+    "bin problem"
+  ],
+  "shapes": [{ "part": "bin" }, { "part": "badge-alert", "inside": true, "move": [-6.75, -4.5] }]
+}

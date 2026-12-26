@@ -1,0 +1,14 @@
+{
+  "id": "trash-lock",
+  "title": "Trash with lock",
+  "category": "interface",
+  "tags": [
+    "private trash",
+    "locked trash",
+    "protected trash",
+    "secure trash",
+    "private bin",
+    "locked bin"
+  ],
+  "shapes": [{ "part": "bin" }, { "part": "badge-lock", "inside": true, "move": [-6.75, -4.5] }]
+}

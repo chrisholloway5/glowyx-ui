@@ -1,0 +1,7 @@
+{
+  "id": "trash-up",
+  "title": "Trash with arrow up",
+  "category": "interface",
+  "tags": ["upload trash", "trash up", "send trash", "raise trash", "upload bin", "bin up"],
+  "shapes": [{ "part": "bin" }, { "part": "badge-arrow-up", "inside": true, "move": [-6.75, -4.5] }]
+}
