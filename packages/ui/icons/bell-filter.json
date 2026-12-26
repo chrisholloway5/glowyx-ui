@@ -1,0 +1,14 @@
+{
+  "id": "bell-filter",
+  "title": "Bell with funnel",
+  "category": "communication",
+  "tags": [
+    "filter notification",
+    "sort notification",
+    "narrow notification",
+    "notification criteria",
+    "filter reminder",
+    "sort reminder"
+  ],
+  "shapes": [{ "part": "bell" }, { "part": "badge-filter" }]
+}

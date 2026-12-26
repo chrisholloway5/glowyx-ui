@@ -1,0 +1,14 @@
+{
+  "id": "bell-search",
+  "title": "Bell search",
+  "category": "communication",
+  "tags": [
+    "find notification",
+    "look for notification",
+    "browse notification",
+    "notification lookup",
+    "find reminder",
+    "look for reminder"
+  ],
+  "shapes": [{ "part": "bell" }, { "part": "badge-search" }]
+}

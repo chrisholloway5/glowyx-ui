@@ -1,0 +1,14 @@
+{
+  "id": "bell-info",
+  "title": "Bell with info",
+  "category": "communication",
+  "tags": [
+    "about notification",
+    "notification details",
+    "notification information",
+    "more about notification",
+    "about reminder",
+    "reminder details"
+  ],
+  "shapes": [{ "part": "bell" }, { "part": "badge-info" }]
+}

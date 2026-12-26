@@ -1,0 +1,14 @@
+{
+  "id": "bell-pencil",
+  "title": "Bell edit",
+  "category": "communication",
+  "tags": [
+    "edit notification",
+    "change notification",
+    "rename notification",
+    "write notification",
+    "edit reminder",
+    "change reminder"
+  ],
+  "shapes": [{ "part": "bell" }, { "part": "badge-pencil" }]
+}

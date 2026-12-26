@@ -1,0 +1,14 @@
+{
+  "id": "bell-clock",
+  "title": "Bell with clock",
+  "category": "communication",
+  "tags": [
+    "notification history",
+    "recent notification",
+    "scheduled notification",
+    "notification time",
+    "reminder history",
+    "recent reminder"
+  ],
+  "shapes": [{ "part": "bell" }, { "part": "badge-clock" }]
+}

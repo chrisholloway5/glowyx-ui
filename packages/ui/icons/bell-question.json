@@ -1,0 +1,14 @@
+{
+  "id": "bell-question",
+  "title": "Bell with question mark",
+  "category": "communication",
+  "tags": [
+    "notification help",
+    "unknown notification",
+    "notification missing",
+    "which notification",
+    "reminder help",
+    "unknown reminder"
+  ],
+  "shapes": [{ "part": "bell" }, { "part": "badge-question" }]
+}

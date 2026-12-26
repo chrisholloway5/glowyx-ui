@@ -1,0 +1,14 @@
+{
+  "id": "bell-x",
+  "title": "Bell with cross",
+  "category": "communication",
+  "tags": [
+    "delete notification",
+    "cancel notification",
+    "notification failed",
+    "close notification",
+    "delete reminder",
+    "cancel reminder"
+  ],
+  "shapes": [{ "part": "bell" }, { "part": "badge-cross" }]
+}

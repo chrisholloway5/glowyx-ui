@@ -1,0 +1,14 @@
+{
+  "id": "bell-pause",
+  "title": "Bell with pause",
+  "category": "communication",
+  "tags": [
+    "pause notification",
+    "notification on hold",
+    "hold notification",
+    "suspended notification",
+    "pause reminder",
+    "reminder on hold"
+  ],
+  "shapes": [{ "part": "bell" }, { "part": "badge-pause" }]
+}

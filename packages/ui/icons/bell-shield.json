@@ -1,0 +1,14 @@
+{
+  "id": "bell-shield",
+  "title": "Bell with shield",
+  "category": "communication",
+  "tags": [
+    "notification protection",
+    "safe notification",
+    "notification security",
+    "insured notification",
+    "reminder protection",
+    "safe reminder"
+  ],
+  "shapes": [{ "part": "bell" }, { "part": "badge-shield" }]
+}

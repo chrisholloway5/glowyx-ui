@@ -1,0 +1,14 @@
+{
+  "id": "bell-up",
+  "title": "Bell with arrow up",
+  "category": "communication",
+  "tags": [
+    "upload notification",
+    "notification up",
+    "send notification",
+    "raise notification",
+    "upload reminder",
+    "reminder up"
+  ],
+  "shapes": [{ "part": "bell" }, { "part": "badge-arrow-up" }]
+}

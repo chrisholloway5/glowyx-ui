@@ -1,0 +1,14 @@
+{
+  "id": "bell-percent",
+  "title": "Bell with percent sign",
+  "category": "communication",
+  "tags": [
+    "notification discount",
+    "notification rate",
+    "notification offer",
+    "notification sale",
+    "reminder discount",
+    "reminder rate"
+  ],
+  "shapes": [{ "part": "bell" }, { "part": "badge-percent" }]
+}

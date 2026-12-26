@@ -1,0 +1,14 @@
+{
+  "id": "bell-list",
+  "title": "Bell with list",
+  "category": "communication",
+  "tags": [
+    "notification list",
+    "notification contents",
+    "all notification",
+    "notification index",
+    "reminder list",
+    "reminder contents"
+  ],
+  "shapes": [{ "part": "bell" }, { "part": "badge-list" }]
+}

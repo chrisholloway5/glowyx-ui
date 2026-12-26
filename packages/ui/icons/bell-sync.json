@@ -1,0 +1,14 @@
+{
+  "id": "bell-sync",
+  "title": "Bell with round arrow",
+  "category": "communication",
+  "tags": [
+    "refresh notification",
+    "sync notification",
+    "update notification",
+    "renew notification",
+    "refresh reminder",
+    "sync reminder"
+  ],
+  "shapes": [{ "part": "bell" }, { "part": "badge-sync" }]
+}

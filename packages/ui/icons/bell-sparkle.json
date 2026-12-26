@@ -1,0 +1,14 @@
+{
+  "id": "bell-sparkle",
+  "title": "Bell with spark",
+  "category": "communication",
+  "tags": [
+    "notification with ai",
+    "generate notification",
+    "smart notification",
+    "magic notification",
+    "reminder with ai",
+    "generate reminder"
+  ],
+  "shapes": [{ "part": "bell" }, { "part": "badge-sparkle" }]
+}

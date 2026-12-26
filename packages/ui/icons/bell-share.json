@@ -1,0 +1,14 @@
+{
+  "id": "bell-share",
+  "title": "Bell with arrow out",
+  "category": "communication",
+  "tags": [
+    "share notification",
+    "open notification",
+    "export notification",
+    "external notification",
+    "share reminder",
+    "open reminder"
+  ],
+  "shapes": [{ "part": "bell" }, { "part": "badge-arrow-out" }]
+}

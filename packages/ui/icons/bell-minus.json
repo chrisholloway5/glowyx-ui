@@ -1,0 +1,14 @@
+{
+  "id": "bell-minus",
+  "title": "Bell with minus",
+  "category": "communication",
+  "tags": [
+    "remove notification",
+    "take away notification",
+    "fewer notification",
+    "less notification",
+    "remove reminder",
+    "take away reminder"
+  ],
+  "shapes": [{ "part": "bell" }, { "part": "badge-minus" }]
+}

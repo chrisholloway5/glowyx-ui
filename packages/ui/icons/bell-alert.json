@@ -1,0 +1,14 @@
+{
+  "id": "bell-alert",
+  "title": "Bell with alert",
+  "category": "communication",
+  "tags": [
+    "notification warning",
+    "notification problem",
+    "notification error",
+    "check notification",
+    "reminder warning",
+    "reminder problem"
+  ],
+  "shapes": [{ "part": "bell" }, { "part": "badge-alert" }]
+}

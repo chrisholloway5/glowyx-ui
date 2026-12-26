@@ -1,0 +1,14 @@
+{
+  "id": "bell-ban",
+  "title": "Bell with stop sign",
+  "category": "communication",
+  "tags": [
+    "blocked notification",
+    "no notification",
+    "forbidden notification",
+    "not allowed notification",
+    "blocked reminder",
+    "no reminder"
+  ],
+  "shapes": [{ "part": "bell" }, { "part": "badge-ban" }]
+}

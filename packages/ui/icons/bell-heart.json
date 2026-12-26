@@ -1,0 +1,14 @@
+{
+  "id": "bell-heart",
+  "title": "Bell with heart",
+  "category": "communication",
+  "tags": [
+    "loved notification",
+    "liked notification",
+    "notification wishlist",
+    "health notification",
+    "loved reminder",
+    "liked reminder"
+  ],
+  "shapes": [{ "part": "bell" }, { "part": "badge-heart" }]
+}

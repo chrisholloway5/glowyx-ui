@@ -1,0 +1,14 @@
+{
+  "id": "bell-pin",
+  "title": "Bell with map pin",
+  "category": "communication",
+  "tags": [
+    "notification location",
+    "notification place",
+    "nearby notification",
+    "track notification",
+    "reminder location",
+    "reminder place"
+  ],
+  "shapes": [{ "part": "bell" }, { "part": "badge-pin" }]
+}
