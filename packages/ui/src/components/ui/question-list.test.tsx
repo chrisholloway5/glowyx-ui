@@ -44,12 +44,16 @@ const slot = (container: Element, name: string) =>
   container.querySelector<HTMLElement>(`[data-slot=${name}]`);
 
 /** Follows a link on the page, as a browser does. */
+const moment = () => new Promise((resolve) => setTimeout(resolve, 60));
+
 async function follow(hash: string) {
   await act(async () => {
     history.pushState(null, "", hash || location.pathname);
     window.dispatchEvent(new HashChangeEvent("hashchange"));
-    await new Promise((resolve) => setTimeout(resolve, 60));
+    await moment();
   });
+  // React 18 draws only now, and the question opens a frame after that.
+  await act(moment);
 }
 
 beforeEach(() => history.replaceState(null, "", location.pathname));
