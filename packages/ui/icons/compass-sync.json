@@ -1,0 +1,14 @@
+{
+  "id": "compass-sync",
+  "title": "Compass with round arrow",
+  "category": "maps",
+  "tags": [
+    "refresh compass",
+    "sync compass",
+    "update compass",
+    "renew compass",
+    "refresh direction",
+    "sync direction"
+  ],
+  "shapes": [{ "part": "compass-beside" }, { "part": "badge-sync" }]
+}

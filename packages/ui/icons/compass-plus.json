@@ -1,0 +1,14 @@
+{
+  "id": "compass-plus",
+  "title": "Compass with plus",
+  "category": "maps",
+  "tags": [
+    "add compass",
+    "new compass",
+    "create compass",
+    "extra compass",
+    "add direction",
+    "new direction"
+  ],
+  "shapes": [{ "part": "compass-beside" }, { "part": "badge-plus" }]
+}
