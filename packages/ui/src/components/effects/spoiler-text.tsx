@@ -171,7 +171,8 @@ export const SpoilerText = forwardRef<HTMLElement, SpoilerTextProps>(function Sp
       role: "button",
       onClick: (event: MouseEvent) => uncover(event.nativeEvent, event.clientX, event.clientY),
       onKeyDown: (event: KeyboardEvent) => {
-        if (event.key === "Enter") uncover(event.nativeEvent);
+        // Held down on the button that covers the words, it would uncover them at once.
+        if (event.key === "Enter" && !event.repeat) uncover(event.nativeEvent);
         // Space would scroll the page. It counts when it is let go, as on any button.
         if (event.key === " ") event.preventDefault();
       },

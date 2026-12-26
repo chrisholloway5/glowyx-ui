@@ -49,6 +49,20 @@ describe("Spoiler Text", () => {
     expect(root()).toHaveTextContent(/^the keeper did it$/);
   });
 
+  it("stays covered while the Enter that covered it is held down", () => {
+    render(
+      <SpoilerText defaultOpen hideAgain>
+        words
+      </SpoilerText>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Hide text" }));
+    expect(cover()).toHaveFocus();
+    fireEvent.keyDown(cover(), { key: "Enter", repeat: true });
+    expect(isOpen()).toBe(false);
+    fireEvent.keyDown(cover(), { key: "Enter" });
+    expect(isOpen()).toBe(true);
+  });
+
   it("opens when Enter goes down and when Space comes up", () => {
     const { unmount } = render(<SpoilerText>words</SpoilerText>);
     fireEvent.keyDown(cover(), { key: "Enter" });
