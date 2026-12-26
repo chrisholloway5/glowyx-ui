@@ -253,7 +253,14 @@ export default {
     "The menu fades and scales in over 150 ms, the ring round the picture lights up in the same time. With reduced motion both are there at once.",
   picture: { press: "Account: Ada Berg" },
   size: {
-    limit: 3400,
+    limit: 3500,
     why: "Six parts: a button in two forms with their grey shapes, a header that cuts addresses, a row of themes with arrows of its own, and signing out with its states.",
   },
+  variables: [
+    {
+      name: "--glowyx-user-menu-width",
+      default: "15rem",
+      description: "The least width of the menu.",
+    },
+  ],
 } as const satisfies Item;

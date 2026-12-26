@@ -136,15 +136,9 @@ it("keeps markup in the address as text", () => {
 });
 
 describe("the address in the window", () => {
-  const address = (list?: typeof pages) => (
+  const address = (list = pages) => (
     <StrictMode>
-      <NotFoundPageAddress
-        address={undefined}
-        pages={list}
-        removed={undefined}
-        locale="en-US"
-        labels={undefined}
-      >
+      <NotFoundPageAddress address={undefined} pages={list} removed={[]} labels={labels}>
         <p>{text.description}</p>
       </NotFoundPageAddress>
     </StrictMode>

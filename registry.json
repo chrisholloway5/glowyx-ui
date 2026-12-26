@@ -842,7 +842,8 @@
           "path": "packages/ui/src/components/ui/share-actions.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "registryDependencies": ["share-menu"]
     },
     {
       "name": "signature-pad",
@@ -1301,6 +1302,18 @@
       ]
     },
     {
+      "name": "event-form",
+      "type": "registry:ui",
+      "title": "Event Form",
+      "description": "Makes or changes a calendar event: title, times, all day, repeats and place.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/event-form.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "event-tray",
       "type": "registry:ui",
       "title": "Event Tray",
@@ -1308,6 +1321,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/event-tray.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "interval-timer",
+      "type": "registry:ui",
+      "title": "Interval Timer",
+      "description": "Runs through rounds of work and rest, and shows and says what comes next.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/interval-timer.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1381,6 +1406,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/range-calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "recurrence-editor",
+      "type": "registry:ui",
+      "title": "Recurrence Editor",
+      "description": "Says how something repeats: every weekday, or monthly on the last Friday.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/recurrence-editor.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2653,6 +2690,30 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/command-palette.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "course-outline",
+      "type": "registry:ui",
+      "title": "Course Outline",
+      "description": "The chapters and lessons of a course, how long they take and what is left.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/course-outline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "exam-navigator",
+      "type": "registry:ui",
+      "title": "Exam Navigator",
+      "description": "All questions of a test as numbers: answered, open, or marked to look at again.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/exam-navigator.tsx",
           "type": "registry:ui"
         }
       ]
@@ -20368,6 +20429,18 @@
       ]
     },
     {
+      "name": "course-outline-sums",
+      "type": "registry:lib",
+      "title": "Course Outline Sums",
+      "description": "What is done and what is left in the chapters of a Course Outline.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/course-outline-sums.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "create-icon",
       "type": "registry:lib",
       "title": "Create icon",
@@ -20603,6 +20676,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/date-time-picker-parts.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-time-picker-times",
+      "type": "registry:component",
+      "title": "Date Time Picker Times",
+      "description": "A calendar with the times of a day beside it, for the pieces that ask for both.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/date-time-picker-times.tsx",
           "type": "registry:ui"
         }
       ]
@@ -20963,6 +21048,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/event-drag-math.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "event-form-draft",
+      "type": "registry:lib",
+      "title": "Event Form Draft",
+      "description": "What an Event Form works on, and the event and rules it gives back.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/event-form-draft.ts",
           "type": "registry:lib"
         }
       ]
@@ -21448,6 +21545,18 @@
       ]
     },
     {
+      "name": "host-in-text",
+      "type": "registry:lib",
+      "title": "Host in Text",
+      "description": "Keeps the name of a site in one piece in a sentence that runs from right to left.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/host-in-text.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "hotkey",
       "type": "registry:lib",
       "title": "Hotkey",
@@ -21539,6 +21648,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/input-group-context.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "interval-plan",
+      "type": "registry:lib",
+      "title": "Interval Plan",
+      "description": "All phases of an Interval Timer one after the other, and which one it is.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/interval-plan.ts",
           "type": "registry:lib"
         }
       ]
@@ -22660,6 +22781,30 @@
       ]
     },
     {
+      "name": "recurrence-choices",
+      "type": "registry:lib",
+      "title": "Recurrence Choices",
+      "description": "What a repeat rule can be for a start, and how it moves along with it.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/recurrence-choices.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "recurrence-split",
+      "type": "registry:lib",
+      "title": "Recurrence Split",
+      "description": "Cuts a repeat rule in two, for a change to one date and all that follow.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/recurrence-split.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "region-data",
       "type": "registry:lib",
       "title": "Region Data",
@@ -23099,6 +23244,30 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/settings-parts.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "share-frame",
+      "type": "registry:lib",
+      "title": "Share Frame",
+      "description": "How a Share Menu tells the Share Actions in it that they stand in a menu.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/share-frame.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "share-menu",
+      "type": "registry:component",
+      "title": "Share Menu",
+      "description": "Share Actions in a menu that one button opens.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/share-menu.tsx",
           "type": "registry:ui"
         }
       ]
@@ -23735,6 +23904,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/token-source.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tone-file",
+      "type": "registry:lib",
+      "title": "Tone File",
+      "description": "Makes a short tone as the address of a sound, so that no file has to be loaded.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/tone-file.ts",
           "type": "registry:lib"
         }
       ]

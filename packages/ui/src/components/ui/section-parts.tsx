@@ -65,7 +65,7 @@ const tones: Readonly<Record<NonNullable<SectionOwnProps["tone"]>, string>> = {
   outlined:
     "border-y border-border [--glowyx-section-ground:var(--background)] has-[+[data-slot=section][data-tone=outlined]]:border-b-0",
   inverse:
-    "dark bg-card text-foreground [--glowyx-section-ground:var(--card)] not-data-separate:has-[+[data-slot=section][data-tone=inverse]:not([data-separate])]:[--glowyx-section-below:0px]",
+    "dark bg-card text-foreground [print-color-adjust:exact] [--glowyx-section-ground:var(--card)] not-data-separate:has-[+[data-slot=section][data-tone=inverse]:not([data-separate])]:[--glowyx-section-below:0px]",
   primary: `${onPrimary} not-data-separate:has-[+[data-slot=section][data-tone=primary]:not([data-separate])]:[--glowyx-section-below:0px]`,
 };
 
@@ -358,7 +358,8 @@ const panelTones: Readonly<Record<NonNullable<SectionPanelOwnProps["tone"]>, str
   muted: "bg-muted [--glowyx-section-ground:var(--muted)]",
   outlined:
     "border border-border bg-card text-card-foreground [--glowyx-section-ground:var(--card)]",
-  inverse: "dark bg-card text-foreground [--glowyx-section-ground:var(--card)]",
+  inverse:
+    "dark bg-card text-foreground [print-color-adjust:exact] [--glowyx-section-ground:var(--card)]",
   primary: onPrimary,
 };
 

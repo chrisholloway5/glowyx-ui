@@ -201,7 +201,7 @@ const FOLD_FROM = 3;
 function rowCss(count: number): string {
   // Three times, to win over the classes too where those are in no layer, as in styles.css.
   const one = (part: string) => `[data-glowyx-process-${part}=n${count}]`.repeat(3);
-  const line = `inset-block:calc(var(--glowyx-process-mark)/2 - 1px) auto;inset-inline:calc(var(--glowyx-process-mark) + 0.25rem) 0.25rem;width:auto;height:2px`;
+  const line = `inset-block:calc(var(--process-mark)/2 - 1px) auto;inset-inline:calc(var(--process-mark) + 0.25rem) 0.25rem;width:auto;height:2px`;
   return [
     `@container process-steps (min-width:${count * 7}rem){`,
     `${one("list")}{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}`,
@@ -217,8 +217,10 @@ function rowCss(count: number): string {
 }
 
 const densityClasses = {
-  comfortable: "text-sm/6 [--glowyx-process-gap:0.25rem] [--glowyx-process-mark:1.5rem]",
-  compact: "text-[0.8125rem]/5 [--glowyx-process-gap:0.125rem] [--glowyx-process-mark:1.25rem]",
+  comfortable:
+    "text-sm/6 [--glowyx-process-gap:0.25rem] [--process-mark:var(--glowyx-process-steps-mark-size,1.5rem)]",
+  compact:
+    "text-[0.8125rem]/5 [--glowyx-process-gap:0.125rem] [--process-mark:var(--glowyx-process-steps-mark-size,1.25rem)]",
 };
 
 /**
@@ -405,7 +407,7 @@ function Mark({
       aria-hidden="true"
       data-slot="process-step-mark"
       className={cn(
-        "flex size-(--glowyx-process-mark) shrink-0 items-center justify-center rounded-full [print-color-adjust:exact] [&>svg]:size-3.5",
+        "flex size-(--process-mark) shrink-0 items-center justify-center rounded-full [print-color-adjust:exact] [&>svg]:size-3.5",
         markClasses[status],
       )}
     >
@@ -427,8 +429,8 @@ function Mark({
 /** The line to the next mark. A fill of its own runs down it when the step is done, and back up. */
 const lineClasses = [
   "relative grid min-w-0 grid-cols-[auto_minmax(0,1fr)] gap-x-3",
-  "before:absolute before:start-[calc(var(--glowyx-process-mark)/2-1px)] before:top-[calc(var(--glowyx-process-mark)+var(--glowyx-process-gap))] before:bottom-(--glowyx-process-gap) before:w-0.5 before:rounded-full before:bg-border last:before:hidden",
-  "after:absolute after:start-[calc(var(--glowyx-process-mark)/2-1px)] after:top-[calc(var(--glowyx-process-mark)+var(--glowyx-process-gap))] after:bottom-(--glowyx-process-gap) after:w-0.5 after:rounded-full after:bg-success last:after:hidden",
+  "before:absolute before:start-[calc(var(--process-mark)/2-1px)] before:top-[calc(var(--process-mark)+var(--glowyx-process-gap))] before:bottom-(--glowyx-process-gap) before:w-0.5 before:rounded-full before:bg-border last:before:hidden",
+  "after:absolute after:start-[calc(var(--process-mark)/2-1px)] after:top-[calc(var(--process-mark)+var(--glowyx-process-gap))] after:bottom-(--glowyx-process-gap) after:w-0.5 after:rounded-full after:bg-success last:after:hidden",
   "after:origin-top after:scale-y-0 data-[status=done]:after:scale-y-100 after:transition-[scale] after:duration-300 after:ease-out motion-reduce:after:transition-none",
   "before:[print-color-adjust:exact] after:[print-color-adjust:exact] forced-colors:before:bg-[GrayText] forced-colors:after:bg-[CanvasText]",
 ].join(" ");

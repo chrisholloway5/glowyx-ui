@@ -100,4 +100,17 @@ export default {
     "Each press is read once, politely, by a live region that is always there, also while a modal dialog is open. An error is read at once. The message itself is hidden from screen readers: it holds nothing to act on, so it takes no focus and is no landmark. It doesn't take the pointer either, so a second press lands on the button. An open tooltip on the same button gives way to it.",
   motion:
     "It fades and moves 4px, and the tick draws itself in a quarter of a second. With reduced motion it is simply there.",
+  variables: [
+    {
+      name: "--glowyx-anchored-toast-radius",
+      type: "radius",
+      default: "1rem",
+      description: "The corner.",
+    },
+    {
+      name: "--glowyx-anchored-toast-width",
+      default: "18rem",
+      description: "How wide it gets.",
+    },
+  ],
 } as const satisfies Item;

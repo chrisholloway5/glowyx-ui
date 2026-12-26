@@ -1,0 +1,41 @@
+@import "tailwindcss";
+@import "glowyx-ui/theme-only.css";
+@import "./glowyx-ui.css";
+@import "./look.css";
+
+/* `dark:` follows the class that ThemeScript sets, and not the device: whoever chooses the day gets its pictures. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Large words are wide and close to each other. All three come after look.css, which has a rule for headings. */
+.display {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+/* Smaller ones: of a page in its margin, of a work, of a part of the text. */
+.title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* In German and the like, a very long word breaks with a hyphen, in browsers that leave all others alone. */
+@supports (hyphenate-limit-chars: 14) {
+  .display,
+  .title {
+    hyphens: auto;
+    hyphenate-limit-chars: 14 6 6;
+  }
+}
+
+/* What stands in the margin: a number, a date, a fact. */
+.note {
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.5;
+}

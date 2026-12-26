@@ -191,14 +191,25 @@ for (const { id, pages, size } of templates) {
             const words = (text: string) => text.replace(/\s+/g, " ").trim();
             // biome-ignore lint/performance/useDomNodeTextContent: what is seen, and not all that is there
             const seen = words(document.querySelector("main")?.innerText ?? "");
-            return all
-              .filter((each) => !each.closest("[hidden], details, .sr-only, [aria-hidden=true]"))
-              .filter((each) =>
-                each.checkVisibility()
-                  ? !each.checkVisibility({ opacityProperty: true })
-                  : !seen.includes(words(each.textContent)),
-              )
-              .map((each) => words(each.textContent));
+            return (
+              all
+                .filter((each) => !each.closest("[hidden], details, .sr-only, [aria-hidden=true]"))
+                // A form that needs a script may be put away, if something is seen in its place.
+                .filter((each) => {
+                  const away = each.closest('[class~="noscript:hidden"]');
+                  const others = [...(away?.parentElement?.children ?? [])];
+                  return !others.some(
+                    (other) =>
+                      other.matches('[class~="noscript:block"]') && other.checkVisibility(),
+                  );
+                })
+                .filter((each) =>
+                  each.checkVisibility()
+                    ? !each.checkVisibility({ opacityProperty: true })
+                    : !seen.includes(words(each.textContent)),
+                )
+                .map((each) => words(each.textContent))
+            );
           });
         };
         const onPhones = await unseenAt(390);
@@ -223,5 +234,39 @@ for (const { id, pages, size } of templates) {
         expect(moved).toBeLessThan(0.01);
       });
     }
+
+    test("prints dark words on white paper, also at night", async ({ page }) => {
+      await page.emulateMedia({ colorScheme: "dark" });
+      await openTemplate(page, { id, kind: "template", show: "/", open: openTemplate });
+      await expect(page.locator("html")).toHaveClass(/(^| )dark( |$)/);
+      await page.emulateMedia({ media: "print", colorScheme: "dark" });
+      const pale = await page.evaluate(() => {
+        dispatchEvent(new Event("beforeprint"));
+        const brush = document
+          .createElement("canvas")
+          .getContext("2d", { willReadFrequently: true });
+        if (!brush) throw new Error("no canvas");
+        // On white, as the browser leaves out every ground that doesn't ask to be printed.
+        const contrast = (color: string) => {
+          brush.fillStyle = "#fff";
+          brush.fillRect(0, 0, 1, 1);
+          brush.fillStyle = color;
+          brush.fillRect(0, 0, 1, 1);
+          const [r = 0, g = 0, b = 0] = [...brush.getImageData(0, 0, 1, 1).data].map((each) =>
+            each <= 10 ? each / 3294.6 : ((each / 255 + 0.055) / 1.055) ** 2.4,
+          );
+          return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05);
+        };
+        return [...document.querySelectorAll("main :is(h1, h2, h3, p)")]
+          .filter((each) => {
+            const { color, printColorAdjust } = getComputedStyle(each);
+            return each.checkVisibility() && printColorAdjust !== "exact" && contrast(color) < 4.5;
+          })
+          .map((each) => each.textContent);
+      });
+      expect(pale).toEqual([]);
+      await page.evaluate(() => dispatchEvent(new Event("afterprint")));
+      await expect(page.locator("html")).toHaveClass(/(^| )dark( |$)/);
+    });
   });
 }

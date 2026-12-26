@@ -157,6 +157,12 @@ it("speaks of a map, adds nothing to its address, and takes other words", async 
   expect(screen.getByText("Formular zeigen")).toBeInTheDocument();
 });
 
+it("keeps the host in one piece in a notice that runs from right to left", () => {
+  const labels = { notice: (host: string) => `התוכן נטען מ-${host}` };
+  render(<VideoEmbed src={src} title="A lock" labels={labels} />);
+  expect(screen.getByText(/התוכן/).textContent).toBe("התוכן נטען מ-\u2066videos.example.com\u2069");
+});
+
 it("hides what is under the frame only when that has loaded", async () => {
   const ref = createRef<HTMLElement>();
   render(

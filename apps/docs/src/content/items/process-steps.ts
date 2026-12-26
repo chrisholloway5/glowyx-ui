@@ -171,4 +171,11 @@ export default {
     "An ordered list, named by label. Each title is followed by the state in words, and a running step has aria-current. A failure, a step that waits for somebody and the end are said politely, and with announceSteps each step. The marks differ by their sign and not only by colour. Durations are read in full.",
   motion:
     "The ring of a running step turns, or fills with its progress. The line behind a finished step runs down in 300 ms. With reduced motion the ring is a dashed one that stands still, and the line is there at once.",
+  variables: [
+    {
+      name: "--glowyx-process-steps-mark-size",
+      default: "1.5rem",
+      description: "How large the mark of a step is.",
+    },
+  ],
 } as const satisfies Item;

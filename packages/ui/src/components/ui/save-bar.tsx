@@ -206,9 +206,9 @@ function uncover(element: Element | null, bar: Element | null) {
 
 const looks = {
   floating: [
-    "max-w-[min(40rem,100%)] rounded-(--glowyx-radius-control,calc(var(--radius)*4)) border border-border bg-popover text-popover-foreground",
+    "max-w-[min(var(--glowyx-save-bar-width,40rem),100%)] rounded-(--glowyx-save-bar-radius,var(--glowyx-radius-control,calc(var(--radius)*4))) border border-border bg-popover text-popover-foreground",
     // In two rows a pill would cut into its own corners.
-    "@max-md/save-bar:w-full @max-sm/save-bar:rounded-[calc(var(--radius)*2)]",
+    "@max-md/save-bar:w-full @max-sm/save-bar:rounded-(--glowyx-save-bar-radius,calc(var(--radius)*2))",
     popupClasses.shadow,
   ].join(" "),
   edge: "w-full border-border bg-background text-foreground",

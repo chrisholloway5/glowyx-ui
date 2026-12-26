@@ -116,4 +116,11 @@ export default {
     "Decoration by default, which screen readers skip: they know their place in a text better than a line does. With `label` it is a progress bar with that name and whole percents, and nothing is announced while it moves. What stands in a ring keeps its own role and name. In forced colours the bar has the colour of a selection.",
   motion:
     "It follows the scrolling, so it stays with reduced motion. The browser draws it by itself where it can; elsewhere a script moves it once a frame, and React doesn't render for it. When content comes late and the way gets longer, it goes back over 200 ms, and with reduced motion at once. It isn't printed.",
+  variables: [
+    {
+      name: "--glowyx-scroll-progress-height",
+      default: "0.125rem",
+      description: "How thick the line is.",
+    },
+  ],
 } as const satisfies Item;

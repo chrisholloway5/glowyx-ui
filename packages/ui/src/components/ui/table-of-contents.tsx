@@ -676,7 +676,7 @@ export const TableOfContentsList = forwardRef<HTMLElement, TableOfContentsListPr
                   ref={light}
                   aria-hidden="true"
                   data-slot="table-of-contents-light"
-                  className="pointer-events-none absolute -start-px top-0 z-1 w-0.5 rounded-full bg-primary opacity-0 shadow-[0_0_8px_color-mix(in_oklab,var(--glow-1,transparent)_calc(var(--glow-dark,0)*80%),transparent)] transition-[translate,opacity] duration-150 data-placed:opacity-100 motion-reduce:transition-none forced-colors:bg-[Highlight]"
+                  className="pointer-events-none absolute -start-px top-0 z-1 w-0.5 rounded-full bg-(--glowyx-table-of-contents-fill,--theme(--color-primary)) opacity-0 shadow-[0_0_8px_color-mix(in_oklab,var(--glow-1,transparent)_calc(var(--glow-dark,0)*80%),transparent)] transition-[translate,opacity] duration-150 data-placed:opacity-100 motion-reduce:transition-none forced-colors:bg-[Highlight]"
                 />
               )}
               {children ? (
@@ -763,7 +763,7 @@ export const TableOfContentsLink = forwardRef<HTMLElement, TableOfContentsLinkPr
               data-slot="table-of-contents-dot"
               className={cn(
                 wide.shows,
-                "ms-auto h-0.5 rounded-full bg-muted-foreground/60 transition-colors duration-150 group-hover/toc-link:bg-foreground group-aria-[current=location]/toc-link:w-7 group-aria-[current=location]/toc-link:bg-primary motion-reduce:transition-none forced-colors:bg-[CanvasText] forced-colors:group-aria-[current=location]/toc-link:bg-[HighlightText]",
+                "ms-auto h-0.5 rounded-full bg-muted-foreground/60 transition-colors duration-150 group-hover/toc-link:bg-foreground group-aria-[current=location]/toc-link:w-7 group-aria-[current=location]/toc-link:bg-(--glowyx-table-of-contents-fill,--theme(--color-primary)) motion-reduce:transition-none forced-colors:bg-[CanvasText] forced-colors:group-aria-[current=location]/toc-link:bg-[HighlightText]",
                 depth === 0 ? "w-5" : "w-3",
               )}
             />
@@ -840,7 +840,7 @@ export const TableOfContentsProgress = forwardRef<HTMLElement, TableOfContentsPr
           <span
             ref={line}
             data-slot="table-of-contents-read"
-            className="block h-full origin-[0_0] scale-x-(--glowyx-toc-read,0) rounded-[inherit] bg-primary rtl:origin-[100%_0] forced-colors:bg-[Highlight]"
+            className="block h-full origin-[0_0] scale-x-(--glowyx-toc-read,0) rounded-[inherit] bg-(--glowyx-table-of-contents-fill,--theme(--color-primary)) rtl:origin-[100%_0] forced-colors:bg-[Highlight]"
           />
         ),
       },

@@ -1,19 +1,25 @@
 "use client";
 
 import { cn } from "cn";
-import { buttonVariants, formatDate, Link, SectionItemTitle, Truncate } from "glowyx-ui";
+import { buttonVariants, Link, SectionItemTitle, Truncate } from "glowyx-ui";
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
 import { type ReactNode, useMemo, useSyncExternalStore } from "react";
-import {
-  type Action,
-  labels as ourLabels,
-  pages as ourPages,
-  removed as ourRemoved,
-  type RemovedPage,
-} from "./not-found-page-data";
+import type { Action, labels as ourLabels } from "./not-found-page-data";
 import { closestPages, isSame, type PageLink, readable } from "./not-found-page-guess";
 
-type Labels = Partial<typeof ourLabels> | undefined;
+/**
+ * The words are handed in and not imported: the file they stand in has drawings, which would come along to the
+ * browser. A sentence that is made by a function is written before, as a server can't hand over a function.
+ */
+export type Words = Omit<typeof ourLabels, "removed">;
+
+/** A page that you took down. */
+export interface GonePage {
+  href: string;
+  /** Says since when it is gone. */
+  text: string;
+  instead?: PageLink | undefined;
+}
 
 const never = () => () => {};
 /** Something that only the browser knows. The server says nothing, since one file answers every wrong address. */
@@ -55,11 +61,9 @@ function PageLinks({ pages }: { pages: readonly PageLink[] }) {
 
 export interface NotFoundPageAddressProps {
   address: string | undefined;
-  /** Only your own, since what a server hands over stands in the page twice. Default: those of the data file. */
-  pages: readonly PageLink[] | undefined;
-  removed: readonly RemovedPage[] | undefined;
-  locale: string;
-  labels: Labels;
+  pages: readonly PageLink[];
+  removed: readonly GonePage[];
+  labels: Words;
   /** What stands in the place of a guess when there is none, and until the script is there. */
   children: ReactNode;
 }
@@ -67,22 +71,22 @@ export interface NotFoundPageAddressProps {
 /** The address that was asked for, and what it may have meant. */
 export function NotFoundPageAddress({
   address,
-  pages = ourPages,
-  removed = ourRemoved,
-  locale,
-  labels: ownLabels,
+  pages,
+  removed,
+  labels,
   children,
 }: NotFoundPageAddressProps) {
-  const labels = { ...ourLabels, ...ownLabels };
   const inWindow = useBrowser(here);
   const wanted = address ?? inWindow;
   const asked = readable(wanted);
+  const gone = wanted ? removed.find(({ href }) => isSame(href, wanted)) : undefined;
+  const isGone = gone !== undefined;
   // A sitemap may have thousands of pages, and what this stands in may draw it again at any time.
-  const [gone, guesses] = useMemo(() => {
-    const taken = wanted ? removed.find(({ href }) => isSame(href, wanted)) : undefined;
-    return [taken, taken ? [] : closestPages(wanted, pages)];
-  }, [wanted, pages, removed]);
-  const knows = gone !== undefined || guesses.length > 0;
+  const guesses = useMemo(
+    () => (isGone ? [] : closestPages(wanted, pages)),
+    [isGone, wanted, pages],
+  );
+  const knows = isGone || guesses.length > 0;
 
   return (
     <>
@@ -111,7 +115,7 @@ export function NotFoundPageAddress({
             {gone ? (
               <>
                 <p>
-                  {labels.removed(formatDate(gone.date, { locale, dateStyle: "long" }))}
+                  {gone.text}
                   {gone.instead && ` ${labels.instead}`}
                 </p>
                 {gone.instead && <PageLinks pages={[gone.instead]} />}
@@ -138,17 +142,16 @@ const letterTo = ({ href }: Action, subject: string, lines: readonly string[]) =
 /** For somebody whom a page of this site has led here: the way back, and a way to tell you. */
 export function NotFoundPageWay({
   report,
-  labels: ownLabels,
+  labels,
   className,
   children,
 }: {
   report?: Action | null;
-  labels: Labels;
+  labels: Words;
   className?: string;
   /** What stands before it from the start. */
   children?: ReactNode;
 }) {
-  const labels = { ...ourLabels, ...ownLabels };
   const from = useBrowser(cameFrom);
   const canGoBack = useBrowser(before);
   if (!children && !canGoBack && !(from && report)) return null;

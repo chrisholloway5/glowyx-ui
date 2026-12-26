@@ -174,4 +174,22 @@ export default {
     "It is a region named by its title, not a dialog. It never takes the focus. When it comes, its title is said once, politely. The close button is 32px and last in the order. On a phone it takes at most a third of the height and scrolls inside.",
   motion:
     "It fades and moves 8px in 150 ms, and out the same way. With reduced motion it only fades.",
+  variables: [
+    {
+      name: "--glowyx-floating-card-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner.",
+    },
+    {
+      name: "--glowyx-floating-card-pad",
+      default: "1rem",
+      description: "The space inside it.",
+    },
+    {
+      name: "--glowyx-floating-card-width",
+      default: "22rem",
+      description: "How wide it is, unless the window is a phone's.",
+    },
+  ],
 } as const satisfies Item;

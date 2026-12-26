@@ -12,6 +12,7 @@ export type LocalFont =
   | "Georgia"
   | "Times New Roman"
   | "Noto Serif"
+  | "Consolas"
   | "Courier New"
   | "Menlo"
   | "Roboto Mono";
@@ -107,6 +108,12 @@ const localFaces: Record<LocalFont, LocalFace> = {
     width: 0.481,
     boldWidth: 0.512,
   },
+  Consolas: {
+    names: ["Consolas"],
+    bold: ["Consolas Bold", "Consolas-Bold"],
+    width: 1126 / 2048,
+    boldWidth: 1126 / 2048,
+  },
   "Courier New": {
     names: ["Courier New", "CourierNewPSMT"],
     bold: ["Courier New Bold", "CourierNewPS-BoldMT"],
@@ -137,7 +144,9 @@ const classes = {
     generic: "ui-serif, Georgia, serif",
   },
   mono: {
-    from: ["Courier New", "Menlo", "Roboto Mono"],
+    // Not Courier New, whose small letters are lower than those of any font for code: where `font-size-adjust` makes
+    // small letters equally high, as Code does, its lines would be a third too long.
+    from: ["Consolas", "Menlo", "Roboto Mono"],
     generic: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
   },
 } as const satisfies Record<FontMetrics["class"], { from: readonly LocalFont[]; generic: string }>;

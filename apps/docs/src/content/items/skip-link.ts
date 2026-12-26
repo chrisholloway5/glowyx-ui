@@ -90,4 +90,12 @@ export default {
   accessibility:
     'Meets WCAG 2.4.1, Bypass Blocks. It is a real link that screen readers and voice control find by its words, also while it is out of sight. Several links are a list in a navigation landmark named "Skip links" (set label to rename it). The focus moves with the page: what can\'t take it gets tabindex -1 while it holds it, without an outline around the whole content. A field or a link you skip to shows its focus as always. In development, a warning in the console names a link that leads to nothing.',
   motion: "None: it appears and goes at once.",
+  variables: [
+    {
+      name: "--glowyx-skip-link-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-control, calc(var(--radius) * 4))",
+      description: "The corner.",
+    },
+  ],
 } as const satisfies Item;

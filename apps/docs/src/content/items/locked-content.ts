@@ -164,4 +164,18 @@ export default {
     "The message is a region named by its title, and says why it is there in a word. What lies under it is hidden from screen readers and can't be reached with the keyboard, so nobody lands on a control that does nothing. Nothing is announced when the page loads. When the content opens, that is said politely, and a focus that was in the message goes to the start of the content. On paper only the message is printed.",
   motion:
     "When it opens, the blur or the veil fades within 300 ms. With reduced motion it is gone at once.",
+  variables: [
+    {
+      name: "--glowyx-locked-content-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-popup, calc(var(--radius) * 1.25))",
+      description: "The corner of the card over it.",
+    },
+    {
+      name: "--glowyx-locked-content-width",
+      default: "24rem",
+      description:
+        "How wide the card over it gets, unless the content is so low that the card is one line.",
+    },
+  ],
 } as const satisfies Item;

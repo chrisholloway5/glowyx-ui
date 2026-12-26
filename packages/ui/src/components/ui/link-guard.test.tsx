@@ -254,6 +254,19 @@ describe("LinkGuard", () => {
     expect(await dialog()).toHaveAccessibleDescription(/^Nach news\.example\./);
   });
 
+  it("keeps a host in one piece in a sentence that runs from right to left", async () => {
+    const labels = {
+      mismatch: (named: string, host: string) => `כתוב ${named}, אבל הקישור מוביל אל ${host}`,
+      trust: (host: string) => `לפתוח תמיד את ${host}`,
+    };
+    setup({ dialog: <LinkGuardDialog labels={labels} />, onTrust: () => {} });
+    press("bank.example");
+    const box = await dialog();
+    expect(box.textContent).toContain(
+      "כתוב \u2066bank.example\u2069, אבל הקישור מוביל אל \u2066evil.example\u2069",
+    );
+  });
+
   it("is only its content on a server", () => {
     const html = renderToString(
       <LinkGuard>

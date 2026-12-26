@@ -251,4 +251,12 @@ export default {
     limit: 5_700,
     why: "Seven parts, one panel that is shared or many, what has no room under More, the marks of the current page, and links to a place on the page.",
   },
+  variables: [
+    {
+      name: "--glowyx-navigation-menu-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The line under the current link.",
+    },
+  ],
 } as const satisfies Item;

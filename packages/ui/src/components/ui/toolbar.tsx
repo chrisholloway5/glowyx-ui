@@ -205,7 +205,11 @@ const px = {
   md: "min-w-9 px-2.5 text-sm",
   lg: "min-w-11 px-3 text-base",
 };
-const heights = { sm: "h-7", md: "h-9", lg: "h-11" };
+const heights = {
+  sm: "h-(--glowyx-toolbar-height,--spacing(7))",
+  md: "h-(--glowyx-toolbar-height,--spacing(9))",
+  lg: "h-(--glowyx-toolbar-height,--spacing(11))",
+};
 const icons = {
   sm: "[&_svg:not([class*='size-'])]:size-4",
   md: "[&_svg:not([class*='size-'])]:size-4",
@@ -243,8 +247,8 @@ const pressedClasses = [
 const frames = {
   plain: "",
   framed:
-    "rounded-[calc(var(--radius)*0.75)] border border-border bg-card p-1 text-card-foreground",
-  floating: `rounded-[calc(var(--radius)*0.75)] border border-border bg-popover p-1 text-popover-foreground ${popupClasses.shadow}`,
+    "rounded-(--glowyx-toolbar-radius,calc(var(--radius)*0.75)) border border-border bg-card p-(--glowyx-toolbar-pad,--spacing(1)) text-card-foreground",
+  floating: `rounded-(--glowyx-toolbar-radius,calc(var(--radius)*0.75)) border border-border bg-popover p-(--glowyx-toolbar-pad,--spacing(1)) text-popover-foreground ${popupClasses.shadow}`,
 };
 
 /** The children, out of their fragments. In each of those the keys begin anew, so theirs goes before. */

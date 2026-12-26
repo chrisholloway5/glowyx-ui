@@ -295,4 +295,22 @@ export default {
     limit: 6000,
     why: "It holds the queue with cancelling and trying again, the sum of all tasks, the spoken news, the head and the rows.",
   },
+  variables: [
+    {
+      name: "--glowyx-task-tray-width",
+      default: "22rem",
+      description: "How wide it is.",
+    },
+    {
+      name: "--glowyx-task-tray-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-popup, var(--radius))",
+      description: "The corner.",
+    },
+    {
+      name: "--glowyx-task-tray-list-height",
+      default: "20rem",
+      description: "The most height of the tasks before they scroll.",
+    },
+  ],
 } as const satisfies Item;

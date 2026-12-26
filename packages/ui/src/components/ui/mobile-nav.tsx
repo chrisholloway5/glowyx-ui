@@ -377,7 +377,7 @@ type PanelProps = Omit<MobileNavContentProps, "from">;
 const drawerClasses = [
   "data-[swipe-direction=left]:h-dvh data-[swipe-direction=right]:h-dvh",
   // The strip beside it doesn't grow with large text, which needs the room.
-  "data-[swipe-direction=left]:w-[min(24rem,calc(100vw-min(3rem,15vw)))] data-[swipe-direction=right]:w-[min(24rem,calc(100vw-min(3rem,15vw)))]",
+  "data-[swipe-direction=left]:w-[min(var(--glowyx-mobile-nav-width,24rem),calc(100vw-min(3rem,15vw)))] data-[swipe-direction=right]:w-[min(var(--glowyx-mobile-nav-width,24rem),calc(100vw-min(3rem,15vw)))]",
   // A phone on its side has its camera at one of the ends.
   "pt-[env(safe-area-inset-top)] pe-[max(env(safe-area-inset-left),env(safe-area-inset-right))]",
   "*:data-[slot=drawer-inner]:gap-0 *:data-[slot=drawer-inner]:p-0",

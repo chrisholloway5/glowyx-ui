@@ -54,7 +54,11 @@ export interface StatusButtonOwnProps {
 export type StatusButtonProps = StatusButtonOwnProps &
   Omit<ButtonProps, keyof StatusButtonOwnProps | "loading">;
 
-const heights = { sm: "min-h-8 py-1", md: "min-h-10 py-1.5", lg: "min-h-11 py-1.5" };
+const heights = {
+  sm: "min-h-(--glowyx-status-button-height,--spacing(8)) py-1",
+  md: "min-h-(--glowyx-status-button-height,--spacing(10)) py-1.5",
+  lg: "min-h-(--glowyx-status-button-height,--spacing(11)) py-1.5",
+};
 
 /** The same modifier as Button's own, so that this fill takes the place of the one it has there. */
 const filled = {

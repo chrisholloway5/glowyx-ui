@@ -600,7 +600,8 @@ const titleClasses = { sm: "text-sm", md: "text-base" };
 const frames = {
   bar: "inset-x-0 border-t",
   // A share of what it stands in, which may be a box and not the window.
-  corner: "start-3 mb-3 w-[min(24rem,calc(100%-1.5rem))] rounded-xl border sm:start-4 sm:mb-4",
+  corner:
+    "start-3 mb-3 w-[min(var(--glowyx-cookie-consent-width,24rem),calc(100%-1.5rem))] rounded-(--glowyx-cookie-consent-radius,--theme(--radius-xl)) border sm:start-4 sm:mb-4",
 };
 const paddings = {
   bar: { sm: "px-4 py-3 sm:px-6", md: "px-4 py-4 sm:px-6 sm:py-5" },

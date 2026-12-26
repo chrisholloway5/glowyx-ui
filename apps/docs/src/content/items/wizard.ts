@@ -308,4 +308,11 @@ export default {
     limit: 5_400,
     why: "One piece that checks each step, waits for servers, finds the way over skipped steps, keeps the focus, the history and all answers.",
   },
+  variables: [
+    {
+      name: "--glowyx-wizard-gap",
+      default: "1.5rem",
+      description: "The space between the steps, the page and the buttons.",
+    },
+  ],
 } as const satisfies Item;

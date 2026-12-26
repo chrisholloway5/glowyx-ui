@@ -780,6 +780,10 @@
       "types": "./dist/components/ui/coupon-field.d.ts",
       "default": "./dist/components/ui/coupon-field.js"
     },
+    "./course-outline": {
+      "types": "./dist/components/ui/course-outline.d.ts",
+      "default": "./dist/components/ui/course-outline.js"
+    },
     "./cron": {
       "types": "./dist/lib/cron.d.ts",
       "default": "./dist/lib/cron.js"
@@ -1052,6 +1056,10 @@
       "types": "./dist/components/ui/event-calendar-week.d.ts",
       "default": "./dist/components/ui/event-calendar-week.js"
     },
+    "./event-form": {
+      "types": "./dist/components/ui/event-form.d.ts",
+      "default": "./dist/components/ui/event-form.js"
+    },
     "./event-layout": {
       "types": "./dist/lib/event-layout.d.ts",
       "default": "./dist/lib/event-layout.js"
@@ -1059,6 +1067,10 @@
     "./event-tray": {
       "types": "./dist/components/ui/event-tray.d.ts",
       "default": "./dist/components/ui/event-tray.js"
+    },
+    "./exam-navigator": {
+      "types": "./dist/components/ui/exam-navigator.d.ts",
+      "default": "./dist/components/ui/exam-navigator.js"
     },
     "./expanding-button": {
       "types": "./dist/components/ui/expanding-button.d.ts",
@@ -1423,6 +1435,10 @@
     "./input-group": {
       "types": "./dist/components/ui/input-group.d.ts",
       "default": "./dist/components/ui/input-group.js"
+    },
+    "./interval-timer": {
+      "types": "./dist/components/ui/interval-timer.d.ts",
+      "default": "./dist/components/ui/interval-timer.js"
     },
     "./invoice": {
       "types": "./dist/components/ui/invoice.d.ts",
@@ -2220,6 +2236,14 @@
       "types": "./dist/lib/recurrence.d.ts",
       "default": "./dist/lib/recurrence.js"
     },
+    "./recurrence-editor": {
+      "types": "./dist/components/ui/recurrence-editor.d.ts",
+      "default": "./dist/components/ui/recurrence-editor.js"
+    },
+    "./recurrence-split": {
+      "types": "./dist/lib/recurrence-split.d.ts",
+      "default": "./dist/lib/recurrence-split.js"
+    },
     "./region-data": {
       "types": "./dist/lib/region-data.d.ts",
       "default": "./dist/lib/region-data.js"
@@ -2471,6 +2495,10 @@
     "./share-bar": {
       "types": "./dist/components/charts/share-bar.d.ts",
       "default": "./dist/components/charts/share-bar.js"
+    },
+    "./share-menu": {
+      "types": "./dist/components/ui/share-menu.d.ts",
+      "default": "./dist/components/ui/share-menu.js"
     },
     "./shimmer-text": {
       "types": "./dist/components/effects/shimmer-text.d.ts",

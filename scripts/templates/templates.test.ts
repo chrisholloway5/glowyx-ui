@@ -68,7 +68,7 @@ const files = {
   [`${site}/content/site.ts`]: "export const site = {};\n",
   "scripts/docs/font-files.json": '{ "@fontsource-variable/plain": { "version": "5.1.0" } }',
   "package.json":
-    '{ "devDependencies": { "sharp": "^0.34.0", "next": "^16.0.0", "tailwindcss": "^4.0.0" } }',
+    '{ "devDependencies": { "sharp": "^0.34.0", "next": "^16.0.0", "react": "^19.0.0", "tailwindcss": "^4.0.0" } }',
   "packages/ui/package.json":
     '{ "name": "glowyx-ui", "version": "1.2.3", "exports": {}, "files": ["dist"] }',
 };

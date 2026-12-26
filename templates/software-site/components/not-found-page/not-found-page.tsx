@@ -2,6 +2,7 @@ import { cn } from "cn";
 import {
   Button,
   buttonVariants,
+  formatDate,
   LinkArea,
   LinkOverlay,
   SearchField,
@@ -21,8 +22,10 @@ import {
   address as ourAddress,
   labels as ourLabels,
   locale as ourLocale,
+  pages as ourPages,
   picture as ourPicture,
   popular as ourPopular,
+  removed as ourRemoved,
   report as ourReport,
   scene as ourScene,
   search as ourSearch,
@@ -81,9 +84,9 @@ export function NotFoundPage({
   title = text.title,
   description = text.description,
   address = ourAddress,
-  pages,
+  pages = ourPages,
   popular = ourPopular,
-  removed,
+  removed = ourRemoved,
   search = ourSearch,
   action = ourAction,
   report = ourReport,
@@ -93,7 +96,11 @@ export function NotFoundPage({
   className,
   ...props
 }: NotFoundPageProps) {
-  const labels = { ...ourLabels, ...ownLabels };
+  const { removed: removedOn, ...labels } = { ...ourLabels, ...ownLabels };
+  const gone = removed.map(({ href, date, instead }) => ({
+    ...{ href, instead },
+    text: removedOn(formatDate(date, { locale, dateStyle: "long" })),
+  }));
   const plain = look === "plain";
 
   const head = (
@@ -131,7 +138,7 @@ export function NotFoundPage({
           {button && <div className="mt-8">{button}</div>}
           {/* The way back comes with the script. Its place is there from the start, so it moves nothing. */}
           <div className="mt-3 min-h-11">
-            <NotFoundPageWay labels={ownLabels} />
+            <NotFoundPageWay labels={labels} />
           </div>
         </div>
       </Section>
@@ -141,13 +148,7 @@ export function NotFoundPage({
   const help = (
     <>
       {head}
-      <NotFoundPageAddress
-        address={address}
-        pages={pages}
-        removed={removed}
-        locale={locale}
-        labels={ownLabels}
-      >
+      <NotFoundPageAddress address={address} pages={pages} removed={gone} labels={labels}>
         {sentence}
       </NotFoundPageAddress>
       {search && (
@@ -186,7 +187,7 @@ export function NotFoundPage({
         {/* It hangs from above. In the middle, each line that comes with the script would lift the title. */}
         <SectionPanel tone="outlined" className="mt-28 max-w-xl @2xl:mt-[min(3rem,5svh)]">
           {help}
-          <NotFoundPageWay report={report} labels={ownLabels} className="mt-6">
+          <NotFoundPageWay report={report} labels={labels} className="mt-6">
             {button}
           </NotFoundPageWay>
         </SectionPanel>
@@ -237,7 +238,7 @@ export function NotFoundPage({
       {/* Where there is one, it stands in the section's own space below, so that the footer stays where it is. */}
       <NotFoundPageWay
         report={report}
-        labels={ownLabels}
+        labels={labels}
         className={cn("mt-6 [&>button]:-ms-4", popular.length > 0 && "@2xl:mt-2 @2xl:-mb-12")}
       />
     </Section>

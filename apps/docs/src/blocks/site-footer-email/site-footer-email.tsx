@@ -68,7 +68,10 @@ export function SiteFooterEmail({
     <SiteFooter
       variant={tone === "inverse" ? "plain" : "line"}
       {...props}
-      className={cn(tone === "inverse" && "dark bg-card text-foreground", className)}
+      className={cn(
+        tone === "inverse" && "dark bg-card text-foreground [print-color-adjust:exact]",
+        className,
+      )}
     >
       <div className="@container">
         {(availability || place) && (

@@ -26,6 +26,8 @@ import { type UseEventDragReturn, useEventDrag } from "../../hooks/use-event-dra
 import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { type DateTimeRules, valueAt, wallOf } from "../../lib/date-time-picker-value.js";
+import type { PlainDate, PlainTime } from "../../lib/date-utils.js";
 import { formatDuration } from "../../lib/duration-format.js";
 import type { EventChange, EventDragItem } from "../../lib/event-drag-math.js";
 import { type CalendarEvent, eventSpan } from "../../lib/event-layout.js";
@@ -34,7 +36,7 @@ import { freeStart, itemOfEvent, placeAt } from "../../lib/event-tray-time.js";
 import { toneRing } from "../../lib/tone-styles.js";
 import { Button } from "./button.js";
 import { Calendar } from "./calendar.js";
-import { DateTimePicker, DateTimePickerContent } from "./date-time-picker.js";
+import { DayAndTimes, timesLayouts } from "./date-time-picker-times.js";
 import { useEventCalendar } from "./event-calendar.js";
 import { IconButton } from "./icon-button.js";
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "./popover.js";
@@ -148,17 +150,30 @@ interface PlanProps<Data> {
   onPlan: (change: EventChange, cause: Event) => void;
 }
 
+/** The calendar itself says what is possible, by `canDrop`, and so no time is left out. */
+const anyTime: Omit<DateTimeRules, "zone"> = {
+  ...{ seconds: false, min: null, max: null },
+  ...{ isDateDisabled: undefined, isTimeDisabled: undefined },
+};
+
 /** Asks for a day, and for a time unless it is as long as whole days. It opens at the first free one. */
 function Plan<Data>({ item, snap, words, onPlan }: PlanProps<Data>) {
   const { settings, dragOptions, date, today, events } = useEventCalendar<Data>();
   const { timeZone } = settings;
   const whenOf = useWhen();
   const isDays = typeof item.duration === "object";
+  const freeOn = (day: PlainDate) =>
+    freeStart(events, day, item, { timeZone, now: Date.now(), step: snap });
   const [start, setStart] = useState<string | null>(() => {
     const day = date && today && date < today ? today : (date ?? today);
-    if (!day || isDays) return day;
-    return freeStart(events, day, item, { timeZone, now: Date.now(), step: snap });
+    return !day || isDays ? day : freeOn(day);
   });
+
+  const rules = { ...anyTime, zone: timeZone };
+  const [day = null, time = null] = start && !isDays ? wallOf(start, rules).split("T") : [];
+  /** What the clocks show. In the hour that comes twice it is the first of the two. */
+  const setWall = (onDay: PlainDate, atTime: PlainTime) =>
+    setStart(valueAt(`${onDay}T${atTime}`, rules, start).value);
 
   const change = start === null ? null : placeAt(item, start);
   const event = change && eventOf(item, change);
@@ -179,19 +194,17 @@ function Plan<Data>({ item, snap, words, onPlan }: PlanProps<Data>) {
           onValueChange={(next) => next && setStart(next)}
         />
       ) : (
-        <DateTimePicker
-          value={start}
-          onValueChange={setStart}
-          timeZone={timeZone}
-          step={Math.max(15, snap)}
-        >
-          <DateTimePickerContent
-            inline
-            showNow={false}
-            showClear={false}
-            className="border-0 p-0"
+        <div data-slot="event-tray-times" className="@container w-98 max-w-full">
+          <DayAndTimes
+            isList
+            layout={timesLayouts.narrow}
+            {...{ day, time, rules }}
+            today={today ?? undefined}
+            step={Math.max(15, snap)}
+            onDay={(next) => (time ? setWall(next, time) : setStart(freeOn(next)))}
+            onTime={(next) => day && setWall(day, next)}
           />
-        </DateTimePicker>
+        </div>
       )}
       <div
         className="flex flex-wrap items-center justify-end gap-x-3 gap-y-2 px-1"

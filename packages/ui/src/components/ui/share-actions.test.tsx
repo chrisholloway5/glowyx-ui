@@ -12,6 +12,7 @@ import {
   type ShareService,
   useShare,
 } from "./share-actions.js";
+import { ShareMenu } from "./share-menu.js";
 
 const url = "https://kelpworth.example/guides/tides";
 const title = "Tides & currents: a guide";
@@ -346,7 +347,7 @@ describe("ShareActions", () => {
   });
 });
 
-describe("ShareActions as a menu", () => {
+describe("ShareMenu", () => {
   const rows = async () => {
     await screen.findByRole("menu");
     return screen.getAllByRole("menuitem").map((row) => row.textContent);
@@ -354,7 +355,7 @@ describe("ShareActions as a menu", () => {
 
   it("opens from one button, with a word on every row", async () => {
     sheet();
-    render(<ShareActions layout="menu" actions={["device", "copy", "email", harbour, "print"]} />);
+    render(<ShareMenu actions={["device", "copy", "email", harbour, "print"]} />);
     expect(screen.queryByRole("group")).not.toBeInTheDocument();
     await user.click(button("Share this page"));
     expect(await rows()).toEqual([
@@ -369,14 +370,14 @@ describe("ShareActions as a menu", () => {
   });
 
   it("leaves out the sheet where there is none", async () => {
-    render(<ShareActions layout="menu" show="text" />);
+    render(<ShareMenu show="text" />);
     await user.click(button("Share"));
     expect(await rows()).toEqual(["Copy link", "Send by email"]);
   });
 
   it("copies by the keys, closes, and says so where it was opened", async () => {
     const onShare = vi.fn();
-    render(<ShareActions url={url} layout="menu" onShare={onShare} />);
+    render(<ShareMenu url={url} onShare={onShare} />);
     const trigger = button("Share this page");
     act(() => trigger.focus());
     await user.keyboard("{Enter}");
@@ -392,7 +393,7 @@ describe("ShareActions as a menu", () => {
 
   it("opens the sheet from its row", async () => {
     const share = sheet();
-    render(<ShareActions url={url} title={title} layout="menu" />);
+    render(<ShareMenu url={url} title={title} />);
     await user.click(button("Share this page"));
     await user.click(await screen.findByRole("menuitem", { name: "More ways to share" }));
     expect(share.mock.calls).toEqual([[{ url, title }]]);
