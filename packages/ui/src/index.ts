@@ -4815,6 +4815,17 @@ export {
   type SuccessIllustrationProps,
   WelcomeIllustration,
 } from "./components/ui/success-illustrations.js";
+export {
+  SwipeAction,
+  type SwipeActionOwnProps,
+  type SwipeActionProps,
+  SwipeActions,
+  SwipeActionsGroup,
+  type SwipeActionsGroupProps,
+  type SwipeActionsOwnProps,
+  type SwipeActionsProps,
+  type SwipeActionsSide,
+} from "./components/ui/swipe-actions.js";
 export { Switch, type SwitchProps } from "./components/ui/switch.js";
 export {
   TabNav,

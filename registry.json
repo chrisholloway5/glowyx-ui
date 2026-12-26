@@ -1697,6 +1697,18 @@
       ]
     },
     {
+      "name": "swipe-actions",
+      "type": "registry:ui",
+      "title": "Swipe Actions",
+      "description": "Actions behind a row that a swipe brings out, and the same ones in a menu.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/swipe-actions.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "table",
       "type": "registry:ui",
       "title": "Table",

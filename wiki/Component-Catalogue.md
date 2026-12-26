@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->486 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->487 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -12,7 +12,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 [Forms and inputs](#forms-and-inputs) (75) ·
 [Dates and times](#dates-and-times) (32) ·
-[Data display](#data-display) (38) ·
+[Data display](#data-display) (39) ·
 [Media](#media) (26) ·
 [Navigation](#navigation) (31) ·
 [Layout](#layout) (19) ·
@@ -190,6 +190,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Stat](https://glowyx-ui.com/docs/components/stat/) | One figure with its name, its change and room for a small chart. |
 | [Status](https://glowyx-ui.com/docs/components/status/) | A dot or icon with a word: online, delayed, failed, or any state of your own. |
 | [Success Illustrations](https://glowyx-ui.com/docs/components/success-illustrations/) | Pictures for done, sent, paid, welcome and other good moments. |
+| [Swipe Actions](https://glowyx-ui.com/docs/components/swipe-actions/) | Actions behind a row that a swipe brings out, and the same ones in a menu. |
 | [Table](https://glowyx-ui.com/docs/components/table/) | Rows and columns, with sorting, a header that stays and pinned columns. |
 | [Tag](https://glowyx-ui.com/docs/components/tag/) | A small label for a topic or a person that can be a link or be removed. |
 | [Timeline](https://glowyx-ui.com/docs/components/timeline/) | Events in order along a line: an order's journey, a history, a plan. |

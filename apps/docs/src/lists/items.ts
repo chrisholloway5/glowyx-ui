@@ -882,6 +882,7 @@ import structuredDataItem from "../content/items/structured-data.ts";
 import submitKeyItem from "../content/items/submit-key.ts";
 import subscriptionOptionsItem from "../content/items/subscription-options.ts";
 import successIllustrationsItem from "../content/items/success-illustrations.ts";
+import swipeActionsItem from "../content/items/swipe-actions.ts";
 import switchItem from "../content/items/switch.ts";
 import systemFontsItem from "../content/items/system-fonts.ts";
 import tabNavItem from "../content/items/tab-nav.ts";
@@ -1287,6 +1288,7 @@ export const items = listOf(
   statItem,
   statusItem,
   successIllustrationsItem,
+  swipeActionsItem,
   tableItem,
   tagItem,
   timelineItem,

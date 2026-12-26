@@ -384,6 +384,7 @@ export const drawings = {
   "stock-status": () => import("../variants/stock-status.tsx"),
   "subscription-options": () => import("../variants/subscription-options.tsx"),
   "success-illustrations": () => import("../variants/success-illustrations.tsx"),
+  "swipe-actions": () => import("../variants/swipe-actions.tsx"),
   switch: () => import("../variants/switch.tsx"),
   "tab-nav": () => import("../variants/tab-nav.tsx"),
   table: () => import("../variants/table.tsx"),

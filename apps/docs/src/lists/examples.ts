@@ -1874,6 +1874,9 @@ export const examples = {
     import("../examples/success-illustrations-inbox-zero.tsx"),
   "success-illustrations-order-placed": () =>
     import("../examples/success-illustrations-order-placed.tsx"),
+  "swipe-actions-list": () => import("../examples/swipe-actions-list.tsx"),
+  "swipe-actions-mail": () => import("../examples/swipe-actions-mail.tsx"),
+  "swipe-actions-with-undo": () => import("../examples/swipe-actions-with-undo.tsx"),
   "switch-basic": () => import("../examples/switch-basic.tsx"),
   "switch-description": () => import("../examples/switch-description.tsx"),
   "tab-nav-basic": () => import("../examples/tab-nav-basic.tsx"),

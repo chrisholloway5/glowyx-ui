@@ -2133,6 +2133,10 @@
       "types": "./dist/components/ui/success-illustrations.d.ts",
       "default": "./dist/components/ui/success-illustrations.js"
     },
+    "./swipe-actions": {
+      "types": "./dist/components/ui/swipe-actions.d.ts",
+      "default": "./dist/components/ui/swipe-actions.js"
+    },
     "./switch": {
       "types": "./dist/components/ui/switch.d.ts",
       "default": "./dist/components/ui/switch.js"
