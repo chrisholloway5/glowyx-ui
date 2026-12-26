@@ -27,8 +27,7 @@ export const features = {
     id: "checklists",
     name: "Checklists",
     title: "The day itself is a list",
-    description:
-      "From the first chair to the open door: one list, in order, for all of you.",
+    description: "From the first chair to the open door: one list, in order, for all of you.",
   },
   places: {
     id: "places",
