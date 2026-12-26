@@ -1,0 +1,14 @@
+{
+  "id": "filter-plus",
+  "title": "Filter with plus",
+  "category": "interface",
+  "tags": [
+    "add funnel",
+    "new funnel",
+    "create funnel",
+    "extra funnel",
+    "add filters",
+    "new filters"
+  ],
+  "shapes": [{ "part": "filter" }, { "part": "badge-plus" }]
+}

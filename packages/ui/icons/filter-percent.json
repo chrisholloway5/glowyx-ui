@@ -1,0 +1,14 @@
+{
+  "id": "filter-percent",
+  "title": "Conversion rate",
+  "category": "interface",
+  "tags": [
+    "funnel discount",
+    "funnel rate",
+    "funnel offer",
+    "funnel sale",
+    "filters discount",
+    "filters rate"
+  ],
+  "shapes": [{ "part": "filter" }, { "part": "badge-percent" }]
+}

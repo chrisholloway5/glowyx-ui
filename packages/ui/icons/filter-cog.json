@@ -1,0 +1,14 @@
+{
+  "id": "filter-cog",
+  "title": "Filter settings",
+  "category": "interface",
+  "tags": [
+    "funnel settings",
+    "configure funnel",
+    "manage funnel",
+    "funnel options",
+    "filters settings",
+    "configure filters"
+  ],
+  "shapes": [{ "part": "filter" }, { "part": "badge-gear" }]
+}
