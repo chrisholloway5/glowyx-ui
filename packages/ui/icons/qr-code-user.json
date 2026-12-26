@@ -1,0 +1,14 @@
+{
+  "id": "qr-code-user",
+  "title": "QR code with person",
+  "category": "offers",
+  "tags": [
+    "my qr code",
+    "assigned qr code",
+    "qr code owner",
+    "personal qr code",
+    "my scan code",
+    "assigned scan code"
+  ],
+  "shapes": [{ "part": "qr-code-beside" }, { "part": "badge-user" }]
+}

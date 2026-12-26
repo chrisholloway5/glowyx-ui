@@ -1,0 +1,14 @@
+{
+  "id": "qr-code-down",
+  "title": "QR code with arrow down",
+  "category": "offers",
+  "tags": [
+    "download qr code",
+    "qr code down",
+    "save qr code",
+    "lower qr code",
+    "download scan code",
+    "scan code down"
+  ],
+  "shapes": [{ "part": "qr-code-beside" }, { "part": "badge-arrow-down" }]
+}

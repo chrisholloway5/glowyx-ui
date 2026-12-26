@@ -1,0 +1,14 @@
+{
+  "id": "qr-code-search",
+  "title": "QR code search",
+  "category": "offers",
+  "tags": [
+    "find qr code",
+    "look for qr code",
+    "browse qr code",
+    "qr code lookup",
+    "find scan code",
+    "look for scan code"
+  ],
+  "shapes": [{ "part": "qr-code-beside" }, { "part": "badge-search" }]
+}

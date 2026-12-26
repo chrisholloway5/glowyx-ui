@@ -1,0 +1,14 @@
+{
+  "id": "qr-code-plus",
+  "title": "QR code with plus",
+  "category": "offers",
+  "tags": [
+    "add qr code",
+    "new qr code",
+    "create qr code",
+    "extra qr code",
+    "add scan code",
+    "new scan code"
+  ],
+  "shapes": [{ "part": "qr-code-beside" }, { "part": "badge-plus" }]
+}

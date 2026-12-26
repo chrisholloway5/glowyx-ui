@@ -1,0 +1,14 @@
+{
+  "id": "qr-code-lock",
+  "title": "QR code with lock",
+  "category": "offers",
+  "tags": [
+    "private qr code",
+    "locked qr code",
+    "protected qr code",
+    "secure qr code",
+    "private scan code",
+    "locked scan code"
+  ],
+  "shapes": [{ "part": "qr-code-beside" }, { "part": "badge-lock" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "qr-code-check",
+  "title": "QR code with check",
+  "category": "offers",
+  "tags": [
+    "qr code done",
+    "approved qr code",
+    "confirmed qr code",
+    "qr code complete",
+    "scan code done",
+    "approved scan code"
+  ],
+  "shapes": [{ "part": "qr-code-beside" }, { "part": "badge-check" }]
+}

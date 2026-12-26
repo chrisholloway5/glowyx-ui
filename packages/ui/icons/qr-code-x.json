@@ -1,0 +1,14 @@
+{
+  "id": "qr-code-x",
+  "title": "QR code with cross",
+  "category": "offers",
+  "tags": [
+    "delete qr code",
+    "cancel qr code",
+    "qr code failed",
+    "close qr code",
+    "delete scan code",
+    "cancel scan code"
+  ],
+  "shapes": [{ "part": "qr-code-beside" }, { "part": "badge-cross" }]
+}

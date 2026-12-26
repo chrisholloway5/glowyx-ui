@@ -1,0 +1,14 @@
+{
+  "id": "qr-code-sync",
+  "title": "QR code with round arrow",
+  "category": "offers",
+  "tags": [
+    "refresh qr code",
+    "sync qr code",
+    "update qr code",
+    "renew qr code",
+    "refresh scan code",
+    "sync scan code"
+  ],
+  "shapes": [{ "part": "qr-code-beside" }, { "part": "badge-sync" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "qr-code-wifi",
+  "title": "QR code with wireless signal",
+  "category": "offers",
+  "tags": [
+    "wireless qr code",
+    "connected qr code",
+    "smart qr code",
+    "qr code online",
+    "wireless scan code",
+    "connected scan code"
+  ],
+  "shapes": [{ "part": "qr-code-beside" }, { "part": "badge-wifi" }]
+}

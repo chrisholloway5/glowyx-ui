@@ -1,0 +1,14 @@
+{
+  "id": "qr-code-off",
+  "title": "QR code off",
+  "category": "offers",
+  "tags": [
+    "no qr code",
+    "qr code disabled",
+    "turn off qr code",
+    "without qr code",
+    "no scan code",
+    "scan code disabled"
+  ],
+  "shapes": [{ "part": "qr-code-beside" }, { "part": "slash" }]
+}

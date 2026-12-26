@@ -1,0 +1,14 @@
+{
+  "id": "qr-code-camera",
+  "title": "QR code with camera",
+  "category": "offers",
+  "tags": [
+    "photo of qr code",
+    "qr code picture",
+    "scan qr code",
+    "qr code snapshot",
+    "photo of scan code",
+    "scan code picture"
+  ],
+  "shapes": [{ "part": "qr-code-beside" }, { "part": "badge-camera" }]
+}

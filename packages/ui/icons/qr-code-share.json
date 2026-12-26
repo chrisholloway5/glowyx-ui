@@ -1,0 +1,14 @@
+{
+  "id": "qr-code-share",
+  "title": "QR code with arrow out",
+  "category": "offers",
+  "tags": [
+    "share qr code",
+    "open qr code",
+    "export qr code",
+    "external qr code",
+    "share scan code",
+    "open scan code"
+  ],
+  "shapes": [{ "part": "qr-code-beside" }, { "part": "badge-arrow-out" }]
+}

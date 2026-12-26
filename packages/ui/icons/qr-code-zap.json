@@ -1,0 +1,14 @@
+{
+  "id": "qr-code-zap",
+  "title": "QR code with bolt",
+  "category": "offers",
+  "tags": [
+    "fast qr code",
+    "instant qr code",
+    "qr code power",
+    "qr code automation",
+    "fast scan code",
+    "instant scan code"
+  ],
+  "shapes": [{ "part": "qr-code-beside" }, { "part": "badge-bolt" }]
+}
