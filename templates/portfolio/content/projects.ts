@@ -58,7 +58,7 @@ export interface Project {
   description: string;
   /** For the first page and the page of all works. */
   cover: Picture;
-  /** Below the title of its page: for whom, what you did, how large, on what. */
+  /** Beside the text: for whom, what you did, how large, on what. The first stands on the printed sheet too. */
   facts: readonly { term: string; value: string }[];
   /** How it came about. */
   parts: readonly { title: string; text: string }[];

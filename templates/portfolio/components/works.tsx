@@ -31,7 +31,10 @@ const never = () => () => {};
 
 /** The large words are the filter. The kind stands in the address, so that a link leads to the posters, and Back undoes a choice. */
 export function Works({ works, kinds }: WorksProps) {
-  const all = Object.keys(kinds) as Kind[];
+  // A word without a work would lead to an empty wall.
+  const all = (Object.keys(kinds) as Kind[]).filter((kind) =>
+    works.some((work) => work.kinds.includes(kind)),
+  );
   const [{ kind }, setState] = useAddressState(
     { kind: addressField.choice(all, null) },
     { history: "push" },

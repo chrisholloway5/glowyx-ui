@@ -44,7 +44,7 @@ export default {
     {
       path: "/notes",
       title: "Notes",
-      does: "Lists short texts, the newest first. It looks right with none, with one and with fifty.",
+      does: "Lists short texts, the newest first. It looks right with none and with fifty.",
       sections: [],
     },
     {

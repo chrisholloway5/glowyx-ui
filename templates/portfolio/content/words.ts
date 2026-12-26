@@ -30,7 +30,6 @@ export const words = {
 
   inShort: "In short",
   chosenWorks: "Chosen works",
-  worksFor: "for",
   print: "Print or save as PDF",
   howLong: "How long it takes",
   ask: "Ask me for one",

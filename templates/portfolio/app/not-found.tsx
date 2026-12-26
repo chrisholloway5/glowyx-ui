@@ -5,5 +5,6 @@ import { text } from "@/components/not-found-page/not-found-page-data";
 export const metadata: Metadata = { title: text.title };
 
 export default function WrongAddress() {
-  return <NotFound width="xl" />;
+  // Without the glow behind the picture: this site has none.
+  return <NotFound width="xl" className="[--glow-1:transparent]" />;
 }
