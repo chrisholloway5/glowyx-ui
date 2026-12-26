@@ -1,0 +1,14 @@
+{
+  "id": "perfume-dollar",
+  "title": "Perfume with dollar sign",
+  "category": "beauty",
+  "tags": [
+    "fragrance price",
+    "fragrance cost",
+    "paid fragrance",
+    "fragrance payment",
+    "scent price",
+    "scent cost"
+  ],
+  "shapes": [{ "part": "perfume" }, { "part": "badge-dollar" }]
+}

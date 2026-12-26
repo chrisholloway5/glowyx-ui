@@ -1,0 +1,14 @@
+{
+  "id": "perfume-percent",
+  "title": "Perfume with percent sign",
+  "category": "beauty",
+  "tags": [
+    "fragrance discount",
+    "fragrance rate",
+    "fragrance offer",
+    "fragrance sale",
+    "scent discount",
+    "scent rate"
+  ],
+  "shapes": [{ "part": "perfume" }, { "part": "badge-percent" }]
+}
