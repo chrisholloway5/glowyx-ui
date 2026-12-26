@@ -22,18 +22,15 @@ testSectionContract(SiteFooterWordmark, {
 it("says the name once: the large letters are for the eyes alone", () => {
   render(<SiteFooterWordmark rights={null} title={null} />);
   const footer = screen.getByRole("contentinfo");
-  const letters = within(footer).getAllByText("Sillmoor");
-  const heard = letters.filter((one) => !one.closest("[aria-hidden=true]"));
-  expect(letters).toHaveLength(2);
-  expect(heard).toHaveLength(1);
-  expect(heard[0]?.closest("a")?.getAttribute("href")).toBe("/");
+  expect(within(footer).getByText("Sillmoor").closest("a")?.getAttribute("href")).toBe("/");
+  expect(footer.querySelector("[data-name=Sillmoor]")?.closest("[aria-hidden=true]")).not.toBeNull();
 });
 
 it("draws a short name for a phone beside the long one, and only then", () => {
   const { container, rerender } = render(<SiteFooterWordmark />);
   const drawn = () =>
-    [...container.querySelectorAll("[aria-hidden] > * > * > [dir=auto]")].map(
-      (letters) => letters.textContent,
+    [...container.querySelectorAll("[data-name]")].map((letters) =>
+      letters.getAttribute("data-name"),
     );
   expect(drawn()).toEqual(["Sillmoor"]);
   rerender(<SiteFooterWordmark wordmark={{ name: "Haddad Lettering", short: "Haddad" }} />);

@@ -24,6 +24,7 @@ const letters: readonly [RegExp, number][] = [
 ];
 /** These stand on a line, and stay readable when a little of their feet is cut off. Others have dots there, or a stroke. */
 const standing = /^[\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}\p{N}\p{P}\p{S}\s]*$/u;
+const leftwards = /^\P{L}*[\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Syriac}\p{Script=Thaana}]/u;
 const square = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
 
 const CUT = -0.073;
@@ -92,7 +93,9 @@ function Letters({ name, className }: { name: string; className?: string }) {
   return (
     <span
       ref={box}
-      dir="auto"
+      // Drawn as a picture is: letters this faint are no text to read, and aren't taken for it.
+      data-name={name}
+      dir={leftwards.test(name) ? "rtl" : "ltr"}
       style={
         {
           "--left": ink.left.toFixed(4),
@@ -101,7 +104,7 @@ function Letters({ name, className }: { name: string; className?: string }) {
         } as CSSProperties
       }
       className={cn(
-        "absolute flex w-max items-baseline whitespace-pre leading-[0]",
+        "absolute flex w-max items-baseline whitespace-pre leading-[0] before:content-[attr(data-name)]",
         "text-[length:calc(98.5cqi/var(--ink))]",
         // Their ink begins at the edge.
         "bottom-[calc(var(--below)*1em)] left-[calc(0.75cqi-var(--left)*1em)]",
@@ -110,7 +113,6 @@ function Letters({ name, className }: { name: string; className?: string }) {
     >
       {/* The line has no height, so this alone says where it is: its foot stands on the letters' own line, in any font. */}
       <span className="h-[1em] w-0 shrink-0" />
-      {name}
     </span>
   );
 }
