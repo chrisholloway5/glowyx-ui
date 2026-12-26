@@ -107,7 +107,7 @@ export default {
   size: {
     limit: 440_000,
     styles: 90_000,
-    why: "The form for a new product is the heaviest page: it has fields for sums and numbers, prices by quantity and a draft, in a frame with a menu, an account and what takes a step back. The lists load their filters and their export after the page. Its nine pages use 118 pieces, from charts and a calendar to a search over everything, whose styles are one file.",
+    why: "The form for a new product is the heaviest page: it has fields for sums and numbers, prices by quantity and a draft, in a frame with a menu, an account and what takes a step back. The lists load their filters and their export after the page. Its nine pages use some 120 pieces, from charts and a calendar to a search over everything, whose styles are one file.",
   },
   accessibility:
     "Every list works with the keyboard alone, and single letters can be switched off in the settings. Each page has one h1, which a new order takes the focus to.",
