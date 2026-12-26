@@ -330,11 +330,17 @@ export function ContactBookingForm({
             variant="outline"
             fileName="talk"
             event={{
+              // The same time is the same entry, however often somebody adds it.
+              id: `talk-${epochOf(time.start)}`,
               title: isSample ? `Sample, not booked: ${labels.event(host)}` : labels.event(host),
               start: time.start,
               end: time.end,
             }}
-            labels={{ add: labels.addToCalendar }}
+            labels={{
+              add: labels.addToCalendar,
+              saved: labels.calendarSaved,
+              over: labels.over,
+            }}
           />
           {href && (
             <Link href={href} standalone className="font-medium">

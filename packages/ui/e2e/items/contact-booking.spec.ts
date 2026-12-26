@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { expect, type Page, test } from "@playwright/test";
 import { openPiece } from "./page.js";
 
@@ -52,6 +53,13 @@ test("a time, then who comes, and the sample says that nothing is booked", { tag
     await expect(title).toBeVisible();
     await expect(title).toBeInViewport();
     await expect(page.getByText("It is booked")).toHaveCount(0);
+    const [file] = await Promise.all([
+      page.waitForEvent("download"),
+      button(page, "Add to calendar").click(),
+    ]);
+    const entry = await readFile(await file.path(), "utf8");
+    expect(entry).toMatch(/^SUMMARY:Sample\\, not booked: Talk with Maud Everlant\s*$/m);
+    expect(entry).toMatch(/^DTSTART.*:202701\d\dT\d{6}Z?\s*$/m);
     expect(await isWithin(page)).toBe(true);
   }
 });

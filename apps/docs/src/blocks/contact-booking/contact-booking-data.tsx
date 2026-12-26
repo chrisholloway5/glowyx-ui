@@ -154,6 +154,8 @@ export const labels = {
   /** The title of the entry in the visitor's calendar. */
   event: (host: string) => (host ? `Talk with ${host}` : "Our talk"),
   addToCalendar: "Add to calendar",
+  calendarSaved: "Calendar file saved",
+  over: "This talk is over",
   /** To the address that your app gives for it. */
   manage: "Move or cancel it",
 };
