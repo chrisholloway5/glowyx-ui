@@ -73,14 +73,15 @@ test("fades a letter that is cut, and never the last line of one that fits", {
     [1280, 10],
   ] as const) {
     await page.setViewportSize({ width, height: 900 });
-    const lastLine = async (many: number) => {
+    const inkOfLine = async (line: number, many: number) => {
       const paragraphs = Array.from({ length: many }, (_, at) => `Line ${at + 1}.`);
       await openPiece(page, show, { props: { latest: { ...letter, paragraphs } } });
-      return inkOf(page, page.getByText(`Line ${many - 1}.`, { exact: true }));
+      return inkOf(page, page.getByText(`Line ${line}.`, { exact: true }));
     };
-    const whole = await lastLine(4);
-    expect(await lastLine(most), `${width}, whole`).toBeLessThan(whole + 20);
-    expect(await lastLine(most + 3), `${width}, cut`).toBeGreaterThan(whole + 80);
+    const plain = await inkOfLine(1, 2);
+    expect(await inkOfLine(most, most), `${width}, whole`).toBeLessThan(plain + 20);
+    // The same line is the last that can be seen: those after it are cut off.
+    expect(await inkOfLine(most, most + 3), `${width}, cut`).toBeGreaterThan(plain + 80);
   }
 });
 
