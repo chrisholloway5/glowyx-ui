@@ -178,6 +178,11 @@ export default {
       },
     ],
   },
+  exceptions: (["narrow", "rtl"] as const).map((check) => ({
+    check,
+    example: "variants",
+    why: "An open row has moved aside to show its actions, with the start or the end of its words past the edge until a press, Escape or scrolling brings it back.",
+  })),
   keyboard: [
     { keys: "Tab", action: "Goes to the button of the menu, and into the row." },
     { keys: "Enter, Space, Arrow Down", action: "On the button: opens the menu." },

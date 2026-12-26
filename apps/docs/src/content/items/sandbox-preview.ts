@@ -262,6 +262,13 @@ export default {
     limit: 4_600,
     why: "It writes the document around the page with its content policy, and listens to its console.",
   },
+  exceptions: [
+    {
+      check: "console",
+      example: "sandbox-preview-errors",
+      why: "The page in the frame writes a line and breaks on purpose, to show both in the console under it.",
+    },
+  ],
   keyboard: [
     { keys: "Tab", action: "Goes through the bar, into the page, and out of it to the console." },
     { keys: "Enter", action: "On Skip the preview: passes the page by." },
