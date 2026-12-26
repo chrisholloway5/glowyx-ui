@@ -1,0 +1,8 @@
+{
+  "id": "stethoscope",
+  "title": "Stethoscope",
+  "category": "medicine",
+  "names": ["doctor", "check-up"],
+  "shapes": [{ "part": "stethoscope-beside" }],
+  "badges": ["plus", "check", "x", "alert", "user", "heart", "dollar", "search", "info", "clock"]
+}
