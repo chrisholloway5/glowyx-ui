@@ -63,7 +63,7 @@ function AboutOne({ writer, more }: { writer: Writer; more: string }) {
       <div className={cn("min-w-0", !isShort && "@lg:pt-1")}>
         <SectionItemTitle size="sm">
           {href ? (
-            <Link href={href} variant="quiet" tone="default">
+            <Link href={href} standalone variant="quiet" tone="default">
               <bdi translate="no">{name}</bdi>
             </Link>
           ) : (

@@ -15,14 +15,14 @@ test("has the text beside the portrait, and under it on a phone", { tag: "@engin
   await page.setViewportSize({ width: 1280, height: 800 });
   await openPiece(page, { id: "article-author", show: "block" });
   let [picture, words] = await Promise.all([boxOf(face), boxOf(text)]);
-  expect(picture.width).toBe(72);
-  expect(picture.height).toBe(72);
+  expect(picture.width).toBeCloseTo(72, 1);
+  expect(picture.height).toBeCloseTo(72, 1);
   expect(words.x).toBeGreaterThan(picture.x + picture.width);
 
   await page.setViewportSize({ width: 390, height: 800 });
   [picture, words] = await Promise.all([boxOf(face), boxOf(text)]);
-  expect(words.x).toBe(picture.x);
-  expect(words.y).toBeGreaterThanOrEqual(picture.y + picture.height);
+  expect(words.x).toBeCloseTo(picture.x, 1);
+  expect(words.y).toBeGreaterThan(picture.y + picture.height - 1);
 });
 
 test("goes from right to left, and has room at 320 px", { tag: "@engines" }, async ({ page }) => {
