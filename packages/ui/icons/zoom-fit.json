@@ -1,0 +1,14 @@
+{
+  "id": "zoom-fit",
+  "title": "Zoom fit",
+  "category": "interface",
+  "tags": ["fit to screen", "view all", "whole page", "scale"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[3.75, 8.25], [3.75, 3.75, 3], [8.25, 3.75]],
+      "repeat": [4, 12, 12]
+    },
+    { "role": "body", "rect": [8.25, 8.25, 7.5, 7.5, 1.5] }
+  ]
+}

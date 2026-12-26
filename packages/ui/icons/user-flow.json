@@ -1,0 +1,13 @@
+{
+  "id": "user-flow",
+  "title": "User flow",
+  "category": "interface",
+  "tags": ["journey", "steps", "ux", "diagram"],
+  "mirror": true,
+  "shapes": [
+    { "role": "body", "rect": [2.25, 5.25, 4.5, 13.5, 1.5] },
+    { "role": "body", "rect": [17.25, 5.25, 4.5, 13.5, 1.5] },
+    { "role": "line", "line": [9.75, 12, 14.25, 12] },
+    { "role": "line", "points": [[12, 9.75], [14.25, 12], [12, 14.25]] }
+  ]
+}

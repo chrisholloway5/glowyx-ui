@@ -1,0 +1,13 @@
+{
+  "id": "input-search",
+  "title": "Input search",
+  "category": "interface",
+  "tags": ["find", "query", "search bar", "filter"],
+  "mirror": true,
+  "shapes": [
+    { "part": "field" },
+    { "role": "cut", "circle": [7.5, 11.5, 2] },
+    { "role": "cut", "line": [9, 13, 10.25, 14.25] },
+    { "role": "cut", "line": [14.25, 12, 17.25, 12] }
+  ]
+}

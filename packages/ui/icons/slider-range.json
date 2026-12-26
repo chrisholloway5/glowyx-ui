@@ -1,0 +1,13 @@
+{
+  "id": "slider-range",
+  "title": "Slider range",
+  "category": "interface",
+  "tags": ["minimum maximum", "price filter", "two handles", "interval"],
+  "shapes": [
+    { "role": "body", "circle": [7.5, 12, 3] },
+    { "role": "body", "circle": [16.5, 12, 3] },
+    { "role": "line", "line": [2.25, 12, 4.5, 12], "soft": true },
+    { "role": "line", "line": [10.5, 12, 13.5, 12] },
+    { "role": "line", "line": [19.5, 12, 21.75, 12], "soft": true }
+  ]
+}

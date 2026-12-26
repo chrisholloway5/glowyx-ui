@@ -1,0 +1,17 @@
+{
+  "id": "radio-list",
+  "title": "Radio list",
+  "category": "interface",
+  "tags": ["choose one", "options", "form", "select"],
+  "mirror": true,
+  "shapes": [
+    { "role": "body", "circle": [4.25, 5.25, 2] },
+    { "role": "hole", "circle": [4.25, 5.25, 1.25], "only": "solid" },
+    { "role": "dot", "circle": [4.25, 12, 2.75] },
+    { "role": "body", "circle": [4.25, 18.75, 2] },
+    { "role": "hole", "circle": [4.25, 18.75, 1.25], "only": "solid" },
+    { "role": "line", "line": [11.25, 5.25, 21.75, 5.25] },
+    { "role": "line", "line": [11.25, 12, 18.75, 12] },
+    { "role": "line", "line": [11.25, 18.75, 21.75, 18.75] }
+  ]
+}
