@@ -27,7 +27,7 @@ export interface ProjectWallProps {
 export function ProjectWall({ works, headingLevel = 2, ref, first = false }: ProjectWallProps) {
   const Title = `h${headingLevel}` as "h2";
   return (
-    <ul ref={ref} className="grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-12 sm:gap-y-20">
+    <ul ref={ref} className="grid grid-cols-1 gap-y-14 sm:grid-cols-12 sm:gap-x-[3%] sm:gap-y-20">
       {works.map((work, at) => {
         const { box, share } = places[at % places.length] ?? places[0];
         return (
@@ -46,7 +46,7 @@ export function ProjectWall({ works, headingLevel = 2, ref, first = false }: Pro
             <div className="mt-4 grid grid-cols-[2.25rem_minmax(0,1fr)] items-baseline">
               <span className="note">{work.number}</span>
               <div>
-                <Title className="font-bold text-xl leading-snug tracking-tight">
+                <Title className="title text-xl leading-snug">
                   <LinkOverlay
                     href={work.href}
                     tone="default"

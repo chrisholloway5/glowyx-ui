@@ -3,7 +3,6 @@
 import {
   DateField,
   FileUpload,
-  Link,
   MessageForm,
   type MessageFormControlProps,
   useToday,
@@ -72,7 +71,7 @@ export function LetterForm({ topics, budgets, files, reply, mailTo, privacy }: L
       reply={reply}
       privacy={
         <>
-          {words.form.privacy} <Link href={privacy.href}>{privacy.title}</Link>
+          {words.form.privacy} <a href={privacy.href}>{privacy.title}</a>
         </>
       }
       sentDetails={

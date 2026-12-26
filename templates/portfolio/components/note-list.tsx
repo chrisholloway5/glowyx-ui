@@ -35,7 +35,7 @@ export function NoteList({ most = newest.length, headingLevel = 2 }: NoteListPro
           className="group grid grid-cols-1 gap-x-10 gap-y-2 border-border border-b py-7 md:grid-cols-[minmax(0,1fr)_11rem]"
         >
           <div className="min-w-0 max-w-[44rem]">
-            <Title className="font-bold text-2xl leading-tight tracking-tight">
+            <Title className="title text-2xl leading-tight">
               <LinkOverlay
                 href={pageOfNote(note).href}
                 tone="default"

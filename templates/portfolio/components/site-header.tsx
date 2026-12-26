@@ -32,10 +32,7 @@ export function SiteHeader({ name, home, menu }: SiteHeaderProps) {
       path={addressOf(usePathname())}
       className="after:hidden [&>[data-slot=navbar-row]]:py-3 max-md:[&>[data-slot=navbar-row]]:flex-wrap"
     >
-      <NavbarBrand
-        href={home}
-        className="font-(family-name:--font-heading) text-lg tracking-tight lg:w-52 [&>span]:md:max-w-none"
-      >
+      <NavbarBrand href={home} className="title text-lg lg:w-52 [&>span]:md:max-w-none">
         {name}
       </NavbarBrand>
       <NavbarContent
