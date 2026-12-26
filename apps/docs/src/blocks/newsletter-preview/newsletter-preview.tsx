@@ -39,6 +39,13 @@ export interface NewsletterPreviewProps extends Omit<SectionProps, "title" | "ch
   labels?: Partial<typeof ourLabels>;
 }
 
+/**
+ * The end of a letter that is longer than its sheet. 100% is the height of the letter: one that fits has
+ * its fade far below its last line, and is black all the way.
+ */
+const fade =
+  "[--past:max(0px,(22.75rem-100%+1px)*999)] [mask-image:linear-gradient(to_bottom,#000_calc(14.75rem+var(--past)),transparent_calc(22.75rem+var(--past)))] @2xl:[--past:max(0px,(33.25rem-100%+1px)*999)] @2xl:[mask-image:linear-gradient(to_bottom,#000_calc(22.25rem+var(--past)),transparent_calc(33.25rem+var(--past)))] forced-colors:[mask-image:none]";
+
 /** The field for a letter beside the last one that went out, as text on a sheet, and the ones before it below. */
 export function NewsletterPreview({
   title = text.title,
@@ -88,7 +95,7 @@ export function NewsletterPreview({
         </div>
 
         {latest && (
-          <div className="relative min-w-0 @5xl:row-span-2">
+          <div className="relative min-w-0 @5xl:row-span-2 @5xl:self-start">
             {/* The one before it lies underneath. */}
             {earlier.length > 0 && (
               <div
@@ -106,26 +113,27 @@ export function NewsletterPreview({
                   {labels.number(latest.number)}, {day(latest.sent, true)}
                 </p>
               </div>
-              <div
-                // It ends at a whole line, which is 1.75rem high, and fades only what is about to be cut.
-                className="max-h-[22.75rem] overflow-clip px-5 pt-6 [mask-image:linear-gradient(to_bottom,#000_14.75rem,transparent_22.75rem)] @2xl:max-h-[33.25rem] @2xl:px-10 @2xl:pt-8 @2xl:[mask-image:linear-gradient(to_bottom,#000_22.25rem,transparent_33.25rem)] forced-colors:[mask-image:none]"
-              >
-                <SectionItemTitle className="text-2xl/8 tracking-tight @2xl:text-3xl/9">
-                  {latest.subject}
-                </SectionItemTitle>
-                {latest.from && (
-                  <p className="mt-1 text-muted-foreground text-sm/6">{latest.from}</p>
-                )}
-                {latest.paragraphs.map((paragraph, at) => (
-                  <div key={paragraph}>
-                    <p className="mt-4 text-pretty leading-7">{paragraph}</p>
-                    {at === 1 && latest.picture && (
-                      <div className="mt-5 aspect-5/2 overflow-clip rounded-[calc(var(--radius)/2)] bg-muted *:size-full *:object-cover">
-                        {latest.picture}
-                      </div>
-                    )}
-                  </div>
-                ))}
+              {/* It ends at a whole line, which is 1.75rem high. */}
+              <div className="max-h-[22.75rem] overflow-clip @2xl:max-h-[33.25rem]">
+                <div className={cn("px-5 pt-6 @2xl:px-10 @2xl:pt-8", fade)}>
+                  <SectionItemTitle className="text-2xl/8 tracking-tight @2xl:text-3xl/9">
+                    {latest.subject}
+                  </SectionItemTitle>
+                  {latest.from && (
+                    <p className="mt-1 text-muted-foreground text-sm/6">{latest.from}</p>
+                  )}
+                  {latest.paragraphs.map((paragraph, at) => (
+                    // biome-ignore lint/suspicious/noArrayIndexKey: a row of stars may stand there twice
+                    <div key={`${at} ${paragraph}`}>
+                      <p className="mt-4 text-pretty leading-7">{paragraph}</p>
+                      {at === 1 && latest.picture && (
+                        <div className="mt-5 aspect-5/2 overflow-clip rounded-[calc(var(--radius)/2)] bg-muted *:size-full *:object-cover">
+                          {latest.picture}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
               </div>
               <p className="px-5 pt-2 pb-5 @2xl:px-10 @2xl:pb-7">
                 <LinkOverlay

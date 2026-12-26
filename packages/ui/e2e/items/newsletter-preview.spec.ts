@@ -1,7 +1,25 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 import { openPiece } from "./page.js";
 
 const show = { id: "newsletter-preview", show: "block" };
+
+/** How dark the darkest point of a line is, from 0 to 255. */
+async function inkOf(page: Page, line: Locator): Promise<number> {
+  await line.scrollIntoViewIfNeeded();
+  const png = await line.screenshot({ scale: "css" });
+  return page.evaluate(async (base64) => {
+    const image = new Image();
+    image.src = `data:image/png;base64,${base64}`;
+    await image.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = image.width;
+    canvas.height = image.height;
+    const context = canvas.getContext("2d");
+    context?.drawImage(image, 0, 0);
+    const { data } = context?.getImageData(0, 0, image.width, image.height) ?? { data: [] };
+    return Math.min(...Array.from(data, (value, at) => (at % 4 === 1 ? value : 255)));
+  }, png.toString("base64"));
+}
 
 test("opens the letter from anywhere on its sheet", { tag: "@engines" }, async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -43,4 +61,38 @@ test("cuts a long letter, and shows a short one whole", async ({ page }) => {
   }
   expect(heights[0]).toBeLessThan(300);
   expect(heights[1]).toBeLessThan(720);
+});
+
+test("fades a letter that is cut, and never the last line of one that fits", {
+  tag: "@engines",
+}, async ({ page }) => {
+  const letter = { number: 1, sent: "2026-09-30", href: "#one", subject: "Hello" };
+  // Lines that never break, so that it fits by the same number in every font.
+  for (const [width, most] of [
+    [390, 7],
+    [1280, 10],
+  ] as const) {
+    await page.setViewportSize({ width, height: 900 });
+    const lastLine = async (many: number) => {
+      const paragraphs = Array.from({ length: many }, (_, at) => `Line ${at + 1}.`);
+      await openPiece(page, show, { props: { latest: { ...letter, paragraphs } } });
+      return inkOf(page, page.getByText(`Line ${many - 1}.`, { exact: true }));
+    };
+    const whole = await lastLine(4);
+    expect(await lastLine(most), `${width}, whole`).toBeLessThan(whole + 20);
+    expect(await lastLine(most + 3), `${width}, cut`).toBeGreaterThan(whole + 80);
+  }
+});
+
+test("lies on a sheet of its own height, however short the letter is", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const letter = { number: 1, sent: "2026-09-30", href: "#one", subject: "Hello" };
+  await openPiece(page, show, { props: { latest: { ...letter, paragraphs: ["It is short."] } } });
+  const [sheet, below] = await page
+    .getByRole("article")
+    .evaluate((element) => [
+      (element as HTMLElement).offsetHeight,
+      (element.previousElementSibling as HTMLElement).offsetHeight,
+    ]);
+  expect(below).toBe(sheet);
 });

@@ -91,21 +91,25 @@ const asText = (words: ReactNode) => (typeof words === "string" ? <p>{words}</p>
 const wide =
   "@[42rem]/sidenote:[&_[data-slot=figure][data-width=wide]]:clear-both @[42rem]/sidenote:[&_[data-slot=figure][data-width=wide]]:ms-0 @[42rem]/sidenote:[&_[data-slot=figure][data-width=wide]]:me-[calc(-1*(var(--glowyx-sidenote-width)+2rem))] @[42rem]/sidenote:[&_[data-slot=figure][data-width=wide]]:w-auto";
 
+/** An article of your own has nothing of the sample's, least of all its corrections. */
+const sampleOf = <T,>(article: Article, sample: T): T | null =>
+  article === ourArticle ? sample : null;
+
 /** A long read from its title to the next part: contents beside it, notes in its margin, mistakes at its foot. */
 export function ArticlePage({
   article = ourArticle,
-  seriesHref = ourSeriesHref,
-  picture = ourPicture,
-  caption = ourCaption,
-  credit = ourCredit,
-  portraits = ourPortraits,
-  opening = ourOpening,
-  parts = ourParts,
+  seriesHref = sampleOf(article, ourSeriesHref),
+  picture = sampleOf(article, ourPicture),
+  caption = sampleOf(article, ourCaption),
+  credit = sampleOf(article, ourCredit),
+  portraits = sampleOf(article, ourPortraits),
+  opening = sampleOf(article, ourOpening),
+  parts = sampleOf(article, ourParts) ?? [],
   children,
   contents: ownContents,
-  corrections = ourCorrections,
-  previous = ourPrevious,
-  next = ourNext,
+  corrections = sampleOf(article, ourCorrections) ?? [],
+  previous = sampleOf(article, ourPrevious),
+  next = sampleOf(article, ourNext),
   progress = true,
   locale = ourLocale,
   labels: ownLabels,
@@ -116,7 +120,10 @@ export function ArticlePage({
   const { id, title, summary, topics, authors, published, updated, words, series } = article;
   const below = (steps: number) => Math.min(headingLevel + steps, 6) as 2;
 
-  const taken = new Set([id]);
+  const taken = new Set([
+    ...[id, `${id}-text`, `${id}-corrections`],
+    ...parts.flatMap((part) => part.id ?? []),
+  ]);
   const places = parts.map((part) => ({ ...part, id: part.id ?? headingId(part.title, taken) }));
   const contents = children
     ? ownContents
@@ -147,7 +154,7 @@ export function ArticlePage({
         <header className={cn("border-foreground border-t-2 pt-4 lg:pt-6", columns)}>
           <div
             className={cn(
-              "flex min-w-0 flex-wrap items-baseline gap-x-4 gap-y-1 wrap-anywhere text-sm/6 not-last:mb-5 *:min-w-0 *:max-w-full",
+              "flex min-w-0 flex-wrap items-baseline gap-x-4 gap-y-1 wrap-anywhere text-sm/6 not-last:not-empty:mb-5 *:min-w-0 *:max-w-full",
               hasContents && "lg:mb-0! lg:flex-col lg:items-start lg:gap-y-3 lg:pt-3",
             )}
           >
@@ -190,7 +197,9 @@ export function ArticlePage({
         <div className={cn("mt-8 @2xl:mt-10", columns, "print:block")}>
           {hasContents && (
             <TableOfContents
-              {...(contents ? { items: contents } : { from: `#${id}-text` })}
+              {...(contents
+                ? { items: contents }
+                : { from: `[id=${JSON.stringify(`${id}-text`)}]` })}
               min={3}
               label={labels.contents}
               className="print:hidden"
@@ -255,8 +264,9 @@ export function ArticlePage({
                 >
                   <SectionItemTitle className="text-base/6">{labels.corrections}</SectionItemTitle>
                   <ul className="m-0 mt-1 grid list-none gap-3 p-0">
-                    {corrections.map(({ date, text }) => (
-                      <li key={date} className="text-pretty text-sm/6">
+                    {corrections.map(({ date, text }, at) => (
+                      // biome-ignore lint/suspicious/noArrayIndexKey: two may be of one day, and the list stays as it is
+                      <li key={`${date} ${at}`} className="text-pretty text-sm/6">
                         <time dateTime={date} className="font-medium tabular-nums">
                           {day(date)}
                         </time>

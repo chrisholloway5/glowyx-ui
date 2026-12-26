@@ -13,7 +13,7 @@ export default {
       text: "The text stands in `article-page-data.tsx` by its headings, and the contents beside it come from the same list. Each part may hold whatever Prose sets, and every component.",
     },
     {
-      text: "A text from MDX or a CMS goes in as children. Pass its headings as `contents`, so that the list is there before the script is.",
+      text: "A text from MDX or a CMS goes in as children. Pass its headings as `contents`, so that the list is there before the script is. With an `article` of your own nothing of the sample is left: pass the picture, the corrections and the parts before and after it, too.",
       code: "<ArticlePage article={post} contents={post.headings}>\n  <Post />\n</ArticlePage>",
     },
     {

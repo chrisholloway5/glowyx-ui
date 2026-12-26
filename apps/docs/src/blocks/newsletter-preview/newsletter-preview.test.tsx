@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { NewsletterPreview } from "./newsletter-preview";
 import * as data from "./newsletter-preview-data";
@@ -43,6 +43,17 @@ describe("NewsletterPreview", () => {
     expect(screen.queryByRole("list")).toBeNull();
     expect(screen.queryByRole("heading", { name: labels.earlier })).toBeNull();
     expect(container.querySelector("[aria-hidden=true].absolute")).toBeNull();
+  });
+
+  it("takes a paragraph that is in the letter twice", () => {
+    const noise = vi.spyOn(console, "error").mockImplementation(() => {});
+    const letter = { number: 1, subject: "Hello", sent: "2026-09-30", href: "#one" } as const;
+    render(
+      <NewsletterPreview latest={{ ...letter, paragraphs: ["One.", "* * *", "Two.", "* * *"] }} />,
+    );
+    expect(screen.getAllByText("* * *")).toHaveLength(2);
+    expect(noise).not.toHaveBeenCalled();
+    noise.mockRestore();
   });
 
   it("says when the first one comes, and shows no sheet before that", () => {

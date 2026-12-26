@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen, within } from "@testing-library/react";
-import { afterEach, beforeAll, describe, expect, it } from "vitest";
+import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { ArticlePage } from "./article-page";
 import * as data from "./article-page-data";
@@ -124,6 +124,73 @@ describe("ArticlePage", () => {
     expect(screen.getByText("Whatever comes out of MDX.")).toBeTruthy();
     expect(screen.queryByRole("heading", { name: parts[0]?.title })).toBeNull();
     expect(within(contents() as HTMLElement).getAllByRole("link")).toHaveLength(3);
+  });
+
+  it("brings nothing of the sample to an article of your own", () => {
+    const own = {
+      ...article,
+      summary: "",
+      id: "mine",
+      title: "Mine",
+      topics: [],
+      authors: [],
+      series: undefined,
+    };
+    const { container } = render(
+      <ArticlePage article={own}>
+        <p>My own words.</p>
+      </ArticlePage>,
+    );
+    expect(screen.queryByText(labels.corrections)).toBeNull();
+    expect(screen.queryByRole("navigation", { name: labels.series })).toBeNull();
+    expect(container.querySelector("figure, [data-slot=avatar]")).toBeNull();
+    cleanup();
+    render(<ArticlePage article={own} />);
+    expect(screen.queryByText(/larch/i)).toBeNull();
+  });
+
+  it("collects the contents of an article whose id is a number", async () => {
+    render(
+      <ArticlePage article={{ ...article, id: "2026.17" }}>
+        <h2>One</h2>
+        <h2>Two</h2>
+        <h2>Three</h2>
+      </ArticlePage>,
+    );
+    await waitFor(() =>
+      expect(within(contents() as HTMLElement).getAllByRole("link")).toHaveLength(3),
+    );
+  });
+
+  it("gives no part the address of another one that has its own", () => {
+    const { container } = render(
+      <ArticlePage
+        parts={[
+          { title: "Larch", content: "First." },
+          { title: "Why it is larch", id: "larch", content: "Then." },
+          { title: "Oak", content: "Last." },
+        ]}
+      />,
+    );
+    const ids = Array.from(container.querySelectorAll("h2[id]"), ({ id }) => id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids).toContain("larch");
+  });
+
+  it("takes two corrections of one day", () => {
+    const noise = vi.spyOn(console, "error").mockImplementation(() => {});
+    const date = "2026-05-28" as const;
+    render(
+      <ArticlePage
+        corrections={[
+          { date, text: "One." },
+          { date, text: "Two." },
+        ]}
+      />,
+    );
+    expect(screen.getByText("Two.")).toBeTruthy();
+    expect(noise).not.toHaveBeenCalled();
+    noise.mockRestore();
   });
 
   it("makes a paragraph of a text that is only words", () => {
