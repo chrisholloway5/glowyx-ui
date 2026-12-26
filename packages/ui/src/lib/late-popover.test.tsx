@@ -1,0 +1,61 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { renderToString } from "react-dom/server";
+import { beforeEach, expect, it, vi } from "vitest";
+
+// The parts are kept once they are there, so each test begins with a fresh module.
+beforeEach(() => {
+  vi.resetModules();
+  vi.doUnmock("../components/ui/popover.js");
+});
+
+const example = async () => {
+  const { LatePopover } = await import("./late-popover.js");
+  return (
+    <LatePopover aria-label="About delivery" trigger={<button type="button">Why?</button>}>
+      It depends on the country.
+    </LatePopover>
+  );
+};
+
+it("opens with the first press, also when that comes before the popover", async () => {
+  const user = userEvent.setup();
+  render(await example());
+  const early = screen.getByRole("button", { name: "Why?" });
+  expect(early.getAttribute("aria-expanded")).toBe("false");
+  early.click();
+  expect((await screen.findByRole("dialog", { name: "About delivery" })).textContent).toContain(
+    "It depends on the country.",
+  );
+  await user.keyboard("{Escape}");
+  await vi.waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  expect(document.activeElement).toBe(screen.getByRole("button", { name: "Why?" }));
+});
+
+it("leaves the focus on the button when the popover arrives", async () => {
+  render(await example());
+  const early = screen.getByRole("button", { name: "Why?" });
+  early.focus();
+  await vi.waitFor(() => expect(early.isConnected).toBe(false));
+  expect(document.activeElement).toBe(screen.getByRole("button", { name: "Why?" }));
+  expect(screen.queryByRole("dialog")).toBeNull();
+});
+
+it("tries again with the next press when it couldn't be loaded", async () => {
+  const lost = vi.fn(() => {
+    throw new Error("no network");
+  });
+  vi.doMock("../components/ui/popover.js", lost);
+  render(await example());
+  await vi.waitFor(() => expect(lost).toHaveBeenCalledOnce());
+  await new Promise((done) => setTimeout(done, 50));
+  vi.doUnmock("../components/ui/popover.js");
+  screen.getByRole("button", { name: "Why?" }).click();
+  expect(await screen.findByRole("dialog", { name: "About delivery" })).toBeTruthy();
+});
+
+it("is a button in the server's page, and says that it opens something", async () => {
+  const html = renderToString(await example());
+  expect(html).toContain('aria-haspopup="dialog"');
+  expect(html).toContain("Why?");
+});

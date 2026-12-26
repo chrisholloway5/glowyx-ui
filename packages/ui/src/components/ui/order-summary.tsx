@@ -22,9 +22,9 @@ import { useMoney } from "../../hooks/use-money.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { cardClasses } from "../../lib/card-classes.js";
+import { LatePopover } from "../../lib/late-popover.js";
 import { type MoneyAmount, sumMoney } from "../../lib/money.js";
 import { Button } from "./button.js";
-import { Popover, PopoverContent, PopoverTrigger } from "./popover.js";
 import { Price } from "./price.js";
 
 type MaybeAmount = MoneyAmount | null | undefined;
@@ -610,26 +610,25 @@ export const OrderSummaryRow = forwardRef<HTMLElement, OrderSummaryRowProps>(
                 labelText
               )}
               {hint != null && hint !== false && (
-                <Popover>
-                  <PopoverTrigger
-                    render={
-                      <Button
-                        data-slot="order-summary-row-info"
-                        variant="ghost"
-                        size="icon-xs"
-                        aria-label={about}
-                        className="-my-1 ms-0.5 align-middle text-muted-foreground"
-                      >
-                        <InfoIcon data-slot="order-summary-row-info-icon" />
-                      </Button>
-                    }
-                  />
-                  <PopoverContent aria-label={about} className="w-64 p-3 text-sm">
-                    <div data-slot="order-summary-row-hint" className="wrap-anywhere">
-                      {hint}
-                    </div>
-                  </PopoverContent>
-                </Popover>
+                <LatePopover
+                  aria-label={about}
+                  className="w-64 p-3 text-sm"
+                  trigger={
+                    <Button
+                      data-slot="order-summary-row-info"
+                      variant="ghost"
+                      size="icon-xs"
+                      aria-label={about}
+                      className="-my-1 ms-0.5 align-middle text-muted-foreground"
+                    >
+                      <InfoIcon data-slot="order-summary-row-info-icon" />
+                    </Button>
+                  }
+                >
+                  <div data-slot="order-summary-row-hint" className="wrap-anywhere">
+                    {hint}
+                  </div>
+                </LatePopover>
               )}
             </dt>
             <dd
