@@ -17,8 +17,8 @@ const answer = (status: number, body: unknown, cookies: readonly string[] = []) 
  * server/connect.ts. It lets in what comes from our own pages alone: another site can neither send this type of
  * request nor read the answer, and the cookies stay away from its requests besides.
  */
-export async function POST(request: Request, { params }: { params: Promise<{ act: string }> }) {
-  const { act } = await params;
+export async function POST(request: Request) {
+  const act = new URL(request.url).searchParams.get("act") ?? "";
   if (!Object.hasOwn(connected, act)) return answer(404, { ok: false });
 
   const { headers } = request;
@@ -29,6 +29,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ act
     return answer(403, { ok: false });
   }
 
+  if (Number(headers.get("content-length")) > MOST) return answer(413, { ok: false });
   const text = await request.text();
   if (text.length > MOST) return answer(413, { ok: false, message: "That is too much at once." });
   let input: unknown;

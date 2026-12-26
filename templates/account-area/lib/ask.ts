@@ -32,7 +32,7 @@ export async function ask<Name extends Act>(
     return answer;
   }
   const signals = [signal, isReading && AbortSignal.timeout(LONGEST)].filter((each) => !!each);
-  const response = await fetch(addressOf(`/api/${act}`), {
+  const response = await fetch(addressOf(`/api?act=${act}`), {
     method: "POST",
     headers: { "content-type": "application/json", ...(as && { "x-as": as }) },
     body: JSON.stringify(input ?? null),

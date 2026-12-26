@@ -81,10 +81,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const whose = useRef<string | null>(null);
   const waiting = useRef(new Set<(isIn: boolean) => void>());
 
-  const settle = (isIn: boolean) => {
+  const settle = useStableCallback((isIn: boolean) => {
     for (const goOn of [...waiting.current]) goOn(isIn);
     waiting.current.clear();
-  };
+  });
 
   const load = useStableCallback(async () => {
     setProblem(undefined);
@@ -204,7 +204,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       settle(true);
     };
     return () => channel.close();
-  }, []);
+  }, [settle]);
 
   const value = { me, problem, again: load, send, signOut };
   if (isLeaving) return null;

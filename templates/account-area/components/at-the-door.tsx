@@ -26,7 +26,7 @@ export function AtTheDoor({ title, children, action, below }: AtTheDoorProps) {
     <AuthPage words="start" render={<section />}>
       <AuthPanel>
         <AuthHeader>
-          <AuthTitle render={<h1 />}>{title}</AuthTitle>
+          <AuthTitle render={<h1>{title}</h1>} />
           <AuthDescription render={<div />}>{children}</AuthDescription>
         </AuthHeader>
         {action && (
@@ -53,7 +53,7 @@ export function Waiting({ title, problem, onAgain }: WaitingProps) {
     <AuthPage words="start" render={<section />}>
       <AuthPanel>
         <AuthHeader>
-          <AuthTitle render={<h1 />}>{title}</AuthTitle>
+          <AuthTitle render={<h1>{title}</h1>} />
           <AuthDescription render={<div />}>
             {problem ? (
               <p role="alert">{problem}</p>
