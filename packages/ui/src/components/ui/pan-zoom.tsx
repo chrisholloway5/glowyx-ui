@@ -432,7 +432,7 @@ export const PanZoomContent = forwardRef<HTMLElement, PanZoomContentProps>(funct
           : 1,
       } as CSSProperties,
     },
-    useMergedRefs<HTMLElement>(ref, contentRef, moving),
+    useMergedRefs<HTMLElement>(ref, contentRef, moving as RefObject<HTMLElement>),
   );
 
   return (

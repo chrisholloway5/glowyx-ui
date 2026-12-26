@@ -263,14 +263,7 @@ export default {
   description: "A board of columns with cards that move from one to the next.",
   category: "data-display",
   keywords: ["board", "drag and drop", "tasks", "swimlanes", "wip limit", "pipeline"],
-  imports: [
-    "Kanban",
-    "KanbanColumn",
-    "KanbanColumnHeader",
-    "KanbanCards",
-    "KanbanCard",
-    "KanbanAdd",
-  ],
+  imports: ["Kanban", "KanbanColumn", "KanbanColumnHeader", "KanbanCards", "KanbanCard"],
   usageImports: [
     { from: "react", names: ["useState"] },
     { from: "glowyx-ui", names: ["moveCard"] },

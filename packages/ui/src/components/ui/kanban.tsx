@@ -23,7 +23,6 @@ import {
   type ReactElement,
   type ReactNode,
   type PointerEvent as ReactPointerEvent,
-  type Ref,
   type RefAttributes,
   type RefCallback,
   type RefObject,
@@ -534,7 +533,7 @@ const gridClasses =
 
 interface BoxProps {
   label: string;
-  boxRef: Ref<HTMLElement>;
+  boxRef: RefCallback<HTMLElement>;
   className: string;
   children: ReactNode;
 }

@@ -1,5 +1,5 @@
 import { act, createEvent, fireEvent, render, screen, within } from "@testing-library/react";
-import { createRef, StrictMode, useState } from "react";
+import { createRef, type RefAttributes, StrictMode, useState } from "react";
 import { hydrateRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -26,11 +26,12 @@ function Plan({
   minimap,
   children,
   ...props
-}: Partial<PanZoomProps> & {
-  content?: Partial<PanZoomContentProps>;
-  controls?: PanZoomControlsProps | null;
-  minimap?: PanZoomMinimapProps;
-}) {
+}: Omit<Partial<PanZoomProps>, "content"> &
+  RefAttributes<HTMLElement> & {
+    content?: Partial<PanZoomContentProps> & RefAttributes<HTMLElement>;
+    controls?: PanZoomControlsProps | null;
+    minimap?: PanZoomMinimapProps;
+  }) {
   return (
     <PanZoom label="Plan" locale="en-US" {...props}>
       <PanZoomContent width={800} height={400} {...content}>
@@ -344,15 +345,16 @@ describe("the hint", () => {
     expect(hint()).toBeNull();
   });
 
-  it.each<Partial<PanZoomProps>>([{ wheel: "always" }, { wheel: "off" }, { disabled: true }])(
-    "isn't there with %o",
-    (props) => {
-      setup(props);
-      come();
-      turn();
-      expect(hint()).toBeNull();
-    },
-  );
+  it.each<Omit<Partial<PanZoomProps>, "content">>([
+    { wheel: "always" },
+    { wheel: "off" },
+    { disabled: true },
+  ])("isn't there with %o", (props) => {
+    setup(props);
+    come();
+    turn();
+    expect(hint()).toBeNull();
+  });
 });
 
 describe("PanZoomControls", () => {
