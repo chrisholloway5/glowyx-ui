@@ -269,6 +269,8 @@ export const SectionDescription = forwardRef<HTMLElement, SectionDescriptionProp
       cn(
         "wrap-break-word max-w-[min(58ch,100%)] not-first:mt-4",
         textClasses({ size: "body-lg", tone: "muted", wrap: "pretty" }),
+        // In the middle two short words on a last line look lost, and the lines are few.
+        "group-data-[align=center]/section-header:text-balance",
         "@3xl/section:group-data-[layout=split]/section-header:col-start-2 @3xl/section:group-data-[layout=split]/section-header:row-start-2",
         "@3xl/section:group-data-[layout=split]/section-header:mt-0 @3xl/section:group-data-[layout=split]/section-header:last:row-end-4",
       ),
