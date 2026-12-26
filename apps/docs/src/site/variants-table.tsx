@@ -4,6 +4,7 @@ import { Button } from "glowyx-ui";
 import { type ComponentType, useId, useState } from "react";
 import type { Variants } from "../content/item.ts";
 import { type Combination, combinationName, combinations } from "../content/variants.ts";
+import { wear } from "./looks";
 import { SubHeading } from "./prose";
 
 export interface VariantsTableProps {
@@ -102,8 +103,7 @@ export function VariantsTable({ variants, load }: VariantsTableProps) {
   return (
     <div className="flex flex-col gap-6">
       <Button
-        variant="outline"
-        className="h-auto min-h-10 max-w-full self-start whitespace-normal py-2"
+        {...wear("look-all-variants")}
         aria-expanded={state === "open"}
         aria-controls={state === "open" ? id : undefined}
         loading={state === "loading"}

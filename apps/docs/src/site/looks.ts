@@ -101,7 +101,14 @@ export const looks = {
   "look-field": { part: "Input", size: "sm" },
   /** Plays, pauses, tries again. */
   "look-small": { part: "Button", variant: "outline", size: "sm" },
-  /** Unfolds the rest of the controls, and of the code. */
+  /** Takes the controls back to how they were. */
+  "look-reset": {
+    part: "Button",
+    variant: "ghost",
+    size: "sm",
+    className: "absolute end-2 top-2.5 h-7 px-2.5 text-muted-foreground",
+  },
+  /** Unfolds the rest of the controls, of the code, and of the variants. */
   "look-more": { part: "Button", variant: "outline", size: "sm", className: "self-start" },
   "look-all-lines": {
     part: "Button",
@@ -109,6 +116,11 @@ export const looks = {
     size: "sm",
     className:
       "h-auto min-h-8 whitespace-normal text-start text-muted-foreground hover:bg-background hover:text-foreground",
+  },
+  "look-all-variants": {
+    part: "Button",
+    variant: "outline",
+    className: "h-auto min-h-10 max-w-full self-start whitespace-normal py-2",
   },
 } as const satisfies Readonly<Record<string, Look>>;
 
@@ -122,20 +134,23 @@ type Given = HTMLAttributes<HTMLElement> & { disabled?: boolean; ref?: Ref<HTMLE
 const SOUGHT = /^(?:(?:group|peer)(?:\/.+)?|bg-(?:muted|secondary|accent))$/;
 
 /**
- * While it loads it has classes that aren't in its look. The mode with more contrast finds what is out
- * of use by a class that would win over others of the look, so then it keeps them all.
+ * The same mode gives what is out of use more of its colour, and finds it by a class with these words in
+ * it. The class itself would win over others of the look. This one means nothing to Tailwind.
  */
-const isAtRest = (given: Given) =>
-  !given.disabled && !given["aria-busy"] && String(given["aria-disabled"] ?? false) === "false";
+const OUT_OF_USE = "is-disabled:opacity-50";
+const isOutOfUse = (given: Given) =>
+  given.disabled || String(given["aria-disabled"] ?? false) === "true";
 
 function drawnAs(name: LookName) {
   const tag = tags[looks[name].part];
   return (given: Given): ReactElement => {
     const kept = given.className?.split(" ").filter((each) => SOUGHT.test(each)) ?? [];
+    const short = [name, ...kept, ...(isOutOfUse(given) ? [OUT_OF_USE] : [])].join(" ");
     return createElement(tag, {
       ...(tag === "button" && { type: "button" }),
       ...given,
-      className: isAtRest(given) ? [name, ...kept].join(" ") : given.className,
+      // While it loads it has classes that aren't in its look.
+      className: given["aria-busy"] ? given.className : short,
     });
   };
 }

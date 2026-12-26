@@ -356,12 +356,10 @@ export function Panel({ title, stage, controls, template, moves, children }: Pan
             }}
           >
             <Button
-              variant="ghost"
-              size="sm"
+              {...wear("look-reset")}
               disabled={!changed}
               focusableWhenDisabled
               onClick={reset}
-              className="absolute end-2 top-2.5 h-7 px-2.5 text-muted-foreground"
             >
               Reset
             </Button>
