@@ -1,0 +1,17 @@
+{
+  "id": "user-flag",
+  "title": "User with flag",
+  "category": "people",
+  "tags": [
+    "report person",
+    "mark person",
+    "flagged person",
+    "important person",
+    "report account",
+    "flag user",
+    "abuse",
+    "complain",
+    "moderate"
+  ],
+  "shapes": [{ "part": "user" }, { "part": "badge-flag" }]
+}

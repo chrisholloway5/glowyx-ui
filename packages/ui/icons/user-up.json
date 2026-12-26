@@ -1,0 +1,14 @@
+{
+  "id": "user-up",
+  "title": "User with arrow up",
+  "category": "people",
+  "tags": [
+    "upload person",
+    "person up",
+    "send person",
+    "raise person",
+    "upload account",
+    "account up"
+  ],
+  "shapes": [{ "part": "user" }, { "part": "badge-arrow-up" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "user-question",
+  "title": "User with question mark",
+  "category": "people",
+  "tags": [
+    "person help",
+    "unknown person",
+    "person missing",
+    "which person",
+    "account help",
+    "unknown account"
+  ],
+  "shapes": [{ "part": "user" }, { "part": "badge-question" }]
+}

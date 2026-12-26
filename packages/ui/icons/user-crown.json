@@ -1,0 +1,14 @@
+{
+  "id": "user-crown",
+  "title": "User with crown",
+  "category": "people",
+  "tags": [
+    "premium person",
+    "vip person",
+    "person leader",
+    "top person",
+    "premium account",
+    "vip account"
+  ],
+  "shapes": [{ "part": "user" }, { "part": "badge-crown" }]
+}

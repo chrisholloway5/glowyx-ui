@@ -1,0 +1,14 @@
+{
+  "id": "user-zap",
+  "title": "User with bolt",
+  "category": "people",
+  "tags": [
+    "fast person",
+    "instant person",
+    "person power",
+    "person automation",
+    "fast account",
+    "instant account"
+  ],
+  "shapes": [{ "part": "user" }, { "part": "badge-bolt" }]
+}

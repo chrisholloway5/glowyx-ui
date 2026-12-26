@@ -1,0 +1,14 @@
+{
+  "id": "user-eye",
+  "title": "User with eye",
+  "category": "people",
+  "tags": [
+    "view person",
+    "preview person",
+    "watch person",
+    "visible person",
+    "view account",
+    "preview account"
+  ],
+  "shapes": [{ "part": "user" }, { "part": "badge-eye" }]
+}

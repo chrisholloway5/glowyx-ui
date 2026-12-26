@@ -1,0 +1,14 @@
+{
+  "id": "user-medical",
+  "title": "User with medical cross",
+  "category": "people",
+  "tags": [
+    "medical person",
+    "health person",
+    "person for patients",
+    "emergency person",
+    "medical account",
+    "health account"
+  ],
+  "shapes": [{ "part": "user" }, { "part": "badge-medical" }]
+}

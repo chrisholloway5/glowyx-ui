@@ -1,0 +1,17 @@
+{
+  "id": "user-dollar",
+  "title": "User with dollar sign",
+  "category": "people",
+  "tags": [
+    "investor",
+    "person price",
+    "person cost",
+    "paid person",
+    "person payment",
+    "account price",
+    "money",
+    "shares",
+    "finance"
+  ],
+  "shapes": [{ "part": "user" }, { "part": "badge-dollar" }]
+}

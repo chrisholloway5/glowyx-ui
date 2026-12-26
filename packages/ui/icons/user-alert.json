@@ -1,0 +1,14 @@
+{
+  "id": "user-alert",
+  "title": "User with alert",
+  "category": "people",
+  "tags": [
+    "person warning",
+    "person problem",
+    "person error",
+    "check person",
+    "account warning",
+    "account problem"
+  ],
+  "shapes": [{ "part": "user" }, { "part": "badge-alert" }]
+}

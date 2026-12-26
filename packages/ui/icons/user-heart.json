@@ -1,0 +1,14 @@
+{
+  "id": "user-heart",
+  "title": "User with heart",
+  "category": "people",
+  "tags": [
+    "loved person",
+    "liked person",
+    "person wishlist",
+    "health person",
+    "loved account",
+    "liked account"
+  ],
+  "shapes": [{ "part": "user" }, { "part": "badge-heart" }]
+}
