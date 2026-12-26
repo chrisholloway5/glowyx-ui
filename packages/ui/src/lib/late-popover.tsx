@@ -1,5 +1,3 @@
-"use client";
-
 import {
   type ComponentProps,
   cloneElement,
@@ -29,7 +27,8 @@ export interface LatePopoverProps extends Omit<ComponentProps<typeof Content>, "
 
 /**
  * A button with a Popover, for pieces that few pages open one in. Setting something beside something else weighs
- * more than most pieces, so it comes after the page, and only where there is such a button.
+ * more than most pieces, so it comes after the page, and only where there is such a button. Only client
+ * components import it, so it has no "use client" of its own.
  */
 export function LatePopover({ trigger, children, ...content }: LatePopoverProps) {
   const [parts, setParts] = useState(popoverParts);
