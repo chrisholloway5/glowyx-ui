@@ -41,7 +41,8 @@ export interface SectionContract<Props> {
 function stringsIn(data: unknown): string[] {
   if (typeof data === "string") return [data];
   if (typeof data !== "object" || data === null || isValidElement(data)) return [];
-  return Object.values(data).flatMap(stringsIn);
+  // Nobody reads the id of a time zone.
+  return Object.entries(data).flatMap(([name, one]) => (name === "timeZone" ? [] : stringsIn(one)));
 }
 
 /** Whether people read it: it has a space in it, or begins with a capital letter and goes on small. */
