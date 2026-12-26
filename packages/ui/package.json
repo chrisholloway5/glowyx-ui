@@ -96,6 +96,14 @@
       "types": "./dist/components/ui/alert-dialog.d.ts",
       "default": "./dist/components/ui/alert-dialog.js"
     },
+    "./allergen-facts": {
+      "types": "./dist/lib/allergen-facts.d.ts",
+      "default": "./dist/lib/allergen-facts.js"
+    },
+    "./allergen-filter": {
+      "types": "./dist/components/ui/allergen-filter.d.ts",
+      "default": "./dist/components/ui/allergen-filter.js"
+    },
     "./anchored-toast": {
       "types": "./dist/components/ui/anchored-toast.d.ts",
       "default": "./dist/components/ui/anchored-toast.js"
@@ -255,6 +263,10 @@
     "./badge": {
       "types": "./dist/components/ui/badge.d.ts",
       "default": "./dist/components/ui/badge.js"
+    },
+    "./balance-card": {
+      "types": "./dist/components/ui/balance-card.d.ts",
+      "default": "./dist/components/ui/balance-card.js"
     },
     "./banner": {
       "types": "./dist/components/ui/banner.d.ts",
@@ -1363,6 +1375,10 @@
     "./item-list": {
       "types": "./dist/components/ui/item-list.d.ts",
       "default": "./dist/components/ui/item-list.js"
+    },
+    "./journey-card": {
+      "types": "./dist/components/ui/journey-card.d.ts",
+      "default": "./dist/components/ui/journey-card.js"
     },
     "./journey-map": {
       "types": "./dist/components/charts/journey-map.d.ts",

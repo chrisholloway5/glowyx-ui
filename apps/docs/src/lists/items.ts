@@ -27,6 +27,8 @@ import agentScreenItem from "../content/items/agent-screen.ts";
 import alertItem from "../content/items/alert.ts";
 import alertActionsItem from "../content/items/alert-actions.ts";
 import alertDialogItem from "../content/items/alert-dialog.ts";
+import allergenFactsItem from "../content/items/allergen-facts.ts";
+import allergenFilterItem from "../content/items/allergen-filter.ts";
 import analyticsDashboardItem from "../content/items/analytics-dashboard.ts";
 import anchoredToastItem from "../content/items/anchored-toast.ts";
 import angleSliderItem from "../content/items/angle-slider.ts";
@@ -80,6 +82,7 @@ import backToTopItem from "../content/items/back-to-top.ts";
 import backdropItem from "../content/items/backdrop.ts";
 import backgroundFrameItem from "../content/items/background-frame.ts";
 import badgeItem from "../content/items/badge.ts";
+import balanceCardItem from "../content/items/balance-card.ts";
 import bannerItem from "../content/items/banner.ts";
 import barChartItem from "../content/items/bar-chart.ts";
 import barChartAdditionsItem from "../content/items/bar-chart-additions.ts";
@@ -1059,8 +1062,10 @@ import inputGroupContextItem from "../content/items/input-group-context.ts";
 import invoiceItem from "../content/items/invoice.ts";
 import invoiceCheckItem from "../content/items/invoice-check.ts";
 import itemListItem from "../content/items/item-list.ts";
+import journeyCardItem from "../content/items/journey-card.ts";
 import journeyMapItem from "../content/items/journey-map.ts";
 import journeyMapMoodItem from "../content/items/journey-map-mood.ts";
+import journeyTimesItem from "../content/items/journey-times.ts";
 import kanbanItem from "../content/items/kanban.ts";
 import kanbanMovesItem from "../content/items/kanban-moves.ts";
 import kbdItem from "../content/items/kbd.ts";
@@ -2302,7 +2307,9 @@ export const items = listOf(
   addressCheckItem,
   addressDisplayItem,
   addressFormItem,
+  allergenFilterItem,
   appStoreButtonItem,
+  balanceCardItem,
   bundlePickerItem,
   cartItem,
   cartButtonItem,
@@ -2314,6 +2321,7 @@ export const items = listOf(
   freeShippingMeterItem,
   giftOptionsItem,
   invoiceItem,
+  journeyCardItem,
   nutritionTableItem,
   orderCardItem,
   orderSummaryItem,
@@ -3109,6 +3117,7 @@ export const items = listOf(
   adjacencyMatrixViewItem,
   agendaRowsItem,
   agentPlanTasksItem,
+  allergenFactsItem,
   answerCallsItem,
   appScreenItem,
   appointmentDaysItem,
@@ -3299,6 +3308,7 @@ export const items = listOf(
   inputGroupContextItem,
   invoiceCheckItem,
   journeyMapMoodItem,
+  journeyTimesItem,
   kanbanMovesItem,
   keepOpenOnToastPressItem,
   keyValueEditorPairsItem,

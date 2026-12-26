@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 621,
+    "components": 624,
     "templates": 1,
     "icons": 1245,
     "fonts": 532,
@@ -198,10 +198,13 @@
     "commerce": {
       "address-check": "Address Check | Shows a typed address beside the one the post knows, and lets the customer decide.",
       "address-form": "Address Form | Address fields that follow the chosen country: their order, names and what is needed.",
+      "allergen-filter": "Allergen Filter | Asks what somebody can't eat, and marks what is in each dish of a menu.",
+      "balance-card": "Balance Card | An account with its balance and what can be spent, and a button that covers both.",
       "bundle-picker": "Bundle Picker | Offers things that go together, each to take or leave, with one price for all.",
       "cart": "Cart | The shopping cart: its lines, what was removed, its total and the way to pay.",
       "delivery-estimate": "Delivery Estimate | Says on the product page when it would arrive, and until when to order for that.",
       "invoice": "Invoice | A bill people can read, print and check, with several tax rates and any currency.",
+      "journey-card": "Journey Card | One connection by train, bus or plane, with its times, its changes and its price.",
       "nutrition-table": "Nutrition Table | What is in a food by 100 g and by portion, with its ingredients and allergens.",
       "payment-method-picker": "Payment Method Picker | Chooses how to pay: a saved card, a new one, a bank, a wallet or later.",
       "payment-schedule": "Payment Schedule | Shows what is due when: instalments, a deposit and the rest, or coming renewals.",

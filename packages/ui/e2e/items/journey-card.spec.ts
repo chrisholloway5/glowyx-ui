@@ -71,6 +71,23 @@ for (const dir of ["ltr", "rtl"] as const) {
   });
 }
 
+test("a day and a place stand under their time from right to left, too", async ({ page }) => {
+  for (const dir of ["ltr", "rtl"] as const) {
+    await open(page, "Days", { dir });
+    // Where the letters begin, and not their boxes, which can be wider.
+    const starts = await page.locator("[data-slot=journey-card-leaves]").evaluate((end, dir) => {
+      const edge = (slot: string) => {
+        const range = document.createRange();
+        range.selectNodeContents(end.querySelector(`[data-slot=journey-card-${slot}]`) as Element);
+        const { left, right } = range.getBoundingClientRect();
+        return dir === "rtl" ? right : left;
+      };
+      return ["day", "expected", "place"].map(edge);
+    }, dir);
+    expect(Math.max(...starts) - Math.min(...starts), dir).toBeLessThan(2);
+  }
+});
+
 test("nothing moves when the page wakes up", async ({ page }) => {
   for (const width of [320, 1280]) {
     await page.setViewportSize({ width, height: 800 });

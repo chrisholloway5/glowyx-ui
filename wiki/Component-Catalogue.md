@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->597 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->600 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -24,7 +24,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Interactive effects](#interactive-effects) (30) ·
 [Animated icons](#animated-icons) (33) ·
 [Chat and AI](#chat-and-ai) (39) ·
-[Commerce](#commerce) (50) ·
+[Commerce](#commerce) (53) ·
 [Templates](#templates) (1) ·
 [Website sections](#website-sections) (23) ·
 [App sections](#app-sections) (1) ·
@@ -643,7 +643,9 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Address Check](https://glowyx-ui.com/docs/components/address-check/) | Shows a typed address beside the one the post knows, and lets the customer decide. |
 | [Address Display](https://glowyx-ui.com/docs/components/address-display/) | Writes a postal address the way its country does, as text or a card to choose. |
 | [Address Form](https://glowyx-ui.com/docs/components/address-form/) | Address fields that follow the chosen country: their order, names and what is needed. |
+| [Allergen Filter](https://glowyx-ui.com/docs/components/allergen-filter/) | Asks what somebody can't eat, and marks what is in each dish of a menu. |
 | [App Store Button](https://glowyx-ui.com/docs/components/app-store-button/) | Leads to your app for a phone or a computer, in a neutral look of its own. |
+| [Balance Card](https://glowyx-ui.com/docs/components/balance-card/) | An account with its balance and what can be spent, and a button that covers both. |
 | [Bundle Picker](https://glowyx-ui.com/docs/components/bundle-picker/) | Offers things that go together, each to take or leave, with one price for all. |
 | [Cart](https://glowyx-ui.com/docs/components/cart/) | The shopping cart: its lines, what was removed, its total and the way to pay. |
 | [Cart Button](https://glowyx-ui.com/docs/components/cart-button/) | Opens the cart from anywhere and shows how much is in it. |
@@ -655,6 +657,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Free Shipping Meter](https://glowyx-ui.com/docs/components/free-shipping-meter/) | Shows how much is missing until free delivery, a gift or a lower price. |
 | [Gift Options](https://glowyx-ui.com/docs/components/gift-options/) | Makes an order a gift: wrapping, a message on a card, no prices in the parcel. |
 | [Invoice](https://glowyx-ui.com/docs/components/invoice/) | A bill people can read, print and check, with several tax rates and any currency. |
+| [Journey Card](https://glowyx-ui.com/docs/components/journey-card/) | One connection by train, bus or plane, with its times, its changes and its price. |
 | [Nutrition Table](https://glowyx-ui.com/docs/components/nutrition-table/) | What is in a food by 100 g and by portion, with its ingredients and allergens. |
 | [Order Card](https://glowyx-ui.com/docs/components/order-card/) | One past order in a list: its state, day, goods, total and what can be done. |
 | [Order Summary](https://glowyx-ui.com/docs/components/order-summary/) | What an order costs, row by row: goods, discount, delivery, tax and the total. |

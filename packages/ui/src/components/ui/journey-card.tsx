@@ -331,9 +331,9 @@ export const JourneyCard = forwardRef<HTMLElement, JourneyCardProps>(function Jo
       className={cn("flex min-w-0 flex-col", which === "arrives" && "items-end text-end")}
     >
       {showDate && (
-        <bdi data-slot="journey-card-day" className="text-muted-foreground text-xs">
-          {day(value.expected)}
-        </bdi>
+        <span data-slot="journey-card-day" className="text-muted-foreground text-xs">
+          <bdi>{day(value.expected)}</bdi>
+        </span>
       )}
       <span data-slot="journey-card-clock" className="flex max-w-full items-start gap-0.5">
         {time(
@@ -349,12 +349,13 @@ export const JourneyCard = forwardRef<HTMLElement, JourneyCardProps>(function Jo
           </bdi>
         )}
       </span>
-      <bdi
+      <span
         data-slot="journey-card-place"
         className="max-w-full text-muted-foreground text-sm leading-5 wrap-anywhere"
       >
-        {place}
-      </bdi>
+        {/* Inside, so that it stands under its time from right to left as well. */}
+        <bdi>{place}</bdi>
+      </span>
     </span>
   );
 

@@ -6398,6 +6398,18 @@
       ]
     },
     {
+      "name": "allergen-filter",
+      "type": "registry:ui",
+      "title": "Allergen Filter",
+      "description": "Asks what somebody can't eat, and marks what is in each dish of a menu.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/allergen-filter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "app-store-button",
       "type": "registry:ui",
       "title": "App Store Button",
@@ -6405,6 +6417,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/app-store-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "balance-card",
+      "type": "registry:ui",
+      "title": "Balance Card",
+      "description": "An account with its balance and what can be spent, and a button that covers both.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/balance-card.tsx",
           "type": "registry:ui"
         }
       ]
@@ -6537,6 +6561,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/invoice.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "journey-card",
+      "type": "registry:ui",
+      "title": "Journey Card",
+      "description": "One connection by train, bus or plane, with its times, its changes and its price.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/journey-card.tsx",
           "type": "registry:ui"
         }
       ]
@@ -18776,6 +18812,18 @@
       ]
     },
     {
+      "name": "allergen-facts",
+      "type": "registry:lib",
+      "title": "Allergen Facts",
+      "description": "Tells whether a dish fits somebody who leaves out nuts, or that nobody can say.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/allergen-facts.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "answer-calls",
       "type": "registry:lib",
       "title": "Answer Calls",
@@ -21039,6 +21087,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/journey-map-mood.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "journey-times",
+      "type": "registry:lib",
+      "title": "Journey Times",
+      "description": "Works out how long a journey takes and how much time there is for each change.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/journey-times.ts",
           "type": "registry:lib"
         }
       ]

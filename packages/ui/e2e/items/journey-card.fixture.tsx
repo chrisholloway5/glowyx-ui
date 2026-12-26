@@ -38,6 +38,12 @@ export function List() {
   );
 }
 
+export const Days = () => (
+  <div style={{ maxWidth: 640, padding: 16 }}>
+    <JourneyCard locale="en-US" legs={[day, night]} showDate />
+  </div>
+);
+
 /** One word of forty wide letters. */
 const wide = "W".repeat(40);
 
