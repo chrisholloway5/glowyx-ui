@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
-import { createRef } from "react";
+import { createRef, forwardRef } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -32,9 +32,16 @@ const rows = [
   { id: "fly", label: "Fly", cells: { web: "no", phone: "no", watch: "no" } },
 ] as const;
 
-const Works = (props: Partial<SupportTableProps>) => (
-  <SupportTable label="What works where" locale="en-US" columns={columns} rows={rows} {...props} />
-);
+const Works = forwardRef<HTMLElement, Partial<SupportTableProps>>((props, ref) => (
+  <SupportTable
+    ref={ref}
+    label="What works where"
+    locale="en-US"
+    columns={columns}
+    rows={rows}
+    {...props}
+  />
+));
 
 /** The cells of a row as a screen reader has them. */
 const cellsOf = (name: string) =>
