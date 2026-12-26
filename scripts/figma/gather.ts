@@ -66,7 +66,9 @@ export function gather({
 }: Ingredients): Gathered {
   const parts: Record<string, KitPart> = {};
   const left: Record<string, string> = {};
-  const made = new Map<string, KitVariable>(variables.made.map((one) => [one.name, one]));
+  const made = new Map<string, KitVariable>();
+  const used = new Set(variables.made.map(({ name }) => name));
+  for (const one of variables.made) made.set(one.name, one);
   const ordered = [...items].sort(inOrder);
   for (const { id } of ordered) {
     const piece = kept(id);
@@ -79,8 +81,13 @@ export function gather({
     parts[id] = { component: { ...piece.component, sets }, pictures: piece.pictures };
     // Their names say what they are, so two pieces that need the same colour mean the same.
     for (const variable of piece.made) made.set(variable.name, variable);
+    for (const [, word = ""] of JSON.stringify(sets).matchAll(/"([^"\\]+)"/g))
+      if (made.has(word)) used.add(word);
   }
-  const mixed = [...made.values()].sort((a, b) => (a.path < b.path ? -1 : 1));
+  // A variant that there is no room for may have had a colour of its own.
+  const mixed = [...made.values()]
+    .filter(({ name }) => used.has(name))
+    .sort((a, b) => (a.path < b.path ? -1 : 1));
   return {
     left,
     kit: {
