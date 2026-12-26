@@ -1,0 +1,30 @@
+{
+  "id": "sticky-note",
+  "title": "Sticky note",
+  "category": "work",
+  "names": ["note", "memo"],
+  "shapes": [{ "part": "sticky-note" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "home",
+    "minus",
+    "music",
+    "pencil",
+    "camera",
+    "search",
+    "pin",
+    "clock",
+    "message",
+    "lock",
+    "user",
+    "down",
+    "up",
+    "share",
+    "question",
+    "star"
+  ],
+  "corner": "top"
+}

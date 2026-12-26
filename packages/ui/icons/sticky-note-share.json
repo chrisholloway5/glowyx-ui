@@ -1,0 +1,10 @@
+{
+  "id": "sticky-note-share",
+  "title": "Sticky note with arrow out",
+  "category": "work",
+  "tags": ["share note", "open note", "export note", "external note", "share memo", "open memo"],
+  "shapes": [
+    { "part": "sticky-note" },
+    { "part": "badge-arrow-out", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "sticky-note-x",
+  "title": "Sticky note with cross",
+  "category": "work",
+  "tags": ["delete note", "cancel note", "note failed", "close note", "delete memo", "cancel memo"],
+  "shapes": [
+    { "part": "sticky-note" },
+    { "part": "badge-cross", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

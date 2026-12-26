@@ -1,0 +1,17 @@
+{
+  "id": "sticky-note-minus",
+  "title": "Sticky note with minus",
+  "category": "work",
+  "tags": [
+    "remove note",
+    "take away note",
+    "fewer note",
+    "less note",
+    "remove memo",
+    "take away memo"
+  ],
+  "shapes": [
+    { "part": "sticky-note" },
+    { "part": "badge-minus", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

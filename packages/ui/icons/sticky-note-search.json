@@ -1,0 +1,17 @@
+{
+  "id": "sticky-note-search",
+  "title": "Sticky note search",
+  "category": "work",
+  "tags": [
+    "find note",
+    "look for note",
+    "browse note",
+    "note lookup",
+    "find memo",
+    "look for memo"
+  ],
+  "shapes": [
+    { "part": "sticky-note" },
+    { "part": "badge-search", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}
