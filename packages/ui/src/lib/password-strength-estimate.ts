@@ -113,7 +113,7 @@ interface Piece {
 
 /** What each character costs somebody who knows how people write, but no word of it. */
 function costsOf(chars: readonly string[], text: string): number[] {
-  const costs = chars.map((char, i) => {
+  const costs = chars.map((char, i): number => {
     if (/\d/.test(char)) return 1;
     if (/\p{Script=Han}|\p{Script=Hangul}/u.test(char)) return 2;
     // The same sign again, or a space between two words.

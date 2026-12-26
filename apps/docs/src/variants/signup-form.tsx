@@ -20,7 +20,7 @@ export default function SignupFormVariant({
       layout={layout}
       size={size}
       defaultState={states[state]}
-      onSubscribe={async () => "confirm"}
+      onSubscribe={async () => ({ confirm: true })}
       note="One letter a month."
       className={layout === "stacked" ? "w-72 max-w-full" : "w-96 max-w-full"}
     />

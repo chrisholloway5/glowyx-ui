@@ -12,7 +12,7 @@ function Boxed({ width = 480, ...props }: SignupFormProps & { width?: number }) 
           setSent((all) => [...all, JSON.stringify(values)]);
           if (values.email.startsWith("no@")) return { error: "This address can't get mail." };
           if (values.email.startsWith("off@")) throw new Error("offline");
-          return "confirm";
+          return { confirm: true };
         }}
         onError={() => {}}
         {...props}

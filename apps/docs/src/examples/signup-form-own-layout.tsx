@@ -23,7 +23,7 @@ export default function SignupFormOwnLayout() {
   const signup = useSignupForm(async ({ email, topics = [] }) => {
     if (topics.length === 0) return { error: "Choose at least one topic." };
     await new Promise((resolve) => setTimeout(resolve, 700));
-    return email.endsWith("@example.com") ? undefined : "confirm";
+    return { confirm: !email.endsWith("@example.com") };
   });
 
   if (signup.status === "confirm" || signup.status === "done") {

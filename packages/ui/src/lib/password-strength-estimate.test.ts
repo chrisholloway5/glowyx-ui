@@ -157,7 +157,9 @@ describe("passwordRule", () => {
       "Take another. Known from a leak.",
     );
     expect(estimate).toHaveBeenCalledWith(long, ["ines"]);
-    expect(passwordRule(2, { estimate: () => ({ score: 1 }) })(long)).toMatch(/easy to guess/);
+    expect(passwordRule(2, { estimate: () => ({ score: 1 as const }) })(long)).toMatch(
+      /easy to guess/,
+    );
     // A dictionary that couldn't be loaded keeps nobody out.
     const offline = async () => Promise.reject(new Error("offline"));
     await expect(passwordRule(2, { estimate: offline })(long)).resolves.toBeNull();

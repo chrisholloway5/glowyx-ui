@@ -38,12 +38,16 @@ export interface SignupFormValues {
   topics?: string[] | undefined;
 }
 
-/**
- * What your server said: `"confirm"` when it has sent a link that has to be pressed, `{ error }` with a
- * reason for people to read, and nothing when it is done.
- */
+/** What your server said. Nothing at all, and the address is on the list. */
+export interface SignupFormAnswer {
+  /** Whether it has sent a mail with a link that has to be pressed first. */
+  confirm?: boolean | undefined;
+  /** Why it didn't work, in words for people to read. An empty text says it in the form's own words. */
+  error?: string | undefined;
+}
+
 // biome-ignore lint/suspicious/noConfusingVoidType: a function that returns nothing has signed them up
-export type SignupFormAnswer = void | "confirm" | { error: string };
+type Answered = void | SignupFormAnswer;
 
 /**
  * Sends one address. `signal` is aborted when nobody waits for the answer any more. `formData` is all
@@ -52,7 +56,7 @@ export type SignupFormAnswer = void | "confirm" | { error: string };
 export type SignupFormSubscribe = (
   values: SignupFormValues,
   details: { signal: AbortSignal; formData: FormData },
-) => SignupFormAnswer | Promise<SignupFormAnswer>;
+) => Answered | Promise<Answered>;
 
 export interface SignupFormState {
   /** Default `"idle"`. */
@@ -125,11 +129,11 @@ export function useSignupForm(
       // Here and not in `submit`, which may be called while another address is under way.
       setEmail(values.email);
       try {
-        const said = await onSubscribe?.(values, { signal, formData });
-        if (said && said !== "confirm") {
-          return { ok: false, errors: said.error ? { email: said.error } : undefined };
+        const { confirm, error } = (await onSubscribe?.(values, { signal, formData })) || {};
+        if (typeof error === "string") {
+          return { ok: false, errors: error ? { email: error } : undefined };
         }
-        setAnswer(said || "done");
+        setAnswer(confirm ? "confirm" : "done");
       } finally {
         // Not before there is a reply: Form moves the focus at the first change after a submit.
         setFirst(begin());
@@ -338,7 +342,7 @@ const joined = {
   frame:
     "static [grid-area:field] @min-[22rem]:supports-[grid-template-columns:subgrid]:[grid-area:field/field/button/button] @min-[22rem]:supports-[grid-template-columns:subgrid]:grid @min-[22rem]:supports-[grid-template-columns:subgrid]:grid-cols-subgrid @min-[22rem]:supports-[grid-template-columns:subgrid]:rounded-[min(var(--signup-corner)_+_4px,var(--signup-corner)_*_2)] @min-[22rem]:supports-[grid-template-columns:subgrid]:ps-4 [--signup-corner:var(--glowyx-button-radius,var(--glowyx-radius-control,calc(var(--radius)*4)))]",
   button:
-    "@min-[22rem]:supports-[grid-template-columns:subgrid]:m-1 @min-[22rem]:supports-[grid-template-columns:subgrid]:py-0.5 @min-[22rem]:supports-[grid-template-columns:subgrid]:[--glowyx-ring-offset:1px]",
+    "@min-[22rem]:supports-[grid-template-columns:subgrid]:m-1 @min-[22rem]:supports-[grid-template-columns:subgrid]:py-0.5 @min-[22rem]:supports-[grid-template-columns:subgrid]:focus-visible:ring-offset-1",
 };
 /** The frame's height less 4px above and below. */
 const joinedHeights = {
@@ -349,8 +353,8 @@ const joinedHeights = {
 export interface SignupFormOwnProps {
   /**
    * Sends the address. Return the promise of your request. It resolves with nothing when all is done,
-   * with `"confirm"` when a link in a mail has to be pressed first, or with `{ error }`. Without it the
-   * browser posts the form to `action`.
+   * with `{ confirm: true }` when a link in a mail has to be pressed first, or with `{ error }`. Without
+   * it the browser posts the form to `action`.
    */
   onSubscribe?: SignupFormSubscribe | undefined;
   /** Runs with what `onSubscribe` threw. Without it, that goes to the console. */

@@ -17,7 +17,13 @@ function Reader({ value }: { value?: string }) {
   );
 }
 
-function InAField({ input = <PasswordField />, value }: { input?: ReactNode; value?: string }) {
+function InAField({
+  input = <PasswordField />,
+  value,
+}: {
+  input?: ReactNode;
+  value?: string | undefined;
+}) {
   return (
     <form>
       <Field name="password">

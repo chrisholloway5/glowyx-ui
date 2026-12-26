@@ -1,4 +1,5 @@
 import type {
+  SignupFormAnswer,
   SignupFormDoneOwnProps,
   SignupFormNoteOwnProps,
   SignupFormOwnProps,
@@ -19,11 +20,23 @@ const onError: PropRow = {
   description: "Runs with what onSubscribe threw. Without it, that goes to the console.",
 };
 
+const answer: PropDocs<SignupFormAnswer> = {
+  confirm: {
+    type: "boolean",
+    description: "Whether a link in a mail has to be pressed before the address counts.",
+  },
+  error: {
+    type: "string",
+    description:
+      "Why it didn't work, in words for people to read. An empty text shows the form's own words.",
+  },
+};
+
 const form: PropDocs<SignupFormOwnProps> = {
   onSubscribe: {
     type: "(values, { signal, formData }) => Promise<SignupFormAnswer>",
     description:
-      'Sends the address in values.email. Resolve with nothing when all is done, with "confirm" when a link in a mail has to be pressed first, or with { error } and a reason to read. Without it the browser posts the form to action.',
+      "Sends the address in values.email. Resolve with nothing when all is done, with { confirm: true } when a link in a mail has to be pressed first, or with { error } and a reason to read. Without it the browser posts the form to action.",
   },
   onError,
   label: { type: "ReactNode", default: '"Email address"', description: "Names the field." },
@@ -171,7 +184,7 @@ export default {
   ],
   imports: ["SignupForm"],
   usage:
-    'export function Letter() {\n  return (\n    <SignupForm\n      note="One letter a month."\n      onSubscribe={async ({ email }) => {\n        await fetch("/api/newsletter", { method: "POST", body: JSON.stringify({ email }) });\n        return "confirm";\n      }}\n    />\n  );\n}',
+    'export function Letter() {\n  return (\n    <SignupForm\n      note="One letter a month."\n      onSubscribe={async ({ email }) => {\n        await fetch("/api/newsletter", { method: "POST", body: JSON.stringify({ email }) });\n        return { confirm: true };\n      }}\n    />\n  );\n}',
   clientUsage: true,
   examples: [
     "signup-form-joined",
@@ -191,8 +204,8 @@ export default {
     {
       id: "answer",
       title: "What to answer",
-      text: 'Return `"confirm"` when your server has sent a mail with a link to press: the form says so and names the address, with a way back for a slip. Return nothing when all is done. Return `{ error }` with a reason that helps: it stands at the field, and the address stays. If your function throws, the form asks to check the connection.',
-      code: 'async function subscribe({ email }: { email: string }) {\n  const reply = await fetch("/api/newsletter", { method: "POST", body: JSON.stringify({ email }) });\n  if (reply.status === 422) return { error: "This address can\'t get mail." };\n  if (!reply.ok) throw new Error("The server answered " + reply.status);\n  return "confirm" as const;\n}',
+      text: "Return `{ confirm: true }` when your server has sent a mail with a link to press: the form says so and names the address, with a way back for a slip. Return nothing when all is done. Return `{ error }` with a reason that helps: it stands at the field, and the address stays. If your function throws, the form asks to check the connection.",
+      code: 'async function subscribe({ email }: { email: string }) {\n  const reply = await fetch("/api/newsletter", { method: "POST", body: JSON.stringify({ email }) });\n  if (reply.status === 422) return { error: "This address can\'t get mail." };\n  if (!reply.ok) throw new Error("The server answered " + reply.status);\n  return { confirm: true };\n}',
     },
     {
       id: "known",
@@ -209,7 +222,7 @@ export default {
       id: "robots",
       title: "Against robots",
       text: "With `trap` a Spam Trap is in the form. Send the `formData` of the second argument then, since the trap's fields aren't in the values, and judge it on your server with `readSpamTrap`. Limit the number of requests there too: a form like this can be used to fill somebody's mailbox.",
-      code: 'async function subscribe(\n  values: { email: string },\n  { formData, signal }: { formData: FormData; signal: AbortSignal },\n) {\n  await fetch("/api/newsletter", { method: "POST", body: formData, signal });\n  return "confirm" as const;\n}',
+      code: 'async function subscribe(\n  values: { email: string },\n  { formData, signal }: { formData: FormData; signal: AbortSignal },\n) {\n  await fetch("/api/newsletter", { method: "POST", body: formData, signal });\n  return { confirm: true };\n}',
     },
     {
       id: "own-layout",
@@ -227,10 +240,11 @@ export default {
         href: "/docs/components/form/",
       },
     },
+    { component: "SignupFormAnswer", rows: answer },
     {
       component: "SignupFormNote",
       rows: { ...note, render: renderRow },
-      inherits: renderNote("div"),
+      inherits: { ...renderNote("div"), text: "Also takes any p attribute. More on render in" },
     },
     {
       component: "SignupFormDone",

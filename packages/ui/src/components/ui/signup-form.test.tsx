@@ -75,7 +75,7 @@ describe("SignupForm", () => {
   });
 
   it("says that a link has to be pressed, takes the focus there, and leads back to the address", async () => {
-    render(<SignupForm onSubscribe={async () => "confirm"} />);
+    render(<SignupForm onSubscribe={async () => ({ confirm: true })} />);
     await send("ines@example.com");
     const answer = await screen.findByText(/We've sent a link to/);
     expect(answer).toHaveTextContent("We've sent a link to ines@example.com. Press it to finish.");
@@ -118,7 +118,7 @@ describe("SignupForm", () => {
     const onSubscribe = vi
       .fn<() => Promise<SignupFormAnswer>>()
       .mockResolvedValueOnce({ error: "This address can't get mail." })
-      .mockResolvedValue("confirm");
+      .mockResolvedValue({ confirm: true });
     render(<SignupForm onSubscribe={onSubscribe} />);
     await send("ines@example.com");
     await waitFor(() =>
@@ -139,7 +139,7 @@ describe("SignupForm", () => {
       .fn<() => Promise<SignupFormAnswer>>()
       .mockResolvedValueOnce({ error: "Too many tries. Wait a minute." })
       .mockResolvedValueOnce({ error: "Too many tries. Wait a minute." })
-      .mockResolvedValue("confirm");
+      .mockResolvedValue({ confirm: true });
     render(<SignupForm onSubscribe={onSubscribe} />);
     await send("ines@example.com");
     const isRefused = () =>
@@ -152,6 +152,14 @@ describe("SignupForm", () => {
     await userEvent.type(field(), "{Enter}");
     expect(await screen.findByText(/We've sent a link to/)).toBeVisible();
     expect(onSubscribe).toHaveBeenCalledTimes(3);
+  });
+
+  it("takes its own words for a refusal without a reason", async () => {
+    render(<SignupForm onSubscribe={() => ({ error: "" })} />);
+    await send("ines@example.com");
+    await waitFor(() => expect(form()).toHaveAttribute("data-status", "error"));
+    expect(part("signup-form-message")).toHaveTextContent("That didn't work.");
+    expect(field()).not.toHaveAttribute("aria-invalid");
   });
 
   it("doesn't blame the address when no answer comes", async () => {
@@ -173,7 +181,7 @@ describe("SignupForm", () => {
   });
 
   it("asks for a consent that nobody has ticked for them", async () => {
-    const onSubscribe = vi.fn(async () => "confirm" as const);
+    const onSubscribe = vi.fn(async () => ({ confirm: true }));
     const { container } = render(
       <SignupForm
         onSubscribe={onSubscribe}
@@ -233,7 +241,7 @@ describe("SignupForm", () => {
       <SignupForm
         label="Correo"
         buttonLabel="Enviar"
-        onSubscribe={async () => "confirm"}
+        onSubscribe={async () => ({ confirm: true })}
         labels={{
           empty: "Escribe tu correo.",
           confirm: (email) => <>Enlace enviado a {email}.</>,
@@ -316,7 +324,7 @@ describe("SignupForm", () => {
   });
 
   it("lets another control take the field's place", async () => {
-    const onSubscribe = vi.fn(async () => "confirm" as const);
+    const onSubscribe = vi.fn(async () => ({ confirm: true }));
     render(
       <SignupForm onSubscribe={onSubscribe}>
         <EmailField size="lg" />
@@ -471,7 +479,7 @@ describe("useSignupForm", () => {
     const onSubscribe = vi
       .fn<() => Promise<SignupFormAnswer>>()
       .mockResolvedValueOnce({ error: "Try another." })
-      .mockResolvedValue("confirm");
+      .mockResolvedValue({ confirm: true });
     render(<Topics onSubscribe={onSubscribe} />);
     const input = screen.getByRole("textbox", { name: "Email" });
     await userEvent.type(input, "ines@example.com{Enter}");

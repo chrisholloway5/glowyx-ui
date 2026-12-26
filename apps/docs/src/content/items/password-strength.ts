@@ -186,7 +186,6 @@ export default {
       title: "On your server",
       text: "Check it there again: `passwordRule` and `estimatePassword` run on a server too. Only there you can also look into a list of leaked passwords, which finds more than any estimate.",
       code: "const problem = passwordRule(2, { context: [name, email] })(password);\nif (problem) return { errors: { password: problem } };",
-      lang: "ts",
     },
     {
       id: "dictionary",
@@ -214,7 +213,7 @@ export default {
     {
       component: "PasswordStrengthRules",
       rows: { ...list, render: renderRow },
-      inherits: renderNote("ul"),
+      inherits: { ...renderNote("div"), text: "Also takes any ul attribute. More on render in" },
     },
     { component: "PasswordStrengthRule", rows: rule },
     { component: "passwordRule(minScore, options)", rows: ruleOptions },

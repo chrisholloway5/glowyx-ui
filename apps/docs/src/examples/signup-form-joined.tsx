@@ -5,7 +5,7 @@ import { SignupForm } from "glowyx-ui";
 /** Stands in for a request to your server. */
 async function subscribe() {
   await new Promise((resolve) => setTimeout(resolve, 700));
-  return "confirm" as const;
+  return { confirm: true };
 }
 
 export default function SignupFormJoined() {
