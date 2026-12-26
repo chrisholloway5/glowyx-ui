@@ -1,0 +1,14 @@
+{
+  "id": "welding-robot",
+  "title": "Welding robot",
+  "category": "manufacturing",
+  "tags": ["automation", "car factory", "sparks", "industry"],
+  "shapes": [
+    { "role": "line", "line": [6.75, 17.25, 9, 8.25] },
+    { "role": "line", "points": [[12.75, 5.25], [18.75, 5.25, 1.5], [18.75, 9.75]] },
+    { "role": "body", "circle": [9.75, 5.25, 3] },
+    { "role": "dot", "circle": [9.75, 5.25, 0.75] },
+    { "role": "body", "rect": [2.25, 17.25, 9, 4.5, 1.5] },
+    { "role": "dot", "star": [18.75, 16.5, 4, 1.5, 4], "r": 0.25 }
+  ]
+}
