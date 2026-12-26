@@ -1,0 +1,14 @@
+{
+  "id": "filter-lock",
+  "title": "Filter with lock",
+  "category": "interface",
+  "tags": [
+    "private funnel",
+    "locked funnel",
+    "protected funnel",
+    "secure funnel",
+    "private filters",
+    "locked filters"
+  ],
+  "shapes": [{ "part": "filter" }, { "part": "badge-lock" }]
+}

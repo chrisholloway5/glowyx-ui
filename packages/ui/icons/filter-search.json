@@ -1,0 +1,14 @@
+{
+  "id": "filter-search",
+  "title": "Filter search",
+  "category": "interface",
+  "tags": [
+    "find funnel",
+    "look for funnel",
+    "browse funnel",
+    "funnel lookup",
+    "find filters",
+    "look for filters"
+  ],
+  "shapes": [{ "part": "filter" }, { "part": "badge-search" }]
+}

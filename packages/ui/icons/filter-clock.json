@@ -1,0 +1,14 @@
+{
+  "id": "filter-clock",
+  "title": "Filter with clock",
+  "category": "interface",
+  "tags": [
+    "funnel history",
+    "recent funnel",
+    "scheduled funnel",
+    "funnel time",
+    "filters history",
+    "recent filters"
+  ],
+  "shapes": [{ "part": "filter" }, { "part": "badge-clock" }]
+}

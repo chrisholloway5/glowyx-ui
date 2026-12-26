@@ -1,0 +1,14 @@
+{
+  "id": "filter-pencil",
+  "title": "Filter edit",
+  "category": "interface",
+  "tags": [
+    "edit funnel",
+    "change funnel",
+    "rename funnel",
+    "write funnel",
+    "edit filters",
+    "change filters"
+  ],
+  "shapes": [{ "part": "filter" }, { "part": "badge-pencil" }]
+}

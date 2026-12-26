@@ -1,0 +1,29 @@
+{
+  "id": "filter",
+  "title": "Filter",
+  "category": "interface",
+  "names": ["funnel", "filters"],
+  "shapes": [{ "part": "filter" }],
+  "badges": [
+    "percent",
+    "plus",
+    "minus",
+    "check",
+    "alert",
+    "cog",
+    "star",
+    "user",
+    "clock",
+    "dollar",
+    "heart",
+    "search",
+    "lock",
+    "sparkle",
+    "pencil",
+    "down",
+    "question",
+    "sync",
+    "eye"
+  ],
+  "own": { "percent": { "title": "Conversion rate" } }
+}

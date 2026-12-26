@@ -1,0 +1,14 @@
+{
+  "id": "filter-down",
+  "title": "Filter with arrow down",
+  "category": "interface",
+  "tags": [
+    "download funnel",
+    "funnel down",
+    "save funnel",
+    "lower funnel",
+    "download filters",
+    "filters down"
+  ],
+  "shapes": [{ "part": "filter" }, { "part": "badge-arrow-down" }]
+}
