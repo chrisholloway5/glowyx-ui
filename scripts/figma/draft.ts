@@ -1152,6 +1152,7 @@ export class Drafter {
       const drawn = kid.is === "shape" ? this.#vectors(kid, left, top) : [this.#label(kid)];
       for (const part of drawn) {
         const veil = this.#partVeil(kid, "kind" in part ? inkOf(part, left, top) : part.box, raw);
+        if (veil === "none") continue;
         const around = [...(veil ? [veil] : []), ...this.#groups(kid.within, raw.box)];
         const same = around.findIndex(({ by }, at) => open[at]?.by !== by);
         open.length = same < 0 ? around.length : same;
@@ -1274,17 +1275,18 @@ export class Drafter {
     ];
   }
 
-  /** What hides some of a part of a drawing that lies in the box `ink` of the page. */
+  /** What hides some of a part of a drawing that lies in the box `ink` of the page. "none" where it hides all. */
   #partVeil(
     { clips = [], mask }: Pick<RawShape, "clips" | "mask">,
     ink: Rect,
     raw: RawBox,
-  ): Around | undefined {
+  ): Around | "none" | undefined {
     const [left, top, width, height] = raw.box;
     if (clips.includes("strange")) this.#odd("a clip path");
     if (mask === "strange") this.#odd("a mask");
     else if (mask) {
       const light = this.#light(mask, raw);
+      if (light === "none") return light;
       if (light && clips.length > 0) this.#odd("a clip path");
       if (light) return { by: mask.key, box: raw.box, mask: light };
     }
@@ -1311,8 +1313,8 @@ export class Drafter {
     return { by: JSON.stringify(clips), box: raw.box, mask: all };
   }
 
-  /** A mask that is a drawing. Nothing when it lets through all there is. */
-  #light({ key, kids }: RawMask, raw: RawBox): ArtDraft | undefined {
+  /** A mask that is a drawing. Nothing when it lets through all there is, "none" when there is nothing in it. */
+  #light({ key, kids }: RawMask, raw: RawBox): ArtDraft | "none" | undefined {
     const [draft] = this.#art(
       { is: "box", key: raw.key, tag: "svg", box: raw.box, kids },
       {
@@ -1320,7 +1322,7 @@ export class Drafter {
         opacity: 1,
       },
     );
-    if (draft?.is !== "art") return undefined;
+    if (draft?.is !== "art") return "none";
     const isLight = (part: ArtDraft["parts"][number]) =>
       "kind" in part &&
       !part.stroke &&

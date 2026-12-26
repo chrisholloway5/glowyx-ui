@@ -691,6 +691,12 @@ describe("a drawing", () => {
     // One that is light all over hides nothing.
     const open = await drawn((from) => line(from, { mask: { key: "1", kids: [all(from)] } }));
     expect(open.drawing.children[0]?.kind).toBe("vector");
+    // And one with nothing in it hides all, as an empty pie does.
+    const shut = await drawn((from) => [
+      ...line(from, { mask: { key: "1", kids: [] } }),
+      from.shape("M0 0L20 0", [10, 10], ink),
+    ]);
+    expect(shut.drawing.children).toHaveLength(1);
   });
 
   it("has its words cut like its shapes", async () => {
