@@ -85,6 +85,10 @@
       "types": "./dist/components/ui/app-store-button.d.ts",
       "default": "./dist/components/ui/app-store-button.js"
     },
+    "./arc-diagram": {
+      "types": "./dist/components/charts/arc-diagram.d.ts",
+      "default": "./dist/components/charts/arc-diagram.js"
+    },
     "./area-chart": {
       "types": "./dist/components/charts/area-chart.d.ts",
       "default": "./dist/components/charts/area-chart.js"
@@ -1476,6 +1480,10 @@
     "./question-flow": {
       "types": "./dist/components/ui/question-flow.d.ts",
       "default": "./dist/components/ui/question-flow.js"
+    },
+    "./radar-chart": {
+      "types": "./dist/components/charts/radar-chart.d.ts",
+      "default": "./dist/components/charts/radar-chart.js"
     },
     "./radial-bar-chart": {
       "types": "./dist/components/charts/radial-bar-chart.d.ts",

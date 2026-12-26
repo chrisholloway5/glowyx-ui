@@ -22,6 +22,10 @@ import animatedWeatherItem from "../content/items/animated-weather.ts";
 import answerCallsItem from "../content/items/answer-calls.ts";
 import appShellItem from "../content/items/app-shell.ts";
 import appStoreButtonItem from "../content/items/app-store-button.ts";
+import arcDiagramItem from "../content/items/arc-diagram.ts";
+import arcDiagramLayoutItem from "../content/items/arc-diagram-layout.ts";
+import arcDiagramLooksItem from "../content/items/arc-diagram-looks.ts";
+import arcDiagramTextItem from "../content/items/arc-diagram-text.ts";
 import arcPathItem from "../content/items/arc-path.ts";
 import areaChartItem from "../content/items/area-chart.ts";
 import articleDataItem from "../content/items/article-data.ts";
@@ -38,6 +42,8 @@ import avatarItem from "../content/items/avatar.ts";
 import avatarExtrasItem from "../content/items/avatar-extras.ts";
 import avatarInitialsItem from "../content/items/avatar-initials.ts";
 import avatarUploadItem from "../content/items/avatar-upload.ts";
+import axisRangeItem from "../content/items/axis-range.ts";
+import axisRangeMathItem from "../content/items/axis-range-math.ts";
 import backToTopItem from "../content/items/back-to-top.ts";
 import backgroundFrameItem from "../content/items/background-frame.ts";
 import badgeItem from "../content/items/badge.ts";
@@ -661,6 +667,8 @@ import qrEncodeItem from "../content/items/qr-encode.ts";
 import quantityStepperItem from "../content/items/quantity-stepper.ts";
 import queryConditionsItem from "../content/items/query-conditions.ts";
 import questionFlowItem from "../content/items/question-flow.ts";
+import radarChartItem from "../content/items/radar-chart.ts";
+import radarChartLayoutItem from "../content/items/radar-chart-layout.ts";
 import radialBarChartItem from "../content/items/radial-bar-chart.ts";
 import radialBarRingsItem from "../content/items/radial-bar-rings.ts";
 import radioGroupItem from "../content/items/radio-group.ts";
@@ -1269,6 +1277,7 @@ export const items = listOf(
   toastItem,
   toastExtrasItem,
   undoToastItem,
+  arcDiagramItem,
   areaChartItem,
   barChartItem,
   barListItem,
@@ -1312,6 +1321,7 @@ export const items = listOf(
   pieChartItem,
   progressRingItem,
   pyramidDiagramItem,
+  radarChartItem,
   radialBarChartItem,
   rangeAreaChartItem,
   rangeBarChartItem,
@@ -1727,6 +1737,9 @@ export const items = listOf(
   addressFormatsItem,
   agentPlanTasksItem,
   answerCallsItem,
+  arcDiagramLayoutItem,
+  arcDiagramLooksItem,
+  arcDiagramTextItem,
   arcPathItem,
   articleDataItem,
   audioPeaksItem,
@@ -1734,6 +1747,8 @@ export const items = listOf(
   authProvidersItem,
   availabilityUtilsItem,
   avatarInitialsItem,
+  axisRangeItem,
+  axisRangeMathItem,
   backgroundFrameItem,
   barChartAdditionsItem,
   barRaceChartRanksItem,
@@ -1930,6 +1945,7 @@ export const items = listOf(
   qrCodeRefreshItem,
   qrEncodeItem,
   queryConditionsItem,
+  radarChartLayoutItem,
   radialBarRingsItem,
   rangeBarMathItem,
   readSpamTrapItem,

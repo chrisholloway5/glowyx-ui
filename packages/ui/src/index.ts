@@ -1,6 +1,11 @@
 // Written by `npm run sync` from the pieces' own files. Don't edit it.
 
 export {
+  ArcDiagram,
+  type ArcDiagramOwnProps,
+  type ArcDiagramProps,
+} from "./components/charts/arc-diagram.js";
+export {
   AreaChart,
   type AreaChartOwnProps,
   type AreaChartProps,
@@ -360,6 +365,12 @@ export {
   type PyramidDiagramOwnProps,
   type PyramidDiagramProps,
 } from "./components/charts/pyramid-diagram.js";
+export {
+  RadarChart,
+  type RadarChartOwnProps,
+  type RadarChartProps,
+  type RadarChartSeries,
+} from "./components/charts/radar-chart.js";
 export {
   RadialBarChart,
   type RadialBarChartOwnProps,
@@ -5132,6 +5143,7 @@ export {
 export { useWindowSize } from "./hooks/use-window-size.js";
 export type { AgentPlanTask, AgentPlanTaskStatus } from "./lib/agent-plan-tasks.js";
 export { answerCalls } from "./lib/answer-calls.js";
+export type { ArcDiagramText } from "./lib/arc-diagram-text.js";
 export { audioPeaks, resamplePeaks } from "./lib/audio-peaks.js";
 export {
   type AvailabilityRange,

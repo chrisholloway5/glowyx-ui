@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->421 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->102 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->423 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->102 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -18,7 +18,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Layout](#layout) (17) ·
 [Overlays](#overlays) (19) ·
 [Feedback](#feedback) (29) ·
-[Charts](#charts) (59) ·
+[Charts](#charts) (61) ·
 [Text effects](#text-effects) (9) ·
 [Background effects](#background-effects) (6) ·
 [Interactive effects](#interactive-effects) (23) ·
@@ -318,6 +318,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 | Name | What it is |
 |---|---|
+| [Arc Diagram](https://glowyx-ui.com/docs/components/arc-diagram/) | A row of names with arcs between those that belong together. |
 | [Area Chart](https://glowyx-ui.com/docs/components/area-chart/) | Shows how a total and its parts change over time, stacked, in shares or overlaid. |
 | [Bar Chart](https://glowyx-ui.com/docs/components/bar-chart/) | Bars that compare categories or periods, as columns or as ranked rows. |
 | [Bar List](https://glowyx-ui.com/docs/components/bar-list/) | A ranked list with a bar behind each name, for top pages, sources or countries. |
@@ -361,6 +362,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Pie Chart](https://glowyx-ui.com/docs/components/pie-chart/) | Two to six parts of a whole as slices, each with its name beside it. |
 | [Progress Ring](https://glowyx-ui.com/docs/components/progress-ring/) | One to four goals as rings that close, and go on past 100%. |
 | [Pyramid Diagram](https://glowyx-ui.com/docs/components/pyramid-diagram/) | Layers that build on each other, from a broad base to a narrow top. |
+| [Radar Chart](https://glowyx-ui.com/docs/components/radar-chart/) | Compares one to three profiles over the same five to eight qualities. |
 | [Radial Bar Chart](https://glowyx-ui.com/docs/components/radial-bar-chart/) | A few values as concentric arcs, each on its own track. |
 | [Range Area Chart](https://glowyx-ui.com/docs/components/range-area-chart/) | Shows a low and a high for each moment, such as temperatures or a forecast fan. |
 | [Range Bar Chart](https://glowyx-ui.com/docs/components/range-bar-chart/) | Bars that float between a start and an end, such as pay bands, shifts or the coldest and warmest of a month. |

@@ -176,10 +176,10 @@ export function AxisRange({
       const share = shareAt(point);
       const by = (share - now.share) * span;
       if (now.moves === undefined) {
-        const { clientX, clientY } = now.from.event;
-        const [x, y] = [point.event.clientX - clientX, point.event.clientY - clientY];
+        const [a, b] = [now.from.event, point.event];
+        const slipped = Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY) < SLIP;
         // At the end of the axis `by` stays 0, however far the pointer goes.
-        if (Math.hypot(x, y) < SLIP || by === 0) return;
+        if (slipped || by === 0) return;
         // Where two grips have met, the way it goes says which one is meant.
         const grip = now.near.length > 1 ? (by < 0 ? LOW : HIGH) : now.near[0];
         now.moves = grip ?? (now.onBar ? "bar" : "new");
@@ -253,7 +253,7 @@ export function AxisRange({
           key={grip}
           data-slot={`${slot}-grip`}
           className={cn(
-            "absolute flex size-6 items-center justify-center rounded-full",
+            "absolute flex size-6 items-center justify-center",
             vertical
               ? "start-0 -translate-y-1/2 cursor-ns-resize"
               : "top-0 -translate-x-1/2 cursor-ew-resize",

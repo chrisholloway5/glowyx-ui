@@ -2880,6 +2880,18 @@
       "registryDependencies": ["toast"]
     },
     {
+      "name": "arc-diagram",
+      "type": "registry:ui",
+      "title": "Arc Diagram",
+      "description": "A row of names with arcs between those that belong together.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/arc-diagram.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "area-chart",
       "type": "registry:ui",
       "title": "Area Chart",
@@ -3391,6 +3403,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/pyramid-diagram.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radar-chart",
+      "type": "registry:ui",
+      "title": "Radar Chart",
+      "description": "Compares one to three profiles over the same five to eight qualities.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/radar-chart.tsx",
           "type": "registry:ui"
         }
       ]
@@ -8997,6 +9021,42 @@
       ]
     },
     {
+      "name": "arc-diagram-layout",
+      "type": "registry:lib",
+      "title": "Arc Diagram Layout",
+      "description": "The order of an arc diagram's row, its arcs, and which names have room.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/arc-diagram-layout.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "arc-diagram-looks",
+      "type": "registry:lib",
+      "title": "Arc Diagram Looks",
+      "description": "The classes of an arc diagram in a row, below each other, or either by its width.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/arc-diagram-looks.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "arc-diagram-text",
+      "type": "registry:lib",
+      "title": "Arc Diagram Text",
+      "description": "What an arc diagram says of each name, and the words it writes itself.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/arc-diagram-text.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "arc-path",
       "type": "registry:lib",
       "title": "Arc Path",
@@ -9076,6 +9136,30 @@
       "files": [
         {
           "path": "packages/ui/src/lib/avatar-initials.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "axis-range",
+      "type": "registry:component",
+      "title": "Axis Range",
+      "description": "A low and a high grip on an axis that narrow what a chart shows.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/axis-range.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "axis-range-math",
+      "type": "registry:lib",
+      "title": "Axis Range Math",
+      "description": "Where the ends of a range on an axis can stand.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/axis-range-math.ts",
           "type": "registry:lib"
         }
       ]
@@ -11416,6 +11500,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/query-conditions.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "radar-chart-layout",
+      "type": "registry:lib",
+      "title": "Radar Chart Layout",
+      "description": "The scale of a radar chart, and the outlines through its values.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/radar-chart-layout.ts",
           "type": "registry:lib"
         }
       ]
