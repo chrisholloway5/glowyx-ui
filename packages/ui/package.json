@@ -1401,6 +1401,10 @@
       "types": "./dist/components/ui/message-editor.d.ts",
       "default": "./dist/components/ui/message-editor.js"
     },
+    "./message-form": {
+      "types": "./dist/components/ui/message-form.d.ts",
+      "default": "./dist/components/ui/message-form.js"
+    },
     "./meter": {
       "types": "./dist/components/ui/meter.d.ts",
       "default": "./dist/components/ui/meter.js"
@@ -1564,6 +1568,14 @@
     "./password-field": {
       "types": "./dist/components/ui/password-field.d.ts",
       "default": "./dist/components/ui/password-field.js"
+    },
+    "./password-strength": {
+      "types": "./dist/components/ui/password-strength.d.ts",
+      "default": "./dist/components/ui/password-strength.js"
+    },
+    "./password-strength-estimate": {
+      "types": "./dist/lib/password-strength-estimate.d.ts",
+      "default": "./dist/lib/password-strength-estimate.js"
     },
     "./path-pulse": {
       "types": "./dist/lib/path-pulse.d.ts",
@@ -2108,6 +2120,10 @@
     "./signature-pad": {
       "types": "./dist/components/ui/signature-pad.d.ts",
       "default": "./dist/components/ui/signature-pad.js"
+    },
+    "./signup-form": {
+      "types": "./dist/components/ui/signup-form.d.ts",
+      "default": "./dist/components/ui/signup-form.js"
     },
     "./site-footer": {
       "types": "./dist/components/ui/site-footer.d.ts",

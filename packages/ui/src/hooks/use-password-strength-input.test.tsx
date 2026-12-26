@@ -7,7 +7,7 @@ import { PasswordField } from "../components/ui/password-field.js";
 import { usePasswordStrengthInput } from "./use-password-strength-input.js";
 
 /** Shows what it reads, and how often it was drawn. */
-function Reader({ value }: { value?: string }) {
+function Reader({ value }: { value?: string | undefined }) {
   const ref = useRef<HTMLDivElement>(null);
   const { password, field } = usePasswordStrengthInput(ref, value);
   return (

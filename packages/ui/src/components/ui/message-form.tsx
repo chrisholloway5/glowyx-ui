@@ -52,7 +52,7 @@ export interface MessageFormValues {
   topic?: string | undefined;
   message?: string | undefined;
   /** The files as the form sends them: files, or the texts that a control of your own has for them. */
-  files?: unknown;
+  files?: unknown | undefined;
   /** Fields of your own. */
   [name: string]: unknown;
 }
@@ -377,7 +377,7 @@ export interface MessageFormFieldsOwnProps {
    */
   fields?: readonly (MessageFormFieldName | MessageFormField)[] | undefined;
   /** What the field `"topic"` offers. */
-  topics?: MessageFormField["options"];
+  topics?: MessageFormField["options"] | undefined;
   /** The most characters of the message. Longer ones can be typed, and aren't sent. Default `4000`. */
   maxMessage?: number | undefined;
   /** What the fields hold, by their names, when you keep it yourself. */
@@ -725,7 +725,7 @@ export const MessageFormFields = forwardRef<HTMLElement, MessageFormFieldsProps>
       "div",
       "message-form-fields",
       // relative holds what only a screen reader reads, or it would escape a box that scrolls.
-      "relative min-w-0 [--message-form-gap:var(--glowyx-form-gap,--spacing(5))] empty:hidden",
+      "relative min-w-0 [--message-form-gap:var(--glowyx-form-gap,var(--glowyx-gap-group,--spacing(6)))] empty:hidden",
       {
         ...props,
         children: wide ? (
@@ -871,7 +871,7 @@ export interface MessageFormOwnProps extends MessageFormFieldsOwnProps {
   /** More in the answer, such as the text that was sent. */
   sentDetails?: ReactNode | ((values: MessageFormValues) => ReactNode) | undefined;
   /** The level of the answer's title as a heading. Default `2`. */
-  headingLevel?: MessageFormSentOwnProps["headingLevel"];
+  headingLevel?: MessageFormSentOwnProps["headingLevel"] | undefined;
   /** Stands between the fields and the button, such as more fields. */
   children?: ReactNode | undefined;
 }
@@ -1064,7 +1064,7 @@ export const MessageForm = forwardRef<HTMLFormElement, MessageFormProps>(functio
       <div
         ref={body}
         data-slot="message-form-body"
-        className="col-start-1 row-start-1 flex min-w-0 flex-col gap-(--glowyx-form-gap,--spacing(5))"
+        className="col-start-1 row-start-1 flex min-w-0 flex-col gap-(--glowyx-form-gap,var(--glowyx-gap-group,--spacing(6)))"
         // It keeps its place under the answer, so that nothing below it jumps.
         style={isDone ? { visibility: "hidden", opacity: 0 } : undefined}
       >

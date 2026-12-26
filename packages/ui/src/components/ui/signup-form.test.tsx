@@ -54,7 +54,7 @@ describe("SignupForm", () => {
   });
 
   it("sends the address once and without the spaces around it", async () => {
-    const answer = later<SignupFormAnswer>();
+    const answer = later<SignupFormAnswer | undefined>();
     const onSubscribe = vi.fn(() => answer.promise);
     render(<SignupForm onSubscribe={onSubscribe} />);
     await userEvent.type(field(), "  ines+news@example.berlin {Enter}{Enter}");

@@ -472,6 +472,18 @@
       ]
     },
     {
+      "name": "message-form",
+      "type": "registry:ui",
+      "title": "Message Form",
+      "description": "A contact form with its errors, its sending and its answer already thought through.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/message-form.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "multi-select",
       "type": "registry:ui",
       "title": "Multi Select",
@@ -780,6 +792,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/signature-pad.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "signup-form",
+      "type": "registry:ui",
+      "title": "Signup Form",
+      "description": "One email field and one button for newsletters, with an answer that helps.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/signup-form.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3330,6 +3354,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/locked-content.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "password-strength",
+      "type": "registry:ui",
+      "title": "Password Strength",
+      "description": "Shows how good a new password is and what would make it better.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/password-strength.tsx",
           "type": "registry:ui"
         }
       ]
@@ -12726,6 +12762,18 @@
       ]
     },
     {
+      "name": "message-form-mail",
+      "type": "registry:lib",
+      "title": "Message Form Mail",
+      "description": "Writes what was typed into a form into the address of a prepared email.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/message-form-mail.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "money",
       "type": "registry:lib",
       "title": "Money",
@@ -12962,6 +13010,30 @@
         {
           "path": "packages/ui/src/lib/passkey-json.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "password-strength-estimate",
+      "type": "registry:lib",
+      "title": "Password Strength Estimate",
+      "description": "Tells how hard a password is to guess, in a browser or on a server.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/password-strength-estimate.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-password-strength-input",
+      "type": "registry:hook",
+      "title": "Password Strength Input",
+      "description": "Reads the password from the input that shares a Field with a Password Strength.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-password-strength-input.ts",
+          "type": "registry:hook"
         }
       ]
     },

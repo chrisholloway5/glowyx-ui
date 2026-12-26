@@ -639,6 +639,8 @@ import menubarItem from "../content/items/menubar.ts";
 import mergeClassNameItem from "../content/items/merge-class-name.ts";
 import messageItem from "../content/items/message.ts";
 import messageEditorItem from "../content/items/message-editor.ts";
+import messageFormItem from "../content/items/message-form.ts";
+import messageFormMailItem from "../content/items/message-form-mail.ts";
 import meterItem from "../content/items/meter.ts";
 import microphonePickerItem from "../content/items/microphone-picker.ts";
 import mirrorBarChartItem from "../content/items/mirror-bar-chart.ts";
@@ -694,6 +696,8 @@ import particlesItem from "../content/items/particles.ts";
 import partitionLayoutItem from "../content/items/partition-layout.ts";
 import passkeyJsonItem from "../content/items/passkey-json.ts";
 import passwordFieldItem from "../content/items/password-field.ts";
+import passwordStrengthItem from "../content/items/password-strength.ts";
+import passwordStrengthEstimateItem from "../content/items/password-strength-estimate.ts";
 import pathPulseItem from "../content/items/path-pulse.ts";
 import pauseMotionItem from "../content/items/pause-motion.ts";
 import payButtonItem from "../content/items/pay-button.ts";
@@ -880,6 +884,7 @@ import sidenoteItem from "../content/items/sidenote.ts";
 import signatureInkItem from "../content/items/signature-ink.ts";
 import signaturePadItem from "../content/items/signature-pad.ts";
 import signaturePictureItem from "../content/items/signature-picture.ts";
+import signupFormItem from "../content/items/signup-form.ts";
 import siteFooterItem from "../content/items/site-footer.ts";
 import siteFooterColumnsItem from "../content/items/site-footer-columns.ts";
 import sitePageItem from "../content/items/site-page.ts";
@@ -1109,6 +1114,7 @@ import usePageVisibleItem from "../content/items/use-page-visible.ts";
 import usePanZoomItem from "../content/items/use-pan-zoom.ts";
 import usePartItem from "../content/items/use-part.ts";
 import usePasskeyItem from "../content/items/use-passkey.ts";
+import usePasswordStrengthInputItem from "../content/items/use-password-strength-input.ts";
 import usePointerDragItem from "../content/items/use-pointer-drag.ts";
 import usePointerFollowItem from "../content/items/use-pointer-follow.ts";
 import usePreviousItem from "../content/items/use-previous.ts";
@@ -1237,6 +1243,7 @@ export const items = listOf(
   maskedInputItem,
   mentionTextItem,
   mentionsInputItem,
+  messageFormItem,
   multiSelectItem,
   nativeSelectItem,
   numberFieldItem,
@@ -1263,6 +1270,7 @@ export const items = listOf(
   selectItem,
   settingsListItem,
   signaturePadItem,
+  signupFormItem,
   sliderItem,
   sliderScaleItem,
   spamTrapItem,
@@ -1475,6 +1483,7 @@ export const items = listOf(
   loadStateItem,
   loadingOverlayItem,
   lockedContentItem,
+  passwordStrengthItem,
   permissionPromptItem,
   presenceItem,
   processStepsItem,
@@ -2204,6 +2213,7 @@ export const items = listOf(
   mediaTimeItem,
   mentionsInputTextItem,
   mergeClassNameItem,
+  messageFormMailItem,
   moneyItem,
   multiSelectItemsItem,
   navCollapsedItem,
@@ -2224,6 +2234,8 @@ export const items = listOf(
   particleFieldItem,
   partitionLayoutItem,
   passkeyJsonItem,
+  passwordStrengthEstimateItem,
+  usePasswordStrengthInputItem,
   pathPulseItem,
   pdfSourceItem,
   periodStepperPickerItem,

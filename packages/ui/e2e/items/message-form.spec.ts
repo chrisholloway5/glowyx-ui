@@ -44,7 +44,7 @@ test(
   },
 );
 
-test("the space between two rows is 20px, however the fields are laid out", async ({ page }) => {
+test("the space between two rows is 24px, however the fields are laid out", async ({ page }) => {
   for (const [scene, before] of [
     ["Basic", "Name"],
     ["Stacked", "Email address"],
@@ -52,7 +52,7 @@ test("the space between two rows is 20px, however the fields are laid out", asyn
     await open(page, scene);
     const label = page.locator("[data-slot=field-label]", { hasText: "Message" });
     const gap = (await box(label)).y - (await box(field(page, before))).bottom;
-    expect(gap, scene).toBeCloseTo(20, 0);
+    expect(gap, scene).toBeCloseTo(24, 0);
   }
 });
 

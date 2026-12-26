@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->517 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->520 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -10,14 +10,14 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 <!-- sync:contents -->
 
-[Forms and inputs](#forms-and-inputs) (77) ·
+[Forms and inputs](#forms-and-inputs) (79) ·
 [Dates and times](#dates-and-times) (35) ·
 [Data display](#data-display) (43) ·
 [Media](#media) (27) ·
 [Navigation](#navigation) (34) ·
 [Layout](#layout) (19) ·
 [Overlays](#overlays) (22) ·
-[Feedback](#feedback) (39) ·
+[Feedback](#feedback) (40) ·
 [Charts](#charts) (68) ·
 [Text effects](#text-effects) (11) ·
 [Background effects](#background-effects) (7) ·
@@ -79,6 +79,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Masked Input](https://glowyx-ui.com/docs/components/masked-input/) | Shapes a number with a fixed pattern while it is typed: IBAN, tax or licence number. |
 | [Mention Text](https://glowyx-ui.com/docs/components/mention-text/) | Shows a stored text with its mentions as names or links, on a server too. |
 | [Mentions Input](https://glowyx-ui.com/docs/components/mentions-input/) | A text area that suggests people, topics or commands after @, # or /. |
+| [Message Form](https://glowyx-ui.com/docs/components/message-form/) | A contact form with its errors, its sending and its answer already thought through. |
 | [Multi Select](https://glowyx-ui.com/docs/components/multi-select/) | Chooses several options from a list and shows them as chips in the field. |
 | [Native Select](https://glowyx-ui.com/docs/components/native-select/) | The browser's own select in our look: light, and at its best on phones. |
 | [Number Field](https://glowyx-ui.com/docs/components/number-field/) | A number input with minus and plus buttons, limits and formatting. |
@@ -105,6 +106,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Select](https://glowyx-ui.com/docs/components/select/) | Pick one option, or several, from a list that opens from a button. |
 | [Settings List](https://glowyx-ui.com/docs/components/settings-list/) | Rows of settings, each with its label at one side and its control at the other, for preferences and account pages. |
 | [Signature Pad](https://glowyx-ui.com/docs/components/signature-pad/) | Signs by finger, pen or mouse, or by typing a name, and gives a clean picture. |
+| [Signup Form](https://glowyx-ui.com/docs/components/signup-form/) | One email field and one button for newsletters, with an answer that helps. |
 | [Slider](https://glowyx-ui.com/docs/components/slider/) | Pick a value or a range by dragging or with the arrow keys. |
 | [Slider Scale](https://glowyx-ui.com/docs/components/slider-scale/) | Adds marks, labels, a value bubble and a number field to a slider. |
 | [Spam Trap](https://glowyx-ui.com/docs/components/spam-trap/) | Keeps simple robots out of a form without a puzzle for people. |
@@ -352,6 +354,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Load State](https://glowyx-ui.com/docs/components/load-state/) | Switches a region between loading, content, empty and failed, and says so once. |
 | [Loading Overlay](https://glowyx-ui.com/docs/components/loading-overlay/) | Covers one part of a page while it works, and keeps clicks and keys out. |
 | [Locked Content](https://glowyx-ui.com/docs/components/locked-content/) | Shows that something is there but needs a sign-in, a plan or a right to be used. |
+| [Password Strength](https://glowyx-ui.com/docs/components/password-strength/) | Shows how good a new password is and what would make it better. |
 | [Permission Prompt](https://glowyx-ui.com/docs/components/permission-prompt/) | Explains why before the browser asks for camera, place or notifications. |
 | [Presence](https://glowyx-ui.com/docs/components/presence/) | Whether somebody is there: online, away, busy or gone, on an avatar or in text. |
 | [Process Steps](https://glowyx-ui.com/docs/components/process-steps/) | Follows a job that runs in steps: what is done, what runs, what failed. |

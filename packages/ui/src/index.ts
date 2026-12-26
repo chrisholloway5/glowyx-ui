@@ -3310,6 +3310,29 @@ export {
   type MessageEditorProps,
 } from "./components/ui/message-editor.js";
 export {
+  MessageForm,
+  type MessageFormAnswer,
+  type MessageFormControlProps,
+  type MessageFormField,
+  type MessageFormFieldName,
+  MessageFormFields,
+  type MessageFormFieldsOwnProps,
+  type MessageFormFieldsProps,
+  type MessageFormLabels,
+  type MessageFormOwnProps,
+  type MessageFormProps,
+  type MessageFormSend,
+  MessageFormSent,
+  type MessageFormSentOwnProps,
+  type MessageFormSentProps,
+  type MessageFormState,
+  type MessageFormStatus,
+  type MessageFormValues,
+  type UseMessageFormOptions,
+  type UseMessageFormReturn,
+  useMessageForm,
+} from "./components/ui/message-form.js";
+export {
   Meter,
   MeterLabel,
   type MeterLabelProps,
@@ -3729,6 +3752,18 @@ export {
   type PasswordFieldProps,
   type PasswordFieldRevealedDetails,
 } from "./components/ui/password-field.js";
+export {
+  PasswordStrength,
+  type PasswordStrengthLabels,
+  PasswordStrengthMeter,
+  type PasswordStrengthMeterOwnProps,
+  type PasswordStrengthMeterProps,
+  type PasswordStrengthOwnProps,
+  type PasswordStrengthProps,
+  PasswordStrengthRules,
+  type PasswordStrengthRulesOwnProps,
+  type PasswordStrengthRulesProps,
+} from "./components/ui/password-strength.js";
 export {
   type PayAnswer,
   PayButton,
@@ -4894,6 +4929,26 @@ export {
   SignaturePadUpload,
   type SignaturePadUploadProps,
 } from "./components/ui/signature-pad.js";
+export {
+  SignupForm,
+  type SignupFormAnswer,
+  SignupFormDone,
+  type SignupFormDoneOwnProps,
+  type SignupFormDoneProps,
+  type SignupFormLabels,
+  SignupFormNote,
+  type SignupFormNoteOwnProps,
+  type SignupFormNoteProps,
+  type SignupFormOwnProps,
+  type SignupFormProps,
+  type SignupFormState,
+  type SignupFormStatus,
+  type SignupFormSubscribe,
+  type SignupFormValues,
+  type UseSignupFormOptions,
+  type UseSignupFormReturn,
+  useSignupForm,
+} from "./components/ui/signup-form.js";
 export {
   SiteFooter,
   SiteFooterBar,
@@ -6809,6 +6864,17 @@ export {
   paginationRange,
 } from "./lib/pagination-range.js";
 export { type PartialJson, type PartialJsonValue, parsePartialJson } from "./lib/partial-json.js";
+export {
+  estimatePassword,
+  type PasswordEstimate,
+  type PasswordEstimator,
+  type PasswordPolicy,
+  type PasswordRuleOptions,
+  type PasswordScore,
+  type PasswordStrengthRule,
+  type PasswordWeakness,
+  passwordRule,
+} from "./lib/password-strength-estimate.js";
 export { pathMask, pulseAxis, pulseCss } from "./lib/path-pulse.js";
 export {
   createPdfSource,
