@@ -185,3 +185,35 @@ test("a deleted conversation comes back with Undo, for as long as one likes", as
   await expect(page.locator("body")).not.toBeFocused();
   await expect(talk(page)).toContainText("You stopped this answer");
 });
+
+test("the keyboard keeps its place when what was pressed goes away", async ({ page }) => {
+  await openPiece(page, show, { props: { sample, previews: {} } });
+  const button = (name: string) => page.getByRole("button", { name });
+  const inTalk = () =>
+    talk(page).evaluate(
+      (log) => log !== document.activeElement && log.contains(document.activeElement),
+    );
+  await box(page).fill("First?");
+  await box(page).press("Enter");
+  await button("Answer once more").press("Enter");
+  await expect(box(page)).toBeFocused();
+  await expect(talk(page)).toContainText("2 / 2");
+  await expect(box(page)).toBeFocused();
+
+  // Both arrows change what is around them, and stay where they are.
+  await button("The answer before").press("Enter");
+  await expect(talk(page)).toContainText("1 / 2");
+  expect(await inTalk()).toBe(true);
+  await button("The next answer").press("Enter");
+  await expect(talk(page)).toContainText("2 / 2");
+  expect(await inTalk()).toBe(true);
+
+  await button("Change the question").press("Enter");
+  await page.getByRole("textbox", { name: "Change the question" }).fill("Second?");
+  await page.keyboard.press("Enter");
+  await expect(button("Copy the answer")).toBeVisible();
+  await expect(page.locator("body")).not.toBeFocused();
+  await button("The way you asked it before").press("Enter");
+  await expect(talk(page)).toContainText("First?");
+  expect(await inTalk()).toBe(true);
+});

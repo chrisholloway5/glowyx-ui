@@ -38,7 +38,7 @@ import {
   useKeyboardInset,
 } from "glowyx-ui";
 import { ListTreeIcon, SquarePenIcon, Trash2Icon, XIcon } from "lucide-react";
-import { type ComponentProps, type ReactNode, useId, useRef, useState } from "react";
+import { type ComponentProps, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { columns, type Feedback, type Rating, TurnView, wordsIn } from "./ai-chat-answer";
 import {
   type Labels,
@@ -156,6 +156,14 @@ function Page({
   const boxId = useId();
   const { ref: keyboard } = useKeyboardInset();
   const isBusy = status === "submitted" || status === "streaming";
+
+  // What was pressed to ask is often gone by now, and the focus with it. Then it goes to where the next question is
+  // written, but not where that would open a keyboard over the answer.
+  useEffect(() => {
+    const { activeElement } = document;
+    const isLost = !activeElement || activeElement === document.body;
+    if (isBusy && isLost && matchMedia("(any-pointer: fine)").matches) box.current?.focus();
+  }, [isBusy]);
 
   const [shown, setShown] = useState(() => ({ id: chatId, visit: 0, known: idsOf(messages) }));
   if (shown.id !== chatId) {
@@ -505,7 +513,8 @@ function Turns({
 
   return messages.map((turn, at) => (
     <TurnView
-      key={turn.id}
+      // All versions of a turn are one, so that the arrow between them keeps the focus. A new one is another.
+      key={turn.version ? `${messages[at - 1]?.id}/${turn.version.count}` : turn.id}
       send={send}
       resume={resume}
       retry={retry}
