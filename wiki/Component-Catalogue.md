@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->481 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->482 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -21,7 +21,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Charts](#charts) (68) ·
 [Text effects](#text-effects) (9) ·
 [Background effects](#background-effects) (7) ·
-[Interactive effects](#interactive-effects) (25) ·
+[Interactive effects](#interactive-effects) (26) ·
 [Animated icons](#animated-icons) (20) ·
 [Chat and AI](#chat-and-ai) (25) ·
 [Commerce](#commerce) (36) ·
@@ -473,6 +473,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Marquee](https://glowyx-ui.com/docs/components/marquee/) | A row or a column of logos, quotes or links that scrolls without end. |
 | [Orbit](https://glowyx-ui.com/docs/components/orbit/) | Icons or pictures that circle round something in the middle. |
 | [Press Ripple](https://glowyx-ui.com/docs/components/press-ripple/) | A soft wave of light from the point where something is pressed. |
+| [Preview List](https://glowyx-ui.com/docs/components/preview-list/) | A list of links that shows a picture of each one as you go through it. |
 | [Pulse Ring](https://glowyx-ui.com/docs/components/pulse-ring/) | Rings that spread from a small thing people should notice. |
 | [Scroll Scene](https://glowyx-ui.com/docs/components/scroll-scene/) | Holds a stage on the screen while scrolling moves what is on it. |
 | [Scroll Stage](https://glowyx-ui.com/docs/components/scroll-stage/) | A screen or video that rises, straightens or grows to full width on scroll. |

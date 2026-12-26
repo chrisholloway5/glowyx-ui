@@ -146,7 +146,7 @@ export default {
     stage: "wide",
     controls: {
       PreviewList: {
-        ratio: { presets: { photo: "4 / 3", square: "1", film: "16 / 9", portrait: "3 / 4" } },
+        ratio: false,
         width: { range: [160, 480, 20] },
       },
     },

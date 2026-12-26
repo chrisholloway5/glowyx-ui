@@ -1565,6 +1565,10 @@
       "types": "./dist/components/ui/preview-card.d.ts",
       "default": "./dist/components/ui/preview-card.js"
     },
+    "./preview-list": {
+      "types": "./dist/components/effects/preview-list.d.ts",
+      "default": "./dist/components/effects/preview-list.js"
+    },
     "./previous-next": {
       "types": "./dist/components/ui/previous-next.d.ts",
       "default": "./dist/components/ui/previous-next.js"

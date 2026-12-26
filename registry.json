@@ -4560,6 +4560,18 @@
       ]
     },
     {
+      "name": "preview-list",
+      "type": "registry:ui",
+      "title": "Preview List",
+      "description": "A list of links that shows a picture of each one as you go through it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/preview-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "pulse-ring",
       "type": "registry:ui",
       "title": "Pulse Ring",

@@ -279,6 +279,7 @@ export const drawings = {
   "popover-layout": () => import("../variants/popover-layout.tsx"),
   "preference-matrix": () => import("../variants/preference-matrix.tsx"),
   presence: () => import("../variants/presence.tsx"),
+  "preview-list": () => import("../variants/preview-list.tsx"),
   "previous-next": () => import("../variants/previous-next.tsx"),
   price: () => import("../variants/price.tsx"),
   "price-tiers": () => import("../variants/price-tiers.tsx"),

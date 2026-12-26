@@ -6520,6 +6520,18 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
   ],
+  "preview-list": [
+    "components/effects/preview-list",
+    "hooks/use-attach",
+    "hooks/use-in-view",
+    "hooks/use-isomorphic-layout-effect",
+    "hooks/use-merged-refs",
+    "hooks/use-part",
+    "hooks/use-pointer-follow",
+    "hooks/use-reduced-motion",
+    "hooks/use-stable-callback",
+    "lib/effect-numbers",
+  ],
   "previous-next": [
     "components/ui/previous-next",
     "hooks/use-attach",

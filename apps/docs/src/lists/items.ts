@@ -702,6 +702,7 @@ import presetShadowItem from "../content/items/preset-shadow.ts";
 import presetTextItem from "../content/items/preset-text.ts";
 import pressRippleItem from "../content/items/press-ripple.ts";
 import previewCardItem from "../content/items/preview-card.ts";
+import previewListItem from "../content/items/preview-list.ts";
 import previousNextItem from "../content/items/previous-next.ts";
 import priceItem from "../content/items/price.ts";
 import priceTiersItem from "../content/items/price-tiers.ts";
@@ -1518,6 +1519,7 @@ export const items = listOf(
   marqueeItem,
   orbitItem,
   pressRippleItem,
+  previewListItem,
   pulseRingItem,
   scrollSceneItem,
   scrollStageItem,
