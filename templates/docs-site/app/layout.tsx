@@ -7,6 +7,7 @@ import {
 } from "glowyx-ui";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { LightOnPaper } from "@/components/light-on-paper";
 import { RouterLinks } from "@/components/router-links";
 import { SiteEnd } from "@/components/site-end";
 import { SiteHeader } from "@/components/site-header";
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
           <SiteEnd />
           <RouterLinks />
+          <LightOnPaper />
         </ThemeProvider>
       </body>
     </html>
