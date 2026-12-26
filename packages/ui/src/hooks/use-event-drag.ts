@@ -73,6 +73,11 @@ export interface EventDropDetails<Data = unknown> {
   slot: EventSlot;
   /** The event as it is now. Not there for a new one. */
   from: CalendarEvent<Data> | undefined;
+  /**
+   * What has its time by now: your events, and those that are being saved once more in their new place.
+   * Nobody knows yet which of the two it will be, so nothing else should get either.
+   */
+  events: readonly CalendarEvent<Data>[];
 }
 
 export interface EventCommitDetails<Reason extends EventDragReason = EventDragReason> {
@@ -354,6 +359,9 @@ function swallowClick(view: Window, isUp: boolean): void {
 const isPromise = (value: unknown): value is PromiseLike<unknown> =>
   typeof (value as PromiseLike<unknown> | null)?.then === "function";
 
+/** A moment that says where in the world its hours are counted: only such a one can be in the second of two equal hours. */
+const isZoned = (text: string) => /(?:Z|[+-]\d\d:\d\d)$/i.test(text);
+
 /**
  * Lets people move, stretch and draw the events of a calendar: with a mouse, a pen, a finger that
  * rests for a moment, or the keyboard. You draw the grid and the events and keep the data. The hook
@@ -410,6 +418,23 @@ export function useEventDrag<Data = unknown>(
 
   // ---- One run, from taking hold to letting go.
 
+  /** Whether it can be where it is now. Asked at each step, and again when others change or it is let go. */
+  const ask = (now: Run<Data>, event: CalendarEvent<Data>, slot: EventSlot): boolean => {
+    const { reason, from } = now.subject;
+    const all = [...events, ...waiting.map((other) => other.event)];
+    const answer = options.canDrop?.(event, { reason, slot, from, events: all }) ?? true;
+    now.why = typeof answer === "string" ? answer : undefined;
+    return answer === true;
+  };
+  /** Somebody else may have been quicker. Says whether the answer is still the same. */
+  const askAgain = (now: Run<Data>): boolean => {
+    if (!now.result || !now.spot) return true;
+    const allowed = ask(now, now.result.event, now.spot.slot);
+    if (allowed === now.result.allowed) return true;
+    now.result = { ...now.result, allowed };
+    return false;
+  };
+
   /** Shows the subject at another place. Says whether anything has changed. */
   const show = (now: Run<Data>, spot: EventSpot, change: EventChange | null): boolean => {
     const { subject, result: last } = now;
@@ -430,9 +455,8 @@ export function useEventDrag<Data = unknown>(
       ...(item && { tone: item.tone, data: item.data }),
     };
     const event = { ...base, ...change };
-    const answer = options.canDrop?.(event, { reason, slot: spot.slot, from }) ?? true;
-    now.why = typeof answer === "string" ? answer : undefined;
-    now.result = { event, from, reason, allowed: answer === true, pending: false };
+    const allowed = ask(now, event, spot.slot);
+    now.result = { event, from, reason, allowed, pending: false };
     setPreview(now.result);
     return true;
   };
@@ -457,7 +481,9 @@ export function useEventDrag<Data = unknown>(
     if (!from || event.resourceId !== from.resourceId) return false;
     const [a, b] = [event, from].map((it) => {
       const { startDate, startMinute, minutes, allDay } = eventSpan(it, timeZone);
-      return `${startDate} ${startMinute} ${minutes} ${allDay}`;
+      // In the night in which the clocks go back, 02:00 comes twice.
+      const moment = isZoned(it.start) ? Date.parse(it.start) : "";
+      return `${startDate} ${startMinute} ${minutes} ${allDay} ${moment}`;
     });
     return a === b;
   };
@@ -465,6 +491,7 @@ export function useEventDrag<Data = unknown>(
   const drop = (cause: Event) => {
     const now = run.current;
     if (!now) return;
+    if (!askAgain(now)) setPreview(now.result);
     const { result, subject } = now;
     if (!result || isUnchanged(result)) {
       cancel(!now.byKeys);
@@ -709,7 +736,10 @@ export function useEventDrag<Data = unknown>(
     const way = isRtl(grid) ? rtl : ltr;
     const { event } = now.result;
     const slots = slotsNow();
-    const next = isStretch ? now.spot : stepSpot(slots, now.spot, way, snap);
+    const { allDay } = eventSpan(event, timeZone);
+    const next = isStretch
+      ? now.spot
+      : stepSpot(slots, now.spot, way, allDay ? 1440 : snap, isZoned(event.start));
     const change =
       next &&
       (isStretch
@@ -800,6 +830,10 @@ export function useEventDrag<Data = unknown>(
     if (isNew) element?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
     if (!now && waiting.length === 0) held.current = null;
   });
+
+  useIsomorphicLayoutEffect(() => {
+    if (run.current && !askAgain(run.current)) setPreview(run.current.result);
+  }, [events]);
 
   // Somebody else took the event away.
   const lost = preview?.from && !events.some(({ id }) => id === preview.from?.id);

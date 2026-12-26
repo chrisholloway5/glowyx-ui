@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
@@ -336,6 +336,68 @@ describe("the events", () => {
     render(<Frame events={[lunch, { ...lunch, start: "2026-12-31T11:00:00Z" }]} />);
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('have the id "lunch"'));
     warn.mockRestore();
+  });
+});
+
+describe("canDrop", () => {
+  const later = { start: "2026-12-26T11:00:00Z", end: "2026-12-26T12:00:00Z" };
+  const details = { reason: "move", event: new Event("pointerup"), revert: vi.fn() } as const;
+  /** What the app is told of what has its time by now. */
+  const booked = (canDrop: ReturnType<typeof vi.fn>) => {
+    const slot = { date: "2026-12-26" };
+    calendar.dragOptions.canDrop?.(lunch, { reason: "move", slot, from: lunch, events: [] });
+    const told = canDrop.mock.lastCall?.[1].events as CalendarEvent[];
+    return told.map(({ id, start }) => `${id} ${start.slice(8, 10)}`);
+  };
+
+  it("hears of every event, also of those in a calendar that is off", () => {
+    const canDrop = vi.fn(() => true);
+    render(<Frame {...{ canDrop }} onEventChange={vi.fn()} defaultHiddenCalendars={["work"]} />);
+    expect(booked(canDrop)).toEqual(["lunch 24", "holiday 25"]);
+  });
+
+  it("hears of one that is being saved in both places, until that is over", async () => {
+    const canDrop = vi.fn(() => true);
+    let end = (_: "resolve" | "reject") => {};
+    const onEventChange = () =>
+      new Promise<void>((resolve, reject) => {
+        end = (how) => (how === "resolve" ? resolve() : reject(new Error("Taken")));
+      });
+    render(<Frame {...{ canDrop, onEventChange }} />);
+    const save = () => calendar.dragOptions.onCommit?.(lunch, later, details) as Promise<void>;
+    const all = ["lunch 24", "holiday 25"];
+    save();
+    expect(booked(canDrop)).toEqual([...all, "lunch 26"]);
+    await act(async () => end("resolve"));
+    expect(booked(canDrop)).toEqual(all);
+    const second = save();
+    end("reject");
+    // Whoever has asked for it still hears of the error.
+    await expect(second).rejects.toThrow("Taken");
+    expect(booked(canDrop)).toEqual(all);
+  });
+
+  it("frees the place when the app takes it back, and holds none that was saved at once", () => {
+    const canDrop = vi.fn(() => true);
+    let revert = () => {};
+    render(
+      <Frame
+        {...{ canDrop }}
+        onEventChange={vi.fn()}
+        onEventCreate={(_change, more) => {
+          revert = more.revert;
+          return new Promise(() => {});
+        }}
+      />,
+    );
+    const { onCommit, onCreate } = calendar.dragOptions;
+    onCommit?.(lunch, later, details);
+    expect(booked(canDrop)).toHaveLength(2);
+    onCreate?.(later, { ...details, reason: "create" });
+    expect(booked(canDrop)).toHaveLength(3);
+    revert();
+    expect(details.revert).toHaveBeenCalledOnce();
+    expect(booked(canDrop)).toHaveLength(2);
   });
 });
 

@@ -196,6 +196,14 @@ export interface EventCalendarRenderDetails {
   time: string;
 }
 
+/** The rows of a view that has some, such as people, rooms or cars. */
+export interface EventCalendarResources {
+  /** What the field is called that asks for one: "Van". */
+  label: string;
+  /** From top to bottom. An `id` is the `resourceId` of its events. */
+  list: readonly { id: string; label: string; group?: string | undefined }[];
+}
+
 type DragOptions<Data> = UseEventDragOptions<Data>;
 
 interface EventCalendarSharedProps<Data> {
@@ -318,6 +326,10 @@ export interface UseEventCalendarReturn<Data = unknown>
   contentRef: RefObject<HTMLDivElement | null>;
   /** Shows an event that is only on its way into the calendar, from a list beside it, or none. */
   setGuest: (event: CalendarEvent<Data> | null) => void;
+  /** The rows of the view that is shown, or `null` when it has none. */
+  resources: EventCalendarResources | null;
+  /** For a view with rows: a list beside it then asks for one, and each is said by its name. */
+  setResources: (resources: EventCalendarResources | null) => void;
 }
 
 interface Inside extends UseEventCalendarReturn {
@@ -350,6 +362,9 @@ export function useEventCalendar<Data = unknown>(
   }, [tell, view, key]);
   return calendar as unknown as UseEventCalendarReturn<Data>;
 }
+
+const isPromise = (value: unknown): value is PromiseLike<unknown> =>
+  typeof (value as PromiseLike<unknown> | null)?.then === "function";
 
 /** Letters typed here are meant for it. */
 const TYPED =
@@ -511,6 +526,13 @@ const Frame = forwardRef<HTMLElement, EventCalendarProps>(function EventCalendar
     return guest && !shown.some(({ id }) => id === guest.id) ? [...shown, guest] : shown;
   }, [given, hidden, guest]);
 
+  const [resources, setRows] = useState<EventCalendarResources | null>(null);
+  // A view may write its rows anew in each render, and hears of each change here.
+  const [setResources] = useState(
+    () => (next: EventCalendarResources | null) =>
+      setRows((now) => (JSON.stringify(now) === JSON.stringify(next) ? now : next)),
+  );
+
   const contentRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const goBy = (by: 1 | -1) => date && choose(dateAfter(span, date, by));
@@ -519,6 +541,30 @@ const Frame = forwardRef<HTMLElement, EventCalendarProps>(function EventCalendar
   const canEdit = (event: CalendarEvent) =>
     editable && onEventChange !== undefined && !event.readOnly && (mayEdit?.(event) ?? true);
   const zone = settings.timeZone;
+
+  /** Those that are being saved, as they will be if that works. */
+  const [saving] = useState(() => new Set<CalendarEvent>());
+  /** Hands one to the app. Whichever way it came, its new place is held until the app has answered. */
+  const save = <Details extends { revert: () => void }>(
+    event: CalendarEvent,
+    details: Details,
+    tell: (details: Details) => unknown,
+  ): unknown => {
+    const free = () => void saving.delete(event);
+    const revert = () => {
+      free();
+      details.revert();
+    };
+    saving.add(event);
+    let answer: unknown;
+    try {
+      answer = tell({ ...details, revert });
+      return answer;
+    } finally {
+      if (isPromise(answer)) answer.then(free, free);
+      else free();
+    }
+  };
 
   const calendar: Inside = {
     events,
@@ -559,16 +605,36 @@ const Frame = forwardRef<HTMLElement, EventCalendarProps>(function EventCalendar
     settings,
     labels: words,
     dragOptions: {
-      ...{ events, gridRef: contentRef, timeZone: zone, canMove: canEdit, canDrop },
+      ...{ events, gridRef: contentRef, timeZone: zone, canMove: canEdit },
+      // With those of a calendar that is off: nobody sees them, and they have their time all the same.
+      canDrop:
+        canDrop &&
+        ((event, details) => canDrop(event, { ...details, events: [...given, ...saving] })),
       ...(editable && {
-        onCommit: onEventChange,
-        onCreate: onEventCreate,
-        onPlace: onEventPlace,
+        onCommit:
+          onEventChange &&
+          ((event, change, details) =>
+            save({ ...event, ...change }, details, (more) => onEventChange(event, change, more))),
+        onCreate:
+          onEventCreate &&
+          ((change, details) =>
+            save({ id: `new/${saving.size}`, title: "", ...change }, details, (more) =>
+              onEventCreate(change, more),
+            )),
+        onPlace:
+          onEventPlace &&
+          ((item, change, details) =>
+            save({ id: item.id, title: item.title, data: item.data, ...change }, details, (more) =>
+              onEventPlace(item, change, more),
+            )),
       }),
+      resourceLabel: (id) => resources?.list.find((row) => row.id === id)?.label,
       labels: { allDay: words.allDay, ...words.drag },
     },
     contentRef,
     setGuest,
+    resources,
+    setResources,
     titleId,
     tell,
   };
@@ -687,6 +753,9 @@ export const EventCalendarNav = forwardRef<HTMLDivElement, EventCalendarNavProps
   function EventCalendarNav({ className, ...props }, ref) {
     const { size, previous, next, goToToday, labels } = useInside();
     const icon = size === "sm" ? "icon-sm" : "icon";
+    // On a phone with large text the three would be wider than the page.
+    const slim = "@max-[14rem]/event-calendar:w-6";
+    const arrow = { variant: "ghost", size: icon, className: slim } as const;
     return (
       <div
         ref={ref}
@@ -756,9 +825,6 @@ export const EventCalendarViews = forwardRef<HTMLDivElement, EventCalendarViewsP
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-    // On a phone with large text the three would be wider than the page.
-    const slim = "@max-[14rem]/event-calendar:w-6";
-    const arrow = { variant: "ghost", size: icon, className: slim } as const;
             {views.map(({ value, label }) => (
               <SelectItem key={value} value={value}>
                 {label}

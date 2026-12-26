@@ -97,7 +97,8 @@ export function useEventCalendarDrag<Data>(
     const title = words?.newEvent ?? "New event";
     const event: CalendarEvent<Data> = { id: `pressed/${count.current++}`, title, ...change };
     const name = calendar.nameOf(event);
-    const answer = canDrop?.(event, { reason: "create", slot, from: undefined }) ?? true;
+    const { events } = calendar;
+    const answer = canDrop?.(event, { reason: "create", slot, from: undefined, events }) ?? true;
     if (answer !== true) {
       const why = typeof answer === "string" ? answer : undefined;
       announce(words?.refused?.(name, why) ?? `${why ?? "Not possible"}: ${name}`);

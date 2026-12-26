@@ -243,6 +243,34 @@ describe("with a mouse", () => {
     expect(heard()).toBe("The office is closed: Friday 25 December, 12:00 to 13:00");
   });
 
+  it("asks once more when it is let go: somebody else may have been quicker", () => {
+    const onCommit = vi.fn();
+    let isTaken = false;
+    render(<Grid {...{ onCommit }} canDrop={() => !isTaken || "Taken by now"} />);
+    press(element(), 110, 730);
+    move(110, 790);
+    expect(drag.preview?.allowed).toBe(true);
+    isTaken = true;
+    letGo();
+    expect(onCommit).not.toHaveBeenCalled();
+    expect(drag.status).toBe("idle");
+    expect(heard()).toMatch(/^Taken by now: Thursday/);
+  });
+
+  it("marks the place as soon as somebody else is in it, under a hand that holds still", () => {
+    const canDrop: UseEventDragOptions["canDrop"] = (event, { events }) =>
+      !events.some(({ id, start }) => id !== event.id && start === event.start);
+    const { rerender } = render(<Grid {...{ canDrop }} events={[lunch]} />);
+    press(element(), 110, 730);
+    move(110, 790);
+    expect(element()).not.toHaveAttribute("data-refused");
+    const other = { ...fixed, start: "2026-12-24T13:00", end: "2026-12-24T13:30" };
+    rerender(<Grid {...{ canDrop }} events={[lunch, other]} />);
+    expect(element()).toHaveAttribute("data-refused");
+    rerender(<Grid {...{ canDrop }} events={[lunch]} />);
+    expect(element()).not.toHaveAttribute("data-refused");
+  });
+
   it("draws a new event in an empty place, and not on one that is there", () => {
     const onCreate = vi.fn();
     render(<Grid onCreate={onCreate} />);
@@ -388,6 +416,24 @@ describe("with the keys", () => {
     expect(drag.status).toBe("idle");
   });
 
+  it("asks once more at the end, and stays there to go on", () => {
+    const onCommit = vi.fn();
+    let isTaken = false;
+    render(<Grid {...{ onCommit }} canDrop={() => !isTaken || "Taken by now"} />);
+    act(() => element().focus());
+    key(" ");
+    key("ArrowDown");
+    isTaken = true;
+    key("Enter");
+    expect(onCommit).not.toHaveBeenCalled();
+    expect(element()).toHaveAttribute("data-refused");
+    expect(heard()).toMatch(/^Taken by now: Thursday/);
+    isTaken = false;
+    key("ArrowDown");
+    key("Enter");
+    expect(onCommit).toHaveBeenCalledOnce();
+  });
+
   it("brings an item in, and gives the focus back to it", () => {
     vi.setSystemTime("2026-12-25T10:00:00Z");
     const onPlace = vi.fn();
@@ -442,6 +488,22 @@ describe("a promise", () => {
     letGo();
     await act(async () => finish());
     expect(drag.status).toBe("idle");
+  });
+
+  it("tells canDrop of it in both places, as nobody knows yet which it will be", () => {
+    const canDrop = vi.fn(() => true);
+    const dinner = { ...lunch, id: "dinner", title: "Dinner", start: "2026-12-24T19:00" };
+    const events = [lunch, { ...dinner, end: "2026-12-24T20:00" }];
+    render(<Grid {...{ canDrop, events }} onCommit={() => new Promise(() => {})} />);
+    moveIt();
+    press(element("Dinner"), 110, 1150);
+    move(110, 1090);
+    const [, details] = canDrop.mock.lastCall as unknown as [unknown, { events: CalendarEvent[] }];
+    expect(details.events.map(({ id, start }) => `${id} ${start.slice(11)}`)).toEqual([
+      "lunch 12:00",
+      "dinner 19:00",
+      "lunch 13:00",
+    ]);
   });
 
   it("puts the event back when it fails, says so and hands the error on", async () => {
@@ -509,4 +571,37 @@ it("moves nothing that is read-only, or that nobody takes over", () => {
   press(element(), 110, 730);
   move(110, 800);
   expect(drag.status).toBe("idle");
+});
+
+/** A row of hours on the day on which the clocks go back: it has two slots, and 02:00 is in both. */
+function Night({ onCommit }: Pick<UseEventDragOptions, "onCommit">) {
+  const gridRef = useRef<HTMLDivElement>(null);
+  const first = { id: "tour", title: "Tour", start: "2026-10-25T00:00:00Z" };
+  const tour = { ...first, end: "2026-10-25T00:30:00Z" };
+  const row = { date: "2026-10-25", orientation: "horizontal" } as const;
+  drag = useEventDrag({
+    ...{ events: [tour], gridRef, onCommit },
+    ...{ timeZone: "Europe/Berlin", locale: "en-GB", snapMinutes: 60 },
+  });
+  return (
+    <div ref={gridRef}>
+      <div {...drag.getSlotProps({ ...row, startMinute: 0, endMinute: 180, offset: 120 })} />
+      <div {...drag.getSlotProps({ ...row, startMinute: 120, endMinute: 1440, offset: 60 })} />
+      <button type="button" {...drag.getEventProps(tour)}>
+        Tour
+      </button>
+      {drag.region}
+    </div>
+  );
+}
+
+it("moves an event from one of two equal hours to the other", () => {
+  const onCommit = vi.fn();
+  render(<Night onCommit={onCommit} />);
+  element("Tour").focus();
+  key(" ");
+  key("ArrowRight");
+  key("Enter");
+  expect(onCommit).toHaveBeenCalledOnce();
+  expect(onCommit.mock.calls[0]?.[1]).toMatchObject({ start: "2026-10-25T01:00:00Z" });
 });
