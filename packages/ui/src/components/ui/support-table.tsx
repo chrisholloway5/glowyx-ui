@@ -210,7 +210,7 @@ const hiddenNarrow = "@max-xl/support-table:hidden";
 
 /**
  * Which features work where, since when, and with what limits. With little room one column shows at a time,
- * and a list in its head takes another one there.
+ * and a list over the table takes another one there.
  */
 export const SupportTable = forwardRef<HTMLElement, SupportTableProps>(function SupportTable(
   {
@@ -634,7 +634,7 @@ export const SupportTable = forwardRef<HTMLElement, SupportTableProps>(function 
                     id={listId}
                     className="min-w-0 flex-1"
                     value={chosen}
-                    onValueChange={setWanted}
+                    onValueChange={(next) => setWanted(next)}
                   >
                     {all.map(({ id, group, label: name }) => (
                       <option key={id} value={id}>
