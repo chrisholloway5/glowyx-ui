@@ -1,0 +1,14 @@
+{
+  "id": "broom-search",
+  "title": "Broom search",
+  "category": "cleaning",
+  "tags": [
+    "find sweep",
+    "look for sweep",
+    "browse sweep",
+    "sweep lookup",
+    "find clean up",
+    "look for clean up"
+  ],
+  "shapes": [{ "part": "broom" }, { "part": "badge-search" }]
+}
