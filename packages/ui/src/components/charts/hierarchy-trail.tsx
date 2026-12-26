@@ -44,8 +44,8 @@ export function HierarchyTrail({
 }: HierarchyTrailProps) {
   const hereRef = useRef<HTMLSpanElement>(null);
   const firstRef = useRef<HTMLButtonElement>(null);
-  /** Whether the focus is on a button that is about to go. */
-  const pressedRef = useRef(false);
+  /** Whether the focus is on a step. React says nothing of a focus that it takes away itself, so this still knows of it. */
+  const insideRef = useRef(false);
   const last = path.length - 1;
   const here = path[last]?.id;
   /** The branch whose way was unfolded. With the next one it is folded again. */
@@ -53,10 +53,13 @@ export function HierarchyTrail({
   const folded = path.length > MOST && whole !== here;
   const shown = folded ? [0, last - 1, last] : path.map((_, i) => i);
 
+  // The step with the focus may go with the branch: it was pressed, a key went up, or the data lost it.
   // biome-ignore lint/correctness/useExhaustiveDependencies: it goes with the open branch
   useEffect(() => {
-    if (pressedRef.current) hereRef.current?.focus({ preventScroll: true });
-    pressedRef.current = false;
+    const step = hereRef.current;
+    if (!insideRef.current || !step) return;
+    const { activeElement } = step.getRootNode() as Document | ShadowRoot;
+    if (!step.closest("nav")?.contains(activeElement)) step.focus({ preventScroll: true });
   }, [here]);
   // The dots go when they are pressed, and the first step that they stood for comes in their place.
   useEffect(() => {
@@ -64,7 +67,17 @@ export function HierarchyTrail({
   }, [whole]);
 
   return (
-    <Breadcrumbs label={label} data-slot={`${slot}-path`} className="shrink-0 print:hidden">
+    <Breadcrumbs
+      label={label}
+      data-slot={`${slot}-path`}
+      className="shrink-0 print:hidden"
+      onFocus={() => {
+        insideRef.current = true;
+      }}
+      onBlur={() => {
+        insideRef.current = false;
+      }}
+    >
       <BreadcrumbsList size="sm" className={folded ? "flex-nowrap" : undefined}>
         {shown.map((i) => {
           const { id, name } = path[i] as (typeof path)[number];
@@ -106,11 +119,9 @@ export function HierarchyTrail({
                         ref={i === 1 ? (firstRef as RefObject<HTMLButtonElement>) : undefined}
                         type="button"
                         onClick={() => {
-                          pressedRef.current = true;
+                          // Safari doesn't focus a button that is clicked.
+                          insideRef.current = true;
                           onOpen(id);
-                        }}
-                        onBlur={() => {
-                          pressedRef.current = false;
                         }}
                       />
                     }

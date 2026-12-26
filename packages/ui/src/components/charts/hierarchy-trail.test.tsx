@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
@@ -7,20 +7,24 @@ import { HierarchyTrail } from "./hierarchy-trail.js";
 const names = ["World", "Europe", "France", "Brittany", "Rennes"];
 const path = names.map((name) => ({ id: name.toLowerCase(), name }));
 
+/** The trail in a chart that goes up a level with Backspace, wherever the focus is in it. */
 function Trail({ deep, onOpen }: { deep: number; onOpen?: (id: string) => void }) {
   const [steps, setSteps] = useState(deep);
   return (
-    <HierarchyTrail
-      slot="test-chart"
-      label="Traffic, path"
-      path={path.slice(0, steps)}
-      topLabel="All"
-      moreLabel="Show the whole path"
-      onOpen={(id) => {
-        onOpen?.(id);
-        setSteps(path.findIndex((step) => step.id === id) + 1);
-      }}
-    />
+    // biome-ignore lint/a11y/noStaticElementInteractions: it stands for the chart's figure
+    <div onKeyDown={({ key }) => key === "Backspace" && setSteps(Math.max(1, steps - 1))}>
+      <HierarchyTrail
+        slot="test-chart"
+        label="Traffic, path"
+        path={path.slice(0, steps)}
+        topLabel="All"
+        moreLabel="Show the whole path"
+        onOpen={(id) => {
+          onOpen?.(id);
+          setSteps(path.findIndex((step) => step.id === id) + 1);
+        }}
+      />
+    </div>
   );
 }
 
@@ -56,6 +60,28 @@ describe("HierarchyTrail", () => {
     expect(onOpen).toHaveBeenCalledWith("europe");
     expect(buttons()).toEqual(["World"]);
     expect(screen.getByText("Europe").parentElement).toHaveFocus();
+  });
+
+  it.each([
+    [3, "Europe", "Europe"],
+    [3, "World", "World"],
+    [5, "Show the whole path", "Brittany"],
+  ])("keeps the focus when a key goes up from %i steps, on %s", async (deep, name, next) => {
+    render(<Trail deep={deep} />);
+    act(() => screen.getByRole("button", { name }).focus());
+    await userEvent.keyboard("{Backspace}");
+    const button = screen.queryByRole("button", { name });
+    if (button) expect(button).toHaveFocus();
+    else expect(screen.getByText(next).parentElement).toHaveFocus();
+  });
+
+  it("keeps the focus on the last step while a key goes up again and again", async () => {
+    render(<Trail deep={4} />);
+    await userEvent.click(screen.getByRole("button", { name: "France" }));
+    for (const name of ["Europe", "World", "World"]) {
+      await userEvent.keyboard("{Backspace}");
+      expect(screen.getByText(name).parentElement).toHaveFocus();
+    }
   });
 
   it("leaves the focus alone when a branch is opened from elsewhere", () => {
