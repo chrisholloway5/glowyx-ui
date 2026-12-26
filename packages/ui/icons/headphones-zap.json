@@ -1,0 +1,17 @@
+{
+  "id": "headphones-zap",
+  "title": "Headphones with bolt",
+  "category": "audio",
+  "tags": [
+    "fast headphones",
+    "instant headphones",
+    "headphones power",
+    "headphones automation",
+    "fast headset",
+    "instant headset"
+  ],
+  "shapes": [
+    { "part": "headphones-around" },
+    { "part": "badge-bolt", "clear": 0, "move": [-6.75, -3] }
+  ]
+}
