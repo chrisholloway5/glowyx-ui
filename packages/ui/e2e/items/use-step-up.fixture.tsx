@@ -2,6 +2,9 @@
 import {
   Button,
   type ConfirmIdentityProps,
+  ConfirmPopover,
+  ConfirmPopoverContent,
+  ConfirmPopoverTrigger,
   Dialog,
   DialogContent,
   DialogTitle,
@@ -51,6 +54,10 @@ function Actions() {
         </MenuContent>
       </Menu>
       <Button onClick={() => run(0)}>Delete</Button>
+      <ConfirmPopover onConfirm={() => run(200)}>
+        <ConfirmPopoverTrigger render={<Button />}>Remove</ConfirmPopoverTrigger>
+        <ConfirmPopoverContent title="Remove it?" action="Yes, remove it" cancel="Keep it" />
+      </ConfirmPopover>
       <output>{said}</output>
     </>
   );
