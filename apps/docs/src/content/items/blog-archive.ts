@@ -17,7 +17,7 @@ export default {
       text: "A year without a piece isn't mentioned. To say why there is none, write it into `gaps` under the year's number.",
     },
     {
-      text: "The search looks at titles alone, and says so. Words and subject stand in the address as `find` and `topic`, so Back and a link bring them again.",
+      text: "The search looks at titles alone, and says so. Words and subject stand in the address as `find` and `topic`, so a link brings them again, and Back takes a subject away.",
     },
     {
       text: "From 400 pieces on the browser draws only the years that are near. Its own search still finds them all.",

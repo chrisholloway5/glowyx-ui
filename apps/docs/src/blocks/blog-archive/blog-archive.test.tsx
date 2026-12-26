@@ -12,7 +12,7 @@ testSectionContract(BlogArchive, {
   optional: { description: null, topics: [], gaps: {} },
   data,
   addresses: years,
-  later: [data.labels.none, data.labels.clear],
+  later: [data.labels.none, data.labels.empty, data.labels.clear],
 });
 
 afterEach(() => {
@@ -82,6 +82,21 @@ describe("BlogArchive", () => {
     expect(screen.getByText(data.labels.none, { selector: "[role=status]" })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: data.labels.clear }));
     expect(document.querySelectorAll("time")).toHaveLength(all);
+  });
+
+  it("says one sentence before the first piece, and offers nothing to look for", () => {
+    render(<BlogArchive pieces={[]} />);
+    expect(screen.getByText(data.labels.empty)).toBeTruthy();
+    expect(screen.queryByRole("searchbox")).toBeNull();
+    expect(screen.queryByRole("radio")).toBeNull();
+    expect(screen.queryByRole("navigation")).toBeNull();
+  });
+
+  it("speaks of words only when there are some", () => {
+    render(<BlogArchive pieces={[one("2021-03-07", "We are back")]} gaps={{}} />);
+    fireEvent.click(screen.getByRole("radio", { name: "Books" }));
+    expect(screen.getByText(data.labels.empty, { selector: "[role=status]" })).toBeTruthy();
+    expect(screen.queryByText(data.labels.none)).toBeNull();
   });
 
   it("leaves the drawing of far years to later, also among many answers", () => {

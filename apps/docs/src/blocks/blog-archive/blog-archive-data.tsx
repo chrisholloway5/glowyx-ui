@@ -20,6 +20,8 @@ export const labels = {
   count: (count: number) => (count === 1 ? "1 piece" : `${count} pieces`),
   /** In place of the list. */
   none: "No title has these words. The text of a piece isn't searched here.",
+  /** Before the first piece, and for a subject without one. */
+  empty: "Nothing has come out here yet.",
   /** Takes the words and the subject away. */
   clear: "Show everything",
 };

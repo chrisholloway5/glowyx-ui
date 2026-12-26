@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { openPiece } from "./page.js";
+import { withoutScripts } from "./without-scripts.js";
 
 const show = { id: "blog-archive", show: "block" };
 const years = (page: Page) => page.getByRole("navigation", { name: "Years" });
@@ -88,4 +89,62 @@ test("scrolls through 2,000 pieces without a jump", async ({ page }) => {
   await years(page).getByRole("link", { name: /^2006/ }).click();
   await expect.poll(() => topOf(page, "2006")).toBeLessThan(60);
   expect(Math.abs((await height()) - guessed) / guessed).toBeLessThan(0.1);
+});
+
+test("takes a subject away again with Back, and not a letter", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await openPiece(page, show);
+  const field = page.getByRole("searchbox");
+  const books = page.getByRole("radio", { name: "Books" });
+  await books.check({ force: true });
+  await expect(page).toHaveURL(/topic=books/);
+  await field.pressSequentially("tar");
+  await expect(page).toHaveURL(/find=tar/);
+  await page.goBack();
+  await expect(books).not.toBeChecked();
+  await expect(field).toHaveValue("");
+  await expect(page.locator("time")).toHaveCount(129);
+  await page.goForward();
+  await expect(books).toBeChecked();
+  await expect(field).toHaveValue("tar");
+});
+
+test("goes on in the field once everything is shown again", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await openPiece(page, show);
+  await page.getByRole("searchbox").fill("boat");
+  await page.getByRole("button", { name: "Show everything" }).press("Enter");
+  await expect(page.getByRole("searchbox")).toBeFocused();
+  await expect(page.locator("time")).toHaveCount(129);
+  await page.goBack();
+  await expect(page.getByRole("searchbox")).toHaveValue("boat");
+});
+
+test("shows everything for a subject that isn't there", async ({ page }) => {
+  await openPiece(page, show);
+  await page.evaluate(() => {
+    const to = new URL(location.href);
+    to.searchParams.set("topic", "constructor");
+    history.replaceState(null, "", to);
+  });
+  await page.reload();
+  await expect(page.locator("time")).toHaveCount(129);
+  await expect(page.getByRole("radio", { name: "All subjects" })).toBeChecked();
+});
+
+test("without scripts has every piece, and nothing that does nothing", async ({
+  browser,
+  page,
+}) => {
+  await openPiece(page, show);
+  const still = await withoutScripts(browser, page);
+  await expect(still.locator("time")).toHaveCount(129);
+  await expect(still.getByRole("searchbox")).toBeHidden();
+  await expect(still.getByRole("radio").first()).toBeHidden();
+  await still.getByRole("link", { name: /^2019/ }).first().click();
+  await expect(still).toHaveURL(/#year-2019$/);
+  await still.context().close();
 });

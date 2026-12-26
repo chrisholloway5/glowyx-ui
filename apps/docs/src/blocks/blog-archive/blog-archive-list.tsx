@@ -30,7 +30,10 @@ import {
 
 type Labels = typeof ourLabels;
 
-/** `?find=oil&topic=workshop`: Back brings somebody to what they had found, and a link leads others there. */
+/**
+ * `?find=oil&topic=workshop`: a link leads others to what somebody has found. Back takes a subject away
+ * again, and not a letter.
+ */
 const fields = { find: addressField.text(), topic: addressField.text() };
 /** From so many on the browser draws only the years that are near. */
 const MANY = 400;
@@ -189,6 +192,7 @@ export function BlogArchiveList({
   const labels = useMemo(() => ({ ...ourLabels, ...ownLabels }), [ownLabels]);
   const [{ find, topic }, setAddress] = useAddressState(fields);
   const list = useRef<HTMLDivElement>(null);
+  const field = useRef<HTMLInputElement>(null);
   const chosen = topics.find(({ id }) => id === topic)?.id;
   // Typing doesn't wait for a long list.
   const query = useDeferredValue(find.trim());
@@ -234,6 +238,7 @@ export function BlogArchiveList({
     if (box && box.getBoundingClientRect().top < 0) box.scrollIntoView({ block: "start" });
   }, [query, chosen]);
 
+  if (pieces.length === 0) return <p className="text-muted-foreground">{labels.empty}</p>;
   return (
     <div
       style={{ "--top": top } as object}
@@ -241,12 +246,13 @@ export function BlogArchiveList({
     >
       <div className="flex min-w-0 flex-col gap-5 @5xl:sticky @5xl:top-[calc(var(--top)+1.5rem)] @5xl:col-start-1 @5xl:row-span-2 @5xl:row-start-1 @5xl:max-h-[calc(100dvh-var(--top)-3rem)] @5xl:self-start">
         <SearchField
+          ref={field}
           aria-label={labels.find}
           placeholder={labels.find}
           clearLabel={labels.clearFind}
           value={find}
           onValueChange={(value) => setAddress({ find: value })}
-          className="@2xl:max-w-80 @5xl:max-w-none"
+          className="noscript:hidden @2xl:max-w-80 @5xl:max-w-none"
         />
         <nav
           aria-label={labels.years}
@@ -306,8 +312,8 @@ export function BlogArchiveList({
           overflow="scroll"
           size="sm"
           value={chosen ?? ""}
-          onValueChange={(value) => setAddress({ topic: value ?? "" })}
-          className="min-w-0"
+          onValueChange={(value) => setAddress({ topic: value ?? "" }, { history: "push" })}
+          className="min-w-0 noscript:hidden"
         >
           <ChoiceChip value="">{labels.all}</ChoiceChip>
           {topics.map(({ id, name }) => (
@@ -320,7 +326,7 @@ export function BlogArchiveList({
 
       <div ref={list} className="min-w-0 scroll-mt-[calc(var(--top)+2rem)] @5xl:col-start-2">
         <p role="status" className="text-muted-foreground text-sm not-empty:pb-4">
-          {asked && (total > 0 ? labels.count(total) : labels.none)}
+          {asked && (total > 0 ? labels.count(total) : query ? labels.none : labels.empty)}
         </p>
         {shown.map(({ key, articles }) => (
           <Year
@@ -340,7 +346,12 @@ export function BlogArchiveList({
         {asked && (
           <Button
             variant="outline"
-            onClick={() => setAddress({ find: "", topic: "" })}
+            onClick={({ detail }) => {
+              setAddress({ find: "", topic: "" }, { history: "push" });
+              // The button goes with its press. From the keyboard one goes on in the field; after a finger
+              // that would bring up the phone's keys.
+              if (detail === 0) field.current?.focus();
+            }}
             className="h-auto min-h-(--glowyx-control-md,--spacing(10)) max-w-full whitespace-normal wrap-anywhere not-first:mt-10"
           >
             {labels.clear}
