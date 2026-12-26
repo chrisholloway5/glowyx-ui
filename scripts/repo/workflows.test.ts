@@ -324,6 +324,18 @@ describe("the workflows' npm scripts", () => {
     expect(scripts).toHaveProperty([String(script)]);
   });
 
+  it("verify builds the whole templates before it opens them in a browser", () => {
+    const steps: string[] = scripts.verify.split(" && ");
+    const [packing = -1, building = -1, opening = -1] = [
+      "npm run build",
+      "node scripts/templates/build.ts",
+      "npm run test:e2e",
+    ].map((step) => steps.indexOf(step));
+    expect(packing).toBeGreaterThan(-1);
+    expect(building).toBeGreaterThan(packing);
+    expect(opening).toBeGreaterThan(building);
+  });
+
   // With it, npm says nothing and succeeds when the script is gone.
   it.each(readdirSync(folder))("%s never skips a missing one", (name) => {
     expect(workflow(name)).not.toContain("--if-present");
