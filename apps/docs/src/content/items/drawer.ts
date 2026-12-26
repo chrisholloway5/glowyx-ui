@@ -124,7 +124,7 @@ export default {
       name: "--glowyx-drawer-handle",
       default: "0.25rem",
       description: "How thick the edge is by which it is made wider.",
-      part: "drawer-content",
+      part: "drawer-edge",
     },
   ],
 } as const satisfies Item;

@@ -145,7 +145,7 @@ export default {
       name: "--glowyx-numbered-clauses-inner",
       default: "2rem",
       description: "The same for the levels below.",
-      part: "clause",
+      part: "clause-text",
     },
   ],
   size: {

@@ -128,7 +128,7 @@ const meant: Readonly<Record<string, RegExp>> = {
   size: /^(max-|min-)?(width|height)$/,
   fill: /^(color|background|border-.*-color|fill|stroke|box-shadow)/,
   shadow: /^(box-shadow|filter)$/,
-  line: /^(border-.*-width|stroke-width|width|height)$/,
+  line: /^(border-.*-width|stroke-width|width|height|box-shadow)$/,
   duration: /duration$/,
 };
 /** A name may say at which size it counts, after that: "button-height-sm". */
@@ -195,7 +195,11 @@ for (const { id, tokens } of own.filter(({ id }) => overIt.has(id))) {
   });
 }
 
-const press = (page: Page) => page.locator("[aria-haspopup]").first().click();
+const press = async (page: Page) => {
+  const trigger = page.locator("[aria-haspopup]").first();
+  await trigger.click();
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+};
 /** What is there only after a press or a word: the example, and how it opens. */
 const opens: Readonly<
   Record<string, readonly [show: string, open: (page: Page) => Promise<void>]>
