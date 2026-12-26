@@ -751,15 +751,16 @@ export const Kanban = forwardRef<HTMLElement, KanbanProps>(function Kanban(
   });
 
   // useDragOrder makes room in the column that a card is over, and leaves it there when the card goes on to a third one.
+  // Two moves may come before one render, so every column is asked and not only the one before.
   const over = order.dragging?.over.group;
   useIsomorphicLayoutEffect(() => {
-    const left = cells.find(({ key }) => key === over);
-    if (card === undefined || !left || left.ids.includes(card)) return;
-    return () => {
-      for (const id of left.ids) {
+    if (card === undefined) return;
+    for (const { key, ids } of cells) {
+      if (key === over || ids.includes(card)) continue;
+      for (const id of ids) {
         elements.current.get(`card ${id}`)?.style.removeProperty("transform");
       }
-    };
+    }
   }, [card, over, cells]);
 
   const glide = useLayoutMotion(root, { selector: "[data-slot=kanban-item]", duration: 200 });

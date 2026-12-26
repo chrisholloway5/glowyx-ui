@@ -564,6 +564,17 @@ describe("Kanban with a pointer", () => {
     expect(itemOf("cables").style.transform).toBe("");
   });
 
+  it("closes it too when the card is in the next column before the board is drawn again", () => {
+    render(<Board />);
+    grab("plaster");
+    act(() => {
+      over(1, 60);
+      over(2, 60);
+    });
+    expect(column("Review")).toHaveAttribute("data-over");
+    expect(itemOf("cables").style.transform).toBe("");
+  });
+
   it("dims a column that doesn't take the card, and leaves the card where it was", () => {
     const onMove = vi.fn();
     render(<Board onMove={onMove} canMove={(_, { column }) => column !== "review"} />);
