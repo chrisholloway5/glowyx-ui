@@ -1,0 +1,7 @@
+{
+  "title": "Sun",
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 5.25] },
+    { "role": "line", "line": [12, 2.25, 12, 3.75], "repeat": [8, 12, 12] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "lipstick-star",
+  "title": "Lipstick with star",
+  "category": "beauty",
+  "tags": [
+    "favorite makeup",
+    "featured makeup",
+    "best makeup",
+    "rate makeup",
+    "favorite cosmetics",
+    "featured cosmetics"
+  ],
+  "shapes": [{ "part": "lipstick" }, { "part": "badge-star" }]
+}

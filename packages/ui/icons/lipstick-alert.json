@@ -1,0 +1,14 @@
+{
+  "id": "lipstick-alert",
+  "title": "Lipstick with alert",
+  "category": "beauty",
+  "tags": [
+    "makeup warning",
+    "makeup problem",
+    "makeup error",
+    "check makeup",
+    "cosmetics warning",
+    "cosmetics problem"
+  ],
+  "shapes": [{ "part": "lipstick" }, { "part": "badge-alert" }]
+}
