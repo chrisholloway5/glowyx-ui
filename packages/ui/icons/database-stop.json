@@ -1,0 +1,14 @@
+{
+  "id": "database-stop",
+  "title": "Database with stop",
+  "category": "data",
+  "tags": [
+    "stop records",
+    "end records",
+    "halt records",
+    "records ended",
+    "stop storage",
+    "end storage"
+  ],
+  "shapes": [{ "part": "database" }, { "part": "badge-stop" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "database-user",
+  "title": "Database with person",
+  "category": "data",
+  "tags": [
+    "my records",
+    "assigned records",
+    "records owner",
+    "personal records",
+    "my storage",
+    "assigned storage"
+  ],
+  "shapes": [{ "part": "database" }, { "part": "badge-user" }]
+}

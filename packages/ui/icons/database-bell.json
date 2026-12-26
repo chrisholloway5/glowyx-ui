@@ -1,0 +1,14 @@
+{
+  "id": "database-bell",
+  "title": "Database with bell",
+  "category": "data",
+  "tags": [
+    "records reminder",
+    "records notification",
+    "records alarm",
+    "notify about records",
+    "storage reminder",
+    "storage notification"
+  ],
+  "shapes": [{ "part": "database" }, { "part": "badge-bell" }]
+}

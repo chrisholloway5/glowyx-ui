@@ -1,0 +1,55 @@
+{
+  "id": "database",
+  "title": "Database",
+  "category": "data",
+  "names": ["records", "storage"],
+  "shapes": [{ "part": "database" }],
+  "badges": [
+    "alert",
+    "minus",
+    "cog",
+    "down",
+    "up",
+    "user",
+    "clock",
+    "shield",
+    "code",
+    "question",
+    "key",
+    "undo",
+    "share",
+    "pencil",
+    "info",
+    "play",
+    "pause",
+    "stop",
+    "chart",
+    "trend",
+    "swap",
+    "eye",
+    "star",
+    "right",
+    "left",
+    "filter",
+    "list",
+    "flag",
+    "bell",
+    "dollar",
+    "sparkle"
+  ],
+  "own": {
+    "sparkle": {
+      "tags": [
+        "data quality",
+        "records with ai",
+        "generate records",
+        "smart records",
+        "magic records",
+        "storage with ai",
+        "clean data",
+        "validation",
+        "accuracy"
+      ]
+    }
+  }
+}

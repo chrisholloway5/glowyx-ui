@@ -1,0 +1,14 @@
+{
+  "id": "database-clock",
+  "title": "Database with clock",
+  "category": "data",
+  "tags": [
+    "records history",
+    "recent records",
+    "scheduled records",
+    "records time",
+    "storage history",
+    "recent storage"
+  ],
+  "shapes": [{ "part": "database" }, { "part": "badge-clock" }]
+}

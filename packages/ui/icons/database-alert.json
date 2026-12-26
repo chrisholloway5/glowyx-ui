@@ -1,0 +1,14 @@
+{
+  "id": "database-alert",
+  "title": "Database with alert",
+  "category": "data",
+  "tags": [
+    "records warning",
+    "records problem",
+    "records error",
+    "check records",
+    "storage warning",
+    "storage problem"
+  ],
+  "shapes": [{ "part": "database" }, { "part": "badge-alert" }]
+}

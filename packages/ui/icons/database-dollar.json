@@ -1,0 +1,14 @@
+{
+  "id": "database-dollar",
+  "title": "Database with dollar sign",
+  "category": "data",
+  "tags": [
+    "records price",
+    "records cost",
+    "paid records",
+    "records payment",
+    "storage price",
+    "storage cost"
+  ],
+  "shapes": [{ "part": "database" }, { "part": "badge-dollar" }]
+}

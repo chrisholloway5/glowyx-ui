@@ -1,0 +1,14 @@
+{
+  "id": "database-key",
+  "title": "Database with key",
+  "category": "data",
+  "tags": [
+    "records access",
+    "records permission",
+    "unlock records",
+    "records credentials",
+    "storage access",
+    "storage permission"
+  ],
+  "shapes": [{ "part": "database" }, { "part": "badge-key" }]
+}

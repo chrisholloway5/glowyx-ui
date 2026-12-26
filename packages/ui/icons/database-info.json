@@ -1,0 +1,14 @@
+{
+  "id": "database-info",
+  "title": "Database with info",
+  "category": "data",
+  "tags": [
+    "about records",
+    "records details",
+    "records information",
+    "more about records",
+    "about storage",
+    "storage details"
+  ],
+  "shapes": [{ "part": "database" }, { "part": "badge-info" }]
+}

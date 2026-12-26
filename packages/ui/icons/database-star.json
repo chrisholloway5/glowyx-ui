@@ -1,0 +1,14 @@
+{
+  "id": "database-star",
+  "title": "Database with star",
+  "category": "data",
+  "tags": [
+    "favorite records",
+    "featured records",
+    "best records",
+    "rate records",
+    "favorite storage",
+    "featured storage"
+  ],
+  "shapes": [{ "part": "database" }, { "part": "badge-star" }]
+}

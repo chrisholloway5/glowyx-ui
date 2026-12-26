@@ -1,0 +1,14 @@
+{
+  "id": "database-swap",
+  "title": "Database with two arrows",
+  "category": "data",
+  "tags": [
+    "transfer records",
+    "exchange records",
+    "swap records",
+    "replace records",
+    "transfer storage",
+    "exchange storage"
+  ],
+  "shapes": [{ "part": "database" }, { "part": "badge-swap" }]
+}
