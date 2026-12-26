@@ -188,7 +188,7 @@ export const SliderMarks = forwardRef<HTMLDivElement, SliderMarksProps>(function
         {...props}
       >
         {list.map((value, index) => (
-          <SliderMark key={value} value={value}>
+          <SliderMark key={value} value={value} suppressHydrationWarning>
             {labelOf(value, index)}
           </SliderMark>
         ))}
@@ -299,6 +299,7 @@ export const SliderMark = forwardRef<HTMLSpanElement, SliderMarkProps>(function 
               at < 1 &&
               "-translate-x-1/2 justify-self-start rtl:translate-x-1/2",
           )}
+          suppressHydrationWarning={props.suppressHydrationWarning}
         >
           {children}
         </span>
@@ -418,6 +419,7 @@ export const SliderBubble = forwardRef<HTMLDivElement, SliderBubbleProps>(functi
               "relative z-10 shrink-0 whitespace-nowrap rounded-md bg-foreground px-1.5 py-0.5 text-background text-xs/4 tabular-nums",
               "forced-colors:border",
             )}
+            suppressHydrationWarning
           >
             {words}
           </span>

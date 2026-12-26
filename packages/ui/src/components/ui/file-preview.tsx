@@ -524,8 +524,14 @@ export const FilePreview = forwardRef<HTMLDivElement, FilePreviewProps>(function
                   data-slot="file-preview-facts"
                   className="relative text-muted-foreground text-xs/4 tabular-nums"
                 >
-                  <span aria-hidden="true">{facts("short").filter(Boolean).join(" · ")}</span>
-                  <span data-slot="file-preview-spoken" className="sr-only">
+                  <span aria-hidden="true" suppressHydrationWarning>
+                    {facts("short").filter(Boolean).join(" · ")}
+                  </span>
+                  <span
+                    data-slot="file-preview-spoken"
+                    className="sr-only"
+                    suppressHydrationWarning
+                  >
                     {facts("long").filter(Boolean).join(", ")}
                   </span>
                 </div>

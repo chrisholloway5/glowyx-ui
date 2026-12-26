@@ -181,7 +181,7 @@ export const ContactDetail = forwardRef<HTMLElement, ContactDetailProps>(functio
               // biome-ignore lint/suspicious/noArrayIndexKey: two lines can be the same, and none moves
               <span key={at} data-slot="contact-detail-line" className="block">
                 {/* Each in its own direction, and apart where they are read as one. */}
-                <bdi>{line}</bdi>{" "}
+                <bdi suppressHydrationWarning>{line}</bdi>{" "}
               </span>
             ))
           : children}
@@ -196,6 +196,7 @@ export const ContactDetail = forwardRef<HTMLElement, ContactDetailProps>(functio
         standalone
         // Two places on a page have two such links.
         aria-label={lines ? `${words}: ${lines[0]}` : undefined}
+        suppressHydrationWarning
       >
         {words}
       </Link>
@@ -261,6 +262,7 @@ export const ContactDetail = forwardRef<HTMLElement, ContactDetailProps>(functio
       <DescriptionValue
         data-slot="contact-detail-value"
         className={cn(copying && "flex items-start gap-1")}
+        suppressHydrationWarning
       >
         {content}
         {copying && (

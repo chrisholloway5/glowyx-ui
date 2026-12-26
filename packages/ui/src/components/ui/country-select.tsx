@@ -30,7 +30,7 @@ import {
   type NativeSelectProps,
 } from "./native-select.js";
 import { RegionList, useRegionList } from "./region-list.js";
-import { ComboboxSearch, ComboboxTrigger } from "./searchable-select.js";
+import { ComboboxSearch, ComboboxTrigger, ComboboxValue } from "./searchable-select.js";
 
 /** The words of a Country Select and a Currency Select. The defaults are the first one's. */
 export interface CountrySelectLabels {
@@ -319,7 +319,9 @@ const RegionSelect = forwardRef<HTMLElement, RegionSelectProps>(function RegionS
           showClear={showClear}
           clearLabel={words.clear}
           className={className}
-        />
+        >
+          <ComboboxValue suppressHydrationWarning />
+        </ComboboxTrigger>
       ) : (
         <ComboboxInput
           {...(props as object)}

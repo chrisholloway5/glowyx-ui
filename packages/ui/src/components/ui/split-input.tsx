@@ -576,6 +576,7 @@ export const SplitInput = forwardRef<HTMLDivElement, SplitInputProps>(function S
                     data-slot="split-input-amount"
                     className="text-end tabular-nums"
                     style={{ minWidth: `${widest}ch` }}
+                    suppressHydrationWarning
                   >
                     {write(amount ?? 0)}
                   </span>
@@ -595,6 +596,7 @@ export const SplitInput = forwardRef<HTMLDivElement, SplitInputProps>(function S
                       }}
                       disabled={group.disabled}
                       className="border-transparent text-muted-foreground data-pressed:border-transparent data-pressed:text-primary"
+                      suppressHydrationWarning
                     >
                       {line.locked ? (
                         <LockIcon aria-hidden="true" />
@@ -627,6 +629,7 @@ export const SplitInput = forwardRef<HTMLDivElement, SplitInputProps>(function S
             "text-muted-foreground tabular-nums",
             (tooMuch || (invalid && isWrong)) && "text-destructive",
           )}
+          suppressHydrationWarning
         >
           {linked ? words.total : statusOf(rest)}
         </span>
@@ -650,6 +653,7 @@ export const SplitInput = forwardRef<HTMLDivElement, SplitInputProps>(function S
         <span
           data-slot="split-input-sum"
           className={cn("ms-auto font-medium tabular-nums", tooMuch && "text-destructive")}
+          suppressHydrationWarning
         >
           {linked ? write(sum) : words.sum(write(sum), write(total))}
         </span>

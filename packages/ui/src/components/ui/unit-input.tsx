@@ -491,7 +491,11 @@ export const UnitInput = forwardRef<HTMLInputElement, UnitInputProps>(function U
                     data-slot="select-trigger"
                     className="gap-1"
                   >
-                    <span className="sr-only" data-slot="unit-input-unit-name">
+                    <span
+                      className="sr-only"
+                      data-slot="unit-input-unit-name"
+                      suppressHydrationWarning
+                    >
                       {name("long")}
                     </span>
                     {/* As wide as the widest, so that the number stays where it is. */}
@@ -504,6 +508,7 @@ export const UnitInput = forwardRef<HTMLInputElement, UnitInputProps>(function U
                             "[grid-area:1/1]",
                             each.value !== current.unit && "invisible",
                           )}
+                          suppressHydrationWarning
                         >
                           {name("short", each)}
                         </span>
@@ -548,7 +553,11 @@ export const UnitInput = forwardRef<HTMLInputElement, UnitInputProps>(function U
                   </SelectContent>
                 </Select>
               ) : (
-                <InputGroupText decorative data-slot="unit-input-unit-short">
+                <InputGroupText
+                  decorative
+                  data-slot="unit-input-unit-short"
+                  suppressHydrationWarning
+                >
                   {name("short")}
                 </InputGroupText>
               )}
@@ -563,7 +572,7 @@ export const UnitInput = forwardRef<HTMLInputElement, UnitInputProps>(function U
               />
             )}
             {/* Read after the number, which would else be a number of nothing. */}
-            <span id={`${id}-unit`} hidden>
+            <span id={`${id}-unit`} hidden suppressHydrationWarning>
               {name("long")}
             </span>
             {region}

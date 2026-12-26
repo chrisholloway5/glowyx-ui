@@ -171,6 +171,7 @@ export const Meter = forwardRef<HTMLDivElement, MeterProps>(function Meter(
         data-slot="meter"
         data-size={size}
         data-tone={value === null ? undefined : tone}
+        suppressHydrationWarning
         value={clamped ?? min}
         min={min}
         max={max}
@@ -298,7 +299,7 @@ export const MeterValue = forwardRef<HTMLSpanElement, MeterValueProps>(function 
     >
       {/* Base UI hands on the value held between the limits, and ours is the true one. In a bdi, or "7 of 10" would begin
           with its "of" in a right-to-left page. */}
-      {() => <bdi>{children ? children(text, value, band) : text}</bdi>}
+      {() => <bdi suppressHydrationWarning>{children ? children(text, value, band) : text}</bdi>}
     </BaseMeter.Value>
   );
 });

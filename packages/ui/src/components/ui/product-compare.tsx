@@ -281,7 +281,9 @@ export const ProductCompare = forwardRef<HTMLElement, ProductCompareProps>(funct
       );
     }
     if (typeof value === "number") {
-      return <bdi>{new Intl.NumberFormat(locale, format).format(value)}</bdi>;
+      return (
+        <bdi suppressHydrationWarning>{new Intl.NumberFormat(locale, format).format(value)}</bdi>
+      );
     }
     return typeof value === "string" ? <bdi>{value}</bdi> : value;
   };

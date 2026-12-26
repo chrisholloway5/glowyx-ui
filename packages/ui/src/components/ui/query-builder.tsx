@@ -387,6 +387,7 @@ export const QueryBuilder = forwardRef<HTMLElement, QueryBuilderProps>(function 
             <p
               data-slot="query-builder-sentence"
               className="wrap-anywhere m-0 text-muted-foreground text-sm"
+              suppressHydrationWarning
             >
               {write(query)}
             </p>
@@ -784,7 +785,7 @@ export const QueryRule = memo(
     const message = !field ? labels.gone : isWrong ? labels.unfinished : undefined;
     const isKept = operator === undefined;
     const contents = readOnly ? (
-      <p data-slot="query-rule-text" className="wrap-anywhere m-0">
+      <p data-slot="query-rule-text" className="wrap-anywhere m-0" suppressHydrationWarning>
         {queryToText(rule, fields, options)}
       </p>
     ) : (

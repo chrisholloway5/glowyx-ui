@@ -198,12 +198,18 @@ export const CartButton = forwardRef<HTMLElement, CartButtonProps>(function Cart
                     countClasses[size],
                   ],
             )}
+            suppressHydrationWarning
           />
         )}
       </span>
       {shape === "label" && <span data-slot="cart-button-label">{word}</span>}
       {amount && (
-        <span data-slot="cart-button-total" dir="auto" className="tabular-nums @max-xs:hidden">
+        <span
+          data-slot="cart-button-total"
+          dir="auto"
+          className="tabular-nums @max-xs:hidden"
+          suppressHydrationWarning
+        >
           {amount}
         </span>
       )}
@@ -225,6 +231,7 @@ export const CartButton = forwardRef<HTMLElement, CartButtonProps>(function Cart
     "data-variant": variant,
     "data-size": size,
     "aria-label": labels?.name ? labels.name(count, amount) : defaultName(word, count, amount),
+    suppressHydrationWarning: true,
     "aria-busy": busy || undefined,
   };
 

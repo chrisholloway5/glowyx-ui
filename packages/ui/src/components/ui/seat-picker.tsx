@@ -718,6 +718,7 @@ export const SeatPickerSeat = forwardRef<SVGGElement, SeatPickerSeatProps>(funct
       data-seat={seat.id}
       data-status={status === "free" ? undefined : status}
       data-selected={selected ? "" : undefined}
+      suppressHydrationWarning
       {...props}
     >
       {drawSeat({
@@ -1290,6 +1291,7 @@ export const SeatPickerLegend = forwardRef<HTMLUListElement, SeatPickerLegendPro
               <span
                 data-slot="seat-picker-legend-price"
                 className="text-muted-foreground tabular-nums"
+                suppressHydrationWarning
               >
                 {price}
               </span>
@@ -1392,7 +1394,11 @@ export const SeatPickerList = forwardRef<HTMLDivElement, SeatPickerListProps>(
                     )}
                   </span>
                   {price !== undefined && (
-                    <span data-slot="seat-picker-item-price" className="shrink-0 tabular-nums">
+                    <span
+                      data-slot="seat-picker-item-price"
+                      className="shrink-0 tabular-nums"
+                      suppressHydrationWarning
+                    >
                       {write(price)}
                     </span>
                   )}
@@ -1421,7 +1427,7 @@ export const SeatPickerList = forwardRef<HTMLDivElement, SeatPickerListProps>(
             className="m-0 flex items-baseline justify-between gap-3 font-semibold tabular-nums"
           >
             <span>{words.total}</span>
-            <span>{sum}</span>
+            <span suppressHydrationWarning>{sum}</span>
           </p>
         )}
       </div>

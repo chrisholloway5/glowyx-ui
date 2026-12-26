@@ -78,6 +78,7 @@ const Frame = forwardRef<SVGSVGElement, FrameProps>(function Frame(
       ref={ref}
       {...stateIconProps(slot, { on: true, size, weight, label }, className, props)}
       data-on={undefined}
+      suppressHydrationWarning
       {...props}
     >
       <MarksOver marks={marks}>{children}</MarksOver>

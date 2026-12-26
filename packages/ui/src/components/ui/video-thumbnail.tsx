@@ -394,7 +394,7 @@ export const VideoThumbnail = forwardRef<HTMLElement, VideoThumbnailProps>(funct
         stop();
       },
       children: (
-        <span data-slot="video-thumbnail-name" className="sr-only">
+        <span data-slot="video-thumbnail-name" className="sr-only" suppressHydrationWarning>
           {name}
         </span>
       ),

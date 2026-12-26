@@ -899,7 +899,7 @@ const Tile = memo(function Tile({
       )}
     >
       {/* The whole name in one piece. What is drawn below says the same in parts. */}
-      <span data-slot="media-picker-label" className="sr-only">
+      <span data-slot="media-picker-label" className="sr-only" suppressHydrationWarning>
         {label}
       </span>
       <span
@@ -937,7 +937,7 @@ const Tile = memo(function Tile({
           data-slot="media-picker-facts"
           className="shrink-0 text-muted-foreground text-xs tabular-nums @max-lg:hidden"
         >
-          <bdi>{facts}</bdi>
+          <bdi suppressHydrationWarning>{facts}</bdi>
         </span>
       )}
       {(multiple || isChosen || !isGrid) && (
@@ -1250,7 +1250,7 @@ function Details({
                         {name}
                       </dt>
                       <dd data-slot="media-picker-details-fact" className="wrap-anywhere">
-                        <bdi>{fact}</bdi>
+                        <bdi suppressHydrationWarning>{fact}</bdi>
                       </dd>
                     </div>
                   ),

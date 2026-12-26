@@ -327,8 +327,10 @@ export const CartLineImage = forwardRef<HTMLImageElement, CartLineImageProps>(
             data-slot="cart-line-count"
             className="absolute -end-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-foreground px-1.5 font-semibold text-background text-xs leading-none tabular-nums ring-2 ring-(--glowyx-cart-line-surface,var(--background)) [print-color-adjust:exact] forced-colors:border forced-colors:bg-[Canvas]"
           >
-            <span aria-hidden="true">{number}</span>
-            <span data-slot="cart-line-count-text" className="sr-only">
+            <span aria-hidden="true" suppressHydrationWarning>
+              {number}
+            </span>
+            <span data-slot="cart-line-count-text" className="sr-only" suppressHydrationWarning>
               {words.quantity(number)}
             </span>
           </span>
@@ -519,6 +521,7 @@ export const CartLineQuantity = forwardRef<HTMLDivElement, CartLineQuantityProps
           ref={ref}
           data-slot="cart-line-quantity"
           className={cn(classes, "text-[0.8125rem] text-muted-foreground leading-5 tabular-nums")}
+          suppressHydrationWarning
         >
           {line.words.quantity(writeQuantity(shown, props.unit, locale))}
         </div>
@@ -601,6 +604,7 @@ export const CartLinePrice = forwardRef<HTMLDivElement, CartLinePriceProps>(func
           data-slot="cart-line-each"
           dir="auto"
           className="text-muted-foreground text-xs leading-4 tabular-nums"
+          suppressHydrationWarning
         >
           {words.each(single)}
         </span>

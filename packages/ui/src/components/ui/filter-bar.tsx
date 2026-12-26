@@ -967,6 +967,7 @@ export const FilterChip = forwardRef<HTMLElement, FilterChipProps>(function Filt
         disabled={disabled}
         aria-label={label}
         className={cn(partClasses, partButtonClasses, classes)}
+        suppressHydrationWarning
       >
         {words}
       </PopoverTrigger>
@@ -1053,6 +1054,7 @@ export const FilterChip = forwardRef<HTMLElement, FilterChipProps>(function Filt
                         : undefined
                     }
                     className="max-w-64 truncate"
+                    suppressHydrationWarning
                   >
                     {says ? says.value : field?.label}
                   </span>
@@ -1084,6 +1086,7 @@ export const FilterChip = forwardRef<HTMLElement, FilterChipProps>(function Filt
       ...(says && {
         role: "group",
         "aria-label": isBroken ? `${says.sentence}. ${labels.broken}` : says.sentence,
+        suppressHydrationWarning: true,
         "aria-disabled": disabled || undefined,
       }),
       "data-size": size,

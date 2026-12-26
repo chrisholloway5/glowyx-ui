@@ -519,7 +519,7 @@ export const ChoiceChip = forwardRef<HTMLElement, ChoiceChipProps>(function Choi
             {children}
             {/* In one piece with its comma, or screen readers run the two together. */}
             {written !== undefined && (
-              <span data-slot="choice-chip-hidden" className="sr-only">
+              <span data-slot="choice-chip-hidden" className="sr-only" suppressHydrationWarning>
                 {`, ${written}`}
               </span>
             )}
@@ -529,6 +529,7 @@ export const ChoiceChip = forwardRef<HTMLElement, ChoiceChipProps>(function Choi
               aria-hidden="true"
               data-slot="choice-chip-count"
               className="font-normal text-(color:--glowyx-choice-chips-count,var(--muted-foreground)) tabular-nums"
+              suppressHydrationWarning
             >
               {written}
             </span>

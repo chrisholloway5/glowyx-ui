@@ -347,12 +347,14 @@ function EitherWay({ sure, estimated }: { sure: string; estimated: string }) {
       <span
         data-slot="order-summary-sure"
         className="group-has-[[data-estimated]]/order-summary:hidden"
+        suppressHydrationWarning
       >
         {sure}
       </span>
       <span
         data-slot="order-summary-estimated"
         className="hidden group-has-[[data-estimated]]/order-summary:inline"
+        suppressHydrationWarning
       >
         {estimated}
       </span>
@@ -441,7 +443,9 @@ export const OrderSummaryHeader = forwardRef<HTMLElement, OrderSummaryHeaderProp
                         data-slot="order-summary-bar-total"
                         className={cn("ms-auto whitespace-nowrap", figureClasses)}
                       >
-                        <bdi data-slot="order-summary-bar-amount">{amount}</bdi>
+                        <bdi data-slot="order-summary-bar-amount" suppressHydrationWarning>
+                          {amount}
+                        </bdi>
                       </span>
                     </>
                   )}
@@ -647,7 +651,11 @@ export const OrderSummaryRow = forwardRef<HTMLElement, OrderSummaryRowProps>(
                     (isFree ? (
                       words.free
                     ) : (
-                      <bdi data-slot="order-summary-amount" className="whitespace-nowrap">
+                      <bdi
+                        data-slot="order-summary-amount"
+                        className="whitespace-nowrap"
+                        suppressHydrationWarning
+                      >
                         {format(amount)}
                       </bdi>
                     ))))}
@@ -753,6 +761,7 @@ export const OrderSummaryTotal = forwardRef<HTMLElement, OrderSummaryTotalProps>
               <dd
                 data-slot="order-summary-tax"
                 className="m-0 basis-full text-muted-foreground text-xs leading-4 tabular-nums"
+                suppressHydrationWarning
               >
                 {words.tax(format(tax))}
               </dd>

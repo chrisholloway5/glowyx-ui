@@ -1304,7 +1304,11 @@ export const ColorPickerContrast = forwardRef<HTMLDivElement, ColorPickerContras
         >
           Aa
         </span>
-        <span data-slot="color-picker-ratio" className="font-medium text-foreground tabular-nums">
+        <span
+          data-slot="color-picker-ratio"
+          className="font-medium text-foreground tabular-nums"
+          suppressHydrationWarning
+        >
           {new Intl.NumberFormat(language, { minimumFractionDigits: 2 }).format(ratio)}:1
         </span>
         <span

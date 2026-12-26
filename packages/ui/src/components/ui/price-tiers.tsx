@@ -311,7 +311,11 @@ export const PriceTiers = forwardRef<HTMLDivElement, PriceTiersProps>(function P
     ? { "aria-labelledby": ariaLabelledBy }
     : { "aria-label": ariaLabel ?? words.name };
   const badge = (saving: string) => (
-    <Badge variant="secondary" className="bg-accent text-accent-foreground">
+    <Badge
+      variant="secondary"
+      className="bg-accent text-accent-foreground"
+      suppressHydrationWarning
+    >
       {saving}
     </Badge>
   );
@@ -378,6 +382,7 @@ export const PriceTiers = forwardRef<HTMLDivElement, PriceTiersProps>(function P
                       value={row.from}
                       aria-label={choiceOf(row)}
                       className="after:absolute after:inset-0 after:cursor-(--glowyx-cursor-action,pointer) after:content-[''] [&:focus-visible]:ring-0 [&:focus-visible]:ring-offset-0"
+                      suppressHydrationWarning
                     />
                   )}
                   <span>
@@ -386,6 +391,7 @@ export const PriceTiers = forwardRef<HTMLDivElement, PriceTiersProps>(function P
                       // On a page from right to left "1 to 9" would be drawn as "to 9 1".
                       dir="auto"
                       className="whitespace-nowrap"
+                      suppressHydrationWarning
                     >
                       {row.range}
                     </span>
@@ -401,7 +407,11 @@ export const PriceTiers = forwardRef<HTMLDivElement, PriceTiersProps>(function P
                 </span>
                 {row.isCurrent && !canChoose && <> {currentWords}</>}
               </TableCell>
-              <TableCell numeric className={cn(row.isCurrent && "font-medium")}>
+              <TableCell
+                numeric
+                className={cn(row.isCurrent && "font-medium")}
+                suppressHydrationWarning
+              >
                 {row.price ?? words.ask}
                 {row.flat && (
                   <span
@@ -436,12 +446,14 @@ export const PriceTiers = forwardRef<HTMLDivElement, PriceTiersProps>(function P
             data-slot="price-tiers-range"
             dir="auto"
             className={cn("self-start text-muted-foreground", isCard && "text-[0.8125rem]")}
+            suppressHydrationWarning
           >
             {row.range}
           </span>
           <span
             data-slot="price-tiers-price"
             className={cn("font-semibold", isCard && (size === "sm" ? "text-base" : "text-lg"))}
+            suppressHydrationWarning
           >
             {row.price ?? words.ask}
           </span>
@@ -459,7 +471,7 @@ export const PriceTiers = forwardRef<HTMLDivElement, PriceTiersProps>(function P
           )}
           {row.saving && isCard && badge(words.save(row.saving))}
           {row.saving && !isCard && (
-            <span data-slot="price-tiers-saving" className="text-xs">
+            <span data-slot="price-tiers-saving" className="text-xs" suppressHydrationWarning>
               {words.save(row.saving)}
             </span>
           )}
@@ -471,7 +483,13 @@ export const PriceTiers = forwardRef<HTMLDivElement, PriceTiersProps>(function P
         className: look,
       };
       return canChoose ? (
-        <BaseRadio.Root key={row.from} value={row.from} aria-label={choiceOf(row)} {...mark}>
+        <BaseRadio.Root
+          key={row.from}
+          value={row.from}
+          aria-label={choiceOf(row)}
+          suppressHydrationWarning
+          {...mark}
+        >
           {content}
         </BaseRadio.Root>
       ) : (
@@ -527,7 +545,9 @@ export const PriceTiers = forwardRef<HTMLDivElement, PriceTiersProps>(function P
         <div data-slot="price-tiers-summary" className="flex min-w-0 flex-col gap-1">
           {total && (
             <p data-slot="price-tiers-total" className="m-0 font-medium tabular-nums">
-              <span dir="auto">{total}</span>
+              <span dir="auto" suppressHydrationWarning>
+                {total}
+              </span>
             </p>
           )}
           {rows.length > 1 && (
@@ -545,7 +565,12 @@ export const PriceTiers = forwardRef<HTMLDivElement, PriceTiersProps>(function P
                 data-slot="price-tiers-hint-icon"
                 className="mt-[calc((1lh-1rem)/2)] size-4 shrink-0 rtl:-scale-x-100"
               />
-              <span data-slot="price-tiers-advice" dir="auto" className="min-w-0">
+              <span
+                data-slot="price-tiers-advice"
+                dir="auto"
+                className="min-w-0"
+                suppressHydrationWarning
+              >
                 {advice}
               </span>
             </p>

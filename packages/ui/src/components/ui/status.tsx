@@ -148,6 +148,7 @@ export const Status = forwardRef<HTMLSpanElement, StatusProps>(function Status(
             data-slot="status-label"
             // self-baseline: the line of the word is the status's, and not the edge of the dot.
             className="wrap-break-word min-w-0 self-baseline"
+            suppressHydrationWarning={props.suppressHydrationWarning}
           >
             {children}
           </span>

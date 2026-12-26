@@ -437,13 +437,17 @@ export const CurrencyInput = forwardRef<HTMLInputElement, CurrencyInputProps>(
             />
             {currency && (
               // By its name, as each screen reader reads "€" in another way.
-              <InputGroupText data-slot="currency-input-name" className="sr-only">
+              <InputGroupText
+                data-slot="currency-input-name"
+                className="sr-only"
+                suppressHydrationWarning
+              >
                 {list.nameOf(currency as CurrencyCode)}
               </InputGroupText>
             )}
             {!isChoice && currency && sign !== "none" && (
               <InputGroupAddon align={signSide}>
-                <InputGroupText decorative data-slot="currency-input-sign">
+                <InputGroupText decorative data-slot="currency-input-sign" suppressHydrationWarning>
                   {unmarked(parts[at]?.value ?? currency)}
                 </InputGroupText>
               </InputGroupAddon>
@@ -461,6 +465,7 @@ export const CurrencyInput = forwardRef<HTMLInputElement, CurrencyInputProps>(
                 >
                   <ComboboxTrigger
                     aria-label={words.currency(list.nameOf(currency as CurrencyCode), currency)}
+                    suppressHydrationWarning
                     render={<InputGroupButton />}
                   >
                     {currency}

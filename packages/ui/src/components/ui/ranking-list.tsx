@@ -650,6 +650,7 @@ function Lists({
                 // The row has the same grey.
                 readOnly && place > 1 && "bg-background",
               )}
+              suppressHydrationWarning
             >
               {write(place)}
             </span>
@@ -886,6 +887,7 @@ function Lists({
               <span
                 data-slot="ranking-list-number"
                 className={cn(numberBox, numberTone(0, false), "border-transparent")}
+                suppressHydrationWarning
               >
                 {write(ranked.length + index + 1)}
               </span>

@@ -389,6 +389,7 @@ const Line = forwardRef<HTMLElement, LineProps>(function Line({ cues, speaker, .
                 !showTimes &&
                   "sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:start-4 focus-visible:z-10 focus-visible:bg-background focus-visible:px-1",
               )}
+              suppressHydrationWarning
             >
               <span dir="ltr">{clock}</span>
             </button>

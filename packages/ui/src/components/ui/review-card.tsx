@@ -663,12 +663,13 @@ export const ReviewCardVote = forwardRef<HTMLElement, ReviewCardVoteProps>(funct
                 aria-hidden="true"
                 data-slot="review-card-helpful-count"
                 className="font-normal text-muted-foreground tabular-nums"
+                suppressHydrationWarning
               >
                 {written}
               </span>
             )}
             {/* In one piece with its comma, or screen readers run the two together. */}
-            <span data-slot="review-card-hidden" className="sr-only">
+            <span data-slot="review-card-hidden" className="sr-only" suppressHydrationWarning>
               {`${count > 0 ? `, ${words.votes(count, written)}` : ""}, ${name}`}
             </span>
           </Toggle>

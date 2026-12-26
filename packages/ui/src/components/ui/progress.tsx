@@ -116,6 +116,7 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progr
         data-size={size}
         data-tone={tone}
         value={value}
+        suppressHydrationWarning
         className={mergeClassName(
           cn("flex w-full flex-col gap-2", tone !== "brand" && toneRing[tone]),
           className,
@@ -216,6 +217,7 @@ export const ProgressValue = forwardRef<HTMLSpanElement, ProgressValueProps>(fun
         "text-end text-muted-foreground text-sm leading-snug tabular-nums",
         className,
       )}
+      suppressHydrationWarning
       {...props}
     >
       {stepText === undefined

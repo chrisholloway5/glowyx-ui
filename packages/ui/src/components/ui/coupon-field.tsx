@@ -170,6 +170,7 @@ export const CouponFieldChip = forwardRef<HTMLDivElement, CouponFieldChipProps>(
                   <bdi
                     data-slot="coupon-field-chip-saving"
                     className="whitespace-nowrap text-success tabular-nums"
+                    suppressHydrationWarning
                   >
                     {/* A shop may hand it over as what is taken off, with a minus already. */}
                     {format(less.startsWith("-") ? less : `-${less}`)}

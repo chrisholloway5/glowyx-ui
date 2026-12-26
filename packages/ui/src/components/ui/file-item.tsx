@@ -306,7 +306,12 @@ export const FileItem = forwardRef<HTMLDivElement, FileItemProps>(function FileI
 
   const note = uploading ? (
     // The progress bar says it to screen readers.
-    <span data-slot="file-item-size" aria-hidden="true" className="tabular-nums">
+    <span
+      data-slot="file-item-size"
+      aria-hidden="true"
+      className="tabular-nums"
+      suppressHydrationWarning
+    >
       {chip ? percent : labels.uploading(percent)}
     </span>
   ) : state === "error" || missing ? (
@@ -355,7 +360,7 @@ export const FileItem = forwardRef<HTMLDivElement, FileItemProps>(function FileI
       {/* Its long form is read after the name. Something always stands here, so the height stays. */}
       {(known || !hasDetail) && (known || !chip) && (
         <span data-slot="file-item-size" aria-hidden="true" className="tabular-nums">
-          <bdi>{known || kind}</bdi>
+          <bdi suppressHydrationWarning>{known || kind}</bdi>
         </span>
       )}
       {known && hasDetail && <span aria-hidden="true">{"\u00a0· "}</span>}
@@ -450,6 +455,7 @@ export const FileItem = forwardRef<HTMLDivElement, FileItemProps>(function FileI
           <span
             data-slot="file-item-words"
             className="sr-only"
+            suppressHydrationWarning
           >{`, ${facts.filter(Boolean).join(", ")}`}</span>
         </span>
         <span

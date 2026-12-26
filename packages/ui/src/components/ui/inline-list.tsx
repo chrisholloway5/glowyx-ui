@@ -209,6 +209,7 @@ export const InlineList = forwardRef<HTMLElement, InlineListProps>(function Inli
           sentence ? "list-none" : "relative min-w-0 max-w-full list-none wrap-break-word",
           sentence && isList && "inline",
         )}
+        suppressHydrationWarning
       >
         {!sentence && i > 0 && (
           <span

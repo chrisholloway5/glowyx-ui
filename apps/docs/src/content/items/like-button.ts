@@ -144,7 +144,7 @@ export default {
   motion:
     "The icon dips and fills in 260 ms, a ring and six specks fly out for half a second, and the digits that change roll up or down. The burst starts at most once in 300 ms and stays inside the button's height. With reduced motion everything changes at once, without a burst.",
   size: {
-    limit: 3050,
+    limit: 3100,
     why: "The burst, the count that rolls and the words for a screen reader are one button.",
   },
   variables: [

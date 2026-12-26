@@ -259,7 +259,11 @@ export const FreeShippingMeter = forwardRef<HTMLDivElement, FreeShippingMeterPro
           ) : (
             <>
               {sentence.slice(0, at)}
-              <strong data-slot="free-shipping-meter-amount" className="font-semibold">
+              <strong
+                data-slot="free-shipping-meter-amount"
+                className="font-semibold"
+                suppressHydrationWarning
+              >
                 {amount}
               </strong>
               {sentence.slice(at + amount.length)}
@@ -332,7 +336,11 @@ export const FreeShippingMeter = forwardRef<HTMLDivElement, FreeShippingMeterPro
                 data-reached={isReached ? "" : undefined}
                 className="col-start-1 row-span-3 row-start-1 grid min-w-0 grid-rows-subgrid"
               >
-                <span data-slot="free-shipping-meter-step" className="sr-only">
+                <span
+                  data-slot="free-shipping-meter-step"
+                  className="sr-only"
+                  suppressHydrationWarning
+                >
                   {isReached ? words.stepReached(label) : words.stepMissing(label, write(missing))}
                 </span>
                 <span
@@ -370,7 +378,7 @@ export const FreeShippingMeter = forwardRef<HTMLDivElement, FreeShippingMeterPro
                       data-slot="free-shipping-meter-at"
                       className="block text-muted-foreground tabular-nums"
                     >
-                      <bdi>{write(at)}</bdi>
+                      <bdi suppressHydrationWarning>{write(at)}</bdi>
                     </span>
                   </span>
                 )}

@@ -140,7 +140,11 @@ export const StockStatus = forwardRef<HTMLSpanElement, StockStatusProps>(functio
 
   const wordsAndDetail = (
     <>
-      <span data-slot="stock-status-label" className="font-medium text-foreground">
+      <span
+        data-slot="stock-status-label"
+        className="font-medium text-foreground"
+        suppressHydrationWarning
+      >
         {words}
       </span>{" "}
       {hasDetail && (
@@ -166,6 +170,7 @@ export const StockStatus = forwardRef<HTMLSpanElement, StockStatusProps>(functio
     {
       ...(isDot && {
         title: typeof detail === "string" && hasDetail ? `${words}, ${detail}` : words,
+        suppressHydrationWarning: true,
       }),
       ...props,
       children: isDot ? (
@@ -184,7 +189,7 @@ export const StockStatus = forwardRef<HTMLSpanElement, StockStatusProps>(functio
             )}
           />
           <span data-slot="stock-status-words" className="sr-only">
-            <span>{words}</span>
+            <span suppressHydrationWarning>{words}</span>
             {hasDetail && (
               <span>
                 , <span>{detail}</span>

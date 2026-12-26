@@ -107,6 +107,7 @@ export const DayHeading = forwardRef<HTMLElement, DayHeadingProps>(function DayH
         // In an Arabic page an English "15 December" would turn into "December 15".
         dir={date ? directionOf(locale) : undefined}
         className={cn("wrap-break-word relative m-0", size === "sm" ? "text-xs" : "text-sm")}
+        suppressHydrationWarning
       >
         {text === full ? (
           text

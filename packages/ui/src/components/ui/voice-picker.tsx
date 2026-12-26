@@ -442,6 +442,7 @@ export const VoicePickerTrigger = forwardRef<HTMLButtonElement, VoicePickerTrigg
                   <span
                     data-slot="voice-picker-value-language"
                     className="ms-2 text-muted-foreground"
+                    suppressHydrationWarning
                   >
                     {languageName(lang, locale)}
                   </span>
@@ -828,6 +829,7 @@ export const VoicePickerItem = forwardRef<HTMLDivElement, VoicePickerItemProps>(
         variant="outline"
         data-slot="voice-picker-language"
         className="max-w-full shrink-0 font-normal text-muted-foreground"
+        suppressHydrationWarning
       >
         {languageName(lang, locale)}
       </Badge>

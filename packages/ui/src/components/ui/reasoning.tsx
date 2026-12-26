@@ -309,8 +309,10 @@ export const ReasoningTrigger = forwardRef<HTMLElement, ReasoningTriggerProps>(
       else
         words = (
           <>
-            <span aria-hidden="true">{labels.done(short)}</span>
-            <span data-slot="reasoning-title-text" className="sr-only">
+            <span aria-hidden="true" suppressHydrationWarning>
+              {labels.done(short)}
+            </span>
+            <span data-slot="reasoning-title-text" className="sr-only" suppressHydrationWarning>
               {labels.done(long)}
             </span>
           </>
@@ -356,12 +358,17 @@ export const ReasoningTrigger = forwardRef<HTMLElement, ReasoningTriggerProps>(
                   data-slot="reasoning-time"
                   aria-hidden="true"
                   className="text-xs tabular-nums leading-4"
+                  suppressHydrationWarning
                 >
                   {short}
                 </span>
                 {/* Seconds that count on would be read again and again. */}
                 {!isRunning && (
-                  <span data-slot="reasoning-time-text" className="sr-only">{`, ${long}`}</span>
+                  <span
+                    data-slot="reasoning-time-text"
+                    className="sr-only"
+                    suppressHydrationWarning
+                  >{`, ${long}`}</span>
                 )}
               </>
             )}

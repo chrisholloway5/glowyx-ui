@@ -525,6 +525,7 @@ export const DataTableViews = forwardRef<HTMLDivElement, DataTableViewsProps>(
             <span
               data-slot="data-table-views-count"
               className="shrink-0 font-normal text-muted-foreground tabular-nums forced-colors:text-inherit"
+              suppressHydrationWarning
             >
               {numbers.format(view.count)}
             </span>

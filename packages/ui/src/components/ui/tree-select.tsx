@@ -433,7 +433,7 @@ export const TreeSelectTrigger = forwardRef<HTMLButtonElement, TreeSelectTrigger
               )}
               {way.length > 1 && " "}
               {/* By its own direction, or an English name in an Arabic page is cut off at its start. */}
-              <span dir="auto" data-slot="tree-select-value">
+              <span dir="auto" data-slot="tree-select-value" suppressHydrationWarning>
                 {text}
               </span>
             </>

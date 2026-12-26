@@ -287,6 +287,7 @@ function Face({
           // 24px, whatever is drawn in it, and above the middle and its number: a knob's dot is near to both.
           className="absolute z-1 flex size-6 -translate-1/2 items-center justify-center rounded-full focus-visible:outline-hidden"
           style={placeOf(spot)}
+          suppressHydrationWarning
         >
           <span
             data-slot="angle-slider-grip"
@@ -695,6 +696,7 @@ export const AngleSliderValue = forwardRef<HTMLSpanElement, AngleSliderValueProp
           valueText[size],
           className,
         )}
+        suppressHydrationWarning
         {...props}
       >
         {input ? (

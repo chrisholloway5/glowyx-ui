@@ -734,6 +734,7 @@ export const MediaButton = forwardRef<HTMLElement, MediaButtonProps>(function Me
               ["group-data-native/media:invisible", iconClasses[player.size]],
               className,
             )}
+            suppressHydrationWarning
             {...props}
           />
         }
@@ -1110,7 +1111,7 @@ export const MediaTime = forwardRef<HTMLSpanElement, MediaTimeProps>(function Me
             {duration === null && show === "remaining" ? clock(total) : written}
           </span>
           {(duration !== null || show === "current") && (
-            <span data-slot="media-time-spoken" className="sr-only">
+            <span data-slot="media-time-spoken" className="sr-only" suppressHydrationWarning>
               {spoken}
             </span>
           )}

@@ -217,6 +217,7 @@ export const CharacterCount = forwardRef<HTMLElement, CharacterCountProps>(funct
               variant === "bar" && over && "h-1 forced-colors:h-2",
               !shown && "invisible",
             )}
+            suppressHydrationWarning
           >
             {variant === "text" && (count === null ? limit : words)}
             {variant === "ring" && (
@@ -262,6 +263,7 @@ export const CharacterCount = forwardRef<HTMLElement, CharacterCountProps>(funct
                   <span
                     data-slot="character-count-number"
                     className="relative text-[0.6875rem] leading-none tracking-tight"
+                    suppressHydrationWarning
                   >
                     {number.format(left)}
                   </span>
@@ -284,7 +286,7 @@ export const CharacterCount = forwardRef<HTMLElement, CharacterCountProps>(funct
           {inField ? (
             <BaseField.Description render={<span />} {...limitProps} />
           ) : (
-            <span {...limitProps} />
+            <span suppressHydrationWarning {...limitProps} />
           )}
           {region}
         </>

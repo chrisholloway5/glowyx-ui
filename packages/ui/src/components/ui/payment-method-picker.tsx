@@ -510,6 +510,7 @@ export const PaymentMethod = forwardRef<HTMLElement, PaymentMethodProps>(functio
                   <bdi
                     data-slot="payment-method-fee"
                     className="text-muted-foreground tabular-nums"
+                    suppressHydrationWarning
                   >
                     {cost}
                   </bdi>
@@ -581,6 +582,7 @@ export const PaymentMethod = forwardRef<HTMLElement, PaymentMethodProps>(functio
       disabled={disabled}
       className={cn(cardClasses, variant === "rows" && rowClasses, className)}
       style={style}
+      suppressHydrationWarning
     >
       {body}
     </RadioCard>

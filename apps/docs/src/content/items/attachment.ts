@@ -228,7 +228,7 @@ export default {
     },
   ],
   size: {
-    limit: 4500,
+    limit: 4600,
     why: "It has four states in three forms, a list that scrolls, and the words of each for a screen reader.",
   },
   props: [

@@ -348,12 +348,17 @@ export const ToolCallTrigger = forwardRef<HTMLElement, ToolCallTriggerProps>(
                   data-slot="tool-call-time"
                   aria-hidden="true"
                   className="text-xs tabular-nums leading-4"
+                  suppressHydrationWarning
                 >
                   {formatElapsed(elapsed, { locale })}
                 </span>
                 {/* Seconds that count on would be read again and again. */}
                 {!isActive(status) && (
-                  <span data-slot="tool-call-time-text" className="sr-only">
+                  <span
+                    data-slot="tool-call-time-text"
+                    className="sr-only"
+                    suppressHydrationWarning
+                  >
                     {`, ${formatElapsed(elapsed, { locale, long: true })}`}
                   </span>
                 )}

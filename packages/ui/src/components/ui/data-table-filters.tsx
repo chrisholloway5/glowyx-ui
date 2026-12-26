@@ -383,6 +383,7 @@ function Line({
         <span
           data-slot="data-table-filters-count"
           className="text-muted-foreground text-xs tabular-nums"
+          suppressHydrationWarning
         >
           {count}
         </span>
@@ -900,6 +901,7 @@ const FilterButton = forwardRef(function ColumnFilterButton<Row>(
                 applied && iconOnly && "text-primary forced-colors:border",
                 className,
               )}
+              suppressHydrationWarning
               {...props}
             />
           }
@@ -913,7 +915,11 @@ const FilterButton = forwardRef(function ColumnFilterButton<Row>(
                 {text !== undefined && (
                   <>
                     {": "}
-                    <span data-slot="column-filter-value" className="font-medium">
+                    <span
+                      data-slot="column-filter-value"
+                      className="font-medium"
+                      suppressHydrationWarning
+                    >
                       {text}
                     </span>
                   </>
@@ -1210,7 +1216,11 @@ const Filters = forwardRef(function DataTableFilters<Row>(
       >
         <ListFilterIcon aria-hidden="true" />
         {words.filters}
-        {active > 0 && <Badge className="-me-1.5 tabular-nums">{write(active)}</Badge>}
+        {active > 0 && (
+          <Badge className="-me-1.5 tabular-nums" suppressHydrationWarning>
+            {write(active)}
+          </Badge>
+        )}
       </DrawerTrigger>
       <DrawerContent closeLabel={words.close}>
         <DrawerHeader>
@@ -1367,6 +1377,7 @@ const Active = forwardRef(function ActiveFilters<Row>(
                     // Two may have the same id when they come from an address.
                     key={`${filter.id} ${filters.slice(0, at).filter(({ id }) => id === filter.id).length}`}
                     onRemove={() => keep(filters.filter((_, other) => other !== at))}
+                    suppressHydrationWarning
                   >
                     {queryToText(filter, fields, { locale: look.locale, words })}
                   </Tag>

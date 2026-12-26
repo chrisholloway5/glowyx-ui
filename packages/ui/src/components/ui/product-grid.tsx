@@ -448,7 +448,9 @@ export const ProductGridCount = forwardRef<HTMLElement, ProductGridCountProps>(
           <>
             {/* It begins with a number, which has no direction. */}
             {text !== undefined ? (
-              <bdi data-slot="product-grid-count-text">{text}</bdi>
+              <bdi data-slot="product-grid-count-text" suppressHydrationWarning>
+                {text}
+              </bdi>
             ) : (
               <span
                 aria-hidden="true"
@@ -513,6 +515,7 @@ export const ProductGridMore = forwardRef<HTMLElement, ProductGridMoreProps>(
         labels={words}
         {...props}
         variant="progress"
+        suppressHydrationWarning
       />
     );
   },

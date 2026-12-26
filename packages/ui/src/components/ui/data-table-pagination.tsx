@@ -279,11 +279,21 @@ const Pagination = forwardRef(function DataTablePagination<Row>(
         data-slot="data-table-pagination-info"
         className="flex flex-wrap items-baseline gap-x-4 gap-y-0.5"
       >
-        <span dir="auto" data-slot="data-table-pagination-range" className="tabular-nums">
+        <span
+          dir="auto"
+          data-slot="data-table-pagination-range"
+          className="tabular-nums"
+          suppressHydrationWarning
+        >
           {range}
         </span>
         {parts.length > 0 && (
-          <span dir="auto" data-slot="data-table-pagination-selected" className="tabular-nums">
+          <span
+            dir="auto"
+            data-slot="data-table-pagination-selected"
+            className="tabular-nums"
+            suppressHydrationWarning
+          >
             {parts.join(", ")}
           </span>
         )}
@@ -307,7 +317,7 @@ const Pagination = forwardRef(function DataTablePagination<Row>(
                   {words.pageSize}
                 </SelectFieldLabel>
                 <SelectTrigger size={size} className="w-auto tabular-nums">
-                  <SelectValue />
+                  <SelectValue suppressHydrationWarning />
                 </SelectTrigger>
                 <SelectContent>
                   {items.map((item) => (

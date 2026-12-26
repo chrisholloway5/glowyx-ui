@@ -594,7 +594,7 @@ export const AttachmentInfo = forwardRef<HTMLElement, AttachmentInfoProps>(funct
             </Truncate>,
             square ? "text-center" : undefined,
           )}
-          <span data-slot="attachment-facts" className="sr-only">
+          <span data-slot="attachment-facts" className="sr-only" suppressHydrationWarning>
             {facts}
           </span>
         </span>
@@ -611,7 +611,7 @@ export const AttachmentInfo = forwardRef<HTMLElement, AttachmentInfoProps>(funct
                 : ["text-muted-foreground", chip && "shrink-0"],
             )}
           >
-            {own ? children : <bdi>{state.note}</bdi>}
+            {own ? children : <bdi suppressHydrationWarning>{state.note}</bdi>}
           </span>
         )}
       </span>
@@ -642,6 +642,7 @@ export const AttachmentInfo = forwardRef<HTMLElement, AttachmentInfoProps>(funct
         ),
     { ...props, children: alone ? facts : lines },
     ref,
+    { suppressHydrationWarning: true },
   );
 });
 

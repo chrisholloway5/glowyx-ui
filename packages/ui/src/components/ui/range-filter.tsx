@@ -699,7 +699,7 @@ export const RangeFilterHistogram = forwardRef<HTMLDivElement, RangeFilterHistog
             {labels.empty}
           </p>
         )}
-        <span data-slot="range-filter-summary" className="sr-only">
+        <span data-slot="range-filter-summary" className="sr-only" suppressHydrationWarning>
           {summary}
         </span>
         {region}

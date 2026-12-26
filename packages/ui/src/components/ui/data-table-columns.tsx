@@ -525,13 +525,18 @@ const Columns = forwardRef<HTMLElement, DataTableColumnsProps>(function DataTabl
         <Columns3Icon aria-hidden="true" data-slot="data-table-columns-icon" />
         {hidden > 0 ? (
           <>
-            <span data-slot="data-table-columns-label" className="sr-only">
+            <span data-slot="data-table-columns-label" className="sr-only" suppressHydrationWarning>
               {words.hidden(label, count)}
             </span>
             <span aria-hidden="true" data-slot="data-table-columns-label">
               {label}
             </span>
-            <Badge aria-hidden="true" variant="secondary" className="tabular-nums">
+            <Badge
+              aria-hidden="true"
+              variant="secondary"
+              className="tabular-nums"
+              suppressHydrationWarning
+            >
               {count}
             </Badge>
           </>

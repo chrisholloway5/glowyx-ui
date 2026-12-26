@@ -323,7 +323,9 @@ export const SubscriptionOptions = forwardRef<HTMLDivElement, SubscriptionOption
               className="block font-semibold tabular-nums"
             >
               {/* On a page from right to left "€9.00 for the first box" would change its order. */}
-              <bdi>{words.trial(money.format(trial.price), trial.length)}</bdi>
+              <bdi suppressHydrationWarning>
+                {words.trial(money.format(trial.price), trial.length)}
+              </bdi>
             </span>
           )}
           {regular && trial ? (
@@ -331,7 +333,7 @@ export const SubscriptionOptions = forwardRef<HTMLDivElement, SubscriptionOption
               data-slot="subscription-options-later"
               className="block font-semibold tabular-nums"
             >
-              <bdi>
+              <bdi suppressHydrationWarning>
                 {words.later(
                   regular.period
                     ? words.per(money.format(regular.price), regular.period)
@@ -354,7 +356,11 @@ export const SubscriptionOptions = forwardRef<HTMLDivElement, SubscriptionOption
       );
 
     const chip = saving && (
-      <Badge variant="secondary" className="-my-0.5 bg-accent text-accent-foreground">
+      <Badge
+        variant="secondary"
+        className="-my-0.5 bg-accent text-accent-foreground"
+        suppressHydrationWarning
+      >
         {words.save(saving)}
       </Badge>
     );
@@ -454,6 +460,7 @@ export const SubscriptionOptions = forwardRef<HTMLDivElement, SubscriptionOption
                   saving,
                 })
           }
+          suppressHydrationWarning
         >
           <ChoiceCardTitle className={titleClasses}>
             <span data-slot="subscription-options-title">{words[type]}</span>

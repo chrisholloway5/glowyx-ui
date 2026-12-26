@@ -927,6 +927,7 @@ export const FileUploadDropzone = forwardRef<HTMLElement, FileUploadDropzoneProp
         id={id}
         data-slot="file-upload-rules"
         className={cn("text-muted-foreground text-xs/4", faded)}
+        suppressHydrationWarning
       >
         {rules}
       </span>

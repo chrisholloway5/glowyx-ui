@@ -496,7 +496,11 @@ export const GeneratedImage = forwardRef<HTMLDivElement, GeneratedImageProps>(
             >
               {word}
               {known && (
-                <span data-slot="generated-image-percent" className="ms-1.5 text-muted-foreground">
+                <span
+                  data-slot="generated-image-percent"
+                  className="ms-1.5 text-muted-foreground"
+                  suppressHydrationWarning
+                >
                   {new Intl.NumberFormat(format, { style: "percent" }).format(
                     Math.round(percent) / 100,
                   )}

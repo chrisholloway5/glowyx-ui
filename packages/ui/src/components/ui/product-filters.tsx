@@ -588,7 +588,9 @@ export const ProductFilterGroup = forwardRef<HTMLElement, ProductFilterGroupProp
         </span>
         {count > 0 && (
           <Badge variant="secondary" data-slot="product-filter-chosen" className="px-1.5">
-            <span aria-hidden="true">{new Intl.NumberFormat(locale).format(count)}</span>
+            <span aria-hidden="true" suppressHydrationWarning>
+              {new Intl.NumberFormat(locale).format(count)}
+            </span>
             <span data-slot="product-filter-chosen-text" className="sr-only">
               {`, ${words.chosen(count)}`}
             </span>
@@ -686,6 +688,7 @@ export const ProductFilterGroup = forwardRef<HTMLElement, ProductFilterGroupProp
               if (isUnfolded) setKept(chosen);
               setUnfolded(!isUnfolded);
             }}
+            suppressHydrationWarning
           >
             {isUnfolded ? words.fewer : words.more(late.length)}
           </Button>
@@ -813,8 +816,10 @@ const Option = memo(
         data-slot="product-filter-count"
         className="shrink-0 text-muted-foreground tabular-nums"
       >
-        <span aria-hidden="true">{new Intl.NumberFormat(locale).format(count)}</span>
-        <span data-slot="product-filter-count-text" className="sr-only">
+        <span aria-hidden="true" suppressHydrationWarning>
+          {new Intl.NumberFormat(locale).format(count)}
+        </span>
+        <span data-slot="product-filter-count-text" className="sr-only" suppressHydrationWarning>
           {words.count(count)}
         </span>
       </span>

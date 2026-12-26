@@ -788,7 +788,7 @@ export const TimerDisplay = forwardRef<HTMLDivElement, TimerDisplayProps>(functi
           </span>
         ) : null}
       </span>
-      <span data-slot="timer-words" className="sr-only">
+      <span data-slot="timer-words" className="sr-only" suppressHydrationWarning>
         {isKnown ? wordsOf(passed * 1000, mode, duration, labels, locale) : ""}
       </span>
       {children}

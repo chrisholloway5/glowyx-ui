@@ -188,6 +188,7 @@ export const IntervalTimerPlan = forwardRef<HTMLElement, IntervalTimerPlanProps>
       "flex h-2 w-full min-w-0 items-center",
       {
         role: "img",
+        suppressHydrationWarning: true,
         "aria-label": wordsFor(labels).plan(roundsOf(rounds, steps), inWords(total, locale)),
         ...props,
         style: { gap, ...props.style },
@@ -489,7 +490,7 @@ export const IntervalTimer = forwardRef<HTMLElement, IntervalTimerProps>(functio
             >
               {face}
             </span>
-            <span data-slot="interval-timer-words" className="sr-only">
+            <span data-slot="interval-timer-words" className="sr-only" suppressHydrationWarning>
               {inWords(left, locale)}
             </span>
           </div>

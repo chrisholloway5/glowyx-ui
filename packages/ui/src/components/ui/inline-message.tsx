@@ -108,6 +108,7 @@ export const InlineMessage = forwardRef<HTMLSpanElement, InlineMessageProps>(fun
         data-slot="inline-message-text"
         // self-baseline: the text's line is the message's, and not the lower edge of the icon.
         className="wrap-break-word min-w-0 self-baseline whitespace-normal"
+        suppressHydrationWarning={props.suppressHydrationWarning}
       >
         {word && !beginsWith(children, word) && (
           <span data-slot="inline-message-tone" className="sr-only">

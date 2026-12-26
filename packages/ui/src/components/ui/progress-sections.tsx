@@ -230,7 +230,7 @@ export const ProgressSections = forwardRef<HTMLElement, ProgressSectionsProps>(
                 {at("bar")}
               </div>
               {at("marks")}
-              <span id={nameId} hidden>
+              <span id={nameId} hidden suppressHydrationWarning>
                 {label}
                 {legend === "none" && at("name")}
               </span>
@@ -295,7 +295,11 @@ function Entry({ mark, label, figure, className }: EntryProps) {
       >
         {label}
       </span>{" "}
-      <span data-slot="progress-legend-value" className="font-medium tabular-nums">
+      <span
+        data-slot="progress-legend-value"
+        className="font-medium tabular-nums"
+        suppressHydrationWarning
+      >
         {figure}
       </span>
     </li>

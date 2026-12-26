@@ -528,6 +528,7 @@ export const QuantityStepper = forwardRef<HTMLDivElement, QuantityStepperProps>(
                       numberClasses,
                       "inline-flex items-center justify-center whitespace-nowrap",
                     )}
+                    suppressHydrationWarning
                   >
                     {text}
                   </span>
@@ -611,7 +612,7 @@ export const QuantityStepper = forwardRef<HTMLDivElement, QuantityStepperProps>(
           }}
         </FormValue>
         {atHigh && (
-          <span hidden id={`${id}-max`}>
+          <span hidden id={`${id}-max`} suppressHydrationWarning>
             {words.max(write(max ?? high))}
           </span>
         )}

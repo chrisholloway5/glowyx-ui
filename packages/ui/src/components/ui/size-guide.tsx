@@ -402,14 +402,14 @@ export const SizeGuideSystems = forwardRef<HTMLDivElement, SizeGuideSystemsProps
 
 /** What an eye sees, and what a screen reader reads where that is something else. */
 function Figure({ text, spoken }: { text: string; spoken?: string | undefined }): ReactElement {
-  if (spoken === undefined || spoken === text) return <bdi>{text}</bdi>;
+  if (spoken === undefined || spoken === text) return <bdi suppressHydrationWarning>{text}</bdi>;
   return (
     <span data-slot="size-guide-figure" className="relative">
       {/* From left to right in every language, or 37–39 would become 39–37. */}
-      <bdi dir="ltr" aria-hidden="true">
+      <bdi dir="ltr" aria-hidden="true" suppressHydrationWarning>
         {text}
       </bdi>
-      <span data-slot="size-guide-spoken" className="sr-only">
+      <span data-slot="size-guide-spoken" className="sr-only" suppressHydrationWarning>
         {spoken}
       </span>
     </span>
@@ -438,13 +438,19 @@ function useFigures() {
           const key = sizes[index]?.id;
           if (!ends) return <Figure key={key} text="–" spoken={words.missing} />;
           const [from, to] = ends;
+          const said = say(from);
           return from === to ? (
-            <Figure key={key} text={write(from)} spoken={say(from)} />
+            // A whole number of inches needs no other words, whatever the digits of the language are.
+            <Figure
+              key={key}
+              text={write(from)}
+              spoken={said === String(from) ? undefined : said}
+            />
           ) : (
             <Figure
               key={key}
               text={`${write(from)}–${write(to)}`}
-              spoken={words.range(say(from), say(to))}
+              spoken={words.range(said, say(to))}
             />
           );
         }),

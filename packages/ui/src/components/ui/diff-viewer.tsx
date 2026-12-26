@@ -234,10 +234,16 @@ export const DiffStats = forwardRef<HTMLSpanElement, DiffStatsProps>(function Di
       ...props,
       children: (
         <>
-          <span data-slot="diff-stats-text" className="sr-only">
+          <span data-slot="diff-stats-text" className="sr-only" suppressHydrationWarning>
             {label}
           </span>
-          <span aria-hidden="true" dir="ltr" data-slot="diff-stats-added" className="text-success">
+          <span
+            aria-hidden="true"
+            dir="ltr"
+            data-slot="diff-stats-added"
+            className="text-success"
+            suppressHydrationWarning
+          >
             {`+${number(added)}`}
           </span>
           <span
@@ -245,6 +251,7 @@ export const DiffStats = forwardRef<HTMLSpanElement, DiffStatsProps>(function Di
             dir="ltr"
             data-slot="diff-stats-removed"
             className="text-destructive"
+            suppressHydrationWarning
           >
             {`−${number(removed)}`}
           </span>
@@ -403,6 +410,7 @@ function LineNumber({
             "hover:bg-primary hover:text-primary-foreground",
             "focus-visible:relative focus-visible:z-2 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset",
           )}
+          suppressHydrationWarning
         />
       ) : (
         (value !== undefined || sign) && (
@@ -513,7 +521,11 @@ function Gap({
   const { count, first, last, section } = gap;
   if (!first || !last) {
     return (
-      <span data-slot="diff-viewer-gap-text" className="min-w-0 truncate px-3">
+      <span
+        data-slot="diff-viewer-gap-text"
+        className="min-w-0 truncate px-3"
+        suppressHydrationWarning
+      >
         {[count > 0 && labels.hidden(count), section].filter(Boolean).join(" · ")}
       </span>
     );
@@ -547,6 +559,7 @@ function Gap({
         size="sm"
         className="h-6 min-w-0 px-2 font-normal text-xs text-muted-foreground"
         onClick={(event) => onOpen(gap, count, 0, event.currentTarget)}
+        suppressHydrationWarning
       >
         {labels.showHidden(count)}
       </Button>
@@ -642,6 +655,7 @@ const Row = memo(function Row({
             "aria-label": labels.change(change, changes as number),
           })}
         className="group/diff-row scroll-my-16 outline-ring focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-offset-[calc(var(--glowyx-ring-width,3px)*-1)]"
+        suppressHydrationWarning
       >
         {split ? (
           <>
@@ -1198,7 +1212,9 @@ export const DiffFile = forwardRef<HTMLDivElement, DiffFileProps>(function DiffF
   } else if (isTooLong) {
     body = (
       <div data-slot="diff-viewer-message" className={messageClasses}>
-        <span data-slot="diff-viewer-message-text">{labels.tooMany(added + removed)}</span>
+        <span data-slot="diff-viewer-message-text" suppressHydrationWarning>
+          {labels.tooMany(added + removed)}
+        </span>
         <Button
           variant="outline"
           size="sm"
@@ -1487,7 +1503,9 @@ export const DiffViewer = forwardRef<HTMLDivElement, DiffViewerProps>(function D
               data-slot="diff-viewer-summary"
               className="m-0 flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground text-sm"
             >
-              <span data-slot="diff-viewer-files">{labels.files(files.length)}</span>
+              <span data-slot="diff-viewer-files" suppressHydrationWarning>
+                {labels.files(files.length)}
+              </span>
               <DiffStats
                 added={countOf(all, "added")}
                 removed={countOf(all, "removed")}

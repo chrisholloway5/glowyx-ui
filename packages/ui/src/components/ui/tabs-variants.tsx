@@ -68,10 +68,10 @@ export const TabsCount = forwardRef<HTMLElement, TabsCountProps>(function TabsCo
       )}
       {...props}
     >
-      <span aria-hidden="true">
+      <span aria-hidden="true" suppressHydrationWarning>
         {value > max ? `${format.format(max)}+` : format.format(value)}
       </span>
-      <span data-slot="tabs-count-name" className="sr-only">
+      <span data-slot="tabs-count-name" className="sr-only" suppressHydrationWarning>
         , {label ?? format.format(value)}
       </span>
     </Badge>

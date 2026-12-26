@@ -275,7 +275,7 @@ export const CircularProgress = forwardRef<HTMLElement, CircularProgressProps>(
       <LookContext.Provider value={{ size, shape, status, figure }}>
         <BaseProgress.Root
           // A div could stand neither in a button nor in a sentence.
-          render={<span />}
+          render={<span suppressHydrationWarning />}
           {...props}
           ref={ref}
           value={known ? value : null}
@@ -395,6 +395,7 @@ export const CircularProgressValue = forwardRef<HTMLSpanElement, CircularProgres
         ref={ref}
         data-slot="circular-progress-value"
         className={mergeClassName("font-medium leading-none tabular-nums", className)}
+        suppressHydrationWarning
         {...props}
       >
         {(formatted, value) => {

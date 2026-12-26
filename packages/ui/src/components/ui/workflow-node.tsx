@@ -462,8 +462,14 @@ export const WorkflowNodeFooter = forwardRef<HTMLElement, WorkflowNodeFooterProp
             </span>
             {startedAt != null && (
               <span data-slot="workflow-node-time" className="relative shrink-0 tabular-nums">
-                <span aria-hidden="true">{formatElapsed(elapsed, { locale })}</span>
-                <span data-slot="workflow-node-time-words" className="sr-only">
+                <span aria-hidden="true" suppressHydrationWarning>
+                  {formatElapsed(elapsed, { locale })}
+                </span>
+                <span
+                  data-slot="workflow-node-time-words"
+                  className="sr-only"
+                  suppressHydrationWarning
+                >
                   {formatElapsed(elapsed, { locale, long: true })}
                 </span>
               </span>

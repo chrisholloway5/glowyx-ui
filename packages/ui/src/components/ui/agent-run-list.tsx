@@ -595,11 +595,17 @@ export const AgentRun = forwardRef<HTMLLIElement, AgentRunProps>(function AgentR
         </span>
       </span>
     ),
-    tokens != null && <span key="tokens">{labels.tokens(formatTokens(tokens, { locale }))}</span>,
+    tokens != null && (
+      <span key="tokens" suppressHydrationWarning>
+        {labels.tokens(formatTokens(tokens, { locale }))}
+      </span>
+    ),
     elapsed !== null && (
       <span key="time" data-slot="agent-run-time" className="relative">
-        <span aria-hidden="true">{formatElapsed(elapsed, { locale })}</span>
-        <span data-slot="agent-run-time-text" className="sr-only">
+        <span aria-hidden="true" suppressHydrationWarning>
+          {formatElapsed(elapsed, { locale })}
+        </span>
+        <span data-slot="agent-run-time-text" className="sr-only" suppressHydrationWarning>
           {formatElapsed(elapsed, { locale, long: true })}
         </span>
       </span>

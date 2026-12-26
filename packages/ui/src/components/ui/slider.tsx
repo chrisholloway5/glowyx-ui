@@ -463,6 +463,7 @@ export const SliderValue = forwardRef<HTMLOutputElement, SliderValueProps>(funct
     <BaseSlider.Value
       ref={ref}
       data-slot="slider-value"
+      suppressHydrationWarning
       className={mergeClassName(
         // The label's line height, so that their first lines stand on one baseline.
         ["text-end text-muted-foreground text-sm leading-snug tabular-nums", disabledText],

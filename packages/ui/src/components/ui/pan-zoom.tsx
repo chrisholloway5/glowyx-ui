@@ -577,6 +577,7 @@ const Pills = memo(function Pills({
         key="level"
         data-slot="pan-zoom-level"
         className="flex min-h-5 min-w-8 items-center justify-center px-0.5 font-medium text-muted-foreground text-xs tabular-nums [@container_pan-zoom-controls_((height<10rem)_or_(width<28rem))]:min-w-11"
+        suppressHydrationWarning
       >
         {level}
       </span>

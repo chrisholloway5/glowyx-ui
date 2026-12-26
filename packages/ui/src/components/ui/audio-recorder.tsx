@@ -571,6 +571,7 @@ export const AudioRecorder = forwardRef<HTMLElement, AudioRecorderProps>(functio
           <p
             data-slot="audio-recorder-hint"
             className={cn("text-muted-foreground", isCard ? "mt-1 text-sm" : "text-xs", text)}
+            suppressHydrationWarning
           >
             {isAsking ? labels.allow : labels.intro(limit === null ? null : inWords(limit))}
           </p>
@@ -608,6 +609,7 @@ export const AudioRecorder = forwardRef<HTMLElement, AudioRecorderProps>(functio
           "whitespace-nowrap tabular-nums data-last:font-medium data-last:text-destructive",
           isCard ? cardTime[size] : "text-sm @max-sm/recorder:text-xs",
         )}
+        suppressHydrationWarning
       >
         {isLast ? labels.left(formatClock(left)) : formatClock(elapsed)}
       </span>

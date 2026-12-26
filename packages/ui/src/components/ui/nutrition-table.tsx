@@ -190,9 +190,11 @@ function Amount({ written }: { written: readonly Written[] }) {
     <Fragment key={index}>
       {index > 0 && " "}
       <span data-slot="nutrition-amount" className="relative block whitespace-nowrap">
-        <bdi aria-hidden={text === spoken ? undefined : true}>{text}</bdi>
+        <bdi aria-hidden={text === spoken ? undefined : true} suppressHydrationWarning>
+          {text}
+        </bdi>
         {text !== spoken && (
-          <span data-slot="nutrition-amount-spoken" className="sr-only">
+          <span data-slot="nutrition-amount-spoken" className="sr-only" suppressHydrationWarning>
             {spoken}
           </span>
         )}
@@ -486,7 +488,7 @@ export const NutritionTable = forwardRef<HTMLElement, NutritionTableProps>(funct
         <>
           {" "}
           <span data-slot="nutrition-table-portion" className="whitespace-nowrap font-normal">
-            (<bdi>{column.amount}</bdi>)
+            (<bdi suppressHydrationWarning>{column.amount}</bdi>)
           </span>
         </>
       )}
@@ -543,7 +545,11 @@ export const NutritionTable = forwardRef<HTMLElement, NutritionTableProps>(funct
                         data-slot="nutrition-table-portion"
                         className="whitespace-nowrap font-normal"
                       >
-                        (<bdi>{last.amount ?? `${number(100)}\u00a0${units[per]}`}</bdi>)
+                        (
+                        <bdi suppressHydrationWarning>
+                          {last.amount ?? `${number(100)}\u00a0${units[per]}`}
+                        </bdi>
+                        )
                       </span>
                     </TableHead>
                   )}
@@ -599,7 +605,11 @@ export const NutritionTable = forwardRef<HTMLElement, NutritionTableProps>(funct
             </p>
           )}
           {intake && (
-            <p data-slot="nutrition-table-note" className="text-muted-foreground text-xs">
+            <p
+              data-slot="nutrition-table-note"
+              className="text-muted-foreground text-xs"
+              suppressHydrationWarning
+            >
               {words.intakeNote({
                 kj: `${number(dailyIntake.energyKj)}\u00a0${units.kJ}`,
                 kcal: `${number(dailyIntake.energyKcal)}\u00a0${units.kcal}`,
@@ -709,7 +719,11 @@ export const IngredientList = forwardRef<HTMLElement, IngredientListProps>(funct
         {index > 0 && words.separator}
         <bdi>{one.allergen ? strong(one.name) : one.name}</bdi>
         {writePercent(one.percent) && (
-          <span data-slot="ingredient-percent" className="whitespace-nowrap">
+          <span
+            data-slot="ingredient-percent"
+            className="whitespace-nowrap"
+            suppressHydrationWarning
+          >
             {writePercent(one.percent)}
           </span>
         )}

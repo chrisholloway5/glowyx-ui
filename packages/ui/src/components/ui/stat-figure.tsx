@@ -62,8 +62,13 @@ export function StatFigure({ value, format, unit, locale, noValueLabel }: StatFi
             // more, as widths are rounded.
             className="@container block [contain-intrinsic-inline-size:calc(var(--glowyx-stat-signs)_*_0.62_*_var(--glowyx-stat-size,1.875rem)_+_1px)]"
             style={{ "--glowyx-stat-signs": text.length } as CSSProperties}
+            suppressHydrationWarning
           >
-            <span data-slot="stat-figure-full" className={`${fits} ${step.full}`}>
+            <span
+              data-slot="stat-figure-full"
+              className={`${fits} ${step.full}`}
+              suppressHydrationWarning
+            >
               {text}
             </span>
             {step.short && (

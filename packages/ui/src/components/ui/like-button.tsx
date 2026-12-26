@@ -358,7 +358,7 @@ export const LikeButton = forwardRef<HTMLButtonElement, LikeButtonProps>(functio
         )}
       </span>
       {/* In one piece, as the number below may be in several. */}
-      <span data-slot="like-button-label" className="sr-only">
+      <span data-slot="like-button-label" className="sr-only" suppressHydrationWarning>
         {shown ? `${label} ${shown}` : label}
       </span>
       {shown && (
@@ -373,6 +373,7 @@ export const LikeButton = forwardRef<HTMLButtonElement, LikeButtonProps>(functio
             roll &&
               (roll.up ? "[--glowyx-like-button-from:100%]" : "[--glowyx-like-button-from:-100%]"),
           )}
+          suppressHydrationWarning
         >
           {/* Each layer has the whole number in it. Digits in boxes of their own would stand in the
               wrong order in a language that is written from right to left. */}
@@ -398,7 +399,7 @@ export const LikeButton = forwardRef<HTMLButtonElement, LikeButtonProps>(functio
         </span>
       )}
       {isShort && (
-        <span id={id} hidden>
+        <span id={id} hidden suppressHydrationWarning>
           {full}
         </span>
       )}

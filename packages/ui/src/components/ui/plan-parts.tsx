@@ -204,6 +204,7 @@ export const BillingPeriodSwitch = forwardRef<HTMLDivElement, BillingPeriodSwitc
                 id={savingId}
                 data-slot="billing-period-saving"
                 className="font-medium text-primary text-sm"
+                suppressHydrationWarning
               >
                 {savingLabel(
                   percent,
@@ -364,7 +365,11 @@ export const PlanPrice = forwardRef<HTMLDivElement, PlanPriceProps>(function Pla
             )}
           </p>
           {/* Room for two lines, whatever it says: the cards stay level, and still at a change. */}
-          <p data-slot="plan-price-charge" className="mt-1 min-h-10 text-foreground text-sm">
+          <p
+            data-slot="plan-price-charge"
+            className="mt-1 min-h-10 text-foreground text-sm"
+            suppressHydrationWarning
+          >
             {charge}
           </p>
         </>

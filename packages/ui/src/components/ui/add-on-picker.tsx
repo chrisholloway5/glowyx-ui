@@ -937,9 +937,14 @@ export const AddOnOption = forwardRef<HTMLElement, AddOnOptionProps>(function Ad
           data-slot="add-on-price-text"
           dir="auto"
           className="whitespace-nowrap"
+          suppressHydrationWarning
         >
           {isFree ? (
-            <s data-slot="add-on-price-was" className="text-muted-foreground">
+            <s
+              data-slot="add-on-price-was"
+              className="text-muted-foreground"
+              suppressHydrationWarning
+            >
               {shownPrice}
             </s>
           ) : (
@@ -974,7 +979,7 @@ export const AddOnOption = forwardRef<HTMLElement, AddOnOptionProps>(function Ad
       >
         {label}
         {readAfter && (
-          <span data-slot="add-on-price-read" className="sr-only">
+          <span data-slot="add-on-price-read" className="sr-only" suppressHydrationWarning>
             {readAfter}
           </span>
         )}

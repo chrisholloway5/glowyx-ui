@@ -579,7 +579,7 @@ export const ProcessStepTitle = forwardRef<HTMLElement, ProcessStepTitleProps>(
           <>
             <span className="min-w-0" data-slot="process-step-name">
               {children}
-              <span className="sr-only" data-slot="process-step-status">
+              <span className="sr-only" data-slot="process-step-status" suppressHydrationWarning>
                 {`, ${word}`}
               </span>
             </span>

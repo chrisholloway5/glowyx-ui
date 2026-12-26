@@ -108,7 +108,12 @@ export const AuthResend = forwardRef<HTMLElement, AuthResendProps>(function Auth
                 >
                   {say.left(formatDuration(seconds, { style: "clock" }), seconds)}
                 </span>
-                <span id={waitId} data-slot="auth-resend-wait" className="sr-only">
+                <span
+                  id={waitId}
+                  data-slot="auth-resend-wait"
+                  className="sr-only"
+                  suppressHydrationWarning
+                >
                   {say.wait(inWords(seconds, locale), seconds)}
                 </span>
               </>

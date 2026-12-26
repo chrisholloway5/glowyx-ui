@@ -656,6 +656,7 @@ export const NumberPadKey = forwardRef<HTMLButtonElement, NumberPadKeyProps>(fun
       type: "button",
       disabled,
       children: children ?? shown,
+      suppressHydrationWarning: children === undefined || props.suppressHydrationWarning,
       onClick(event) {
         onClick?.(event);
         const done = pressed.current && event.detail !== 0;

@@ -383,7 +383,11 @@ export const LoadMore = forwardRef<HTMLElement, LoadMoreProps>(function LoadMore
               data-slot="load-more-progress"
               className="flex w-full max-w-56 flex-col items-center gap-2"
             >
-              <bdi data-slot="load-more-count" className="text-muted-foreground tabular-nums">
+              <bdi
+                data-slot="load-more-count"
+                className="text-muted-foreground tabular-nums"
+                suppressHydrationWarning
+              >
                 {words.count(loaded, total)}
               </bdi>
               {total !== undefined && total > 0 && (

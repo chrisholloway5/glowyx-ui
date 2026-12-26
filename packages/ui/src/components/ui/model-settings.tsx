@@ -657,7 +657,11 @@ export const ModelSetting = forwardRef<HTMLDivElement, ModelSettingProps>(functi
         </FieldDescription>
       )}
       {note && (
-        <FieldDescription data-slot="model-setting-note" className={cn(small, "text-foreground")}>
+        <FieldDescription
+          data-slot="model-setting-note"
+          className={cn(small, "text-foreground")}
+          suppressHydrationWarning
+        >
           {note}
         </FieldDescription>
       )}

@@ -211,7 +211,7 @@ export function EmailLines({
                   </>
                 ) : null}
               </td>
-              <td style={{ ...cell, ...end, paddingInlineStart: "12px" }}>
+              <td style={{ ...cell, ...end, paddingInlineStart: "12px" }} suppressHydrationWarning>
                 {formatMoney(total, { currency, locale }).replace(/ /g, "\u00a0")}
               </td>
             </tr>
@@ -295,6 +295,7 @@ export function EmailTotals({
                   color: emailColors.text,
                   paddingInlineStart: "16px",
                 }}
+                suppressHydrationWarning
               >
                 {text ?? formatMoney(amount ?? "", { currency, locale }).replace(/ /g, "\u00a0")}
               </td>

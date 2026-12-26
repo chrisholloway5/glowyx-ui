@@ -122,7 +122,11 @@ export const AddressDisplay = forwardRef<HTMLSpanElement, AddressDisplayProps>(
       );
     } else if (inline) {
       // Each on its own from the text around, whose direction may be another.
-      text = <bdi data-slot="address-display-line">{withPostcode(single, postcode)}</bdi>;
+      text = (
+        <bdi data-slot="address-display-line" suppressHydrationWarning>
+          {withPostcode(single, postcode)}
+        </bdi>
+      );
     } else {
       text = lines.map((line, i) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: two lines can be the same, and none moves
@@ -132,7 +136,9 @@ export const AddressDisplay = forwardRef<HTMLSpanElement, AddressDisplayProps>(
             data-slot="address-display-line"
             className={cn("block", line === name && "font-medium")}
           >
-            <bdi>{i === postLine ? withPostcode(line, postcode) : line}</bdi>
+            <bdi suppressHydrationWarning>
+              {i === postLine ? withPostcode(line, postcode) : line}
+            </bdi>
           </span>
           {/* Keeps the lines apart where they are read as one name. Nobody sees or copies it. */}
           {i < lines.length - 1 && " "}

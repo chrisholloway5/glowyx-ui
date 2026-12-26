@@ -531,6 +531,7 @@ export const SelectionBarCount = forwardRef<HTMLSpanElement, SelectionBarCountPr
               size === "sm" && "text-[0.8125rem]",
               className,
             )}
+            suppressHydrationWarning
             {...props}
           >
             {children ? children(count) : words.count(count, format)}
@@ -550,6 +551,7 @@ export const SelectionBarCount = forwardRef<HTMLSpanElement, SelectionBarCountPr
                 if (!isPress.current) setIsFocused(false);
               }}
               onClick={onSelectAll}
+              suppressHydrationWarning
             >
               {words.selectAll(total, format)}
             </Toolbar.Button>

@@ -339,7 +339,9 @@ export const ReactionButton = forwardRef<HTMLButtonElement, ReactionButtonProps>
         >
           {symbol}
         </span>
-        <span aria-hidden="true">{counts.short(count)}</span>
+        <span aria-hidden="true" suppressHydrationWarning>
+          {counts.short(count)}
+        </span>
       </>
     );
 
@@ -356,7 +358,7 @@ export const ReactionButton = forwardRef<HTMLButtonElement, ReactionButtonProps>
             {...(props as object)}
           >
             {content}
-            <span data-slot="reaction-text" className="sr-only">
+            <span data-slot="reaction-text" className="sr-only" suppressHydrationWarning>
               {who ? `${label}, ${who}` : label}
             </span>
           </TooltipTrigger>
@@ -421,12 +423,13 @@ export const ReactionButton = forwardRef<HTMLButtonElement, ReactionButtonProps>
           data-variant={variant}
           data-size={size}
           aria-label={label}
+          suppressHydrationWarning
           aria-describedby={who && `${id}-people`}
           className={classes}
         >
           {content}
           {who && (
-            <span id={`${id}-people`} hidden>
+            <span id={`${id}-people`} hidden suppressHydrationWarning>
               {who}
             </span>
           )}
@@ -862,6 +865,7 @@ function Summary({ label, words, size, locale, items }: SummaryProps) {
           pillClasses.size[size],
           "-mx-1 px-1 text-muted-foreground hover:text-foreground",
         )}
+        suppressHydrationWarning
       >
         <span data-slot="reactions-symbols" aria-hidden="true" className="flex items-center">
           {most.slice(0, 3).map(({ id, symbol }, index) => (
@@ -878,7 +882,9 @@ function Summary({ label, words, size, locale, items }: SummaryProps) {
             </span>
           ))}
         </span>
-        <span aria-hidden="true">{counts.short(total)}</span>
+        <span aria-hidden="true" suppressHydrationWarning>
+          {counts.short(total)}
+        </span>
       </PopoverTrigger>
       <PopoverContent className="w-64" align="start">
         <PopoverTitle>{label}</PopoverTitle>

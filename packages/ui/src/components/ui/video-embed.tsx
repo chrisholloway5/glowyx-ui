@@ -220,7 +220,7 @@ export const VideoEmbed = forwardRef<HTMLElement, VideoEmbedProps>(function Vide
               }}
               className="peer/press absolute inset-0 z-1 cursor-(--glowyx-cursor-action,pointer) rounded-[inherit] focus-visible:outline-hidden"
             >
-              <span data-slot="video-embed-name" className="sr-only">
+              <span data-slot="video-embed-name" className="sr-only" suppressHydrationWarning>
                 {words.button(title, kind, hasLength ? spokenTime(duration, spoken) : undefined)}
               </span>
             </a>

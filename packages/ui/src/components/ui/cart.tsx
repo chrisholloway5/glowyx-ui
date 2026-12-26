@@ -1185,6 +1185,7 @@ export const CartGroup = forwardRef<HTMLDivElement, CartGroupProps>(function Car
               <div
                 data-slot="cart-group-description"
                 className="text-[0.8125rem] text-muted-foreground leading-5 wrap-anywhere"
+                suppressHydrationWarning
               >
                 {description}
               </div>

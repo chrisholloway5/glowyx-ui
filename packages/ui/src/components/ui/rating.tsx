@@ -391,7 +391,11 @@ export const RatingDisplay = forwardRef<HTMLSpanElement, RatingDisplayProps>(fun
       children: (
         <>
           {showValue && (
-            <span data-slot="rating-value" className="font-medium tabular-nums">
+            <span
+              data-slot="rating-value"
+              className="font-medium tabular-nums"
+              suppressHydrationWarning
+            >
               {write(rating, digits)}
             </span>
           )}
@@ -408,7 +412,11 @@ export const RatingDisplay = forwardRef<HTMLSpanElement, RatingDisplayProps>(fun
             ))}
           </span>
           {count !== undefined && (
-            <span data-slot="rating-count" className="text-muted-foreground tabular-nums">
+            <span
+              data-slot="rating-count"
+              className="text-muted-foreground tabular-nums"
+              suppressHydrationWarning
+            >
               ({write(count)})
             </span>
           )}
@@ -416,6 +424,10 @@ export const RatingDisplay = forwardRef<HTMLSpanElement, RatingDisplayProps>(fun
       ),
     },
     ref as ForwardedRef<HTMLElement>,
-    { role: "img", "aria-label": `${write(rating)} of ${max} stars${reviews}` },
+    {
+      role: "img",
+      "aria-label": `${write(rating)} of ${max} stars${reviews}`,
+      suppressHydrationWarning: true,
+    },
   );
 });

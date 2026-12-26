@@ -901,7 +901,9 @@ export const NavListBadge = forwardRef<HTMLElement, NavListBadgeProps>(function 
       className={cn("-my-px ms-auto", className)}
       {...props}
     >
-      <span aria-hidden="true">{shown}</span>
+      <span aria-hidden="true" suppressHydrationWarning>
+        {shown}
+      </span>
       {spoken}
     </Badge>
   );
