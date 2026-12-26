@@ -1,0 +1,14 @@
+{
+  "id": "tag-eye",
+  "title": "Tag with eye",
+  "category": "offers",
+  "tags": [
+    "view label",
+    "preview label",
+    "watch label",
+    "visible label",
+    "view price tag",
+    "preview price tag"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "badge-eye" }]
+}

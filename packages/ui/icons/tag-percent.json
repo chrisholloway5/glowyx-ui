@@ -1,0 +1,17 @@
+{
+  "id": "tag-percent",
+  "title": "Tag with percent sign",
+  "category": "offers",
+  "tags": [
+    "price tag percent",
+    "label discount",
+    "label rate",
+    "label offer",
+    "label sale",
+    "price tag discount",
+    "discount",
+    "sale",
+    "offer"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "badge-percent" }]
+}

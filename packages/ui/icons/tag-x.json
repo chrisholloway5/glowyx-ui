@@ -1,0 +1,14 @@
+{
+  "id": "tag-x",
+  "title": "Tag with cross",
+  "category": "offers",
+  "tags": [
+    "delete label",
+    "cancel label",
+    "label failed",
+    "close label",
+    "delete price tag",
+    "cancel price tag"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "badge-cross" }]
+}

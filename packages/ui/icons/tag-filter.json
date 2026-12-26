@@ -1,0 +1,14 @@
+{
+  "id": "tag-filter",
+  "title": "Tag with funnel",
+  "category": "offers",
+  "tags": [
+    "filter label",
+    "sort label",
+    "narrow label",
+    "label criteria",
+    "filter price tag",
+    "sort price tag"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "badge-filter" }]
+}

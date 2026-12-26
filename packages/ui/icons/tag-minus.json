@@ -1,0 +1,14 @@
+{
+  "id": "tag-minus",
+  "title": "Tag with minus",
+  "category": "offers",
+  "tags": [
+    "remove label",
+    "take away label",
+    "fewer label",
+    "less label",
+    "remove price tag",
+    "take away price tag"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "badge-minus" }]
+}

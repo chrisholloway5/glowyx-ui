@@ -1,0 +1,14 @@
+{
+  "id": "tag-list",
+  "title": "Tag with list",
+  "category": "offers",
+  "tags": [
+    "label list",
+    "label contents",
+    "all label",
+    "label index",
+    "price tag list",
+    "price tag contents"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "badge-list" }]
+}

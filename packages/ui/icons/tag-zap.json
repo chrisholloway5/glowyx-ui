@@ -1,0 +1,14 @@
+{
+  "id": "tag-zap",
+  "title": "Tag with bolt",
+  "category": "offers",
+  "tags": [
+    "fast label",
+    "instant label",
+    "label power",
+    "label automation",
+    "fast price tag",
+    "instant price tag"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "badge-bolt" }]
+}

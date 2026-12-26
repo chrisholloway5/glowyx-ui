@@ -1,0 +1,14 @@
+{
+  "id": "tag-bell",
+  "title": "Tag with bell",
+  "category": "offers",
+  "tags": [
+    "label reminder",
+    "label notification",
+    "label alarm",
+    "notify about label",
+    "price tag reminder",
+    "price tag notification"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "badge-bell" }]
+}
