@@ -263,6 +263,18 @@ describe("KeyValueEditor", () => {
     expect(screen.queryByText("PORT is there twice")).toBeNull();
   });
 
+  it("waits with its message while a button is pressed, which would move away", async () => {
+    render(<KeyValueEditor aria-label="Variables" defaultValue={two} />);
+    await userEvent.type(nameOf(3), "PORT");
+    const below = screen.getByRole("button", { name: "Remove HOST" });
+    fireEvent.mouseDown(below);
+    fireEvent.blur(nameOf(3), { relatedTarget: below });
+    expect(screen.queryByText("PORT is there twice")).toBeNull();
+    fireEvent.mouseUp(below);
+    expect(screen.queryByText("PORT is there twice")).toBeNull();
+    expect(await screen.findAllByText("PORT is there twice")).toHaveLength(2);
+  });
+
   it("asks your own rule once the name is left, and for a name once the row is", async () => {
     const validateKey = vi.fn((key: string) => (/^\d/.test(key) ? "Begins with a digit" : null));
     render(<KeyValueEditor aria-label="Variables" validateKey={validateKey} />);

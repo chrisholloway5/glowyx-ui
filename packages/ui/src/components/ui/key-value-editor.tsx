@@ -14,6 +14,7 @@ import {
   type ReactElement,
   type ReactNode,
   useContext,
+  useEffect,
   useId,
   useMemo,
   useRef,
@@ -800,6 +801,32 @@ export const KeyValueEditor = forwardRef<HTMLDivElement, KeyValueEditorProps>(
       setWriting(null);
     }
     const wrong = wrongNames(pairs, { ...check, skip: writing });
+    /**
+     * What waits for a mouse button to come up again. A name is left as soon as another button is
+     * pressed, and a message would push that one away before the click.
+     */
+    const held = useRef<(() => void)[] | null>(null);
+    useEffect(() => {
+      const page = root.current?.ownerDocument;
+      const press = () => {
+        held.current ??= [];
+      };
+      const release = () => {
+        const waiting = held.current ?? [];
+        held.current = null;
+        setTimeout(() => {
+          for (const settle of waiting) settle();
+        });
+      };
+      page?.addEventListener("mousedown", press, true);
+      page?.addEventListener("mouseup", release, true);
+      page?.addEventListener("dragend", release, true);
+      return () => {
+        page?.removeEventListener("mousedown", press, true);
+        page?.removeEventListener("mouseup", release, true);
+        page?.removeEventListener("dragend", release, true);
+      };
+    }, []);
 
     const made = useRef(0);
     /** What takes the focus once a change is on the page. */
@@ -832,7 +859,10 @@ export const KeyValueEditor = forwardRef<HTMLDivElement, KeyValueEditorProps>(
       const trimmed = row?.key.trim();
       if (row && trimmed !== row.key) edit(id, { key: trimmed });
       // Somebody may begin with the value, and write the name after it.
-      if (isRow || trimmed) setWriting((now) => (now === id ? null : now));
+      if (!isRow && !trimmed) return;
+      const settle = () => setWriting((now) => (now === id ? null : now));
+      if (held.current) held.current.push(settle);
+      else settle();
     });
 
     const paste = useStableCallback((id: string, text: string, replacesAll: boolean) => {
@@ -944,9 +974,10 @@ export const KeyValueEditor = forwardRef<HTMLDivElement, KeyValueEditorProps>(
     // What was typed before React was there stands in the page, and React doesn't know of it.
     useIsomorphicLayoutEffect(() => {
       let hasTyped = false;
-      const typed = rows.map((row) => {
-        const key = partOf(row.id, "key")?.value ?? row.key;
-        const field = partOf(row.id, "value");
+      const typed = rows.map((row, index) => {
+        const fields = list.current?.children[index];
+        const key = fields?.querySelector<HTMLInputElement>("[data-part=key]")?.value ?? row.key;
+        const field = fields?.querySelector<HTMLInputElement>("[data-part=value]");
         const isField = field && !field.matches("button") && !field.readOnly;
         const next = { ...row, key, value: isField ? field.value : row.value };
         if (isSameObject(next, row)) return row;
