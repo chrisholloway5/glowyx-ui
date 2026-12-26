@@ -127,10 +127,27 @@ interface Place {
   /** The name of its checkbox. */
   check: string;
 }
-/** What one photo has for itself. As a text, so that a choice draws only the photos that it changes. */
-const PlaceContext = createContext(
-  JSON.stringify({ at: 0, isSelected: false, name: "", check: "" }),
-);
+/**
+ * What one photo has for itself. As a text, so that a choice draws only the photos that it changes. Empty
+ * where the grid can't see the photo.
+ */
+const PlaceContext = createContext("");
+
+/** What a bundler puts in: a copied file must compile without Node's types. */
+declare const process: { env: { NODE_ENV?: string } };
+
+const warned = new Set<string>();
+
+function warnOnce(message: string): void {
+  try {
+    if (warned.has(message) || process.env.NODE_ENV === "production") return;
+  } catch {
+    // No bundler, so no process: nobody is developing here.
+    return;
+  }
+  warned.add(message);
+  console.warn(`Glowyx UI: ${message}`);
+}
 
 const idOf = ({ id, src }: PhotoGridPhoto) => id ?? src;
 
@@ -155,7 +172,15 @@ export const PhotoGridItem = forwardRef<HTMLElement, PhotoGridItemProps>(functio
 ) {
   const sheet = useContext(SheetContext);
   if (!sheet) throw new Error("A PhotoGridItem goes inside a <PhotoGrid>.");
-  const { at, isSelected, name, check } = JSON.parse(useContext(PlaceContext)) as Place;
+  const place = useContext(PlaceContext);
+  const told: Partial<Place> = place ? JSON.parse(place) : {};
+  const { at = 0, isSelected = false, name = photo.alt, check = photo.alt } = told;
+  useEffect(() => {
+    if (!place)
+      warnOnce(
+        "a PhotoGrid can't see a photo that stands in a component of your own, so it can't be selected and has no number. Give that component the same `photo` prop.",
+      );
+  }, [place]);
   const { isSquares, row, selectable, hasLightbox, hasPress } = sheet;
   const { src, alt, srcSet, thumbnail, type, poster, caption, href } = photo;
   const isVideo = type === "video";

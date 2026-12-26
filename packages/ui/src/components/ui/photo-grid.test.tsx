@@ -9,6 +9,7 @@ import { fromServer, hasServerComponents, referenceTo } from "../../../test/from
 import { PhotoGrid, PhotoGridItem, type PhotoGridPhoto } from "./photo-grid.js";
 
 afterEach(() => {
+  vi.useRealTimers();
   vi.restoreAllMocks();
 });
 
@@ -50,6 +51,8 @@ function Own({ photo }: { photo: PhotoGridPhoto }) {
     </PhotoGridItem>
   );
 }
+
+const Hidden = () => <PhotoGridItem photo={photos[0] as PhotoGridPhoto} />;
 
 describe("PhotoGrid", () => {
   it("is a named list of photos in their order", async () => {
@@ -214,7 +217,6 @@ describe("PhotoGrid", () => {
       fireEvent.click(check("Select The bay"));
       act(() => vi.advanceTimersByTime(1000));
       expect(screen.getByRole("status")).toHaveTextContent("2 photos selected");
-      vi.useRealTimers();
     });
 
     it("selects a run with Shift, and takes one back", async () => {
@@ -330,6 +332,17 @@ describe("PhotoGrid", () => {
       pressWithShift(check("Select Photo 3"));
       expect(chosen()).toEqual(["The pier", "The tower", "Photo 3"]);
       expect(screen.getAllByRole("button", { name: "More" })).toHaveLength(2);
+    });
+
+    it("asks a component of your own for the photo that it hides", () => {
+      const log = vi.spyOn(console, "warn").mockImplementation(() => {});
+      render(
+        <PhotoGrid selectable>
+          <Hidden />
+        </PhotoGrid>,
+      );
+      expect(log).toHaveBeenCalledWith(expect.stringContaining("the same `photo` prop"));
+      expect(check("The pier")).toBeInTheDocument();
     });
 
     it("says where an item belongs", () => {

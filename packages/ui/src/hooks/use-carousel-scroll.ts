@@ -31,8 +31,8 @@ export interface UseCarouselScrollOptions {
   onIndexChange: (index: number) => void;
   /** Called with how much of the row has been in view, from 0 to 1, at each move. */
   onProgress?: ((share: number) => void) | undefined;
-  /** Whether another `index` shows at once, without a way there. Default `false`. */
-  isInstant?: boolean | undefined;
+  /** Asked once for each other `index`: whether it shows at once, without a way there. Default: no. */
+  isInstant?: (() => boolean) | undefined;
   axis: "x" | "y";
   align: "start" | "center";
   perMove: number | "page";
@@ -120,7 +120,7 @@ export function useCarouselScroll({
   index,
   onIndexChange,
   onProgress,
-  isInstant = false,
+  isInstant,
   axis,
   align,
   perMove,
@@ -293,14 +293,16 @@ export function useCarouselScroll({
 
   /** The number at the last look: the first one is `refresh`'s, which may have found another slide. */
   const told = useRef(index);
+  const showsAtOnce = useStableCallback(() => isInstant?.() ?? false);
   useIsomorphicLayoutEffect(() => {
     obey.current = () => {
       if (here.current !== index) bring(index);
     };
     if (index === told.current) return;
     told.current = index;
-    if (here.current !== index) bring(index, isInstant);
-  }, [index, isInstant, bring]);
+    const atOnce = showsAtOnce();
+    if (here.current !== index) bring(index, atOnce);
+  }, [index, showsAtOnce, bring]);
 
   const attach = useCallback(
     (view: HTMLElement) => {

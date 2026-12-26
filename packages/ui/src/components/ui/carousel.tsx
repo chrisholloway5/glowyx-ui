@@ -334,7 +334,8 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(function Carousel
     onValueChange: onIndexChange,
     name: "index",
   });
-  const [isInstant, setIsInstant] = useState(false);
+  /** Whether the next number is one to jump to. */
+  const isJump = useRef(false);
   const [told, setTold] = useState<number>();
   const inSight = useMemo(() => countIn(children), [children]);
   const found = inSight ?? told;
@@ -344,7 +345,12 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(function Carousel
   const { reading, settled, bring, isHere } = useCarouselScroll({
     ref: viewport,
     index,
-    isInstant,
+    isInstant() {
+      const jumps = isJump.current;
+      // Only this once: the next number may come from whoever keeps it, and glides again.
+      isJump.current = false;
+      return jumps;
+    },
     onIndexChange: setValue,
     onProgress(share) {
       const [view, fill] = [viewport.current, line.current];
@@ -378,12 +384,9 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(function Carousel
       bring(to, atOnce);
       return;
     }
-    setIsInstant(atOnce);
+    isJump.current = atOnce;
     setValue(to);
   };
-  // Only this once: the next number may come from whoever keeps it, and glides again.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: it is over once there is another number
-  useEffect(() => setIsInstant(false), [index]);
   const advance = useAutoAdvance({
     count: stops.length,
     value: at,

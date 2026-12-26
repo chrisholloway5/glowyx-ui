@@ -20,6 +20,7 @@ import {
 } from "./carousel.js";
 
 afterEach(() => {
+  vi.useRealTimers();
   vi.restoreAllMocks();
   setReducedMotion(false);
 });
@@ -173,7 +174,6 @@ describe("Carousel", () => {
     fireEvent.click(screen.getByRole("button", { name: "Go to 4 of 8" }));
     act(() => vi.advanceTimersByTime(1000));
     expect(screen.getByRole("status")).toHaveTextContent("4 of 8");
-    vi.useRealTimers();
   });
 
   it("takes the arrow keys, Home and End when the row has the focus", async () => {
