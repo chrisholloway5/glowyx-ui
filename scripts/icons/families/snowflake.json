@@ -1,0 +1,8 @@
+{
+  "id": "snowflake",
+  "title": "Snowflake",
+  "category": "weather",
+  "names": ["snow", "freezing"],
+  "shapes": [{ "part": "snowflake" }],
+  "badges": ["plus", "check", "x", "alert", "minus", "heart", "zap", "search", "down"]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "snowflake-heart",
+  "title": "Snowflake with heart",
+  "category": "weather",
+  "tags": [
+    "loved snow",
+    "liked snow",
+    "snow wishlist",
+    "health snow",
+    "loved freezing",
+    "liked freezing"
+  ],
+  "shapes": [{ "part": "snowflake" }, { "part": "badge-heart" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "snowflake-search",
+  "title": "Snowflake search",
+  "category": "weather",
+  "tags": [
+    "find snow",
+    "look for snow",
+    "browse snow",
+    "snow lookup",
+    "find freezing",
+    "look for freezing"
+  ],
+  "shapes": [{ "part": "snowflake" }, { "part": "badge-search" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "snowflake-alert",
+  "title": "Snowflake with alert",
+  "category": "weather",
+  "tags": [
+    "snow warning",
+    "snow problem",
+    "snow error",
+    "check snow",
+    "freezing warning",
+    "freezing problem"
+  ],
+  "shapes": [{ "part": "snowflake" }, { "part": "badge-alert" }]
+}
