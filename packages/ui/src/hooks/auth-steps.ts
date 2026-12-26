@@ -6,6 +6,7 @@ import {
   useEffect,
   useMemo,
   useRef,
+  useState,
   useSyncExternalStore,
 } from "react";
 import { safeReturnPath, withReturnPath } from "../lib/safe-return-path.js";
@@ -14,8 +15,8 @@ import { useStableCallback } from "./use-stable-callback.js";
 
 /*
  * What the steps of signing in, signing up and coming back have in common: where the way leads, how long
- * to wait after too many tries, where the focus goes when one step takes the place of another, and when
- * an answer is too late. They keep nothing and send nothing.
+ * to wait after too many tries, where the focus goes when one step takes the place of another, when an
+ * answer is too late and when somebody comes back. They keep nothing and send nothing.
  */
 
 export interface UseReturnPathOptions {
@@ -69,21 +70,37 @@ export interface UseWaitUntilReturn {
 const MINUTE = 60_000;
 
 /**
+ * How long to wait after one try too many: what the server says in its `retryAfter`, and a minute where it
+ * says no more than that it was too often. `Number(reply.headers.get("retry-after"))` is 0 without that
+ * header and NaN with a date in it, and neither means that the password or the code was wrong.
+ */
+export function secondsToWait(retryAfter: number | undefined): number | undefined {
+  if (retryAfter === undefined) return undefined;
+  return Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter : 60;
+}
+
+/** The time of day, with the day where the same time comes round before it. */
+function timeWords(until: number, left: number, locale: string | undefined): string {
+  const days = left / (24 * 60 * MINUTE);
+  return new Intl.DateTimeFormat(locale, {
+    hour: "numeric",
+    minute: "2-digit",
+    ...(days > 6 ? { month: "long", day: "numeric" } : days > 0.5 && { weekday: "long" }),
+    // Up to the next whole minute, or it would be too early by the clock on the wall.
+  }).format(Math.ceil(until / MINUTE) * MINUTE);
+}
+
+/**
  * A wait that was set by a server, such as `retryAt` of useFormSubmit. It is told as a time of day and
- * not as seconds that run down: a screen reader can say it once, and it is still true afterwards.
+ * not as seconds that run down: a screen reader can say it once, and it is still true afterwards. For a
+ * wait of more than half a day it names the day as well.
  */
 export function useWaitUntil(until: number | null, locale?: string): UseWaitUntilReturn {
-  const { expired } = useDeadline(until);
+  const { expired, remaining } = useDeadline(until);
   const waiting = until !== null && !expired;
   return {
     waiting,
-    time:
-      until === null
-        ? ""
-        : new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit" }).format(
-            // Up to the next whole minute, or it would be too early by the clock on the wall.
-            Math.ceil(until / MINUTE) * MINUTE,
-          ),
+    time: until === null ? "" : timeWords(until, remaining ?? 0, locale),
   };
 }
 
@@ -102,6 +119,23 @@ export function useStepFocus<Title extends HTMLElement = HTMLElement>(
     title.current?.focus();
   }, [step]);
   return title as RefObject<Title>;
+}
+
+/**
+ * How often somebody has come back to this page with the browser's back button, where the browser shows
+ * it as it was left. As the `key` of a password's Field it empties that one: the next person at this
+ * device would find the password in it.
+ */
+export function useReturns(): number {
+  const [returns, setReturns] = useState(0);
+  useEffect(() => {
+    const onPageShow = ({ persisted }: PageTransitionEvent) => {
+      if (persisted) setReturns((last) => last + 1);
+    };
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, []);
+  return returns;
 }
 
 /**

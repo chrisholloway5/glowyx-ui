@@ -2,7 +2,14 @@ import { act, fireEvent, render, renderHook, screen } from "@testing-library/rea
 import { useState } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { useGoneOn, useReturnPath, useStepFocus, useWaitUntil } from "./auth-steps.js";
+import {
+  secondsToWait,
+  useGoneOn,
+  useReturnPath,
+  useReturns,
+  useStepFocus,
+  useWaitUntil,
+} from "./auth-steps.js";
 
 afterEach(() => {
   history.replaceState(null, "", "/");
@@ -98,11 +105,44 @@ describe("useWaitUntil", () => {
     expect(result.current.waiting).toBe(false);
   });
 
+  it("names the day as well where the time alone could be today's", () => {
+    vi.useFakeTimers({ now: new Date("2026-06-18T18:35:10") });
+    const time = (hours: number) =>
+      renderHook(() => useWaitUntil(Date.now() + hours * 3_600_000, "en-US")).result.current.time;
+    expect(time(2)).toMatch(/^8:36\sPM$/);
+    expect(time(24)).toMatch(/^Friday\D+6:36\sPM$/);
+    expect(time(24 * 9)).toMatch(/^June 27\D+6:36\sPM$/);
+  });
+
   it("waits for nothing without a moment", () => {
     expect(renderHook(() => useWaitUntil(null)).result.current).toEqual({
       waiting: false,
       time: "",
     });
+  });
+});
+
+describe("secondsToWait", () => {
+  it("takes the server's number, and a minute where it says that it was too often and no more", () => {
+    expect(secondsToWait(240)).toBe(240);
+    for (const nothing of [0, Number.NaN, -3, Number.POSITIVE_INFINITY]) {
+      expect(secondsToWait(nothing)).toBe(60);
+    }
+    expect(secondsToWait(undefined)).toBeUndefined();
+  });
+});
+
+describe("useReturns", () => {
+  it("counts how often the page came back from the browser's memory, and no other load", () => {
+    const { result } = renderHook(() => useReturns());
+    const show = (persisted: boolean) =>
+      act(() => {
+        window.dispatchEvent(Object.assign(new Event("pageshow"), { persisted }));
+      });
+    show(false);
+    expect(result.current).toBe(0);
+    show(true);
+    expect(result.current).toBe(1);
   });
 });
 
