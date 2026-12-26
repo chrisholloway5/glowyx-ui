@@ -1,0 +1,14 @@
+{
+  "id": "building-clock",
+  "title": "Building with clock",
+  "category": "buildings",
+  "tags": [
+    "company history",
+    "recent company",
+    "scheduled company",
+    "company time",
+    "office history",
+    "recent office"
+  ],
+  "shapes": [{ "part": "building" }, { "part": "badge-clock" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "building-alert",
+  "title": "Building with alert",
+  "category": "buildings",
+  "tags": [
+    "company warning",
+    "company problem",
+    "company error",
+    "check company",
+    "office warning",
+    "office problem"
+  ],
+  "shapes": [{ "part": "building" }, { "part": "badge-alert" }]
+}
