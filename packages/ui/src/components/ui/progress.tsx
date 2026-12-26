@@ -35,6 +35,8 @@ const trackClasses = [
   // On white paper an empty track is all but invisible from light mode, and from dark mode it looks full.
   "print:border print:border-input print:bg-transparent",
   "forced-colors:border forced-colors:border-[CanvasText]",
+  // Between the two lines of a border there has to be room for the fill, however thin a page makes it.
+  "forced-colors:min-h-1 print:min-h-1",
 ].join(" ");
 
 const round = "rounded-(--glowyx-progress-radius,calc(var(--radius)*4))";
