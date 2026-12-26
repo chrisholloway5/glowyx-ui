@@ -1,0 +1,14 @@
+{
+  "id": "wrench-alert",
+  "title": "Wrench with alert",
+  "category": "tools",
+  "tags": [
+    "repair warning",
+    "repair problem",
+    "repair error",
+    "check repair",
+    "maintenance warning",
+    "maintenance problem"
+  ],
+  "shapes": [{ "part": "wrench" }, { "part": "badge-alert" }]
+}

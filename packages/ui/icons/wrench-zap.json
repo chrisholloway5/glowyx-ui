@@ -1,0 +1,14 @@
+{
+  "id": "wrench-zap",
+  "title": "Wrench with bolt",
+  "category": "tools",
+  "tags": [
+    "fast repair",
+    "instant repair",
+    "repair power",
+    "repair automation",
+    "fast maintenance",
+    "instant maintenance"
+  ],
+  "shapes": [{ "part": "wrench" }, { "part": "badge-bolt" }]
+}

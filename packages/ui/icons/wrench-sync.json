@@ -1,0 +1,14 @@
+{
+  "id": "wrench-sync",
+  "title": "Wrench with round arrow",
+  "category": "tools",
+  "tags": [
+    "refresh repair",
+    "sync repair",
+    "update repair",
+    "renew repair",
+    "refresh maintenance",
+    "sync maintenance"
+  ],
+  "shapes": [{ "part": "wrench" }, { "part": "badge-sync" }]
+}

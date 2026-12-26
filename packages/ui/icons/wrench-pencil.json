@@ -1,0 +1,14 @@
+{
+  "id": "wrench-pencil",
+  "title": "Wrench edit",
+  "category": "tools",
+  "tags": [
+    "edit repair",
+    "change repair",
+    "rename repair",
+    "write repair",
+    "edit maintenance",
+    "change maintenance"
+  ],
+  "shapes": [{ "part": "wrench" }, { "part": "badge-pencil" }]
+}

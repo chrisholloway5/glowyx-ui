@@ -1,0 +1,14 @@
+{
+  "id": "wrench-x",
+  "title": "Wrench with cross",
+  "category": "tools",
+  "tags": [
+    "delete repair",
+    "cancel repair",
+    "repair failed",
+    "close repair",
+    "delete maintenance",
+    "cancel maintenance"
+  ],
+  "shapes": [{ "part": "wrench" }, { "part": "badge-cross" }]
+}

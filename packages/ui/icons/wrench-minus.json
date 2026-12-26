@@ -1,0 +1,14 @@
+{
+  "id": "wrench-minus",
+  "title": "Wrench with minus",
+  "category": "tools",
+  "tags": [
+    "remove repair",
+    "take away repair",
+    "fewer repair",
+    "less repair",
+    "remove maintenance",
+    "take away maintenance"
+  ],
+  "shapes": [{ "part": "wrench" }, { "part": "badge-minus" }]
+}
