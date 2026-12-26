@@ -91,7 +91,12 @@ describe("SmoothList", () => {
 
   it("moves nothing on the first render, and passes the rest on", () => {
     const ref = createRef<HTMLElement>();
-    render(<Names ref={ref} names={["Oak", "Elm"]} className="grid" id="trees" />);
+    render(
+      <SmoothList ref={ref} className="grid" id="trees">
+        <Task key="Oak" name="Oak" />
+        <Task key="Elm" name="Elm" />
+      </SmoothList>,
+    );
     expect(made).toEqual([]);
     expect(ref.current).toBe(screen.getByRole("list"));
     expect(ref.current).toHaveClass("grid");
