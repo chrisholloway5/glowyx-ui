@@ -166,6 +166,7 @@ export const SortIcon = forwardRef<SVGSVGElement, SortIconProps>(function SortIc
       withOrder && "glowyx-size-given",
       className,
     ),
+    props,
   );
   const digit = order ? digits[order - 1] : undefined;
   return (

@@ -58,5 +58,8 @@ describe("SortIcon", () => {
     expect(icon().getAttribute("class")).not.toContain("color-mix");
     rerender(<SortIcon label="Sorted upwards" />);
     expect(icon()).toHaveAccessibleName("Sorted upwards");
+    rerender(<SortIcon aria-label="Sorted downwards" />);
+    expect(icon()).toHaveAccessibleName("Sorted downwards");
+    expect(icon()).not.toHaveAttribute("aria-hidden");
   });
 });
