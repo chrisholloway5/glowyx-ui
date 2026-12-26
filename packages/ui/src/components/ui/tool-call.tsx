@@ -292,7 +292,9 @@ export const ToolCallTrigger = forwardRef<HTMLElement, ToolCallTriggerProps>(
               aria-hidden="true"
               className={cn(
                 "flex shrink-0 items-center justify-center text-muted-foreground",
-                isCompact ? "[&_svg]:size-3" : "size-6 rounded-md bg-muted [&_svg]:size-3.5",
+                isCompact
+                  ? "[&_svg]:size-3"
+                  : "size-6 rounded-md bg-muted forced-colors:border [&_svg]:size-3.5",
               )}
             >
               {icon}
