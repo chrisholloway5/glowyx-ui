@@ -51,7 +51,12 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
         const field = focused.closest("[data-slot=field]") ?? focused;
         field.scrollIntoView?.({ block: "nearest" });
       }
-      if (!control || control !== focused) return;
+      // From one box of a code to the first: they belong to a group, which has the description and is
+      // read only to whoever comes into it.
+      const isInside =
+        !focused.hasAttribute("aria-describedby") &&
+        focused.closest("[data-slot=field]")?.contains(control);
+      if (!control || !(control === focused || isInside)) return;
       submittedFrom.current = null;
       const messages = control
         .closest("[data-slot=field]")

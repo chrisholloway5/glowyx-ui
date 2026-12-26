@@ -12,6 +12,20 @@ import { Checkbox } from "./checkbox.js";
 import { Field, FieldError, FieldLabel } from "./field.js";
 import { Form, type FormProps } from "./form.js";
 import { Input } from "./input.js";
+import { OTPField } from "./otp-field.js";
+
+function Code() {
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  return (
+    <Form errors={errors} onFormSubmit={() => setErrors({ code: "That isn't the code." })}>
+      <Field name="code">
+        <FieldLabel>Code</FieldLabel>
+        <OTPField length={2} autoSubmit />
+        <FieldError />
+      </Field>
+    </Form>
+  );
+}
 
 function Fields() {
   return (
@@ -232,6 +246,17 @@ describe("Form", () => {
     await userEvent.keyboard("{Enter}");
     await waitFor(() => expect(changes).toEqual(["", "This email has an account already."]));
     recorder.disconnect();
+  });
+
+  it("says the error of a code, whose last digit has sent it from within the boxes", async () => {
+    const { container } = render(<Code />);
+    const [first] = screen.getAllByRole("textbox");
+    await userEvent.click(first as HTMLElement);
+    await userEvent.keyboard("12");
+    await waitFor(() => expect(first).toHaveFocus());
+    // Only the group has the description, and the focus was in the group all the time.
+    const spoken = container.querySelector("[aria-live=polite]");
+    await waitFor(() => expect(spoken).toHaveTextContent("That isn't the code."));
   });
 
   it("says nothing when the focus moves to the first wrong field", async () => {
