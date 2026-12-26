@@ -1,0 +1,14 @@
+{
+  "id": "egg-check",
+  "title": "Egg with check",
+  "category": "food",
+  "tags": [
+    "egg done",
+    "approved egg",
+    "confirmed egg",
+    "egg complete",
+    "protein done",
+    "approved protein"
+  ],
+  "shapes": [{ "part": "egg" }, { "part": "badge-check" }]
+}

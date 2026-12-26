@@ -1,0 +1,14 @@
+{
+  "id": "egg-star",
+  "title": "Egg with star",
+  "category": "food",
+  "tags": [
+    "favorite egg",
+    "featured egg",
+    "best egg",
+    "rate egg",
+    "favorite protein",
+    "featured protein"
+  ],
+  "shapes": [{ "part": "egg" }, { "part": "badge-star" }]
+}
