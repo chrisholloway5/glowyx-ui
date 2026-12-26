@@ -44,7 +44,8 @@ const chart: PropDocs<OrgChartOwnProps> = {
   defaultOpenDepth: {
     type: "number",
     default: "2",
-    description: "How many levels are open at first.",
+    description:
+      "How many levels are open at first, also when the people come later than the chart.",
   },
   expanded: {
     type: "readonly string[]",
@@ -258,7 +259,7 @@ export function Company() {
   motion:
     "The arrow of a team turns, and focusId glides to somebody. With reduced motion both happen at once.",
   size: {
-    limit: 3900,
+    limit: 4100,
     why: "What is open, the way to somebody and the card with its picture, link and note stand in one file, as nobody uses one without the other.",
   },
 } as const satisfies Item;

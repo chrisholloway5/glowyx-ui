@@ -75,7 +75,7 @@ export interface OrgChartOwnProps<Node = TreeNode> {
    * other. `auto` is a list in a box narrower than 48rem. On paper it is always a list. Default `"auto"`.
    */
   layout?: "auto" | "chart" | "list" | undefined;
-  /** How many levels are open at first. Default `2`. */
+  /** How many levels are open at first, also when the people come later than the chart. Default `2`. */
   defaultOpenDepth?: number | undefined;
   /** The ids of those whose team is shown. */
   expanded?: readonly string[] | undefined;
@@ -361,19 +361,15 @@ const Root = forwardRef<HTMLElement, OrgChartProps>(function OrgChart(
     return [...new Set([...ids, ...way.slice(1)])];
   };
   // A chart is often there before its people are, and which are open at first is known with them.
-  const [first, setFirst] = useState(firstOpen);
-  const [isEmpty, setEmpty] = useState(all.size === 0);
-  if (isEmpty && all.size > 0) {
-    setEmpty(false);
-    setFirst(firstOpen());
-  }
+  const [first, setFirst] = useState<readonly string[]>();
+  if (!first && all.size > 0) setFirst(firstOpen());
   const [chosen, setOpen] = useControllableState<readonly string[] | undefined>({
     name: "expanded",
     value: expanded,
     defaultValue: undefined,
     onValueChange: (ids = []) => onExpandedChange?.([...ids]),
   });
-  const open = chosen ?? first;
+  const open = chosen ?? first ?? [];
 
   // ---- The one in focus: the way there is opened first, and with the next drawing it can be scrolled to.
 
