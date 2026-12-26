@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 648,
+    "components": 651,
     "templates": 1,
     "icons": 7085,
     "fonts": 532,
@@ -253,6 +253,9 @@
       "use-event-drag": "useEventDrag | Moves, stretches and draws events by pointer, touch and keyboard, with a preview.",
       "use-router-links": "useRouterLinks | Lets your router open the plain links of a page, whoever wrote them."
     },
+    "sections-landing": {
+      "cv-page": "CV Page | One person's working life on a page that reads in a minute and prints on two sheets."
+    },
     "sections-heroes": {
       "hero-screen-below": "Hero with a Screen Below | Centred words with a wide product screen beneath, the top of it above the fold.",
       "hero-portfolio": "Portfolio Hero | Somebody's own page: who, what, free from when, and the newest work in a row."
@@ -266,6 +269,7 @@
       "site-header-menus": "Site Header with Menus | Links that open small panels of pages, each with an icon and a line of text."
     },
     "sections-features": {
+      "bento-gallery": "Bento: Picture Mosaic | Pictures of mixed sizes with short captions, for places, projects and events.",
       "features-split": "Feature Beside a Picture | One benefit told in full: the words and a checklist beside a large picture.",
       "features-grid": "Features in a Grid | Three to nine short features with an icon each, in a calm grid.",
       "features-rows": "Features in Rows | Three or four features in turn, picture and text changing sides from row to row.",
@@ -285,6 +289,7 @@
       "cta-bar": "Call to Action in One Row | A slim band with a sentence at one end and the button at the other.",
       "cta-centered": "Centred Call to Action | One sentence and one button in a panel in the middle: the usual end of a page.",
       "contact-split": "Contact Form and Facts | The ways to reach you on one side, and a form on the other.",
+      "contact-project": "Contact: About a Project | An enquiry with services, dates, budget and files, for those who sell their work.",
       "questions-accordion": "Questions in One Column | Six to ten common questions in a centred column, each opening to its answer."
     },
     "sections-writing": {

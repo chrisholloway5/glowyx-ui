@@ -7222,6 +7222,30 @@
       ]
     },
     {
+      "name": "bento-gallery",
+      "type": "registry:block",
+      "title": "Bento: Picture Mosaic",
+      "description": "Pictures of mixed sizes with short captions, for places, projects and events.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/bento-gallery/bento-gallery.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/bento-gallery/bento-gallery-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/bento-gallery/bento-gallery-grid.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/bento-gallery/bento-gallery-pictures.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "blog-list",
       "type": "registry:block",
       "title": "Blog: Titles and Dates",
@@ -7305,6 +7329,50 @@
         },
         {
           "path": "apps/docs/src/blocks/contact-split/contact-split-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contact-project",
+      "type": "registry:block",
+      "title": "Contact: About a Project",
+      "description": "An enquiry with services, dates, budget and files, for those who sell their work.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/contact-project/contact-project.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/contact-project/contact-project-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/contact-project/contact-project-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cv-page",
+      "type": "registry:block",
+      "title": "CV Page",
+      "description": "One person's working life on a page that reads in a minute and prints on two sheets.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/cv-page/cv-page.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/cv-page/cv-page-contact.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/cv-page/cv-page-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/cv-page/cv-page-private.ts",
           "type": "registry:component"
         }
       ]

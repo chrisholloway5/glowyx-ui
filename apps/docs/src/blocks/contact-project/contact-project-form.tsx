@@ -141,18 +141,32 @@ function Enquiry({
   const [values, setValues] = useState<Values>(empty);
   const set = (change: Partial<Values>) => setValues((last) => ({ ...last, ...change }));
 
-  const asksMonth = times.some(({ value, asksMonth }) => asksMonth && value === values.when);
+  const asksMonth = (when: string) => times.some((time) => time.asksMonth && time.value === when);
   const sums = budgetAnswers(budget, labels, locale);
+
+  /** What is still wrong, by the names of the fields. */
+  const faultsOf = (given: Values): Record<string, string> => {
+    const email = given.email.trim();
+    const all: [string, string | false][] = [
+      ["services", services.length > 0 && given.services.length === 0 && labels.noServices],
+      ["month", asksMonth(given.when) && !given.month && labels.noMonth],
+      ["message", !given.message.trim() && labels.noMessage],
+      ["name", !given.name.trim() && labels.noName],
+      ["email", !email ? labels.noEmail : !/^\S+@\S+$/.test(email) && labels.wrongEmail],
+    ];
+    return Object.fromEntries(all.filter((each): each is [string, string] => Boolean(each[1])));
+  };
+  const faultAt = (name: string) => faultsOf(values)[name] ?? null;
 
   const [files, setFiles] = useState<readonly UploadFile[]>([]);
   const isUploading = files.some(({ status = "ready" }) => /^(ready|uploading)$/.test(status));
-  const now = useRef({ files, isUploading });
+  const now = useRef({ values, files, isUploading });
   /** Who waits for the last file. */
   const waiting = useRef<(() => void)[]>([]);
   useLayoutEffect(() => {
-    now.current = { files, isUploading };
+    now.current = { values, files, isUploading };
     if (!isUploading) for (const go of waiting.current.splice(0)) go();
-  }, [files, isUploading]);
+  }, [values, files, isUploading]);
 
   const draft = useDraft({
     key: "contact-project",
@@ -161,21 +175,32 @@ function Enquiry({
     omit: ["name", "email", "firm"],
   });
 
-  const [sent, setSent] = useState({ files: [] as string[], lost: [] as string[], at: "" });
+  const [sent, setSent] = useState({
+    values,
+    files: [] as string[],
+    lost: [] as string[],
+    at: "",
+  });
   const form = useMessageForm(
-    async (given, details) => {
+    async (_, { signal }) => {
       if (now.current.isUploading) {
         await new Promise<void>((go) => {
           waiting.current.push(go);
         });
+        // Meanwhile people may have mended something, or have left it half done.
+        const errors = faultsOf(now.current.values);
+        if (Object.keys(errors).length > 0) return { errors };
       }
+      const { month, email, ...rest } = now.current.values;
+      const values = { ...rest, email: email.trim(), month: asksMonth(rest.when) ? month : "" };
       // One that failed holds nothing back: the answer names it.
       const [arrived, lost] = [true, false].map((isThere) =>
         now.current.files.filter(({ status }) => (status === "done") === isThere),
       ) as [UploadFile[], UploadFile[]];
       const names = (list: UploadFile[]) => list.map(({ name }) => name);
-      setSent({ files: names(arrived), lost: names(lost), at: today() });
-      return onSend({ ...given, files: arrived.map(({ value }) => value) }, details);
+      setSent({ values, files: names(arrived), lost: names(lost), at: today() });
+      const all = { ...values, files: arrived.map(({ value }) => value) };
+      return onSend(all, { signal, formData: dataOf(all) });
     },
     { failedMessage: labels.failed, onSent: draft.clear },
   );
@@ -194,7 +219,7 @@ function Enquiry({
       ],
       [
         labels.when,
-        time?.asksMonth && given.month ? formatDate(given.month, { locale }) : time?.label,
+        asksMonth(given.when) && given.month ? formatDate(given.month, { locale }) : time?.label,
       ],
       [labels.budget, sums.find(({ value }) => value === given.budget)?.label],
       [labels.name, given.name],
@@ -226,7 +251,8 @@ function Enquiry({
       ...(services.length > 0 ? [given.services.length > 0] : []),
       ...(hasTerms
         ? [
-            (times.length === 0 || (Boolean(time) && (!time?.asksMonth || Boolean(given.month)))) &&
+            (times.length === 0 ||
+              (Boolean(time) && (!asksMonth(given.when) || Boolean(given.month)))) &&
               (sums.length === 0 || Boolean(given.budget)),
           ]
         : []),
@@ -240,9 +266,9 @@ function Enquiry({
   if (status === "done") {
     return (
       <Answer
-        email={form.values.email as string}
+        email={sent.values.email}
         facts={[
-          ...facts(form.values as Values),
+          ...facts(sent.values),
           ...(sent.files.length > 0
             ? [[labels.sentFiles, sent.files.join(", ")] as [string, string]]
             : []),
@@ -279,7 +305,9 @@ function Enquiry({
         </p>
       </noscript>
       <div className="sticky top-[var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))] z-10 mb-8 bg-(--glowyx-section-ground,var(--background)) py-3 @2xl/section:hidden">
-        <p className="text-sm tabular-nums">{labels.progress(count, filled.length)}</p>
+        <p className="text-sm tabular-nums">
+          <bdi>{labels.progress(count, filled.length)}</bdi>
+        </p>
         <div aria-hidden="true" className="mt-2 flex gap-1">
           {filled.map((isFilled, i) => (
             <span
@@ -352,10 +380,7 @@ function Enquiry({
 
         {services.length > 0 && (
           <Part {...part(labels.need)}>
-            <Field
-              name="services"
-              validate={() => (values.services.length > 0 ? null : labels.noServices)}
-            >
+            <Field name="services" validate={() => faultAt("services")}>
               <FieldLabel className="text-muted-foreground">{labels.services}</FieldLabel>
               <ChoiceChips
                 multiple
@@ -388,12 +413,8 @@ function Enquiry({
                     value={values.when}
                     onChange={(when) => set({ when })}
                   />
-                  {asksMonth && (
-                    <Field
-                      name="month"
-                      className="ps-6"
-                      validate={() => (values.month ? null : labels.noMonth)}
-                    >
+                  {asksMonth(values.when) && (
+                    <Field name="month" className="ps-6" validate={() => faultAt("month")}>
                       <FieldLabel>{labels.month}</FieldLabel>
                       <MonthPicker
                         required
@@ -426,7 +447,7 @@ function Enquiry({
         )}
 
         <Part {...part(labels.about)}>
-          <Field name="message" validate={() => (values.message.trim() ? null : labels.noMessage)}>
+          <Field name="message" validate={() => faultAt("message")}>
             <FieldLabel>{labels.message}</FieldLabel>
             <FieldDescription>{labels.messageHint}</FieldDescription>
             <Textarea
@@ -466,7 +487,7 @@ function Enquiry({
 
         <Part {...part(labels.you)}>
           <div className="grid grid-cols-1 gap-6 @2xl/section:grid-cols-2 @2xl/section:gap-x-4">
-            <Field name="name" validate={() => (values.name.trim() ? null : labels.noName)}>
+            <Field name="name" validate={() => faultAt("name")}>
               <FieldLabel>{labels.name}</FieldLabel>
               <Input
                 required
@@ -476,14 +497,7 @@ function Enquiry({
               />
               <FieldError />
             </Field>
-            <Field
-              name="email"
-              validate={(value) => {
-                const typed = String(value ?? "").trim();
-                if (!typed) return labels.noEmail;
-                return /^\S+@\S+$/.test(typed) ? null : labels.wrongEmail;
-              }}
-            >
+            <Field name="email" validate={() => faultAt("email")}>
               <FieldLabel>{labels.email}</FieldLabel>
               <Input
                 required
@@ -605,19 +619,32 @@ function budgetAnswers(
   ];
 }
 
+/** As a form would send it, for a server that takes one. */
+function dataOf(values: Record<string, unknown>): FormData {
+  const data = new FormData();
+  for (const [name, value] of Object.entries(values)) {
+    for (const one of Array.isArray(value) ? value : [value]) data.append(name, String(one));
+  }
+  return data;
+}
+
 /** Longer addresses are cut by some mail programs, and by Windows. */
 const LONGEST = 1900;
+
+/** Text in an address, with the line ends of emails. Half of an emoji can't be written into one. */
+const encode = (text: string) =>
+  encodeURIComponent(text.replace(/[\ud800-\udfff]/gu, "\ufffd").replace(/\r?\n/g, "\r\n"));
 
 /** A link that opens the visitor's mail program with what they wrote. */
 function mailOf(to: string, subject: string, facts: [string, string][], cut: string): string {
   const body = facts.map(([term, value]) => `${term}\n${value}`).join("\n\n");
-  const start = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=`;
-  const whole = encodeURIComponent(body);
+  const start = `mailto:${to}?subject=${encode(subject)}&body=`;
+  const whole = encode(body);
   if (start.length + whole.length <= LONGEST) return start + whole;
-  const end = encodeURIComponent(`\n\n${cut}`);
+  const end = encode(`\n\n${cut}`);
   let kept = "";
   for (const letter of body) {
-    const next = kept + encodeURIComponent(letter);
+    const next = kept + encode(letter);
     if (start.length + next.length + end.length > LONGEST) break;
     kept = next;
   }

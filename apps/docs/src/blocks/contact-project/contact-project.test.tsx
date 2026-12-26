@@ -184,6 +184,30 @@ it("sends an enquiry whose file failed, and names that file afterwards", async (
   expect(told(labels.sentFiles)?.textContent).toContain("wall.pdf");
 });
 
+it("sends what stands in the form once the last file is there, and not what stood there before", async () => {
+  let arrive = (_: string) => {};
+  const upload = () =>
+    new Promise<string>((resolve) => {
+      arrive = resolve;
+    });
+  const { onSend, user } = show({ upload });
+  await fill(user);
+  await give(user, "wall.pdf");
+  await press(user);
+  await screen.findByText(labels.waiting);
+  // A mistake that somebody sees only now.
+  fireEvent.change(field(labels.email), { target: { value: "varga@kelpworth.example " } });
+  await user.clear(field(labels.name));
+  arrive("stored/wall.pdf");
+  expect((await screen.findAllByText(labels.noName)).length).toBeGreaterThan(0);
+  expect(onSend).not.toHaveBeenCalled();
+  await user.type(field(labels.name), "Ines Varga");
+  await press(user);
+  await screen.findByText(labels.sent);
+  expect(onSend.mock.calls[0]?.[0]).toMatchObject({ email: "varga@kelpworth.example" });
+  expect(told(labels.email)?.textContent).toContain("varga@kelpworth.example");
+});
+
 it("waits for a file that is on its way, and says so", async () => {
   let arrive = (_: string) => {};
   const { onSend, user } = show({
@@ -207,6 +231,16 @@ const keepDraft = (value: object) =>
     "glowyx-draft-contact-project",
     JSON.stringify({ version: 1, at: Date.now() - 86_400_000, value }),
   );
+
+it("sends no month that was chosen before another answer", async () => {
+  keepDraft({ when: "quarter", month: "2027-03" });
+  const { onSend, user } = show();
+  await user.click(screen.getByRole("button", { name: labels.goOn }));
+  await fill(user);
+  await press(user);
+  await screen.findByText(labels.sent);
+  expect(onSend.mock.calls[0]?.[0]).toMatchObject({ when: "quarter", month: "" });
+});
 
 it("offers a draft and fills in nothing by itself", async () => {
   keepDraft({
@@ -262,7 +296,8 @@ it("keeps everything when sending fails, and offers it as an email", async () =>
   });
   await fill(user);
   fireEvent.change(field(labels.message), {
-    target: { value: `A bakery & more. ${"é".repeat(900)}` },
+    // With half an emoji, as in a text that was cut.
+    target: { value: `A bakery & more \ud83d. ${"é".repeat(900)}` },
   });
   await press(user);
   await screen.findByText(labels.failed);
@@ -270,8 +305,8 @@ it("keeps everything when sending fails, and offers it as an email", async () =>
   const href = screen.getByRole("link", { name: place?.email ?? "" }).getAttribute("href") ?? "";
   expect(href.length).toBeLessThan(2000);
   const body = decodeURIComponent(href.split("&body=")[1] ?? "");
-  expect(body).toContain(`${labels.need}\nA shop front`);
-  expect(body).toContain("A bakery & more.");
+  expect(body).toContain(`${labels.need}\r\nA shop front`);
+  expect(body).toContain("A bakery & more \ufffd.");
   expect(body.endsWith(labels.cut)).toBe(true);
   log.mockRestore();
 });

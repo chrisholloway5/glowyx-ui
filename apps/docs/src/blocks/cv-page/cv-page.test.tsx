@@ -81,6 +81,18 @@ it("gives older posts a line each, and leaves out the gaps between those", () =>
   expect(list?.textContent).toContain("Post of 2015-01, A bakery");
 });
 
+it("can give every post a line, and loses none", () => {
+  render(<CvPage full={0} posts={[post("2021-01"), post("2015-01", "2020-12")]} />);
+  const list = screen.getByRole("heading", { name: labels.earlier }).nextElementSibling;
+  expect(list?.querySelectorAll("li")).toHaveLength(2);
+});
+
+it("writes telephone and address in their own direction, on a page from right to left too", () => {
+  render(<CvPage showPrivate />);
+  expect(screen.getByText(phone ?? "").closest("bdi")?.dir).toBe("ltr");
+  expect(screen.getByText(address.join(", ")).tagName).toBe("BDI");
+});
+
 it("keeps telephone and address out of the page, but for paper", () => {
   const isIn = (html: string) => [phone ?? "", address[0] ?? ""].map((line) => html.includes(line));
   expect(isIn(renderToString(<CvPage />))).toEqual([false, false]);

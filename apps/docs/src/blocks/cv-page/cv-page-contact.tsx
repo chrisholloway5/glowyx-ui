@@ -140,12 +140,14 @@ export function CvPageContact({
           {hasPrivate && phone && (
             <Way icon={<PhoneIcon aria-hidden />}>
               <Link href={`tel:${phone.replace(/[^+\d]/g, "")}`} variant="quiet" tone="default">
-                {phone}
+                <bdi dir="ltr">{phone}</bdi>
               </Link>
             </Way>
           )}
           {hasPrivate && address.length > 0 && (
-            <Way icon={<ContactIcon aria-hidden />}>{address.join(", ")}</Way>
+            <Way icon={<ContactIcon aria-hidden />}>
+              <bdi>{address.join(", ")}</bdi>
+            </Way>
           )}
         </ul>
       )}

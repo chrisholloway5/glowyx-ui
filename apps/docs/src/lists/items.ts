@@ -102,6 +102,7 @@ import barsLoaderItem from "../content/items/bars-loader.ts";
 import beamConnectorItem from "../content/items/beam-connector.ts";
 import beamConnectorPathItem from "../content/items/beam-connector-path.ts";
 import beamsItem from "../content/items/beams.ts";
+import bentoGalleryItem from "../content/items/bento-gallery.ts";
 import bentoGridItem from "../content/items/bento-grid.ts";
 import bentoGridPlanItem from "../content/items/bento-grid-plan.ts";
 import blockquoteItem from "../content/items/blockquote.ts";
@@ -238,6 +239,7 @@ import confirmPopoverItem from "../content/items/confirm-popover.ts";
 import connectionNoticeItem from "../content/items/connection-notice.ts";
 import consentRecordItem from "../content/items/consent-record.ts";
 import contactDetailsItem from "../content/items/contact-details.ts";
+import contactProjectItem from "../content/items/contact-project.ts";
 import contactSplitItem from "../content/items/contact-split.ts";
 import containerItem from "../content/items/container.ts";
 import contextMenuItem from "../content/items/context-menu.ts";
@@ -268,6 +270,7 @@ import ctaBarItem from "../content/items/cta-bar.ts";
 import ctaCenteredItem from "../content/items/cta-centered.ts";
 import currencyInputItem from "../content/items/currency-input.ts";
 import curtainRevealItem from "../content/items/curtain-reveal.ts";
+import cvPageItem from "../content/items/cv-page.ts";
 import dashboardMathItem from "../content/items/dashboard-math.ts";
 import dashboardPartsItem from "../content/items/dashboard-parts.ts";
 import dataTableBulkBarItem from "../content/items/data-table-bulk-bar.ts";
@@ -2411,11 +2414,14 @@ export const items = listOf(
   wishlistButtonItem,
   softwareSiteItem,
   articleEndItem,
+  bentoGalleryItem,
   blogListItem,
   ctaBarItem,
   ctaCenteredItem,
   changelogPageItem,
   contactSplitItem,
+  contactProjectItem,
+  cvPageItem,
   featuresSplitItem,
   featuresGridItem,
   featuresRowsItem,

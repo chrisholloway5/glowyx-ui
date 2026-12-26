@@ -10,11 +10,19 @@ export const blocks = {
     })),
   "article-end": () =>
     import("../blocks/article-end/article-end.tsx").then((file) => ({ default: file.ArticleEnd })),
+  "bento-gallery": () =>
+    import("../blocks/bento-gallery/bento-gallery.tsx").then((file) => ({
+      default: file.BentoGallery,
+    })),
   "blog-list": () =>
     import("../blocks/blog-list/blog-list.tsx").then((file) => ({ default: file.BlogList })),
   "changelog-page": () =>
     import("../blocks/changelog-page/changelog-page.tsx").then((file) => ({
       default: file.ChangelogPage,
+    })),
+  "contact-project": () =>
+    import("../blocks/contact-project/contact-project.tsx").then((file) => ({
+      default: file.ContactProject,
     })),
   "contact-split": () =>
     import("../blocks/contact-split/contact-split.tsx").then((file) => ({
@@ -26,6 +34,8 @@ export const blocks = {
     import("../blocks/cta-centered/cta-centered.tsx").then((file) => ({
       default: file.CtaCentered,
     })),
+  "cv-page": () =>
+    import("../blocks/cv-page/cv-page.tsx").then((file) => ({ default: file.CvPage })),
   "features-grid": () =>
     import("../blocks/features-grid/features-grid.tsx").then((file) => ({
       default: file.FeaturesGrid,

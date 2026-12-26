@@ -185,14 +185,14 @@ export function CvPage({
           <div
             className={cn(
               "mt-9 grid grid-cols-1 gap-x-12 gap-y-9 empty:hidden print:mt-6 print:gap-x-9",
-              told.length > 0 &&
+              posts.length > 0 &&
                 hasSide &&
                 "@min-[40rem]/section:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]",
             )}
           >
-            {told.length > 0 && (
+            {posts.length > 0 && (
               <Group title={labels.posts} Heading={Part}>
-                <ol className="m-0 list-none p-0">
+                <ol className="m-0 list-none p-0 empty:hidden">
                   {told.map((entry) => (
                     <li
                       key={isGap(entry) ? entry.from : `${entry.from} ${entry.role} ${entry.firm}`}

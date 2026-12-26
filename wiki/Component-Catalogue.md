@@ -26,7 +26,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Chat and AI](#chat-and-ai) (42) ·
 [Commerce](#commerce) (55) ·
 [Templates](#templates) (1) ·
-[Website sections](#website-sections) (27) ·
+[Website sections](#website-sections) (30) ·
 [App sections](#app-sections) (1) ·
 [Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (21) ·
@@ -722,11 +722,14 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | Name | What it is |
 |---|---|
 | [Article: Ending](https://glowyx-ui.com/docs/blocks/article-end/) | Topics, sharing, a short "Was this useful?" and the way to the piece before and after. |
+| [Bento: Picture Mosaic](https://glowyx-ui.com/docs/blocks/bento-gallery/) | Pictures of mixed sizes with short captions, for places, projects and events. |
 | [Blog: Titles and Dates](https://glowyx-ui.com/docs/blocks/blog-list/) | Articles as plain lines with date, title and a sentence, without any pictures. |
 | [Call to Action in One Row](https://glowyx-ui.com/docs/blocks/cta-bar/) | A slim band with a sentence at one end and the button at the other. |
 | [Centred Call to Action](https://glowyx-ui.com/docs/blocks/cta-centered/) | One sentence and one button in a panel in the middle: the usual end of a page. |
 | [Changelog](https://glowyx-ui.com/docs/blocks/changelog-page/) | What changed and when: releases by date, with a search and kinds to filter. |
 | [Contact Form and Facts](https://glowyx-ui.com/docs/blocks/contact-split/) | The ways to reach you on one side, and a form on the other. |
+| [Contact: About a Project](https://glowyx-ui.com/docs/blocks/contact-project/) | An enquiry with services, dates, budget and files, for those who sell their work. |
+| [CV Page](https://glowyx-ui.com/docs/blocks/cv-page/) | One person's working life on a page that reads in a minute and prints on two sheets. |
 | [Feature Beside a Picture](https://glowyx-ui.com/docs/blocks/features-split/) | One benefit told in full: the words and a checklist beside a large picture. |
 | [Features in a Grid](https://glowyx-ui.com/docs/blocks/features-grid/) | Three to nine short features with an icon each, in a calm grid. |
 | [Features in Rows](https://glowyx-ui.com/docs/blocks/features-rows/) | Three or four features in turn, picture and text changing sides from row to row. |
