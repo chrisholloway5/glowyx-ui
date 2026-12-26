@@ -3,7 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import type { ReactNode } from "react";
 import { readBlockFiles } from "../block-files";
 import { TemplateMotion } from "../block-motion";
-import { importedBy, movesWith } from "../block-pieces";
+import { bringsMain, importedBy, movesWith } from "../block-pieces";
 import { MotionToggle } from "../home/motion-toggle";
 import { MadeUpLinks } from "../made-up-links";
 import { SiteHeader } from "../site-header";
@@ -15,9 +15,8 @@ const Header = ({ isFrame, children }: { isFrame: boolean; children: ReactNode }
 
 /** A block alone, at the visitor's width, as it would be in an app. The header leads back to its page. */
 export function FullPage({ id, children }: { id: string; children: ReactNode }) {
-  const pieces = importedBy(readBlockFiles(id));
-  // The frame of an app brings the page's main part along, and there is only one on a page.
-  const isFrame = pieces.some((piece) => piece.id === "app-shell");
+  const files = readBlockFiles(id);
+  const isFrame = bringsMain(files);
   return (
     <>
       {/* Below a header of its own the one here goes with the page. */}
@@ -25,7 +24,7 @@ export function FullPage({ id, children }: { id: string; children: ReactNode }) 
         <SiteHeader
           tools={
             <>
-              {movesWith(pieces) ? <MotionToggle /> : null}
+              {movesWith(importedBy(files)) ? <MotionToggle /> : null}
               <SiteLink
                 href={`/docs/blocks/${id}/`}
                 className={buttonVariants({

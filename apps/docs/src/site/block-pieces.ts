@@ -13,3 +13,7 @@ export function importedBy(files: readonly Pick<BlockFile, "code">[]): Item[] {
 /** Whether something in it moves by itself: a piece that does has `paused` among its props. */
 export const movesWith = (pieces: readonly Item[]): boolean =>
   pieces.some((item) => isDrawn(item) && item.props.some(({ rows }) => "paused" in rows));
+
+/** Whether it is the frame of an app and brings the page's main part along, of which a page has only one. */
+export const bringsMain = (files: readonly Pick<BlockFile, "code">[]): boolean =>
+  files.some(({ code }) => /<(?:AppShellMain|main)\b/.test(code));
