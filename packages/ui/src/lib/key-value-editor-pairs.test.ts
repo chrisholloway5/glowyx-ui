@@ -118,6 +118,7 @@ describe("parseEnv", () => {
       skipped: 3,
     });
     expect(parseEnv("")).toEqual({ pairs: [], skipped: 0 });
+    expect(parseEnv("https://example.com/?a=1")).toEqual({ pairs: [], skipped: 1 });
   });
 
   it("is quick with a long file that has an open quote on every line", () => {
@@ -148,6 +149,15 @@ describe("parseHeaders", () => {
       [
         ["Accept", "text/html, text/plain"],
         ["A", "1"],
+      ],
+    ],
+    [
+      "a block that stands further in",
+      "    Accept: text/html,\n      text/plain\n    A: 1\n    B: 2",
+      [
+        ["Accept", "text/html, text/plain"],
+        ["A", "1"],
+        ["B", "2"],
       ],
     ],
     ["a name twice, whatever its capitals", "accept: a\nAccept: b", [["accept", "b"]]],

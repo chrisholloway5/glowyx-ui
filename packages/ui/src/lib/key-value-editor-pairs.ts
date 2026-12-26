@@ -48,8 +48,8 @@ function unquote(text: string): string {
   return inside.replace(/\\([nr"\\$])/g, (_, letter: string) => escapes[letter] ?? letter);
 }
 
-/** The name with an "=" behind it, and "export" before it as in a shell. */
-const start = /[ \t]*(?:export[ \t]+)?([^\s=#'"`]+)[ \t]*=/y;
+/** The name with an "=" behind it, and "export" before it as in a shell. An address isn't a name. */
+const start = /[ \t]*(?:export[ \t]+)?((?!\w+:\/\/)[^\s=#'"`]+)[ \t]*=/y;
 /** A value in quotes, over several lines too, with nothing but a comment behind it. */
 const quoted = /[ \t]*("(?:\\[\s\S]|[^"\\])*"|'[^']*'|`[^`]*`)[ \t]*(?:#.*)?(?=\n|$)/y;
 const restOfLine = /.*/y;
@@ -84,13 +84,25 @@ export function parseEnv(source: string): ParsedPairs {
   return found.done();
 }
 
-/** Headers as a browser's tools copy them. A line that begins with a space goes on with the one above. */
+/** The characters that HTTP allows in a name, and a colon that isn't the one of an address. */
+const header = /^\s*([\w!#$%&'*+.^`|~-]+)[ \t]*:(?!\/\/)(.*)$/;
+
+/**
+ * Headers as a browser's tools copy them. A line that begins with a space goes on with the one above,
+ * unless it is a header itself: a block that was copied out of a file may stand further in as a whole.
+ */
 export function parseHeaders(source: string): ParsedPairs {
   const found = collect(true);
-  const lines = source.replace(/\r\n?/g, "\n").replace(/\n[ \t]+(?=\S)/g, " ");
-  for (const line of lines.split("\n")) {
-    // The characters that HTTP allows in a name.
-    const [, key, value = ""] = /^\s*([\w!#$%&'*+.^`|~-]+)[ \t]*:(.*)$/.exec(line) ?? [];
+  const lines: string[] = [];
+  for (const line of source.replace(/\r\n?/g, "\n").split("\n")) {
+    if (lines.length > 0 && /^[ \t]+\S/.test(line) && !header.test(line)) {
+      lines.push(`${lines.pop()} ${line.trim()}`);
+    } else {
+      lines.push(line);
+    }
+  }
+  for (const line of lines) {
+    const [, key, value = ""] = header.exec(line) ?? [];
     if (key) found.add(key, value.trim());
     else if (line.trim()) found.skip();
   }
