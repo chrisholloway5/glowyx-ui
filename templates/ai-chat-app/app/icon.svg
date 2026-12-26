@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Tabbershaw</title>
+  <rect width="32" height="32" rx="7" fill="#f8d3d9" />
+  <path d="M4 9a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2h14v8H4z" fill="#8fcdf0" />
+  <path d="M4 14h9v-2a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v2h6v8H4z" fill="#f6cc45" />
+  <path d="M4 19h16v-2a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#a81c4a" />
+</svg>

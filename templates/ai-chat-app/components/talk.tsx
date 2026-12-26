@@ -1,0 +1,316 @@
+"use client";
+
+import {
+  Badge,
+  Button,
+  ChatNotice,
+  ChatNoticeDescription,
+  ChatNoticeTitle,
+  type ChatStatus,
+  Conversation,
+  ConversationContent,
+  ConversationJump,
+  IconButton,
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuSeparator,
+  MenuTrigger,
+  useConversation,
+  useHotkey,
+  useKeyboardInset,
+} from "glowyx-ui";
+import {
+  ChevronDown,
+  ChevronUp,
+  Ellipsis,
+  FileDown,
+  GalleryVerticalEnd,
+  Pencil,
+} from "lucide-react";
+import dynamic from "next/dynamic";
+import { type RefObject, useEffect, useMemo, useRef, useState } from "react";
+import { keys } from "@/content/keys";
+import { chatHref } from "@/content/site";
+import { askNext, rename, stop, useHeads } from "@/lib/chats";
+import { entryOf } from "@/lib/entries";
+import { plainOf } from "@/lib/gist";
+import { saveFile } from "@/lib/save-file";
+import { type Settings, useSettings } from "@/lib/settings";
+import { asMarkdown } from "@/lib/take-along";
+import { turnsOf } from "@/lib/tree";
+import type { Answer, Chat, Source } from "@/lib/types";
+import { useReading } from "@/lib/use-reading";
+import { ChatActions } from "./chat-actions";
+import { DeskBar } from "./desk-bar";
+import { SourcesContext } from "./markdown";
+import { PromptBox } from "./prompt-box";
+import { QuestionTabs } from "./question-tabs";
+import { Register } from "./register";
+import { RunningCard } from "./running-card";
+import { StandInNote } from "./stand-in-note";
+import { Title } from "./title";
+import { Turns } from "./turns";
+
+/** It comes along when somebody opens a source. */
+const SourceDrawer = dynamic(() => import("./source-drawer").then((file) => file.SourceDrawer));
+
+/** The longest answer that a screen reader reads out by itself, in letters. That is about a minute. */
+const SHORT = 1200;
+
+function statusOf(answer: Answer | undefined): ChatStatus {
+  if (answer?.state === "running") return answer.text ? "streaming" : "submitted";
+  return answer?.state === "failed" ? "error" : "idle";
+}
+
+/** What a screen reader hears of an answer once it is there. */
+function sayingOf(answer: Answer | undefined, aloud: Settings["aloud"]) {
+  const text = answer?.text ?? "";
+  const isWhole = aloud === "whole" || (aloud === "short" && text.length <= SHORT);
+  if (isWhole) return { announce: "answer" as const };
+  const words = plainOf(text).split(" ").length;
+  return {
+    announce: "status" as const,
+    labels: { finished: `The answer is complete. It has ${words} words.` },
+  };
+}
+
+/** One conversation: the bar on the desk, the sheet with cards and answers, and the tabs at its edge. */
+export function Talk({ chat }: { chat: Chat }) {
+  const { aloud } = useSettings();
+  const turns = useMemo(() => turnsOf(chat), [chat]);
+  const viewport = useRef<HTMLElement>(null);
+  const keyboard = useKeyboardInset();
+  const last = turns.at(-1)?.answer;
+  const status = statusOf(last);
+
+  return (
+    <Conversation
+      ref={keyboard.ref}
+      label={`Conversation: ${chat.title}`}
+      follow="turn"
+      status={status}
+      viewportRef={viewport}
+      {...sayingOf(last, aloud)}
+      className="h-[calc(100dvh-var(--glowyx-keyboard-inset,0px))]"
+    >
+      <Inside chat={chat} turns={turns} status={status} viewport={viewport} />
+    </Conversation>
+  );
+}
+
+interface InsideProps {
+  chat: Chat;
+  turns: ReturnType<typeof turnsOf>;
+  status: ChatStatus;
+  viewport: RefObject<HTMLElement | null>;
+}
+
+function Inside({ chat, turns, status, viewport }: InsideProps) {
+  const { id } = chat;
+  const { scrollToMessage } = useConversation();
+  const { keeps } = useHeads();
+  const [since] = useState(() => Date.now());
+  const reading = useReading(viewport, turns.length);
+  const entries = useMemo(() => turns.map(entryOf), [turns]);
+  const [isClosed, setClosed] = useState(false);
+  const [source, setSource] = useState<Source>();
+  const [isLooking, setLooking] = useState(false);
+  const field = useRef<HTMLTextAreaElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const [isNaming, setNaming] = useState(false);
+
+  const at = Math.max(
+    0,
+    entries.findIndex((entry) => entry.id === reading.id),
+  );
+  const current = entries[at];
+
+  const go = (question: string, how: { behavior?: "instant"; focus?: boolean } = {}) => {
+    setClosed(false);
+    window.history.replaceState(null, "", chatHref(id, question));
+    void scrollToMessage(question, { focus: true, ...how });
+  };
+  const step = (by: 1 | -1) => {
+    // Back leads first to the beginning of what is read, and from there to the one before.
+    const next = by < 0 && reading.isPast ? at : at + by;
+    const entry = entries[next];
+    if (entry) go(entry.id, { focus: false });
+  };
+  const close = () => {
+    setClosed(false);
+    toggle.current?.focus();
+  };
+
+  // A link to a question opens the conversation there.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: once, as the page opens
+  useEffect(() => {
+    const open = () => {
+      const question = decodeURIComponent(location.hash.slice(1));
+      if (question) void scrollToMessage(question, { behavior: "instant" });
+    };
+    open();
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
+  }, []);
+
+  useHotkey(keys.register, () => (isClosed ? close() : setClosed(true)));
+  useHotkey(keys.before, () => step(-1), { inFields: true, repeat: true });
+  useHotkey(keys.after, () => step(1), { inFields: true, repeat: true });
+  useHotkey("escape", close, { enabled: isClosed });
+
+  const opens = useMemo(
+    () => ({
+      sources: [],
+      onOpen: (next: Source) => {
+        setSource(next);
+        setLooking(true);
+      },
+    }),
+    [],
+  );
+
+  return (
+    <SourcesContext.Provider value={opens}>
+      <main id="main" className="mx-auto flex min-h-0 w-full max-w-[80rem] flex-1 flex-col">
+        <DeskBar
+          size="line"
+          title={
+            <Title
+              title={chat.title}
+              isNaming={isNaming}
+              onNaming={setNaming}
+              onRename={(name) => void rename(id, name)}
+            />
+          }
+          actions={
+            <div className="flex shrink-0 items-center gap-0.5 md:pe-12 xl:pe-52">
+              {chat.sample && (
+                <Badge variant="outline" className="me-1 max-sm:hidden">
+                  Sample
+                </Badge>
+              )}
+              {entries.length > 1 && (
+                <>
+                  <IconButton
+                    size="sm"
+                    label="Question before"
+                    shortcut={keys.before}
+                    onClick={() => step(-1)}
+                    className="max-sm:hidden"
+                  >
+                    <ChevronUp />
+                  </IconButton>
+                  <IconButton
+                    size="sm"
+                    label="Next question"
+                    shortcut={keys.after}
+                    onClick={() => step(1)}
+                    className="max-sm:hidden"
+                  >
+                    <ChevronDown />
+                  </IconButton>
+                  <Button
+                    ref={toggle}
+                    size="sm"
+                    variant={isClosed ? "default" : "ghost"}
+                    aria-expanded={isClosed}
+                    aria-label={`Register, question ${at + 1} of ${entries.length}`}
+                    onClick={() => setClosed((is) => !is)}
+                    className="gap-1.5 px-2.5 tabular-nums"
+                  >
+                    <GalleryVerticalEnd aria-hidden="true" />
+                    {at + 1} / {entries.length}
+                  </Button>
+                </>
+              )}
+              <Menu>
+                <MenuTrigger
+                  render={
+                    <IconButton size="sm" label="What to do with this conversation">
+                      <Ellipsis />
+                    </IconButton>
+                  }
+                />
+                <MenuContent align="end">
+                  <MenuItem onClick={() => setNaming(true)}>
+                    <Pencil />
+                    Rename
+                  </MenuItem>
+                  <MenuItem
+                    onClick={() => saveFile(`${chat.title}.md`, asMarkdown(chat), "text/markdown")}
+                  >
+                    <FileDown />
+                    Save as a file
+                  </MenuItem>
+                  <MenuSeparator />
+                  <ChatActions head={chat} isOpen />
+                </MenuContent>
+              </Menu>
+            </div>
+          }
+        />
+        <div className="flex min-h-0 flex-1">
+          <div className="relative flex min-w-0 flex-1 flex-col rounded-t-2xl bg-background">
+            <div className="relative flex min-h-0 flex-1 flex-col overflow-clip rounded-t-2xl">
+              <div inert={isClosed} className="flex min-h-0 flex-1 flex-col">
+                <RunningCard entry={current} isShown={reading.isPast} onGo={go} />
+                <ConversationContent width="full" className="px-0! py-0!">
+                  <Turns chat={id} turns={turns} since={since} />
+                </ConversationContent>
+                <ConversationJump />
+              </div>
+              {isClosed && (
+                <Register
+                  chat={chat}
+                  entries={entries}
+                  current={current?.id ?? null}
+                  onGo={(question) => go(question, { behavior: "instant" })}
+                />
+              )}
+            </div>
+            <div className="mx-auto w-full max-w-[52rem] px-3 pt-1 pb-[max(0.5rem,calc(env(safe-area-inset-bottom)-var(--glowyx-keyboard-inset,0px)))] sm:px-6">
+              <ChatNotice kind="offline" variant="bar">
+                <ChatNoticeTitle />
+                <ChatNoticeDescription>
+                  What you ask now goes out by itself later.
+                </ChatNoticeDescription>
+              </ChatNotice>
+              {!keeps && (
+                <ChatNotice kind="info" variant="bar" live={false}>
+                  <ChatNoticeTitle>This browser keeps nothing</ChatNoticeTitle>
+                  <ChatNoticeDescription>
+                    Your conversations are here until you close the page.
+                  </ChatNoticeDescription>
+                </ChatNotice>
+              )}
+              <PromptBox
+                key={id}
+                field={field}
+                status={status === "error" ? "idle" : status}
+                onStop={() => stop(id)}
+                draftKey={id}
+                placeholder="Ask on"
+                onAsk={(text, files) => {
+                  setClosed(false);
+                  return askNext(id, text, files);
+                }}
+              />
+              <StandInNote />
+            </div>
+          </div>
+          <QuestionTabs
+            chat={id}
+            entries={entries}
+            current={current?.id ?? null}
+            onGo={go}
+            onRegister={() => setClosed(true)}
+          />
+        </div>
+      </main>
+      {source && (
+        <SourceDrawer source={source} open={isLooking} onClose={() => setLooking(false)} />
+      )}
+    </SourcesContext.Provider>
+  );
+}
