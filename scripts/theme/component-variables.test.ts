@@ -107,6 +107,10 @@ const elsewhere: Record<string, readonly string[]> = {
   "glowyx-free-shipping-meter-height": ["0.25rem"],
   "glowyx-generated-image-width": ["10rem", "32rem"],
   "glowyx-gift-options-pad": ["0.75rem"],
+  "glowyx-goods-shelf-board": [
+    "color-mix(in oklab, var(--foreground) 18%, var(--glowyx-section-ground, var(--background)))",
+  ],
+  "glowyx-goods-shelf-height": ["8rem", "16rem"],
   "glowyx-help-panel-width": ["20rem"],
   "glowyx-icon-button-radius": [
     "calc(var(--radius) * 0.375)",

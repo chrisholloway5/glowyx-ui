@@ -16,6 +16,7 @@ export default {
     "ShopPicture",
     "ShopPictureOwnProps",
     "ShopPictureProps",
+    "sampleGoodNames",
   ],
   size: {
     limit: 10_500,
