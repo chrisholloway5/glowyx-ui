@@ -1,8 +1,8 @@
 import type { ComponentPropsWithoutRef, CSSProperties, ReactElement, ReactNode } from "react";
 import { EMAIL_SPACE, EmailTable, emailColors, emailText } from "../../lib/email-parts.js";
-import { linkTo } from "../../lib/script-address.js";
+import { linkTo, runsScript } from "../../lib/script-address.js";
 
-/** A word that is longer than the line breaks. Not every program knows the second, but one of the two. */
+/** A word that is longer than the line breaks. Many programs know one of the two, and some neither. */
 const breaks: CSSProperties = { overflowWrap: "break-word", wordBreak: "break-word" };
 
 interface Spaced {
@@ -119,6 +119,11 @@ export function EmailLink({
       {...props}
       {...linkTo(href)}
       data-slot="email-link"
+      data-email-problem={
+        runsScript(href)
+          ? "The address of an Email Link runs a script. It was left out, and its words lead nowhere."
+          : undefined
+      }
       style={{ color, textDecoration: line, ...breaks, ...style }}
     >
       {/* Some programs paint every link blue, but not what is in it. */}

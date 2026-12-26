@@ -75,9 +75,13 @@ describe("EmailLink", () => {
     expect(screen.getByRole("link", { name: "Alder" })).toHaveStyle({ textDecoration: "none" });
   });
 
-  it("doesn't take an address that runs a script", () => {
-    render(<EmailLink href={["java", "script:alert(1)"].join("")}>Alder</EmailLink>);
+  it("doesn't take an address that runs a script, and renderEmail says so", async () => {
+    const link = <EmailLink href={["java", "script:alert(1)"].join("")}>Alder</EmailLink>;
+    render(link);
     expect(screen.getByRole("link", { name: "Alder" })).not.toHaveAttribute("href");
+    const { html, problems } = await send(link);
+    expect(html).not.toContain("script:");
+    expect(problems).toEqual([expect.stringContaining("runs a script")]);
   });
 });
 
