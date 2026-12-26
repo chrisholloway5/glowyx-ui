@@ -1,0 +1,14 @@
+{
+  "id": "file-ban",
+  "title": "File with stop sign",
+  "category": "files",
+  "tags": [
+    "blocked document",
+    "no document",
+    "forbidden document",
+    "not allowed document",
+    "blocked page",
+    "no page"
+  ],
+  "shapes": [{ "part": "file" }, { "part": "badge-ban" }]
+}

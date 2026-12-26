@@ -1,0 +1,14 @@
+{
+  "id": "file-eye",
+  "title": "File with eye",
+  "category": "files",
+  "tags": [
+    "view document",
+    "preview document",
+    "watch document",
+    "visible document",
+    "view page",
+    "preview page"
+  ],
+  "shapes": [{ "part": "file" }, { "part": "badge-eye" }]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "file-zap",
+  "title": "File with bolt",
+  "category": "files",
+  "tags": [
+    "breaking news",
+    "fast document",
+    "instant document",
+    "document power",
+    "document automation",
+    "fast page",
+    "headline",
+    "urgent",
+    "press"
+  ],
+  "shapes": [{ "part": "file" }, { "part": "badge-bolt" }]
+}

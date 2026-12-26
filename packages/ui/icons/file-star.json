@@ -1,0 +1,14 @@
+{
+  "id": "file-star",
+  "title": "File with star",
+  "category": "files",
+  "tags": [
+    "favorite document",
+    "featured document",
+    "best document",
+    "rate document",
+    "favorite page",
+    "featured page"
+  ],
+  "shapes": [{ "part": "file" }, { "part": "badge-star" }]
+}

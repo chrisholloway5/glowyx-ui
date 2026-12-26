@@ -1,0 +1,14 @@
+{
+  "id": "file-crown",
+  "title": "File with crown",
+  "category": "files",
+  "tags": [
+    "premium document",
+    "vip document",
+    "document leader",
+    "top document",
+    "premium page",
+    "vip page"
+  ],
+  "shapes": [{ "part": "file" }, { "part": "badge-crown" }]
+}

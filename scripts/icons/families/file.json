@@ -1,0 +1,85 @@
+{
+  "id": "file",
+  "title": "File",
+  "category": "files",
+  "names": ["document", "page"],
+  "shapes": [{ "part": "file" }],
+  "badges": [
+    "share",
+    "star",
+    "info",
+    "sync",
+    "shield",
+    "heart",
+    "cog",
+    "undo",
+    "right",
+    "left",
+    "dollar",
+    "key",
+    "eye",
+    "bell",
+    "flag",
+    "zap",
+    "percent",
+    "ban",
+    "bookmark",
+    "list",
+    "crown",
+    "dot"
+  ],
+  "own": {
+    "shield": {
+      "tags": [
+        "privacy policy",
+        "document protection",
+        "safe document",
+        "document security",
+        "insured document",
+        "page protection",
+        "legal",
+        "personal data",
+        "terms"
+      ]
+    },
+    "cog": {
+      "tags": [
+        "file config",
+        "document settings",
+        "configure document",
+        "manage document",
+        "document options",
+        "page settings",
+        "settings file",
+        "environment",
+        "yaml"
+      ]
+    },
+    "flag": {
+      "tags": [
+        "report content",
+        "report document",
+        "mark document",
+        "flagged document",
+        "important document",
+        "report page",
+        "flag post",
+        "abuse",
+        "inappropriate"
+      ]
+    },
+    "zap": {
+      "tags": [
+        "breaking news",
+        "fast document",
+        "instant document",
+        "document power",
+        "document automation",
+        "fast page",
+        "headline",
+        "urgent",
+        "press"
+      ]
+    }
+  }
+}

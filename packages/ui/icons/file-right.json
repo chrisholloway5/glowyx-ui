@@ -1,0 +1,15 @@
+{
+  "id": "file-right",
+  "title": "File with arrow right",
+  "category": "files",
+  "tags": [
+    "next document",
+    "forward document",
+    "outgoing document",
+    "move document",
+    "next page",
+    "forward page"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "file" }, { "part": "badge-arrow-right" }]
+}

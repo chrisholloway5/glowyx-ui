@@ -1,0 +1,14 @@
+{
+  "id": "file-key",
+  "title": "File with key",
+  "category": "files",
+  "tags": [
+    "document access",
+    "document permission",
+    "unlock document",
+    "document credentials",
+    "page access",
+    "page permission"
+  ],
+  "shapes": [{ "part": "file" }, { "part": "badge-key" }]
+}

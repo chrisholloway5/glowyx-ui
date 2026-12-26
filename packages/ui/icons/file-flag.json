@@ -1,0 +1,17 @@
+{
+  "id": "file-flag",
+  "title": "File with flag",
+  "category": "files",
+  "tags": [
+    "report content",
+    "report document",
+    "mark document",
+    "flagged document",
+    "important document",
+    "report page",
+    "flag post",
+    "abuse",
+    "inappropriate"
+  ],
+  "shapes": [{ "part": "file" }, { "part": "badge-flag" }]
+}
