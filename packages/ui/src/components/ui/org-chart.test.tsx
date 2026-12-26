@@ -84,6 +84,28 @@ describe("OrgChart", () => {
     expect(seen()).toEqual(["Ana Silva"]);
   });
 
+  it("opens its first levels when the people come later", async () => {
+    const onExpandedChange = vi.fn();
+    const show = (nodes: TreeNode<string>[], props?: Partial<OrgChartProps<TreeNode<string>>>) => (
+      <Company nodes={nodes} onExpandedChange={onExpandedChange} {...props} />
+    );
+    const { rerender } = render(show([]));
+    rerender(show(company));
+    expect(seen()).toEqual(["Ana Silva", "Tom Baker", "Mei Tanaka"]);
+    // Nobody has pressed anything.
+    expect(onExpandedChange).not.toHaveBeenCalled();
+    await userEvent.click(team("Ana Silva"));
+    expect(onExpandedChange).toHaveBeenLastCalledWith([]);
+    // What people did stays, also when all go and come again.
+    rerender(show([]));
+    rerender(show(company));
+    expect(seen()).toEqual(["Ana Silva"]);
+
+    rerender(show([], { key: "all", defaultExpanded: true }));
+    rerender(show(company, { key: "all", defaultExpanded: true }));
+    expect(seen()).toHaveLength(5);
+  });
+
   it("opens and closes a team, and says how many are in it", async () => {
     const onExpandedChange = vi.fn();
     const user = userEvent.setup();

@@ -15,6 +15,7 @@ import {
   useContext,
   useMemo,
   useRef,
+  useState,
 } from "react";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
@@ -347,22 +348,31 @@ const Root = forwardRef<HTMLElement, OrgChartProps>(function OrgChart(
     return ids;
   }, [all, focusId]);
 
-  const [open, setOpen] = useControllableState<readonly string[]>({
+  const firstOpen = () => {
+    const ids = Array.isArray(defaultExpanded)
+      ? defaultExpanded
+      : [...all.values()]
+          .filter(
+            (person) =>
+              !isLeaf(person) && (defaultExpanded === true || person.level < defaultOpenDepth),
+          )
+          .map(({ id }) => id);
+    return [...new Set([...ids, ...way.slice(1)])];
+  };
+  // A chart is often there before its people are, and which are open at first is known with them.
+  const [first, setFirst] = useState(firstOpen);
+  const [isEmpty, setEmpty] = useState(all.size === 0);
+  if (isEmpty && all.size > 0) {
+    setEmpty(false);
+    setFirst(firstOpen());
+  }
+  const [chosen, setOpen] = useControllableState<readonly string[] | undefined>({
     name: "expanded",
     value: expanded,
-    defaultValue: () => {
-      const ids = Array.isArray(defaultExpanded)
-        ? defaultExpanded
-        : [...all.values()]
-            .filter(
-              (person) =>
-                !isLeaf(person) && (defaultExpanded === true || person.level < defaultOpenDepth),
-            )
-            .map(({ id }) => id);
-      return [...new Set([...ids, ...way.slice(1)])];
-    },
-    onValueChange: (ids) => onExpandedChange?.([...ids]),
+    defaultValue: undefined,
+    onValueChange: (ids = []) => onExpandedChange?.([...ids]),
   });
+  const open = chosen ?? first;
 
   // ---- The one in focus: the way there is opened first, and with the next drawing it can be scrolled to.
 
