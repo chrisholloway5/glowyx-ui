@@ -15,7 +15,7 @@ Loomferry doesn't exist, and nor do its customers. In this order you never see h
 
 1. **Name and address:** `content/site.ts` has the name, the web address, the mail address and every page. Menus, links, titles, the sitemap and the pictures beside shared links follow it.
 2. **Logo:** `content/brand.tsx` has the one of the header and the footer, and `app/icon.svg` the sign in the browser's tab.
-3. **Look:** `content/look.ts` names the settings, and `app/look.css` has their colours, corners, shadows and typefaces. The [theme maker](https://glowyx-ui.com/theme/) of Glowyx UI writes a new one for you. A new colour goes into two more places by hand: `colour` in `content/site.ts`, for the pictures beside shared links and the bar on a phone, and `app/icon.svg`.
+3. **Look:** `content/look.ts` names the settings, and `app/look.css` has their colours, corners, shadows and typefaces. The [theme maker](https://glowyx-ui.com/theme/) of Glowyx UI writes a new one for you. Other typefaces also go into `app/fonts.ts`, so that a browser asks for them early. A new colour goes into two more places by hand: `colour` in `content/site.ts`, for the pictures beside shared links and the bar on a phone, and `app/icon.svg`.
 4. **Features:** `content/features.ts` names them, and `content/feature-pages.tsx` holds what stands on the page of each. A new one gets its page and its place in the menu, the footer and the sitemap by itself, and TypeScript asks for its icon and its words. The tabs of the first page show those that you choose, in `components/features-tabs/features-tabs-data.tsx`.
 5. **Prices:** `content/prices.ts` is the one place for sums, currency and what is in each plan. The cards, the table, the form and the questions take them from there.
 6. **Phone, street and hours:** `components/contact-split/contact-split-data.tsx`.
@@ -54,6 +54,6 @@ Both work as they stand, send nothing, and say so to whoever tries them. No addr
 - [ ] The logo and `app/icon.svg` are yours.
 - [ ] Nobody invented is left among the customers. Search for `sample` in the project, in small and large letters: it finds the quotes, the forms, the logos and the drawn portraits.
 - [ ] Your own terms and your own privacy notice are there, a lawyer has read them, and the notice above them is gone.
-- [ ] The privacy notice names all that you have added. The site as it comes sets no cookies and loads nothing from other servers. Statistics, a map, a film from elsewhere, a form that reaches your server or a payment change that.
+- [ ] The privacy notice names all that you have added. The site as it comes sets no cookies, keeps nothing in the browser and loads nothing from other servers. Statistics, a switch for day and night, a map, a film from elsewhere, a form that reaches your server or a payment change that.
 
 `npm run build` writes a site that any host for Next.js can serve. If it stands below a path, such as `/shop`, set `NEXT_PUBLIC_BASE_PATH=/shop` both when you build it and when you start it with `npm start`.
