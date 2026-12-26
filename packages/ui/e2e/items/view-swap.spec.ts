@@ -145,6 +145,52 @@ test(
   },
 );
 
+test(
+  "a choice from a list that ends its view leaves the focus in the next one",
+  everywhere,
+  async ({ page }) => {
+    const root = await open(page, "AfterAChoice");
+    await page.getByRole("combobox", { name: "Country" }).focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("option", { name: "Norway" })).toBeVisible();
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    await expect(panels(root)).toHaveCount(1);
+    await expect(page.getByRole("listbox")).toHaveCount(0);
+    await expect(page.getByTestId("street")).toBeFocused();
+  },
+);
+
+test("in a dialog the focus never leaves it", everywhere, async ({ page }) => {
+  await open(page, "InADialog");
+  const trigger = page.getByRole("button", { name: "Sign up" });
+  await trigger.click();
+  await page.getByRole("button", { name: "Go on" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("city")).toBeFocused();
+  // Both are on the page, and only one can be reached.
+  await expect(page.locator("[data-view-swap-panel]")).toHaveCount(2);
+  await expect(page.getByRole("textbox")).toHaveCount(1);
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("textbox", { name: "City" })).toBeFocused();
+  for (const _ of ["Go back", "Close", "City", "Go back"]) {
+    await page.keyboard.press("Tab");
+    expect(
+      await page.evaluate(() =>
+        document.activeElement?.closest("[role=dialog],[inert]")?.getAttribute("role"),
+      ),
+    ).toBe("dialog");
+  }
+  // Turned round while it still leaves, and closed on the way.
+  await page.getByRole("button", { name: "Go back" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("name")).toBeFocused();
+  await expect(page.getByTestId("city")).toHaveAttribute("inert");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});
+
 test.describe("as high as the highest", () => {
   test(
     "nothing below moves, and only one view can be seen and reached",

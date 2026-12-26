@@ -7,6 +7,7 @@ import {
   Children,
   type CSSProperties,
   createContext,
+  type FocusEvent,
   Fragment,
   forwardRef,
   isValidElement,
@@ -47,15 +48,16 @@ const styles = [
   `transition-duration:calc(${v("time")}*.4);transition-timing-function:ease-out;pointer-events:none}`,
   // Out of the flow, so that the box has the height of the new one at once.
   `${panel}[data-ending-style]:not([data-tallest]){position:absolute;inset-inline:0;top:0}`,
-  `${panel}[data-tallest=held]{visibility:hidden;transition:none}`,
+  // Not visibility alone, for what is in a view can make itself visible again, as with a class for wide screens.
+  `${panel}[data-tallest=held]{visibility:hidden;opacity:0;transition:none}`,
   `${panel}[hidden]{display:none!important}`,
   `@media (prefers-reduced-motion:reduce){${panel}{transition:none!important}}`,
 ].join("");
 
-/** What names a view. */
-export type ViewSwapValue = string | number;
 const px = (length: string) => Number.parseFloat(length) || 0;
 
+/** What names a view. */
+export type ViewSwapValue = string | number;
 
 interface Shared {
   value: ViewSwapValue;
@@ -67,6 +69,8 @@ interface Shared {
   time: string;
   /** The elements of the panels that are on the page. */
   panels: Map<ViewSwapValue, HTMLElement>;
+  /** What had the focus last in a view, or in a list or a menu that opened from it. */
+  focused: { current: { view: ViewSwapValue; element: Element } | undefined };
   /** Tells that a view has left. */
   gone: (value: ViewSwapValue) => void;
 }
@@ -138,7 +142,8 @@ export const ViewSwap = forwardRef<HTMLElement, ViewSwapProps>(function ViewSwap
     previous: undefined,
     back: false,
   });
-  if (change.value !== value) {
+  // Not `!==`, by which NaN would be another value each time.
+  if (!Object.is(change.value, value)) {
     const values = order ?? valuesOf(children);
     const [from, to] = [values.indexOf(change.value), values.indexOf(value)];
     // One that isn't in the list is new, and what is new lies ahead.
@@ -148,6 +153,7 @@ export const ViewSwap = forwardRef<HTMLElement, ViewSwapProps>(function ViewSwap
   const { previous, back } = change;
 
   const [panels] = useState(() => new Map<ViewSwapValue, HTMLElement>());
+  const focused: Shared["focused"] = useRef(undefined);
   const gone = useStableCallback((name: ViewSwapValue) => {
     if (name !== previous) return;
     setChange((now) => ({ ...now, previous: undefined }));
@@ -192,8 +198,12 @@ export const ViewSwap = forwardRef<HTMLElement, ViewSwapProps>(function ViewSwap
     }
     const last = previous === undefined ? undefined : panels.get(previous);
     if (!last) return;
-    // Left alone the focus would fall to the page with the view that goes.
-    if (last.contains(last.ownerDocument.activeElement)) next?.focus({ preventScroll: true });
+    // Left alone the focus would fall to the page with the view that goes, or with its open list.
+    const active = last.ownerDocument.activeElement;
+    const { view, element } = focused.current ?? {};
+    if (last.contains(active) || (view === previous && element === active)) {
+      next?.focus({ preventScroll: true });
+    }
     resize(last);
   }, [value, previous, panels, resize]);
   // One that had no panel, or whose panel the page took away meanwhile, never says that it has gone.
@@ -203,7 +213,7 @@ export const ViewSwap = forwardRef<HTMLElement, ViewSwapProps>(function ViewSwap
 
   const time = seconds(safeSeconds(duration));
   const shared = useMemo<Shared>(
-    () => ({ value, previous, back, variant, tallest, time, panels, gone }),
+    () => ({ value, previous, back, variant, tallest, time, panels, focused, gone }),
     [value, previous, back, variant, tallest, time, panels, gone],
   );
 
@@ -254,7 +264,7 @@ export const ViewSwapPanel = forwardRef<HTMLElement, ViewSwapPanelProps>(functio
 ) {
   const shared = useContext(ViewSwapContext);
   if (!shared) throw new Error("Glowyx UI: ViewSwapPanel must be inside a ViewSwap.");
-  const { previous, back, variant, tallest, time, panels, gone } = shared;
+  const { previous, back, variant, tallest, time, panels, focused, gone } = shared;
 
   const ref = useRef<HTMLElement>(null);
   const shows = shared.value === value;
@@ -275,8 +285,13 @@ export const ViewSwapPanel = forwardRef<HTMLElement, ViewSwapPanelProps>(functio
     "data-view-swap-panel": "",
     "data-variant": variant,
     ...(visible && motionProps),
-    // For browsers that don't know inert.
-    "aria-hidden": visible && !shows ? "true" : undefined,
+    // Both, for browsers that don't know inert. React 18 and 19 both write this word.
+    inert: shows ? undefined : "inert",
+    "aria-hidden": shows ? undefined : "true",
+    // React tells of the focus in a list that opened from here too, wherever on the page that lies.
+    onFocus: ({ target }: FocusEvent<HTMLElement>) => {
+      focused.current = { view: value, element: target };
+    },
     "data-tallest": tallest ? (visible ? "" : "held") : undefined,
     hidden: !visible && !tallest ? true : undefined,
     // Only so that the focus can be put here. A ring round a whole view would say nothing.
