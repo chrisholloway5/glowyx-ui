@@ -1,0 +1,14 @@
+{
+  "id": "signpost-pencil",
+  "title": "Signpost edit",
+  "category": "maps",
+  "tags": [
+    "edit signpost",
+    "change signpost",
+    "rename signpost",
+    "write signpost",
+    "edit directions",
+    "change directions"
+  ],
+  "shapes": [{ "part": "signpost" }, { "part": "badge-pencil" }]
+}
