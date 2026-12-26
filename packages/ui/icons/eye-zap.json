@@ -1,0 +1,14 @@
+{
+  "id": "eye-zap",
+  "title": "Eye with bolt",
+  "category": "interface",
+  "tags": [
+    "fast view",
+    "instant view",
+    "view power",
+    "view automation",
+    "fast sight",
+    "instant sight"
+  ],
+  "shapes": [{ "part": "eye-beside" }, { "part": "badge-bolt" }]
+}
