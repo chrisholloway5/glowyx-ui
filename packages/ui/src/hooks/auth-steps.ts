@@ -11,6 +11,8 @@ import {
 } from "react";
 import { safeReturnPath, withReturnPath } from "../lib/safe-return-path.js";
 import { useDeadline } from "./use-deadline.js";
+import { useFormatLocale } from "./use-format-locale.js";
+import { useHydrated } from "./use-hydrated.js";
 import { useStableCallback } from "./use-stable-callback.js";
 
 /*
@@ -80,11 +82,17 @@ export function secondsToWait(retryAfter: number | undefined): number | undefine
 }
 
 /** The time of day, with the day where the same time comes round before it. */
-function timeWords(until: number, left: number, locale: string | undefined): string {
+function timeWords(
+  until: number,
+  left: number,
+  locale: Intl.LocalesArgument,
+  timeZone: string | undefined,
+): string {
   const days = left / (24 * 60 * MINUTE);
   return new Intl.DateTimeFormat(locale, {
     hour: "numeric",
     minute: "2-digit",
+    timeZone,
     ...(days > 6 ? { month: "long", day: "numeric" } : days > 0.5 && { weekday: "long" }),
     // Up to the next whole minute, or it would be too early by the clock on the wall.
   }).format(Math.ceil(until / MINUTE) * MINUTE);
@@ -97,10 +105,13 @@ function timeWords(until: number, left: number, locale: string | undefined): str
  */
 export function useWaitUntil(until: number | null, locale?: string): UseWaitUntilReturn {
   const { expired, remaining } = useDeadline(until);
+  const language = useFormatLocale(locale);
+  // A server knows neither the reader's language nor their time zone, so both begin with the same ones.
+  const timeZone = useHydrated() ? undefined : "UTC";
   const waiting = until !== null && !expired;
   return {
     waiting,
-    time: until === null ? "" : timeWords(until, remaining ?? 0, locale),
+    time: until === null ? "" : timeWords(until, remaining ?? 0, language, timeZone),
   };
 }
 

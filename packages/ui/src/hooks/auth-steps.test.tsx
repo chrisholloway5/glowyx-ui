@@ -14,6 +14,7 @@ import {
 afterEach(() => {
   history.replaceState(null, "", "/");
   vi.useRealTimers();
+  vi.unstubAllEnvs();
 });
 
 const at = (address: string) => history.replaceState(null, "", address);
@@ -94,6 +95,10 @@ describe("useReturnPath", () => {
   });
 });
 
+function Wait({ until }: { until: number }) {
+  return <p>{useWaitUntil(until, "en-US").time}</p>;
+}
+
 describe("useWaitUntil", () => {
   it("names the next whole minute, and is over when the moment has come", async () => {
     vi.useFakeTimers({ now: new Date("2026-06-18T10:30:10") });
@@ -112,6 +117,20 @@ describe("useWaitUntil", () => {
     expect(time(2)).toMatch(/^8:36\sPM$/);
     expect(time(24)).toMatch(/^Friday\D+6:36\sPM$/);
     expect(time(24 * 9)).toMatch(/^June 27\D+6:36\sPM$/);
+  });
+
+  it("begins in UTC on a server and in the browser, and then names the time of the reader's place", async () => {
+    vi.stubEnv("TZ", "Pacific/Auckland");
+    const until = Date.parse("2026-06-18T10:30:40Z");
+    vi.useFakeTimers({ now: until - 30_000 });
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const container = document.body.appendChild(document.createElement("div"));
+    container.innerHTML = renderToString(<Wait until={until} />);
+    expect(container.textContent).toMatch(/^10:31\sAM$/);
+    render(<Wait until={until} />, { container, hydrate: true });
+    expect(container.textContent).toMatch(/^10:31\sPM$/);
+    expect(error).not.toHaveBeenCalled();
+    error.mockRestore();
   });
 
   it("waits for nothing without a moment", () => {
