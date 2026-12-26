@@ -1,0 +1,14 @@
+{
+  "id": "cat-medical",
+  "title": "Cat with medical cross",
+  "category": "animals",
+  "tags": [
+    "medical cat",
+    "health cat",
+    "cat for patients",
+    "emergency cat",
+    "medical kitten",
+    "health kitten"
+  ],
+  "shapes": [{ "part": "cat" }, { "part": "badge-medical" }]
+}

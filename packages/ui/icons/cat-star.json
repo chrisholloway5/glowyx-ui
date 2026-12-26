@@ -1,0 +1,14 @@
+{
+  "id": "cat-star",
+  "title": "Cat with star",
+  "category": "animals",
+  "tags": [
+    "favorite cat",
+    "featured cat",
+    "best cat",
+    "rate cat",
+    "favorite kitten",
+    "featured kitten"
+  ],
+  "shapes": [{ "part": "cat" }, { "part": "badge-star" }]
+}

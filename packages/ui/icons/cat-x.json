@@ -1,0 +1,7 @@
+{
+  "id": "cat-x",
+  "title": "Cat with cross",
+  "category": "animals",
+  "tags": ["delete cat", "cancel cat", "cat failed", "close cat", "delete kitten", "cancel kitten"],
+  "shapes": [{ "part": "cat" }, { "part": "badge-cross" }]
+}
