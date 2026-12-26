@@ -21,7 +21,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
 | [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 10 of 17 points finished | 281 finished, 4 being made, 132 to come, 436 fonts and pairings finished |
-| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 775 to come |
+| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 786 to come |
 | [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 600 to come |
 | [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 595 to come |
 | [0.2.2: fixes](#022-fixes) | **out, the newest** |  |
@@ -70,18 +70,18 @@ The React components by group, each with a goal of its own for 0.6.0:
 
 | Group | Released | Finished for 0.3.0 | Planned by name | Still without a name | Goal | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|
-| Forms and inputs | 66 | +20 | 195 | 279 | 560 | 15 % `■□□□□□□□□□` |
-| Dates and times | 21 | +23 | 43 | 103 | 190 | 23 % `■■□□□□□□□□` |
-| Data display | 33 | +23 | 260 | 304 | 620 | 9 % `□□□□□□□□□□` |
-| Media | 24 | +10 | 88 | 118 | 240 | 14 % `■□□□□□□□□□` |
+| Forms and inputs | 66 | +20 | 196 | 278 | 560 | 15 % `■□□□□□□□□□` |
+| Dates and times | 21 | +23 | 44 | 102 | 190 | 23 % `■■□□□□□□□□` |
+| Data display | 33 | +23 | 262 | 302 | 620 | 9 % `□□□□□□□□□□` |
+| Media | 24 | +10 | 89 | 117 | 240 | 14 % `■□□□□□□□□□` |
 | Navigation | 28 | +17 | 34 | 96 | 175 | 25 % `■■□□□□□□□□` |
 | Layout | 17 | +5 | 21 | 62 | 105 | 20 % `■■□□□□□□□□` |
-| Overlays | 19 | +6 | 42 | 63 | 130 | 19 % `■□□□□□□□□□` |
-| Feedback | 29 | +15 | 59 | 107 | 210 | 20 % `■■□□□□□□□□` |
-| Chat and AI | 22 | +23 | 46 | 109 | 200 | 22 % `■■□□□□□□□□` |
+| Overlays | 19 | +6 | 44 | 61 | 130 | 19 % `■□□□□□□□□□` |
+| Feedback | 29 | +15 | 61 | 105 | 210 | 20 % `■■□□□□□□□□` |
+| Chat and AI | 22 | +23 | 47 | 108 | 200 | 22 % `■■□□□□□□□□` |
 | Commerce | 32 | +23 | 55 | 140 | 250 | 22 % `■■□□□□□□□□` |
 | Typography | 11 | +13 | 32 | 84 | 140 | 17 % `■□□□□□□□□□` |
-| Tools for themes | 0 | 0 | 15 | 5 | 20 | 0 % `□□□□□□□□□□` |
+| Tools for themes | 0 | 0 | 16 | 4 | 20 | 0 % `□□□□□□□□□□` |
 | Charts | 56 | +15 | 65 | 254 | 390 | 18 % `■□□□□□□□□□` |
 | Text effects | 9 | +7 | 18 | 71 | 105 | 15 % `■□□□□□□□□□` |
 | Background effects | 6 | +3 | 43 | 108 | 160 | 5 % `□□□□□□□□□□` |
@@ -90,7 +90,7 @@ The React components by group, each with a goal of its own for 0.6.0:
 | Sections and pages for websites | 0 | +36 | 304 | 670 | 1,010 | 3 % `□□□□□□□□□□` |
 | Sections and pages for apps | 1 | 0 | 450 | 569 | 1,020 | 0 % `□□□□□□□□□□` |
 | Sections and pages for shops and bookings | 0 | 0 | 86 | 174 | 260 | 0 % `□□□□□□□□□□` |
-| **Together** | 417 | +269 | 1,973 | 3,701 | 6,360 | 10 % `■□□□□□□□□□` |
+| **Together** | 417 | +269 | 1,984 | 3,690 | 6,360 | 10 % `■□□□□□□□□□` |
 
 <!-- /sync:groups -->
 
@@ -180,6 +180,33 @@ Glowyx UI should be good enough for the most demanding teams: a bank, a hospital
 - [ ] For 0.5.0: several brands in one app, each with its own theme, and their contrast checked.
 - [ ] For 0.5.0: a theme with very strong contrast.
 - [ ] For 0.6.0: calendars other than the Gregorian one, such as the Islamic, the Buddhist and the Japanese.
+
+### More ways to use it
+
+We went through eleven well-known kits and asked what people get there and not here. Of single components little was left: eleven, which have a name now. The larger ideas are worth more. We take over ideas, never a design, a name or code.
+
+**For every look:**
+
+- [ ] For 0.4.0: families of colours, each in twelve steps, and each step with a job, such as a quiet background, a border, a button or text on top of it. By day and by night, solid and see-through.
+- [ ] For 0.5.0: the same colours stronger on screens that can show them.
+- [ ] For 0.5.0: the look for pages without React: classes for plain HTML, such as buttons, fields, cards and tables.
+- [ ] For 0.5.0: every component without its look, for teams that bring their own. The keys, the focus and the names for a screen reader stay.
+- [ ] For 0.5.0: a theme that is changed in Figma arrives in your code by itself, as a change for you to look at.
+
+**For every app:**
+
+- [ ] For 0.4.0: sizes, words and other props set once for the whole app or a part of it.
+- [ ] For 0.4.0: each inner part of a component can be reached with props and classes of your own, and its page in the docs shows which part is which when you point at it.
+- [ ] For 0.5.0: one small interface between your server and our tables, forms and pages, with ready ones for the usual kinds of servers. With it come undo after saving, rights, changes that others make at the same time, and a list of what was deleted.
+- [ ] For 0.5.0: a command that looks at a sample of your data and writes the first table, form and page for it, as code for you to change.
+- [ ] For 0.5.0: every component tried inside a frame, in a shadow root and in a second window.
+
+**For everybody who learns it:**
+
+- [ ] For 0.4.0: a hundred short answers to "How do I …?".
+- [ ] For 0.4.0: guides to Storybook, Vitest and Jest.
+- [ ] For 0.5.0: rules for your linter that find a missing name or an old prop while you type.
+- [ ] For 0.6.0: a page with what others have built for it, and a start for an extension of your own.
 
 ## Finished and waiting
 
@@ -356,7 +383,7 @@ For 0.4.0. The goals have grown threefold, and these steps make room for them. U
 
 - [x] A goal for every group, counted by a script.
 - [x] A look at what people build in twenty kinds of apps, and at which of those jobs other kits help with. We take over jobs, never a design, a name or code.
-- [x] Names for 563 more pieces and for the sixteen templates that had none, each with one sentence, and each held against the whole list, so that nothing comes twice.
+- [x] Names for 574 more pieces and for the sixteen templates that had none, each with one sentence, and each held against the whole list, so that nothing comes twice.
 - [ ] The same for charts, effects, animated icons and sections for websites. In seven groups, such as layout and navigation, the good ideas ran out before the goal did.
 - [ ] Names for what 0.5.0 still lacks, and then 0.6.0.
 - [ ] A look at the goals that may be too high for honest pieces, first the hooks, the charts and the icons. The same thing in another size or colour doesn't count as a new one. Where the names run out, the goal gets smaller on this page, and the time goes into [other things](#more-than-components).
@@ -735,7 +762,7 @@ Each of them goes through the same steps:
 - [ ] **More charts,** among them a scatter chart, a gauge, a treemap and a sankey chart.
 - [ ] **About 30 effects,** among them sparkles, parallax and a globe.
 - [ ] **About 40 themes,** the first eleven of them named below, and a small panel in which people choose one.
-- [ ] **About 440 pieces that got their name on 26 December,** among them an editor made of blocks, panels that people dock where they like, and what [large companies need](#what-large-companies-need): roles and rights, approvals, logs and work on the same record.
+- [ ] **About 455 pieces that got their name on 26 December,** among them an editor made of blocks, panels that people dock where they like, and what [large companies need](#what-large-companies-need): roles and rights, approvals, logs and work on the same record.
 - [ ] **About 450 more React components** that still need a name, most of them charts, effects, animated icons, and sections for websites.
 - [ ] **About 7,000 more icons,** 3,000 of them from [the list](docs/roadmap/icons.md).
 - [ ] **About 270 more fonts,** first for scripts that have only a few so far. Only fonts that everybody may use for free in any work.
@@ -743,11 +770,11 @@ Each of them goes through the same steps:
 
 <!-- sync:plan-0.4.0 -->
 
-**By name:** 1 being made, 775 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,552 React components.
+**By name:** 1 being made, 786 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,563 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
-| Components | 0 | 1 | 457 |
+| Components | 0 | 1 | 468 |
 | Charts | 0 | 0 | 14 |
 | Effects | 0 | 0 | 21 |
 | Sections and pages for websites | 0 | 0 | 88 |
@@ -760,20 +787,20 @@ Each of them goes through the same steps:
 Still to come in 0.4.0:
 
 <details>
-<summary>Components: 457</summary>
+<summary>Components: 468</summary>
 
-- **Forms and inputs:** Account Number Field, Alt Text Field, Amount or Percent, Audience Picker, Avatar Maker, Band Editor, Best and Worst, Block Editor, Blood Pressure Field, Campaign Link Builder, Cash Count, Certificate Field, Character Picker, Checklist Editor, Code Playground, Company Lookup, Consent Choices, Contact Log, Contact Preference, Count List, Decision Box, Decision Matrix, Declaration, Dot Voting, Emergency Stop, Fan Control, Field in Use, Field Remarks, Fill in the Blanks, Filling In for Somebody, Follow Button, Fraction Field, Glasses Prescription, Group Maker, Guest Picker, Hand-in, Household Members, ID Card Scan, Ingredient Lines, Inherited Setting, Institution Picker, IP Range Field, Join Builder, Leave Request, Letter Tracing, Link Editor, Linked Numbers, List Field, Listen and Type, Match Pairs, Meter Reading, Name Fields, Net or Gross Field, Opposites Scale, Option Editor, Outline Editor, Page Range Field, People Picker, PIN Setup, Pivot Fields, Pixel Editor, Place Search, Poll Maker, Position Picker, Post Composer, Prefilled Answer, Quiz Question, Random Draw, Recipients Field, Record Picker, Recovery Phrase Field, Reply Composer, Rights Table, Route Field, Rubric, Saved Searches, Scan Field, Scope Picker, Search by Picture, Search Listing Editor, Second Signer, Self-test, Send from Phone, Sensitive Question, Skill Level Editor, Sort Builder, Sort into Groups, Sort Menu, Table Select, Tally Counter, Text with Placeholders, This or That, Three-point Estimate, Time Clock, Time Correction, Trip Search, Two-way Pad, Typing Test, Verified Contact Field, Watch Level, Week Programme
-- **Dates and times:** Alarm List, Birthday List, Date Format Picker, Date Series Editor, Days Between, Flexible Dates, Flexitime Balance, Focus Timer, Leave Balance, Office Days, Prayer Times, Public Holidays, Relative Date Field, Reminder Editor, Resource Scheduler, School Timetable, Season Calendar, Season Editor, Session Planner, Shift Pattern, Suggested Times, Time Clash, Time Log, Time Slider, Time Zone Switch, Working Calendar
-- **Data display:** Access Explainer, Access List, Age Rating, Allergy List, Amenity List, Appointment Card, Approval Chain, Audit Entry, Batch List, Book Card, Buying Group, Cap Table, Career Ladder, Certificate, Changed Since Last Visit, Charging Station, Check Answers, Check Log, Code Walkthrough, Confidentiality Mark, Configuration Matrix, Contract Card, Cookie Table, Course Card, Cover Summary, Customer Card, Data Check List, Data Diff, Data Grid, Data Grid Clipboard, Data Grid Editing, Data Grid Notes, Data Grid Server Rows, Data Table Cell Menu, Data Table Details, Data Table Filter Row, Data Table Folding Columns, Data Table Groups, Data Table Resize, Dated Versions, Decision Record, Device Tile, Dictionary Entry, Domain Records, Download Choices, Editable Details, Escalation Policy, Event Card, Exercise Guide, Exhibit Label, Fact Check, Field History, File Grid, File Tree, Financial Statement, Fixture List, Flash Cards, Gantt, Gantt Baseline, Gantt Critical Path, Gantt Editing, Gradebook, Guest List, Hazard Label, Health Problem List, Hidden Value, Home Card, How Busy It Is, Info Box, Job Card, Lap Table, Leaderboard, Loan List, Log Viewer, Milestone Track, Nearby List, Notice Board, On Duty Now, Package Card, Pending Value, Person Banner, Picture Puzzle, Place Card, Player Card, Pros and Cons, Publish Check, Queue Status, Quiz Review, Quota Table, Read and Confirmed, Recipe Card, Recipe Ingredients, Record Link, Record Viewers, Recovery Codes, Refresh Control, Release Notes, Requirement Check, Right and Wrong, Rights Compare, Room Sign, Salary Range, School Report, Score Reasons, Scoreboard, Selection Sums, Server Rack, Shift Card, Shift Handover, Similarity Report, Stage Path, Sticky Note, Study Plan, Supporter Wall, Survey Answers, Table Diff, Task Links, Taste Profile, Tide Table, Tile List, Trail Card, Tree Table, Trip Log, Vital Signs, Weather Forecast, Wi-Fi Card, Word Forms, Word Search, Work Instruction, Written Steps
-- **Media:** Angle Switch, Breakout Rooms, Call Background, Call Participants, Call Quality, Chapter Editor, Chord Sheet, Comic Reader, Cover Picker, Crop Set, Image Stack, Listen Links, Map Measure, Map Picture, Media Playlist, Music Staff, Now Playing, Photo Details, Programme Guide, Progress Photos, Questions in a Video, Recording Notice, Route Map, Scene Frame, Shared Screen, Sound Clip, Sound Mixer, Sound Pads, Storyboard, Street Map, Subtitle Editor, Text in a Picture, Timed Comments, Usage Rights, Where to Watch
+- **Forms and inputs:** Account Number Field, Alt Text Field, Amount or Percent, Audience Picker, Avatar Maker, Band Editor, Best and Worst, Block Editor, Blood Pressure Field, Campaign Link Builder, Cash Count, Certificate Field, Character Picker, Checklist Editor, Code Playground, Company Lookup, Consent Choices, Contact Log, Contact Preference, Count List, Decision Box, Decision Matrix, Declaration, Dot Voting, Emergency Stop, Fan Control, Field in Use, Field Remarks, Fill in the Blanks, Filling In for Somebody, Follow Button, Fraction Field, Glasses Prescription, Group Maker, Guest Picker, Hand-in, Household Members, ID Card Scan, Ingredient Lines, Inherited Setting, Institution Picker, IP Range Field, Join Builder, Leave Request, Letter Tracing, Link Editor, Linked Numbers, List Field, Listen and Type, Match Pairs, Meter Reading, Name Fields, Net or Gross Field, Opposites Scale, Option Editor, Outline Editor, Page Range Field, People Picker, PIN Setup, Pivot Fields, Pixel Editor, Place Search, Poll Maker, Position Picker, Post Composer, Prefilled Answer, Quiz Question, Random Draw, Recipients Field, Record Picker, Recovery Phrase Field, Reply Composer, Rights Table, Rotary Knob, Route Field, Rubric, Saved Searches, Scan Field, Scope Picker, Search by Picture, Search Listing Editor, Second Signer, Self-test, Send from Phone, Sensitive Question, Skill Level Editor, Sort Builder, Sort into Groups, Sort Menu, Table Select, Tally Counter, Text with Placeholders, This or That, Three-point Estimate, Time Clock, Time Correction, Trip Search, Two-way Pad, Typing Test, Verified Contact Field, Watch Level, Week Programme
+- **Dates and times:** Alarm List, Birthday List, Clock Picker, Date Format Picker, Date Series Editor, Days Between, Flexible Dates, Flexitime Balance, Focus Timer, Leave Balance, Office Days, Prayer Times, Public Holidays, Relative Date Field, Reminder Editor, Resource Scheduler, School Timetable, Season Calendar, Season Editor, Session Planner, Shift Pattern, Suggested Times, Time Clash, Time Log, Time Slider, Time Zone Switch, Working Calendar
+- **Data display:** Access Explainer, Access List, Advert Slot, Age Rating, Allergy List, Amenity List, Appointment Card, Approval Chain, Audit Entry, Batch List, Book Card, Buying Group, Cap Table, Career Ladder, Certificate, Changed Since Last Visit, Charging Station, Check Answers, Check Log, Code Walkthrough, Confidentiality Mark, Configuration Matrix, Contract Card, Cookie Table, Corner Ribbon, Course Card, Cover Summary, Customer Card, Data Check List, Data Diff, Data Grid, Data Grid Clipboard, Data Grid Editing, Data Grid Notes, Data Grid Server Rows, Data Table Cell Menu, Data Table Details, Data Table Filter Row, Data Table Folding Columns, Data Table Groups, Data Table Resize, Dated Versions, Decision Record, Device Tile, Dictionary Entry, Domain Records, Download Choices, Editable Details, Escalation Policy, Event Card, Exercise Guide, Exhibit Label, Fact Check, Field History, File Grid, File Tree, Financial Statement, Fixture List, Flash Cards, Gantt, Gantt Baseline, Gantt Critical Path, Gantt Editing, Gradebook, Guest List, Hazard Label, Health Problem List, Hidden Value, Home Card, How Busy It Is, Info Box, Job Card, Lap Table, Leaderboard, Loan List, Log Viewer, Milestone Track, Nearby List, Notice Board, On Duty Now, Package Card, Pending Value, Person Banner, Picture Puzzle, Place Card, Player Card, Pros and Cons, Publish Check, Queue Status, Quiz Review, Quota Table, Read and Confirmed, Recipe Card, Recipe Ingredients, Record Link, Record Viewers, Recovery Codes, Refresh Control, Release Notes, Requirement Check, Right and Wrong, Rights Compare, Room Sign, Salary Range, School Report, Score Reasons, Scoreboard, Selection Sums, Server Rack, Shift Card, Shift Handover, Similarity Report, Stage Path, Sticky Note, Study Plan, Supporter Wall, Survey Answers, Table Diff, Task Links, Taste Profile, Tide Table, Tile List, Trail Card, Tree Table, Trip Log, Vital Signs, Weather Forecast, Wi-Fi Card, Word Forms, Word Search, Work Instruction, Written Steps
+- **Media:** Angle Switch, Breakout Rooms, Call Background, Call Participants, Call Quality, Chapter Editor, Chord Sheet, Comic Reader, Country Flags, Cover Picker, Crop Set, Image Stack, Listen Links, Map Measure, Map Picture, Media Playlist, Music Staff, Now Playing, Photo Details, Programme Guide, Progress Photos, Questions in a Video, Recording Notice, Route Map, Scene Frame, Shared Screen, Sound Clip, Sound Mixer, Sound Pads, Storyboard, Street Map, Subtitle Editor, Text in a Picture, Timed Comments, Usage Rights, Where to Watch
 - **Navigation:** App Launcher, Call Guide, Contact Bar, Continue Reading, Date Scrubber, Folding Tabs, Form Contents, History Buttons, Jump Letters, Mini Map, Page Stack, Path Field, Pinned Pages, Recent Records, Recent Switcher, Record Stepper, Ribbon, Site Map, Status Bar, Title Bar, Undo History, Version Picker
 - **Layout:** Aligned Cards, Area Select, Article Layout, Dock Layout, First That Fits, Layers, Panel Trail, Safe Area, Scroll Together, Sticky Side, Transform Box, Whiteboard
-- **Overlays:** Change Summary, Deletion Check, Display Settings, Drop Choice, Emergency Access, Explain Mode, Find and Replace, Hold to Preview, Key to Symbols, Kiosk Rest Screen, Look-up Window, Mute Window, Network Picker, Paste Options, Plan Proposal, Reason for Change, Ring Menu, Role Preview, Rows Behind a Figure, Run Parameters, Save Clash, Saved Replies, Scratchpad, View Options, What Is New, Window Tray
-- **Feedback:** Acting For Bar, Alarm Strip, Bulk Result, Centre Display, Check Out, Class Pulse, Content Warning, Crisis Help, Double Entry Warning, Draft Notice, Dry Run, Duty Conflict, Error Details, Grid Errors, Hint Ladder, Keep Offline, Keep Your Work, Last Sign-in Line, Long Wait Notice, New Version Switch, Noise Meter, Offline Changes, Pause Notice, Plan Conflicts, Ready Check, Reply Deadline, Sample Data Notice, Streak, Try Again Timer, Two Person Release, Unsaved Rows, Unusual Value, Waiting For, Waiting Tips
-- **Chat and AI:** Agent Actions, Agent Card, Agent Steps, Channel List, Disappearing Messages, Evaluation Grid, Filter by Words, Forward a Message, Handover to a Person, How Sure It Is, Knowledge Sources, Message Request, Picture Options, Picture Variants, Quoted Message, Reference Pictures, Repeating Task, Run Budget, Search in a Chat, Seen By, Share a Conversation, Shared in This Chat, Short Summary, Suggested Value, Translated Message, Typing Notice, Usage Breakdown, What It Can See
+- **Overlays:** Adjust Mode, Change Summary, Deletion Check, Display Settings, Drop Choice, Emergency Access, Explain Mode, Find and Replace, Hold to Preview, Key to Symbols, Kiosk Rest Screen, Look-up Window, Mute Window, Network Picker, Paste Options, Plan Proposal, Pop-Out Window, Reason for Change, Ring Menu, Role Preview, Rows Behind a Figure, Run Parameters, Save Clash, Saved Replies, Scratchpad, View Options, What Is New, Window Tray
+- **Feedback:** Access Gate, Acting For Bar, Alarm Strip, Bulk Result, Centre Display, Check Out, Class Pulse, Content Warning, Crisis Help, Double Entry Warning, Draft Notice, Dry Run, Duty Conflict, Error Details, Grid Errors, Hint Ladder, Keep Offline, Keep Your Work, Last Sign-in Line, Long Wait Notice, New Rows Notice, New Version Switch, Noise Meter, Offline Changes, Pause Notice, Plan Conflicts, Ready Check, Reply Deadline, Sample Data Notice, Streak, Try Again Timer, Two Person Release, Unsaved Rows, Unusual Value, Waiting For, Waiting Tips
+- **Chat and AI:** Agent Actions, Agent Card, Agent Steps, Channel List, Disappearing Messages, Evaluation Grid, Fill from Text, Filter by Words, Forward a Message, Handover to a Person, How Sure It Is, Knowledge Sources, Message Request, Picture Options, Picture Variants, Quoted Message, Reference Pictures, Repeating Task, Run Budget, Search in a Chat, Seen By, Share a Conversation, Shared in This Chat, Short Summary, Suggested Value, Translated Message, Typing Notice, Usage Breakdown, What It Can See
 - **Commerce:** Amount Choices, Baggage Allowance, Care Symbols, Change to Give, Delivery Wishes, Dish Builder, Group Order, Kept for You, Margin Check, Payee Picker, Payment Request, Payout Summary, Pickup Pass, Price Offer, Product Passport, Promotion Builder, Rate Board, Sales Channels, Seller Card, Shelf Label, Stock Adjustment, Substitute Choice, Variant Editor, Warranty Card, Which Bin
 - **Typography:** Amount in Words, Bilingual Label, Correction Note, Easy Read, Interview Text, Reference List, Say It, Sentence Parts, Switchable Units
-- **Tools for themes:** Colour Scale Maker, Layout Guides, Modes Side by Side, Shadow Editor, Stress Check, Style Inspector, Theme Import, Theme Picker, Variant Board
+- **Tools for themes:** App Defaults, Colour Scale Maker, Layout Guides, Modes Side by Side, Shadow Editor, Stress Check, Style Inspector, Theme Import, Theme Picker, Variant Board
 
 </details>
 
@@ -909,7 +936,7 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 
 <!-- sync:plan-0.5.0 -->
 
-**By name:** 600 to come. [The page on 0.5.0](docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 2,097 React components.
+**By name:** 600 to come. [The page on 0.5.0](docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 2,108 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -1054,7 +1081,7 @@ Charity, Insurance Claims, Podcast, Public Services, Purchasing, Warehouse
 
 <!-- sync:plan-0.6.0 -->
 
-**By name:** 595 to come. [The page on 0.6.0](docs/roadmap/0.6.0.md) names all of them and says of each what it is. With all of these, there are 2,659 React components.
+**By name:** 595 to come. [The page on 0.6.0](docs/roadmap/0.6.0.md) names all of them and says of each what it is. With all of these, there are 2,670 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|

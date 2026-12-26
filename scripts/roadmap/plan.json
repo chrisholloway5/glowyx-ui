@@ -438,7 +438,8 @@
         "field-remarks": "Field Remarks | Sends a form back with remarks at single fields, to answer and settle one by one.",
         "ip-range-field": "IP Range Field | One address or a range of a network, with how many addresses that is and whether one's own is among them.",
         "decision-box": "Decision Box | Agrees, refuses or asks back, with a reason where one is needed, or hands the matter to somebody else.",
-        "watch-level": "Watch Level | Sets how much one wants to hear about a thing: everything, only when named, or nothing."
+        "watch-level": "Watch Level | Sets how much one wants to hear about a thing: everything, only when named, or nothing.",
+        "rotary-knob": "Rotary Knob | Turns a value up and down like on an amplifier, by drag, wheel or keys, with marks around it."
       },
       "dates": {
         "due-date": "Due Date | Due tomorrow, 3 days overdue, done: a deadline that says how close it is.",
@@ -472,7 +473,8 @@
         "time-slider": "Time Slider | Goes back and forth in time over hours or years, with marks where something happened, and a closer look.",
         "flexitime-balance": "Flexitime Balance | Hours over or under what was agreed, by week and in all, with the limit and what will be lost.",
         "leave-balance": "Leave Balance | Days off for the year: taken, planned, left over from last year, and until when those must be used.",
-        "working-calendar": "Working Calendar | Working days, hours and holidays of a place, with exceptions, for plans and deadlines to reckon with."
+        "working-calendar": "Working Calendar | Working days, hours and holidays of a place, with exceptions, for plans and deadlines to reckon with.",
+        "clock-picker": "Clock Picker | Chooses a time on the face of a clock: the hour first, then the minutes, by finger, mouse or keys."
       },
       "data-display": {
         "access-list": "Access List | Who may see or change something: people, groups and the link, with their rights.",
@@ -607,7 +609,9 @@
         "quota-table": "Quota Table | Limits by customer or team: allowed, used, what comes at this pace, and a raise for a set time.",
         "buying-group": "Buying Group | The people at a customer who decide together: their part, for or against, who knows them, who is missing.",
         "record-viewers": "Record Viewers | Who has this record open now, in which part they are, and who is changing something.",
-        "changed-since-visit": "Changed Since Last Visit | Marks what is new on a page since you last saw it and leads from one change to the next."
+        "changed-since-visit": "Changed Since Last Visit | Marks what is new on a page since you last saw it and leads from one change to the next.",
+        "advert-slot": "Advert Slot | Keeps room for an advert, says that it is one, and closes calmly when none comes, so that nothing jumps.",
+        "corner-ribbon": "Corner Ribbon | A band across the corner of a card or a picture, such as New or Sold out, that is read out with it."
       },
       "media": {
         "media-playlist": "Media Playlist | A list of songs, episodes or lessons that play one after the other.",
@@ -645,7 +649,8 @@
         "image-stack": "Image Stack | Scrolls through layers of one thing, such as a scan or a microscope's slices, with light and contrast.",
         "picture-text": "Text in a Picture | Lets people select, copy and search the words in a photo or a scan as if they were real text.",
         "storyboard": "Storyboard | Scenes of a film as frames with picture, words, sound and seconds, to order and to play as a rough cut.",
-        "cover-picker": "Cover Picker | Chooses the still of a film from its own frames, or takes a picture, and shows it in the size it will have."
+        "cover-picker": "Cover Picker | Chooses the still of a film from its own frames, or takes a picture, and shows it in the size it will have.",
+        "country-flags": "Country Flags | The flags of all countries and many regions, flat or round, each with its name for those who can't see it."
       },
       "navigation": {
         "course-outline": "Course Outline | Chapters and lessons of a course with length, kind and what was watched.",
@@ -717,7 +722,9 @@
         "drop-choice": "Drop Choice | Asks at the place where something was dropped: move, copy or link, or put in the text or beside it.",
         "symbol-key": "Key to Symbols | Explains the signs, colours and short words used on a page, opened from wherever they stand.",
         "explain-mode": "Explain Mode | Turns the pointer into a question mark: press any part to read what it is, without doing it.",
-        "scratchpad": "Scratchpad | A small sheet for notes that stays open from page to page and keeps what was written."
+        "scratchpad": "Scratchpad | A small sheet for notes that stays open from page to page and keeps what was written.",
+        "pop-out-window": "Pop-Out Window | Opens a part of the page in a window of its own, for a second screen, and keeps it in step with the page.",
+        "adjust-mode": "Adjust Mode | Lets people set up a page for themselves: which parts and columns show, in which order and under which name."
       },
       "feedback": {
         "hint-ladder": "Hint Ladder | Gives help in steps, from a nudge to the full solution, and counts what was used.",
@@ -753,7 +760,9 @@
         "new-version-switch": "New Version Switch | Lets people try the new form of a screen, go back, and say why.",
         "keep-your-work": "Keep Your Work | Tells a visitor without an account what would be lost, and carries it over when they join.",
         "double-entry-warning": "Double Entry Warning | Shows entries that look like the one being typed, so that nobody makes the same twice.",
-        "unusual-value": "Unusual Value | Asks once whether an odd entry is meant, such as ten times the last one, without blocking it."
+        "unusual-value": "Unusual Value | Asks once whether an odd entry is meant, such as ten times the last one, without blocking it.",
+        "new-rows-notice": "New Rows Notice | Says how many entries have come in since a list was opened, and brings them in when it suits the reader.",
+        "access-gate": "Access Gate | Shows, greys out or replaces a part of a page by the rights of whoever is signed in, with a word on why."
       },
       "charts": {
         "bullet-chart": "Bullet Chart | Figures against their targets and ranges, one compact row each.",
@@ -841,7 +850,8 @@
         "filter-by-words": "Filter by Words | Type \"unpaid since May over 500\" and get the real filters, to check and change.",
         "short-summary": "Short Summary | A summary of a long thread, page or record, made on request, with points that lead to their place.",
         "suggested-value": "Suggested Value | A value that a model proposes in a field, to take with one key or to leave, with its reason.",
-        "agent-card": "Agent Card | One assistant: what it is for, who made it, what it may touch, how good it is, and a way to try it."
+        "agent-card": "Agent Card | One assistant: what it is for, who made it, what it may touch, how good it is, and a way to try it.",
+        "fill-from-text": "Fill from Text | Reads a pasted mail, a card or a photo into the fields of a form, each marked until somebody has checked it."
       },
       "commerce": {
         "balance-card": "Balance Card | An account with its balance, what is available, and a way to cover the figures.",
@@ -894,7 +904,8 @@
         "theme-import": "Theme Import | Takes colours and sizes from a file of a drawing tool or old CSS, and matches them to our variables.",
         "variant-board": "Variant Board | One component in all its variants, sizes and states at once, by day and by night.",
         "modes-side-by-side": "Modes Side by Side | The same live piece by day, by night, in high contrast and right to left, next to each other.",
-        "stress-check": "Stress Check | Tries a piece with long words, much text, large type, narrow width and no data, and marks what breaks."
+        "stress-check": "Stress Check | Tries a piece with long words, much text, large type, narrow width and no data, and marks what breaks.",
+        "app-defaults": "App Defaults | Sets sizes, looks, words and other props once for every component below it, for an app or a part of it."
       },
       "sections-landing": {
         "landing-ai": "Landing: AI Product | The page is a document: read it, and watch an assistant edit it in the margin.",
