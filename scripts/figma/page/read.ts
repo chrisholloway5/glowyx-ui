@@ -143,6 +143,32 @@ const keyOf = (element: Element): string => {
 
 const rectOf = ({ x, y, width, height }: DOMRect): Rect => [x, y, width, height];
 
+/** Elements and pseudo-elements that can't be seen, for they have no opacity. */
+let faint: (readonly [element: Element, pseudo: string])[] = [];
+/** Those of them that are seen by night, such as a glow. */
+let nightly = new WeakMap<Element, string[]>();
+
+/** Notes by day what has no opacity. */
+export function noteFaint(selector: string): void {
+  nightly = new WeakMap();
+  faint = Array.from(document.querySelectorAll(`${selector}, ${selector} *`)).flatMap((element) =>
+    ["", "::before", "::after"]
+      .filter((pseudo) => Number(getComputedStyle(element, pseudo || null).opacity) === 0)
+      .map((pseudo) => [element, pseudo] as const),
+  );
+}
+
+/** Notes by night what of that has some. */
+export function noteNightly(): void {
+  for (const [element, pseudo] of faint)
+    if (Number(getComputedStyle(element, pseudo || null).opacity) > 0)
+      nightly.set(element, [...(nightly.get(element) ?? []), pseudo]);
+}
+
+/** Whether something is never seen, by day or by night. */
+const isFaint = (element: Element, { opacity }: CSSStyleDeclaration, pseudo = "") =>
+  Number(opacity) === 0 && !nightly.get(element)?.includes(pseudo);
+
 /** Whether anything of an element can be seen, itself or in it. */
 function isGone(element: Element, style: CSSStyleDeclaration): boolean {
   if (style.display === "none") return true;
@@ -152,7 +178,7 @@ function isGone(element: Element, style: CSSStyleDeclaration): boolean {
     if (width <= 1.5 && height <= 1.5 && style.overflow !== "visible") return true;
     if (style.clipPath === "inset(50%)" || style.clip === "rect(0px, 0px, 0px, 0px)") return true;
   }
-  return Number(style.opacity) === 0;
+  return isFaint(element, style);
 }
 
 /** What an element does to itself, as a matrix: turning and stretching, however the sheet says it. */
@@ -644,7 +670,8 @@ export function pseudos(): string[] {
     const found = (["before", "after"] as const).filter((which) => {
       const style = getComputedStyle(element, `::${which}`);
       if (style.content === "none" || style.content === "normal") return false;
-      return style.display !== "none" && style.visibility !== "hidden" && style.opacity !== "0";
+      const isHidden = style.display === "none" || style.visibility === "hidden";
+      return !isHidden && !isFaint(element, style, `::${which}`);
     });
     const { display, listStyleType } = getComputedStyle(element);
     const all = [
