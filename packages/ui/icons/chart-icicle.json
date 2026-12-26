@@ -1,0 +1,12 @@
+{
+  "id": "chart-icicle",
+  "title": "Icicle chart",
+  "category": "charts",
+  "tags": ["partition", "chart", "data", "statistics", "report"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 2.25, 19.5, 4.5, 1.25] },
+    { "role": "body", "rect": [2.25, 9.75, 11.25, 4.5, 1.25] },
+    { "role": "body", "rect": [16.5, 9.75, 5.25, 4.5, 1.25] },
+    { "role": "body", "rect": [2.25, 17.25, 5.25, 4.5, 1.25] }
+  ]
+}

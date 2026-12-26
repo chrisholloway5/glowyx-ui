@@ -1,0 +1,13 @@
+{
+  "id": "chart-gauge-segments",
+  "title": "Segment gauge",
+  "category": "charts",
+  "tags": ["rating", "chart", "data", "statistics", "report"],
+  "shapes": [
+    { "role": "line", "arc": [12, 15, 9.75, 180, 226] },
+    { "role": "line", "arc": [12, 15, 9.75, 247, 293] },
+    { "role": "line", "arc": [12, 15, 9.75, 314, 360] },
+    { "role": "line", "line": [12, 15, 15.75, 10.5] },
+    { "role": "dot", "circle": [12, 15, 2.25] }
+  ]
+}
