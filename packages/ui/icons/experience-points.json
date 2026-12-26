@@ -1,0 +1,15 @@
+{
+  "id": "experience-points",
+  "title": "Experience points",
+  "category": "games",
+  "tags": ["xp", "progress", "level", "game"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[12, 2.25], [20.25, 7], [20.25, 17], [12, 21.75], [3.75, 17], [3.75, 7]],
+      "r": 2.25,
+      "close": true
+    },
+    { "role": "cut", "letters": ["XP", 12, 9] }
+  ]
+}
