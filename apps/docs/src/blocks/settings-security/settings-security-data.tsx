@@ -173,7 +173,7 @@ export const labels = {
   secured: "I have done all three",
   /** What a screen reader hears before an error, since it can't see the sign. */
   error: "Error:",
-  offline: "No answer came, so nothing has changed. Try again.",
+  offline: "No answer came, so it may not have changed. Try again.",
   /** In place of the other messages, as long as nothing is passed that does it. */
   sample: "This is a sample: nobody was signed out, and nothing was saved.",
 };

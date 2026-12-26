@@ -16,7 +16,7 @@ test("keeps the focus with the work: the next row, then the row that failed", {
   const tablet = page.getByRole("button", { name: "Sign out Tablet, Safari" });
   await tablet.click();
   await expect(
-    page.getByText("No answer came, so it is still signed in. Try again."),
+    page.getByText("No answer came, so it may still be signed in. Try again."),
   ).toBeVisible();
   await expect(rows).toHaveCount(4);
 });

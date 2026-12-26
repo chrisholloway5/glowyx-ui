@@ -113,7 +113,7 @@ export const labels = {
   showAll: (count: number) => `Show all ${count}`,
   /** What a screen reader hears before an error, since it can't see the sign. */
   error: "Error:",
-  offline: "No answer came, so it is still signed in. Try again.",
+  offline: "No answer came, so it may still be signed in. Try again.",
   /** In place of the other messages, as long as nobody signs anything out. */
   sample: "This is a sample: nothing was signed out.",
 };

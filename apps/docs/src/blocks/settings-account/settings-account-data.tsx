@@ -139,7 +139,7 @@ export const labels = {
 
   /** What a screen reader hears before an error, since it can't see the sign. */
   error: "Error:",
-  offline: "No answer came, so nothing has changed. Check your connection and try again.",
+  offline: "No answer came, so it may not have changed. Check your connection and try again.",
   retry: "Try again",
   /** In place of the other messages, as long as no `actions` are given. */
   sample: "This is a sample: nothing was sent or saved.",
