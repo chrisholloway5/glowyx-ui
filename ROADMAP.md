@@ -1,10 +1,18 @@
 # Roadmap
 
-Glowyx UI is a free set of ready-made parts for websites and apps that are built with React: buttons, calendars, charts, whole pages and more. This page says what it has today, what is begun and not finished, what comes in each version, and what each version has brought.
+Glowyx UI is a free set of ready-made parts for websites and apps that are built with React: buttons, calendars, charts, whole pages and more. This page says what is finished, what is begun and which steps it lacks, and what comes in each version, piece by piece.
 
 **Out now:** version <!-- sync:version -->0.2.1<!-- /sync:version -->. It is what `npm install glowyx-ui` gives you.
 
-**Begun and not finished:** [what is done and which steps are missing](#started-not-finished).
+**On this page:**
+
+1. [The goals](#the-goals): how far each one is, in numbers.
+2. [Finished and waiting](#finished-and-waiting): what is done and comes with the next version.
+3. [Started, not finished](#started-not-finished): all work that is begun, with the steps that are done and those that are missing, the faults we know, and what nobody has tried.
+4. [What comes next](#what-comes-next): for each version its pieces by name, the steps, and what it still needs before it can go out.
+5. [What is out](#what-is-out): what each version has brought.
+
+A tick means finished and checked. There are no dates: a version comes out when it is finished. Until then a planned piece can still change, get another name, move to another version or fall away.
 
 **All versions:** first those to come, in their order, then those that are out. Each name leads to what is in it.
 
@@ -12,8 +20,8 @@ Glowyx UI is a free set of ready-made parts for websites and apps that are built
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.2.2: fixes](#022-fixes) | 6 of 9 points finished |  |
-| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 8 of 16 points finished | 161 finished, 32 being made, 179 to come, 437 fonts and pairings being made |
+| [0.2.2: fixes](#022-fixes) | 5 of 16 points finished |  |
+| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 8 of 17 points finished | 161 finished, 32 being made, 179 to come, 437 fonts and pairings being made |
 | [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 10 being made, 334 to come |
 | [0.5.0: maps, networks and 10,000 icons](#050-maps-networks-and-10000-icons) | planned | 1 being made, 520 to come |
 | [0.6.0: 2,000 React components](#060-2000-react-components) | planned | 572 to come |
@@ -41,11 +49,17 @@ Glowyx UI is a free set of ready-made parts for websites and apps that are built
 <!-- /sync:goals -->
 
 - **Released** is what the newest version has.
-- **Ready** is all of that, and what is finished for the next version that brings new parts. You can't install those yet. They are counted from time to time, so there can be more by now.
-- **With what is being made** also has what is built or drawn and not checked yet, counted by hand on 26 December 2026. Some of it won't pass, or will be made anew. So far these are some 50 components, one template, 5,886 icons and 403 fonts. [Which steps they lack](#started-not-finished) is said below.
+- **Finished for <!-- sync:next-version -->0.3.0<!-- /sync:next-version -->** is new and checked, and waits for that version. You can't install it yet.
+- **Being made** is begun, built or drawn, and not checked. Some of it won't pass, or will be made anew. [Which steps it lacks](#started-not-finished) stands below.
+- **Together** is all three.
+- **Finished in all** holds what is released or finished against the goal. Each full square is a tenth of it, and each grey one a tenth that is being made.
 - A component counts once: the same one in another size or colour isn't a new one, and neither is a helper that only other components use. The first row is a little higher than the number in the readme, which leaves out the sections and pages.
+- An icon counts once too, not once for each of its five styles. Pairings, which are fonts that go well together, don't count as fonts.
+- A script counts all of this from the files. What is being made was last counted on <!-- sync:counted -->26 December 2026<!-- /sync:counted -->.
 
 ## Finished and waiting
+
+Checked, and brought together on [a branch of its own](https://github.com/chrisholloway5/glowyx-ui/tree/pieces). `npm install glowyx-ui` doesn't have it yet.
 
 <!-- sync:finished -->
 
@@ -113,11 +127,58 @@ Animated Actions, Animated Alerts, Animated Arrows, Animated Communication, Anim
 
 <!-- /sync:finished -->
 
+Finished too, in what you have already:
+
+- **A command, `glowyx-ui sources`:** it tells Tailwind CSS which components an app uses, so that its stylesheet holds those alone.
+- **Avatar:** a group can have a limit, with a number for the rest and a list of everybody.
+- **Progress:** sizes, tones, steps to count, and what is ready ahead.
+- **Scramble Text** plays when the link or button around it is hovered. **Split Text** and **Blur Text** begin in the middle, at the end, at both ends or in a scattered order.
+- **Sample Pictures** has ten more scenes, and a new set of drawn portraits stands in for photographs of people.
+- **Effects that never stop** can be paused together, for a whole page or a part of it.
+
 ## Started, not finished
 
-What somebody has begun and what is still missing, step by step. A tick means that the step is finished. Unless it says so, nothing in this part is released yet. A step that turns up later is added here.
+<!-- sync:begun -->
 
-### Pieces that are being made
+| What | For | Steps done |
+|:---|:---|:---|
+| [Repairs for 0.2.2](#repairs-for-022) | 0.2.2 | 4 of 9 |
+| [Components that are being made](#components-that-are-being-made) | 0.3.0 | 1 of 5 |
+| [The first whole template: Software Product](#the-first-whole-template-software-product) | 0.3.0 | 5 of 12 |
+| [Fonts: from 130 to more than 500](#fonts-from-130-to-more-than-500) | 0.3.0 | 2 of 5 |
+| [Icons: from 1,245 to 10,000](#icons-from-1245-to-10000) | 0.3.0 | 3 of 10 |
+| [The Figma kit](#the-figma-kit) | 0.3.0 | 4 of 10 |
+| [A stylesheet with only what an app uses](#a-stylesheet-with-only-what-an-app-uses) | 0.3.0 | 2 of 4 |
+| [Files that prove where they come from](#files-that-prove-where-they-come-from) | 0.2.2 | 3 of 6 |
+| [The rich text editor](#the-rich-text-editor) | 0.4.0 | 1 of 5 |
+
+<!-- /sync:begun -->
+
+A step that turns up later is added here. The branches change every day, so what they hold may not work yet.
+
+### Repairs for 0.2.2
+
+For 0.2.2. What has a tick here is in [a pull request](https://github.com/chrisholloway5/glowyx-ui/pull/27), and waits for its second look.
+
+- [x] Long tables: typing beside one of 1,000 rows took the browser more than a second for each letter. With the repair it takes less than a thousandth of one.
+- [x] Nearly all of the 249 style rules behind it are rewritten, and tests refuse new ones of that kind.
+- [x] Description List, enclosed Tabs, Time Picker and the last row of Site Footer have their lines and their space without Tailwind CSS too.
+- [x] Shimmer Text, Gradient Text, Text Highlight, Relative Time and Local Time stay on one line in Firefox.
+- [ ] A second look at the changed rules by somebody who didn't write them, so that nothing looks different by accident.
+- [ ] Holding all pages against how they looked before once more: on a narrow screen, on paper and with Tailwind CSS.
+- [ ] Three faults that the first long round of random tests found: colouring a shell command with one very long line, and searching 100,000 Korean letters in a row, take seconds; and an event that repeats each month loses a day where the clock goes back at night.
+- [ ] Some 15 repairs of components that are out, which so far stand only on the branch for 0.3.0. [0.2.2](#022-fixes) names them.
+- [ ] Bringing all of it to `main`, with every check green.
+
+### Components that are being made
+
+For 0.3.0, but for a few that are planned for later. Most of them come to GitHub when they are checked.
+
+- [x] A first version of each one below.
+- [ ] Tests, examples and docs for those that still lack them.
+- [ ] A second look at each, by somebody who didn't build it. What is waiting for it has a list of what to look at.
+- [ ] Repairs of what that look finds, each with a test.
+- [ ] Bringing them together with the rest.
 
 <!-- sync:making -->
 
@@ -196,83 +257,143 @@ Counted on 26 December 2026.
 
 ### The first whole template: Software Product
 
-A website for a software product, to change into your own. For 0.3.0. It gathers on [a branch](https://github.com/chrisholloway5/glowyx-ui/tree/t-software-site).
+For 0.3.0. A website for a software product, to change into your own. It gathers on [a branch](https://github.com/chrisholloway5/glowyx-ui/tree/t-software-site).
 
-- [x] The front page, the prices, four pages about features, and a page to get in touch.
-- [x] A form to sign up that knows which plan somebody chose.
-- [x] A readme that says how to make it yours, and what to do before it goes online.
-- [ ] **Repairs, under way:** a review and a trial from scratch found 32 faults, in the template and in what builds it. The worst one stopped the finished website from building.
-- [ ] A page with news about the product, and pages for terms and privacy.
-- [ ] Pictures of the product instead of placeholders.
-- [ ] A second trial outside this repository, from the first command to a website that runs.
+- [x] The front page, the prices, four pages about features, a page to get in touch, and one for a wrong address.
+- [x] A form to sign up that knows which plan somebody chose, and keeps what was typed before the page was awake.
+- [x] The name, the logo, the plans and the features stand in one file each.
+- [x] A readme that says how to make it yours, what isn't real yet, and what to do before it goes online.
+- [x] A review and a trial from scratch, which found 32 faults, in the template and in what builds it. The worst one stopped the finished website from building.
+- [ ] Holding the repairs against the 32, one by one. They are written, on several branches.
+- [ ] Bringing these branches together, in their order: the command, what all templates share, the sections, the template.
+- [ ] A page with news about the product and a feed of them.
+- [ ] Pages for terms and privacy, with words that say they are samples.
+- [ ] Four small screens of the product, made from real components, in place of drawn scenes.
+- [ ] A second trial outside this repository: a copy, the first command, a website that runs, and a press on each form.
 - [ ] A page on the docs site with a preview and a download.
-
-After it come the other nine: Portfolio, Accounts and Billing, Agency, Restaurant, Documentation, Admin Panel, Online Shop, AI Chat and Magazine. None of them is begun.
-
-### Some 50 more components
-
-For 0.3.0, as far as they are finished by then. They come to GitHub when they are checked.
-
-- [x] A first version of each: a carousel, a photo grid, a filter bar, an invoice, an appointment picker, a viewer for JSON and more.
-- [ ] Tests, examples and docs for those that still lack them.
-- [ ] A second look at each, by somebody who didn't build it.
-- [ ] Bringing them together with the rest of 0.3.0.
 
 ### Fonts: from 130 to more than 500
 
-For 0.3.0.
+For 0.3.0. They are on [a branch of their own](https://github.com/chrisholloway5/glowyx-ui/tree/fonts-500).
 
-- [x] 403 new fonts and 34 new pairings are added on [a branch of their own](https://github.com/chrisholloway5/glowyx-ui/tree/fonts-500), each with its page.
-- [ ] A second look by somebody who didn't add them.
+- [x] 403 new fonts and 34 new pairings, each with its page.
+- [x] Fonts for many more of the world's scripts, from Arabic and Devanagari to Thai, Chinese, Japanese and Korean.
+- [ ] A second look: some pages of each script, the pairings, and the licences.
+- [ ] Words on the pages of new scripts that say when nobody who reads them has checked the sample.
 - [ ] Bringing them together with the rest of 0.3.0, without making the docs pages heavier.
 
 ### Icons: from 1,245 to 10,000
 
-6,000 or more for 0.3.0, all of them for 0.5.0.
+For 0.3.0 come 6,000 or more, and all of them for 0.5.0. They are drawn on [a branch](https://github.com/chrisholloway5/glowyx-ui/tree/icons-10000). [The page on the icons](docs/roadmap/icons.md) has the numbers of each category, and the names of those that are still to be drawn.
 
-- [x] 7,131 icons are drawn, 5,886 of them new, on [a branch](https://github.com/chrisholloway5/glowyx-ui/tree/icons-10000), in the same five styles.
-- [x] A docs page that stays quick with 10,000 of them.
-- [ ] A look at every new drawing: is it right, and does it look like one of the set?
+- [x] More than 7,000 icons are drawn, in the same five styles. Many belong to one of 311 families: a file, a calendar or a person with all the marks that apps need.
+- [x] A check that finds two that look alike, and parts that can't be seen.
+- [x] The docs page for so many is built.
+- [ ] A look at every new drawing: is it right, can it be read when it is small, and does it look like one of the set?
+- [ ] Going through 815 remarks of the check: each is mended, or has a reason to stay.
 - [ ] Search words for all of them, so that people find an icon by what they call it.
+- [ ] Measuring the package with all of them: its size, how fast an editor stays, and an app that updates.
+- [ ] Trying the docs page in a browser with the whole set: the first view, search, copy, keys and a phone.
+- [ ] Bringing them together with the rest of 0.3.0.
 - [ ] The rest up to 10,000.
 
 ### The Figma kit
 
+For 0.3.0. It gathers on [a branch](https://github.com/chrisholloway5/glowyx-ui/tree/figma-kit).
+
+- [x] A script that reads the components in a browser and writes down their boxes, colours, sizes and variants.
+- [x] A plugin that draws the kit from it: colours, sizes and corners as variables for light and dark, styles for text and shadows, the icons, and the components with their states.
+- [x] A check that holds each drawing against the browser's picture. It covers the components of 0.2.0: 11 of the 416 are left out, each with a reason.
+- [x] A page for the docs, a readme for designers, and the steps to publish it.
+- [ ] The newest components in it, and one whole run from start to end.
+- [ ] Its size: how long it takes to load, and whether it fits into a free plan.
+- [ ] Mending the drawings that differ most, and looking at twenty or more beside the browser's.
+- [ ] The first run in Figma itself, light and dark. So far it has only drawn into a stand-in for Figma.
+- [ ] Publishing it to Figma's Community, so that designers get it without the plugin.
+- [ ] A last run with all that is in 0.3.0.
+
+### A stylesheet with only what an app uses
+
 For 0.3.0.
 
-- [x] A script on [a branch](https://github.com/chrisholloway5/glowyx-ui/tree/figma-kit) that reads the components in a browser and writes down their boxes, colours, sizes and variants.
-- [x] A plugin that draws the kit from it.
-- [x] A page for the docs that says how to make the kit and how to use it.
-- [ ] A check of every component in Figma itself, light and dark.
-- [ ] Publishing it to Figma's Community, so that designers get it without the plugin.
-
-### Repairs for 0.2.2
-
-They gather on [a branch](https://github.com/chrisholloway5/glowyx-ui/tree/light-styles). What has a tick here gets one in [0.2.2](#022-fixes) too, once it has had its second look.
-
-- [x] Long tables: typing beside one of 1,000 rows took the browser more than a second for each letter. With the repair it takes less than a thousandth of one.
-- [x] Tests that refuse the kind of style rule that caused it.
-- [x] Description List without Tailwind CSS, and Shimmer Text in Firefox.
-- [ ] Gradient Text and Text Highlight, which break onto a second line in Firefox too. That is mended for 0.3.0, and not in this version yet.
-- [ ] A second look at 249 changed rules, so that nothing looks different by accident.
+- [x] The command `glowyx-ui sources`, for apps with Tailwind CSS, and how to use it in the docs.
+- [x] Repairs after a review: folders with names such as `public` or `build`, linked folders, Markdown files, comments inside an import, and an app that lives in `src`.
+- [ ] Bringing these repairs together with the rest of 0.3.0.
+- [ ] A trial on Linux, and one with pnpm.
 
 ### Files that prove where they come from
 
-For the next release.
+For 0.2.2.
 
-- [x] **There already:** every version on npm since 0.1.0 is signed with where and how it was built.
-- [x] **There already:** once a week, a long round of tests with inputs that nobody thought of.
-- [ ] The package and its proof as files of each release on GitHub, also for the three that are out.
-- [ ] The [OpenSSF Best Practices](https://www.bestpractices.dev/projects/18728) badge: the project is registered, its questions aren't answered yet.
+- [x] Every version on npm since 0.1.0 is signed with where and how it was built.
+- [x] The package and its proof as files of the three [releases](https://github.com/chrisholloway5/glowyx-ui/releases) that were out by 26 December 2026.
+- [ ] The same files with each new release, by itself: [a pull request](https://github.com/chrisholloway5/glowyx-ui/pull/26) has it. Whether it works shows at the next release.
+- [x] Once a week, a long round of tests with inputs that nobody thought of.
+- [ ] That round without a fault: the first one found the three above.
+- [ ] The [OpenSSF Best Practices](https://www.bestpractices.dev/projects/18728) badge: the project is registered, and most of the answers are written but not sent.
+
+### Easier to find and to try
+
+This needs no version.
+
+- [x] The entries for the shadcn registry directory and for lists of React libraries are written.
+- [ ] A repair of our registry's list, so that `npx shadcn search` can read it. Adding a component by its name works.
+- [ ] Sending the entries, one after another.
+- [ ] A small starter app that opens in the browser, linked from the readme.
+- [ ] Small tasks for people who want to help, as issues, and a first word in the discussions.
 
 ### The rich text editor
 
-For 0.4.0.
+For 0.4.0. It is on [a branch](https://github.com/chrisholloway5/glowyx-ui/tree/w-t1-014-rich-text-editor).
 
-- [x] A first version with its docs, on [a branch](https://github.com/chrisholloway5/glowyx-ui/tree/w-t1-014-rich-text-editor). Its own tests pass.
-- [ ] A review: nobody but its builder has looked at it.
+- [x] A first version with its docs, and with tests that pass in Chrome's engine.
+- [ ] Bringing it up to date with what has changed since.
 - [ ] A way to install it without making the library heavier for everybody, because it needs seven more packages.
-- [ ] Tests in Firefox and in the engine of Safari, and bringing it together with what has changed since.
+- [ ] Tests in Firefox and in the engine of Safari.
+- [ ] A review: nobody but its builder has looked at it.
+
+### Faults that we know
+
+What [0.2.2](#022-fixes) mends isn't in this list. The rest is meant for 0.3.0 where nothing else is said.
+
+In components that are out:
+
+- [ ] **Button:** one without an icon grows when it starts to load.
+- [ ] **Checkbox, Radio Group, Switch and Slider:** a plain `<fieldset disabled>` around them doesn't switch them off. Their pages say how to get round it.
+- [ ] **Price, Reactions and Waterfall Chart:** on a page from a server, Safari's engine draws them twice and writes an error into the console. They work afterwards.
+- [ ] **Cookie Consent, Connection Notice, Floating Card, Save Bar, Selection Bar and Question Flow:** in Safari's engine they fade in without the movement they have elsewhere.
+- [ ] **Sidebar:** one that opens under the mouse stays over the page after a dialog that was opened from it has closed.
+- [ ] **Chart Zoom:** when names repeat, such as the days of several weeks, the tooltip can land in another week after a zoom.
+- [ ] **Wheel Picker:** it stands still in Chrome while an arrow key is held down.
+- [ ] **Multi Select and Combobox:** with more than 1,000 options, each letter takes a moment. In Multi Select the prop `virtualized` helps.
+- [ ] **Table:** one with a pinned column can be scrolled by a single pixel.
+- [ ] **Date Strip:** a thin line shows at the edge when the chosen day is the first of the next page.
+- [ ] **Choice Chips:** from right to left, a label such as "1,500 W" turns round.
+- [ ] **Choice Card:** a disabled one shows a mark that should be hidden.
+- [ ] **Add to Cart Button:** the words of its "choose" state are hard to read.
+- [ ] **Slider:** it doesn't look wrong when only `aria-invalid` says that it is. **Progress:** it stands still when it is told "0 of 0". **Sparkline:** a very long list of values stops it with an error.
+- [ ] **Dialog and Drawer:** long buttons at their foot can run out of the frame.
+- [ ] **Toast:** closing the last one with the keyboard loses your place on the page, and nothing limits how many wait. No version yet.
+- [ ] **Mobile Nav and Navbar:** a header with menus and a drawer brings 98 kB of scripts. The drawer should load when it is first opened.
+- [ ] **Analytics dashboard:** its numbers can only be changed in its code.
+- [ ] **Beside shadcn/ui:** a plain import of our `styles.css` changes its buttons and fields too. [Getting started](https://glowyx-ui.com/docs/getting-started/) has the import that doesn't.
+- [ ] **On paper:** filled buttons and selected rows lose their look, and dark pages come out pale. No version yet.
+
+Reported, and not tried again yet:
+
+- [ ] **Loading Overlay:** in Safari's engine, the keyboard's place is lost when the loading ends.
+- [ ] **Bottom Sheet:** on a very small screen with large text, the last button at its foot is out of view.
+- [ ] **Waveform:** inside a form, its slider may send a second value.
+- [ ] **Spinner:** one that is there from the start may say nothing to a screen reader.
+
+In components that come with 0.3.0:
+
+- [ ] **Responsive Popover:** it doesn't open on a phone when its button has a click handler of your own.
+- [ ] **Split Input, Angle Slider, Bundle Picker and Sortable Tree:** on the smallest phones they can be wider than the page.
+- [ ] **Date Text Input:** while its list is open, the keyboard can reach a hidden part.
+- [ ] **Article Parts:** with React 18, a picture that should load first writes a warning into the console.
+- [ ] **Event Calendar and Time Grid:** a title in Arabic can have its last sign on the wrong side, and a description doesn't reach the grid.
+- [ ] **Audio Recorder:** on a narrow screen it stands a little lower than it should.
 
 ### What nobody has tried yet
 
@@ -281,11 +402,18 @@ The tests run on a computer, in Firefox and in the engines of Chrome and Safari.
 - [ ] Real phones and tablets, with iOS and with Android.
 - [ ] Safari itself, and not only its engine.
 - [ ] Screen readers: NVDA, JAWS, VoiceOver and TalkBack.
+- [ ] Control by voice, or with a switch in place of a keyboard.
+- [ ] The oldest browsers that the readme promises: Chrome and Edge 111, Safari 16.4 and Firefox 128.
+- [ ] React 18 in a browser. The unit tests, the types and the examples pass on 18.3; the browser tests use React 19.
+- [ ] TypeScript before version 7, which nothing on our pages says yet.
+- [ ] Next.js with webpack, other bundlers, and the React Compiler.
 - [ ] Installing with pnpm, Yarn and Bun: the docs have the commands, but no test runs them for each version.
+- [ ] All components from right to left. Some are checked by their keys, and three by their looks.
+- [ ] A real printer.
 
 ## What comes next
 
-Nothing in this part is released yet. A tick means that it is finished and waits for its version. The rest is still to do. There are no dates: a version comes out when it is finished and checked, and until then something can move to another one.
+Nothing in this part is released yet. A tick means that it is finished and waits for its version. The rest is still to do.
 
 ### 0.2.2: fixes
 
@@ -295,13 +423,29 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 
 - [x] **Heatmap:** its cells are always drawn when the names of its columns stand upright, and no letter of the names is cut off.
 - [x] **Time Zone Select:** it also opens in a browser that is older than one of the time zones.
-- [x] **Very long texts:** one that is pasted or loaded, with thousands of words or signs in a single line, doesn't stop the page.
 - [x] **Charts:** they cope with numbers that are extremely small, and with years that no calendar has. One with a log scale no longer stays empty.
 - [x] **Trace Chart:** the time that a step waited no longer counts as its own work.
 - [x] **Tables saved for a spreadsheet:** a cell that looks like a formula stays text, also when an invisible sign stands before it.
+- [ ] **Very long texts:** one that is pasted or loaded, with thousands of words or signs in a single line, doesn't stop the page. This is so for most of them already. Colouring a very long shell command and searching a very long Korean text are still slow.
+- [ ] **Events that repeat:** one that comes each month keeps the day on which the clock goes back at night.
 - [ ] **Speed:** typing, opening a menu and adding a row stay quick on a page with a long table.
-- [ ] **Description List:** it has its lines and its spacing without Tailwind CSS too.
-- [ ] **Shimmer Text:** several words stay on one line in Firefox.
+- [ ] **Without Tailwind CSS:** Description List, enclosed Tabs, Time Picker and the last row of Site Footer have their lines and their space too.
+- [ ] **One line in Firefox:** Shimmer Text, Gradient Text, Text Highlight, Relative Time and Local Time don't break in two in a box that is as wide as they are.
+- [ ] **The keyboard's place:** Mobile Nav, Phone Input, Lightbox and Expanding Card leave it where it went while they closed, such as in the heading of a new page.
+- [ ] **Country Select:** short names, such as Hong Kong, choose their country, also when a browser fills them in.
+- [ ] **Form:** a server's error doesn't turn up at another field when its own has gone.
+- [ ] **Narrow places:** a Link, Load More and the buttons at the foot of Mobile Nav break a long word.
+- [ ] **From right to left:** the number of what has no room stays "+3" in Overflow List, Multi Select, Field Trigger, Reactions and Commit Graph.
+- [ ] **Smaller ones:** the line of Navbar glides to the next link, the ends of a Meter are round, Gradient Text stops with the rest of a page, Escape ends a drag over a grid of cells, and a window with a very long list opens sooner.
+
+#### Before it can go out
+
+- [ ] The [repairs](#repairs-for-022) are on `main`, and the points above have their ticks.
+- [ ] The files that prove where they come from are added by the release itself.
+- [ ] The random tests have run once without a fault.
+- [ ] Every check on GitHub is green.
+- [ ] The changelog says what each repair means for somebody who updates.
+- [ ] It is approved, and published on npm.
 
 ### 0.3.0: whole templates, sections, fonts and a Figma kit
 
@@ -314,7 +458,8 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 - [ ] **6,000 or more icons,** many of them in families, such as files, folders, people and calendars with the marks that apps need.
 - [ ] **1,450 or more CSS variables,** to change single components and not only the whole theme.
 - [ ] **A smaller stylesheet:** a command that tells Tailwind CSS which components an app uses, so that it loads the styles of those alone.
-- [ ] **More components,** among them a carousel, an image gallery and a notification center.
+- [ ] **More components,** among them a data table in one piece, a carousel, an image gallery and a notification center.
+- [ ] **Repairs:** the [faults that we know](#faults-that-we-know).
 - [x] **Calendars for events:** a month, a week or a few days, with events to move and to stretch.
 - [x] **Dates in more ways:** typed as people say them, such as "next friday", together with a time, as free times to book, and as a countdown.
 - [x] **Forms:** long ones step by step, rows of fields to add and to sort, a signature, names after an @, units that convert, and how safe a new password is.
@@ -416,6 +561,78 @@ Accounts and Billing, Admin Panel, Agency, AI Chat, Documentation, Magazine, Onl
 
 <!-- /sync:plan-0.3.0 -->
 
+#### Step by step
+
+**The sections,** in this order, because the templates are put together from them:
+
+- [x] The first 17, with the parts they share and tests that hold for every section.
+- [ ] A look at these side by side: do they belong together, and is one worth the work it takes?
+- [ ] What several templates share: a plain header and footer, the opening of a page, legal texts, and the head of an article.
+- [ ] Sign-in, sign-up and settings.
+- [ ] Product, cart and checkout.
+- [ ] Dashboards, and the rest by name above.
+
+**The whole templates.** [The page on 0.3.0](docs/roadmap/0.3.0.md#whole-templates) has the pages of each, and says how many of its parts are there.
+
+- [x] What all ten share: how one is built, checked, and kept in step with its sections.
+- [ ] [Software Product](#the-first-whole-template-software-product) is finished first, and the way to build one is mended by it.
+- [ ] Portfolio, Documentation and AI Chat, which lack the fewest parts.
+- [ ] Restaurant, Magazine and Agency.
+- [ ] Admin Panel, Online Shop, and Accounts and Billing, which need the data table and the pages to sign in.
+
+Each of them goes through the same steps:
+
+1. Its sections are built, each of them also to copy by itself.
+2. Its pages are put together, with words, pictures, fonts and a colour that no other template has.
+3. Its working parts are built, such as a form or a cart, with something that stands in for a server.
+4. A readme says how to make it yours, and what to do before it goes online.
+5. Each page is checked: on a phone and on a wide screen, light and dark, with large text, with the keyboard, without JavaScript, and by its weight.
+6. Somebody tries it outside this repository, from the first command to a website that runs.
+7. It gets its page in the docs, with pictures, the live site, the command and the download.
+
+**The docs site for templates:**
+
+- [x] What it needs to know of a template, and the command to start one.
+- [ ] The word "section" wherever a part of a page is meant. So far the docs call that a template.
+- [ ] A page with all templates, and one for each: the live site as wide as a phone, a tablet and a screen, its pages, its sections, and what to change.
+- [ ] The live sites and the downloads, built together with the docs.
+- [ ] Templates in the search, in the menu and on the front page.
+
+**The CSS variables.** They will be settings for one component at a time, such as its corners and the space inside.
+
+- [x] Rules for what gets a variable, nine names that mean the same everywhere, and [a list](docs/roadmap/0.3.0.md#css-variables-for-components-that-are-there) by component.
+- [ ] Fields and buttons.
+- [ ] Windows, menus and navigation.
+- [ ] Cards, lists and charts.
+- [ ] A test that nothing looks different as long as nobody sets one.
+- [ ] New components bring theirs from the start.
+
+**Speed:**
+
+- [x] Pages of the docs half as heavy as they were.
+- [ ] Style rules that are quick in apps with Tailwind CSS too: in Sidenote, Button Group, Table, Data Table Toolbar, App Shell and Sidebar, and in some 50 files that ask for every element of a page.
+- [ ] Mobile Nav and Navbar load their drawer when it is first opened.
+
+**Docs and what the package promises:**
+
+- [ ] A page with the changes of each version, and a feed of them.
+- [ ] Every page says which version it describes.
+- [ ] A guide to forms with React Hook Form and Zod, and to sending them to a server.
+- [ ] A guide to other languages: which words the components bring, and how to keep yours in one file.
+- [ ] The oldest TypeScript that works, tried and written down.
+- [ ] React 18 tried in a browser, with the keyboard and in forms.
+
+#### Before it can go out
+
+- [ ] Ten whole templates, or fewer with the rest named in 0.4.0, and each tried from its first command to a running website.
+- [ ] 750 React components, 500 fonts, 6,000 icons and 1,450 CSS variables, each with its second look. If a number changes, it is changed on this page first.
+- [ ] The Figma kit made once more from what is in the version, and published.
+- [ ] The repairs of 0.2.2 brought together with it: they ask for another style rule in eleven of the new components.
+- [ ] All of it through GitHub's checks in three browser engines, which has not happened yet.
+- [ ] The docs built with all pages, and weighed.
+- [ ] The changelog, and what somebody who updates from 0.2 has to know.
+- [ ] It is approved, and published on npm. The command that starts a template works from that moment on.
+
 <!-- sync:next -->
 
 **Ready so far, and not released yet: 159 more React components, 8 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
@@ -430,8 +647,8 @@ They wait on a branch of their own, [`pieces`](https://github.com/chrisholloway5
 
 - [ ] **Four more whole templates:** Event, Course, Help Desk and Project Tool.
 - [ ] **About 180 more sections and pages:** front pages for different trades, dashboards for money, sales, people and projects, mail and chat apps, and pages for tickets and bookings.
-- [ ] **About 100 components** for tables, boards, maps, files and texts, among them a data grid, a kanban, a tree view, a file tree, a street map, a tour and a rich text editor.
-- [ ] **More charts,** among them a scatter chart, a gauge, a treemap, a histogram and a sankey chart.
+- [ ] **About 90 components** for tables, boards, maps, files and texts, among them a data grid, a kanban, a tree view, a file tree, a street map, a tour and a rich text editor.
+- [ ] **More charts,** among them a scatter chart, a gauge, a treemap and a sankey chart.
 - [ ] **About 30 effects,** among them sparkles, confetti, parallax and a globe.
 - [ ] **Eleven colour themes** beside the default one, and a small panel in which people choose one.
 
@@ -550,15 +767,49 @@ Course, Event, Help Desk, Project Tool
 
 <!-- /sync:plan-0.4.0 -->
 
+#### Step by step
+
+**Trees and tables:**
+
+- [x] The ground: a hook for trees, and one for tables with filters, pages and saved views.
+- [ ] Tree View and File Tree.
+- [ ] The data grid: first to read, then to write in its cells, then to copy and paste.
+
+**The rich text editor:** [its steps](#the-rich-text-editor) are above.
+
+**The themes:**
+
+- [x] The theme maker, which makes one from a colour.
+- [ ] The first eleven, each with its contrast checked by day and by night.
+- [ ] The panel in which people choose one.
+
+**The stylesheet, for apps without Tailwind CSS:** today it holds every component, about 160 kB when it is compressed.
+
+- [ ] A command that writes one with only the components you name, in the order of the whole one.
+- [ ] A test that holds the two against each other, and a guide.
+
+**The docs:**
+
+- [ ] Examples that are drawn when somebody comes near them, without anything that jumps.
+- [ ] Lists with a second level, such as maps, health and money, so that 1,000 components are easy to look through.
+
+#### Before it can go out
+
+- [ ] The points above are done or moved, and all pieces have had their second look.
+- [ ] Each of the four templates tried from its first command to a running website.
+- [ ] The rich text editor doesn't make an app heavier that doesn't use it.
+- [ ] The docs weighed again: one website can hold 1 GB.
+- [ ] A last run of the Figma kit, the changelog, every check green, and npm.
+
 ### 0.5.0: maps, networks and 10,000 icons
 
 **Goal:** 1,550 or more React components, 10,000 or more icons, 1,890 or more CSS variables and 40 or more themes.
 
-- [ ] **All 10,000 icons.**
+- [ ] **All 10,000 icons.** [Those that are still to be drawn](docs/roadmap/icons.md), by name.
 - [ ] **About 150 more sections for websites,** for many trades and in more shapes.
 - [ ] **About 200 components** for work, travel, health and money, among them a terminal, an org chart, an emoji picker, a seating plan and a drawing pad.
-- [ ] **About 20 charts,** among them a network graph, a region map, a sunburst chart and a word cloud.
-- [ ] **About 65 effects** for text, scrolling and backgrounds, and about 30 sets of icons that move.
+- [ ] **About 25 charts,** among them a network graph, a region map and a word cloud.
+- [ ] **About 60 effects** for text, scrolling and backgrounds, and about 30 sets of icons that move.
 - [ ] **About 30 themes,** and a builder that makes one from a few choices.
 
 <!-- sync:plan-0.5.0 -->
@@ -652,14 +903,28 @@ Alarm State Icon, Animated AI Icons, Animated Chart Icons, Animated Commerce, An
 
 <!-- /sync:plan-0.5.0 -->
 
+#### Step by step
+
+- [ ] A second address for a part of the docs, because everything together no longer fits into one website. The old links go on working.
+- [ ] The components, charts, effects and moving icons. Nearly all of them stand on what is there by then.
+- [ ] The sections for websites.
+- [ ] The theme builder with its report on contrast, and the themes.
+- [ ] The rest of the icons, one category after the other. Ten have none yet, among them kitchen, garden, professions, emotions and landmarks.
+
+#### Before it can go out
+
+- [ ] The docs work at both addresses, and are weighed again.
+- [ ] Each new drawing has had its look, and the package with 10,000 icons is measured in an app.
+- [ ] A last run of the Figma kit, the changelog, every check green, and npm.
+
 ### 0.6.0: 2,000 React components
 
 **Goal:** 2,000 or more React components, 2,000 or more CSS variables and 60 or more themes.
 
-- [ ] **About 270 sections and pages for apps and shops,** such as dashboards for single trades, tills, bookings and marketplaces.
-- [ ] **About 180 components** for media, games and single trades, among them a pivot table, an image editor, a video recorder, a crossword and a boarding pass.
+- [ ] **About 275 sections and pages for apps and shops,** such as dashboards for single trades, tills, bookings and marketplaces.
+- [ ] **About 175 components** for media, games and single trades, among them a pivot table, an image editor, a video recorder, a crossword and a boarding pass.
 - [ ] **About 25 charts,** among them a stock chart, a family tree, a tournament bracket and a flame graph.
-- [ ] **About 30 effects,** and about 30 sets of icons that move.
+- [ ] **About 35 effects,** and about 30 sets of icons that move.
 - [ ] **About 20 more themes.**
 
 <!-- sync:plan-0.6.0 -->
@@ -773,10 +1038,36 @@ Activity Icon, Align Objects Icon, Animated Development Icons, Animated Device I
 
 <!-- /sync:plan-0.6.0 -->
 
+#### Step by step
+
+- [ ] The sections and pages for apps and shops that are left.
+- [ ] The components, charts and effects for single trades, media and games.
+- [ ] A count of all goals from the files. Some planned pieces will end as a part of another one, so the plan has more names than the goal needs.
+
+#### Before it can go out
+
+- [ ] 2,000 React components, each with its page, its tests and its second look.
+- [ ] 2,000 CSS variables, and 60 themes with their contrast checked.
+- [ ] A last run of the Figma kit, the changelog, every check green, and npm.
+
 ### Without a version yet
 
-- [ ] **200 or more hooks.**
+- [ ] **200 or more hooks.** There are 104, and 15 more have a name in the versions above. The other 80 or so still need a list, or the goal gets smaller.
+- [ ] **What 1.0 needs.** Until then, names and props may change from one minor version to the next. This page will say what has to be true for 1.0.
+- [ ] **Trials with real devices and screen readers.** First a page with the 40 components that are used most, and what to try with each. Then NVDA on Windows, an iPhone and an Android phone, VoiceOver and TalkBack. Then a table in the docs: what was tried, with what, and when.
+- [ ] **More guides:** React Router, TanStack Start, Astro, and one repository with several apps.
+- [ ] **All words of the components in other languages,** as files to import, each read by somebody who speaks the language.
 - [ ] **A listing in the shadcn registry directory,** so that the shadcn CLI finds the components without their full address.
+
+Ideas that nobody has decided on yet:
+
+- A page for each job, such as "choose one of many", that says which component to take.
+- A command that says whether a component you copied has been mended since.
+- Helpers for tests of your own, such as one that picks a date in our calendar.
+- A report on WCAG 2.2 in the form that public bodies ask for.
+- Themes from and into the common file format for design tokens.
+- Recipes that join several components to something real, such as an upload that can pause.
+- The docs of a version as one file to take along.
 
 ### Something missing?
 
