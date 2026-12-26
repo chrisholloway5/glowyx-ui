@@ -34,7 +34,8 @@ export const PieProgressIcon = forwardRef<SVGSVGElement, PieProgressIconProps>(
     ref,
   ) {
     const mask = `${useId()}-mask`;
-    const value = typeof given === "number" && given > 0 ? Math.min(1, given) : 0;
+    // Ten times 0.1 come to 0.9999999999999999, and are done all the same.
+    const value = typeof given === "number" && given > 0 ? (given > 1 - 1e-9 ? 1 : given) : 0;
     const done = value === 1;
     const steps = [2, 3, 4, 5, 6, 7, 8].find((count) => count === asked);
     const share = value && !done ? shareOf(value, steps) : value;

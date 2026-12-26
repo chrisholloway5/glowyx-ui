@@ -95,6 +95,18 @@ describe("PieProgressIcon", () => {
     expect(drawn()).toEqual([1, true]);
   });
 
+  it("is done where all parts were added up, though the sum is a hair under 1", () => {
+    const sum = Array.from({ length: 10 }, () => 0.1).reduce((all, one) => all + one, 0);
+    expect(sum).toBeLessThan(1);
+    const { rerender } = render(<PieProgressIcon value={sum} />);
+    expect(drawn()).toEqual([1, true]);
+    rerender(<PieProgressIcon value={sum} steps={5} />);
+    expect(drawn()).toEqual([1, true]);
+    // One of a hundred million is still missing.
+    rerender(<PieProgressIcon value={1 - 1e-8} />);
+    expect(drawn()).toEqual([0.92, false]);
+  });
+
   it("counts every part of a value that was divided", () => {
     for (const steps of [2, 3, 4, 5, 6, 7, 8]) {
       for (let done = 1; done < steps; done++) {
