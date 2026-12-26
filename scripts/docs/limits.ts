@@ -243,6 +243,31 @@ export const exceptions: Readonly<
     script: 470 * kB,
     why: "Four calendars with rows for people and rooms. Events are moved in them, and changed in a panel with its form.",
   },
+  "/blocks/ai-chat/": {
+    script: 460 * kB,
+    html: 230 * kB,
+    gz: 32 * kB,
+    why: "A whole app: the list of chats, a conversation with sources, files, steps and code, and the box with its files and menus. Coloured code, the steps of a tool, the choice of a model and the form for a verdict come after the page.",
+  },
+  "/docs/blocks/ai-chat/": {
+    html: 150 * kB,
+    gz: 24 * kB,
+    why: "It is made of 28 components and twelve files, each with its link or its button to copy. Four of the files are for what comes after the page.",
+  },
+  "/blocks/ai-documents/": {
+    script: 420 * kB,
+    html: 188 * kB,
+    why: "Three things beside each other: files with their state, a conversation, and a page that is read with its passage marked. Coloured code comes with the first answer that has some.",
+  },
+  "/docs/blocks/ai-documents/": {
+    html: 142 * kB,
+    gz: 23 * kB,
+    why: "It is made of 20 components and twelve files, each with its link or its button to copy.",
+  },
+  "/blocks/ai-projects/": {
+    script: 348 * kB,
+    why: "A list of projects and the page of each: menus, forms in dialogs, files to upload, chats to search and a notice with Undo.",
+  },
   "/docs/components/checkout-parts/": {
     script: 450 * kB,
     why: "All steps of a checkout: contact, an address that is searched for, saved cards and the fields of a payment.",
