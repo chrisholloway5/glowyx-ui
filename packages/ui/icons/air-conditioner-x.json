@@ -1,0 +1,14 @@
+{
+  "id": "air-conditioner-x",
+  "title": "Air conditioner with cross",
+  "category": "appliances",
+  "tags": [
+    "delete air conditioning",
+    "cancel air conditioning",
+    "air conditioning failed",
+    "close air conditioning",
+    "delete cooling",
+    "cancel cooling"
+  ],
+  "shapes": [{ "part": "air-conditioner" }, { "part": "badge-cross" }]
+}

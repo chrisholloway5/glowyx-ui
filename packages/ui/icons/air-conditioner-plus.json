@@ -1,0 +1,14 @@
+{
+  "id": "air-conditioner-plus",
+  "title": "Air conditioner with plus",
+  "category": "appliances",
+  "tags": [
+    "add air conditioning",
+    "new air conditioning",
+    "create air conditioning",
+    "extra air conditioning",
+    "add cooling",
+    "new cooling"
+  ],
+  "shapes": [{ "part": "air-conditioner" }, { "part": "badge-plus" }]
+}

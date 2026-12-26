@@ -1,0 +1,14 @@
+{
+  "id": "air-conditioner-sync",
+  "title": "Air conditioner with round arrow",
+  "category": "appliances",
+  "tags": [
+    "refresh air conditioning",
+    "sync air conditioning",
+    "update air conditioning",
+    "renew air conditioning",
+    "refresh cooling",
+    "sync cooling"
+  ],
+  "shapes": [{ "part": "air-conditioner" }, { "part": "badge-sync" }]
+}

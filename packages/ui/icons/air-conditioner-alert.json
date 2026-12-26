@@ -1,0 +1,14 @@
+{
+  "id": "air-conditioner-alert",
+  "title": "Air conditioner with alert",
+  "category": "appliances",
+  "tags": [
+    "air conditioning warning",
+    "air conditioning problem",
+    "air conditioning error",
+    "check air conditioning",
+    "cooling warning",
+    "cooling problem"
+  ],
+  "shapes": [{ "part": "air-conditioner" }, { "part": "badge-alert" }]
+}

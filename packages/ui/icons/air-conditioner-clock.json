@@ -1,0 +1,14 @@
+{
+  "id": "air-conditioner-clock",
+  "title": "Air conditioner with clock",
+  "category": "appliances",
+  "tags": [
+    "air conditioning history",
+    "recent air conditioning",
+    "scheduled air conditioning",
+    "air conditioning time",
+    "cooling history",
+    "recent cooling"
+  ],
+  "shapes": [{ "part": "air-conditioner" }, { "part": "badge-clock" }]
+}
