@@ -14,6 +14,10 @@ export const blocks = {
     import("../blocks/article-header/article-header.tsx").then((file) => ({
       default: file.ArticleHeader,
     })),
+  "article-page": () =>
+    import("../blocks/article-page/article-page.tsx").then((file) => ({
+      default: file.ArticlePage,
+    })),
   "article-related": () =>
     import("../blocks/article-related/article-related.tsx").then((file) => ({
       default: file.ArticleRelated,
@@ -30,6 +34,10 @@ export const blocks = {
     import("../blocks/blog-author/blog-author.tsx").then((file) => ({ default: file.BlogAuthor })),
   "blog-list": () =>
     import("../blocks/blog-list/blog-list.tsx").then((file) => ({ default: file.BlogList })),
+  "blog-magazine": () =>
+    import("../blocks/blog-magazine/blog-magazine.tsx").then((file) => ({
+      default: file.BlogMagazine,
+    })),
   "blog-topic": () =>
     import("../blocks/blog-topic/blog-topic.tsx").then((file) => ({ default: file.BlogTopic })),
   "category-tiles": () =>
@@ -117,6 +125,18 @@ export const blocks = {
   "new-password": () =>
     import("../blocks/new-password/new-password.tsx").then((file) => ({
       default: file.NewPassword,
+    })),
+  "newsletter-inline": () =>
+    import("../blocks/newsletter-inline/newsletter-inline.tsx").then((file) => ({
+      default: file.NewsletterInline,
+    })),
+  "newsletter-preview": () =>
+    import("../blocks/newsletter-preview/newsletter-preview.tsx").then((file) => ({
+      default: file.NewsletterPreview,
+    })),
+  "newsletter-topics": () =>
+    import("../blocks/newsletter-topics/newsletter-topics.tsx").then((file) => ({
+      default: file.NewsletterTopics,
     })),
   "not-found-page": () =>
     import("../blocks/not-found-page/not-found-page.tsx").then((file) => ({

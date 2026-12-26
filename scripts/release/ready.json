@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 731,
+    "components": 736,
     "templates": 5,
     "icons": 7085,
     "fonts": 532,
@@ -347,6 +347,9 @@
       "contact-split": "Contact Form and Facts | The ways to reach you on one side, and a form on the other.",
       "contact-project": "Contact: About a Project | An enquiry with services, dates, budget and files, for those who sell their work.",
       "contact-booking": "Contact: Book a Talk | Books a first talk: a free time on the visitor's own clock, then a short form.",
+      "newsletter-topics": "Newsletter: Choose What Comes | Several letters to choose from, the month that they make, and one address for all.",
+      "newsletter-inline": "Newsletter: One Line | What comes, how often and on which day, with the email field beside it.",
+      "newsletter-preview": "Newsletter: See the Last One | The email field beside the last letter itself, with earlier ones to read below.",
       "questions-accordion": "Questions in One Column | Six to ten common questions in a centred column, each opening to its answer.",
       "questions-split": "Questions with a Person | Questions at one side, and at the other the title and somebody to ask, who stays in view."
     },
@@ -354,8 +357,10 @@
       "article-header": "Article Opening | Topic, title, summary, byline and picture: the top of an article in four layouts.",
       "article-end": "Article: Ending | Topics, sharing, a short \"Was this useful?\" and the way to the piece before and after.",
       "article-related": "Article: Read Next | What to read after an article, chosen by subject and series, with the reason beside it.",
+      "article-page": "Article: Whole Page | A long read from its title to the next part, with contents, notes and corrections.",
       "blog-author": "Author: Page | One writer with a picture, a few words, what they are on, and everything they wrote.",
       "blog-archive": "Blog: By Year | Every piece you ever published in one line each, by year and month, with a search.",
+      "blog-magazine": "Blog: Front Page | A front page with sections: a lead story, briefs, an opinion column and topics.",
       "blog-list": "Blog: Titles and Dates | Articles as plain lines with date, title and a sentence, without any pictures.",
       "blog-topic": "Blog: Topic Page | Everything on one subject: what it is about, where to begin, its parts, then the rest.",
       "changelog-page": "Changelog | What changed and when: releases by date, with a search and kinds to filter."

@@ -26,7 +26,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Chat and AI](#chat-and-ai) (45) ·
 [Commerce](#commerce) (60) ·
 [Templates](#templates) (5) ·
-[Website sections](#website-sections) (59) ·
+[Website sections](#website-sections) (64) ·
 [App sections](#app-sections) (9) ·
 [Shop sections](#shop-sections) (6) ·
 [Themes and styles](#themes-and-styles) (17) ·
@@ -763,9 +763,11 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Article Opening](https://glowyx-ui.com/docs/blocks/article-header/) | Topic, title, summary, byline and picture: the top of an article in four layouts. |
 | [Article: Ending](https://glowyx-ui.com/docs/blocks/article-end/) | Topics, sharing, a short "Was this useful?" and the way to the piece before and after. |
 | [Article: Read Next](https://glowyx-ui.com/docs/blocks/article-related/) | What to read after an article, chosen by subject and series, with the reason beside it. |
+| [Article: Whole Page](https://glowyx-ui.com/docs/blocks/article-page/) | A long read from its title to the next part, with contents, notes and corrections. |
 | [Author: Page](https://glowyx-ui.com/docs/blocks/blog-author/) | One writer with a picture, a few words, what they are on, and everything they wrote. |
 | [Bento: Picture Mosaic](https://glowyx-ui.com/docs/blocks/bento-gallery/) | Pictures of mixed sizes with short captions, for places, projects and events. |
 | [Blog: By Year](https://glowyx-ui.com/docs/blocks/blog-archive/) | Every piece you ever published in one line each, by year and month, with a search. |
+| [Blog: Front Page](https://glowyx-ui.com/docs/blocks/blog-magazine/) | A front page with sections: a lead story, briefs, an opinion column and topics. |
 | [Blog: Titles and Dates](https://glowyx-ui.com/docs/blocks/blog-list/) | Articles as plain lines with date, title and a sentence, without any pictures. |
 | [Blog: Topic Page](https://glowyx-ui.com/docs/blocks/blog-topic/) | Everything on one subject: what it is about, where to begin, its parts, then the rest. |
 | [Call to Action in One Row](https://glowyx-ui.com/docs/blocks/cta-bar/) | A slim band with a sentence at one end and the button at the other. |
@@ -792,6 +794,9 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Legal Page](https://glowyx-ui.com/docs/blocks/legal-page/) | Terms or a privacy notice with numbered clauses, contents and dates of change. |
 | [Logos in a Row](https://glowyx-ui.com/docs/blocks/logos-row/) | A quiet row of customer or partner marks under a short sentence. |
 | [Logos: Moving Rows](https://glowyx-ui.com/docs/blocks/logos-marquee/) | Marks that glide past in one or two rows, with a button that stops them. |
+| [Newsletter: Choose What Comes](https://glowyx-ui.com/docs/blocks/newsletter-topics/) | Several letters to choose from, the month that they make, and one address for all. |
+| [Newsletter: One Line](https://glowyx-ui.com/docs/blocks/newsletter-inline/) | What comes, how often and on which day, with the email field beside it. |
+| [Newsletter: See the Last One](https://glowyx-ui.com/docs/blocks/newsletter-preview/) | The email field beside the last letter itself, with earlier ones to read below. |
 | [Numbers in a Row](https://glowyx-ui.com/docs/blocks/numbers-row/) | Two to five large figures side by side, each with what it counts. |
 | [Numbers: With a Story](https://glowyx-ui.com/docs/blocks/numbers-split/) | A few figures with a sentence each, beside the words that say why these are counted. |
 | [One-page Header](https://glowyx-ui.com/docs/blocks/site-header-one-page/) | Links to the parts of a single page, with the current one marked, and an action that joins when it is needed. |

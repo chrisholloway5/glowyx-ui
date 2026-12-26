@@ -7670,6 +7670,30 @@
       ]
     },
     {
+      "name": "article-page",
+      "type": "registry:block",
+      "title": "Article: Whole Page",
+      "description": "A long read from its title to the next part, with contents, notes and corrections.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/article-page/article-page.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/article-page/article-page-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/article-page/article-page-notes.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/article-page/article-page-progress.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "blog-author",
       "type": "registry:block",
       "title": "Author: Page",
@@ -7733,6 +7757,30 @@
         },
         {
           "path": "apps/docs/src/blocks/blog-archive/blog-archive-list.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "blog-magazine",
+      "type": "registry:block",
+      "title": "Blog: Front Page",
+      "description": "A front page with sections: a lead story, briefs, an opinion column and topics.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/blog-magazine/blog-magazine.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/blog-magazine/blog-magazine-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/blog-magazine/blog-magazine-fresh.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/blog-magazine/blog-magazine-zones.ts",
           "type": "registry:component"
         }
       ]
@@ -8189,6 +8237,66 @@
         },
         {
           "path": "apps/docs/src/blocks/logos-marquee/logos-marquee-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "newsletter-topics",
+      "type": "registry:block",
+      "title": "Newsletter: Choose What Comes",
+      "description": "Several letters to choose from, the month that they make, and one address for all.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/newsletter-topics/newsletter-topics.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/newsletter-topics/newsletter-topics-choice.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/newsletter-topics/newsletter-topics-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "newsletter-inline",
+      "type": "registry:block",
+      "title": "Newsletter: One Line",
+      "description": "What comes, how often and on which day, with the email field beside it.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/newsletter-inline/newsletter-inline.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/newsletter-inline/newsletter-inline-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/newsletter-inline/newsletter-inline-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "newsletter-preview",
+      "type": "registry:block",
+      "title": "Newsletter: See the Last One",
+      "description": "The email field beside the last letter itself, with earlier ones to read below.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/newsletter-preview/newsletter-preview.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/newsletter-preview/newsletter-preview-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/newsletter-preview/newsletter-preview-form.tsx",
           "type": "registry:component"
         }
       ]

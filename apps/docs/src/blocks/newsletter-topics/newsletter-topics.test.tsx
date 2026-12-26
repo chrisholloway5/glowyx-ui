@@ -8,7 +8,17 @@ import { NewsletterTopicsChoice } from "./newsletter-topics-choice";
 import * as data from "./newsletter-topics-data";
 
 const { labels, letters } = data;
-const bare = { locale: "en-GB", note: null };
+/** The choice alone, with what the section hands on when it is given nothing. */
+const bare = {
+  letters: undefined,
+  chosen: undefined,
+  email: undefined,
+  privacyHref: undefined,
+  action: undefined,
+  labels: undefined,
+  locale: "en-GB",
+  note: null,
+};
 const managing = { email: "ines@example.com", chosen: ["sunday", "kitchen"] };
 
 testSectionContract(NewsletterTopics, {

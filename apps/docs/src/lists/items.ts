@@ -63,6 +63,7 @@ import areaChartItem from "../content/items/area-chart.ts";
 import articleDataItem from "../content/items/article-data.ts";
 import articleEndItem from "../content/items/article-end.ts";
 import articleHeaderItem from "../content/items/article-header.ts";
+import articlePageItem from "../content/items/article-page.ts";
 import articlePartsItem from "../content/items/article-parts.ts";
 import articleRelatedItem from "../content/items/article-related.ts";
 import artifactItem from "../content/items/artifact.ts";
@@ -117,6 +118,7 @@ import blockquoteItem from "../content/items/blockquote.ts";
 import blogArchiveItem from "../content/items/blog-archive.ts";
 import blogAuthorItem from "../content/items/blog-author.ts";
 import blogListItem from "../content/items/blog-list.ts";
+import blogMagazineItem from "../content/items/blog-magazine.ts";
 import blogTopicItem from "../content/items/blog-topic.ts";
 import blurTextItem from "../content/items/blur-text.ts";
 import borderBeamItem from "../content/items/border-beam.ts";
@@ -1257,6 +1259,9 @@ import navbarItem from "../content/items/navbar.ts";
 import navigationMenuItem from "../content/items/navigation-menu.ts";
 import nearControlItem from "../content/items/near-control.ts";
 import newPasswordItem from "../content/items/new-password.ts";
+import newsletterInlineItem from "../content/items/newsletter-inline.ts";
+import newsletterPreviewItem from "../content/items/newsletter-preview.ts";
+import newsletterTopicsItem from "../content/items/newsletter-topics.ts";
 import notFoundPageItem from "../content/items/not-found-page.ts";
 import notificationCenterItem from "../content/items/notification-center.ts";
 import notificationListItem from "../content/items/notification-list.ts";
@@ -2571,9 +2576,11 @@ export const items = listOf(
   articleHeaderItem,
   articleEndItem,
   articleRelatedItem,
+  articlePageItem,
   blogAuthorItem,
   bentoGalleryItem,
   blogArchiveItem,
+  blogMagazineItem,
   blogListItem,
   blogTopicItem,
   ctaBarItem,
@@ -2600,6 +2607,9 @@ export const items = listOf(
   legalPageItem,
   logosRowItem,
   logosMarqueeItem,
+  newsletterTopicsItem,
+  newsletterInlineItem,
+  newsletterPreviewItem,
   numbersRowItem,
   numbersSplitItem,
   siteHeaderOnePageItem,
