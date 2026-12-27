@@ -62,7 +62,10 @@ export const buttonVariants = cva(
         default: [
           // A theme, a brand preset or the contrast mode may say the colour under the pointer. Where
           // none does, the fill fades a little, which costs a label of 5:1 its 4.5.
-          "bg-primary text-primary-foreground shadow-xs [:where(&:not(:disabled,[data-disabled]))]:hover:bg-(--primary-hover,color-mix(in_oklab,--theme(--color-primary)_90%,transparent)) focus-visible:ring-ring",
+          "bg-(--button-pressed,--theme(--color-primary)) text-primary-foreground shadow-xs [:where(&:not(:disabled,[data-disabled]))]:hover:bg-(--button-pressed,var(--primary-hover,color-mix(in_oklab,--theme(--color-primary)_90%,transparent))) focus-visible:ring-ring",
+          // On a fill as dark as the text the layer of a press shows nothing. A theme may say another fill for
+          // it, and only then this has a value: without one it is as if it weren't there.
+          "[:where(&:not(:disabled,[data-disabled]))]:active:[--button-pressed:var(--primary-active)]",
           press.strong,
           forcedEdge,
         ],
