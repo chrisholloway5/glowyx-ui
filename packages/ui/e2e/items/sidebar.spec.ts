@@ -229,3 +229,34 @@ test("goes again when the pointer leaves just as the rows take the place of the 
   }
   expect(came).toBeGreaterThan(5);
 });
+
+for (const scene of ["PeekingDialog", "PeekingIconsDialog"]) {
+  test(`goes when a dialog that was opened from it has closed: ${scene}`, {
+    tag: "@engines",
+  }, async ({ page }) => {
+    await open(page, scene);
+    const sidebar = page.locator("[data-slot=sidebar]");
+    const settings = page.getByRole("button", { name: "Settings" });
+    const dialog = page.getByRole("dialog");
+    await page.mouse.move(2, 300);
+    await settings.click();
+    await expect(dialog).toBeVisible();
+    // Beside the dialog and beside the sidebar: over what lies between the dialog and the page.
+    await page.mouse.move(960, 560);
+    await page.waitForTimeout(500);
+    await expect(sidebar).toHaveAttribute("data-peek");
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await page.mouse.move(940, 540);
+    await expect(sidebar).not.toHaveAttribute("data-peek", { timeout: 2000 });
+
+    // And it stays while the pointer goes from it to the dialog and back.
+    await page.mouse.move(2, 300);
+    await settings.click();
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await page.waitForTimeout(500);
+    await expect(sidebar).toHaveAttribute("data-peek");
+  });
+}

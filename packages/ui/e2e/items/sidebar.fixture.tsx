@@ -1,4 +1,8 @@
 import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
   NavList,
   NavListIcon,
   NavListItem,
@@ -12,11 +16,11 @@ import {
   SidebarRail,
   SidebarTrigger,
 } from "glowyx-ui";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 const names = ["Orders", "Deliveries", "Catalogue", "Customers"];
 
-function Column(props: SidebarProps) {
+function Column({ foot = "Mira", ...props }: SidebarProps & { foot?: ReactNode }) {
   return (
     <Sidebar label="Shop" {...props}>
       <SidebarHeader>Harbour Books</SidebarHeader>
@@ -34,7 +38,7 @@ function Column(props: SidebarProps) {
           ))}
         </NavList>
       </SidebarContent>
-      <SidebarFooter>Mira</SidebarFooter>
+      <SidebarFooter>{foot}</SidebarFooter>
       <SidebarRail />
     </Sidebar>
   );
@@ -108,6 +112,35 @@ export function PeekingIcons() {
   return (
     <SidebarProvider defaultOpen={false}>
       <Column peek folds="icons" />
+      <Page />
+    </SidebarProvider>
+  );
+}
+
+function Settings() {
+  return (
+    <Dialog>
+      <DialogTrigger>Settings</DialogTrigger>
+      <DialogContent>
+        <DialogTitle>Settings</DialogTitle>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+export function PeekingDialog() {
+  return (
+    <SidebarProvider defaultOpen={false}>
+      <Column peek foot={<Settings />} />
+      <Page />
+    </SidebarProvider>
+  );
+}
+
+export function PeekingIconsDialog() {
+  return (
+    <SidebarProvider defaultOpen={false}>
+      <Column peek folds="icons" foot={<Settings />} />
       <Page />
     </SidebarProvider>
   );
