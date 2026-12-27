@@ -70,15 +70,7 @@ export default {
   keywords: ["logs", "live tail", "console output", "ansi", "server log", "log search"],
   imports: ["LogViewer", "LogToolbar", "useLogBuffer"],
   usage:
-    'export function ServerLog() {
-  const { lines, dropped } = useLogBuffer();
-
-  return (
-    <LogViewer label="Server log" lines={lines} dropped={dropped} live>
-      <LogToolbar />
-    </LogViewer>
-  );
-}',
+    'export function ServerLog() {\n  const { lines, dropped } = useLogBuffer();\n\n  return (\n    <LogViewer label="Server log" lines={lines} dropped={dropped} live>\n      <LogToolbar />\n    </LogViewer>\n  );\n}',
   examples: ["log-viewer-live", "log-viewer-finished", "log-viewer-search", "log-viewer-details"],
   exampleTitles: {
     "log-viewer-live": "A live log",
