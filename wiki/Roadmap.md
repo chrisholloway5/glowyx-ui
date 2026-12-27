@@ -4,7 +4,7 @@
 
 Glowyx UI is a set of ready-made parts for websites and apps that are built with React: buttons, calendars, charts, whole pages and more. It is free for non-commercial use, and [a licence for commercial use](https://glowyx-ui.com/docs/pricing/) can be bought. This page says what is finished, what is begun and which steps it lacks, and what comes in each version, piece by piece.
 
-**Out now:** version 0.3.0. It is what `npm install glowyx-ui` gives you.
+**Out now:** version 1.0.1. It is what `npm install glowyx-ui` gives you.
 
 **On this page:**
 
@@ -14,7 +14,7 @@ Glowyx UI is a set of ready-made parts for websites and apps that are built with
 4. [What comes next](#what-comes-next): for each version its pieces by name, the steps, and what it still needs before it can go out.
 5. [What is out](#what-is-out): what each version has brought.
 
-The versions to come have new numbers since 27 December 2026: 1.0.1 became 1.0.1, 1.1.0 became 1.1.0, 1.2.0 became 1.2.0, and 1.3.0 became 1.3.0. What is in them stayed the same.
+The versions to come have new numbers since 27 December 2026: 0.3.1 became 1.0.1, 0.4.0 became 1.1.0, 0.5.0 became 1.2.0, and 0.6.0 became 1.3.0. What is in them stayed the same.
 
 A tick means finished and checked. There are no dates: a version comes out when it is finished. Until then a planned piece can still change, get another name, move to another version or fall away.
 
@@ -22,11 +22,11 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [1.0.1: apps for companies, with rights, approvals, logs and a data grid](#101-apps-for-companies-with-rights-approvals-logs-and-a-data-grid) | finished, not released yet | 182 finished |
 | [1.1.0: boards, data grids, effects and colour themes](#110-boards-data-grids-effects-and-colour-themes) | planned | 968 to come |
 | [1.2.0: maps, networks and 4,000 React components](#120-maps-networks-and-4000-react-components) | planned | 752 to come |
 | [1.3.0: 6,000 React components](#130-6000-react-components) | planned | 632 to come |
-| [0.3.0: from 416 components to 669](#030-from-416-components-to-669) | **out, the newest** |  |
+| [1.0.1: from 669 components to 733](#101-from-669-components-to-733) | **out, the newest** |  |
+| [0.3.0: from 416 components to 669](#030-from-416-components-to-669) | out |  |
 | [0.2.2: fixes](#022-fixes) | out |  |
 | [0.2.1: fixes](#021-fixes) | out |  |
 | [0.2.0: from 46 components to 416](#020-from-46-components-to-416) | out |  |
@@ -34,57 +34,57 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 ## The goals
 
-| | Released | Finished for 1.0.1 | Being made | Together | Goal | Version | Finished in all |
+| | Released | Finished for 1.1.0 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
-| **React components**, with sections and pages to copy | 817 | +76 | 0 | **893** | 6,000 or more | 1.3.0 | 14 % `■□□□□□□□□□` |
-| **Whole templates**: a finished website or app to start from | 8 | +2 | 0 | **10** | 30 or more | 1.3.0 | 33 % `■■■□□□□□□□` |
+| **React components**, with sections and pages to copy | 893 | 0 | 0 | **893** | 6,000 or more | 1.3.0 | 14 % `■□□□□□□□□□` |
+| **Whole templates**: a finished website or app to start from | 10 | 0 | 0 | **10** | 30 or more | 1.3.0 | 33 % `■■■□□□□□□□` |
 | **Icons**, each counted once, though every one comes in five styles | 7,085 | 0 | 0 | **7,085** | 30,000 or more | 1.3.0 | 23 % `■■□□□□□□□□` |
 | **Fonts**, without the pairings | 532 | 0 | 0 | **532** | 1,500 or more | 1.3.0 | 35 % `■■■□□□□□□□` |
 | **CSS variables**: settings for colours, sizes and corners | 1,269 | 0 | 0 | **1,269** | 6,000 or more | 1.3.0 | 21 % `■■□□□□□□□□` |
 | **A Figma kit** for designers | 0 | 0 | +1 | **1** | 1 | 1.1.0 | 0 % `▨▨▨▨▨▨▨▨▨▨` |
-| **Themes**: ready-made looks | 1 | +36 | 0 | **37** | 180 or more | 1.3.0 | 20 % `■■□□□□□□□□` |
-| **Hooks**: small helpers for developers | 105 | +68 | 0 | **173** | 600 or more | 1.3.0 | 28 % `■■□□□□□□□□` |
+| **Themes**: ready-made looks | 37 | 0 | 0 | **37** | 180 or more | 1.3.0 | 20 % `■■□□□□□□□□` |
+| **Hooks**: small helpers for developers | 173 | 0 | 0 | **173** | 600 or more | 1.3.0 | 28 % `■■□□□□□□□□` |
 
 On 26 December 2026 every goal was made three times as high as before. The earlier ones, such as 2,000 React components, are now steps on the way:
 
-| | 0.3.0, out | 1.1.0 | 1.2.0 | 1.3.0 |
+| | 1.0.1, out | 1.1.0 | 1.2.0 | 1.3.0 |
 |:---|---:|---:|---:|---:|
-| React components | 817 | 2,000 | 4,000 | 6,000 |
-| Whole templates | 8 | 18 | 24 | 30 |
+| React components | 893 | 2,000 | 4,000 | 6,000 |
+| Whole templates | 10 | 18 | 24 | 30 |
 | Icons | 7,085 | 14,000 | 22,000 | 30,000 |
 | Fonts | 532 | 800 | 1,150 | 1,500 |
 | CSS variables | 1,269 | 2,500 | 4,200 | 6,000 |
-| Themes | 1 | 40 | 110 | 180 |
-| Hooks | 105 | 250 | 430 | 600 |
+| Themes | 37 | 40 | 110 | 180 |
+| Hooks | 173 | 250 | 430 | 600 |
 
 The React components by group, each with a goal of its own for 1.3.0:
 
-| Group | Released | Finished for 1.0.1 | Planned by name | Still without a name | Goal | Finished in all |
+| Group | Released | Finished for 1.1.0 | Planned by name | Still without a name | Goal | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|
-| Forms and inputs | 87 | +14 | 183 | 276 | 560 | 18 % `■□□□□□□□□□` |
-| Dates and times | 45 | +1 | 43 | 101 | 190 | 24 % `■■□□□□□□□□` |
-| Data display | 64 | +25 | 234 | 297 | 620 | 14 % `■□□□□□□□□□` |
+| Forms and inputs | 101 | 0 | 183 | 276 | 560 | 18 % `■□□□□□□□□□` |
+| Dates and times | 46 | 0 | 43 | 101 | 190 | 24 % `■■□□□□□□□□` |
+| Data display | 89 | 0 | 234 | 297 | 620 | 14 % `■□□□□□□□□□` |
 | Media | 36 | 0 | 89 | 115 | 240 | 15 % `■□□□□□□□□□` |
-| Navigation | 45 | +1 | 35 | 94 | 175 | 26 % `■■□□□□□□□□` |
+| Navigation | 46 | 0 | 35 | 94 | 175 | 26 % `■■□□□□□□□□` |
 | Layout | 23 | 0 | 21 | 61 | 105 | 21 % `■■□□□□□□□□` |
-| Overlays | 25 | +5 | 39 | 61 | 130 | 23 % `■■□□□□□□□□` |
-| Feedback | 44 | +8 | 55 | 103 | 210 | 24 % `■■□□□□□□□□` |
+| Overlays | 30 | 0 | 39 | 61 | 130 | 23 % `■■□□□□□□□□` |
+| Feedback | 52 | 0 | 55 | 103 | 210 | 24 % `■■□□□□□□□□` |
 | Chat and AI | 45 | 0 | 49 | 106 | 200 | 22 % `■■□□□□□□□□` |
 | Commerce | 62 | 0 | 49 | 139 | 250 | 24 % `■■□□□□□□□□` |
 | Typography | 24 | 0 | 32 | 84 | 140 | 17 % `■□□□□□□□□□` |
 | Tools for themes | 0 | 0 | 17 | 3 | 20 | 0 % `□□□□□□□□□□` |
-| Charts | 71 | +10 | 126 | 183 | 390 | 20 % `■■□□□□□□□□` |
+| Charts | 81 | 0 | 126 | 183 | 390 | 20 % `■■□□□□□□□□` |
 | Text effects | 16 | 0 | 35 | 54 | 105 | 15 % `■□□□□□□□□□` |
 | Background effects | 9 | 0 | 63 | 88 | 160 | 5 % `□□□□□□□□□□` |
 | Interactive effects | 35 | 0 | 96 | 134 | 265 | 13 % `■□□□□□□□□□` |
 | Animated icons | 38 | 0 | 124 | 148 | 310 | 12 % `■□□□□□□□□□` |
-| Sections and pages for websites | 86 | +1 | 441 | 482 | 1,010 | 8 % `□□□□□□□□□□` |
-| Sections and pages for apps | 42 | +11 | 419 | 548 | 1,020 | 5 % `□□□□□□□□□□` |
+| Sections and pages for websites | 87 | 0 | 441 | 482 | 1,010 | 8 % `□□□□□□□□□□` |
+| Sections and pages for apps | 53 | 0 | 419 | 548 | 1,020 | 5 % `□□□□□□□□□□` |
 | Sections and pages for shops and bookings | 20 | 0 | 121 | 119 | 260 | 7 % `□□□□□□□□□□` |
-| **Together** | 817 | +76 | 2,271 | 3,196 | 6,360 | 14 % `■□□□□□□□□□` |
+| **Together** | 893 | 0 | 2,271 | 3,196 | 6,360 | 14 % `■□□□□□□□□□` |
 
 - **Released** is what the newest version has.
-- **Finished for 1.0.1** is new and checked, and waits for that version. You can't install it yet.
+- **Finished for 1.1.0** is new and checked, and waits for that version. You can't install it yet.
 - **Being made** is begun, built or drawn, and not checked. Some of it won't pass, or will be made anew. [Which steps it lacks](#started-not-finished) stands below.
 - **Together** is all three.
 - **Finished in all** holds what is released or finished against the goal. Each full square is a tenth of it, and each striped one a tenth that is being made.
@@ -230,64 +230,6 @@ The components work in Safari's engine and on a screen as small as a phone's, an
 ## Finished and waiting
 
 Checked, and brought together on [a branch of its own](https://github.com/chrisholloway5/glowyx-ui/tree/pieces). `npm install glowyx-ui` doesn't have it yet.
-
-**182 pieces wait for 1.0.1.** [The page on 1.0.1](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/1.0.1.md) says of each what it is.
-
-<details>
-<summary>Components: 54</summary>
-
-- **Forms and inputs:** Certificate Field, Company Lookup, Contact Log, Decision Box, Field in Use, Inherited Setting, Institution Picker, People Picker, Recipients Field, Record Picker, Recovery Phrase Field, Rich Text Editor, Rights Table, Scope Picker
-- **Dates and times:** Live Time Window
-- **Data display:** Access Explainer, Access List, Access List Add, Access List Link, Approval Chain, Audit Entry, Buying Group, Changed Since Last Visit, Configuration Matrix, Customer Card, Data Diff, Data Grid, Data Grid Clipboard, Data Grid Editing, Domain Records, Escalation Policy, Field History, Log Viewer, On Duty, Pending Value, Queue Status, Record Viewers, Refresh Control, Selection Sums, Stage Path
-- **Navigation:** Recent Records
-- **Overlays:** Change Summary, Deletion Check, Mute Window, Reason for Change, Save Clash
-- **Feedback:** Access Gate, Alarm Strip, Bulk Result, Double Entry Warning, Draft Notice, Dry Run, Error Details, Two Person Release
-
-</details>
-
-<details>
-<summary>Charts: 10</summary>
-
-Bullet Chart, Chart Brush, Chart Options, Error Budget, Event Strip, Gauge, Missing Data Chart, Series Picker, Uptime Bar, Usual Range Chart
-
-</details>
-
-<details>
-<summary>Sections and pages for websites: 1</summary>
-
-- **Company and small pages:** Status Page
-
-</details>
-
-<details>
-<summary>Sections and pages for apps: 11</summary>
-
-- **Dashboards:** Alert Inbox, Dashboard filter bar, Log Search, Panel Alert Rule
-- **Settings:** Assistant Settings, Payment Failed, Usage and Limits
-- **Work screens:** Approval Queue, Deals Board, Merge Duplicates, People Directory
-
-</details>
-
-<details>
-<summary>Whole templates: 2</summary>
-
-Accounts and Billing, Online Shop
-
-</details>
-
-<details>
-<summary>For developers: 68</summary>
-
-- **Hooks:** useAbortSignal, useAppUpdate, useBackToClose, useBoxSelect, useCaretPlace, useChangeEffect, useComposing, useCrossFilter, useDashboardState, useDeviceTilt, useDoublePress, useDownload, useDragScroll, useEnterToNext, useEyeDropper, useFilePicker, useFormChanges, useFrameMessages, useGamepad, useHoldRepeat, useHover, useInstallPrompt, useItemList, useKeyframes, useListKeys, useLoad, useLoadPages, useMediaRecorder, useMediaSession, useMotionBudget, useMutationObserver, useNotification, usePictureInPicture, usePlatform, usePlayInView, usePosition, usePreload, usePushMessages, useScreenShare, useScript, useScrollSync, useSearchList, useSelection, useSendOnLeave, useSharedState, useShrinkImages, useSmsCode, useSpatialFocus, useSpeech, useSpring, useStateMachine, useSteadyValue, useStuck, useTaskQueue, useTextFinder, useTextSelection, useTextStream, useTurnGesture, useTween, useTwoFingers, useUncaughtErrors, useUpload, useVariant, useVideoStills, useViewTime, useViewTransition, useWebSocket, useWorker
-
-</details>
-
-<details>
-<summary>Themes and styles: 36</summary>
-
-- **Colour themes:** Arcade, Blossom, Blue, Citrus, Civic, Clinic, Denim, Desert, Dusk, Emerald, Espresso, Flamingo, Forest, Glacier, Harbour, Ink, Lavender, Manuscript, Matcha, Midnight, Mint and Cocoa, Neon, Newsprint, Orange, Polar Lights, Porcelain, Poster, Red, Rose, Slate, Stone, Teal, Terminal Green, Two Inks, Velvet, Violet
-
-</details>
 
 ## Started, not finished
 
@@ -439,74 +381,6 @@ The tests run on a computer, in Firefox and in the engines of Chrome and Safari.
 ## What comes next
 
 Nothing in this part is released yet. A tick means that it is finished and waits for its version. The rest is still to do.
-
-### 1.0.1: apps for companies, with rights, approvals, logs and a data grid
-
-**Goal:** what apps for companies need, where many people work on the same records and not all of them may do everything. With it come the two whole templates and the pages for settings that 0.3.0 lacked, and repairs.
-
-- [x] **Rights:** who may see and do what, why somebody can't, which rights come from where, and a way to give, ask for and take them.
-- [x] **Approvals:** who has to agree, who did and who is next, a decision with its reason, and what has to be released by two people.
-- [x] **Logs and proof:** what was changed, by whom and why, two versions beside each other, and a viewer for the lines that a server writes.
-- [x] **A data grid** to read, mark and fill in with the keyboard, as in a spreadsheet: editors for words, numbers, days and choices, undo, sums, and copying to and from a spreadsheet. It draws only what is in view, so 100,000 rows stay quick.
-- [x] **Two people on one record:** who has it open, which field somebody else is typing in, what has changed since the last visit, a draft that was left unfinished, and which of two saves stays.
-- [x] **Watching systems:** charts for how a service runs and for figures against their targets, who is on duty, which alarms are on, and when to keep them quiet.
-- [x] **Finding people and records:** colleagues by name, team or role, records from another list, parts of an organisation, and a firm in a register.
-- [x] **A rich text editor** for comments, articles and mails. It needs seven more packages, so it has an address of its own, `glowyx-ui/rich-text-editor`, and an app that doesn't use it needs none of them.
-- [x] **More sections and pages for apps,** for settings that 0.3.0 lacked and for daily work, such as a queue of approvals, a directory of people and a board of deals.
-- [x] **More hooks,** each for a job that people otherwise solve by hand.
-- [x] **Two more whole templates:** Online Shop, and Accounts and Billing. With them there are ten.
-- [x] **36 more themes,** each with its contrast checked by day and by night. Among them are Blue, Emerald, Red and Stone, Civic for public services, Manuscript for long reading, and Midnight and Terminal Green, which are at their best in the dark.
-- [x] **Less script, and less work for the browser:** a bundler leaves out the parts of our files that an app doesn't use, Mobile Nav fetches its drawer later, and a menu opens without the whole page being styled again, in apps with Tailwind CSS too.
-- [x] **Repairs:** among them words that were lost when somebody typed before a page from a server had woken up, forms that an old error held back, and parts that ran out of a phone with large text. The changelog names each. What is still open stands under [Faults that we know](#faults-that-we-know).
-
-**By name:** 182 finished. [The page on 1.0.1](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/1.0.1.md) names all of them and says of each what it is. With all of these, there are 893 React components.
-
-| | Finished | Being made | To come |
-|:---|---:|---:|---:|
-| Components | 54 | 0 | 0 |
-| Charts | 10 | 0 | 0 |
-| Sections and pages for websites | 1 | 0 | 0 |
-| Sections and pages for apps | 11 | 0 | 0 |
-| Whole templates | 2 | 0 | 0 |
-| For developers | 68 | 0 | 0 |
-| Themes and styles | 36 | 0 | 0 |
-
-#### Step by step
-
-- [x] Online Shop, and Accounts and Billing, which need the pages to sign in.
-- [x] In an app with Tailwind CSS, a menu, a dialog or a message opens without the whole page being styled again: 22 elements in place of 522 on a test page. The other slow rules are for [1.1.0](#110-boards-data-grids-effects-and-colour-themes).
-- [x] Mobile Nav and Navbar fetch their drawer once the page stands, or with the first press.
-
-#### Before it can go out
-
-- [x] Each of the ten templates tried from its first command to a running website.
-- [ ] All of it through GitHub's checks in three browser engines, the changelog, and npm.
-
-**Ready so far, and not released yet: 76 more React components, 2 more whole templates, 68 more hooks and 36 more themes.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
-
-| In 1.0.1 | In all | New | What they are |
-|:---|---:|---:|:---|
-| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 733 | 64 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 30,396 | 423 | Every combination that you can ask for with props |
-| [Whole templates](https://glowyx-ui.com/docs/templates/) | 10 | 2 | A finished website or app to start from |
-| [Hooks](https://glowyx-ui.com/docs/hooks/) | 173 | 68 | Among the new ones: useLoad, useScript, useListKeys, useSelection |
-| [Sections](https://glowyx-ui.com/docs/blocks/) | 160 | 12 | Parts of a page and whole pages, to copy |
-| [Themes](https://glowyx-ui.com/docs/themes/) | 37 | 36 | Colours, corners and shadows, for light and dark mode |
-
-<details>
-<summary>The groups with something new</summary>
-
-| Group | In all | New | Among the new ones |
-|:---|---:|---:|:---|
-| [Forms and inputs](https://glowyx-ui.com/docs/categories/forms/) | 101 | 14 | Rich Text Editor, Field in Use, Rights Table, People Picker, Record Picker, Contact Log |
-| [Dates and times](https://glowyx-ui.com/docs/categories/dates/) | 46 | 1 | Live Time Window |
-| [Data display](https://glowyx-ui.com/docs/categories/data-display/) | 89 | 25 | Data Grid, Log Viewer, Access List, Approval Chain, Data Grid Editing, On Duty |
-| [Navigation](https://glowyx-ui.com/docs/categories/navigation/) | 46 | 1 | Recent Records |
-| [Overlays](https://glowyx-ui.com/docs/categories/overlays/) | 30 | 5 | Save Clash, Deletion Check, Mute Window, Change Summary, Reason for Change |
-| [Feedback](https://glowyx-ui.com/docs/categories/feedback/) | 52 | 8 | Dry Run, Access Gate, Alarm Strip, Bulk Result, Draft Notice, Error Details |
-| [Charts](https://glowyx-ui.com/docs/categories/charts/) | 81 | 10 | Gauge, Uptime Bar, Chart Brush, Event Strip, Bullet Chart, Error Budget |
-
-</details>
 
 ### 1.1.0: boards, data grids, effects and colour themes
 
@@ -981,9 +855,52 @@ Is there something that isn't on this page? [Open a component request](https://g
 
 The [changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) has every detail, and the [Component Catalogue](Component-Catalogue) names every component.
 
+### 1.0.1: from 669 components to 733
+
+- **Rights:** who may see and do what, why somebody can't, which rights come from where, and a way to give, ask for and take them.
+- **Approvals:** who has to agree, who did and who is next, a decision with its reason, and what has to be released by two people.
+- **Logs and proof:** what was changed, by whom and why, two versions beside each other, and a viewer for the lines that a server writes.
+- **A data grid** to read, mark and fill in with the keyboard, as in a spreadsheet: editors for words, numbers, days and choices, undo, sums, and copying to and from a spreadsheet. It draws only what is in view, so 100,000 rows stay quick.
+- **Two people on one record:** who has it open, which field somebody else is typing in, what has changed since the last visit, a draft that was left unfinished, and which of two saves stays.
+- **Watching systems:** charts for how a service runs and for figures against their targets or their usual range, with parts to pick a stretch of time or a few lines out of many, who is on duty, which alarms are on, and when to keep them quiet. Whole sections for it, too: an inbox for alarms, a search through logs, a page that says whether all works, and the filters above a dashboard.
+- **Finding people and records:** colleagues by name, team or role, records from another list, parts of an organisation, and a firm in a register. For a customer: the main facts on one card, a list of calls and visits, how far a deal has come, who takes part in it, and who changed which value and when.
+- **A rich text editor** for comments, articles and mails. It needs seven more packages, so it has an address of its own, `glowyx-ui/rich-text-editor`, and an app that doesn't use it needs none of them.
+- **More sections and pages for apps,** for settings that 0.3.0 lacked and for daily work, such as a queue of approvals, a directory of people and a board of deals.
+- **More hooks,** each for a job that people otherwise solve by hand.
+- **Two more whole templates:** Online Shop, and Accounts and Billing. With them there are ten.
+- **36 more themes,** each with its contrast checked by day and by night. Among them are Blue, Emerald, Red and Stone, Civic for public services, Manuscript for long reading, and Midnight and Terminal Green, which are at their best in the dark.
+- **Less script, and less work for the browser:** a bundler leaves out the parts of our files that an app doesn't use, Mobile Nav fetches its drawer later, and a menu opens without the whole page being styled again, in apps with Tailwind CSS too.
+- **Repairs:** among them words that were lost when somebody typed before a page from a server had woken up, forms that an old error held back, and parts that ran out of a phone with large text. The changelog names each. What is still open stands under [Faults that we know](#faults-that-we-know).
+
+| In 1.0.1 | In all | New | What they are |
+|:---|---:|---:|:---|
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 733 | 64 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 30,396 | 423 | Every combination that you can ask for with props |
+| [Whole templates](https://glowyx-ui.com/docs/templates/) | 10 | 2 | A finished website or app to start from |
+| [Hooks](https://glowyx-ui.com/docs/hooks/) | 173 | 68 | Among the new ones: [useLoad](https://glowyx-ui.com/docs/hooks/use-load/), [useScript](https://glowyx-ui.com/docs/hooks/use-script/), [useListKeys](https://glowyx-ui.com/docs/hooks/use-list-keys/), [useSelection](https://glowyx-ui.com/docs/hooks/use-selection/) |
+| [Sections](https://glowyx-ui.com/docs/blocks/) | 160 | 12 | Parts of a page and whole pages, to copy |
+| [Themes](https://glowyx-ui.com/docs/themes/) | 37 | 36 | Colours, corners and shadows, for light and dark mode |
+
+<details>
+<summary>The groups with something new</summary>
+
+| Group | In all | New | Among the new ones |
+|:---|---:|---:|:---|
+| [Forms and inputs](https://glowyx-ui.com/docs/categories/forms/) | 101 | 14 | [Rich Text Editor](https://glowyx-ui.com/docs/components/rich-text-editor/), [Field in Use](https://glowyx-ui.com/docs/components/field-in-use/), [Rights Table](https://glowyx-ui.com/docs/components/rights-table/), [People Picker](https://glowyx-ui.com/docs/components/people-picker/), [Record Picker](https://glowyx-ui.com/docs/components/record-picker/), [Contact Log](https://glowyx-ui.com/docs/components/contact-log/) |
+| [Dates and times](https://glowyx-ui.com/docs/categories/dates/) | 46 | 1 | [Live Time Window](https://glowyx-ui.com/docs/components/live-time-window/) |
+| [Data display](https://glowyx-ui.com/docs/categories/data-display/) | 89 | 25 | [Data Grid](https://glowyx-ui.com/docs/components/data-grid/), [Log Viewer](https://glowyx-ui.com/docs/components/log-viewer/), [Access List](https://glowyx-ui.com/docs/components/access-list/), [Approval Chain](https://glowyx-ui.com/docs/components/approval-chain/), [Data Grid Editing](https://glowyx-ui.com/docs/components/data-grid-editing/), [On Duty](https://glowyx-ui.com/docs/components/on-duty/) |
+| [Navigation](https://glowyx-ui.com/docs/categories/navigation/) | 46 | 1 | [Recent Records](https://glowyx-ui.com/docs/components/recent-records/) |
+| [Overlays](https://glowyx-ui.com/docs/categories/overlays/) | 30 | 5 | [Save Clash](https://glowyx-ui.com/docs/components/save-clash/), [Deletion Check](https://glowyx-ui.com/docs/components/deletion-check/), [Mute Window](https://glowyx-ui.com/docs/components/mute-window/), [Change Summary](https://glowyx-ui.com/docs/components/change-summary/), [Reason for Change](https://glowyx-ui.com/docs/components/change-reason/) |
+| [Feedback](https://glowyx-ui.com/docs/categories/feedback/) | 52 | 8 | [Dry Run](https://glowyx-ui.com/docs/components/dry-run/), [Access Gate](https://glowyx-ui.com/docs/components/access-gate/), [Alarm Strip](https://glowyx-ui.com/docs/components/alarm-strip/), [Bulk Result](https://glowyx-ui.com/docs/components/bulk-result/), [Draft Notice](https://glowyx-ui.com/docs/components/draft-notice/), [Error Details](https://glowyx-ui.com/docs/components/error-details/) |
+| [Charts](https://glowyx-ui.com/docs/categories/charts/) | 81 | 10 | [Gauge](https://glowyx-ui.com/docs/components/gauge/), [Uptime Bar](https://glowyx-ui.com/docs/components/uptime-bar/), [Chart Brush](https://glowyx-ui.com/docs/components/chart-brush/), [Event Strip](https://glowyx-ui.com/docs/components/event-strip/), [Bullet Chart](https://glowyx-ui.com/docs/components/bullet-chart/), [Error Budget](https://glowyx-ui.com/docs/components/error-budget/) |
+
+</details>
+
+The [Component Catalogue](Component-Catalogue) names them all.
+
 ### 0.3.0: from 416 components to 669
 
-- **Eight whole templates:** Software Product, Portfolio, Documentation, Restaurant, Admin Panel, AI Chat, Magazine and Agency. Each is a finished website or app with 6 to 11 pages, to start with one command or to download. Ten were planned: Online Shop, and Accounts and Billing are in [1.0.1](#101-apps-for-companies-with-rights-approvals-logs-and-a-data-grid), so that nobody had to wait for the eight.
+- **Eight whole templates:** Software Product, Portfolio, Documentation, Restaurant, Admin Panel, AI Chat, Magazine and Agency. Each is a finished website or app with 6 to 11 pages, to start with one command or to download. Ten were planned: Online Shop, and Accounts and Billing are in [1.0.1](#101-from-669-components-to-733), so that nobody had to wait for the eight.
 - **More than 140 sections and pages to copy:** for websites, such as menus, prices and questions; for apps, such as sign-in, settings and dashboards; and for shops, such as product, cart and checkout.
 - **A Figma kit,** made from the components themselves: the colours, sizes and corners as variables for light and dark, the text and shadow styles, the icons, and the components with their variants.
 - **500 or more fonts,** also for more of the world's scripts, with more pairings that go well together.

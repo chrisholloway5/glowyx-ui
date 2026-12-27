@@ -1,11 +1,7 @@
 {
   "counted": "2026-12-26",
   "built": {},
-  "begun": {
-    "forms": {
-      "rich-text-editor": "Rich Text Editor | Formatted text with headings, lists and links, for comments, articles and mails."
-    }
-  },
+  "begun": {},
   "icons": {
     "accessibility": 12,
     "ai": 66,

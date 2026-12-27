@@ -14,7 +14,7 @@
     "@fontsource-variable/red-hat-mono": "^6.0.0",
     "@fontsource-variable/red-hat-text": "^6.0.0",
     "cn": "^0.5.2",
-    "glowyx-ui": "^0.3.0",
+    "glowyx-ui": "^1.0.1",
     "lucide-react": "^1.95.0",
     "next": "^16.5.3",
     "react": "^19.3.1",
