@@ -223,7 +223,11 @@ async function switchLanguage(page: Page, scene: string, when: number | "ended")
       const reels = all.filter((a) => a.animationName === "glowyx-count-up-reel");
       const copy = document.querySelector("[data-glowyx-count-up] [aria-hidden]");
       if (copy) {
-        const clocks = reels.map((reel) => Number(reel.currentTime));
+        // A reel holds its last row once it has ended. One that joins the others then has the clock of now, while
+        // theirs have stopped: React 18 leaves both there for a frame, and React 19 has taken them away by then.
+        const clocks = reels.map((reel) =>
+          Math.min(Number(reel.currentTime), Number(reel.effect?.getComputedTiming().endTime)),
+        );
         frames.push({ text: (copy.textContent ?? "").replace(/\s/g, " "), clocks });
         const cooling = all.some((a) => a.animationName === "glowyx-count-up-ink");
         const now = when === "ended" ? clocks.length > 0 && !cooling : (clocks[0] ?? 0) > when;
