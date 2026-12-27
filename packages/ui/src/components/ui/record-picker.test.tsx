@@ -68,6 +68,23 @@ describe("RecordPicker", () => {
     expect(screen.queryByRole("listbox")).toBeNull();
   });
 
+  it("leaves the focus where somebody has gone while it was creating", async () => {
+    let done: (value: Customer) => void = () => {};
+    const onCreate = () => new Promise<Customer>((resolve) => (done = resolve));
+    render(
+      <>
+        <RecordPicker<Customer> {...shared} onCreate={onCreate} />
+        <button type="button">Elsewhere</button>
+      </>,
+    );
+    await type("Dune");
+    await userEvent.click(await createRow());
+    const elsewhere = screen.getByText("Elsewhere");
+    act(() => elsewhere.focus());
+    await act(async () => done({ id: "9", name: "Dune", town: "Oslo" }));
+    expect(elsewhere).toHaveFocus();
+  });
+
   it("joins a new one as a chip, and leaves the list open", async () => {
     const onCreate = async (name: string) => ({ id: "9", name, town: "Oslo" });
     render(<RecordPicker<Customer, true> {...shared} multiple onCreate={onCreate} />);

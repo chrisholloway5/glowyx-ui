@@ -88,6 +88,25 @@ describe("RecipientsField", () => {
     await spoken();
   });
 
+  it("keeps the focus in the line when the menu takes its chip away", async () => {
+    render(<RecipientsField defaultValue={{ to: [ana, ben] }} />);
+    chip(/^Ana Silva/).focus();
+    await userEvent.keyboard("{F2}");
+    await userEvent.click(await screen.findByRole("menuitem", { name: "Remove" }));
+    await waitFor(() => expect(chip(/^Ben Okoro/)).toHaveFocus());
+    await userEvent.keyboard("{F2}");
+    await userEvent.click(await screen.findByRole("menuitem", { name: "Remove" }));
+    await waitFor(() => expect(box()).toHaveFocus());
+  });
+
+  it("takes one chip only for a key that is held", () => {
+    render(<RecipientsField defaultValue={{ to: [ana, ben] }} />);
+    chip(/^Ana Silva/).focus();
+    fireEvent.keyDown(chip(/^Ana Silva/), { key: "Delete", repeat: true });
+    fireEvent.keyDown(chip(/^Ana Silva/), { key: "Backspace", repeat: true });
+    expect(chips()).toEqual(["ana@example.com", "ben@example.com"]);
+  });
+
   it("moves a chip that is dropped on another line", () => {
     render(<RecipientsField defaultValue={{ to: [ana] }} defaultShowCc />);
     const data = new Map<string, string>();

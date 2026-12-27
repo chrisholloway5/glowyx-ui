@@ -39,3 +39,24 @@ test("keeps long addresses inside a screen of 320 px", everywhere, async ({ page
   const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(over).toBeLessThanOrEqual(0);
 });
+
+test(
+  "keeps the focus in the field when the menu takes its chip away",
+  everywhere,
+  async ({ page }) => {
+    await start(page);
+    const to = page.getByRole("combobox", { name: "To" });
+    await to.click();
+    await page.keyboard.press("ArrowLeft");
+    await page.keyboard.press("ArrowLeft");
+    const count = await chips(page, "to").count();
+    await page.keyboard.press("F2");
+    await page.getByRole("menuitem", { name: "Remove" }).press("Enter");
+    await expect(chips(page, "to")).toHaveCount(count - 1);
+    await expect(page.locator("[data-line=to] [data-chip-stop]:focus")).toHaveCount(1);
+    await page.keyboard.press("F2");
+    await page.getByRole("menuitem", { name: "Edit" }).press("Enter");
+    await expect(to).toBeFocused();
+    await expect(to).not.toHaveValue("");
+  },
+);

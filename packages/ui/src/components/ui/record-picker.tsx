@@ -7,6 +7,7 @@ import {
   type ReactElement,
   type ReactNode,
   type RefAttributes,
+  useLayoutEffect,
   useRef,
   useState,
 } from "react";
@@ -190,8 +191,9 @@ const Root = forwardRef(function RecordPicker(
   const [failed, setFailed] = useState<string>();
   const busy = useRef(false);
   const { announce, region } = useAnnounce();
-  const known = useRef(new Map<string, unknown>());
-  for (const item of [...knownRecords, ...made]) known.current.set(getId(item), item);
+  // Not a ref: it is filled and read while drawing, and nothing is drawn again for it.
+  const [known] = useState(() => new Map<string, unknown>());
+  for (const item of [...knownRecords, ...made]) known.set(getId(item), item);
 
   /** `false` when the app said no. */
   const change = (
@@ -216,7 +218,9 @@ const Root = forwardRef(function RecordPicker(
 
   // The newest ones, for a record that takes its time to be made.
   const latest = useRef({ value, change });
-  latest.current = { value, change };
+  useLayoutEffect(() => {
+    latest.current = { value, change };
+  });
 
   const create = (text: string) => {
     if (busy.current || !onCreate) return;
@@ -227,10 +231,11 @@ const Root = forwardRef(function RecordPicker(
       (item) => {
         busy.current = false;
         setCreating(undefined);
-        input.current?.focus();
+        // Back to the field, unless somebody has gone on to something else.
+        if (document.activeElement === document.body) input.current?.focus();
         if (item == null) return;
         const id = getId(item);
-        known.current.set(id, item);
+        known.set(id, item);
         setMade((before) => [...before, item]);
         const now = latest.current;
         const ids = multiple ? [...new Set([...now.value, id])] : [id];
@@ -238,7 +243,7 @@ const Root = forwardRef(function RecordPicker(
           announce(words.full(max));
           return;
         }
-        const records = ids.flatMap((one) => known.current.get(one) ?? []);
+        const records = ids.flatMap((one) => known.get(one) ?? []);
         if (now.change(ids, records, "create") && !multiple) {
           setOwnOpen(false);
           onOpenChange?.(false);
@@ -325,7 +330,7 @@ const Root = forwardRef(function RecordPicker(
         })
       }
       chip={(id) => {
-        const item = known.current.get(id);
+        const item = known.get(id);
         if (item === undefined) return {};
         const link = safeUrl(getHref?.(item));
         return {

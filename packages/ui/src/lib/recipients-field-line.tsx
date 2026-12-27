@@ -43,7 +43,8 @@ export interface RecipientsLineProps {
   id?: string | undefined;
   /** Adds what was typed or chosen. `false` when nothing was taken. */
   onAdd: (line: RecipientsLine, from: string | Recipient, pasted: boolean) => void;
-  onRemove: (line: RecipientsLine, at: number) => void;
+  /** `fromMenu` when the focus is in the chip's menu, which stands outside the line. */
+  onRemove: (line: RecipientsLine, at: number, fromMenu?: boolean) => void;
   onEdit: (line: RecipientsLine, at: number) => void;
   onMove: (from: RecipientsLine, address: string, to: RecipientsLine) => void;
   onExpand: (line: RecipientsLine, at: number) => void;
@@ -129,6 +130,8 @@ export const RecipientsLineField = forwardRef<RecipientsLineHandle, RecipientsLi
       if (key === back) all[Math.max(at - 1, 0)]?.focus();
       else if (key === on) (all[at + 1] ?? input.current)?.focus();
       else if (!canChange) return;
+      // A held key would take one chip after the other.
+      else if (event.repeat) return void event.preventDefault();
       else if (key === "Delete" || key === "Backspace") onRemove(line, at);
       else if (key === "Enter") onEdit(line, at);
       else if (key === "F2" || key === "ContextMenu") {
@@ -334,7 +337,12 @@ export const RecipientsLineField = forwardRef<RecipientsLineHandle, RecipientsLi
           {menu && chosen && (
             <MenuContent
               anchor={menu.anchor}
-              finalFocus={() => menu.anchor.querySelector<HTMLElement>("[data-chip-stop]") ?? false}
+              // A chip that has gone leaves the focus where the field has put it.
+              finalFocus={() =>
+                (menu.anchor.isConnected &&
+                  menu.anchor.querySelector<HTMLElement>("[data-chip-stop]")) ||
+                false
+              }
             >
               <MenuItem onClick={() => onEdit(line, menu.at)}>{labels.edit}</MenuItem>
               {(["to", "cc", "bcc"] as const)
@@ -347,7 +355,7 @@ export const RecipientsLineField = forwardRef<RecipientsLineHandle, RecipientsLi
               {chosen.members && (
                 <MenuItem onClick={() => onExpand(line, menu.at)}>{labels.expand}</MenuItem>
               )}
-              <MenuItem onClick={() => onRemove(line, menu.at)}>{labels.removeItem}</MenuItem>
+              <MenuItem onClick={() => onRemove(line, menu.at, true)}>{labels.removeItem}</MenuItem>
             </MenuContent>
           )}
         </Menu>

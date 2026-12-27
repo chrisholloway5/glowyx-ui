@@ -6,6 +6,7 @@ import {
   forwardRef,
   type Ref,
   useEffect,
+  useMemo,
   useRef,
   useState,
 } from "react";
@@ -127,9 +128,7 @@ export const RecipientsField = forwardRef<HTMLDivElement, RecipientsFieldProps>(
       isSame,
     );
     // The same lists as long as nothing changes, so that the chips aren't drawn again.
-    const kept = useRef<{ of: Partial<Recipients>; value: Recipients }>(undefined);
-    if (kept.current?.of !== held) kept.current = { of: held, value: whole(held) };
-    const { value } = kept.current;
+    const value = useMemo(() => whole(held), [held]);
     const [ownCc, setOwnCc] = useState(defaultShowCc);
     const [ownBcc, setOwnBcc] = useState(defaultShowBcc);
     const shows = {
@@ -234,14 +233,14 @@ export const RecipientsField = forwardRef<HTMLDivElement, RecipientsFieldProps>(
       ...value,
       [line]: value[line].filter((_, i) => i !== at),
     });
-    const onRemove = (line: RecipientsLine, at: number) => {
+    const onRemove = (line: RecipientsLine, at: number, fromMenu = false) => {
       const one = value[line][at];
       if (!canChange || !one) return;
       const near = value[line][at + 1] ?? value[line][at - 1];
       const hadFocus = root.current
         ?.querySelector(`[data-line=${line}] [data-slot=recipients-field-frame]`)
         ?.contains(document.activeElement);
-      if (hadFocus && document.activeElement?.tagName !== "INPUT") {
+      if (fromMenu || (hadFocus && document.activeElement?.tagName !== "INPUT")) {
         goTo.current = { line, address: near?.address };
       }
       change(without(line, at), "remove");
