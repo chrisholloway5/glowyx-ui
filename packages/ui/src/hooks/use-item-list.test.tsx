@@ -32,6 +32,7 @@ describe("useItemList", () => {
     const { result } = list(["a", "a"]);
     act(() => void result.current.add("a"));
     expect(new Set(keys(result.current.items)).size).toBe(3);
+    for (const key of keys(result.current.items)) expect(key).toEqual(expect.any(String));
   });
 
   it("keeps the keys through a move, and stops at the ends", () => {
@@ -61,10 +62,48 @@ describe("useItemList", () => {
     expect(result.current.values[0]?.count).toBe(3);
   });
 
-  it("changes a plain value as a whole", () => {
-    const { result } = list(["a"]);
-    act(() => result.current.update(result.current.items[0]?.key as string, () => "b"));
-    expect(result.current.values).toEqual(["b"]);
+  it("changes only the entry it is told", () => {
+    const { result } = list(["a", "b", "c"]);
+    act(() => result.current.update(result.current.items[1]?.key as string, "z"));
+    expect(result.current.values).toEqual(["a", "z", "c"]);
+    act(() => result.current.update(result.current.items[2]?.key as string, () => "y"));
+    expect(result.current.values).toEqual(["a", "z", "y"]);
+  });
+
+  it("puts parts only into plain objects, and takes anything else as a whole", () => {
+    const bare = Object.assign(Object.create(null), { name: "Ada", count: 1 });
+    const day = new Date(5);
+    const { result } = list<unknown>([bare, new Date(1), [1], { name: "Kim" }]);
+    act(() => {
+      const [first, second, third, last] = keys(result.current.items) as [
+        string,
+        string,
+        string,
+        string,
+      ];
+      result.current.update(first, { count: 2 });
+      result.current.update(second, day);
+      result.current.update(third, { name: "Ola" });
+      result.current.update(last, null as never);
+    });
+    expect(result.current.values).toEqual([{ name: "Ada", count: 2 }, day, { name: "Ola" }, null]);
+    expect(result.current.values[1]).toBe(day);
+  });
+
+  it("isn't drawn again when nothing changes", () => {
+    const { result } = list(["a", "b"]);
+    const { items } = result.current;
+    act(() => {
+      result.current.update(items[0]?.key as string, "a");
+      result.current.move(items[0]?.key as string, 0);
+      result.current.move("unknown", 0);
+      result.current.remove("unknown");
+    });
+    expect(result.current.items).toBe(items);
+    act(() => result.current.clear());
+    const none = result.current.items;
+    act(() => result.current.clear());
+    expect(result.current.items).toBe(none);
   });
 
   it("gives a second value with the same id a key of its own", () => {

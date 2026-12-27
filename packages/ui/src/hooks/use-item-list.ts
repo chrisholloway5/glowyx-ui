@@ -96,7 +96,7 @@ export function useItemList<T>(
       return getKey ? getKey(a) === getKey(b) : Object.is(a, b);
     };
     const isFull = () => now.current.length >= (latest.current.max ?? Number.POSITIVE_INFINITY);
-    const clamp = (at: number, last: number) => Math.min(Math.max(Math.trunc(at) || 0, 0), last);
+    const clamp = (at: number, last: number) => Math.min(Math.max(Math.trunc(at), 0), last);
 
     const add = (value: T, at?: number): string | null => {
       const { getKey } = latest.current;
