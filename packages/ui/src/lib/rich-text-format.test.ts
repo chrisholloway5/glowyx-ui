@@ -59,6 +59,9 @@ describe("a node of somebody else's", () => {
     const smiley = '<p><mark><img class="smiley"></mark></p>';
     expect(through(smiley, { additions })).toBe(smiley);
     expect(through("<aside></aside>", { additions })).toBe("<aside><br></aside>");
+    expect(through("<ul><li><mark></mark></li><li>a</li></ul>", { additions })).toBe(
+      "<ul><li></li><li>a</li></ul>",
+    );
   });
 
   it("isn't read where nobody sees it", () => {

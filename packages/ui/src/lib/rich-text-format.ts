@@ -329,7 +329,8 @@ function $list(list: ListNode, additions: Additions): string {
   for (const item of list.getChildren()) {
     if (!$isElementNode(item)) continue;
     const inner = item.getFirstChild();
-    if (!$isListNode(inner)) items.push($isBare(item) ? "" : $inline(item, additions));
+    // An empty item has its height without a line break.
+    if (!$isListNode(inner)) items.push($inline(item, additions).replace(/^<br>$/, ""));
     else {
       // It belongs to the item before it, also to an empty one.
       const before = items.pop();
@@ -338,8 +339,6 @@ function $list(list: ListNode, additions: Additions): string {
   }
   return `<${tag}${start}>${items.map((item) => `<li>${item}</li>`).join("")}</${tag}>`;
 }
-
-const $isBare = (node: ElementNode) => node.getChildrenSize() === 0;
 
 function $block(node: LexicalNode, additions: Additions): string {
   const own = $own(node, additions);
