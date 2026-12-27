@@ -254,6 +254,20 @@ export function serverTests(): void {
     expect((await odile.refused("checkCode", recovery)).triesLeft).toBe(4);
   });
 
+  const setUp = async (visitor: Visitor) => {
+    await visitor.get("startSecondStep");
+    const code = await visitor.nextCode();
+    return visitor.get<{ codes: string[] }>("confirmSecondStep", { code });
+  };
+
+  test("an old sheet of recovery codes is worth nothing after the second step was off", async () => {
+    const nour = await as("holder+proven", "203.0.113.44");
+    const { codes: old } = await setUp(nour);
+    await nour.get("endSecondStep");
+    const { codes } = await setUp(nour);
+    expect(codes.filter((code) => old.includes(code))).toEqual([]);
+  });
+
   test("a sign-in gets a new session, and the old one is worth nothing", async () => {
     const nour = await as("holder", "203.0.113.42");
     const before = nour.cookies.get("__Secure-session") ?? "";

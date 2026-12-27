@@ -621,6 +621,7 @@ export function newPerson(data: Database, name: string, email: string, mark: str
     apps: 0,
     appStep: 0,
     codes: null,
+    batches: 0,
     events: [],
     appearance: null,
     notifications: structuredClone(firstNotifications),

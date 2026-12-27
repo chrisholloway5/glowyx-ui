@@ -28,6 +28,8 @@ export interface Person {
   appStep: number;
   /** Another number with each new set of recovery codes, and which of the ten are used. */
   codes: { batch: number; used: number[] } | null;
+  /** How many sets they have ever had, so that an old sheet is worth nothing after a new one. */
+  batches: number;
   events: SecurityEvent[];
   /** `null` for whoever keeps it in the browser. */
   appearance: Appearance | null;

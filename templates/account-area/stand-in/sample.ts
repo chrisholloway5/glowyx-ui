@@ -60,6 +60,7 @@ const personOf = (mark: string, now: number, [id, name]: Row): Person => ({
   apps: id === "odile" ? 1 : 0,
   appStep: 0,
   codes: id === "odile" ? { batch: 1, used: [0, 1] } : null,
+  batches: id === "odile" ? 1 : 0,
   events: [],
   appearance: null,
   notifications: structuredClone(firstNotifications),

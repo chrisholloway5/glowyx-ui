@@ -45,6 +45,13 @@ function dropLinks(data: Database, person: Person, address: string): void {
   );
 }
 
+/** Ten new ones. Those before are worth nothing any more, also when the second step was off in between. */
+function newCodes(person: Person): Promise<string[]> {
+  person.batches += 1;
+  person.codes = { batch: person.batches, used: [] };
+  return recoveryCodesOf(person.id, person.batches);
+}
+
 export const accountService = served<AccountService>({
   profile: async (data, _, caller) => {
     const { person, place } = await present(data, caller);
@@ -283,10 +290,10 @@ export const accountService = served<AccountService>({
     person.appStep = step;
     person.apps += 1;
     person.app = person.apps;
-    person.codes = { batch: (person.codes?.batch ?? 0) + 1, used: [] };
+    const codes = await newCodes(person);
     remember(person, "Second step turned on");
     tell(data, person, "second-step-on");
-    return { codes: await recoveryCodesOf(person.id, person.codes.batch) };
+    return { codes };
   },
 
   endSecondStep: async (data, _, caller) => {
@@ -305,9 +312,9 @@ export const accountService = served<AccountService>({
     proven(now);
     const { person } = now;
     if (person.app === null) throw new Refused({ message: "Set up a second step first." });
-    person.codes = { batch: (person.codes?.batch ?? 0) + 1, used: [] };
+    const codes = await newCodes(person);
     remember(person, "New recovery codes made");
     tell(data, person, "recovery-codes");
-    return { codes: await recoveryCodesOf(person.id, person.codes.batch) };
+    return { codes };
   },
 });

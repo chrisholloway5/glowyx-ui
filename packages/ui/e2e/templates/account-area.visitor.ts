@@ -109,6 +109,12 @@ export class Visitor {
     return app.code;
   }
 
+  /** What the app shows for the key that they are just setting up. */
+  async nextCode(): Promise<string> {
+    const { nextApp } = await this.desk<{ nextApp: { code: string } | null }>("look");
+    return nextApp?.code ?? "";
+  }
+
   /** The newest mail to somebody, with the secret in it. */
   async mailTo(to: string, kind?: string): Promise<Mail> {
     const { mails } = await this.desk<{ mails: Mail[] }>("look");
