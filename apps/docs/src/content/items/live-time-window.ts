@@ -15,7 +15,7 @@ const ownProps: PropDocs<LiveTimeWindowOwnProps> = {
     description: "The stretch at first.",
   },
   onValueChange: {
-    type: '(value: TimeWindow, details: { reason: "choose" | "step" | "zoom" | "type" | "now" }) => void',
+    type: '(value: TimeWindow, details: { reason: "choose" | "step" | "zoom" | "type" | "now" | "hold" }) => void',
     description: "Runs with the new stretch and what was done.",
   },
   choices: {
@@ -25,7 +25,7 @@ const ownProps: PropDocs<LiveTimeWindowOwnProps> = {
   },
   min: { type: "number", default: "60", description: "The shortest stretch, in seconds." },
   max: { type: "number", description: "The longest stretch, in seconds." },
-  earliest: { type: "number | Date", description: "Nothing before this is shown." },
+  earliest: { type: "number | Date", description: "A held window begins no earlier than this." },
   size: { type: '"sm" | "md" | "lg"', default: '"md"', description: "32, 40 or 44px high." },
   variant: {
     type: '"outline" | "ghost"',
@@ -41,7 +41,10 @@ const ownProps: PropDocs<LiveTimeWindowOwnProps> = {
     type: "string",
     description: "The zone of the times and of what is typed. Default: the visitor's.",
   },
-  now: { type: "string | number | Date", description: "The time on the server, for its HTML." },
+  now: {
+    type: "string | number | Date",
+    description: "The time on the server, for its HTML. After that the reader's own clock counts.",
+  },
   labels: {
     type: "Partial<LiveTimeWindowLabels>",
     description: "Its words, and the words it reads in the field, for another language.",
@@ -76,9 +79,14 @@ export default {
       text: "`useTimeWindow(value)` gives `from`, `to` and `live`, and moves a live window on every second, or every `step` milliseconds. It is the same object while nothing moved, so a chart isn't drawn for nothing. Before the page is hydrated, without `now`, a live window ends at 0.",
     },
     {
+      id: "clocks",
+      title: "Whose clock counts",
+      text: "A live window ends at the time the reader's own clock shows, which may be minutes off. To load the newest figures send `last` to your server and let it count back from its own time. Both ends are written in `timeZone`, with its name in the popover, and also on the button when the clocks change between them.",
+    },
+    {
       id: "typing",
       title: "What can be typed",
-      text: "A length, such as `last 90 min` or `2h`, and two times of day, such as `14:00 to 14:30`, read in `timeZone`. Times that would lie ahead are yesterday's, and an end before the start is on the next day. For another language pass `lastWords`, `toWords` and `fromWords` in `labels`.",
+      text: "A length, such as `last 90 min` or `2h`, and two times of day, such as `14:00 to 14:30`, read in `timeZone`. Times that would lie ahead are yesterday's, and an end before the start is on the next day. Times before `earliest` can't be shown. For another language pass `lastWords`, `toWords` and `fromWords` in `labels`.",
     },
   ],
   props: [
@@ -100,12 +108,12 @@ export default {
     { keys: "Enter or Space", action: "Steps, or opens the lengths and the field." },
     {
       keys: "Alt + Left / Right",
-      action: "Back and on. The two change places from right to left.",
+      action: "Back and on, except in the field. The two change places from right to left.",
     },
     { keys: "Enter in the field", action: "Shows what was typed." },
     { keys: "Escape", action: "Closes the popover." },
   ],
   accessibility:
-    "A group named Time shown with Back, the stretch as a button and On, which can't be used while it is live. Live is a word beside the dot. The popover holds the lengths, a named field and both ends. What can't be read is said as an alert.",
+    "A group named Time shown with Back, the stretch as a button and On, which can't be used while it is live. Live is a word beside the dot. The popover holds the lengths, a button that holds the window still, a named field and both ends. What a step, a zoom, Hold still or Now shows is said, and what can't be read is an alert. A live window that moves on is never said.",
   motion: "Nothing moves by itself: a live window changes its ends, not its looks.",
 } as const satisfies Item;

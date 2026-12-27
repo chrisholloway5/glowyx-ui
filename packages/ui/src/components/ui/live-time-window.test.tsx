@@ -10,6 +10,7 @@ import { LiveTimeWindow, type TimeWindow, useTimeWindow } from "./live-time-wind
 const now = Date.parse("2026-12-24T15:00:00Z");
 const hour = 3_600_000;
 const at = (time: string) => Date.parse(time);
+const held = (from: string, to: string) => ({ from: at(from), to: at(to) });
 
 beforeEach(() => {
   vi.useFakeTimers({ now });
@@ -77,7 +78,6 @@ describe("LiveTimeWindow", () => {
     toWords: ["bis"],
     fromWords: ["von"],
   };
-  const held = (from: string, to: string) => ({ from: at(from), to: at(to) });
   it.each<[string, string, TimeWindow]>([
     ["en-US", "last 90 min", { last: 5400 }],
     ["en-US", "2h", { last: 7200 }],
@@ -222,6 +222,145 @@ describe("LiveTimeWindow", () => {
     fireEvent.click(trigger());
     await screen.findByRole("textbox");
     await expectNoA11yViolations(document.body);
+  });
+});
+
+describe("the clock", () => {
+  const last = (heard: ReturnType<typeof vi.fn>) =>
+    heard.mock.lastCall?.[0] as { from: number; to: number };
+  const said = () =>
+    [...document.querySelectorAll("[role=status]")].map((node) => node.textContent).join("");
+  const type = async (text: string) => {
+    await openIt();
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: text } });
+    await press("Show");
+  };
+
+  it("counts from the time it is, not from the one the server gave", async () => {
+    const onValueChange = vi.fn();
+    render(<Sample now={now} onValueChange={onValueChange} />);
+    await passTime(hour, 60_000);
+    await press("Back");
+    expect(last(onValueChange).to).toBeGreaterThanOrEqual(now + hour - 900_000);
+    await type("15:10 to 15:40");
+    expect(last(onValueChange).from).toBe(at("2026-12-24T15:10Z"));
+  });
+
+  it("goes live again with the present, not with the moment it was held", async () => {
+    const heard: { from: number; to: number }[] = [];
+    const { rerender } = renderHook((value: TimeWindow) => heard.push(useTimeWindow(value)), {
+      initialProps: { last: 60 } as TimeWindow,
+    });
+    rerender({ from: 1, to: 2 });
+    await passTime(hour, 60_000);
+    heard.length = 0;
+    rerender({ last: 60 });
+    expect(Math.min(...heard.map(({ to }) => to))).toBeGreaterThanOrEqual(now + hour - 60_000);
+  });
+
+  it("names the zone at both ends where the clocks change between them", () => {
+    const value = { from: at("2026-10-25T00:30Z"), to: at("2026-10-25T01:30Z") };
+    render(<Sample timeZone="Europe/Berlin" value={value} />);
+    expect(trigger().textContent).toMatch(/2:30.*GMT\+2.*2:30.*GMT\+1/);
+  });
+
+  it("writes the year of another year, and seconds of a short stretch", () => {
+    const { rerender } = render(<Sample value={held("2024-10-25T00:30Z", "2024-10-25T01:30Z")} />);
+    expect(trigger()).toHaveTextContent("2024");
+    rerender(<Sample value={held("2026-12-24T10:00:05Z", "2026-12-24T10:00:50Z")} />);
+    expect(trigger()).not.toHaveTextContent("2026");
+    expect(trigger().textContent).toMatch(/10:00:05.*10:00:50/);
+  });
+
+  it("names the zone beside the ends", async () => {
+    render(<Sample timeZone="Asia/Tokyo" />);
+    await openIt();
+    expect(document.querySelector("[data-slot=live-time-window-ends]")).toHaveTextContent("GMT+9");
+  });
+
+  it.each([
+    ["02:30 to 03:00", "2026-03-29T01:00Z", "2026-03-29T01:30Z"],
+    ["01:30 to 03:30", "2026-03-29T00:30Z", "2026-03-29T01:30Z"],
+  ])("reads %s in the night of the change to summer time", async (text, from, to) => {
+    vi.setSystemTime(at("2026-03-29T12:00Z"));
+    const onValueChange = vi.fn();
+    render(<Sample timeZone="Europe/Berlin" onValueChange={onValueChange} />);
+    await type(text);
+    expect(onValueChange).toHaveBeenLastCalledWith(held(from, to), { reason: "type" });
+  });
+
+  it("holds still where it is, and says so", async () => {
+    const onValueChange = vi.fn();
+    render(<Sample onValueChange={onValueChange} />);
+    await openIt();
+    const time = Date.now();
+    await press("Hold still");
+    expect(onValueChange).toHaveBeenLastCalledWith(
+      { from: time - 900_000, to: time },
+      { reason: "hold" },
+    );
+    await passTime(600);
+    expect(said()).toMatch(/2:45.*3:00/);
+    // The button in its place goes live again.
+    await press("Now");
+    expect(onValueChange).toHaveBeenLastCalledWith({ last: 900 }, { reason: "now" });
+  });
+
+  it("says what a step shows, and nothing of what it wasn't asked", async () => {
+    const { rerender } = render(<Sample />);
+    await press("Back");
+    await passTime(600);
+    expect(said()).toMatch(/2:30.*2:45/);
+    rerender(<Sample value={held("2026-12-24T10:00Z", "2026-12-24T11:00Z")} />);
+    await passTime(600);
+    expect(said()).not.toContain("10:00");
+  });
+
+  it("leaves Alt and the arrows to the field", async () => {
+    const onValueChange = vi.fn();
+    render(<Sample onValueChange={onValueChange} />);
+    await openIt();
+    const field = screen.getByRole("textbox");
+    expect(fireEvent.keyDown(field, { key: "ArrowLeft", altKey: true })).toBe(true);
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it("closes when it is taken out of use", async () => {
+    const { rerender } = render(<Sample />);
+    await openIt();
+    rerender(<Sample disabled />);
+    await passTime(300);
+    expect(screen.queryByRole("textbox")).toBeNull();
+  });
+
+  it("cuts typed times at the earliest moment, and refuses those before it", async () => {
+    const onValueChange = vi.fn();
+    render(<Sample onValueChange={onValueChange} earliest={now - 2 * hour} />);
+    await type("10:00 to 11:00");
+    expect(onValueChange).not.toHaveBeenCalled();
+    expect(screen.getByRole("alert")).toBeInTheDocument();
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "10:00 to 14:00" } });
+    await press("Show");
+    expect(onValueChange).toHaveBeenLastCalledWith(held("2026-12-24T13:00Z", "2026-12-24T14:00Z"), {
+      reason: "type",
+    });
+  });
+
+  it("enlarges a held stretch around its middle, and never into what is to come", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <Sample
+        onValueChange={onValueChange}
+        defaultValue={held("2026-12-24T10:00Z", "2026-12-24T12:00Z")}
+      />,
+    );
+    await openIt();
+    await press("Twice as long");
+    expect(last(onValueChange)).toEqual(held("2026-12-24T09:00Z", "2026-12-24T13:00Z"));
+    await press("Twice as long");
+    const wide = last(onValueChange);
+    expect(wide.to).toBe(at("2026-12-24T15:00Z"));
+    expect(wide.to - wide.from).toBe(8 * hour);
   });
 });
 

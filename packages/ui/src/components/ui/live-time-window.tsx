@@ -8,16 +8,24 @@ import {
   forwardRef,
   type KeyboardEvent,
   useCallback,
+  useEffect,
   useId,
   useMemo,
+  useRef,
   useState,
 } from "react";
+import { useAnnounce } from "../../hooks/use-announce.js";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
 import { useDateSettings } from "../../hooks/use-date-settings.js";
 import { useNow } from "../../hooks/use-now.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { formatDuration } from "../../lib/duration-format.js";
-import { readLength, readTimes } from "../../lib/live-time-window-text.js";
+import {
+  momentFormat,
+  readLength,
+  readTimes,
+  writeWindow,
+} from "../../lib/live-time-window-text.js";
 import { epochOf, type InstantLike } from "../../lib/time-zone.js";
 import { Button } from "./button.js";
 import { Input } from "./input.js";
@@ -28,7 +36,7 @@ export type TimeWindow = { last: number } | { from: number; to: number };
 
 export interface LiveTimeWindowChangeDetails {
   /** What was done. */
-  reason: "choose" | "step" | "zoom" | "type" | "now";
+  reason: "choose" | "step" | "zoom" | "type" | "now" | "hold";
 }
 
 export interface UseTimeWindowOptions {
@@ -48,7 +56,8 @@ export function useTimeWindow(
 ): { from: number; to: number; live: boolean } {
   const live = "last" in value;
   const rhythm = useCallback((time: number) => step - (time % step), [step]);
-  const time = useNow({ every: rhythm, now, paused: !live });
+  // It goes on while the window is held, or it would go live with the time of when it was held.
+  const time = useNow({ every: live ? rhythm : "minute", now });
   const to = "last" in value ? (time === null ? 0 : time - (time % step)) : value.to;
   const from = "last" in value ? to - value.last * 1000 : value.from;
   return useMemo(() => ({ from, to, live }), [from, to, live]);
@@ -71,6 +80,8 @@ export interface LiveTimeWindowLabels {
   wider: string;
   /** Goes live again. Default "Now". */
   now: string;
+  /** In its place while it is live: keeps the window where it is. Default "Hold still". */
+  hold: string;
   /** Names the list of lengths. Default "Lengths". */
   choices: string;
   /** Names the field. Default "Type a time". */
@@ -100,6 +111,7 @@ const words: LiveTimeWindowLabels = {
   narrower: "Half as long",
   wider: "Twice as long",
   now: "Now",
+  hold: "Hold still",
   choices: "Lengths",
   field: "Type a time",
   show: "Show",
@@ -124,7 +136,7 @@ export interface LiveTimeWindowOwnProps {
   min?: number | undefined;
   /** The longest one, in seconds. Default: none. */
   max?: number | undefined;
-  /** Nothing before this is shown. Default: none. */
+  /** A held window begins no earlier than this. Default: none. */
   earliest?: number | Date | undefined;
   /** The height of the buttons. Default `"md"`. */
   size?: "sm" | "md" | "lg" | undefined;
@@ -136,7 +148,7 @@ export interface LiveTimeWindowOwnProps {
   locale?: Intl.LocalesArgument | undefined;
   /** The zone of the times, and of what is typed. Default: the visitor's. */
   timeZone?: string | undefined;
-  /** The time on the server, for its HTML. */
+  /** The time on the server, for its HTML. After that the reader's own clock counts. */
   now?: InstantLike | undefined;
   /** Its words, for another language. */
   labels?: Partial<LiveTimeWindowLabels> | undefined;
@@ -144,11 +156,6 @@ export interface LiveTimeWindowOwnProps {
 
 export type LiveTimeWindowProps = LiveTimeWindowOwnProps &
   Omit<PartProps<"div">, keyof LiveTimeWindowOwnProps | "children" | "defaultValue">;
-
-/** The time it is: the reader's clock, or what was given in its place. Only for events. */
-function timeNow(given: InstantLike | undefined): number {
-  return given === undefined ? Date.now() : epochOf(given);
-}
 
 const iconSizes = { sm: "icon-sm", md: "icon", lg: "icon-lg" } as const;
 
@@ -185,22 +192,26 @@ export const LiveTimeWindow = forwardRef<HTMLElement, LiveTimeWindowProps>(funct
   });
   const { locale, timeZone: zone } = useDateSettings({ locale: ownLocale, timeZone: zoneProp });
   const { from, to, live } = useTimeWindow(value, { step: 60_000, now: serverNow });
+  const now = useNow({ now: serverNow });
   const [open, setOpen] = useState(false);
   const [typed, setTyped] = useState("");
   const [wrong, setWrong] = useState(false);
   const first = earliest === undefined ? Number.NEGATIVE_INFINITY : epochOf(earliest);
 
-  const clock = () => timeNow(serverNow);
   /** Where the window is at this moment, to the millisecond. */
   const bounds = () => {
     if (!("last" in value)) return value;
-    const end = clock();
+    const end = Date.now();
     return { from: end - value.last * 1000, to: end };
   };
   const span = "last" in value ? value.last : Math.round((value.to - value.from) / 1000);
   const fit = (seconds: number) => Math.min(Math.max(seconds, min), max);
-  const set = (next: TimeWindow, reason: LiveTimeWindowChangeDetails["reason"]) =>
+  const asked = useRef(false);
+  const set = (next: TimeWindow, reason: LiveTimeWindowChangeDetails["reason"]) => {
+    // After the other two the focus goes back to the button that shows it.
+    asked.current = reason !== "choose" && reason !== "type";
     setValue(next, { reason });
+  };
 
   /** A held stretch of so many milliseconds that ends at `end`, and begins no earlier than allowed. */
   const held = (end: number, length: number) => {
@@ -212,23 +223,24 @@ export const LiveTimeWindow = forwardRef<HTMLElement, LiveTimeWindowProps>(funct
   const canOn = !disabled && !live;
   const back = () => {
     if (!canBack) return;
-    const now = bounds();
-    set(held(now.from, now.to - now.from), "step");
+    const shown = bounds();
+    set(held(shown.from, shown.to - shown.from), "step");
   };
   const on = () => {
     if (!canOn) return;
-    const now = bounds();
-    const length = now.to - now.from;
+    const shown = bounds();
+    const length = shown.to - shown.from;
     // At the present it goes live again. Some seconds have passed since it was stepped back from there.
-    if (now.to + length >= clock() - Math.min(60_000, length / 2)) set({ last: span }, "step");
-    else set({ from: now.to, to: now.to + length }, "step");
+    if (shown.to + length >= Date.now() - Math.min(60_000, length / 2)) set({ last: span }, "step");
+    else set({ from: shown.to, to: shown.to + length }, "step");
   };
   const zoom = (factor: number) => {
     const length = fit(Math.round(span * factor));
     if ("last" in value) return set({ last: length }, "zoom");
     // Around the middle, and never into what is still to come.
-    const end = Math.min((value.from + value.to) / 2 + length * 500, clock());
-    set(held(end, length * 1000), "zoom");
+    const end = Math.min((value.from + value.to) / 2 + length * 500, Date.now());
+    const next = held(end, length * 1000);
+    set({ from: next.from, to: Math.min(next.to, Date.now()) }, "zoom");
   };
 
   const submit = (event: FormEvent) => {
@@ -236,11 +248,12 @@ export const LiveTimeWindow = forwardRef<HTMLElement, LiveTimeWindowProps>(funct
     event.stopPropagation();
     const text = typed.trim().toLocaleLowerCase(locale as string | undefined);
     const length = readLength(text, labels, locale);
-    const times = length === undefined ? readTimes(text, labels, clock(), zone, locale) : undefined;
+    const times =
+      length === undefined ? readTimes(text, labels, Date.now(), zone, locale) : undefined;
     if (length !== undefined) set({ last: fit(length) }, "type");
-    else if (times) {
-      const seconds = fit((times.to - times.from) / 1000);
-      set(held(times.from + seconds * 1000, seconds * 1000), "type");
+    else if (times && times.to > first) {
+      const start = Math.max(times.from, first);
+      set({ from: start, to: start + fit((times.to - start) / 1000) * 1000 }, "type");
     } else return setWrong(true);
     setWrong(false);
     setTyped("");
@@ -252,19 +265,20 @@ export const LiveTimeWindow = forwardRef<HTMLElement, LiveTimeWindowProps>(funct
     // "Last hour", and not "Last 1 hour".
     return labels.last(length.replace(/^1\s+(?=\D*$)/, ""));
   };
-  const clockText = new Intl.DateTimeFormat(locale, {
-    timeZone: zone,
-    month: "short",
-    day: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-  let shown = "last" in value ? labels.live(lengthOf(value.last)) : "";
-  if (!("last" in value)) shown = clockText.formatRange(value.from, value.to);
+  const format = momentFormat({ from, to, now, zone, locale });
+  const shown = "last" in value ? labels.live(lengthOf(value.last)) : writeWindow(format, from, to);
+  const { announce, region } = useAnnounce({ delay: 300 });
+  // Said once it is there: the buttons keep their names, whatever is shown.
+  useEffect(() => {
+    if (asked.current) announce(shown);
+    asked.current = false;
+  }, [shown, announce]);
 
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (!event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return;
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    // In a field they go from word to word on a Mac.
+    if ((event.target as HTMLElement).tagName === "INPUT") return;
     // Else the browser would leave the page.
     event.preventDefault();
     const isRtl = getComputedStyle(event.currentTarget).direction === "rtl";
@@ -298,7 +312,7 @@ export const LiveTimeWindow = forwardRef<HTMLElement, LiveTimeWindowProps>(funct
             />
           </Button>
           <Popover
-            open={open}
+            open={open && !disabled}
             onOpenChange={(next) => {
               setOpen(next);
               setWrong(false);
@@ -380,11 +394,9 @@ export const LiveTimeWindow = forwardRef<HTMLElement, LiveTimeWindowProps>(funct
                 <Button
                   variant="outline"
                   size="sm"
-                  disabled={live}
-                  focusableWhenDisabled
-                  onClick={() => set({ last: fit(span) }, "now")}
+                  onClick={() => (live ? set(bounds(), "hold") : set({ last: fit(span) }, "now"))}
                 >
-                  {labels.now}
+                  {live ? labels.hold : labels.now}
                 </Button>
               </div>
               <form
@@ -448,7 +460,7 @@ export const LiveTimeWindow = forwardRef<HTMLElement, LiveTimeWindowProps>(funct
                       className="m-0 tabular-nums"
                       suppressHydrationWarning
                     >
-                      {clockText.format(moment as number)}
+                      {format.whole.format(moment as number)}
                     </dd>
                   </div>
                 ))}
@@ -470,6 +482,7 @@ export const LiveTimeWindow = forwardRef<HTMLElement, LiveTimeWindowProps>(funct
               className="rtl:rotate-180"
             />
           </Button>
+          {region}
         </>
       ),
     },
