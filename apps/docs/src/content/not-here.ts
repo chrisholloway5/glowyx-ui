@@ -26,10 +26,10 @@ export const notHere: readonly NotHere[] = [
     title: "Textarea",
   },
   {
-    names: ["zod", "yup", "react hook form", "formik"],
-    note: "Form needs no form library. A Field’s validate function may ask any, and FieldError shows what it says.",
-    href: "/docs/components/form/",
-    title: "Form",
+    names: ["yup", "formik", "valibot"],
+    note: "Form needs no form library. The guide shows it alone, and with Zod, React Hook Form and TanStack Form.",
+    href: "/docs/forms/",
+    title: "Forms",
   },
   {
     names: [
