@@ -39,7 +39,7 @@ testSectionContract(SettingsNotifications, {
     ...[labels.pausedText, labels.goOn, labels.wentOn, labels.notSaved, labels.you],
     ...[labels.mendAddress, labels.browserOn, labels.browserWhy, labels.browserWhyText],
     ...[labels.browserAllow, labels.browserLater, labels.browserBlocked, labels.browserHelp],
-    ...[labels.browserClose, labels.noQuiet, labels.nextDay, labels.summaryAt],
+    ...[labels.browserClose, labels.browserLost, labels.noQuiet, labels.nextDay, labels.summaryAt],
     ...[labels.noSummaryAt, labels.summaryDays, labels.noSummaryDays],
     ...[
       labels.error,
@@ -328,7 +328,8 @@ describe("this browser", () => {
     render(<SettingsNotifications />);
     const user = userEvent.setup();
     await user.click(button(labels.browserAsk));
-    expect(screen.getByText(labels.browserWhyText)).toBeInTheDocument();
+    // It is fetched with the press.
+    expect(await screen.findByText(labels.browserWhyText)).toBeInTheDocument();
     expect(button(labels.browserAllow)).toHaveFocus();
     expect(ask).not.toHaveBeenCalled();
     await user.click(button(labels.browserLater));
@@ -344,7 +345,7 @@ describe("this browser", () => {
     render(<SettingsNotifications onBrowserAllowed={onBrowserAllowed} />);
     const user = userEvent.setup();
     await user.click(button(labels.browserAsk));
-    await user.click(button(labels.browserAllow));
+    await user.click(await screen.findByRole("button", { name: labels.browserAllow }));
     expect(await screen.findByText(labels.browserOn)).toBeInTheDocument();
     expect(onBrowserAllowed).toHaveBeenCalledOnce();
     await waitFor(() =>
@@ -357,6 +358,41 @@ describe("this browser", () => {
     render(<SettingsNotifications browserState="denied" />);
     expect(screen.getByText(labels.browserBlocked)).toBeInTheDocument();
     await userEvent.setup().click(button(labels.browserHelp));
-    expect(screen.getAllByRole("listitem").length).toBeGreaterThan(1);
+    expect((await screen.findAllByRole("listitem")).length).toBeGreaterThan(1);
+  });
+
+  it("says so when the line can't be fetched, and tries again with the next press", async () => {
+    vi.doMock("./settings-notifications-prompt", () => {
+      throw new Error("offline");
+    });
+    render(<SettingsNotifications />);
+    const user = userEvent.setup();
+    await user.click(button(labels.browserAsk));
+    expect(await screen.findByText(labels.browserLost)).toBeInTheDocument();
+    expect(button(labels.browserAsk)).toHaveFocus();
+    vi.doUnmock("./settings-notifications-prompt");
+    await user.click(button(labels.browserAsk));
+    expect(await screen.findByText(labels.browserWhyText)).toBeInTheDocument();
+    expect(screen.queryByText(labels.browserLost)).toBeNull();
+  });
+
+  it("leaves the focus where somebody has gone on to meanwhile", async () => {
+    render(<SettingsNotifications />);
+    const user = userEvent.setup();
+    let answer = () => {};
+    const slow = new Promise<void>((done) => {
+      answer = done;
+    });
+    vi.doMock("./settings-notifications-prompt", async (original) => {
+      await slow;
+      return original();
+    });
+    await user.click(button(labels.browserAsk));
+    const other = tick(labels.tick("Mail", "Somebody answers my note"));
+    act(() => other.focus());
+    await act(async () => answer());
+    expect(await screen.findByText(labels.browserWhyText)).toBeInTheDocument();
+    expect(other).toHaveFocus();
+    vi.doUnmock("./settings-notifications-prompt");
   });
 });

@@ -2,7 +2,7 @@
 
 import {
   Button,
-  PermissionPrompt,
+  InlineMessage,
   type PermissionStatusName,
   SettingsPanel,
   SettingsPanelBody,
@@ -10,9 +10,11 @@ import {
   SettingsPanelHeader,
   SettingsPanelTitle,
   usePermission,
+  useSteadyPending,
 } from "glowyx-ui";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { labels as ourLabels } from "./settings-notifications-data";
+import type { PermissionPrompt } from "./settings-notifications-prompt";
 
 interface BrowserPanelProps {
   /** Shows one state, whatever the browser says. */
@@ -22,8 +24,8 @@ interface BrowserPanelProps {
   Heading: "h2";
 }
 
-/** It comes a moment after the press, once the browser has been looked at. */
-const focusFirstButton = (prompt: HTMLElement | null) => prompt?.querySelector("button")?.focus();
+/** What it says before the browser asks. Most people never press the button for it, so it comes with that. */
+const fetchPrompt = () => import("./settings-notifications-prompt");
 
 /** Says why first, and lets the browser ask then: it takes a no for good, and no page can ask again. */
 export function BrowserPanel({ state: given, onAllowed, labels, Heading }: BrowserPanelProps) {
@@ -32,6 +34,32 @@ export function BrowserPanel({ state: given, onAllowed, labels, Heading }: Brows
   const isBlocked = state === "denied" || state === "unsupported";
   const [isOpen, setIsOpen] = useState(false);
   const ask = useRef<HTMLButtonElement>(null);
+  const [Prompt, setPrompt] = useState<typeof PermissionPrompt | null>(null);
+  const [step, setStep] = useState<"rest" | "loading" | "lost">("rest");
+  const isSlow = useSteadyPending(step === "loading");
+  const isStill = useRef(true);
+  // It comes a moment after the press. Whoever has gone on to something else by then stays there.
+  const focusFirstButton = useCallback((prompt: HTMLElement | null) => {
+    if (isStill.current) prompt?.querySelector("button")?.focus();
+  }, []);
+
+  async function open() {
+    if (step === "loading") return;
+    // Safari doesn't focus what is pressed.
+    ask.current?.focus();
+    setStep("loading");
+    try {
+      const loaded = await fetchPrompt();
+      isStill.current = document.activeElement === ask.current;
+      setPrompt(() => loaded.PermissionPrompt);
+      setIsOpen(true);
+      setStep("rest");
+    } catch {
+      // As without a network. The next press tries again.
+      setStep("lost");
+    }
+  }
+
   const [closed, setClosed] = useState(0);
   // What was pressed has gone. This button is back in its place, or after a yes only the title is left.
   const isOn = state === "granted";
@@ -60,8 +88,8 @@ export function BrowserPanel({ state: given, onAllowed, labels, Heading }: Brows
       </SettingsPanelHeader>
       {state !== "granted" && (
         <SettingsPanelBody>
-          {isOpen ? (
-            <PermissionPrompt
+          {isOpen && Prompt ? (
+            <Prompt
               ref={focusFirstButton}
               variant="inline"
               permission="notifications"
@@ -90,12 +118,18 @@ export function BrowserPanel({ state: given, onAllowed, labels, Heading }: Brows
               ref={ask}
               variant="outline"
               size="sm"
-              onClick={() => setIsOpen(true)}
+              loading={isSlow}
+              // Whoever is about to press finds it there.
+              onPointerEnter={() => fetchPrompt().catch(() => {})}
+              onClick={open}
               className="wrap-anywhere h-auto min-h-8 max-w-full self-start whitespace-normal"
             >
               {isBlocked ? labels.browserHelp : labels.browserAsk}
             </Button>
           )}
+          <InlineMessage size="md" tone="error" toneLabel={labels.error} live="polite">
+            {step === "lost" && labels.browserLost}
+          </InlineMessage>
         </SettingsPanelBody>
       )}
     </SettingsPanel>

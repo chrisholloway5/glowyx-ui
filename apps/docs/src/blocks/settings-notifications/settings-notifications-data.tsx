@@ -181,6 +181,7 @@ export const labels = {
   browserBlocked: "Your browser doesn’t let us do that at the moment.",
   browserHelp: "What to do",
   browserClose: "Close",
+  browserLost: "That couldn’t be loaded. Try again.",
 
   times: "Quiet hours and summary",
   timesText: "What comes in quiet hours waits in the app, without a sound.",
