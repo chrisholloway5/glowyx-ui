@@ -12,6 +12,7 @@ const members = Array.from({ length: 600 }, (_, i) => ({
 export default function MissingDataChartBasic() {
   return (
     <MissingDataChart
+      className="w-full max-w-xl"
       rows={members}
       columns={[
         { id: "name", label: "Name" },

@@ -14,6 +14,7 @@ const readings = Array.from({ length: 2000 }, (_, i) => {
 export default function MissingDataChartTogether() {
   return (
     <MissingDataChart
+      className="w-full max-w-xl"
       rows={readings}
       columns={[
         { id: "wind", label: "Wind" },

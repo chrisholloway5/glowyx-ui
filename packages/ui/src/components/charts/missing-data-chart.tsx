@@ -38,7 +38,7 @@ export interface MissingDataChartLabels {
   share: string;
   /** The name of the list of columns. Default "Columns". */
   columns: string;
-  /** What a column says as a button. Default "Phone: 214 missing, 2.1%". */
+  /** What a column says as a button. Default "Phone: 2.1%, 214 missing". */
   item: (name: string, count: string, share: string) => string;
   /** The heading of the pairs. Default "Missing together". */
   together: string;
@@ -87,7 +87,8 @@ const english: MissingDataChartLabels = {
   missing: "Missing",
   share: "Share",
   columns: "Columns",
-  item: (name, count, share) => `${name}: ${count} missing, ${share}`,
+  // The name and the share first, as they are written on the button: a voice asks for what it sees.
+  item: (name, count, share) => `${name}: ${share}, ${count} missing`,
   together: "Missing together",
   pair: (first, second, rows, text) =>
     `${first} and ${second} are missing together in ${text} ${rowsWord(rows)}.`,
@@ -225,6 +226,7 @@ const Chart = forwardRef<HTMLElement, Erased>(function MissingDataChart(
                 onPointerEnter={() => setPointed(id)}
               >
                 <rect
+                  data-slot="missing-data-chart-hit"
                   x={place * wide}
                   y={0}
                   width={wide}
@@ -312,7 +314,7 @@ const Chart = forwardRef<HTMLElement, Erased>(function MissingDataChart(
               >
                 <bdi data-slot="missing-data-chart-name" className="min-w-0 wrap-anywhere">
                   {name}
-                </bdi>
+                </bdi>{" "}
                 <span data-slot="missing-data-chart-share" className="shrink-0 tabular-nums">
                   <bdi data-slot="missing-data-chart-share-text">{shareOf(column.missing)}</bdi>
                 </span>

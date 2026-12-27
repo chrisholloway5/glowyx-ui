@@ -110,7 +110,7 @@ const holes = (column: string) =>
 describe("MissingDataChart", () => {
   it("writes each column with its holes and share, and what is missing together", () => {
     render(chart());
-    expect(items()[1]).toHaveAccessibleName("Phone: 2 missing, 50%");
+    expect(items()[1]).toHaveAccessibleName("Phone: 50%, 2 missing");
     expect(screen.getByRole("row", { name: "Age 1 25%" })).toBeInTheDocument();
     expect(pairs()[0]).toBe("Phone and Mail are missing together in 2 rows.");
     expect(pairs()[1]).toBe("Phone and News are missing together in 1 row.");
