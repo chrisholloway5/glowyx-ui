@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, StrictMode } from "react";
 import { hydrateRoot } from "react-dom/client";
@@ -80,6 +80,17 @@ describe("CompanyLookup", () => {
     expect(option).toHaveTextContent("can't be chosen");
     await userEvent.click(option);
     expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it("stays open at the Escape that only takes back a composed word", async () => {
+    render(<CompanyLookup {...shared} defaultValue={hamburg} />);
+    await userEvent.click(screen.getByRole("button", { name: "Change" }));
+    fireEvent.keyDown(input(), { key: "Escape", isComposing: true });
+    // Safari tells it by the number of the key alone.
+    fireEvent.keyDown(input(), { key: "Escape", keyCode: 229 });
+    expect(input()).toHaveFocus();
+    fireEvent.keyDown(input(), { key: "Escape", keyCode: 27 });
+    expect(card()).toHaveTextContent("Hamburg");
   });
 
   it("gives back the old one with Escape after Change", async () => {

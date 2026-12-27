@@ -450,6 +450,8 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
           onKeyDown={(event) => {
             onKeyDown?.(event);
             if (event.key !== "Escape" || !editing || event.defaultPrevented) return;
+            // This one takes back a composed word. Safari tells it by 229 only.
+            if (event.nativeEvent.isComposing || event.keyCode === 229) return;
             event.preventDefault();
             event.stopPropagation();
             setOpen(false);
