@@ -336,6 +336,10 @@ describe("marking", () => {
     expect(marked()).toEqual(["01", "11", "21"]);
     await user.keyboard("{Control>}a{/Control}");
     expect(marked()).toHaveLength(9);
+    await user.keyboard("{ArrowUp}{ArrowDown}");
+    // On a keyboard with other letters the place of the key counts.
+    fireEvent.keyDown(cell("21"), { key: "ф", code: "KeyA", ctrlKey: true });
+    expect(marked()).toHaveLength(9);
     // From where somebody is to the end.
     await user.keyboard("{ArrowUp}{Control>}{Shift>}{ArrowRight}{ArrowDown}{/Shift}{/Control}");
     expect(marked()).toEqual(["11", "12", "21", "22"]);

@@ -13,6 +13,7 @@ import {
 } from "react";
 import { rangeBetween } from "../lib/cell-range.js";
 import { isApple } from "../lib/hotkey.js";
+import { letterOf } from "../lib/key-letter.js";
 import { tabbableIn } from "../lib/tabbable.js";
 import { useControllableState } from "./use-controllable-state.js";
 import { useIsomorphicLayoutEffect } from "./use-isomorphic-layout-effect.js";
@@ -474,7 +475,7 @@ export function useGridCells(options: UseGridCellsOptions): UseGridCellsReturn {
     }
 
     if (selection === "range" && rowCount > 0) {
-      const isAll = control && !shiftKey && key.toLowerCase() === "a";
+      const isAll = control && !shiftKey && letterOf(event) === "a";
       const isColumn = key === " " && event.ctrlKey && !shiftKey;
       const isRow = key === " " && shiftKey && !control && row >= 0;
       if (isAll || isColumn || isRow) {

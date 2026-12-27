@@ -8,6 +8,7 @@ import {
   type GridPlace,
   isSameValue,
 } from "../lib/data-grid-store.js";
+import { letterOf } from "../lib/key-letter.js";
 import { useStableCallback } from "./use-stable-callback.js";
 
 /** The words of a grid's history. Numbers come as text, written for the reader's language. */
@@ -61,10 +62,6 @@ interface Taken {
   step: Step;
   back?: Step | undefined;
 }
-
-/** The letter of a key, also on a keyboard with other letters. */
-const letterOf = ({ key, code }: { key: string; code: string }) =>
-  /^[a-z]$/i.test(key) ? key.toLowerCase() : code.replace("Key", "").toLowerCase();
 
 /**
  * A way back for a Data Grid: each deed is one step, however many cells it changed. A cell that somebody else has

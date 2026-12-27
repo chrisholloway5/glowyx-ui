@@ -14,6 +14,7 @@ import {
   readBlock,
   writeBlock,
 } from "../../lib/grid-block.js";
+import { letterOf } from "../../lib/key-letter.js";
 import type { DataColumn } from "../../lib/table-model.js";
 import { PastePreview, type PastePreviewLabels } from "./data-grid-paste-preview.js";
 
@@ -297,9 +298,9 @@ export function useGridClipboard<Row>(
       id: "clipboard",
       attach,
       onKeyDown(event) {
-        const { key, ctrlKey, metaKey, altKey, shiftKey } = event;
+        const { ctrlKey, metaKey, altKey, shiftKey } = event;
         if (!canFill || !(ctrlKey || metaKey) || altKey || shiftKey) return;
-        const letter = key.toLowerCase();
+        const letter = letterOf(event);
         if (letter !== "d" && letter !== "r") return;
         // Nothing can be filled in a sheet to read, and the keys stay the browser's.
         if (event.currentTarget.getAttribute("aria-readonly") === "true") return;

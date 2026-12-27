@@ -528,7 +528,12 @@ describe("filling", () => {
     await user.keyboard("{Control>}r{/Control}");
     expect(values("price", "stock")[3]).toEqual([10, 10]);
     mark(["b", "due"]);
-    await user.keyboard("{Meta>}d{/Meta}");
+    // On a keyboard with other letters the place of the key counts.
+    fireEvent.keyDown(document.activeElement as Element, {
+      key: "в",
+      code: "KeyD",
+      metaKey: true,
+    });
     expect(rowsNow[1]?.due).toBe("2026-12-30");
     // Nothing stands above the first row.
     asked.mockClear();
