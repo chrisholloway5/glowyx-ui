@@ -17,3 +17,16 @@ export function Page() {
     </>
   );
 }
+
+/** Each is marked at once. */
+export function Several() {
+  const [seen, setSeen] = useState<string[]>([]);
+  const alarms = ["0", "1", "2", "3"].map((id) => ({
+    id,
+    title: `Alarm ${id}`,
+    severity: "high" as const,
+    since: Number(id),
+    seenBy: seen.includes(id) ? "Ana" : undefined,
+  }));
+  return <AlarmStrip alarms={alarms} onSeen={(ids) => setSeen([...seen, ...ids])} now={60_000} />;
+}

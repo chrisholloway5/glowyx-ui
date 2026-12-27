@@ -23,7 +23,8 @@ const rows0: PropDocs<AlarmStripOwnProps> = {
   },
   onAlarm: {
     type: "(alarm) => void",
-    description: "Called once for each new one, to play a sound of your own.",
+    description:
+      "Called once for each new one, to play a sound of your own. One that comes back within ten minutes is counted instead.",
   },
   showCalm: { type: "boolean", description: "Says that there are no alarms, in place of nothing." },
   updatedAt: { type: "string | number | Date", description: "When the data were last fetched." },
@@ -130,5 +131,5 @@ export default {
     { keys: "Enter", action: "Does what the button under the focus says." },
   ],
   accessibility:
-    "A region called Alarms. A new alarm is read out at once and only once, an ended one politely. The severity is a word and a shape as well as a colour, and the order stands still while the pointer or the focus is in it.",
+    "A region called Alarms. A new alarm is read out at once and only once, an ended one politely. The severity is a word and a shape as well as a colour, and the order stands still while the pointer or the focus is in it, with a graver one named below.",
 } as const satisfies Item;

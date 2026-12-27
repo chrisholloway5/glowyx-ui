@@ -7,7 +7,16 @@ import {
   OctagonAlertIcon,
   TriangleAlertIcon,
 } from "lucide-react";
-import { type ForwardedRef, forwardRef, useEffect, useRef, useState } from "react";
+import {
+  type FocusEvent,
+  type ForwardedRef,
+  forwardRef,
+  type KeyboardEvent,
+  type MouseEvent,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useAsyncAction } from "../../hooks/use-async-action.js";
 import { useFocusHandover } from "../../hooks/use-focus-handover.js";
@@ -84,7 +93,10 @@ export interface AlarmStripOwnProps {
   keepEnded?: number | undefined;
   /** Stays at the top while the page scrolls. Default `true`. */
   sticky?: boolean | undefined;
-  /** Called once for each new unseen alarm, such as to play a sound. */
+  /**
+   * Called once for each new unseen alarm, such as to play a sound. One that comes back within ten
+   * minutes is counted, and not called again.
+   */
   onAlarm?: ((alarm: Alarm) => void) | undefined;
   /** Shows a calm line when there is none. Default `false`. */
   showCalm?: boolean | undefined;
@@ -125,6 +137,8 @@ const defaults: AlarmStripLabels = {
 
 const icons = { critical: OctagonAlertIcon, high: TriangleAlertIcon, low: CircleAlertIcon };
 const colors = { critical: "text-destructive", high: "text-warning", low: "text-info" };
+/** One that comes back within this time is the same one. */
+const AGAIN = 600_000;
 const edges = { critical: "border-destructive", high: "border-warning", low: "border-info" };
 
 /**
@@ -162,22 +176,25 @@ export const AlarmStrip = forwardRef<HTMLElement, AlarmStripProps>(function Alar
   const ended = alarms.filter(
     ({ endedAt }) => endedAt !== undefined && clock !== null && clock - at(endedAt) < keepEnded,
   );
-  // The order is held while somebody points at it or is in it.
+  // The order is held while somebody points at it or is in it, so that "Seen" is pressed for the one
+  // that was read. When that one is seen or has ended, the gravest comes up.
   const [held, setHeld] = useState<readonly string[] | null>(null);
-  let ordered = orderAlarms(active);
-  if (held) {
-    const place = (id: string) => (held.indexOf(id) + 1 || held.length + 1) - 1;
-    ordered = ordered.sort((a, b) => place(a.id) - place(b.id));
-  }
+  const natural = orderAlarms(active);
+  const gravest = natural[0];
+  const ids = natural.map(({ id }) => id);
+  const holds = held !== null && natural.some((one) => one.id === held[0] && !one.seenBy);
+  if (held && gravest && !holds && gravest.id !== held[0]) setHeld(ids);
+  const place = (id: string) => (held?.includes(id) ? held.indexOf(id) : ids.length);
+  const ordered = holds ? [...natural].sort((a, b) => place(a.id) - place(b.id)) : natural;
   const top = ordered[0] ?? ended[0];
-  const hold = () => setHeld((last) => last ?? ordered.map(({ id }) => id));
+  const waits = holds && gravest && gravest !== top ? gravest : null;
+  const hold = () => setHeld((last) => last ?? ids);
 
   const { announce, region } = useAnnounce({ delay: 100 });
   const { announce: interrupt, region: alert } = useAnnounce({
     delay: 100,
     politeness: "assertive",
   });
-  const known = useRef(new Set<string>());
   const open = useRef(new Set<string>());
   const comings = useRef(new Map<string, number[]>());
   const raised = useStableCallback((alarm: Alarm) => onAlarm?.(alarm));
@@ -186,14 +203,14 @@ export const AlarmStrip = forwardRef<HTMLElement, AlarmStripProps>(function Alar
     const fresh: Alarm[] = [];
     for (const alarm of active) {
       if (open.current.has(alarm.id)) continue;
-      const list = comings.current.get(alarm.id) ?? [];
-      comings.current.set(alarm.id, [...list.filter((one) => time - one < 600_000), time]);
-      if (!known.current.has(alarm.id) && alarm.seenBy === undefined) fresh.push(alarm);
-      known.current.add(alarm.id);
+      const list = (comings.current.get(alarm.id) ?? []).filter((one) => time - one < AGAIN);
+      comings.current.set(alarm.id, [...list, time]);
+      if (list.length === 0 && alarm.seenBy === undefined) fresh.push(alarm);
     }
     const before = open.current;
     open.current = new Set(active.map(({ id }) => id));
-    for (const alarm of ended) if (before.has(alarm.id)) announce(say.fine(alarm.title));
+    const over = ended.filter(({ id }) => before.has(id));
+    if (over.length) announce(over.map(({ title }) => say.fine(title)).join(". "));
     for (const alarm of fresh) raised(alarm);
     const first = orderAlarms(fresh)[0];
     if (!first) return;
@@ -204,38 +221,45 @@ export const AlarmStrip = forwardRef<HTMLElement, AlarmStripProps>(function Alar
     );
   });
 
+  const [asked, setAsked] = useState<string | null>(null);
   const action = useAsyncAction(async (_, id: string) => {
-    setHeld(null);
+    setAsked(id);
     await onSeen?.([id]);
   });
+  // What had the focus may be any of them.
   useFocusHandover(
     root,
-    `${top?.id} ${top?.seenBy}`,
-    () => root.current?.querySelector<HTMLElement>("[data-seen]") ?? root.current,
+    ordered.map(({ id, seenBy }) => `${id} ${seenBy}`).join(),
+    () => root.current,
   );
 
-  const times = top ? (comings.current.get(top.id)?.length ?? 0) : 0;
+  const times = ((top && comings.current.get(top.id)) ?? []).filter(
+    (one) => clock !== null && clock - one < AGAIN,
+  ).length;
   const old = clock !== null && updatedAt !== undefined ? clock - at(updatedAt) : 0;
   const stale = old > staleAfter;
   const calm = top === undefined || top.endedAt !== undefined || top.seenBy !== undefined;
   const Icon = top ? (top.endedAt !== undefined ? CircleCheckIcon : icons[top.severity]) : null;
 
-  const title = (alarm: Alarm) =>
-    alarm.href || onOpen ? (
-      <a
-        data-slot="alarm-strip-title"
-        className="underline underline-offset-4"
-        href={alarm.href ?? "#"}
-        onClick={(event) => {
-          if (!alarm.href) event.preventDefault();
-          onOpen?.(alarm.id);
-        }}
-      >
-        <bdi>{alarm.title}</bdi>
+  const title = (alarm: Alarm) => {
+    const text = <bdi>{alarm.title}</bdi>;
+    if (!alarm.href && !onOpen) return text;
+    const same = {
+      "data-slot": "alarm-strip-title",
+      className:
+        "rounded-sm text-start underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
+      onClick: () => onOpen?.(alarm.id),
+    };
+    return alarm.href ? (
+      <a {...same} href={alarm.href}>
+        {text}
       </a>
     ) : (
-      <bdi>{alarm.title}</bdi>
+      <button {...same} type="button">
+        {text}
+      </button>
     );
+  };
 
   const shown = top !== undefined || showCalm || stale;
   return usePart(
@@ -251,13 +275,6 @@ export const AlarmStrip = forwardRef<HTMLElement, AlarmStripProps>(function Alar
     ),
     {
       ...props,
-      role: "region",
-      "aria-label": say.region,
-      tabIndex: -1,
-      onPointerEnter: hold,
-      onPointerLeave: () => !root.current?.contains(document.activeElement) && setHeld(null),
-      onFocus: hold,
-      onBlur: (event) => !event.currentTarget.contains(event.relatedTarget) && setHeld(null),
       children: (
         <>
           {region}
@@ -268,7 +285,7 @@ export const AlarmStrip = forwardRef<HTMLElement, AlarmStripProps>(function Alar
               data-slot="alarm-strip-top"
               className={cn(
                 "flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2",
-                stale && "opacity-60",
+                stale && "text-muted-foreground",
               )}
             >
               <Icon
@@ -303,20 +320,27 @@ export const AlarmStrip = forwardRef<HTMLElement, AlarmStripProps>(function Alar
                   size="sm"
                   data-seen=""
                   loading={action.pending}
-                  onClick={() => action.run(top.id)}
+                  // The next one stands in its place at once. A double press or a held key is for one.
+                  onClick={(event: MouseEvent) => event.detail < 2 && action.run(top.id)}
+                  onKeyDown={(event: KeyboardEvent) => event.repeat && event.preventDefault()}
                 >
                   {say.seen}
                 </Button>
               )}
             </div>
           )}
-          {action.error != null && (
+          {waits && (
+            <span data-slot="alarm-strip-waits" className="font-medium">
+              {say.said(say.severity(waits.severity), waits.title)}
+            </span>
+          )}
+          {action.error != null && asked === top?.id && (
             <p data-slot="alarm-strip-failed" role="alert" className="m-0 text-destructive">
               {(action.error instanceof Error && action.error.message) || say.failed}
             </p>
           )}
           {stale && (
-            <span data-slot="alarm-strip-stale" suppressHydrationWarning>
+            <span data-slot="alarm-strip-stale" className="font-medium" suppressHydrationWarning>
               {say.stale(count.format(Math.floor(old / 60_000)))}
             </span>
           )}
@@ -361,6 +385,19 @@ export const AlarmStrip = forwardRef<HTMLElement, AlarmStripProps>(function Alar
       ),
     },
     ref as ForwardedRef<HTMLElement>,
-    { "data-size": size, "data-state": !top ? "calm" : calm ? "seen" : "unseen" },
+    {
+      role: "region",
+      "aria-label": say.region,
+      tabIndex: -1,
+      onPointerEnter: hold,
+      onPointerLeave: () => !root.current?.matches(":focus-within") && setHeld(null),
+      onFocus: hold,
+      onBlur: ({ relatedTarget }: FocusEvent) => {
+        const element = root.current;
+        if (!element?.contains(relatedTarget) && !element?.matches(":hover")) setHeld(null);
+      },
+      "data-size": size,
+      "data-state": !top ? "calm" : calm ? "seen" : "unseen",
+    },
   );
 });

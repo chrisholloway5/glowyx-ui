@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
-import { hydrateRoot } from "react-dom/client";
+import { createRef, useState } from "react";
+import { hydrateRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -18,6 +18,18 @@ const alarm = (id: string, part: Partial<Alarm> = {}): Alarm => ({
 const view = (alarms: Alarm[], props: Partial<AlarmStripOwnProps> = {}) => (
   <AlarmStrip alarms={alarms} locale="en-US" now="2026-05-04T10:05:00Z" {...props} />
 );
+
+/** Three, each marked at once. */
+function Three({ onSeen }: { onSeen: (ids: string[]) => void }) {
+  const [done, setDone] = useState<string[]>([]);
+  const alarms = ["1", "2", "3"].map((id) => alarm(id, done.includes(id) ? { seenBy: "Ana" } : {}));
+  return view(alarms, {
+    onSeen: (ids) => {
+      onSeen(ids);
+      setDone([...done, ...ids]);
+    },
+  });
+}
 
 describe("AlarmStrip", () => {
   afterEach(() => void vi.useRealTimers());
@@ -132,8 +144,11 @@ describe("AlarmStrip", () => {
     }
     vi.spyOn(Intl, "NumberFormat").mockImplementation(German);
     const onRecoverableError = vi.fn();
+    let root: Root | undefined;
+    // Else its clock would go on in the tests after this one.
+    onTestFinished(() => act(() => root?.unmount()));
     await act(async () => {
-      hydrateRoot(
+      root = hydrateRoot(
         container,
         <AlarmStrip alarms={Array.from({ length: 1001 }, (_, i) => alarm(String(i)))} />,
         { onRecoverableError },
@@ -187,5 +202,111 @@ describe("AlarmStrip", () => {
     rerender(view([alarm("1")]));
     await passTime(1000);
     expect(container).toHaveTextContent("2 times in 10 min");
+  });
+
+  const top = () => document.querySelector("[data-slot=alarm-strip-top]");
+  const seen = (id: string) => alarm(id, { seenBy: "Ana" });
+  const critical = (id: string) => alarm(id, { severity: "critical" });
+
+  it("lets a graver one come up as soon as the one that was held is seen", async () => {
+    const props = { onSeen: vi.fn() };
+    const { rerender } = render(view([alarm("1")], props));
+    await userEvent.click(screen.getByRole("button", { name: "Seen" }));
+    rerender(view([seen("1")], props));
+    expect(screen.getByRole("region")).toHaveFocus();
+    rerender(view([seen("1"), alarm("2")], props));
+    expect(top()).toHaveTextContent("Pump 2");
+    // And that one is held in its turn, with the graver one in sight below it.
+    rerender(view([seen("1"), alarm("2"), critical("3")], props));
+    expect(top()).toHaveTextContent("Pump 2");
+    expect(screen.getByText("Critical: Pump 3")).toBeVisible();
+    rerender(view([seen("1"), critical("3")], props));
+    expect(top()).toHaveTextContent("Pump 3");
+    expect(screen.queryByText("Critical: Pump 3")).toBeNull();
+  });
+
+  it("marks one alarm for a double press and for a held key", async () => {
+    const onSeen = vi.fn();
+    render(<Three onSeen={onSeen} />);
+    const button = screen.getByRole("button", { name: "Seen" });
+    await userEvent.dblClick(button);
+    expect(onSeen.mock.calls).toEqual([[["1"]]]);
+    expect(top()).toHaveTextContent("Pump 2");
+    expect(fireEvent.keyDown(button, { key: "Enter" })).toBe(true);
+    expect(fireEvent.keyDown(button, { key: "Enter", repeat: true })).toBe(false);
+  });
+
+  it("calls again for one that comes back after ten minutes, and forgets the old count", async () => {
+    vi.useFakeTimers({ now: new Date("2026-05-04T10:05:00Z") });
+    const onAlarm = vi.fn();
+    const live = (alarms: Alarm[]) => (
+      <AlarmStrip alarms={alarms} onAlarm={onAlarm} locale="en-US" />
+    );
+    const { container, rerender } = render(live([alarm("1")]));
+    await act(async () => {});
+    rerender(live([]));
+    rerender(live([alarm("1")]));
+    await passTime(1000, 1000);
+    expect(onAlarm).toHaveBeenCalledTimes(1);
+    expect(container).toHaveTextContent("2 times in 10 min");
+    await passTime(600_000, 60_000);
+    expect(container).not.toHaveTextContent("times in 10 min");
+    rerender(live([]));
+    rerender(live([alarm("1")]));
+    expect(onAlarm).toHaveBeenCalledTimes(2);
+  });
+
+  it("keeps the focus when an alarm further down goes from under it", async () => {
+    const props = { onOpen: () => {} };
+    const { rerender } = render(view([alarm("1"), alarm("2"), alarm("3")], props));
+    await userEvent.click(screen.getByRole("button", { name: "and 2 more" }));
+    act(() => screen.getByRole("button", { name: "Pump 3" }).focus());
+    rerender(view([alarm("1"), alarm("2")], props));
+    expect(screen.getByRole("region")).toHaveFocus();
+  });
+
+  it("has a button for what the page opens, and a link for an address", () => {
+    const onOpen = vi.fn();
+    render(view([alarm("1")], { onOpen }));
+    expect(screen.queryByRole("link")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Pump 1" }));
+    expect(onOpen).toHaveBeenCalledWith("1");
+  });
+
+  it("shows a refusal at the alarm that it was about, and at no other", async () => {
+    const props = { onSeen: () => Promise.reject(new Error("Offline")) };
+    const { rerender } = render(view([alarm("1")], props));
+    await userEvent.click(screen.getByRole("button", { name: "Seen" }));
+    expect(await screen.findByText("Offline")).toBeInTheDocument();
+    rerender(view([alarm("2")], props));
+    expect(screen.queryByText("Offline")).toBeNull();
+  });
+
+  it("says all that are fine again at once", async () => {
+    vi.useFakeTimers({ now: new Date("2026-05-04T10:05:00Z") });
+    const over = (id: string) => alarm(id, { endedAt: "2026-05-04T10:05:00Z" });
+    const { rerender } = render(view([alarm("1"), alarm("2")]));
+    rerender(view([over("1"), over("2")]));
+    await passTime(200);
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Pump 1 is fine again. Pump 2 is fine again",
+    );
+  });
+
+  it("lets the page listen too, and give it another name", () => {
+    const heard = { onFocus: vi.fn(), onBlur: vi.fn(), onPointerEnter: vi.fn() };
+    const { rerender } = render(
+      <AlarmStrip alarms={[alarm("1")]} aria-label="Hall 2" {...heard} />,
+    );
+    const strip = screen.getByRole("region", { name: "Hall 2" });
+    act(() => strip.focus());
+    fireEvent.pointerEnter(strip);
+    // Still under the pointer or in focus: the order holds until both have left.
+    rerender(<AlarmStrip alarms={[alarm("1"), critical("2")]} aria-label="Hall 2" {...heard} />);
+    fireEvent.pointerLeave(strip);
+    expect(top()).toHaveTextContent("Pump 1");
+    act(() => strip.blur());
+    expect(top()).toHaveTextContent("Pump 2");
+    for (const each of Object.values(heard)) expect(each).toHaveBeenCalledTimes(1);
   });
 });
