@@ -69,6 +69,9 @@ export const plans: readonly Plan[] = [
 
 export const planOf = (id: string) => plans.find((plan) => plan.id === id);
 
+/** What somebody has once their plan has ended. */
+export const freePlan = plans.find(({ prices }) => Number(prices.month) === 0);
+
 /** More people than this need a talk. */
 export const mostPeople = 200;
 

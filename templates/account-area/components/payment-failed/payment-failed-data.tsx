@@ -1,7 +1,7 @@
-import { planOf } from "@/content/plans";
+import { freePlan } from "@/content/plans";
 import { front, site } from "@/content/site";
 
-const free = planOf("cottage")?.name;
+const free = freePlan?.name;
 
 export interface Card {
   /** What the card is called: "Visa". */

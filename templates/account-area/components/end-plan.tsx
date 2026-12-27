@@ -2,7 +2,7 @@
 
 import { Button, formatDate, InlineMessage } from "glowyx-ui";
 import { useState } from "react";
-import { planOf } from "@/content/plans";
+import { freePlan } from "@/content/plans";
 import { inside } from "@/content/site";
 import { useFormats } from "@/lib/formats";
 import { silent, wordsOf } from "@/lib/words";
@@ -53,7 +53,7 @@ export function EndPlan() {
     );
   }
 
-  const most = planOf("cottage")?.most ?? 0;
+  const { name = "", most = 0 } = freePlan ?? {};
   const end = async () => {
     setProblem(undefined);
     setIsBusy(true);
@@ -92,7 +92,7 @@ export function EndPlan() {
             : "After that nothing is charged."}
         </li>
         <li>
-          From then on {me.place} has Cottage, which is free for {most} people and 10 keys.
+          From then on {me.place} has {name}, which is free for {most} people.
           {people > most &&
             ` You are ${people}, so nobody can take a key until ${people - most} have left.`}
         </li>

@@ -61,7 +61,7 @@ No password, code or link is kept in the browser. What stands after the `#` in t
 2. **Logo:** `components/brand.tsx`, and `app/icon.svg` for the sign in the browser's tab.
 3. **Look:** `content/look.ts` and `app/look.css`. The [theme maker](https://glowyx-ui.com/theme/) of Glowyx UI writes new ones for you. Brick, stone, brass and wood are colours in `app/globals.css`, for day and for night. The house stands in `components/house.tsx`, and what hangs beside its doors in `components/things.tsx`. `colour` in `content/site.ts` and `app/icon.svg` are changed by hand.
 4. **Roles:** `lib/rights.ts`, and their words in `components/settings-members/settings-members-data.tsx`.
-5. **Plans:** `content/plans.ts`.
+5. **Plans:** `content/plans.ts`. The one that costs nothing is what somebody has once theirs has ended. If you have none, say what comes then in `components/end-plan.tsx` and `components/payment-failed/payment-failed-data.tsx`.
 6. **Words of a page:** `components/<section>/<section>-data.tsx`.
 7. **What somebody can be told:** `components/settings-notifications/settings-notifications-data.tsx`.
 
