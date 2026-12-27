@@ -8,7 +8,9 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { compile } from "tailwindcss";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { movedSections } from "../content/moved";
+import { readRepo } from "../content/repo";
 import { shadcnFiles } from "../content/shadcn-files";
+import { OLDEST_TYPESCRIPT } from "../content/typescript";
 import { type DrawnGuide, drawnGuide, throughPostcss } from "../site/drawn-guide.test-util";
 import { EditProfile } from "../snippets/first-dialog";
 import { DialogStill } from "./dialog-still";
@@ -201,6 +203,13 @@ describe("Getting started", () => {
 
   it("names what TypeScript needs to find a path", () => {
     for (const name of ["bundler", "node16", "nodenext"]) expect(guide.text).toContain(name);
+  });
+
+  it("names the oldest TypeScript, which the package's job tries", () => {
+    expect(guide.text).toContain(`TypeScript ${OLDEST_TYPESCRIPT} or later`);
+    expect(readRepo(".github/workflows/ci.yml")).toContain(
+      "- run: node scripts/package/check-typescript.ts\n",
+    );
   });
 });
 

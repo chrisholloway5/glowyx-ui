@@ -737,7 +737,7 @@ Each of them goes through the same steps:
 - [x] Every page says which version it describes.
 - [x] A guide to forms with React Hook Form and Zod, and to sending them to a server.
 - [x] A guide to other languages: which words the components bring, and how to keep yours in one file.
-- [ ] The oldest TypeScript that works, tried and written down.
+- [x] The oldest TypeScript that works, tried and written down.
 - [ ] React 18 tried in a browser, with the keyboard and in forms.
 
 #### Before it can go out
