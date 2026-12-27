@@ -160,6 +160,25 @@ describe("useViewTime", () => {
     expect(onTime).toHaveBeenCalledTimes(3);
   });
 
+  it("keeps the page when onTime throws, as when a blocker has taken the statistics away", () => {
+    const report = vi.fn();
+    vi.stubGlobal("reportError", report);
+    const error = new Error("ours");
+    const onTime = () => {
+      throw error;
+    };
+    render(<Probe options={{ onTime }} />);
+    const el = screen.getByTestId("el");
+    act(() => triggerIntersection(el, true));
+    act(() => vi.advanceTimersByTime(1000));
+    act(() => triggerIntersection(el, false));
+    expect(report.mock.calls).toEqual([[error]]);
+    act(() => triggerIntersection(el, true));
+    act(() => vi.advanceTimersByTime(1000));
+    expect(screen.getByTestId("el")).toHaveTextContent("2");
+    vi.unstubAllGlobals();
+  });
+
   it("is 0 on a server, and touches nothing of the browser", () => {
     vi.stubGlobal("IntersectionObserver", undefined);
     try {

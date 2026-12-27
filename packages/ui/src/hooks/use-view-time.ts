@@ -55,7 +55,12 @@ export function useViewTime(
     return () => {
       clearInterval(timer);
       add();
-      tell(total.current);
+      try {
+        tell(total.current);
+      } catch (error) {
+        // A blocker may have taken the statistics away. In an effect that would take the whole page along.
+        reportError(error);
+      }
     };
   }, [isLooking, tell]);
 
