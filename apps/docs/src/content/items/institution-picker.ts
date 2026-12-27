@@ -1,5 +1,6 @@
 import type { InstitutionPickerOwnProps } from "glowyx-ui";
 import type { Item } from "../item.ts";
+import { baseUi } from "../shared/parts.ts";
 import type { PropDocs } from "../types.ts";
 
 const rows: PropDocs<InstitutionPickerOwnProps> = {
@@ -79,7 +80,11 @@ export default {
     {
       component: "InstitutionPicker",
       rows,
-      inherits: { text: "Every other prop goes to the input; className styles the root." },
+      inherits: {
+        text: "Every other prop goes to the input; className styles the root. More on the input in",
+        label: "Base UI Combobox",
+        href: baseUi("combobox"),
+      },
     },
   ],
   variants: { axes: { size: ["sm", "md", "lg"] } },

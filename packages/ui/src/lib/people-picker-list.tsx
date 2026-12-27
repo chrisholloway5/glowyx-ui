@@ -113,6 +113,9 @@ export interface PickerListProps<Item> extends InputProps {
   max?: number | undefined;
   labels: PickerListLabels;
   size?: FieldSize | undefined;
+  required?: boolean | undefined;
+  readOnly?: boolean | undefined;
+  disabled?: boolean | undefined;
   delay?: number | undefined;
   name?: string | undefined;
   form?: string | undefined;
@@ -175,8 +178,8 @@ function PickerListInner(
   const ref = useMergedRefs(forwardedRef, input);
 
   // Whatever has come, so that a chosen one keeps its name.
-  const known = useRef(new Map<string, unknown>());
-  for (const item of knownItems ?? []) known.current.set(getId(item), item);
+  const [known] = useState(() => new Map<string, unknown>());
+  for (const item of knownItems ?? []) known.set(getId(item), item);
 
   const {
     items,
@@ -192,7 +195,7 @@ function PickerListInner(
     load: async (request) => {
       try {
         const page = await load(request);
-        for (const item of page.items) known.current.set(getId(item), item);
+        for (const item of page.items) known.set(getId(item), item);
         return page;
       } catch (error) {
         if (!request.signal.aborted) (onError ?? console.error)(error);
@@ -216,7 +219,7 @@ function PickerListInner(
   const shown = isOutdated ? kept : answer;
   // Before the first answer there is nothing to arrange.
   const isUnasked = status === "idle" || (isOutdated && shown.items.length === 0);
-  const groups = isUnasked
+  const groups: readonly PickerGroup<unknown>[] = isUnasked
     ? []
     : (arrange?.(shown.items, shown.query) ?? [
         { rows: shown.items.map((item) => ({ id: getId(item), item })) },
@@ -229,7 +232,7 @@ function PickerListInner(
       // The first one counts, so that "Me" or "lately" isn't there again among the results.
       if (rows.has(row.id)) continue;
       rows.set(row.id, row);
-      known.current.set(getId(row.item), row.item);
+      known.set(getId(row.item), row.item);
       ids.push(row.id);
     }
     if (ids.length > 0) listed.push({ label: group.label, items: ids });
@@ -240,7 +243,7 @@ function PickerListInner(
   const entries: unknown[] = isGrouped ? listed : listed.flatMap((group) => group.items);
 
   const textOf = (id: unknown) => {
-    const item = known.current.get(id as string);
+    const item = known.get(id as string);
     return item === undefined ? String(id) : getText(item);
   };
 
@@ -311,7 +314,7 @@ function PickerListInner(
       refuse();
       return;
     }
-    const found = next.flatMap((id) => known.current.get(id) ?? []);
+    const found = next.flatMap((id) => known.get(id) ?? []);
     let reason: PickerReason = "choose";
     if (next.length === 0) reason = "clear";
     else if (added === undefined) reason = "remove";
@@ -442,7 +445,7 @@ function PickerListInner(
         >
           <MultiSelectField {...field}>
             {(id: string) => {
-              const own = chip?.(id, known.current.get(id));
+              const own = chip?.(id, known.get(id));
               return <MultiSelectChip media={own?.media}>{own?.text}</MultiSelectChip>;
             }}
           </MultiSelectField>

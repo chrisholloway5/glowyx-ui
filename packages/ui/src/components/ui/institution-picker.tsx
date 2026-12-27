@@ -81,7 +81,10 @@ export interface InstitutionPickerOwnProps {
 }
 
 export type InstitutionPickerProps = InstitutionPickerOwnProps &
-  Omit<ComponentPropsWithoutRef<"input">, keyof InstitutionPickerOwnProps | "children">;
+  Omit<
+    ComponentPropsWithoutRef<"input">,
+    keyof InstitutionPickerOwnProps | "children" | "multiple" | "value" | "defaultValue"
+  >;
 
 /** As many at a time as a list shows without much scrolling. */
 const PAGE = 20;

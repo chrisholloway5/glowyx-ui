@@ -58,12 +58,15 @@ type FromList = Pick<
   | "container"
   | "defaultOpen"
   | "delay"
+  | "disabled"
   | "form"
   | "name"
   | "onError"
   | "onOpenChange"
   | "open"
   | "placeholder"
+  | "readOnly"
+  | "required"
   | "size"
 >;
 

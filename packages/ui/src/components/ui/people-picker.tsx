@@ -108,12 +108,15 @@ type FromList = Pick<
   | "container"
   | "defaultOpen"
   | "delay"
+  | "disabled"
   | "form"
   | "name"
   | "onError"
   | "onOpenChange"
   | "open"
   | "placeholder"
+  | "readOnly"
+  | "required"
   | "size"
 >;
 
@@ -228,10 +231,11 @@ const Root = forwardRef(function PeoplePicker(
   const { announce, region } = useAnnounce();
 
   // Everybody who has come along, so that a chip knows about a guest and a team's people.
-  const seen = useRef(new Map<string, PickerPerson>());
+  // Not a ref: it is filled and read while drawing, and nothing is drawn again for it.
+  const [seen] = useState(() => new Map<string, PickerPerson>());
   const learn = (people: readonly PickerPerson[]) => {
     for (const person of people) {
-      seen.current.set(person.id, person);
+      seen.set(person.id, person);
       if (person.members) learn(person.members);
     }
   };
@@ -243,7 +247,7 @@ const Root = forwardRef(function PeoplePicker(
   const [opened, setOpened] = useState<ReadonlySet<string>>(new Set());
   const canOpen = (person: PickerPerson) => teams !== "whole" && person.members !== undefined;
   const toggle = (id: string, on: boolean) => {
-    const team = seen.current.get(id);
+    const team = seen.get(id);
     announce(`${team?.name}, ${on ? words.teamOpen : words.teamClosed}`);
     setOpened((before) => {
       const next = new Set(before);
@@ -270,13 +274,13 @@ const Root = forwardRef(function PeoplePicker(
   // The member of a chosen team who is chosen too is one person, and counts once.
   const teamOf = new Map<string, string>();
   for (const id of value) {
-    const team = seen.current.get(id);
+    const team = seen.get(id);
     for (const member of team?.members ?? none) {
       if (value.includes(member.id)) teamOf.set(member.id, team?.name ?? "");
     }
   }
 
-  const hasGuest = value.some((id) => seen.current.get(id)?.guest);
+  const hasGuest = value.some((id) => seen.get(id)?.guest);
   const hadGuest = useRef(hasGuest);
   useEffect(() => {
     if (hasGuest && !hadGuest.current) announce(words.guestNote);
@@ -285,14 +289,12 @@ const Root = forwardRef(function PeoplePicker(
 
   const awayOf = ({ away }: PickerPerson) =>
     away ? words.away(dayOf(typeof away === "object" ? away.until : undefined, locale)) : undefined;
-  const isMe = (row: PickerRow<PickerPerson>) =>
-    row.item === self && !value.includes(row.id) && !row.level;
-  const isOwnMe = useRef(false);
-
   const arrange = (people: readonly PickerPerson[], query: string): PickerGroup<PickerPerson>[] => {
-    isOwnMe.current = query === "" && self !== undefined && !value.includes(self.id);
     if (query !== "") return [{ rows: rowsOf(people) }];
-    const me = isOwnMe.current && self ? [{ rows: rowsOf([self]) }] : [];
+    const me =
+      self && !value.includes(self.id)
+        ? [{ rows: rowsOf([self]).map((row) => (row.level ? row : { ...row, me: true })) }]
+        : [];
     if (recent.length === 0) return [...me, { rows: rowsOf(people) }];
     return [
       ...me,
@@ -300,7 +302,7 @@ const Root = forwardRef(function PeoplePicker(
       { label: words.everyone, rows: rowsOf(people) },
     ];
   };
-  const showsMe = (row: PickerRow<PickerPerson>) => isOwnMe.current && isMe(row);
+  const showsMe = (row: PickerRow<PickerPerson> & { me?: boolean }) => row.me === true;
 
   const rowName = (row: PickerRow<PickerPerson>) => {
     const person = row.item;
@@ -369,7 +371,7 @@ const Root = forwardRef(function PeoplePicker(
       labels={{ ...words, full: () => words.full(max ?? 0) }}
       getId={getId}
       getText={getText}
-      knownItems={[...seen.current.values()]}
+      knownItems={[...seen.values()]}
       arrange={arrange}
       renderRow={renderRow}
       rowName={rowName}
@@ -381,8 +383,7 @@ const Root = forwardRef(function PeoplePicker(
         }
         const team = [...opened].find(
           (id) =>
-            id === row.id ||
-            (row.level && seen.current.get(id)?.members?.some(({ id }) => id === row.id)),
+            id === row.id || (row.level && seen.get(id)?.members?.some(({ id }) => id === row.id)),
         );
         if (team === undefined) return false;
         toggle(team, false);
@@ -394,7 +395,7 @@ const Root = forwardRef(function PeoplePicker(
         return true;
       }}
       chip={(id) => {
-        const person = seen.current.get(id);
+        const person = seen.get(id);
         if (!person) return {};
         const team = teamOf.get(id);
         return {

@@ -113,7 +113,7 @@ export interface CompanyLookupOwnProps {
 }
 
 export type CompanyLookupProps = CompanyLookupOwnProps &
-  Omit<ComponentPropsWithoutRef<"input">, keyof CompanyLookupOwnProps | "children">;
+  Omit<ComponentPropsWithoutRef<"input">, keyof CompanyLookupOwnProps | "children" | "multiple">;
 
 const sameId = (a: Company | null, b: Company | null) => a?.id === b?.id;
 const town = (company: Company) => company.address?.at(-1);

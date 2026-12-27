@@ -1,5 +1,6 @@
 import type { PeoplePickerOwnProps } from "glowyx-ui";
 import type { Item } from "../item.ts";
+import { baseUi } from "../shared/parts.ts";
 import { containerRow } from "../shared/popups.ts";
 import type { PropDocs } from "../types.ts";
 
@@ -40,6 +41,9 @@ const rows: PropDocs<PeoplePickerOwnProps> = {
   max: { type: "number", description: "How many can be chosen at most." },
   locale: { type: "string", description: "The language of the days. By default the browser's." },
   labels: { type: "Partial<PeoplePickerLabels>", description: "The words, English by default." },
+  disabled: { type: "boolean", default: "false", description: "Whether it is out of use." },
+  readOnly: { type: "boolean", default: "false", description: "Whether the choice is fixed." },
+  required: { type: "boolean", default: "false", description: "Whether something must be chosen." },
   placeholder: { type: "string", description: "What shows while nobody is chosen." },
   size: {
     type: '"sm" | "md" | "lg"',
@@ -121,7 +125,11 @@ export default {
     {
       component: "PeoplePicker",
       rows,
-      inherits: { text: "Every other prop goes to the input; className styles the field." },
+      inherits: {
+        text: "Every other prop goes to the input; className styles the field. More on the input in",
+        label: "Base UI Combobox",
+        href: baseUi("combobox"),
+      },
     },
   ],
   variants: { axes: { size: ["sm", "md", "lg"], choice: ["single", "multiple"] } },

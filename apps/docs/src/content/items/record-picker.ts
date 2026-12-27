@@ -1,5 +1,6 @@
 import type { RecordPickerOwnProps } from "glowyx-ui";
 import type { Item } from "../item.ts";
+import { baseUi } from "../shared/parts.ts";
 import { containerRow } from "../shared/popups.ts";
 import type { PropDocs } from "../types.ts";
 
@@ -59,6 +60,9 @@ const rows: PropDocs<RecordPickerOwnProps> = {
   },
   max: { type: "number", description: "How many can be joined at most." },
   labels: { type: "Partial<RecordPickerLabels>", description: "The words, English by default." },
+  disabled: { type: "boolean", default: "false", description: "Whether it is out of use." },
+  readOnly: { type: "boolean", default: "false", description: "Whether the choice is fixed." },
+  required: { type: "boolean", default: "false", description: "Whether something must be chosen." },
   placeholder: { type: "string", description: "What shows while nothing is chosen." },
   size: {
     type: '"sm" | "md" | "lg"',
@@ -132,7 +136,11 @@ export default {
     {
       component: "RecordPicker",
       rows,
-      inherits: { text: "Every other prop goes to the input; className styles the field." },
+      inherits: {
+        text: "Every other prop goes to the input; className styles the field. More on the input in",
+        label: "Base UI Combobox",
+        href: baseUi("combobox"),
+      },
     },
   ],
   variants: { axes: { size: ["sm", "md", "lg"], choice: ["single", "multiple"] } },
