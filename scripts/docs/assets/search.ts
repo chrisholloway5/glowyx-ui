@@ -1,7 +1,14 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { familyTitle, templateWords, tradeTitle } from "../../../apps/docs/src/content/families.ts";
-import type { DrawnItem, HookItem, Item, PageItem } from "../../../apps/docs/src/content/item.ts";
+import { functionsOf, isHelper } from "../../../apps/docs/src/content/helpers.ts";
+import type {
+  DrawnItem,
+  HookItem,
+  Item,
+  LibItem,
+  PageItem,
+} from "../../../apps/docs/src/content/item.ts";
 import {
   categories,
   hasPage,
@@ -101,6 +108,17 @@ const pageRow = (page: SitePage): NameRow => [
   "",
 ];
 
+const helperPlace = ({ id }: LibItem) => `/docs/helpers/#${id}`;
+
+/** A file of helper functions, which all stand on one page: found by its title and by each of its functions. */
+const helperRow = (item: LibItem): NameRow => [
+  helperPlace(item),
+  item.title,
+  listed(item.id, functionsOf(item)),
+  "Helper functions",
+  isNew(item.id) ? "n" : "",
+];
+
 /** What a page has besides its names: its sections, its props by the part they belong to, its other parts, its headings. */
 function partsOf(item: DrawnItem | HookItem): PartsRow {
   const tables = isDrawn(item)
@@ -126,7 +144,7 @@ function partsOf(item: DrawnItem | HookItem): PartsRow {
 
 /**
  * search/<folder>.json, one list of names for each folder, which its gallery filters with too;
- * search/pages.json for all other pages; then what search asks for once it is open: search/texts.json, a sentence for each page, and search/parts.json, its props,
+ * search/pages.json for all other pages and the places of the helper functions on theirs; then what search asks for once it is open: search/texts.json, a sentence for each page, and search/parts.json, its props,
  * parts and headings. All small: what a piece adds to them comes from its entry alone.
  */
 export const searchFiles: AssetWriter = async (all: readonly Item[]) => {
@@ -135,6 +153,7 @@ export const searchFiles: AssetWriter = async (all: readonly Item[]) => {
   const pages = allPages(all);
   const addresses = new Set<string>(pieces.map(itemHref));
   const own = pages.filter(({ path, soon }) => !soon && path !== "/" && !addresses.has(path));
+  const helpers = all.filter(isHelper);
   const files = new Map<string, string>();
   for (const folder of folders) {
     const rows = pieces
@@ -142,10 +161,11 @@ export const searchFiles: AssetWriter = async (all: readonly Item[]) => {
       .map((item) => rowOf(item, pictures));
     files.set(`search/${folder}.json`, sheet(rows));
   }
-  files.set("search/pages.json", sheet(own.map(pageRow)));
+  files.set("search/pages.json", sheet([...own.map(pageRow), ...helpers.map(helperRow)]));
   const texts = [
     ...pieces.map(({ id, description }) => [id, description]),
     ...own.map(({ path, description }) => [path, description]),
+    ...helpers.map((item) => [helperPlace(item), item.description]),
   ];
   files.set("search/texts.json", sheet(Object.fromEntries(texts)));
   const parts = pieces.flatMap((item) =>

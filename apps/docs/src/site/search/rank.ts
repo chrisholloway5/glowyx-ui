@@ -84,8 +84,8 @@ const weights: Readonly<Partial<Record<Folder, number>>> = {
   hooks: 0.98,
 };
 
-/** "Text icons" and the like: whoever types "text" rarely means them, unless they type it all. */
-const A_PART_OF_A_LIST = /^\/docs\/(?:icons|variables)\/./;
+/** "Text icons", a file of functions and the like: whoever types "text" rarely means them, unless they type it all. */
+const A_PART_OF_A_LIST = /^\/docs\/(?:icons|variables|helpers)\/./;
 /** Of "Text effects" and "Text Highlight" the category goes first: it leads to all of them. */
 const A_CATEGORY = /^\/docs\/categories\/./;
 

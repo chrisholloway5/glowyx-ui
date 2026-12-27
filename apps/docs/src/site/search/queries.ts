@@ -163,6 +163,11 @@ export const queries: readonly (readonly [
   ["fonts", "/docs/fonts/", "a gallery"],
   ["font pairings", "/docs/fonts/", "a gallery by its other name"],
 
+  ["initialsOf", "/docs/helpers/#avatar-initials", "a function that has no page of its own"],
+  ["encodeBarcode", "/docs/helpers/#barcode-encode", "another"],
+  ["barcode", "barcode", "over the functions that draw its bars"],
+  ["helper functions", "/docs/helpers/", "their page"],
+
   ["xyzzy", null, "nonsense"],
   ["image slider", "carousel", "every word has to fit: Slider has nothing called “image”"],
   ["button onclick", ["copy-button"], "in no table of Button's: the note leads to its props"],
