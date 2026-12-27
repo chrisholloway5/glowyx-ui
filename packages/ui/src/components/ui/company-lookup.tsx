@@ -424,14 +424,13 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
           value={held?.id ?? null}
           onValueChange={(id, details) => {
             const company = id === null ? null : (details.items[0] ?? null);
-            // While the card's company is being changed, an emptied field takes it away on leaving
-            // only: until then Escape gives it back.
-            if (company === null && editing) {
-              isBlank.current = true;
-              setEmptied(true);
-            } else if (company && company.id === value?.id) setEditing(false);
-            else if (!choose(company, company ? "choose" : "clear")) details.cancel();
-            else if (company) setEditing(false);
+            if (company === null) {
+              // While the card's company is being changed, an emptied field takes it away on leaving
+              // only: until then Escape gives it back. Otherwise there was none.
+              setEmptied(editing);
+            } else if (company.id === value?.id) setEditing(false);
+            else if (!choose(company, "choose")) details.cancel();
+            else setEditing(false);
           }}
           open={open}
           onOpenChange={(isOpen, details) => {

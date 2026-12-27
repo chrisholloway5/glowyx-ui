@@ -387,4 +387,205 @@ describe("CompanyLookup", () => {
     expect(card()).toBeInTheDocument();
     expect(onValueChange).not.toHaveBeenCalled();
   });
+
+  it("says since when, with a day in words and anything else as it was given", async () => {
+    const states = [
+      ["closed", undefined, "Closed"],
+      ["closing", undefined, "Closing"],
+      ["closing", "2027-05-03", "Closing since 3 May 2027"],
+      ["closed", "autumn 2024", "Closed since autumn 2024"],
+      ["closed", "2024-13-45", "Closed since 2024-13-45"],
+    ] as const;
+    const items = states.map(([state, since], at) => ({
+      ...leeds,
+      id: `${at}`,
+      name: `Quill ${at}`,
+      state,
+      since,
+    }));
+    render(<CompanyLookup {...shared} load={async () => ({ items })} locale="en-GB" />);
+    await userEvent.click(input());
+    await userEvent.keyboard("qu");
+    await waitFor(() => expect(options()).toHaveLength(states.length));
+    expect(options()).toEqual(states.map(([, , said], at) => `Quill ${at}, Leeds, ${said}`));
+  });
+
+  it("reads the legal form that the name leaves out, and no label without a number", async () => {
+    const items: Company[] = [
+      { ...leeds, name: "Quill", form: "Ltd", numberLabel: "No." },
+      { ...leeds, id: "4", name: "QUILL LTD ", form: "Ltd" },
+    ];
+    render(<CompanyLookup {...shared} load={async () => ({ items })} />);
+    await userEvent.click(input());
+    await userEvent.keyboard("qu");
+    await waitFor(() => expect(options()).toHaveLength(2));
+    expect(options()).toEqual(["Quill, Ltd, Leeds", "QUILL LTD , Leeds"]);
+  });
+
+  it("makes nothing bold in firms whose names differ, and heeds no capital letters", async () => {
+    const items: Company[] = [
+      { ...leeds, name: "Quill" },
+      { ...leeds, id: "4", name: "Nordwind", address: ["Hamburg"] },
+      { ...leeds, id: "5", name: "QUILL ", address: ["York"] },
+    ];
+    render(<CompanyLookup {...shared} load={async () => ({ items })} />);
+    await userEvent.click(input());
+    await userEvent.keyboard("qu");
+    await waitFor(() => expect(options()).toHaveLength(3));
+    const bold = [...document.querySelectorAll(".font-semibold bdi")].map((one) => one.textContent);
+    expect(bold).toEqual(["Leeds", "York"]);
+  });
+
+  it("shows the card again when the form is reset during a change, and the field after typing by hand", async () => {
+    const tree = (defaultValue: Company | null) => (
+      <form>
+        <CompanyLookup
+          {...shared}
+          name="firm"
+          defaultValue={defaultValue}
+          byHand={<input aria-label="Hand" />}
+        />
+      </form>
+    );
+    const reset = () =>
+      act(async () => (document.querySelector("form") as HTMLFormElement).reset());
+    const first = render(tree(hamburg));
+    await userEvent.click(screen.getByRole("button", { name: "Change" }));
+    await reset();
+    await waitFor(() => expect(card()).toBeInTheDocument());
+    first.unmount();
+    render(tree(null));
+    await userEvent.click(screen.getByRole("button", { name: "Not in the list" }));
+    await reset();
+    await waitFor(() => expect(screen.queryByRole("textbox", { name: "Hand" })).toBeNull());
+    expect(input()).toBeInTheDocument();
+  });
+
+  it("shows the card when it goes out of use during a change", async () => {
+    const { rerender } = render(<CompanyLookup {...shared} value={hamburg} />);
+    await userEvent.click(screen.getByRole("button", { name: "Change" }));
+    rerender(<CompanyLookup {...shared} value={hamburg} disabled />);
+    expect(card()).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Change" })).toBeDisabled();
+  });
+
+  it("shows on the card what the register gave, and the country only of a foreign firm", () => {
+    const lines = () =>
+      [...document.querySelectorAll("[data-slot=company-lookup-line]")].map((l) => l.textContent);
+    const { rerender } = render(
+      <CompanyLookup {...shared} value={{ ...hamburg, country: "Germany" }} country="Germany" />,
+    );
+    expect(lines()).toEqual(["Hafen 1", "Hamburg", "HRB 1234"]);
+    expect(document.querySelector("[data-slot=company-lookup-warning]")).toBeNull();
+    rerender(
+      <CompanyLookup
+        {...shared}
+        value={{ ...hamburg, country: "Austria", number: "" }}
+        country="Germany"
+      />,
+    );
+    expect(lines()).toEqual(["Hafen 1", "Hamburg", "Austria"]);
+    rerender(<CompanyLookup {...shared} value={{ id: "9", name: "Quill", state: "active" }} />);
+    expect(lines()).toEqual([]);
+  });
+
+  it("is a field that can't be written in while read-only, and posts nothing while out of use", () => {
+    const tree = (props: { readOnly?: boolean; disabled?: boolean; defaultValue?: Company }) => (
+      <form>
+        <CompanyLookup {...shared} name="firm" {...props} byHand="Yours" />
+      </form>
+    );
+    const first = render(tree({ readOnly: true }));
+    expect(input()).toHaveAttribute("readonly");
+    expect(screen.queryByRole("button", { name: "Not in the list" })).toBeNull();
+    first.unmount();
+    const second = render(tree({ disabled: true }));
+    expect(input()).toBeDisabled();
+    expect(screen.queryByRole("button", { name: "Not in the list" })).toBeNull();
+    second.unmount();
+    const third = render(tree({ disabled: true, defaultValue: hamburg }));
+    expect(screen.getByRole("button", { name: "Change" })).toBeDisabled();
+    expect(dataOf()).toEqual([]);
+    third.unmount();
+    render(tree({ readOnly: true, defaultValue: hamburg }));
+    expect(screen.queryByRole("button", { name: "Change" })).toBeNull();
+    expect(dataOf()).toEqual([["firm", "1"]]);
+  });
+
+  it("waits for a pause in the typing, also after a paste", async () => {
+    const load = vi.fn(async () => ({ items: [hamburg, bremen] }));
+    render(<CompanyLookup {...shared} load={load} delay={400} />);
+    await userEvent.click(input());
+    await userEvent.keyboard("nor");
+    expect(load).not.toHaveBeenCalled();
+    await userEvent.clear(input());
+    await userEvent.paste("HRB 1234");
+    await waitFor(() => expect(load).toHaveBeenCalledTimes(1), { timeout: 300 });
+    await userEvent.keyboard("5");
+    expect(load).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(load).toHaveBeenCalledTimes(2));
+  });
+
+  it("hands an error on, and lets an active firm be chosen where closed ones can't", async () => {
+    const onError = vi.fn();
+    const error = new Error("offline");
+    const first = render(
+      <CompanyLookup {...shared} load={() => Promise.reject(error)} onError={onError} />,
+    );
+    await userEvent.click(input());
+    await userEvent.keyboard("no");
+    await waitFor(() => expect(onError).toHaveBeenCalledWith(error));
+    first.unmount();
+    render(<CompanyLookup {...shared} allowClosed={false} />);
+    await search();
+    await userEvent.click(screen.getByRole("option", { name: /Hamburg/ }));
+    expect(card()).toBeInTheDocument();
+  });
+
+  it("can be refused each time, and marks the whole name when Change is pressed", async () => {
+    const refuse = vi.fn((_: Company | null, details: { cancel: () => void }) => details.cancel());
+    const view = render(
+      <CompanyLookup {...shared} onValueChange={refuse} byHand={<input aria-label="Hand" />} />,
+    );
+    await search();
+    await userEvent.click(screen.getByRole("option", { name: /Hamburg/ }));
+    expect(refuse).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("group", { name: "Nordwind GmbH" })).toBeNull();
+    // Whoever was refused can choose another one at once.
+    expect(options()).toHaveLength(2);
+    await userEvent.click(screen.getByText("Not in the list"));
+    expect(refuse).toHaveBeenCalledTimes(2);
+    expect(screen.queryByRole("textbox", { name: "Hand" })).toBeNull();
+    view.unmount();
+    render(<CompanyLookup {...shared} defaultValue={hamburg} onValueChange={refuse} />);
+    await userEvent.click(screen.getByRole("button", { name: "Change" }));
+    expect([input().selectionStart, input().selectionEnd]).toEqual([0, "Nordwind GmbH".length]);
+    await userEvent.clear(input());
+    await userEvent.click(document.body);
+    expect(refuse).toHaveBeenCalledTimes(3);
+    expect(card()).toBeInTheDocument();
+  });
+
+  it("tells nothing when what was typed is taken away again and nothing was chosen", async () => {
+    const onValueChange = vi.fn();
+    render(<CompanyLookup {...shared} onValueChange={onValueChange} />);
+    await search();
+    await userEvent.clear(input());
+    await userEvent.tab();
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it("puts another company in the place of the one on the card, or the same one again", async () => {
+    render(<CompanyLookup {...shared} defaultValue={hamburg} />);
+    for (const [name, line] of [
+      [/Bremen/, "Bremen"],
+      [/Bremen/, "Bremen"],
+      [/Hamburg/, "Hamburg"],
+    ] as const) {
+      await userEvent.click(screen.getByRole("button", { name: "Change" }));
+      await search();
+      await userEvent.click(screen.getByRole("option", { name }));
+      expect(card()).toHaveTextContent(line);
+    }
+  });
 });
