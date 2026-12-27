@@ -306,6 +306,10 @@ export const blocks = {
     import("../blocks/questions-split/questions-split.tsx").then((file) => ({
       default: file.QuestionsSplit,
     })),
+  "record-page": () =>
+    import("../blocks/record-page/record-page.tsx").then((file) => ({ default: file.RecordPage })),
+  "report-page": () =>
+    import("../blocks/report-page/report-page.tsx").then((file) => ({ default: file.ReportPage })),
   "return-request": () =>
     import("../blocks/return-request/return-request.tsx").then((file) => ({
       default: file.ReturnRequest,
@@ -468,9 +472,17 @@ export const blocks = {
     import("../blocks/steps-timeline/steps-timeline.tsx").then((file) => ({
       default: file.StepsTimeline,
     })),
+  "table-beside": () =>
+    import("../blocks/table-beside/table-beside.tsx").then((file) => ({
+      default: file.TableBeside,
+    })),
   "table-booking": () =>
     import("../blocks/table-booking/table-booking.tsx").then((file) => ({
       default: file.TableBooking,
+    })),
+  "table-screen": () =>
+    import("../blocks/table-screen/table-screen.tsx").then((file) => ({
+      default: file.TableScreen,
     })),
   "team-grid": () =>
     import("../blocks/team-grid/team-grid.tsx").then((file) => ({ default: file.TeamGrid })),

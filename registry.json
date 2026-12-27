@@ -10290,6 +10290,86 @@
       ]
     },
     {
+      "name": "record-page",
+      "type": "registry:block",
+      "title": "Record Page",
+      "description": "One record on a page of its own: its state, tabs for what belongs to it, its facts at the side, and what can be done with it.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/record-page/record-page.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/record-page/record-page-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/record-page/record-page-facts.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/record-page/record-page-load.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/record-page/record-page-missing.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/record-page/record-page-overview.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/record-page/record-page-panel.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/record-page/record-page-parts.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/record-page/record-page-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "report-page",
+      "type": "registry:block",
+      "title": "Report Page",
+      "description": "The report on a quarter: key figures, charts, tables and the words between them, to read on the page, to print and to send on.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/report-page/report-page.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/report-page/report-page-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/report-page/report-page-exhibits.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/report-page/report-page-load.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/report-page/report-page-paper.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/report-page/report-page-sample.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/report-page/report-page-write.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "settings-security",
       "type": "registry:block",
       "title": "Security Settings",
@@ -10477,6 +10557,78 @@
         },
         {
           "path": "apps/docs/src/blocks/dashboard-start/dashboard-start-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "table-screen",
+      "type": "registry:block",
+      "title": "Table Screen",
+      "description": "A page for a long list from your server: search, filters, saved views, columns, and a change to many at once.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/table-screen/table-screen.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/table-screen/table-screen-address.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/table-screen/table-screen-change.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/table-screen/table-screen-columns.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/table-screen/table-screen-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/table-screen/table-screen-load.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/table-screen/table-screen-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "table-beside",
+      "type": "registry:block",
+      "title": "Table with Detail Panel",
+      "description": "A list whose chosen record opens beside it, to read and change one after another. On a phone it lies over the list.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/table-beside/table-beside.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/table-beside/table-beside-address.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/table-beside/table-beside-columns.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/table-beside/table-beside-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/table-beside/table-beside-load.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/table-beside/table-beside-record.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/table-beside/table-beside-sample.ts",
           "type": "registry:component"
         }
       ]

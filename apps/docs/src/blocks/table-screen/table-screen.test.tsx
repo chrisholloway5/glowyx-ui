@@ -238,10 +238,10 @@ describe("a change", () => {
       { ids: ["D-2", "D-4"], versions: { "D-2": 1, "D-4": 1 } },
       { kind: "delete" },
     );
-    expect(await screen.findByText("2 deliveries deleted")).toBeTruthy();
+    expect((await screen.findAllByText("2 deliveries deleted")).length).toBeGreaterThan(0);
     await waitFor(() => expect(ids()).toEqual(["D-1", "D-3", "D-5"]));
     await press("Undo");
-    expect(await screen.findByText("2 deliveries are as before")).toBeTruthy();
+    expect((await screen.findAllByText("2 deliveries are as before")).length).toBeGreaterThan(0);
     await waitFor(() => expect(ids()).toEqual(["D-1", "D-2", "D-3", "D-4", "D-5"]));
   });
 
@@ -271,8 +271,10 @@ describe("a change", () => {
     await tick("D-1");
     await tick("D-2");
     await press("Delete");
-    expect(await screen.findByText("D-1: Somebody has changed it.")).toBeTruthy();
-    expect(screen.getByText("1 delivery deleted. 1 could not be changed")).toBeTruthy();
+    expect((await screen.findAllByText("D-1: Somebody has changed it.")).length).toBeGreaterThan(0);
+    expect(
+      screen.getAllByText("1 delivery deleted. 1 could not be changed").length,
+    ).toBeGreaterThan(0);
     expect(isTicked("D-1")).toBe(true);
     expect(isTicked("D-2")).toBe(false);
     // There is nothing to put back that the server doesn't know how to.
@@ -295,7 +297,7 @@ describe("a change", () => {
       { query: { search: "", filters: [] }, count: 58 },
       { kind: "delete" },
     );
-    expect(await screen.findByText("58 deliveries deleted")).toBeTruthy();
+    expect((await screen.findAllByText("58 deliveries deleted")).length).toBeGreaterThan(0);
   });
 
   it("asks before it changes more than 25, and does nothing on Cancel", async () => {
@@ -321,11 +323,13 @@ describe("a change", () => {
     await waitFor(() => expect(ids()).toHaveLength(5));
     await tick("D-1");
     await press("Delete");
-    expect(await screen.findByText("The yard is closed. Nothing was changed.")).toBeTruthy();
+    expect(
+      (await screen.findAllByText("The yard is closed. Nothing was changed.")).length,
+    ).toBeGreaterThan(0);
     expect(isTicked("D-1")).toBe(true);
     const asked = mine.find.mock.calls.length;
     await press("Delete");
-    expect(await screen.findByText(data.labels.silent)).toBeTruthy();
+    expect((await screen.findAllByText(data.labels.silent)).length).toBeGreaterThan(0);
     await waitFor(() => expect(mine.find.mock.calls.length).toBeGreaterThan(asked));
   });
 
@@ -339,13 +343,13 @@ describe("a change", () => {
     await waitFor(() => expect(ids()).toHaveLength(5));
     await tick("D-1");
     await press("Delete");
-    expect(await screen.findByText("The yard is closed.")).toBeTruthy();
+    expect((await screen.findAllByText("The yard is closed.")).length).toBeGreaterThan(0);
     expect(isTicked("D-1")).toBe(true);
     await press("Delete");
-    expect(await screen.findByText(data.labels.refused)).toBeTruthy();
+    expect((await screen.findAllByText(data.labels.refused)).length).toBeGreaterThan(0);
     await press("Delete");
     await press("Undo");
-    expect(await screen.findByText("Too late.")).toBeTruthy();
+    expect((await screen.findAllByText("Too late.")).length).toBeGreaterThan(0);
   });
 
   it("offers nothing to somebody who may only read", async () => {

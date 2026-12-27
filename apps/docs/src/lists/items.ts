@@ -1495,6 +1495,7 @@ import ratingSummaryItem from "../content/items/rating-summary.ts";
 import reactionsItem from "../content/items/reactions.ts";
 import readSpamTrapItem from "../content/items/read-spam-trap.ts";
 import reasoningItem from "../content/items/reasoning.ts";
+import recordPageItem from "../content/items/record-page.ts";
 import recordPanelItem from "../content/items/record-panel.ts";
 import recordStepsItem from "../content/items/record-steps.ts";
 import recurrenceItem from "../content/items/recurrence.ts";
@@ -1512,6 +1513,7 @@ import rememberedItem from "../content/items/remembered.ts";
 import renderEmailItem from "../content/items/render-email.ts";
 import repeatModeIconItem from "../content/items/repeat-mode-icon.ts";
 import repeaterItem from "../content/items/repeater.ts";
+import reportPageItem from "../content/items/report-page.ts";
 import requestBuilderItem from "../content/items/request-builder.ts";
 import requestTextItem from "../content/items/request-text.ts";
 import resizablePanelsItem from "../content/items/resizable-panels.ts";
@@ -1725,11 +1727,13 @@ import tabNavItem from "../content/items/tab-nav.ts";
 import tabbableItem from "../content/items/tabbable.ts";
 import tableItem from "../content/items/table.ts";
 import tableAddressItem from "../content/items/table-address.ts";
+import tableBesideItem from "../content/items/table-beside.ts";
 import tableBookingItem from "../content/items/table-booking.ts";
 import tableFileItem from "../content/items/table-file.ts";
 import tableHeaderRowsItem from "../content/items/table-header-rows.ts";
 import tableModelItem from "../content/items/table-model.ts";
 import tableOfContentsItem from "../content/items/table-of-contents.ts";
+import tableScreenItem from "../content/items/table-screen.ts";
 import tableTotalsItem from "../content/items/table-totals.ts";
 import tabsItem from "../content/items/tabs.ts";
 import tabsRowItem from "../content/items/tabs-row.ts";
@@ -2806,6 +2810,8 @@ export const items = listOf(
   settingsPasswordItem,
   settingsProfileItem,
   formDrawerItem,
+  recordPageItem,
+  reportPageItem,
   settingsSecurityItem,
   settingsPageItem,
   settingsShellItem,
@@ -2813,6 +2819,8 @@ export const items = listOf(
   signInCardItem,
   signUpCardItem,
   dashboardStartItem,
+  tableScreenItem,
+  tableBesideItem,
   panelTrendItem,
   twoStepChallengeItem,
   twoStepSetupItem,

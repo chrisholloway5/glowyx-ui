@@ -27,7 +27,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Commerce](#commerce) (62) ·
 [Templates](#templates) (6) ·
 [Website sections](#website-sections) (86) ·
-[App sections](#app-sections) (38) ·
+[App sections](#app-sections) (42) ·
 [Shop sections](#shop-sections) (20) ·
 [Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (24) ·
@@ -891,6 +891,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Password Settings](https://glowyx-ui.com/docs/blocks/settings-password/) | Changes the password, or adds a first one for people who came in through a provider. |
 | [Profile Settings](https://glowyx-ui.com/docs/blocks/settings-profile/) | Picture, name, short name and a few lines about yourself, beside the card that others see. |
 | [Quick Create Drawer](https://glowyx-ui.com/docs/blocks/form-drawer/) | A short form that opens over the list, saves, and can begin the next one at once. |
+| [Record Page](https://glowyx-ui.com/docs/blocks/record-page/) | One record on a page of its own: its state, tabs for what belongs to it, its facts at the side, and what can be done with it. |
+| [Report Page](https://glowyx-ui.com/docs/blocks/report-page/) | The report on a quarter: key figures, charts, tables and the words between them, to read on the page, to print and to send on. |
 | [Security Settings](https://glowyx-ui.com/docs/blocks/settings-security/) | What protects the account at a glance, the next thing to do, and what happened lately. |
 | [Settings on One Page](https://glowyx-ui.com/docs/blocks/settings-page/) | Every setting of a small product on one page, with jump links and one Save bar. |
 | [Settings Shell](https://glowyx-ui.com/docs/blocks/settings-shell/) | The frame of a settings area: grouped pages, a search, and a list of its own on phones. |
@@ -898,6 +900,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Sign-in Card](https://glowyx-ui.com/docs/blocks/sign-in-card/) | Address, password, passkey and two providers in one quiet card: what most apps need. |
 | [Sign-up Card](https://glowyx-ui.com/docs/blocks/sign-up-card/) | Name, address and one password with honest advice: an account in under a minute. |
 | [Start Page](https://glowyx-ui.com/docs/blocks/dashboard-start/) | The first page after signing in: who waits, what is next, and where one left off. |
+| [Table Screen](https://glowyx-ui.com/docs/blocks/table-screen/) | A page for a long list from your server: search, filters, saved views, columns, and a change to many at once. |
+| [Table with Detail Panel](https://glowyx-ui.com/docs/blocks/table-beside/) | A list whose chosen record opens beside it, to read and change one after another. On a phone it lies over the list. |
 | [Trend with a Breakdown](https://glowyx-ui.com/docs/blocks/panel-trend/) | One figure over time, with its total and change, split by whatever explains it. |
 | [Two-step Challenge](https://glowyx-ui.com/docs/blocks/two-step-challenge/) | Asks for the second step after a password, with every other way when that one is lost. |
 | [Two-step Setup](https://glowyx-ui.com/docs/blocks/two-step-setup/) | Switches on the second step: an app, a passkey or messages, one try, and codes to save. |

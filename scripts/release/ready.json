@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 813,
+    "components": 817,
     "templates": 6,
     "icons": 7085,
     "fonts": 532,
@@ -468,7 +468,11 @@
       "form-create": "Create Form | A form page in sections, each with its explanation beside the fields, then Create.",
       "export-dialog": "Export Dialog | Which rows, which columns and in what form: a file that arrives as expected.",
       "form-drawer": "Quick Create Drawer | A short form that opens over the list, saves, and can begin the next one at once.",
-      "shell-sidebar": "Sidebar Shell | An app's frame with a sidebar: workspace, grouped pages, search, account and content."
+      "record-page": "Record Page | One record on a page of its own: its state, tabs for what belongs to it, its facts at the side, and what can be done with it.",
+      "report-page": "Report Page | The report on a quarter: key figures, charts, tables and the words between them, to read on the page, to print and to send on.",
+      "shell-sidebar": "Sidebar Shell | An app's frame with a sidebar: workspace, grouped pages, search, account and content.",
+      "table-screen": "Table Screen | A page for a long list from your server: search, filters, saved views, columns, and a change to many at once.",
+      "table-beside": "Table with Detail Panel | A list whose chosen record opens beside it, to read and change one after another. On a phone it lies over the list."
     },
     "sections-assistants": {
       "ai-documents": "AI: ask your documents | Questions about your own files, with answers that point to the exact passage.",
