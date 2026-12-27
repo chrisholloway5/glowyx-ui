@@ -88,6 +88,13 @@ describe("PendingValue", () => {
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
+  it("has words of its own when it gives no reason", async () => {
+    render(<PendingValue {...props} onWithdraw={() => Promise.reject()} />);
+    await userEvent.click(details());
+    await userEvent.click(screen.getByRole("button", { name: "Withdraw" }));
+    expect(screen.getByRole("alert")).toHaveTextContent("That didn’t work. Try again.");
+  });
+
   it("goes back to the button when the app is slow to drop the value, then to the value", async () => {
     const at = (pending: string | null) => (
       <PendingValue value="12" pending={pending} onWithdraw={async () => {}} />

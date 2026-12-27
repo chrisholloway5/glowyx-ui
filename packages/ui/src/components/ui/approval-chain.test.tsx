@@ -358,6 +358,13 @@ describe("ApprovalChain", () => {
     expect(onRemind).toHaveBeenCalledTimes(2);
   });
 
+  it("has words of its own for a reminder that failed without a reason", async () => {
+    const onRemind = () => Promise.reject();
+    render(<ApprovalChain steps={steps} onRemind={onRemind} {...props} />);
+    await userEvent.click(screen.getByRole("button", { name: "Remind Ben, Cleo, and Dov" }));
+    expect(screen.getByRole("alert")).toHaveTextContent("That didn’t work. Try again.");
+  });
+
   it("gives the focus of Remind to the next step when nobody is awaited any more", async () => {
     const chain = (ben: ApprovalPerson["state"]) => (
       <ApprovalChain

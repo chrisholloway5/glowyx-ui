@@ -208,6 +208,7 @@ const Box = forwardRef<HTMLDivElement, BoxProps>(function Box(
       if (decision === "hand") await onHandOver?.(to, answer.note);
       else await onDecide?.(decision, answer);
     },
+    { failedMessage: words.failed },
   );
   const busy = action.pending;
   const blocked = disabled || (disabledReason !== undefined && disabledReason !== null);

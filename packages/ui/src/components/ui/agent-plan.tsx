@@ -242,7 +242,10 @@ export const AgentPlan = forwardRef<HTMLDivElement, AgentPlanProps>(function Age
   const isAllDone = total > 0 && done === total;
   const status = statusProp ?? (isAllDone ? "done" : "running");
 
-  const approval = useAsyncAction((_, tasks: readonly AgentPlanTask[]) => onApprove?.(tasks));
+  // Empty, so that `labels.failed` takes its own words when there is no reason.
+  const approval = useAsyncAction((_, tasks: readonly AgentPlanTask[]) => onApprove?.(tasks), {
+    failedMessage: "",
+  });
   const start = () => {
     const named = items.map((task) => ({ ...task, title: task.title.trim() }));
     approval.run(named.filter(({ title }) => title));

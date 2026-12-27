@@ -191,7 +191,7 @@ function Own({
   name: string;
   onWithdraw: (() => Promise<void>) | undefined;
 }) {
-  const withdraw = useAsyncAction(async () => onWithdraw?.());
+  const withdraw = useAsyncAction(async () => onWithdraw?.(), { failedMessage: words.failed });
   return (
     <div data-slot="two-person-release-own" className="flex min-w-0 flex-col gap-2">
       <Callout size="sm">{words.own}</Callout>

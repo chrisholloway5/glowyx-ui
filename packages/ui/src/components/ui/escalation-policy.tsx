@@ -205,11 +205,14 @@ export const EscalationPolicy = forwardRef<HTMLElement, EscalationPolicyProps>(
     const running = sorted.findIndex(({ id }) => id === active?.step);
     // Which step the last test was of. What came of it stands there.
     const [tested, setTested] = useState<string | null>(null);
-    const test = useAsyncAction(async (_, step: EscalationStep) => {
-      setTested(step.id);
-      await onTest?.(step);
-      return step.id;
-    });
+    const test = useAsyncAction(
+      async (_, step: EscalationStep) => {
+        setTested(step.id);
+        await onTest?.(step);
+        return step.id;
+      },
+      { failedMessage: say.failed },
+    );
 
     useFocusHandover(
       root,

@@ -122,6 +122,15 @@ describe("EditConflictDialog", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 
+  it("has words of its own when it can't be saved and gives no reason", async () => {
+    const user = setupDialog({
+      defaultValue: { title: "mine", price: "mine" },
+      onResolve: () => Promise.reject(),
+    });
+    await save(user);
+    expect(await within(dialog()).findByText("That didn’t work. Try again.")).toBeInTheDocument();
+  });
+
   it("can be held by the app", async () => {
     const onValueChange = vi.fn();
     const user = setupDialog({ value: { title: "theirs" }, onValueChange });

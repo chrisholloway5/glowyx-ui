@@ -19,6 +19,12 @@ const options: PropDocs<UseAsyncActionOptions<unknown>> = {
     description:
       "Called with what the action threw, but not for a run that was cancelled or ignored.",
   },
+  failedMessage: {
+    type: "string",
+    default: '"The action failed."',
+    description:
+      "The message of error when the action failed and threw nothing, as Promise.reject() does.",
+  },
 };
 
 const rows: PropDocs<UseAsyncActionReturn<unknown>> = {
@@ -32,7 +38,8 @@ const rows: PropDocs<UseAsyncActionReturn<unknown>> = {
   },
   error: {
     type: "unknown",
-    description: "What the last run threw, as it is, or null. The next run clears it.",
+    description:
+      "What the last run threw, as it is, or null. An error with failedMessage if it threw nothing. The next run clears it.",
   },
   data: {
     type: "T | undefined",
@@ -114,6 +121,7 @@ export default {
     "options.overlap": options.overlap,
     "options.onSuccess": options.onSuccess,
     "options.onError": options.onError,
+    "options.failedMessage": options.failedMessage,
   },
   returns: {
     type: "UseAsyncActionReturn<T, Args>",

@@ -26,6 +26,11 @@ export interface UseAsyncActionOptions<T, Args extends unknown[] = []> {
   onSuccess?: ((data: T, ...args: Args) => void) | undefined;
   /** Called with what the action threw, but not for a run that was cancelled or ignored. */
   onError?: ((error: unknown, ...args: Args) => void) | undefined;
+  /**
+   * The message of `error` when the action failed and threw nothing, as `Promise.reject()` does.
+   * Default "The action failed."
+   */
+  failedMessage?: string | undefined;
 }
 
 export interface UseAsyncActionReturn<T, Args extends unknown[] = []> {
@@ -102,7 +107,7 @@ function createRunner<T, Args extends unknown[]>(
         const change = result.ok
           ? { data: result.data }
           : // null would say that there is no error.
-            { error: result.error ?? new Error("The action failed.") };
+            { error: result.error ?? new Error(options.failedMessage ?? "The action failed.") };
         // Its place is free by now, so that a callback can run the action again.
         const next = waiting.shift();
         current = next;

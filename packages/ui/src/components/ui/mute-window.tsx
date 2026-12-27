@@ -170,18 +170,21 @@ function Form({
     },
     [open, busyRef],
   );
-  const action = useAsyncAction(async (_, next: MuteValue) => {
-    const own = {};
-    busyRef.current = own;
-    let isOwn: boolean;
-    try {
-      await onMute(next);
-    } finally {
-      isOwn = busyRef.current === own;
-      if (isOwn) busyRef.current = null;
-    }
-    if (isOwn) close();
-  });
+  const action = useAsyncAction(
+    async (_, next: MuteValue) => {
+      const own = {};
+      busyRef.current = own;
+      let isOwn: boolean;
+      try {
+        await onMute(next);
+      } finally {
+        isOwn = busyRef.current === own;
+        if (isOwn) busyRef.current = null;
+      }
+      if (isOwn) close();
+    },
+    { failedMessage: say.failed },
+  );
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -453,9 +456,12 @@ export const MuteStrip = forwardRef<HTMLElement, MuteStripProps>(function MuteSt
     if (held.current) after.current?.focus({ preventScroll: true });
     held.current = false;
   });
-  const action = useAsyncAction(async (_, what: "end" | "extend") => {
-    await (what === "end" ? onEnd?.() : onExtend?.(30));
-  });
+  const action = useAsyncAction(
+    async (_, what: "end" | "extend") => {
+      await (what === "end" ? onEnd?.() : onExtend?.(30));
+    },
+    { failedMessage: say.failed },
+  );
   const time = timeWithDay(planned ? begin : end, { now: clock, locale, timeZone });
 
   const strip = usePart(

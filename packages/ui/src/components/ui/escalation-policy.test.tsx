@@ -146,7 +146,10 @@ describe("EscalationPolicy", () => {
   });
 
   it("tests a step on oneself and says why that failed", async () => {
-    const onTest = vi.fn().mockRejectedValue(new Error("No telephone"));
+    const onTest = vi
+      .fn()
+      .mockRejectedValueOnce(new Error("No telephone"))
+      .mockRejectedValue(undefined);
     const user = userEvent.setup();
     const { container } = render(<Held onTest={onTest} />);
     expect(container.querySelector("[data-slot=escalation-policy-failed]")).toBeNull();
@@ -154,6 +157,9 @@ describe("EscalationPolicy", () => {
     await user.click(screen.getAllByRole("button", { name: "Test on me" })[0] as Element);
     expect(onTest).toHaveBeenCalledWith(steps[0]);
     expect(await screen.findByRole("alert")).toHaveTextContent("No telephone");
+    // Without a reason, in words of its own.
+    await user.click(screen.getAllByRole("button", { name: "Test on me" })[0] as Element);
+    expect(await screen.findByRole("alert")).toHaveTextContent("That didn’t work. Try again.");
   });
 
   it("offers nothing to change when it is read only, and no time without a next step", () => {

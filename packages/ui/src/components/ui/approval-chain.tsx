@@ -164,9 +164,12 @@ function Remind({
   /** Whom it has just reminded. Somebody who comes later can be reminded too. */
   const [sent, setSent] = useState<{ ids: string[]; names: string } | null>(null);
   const ids = people.map((person) => person.id);
-  const action = useAsyncAction(async () => {
-    await onRemind(step, ids);
-  });
+  const action = useAsyncAction(
+    async () => {
+      await onRemind(step, ids);
+    },
+    { failedMessage: words.failed },
+  );
   return (
     <div data-slot="approval-chain-remind" className="flex flex-wrap items-center gap-2">
       <Button

@@ -255,8 +255,8 @@ describe("AlarmStrip", () => {
     expect(screen.getByText("Offline")).toHaveAttribute("role", "alert");
   });
 
-  it("has words of its own for a refusal without any", async () => {
-    render(view([alarm("1")], { onSeen: () => Promise.reject("no") }));
+  it.each(["no", undefined])("has words of its own for a refusal with %o", async (reason) => {
+    render(view([alarm("1")], { onSeen: () => Promise.reject(reason) }));
     expect(screen.queryByText("That didn’t work. Try again.")).toBeNull();
     await userEvent.click(screen.getByRole("button", { name: "Seen" }));
     expect(await screen.findByText("That didn’t work. Try again.")).toBeInTheDocument();

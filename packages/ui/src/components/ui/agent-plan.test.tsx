@@ -181,6 +181,12 @@ describe("AgentPlan", () => {
       expect(titles()).toHaveLength(3);
     });
 
+    it("has words of its own when it gives no reason", async () => {
+      render(<AgentPlan status="draft" items={draft} onApprove={() => Promise.reject()} />);
+      await userEvent.click(button("Start"));
+      expect(screen.getByRole("alert")).toHaveTextContent("The plan couldn’t be started.");
+    });
+
     it("can be changed: titles, new tasks and fewer", async () => {
       const onItemsChange = vi.fn();
       render(<Owner status="draft" editable items={draft} onItemsChange={onItemsChange} />);

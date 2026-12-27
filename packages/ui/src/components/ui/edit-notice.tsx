@@ -658,7 +658,7 @@ function ConflictForm({
         setSaving(false);
       }
     },
-    { onSuccess: close },
+    { onSuccess: close, failedMessage: words.failed },
   );
 
   function submit(event: FormEvent) {

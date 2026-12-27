@@ -131,9 +131,12 @@ function Details({
 }) {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
-  const action = useAsyncAction(async () => {
-    await onWithdraw?.();
-  });
+  const action = useAsyncAction(
+    async () => {
+      await onWithdraw?.();
+    },
+    { failedMessage: words.failed },
+  );
   const facts: [term: string, detail: ReactNode][] = [];
   if (by) facts.push([words.by, <bdi key="by">{by}</bdi>]);
   if (since !== undefined)

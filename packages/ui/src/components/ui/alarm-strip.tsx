@@ -222,10 +222,13 @@ export const AlarmStrip = forwardRef<HTMLElement, AlarmStripProps>(function Alar
   });
 
   const [asked, setAsked] = useState<string | null>(null);
-  const action = useAsyncAction(async (_, id: string) => {
-    setAsked(id);
-    await onSeen?.([id]);
-  });
+  const action = useAsyncAction(
+    async (_, id: string) => {
+      setAsked(id);
+      await onSeen?.([id]);
+    },
+    { failedMessage: say.failed },
+  );
   // What had the focus may be any of them.
   useFocusHandover(
     root,

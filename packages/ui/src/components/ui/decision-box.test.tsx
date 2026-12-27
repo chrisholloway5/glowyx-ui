@@ -173,6 +173,12 @@ describe("DecisionBox", () => {
     expect(approve()).not.toHaveAttribute("aria-disabled", "true");
   });
 
+  it("has words of its own when the server refuses without a reason", async () => {
+    render(<DecisionBox subject={subject} onDecide={() => Promise.reject()} />);
+    await userEvent.click(approve());
+    expect(screen.getByRole("alert")).toHaveTextContent("That didn’t work. Try again.");
+  });
+
   it("sends a note with a yes, and starts with the one that is given", async () => {
     const onDecide = vi.fn();
     render(<DecisionBox subject={subject} defaultNote="Enjoy" onDecide={onDecide} />);

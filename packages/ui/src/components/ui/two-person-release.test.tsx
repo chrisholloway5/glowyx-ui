@@ -235,6 +235,12 @@ describe("TwoPersonRelease", () => {
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
+  it("has words of its own when it can't be withdrawn and gives no reason", async () => {
+    render(<TwoPersonRelease {...props} self="mara" onWithdraw={() => Promise.reject()} />);
+    await userEvent.click(button("Withdraw Raise the price"));
+    expect(screen.getByRole("alert")).toHaveTextContent("That didn’t work. Try again.");
+  });
+
   it("says that it is withdrawn, and gives the focus to the state", async () => {
     render(<TwoPersonRelease {...props} self="mara" onWithdraw={() => Promise.resolve()} />);
     await userEvent.click(button("Withdraw Raise the price"));

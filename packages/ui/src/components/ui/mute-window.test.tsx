@@ -54,6 +54,13 @@ describe("MuteWindow", () => {
     expect(value).toMatchObject({ from: null, reason: "Planned work", exceptCritical: true });
   });
 
+  it("has words of its own when it can't mute and gives no reason", async () => {
+    render(view({ onMute: () => Promise.reject() }));
+    why("Planned work");
+    await press("Mute");
+    expect(screen.getByRole("alert")).toHaveTextContent("That didn’t work. Try again.");
+  });
+
   it("refuses no reason, and too long, in words", async () => {
     const onMute = vi.fn();
     render(view({ onMute, lengths: [120], maxHours: 1 }));
@@ -487,8 +494,8 @@ describe("MuteWindow", () => {
     expect(screen.getByRole("status")).toHaveTextContent("Ends in 10 min");
   });
 
-  it("has words of its own for a refusal without any", async () => {
-    render(strip(start + 3_600_000, { onEnd: () => Promise.reject("no") }));
+  it.each(["no", undefined])("has words of its own for a refusal with %o", async (reason) => {
+    render(strip(start + 3_600_000, { onEnd: () => Promise.reject(reason) }));
     await press("End");
     expect(screen.getByRole("alert")).toHaveTextContent("That didn’t work. Try again.");
   });
