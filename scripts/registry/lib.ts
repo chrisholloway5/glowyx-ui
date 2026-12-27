@@ -47,7 +47,17 @@ export interface RegistryItem {
   /** Rules the CLI merges into the project's stylesheet, by selector. */
   css?: Record<string, CssRule>;
   font?: CliFont;
+  /** What the CLI prints when it is done. */
+  docs?: string;
 }
+
+/**
+ * The licence, said to whoever copies a piece. The CLI prints this once for every piece that it copies, so
+ * the hooks and the small files that come along say nothing.
+ */
+const LICENCE =
+  "Glowyx UI is free for non-commercial use. For work: https://glowyx-ui.com/docs/pricing/";
+const SAYS_LICENCE = new Set(["registry:ui", "registry:block", "registry:theme"]);
 
 /** Which registry folder a source file belongs in: components (core and effects) go to `ui`. */
 function folderFor(srcRelPath: string): "ui" | "hooks" | "lib" {
@@ -647,6 +657,7 @@ export function buildItem(item: ManifestItem, ctx: BuildContext): RegistryItem {
     registryDependencies: [...registryNames].sort().map((n) => `${ctx.baseUrl}/r/${n}.json`),
     files,
   };
+  if (SAYS_LICENCE.has(item.type)) built.docs = LICENCE;
   if (item.type === "registry:theme") {
     Object.assign(built, themeRules(item.name, ctx));
   } else if (item.font) {
