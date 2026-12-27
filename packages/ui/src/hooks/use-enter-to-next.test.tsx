@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, cleanup, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { type FormEvent, type RefObject, StrictMode, useRef, useState } from "react";
 import { flushSync } from "react-dom";
@@ -136,6 +136,23 @@ function Page({ show }: { show: boolean }) {
       </div>
       {show && <Hooked target={ref} />}
     </>
+  );
+}
+
+/** Suggestions of which none is chosen yet, and a field in a row that is open. */
+function Loose() {
+  const box = useRef<HTMLFormElement>(null);
+  useEnterToNext(box);
+  return (
+    <form ref={box}>
+      <input aria-label="One" role="combobox" aria-controls="none" aria-expanded="true" />
+      <div role="treegrid">
+        <div role="row" aria-expanded="true" tabIndex={-1}>
+          <input aria-label="Two" />
+        </div>
+      </div>
+      <input aria-label="Three" />
+    </form>
   );
 }
 
@@ -313,6 +330,28 @@ describe("useEnterToNext", () => {
     expect(list).toHaveAttribute("aria-expanded", "false");
     await userEvent.keyboard("{Enter}");
     expect(three()).toHaveFocus();
+  });
+
+  it("goes on from suggestions of which none is chosen, and out of a row that is open", async () => {
+    render(<Loose />);
+    act(() => screen.getByLabelText("One").focus());
+    await userEvent.keyboard("{Enter}");
+    expect(two()).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    expect(three()).toHaveFocus();
+  });
+
+  it("works in a shadow root", async () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    const root = host.attachShadow({ mode: "open" });
+    const place = root.appendChild(document.createElement("div"));
+    render(<Page show />, { container: place });
+    const [first, second] = root.querySelectorAll("input");
+    act(() => first?.focus());
+    act(() => void press(first as Element, { composed: true }));
+    expect(root.activeElement).toBe(second);
+    cleanup();
+    host.remove();
   });
 
   it("goes on from a checkbox that would send the form itself", async () => {

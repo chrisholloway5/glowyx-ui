@@ -35,7 +35,13 @@ const keepers =
 /** Enter does nothing to these, but some of them send the form with it, and before this hook is asked. */
 const marks = "[role=checkbox],[role=radio],[role=switch]";
 
-const isOpen = (target: Element) => target.closest("[aria-expanded=true]") !== null;
+/**
+ * Whether Enter would take an entry out of an open list. Where people may write what they like, the list
+ * is open without one that is marked, and the browser would send the form.
+ */
+const isChoosing = (target: Element) =>
+  Boolean(target.getAttribute("aria-activedescendant")) ||
+  target.matches("[aria-expanded=true]:not(input)");
 
 /** Sends the form as Enter does without this hook: by its first button, if that isn't disabled. */
 function send(form: HTMLFormElement | null | undefined) {
@@ -49,8 +55,8 @@ function send(form: HTMLFormElement | null | undefined) {
  * Lets Enter go to the next field and Shift+Enter to the one before, as Tab does, for people who enter
  * numbers all day with one hand. `ref` is a form or anything else with fields in it.
  *
- * Enter keeps its own work in a text of several lines, in an open list, in a button, and wherever a
- * field has answered it itself with `preventDefault`. A checkbox, a radio button and a switch have none.
+ * Enter keeps its own work in a text of several lines, in a list with a marked entry, in a button, and
+ * wherever a field has answered it itself with `preventDefault`. A checkbox, a radio button and a switch have none.
  */
 export function useEnterToNext(
   ref: RefObject<HTMLElement | null>,
@@ -85,13 +91,13 @@ export function useEnterToNext(
   const attach = useCallback(
     (box: HTMLElement) => {
       if (!enabled) return;
-      let wasOpen = false;
+      let wasChoosing = false;
       let isMark = false;
       const isPlainEnter = (event: KeyboardEvent) =>
         event.key === "Enter" && !(event.ctrlKey || event.altKey || event.metaKey);
       const before = (event: KeyboardEvent) => {
         const target = event.target as Element;
-        wasOpen = isOpen(target);
+        wasChoosing = isChoosing(target);
         isMark = isPlainEnter(event) && box.contains(target) && target.matches(marks);
         if (isMark) event.preventDefault();
       };
@@ -101,15 +107,16 @@ export function useEnterToNext(
         if ((event.defaultPrevented && !isMark) || event.isComposing || event.keyCode === 229)
           return;
         // The list may have closed over this very key.
-        if (!wasOpen) answer(event, box);
+        if (!wasChoosing) answer(event, box);
       };
       // On the document, as React's own handlers of the fields run only after those of the box.
-      const page = box.ownerDocument;
-      page.addEventListener("keydown", before, true);
-      page.addEventListener("keydown", onKeyDown);
+      const root = box.getRootNode();
+      const page = root instanceof ShadowRoot ? root : box.ownerDocument;
+      page.addEventListener("keydown", before as EventListener, true);
+      page.addEventListener("keydown", onKeyDown as EventListener);
       return () => {
-        page.removeEventListener("keydown", before, true);
-        page.removeEventListener("keydown", onKeyDown);
+        page.removeEventListener("keydown", before as EventListener, true);
+        page.removeEventListener("keydown", onKeyDown as EventListener);
       };
     },
     [enabled, answer],

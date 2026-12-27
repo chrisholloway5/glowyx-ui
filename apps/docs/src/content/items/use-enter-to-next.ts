@@ -63,7 +63,7 @@ export default {
     {
       id: "own-enter",
       title: "Where Enter keeps its own work",
-      text: "In a text of several lines it begins a new line, in an open list it chooses, on a button it presses, and on a field for files it opens the dialog. A field that answers Enter itself keeps it when its handler calls `preventDefault`. A checkbox, a radio button and a switch are marked with Space, and Enter goes on from them. With Ctrl, Alt or Command nothing changes. A select opens with Space or the arrows.",
+      text: "In a text of several lines it begins a new line, in an open list it chooses the marked entry, on a button it presses, and on a field for files it opens the dialog. A field that answers Enter itself keeps it when its handler calls `preventDefault`. A checkbox, a radio button and a switch are marked with Space, and Enter goes on from them, as it does from suggestions of which none is marked. With Ctrl, Alt or Command nothing changes. A select opens with Space or the arrows.",
     },
     {
       id: "phones",
