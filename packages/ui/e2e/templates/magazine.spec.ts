@@ -491,15 +491,12 @@ test.describe("what machines read", () => {
 });
 
 test("a wrong address names the article that was probably meant", async ({ page }) => {
-  await openTemplate(page, { id, show: "/404.html" });
-  await page.evaluate(() => {
-    history.replaceState(null, "", location.pathname.replace("404.html", "read/two-new-plank"));
-  });
-  // What stands in the window is read as the page opens, so it opens once more there.
+  await open(page, "/");
+  // As a host does it. To write another address into the window wouldn't do: Next puts its own back as it wakes up.
   await page.route("**/read/two-new-plank", (route) =>
     route.fulfill({ status: 404, contentType: "text/html", body: built("404.html") }),
   );
-  await page.reload();
+  await page.goto(new URL("read/two-new-plank", page.url()).href);
   await expect(page.getByRole("link", { name: /Two new planks/ }).first()).toBeVisible();
 });
 
