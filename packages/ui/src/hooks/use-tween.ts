@@ -33,22 +33,29 @@ export function useTween(
   const [shown, setShown] = useState(value);
   /** The same without waiting for a render. */
   const now = useRef(value);
+  const isOnWay = useRef(false);
   const wayOf = useStableCallback(() => ({ duration, easing }));
   const done = useStableCallback(onDone);
 
   useEffect(() => {
     const from = now.current;
-    if (Object.is(from, value)) return;
     const show = (next: number) => {
       now.current = next;
       setShown(next);
     };
     const arrive = () => {
+      isOnWay.current = false;
       show(value);
       done(value);
     };
+    if (Object.is(from, value)) {
+      // Back to where it stands, before it has got anywhere else.
+      if (isOnWay.current) arrive();
+      return;
+    }
     if (isAtOnce || !Number.isFinite(from)) return arrive();
 
+    isOnWay.current = true;
     const { duration, easing } = wayOf();
     const began = performance.now();
     const step = (time: number) => {

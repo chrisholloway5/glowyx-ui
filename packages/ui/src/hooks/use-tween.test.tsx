@@ -147,6 +147,18 @@ describe("useTween", () => {
     expect(frames.pending()).toBe(0);
   });
 
+  it("tells when it is back where it began, also without a frame in between", () => {
+    const onDone = vi.fn();
+    const { result, rerender } = start({ value: 0, duration: 400, easing: linear, onDone });
+    rerender({ value: 100, duration: 400, easing: linear, onDone });
+    rerender({ value: 0, duration: 400, easing: linear, onDone });
+    expect(result.current).toBe(0);
+    // Whoever waits for the end of a way, with a button that is off meanwhile, must hear of it.
+    expect(onDone).toHaveBeenCalledExactlyOnceWith(0);
+    act(() => frames.advance(10_000));
+    expect(onDone).toHaveBeenCalledTimes(1);
+  });
+
   it("shows the end, and calls onDone, when motion is switched off on the way", () => {
     const onDone = vi.fn();
     const { result, rerender } = start({ value: 0, duration: 400, easing: linear, onDone });
