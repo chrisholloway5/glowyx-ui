@@ -31,7 +31,8 @@ const ownProps = {
   },
   uptimeText: {
     type: "string",
-    description: "A share that you worked out. The strip reckons none.",
+    description:
+      "A share that you worked out, with the time that it is about: a narrow strip shows fewer days. The strip reckons none.",
   },
   variant: {
     type: '"soft" | "solid"',
@@ -135,7 +136,7 @@ export default {
       id: "share",
       title: "The share is yours",
       text: "What counts as downtime is your rule, so work out the share yourself and hand it over as `uptimeText`. Cut the number instead of rounding it: 99.996 % written with two digits is 100 %, and that isn't true.",
-      code: 'const share = 1 - minutesDown / minutesMeasured;\n\n<UptimeBar\n  label="File uploads"\n  items={days}\n  uptimeText={`${Math.floor(share * 10000) / 100}% uptime`}\n/>',
+      code: 'const share = 1 - minutesDown / minutesMeasured;\n\n<UptimeBar\n  label="File uploads"\n  items={days}\n  uptimeText={`${Math.floor(share * 10000) / 100}% in 90 days`}\n/>',
     },
     {
       id: "days",
