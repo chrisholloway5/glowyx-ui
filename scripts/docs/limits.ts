@@ -65,8 +65,10 @@ export const limits = {
     // Pairings of fonts, and small hooks.
     frame: { script: 230 * kB, html: 90 * kB, data: 37 * kB },
   },
-  // The dashboard's lists: its files, each with a button to copy it, and all the pieces in it.
-  template: { title: "Section", script: 240 * kB, html: 130 * kB, gz: 22 * kB },
+  // The dashboard's lists: its files, each with a button to copy it, and all the pieces in it. Between a
+  // version's merge and its release on npm, the page also marks what npm doesn't have yet. For 0.3.0 that was
+  // 2.4 kB, and 0.3 gzipped.
+  template: { title: "Section", script: 240 * kB, html: 134 * kB, gz: 22.7 * kB },
   alone: { title: "Section alone", script: 314 * kB, html: 166 * kB, gz: 23 * kB },
   // Its frame, each of its pages with a picture and its sections, and the names of all that it is made of. One
   // with eight pages has 160 kB of HTML.
