@@ -55,6 +55,41 @@ describe("ganttScale", () => {
     expect(starts).toEqual(["00:00", "01:00", "03:00", "04:00"]);
   });
 
+  it("stays at the full hours where the clocks change by half of one", () => {
+    const of = (from: string, to: string) =>
+      ganttScale({ from, to, scale: "hour", unit: 40, timeZone: "Australia/Lord_Howe" });
+    for (const [first, last, half] of [
+      ["2026-04-04", "2026-04-06", "2026-04-05T01:30"],
+      ["2026-10-03", "2026-10-05", "2026-10-04T02:30"],
+    ] as const) {
+      const { ticks, width } = of(first, last);
+      const all = ticks("minor");
+      expect(all.filter(({ start }) => !start.endsWith(":00"))).toMatchObject([
+        { start: half, width: 20 },
+      ]);
+      expect(all.reduce((sum, tick) => sum + tick.width, 0)).toBe(width);
+      // The same ones, whichever part is asked for.
+      for (let x = 0; x < width; x += 90)
+        expect(ticks("minor", x, x + 100), `${x}`).toEqual(
+          all.filter((tick) => tick.x + tick.width > x && tick.x < x + 100),
+        );
+    }
+  });
+
+  it("goes on behind a day that a zone left out", () => {
+    // Samoa went from the 29th to the 31st when it changed sides of the date line.
+    const { ticks, width } = ganttScale({
+      ...{ from: "2011-12-29", to: "2012-01-01", scale: "hour", unit: 10 },
+      timeZone: "Pacific/Apia",
+    });
+    expect(width).toBe(3 * 240);
+    expect(ticks("major").map(({ start }) => start)).toEqual([
+      "2011-12-29",
+      "2011-12-31",
+      "2012-01-01",
+    ]);
+  });
+
   it("finds the day at every place of it, in every scale", () => {
     for (const scale of ["day", "week", "month", "quarter"] as const) {
       const { toX, toDate } = ganttScale({ from: day(1), to: day(400), scale, unit: 37 });
@@ -72,6 +107,9 @@ describe("ganttScale", () => {
     expect(of("UTC").toX("2026-03-02T23:00:00Z")).toBeCloseTo(47);
     expect(of("Europe/Vienna").toX("2026-03-02T23:00:00Z")).toBe(48);
     expect(of("Europe/Vienna").toX(new Date("2026-03-02T23:00:00Z"))).toBe(48);
+    // As databases write it. Taken for the zone's own clocks, it would stand at the wrong place.
+    for (const at of ["2026-03-02 23:00:00+00", "2026-03-02T23:00:00+0530", "2026-03-02T23:00-05"])
+      expect(() => of("Europe/Vienna").toX(at), at).toThrow(RangeError);
   });
 
   it("names the steps and what they are in, and cuts them at the ends", () => {

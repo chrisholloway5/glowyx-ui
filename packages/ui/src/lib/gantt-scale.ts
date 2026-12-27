@@ -526,7 +526,8 @@ export function ganttScale(options: GanttScaleOptions): GanttScale {
 
   const numberOf = (at: PlainDate | PlainDateTime | InstantLike): number => {
     if (isPlainDate(at)) return beginOf(dayNumber(at));
-    const isWall = typeof at === "string" && !/(?:z|[+-]\d\d:\d\d)$/i.test(at);
+    // An offset in another form, such as "+0530", isn't taken for the clocks of the plan: it throws.
+    const isWall = typeof at === "string" && !/(?:z|[+-]\d\d:?(?:\d\d)?)$/i.test(at);
     if (isHours) return epochOf(isWall ? toInstant(at, timeZone) : at);
     const wall = isWall ? at : toWallTime(at, timeZone);
     return dayNumber(wall.slice(0, 10)) + timeToMinutes(wall.slice(11, 16)) / 1440;
@@ -558,15 +559,19 @@ export function ganttScale(options: GanttScaleOptions): GanttScale {
         const x = Math.max(0, (begin - origin) * each);
         const shown = Math.min(width, (end - origin) * each) - x;
         if (shown > 0) ticks.push({ start, x, width: shown });
-        return end > begin && (end - origin) * each < high && ticks.length < MOST_TICKS;
+        return (end - origin) * each < high && ticks.length < MOST_TICKS;
       };
       if (!(high > low)) return ticks;
-      if (step === "hour") {
-        let at = origin + Math.floor((lineOf(low) - origin) / HOUR) * HOUR;
-        while (add(toWallTime(at, timeZone), at, at + HOUR)) at += HOUR;
-        return ticks;
-      }
       let day = toDate(low).slice(0, 10);
+      if (step === "hour") {
+        // From the day's beginning, each to the next full hour: there are clocks that change by half an hour.
+        for (let at = beginOf(dayNumber(day)); ; ) {
+          const start = toWallTime(at, timeZone);
+          const end = at + HOUR - Number(start.slice(14)) * 60_000;
+          if (end > lineOf(low) && !add(start, at, end)) return ticks;
+          at = end;
+        }
+      }
       if (step === "week") day = startOfWeek(day, weekStartsOn);
       else if (step !== "day") {
         const month = Number(day.slice(5, 7)) - 1;
@@ -576,8 +581,10 @@ export function ganttScale(options: GanttScaleOptions): GanttScale {
         step === "day" || step === "week"
           ? addDays(from, step === "day" ? 1 : 7)
           : addMonths(from, months[step]);
-      for (let end = next(day); ; [day, end] = [end, next(end)])
-        if (!add(day, beginOf(dayNumber(day)), beginOf(dayNumber(end)))) return ticks;
+      // A day may be missing in a zone, as one was in Samoa. After the last one of all there is no other.
+      for (let end = next(day); end !== day; [day, end] = [end, next(end)])
+        if (!add(day, beginOf(dayNumber(day)), beginOf(dayNumber(end)))) break;
+      return ticks;
     },
   };
 }
