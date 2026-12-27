@@ -1,13 +1,15 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { beforeEach, expect, it, vi } from "vitest";
 
 // The parts are kept once they are there, so each test begins with a fresh module.
-beforeEach(() => {
+beforeEach(async () => {
   vi.resetModules();
   vi.doUnmock("../components/ui/menu.js");
+  // Read once, or a busy computer would do so within a test's wait. A piece still gets it only after its first drawing.
+  await import("../components/ui/menu.js");
 });
 
 const example = async (props: { onOpen?: () => void; onCopy?: () => void } = {}) => {
@@ -38,6 +40,41 @@ it("opens for a press that comes before the menu, and calls the button's own han
   await user.click(await screen.findByRole("menuitem", { name: "Copy" }));
   expect(onOpen).toHaveBeenCalledOnce();
   expect(onCopy).toHaveBeenCalledOnce();
+});
+
+it("leaves its button there while a finger is on it, or the press would be lost", async () => {
+  render(await example());
+  const early = screen.getByRole("button", { name: "More" });
+  fireEvent.pointerDown(early);
+  await import("../components/ui/menu.js");
+  await new Promise((done) => setTimeout(done, 50));
+  expect(early.isConnected).toBe(true);
+  fireEvent.pointerUp(early);
+  fireEvent.click(early);
+  expect(await screen.findByRole("menuitem", { name: "Copy" })).toBeTruthy();
+});
+
+it("changes its button once a finger has left it without a press", async () => {
+  render(await example());
+  const early = screen.getByRole("button", { name: "More" });
+  fireEvent.pointerDown(early);
+  await import("../components/ui/menu.js");
+  fireEvent.pointerUp(document.body);
+  await vi.waitFor(() => expect(early.isConnected).toBe(false));
+  expect(screen.queryByRole("menu")).toBeNull();
+});
+
+it("leaves its button there while the space bar is down", async () => {
+  render(await example());
+  const early = screen.getByRole("button", { name: "More" });
+  early.focus();
+  fireEvent.keyDown(early, { key: " " });
+  await import("../components/ui/menu.js");
+  await new Promise((done) => setTimeout(done, 50));
+  expect(early.isConnected).toBe(true);
+  fireEvent.keyUp(early, { key: " " });
+  fireEvent.click(early);
+  expect(await screen.findByRole("menuitem", { name: "Copy" })).toBeTruthy();
 });
 
 it("gives its button to the one who asks for it, before and after", async () => {

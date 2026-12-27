@@ -21,12 +21,15 @@ export function useLateParts<Parts>(late: LateParts<Parts>, own?: ForwardedRef<H
   const [parts, setParts] = useState(() => (isHydrated ? late.parts : undefined));
   const button = useRef<HTMLButtonElement>(null);
   const isPressed = useRef(false);
+  const held = useRef<{ end: Promise<void>; letGo: () => void }>(undefined);
   const isHere = useRef(false);
 
   const load = useCallback(() => {
     late.load().then(
-      (loaded) => {
+      async (loaded) => {
         late.parts = loaded;
+        // A press that has only begun would be lost with the button under it.
+        await held.current?.end;
         const wasPressed = isPressed.current;
         // A press has asked for them once more, and the second answer mustn't press again.
         isPressed.current = false;
@@ -54,6 +57,34 @@ export function useLateParts<Parts>(late: LateParts<Parts>, own?: ForwardedRef<H
     };
   }, [parts, load]);
 
+  useEffect(() => {
+    const { current } = button;
+    if (parts || !current) return;
+    const page = current.ownerDocument;
+    const ends = ["pointerup", "pointercancel", "keyup"];
+    const hold = (event: Event) => {
+      if ("key" in event && event.key !== " ") return;
+      held.current?.letGo();
+      let letGo = () => {};
+      const end = new Promise<void>((done) => {
+        letGo = done;
+      });
+      held.current = { end, letGo };
+      // The click follows at once, or a little later where two taps zoom in. It lets go by itself.
+      const soon = () => {
+        for (const name of ends) page.removeEventListener(name, soon, true);
+        setTimeout(letGo, 400);
+      };
+      for (const name of ends) page.addEventListener(name, soon, true);
+    };
+    current.addEventListener("pointerdown", hold);
+    current.addEventListener("keydown", hold);
+    return () => {
+      current.removeEventListener("pointerdown", hold);
+      current.removeEventListener("keydown", hold);
+    };
+  }, [parts]);
+
   const ref = useMergedRefs<HTMLButtonElement>(button, own ?? null);
   const standIn = {
     ref,
@@ -61,6 +92,7 @@ export function useLateParts<Parts>(late: LateParts<Parts>, own?: ForwardedRef<H
     onClick: () => {
       if (isPressed.current) return;
       isPressed.current = true;
+      held.current?.letGo();
       load();
     },
   };

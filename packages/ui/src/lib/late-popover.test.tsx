@@ -5,9 +5,11 @@ import { renderToString } from "react-dom/server";
 import { beforeEach, expect, it, vi } from "vitest";
 
 // The parts are kept once they are there, so each test begins with a fresh module.
-beforeEach(() => {
+beforeEach(async () => {
   vi.resetModules();
   vi.doUnmock("../components/ui/popover.js");
+  // Read once, or a busy computer would do so within a test's wait. A piece still gets it only after its first drawing.
+  await import("../components/ui/popover.js");
 });
 
 const example = async () => {

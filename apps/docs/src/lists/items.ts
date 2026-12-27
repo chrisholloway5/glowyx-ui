@@ -1177,6 +1177,7 @@ import labelledSeparatorItem from "../content/items/labelled-separator.ts";
 import landDotsItem from "../content/items/land-dots.ts";
 import languageStylesItem from "../content/items/language-styles.ts";
 import languageSwitcherItem from "../content/items/language-switcher.ts";
+import lateMenuItem from "../content/items/late-menu.ts";
 import latePartsItem from "../content/items/late-parts.ts";
 import latePopoverItem from "../content/items/late-popover.ts";
 import layeredLayoutItem from "../content/items/layered-layout.ts";
@@ -3719,6 +3720,7 @@ export const items = listOf(
   labelClassesItem,
   landDotsItem,
   languageStylesItem,
+  lateMenuItem,
   latePartsItem,
   latePopoverItem,
   layeredLayoutItem,

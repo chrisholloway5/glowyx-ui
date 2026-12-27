@@ -24325,6 +24325,18 @@
       ]
     },
     {
+      "name": "late-menu",
+      "type": "registry:lib",
+      "title": "Late Menu",
+      "description": "A Menu that comes after the page, for the few lines that most people never open.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/late-menu.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "late-parts",
       "type": "registry:lib",
       "title": "Late Parts",

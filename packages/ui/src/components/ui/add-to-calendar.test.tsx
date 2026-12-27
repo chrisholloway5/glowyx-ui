@@ -6,6 +6,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { DateSettingsProvider } from "../../hooks/use-date-settings.js";
 import { AddToCalendar, type AddToCalendarProps } from "./add-to-calendar.js";
+// The piece fetches it after the page. Here it is ready, or a busy computer would load it within the test's wait.
+import "./menu.js";
 
 const evening = {
   id: "readings/7",
