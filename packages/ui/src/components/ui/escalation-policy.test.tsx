@@ -190,6 +190,86 @@ describe("EscalationPolicy", () => {
     vi.useRealTimers();
   });
 
+  it("counts its rounds as people do", () => {
+    const { container, rerender } = render(<EscalationPolicy steps={steps} repeat={1} />);
+    expect(container).toHaveTextContent("Then once more from the start");
+    rerender(<EscalationPolicy steps={steps} />);
+    expect(container).not.toHaveTextContent("from the start");
+  });
+
+  it("names a step that reaches nobody or has no way, where it stands", () => {
+    const faulty: EscalationStep[] = [
+      { id: "1", after: 0, targets: [ana], ways: ["call"] },
+      { id: "2", after: 0, targets: [], ways: [] },
+    ];
+    render(<EscalationPolicy steps={faulty} />);
+    const [good, bad] = screen.getAllByRole("listitem");
+    expect(good).toHaveTextContent(/^At once: call Ana$/);
+    expect(good).not.toHaveClass("border-warning");
+    expect(bad).toHaveTextContent("Nobody");
+    expect(bad).toHaveTextContent("No way to reach them");
+    expect(bad).toHaveTextContent("Comes in the same minute as the one before");
+    expect(bad).toHaveClass("border-warning");
+  });
+
+  it("stands still once somebody has answered", () => {
+    const active = { step: "1", since: Date.now() };
+    const { rerender } = render(<EscalationPolicy steps={steps} active={active} />);
+    const [current, next] = screen.getAllByRole("listitem");
+    expect(current).toHaveTextContent(/^Now\. At once/);
+    expect(next).not.toHaveAttribute("aria-current");
+    expect(next).not.toHaveTextContent("Now.");
+    rerender(<EscalationPolicy steps={steps} active={{ ...active, answeredBy: "Ben" }} />);
+    expect(current).toHaveTextContent("Ben answered");
+    expect(current).not.toHaveTextContent("Now.");
+    expect(current).not.toHaveTextContent("Next in");
+    expect(next).not.toHaveTextContent("answered");
+  });
+
+  it("adds a step after the last, opens it, and goes back when it is removed", async () => {
+    const user = userEvent.setup();
+    const onSteps = vi.fn();
+    render(<Held onSteps={onSteps} />);
+    await user.click(screen.getByRole("button", { name: "Add a step" }));
+    const added = onSteps.mock.lastCall?.[0] as EscalationStep[];
+    expect(added.map(({ after }) => after)).toEqual([0, 10, 20]);
+    expect(added[2]).toMatchObject({ targets: [], ways: ["push"] });
+    expect(screen.getByRole("textbox", { name: "Minutes after the fault" })).toHaveFocus();
+    expect(screen.getByRole("button", { name: "Done" })).toHaveAttribute("aria-expanded", "true");
+    await user.click(screen.getByRole("button", { name: "Remove step" }));
+    expect(screen.getByRole("button", { name: "Edit step 2" })).toHaveFocus();
+    await user.click(screen.getByRole("button", { name: "Edit step 2" }));
+    await user.click(screen.getByRole("button", { name: "Remove step" }));
+    await user.click(screen.getByRole("button", { name: "Edit step 1" }));
+    await user.click(screen.getByRole("button", { name: "Remove step" }));
+    expect(screen.getByRole("button", { name: "Add a step" })).toHaveFocus();
+    await user.click(screen.getByRole("button", { name: "Add a step" }));
+    expect(onSteps).toHaveBeenLastCalledWith([expect.objectContaining({ after: 0 })]);
+  });
+
+  it("changes the ways of one step only, and hands its people to the page's own picker", async () => {
+    const user = userEvent.setup();
+    const onSteps = vi.fn();
+    const targetPicker: EscalationPolicyOwnProps["targetPicker"] = ({ value, onValueChange }) => (
+      <button type="button" onClick={() => onValueChange([...value, ana])}>
+        Add to {value.length}
+      </button>
+    );
+    render(<Held onSteps={onSteps} targetPicker={targetPicker} />);
+    await user.click(screen.getByRole("button", { name: "Edit step 1" }));
+    const way = (name: string) => screen.getByRole("checkbox", { name });
+    expect(way("push to")).toBeChecked();
+    expect(way("call")).not.toBeChecked();
+    await user.click(way("push to"));
+    expect(onSteps).toHaveBeenLastCalledWith([{ ...steps[0], ways: [] }, steps[1]]);
+    expect(screen.queryByRole("button", { name: /^Take out/ })).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Add to 1" }));
+    expect(onSteps).toHaveBeenLastCalledWith([
+      { ...steps[0], ways: [], targets: [ana, ana] },
+      steps[1],
+    ]);
+  });
+
   it("reads as a sentence with every mixture of ways", async () => {
     const user = userEvent.setup();
     render(<Held />);
