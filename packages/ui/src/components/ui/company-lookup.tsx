@@ -1,0 +1,431 @@
+"use client";
+
+import { cn } from "cn";
+import { TriangleAlertIcon } from "lucide-react";
+import {
+  type ClipboardEvent,
+  type ComponentPropsWithoutRef,
+  type ForwardedRef,
+  forwardRef,
+  type ReactElement,
+  type ReactNode,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
+import { flushSync } from "react-dom";
+import type { AsyncOptionsPage, AsyncOptionsRequest } from "../../hooks/use-async-options.js";
+import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
+import { useMergedRefs } from "../../hooks/use-merged-refs.js";
+import type { FieldSize } from "../../lib/field-styles.js";
+import { AsyncCombobox, type AsyncComboboxLabels } from "./async-combobox.js";
+import { Badge } from "./badge.js";
+import { Button } from "./button.js";
+
+export interface Company {
+  id: string;
+  /** The legal name. */
+  name: string;
+  /** The legal form, such as `"GmbH"`. */
+  form?: string | undefined;
+  /** The number in the register. */
+  number?: string | undefined;
+  /** What that number is called, such as `"HRB"`. */
+  numberLabel?: string | undefined;
+  /** The lines of the address. The last one is taken for the town. */
+  address?: readonly string[] | undefined;
+  country?: string | undefined;
+  state: "active" | "closing" | "closed";
+  /** Since when it is closing or closed: `"2024"` or `"2024-03-01"`. */
+  since?: string | undefined;
+}
+
+export interface CompanyLookupLabels extends AsyncComboboxLabels {
+  /** The button of the card. Default `"Change"`. */
+  change: string;
+  /** Default `"Not in the list"`. */
+  notInList: string;
+  /** The way back from typing by hand. Default `"Search the register"`. */
+  search: string;
+  /** Default `"Closed"`, or `"Closed since 2024"`. */
+  closed: (since: string | undefined) => string;
+  /** Default `"Closing"`, or `"Closing since 2024"`. */
+  closing: (since: string | undefined) => string;
+  /** Said in an option that `allowClosed={false}` shuts out. Default `"can't be chosen"`. */
+  refused: string;
+}
+
+const english = {
+  change: "Change",
+  notInList: "Not in the list",
+  search: "Search the register",
+  closed: (since: string | undefined) => (since ? `Closed since ${since}` : "Closed"),
+  closing: (since: string | undefined) => (since ? `Closing since ${since}` : "Closing"),
+  refused: "can't be chosen",
+  empty: "No company found",
+};
+
+export interface CompanyLookupDetails {
+  reason: "choose" | "clear" | "by-hand";
+  /** Refuses the change. */
+  cancel: () => void;
+}
+
+export interface CompanyLookupOwnProps {
+  /** Asks your register for the companies that fit `query`, which is passed on as it was typed. */
+  load: (request: AsyncOptionsRequest) => Promise<AsyncOptionsPage<Company>>;
+  /** The chosen company, `null` for none. Default none. */
+  value?: Company | null | undefined;
+  /** The company that is chosen to begin with. Default none. */
+  defaultValue?: Company | null | undefined;
+  onValueChange?: ((company: Company | null, details: CompanyLookupDetails) => void) | undefined;
+  /** Whether a closed company can be chosen, with a warning. Default `true`. */
+  allowClosed?: boolean | undefined;
+  /** What stands there instead when somebody types a company in by hand. Default none. */
+  byHand?: ReactNode | ((name: string) => ReactNode) | undefined;
+  /** The country that goes without saying, and is left out of the card. Default none. */
+  country?: string | undefined;
+  /** How many letters it takes to search. Default `2`. */
+  minLength?: number | undefined;
+  /** How long the typing has to pause, in milliseconds. A paste searches at once. Default `250`. */
+  delay?: number | undefined;
+  /** The name in a form, which gets the company's id. */
+  name?: string | undefined;
+  /** The id of a form that isn't around it. */
+  form?: string | undefined;
+  /** The height of the field. Default `"md"`. */
+  size?: FieldSize | undefined;
+  /** Whether something must be chosen before the form is sent. Default `false`. */
+  required?: boolean | undefined;
+  /** Whether the choice is fixed. Default `false`. */
+  readOnly?: boolean | undefined;
+  /** Whether it is out of use. Default `false`. */
+  disabled?: boolean | undefined;
+  /** What shows while nothing is typed. Default none. */
+  placeholder?: string | undefined;
+  /** The language of the day since when. Default the browser's. */
+  locale?: string | undefined;
+  /** The words, in English unless you give others. Default English. */
+  labels?: Partial<CompanyLookupLabels> | undefined;
+  /** Called with what `load` threw. Default: it goes to the console. */
+  onError?: ((error: unknown) => void) | undefined;
+}
+
+export type CompanyLookupProps = CompanyLookupOwnProps &
+  Omit<ComponentPropsWithoutRef<"input">, keyof CompanyLookupOwnProps | "children">;
+
+const sameId = (a: Company | null, b: Company | null) => a?.id === b?.id;
+const town = (company: Company) => company.address?.at(-1);
+const numberOf = ({ number, numberLabel }: Company) =>
+  number && [numberLabel, number].filter(Boolean).join(" ");
+const plainName = (name: string) => name.trim().toLowerCase();
+
+function dayOf(since: string | undefined, locale: string | undefined): string | undefined {
+  // A year alone stays as it is.
+  if (!since || !/^\d{4}-\d\d-\d\d/.test(since)) return since;
+  const date = new Date(since);
+  if (Number.isNaN(date.getTime())) return since;
+  return new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(date);
+}
+
+/** The facts that tell apart the companies of one name. */
+function differing(company: Company, seen: ReadonlyMap<string, Company>): ReadonlySet<string> {
+  const others = [...seen.values()].filter(
+    (other) => other.id !== company.id && plainName(other.name) === plainName(company.name),
+  );
+  const facts: [string, (one: Company) => string | undefined][] = [
+    ["form", (one) => one.form],
+    ["town", town],
+    ["number", numberOf],
+  ];
+  return new Set(
+    facts.filter(([, of]) => others.some((other) => of(other) !== of(company))).map(([id]) => id),
+  );
+}
+
+/**
+ * Finds a company in a register by name or number, and shows its legal name, address and state on a
+ * card. Its value is the company; a form gets the id. `className` styles the root.
+ */
+export const CompanyLookup = forwardRef(function CompanyLookup(
+  {
+    load,
+    value: valueProp,
+    defaultValue,
+    onValueChange,
+    allowClosed = true,
+    byHand,
+    country,
+    minLength = 2,
+    delay,
+    name,
+    form,
+    size,
+    required,
+    readOnly,
+    disabled,
+    placeholder,
+    locale,
+    labels,
+    onError,
+    className,
+    onKeyDown,
+    onPaste,
+    ...props
+  }: CompanyLookupProps,
+  forwardedRef: ForwardedRef<HTMLInputElement>,
+): ReactElement {
+  const words = { ...english, ...labels };
+  const input = useRef<HTMLInputElement>(null);
+  const ref = useMergedRefs(forwardedRef, input);
+  // Stands there also while the card does, so that the form's reset is heard.
+  const { key, ref: anchor } = useFormReset<HTMLInputElement>(undefined);
+  const [value, setValue] = useResetValue<Company | null>(
+    key,
+    valueProp,
+    defaultValue ?? null,
+    sameId,
+  );
+  const [editing, setEditing] = useState(false);
+  const [isByHand, setByHand] = useState(false);
+  const [instant, setInstant] = useState(false);
+  const [open, setOpen] = useState(false);
+  const typed = useRef("");
+  const [seenKey, setSeenKey] = useState(key);
+  if (seenKey !== key) {
+    setSeenKey(key);
+    setEditing(false);
+    setByHand(false);
+  }
+  const seen = useRef(new Map<string, Company>());
+  if (value) seen.current.set(value.id, value);
+  const titleId = useId();
+
+  /** Where the focus goes once what had it is gone. */
+  const next = useRef<"field" | "card" | null>(null);
+  const change = useRef<HTMLButtonElement>(null);
+  const shownCard = value !== null && !editing && !isByHand;
+  useEffect(() => {
+    if (next.current === "card" && shownCard) change.current?.focus();
+    else if (next.current === "field" && !shownCard) {
+      input.current?.focus();
+      input.current?.select();
+    } else return;
+    next.current = null;
+  });
+
+  const choose = (company: Company | null, reason: CompanyLookupDetails["reason"]) => {
+    let isCancelled = false;
+    onValueChange?.(company, {
+      reason,
+      cancel: () => {
+        isCancelled = true;
+      },
+    });
+    if (!isCancelled) setValue(company);
+    return !isCancelled;
+  };
+
+  const settle = () => {
+    next.current = "card";
+    setEditing(false);
+  };
+
+  const fact = (id: string, text: string | undefined, bold: ReadonlySet<string>) =>
+    text && (
+      <span className={cn(bold.has(id) && "font-semibold text-foreground")}>
+        <span className="sr-only">, </span>
+        <bdi>{text}</bdi>
+      </span>
+    );
+
+  const stateWords = (company: Company) =>
+    company.state === "active" ? undefined : words[company.state](dayOf(company.since, locale));
+
+  const renderItem = (company: Company) => {
+    const bold = differing(company, seen.current);
+    const state = stateWords(company);
+    return (
+      <span data-slot="company-lookup-option" className="flex min-w-0 flex-col wrap-anywhere">
+        <bdi>{company.name}</bdi>
+        <span className="flex flex-wrap gap-x-2 text-muted-foreground text-xs">
+          {fact("form", company.form, bold)}
+          {fact("town", town(company), bold)}
+          {fact("number", numberOf(company), bold)}
+          {state && (
+            <span data-slot="company-lookup-state">
+              <span className="sr-only">, </span>
+              <Badge variant="warning">{state}</Badge>
+              {!allowClosed && company.state === "closed" && (
+                <>
+                  <span className="sr-only">, </span>
+                  {words.refused}
+                </>
+              )}
+            </span>
+          )}
+        </span>
+      </span>
+    );
+  };
+
+  let body: ReactNode;
+  if (isByHand) {
+    body = (
+      <>
+        {typeof byHand === "function" ? byHand(typed.current) : byHand}
+        <Button
+          data-slot="company-lookup-search"
+          variant="link"
+          size="sm"
+          onClick={() => {
+            next.current = "field";
+            setByHand(false);
+          }}
+        >
+          {words.search}
+        </Button>
+      </>
+    );
+  } else if (shownCard) {
+    const state = stateWords(value);
+    const lines = [
+      ...(value.address ?? []),
+      value.country === country ? undefined : value.country,
+      numberOf(value),
+    ].filter((line) => line !== undefined && line !== "") as string[];
+    body = (
+      // biome-ignore lint/a11y/useSemanticElements: a fieldset is for form controls
+      <div
+        role="group"
+        aria-labelledby={titleId}
+        data-slot="company-lookup-card"
+        data-state={value.state}
+        className="flex flex-wrap items-start gap-3 rounded-lg border-border border bg-card p-3 text-card-foreground text-sm"
+      >
+        <div className="flex min-w-0 flex-1 basis-40 flex-col wrap-anywhere">
+          <span id={titleId} data-slot="company-lookup-name" className="font-medium">
+            <bdi>{value.name}</bdi>
+          </span>
+          {lines.map((line) => (
+            <span key={line} data-slot="company-lookup-line" className="text-muted-foreground">
+              <bdi>{line}</bdi>
+            </span>
+          ))}
+          {state && (
+            <span data-slot="company-lookup-warning" className="mt-1 flex items-center gap-1.5">
+              <TriangleAlertIcon aria-hidden="true" className="size-4 shrink-0 text-warning" />
+              {state}
+            </span>
+          )}
+        </div>
+        {!readOnly && (
+          <Button
+            ref={change}
+            data-slot="company-lookup-change"
+            variant="outline"
+            size="sm"
+            disabled={disabled}
+            onClick={() => {
+              next.current = "field";
+              setEditing(true);
+            }}
+          >
+            {words.change}
+          </Button>
+        )}
+      </div>
+    );
+  } else {
+    body = (
+      <>
+        <AsyncCombobox<Company>
+          {...props}
+          ref={ref}
+          size={size}
+          placeholder={placeholder}
+          required={required && value === null}
+          readOnly={readOnly}
+          disabled={disabled}
+          labels={words}
+          minLength={minLength}
+          delay={instant ? 0 : delay}
+          onError={onError}
+          load={async (request) => {
+            setInstant(false);
+            typed.current = request.query;
+            const page = await load(request);
+            for (const company of page.items) seen.current.set(company.id, company);
+            return page;
+          }}
+          itemToStringValue={(company) => company.id}
+          itemToStringLabel={(company) => company.name}
+          knownItems={value ? [value] : []}
+          isItemDisabled={(company) => !allowClosed && company?.state === "closed"}
+          renderItem={renderItem}
+          value={value?.id ?? null}
+          onValueChange={(id, details) => {
+            const company = id === null ? null : (details.items[0] ?? null);
+            // While the card's company is being changed, an emptied field takes nothing away.
+            if (company === null && editing) return;
+            if (!choose(company, company ? "choose" : "clear")) details.cancel();
+            else if (company) settle();
+          }}
+          open={open}
+          onOpenChange={(isOpen, details) => {
+            setOpen(isOpen);
+            // The same one again, which changes nothing.
+            if (!isOpen && details.reason === "item-press" && editing) settle();
+          }}
+          onPaste={(event: ClipboardEvent<HTMLInputElement>) => {
+            onPaste?.(event);
+            // Drawn before the text arrives, so that the search for it doesn't wait.
+            flushSync(() => setInstant(true));
+          }}
+          onKeyDown={(event) => {
+            onKeyDown?.(event);
+            if (event.key !== "Escape" || !editing || event.defaultPrevented) return;
+            event.preventDefault();
+            event.stopPropagation();
+            setOpen(false);
+            settle();
+          }}
+        />
+        {byHand !== undefined && !readOnly && !disabled && (
+          <Button
+            data-slot="company-lookup-by-hand"
+            variant="link"
+            size="sm"
+            onClick={() => {
+              typed.current = input.current?.value || typed.current;
+              if (!choose(null, "by-hand")) return;
+              setEditing(false);
+              setByHand(true);
+            }}
+          >
+            {words.notInList}
+          </Button>
+        )}
+      </>
+    );
+  }
+
+  return (
+    <div
+      data-slot="company-lookup"
+      className={cn("flex min-w-0 flex-col items-stretch gap-1", className)}
+    >
+      {body}
+      <input
+        ref={anchor}
+        type="hidden"
+        name={name}
+        form={form}
+        disabled={disabled}
+        value={isByHand ? "" : (value?.id ?? "")}
+        readOnly
+      />
+    </div>
+  );
+});
