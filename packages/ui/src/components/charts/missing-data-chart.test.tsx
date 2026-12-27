@@ -50,6 +50,28 @@ describe("missingData", () => {
     expect(missingData([], columns).columns[0]).toEqual({ id: "name", missing: 0 });
   });
 
+  it("names the pair that is missing together most often first", () => {
+    const rows = [
+      { a: null, b: null, c: 1 },
+      { a: 1, b: null, c: null },
+      { a: 1, b: null, c: null },
+    ];
+    const { together } = missingData(rows, [{ id: "a" }, { id: "b" }, { id: "c" }]);
+    expect(together).toEqual([
+      { ids: ["b", "c"], count: 2 },
+      { ids: ["a", "b"], count: 1 },
+    ]);
+  });
+
+  it("draws the most common pattern of holes first, and numbers in their order", () => {
+    const rows = [{ a: 3 }, { a: null, b: 1 }, { a: 10, b: null }, { a: 2, b: null }];
+    const table = rows as { a?: number | null; b?: number | null }[];
+    const data = missingData(table, [{ id: "a" }, { id: "b" }]);
+    // Row 0 has no b either, as rows 2 and 3.
+    expect([...missingOrder(table, data, "pattern")]).toEqual([0, 2, 3, 1]);
+    expect([...missingOrder(table, data, { value: (row) => row.a })]).toEqual([3, 0, 2, 1]);
+  });
+
   it("handles 100,000 rows by 30 columns in 100 ms", () => {
     const rows = Array.from({ length: 100_000 }, (_, i) =>
       Object.fromEntries(
