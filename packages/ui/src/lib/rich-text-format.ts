@@ -85,11 +85,20 @@ export type Additions = readonly RichTextAddition[];
 export const bitsOf = (allowed: Allowed) =>
   textMarks.reduce((bits, { mark, bit }) => (allowed.has(mark) ? bits | bit : bits), 0);
 
+/**
+ * An address as a browser reads it, or `null` for one that isn't safe. In one of the own site no colon
+ * stands before the first slash: a program that cuts off more than a browser does would find a scheme.
+ */
+function addressOf(text: string, schemes: readonly string[]): string | null {
+  const href = safeUrl(text, { schemes })?.href ?? null;
+  return href && /^(?!(?:https?|mailto|tel|blob|data):)[^/?#]*:/.test(href) ? null : href;
+}
+
 /** The address as a link may have it, or `null` for one that must stay text. */
 export function linkAddress(text: string): string | null {
-  const href = safeUrl(text, { schemes: ["http", "https", "mailto", "tel"] })?.href;
+  const href = addressOf(text, ["http", "https", "mailto", "tel"]);
   // As it was written, where the only difference is the slash that a browser adds.
-  return href === undefined ? null : href === `${text}/` ? text : href;
+  return href === `${text}/` ? text : href;
 }
 
 /** What somebody means who types "example.com" or "ines@example.com" where an address belongs. */
@@ -112,10 +121,10 @@ export function pastedAddress(text: string): string | null {
  * The address of a picture. `blob:` and `data:` show one from this very page. No other `data:` than a
  * picture, and no SVG: in an `img` it can't run, but somebody may open what the text is saved with.
  */
-export const pictureAddress = (text: string): string | null =>
-  /^\s*data:(?!image\/(?:png|jpe?g|gif|webp|avif|bmp)[;,])/i.test(text)
-    ? null
-    : (safeUrl(text, { schemes: ["http", "https", "blob", "data"] })?.href ?? null);
+export function pictureAddress(text: string): string | null {
+  const href = addressOf(text, ["http", "https", "blob", "data"]);
+  return /^data:(?!image\/(?:png|jpe?g|gif|webp|avif|bmp)[;,])/i.test(href ?? "") ? null : href;
+}
 
 /** Which heading stands for one of `level`: the text's own begin at the second. */
 export function headingFor(level: number, allowed: Allowed): "h2" | "h3" | null {

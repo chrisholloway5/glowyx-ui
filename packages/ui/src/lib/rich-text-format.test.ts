@@ -1,7 +1,27 @@
 import { $create, DecoratorNode, ElementNode, TextNode } from "lexical";
 import { describe, expect, it } from "vitest";
 import { through } from "../../test/rich-text.js";
-import type { RichTextAddition } from "./rich-text-format.js";
+import { linkAddress, pictureAddress, type RichTextAddition } from "./rich-text-format.js";
+
+describe("an address", () => {
+  it("is checked as a browser reads it", () => {
+    const svg = "image/svg+xml,<svg onload='alert(1)'/>";
+    for (const address of [`da\nta:${svg}`, `\u0001data:${svg}`, " \tDATA:text/html,x"]) {
+      expect(pictureAddress(address), JSON.stringify(address)).toBeNull();
+    }
+    expect(pictureAddress("DATA:image/png;base64,AAAA")).toBe("data:image/png;base64,AAAA");
+  });
+
+  it("has nothing in front that another program may cut off", () => {
+    for (const address of ["\u00a0javascript:alert(1)", "\ufeffjavascript:x", "a b:c"]) {
+      expect(linkAddress(address), JSON.stringify(address)).toBeNull();
+      expect(pictureAddress(address), JSON.stringify(address)).toBeNull();
+    }
+    for (const address of ["/a:b", "?a:b", "#a:b", "help/a:b", "mailto:ines@example.com"]) {
+      expect(linkAddress(address)).toBe(address);
+    }
+  });
+});
 
 describe("a node of somebody else's", () => {
   class MentionNode extends TextNode {

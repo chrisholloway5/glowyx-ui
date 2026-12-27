@@ -105,6 +105,8 @@ describe("Lexical's JSON", () => {
     expect(through(json(letters("one "), link, block), { json: true })).toBe(
       "<p>one two</p><p>three</p>",
     );
+      "da\nta:image/svg+xml,<svg/>",
+      "&#1;data:image/svg+xml,<svg/>",
   });
 
   it("can't bring class names along as the language of code", () => {
