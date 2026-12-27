@@ -67,6 +67,15 @@ describe("a list", () => {
   });
 });
 
+describe("names that a script would fall for", () => {
+  it("don't stand in for the page", () => {
+    const image = '<img name="body">';
+    for (const html of [image, image + image, '<form name="body"></form>']) {
+      expect(through(`${html}<p>Text</p>`)).toBe("<p>Text</p>");
+    }
+  });
+});
+
 describe("a picture", () => {
   it("has an address on the web, or is a picture itself", () => {
     const image = (src: string) => through(`<img src="${src}" alt="A rose">`);

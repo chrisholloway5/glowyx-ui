@@ -54,7 +54,7 @@ const unread = new Set(
   ),
 );
 const blocks = new Set(
-  "address article aside blockquote body dd details dialog div dl dt fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 header hgroup hr legend li main nav ol p pre section summary table tbody tfoot thead tr ul".split(
+  "address article aside blockquote dd details dialog div dl dt fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 header hgroup hr legend li main nav ol p pre section summary table tbody tfoot thead tr ul".split(
     " ",
   ),
 );
@@ -360,6 +360,21 @@ function $fillList(
   return pictures;
 }
 
+/**
+ * What a text holds, in a page of its own where nothing runs or loads. Nothing in it can stand in for
+ * what is asked for here: to a script, `<img name="body">` is the body of its page, so this isn't one. And
+ * a form answers to the names of its fields as if they were its own, so they lose them.
+ */
+function contentOf(html: string): DocumentFragment {
+  const { content } = Object.assign(document.createElement("template"), { innerHTML: html });
+  const fields = "button,fieldset,img,input,object,output,select,textarea";
+  for (const field of content.querySelector("form") ? content.querySelectorAll(fields) : []) {
+    field.removeAttribute("name");
+    field.removeAttribute("id");
+  }
+  return content;
+}
+
 export interface ReadOptions {
   allowed: Allowed;
   /** Whether pictures come along, or which. Those of a page that somebody copied don't: they aren't theirs. */
@@ -372,18 +387,15 @@ export function $readHtml(
   html: string,
   { allowed, pictures, additions = [] }: ReadOptions,
 ): LexicalNode[] {
-  const { body } = new DOMParser().parseFromString(html, "text/html");
   const run: Run = { bits: 0, link: null, pre: false, within: null };
   const takes = (src: string) =>
     allowed.has("image") && (typeof pictures === "boolean" ? pictures : pictures(src));
-  return $blocksIn(body, run, $createParagraphNode, allowed, takes, additions);
+  return $blocksIn(contentOf(html), run, $createParagraphNode, allowed, takes, additions);
 }
 
 /** Whether what was copied is a part of one line, which goes in between the words. */
-export const isInlineHtml = (html: string): boolean => {
-  const { body } = new DOMParser().parseFromString(html, "text/html");
-  return !body.querySelector([...blocks, "br"].filter((tag) => tag !== "body").join(","));
-};
+export const isInlineHtml = (html: string): boolean =>
+  !contentOf(html).querySelector([...blocks, "br"].join(","));
 
 /**
  * The nodes for a text in Lexical's JSON. It throws for anything else: an empty editor in its place
