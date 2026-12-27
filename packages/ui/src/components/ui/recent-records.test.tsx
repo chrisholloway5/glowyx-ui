@@ -86,6 +86,8 @@ describe("RecentRecords", () => {
     await userEvent.type(search, "harbour");
     expect(links()).toEqual(["Harbour", "Ash"]);
     await waitFor(() => expect(said()).toContain("2 records"));
+    await userEvent.type(search, " road");
+    await waitFor(() => expect(said()).toContain("1 record"));
     await userEvent.clear(search);
     await userEvent.type(search, "invoice");
     expect(links()).toHaveLength(4);
