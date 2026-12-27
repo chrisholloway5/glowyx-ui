@@ -274,6 +274,9 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
         [of]: { ...chosen, fields: { ...picks, [field]: value } },
       }));
 
+    /** A text that is still being mended. What gets lost by it is said before anybody can merge. */
+    const [typing, setTyping] = useState<{ of: string; field: string; text: string } | null>(null);
+
     const everyone = current?.records ?? [];
     const records = everyone.filter((record) => record.id !== chosen.out);
     const aged = byAge(records);
@@ -284,13 +287,22 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
         const all = allOf(records, field.id);
         const items = own?.items ?? [...all.keys()];
         const values = [...all].filter(([key]) => items.includes(key)).map(([, value]) => value);
-        return { field, all, items, value: values as unknown, from: "", reason: "none" as Reason };
+        return {
+          ...{ field, all, items, value: values as unknown, saved: "" },
+          ...{ from: "", reason: "none" as Reason },
+        };
       }
       const first = chosenFirst(records, field.id);
-      const from = own?.from ?? first.from;
-      const record = records.find((one) => one.id === from);
-      const value = own?.mended ?? record?.values[field.id];
-      return { field, all: undefined, items: [], value, from, reason: first.reason };
+      // The record that was chosen may be left out since.
+      const record =
+        records.find((one) => one.id === own?.from) ?? records.find((one) => one.id === first.from);
+      const saved = own?.mended ?? record?.values[field.id];
+      const isTyped = typing?.of === of && typing.field === field.id;
+      const value = isTyped ? typing.text : saved;
+      return {
+        ...{ field, all: undefined, items: [], value, saved: textOf(saved) },
+        ...{ from: record?.id ?? "", reason: first.reason },
+      };
     });
 
     // ---- Sending, and taking back.
@@ -463,6 +475,10 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
       event.preventDefault();
       event.stopPropagation();
     };
+    /** The second half of a double press may land beside the buttons. The title keeps the focus. */
+    const keep = (event: MouseEvent) => {
+      if (Date.now() - changedAt.current < HOLD) event.preventDefault();
+    };
     const focusIn = (event: FocusEvent<HTMLElement>) => {
       onFocus?.(event);
       focused.current = event.target;
@@ -584,6 +600,7 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
             key={current.id}
             aria-labelledby={`${id}pair`}
             className="flex min-w-0 flex-col gap-4 rounded-lg border border-border bg-card p-4 text-card-foreground"
+            onMouseDown={keep}
           >
             <Below
               ref={heading}
@@ -712,8 +729,15 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
                     key={`${of} ${row.field.id}`}
                     size="sm"
                     label={labels.mended(row.field.label)}
-                    value={textOf(row.value)}
+                    value={row.saved}
                     labels={editLabels}
+                    onInput={(event) => {
+                      const { value } = event.target as HTMLTextAreaElement;
+                      setTyping({ of, field: row.field.id, text: value });
+                    }}
+                    onEditingChange={(isOpen) => {
+                      if (!isOpen) setTyping(null);
+                    }}
                     onSave={(value) => pick(row.field.id, { from: row.from, mended: value })}
                   />
                 )}

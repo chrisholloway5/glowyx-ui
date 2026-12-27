@@ -317,6 +317,23 @@ describe("MergeDuplicates", () => {
     expect(box().textContent).toMatch(/Name: Acme(?! Ltd)/);
   });
 
+  it("names what gets lost while the text is still being typed, and takes that back", () => {
+    draw();
+    fireEvent.click(button("Edit Mended Name"));
+    fireEvent.input(screen.getByRole("textbox"), { target: { value: "Acme AB" } });
+    expect(box().textContent).toMatch(/Name: Acme Ltd/);
+    fireEvent.keyDown(screen.getByRole("textbox"), { key: "Escape" });
+    expect(box().textContent).not.toMatch(/Name: Acme Ltd/);
+  });
+
+  it("chooses anew where the record that was chosen is left out", () => {
+    one(["Ystad", "Ystad", "Lund"]);
+    fireEvent.click(screen.getByRole("radio", { name: /^B/ }));
+    fireEvent.click(button("Leave B out"));
+    expect(screen.getByRole("radio", { checked: true })).toBeTruthy();
+    expect(box().textContent).not.toContain("Nothing");
+  });
+
   it("names a value that two records drop once, without a complaint of React", () => {
     const said = vi.spyOn(console, "error");
     one(["Ystad", "Ystad", "Lund"]);
