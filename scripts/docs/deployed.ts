@@ -1,6 +1,7 @@
 /** What the docs site needs to work at the addresses it is deployed to, and not only on this machine. */
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { fetchesData } from "./data-once.ts";
 import { decoded, withoutScripts } from "./html.ts";
 
 export interface SiteSettings {
@@ -62,15 +63,18 @@ function safely(address: string): string {
 
 /**
  * What one page holds, as its tags say it: code on show may hold `src="/sea.mp3"` as its text. `ours` are the
- * other addresses of the site, whose files count as its own.
+ * other addresses of the site, whose files count as its own. `data` is what React wakes the page up with, where
+ * the page fetches it (data-once.ts).
  */
-function readPage(html: string, ours: readonly string[]) {
+function readPage(html: string, data: string, ours: readonly string[]) {
   const targets = new Set<string>();
   const others = new Set<string>();
   const ids = new Set<string>();
   // Code that is fetched when it first shows (site/code/late-code.tsx) stands in the router's copy.
-  const code = new Set(html.match(/\/code\/(?:ours|copied)\/[^"\\]+\.json#[^"\\]+(?=\\?")/g));
-  // The second copy of a page's content, for the router, holds nothing new and is half of its bytes.
+  const code = new Set(
+    `${html}\n${data}`.match(/\/code\/(?:ours|copied)\/[^"\\]+\.json#[^"\\]+(?=\\?")/g),
+  );
+  // The second copy of a page's content, for the router, holds nothing new.
   for (const [tag, name = ""] of withoutScripts(html).matchAll(/<([a-z][\w-]*)[^<>]*>/gi)) {
     for (const [, key, value = ""] of tag.matchAll(/\s(id|href|src)="([^"]*)"/g)) {
       if (key === "id") {
@@ -183,7 +187,10 @@ export async function siteProblems(
       .map((file) => ({ place, file, path: nameOf(place.url, file) })),
   );
   for (const { place, file, path } of pages) {
-    const page = readPage(await readFile(join(place.out, file), "utf8"), ours);
+    const html = await readFile(join(place.out, file), "utf8");
+    const beside = file.replace(/\.html$/, ".txt");
+    const data = fetchesData(html) ? await readFile(join(place.out, beside), "utf8") : "";
+    const page = readPage(html, data, ours);
     ids.set(path, page.ids);
     for (const other of page.others) problems.push(`${path} loads ${other} from another host`);
     for (const code of page.code)

@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { Item } from "../../apps/docs/src/content/item.ts";
 import { loadLibrary } from "../items/library.ts";
+import { withoutData } from "./data-once.ts";
 import {
   asMarkdown,
   asText,
@@ -379,6 +380,23 @@ it("reads an export", async () => {
   expect(weights.problems).toHaveLength(2);
   expect(weights.problems.join()).toMatch(/button.*gone\.js/);
   expect(weights.problems.join()).toContain("shop-home/index.html holds a file of the section");
+});
+
+it("counts the data that a page fetches as its own, so that no page gets lighter by it alone", async () => {
+  const data = heavy(3000);
+  const words = "<head><title>Home</title></head>";
+  const part = `<script>self.__next_f.push(${JSON.stringify([1, data])})</script>`;
+  await put("index.html", words + part);
+  await put("index.txt", data);
+  await put("theme/index.html", withoutData(words + part, data));
+  await put("theme/index.txt", data);
+  const [inside, apart] = (await weigh(out, items)).pages;
+  expect([inside?.path, apart?.path]).toEqual(["index.html", "theme/index.html"]);
+  // What differs is the script that fetches it.
+  for (const key of ["html", "gz"] as const) {
+    expect(apart?.[key]).toBeGreaterThan(inside?.[key] ?? 0);
+    expect(apart?.[key]).toBeLessThan((inside?.[key] ?? 0) + 1_000);
+  }
 });
 
 it("reads what the build has put beside the export for another address", async () => {

@@ -2,6 +2,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { withoutData } from "./data-once.ts";
 import { siteProblems, siteSettings } from "./deployed.ts";
 
 const site = "https://example.com/glowyx-ui";
@@ -140,6 +141,15 @@ describe("siteProblems", () => {
     );
     expect(await problems()).toEqual([
       "docs/a/index.html points to /code/copied/a.json#lib/b.ts, which isn't there",
+    ]);
+  });
+
+  it("finds code that nobody wrote also where a page fetches its data", async () => {
+    const data = '{"file":"/code/ours/b.json#b-basic.tsx"}';
+    await put("docs/a/index.html", withoutData("<head><title>A</title></head>", data));
+    await put("docs/a/index.txt", data);
+    expect(await problems()).toEqual([
+      "docs/a/index.html points to /code/ours/b.json#b-basic.tsx, which isn't there",
     ]);
   });
 
