@@ -72,13 +72,14 @@ export function OwnStair({ project: { stair, price } }: { project: Project }) {
           className="own-stair-body"
           style={{ "--wide": Math.round((lead + length) * scale) } as CSSProperties}
         >
-          <i style={{ height: `${((height / (height + head)) * 100).toFixed(3)}%` }} />
           <svg
             viewBox={`0 0 ${lead + length} ${height + head}`}
             className="rtl:-scale-x-100"
             aria-hidden="true"
           >
-            <path d={`M0 ${head}h${lead + 1}v${height}H0z`} />
+            {/* It goes on to the edge of the page, below the first step and out at the foot: where two shapes only meet,
+                a light line would stand between them. */}
+            <path d={`M-30000 ${head}H${lead + stair.going}v${height * 1.1}H-30000z`} />
             <path d={profileOf(stair)} transform={`translate(${lead} ${head})`} />
             <Figure x={lead / 2} y={head} className="fill-foreground" />
           </svg>

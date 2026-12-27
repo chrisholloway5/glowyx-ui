@@ -73,7 +73,7 @@ export function AllStairs({
         >
           <g className="fill-[color-mix(in_oklab,var(--foreground)_15%,var(--background))]">
             <path d={profileOf(highest.stair)} transform={`translate(${LEAD} ${high - height})`} />
-            <path d={`M0 ${high - height}h${LEAD + 1}v${height}H0z`} />
+            <path d={`M0 ${high - height}h${LEAD + highest.stair.going}v${height}H0z`} />
           </g>
           <Figure x={LEAD / 2} y={high - height} className="fill-foreground" />
           <g className="fill-(--lime)">

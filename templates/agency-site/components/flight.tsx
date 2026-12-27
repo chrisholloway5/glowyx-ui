@@ -38,6 +38,7 @@ export function Flight({ from, to, steps = 9, side = "end", who = [] }: FlightPr
     ...who.map((each) => upOf(each) + pictureOf(each.cut).height / PER_CM),
   );
   const air = Math.max(0, Math.round(highest - steps * 17 - REACH));
+  // Below the last step it goes on out of the drawing: its lower edge can lie between two lines of the screen.
   let path = "M0 0";
   for (let step = 0; step < steps; step++) path += "h29v17";
   return (
@@ -62,7 +63,7 @@ export function Flight({ from, to, steps = 9, side = "end", who = [] }: FlightPr
           aria-hidden="true"
           className={side === "end" ? "rtl:-scale-x-100" : "-scale-x-100 rtl:scale-x-100"}
         >
-          <path d={`${path}H0z`} />
+          <path d={`${path}v17H0z`} />
         </svg>
         <b />
       </div>

@@ -145,7 +145,9 @@ figcaption {
   z-index: -1;
   inset-inline: 0;
   top: calc(100% - 0.5px);
-  width: calc(var(--tread) + 0.5px);
+  /* It begins below the step before it, or a light line would stand between the two on some screens. */
+  margin-inline-start: -2px;
+  width: calc(var(--tread) + 2px);
   height: 200vmax;
   background: var(--below);
   content: "";
@@ -153,7 +155,7 @@ figcaption {
 }
 .stair-line:first-child::before {
   margin-inline-start: -100vw;
-  width: calc(var(--tread) + 100vw + 0.5px);
+  width: calc(var(--tread) + 100vw);
 }
 .stair-line:last-child::before {
   width: 200vw;
@@ -171,10 +173,10 @@ figcaption {
     white-space: nowrap;
   }
   .stair-title[data-spread] .stair-line::before {
-    width: calc(100% + 0.2em + 0.5px);
+    width: calc(100% + 0.2em + 2px);
   }
   .stair-title[data-spread] .stair-line:first-child::before {
-    width: calc(100% + 100vw + 0.2em + 0.5px);
+    width: calc(100% + 100vw + 0.2em);
   }
   .stair-title[data-spread] .stair-line:last-child::before {
     width: 200vw;
@@ -298,8 +300,8 @@ figcaption {
   inset: calc(var(--air) * var(--cm)) 0 0;
   display: flex;
   overflow: clip;
-  /* A hair over the next part, or a light line would show between them. */
-  margin-bottom: -0.5px;
+  /* A little over the next part, or a light line would show between them. */
+  margin-bottom: -1px;
   color: var(--below);
 }
 .flight-body > i {
@@ -309,6 +311,7 @@ figcaption {
   margin-inline: -1px;
 }
 .flight-body > svg {
+  overflow: visible;
   flex: none;
   width: calc(var(--steps) * 29 * var(--cm));
   height: 100%;
@@ -398,20 +401,13 @@ body {
   padding-inline-start: var(--side);
   color: oklch(0.14 0.008 116);
 }
-.own-stair-body > i {
-  position: absolute;
-  bottom: 0;
-  inset-inline-start: 0;
-  width: calc(var(--side) + 0.5px);
-  background: currentcolor;
-}
 .own-stair-body > svg {
   display: block;
   width: calc(var(--wide) * 1px);
   max-width: calc(100cqi - 2 * var(--side));
   height: auto;
+  overflow: visible;
   fill: currentcolor;
-  margin-bottom: -0.5px;
 }
 @media (min-width: 64rem) {
   .own-stair > div {
@@ -460,14 +456,15 @@ body {
   grid-row: 2;
   grid-column: 1;
   justify-self: stretch;
-  width: calc(100% + 0.5px);
+  /* On into the next one, which is higher, or a light line would stand between the two on some screens. */
+  width: calc(100% + 2px);
   height: calc(var(--at) * var(--rise) + 1rem);
   background: var(--lime);
   content: "";
 }
 .people-stair-steps > div:first-child::after {
   margin-inline-start: calc(-1 * var(--side));
-  width: calc(100% + var(--side));
+  width: calc(100% + var(--side) + 2px);
 }
 .people-stair-steps > div:last-child::after {
   width: calc(100% + var(--side));

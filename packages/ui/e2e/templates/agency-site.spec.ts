@@ -2,6 +2,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
+import sharp from "sharp";
 import { repo } from "../../../../scripts/items/load.ts";
 import { filesIn, folderOf } from "../../../../scripts/templates/files.ts";
 import { name, phone, url } from "../../../../templates/agency-site/content/office.ts";
@@ -563,3 +564,86 @@ test("read from right to left, all words keep off the edge of the page", async (
     }
   }
 });
+/** What is drawn from one ground down to the next, how high a step of it is at most, and on which pages. */
+const drawn = [
+  [".flight", 17, ["/", "/work/", "/services/", "/people/", "/contact/"]],
+  [".own-stair-body", 17, ["/work/beach/", "/work/water-tower/"]],
+  [".people-stair-steps", 34, ["/people/"]],
+  [".stair-title", 110, ["/", "/services/stairs-in-houses/"]],
+] as const;
+/** What of it is no ground. */
+const NO_GROUND = `.somebody, .people-stair-steps :is(img, p), .people-stair-title, .stair-line > *, .in-the-air,
+  .own-stair g, .own-stair-words`;
+
+/** The two grounds of a picture as a and b, line by line from its top to its foot, and what is neither as "-". */
+async function linesOf(picture: Buffer): Promise<string[]> {
+  const { data, info } = await sharp(picture)
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const counts = new Map<number, number>();
+  for (let at = 0; at < data.length; at += 3) {
+    const colour = data.readUIntBE(at, 3);
+    counts.set(colour, (counts.get(colour) ?? 0) + 1);
+  }
+  const partsOf = (colour = 0) => [colour >> 16, (colour >> 8) & 255, colour & 255];
+  const [a = [], b = []] = [...counts]
+    .sort((one, two) => two[1] - one[1])
+    .map(([colour]) => partsOf(colour));
+  const is = (ground: number[], at: number) =>
+    ground.every((part, nth) => Math.abs(part - (data[at + nth] ?? 0)) < 5);
+  // Where a point of the page is no whole number of them, the outermost lines of a picture are cut.
+  return Array.from({ length: info.width - 1 }, (_, x) =>
+    Array.from({ length: info.height - 2 }, (_, y) => {
+      const at = ((y + 1) * info.width + x) * 3;
+      return is(a, at) ? "a" : is(b, at) ? "b" : "-";
+    }).join(""),
+  );
+}
+
+for (const [width, scale] of [
+  [360, 3],
+  [412, 2.625],
+  [768, 2],
+  [1366, 1.25],
+] as const) {
+  test(`no ground shows through another at ${width} pixels, ${scale} to one`, async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({
+      viewport: { width, height: 1000 },
+      deviceScaleFactor: scale,
+      reducedMotion: "reduce",
+    });
+    const page = await context.newPage();
+    const faults: string[] = [];
+    // One goes over into the other once. Where the edge of a step falls between two lines of the screen, it is neither
+    // for as long as that step is high.
+    for (const [shape, step, paths] of drawn) {
+      const edge = `-{0,${Math.ceil((step + 1) * scale)}}`;
+      const isWhole = new RegExp(`^(?:a*${edge}b*|b*${edge}a*)$`);
+      for (const show of paths) {
+        await openTemplate(page, { id, show });
+        await page.addStyleTag({ content: `${NO_GROUND} { visibility: hidden !important }` });
+        for (const [at, each] of (await page.locator(shape).all()).entries()) {
+          await each.evaluate((one) => scrollBy(0, one.getBoundingClientRect().top - 100));
+          const { y, height } = await each.evaluate((one) => {
+            const { top, height } = one.getBoundingClientRect();
+            // With a little of what comes next, which has the same ground.
+            return { y: Math.ceil(top), height: Math.floor(height) + 3 };
+          });
+          const lines = await linesOf(await page.screenshot({ clip: { x: 0, y, width, height } }));
+          const broken = lines.flatMap((line, x) => (isWhole.test(line) ? [] : [{ line, x }]));
+          if (broken[0]) {
+            const line = broken[0].line.replace(/(.)\1*/g, (run, one) => `${one}${run.length} `);
+            faults.push(
+              `${shape} ${at + 1} on ${show}: ${broken.length} from ${broken[0].x}: ${line}`,
+            );
+          }
+        }
+      }
+    }
+    expect(faults).toEqual([]);
+    await context.close();
+  });
+}
