@@ -10,7 +10,6 @@ import {
   type ReactNode,
   type Ref,
   type RefAttributes,
-  useCallback,
   useEffect,
   useId,
   useInsertionEffect,
@@ -24,7 +23,7 @@ import { useGridEdit } from "../../hooks/data-grid-edit.js";
 import { useGridHandle } from "../../hooks/data-grid-handle.js";
 import { useGridNews } from "../../hooks/data-grid-news.js";
 import { useGridPresses } from "../../hooks/data-grid-presses.js";
-import { useGridRights } from "../../hooks/data-grid-rights.js";
+import { useGridNames, useGridRights } from "../../hooks/data-grid-rights.js";
 import {
   memory,
   useDrawnFeatures,
@@ -53,7 +52,7 @@ import {
   heldValue,
 } from "../../lib/data-grid-store.js";
 import { tableViewLabels, useTableNotice, useTableText } from "../../lib/data-table-view.js";
-import { columnValue, type DataColumn, type DataValue } from "../../lib/table-model.js";
+import type { DataColumn, DataValue } from "../../lib/table-model.js";
 import type { GridView } from "./data-grid-content.js";
 import { GridNumberEditor, GridTextEditor } from "./data-grid-editor.js";
 import type { MarkWhole } from "./data-grid-head.js";
@@ -198,6 +197,8 @@ function DataGridRender<Row>(props: DataGridProps<Row>, ref: ForwardedRef<HTMLEl
     show: write,
   });
 
+  const nameOf = useGridNames(columns, write);
+
   // ---- Where the columns stand.
 
   const box = useGridBox(scroller, rowHeights[size]);
@@ -265,6 +266,7 @@ function DataGridRender<Row>(props: DataGridProps<Row>, ref: ForwardedRef<HTMLEl
     onCellsChange,
     saving: words.saving,
     refused: words.refused,
+    nameOf,
     announce: say,
   });
   const writing = useGridEdit<Row>({
@@ -275,6 +277,8 @@ function DataGridRender<Row>(props: DataGridProps<Row>, ref: ForwardedRef<HTMLEl
     placeOf,
     canEdit,
     editorOf,
+    problemOf,
+    nameOf,
     change,
     refusedAt,
     forget,
@@ -325,7 +329,6 @@ function DataGridRender<Row>(props: DataGridProps<Row>, ref: ForwardedRef<HTMLEl
   const press = useStableCallback((corner: "start" | "end", event: PointerEvent<HTMLElement>) =>
     cells.handleProps(corner).onPointerDown?.(event),
   );
-  const naming = columns.find(({ rowHeader }) => rowHeader);
   const { sortBy } = words;
   const view = useSameMembers({
     id,
@@ -341,10 +344,7 @@ function DataGridRender<Row>(props: DataGridProps<Row>, ref: ForwardedRef<HTMLEl
     write,
     count,
     editorOf,
-    nameOf: useCallback(
-      (row: Row) => (naming && write(columnValue(naming, row))) || "",
-      [naming, write],
-    ),
+    nameOf,
     commit,
     cancel,
     press,

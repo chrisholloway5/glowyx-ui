@@ -35,8 +35,8 @@ export interface GridView {
   write: (value: DataValue) => string | null;
   count: (value: number) => string;
   editorOf: (column: DataColumn<unknown>) => GridEditor | undefined;
-  /** What a row is called. */
-  nameOf: (row: unknown) => string;
+  /** What a cell is called: "Price, Oak chair". */
+  nameOf: (row: unknown, column: DataColumn<unknown>) => string;
   commit: (place: GridPlace, value: unknown, move?: GridMove) => void;
   cancel: () => void;
   /** Takes hold of a handle at a corner of the range. */

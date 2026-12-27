@@ -12,7 +12,7 @@ import {
   heldValue,
   sign,
 } from "../../lib/data-grid-store.js";
-import { columnLabel, type DataColumn } from "../../lib/table-model.js";
+import type { DataColumn } from "../../lib/table-model.js";
 import { CellContent, contextOf, type GridView, readsRow } from "./data-grid-content.js";
 
 /** What is marked has a tint, and a line around all of it. */
@@ -145,7 +145,7 @@ export const GridCell = memo(
             onCancel={cancel}
             row={row}
             column={column}
-            label={[columnLabel(column), view.nameOf(row)].filter(Boolean).join(", ")}
+            label={view.nameOf(row, column)}
             error={wrong}
             locale={view.locale}
           />

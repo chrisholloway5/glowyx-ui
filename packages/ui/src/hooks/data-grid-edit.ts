@@ -24,6 +24,10 @@ export interface GridEditOptions<Row> {
   placeOf: (place: GridPlace) => CellPosition | null;
   canEdit: (row: Row, column: DataColumn<Row>) => boolean;
   editorOf: (column: DataColumn<Row>) => GridEditor | undefined;
+  /** What is wrong with a value. */
+  problemOf: (column: DataColumn<Row>, row: Row, value: unknown) => string | undefined;
+  /** What a cell is called. */
+  nameOf: (row: Row, column: DataColumn<Row>) => string;
   change: DataGridHandle<Row>["change"];
   refusedAt: (place: GridPlace) => { value: unknown } | undefined;
   forget: (places: readonly GridPlace[]) => void;
@@ -116,9 +120,14 @@ export function useGridEdit<Row>(options: GridEditOptions<Row>) {
     const now = column && heldValue(column, row, store.markOf(place.id, place.column));
     if (isField) store.set({ edit: null });
     options.change([{ ...place, value }]);
-    // Somebody else had written there meanwhile. The one who typed last wins, and hears of it.
-    if (isField && !isSameValue(value, now) && !isSameValue(edit.before, now))
-      say(words.overwritten(options.write(now)));
+    if (column && isField && !isSameValue(value, now)) {
+      // Somebody else had written there meanwhile. The one who typed last wins, and it stands at the cell.
+      const lost = isSameValue(edit.before, now) ? "" : words.overwritten(options.write(now));
+      store.mark("overwritten", lost ? [{ ...place, text: lost }] : []);
+      // The next cell has the focus by then, so that nobody would hear what is said of this one.
+      const news = [options.problemOf(column, row, value), lost].filter(Boolean).join(". ");
+      if (news) say(`${options.nameOf(row, column)}: ${news}`);
+    }
     if (cell && move !== "stay") goOn(cell, move);
   });
 

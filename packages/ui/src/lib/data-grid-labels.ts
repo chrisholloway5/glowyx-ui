@@ -20,7 +20,10 @@ export interface DataGridLabels
   saving: string;
   /** Stands at a cell whose change was refused, with the error's message: "Not saved. The order is closed." */
   refused: (reason: string | undefined) => string;
-  /** Said aloud after an edit, when another value came from elsewhere meanwhile: "It said 12 in the meantime". */
+  /**
+   * Said aloud after an edit when another value came from elsewhere meanwhile, and stands at the cell until the next
+   * edit: "It said 12 in the meantime".
+   */
   overwritten: (value: string) => string;
 }
 

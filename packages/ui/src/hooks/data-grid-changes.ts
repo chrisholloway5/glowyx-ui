@@ -29,6 +29,8 @@ export interface GridChangesOptions<Row> {
   saving: string;
   /** What stands there when it was refused. */
   refused: (reason: string | undefined) => string;
+  /** What a cell is called. */
+  nameOf: (row: Row, column: DataColumn<Row>) => string;
   announce: (message: string) => void;
 }
 
@@ -44,11 +46,11 @@ export function useGridChanges<Row>(options: GridChangesOptions<Row>) {
   const [saving] = useState(() => new Map<number, GridMark[]>());
   /** The last deed that wanted something of a cell. The answer to an older one says nothing of it any more. */
   const [newest] = useState(() => new Map<string, number>());
-  const nameOf = ({ id, column }: GridPlace) => `${column}\n${id}`;
+  const keyOf = ({ id, column }: GridPlace) => `${column}\n${id}`;
 
   const forget = useStableCallback((cells: readonly GridPlace[]) => {
     const had = refused.size;
-    for (const cell of cells) refused.delete(nameOf(cell));
+    for (const cell of cells) refused.delete(keyOf(cell));
     if (refused.size !== had) showRefused();
   });
   const showRefused = () =>
@@ -111,14 +113,14 @@ export function useGridChanges<Row>(options: GridChangesOptions<Row>) {
     const saved = isPromise(answer) ? answer : undefined;
     deeds.current += 1;
     const deed = deeds.current;
-    const isNewest = (cell: GridPlace) => newest.get(nameOf(cell)) === deed;
+    const isNewest = (cell: GridPlace) => newest.get(keyOf(cell)) === deed;
     const show = (of: number, marks: GridMark[]) => {
       if (marks.length > 0) saving.set(of, marks);
       else saving.delete(of);
       mark(`saving ${of}`, marks);
       if (saving.size === 0) newest.clear();
     };
-    if (saved || saving.size > 0) for (const each of changes) newest.set(nameOf(each), deed);
+    if (saved || saving.size > 0) for (const each of changes) newest.set(keyOf(each), deed);
     /** The rows have these values now. An older one that is still on its way must not come back over them. */
     const arrive = () => {
       for (const [of, marks] of saving) {
@@ -149,12 +151,16 @@ export function useGridChanges<Row>(options: GridChangesOptions<Row>) {
           const lost = changes.filter(isNewest);
           for (const { id, column, value } of lost) {
             const cell: GridMark = { id, column, text, tone: "error" };
-            refused.set(nameOf(cell), { mark: cell, value });
+            refused.set(keyOf(cell), { mark: cell, value });
           }
           show(deed, []);
           if (lost.length === 0) return;
           showRefused();
-          options.announce(text);
+          // By then people are somewhere else.
+          const [first, more] = lost;
+          const row = first && !more && rows.get(first.id);
+          const column = columns.get(first?.column ?? "");
+          options.announce(row && column ? `${options.nameOf(row, column)}: ${text}` : text);
         },
       );
     }
@@ -164,7 +170,7 @@ export function useGridChanges<Row>(options: GridChangesOptions<Row>) {
   return {
     change,
     /** What was wanted of a cell and refused, for whoever tries again. */
-    refusedAt: (cell: GridPlace) => refused.get(nameOf(cell)),
+    refusedAt: (cell: GridPlace) => refused.get(keyOf(cell)),
     /** What was refused is no longer wanted. */
     forget,
   };

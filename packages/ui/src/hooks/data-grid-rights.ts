@@ -3,7 +3,7 @@
 import { useCallback } from "react";
 import type { GridEditor } from "../lib/data-grid-store.js";
 import { formatDecimal } from "../lib/decimal-text.js";
-import type { DataColumn, DataValue } from "../lib/table-model.js";
+import { columnLabel, columnValue, type DataColumn, type DataValue } from "../lib/table-model.js";
 import { useSameMembers } from "./data-grid-rows.js";
 
 /** What a bundler puts in: a copied file must compile without Node's types. */
@@ -23,6 +23,19 @@ function warnOf(name: string) {
   }
   console.warn(
     `Glowyx UI: a column of a DataGrid has edit: "${name}", and there is no such editor. Give the grid one with \`editors\`.`,
+  );
+}
+
+/** What rows and cells are called: "Oak chair", and "Price, Oak chair". */
+export function useGridNames<Row>(
+  columns: readonly DataColumn<Row>[],
+  show: (value: DataValue) => string | null,
+) {
+  const naming = columns.find(({ rowHeader }) => rowHeader);
+  return useCallback(
+    (row: Row, column: DataColumn<Row>) =>
+      [columnLabel(column), naming && show(columnValue(naming, row))].filter(Boolean).join(", "),
+    [naming, show],
   );
 }
 

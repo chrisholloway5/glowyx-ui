@@ -359,6 +359,7 @@ describe("DataGrid's edits", () => {
     expect(text(2, 1)).toContain("many");
     expect(cell(2, 1)).toHaveAttribute("aria-invalid", "true");
     expect(cell(2, 1)).toHaveAccessibleDescription("This is not a number");
+    await waitFor(() => expect(said()).toBe("Price, Ash bench: This is not a number"));
     goTo(3, 1);
     await user.keyboard("{F2}");
     await user.clear(field());
@@ -455,8 +456,13 @@ describe("DataGrid's edits", () => {
     act(() => put((rows) => rows.map((row) => (row.id === "oak" ? { ...row, stock: 12 } : row))));
     expect(field()).toHaveValue("8");
     await user.keyboard("{Enter}");
-    expect(text(0, 2)).toBe("8");
-    await waitFor(() => expect(said()).toBe("It said 12 in the meantime"));
+    expect(within(cell(0, 2)).getByText("8")).toBeVisible();
+    await waitFor(() => expect(said()).toBe("In stock, Oak chair: It said 12 in the meantime"));
+    // Others see it at the cell, until the next edit.
+    expect(cell(0, 2)).toHaveAccessibleDescription("It said 12 in the meantime");
+    expect(cell(0, 2)).toHaveAttribute("data-tone", "info");
+    await user.keyboard("3{Enter}");
+    expect(cell(0, 2)).not.toHaveAccessibleDescription();
   });
 });
 
@@ -487,7 +493,8 @@ describe("DataGrid while a change is saved", () => {
     );
     expect(cell(0, 1)).toHaveAttribute("aria-invalid", "true");
     expect(within(cell(0, 1)).getByText("120")).toBeVisible();
-    await waitFor(() => expect(said()).toBe("Not saved. The order is closed."));
+    // The focus is in another cell by then.
+    await waitFor(() => expect(said()).toBe("Price, Oak chair: Not saved. The order is closed."));
     goTo(0, 1);
     await user.keyboard("8{Enter}");
     expect(cell(0, 1)).not.toHaveAttribute("aria-invalid");
@@ -507,6 +514,19 @@ describe("DataGrid while a change is saved", () => {
     expect(text(0, 1)).toContain("9");
     await act(async () => ends[1]?.());
     expect(text(0, 1)).toBe("9");
+  });
+
+  it("says once that a whole block was refused, without a name for each cell", async () => {
+    asked.mockImplementationOnce(() => Promise.reject(new Error("Closed.")));
+    render(<Sheet />);
+    act(() => {
+      grid.current?.change([
+        { id: "oak", column: "price", value: 8 },
+        { id: "elm", column: "price", value: 8 },
+      ]);
+    });
+    await waitFor(() => expect(said()).toBe("Not saved. Closed."));
+    expect(document.querySelectorAll("[role=grid] [aria-invalid]")).toHaveLength(2);
   });
 
   it("brings back what was refused for another try, and Escape or the old value ends it", async () => {
