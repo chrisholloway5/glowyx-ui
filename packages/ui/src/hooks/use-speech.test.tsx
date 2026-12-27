@@ -429,6 +429,8 @@ describe("useSpeech", () => {
       expect(said.map(({ text }) => text)).toEqual(["Theirs."]);
       expect(mine.result.current.status).toBe("idle");
       expect(other.result.current.status).toBe("speaking");
+      act(() => other.result.current.pause());
+      expect(other.result.current.status).toBe("paused");
     },
   );
 

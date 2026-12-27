@@ -118,11 +118,11 @@ function createSpeech() {
     utterance.lang = voice?.lang ?? options.lang ?? document.documentElement.lang;
     utterance.rate = options.rate ?? 1;
     // What an older one says isn't heard any more.
-    const heard =
-      <E>(act: (event: E) => void) =>
-      (event: E) => {
+    function heard<E>(act: (event: E) => void) {
+      return (event: E) => {
         if (own === utterance) act(event);
       };
+    }
     utterance.onboundary = heard(({ name, charIndex, charLength }: SpeechSynthesisEvent) => {
       if (name !== "word") return;
       const rest = piece.text.slice(charIndex);
