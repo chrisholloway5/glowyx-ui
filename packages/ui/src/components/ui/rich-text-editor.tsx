@@ -14,6 +14,7 @@ import {
   $getRoot,
   $getSelection,
   $isDecoratorNode,
+  $isEventFromEmbeddedInput,
   $isNodeSelection,
   $isRangeSelection,
   $nodesOfType,
@@ -30,6 +31,7 @@ import {
   COPY_COMMAND,
   CUT_COMMAND,
   createEditor,
+  DRAGEND_COMMAND,
   DRAGOVER_COMMAND,
   DRAGSTART_COMMAND,
   DROP_COMMAND,
@@ -104,7 +106,7 @@ import {
   typedAddress,
 } from "../../lib/rich-text-format.js";
 import { plainText } from "../../lib/rich-text-letters.js";
-import { $paste, isPictureOfText } from "../../lib/rich-text-paste.js";
+import { $paste, $selectPoint, isPictureOfText } from "../../lib/rich-text-paste.js";
 import { $keepPlace, $putPlace } from "../../lib/rich-text-place.js";
 import { $appendBlocks, $readHtml, $readJson } from "../../lib/rich-text-read.js";
 import { registerUndo } from "../../lib/rich-text-undo.js";
@@ -634,10 +636,26 @@ function useLexical(options: Options) {
         ),
         editor.registerCommand(
           DROP_COMMAND,
-          ({ dataTransfer }) => {
-            const from = dataTransfer?.getData("application/x-lexical-drag");
-            if (!from || dataTransfer?.files.length) return false;
-            return !dragged || from.length > 99 || !from.includes(dragged);
+          (event) => {
+            const data = event.dataTransfer;
+            if (!data || data.files.length > 0) return false;
+            if ($isEventFromEmbeddedInput(event)) return true;
+            const from = data.getData("application/x-lexical-drag");
+            if (dragged && from.length < 99 && from.includes(dragged)) return false;
+            // Browsers put it in by themselves otherwise, and Lexical hears of it only where a caret was.
+            event.preventDefault();
+            $selectPoint(event);
+            $addUpdateTag(PASTE_TAG);
+            $take(data.getData("text/html"), data.getData("text/plain"));
+            return true;
+          },
+          COMMAND_PRIORITY_LOW,
+        ),
+        editor.registerCommand(
+          DRAGEND_COMMAND,
+          () => {
+            dragged = "";
+            return false;
           },
           COMMAND_PRIORITY_LOW,
         ),

@@ -1,4 +1,4 @@
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 import { itemPage } from "./page.js";
 
 const { open } = itemPage("rich-text-editor");
@@ -463,6 +463,36 @@ test("a drop is read as a paste is", everywhere, async ({ page }) => {
   await page.keyboard.type("!");
   await expect(value(page)).toContainText("!");
   await expect(value(page)).not.toContainText("img");
+});
+
+/** Drags the word that is selected by a double click to the start of another. */
+const drag = async (page: Page, word: Locator, to: Locator) => {
+  await word.dblclick({ position: { x: 10, y: 8 } });
+  const [from, target] = [await word.boundingBox(), await to.boundingBox()];
+  if (!from || !target) throw new Error("Not on the page");
+  await page.mouse.move(from.x + 10, from.y + 8);
+  await page.mouse.down();
+  await page.mouse.move(from.x + 30, from.y + 12, { steps: 4 });
+  await page.mouse.move(target.x + 2, target.y + 8, { steps: 8 });
+  await page.mouse.up();
+};
+
+test("what is dragged in lands where it is dropped", everywhere, async ({ page }) => {
+  for (const before of ["nothing", "a caret", "a selection"]) {
+    await open(page, "Drags");
+    const first = textIn(page).getByText("First");
+    if (before === "a caret") await first.click();
+    if (before === "a selection") await first.dblclick();
+    await drag(page, page.getByText("words"), textIn(page).getByText("Second"));
+    await expect(textIn(page), before).toHaveText(/^First line here\s*wordsSecond line$/);
+  }
+});
+
+test("words go from one editor to another", everywhere, async ({ page }) => {
+  await open(page, "Drags");
+  const copy = page.getByRole("textbox", { name: "Copy" });
+  await drag(page, textIn(page).getByText("Second"), copy.getByText("Here"));
+  await expect(copy).toHaveText(/^(Second|line) ?Here$/);
 });
 
 test("a picture can be cut and put elsewhere", async ({ page, context }) => {

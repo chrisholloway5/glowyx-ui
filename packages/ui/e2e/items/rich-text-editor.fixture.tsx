@@ -126,6 +126,78 @@ export const Two = () => (
   </>
 );
 
+class MentionNode extends TextNode {
+  __person = "";
+  $config() {
+    return this.config("mention", { extends: TextNode });
+  }
+  afterCloneFrom(from: this) {
+    super.afterCloneFrom(from);
+    this.__person = from.__person;
+  }
+}
+/** Has a field of its own. */
+class PlaceNode extends DecoratorNode<null> {
+  $config() {
+    return this.config("place", { extends: DecoratorNode });
+  }
+  isInline() {
+    return true;
+  }
+  createDOM() {
+    const input = document.createElement("input");
+    input.size = 6;
+    input.setAttribute("aria-label", "Place");
+    const box = document.createElement("span");
+    box.append(input);
+    return box;
+  }
+  updateDOM() {
+    return false;
+  }
+}
+const mention: RichTextAddition<MentionNode> = {
+  node: MentionNode,
+  $read: (element) => {
+    const { person } = element.dataset;
+    if (!person) return null;
+    const node = $create(MentionNode)
+      .setTextContent(element.textContent ?? "")
+      .setMode("token");
+    node.__person = person;
+    return node;
+  },
+  $write: (node) => ({
+    tag: "span",
+    attributes: { "data-person": node.__person },
+    text: node.getTextContent(),
+  }),
+};
+const place: RichTextAddition<PlaceNode> = {
+  node: PlaceNode,
+  $read: (element) => ("place" in element.dataset ? $create(PlaceNode) : null),
+  $write: () => ({ tag: "span", attributes: { "data-place": "" } }),
+};
+export const Additions = () => (
+  <Editor
+    additions={[mention, place]}
+    defaultValue={
+      '<p>Ask <span data-person="7">@Ines</span> now</p><p>At: <span data-place=""></span> end</p>'
+    }
+  />
+);
+
+/** Words to drag into an editor, from the page and from another one. */
+export const Drags = () => (
+  <>
+    <p>
+      Outside <b>words</b>
+    </p>
+    <Editor defaultValue="<p>First line here</p><p>Second line</p>" />
+    <Editor label="Copy" defaultValue="<p>Here</p>" />
+  </>
+);
+
 export const InDialog = () => (
   <Dialog>
     <DialogTrigger render={<Button />}>Open</DialogTrigger>

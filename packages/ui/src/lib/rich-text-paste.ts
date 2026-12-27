@@ -9,6 +9,7 @@ import {
   $createParagraphNode,
   $createTextNode,
   $findMatchingParent,
+  $getRoot,
   $getSelection,
   $insertNodes,
   $isElementNode,
@@ -17,16 +18,34 @@ import {
 } from "lexical";
 import { $beginInside, $setLink } from "./rich-text-commands.js";
 import { pastedAddress } from "./rich-text-format.js";
+import { plainText } from "./rich-text-letters.js";
 import { $readHtml, isInlineHtml, type ReadOptions } from "./rich-text-read.js";
+
+/** Puts the caret where something was dropped, or at the end where there is no text at that point. */
+export function $selectPoint({ clientX, clientY }: DragEvent): void {
+  const selection = $getRoot().selectEnd();
+  // Firefox has the first alone, Safari until version 26 the second.
+  const at = document.caretPositionFromPoint?.(clientX, clientY);
+  const range = at
+    ? new StaticRange({
+        startContainer: at.offsetNode,
+        startOffset: at.offset,
+        endContainer: at.offsetNode,
+        endOffset: at.offset,
+      })
+    : document.caretRangeFromPoint?.(clientX, clientY);
+  if (range) selection.applyDOMRange(range);
+}
 
 /** Puts it in at the caret. `false` for a picture that may not come along, and nothing beside it. */
 export function $paste(html: string, text: string, options: ReadOptions): boolean {
+  // Firefox has none beside a divider that is alone.
+  if (!$getSelection()) $getRoot().selectEnd();
   $beginInside();
   const selection = $getSelection();
-  if (!selection) return true;
   if ($isRangeSelection(selection)) {
     if ($findMatchingParent(selection.anchor.getNode(), $isCodeNode)) {
-      selection.insertRawText(text);
+      selection.insertRawText(text || plainText(html, "html"));
       return true;
     }
     const address = options.allowed.has("link") ? pastedAddress(text) : null;
@@ -34,7 +53,8 @@ export function $paste(html: string, text: string, options: ReadOptions): boolea
       $setLink(address);
       return true;
     }
-    if (address) {
+    // A link that was copied or dragged has words of its own.
+    if (address && !/<a\s/i.test(html)) {
       $insertNodes([$createLinkNode(address, { rel: null }).append($createTextNode(text.trim()))]);
       return true;
     }
