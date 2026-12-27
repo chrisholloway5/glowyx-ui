@@ -207,7 +207,7 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
       locale,
       parts: near ? { weekday: "long" } : { day: "numeric", month: "short" },
     });
-    const time = formatDate(wall, { locale, parts: { hour: "2-digit", minute: "2-digit" } });
+    const time = formatDate(wall, { locale, parts: { hour: "numeric", minute: "2-digit" } });
     return `${day}, ${time}`;
   };
 
@@ -385,10 +385,13 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
   });
   const tone = shown?.outdated && view === "draft" ? "warning" : "info";
   const title = (shown as { title?: string } | undefined)?.title;
+  // Among several, the line above has said that they are unfinished drafts.
   const heading = shown
     ? shown.by
       ? words.theirs(shown.by, description)
-      : words.found(description)
+      : offered.length > 1
+        ? description
+        : words.found(description)
     : "";
 
   const children = view && (

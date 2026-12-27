@@ -337,7 +337,7 @@ export const ChangedBar = forwardRef<HTMLDivElement, ChangedBarProps>(function C
       ...props,
       children: (
         <>
-          <span data-slot="changed-bar-text" className="wrap-anywhere min-w-0 flex-1">
+          <span data-slot="changed-bar-text" className="wrap-anywhere min-w-0 flex-auto">
             {entries.length > 0 ? words.count(entries.length, day) : words.none(day)}
             {place >= 0 && (
               <span data-slot="changed-bar-at" className="block text-muted-foreground">

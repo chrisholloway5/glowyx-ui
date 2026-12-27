@@ -48,7 +48,7 @@ describe("DraftNotice", () => {
 
   it("writes the date of an older draft, and a draft of somebody else", () => {
     render(<App draft={{ savedAt: "2026-03-02T08:00:00Z", by: "Ben" }} />);
-    expect(root()).toHaveTextContent("Ben’s draft from 2 Mar, 08:00");
+    expect(root()).toHaveTextContent("Ben’s draft from 2 Mar, 8:00");
   });
 
   it("outdated is said in words, with a warning", () => {
@@ -238,7 +238,8 @@ describe("DraftNotice", () => {
     ];
     const { rerender } = render(<App draft={null} drafts={drafts} onContinue={onContinue} />);
     expect(root()).toHaveTextContent("2 unfinished drafts");
-    expect(root()).toHaveTextContent("Autumn");
+    expect(root()).toHaveTextContent("Autumn: Wednesday, 9:00");
+    expect(root()).not.toHaveTextContent("You have");
     await user.click(screen.getByRole("button", { name: "Choose a draft" }));
     await user.click(await screen.findByRole("menuitemradio", { name: /Spring/ }));
     await user.click(go());
@@ -252,7 +253,7 @@ describe("DraftNotice", () => {
     render(<App now={undefined} draft={{ savedAt: new Date().toISOString(), changes: 1 }} />);
     expect(root()).toHaveTextContent("1 change");
     expect(root()).not.toHaveTextContent("1 changes");
-    expect(root()?.textContent).toMatch(/from \w+day, \d\d:\d\d/);
+    expect(root()?.textContent).toMatch(/from \w+day, \d?\d:\d\d/);
   });
 
   it.each([

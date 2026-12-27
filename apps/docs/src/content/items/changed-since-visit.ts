@@ -66,7 +66,7 @@ export default {
   exampleTitles: {
     "changed-since-visit-basic": "Marked parts",
     "changed-since-visit-next-change": "A change while you read",
-    "changed-since-visit-days-ago": "Kept on the device",
+    "changed-since-visit-days-ago": "Nothing new since",
   },
   notes: [
     {

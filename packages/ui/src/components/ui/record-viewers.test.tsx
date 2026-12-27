@@ -169,7 +169,7 @@ describe("RecordViewers", () => {
     await user.keyboard("{Escape}");
     await waitFor(() => expect(trigger()).toHaveFocus());
     await act(() => new Promise((done) => setTimeout(done, 100)));
-    expect(trigger()).toHaveTextContent("Nobody else has this open");
+    expect(screen.getByText("Nobody else has this open")).toBeInTheDocument();
     await user.tab();
     expect(container).toBeEmptyDOMElement();
   });

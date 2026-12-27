@@ -174,7 +174,12 @@ function Face({
       data-slot="record-viewers-face"
       data-idle={idle || undefined}
       data-writing={writing || undefined}
-      className={cn("relative inline-flex shrink-0", idle && "opacity-60")}
+      className={cn(
+        "relative inline-flex shrink-0",
+        // Not by opacity, which takes the initials under their contrast.
+        idle &&
+          "grayscale [&_[data-slot=avatar]]:outline-1 [&_[data-slot=avatar]]:outline-muted-foreground [&_[data-slot=avatar]]:outline-dashed [&_img]:opacity-60",
+      )}
     >
       <Avatar size={faces[size]}>
         {src && <AvatarImage src={src} alt="" />}
@@ -405,24 +410,32 @@ export const RecordViewers = forwardRef<HTMLElement, RecordViewersProps>(functio
                 }, 50);
               }}
             >
-              <PopoverTrigger
-                ref={button}
-                data-slot="record-viewers-trigger"
-                aria-label={people.length > 0 ? sentence(people, words.open, around) : words.nobody}
-                onFocus={() => setHeld(true)}
-                onBlur={() => setHeld(false)}
-                className="flex min-h-6 min-w-6 cursor-(--glowyx-cursor-action,pointer) items-center rounded-full p-0.5 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
+              {/* The button lies over the faces: their initials are no part of its name. */}
+              <span
+                data-slot="record-viewers-summary"
+                className="relative inline-flex min-h-6 min-w-6 items-center p-0.5"
               >
                 <Faces people={people} max={max} size={size} />
                 {people.length === 0 && (
                   <span
                     data-slot="record-viewers-nobody"
+                    aria-hidden="true"
                     className="px-2 text-muted-foreground text-xs"
                   >
                     {words.nobody}
                   </span>
                 )}
-              </PopoverTrigger>
+                <PopoverTrigger
+                  ref={button}
+                  data-slot="record-viewers-trigger"
+                  aria-label={
+                    people.length > 0 ? sentence(people, words.open, around) : words.nobody
+                  }
+                  onFocus={() => setHeld(true)}
+                  onBlur={() => setHeld(false)}
+                  className="absolute inset-0 cursor-(--glowyx-cursor-action,pointer) rounded-full focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
+                />
+              </span>
               <PopoverContent
                 size="sm"
                 finalFocus={() => {
