@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, render, renderHook, screen } from "@testing-library/react";
 import { StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -118,6 +118,23 @@ describe("useSharedState", () => {
     act(() => store.set({ items: ["cup"], price: 6 }));
     expect(renders.names).toBe(2);
     expect(shown()).toEqual(["CUP"]);
+  });
+
+  it("asks a select again that chooses by a prop", () => {
+    const store = createSharedState<Cart>({ items: ["cup", "pot"], price: 5 });
+    const { result, rerender } = renderHook(
+      ({ at }) => useSharedState(store, (now) => now.items[at])[0],
+      { initialProps: { at: 0 } },
+    );
+    expect(result.current).toBe("cup");
+    rerender({ at: 1 });
+    expect(result.current).toBe("pot");
+  });
+
+  it("chooses the part on a server too", () => {
+    const store = createSharedState<Cart>({ items: ["cup", "pot"], price: 5 });
+    expect(renderToString(<Price store={store} />)).toBe("<output>5</output>");
+    expect(renderToString(<Names store={store} />)).toBe("<output>CUP,POT</output>");
   });
 
   it("tells nobody for a value that is the same", () => {

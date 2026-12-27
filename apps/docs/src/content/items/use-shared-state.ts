@@ -16,17 +16,15 @@ export default {
     "state outside React",
   ],
   imports: ["createSharedState", "useSharedState"],
-  usage: `import { createSharedState, useSharedState } from "glowyx-ui";
-
-// Outside of components, so a socket's handler may write to the same one.
+  usage: `// Outside of components, so a socket's handler may write to the same one.
 const cart = createSharedState<{ items: string[] }>({ items: [] });
 
 export function Basket() {
   const [items, setCart] = useSharedState(cart, (now) => now.items);
   return (
-    <button type="button" onClick={() => setCart((now) => ({ ...now, items: [...now.items, "cup"] }))}>
+    <Button onClick={() => setCart((now) => ({ ...now, items: [...now.items, "cup"] }))}>
       Add a cup ({items.length})
-    </button>
+    </Button>
   );
 }`,
   clientUsage: true,
@@ -45,13 +43,13 @@ export function Basket() {
     {
       id: "select",
       title: "Choose the part to read",
-      text: "The second argument chooses the part a component reads, and the component renders again only when that part changes. The third argument says when two of those parts count as the same, which keeps a component from rendering again for a part that didn't change: it is there for a select that makes a new object or list at each call. Without it, `Object.is` is used.",
-      code: "const [items, setCart] = useSharedState(cart, (now) => now.items);\nconst [rows, setCart] = useSharedState(cart, (now) => now.items.map(toRow), (a, b) => a.length === b.length);",
+      text: "The second argument chooses the part a component reads, and the component renders again only when that part changes. The third argument says when two of those parts count as the same, which keeps a component from rendering again for a part that didn't change: it is there for a select that makes a new object or list at each call. Without it, `Object.is` is used. The select may use props: a new one is asked again.",
+      code: "const [items, setCart] = useSharedState(cart, (now) => now.items);\nconst [names] = useSharedState(\n  cart,\n  (now) => now.items.map((item) => item.name),\n  (a, b) => a.join() === b.join(),\n);",
     },
     {
       id: "server",
       title: "On a server",
-      text: "While React takes the page over, every component gets the value the store was created with, so the pages of two people never mix. A `set` on a server does nothing and warns in development. The store is made once per server process, so give each request its own if the value belongs to one person.",
+      text: "A server makes the store once for all visitors. So a `set` does nothing there and warns in development, and until React has taken the page over every component gets the value the store was created with: the pages of two people never mix. What belongs to one person, such as their cart, is set in the browser, or given to the page as a prop.",
     },
     {
       id: "announce",

@@ -21,16 +21,18 @@ export interface SharedState<T> {
   subscribe(listener: () => void): () => void;
 }
 
+const itself = (now: unknown) => now;
+
 /** What each store was created with, for a server and the first render in the browser. */
 const firsts = new WeakMap<object, unknown>();
 
-/** A server has no page to tell, so a write there is lost and may be a mistake. */
+/** A server renders for everybody: what one visitor wrote there, the next one would read. */
 const onServer = () => typeof window === "undefined";
 
 function warn(what: string): void {
   if (process.env.NODE_ENV !== "production") {
     console.warn(
-      `Glowyx UI: ${what} on a server, where no component listens yet. It does nothing.`,
+      `Glowyx UI: ${what} of a shared state was called on a server, where all visitors share it. It does nothing there.`,
     );
   }
 }
@@ -52,26 +54,30 @@ export function useSharedState<T, Part = T>(
   same?: ((a: Part, b: Part) => boolean) | undefined,
 ): [value: Part, set: SetSharedState<T>] {
   // Without a select the part is the whole value, so the answer is the value itself.
-  const choose = (select ?? ((now: T) => now)) as (now: T) => Part;
+  const choose = select ?? (itself as (now: T) => Part);
   const equal = same ?? Object.is;
-  const cache = useRef<{ now: T; part: Part } | null>(null);
+  const cache = useRef<{ now: T; choose: (now: T) => Part; part: Part } | null>(null);
 
   // A select that makes a new object at each call would render for ever. So the last answer is kept
-  // while the store's value is the same, and while `same` says two answers are the same.
-  const read = (): Part => {
-    const now = state.get();
+  // while value and select are the same, and while `same` says that two answers are. A new select
+  // is asked again: it may choose by a prop that has changed.
+  const read = (now: T): Part => {
     const last = cache.current;
-    if (last && Object.is(last.now, now)) return last.part;
+    if (last && Object.is(last.now, now) && last.choose === choose) return last.part;
     const part = choose(now);
     if (last && equal(last.part, part)) {
-      cache.current = { now, part: last.part };
+      cache.current = { now, choose, part: last.part };
       return last.part;
     }
-    cache.current = { now, part };
+    cache.current = { now, choose, part };
     return part;
   };
 
-  const value = useStore(state.subscribe, read, () => firsts.get(state) as Part);
+  const value = useStore(
+    state.subscribe,
+    () => read(state.get()),
+    () => read(firsts.get(state) as T),
+  );
 
   return [value, state.set];
 }
