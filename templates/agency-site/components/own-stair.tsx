@@ -65,7 +65,7 @@ export function OwnStair({ project: { stair, price } }: { project: Project }) {
               </div>
             ))}
           </dl>
-          <p className="mt-3 text-muted-foreground text-sm">{words.stair.figure}</p>
+          <p className="mt-3 text-muted-foreground text-sm print:hidden">{words.stair.figure}</p>
         </div>
         <div
           aria-hidden="true"

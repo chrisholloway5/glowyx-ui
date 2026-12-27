@@ -100,7 +100,7 @@ figcaption {
 }
 /* In these weights the font that stands in until Archivo is there is no wider, and no line of a title breaks anew. */
 :root {
-  --glowyx-heading-weight: 700;
+  --glowyx-heading-weight: 720;
 }
 :where(h1, h2, h3, h4) {
   --font-weight-semibold: 760;

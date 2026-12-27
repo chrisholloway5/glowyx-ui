@@ -150,7 +150,7 @@ export function JobPage({
             <span className="min-w-0">{company.name}</span>
             {job.sample && <SampleNotice>{labels.sample}</SampleNotice>}
           </p>
-          <SectionTitle className="max-w-[24ch] text-balance text-4xl/[1.1] tracking-[-0.03em] @2xl:text-5xl/[1.08] @5xl:text-6xl/[1.05] print:text-3xl">
+          <SectionTitle className="max-w-[14em] text-balance text-4xl/[1.1] tracking-[-0.03em] @2xl:text-5xl/[1.08] @5xl:text-6xl/[1.05] print:text-3xl">
             {job.title}
           </SectionTitle>
           {job.about && (

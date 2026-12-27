@@ -17,7 +17,7 @@ export interface TalkWay {
 export { locale } from "@/content/words";
 
 export const text = {
-  title: "Half an hour about your stair",
+  title: "Half an hour for your stair",
   description:
     "Choose a time, and say in two sentences what it is about. It costs nothing, also when we end up telling you that you don't need us.",
 };

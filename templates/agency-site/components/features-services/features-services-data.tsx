@@ -19,7 +19,7 @@ export interface Service {
 
 /** The services themselves are files in content/services/. */
 export const text = {
-  title: "From one bad step to a cliff",
+  title: "From a bad step to a cliff",
   description:
     "A price is for drawing, building and fitting. If your stair is different, you have that in writing before we begin.",
 };
