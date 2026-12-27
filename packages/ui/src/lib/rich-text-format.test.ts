@@ -114,3 +114,8 @@ describe("the letters alone", () => {
     },
   );
 });
+
+it("reads a long row of spaces at once", () => {
+  const html = `<p style="white-space:pre">a${" ".repeat(50_000)}b </p>`;
+  expect(quickest(1000, () => void through(html))).toBeLessThan(1000);
+});

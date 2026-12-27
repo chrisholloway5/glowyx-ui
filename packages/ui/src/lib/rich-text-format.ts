@@ -83,9 +83,10 @@ export function linkAddress(text: string): string | null {
 /** What somebody means who types "example.com" or "ines@example.com" where an address belongs. */
 export function typedAddress(text: string): string | null {
   const typed = text.trim();
-  if (/^[^\s@/:]+@[^\s@/]+\.[^\s@/]+$/.test(typed)) return linkAddress(`mailto:${typed}`);
+  // Dot by dot, so that a row of dots is read once.
+  if (/^[^\s@/:]+@[^\s@/.]+(?:\.[^\s@/.]+)+$/.test(typed)) return linkAddress(`mailto:${typed}`);
   // Not "localhost:3000" and "example.com:80", whose first word only looks like a scheme.
-  const bare = /^[^\s/:?#]+\.[^\s/:?#]+(?::\d+)?(?:[/?#]|$)|^localhost(?::\d+)?(?:[/?#]|$)/i;
+  const bare = /^(?:localhost|[^\s/:?#.]+(?:\.[^\s/:?#.]+)+\.?)(?::\d+)?(?:[/?#]|$)/i;
   return linkAddress(bare.test(typed) ? `https://${typed}` : typed);
 }
 
@@ -313,7 +314,7 @@ function $blocksIn(
     if (!open) return;
     const last = open.getLastDescendant();
     if ($isTextNode(last) && last.getTextContent().endsWith(" ")) {
-      const text = last.getTextContent().replace(/ +$/, "");
+      const text = last.getTextContent().replace(/(?<! ) +$/, "");
       if (text) last.setTextContent(text);
       else last.remove();
     } else if ($isLineBreakNode(last)) {
