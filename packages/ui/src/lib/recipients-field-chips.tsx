@@ -8,7 +8,11 @@ import { isEmail } from "./email-field-suggest.js";
 import type { FieldSize } from "./field-styles.js";
 import type { Recipient, RecipientsFieldLabels, RecipientsLine } from "./recipients-field-text.js";
 
-export const DRAGGED = "application/x-glowyx-recipient";
+/**
+ * The chip that is being dragged. Kept here, because Safari doesn't show a kind of data of our own
+ * while something is over a drop target.
+ */
+export const dragged: { current: [RecipientsLine, string] | undefined } = { current: undefined };
 
 export interface RecipientsChipsProps {
   line: RecipientsLine;
@@ -72,9 +76,14 @@ export const RecipientsChips = memo(function RecipientsChips({
             data-outside={isFar || undefined}
             data-flashing={flashing.includes(one.address) || undefined}
             draggable={canChange}
-            onDragStart={(event) =>
-              event.dataTransfer.setData(DRAGGED, JSON.stringify([line, one.address]))
-            }
+            onDragStart={(event) => {
+              dragged.current = [line, one.address];
+              // Firefox drags nothing without data.
+              event.dataTransfer.setData("text/plain", one.address);
+            }}
+            onDragEnd={() => {
+              dragged.current = undefined;
+            }}
             onContextMenu={(event) => {
               if (!canChange) return;
               event.preventDefault();
@@ -96,6 +105,8 @@ export const RecipientsChips = memo(function RecipientsChips({
               type="button"
               data-slot="recipients-field-name"
               data-chip-stop=""
+              // Safari starts no drag from a button that isn't draggable itself.
+              draggable={canChange}
               tabIndex={-1}
               aria-label={said.filter(Boolean).join(", ")}
               aria-describedby={canChange ? hintId : undefined}

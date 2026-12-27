@@ -18,7 +18,7 @@ import { useStableCallback } from "../hooks/use-stable-callback.js";
 import { chipClasses } from "./chip-styles.js";
 import { type FieldSize, fieldClasses } from "./field-styles.js";
 import { popupClasses } from "./popup-styles.js";
-import { DRAGGED, RecipientsChips } from "./recipients-field-chips.js";
+import { dragged, RecipientsChips } from "./recipients-field-chips.js";
 import {
   hasSeparator,
   type Recipient,
@@ -185,13 +185,13 @@ export const RecipientsLineField = forwardRef<RecipientsLineHandle, RecipientsLi
             if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
           }}
           onDragOver={(event) => {
-            if (canChange && event.dataTransfer.types.includes(DRAGGED)) event.preventDefault();
+            if (canChange && dragged.current) event.preventDefault();
           }}
           onDrop={(event) => {
-            const data = event.dataTransfer.getData(DRAGGED);
-            if (!canChange || !data) return;
+            if (!canChange || !dragged.current) return;
             event.preventDefault();
-            const [from, address] = JSON.parse(data) as [RecipientsLine, string];
+            const [from, address] = dragged.current;
+            dragged.current = undefined;
             onMove(from, address, line);
           }}
         >
