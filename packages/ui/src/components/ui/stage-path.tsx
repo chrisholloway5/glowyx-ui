@@ -392,7 +392,7 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
   return usePart(
     "div",
     "stage-path",
-    cn("@container flex w-full min-w-0 flex-col gap-2", small ? "text-xs" : "text-sm"),
+    cn("@container flex w-full min-w-48 flex-col gap-2", small ? "text-xs" : "text-sm"),
     {
       ...props,
       children: (
@@ -569,11 +569,11 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
                   className="size-4 shrink-0"
                 />
               )}
-              <span suppressHydrationWarning>
+              <bdi suppressHydrationWarning>
                 {long
                   ? labels.tooLong(days, numbers.format(days), numbers.format(usual))
                   : labels.inStage(days, numbers.format(days))}
-              </span>
+              </bdi>
             </p>
           )}
 
