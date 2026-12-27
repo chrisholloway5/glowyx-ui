@@ -164,7 +164,7 @@ const Window = forwardRef<HTMLElement, Common & { rows: Rows }>(function Window(
         data-slot="chart-brush-handle"
         data-end={which}
         className={cn(
-          "absolute inset-y-0 flex w-6 items-center justify-center rounded-sm has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-ring",
+          "absolute inset-y-0 flex w-6 items-center justify-center rounded-sm has-[input:focus-visible]:outline-hidden has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-ring",
           disabled ? "cursor-default" : "cursor-ew-resize",
         )}
         style={{

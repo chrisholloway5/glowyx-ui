@@ -9,6 +9,7 @@ const days = Array.from({ length: 120 }, (_, i) => ({
 export default function ChartBrushPresets() {
   return (
     <LineChart
+      className="w-full max-w-xl"
       data={days}
       index="day"
       indexScale="time"

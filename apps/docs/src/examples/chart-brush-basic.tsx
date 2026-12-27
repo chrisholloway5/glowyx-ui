@@ -8,6 +8,7 @@ const days = Array.from({ length: 90 }, (_, i) => ({
 export default function ChartBrushBasic() {
   return (
     <AreaChart
+      className="w-full max-w-xl"
       data={days}
       index="day"
       indexScale="time"
