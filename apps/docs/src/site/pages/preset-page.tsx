@@ -37,7 +37,7 @@ const classes = (count: number) => (count === 1 ? "1 class" : `${count} classes`
 /** A file's code, to copy by hand: as the CLI writes it, if it has it. */
 function FileCode({ id }: { id: string }) {
   const path = `packages/ui/src/themes/${id}.css`;
-  const file = hasItem(id) ? copiedFile(id, `styles/${id}.css`) : codeFile(path);
+  const file = hasItem(id) ? copiedFile(id, `styles/${id}.css`) : codeFile(id, path);
   return <LateCode file={file} title={`${id}.css`} source={sourceUrl(path)} />;
 }
 

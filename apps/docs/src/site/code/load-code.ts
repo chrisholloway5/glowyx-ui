@@ -1,6 +1,6 @@
 import { type RegistryItem, targetPath, withDefaultAliases } from "../../content/copied-file.ts";
 import { withBasePath } from "../base-path";
-import type { CodeFile, CopiedInks } from "./code-file";
+import { type CodeFile, type CopiedInks, type OurCode, partsOf } from "./code-file";
 import { isWhole, type PackedRuns, type Runs, unpack } from "./runs";
 
 const kept = new Map<string, Promise<unknown>>();
@@ -35,6 +35,9 @@ async function loadCopied(address: string, path: string): Promise<Runs> {
 
 /** The coloured text of a file. */
 export async function loadCode(file: CodeFile): Promise<Runs> {
-  const [address = "", path] = file.split("#");
-  return path ? loadCopied(address, path) : unpack(await fetched<PackedRuns>(address));
+  const [address, part] = partsOf(file);
+  if (address.startsWith("/code/copied/")) return loadCopied(address, part);
+  const packed = (await fetched<OurCode>(address))[part];
+  if (!packed) throw new Error(`${address} has no ${part}`);
+  return unpack(packed);
 }

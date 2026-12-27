@@ -448,7 +448,7 @@ const later: readonly { title: string; files: RegExp; most: number; together?: t
     files: /^icons\/[^/]+\/[^/]+\.json$/,
     most: 40 * kB,
   },
-  { title: "Code file", files: /^code\/.+\/.+\.json$/, most: 60 * kB },
+  { title: "Code of a piece", files: /^code\/.+\/.+\.json$/, most: 60 * kB },
 ];
 
 /**

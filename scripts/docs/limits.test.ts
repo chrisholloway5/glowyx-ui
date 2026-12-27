@@ -237,14 +237,14 @@ describe("judge", () => {
           ["search/components.json", 60_000],
           ["search/fonts.json", 41_000],
           ["search/texts.json", 60_000],
-          ["code/ours/a.tsx.json", 59_000],
-          ["code/ours/b.tsx.json", 61_000],
+          ["code/ours/a.json", 59_000],
+          ["code/ours/b.json", 61_000],
         ]),
       }),
     );
     expect(problems).toEqual([
       "Search: all names: 101 kB together, gzipped, over 100 kB",
-      "/code/ours/b.tsx.json: 61 kB gzipped, over 60 kB",
+      "/code/ours/b.json: 61 kB gzipped, over 60 kB",
     ]);
   });
 

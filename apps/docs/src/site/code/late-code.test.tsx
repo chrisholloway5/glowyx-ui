@@ -33,8 +33,11 @@ beforeEach(() => {
   answers = true;
   vi.stubGlobal("fetch", async (address: string) => {
     fetched.push(address);
+    const names = ["a.tsx", "b.tsx", "c.tsx", "d.tsx"];
     return answers
-      ? Response.json(pack([["k", `code of ${address.split("/").at(-1)}`]]))
+      ? Response.json(
+          Object.fromEntries(names.map((name) => [name, pack([["k", `code of ${name}`]])])),
+        )
       : new Response("", { status: 404 });
   });
 });
@@ -43,8 +46,8 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-const file = (name: string) => ({
-  file: codeFile(`components/ui/${name}`),
+const file = (name: string, piece = name.slice(0, 1)) => ({
+  file: codeFile(piece, `apps/docs/src/examples/${name}`),
   title: `components/ui/${name}`,
   source: `https://github.com/x/${name}`,
   lines: 12,
@@ -55,13 +58,13 @@ it("links to the file on GitHub until the code is there, and fetches it when it 
   expect(screen.getByRole("link").getAttribute("href")).toBe("https://github.com/x/a.tsx");
   expect(fetched).toEqual([]);
   show();
-  await screen.findByText("code of a.tsx.json");
+  await screen.findByText("code of a.tsx");
   expect(screen.queryByRole("link")).toBeNull();
   unmount();
   render(<LateCode {...file("a.tsx")} />);
   show();
-  await screen.findByText("code of a.tsx.json");
-  expect(fetched).toEqual(["/code/ours/components/ui/a.tsx.json"]);
+  await screen.findByText("code of a.tsx");
+  expect(fetched).toEqual(["/code/ours/a.json"]);
 });
 
 it("says when it couldn't load, keeps the link, and tries again", async () => {
@@ -74,7 +77,7 @@ it("says when it couldn't load, keeps the link, and tries again", async () => {
   const again = screen.getByRole("button", { name: "Try again" });
   again.focus();
   fireEvent.click(again);
-  const code = await screen.findByText("code of b.tsx.json");
+  const code = await screen.findByText("code of b.tsx");
   expect(document.activeElement?.contains(code)).toBe(true);
 });
 
@@ -137,8 +140,8 @@ it("copies a file of a list without opening it", async () => {
   vi.stubGlobal("navigator", {
     clipboard: { writeText: async (text: string) => written.push(text) },
   });
-  render(<CodeFiles files={[file("c.tsx"), file("d.tsx")]} />);
+  render(<CodeFiles files={[file("c.tsx", "c"), file("d.tsx", "c")]} />);
   fireEvent.click(screen.getByRole("button", { name: "Copy d.tsx" }));
-  await waitFor(() => expect(written).toEqual(["code of d.tsx.json\n"]));
+  await waitFor(() => expect(written).toEqual(["code of d.tsx\n"]));
   expect(document.querySelector("details[open]")).toBeNull();
 });

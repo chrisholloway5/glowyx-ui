@@ -52,7 +52,7 @@ export function BlockFiles({
         const path = `apps/docs/src/blocks/${id}/${name}`;
         const title = form === "copied" ? `components/${id}/${name}` : name;
         return {
-          file: form === "copied" ? copiedFile(id, title) : codeFile(path),
+          file: form === "copied" ? copiedFile(id, title) : codeFile(id, path),
           title,
           source: sourceUrl(path),
           lines: linesOf(code),

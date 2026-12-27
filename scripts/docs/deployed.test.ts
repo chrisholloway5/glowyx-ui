@@ -119,15 +119,15 @@ describe("siteProblems", () => {
   });
 
   it("finds code that a page fetches and nobody wrote", async () => {
-    await put("code/ours/apps/docs/src/examples/a-basic.tsx.json", "[]");
+    await put("code/ours/a.json", '{"a-basic.tsx":["f1","a"]}');
     const box = (name: string) =>
-      `{\\"file\\":\\"/code/ours/apps/docs/src/examples/${name}.tsx.json\\"}`;
+      `{\\"file\\":\\"/code/ours/${name.slice(0, 1)}.json#${name}.tsx\\"}`;
     await put(
       "docs/a/index.html",
       `<title>A</title><script>self.push("${box("a-basic")}${box("b-basic")}")</script>`,
     );
     expect(await problems()).toEqual([
-      "docs/a/index.html points to /code/ours/apps/docs/src/examples/b-basic.tsx.json, which isn't there",
+      "docs/a/index.html points to /code/ours/b.json#b-basic.tsx, which isn't there",
     ]);
   });
 

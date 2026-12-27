@@ -27,23 +27,31 @@ beforeAll(async () => {
 }, 180_000);
 afterAll(() => rmSync(out, { recursive: true, force: true }));
 
-const read = (path: string) => textOf(unpack(JSON.parse(files.get(path) ?? "[]")));
+/** Our own files on the page of a piece, by their names. */
+const ours = (id: string) => JSON.parse(files.get(`code/ours/${id}.json`) ?? "{}");
+const read = (id: string, name: string) => textOf(unpack(ours(id)[name]));
 
-it("has the examples and a template's files as they stand, and nobody's tests", async () => {
+it("has all examples of a piece in one file, as they stand, and so a section's, without its tests", async () => {
   const library = await loadLibrary();
-  for (const path of [
-    "apps/docs/src/examples/select-basic.tsx",
-    "apps/docs/src/blocks/analytics-dashboard/analytics-dashboard-data.ts",
-  ]) {
-    expect(read(`code/ours/${path}.json`)).toBe(library.read(path).trimEnd());
-  }
-  expect([...files.keys()].filter((path) => path.includes(".test."))).toEqual([]);
+  const select = library.items.find(({ id }) => id === "select");
+  const keys = select && "examples" in select ? select.examples : [];
+  expect(keys.length).toBeGreaterThan(1);
+  expect(Object.keys(ours("select"))).toEqual(keys.map((key) => `${key}.tsx`));
+  expect(read("select", "select-basic.tsx")).toBe(
+    library.read("apps/docs/src/examples/select-basic.tsx").trimEnd(),
+  );
+  const data = "analytics-dashboard-data.ts";
+  expect(read("analytics-dashboard", data)).toBe(
+    library.read(`apps/docs/src/blocks/analytics-dashboard/${data}`).trimEnd(),
+  );
+  const names = Object.keys(ours("analytics-dashboard"));
+  expect(names.filter((name) => name.includes(".test."))).toEqual([]);
 });
 
 it("leaves out of an example what is for our linter", async () => {
   const path = "apps/docs/src/examples/back-to-top-basic.tsx";
   expect((await loadLibrary()).read(path)).toContain("biome-ignore");
-  const code = read(`code/ours/${path}.json`);
+  const code = read("back-to-top", "back-to-top-basic.tsx");
   expect(code).toContain("<BackToTop");
   expect(code).not.toContain("biome-ignore");
 });
