@@ -436,7 +436,11 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
                 tabIndex={-1}
                 className="wrap-anywhere rounded-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
               >
-                {title && <bdi>{title}: </bdi>}
+                {title && (
+                  <>
+                    <bdi>{title}</bdi>:{" "}
+                  </>
+                )}
                 {heading}
                 {shown.changes !== undefined && ` · ${words.changes(shown.changes)}`}
               </span>
