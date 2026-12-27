@@ -309,6 +309,11 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
   /** Whether an entry of a menu was chosen: the focus then doesn't go back to the menu's button. */
   const chose = useRef(false);
 
+  const set = (dealId: string, change: Change | undefined) =>
+    update((all) => {
+      if (change) all[dealId] = change;
+      else delete all[dealId];
+    });
   const send = useStableCallback(async (dealId: string, change: Change, answer?: string) => {
     const { seq, company, closing, to } = change;
     const server = actions ?? sampleActions;
@@ -327,7 +332,9 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
       why = labels.failed;
     }
     clearTimeout(patience);
-    setUnanswered(({ [seq]: _, ...rest }) => rest);
+    setUnanswered((all) =>
+      Object.fromEntries(Object.entries(all).filter(([one]) => one !== String(seq))),
+    );
     const latest = changesNow.current[dealId];
     set(dealId, (why ? without : answered)(latest, seq));
     // An older answer takes nothing back that came after it.
@@ -344,11 +351,6 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
     ]);
     announce(message);
   });
-  const set = (dealId: string, change: Change | undefined) =>
-    update((all) => {
-      if (change) all[dealId] = change;
-      else delete all[dealId];
-    });
 
   const go = (deal: Deal, change: Change, answer?: string) => {
     focusNext.current = { id: deal.id, via: change.via };
@@ -516,12 +518,12 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
           aria-controls={`${id}expected`}
           onClick={() => setExplained(!isExplained)}
         >
-          <span>
+          <span suppressHydrationWarning>
             {labels.expected(expected)}
             {all.missing > 0 && (
               <>
                 {" "}
-                <span className="block font-normal text-xs">
+                <span suppressHydrationWarning className="block font-normal text-xs">
                   {labels.without(all.missing, written.format(all.missing))}
                 </span>
               </>

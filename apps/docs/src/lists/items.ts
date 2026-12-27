@@ -75,6 +75,7 @@ import appStoreButtonItem from "../content/items/app-store-button.ts";
 import appointmentDaysItem from "../content/items/appointment-days.ts";
 import appointmentPickerItem from "../content/items/appointment-picker.ts";
 import approvalChainItem from "../content/items/approval-chain.ts";
+import approvalQueueItem from "../content/items/approval-queue.ts";
 import approvalStepsItem from "../content/items/approval-steps.ts";
 import arcDiagramItem from "../content/items/arc-diagram.ts";
 import arcDiagramLayoutItem from "../content/items/arc-diagram-layout.ts";
@@ -389,6 +390,7 @@ import dateTimePickerTimesItem from "../content/items/date-time-picker-times.ts"
 import dateTimePickerValueItem from "../content/items/date-time-picker-value.ts";
 import dateUtilsItem from "../content/items/date-utils.ts";
 import dayHeadingItem from "../content/items/day-heading.ts";
+import dealsBoardItem from "../content/items/deals-board.ts";
 import decimalTextItem from "../content/items/decimal-text.ts";
 import decisionBoxItem from "../content/items/decision-box.ts";
 import deletionCheckItem from "../content/items/deletion-check.ts";
@@ -1351,6 +1353,7 @@ import menuItem from "../content/items/menu.ts";
 import menuCloseIconItem from "../content/items/menu-close-icon.ts";
 import menubarItem from "../content/items/menubar.ts";
 import mergeClassNameItem from "../content/items/merge-class-name.ts";
+import mergeDuplicatesItem from "../content/items/merge-duplicates.ts";
 import messageItem from "../content/items/message.ts";
 import messageActionsItem from "../content/items/message-actions.ts";
 import messageEditorItem from "../content/items/message-editor.ts";
@@ -1437,6 +1440,7 @@ import pagerItem from "../content/items/pager.ts";
 import paginationItem from "../content/items/pagination.ts";
 import paginationRangeItem from "../content/items/pagination-range.ts";
 import panZoomItem from "../content/items/pan-zoom.ts";
+import panelAlertRuleItem from "../content/items/panel-alert-rule.ts";
 import panelAttentionItem from "../content/items/panel-attention.ts";
 import panelSizesItem from "../content/items/panel-sizes.ts";
 import panelTrendItem from "../content/items/panel-trend.ts";
@@ -1464,6 +1468,7 @@ import paymentMethodPickerItem from "../content/items/payment-method-picker.ts";
 import paymentScheduleItem from "../content/items/payment-schedule.ts";
 import pdfSourceItem from "../content/items/pdf-source.ts";
 import pendingValueItem from "../content/items/pending-value.ts";
+import peopleDirectoryItem from "../content/items/people-directory.ts";
 import peoplePickerItem from "../content/items/people-picker.ts";
 import peoplePickerListItem from "../content/items/people-picker-list.ts";
 import peoplePickerStatusItem from "../content/items/people-picker-status.ts";
@@ -3008,6 +3013,7 @@ export const items = listOf(
   aiStartItem,
   analyticsDashboardItem,
   settingsAppearanceItem,
+  approvalQueueItem,
   settingsAssistantItem,
   settingsBillingItem,
   bulkChangeItem,
@@ -3015,6 +3021,7 @@ export const items = listOf(
   checkInboxItem,
   emailConfirmItem,
   formCreateItem,
+  dealsBoardItem,
   settingsSessionsItem,
   emailDigestItem,
   exportDialogItem,
@@ -3022,11 +3029,14 @@ export const items = listOf(
   forgotPasswordItem,
   inviteTeamItem,
   settingsMembersItem,
+  mergeDuplicatesItem,
   panelAttentionItem,
   newPasswordItem,
   settingsNotificationsItem,
+  panelAlertRuleItem,
   settingsPasswordItem,
   paymentFailedItem,
+  peopleDirectoryItem,
   settingsProfileItem,
   formDrawerItem,
   recordPageItem,

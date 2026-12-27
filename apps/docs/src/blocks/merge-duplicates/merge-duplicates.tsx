@@ -335,7 +335,9 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
         why = labels.failed;
       }
       clearTimeout(patience);
-      setUnanswered(({ [seq]: _, ...rest }) => rest);
+      setUnanswered((all) =>
+        Object.fromEntries(Object.entries(all).filter(([one]) => one !== String(seq))),
+      );
       // An answer to an older try takes back nothing.
       if (latest.current.get(pair.id) !== seq) return !why;
       if (!why) {

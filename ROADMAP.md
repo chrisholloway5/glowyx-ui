@@ -20,8 +20,8 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.3.1: two more whole templates](#031-two-more-whole-templates) | planned | 98 finished |
-| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1,012 to come |
+| [0.3.1: two more whole templates](#031-two-more-whole-templates) | planned | 103 finished |
+| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1,007 to come |
 | [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 768 to come |
 | [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 641 to come |
 | [0.3.0: from 416 components to 669](#030-from-416-components-to-669) | **out, the newest** |  |
@@ -38,7 +38,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | | Released | Finished for 0.3.1 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
-| **React components**, with sections and pages to copy | 817 | +47 | 0 | **864** | 6,000 or more | 0.6.0 | 14 % `■□□□□□□□□□` |
+| **React components**, with sections and pages to copy | 817 | +52 | 0 | **869** | 6,000 or more | 0.6.0 | 14 % `■□□□□□□□□□` |
 | **Whole templates**: a finished website or app to start from | 8 | +2 | 0 | **10** | 30 or more | 0.6.0 | 33 % `■■■□□□□□□□` |
 | **Icons**, each counted once, though every one comes in five styles | 7,085 | 0 | 0 | **7,085** | 30,000 or more | 0.6.0 | 23 % `■■□□□□□□□□` |
 | **Fonts**, without the pairings | 532 | 0 | 0 | **532** | 1,500 or more | 0.6.0 | 35 % `■■■□□□□□□□` |
@@ -89,9 +89,9 @@ The React components by group, each with a goal of its own for 0.6.0:
 | Interactive effects | 35 | 0 | 96 | 134 | 265 | 13 % `■□□□□□□□□□` |
 | Animated icons | 38 | 0 | 124 | 148 | 310 | 12 % `■□□□□□□□□□` |
 | Sections and pages for websites | 86 | 0 | 442 | 482 | 1,010 | 8 % `□□□□□□□□□□` |
-| Sections and pages for apps | 42 | +3 | 427 | 548 | 1,020 | 4 % `□□□□□□□□□□` |
+| Sections and pages for apps | 42 | +8 | 422 | 548 | 1,020 | 4 % `□□□□□□□□□□` |
 | Sections and pages for shops and bookings | 20 | 0 | 121 | 119 | 260 | 7 % `□□□□□□□□□□` |
-| **Together** | 817 | +47 | 2,300 | 3,196 | 6,360 | 13 % `■□□□□□□□□□` |
+| **Together** | 817 | +52 | 2,295 | 3,196 | 6,360 | 13 % `■□□□□□□□□□` |
 
 <!-- /sync:groups -->
 
@@ -243,7 +243,7 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 
 <!-- sync:finished -->
 
-**98 pieces wait for 0.3.1.** [The page on 0.3.1](docs/roadmap/0.3.1.md) says of each what it is.
+**103 pieces wait for 0.3.1.** [The page on 0.3.1](docs/roadmap/0.3.1.md) says of each what it is.
 
 <details>
 <summary>Components: 39</summary>
@@ -264,9 +264,11 @@ Bullet Chart, Error Budget, Event Strip, Gauge, Uptime Bar
 </details>
 
 <details>
-<summary>Sections and pages for apps: 3</summary>
+<summary>Sections and pages for apps: 8</summary>
 
+- **Dashboards:** Panel Alert Rule
 - **Settings:** Assistant Settings, Payment Failed, Usage and Limits
+- **Work screens:** Approval Queue, Deals Board, Merge Duplicates, People Directory
 
 </details>
 
@@ -482,13 +484,13 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 <!-- sync:plan-0.3.1 -->
 
-**By name:** 98 finished. [The page on 0.3.1](docs/roadmap/0.3.1.md) names all of them and says of each what it is. With all of these, there are 864 React components.
+**By name:** 103 finished. [The page on 0.3.1](docs/roadmap/0.3.1.md) names all of them and says of each what it is. With all of these, there are 869 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
 | Components | 39 | 0 | 0 |
 | Charts | 5 | 0 | 0 |
-| Sections and pages for apps | 3 | 0 | 0 |
+| Sections and pages for apps | 8 | 0 | 0 |
 | Whole templates | 2 | 0 | 0 |
 | For developers | 46 | 0 | 0 |
 | Themes and styles | 3 | 0 | 0 |
@@ -508,7 +510,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 <!-- sync:next -->
 
-**Ready so far, and not released yet: 47 more React components, 2 more whole templates, 46 more hooks and 3 more themes.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
+**Ready so far, and not released yet: 52 more React components, 2 more whole templates, 46 more hooks and 3 more themes.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
 
 | In 0.3.1 | In all | New | What they are |
 |:---|---:|---:|:---|
@@ -516,7 +518,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 | The same in every variant, size and state | 30,285 | 312 | Every combination that you can ask for with props |
 | [Whole templates](https://glowyx-ui.com/docs/templates/) | 10 | 2 | A finished website or app to start from |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 151 | 46 | Among the new ones: useScript, useListKeys, useSelection, useFilePicker |
-| [Sections](https://glowyx-ui.com/docs/blocks/) | 151 | 3 | Parts of a page and whole pages, to copy |
+| [Sections](https://glowyx-ui.com/docs/blocks/) | 156 | 8 | Parts of a page and whole pages, to copy |
 | [Themes](https://glowyx-ui.com/docs/themes/) | 4 | 3 | Colours, corners and shadows, for light and dark mode |
 
 <details>
@@ -553,7 +555,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 <!-- sync:plan-0.4.0 -->
 
-**By name:** 1,012 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,832 React components.
+**By name:** 1,007 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,832 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -562,7 +564,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 | Effects | 0 | 0 | 53 |
 | Animated icons | 0 | 0 | 19 |
 | Sections and pages for websites | 0 | 0 | 216 |
-| Sections and pages for apps | 0 | 0 | 144 |
+| Sections and pages for apps | 0 | 0 | 139 |
 | Sections and pages for shops and bookings | 0 | 0 | 64 |
 | Whole templates | 0 | 0 | 8 |
 | For developers | 0 | 0 | 25 |
@@ -627,12 +629,12 @@ Allergen Icons, Animated Clinic Icons, Animated Data Icons, Animated Home Device
 </details>
 
 <details>
-<summary>Sections and pages for apps: 144</summary>
+<summary>Sections and pages for apps: 139</summary>
 
-- **Dashboards:** Dashboard: campaigns, Dashboard: company money, Dashboard: filter bar, Dashboard: first run, Dashboard: help desk, Dashboard: my courses, Dashboard: pages under one filter, Dashboard: people, Dashboard: project portfolio, Dashboard: sales pipeline, Dashboard: service health, Dashboard: shop today, Dashboard: subscriptions, Dashboard: the whole company, Dashboard: website visitors, Expiry Watch, Figures: tabs over a chart, Panel: busy hours, Panel: latest records, Panel: parts of a whole, Panel: ranked lists, Panel: scorecard, Panel: targets and pace, Panel: tell me when, Staff Portal Home
+- **Dashboards:** Dashboard: campaigns, Dashboard: company money, Dashboard: filter bar, Dashboard: first run, Dashboard: help desk, Dashboard: my courses, Dashboard: pages under one filter, Dashboard: people, Dashboard: project portfolio, Dashboard: sales pipeline, Dashboard: service health, Dashboard: shop today, Dashboard: subscriptions, Dashboard: the whole company, Dashboard: website visitors, Expiry Watch, Figures: tabs over a chart, Panel: busy hours, Panel: latest records, Panel: parts of a whole, Panel: ranked lists, Panel: scorecard, Panel: targets and pace, Staff Portal Home
 - **Sign-in and first steps:** Access Request, Account Administration, Elevated Access, First Steps, Getting Started List, Link Landing, Organisation Sign-in, Passwordless Sign-in, Sign-in in Steps, Split Sign-in
 - **Settings:** Access Review Rounds, API Keys, Approval Rules, Assistant Rules, Audit Log, Backups and Restore, Confirm Identity, Custom Fields, Deputy Setup, Directory Sync, Domains, Duty Rules, Field Rights, Group Mapping, Key Rotation, Leave or Delete, Licence Status, Machine Accounts, Notice Planner, Number Series, Roles and Rights, Seat Use, Security Policy, Setting by Unit, Settings Transfer, Sign-in Log, Sign-in Rules, Single Sign-on and Directory, State Editor, Workspace Settings
-- **Work screens:** Access Review, Alert Inbox, Approval Queue, Attendance List, Benefits Choice, Calendar Screen, Card List, Corrective Action, Customer Tenants, Deals Board, Dispatch Board, Edit Form, Failed Messages, File Browser, Focus Shell, Forecast by Team, Import Report, Import Wizard, Incident Room, Interface Monitor, Joiner and Leaver Plan, Legal Hold, Log Search, Maintenance Window, Managed Devices, Merge Duplicates, On-Call Rota, Organisation Editor, Pay Review, Payroll Run, People Directory, Position Plan, Project List, Project Overview, Project Plan, Rail Shell, Request Catalogue, Rule Editor, Saved Views Screen, Search Results, Stacked List, Step Wizard, Task Board, Task List Screen, Task Page, Timetable Builder, Top Bar Shell, Training Matrix, Update Rollout, Workload
+- **Work screens:** Access Review, Alert Inbox, Attendance List, Benefits Choice, Calendar Screen, Card List, Corrective Action, Customer Tenants, Dispatch Board, Edit Form, Failed Messages, File Browser, Focus Shell, Forecast by Team, Import Report, Import Wizard, Incident Room, Interface Monitor, Joiner and Leaver Plan, Legal Hold, Log Search, Maintenance Window, Managed Devices, On-Call Rota, Organisation Editor, Pay Review, Payroll Run, Position Plan, Project List, Project Overview, Project Plan, Rail Shell, Request Catalogue, Rule Editor, Saved Views Screen, Search Results, Stacked List, Step Wizard, Task Board, Task List Screen, Task Page, Timetable Builder, Top Bar Shell, Training Matrix, Update Rollout, Workload
 - **AI:** AI: agent console, AI: chat with a canvas
 - **Messages and media:** Call: meeting room, Chat: groups, Chat: messages, Chat: team channels, Comments: under an article, Feed: home, Feed: one post, Mail: three panes, Music: library and player, Notifications: page, Profile: social, Support: help pages, Support: help window, Support: my requests, Support: ticket desk, Video: course, Video: watch
 - **Phone screens:** Phone: detail, Phone: home, Phone: messenger, Phone: search

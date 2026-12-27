@@ -10298,6 +10298,26 @@
       ]
     },
     {
+      "name": "approval-queue",
+      "type": "registry:block",
+      "title": "Approval Queue",
+      "description": "Things that wait for a decision, one after another: read, approve or send back.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/approval-queue/approval-queue.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/approval-queue/approval-queue-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/approval-queue/approval-queue-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "settings-assistant",
       "type": "registry:block",
       "title": "Assistant Settings",
@@ -10506,6 +10526,26 @@
       ]
     },
     {
+      "name": "deals-board",
+      "type": "registry:block",
+      "title": "Deals Board",
+      "description": "Sales chances by stage with sums, what is expected and which have gone quiet.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/deals-board/deals-board.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/deals-board/deals-board-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/deals-board/deals-board-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "settings-sessions",
       "type": "registry:block",
       "title": "Devices and Sessions",
@@ -10706,6 +10746,26 @@
       ]
     },
     {
+      "name": "merge-duplicates",
+      "type": "registry:block",
+      "title": "Merge Duplicates",
+      "description": "Two records of the same person or thing side by side, to keep the best of both.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/merge-duplicates/merge-duplicates.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/merge-duplicates/merge-duplicates-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/merge-duplicates/merge-duplicates-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "panel-attention",
       "type": "registry:block",
       "title": "Needs You Now",
@@ -10794,6 +10854,30 @@
       ]
     },
     {
+      "name": "panel-alert-rule",
+      "type": "registry:block",
+      "title": "Panel Alert Rule",
+      "description": "A limit on a figure and who hears about it, with how often it would have rung.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/panel-alert-rule/panel-alert-rule.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/panel-alert-rule/panel-alert-rule-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/panel-alert-rule/panel-alert-rule-math.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/panel-alert-rule/panel-alert-rule-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "settings-password",
       "type": "registry:block",
       "title": "Password Settings",
@@ -10833,6 +10917,26 @@
         },
         {
           "path": "apps/docs/src/blocks/payment-failed/payment-failed-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "people-directory",
+      "type": "registry:block",
+      "title": "People Directory",
+      "description": "Everybody by name, team or place, with who is in today and how to reach them.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/people-directory/people-directory.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/people-directory/people-directory-chart.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/people-directory/people-directory-data.tsx",
           "type": "registry:component"
         }
       ]

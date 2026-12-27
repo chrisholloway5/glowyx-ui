@@ -26,6 +26,10 @@ export const blocks = {
     import("../blocks/api-reference-page/api-reference-page.tsx").then((file) => ({
       default: file.ApiReferencePage,
     })),
+  "approval-queue": () =>
+    import("../blocks/approval-queue/approval-queue.tsx").then((file) => ({
+      default: file.ApprovalQueue,
+    })),
   "article-author": () =>
     import("../blocks/article-author/article-author.tsx").then((file) => ({
       default: file.ArticleAuthor,
@@ -114,6 +118,8 @@ export const blocks = {
     import("../blocks/dashboard-start/dashboard-start.tsx").then((file) => ({
       default: file.DashboardStart,
     })),
+  "deals-board": () =>
+    import("../blocks/deals-board/deals-board.tsx").then((file) => ({ default: file.DealsBoard })),
   "delivery-returns": () =>
     import("../blocks/delivery-returns/delivery-returns.tsx").then((file) => ({
       default: file.DeliveryReturns,
@@ -220,6 +226,10 @@ export const blocks = {
     })),
   "logos-row": () =>
     import("../blocks/logos-row/logos-row.tsx").then((file) => ({ default: file.LogosRow })),
+  "merge-duplicates": () =>
+    import("../blocks/merge-duplicates/merge-duplicates.tsx").then((file) => ({
+      default: file.MergeDuplicates,
+    })),
   "new-password": () =>
     import("../blocks/new-password/new-password.tsx").then((file) => ({
       default: file.NewPassword,
@@ -264,6 +274,10 @@ export const blocks = {
     import("../blocks/page-intro-plain/page-intro-plain.tsx").then((file) => ({
       default: file.PageIntroPlain,
     })),
+  "panel-alert-rule": () =>
+    import("../blocks/panel-alert-rule/panel-alert-rule.tsx").then((file) => ({
+      default: file.PanelAlertRule,
+    })),
   "panel-attention": () =>
     import("../blocks/panel-attention/panel-attention.tsx").then((file) => ({
       default: file.PanelAttention,
@@ -273,6 +287,10 @@ export const blocks = {
   "payment-failed": () =>
     import("../blocks/payment-failed/payment-failed.tsx").then((file) => ({
       default: file.PaymentFailed,
+    })),
+  "people-directory": () =>
+    import("../blocks/people-directory/people-directory.tsx").then((file) => ({
+      default: file.PeopleDirectory,
     })),
   "pricing-cards": () =>
     import("../blocks/pricing-cards/pricing-cards.tsx").then((file) => ({
