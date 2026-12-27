@@ -25,7 +25,7 @@ const options: PropDocs<UseDragGestureOptions> = {
     type: '"drag" | "scroll"',
     default: '"drag"',
     description:
-      'What a finger or a pen does: `"drag"` as a mouse does, or `"scroll"` as if this weren\'t here.',
+      'What a finger or a pen does: `"drag"` as a mouse does, or `"scroll"` as if this weren\'t here, for an element that scrolls: a mouse keeps its scrollbar then, too.',
   },
   threshold: {
     type: "number",
