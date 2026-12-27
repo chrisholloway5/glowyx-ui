@@ -13,7 +13,7 @@ function Plans() {
       {licencePlans.map(({ id, title, price, who, action, buy }) => (
         <li
           key={id}
-          className="flex flex-col gap-4 rounded-xl border border-border bg-card p-6 text-card-foreground"
+          className="flex min-w-0 flex-col gap-4 rounded-xl border border-border bg-card p-6 text-card-foreground"
         >
           <div className="flex flex-col gap-1">
             <h3 className="font-semibold text-lg">{title}</h3>
@@ -24,7 +24,12 @@ function Plans() {
             <span className="text-muted-foreground">once, plus tax</span>
           </p>
           {buy && (
-            <Button nativeButton={false} render={<a href={buy} />}>
+            <Button
+              nativeButton={false}
+              render={<a href={buy} />}
+              // At twice the text size a phone has no room for the words on one line.
+              className="h-auto min-h-10 max-w-full whitespace-normal py-2 text-center"
+            >
               {action}
             </Button>
           )}
