@@ -3,8 +3,8 @@ import { itemPage } from "./page.js";
 
 const { open } = itemPage("use-speech");
 
-/** WebKit's voice on Linux speaks, but doesn't tell where it is in the text. */
-const tells = (browserName: string) => browserName !== "webkit" || process.platform !== "linux";
+/** WebKit's voice on Linux doesn't tell where it is in the text, and takes its time whatever the rate says. */
+const isSlow = (browserName: string) => browserName === "webkit" && process.platform === "linux";
 
 /** Speaks without a sound. A machine without a voice, as GitHub's, has nothing to test. */
 async function openWithVoice(page: Page) {
@@ -41,9 +41,10 @@ test("speaks, tells the words, rests and goes on @engines", async ({ page, brows
   await first.press("Short");
   await first.said.toHaveText("speaking, ended 0");
   await first.said.toHaveText("idle, ended 1");
+  test.skip(isSlow(browserName), "Its voice tells no words and takes its time.");
   await first.press("Long");
   await first.said.toHaveText("speaking, ended 1");
-  if (tells(browserName)) await first.word.toHaveText(/One|two|three/);
+  await first.word.toHaveText(/One|two|three/);
   await first.press("Pause");
   await first.said.toHaveText("paused, ended 1");
   await first.press("Go on");
@@ -55,14 +56,15 @@ test("gives way to another component, and to code without the hook @engines", as
   page,
   browserName,
 }) => {
+  test.skip(isSlow(browserName), "Its voice tells no words and takes its time.");
   const { first, second } = await openWithVoice(page);
   await first.press("Long");
   await first.said.toHaveText("speaking, ended 0");
-  if (tells(browserName)) await first.word.toHaveText(/One|two|three/);
+  await first.word.toHaveText(/One|two|three/);
   await second.press("Long");
   await first.said.toHaveText("idle, ended 0");
   await second.said.toHaveText("speaking, ended 0");
-  if (tells(browserName)) await second.word.toHaveText(/One|two|three/);
+  await second.word.toHaveText(/One|two|three/);
   await page.getByRole("button", { name: "Sample" }).click();
   await second.said.toHaveText("idle, ended 0");
   // The sample is still spoken.
