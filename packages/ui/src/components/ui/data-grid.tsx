@@ -298,6 +298,8 @@ function DataGridRender<Row>(props: DataGridProps<Row>, ref: ForwardedRef<HTMLEl
     words,
   });
   const { commit, cancel } = writing;
+  const held = (row: Row, column: DataColumn<Row>) =>
+    heldValue(column, row, store.markOf(getRowId(row), column.id));
 
   const grid = useGridHandle<Row>({
     store,
@@ -314,16 +316,12 @@ function DataGridRender<Row>(props: DataGridProps<Row>, ref: ForwardedRef<HTMLEl
     problem(row, column, ...asked) {
       if (asked.length > 0) return problemOf(column, row, asked[0]);
       const mark = store.markOf(getRowId(row), column.id);
-      const wrong = problemOf(column, row, heldValue(column, row, mark));
+      const wrong = problemOf(column, row, held(row, column));
       return wrong ?? (mark?.tone === "error" ? mark.text : undefined);
     },
+    value: held,
     write: (row, column, ...asked) =>
-      textOf(
-        column,
-        asked.length > 0
-          ? asked[0]
-          : heldValue(column, row, store.markOf(getRowId(row), column.id)),
-      ),
+      textOf(column, asked.length > 0 ? asked[0] : held(row, column)),
     parse,
     announce: say,
     handleRef,

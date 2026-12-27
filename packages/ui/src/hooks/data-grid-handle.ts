@@ -11,7 +11,7 @@ import { useStableCallback } from "./use-stable-callback.js";
 export interface GridHandleOptions<Row>
   extends Pick<
     DataGridHandle<Row>,
-    "change" | "canEdit" | "problem" | "write" | "parse" | "announce"
+    "change" | "canEdit" | "problem" | "value" | "write" | "parse" | "announce"
   > {
   store: GridStore<Row>;
   scroller: RefObject<HTMLElement | null>;
@@ -67,6 +67,9 @@ export function useGridHandle<Row>(options: GridHandleOptions<Row>): DataGridHan
   const problem = useStableCallback((...of: Parameters<typeof options.problem>) =>
     options.problem(...of),
   );
+  const value = useStableCallback((row: Row, column: DataColumn<Row>) =>
+    options.value(row, column),
+  );
   const write = useStableCallback((...of: Parameters<typeof options.write>) =>
     options.write(...of),
   );
@@ -86,6 +89,7 @@ export function useGridHandle<Row>(options: GridHandleOptions<Row>): DataGridHan
     change,
     canEdit,
     problem,
+    value,
     write,
     parse,
     announce,

@@ -121,6 +121,8 @@ export interface DataGridState<Row> {
         value?: unknown | undefined;
       })
     | null;
+  /** The new values that the app is still saving, each shown in place of its row's own. */
+  saving: readonly GridMark[];
 }
 
 /** All that can be done with a grid. The object is always the same one, so it can wait in an effect. */
@@ -149,6 +151,8 @@ export interface DataGridHandle<Row> {
   canEdit: (row: Row, column: DataColumn<Row>) => boolean;
   /** What is wrong with a cell: with its value, or why it wasn't saved. With a `value`, what would be wrong with that. */
   problem: (row: Row, column: DataColumn<Row>, value?: unknown) => string | undefined;
+  /** What a cell holds: its row's value, or the one that is being saved. */
+  value: (row: Row, column: DataColumn<Row>) => unknown;
   /** What a cell holds, as a text to copy. With a `value`, that one. */
   write: (row: Row, column: DataColumn<Row>, value?: unknown) => string;
   /** The value that a column makes of a text, such as a pasted one. */
@@ -210,7 +214,14 @@ const weight = { info: 1, warning: 2, error: 3 };
 export type GridStore<Row> = ReturnType<typeof createGridStore<Row>>;
 
 export function createGridStore<Row>() {
-  let state: DataGridState<Row> = { rows: [], columns: [], active: null, range: null, edit: null };
+  let state: DataGridState<Row> = {
+    rows: [],
+    columns: [],
+    active: null,
+    range: null,
+    edit: null,
+    saving: [],
+  };
   const listeners = new Set<() => void>();
   /** By source, and in it by the id of the row. */
   const marks = new Map<string, Map<string, GridMark[]>>();
@@ -255,6 +266,9 @@ export function createGridStore<Row>() {
       for (const id of new Set([...(before?.keys() ?? []), ...now.keys()])) {
         turns.set(id, (turns.get(id) ?? 0) + 1);
       }
+      const all = [...marks.values()].flatMap((byRow) => [...byRow.values()].flat());
+      const saving = all.filter((each) => "value" in each);
+      if (saving.length + state.saving.length > 0) state = { ...state, saving };
       tell();
     },
     /** What is said of a cell. */

@@ -539,6 +539,17 @@ describe("filling", () => {
     expect(rowsNow[1]?.due).toBeNull();
   });
 
+  it("fills with a value that is still being saved, and copies it", async () => {
+    const user = userEvent.setup();
+    const onCellsChange = vi.fn((_: GridChange[]) => new Promise(() => {}));
+    const format = (value: unknown) => `€${value}`;
+    render(<Sheet onCellsChange={onCellsChange} options={{ format }} />);
+    mark(["b", "price"]);
+    await user.keyboard("5{Enter}{Control>}d{/Control}");
+    expect(onCellsChange.mock.lastCall?.[0]).toMatchObject([{ id: "c", value: 5 }]);
+    expect(send("copy")).toMatchObject({ "text/plain": "€5\r\n€5\r\n" });
+  });
+
   it("leaves Ctrl and D or R to the browser in a sheet to read", () => {
     const { rerender } = render(<Sheet readOnly />);
     mark(["b", "price"]);

@@ -24,15 +24,25 @@ const start: Row[] = [
 ];
 const columns: DataColumn<Row>[] = [
   { id: "name", header: "Name" },
-  { id: "price", header: "Price" },
+  { id: "price", header: "Price", edit: "number" },
 ];
 const getRowId = ({ id }: Row) => id;
 const grid = createRef<DataGridHandle<Row>>();
 
-function Sheet({ rows = start, ...props }: SelectionSumsProps & { rows?: Row[] }) {
+function Sheet({
+  rows = start,
+  onCellsChange,
+  ...props
+}: SelectionSumsProps & { rows?: Row[]; onCellsChange?: () => Promise<unknown> }) {
   const table = useDataTable({ rows, columns, getRowId, defaultState: { pageSize: "all" } });
   return (
-    <DataGrid table={table} label="Prices" locale="en-US" handleRef={grid}>
+    <DataGrid
+      table={table}
+      label="Prices"
+      locale="en-US"
+      handleRef={grid}
+      onCellsChange={onCellsChange}
+    >
       <SelectionSums locale="en-US" {...props} />
     </DataGrid>
   );
@@ -101,6 +111,17 @@ describe("SelectionSums", () => {
     expect(figures()[0]).toBe("Sum 1,200.3");
     rerender(<Sheet rows={start.map((row) => (row.id === "a" ? { ...row, price: 5 } : row))} />);
     expect(figures()[0]).toBe("Sum 1,205.2");
+  });
+
+  it("adds up what the cells show while a new value is being saved", async () => {
+    let refuse: () => void = () => {};
+    const onCellsChange = () => new Promise((_, no) => (refuse = () => no(new Error("No."))));
+    render(<Sheet onCellsChange={onCellsChange} />);
+    mark("a", "b", ["price", "price"]);
+    act(() => void grid.current?.change([{ id: "a", column: "price", value: 1000 }]));
+    expect(figures()[0]).toBe("Sum 2,200.2");
+    await act(async () => refuse());
+    expect(figures()[0]).toBe("Sum 1,200.3");
   });
 
   it("keeps the place of the figures while too little is marked, and lets nobody press them", () => {

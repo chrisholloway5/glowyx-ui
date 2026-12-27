@@ -1,5 +1,4 @@
 import type { DataGridHandle, DataGridState, GridPlace, GridRange } from "./data-grid-store.js";
-import { heldValue } from "./data-grid-store.js";
 import { addDays, addMonths, daysBetween, isPlainDate } from "./date-utils.js";
 import { parseTsv, toTsv } from "./table-file.js";
 import { columnLabel, type DataColumn } from "./table-model.js";
@@ -68,7 +67,7 @@ export function writeBlock<Row>(
     .slice(top, top + high)
     .map((row) =>
       used.map((column) =>
-        format ? format(heldValue(column, row), column, row) : grid.write(row, column),
+        format ? format(grid.value(row, column), column, row) : grid.write(row, column),
       ),
     );
   if (header) lines.unshift(used.map(columnLabel));
@@ -207,7 +206,7 @@ export function fillBlock<Row>(
   const own = columns.slice(from.left, from.left + from.wide);
   const lines = rows
     .slice(from.top, from.top + from.high)
-    .map((row) => own.map((column) => heldValue(column, row)));
+    .map((row) => own.map((column) => grid.value(row, column)));
   const goOn = (values: readonly unknown[]) => {
     if (isRun) return runOn(values);
     return (place: number) => values[place % values.length];

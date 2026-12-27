@@ -3,7 +3,7 @@
 import { cn } from "cn";
 import { SlidersHorizontalIcon } from "lucide-react";
 import { type ForwardedRef, forwardRef, useEffect, useMemo, useRef, useState } from "react";
-import { useDataGridState } from "../../hooks/data-grid-context.js";
+import { useDataGrid, useDataGridState } from "../../hooks/data-grid-context.js";
 import {
   type SelectionSum,
   useSelectionFigures,
@@ -249,6 +249,9 @@ const FromGrid = forwardRef<HTMLElement, Omit<FiguresProps, "source">>(
     const rows = useDataGridState((state) => state.rows);
     const columns = useDataGridState((state) => state.columns);
     const range = useDataGridState((state) => state.range);
+    const saving = useDataGridState((state) => state.saving);
+    const grid = useDataGrid();
+    // biome-ignore lint/correctness/useExhaustiveDependencies: a value that is being saved counts as it is shown
     const source = useMemo((): ValueSource => {
       if (!range) return empty;
       const { start, end } = range;
@@ -257,10 +260,12 @@ const FromGrid = forwardRef<HTMLElement, Omit<FiguresProps, "source">>(
         size: (end.row - start.row + 1) * wide,
         at(place) {
           const column = columns[start.column + (place % wide)];
-          return column && columnValue(column, rows[start.row + Math.floor(place / wide)]);
+          const row = rows[start.row + Math.floor(place / wide)];
+          if (!column || saving.length === 0) return column && columnValue(column, row);
+          return columnValue({ ...column, value: () => grid.value(row, column) as DataValue }, row);
         },
       };
-    }, [rows, columns, range]);
+    }, [rows, columns, range, saving, grid]);
     return <Figures {...props} source={source} ref={ref} />;
   },
 );
