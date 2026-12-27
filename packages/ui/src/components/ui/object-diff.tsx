@@ -7,6 +7,7 @@ import {
   type ReactNode,
   useEffect,
   useId,
+  useMemo,
   useRef,
   useState,
 } from "react";
@@ -295,15 +296,20 @@ export const ObjectDiff = forwardRef<HTMLDivElement, ObjectDiffProps>(function O
   /** The line that gets the focus when the button for more goes. */
   const wanted = useRef<number>(undefined);
 
-  const circles: Path[] = [];
-  const entries = diffObjects(before, after, {
-    listKey,
-    ignore,
-    hidden,
-    same: !only.on,
-    onCircle: (path) => circles.push(path),
-  });
-  const circle = circles.length > 0;
+  // Large records take a while, and the page around may be drawn at every letter.
+  const { entries, circle } = useMemo(() => {
+    let circle = false;
+    const entries = diffObjects(before, after, {
+      listKey,
+      ignore,
+      hidden,
+      same: !only.on,
+      onCircle: () => {
+        circle = true;
+      },
+    });
+    return { entries, circle };
+  }, [before, after, listKey, ignore, hidden, only.on]);
   const shown = entries.slice(0, limit);
   const number = (count: number) => new Intl.NumberFormat(locale).format(count);
   const counts = (["changed", "added", "removed", "moved"] as const).flatMap((kind) => {
@@ -312,8 +318,8 @@ export const ObjectDiff = forwardRef<HTMLDivElement, ObjectDiffProps>(function O
   });
   const heading = counts.join(", ") || words.none;
 
-  // Looked at after every draw that brings other entries: a button in a line may be gone with them.
-  useFocusHandover(root, entries, () => {
+  // Looked at after every draw: a button in a line may be gone, and `shown` is always a new list.
+  useFocusHandover(root, shown, () => {
     const at = wanted.current;
     if (at === undefined) return root.current;
     return root.current?.querySelectorAll<HTMLElement>("[data-slot=object-diff-line]")[at];

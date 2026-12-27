@@ -323,6 +323,17 @@ describe("ObjectDiff", () => {
     expect(rows()).toHaveLength(2);
   });
 
+  it("compares again only when something it compares has changed", () => {
+    const ignore = vi.fn(() => false);
+    const view = render(<Diff ignore={ignore} />);
+    ignore.mockClear();
+    view.rerender(<Diff ignore={ignore} className="opacity-50" />);
+    expect(ignore).not.toHaveBeenCalled();
+    view.rerender(<Diff ignore={ignore} after={{}} />);
+    expect(ignore).toHaveBeenCalled();
+    expect(slot("counts")).toHaveTextContent("3 removed");
+  });
+
   it("tells the buttons for long values apart", () => {
     const long = "x".repeat(300);
     render(<Diff before={{ a: long, b: 1 }} after={{ a: `${long}y`, b: long }} />);

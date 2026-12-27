@@ -226,4 +226,19 @@ describe("matchKey", () => {
     expect(matchKey(rsaCertificate, "nothing")).toBe("unknown");
     expect(matchKey(rsaCertificate, rsaKey.replace("MII", "!!!"))).toBe("unknown");
   });
+
+  it("wants the signs that fill the last line, as servers do", () => {
+    expect(ecCertificate).toContain("iX4=\n");
+    expect(readCertificate(ecCertificate.replace("iX4=", "iX4"))).toEqual({ error: "broken" });
+    expect(readCertificate(ecCertificate.replace("iX4=", "iX4*"))).toEqual({ error: "broken" });
+  });
+
+  it("ends a block only at its own line, and once", () => {
+    const end = "-----END CERTIFICATE-----\n";
+    expect(countCertificates(rsaCertificate + end)).toBe(1);
+    expect(countCertificates(end + rsaCertificate)).toBe(1);
+    const other = rsaCertificate.replace("END CERTIFICATE", "END OTHER");
+    expect(countCertificates(other)).toBe(0);
+    expect(readCertificate(other)).toEqual({ error: "not-pem" });
+  });
 });

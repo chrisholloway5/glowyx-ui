@@ -46,7 +46,8 @@ function blocks(pem: string): { label: string; text: string }[] {
 
 function bytesOf(base64: string): Uint8Array {
   const clean = base64.replace(/\s/g, "");
-  if (clean.length % 4 !== 0 || !/^[A-Za-z0-9+/]*={0,2}$/.test(clean)) throw new Error("base64");
+  // `atob` throws for every other sign, but takes a text without the signs at its end. Servers don't.
+  if (clean.length % 4 !== 0) throw new Error("base64");
   return Uint8Array.from(atob(clean), (letter) => letter.charCodeAt(0));
 }
 
