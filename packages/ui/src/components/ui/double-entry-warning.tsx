@@ -101,7 +101,7 @@ function Place({
   find,
   children,
 }: {
-  root: RefObject<HTMLDivElement | null>;
+  root: RefObject<HTMLDivElement>;
   part: string;
   find: () => HTMLElement | null | undefined;
   children: ReactNode;
@@ -154,6 +154,7 @@ export const DoubleEntryWarning = forwardRef<HTMLDivElement, DoubleEntryWarningP
     useEffect(() => {
       if (!seeks) return;
       if (watch === null || watch === "") {
+        // eslint-disable-next-line -- an emptied field empties the list
         setFound([]);
         return;
       }
@@ -240,7 +241,7 @@ export const DoubleEntryWarning = forwardRef<HTMLDivElement, DoubleEntryWarningP
       <>
         {region}
         {had && (
-          <Place root={place} part={set} find={field}>
+          <Place root={place as RefObject<HTMLDivElement>} part={set} find={field}>
             {shown.length > 0 ? (
               <Callout
                 ref={ref}

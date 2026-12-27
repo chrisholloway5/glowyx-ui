@@ -210,6 +210,7 @@ function Body({
       gone.current = true;
       onBusy(false);
     };
+    // eslint-disable-next-line -- only when it goes
   }, []);
   // "Try again" goes as it is pressed.
   useFocusHandover(form, `${report !== undefined} ${failed}`, () => cancelButton.current);
@@ -389,7 +390,7 @@ function Body({
                   onValueChange={(next) => {
                     setChosen({ ...chosen, [link.kind]: next as DeletionWay });
                     // The picker goes, and what was picked in it.
-                    setTargets(({ [link.kind]: _, ...others }) => others);
+                    setTargets((last) => ({ ...last, [link.kind]: null }));
                     setWrong(null);
                   }}
                   disabled={action.pending}

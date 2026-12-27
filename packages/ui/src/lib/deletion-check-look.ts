@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useState } from "react";
 import type { DeletionCheckLabels, DeletionReport } from "../components/ui/deletion-check.js";
 import { useAnnounce } from "../hooks/use-announce.js";
