@@ -33,7 +33,7 @@ function betweenTags(html: string): string {
     const end = /^(?:script|style)$/i.test(tag)
       ? /(?=<\/(?:script|style))/gi
       : tag === "!--"
-        ? /-->/g
+        ? /--!?>/g
         : />/g;
     end.lastIndex = open + 1;
     const found = end.exec(html);

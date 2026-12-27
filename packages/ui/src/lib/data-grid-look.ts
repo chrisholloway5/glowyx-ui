@@ -9,7 +9,7 @@ export const rowHeights = { sm: 28, md: 36, lg: 44 };
 
 /** So many rows a server draws: what the height has room for, or 20 where it goes by the window. */
 export function firstRows(height: number | string, size: keyof typeof rowHeights): number {
-  const [, amount, unit] = /^(\d*\.?\d+)(px|rem)?$/.exec(String(height)) ?? [];
+  const [, amount, unit] = /^(\d+(?:\.\d+)?|\.\d+)(px|rem)?$/.exec(String(height)) ?? [];
   const px = Number(amount) * (unit === "rem" ? 16 : 1);
   return Math.min(20, Math.ceil(px / rowHeights[size]) || 20);
 }

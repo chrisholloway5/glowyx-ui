@@ -150,6 +150,13 @@ describe("DataGrid", () => {
     ]);
   });
 
+  it("reads a height with a long row of digits at once", () => {
+    const began = performance.now();
+    const html = renderToString(<Sheet height={`${"0".repeat(100_000)}x`} />);
+    expect(performance.now() - began).toBeLessThan(2000);
+    expect(html).toContain("Oak chair");
+  });
+
   it("renders on a server", () => {
     expect(renderToString(<Sheet />)).toContain("Oak chair");
   });
