@@ -21,7 +21,7 @@ import type { BulkAnswer, BulkChangeProps, BulkOptions, MatchingAnswer } from ".
 import { heard, type Refused } from "./bulk-change-answer";
 import { type Entry, isReady, planOf, type Tally } from "./bulk-change-apply";
 import type { BulkRecord, Change, labels as ourLabels } from "./bulk-change-data";
-import { ChangeDone, type Outcome } from "./bulk-change-done";
+import { ChangeDone, type Outcome, onePress } from "./bulk-change-done";
 import { ChangeRow } from "./bulk-change-fields";
 import { ChangeLook } from "./bulk-change-look";
 import { sampleChange, sampleNote, sampleUndo } from "./bulk-change-sample";
@@ -396,7 +396,10 @@ export function ChangePanel({
                 />
               </div>
             </ResponsiveDialogBody>
-            <ResponsiveDialogFooter className="flex-row flex-wrap items-center max-sm:[&>button]:flex-1">
+            <ResponsiveDialogFooter
+              {...onePress}
+              className="flex-row flex-wrap items-center max-sm:[&>button]:flex-1"
+            >
               {phase.is === "running" ? (
                 <>
                   <Progress
@@ -412,9 +415,7 @@ export function ChangePanel({
                     ref={main}
                     variant="outline"
                     loading={phase.isStopping ?? false}
-                    onClick={(event) => {
-                      // It stands where Change stood: the second press of a double click isn't meant.
-                      if (event.detail > 1) return;
+                    onClick={() => {
                       stop.current?.abort();
                       setPhase({ ...phase, isStopping: true });
                     }}

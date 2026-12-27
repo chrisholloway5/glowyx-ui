@@ -8,8 +8,22 @@ import {
   ResultIcon,
   ResultTitle,
 } from "glowyx-ui";
-import type { Ref } from "react";
+import type { KeyboardEvent, MouseEvent, Ref } from "react";
+import type { Entry } from "./bulk-change-apply";
 import type { labels as ourLabels } from "./bulk-change-data";
+
+/**
+ * For the buttons that take each other's place: a double click, or a key that is held, is one press. What the
+ * first one has brought, such as another number to agree to, hasn't been read by then.
+ */
+export const onePress = {
+  onClickCapture(event: MouseEvent) {
+    if (event.detail > 1) event.stopPropagation();
+  },
+  onKeyDown(event: KeyboardEvent) {
+    if (event.repeat && event.key === "Enter") event.preventDefault();
+  },
+};
 
 export interface Outcome {
   done: number;
@@ -86,7 +100,10 @@ export function ChangeDone(props: ChangeDoneProps) {
           </div>
         )}
       </ResponsiveDialogBody>
-      <ResponsiveDialogFooter className="flex-row flex-wrap items-center max-sm:[&>button]:flex-1">
+      <ResponsiveDialogFooter
+        {...onePress}
+        className="flex-row flex-wrap items-center max-sm:[&>button]:flex-1"
+      >
         <InlineMessage
           tone="error"
           live="assertive"

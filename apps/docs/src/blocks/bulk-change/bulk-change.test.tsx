@@ -457,6 +457,25 @@ describe("BulkChange", () => {
     expect(onChange).toHaveBeenCalledWith(["1"], [change("tags", "clear")], expect.anything());
   });
 
+  it("takes a double click or a key that is held for one press", async () => {
+    const onChange = vi.fn(async (ids: readonly string[]) => ({ done: ids, failed: [] }));
+    await reduced({ onChange, onCount: async () => ({ all: 4, changed: 3 }) });
+    await press(labels.submit);
+    // The number is another by now, and nobody has read it.
+    const submit = screen.getByRole("button", { name: labels.submit });
+    await act(async () => void fireEvent.click(submit, { detail: 2 }));
+    expect(fireEvent.keyDown(submit, { key: "Enter", repeat: true })).toBe(false);
+    expect(onChange).not.toHaveBeenCalled();
+    await press(labels.submit);
+    expect(onChange).toHaveBeenCalledTimes(1);
+    // Where Change stood stands Close, and what has come of it isn't read yet either.
+    const close = screen
+      .getAllByRole("button", { name: labels.close })
+      .find((button) => button.closest("[data-slot$=footer]")) as HTMLElement;
+    await act(async () => void fireEvent.click(close, { detail: 2 }));
+    expect(screen.getByText("2 of 3 articles changed")).toBeTruthy();
+  });
+
   it("changes nothing in a field that is gone", async () => {
     const page = (fields: data.BulkField[]) => <BulkChange records={four} fields={fields} />;
     const { rerender } = render(page([field("tax"), field("group")]));
