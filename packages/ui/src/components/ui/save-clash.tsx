@@ -16,20 +16,23 @@ import { useDateSettings } from "../../hooks/use-date-settings.js";
 import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
-import { formatDate } from "../../lib/date-format.js";
 import {
   type ClashField,
-  isEmpty,
-  joinFields,
+  choicesOf,
+  type MadeChoices,
+  overtake,
+  partsOf,
   type SaveClashChoices,
   type SaveClashLabels,
   type SaveClashSide,
   same,
   saveClashWords,
+  textsOf,
+  valuesOf,
   written,
 } from "../../lib/save-clash-fields.js";
 import { tabbableIn } from "../../lib/tabbable.js";
-import { type InstantLike, type TimeZoneId, toWallTime } from "../../lib/time-zone.js";
+import type { InstantLike, TimeZoneId } from "../../lib/time-zone.js";
 import { Button } from "./button.js";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./collapsible.js";
 import { RadioGroup, RadioGroupItem } from "./radio-group.js";
@@ -72,6 +75,7 @@ export interface SaveClashOwnProps {
 export type SaveClashProps = SaveClashOwnProps & Omit<PartProps<"div">, keyof SaveClashOwnProps>;
 
 const emptyChoices: SaveClashChoices = {};
+const sides = ["mine", "theirs", "base", "own"] as const;
 
 /**
  * Two people saved the same record. What only one changed is joined; for the rest one takes mine,
@@ -109,23 +113,16 @@ export const SaveClash = forwardRef<HTMLDivElement, SaveClashProps>(function Sav
   });
   const { announce, region } = useAnnounce({ delay: 100 });
 
-  /** What theirs was when a value of one's own was chosen. */
-  const against = useRef(new Map<string, string>());
-  const fits = (field: ClashField) => {
-    const choice = chosen[field.name];
-    if (!choice) return undefined;
-    if (choice.side !== "own") {
-      return same(field, choice.value, field[choice.side]) ? choice : undefined;
-    }
-    const then = against.current.get(field.name);
-    return field.edit && (then === undefined || then === written(field.theirs))
-      ? choice
-      : undefined;
-  };
+  const [made, setMade] = useState<MadeChoices>(new Map());
+  const { isOvertaken, fits } = choicesOf(chosen, made);
+  /** What one has typed for a field, kept while one tries another side. */
+  const [typed, setTyped] = useState<ReadonlyMap<string, unknown>>(new Map());
 
-  const { joined, open } = joinFields(fields);
-  const fieldNamed = (name: string) => fields.find((field) => field.name === name) as ClashField;
-  const unsettled = open.map(fieldNamed).filter((field) => !fits(field));
+  /** Where they have overtaken a choice: these are asked again, also what would join by itself. */
+  const [moved, setMoved] = useState<readonly string[]>([]);
+  const { joined, asks } = partsOf(fields, moved);
+  const open = asks.filter((field) => !fits(field));
+  const first = open[0] ?? asks.find(isOvertaken);
 
   const signature = written(
     fields.map(({ name, base, mine, theirs }) => [name, base, mine, theirs]),
@@ -135,53 +132,60 @@ export const SaveClash = forwardRef<HTMLDivElement, SaveClashProps>(function Sav
   const [save, setSave] = useState<{ pending: boolean; failure?: string }>({ pending: false });
   const turn = useRef(0);
 
+  const heading = () => root.current?.querySelector<HTMLElement>("[data-slot=save-clash-title]");
   // A second clash while this one is decided: what still fits stays.
-  const before = useRef(signature);
+  const state = `${deleted} ${signature}`;
+  const before = useRef({ state, signature, fields, chosen });
+  const came = useRef(Number.NEGATIVE_INFINITY);
   // biome-ignore lint/correctness/useExhaustiveDependencies: only another clash, not another drawing
   useEffect(() => {
-    if (before.current === signature) return;
-    before.current = signature;
+    const last = before.current;
+    if (last.state === state) return;
+    came.current = performance.now();
     turn.current += 1;
     setSave({ pending: false });
     setAsked(false);
-    const kept = Object.fromEntries(
-      fields.flatMap((field) => {
-        const choice = fits(field);
-        return choice ? [[field.name, choice]] : [];
-      }),
-    );
-    const lost = Object.keys(chosen).length - Object.keys(kept).length;
-    if (lost > 0) setChosen(kept);
-    if (deleted) return;
-    const news = words.again(their.name, lost);
-    setAgain(news);
+    let news = deleted ? words.deleted(their.name) : "";
+    if (last.signature !== signature) {
+      const next = overtake(last, { fields, chosen }, made);
+      setMade(next.made);
+      setMoved((all) => [...all, ...next.lost]);
+      if (Object.keys(next.kept).length < Object.keys(chosen).length) setChosen(next.kept);
+      const again = words.again(their.name, next.lost.length);
+      setAgain(again);
+      if (!deleted) news = again;
+    }
     announce(news);
+    // Under the button that has the focus: to the heading, so that it is read first.
+    const active = document.activeElement;
+    if (active?.hasAttribute("data-first") && root.current?.contains(active)) heading()?.focus();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only another clash, not another drawing
-  }, [signature]);
+  }, [state]);
+  useEffect(() => {
+    before.current = { state, signature, fields, chosen };
+  });
+  /** A press this soon was meant for what stood there before. It leads to the news instead. */
+  const isMeantForNow = () => {
+    if (performance.now() - came.current > 700) return true;
+    heading()?.focus();
+    return false;
+  };
 
   // Never to Save or to "Keep mine": a held Enter would run it on what nobody has read.
-  const heading = () => root.current?.querySelector<HTMLElement>("[data-slot=save-clash-title]");
   useFocusHandover(
     root,
-    `${deleted} ${signature}`,
+    `${state} ${moved}`,
     () =>
       root.current?.querySelector<HTMLElement>("[data-slot=save-clash-open] [role=radio]") ??
       heading(),
   );
-  // Another clash under the button that has the focus: to the heading, so that it is read first.
-  const last = useRef(`${deleted} ${signature}`);
-  useEffect(() => {
-    const now = `${deleted} ${signature}`;
-    if (last.current === now) return;
-    last.current = now;
-    const active = document.activeElement;
-    if (active?.hasAttribute("data-first") && root.current?.contains(active)) heading()?.focus();
-  });
-
   const choose = (field: ClashField, side: SaveClashSide, own?: unknown) => {
-    if (side === "own") against.current.set(field.name, written(field.theirs));
-    const next = side === "own" ? (own ?? field.mine) : field[side];
-    setChosen((all) => ({ ...all, [field.name]: { side, value: next } }));
+    const { name } = field;
+    const choice = { side, value: side === "own" ? own : field[side] };
+    setMade((all) => new Map(all).set(name, { field, choice }));
+    setMoved((all) => all.filter((one) => one !== name));
+    if (side === "own") setTyped((all) => new Map(all).set(name, own));
+    setChosen((all) => ({ ...all, [name]: choice }));
     setSave(({ pending }) => ({ pending }));
   };
 
@@ -219,108 +223,97 @@ export const SaveClash = forwardRef<HTMLDivElement, SaveClashProps>(function Sav
   };
 
   const submit = () => {
-    const first = unsettled[0];
     if (first) {
       setAsked(true);
-      announce(words.still(unsettled.map(({ label }) => label)));
-      root.current
-        ?.querySelector<HTMLElement>(`[data-field="${CSS.escape(first.name)}"] [role=radio]`)
-        ?.focus();
+      const at = root.current?.querySelector(`[data-field="${CSS.escape(first.name)}"]`);
+      const choice = fits(first);
+      if (choice) {
+        // One's own value, written before theirs changed: once more, and then it counts.
+        setMade((all) => new Map(all).set(first.name, { field: first, choice }));
+        announce(`${first.label}: ${words.moved(their.name)}`);
+        tabbableIn(at?.querySelector("[data-editor]") as Element)[0]?.focus();
+        return;
+      }
+      announce(words.still(open.map(({ label }) => label)));
+      at?.querySelector<HTMLElement>("[role=radio]")?.focus();
       return;
     }
-    resolve(
-      Object.fromEntries(
-        fields.map((field) => {
-          const choice = fits(field);
-          const merged = joined.find(({ name }) => name === field.name);
-          return [field.name, choice ? choice.value : merged ? merged.value : field.base];
-        }),
-      ),
-    );
-  };
-
-  const text = (field: ClashField, one: unknown): ReactNode => {
-    if (isEmpty(one))
-      return (
-        <span data-slot="save-clash-empty" className="text-muted-foreground italic">
-          {words.empty}
-        </span>
-      );
-    if (field.render) return field.render(one);
-    if (one instanceof Date && !Number.isNaN(one.getTime())) {
-      return formatDate(toWallTime(one, timeZone).slice(0, 10) as `${number}-${number}-${number}`, {
-        locale,
-      });
-    }
-    if (Array.isArray(one)) return new Intl.ListFormat(locale).format(one.map(String));
-    return String(one);
+    resolve(valuesOf(fields, fits));
   };
 
   const fieldChoice = (field: ClashField, from: SaveClashSide | null) => {
+    const { name } = field;
     const choice = fits(field);
     const side = choice?.side ?? from;
-    const label = `${id}-${field.name}`;
-    const sides = (["mine", "theirs", "base", ...(field.edit ? ["own"] : [])] as const).map(
-      (one) => one as SaveClashSide,
-    );
+    const label = `${id}-${name}`;
+    const own = typed.has(name) ? typed.get(name) : field.mine;
+    const values = [field.mine, field.theirs, field.base, own];
+    const texts = textsOf(values, { locale, timeZone, words });
+    const isMoved = moved.includes(name);
     return (
       <div
         data-slot="save-clash-field"
-        key={field.name}
-        data-field={field.name}
+        key={name}
+        data-field={name}
         className="flex min-w-0 flex-col gap-2"
       >
         <span data-slot="save-clash-label" id={label} className="wrap-anywhere font-medium">
           {field.label}
         </span>
+        {isMoved && (
+          <span data-slot="save-clash-moved" id={`${label}-moved`} className="wrap-anywhere">
+            {words.moved(their.name)}
+          </span>
+        )}
         <RadioGroup<SaveClashSide | null>
           aria-labelledby={label}
+          aria-describedby={isMoved ? `${label}-moved` : undefined}
           value={side}
           disabled={save.pending}
           onValueChange={(next) => {
             if (!next) return;
-            if (next === "own") into.current = field.name;
-            choose(field, next);
+            if (next === "own") into.current = name;
+            choose(field, next, own);
           }}
           className="flex flex-col gap-1.5"
         >
-          {sides.map((one) => (
-            <label
-              data-slot="save-clash-choice"
-              key={one}
-              className="flex min-h-6 min-w-0 cursor-(--glowyx-cursor-action,pointer) items-start gap-2 rounded-md border border-input p-2 has-data-checked:border-primary has-data-checked:inset-ring has-data-checked:inset-ring-primary"
-            >
-              <RadioGroupItem
-                value={one}
-                aria-invalid={(asked && !side) || undefined}
-                className="mt-0.5"
-              />
-              <span
-                data-slot="save-clash-choice-text"
-                className="wrap-anywhere min-w-0 whitespace-pre-line"
+          {sides.map((one, at) => {
+            // One's own is in the editor while it is chosen.
+            const isShown = one !== "own" || (side !== "own" && !same(field, own, field.mine));
+            return one === "own" && !field.edit ? null : (
+              <label
+                data-slot="save-clash-choice"
+                key={one}
+                className="wrap-anywhere flex min-h-6 min-w-0 cursor-(--glowyx-cursor-action,pointer) items-start gap-2 whitespace-pre-wrap rounded-md border border-input p-2 has-data-checked:border-primary has-data-checked:inset-ring has-data-checked:inset-ring-primary"
               >
-                <span data-slot="save-clash-side" className="font-medium">
-                  {one === "mine"
-                    ? words.mine
-                    : one === "theirs"
-                      ? words.theirs(their.name)
-                      : one === "base"
-                        ? words.base
-                        : words.own}
-                  {one === "own" ? "" : ":"}
+                <RadioGroupItem
+                  value={one}
+                  aria-invalid={(asked && !side) || undefined}
+                  className="mt-0.5"
+                />
+                <span data-slot="save-clash-choice-text" className="min-w-0">
+                  <span data-slot="save-clash-side" className="font-medium">
+                    {one === "theirs" ? words.theirs(their.name) : words[one]}
+                    {isShown && ":"}
+                  </span>
+                  {isShown && " "}
+                  {isShown &&
+                    (texts[at] === null ? (
+                      <span data-slot="save-clash-empty" className="text-muted-foreground italic">
+                        {words.empty}
+                      </span>
+                    ) : (
+                      <bdi suppressHydrationWarning>
+                        {field.render ? field.render(values[at]) : texts[at]}
+                      </bdi>
+                    ))}
                 </span>
-                {one !== "own" && (
-                  <>
-                    {" "}
-                    <bdi>{text(field, field[one])}</bdi>
-                  </>
-                )}
-              </span>
-            </label>
-          ))}
+              </label>
+            );
+          })}
         </RadioGroup>
         {side === "own" && choice && (
-          <div data-slot="save-clash-editor" data-editor={field.name} className="min-w-0">
+          <div data-slot="save-clash-editor" data-editor={name} className="min-w-0">
             {field.edit?.({
               value: choice.value,
               onValueChange: (next) => choose(field, "own", next),
@@ -332,7 +325,7 @@ export const SaveClash = forwardRef<HTMLDivElement, SaveClashProps>(function Sav
   };
 
   const Heading = `h${headingLevel}` as const;
-  const still = asked && unsettled.length > 0;
+  const still = asked && open.length > 0;
 
   return usePart(
     "div",
@@ -373,23 +366,24 @@ export const SaveClash = forwardRef<HTMLDivElement, SaveClashProps>(function Sav
                   <CollapsibleTrigger>{words.joined(joined.length)}</CollapsibleTrigger>
                   <CollapsibleContent>
                     <div data-slot="save-clash-joined" className="flex flex-col gap-4 pt-2">
-                      {joined.map(({ name, from }) =>
-                        fieldChoice(fieldNamed(name), from === "both" ? "mine" : from),
-                      )}
+                      {fields.map((field) => {
+                        const from = joined.find(({ name }) => name === field.name)?.from;
+                        return from && fieldChoice(field, from === "both" ? "mine" : from);
+                      })}
                     </div>
                   </CollapsibleContent>
                 </Collapsible>
               )}
-              {open.length > 0 && (
+              {asks.length > 0 && (
                 <div data-slot="save-clash-open" className="flex min-w-0 flex-col gap-4">
-                  {open.map((name) => fieldChoice(fieldNamed(name), null))}
+                  {asks.map((field) => fieldChoice(field, null))}
                 </div>
               )}
             </>
           )}
           {still && !deleted && (
             <p data-slot="save-clash-still" className="wrap-anywhere m-0 text-destructive">
-              {words.still(unsettled.map(({ label }) => label))}
+              {words.still(open.map(({ label }) => label))}
             </p>
           )}
           {save.failure !== undefined && (
@@ -398,47 +392,24 @@ export const SaveClash = forwardRef<HTMLDivElement, SaveClashProps>(function Sav
             </p>
           )}
           <div data-slot="save-clash-actions" className="flex flex-wrap items-center gap-2">
-            {deleted ? (
-              <>
-                <Button
-                  key="keep"
-                  data-first=""
-                  loading={save.pending}
-                  focusableWhenDisabled
-                  className="h-auto min-h-10 whitespace-normal py-1"
-                  onClick={(event) => {
-                    if (event.detail > 1) return;
-                    resolve(Object.fromEntries(fields.map(({ name, mine }) => [name, mine])));
-                  }}
-                >
-                  {words.keep}
-                </Button>
-                {onCancel && (
-                  <Button key="drop" variant="outline" onClick={onCancel}>
-                    {words.drop}
-                  </Button>
-                )}
-              </>
-            ) : (
-              <>
-                <Button
-                  key="save"
-                  data-first=""
-                  loading={save.pending}
-                  focusableWhenDisabled
-                  onClick={(event) => {
-                    // The second half of a double press may stand on the next clash.
-                    if (event.detail < 2) submit();
-                  }}
-                >
-                  {words.save}
-                </Button>
-                {onCancel && (
-                  <Button key="cancel" variant="outline" disabled={save.pending} onClick={onCancel}>
-                    {words.cancel}
-                  </Button>
-                )}
-              </>
+            <Button
+              data-first=""
+              loading={save.pending}
+              focusableWhenDisabled
+              className="h-auto min-h-10 whitespace-normal py-1"
+              onClick={(event) => {
+                // The second half of a double press may stand on the next clash.
+                if (event.detail > 1 || !isMeantForNow()) return;
+                if (deleted) resolve(Object.fromEntries(fields.map((one) => [one.name, one.mine])));
+                else submit();
+              }}
+            >
+              {deleted ? words.keep : words.save}
+            </Button>
+            {onCancel && (
+              <Button variant="outline" disabled={save.pending} onClick={onCancel}>
+                {deleted ? words.drop : words.cancel}
+              </Button>
             )}
             {children}
           </div>

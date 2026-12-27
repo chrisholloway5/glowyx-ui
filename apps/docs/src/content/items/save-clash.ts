@@ -33,7 +33,10 @@ const ownProps: PropDocs<SaveClashOwnProps & { className?: string; render?: unkn
   },
   children: { type: "ReactNode", description: "More actions beside Save." },
   headingLevel: { type: "1 | 2 | 3 | 4 | 5 | 6", default: "2", description: "Of its heading." },
-  locale: { type: "Intl.LocalesArgument", description: "The language of dates and lists." },
+  locale: {
+    type: "Intl.LocalesArgument",
+    description: "The language of dates, numbers and lists.",
+  },
   timeZone: { type: "string", description: "Whose day a date is." },
   now: { type: "string | number | Date", description: "The time on the server." },
   labels: { type: "Partial<SaveClashLabels>", description: "Its words, for another language." },
@@ -57,7 +60,8 @@ const fieldRows: PropDocs<ClashField> = {
   },
   equal: {
     type: "(a: unknown, b: unknown) => boolean",
-    description: "By default values are compared by what is in them, and dates by their time.",
+    description:
+      'By default by what is in them: dates by their time, 40 like "40", and nothing like an empty text.',
   },
 };
 
@@ -89,7 +93,7 @@ export default {
     {
       id: "what-the-app-does",
       title: "What your app does",
-      text: "It loads and saves nothing. Pass each field as it was when one began, as one has made it and as it is on the server, and save what `onResolve` gives. When they save again meanwhile, pass the new fields: choices that still fit stay, and it says how many don't. `joinFields` does the joining alone. Texts are not joined word by word: a long one is offered in full.",
+      text: "It loads and saves nothing. Pass each field as it was when one began, as one has made it and as it is on the server, and save what `onResolve` gives. When they save again meanwhile, pass the new fields: a choice stays unless they have changed that value since, and then it is asked for again. What one has typed is never thrown away. Give it a `key` for another record. `joinFields` does the joining alone. Texts are not joined word by word: a long one is offered in full.",
     },
     {
       id: "and-the-dialog",
@@ -116,5 +120,5 @@ export default {
     { keys: "Enter or Space", action: "On Save, saves or goes to the first field still open." },
   ],
   accessibility:
-    "A group named by its heading, with a radio group for each field, named by the field and with nothing chosen beforehand. Save with something open says which and goes to the first. A second save by them is said, and the focus stays in the panel.",
+    "A group named by its heading, with a radio group for each field, named by the field and with nothing chosen beforehand. Save with something open says which and goes to the first. A second save by them is said, and the focus stays in the panel. A press on Save in the moment it comes saves nothing and leads to the heading.",
 } as const satisfies Item;

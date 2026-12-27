@@ -40,6 +40,8 @@ const group = (name: string) => screen.getByRole("radiogroup", { name });
 const choice = (name: string, label: RegExp) =>
   within(group(name)).getByRole("radio", { name: label });
 const save = () => screen.getByRole("button", { name: "Save" });
+/** So long that a press is no longer taken for one at the clash before. */
+const waited = () => act(() => new Promise<void>((done) => setTimeout(done, 750)));
 const said = () => root().querySelector("[data-slot=announcer]")?.textContent;
 
 describe("SaveClash", () => {
@@ -172,6 +174,8 @@ describe("SaveClash", () => {
     expect(save()).not.toHaveAttribute("aria-busy", "true");
     await act(async () => fail(new Error("Old trouble")));
     expect(root()).not.toHaveTextContent("Old trouble");
+    await waited();
+    await user.click(choice("Title", /Mine/));
     await user.click(save());
     expect(onResolve).toHaveBeenCalledTimes(2);
   });
@@ -201,6 +205,7 @@ describe("SaveClash", () => {
     const keep = screen.getByRole("button", { name: "Keep mine as a new record" });
     expect(screen.getByRole("heading")).toHaveFocus();
     expect(root()).not.toHaveTextContent("saved again");
+    await waited();
     await user.click(keep);
     expect(onResolve).toHaveBeenCalledWith({ title: "My plan", due: "12 May", note: "" });
     await user.click(screen.getByRole("button", { name: "Let my changes go" }));
@@ -230,7 +235,7 @@ describe("SaveClash", () => {
         />
       ),
     };
-    const { rerender } = render(draw({ fields: [editable], onResolve }));
+    render(draw({ fields: [editable], onResolve }));
     await user.click(choice("Title", /Another value/));
     const input = screen.getByRole("textbox", { name: "New title" });
     expect(input).toHaveFocus();
@@ -239,9 +244,6 @@ describe("SaveClash", () => {
     await user.type(input, "Both plans");
     await user.click(save());
     expect(onResolve).toHaveBeenCalledWith({ title: "Both plans" });
-    // Theirs changes: what was typed was written against the old one.
-    rerender(draw({ fields: [{ ...editable, theirs: "Newer" }], onResolve }));
-    expect(screen.queryByRole("textbox")).toBeNull();
   });
 
   it("offers no other value without an editor", () => {
@@ -395,6 +397,204 @@ describe("SaveClash", () => {
     );
     expect(screen.getByRole("heading", { level: 3 })).toHaveTextContent("Ben war schneller");
     expect(root().querySelector("time")).toHaveAttribute("datetime", "2026-05-05T14:20:00.000Z");
+  });
+
+  const editable: ClashField = {
+    ...title,
+    edit: ({ value, onValueChange }) => (
+      <input
+        aria-label="New title"
+        value={String(value ?? "")}
+        onChange={(e) => onValueChange(e.target.value)}
+      />
+    ),
+  };
+  const editor = () => screen.getByRole("textbox", { name: "New title" });
+
+  it("asks again for what they have changed after one took one's own side", async () => {
+    const user = userEvent.setup();
+    const onResolve = vi.fn();
+    const { rerender } = render(draw({ fields: [title], onResolve }));
+    await user.click(choice("Title", /Mine/));
+    rerender(draw({ fields: [{ ...title, theirs: "Her newest plan" }], onResolve }));
+    expect(choice("Title", /Mine/)).not.toBeChecked();
+    expect(root()).toHaveTextContent("1 choice no longer fits");
+    expect(root()).toHaveTextContent("Ben has changed this since you chose");
+    await user.click(save());
+    await waited();
+    await user.click(save());
+    expect(onResolve).not.toHaveBeenCalled();
+    await user.click(choice("Title", /Mine/));
+    expect(root()).not.toHaveTextContent("since you chose");
+    await user.click(save());
+    expect(onResolve).toHaveBeenCalledExactlyOnceWith({ title: "My plan" });
+  });
+
+  it("asks for a joined one whose choice they have overtaken, and doesn't join it unread", async () => {
+    const user = userEvent.setup();
+    const onResolve = vi.fn();
+    const { rerender } = render(draw({ fields: [note], onResolve }));
+    await user.click(screen.getByRole("button", { name: "1 field joined" }));
+    await user.click(choice("Note", /Mine/));
+    rerender(draw({ fields: [{ ...note, theirs: "Delete it all" }], onResolve }));
+    expect(screen.queryByRole("button", { name: /joined/ })).toBeNull();
+    expect(choice("Note", /Ben/)).not.toBeChecked();
+    expect(document.activeElement).not.toBe(document.body);
+    await waited();
+    await user.click(save());
+    expect(onResolve).not.toHaveBeenCalled();
+    expect(within(group("Note")).getAllByRole("radio")[0]).toHaveFocus();
+  });
+
+  it("asks nothing where they have come to the same", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(draw({ fields: [title] }));
+    await user.click(choice("Title", /Mine/));
+    rerender(draw({ fields: [{ ...title, theirs: "My plan" }] }));
+    expect(screen.queryByRole("radiogroup")).toBeNull();
+    expect(screen.getByRole("button", { name: "1 field joined" })).toBeInTheDocument();
+  });
+
+  it("lets somebody go on typing when they save again, and has it looked at before it is saved", async () => {
+    const user = userEvent.setup();
+    const onResolve = vi.fn();
+    const { rerender } = render(draw({ fields: [editable], onResolve }));
+    await user.click(choice("Title", /Another value/));
+    await user.clear(editor());
+    await user.type(editor(), "Both");
+    const box = editor();
+    rerender(draw({ fields: [{ ...editable, theirs: "Newer" }], onResolve }));
+    expect(box).toHaveFocus();
+    expect(box).toHaveValue("Both");
+    expect(root()).toHaveTextContent("Ben has changed this since you chose");
+    await waited();
+    await user.click(save());
+    expect(onResolve).not.toHaveBeenCalled();
+    expect(box).toHaveFocus();
+    await user.click(save());
+    expect(onResolve).toHaveBeenCalledExactlyOnceWith({ title: "Both" });
+  });
+
+  it("keeps what was typed when another side is tried", async () => {
+    const user = userEvent.setup();
+    render(draw({ fields: [editable] }));
+    await user.click(choice("Title", /Another value/));
+    await user.clear(editor());
+    await user.type(editor(), "Both");
+    await user.click(choice("Title", /Ben/));
+    expect(choice("Title", /Another value: Both/)).not.toBeChecked();
+    await user.click(choice("Title", /Another value/));
+    expect(editor()).toHaveValue("Both");
+  });
+
+  it("a choice of the app's own, made for the newer fields, counts", () => {
+    const newer = { ...title, theirs: "Newer" };
+    const { rerender } = render(
+      draw({ fields: [title], value: { title: { side: "theirs", value: "Her plan" } } }),
+    );
+    const taken = { title: { side: "theirs", value: "Newer" } } as const;
+    rerender(draw({ fields: [newer], value: taken }));
+    expect(choice("Title", /Ben/)).toBeChecked();
+    // One that was there before them doesn't.
+    const mine = { title: { side: "mine", value: "My plan" } } as const;
+    rerender(draw({ fields: [newer], value: mine }));
+    expect(choice("Title", /Mine/)).toBeChecked();
+    rerender(draw({ fields: [title], value: mine }));
+    expect(choice("Title", /Mine/)).not.toBeChecked();
+  });
+
+  it("an own value may be emptied", async () => {
+    const user = userEvent.setup();
+    const onResolve = vi.fn();
+    const clears: ClashField = {
+      ...title,
+      edit: ({ value, onValueChange }) => (
+        <button type="button" onClick={() => onValueChange(null)}>
+          Clear {String(value)}
+        </button>
+      ),
+    };
+    render(draw({ fields: [clears], onResolve }));
+    await user.click(choice("Title", /Another value/));
+    await user.click(screen.getByRole("button", { name: "Clear My plan" }));
+    expect(screen.getByRole("button", { name: "Clear null" })).toBeInTheDocument();
+    await user.click(save());
+    expect(onResolve).toHaveBeenCalledExactlyOnceWith({ title: null });
+  });
+
+  it("a press that was meant for the clash before saves nothing, and leads to the news", async () => {
+    const user = userEvent.setup();
+    const onResolve = vi.fn();
+    const { rerender } = render(draw({ fields: [note], onResolve }));
+    rerender(draw({ fields: [{ ...note, theirs: "Delete it all" }], onResolve }));
+    await user.click(save());
+    expect(onResolve).not.toHaveBeenCalled();
+    expect(screen.getByRole("heading")).toHaveFocus();
+    rerender(draw({ fields: [note], onResolve, deleted: true }));
+    await user.click(screen.getByRole("button", { name: /Keep mine/ }));
+    expect(onResolve).not.toHaveBeenCalled();
+    await waited();
+    await user.click(screen.getByRole("button", { name: /Keep mine/ }));
+    expect(onResolve).toHaveBeenCalledTimes(1);
+  });
+
+  it("says that the record was deleted, also to somebody who is elsewhere", async () => {
+    const { rerender } = render(draw());
+    rerender(draw({ deleted: true }));
+    await waitFor(() => expect(said()).toBe("Ben deleted this record"));
+    rerender(draw());
+    await waited();
+    expect(said()).toBe("");
+  });
+
+  it("writes values that differ so that one sees it", () => {
+    const row = (name: string, base: unknown, mine: unknown, theirs: unknown): ClashField => ({
+      name,
+      label: name,
+      base,
+      mine,
+      theirs,
+    });
+    const at = (text: string) => new Date(`2026-05-12T${text}Z`);
+    render(
+      draw({
+        timeZone: "America/New_York",
+        fields: [
+          row("Day", new Date("2026-05-10"), new Date("2026-05-12"), new Date("2026-05-14")),
+          row("Hour", at("08:00:00"), at("13:00:00"), at("14:30:00")),
+          row("Second", at("08:00:00"), at("08:00:10"), at("08:00:20")),
+          row("Price", 1, 1234.5, 2),
+          row("Paid", null, true, false),
+          row("Place", {}, { city: "Leith", street: "" }, { city: "York" }),
+          row("Lines", [], [{ sku: "A1" }, "b"], new Set(["c"])),
+          row("File", null, new File(["1"], "a.txt"), new File(["2"], "b.txt")),
+          row("Spaces", "", "a  b", "a b"),
+        ],
+        locale: "de-DE",
+        labels: { yes: "Ja", no: "Nein" },
+      }),
+    );
+    expect(choice("Day", /Mine: 12\.05\.2026$/)).toBeInTheDocument();
+    expect(choice("Hour", /Mine: 12\.05\.2026, 09:00$/)).toBeInTheDocument();
+    expect(choice("Hour", /Ben’s: 12\.05\.2026, 10:30$/)).toBeInTheDocument();
+    expect(choice("Second", /Mine: 12\.05\.2026, 04:00:10$/)).toBeInTheDocument();
+    expect(choice("Price", /Mine: 1234,5$/)).toBeInTheDocument();
+    expect(choice("Paid", /Mine: Ja$/)).toBeInTheDocument();
+    expect(choice("Paid", /Ben’s: Nein$/)).toBeInTheDocument();
+    expect(choice("Place", /Mine: city: Leith$/)).toBeInTheDocument();
+    expect(choice("Lines", /Mine: sku: A1 und b$/)).toBeInTheDocument();
+    expect(choice("Lines", /Ben’s: c$/)).toBeInTheDocument();
+    expect(choice("File", /Mine: a\.txt$/)).toBeInTheDocument();
+    // Two spaces are seen as two.
+    expect(choice("Spaces", /Mine/).closest("label")).toHaveClass("whitespace-pre-wrap");
+  });
+
+  it("a field may have the name of what every object has", async () => {
+    const user = userEvent.setup();
+    const onResolve = vi.fn();
+    render(draw({ fields: [{ ...title, name: "constructor" }], onResolve }));
+    await user.click(save());
+    expect(onResolve).not.toHaveBeenCalled();
   });
 
   it("merges className last and forwards ref", () => {

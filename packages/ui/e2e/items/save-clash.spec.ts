@@ -19,3 +19,25 @@ test("with the keyboard: Save goes to the first open field, arrows choose, long 
   const root = page.locator("[data-slot=save-clash]");
   expect(await root.evaluate((e) => e.scrollWidth - e.clientWidth)).toBe(0);
 });
+
+test("they save again while one types: the words and the caret stay, and it is saved once it was looked at", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page, "Again");
+  const body = page.locator("body");
+  await page.getByRole("radio", { name: /Another value/ }).click();
+  const box = page.getByRole("textbox", { name: "New title" });
+  await expect(box).toBeFocused();
+  await page.keyboard.press("Home");
+  await page.keyboard.type("Our ");
+  await page.getByTestId("again").hover();
+  await expect(page.getByRole("radio", { name: "Ben’s: Shorter" })).toBeVisible();
+  await expect(box).toBeFocused();
+  await page.keyboard.type("own ");
+  await expect(box).toHaveValue("Our own Summer plan");
+  // Typed on after the news, so it is about the newer one.
+  await expect(async () => {
+    await page.getByRole("button", { name: "Save" }).click();
+    await expect(body).toHaveAttribute("data-saved", "Our own Summer plan", { timeout: 200 });
+  }).toPass();
+});
