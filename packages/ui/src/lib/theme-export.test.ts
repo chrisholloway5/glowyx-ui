@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { formatHex, wcagContrast } from "culori";
 import { describe, expect, it } from "vitest";
+import { quickest } from "../../test/quickest.js";
 import { defaultTheme, defaultThemeCss } from "../../test/themes.js";
 import { deriveTheme, type ThemeValues } from "./theme-derive.js";
 import {
@@ -421,9 +422,8 @@ describe("parseTheme", () => {
           JSON.stringify({ light: { ring: text, [text]: "red" }, dark: {} }),
           JSON.stringify({ a: { $value: text } }),
         ]) {
-          const start = performance.now();
-          expectTame(parseTheme(whole).theme, "slow");
-          expect(performance.now() - start, whole.slice(0, 60)).toBeLessThan(500);
+          const time = quickest(500, () => expectTame(parseTheme(whole).theme, "slow"));
+          expect(time, whole.slice(0, 60)).toBeLessThan(500);
         }
       }
     });

@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { type Color, converter, differenceEuclidean, formatHex, parse } from "culori";
 import { describe, expect, it } from "vitest";
+import { quickest } from "../../test/quickest.js";
 import { defaultTheme, ownThemes } from "../../test/themes.js";
 import { checkTheme } from "./contrast-check.js";
 import { deriveTheme, type ThemeSeed, type ThemeValues } from "./theme-derive.js";
@@ -239,10 +240,11 @@ describe("deriveTheme", () => {
     }
     for (const piece of [" ", "1", ".", "#", "oklch(", "0 ", "1.1"]) {
       const text = `oklch(${piece.repeat(20_000)}`;
-      const start = performance.now();
-      expect(() => deriveTheme({ primary: text })).toThrow();
-      deriveTheme({ primary: "#2351de", from: { light: { primary: text }, dark: {} } });
-      expect(performance.now() - start, piece).toBeLessThan(500);
+      const time = quickest(500, () => {
+        expect(() => deriveTheme({ primary: text })).toThrow();
+        deriveTheme({ primary: "#2351de", from: { light: { primary: text }, dark: {} } });
+      });
+      expect(time, piece).toBeLessThan(500);
     }
   });
 });

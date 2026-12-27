@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { quickest } from "../../test/quickest.js";
 import { addDays, daysBetween } from "./date-utils.js";
 import {
   type GanttChange,
@@ -430,13 +431,12 @@ describe("shiftDependents", () => {
       );
     const plan = long(2000);
     shiftDependents(plan, [{ id: "0", start: day(1), end: day(1) }]);
-    const began = performance.now();
-    const changes = shiftDependents(plan, [{ id: "0", start: "2026-01-02", end: "2026-01-02" }], {
-      daysOff: {},
+    const move = [{ id: "0", start: "2026-01-02", end: "2026-01-02" }];
+    const time = quickest(200, () => {
+      expect(shiftDependents(plan, move, { daysOff: {} })).toHaveLength(2000);
     });
-    expect(changes).toHaveLength(2000);
-    // 20 ms alone. A busy computer takes a few times as long.
-    expect(performance.now() - began).toBeLessThan(200);
+    // 20 ms alone.
+    expect(time).toBeLessThan(200);
     const huge = long(30_000).map((one) => ({ ...one, start: day(1) }));
     expect(planSpans(huge).loops).toEqual([]);
     const nested = Array.from({ length: 30_000 }, (_, at) =>

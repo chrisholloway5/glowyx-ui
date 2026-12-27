@@ -1,5 +1,6 @@
 import { type Color, interpolate, parse, wcagContrast } from "culori";
 import { describe, expect, it } from "vitest";
+import { quickest } from "../../test/quickest.js";
 import { themes } from "../../test/themes.js";
 import {
   type AnsiColor,
@@ -260,11 +261,13 @@ describe("parseAnsi", () => {
       ...[`${E}[38;5;`, `${E}[1m`, `a\r${E}[K`, `a${E}[9G`, `${E}]8;;https://a.b\u0007x`, "\u009b"],
     ]) {
       const text = piece.repeat(20_000);
-      const start = performance.now();
-      parseAnsi(text);
-      parseAnsi(`${E}[${text}m`);
-      parseAnsi(`${E}]${text}`);
-      expect(performance.now() - start, JSON.stringify(piece)).toBeLessThan(500);
+      const time = quickest(500, () => {
+        parseAnsi(text);
+        parseAnsi(`${E}[${text}m`);
+        parseAnsi(`${E}]${text}`);
+      });
+      // 110 ms alone for the slowest, which are 60,000 links.
+      expect(time, JSON.stringify(piece)).toBeLessThan(500);
     }
   });
 });
