@@ -53,6 +53,9 @@ const wide: DataColumn<Row>[] = [
   })),
 ];
 
+/** Written out: styles.css has its utilities for our own elements alone, so a class would do nothing here. */
+const beside = { display: "flex" } as const;
+
 function Guests({ height, ...props }: Partial<RecordPanelProps<Row>> & { height?: number }) {
   const table = useDataTable({
     rows: guests,
@@ -72,8 +75,8 @@ function Guests({ height, ...props }: Partial<RecordPanelProps<Row>> & { height?
           onChange={(event) => table.setSearch(event.target.value)}
         />
       </label>
-      <div className="flex" style={{ minHeight: height }}>
-        <div className="min-w-0 flex-1">
+      <div style={{ ...beside, minHeight: height }}>
+        <div style={{ flex: 1, minWidth: 0 }}>
           <DataTable table={table} label="Guests" features={[panel.feature]} />
           <DataTablePagination table={table} pageSizes={false} />
         </div>
@@ -130,7 +133,7 @@ export function Address() {
   return (
     <main style={{ paddingInline: 16 }}>
       <h1>Guests</h1>
-      <div className="flex">
+      <div style={beside}>
         <DataTable table={table} label="Guests" features={[panel.feature]} />
         <RecordPanel panel={panel} title={({ name }) => name}>
           {({ town }) => <RecordPanelBody>From {town}</RecordPanelBody>}
@@ -160,7 +163,7 @@ export function AddressEdit() {
   return (
     <main style={{ paddingInline: 16 }}>
       <h1>Guests</h1>
-      <div className="flex">
+      <div style={beside}>
         <DataTable table={table} label="Guests" features={[panel.feature]} />
         <RecordPanel panel={panel} title={({ name }) => name}>
           {(row) => (
@@ -192,7 +195,7 @@ export function Edit() {
   return (
     <main style={{ paddingInline: 16 }}>
       <h1>Guests</h1>
-      <div className="flex">
+      <div style={beside}>
         <DataTable
           table={table}
           label="Guests"
