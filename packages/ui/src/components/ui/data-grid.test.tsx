@@ -137,6 +137,19 @@ describe("DataGrid", () => {
     expect(container.firstElementChild).toHaveAttribute("id", "one");
   });
 
+  it("draws no more rows on a server than its height has room for", () => {
+    const start = Array.from({ length: 50 }, (_, i) => ({
+      ...(products[0] as Product),
+      id: `${i}`,
+    }));
+    const drawn = (height?: number | string) =>
+      renderToString(<Sheet start={start} height={height} />).split('data-slot="data-grid-row"')
+        .length - 1;
+    expect([180, "180px", "11.25rem", 100_000, "50vh", undefined].map(drawn)).toEqual([
+      5, 5, 5, 20, 20, 20,
+    ]);
+  });
+
   it("renders on a server", () => {
     expect(renderToString(<Sheet />)).toContain("Oak chair");
   });

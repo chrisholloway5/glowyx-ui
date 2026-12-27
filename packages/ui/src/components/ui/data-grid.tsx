@@ -41,7 +41,7 @@ import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { rangeBetween } from "../../lib/cell-range.js";
 import { placeColumns } from "../../lib/data-grid-columns.js";
 import { type DataGridLabels, dataGridLabels } from "../../lib/data-grid-labels.js";
-import { rowHeights } from "../../lib/data-grid-look.js";
+import { firstRows, rowHeights } from "../../lib/data-grid-look.js";
 import { DataGridContext } from "../../lib/data-grid-parent.js";
 import {
   createGridStore,
@@ -453,6 +453,7 @@ function DataGridRender<Row>(props: DataGridProps<Row>, ref: ForwardedRef<HTMLEl
               canEdit={canEdit as never}
               scroller={scroller}
               unit={box.unit}
+              firstRows={firstRows(height, size)}
               loadingRows={loading ? LOADING_ROWS : 0}
               sortBy={sortBy}
               onSort={onSort}

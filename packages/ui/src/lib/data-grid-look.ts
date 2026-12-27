@@ -6,6 +6,14 @@ const rem = (px: number) => `${px / 16}rem`;
 
 /** In px at the usual size of text. */
 export const rowHeights = { sm: 28, md: 36, lg: 44 };
+
+/** So many rows a server draws: what the height has room for, or 20 where it goes by the window. */
+export function firstRows(height: number | string, size: keyof typeof rowHeights): number {
+  const [, amount, unit] = /^(\d*\.?\d+)(px|rem)?$/.exec(String(height)) ?? [];
+  const px = Number(amount) * (unit === "rem" ? 16 : 1);
+  return Math.min(20, Math.ceil(px / rowHeights[size]) || 20);
+}
+
 export const cellHeights = { sm: "h-7 text-xs", md: "h-9 text-sm", lg: "h-11 text-sm" };
 export const cellRoom = { sm: "px-1.5", md: "px-2", lg: "px-3" };
 export const cellLines = {

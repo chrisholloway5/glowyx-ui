@@ -72,7 +72,7 @@ export default function DataGridWide() {
         table={table}
         label="Temperatures"
         size="sm"
-        height="24rem"
+        height="20rem"
         handleRef={grid}
         onCellsChange={(changes) => setRows((last) => correct(last, changes))}
         className="w-full"

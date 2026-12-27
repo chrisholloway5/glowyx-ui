@@ -153,6 +153,8 @@ export interface DataGridSheetProps {
   scroller: RefObject<HTMLElement | null>;
   /** How many px of the page one px at the usual size of text is. */
   unit: number;
+  /** The rows until the browser has measured. */
+  firstRows: number;
   /** Rows of grey bars while the first ones are on their way. */
   loadingRows: number;
   sortBy: (column: string) => string;
@@ -183,6 +185,7 @@ export const DataGridSheet = memo(function DataGridSheet({
   canEdit,
   scroller,
   unit,
+  firstRows,
   loadingRows,
   sortBy,
   onSort,
@@ -200,6 +203,7 @@ export const DataGridSheet = memo(function DataGridSheet({
     count: rows.length,
     getKey: (index) => getRowId(rows[index]),
     estimate: rowHeights[size] * unit,
+    initialCount: firstRows,
     scroller,
     // The one with the focus has to stay in the page, or the focus is gone.
     keep: active ? [active.row] : [],
