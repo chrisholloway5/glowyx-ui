@@ -1139,6 +1139,8 @@ describe("marking and copying", () => {
     document.getSelection()?.removeAllRanges();
     expect(fireEvent.keyDown(box(), { key: "A", metaKey: true })).toBe(false);
     expect(copy()?.length).toBeGreaterThan(20_000);
+    // The A of a Russian keyboard writes another letter.
+    expect(fireEvent.keyDown(box(), { key: "ф", code: "KeyA", ctrlKey: true })).toBe(false);
   });
 
   it("holds still while text is marked, says so, and goes on by itself", () => {

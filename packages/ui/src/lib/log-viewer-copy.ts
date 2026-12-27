@@ -7,6 +7,7 @@ import {
 } from "react";
 import { useStableCallback } from "../hooks/use-stable-callback.js";
 import type { VirtualRow } from "../hooks/use-virtual-rows.js";
+import { letterOf } from "./key-letter.js";
 
 /*
  * Marking and copying in a Log Viewer. A long log has only the lines near the view in the page, so the
@@ -70,8 +71,7 @@ export function useMarked(
 /** Ctrl or Cmd with A marks the log, and not the page round it. */
 export function selectAll(event: KeyboardEvent<HTMLElement>): void {
   const { currentTarget: box, target } = event;
-  if (target !== box || !(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== "a")
-    return;
+  if (target !== box || !(event.ctrlKey || event.metaKey) || letterOf(event) !== "a") return;
   event.preventDefault();
   box.ownerDocument.getSelection()?.selectAllChildren(box);
 }
