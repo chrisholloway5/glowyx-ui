@@ -497,21 +497,23 @@ export const MuteStrip = forwardRef<HTMLElement, MuteStripProps>(function MuteSt
               </span>
             )}
           </span>
-          {onExtend && (
-            <Button
-              variant="outline"
-              size="sm"
-              loading={action.pending}
-              onClick={() => action.run("extend")}
-            >
-              {say.extend("30")}
-            </Button>
-          )}
-          {onEnd && (
-            <Button size="sm" loading={action.pending} onClick={() => action.run("end")}>
-              {say.end}
-            </Button>
-          )}
+          <span data-slot="mute-strip-actions" className="flex flex-wrap gap-2 empty:hidden">
+            {onExtend && (
+              <Button
+                variant="outline"
+                size="sm"
+                loading={action.pending}
+                onClick={() => action.run("extend")}
+              >
+                {say.extend("30")}
+              </Button>
+            )}
+            {onEnd && (
+              <Button size="sm" loading={action.pending} onClick={() => action.run("end")}>
+                {say.end}
+              </Button>
+            )}
+          </span>
         </>
       ),
     },

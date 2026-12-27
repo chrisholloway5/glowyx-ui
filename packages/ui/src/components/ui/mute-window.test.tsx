@@ -141,6 +141,13 @@ describe("MuteWindow", () => {
     vi.restoreAllMocks();
   });
 
+  it("keeps its two buttons together when they don't fit beside the text", () => {
+    render(<MuteStrip from={start} to={start + 3_600_000} onExtend={() => {}} onEnd={() => {}} />);
+    const [longer, end] = screen.getAllByRole("button");
+    expect(longer?.parentElement).toBe(end?.parentElement);
+    expect(longer?.parentElement).not.toHaveAttribute("data-slot", "mute-strip");
+  });
+
   it("shows who and why, and offers only what it was given to do", async () => {
     const onExtend = vi.fn().mockRejectedValue(new Error("Not allowed"));
     const { container, rerender } = render(<MuteStrip from={start} to={start + 3_600_000} />);
