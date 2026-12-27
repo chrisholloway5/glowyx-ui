@@ -16,7 +16,7 @@ import {
 } from "glowyx-ui";
 import { PrinterIcon } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import { tax } from "@/content/plans";
 import { inside, site } from "@/content/site";
 import type { DataOf } from "@/lib/acts";
@@ -38,16 +38,33 @@ export function Bills({ data }: { data: Of }) {
 function Chosen(data: Of) {
   const number = useSearchParams().get("number");
   const bill = data.bills.find((each) => each.number === number);
-  if (bill) return <Sheet bill={bill} />;
+  const box = useRef<HTMLElement>(null);
+  const last = useRef(number);
+  // The page stays the same from the list to a bill and back, and the link that was pressed is gone.
+  useEffect(() => {
+    if (last.current !== number) box.current?.focus();
+    last.current = number;
+  }, [number]);
   return (
-    <>
-      {number && (
-        <p role="status" className="wrap-anywhere">
-          There is no bill with the number {number.slice(0, 40)} here. These are all of them.
-        </p>
+    <section
+      ref={box}
+      tabIndex={-1}
+      aria-label={bill ? `Bill ${bill.number}` : inside.bills.title}
+      className="flex min-w-0 flex-col gap-6 rounded-xs outline-offset-8 focus-visible:outline-2 focus-visible:outline-ring"
+    >
+      {bill ? (
+        <Sheet bill={bill} />
+      ) : (
+        <>
+          {number && (
+            <p role="status" className="wrap-anywhere">
+              There is no bill with the number {number.slice(0, 40)} here. These are all of them.
+            </p>
+          )}
+          <List {...data} />
+        </>
       )}
-      <List {...data} />
-    </>
+    </section>
   );
 }
 

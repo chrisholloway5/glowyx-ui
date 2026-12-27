@@ -798,6 +798,16 @@ test.describe("money", () => {
     await expect(page.locator("main")).toContainText("£8.00 is left over from before");
   });
 
+  test("whoever opens a bill with the keyboard goes on at the bill, and back at the list", async ({
+    page,
+  }) => {
+    await open(page, "/settings/billing/bills", "owner");
+    await page.getByRole("link", { name: "SNK-0030" }).press("Enter");
+    await expect(page.getByRole("region", { name: "Bill SNK-0030" })).toBeFocused();
+    await page.getByRole("link", { name: "Back to all bills" }).press("Enter");
+    await expect(page.getByRole("region", { name: "All bills" })).toBeFocused();
+  });
+
   test("a bill is one sheet of paper", async ({ page, browserName }) => {
     await open(page, "/settings/billing/bills", "owner");
     await page.getByRole("link", { name: "SNK-0031" }).click();
