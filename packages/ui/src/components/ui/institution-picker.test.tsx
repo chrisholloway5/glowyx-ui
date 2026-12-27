@@ -255,8 +255,6 @@ describe("InstitutionPicker", () => {
   });
 
   it("shows no more than the most when that becomes less", async () => {
-    localStorage.setItem("s", JSON.stringify([]));
-    localStorage.clear();
     const { rerender } = render(<InstitutionPicker {...shared} rememberKey="s" />);
     for (const name of [/ETH/, /North/, /Tech/]) {
       await userEvent.click(input());
@@ -273,5 +271,108 @@ describe("InstitutionPicker", () => {
     await userEvent.click(input());
     await waitFor(() => expect(options()).toHaveLength(1));
     expect(options()[0]).toMatch(/Lycée, Luxembourg$/);
+  });
+
+  /** Puts a value where the piece remembers. */
+  const store = (value: unknown) =>
+    localStorage.setItem("s", JSON.stringify({ value, at: Date.now() }));
+
+  it("remembers nothing without a key, and heeds nothing else that is stored under it", async () => {
+    click();
+    const first = render(<InstitutionPicker {...shared} />);
+    await choose(/ETH/);
+    expect(screen.queryByRole("list", { name: "Used on this device" })).toBeNull();
+    // The test before may still write under its own key.
+    expect(Object.keys(localStorage).filter((key) => key !== "s")).toEqual([]);
+    first.unmount();
+    for (const stored of ["ETH", [{ id: 1, name: "ETH" }], [{ id: "e" }], [null]]) {
+      store(stored);
+      const view = render(<InstitutionPicker {...shared} rememberKey="s" />);
+      expect(screen.queryByText("Used on this device")).toBeNull();
+      view.unmount();
+    }
+  });
+
+  it("knows a remembered one by what the list says of it now", async () => {
+    store([
+      { id: "e", name: "ETH" },
+      { id: "gone", name: "Old" },
+    ]);
+    const getHref = vi.fn(({ id, town }: Institution) => (town ? `/in/${id}` : undefined));
+    const onValueChange = vi.fn();
+    render(
+      <InstitutionPicker
+        {...shared}
+        rememberKey="s"
+        getHref={getHref}
+        onValueChange={onValueChange}
+      />,
+    );
+    expect(await screen.findByRole("link", { name: "ETH" })).toHaveAttribute(
+      "href",
+      expect.stringMatching(/\/in\/e$/),
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Old" }));
+    expect(onValueChange).toHaveBeenCalledWith({ id: "gone", name: "Old" });
+    expect(screen.queryByRole("status", { name: /Going/ })).toBeNull();
+    // It stands first now.
+    expect(screen.getAllByRole("listitem").map((one) => one.textContent)).toEqual(["Old", "ETH"]);
+  });
+
+  it("can't be used while it is out of use, remembered ones either", async () => {
+    store([{ id: "e", name: "ETH" }]);
+    render(<InstitutionPicker {...shared} rememberKey="s" getHref={() => "/in"} disabled />);
+    expect(await screen.findByRole("button", { name: "ETH" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Forget ETH" })).toBeDisabled();
+    expect(screen.queryByRole("link")).toBeNull();
+    expect(input()).toBeDisabled();
+  });
+
+  it("waits for a pause before it asks a server, and not in a list of its own", async () => {
+    const load = vi.fn(async () => ({ items: [north] }));
+    const onChange = vi.fn();
+    render(<InstitutionPicker load={load} aria-label="School" onChange={onChange} />);
+    await userEvent.click(input());
+    await waitFor(() => expect(load).toHaveBeenCalledTimes(1));
+    await userEvent.keyboard("no");
+    expect(onChange).toHaveBeenCalledTimes(2);
+    expect(load).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(load).toHaveBeenCalledTimes(2));
+  });
+
+  it("goes through the pages of a list to its end", async () => {
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        constructor(private call: (seen: { isIntersecting: boolean }[]) => void) {}
+        observe() {
+          queueMicrotask(() => this.call([{ isIntersecting: true }]));
+        }
+        disconnect() {}
+      },
+    );
+    const many = Array.from({ length: 45 }, (_, at) => ({ id: `${at}`, name: `School ${at}` }));
+    render(<InstitutionPicker institutions={many} aria-label="School" />);
+    await userEvent.click(input());
+    await waitFor(() => expect(screen.getAllByRole("option")).toHaveLength(45));
+    expect(document.body).not.toHaveTextContent("Showing");
+    vi.unstubAllGlobals();
+  });
+
+  it("hands an error on, and offers no way out when it can't know", async () => {
+    const onError = vi.fn();
+    const error = new Error("offline");
+    render(
+      <InstitutionPicker
+        load={() => Promise.reject(error)}
+        onError={onError}
+        aria-label="School"
+        delay={0}
+        notListed="Ask us"
+      />,
+    );
+    await userEvent.click(input());
+    await waitFor(() => expect(onError).toHaveBeenCalledWith(error));
+    expect(screen.queryByText("Ask us")).toBeNull();
   });
 });
