@@ -101,6 +101,18 @@ describe("a payment that didn't go through", () => {
     expect(actions.replaceCard).toHaveBeenCalled();
   });
 
+  it("leads to the page where it is paid, with the sum, and only where there is one", () => {
+    const { rerender } = render(<SettingsBilling subscription={failed} />);
+    const link = screen.getByRole("link", { name: labels.pay("$108.00") });
+    expect(link).toHaveAttribute("href", data.hrefs.pay);
+    const { pay, ...others } = data.hrefs;
+    rerender(<SettingsBilling subscription={failed} hrefs={others} />);
+    expect(screen.queryByRole("link", { name: labels.pay("$108.00") })).toBeNull();
+    // Nor is it there when nothing is missing.
+    rerender(<SettingsBilling />);
+    expect(screen.queryByRole("link", { name: /^Pay/ })).toBeNull();
+  });
+
   it("opens the provider's fields once, whichever of the two buttons is pressed", async () => {
     const answer = later();
     const replaceCard = vi.fn(() => answer.promise);
