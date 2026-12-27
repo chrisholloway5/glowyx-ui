@@ -1139,7 +1139,6 @@
         "use-reveal-invalid-additions": "useRevealInvalid with tabs | Also opens the tab that hides a wrong field, and any part told how to open.",
         "use-position": "usePosition | Where the reader is on earth, how sure that is, and why it isn't known, asked only after a press.",
         "use-device-tilt": "useDeviceTilt | How a phone is held and moved: tilted, turned or shaken, with the permission some phones want first.",
-        "use-camera": "useCamera | A live picture from the camera: which one, front or back, light on, and off again when nobody looks.",
         "use-screen-share": "useScreenShare | Shares a screen, a window or a tab, and tells when somebody ends it in the browser's own bar.",
         "use-media-devices": "useMediaDevices | The cameras, microphones and speakers there are, kept right while people plug things in and out.",
         "use-load": "useLoad | Loads something for a page: the state, the old value while the new one comes, a stop and another try.",
