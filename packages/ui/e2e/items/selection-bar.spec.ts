@@ -100,6 +100,39 @@ test("an action keeps the focus as its words get longer and shorter", {
   expect(errors).toEqual([]);
 });
 
+test("an action goes into the menu and comes back as its words change, without a loop", {
+  tag: "@engines",
+}, async ({ page }) => {
+  const errors: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
+  await page.addInitScript(() =>
+    window.addEventListener("error", ({ message }) => console.error(message)),
+  );
+  await page.setViewportSize({ width: 340, height: 700 });
+  await open(page);
+  const { bar, more, shown } = parts(page, "words");
+  const long = "Tell nobody about these any more";
+  await settled(bar);
+  expect(await shown()).toEqual(["Share", "Follow"]);
+  await bar.getByRole("button", { name: "Follow" }).click();
+  await expect(more).toBeVisible();
+  // Shorter in the menu: there is room for both again.
+  await more.click();
+  await page.getByRole("menuitem", { name: long }).click();
+  await expect(more).toHaveCount(0);
+  expect(await shown()).toEqual(["Share", "Follow"]);
+  // Longer, and then a wider window.
+  await bar.getByRole("button", { name: "Follow" }).click();
+  await expect(more).toBeVisible();
+  await page.setViewportSize({ width: 900, height: 700 });
+  await expect(more).toHaveCount(0);
+  expect(await shown()).toEqual(["Share", long]);
+  await page.waitForTimeout(300);
+  expect(errors).toEqual([]);
+});
+
 test("nothing sticks out of it on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await open(page);

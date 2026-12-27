@@ -658,27 +658,24 @@ export const SelectionBarActions = forwardRef<HTMLDivElement, SelectionBarAction
       const all = [
         ...element.querySelectorAll<HTMLElement>(":scope > [data-slot=selection-bar-item]"),
       ];
+      let widest = 0;
       const add = () => {
         const gap = Number.parseFloat(getComputedStyle(element).columnGap) || 0;
         const sum = all.reduce(
           (sum, item) => sum + Number.parseFloat(getComputedStyle(item).width),
           gap * (all.length - 1),
         );
-        if (Number.isFinite(sum)) element.style.width = `${Math.ceil(sum)}px`;
+        // Never narrower. While they don't all fit, the row has the room there is, however wide this is.
+        // Were it to change the row's size here, a browser would report a loop.
+        if (sum > widest) {
+          widest = sum;
+          element.style.width = `${Math.ceil(sum)}px`;
+        }
       };
       add();
-      // Not at once: the row is around the items, and a browser reports it as a loop when their size
-      // changes the row's in the same frame.
-      let frame = 0;
-      const observer = new ResizeObserver(() => {
-        cancelAnimationFrame(frame);
-        frame = requestAnimationFrame(add);
-      });
+      const observer = new ResizeObserver(add);
       for (const item of all) observer.observe(item);
-      return () => {
-        cancelAnimationFrame(frame);
-        observer.disconnect();
-      };
+      return () => observer.disconnect();
     }, [keys.join(), hasMenu]);
 
     const draw = (at: number, key: string, place: Item["place"]) => (
