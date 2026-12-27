@@ -7,6 +7,7 @@ test.use({ contextOptions: { reducedMotion: "reduce" } });
 
 const region = (page: Page) => page.getByRole("region", { name: /^Three glazes/ });
 const boxOf = async (locator: Locator) => {
+  await expect(locator).toBeVisible();
   const box = await locator.boundingBox();
   if (!box) throw new Error("It isn't there.");
   return { ...box, right: box.x + box.width, bottom: box.y + box.height };

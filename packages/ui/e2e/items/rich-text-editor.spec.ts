@@ -55,8 +55,15 @@ const lock = (page: Page, locked: boolean) =>
   page.evaluate((detail) => window.dispatchEvent(new CustomEvent("locked", { detail })), locked);
 const beforeInput = (page: Page, inputType: string, data: Data) =>
   send(page, "beforeinput", data, { inputType });
+const isChromium = (page: Page) => page.context().browser()?.browserType().name() === "chromium";
+/** Lets a test cut, copy and paste with the clipboard itself. */
+const allowClipboard = async (page: Page) => {
+  test.skip(!isChromium(page), "Only Chromium lets a test read the clipboard.");
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+};
 /** Writes as an input method does: a word that changes until it is chosen. */
 const inputMethod = async (page: Page) => {
+  test.skip(!isChromium(page), "Only its protocol can compose a word.");
   const session = await page.context().newCDPSession(page);
   const compose = (text: string) =>
     session.send("Input.imeSetComposition", {
@@ -247,8 +254,8 @@ test("letters that are pasted over bold ones are bold", everywhere, async ({ pag
   await expect(value(page)).toHaveText("<p>Dig <strong>the</strong> roots</p>");
 });
 
-withClipboard("copies and pastes itself", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+withClipboard("copies and pastes itself", async ({ page }) => {
+  await allowClipboard(page);
   await open(page, "List");
   await textIn(page).click();
   await page.keyboard.press("ControlOrMeta+a");
@@ -538,19 +545,21 @@ test("words go from one editor to another", everywhere, async ({ page }) => {
   await expect(copy).toHaveText(/^(Second|line) ?Here/);
 });
 
-// WebKit names the place before it, and the words come there.
-test("what is dropped on a divider comes after it", async ({ page }) => {
+test("what is dropped on a divider comes after it", async ({ page, browserName }) => {
   await open(page, "Drags");
   const copy = page.getByRole("textbox", { name: "Copy" });
   for (const i of [1, 0])
     await drag(page, page.getByText("words").first(), copy.locator("hr").nth(i));
+  // WebKit names the place before it, and the words come there: on Windows without their look.
   await expect(value(page).last()).toHaveText(
-    "<p>Here</p><hr><p><strong>words</strong>Below</p><p>End</p><hr><p><strong>words</strong></p>",
+    browserName === "webkit"
+      ? /^<p>Here<\/p><p>(<strong>)?words(<\/strong>)?<\/p><hr><p>Below<\/p><p>End<\/p><p>(<strong>)?words(<\/strong>)?<\/p><hr>$/
+      : "<p>Here</p><hr><p><strong>words</strong>Below</p><p>End</p><hr><p><strong>words</strong></p>",
   );
 });
 
-withClipboard("a picture can be cut and put elsewhere", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+withClipboard("a picture can be cut and put elsewhere", async ({ page }) => {
+  await allowClipboard(page);
   await open(page, "Rose");
   await page.locator("[data-slot=rich-text-picture]").click();
   await page.keyboard.press("ControlOrMeta+x");
@@ -734,8 +743,8 @@ test(
   },
 );
 
-withClipboard("a node of its owner is copied with what it knows", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+withClipboard("a node of its owner is copied with what it knows", async ({ page }) => {
+  await allowClipboard(page);
   await open(page, "Additions");
   await textIn(page).getByText("now").click();
   await page.keyboard.press("ControlOrMeta+a");
