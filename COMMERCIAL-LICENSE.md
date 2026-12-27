@@ -2,7 +2,7 @@
 
 This licence is for commercial use of Glowyx UI. It is sold at <https://glowyx-ui.com/docs/pricing/>. For any purpose that isn't commercial, the free [PolyForm Noncommercial License](LICENSE) is enough.
 
-**The licensor** is chrisholloway5, the owner of Glowyx UI. **You** are the person or the company that bought this licence. **The software** is Glowyx UI: its npm package, its source on GitHub, its sections, templates and icons, and its Figma kit.
+**The licensor** is Progressive Robot Ltd, which sells the licences for commercial use of Glowyx UI. **You** are the person or the company that bought this licence. **The software** is Glowyx UI: its npm package, its source on GitHub, its sections, templates and icons, and its Figma kit.
 
 ## What you may do
 

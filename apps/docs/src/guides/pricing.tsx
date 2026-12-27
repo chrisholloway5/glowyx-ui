@@ -45,8 +45,8 @@ export const guide: Guide = {
           <Plans />
           {onSale && (
             <P>
-              You pay on a page of Stripe, by card and in your own currency if you like. The receipt
-              comes by mail, and it is your licence: keep it.
+              The seller is Progressive Robot Ltd. You pay on a page of Stripe, by card and in your
+              own currency if you like. The receipt comes by mail, and it is your licence: keep it.
             </P>
           )}
           {!onSale && (
