@@ -21,7 +21,13 @@ import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import { labelClasses } from "../../lib/label-classes.js";
 import { Collapsible, CollapsibleContent } from "./collapsible.js";
-import { Field, FieldDescription, FieldLabel, type FieldProps } from "./field.js";
+import {
+  Field,
+  FieldDescription,
+  FieldLabel,
+  type FieldLabelProps,
+  type FieldProps,
+} from "./field.js";
 
 type Variant = "card" | "separated" | "plain";
 type Size = "sm" | "md" | "lg";
@@ -318,14 +324,16 @@ export const SettingsRowIcon = forwardRef<HTMLElement, SettingsRowIconProps>(
 const labelPlace =
   "col-start-2 row-start-2 min-w-0 max-w-full justify-self-start group-data-[size=lg]/settings-row:text-base wrap-break-word";
 
-export type SettingsRowLabelProps = Omit<PartProps<"label">, "onClick">;
+export type SettingsRowLabelProps = Omit<PartProps<"label">, "onClick"> &
+  Pick<FieldLabelProps, "nativeLabel">;
 
 /**
  * Names the setting, and works its control when it is pressed. In a row with `href` or `onClick` it
- * is the link or button itself; pass `render={<Link href="…" />}` for a router's link.
+ * is the link or button itself; pass `render={<Link href="…" />}` for a router's link. For a control
+ * that is a group, such as SegmentedControl, pass `nativeLabel={false} render={<span />}`.
  */
 export const SettingsRowLabel = forwardRef<HTMLElement, SettingsRowLabelProps>(
-  function SettingsRowLabel({ className, ...props }, ref) {
+  function SettingsRowLabel({ className, nativeLabel, ...props }, ref) {
     const row = useContext(RowContext);
     if (row?.link) {
       return <RowLink ref={ref} className={className} row={row} link={row.link} {...props} />;
@@ -333,6 +341,7 @@ export const SettingsRowLabel = forwardRef<HTMLElement, SettingsRowLabelProps>(
     return (
       <FieldLabel
         ref={ref as Ref<HTMLLabelElement>}
+        nativeLabel={nativeLabel}
         className={cn(
           labelPlace,
           // Quiet and not faded: people still read which setting they can't change.

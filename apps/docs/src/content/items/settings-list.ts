@@ -124,7 +124,8 @@ export default {
     {
       id: "row",
       title: "A row is a Field",
-      text: "`SettingsRow` names its control, describes it and marks it as wrong, as a `Field` does, so a `FieldError` can stand in it and a `Form` around the list submits it. One row takes one control. `SettingsRow` also takes `validate` and the other props of `Field`.",
+      text: "`SettingsRow` names its control, describes it and marks it as wrong, as a `Field` does, so a `FieldError` can stand in it and a `Form` around the list submits it. One row takes one control. `SettingsRow` also takes `validate` and the other props of `Field`. A control that is a group, such as `SegmentedControl`, is named by text and not by a `label` of HTML:",
+      code: "<SettingsRowLabel nativeLabel={false} render={<span />}>\n  Density\n</SettingsRowLabel>",
     },
     {
       id: "links",
