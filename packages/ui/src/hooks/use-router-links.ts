@@ -30,6 +30,9 @@ const REST = 65;
 /** A path that ends like a file has no page in a router: "/prices.pdf", "/feed.xml". */
 const FILE = /\.[a-z][a-z\d]{1,4}$/i;
 
+/** The same page has a slash at its end on some hosts, and none in the links of the page. */
+const withoutSlash = (to: string) => to.replace(/\/(?=\?|$)/, "");
+
 /** Whether people have asked their browser to load as little as it can. */
 const savesData = () =>
   (navigator as { connection?: { saveData?: boolean } }).connection?.saveData === true;
@@ -47,6 +50,8 @@ export function useRouterLinks(router: LinkRouter, options: UseRouterLinksOption
 
   useEffect(() => {
     const root = base.replace(/\/+$/, "");
+    const routedPath = ({ pathname, search }: URL | Location) =>
+      (pathname.slice(root.length) || "/") + search;
     /** The address as the router knows it, if the page is one of the app's. */
     const routed = (found: ReturnType<typeof followedLink>): string | undefined => {
       if (!found) return;
@@ -58,7 +63,7 @@ export function useRouterLinks(router: LinkRouter, options: UseRouterLinksOption
       // A frame around this page is another page's business.
       if (/^_(top|parent)$/i.test(link.getAttribute("target") ?? "")) return;
       if (/(^|\s)external(\s|$)/i.test(link.getAttribute("rel") ?? "")) return;
-      const to = (path.slice(root.length) || "/") + url.search + url.hash;
+      const to = routedPath(url) + url.hash;
       return skip(to) ? undefined : to;
     };
 
@@ -66,7 +71,11 @@ export function useRouterLinks(router: LinkRouter, options: UseRouterLinksOption
       const to = routed(linkClick(event));
       if (to === undefined) return;
       event.preventDefault();
+      // The page that is open, as from its own footer. A browser would load it anew and show its top, while a
+      // router has nothing to do, and the press would seem to be lost.
+      const isOpen = withoutSlash(to) === withoutSlash(routedPath(location));
       push(to);
+      if (isOpen) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     };
 
     const fetched = new Set<string>();

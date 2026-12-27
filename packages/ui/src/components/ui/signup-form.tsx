@@ -290,12 +290,13 @@ export const SignupFormDone = forwardRef<HTMLElement, SignupFormDoneProps>(funct
               status === "done" ? "text-success" : "text-muted-foreground",
             )}
           />
-          <div data-slot="signup-form-answer" className="flex min-w-0 flex-col items-start gap-0.5">
+          <div data-slot="signup-form-answer" className="flex min-w-0 flex-col items-start gap-1">
             <p
               ref={sentence}
               data-slot="signup-form-sentence"
               tabIndex={focusOnMount ? -1 : undefined}
-              className="max-w-full rounded-sm text-pretty text-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
+              // Off the letters, and with small corners: the page's own may be so round that they cut the first one.
+              className="max-w-full rounded-xs text-pretty text-foreground outline-ring focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-offset-2"
             >
               {words[status](
                 <bdi data-slot="signup-form-email" className="wrap-anywhere font-medium">
