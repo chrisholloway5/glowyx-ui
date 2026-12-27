@@ -170,6 +170,8 @@ export function EmailDigest({
     <EmailFrame
       {...props}
       title={`${title}, ${days}`}
+      // The days and figures of a page that shows it: a server's own list of languages may be older.
+      suppressHydrationWarning
       preview={(preview === undefined ? first : preview) ?? undefined}
       foot={
         <EmailFoot
@@ -187,7 +189,9 @@ export function EmailDigest({
         <EmailHeading level={headingLevel} size="lg" space={4}>
           {title}
         </EmailHeading>
-        <EmailText tone="muted">{days}</EmailText>
+        <EmailText tone="muted" suppressHydrationWarning>
+          {days}
+        </EmailText>
         {description === null ? null : <EmailText>{description ?? summary}</EmailText>}
         {columns.length ? <Figures figures={columns} locale={locale} /> : null}
         <Things
@@ -267,8 +271,15 @@ function Figures({ figures, locale }: { figures: readonly DigestFigure[]; locale
               style={{ paddingTop: "4px", paddingInlineEnd: "8px", verticalAlign: "top" }}
             >
               {/* The text version has each in one line. */}
-              <EmailText size="sm" space={PART} data-email-text={`${write(value)} ${label}`}>
-                <strong style={{ fontSize: "24px", lineHeight: "32px" }}>{write(value)}</strong>
+              <EmailText
+                size="sm"
+                space={PART}
+                data-email-text={`${write(value)} ${label}`}
+                suppressHydrationWarning
+              >
+                <strong suppressHydrationWarning style={{ fontSize: "24px", lineHeight: "32px" }}>
+                  {write(value)}
+                </strong>
                 <br />
                 {label}
               </EmailText>
