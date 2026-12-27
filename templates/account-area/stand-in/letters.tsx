@@ -51,27 +51,32 @@ const mails: readonly Mail[] = kinds.map((kind) => ({
 export function Letters() {
   const [shown, setShown] = useState<string>();
   return (
-    <div className="grid gap-4 md:grid-cols-[18rem_1fr]">
-      <ul className="flex flex-col border-border border-t max-md:max-h-60 max-md:overflow-y-auto">
-        {mails.map((mail) => (
-          <li key={mail.id} className="border-border border-b">
-            <button
-              type="button"
-              aria-pressed={mail.id === shown}
-              onClick={() => setShown(mail.id)}
-              className="w-full px-2 py-2 text-start text-sm hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 aria-pressed:bg-muted aria-pressed:font-medium"
-            >
-              {letterOf(mail, "").subject}
-            </button>
-          </li>
-        ))}
-      </ul>
-      {mails.map((mail) => mail.id === shown && <LetterView key={mail.id} mail={mail} />)}
-      {shown === undefined && (
-        <p className="noscript:hidden grid min-h-60 place-items-center border border-border border-dashed p-6 text-muted-foreground">
-          Choose a mail to read it here.
-        </p>
-      )}
-    </div>
+    <>
+      <p className="noscript:block hidden">
+        The mails need JavaScript. Switch it on and load the page again.
+      </p>
+      <div className="noscript:hidden grid gap-4 md:grid-cols-[18rem_1fr]">
+        <ul className="flex flex-col border-border border-t max-md:max-h-60 max-md:overflow-y-auto">
+          {mails.map((mail) => (
+            <li key={mail.id} className="border-border border-b">
+              <button
+                type="button"
+                aria-pressed={mail.id === shown}
+                onClick={() => setShown(mail.id)}
+                className="w-full px-2 py-2 text-start text-sm hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 aria-pressed:bg-muted aria-pressed:font-medium"
+              >
+                {letterOf(mail, "").subject}
+              </button>
+            </li>
+          ))}
+        </ul>
+        {mails.map((mail) => mail.id === shown && <LetterView key={mail.id} mail={mail} />)}
+        {shown === undefined && (
+          <p className="grid min-h-60 place-items-center border border-border border-dashed p-6 text-muted-foreground">
+            Choose a mail to read it here.
+          </p>
+        )}
+      </div>
+    </>
   );
 }

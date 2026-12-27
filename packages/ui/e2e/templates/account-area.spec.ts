@@ -208,20 +208,15 @@ test.describe("while somebody is in", () => {
 
   test("what is saved after the end of a session is saved once somebody is in again", async ({
     page,
-    context,
   }) => {
     await open(page, "/settings/profile", "holder");
     await about(page).fill("Not lost");
-    // Somebody ends the session from another device.
-    const other = await context.newPage();
-    await open(other, "/keys", "+holder");
-    await go(other, "/settings/security");
-    await button(other, /Sign out of all others|Sign out everywhere|all other/i)
-      .first()
-      .click();
-    const sure = other.getByRole("alertdialog");
-    if (await sure.count()) await sure.getByRole("button", { name: /sign out/i }).click();
-    await other.close();
+    // Its end comes without a word to this page, as when somebody signs out all others from another device.
+    await page.evaluate(() => {
+      const data = JSON.parse(localStorage.getItem("sample-database") ?? "");
+      for (const visit of data.visits) visit.endsAt = 0;
+      localStorage.setItem("sample-database", JSON.stringify(data));
+    });
     await button(page, /^Save/).first().click();
     const again = page.getByRole("alertdialog");
     await again.getByLabel("Password", { exact: true }).fill(password);

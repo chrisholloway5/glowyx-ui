@@ -247,7 +247,7 @@ function marksOf({ events }: Person, { asking, plan }: Place, rights: readonly R
     ...(events.some(({ isOdd }) => isOdd) && { [inside.security.href]: "Look at a sign-in" }),
     ...(rights.includes("manage") && asking.length > 0 && { [inside.members.href]: waits }),
     ...(rights.includes("bills") &&
-      plan.status === "failed" && { [inside.billing.href]: "A payment is missing" }),
+      plan.status === "failed" && { [inside.billing.href]: "Not paid" }),
   };
 }
 

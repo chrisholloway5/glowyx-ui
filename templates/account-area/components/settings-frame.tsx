@@ -14,7 +14,9 @@ export function SettingsFrame({ children }: { children: ReactNode }) {
   const path = addressOf(usePathname());
   return (
     <SettingsShell
-      size="xl"
+      // As wide as the bar above it and the board with the keys.
+      className="[--glowyx-container-width:70rem]"
+      gutter={4}
       path={path}
       // It belongs to another page of the list, and has a title of its own.
       {...(path === inside.bills.href && {
