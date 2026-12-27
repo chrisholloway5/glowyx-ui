@@ -173,7 +173,7 @@ export const labels = {
   bills: "Bills",
   noBills: "There are no bills yet.",
   allBills: "All bills",
-  billStatuses: { open: "Open", paid: "Paid", failed: "Failed", refunded: "Paid back" },
+  billStatuses: { open: "Open", paid: "Paid", failed: "Not paid", refunded: "Paid back" },
   /** It leads to a sheet, which can be printed or kept as a file. */
   download: "Open",
   downloadOf: (number: string, day: string) => `Open bill ${number} of ${day}`,

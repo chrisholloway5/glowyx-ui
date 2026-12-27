@@ -509,7 +509,7 @@ test.describe("money", () => {
     await open(page, "/settings/billing", "owner+proven+failed");
     await expect(page.locator("main")).toContainText("£30.00");
     await button(page, /card/i).first().click();
-    await isAt(page, "/sample/card");
+    await isAt(page, "/sample/card", `?back=${encodeURIComponent(`${root}/settings/billing`)}`);
     // It takes no number, so that nobody types a true one.
     await expect(page.locator("input")).toHaveCount(0);
     await button(page, /1881/).click();
@@ -519,10 +519,16 @@ test.describe("money", () => {
   });
 
   const payIt = (page: Page) => button(page, "Pay £30.00");
-  const failed = async (page: Page) => {
-    await go(page, "/settings/billing/bills");
-    await expect(page.locator("main li").first()).toBeVisible();
-    return page.locator("main li").filter({ hasText: "Not paid" }).count();
+  /** How many bills there are, and how many of them nobody has paid. */
+  const counted = async (page: Page) => {
+    const all = await bills(page);
+    return [
+      all,
+      await page
+        .locator("main li")
+        .filter({ hasText: /SNK-.*Not paid/s })
+        .count(),
+    ];
   };
 
   test("the mail about a missing payment leads over the door to one button that pays it", async ({
@@ -532,7 +538,7 @@ test.describe("money", () => {
     const letter = await post(page);
     await letter.getByRole("link", { name: "Pay the bill" }).first().click();
     // The link opens nothing by itself.
-    const next = `?next=${encodeURIComponent(`${root}/settings/billing/pay/`)}`;
+    const next = `?next=${encodeURIComponent(`${root}/settings/billing/pay`)}`;
     await isAt(page, "/sign-in", next);
     await signIn(page, "imke");
     await isAt(page, "/sign-in/code", next);
@@ -542,7 +548,7 @@ test.describe("money", () => {
     await payIt(page).click();
     await expect(title(page)).toHaveText("Paid");
     await expect(title(page)).toBeFocused();
-    expect(await failed(page)).toBe(0);
+    expect(await counted(page)).toEqual([9, 0]);
   });
 
   test("a line on the first page says that a payment is missing, until it is there", async ({
@@ -575,7 +581,7 @@ test.describe("money", () => {
     await expect(page.locator("main")).toContainText("Your bank has refused it");
     await expect(page.locator("main")).toContainText("Nothing was charged");
     await expect(payIt(page)).toBeEnabled();
-    expect(await failed(page)).toBe(1);
+    expect(await counted(page)).toEqual([9, 1]);
   });
 
   test("a bill whose payment is under way is offered to nobody a second time", async ({
@@ -597,16 +603,14 @@ test.describe("money", () => {
     for (const each of [page, other]) {
       await expect(title(each)).toHaveText("Paid", { timeout: 30_000 });
     }
-    expect(await failed(page)).toBe(0);
-    expect(await bills(page)).toBe(9);
+    expect(await counted(page)).toEqual([9, 0]);
   });
 
   test("silence is looked into, and isn't paid a second time", async ({ page }) => {
     await open(page, "/settings/billing/pay", "owner+failed+card-lost");
     await payIt(page).click();
     await expect(title(page)).toHaveText("Paid");
-    expect(await failed(page)).toBe(0);
-    expect(await bills(page)).toBe(9);
+    expect(await counted(page)).toEqual([9, 0]);
   });
 
   test("another card asks who it is, pays the bill and leads back to it", async ({ page }) => {
@@ -632,7 +636,7 @@ test.describe("money", () => {
     await button(page, /1881/).click();
     await isAt(page, "/settings/billing/pay");
     await expect(title(page)).toHaveText("Paid");
-    expect(await failed(page)).toBe(0);
+    expect(await counted(page)).toEqual([9, 0]);
   });
 
   test("a bill is one sheet of paper", async ({ page, browserName }) => {

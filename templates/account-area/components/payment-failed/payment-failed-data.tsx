@@ -112,8 +112,10 @@ export const labels = {
   hasExpired: (month: string) => `It ran out at the end of ${month}.`,
   another: "Another card",
   /** Your provider has the number, and nobody else. */
-  anotherNote:
-    "It is used for the next bills too. Its number goes straight to our payment provider.",
+  anotherNote: "It is used for the next bills too, and we never see its number.",
+  /** In place of fields. */
+  elsewhere:
+    "You give it on the page of our payment provider. It is charged there, and then you are back here.",
   /** Stands there until `cardFields` are yours. */
   cardNumber: "Card number",
   noFields: "You give it on the page of our payment provider, which leads back here.",
@@ -143,6 +145,8 @@ export const labels = {
   goesOn: "Everything goes on as before.",
   /** For a plan that had stopped. */
   worksAgain: "Everything works again.",
+  /** Behind `ended`, while its days aren't over yet. */
+  goesOnOnce: (plan: string) => `Once this is paid, ${plan} goes on.`,
   /** For one whose days are over by now, so that paying brings nothing back. */
   staysStopped: `You still have ${free}. Choose another plan whenever you like.`,
   sample: "This is a sample: nothing was charged.",

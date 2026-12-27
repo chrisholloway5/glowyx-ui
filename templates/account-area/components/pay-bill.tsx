@@ -95,7 +95,13 @@ function TheBill({ me }: { me: Me }) {
       locale={locale}
       account={{ name: me.place, billHref: `${inside.bills.href}?number=${number}`, home: back }}
       actions={{ pay, check }}
-      {...(!comesBack && { labels: { worksAgain: labels.staysStopped } })}
+      // No fields: a page of the payment service takes the number.
+      cardFields={<p className="text-pretty">{labels.elsewhere}</p>}
+      labels={
+        comesBack
+          ? { ended: (day) => `${labels.ended(day)} ${labels.goesOnOnce(bill.plan)}` }
+          : { worksAgain: labels.staysStopped }
+      }
     />
   );
 }
