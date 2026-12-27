@@ -13,9 +13,6 @@ export default {
     "SampleGoodOwnProps",
     "SampleGoodProps",
     "SampleGoodView",
-    "ShopPicture",
-    "ShopPictureOwnProps",
-    "ShopPictureProps",
     "sampleGoodNames",
   ],
   size: {
