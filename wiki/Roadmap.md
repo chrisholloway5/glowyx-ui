@@ -469,7 +469,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 #### Before it can go out
 
-- [ ] Each of the templates tried from its first command to a running website.
+- [x] Each of the ten templates tried from its first command to a running website.
 - [ ] All of it through GitHub's checks in three browser engines, the changelog, and npm.
 
 **Ready so far, and not released yet: 61 more React components, 2 more whole templates, 46 more hooks and 3 more themes.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
