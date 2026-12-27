@@ -101,6 +101,35 @@ export function serverTests(): void {
     }
   });
 
+  test("reads no more of a request than it takes, whatever its length was said to be", async () => {
+    let parts = 0;
+    const body = new ReadableStream({
+      pull: (to) => {
+        parts += 1;
+        to.enqueue(new Uint8Array(10_000).fill(97));
+        // Far enough: whoever means ill would go on.
+        if (parts === 1000) to.close();
+      },
+    });
+    const { serve } = await fileOf("server/answer.ts");
+    const answer = await (serve as (request: Request, acts: object) => Promise<Response>)(
+      new Request("https://account.example/api?act=signIn", {
+        method: "POST",
+        headers: {
+          origin: "https://account.example",
+          host: "account.example",
+          "content-type": "application/json",
+        },
+        body,
+        // Asked for by Node, and not known to the types of a browser.
+        ...{ duplex: "half" },
+      }),
+      { signIn: () => ({ ok: true }) },
+    );
+    expect(answer.status).toBe(413);
+    expect(parts).toBeLessThan(100);
+  });
+
   test("nothing behind the door answers whoever isn't signed in", async () => {
     const visitor = await as("out");
     const isOpen = new Set(

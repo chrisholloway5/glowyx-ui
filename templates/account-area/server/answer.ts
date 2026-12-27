@@ -10,6 +10,22 @@ const answer = (status: number, body: unknown, cookies: readonly string[] = []) 
   return new Response(JSON.stringify(body), { status, headers });
 };
 
+/** What was sent, or `null` if it is too much. Its length isn't always said, so it counts while it reads. */
+async function textOf({ body }: Request): Promise<string | null> {
+  const reader = body?.getReader();
+  const decoder = new TextDecoder();
+  let text = "";
+  for (;;) {
+    const part = await reader?.read();
+    if (!part || part.done) return text + decoder.decode();
+    text += decoder.decode(part.value, { stream: true });
+    if (text.length > MOST) {
+      await reader?.cancel();
+      return null;
+    }
+  }
+}
+
 /**
  * Hands one request to one of `acts`, which `?act=` names. It lets in what comes from our own pages alone: another
  * site can neither send this type of request nor read the answer, and the cookies stay away from its requests besides.
@@ -27,8 +43,8 @@ export async function serve(request: Request, acts: object): Promise<Response> {
   }
 
   if (Number(headers.get("content-length")) > MOST) return answer(413, { ok: false });
-  const text = await request.text();
-  if (text.length > MOST) return answer(413, { ok: false, message: "That is too much at once." });
+  const text = await textOf(request);
+  if (text === null) return answer(413, { ok: false, message: "That is too much at once." });
   let input: unknown;
   try {
     input = JSON.parse(text);
