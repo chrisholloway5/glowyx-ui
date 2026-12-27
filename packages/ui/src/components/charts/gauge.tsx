@@ -5,12 +5,16 @@ import { type ForwardedRef, forwardRef, useId } from "react";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { arcPath, pointOnCircle } from "../../lib/arc-path.js";
-import { exactFormat, round } from "../../lib/chart-utils.js";
+import { exactFormat, round, tickTexts } from "../../lib/chart-utils.js";
+import { limitText } from "../../lib/limit-text.js";
 import { type MeasureBand, measureScale } from "../../lib/measure-scale.js";
 
 export interface GaugeLabels {
-  /** What a screen reader says for the value, before the zone. */
-  valueText: (value: string, max: string) => string;
+  /**
+   * What a screen reader says for the value, before the zone. `max` is null where the value isn't a part of it: on a
+   * scale that doesn't begin at 0, and for a percentage.
+   */
+  valueText: (value: string, max: string | null) => string;
 }
 
 export interface GaugeOwnProps {
@@ -70,6 +74,7 @@ const turns =
 const ink = "fill-foreground forced-colors:fill-[CanvasText]";
 
 /** One reading on an arc, with zones that say whether it is good. */
+const say: GaugeLabels["valueText"] = (value, max) => (max === null ? value : `${value} of ${max}`);
 export const Gauge = forwardRef<HTMLElement, GaugeProps>(function Gauge(
   {
     value,
@@ -106,7 +111,9 @@ export const Gauge = forwardRef<HTMLElement, GaugeProps>(function Gauge(
   });
   const number = exactFormat([min, max], locale, format);
   const known = scale.fraction !== null && typeof value === "number";
-  const text = known ? number.format(value) : noValueLabel;
+  const text = known
+    ? limitText(value, [0, min, max, target, ...bands.map((band) => band.to)], number)
+    : noValueLabel;
   const half = sweep / 2;
   const under = sweep === 180 && indicator === "needle" && showValue;
   const angle = (at: number) => round(at * sweep - half);
@@ -141,11 +148,11 @@ export const Gauge = forwardRef<HTMLElement, GaugeProps>(function Gauge(
   const [from, to] =
     at === null ? [0, 0] : [Math.min(scale.origin, at), Math.max(scale.origin, at)];
   const band = scale.band?.label;
-  const said = [(labels?.valueText ?? ((v, m) => `${v} of ${m}`))(text, number.format(max)), band]
-    .filter(Boolean)
-    .join(", ");
+  const whole = min === 0 && format?.style !== "percent" ? number.format(max) : null;
+  const said = [(labels?.valueText ?? say)(text, whole), band].filter(Boolean).join(", ");
+  const goal = scale.target === null ? null : (target as number);
   const targetText =
-    scale.target === null ? null : `${targetLabel} ${number.format(target as number)}`;
+    goal === null ? null : `${targetLabel} ${limitText(goal, [min, max, value], number)}`;
   const words = [targetText, caption].filter(Boolean).join(". ");
   const radius = (inner: number) => ({ transformOrigin: "0px 0px", rotate: `${inner}deg` });
 
@@ -199,13 +206,14 @@ export const Gauge = forwardRef<HTMLElement, GaugeProps>(function Gauge(
                   )}
                 />
               ) : null}
-              {scale.target === null ? null : (
+              {/* A mark at the end for a target beyond it would say another number than the words. */}
+              {goal === null || goal < min || goal > max ? null : (
                 <path
                   data-slot={`${slot}-target`}
                   d={`M0 ${-INNER + 5}V${-OUTER - 6}`}
                   strokeWidth={3}
                   className="stroke-foreground forced-colors:stroke-[CanvasText]"
-                  style={radius(angle(scale.target))}
+                  style={radius(angle(scale.target as number))}
                 />
               )}
               {known && indicator === "needle" ? (
