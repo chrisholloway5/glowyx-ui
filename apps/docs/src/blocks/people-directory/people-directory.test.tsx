@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import type { ComponentProps } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { passTime } from "../../../../../packages/ui/test/pass-time";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
@@ -13,7 +14,7 @@ testSectionContract(PeopleDirectory, {
   later: [
     ...Object.values(data.timeLabels).filter((word) => typeof word === "string"),
     // Sorted by, and dialled, but not written.
-    ...data.people.flatMap((person) => [person.sortAs ?? "", person.phone ?? ""]),
+    ...data.people.map((person) => person.sortAs ?? ""),
   ],
 });
 
@@ -60,6 +61,9 @@ const pick = (name: string, value: string) =>
 
 let page = 0;
 
+/** The link of an app's own router. */
+const Own = (props: ComponentProps<"a">) => <a {...props} data-own="" />;
+
 describe("PeopleDirectory", () => {
   beforeEach(() => {
     window.history.replaceState(null, "", `/people-${page++}`);
@@ -92,6 +96,26 @@ describe("PeopleDirectory", () => {
   it("sorts and letters by sortAs where it is given", () => {
     draw({ people: [who("1", "Ada Zed", { sortAs: "Berg, Ada" }), who("2", "Cy Ahl")] });
     expect(letters()).toEqual(["B", "C"]);
+  });
+
+  it("has each letter once, and none that the names don't stand under", () => {
+    const people = ["Dahl", "Đặng", "Duke", "Aebi", "Æbel", "Af", "3M desk", "ada"].map(
+      (name, at) => who(String(at), name),
+    );
+    const said = vi.spyOn(console, "error");
+    draw({ people });
+    expect(letters()).toEqual(["#", "A", "D"]);
+    expect(names()).toEqual(["3M desk", "ada", "Æbel", "Aebi", "Af", "Dahl", "Đặng", "Duke"]);
+    expect(said).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["da-DK", ["Aagaard", "Zoe", "Østergaard", "Æbelø", "Adams"], ["A", "Z", "Æ", "Ø", "Aa"]],
+    ["cs-CZ", ["Charvát", "Hora", "Černý", "Cihla", "Ilek"], ["C", "Č", "H", "Ch", "I"]],
+    ["ru-RU", ["Ёлкин", "Йод", "Иванов", "Smith"], ["Е", "И", "Й", "Other scripts"]],
+  ])("letters %s as a phone book there does", (locale, given, wanted) => {
+    draw({ people: given.map((name, at) => who(String(at), name)), locale });
+    expect(letters()).toEqual(wanted);
   });
 
   it("finds without accents, and by work, team and place", async () => {
@@ -132,15 +156,36 @@ describe("PeopleDirectory", () => {
     expect(names()).toEqual(["Ada Berg"]);
   });
 
-  it("names how to reach somebody, with the extension", () => {
+  it("writes to an address and dials a number, with its extension", () => {
     draw();
-    expect(screen.getByRole("link", { name: "Write to Ada Berg" }).getAttribute("href")).toBe(
+    expect(screen.getByRole("link", { name: "ada@example.com" }).getAttribute("href")).toBe(
       "mailto:ada@example.com",
     );
-    expect(screen.getByRole("link", { name: "Call Ada Berg" }).getAttribute("href")).toBe(
+    expect(screen.getByRole("link", { name: /^\+46/ }).getAttribute("href")).toBe(
       "tel:+464012;ext=7",
     );
-    expect(screen.queryByRole("link", { name: "Write to Élise Roy" })).toBeNull();
+    expect(screen.getAllByRole("link", { name: /@|\+/ })).toHaveLength(2);
+  });
+
+  it("dials no words, and shows the number and the address to read", () => {
+    draw({
+      people: [
+        who("1", "Ada", { phone: "ask Bo", email: "ada@example.com" }),
+        who("2", "Bo", { phone: "+46 40 12 34 56" }),
+      ],
+    });
+    expect(document.querySelectorAll("a[href^='tel:']")).toHaveLength(1);
+    expect(screen.getByText("ada@example.com")).toBeTruthy();
+    const phone = document.querySelector("a[href^='tel:']");
+    expect(phone?.textContent).toMatch(/^\+46\s40/);
+  });
+
+  it("draws the links with the app's own", () => {
+    draw({
+      people: [who("1", "Ada", { href: "/ada" })],
+      renderLink: ({ href }) => <Own href={href} />,
+    });
+    expect(screen.getByRole("link", { name: "Ada" }).hasAttribute("data-own")).toBe(true);
   });
 
   it("makes no link of an address that runs a script, and keeps the name", () => {
@@ -211,6 +256,28 @@ describe("PeopleDirectory", () => {
     expect(screen.queryByRole("navigation", { name: "Letters" })).toBeNull();
   });
 
+  it("counts everybody of a team, not only those that a list would draw", () => {
+    draw({ people: many.slice(0, 150), view: "teams" });
+    expect(screen.getByRole("button", { name: "150 under Workshop" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Show more" })).toBeNull();
+  });
+
+  it("leaves nobody out of the chart: of an unknown team, or in a circle", () => {
+    const people = [
+      who("1", "Ada", { manager: "2" }),
+      who("2", "Bo", { manager: "1" }),
+      who("3", "Cy", { manager: "3" }),
+      who("4", "Di", { team: "gone" }),
+      who("5", "Eve", { manager: "1" }),
+    ];
+    const said = vi.spyOn(console, "warn");
+    draw({ people, view: "teams" });
+    for (const name of ["Ada", "Bo", "Cy", "Di", "Eve"])
+      expect(screen.getByText(name)).toBeTruthy();
+    expect(screen.getByText("gone")).toBeTruthy();
+    expect(said).not.toHaveBeenCalled();
+  });
+
   it("draws a hundred of 2,000, more as asked, and searches all of them", async () => {
     draw({ people: many });
     expect(names()).toHaveLength(100);
@@ -254,6 +321,66 @@ describe("PeopleDirectory", () => {
     expect(names()).toEqual(["Ada", "Bo"]);
     expect(load.mock.calls[1]?.[0].cursor).toBe("next");
     expect(screen.queryByRole("button", { name: "Show more" })).toBeNull();
+  });
+
+  it("says that there are more than those it has loaded", async () => {
+    const load: data.DirectoryLoad = async ({ cursor }) =>
+      cursor ? { people: [who("2", "Bo")] } : { people: [who("1", "Ada")], cursor: "next" };
+    draw({ people: load });
+    await passTime(0);
+    expect(screen.getByText("1 person so far")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Show more" }));
+    await passTime(0);
+    expect(screen.getByText("2 people")).toBeTruthy();
+  });
+
+  it("keeps the button and the focus when more couldn't be loaded", async () => {
+    const load = vi.fn<data.DirectoryLoad>(async ({ cursor }) =>
+      cursor ? { people: [who("2", "Bo")] } : { people: [who("1", "Ada")], cursor: "next" },
+    );
+    draw({ people: load });
+    await passTime(0);
+    load.mockRejectedValueOnce(new Error("x"));
+    const button = screen.getByRole("button", { name: "Show more" });
+    act(() => button.focus());
+    fireEvent.click(button);
+    await passTime(0);
+    expect(names()).toEqual(["Ada"]);
+    expect(screen.getByRole("button", { name: "Try again" })).toBe(button);
+    expect(document.activeElement).toBe(button);
+    fireEvent.click(button);
+    expect(document.activeElement).toBe(button);
+    await passTime(0);
+    expect(names()).toEqual(["Ada", "Bo"]);
+    expect(document.activeElement?.textContent).toBe("Bo");
+  });
+
+  it("gives up after a while without an answer, and lets people try again", async () => {
+    const load = vi.fn<data.DirectoryLoad>(() => new Promise(() => {}));
+    draw({ people: load });
+    await passTime(31_000);
+    expect(screen.getByRole("alert").textContent).toContain("couldn’t be loaded");
+    expect(load.mock.calls[0]?.[0].signal.aborted).toBe(true);
+    load.mockResolvedValueOnce({ people: [who("1", "Ada")] });
+    const button = screen.getByRole("button", { name: "Try again" });
+    act(() => button.focus());
+    fireEvent.click(button);
+    await passTime(0);
+    expect(document.activeElement?.textContent).toBe("Ada");
+  });
+
+  it("takes an answer without people for none", async () => {
+    draw({ people: async () => undefined as never });
+    await passTime(0);
+    expect(screen.getByRole("alert").textContent).toContain("couldn’t be loaded");
+  });
+
+  it("keeps the focus on the page when the focused person goes", () => {
+    const people = [who("1", "Ada", { href: "/ada" }), who("2", "Bo")];
+    const view = draw({ people });
+    act(() => screen.getByRole("link", { name: "Ada" }).focus());
+    view.rerender(<PeopleDirectory people={people.slice(1)} />);
+    expect(document.activeElement?.textContent).toBe("1 person");
   });
 
   it("asks only after a pause, and drops the answer to an older question", async () => {

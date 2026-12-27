@@ -2,22 +2,24 @@
 
 import { cn } from "cn";
 import {
+  type AddressSearch,
   Avatar,
   AvatarFallback,
   AvatarImage,
   addressField,
   Badge,
   Button,
-  buttonVariants,
   EmptyState,
   EmptyStateDescription,
   EmptyStateTitle,
   initialsOf,
+  Link,
   LocalTime,
   type LocalTimeLabels,
   matchScore,
   NativeSelect,
   OrgChart,
+  PersonLinks,
   Presence,
   SearchField,
   SegmentedControl,
@@ -29,11 +31,13 @@ import {
   useRemembered,
   useStableCallback,
 } from "glowyx-ui";
-import { MailIcon, MoonIcon, PhoneIcon } from "lucide-react";
+import { MoonIcon } from "lucide-react";
 import {
   type ComponentPropsWithoutRef,
+  type FocusEvent,
   forwardRef,
   type MouseEvent,
+  type ReactElement,
   type ReactNode,
   useEffect,
   useId,
@@ -63,6 +67,8 @@ import {
 const PAGE = 100;
 /** How long after a letter the server is asked. */
 const PAUSE = 250;
+/** After so long without an answer people can try again. */
+const PATIENCE = 30_000;
 const DAY = 86_400_000;
 const views: readonly DirectoryView[] = ["cards", "list", "teams"];
 
@@ -79,6 +85,12 @@ export interface PeopleDirectoryProps extends Omit<ComponentPropsWithoutRef<"sec
   onViewChange?: ((view: DirectoryView) => void) | undefined;
   /** Stands before the names in the address. Default `""`. */
   prefix?: string | undefined;
+  /** The query of the page's address as your server has it: the page's `searchParams`. */
+  address?: AddressSearch | undefined;
+  /** Writes the address in place of `window.history`, for a router that keeps a state of its own. */
+  navigate?: ((search: string, history: "replace" | "push") => void) | undefined;
+  /** Draws the links with your router's own: `({ href }) => <NextLink href={href} />`. */
+  renderLink?: ((link: { href: string }) => ReactElement) | undefined;
   now?: string | number | Date | undefined;
   /** The level of the title. Default 2. */
   headingLevel?: 1 | 2 | 3 | undefined;
@@ -91,32 +103,56 @@ interface Loaded {
   key: string;
   people: readonly DirectoryPerson[];
   cursor: string | null;
-  status: "loading" | "done" | "failed";
+  /** `again` is another try after one that failed. */
+  status: "loading" | "again" | "done" | "failed";
 }
 
 const scripts: Readonly<Record<string, RegExp>> = {
-  Latn: /^\p{Script=Latin}/u,
-  Cyrl: /^\p{Script=Cyrillic}/u,
-  Grek: /^\p{Script=Greek}/u,
-  Arab: /^\p{Script=Arabic}/u,
-  Hebr: /^\p{Script=Hebrew}/u,
+  Latn: /\p{Script=Latin}/u,
+  Cyrl: /\p{Script=Cyrillic}/u,
+  Grek: /\p{Script=Greek}/u,
+  Arab: /\p{Script=Arabic}/u,
+  Hebr: /\p{Script=Hebrew}/u,
 };
+/** Comes after everything else that begins with the same letters. */
+const LAST = "\uffff";
 
-/** By name as the language has it, with names in another script at the end, under one letter. */
+/**
+ * By name as the language has it, each with the letter that it stands under. Đ is among D in English, Å a letter of its
+ * own in Swedish, and Ch one in Czech. Names in another script are at the end under one word, and what begins with no
+ * letter at the start.
+ */
 function lettered(people: readonly DirectoryPerson[], locale: string, other: string) {
   const order = new Intl.Collator(locale);
-  const same = new Intl.Collator(locale, { sensitivity: "base" });
-  const own = scripts[new Intl.Locale(locale).maximize().script ?? ""];
+  const base = new Intl.Collator(locale, { sensitivity: "base" });
+  const script = new Intl.Locale(locale).maximize().script ?? "";
+  const own = scripts[script];
+  const letters = new Set(script === "Latn" ? "ABCDEFGHIJKLMNOPQRSTUVWXYZ" : "");
   const rows = people.map((person) => {
     const name = (person.sortAs ?? person.name).trim();
-    const first = String.fromCodePoint(name.codePointAt(0) ?? 35).toLocaleUpperCase(locale);
-    const plain = first.normalize("NFD").replace(/\p{M}/gu, "");
-    // É goes with E, and Å stands alone where the language counts it as a letter of its own.
-    const isOwn = !own || own.test(first);
-    const letter = !isOwn ? other : same.compare(plain, first) === 0 ? plain : first;
-    return { person, name, letter, isOwn };
+    const [first = "", second = ""] = name;
+    const isLetter = /\p{L}/u.test(first);
+    const isOwn = !isLetter || !own || own.test(first);
+    if (isLetter && isOwn) {
+      const large = first.toLocaleUpperCase(locale);
+      letters.add(large).add(large.normalize("NFD").replace(/\p{M}/gu, ""));
+      const two = large + second.toLocaleLowerCase(locale);
+      if (second && order.compare(two, large + LAST) > 0) letters.add(two);
+    }
+    return { person, name, isOwn, letter: other };
   });
   rows.sort((a, b) => Number(b.isOwn) - Number(a.isOwn) || order.compare(a.name, b.name));
+  const heads: string[] = [];
+  for (const letter of [...letters].sort(order.compare)) {
+    const last = heads.at(-1);
+    if (last === undefined || order.compare(last + LAST, letter) < 0) heads.push(letter);
+  }
+  let at = -1;
+  for (const row of rows) {
+    if (!row.isOwn) break;
+    while (at + 1 < heads.length && base.compare(heads[at + 1] ?? "", row.name) <= 0) at += 1;
+    row.letter = heads[at] ?? "#";
+  }
   return rows;
 }
 
@@ -134,11 +170,16 @@ function hourIn(time: number, timeZone: string) {
   }
 }
 
-/** A number with "ext. 12" keeps it, as a phone takes it. */
-function telOf(phone: string) {
-  const [main = "", extension] = phone.split(/ext\.?|,/i);
-  const digits = (part: string) => part.replace(/[^+\d*#]/g, "");
-  return `tel:${digits(main)}${extension ? `;ext=${digits(extension)}` : ""}`;
+/** Whether somebody comes back to themselves on the way up. */
+function isInCircle(person: DirectoryPerson, all: ReadonlyMap<string, DirectoryPerson>) {
+  const met = new Set<string>();
+  let boss = all.get(person.manager ?? "");
+  while (boss && !met.has(boss.id)) {
+    if (boss.id === person.id) return true;
+    met.add(boss.id);
+    boss = all.get(boss.manager ?? "");
+  }
+  return false;
 }
 
 /** Everybody by name, team or place, with who is in today and how to reach them. */
@@ -153,12 +194,17 @@ export const PeopleDirectory = forwardRef<HTMLElement, PeopleDirectoryProps>(
       defaultView = "cards",
       onViewChange,
       prefix,
+      address,
+      navigate,
+      renderLink,
       now: ownNow,
       headingLevel = 2,
       labels: ownLabels,
       timeLabels = ourTimeLabels,
       locale = ourLocale,
       className,
+      onFocus,
+      onBlur,
       ...props
     },
     ref,
@@ -181,7 +227,7 @@ export const PeopleDirectory = forwardRef<HTMLElement, PeopleDirectoryProps>(
 
     const [asked, setAsked] = useAddressState(
       { q: addressField.text(""), team: addressField.text(""), place: addressField.text("") },
-      { prefix },
+      { prefix, initial: address, navigate },
     );
     const team = teams.some((one) => one.id === asked.team) ? asked.team : "";
     const place = places.some((one) => one.id === asked.place) ? asked.place : "";
@@ -215,21 +261,9 @@ export const PeopleDirectory = forwardRef<HTMLElement, PeopleDirectoryProps>(
       const stop = new AbortController();
       asking.current = stop;
       const cursor = more ? loaded.cursor : null;
-      setLoaded((last) => ({ ...last, status: "loading" }));
-      try {
-        const answer = await load({ query, team, place, cursor, signal: stop.signal });
-        if (stop.signal.aborted) return;
-        setLoaded((last) => {
-          const before = more ? last.people : [];
-          const known = new Set(before.map((one) => one.id));
-          return {
-            key,
-            people: [...before, ...answer.people.filter((one) => !known.has(one.id))],
-            cursor: answer.cursor ?? null,
-            status: "done",
-          };
-        });
-      } catch {
+      setLoaded((last) => ({ ...last, status: last.status === "failed" ? "again" : "loading" }));
+      const fail = () => {
+        clearTimeout(patience);
         if (stop.signal.aborted) return;
         // What was found for another question is none of this one.
         setLoaded((last) => ({
@@ -238,6 +272,27 @@ export const PeopleDirectory = forwardRef<HTMLElement, PeopleDirectoryProps>(
           cursor: more ? last.cursor : null,
           status: "failed",
         }));
+        // An answer that comes after all is no answer any more.
+        stop.abort();
+      };
+      const patience = setTimeout(fail, PATIENCE);
+      try {
+        const answer = await load({ query, team, place, cursor, signal: stop.signal });
+        const next = [...answer.people];
+        clearTimeout(patience);
+        if (stop.signal.aborted) return;
+        setLoaded((last) => {
+          const before = more ? last.people : [];
+          const known = new Set(before.map((one) => one.id));
+          return {
+            key,
+            people: [...before, ...next.filter((one) => !known.has(one.id))],
+            cursor: answer.cursor ?? null,
+            status: "done",
+          };
+        });
+      } catch {
+        fail();
       }
     });
     const hasAsked = useRef(false);
@@ -276,10 +331,15 @@ export const PeopleDirectory = forwardRef<HTMLElement, PeopleDirectoryProps>(
 
     const [limit, setLimit] = useState({ key, count: PAGE });
     if (limit.key !== key) setLimit({ key, count: PAGE });
-    const drawn = rows.slice(0, limit.key === key ? limit.count : PAGE);
-    const isSearching = !!load && (loaded.status === "loading" || loaded.key !== key);
+    // The chart needs everybody: it says how many are below each.
+    const isChart = view === "teams";
+    const drawn = isChart ? rows : rows.slice(0, limit.key === key ? limit.count : PAGE);
+    const isWaiting = loaded.status === "loading" || loaded.status === "again";
+    const isSearching = !!load && (isWaiting || loaded.key !== key);
     const isFailed = !!load && loaded.status === "failed" && loaded.key === key;
-    const hasMore = drawn.length < rows.length || (!!load && loaded.cursor !== null && !isFailed);
+    const isAgain = !!load && loaded.status === "again" && loaded.key === key;
+    const isPartial = !!load && loaded.cursor !== null;
+    const hasMore = drawn.length < rows.length || isPartial || isFailed || isAgain;
 
     // ---- The focus, after a press that takes its button away, and on a letter.
 
@@ -288,10 +348,18 @@ export const PeopleDirectory = forwardRef<HTMLElement, PeopleDirectoryProps>(
     const after = useRef<{ from: number } | { letter: string } | null>(null);
     const count = useRef<HTMLParagraphElement>(null);
     const { announce, region } = useAnnounce();
+    /** What has the focus here. */
+    const focused = useRef<Element | null>(null);
 
     useLayoutEffect(() => {
       const wanted = after.current;
-      if (!wanted) return;
+      const { activeElement, body } = document;
+      const isNowhere = !activeElement || activeElement === body;
+      if (!wanted) {
+        const isLost = isNowhere && !!focused.current && !focused.current.isConnected;
+        if (isLost) count.current?.focus({ preventScroll: true });
+        return;
+      }
       if ("letter" in wanted) {
         const heading = root.current?.querySelector<HTMLElement>(
           `[data-letter="${CSS.escape(wanted.letter)}"]`,
@@ -301,10 +369,13 @@ export const PeopleDirectory = forwardRef<HTMLElement, PeopleDirectoryProps>(
         heading.focus();
         return;
       }
-      if (drawn.length <= wanted.from || more.current) return;
+      if (more.current) {
+        // It has the focus still. Later it is another matter.
+        if (!isSearching) after.current = null;
+        return;
+      }
       after.current = null;
-      const { activeElement, body } = document;
-      if (activeElement && activeElement !== body) return;
+      if (!isNowhere) return;
       (
         root.current?.querySelectorAll<HTMLElement>("[data-person]")[wanted.from] ?? count.current
       )?.focus();
@@ -314,7 +385,7 @@ export const PeopleDirectory = forwardRef<HTMLElement, PeopleDirectoryProps>(
       if (isSearching) return;
       after.current = { from: drawn.length };
       if (drawn.length < rows.length) setLimit({ key, count: limit.count + PAGE });
-      else void ask(true);
+      else void ask(rows.length > 0);
     });
     // Goes on by itself as the button comes into view, once for each number of people.
     const gone = useRef("");
@@ -322,6 +393,7 @@ export const PeopleDirectory = forwardRef<HTMLElement, PeopleDirectoryProps>(
       const mark = `${key} ${drawn.length}`;
       if (gone.current === mark || isSearching || isFailed) return;
       gone.current = mark;
+      if (document.activeElement === more.current) after.current = { from: drawn.length };
       if (drawn.length < rows.length) setLimit({ key, count: limit.count + PAGE });
       else void ask(true);
     });
@@ -337,7 +409,9 @@ export const PeopleDirectory = forwardRef<HTMLElement, PeopleDirectoryProps>(
     }, [hasMore, drawn.length, near]);
 
     const said =
-      rows.length === 0 ? labels.none : labels.count(rows.length, written.format(rows.length));
+      rows.length === 0
+        ? labels.none
+        : (isPartial ? labels.soFar : labels.count)(rows.length, written.format(rows.length));
     const announced = useRef(key);
     useEffect(() => {
       if (isSearching || announced.current === key) return;
@@ -347,29 +421,40 @@ export const PeopleDirectory = forwardRef<HTMLElement, PeopleDirectoryProps>(
 
     // ---- One person.
 
-    const personView = (person: DirectoryPerson, isList: boolean) => {
-      const zone = person.timeZone ?? places.find((one) => one.id === person.place)?.timeZone;
-      const hour = zone && now !== null ? hourIn(now, zone) : Number.NaN;
-      const since = now === null || !person.joined ? Number.NaN : now - Date.parse(person.joined);
+    /** For each zone once, as a company has few of them. */
+    const hours = new Map<string, number>();
+    const hourOf = (zone: string, time: number) => {
+      const hour = hours.get(zone) ?? hourIn(time, zone);
+      hours.set(zone, hour);
+      return hour;
+    };
+    const nameView = (person: DirectoryPerson) => {
       // The address comes with the data: one that runs a script is no link.
       const to = safeUrl(person.href)?.href;
-      const name = to ? (
-        <a
+      return to ? (
+        <Link
           data-person=""
           href={to}
-          className="underline-offset-4 hover:underline focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
+          variant="quiet"
+          tone="default"
+          render={renderLink?.({ href: to })}
         >
           <bdi>{person.name}</bdi>
-        </a>
+        </Link>
       ) : (
         <span
           data-person=""
           tabIndex={-1}
-          className="focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
+          className="rounded-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
         >
           <bdi>{person.name}</bdi>
         </span>
       );
+    };
+    const personView = (person: DirectoryPerson, isList: boolean) => {
+      const zone = person.timeZone ?? places.find((one) => one.id === person.place)?.timeZone;
+      const hour = zone && now !== null ? hourOf(zone, now) : Number.NaN;
+      const since = now === null || !person.joined ? Number.NaN : now - Date.parse(person.joined);
       return (
         <div
           data-slot="people-directory-person"
@@ -383,7 +468,7 @@ export const PeopleDirectory = forwardRef<HTMLElement, PeopleDirectoryProps>(
             <AvatarFallback>{initialsOf(person.name)}</AvatarFallback>
           </Avatar>
           <div className={cn("flex min-w-0 flex-col gap-1", isList && "flex-auto basis-48")}>
-            <Under className="font-semibold text-base">{name}</Under>
+            <Under className="font-semibold text-base">{nameView(person)}</Under>
             <p className="text-muted-foreground text-sm">
               <bdi>{person.role}</bdi> · <bdi>{nameOf(teams, person.team)}</bdi> ·{" "}
               <bdi>{nameOf(places, person.place)}</bdi>
@@ -422,28 +507,15 @@ export const PeopleDirectory = forwardRef<HTMLElement, PeopleDirectoryProps>(
             )}
             {since >= 0 && since < 30 * DAY && <Badge variant="info">{labels.isNew}</Badge>}
           </div>
-          {(person.email || person.phone) && (
-            <div className={cn("flex flex-wrap gap-2", !isList && "mt-auto")}>
-              {person.email && (
-                <a
-                  href={`mailto:${person.email}`}
-                  className={buttonVariants({ variant: "outline", size: "sm" })}
-                  aria-label={labels.write(person.name)}
-                >
-                  <MailIcon aria-hidden="true" />
-                </a>
-              )}
-              {person.phone && (
-                <a
-                  href={telOf(person.phone)}
-                  className={buttonVariants({ variant: "outline", size: "sm" })}
-                  aria-label={labels.call(person.name)}
-                >
-                  <PhoneIcon aria-hidden="true" />
-                </a>
-              )}
-            </div>
-          )}
+          <PersonLinks
+            show="text"
+            className={cn("text-sm", !isList && "mt-auto")}
+            person={{ id: person.id, name: person.name }}
+            links={[
+              { kind: "email", href: person.email ?? "" },
+              { kind: "phone", href: person.phone ?? "" },
+            ]}
+          />
         </div>
       );
     };
@@ -471,26 +543,42 @@ export const PeopleDirectory = forwardRef<HTMLElement, PeopleDirectoryProps>(
     };
 
     const chart = useMemo(() => {
-      if (view !== "teams") return [];
-      const all = drawn.map((row) => row.person);
-      const ids = new Set(all.map((one) => one.id));
-      const roots = teams
-        .filter((one) => all.some((person) => person.team === one.id))
-        .map((one) => ({ id: `team:${one.id}`, label: one.label, parent: null, person: null }));
+      if (!isChart) return [];
+      const all = new Map(rows.map(({ person }) => [person.id, person]));
+      // One that isn't among `teams` stands here by its id, or its people would be nowhere.
+      const known = new Map(teams.map((one) => [one.id, one.label]));
+      const own = new Set(rows.map(({ person }) => person.team));
+      const roots = [...known.keys(), ...[...own].filter((one) => !known.has(one))]
+        .filter((one) => own.has(one))
+        .map((one) => ({
+          ...{ id: `team:${one}`, label: known.get(one) ?? one },
+          ...{ parent: null, person: null },
+        }));
       return [
         ...roots,
-        ...all.map((person) => {
-          const boss = all.find((one) => one.id === person.manager && one.team === person.team);
+        ...[...all.values()].map((person) => {
+          const boss = all.get(person.manager ?? "");
+          const isBelow = boss?.team === person.team && !isInCircle(person, all);
           return {
             id: person.id,
             label: person.name,
-            parent: boss && ids.has(boss.id) ? boss.id : `team:${person.team}`,
+            parent: isBelow ? boss.id : `team:${person.team}`,
             person,
           };
         }),
       ];
-    }, [view, drawn, teams]);
+    }, [isChart, rows, teams]);
 
+    const focusIn = (event: FocusEvent<HTMLElement>) => {
+      onFocus?.(event);
+      focused.current = event.target;
+    };
+    const focusOut = (event: FocusEvent<HTMLElement>) => {
+      onBlur?.(event);
+      // A press elsewhere lets the focus go. The window that was left doesn't, and what is taken
+      // away says nothing here.
+      if (document.activeElement !== event.target) focused.current = null;
+    };
     const titleId = `${id}title`;
     return (
       <section
@@ -505,6 +593,8 @@ export const PeopleDirectory = forwardRef<HTMLElement, PeopleDirectoryProps>(
           "@container flex w-full min-w-0 flex-col gap-4 p-4 text-foreground wrap-anywhere @2xl:p-6",
           className,
         )}
+        onFocus={focusIn}
+        onBlur={focusOut}
       >
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <Heading id={titleId} className="font-semibold text-xl">
@@ -583,14 +673,6 @@ export const PeopleDirectory = forwardRef<HTMLElement, PeopleDirectoryProps>(
             </ul>
           </nav>
         )}
-        {isFailed && (
-          <div role="alert" className="flex flex-wrap items-center gap-2 text-sm">
-            <span>{labels.failed}</span>
-            <Button size="sm" variant="outline" onClick={() => void ask(rows.length > 0)}>
-              {labels.retry}
-            </Button>
-          </div>
-        )}
         {rows.length === 0 ? (
           !isSearching &&
           !isFailed && (
@@ -599,23 +681,23 @@ export const PeopleDirectory = forwardRef<HTMLElement, PeopleDirectoryProps>(
               <EmptyStateDescription>{labels.noneText}</EmptyStateDescription>
             </EmptyState>
           )
-        ) : view === "teams" ? (
+        ) : isChart ? (
           <OrgChart
             label={labels.chart}
             nodes={chart}
             getId={(node) => node.id}
             getParentId={(node) => node.parent}
             getLabel={(node) => node.label}
-            defaultExpanded
+            // Of a large company only the teams show at first.
+            key={rows.length > PAGE ? "large" : "small"}
+            {...(rows.length > PAGE ? { defaultOpenDepth: 1 } : { defaultExpanded: true as const })}
             layout="list"
             labels={{ team: labels.under, empty: labels.nobody }}
           >
             {(node) =>
               node.person ? (
                 <span className="flex min-w-0 flex-col text-start">
-                  <span className="font-medium">
-                    <bdi>{node.person.name}</bdi>
-                  </span>
+                  <span className="font-medium">{nameView(node.person)}</span>
                   <span className="text-muted-foreground text-xs">
                     <bdi>{node.person.role}</bdi>
                     {node.person.today && <> · {labels.today[node.person.today]}</>}
@@ -629,49 +711,65 @@ export const PeopleDirectory = forwardRef<HTMLElement, PeopleDirectoryProps>(
             }
           </OrgChart>
         ) : (
-          groups.map((group) => (
-            <div key={group.letter} className="flex min-w-0 flex-col gap-2">
-              <Below
-                id={letterId(group.letter)}
-                data-letter={group.letter}
-                tabIndex={-1}
-                className="scroll-mt-4 rounded-sm border-border border-b pb-1 font-semibold text-muted-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
+          <div className={cn("flex gap-4", view === "cards" ? "flex-wrap" : "flex-col")}>
+            {groups.map((group) => (
+              <div
+                key={group.letter}
+                className="flex min-w-0 max-w-full flex-col gap-2"
+                // Letters with few names stand side by side.
+                style={
+                  view === "cards"
+                    ? {
+                        flex: `${group.people.length} 1 ${group.people.length * 15}rem`,
+                        maxWidth: `min(100%, ${group.people.length * 24}rem)`,
+                      }
+                    : undefined
+                }
               >
-                <bdi>{group.letter}</bdi>
-              </Below>
-              <ul
-                className={cn(
-                  "grid min-w-0 gap-3",
-                  view === "cards" && "grid-cols-[repeat(auto-fill,minmax(min(15rem,100%),1fr))]",
-                )}
-              >
-                {group.people.map((person) => (
-                  <li
-                    key={person.id}
-                    className={cn(
-                      "min-w-0",
-                      view === "cards" && "rounded-lg border border-border bg-card p-4",
-                      view === "list" && "border-border border-b pb-3 last:border-0",
-                    )}
-                  >
-                    {personView(person, view === "list")}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))
+                <Below
+                  id={letterId(group.letter)}
+                  data-letter={group.letter}
+                  tabIndex={-1}
+                  className="scroll-mt-4 rounded-sm border-border border-b pb-1 font-semibold text-muted-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
+                >
+                  <bdi>{group.letter}</bdi>
+                </Below>
+                <ul
+                  className={cn(
+                    "grid min-w-0 gap-3",
+                    view === "cards" && "grid-cols-[repeat(auto-fill,minmax(min(15rem,100%),1fr))]",
+                  )}
+                >
+                  {group.people.map((person) => (
+                    <li
+                      key={person.id}
+                      className={cn(
+                        "min-w-0",
+                        view === "cards" && "rounded-lg border border-border bg-card p-4",
+                        view === "list" && "border-border border-b pb-3 last:border-0",
+                      )}
+                    >
+                      {personView(person, view === "list")}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         )}
-        {hasMore && (
-          <Button
-            ref={more}
-            variant="outline"
-            className="self-center"
-            loading={isSearching}
-            focusableWhenDisabled
-            onClick={showMore}
-          >
-            {labels.more}
-          </Button>
+        {hasMore && (rows.length > 0 || isFailed || isAgain) && (
+          <div className="flex flex-wrap items-center justify-center gap-2 text-sm">
+            {isFailed && <p role="alert">{labels.failed}</p>}
+            <Button
+              ref={more}
+              variant="outline"
+              loading={isSearching}
+              focusableWhenDisabled
+              onClick={showMore}
+            >
+              {isFailed || isAgain ? labels.retry : labels.more}
+            </Button>
+          </div>
         )}
         {region}
       </section>

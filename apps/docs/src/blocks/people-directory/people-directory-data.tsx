@@ -43,7 +43,7 @@ export interface DirectoryQuery {
   query: string;
   team: string;
   place: string;
-  /** What the last answer gave, for the next ones. */
+  /** What the last answer gave, for the next ones. They have to come by name, or new ones push in between. */
   cursor: string | null;
   signal: AbortSignal;
 }
@@ -84,7 +84,7 @@ export const people: readonly DirectoryPerson[] = [
   {
     id: "asa",
     name: "Åsa Lind",
-    sortAs: "Åkesson, Åsa",
+    sortAs: "Lind, Åsa",
     role: "Prices and dates",
     team: "office",
     place: "malmo",
@@ -162,6 +162,8 @@ export const labels = {
   letters: "Letters",
   otherScripts: "Other scripts",
   count: (count: number, written: string) => (count === 1 ? "1 person" : `${written} people`),
+  soFar: (count: number, written: string) =>
+    count === 1 ? "1 person so far" : `${written} people so far`,
   none: "Nobody found",
   noneText: "Try a part of the name, or another team or place.",
   more: "Show more",
@@ -175,8 +177,6 @@ export const labels = {
   },
   localTime: (name: string) => `Local time of ${name}`,
   night: "Night there",
-  call: (name: string) => `Call ${name}`,
-  write: (name: string) => `Write to ${name}`,
   seat: (seat: string) => `Sits at ${seat}`,
   chart: "People by team",
   under: (name: string, count: number) => `${count} under ${name}`,
