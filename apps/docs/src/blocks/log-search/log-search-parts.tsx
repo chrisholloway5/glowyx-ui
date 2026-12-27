@@ -251,7 +251,7 @@ export function Bars({
   return (
     <figure className="flex min-w-0 flex-col gap-1">
       <figcaption className="text-muted-foreground text-sm">
-        {counted(sum("count"), sum("errors"))}
+        <bdi>{counted(sum("count"), sum("errors"))}</bdi>
       </figcaption>
       <ol
         ref={root}

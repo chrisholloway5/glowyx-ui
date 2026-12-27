@@ -743,7 +743,7 @@ export function LogSearch({
               tabIndex={-1}
               className="text-muted-foreground text-sm"
             >
-              {outcome}
+              <bdi>{outcome}</bdi>
             </p>
             {region}
             {(ran?.status === "failed" || ran?.status === "late") && (

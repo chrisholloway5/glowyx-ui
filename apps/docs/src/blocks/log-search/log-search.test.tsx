@@ -377,12 +377,12 @@ describe("an entry", () => {
     expect(row.getAttribute("aria-expanded")).toBe("true");
     const values = screen.getByRole("group", { name: "All values" });
     expect(values.textContent).toContain("Jan 1, 1970, 12:00:01 AM");
-    fireEvent.click(within(values).getByRole("button", { name: "Without Service: mail" }));
+    fireEvent.click(within(values).getByRole("button", { name: "Without this: Service mail" }));
     expect(line().value).toBe("-service:mail");
     expect(location.search).toBe("?log-q=-service:mail");
     await at(1).answer({ entries: [entry("a", "x")] });
     fireEvent.click(rows()[0] as HTMLElement);
-    fireEvent.click(screen.getByRole("button", { name: "Only Service: mail" }));
+    fireEvent.click(screen.getByRole("button", { name: "Only this: Service mail" }));
     expect(line().value).toBe("service:mail");
   });
 
@@ -726,13 +726,13 @@ describe("a server that doesn't keep its word", () => {
       entries: [entry("a", "Odd", { time: "soon", values: { status: 500, "user name": "x" } })],
     });
     fireEvent.click(rows()[0] as HTMLElement);
-    fireEvent.click(screen.getByRole("button", { name: "Only status: 500" }));
+    fireEvent.click(screen.getByRole("button", { name: "Only this: status 500" }));
     expect(line().value).toBe("status:500");
     // Nothing in a search line can ask for a name with a space.
     await at(1).answer({ entries: [entry("a", "Odd", { values: { "user name": "x" } })] });
     fireEvent.click(rows()[0] as HTMLElement);
     expect(screen.getByText("user name")).toBeTruthy();
-    expect(screen.queryByRole("button", { name: "Only user name: x" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Only this: user name x" })).toBeNull();
   });
 
   it("draws the text without the codes of a terminal", async () => {
@@ -788,7 +788,7 @@ describe("the focus", () => {
     open({ counts: async () => [{ at: 1000, count: 1, errors: 0 }] });
     await at(0).answer({ entries: [entry("a", "x")] });
     fireEvent.click(rows()[0] as HTMLElement);
-    const only = screen.getByRole("button", { name: "Only Service: mail" });
+    const only = screen.getByRole("button", { name: "Only this: Service mail" });
     act(() => only.focus());
     fireEvent.click(only);
     expect(document.activeElement?.getAttribute("data-slot")).toBe("log-search-status");

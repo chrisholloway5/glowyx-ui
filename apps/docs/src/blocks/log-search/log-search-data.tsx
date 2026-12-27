@@ -49,8 +49,9 @@ export const labels = {
   values: "All values",
   only: "Only this",
   without: "Without this",
-  onlyOf: (field: string, value: string) => `Only ${field}: ${value}`,
-  withoutOf: (field: string, value: string) => `Without ${field}: ${value}`,
+  /** Their full names begin with what is seen, for people who speak to their computer. */
+  onlyOf: (field: string, value: string) => `Only this: ${field} ${value}`,
+  withoutOf: (field: string, value: string) => `Without this: ${field} ${value}`,
   copyEntry: "Copy entry",
   bars: "Entries over time",
   /** What the entries and the errors of a stretch come to. */
