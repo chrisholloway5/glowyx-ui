@@ -222,6 +222,10 @@ it("undoes and does again every step, by buttons, keys and from outside", async 
   await user.click(tool("Redo"));
   fireEvent.keyDown(area(), { key: "Z", ctrlKey: true, shiftKey: true });
   expect(shares.slice(6)).toEqual([1, 0]);
+  // The Z and the Y of a Russian keyboard.
+  fireEvent.keyDown(area(), { key: "я", code: "KeyZ", ctrlKey: true });
+  fireEvent.keyDown(area(), { key: "н", code: "KeyY", ctrlKey: true });
+  expect(shares.slice(8)).toEqual([1, 0]);
   // Another step takes the place of what was undone.
   act(() => actions.current?.fill());
   expect(tool("Redo")).toHaveAttribute("aria-disabled", "true");
