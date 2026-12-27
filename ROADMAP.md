@@ -660,7 +660,8 @@ Accounts and Billing, Agency, Magazine, Online Shop
 - [x] Portfolio and Documentation, which lacked the fewest parts.
 - [x] AI Chat.
 - [x] Restaurant.
-- [ ] Magazine and Agency.
+- [x] Magazine.
+- [ ] Agency.
 - [x] Admin Panel.
 - [ ] Online Shop, and Accounts and Billing, which need the pages to sign in.
 
