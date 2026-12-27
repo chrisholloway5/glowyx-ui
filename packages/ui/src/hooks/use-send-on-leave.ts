@@ -7,12 +7,15 @@ export interface UseSendOnLeaveOptions {
   enabled?: boolean | undefined;
   /** Headers of the request. A plain object as the body gets `Content-Type: application/json`. */
   headers?: Record<string, string> | undefined;
-  /** How it went, if the page is still there to hear it. */
+  /** How it went, if the page is still there to hear it. `false` also for a body that is too large. */
   onSent?: ((ok: boolean) => void) | undefined;
 }
 
 export interface UseSendOnLeaveReturn {
-  /** Sends now what would be sent on leaving, such as before the app's own navigation. */
+  /**
+   * Sends now what would be sent on leaving, such as before the app's own navigation. `false` when
+   * nothing went: there was nothing new, it was too large, or it is switched off.
+   */
   sendNow: () => boolean;
 }
 
@@ -69,6 +72,7 @@ function createSender() {
         console.warn(
           `Glowyx UI: useSendOnLeave sends at most ${LIMIT} bytes, and this body has ${size}. Send large things before the page is left.`,
         );
+        onSent?.(false);
         return false;
       }
       const all = new Headers(headers);

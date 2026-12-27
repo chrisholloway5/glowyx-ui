@@ -14,7 +14,8 @@ const options: PropDocs<UseSendOnLeaveOptions> = {
   },
   onSent: {
     type: "(ok: boolean) => void",
-    description: "How it went, if the page is still there to hear it.",
+    description:
+      "How it went, if the page is still there to hear it. false also for a body that is too large.",
   },
 };
 
@@ -22,7 +23,7 @@ const rows: PropDocs<UseSendOnLeaveReturn> = {
   sendNow: {
     type: "() => boolean",
     description:
-      "Sends now what would be sent on leaving, such as before your own navigation. false when there was nothing new to send.",
+      "Sends now what would be sent on leaving, such as before your own navigation. false when nothing went: there was nothing new, it was too large, or it is switched off.",
   },
 };
 
@@ -60,7 +61,7 @@ export default {
     {
       id: "size",
       title: "Small things only",
-      text: "A browser carries 64 KB at most for all such requests together. A larger body is not sent, and the console says so.",
+      text: "A browser carries 64 KB at most for all such requests together. A larger body is not sent: onSent gets false, and the console says why.",
     },
     {
       id: "beacon",

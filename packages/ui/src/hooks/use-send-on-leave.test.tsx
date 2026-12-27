@@ -129,7 +129,8 @@ describe("useSendOnLeave", () => {
   it("refuses over 64 KB and says why", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     let body: Body = "é".repeat(32 * 1024);
-    const hook = hooked(() => body);
+    const onSent = vi.fn();
+    const hook = hooked(() => body, { onSent });
     expect(hook.result.current.sendNow()).toBe(true);
     body = "é".repeat(32 * 1024 + 1);
     expect(hook.result.current.sendNow()).toBe(false);
@@ -143,6 +144,8 @@ describe("useSendOnLeave", () => {
     expect(hook.result.current.sendNow()).toBe(false);
     expect(fetch).toHaveBeenCalledTimes(1);
     expect(warn.mock.calls[0]?.[0]).toContain("at most 65536 bytes");
+    // The app hears of it too, for nobody reads the console of a visitor.
+    expect(onSent.mock.calls).toEqual([[false], [false], [false]]);
   });
 
   it("tells how it went, and sends a failed one again", async () => {
