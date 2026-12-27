@@ -2,7 +2,7 @@
 
 import { cn } from "cn";
 import { ChevronDownIcon, CircleAlertIcon, RefreshCwIcon, TriangleAlertIcon } from "lucide-react";
-import { type ForwardedRef, forwardRef, useCallback, useEffect, useRef, useState } from "react";
+import { type ForwardedRef, forwardRef, useCallback, useEffect, useState } from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useAsyncAction } from "../../hooks/use-async-action.js";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
@@ -138,6 +138,13 @@ export const RefreshControl = forwardRef<HTMLElement, RefreshControlProps>(funct
   });
   const came = updatedAt == null ? null : epochOf(updatedAt);
 
+  // From when the rhythm counts. The clock of the server may be ahead: what has come isn't from later.
+  const [since, setSince] = useState<number | null>(null);
+  useEffect(() => {
+    const time = Date.now();
+    setSince(Math.min(came ?? time, time));
+  }, [came]);
+
   /** When the last load ended, and how many failed one after the other. */
   const [last, setLast] = useState<{ at: number; failures: number } | null>(null);
   const { run, pending } = useAsyncAction(async () => onRefresh(), {
@@ -149,9 +156,7 @@ export const RefreshControl = forwardRef<HTMLElement, RefreshControlProps>(funct
   const [hidden, setHidden] = useState(false);
   // Counts the moments at which a timer may have slept through its time.
   const [woken, setWoken] = useState(0);
-  const mounted = useRef(0);
   useEffect(() => {
-    mounted.current ||= Date.now();
     const look = () => {
       setHidden(document.visibilityState === "hidden");
       setWoken((count) => count + 1);
@@ -170,11 +175,11 @@ export const RefreshControl = forwardRef<HTMLElement, RefreshControlProps>(funct
   const resting = paused || hidden;
   const runs = every > 0 && !disabled && !resting;
   const wait = every * 1000 * Math.min(2 ** failures, SLOWEST);
-  const from = last ? Math.max(last.at, came ?? 0) : came;
+  const from = since && Math.max(since, last?.at ?? 0);
   useEffect(() => {
     // `woken` has the timer set again, by the clock as it is now.
-    if (woken < 0 || !runs || pending) return;
-    const due = (from ?? (mounted.current || Date.now())) + wait;
+    if (woken < 0 || !runs || pending || from === null) return;
+    const due = from + wait;
     // A timer longer than 24 days would run out at once.
     const timer = setTimeout(
       () => void run(),
@@ -201,9 +206,10 @@ export const RefreshControl = forwardRef<HTMLElement, RefreshControlProps>(funct
   const relative = (moment: number, unitStyle: "long" | "short") =>
     formatRelativeTime(moment, { now: now ?? moment, locale, unitStyle });
   const known = came !== null && now !== null;
+  const age = Math.min(came ?? 0, now ?? 0);
   const old = stale !== null && now !== null && now >= stale;
   const name = known
-    ? `${labels.name(relative(came, "long"))}${old ? `, ${labels.old.toLowerCase()}` : ""}`
+    ? `${labels.name(relative(age, "long"))}${old ? `, ${labels.old.toLowerCase()}` : ""}`
     : labels.refresh;
 
   const choiceOf = (seconds: number) => {
@@ -268,7 +274,7 @@ export const RefreshControl = forwardRef<HTMLElement, RefreshControlProps>(funct
                     suppressHydrationWarning
                   >
                     {known &&
-                      `${old ? `${labels.old} · ` : ""}${labels.updated(relative(came, "short"))}`}
+                      `${old ? `${labels.old} · ` : ""}${labels.updated(relative(age, "short"))}`}
                   </span>
                 </span>
               )}

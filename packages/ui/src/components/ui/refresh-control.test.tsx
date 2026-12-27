@@ -207,6 +207,37 @@ describe("RefreshControl", () => {
     expect(failure()?.textContent).not.toBe(before);
   });
 
+  it("keeps its rhythm when the clock of the server is ahead", async () => {
+    const onRefresh = vi.fn();
+    render(
+      <RefreshControl
+        onRefresh={onRefresh}
+        updatedAt={start + minutes(10)}
+        defaultEvery={60}
+        locale="en-US"
+      />,
+    );
+    await passTime(minutes(3) + 500, 1000);
+    expect(onRefresh).toHaveBeenCalledTimes(3);
+    // And no figures come from the future.
+    expect(age()?.textContent).not.toMatch(/ in /);
+    expect(button()).not.toHaveAccessibleName(/ in /);
+  });
+
+  it("counts from new figures that came another way", async () => {
+    const onRefresh = vi.fn();
+    const view = (updatedAt: number) => (
+      <RefreshControl onRefresh={onRefresh} updatedAt={updatedAt} defaultEvery={60} />
+    );
+    const { rerender } = render(view(start));
+    await passTime(minutes(1) - 5000, 1000);
+    rerender(view(Date.now() + minutes(10)));
+    await passTime(30_000, 1000);
+    expect(onRefresh).not.toHaveBeenCalled();
+    await passTime(31_000, 1000);
+    expect(onRefresh).toHaveBeenCalledTimes(1);
+  });
+
   it("merges className last and forwards ref", () => {
     const ref = createRef<never>();
     const { container } = render(
