@@ -130,16 +130,18 @@ export function TestimonialSplit({
   );
 }
 
-/** How wide it is in ems, so that it can be as large as its place allows and never wraps. */
+/** How wide it is in ems, in a wide font such as Linux has, so that it can be as large as its place allows and never wraps. */
 const widthOf = (value: string) =>
   Array.from(value).reduce(
     (sum, sign) =>
       sum +
       (/[\s.,:'’·|]/.test(sign)
-        ? 0.3
-        : /[\p{Lu}%‰\u3000-\u9fff\uac00-\ud7af]/u.test(sign)
-          ? 0.95
-          : 0.62),
+        ? 0.35
+        : /[WMm@‰]/.test(sign)
+          ? 1.1
+          : /[\p{Lu}w%+−\u3000-\u9fff\uac00-\ud7af]/u.test(sign)
+            ? 1
+            : 0.68),
     0,
   );
 
