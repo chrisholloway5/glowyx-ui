@@ -23,6 +23,12 @@ function PrebuiltWeight() {
   return size ? ` It weighs ${size} gzipped, and more with each release.` : null;
 }
 
+/** Those classes make an app's CSS about as heavy as styles.css, which a build can weigh. */
+function ThemeWeight() {
+  const size = prebuiltSize();
+  return size ? `: ${size} gzipped` : null;
+}
+
 /** The versions that come after npm's: the first may break something, the second never. */
 function versionsAfter(version: string) {
   const [major = 0, minor = 0, patch = 0] = version.split(".").map(Number);
@@ -150,10 +156,11 @@ export const guide: Guide = {
           <SubHeading id="only-what-you-use">With Tailwind, only what you use</SubHeading>
           <P>
             <InlineCode>theme.css</InlineCode> brings the classes of every component, those you
-            never use too: more than 150 kB of CSS, gzipped. <InlineCode>theme-only.css</InlineCode>{" "}
-            has the same theme without them, and a command of the package names the ones your app
-            needs. With Button alone, the whole stylesheet is then under 10 kB. It takes Tailwind
-            4.1. Put the command in front of your scripts, in <InlineCode>package.json</InlineCode>:
+            never use too. That is nearly as much CSS as the prebuilt stylesheet has
+            <ThemeWeight />. <InlineCode>theme-only.css</InlineCode> has the same theme without
+            them, and a command of the package names the ones your app needs. With Button alone, the
+            whole stylesheet is then under 10 kB. It takes Tailwind 4.1. Put the command in front of
+            your scripts, in <InlineCode>package.json</InlineCode>:
           </P>
           <CodeBlock
             lang="json"
