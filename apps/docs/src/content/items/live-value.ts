@@ -123,6 +123,13 @@ export default {
       code: "<LiveValue value={reading.level} updatedAt={reading.at} staleAfter={30} />",
     },
   ],
+  exceptions: [
+    {
+      check: "reduced-motion",
+      example: "live-value-prices",
+      why: "A new price comes every one and a half seconds, and its mark stands behind it for a moment: that is its job. It comes and goes without a fade, as its own test sees, and nothing beside it moves.",
+    },
+  ],
   props: [{ component: "LiveValue", rows, inherits: renderNote("span") }],
   variants: {
     axes: {
