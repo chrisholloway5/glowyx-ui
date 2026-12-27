@@ -1,6 +1,15 @@
 import { registerList } from "@lexical/list";
 import { registerRichText } from "@lexical/rich-text";
-import { $getRoot, createEditor, type LexicalEditor, type RangeSelection } from "lexical";
+import {
+  $create,
+  $getRoot,
+  createEditor,
+  DecoratorNode,
+  ElementNode,
+  type LexicalEditor,
+  type RangeSelection,
+  TextNode,
+} from "lexical";
 import { richTextFeatures } from "../src/components/ui/rich-text-editor.js";
 import {
   $writeHtml,
@@ -10,6 +19,87 @@ import {
   richTextNodes,
 } from "../src/lib/rich-text-format.js";
 import { $appendBlocks, $readHtml, $readJson } from "../src/lib/rich-text-read.js";
+
+class MentionNode extends TextNode {
+  __person = "";
+  $config() {
+    return this.config("mention", { extends: TextNode });
+  }
+  afterCloneFrom(from: this) {
+    super.afterCloneFrom(from);
+    this.__person = from.__person;
+  }
+}
+class MarkNode extends ElementNode {
+  $config() {
+    return this.config("comment", { extends: ElementNode });
+  }
+  isInline() {
+    return true;
+  }
+  createDOM() {
+    return document.createElement("mark");
+  }
+}
+class NoteNode extends ElementNode {
+  $config() {
+    return this.config("note", { extends: ElementNode });
+  }
+}
+class SmileyNode extends DecoratorNode<null> {
+  $config() {
+    return this.config("smiley", { extends: DecoratorNode });
+  }
+  isInline() {
+    return true;
+  }
+}
+class VideoNode extends DecoratorNode<null> {
+  $config() {
+    return this.config("video", { extends: DecoratorNode });
+  }
+  isInline() {
+    return false;
+  }
+}
+/** Nodes that an app may add: in a line and around one, of a line and between them, with an end and without. */
+export const additions: RichTextAddition[] = [
+  {
+    node: MentionNode,
+    $read(element) {
+      const person = element.dataset.person;
+      if (!person) return null;
+      const node = $create(MentionNode).setTextContent(element.textContent ?? "");
+      node.__person = person;
+      return node;
+    },
+    $write: (node) => ({
+      tag: "span",
+      attributes: { "data-person": (node as MentionNode).__person },
+      text: node.getTextContent(),
+    }),
+  },
+  {
+    node: MarkNode,
+    $read: (element) => (element.localName === "mark" ? $create(MarkNode) : null),
+    $write: () => ({ tag: "mark" }),
+  },
+  {
+    node: VideoNode,
+    $read: (element) => (element.localName === "video" ? $create(VideoNode) : null),
+    $write: () => ({ tag: "video" }),
+  },
+  {
+    node: NoteNode,
+    $read: (element) => (element.localName === "aside" ? $create(NoteNode) : null),
+    $write: () => ({ tag: "aside" }),
+  },
+  {
+    node: SmileyNode,
+    $read: (element) => (element.className === "smiley" ? $create(SmileyNode) : null),
+    $write: () => ({ tag: "img", attributes: { class: "smiley" } }),
+  },
+];
 
 interface Options {
   features?: readonly RichTextFeature[];

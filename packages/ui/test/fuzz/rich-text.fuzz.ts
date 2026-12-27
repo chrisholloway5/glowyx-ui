@@ -44,6 +44,7 @@ import { $paste } from "../../src/lib/rich-text-paste.js";
 import { $keepPlace, $putPlace } from "../../src/lib/rich-text-place.js";
 import { $appendBlocks, $readHtml, $readJson } from "../../src/lib/rich-text-read.js";
 import { registerUndo } from "../../src/lib/rich-text-undo.js";
+import { additions, through } from "../rich-text.js";
 import { holds, reads, textOf } from "./fuzz.js";
 
 const tags =
@@ -56,8 +57,24 @@ const html = [
   '<img src="https://example.com/a.png" alt="A">',
   '<img src=x onerror="alert(1)">',
   '<img src="data:text/html,x">',
+  '<img src="cid:1" alt="\u{1f600}">',
+  '<img name="body">',
+  '<a href="\u00a0javascript:alert(1)">',
+  '<a href="help/a:b?c:d">',
+  "<form>",
+  '<form name="body">',
+  "</form>",
+  '<input name="childNodes">',
+  '<button id="closest">',
+  '<input name="getAttribute">',
+  "<select><option>",
+  "<textarea>",
+  "<details><summary>",
+  "<video>",
   '<span style="font-weight:700">',
   '<p style="mso-list:l0 level2 lfo1">',
+  '<p style="mso-list:l0 level0 lfo1">',
+  '<p style="mso-list:l0 level5 lfo1">',
   '<span style="mso-list:Ignore">1.</span>',
   '<ol start="7">',
   '<pre><code class="language-ts">',
@@ -78,6 +95,20 @@ const html = [
   "a",
   "b c",
   "é",
+  "\u{1f600}",
+  "\ud83d",
+  "\u200b",
+  "\u202e",
+  "\r",
+];
+/** Those of nodes that an app adds. */
+const added = [
+  ...html,
+  ...["mark", "aside", "video"].flatMap((tag) => [`<${tag}>`, `<${tag}>`, `</${tag}>`]),
+  '<span data-person="1">',
+  '<span data-person="&quot;&gt;">',
+  "</span>",
+  '<img class="smiley">',
 ];
 const everything = new Set<RichTextFeature>(richTextFeatures);
 const discrete = { discrete: true } as const;
@@ -119,7 +150,7 @@ function expectSound(editor: LexicalEditor, allowed: ReadonlySet<RichTextFeature
     );
     for (const { name, value } of element.attributes) {
       expect(["href", "target", "rel", "src", "alt", "start", "class"]).toContain(name);
-      if (name === "href") expect(value).toMatch(/^(https?|mailto|tel):|^[^:]*$/);
+      if (name === "href") expect(value).toMatch(/^(https?|mailto|tel):|^[^:/?#]*([/?#]|$)/);
       if (name === "src") expect(value).toMatch(/^(https?|blob|data):|^[^:]*$/);
       if (name === "class") expect(value).toMatch(/^language-[\w+#.-]+$/);
     }
@@ -162,6 +193,18 @@ holds(
     const json = editor.read($writeJson);
     if (!json) return;
     expect(written(editorOf(json, everything, true))).toBe(written(editor));
+  },
+  { runs: 200, limit: 3000 },
+);
+
+holds(
+  "a rich text goes out as it comes in, with nodes that an app adds",
+  [textOf(added)],
+  (text) => {
+    const out = through(text, { additions });
+    expect(through(out, { additions })).toBe(out);
+    const letters = (html: string) => plainText(html, "html").replace(/\s/g, "");
+    expect(letters(out)).toBe(letters(through(text)));
   },
   { runs: 200, limit: 3000 },
 );
