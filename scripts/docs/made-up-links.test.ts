@@ -42,6 +42,16 @@ describe("addressesIn", () => {
     expect(fits(path, "/goods/mug")).toBe(false);
   });
 
+  it("takes any value where a data file leaves a place for one", () => {
+    const code =
+      'const ways = { pay: "/orders/{number}/pay", problem: "/orders/{number}/problem?what=broken" };';
+    expect(fits(code, "/orders/5306/pay")).toBe(true);
+    expect(fits(code, "/orders/5306/problem?what=broken")).toBe(true);
+    expect(fits(code, "/orders/5306/problem?what=missing")).toBe(false);
+    expect(fits(code, "/orders/5306")).toBe(false);
+    expect(fits(code, "/orders//pay")).toBe(false);
+  });
+
   it("finds the parts of a page that some code names", () => {
     // biome-ignore lint/suspicious/noTemplateCurlyInString: the code of a template
     const code = '<a href="#prices">Prices</a>; <a href={`#${id}`}>';

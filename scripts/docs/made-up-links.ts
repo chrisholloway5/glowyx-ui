@@ -15,6 +15,7 @@ const more = (page: string) => (page.includes("\\?") ? "(?:&[^#]*)?" : "(?:\\?[^
  * The addresses in some code, as patterns: `/shop/${page}` is every address under /shop/, and
  * `${pages[sign]}/${id}` every one under an address that the code names elsewhere. `${path}${slug}` has no
  * slash of its own, so there it is every one under an address that ends in one, such as "/goods/".
+ * `"/orders/{number}/pay"` in a data file is such an address too: the section puts the number in.
  */
 export function addressesIn(code: string): RegExp[] {
   const plain = [...code.matchAll(/"((?:#|\/(?!\/))[^"\n]*)"/g)].map(([, address = ""]) => address);
@@ -29,7 +30,7 @@ export function addressesIn(code: string): RegExp[] {
   const isPut = /`\$\{[^}`]*\}\$\{/.test(code);
   const under = isPut ? plain.filter((address) => /^\/[^?#]+\/$/.test(address)) : [];
   return [
-    ...plain.map((address) => [address]),
+    ...plain.map((address) => address.split(/\{\w+\}/)),
     ...made,
     ...under.map((address) => [address, ""]),
   ].map((parts) => {
