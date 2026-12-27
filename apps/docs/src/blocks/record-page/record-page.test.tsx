@@ -11,6 +11,7 @@ import { sampleFound, sampleNote, sampleServer } from "./record-page-sample";
 const { labels } = data;
 const sample = (sampleFound() as { record: data.Machine }).record;
 const never = () => new Promise<never>(() => {});
+const { signal } = new AbortController();
 
 afterEach(() => {
   cleanup();
@@ -364,6 +365,59 @@ describe("changing its facts", () => {
         sample.version + 5,
       ),
     );
+  });
+
+  it("tells people of a change that came with the answer to another group", async () => {
+    const own = server();
+    let answer = () => {};
+    own.save.mockImplementationOnce(async (_id, facts) => {
+      await new Promise<void>((done) => {
+        answer = done;
+      });
+      // Somebody else has changed the contract meanwhile, which takes nothing from this group.
+      own.change({ ...facts, contract: "NC-3000" });
+      return {
+        ...((await own.open("C-14", { signal })) as { record: data.Machine }),
+        isSaved: true,
+      };
+    });
+    await draw({ server: own });
+    await press(labels.changeGroup("Machine"));
+    const machine = screen.getByRole("region", { name: "Machine" });
+    await userEvent.type(within(machine).getByLabelText("Maker"), "!");
+    await press(labels.changeGroup("Service contract"));
+    await change("Contract", "NC-2292");
+    await userEvent.click(within(machine).getByRole("button", { name: labels.save }));
+    await userEvent.click(within(contract()).getByRole("button", { name: labels.save }));
+    await act(async () => answer());
+    expect(await screen.findByText(labels.taken)).toBeTruthy();
+    expect(screen.getByText(labels.takenNow("NC-3000"))).toBeTruthy();
+    expect(own.save).toHaveBeenCalledTimes(1);
+    await userEvent.click(within(contract()).getByRole("button", { name: labels.save }));
+    await waitFor(() =>
+      expect(own.save).toHaveBeenLastCalledWith(
+        "C-14",
+        { contract: "NC-2292" },
+        sample.version + 5,
+      ),
+    );
+  });
+
+  it("blames nobody else for a change of one’s own whose answer was lost", async () => {
+    const own = server();
+    await draw({ server: own });
+    await press(labels.changeGroup("Service contract"));
+    await change("Contract", "NC-2292");
+    own.save.mockImplementationOnce(async (_id, facts) => {
+      own.change(facts);
+      throw new TypeError("Failed to fetch");
+    });
+    await press(labels.save);
+    expect(await screen.findByText(labels.notSaved)).toBeTruthy();
+    await press(labels.save);
+    await waitFor(() => expect(within(contract()).queryByLabelText("Contract")).toBeNull());
+    expect(within(contract()).getByText("NC-2292")).toBeTruthy();
+    expect(screen.queryByText(labels.taken)).toBeNull();
   });
 
   it("counts nothing as changed that nobody has touched", async () => {

@@ -194,14 +194,14 @@ function OneRecord({
 
   /** One after the other, each with the version that the one before it has made. */
   const line = useRef<Promise<unknown>>(Promise.resolve());
-  const latest = useRef(0);
+  const latest = useRef<Machine>(undefined);
   function inTurn<T>(run: () => Promise<T>): Promise<T> {
     const own = line.current.catch(() => {}).then(run);
     line.current = own;
     return own;
   }
   const keep = (next: Machine) => {
-    latest.current = Math.max(latest.current, next.version);
+    if (next.version >= (latest.current?.version ?? 0)) latest.current = next;
     setChanged({ record: next });
     setRevision((last) => last + 1);
   };
@@ -210,15 +210,24 @@ function OneRecord({
   async function saveFacts(before: Machine, change: Partial<Facts>): Promise<Facts | null> {
     const { save } = server;
     if (!save) return null;
+    const ids = Object.keys(change) as (keyof Facts)[];
     try {
       const answer = heard(
-        await inTurn(() =>
-          inTime(save(recordId, change, Math.max(before.version, latest.current))),
-        ),
+        await inTurn(async () => {
+          const last = latest.current;
+          const now = last && last.version > before.version ? last : before;
+          // The answer to the one before it may have brought what somebody else has written. Your server
+          // would take it for seen by its version, and nobody has seen it yet.
+          const isNews = ids.some((id) => ![before.facts[id], change[id]].includes(now.facts[id]));
+          if (isNews) return { record: now, isSaved: false };
+          return inTime(save(recordId, change, now.version));
+        }),
         labels.refused,
       );
       keep(answer.record);
-      return answer.isSaved ? null : answer.record.facts;
+      const { facts } = answer.record;
+      // It is there already when an earlier try has saved it and only the answer was lost.
+      return answer.isSaved || ids.every((id) => facts[id] === change[id]) ? null : facts;
     } catch (error) {
       throw new Error(ownWords(error) ?? labels.notSaved, { cause: error });
     }
