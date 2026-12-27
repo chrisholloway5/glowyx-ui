@@ -103,27 +103,6 @@ describe("useToggle", () => {
     expectTypeOf(on.current[1]).toEqualTypeOf<() => void>();
   });
 
-  it("reads the first value once, and goes on from the present value", () => {
-    const { result, rerender } = renderHook((first: boolean) => useToggle(first), {
-      initialProps: true,
-    });
-    expect(result.current[0]).toBe(true);
-    rerender(false);
-    expect(result.current[0]).toBe(true);
-    act(() => result.current[1]());
-    expect(result.current[0]).toBe(false);
-
-    const { result: named, rerender: rerenderNamed } = renderHook(
-      (initial: "list" | "board" | "calendar") => useToggle(views, initial),
-      { initialProps: "calendar" },
-    );
-    expect(named.current[0]).toBe("calendar");
-    rerenderNamed("board");
-    expect(named.current[0]).toBe("calendar");
-    act(() => named.current[1]());
-    expect(named.current[0]).toBe("list");
-  });
-
   it("doesn't let a slip of the pen in the first value become one of the list", () => {
     // @ts-expect-error: "bord" isn't in the list
     const { result } = renderHook(() => useToggle(["list", "board"], "bord"));

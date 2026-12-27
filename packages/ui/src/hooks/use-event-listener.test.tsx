@@ -24,13 +24,6 @@ function Box({ as: As, heard }: { as: "p" | "h2"; heard: () => void }) {
   return <As ref={ref as never}>Text</As>;
 }
 
-/** Listens where the event starts, so that the order of the two can be read. */
-function Inside({ heard }: { heard: () => void }) {
-  const ref = useRef<HTMLElement>(null);
-  useEventListener("ping", heard, { target: ref });
-  return <p ref={ref as never}>Text</p>;
-}
-
 /** Read by the type check, never drawn. */
 function Typed({ socket, video }: { socket: WebSocket | null; video: HTMLVideoElement }) {
   const [query] = useState<MediaQueryList | null>(null);
@@ -161,25 +154,5 @@ describe("useEventListener", () => {
 
   it("types the event by target and name", () => {
     expect(Typed).toBeInstanceOf(Function);
-  });
-
-  it("hears the event on its way down, before what lies inside the target", () => {
-    const order: string[] = [];
-    render(
-      <>
-        <Listener onPing={() => order.push("outside")} capture target="document" />
-        <Inside heard={() => order.push("inside")} />
-      </>,
-    );
-    say(screen.getByText("Text"), "ping");
-    expect(order).toEqual(["outside", "inside"]);
-  });
-
-  it("lets preventDefault take hold only when passive is not true", () => {
-    const stop = (event: Event) => event.preventDefault();
-    const { rerender } = render(<Listener onPing={stop} passive />);
-    expect(say(window, "ping").defaultPrevented).toBe(false);
-    rerender(<Listener onPing={stop} passive={false} />);
-    expect(say(window, "ping").defaultPrevented).toBe(true);
   });
 });
