@@ -25,9 +25,17 @@ export interface FromServerOptions {
 const inCapitals = (id: string) =>
   id.replace(/(?:^|-)([a-z0-9])/g, (_, letter: string) => letter.toUpperCase());
 
-async function bundle(id: string, code: string, server: boolean): Promise<string> {
+async function bundle(
+  id: string,
+  code: string,
+  server: boolean,
+  given: string | undefined,
+): Promise<string> {
   const entry = "\0entry";
   const file = join(repo, "apps", "docs", "src", "blocks", id, `${id}.tsx`);
+  const own = given
+    ? `import { props as given } from ${JSON.stringify(join(import.meta.dirname, given))};`
+    : "const given = {};";
   const base = shared();
   const result = await build({
     ...base,
@@ -39,7 +47,7 @@ async function bundle(id: string, code: string, server: boolean): Promise<string
         resolveId: (name) => (name === entry ? name : undefined),
         load: (name) =>
           name === entry
-            ? `import { ${inCapitals(id)} as Block } from ${JSON.stringify(file)};\n${code}`
+            ? `import { ${inCapitals(id)} as Block } from ${JSON.stringify(file)};\n${own}\n${code}`
             : undefined,
       },
     ],
@@ -59,13 +67,14 @@ async function bundle(id: string, code: string, server: boolean): Promise<string
   return output?.output[0].code ?? "";
 }
 
-async function buildBlock(id: string): Promise<Built> {
+async function buildBlock(id: string, given: string | undefined): Promise<Built> {
   const server = await bundle(
     id,
     `import { createElement } from "react";
 import { renderToString } from "react-dom/server";
-export const html = (props) => renderToString(createElement(Block, props));`,
+export const html = (props) => renderToString(createElement(Block, { ...given, ...props }));`,
     true,
+    given,
   );
   const module = { exports: {} as Pick<Built, "html"> };
   new Function("module", "exports", "require", server)(
@@ -80,10 +89,11 @@ import { hydrateRoot } from "react-dom/client";
 const root = document.getElementById("root");
 function Hydrated() {
   useEffect(() => { document.documentElement.dataset.hydrated = ""; }, []);
-  return createElement(Block, JSON.parse(root.dataset.props));
+  return createElement(Block, { ...given, ...JSON.parse(root.dataset.props) });
 }
 hydrateRoot(root, createElement(Hydrated));`,
     false,
+    given,
   );
   return { html: module.exports.html, script };
 }
@@ -94,12 +104,13 @@ const attribute = (value: object) =>
 /**
  * A block as a server sends it, with the stylesheet that `openPiece` has, and React taking it over later or
  * never: for what people see until then. `openPiece` draws a block in the browser alone. Call it once at
- * the top of a spec file.
+ * the top of a spec file. `given` is a file beside the spec whose `props` the block gets as well: those that no
+ * JSON can hold, such as functions.
  */
-export function blockFromServer(id: string) {
+export function blockFromServer(id: string, given?: string) {
   let built: Built;
   test.beforeAll(async () => {
-    built = await buildBlock(id);
+    built = await buildBlock(id, given);
   });
 
   /** Opens it. `html[data-hydrated]` says when React has taken over. */
