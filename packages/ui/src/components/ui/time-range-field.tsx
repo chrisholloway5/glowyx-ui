@@ -505,7 +505,9 @@ export const TimeRangeField = forwardRef<HTMLDivElement, TimeRangeFieldProps>(
     });
     // The part that was left tells of its last digit only after the next render.
     const [left, setLeft] = useState<readonly TimeRangeSide[]>([]);
-    useEffect(() => {
+    // Before anything else happens: on a phone the click that sends the form comes right behind the blur, and
+    // React 18 would draw what an ordinary effect does only after it.
+    useIsomorphicLayoutEffect(() => {
       if (left.length > 0) complete(left);
     }, [left, complete]);
 
