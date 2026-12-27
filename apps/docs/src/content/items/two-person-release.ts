@@ -87,7 +87,16 @@ export default {
       text: "Give the new state once your server has it. Until then the box says what was done. One change at a time: give another id and it begins anew.",
     },
   ],
-  props: [{ component: "TwoPersonRelease", rows: ownProps, inherits: renderNote("section") }],
+  props: [
+    {
+      component: "TwoPersonRelease",
+      rows: ownProps,
+      inherits: {
+        ...renderNote("div"),
+        text: "Also takes any section attribute. More on render in",
+      },
+    },
+  ],
   variants: {
     axes: {
       state: ["waiting", "released", "refused", "withdrawn", "expired"],

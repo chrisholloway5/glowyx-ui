@@ -2,8 +2,8 @@
 
 import { cn } from "cn";
 import {
-  type ComponentPropsWithoutRef,
   cloneElement,
+  type ForwardedRef,
   forwardRef,
   isValidElement,
   type KeyboardEvent,
@@ -17,6 +17,7 @@ import {
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useAsyncAction } from "../../hooks/use-async-action.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
+import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { Button } from "./button.js";
 import { ChoiceChip, ChoiceChips } from "./choice-chips.js";
 import { Textarea } from "./textarea.js";
@@ -129,10 +130,7 @@ export interface DecisionBoxOwnProps {
   labels?: Partial<DecisionBoxLabels> | undefined;
 }
 
-export type DecisionBoxProps = Omit<
-  ComponentPropsWithoutRef<"div">,
-  keyof DecisionBoxOwnProps | "children"
-> &
+export type DecisionBoxProps = Omit<PartProps<"div">, keyof DecisionBoxOwnProps | "children"> &
   DecisionBoxOwnProps;
 
 /** The id of what a picker gave: the text itself, or the item's. */
@@ -306,209 +304,216 @@ const Box = forwardRef<HTMLDivElement, DecisionBoxProps>(function Box(
   const showNote = noteOpen || showPanel;
   const state = done !== null ? "decided" : busy ? "sending" : blocked ? "blocked" : "open";
 
-  return (
-    // biome-ignore lint/a11y/useSemanticElements: a fieldset's legend would be drawn
-    <div
-      ref={ref}
-      role="group"
-      aria-label={words.group(subject)}
-      data-slot="decision-box"
-      data-state={state}
-      data-asking={asking ?? undefined}
-      className={cn("flex w-full min-w-0 flex-col gap-3 wrap-anywhere", className)}
-      {...props}
-    >
-      {done !== null ? (
-        <p
-          ref={receipt}
-          tabIndex={-1}
-          data-slot="decision-box-receipt"
-          data-decision={done}
-          className="rounded-sm text-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
-        >
-          <bdi>{words.decided(done, subject)}</bdi>
-        </p>
-      ) : (
+  return usePart(
+    "div",
+    "decision-box",
+    "flex w-full min-w-0 flex-col gap-3 wrap-anywhere",
+    {
+      className,
+      ...props,
+      children: (
         <>
-          <div
-            data-slot="decision-box-buttons"
-            className={cn(
-              "flex min-w-0 gap-2",
-              layout === "stack" ? "flex-col" : "flex-wrap items-center",
-            )}
-          >
-            {decisions.map((decision) => (
-              <Button
-                key={decision}
-                {...button}
-                data-decision={decision}
-                variant={decision === "yes" ? "default" : "outline"}
-                loading={busy && sent === decision && asking === null}
-                aria-label={words.action(words[decision], subject)}
-                aria-describedby={described}
-                aria-expanded={reasonNeeded.includes(decision) ? asking === decision : undefined}
-                aria-controls={asking === decision ? `${id}panel` : undefined}
-                onClick={(event) => press(decision, event.currentTarget)}
-              >
-                {words[decision]}
-              </Button>
-            ))}
-            {canHandOver && (
-              <Button
-                {...button}
-                data-decision="hand"
-                variant="ghost"
-                aria-label={words.action(words.handOver, subject)}
-                aria-describedby={described}
-                aria-expanded={asking === "hand"}
-                aria-controls={asking === "hand" ? `${id}panel` : undefined}
-                onClick={(event) => {
-                  if (!rests) open("hand", event.currentTarget);
-                }}
-              >
-                {words.handOver}
-              </Button>
-            )}
-            {!showNote && !blocked && (
-              <Button
-                size={size}
-                variant="link"
-                disabled={busy}
-                focusableWhenDisabled
-                className={cn("h-auto min-h-6 px-1", layout === "stack" && "w-full")}
-                onClick={() => setNoteOpen(true)}
-              >
-                {words.addNote}
-              </Button>
-            )}
-          </div>
-          {described && (
+          {done !== null ? (
             <p
-              id={whyId}
-              data-slot="decision-box-why"
-              className="min-w-0 text-muted-foreground text-sm"
+              ref={receipt}
+              tabIndex={-1}
+              data-slot="decision-box-receipt"
+              data-decision={done}
+              className="rounded-sm text-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
             >
-              {disabledReason}
+              <bdi>{words.decided(done, subject)}</bdi>
             </p>
-          )}
-          {showNote && !blocked && (
-            // biome-ignore lint/a11y/noStaticElementInteractions: it only hears the keys of the fields
-            <div
-              ref={panel}
-              id={`${id}panel`}
-              data-slot="decision-box-panel"
-              className="flex min-w-0 flex-col gap-2"
-              onKeyDown={showPanel ? onEscape : undefined}
-            >
-              {asking === "hand" && isValidElement(people) && (
-                <div data-slot="decision-box-first" className="flex min-w-0 flex-col gap-1.5">
-                  <span id={`${id}person`} data-slot="decision-box-label" className="text-sm">
-                    {words.person}
-                  </span>
-                  {/* biome-ignore lint/a11y/useSemanticElements: the control is the app's */}
-                  <div
-                    role="group"
-                    aria-labelledby={`${id}person`}
-                    aria-describedby={missing ? errorId : undefined}
-                    className="min-w-0"
-                  >
-                    {cloneElement(people as ReactElement<Record<string, unknown>>, {
-                      onValueChange: (value: unknown, ...rest: unknown[]) => {
-                        (
-                          (people as ReactElement<Record<string, unknown>>).props.onValueChange as
-                            | ((...args: unknown[]) => void)
-                            | undefined
-                        )?.(value, ...rest);
-                        setPerson(idOf(value));
-                        setMissing(false);
-                      },
-                    })}
-                  </div>
-                </div>
-              )}
-              {asksReason && reasons && reasons.length > 0 && (
-                <div data-slot="decision-box-first" className="min-w-0">
-                  <ChoiceChips
-                    aria-label={words.readyReasons}
-                    aria-describedby={missing ? errorId : undefined}
-                    size="sm"
-                    value={reason}
-                    readOnly={busy}
-                    onValueChange={(next) => {
-                      setReason(next);
-                      setMissing(false);
-                    }}
-                  >
-                    {reasons.map((each) => (
-                      <ChoiceChip key={each.id} value={each.id}>
-                        {each.label}
-                      </ChoiceChip>
-                    ))}
-                  </ChoiceChips>
-                </div>
-              )}
+          ) : (
+            <>
               <div
-                data-slot={
-                  asksReason && !reasons?.length ? "decision-box-first" : "decision-box-field"
-                }
-                className="flex min-w-0 flex-col gap-1.5"
+                data-slot="decision-box-buttons"
+                className={cn(
+                  "flex min-w-0 gap-2",
+                  layout === "stack" ? "flex-col" : "flex-wrap items-center",
+                )}
               >
-                <label htmlFor={noteId} data-slot="decision-box-label" className="text-sm">
-                  {asksReason ? words.reason : words.note}
-                </label>
-                <Textarea
-                  id={noteId}
-                  autoGrow
-                  rows={2}
-                  className="min-h-16"
-                  value={note}
-                  readOnly={busy}
-                  aria-invalid={(missing && asksReason) || undefined}
-                  aria-describedby={missing && asksReason ? errorId : undefined}
-                  onValueChange={(next) => {
-                    setNote(next);
-                    setMissing(false);
-                  }}
-                />
-              </div>
-              {missing && (
-                <p
-                  id={errorId}
-                  data-slot="decision-box-missing"
-                  className="text-destructive text-sm"
-                >
-                  {asking === "hand" ? words.personMissing : words.reasonMissing}
-                </p>
-              )}
-              {showPanel && (
-                <div data-slot="decision-box-confirm" className="flex flex-wrap gap-2">
+                {decisions.map((decision) => (
+                  <Button
+                    key={decision}
+                    {...button}
+                    data-decision={decision}
+                    variant={decision === "yes" ? "default" : "outline"}
+                    loading={busy && sent === decision && asking === null}
+                    aria-label={words.action(words[decision], subject)}
+                    aria-describedby={described}
+                    aria-expanded={
+                      reasonNeeded.includes(decision) ? asking === decision : undefined
+                    }
+                    aria-controls={asking === decision ? `${id}panel` : undefined}
+                    onClick={(event) => press(decision, event.currentTarget)}
+                  >
+                    {words[decision]}
+                  </Button>
+                ))}
+                {canHandOver && (
                   <Button
                     {...button}
-                    data-send=""
-                    loading={busy && sent === asking}
-                    aria-label={words.action(
-                      asking === "hand" ? words.handOver : words[asking as Decision],
-                      `${subject}: ${words.send}`,
-                    )}
-                    onClick={submit}
+                    data-decision="hand"
+                    variant="ghost"
+                    aria-label={words.action(words.handOver, subject)}
+                    aria-describedby={described}
+                    aria-expanded={asking === "hand"}
+                    aria-controls={asking === "hand" ? `${id}panel` : undefined}
+                    onClick={(event) => {
+                      if (!rests) open("hand", event.currentTarget);
+                    }}
                   >
-                    {words.send}
+                    {words.handOver}
                   </Button>
-                  <Button {...button} variant="ghost" data-cancel="" onClick={close}>
-                    {words.cancel}
+                )}
+                {!showNote && !blocked && (
+                  <Button
+                    size={size}
+                    variant="link"
+                    disabled={busy}
+                    focusableWhenDisabled
+                    className={cn("h-auto min-h-6 px-1", layout === "stack" && "w-full")}
+                    onClick={() => setNoteOpen(true)}
+                  >
+                    {words.addNote}
                   </Button>
+                )}
+              </div>
+              {described && (
+                <p
+                  id={whyId}
+                  data-slot="decision-box-why"
+                  className="min-w-0 text-muted-foreground text-sm"
+                >
+                  {disabledReason}
+                </p>
+              )}
+              {showNote && !blocked && (
+                // biome-ignore lint/a11y/noStaticElementInteractions: it only hears the keys of the fields
+                <div
+                  ref={panel}
+                  id={`${id}panel`}
+                  data-slot="decision-box-panel"
+                  className="flex min-w-0 flex-col gap-2"
+                  onKeyDown={showPanel ? onEscape : undefined}
+                >
+                  {asking === "hand" && isValidElement(people) && (
+                    <div data-slot="decision-box-first" className="flex min-w-0 flex-col gap-1.5">
+                      <span id={`${id}person`} data-slot="decision-box-label" className="text-sm">
+                        {words.person}
+                      </span>
+                      {/* biome-ignore lint/a11y/useSemanticElements: the control is the app's */}
+                      <div
+                        role="group"
+                        aria-labelledby={`${id}person`}
+                        aria-describedby={missing ? errorId : undefined}
+                        className="min-w-0"
+                      >
+                        {cloneElement(people as ReactElement<Record<string, unknown>>, {
+                          onValueChange: (value: unknown, ...rest: unknown[]) => {
+                            (
+                              (people as ReactElement<Record<string, unknown>>).props
+                                .onValueChange as ((...args: unknown[]) => void) | undefined
+                            )?.(value, ...rest);
+                            setPerson(idOf(value));
+                            setMissing(false);
+                          },
+                        })}
+                      </div>
+                    </div>
+                  )}
+                  {asksReason && reasons && reasons.length > 0 && (
+                    <div data-slot="decision-box-first" className="min-w-0">
+                      <ChoiceChips
+                        aria-label={words.readyReasons}
+                        aria-describedby={missing ? errorId : undefined}
+                        size="sm"
+                        value={reason}
+                        readOnly={busy}
+                        onValueChange={(next) => {
+                          setReason(next);
+                          setMissing(false);
+                        }}
+                      >
+                        {reasons.map((each) => (
+                          <ChoiceChip key={each.id} value={each.id}>
+                            {each.label}
+                          </ChoiceChip>
+                        ))}
+                      </ChoiceChips>
+                    </div>
+                  )}
+                  <div
+                    data-slot={
+                      asksReason && !reasons?.length ? "decision-box-first" : "decision-box-field"
+                    }
+                    className="flex min-w-0 flex-col gap-1.5"
+                  >
+                    <label htmlFor={noteId} data-slot="decision-box-label" className="text-sm">
+                      {asksReason ? words.reason : words.note}
+                    </label>
+                    <Textarea
+                      id={noteId}
+                      autoGrow
+                      rows={2}
+                      className="min-h-16"
+                      value={note}
+                      readOnly={busy}
+                      aria-invalid={(missing && asksReason) || undefined}
+                      aria-describedby={missing && asksReason ? errorId : undefined}
+                      onValueChange={(next) => {
+                        setNote(next);
+                        setMissing(false);
+                      }}
+                    />
+                  </div>
+                  {missing && (
+                    <p
+                      id={errorId}
+                      data-slot="decision-box-missing"
+                      className="text-destructive text-sm"
+                    >
+                      {asking === "hand" ? words.personMissing : words.reasonMissing}
+                    </p>
+                  )}
+                  {showPanel && (
+                    <div data-slot="decision-box-confirm" className="flex flex-wrap gap-2">
+                      <Button
+                        {...button}
+                        data-send=""
+                        loading={busy && sent === asking}
+                        aria-label={words.action(
+                          asking === "hand" ? words.handOver : words[asking as Decision],
+                          `${subject}: ${words.send}`,
+                        )}
+                        onClick={submit}
+                      >
+                        {words.send}
+                      </Button>
+                      <Button {...button} variant="ghost" data-cancel="" onClick={close}>
+                        {words.cancel}
+                      </Button>
+                    </div>
+                  )}
                 </div>
               )}
-            </div>
+              {action.error !== null && (
+                <p role="alert" data-slot="decision-box-error" className="text-destructive text-sm">
+                  {messageOf(action.error, words.failed)}
+                </p>
+              )}
+            </>
           )}
-          {action.error !== null && (
-            <p role="alert" data-slot="decision-box-error" className="text-destructive text-sm">
-              {messageOf(action.error, words.failed)}
-            </p>
-          )}
+          {region}
         </>
-      )}
-      {region}
-    </div>
+      ),
+    },
+    ref as ForwardedRef<HTMLElement>,
+    {
+      role: "group",
+      "aria-label": words.group(subject),
+      "data-state": state,
+      "data-asking": asking ?? undefined,
+    },
   );
 });
