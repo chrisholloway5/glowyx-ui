@@ -66,12 +66,12 @@ export default {
     {
       id: "stops",
       title: "Stops",
-      text: "A box with `scroll-snap-type` follows the mouse freely, and glides to a stop once it is let go. The browser says which one, so your CSS is all there is to set.",
+      text: "A box with `scroll-snap-type` follows the mouse freely, and glides to a stop once it is let go. The browser says which one, so your CSS is all there is to set. A throw goes as far as it would without stops, but not past one with `scroll-snap-stop: always`.",
     },
     {
       id: "wheel",
       title: "The wheel",
-      text: "With `wheel` a page that is scrolled gets stuck at the box until its end. That suits a board that fills the window, and not a row in the middle of a page. A column inside that scrolls itself keeps the wheel.",
+      text: "With `wheel` a page that is scrolled gets stuck at the box until its end. That suits a board that fills the window, and not a row in the middle of a page. A column inside that scrolls itself keeps the wheel. In a box with stops the wheel moves freely as well, and once it rests the box glides to the next stop that way.",
     },
   ],
   signature:

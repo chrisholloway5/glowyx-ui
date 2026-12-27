@@ -83,3 +83,57 @@ test("leaves the scrollbar to the browser", async ({ page, browserName }) => {
   expect(await left(page)).toBeGreaterThan(100);
   await page.mouse.up();
 });
+
+test("a wheel comes to the next stop, and to no more than it has gone", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page);
+  const box = page.getByTestId("stops");
+  await box.hover({ position: { x: 200, y: 50 } });
+  const roll = async (by: number, times: number) => {
+    for (let time = 0; time < times; time += 1) await page.mouse.wheel(0, by);
+    // The rest before it goes on, and the way there.
+    await page.waitForTimeout(400);
+    return settled(page, "stops");
+  };
+  // One notch, then many small turns of a touchpad, and one that was no more than a touch.
+  expect(await roll(100, 1)).toBe(240);
+  expect(await roll(20, 5)).toBe(480);
+  expect(await roll(4, 2)).toBe(480);
+  expect(await roll(-100, 1)).toBe(240);
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  await expect(box).toHaveCSS("scroll-snap-type", "x mandatory");
+});
+
+test("a throw passes no stop that nothing is to pass", { tag: "@engines" }, async ({ page }) => {
+  await open(page);
+  const box = page.getByTestId("stops");
+  const pull = async (from: number, to: number) => {
+    await box.hover({ position: { x: from, y: 50 } });
+    await page.mouse.down();
+    const { x, y } = (await box.boundingBox()) as { x: number; y: number };
+    await page.mouse.move(x + to, y + 50, { steps: 3 });
+    await page.mouse.up();
+    await page.waitForTimeout(200);
+    return settled(page, "stops");
+  };
+  // From well before the next one, and from just before it.
+  expect(await pull(380, 300)).toBe(240);
+  expect(await pull(380, 170)).toBe(480);
+  expect(await pull(100, 200)).toBe(240);
+});
+
+test("a key pressed in the middle of a drag changes nothing", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page);
+  await page.mouse.move(350, 60);
+  await page.mouse.down();
+  await page.mouse.move(340, 60);
+  await page.mouse.move(254, 60, { steps: 4 });
+  await expect.poll(() => left(page)).toBe(90);
+  await page.keyboard.press("Shift");
+  await page.mouse.move(244, 60);
+  await expect.poll(() => left(page)).toBe(100);
+  await page.mouse.up();
+});

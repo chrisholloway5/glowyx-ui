@@ -81,7 +81,21 @@ beforeEach(() => {
     this.scrollLeft = left;
   };
   Element.prototype.scrollBy = function (this: HTMLElement, by?: ScrollToOptions | number) {
-    if (typeof by === "object") this.scrollTo({ left: this.scrollLeft + (by.left ?? 0) });
+    if (typeof by !== "object" || !by.left) return;
+    const left = this.scrollLeft + by.left;
+    // To none that lies behind.
+    const next =
+      by.left > 0
+        ? Math.floor(this.scrollLeft / stops) + 1
+        : Math.ceil(this.scrollLeft / stops) - 1;
+    const isFree = !stops || this.style.scrollSnapType === "none";
+    this.scrollTo({
+      left: isFree
+        ? left
+        : by.left > 0
+          ? Math.max(left, next * stops)
+          : Math.min(left, next * stops),
+    });
   };
 });
 afterEach(() => {
@@ -226,6 +240,18 @@ describe("useDragScroll", () => {
     expect(row().scrollLeft).toBe(1000);
     rerender(<Row />);
     expect(roll({ deltaY: -100 })).toBe(true);
+  });
+
+  it("stays where it is when an option changes in the middle", () => {
+    const { rerender } = render(<Row />);
+    row().scrollLeft = 300;
+    drag(100);
+    expect(row().scrollLeft).toBe(400);
+    rerender(<Row wheel />);
+    pointer("move", 384);
+    wait(20);
+    expect(row().scrollLeft).toBe(400);
+    expect(row().style.scrollSnapType).toBe("x mandatory");
   });
 
   it("leaves nothing behind when it goes in the middle", () => {
