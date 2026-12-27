@@ -142,7 +142,7 @@ export default {
     {
       id: "its-own-path",
       title: "Its own path",
-      text: "It stands on Lexical, which you install beside glowyx-ui. So it isn't in the main entry, and an app that doesn't use it needs no Lexical: import it from `glowyx-ui/rich-text-editor`.",
+      text: "It stands on Lexical, which you install beside glowyx-ui. So it isn't in the main entry, and an app that doesn't use it needs no Lexical: import it from `glowyx-ui/rich-text-editor`. Lexical adds about 110 KB (gzipped) to a page with an editor.",
     },
     {
       id: "clean-on-the-server",
