@@ -251,8 +251,19 @@ test.describe("getting in", () => {
   });
 
   test("says who is signed in already, and lets them go on", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
     await open(page, "/sign-in", "owner");
-    await page.getByRole("link", { name: "Go on" }).click();
+    await page.evaluate(() => {
+      const data = JSON.parse(localStorage.getItem("sample-database") ?? "");
+      for (const { profile } of data.people)
+        profile.name = "Friederike Schwalbensteig-Oberländerhausen";
+      localStorage.setItem("sample-database", JSON.stringify(data));
+    });
+    await page.reload();
+    const link = page.getByRole("link", { name: "Go on" });
+    // A long name may not push the link out of sight.
+    await expect(link).toBeInViewport({ ratio: 1 });
+    await link.click();
     await isAt(page, "/keys");
   });
 });

@@ -23,9 +23,10 @@ export function StillIn() {
   }, []);
   if (!way) return null;
   return (
-    <p className="absolute inset-x-2 top-1.5 z-10 mx-auto w-fit max-w-full truncate border border-stone-edge bg-stone px-3 py-1 text-sm">
-      Signed in as {way.me.name}.{" "}
-      <a href={way.href} className="font-medium underline underline-offset-4">
+    <p className="absolute inset-x-2 top-1.5 z-10 mx-auto flex w-fit max-w-full gap-1.5 border border-stone-edge bg-stone px-3 py-1 text-sm">
+      {/* A long name gives way, and never the link. */}
+      <span className="truncate">Signed in as {way.me.name}.</span>
+      <a href={way.href} className="flex-none font-medium underline underline-offset-4">
         Go on
       </a>
     </p>
