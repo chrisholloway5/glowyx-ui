@@ -13,6 +13,16 @@ test("counts a disabled button", { tag }, async ({ page }) => {
   await expect(off).toHaveText("false");
 });
 
+test.describe("with a finger", () => {
+  test.use({ hasTouch: true });
+
+  test("isn't there after a tap", { tag }, async ({ page }) => {
+    await open(page);
+    await page.getByTestId("box").tap({ position: { x: 5, y: 5 } });
+    await expect(page.getByTestId("over")).toHaveText("false");
+  });
+});
+
 test("stays true over a child, and is false when the box goes", { tag }, async ({ page }) => {
   await open(page);
   const over = page.getByTestId("over");

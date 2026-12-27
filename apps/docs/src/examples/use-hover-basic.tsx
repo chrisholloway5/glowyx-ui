@@ -19,7 +19,7 @@ function Person({ name, role }: { name: string; role: string }) {
       <button
         ref={ref}
         type="button"
-        className="flex min-h-11 w-full flex-col items-start justify-center rounded-md border border-border px-3 py-2 text-start focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+        className="flex min-h-16 w-full flex-col items-start justify-center rounded-md border border-border px-3 py-2 text-start focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
       >

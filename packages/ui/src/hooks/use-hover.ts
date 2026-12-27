@@ -51,10 +51,13 @@ export function useHover(
         setHovered(next);
         callChange(next);
       };
-      const forget = () => {
-        clearTimeout(timer);
+      const unwatch = () => {
         watcher?.disconnect();
         watcher = undefined;
+      };
+      const forget = () => {
+        clearTimeout(timer);
+        unwatch();
         inside = false;
         tell(false);
       };
@@ -62,14 +65,16 @@ export function useHover(
         if (next === inside) return;
         inside = next;
         clearTimeout(timer);
+        if (next) watch();
+        else unwatch();
         const wait = next ? delays.current.openDelay : delays.current.closeDelay;
         if (next === told) return;
         if (wait > 0) timer = setTimeout(() => tell(next), wait);
         else tell(next);
       };
-      // No event comes when the element vanishes from under the pointer.
+      // No event comes when the element vanishes from under the pointer. Watched only that long: a
+      // page can have hundreds of these.
       const watch = () => {
-        if (watcher) return;
         watcher = new MutationObserver(() => {
           if (!element.isConnected) forget();
         });
@@ -81,9 +86,7 @@ export function useHover(
       };
 
       const over = (event: Event) => {
-        if ((event as PointerEvent).pointerType === "touch") return;
-        watch();
-        go(true);
+        if ((event as PointerEvent).pointerType !== "touch") go(true);
       };
       const out = (event: Event) => {
         if ((event as PointerEvent).pointerType !== "touch") go(false);

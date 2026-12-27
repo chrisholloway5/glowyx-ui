@@ -7,8 +7,9 @@ export default function UseHoverIntent() {
   const ref = useRef<HTMLDivElement>(null);
   // A pointer on its way elsewhere is gone before 400 ms. A short slip off the card is forgiven.
   const hovered = useHover(ref, { openDelay: 400, closeDelay: 200 });
-  const [focused, setFocused] = useState(false);
-  const open = hovered || focused;
+  // The press is for fingers and keys, which don't hover.
+  const [pressed, setPressed] = useState(false);
+  const open = hovered || pressed;
 
   return (
     <div
@@ -19,8 +20,7 @@ export default function UseHoverIntent() {
         type="button"
         aria-expanded={open}
         className="min-h-6 self-start rounded-sm font-medium underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
-        onFocus={() => setFocused(true)}
-        onBlur={() => setFocused(false)}
+        onClick={() => setPressed(!pressed)}
       >
         Autumn release
       </button>

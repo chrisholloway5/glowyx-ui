@@ -94,6 +94,47 @@ describe("useHover", () => {
     expect(change.mock.calls).toEqual([[true], [false]]);
   });
 
+  it("leaves a wait that has begun alone when the delay changes, and takes the new one after it", () => {
+    const view = draw(<Box openDelay={200} />);
+    enter();
+    wait(100);
+    view.rerender(<Box openDelay={900} />);
+    wait(100);
+    expect(answer()).toBe("true");
+    leave();
+    enter();
+    wait(899);
+    expect(answer()).toBe("false");
+    wait(1);
+    expect(answer()).toBe("true");
+  });
+
+  it("isn't ended by a finger that comes and goes beside a resting mouse", () => {
+    draw();
+    enter();
+    enter("touch");
+    leave("touch");
+    expect(answer()).toBe("true");
+  });
+
+  it("watches the page only while the pointer is there", () => {
+    const begin = vi.spyOn(MutationObserver.prototype, "observe");
+    const end = vi.spyOn(MutationObserver.prototype, "disconnect");
+    draw(<Box openDelay={200} />);
+    enter();
+    expect(begin).toHaveBeenCalled();
+    expect(end).not.toHaveBeenCalled();
+    // A short visit, before the answer has turned.
+    leave();
+    expect(end).toHaveBeenCalledTimes(1);
+    enter();
+    wait(200);
+    leave();
+    expect(end).toHaveBeenCalledTimes(2);
+    begin.mockRestore();
+    end.mockRestore();
+  });
+
   it("turns false when the element goes", () => {
     const view = draw();
     enter();

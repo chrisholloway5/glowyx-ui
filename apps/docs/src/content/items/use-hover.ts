@@ -61,7 +61,7 @@ export default {
     {
       id: "focus",
       title: "Focus too",
-      text: "Whatever hover shows, focus has to show as well, and it has to stay while the pointer is over it (WCAG 1.4.13). The examples do both.",
+      text: "Whatever hover shows, focus has to show as well, and it has to stay while the pointer is over it (WCAG 1.4.13). The first example shows it on focus, the second one on a press, which also serves fingers.",
     },
     {
       id: "touch",
