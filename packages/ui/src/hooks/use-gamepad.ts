@@ -22,7 +22,7 @@ export interface GamepadState {
 export interface UseGamepadOptions {
   /** How far a stick may stand off its middle and still count as 0, from 0 to 1. Default `0.15`. */
   deadZone?: number | undefined;
-  /** Called once for each button that goes down. */
+  /** Called once for each button that goes down, not for one that is held since before the component came. */
   onPress?: ((button: number, pad: GamepadState) => void) | undefined;
   /** Called once for each button that comes up, also when its controller goes or the page is hidden. */
   onRelease?: ((button: number, pad: GamepadState) => void) | undefined;
@@ -74,6 +74,16 @@ const samePad = (a: GamepadState, b: GamepadState | undefined) =>
   sameList(a.values, b.values) &&
   sameList(a.axes, b.axes);
 
+/** An error of the app's own is one for the console: the other buttons are told all the same. */
+function call(handler: UseGamepadOptions["onPress"], button: number, pad: GamepadState) {
+  try {
+    handler?.(button, pad);
+  } catch (error) {
+    if (typeof reportError === "function") reportError(error);
+    else console.error(error);
+  }
+}
+
 /**
  * The game controllers: which are there, which buttons are down and where the sticks are. Browsers
  * send no event for a button, so this looks in each frame, but only while a controller is there and
@@ -89,7 +99,7 @@ export function useGamepad({
   const last = useRef(NONE);
   const visible = usePageVisible();
 
-  const take = useStableCallback((next: readonly GamepadState[]) => {
+  const take = useStableCallback((next: readonly GamepadState[], isHeld = false) => {
     const before = last.current;
     if (next.length === before.length && next.every((pad, at) => samePad(pad, before[at]))) return;
     last.current = next;
@@ -97,17 +107,20 @@ export function useGamepad({
     for (const old of before) {
       const pad = next.find(isOne(old));
       old.buttons.forEach((isDown, button) => {
-        if (isDown && !pad?.buttons[button]) onRelease?.(button, pad ?? old);
+        if (isDown && !pad?.buttons[button]) call(onRelease, button, pad ?? old);
       });
     }
     for (const pad of next) {
       const old = before.find(isOne(pad));
       pad.buttons.forEach((isDown, button) => {
-        if (isDown && !old?.buttons[button]) onPress?.(button, pad);
+        if (isDown && !old?.buttons[button] && !isHeld) call(onPress, button, pad);
       });
     }
   });
   const look = useStableCallback(() => take(readPads(deadZone)));
+  // What is held down when the component comes was pressed for something else, such as the button that
+  // opened it.
+  const begin = useStableCallback(() => take(readPads(deadZone), last.current === NONE));
 
   useFrame(look, visible && pads.length > 0);
 
@@ -125,14 +138,14 @@ export function useGamepad({
       return;
     }
     // One that is there already sends no event.
-    look();
+    begin();
     window.addEventListener("gamepadconnected", look);
     window.addEventListener("gamepaddisconnected", look);
     return () => {
       window.removeEventListener("gamepadconnected", look);
       window.removeEventListener("gamepaddisconnected", look);
     };
-  }, [visible, look, take]);
+  }, [visible, begin, look, take]);
 
   return { pads };
 }

@@ -151,6 +151,51 @@ describe("useGamepad", () => {
     expect(onPress).toHaveBeenCalledTimes(2);
   });
 
+  it("takes a button that is held since before for no press, when a component comes", () => {
+    show(pad({ buttons: [true, false] }));
+    const [onPress, onRelease] = [vi.fn(), vi.fn()];
+    const hook = start({ onPress, onRelease });
+    expect(hook.pads[0]?.buttons).toEqual([true, false]);
+    read();
+    expect(onPress).not.toHaveBeenCalled();
+
+    show(pad({ buttons: [false, false] }));
+    read();
+    expect(onRelease).toHaveBeenCalledTimes(1);
+    show(pad({ buttons: [true, false] }));
+    read();
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it("tells the other buttons too when the handler throws at the first", () => {
+    const reported = vi.fn();
+    vi.stubGlobal("reportError", reported);
+    const onPress = vi.fn((button: number) => {
+      if (button === 0) throw new Error("The app is wrong.");
+    });
+    start({ onPress });
+    show(pad({ buttons: [true, true] }));
+    connect();
+    expect(onPress.mock.calls.map(([button]) => button)).toEqual([0, 1]);
+    expect(reported).toHaveBeenCalledOnce();
+    vi.unstubAllGlobals();
+  });
+
+  it("keeps the page when onRelease throws as the page is hidden", () => {
+    const reported = vi.fn();
+    vi.stubGlobal("reportError", reported);
+    const wrong = () => {
+      throw new Error("The app is wrong.");
+    };
+    const hook = start({ onRelease: wrong });
+    show(pad({ buttons: [true] }));
+    connect();
+    hide();
+    expect(hook.pads[0]?.buttons).toEqual([false]);
+    expect(reported).toHaveBeenCalledOnce();
+    vi.unstubAllGlobals();
+  });
+
   it("renders nothing while nothing moves", () => {
     const hook = start();
     show(pad({ buttons: [true] }));
@@ -265,6 +310,8 @@ describe("useGamepad", () => {
   });
 
   it("goes on after a handler that throws, and doesn't hide the error", () => {
+    const reported = vi.fn();
+    vi.stubGlobal("reportError", reported);
     const onPress = vi.fn(() => {
       throw new Error("The app is wrong.");
     });
@@ -272,14 +319,14 @@ describe("useGamepad", () => {
     show(pad({ buttons: [false] }));
     connect();
     show(pad({ buttons: [true] }));
-    frame();
-    expect(frame).toThrow("The app is wrong.");
-    frame();
+    read();
+    expect(reported).toHaveBeenCalledExactlyOnceWith(new Error("The app is wrong."));
     expect(hook.pads[0]?.buttons).toEqual([true]);
     show(pad({ buttons: [false] }));
     read();
     expect(hook.pads[0]?.buttons).toEqual([false]);
     expect(onPress).toHaveBeenCalledTimes(1);
+    vi.unstubAllGlobals();
   });
 
   it("leaves nothing behind when it goes", () => {
