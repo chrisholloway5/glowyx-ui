@@ -305,6 +305,20 @@ describe("useGridClipboard", () => {
     ]);
   });
 
+  it("empties the cells at the end of a short line, and reads texts as you say", () => {
+    const { rerender } = render(<Sheet />);
+    mark(["a", "price"]);
+    pasteText("7\t8\r\n9");
+    expect(values("price", "stock").slice(0, 2)).toEqual([
+      [7, 8],
+      [9, null],
+    ]);
+    const parse = (text: string, { id }: DataColumn<Row>, { name }: Row) => `${id} ${name} ${text}`;
+    rerender(<Sheet options={{ parse }} />);
+    pasteText("much");
+    expect(values("price", "stock")[0]).toEqual(["price Oak much", "stock Oak much"]);
+  });
+
   it("leaves fixed cells alone and counts them, also columns past the side", async () => {
     render(<Sheet editable={({ id }) => id !== "b"} />);
     mark(["a", "id"]);
@@ -342,7 +356,8 @@ describe("useGridClipboard", () => {
   });
 
   it("copies and pastes for a button, and says when the browser refuses", async () => {
-    const user = userEvent.setup();
+    // Brings a clipboard that can be read.
+    userEvent.setup();
     const onMessage = vi.fn();
     render(<Sheet options={{ onMessage }} />);
     mark(["a", "name"], ["a", "price"]);
@@ -355,7 +370,15 @@ describe("useGridClipboard", () => {
     vi.spyOn(navigator.clipboard, "writeText").mockRejectedValue(new Error("No."));
     await act(() => clipboard.copyRange());
     expect(onMessage).toHaveBeenLastCalledWith("The browser didn't allow it to be copied");
-    await user.tab();
+    // Neither does anything with nothing, or on the name of a column.
+    asked.mockClear();
+    onMessage.mockClear();
+    act(() => clipboard.paste(""));
+    act(() => cell(-1, "name").focus());
+    act(() => clipboard.paste("Ash"));
+    await act(() => clipboard.copyRange());
+    expect(asked).not.toHaveBeenCalled();
+    expect(onMessage).not.toHaveBeenCalled();
   });
 });
 
@@ -449,17 +472,67 @@ describe("a large paste", () => {
     const user = userEvent.setup();
     let refuse: (reason: Error) => void = () => {};
     const onAddRows = () => new Promise<void>((_, no) => (refuse = no));
-    render(<Sheet options={{ onAddRows }} />);
+    const onMessage = vi.fn();
+    render(<Sheet options={{ onAddRows, onMessage }} />);
     mark(["d", "name"]);
     pasteText("One\nTwo");
-    await user.click(await screen.findByRole("button", { name: "Add 1 row and paste" }));
+    const yes = await screen.findByRole("button", { name: "Add 1 row and paste" });
+    await user.click(yes);
+    expect(yes).toHaveAttribute("aria-busy", "true");
     await user.click(screen.getByRole("button", { name: "Cancel" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     await act(async () => addTo(1));
     // Nor is a refusal news then.
     await act(async () => refuse(new Error("Too late.")));
     expect(asked).not.toHaveBeenCalled();
-    expect(said()).not.toContain("Too late.");
+    expect(onMessage).not.toHaveBeenCalled();
+  });
+
+  it("offers new rows only where some can be made", async () => {
+    for (const options of [
+      { previewFrom: 1 },
+      { previewFrom: 1, onPasteOverflow: "cut", onAddRows: addTo },
+    ] as const) {
+      const { unmount } = render(<Sheet options={options} />);
+      mark(["d", "name"]);
+      pasteText("One\nTwo");
+      expect(await screen.findByRole("dialog")).toHaveTextContent("past the end");
+      expect(screen.queryByRole("button", { name: /^Add/ })).toBeNull();
+      unmount();
+    }
+  });
+
+  it("leaves nothing behind when the sheet goes", async () => {
+    const [on, off] = [
+      vi.spyOn(document, "addEventListener"),
+      vi.spyOn(document, "removeEventListener"),
+    ];
+    const kinds = ({ mock }: typeof on | typeof off) =>
+      mock.calls.map(([kind]) => kind).filter((kind) => /copy|cut|paste/.test(kind));
+    let refuse: (reason: Error) => void = () => {};
+    const onAddRows = () => new Promise<void>((_, no) => (refuse = no));
+    const onMessage = vi.fn();
+    const options = { onPasteOverflow: "add-rows", onAddRows, onMessage } as const;
+    const { unmount } = render(<Sheet options={options} />);
+    expect(kinds(on)).toHaveLength(6);
+    mark(["d", "name"]);
+    pasteText("One\nTwo");
+    unmount();
+    expect(kinds(off)).toEqual(kinds(on));
+    await act(async () => refuse(new Error("Too late.")));
+    expect(onMessage).not.toHaveBeenCalled();
+  });
+
+  it("waits until all of the new rows are there, and pastes once", async () => {
+    render(<Sheet options={{ onPasteOverflow: "add-rows", onAddRows: () => {} }} />);
+    mark(["d", "name"]);
+    pasteText("One\nTwo\nThree");
+    await act(async () => addTo(1));
+    expect(asked).not.toHaveBeenCalled();
+    await act(async () => addTo(1));
+    expect(rowsNow.map(({ name }) => name)).toEqual(["Oak", "Elm", "Ash", "One", "Two", "Three"]);
+    await act(async () => addTo(1));
+    expect(asked).toHaveBeenCalledTimes(1);
   });
 
   it("gives up when no rows come after your answer, so that it never lands in later ones", async () => {
@@ -501,13 +574,22 @@ describe("a large paste", () => {
       pasteText("One\nTwo\nThree");
     });
     expect(rowsNow.map(({ name }) => name)).toEqual(["Oak", "Elm", "One", "Fir", "Two", "Three"]);
+    // Where there is room none are asked for.
+    await act(async () => void pasteText("Four"));
+    expect(onAddRows).toHaveBeenCalledTimes(1);
     unmount();
-    asked.mockClear();
-    render(<Sheet options={{ onPasteOverflow: "cut" }} />);
-    mark(["d", "name"]);
-    pasteText("One\nTwo");
-    expect(rowsNow.map(({ name }) => name)).toEqual(["Oak", "Elm", "Ash", "One"]);
-    await waitFor(() => expect(said()).toBe("Pasted 1 cell, 1 skipped"));
+    for (const options of [
+      { onPasteOverflow: "cut", onAddRows },
+      { onPasteOverflow: "add-rows" },
+    ] as const) {
+      const { unmount } = render(<Sheet options={options} />);
+      mark(["d", "name"]);
+      pasteText("One\nTwo");
+      expect(rowsNow.map(({ name }) => name)).toEqual(["Oak", "Elm", "Ash", "One"]);
+      await waitFor(() => expect(said()).toBe("Pasted 1 cell, 1 skipped"));
+      unmount();
+    }
+    expect(onAddRows).toHaveBeenCalledTimes(1);
   });
 });
 
@@ -555,14 +637,29 @@ describe("filling", () => {
     expect(send("copy")).toMatchObject({ "text/plain": "€5\r\n€5\r\n" });
   });
 
+  it("keeps a value as it is in cells of its own kind, and counts only those that are filled", async () => {
+    render(
+      <Sheet
+        rows={[row("a", { price: 1e-7 }), row("b"), row("c")]}
+        editable={({ id }: Row) => id !== "a"}
+      />,
+    );
+    mark(["a", "price"], ["c", "price"]);
+    act(() => clipboard.fillRange("down"));
+    expect(values("price")).toEqual([[1e-7], [1e-7], [1e-7]]);
+    await waitFor(() => expect(said()).toBe("Filled 2 cells"));
+  });
+
   it("leaves Ctrl and D or R to the browser in a sheet to read", () => {
     const { rerender } = render(<Sheet readOnly />);
     mark(["b", "price"]);
-    const isLeft = (key: string) =>
-      fireEvent.keyDown(document.activeElement as Element, { key, ctrlKey: true });
+    const isLeft = (key: string, more = {}) =>
+      fireEvent.keyDown(document.activeElement as Element, { key, ctrlKey: true, ...more });
     expect([isLeft("r"), isLeft("d")]).toEqual([true, true]);
     rerender(<Sheet />);
     expect([isLeft("r"), isLeft("d")]).toEqual([false, false]);
+    // With another key they are something else, such as to load all of the page anew.
+    expect([isLeft("R", { shiftKey: true }), isLeft("d", { altKey: true })]).toEqual([true, true]);
   });
 
   it("writes a value of one kind of column into another as a text that is read there", async () => {
@@ -626,6 +723,10 @@ describe("filling", () => {
     [["0049"], ["0049", "0049"], "0049"],
     [["red", "blue"], ["red", "blue"], "blue"],
     [["A 1", "B 2"], ["A 1", "B 2"], "B 2"],
+    [["A 1", "A 2", "A 5"], ["A 1", "A 2"], "A 5"],
+    [["2026-01-01", "2026-02-15"], ["2026-04-01", "2026-05-16"], "2025-11-17"],
+    [["2026-01-01", "2026-01-02", "2026-01-05"], ["2026-01-01", "2026-01-02"], "2026-01-05"],
+    [[["a 1"]], [["a 1"], ["a 1"]], ["a 1"]],
     [[1, "x"], [1, "x"], "x"],
     [[null], [null, null], null],
   ])("goes on from %j with %j, and has %j before it", (values, after, before) => {

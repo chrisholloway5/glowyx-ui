@@ -418,6 +418,7 @@ describe("useGridHistory", () => {
     expect([history.canUndo, history.canRedo]).toEqual([false, false]);
     goTo(0, "name");
     await user.keyboard("Zinc roof{Enter}");
+    expect([history.canUndo, history.canRedo]).toEqual([true, false]);
     act(() => table.setSort([{ column: "name", direction: "ascending" }]));
     expect(names()).toEqual(["Buy screws", "Call the plumber", "Zinc roof"]);
     goTo(0, "due");
@@ -557,6 +558,7 @@ describe("useGridHistory", () => {
     asked.mockReset();
     await user.keyboard("{Control>}z{/Control}");
     expect(names()[0]).toBe("One");
+    expect([history.canUndo, history.canRedo]).toEqual([true, true]);
     await user.keyboard("{Control>}z{/Control}");
     expect(names()[0]).toBe("Paint the door");
   });
