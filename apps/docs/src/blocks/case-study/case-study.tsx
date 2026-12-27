@@ -136,7 +136,7 @@ export function CaseStudy({
           )}
           <SectionTitle
             className={cn(
-              "max-w-[24ch] text-balance tracking-[-0.03em] print:text-3xl",
+              "max-w-[14em] text-balance tracking-[-0.03em] print:text-3xl",
               sizeOf(title),
             )}
           >

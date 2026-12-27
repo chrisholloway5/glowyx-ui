@@ -1,9 +1,10 @@
 import type { PlainDate } from "glowyx-ui";
-import { RssIcon } from "lucide-react";
+import { MailIcon, RssIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { ProductPicture } from "@/components/product-picture";
 import { prices } from "@/content/prices";
-import { newsFeed, pages, site } from "@/content/site";
+import { newsFeed, pages, places, site, storyPages } from "@/content/site";
+import { type Story, stories } from "@/content/stories";
 
 export type ChangeKind = "new" | "better" | "fixed";
 
@@ -20,6 +21,8 @@ export interface Release {
   /** Any element, such as an `img` with its `width`, `height` and `alt`. It is as wide as the text. */
   picture?: ReactNode;
   changes?: Partial<Record<ChangeKind, readonly string[]>>;
+  /** To a page that tells more. Its words say what is there: "Read more" five times would say nothing. */
+  link?: { label: string; href: string };
 }
 
 export interface FollowLink {
@@ -53,23 +56,26 @@ export const labels = {
   earlier: "Earlier releases",
 };
 
-/**
- * Ways to hear of the next one. The feed writes itself from the releases below. If you send news by mail too, a
- * second link leads to where people ask for it.
- */
+/** Ways to hear of the next one. The feed writes itself from the releases below, and the form stands below them. */
 export const follow: readonly FollowLink[] = [
   { label: "Follow by feed", href: newsFeed, icon: <RssIcon /> },
+  { label: "Get it by mail", href: places.byMail, icon: <MailIcon /> },
 ];
+
+/** A release with a page of its own. Its title and its sentence stand in content/stories.ts, and `more` leads there. */
+const story = (id: Story["id"], more: string) => ({
+  id,
+  title: stories[id].title,
+  description: stories[id].description,
+  link: { label: more, href: storyPages[id].href },
+});
 
 /** The newest first. */
 export const releases: readonly Release[] = [
   {
-    id: "one-number",
+    ...story("one-number", "How a new number gets around"),
     date: "2026-12-08",
     version: "3.4",
-    title: "Change the number once",
-    description:
-      "Forty guests more? Say so in one place. The chairs, the glasses and the programmes follow, and each change has a name beside it.",
     picture: <ProductPicture name="change" />,
     changes: {
       new: [
@@ -112,12 +118,9 @@ export const releases: readonly Release[] = [
     },
   },
   {
-    id: "print",
+    ...story("print", "What stands on the sheet"),
     date: "2026-07-15",
     version: "3.2",
-    title: "A page for the door",
-    description:
-      "The whole day prints on one sheet that can be read from two steps away, with the next three jobs on top.",
     notice:
       "The old address for printing stops on October 1. If your own website links to it, take the new one from your settings.",
     changes: {
@@ -141,12 +144,9 @@ export const releases: readonly Release[] = [
     },
   },
   {
-    id: "offline",
+    ...story("offline", "What works without a signal"),
     date: "2026-02-11",
     version: "3.0",
-    title: "Works in the cellar",
-    description:
-      "No signal under the stage? The day is on every phone, and catches up when there is one.",
     changes: {
       new: [
         `The list of the day works without a connection, in ${prices.house.name} and ${prices.town.name}`,

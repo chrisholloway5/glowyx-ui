@@ -61,6 +61,15 @@ it("begins with what the address asks for", async () => {
   expect((screen.getByRole("searchbox") as HTMLInputElement).value).toBe("accents");
 });
 
+it("leads to a page that tells more, also from among what was found", () => {
+  render(<ChangelogPage />);
+  const link = releases[0]?.link;
+  const leads = () => screen.getByRole("link", { name: link?.label }).getAttribute("href");
+  expect(leads()).toBe(link?.href);
+  search("another house");
+  expect(leads()).toBe(link?.href);
+});
+
 it("has the earlier releases in the page, and moves the focus to the first that the button shows", () => {
   render(<ChangelogPage first={3} />);
   const items = screen.getAllByRole("listitem").filter(({ id }) => id);

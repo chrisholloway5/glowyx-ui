@@ -58,6 +58,16 @@ export const privacy = {
       ],
     },
     {
+      id: "news",
+      title: "When you ask for our news",
+      note: "One address, for one kind of mail.",
+      clauses: [
+        "We keep your mail address, and send you one mail with each release. We don't look whether you open it.",
+        "Each mail has a link that ends it. After that we delete your address on the same day.",
+        `The feed of the page "${pages.news.title}" needs no address. We don't know who reads it.`,
+      ],
+    },
+    {
       id: "account",
       title: "When you start a plan",
       clauses: [

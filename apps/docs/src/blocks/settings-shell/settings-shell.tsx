@@ -216,8 +216,8 @@ export function SettingsShell({
           )}
         </div>
       ) : (
-        <div className={cn(columns, "py-6 @3xl/settings:py-10")}>
-          <div className="@max-3xl/settings:hidden">
+        <div className={cn(columns, "py-6 @3xl/settings:py-10 print:block")}>
+          <div className="@max-3xl/settings:hidden print:hidden">
             <SkipLink href={`#${pageId}`}>{labels.skip}</SkipLink>
             <Column path={path}>
               {leave && (
@@ -231,7 +231,7 @@ export function SettingsShell({
           </div>
           <div ref={page} id={pageId} className="flex min-w-0 flex-col gap-6">
             <header className="flex min-w-0 flex-col items-start gap-1.5 *:max-w-full">
-              <BackLink href={home} className="mb-2 @3xl/settings:hidden">
+              <BackLink href={home} className="mb-2 @3xl/settings:hidden print:hidden">
                 {title}
               </BackLink>
               {open && (

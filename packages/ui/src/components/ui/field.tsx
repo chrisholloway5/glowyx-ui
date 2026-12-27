@@ -108,10 +108,12 @@ export type FieldErrorProps = BaseField.Error.Props;
  * for that failure only, and never for an error from a server.
  */
 export const FieldError = forwardRef<HTMLDivElement, FieldErrorProps>(function FieldError(
-  { className, match, ...props },
+  { className, match, children, ...props },
   ref,
 ) {
   const fieldInvalid = useContext(FieldInvalidContext);
+  // A form library's message is undefined while it has none. Handed on, it would hide what Form says.
+  const isEmpty = children == null || children === "" || typeof children === "boolean";
   return (
     <BaseField.Error
       ref={ref}
@@ -123,6 +125,7 @@ export const FieldError = forwardRef<HTMLDivElement, FieldErrorProps>(function F
         className,
       )}
       {...props}
+      {...(isEmpty ? {} : { children })}
     />
   );
 });

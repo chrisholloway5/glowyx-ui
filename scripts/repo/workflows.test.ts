@@ -333,8 +333,14 @@ describe("guides.yml", () => {
     expect(asked.split(", ").sort()).toEqual(Object.keys(recipes).sort());
   });
 
-  it("runs when a file changes that its script is made of", () => {
-    const made = new Set(["scripts/docs/check-guides.ts"]);
+  it("fills in the forms of their guide, in a browser", () => {
+    const job = jobsOf("guides.yml").get("forms") ?? "";
+    expect(job.indexOf("browsers.sh chromium\n")).toBeGreaterThan(0);
+    expect(job).toMatch(/- run: node scripts\/docs\/check-forms\.ts\n$/);
+  });
+
+  it("runs when a file changes that its scripts are made of", () => {
+    const made = new Set(["scripts/docs/check-guides.ts", "scripts/docs/check-forms.ts"]);
     for (const file of made) {
       const source = readFileSync(join(repo, file), "utf8");
       for (const [, from = ""] of source.matchAll(/^import (?!type )[^;]+ from "(\.[^"]+)";$/gm))

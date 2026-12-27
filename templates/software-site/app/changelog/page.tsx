@@ -1,19 +1,20 @@
-import type { Metadata } from "next";
 import { ChangelogPage } from "@/components/changelog-page/changelog-page";
-import { newsFeed, pages } from "@/content/site";
-import { metadataOf } from "@/lib/metadata";
+import { NewsletterInline } from "@/components/newsletter-inline/newsletter-inline";
+import { WithoutScripts } from "@/components/without-scripts";
+import { pages } from "@/content/site";
+import { newsHead } from "@/lib/news";
 
-const head = metadataOf(pages.news);
-
-export const metadata: Metadata = {
-  ...head,
-  // A feed reader that is given the page's address finds the feed by this.
-  alternates: {
-    ...head.alternates,
-    types: { "application/atom+xml": [{ url: newsFeed, title: pages.news.title }] },
-  },
-};
+export const metadata = newsHead(pages.news);
 
 export default function News() {
-  return <ChangelogPage />;
+  return (
+    <>
+      <ChangelogPage />
+      <div id="by-mail" className="scroll-mt-(--glowyx-sticky-top,0px)">
+        <WithoutScripts instead="and the next news comes to you" className="px-4 pb-16 text-center">
+          <NewsletterInline look="panel" />
+        </WithoutScripts>
+      </div>
+    </>
+  );
 }

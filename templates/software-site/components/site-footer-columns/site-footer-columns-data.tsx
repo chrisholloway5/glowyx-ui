@@ -26,7 +26,7 @@ export interface FooterPlace {
 
 export const text = {
   description: `${site.name} helps small houses put on good evenings.`,
-  rights: `© 2026 ${site.name}`,
+  rights: `© ${site.name}`,
 };
 
 export const labels = {

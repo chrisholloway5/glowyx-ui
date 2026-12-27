@@ -10,6 +10,7 @@ import {
   ChoiceChips,
   findText,
   formatDate,
+  Link,
   List,
   ListItem,
   SearchField,
@@ -17,6 +18,7 @@ import {
   SectionItemTitle,
   useAddressState,
 } from "glowyx-ui";
+import { ArrowRightIcon } from "lucide-react";
 import { memo, useDeferredValue, useEffect, useId, useMemo, useRef, useState } from "react";
 import {
   type ChangeKind,
@@ -70,7 +72,7 @@ const Entry = memo(function Entry({
   locale: string;
   labels: Labels;
 }) {
-  const { id, date, version, title, description, notice } = release;
+  const { id, date, version, title, description, notice, link } = release;
   const own = useId();
   return (
     <li
@@ -166,6 +168,17 @@ const Entry = memo(function Entry({
             )
           );
         })}
+        {link && (
+          <Link
+            href={link.href}
+            standalone
+            variant="quiet"
+            icon={<ArrowRightIcon className="rtl:-scale-x-100" />}
+            className="mt-6 font-medium"
+          >
+            {link.label}
+          </Link>
+        )}
       </div>
     </li>
   );

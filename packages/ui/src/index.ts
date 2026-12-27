@@ -6939,6 +6939,28 @@ export {
   type StreamingTextProps,
 } from "./components/ui/streaming-text.js";
 export {
+  articleSchema,
+  breadcrumbSchema,
+  courseSchema,
+  eventSchema,
+  type JobKind,
+  jobSchema,
+  productSchema,
+  recipeSchema,
+  type SchemaCourse,
+  type SchemaEvent,
+  type SchemaJob,
+  type SchemaName,
+  type SchemaObject,
+  type SchemaOffer,
+  type SchemaOptions,
+  type SchemaPlace,
+  type SchemaProduct,
+  type SchemaRecipe,
+  StructuredData,
+  type StructuredDataProps,
+} from "./components/ui/structured-data.js";
+export {
   type SubscriptionInterval,
   type SubscriptionOnce,
   SubscriptionOptions,

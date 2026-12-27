@@ -68,6 +68,22 @@ export const guideList = [
     ],
   },
   {
+    slug: "forms",
+    title: "Forms",
+    searchTitle: "Forms with React Hook Form and Zod",
+    description:
+      "Check a form with Zod, alone or with React Hook Form, and send it to a server action or with fetch.",
+    keywords: [
+      "zod",
+      "react hook form",
+      "form validation",
+      "server action",
+      "send a form",
+      "tanstack form",
+      "fetch",
+    ],
+  },
+  {
     slug: "theming",
     title: "Theming by hand",
     searchTitle: "Theming with CSS variables",

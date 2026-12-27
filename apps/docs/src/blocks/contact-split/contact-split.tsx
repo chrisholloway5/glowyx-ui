@@ -3,6 +3,7 @@ import {
   buttonVariants,
   ContactDetail,
   ContactDetails,
+  Link,
   type PlaceFacts,
   Section,
   SectionActions,
@@ -148,15 +149,23 @@ export function ContactSplit({
               <SectionItemTitle size="md" className="mb-6">
                 {formTitle}
               </SectionItemTitle>
-              <ContactSplitForm
-                label={formTitle}
-                topics={topics}
-                reply={reply}
-                privacy={privacy}
-                mailTo={email}
-                headingLevel={Math.min((props.headingLevel ?? 2) + 1, 6) as 3}
-                labels={ownLabels}
-              />
+              {/* Without a script nobody would get what somebody has written into it. */}
+              {email && (
+                <p className="hidden wrap-anywhere noscript:block">
+                  {labels.noScript} <Link href={`mailto:${email}`}>{email}</Link>
+                </p>
+              )}
+              <div className={cn(email && "noscript:hidden")}>
+                <ContactSplitForm
+                  label={formTitle}
+                  topics={topics}
+                  reply={reply}
+                  privacy={privacy}
+                  mailTo={email}
+                  headingLevel={Math.min((props.headingLevel ?? 2) + 1, 6) as 3}
+                  labels={ownLabels}
+                />
+              </div>
             </>
           )}
         </div>

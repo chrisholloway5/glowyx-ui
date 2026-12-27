@@ -1,7 +1,8 @@
 name: Guides
 
 # Follows each install guide in an empty folder, with the package and the registry of this commit, and
-# builds the app that comes out. Weekly too: Vite, Next.js and shadcn's CLI change without us.
+# builds the app that comes out. Then the guide to forms: its code goes into a new app, and a browser
+# fills the forms in. Weekly too: Vite, Next.js, shadcn's CLI and the form libraries change without us.
 
 on:
   schedule:
@@ -10,6 +11,7 @@ on:
     branches: [main]
     paths:
       - "apps/docs/src/content/copied.ts"
+      - "apps/docs/src/content/form-files.ts"
       - "apps/docs/src/content/recipes.ts"
       - "apps/docs/src/content/repo.ts"
       - "apps/docs/src/content/site.ts"
@@ -17,13 +19,18 @@ on:
       - "apps/docs/src/site/package-manager.ts"
       - "apps/docs/src/snippets/**"
       - "packages/ui/package.json"
+      - "packages/ui/src/components/ui/field.tsx"
+      - "packages/ui/src/components/ui/form.tsx"
+      - "packages/ui/src/hooks/use-form-submit.ts"
       - "scripts/registry/**"
+      - "scripts/docs/check-forms.ts"
       - "scripts/docs/check-guides.ts"
       - "scripts/docs/local-package.ts"
       - ".github/workflows/guides.yml"
   pull_request:
     paths:
       - "apps/docs/src/content/copied.ts"
+      - "apps/docs/src/content/form-files.ts"
       - "apps/docs/src/content/recipes.ts"
       - "apps/docs/src/content/repo.ts"
       - "apps/docs/src/content/site.ts"
@@ -31,7 +38,11 @@ on:
       - "apps/docs/src/site/package-manager.ts"
       - "apps/docs/src/snippets/**"
       - "packages/ui/package.json"
+      - "packages/ui/src/components/ui/field.tsx"
+      - "packages/ui/src/components/ui/form.tsx"
+      - "packages/ui/src/hooks/use-form-submit.ts"
       - "scripts/registry/**"
+      - "scripts/docs/check-forms.ts"
       - "scripts/docs/check-guides.ts"
       - "scripts/docs/local-package.ts"
       - ".github/workflows/guides.yml"
@@ -65,3 +76,21 @@ jobs:
       - run: npm run sync
       - run: npm run build
       - run: npm run guides:check -- ${{ matrix.recipe }}
+
+  forms:
+    name: forms
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+      - run: npm run build
+      - run: bash scripts/repo/browsers.sh chromium
+      - run: node scripts/docs/check-forms.ts

@@ -16,6 +16,9 @@ export default {
       text: "`notice` is for what people have to do themselves. It stands in a box of its own, before the changes.",
     },
     {
+      text: "`link` leads to a page that tells more, for the few releases that need one. Say in its words what is there.",
+    },
+    {
       text: "The first five are in sight, and a button brings the next. `first` is another number. All of them are in the page, so a link to an old one shows it.",
     },
     {

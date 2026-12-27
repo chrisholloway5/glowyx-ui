@@ -51,6 +51,15 @@ it("counts a single character as people say it", () => {
   ]);
 });
 
+it("has an address in place of the form where no script runs", () => {
+  render(<ContactSplit />);
+  const form = screen.getByRole("form", { name: text.formTitle });
+  expect(form.closest('[class~="noscript:hidden"]')).not.toBeNull();
+  const instead = screen.getByText(data.labels.noScript, { exact: false });
+  expect(instead.className).toMatch(/(^| )hidden .*noscript:block/);
+  expect(instead.querySelector("a")?.getAttribute("href")).toBe(`mailto:${place.email}`);
+});
+
 it("takes a form of your own", () => {
   render(<ContactSplit form={<form aria-label="Mine" />} />);
   expect(screen.getAllByRole("form")).toHaveLength(1);
