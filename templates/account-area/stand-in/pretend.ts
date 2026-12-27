@@ -35,6 +35,8 @@ async function seat(data: Database, caller: Caller, person: string, endsIn = 30 
     endsAt: now + endsIn,
     remembers: endsIn > DAY,
   };
+  // "s1" is this browser too, as it was at first. Nobody sits at one computer twice.
+  data.visits = data.visits.filter(({ id }) => id !== "s1");
   data.visits.push(visit);
   await giveId(caller, "session", visit.id, 30);
   return visit;
