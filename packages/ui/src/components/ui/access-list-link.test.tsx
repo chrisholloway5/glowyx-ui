@@ -259,6 +259,58 @@ describe("AccessListLink", () => {
     expect(screen.getByRole("combobox")).toHaveTextContent("Can edit");
   });
 
+  /** Its own words, and those of the field for the address. */
+  const said = () =>
+    [...document.querySelectorAll("[data-slot=announcer]")].map((all) => all.textContent).join("");
+
+  it("keeps showing what waits while the app gives the same link anew", async () => {
+    const shown = () => (
+      <AccessListLink
+        link={{ right: "view", url }}
+        rights={rights}
+        onLinkChange={() => new Promise(() => {})}
+      />
+    );
+    const { rerender } = render(shown());
+    await userEvent.click(screen.getByRole("combobox"));
+    await userEvent.click(await screen.findByRole("option", { name: "Can edit" }));
+    rerender(shown());
+    expect(screen.getByRole("combobox")).toHaveTextContent("Can edit");
+  });
+
+  it("says a right that is taken after the password was switched too", async () => {
+    const answers: (() => void)[] = [];
+    render(
+      <AccessListLink
+        link={{ right: "view", url }}
+        rights={rights}
+        onLinkChange={() => new Promise<void>((done) => answers.push(done))}
+      />,
+    );
+    await userEvent.click(screen.getByRole("combobox"));
+    await userEvent.click(await screen.findByRole("option", { name: "Can edit" }));
+    await userEvent.click(screen.getByRole("switch"));
+    await act(async () => answers[1]?.());
+    await waitFor(() => expect(said()).toContain("Can edit"));
+  });
+
+  it("doesn't say a refused change when somebody else makes it later", async () => {
+    const shown = (right: string) => (
+      <AccessListLink
+        link={{ right, url }}
+        rights={rights}
+        onLinkChange={() => Promise.reject(new Error("No"))}
+      />
+    );
+    const { rerender } = render(shown("view"));
+    await userEvent.click(screen.getByRole("combobox"));
+    await userEvent.click(await screen.findByRole("option", { name: "Can edit" }));
+    await screen.findByRole("alert");
+    rerender(shown("edit"));
+    await act(() => new Promise((done) => setTimeout(done, 700)));
+    expect(said()).toBe("");
+  });
+
   it("says a change", async () => {
     const { container } = render(<Own />);
     await userEvent.click(screen.getByRole("combobox"));
