@@ -109,8 +109,6 @@ export interface MuteWindowDialogOwnProps {
   locale?: Intl.LocalesArgument | undefined;
   /** The zone in which "From" is meant. Default: the visitor's. */
   timeZone?: string | undefined;
-  /** The time now. Default: the clock. */
-  now?: number | Date | undefined;
   /** Its words, for another language. */
   labels?: Partial<MuteWindowLabels> | undefined;
 }
@@ -138,7 +136,6 @@ function Form({
   onMute,
   locale: givenLocale,
   timeZone,
-  now,
   labels,
   open,
   busy,
@@ -148,9 +145,8 @@ function Form({
   const { locale, timeZone: zone } = useDateSettings({ locale: givenLocale, timeZone });
   const count = new Intl.NumberFormat(locale);
   const id = useId();
-  const clock = () => (now === undefined ? Date.now() : new Date(now).getTime());
   const start = value ?? defaultValue;
-  const [minutes, setMinutes] = useState(() => firstLength(start, lengths, clock()));
+  const [minutes, setMinutes] = useState(() => firstLength(start, lengths, Date.now()));
   const [from, setFrom] = useState(() => fieldTime(start?.from, zone));
   const [reason, setReason] = useState(start?.reason ?? "");
   const [except, setExcept] = useState(start?.exceptCritical ?? true);
@@ -159,7 +155,7 @@ function Form({
   const reasonField = useRef<HTMLTextAreaElement>(null);
   const { announce, region } = useAnnounce({ delay: 100 });
 
-  const asked = () => muteFrom({ from, minutes, reason, exceptCritical: except }, clock(), zone);
+  const asked = () => muteFrom({ from, minutes, reason, exceptCritical: except }, Date.now(), zone);
   const seen = useMutePreview(
     preview && ((signal) => preview(asked(), signal)),
     `${minutes} ${from} ${except}`,
@@ -191,7 +187,7 @@ function Form({
     event.preventDefault();
     event.stopPropagation();
     const next = asked();
-    const fault = muteFault(next, maxHours, clock());
+    const fault = muteFault(next, maxHours, Date.now());
     setWrong(fault);
     if (fault === "noReason") reasonField.current?.focus();
     if (!fault) action.run(next);
@@ -307,7 +303,6 @@ export const MuteWindowDialog = forwardRef<HTMLDivElement, MuteWindowDialogProps
       onMute,
       locale,
       timeZone,
-      now,
       labels,
       ...props
     },
@@ -359,7 +354,6 @@ export const MuteWindowDialog = forwardRef<HTMLDivElement, MuteWindowDialogProps
                 onMute,
                 locale,
                 timeZone,
-                now,
                 labels,
               }}
               open={open}
@@ -404,7 +398,7 @@ export interface MuteStripOwnProps {
   locale?: Intl.LocalesArgument | undefined;
   /** Default: the visitor's. */
   timeZone?: string | undefined;
-  /** The time now. Default: the clock. */
+  /** The time on the server, for its HTML. After that the reader's clock counts. */
   now?: number | string | Date | undefined;
   labels?: Partial<MuteStripLabels> | undefined;
 }
