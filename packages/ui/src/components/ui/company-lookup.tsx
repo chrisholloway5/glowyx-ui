@@ -5,6 +5,7 @@ import { TriangleAlertIcon } from "lucide-react";
 import {
   type ClipboardEvent,
   type ComponentPropsWithoutRef,
+  type FocusEvent,
   type ForwardedRef,
   forwardRef,
   type ReactElement,
@@ -23,6 +24,7 @@ import type { FieldSize } from "../../lib/field-styles.js";
 import { AsyncCombobox, type AsyncComboboxLabels } from "./async-combobox.js";
 import { Badge } from "./badge.js";
 import { Button } from "./button.js";
+import { FormValue } from "./form-value.js";
 
 export interface Company {
   id: string;
@@ -123,6 +125,9 @@ const town = (company: Company) => company.address?.at(-1);
 const numberOf = ({ number, numberLabel }: Company) =>
   number && [numberLabel, number].filter(Boolean).join(" ");
 const plainName = (name: string) => name.trim().toLowerCase();
+/** The legal form, unless the name ends with it. */
+const formOf = ({ name, form }: Company) =>
+  form && plainName(name).endsWith(plainName(form)) ? undefined : form;
 
 function dayOf(since: string | undefined, locale: Intl.LocalesArgument): string | undefined {
   // A year alone stays as it is.
@@ -138,7 +143,7 @@ function differing(company: Company, seen: ReadonlyMap<string, Company>): Readon
     (other) => other.id !== company.id && plainName(other.name) === plainName(company.name),
   );
   const facts: [string, (one: Company) => string | undefined][] = [
-    ["form", (one) => one.form],
+    ["form", formOf],
     ["town", town],
     ["number", numberOf],
   ];
@@ -173,6 +178,7 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
     labels,
     onError,
     className,
+    onChange,
     onKeyDown,
     onPaste,
     ...props
@@ -193,27 +199,33 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
     sameId,
   );
   const [editing, setEditing] = useState(false);
-  const [isByHand, setByHand] = useState(false);
+  const [wantsHand, setByHand] = useState(false);
   const [instant, setInstant] = useState(false);
   const [open, setOpen] = useState(false);
   const typed = useRef("");
+  /** Whether the text was taken away. The list writes the name back as it closes. */
+  const emptied = useRef(false);
   const [seenKey, setSeenKey] = useState(key);
   if (seenKey !== key) {
     setSeenKey(key);
     setEditing(false);
     setByHand(false);
   }
-  const seen = useRef(new Map<string, Company>());
-  if (value) seen.current.set(value.id, value);
+  // All that has come, since a further page may bring a second one of a name.
+  const [seen, setSeen] = useState<ReadonlyMap<string, Company>>(new Map());
   const titleId = useId();
 
   /** Where the focus goes once what had it is gone. */
   const root = useRef<HTMLDivElement>(null);
   const change = useRef<HTMLButtonElement>(null);
-  const shownCard = value !== null && !editing && !isByHand;
+  const cardRef = useRef<HTMLDivElement>(null);
+  // What the app gives comes before what somebody was about to do.
+  const isFixed = readOnly || disabled;
+  const isByHand = wantsHand && value === null;
+  const shownCard = value !== null && (!editing || isFixed);
   // The card, the field and your own fields take each other's place.
   useFocusHandover(root, isByHand ? "hand" : shownCard ? "card" : "field", () => {
-    if (shownCard) return change.current;
+    if (shownCard) return isFixed ? cardRef.current : change.current;
     if (isByHand) return root.current?.querySelector<HTMLElement>(FIRST);
     input.current?.select();
     return input.current;
@@ -248,7 +260,7 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
     company.state === "active" ? undefined : words[company.state](dayOf(company.since, language));
 
   const renderItem = (company: Company) => {
-    const bold = differing(company, seen.current);
+    const bold = differing(company, seen);
     const state = stateWords(company);
     return (
       <span data-slot="company-lookup-option" className="flex min-w-0 flex-col wrap-anywhere">
@@ -257,7 +269,7 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
           data-slot="company-lookup-facts"
           className="flex flex-wrap gap-x-2 text-muted-foreground text-xs"
         >
-          {fact("form", company.form, bold)}
+          {fact("form", formOf(company), bold)}
           {fact("town", town(company), bold)}
           {fact("number", numberOf(company), bold)}
           {state && (
@@ -281,10 +293,19 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
     );
   };
 
+  /** What takes the field's place has its name in the form, or that of the Field around it. */
+  const posting = (id: string, children: ReactNode) => (
+    <FormValue value={id} name={name} form={form} disabled={disabled} focusRef={change}>
+      {() => children}
+    </FormValue>
+  );
+
   let body: ReactNode;
   if (isByHand) {
     body = (
       <>
+        {/* An empty id, so that your server sees that none was chosen. */}
+        {posting("", null)}
         {typeof byHand === "function" ? byHand(typed.current) : byHand}
         <Button
           // Keys, or React keeps the pressed button and only renames it.
@@ -308,14 +329,18 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
       value.country === country ? undefined : value.country,
       numberOf(value),
     ].filter((line) => line !== undefined && line !== "") as string[];
-    body = (
+    body = posting(
+      value.id,
       // biome-ignore lint/a11y/useSemanticElements: a fieldset is for form controls
       <div
+        ref={cardRef}
         role="group"
         aria-labelledby={titleId}
+        // Takes the focus when the field goes and there is no button to press.
+        tabIndex={-1}
         data-slot="company-lookup-card"
         data-state={value.state}
-        className="flex flex-wrap items-start gap-3 rounded-lg border-border border bg-card p-3 text-card-foreground text-sm"
+        className="flex flex-wrap items-start gap-3 rounded-lg border border-border bg-card p-3 text-card-foreground text-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
       >
         <div
           data-slot="company-lookup-details"
@@ -348,13 +373,14 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
             size="sm"
             disabled={disabled}
             onClick={() => {
+              emptied.current = false;
               setEditing(true);
             }}
           >
             {words.change}
           </Button>
         )}
-      </div>
+      </div>,
     );
   } else {
     body = (
@@ -362,6 +388,8 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
         <AsyncCombobox<Company>
           {...props}
           ref={ref}
+          name={name}
+          form={form}
           size={size}
           placeholder={placeholder}
           required={required && value === null}
@@ -375,7 +403,9 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
             setInstant(false);
             typed.current = request.query;
             const page = await load(request);
-            for (const company of page.items) seen.current.set(company.id, company);
+            setSeen(
+              (before) => new Map([...before, ...page.items.map((one) => [one.id, one] as const)]),
+            );
             return page;
           }}
           itemToStringValue={(company) => company.id}
@@ -386,16 +416,25 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
           value={value?.id ?? null}
           onValueChange={(id, details) => {
             const company = id === null ? null : (details.items[0] ?? null);
-            // While the card's company is being changed, an emptied field takes nothing away.
-            if (company === null && editing) return;
+            // While the card's company is being changed, an emptied field takes it away on leaving
+            // only: until then Escape gives it back.
+            if (company === null && editing) {
+              emptied.current = true;
+              return;
+            }
             if (!choose(company, company ? "choose" : "clear")) details.cancel();
             else if (company) setEditing(false);
           }}
           open={open}
           onOpenChange={(isOpen, details) => {
             setOpen(isOpen);
+            if (details.reason === "trigger-press") emptied.current = false;
             // The same one again, which changes nothing.
             if (!isOpen && details.reason === "item-press" && editing) setEditing(false);
+          }}
+          onChange={(event) => {
+            onChange?.(event);
+            emptied.current = event.target.value.trim() === "";
           }}
           onPaste={(event: ClipboardEvent<HTMLInputElement>) => {
             onPaste?.(event);
@@ -432,22 +471,28 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
     );
   }
 
+  const onLeave = (event: FocusEvent<HTMLDivElement>) => {
+    const { currentTarget, relatedTarget: to } = event;
+    // The list is in a portal, and "Try again" in it takes the focus.
+    if (!editing || shownCard || currentTarget.contains(to)) return;
+    if (to?.closest("[data-slot=combobox-content]")) return;
+    // Another window has come before this one: whoever comes back types on.
+    if (to === null && currentTarget.ownerDocument.activeElement === input.current) return;
+    if (!emptied.current) return;
+    choose(null, "clear");
+    setEditing(false);
+  };
+
   return (
+    // biome-ignore lint/a11y/noStaticElementInteractions: it only hears that the focus leaves
     <div
       ref={root}
+      onBlur={onLeave}
       data-slot="company-lookup"
       className={cn("flex min-w-0 flex-col gap-1", className)}
     >
       {body}
-      <input
-        ref={anchor}
-        type="hidden"
-        name={name}
-        form={form}
-        disabled={disabled}
-        value={isByHand ? "" : (value?.id ?? "")}
-        readOnly
-      />
+      <input ref={anchor} type="hidden" form={form} />
     </div>
   );
 });

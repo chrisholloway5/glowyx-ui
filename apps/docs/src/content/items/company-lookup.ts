@@ -84,6 +84,11 @@ export default {
       title: "In a form",
       text: "A form gets the id of the company. Fields of your own from `byHand` post themselves, and the id is empty then.",
     },
+    {
+      id: "clear",
+      title: "Taking it away",
+      text: "Change, empty the field and leave it: then there is no company, with the reason `clear`. Half a word that is left gives the name back.",
+    },
   ],
   props: [
     {

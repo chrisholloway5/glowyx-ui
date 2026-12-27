@@ -5,7 +5,9 @@ import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import type { AsyncOptionsPage, AsyncOptionsRequest } from "../../hooks/use-async-options.js";
 import { type Company, CompanyLookup } from "./company-lookup.js";
+import { Field, FieldLabel } from "./field.js";
 
 const hamburg: Company = {
   id: "1",
@@ -34,7 +36,9 @@ const search = async () => {
   await userEvent.keyboard("no");
   await waitFor(() => expect(options()).toHaveLength(2));
 };
+const leeds: Company = { id: "3", name: "Quill", address: ["Leeds"], state: "active" };
 const card = () => screen.getByRole("group", { name: "Nordwind GmbH" });
+const dataOf = () => [...new FormData(document.querySelector("form") as HTMLFormElement)];
 const hidden = () => document.querySelector<HTMLInputElement>("input[type=hidden][name=firm]");
 
 describe("CompanyLookup", () => {
@@ -194,5 +198,177 @@ describe("CompanyLookup", () => {
     await expectNoA11yViolations(document.body);
     await userEvent.click(screen.getByRole("option", { name: /Bremen/ }));
     await expectNoA11yViolations(document.body);
+  });
+
+  it("makes bold what tells apart one that a further page brings", async () => {
+    const load = async ({ cursor }: AsyncOptionsRequest): Promise<AsyncOptionsPage<Company>> =>
+      cursor ? { items: [bremen] } : { items: [hamburg, leeds], cursor: "1" };
+    render(<CompanyLookup {...shared} load={load} />);
+    await userEvent.click(input());
+    await userEvent.keyboard("no");
+    await waitFor(() => expect(options()).toHaveLength(2));
+    await userEvent.keyboard("{ArrowDown}");
+    await waitFor(() => expect(options()).toHaveLength(3));
+    expect(screen.getByText("Hamburg").parentElement).toHaveClass("font-semibold");
+  });
+
+  it("leaves out a legal form that the name ends with", async () => {
+    render(<CompanyLookup {...shared} />);
+    await userEvent.click(input());
+    await userEvent.keyboard("no");
+    await waitFor(() => expect(options()).toHaveLength(2));
+    expect(options()[0]).toBe("Nordwind GmbH, Hamburg, HRB 1234");
+  });
+
+  it("takes the company away once an emptied field is left", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <form>
+        <CompanyLookup
+          {...shared}
+          name="firm"
+          defaultValue={hamburg}
+          onValueChange={onValueChange}
+        />
+        <button type="button">After</button>
+      </form>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Change" }));
+    await userEvent.clear(input());
+    expect(onValueChange).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByText("After"));
+    expect(onValueChange).toHaveBeenCalledTimes(1);
+    expect(onValueChange.mock.calls[0]).toMatchObject([null, { reason: "clear" }]);
+    expect(dataOf()).toEqual([["firm", ""]]);
+    expect(input()).toHaveValue("");
+  });
+
+  it("gives the name back when half a word is left, and posts it", async () => {
+    render(
+      <form>
+        <CompanyLookup {...shared} name="firm" defaultValue={hamburg} />
+        <button type="button">After</button>
+      </form>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Change" }));
+    await userEvent.clear(input());
+    await userEvent.keyboard("xy");
+    await userEvent.click(screen.getByText("After"));
+    expect(dataOf()).toEqual([["firm", "1"]]);
+    await waitFor(() => expect(input()).toHaveValue("Nordwind GmbH"));
+  });
+
+  it("shows a company that the app gives while somebody types by hand", async () => {
+    const tree = (value: Company | null) => (
+      <form>
+        <CompanyLookup {...shared} name="firm" value={value} byHand={<input aria-label="Hand" />} />
+      </form>
+    );
+    const { rerender } = render(tree(null));
+    await userEvent.click(screen.getByRole("button", { name: "Not in the list" }));
+    expect(screen.getByRole("textbox", { name: "Hand" })).toBeInTheDocument();
+    rerender(tree(hamburg));
+    expect(card()).toBeInTheDocument();
+    expect(dataOf()).toEqual([["firm", "1"]]);
+  });
+
+  it("posts under the name of its Field, with the card too", async () => {
+    render(
+      <form>
+        <Field name="firm">
+          <FieldLabel>Company</FieldLabel>
+          <CompanyLookup load={shared.load} delay={0} />
+        </Field>
+      </form>,
+    );
+    await userEvent.click(input());
+    await userEvent.keyboard("no");
+    await waitFor(() => expect(options()).toHaveLength(2));
+    await userEvent.click(screen.getByRole("option", { name: /Hamburg/ }));
+    expect(card()).toBeInTheDocument();
+    expect(dataOf()).toEqual([["firm", "1"]]);
+  });
+
+  it("posts once when the Field and the lookup both have a name", async () => {
+    render(
+      <form>
+        <Field name="firm">
+          <FieldLabel>Company</FieldLabel>
+          <CompanyLookup load={shared.load} delay={0} name="firm" defaultValue={hamburg} />
+        </Field>
+      </form>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Change" }));
+    expect(dataOf()).toEqual([["firm", "1"]]);
+  });
+
+  it("stops the form until one is chosen", async () => {
+    render(
+      <form>
+        <CompanyLookup {...shared} name="firm" required />
+      </form>,
+    );
+    const form = document.querySelector("form") as HTMLFormElement;
+    expect(form.checkValidity()).toBe(false);
+    await userEvent.click(input());
+    await userEvent.keyboard("no");
+    await waitFor(() => expect(options()).toHaveLength(2));
+    await userEvent.click(screen.getByRole("option", { name: /Hamburg/ }));
+    expect(form.checkValidity()).toBe(true);
+  });
+
+  it("shows the card when it becomes read-only during a change, and focuses it", async () => {
+    const { rerender } = render(<CompanyLookup {...shared} value={hamburg} />);
+    await userEvent.click(screen.getByRole("button", { name: "Change" }));
+    rerender(<CompanyLookup {...shared} value={hamburg} readOnly />);
+    expect(card()).toBeInTheDocument();
+    expect(card()).toHaveFocus();
+  });
+
+  it("opens nothing when an answer comes after Escape", async () => {
+    let done: (v: AsyncOptionsPage<Company>) => void = () => {};
+    render(
+      <CompanyLookup
+        {...shared}
+        defaultValue={hamburg}
+        load={() => new Promise((r) => (done = r))}
+      />,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Change" }));
+    await userEvent.keyboard("no");
+    await userEvent.keyboard("{Escape}");
+    await act(async () => done({ items: [bremen] }));
+    expect(card()).toBeInTheDocument();
+    expect(screen.queryByRole("listbox")).toBeNull();
+  });
+
+  it("refuses a closed one with the keyboard too", async () => {
+    const closed = { ...bremen, state: "closed" as const };
+    const onValueChange = vi.fn();
+    render(
+      <CompanyLookup
+        {...shared}
+        allowClosed={false}
+        load={async () => ({ items: [closed] })}
+        onValueChange={onValueChange}
+      />,
+    );
+    await userEvent.click(input());
+    await userEvent.keyboard("no");
+    await waitFor(() => expect(options()).toHaveLength(1));
+    await userEvent.keyboard("{ArrowDown}{Enter}");
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it("keeps the company when the list of an emptied field is only closed", async () => {
+    const onValueChange = vi.fn();
+    render(<CompanyLookup {...shared} defaultValue={hamburg} onValueChange={onValueChange} />);
+    await userEvent.click(screen.getByRole("button", { name: "Change" }));
+    await userEvent.clear(input());
+    await userEvent.click(document.querySelector("[data-slot=combobox-trigger]") as HTMLElement);
+    await waitFor(() => expect(input()).toHaveValue("Nordwind GmbH"));
+    await userEvent.tab();
+    await userEvent.tab();
+    expect(onValueChange).not.toHaveBeenCalled();
   });
 });
