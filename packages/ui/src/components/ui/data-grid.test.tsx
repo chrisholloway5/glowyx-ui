@@ -508,6 +508,49 @@ describe("DataGrid while a change is saved", () => {
     await act(async () => ends[1]?.());
     expect(text(0, 1)).toBe("9");
   });
+
+  it("says nothing of an old value that is refused while a newer one is on its way", async () => {
+    const user = userEvent.setup();
+    const ends: { save: () => void; refuse: (reason: Error) => void }[] = [];
+    asked.mockImplementation(
+      () => new Promise<void>((save, refuse) => ends.push({ save, refuse })),
+    );
+    render(<Sheet />);
+    goTo(0, 1);
+    await user.keyboard("8{Enter}");
+    goTo(0, 1);
+    await user.keyboard("9{Enter}");
+    await act(async () => ends[0]?.refuse(new Error("Late.")));
+    expect(text(0, 1)).toContain("9");
+    expect(cell(0, 1)).toHaveAccessibleDescription("Being saved");
+    await act(async () => ends[1]?.save());
+    expect(text(0, 1)).toBe("9");
+    expect(cell(0, 1)).not.toHaveAttribute("aria-invalid");
+  });
+
+  it("keeps the newest value when its answer comes before that to an older one", async () => {
+    const user = userEvent.setup();
+    const ends: (() => void)[] = [];
+    asked.mockImplementation(() => new Promise<void>((done) => ends.push(done)));
+    render(<Sheet />);
+    act(() => {
+      grid.current?.change([
+        { id: "oak", column: "price", value: 8 },
+        { id: "elm", column: "price", value: 8 },
+      ]);
+    });
+    goTo(0, 1);
+    await user.keyboard("9{Enter}");
+    await act(async () => ends[1]?.());
+    expect(text(0, 1)).toBe("9");
+    // The other cell of the older deed is still on its way.
+    expect(cell(1, 1)).toHaveAccessibleDescription("Being saved");
+    // Nor does an old one stand over a value that needs no saving.
+    asked.mockReturnValue(undefined);
+    act(() => void grid.current?.change([{ id: "elm", column: "price", value: 7 }]));
+    expect(text(1, 1)).toBe("7");
+    expect(cell(1, 1)).not.toHaveAttribute("data-busy");
+  });
 });
 
 describe("DataGrid's rows while they change", () => {

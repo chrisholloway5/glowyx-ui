@@ -6,6 +6,7 @@ import {
   type GridChange,
   type GridFeature,
   type GridMark,
+  type GridPlace,
   heldValue,
   isSameValue,
 } from "../lib/data-grid-store.js";
@@ -39,7 +40,11 @@ export function useGridChanges<Row>(options: GridChangesOptions<Row>) {
   // The refusals that still stand, by their cells. A new value takes them away.
   const [refused] = useState(() => new Map<string, GridMark>());
   const deeds = useRef(0);
-  const nameOf = ({ id, column }: { id: string; column: string }) => `${column}\n${id}`;
+  /** What the deeds on their way have said of their cells. */
+  const [saving] = useState(() => new Map<number, GridMark[]>());
+  /** The last deed that wanted something of a cell. The answer to an older one says nothing of it any more. */
+  const [newest] = useState(() => new Map<string, number>());
+  const nameOf = ({ id, column }: GridPlace) => `${column}\n${id}`;
 
   /** Finds rows by their ids. The one somebody is on comes first: one value needs no list of all of them. */
   const find = useStableCallback((ids: ReadonlySet<string>): Map<string, Row> => {
@@ -92,11 +97,27 @@ export function useGridChanges<Row>(options: GridChangesOptions<Row>) {
     const had = refused.size;
     for (const each of changes) refused.delete(nameOf(each));
     if (refused.size !== had) mark("refused", [...refused.values()]);
-    if (saved) {
-      deeds.current += 1;
-      const source = `saving ${deeds.current}`;
-      mark(
-        source,
+    deeds.current += 1;
+    const deed = deeds.current;
+    const isNewest = (cell: GridPlace) => newest.get(nameOf(cell)) === deed;
+    const show = (of: number, marks: GridMark[]) => {
+      if (marks.length > 0) saving.set(of, marks);
+      else saving.delete(of);
+      mark(`saving ${of}`, marks);
+      if (saving.size === 0) newest.clear();
+    };
+    if (saved || saving.size > 0) for (const each of changes) newest.set(nameOf(each), deed);
+    /** The rows have these values now. An older one that is still on its way must not come back over them. */
+    const arrive = () => {
+      for (const [of, marks] of saving) {
+        const left = marks.filter((cell) => !isNewest(cell));
+        if (of < deed && left.length < marks.length) show(of, left);
+      }
+    };
+    if (!saved) arrive();
+    else {
+      show(
+        deed,
         changes.map(({ id, column, value }) => ({
           id,
           column,
@@ -106,15 +127,20 @@ export function useGridChanges<Row>(options: GridChangesOptions<Row>) {
         })),
       );
       saved.then(
-        () => mark(source, []),
+        () => {
+          arrive();
+          show(deed, []);
+        },
         (error: unknown) => {
           const reason = error instanceof Error ? error.message : undefined;
           const text = options.refused(reason || undefined);
-          for (const { id, column } of changes) {
+          const lost = changes.filter(isNewest);
+          for (const { id, column } of lost) {
             const cell: GridMark = { id, column, text, tone: "error" };
             refused.set(nameOf(cell), cell);
           }
-          mark(source, []);
+          show(deed, []);
+          if (lost.length === 0) return;
           mark("refused", [...refused.values()]);
           options.announce(text);
         },
