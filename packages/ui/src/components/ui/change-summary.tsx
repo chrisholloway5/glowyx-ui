@@ -3,6 +3,7 @@
 import { cn } from "cn";
 import { TriangleAlertIcon } from "lucide-react";
 import {
+  type FocusEvent,
   type ForwardedRef,
   forwardRef,
   type ReactElement,
@@ -72,6 +73,8 @@ export interface ChangeSummaryLabels {
   more: string;
   /** Default "Less". */
   less: string;
+  /** Of which value those two are, for screen readers. Default "of Price before the change". */
+  ofValue: (label: string, when: "before" | "after") => string;
   /** Default "Nothing to save". */
   nothing: string;
   /** The dialog's title. Default "Check your changes". */
@@ -93,6 +96,8 @@ export interface ChangeSummaryOwnProps {
   onTakeBack?: ((name: string) => void) | undefined;
   /** What stands there with no change. Default "Nothing to save". */
   empty?: ReactNode | undefined;
+  /** The level of the sections' headings. Default `3`. */
+  headingLevel?: 2 | 3 | 4 | 5 | 6 | undefined;
   /** Default `"md"`. */
   size?: "sm" | "md" | "lg" | undefined;
   /** Its words, for another language. */
@@ -111,6 +116,7 @@ const defaults: ChangeSummaryLabels = {
   takeBackName: (label) => `Take back the change of ${label}`,
   more: "More",
   less: "Less",
+  ofValue: (label, when) => `of ${label} ${when} the change`,
   nothing: "Nothing to save",
   title: "Check your changes",
   save: "Save",
@@ -136,10 +142,23 @@ function sectionsOf(changes: readonly SummaryChange[]) {
 type ListProps = ChangeSummaryProps & {
   /** Where the focus goes once the last change is taken back. */
   fallback?: RefObject<HTMLElement | null> | undefined;
+  /** While it saves nothing can be taken back, but the buttons stay where they are. */
+  held?: boolean | undefined;
 };
 
 const List = forwardRef<HTMLElement, ListProps>(function ChangeSummaryList(
-  { changes, onTakeBack, empty, size = "md", labels, fallback, className, ...props },
+  {
+    changes,
+    onTakeBack,
+    empty,
+    headingLevel = 3,
+    size = "md",
+    labels,
+    fallback,
+    held = false,
+    className,
+    ...props
+  },
   forwardedRef,
 ) {
   const say = { ...defaults, ...labels };
@@ -148,23 +167,32 @@ const List = forwardRef<HTMLElement, ListProps>(function ChangeSummaryList(
   const nothing = useRef<HTMLDivElement>(null);
   const headings = useId();
   const sections = sectionsOf(changes);
-  /** The place of the change that was taken back, in the order on the page. */
-  const taken = useRef(0);
-  const order = sections.flatMap(([, list]) => list.map(({ name }) => name));
+  const Heading = `h${headingLevel}` as const;
 
-  useFocusHandover(root, order.join("\n"), () => {
-    const buttons = root.current?.querySelectorAll<HTMLElement>("[data-take-back]");
-    const next = buttons?.[Math.min(taken.current, buttons.length - 1)];
-    return next ?? fallback?.current ?? nothing.current;
+  /** The place on the page of the change that has the focus, also when somebody else takes it back. */
+  const place = useRef(0);
+  const inOrder = (selector: string) => [
+    ...(root.current?.querySelectorAll<HTMLElement>(selector) ?? []),
+  ];
+  useFocusHandover(root, changes, () => {
+    const buttons = inOrder("[data-take-back]");
+    const next = buttons[Math.min(place.current, buttons.length - 1)];
+    return next ?? fallback?.current ?? nothing.current ?? root.current;
   });
 
-  const value = (node: ReactNode) =>
+  const value = (node: ReactNode, label: string, when: "before" | "after") =>
     node == null || node === "" || node === false ? (
       <em data-slot="change-summary-empty-value" className="text-muted-foreground">
         {say.empty}
       </em>
     ) : (
-      <ShowMore lines={3} moreLabel={say.more} lessLabel={say.less} size="sm">
+      <ShowMore
+        lines={3}
+        moreLabel={say.more}
+        lessLabel={say.less}
+        hiddenLabel={say.ofValue(label, when)}
+        size="sm"
+      >
         <bdi>{node}</bdi>
       </ShowMore>
     );
@@ -172,7 +200,11 @@ const List = forwardRef<HTMLElement, ListProps>(function ChangeSummaryList(
   return usePart(
     "div",
     "change-summary",
-    cn("wrap-break-word flex w-full min-w-0 flex-col", sizes[size], className),
+    cn(
+      "wrap-break-word flex w-full min-w-0 flex-col rounded-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
+      sizes[size],
+      className,
+    ),
     {
       ...props,
       children: (
@@ -187,25 +219,26 @@ const List = forwardRef<HTMLElement, ListProps>(function ChangeSummaryList(
               {empty ?? say.nothing}
             </div>
           )}
-          {sections.map(([section, list], place) => (
+          {sections.map(([section, list], index) => (
             <div
               key={section}
               data-slot="change-summary-section"
               className="flex min-w-0 flex-col gap-2"
             >
               {section && (
-                <h3
+                <Heading
                   data-slot="change-summary-heading"
-                  id={`${headings}-${place}`}
+                  id={`${headings}-${index}`}
                   className="m-0 font-semibold"
                 >
                   {section}
-                </h3>
+                </Heading>
               )}
-              <DescriptionList aria-labelledby={section ? `${headings}-${place}` : undefined}>
+              <DescriptionList aria-labelledby={section ? `${headings}-${index}` : undefined}>
                 {list.map((change) => (
                   <DescriptionItem
                     key={change.name}
+                    data-change=""
                     data-tone={change.tone ?? "default"}
                     className="min-w-0 rounded-lg border border-border p-3 data-[tone=warning]:border-warning"
                   >
@@ -235,13 +268,13 @@ const List = forwardRef<HTMLElement, ListProps>(function ChangeSummaryList(
                           <span data-slot="change-summary-text" className="font-medium">
                             {say.before}:{" "}
                           </span>
-                          {value(change.before)}
+                          {value(change.before, change.label, "before")}
                         </div>
                         <div data-slot="change-summary-after" className="min-w-0">
                           <span data-slot="change-summary-text" className="font-medium">
                             {say.now}:{" "}
                           </span>
-                          {value(change.after)}
+                          {value(change.after, change.label, "after")}
                         </div>
                         {change.effect != null && (
                           <div data-slot="change-summary-effect" className="text-muted-foreground">
@@ -255,10 +288,9 @@ const List = forwardRef<HTMLElement, ListProps>(function ChangeSummaryList(
                             className="self-start"
                             data-take-back=""
                             aria-label={say.takeBackName(change.label)}
-                            onClick={() => {
-                              taken.current = order.indexOf(change.name);
-                              onTakeBack(change.name);
-                            }}
+                            disabled={held}
+                            focusableWhenDisabled
+                            onClick={() => onTakeBack(change.name)}
                           >
                             {say.takeBack}
                           </Button>
@@ -274,7 +306,13 @@ const List = forwardRef<HTMLElement, ListProps>(function ChangeSummaryList(
       ),
     },
     ref as ForwardedRef<HTMLElement>,
-    { "data-size": size },
+    {
+      "data-size": size,
+      tabIndex: -1,
+      onFocus: ({ target }: FocusEvent) => {
+        place.current = inOrder("[data-change]").findIndex((change) => change.contains(target));
+      },
+    },
   );
 });
 
@@ -322,6 +360,7 @@ export const ChangeSummaryDialog = forwardRef<HTMLDivElement, ChangeSummaryDialo
       changes,
       onTakeBack,
       empty,
+      headingLevel,
       size,
       labels,
       ...props
@@ -344,29 +383,31 @@ export const ChangeSummaryDialog = forwardRef<HTMLDivElement, ChangeSummaryDialo
     /** What is being saved, so that the list stays although the page empties `changes`. */
     const [saved, setSaved] = useState<readonly SummaryChange[] | null>(null);
     const [wasOpen, setWasOpen] = useState(open);
-    /** Counts the closings: an answer to an opening that is gone does nothing. */
-    const closings = useRef(0);
-    useEffect(() => {
-      if (!open) return;
-      return () => {
-        closings.current += 1;
-        busy.current = false;
-      };
-    }, [open]);
-    const run = useAsyncAction(async () => {
-      const mine = closings.current;
+    const run = useAsyncAction(async ({ signal }) => {
       setSaved(changes);
       busy.current = true;
       try {
         await onSave();
       } catch (error) {
-        if (mine === closings.current) setSaved(null);
+        if (!signal.aborted) {
+          setSaved(null);
+          busy.current = false;
+        }
         throw error;
-      } finally {
-        if (mine === closings.current) busy.current = false;
       }
-      if (mine === closings.current) actions.current?.close();
+      if (signal.aborted) return;
+      busy.current = false;
+      actions.current?.close();
     });
+    const { cancel } = run;
+    // Closed by the page meanwhile: the answer is about an opening that is over.
+    useEffect(() => {
+      if (!open) return;
+      return () => {
+        cancel();
+        busy.current = false;
+      };
+    }, [open, cancel]);
     if (open !== wasOpen) {
       setWasOpen(open);
       if (open) {
@@ -376,6 +417,9 @@ export const ChangeSummaryDialog = forwardRef<HTMLDivElement, ChangeSummaryDialo
     }
     const shown = saved ?? changes;
     const none = shown.length === 0;
+    // Cancel goes with the last change.
+    const footer = useRef<HTMLElement>(null);
+    useFocusHandover(footer, none, () => save.current);
 
     return (
       <Dialog
@@ -391,7 +435,7 @@ export const ChangeSummaryDialog = forwardRef<HTMLDivElement, ChangeSummaryDialo
         }}
       >
         {children && <DialogTrigger render={children} />}
-        <DialogContent ref={ref} {...props}>
+        <DialogContent ref={ref} closeLabel={say.close} {...props}>
           <DialogHeader>
             <DialogTitle>{title ?? say.title}</DialogTitle>
             {description != null && <DialogDescription>{description}</DialogDescription>}
@@ -399,10 +443,17 @@ export const ChangeSummaryDialog = forwardRef<HTMLDivElement, ChangeSummaryDialo
           <DialogBody>
             <List
               changes={shown}
-              onTakeBack={run.pending ? undefined : onTakeBack}
-              empty={empty}
-              size={size}
-              labels={labels}
+              // Also while it fades, when all is saved.
+              held={run.pending || !open}
+              onTakeBack={
+                onTakeBack &&
+                ((name) => {
+                  // What was refused was more than this.
+                  run.reset();
+                  onTakeBack(name);
+                })
+              }
+              {...{ empty, headingLevel, size, labels }}
               fallback={save}
             />
             {run.error != null && (
@@ -413,7 +464,7 @@ export const ChangeSummaryDialog = forwardRef<HTMLDivElement, ChangeSummaryDialo
               </Alert>
             )}
           </DialogBody>
-          <DialogFooter>
+          <DialogFooter ref={footer}>
             {!none && (
               <DialogClose
                 render={<Button variant="outline" disabled={run.pending} focusableWhenDisabled />}
@@ -424,7 +475,11 @@ export const ChangeSummaryDialog = forwardRef<HTMLDivElement, ChangeSummaryDialo
             <Button
               ref={save}
               loading={run.pending}
-              onClick={() => (none ? actions.current?.close() : run.run())}
+              onClick={() => {
+                if (none) actions.current?.close();
+                // It can still be pressed while it fades.
+                else if (open) run.run();
+              }}
             >
               {none ? say.close : say.save}
             </Button>

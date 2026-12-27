@@ -22,6 +22,11 @@ const ownProps: PropDocs<ChangeSummaryOwnProps> = {
     default: '"Nothing to save"',
     description: "What stands there with no change.",
   },
+  headingLevel: {
+    type: "2 | 3 | 4 | 5 | 6",
+    default: "3",
+    description: "The level of the sections' headings.",
+  },
   size: { type: '"sm" | "md" | "lg"', default: '"md"', description: "The text and the gaps." },
   labels: {
     type: "Partial<ChangeSummaryLabels>",
@@ -65,11 +70,19 @@ const labelRows: PropDocs<ChangeSummaryLabels> = {
   },
   more: word("Folds a long value open.", "More"),
   less: word("Folds it again.", "Less"),
+  ofValue: {
+    type: '(label: string, when: "before" | "after") => string',
+    default: "of Price before the change",
+    description: "Read after More and Less, so that one can be told from the next.",
+  },
   nothing: word("With no change.", "Nothing to save"),
   title: word("The dialog's title.", "Check your changes"),
   save: word("The dialog's button.", "Save"),
   cancel: word("The dialog's other button.", "Cancel"),
-  close: word("Takes the place of Save with nothing left.", "Close"),
+  close: word(
+    "Takes the place of Save with nothing left, and names the button in the corner.",
+    "Close",
+  ),
   failed: word("When onSave fails without a message.", "That didn’t work. Try again."),
 };
 
@@ -93,7 +106,7 @@ export default {
     {
       id: "find",
       title: "What your app does",
-      text: "It doesn't find the changes: your app compares its form with what is saved and passes the list. For a bar with Save for the whole page, use a Save Bar.",
+      text: "It doesn't find the changes: your app compares its form with what is saved and passes the list. Pass values as people read them: a word for yes and no, and a number or a date as it is written in their language. For a bar with Save for the whole page, use a Save Bar.",
     },
   ],
   props: [
@@ -111,5 +124,5 @@ export default {
     { keys: "Escape", action: "Closes the dialog. Not while it saves." },
   ],
   accessibility:
-    'A description list for each section. Old and new are told apart by the words "Before" and "Now". Each button names its field. After one is taken back the focus goes to the next one\'s button, at the end to the one before, and with none left to Close or to the empty words.',
+    'A description list for each section. Old and new are told apart by the words "Before" and "Now". Each button names its field. After one is taken back, by the reader or by somebody else, the focus goes to the next one\'s button, at the end to the one before, and with none left to Close or to the empty words.',
 } as const satisfies Item;

@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, useState } from "react";
 import { renderToString } from "react-dom/server";
@@ -28,6 +28,13 @@ function Held({ start = three, onSave }: { start?: SummaryChange[]; onSave?: () 
   ) : (
     <ChangeSummary changes={changes} onTakeBack={back} />
   );
+}
+
+/** What closes stays in the page, as in the middle of its animation. */
+function fadeForever() {
+  const running = { finished: new Promise(() => {}), playState: "running" };
+  HTMLElement.prototype.getAnimations = () => [running as unknown as Animation];
+  return () => delete (HTMLElement.prototype as Partial<HTMLElement>).getAnimations;
 }
 
 const button = (label: string) =>
@@ -103,6 +110,135 @@ describe("ChangeSummary", () => {
     );
     await userEvent.click(await screen.findByRole("button", { name: "Save" }));
     expect(await screen.findByText("Too late.")).toBeInTheDocument();
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+  });
+
+  it("forgets the refusal once something of what was refused is taken back", async () => {
+    const view = (changes: SummaryChange[]) => (
+      <ChangeSummaryDialog
+        defaultOpen
+        changes={changes}
+        onTakeBack={() => {}}
+        onSave={() => Promise.reject(new Error("The price is locked."))}
+      />
+    );
+    const { rerender } = render(view(three));
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("The price is locked.");
+    // The same in a new array is the same.
+    rerender(view([...three]));
+    expect(screen.getByRole("alert")).toBeInTheDocument();
+    fireEvent.click(button("Price"));
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("keeps the focus in its place when somebody else takes a change back", () => {
+    const { rerender } = render(<ChangeSummary changes={three} onTakeBack={() => {}} />);
+    button("Tax").focus();
+    rerender(<ChangeSummary changes={three.slice(0, 2)} onTakeBack={() => {}} />);
+    expect(button("Name")).toHaveFocus();
+    // Without a button of its own the list takes it.
+    rerender(<ChangeSummary changes={three.slice(0, 2)} data-testid="list" />);
+    rerender(<ChangeSummary changes={three.slice(0, 1)} data-testid="list" />);
+    expect(screen.getByTestId("list")).toHaveFocus();
+  });
+
+  it("puts changes of one section together, under a heading of the level it is given", () => {
+    const at = (name: string, section?: string) => ({
+      name,
+      label: name,
+      section,
+      before: 1,
+      after: 2,
+    });
+    render(
+      <ChangeSummary
+        headingLevel={4}
+        changes={[at("Street", "Address"), at("Note"), at("City", "Address")]}
+      />,
+    );
+    expect(screen.getAllByRole("heading", { level: 4 })).toHaveLength(1);
+    expect(screen.getAllByRole("term").map((term) => term.textContent)).toEqual([
+      "Street",
+      "City",
+      "Note",
+    ]);
+  });
+
+  it("says a warning in words, what it leads to, and of which value a button is", () => {
+    render(
+      <ChangeSummary
+        changes={[{ ...three[0], effect: "From 1 June" } as SummaryChange]}
+        labels={{ ofValue: (label, when) => `(${label}, ${when})` }}
+      />,
+    );
+    expect(screen.getByRole("term")).toHaveTextContent("Warning: Price");
+    expect(screen.getByRole("definition")).toHaveTextContent("From 1 June");
+    expect(document.body).toHaveTextContent("More (Price, before)");
+    expect(document.body).toHaveTextContent("More (Price, after)");
+  });
+
+  it("leaves the buttons in their place while it saves, and takes nothing back", async () => {
+    const onTakeBack = vi.fn();
+    render(
+      <ChangeSummaryDialog
+        defaultOpen
+        changes={three}
+        onTakeBack={onTakeBack}
+        onSave={() => new Promise(() => {})}
+      />,
+    );
+    await userEvent.click(await screen.findByRole("button", { name: "Save" }));
+    await userEvent.click(button("Tax"));
+    expect(onTakeBack).not.toHaveBeenCalled();
+  });
+
+  it("puts the focus on Close when Cancel goes, and says Close as it is told", async () => {
+    const at = (changes: SummaryChange[]) => (
+      <ChangeSummaryDialog
+        defaultOpen
+        changes={changes}
+        onSave={() => {}}
+        labels={{ close: "Schließen" }}
+      />
+    );
+    const { rerender } = render(at(three));
+    (await screen.findByRole("button", { name: "Cancel" })).focus();
+    rerender(at([]));
+    expect(document.activeElement).toHaveAttribute("data-slot", "button");
+    expect(document.activeElement).toHaveTextContent("Schließen");
+    expect(screen.queryByRole("button", { name: "Close" })).toBeNull();
+  });
+
+  it("saves nothing more while it fades", async () => {
+    const onSave = vi.fn();
+    const at = (open: boolean) => (
+      <ChangeSummaryDialog open={open} changes={three} onSave={onSave} />
+    );
+    const { rerender } = render(at(true));
+    const save = await screen.findByRole("button", { name: "Save" });
+    const end = fadeForever();
+    rerender(at(false));
+    fireEvent.click(save);
+    expect(onSave).not.toHaveBeenCalled();
+    end();
+  });
+
+  it("can save in a new opening though the last answer never comes or is a late no", async () => {
+    const fails: ((error: Error) => void)[] = [];
+    const onSave = vi.fn(() => new Promise<void>((_, no) => fails.push(no)));
+    const at = (open: boolean) => (
+      <ChangeSummaryDialog open={open} changes={three} onSave={onSave} />
+    );
+    const { rerender } = render(at(true));
+    await userEvent.click(await screen.findByRole("button", { name: "Save" }));
+    rerender(at(false));
+    rerender(at(true));
+    await userEvent.click(await screen.findByRole("button", { name: "Save" }));
+    expect(onSave).toHaveBeenCalledTimes(2);
+    await act(async () => fails[0]?.(new Error("Too late.")));
+    expect(screen.queryByText("Too late.")).toBeNull();
+    await userEvent.keyboard("{Escape}");
     expect(screen.getByRole("dialog")).toBeInTheDocument();
   });
 
