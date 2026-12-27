@@ -113,7 +113,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Snippet file="with-words.tsx" title="components/with-words.tsx" />
           <P>
             If you use a component only once, you need no wrapper:{" "}
-            <InlineCode>{"<Pager {...de.pager} />"}</InlineCode> does it.
+            <InlineCode>{"<LoadMore {...de.loadMore} />"}</InlineCode> does it.
           </P>
           <P>
             If you copied the source, you can also change the English words in the component's file.

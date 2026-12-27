@@ -16,17 +16,16 @@ describe("The example", () => {
   it("takes its words, dates and prices from the files that the guide shows", () => {
     render(<WordsPanel />);
     const page = () => document.querySelector("[lang]")?.textContent?.replace(/\s/g, " ") ?? "";
-    expect(page()).toContain("21 bis 40 von 312");
+    expect(page()).toContain("20 von 52");
     expect(page()).toContain("1.249,50 €");
-    expect(screen.getByRole("navigation", { name: "Seiten" })).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Weiter" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Mehr laden" })).toBeTruthy();
     expect(page()).toContain("Donnerstag, 24. Dezember 2026");
     expect(screen.getByLabelText("Mehr")).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: "English" }));
-    expect(page()).toContain("21 to 40 of 312");
+    expect(page()).toContain("20 of 52");
     expect(page()).toContain("€1,249.50");
-    expect(screen.getByRole("button", { name: "Next" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Load more" })).toBeTruthy();
     expect(page()).toMatch(/Thursday,? 24 December 2026/);
     expect(screen.getByLabelText("Increase")).toBeTruthy();
   });

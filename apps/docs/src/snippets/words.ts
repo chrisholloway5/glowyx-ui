@@ -1,12 +1,12 @@
-import type { DateLabels, DialogContentProps, NumberFieldProps, PagerLabels } from "glowyx-ui";
+import type { DateLabels, DialogContentProps, LoadMoreLabels, NumberFieldProps } from "glowyx-ui";
 
 /** What the components say in one language. */
 export interface Words {
   locale: string;
   dates: DateLabels;
   dialog: Required<Pick<DialogContentProps, "closeLabel">>;
+  loadMore: { labels: LoadMoreLabels };
   numberField: Required<Pick<NumberFieldProps, "decrementLabel" | "incrementLabel">>;
-  pager: { label: string; labels: PagerLabels };
 }
 
 export const de: Words = {
@@ -34,23 +34,18 @@ export const de: Words = {
     cancel: "Abbrechen",
   },
   dialog: { closeLabel: "Schließen" },
-  numberField: { decrementLabel: "Weniger", incrementLabel: "Mehr" },
-  pager: {
-    label: "Seiten",
+  loadMore: {
     labels: {
-      previous: "Zurück",
-      next: "Weiter",
-      page: (page) => `Seite ${page}`,
-      position: (page, pageCount) => `${page} von ${pageCount}`,
-      announcement: (page, pageCount) => `Seite ${page} von ${pageCount}`,
-      more: "Weitere Seiten",
-      range: (from, to, total) => `${from} bis ${to} von ${total}`,
-      empty: "Keine Einträge",
-      pageSize: "Einträge pro Seite",
-      jump: "Gehe zu Seite",
-      jumpButton: "Los",
+      load: "Mehr laden",
+      loading: "Lädt",
+      retry: "Noch einmal versuchen",
+      error: "Das hat nicht geklappt.",
+      end: "Das ist alles",
+      count: (loaded, total) => (total ? `${loaded} von ${total}` : `${loaded} geladen`),
+      added: (added) => `${added} weitere geladen`,
     },
   },
+  numberField: { decrementLabel: "Weniger", incrementLabel: "Mehr" },
 };
 
 /** The components are in English already. */
