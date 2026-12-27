@@ -158,7 +158,7 @@ export default {
       id: "own-editor",
       title: "An editor of your own",
       text: "For one line of text, tell `GridFieldEditor` how a value is written and how it is read. For anything else, `useGridEditor` gives your field the keys that end an edit, and `describedBy` is for its `aria-describedby`. `draw` says what the cell shows, `misread` what a wrong value should have been, and `write` and `parse` turn a value into a text and back, for copying and pasting.",
-      code: 'function PercentEditor(props: GridEditorProps) {\n  return (\n    <GridFieldEditor\n      {...props}\n      inputMode="decimal"\n      write={(value) => String(Number(value) * 100)}\n      read={(text) => Number(text) / 100}\n    />\n  );\n}\nPercentEditor.draw = (value: unknown) => String(Number(value) * 100) + " %";',
+      code: 'function PercentEditor(props: GridEditorProps) {\n  const { write, parse } = PercentEditor;\n  return <GridFieldEditor {...props} inputMode="decimal" write={write} read={parse} />;\n}\nPercentEditor.write = (value: unknown) =>\n  typeof value === "number" ? String(Number((value * 100).toFixed(2))) : String(value ?? "");\nPercentEditor.parse = (text: string) => {\n  const typed = text.replace("%", "").trim();\n  if (!typed) return null;\n  const number = Number(typed);\n  return Number.isNaN(number) ? text : number / 100;\n};\nPercentEditor.draw = (value: unknown) =>\n  typeof value === "number" ? PercentEditor.write(value) + " %" : PercentEditor.write(value);\nPercentEditor.misread = (value: unknown) => (typeof value === "string" ? "number" : undefined);\n\nconst columns = [{ id: "discount", header: "Discount", edit: PercentEditor }];',
     },
     {
       id: "checks",

@@ -11,10 +11,12 @@ import {
   applyGridChanges,
   type DataGridHandle,
   type GridChange,
+  type GridEditorProps,
 } from "../../lib/data-grid-store.js";
 import type { DataColumn } from "../../lib/table-model.js";
 import { DataGrid, type DataGridProps } from "./data-grid.js";
 import { DataGridNextError, DataGridRowButtons, gridEditors } from "./data-grid-editing.js";
+import { GridFieldEditor } from "./data-grid-editor.js";
 
 /** How often a cell was drawn. Each one asks for its classes once. */
 const draws = vi.hoisted(() => ({ cells: 0 }));
@@ -154,6 +156,23 @@ const names = () =>
 const wanted = () =>
   asked.mock.lastCall?.[0].map(({ id, column, value }) => `${id} ${column} ${String(value)}`);
 
+/** The example in the docs of an editor of one's own. */
+function PercentEditor(props: GridEditorProps) {
+  const { write, parse } = PercentEditor;
+  return <GridFieldEditor {...props} inputMode="decimal" write={write} read={parse} />;
+}
+PercentEditor.write = (value: unknown) =>
+  typeof value === "number" ? String(Number((value * 100).toFixed(2))) : String(value ?? "");
+PercentEditor.parse = (text: string) => {
+  const typed = text.replace("%", "").trim();
+  if (!typed) return null;
+  const number = Number(typed);
+  return Number.isNaN(number) ? text : number / 100;
+};
+PercentEditor.draw = (value: unknown) =>
+  typeof value === "number" ? `${PercentEditor.write(value)} %` : PercentEditor.write(value);
+PercentEditor.misread = (value: unknown) => (typeof value === "string" ? "number" : undefined);
+
 beforeEach(() => {
   asked.mockReset();
   draws.cells = 0;
@@ -182,9 +201,46 @@ describe("gridEditors", () => {
       goTo(0, column);
       await user.keyboard("{F2}");
       expect(field(), column).toHaveAccessibleDescription(words);
+      expect(field(), column).toBeInvalid();
       await user.keyboard("{Escape}");
     }
     expect(screen.getByRole("checkbox")).toHaveAccessibleDescription("This is neither yes nor no");
+    expect(screen.getByRole("checkbox")).toBeInvalid();
+  });
+
+  it.each([null, undefined])(
+    "shows and opens a cell without a value as empty: %s",
+    async (nothing) => {
+      const user = userEvent.setup();
+      const { id, ...values } = tasks[0] as Task;
+      const bare = Object.fromEntries(Object.keys(values).map((column) => [column, nothing]));
+      render(<Sheet start={[{ id, ...bare } as unknown as Task]} />);
+      expect(screen.getByRole("checkbox")).toBeValid();
+      for (const column of ["name", "state", "due", "note", "tags", "site"] as const) {
+        expect(text(0, column), column).toBe("");
+        expect(cell(0, column), column).not.toHaveAttribute("aria-invalid");
+        goTo(0, column);
+        await user.keyboard("{F2}");
+        expect(field(), column).toHaveValue("");
+        expect(field(), column).toBeValid();
+        await user.keyboard("{Enter}");
+      }
+      expect(asked).not.toHaveBeenCalled();
+    },
+  );
+
+  it("keeps what was written or chosen when somebody clicks elsewhere", async () => {
+    const user = userEvent.setup();
+    render(<Sheet />);
+    goTo(2, "note");
+    await user.keyboard("Long ones");
+    await user.click(cell(0, "due"));
+    expect(wanted()).toEqual(["c note Long ones"]);
+    goTo(2, "state");
+    await user.keyboard("{F2}");
+    await user.selectOptions(field(), "Waiting");
+    await user.click(cell(0, "due"));
+    expect(wanted()).toEqual(["c state waiting"]);
   });
 
   it("renders on a server, and has no axe violations", async () => {
@@ -204,6 +260,7 @@ describe("gridEditors", () => {
     const user = userEvent.setup();
     render(<Sheet />);
     expect(text(0, "state")).toBe("Open");
+    expect(text(1, "state")).toContain("late");
     expect(cell(1, "state")).toHaveAttribute("aria-invalid", "true");
     expect(cell(1, "state")).toHaveAccessibleDescription("This is not one of the choices");
     goTo(0, "state");
@@ -229,7 +286,10 @@ describe("gridEditors", () => {
             ...column,
             filter: {
               kind: "choice" as const,
-              options: ["Open", "Overdue", "Void"].map((label) => ({ value: label, label })),
+              options: ["Open", "Overdue", "Oval", "Void"].map((label) => ({
+                value: label,
+                label,
+              })),
             },
           }
         : column,
@@ -242,6 +302,9 @@ describe("gridEditors", () => {
     now.mockReturnValue(900);
     await user.keyboard("v");
     expect(field()).toHaveDisplayValue("Overdue");
+    await user.keyboard("a");
+    expect(field()).toHaveDisplayValue("Oval");
+    await user.keyboard("{Escape}ov");
     // No choice begins with it: what is chosen stays.
     await user.keyboard("x");
     expect(field()).toHaveDisplayValue("Overdue");
@@ -360,12 +423,17 @@ describe("gridEditors", () => {
     await user.keyboard("x{Escape}");
     expect(asked).toHaveBeenCalledTimes(1);
     expect(cell(1, "note")).toHaveFocus();
+    await user.keyboard("x{Alt>}{Enter}{/Alt}{Enter}");
+    expect(wanted()).toEqual(["b note x\n"]);
   });
 
   it("makes a list of words, each once, and asks for nothing when none has changed", async () => {
     const user = userEvent.setup();
     render(<Sheet />);
     expect(cell(0, "tags").querySelectorAll("bdi")).toHaveLength(2);
+    act(() => put((rows) => rows.map((row) => ({ ...row, tags: ["Bath, tiles"] }))));
+    expect(cell(0, "tags").querySelectorAll("bdi")).toHaveLength(1);
+    act(() => put(() => tasks));
     goTo(0, "tags");
     await user.keyboard("{F2}");
     expect(field()).toHaveValue("home, outside");
@@ -408,6 +476,50 @@ describe("gridEditors", () => {
     expect(columns.map((column, place) => parse(texts[place] ?? "", column))).toEqual(
       columns.map(({ id }) => first[id as keyof Task]),
     );
+    const done = columns[at.done] as DataColumn<Task>;
+    const read = (words: string[]) => words.map((word) => parse(word, done));
+    expect(read([" TRUE", "Yes", "1", "x"])).toEqual([true, true, true, true]);
+    expect(read(["False", "NO", "0", ""])).toEqual([false, false, false, false]);
+    expect(read(["maybe"])).toEqual(["maybe"]);
+    const state = columns[at.state] as DataColumn<Task>;
+    expect(["READY", "waiting", "gone", ""].map((word) => parse(word, state))).toEqual([
+      "ready",
+      "waiting",
+      "gone",
+      null,
+    ]);
+    expect(write({ ...first, done: "maybe" }, done)).toBe("maybe");
+  });
+
+  it("takes an editor of the app's own, which says what a cell shows, holds and reads", async () => {
+    const user = userEvent.setup();
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const discount: DataColumn<Task> = {
+      id: "note",
+      header: "Discount",
+      edit: PercentEditor,
+    };
+    const start = [0.07, null, "a lot"].map((note, place) => ({ ...tasks[place], note }));
+    render(<Sheet cols={[discount]} start={start as unknown as Task[]} />);
+    const first = (row: number) => document.querySelector(`[data-grid-cell="${row}:0"]`);
+    expect([0, 1].map((row) => first(row)?.textContent)).toEqual(["7 %", ""]);
+    expect(first(2)).toHaveTextContent(/^a lot/);
+    expect(first(2)).toHaveAccessibleDescription("This is not a number");
+    act(() => (first(0) as HTMLElement).focus());
+    await user.keyboard("{F2}");
+    expect(field()).toHaveValue("7");
+    await user.keyboard(".5{Enter}");
+    expect(asked.mock.lastCall?.[0][0]?.value).toBe(0.075);
+    expect(first(0)).toHaveTextContent("7.5 %");
+    const { parse } = grid.current as DataGridHandle<Task>;
+    expect(["12 %", "", "some"].map((word) => parse(word, discount))).toEqual([0.12, null, "some"]);
+    expect(warn).not.toHaveBeenCalled();
+    warn.mockRestore();
+  });
+
+  it("shows the value of a column of choices that names none", () => {
+    render(<Sheet cols={[{ id: "state", header: "State", edit: "select" }]} />);
+    expect(document.querySelector("tbody [data-column=state]")).toHaveTextContent("open");
   });
 });
 
