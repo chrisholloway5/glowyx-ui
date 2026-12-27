@@ -1,11 +1,11 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 743,
-    "templates": 5,
+    "components": 782,
+    "templates": 6,
     "icons": 7085,
     "fonts": 532,
-    "variables": 1255,
+    "variables": 1267,
     "hooks": 105,
     "themes": 1,
     "kits": 0
@@ -53,6 +53,7 @@
       "interval-timer": "Interval Timer | Runs through rounds of work and rest, and shows and says what comes next.",
       "period-stepper": "Period Stepper | Go to the previous or next day, week, month or year, with the period between.",
       "recurrence-editor": "Recurrence Editor | Says how something repeats: every weekday, or monthly on the last Friday.",
+      "resource-scheduler": "Resource Scheduler | People or things in rows against a line of days or hours, with bars to plan by.",
       "time-grid": "Time Grid | Columns of days or people against the hours: the ground for week views and planners.",
       "time-range-field": "Time Range Field | From and to in one field, with the length in between and nights that end next day.",
       "time-slots": "Time Slots | Free times of one day as buttons, in groups for morning, afternoon and evening.",
@@ -72,13 +73,18 @@
       "empty-illustrations": "Empty Illustrations | Pictures for lists, searches, inboxes and carts with nothing in them.",
       "error-illustrations": "Error Illustrations | Pictures for pages not found, broken, offline, closed or forbidden.",
       "feed": "Feed | A stream of posts or news that grows as people read, with a notice of new ones.",
+      "json-viewer": "JSON Viewer | Browses JSON as a tree that folds, searches and copies values or their paths.",
       "kanban": "Kanban | A board of columns with cards that move from one to the next.",
       "link-preview": "Link Preview | Shows what a web address leads to: site, title, a line of text and a picture.",
+      "live-value": "Live Value | Marks a value for a moment when it rises or falls, and shows when it is old.",
       "org-chart": "Org Chart | People and their teams as a tree of cards that opens level by level.",
+      "parameter-list": "Parameter List | Documents props, settings or an API's fields with type, default and meaning.",
       "person-parts": "Person Parts | A colleague's picture, name, role and links, for team pages of every shape.",
       "question-list": "Question List | Questions that open to their answers, with an address for each one.",
       "quote-parts": "Quote Parts | A customer's words with who said them, where and when, and a mark on sample text.",
+      "record-panel": "Record Panel | Opens one row of a table beside the list, with the next and the previous one a press away.",
       "sortable-tree": "Sortable Tree | A nested list people arrange by dragging, from a menu or with the keyboard.",
+      "support-table": "Support Table | Which features work where: in browsers, versions or plans, since when and with what limits.",
       "swipe-actions": "Swipe Actions | Actions behind a row that a swipe brings out, and the same ones in a menu.",
       "tree-view": "Tree View | Things inside things: folders, categories, places, with choosing and ticking.",
       "virtual-table": "Virtual Table | Lets a Data Table hold a hundred thousand rows by drawing only those in view.",
@@ -297,15 +303,20 @@
       "cv-page": "CV Page | One person's working life on a page that reads in a minute and prints on two sheets."
     },
     "sections-heroes": {
+      "hero-picture-full": "Full Picture Hero | A picture over the whole width, with words at its foot that can be read on any.",
       "hero-screen-below": "Hero with a Screen Below | Centred words with a wide product screen beneath, the top of it above the fold.",
       "hero-portfolio": "Portfolio Hero | Somebody's own page: who, what, free from when, and the newest work in a row.",
       "hero-statement": "Statement Hero | One sentence as large as the page, with small pictures between its words."
     },
     "sections-frames": {
       "site-footer-directory": "Directory Footer | A site map for a large site: many groups set like an index, and a field to find a page.",
+      "site-footer-docs": "Documentation Footer | Where to read on, whether the page helped, who can mend it, and how old its text is.",
+      "site-header-docs": "Documentation Header | Search first, the version people read and its parts, and a way out of a version that is old.",
       "site-header-floating": "Floating Site Header | A pill above the page that draws together as people scroll, and unrolls on a phone.",
       "site-footer-email": "Footer with Email Address | The end of a page as one address, as large as it fits, to write to or to copy.",
+      "site-footer-wordmark": "Footer with Large Name | The name as wide as the page at the very end, with a few links above it.",
       "site-footer-newsletter": "Footer with Newsletter | Links beside a field for the newsletter, with what people get, how often, and a letter to look at first.",
+      "site-header-fullscreen": "Full Screen Menu Header | Only a logo and the word Menu; pressing it opens a stage with huge links.",
       "site-header-one-page": "One-page Header | Links to the parts of a single page, with the current one marked, and an action that joins when it is needed.",
       "page-intro-plain": "Page Opening | The top of an inside page: where people are, its title and one sentence.",
       "page-intro-facts": "Page Opening with Facts | Title at the start, a list of hard facts at the end: for projects, services and jobs.",
@@ -316,6 +327,7 @@
       "site-header-simple": "Simple Site Header | Logo, a handful of links and two buttons in one row, with a sheet on a phone.",
       "site-footer-columns": "Site Footer with Columns | Your pages in four named columns, with logo, a line of text and the legal row.",
       "site-header-focus": "Site Header for One Task | Only the logo, the step that people are at, somebody to ask and a way out: no other link.",
+      "site-header-over-hero": "Site Header over a Picture | See-through on the opening picture, solid as soon as the picture has gone.",
       "site-header-menus": "Site Header with Menus | Links that open small panels of pages, each with an icon and a line of text."
     },
     "sections-features": {
@@ -334,6 +346,7 @@
       "pricing-table": "Pricing Table | Every feature of every plan in one table whose heads stay in view."
     },
     "sections-proof": {
+      "case-study": "Case Study | A customer's story as a page: the facts, the problem, what was done, what came of it.",
       "testimonials-cases": "Customer Stories | Stories of customers as cards: who, what was done, one result, and the way to read it.",
       "logos-row": "Logos in a Row | A quiet row of customer or partner marks under a short sentence.",
       "logos-marquee": "Logos: Moving Rows | Marks that glide past in one or two rows, with a button that stops them.",
@@ -357,6 +370,7 @@
       "questions-split": "Questions with a Person | Questions at one side, and at the other the title and somebody to ask, who stays in view."
     },
     "sections-writing": {
+      "api-reference-page": "API Reference Page | Every call of an interface: what goes in, what comes back, and the code beside it.",
       "article-header": "Article Opening | Topic, title, summary, byline and picture: the top of an article in four layouts.",
       "article-author": "Article: About the Author | Who wrote this: a face, a few lines, their website and what else they wrote.",
       "article-end": "Article: Ending | Topics, sharing, a short \"Was this useful?\" and the way to the piece before and after.",
@@ -367,9 +381,12 @@
       "blog-magazine": "Blog: Front Page | A front page with sections: a lead story, briefs, an opinion column and topics.",
       "blog-list": "Blog: Titles and Dates | Articles as plain lines with date, title and a sentence, without any pictures.",
       "blog-topic": "Blog: Topic Page | Everything on one subject: what it is about, where to begin, its parts, then the rest.",
-      "changelog-page": "Changelog | What changed and when: releases by date, with a search and kinds to filter."
+      "changelog-page": "Changelog | What changed and when: releases by date, with a search and kinds to filter.",
+      "docs-home-page": "Documentation Home Page | The front door of a documentation: a way in for people who are new, and one for all others.",
+      "docs-page": "Documentation Page | The list of all pages, your text, and what is on the page, down to a phone and to paper."
     },
     "sections-pages": {
+      "job-page": "Job Page | One job: what one does, what it pays, how it goes on, and a short application.",
       "legal-page": "Legal Page | Terms or a privacy notice with numbered clauses, contents and dates of change.",
       "not-found-page": "Page Not Found | Says the address leads nowhere, guesses what was meant and offers a search.",
       "search-results-page": "Site Search Results | Results of a website's search with the words marked, kinds to filter and a way on.",
@@ -378,15 +395,28 @@
       "team-hiring": "Team: With Free Places | The team's faces, and among them empty chairs that lead to the open jobs."
     },
     "sections-shop": {
+      "cart-drawer": "Cart Drawer | The cart beside the page: what was just put in, the sum and the way to pay.",
+      "cart-page": "Cart Page | The goods with their quantities, what they come to, and the way to pay.",
       "category-tiles": "Category Tiles | The departments of a shop as pictures with names, in a grid without a hole.",
+      "checkout-steps": "Checkout in Steps | A checkout that asks one thing at a time and folds each answer into a line.",
+      "delivery-returns": "Delivery and Returns | What sending costs and how long it takes, by country, and how to send something back.",
+      "food-item": "Dish Options | One dish with its sizes, extras and wishes, priced as you choose.",
       "product-details": "Product Details | The story, facts, care and papers of a product, open enough to be found.",
       "product-list": "Product List | A department of a shop: filters with the number behind each, an order, and more.",
+      "product-page": "Product Page | One product with its pictures, choices, delivery day and the way into the cart.",
       "product-reviews": "Product Reviews | What buyers say: the spread of stars, their pictures, filters and the reviews.",
       "product-shelf": "Product Shelf | A handful of products and why they stand there: seen last, new, goes well with.",
+      "food-menu": "Restaurant Menu to Order | A kitchen's menu with sections that follow the scroll and the order beside it.",
       "shop-campaign": "Shop Campaign | A season or a sale: a picture, a sentence, its terms, and goods that it is about."
     },
+    "sections-bookings": {
+      "table-booking": "Table Booking | A table for some people, on a day, at a time: booked in three presses."
+    },
     "sections-dashboards": {
-      "figures-row": "Figures in a Row | Three to six key figures side by side, each with its change and a small line."
+      "figures-row": "Figures in a Row | Three to six key figures side by side, each with its change and a small line.",
+      "panel-attention": "Needs You Now | What has to be dealt with today, worst first, each with its next step and an Undo.",
+      "dashboard-start": "Start Page | The first page after signing in: who waits, what is next, and where one left off.",
+      "panel-trend": "Trend with a Breakdown | One figure over time, with its total and change, split by whatever explains it."
     },
     "sections-accounts": {
       "invite-accept": "Accept an Invitation | Says who invites whom into what, with a way for the wrong account and a dead link.",
@@ -399,13 +429,25 @@
       "verify-code": "Verify Code | Six digits from a mail or a text message, filled in by the phone, a paste or by hand."
     },
     "sections-settings": {
+      "settings-account": "Account Settings | The address you sign in with, the ones that get you back in, a phone number, and the end.",
+      "settings-sessions": "Devices and Sessions | Every device and program that is signed in, and one press to end any of it.",
+      "settings-password": "Password Settings | Changes the password, or adds a first one for people who came in through a provider.",
+      "settings-profile": "Profile Settings | Picture, name, short name and a few lines about yourself, beside the card that others see.",
+      "settings-security": "Security Settings | What protects the account at a glance, the next thing to do, and what happened lately.",
+      "settings-page": "Settings on One Page | Every setting of a small product on one page, with jump links and one Save bar.",
+      "settings-shell": "Settings Shell | The frame of a settings area: grouped pages, a search, and a list of its own on phones.",
       "two-step-setup": "Two-step Setup | Switches on the second step: an app, a passkey or messages, one try, and codes to save."
     },
     "sections-work": {
+      "bulk-change": "Bulk Change | Changes some fields of many records at once, with a look at the result before.",
+      "form-create": "Create Form | A form page in sections, each with its explanation beside the fields, then Create.",
+      "export-dialog": "Export Dialog | Which rows, which columns and in what form: a file that arrives as expected.",
+      "form-drawer": "Quick Create Drawer | A short form that opens over the list, saves, and can begin the next one at once.",
       "shell-sidebar": "Sidebar Shell | An app's frame with a sidebar: workspace, grouped pages, search, account and content."
     },
     "templates": {
       "admin-panel": "Admin Panel | The inside of a shop or a product: lists to work through, records and figures.",
+      "ai-chat-app": "AI Chat | An app to talk with an assistant of your own, which keeps long talks easy to find.",
       "docs-site": "Documentation | A handbook for a product: guides and reference from Markdown files, with a search.",
       "portfolio": "Portfolio | A website for one person who shows their work and wants to be asked for more.",
       "restaurant": "Restaurant | A website for a restaurant, with a menu, tables to book and dishes to take home.",
