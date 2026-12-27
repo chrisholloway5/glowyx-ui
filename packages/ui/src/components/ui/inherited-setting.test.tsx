@@ -147,9 +147,9 @@ describe("InheritedSetting", () => {
     view.rerender(setting({ value: { own: true, value: 5 } }));
     expect(screen.getByRole("spinbutton")).toHaveFocus();
     view.rerender(setting({ value: { own: true, value: 6 } }));
-    expect(screen.getByRole("spinbutton").getAttribute("aria-describedby")?.split(" ")).toHaveLength(
-      1,
-    );
+    expect(
+      screen.getByRole("spinbutton").getAttribute("aria-describedby")?.split(" "),
+    ).toHaveLength(1);
   });
 
   it("lets the control change the value, and takes all out of use when disabled", () => {
@@ -274,5 +274,44 @@ describe("InheritedSetting", () => {
     expect(ref.current).toBe(container.firstElementChild);
     expect(container.firstElementChild).toHaveClass("opacity-90");
     await expectNoA11yViolations(document.body);
+  });
+
+  it("goes back to the common value when its form is reset", async () => {
+    const { container } = render(
+      <form>
+        <InheritedSetting format={String} above={{ value: "a", from: "Company" }} name="theme">
+          {() => <input aria-label="Theme" />}
+        </InheritedSetting>
+        <button type="reset">Reset</button>
+      </form>,
+    );
+    const sent = () => container.querySelector<HTMLInputElement>("[type=hidden]")?.value;
+    await userEvent.click(screen.getByRole("button", { name: /^(?!Reset)/ }));
+    expect(sent()).toBe("a");
+    await userEvent.click(screen.getByRole("button", { name: "Reset" }));
+    await vi.waitFor(() => expect(sent()).toBe(""));
+  });
+
+  it("keeps the app's own handlers and label", () => {
+    const onFocus = vi.fn();
+    const onKeyDown = vi.fn();
+    const onKeyDownCapture = vi.fn();
+    const { container } = render(
+      <InheritedSetting
+        format={String}
+        above={{ value: "a", from: "Company" }}
+        {...{ onFocus, onKeyDown, onKeyDownCapture }}
+        aria-label="Ours"
+      >
+        {() => <input aria-label="Theme" />}
+      </InheritedSetting>,
+    );
+    const part = container.querySelector("[data-slot=inherited-setting]") as HTMLElement;
+    expect(part).toHaveAttribute("aria-label", "Ours");
+    fireEvent.focus(part);
+    fireEvent.keyDown(part, { key: "a" });
+    expect(onFocus).toHaveBeenCalled();
+    expect(onKeyDown).toHaveBeenCalled();
+    expect(onKeyDownCapture).toHaveBeenCalled();
   });
 });

@@ -11,8 +11,8 @@ import {
   useId,
   useRef,
 } from "react";
-import { useControllableState } from "../../hooks/use-controllable-state.js";
 import { useFocusHandover } from "../../hooks/use-focus-handover.js";
+import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
@@ -132,17 +132,22 @@ function Setting<T>(
 ) {
   const words = { ...defaultLabels, ...labels };
   const id = useId();
-  const [setting, setSetting] = useControllableState<InheritedValue<T>>({
-    value: valueProp,
-    defaultValue: defaultValue ?? { own: false, value: above.value },
-    onValueChange,
-    name: "value",
-  });
+  const reset = useFormReset(forwardedRef);
+  const [setting, hold] = useResetValue<InheritedValue<T>>(
+    reset.key,
+    valueProp,
+    defaultValue ?? { own: false, value: above.value },
+    (a, b) => a.own === b.own && Object.is(a.value, b.value),
+  );
+  const setSetting = (next: InheritedValue<T>) => {
+    hold(next);
+    onValueChange?.(next);
+  };
   const isLocked = locked !== undefined && locked !== null && locked !== false;
   const isOwn = setting.own && !isLocked;
 
   const root = useRef<HTMLDivElement>(null);
-  const ref = useMergedRefs(root, forwardedRef);
+  const ref = useMergedRefs(root, reset.ref);
   /** Where the focus goes after a press of one of the two buttons. */
   const goTo = useRef<"control" | "button" | null>(null);
   useIsomorphicLayoutEffect(() => {
@@ -200,12 +205,6 @@ function Setting<T>(
     {
       className,
       tabIndex: -1,
-      // A held key would go on into what has just got the focus.
-      onKeyDownCapture: (event: KeyboardEvent) => {
-        if (!event.repeat || event.key !== "Enter") return;
-        event.preventDefault();
-        event.stopPropagation();
-      },
       ...props,
       children: (
         <>
@@ -314,7 +313,16 @@ function Setting<T>(
       ),
     },
     ref as ForwardedRef<HTMLElement>,
-    { "data-own": isOwn ? "" : undefined, "data-size": size },
+    {
+      "data-own": isOwn ? "" : undefined,
+      "data-size": size,
+      // A held key would go on into what has just got the focus.
+      onKeyDownCapture: (event: KeyboardEvent) => {
+        if (!event.repeat || event.key !== "Enter") return;
+        event.preventDefault();
+        event.stopPropagation();
+      },
+    },
   );
 }
 
