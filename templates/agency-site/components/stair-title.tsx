@@ -85,7 +85,7 @@ export function StairTitle({
             className="stair-line"
             style={{ "--line": at + 1 } as CSSProperties}
           >
-            <span className="wrap-anywhere">
+            <span className="wrap-anywhere" data-line={below === "ink" ? line : undefined}>
               {hasStop && at === lines.length - 1 ? (
                 <>
                   {line.slice(0, -1)}

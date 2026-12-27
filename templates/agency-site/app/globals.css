@@ -123,6 +123,8 @@ figcaption {
   display: grid;
   grid-template-columns: repeat(calc(var(--lines) - 1), var(--tread)) minmax(0, 1fr);
   --tread: clamp(1.25rem, 7cqi, 6rem);
+  /* For the tails of the last line. */
+  padding-bottom: 0.2em;
   font-weight: 800;
   font-size: var(--size);
   letter-spacing: -0.045em;
@@ -161,6 +163,30 @@ figcaption {
   width: 200vw;
 }
 
+/* By day the tails of g and p would be ink on ink. So the same words stand there again, light, and cut off above it. */
+.stair-line > [data-line] {
+  position: relative;
+}
+.stair-line > [data-line]::after {
+  --beyond: calc(100% - var(--step, var(--tread)));
+  position: absolute;
+  inset: 0;
+  padding-top: 0.06em;
+  color: oklch(0.985 0.003 116);
+  clip-path: inset(calc(100% - 0.17em - 0.5px) var(--beyond) 0 0);
+  content: attr(data-line) / "";
+}
+[dir="rtl"] .stair-line > [data-line]::after {
+  clip-path: inset(calc(100% - 0.17em - 0.5px) 0 0 var(--beyond));
+}
+.stair-line:last-child,
+[data-spread] > .stair-line {
+  --step: 100%;
+}
+.dark .stair-line > [data-line]::after {
+  content: none;
+}
+
 /* On a wide page the few words of the first one stand side by side, each on the whole of its step. */
 @container (min-width: 56rem) {
   .stair-title[data-spread] {
@@ -196,7 +222,7 @@ figcaption {
     --letter: calc(100cqi / var(--whole));
     position: absolute;
     inset-inline-end: 0;
-    bottom: calc(var(--letter) * 1.02);
+    bottom: calc(var(--letter) * 1.22);
     width: calc(var(--letter) * 2.95);
     height: calc(var(--letter) * 2.6);
     margin-top: 0;
@@ -360,6 +386,14 @@ body {
 .came-down-cm::before {
   content: counter(cm);
 }
+@media (width < 40rem) {
+  .one-to-one {
+    display: none;
+  }
+}
+body:has(.own-stair[data-smaller]) .one-to-one {
+  display: none;
+}
 
 /* On paper every ground is white, and nothing goes down but the words. */
 @media print {
@@ -379,17 +413,10 @@ body {
     --primary-foreground: #fff;
   }
   .stair-line::before,
+  .stair-line > [data-line]::after,
   .flight {
     display: none;
   }
-}
-@media (width < 40rem) {
-  .one-to-one {
-    display: none;
-  }
-}
-body:has(.own-stair[data-smaller]) .one-to-one {
-  display: none;
 }
 
 /* The stair that a page is about, at the end of the page. */

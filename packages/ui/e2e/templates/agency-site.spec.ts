@@ -665,3 +665,39 @@ for (const [width, scale] of [
     await context.close();
   });
 }
+
+test("the tails of a title are seen on the ground below it too", async ({ page }) => {
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await openTemplate(page, { id, show: "/work/" }, { mode: "light" });
+    // "what we got wrong": two of its letters reach into the ink.
+    const words = page.locator(".stair-line > span").last();
+    const { x, y, w, tail } = await words.evaluate((each) => {
+      const { left, bottom, width } = each.getBoundingClientRect();
+      const tail = Number.parseFloat(getComputedStyle(each).fontSize) * 0.17;
+      return { x: left, y: bottom - tail, w: width, tail };
+    });
+    const clip = { x, y: Math.ceil(y) + 1, width: w, height: Math.floor(tail) - 1 };
+    const { channels } = await sharp(await page.screenshot({ clip }))
+      .greyscale()
+      .stats();
+    expect(channels[0]?.max, `at ${width}`).toBeGreaterThan(200);
+  }
+});
+
+test("what comes next cuts no tail of a title", async ({ page }) => {
+  for (const width of [390, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const show of ["/", "/work/", "/services/"]) {
+      await openTemplate(page, { id, show }, { mode: "dark" });
+      const y = await page.locator(".stair-room").evaluate((room) => {
+        for (const each of room.querySelectorAll(".stair-line > span")) each.textContent = "gypsy";
+        for (const each of room.querySelectorAll("img")) each.remove();
+        return room.getBoundingClientRect().bottom;
+      });
+      const clip = { x: 0, y: Math.floor(y) - 2, width, height: 1 };
+      const { channels } = await sharp(await page.screenshot({ clip })).stats();
+      expect(Math.max(...channels.map(({ stdev }) => stdev)), `${show} at ${width}`).toBe(0);
+    }
+  }
+});
