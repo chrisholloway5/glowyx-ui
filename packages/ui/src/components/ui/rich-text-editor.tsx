@@ -887,6 +887,8 @@ function listenForKeys(
         const target = event.target as Element;
         const link = target.closest?.("a");
         if (link && (event.metaKey || event.ctrlKey)) {
+          // Where the text can only be read, the browser would open it once more.
+          event.preventDefault();
           window.open(link.href, "_blank", "noopener");
           return true;
         }
