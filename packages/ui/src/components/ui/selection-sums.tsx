@@ -251,7 +251,6 @@ const FromGrid = forwardRef<HTMLElement, Omit<FiguresProps, "source">>(
     const range = useDataGridState((state) => state.range);
     const saving = useDataGridState((state) => state.saving);
     const grid = useDataGrid();
-    // biome-ignore lint/correctness/useExhaustiveDependencies: a value that is being saved counts as it is shown
     const source = useMemo((): ValueSource => {
       if (!range) return empty;
       const { start, end } = range;

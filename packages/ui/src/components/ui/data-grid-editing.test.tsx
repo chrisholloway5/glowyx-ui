@@ -484,6 +484,46 @@ describe("useGridHistory", () => {
     expect(names()).toEqual(["One", "Call the plumber", "Buy screws"]);
   });
 
+  it("takes back what a server has made of a value, but not what it hasn't got to yet", async () => {
+    const user = userEvent.setup();
+    const set = (id: string, name: string) =>
+      put((rows) => rows.map((row) => (row.id === id ? { ...row, name } : row)));
+    const { rerender } = render(<Sheet onCellsChange={async () => set("a", "Trimmed")} />);
+    goTo(0, "name");
+    await user.keyboard("trimmed {Enter}");
+    await waitFor(() => expect(names()[0]).toBe("Trimmed"));
+    await user.keyboard("{Control>}z{/Control}");
+    // Not the step before it, and no word of somebody else.
+    await waitFor(() => expect(said()).toMatch(/Undone, 1 cell$/));
+    expect(history.canRedo).toBe(true);
+
+    // The app answers later, without a promise.
+    rerender(<Sheet onCellsChange={() => {}} />);
+    goTo(1, "name");
+    await user.keyboard("Late{Enter}");
+    await act(() => new Promise((done) => setTimeout(done, 5)));
+    act(() => set("b", "Late"));
+    rerender(<Sheet />);
+    await user.keyboard("{Control>}z{/Control}");
+    expect(names()[1]).toBe("Call the plumber");
+  });
+
+  it("leaves a value of a later step to that one", async () => {
+    const user = userEvent.setup();
+    render(<Sheet />);
+    const answers: (() => void)[] = [];
+    asked.mockImplementation(() => new Promise((done) => answers.push(() => done(null))));
+    goTo(0, "name");
+    await user.keyboard("One{Enter}{ArrowUp}Two{Enter}");
+    for (const answer of answers.splice(0)) await act(async () => answer());
+    await waitFor(() => expect(names()[0]).toBe("Two"));
+    asked.mockReset();
+    await user.keyboard("{Control>}z{/Control}");
+    expect(names()[0]).toBe("One");
+    await user.keyboard("{Control>}z{/Control}");
+    expect(names()[0]).toBe("Paint the door");
+  });
+
   it("forgets a deed that was refused, and can try a refused step again", async () => {
     const user = userEvent.setup();
     render(<Sheet />);

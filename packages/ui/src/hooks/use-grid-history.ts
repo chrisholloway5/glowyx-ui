@@ -1,7 +1,13 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import type { DataGridHandle, GridChange, GridFeature } from "../lib/data-grid-store.js";
+import {
+  type DataGridHandle,
+  type GridChange,
+  type GridFeature,
+  type GridPlace,
+  isSameValue,
+} from "../lib/data-grid-store.js";
 import { useStableCallback } from "./use-stable-callback.js";
 
 /** The words of a grid's history. Numbers come as text, written for the reader's language. */
@@ -47,7 +53,7 @@ const defaultLabels: GridHistoryLabels = {
   nothingToRedo: "Nothing to redo",
 };
 
-type Step = readonly GridChange[];
+type Step = GridChange[];
 type Way = "undo" | "redo";
 /** A step that is being taken, and what it is on the other side when it is there. */
 interface Taken {
@@ -81,20 +87,51 @@ export function useGridHistory<Row>({
     setCan((last) => (last.undo === next.undo && last.redo === next.redo ? last : next));
   };
 
+  /**
+   * Takes over what the app has made of new values, such as a price that a server has rounded. Else the way back would
+   * take that for somebody else's change. What a later step has changed again is that one's.
+   */
+  const settle = (step: Step | undefined) => {
+    const { undo } = steps.current;
+    const at = step ? undo.indexOf(step) : -1;
+    if (!grid.current || !step || at < 0) return;
+    const { getState, getRowId, value } = grid.current;
+    const { rows, columns } = getState();
+    const nameOf = ({ id, column }: GridPlace) => `${column}\n${id}`;
+    const later = new Set(undo.slice(at + 1).flatMap((each) => each.map(nameOf)));
+    const ids = new Set(step.map(({ id }) => id));
+    const rowOf = new Map(
+      rows.filter((row) => ids.has(getRowId(row))).map((row) => [getRowId(row), row]),
+    );
+    const columnOf = new Map(columns.map((column) => [column.id, column]));
+    step.forEach((cell, place) => {
+      const row = rowOf.get(cell.id);
+      const column = columnOf.get(cell.column);
+      if (row === undefined || !column || later.has(nameOf(cell))) return;
+      const now = value(row, column);
+      // Still the old one where the app hasn't got to it.
+      if (!isSameValue(now, cell.before)) step[place] = { ...cell, value: now };
+    });
+  };
+
   const onChange = useStableCallback(
-    (changes: Step, _by: string, saved: Promise<unknown> | undefined) => {
+    (changes: readonly GridChange[], _by: string, saved: Promise<unknown> | undefined) => {
       const { undo, redo } = steps.current;
       const own = taken.current;
+      const made = [...changes];
       if (!own) {
-        undo.push(changes);
+        undo.push(made);
         undo.splice(0, undo.length - limit);
         redo.length = 0;
         show();
       }
-      saved?.catch(() => {
+      // Once the grid has drawn the app's answer.
+      const later = () => setTimeout(() => settle(own ? own.back : made));
+      if (!saved) later();
+      saved?.then(later, () => {
         // Refused, so the old values are back: there is nothing to undo, or it can be tried again.
         const { current } = steps;
-        const gone = own ? own.back : changes;
+        const gone = own ? own.back : made;
         for (const way of ["undo", "redo"] as const) {
           current[way] = current[way].filter((step) => step !== gone);
         }
@@ -127,7 +164,7 @@ export function useGridHistory<Row>({
       own.back =
         way === "undo"
           ? changes.map(({ value, before, ...cell }) => ({ ...cell, value: before, before: value }))
-          : changes;
+          : [...changes];
       to.push(own.back);
       // A button for it keeps the focus.
       if (current.element()?.matches(":focus-within")) current.focus(first);
