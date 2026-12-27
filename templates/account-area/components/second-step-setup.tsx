@@ -10,7 +10,8 @@ import { silent, wordsOf } from "@/lib/words";
 import { AtTheDoor, Waiting } from "./at-the-door";
 import { useAnswer, useChange, useSession } from "./session";
 
-const setup = () => import("./two-step-setup/two-step-setup").then((file) => file.TwoStepSetup);
+const setup = () =>
+  import("@/components/two-step-setup/two-step-setup").then((file) => file.TwoStepSetup);
 
 /** Whether there is a second step as the page opens. What is done on it then changes nothing about what it shows. */
 function useAtFirst() {

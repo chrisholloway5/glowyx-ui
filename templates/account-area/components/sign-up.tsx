@@ -1,8 +1,8 @@
 "use client";
 
+import { SignUpCard } from "@/components/sign-up-card/sign-up-card";
 import { pages, passwordLength } from "@/content/site";
 import { ask } from "@/lib/ask";
-import { SignUpCard } from "./sign-up-card/sign-up-card";
 
 export const SignUp = () => (
   <SignUpCard

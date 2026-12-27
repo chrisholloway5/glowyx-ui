@@ -2,12 +2,12 @@
 
 import { useStableCallback } from "glowyx-ui";
 import { useEffect, useState } from "react";
+import { CheckInbox } from "@/components/check-inbox/check-inbox";
 import { pages } from "@/content/site";
 import type { Inbox as Mail } from "@/lib/acts";
 import { ask } from "@/lib/ask";
 import { silent } from "@/lib/words";
 import { AtTheDoor, Waiting } from "./at-the-door";
-import { CheckInbox } from "./check-inbox/check-inbox";
 
 /** After a sign-up. The address comes from the server and stands in no address bar. */
 export function Inbox() {

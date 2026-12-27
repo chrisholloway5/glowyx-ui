@@ -84,7 +84,7 @@ function List({ bills }: Of) {
               {formatDate(date, { locale, dateStyle: "long" })}
             </span>
             <Badge variant={states[status].look}>{states[status].text}</Badge>
-            <span className="min-w-20 text-end tabular-nums">
+            <span className="min-w-20 text-end tabular-nums max-sm:ms-auto">
               {formatMoney(amount, { currency, locale })}
             </span>
           </div>

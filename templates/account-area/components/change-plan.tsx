@@ -1,13 +1,13 @@
 "use client";
 
 import { InlineMessage } from "glowyx-ui";
+import { SettingsPlans } from "@/components/settings-plans/settings-plans";
 import { mostPeople, plans } from "@/content/plans";
 import { inside } from "@/content/site";
 import type { DataOf, Refusal } from "@/lib/acts";
 import { useFormats } from "@/lib/formats";
 import { silent } from "@/lib/words";
 import { useChange, useSession } from "./session";
-import { SettingsPlans } from "./settings-plans/settings-plans";
 
 /** So long it waits before it asks again what became of a payment, in milliseconds. */
 const AGAIN = 2000;

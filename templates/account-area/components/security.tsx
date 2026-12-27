@@ -1,13 +1,13 @@
 "use client";
 
+import { SettingsPassword } from "@/components/settings-password/settings-password";
+import { SettingsSecurity } from "@/components/settings-security/settings-security";
+import { SettingsSessions } from "@/components/settings-sessions/settings-sessions";
 import { passwordLength } from "@/content/site";
 import type { DataOf } from "@/lib/acts";
 import { ask } from "@/lib/ask";
 import { useFormats } from "@/lib/formats";
 import { useChange, useSession } from "./session";
-import { SettingsPassword } from "./settings-password/settings-password";
-import { SettingsSecurity } from "./settings-security/settings-security";
-import { SettingsSessions } from "./settings-sessions/settings-sessions";
 
 export function Security({ data }: { data: DataOf<"security"> }) {
   const { protection, events, sessions, passwordChangedAt } = data;

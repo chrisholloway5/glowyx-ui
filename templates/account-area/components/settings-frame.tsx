@@ -2,10 +2,10 @@
 
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { SettingsShell } from "@/components/settings-shell/settings-shell";
 import { addressOf, inside } from "@/content/site";
 import { useGo } from "@/lib/use-go";
 import { useSession } from "./session";
-import { SettingsShell } from "./settings-shell/settings-shell";
 
 /** The list of all settings beside the page that is open. */
 export function SettingsFrame({ children }: { children: ReactNode }) {

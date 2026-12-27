@@ -2,13 +2,13 @@
 
 import { useStableCallback } from "glowyx-ui";
 import { useEffect, useState } from "react";
+import { TwoStepChallenge } from "@/components/two-step-challenge/two-step-challenge";
+import { VerifyCode } from "@/components/verify-code/verify-code";
 import { pages } from "@/content/site";
 import type { SecondStep as Step } from "@/lib/acts";
 import { ask } from "@/lib/ask";
 import { silent } from "@/lib/words";
 import { AtTheDoor, Waiting } from "./at-the-door";
-import { TwoStepChallenge } from "./two-step-challenge/two-step-challenge";
-import { VerifyCode } from "./verify-code/verify-code";
 
 /** Between the password and the door. The server knows how far somebody is, so a reload changes nothing. */
 export function SecondStep() {

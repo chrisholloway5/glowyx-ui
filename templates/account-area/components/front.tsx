@@ -1,9 +1,9 @@
 import { SkipLink } from "glowyx-ui";
 import type { ReactNode } from "react";
+import { SiteFooterApp } from "@/components/site-footer-app/site-footer-app";
+import { SiteHeaderFocus } from "@/components/site-header-focus/site-header-focus";
 import { pages } from "@/content/site";
 import { SampleStrip } from "@/stand-in/strip";
-import { SiteFooterApp } from "./site-footer-app/site-footer-app";
-import { SiteHeaderFocus } from "./site-header-focus/site-header-focus";
 
 /** What stands round every page before the door: the name, a way to help, and nothing to get lost in. */
 export function Front({ children }: { children: ReactNode }) {

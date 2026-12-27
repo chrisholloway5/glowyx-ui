@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { NewPassword } from "@/components/new-password/new-password";
 import { pages, passwordLength } from "@/content/site";
 import { ask } from "@/lib/ask";
 import { openMailLink, useOtherMail } from "@/lib/mail-link";
-import { NewPassword } from "./new-password/new-password";
 
 /** Where the mail for a new password leads. lib/mail-link.ts has taken the secret out of the address. */
 export function PasswordLink() {

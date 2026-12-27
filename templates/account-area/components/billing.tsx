@@ -1,10 +1,10 @@
 "use client";
 
 import { InlineMessage } from "glowyx-ui";
+import { SettingsBilling } from "@/components/settings-billing/settings-billing";
 import type { DataOf } from "@/lib/acts";
 import { useFormats } from "@/lib/formats";
 import { useChange } from "./session";
-import { SettingsBilling } from "./settings-billing/settings-billing";
 
 export function Billing({ data: { bills } }: { data: DataOf<"billing"> }) {
   const change = useChange();

@@ -1,10 +1,10 @@
 "use client";
 
+import { InviteAccept } from "@/components/invite-accept/invite-accept";
 import { pages, passwordLength } from "@/content/site";
 import { ask } from "@/lib/ask";
 import { useMailLink } from "@/lib/mail-link";
 import { AtTheDoor, Waiting } from "./at-the-door";
-import { InviteAccept } from "./invite-accept/invite-accept";
 
 /** Where an invitation leads, for people with an account and without one. */
 export function Invitation() {

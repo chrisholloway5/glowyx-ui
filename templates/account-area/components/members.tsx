@@ -1,12 +1,12 @@
 "use client";
 
+import { InviteTeam } from "@/components/invite-team/invite-team";
+import { SettingsMembers } from "@/components/settings-members/settings-members";
 import { inside, site } from "@/content/site";
 import type { DataOf } from "@/lib/acts";
 import { useFormats } from "@/lib/formats";
 import { roles } from "@/lib/rights";
-import { InviteTeam } from "./invite-team/invite-team";
 import { useChange, useSession } from "./session";
-import { SettingsMembers } from "./settings-members/settings-members";
 import { rolesFor } from "./settings-members/settings-members-rules";
 
 export function Members({ data }: { data: DataOf<"team"> }) {

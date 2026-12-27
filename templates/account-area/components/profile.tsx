@@ -1,11 +1,11 @@
 "use client";
 
+import { SettingsAccount } from "@/components/settings-account/settings-account";
+import { SettingsProfile } from "@/components/settings-profile/settings-profile";
 import { inside } from "@/content/site";
 import type { DataOf } from "@/lib/acts";
 import { smallPicture } from "@/lib/small-picture";
 import { useChange } from "./session";
-import { SettingsAccount } from "./settings-account/settings-account";
-import { SettingsProfile } from "./settings-profile/settings-profile";
 
 export function Profile({ data }: { data: DataOf<"profile"> }) {
   const { profile, account, closeBlocked } = data;

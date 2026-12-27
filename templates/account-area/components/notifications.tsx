@@ -1,10 +1,10 @@
 "use client";
 
+import { SettingsNotifications } from "@/components/settings-notifications/settings-notifications";
 import { inside } from "@/content/site";
 import type { DataOf } from "@/lib/acts";
 import { useFormats } from "@/lib/formats";
 import { useChange, useSession } from "./session";
-import { SettingsNotifications } from "./settings-notifications/settings-notifications";
 
 export function Notifications({ data }: { data: DataOf<"notifications"> }) {
   const change = useChange();
