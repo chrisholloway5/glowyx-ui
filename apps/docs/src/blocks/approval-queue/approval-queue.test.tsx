@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { StrictMode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { passTime } from "../../../../../packages/ui/test/pass-time";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
@@ -109,7 +110,9 @@ describe("ApprovalQueue", () => {
     await passTime(4_900);
     expect(server.decide).not.toHaveBeenCalled();
     await passTime(200);
-    expect(server.decide.mock.calls).toEqual([[{ ids: ["E-1"], decision: "yes", note: "" }]]);
+    expect(server.decide.mock.calls).toEqual([
+      [{ ids: ["E-1"], decision: "yes", note: "", seen: [three[0]] }],
+    ]);
     await passTime(10_000);
     expect(server.decide).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
@@ -180,11 +183,9 @@ describe("ApprovalQueue", () => {
     });
     press("Refuse Thing 1: Send");
     await passTime(6_000);
-    expect(server.decide).toHaveBeenCalledWith({
-      ids: ["E-1"],
-      decision: "no",
-      note: "Too dear",
-    });
+    expect(server.decide).toHaveBeenCalledWith(
+      expect.objectContaining({ ids: ["E-1"], decision: "no", note: "Too dear" }),
+    );
   });
 
   it("doesn't react for 400 ms after the next one has taken its place", async () => {
@@ -263,7 +264,7 @@ describe("ApprovalQueue", () => {
     await decideByPress();
     await passTime(5_100);
     press(/^Thing 1 /);
-    expect(screen.getByRole("alert").textContent).toContain("That didn’t work. Try again.");
+    expect(screen.getByRole("article").textContent).toContain("That didn’t work. Try again.");
   });
 
   it("brings back the ids that an accepted answer names", async () => {
@@ -312,11 +313,9 @@ describe("ApprovalQueue", () => {
     expect(screen.getByText("Approved 2 requests")).toBeTruthy();
     expect(screen.queryByRole("button", { name: /^Approve 2$/ })).toBeNull();
     await passTime(5_100);
-    expect(server.decide).toHaveBeenCalledWith({
-      ids: ["E-1", "E-2"],
-      decision: "yes",
-      note: "",
-    });
+    expect(server.decide).toHaveBeenCalledWith(
+      expect.objectContaining({ ids: ["E-1", "E-2"], decision: "yes", note: "" }),
+    );
   });
 
   it("drops one from the choice that a colleague has decided", async () => {
@@ -373,6 +372,194 @@ describe("ApprovalQueue", () => {
     await passTime(100);
     expect(screen.queryByText("The details couldn’t be loaded.")).toBeNull();
     expect(load).toHaveBeenCalledTimes(2);
+  });
+
+  // ---- What the time between a decision and its sending brings.
+
+  it("sends the next one in time, though the last went out while Undo had the focus", async () => {
+    const { server } = draw();
+    await decideByPress();
+    act(() => screen.getByRole("button", { name: "Undo" }).focus());
+    const seen = vi.spyOn(document, "visibilityState", "get").mockReturnValue("hidden");
+    act(() => void document.dispatchEvent(new Event("visibilitychange")));
+    seen.mockReturnValue("visible");
+    expect(server.decide).toHaveBeenCalledTimes(1);
+    await decideByPress();
+    await passTime(5_100);
+    expect(server.decide).toHaveBeenCalledTimes(2);
+  });
+
+  it("holds the decision while the pointer is on Undo", async () => {
+    const { server } = draw();
+    await decideByPress();
+    const undo = screen.getByRole("button", { name: "Undo" });
+    fireEvent.pointerEnter(undo);
+    await passTime(20_000);
+    expect(server.decide).not.toHaveBeenCalled();
+    fireEvent.pointerLeave(undo);
+    await passTime(5_100);
+    expect(server.decide).toHaveBeenCalledTimes(1);
+  });
+
+  it("gives the server what was read, with the decision", async () => {
+    const { server } = draw();
+    await decideByPress();
+    await passTime(5_100);
+    expect(server.decide.mock.calls[0]?.[0].seen).toEqual([three[0]]);
+  });
+
+  it("sends nothing for a thing whose amount has changed since it was approved", async () => {
+    const { again, server } = draw();
+    await decideByPress();
+    again({ items: [item(1, { amount: 9_000 }), item(2), item(3)] });
+    await passTime(10_000);
+    expect(server.decide).not.toHaveBeenCalled();
+    expect(list().getByText("Thing 1")).toBeTruthy();
+    expect(
+      screen.getAllByText("Thing 1 was changed meanwhile. Your decision wasn’t sent."),
+    ).not.toHaveLength(0);
+  });
+
+  it("takes a file whose address alone is another for the same thing", async () => {
+    const file = (href: string) => item(1, { files: [{ name: "Receipt.pdf", href }] });
+    const { again, server } = draw({ items: [file("/a?key=1"), item(2)] });
+    await decideByPress();
+    again({ items: [file("/a?key=2"), item(2)] });
+    await passTime(5_100);
+    expect(server.decide).toHaveBeenCalledTimes(1);
+  });
+
+  it("begins anew when the open one is changed, with no reason of the older one", async () => {
+    const { again } = draw();
+    await passTime(500);
+    press("Refuse Thing 1");
+    fireEvent.change(screen.getByRole("textbox", { name: "Reason" }), {
+      target: { value: "Too dear" },
+    });
+    act(() => screen.getByRole("textbox", { name: "Reason" }).focus());
+    again({ items: [item(1, { at: "2026-05-04T09:00:00+02:00" }), item(2), item(3)] });
+    expect(screen.queryByDisplayValue("Too dear")).toBeNull();
+    expect(screen.getAllByText("Thing 1 was changed meanwhile. Read it again.")).not.toHaveLength(
+      0,
+    );
+    expect(document.activeElement).toBe(heading());
+    // A press that was meant for the older one hits nothing.
+    fireEvent.click(approve());
+    expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
+  });
+
+  it("chooses nothing that was changed after it was chosen", async () => {
+    const { again } = draw();
+    fireEvent.click(screen.getByRole("checkbox", { name: "Select Thing 2" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Select Thing 3" }));
+    again({ items: [item(1), item(2, { amount: 9_000 }), item(3)] });
+    expect(screen.getByText(/selected/).textContent).toBe("1 selected · €3.00");
+  });
+
+  it("says no old refusal of a thing that is asked anew", async () => {
+    const server = actions();
+    server.decide.mockResolvedValueOnce({ ok: false, message: "No." });
+    const { again } = draw({ actions: server });
+    await decideByPress();
+    await passTime(5_600);
+    again({ items: [item(1, { amount: 5 }), item(2), item(3)] });
+    expect(list().getByRole("button", { name: /^Thing 1 / }).textContent).not.toContain("Came");
+  });
+
+  it("takes the second half of a slow double press for none", async () => {
+    draw();
+    await decideByPress();
+    await passTime(450);
+    fireEvent.click(approve(), { detail: 2 });
+    expect(heading().textContent).toBe("Thing 2");
+  });
+
+  it("names all that Undo brings back", async () => {
+    draw();
+    await passTime(500);
+    fireEvent.click(screen.getByRole("checkbox", { name: "Select Thing 1" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Select Thing 2" }));
+    fireEvent.click(screen.getByRole("button", { name: "Approve 2" }));
+    press("Undo");
+    await passTime(600);
+    expect(said()).toBe("Took back the decision on 2 requests");
+  });
+
+  it("keeps the words that went with a refused decision, and says once why it came back", async () => {
+    const server = actions();
+    server.decide.mockResolvedValueOnce({ ok: false, message: "No." });
+    draw({ items: [item(1)], actions: server });
+    await passTime(500);
+    press("Refuse Thing 1");
+    fireEvent.change(screen.getByRole("textbox", { name: "Reason" }), {
+      target: { value: "Too dear" },
+    });
+    press("Refuse Thing 1: Send");
+    await passTime(6_000);
+    expect(screen.getByText("Your words were: Too dear")).toBeTruthy();
+    // The announcer has said it already.
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("says when no answer comes, until one does", async () => {
+    const server = actions();
+    const slow = later<undefined>();
+    server.decide.mockReturnValueOnce(slow.promise);
+    draw({ actions: server });
+    await decideByPress();
+    await passTime(5_100);
+    expect(screen.queryByText(/No answer yet/)).toBeNull();
+    await passTime(31_000);
+    const words = "No answer yet about Thing 1: nobody knows whether your decision arrived.";
+    expect(screen.getAllByText(words)).not.toHaveLength(0);
+    await act(async () => slow.resolve(undefined));
+    expect(document.querySelector("[data-slot=approval-queue-status]")?.textContent).toBe("");
+  });
+
+  // ---- Loading, and days.
+
+  it("loads in React's strict mode, where the first load is broken off", async () => {
+    const load = (id: string, signal: AbortSignal) =>
+      new Promise<data.ApprovalDetails>((resolve, reject) => {
+        const timer = setTimeout(resolve, 50, { facts: [{ term: "Of", value: id }] });
+        signal.addEventListener("abort", () => {
+          clearTimeout(timer);
+          reject(new DOMException("Aborted", "AbortError"));
+        });
+      });
+    render(
+      <StrictMode>
+        <ApprovalQueue items={three} load={load} actions={actions()} />
+      </StrictMode>,
+    );
+    await passTime(200);
+    expect(screen.getByText("E-1")).toBeTruthy();
+  });
+
+  it("stands a load that throws at once, and says why nobody can decide", async () => {
+    draw({
+      load: () => {
+        throw new Error("no address");
+      },
+    });
+    await passTime(100);
+    expect(screen.getByText("The details couldn’t be loaded.")).toBeTruthy();
+    expect(screen.queryByText("Wait for the details before you decide.")).toBeNull();
+    expect(screen.getByText("Load the details before you decide.")).toBeTruthy();
+  });
+
+  it("counts days as the calendar does", () => {
+    vi.setSystemTime(new Date("2026-05-04T08:00:00+02:00"));
+    const items = [
+      item(1, { at: "2026-05-03T18:00:00+02:00" }),
+      item(2, { at: "2026-05-04T00:30:00+02:00" }),
+      item(3, { at: "soon" }),
+    ];
+    draw({ items, timeZone: "Europe/Stockholm" });
+    const text = (name: RegExp) => list().getByRole("button", { name }).textContent;
+    expect(text(/^Thing 1 /)).toContain("waiting 1 day");
+    expect(text(/^Thing 2 /)).toContain("asked today");
+    expect(text(/^Thing 3 /)).not.toMatch(/waiting|today/);
   });
 
   it("takes A, R and S only when switched on, and never from a field or a held key", async () => {

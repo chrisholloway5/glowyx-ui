@@ -47,6 +47,8 @@ export interface ApprovalActions {
     ids: string[];
     decision: Decision;
     note: string;
+    /** The things as they were read, so that your server can refuse one that has changed since. */
+    seen: readonly ApprovalItem[];
   }) => Promise<FormResult<Record<string, string>> | undefined>;
 }
 
@@ -183,11 +185,19 @@ export const labels = {
     `${done[decision]}. ${count === 1 ? "1" : written} left.`,
   undo: "Undo",
   undone: (title: string) => `Took back the decision on ${title}`,
+  undoneMany: (several: string) => `Took back the decision on ${several}`,
+  /** Stands for the titles where there are more than one. */
+  several: (count: number, written: string) => (count === 1 ? "1 request" : `${written} requests`),
   decidedBy: (by: string, decision: Decision, title: string) =>
     `${by} ${done[decision].toLowerCase()} ${title} meanwhile.`,
   gone: (title: string) => `${title} is no longer waiting. Your decision wasn’t sent.`,
+  changed: (title: string) => `${title} was changed meanwhile. Read it again.`,
+  changedUnsent: (title: string) => `${title} was changed meanwhile. Your decision wasn’t sent.`,
+  noAnswer: (what: string) =>
+    `No answer yet about ${what}: nobody knows whether your decision arrived.`,
   left1: (title: string) => `${title} is no longer waiting.`,
   refused: (title: string, why: string) => `${title} came back: ${why}`,
+  yourWords: (note: string) => `Your words were: ${note}`,
   refusedShort: "Came back",
   show: "Show",
   dismiss: "Dismiss",
@@ -196,6 +206,7 @@ export const labels = {
   loadFailed: "The details couldn’t be loaded.",
   retry: "Try again",
   stillLoading: "Wait for the details before you decide.",
+  loadFirst: "Load the details before you decide.",
   empty: "Nothing waits for you",
   emptyText: "New requests show up here.",
   sampleNote: "This is a sample: nothing was sent. Pass actions.",

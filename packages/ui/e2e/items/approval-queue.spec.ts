@@ -22,6 +22,31 @@ test("approving goes on to the next, whose title has the focus, and Undo brings 
   await expect(title(page)).toBeFocused();
 });
 
+test("Enter held down on Approve decides one, and no more", async ({ page }) => {
+  await openPiece(page, show);
+  await button(page, "Approve Hotel in Malmö, two nights").focus();
+  await page.keyboard.down("Enter");
+  // Longer than the moment for which the buttons don't react.
+  for (let at = 0; at < 20; at++) {
+    await page.waitForTimeout(50);
+    await page.keyboard.down("Enter");
+  }
+  await page.keyboard.up("Enter");
+  await expect(title(page)).toHaveText("Train to Gothenburg");
+  await button(page, "Approve Train to Gothenburg").focus();
+  await page.waitForTimeout(500);
+  await page.keyboard.down("Enter");
+  await expect(title(page)).not.toHaveText("Train to Gothenburg");
+  const third = await title(page).textContent();
+  await button(page, `Approve ${third}`).focus();
+  for (let at = 0; at < 20; at++) {
+    await page.waitForTimeout(50);
+    await page.keyboard.down("Enter");
+  }
+  await page.keyboard.up("Enter");
+  await expect(title(page)).toHaveText(third ?? "");
+});
+
 test("the reason for refusing opens with its field, and A in it is a letter", async ({ page }) => {
   await openPiece(page, show, { props: { keys: true } });
   await title(page).focus();

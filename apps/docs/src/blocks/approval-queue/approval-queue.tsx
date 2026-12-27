@@ -10,6 +10,7 @@ import {
   DecisionBox,
   type DecisionBoxLabels,
   DescriptionList,
+  daysBetween,
   EmptyState,
   EmptyStateDescription,
   EmptyStateTitle,
@@ -19,6 +20,7 @@ import {
   isEditable,
   matchesHotkey,
   sumMoney,
+  toWallTime,
   useAddressState,
   useAnnounce,
   useNow,
@@ -59,7 +61,8 @@ import { sampleActions } from "./approval-queue-sample";
 const HOLD = 400;
 /** After somebody's words went with a thing, letters are no shortcuts until there was a pause. */
 const QUIET = 1000;
-const DAY = 86_400_000;
+/** After so long without an answer the page says that nobody knows. */
+const PATIENCE = 30_000;
 
 export interface ApprovalQueueProps
   extends Omit<ComponentPropsWithoutRef<"section">, "title" | "defaultValue"> {
@@ -100,7 +103,15 @@ interface Batch {
 
 type Details = Readonly<Record<string, ApprovalDetails | "failed">>;
 
-const keyOf = (item: ApprovalItem) => `${item.id} ${item.at}`;
+/**
+ * The thing as somebody reads it. With another time, amount or fact it is another question, and what was
+ * chosen, typed or decided for the older one doesn't hold for it. The address of a file may change each time.
+ */
+const keyOf = ({ id, at, title, by, amount, facts, rules, files }: ApprovalItem) =>
+  JSON.stringify([
+    ...[id, at, title, by, amount, facts, rules],
+    files?.map(({ name, bytes }) => [name, bytes]),
+  ]);
 
 /** How many rules it breaks, or undefined where nobody knows yet. */
 function brokenIn(item: ApprovalItem, details: ApprovalDetails | undefined, loads: boolean) {
@@ -164,23 +175,32 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
 
   const [pending, setPendingState] = useState<Batch | null>(null);
   const waiting = useRef<Batch | null>(null);
+  /** Whether somebody is on Undo. The button goes without telling, so another decision begins without it. */
+  const [isResting, setResting] = useState(false);
   const setPending = (batch: Batch | null) => {
     waiting.current = batch;
     setPendingState(batch);
+    setResting(false);
   };
-  /** Sent, or on the way: by id, with the `at` it had. */
-  const [sent, setSent] = useState<ReadonlyMap<string, string>>(new Map());
-  /** The ids that I have decided, so that they are not taken for somebody else's. */
+  // All of these go by `keyOf`, so that they end with the question they are about.
+  /** Sent, or on the way. */
+  const [sent, setSent] = useState<ReadonlySet<string>>(new Set());
+  /** What I have decided, so that it is not taken for somebody else's. */
   const mine = useRef(new Set<string>());
-  const [skipped, setSkipped] = useState<readonly string[]>([]);
-  const [refused, setRefused] = useState<Readonly<Record<string, string>>>({});
+  const [refused, setRefused] = useState<Readonly<Record<string, { why: string; note: string }>>>(
+    {},
+  );
   const [selected, setSelected] = useState<readonly string[]>([]);
+  /** Sent long ago, and nobody has answered. */
+  const [unanswered, setUnanswered] = useState<readonly Batch[]>([]);
+  /** By id: whoever puts a thing off does so for its next question too. */
+  const [skipped, setSkipped] = useState<readonly string[]>([]);
   const [notice, setNotice] = useState("");
   const [sampled, setSampled] = useState(false);
 
   const held = new Set(pending?.items.map((item) => item.id));
   const queue = items
-    .filter((item) => !item.decided && !held.has(item.id) && sent.get(item.id) !== item.at)
+    .filter((item) => !item.decided && !held.has(item.id) && !sent.has(keyOf(item)))
     .sort((a, b) => skipped.indexOf(a.id) - skipped.indexOf(b.id));
 
   // ---- The open one.
@@ -198,6 +218,7 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
   const at = current ? queue.indexOf(current) : 0;
   if (current && (current.id !== last.id || at !== last.at)) setLast({ id: current.id, at });
   const currentId = current?.id;
+  const currentKey = current && keyOf(current);
 
   const open = useStableCallback((next: string) => {
     setLast({
@@ -225,20 +246,23 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
   const inField = useRef(false);
   const changedAt = useRef(0);
   const quietUntil = useRef(0);
-  const shown = useRef<{ id: string; title: string } | null>(null);
+  const shown = useRef<ApprovalItem | null>(null);
   const { announce, region } = useAnnounce();
 
   // eslint-disable-next-line react-hooks/exhaustive-deps -- it ends by itself: said once for each record that goes
   useLayoutEffect(() => {
     const was = shown.current;
-    shown.current = current ? { id: current.id, title: current.title } : null;
-    if (was && was.id !== currentId) {
+    shown.current = current ?? null;
+    if (was && keyOf(was) !== currentKey) {
       changedAt.current = Date.now();
       const now = items.find((item) => item.id === was.id);
-      if (!mine.current.has(was.id) && (!now || now.decided)) {
-        const why = now?.decided
-          ? labels.decidedBy(now.decided.by, now.decided.decision, was.title)
-          : labels.left1(was.title);
+      const isChanged = was.id === currentId;
+      if (isChanged || (!mine.current.has(keyOf(was)) && (!now || now.decided))) {
+        const why = isChanged
+          ? labels.changed(was.title)
+          : now?.decided
+            ? labels.decidedBy(now.decided.by, now.decided.decision, was.title)
+            : labels.left1(was.title);
         setNotice(why);
         announce(why);
         if (inField.current) quietUntil.current = Date.now() + QUIET;
@@ -254,11 +278,19 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
 
   // ---- Sending.
 
-  const send = useStableCallback(async ({ items: batch, decision, note }: Batch) => {
+  const several = (count: number) => labels.several(count, written.format(count));
+  const nameOf = ({ items: batch }: Batch) =>
+    batch.length === 1 ? (batch[0]?.title ?? "") : several(batch.length);
+  const send = useStableCallback(async (whole: Batch) => {
+    const { items: batch, decision, note } = whole;
     const ids = batch.map((item) => item.id);
     let why: Record<string, string> = {};
+    const patience = setTimeout(() => {
+      setUnanswered((all) => [...all, whole]);
+      announce(labels.noAnswer(nameOf(whole)));
+    }, PATIENCE);
     try {
-      const result = await (actions ?? sampleActions).decide({ ids, decision, note });
+      const result = await (actions ?? sampleActions).decide({ ids, decision, note, seen: batch });
       if (result && !result.ok) {
         for (const one of ids) why[one] = result.errors?.[one] ?? result.message ?? labels.failed;
       } else {
@@ -270,11 +302,19 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
     } catch {
       for (const one of ids) why[one] = labels.failed;
     }
+    clearTimeout(patience);
+    setUnanswered((all) => all.filter((one) => one !== whole));
     const back = batch.filter((item) => item.id in why);
     if (back.length === 0) return;
-    for (const item of back) mine.current.delete(item.id);
-    setSent((all) => new Map([...all].filter(([one]) => !(one in why))));
-    setRefused((all) => ({ ...all, ...why }));
+    const keys = back.map(keyOf);
+    for (const key of keys) mine.current.delete(key);
+    setSent((all) => new Set([...all].filter((key) => !keys.includes(key))));
+    setRefused((all) => ({
+      ...all,
+      ...Object.fromEntries(
+        back.map((item) => [keyOf(item), { why: why[item.id] ?? "", note }] as const),
+      ),
+    }));
     announce(back.map((item) => labels.refused(item.title, why[item.id] ?? "")).join(" "));
   });
 
@@ -282,33 +322,35 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
     const batch = waiting.current;
     if (!batch) return;
     setPending(null);
-    setSent((all) => new Map([...all, ...batch.items.map((item) => [item.id, item.at] as const)]));
+    setSent((all) => new Set([...all, ...batch.items.map(keyOf)]));
     void send(batch);
   });
 
   const decide = (batch: readonly ApprovalItem[], decision: Decision, note: string) => {
     flush();
-    const ids = batch.map((item) => item.id);
-    for (const one of ids) mine.current.add(one);
+    const keys = batch.map(keyOf);
+    for (const key of keys) mine.current.add(key);
     setPending({ items: batch, decision, note });
-    setSelected((all) => all.filter((one) => !ids.includes(one)));
+    setSelected((all) => all.filter((key) => !keys.includes(key)));
     setRefused((all) =>
-      Object.fromEntries(Object.entries(all).filter(([one]) => !ids.includes(one))),
+      Object.fromEntries(Object.entries(all).filter(([key]) => !keys.includes(key))),
     );
     setNotice("");
-    const left = queue.filter((item) => !ids.includes(item.id)).length;
+    const left = queue.filter((item) => !keys.includes(keyOf(item))).length;
     announce(labels.saidLeft(decision, left, written.format(left)));
   };
 
   const undo = () => {
     const batch = waiting.current;
     if (!batch) return;
-    for (const item of batch.items) mine.current.delete(item.id);
+    for (const item of batch.items) mine.current.delete(keyOf(item));
     setPending(null);
-    const first = batch.items[0];
+    const [first, ...rest] = batch.items;
     if (!first) return;
     open(first.id);
-    announce(labels.undone(first.title));
+    announce(
+      rest.length > 0 ? labels.undoneMany(several(rest.length + 1)) : labels.undone(first.title),
+    );
   };
 
   // Somebody else was faster, or it is another thing by now: what waits is not sent for it.
@@ -316,19 +358,22 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
   useEffect(() => {
     const batch = waiting.current;
     if (!batch) return;
-    const stays = batch.items.filter((one) =>
-      items.some((item) => item.id === one.id && item.at === one.at && !item.decided),
-    );
+    const waits = (one: ApprovalItem) => items.find((item) => item.id === one.id && !item.decided);
+    const stays = batch.items.filter((one) => {
+      const now = waits(one);
+      return now && keyOf(now) === keyOf(one);
+    });
     if (stays.length === batch.items.length) return;
     const lost = batch.items.filter((one) => !stays.includes(one));
-    for (const one of lost) mine.current.delete(one.id);
+    for (const one of lost) mine.current.delete(keyOf(one));
     setPending(stays.length > 0 ? { ...batch, items: stays } : null);
-    const why = lost.map((one) => labels.gone(one.title)).join(" ");
+    const why = lost
+      .map((one) => (waits(one) ? labels.changedUnsent(one.title) : labels.gone(one.title)))
+      .join(" ");
     setNotice(why);
     announce(why);
   });
 
-  const [isResting, setResting] = useState(false);
   useEffect(() => {
     if (!pending || isResting) return;
     const timer = setTimeout(flush, undoFor);
@@ -356,19 +401,21 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
     if (!load || loaded[key] !== undefined || loading.current.has(key)) return;
     const stop = new AbortController();
     loading.current.set(key, stop);
-    load(item.id, stop.signal).then(
+    // One that throws at once is refused like any other, and doesn't take the page away.
+    new Promise<ApprovalDetails>((resolve) => resolve(load(item.id, stop.signal))).then(
       (details) => {
+        if (stop.signal.aborted) return;
         loading.current.delete(key);
         setLoaded((all) => ({ ...all, [key]: details }));
       },
       () => {
+        if (stop.signal.aborted) return;
         loading.current.delete(key);
-        if (!stop.signal.aborted) setLoaded((all) => ({ ...all, [key]: "failed" }));
+        setLoaded((all) => ({ ...all, [key]: "failed" }));
       },
     );
   });
   const after = queue[at + 1];
-  const currentKey = current && keyOf(current);
   const afterKey = after && keyOf(after);
   const isMissing = currentKey !== undefined && loaded[currentKey] === undefined;
   // Asked for again when one that failed is to be tried once more.
@@ -378,19 +425,21 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
   useEffect(() => {
     fetchAhead([currentKey, afterKey, isMissing]);
   }, [currentKey, afterKey, isMissing, fetchAhead]);
-  useEffect(
-    () => () => {
-      for (const stop of loading.current.values()) stop.abort();
-    },
-    [],
-  );
+  useEffect(() => {
+    const under = loading.current;
+    return () => {
+      for (const stop of under.values()) stop.abort();
+      // React's strict mode goes on with the same component, which has to ask again.
+      under.clear();
+    };
+  }, []);
 
   const detailsOf = (item: ApprovalItem) => {
     const found = loaded[keyOf(item)];
     return found === "failed" ? undefined : found;
   };
   const eligible = queue.filter((item) => brokenIn(item, detailsOf(item), !!load) === 0);
-  const picked = eligible.filter((item) => selected.includes(item.id));
+  const picked = eligible.filter((item) => selected.includes(keyOf(item)));
 
   // ---- Presses and keys.
 
@@ -402,7 +451,9 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
   };
 
   const hold = (event: MouseEvent) => {
-    if (Date.now() - changedAt.current >= HOLD) return;
+    // The second half of a slow double press too. In a field it marks a word.
+    const isSecond = event.detail > 1 && !!(event.target as Element).closest("button");
+    if (Date.now() - changedAt.current >= HOLD && !isSecond) return;
     event.preventDefault();
     event.stopPropagation();
   };
@@ -448,10 +499,12 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
   };
 
   const age = (item: ApprovalItem) => {
-    const days = Math.floor(((now ?? Number.NaN) - Date.parse(item.at)) / DAY);
-    return Number.isFinite(days)
-      ? labels.days(Math.max(0, days), written.format(Math.max(0, days)))
-      : null;
+    if (now === null || Number.isNaN(Date.parse(item.at))) return null;
+    // By the calendar: yesterday evening is a day ago this morning.
+    const dayOf = (time: number) =>
+      toWallTime(time, timeZone).slice(0, 10) as `${number}-${number}-${number}`;
+    const days = Math.max(0, daysBetween(dayOf(Date.parse(item.at)), dayOf(now)));
+    return labels.days(days, written.format(days));
   };
   const money = (amount: number) => formatMoney(amount, { locale, currency });
   const dated = (item: ApprovalItem) => {
@@ -465,6 +518,7 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
   const facts = details?.facts ?? current?.facts ?? [];
   const rules = details?.rules ?? current?.rules ?? [];
   const files = details?.files ?? current?.files ?? [];
+  const isBack = currentKey === undefined ? undefined : refused[currentKey];
   const titleId = `${id}title`;
 
   return (
@@ -497,16 +551,17 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
           <ul className="flex max-h-64 flex-col gap-1 overflow-y-auto p-1 @2xl:max-h-none">
             {queue.map((item) => {
               const broken = brokenIn(item, detailsOf(item), !!load);
+              const key = keyOf(item);
               return (
                 <li key={item.id} className="flex min-w-0 items-start gap-2">
                   <span className="mt-3 flex size-6 shrink-0 items-center justify-center">
                     {broken === 0 && (
                       <Checkbox
                         aria-label={labels.select(item.title)}
-                        checked={selected.includes(item.id)}
+                        checked={selected.includes(key)}
                         onCheckedChange={(checked) =>
                           setSelected((all) =>
-                            checked ? [...all, item.id] : all.filter((one) => one !== item.id),
+                            checked ? [...all, key] : all.filter((one) => one !== key),
                           )
                         }
                       />
@@ -515,7 +570,7 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
                   <button
                     type="button"
                     aria-current={item.id === currentId ? "true" : undefined}
-                    className="flex min-h-10 min-w-0 flex-1 flex-col items-start gap-0.5 rounded-md border border-transparent p-2 text-start text-sm hover:bg-muted focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring aria-[current=true]:border-border aria-[current=true]:bg-muted forced-colors:aria-[current=true]:border-[Highlight]"
+                    className="flex min-h-10 min-w-0 flex-1 flex-col items-start gap-0.5 rounded-md border border-transparent p-2 text-start text-sm hover:bg-muted focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring aria-[current=true]:border-border aria-[current=true]:bg-muted forced-colors:aria-[current=true]:border-[Highlight] forced-colors:aria-[current=true]:border-s-8"
                     onClick={() => open(item.id)}
                   >
                     <bdi className="font-medium">{item.title}</bdi>{" "}
@@ -526,7 +581,7 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
                     <span className="text-muted-foreground" suppressHydrationWarning>
                       {age(item)}
                       {skipped.includes(item.id) && <> · {labels.skipped}</>}
-                      {refused[item.id] !== undefined && <> · {labels.refusedShort}</>}
+                      {refused[key] && <> · {labels.refusedShort}</>}
                     </span>{" "}
                     {!!broken && (
                       <span suppressHydrationWarning className="flex items-center gap-1">
@@ -593,10 +648,11 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
                   // It waits as long as somebody is on the button.
                   onFocus={() => setResting(true)}
                   onBlur={() => setResting(false)}
-                  onClick={() => {
-                    setResting(false);
-                    undo();
-                  }}
+                  onPointerEnter={() => setResting(true)}
+                  onPointerLeave={(event) =>
+                    setResting(event.currentTarget === document.activeElement)
+                  }
+                  onClick={undo}
                 >
                   {labels.undo}
                 </Button>
@@ -610,13 +666,18 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
                 </Button>
               </div>
             )}
+            {unanswered.map((batch) => (
+              <p key={batch.items.map(keyOf).join()} className="text-sm">
+                {labels.noAnswer(nameOf(batch))}
+              </p>
+            ))}
             {sampled && !actions && !pending && (
               <p className="text-muted-foreground text-sm">{labels.sampleNote}</p>
             )}
           </div>
           {current ? (
             <article
-              key={current.id}
+              key={currentKey}
               aria-labelledby={`${id}item`}
               className="flex min-w-0 flex-col gap-4 rounded-lg border border-border bg-card p-4 text-card-foreground"
             >
@@ -633,10 +694,14 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
                   <bdi>{labels.asked(current.by)}</bdi> · {labels.askedAt(dated(current))}
                 </p>
               </div>
-              {refused[current.id] !== undefined && (
-                <Alert variant="error" size="sm">
+              {isBack && (
+                // It has been said when it came back.
+                <Alert variant="error" size="sm" role="none">
                   <AlertDescription>
-                    {labels.refused(current.title, refused[current.id] ?? "")}
+                    <span className="block">{labels.refused(current.title, isBack.why)}</span>
+                    {isBack.note !== "" && (
+                      <span className="block">{labels.yourWords(isBack.note)}</span>
+                    )}
                   </AlertDescription>
                 </Alert>
               )}
@@ -732,10 +797,11 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
                 onClickCapture={hold}
               >
                 <DecisionBox
-                  key={current.id}
                   subject={current.title}
                   labels={decisionLabels}
-                  disabledReason={isLoading ? labels.stillLoading : undefined}
+                  disabledReason={
+                    failed ? labels.loadFirst : isLoading ? labels.stillLoading : undefined
+                  }
                   onDecide={(decision, { note }) => decide([current], decision, note)}
                 />
                 {queue.length > 1 && (

@@ -26,10 +26,10 @@ export default {
 };`,
     },
     {
-      text: "A decision goes out after `undoFor`, at the next decision, or when the page is hidden or left, and only once. Undo takes it back before that. Send with `keepalive`, so that the request outlives the page, and check on your server that the thing still waits.",
+      text: "A decision goes out after `undoFor`, at the next decision, or when the page is hidden or left, and only once. Undo takes it back before that. Send with `keepalive`, so that the request outlives the page, and check on your server that the thing still waits. After 30 seconds without an answer the page says that nobody knows.",
     },
     {
-      text: "When somebody else decides, pass the thing with `decided`, or leave it out. A decision of yours that wasn't sent yet for it is dropped, and the page says so. A thing with another `at` counts as a new question.",
+      text: "When somebody else decides, pass the thing with `decided`, or leave it out. A decision of yours that wasn't sent yet for it is dropped, and the page says so. A thing with another `at`, amount, fact, rule or file counts as a new question: what was decided about the old one isn't sent.",
     },
     {
       text: "Facts, rules and files may come later: pass `load`, and it is asked for the open one and the next. Until then nobody can decide. Give `broken`, the number of rules it breaks, so that the list knows which can be approved together.",
@@ -45,6 +45,6 @@ export default {
     { keys: "Escape", action: "In the reason field: closes it again." },
   ],
   accessibility:
-    "The list is a `nav`. After a decision the focus goes to the title of the next one, and how many are left is said. Nothing reacts for 400 ms after another thing has taken its place, so that a second press hits nothing unread. The Undo button holds the clock while it has the focus.",
+    "The list is a `nav`. After a decision the focus goes to the title of the next one, and how many are left is said. Nothing reacts for 400 ms after another thing has taken its place, so that a second press hits nothing unread. The Undo button holds the clock while it has the focus or the pointer is on it.",
   motion: "None.",
 } as const satisfies Item;
