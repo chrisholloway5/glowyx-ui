@@ -447,10 +447,12 @@ export const ErrorSummary = forwardRef<HTMLElement, ErrorSummaryProps>(function 
     const observer = new MutationObserver((records) => {
       const others = records.filter(({ target }) => !ref.current?.contains(target));
       let isAnswer = false;
-      for (const { attributeName, target } of others) {
-        if (attributeName !== "value") continue;
+      for (const { attributeName, oldValue, target } of others) {
+        const input = target as Element;
+        // React 18 writes the value of a text field again whenever it draws it.
+        if (attributeName !== "value" || input.getAttribute("value") === oldValue) continue;
         // A Select, a Slider or the buttons of a Number Field change their input without an event.
-        dropped.current.add((target as Element).closest(fieldSelector) ?? (target as Element));
+        dropped.current.add(input.closest(fieldSelector) ?? input);
         isAnswer = true;
       }
       if (since.current.sent ? others.length > 0 : isAnswer && latest.current.errors?.length) {
@@ -462,6 +464,7 @@ export const ErrorSummary = forwardRef<HTMLElement, ErrorSummaryProps>(function 
       subtree: true,
       childList: true,
       characterData: true,
+      attributeOldValue: true,
       attributeFilter: ["data-invalid", "value"],
     });
     form.addEventListener("submit", onSubmit);

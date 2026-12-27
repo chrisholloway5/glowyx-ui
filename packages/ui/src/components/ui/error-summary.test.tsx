@@ -426,6 +426,17 @@ describe("errors of your own", () => {
     await waitFor(() => expect(box).toHaveTextContent(/answerPassword: Too short/));
   });
 
+  it("keeps what a server says while the field only writes its value again, as with React 18", async () => {
+    render(<Server reply={[{ name: "email", message: "This email has an account." }]} />);
+    await send();
+    const box = await summary();
+    const field = emailField();
+    await act(async () => field.setAttribute("value", field.getAttribute("value") ?? ""));
+    expect(box).toHaveTextContent("Email: This email has an account.");
+    await act(async () => field.setAttribute("value", "grace@example.com"));
+    await waitFor(() => expect(box).not.toBeVisible());
+  });
+
   it("shows them from the start without taking the focus, on a server too", () => {
     const errors = [{ label: "Email", message: "Enter an address.", href: "/apply/1#email" }];
     expect(renderToString(<ErrorSummary errors={errors} />)).toContain("/apply/1#email");
