@@ -200,6 +200,83 @@ describe("AccessGate", () => {
     expect(later.check).toHaveBeenCalledTimes(2);
   });
 
+  it("is refused with one of several when all of them say no", () => {
+    render(page(() => false, gate({ can: ["a", "b"], need: "one", refused: "replace" })));
+    expect(screen.getByText("You can't do this")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Try again" })).not.toBeInTheDocument();
+  });
+
+  it("lets other keys through a greyed control, and keeps a press and a release from it", async () => {
+    const heard = vi.fn();
+    render(
+      page(
+        () => false,
+        <>
+          <AccessGate can="delete" refused="disable">
+            <button type="button" onKeyDown={heard} onKeyUp={heard} onMouseDown={heard}>
+              Delete
+            </button>
+          </AccessGate>
+          <AccessGate can="delete" refused="disable">
+            no element
+          </AccessGate>
+        </>,
+      ),
+    );
+    expect(screen.queryByText("no element")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Try again" })).not.toBeInTheDocument();
+    const control = screen.getByRole("button", { name: "Delete" });
+    fireEvent.mouseDown(control);
+    fireEvent.keyUp(control, { key: " " });
+    expect(heard).not.toHaveBeenCalled();
+    fireEvent.keyDown(control, { key: "a" });
+    fireEvent.keyUp(control, { key: "a" });
+    expect(heard).toHaveBeenCalledTimes(2);
+    const tip = () => document.querySelector("[data-slot=tooltip-content]");
+    expect(tip()).toBeNull();
+    fireEvent.click(control);
+    await vi.waitFor(() => expect(tip()).toHaveTextContent("You can't do this"));
+    await userEvent.keyboard("{Escape}");
+    await vi.waitFor(() => expect(tip()).toBeNull());
+  });
+
+  it("keeps the focus where the part was: on it, on what stands instead, or just before", async () => {
+    let yes = true;
+    const content = (version: number, refused: "hide" | "disable" | "replace") =>
+      page(
+        () => yes,
+        <>
+          <button type="button">Before</button>
+          {gate({ refused })}
+        </>,
+        version,
+      );
+    const lose = async (refused: "hide" | "disable" | "replace") => {
+      yes = true;
+      const view = render(content(1, refused));
+      act(() => screen.getByRole("button", { name: "Delete" }).focus());
+      yes = false;
+      view.rerender(content(2, refused));
+      const at = document.activeElement;
+      const name = at?.getAttribute("data-slot") ?? at?.textContent;
+      view.unmount();
+      return name;
+    };
+    expect(await lose("hide")).toBe("Before");
+    expect(await lose("replace")).toBe("access-gate-instead");
+    expect(await lose("disable")).toBe("tooltip-trigger");
+  });
+
+  it("asks again only what has failed", async () => {
+    const check = vi.fn((can: string) => {
+      if (can === "b") throw new Error("down");
+      return true;
+    });
+    render(page(check, gate({ can: ["a", "b"], refused: "replace" })));
+    await userEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(check.mock.calls.map((call) => call[0])).toEqual(["a", "b", "b"]);
+  });
+
   it("hands the focus on when a yes becomes a no", async () => {
     let yes = true;
     const content = (version: number) => (
@@ -242,5 +319,48 @@ describe("AccessGate", () => {
     expect(container.firstElementChild).toHaveClass("block");
     expect(container.firstElementChild).not.toHaveClass("contents");
     await expectNoA11yViolations(document.body);
+  });
+
+  /** Questions that the test answers. */
+  function waiting() {
+    const answers: { yes: () => void; no: () => void }[] = [];
+    const ask = vi.fn(
+      () =>
+        new Promise<void>((yes, no) => {
+          answers.push({ yes, no: () => no(new Error("down")) });
+        }),
+    );
+    return { ask, answers };
+  }
+
+  it("says nothing of a late answer to a question about another thing", async () => {
+    const { ask, answers } = waiting();
+    const no = () => false;
+    const about = (id: string) => page(no, gate({ refused: "replace", onAsk: ask, on: { id } }));
+    const { rerender } = render(about("a"));
+    const press = () => userEvent.click(screen.getByRole("button", { name: "Ask for access" }));
+    await press();
+    rerender(about("b"));
+    await press();
+    expect(ask).toHaveBeenCalledTimes(2);
+    await act(async () => answers[0]?.no());
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    await act(async () => answers[1]?.no());
+    expect(screen.getByRole("alert")).toHaveTextContent("down");
+    rerender(about("c"));
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("keeps the focus when somebody else says yes, or takes the way to ask away", () => {
+    const no = () => false;
+    const asking = gate({ refused: "replace", onAsk: () => {} });
+    const { rerender, container } = render(page(no, asking, 1));
+    screen.getByRole("button", { name: "Ask for access" }).focus();
+    rerender(page(no, gate({ refused: "replace" }), 1));
+    expect(container.querySelector("[data-slot=access-gate-instead]")).toHaveFocus();
+    rerender(page(no, asking, 1));
+    screen.getByRole("button", { name: "Ask for access" }).focus();
+    rerender(page(() => true, asking, 2));
+    expect(button()).toHaveFocus();
   });
 });

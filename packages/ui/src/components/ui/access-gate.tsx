@@ -114,7 +114,7 @@ export function AccessProvider({ check, version, children }: AccessProviderProps
 /** What tells one thing from another: its id where it has one. */
 function nameOf(on: unknown): string {
   const id = (on as { id?: unknown } | null | undefined)?.id;
-  return JSON.stringify(id ?? on) ?? "";
+  return String(JSON.stringify(id ?? on));
 }
 
 export interface Access {
@@ -288,8 +288,17 @@ export const AccessGate = forwardRef<HTMLSpanElement, AccessGateProps>(function 
     await onAsk?.(can);
   });
 
+  // A late answer to a question about something else says nothing.
+  useIsomorphicLayoutEffect(
+    () => () => {
+      action.cancel();
+      action.reset();
+    },
+    [about],
+  );
+
   // What had the focus may be gone: what is here now takes it, else what follows.
-  useFocusHandover(root, `${status} ${refused}`, () => {
+  useFocusHandover(root, `${status} ${refused} ${!onAsk}`, () => {
     const box = root.current as HTMLSpanElement;
     const here =
       tabbableIn(box)[0] ?? box.querySelector<HTMLElement>("[data-slot=access-gate-instead]");
