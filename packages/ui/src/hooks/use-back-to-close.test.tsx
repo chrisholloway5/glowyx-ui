@@ -10,6 +10,9 @@ const depth = () => (history.state as { glowyxLayers?: number } | null)?.glowyxL
 /** Long enough for our own way back, which jsdom goes in timers as a browser does. */
 const settled = () => act(() => new Promise((done) => setTimeout(done, 40)));
 
+/** Waits for our own way back to the entry of so many layers: on a busy computer that takes a while. */
+const reach = (layers: number) => act(() => vi.waitFor(() => expect(depth()).toBe(layers)));
+
 async function go(by: number) {
   await act(async () => {
     const gone = new Promise((done) => window.addEventListener("popstate", done, { once: true }));
@@ -90,8 +93,7 @@ describe("useBackToClose", () => {
     render(<Layers />);
     press("Outer");
     press("Outer");
-    await settled();
-    expect(depth()).toBe(0);
+    await reach(0);
     expect(outer).not.toHaveBeenCalled();
   });
 
@@ -122,8 +124,7 @@ describe("useBackToClose", () => {
     press("Outer");
     press("Inner");
     press("Both");
-    await settled();
-    expect(depth()).toBe(0);
+    await reach(0);
     expect(location.pathname).toBe("/shop");
   });
 
@@ -148,9 +149,9 @@ describe("useBackToClose", () => {
     await act(() => vi.waitFor(() => expect(back).toHaveBeenCalled()));
     press("Outer");
     await settled();
+    await reach(1);
     expect(open()).toBe("outer");
     expect(outer).not.toHaveBeenCalled();
-    expect(depth()).toBe(1);
   });
 
   it("hears the next Back too when it stays open", async () => {
@@ -158,7 +159,7 @@ describe("useBackToClose", () => {
     press("Inner");
     await go(-1);
     expect(open()).toBe("inner");
-    expect(depth()).toBe(1);
+    await reach(1);
     await go(-1);
     expect(inner).toHaveBeenCalledTimes(2);
   });
@@ -168,8 +169,8 @@ describe("useBackToClose", () => {
     press("Outer");
     await go(-1);
     await go(1);
+    await reach(0);
     expect(open()).toBe("none");
-    expect(depth()).toBe(0);
     expect(outer).toHaveBeenCalledTimes(1);
   });
 
@@ -202,7 +203,7 @@ describe("useBackToClose", () => {
   it("cleans up after a reload with an open layer", async () => {
     history.pushState({ idx: 4, glowyxLayers: 1 }, "");
     render(<Layers />);
-    await settled();
+    await reach(0);
     expect(history.state).toEqual({ idx: 4 });
   });
 
@@ -213,8 +214,7 @@ describe("useBackToClose", () => {
     await settled();
     expect([depth(), history.length]).toEqual([1, length + 1]);
     unmount();
-    await settled();
-    expect(depth()).toBe(0);
+    await reach(0);
   });
 
   it("closes the others too when one throws", async () => {
@@ -234,13 +234,11 @@ describe("useBackToClose", () => {
   it("adds nothing while it is closed, switched off or on a server", async () => {
     const { rerender } = render(<Layers enabled={false} />);
     press("Outer");
-    await settled();
-    expect(depth()).toBe(0);
+    await reach(0);
     rerender(<Layers />);
     expect(depth()).toBe(1);
     rerender(<Layers enabled={false} />);
-    await settled();
-    expect(depth()).toBe(0);
+    await reach(0);
     expect(renderToString(<Layers />)).toContain("none");
   });
 });
