@@ -17,6 +17,8 @@ export interface Release {
   /** Any element of 16:9, such as an `img` with its `width`, `height` and `alt`. */
   picture?: ReactNode;
   changes?: Partial<Record<ChangeKind, readonly string[]>>;
+  /** To a page that tells more. Its words say what is there: "Read more" five times would say nothing. */
+  link?: { label: string; href: string };
 }
 
 export interface FollowLink {
@@ -74,6 +76,7 @@ export const releases: readonly Release[] = [
       better: ["The calendar opens on the day of your next event"],
       fixed: ["A job that is dropped on a full day no longer disappears"],
     },
+    link: { label: "How two houses share a plan", href: "#sharing-a-plan" },
   },
   {
     id: "search",

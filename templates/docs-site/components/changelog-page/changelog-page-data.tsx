@@ -18,6 +18,8 @@ export interface Release {
   /** Any element of 16:9, such as an `img` with its `width`, `height` and `alt`. */
   picture?: ReactNode;
   changes?: Partial<Record<ChangeKind, readonly string[]>>;
+  /** To a page that tells more. Its words say what is there: "Read more" five times would say nothing. */
+  link?: { label: string; href: string };
 }
 
 export interface FollowLink {
@@ -46,7 +48,7 @@ export const labels = {
   version: "Version",
   notice: "You have to change something.",
   /** How many of the changes are left. */
-  found: (some: number, all: number) => `${some} of ${all} changes`,
+  found: (some: number, all: number) => `${some} of ${all} ${all === 1 ? "change" : "changes"}`,
   nothing: "Nothing found. Try another word.",
   earlier: "Earlier versions",
 };
