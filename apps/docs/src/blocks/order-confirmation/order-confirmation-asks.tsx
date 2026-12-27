@@ -59,7 +59,8 @@ interface EmailProps {
   email: string;
   /** Tells the page which one it is now. */
   onChanged: (email: string) => void;
-  onChange: ((email: string) => OrderConfirmationAnswer) | undefined;
+  /** `null` when it can't be changed any more. */
+  onChange: ((email: string) => OrderConfirmationAnswer) | null | undefined;
   labels: Partial<typeof ourLabels.email> | undefined;
 }
 
@@ -101,7 +102,7 @@ export function OrderConfirmationEmail({ email, onChanged, onChange, labels: own
       <p className="m-0 wrap-anywhere">
         {labels.sent} <bdi className="font-medium">{email}</bdi>
       </p>
-      {isOpen ? (
+      {onChange === null ? null : isOpen ? (
         <Form
           noValidate
           errors={error ? { email: error } : undefined}

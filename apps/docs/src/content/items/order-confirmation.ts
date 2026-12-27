@@ -18,7 +18,7 @@ export default {
       code: "const order = await orderOf(number);\nconst { customer, addresses, pickupCode, ...open } = order;\nconst forAll = {\n  ...open,\n  payment: { ...open.payment, last4: undefined },\n  shipments: open.shipments.map((shipment) => ({ ...shipment, events: [] })),\n};\n\nreturn <OrderConfirmation order={isTheirs ? order : forAll} />;",
     },
     {
-      text: "`onChangeEmail` corrects a mistyped email and sends the confirmation again. Allow it for a few hours, a few times, and only to the one who ordered. Give back `{ error }` when it can't be done. Without it the page says that nothing was changed.",
+      text: "`onChangeEmail` corrects a mistyped email and sends the confirmation again. Allow it for a few hours, a few times, and only to the one who ordered. Give back `{ error }` when it can't be done, and pass `null` once it is too late: the email then stands there without a button. Without it the page says that nothing was changed.",
       code: '"use client";\n\nexport function YourConfirmation({ order }) {\n  return (\n    <OrderConfirmation\n      order={order}\n      onChangeEmail={(email) => changeEmail(order.number, email)}\n      onCreateAccount={(password) => createAccount(order.number, password)}\n    />\n  );\n}',
     },
     {
