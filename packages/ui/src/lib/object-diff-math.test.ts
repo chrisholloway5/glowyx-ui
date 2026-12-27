@@ -100,6 +100,94 @@ describe("diffObjects", () => {
     ]);
   });
 
+  it("says that a value changed when only one side holds itself, or each holds another", () => {
+    const one: Record<string, unknown> = {};
+    one.self = one;
+    expect(short(one, { self: { self: 1 } })).toEqual(["changed self"]);
+    expect(short({ self: { self: 1 } }, one)).toEqual(["changed self"]);
+    const high: Record<string, unknown> = { a: {} };
+    (high.a as Record<string, unknown>).up = high;
+    const low: Record<string, unknown> = { a: {} };
+    (low.a as Record<string, unknown>).up = low.a;
+    expect(short(high, low)).toEqual(["changed a.up"]);
+    // The very same thing needs no look inside.
+    const onCircle = vi.fn();
+    expect(short(one, one, { onCircle })).toEqual([]);
+    expect(onCircle).not.toHaveBeenCalled();
+  });
+
+  it("goes only so deep, and says so", () => {
+    const deep = (end: number) => {
+      let value: unknown = end;
+      for (let i = 0; i < 50_000; i++) value = i % 2 ? [value] : { a: value };
+      return value;
+    };
+    const onCircle = vi.fn();
+    expect(diffObjects(deep(1), deep(2), { onCircle })).toEqual([]);
+    expect(onCircle).toHaveBeenCalledTimes(1);
+  });
+
+  it("knows things without keys by what they say of themselves", () => {
+    class Amount {
+      #cents: number;
+      constructor(cents: number) {
+        this.#cents = cents;
+      }
+      toJSON() {
+        return this.#cents / 100;
+      }
+    }
+    const pairs: [unknown, unknown][] = [
+      [new Error("one"), new Error("two")],
+      [/a/, /b/],
+      [new URL("https://example.com/a"), new URL("https://example.com/b")],
+      [new URLSearchParams("a=1"), new URLSearchParams("a=2")],
+      [new Amount(100), new Amount(200)],
+      [
+        new Map<unknown, unknown>([
+          [1, "a"],
+          ["1", "b"],
+        ]),
+        new Map<unknown, unknown>([
+          [1, "c"],
+          ["1", "b"],
+        ]),
+      ],
+      [new Map([[{ a: 1 }, 1]]), new Map([[{ a: 2 }, 1]])],
+    ];
+    for (const [x, y] of pairs) {
+      expect(diffObjects({ x }, { x: y }).length, String(x)).toBeGreaterThan(0);
+      expect(diffObjects({ x }, { x }, { same: true })[0]?.kind).toBe("same");
+    }
+    expect(short({ x: Object.create(null) }, { x: {} })).toEqual([]);
+  });
+
+  it("takes keys that every object has as keys like others", () => {
+    const from = JSON.parse('{"__proto__": {"a": 1}, "constructor": 1, "n": -0}');
+    const to = JSON.parse('{"__proto__": {"a": 2}, "toString": 1, "n": 0}');
+    expect(short(from, to)).toEqual([
+      "changed __proto__.a",
+      "removed constructor",
+      "added toString",
+    ]);
+    expect(({} as { a?: number }).a).toBeUndefined();
+  });
+
+  it("goes no further than to a hidden path, and names no list by what is hidden", () => {
+    const hidden = (path: string[]) => path.at(-1) === "keys" || path.at(-1) === "email";
+    expect(
+      short({ keys: { sk_1: 1, sk_2: 2 }, n: 1 }, { keys: { sk_1: 1, sk_3: 2 }, n: 1 }, { hidden }),
+    ).toEqual(["changed keys"]);
+    expect(short({ keys: [1] }, { keys: [1] }, { hidden })).toEqual([]);
+    expect(short({ keys: [1] }, { keys: [1] }, { hidden, same: true })).toEqual(["same keys"]);
+    expect(
+      short([{ email: "ana@example.com", n: 1 }], [{ email: "ana@example.com", n: 2 }], {
+        hidden,
+        listKey: "email",
+      }),
+    ).toEqual(["changed 0.n"]);
+  });
+
   it("gives the places of what moved", () => {
     expect(diffObjects([a, b], [b, a], byId)).toEqual([
       { path: ["b"], kind: "moved", before: 1, after: 0 },

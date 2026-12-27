@@ -15,11 +15,11 @@ import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import {
   diffObjects,
-  listIds,
+  isHiddenPath,
   type ObjectDiffEntry,
   type ObjectDiffKind,
   type ObjectDiffOptions,
-  plainValue,
+  writeEntry,
 } from "../../lib/object-diff-math.js";
 import { Button } from "./button.js";
 import { Switch } from "./switch.js";
@@ -55,7 +55,7 @@ export interface ObjectDiffLabels {
   showLess: string;
   /** Default "Show 100 more of 9,900". */
   more: (next: string, left: string) => string;
-  /** Default "A value that holds itself was not followed." */
+  /** Default "A value that holds itself, or lies very deep, was not followed." */
   circle: string;
 }
 
@@ -103,7 +103,7 @@ const defaultLabels: ObjectDiffLabels = {
   showAll: "Show all",
   showLess: "Show less",
   more: (next, left) => `Show ${next} more of ${left}`,
-  circle: "A value that holds itself was not followed.",
+  circle: "A value that holds itself, or lies very deep, was not followed.",
 };
 
 /** How many lines come at once, and how much of a value shows at first. */
@@ -121,47 +121,6 @@ const toneClasses = {
 };
 
 type Path = (string | number)[];
-
-/** What a path is made of, for writing a value without what is hidden or ignored in it. */
-interface Writing {
-  listKey: ObjectDiffOptions["listKey"];
-  ignore: ((path: string[]) => boolean) | undefined;
-  isHidden: (path: Path) => boolean;
-}
-
-/** A value as text. Inside a list or a record it looks like JSON, so that "1" and 1 differ. */
-function write(value: unknown, path: Path, how: Writing, open: Set<unknown>): string {
-  const plain = plainValue(value);
-  const nested = open.size > 0;
-  if (typeof plain === "string") return nested ? JSON.stringify(plain) : plain;
-  if (typeof plain === "function") return "function";
-  if (plain instanceof Date) {
-    return Number.isNaN(plain.getTime()) ? "Invalid Date" : plain.toISOString();
-  }
-  if (typeof plain !== "object" || plain === null) return String(plain);
-  if (open.has(value)) return "…";
-  open.add(value);
-  const inner = (item: unknown, at: Path) =>
-    how.isHidden(at) ? "•••" : write(item, at, how, open);
-  const skipped = (at: Path) => how.ignore?.(at.map(String)) ?? false;
-  let text: string;
-  if (Array.isArray(plain)) {
-    const ids = listIds(plain, path, how.listKey);
-    const items = plain.flatMap((item, i) => {
-      const at = [...path, ids?.[i] ?? i];
-      return skipped(at) ? [] : [inner(item, at)];
-    });
-    text = `[${items.join(", ")}]`;
-  } else {
-    const items = Object.entries(plain).flatMap(([key, item]) => {
-      const at = [...path, key];
-      return skipped(at) ? [] : [`${JSON.stringify(key)}: ${inner(item, at)}`];
-    });
-    text = `{${items.join(", ")}}`;
-  }
-  open.delete(value);
-  return text;
-}
 
 interface Branch {
   path: Path;
@@ -189,23 +148,30 @@ function branches(entries: readonly ObjectDiffEntry[]): Branch {
 
 /** A value, cut after some lines with a button for the whole of it. */
 function Value({
+  value,
   text,
-  special,
+  describedBy,
   words,
 }: {
+  value: unknown;
   text: string;
-  special: boolean;
+  /** What the button is about: the path, and "before" for the old value. */
+  describedBy: string;
   words: ObjectDiffLabels;
 }) {
   const [all, setAll] = useState(false);
+  const special = value === null || value === undefined || value === "";
   const long = text.length > LONG;
   return (
     <span data-slot="object-diff-value" data-special={special ? "" : undefined}>
       <bdi
-        className={cn("break-all font-mono", special && "text-muted-foreground italic")}
+        className={cn(
+          "whitespace-pre-wrap break-all font-mono",
+          special && "text-muted-foreground italic",
+        )}
         data-slot="object-diff-text"
       >
-        {long && !all ? `${text.slice(0, LONG)}…` : text}
+        {value === "" ? words.emptyText : long && !all ? `${text.slice(0, LONG)}…` : text}
       </bdi>
       {long && (
         <Button
@@ -214,6 +180,7 @@ function Value({
           data-slot="object-diff-all"
           className="h-6 px-1"
           aria-expanded={all}
+          aria-describedby={describedBy}
           onClick={() => setAll(!all)}
         >
           {all ? words.showLess : words.showAll}
@@ -222,6 +189,76 @@ function Value({
     </span>
   );
 }
+
+interface LineProps {
+  entry: ObjectDiffEntry;
+  name: ReactNode;
+  /** The values as texts, unless they are hidden. */
+  texts: { before: string; after: string } | undefined;
+  number: (count: number) => string;
+  words: ObjectDiffLabels;
+}
+
+/** One change: its sign, its path, and what came of the value. */
+function Line({ entry: { kind, before, after }, name, texts, number, words }: LineProps) {
+  const id = useId();
+  const old = texts && (
+    <Value
+      value={before}
+      text={texts.before}
+      describedBy={kind === "removed" ? id : `${id} ${id}-before`}
+      words={words}
+    />
+  );
+  return (
+    <div
+      data-slot="object-diff-line"
+      data-kind={kind}
+      tabIndex={-1}
+      className="flex items-baseline gap-2 rounded-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
+    >
+      <span
+        aria-hidden="true"
+        data-slot="object-diff-sign"
+        className={cn("w-3 shrink-0 font-mono forced-colors:text-inherit", toneClasses[kind])}
+      >
+        {signs[kind]}
+      </span>
+      <span data-slot="object-diff-change" suppressHydrationWarning className="min-w-0">
+        {name !== "" && (
+          <>
+            <bdi id={id} data-slot="object-diff-path" className="font-medium">
+              {name}
+            </bdi>
+            {": "}
+          </>
+        )}
+        {kind === "moved" ? (
+          words.wasMoved(number((before as number) + 1), number((after as number) + 1))
+        ) : !texts ? (
+          words.hidden(kind)
+        ) : kind === "removed" ? (
+          <>
+            {old}, {words.wasRemoved}
+          </>
+        ) : (
+          <>
+            <Value value={after} text={texts.after} describedBy={id} words={words} />
+            {kind === "added" && `, ${words.wasAdded}`}
+            {kind === "changed" && (
+              <>
+                , <span id={`${id}-before`}>{words.before}</span> {old}
+              </>
+            )}
+          </>
+        )}
+      </span>
+    </div>
+  );
+}
+
+/** A key as people read it; an empty one can't be seen. */
+const named = (part: string | number) => (part === "" ? '""' : part);
 
 const sizeClasses = { sm: "gap-2 text-xs", md: "gap-3 text-sm" };
 
@@ -262,6 +299,7 @@ export const ObjectDiff = forwardRef<HTMLDivElement, ObjectDiffProps>(function O
   const entries = diffObjects(before, after, {
     listKey,
     ignore,
+    hidden,
     same: !only.on,
     onCircle: (path) => circles.push(path),
   });
@@ -273,12 +311,6 @@ export const ObjectDiff = forwardRef<HTMLDivElement, ObjectDiffProps>(function O
     return count ? [words[kind](number(count))] : [];
   });
   const heading = counts.join(", ") || words.none;
-
-  const isHidden = (path: Path) => {
-    const names = path.map(String);
-    return names.some((_, at) => hidden?.(names.slice(0, at + 1)));
-  };
-  const how: Writing = { listKey, ignore, isHidden };
 
   // Looked at after every draw that brings other entries: a button in a line may be gone with them.
   useFocusHandover(root, entries, () => {
@@ -292,77 +324,32 @@ export const ObjectDiff = forwardRef<HTMLDivElement, ObjectDiffProps>(function O
     wanted.current = undefined;
   });
 
-  const shownValue = (value: unknown, path: Path) => {
-    const special = value === null || value === undefined || value === "";
-    const text = value === "" ? words.emptyText : write(value, path, how, new Set());
-    return <Value text={text} special={special} words={words} />;
-  };
-
-  const line = (entry: ObjectDiffEntry, name: ReactNode) => {
-    const { kind, path } = entry;
-    let said: ReactNode;
-    if (kind === "moved") {
-      said = words.wasMoved(
-        number((entry.before as number) + 1),
-        number((entry.after as number) + 1),
-      );
-    } else if (isHidden(path)) {
-      said = words.hidden(kind);
-    } else if (kind === "removed") {
-      said = (
-        <>
-          {shownValue(entry.before, path)}, {words.wasRemoved}
-        </>
-      );
-    } else {
-      said = (
-        <>
-          {shownValue(entry.after, path)}
-          {kind === "added" && `, ${words.wasAdded}`}
-          {kind === "changed" && (
-            <>
-              , {words.before} {shownValue(entry.before, path)}
-            </>
-          )}
-        </>
-      );
-    }
-    return (
-      <div
-        key={kind}
-        data-slot="object-diff-line"
-        data-kind={kind}
-        tabIndex={-1}
-        className="flex items-baseline gap-2 rounded-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
-      >
-        <span
-          aria-hidden="true"
-          data-slot="object-diff-sign"
-          className={cn("w-3 shrink-0 font-mono forced-colors:text-inherit", toneClasses[kind])}
-        >
-          {signs[kind]}
-        </span>
-        <span data-slot="object-diff-change" suppressHydrationWarning className="min-w-0">
-          <bdi data-slot="object-diff-path" className="font-medium">
-            {name}
-          </bdi>
-          : {said}
-        </span>
-      </div>
-    );
-  };
+  const line = (entry: ObjectDiffEntry, name: ReactNode) => (
+    <Line
+      key={entry.kind}
+      entry={entry}
+      name={name}
+      texts={
+        entry.kind === "moved" || isHiddenPath(entry.path, hidden)
+          ? undefined
+          : writeEntry(entry, { before, after }, { listKey, ignore, hidden })
+      }
+      number={number}
+      words={words}
+    />
+  );
 
   const nameOf = (path: Path, own: ReactNode) => labelOf?.(path.map(String)) ?? own;
 
   const tree = (branch: Branch): ReactNode => (
-    <ul data-slot="object-diff-level" className="grid gap-1 ps-4">
+    <ul data-slot="object-diff-level" className="grid gap-1 ps-[min(1rem,5%)]">
       {[...branch.below].map(([part, child]) => (
-        <li key={part} data-slot="object-diff-item">
+        <li key={JSON.stringify(part)} data-slot="object-diff-item">
           {child.entries.length ? (
-            child.entries.map((entry) => line(entry, nameOf(child.path, part)))
+            child.entries.map((entry) => line(entry, nameOf(child.path, named(part))))
           ) : (
             <bdi data-slot="object-diff-branch" className="ms-5 font-medium">
-              {nameOf(child.path, part)}
+              {nameOf(child.path, named(part))}
             </bdi>
           )}
           {child.below.size > 0 && tree(child)}
@@ -418,7 +405,7 @@ export const ObjectDiff = forwardRef<HTMLDivElement, ObjectDiffProps>(function O
         <ul data-slot="object-diff-list" className="grid gap-1">
           {shown.map((entry) => (
             <li key={JSON.stringify([entry.kind, entry.path])} data-slot="object-diff-item">
-              {line(entry, nameOf(entry.path, entry.path.join(", ")))}
+              {line(entry, nameOf(entry.path, entry.path.map(named).join(", ")))}
             </li>
           ))}
         </ul>

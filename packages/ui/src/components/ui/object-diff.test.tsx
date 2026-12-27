@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { createRef } from "react";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { ObjectDiff, type ObjectDiffProps } from "./object-diff.js";
 
@@ -155,7 +155,9 @@ describe("ObjectDiff", () => {
     const two: Record<string, unknown> = { n: 1 };
     two.self = two;
     render(<Diff before={one} after={two} />);
-    expect(slot("circle")).toHaveTextContent("A value that holds itself was not followed.");
+    expect(slot("circle")).toHaveTextContent(
+      "A value that holds itself, or lies very deep, was not followed.",
+    );
   });
 
   it("writes a new value that holds itself", () => {
@@ -227,7 +229,8 @@ describe("ObjectDiff", () => {
 
   it("shows two values that are no records, also as a tree", () => {
     render(<Diff before={1} after={2} view="tree" />);
-    expect(rows()).toEqual(["~: 2, before 1"]);
+    // It has no path, and so no name.
+    expect(rows()).toEqual(["~2, before 1"]);
     expect(document.querySelector("[data-slot=object-diff-level]:empty")).not.toBeNull();
   });
 
@@ -241,6 +244,140 @@ describe("ObjectDiff", () => {
     act(() => screen.getByRole("button", { name: "Show all" }).focus());
     view.rerender(<Diff before={many(1, "a")} after={many(2, "b")} />);
     expect(document.querySelector("[data-slot=object-diff]")).toHaveFocus();
+  });
+
+  it.each([
+    ["a number and its text", 1, "1", '"1", before 1'],
+    ["nothing and its word", null, "null", '"null", before null'],
+    ["a blank at the end", "Rua A", "Rua A ", '"Rua A ", before "Rua A"'],
+    ["two blanks", "Rua A", "Rua  A", '"Rua  A", before "Rua A"'],
+    ["a blank that doesn't break", "Rua A", "Rua\u00a0A", '"Rua\\u00a0A", before "Rua A"'],
+    ["a sign nobody sees", "admin", "ad\u200bmin", '"ad\\u200bmin", before "admin"'],
+    ["an accent of its own", "caf\u00e9", "cafe\u0301", '"cafe\\u0301", before "caf\u00e9"'],
+    ["a large number and a number", 5, 5n, "5n, before 5"],
+    [
+      "a moment and its text",
+      new Date(0),
+      new Date(0).toISOString(),
+      '"1970-01-01T00:00:00.000Z", before 1970-01-01T00:00:00.000Z',
+    ],
+  ])("shows what differs in values that look alike: %s", (_, from, to, text) => {
+    render(<Diff before={{ x: from }} after={{ x: to }} />);
+    const line = slot("change")?.textContent;
+    expect(line).toBe(`x: ${text}`);
+  });
+
+  it("shows the lines and the blanks of a text", () => {
+    render(<Diff before={{}} after={{ a: "one\ntwo", b: " c", d: "می\u200cخواهم" }} />);
+    expect(rows()).toEqual([
+      '+a: "one\\ntwo", added',
+      '+b: " c", added',
+      "+d: می\u200cخواهم, added",
+    ]);
+  });
+
+  it("writes no key and no number of what stands below a hidden path", () => {
+    const { container } = render(
+      <Diff
+        before={{ tokens: { "sk-secret-1": 1 }, users: [{ email: "secret@example.com", n: 1 }] }}
+        after={{
+          tokens: { "sk-secret-1": 1, "sk-secret-2": 1 },
+          users: [{ email: "secret@example.com", n: 2 }],
+        }}
+        listKey="email"
+        hidden={(path) => path[0] === "tokens" || path.at(-1) === "email"}
+      />,
+    );
+    expect(container.innerHTML).not.toContain("secret");
+    expect(rows()).toEqual(["~tokens: changed, not shown", "~users, 0, n: 2, before 1"]);
+    fireEvent.click(toggle());
+    expect(container.innerHTML).not.toContain("secret");
+  });
+
+  it("doesn't write what is hidden through a value that holds its holder", () => {
+    interface User {
+      password: string;
+      sessions: { id: string; user: User }[];
+    }
+    const user = (...ids: string[]) => {
+      const made: User = { password: "secret", sessions: [] };
+      made.sessions = ids.map((id) => ({ id, user: made }));
+      return { user: made };
+    };
+    const { container } = render(
+      <Diff
+        before={user("a")}
+        after={user("a", "b")}
+        listKey="id"
+        hidden={(path) => path.join(".") === "user.password"}
+      />,
+    );
+    expect(rows()).toEqual(['+user, sessions, b: {"id": "b", "user": …}, added']);
+    expect(container.innerHTML).not.toContain("secret");
+  });
+
+  it("writes a very deep value without breaking the page", () => {
+    let deep: unknown = 1;
+    for (let i = 0; i < 50_000; i++) deep = { a: deep };
+    render(<Diff before={{ b: deep }} after={{ c: deep, b: { a: { a: 1 } } }} view="tree" />);
+    expect(rows()).toHaveLength(2);
+  });
+
+  it("tells the buttons for long values apart", () => {
+    const long = "x".repeat(300);
+    render(<Diff before={{ a: long, b: 1 }} after={{ a: `${long}y`, b: long }} />);
+    const buttons = screen.getAllByRole("button", { name: "Show all" });
+    expect(buttons).toHaveLength(3);
+    expect(buttons[0]).toHaveAccessibleDescription("a");
+    expect(buttons[1]).toHaveAccessibleDescription("a before");
+    expect(buttons[2]).toHaveAccessibleDescription("b");
+  });
+
+  it('names an empty key, and keeps the places 1 and "1" apart in a tree', () => {
+    render(<Diff before={{ "": 1 }} after={{ "": 2 }} />);
+    expect(rows()).toEqual(['~"": 2, before 1']);
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const list = (n: number) => [
+      { id: 1, n },
+      { id: "1", n },
+    ];
+    render(<Diff before={list(1)} after={list(2)} listKey="id" view="tree" />);
+    expect(rows()).toHaveLength(3);
+    expect(error).not.toHaveBeenCalled();
+    error.mockRestore();
+  });
+
+  it("can write every word in another language", () => {
+    const labels = Object.fromEntries(
+      ["none", "onlyChanged", "before", "wasAdded", "wasRemoved", "emptyText", "showAll"]
+        .concat(["showLess", "circle"])
+        .map((name) => [name, "ß"]),
+    );
+    const functions = Object.fromEntries(
+      ["changed", "added", "removed", "moved", "wasMoved", "hidden", "more"].map((name) => [
+        name,
+        () => "ß",
+      ]),
+    );
+    const one: Record<string, unknown> = {};
+    one[1] = one;
+    const { container } = render(
+      <Diff
+        labels={{ ...labels, ...functions }}
+        hidden={(path) => path[0] === "5"}
+        listKey="id"
+        before={{ 1: 1, 2: 2, 3: [{ id: 1 }, { id: 2 }], 5: 1, 7: one, ...Array(300).fill(1, 9) }}
+        after={{
+          1: "",
+          4: "1".repeat(300),
+          3: [{ id: 2 }, { id: 1 }],
+          5: 2,
+          7: 1,
+          ...Array(300).fill(2, 9),
+        }}
+      />,
+    );
+    expect(container.textContent).not.toMatch(/[a-z]{2}/i);
   });
 
   it("takes the words of another language and its numbers", () => {

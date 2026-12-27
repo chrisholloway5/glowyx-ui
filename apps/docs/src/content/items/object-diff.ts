@@ -74,19 +74,23 @@ export default {
     {
       id: "compare",
       title: "What counts as a change",
-      text: "The order of the keys of an object does not count. Dates are the same when their moments are, NaN is the same as NaN, and a missing key differs from one that holds undefined. Lists are compared by place, or by listKey, which also finds what moved.",
+      text: "The order of the keys of an object does not count. Dates are the same when their moments are, NaN is the same as NaN, and a missing key differs from one that holds undefined. Lists are compared by place, or by listKey, which also finds what moved. A text stands in quotes where it looks like the other value, or begins or ends with a blank.",
     },
     {
       id: "hidden",
       title: "Values that must not show",
-      text: "hidden keeps a value and everything under it out of the page. The data is still in the browser: take secrets out before they are sent, if nobody may have them.",
+      text: "hidden keeps a value and everything under it out of the page: the path stands there once, without the keys below it. A list whose listKey is hidden is compared by place. The data is still in the browser: take secrets out before they are sent, if nobody may have them.",
     },
     {
       id: "math",
       title: "Without the component",
-      text: "diffObjects(before, after, { listKey, ignore }) gives the same entries in your code.",
+      text: "diffObjects(before, after, { listKey, ignore, hidden }) gives the same entries in your code.",
     },
-    { id: "many", title: "Many paths", text: "It shows 100 lines, and a button adds 100 more." },
+    {
+      id: "many",
+      title: "Many paths",
+      text: "It shows 100 lines, and a button adds 100 more. It goes 100 levels down and follows no value that holds itself, and says so when it left something out.",
+    },
   ],
   props: [{ component: "ObjectDiff", rows: ownProps, inherits: renderNote("div") }],
   variants: { axes: { size: ["sm", "md"], view: ["list", "tree"] } },
