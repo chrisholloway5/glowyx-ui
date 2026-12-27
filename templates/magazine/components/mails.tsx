@@ -244,7 +244,7 @@ export function LetterMail({ letter, sign }: { letter: SentLetter; sign: string 
 
 /** Asks for the press that makes an address certain. `letters` are the ids of those that somebody chose. */
 export function ConfirmMail({ letters, sign }: { letters: readonly string[]; sign: string }) {
-  const { subject, preview, text, button, until, unasked } = words.confirm;
+  const { subject, preview, text, button, address, until, unasked } = words.confirm;
   const chosen = newsletters().filter(({ id }) => letters.includes(id));
   return (
     <Mail
@@ -268,7 +268,12 @@ export function ConfirmMail({ letters, sign }: { letters: readonly string[]; sig
           </Fragment>
         ))}
       />
-      <EmailButton href={whole(`${pages.confirm.href}#${sign}`)} size="lg">
+      <EmailButton
+        href={whole(`${pages.confirm.href}#${sign}`)}
+        size="lg"
+        fallback
+        fallbackLabel={address}
+      >
         {button}
       </EmailButton>
       <EmailText size="sm" tone="muted" space={8}>

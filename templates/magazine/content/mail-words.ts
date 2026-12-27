@@ -19,6 +19,7 @@ export const mails = {
     preview: "Until then we send you nothing.",
     text: `Somebody asked ${paper.name} to send these letters to this address. We hope that it was you:`,
     button: "Yes, send them",
+    address: "If the button does nothing, open this address:",
     until: "The link works for two days, and once.",
     unasked:
       "It wasn’t you? Then do nothing. Without that press nothing comes, and in two days we have forgotten the address.",
