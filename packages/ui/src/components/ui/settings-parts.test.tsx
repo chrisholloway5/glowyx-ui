@@ -499,7 +499,7 @@ describe("SettingsForm", () => {
     await userEvent.click(link);
     await userEvent.click(await screen.findByRole("button", { name: "Leave" }));
     await waitFor(() => expect(onLeave).toHaveBeenCalledTimes(1));
-    expect(screen.queryByRole("alertdialog")).toBeNull();
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
     // The bar asks for itself once the other is saved.
     await save("Address");
     await reaches("Address", "saved");
