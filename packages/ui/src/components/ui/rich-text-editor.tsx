@@ -376,6 +376,15 @@ const onError = (error: Error) => {
   throw error;
 };
 
+/** Draws a node for the clipboard as it is written into the value. */
+const copyWith = ($write: RichTextAddition["$write"]) => (_: LexicalEditor, node: LexicalNode) => {
+  const { tag, attributes = {}, text } = $write(node);
+  const element = document.createElement(tag);
+  for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
+  if (text) element.textContent = text;
+  return { element };
+};
+
 type Uploaded = { src: string; alt?: string } | null;
 
 interface Options {
@@ -411,6 +420,8 @@ function useLexical(options: Options) {
           underlineStrikethrough: "glowyx [text-decoration-line:underline_line-through]",
         },
       },
+      // What is copied or dragged has the additions as `$read` knows them.
+      html: { export: new Map(additions.map(({ node, $write }) => [node, copyWith($write)])) },
       onError,
     }),
   );
@@ -597,6 +608,8 @@ function useLexical(options: Options) {
             const data =
               "clipboardData" in event ? event.clipboardData : (event as InputEvent).dataTransfer;
             if (!data) return false;
+            // It belongs to a field in a node of the app's own.
+            if ($isEventFromEmbeddedInput(event)) return true;
             event.preventDefault();
             const files = [...data.files];
             if (files.length > 0 && !isPictureOfText(files, data)) {
@@ -827,6 +840,8 @@ function listenForKeys(
     editor.registerCommand(
       KEY_DOWN_COMMAND,
       (event) => {
+        // The keys of a field in a node of the app's own are that field's: Lexical hears nothing of them.
+        if ($isEventFromEmbeddedInput(event)) return true;
         if (!/^(Tab|Escape|Shift)$/.test(event.key)) letGo();
         // Firefox loses the caret beside a divider that is alone.
         if (!$getSelection()) $getRoot().selectEnd();
@@ -885,6 +900,7 @@ function listenForKeys(
       CLICK_COMMAND,
       (event) => {
         letGo();
+        if ($isEventFromEmbeddedInput(event)) return true;
         const target = event.target as Element;
         const link = target.closest?.("a");
         if (link && (event.metaKey || event.ctrlKey)) {

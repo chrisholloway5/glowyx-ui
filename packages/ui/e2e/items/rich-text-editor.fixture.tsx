@@ -11,11 +11,13 @@ import {
   promptText,
 } from "glowyx-ui";
 import {
+  type RichTextAddition,
   RichTextContent,
   RichTextEditor,
   type RichTextEditorProps,
   useRichText,
 } from "glowyx-ui/rich-text-editor";
+import { $create, DecoratorNode, TextNode } from "lexical";
 import { useEffect, useState } from "react";
 
 function Bold() {
