@@ -286,11 +286,30 @@ describe("AlarmStrip", () => {
     expect(screen.queryByText("Offline")).toBeNull();
   });
 
+  it("calls out nothing that somebody has seen already", async () => {
+    vi.useFakeTimers();
+    const onAlarm = vi.fn();
+    render(view([alarm("1", { seenBy: "Ana" })], { onAlarm }));
+    await passTime(200);
+    expect(screen.getByRole("region")).toHaveTextContent("Pump 1");
+    expect(screen.queryByRole("alert")?.textContent ?? "").toBe("");
+    expect(onAlarm).not.toHaveBeenCalled();
+  });
+
+  it("asks nobody to mark one that is over", () => {
+    vi.useFakeTimers({ now: new Date("2026-05-04T10:05:00Z") });
+    render(view([alarm("1", { endedAt: "2026-05-04T10:05:00Z" })], { onSeen: () => {} }));
+    expect(screen.getByRole("region")).toHaveTextContent("Pump 1 is fine again");
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
   it("says all that are fine again at once", async () => {
     vi.useFakeTimers({ now: new Date("2026-05-04T10:05:00Z") });
     const over = (id: string) => alarm(id, { endedAt: "2026-05-04T10:05:00Z" });
     const { rerender } = render(view([alarm("1"), alarm("2")]));
     rerender(view([over("1"), over("2")]));
+    // The page draws again before it is read out.
+    rerender(view([over("1"), over("2")], { size: "lg" }));
     await passTime(200);
     expect(screen.getByRole("status")).toHaveTextContent(
       "Pump 1 is fine again. Pump 2 is fine again",
