@@ -1953,6 +1953,7 @@ import useDeadlineItem from "../content/items/use-deadline.ts";
 import useDebouncedCallbackItem from "../content/items/use-debounced-callback.ts";
 import useDebouncedValueItem from "../content/items/use-debounced-value.ts";
 import useDemoChatItem from "../content/items/use-demo-chat.ts";
+import useDeviceTiltItem from "../content/items/use-device-tilt.ts";
 import useDialogBodyItem from "../content/items/use-dialog-body.ts";
 import useDismissedItem from "../content/items/use-dismissed.ts";
 import useDocumentOrderItem from "../content/items/use-document-order.ts";
@@ -1984,6 +1985,7 @@ import useFormSubmitItem from "../content/items/use-form-submit.ts";
 import useFormatLocaleItem from "../content/items/use-format-locale.ts";
 import useFrameItem from "../content/items/use-frame.ts";
 import useFullscreenItem from "../content/items/use-fullscreen.ts";
+import useGamepadItem from "../content/items/use-gamepad.ts";
 import useGridCellsItem from "../content/items/use-grid-cells.ts";
 import useHashItem from "../content/items/use-hash.ts";
 import useHeatmapPlaceItem from "../content/items/use-heatmap-place.ts";
@@ -2017,7 +2019,9 @@ import useMediaStateItem from "../content/items/use-media-state.ts";
 import useMergedRefsItem from "../content/items/use-merged-refs.ts";
 import useMessageFormItem from "../content/items/use-message-form.ts";
 import useMoneyItem from "../content/items/use-money.ts";
+import useMotionBudgetItem from "../content/items/use-motion-budget.ts";
 import useMotionScopeItem from "../content/items/use-motion-scope.ts";
+import useMutationObserverItem from "../content/items/use-mutation-observer.ts";
 import useNotificationItem from "../content/items/use-notification.ts";
 import useNowItem from "../content/items/use-now.ts";
 import useObjectUrlItem from "../content/items/use-object-url.ts";
@@ -2049,6 +2053,7 @@ import useRevealInvalidItem from "../content/items/use-reveal-invalid.ts";
 import useRouterLinksItem from "../content/items/use-router-links.ts";
 import useRovingFocusItem from "../content/items/use-roving-focus.ts";
 import useRunningItem from "../content/items/use-running.ts";
+import useScreenShareItem from "../content/items/use-screen-share.ts";
 import useScriptItem from "../content/items/use-script.ts";
 import useScrollAnimationItem from "../content/items/use-scroll-animation.ts";
 import useScrollLockItem from "../content/items/use-scroll-lock.ts";
@@ -2084,7 +2089,9 @@ import useTightRowItem from "../content/items/use-tight-row.ts";
 import useTimeoutItem from "../content/items/use-timeout.ts";
 import useToggleItem from "../content/items/use-toggle.ts";
 import useTreeItem from "../content/items/use-tree.ts";
+import useTurnGestureItem from "../content/items/use-turn-gesture.ts";
 import useTweenItem from "../content/items/use-tween.ts";
+import useTwoFingersItem from "../content/items/use-two-fingers.ts";
 import useUndoItem from "../content/items/use-undo.ts";
 import useVariantItem from "../content/items/use-variant.ts";
 import useViewTimeItem from "../content/items/use-view-time.ts";
@@ -3634,6 +3641,7 @@ export const items = listOf(
   useDeadlineItem,
   useDebouncedCallbackItem,
   useDebouncedValueItem,
+  useDeviceTiltItem,
   useDismissedItem,
   useDocumentOrderItem,
   useDocumentTitleItem,
@@ -3656,6 +3664,7 @@ export const items = listOf(
   useFocusWithinItem,
   useFormSubmitItem,
   useFullscreenItem,
+  useGamepadItem,
   useGridCellsItem,
   useHashItem,
   useHeldKeyItem,
@@ -3680,7 +3689,9 @@ export const items = listOf(
   useMediaStateItem,
   useMergedRefsItem,
   useMoneyItem,
+  useMotionBudgetItem,
   useMotionScopeItem,
+  useMutationObserverItem,
   useNotificationItem,
   useNowItem,
   useObjectUrlItem,
@@ -3702,6 +3713,7 @@ export const items = listOf(
   useResizeObserverItem,
   useRouterLinksItem,
   useRovingFocusItem,
+  useScreenShareItem,
   useScriptItem,
   useScrollLockItem,
   useScrollProgressItem,
@@ -3729,7 +3741,9 @@ export const items = listOf(
   useTimeoutItem,
   useToggleItem,
   useTreeItem,
+  useTurnGestureItem,
   useTweenItem,
+  useTwoFingersItem,
   useUndoItem,
   useVariantItem,
   useViewTimeItem,

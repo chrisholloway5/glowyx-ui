@@ -302,8 +302,8 @@ describe("useTwoFingers", () => {
     frame();
     expect(onMove).toHaveBeenLastCalledWith(expect.objectContaining({ turned: 90 }));
     pointer("up", 2, [150, 250]);
-    pointer("down", 3, [150, 250]);
-    pointer("move", 3, [150, 300]);
+    pointer("down", 3, [250, 150]);
+    pointer("move", 3, [350, 150]);
     frame();
     expect(onMove).toHaveBeenLastCalledWith(expect.objectContaining({ turned: 0 }));
   });

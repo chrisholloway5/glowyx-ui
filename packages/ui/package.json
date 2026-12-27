@@ -3512,6 +3512,10 @@
       "types": "./dist/hooks/use-debounced-value.d.ts",
       "default": "./dist/hooks/use-debounced-value.js"
     },
+    "./use-device-tilt": {
+      "types": "./dist/hooks/use-device-tilt.d.ts",
+      "default": "./dist/hooks/use-device-tilt.js"
+    },
     "./use-dismissed": {
       "types": "./dist/hooks/use-dismissed.d.ts",
       "default": "./dist/hooks/use-dismissed.js"
@@ -3599,6 +3603,10 @@
     "./use-fullscreen": {
       "types": "./dist/hooks/use-fullscreen.d.ts",
       "default": "./dist/hooks/use-fullscreen.js"
+    },
+    "./use-gamepad": {
+      "types": "./dist/hooks/use-gamepad.d.ts",
+      "default": "./dist/hooks/use-gamepad.js"
     },
     "./use-grid-cells": {
       "types": "./dist/hooks/use-grid-cells.d.ts",
@@ -3712,9 +3720,17 @@
       "types": "./dist/hooks/use-money.d.ts",
       "default": "./dist/hooks/use-money.js"
     },
+    "./use-motion-budget": {
+      "types": "./dist/hooks/use-motion-budget.d.ts",
+      "default": "./dist/hooks/use-motion-budget.js"
+    },
     "./use-motion-scope": {
       "types": "./dist/hooks/use-motion-scope.d.ts",
       "default": "./dist/hooks/use-motion-scope.js"
+    },
+    "./use-mutation-observer": {
+      "types": "./dist/hooks/use-mutation-observer.d.ts",
+      "default": "./dist/hooks/use-mutation-observer.js"
     },
     "./use-notification": {
       "types": "./dist/hooks/use-notification.d.ts",
@@ -3803,6 +3819,10 @@
     "./use-roving-focus": {
       "types": "./dist/hooks/use-roving-focus.d.ts",
       "default": "./dist/hooks/use-roving-focus.js"
+    },
+    "./use-screen-share": {
+      "types": "./dist/hooks/use-screen-share.d.ts",
+      "default": "./dist/hooks/use-screen-share.js"
     },
     "./use-script": {
       "types": "./dist/hooks/use-script.d.ts",
@@ -3920,9 +3940,17 @@
       "types": "./dist/hooks/use-tree.d.ts",
       "default": "./dist/hooks/use-tree.js"
     },
+    "./use-turn-gesture": {
+      "types": "./dist/hooks/use-turn-gesture.d.ts",
+      "default": "./dist/hooks/use-turn-gesture.js"
+    },
     "./use-tween": {
       "types": "./dist/hooks/use-tween.d.ts",
       "default": "./dist/hooks/use-tween.js"
+    },
+    "./use-two-fingers": {
+      "types": "./dist/hooks/use-two-fingers.d.ts",
+      "default": "./dist/hooks/use-two-fingers.js"
     },
     "./use-undo": {
       "types": "./dist/hooks/use-undo.d.ts",

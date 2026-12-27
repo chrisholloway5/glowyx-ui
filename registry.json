@@ -22154,6 +22154,18 @@
       ]
     },
     {
+      "name": "use-device-tilt",
+      "type": "registry:hook",
+      "title": "useDeviceTilt",
+      "description": "Tells how a phone is held and when it is shaken, once people have allowed it.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-device-tilt.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-dismissed",
       "type": "registry:hook",
       "title": "useDismissed",
@@ -22413,6 +22425,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-fullscreen.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-gamepad",
+      "type": "registry:hook",
+      "title": "useGamepad",
+      "description": "Reads game controllers: which are there, their buttons and their sticks.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-gamepad.ts",
           "type": "registry:hook"
         }
       ]
@@ -22706,6 +22730,18 @@
       ]
     },
     {
+      "name": "use-motion-budget",
+      "type": "registry:hook",
+      "title": "useMotionBudget",
+      "description": "Says how much may move on the page now: everything, less, or nothing.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-motion-budget.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-motion-scope",
       "type": "registry:hook",
       "title": "useMotionScope",
@@ -22713,6 +22749,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-motion-scope.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-mutation-observer",
+      "type": "registry:hook",
+      "title": "useMutationObserver",
+      "description": "Runs your function when other code changes an element's children, text or attributes.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-mutation-observer.ts",
           "type": "registry:hook"
         }
       ]
@@ -22965,6 +23013,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-roving-focus.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-screen-share",
+      "type": "registry:hook",
+      "title": "useScreenShare",
+      "description": "Shares a screen, a window or a tab, and says when the browser's bar ends it.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-screen-share.ts",
           "type": "registry:hook"
         }
       ]
@@ -23294,6 +23354,18 @@
       ]
     },
     {
+      "name": "use-turn-gesture",
+      "type": "registry:hook",
+      "title": "useTurnGesture",
+      "description": "Follows a finger or a mouse round a middle, for knobs, dials and wheels.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-turn-gesture.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-tween",
       "type": "registry:hook",
       "title": "useTween",
@@ -23301,6 +23373,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-tween.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-two-fingers",
+      "type": "registry:hook",
+      "title": "useTwoFingers",
+      "description": "Follows two fingers on an element: how far apart, how far turned, and where.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-two-fingers.ts",
           "type": "registry:hook"
         }
       ]

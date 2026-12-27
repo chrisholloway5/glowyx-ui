@@ -8345,6 +8345,13 @@ export {
 } from "./hooks/use-debounced-callback.js";
 export { type UseDebouncedValueOptions, useDebouncedValue } from "./hooks/use-debounced-value.js";
 export {
+  type DeviceTilt,
+  type DeviceTiltStatus,
+  type UseDeviceTiltOptions,
+  type UseDeviceTiltReturn,
+  useDeviceTilt,
+} from "./hooks/use-device-tilt.js";
+export {
   type UseDismissedOptions,
   type UseDismissedReturn,
   useDismissed,
@@ -8456,6 +8463,12 @@ export {
   useFullscreen,
 } from "./hooks/use-fullscreen.js";
 export {
+  type GamepadState,
+  type UseGamepadOptions,
+  type UseGamepadReturn,
+  useGamepad,
+} from "./hooks/use-gamepad.js";
+export {
   type CellPosition,
   type CellRange,
   type GridCellsCellProps,
@@ -8561,10 +8574,19 @@ export {
   useMoney,
 } from "./hooks/use-money.js";
 export {
+  type MotionBudget,
+  type UseMotionBudgetOptions,
+  useMotionBudget,
+} from "./hooks/use-motion-budget.js";
+export {
   MotionScopeContext,
   type MotionScopeValue,
   useMotionScope,
 } from "./hooks/use-motion-scope.js";
+export {
+  type UseMutationObserverOptions,
+  useMutationObserver,
+} from "./hooks/use-mutation-observer.js";
 export {
   type NotificationMessage,
   type UseNotificationOptions,
@@ -8676,6 +8698,12 @@ export {
   type UseRovingFocusReturn,
   useRovingFocus,
 } from "./hooks/use-roving-focus.js";
+export {
+  type ScreenShareStatus,
+  type UseScreenShareOptions,
+  type UseScreenShareReturn,
+  useScreenShare,
+} from "./hooks/use-screen-share.js";
 export { type ScriptStatus, type UseScriptOptions, useScript } from "./hooks/use-script.js";
 export { type UseScrollLockOptions, useScrollLock } from "./hooks/use-scroll-lock.js";
 export { type ScrollProgressOptions, useScrollProgress } from "./hooks/use-scroll-progress.js";
@@ -8781,7 +8809,20 @@ export {
   type UseTreeRow,
   useTree,
 } from "./hooks/use-tree.js";
+export {
+  type TurnGesture,
+  type TurnGestureEnd,
+  type UseTurnGestureOptions,
+  type UseTurnGestureReturn,
+  useTurnGesture,
+} from "./hooks/use-turn-gesture.js";
 export { type UseTweenOptions, useTween } from "./hooks/use-tween.js";
+export {
+  type TwoFingers,
+  type UseTwoFingersOptions,
+  type UseTwoFingersReturn,
+  useTwoFingers,
+} from "./hooks/use-two-fingers.js";
 export {
   type UndoSetOptions,
   type UseUndoOptions,

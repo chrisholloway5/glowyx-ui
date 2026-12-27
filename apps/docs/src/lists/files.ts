@@ -28774,6 +28774,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/rate-limit",
   ],
   "use-debounced-value": ["hooks/use-debounced-value", "hooks/use-isomorphic-layout-effect"],
+  "use-device-tilt": ["hooks/use-device-tilt", "lib/use-store"],
   "use-dismissed": [
     "hooks/use-dismissed",
     "hooks/use-remembered",
@@ -28867,6 +28868,12 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   "use-focus-within": ["hooks/use-focus-within", "hooks/use-attach", "hooks/use-stable-callback"],
   "use-form-submit": ["hooks/use-form-submit"],
   "use-fullscreen": ["hooks/use-fullscreen"],
+  "use-gamepad": [
+    "hooks/use-gamepad",
+    "hooks/use-frame",
+    "hooks/use-page-visible",
+    "hooks/use-stable-callback",
+  ],
   "use-grid-cells": [
     "hooks/use-grid-cells",
     "hooks/use-controllable-state",
@@ -28927,7 +28934,18 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/money",
     "lib/use-store",
   ],
+  "use-motion-budget": [
+    "hooks/use-motion-budget",
+    "hooks/use-motion-scope",
+    "hooks/use-reduced-motion",
+    "lib/use-store",
+  ],
   "use-motion-scope": ["hooks/use-motion-scope"],
+  "use-mutation-observer": [
+    "hooks/use-mutation-observer",
+    "hooks/use-isomorphic-layout-effect",
+    "hooks/use-stable-callback",
+  ],
   "use-notification": ["hooks/use-notification", "hooks/use-stable-callback"],
   "use-now": ["hooks/use-now", "lib/date-utils", "lib/time-zone", "lib/use-store"],
   "use-object-url": ["hooks/use-object-url"],
@@ -28978,6 +28996,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-stable-callback",
     "lib/tabbable",
   ],
+  "use-screen-share": ["hooks/use-screen-share", "lib/use-store"],
   "use-script": ["hooks/use-script", "hooks/use-stable-callback", "lib/use-store"],
   "use-scroll-lock": [
     "hooks/use-scroll-lock",
@@ -29054,12 +29073,14 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-stable-callback",
     "lib/tree-data",
   ],
+  "use-turn-gesture": ["hooks/use-turn-gesture", "hooks/use-pointer-drag", "lib/hotkey"],
   "use-tween": [
     "hooks/use-tween",
     "hooks/use-reduced-motion",
     "hooks/use-stable-callback",
     "lib/use-store",
   ],
+  "use-two-fingers": ["hooks/use-two-fingers"],
   "use-undo": ["hooks/use-undo"],
   "use-variant": [
     "hooks/use-variant",

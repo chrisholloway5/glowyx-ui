@@ -248,6 +248,19 @@ describe("useDeviceTilt", () => {
     expect(frames.size).toBe(0);
   });
 
+  it("doesn't take a late no to the first question for the answer to the second", async () => {
+    const refuse: (() => void)[] = [];
+    sensor(() => new Promise((_, reject) => refuse.push(() => reject(new Error("no")))));
+    const { now } = setup();
+    act(() => void now().start());
+    act(() => now().stop());
+    act(() => void now().start());
+    await act(async () => refuse[0]?.());
+    expect(now().status).toBe("asking");
+    await act(async () => refuse[1]?.());
+    expect(now().status).toBe("refused");
+  });
+
   it("asks nothing and hears nothing any more once the component is gone", async () => {
     const ask = vi.fn(async () => "granted");
     sensor(ask);
@@ -431,6 +444,20 @@ describe("useDeviceTilt", () => {
     });
     shake(20);
     expect(onShake).toHaveBeenCalledTimes(1);
+  });
+
+  it("stays off when it is stopped before the next frame, and draws again after a new start", () => {
+    const { now } = listening();
+    orientation(0, 10, 0);
+    act(() => now().stop());
+    flushFrames();
+    expect(now().status).toBe("idle");
+
+    act(() => void now().start());
+    orientation(0, 20, 0);
+    orientation(0, 30, 0);
+    flushFrames();
+    expect(now()).toMatchObject({ status: "on", tilt: { front: 30 } });
   });
 
   it("takes the listeners away at stop and at unmounting", () => {

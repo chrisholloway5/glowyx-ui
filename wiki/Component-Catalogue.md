@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->700 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->127 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->700 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->134 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -32,7 +32,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Themes and styles](#themes-and-styles) (20) ·
 [Typography](#typography) (24) ·
 [Fonts and pairings](#fonts-and-pairings) (586) ·
-[Hooks](#hooks) (127)
+[Hooks](#hooks) (134)
 
 <!-- /sync:contents -->
 
@@ -1638,6 +1638,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [useDeadline](https://glowyx-ui.com/docs/hooks/use-deadline/) | Counts down to a moment in time, right even after the computer has slept. |
 | [useDebouncedCallback](https://glowyx-ui.com/docs/hooks/use-debounced-callback/) | Waits for a pause before it calls your function, and cleans up after itself. |
 | [useDebouncedValue](https://glowyx-ui.com/docs/hooks/use-debounced-value/) | A value that follows another once it has been quiet for a while. |
+| [useDeviceTilt](https://glowyx-ui.com/docs/hooks/use-device-tilt/) | Tells how a phone is held and when it is shaken, once people have allowed it. |
 | [useDismissed](https://glowyx-ui.com/docs/hooks/use-dismissed/) | Remembers that somebody closed a thing, and when it may come back. |
 | [useDocumentOrder](https://glowyx-ui.com/docs/hooks/use-document-order/) | Numbers things that stand anywhere in a page by their order in it. |
 | [useDocumentTitle](https://glowyx-ui.com/docs/hooks/use-document-title/) | Sets the tab's title, for a number that changes or a call that comes in. |
@@ -1660,6 +1661,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [useFocusWithin](https://glowyx-ui.com/docs/hooks/use-focus-within/) | Tells whether focus is anywhere inside an element, and when it has truly left. |
 | [useFormSubmit](https://glowyx-ui.com/docs/hooks/use-form-submit/) | Sends a form once, keeps its state and sorts the reply into field and form errors. |
 | [useFullscreen](https://glowyx-ui.com/docs/hooks/use-fullscreen/) | Shows one element over the whole screen, and says when that begins and ends. |
+| [useGamepad](https://glowyx-ui.com/docs/hooks/use-gamepad/) | Reads game controllers: which are there, their buttons and their sticks. |
 | [useGridCells](https://glowyx-ui.com/docs/hooks/use-grid-cells/) | Moves the focus between the cells of a grid and marks a range of them. |
 | [useHash](https://glowyx-ui.com/docs/hooks/use-hash/) | The part of the address after #, to open a tab or an answer from a link. |
 | [useHeldKey](https://glowyx-ui.com/docs/hooks/use-held-key/) | Tells whether a key such as Shift or Alt is held down, and never gets stuck. |
@@ -1684,7 +1686,9 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [useMediaState](https://glowyx-ui.com/docs/hooks/use-media-state/) | Follows a video or audio element: playing, time, length, volume, speed, errors. |
 | [useMergedRefs](https://glowyx-ui.com/docs/hooks/use-merged-refs/) | Gives one element to several refs: the caller's, your own and a hook's. |
 | [useMoney](https://glowyx-ui.com/docs/hooks/use-money/) | Sets currency, locale and tax wording once for every price below it. |
+| [useMotionBudget](https://glowyx-ui.com/docs/hooks/use-motion-budget/) | Says how much may move on the page now: everything, less, or nothing. |
 | [useMotionScope](https://glowyx-ui.com/docs/hooks/use-motion-scope/) | Whether the page, or a part of it, has been asked to stand still. |
+| [useMutationObserver](https://glowyx-ui.com/docs/hooks/use-mutation-observer/) | Runs your function when other code changes an element's children, text or attributes. |
 | [useNotification](https://glowyx-ui.com/docs/hooks/use-notification/) | Tells people with a message of the system when they are in another tab or program. |
 | [useNow](https://glowyx-ui.com/docs/hooks/use-now/) | The current time and the current day, ticking only as often as needed, safe on a server. |
 | [useObjectUrl](https://glowyx-ui.com/docs/hooks/use-object-url/) | Gives a chosen file an address to show it by, and frees it when it is done with. |
@@ -1706,6 +1710,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [useResizeObserver](https://glowyx-ui.com/docs/hooks/use-resize-observer/) | Runs a function when an element changes its size, without rendering. |
 | [useRouterLinks](https://glowyx-ui.com/docs/hooks/use-router-links/) | Lets your router open the plain links of a page, whoever wrote them. |
 | [useRovingFocus](https://glowyx-ui.com/docs/hooks/use-roving-focus/) | One tab stop for a group of controls, and arrow keys to move inside it. |
+| [useScreenShare](https://glowyx-ui.com/docs/hooks/use-screen-share/) | Shares a screen, a window or a tab, and says when the browser's bar ends it. |
 | [useScript](https://glowyx-ui.com/docs/hooks/use-script/) | Loads somebody else's script once, when it is allowed, and says when it is ready. |
 | [useScrollLock](https://glowyx-ui.com/docs/hooks/use-scroll-lock/) | Keeps the page behind from scrolling, without a jump, until the last one lets go. |
 | [useScrollProgress](https://glowyx-ui.com/docs/hooks/use-scroll-progress/) | Calls you with a number from 0 to 1 as an element travels through the view. |
@@ -1733,7 +1738,9 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [useTimeout](https://glowyx-ui.com/docs/hooks/use-timeout/) | Runs something once after a while, unless the component goes away first. |
 | [useToggle](https://glowyx-ui.com/docs/hooks/use-toggle/) | On and off, or the next of a few values, with functions safe to hand to onClick. |
 | [useTree](https://glowyx-ui.com/docs/hooks/use-tree/) | The state and the keys of a tree: what is open, chosen, ticked and in focus. |
+| [useTurnGesture](https://glowyx-ui.com/docs/hooks/use-turn-gesture/) | Follows a finger or a mouse round a middle, for knobs, dials and wheels. |
 | [useTween](https://glowyx-ui.com/docs/hooks/use-tween/) | Leads a number to its new value over time, for charts, meters and sums. |
+| [useTwoFingers](https://glowyx-ui.com/docs/hooks/use-two-fingers/) | Follows two fingers on an element: how far apart, how far turned, and where. |
 | [useUndo](https://glowyx-ui.com/docs/hooks/use-undo/) | State with undo and redo, in steps that a person would call one step. |
 | [useVariant](https://glowyx-ui.com/docs/hooks/use-variant/) | Gives each visitor one of several versions, and the same one at the next visit. |
 | [useViewTime](https://glowyx-ui.com/docs/hooks/use-view-time/) | How long somebody has really looked at an element, in seconds. |
