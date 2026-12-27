@@ -183,7 +183,7 @@ export function StatusPage({
           {one.services.length > 0 && (
             <>
               {" · "}
-              <bdi>{labels.affected(named(one.services))}</bdi>
+              <bdi suppressHydrationWarning>{labels.affected(named(one.services))}</bdi>
             </>
           )}
         </p>
@@ -195,7 +195,10 @@ export function StatusPage({
         {one.status === "resolved" ? (
           // The browser's own unfolding works without any script.
           <details className="mt-2">
-            <summary className="min-h-6 cursor-pointer rounded-sm text-sm focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid">
+            <summary
+              suppressHydrationWarning
+              className="min-h-6 cursor-pointer rounded-sm text-sm focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid"
+            >
               {one.updates.length === 1
                 ? labels.courseOne
                 : labels.course(count.format(one.updates.length))}
@@ -324,7 +327,7 @@ export function StatusPage({
                       timeZone={timeZone}
                     />
                     {" · "}
-                    <bdi>{labels.affected(named(work.services))}</bdi>
+                    <bdi suppressHydrationWarning>{labels.affected(named(work.services))}</bdi>
                   </p>
                 </li>
               ))}
@@ -348,7 +351,9 @@ function useNews(refresh: StatusPageProps["refresh"]) {
   const [news, setNews] = useState<StatusNews>();
   const visible = usePageVisible();
   const ask = useRef(refresh);
-  ask.current = refresh;
+  useEffect(() => {
+    ask.current = refresh;
+  });
   const can = refresh !== undefined;
   useEffect(() => {
     if (!can || !visible) return;

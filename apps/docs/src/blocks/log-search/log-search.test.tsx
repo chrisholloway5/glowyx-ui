@@ -24,7 +24,7 @@ testSectionContract(LogSearch, {
   changing:
     "[data-slot=log-search-results], [data-slot=log-search-bars], [data-slot=log-search-time], [data-slot=log-search-tools]",
   // Searches that people keep are queries, not words.
-  later: ["level:error service:checkout", '"slow request"'],
+  later: ['level:"error" service:"checkout"', '"slow request"'],
 });
 
 describe("parseLogQuery", () => {

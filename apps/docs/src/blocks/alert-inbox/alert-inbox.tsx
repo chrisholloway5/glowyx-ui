@@ -287,7 +287,7 @@ export function AlertInbox({
           {tabs.map((value) => (
             <Toggle key={value} value={value}>
               {labels.tabs[value]}
-              <span className="ms-1.5 tabular-nums">
+              <span className="ms-1.5 tabular-nums" suppressHydrationWarning>
                 {count.format(rowsOf(listed, value, me.id, now).length)}
               </span>
             </Toggle>
@@ -374,7 +374,9 @@ export function AlertInbox({
                                   {labels.severities[group.severity]}
                                 </span>
                                 {group.count > 1 && (
-                                  <span>{labels.times(count.format(group.count))}</span>
+                                  <span suppressHydrationWarning>
+                                    {labels.times(count.format(group.count))}
+                                  </span>
                                 )}
                                 {moment(group.lastAt)}
                               </p>

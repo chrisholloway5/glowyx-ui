@@ -31,7 +31,7 @@ export const fields = [
 
 /** Searches that people keep. */
 export const saved: readonly { label: string; query: string }[] = [
-  { label: "Errors of checkout", query: "level:error service:checkout" },
+  { label: "Errors of checkout", query: 'level:"error" service:"checkout"' },
   { label: "Slow requests", query: '"slow request"' },
 ];
 

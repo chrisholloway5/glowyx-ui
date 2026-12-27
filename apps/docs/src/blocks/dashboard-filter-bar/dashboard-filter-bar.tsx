@@ -175,7 +175,9 @@ function Bar({
             >
               {labels.filters}
               {state.filters.length > 0 && (
-                <span className="tabular-nums">{number.format(state.filters.length)}</span>
+                <span className="tabular-nums" suppressHydrationWarning>
+                  {number.format(state.filters.length)}
+                </span>
               )}
             </Button>
             <div className="hidden min-w-0 max-w-full @2xl:block">
@@ -193,7 +195,9 @@ function Bar({
             </Button>
           </div>
           <div data-slot="dashboard-filter-bar-chips" className="hidden min-w-0 @2xl:block">
+            {/* It comes from a file of its own. */}
             {FilterBar ? (
+              // eslint-disable-next-line react-hooks/static-components -- loaded once, then the same
               <FilterBar
                 {...bar}
                 value={state.filters}
@@ -212,11 +216,11 @@ function Bar({
             data-slot="dashboard-filter-bar-summary"
             suppressHydrationWarning
           >
-            <bdi>{state.describe()}</bdi>
+            <bdi suppressHydrationWarning>{state.describe()}</bdi>
             {results && (
               <>
                 {" · "}
-                <bdi>{results}</bdi>
+                <bdi suppressHydrationWarning>{results}</bdi>
               </>
             )}
             {pending && <> · {labels.updating}</>}
@@ -487,9 +491,13 @@ function Figures({
         <div key={name} className="flex min-w-0 flex-col gap-1 rounded-xl border border-border p-4">
           <dt className="text-muted-foreground text-sm">{name}</dt>
           <dd className="font-semibold text-2xl tabular-nums" suppressHydrationWarning>
-            <bdi>{figure}</bdi>
+            <bdi suppressHydrationWarning>{figure}</bdi>
           </dd>
-          {note && <dd className="text-muted-foreground text-xs">{note}</dd>}
+          {note && (
+            <dd className="text-muted-foreground text-xs" suppressHydrationWarning>
+              {note}
+            </dd>
+          )}
         </div>
       ))}
     </dl>

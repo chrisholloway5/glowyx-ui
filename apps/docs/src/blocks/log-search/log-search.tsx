@@ -172,7 +172,9 @@ export function LogSearch({
 
   // ---- The search and the bars. A newer question ends the one before.
   const request = useRef({ search, counts });
-  request.current = { search, counts };
+  useEffect(() => {
+    request.current = { search, counts };
+  });
   const windowKey = JSON.stringify(window);
   // biome-ignore lint/correctness/useExhaustiveDependencies: the key says when the window changes.
   useEffect(() => {
@@ -189,6 +191,7 @@ export function LogSearch({
       loading: false,
       moreFailed: false,
     };
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- a new search begins here
     setRan(begun);
     setBars(undefined);
     setOpen([]);
@@ -210,6 +213,7 @@ export function LogSearch({
       },
     );
     return () => controller.abort();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- windowKey says when the window changes
   }, [q, windowKey, again]);
 
   const loadMore = () => {
@@ -251,10 +255,12 @@ export function LogSearch({
   // ---- Live. While somebody reads, new entries wait above.
   const held = focused || open.length > 0;
   const holds = useRef(held);
-  holds.current = held;
   const came = useRef(0);
   const words = useRef(labels.came);
-  words.current = labels.came;
+  useEffect(() => {
+    holds.current = held;
+    words.current = labels.came;
+  });
   // biome-ignore lint/correctness/useExhaustiveDependencies: the number format and announce don't change what is listened to.
   useEffect(() => {
     if (!live || !subscribe) return;
@@ -279,6 +285,7 @@ export function LogSearch({
       clearTimeout(timer);
       came.current = 0;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the number format and announce do not change it
   }, [live, q, subscribe]);
 
   const showWaiting = () => {
@@ -364,6 +371,7 @@ export function LogSearch({
         <div className="flex min-w-0 flex-wrap items-center gap-2" data-slot="log-search-tools">
           <div data-slot="log-search-time" className="min-w-0 max-w-full">
             {Control ? (
+              // eslint-disable-next-line react-hooks/static-components -- loaded once, then the same
               <Control
                 value={window}
                 onValueChange={show}
@@ -461,7 +469,7 @@ export function LogSearch({
                       }
                     >
                       <bdi>{value}</bdi>
-                      <span className="text-muted-foreground tabular-nums">
+                      <span className="text-muted-foreground tabular-nums" suppressHydrationWarning>
                         {number.format(count)}
                       </span>
                     </Toggle>
