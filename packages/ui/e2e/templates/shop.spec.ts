@@ -121,6 +121,18 @@ async function toTheEnd(page: Page, { pay = "Card" }: { pay?: string } = {}) {
   await page.getByRole("radio", { name: new RegExp(`^${pay}\\b`) }).check();
 }
 const placeOrder = (page: Page) => button(page, /^Place order/);
+/** Presses it once it lies still: a step slides open, and a mouse let go beside a button has pressed nothing. */
+const pressOrder = async (page: Page) => {
+  let before: number | undefined;
+  await expect
+    .poll(async () => {
+      const last = before;
+      before = (await placeOrder(page).boundingBox())?.y;
+      return before !== undefined && before === last;
+    })
+    .toBe(true);
+  await placeOrder(page).click();
+};
 const bankSays = async (page: Page, says: keyof typeof pretendWords.card.answers) => {
   const answer = page.getByRole("radio", { name: pretendWords.card.answers[says], exact: true });
   // While the panel opens, a test that is quicker than any hand scrolls within it, and it slides back under the pointer.
@@ -561,7 +573,7 @@ test.describe("the basket", () => {
     await toTheEnd(page);
     await goOn(page);
     await expect(placeOrder(page)).toContainText("£98.00");
-    await placeOrder(page).click();
+    await pressOrder(page);
     await expect(page).toHaveURL(/\/orders\/thanks/);
     await expect(page.locator("main")).toContainText("£98.00");
   });
@@ -607,7 +619,7 @@ test.describe("the till", () => {
     await open(page, "/checkout/");
     await toTheEnd(page);
     await goOn(page);
-    await placeOrder(page).click();
+    await pressOrder(page);
     await expect(page).toHaveURL(/\/orders\/thanks\/?\?number=PW-\d{5}$/);
     const [order, ...more] = await ordersOf(page);
     expect(more).toEqual([]);
@@ -626,14 +638,14 @@ test.describe("the till", () => {
     await toTheEnd(page);
     await bankSays(page, "no");
     await goOn(page);
-    await placeOrder(page).click();
+    await pressOrder(page);
     await expect(page.getByText(answers.refused).locator("visible=true").first()).toBeVisible();
     expect(await ordersOf(page)).toEqual([]);
     expect(await linesOf(page)).toEqual(["SW-102 1"]);
     await button(page, "Change How you pay").click();
     await bankSays(page, "yes");
     await goOn(page);
-    await placeOrder(page).click();
+    await pressOrder(page);
     await expect(page).toHaveURL(/\/orders\/thanks/);
     expect(await ordersOf(page)).toHaveLength(1);
   });
@@ -645,7 +657,7 @@ test.describe("the till", () => {
     await open(page, "/checkout/");
     await toTheEnd(page);
     await goOn(page);
-    await placeOrder(page).click();
+    await pressOrder(page);
     await expect(page).toHaveURL(/\/orders\/thanks/);
     const [order] = await ordersOf(page);
     const number = order?.number ?? "none";
@@ -715,7 +727,7 @@ test.describe("the till", () => {
     for (const page of [one, other]) await open(page, "/checkout/");
     await toTheEnd(one);
     await goOn(one);
-    await placeOrder(one).click();
+    await pressOrder(one);
     await expect(one).toHaveURL(/\/orders\/thanks/);
     const [order] = await ordersOf(one);
     const main = other.locator("main");
@@ -735,7 +747,7 @@ test.describe("the till", () => {
     await open(page, "/checkout/");
     await toTheEnd(page);
     await goOn(page);
-    await placeOrder(page).click();
+    await pressOrder(page);
     await expect(page).toHaveURL(/\/orders\/thanks/);
     const [order] = await ordersOf(page);
     await page.reload();
@@ -764,14 +776,14 @@ test.describe("the till", () => {
     await page.evaluate(() =>
       localStorage.setItem("shop-pretend", JSON.stringify({ orders: [], sold: { "SW-102": 99 } })),
     );
-    await placeOrder(page).click();
+    await pressOrder(page);
     await expect(
       page.getByText(answers.short("Yard broom", 0)).locator("visible=true").first(),
     ).toBeVisible();
     // Three at 28.00, and the parcel is free.
     await expect(placeOrder(page)).toContainText("£84.00");
     await page.clock.runFor(1000);
-    await placeOrder(page).click();
+    await pressOrder(page);
     await expect(page).toHaveURL(/\/orders\/thanks/);
     const [order] = await ordersOf(page);
     // The page has said that three are counted: two don't wait in the basket for a day that never comes.
@@ -782,24 +794,27 @@ test.describe("the till", () => {
     await expect(main.getByText(checkoutWords.allGone)).toHaveCount(0);
   });
 
-  test("lets somebody buy with the keyboard alone", async ({ page }) => {
+  test("lets somebody buy with the keyboard alone", async ({ page, browserName }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await open(page, "/goods/yard-broom/");
     /** Goes on with Tab until it is there. What one can't see the focus on doesn't count. */
-    const tabTo = async (target: Locator) => {
+    const tabTo = async (target: Locator, key = "Tab") => {
       for (let times = 0; times < 60; times++) {
         if (await target.evaluateAll((all) => all.some((it) => it === document.activeElement))) {
           return;
         }
-        await page.keyboard.press("Tab");
+        await page.keyboard.press(key);
       }
       throw new Error(`Tab never comes to ${target}`);
     };
     const { keyboard } = page;
     await tabTo(intoBasket(page));
     await keyboard.press("Enter");
-    // On the slip in the corner, that has come with the first thing.
-    await tabTo(page.getByRole("link", { name: tillWords.slip.pay }));
+    // On the slip in the corner, that has come with the first thing. It stands before the article.
+    const pay = page.getByRole("link", { name: tillWords.slip.pay });
+    // Safari passes links by, until its owner has set it otherwise.
+    if (browserName === "webkit") await pay.focus();
+    await tabTo(pay, "Shift+Tab");
     await keyboard.press("Enter");
     await expect(page).toHaveURL(/\/checkout/);
     for (const [label, value] of Object.entries(who)) {
@@ -849,7 +864,7 @@ test.describe("the till", () => {
     await toTheEnd(page);
     await bankSays(page, "ask");
     await goOn(page);
-    await placeOrder(page).click();
+    await pressOrder(page);
     await expect(page.getByText("Please say yes in your bank's app.")).toBeVisible();
     // Nobody can order a second time meanwhile.
     await expect(placeOrder(page)).toHaveCount(0);
@@ -871,7 +886,7 @@ test.describe("the till", () => {
     await page.getByRole("radio", { name: /^Invoice/ }).check();
     await goOn(page);
     await expect(placeOrder(page)).toContainText("£24.50");
-    await placeOrder(page).click();
+    await pressOrder(page);
     await expect(page).toHaveURL(/\/orders\/thanks/);
     await expect(page.locator("main")).toContainText("Say this at the counter");
   });
@@ -884,7 +899,7 @@ test.describe("the till", () => {
     await toTheEnd(page);
     await bankSays(page, "lost");
     await goOn(page);
-    await placeOrder(page).click();
+    await pressOrder(page);
     await button(page, "See whether it is placed").first().click();
     await expect(page).toHaveURL(/\/orders\/thanks/);
     expect(await ordersOf(page)).toHaveLength(1);
@@ -897,7 +912,7 @@ test.describe("the till", () => {
     await toTheEnd(page);
     await bankSays(page, "lost");
     await goOn(page);
-    await placeOrder(page).click();
+    await pressOrder(page);
     await expect.poll(() => ordersOf(page)).toHaveLength(1);
     await openTemplate(page, { id, show: "/delivery/" });
     const [order] = await ordersOf(page);
@@ -913,7 +928,7 @@ test.describe("the till", () => {
     await toTheEnd(page);
     await bankSays(page, "lost");
     await goOn(page);
-    await placeOrder(page).click();
+    await pressOrder(page);
     await expect.poll(() => ordersOf(page)).toHaveLength(1);
     const [order] = await ordersOf(page);
     await openTemplate(page, { id, show: "/goods/dish-brush/" });
@@ -943,7 +958,7 @@ test.describe("the till", () => {
         trouble,
       );
     await server("offline");
-    await placeOrder(page).click();
+    await pressOrder(page);
     await expect(button(page, "See whether it is placed").first()).toBeVisible();
     await server("none");
     await openTemplate(page, { id, show: "/delivery/" });
@@ -977,18 +992,19 @@ test.describe("the till", () => {
     page,
   }) => {
     await fill(context, { "SW-102": 1 });
+    // Opened now, for WebKit: there the clock can't be set in a window that comes after it.
+    const other = await context.newPage();
     await open(page, "/checkout/");
     await toTheEnd(page);
     await bankSays(page, "lost");
     await goOn(page);
-    await placeOrder(page).click();
+    await pressOrder(page);
     await expect.poll(() => ordersOf(page)).toHaveLength(1);
     // Another tab knows nothing of the form, and the basket is still full.
-    const other = await context.newPage();
     await open(other, "/checkout/", "2027-03-03T10:00:30Z");
     await toTheEnd(other, { pay: "Invoice" });
     await goOn(other);
-    await placeOrder(other).click();
+    await pressOrder(other);
     await expect(other).toHaveURL(/\/orders\/thanks/);
     const orders = await ordersOf(other);
     expect(orders).toHaveLength(1);
@@ -1004,14 +1020,14 @@ test.describe("the till", () => {
     await page.evaluate(() =>
       localStorage.setItem("shop-pretend", JSON.stringify({ orders: [], trouble: "dearer" })),
     );
-    await placeOrder(page).click();
+    await pressOrder(page);
     await expect(page.getByText(answers.changed).locator("visible=true").first()).toBeVisible();
     expect(await ordersOf(page)).toEqual([]);
     // 24.50 and a tenth more, and the parcel.
     await expect(placeOrder(page)).toContainText("£31.45");
     // The button takes no press in the half second after its sum has changed: that was meant for the old one.
     await page.clock.runFor(1000);
-    await placeOrder(page).click();
+    await pressOrder(page);
     await expect(page).toHaveURL(/\/orders\/thanks/);
     expect(await ordersOf(page)).toHaveLength(1);
   });
@@ -1024,7 +1040,7 @@ test.describe("the till", () => {
     await page.evaluate(() =>
       localStorage.setItem("shop-pretend", JSON.stringify({ orders: [], sold: { "SW-102": 99 } })),
     );
-    await placeOrder(page).click();
+    await pressOrder(page);
     await expect(
       page.getByText(answers.short("Yard broom", 0)).locator("visible=true").first(),
     ).toBeVisible();
@@ -1091,7 +1107,7 @@ test.describe("the till", () => {
     await open(page, "/checkout/");
     await toTheEnd(page, { pay: "Bank transfer" });
     await goOn(page);
-    await placeOrder(page).click();
+    await pressOrder(page);
     await expect(page).toHaveURL(/\/orders\/thanks/);
     const [order] = await ordersOf(page);
     await expect(page.locator("main")).toContainText("GB00 XXXX 0000 0000 0000 00");
@@ -1205,7 +1221,7 @@ test.describe("an order", () => {
     await open(page, "/checkout/");
     await toTheEnd(page, { pay: "Invoice" });
     await goOn(page);
-    await placeOrder(page).click();
+    await pressOrder(page);
     await expect(page).toHaveURL(/\/orders\/thanks/);
     await button(page, "Not right? Change it").click();
     await page.getByLabel("Your e-mail address").fill("weir@example.com");
@@ -1232,7 +1248,7 @@ test.describe("an order", () => {
     await open(page, "/checkout/");
     await toTheEnd(page);
     await goOn(page);
-    await placeOrder(page).click();
+    await pressOrder(page);
     await expect(page).toHaveURL(/\/orders\/thanks/);
     await button(page, "Not right? Change it").click();
     await page.getByLabel("Your e-mail address").fill("weir@example.com");
@@ -1335,7 +1351,7 @@ test.describe("what the browser gets", () => {
     await open(page, "/checkout/");
     await toTheEnd(page);
     await goOn(page);
-    await placeOrder(page).click();
+    await pressOrder(page);
     await expect(page).toHaveURL(/\/orders\/thanks/);
     const keys = await page.evaluate(() => [
       ...Object.keys(localStorage),
@@ -1454,8 +1470,11 @@ test("stays where it is while somebody types in its sign", async ({ page }) => {
   await openTemplate(page, { id, show: "/terms/" });
   await page.evaluate(() => window.scrollTo({ top: 1500, behavior: "instant" }));
   const field = page.locator('.site-header input[name="q"]').filter({ visible: true });
-  await field.click();
-  await field.pressSequentially("broom", { delay: 50 });
+  // With the mouse itself: `click` brings the field into view first, and in WebKit that moves the page.
+  const box = await field.boundingBox();
+  await page.mouse.click((box?.x ?? 0) + 40, (box?.y ?? 0) + 10);
+  await expect(field).toBeFocused();
+  await page.keyboard.type("broom", { delay: 50 });
   await expect(page.getByRole("option").first()).toBeVisible();
   expect(await page.evaluate(() => window.scrollY)).toBe(1500);
 });
