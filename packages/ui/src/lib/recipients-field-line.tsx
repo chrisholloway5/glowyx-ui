@@ -177,7 +177,8 @@ export const RecipientsLineField = forwardRef<RecipientsLineHandle, RecipientsLi
           data-disabled={disabled || undefined}
           className={cn(
             fieldClasses.box,
-            "flex min-w-0 flex-1 basis-48 flex-wrap items-center gap-1 rounded-md p-1 focus-within:border-ring",
+            fieldClasses.frameStates,
+            "flex min-w-0 flex-1 basis-48 flex-wrap items-center gap-1 rounded-md p-1",
           )}
           onFocus={() => setFocused(true)}
           onBlur={(event) => {
@@ -213,7 +214,12 @@ export const RecipientsLineField = forwardRef<RecipientsLineHandle, RecipientsLi
             <button
               type="button"
               data-slot="recipients-field-more"
-              className={cn(chipClasses.chip, chipClasses.tone.default, chipClasses.size[size])}
+              className={cn(
+                chipClasses.chip,
+                chipClasses.tone.default,
+                chipClasses.size[size],
+                "min-h-6",
+              )}
               onClick={() => input.current?.focus()}
             >
               {labels.more(list.length - shown)}

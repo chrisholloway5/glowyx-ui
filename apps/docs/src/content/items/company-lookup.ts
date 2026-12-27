@@ -96,7 +96,15 @@ export default {
       },
     },
   ],
-  variants: { axes: { size: ["sm", "md", "lg"], state: ["field", "active", "closed"] } },
+  variants: {
+    axes: { size: ["sm", "md", "lg"], state: ["field", "active", "closed"] },
+    except: [
+      {
+        when: { state: ["active", "closed"], size: ["sm", "lg"] },
+        why: "The card is the same at every size.",
+      },
+    ],
+  },
   keyboard: [
     { keys: "Typing or pasting", action: "Searches. A pasted text searches at once." },
     { keys: "Arrow Down or Arrow Up", action: "Moves between the companies." },

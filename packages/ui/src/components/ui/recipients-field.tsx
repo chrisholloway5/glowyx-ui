@@ -14,11 +14,7 @@ import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { isEmail } from "../../lib/email-field-suggest.js";
 import type { FieldSize } from "../../lib/field-styles.js";
-import {
-  RecipientsLineField,
-  type RecipientsLineHandle,
-  type RecipientsLineProps,
-} from "../../lib/recipients-field-line.js";
+import { RecipientsLineField, type RecipientsLineHandle } from "../../lib/recipients-field-line.js";
 import {
   parseRecipients,
   type Recipient,
@@ -48,7 +44,9 @@ export interface RecipientsFieldOwnProps {
   defaultValue?: Partial<Recipients> | undefined;
   onValueChange?: ((value: Recipients, details: RecipientsFieldDetails) => void) | undefined;
   /** Suggests people and groups for what is typed. Default none. */
-  load?: RecipientsLineProps["load"];
+  load?:
+    | ((request: { query: string; signal: AbortSignal }) => Promise<{ items: Recipient[] }>)
+    | undefined;
   /** The domains that are your own, or whether somebody is. Others are marked. Default none. */
   inside?: readonly string[] | ((recipient: Recipient) => boolean) | undefined;
   /** How many chips there can be on all lines together. Default no limit. */

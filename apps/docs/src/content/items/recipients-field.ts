@@ -51,7 +51,6 @@ export default {
   category: "forms",
   keywords: ["email recipients", "to cc bcc", "mail composer", "address chips", "invite by email"],
   imports: ["RecipientsField"],
-  clientUsage: true,
   usage:
     'export function Mail() {\n  return (\n    <form>\n      <RecipientsField\n        inside={["example.com"]}\n        name={{ to: "to", cc: "cc", bcc: "bcc" }}\n      />\n    </form>\n  );\n}',
   examples: ["recipients-field-basic", "recipients-field-groups", "recipients-field-outsiders"],
