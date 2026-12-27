@@ -126,3 +126,68 @@ export const ecKeyOne = block(
 AwEHoUQDQgAEP33CIHDVSReuiJGvuaM3uEAsfNKwkpGF4w4RI7+a44xerbo6Ow4F
 hfJeYujCd0JS2WcsP/3orKpDE1uTlgH0Fw==`,
 );
+
+/** A value in DER: its tag, its length and what is in it. */
+export function der(tag: number, ...parts: (string | readonly number[] | Uint8Array)[]): number[] {
+  const body = parts.flatMap((part) =>
+    typeof part === "string" ? [...new TextEncoder().encode(part)] : [...part],
+  );
+  const size = body.length;
+  return [tag, ...(size < 128 ? [size] : [0x82, size >> 8, size & 255]), ...body];
+}
+
+export const pem = (bytes: readonly number[], label = "CERTIFICATE") =>
+  block(label, btoa(String.fromCharCode(...bytes)));
+
+const RSA = [0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01, 0x01];
+const EC = [0x2a, 0x86, 0x48, 0xce, 0x3d, 0x02, 0x01];
+const ED25519 = [0x2b, 0x65, 0x70];
+const kinds = { rsa: RSA, ec: EC, ed25519: ED25519 };
+
+/** A certificate that no authority would give out, with one part as a test wants it. */
+export function odd({
+  serial = [1],
+  subject = der(0x0c, "odd.example"),
+  from = der(0x17, "260101000000Z"),
+  to = der(0x17, "360101000000Z"),
+  names = [der(0x82, "odd.example")],
+  kind = "ed25519",
+  key = [0, 9, 9],
+}: {
+  serial?: number[];
+  subject?: number[];
+  from?: number[];
+  to?: number[];
+  names?: number[][];
+  kind?: keyof typeof kinds;
+  /** What the bit string of the public key holds. */
+  key?: number[];
+} = {}): string {
+  const name = der(0x30, der(0x31, der(0x30, der(0x06, [0x55, 4, 3]), subject)));
+  const kindOf = der(0x30, der(0x06, kinds[kind]));
+  const alternative = der(0x30, der(0x06, [0x55, 0x1d, 0x11]), der(4, der(0x30, ...names)));
+  const tbs = der(
+    0x30,
+    der(0xa0, der(2, [2])),
+    der(2, serial),
+    kindOf,
+    name,
+    der(0x30, from, to),
+    name,
+    der(0x30, kindOf, der(3, key)),
+    der(0xa3, der(0x30, alternative)),
+  );
+  return pem(der(0x30, tbs, kindOf, der(3, [0, 1])));
+}
+
+const keyLabel = ["PRIVATE", "KEY"].join(" ");
+
+/** A private key as PKCS #8 has it, around the bytes of its kind. */
+export const oddKey = (kind: keyof typeof kinds, inner: number[]) =>
+  pem(der(0x30, der(2, [0]), der(0x30, der(0x06, kinds[kind])), der(4, inner)), keyLabel);
+
+/** A key that is locked with a password: only the way it is locked can be read. */
+export const lockedKey = pem(
+  der(0x30, der(0x30, der(0x06, [0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 1, 5, 0x0d])), der(4, [7, 7])),
+  `ENCRYPTED ${keyLabel}`,
+);

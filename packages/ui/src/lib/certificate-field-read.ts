@@ -84,8 +84,16 @@ function inside(node: Node | undefined, tag = SEQUENCE): Node[] {
 const hex = (bytes: Uint8Array) =>
   Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0").toUpperCase()).join(":");
 
-/** A number without the zero that only says it isn't negative. */
-const unsigned = (bytes: Uint8Array) => (bytes[0] === 0 ? bytes.subarray(1) : bytes);
+/** A number without the zero that only says it isn't negative. The number 0 keeps its own. */
+const unsigned = (bytes: Uint8Array) =>
+  bytes[0] === 0 && bytes.length > 1 ? bytes.subarray(1) : bytes;
+
+/**
+ * A name with a mark for each sign that can't be seen or that turns the text round: a line end in a
+ * name would look like two names, and a zero has passed for the end of one.
+ */
+const visible = (text: string) =>
+  text.replace(/[\p{Cc}\u061C\u200E\u200F\u2028-\u202E\u2066-\u2069]/gu, "\uFFFD");
 
 /** UTF8String, PrintableString, IA5String, T61String and BMPString. Others say nothing. */
 function textOf({ tag, body }: Node): string {
@@ -105,7 +113,7 @@ function nameOf(node: Node | undefined): string {
   for (const set of inside(node)) {
     for (const pair of inside(set, 0x31)) {
       const [id, value] = inside(pair);
-      if (id && value) fields.set(hex(id.body), textOf(value));
+      if (id && value) fields.set(hex(id.body), visible(textOf(value)));
     }
   }
   return fields.get("55:04:03") || fields.get("55:04:0A") || "";
@@ -118,16 +126,21 @@ function timeOf(node: Node | undefined): string {
   const parts = /^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)Z$/.exec(whole);
   if (!parts || (!short && node?.tag !== 0x18)) throw new Error("time");
   const [, year, month, day, hour, minute, second] = parts;
-  return `${year}-${month}-${day}T${hour}:${minute}:${second}Z`;
+  const time = `${year}-${month}-${day}T${hour}:${minute}:${second}`;
+  // A 30th of February is another day in one browser and none in the next.
+  if (new Date(`${time}Z`).toISOString() !== `${time}.000Z`) throw new Error("time");
+  return `${time}Z`;
 }
 
-function address(bytes: Uint8Array): string {
-  if (bytes.length === 4) return bytes.join(".");
+/** An address of four or sixteen bytes. Any other isn't one. */
+function address(bytes: Uint8Array): string[] {
+  if (bytes.length === 4) return [bytes.join(".")];
+  if (bytes.length !== 16) return [];
   const groups = [];
-  for (let i = 0; i + 1 < bytes.length; i += 2) {
+  for (let i = 0; i < 16; i += 2) {
     groups.push(((bytes[i] as number) * 256 + (bytes[i + 1] as number)).toString(16));
   }
-  return groups.join(":");
+  return [groups.join(":")];
 }
 
 /** Subject alternative names (2.5.29.17): domains and addresses. */
@@ -138,7 +151,7 @@ function namesOf(extensions: Node | undefined): string[] {
     if (!parts[0] || hex(parts[0].body) !== "55:1D:11") continue;
     const value = parts.at(-1) as Node;
     return inside(read(value.body)[0]).flatMap(({ tag, body }) =>
-      tag === 0x82 ? [String.fromCharCode(...body)] : tag === 0x87 ? [address(body)] : [],
+      tag === 0x82 ? [visible(String.fromCharCode(...body))] : tag === 0x87 ? address(body) : [],
     );
   }
   return [];
@@ -189,22 +202,41 @@ export function countCertificates(pem: string): number {
   return blocks(pem).filter(({ label }) => label === "CERTIFICATE").length;
 }
 
-/** The public half as the certificate has it: an RSA modulus, or the point of an elliptic curve. */
-function publicOfCertificate(spki: Node | undefined): Uint8Array {
+/** An RSA key by its modulus. */
+function rsa(modulus: Node | undefined): string[] {
+  if (modulus?.tag !== 0x02 || modulus.body.length < 2) throw new Error("key");
+  return [`rsa ${hex(unsigned(modulus.body))}`];
+}
+
+/**
+ * An elliptic curve's key by its point: as it is written and, when that is the long form, in the
+ * short one too, which has one coordinate and whether the other is odd.
+ */
+function curve(bits: Uint8Array): string[] {
+  const point = bits.subarray(1);
+  if (point.length < 3) throw new Error("key");
+  const written = `ec ${hex(point)}`;
+  if (point[0] !== 4) return [written];
+  const short = point.slice(0, (point.length + 1) / 2);
+  short[0] = 2 + ((point.at(-1) as number) & 1);
+  return [written, `ec ${hex(short)}`];
+}
+
+/** The public half as the certificate has it, in each way to write it. */
+function publicOfCertificate(spki: Node | undefined): string[] {
   const [algorithm, bits] = inside(spki);
   const [id] = inside(algorithm);
   if (bits?.tag !== 0x03 || !id) throw new Error("key");
-  const value = bits.body.subarray(1);
   // 1.2.840.113549.1.1.1 is RSA, 1.2.840.10045.2.1 is an elliptic curve.
   if (hex(id.body) === "2A:86:48:86:F7:0D:01:01:01") {
-    return unsigned((inside(read(value)[0])[0] as Node).body);
+    return rsa(inside(read(bits.body.subarray(1))[0])[0]);
   }
-  if (hex(id.body) === "2A:86:48:CE:3D:02:01") return value;
+  if (hex(id.body) === "2A:86:48:CE:3D:02:01") return curve(bits.body);
   throw new Error("kind");
 }
 
 /** The public half that a private key carries beside its secret. */
-function publicOfKey(pem: string): Uint8Array {
+function publicOfKey(pem: string): string[] {
   const key = blocks(pem).find(({ label }) => label.endsWith("PRIVATE KEY"));
   if (!key) throw new Error("key");
   let parts = inside(read(bytesOf(key.text))[0]);
@@ -212,13 +244,16 @@ function publicOfKey(pem: string): Uint8Array {
   if (parts[1]?.tag === SEQUENCE && parts[2]?.tag === 0x04) parts = inside(read(parts[2].body)[0]);
   // SEC 1, an elliptic curve: version, secret, curve, point.
   if (parts[1]?.tag === 0x04) {
-    const point = parts.find(({ tag }) => tag === 0xa1);
-    if (!point) throw new Error("no point");
-    return (read(point.body)[0] as Node).body.subarray(1);
+    const [bits] = inside(
+      parts.find(({ tag }) => tag === 0xa1),
+      0xa1,
+    );
+    if (!bits) throw new Error("no point");
+    return curve(bits.body);
   }
   // PKCS #1, RSA: version, modulus, exponent and the secret numbers.
-  if (parts.length < 9 || parts[1]?.tag !== 0x02) throw new Error("kind");
-  return unsigned(parts[1].body);
+  if (parts.length < 9) throw new Error("kind");
+  return rsa(parts[1]);
 }
 
 /**
@@ -231,8 +266,9 @@ export function matchKey(certificatePem: string, keyPem: string): "fits" | "diff
     if ("error" in found) return "unknown";
     const own = publicOfKey(keyPem);
     const other = publicOfCertificate(found.parts[5]);
-    const same = own.length === other.length && own.every((byte, at) => byte === other[at]);
-    return same ? "fits" : "differs";
+    // The short form counts only where one of them has no other.
+    const at = own.length === other.length ? 0 : -1;
+    return own.at(at) === other.at(at) ? "fits" : "differs";
   } catch {
     return "unknown";
   }
