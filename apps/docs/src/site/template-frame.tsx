@@ -175,7 +175,12 @@ export function TemplateFrame({
           }
         >
           {pages.map(({ path, title }) => (
-            <Toggle key={path} value={path} className={`px-2.5 ${chipClass}`}>
+            <Toggle
+              key={path}
+              value={path}
+              // The title of a page may be wider than a phone.
+              className={`h-auto min-h-8 max-w-full shrink whitespace-normal px-2.5 py-1 ${chipClass}`}
+            >
               {title}
             </Toggle>
           ))}
