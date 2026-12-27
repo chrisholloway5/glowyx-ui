@@ -74,7 +74,7 @@ test("without scripts: every page can be reached, and the search isn't there", a
 }) => {
   await openPiece(page, show, { props: { path: "/settings" } });
   const still = await withoutScripts(browser, page);
-  await expect(pages(still).getByRole("link")).toHaveCount(12);
+  await expect(pages(still).getByRole("link")).toHaveCount(13);
   await expect(search(still)).toBeHidden();
   await still.context().close();
 });
