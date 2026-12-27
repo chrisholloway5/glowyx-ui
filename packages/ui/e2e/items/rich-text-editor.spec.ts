@@ -583,7 +583,7 @@ test("a dialog for a link gives the caret back", everywhere, async ({ page }) =>
   await expect(value(page)).toHaveText(
     '<p>Dig <a href="https://example.com/dig">out</a> the roots</p><p>End</p>',
   );
-  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(address).toHaveCount(0);
   await expect(textIn(page)).toBeFocused();
   await page.keyboard.press("ArrowRight");
   await page.keyboard.type("!");
@@ -592,7 +592,7 @@ test("a dialog for a link gives the caret back", everywhere, async ({ page }) =>
   // Cancelled, nothing has changed. What isn't an address is said.
   await page.keyboard.press("ControlOrMeta+k");
   await address.press("Escape");
-  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(address).toHaveCount(0);
   await expect(textIn(page)).toBeFocused();
   await page.keyboard.type("?");
   await expect(value(page)).toContainText(/out.{0,4}!.{0,4}\?/);
@@ -603,6 +603,44 @@ test("a dialog for a link gives the caret back", everywhere, async ({ page }) =>
     "That isn't an address for a link.",
   );
   await expect(value(page)).not.toContainText("javascript");
+});
+
+test(
+  "a link goes to the words that were chosen, also when the text has changed",
+  everywhere,
+  async ({ page }) => {
+    await open(page, "Asks");
+    await putCaret(page, "Dig out", 4);
+    for (let i = 0; i < 3; i += 1) await page.keyboard.press("Shift+ArrowRight");
+    await page.keyboard.press("ControlOrMeta+k");
+    await page.getByRole("textbox", { name: "Address" }).fill("example.com");
+    await give(page, "<h2>News</h2><p>Please dig out the roots</p>");
+    await page.keyboard.press("Enter");
+    await expect(value(page)).toHaveText(
+      '<h2>News</h2><p>Please dig <a href="https://example.com">out</a> the roots</p>',
+    );
+  },
+);
+
+test("a Mac has its own keys", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(Navigator.prototype, "platform", { get: () => "MacIntel" });
+    Object.defineProperty(Navigator.prototype, "userAgentData", { get: () => undefined });
+  });
+  await open(page, "Asks");
+  await textIn(page).getByText("Dig out").click();
+  await page.keyboard.press("Meta+a");
+  await page.keyboard.press("Meta+b");
+  await expect(value(page)).toContainText("<strong>Dig out the roots</strong>");
+  await page.keyboard.press("Meta+z");
+  await expect(value(page)).not.toContainText("<strong>");
+  await page.keyboard.press("Meta+Shift+z");
+  await expect(value(page)).toContainText("<strong>");
+  // It cuts the rest of a line there.
+  await page.keyboard.press("Control+k");
+  await expect(page.getByRole("textbox", { name: "Address" })).toHaveCount(0);
+  await page.keyboard.press("Meta+k");
+  await expect(page.getByRole("textbox", { name: "Address" })).toHaveCount(1);
 });
 
 test("one can write above and below a divider that is alone", everywhere, async ({ page }) => {
