@@ -748,11 +748,10 @@ test(
           return Math.round((Number.parseFloat(marginTop) / Number.parseFloat(fontSize)) * 100);
         }),
       );
-    await expect(textIn(page).getByText("d")).toBeVisible();
-    expect(await rooms()).toEqual([0, 75, 75, 110, 40, 110, 40, 75]);
+    await expect.poll(rooms).toEqual([0, 75, 75, 110, 40, 110, 40, 75]);
     await putCaret(page, "a", 0);
     await page.keyboard.press("ArrowLeft");
     await page.keyboard.press("ArrowLeft");
-    expect(await rooms()).toEqual(["|", 0, 75, 75, 110, 40, 110, 40, 75]);
+    await expect.poll(rooms).toEqual(["|", 0, 75, 75, 110, 40, 110, 40, 75]);
   },
 );
