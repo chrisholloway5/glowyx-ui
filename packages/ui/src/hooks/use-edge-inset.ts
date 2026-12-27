@@ -99,14 +99,14 @@ function turnOn(root: HTMLElement, edge: Edge, side: Side) {
   else write(root, edge, side);
 }
 
-/** Whether a bar is where it sticks. The end of the box around it may have pushed it out of view. */
+/** Whether a bar is where it sticks, or on its way there. The box around it may keep it out of view. */
 function isInPlace(root: HTMLElement, edge: Edge, element: HTMLElement): boolean {
   const bar = element.getBoundingClientRect();
   const view = root === document.documentElement ? undefined : root.getBoundingClientRect();
   const stop = px(getComputedStyle(element)[edge]);
-  return edge === "top"
-    ? bar.top >= (view?.top ?? 0) + stop - 1
-    : bar.bottom <= (view?.bottom ?? window.innerHeight) - stop + 1;
+  const top = (view?.top ?? 0) + (edge === "top" ? stop : 0);
+  const bottom = (view?.bottom ?? window.innerHeight) - (edge === "bottom" ? stop : 0);
+  return bar.top >= top - 1 && bar.bottom <= bottom + 1;
 }
 
 /**

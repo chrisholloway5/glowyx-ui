@@ -473,3 +473,22 @@ export const SearchInBar = () => (
     {lines}
   </>
 );
+
+/** Bars that stick only once somebody has come to their section. */
+export const Further = () => (
+  <>
+    <section style={{ paddingTop: 300 }}>
+      <StickyBar edge="bottom">
+        <input aria-label="Above" />
+      </StickyBar>
+    </section>
+    <div style={{ height: 1500 }} />
+    <button type="button">Between</button>
+    <div style={{ height: 1500 }} />
+    <section style={{ paddingBottom: 1500 }}>
+      <StickyBar>
+        <input aria-label="Below" />
+      </StickyBar>
+    </section>
+  </>
+);

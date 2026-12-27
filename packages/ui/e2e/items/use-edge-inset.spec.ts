@@ -387,3 +387,23 @@ test("Tab from a field in a bar to one in the page shows that one below the bar"
   const inPage = page.getByLabel("In the page");
   await expect.poll(async () => (await box(inPage)).y - (await bottom())).toBeGreaterThanOrEqual(0);
 });
+
+for (const [key, name] of [
+  ["Shift+Tab", "Above"],
+  ["Tab", "Below"],
+] as const) {
+  test(`${key} shows a field in a bar whose section is out of sight`, { tag: "@engines" }, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 900, height: 640 });
+    await open(page, "Further");
+    await page.getByRole("button", { name: "Between" }).focus();
+    await page.keyboard.press(key);
+    const field = page.getByLabel(name);
+    await expect(field).toBeFocused();
+    await expect(field).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press("a");
+    await page.waitForTimeout(100);
+    await expect(field).toBeInViewport({ ratio: 1 });
+  });
+}
