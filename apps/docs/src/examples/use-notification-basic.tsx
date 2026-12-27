@@ -7,8 +7,8 @@ const words = {
   unknown: "Tell me when it is done",
   prompt: "Tell me when it is done",
   granted: "You will be told",
-  denied: "Messages are blocked in your browser",
-  unsupported: "Your browser has no messages",
+  denied: "Messages are blocked",
+  unsupported: "Not in this browser",
 };
 
 export default function UseNotificationBasic() {
