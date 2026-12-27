@@ -328,7 +328,7 @@ export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogVie
         <LogViewerContext.Provider value={state}>
           {children}
           {dropped > 0 && (
-            <p data-slot="log-viewer-dropped" className={note}>
+            <p data-slot="log-viewer-dropped" className={note} suppressHydrationWarning>
               {labels.dropped(number.format(dropped), dropped)}
             </p>
           )}
@@ -410,7 +410,11 @@ export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogVie
             )}
           </section>
           <div data-slot="log-viewer-status" className="flex min-w-0 flex-wrap items-center gap-2">
-            {hidden > 0 && <p className={note}>{labels.hidden(number.format(hidden), hidden)}</p>}
+            {hidden > 0 && (
+              <p className={note} suppressHydrationWarning>
+                {labels.hidden(number.format(hidden), hidden)}
+              </p>
+            )}
             {!follow && (live || waiting > 0) && (
               <p data-slot="log-viewer-paused" className={note}>
                 {labels.paused(number.format(waiting), waiting)}

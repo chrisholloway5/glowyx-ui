@@ -324,9 +324,12 @@ export const RefreshControl = forwardRef<HTMLElement, RefreshControlProps>(funct
                 disabled={disabled}
                 aria-label={labels.howOften(choiceOf(every))}
                 data-slot="refresh-control-rhythm"
+                suppressHydrationWarning
                 className="min-w-0"
               >
-                <span className="min-w-0 wrap-anywhere">{choiceOf(every)}</span>
+                <span className="min-w-0 wrap-anywhere" suppressHydrationWarning>
+                  {choiceOf(every)}
+                </span>
                 <ChevronDownIcon aria-hidden="true" className="size-4 shrink-0" />
               </MenuTrigger>
               <MenuContent align="end">

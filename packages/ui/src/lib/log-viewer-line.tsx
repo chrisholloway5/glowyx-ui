@@ -178,6 +178,7 @@ export function LogLine(props: LogLineProps) {
             type="button"
             aria-expanded={shown}
             className={press}
+            suppressHydrationWarning
             onClick={() => onOpen(!shown)}
           >
             {shown
