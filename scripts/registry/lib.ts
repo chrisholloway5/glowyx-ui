@@ -273,8 +273,9 @@ function linesAt(source: string, start: number, end: number): string {
   return (source.slice(source.lastIndexOf("\n", start) + 1, end) + rest).trim();
 }
 
-/** The one form that can be split: one or more names in braces, type-only or not. */
-const BARREL_IMPORT = /^import\s*(type\s*)?\{([^}]*\w[^}]*)\}\s*from\s*(["'])glowyx-ui\3;?/;
+/** The one form that can be split: one or more names in braces, type-only or not, also from a piece's own path. */
+const BARREL_IMPORT =
+  /^import\s*(type\s*)?\{([^}]*\w[^}]*)\}\s*from\s*(["'])glowyx-ui(?:\/([\w-]+))?\3;?/;
 
 /**
  * Each `import … from "glowyx-ui"` becomes one import per source file, at that file's alias, so
@@ -298,11 +299,14 @@ export function splitBarrelImports(
     if (!starts.has(index) && /\s[a-z][\w-]*=$/i.test(code.slice(0, index))) continue;
     const start = starts.get(index) ?? index;
     const found = BARREL_IMPORT.exec(code.slice(start));
-    if (!found) {
+    const refused = () => {
       const lines = linesAt(source, start, index + string.length);
-      throw new Error(`${repoPath} imports glowyx-ui in a form the registry can't split: ${lines}`);
-    }
-    const [statement, type, braces = ""] = found;
+      return new Error(
+        `${repoPath} imports glowyx-ui in a form the registry can't split: ${lines}`,
+      );
+    };
+    if (!found) throw refused();
+    const [statement, type, braces = "", , piece] = found;
     const namesByModule = new Map<string, string[]>();
     for (const name of namesIn(braces)) {
       const exported = name.replace(/^type /, "").replace(/ as .+$/, "");
@@ -311,6 +315,7 @@ export function splitBarrelImports(
         throw new Error(
           `${repoPath} imports "${exported}" from glowyx-ui, which its barrel doesn't export`,
         );
+      if (piece && !(entry.item && entry.path.endsWith(`/${piece}.tsx`))) throw refused();
       if (entry.item) registryNames.add(entry.item);
       const from = entry.item !== undefined ? aliasFor(entry.path) : entry.from;
       namesByModule.set(from, [...(namesByModule.get(from) ?? []), name]);

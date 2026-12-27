@@ -1,4 +1,5 @@
 import type * as Library from "glowyx-ui";
+import type * as RichText from "glowyx-ui/rich-text-editor";
 import type { BlockFamily, Trade } from "./families.ts";
 import type { PropRow, PropsTable } from "./types.ts";
 
@@ -34,8 +35,8 @@ export type PageItem = Exclude<Item, LibItem>;
 /** A list with something in it. */
 export type Filled<T> = readonly [T, ...T[]];
 
-/** A value that glowyx-ui exports. A type isn't one. */
-export type PublicName = keyof typeof Library;
+/** A value that glowyx-ui exports, from its main entry or a piece's own. A type isn't one. */
+export type PublicName = keyof typeof Library | keyof typeof RichText;
 
 interface Common {
   /** The name of its files, and of its address. No other piece has it. */
@@ -180,6 +181,12 @@ export interface PictureNotes {
 /** Its file: components/ui/<id>.tsx. */
 export interface ComponentItem extends Drawn {
   kind: "component";
+  /**
+   * The packages it stands on that people install themselves, as they are among our optional peers.
+   * Such a piece isn't in the main entry, which would break every app without them: it is imported
+   * from `glowyx-ui/<id>`.
+   */
+  ownPackages?: Filled<string>;
   category:
     | "forms"
     | "dates"

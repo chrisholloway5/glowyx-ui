@@ -8,7 +8,9 @@ import { createRequire } from "node:module";
 import { join, relative, sep } from "node:path";
 import { drawingIds } from "../icons/drawing.ts";
 import { iconPaths } from "../icons/files.ts";
+import { loadLibrary } from "../items/library.ts";
 import { startsWithUseClient } from "../registry/lib.ts";
+import { apartExports } from "../sync/package-lists.ts";
 import { barrelProblems, type Exports, entryPointProblems, extraNames } from "./entry-points.ts";
 import { unscopedSelectors } from "./scope-css.ts";
 import { serverSafeProblems } from "./server-safe.ts";
@@ -149,7 +151,10 @@ const manifest: { exports: Exports } = JSON.parse(
   readFileSync(join(dist, "..", "package.json"), "utf8"),
 );
 const written = new Set(["./package.json", ...files.map((file) => `./${rel(file)}`)]);
-problems.push(...entryPointProblems(manifest.exports, indexJs, written, iconPaths(drawingIds())));
+// A piece that stands on packages of its own has a path and isn't in the index.
+const apart = apartExports(await loadLibrary());
+const named = `${indexJs}\n${apart}`;
+problems.push(...entryPointProblems(manifest.exports, named, written, iconPaths(drawingIds())));
 
 // A path gives everything its file exports, so a helper in a component's file would be public API. The
 // files in src/lib are such helpers: the index has what their entries name, and the rest is for the pieces.
@@ -163,7 +168,7 @@ const pathTypes = new Map(
     return [[path, readFileSync(join(dist, "..", types), "utf8")] as const];
   }),
 );
-for (const extra of extraNames(pathTypes, indexTypes)) {
+for (const extra of extraNames(pathTypes, `${indexTypes}\n${apart}`)) {
   const [path, name] = extra.split(" ");
   problems.push(
     `package.json's "${path}" makes ${name} public: export it from the index, or move it to src/lib`,

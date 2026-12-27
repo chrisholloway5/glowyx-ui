@@ -1,6 +1,6 @@
 /** Which files use a file, all the way up: what a change to it can break. */
 import { posix } from "node:path";
-import { BLOCKS, type Library, publicNames, SOURCES, sourcesOf } from "./library.ts";
+import { BLOCKS, type Library, publicNames, SOURCES, sourcesOf, stemOf } from "./library.ts";
 import { ENTRIES } from "./load.ts";
 
 const DOCS = "apps/docs/src";
@@ -46,6 +46,7 @@ function readUsers(library: Library): Users {
   );
   const known = new Set(files);
   const homes = new Map(publicNames(library).map(({ name, path }) => [name, path]));
+  const homeOf = (name: string) => stemOf(homes.get(name) ?? "");
   const named = new Map<string, string[]>();
   for (const path of library.sources) {
     const name = posix.basename(path);
@@ -64,7 +65,8 @@ function readUsers(library: Library): Users {
       if (found === BARREL) return [ANY];
       return found ? [found] : wanted;
     }
-    if (from === "glowyx-ui") {
+    // A piece that stands on packages of its own has a path instead of a place in the main entry.
+    if (from === "glowyx-ui" || names.some((name) => from === `glowyx-ui/${homeOf(name)}`)) {
       return names.length === 0 ? [ANY] : names.map((name) => homes.get(name) ?? ANY);
     }
     return from.startsWith("glowyx-ui/") && !from.endsWith(".css") ? [ANY] : [];

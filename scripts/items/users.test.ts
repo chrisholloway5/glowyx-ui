@@ -66,6 +66,13 @@ const made = await loadLibrary(
     ...entry("component", "stale"),
     [`${ui}/stale.tsx`]: "export const Stale = 1;",
     [`${docs}/examples/stale-basic.tsx`]: 'import { Gone } from "glowyx-ui";\nexport default Gone;',
+    // One that stands on packages of its own, and is taken from its own path.
+    ...entry("component", "heavy", { ownPackages: ["heavy-package"] }),
+    [`${ui}/heavy.tsx`]: "export const Heavy = 1;",
+    ...entry("component", "heavy-bar"),
+    [`${ui}/heavy-bar.tsx`]: "export const HeavyBar = 1;",
+    [`${docs}/examples/heavy-bar-basic.tsx`]:
+      'import { Heavy } from "glowyx-ui/heavy";\nexport default Heavy;',
     ...entry("component", "alone"),
     [`${ui}/alone.tsx`]: "export const Alone = 1;",
   }),
@@ -93,6 +100,10 @@ describe("what a change to a file can break", () => {
     expect(ids(`${docs}/examples/card-basic.tsx`)).toEqual(["card", ...always]);
     expect(ids(`${docs}/variants/drawn.tsx`)).toEqual(["drawn", ...always]);
     expect(ids(`${items}/seen.fixture.tsx`)).toEqual(["seen", ...always]);
+  });
+
+  it("is what takes a piece from its own path, and nothing else", () => {
+    expect(ids(`${ui}/heavy.tsx`)).toEqual(["heavy", "heavy-bar", ...always]);
   });
 
   it("is a piece that says it needs it", () => {

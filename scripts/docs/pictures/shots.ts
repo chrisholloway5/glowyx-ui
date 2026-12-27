@@ -100,7 +100,7 @@ export function hashes(library: Library, common: readonly string[] = COMMON) {
     const used = own
       .filter((path) => /\.tsx?$/.test(path))
       .flatMap((path) => library.facts(path).imports)
-      .filter(({ from }) => from === "glowyx-ui")
+      .filter(({ from }) => /^glowyx-ui(\/|$)/.test(from))
       .flatMap(({ names }) => names.flatMap((name) => homes.get(name) ?? []));
     const files = new Set(
       [item.id, ...used].flatMap((id) => (library.byId.has(id) ? needed(id) : [])),

@@ -5,6 +5,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
+import { loadLibrary } from "../items/library.ts";
+import { apartExports } from "../sync/package-lists.ts";
 import {
   defaultValues,
   isThemed,
@@ -38,13 +40,15 @@ const manifest = JSON.parse(read("registry.json")) as { items: ManifestItem[] } 
 >;
 const pkg = JSON.parse(read("packages/ui/package.json")) as {
   dependencies: Record<string, string>;
+  peerDependencies: Record<string, string>;
 };
 const groups = loadGroups();
 const tokens = defaultValues(groups);
 const wireframe = wireframeValues(groups);
 const roles = roleDefaults(groups);
 const painted = groups.flatMap(({ tokens }) => tokens.filter(isThemed).map(({ name }) => name));
-const barrel = parseBarrel(read(`${SRC_ROOT}/index.ts`), manifest.items);
+const names = `${read(`${SRC_ROOT}/index.ts`)}\n${apartExports(await loadLibrary())}`;
+const barrel = parseBarrel(names, manifest.items);
 
 mkdirSync(outDir, { recursive: true });
 for (const item of manifest.items) {
@@ -54,7 +58,8 @@ for (const item of manifest.items) {
     wireframe,
     painted,
     roles,
-    pkgDeps: pkg.dependencies,
+    // The optional peers too: whoever copies a piece that stands on one gets it installed.
+    pkgDeps: { ...pkg.peerDependencies, ...pkg.dependencies },
     barrel,
     read,
   });
