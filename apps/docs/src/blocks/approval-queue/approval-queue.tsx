@@ -543,6 +543,8 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
             <div
               data-slot="approval-queue-several"
               className="mt-2 flex flex-wrap items-center gap-2 rounded-md border border-border p-2"
+              // At the press too: in Safari a press on a button takes the focus to the page.
+              onMouseDownCapture={hold}
               onClickCapture={hold}
             >
               <p suppressHydrationWarning className="text-sm tabular-nums">
@@ -723,7 +725,12 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
                   </ul>
                 </div>
               )}
-              <div ref={box} className="flex min-w-0 flex-col gap-2" onClickCapture={hold}>
+              <div
+                ref={box}
+                className="flex min-w-0 flex-col gap-2"
+                onMouseDownCapture={hold}
+                onClickCapture={hold}
+              >
                 <DecisionBox
                   key={current.id}
                   subject={current.title}

@@ -389,7 +389,8 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
         <div className="flex min-h-9 flex-col justify-center gap-2 text-sm">
           {done && (
             <div className="flex flex-wrap items-center gap-2">
-              <span>
+              {/* It takes the room that is left, so that Undo doesn't move as these words change. */}
+              <span className="min-w-0 flex-1 basis-40">
                 {done.status === "failed"
                   ? labels.undoFailed
                   : done.status === "undoing"
@@ -582,7 +583,12 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
               )}
               <p className="text-muted-foreground">{labels.oldest}</p>
             </div>
-            <div className="flex flex-wrap gap-2" onClickCapture={hold}>
+            <div
+              className="flex flex-wrap gap-2"
+              // At the press too: in Safari a press on a button takes the focus to the page.
+              onMouseDownCapture={hold}
+              onClickCapture={hold}
+            >
               <Button onClick={() => settle("merge")}>{labels.merge}</Button>
               <Button variant="outline" onClick={() => settle("apart")}>
                 {labels.notSame}

@@ -9,12 +9,11 @@ test("merging goes on to the next pair, whose title has the focus, and Undo brin
   page,
 }) => {
   await openPiece(page, show);
-  await button(page, "Merge").click();
+  // The second half of a double press finds buttons that don't react. As one gesture, since two
+  // presses of their own may be further apart than the moment the buttons wait.
+  await button(page, "Merge").dblclick();
   await expect(title(page)).toHaveText("C-88 and C-301");
   await expect(title(page)).toBeFocused();
-  // The second half of a double press finds buttons that don't react yet.
-  await button(page, "Merge").click();
-  await expect(title(page)).toHaveText("C-88 and C-301");
   await button(page, "Undo").click();
   await expect(title(page)).toHaveText("C-104 and C-230");
   await expect(title(page)).toBeFocused();
