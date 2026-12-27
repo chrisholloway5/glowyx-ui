@@ -59,6 +59,11 @@ export default {
       title: "Pushed out by the next one",
       text: "Where headings follow each other, the end of a section pushes its heading out. That one still counts as stuck until it is out of view.",
     },
+    {
+      id: "grows",
+      title: "Content that comes later",
+      text: "When something above it grows, such as a picture that has loaded, the hook finds its place again at the next scroll. Most browsers scroll by themselves then, to hold what is seen. In one that doesn't, such as an older Safari, the answer may be the old one until somebody scrolls.",
+    },
   ],
   signature: "useStuck(ref: RefObject<HTMLElement | null>, options?: UseStuckOptions): boolean",
   parameters: {

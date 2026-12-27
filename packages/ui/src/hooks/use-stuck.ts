@@ -38,6 +38,9 @@ export function useStuck(
           ? own.top - around.top + (parent?.scrollTop ?? 0)
           : own.left - around.left + (parent?.scrollLeft ?? 0);
       };
+      /** How much there is to scroll in a parent that scrolls. */
+      const extent = () => (vertical ? parent?.scrollHeight : parent?.scrollWidth);
+      let known = extent();
       let last = false;
       let still = 0;
       let forwards = true;
@@ -60,10 +63,18 @@ export function useStuck(
         ];
         style.setProperty("position", "static", "important");
         still = place();
+        known = extent();
         style.setProperty("position", value, priority);
         const rtl = !vertical && getComputedStyle(element).direction === "rtl";
         forwards = edge === "top" || edge === (rtl ? "end" : "start");
         look();
+      };
+
+      const scrolled = () => {
+        // What stands before it in a box that keeps its size may have grown, which nobody tells. It isn't
+        // measured at every scrolling: Safari then stops holding what is seen in its place.
+        if (extent() === known) look();
+        else measure();
       };
 
       const stops = [observeSize(element, measure)];
@@ -74,12 +85,12 @@ export function useStuck(
       // Scroll events don't bubble, but on their way down they pass here, whichever box scrolls.
       const roots = new Set([element.getRootNode(), element.ownerDocument]);
       for (const root of roots)
-        root.addEventListener("scroll", look, { capture: true, passive: true });
+        root.addEventListener("scroll", scrolled, { capture: true, passive: true });
       measure();
 
       return () => {
         for (const stop of stops) stop();
-        for (const root of roots) root.removeEventListener("scroll", look, { capture: true });
+        for (const root of roots) root.removeEventListener("scroll", scrolled, { capture: true });
         setStuck(false);
       };
     },

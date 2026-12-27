@@ -145,6 +145,19 @@ describe("useStuck", () => {
     expect(set).not.toHaveBeenCalled();
   });
 
+  it("finds its place again when something before it has grown, which nobody tells", () => {
+    const extent = vi.spyOn(Element.prototype, "scrollHeight", "get").mockReturnValue(1000);
+    render(<Box />);
+    scrollTo(60);
+    expect(text()).toBe("stuck");
+    natural.top = 150;
+    extent.mockReturnValue(1100);
+    scrollTo(100);
+    expect(text()).toBe("free");
+    scrollTo(160);
+    expect(text()).toBe("stuck");
+  });
+
   it("puts the inline position back that was there before", () => {
     render(<Box />);
     expect(screen.getByTestId("box").style.position).toBe("sticky");

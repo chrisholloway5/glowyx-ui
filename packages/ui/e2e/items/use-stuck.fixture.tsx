@@ -1,5 +1,5 @@
-// Real sticking, which jsdom has none of: at the top of the page and of a box with a padding and a
-// border, at the bottom, and at the start of a table.
+// Real sticking, which jsdom has none of: at the top of the page, of a box with a padding and a border and
+// of one that holds it itself, at the bottom, and at the start of a table.
 import { type StuckEdge, useStuck } from "glowyx-ui";
 import { type CSSProperties, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -46,6 +46,11 @@ function Page() {
         </section>
         {gap(300)}
         <Sticky id="bottom" edge="bottom" style={{ bottom: 0 }} />
+      </div>
+      <div data-testid="flat" style={{ height: 100, overflowY: "auto" }}>
+        <div style={{ height: above }} />
+        <Sticky id="inner" style={{ top: 0 }} />
+        {gap(600)}
       </div>
       <div data-testid="wide" style={{ width: 200, overflowX: "auto" }}>
         <table style={{ width: 600 }}>
