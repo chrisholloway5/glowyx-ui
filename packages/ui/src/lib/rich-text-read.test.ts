@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { quickest } from "../../test/quickest.js";
 import { through } from "../../test/rich-text.js";
+import { isInlineHtml } from "./rich-text-read.js";
 
 const item = (level: number, marker: string, words: string) =>
   `<p class=MsoListParagraph style='margin-left:${level * 36}pt;mso-list:l0 level${level} lfo1'><![if !supportLists]><span style='mso-list:Ignore'>${marker}<span>&nbsp;&nbsp;</span></span><![endif]>${words}<o:p></o:p></p>`;
@@ -66,6 +67,110 @@ it("leaves out of code what doesn't show either", () => {
 it("writes no mark around nothing", () => {
   expect(through("<p>a<b> </b></p>")).toBe("<p>a</p>");
   expect(through("<p>a <i> <br></i></p>")).toBe("<p>a</p>");
+});
+
+describe("marks", () => {
+  const line = (html: string) => through(`<p>${html}</p>`).slice(3, -4);
+
+  it.each([
+    ["<b>a</b><strong>b</strong>", "<strong>ab</strong>"],
+    ["<i>a</i><em>b</em>", "<em>ab</em>"],
+    ["<ins>a</ins><u>b</u>", "<u>ab</u>"],
+    ["<del>a</del><strike>b</strike><s>c</s>", "<s>abc</s>"],
+    ["<kbd>a</kbd><samp>b</samp><tt>c</tt>", "<code>abc</code>"],
+    ['<span style="font-weight:bolder">a</span>b', "<strong>a</strong>b"],
+    ['<span style="font-weight:600">a</span>b', "<strong>a</strong>b"],
+    ['<b>a<span style="font-weight:400">b</span></b>', "<strong>a</strong>b"],
+    ['<span style="font-style:oblique">a</span>b', "<em>a</em>b"],
+    ['<i>a<span style="font-style:normal">b</span></i>', "<em>a</em>b"],
+    ['<span style="text-decoration:underline line-through">a</span>b', "<u><s>a</s></u>b"],
+  ])("are read from %s", (html, wanted) => {
+    expect(line(html)).toBe(wanted);
+  });
+
+  it("aren't those that a heading and a link have by themselves", () => {
+    expect(through('<h2 style="font-weight:700">a</h2>')).toBe("<h2>a</h2>");
+    const link = '<a href="https://example.com/">a</a>';
+    expect(line(link.replace(" ", ' style="text-decoration:underline" '))).toBe(link);
+  });
+
+  it("are left out where they aren't allowed, and links too", () => {
+    const html = '<p><b>a</b> <i>b</i> <a href="https://example.com/">c</a></p>';
+    expect(through(html, { features: ["italic"] })).toBe("<p>a <em>b</em> c</p>");
+  });
+});
+
+describe("a link", () => {
+  it("opens a new tab when it did, and is none without an address", () => {
+    const blank = '<p><a href="https://example.com/" target="_blank" rel="noopener">a</a></p>';
+    expect(through(blank)).toBe(blank);
+    expect(through(blank.replace("_blank", "other"))).toBe(
+      '<p><a href="https://example.com/">a</a></p>',
+    );
+    expect(through("<p><a>a</a> <a href>b</a></p>")).toBe("<p>a b</p>");
+  });
+
+  it("is one through the marks in it, and two beside another", () => {
+    const [one, two] = ["https://example.com/1", "https://example.com/2"];
+    const html = `<p><a href="${one}">a<strong>b</strong></a><a href="${two}">c</a></p>`;
+    expect(through(html)).toBe(html);
+  });
+});
+
+describe("spaces", () => {
+  it("are those that a browser shows", () => {
+    expect(through("<p>\n  a \t b\r\n <b> c</b><br> d  </p>  ")).toBe(
+      "<p>a b <strong>c</strong><br>d</p>",
+    );
+    expect(through("<p>a<br><br></p>")).toBe("<p>a<br><br></p>");
+    expect(through("a <!-- x --> b<div>c</div> d")).toBe("<p>a b</p><p>c</p><p>d</p>");
+  });
+
+  it("are kept where they are meant", () => {
+    for (const how of ["pre-wrap", "break-spaces"]) {
+      expect(
+        through(`<p style="white-space:${how}">a\r\nb<i style="white-space:normal">\nc</i></p>`),
+      ).toBe("<p>a<br>b<em> c</em></p>");
+    }
+    expect(through("<pre>a\nb</pre>", { features: [] })).toBe("<p>a<br>b</p>");
+  });
+});
+
+describe("blocks", () => {
+  it.each([
+    ["<h1>a</h1><h3>b</h3><h6>c</h6>", "<h2>a</h2><h3>b</h3><h3>c</h3>"],
+    ["<blockquote><p>a</p><p>b</p></blockquote>", "<blockquote>a<br>b</blockquote>"],
+    ["<blockquote>a<hr>b</blockquote>", "<blockquote>a</blockquote><hr><blockquote>b</blockquote>"],
+    ["<table><tr><td>a</td><th>b</th></tr><tr><td>c</td></tr></table>", "<p>a b</p><p>c</p>"],
+    ["<table><tr><td><p>a</p></td><td>b</td></tr></table>", "<p>a</p><p>b</p>"],
+    ["<section>a<article>b</article></section>", "<p>a</p><p>b</p>"],
+    ["<p>a<span hidden>b</span><span style='display:none'>c</span></p>", "<p>a</p>"],
+    ["<p>a</p><br class='Apple-interchange-newline'>", "<p>a</p>"],
+    ["<p>a<button>b</button><svg><text>c</text></svg></p>", "<p>a</p>"],
+    [
+      '<pre><code class="x language-c++">a</code></pre>',
+      '<pre><code class="language-c++">a</code></pre>',
+    ],
+  ])("of %s", (html, wanted) => {
+    expect(through(html)).toBe(wanted);
+  });
+
+  it("are paragraphs where they aren't allowed", () => {
+    const html = "<h2>a</h2><ul><li>b</li></ul><hr><blockquote>c</blockquote><pre>d</pre>";
+    expect(through(html, { features: [] })).toBe("<p>a</p><p>b</p><p>c</p><p>d</p>");
+    expect(through(item(1, "·", "a") + item(1, "1.", "b"), { features: ["numbers"] })).toBe(
+      "<p>a</p><ol><li>b</li></ol>",
+    );
+  });
+});
+
+it("knows a part of a line from lines", () => {
+  for (const html of ["a <b>b</b>", "<span>a</span><meta charset=utf-8>"]) {
+    expect(isInlineHtml(html), html).toBe(true);
+  }
+  for (const html of ["<p>a</p>", "a<br>b", "<ul><li>a</li></ul>", "<h2>a</h2>"]) {
+    expect(isInlineHtml(html), html).toBe(false);
+  }
 });
 
 describe("a list", () => {
