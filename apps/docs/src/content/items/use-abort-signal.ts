@@ -10,7 +10,8 @@ const rows: PropDocs<UseAbortSignalReturn> = {
   },
   abort: {
     type: "(reason?: unknown) => void",
-    description: 'Ends the present signal. The reason is an "AbortError" unless you give another.',
+    description:
+      'Ends the present signal. The reason is an "AbortError" unless you give another. So write `onClick={() => abort()}`, or the press would be the reason.',
   },
 };
 
@@ -68,7 +69,7 @@ export default {
     {
       id: "caught",
       title: "What ended it",
-      text: "A request that has ended fails, so catch it. Ask the signal and not the error: `signal.aborted` is `true` whatever a library makes of it, and `signal.reason.name` is `TimeoutError` after your `timeout`, else `AbortError`.",
+      text: "A request that has ended fails, so catch it. Ask the signal and not the error: `signal.aborted` is `true` whatever a library makes of it, and `signal.reason.name` is `TimeoutError` after your `timeout`, else `AbortError`. Work that takes no signal goes on to its end: ask `signal.aborted` after it, before you use what came.",
       code: `if (!signal.aborted) return setError("The server doesn't answer.");
 if (signal.reason.name === "TimeoutError") setError("It took too long.");`,
     },
