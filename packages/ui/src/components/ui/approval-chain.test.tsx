@@ -4,12 +4,8 @@ import { createRef, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
-import {
-  ApprovalActions,
-  ApprovalChain,
-  type ApprovalPerson,
-  type ApprovalStep,
-} from "./approval-chain.js";
+import type { ApprovalPerson, ApprovalStep } from "../../lib/approval-steps.js";
+import { ApprovalActions, ApprovalChain } from "./approval-chain.js";
 
 const person = (
   id: string,
