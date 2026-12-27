@@ -165,6 +165,15 @@ describe("useEyeDropper", () => {
     expect(answer).toBe(null);
   });
 
+  it("opens none for a component that has gone, but does in StrictMode", async () => {
+    const { unmount } = render(<Probe />, { wrapper: StrictMode });
+    act(() => void api.pick());
+    expect(opened).toBe(1);
+    unmount();
+    expect(await api.pick()).toBe(null);
+    expect(opened).toBe(1);
+  });
+
   it("keeps a dropper that is opened right after cancel()", async () => {
     render(<Probe />);
     let second: Promise<string | null> | undefined;

@@ -47,12 +47,14 @@ export function useEyeDropper(): UseEyeDropperReturn {
   const supported = useStore(never, () => Boolean(findDropper()), onServer);
   const [picking, setPicking] = useState(false);
   const open = useRef<{ end: AbortController; answer: Promise<string | null> } | null>(null);
+  const isGone = useRef(false);
 
   const pick = useCallback(() => {
     // One at a time: a second press gets the answer of the one that is open.
     if (open.current) return open.current.answer;
     const Dropper = findDropper();
-    if (!Dropper) return Promise.resolve(null);
+    // Called after something else that took its time, it may come too late for the component.
+    if (!Dropper || isGone.current) return Promise.resolve(null);
 
     const end = new AbortController();
     const answer = ask(Dropper, end.signal).finally(() => {
@@ -73,7 +75,13 @@ export function useEyeDropper(): UseEyeDropperReturn {
     ended?.end.abort();
   }, []);
 
-  useEffect(() => cancel, [cancel]);
+  useEffect(() => {
+    isGone.current = false;
+    return () => {
+      isGone.current = true;
+      cancel();
+    };
+  }, [cancel]);
 
   return { supported, picking, pick, cancel };
 }
