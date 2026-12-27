@@ -57,7 +57,7 @@ export default function UseWebSocketBasic() {
           <li key={at}>{line}</li>
         ))}
       </ul>
-      <div className="flex gap-2">
+      <div className="flex flex-wrap justify-center gap-2">
         <Button onClick={() => send("How are you?")}>Send a question</Button>
         <Button variant="outline" onClick={() => cut()}>
           Cut the line
