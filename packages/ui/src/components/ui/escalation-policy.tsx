@@ -11,7 +11,8 @@ import { useNow } from "../../hooks/use-now.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { Button } from "./button.js";
 import { Checkbox } from "./checkbox.js";
-import { Input } from "./input.js";
+import { Field, FieldLabel } from "./field.js";
+import { NumberField } from "./number-field.js";
 
 export interface EscalationTarget {
   kind: "person" | "team" | "rota";
@@ -79,12 +80,19 @@ export interface EscalationPolicyLabels {
   remove: string;
   /** Default "Minutes after the fault". */
   minutes: string;
+  /** The buttons beside them. Default "Fewer" and "More". */
+  fewer: string;
+  more: string;
+  /** Names the ways to tell them. Default "How". */
+  how: string;
   /** Default "Who". */
   who: string;
   /** Default "Take out Ana". */
   takeOut: (name: string) => string;
   /** Default "Test on me". */
   test: string;
+  /** Default "The test is on its way to you". */
+  tested: string;
   /** Default "That didn't work. Try again.". */
   failed: string;
 }
@@ -144,12 +152,18 @@ const defaults: EscalationPolicyLabels = {
   add: "Add a step",
   remove: "Remove step",
   minutes: "Minutes after the fault",
+  fewer: "Fewer",
+  more: "More",
+  how: "How",
   who: "Who",
   takeOut: (name) => `Take out ${name}`,
   test: "Test on me",
+  tested: "The test is on its way to you",
   failed: "That didn’t work. Try again.",
 };
 
+/** The first field of the step that is open. */
+const firstField = "[data-slot=escalation-policy-fields] input";
 const sizes = { sm: "gap-2 text-sm", md: "gap-3 text-sm", lg: "gap-4 text-base" };
 const allWays: readonly EscalationWay[] = ["push", "call", "text", "mail"];
 
@@ -185,31 +199,26 @@ export const EscalationPolicy = forwardRef<HTMLElement, EscalationPolicyProps>(
     const sorted = byTime(steps);
     const found = policyFaults(steps);
     const running = sorted.findIndex(({ id }) => id === active?.step);
+    // Which step the last test was of. What came of it stands there.
+    const [tested, setTested] = useState<string | null>(null);
     const test = useAsyncAction(async (_, step: EscalationStep) => {
+      setTested(step.id);
       await onTest?.(step);
+      return step.id;
     });
 
     useFocusHandover(
       root,
       steps,
-      () => root.current?.querySelector<HTMLElement>("[data-first], [data-add]") ?? root.current,
+      () => root.current?.querySelector<HTMLElement>(`${firstField}, [data-add]`) ?? root.current,
     );
-    // Where the focus goes after the next draw.
+    // Where the focus goes after the next draw. When a changed minute moves a step, React itself keeps
+    // the focus in its field.
     const wanted = useRef<string | null>(null);
-    const last = useRef<HTMLElement | null>(null);
     useEffect(() => {
-      const element = root.current;
-      if (!element) return;
-      if (wanted.current) {
-        element.querySelector<HTMLElement>(wanted.current)?.focus();
-        wanted.current = null;
-      } else if (
-        last.current?.isConnected &&
-        element.ownerDocument.activeElement === element.ownerDocument.body
-      ) {
-        // A changed minute moved the step, and the focus stays in its field.
-        last.current.focus();
-      }
+      if (!wanted.current) return;
+      root.current?.querySelector<HTMLElement>(wanted.current)?.focus();
+      wanted.current = null;
     });
 
     const change = (id: string, part: Partial<EscalationStep>) =>
@@ -237,7 +246,7 @@ export const EscalationPolicy = forwardRef<HTMLElement, EscalationPolicyProps>(
         { id, after: end ? end.after + 10 : 0, targets: [], ways: ["push"] },
       ]);
       setEditing(id);
-      wanted.current = "[data-first]";
+      wanted.current = firstField;
     }
     function remove(index: number) {
       const id = sorted[index]?.id;
@@ -252,11 +261,7 @@ export const EscalationPolicy = forwardRef<HTMLElement, EscalationPolicyProps>(
       "escalation-policy",
       cn("wrap-anywhere flex w-full min-w-0 flex-col text-foreground", sizes[size], className),
       {
-        tabIndex: -1,
         ...props,
-        onFocus: (event) => {
-          last.current = event.target as HTMLElement;
-        },
         children: (
           <>
             <ol
@@ -324,23 +329,24 @@ export const EscalationPolicy = forwardRef<HTMLElement, EscalationPolicyProps>(
                         data-slot="escalation-policy-fields"
                         className="flex min-w-0 flex-col gap-3"
                       >
-                        <label data-slot="escalation-policy-label" className="flex flex-col gap-1">
-                          {say.minutes}
-                          <Input
-                            data-first=""
-                            type="number"
+                        <Field>
+                          <FieldLabel>{say.minutes}</FieldLabel>
+                          <NumberField
                             min={0}
                             defaultValue={step.after}
+                            locale={locale}
+                            decrementLabel={say.fewer}
+                            incrementLabel={say.more}
                             onValueChange={(value) =>
-                              value !== "" &&
-                              change(step.id, { after: Math.max(0, Math.floor(Number(value))) })
+                              value !== null && change(step.id, { after: Math.floor(value) })
                             }
                           />
-                        </label>
-                        <div
+                        </Field>
+                        <fieldset
                           data-slot="escalation-policy-ways"
-                          className="flex flex-wrap gap-x-4 gap-y-2"
+                          className="m-0 flex min-w-0 flex-wrap gap-x-4 gap-y-2 border-0 p-0"
                         >
+                          <legend data-slot="escalation-policy-legend">{say.how}</legend>
                           {allWays.map((way) => (
                             <label
                               data-slot="escalation-policy-way"
@@ -360,7 +366,7 @@ export const EscalationPolicy = forwardRef<HTMLElement, EscalationPolicyProps>(
                               {say.way(way)}
                             </label>
                           ))}
-                        </div>
+                        </fieldset>
                         <fieldset
                           data-slot="escalation-policy-who"
                           className="m-0 flex min-w-0 flex-col gap-2 border-0 p-0"
@@ -378,7 +384,7 @@ export const EscalationPolicy = forwardRef<HTMLElement, EscalationPolicyProps>(
                                   size="sm"
                                   className="self-start"
                                   onClick={() => {
-                                    wanted.current = "[data-first]";
+                                    wanted.current = firstField;
                                     change(step.id, {
                                       targets: step.targets.filter(({ id }) => id !== target.id),
                                     });
@@ -403,7 +409,7 @@ export const EscalationPolicy = forwardRef<HTMLElement, EscalationPolicyProps>(
                               setEditing(open ? null : step.id);
                               wanted.current = open
                                 ? `[data-edit="${CSS.escape(step.id)}"]`
-                                : "[data-first]";
+                                : firstField;
                             }}
                           >
                             {open ? say.done : say.edit(number)}
@@ -418,7 +424,9 @@ export const EscalationPolicy = forwardRef<HTMLElement, EscalationPolicyProps>(
                           <Button
                             variant="ghost"
                             size="sm"
-                            loading={test.pending}
+                            loading={test.pending && tested === step.id}
+                            disabled={test.pending}
+                            focusableWhenDisabled
                             onClick={() => test.run(step)}
                           >
                             {say.test}
@@ -426,15 +434,21 @@ export const EscalationPolicy = forwardRef<HTMLElement, EscalationPolicyProps>(
                         )}
                       </div>
                     )}
+                    {tested === step.id && !test.pending && (
+                      <p
+                        data-slot="escalation-policy-tested"
+                        role={test.error == null ? "status" : "alert"}
+                        className={cn("m-0", test.error != null && "text-destructive")}
+                      >
+                        {test.error == null
+                          ? say.tested
+                          : (test.error instanceof Error && test.error.message) || say.failed}
+                      </p>
+                    )}
                   </li>
                 );
               })}
             </ol>
-            {test.error != null && (
-              <p data-slot="escalation-policy-failed" role="alert" className="m-0 text-destructive">
-                {(test.error instanceof Error && test.error.message) || say.failed}
-              </p>
-            )}
             {repeat > 0 && (
               <p data-slot="escalation-policy-repeat" className="m-0" suppressHydrationWarning>
                 {say.repeats(count.format(repeat))}
@@ -449,7 +463,7 @@ export const EscalationPolicy = forwardRef<HTMLElement, EscalationPolicyProps>(
         ),
       },
       ref as ForwardedRef<HTMLElement>,
-      { "data-size": size },
+      { "data-size": size, tabIndex: -1 },
     );
   },
 );

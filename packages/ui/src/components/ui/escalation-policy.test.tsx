@@ -1,10 +1,11 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, useState } from "react";
-import { hydrateRoot } from "react-dom/client";
+import { hydrateRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { passTime } from "../../../test/pass-time.js";
 import {
   EscalationPolicy,
   type EscalationPolicyOwnProps,
@@ -17,9 +18,16 @@ const steps: EscalationStep[] = [
   { id: "1", after: 0, targets: [ana], ways: ["push"] },
   { id: "2", after: 10, targets: [ana, { ...ana, id: "b", name: "Ben" }], ways: ["call"] },
 ];
-function Held(props: Partial<EscalationPolicyOwnProps>) {
+function Held({
+  onSteps,
+  ...props
+}: Partial<EscalationPolicyOwnProps> & { onSteps?: (steps: EscalationStep[]) => void }) {
   const [value, setValue] = useState(steps);
-  return <EscalationPolicy steps={value} onStepsChange={setValue} locale="en-US" {...props} />;
+  const change = (next: EscalationStep[]) => {
+    setValue(next);
+    onSteps?.(next);
+  };
+  return <EscalationPolicy steps={value} onStepsChange={change} locale="en-US" {...props} />;
 }
 const items = () => screen.getAllByRole("listitem").map((li) => li.textContent);
 
@@ -64,11 +72,11 @@ describe("EscalationPolicy", () => {
     const user = userEvent.setup();
     render(<Held />);
     await user.click(screen.getByRole("button", { name: "Edit step 1" }));
-    const field = screen.getByRole("spinbutton");
+    const field = screen.getByRole("textbox");
     expect(field).toHaveFocus();
     fireEvent.change(field, { target: { value: "20" } });
     expect(items()[1]).toContain("After 20 min");
-    expect(screen.getByRole("spinbutton")).toHaveFocus();
+    expect(screen.getByRole("textbox")).toHaveFocus();
     await user.click(screen.getByRole("button", { name: "Done" }));
     expect(screen.getByRole("button", { name: "Edit step 2" })).toHaveFocus();
   });
@@ -99,7 +107,7 @@ describe("EscalationPolicy", () => {
     render(<Held />);
     await user.click(screen.getByRole("button", { name: "Edit step 2" }));
     await user.click(screen.getByRole("button", { name: "Take out Ben" }));
-    expect(screen.getByRole("spinbutton")).toHaveFocus();
+    expect(screen.getByRole("textbox")).toHaveFocus();
   });
 
   it("hydrates for a German reader without a mismatch, and then writes as they do", async () => {
@@ -121,8 +129,11 @@ describe("EscalationPolicy", () => {
     }
     vi.spyOn(Intl, "NumberFormat").mockImplementation(German);
     const onRecoverableError = vi.fn();
+    let root: Root | undefined;
+    // Else its clock would go on in the tests after this one.
+    onTestFinished(() => act(() => root?.unmount()));
     await act(async () => {
-      hydrateRoot(
+      root = hydrateRoot(
         container,
         <EscalationPolicy steps={[{ id: "1", after: 1840, targets: [ana], ways: ["call"] }]} />,
         { onRecoverableError },
@@ -151,5 +162,61 @@ describe("EscalationPolicy", () => {
     expect(screen.queryByRole("button")).toBeNull();
     expect(container).not.toHaveTextContent("Next in");
     expect(screen.getAllByRole("listitem")[1]).toHaveTextContent("Now.");
+  });
+
+  const field = () => screen.getByRole("textbox", { name: "Minutes after the fault" });
+
+  it("takes a number typed digit by digit while its step moves", async () => {
+    const user = userEvent.setup();
+    const onStepsChange = vi.fn();
+    render(<Held onSteps={onStepsChange} />);
+    await user.click(screen.getByRole("button", { name: "Edit step 1" }));
+    await user.clear(field());
+    await user.keyboard("150");
+    expect(field()).toHaveValue("150");
+    expect(field()).toHaveFocus();
+    expect(items()[1]).toContain("After 150 min");
+    expect(onStepsChange.mock.lastCall?.[0][0].after).toBe(150);
+  });
+
+  it("leaves the focus where somebody has put it while the clock goes on", async () => {
+    vi.useFakeTimers({ now: new Date("2026-05-04T10:04:00Z") });
+    render(<Held active={{ step: "1", since: "2026-05-04T10:00:00Z" }} />);
+    fireEvent.click(screen.getByRole("button", { name: "Edit step 1" }));
+    expect(field()).toHaveFocus();
+    await act(async () => field().blur());
+    await passTime(3000, 1000);
+    expect(document.body).toHaveFocus();
+    vi.useRealTimers();
+  });
+
+  it("names the ways, and says at its step what came of a test", async () => {
+    let done = () => {};
+    const onTest = vi
+      .fn()
+      .mockImplementationOnce(() => new Promise<void>((resolve) => (done = resolve)))
+      .mockRejectedValueOnce(new Error("No telephone"));
+    const user = userEvent.setup();
+    render(<Held onTest={onTest} />);
+    await user.click(screen.getByRole("button", { name: "Edit step 1" }));
+    expect(screen.getByRole("group", { name: "How" })).toBeInTheDocument();
+    const [first, second] = screen.getAllByRole("button", { name: "Test on me" });
+    await user.click(second as Element);
+    expect(second).toHaveAttribute("aria-busy", "true");
+    expect(first).not.toHaveAttribute("aria-busy");
+    await act(async () => done());
+    const [one, two] = screen.getAllByRole("listitem");
+    expect(two).toHaveTextContent("The test is on its way to you");
+    expect(one).not.toHaveTextContent("The test is on its way to you");
+    await user.click(first as Element);
+    expect(one).toHaveTextContent("No telephone");
+    expect(two).not.toHaveTextContent("The test is on its way to you");
+  });
+
+  it("lets the page listen too", () => {
+    const onFocus = vi.fn();
+    render(<EscalationPolicy steps={steps} onStepsChange={() => {}} onFocus={onFocus} />);
+    act(() => screen.getByRole("button", { name: "Add a step" }).focus());
+    expect(onFocus).toHaveBeenCalledTimes(1);
   });
 });
