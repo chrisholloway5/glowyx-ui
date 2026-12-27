@@ -572,6 +572,22 @@ describe("AccessList", () => {
     expect(select("Lea Novak")).toHaveTextContent("Can view");
   });
 
+  it("keeps showing what waits while the app gives the same list anew", async () => {
+    const onRightChange = () => new Promise(() => {});
+    const { rerender } = render(withOwners({ onRightChange }));
+    await choose("Lea Novak", "Can edit");
+    rerender(withOwners({ onRightChange, entries: owners.map((entry) => ({ ...entry })) }));
+    expect(select("Lea Novak")).toHaveTextContent("Can edit");
+  });
+
+  it("takes the question back when nobody may change anything any more", async () => {
+    const { rerender } = render(withOwners({ self: "lea" }));
+    await userEvent.click(remove("Lea Novak"));
+    expect(screen.getByRole("alertdialog")).toBeInTheDocument();
+    rerender(withOwners({ self: "lea", readOnly: true }));
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+  });
+
   it("gives the focus back to the button after Cancel, whatever went before", async () => {
     const { rerender } = render(
       <>
