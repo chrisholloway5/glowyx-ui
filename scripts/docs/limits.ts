@@ -384,7 +384,8 @@ export function kindOf(path: string, items: ReadonlyMap<string, Item>): PageKind
   if (item?.kind === "block") return "template";
   if (item?.kind === "template") return "whole";
   if (item) return isDrawn(item) ? "drawn" : "plain";
-  const list = /^docs\/(?:components|templates|blocks|hooks|themes|fonts|variables|categories)\//;
+  const list =
+    /^docs\/(?:components|templates|blocks|hooks|helpers|themes|fonts|variables|categories)\//;
   return list.test(path) ? "list" : "guide";
 }
 
