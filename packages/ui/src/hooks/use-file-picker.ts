@@ -3,6 +3,8 @@
 import { useEffect, useRef } from "react";
 import { useStableCallback } from "./use-stable-callback.js";
 
+declare const process: { env: { NODE_ENV?: string } };
+
 /** What the dialog may show, and what happens with the answer. */
 export interface UseFilePickerOptions {
   /**

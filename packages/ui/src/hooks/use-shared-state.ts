@@ -3,6 +3,8 @@
 import { useRef } from "react";
 import { useStore } from "../lib/use-store.js";
 
+declare const process: { env: { NODE_ENV?: string } };
+
 type SetSharedState<T> = (next: T | ((now: T) => T)) => void;
 
 /**

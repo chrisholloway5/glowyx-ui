@@ -54,7 +54,7 @@ export default {
     "file input",
     "upload button",
     "choose photo",
-    "useFilePicker",
+    "showOpenFilePicker",
   ],
   imports: ["Button", "useFilePicker"],
   usage: `export function AttachButton() {
