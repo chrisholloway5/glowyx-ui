@@ -104,5 +104,5 @@ export function fieldToGoOnIn(box: Element): HTMLElement | null {
 }
 
 /** Tells one save of one draft from another. */
-export const keyOf = (draft: DraftNoticeDraft & { id?: string }) =>
+export const keyOf = (draft: { savedAt: string | number | Date; id?: string | undefined }) =>
   `${draft.id ?? ""} ${String(draft.savedAt)}`;
