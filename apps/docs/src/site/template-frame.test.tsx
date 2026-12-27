@@ -35,6 +35,7 @@ afterEach(() => {
   document.documentElement.className = "";
   localStorage.clear();
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 it("knows a page of a template by its address, and leaves other addresses alone", () => {
@@ -59,6 +60,20 @@ it("shows the template in the mode of the page around it, until somebody chooses
   localStorage.setItem("theme", "dark");
   act(() => void dispatchEvent(new StorageEvent("storage", { key: "theme" })));
   expect(pressed()).toEqual(["Dark", "Home"]);
+});
+
+it("opens a page for one of many things with one of them", () => {
+  const order = { path: "/orders/order", query: "?id=7", title: "An order" };
+  const replace = vi.fn();
+  const inside = { location: { pathname: "/templates/shop/", replace } };
+  vi.spyOn(HTMLIFrameElement.prototype, "contentWindow", "get").mockReturnValue(
+    inside as unknown as Window,
+  );
+  frame({ pages: [...pages, order] });
+  fireEvent.click(screen.getByRole("button", { name: "An order" }));
+  expect(replace).toHaveBeenLastCalledWith("/templates/shop/orders/order/?id=7");
+  fireEvent.click(screen.getByRole("button", { name: "Prices" }));
+  expect(replace).toHaveBeenLastCalledWith("/templates/shop/pricing/");
 });
 
 it("offers the command only when there is one, and always the site itself", () => {

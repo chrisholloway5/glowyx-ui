@@ -50,8 +50,8 @@ describe.each(templates.map((item) => [item.id, item] as const))("the page of %s
     const page = await drawn();
     expect(page.querySelector("h1")?.textContent).toBe(item.title);
     const links = hrefs(page);
-    for (const { path, title, does, sections } of item.pages) {
-      const live = path === "/" ? `/templates/${id}/` : `/templates/${id}${path}/`;
+    for (const { path, query = "", title, does, sections } of item.pages) {
+      const live = `/templates/${id}${path === "/" ? "" : path}/${query}`;
       expect(links).toContain(live);
       expect(page.querySelector(`#pages ~ ul a[href="${live}"]`)?.textContent).toBe(title);
       expect(page.body.textContent).toContain(does);

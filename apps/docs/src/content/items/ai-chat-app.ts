@@ -26,6 +26,7 @@ export default {
     },
     {
       path: "/chat",
+      query: "?c=sample-pressing",
       title: "A conversation",
       does: "Shows every question as a card and its answer as it is written. The tabs at the edge lead to each question, and one key folds the talk into its register.",
       sections: [],

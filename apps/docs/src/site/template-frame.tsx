@@ -3,6 +3,7 @@
 import { buttonVariants, Toggle, ToggleGroup } from "glowyx-ui";
 import { Maximize2, Moon, Sun } from "lucide-react";
 import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { addressIn } from "../content/live-address.ts";
 import { withBasePath } from "./base-path";
 import { CopyInstall } from "./block-tools";
 import { chipClass } from "./chosen";
@@ -74,7 +75,7 @@ export function TemplateFrame({
   label: string;
   /** Makes a project of it. Nothing while npm doesn't have its package. */
   command?: string | undefined;
-  pages: readonly { path: string; title: string }[];
+  pages: readonly { path: string; query?: string | undefined; title: string }[];
   /** Its picture. */
   children?: ReactNode;
 }) {
@@ -84,7 +85,8 @@ export function TemplateFrame({
   const [path, watch] = useShownPage(live);
   const mode = useTemplateMode();
   const dark = useDark();
-  const addressOf = (page: string) => (page === "/" ? live : `${live}${page.slice(1)}/`);
+  const addressOf = (path: string) =>
+    addressIn(live, { path, query: pages.find((page) => page.path === path)?.query });
 
   // It begins as the page around it, and goes along with it.
   // biome-ignore lint/correctness/useExhaustiveDependencies: `dark` is false until the page is awake, so the class is asked

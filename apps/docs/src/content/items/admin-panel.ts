@@ -31,6 +31,8 @@ export default {
     },
     {
       path: "/orders/order",
+      // Of the newest, one that waits to be packed on any day.
+      query: "?id=58211",
       title: "An order",
       does: "Shows one order with its lines, its address and its history. One key does the step that is due and opens the next order of the list.",
       sections: [],

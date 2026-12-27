@@ -29,8 +29,9 @@ export interface Shot {
   /** What its file is named after: a piece's id, or for one page of a template `pagePicture`. */
   id: string;
   width?: Width;
-  /** The page of a template that it shows. */
+  /** The page of a template that it shows, and what its address names. */
   page?: string;
+  query?: string;
 }
 
 const widths: readonly Width[] = [1280, 768, 360];
@@ -40,10 +41,11 @@ export function picturesOf(item: Item): Shot[] {
   if (isDrawn(item)) return [{ id: item.id }];
   if (item.kind === "block") return widths.map((width) => ({ id: item.id, width }));
   if (item.kind !== "template") return [];
-  return item.pages.map(({ path }) => ({
+  return item.pages.map(({ path, query }) => ({
     id: pagePicture(item.id, path),
     width: 1280,
     page: path,
+    ...(query && { query }),
   }));
 }
 
@@ -104,7 +106,8 @@ export function hashes(library: Library, common: readonly string[] = COMMON) {
       [item.id, ...used].flatMap((id) => (library.byId.has(id) ? needed(id) : [])),
     );
     const paths = [...files].flatMap((module) => sources.get(`${SOURCES}/${module}`) ?? []).sort();
-    const notes = "picture" in item ? JSON.stringify(item.picture) : "";
+    const queries = picturesOf(item).flatMap(({ query }) => query ?? []);
+    const notes = "picture" in item ? JSON.stringify(item.picture) : queries.join(" ");
     const parts = [String(LOOK), notes, ...[...common, ...own, ...paths].map(hashOf)];
     return createHash("sha256").update(parts.join("\n")).digest("base64url").slice(0, 16);
   };

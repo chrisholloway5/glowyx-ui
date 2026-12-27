@@ -284,6 +284,8 @@ export interface TemplateItem extends WithPage {
 export interface TemplatePage {
   /** Its address, or for one of a kind that of an example: "/work/harbour-house". */
   path: `/${string}`;
+  /** For a page that shows one of many things, and is told which in its address: that of an example, "?id=58211". */
+  query?: `?${string}`;
   title: string;
   /** What people can do there, in a sentence. */
   does: string;

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { tradeTitle } from "../../content/families.ts";
 import type { TemplateItem } from "../../content/item.ts";
 import { itemHref } from "../../content/kinds.ts";
+import { addressIn } from "../../content/live-address.ts";
 import { sourceUrl } from "../../content/site.ts";
 import { presetOf } from "../../content/template-look.ts";
 import {
@@ -86,14 +87,14 @@ function Pages({ item }: { item: TemplateItem }) {
   const live = liveHref(item);
   return (
     <ul className="flex flex-col gap-8">
-      {item.pages.map(({ path, title, does, sections }) => (
+      {item.pages.map(({ path, query, title, does, sections }) => (
         <li key={path} className="grid gap-x-6 gap-y-3 sm:grid-cols-[14rem_minmax(0,1fr)]">
           <div className="self-start overflow-hidden rounded-lg border border-border max-sm:max-w-xs">
             <Picture id={pagePicture(item.id, path)} width={1280} />
           </div>
           <div className="flex min-w-0 flex-col gap-1">
             <h3 className="font-semibold">
-              <LiveLink href={path === "/" ? live : `${live}${path.slice(1)}/`}>{title}</LiveLink>
+              <LiveLink href={addressIn(live, { path, query })}>{title}</LiveLink>
             </h3>
             <P>{does}</P>
             {sections.length > 0 && (
@@ -196,7 +197,7 @@ export function TemplatePage({ item }: { item: TemplateItem }) {
           href={liveHref(item)}
           label={`${item.title} preview`}
           command={isOut(item) ? startCommand(item) : undefined}
-          pages={item.pages.map(({ path, title }) => ({ path, title }))}
+          pages={item.pages.map(({ path, query, title }) => ({ path, query, title }))}
         >
           <Picture id={item.id} width={1280} />
         </TemplateFrame>

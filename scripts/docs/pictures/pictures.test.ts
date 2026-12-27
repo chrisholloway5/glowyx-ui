@@ -114,6 +114,7 @@ describe("which pictures are taken", () => {
       if (template.kind !== "template") continue;
       const shots = picturesOf(template);
       expect(shots.map(({ page }) => page)).toEqual(template.pages.map(({ path }) => path));
+      expect(shots.map(({ query }) => query)).toEqual(template.pages.map(({ query }) => query));
       expect(shots[0]).toEqual({ id: template.id, width: 1280, page: "/" });
       expect(new Set(shots.map(({ id }) => id)).size).toBe(shots.length);
     }
