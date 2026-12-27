@@ -6,14 +6,15 @@ const data = [
   {
     name: "How to install it on a computer without the internet",
     description: "For schools and ships",
-    value: 900,
+    value: 1290000,
     href: "#install",
   },
   {
     name: "https://example.com/a/path/without/any/space/that/goes/on/and/on/until/the/very/end.html",
     value: 450,
   },
-  ...Array.from({ length: 10 }, (_, i) => ({ name: `Page ${i + 3}`, value: 40 - i })),
+  { name: "Priyanka Venkataraghavan", value: 41 },
+  ...Array.from({ length: 9 }, (_, i) => ({ name: `Page ${i + 4}`, value: 40 - i })),
 ];
 
 const root = document.getElementById("root");
