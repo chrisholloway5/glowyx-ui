@@ -19,6 +19,7 @@ import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { useVirtualRows } from "../../hooks/use-virtual-rows.js";
 import { findText, type TextRange } from "../../lib/find-text.js";
+import { LogViewerContext, type LogViewerState, logLevels } from "../../lib/log-viewer-context.js";
 import type { LogEntry, LogLevel } from "../../lib/log-viewer-data.js";
 import {
   type LogViewerLabels,
@@ -30,7 +31,6 @@ import {
 } from "../../lib/log-viewer-hooks.js";
 import { type LineWords, LogLine, lineText } from "../../lib/log-viewer-line.js";
 import { Button } from "./button.js";
-import { LogViewerContext, type LogViewerState, logLevels } from "./log-viewer-toolbar.js";
 
 /** Up to here every line stays in the page, so that the browser's own search finds it. */
 const FEW = 500;

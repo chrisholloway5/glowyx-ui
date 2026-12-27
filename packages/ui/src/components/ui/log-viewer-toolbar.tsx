@@ -2,7 +2,8 @@
 
 import { cn } from "cn";
 import { ChevronDownIcon, ChevronUpIcon, DownloadIcon, PauseIcon, PlayIcon } from "lucide-react";
-import { createContext, forwardRef, type HTMLAttributes, useContext } from "react";
+import { forwardRef, type HTMLAttributes, useContext } from "react";
+import { LogViewerContext, logLevels } from "../../lib/log-viewer-context.js";
 import type { LogEntry, LogLevel } from "../../lib/log-viewer-data.js";
 import { lineText } from "../../lib/log-viewer-line.js";
 import { downloadText } from "../../lib/table-file.js";
@@ -37,29 +38,6 @@ export interface LogToolbarLabels {
   /** Default "Download". */
   download: string;
 }
-
-export interface LogViewerState {
-  lines: readonly LogEntry[];
-  query: string;
-  setQuery: (query: string) => void;
-  /** How many hits there are, and which one is stood on, from 0, or -1. */
-  total: number;
-  current: number;
-  step: (by: 1 | -1) => void;
-  levels: readonly LogLevel[];
-  setLevels: (levels: LogLevel[]) => void;
-  wrap: boolean;
-  setWrap: (wrap: boolean) => void;
-  follow: boolean;
-  setFollow: (follow: boolean) => void;
-  levelName: (level: LogLevel) => string;
-  number: Intl.NumberFormat;
-  labels: LogToolbarLabels;
-}
-
-export const LogViewerContext = createContext<LogViewerState | null>(null);
-
-export const logLevels: readonly LogLevel[] = ["debug", "info", "warn", "error"];
 
 export interface LogToolbarProps extends HTMLAttributes<HTMLDivElement> {
   /** The name of the downloaded file, or `false` for no button. Default `"log.txt"`. */
