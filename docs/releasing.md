@@ -79,7 +79,7 @@ gh pr create --base main --title "Release 0.2.0" --body "Sets the version and pu
 
 Merge it when CI is green. It sets the version, so CI checks every piece, which takes about half an hour. If something else with a changeset is merged before it, close it and start this step again from the new `main`, with another branch name such as `release-0.2.0-2`.
 
-**Try every browser before you merge it.** CI runs most browser tests in Chromium alone. The [Every browser workflow](../.github/workflows/every-engine.yml) runs those in Firefox and WebKit too: `gh workflow run every-engine.yml --ref release-0.2.0`. It also starts by itself once a week.
+**Try every browser before you merge it.** CI runs most browser tests in Chromium alone. The [Every browser workflow](../.github/workflows/every-engine.yml) runs those in Firefox and WebKit too, and all of Chromium's once more on React 18: `gh workflow run every-engine.yml --ref release-0.2.0`. It also starts by itself once a week.
 
 **One pull request is enough** if the whole version is still in an open one: run the commands on its branch, and make "Release 0.2.0" its last commit. If something with a changeset has to follow after all, undo that commit with `git revert`, add the rest, and run the commands again.
 
