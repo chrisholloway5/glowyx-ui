@@ -102,8 +102,8 @@ export const bills: readonly Bill[] = [
   href: `#${bill.number}`,
 }));
 
-/** Where one goes from here. */
-export const hrefs = {
+/** Where one goes from here. `null` leaves a link out, for whoever that page is closed to. */
+export const hrefs: Record<"plan" | "seats" | "cancel", string | null> & { bills: string } = {
   plan: "#plans",
   seats: "#seats",
   bills: "#all-bills",

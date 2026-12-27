@@ -37,6 +37,10 @@ export default {
       text: 'For a company that pays by bank transfer, pass `payment={{ kind: "bill", days: 30 }}`. There is then no card to replace.',
     },
     {
+      text: "Somebody may see the bills and not change the plan. Put `null` into `hrefs` for the pages that are closed to them, and nothing leads there.",
+      code: "<SettingsBilling hrefs={{ ...hrefs, plan: null, seats: null, cancel: null }} />",
+    },
+    {
       text: "Somebody who may not see how it is paid gets `locked`, with the person to ask. Leave the rest out on your server too: what the page doesn't show, it still holds.",
       code: '<SettingsBilling subscription={{ ...subscription, next: null }} locked={{ reason: "Ada Berg looks after the bills." }} />',
     },
