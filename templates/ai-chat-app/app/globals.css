@@ -8,7 +8,9 @@
 
 /* The desk that the sheet lies on, and the five colours of the cards, by day and by night. */
 :root {
-  --desk: oklch(0.905 0.043 8);
+  --desk: oklch(1 0 0);
+  /* The sheet is as white by day. The greys of content/look.ts would tint it. */
+  --glowyx-light-background: oklch(1 0 0);
   --tab-ink: oklch(0.24 0.05 5);
   --tab-1: oklch(0.87 0.145 88);
   --tab-2: oklch(0.86 0.095 162);
