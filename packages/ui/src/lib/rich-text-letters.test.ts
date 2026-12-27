@@ -10,6 +10,8 @@ describe("the letters alone", () => {
     expect(plainText("a<!-- > b --><style>p{}</style><SCRIPT>x</p>y</SCRIPT >c", "html")).toBe(
       "ac",
     );
+    // A browser ends a comment here too.
+    expect(plainText("a<!-- b --!>c<!-->d", "html")).toBe("acd");
     // Only what is written twice comes out as a sign.
     expect(plainText("&amp;lt;b&amp;gt;", "html")).toBe("&lt;b&gt;");
   });
