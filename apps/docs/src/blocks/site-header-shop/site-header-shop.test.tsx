@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
 import { sampleShop } from "glowyx-ui";
 import { renderToString } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
@@ -76,6 +77,34 @@ it("marks the department people are in, by its own page and by one of its sorts"
   expect(active()).toEqual(["Lamps"]);
   rerender(<SiteHeaderShop path="/c/chairs/armchairs" />);
   expect(active()).toEqual(["Chairs"]);
+});
+
+it("leads straight to a department that has no sorts", () => {
+  render(
+    <SiteHeaderShop
+      departments={[
+        { label: "Clocks", href: "/c/clocks", all: "All clocks", sorts: [] },
+        ...data.departments.slice(0, 1),
+      ]}
+    />,
+  );
+  const row = screen.getByRole("navigation", { name: "Departments" });
+  expect(within(row).getByRole("link", { name: "Clocks" }).getAttribute("href")).toBe("/c/clocks");
+  expect(within(row).queryByRole("button", { name: "Clocks" })).toBeNull();
+  expect(within(row).getByRole("button", { name: "Bowls and mugs" })).toBeTruthy();
+});
+
+it("still leads to all results when a server answers with something else than a list", async () => {
+  const answer = { error: "The search is asleep" } as unknown as readonly data.SuggestionGroup[];
+  const suggest = vi.fn(async () => answer);
+  render(<SiteHeaderShop suggest={suggest} />);
+  const [field] = screen.getAllByRole("combobox", { name: "Search the shop" });
+  await userEvent.type(field as HTMLElement, "lamp");
+  await waitFor(() => expect(suggest).toHaveBeenCalled());
+  // What comes back is drawn a moment later.
+  await act(() => new Promise((done) => setTimeout(done, 50)));
+  const options = await screen.findAllByRole("option");
+  expect(options.map((one) => one.textContent)).toEqual(["All results for “lamp”"]);
 });
 
 it("is a form that works without its script, and has every department as a link then", () => {

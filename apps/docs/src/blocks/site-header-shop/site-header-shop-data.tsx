@@ -7,7 +7,10 @@ export interface ShopLink {
 }
 
 export interface Department extends ShopLink {
-  /** The sorts in it. Four or five are read at a glance, and the department's own page has the rest. */
+  /**
+   * The sorts in it. Four or five are read at a glance, and the department's own page has the rest. Without
+   * any it is a plain link to that page.
+   */
   sorts: readonly ShopLink[];
   /** The last link of the panel, to the whole department. */
   all: string;

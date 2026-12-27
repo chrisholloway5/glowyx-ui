@@ -10,6 +10,7 @@ import {
   NavigationMenu,
   NavigationMenuContent,
   NavigationMenuItem,
+  NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuPanelLink,
   NavigationMenuTrigger,
@@ -32,7 +33,8 @@ import {
 import { HeaderFrame, type HeaderFrameProps } from "./site-header-shop-frame";
 import { ShopSearch } from "./site-header-shop-search";
 
-export interface SiteHeaderShopProps extends Omit<HeaderFrameProps, "first" | "second"> {
+export interface SiteHeaderShopProps
+  extends Omit<HeaderFrameProps, "first" | "second" | "phoneOnly"> {
   brand?: ReactNode;
   /** Where the logo leads. */
   home?: string;
@@ -86,6 +88,7 @@ export function SiteHeaderShop({
     { link: saved, icon: <HeartIcon /> },
   ].flatMap(({ link, icon }) => (link ? [{ ...link, icon }] : []));
 
+  const hasRow = departments.length > 0 || sale !== null;
   const everything = [...departments, ...(sale ? [sale] : []), ...own];
 
   const sheet = (
@@ -93,15 +96,21 @@ export function SiteHeaderShop({
       <MobileNavTrigger label={labels.menu} hideFrom="md" className="-ms-2.5 noscript:hidden" />
       <MobileNavContent title={brand} closeLabel={labels.close}>
         <MobileNavList label={labels.departments}>
-          {departments.map(({ label, href, sorts, all, picture }) => (
-            <MobileNavGroup key={href} label={label} icon={<Thumb picture={picture} />}>
-              {[...sorts, { label: all, href }].map((sort) => (
-                <MobileNavLink key={sort.href} href={sort.href} match="exact">
-                  {sort.label}
-                </MobileNavLink>
-              ))}
-            </MobileNavGroup>
-          ))}
+          {departments.map(({ label, href, sorts, all, picture }) =>
+            sorts.length === 0 ? (
+              <MobileNavLink key={label} href={href} icon={<Thumb picture={picture} />}>
+                {label}
+              </MobileNavLink>
+            ) : (
+              <MobileNavGroup key={label} label={label} icon={<Thumb picture={picture} />}>
+                {[...sorts, { label: all, href }].map((sort) => (
+                  <MobileNavLink key={sort.label} href={sort.href} match="exact">
+                    {sort.label}
+                  </MobileNavLink>
+                ))}
+              </MobileNavGroup>
+            ),
+          )}
           {sale && (
             <MobileNavLink href={sale.href} className="font-semibold text-primary">
               {sale.label}
@@ -111,7 +120,7 @@ export function SiteHeaderShop({
         {own.length > 0 && (
           <MobileNavList label={labels.yours} className="border-border border-t">
             {own.map(({ label, href, icon }) => (
-              <MobileNavLink key={href} href={href} icon={icon}>
+              <MobileNavLink key={label} href={href} icon={icon}>
                 {label}
               </MobileNavLink>
             ))}
@@ -124,22 +133,23 @@ export function SiteHeaderShop({
   return (
     <HeaderFrame
       {...props}
+      phoneOnly={!hasRow}
       first={
         <Container
           size="xl"
           className="flex min-h-14 items-center gap-1 py-1.5 md:min-h-18 md:gap-6"
         >
           {everything.length > 0 && sheet}
-          <div className="flex min-w-8 md:shrink-0">
+          <div className="flex min-w-8">
             <NavbarBrand href={home} homeLabel={labels.home}>
               {brand}
             </NavbarBrand>
           </div>
-          <ShopSearch {...search} className="mx-auto w-full max-w-2xl max-md:hidden" />
+          <ShopSearch {...search} className="mx-auto max-w-2xl grow basis-96 max-md:hidden" />
           <div className="-me-2 ms-auto flex shrink-0 items-start">
             {own.map(({ label, href, icon }) => (
               <a
-                key={href}
+                key={label}
                 href={href}
                 className="flex min-h-11 min-w-11 flex-col items-center justify-center gap-1 rounded-md px-2 py-1.5 font-medium text-foreground text-xs/4 no-underline hover:bg-muted focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring max-md:hidden [&_svg]:size-5"
               >
@@ -162,7 +172,7 @@ export function SiteHeaderShop({
       second={
         <Container size="xl">
           <ShopSearch {...search} className="py-1.5 md:hidden" />
-          {(departments.length > 0 || sale) && (
+          {hasRow && (
             <div className="flex min-h-11 items-center gap-1 max-md:hidden noscript:hidden">
               {departments.length > 0 && (
                 <NavigationMenu
@@ -173,18 +183,24 @@ export function SiteHeaderShop({
                 >
                   <NavigationMenuList>
                     {departments.map(({ label, href, sorts, all }) => (
-                      <NavigationMenuItem key={href}>
-                        <NavigationMenuTrigger>{label}</NavigationMenuTrigger>
-                        <NavigationMenuContent className="w-64">
-                          {[...sorts, { label: all, href }].map((sort) => (
-                            <NavigationMenuPanelLink
-                              key={sort.href}
-                              href={sort.href}
-                              title={sort.label}
-                              match="exact"
-                            />
-                          ))}
-                        </NavigationMenuContent>
+                      <NavigationMenuItem key={label}>
+                        {sorts.length === 0 ? (
+                          <NavigationMenuLink href={href}>{label}</NavigationMenuLink>
+                        ) : (
+                          <>
+                            <NavigationMenuTrigger>{label}</NavigationMenuTrigger>
+                            <NavigationMenuContent className="w-64">
+                              {[...sorts, { label: all, href }].map((sort) => (
+                                <NavigationMenuPanelLink
+                                  key={sort.label}
+                                  href={sort.href}
+                                  title={sort.label}
+                                  match="exact"
+                                />
+                              ))}
+                            </NavigationMenuContent>
+                          </>
+                        )}
                       </NavigationMenuItem>
                     ))}
                   </NavigationMenuList>
@@ -197,7 +213,7 @@ export function SiteHeaderShop({
           {everything.length > 0 && (
             <ul className="m-0 hidden list-none flex-wrap gap-x-5 p-0 py-1 text-sm noscript:flex">
               {everything.map(({ label, href }) => (
-                <li key={href}>
+                <li key={label}>
                   <a href={href} className="inline-flex min-h-8 items-center text-foreground">
                     {label}
                   </a>
@@ -214,7 +230,7 @@ export function SiteHeaderShop({
 const SaleLink = ({ label, href }: ShopLink) => (
   <a
     href={href}
-    className="-me-3 inline-flex min-h-9 shrink-0 items-center rounded-md px-3 font-semibold text-primary text-sm no-underline hover:bg-muted focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
+    className="-me-3 inline-flex min-h-9 shrink-0 items-center first:-ms-3 first:me-0 rounded-md px-3 font-semibold text-primary text-sm no-underline hover:bg-muted focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
   >
     {label}
   </a>
