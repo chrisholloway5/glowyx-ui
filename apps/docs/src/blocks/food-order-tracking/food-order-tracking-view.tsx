@@ -139,10 +139,10 @@ function Rider({
 }) {
   const Heading = `h${level}` as "h2";
   const button = (variant: "default" | "outline") =>
-    buttonVariants({
-      variant,
-      className: "h-auto min-h-11 min-w-0 max-w-full whitespace-normal py-2 wrap-anywhere",
-    });
+    cn(
+      buttonVariants({ variant }),
+      "h-auto min-h-11 min-w-0 max-w-full whitespace-normal py-2 wrap-anywhere",
+    );
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-3 rounded-xl border border-border bg-card p-4 text-card-foreground">
       <div className="flex min-w-0 flex-[1_1_10rem] items-center gap-3">

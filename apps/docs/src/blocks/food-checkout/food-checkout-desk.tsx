@@ -439,7 +439,7 @@ export function FoodCheckoutDesk({
         </p>
         {!onOrder && <p className="m-0 text-muted-foreground text-sm">{labels.sample}</p>}
         {placed.href && (
-          <a href={placed.href} className={buttonVariants({ className: wraps })}>
+          <a href={placed.href} className={cn(buttonVariants(), wraps)}>
             {labels.follow}
           </a>
         )}

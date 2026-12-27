@@ -63,6 +63,22 @@ test("shows both ends of the way at every width", { tag }, async ({ page }) => {
   }
 });
 
+test("breaks long words on the rider's buttons on a narrow phone", { tag }, async ({ page }) => {
+  const labels = { ring: "Mit dem Menschen auf dem Fahrrad telefonieren", write: "Schreiben" };
+  await open(page, 320, 700, {
+    status: { ...status, rider: { ...status.rider, write: "sms:+351210555019" } },
+    labels,
+  });
+  const ring = page.getByRole("link", { name: "Ring Ravi" });
+  await expect(ring).toBeVisible();
+  const { hidden, right } = await ring.evaluate((link) => ({
+    hidden: link.scrollWidth - link.clientWidth,
+    right: link.getBoundingClientRect().right,
+  }));
+  expect(hidden).toBeLessThanOrEqual(0);
+  expect(right).toBeLessThanOrEqual(320);
+});
+
 test("the present part moves softly, and stands still for whoever wants no motion", {
   tag,
 }, async ({ page }) => {
