@@ -141,9 +141,9 @@ export const exceptions: Readonly<
     why: "It is made of 13 components and seven files, each with its link or its button to copy.",
   },
   "/docs/blocks/food-checkout/": {
-    html: 148 * kB,
-    gz: 24 * kB,
-    why: "It is made of 22 components and ten files, each with its link or its button to copy.",
+    html: 151 * kB,
+    gz: 24.3 * kB,
+    why: "It is made of 22 components and ten files, each with its link or its button to copy, and up to 2.4 kB mark what npm doesn't have yet.",
   },
   "/blocks/hero-portfolio/": {
     gz: 24 * kB,
@@ -329,6 +329,20 @@ export const exceptions: Readonly<
   "/blocks/settings-appearance/": {
     script: 352 * kB,
     why: "Cards, colours and switches, and below them three lists and a field for the time zone, with all zones of the world to search in.",
+  },
+  "/blocks/settings-assistant/": {
+    script: 360 * kB,
+    html: 192 * kB,
+    why: "A model to search for and sentences to change in place, each with its small window, 60 kB of script, and nine choices that all stand on the page. Four fifths of its HTML are their class names: gzipped it is as light as others.",
+  },
+  "/blocks/settings-usage/": {
+    script: 350 * kB,
+    why: "What was used each day as a chart with its axes and its table, 73 kB of script, and two sums to type. The question before a new stop comes with the first one.",
+  },
+  "/docs/templates/account-area/": {
+    html: 275 * kB,
+    gz: 28.5 * kB,
+    why: "It has 29 pages, three times as many as others, each with its picture, what it does and the names of its sections.",
   },
   "/docs/blocks/invite-accept/": {
     gz: 24 * kB,
