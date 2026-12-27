@@ -58,7 +58,8 @@ const brushRows: PropDocs<ChartBrushOwnProps> = {
   toLabel: { type: "string", default: '"End"', description: "The name of the second slider." },
   onRangeCommitted: {
     type: "(range: ChartRange) => void",
-    description: "Once a drag is let go of, and after each key: the moment to load finer data.",
+    description:
+      "Once a drag that moved something is let go of, and after each key: the moment to load finer data. Keep the old rows until the new ones are there: an empty chart draws no brush, and the focus goes with it.",
   },
   series: {
     type: "readonly ChartSeries[]",
@@ -136,7 +137,7 @@ export default {
     {
       id: "touch",
       title: "On a touch screen",
-      text: "A sideways drag moves the window, and an up and down one scrolls the page. The ends are 24 px wide, and stand outside a window that has no room for them.",
+      text: "A sideways drag moves the window, and an up and down one scrolls the page. The ends are 24 px wide. Round a narrow window they stand further out, and the 24 px between them move it.",
     },
     {
       id: "gaps",
