@@ -5,7 +5,7 @@ import { useStore } from "../lib/use-store.js";
 
 /**
  * `asking`: the browser's dialog is open. `refused`: somebody closed it, or the system forbids it.
- * `unavailable`: this browser can't share a screen, as on a phone.
+ * `unavailable`: this browser can't share a screen, as on most phones, or the page came without HTTPS.
  */
 export type ScreenShareStatus =
   "idle" | "asking" | "sharing" | "refused" | "unavailable" | "failed";
@@ -13,7 +13,7 @@ export type ScreenShareStatus =
 export interface UseScreenShareOptions {
   /** Asks for the sound as well. Default `false`. */
   audio?: boolean | undefined;
-  /** Called when somebody ends it in the browser's own bar. Not after `stop()`. */
+  /** Called when it ends without `stop()`: in the browser's own bar, or with the window that is shared. */
   onEnd?: (() => void) | undefined;
 }
 
@@ -21,7 +21,7 @@ export interface UseScreenShareReturn {
   status: ScreenShareStatus;
   /** What is shared, for a video's `srcObject` or for a call. `null` when nothing is. */
   stream: MediaStream | null;
-  /** Opens the browser's dialog. Call it in a press. `null` when nothing came of it. */
+  /** Opens the browser's dialog. Call it in a press. `null` when nothing came of it, or after unmounting. */
   start: () => Promise<MediaStream | null>;
   /** Ends it. */
   stop: () => void;
@@ -51,6 +51,7 @@ function createShare() {
   /** Goes up with each start and stop, so that an answer knows whether it is still wanted. */
   let round = 0;
   let unhear = () => {};
+  let isGone = false;
   const listeners = new Set<() => void>();
 
   const set = (status: ScreenShareStatus, stream: MediaStream | null = null) => {
@@ -82,6 +83,8 @@ function createShare() {
   };
 
   const start = () => {
+    // Nobody could see that something is shared, or end it.
+    if (isGone) return Promise.resolve(null);
     if (now.stream) return Promise.resolve(now.stream);
     if (asked) return asked;
     if (!canShare()) return Promise.resolve(null);
@@ -125,6 +128,14 @@ function createShare() {
     },
     start,
     stop,
+    /** Returns what ends it when the component goes. */
+    live() {
+      isGone = false;
+      return () => {
+        isGone = true;
+        stop();
+      };
+    },
   };
 }
 
@@ -142,7 +153,7 @@ export function useScreenShare(options: UseScreenShareOptions = {}): UseScreenSh
   );
 
   useInsertionEffect(() => share.use(options));
-  useEffect(() => share.stop, [share]);
+  useEffect(() => share.live(), [share]);
 
   return {
     status: isAble ? status : "unavailable",

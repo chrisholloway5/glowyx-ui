@@ -238,6 +238,14 @@ describe("useScreenShare", () => {
     expect(stops(screen)).toEqual([1, 1]);
   });
 
+  it("opens no dialog any more once the component is gone", async () => {
+    const { result, unmount } = renderHook(() => useScreenShare(), { wrapper: StrictMode });
+    const { start } = result.current;
+    unmount();
+    expect(await start()).toBe(null);
+    expect(ask).not.toHaveBeenCalled();
+  });
+
   it("opens one dialog for two starts, and gives the stream that is there", async () => {
     const { result } = renderHook(() => useScreenShare());
     const screen = new FakeStream(["video"]);
