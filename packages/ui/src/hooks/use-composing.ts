@@ -36,7 +36,6 @@ export function useComposing<E extends HTMLElement>(ref: RefObject<E | null>): U
     let watcher: MutationObserver | undefined;
     const end = () => {
       watcher?.disconnect();
-      watcher = undefined;
       setComposing(false);
     };
     const begin = (event: Event) => {
