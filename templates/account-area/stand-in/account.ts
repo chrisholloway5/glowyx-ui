@@ -40,8 +40,12 @@ const tell = (
 /** Forgets the links that were sent to an address which isn't wanted any more. */
 function dropLinks(data: Database, person: Person, address: string): void {
   data.errands = data.errands.filter(
-    ({ kind, person: whose, email }) =>
-      !(kind === "confirm" && whose === person.id && isSame(email, address)),
+    ({ kind, person: whose, email, to }) =>
+      whose !== person.id ||
+      !(
+        (kind === "confirm" && isSame(email, address)) ||
+        (kind === "password" && isSame(to ?? email, address))
+      ),
   );
 }
 

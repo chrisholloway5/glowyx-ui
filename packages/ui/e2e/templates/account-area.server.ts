@@ -367,6 +367,20 @@ export function serverTests(): void {
     await expect(visitor.mailTo(`odile@${at}`, "new-password")).rejects.toThrow();
   });
 
+  test("a link that went to an address is dead as soon as somebody takes the address away", async () => {
+    // Whoever reads somebody's old mail asks for a link there, before its owner is done.
+    const address = `yard@${at}`;
+    const odile = await as("owner+proven", "203.0.113.55");
+    const thief = new Visitor("203.0.113.56");
+    await thief.get("askNewPassword", { email: address });
+    const { secret } = await thief.mailTo(address, "new-password");
+    await thief.get("openLink", { kind: "password", secret });
+    await odile.get("removeEmail", { address });
+    expect(await thief.get("openLink", { kind: "password", secret })).toEqual({ dead: "unknown" });
+    const chosen = { password: "nine loose floorboards", signOutOthers: true };
+    expect((await thief.refused("setPassword", chosen)).ok).toBe(false);
+  });
+
   test("a new password doesn't get past the second step, and ends what the old one had begun", async () => {
     const thief = await as("out", "203.0.113.55");
     await thief.get("signIn", signingIn(`odile@${at}`));
