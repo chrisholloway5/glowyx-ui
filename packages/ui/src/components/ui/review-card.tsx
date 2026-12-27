@@ -484,9 +484,9 @@ function Photo({ src, alt }: ReviewCardPhoto) {
   ) : (
     <img
       {...image}
+      loading="lazy"
       src={src}
       alt={alt}
-      loading="lazy"
       decoding="async"
       data-slot="review-card-photo-image"
       className="size-full object-cover"

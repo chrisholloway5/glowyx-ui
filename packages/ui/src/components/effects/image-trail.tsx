@@ -255,5 +255,5 @@ export const ImageTrail = forwardRef<HTMLElement, ImageTrailProps>(function Imag
 
 /** The browser loads it when the section comes near, by itself. */
 function Picture({ src }: { src: string }) {
-  return <img src={src} alt="" loading="lazy" decoding="async" draggable={false} />;
+  return <img loading="lazy" src={src} alt="" decoding="async" draggable={false} />;
 }

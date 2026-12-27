@@ -186,9 +186,9 @@ function SiteIcon({
         (drawn ? (
           <img
             {...image}
+            loading="lazy"
             src={src}
             alt=""
-            loading="lazy"
             decoding="async"
             referrerPolicy="no-referrer"
             draggable={false}

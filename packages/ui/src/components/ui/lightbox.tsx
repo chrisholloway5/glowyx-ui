@@ -1683,9 +1683,9 @@ export const LightboxThumbnails = forwardRef<HTMLDivElement, LightboxThumbnailsP
               >
                 {small && (
                   <img
+                    loading="lazy"
                     src={small}
                     alt=""
-                    loading="lazy"
                     draggable={false}
                     data-slot="lightbox-thumbnail-image"
                     className="absolute inset-0 size-full object-cover"

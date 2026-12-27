@@ -454,7 +454,7 @@ export const GiftOptionsWrap = forwardRef<HTMLElement, GiftOptionsWrapProps>(
         {hasPictures && (
           <ChoiceCardMedia variant="picture" className="aspect-auto h-18">
             {typeof image === "string" ? (
-              <img src={image} alt="" loading="lazy" />
+              <img loading="lazy" src={image} alt="" />
             ) : (
               (image ?? (
                 <span data-slot="gift-options-plain" className="glowyx">

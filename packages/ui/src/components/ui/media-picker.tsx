@@ -814,9 +814,9 @@ function Picture({ asset, className }: { asset: MediaAsset; className?: string |
   return (
     <img
       {...image}
+      loading="lazy"
       src={address}
       alt=""
-      loading="lazy"
       decoding="async"
       draggable={false}
       data-slot="media-picker-image"

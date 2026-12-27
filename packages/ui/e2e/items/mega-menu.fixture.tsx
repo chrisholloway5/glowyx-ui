@@ -69,7 +69,7 @@ const Site = ({ dir, ...props }: Partial<NavigationMenuProps>) => (
                 <MegaMenuFeature
                   href="#course"
                   title="Bake with us"
-                  image={<img src="/oven.png" alt="" loading="lazy" />}
+                  image={<img loading="lazy" src="/oven.png" alt="" />}
                 />
                 <MegaMenuFooter>
                   <a href="#all">See all</a>

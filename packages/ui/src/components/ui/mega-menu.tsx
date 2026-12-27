@@ -342,7 +342,10 @@ export const MegaMenuLink = forwardRef<HTMLAnchorElement, MegaMenuLinkProps>(fun
 });
 
 export interface MegaMenuFeatureOwnProps {
-  /** A picture above the text, for the eye only. It is cut to fill its place. Give it `loading="lazy"`. */
+  /**
+   * A picture above the text, for the eye only. It is cut to fill its place. Give it `loading="lazy"`,
+   * and with React 18 write that before `src`.
+   */
   image?: ReactNode | undefined;
   /** How many columns wide it is. Default 1. */
   span?: 1 | 2 | 3 | undefined;
