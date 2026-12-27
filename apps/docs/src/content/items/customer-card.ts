@@ -7,6 +7,11 @@ import type { Item } from "../item.ts";
 import { renderNote } from "../shared/parts.ts";
 import type { PropDocs } from "../types.ts";
 
+const ofElement = (element: string) => ({
+  ...renderNote("div"),
+  text: `Also takes any attribute of its ${element}. More on render in`,
+});
+
 const cardProps: PropDocs<CustomerCardOwnProps> = {
   name: {
     type: "string",
@@ -110,9 +115,9 @@ export default {
     },
   ],
   props: [
-    { component: "CustomerCard", rows: cardProps, inherits: renderNote("article") },
-    { component: "CustomerCardFacts", rows: factsProps, inherits: renderNote("dl") },
-    { component: "CustomerCardSection", rows: sectionProps, inherits: renderNote("section") },
+    { component: "CustomerCard", rows: cardProps, inherits: ofElement("article") },
+    { component: "CustomerCardFacts", rows: factsProps, inherits: ofElement("dl") },
+    { component: "CustomerCardSection", rows: sectionProps, inherits: ofElement("section") },
   ],
   variants: { axes: { size: ["sm", "md"], tone: ["warning", "info", "error"] } },
   accessibility:

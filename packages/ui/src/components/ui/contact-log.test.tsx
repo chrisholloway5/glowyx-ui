@@ -144,7 +144,9 @@ describe("ContactLog", () => {
     expect(onSave).toHaveBeenLastCalledWith(
       expect.objectContaining({ outcome: "reached", minutes: 12 }),
     );
-    await waitFor(() => expect(screen.getByRole("checkbox", { name: "Reached" })).not.toBeChecked());
+    await waitFor(() =>
+      expect(screen.getByRole("checkbox", { name: "Reached" })).not.toBeChecked(),
+    );
     await userEvent.click(screen.getByRole("checkbox", { name: "Reached" }));
     await userEvent.click(radio("Visit"));
     expect(screen.queryByRole("checkbox", { name: "Reached" })).toBeNull();
@@ -317,7 +319,7 @@ describe("ContactLog", () => {
 
   it("keeps the app's handlers, class, name and ref", () => {
     const onFocus = vi.fn();
-    const ref = createRef<HTMLFormElement>();
+    const ref = createRef<never>();
     const { container } = render(
       log({ onFocus, ref, className: "opacity-50", "aria-label": "Mine" }),
     );

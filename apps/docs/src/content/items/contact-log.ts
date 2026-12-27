@@ -1,6 +1,5 @@
 import type { ContactLogOwnProps } from "glowyx-ui";
 import type { Item } from "../item.ts";
-import { renderNote } from "../shared/parts.ts";
 import type { PropDocs } from "../types.ts";
 
 const ownProps: PropDocs<ContactLogOwnProps> = {
@@ -80,7 +79,7 @@ export default {
       text: "A draft holds names and notes about a customer. Give each customer a `draftKey` of their own, and clear drafts with `clearDraft` when somebody signs out.",
     },
   ],
-  props: [{ component: "ContactLog", rows: ownProps, inherits: renderNote("form") }],
+  props: [{ component: "ContactLog", rows: ownProps }],
   variants: { axes: { size: ["sm", "md", "lg"] } },
   keyboard: [
     { keys: "Ctrl or Cmd + Enter", action: "Saves, from any field." },

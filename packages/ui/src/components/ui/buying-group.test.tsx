@@ -249,7 +249,7 @@ describe("BuyingGroup", () => {
   });
 
   it("merges className last and forwards ref", () => {
-    const ref = createRef<HTMLElement>();
+    const ref = createRef<never>();
     const { container } = render(group({ ref, className: "opacity-50" }));
     expect(ref.current).toBe(container.firstElementChild);
     expect(container.firstElementChild).toHaveClass("opacity-50");
