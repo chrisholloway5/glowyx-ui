@@ -40,7 +40,7 @@ const ownProps: PropDocs<ErrorDetailsOwnProps> = {
     description: "Runs when they open or close. `details.cancel()` leaves them as they were.",
   },
   size: { type: '"sm" | "md"', default: '"md"', description: "The height of the buttons." },
-  locale: { type: "string", description: "The language of the time." },
+  locale: { type: "Intl.LocalesArgument", description: "The language of the time." },
   timeZone: {
     type: "string",
     description: 'The zone of the time, such as "UTC". Default: the reader\'s.',

@@ -3,12 +3,12 @@
 import { cn } from "cn";
 import { ChevronDownIcon, ChevronUpIcon, DownloadIcon, PauseIcon, PlayIcon } from "lucide-react";
 import { createContext, forwardRef, type HTMLAttributes, useContext } from "react";
-import { Button } from "../components/ui/button.js";
-import { ChoiceChip, ChoiceChips } from "../components/ui/choice-chips.js";
-import { Input } from "../components/ui/input.js";
-import type { LogEntry, LogLevel } from "./log-viewer-data.js";
-import { lineText } from "./log-viewer-line.js";
-import { downloadText } from "./table-file.js";
+import type { LogEntry, LogLevel } from "../../lib/log-viewer-data.js";
+import { lineText } from "../../lib/log-viewer-line.js";
+import { downloadText } from "../../lib/table-file.js";
+import { Button } from "./button.js";
+import { ChoiceChip, ChoiceChips } from "./choice-chips.js";
+import { Input } from "./input.js";
 
 /*
  * The toolbar of a Log Viewer: search with steps from hit to hit, levels, wrapping, pausing and the

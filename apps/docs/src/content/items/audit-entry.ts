@@ -17,7 +17,7 @@ const ownProps: PropDocs<AuditEntryOwnProps> = {
     description: "Compact leaves out from where, by which app and the raw record.",
   },
   headingLevel: { type: "1 | 2 | 3 | 4 | 5 | 6", default: "3", description: "Of the action." },
-  locale: { type: "string", description: "The language of the time." },
+  locale: { type: "Intl.LocalesArgument", description: "The language of the time." },
   timeZone: {
     type: "string",
     default: '"UTC"',

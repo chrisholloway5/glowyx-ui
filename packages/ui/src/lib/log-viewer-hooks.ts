@@ -1,5 +1,3 @@
-"use client";
-
 import {
   type KeyboardEvent,
   type RefObject,
@@ -10,10 +8,10 @@ import {
   useState,
   type WheelEvent,
 } from "react";
+import type { LogToolbarLabels } from "../components/ui/log-viewer-toolbar.js";
 import { useStableCallback } from "../hooks/use-stable-callback.js";
 import { type LogEntry, type LogLevel, parseLogLine } from "./log-viewer-data.js";
 import { lineText } from "./log-viewer-line.js";
-import type { LogToolbarLabels } from "./log-viewer-toolbar.js";
 
 /*
  * What a Log Viewer does besides drawing: its words, following the end and saying new errors.

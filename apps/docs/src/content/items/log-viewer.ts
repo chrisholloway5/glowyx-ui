@@ -55,7 +55,7 @@ const ownProps: PropDocs<LogViewerOwnProps> = {
     type: "(entry: LogEntry) => ReactNode",
     description: "Adds a Details button to each line.",
   },
-  locale: { type: "string", description: "The language of times and counts." },
+  locale: { type: "Intl.LocalesArgument", description: "The language of times and counts." },
   timeZone: { type: "string", description: "The zone of the times. Default: the reader's." },
   labels: { type: "Partial<LogViewerLabels>", description: "Its words, for another language." },
   children: { type: "ReactNode", description: "A LogToolbar, or your own, above the log." },
@@ -69,6 +69,7 @@ export default {
   category: "data-display",
   keywords: ["logs", "live tail", "console output", "ansi", "server log", "log search"],
   imports: ["LogViewer", "LogToolbar", "useLogBuffer"],
+  clientUsage: true,
   usage:
     'export function ServerLog() {\n  const { lines, dropped } = useLogBuffer();\n\n  return (\n    <LogViewer label="Server log" lines={lines} dropped={dropped} live>\n      <LogToolbar />\n    </LogViewer>\n  );\n}',
   examples: ["log-viewer-live", "log-viewer-finished", "log-viewer-search", "log-viewer-details"],

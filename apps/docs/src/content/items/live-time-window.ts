@@ -33,7 +33,10 @@ const ownProps: PropDocs<LiveTimeWindowOwnProps> = {
     description: "How much the buttons stand out.",
   },
   disabled: { type: "boolean", default: "false", description: "Takes it out of use." },
-  locale: { type: "string", description: "The language of the times and of typed lengths." },
+  locale: {
+    type: "Intl.LocalesArgument",
+    description: "The language of the times and of typed lengths.",
+  },
   timeZone: {
     type: "string",
     description: "The zone of the times and of what is typed. Default: the visitor's.",

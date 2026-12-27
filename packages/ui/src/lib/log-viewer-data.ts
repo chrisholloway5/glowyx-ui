@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useState } from "react";
 
 export type LogLevel = "debug" | "info" | "warn" | "error";

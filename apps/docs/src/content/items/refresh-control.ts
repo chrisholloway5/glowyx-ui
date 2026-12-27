@@ -52,7 +52,7 @@ const ownProps: PropDocs<RefreshControlOwnProps> = {
     default: "false",
     description: "Takes it out of use, and stops the rhythm.",
   },
-  locale: { type: "string", description: "The language of the times." },
+  locale: { type: "Intl.LocalesArgument", description: "The language of the times." },
   now: {
     type: "string | number | Date",
     description: "The time on the server, so that its HTML says the age already.",

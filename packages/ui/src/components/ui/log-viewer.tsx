@@ -29,8 +29,8 @@ import {
   useSelecting,
 } from "../../lib/log-viewer-hooks.js";
 import { type LineWords, LogLine, lineText } from "../../lib/log-viewer-line.js";
-import { LogViewerContext, type LogViewerState, logLevels } from "../../lib/log-viewer-toolbar.js";
 import { Button } from "./button.js";
+import { LogViewerContext, type LogViewerState, logLevels } from "./log-viewer-toolbar.js";
 
 /** Up to here every line stays in the page, so that the browser's own search finds it. */
 const FEW = 500;

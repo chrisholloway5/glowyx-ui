@@ -1,5 +1,3 @@
-"use client";
-
 import { cn } from "cn";
 import type { ReactNode } from "react";
 import type { LogEntry, LogLevel } from "./log-viewer-data.js";

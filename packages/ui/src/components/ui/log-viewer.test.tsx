@@ -5,8 +5,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { passTime } from "../../../test/pass-time.js";
 import { type LogEntry, parseLogLine, useLogBuffer } from "../../lib/log-viewer-data.js";
-import { LogToolbar } from "../../lib/log-viewer-toolbar.js";
 import { LogViewer } from "./log-viewer.js";
+import { LogToolbar } from "./log-viewer-toolbar.js";
 
 const entry = (id: number, text: string, level: LogEntry["level"] = "info"): LogEntry => ({
   id: String(id),
