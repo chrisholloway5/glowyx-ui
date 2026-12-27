@@ -360,7 +360,7 @@ export function OrderConfirmation({
                       // That the day is still to come is said here already.
                       allowPast
                       labels={labels.calendar}
-                      className="h-auto min-h-10 max-w-full whitespace-normal py-1.5 @max-md/section:w-full @max-[14rem]/section:px-3 @max-[14rem]/section:[&_svg]:hidden"
+                      className="h-auto min-h-10 max-w-full whitespace-normal py-1.5 @max-md/section:w-full @max-[14rem]/section:px-2 @max-[14rem]/section:[&_svg]:hidden"
                     />
                   )}
                 </div>

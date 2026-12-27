@@ -444,7 +444,7 @@ function OrderListCard({
       cancelled={order.status === "cancelled"}
       headingLevel={level}
       // With large text on a small phone its edges take less, so that words stay whole.
-      className="@max-[14rem]/section:[--glowyx-order-card-pad:--spacing(2)]"
+      className="@max-[14rem]/section:[--glowyx-order-card-pad:--spacing(1.5)]"
       labels={{
         order: labels.order,
         name: labels.card,
