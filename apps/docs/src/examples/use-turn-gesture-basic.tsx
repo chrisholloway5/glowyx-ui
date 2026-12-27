@@ -21,7 +21,7 @@ export default function UseTurnGestureBasic() {
       <div
         {...turnProps}
         role="img"
-        aria-label={`A plan, turned by ${Math.round(angle) % 360} degrees`}
+        aria-label="A plan"
         className="grid size-40 cursor-grab place-items-center rounded-full border border-border bg-muted active:cursor-grabbing"
       >
         <div
@@ -31,6 +31,9 @@ export default function UseTurnGestureBasic() {
           Plan
         </div>
       </div>
+      <p role="status" className="text-muted-foreground text-sm tabular-nums">
+        Turned by {Math.round(angle) % 360}°
+      </p>
       <div className="flex gap-2">
         <Button variant="outline" size="sm" onClick={() => setAngle(angle - 15)}>
           15° left

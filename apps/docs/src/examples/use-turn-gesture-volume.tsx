@@ -47,7 +47,7 @@ export default function UseTurnGestureVolume() {
           className="absolute inset-0"
           style={{ rotate: `${volume * 2.7 - 135}deg` }}
         >
-          <span className="absolute inset-x-0 top-2 mx-auto h-5 w-1 rounded-full bg-primary" />
+          <span className="absolute inset-x-0 top-2 mx-auto h-5 w-1 rounded-full bg-primary forced-colors:bg-[Highlight]" />
         </span>
       </div>
       <p aria-hidden="true" className="font-medium tabular-nums">

@@ -46,10 +46,13 @@ export default {
       from.current = angle;
     },
     onTurn: ({ turned }) => setAngle(from.current + turned),
+    onEnd: ({ canceled }) => {
+      if (canceled) setAngle(from.current);
+    },
   });
 
   return (
-    <div {...turnProps}>
+    <div {...turnProps} className="w-fit">
       <img src={src} alt="" style={{ rotate: \`\${angle}deg\` }} />
     </div>
   );
@@ -70,6 +73,11 @@ export default {
       id: "from",
       title: "Count from the value at the press",
       text: "Keep the value in `onStart` and add `turned` to it, so that nothing jumps when somebody takes hold. `angle` alone is for a clock hand that points at the finger.",
+    },
+    {
+      id: "middle",
+      title: "The middle",
+      text: "It turns about the middle of the element that has `turnProps`, so let that one be no wider than what is turned: `w-fit` in the code above.",
     },
     {
       id: "limits",
