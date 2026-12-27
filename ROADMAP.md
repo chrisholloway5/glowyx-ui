@@ -311,7 +311,7 @@ Finished too, beside these pieces:
 | [From 2,000 to 6,000 React components](#from-2000-to-6000-react-components) | 0.4.0 | 5 of 12 |
 | [Icons: from 1,245 to 30,000](#icons-from-1245-to-30000) | 0.4.0 | 8 of 11 |
 | [The Figma kit](#the-figma-kit) | 0.3.1 | 8 of 10 |
-| [The rich text editor](#the-rich-text-editor) | 0.4.0 | 1 of 5 |
+| [The rich text editor](#the-rich-text-editor) | 0.3.1 | 5 of 5 |
 
 <!-- /sync:begun -->
 
@@ -400,13 +400,13 @@ This needs no version.
 
 ### The rich text editor
 
-For 0.4.0. It is on [a branch](https://github.com/chrisholloway5/glowyx-ui/tree/w-t1-014-rich-text-editor).
+For 0.3.1. It is finished and waits for that version to come out.
 
 - [x] A first version with its docs, and with tests that pass in Chrome's engine.
-- [ ] Bringing it up to date with what has changed since.
-- [ ] A way to install it without making the library heavier for everybody, because it needs seven more packages.
-- [ ] Tests in Firefox and in the engine of Safari.
-- [ ] A review: nobody but its builder has looked at it.
+- [x] Bringing it up to date with what has changed since.
+- [x] A way to install it without making the library heavier for everybody, because it needs seven more packages: it has an address of its own, `glowyx-ui/rich-text-editor`.
+- [x] Tests in Firefox and in the engine of Safari.
+- [x] A review by somebody who didn't build it.
 
 ### Faults that we know
 
@@ -715,7 +715,7 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 
 - [ ] The points above are done or moved, and all pieces have had their second look.
 - [ ] Each of the eight templates tried from its first command to a running website.
-- [ ] The rich text editor doesn't make an app heavier that doesn't use it.
+- [x] The rich text editor doesn't make an app heavier that doesn't use it.
 - [ ] The docs weighed again: one website can hold 1 GB.
 - [ ] A last run of the Figma kit, the changelog, every check green, and npm.
 
