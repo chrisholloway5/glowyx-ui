@@ -225,6 +225,24 @@ test(
   },
 );
 
+test("draws a line at the columns that stay, on the side where the others go under them", async ({
+  page,
+}) => {
+  await open(page);
+  /** The border at its end, and the line that lies over the column before it. */
+  const lines = (place: string) =>
+    cell(page, "Sheet", place).evaluate((cell) => {
+      const { borderInlineEndWidth, boxShadow } = getComputedStyle(cell);
+      return [borderInlineEndWidth, boxShadow === "none"];
+    });
+  expect(await lines("1:0")).toEqual(["1px", true]);
+  const [, isPlain] = await lines("1:59");
+  expect(isPlain).toBe(false);
+  await page.emulateMedia({ forcedColors: "active" });
+  const start = cell(page, "Sheet", "1:59");
+  await expect(start).toHaveCSS("border-inline-start-width", "1px");
+});
+
 test("keeps what is said of a cell inside the box, above it where there is no room below", async ({
   page,
 }) => {
