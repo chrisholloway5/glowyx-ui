@@ -163,6 +163,9 @@ export const labels = {
     failed: "That didn't work. Please try again: nothing is asked for twice.",
   },
   restored: "What you entered before is filled in again.",
+  /** In its place, when a request was sent before and no answer came. */
+  unsure:
+    "We don't know whether your request has reached us. Please send it once more: it is not registered twice.",
 
   picker: {
     title: "What was in the order",

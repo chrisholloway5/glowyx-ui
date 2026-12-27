@@ -15,10 +15,10 @@ export default {
     },
     {
       text: "`onSend` registers the return and gives back its `number`, with the `label`, a `code` and the last day in `sendBy`. All that it gets comes from a browser: look up the prices and the days again. When your sum is another one, give back `{ error, refund }` and register nothing: the page shows it, and people send it once more. Without `onSend` nothing is registered, and the page says so at its end.",
-      code: 'async function registerReturn(request) {\n  const refund = await refundOf(request);\n  // A gift comes without a sum, since the page shows none.\n  if (request.refund !== null && refund !== request.refund) return { error: "", refund };\n  const { number, code } = await register(request);\n  return { number, code, label: { href: labelOf(number) }, sendBy: "2026-01-26" };\n}',
+      code: 'async function registerReturn(request) {\n  // An answer may have been lost: then it is here already.\n  const known = await returnWithId(request.id);\n  if (known) return known;\n  const refund = await refundOf(request);\n  // A gift comes without a sum, since the page shows none.\n  if (request.refund !== null && refund !== request.refund) return { error: "", refund };\n  const { number, code } = await register(request);\n  return { number, code, label: { href: labelOf(number) }, sendBy: "2026-01-26" };\n}',
     },
     {
-      text: "Keep the `id` of the request, and register no second one with the same. It stays the same when an answer was lost, also after a reload, and is a new one after a refusal or a change.",
+      text: "Keep the `id` of the request, and look for it before anything else: when it is there, an answer was lost, so give back what you gave then. The page sends the very same request once more, also after a reload. After a refusal or a change it has a new `id`. When something was changed after a lost answer, `replaces` names the requests in place of which it was made: end those that you have.",
     },
     {
       text: "The last day stands in `returnBy` of the order, or of a line where it is another one. What is over stays in the list with its date, and what is broken or wrong leads to `problem`, where the days don't count. `reasonRequired` is off, for in many countries nobody has to say why.",
@@ -34,7 +34,7 @@ export default {
     },
     {
       text: "With `isGift` the page shows no price. It offers credit and an exchange before the money, and says that the money goes to the one who paid. Write to them only then. What was sent can be read by everybody, so leave the prices and the card out on your server.",
-      code: 'const gift = {\n  ...order,\n  isGift: true,\n  lines: order.lines.map((line) => ({ ...line, price: "0", total: "0" })),\n  returns: order.returns?.map(({ refund, ...rest }) => rest),\n  amounts: { goods: "0", shipping: "0", total: "0", taxes: [] },\n  payment: { ...order.payment, last4: undefined },\n};\n\nreturn <ReturnRequest order={gift} />;',
+      code: 'const gift = {\n  ...order,\n  isGift: true,\n  lines: order.lines.map(({ was, ...line }) => ({ ...line, price: "0", total: "0" })),\n  returns: order.returns?.map(({ refund, ...rest }) => rest),\n  amounts: { goods: "0", shipping: "0", total: "0", taxes: [] },\n  payment: { ...order.payment, last4: undefined },\n};\n\nreturn <ReturnRequest order={gift} />;',
     },
     {
       text: "What was entered is kept in the browser until the tab is closed, so that a reload loses nothing. `keepAs` is the start of its name, and `null` keeps nothing.",

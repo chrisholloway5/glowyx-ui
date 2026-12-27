@@ -69,6 +69,11 @@ export interface ReturnRequestValues {
   way: string;
   /** What the page said that it comes to. Null for a gift, whose price isn't shown. */
   refund: string | null;
+  /**
+   * The ids of requests whose answer was lost, and in place of which this one was made. Should one of them have
+   * been registered after all, this one takes its place.
+   */
+  replaces?: readonly string[] | undefined;
 }
 
 export type ReturnRequestAnswer =
@@ -108,6 +113,8 @@ interface Props extends ReturnRequestStepsProps {
   order: ReturnableOrder;
   /** The order's own page. */
   back: string | null;
+  /** Why nothing of the order can go back. It stands here in place of the steps. */
+  closed: ReactNode;
   now: InstantLike;
   timeZone: TimeZoneId;
   locale: string;
@@ -129,8 +136,10 @@ interface Entered {
   /** What each line is exchanged for, by its id. */
   sizes: Readonly<Record<string, string>>;
   way: string | null;
-  /** Of a request that was sent and got no answer. */
-  id: string | null;
+  /** The request as it was sent, for as long as nobody knows whether it was registered. */
+  sent: ReturnRequestValues | null;
+  /** The ids of those that were changed before anybody knew. */
+  lost: readonly string[];
 }
 
 const nothing: Entered = {
@@ -139,13 +148,20 @@ const nothing: Entered = {
   outcome: null,
   sizes: {},
   way: null,
-  id: null,
+  sent: null,
+  lost: [],
 };
+
+/** `randomUUID` is missing on a page without https. */
+const newId = () =>
+  globalThis.crypto?.randomUUID?.() ??
+  `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 
 /** Four steps from the goods to the label. What was entered survives a reload and the way back. */
 export function ReturnRequestSteps({
   order,
   back,
+  closed,
   onSend,
   reasons = ourReasons,
   reasonRequired = false,
@@ -167,7 +183,18 @@ export function ReturnRequestSteps({
   const [isRestored, setRestored] = useState(false);
   const [done, setDone] = useState<{ answer: ReturnRequestAnswer | null; sum: string | null }>();
   const [corrected, setCorrected] = useState<string>();
+  const { sent } = entered;
   const change = (next: Partial<Entered>) => setEntered((last) => ({ ...last, ...next }));
+  /** Another choice makes another request of it, and what the server said was about the one before. */
+  const choose = (next: Partial<Entered>) => {
+    setCorrected(undefined);
+    setEntered(({ sent, lost, ...last }) => ({
+      ...last,
+      ...next,
+      sent: null,
+      lost: sent ? [...lost, sent.id] : lost,
+    }));
+  };
 
   const draft = useDraft<Entered>({
     key: keepAs === null || done ? undefined : `${keepAs}-${number}`,
@@ -206,17 +233,20 @@ export function ReturnRequestSteps({
     };
   });
   const lineOf = (id: string) => lines.find((line) => line.id === id);
-  // What was kept may name something that can't go back any more.
-  const picks = entered.goods.filter(({ id, quantity }) => {
-    const item = items.find((one) => one.id === id);
-    return item && !item.blocked && quantity > 0 && quantity <= (item.returnable ?? 0);
+  // What was kept may name something that can't go back any more, or more of it than is left. But a request that
+  // waits for its answer stays as it was: it may be the reason why nothing is left.
+  const picks = entered.goods.flatMap((pick) => {
+    const item = items.find((one) => one.id === pick.id);
+    if (!item || sent) return item ? [pick] : [];
+    const quantity = Math.min(pick.quantity, item.returnable ?? 0);
+    return item.blocked || quantity <= 0 ? [] : [{ ...pick, quantity }];
   });
   const swaps = picks.filter(({ id }) => lineOf(id)?.exchanges?.some(({ soldOut }) => !soldOut));
   const { outcome } = entered;
   const instead = (id: string) => {
     const size = entered.sizes[id];
     if (outcome !== "exchange" || !size || size === none) return undefined;
-    return lineOf(id)?.exchanges?.find(({ value, soldOut }) => value === size && !soldOut);
+    return lineOf(id)?.exchanges?.find((one) => one.value === size && (sent || !one.soldOut));
   };
   const isOpen = (id: string) =>
     outcome === "exchange" && !entered.sizes[id] && swaps.some((swap) => swap.id === id);
@@ -229,10 +259,10 @@ export function ReturnRequestSteps({
   const isFree = picks.length > 0 && picks.every(({ reason }) => isFault(reason));
   const sums = refundFor(order, paidBack, {
     fee: isFree ? "0" : (way?.price ?? "0"),
-    deliveryBack: deliveryBack && outcome !== "exchange",
+    deliveryBack,
   });
   const ofAll = refundFor(order, picks, { fee: "0", deliveryBack });
-  const total = corrected ?? sums.total;
+  const total = corrected ?? sent?.refund ?? sums.total;
 
   const { by, card } = labels.want;
   const paidWith = payment.last4 && !isGift ? card(payment.last4) : by[payment.kind];
@@ -255,35 +285,39 @@ export function ReturnRequestSteps({
   };
 
   const send = async () => {
-    // Something may have been changed on the way back that an earlier step has to know.
-    for (const step of stepNames) {
-      const fault = faultOf(step);
-      if (fault) return { [step]: { "": fault } };
+    let request = sent;
+    if (!request) {
+      // Something may have been changed on the way back that an earlier step has to know.
+      for (const step of stepNames) {
+        const fault = faultOf(step);
+        if (fault) return { [step]: { "": fault } };
+      }
+      if (!outcome || !way) return undefined;
+      request = {
+        id: newId(),
+        number,
+        outcome,
+        way: way.value,
+        refund: isGift ? null : total,
+        lines: picks.map(({ id, quantity, reason, note }) => ({
+          lineId: id,
+          quantity,
+          reason,
+          note,
+          exchangeFor: instead(id)?.value,
+        })),
+        ...(entered.lost.length > 0 && { replaces: entered.lost }),
+      };
     }
-    if (!outcome || !way) return undefined;
     if (!onSend) {
       setDone({ answer: null, sum: null });
       return undefined;
     }
-    const id = entered.id ?? crypto.randomUUID();
     // Kept before it is sent: a lost answer and a reload must not make a second return of it.
-    change({ id });
-    const answer = await onSend({
-      id,
-      number,
-      outcome,
-      way: way.value,
-      refund: isGift ? null : total,
-      lines: picks.map(({ id, quantity, reason, note }) => ({
-        lineId: id,
-        quantity,
-        reason,
-        note,
-        exchangeFor: instead(id)?.value,
-      })),
-    });
+    change({ sent: request });
+    const answer = await onSend(request);
     if ("error" in answer) {
-      change({ id: null });
+      change({ sent: null });
       // The sum of a gift is the business of the one who paid, so it isn't said here.
       if (answer.refund === undefined || isGift) return answer.error || labels.summary.refused;
       setCorrected(answer.refund);
@@ -293,6 +327,9 @@ export function ReturnRequestSteps({
     setDone({ answer, sum: isGift || Number(total) === 0 ? null : money(total) });
     return undefined;
   };
+
+  // Not before a lost answer is there, and not in place of the number of a return.
+  if (closed && !sent && !done) return closed;
 
   const level = Math.min(headingLevel + 1, 6) as 2;
   const nameOf = (value: ReturnOutcome) => {
@@ -317,13 +354,18 @@ export function ReturnRequestSteps({
       aria-label={labels.summary.title}
     >
       <OrderSummaryHeader headingLevel={level} />
-      <OrderSummaryRows>
-        <OrderSummaryRow label={labels.summary.goods} value={sums.goods} />
-        {sums.delivery && <OrderSummaryRow label={labels.summary.delivery} value={sums.delivery} />}
-        {sums.fee && (
-          <OrderSummaryRow tone="discount" label={labels.summary.fee} value={sums.fee} />
-        )}
-      </OrderSummaryRows>
+      {/* When the server has another sum, these wouldn't come to it. */}
+      {Number(total) === Number(sums.total) && (
+        <OrderSummaryRows>
+          <OrderSummaryRow label={labels.summary.goods} value={sums.goods} />
+          {sums.delivery && (
+            <OrderSummaryRow label={labels.summary.delivery} value={sums.delivery} />
+          )}
+          {sums.fee && (
+            <OrderSummaryRow tone="discount" label={labels.summary.fee} value={sums.fee} />
+          )}
+        </OrderSummaryRows>
+      )}
       <OrderSummaryTotal
         label={outcome === "credit" ? labels.summary.credit : labels.summary.total}
       />
@@ -351,7 +393,7 @@ export function ReturnRequestSteps({
         <WizardProgress size="sm" />
         {isRestored && (
           <InlineMessage tone="info" live="polite">
-            {labels.restored}
+            {sent ? labels.unsure : labels.restored}
           </InlineMessage>
         )}
         <WizardStep value="goods" validate={() => faultOf("goods")}>
@@ -364,10 +406,7 @@ export function ReturnRequestSteps({
               reason,
               note,
             }))}
-            onValueChange={(goods) => {
-              setCorrected(undefined);
-              change({ goods, id: null });
-            }}
+            onValueChange={(goods) => choose({ goods })}
             reasons={reasons}
             reasonRequired={reasonRequired}
             name="lines"
@@ -404,10 +443,7 @@ export function ReturnRequestSteps({
             name="outcome"
             aria-label={labels.steps.want}
             value={outcome ?? ""}
-            onValueChange={(value) => {
-              setCorrected(undefined);
-              change({ outcome: value as ReturnOutcome, id: null });
-            }}
+            onValueChange={(value) => choose({ outcome: value as ReturnOutcome })}
             className="grid grid-cols-1 gap-3"
           >
             {outcomes.map((value) => (
@@ -430,12 +466,7 @@ export function ReturnRequestSteps({
                     <FieldLabel>{labels.want.size(line?.name ?? "")}</FieldLabel>
                     <NativeSelect
                       value={entered.sizes[id] ?? ""}
-                      onValueChange={(size) =>
-                        change({
-                          sizes: { ...entered.sizes, [id]: size },
-                          id: null,
-                        })
-                      }
+                      onValueChange={(size) => choose({ sizes: { ...entered.sizes, [id]: size } })}
                       className="w-full max-w-sm"
                     >
                       <option value="" disabled>
@@ -462,10 +493,7 @@ export function ReturnRequestSteps({
             name="way"
             aria-label={labels.way.legend}
             value={entered.way ?? ""}
-            onValueChange={(value) => {
-              setCorrected(undefined);
-              change({ way: String(value), id: null });
-            }}
+            onValueChange={(value) => choose({ way: String(value) })}
             className="grid grid-cols-1 gap-3"
           >
             {ways.map((one) => (

@@ -29,6 +29,7 @@ afterEach(() => {
   cleanup();
   vi.useRealTimers();
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 testSectionContract(ReturnRequest, {
@@ -299,6 +300,188 @@ it("keeps its id for a second try after a lost answer, so that one return is reg
   expect(ids[1]).toBe(ids[0]);
   // That one was refused for good, so the next is a new one.
   expect(ids[2]).not.toBe(ids[0]);
+});
+
+/** The order as the server has it once the lost request has reached it. */
+const withReturn = (lines: { lineId: string; quantity: number }[]): ReturnableOrder => ({
+  ...order,
+  returns: [
+    ...(order.returns ?? []),
+    { id: "R-2", lines, status: "requested", reason: "", requestedAt: "2026-01-12T14:06:00+01:00" },
+  ],
+});
+const lose = () => vi.fn(async (_: ReturnRequestValues) => Promise.reject(new Error("offline")));
+const answers = () =>
+  vi.fn(async (_: ReturnRequestValues): Promise<ReturnRequestAnswer> => ({ number: "R-2" }));
+/** What a reload leaves of the page: the store of the tab. */
+const reload = async () => {
+  await act(() => new Promise((resolve) => setTimeout(resolve, 250)));
+  cleanup();
+  history.replaceState(null, "", `/return-${page}-again`);
+};
+
+it("sends the very same request after a lost answer and a reload, also when the order knows of it", async () => {
+  const user = userEvent.setup();
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  const onSend = lose();
+  show({ onSend });
+  await goThrough(user);
+  await user.click(button("Send the request"));
+  await screen.findAllByText(labels.wizard.failed);
+  await reload();
+  const again = answers();
+  show({ order: withReturn([{ lineId: "line-1", quantity: 1 }]), onSend: again });
+  expect(await screen.findByText(labels.unsure)).toBeTruthy();
+  await heading(labels.steps.check);
+  expect(wordsOf(document.body)).toContain("Rain coat");
+  expect(document.querySelector("[data-slot=return-request-summary]")?.textContent).toContain(
+    "€129.00",
+  );
+  await user.click(button("Send the request"));
+  await heading(labels.done.title);
+  expect(again.mock.calls).toEqual(onSend.mock.calls);
+});
+
+it("asks for the lost answer also when nothing else of the order is left", async () => {
+  const user = userEvent.setup();
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  show({ onSend: lose() });
+  await goThrough(user);
+  await user.click(button("Send the request"));
+  await screen.findAllByText(labels.wizard.failed);
+  await reload();
+  show({ order: { ...order, status: "returned" }, onSend: answers() });
+  expect(await screen.findByText(labels.unsure)).toBeTruthy();
+  await user.click(button("Send the request"));
+  await heading(labels.done.title);
+  expect(wordsOf(document.body)).toContain("R-2");
+});
+
+it("keeps the number and the code on the page when the order comes anew behind them", async () => {
+  const user = userEvent.setup();
+  const { rerender } = render(<ReturnRequest now={data.now} onSend={answers()} />);
+  await goThrough(user);
+  await user.click(button("Send the request"));
+  await heading(labels.done.title);
+  rerender(
+    <ReturnRequest
+      now={data.now}
+      onSend={answers()}
+      order={withReturn(order.lines.map(({ id, quantity }) => ({ lineId: id, quantity })))}
+    />,
+  );
+  expect(screen.getByRole("heading", { name: labels.done.title })).toBeTruthy();
+  expect(wordsOf(document.body)).toContain("R-2");
+  expect(screen.queryByRole("heading", { name: labels.closed })).toBeNull();
+});
+
+it("says which request a changed one stands for, when nobody knows whether that one arrived", async () => {
+  const user = userEvent.setup();
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  const onSend = answers().mockRejectedValueOnce(new Error("offline"));
+  show({ onSend });
+  await goThrough(user);
+  await user.click(button("Send the request"));
+  await screen.findAllByText(labels.wizard.failed);
+  await user.click(button("Back"));
+  await heading(labels.steps.way);
+  await user.click(screen.getByRole("radio", { name: /parcel shop/ }));
+  await user.click(button("Continue"));
+  await heading(labels.steps.check);
+  await user.click(button("Send the request"));
+  await heading(labels.done.title);
+  const [lost, changed] = onSend.mock.calls.map(([request]) => request);
+  expect(lost?.replaces).toBeUndefined();
+  expect(changed?.id).not.toBe(lost?.id);
+  expect(changed).toMatchObject({ way: "point", replaces: [lost?.id] });
+});
+
+it("can be sent from a page without https, which has no randomUUID", async () => {
+  const user = userEvent.setup();
+  vi.stubGlobal("crypto", {});
+  const onSend = answers();
+  show({ onSend });
+  await goThrough(user);
+  await user.click(button("Send the request"));
+  await heading(labels.done.title);
+  expect(onSend.mock.lastCall?.[0].id).toMatch(/\w{8}/);
+});
+
+it("takes as many as are left when fewer can go back than were kept", async () => {
+  const user = userEvent.setup();
+  const three = {
+    ...order,
+    returns: [],
+    lines: order.lines.map((line, at) =>
+      at === 0 ? { ...line, quantity: 3, total: "387.00" } : line,
+    ),
+  };
+  show({ order: three });
+  await user.click(tick("Rain coat"));
+  await reload();
+  show({ order: { ...withReturn([{ lineId: "line-1", quantity: 2 }]), lines: three.lines } });
+  await screen.findByText(labels.restored);
+  await user.click(button("Continue"));
+  await heading(labels.steps.want);
+  expect(screen.getByRole("radio", { name: /^Money back, €129\.00/ })).toBeTruthy();
+});
+
+it("forgets the sum of the server when another size is chosen", async () => {
+  const user = userEvent.setup();
+  const onSend = answers().mockResolvedValueOnce({ error: "", refund: "99.00" });
+  const both: ReturnableOrder = {
+    ...order,
+    lines: order.lines.map((line, at) => ({
+      ...line,
+      exchanges: at === 0 ? [{ value: "coat-l", label: "L" }] : [],
+    })),
+  };
+  const sum = () => document.querySelector("[data-slot=return-request-summary]")?.textContent;
+  show({ order: both, onSend });
+  await user.click(tick("Rain coat"));
+  await user.click(tick("Everyday shoe"));
+  await user.click(button("Continue"));
+  await heading(labels.steps.want);
+  await user.click(screen.getByRole("radio", { name: /^Another size/ }));
+  await user.selectOptions(screen.getByRole("combobox", { name: /^Rain coat/ }), "coat-l");
+  await user.click(button("Continue"));
+  await heading(labels.steps.way);
+  await user.click(screen.getByRole("radio", { name: /parcel shop/ }));
+  await user.click(button("Continue"));
+  await heading(labels.steps.check);
+  await user.click(button("Send the request"));
+  await screen.findAllByText(labels.summary.changed("€99.00"));
+  // Only what the server said: our own lines would not come to it.
+  expect(sum()).toContain("€99.00");
+  expect(sum()).not.toContain("€110.00");
+  await user.click(button("Back"));
+  await heading(labels.steps.way);
+  await user.click(button("Back"));
+  await heading(labels.steps.want);
+  await user.selectOptions(screen.getByRole("combobox", { name: /^Rain coat/ }), "money");
+  expect(sum()).not.toContain("€99.00");
+  expect(sum()).toContain("€239.00");
+});
+
+it("gives the delivery back too when nothing is exchanged in the end", async () => {
+  const user = userEvent.setup();
+  const all: ReturnableOrder = {
+    ...order,
+    returns: [],
+    lines: order.lines
+      .slice(0, 1)
+      .map((line) => ({ ...line, exchanges: [{ value: "coat-l", label: "L" }] })),
+    amounts: { goods: "129.00", shipping: "5.90", total: "134.90", taxes: [] },
+  };
+  show({ order: all });
+  await user.click(tick("Rain coat"));
+  await user.click(button("Continue"));
+  await heading(labels.steps.want);
+  await user.click(screen.getByRole("radio", { name: /^Another size/ }));
+  await user.selectOptions(screen.getByRole("combobox", { name: /^Rain coat/ }), "money");
+  expect(document.querySelector("[data-slot=return-request-summary]")?.textContent).toContain(
+    "€134.90",
+  );
 });
 
 it("shows the sum of the server before it is sent again", async () => {

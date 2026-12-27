@@ -97,35 +97,38 @@ export function ReturnRequestView({
         {labels.order(number)}
         {until && hasArrived && !isEmpty && <>. {labels.until(until)}</>}
       </p>
-      {isEmpty || !hasArrived ? (
-        <div className="rounded-xl border border-border bg-card p-6 text-card-foreground">
-          <Heading className="m-0 font-semibold text-lg wrap-anywhere">
-            {isEmpty ? labels.closed : labels.notArrived}
-          </Heading>
-          {!isEmpty && (
-            <p className="m-0 mt-2 max-w-prose text-muted-foreground">{labels.notArrivedText}</p>
-          )}
-          {back && (
-            <a
-              href={back}
-              className={cn(
-                buttonVariants({ variant: "outline" }),
-                "mt-5 h-auto min-h-10 min-w-0 max-w-full shrink whitespace-normal wrap-anywhere py-1.5 text-center",
+      <ReturnRequestSteps
+        key={number}
+        {...steps}
+        {...{ order, timeZone, locale, labels, headingLevel }}
+        back={back}
+        now={now ?? opened}
+        closed={
+          (isEmpty || !hasArrived) && (
+            <div className="rounded-xl border border-border bg-card p-6 text-card-foreground">
+              <Heading className="m-0 font-semibold text-lg wrap-anywhere">
+                {isEmpty ? labels.closed : labels.notArrived}
+              </Heading>
+              {!isEmpty && (
+                <p className="m-0 mt-2 max-w-prose text-muted-foreground">
+                  {labels.notArrivedText}
+                </p>
               )}
-            >
-              <span className="min-w-0">{labels.toOrder}</span>
-            </a>
-          )}
-        </div>
-      ) : (
-        <ReturnRequestSteps
-          key={number}
-          {...steps}
-          {...{ order, timeZone, locale, labels, headingLevel }}
-          back={back}
-          now={now ?? opened}
-        />
-      )}
+              {back && (
+                <a
+                  href={back}
+                  className={cn(
+                    buttonVariants({ variant: "outline" }),
+                    "mt-5 h-auto min-h-10 min-w-0 max-w-full shrink whitespace-normal wrap-anywhere py-1.5 text-center",
+                  )}
+                >
+                  <span className="min-w-0">{labels.toOrder}</span>
+                </a>
+              )}
+            </div>
+          )
+        }
+      />
     </>
   );
 }
