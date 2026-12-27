@@ -273,6 +273,45 @@ describe("whoever may change nobody", () => {
   });
 });
 
+describe("what somebody may not know", () => {
+  const hidden = members.map(({ twoFactor: _, ...one }) => one);
+
+  it("isn't guessed: nothing is said of a second step that the server left out", async () => {
+    const { user } = show({ me: tendai.id, members: hidden });
+    expect(screen.queryByRole("columnheader", { name: labels.secondStep })).toBeNull();
+    expect(screen.queryByText(labels.secondStepOn)).toBeNull();
+    expect(screen.queryByText(labels.secondStepOff)).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Filters" }));
+    // The filters are open, and the one for the state is among them.
+    expect((await screen.findAllByText(labels.state)).length).toBeGreaterThan(0);
+    expect(screen.queryByText(labels.secondStep)).toBeNull();
+    await user.keyboard("{Escape}");
+    await user.click(screen.getByText(priyanka.name));
+    const sheet = await screen.findByRole("dialog");
+    expect(within(sheet).getByText(labels.lastActive)).toBeTruthy();
+    expect(within(sheet).queryByText(labels.secondStep)).toBeNull();
+  });
+
+  it("leaves the place empty of a single person whose second step isn't told", () => {
+    show({ members: [members[0] as Member, ...hidden.slice(1)] });
+    expect(screen.getByRole("columnheader", { name: labels.secondStep })).toBeTruthy();
+    expect(within(row(priyanka.name)).queryByText(labels.secondStepOff)).toBeNull();
+    expect(within(row(priyanka.name)).queryByText(labels.secondStepOn)).toBeNull();
+  });
+
+  it("has no tab for invitations that they may not see, not even with a nought", () => {
+    show({ me: tendai.id, invitations: null, requests: [], defaultTab: "invited" });
+    expect(screen.queryByRole("tab", { name: new RegExp(`^${labels.invited}`) })).toBeNull();
+    expect(row(priyanka.name)).toBeTruthy();
+  });
+
+  it("doesn't call somebody alone while it can't tell who was invited", () => {
+    const [one] = members as [Member];
+    show({ me: one.id, members: [one], invitations: null, requests: [] });
+    expect(screen.queryByText(labels.alone)).toBeNull();
+  });
+});
+
 describe("one person", () => {
   it("opens in a sheet with all that the row offers", async () => {
     const { user, actions } = show();

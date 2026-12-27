@@ -75,6 +75,8 @@ export function PeopleTable({
   const { me, members, owners, roles, labels, locale } = people;
   const look = { me, owners, roles };
   const canManage = manages(look);
+  const hidesSecondStep =
+    members.length > 0 && members.every(({ twoFactor }) => twoFactor === undefined);
 
   const columns = useMemo<DataColumn<Member>[]>(
     () => [
@@ -113,20 +115,24 @@ export function PeopleTable({
         },
         cell: (person) => <RoleCell person={person} />,
       },
-      {
-        id: "twoFactor",
-        header: labels.secondStep,
-        value: ({ twoFactor }) => (twoFactor ? "on" : "off"),
-        searchable: false,
-        filter: {
-          kind: "choice",
-          options: [
-            { value: "on", label: labels.secondStepOn },
-            { value: "off", label: labels.secondStepOff },
-          ],
-        },
-        cell: ({ twoFactor }) => <SecondStep isOn={twoFactor} />,
-      },
+      ...(hidesSecondStep
+        ? []
+        : [
+            {
+              id: "twoFactor",
+              header: labels.secondStep,
+              value: ({ twoFactor }) => (twoFactor === undefined ? "" : twoFactor ? "on" : "off"),
+              searchable: false,
+              filter: {
+                kind: "choice",
+                options: [
+                  { value: "on", label: labels.secondStepOn },
+                  { value: "off", label: labels.secondStepOff },
+                ],
+              },
+              cell: ({ twoFactor }) => twoFactor !== undefined && <SecondStep isOn={twoFactor} />,
+            } satisfies DataColumn<Member>,
+          ]),
       {
         id: "lastActiveAt",
         header: labels.lastActive,
@@ -136,7 +142,7 @@ export function PeopleTable({
         cell: ({ lastActiveAt }) => <LastActive at={lastActiveAt} />,
       },
     ],
-    [labels, roles],
+    [labels, roles, hidesSecondStep],
   );
 
   const isPaged = paging !== null;
@@ -182,7 +188,7 @@ export function PeopleTable({
         />
         <DataTableFilters
           table={table}
-          columns={["role", "twoFactor", "status"]}
+          columns={hidesSecondStep ? ["role", "status"] : ["role", "twoFactor", "status"]}
           labels={words.filters}
           locale={locale}
           className="flex-1"
