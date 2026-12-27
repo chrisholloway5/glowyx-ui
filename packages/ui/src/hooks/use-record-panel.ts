@@ -9,7 +9,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { addEntry, letScroll } from "../lib/history-entry.js";
+import { addEntry, goBy, isOurs, letScroll, noteScroll } from "../lib/history-entry.js";
 import { recordPosition, recordStep, stepRows } from "../lib/record-steps.js";
 import { tabbableIn } from "../lib/tabbable.js";
 import type { TableFeature } from "../lib/table-model.js";
@@ -150,11 +150,14 @@ function useRecordAddress(
     said.current = { id: value, isOurs: Boolean(last && (last.isOurs || last.id === null)) };
     if (!last) {
       // It has come with this address, which is right as it is.
-      if (value !== null) history.replaceState(state, "");
+      if (value !== null) {
+        noteScroll();
+        history.replaceState(state, "");
+      }
     } else if (value !== null && last.id === null) {
       addEntry(state, addressOf(value));
     } else if (value === null && last.isOurs && markOf(history.state) !== null) {
-      history.back();
+      goBy(-1);
     } else history.replaceState(state, "", addressOf(value));
   }, [enabled, value, addressOf]);
 
@@ -169,8 +172,14 @@ function useRecordAddress(
     const onPop = (event: PopStateEvent) => {
       const id = markOf(event.state);
       const last = said.current;
+      const isOwn = isOurs(event);
       if (last && id === null) letScroll();
       if (!last || last.id === id) return;
+      if (isOwn && last.id === null) {
+        // Something in the record had an entry of its own, such as a question: the list is further back.
+        goBy(-1);
+        return;
+      }
       // A link to a place within the record: it is still open.
       if (id === null && last.id !== null && isSamePage(addressOf(last.id))) return;
       said.current = { id, isOurs: id !== null };
