@@ -262,18 +262,6 @@ export function useGridClipboard<Row>(
   });
 
   const canAddRows = options.onAddRows !== undefined && onPasteOverflow !== "cut";
-  const aside = waiting && (
-    <PastePreview
-      plan={{ ...waiting.plan, count: waiting.plan.changes.length }}
-      onPaste={answer}
-      onCancel={cancel}
-      canAddRows={canAddRows}
-      busy={waiting.busy}
-      error={waiting.error}
-      labels={labels}
-      locale={locale}
-    />
-  );
   const feature = useMemo(
     (): GridClipboard<Row> => ({
       id: "clipboard",
@@ -294,5 +282,22 @@ export function useGridClipboard<Row>(
     }),
     [attach, canFill, corner, copy, fill, paste],
   );
-  return useMemo(() => ({ ...feature, aside }), [feature, aside]);
+  return useMemo(
+    () => ({
+      ...feature,
+      aside: waiting && (
+        <PastePreview
+          plan={{ ...waiting.plan, count: waiting.plan.changes.length }}
+          onPaste={answer}
+          onCancel={cancel}
+          canAddRows={canAddRows}
+          busy={waiting.busy}
+          error={waiting.error}
+          labels={labels}
+          locale={locale}
+        />
+      ),
+    }),
+    [feature, waiting, answer, cancel, canAddRows, labels, locale],
+  );
 }
