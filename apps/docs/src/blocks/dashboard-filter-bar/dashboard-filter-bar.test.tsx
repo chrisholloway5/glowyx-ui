@@ -364,6 +364,11 @@ describe("the sheet of a phone", () => {
   });
 });
 
+it("lends none of the sample's views to a page with fields of its own", () => {
+  render(<DashboardFilterBar fields={[{ id: "team", label: "Team", kind: "text" }]} />);
+  expect(screen.queryByRole("combobox", { name: "Saved view" })).toBeNull();
+});
+
 it("takes the words of the app", () => {
   render(<DashboardFilterBar labels={{ ...data.labels, normal: "Alles zurück" }} />);
   expect(screen.getByRole("button", { name: "Alles zurück" })).toBeTruthy();

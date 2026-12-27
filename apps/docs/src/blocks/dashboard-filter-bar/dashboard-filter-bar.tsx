@@ -89,8 +89,9 @@ function Bar({
   title = text.title,
   state,
   fields = ourFields,
-  pinned = ourPinned,
-  views = ourViews,
+  // With fields of your own the views and chips of the sample say nothing.
+  pinned = fields === ourFields ? ourPinned : [],
+  views = fields === ourFields ? ourViews : [],
   onSaveView,
   matches,
   sticky = true,
