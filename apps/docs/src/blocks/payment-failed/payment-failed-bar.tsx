@@ -61,7 +61,7 @@ export function PaymentFailedBar({
     new Date(until),
   );
   const what =
-    keeper === null && amount !== undefined
+    keeper === null && amount !== undefined && currency !== undefined
       ? words.failed(formatMoney(amount, { currency, locale }))
       : words.failedForOthers;
   const canClose = !hasStopped && !isLast;
