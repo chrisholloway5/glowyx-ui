@@ -193,6 +193,7 @@ export default {
     "floating-window-call",
     "floating-window-remembered",
   ],
+  picture: { example: "floating-window-call" },
   exampleTitles: {
     "floating-window-notes": "Notes beside a form",
     "floating-window-group": "Three that overlap, put in order",

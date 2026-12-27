@@ -135,6 +135,7 @@ export default {
   </ClipFeedItem>
 </ClipFeed>`,
   examples: ["clip-feed-basic", "clip-feed-captions", "clip-feed-shop", "clip-feed-inline"],
+  picture: { whole: true },
   exampleTitles: {
     "clip-feed-basic": "With a like button",
     "clip-feed-captions": "With captions",

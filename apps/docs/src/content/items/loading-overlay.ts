@@ -81,6 +81,7 @@ export default {
     "loading-overlay-with-cancel",
     "loading-overlay-form",
   ],
+  picture: { press: "Send it on Fridays", after: 900 },
   exampleTitles: {
     "loading-overlay-basic": "A card that saves",
     "loading-overlay-table": "In view in a long table",

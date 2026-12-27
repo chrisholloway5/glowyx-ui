@@ -87,6 +87,7 @@ export default {
     },
   ],
   examples: ["weight-text-menu", "weight-text-headline", "weight-text-scroll"],
+  picture: { example: "weight-text-headline" },
   exampleTitles: {
     "weight-text-menu": "Links that grow bold",
     "weight-text-headline": "A wave, with a pause button",

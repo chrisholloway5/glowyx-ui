@@ -189,6 +189,7 @@ export default {
     "help-panel-loaded",
     "help-panel-over",
   ],
+  picture: { example: "help-panel-between-topics" },
   exampleTitles: {
     "help-panel-form": "Fields with help of their own",
     "help-panel-between-topics": "From topic to topic, and back",

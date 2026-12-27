@@ -8,6 +8,7 @@ export default {
   title: "Site Header with Menus",
   description: "Links that open small panels of pages, each with an icon and a line of text.",
   keywords: ["header", "navbar", "navigation", "dropdown", "mega menu", "menu bar"],
+  picture: { press: "Product" },
   makeItYours: [
     {
       text: "The entries stand in `site-header-menus-data.tsx`. One with `pages` opens a panel, one with an `href` is a link, and none is both: the page about a whole group is the link at the panel's foot, `all`.",

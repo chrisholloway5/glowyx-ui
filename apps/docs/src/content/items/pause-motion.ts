@@ -86,6 +86,7 @@ export default {
     "pause-motion-icon-only",
     "pause-motion-controlled",
   ],
+  picture: { example: "pause-motion-in-the-footer" },
   exampleTitles: {
     "pause-motion-basic": "One button for all that moves",
     "pause-motion-in-the-footer": "Remembered, in the footer",

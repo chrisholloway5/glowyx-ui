@@ -72,6 +72,7 @@ export default {
   height={320}
 />`,
   examples: ["image-magnifier-lens", "image-magnifier-beside", "image-magnifier-inside"],
+  picture: { example: "image-magnifier-beside", hover: "A wristwatch" },
   exampleTitles: {
     "image-magnifier-lens": "A glass over the picture",
     "image-magnifier-beside": "The detail beside it",

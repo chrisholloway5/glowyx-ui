@@ -147,6 +147,7 @@ export default {
     "theme-toggle-words",
     "theme-toggle-reveal",
   ],
+  picture: { example: "theme-toggle-words" },
   exampleTitles: {
     "theme-toggle-basic": "Light and dark",
     "theme-toggle-menu": "With the system's theme",

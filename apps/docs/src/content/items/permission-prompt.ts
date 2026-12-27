@@ -101,6 +101,7 @@ export default {
     "permission-prompt-denied",
     "permission-prompt-states",
   ],
+  picture: { example: "permission-prompt-inline" },
   exampleTitles: {
     "permission-prompt-camera": "A camera for a call, in a dialog",
     "permission-prompt-inline": "In a row of settings",

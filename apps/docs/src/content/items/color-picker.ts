@@ -149,6 +149,7 @@ export default {
     "color-picker-swatches",
     "color-picker-commit",
   ],
+  picture: { example: "color-picker-inline" },
   exampleTitles: {
     "color-picker-inline": "Always open, in a side panel",
     "color-picker-alpha": "With opacity",

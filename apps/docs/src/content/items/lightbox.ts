@@ -142,6 +142,7 @@ export function Gallery() {
     "lightbox-mixed",
     "lightbox-controlled",
   ],
+  picture: { press: "A lighthouse" },
   exampleTitles: {
     "lightbox-single": "One picture in an article",
     "lightbox-captions-panel": "Long texts beside the pictures",

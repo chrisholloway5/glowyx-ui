@@ -141,6 +141,7 @@ export default {
     "list-detail-three-columns",
     "list-detail-resizable",
   ],
+  picture: { press: "Nadia", window: 800 },
   exampleTitles: {
     "list-detail-router": "With a router, and entries that load",
     "list-detail-three-columns": "Folders, list and content",

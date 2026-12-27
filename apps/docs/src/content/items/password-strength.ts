@@ -162,6 +162,7 @@ export default {
     "password-strength-dictionary",
     "password-strength-parts",
   ],
+  picture: { type: "varnish and sand" },
   exampleTitles: {
     "password-strength-basic": "Under a new password",
     "password-strength-validated": "A form that wants a fair password",

@@ -51,6 +51,7 @@ export default {
   usage:
     'export function PinButton() {\n  const { anchorRef, show } = useAnchoredToast<HTMLButtonElement>();\n  return (\n    <Button ref={anchorRef} onClick={() => show("Pinned", { tone: "success" })}>\n      Pin\n    </Button>\n  );\n}\n\nexport function App() {\n  return (\n    <>\n      <PinButton />\n      {/* Once, in your root layout. Without it nothing appears. */}\n      <AnchoredToaster />\n    </>\n  );\n}',
   examples: ["anchored-toast-basic", "anchored-toast-failed", "anchored-toast-row"],
+  picture: { press: "Copy link", after: 600 },
   exampleTitles: {
     "anchored-toast-basic": "Copying a link",
     "anchored-toast-failed": "When it didn't work",

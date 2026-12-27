@@ -103,6 +103,7 @@ export default {
     "image-cover-link",
     "image-cover-light",
   ],
+  picture: { example: "image-cover-light" },
   exampleTitles: {
     "image-cover-card": "A card",
     "image-cover-hero": "At the head of a page",

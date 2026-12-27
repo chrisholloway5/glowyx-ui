@@ -147,6 +147,7 @@ export default {
     "edit-notice-locked",
     "edit-notice-conflict",
   ],
+  picture: { example: "edit-notice-locked" },
   exampleTitles: {
     "edit-notice-changed": "A newer version while you type",
     "edit-notice-viewing": "Who else is here",

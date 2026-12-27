@@ -82,6 +82,7 @@ export default {
     },
   ],
   examples: ["shine-sweep-buttons", "shine-sweep-picture", "shine-sweep-badge"],
+  picture: { hover: "Book a table", after: 250 },
   exampleTitles: {
     "shine-sweep-buttons": "Buttons that answer the pointer",
     "shine-sweep-picture": "A picture that is a link",

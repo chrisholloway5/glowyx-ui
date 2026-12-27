@@ -146,6 +146,7 @@ export default {
     "session-timeout-expired",
     "session-timeout-failing",
   ],
+  picture: { example: "session-timeout-failing", press: "Go on after a long break" },
   exampleTitles: {
     "session-timeout-basic": "With an end that the server knows",
     "session-timeout-idle": "When nobody is there",

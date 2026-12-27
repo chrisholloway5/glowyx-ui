@@ -91,6 +91,7 @@ export default {
     "microphone-picker-before-a-call",
     "microphone-picker-denied",
   ],
+  picture: { press: false },
   exampleTitles: {
     "microphone-picker-basic": "Choose and test",
     "microphone-picker-denied": "When the browser says no",

@@ -86,6 +86,7 @@ export default {
     "pulse-ring-live-dot",
     "pulse-ring-map-points",
   ],
+  picture: { example: "pulse-ring-call-button", after: 500 },
   exampleTitles: {
     "pulse-ring-new-feature": "Three pulses round something new",
     "pulse-ring-call-button": "An incoming call",

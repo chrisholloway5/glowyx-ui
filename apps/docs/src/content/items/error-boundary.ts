@@ -159,6 +159,7 @@ export default {
     "error-boundary-reset-keys",
     "error-boundary-handlers",
   ],
+  picture: { press: "Break the first card" },
   exampleTitles: {
     "error-boundary-section": "One card of several",
     "error-boundary-inline": "One cell of a table",

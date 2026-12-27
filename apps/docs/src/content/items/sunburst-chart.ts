@@ -136,6 +136,7 @@ export default {
   usage:
     'const budget = {\n  name: "Budget",\n  children: [\n    {\n      name: "People",\n      children: [\n        { name: "Team", value: 62 },\n        { name: "Freelancers", value: 14 },\n      ],\n    },\n    { name: "Tools", value: 11 },\n    { name: "Travel", value: 6 },\n  ],\n};\n\nexport function Budget() {\n  return <SunburstChart data={budget} label="Budget by part" />;\n}',
   examples: ["sunburst-chart-basic", "sunburst-chart-two-rings", "sunburst-chart-rows"],
+  picture: { whole: true },
   exampleTitles: {
     "sunburst-chart-two-rings": "Two rings, with slices to pick",
     "sunburst-chart-rows": "From flat rows, deeper than the rings",

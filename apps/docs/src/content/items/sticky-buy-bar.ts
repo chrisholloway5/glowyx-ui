@@ -92,6 +92,7 @@ export default {
   usage:
     'export function BuyLinenShirt() {\n  const target = useRef(null);\n  return (\n    <>\n      <div ref={target}>\n        <AddToCartButton itemName="Linen shirt" />\n      </div>\n      <StickyBuyBar\n        target={target}\n        product={{ name: "Linen shirt", image: "/shirt.jpg", detail: "Blue, M" }}\n        action={<AddToCartButton itemName="Linen shirt" />}\n      />\n    </>\n  );\n}',
   examples: ["sticky-buy-bar-basic", "sticky-buy-bar-top", "sticky-buy-bar-choice-missing"],
+  picture: { end: true },
   exampleTitles: {
     "sticky-buy-bar-basic": "Scroll past the button",
     "sticky-buy-bar-top": "Below a header",

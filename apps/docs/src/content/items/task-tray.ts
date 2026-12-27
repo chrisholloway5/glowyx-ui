@@ -225,6 +225,7 @@ export default {
   usage:
     "// In the root layout, above all that changes with the page.\n<TaskTrayProvider>\n  <main>Your pages</main>\n  <TaskTray />\n</TaskTrayProvider>",
   examples: ["task-tray-uploads", "task-tray-failing", "task-tray-export", "task-tray-navigation"],
+  picture: { example: "task-tray-export", press: "Export the orders" },
   exampleTitles: {
     "task-tray-uploads": "Files, three at a time",
     "task-tray-failing": "One of five fails",

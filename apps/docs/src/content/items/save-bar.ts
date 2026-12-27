@@ -167,6 +167,7 @@ export default {
     "save-bar-by-hand",
     "save-bar-top",
   ],
+  picture: { type: " and Sons" },
   exampleTitles: {
     "save-bar-basic": "A page of settings",
     "save-bar-invalid": "With a field that is wrong",

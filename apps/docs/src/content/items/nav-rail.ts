@@ -188,6 +188,7 @@ export default {
     "nav-rail-logo-and-account",
     "nav-rail-tools",
   ],
+  picture: { example: "nav-rail-two-columns", window: 800 },
   exampleTitles: {
     "nav-rail-basic": "Five areas",
     "nav-rail-two-columns": "A second column for each area",

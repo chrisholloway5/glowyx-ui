@@ -155,6 +155,7 @@ export default {
     "async-combobox-multiple",
     "async-combobox-preselected",
   ],
+  picture: { type: "ber" },
   exampleTitles: {
     "async-combobox-pages": "More at the end of the list",
     "async-combobox-error": "When the server fails",

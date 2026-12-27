@@ -127,6 +127,7 @@ export default {
     'export function EditedTurn({ text, onDone }: { text: string; onDone: (text?: string) => void }) {\n  return (\n    <Message from="user">\n      <MessageEditor\n        defaultValue={text}\n        hint="The answers below will be replaced."\n        onSave={(next) => onDone(next)}\n        onCancel={() => onDone()}\n      />\n    </Message>\n  );\n}',
   clientUsage: true,
   examples: ["message-editor-basic", "message-editor-with-files", "message-editor-failed"],
+  picture: { example: "message-editor-with-files" },
   exampleTitles: {
     "message-editor-basic": "Edit and send again",
     "message-editor-with-files": "Remove a file while editing",

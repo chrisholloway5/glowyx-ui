@@ -103,6 +103,7 @@ export default {
     "hover-reveal-pointer",
     "hover-reveal-link",
   ],
+  picture: { example: "hover-reveal-team", hover: "Tomasz Wolny" },
   props: [
     { component: "HoverReveal", rows: hoverRevealProps, inherits: renderNote("div") },
     { component: "HoverRevealContent", rows: contentProps, inherits: renderNote("div") },

@@ -147,6 +147,7 @@ export default {
     "selection-bar-overflow",
     "selection-bar-select-all",
   ],
+  picture: { example: "selection-bar-select-all", press: false },
   exampleTitles: {
     "selection-bar-basic": "Under a list of files",
     "selection-bar-replace": "In the place of a list's head",

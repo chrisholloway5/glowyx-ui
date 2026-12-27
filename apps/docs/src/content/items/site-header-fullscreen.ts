@@ -27,6 +27,7 @@ export default function Page() {
     </>
   );
 }`,
+  picture: { press: "Menu" },
   makeItYours: [
     {
       text: "Take it for up to six pages, and where a picture is worth more than a bar: whoever comes finds the pages only after a press. For more of them, or a shop, take Site Header with Menus.",

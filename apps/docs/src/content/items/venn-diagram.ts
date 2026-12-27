@@ -136,6 +136,7 @@ export default {
     "venn-diagram-words",
     "venn-diagram-subset",
   ],
+  picture: { example: "venn-diagram-words" },
   exampleTitles: {
     "venn-diagram-three": "Three sets",
     "venn-diagram-words": "Words in place of numbers",

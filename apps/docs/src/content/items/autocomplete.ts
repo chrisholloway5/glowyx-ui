@@ -117,6 +117,7 @@ export default {
     "autocomplete-fill",
     "autocomplete-remote",
   ],
+  picture: { example: "autocomplete-groups" },
   exampleTitles: {
     "autocomplete-groups": "A search with groups",
     "autocomplete-both": "Completing the word",

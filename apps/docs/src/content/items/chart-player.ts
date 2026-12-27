@@ -110,6 +110,7 @@ export default {
     "chart-player-controlled",
     "chart-player-map",
   ],
+  picture: { example: "chart-player-speeds" },
   props: [
     { component: "ChartPlayer", rows: playerProps, inherits: renderNote("div") },
     { component: "useChartPlayer options", rows: options },

@@ -72,6 +72,7 @@ export default {
     },
   ],
   examples: ["hover-swap-main-button", "hover-swap-arrow", "hover-swap-menu", "hover-swap-icon"],
+  picture: { example: "hover-swap-arrow", hover: "Read the guide" },
   exampleTitles: {
     "hover-swap-main-button": "The same words, or others",
     "hover-swap-menu": "Letter by letter",

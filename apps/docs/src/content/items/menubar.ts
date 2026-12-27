@@ -60,6 +60,7 @@ export default {
   usage:
     'export function DocumentMenus() {\n  return (\n    <Menubar label="Document">\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenuContent>\n          <MenuItem>\n            New <MenuShortcut>Ctrl+N</MenuShortcut>\n          </MenuItem>\n          <MenuItem>Open</MenuItem>\n        </MenuContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>Edit</MenubarTrigger>\n        <MenuContent>\n          <MenuItem>Undo</MenuItem>\n        </MenuContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}',
   examples: ["menubar-basic", "menubar-checks", "menubar-narrow"],
+  picture: { press: "File" },
   notes: [
     {
       id: "not-for-websites",

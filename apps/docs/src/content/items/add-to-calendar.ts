@@ -137,6 +137,7 @@ export default {
     "add-to-calendar-after-booking",
     "add-to-calendar-course",
   ],
+  picture: { example: "add-to-calendar-menu" },
   exampleTitles: {
     "add-to-calendar-basic": "One press, one file",
     "add-to-calendar-menu": "A file, and calendars on the web",

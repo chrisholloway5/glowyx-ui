@@ -186,6 +186,7 @@ export default {
     "tool-call-streaming-input",
     "tool-call-in-text",
   ],
+  picture: { press: false },
   exampleTitles: {
     "tool-call-basic": "What went in, and what came out",
     "tool-call-states": "All six states",

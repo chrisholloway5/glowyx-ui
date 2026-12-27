@@ -69,6 +69,7 @@ export default {
     "inline-assist-below",
     "inline-assist-own-editor",
   ],
+  picture: { press: "Assistant" },
   exampleTitles: {
     "inline-assist-basic": "In the corner of a field",
     "inline-assist-changes": "See what differs",

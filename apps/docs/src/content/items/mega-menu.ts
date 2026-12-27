@@ -199,7 +199,7 @@ export default {
     { component: "MegaMenuTabs", rows: tabsProps },
     { component: "MegaMenuTabsItem", rows: tabsItem },
   ],
-  picture: { example: "mega-menu-feature", press: "Courses" },
+  picture: { example: "mega-menu-feature", press: "Courses", window: 1000 },
   // All of it shows only while a panel is open.
   variants: null,
   keyboard: [

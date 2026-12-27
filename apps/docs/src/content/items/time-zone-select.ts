@@ -130,6 +130,7 @@ export default {
   usage:
     '<Field>\n  <FieldLabel>Time zone</FieldLabel>\n  <TimeZoneSelect name="timeZone" defaultValue="Europe/London" />\n</Field>',
   examples: ["time-zone-select-basic", "time-zone-select-meeting", "time-zone-select-few"],
+  picture: { press: "Time zone" },
   exampleTitles: {
     "time-zone-select-meeting": "On the day of a meeting",
     "time-zone-select-few": "Only your own regions",

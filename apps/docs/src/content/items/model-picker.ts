@@ -225,7 +225,7 @@ export default {
     "model-picker-unavailable": "Models that can't be used",
     "model-picker-in-a-form": "In a form",
   },
-  picture: { press: "Model: Nova 3" },
+  picture: { press: "Model: Nova 3", window: 800 },
   notes: [
     {
       id: "gone",
