@@ -1,6 +1,13 @@
 "use client";
 
-import { IconButton, IconToggle, Separator } from "glowyx-ui";
+import {
+  DialogHost,
+  promptText,
+  Toolbar,
+  ToolbarButton,
+  ToolbarSeparator,
+  ToolbarToggle,
+} from "glowyx-ui";
 import {
   type RichTextCommand,
   RichTextContent,
@@ -14,6 +21,7 @@ import {
   Heading2Icon,
   Heading3Icon,
   ItalicIcon,
+  LinkIcon,
   ListIcon,
   ListOrderedIcon,
   type LucideIcon,
@@ -26,15 +34,22 @@ import {
 } from "lucide-react";
 import { Fragment } from "react";
 
-const groups: { command: RichTextCommand; label: string; icon: LucideIcon }[][] = [
+interface Tool {
+  command: RichTextCommand;
+  label: string;
+  icon: LucideIcon;
+  shortcut?: string;
+}
+
+const groups: Tool[][] = [
   [
     { command: "h2", label: "Heading", icon: Heading2Icon },
     { command: "h3", label: "Small heading", icon: Heading3Icon },
   ],
   [
-    { command: "bold", label: "Bold", icon: BoldIcon },
-    { command: "italic", label: "Italic", icon: ItalicIcon },
-    { command: "underline", label: "Underline", icon: UnderlineIcon },
+    { command: "bold", label: "Bold", icon: BoldIcon, shortcut: "mod+b" },
+    { command: "italic", label: "Italic", icon: ItalicIcon, shortcut: "mod+i" },
+    { command: "underline", label: "Underline", icon: UnderlineIcon, shortcut: "mod+u" },
     { command: "strike", label: "Strikethrough", icon: StrikethroughIcon },
     { command: "code", label: "Code", icon: CodeIcon },
   ],
@@ -47,50 +62,67 @@ const groups: { command: RichTextCommand; label: string; icon: LucideIcon }[][] 
 ];
 
 function Bar() {
-  const { isActive, run, canUndo, canRedo } = useRichText();
+  const { isActive, run, link, canUndo, canRedo } = useRichText();
   return (
-    <div className="flex flex-wrap items-center gap-0.5 border-border border-b p-1.5">
+    <Toolbar label="Format" size="sm" keepSelection className="w-full border-border border-b p-1.5">
       {groups.map((group) => (
         <Fragment key={group[0]?.command}>
-          {group.map(({ command, label, icon: Icon }) => (
-            <IconToggle
+          {group.map(({ command, label, icon: Icon, shortcut }) => (
+            <ToolbarToggle
               key={command}
-              size="sm"
-              shape="square"
-              label={label}
+              tooltip={label}
+              shortcut={shortcut}
               pressed={isActive(command) === true}
+              // Only a part of the selection has it.
+              aria-pressed={isActive(command)}
               onPressedChange={() => run(command)}
             >
               <Icon />
-            </IconToggle>
+            </ToolbarToggle>
           ))}
-          <Separator orientation="vertical" className="mx-1 my-1.5" />
+          <ToolbarSeparator />
         </Fragment>
       ))}
-      <IconButton size="sm" shape="square" label="Divider" onClick={() => run("divider")}>
+      <ToolbarButton
+        tooltip={link ? "Change link" : "Link"}
+        shortcut="mod+k"
+        onClick={() => run("link")}
+      >
+        <LinkIcon />
+      </ToolbarButton>
+      <ToolbarButton tooltip="Divider" onClick={() => run("divider")}>
         <MinusIcon />
-      </IconButton>
-      <IconButton
-        size="sm"
-        shape="square"
-        label="Undo"
+      </ToolbarButton>
+      <ToolbarButton
+        tooltip="Undo"
+        shortcut="mod+z"
         disabled={!canUndo}
         onClick={() => run("undo")}
       >
         <UndoIcon />
-      </IconButton>
-      <IconButton
-        size="sm"
-        shape="square"
-        label="Redo"
+      </ToolbarButton>
+      <ToolbarButton
+        tooltip="Redo"
+        shortcut="mod+shift+z"
         disabled={!canRedo}
         onClick={() => run("redo")}
       >
         <RedoIcon />
-      </IconButton>
-    </div>
+      </ToolbarButton>
+    </Toolbar>
   );
 }
+
+const askAddress = (address: string | null) =>
+  promptText({
+    title: address ? "Change the link" : "Add a link",
+    description: address ? "Leave it empty to take the link away." : undefined,
+    label: "Address",
+    placeholder: "example.com",
+    defaultValue: address ?? "",
+    action: "Save",
+    required: !address,
+  });
 
 const article = `<h2>A bench by the pond</h2>
 <p>We build it from <strong>two old doors</strong>, and it takes <em>one weekend</em>. The plan is on <a href="https://example.com/bench">our page of drawings</a>.</p>
@@ -111,10 +143,12 @@ export default function RichTextEditorFull() {
       defaultValue={article}
       placeholder="Write the article"
       maxHeight="28rem"
+      onLinkRequest={askAddress}
       className="max-w-2xl"
     >
       <Bar />
       <RichTextContent />
+      <DialogHost />
     </RichTextEditor>
   );
 }
