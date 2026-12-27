@@ -1,6 +1,5 @@
 "use client";
 
-import { cn } from "cn";
 import { CheckIcon, MinusIcon, PencilIcon, UserIcon, XIcon } from "lucide-react";
 import { type ForwardedRef, forwardRef, memo, useCallback, useId, useRef, useState } from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
@@ -31,6 +30,7 @@ import {
   fromOf,
   namesOf,
   nextState,
+  onePress,
   type RightsTableChange,
   type RightsTableLabels,
   said,
@@ -170,6 +170,7 @@ const RightsRow = memo(
                 aria-disabled={off || fixed || undefined}
                 aria-describedby={fixed ? `${id}fixed-${role.id}` : undefined}
                 onClick={() => onPress(role, right)}
+                onKeyDown={onePress}
                 onFocus={() => onStand(right.id)}
                 onContextMenu={(event) => {
                   event.preventDefault();
@@ -303,7 +304,7 @@ export const RightsTable = forwardRef<HTMLDivElement, RightsTableProps>(function
   return usePart(
     "div",
     "rights-table",
-    cn("flex w-full min-w-0 flex-col gap-3 text-foreground text-sm wrap-anywhere"),
+    "flex w-full min-w-0 flex-col gap-3 text-foreground text-sm wrap-anywhere",
     {
       className,
       ...props,
@@ -430,8 +431,7 @@ export const RightsTable = forwardRef<HTMLDivElement, RightsTableProps>(function
                           cells,
                           needs,
                           size,
-                          off,
-                          disabled,
+                          [off, disabled],
                         ])}
                         words={labels}
                         right={right}

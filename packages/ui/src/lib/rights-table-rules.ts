@@ -208,3 +208,8 @@ export const cellClasses = (inherited: boolean, changed: boolean, still: boolean
     still ? "cursor-default" : "cursor-(--glowyx-cursor-action,pointer) hover:bg-muted",
     dim && "opacity-50",
   );
+
+/** A held key is one press. */
+export const onePress = (event: { repeat: boolean; preventDefault: () => void }) => {
+  if (event.repeat) event.preventDefault();
+};

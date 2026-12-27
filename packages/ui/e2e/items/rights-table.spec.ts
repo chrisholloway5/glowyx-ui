@@ -47,3 +47,14 @@ test("starts from the right in right-to-left text", async ({ page }) => {
   const first = await page.getByRole("button", { name: /^Role 1, See plans/ }).boundingBox();
   expect(name?.x).toBeGreaterThan(first?.x ?? 0);
 });
+
+test("takes one step for a held key", async ({ page }) => {
+  await open(page);
+  const cell = page.getByRole("button", { name: /^Role 1, See plans/ });
+  await cell.focus();
+  await page.keyboard.down("Enter");
+  await page.keyboard.down("Enter");
+  await page.keyboard.down("Enter");
+  await page.keyboard.up("Enter");
+  await expect(cell).toHaveAccessibleName("Role 1, See plans: allowed");
+});
