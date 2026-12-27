@@ -255,6 +255,8 @@ for (const scene of [
     // From further down, or a bar that hides on the way would be away.
     await rest(page, 700, scroller);
     await rest(page, 600, scroller);
+    // The page hears of the way back a moment later. While such a bar is away its place is kept, with less room below it.
+    await expect(page.locator("[data-slot=navbar][data-away]")).toHaveCount(0);
     const before = await padding();
     const fields = page.getByRole("textbox").and(page.locator(":not([aria-label='In the page'])"));
     await expect(fields.first()).toBeVisible();
