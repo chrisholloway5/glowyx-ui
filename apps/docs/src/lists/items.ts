@@ -1982,6 +1982,7 @@ import useMergedRefsItem from "../content/items/use-merged-refs.ts";
 import useMessageFormItem from "../content/items/use-message-form.ts";
 import useMoneyItem from "../content/items/use-money.ts";
 import useMotionScopeItem from "../content/items/use-motion-scope.ts";
+import useNotificationItem from "../content/items/use-notification.ts";
 import useNowItem from "../content/items/use-now.ts";
 import useObjectUrlItem from "../content/items/use-object-url.ts";
 import useOptimisticValueItem from "../content/items/use-optimistic-value.ts";
@@ -2019,6 +2020,7 @@ import useScrollProgressItem from "../content/items/use-scroll-progress.ts";
 import useScrollRestoreItem from "../content/items/use-scroll-restore.ts";
 import useScrollSpyItem from "../content/items/use-scroll-spy.ts";
 import useScrollStateItem from "../content/items/use-scroll-state.ts";
+import useSearchListItem from "../content/items/use-search-list.ts";
 import useSectionPointerItem from "../content/items/use-section-pointer.ts";
 import useSeekSliderItem from "../content/items/use-seek-slider.ts";
 import useSelectionItem from "../content/items/use-selection.ts";
@@ -2026,6 +2028,7 @@ import useSharedStateItem from "../content/items/use-shared-state.ts";
 import useSmoothTextItem from "../content/items/use-smooth-text.ts";
 import useSortableTreeDragItem from "../content/items/use-sortable-tree-drag.ts";
 import useSoundItem from "../content/items/use-sound.ts";
+import useSpeechItem from "../content/items/use-speech.ts";
 import useStableCallbackItem from "../content/items/use-stable-callback.ts";
 import useSteadyPendingItem from "../content/items/use-steady-pending.ts";
 import useSteadyValueItem from "../content/items/use-steady-value.ts";
@@ -2045,14 +2048,19 @@ import useTightRowItem from "../content/items/use-tight-row.ts";
 import useTimeoutItem from "../content/items/use-timeout.ts";
 import useToggleItem from "../content/items/use-toggle.ts";
 import useTreeItem from "../content/items/use-tree.ts";
+import useTweenItem from "../content/items/use-tween.ts";
 import useUndoItem from "../content/items/use-undo.ts";
+import useVariantItem from "../content/items/use-variant.ts";
+import useViewTimeItem from "../content/items/use-view-time.ts";
 import useVirtualRowsItem from "../content/items/use-virtual-rows.ts";
 import useVoiceRecorderItem from "../content/items/use-voice-recorder.ts";
 import useWakeLockItem from "../content/items/use-wake-lock.ts";
 import useWebFontItem from "../content/items/use-web-font.ts";
+import useWebsocketItem from "../content/items/use-websocket.ts";
 import useWhyRenderItem from "../content/items/use-why-render.ts";
 import useWindowOrderItem from "../content/items/use-window-order.ts";
 import useWindowSizeItem from "../content/items/use-window-size.ts";
+import useWorkerItem from "../content/items/use-worker.ts";
 import userMenuItem from "../content/items/user-menu.ts";
 import variantMatrixItem from "../content/items/variant-matrix.ts";
 import variantOptionsItem from "../content/items/variant-options.ts";
@@ -3622,6 +3630,7 @@ export const items = listOf(
   useMergedRefsItem,
   useMoneyItem,
   useMotionScopeItem,
+  useNotificationItem,
   useNowItem,
   useObjectUrlItem,
   useOptimisticValueItem,
@@ -3648,10 +3657,12 @@ export const items = listOf(
   useScrollRestoreItem,
   useScrollSpyItem,
   useScrollStateItem,
+  useSearchListItem,
   useSelectionItem,
   useSharedStateItem,
   useSmoothTextItem,
   useSoundItem,
+  useSpeechItem,
   useStableCallbackItem,
   useSteadyPendingItem,
   useSteadyValueItem,
@@ -3667,13 +3678,18 @@ export const items = listOf(
   useTimeoutItem,
   useToggleItem,
   useTreeItem,
+  useTweenItem,
   useUndoItem,
+  useVariantItem,
+  useViewTimeItem,
   useVirtualRowsItem,
   useVoiceRecorderItem,
   useWakeLockItem,
   useWebFontItem,
+  useWebsocketItem,
   useWhyRenderItem,
   useWindowSizeItem,
+  useWorkerItem,
   aboveKeyboardItem,
   accountDataItem,
   activityGroupsItem,

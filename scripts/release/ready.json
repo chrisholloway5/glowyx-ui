@@ -6,7 +6,7 @@
     "icons": 7085,
     "fonts": 532,
     "variables": 1269,
-    "hooks": 119,
+    "hooks": 127,
     "themes": 4,
     "kits": 0
   },
@@ -43,13 +43,21 @@
       "use-hover": "useHover | Tells whether a pointer rests on an element, with a short wait if you like.",
       "use-item-list": "useItemList | A list or a set in state with add, move, change and remove, and keys that stay.",
       "use-list-keys": "useListKeys | Keys like a mail program's for a list: move, open, choose, and one letter to act.",
+      "use-notification": "useNotification | Tells people with a message of the system when they are in another tab or program.",
       "use-position": "usePosition | Says where the reader is, how sure that is, and why it isn't known, after a press.",
       "use-preload": "usePreload | Loads pictures, sounds and fonts ahead, says how far it is, and when all are there.",
       "use-script": "useScript | Loads somebody else's script once, when it is allowed, and says when it is ready.",
+      "use-search-list": "useSearchList | Finds items in a list while somebody types, also with a slip of the pen.",
       "use-selection": "useSelection | Which rows or cards are chosen: one, all, or a stretch with Shift.",
       "use-shared-state": "useSharedState | State that several parts of an app share, without a provider or a package.",
+      "use-speech": "useSpeech | Reads a text aloud with a voice of the device, and tells which word is spoken.",
       "use-steady-value": "useSteadyValue | Hands out the same object while its content is the same, so nothing runs again.",
-      "use-text-selection": "useTextSelection | The text somebody has selected inside an element, and where it stands."
+      "use-text-selection": "useTextSelection | The text somebody has selected inside an element, and where it stands.",
+      "use-tween": "useTween | Leads a number to its new value over time, for charts, meters and sums.",
+      "use-variant": "useVariant | Gives each visitor one of several versions, and the same one at the next visit.",
+      "use-view-time": "useViewTime | How long somebody has really looked at an element, in seconds.",
+      "use-websocket": "useWebSocket | A WebSocket that comes back after a cut and tells how it is.",
+      "use-worker": "useWorker | Does heavy work in a worker, so that typing and scrolling stay smooth."
     },
     "sections-settings": {
       "settings-assistant": "Assistant Settings | How the app's assistant behaves: its manner, what it remembers, what it may touch.",

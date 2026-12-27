@@ -20,10 +20,10 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.3.1: two more whole templates](#031-two-more-whole-templates) | planned | 37 finished, 1 to come |
-| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 1,048 to come |
-| [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 770 to come |
-| [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 643 to come |
+| [0.3.1: two more whole templates](#031-two-more-whole-templates) | planned | 45 finished, 1 to come |
+| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 1,043 to come |
+| [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 769 to come |
+| [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 641 to come |
 | [0.3.0: from 416 components to 669](#030-from-416-components-to-669) | **out, the newest** |  |
 | [0.2.2: fixes](#022-fixes) | out |  |
 | [0.2.1: fixes](#021-fixes) | out |  |
@@ -45,7 +45,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 | **CSS variables**: settings for colours, sizes and corners | 1,269 | 0 | 0 | **1,269** | 6,000 or more | 0.6.0 | 21 % `■■□□□□□□□□` |
 | **A Figma kit** for designers | 0 | 0 | +1 | **1** | 1 | 0.3.1 | 0 % `▨▨▨▨▨▨▨▨▨▨` |
 | **Themes**: ready-made looks | 1 | +3 | 0 | **4** | 180 or more | 0.6.0 | 2 % `□□□□□□□□□□` |
-| **Hooks**: small helpers for developers | 105 | +14 | 0 | **119** | 600 or more | 0.6.0 | 19 % `■□□□□□□□□□` |
+| **Hooks**: small helpers for developers | 105 | +22 | 0 | **127** | 600 or more | 0.6.0 | 21 % `■■□□□□□□□□` |
 
 <!-- /sync:goals -->
 
@@ -243,7 +243,7 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 
 <!-- sync:finished -->
 
-**37 pieces wait for 0.3.1.** [The page on 0.3.1](docs/roadmap/0.3.1.md) says of each what it is.
+**45 pieces wait for 0.3.1.** [The page on 0.3.1](docs/roadmap/0.3.1.md) says of each what it is.
 
 <details>
 <summary>Components: 16</summary>
@@ -270,9 +270,9 @@ Accounts and Billing
 </details>
 
 <details>
-<summary>For developers: 14</summary>
+<summary>For developers: 22</summary>
 
-- **Hooks:** useComposing, useCrossFilter, useDoublePress, useFilePicker, useHover, useItemList, useListKeys, usePosition, usePreload, useScript, useSelection, useSharedState, useSteadyValue, useTextSelection
+- **Hooks:** useComposing, useCrossFilter, useDoublePress, useFilePicker, useHover, useItemList, useListKeys, useNotification, usePosition, usePreload, useScript, useSearchList, useSelection, useSharedState, useSpeech, useSteadyValue, useTextSelection, useTween, useVariant, useViewTime, useWebSocket, useWorker
 
 </details>
 
@@ -474,14 +474,14 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 <!-- sync:plan-0.3.1 -->
 
-**By name:** 37 finished, 1 to come. [The page on 0.3.1](docs/roadmap/0.3.1.md) names all of them and says of each what it is. With all of these, there are 836 React components.
+**By name:** 45 finished, 1 to come. [The page on 0.3.1](docs/roadmap/0.3.1.md) names all of them and says of each what it is. With all of these, there are 836 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
 | Components | 16 | 0 | 0 |
 | Sections and pages for apps | 3 | 0 | 0 |
 | Whole templates | 1 | 0 | 1 |
-| For developers | 14 | 0 | 0 |
+| For developers | 22 | 0 | 0 |
 | Themes and styles | 3 | 0 | 0 |
 
 Still to come in 0.3.1:
@@ -508,14 +508,14 @@ Online Shop
 
 <!-- sync:next -->
 
-**Ready so far, and not released yet: 19 more React components, 1 more whole template, 14 more hooks and 3 more themes.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
+**Ready so far, and not released yet: 19 more React components, 1 more whole template, 22 more hooks and 3 more themes.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
 
 | In 0.3.1 | In all | New | What they are |
 |:---|---:|---:|:---|
 | [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 685 | 16 | Each with a live preview, its code, its props and accessibility notes |
 | The same in every variant, size and state | 30,059 | 86 | Every combination that you can ask for with props |
 | [Whole templates](https://glowyx-ui.com/docs/templates/) | 9 | 1 | A finished website or app to start from |
-| [Hooks](https://glowyx-ui.com/docs/hooks/) | 119 | 14 | Among the new ones: useScript, useListKeys, useSelection, useFilePicker |
+| [Hooks](https://glowyx-ui.com/docs/hooks/) | 127 | 22 | Among the new ones: useScript, useListKeys, useSelection, useFilePicker |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 151 | 3 | Parts of a page and whole pages, to copy |
 | [Themes](https://glowyx-ui.com/docs/themes/) | 4 | 3 | Colours, corners and shadows, for light and dark mode |
 
@@ -551,7 +551,7 @@ Online Shop
 
 <!-- sync:plan-0.4.0 -->
 
-**By name:** 1 being made, 1,048 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,830 React components.
+**By name:** 1 being made, 1,043 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,830 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -563,7 +563,7 @@ Online Shop
 | Sections and pages for apps | 0 | 0 | 144 |
 | Sections and pages for shops and bookings | 0 | 0 | 64 |
 | Whole templates | 0 | 0 | 8 |
-| For developers | 0 | 0 | 36 |
+| For developers | 0 | 0 | 31 |
 | Themes and styles | 0 | 0 | 11 |
 
 Still to come in 0.4.0:
@@ -654,9 +654,9 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 </details>
 
 <details>
-<summary>For developers: 36</summary>
+<summary>For developers: 31</summary>
 
-- **Hooks:** useCodeScanner, useDashboardState, useDeviceTilt, useDownload, useEffectBudget, useGamepad, useLoad, useLoadPages, useLocalDatabase, useLocalFile, useMediaDevices, useOutbox, usePushMessages, useRevealInvalid with tabs, useScreenShare, useSearchList, useSendOnLeave, useServerClock, useServerEvents, useSpeech, useTabLeader, useTabTalk, useTaskQueue, useTogether, useTurnGesture, useTween, useTwoFingers, useUpload, useVariant, useViewTime
+- **Hooks:** useCodeScanner, useDashboardState, useDeviceTilt, useDownload, useEffectBudget, useGamepad, useLoad, useLoadPages, useLocalDatabase, useLocalFile, useMediaDevices, useOutbox, usePushMessages, useRevealInvalid with tabs, useScreenShare, useSendOnLeave, useServerClock, useServerEvents, useTabLeader, useTabTalk, useTaskQueue, useTogether, useTurnGesture, useTwoFingers, useUpload
 - **Helpers without a page of their own:** Pattern Tiles, Shader Parts, Tile Math, useCanvasLayer, useShaderLayer, useThemeInks
 
 </details>
@@ -725,7 +725,7 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 
 <!-- sync:plan-0.5.0 -->
 
-**By name:** 770 to come. [The page on 0.5.0](docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 2,552 React components.
+**By name:** 769 to come. [The page on 0.5.0](docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 2,552 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -737,7 +737,7 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 | Sections and pages for apps | 0 | 0 | 77 |
 | Sections and pages for shops and bookings | 0 | 0 | 1 |
 | Whole templates | 0 | 0 | 7 |
-| For developers | 0 | 0 | 3 |
+| For developers | 0 | 0 | 2 |
 | Themes and styles | 0 | 0 | 35 |
 
 Still to come in 0.5.0:
@@ -825,9 +825,9 @@ Charity, Insurance Claims, Podcast, Public Services, Purchasing, Trip Companion,
 </details>
 
 <details>
-<summary>For developers: 3</summary>
+<summary>For developers: 2</summary>
 
-- **Hooks:** useTextStream, useWebSocket
+- **Hooks:** useTextStream
 - **Helpers without a page of their own:** runMany
 
 </details>
@@ -871,7 +871,7 @@ Charity, Insurance Claims, Podcast, Public Services, Purchasing, Trip Companion,
 
 <!-- sync:plan-0.6.0 -->
 
-**By name:** 643 to come. [The page on 0.6.0](docs/roadmap/0.6.0.md) names all of them and says of each what it is. With all of these, there are 3,162 React components.
+**By name:** 641 to come. [The page on 0.6.0](docs/roadmap/0.6.0.md) names all of them and says of each what it is. With all of these, there are 3,162 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -883,7 +883,7 @@ Charity, Insurance Claims, Podcast, Public Services, Purchasing, Trip Companion,
 | Sections and pages for apps | 0 | 0 | 206 |
 | Sections and pages for shops and bookings | 0 | 0 | 56 |
 | Whole templates | 0 | 0 | 6 |
-| For developers | 0 | 0 | 4 |
+| For developers | 0 | 0 | 2 |
 | Themes and styles | 0 | 0 | 20 |
 
 Still to come in 0.6.0:
@@ -971,9 +971,8 @@ Banking, Community, Health Care, Hotel, Marketplace, Smart Home
 </details>
 
 <details>
-<summary>For developers: 4</summary>
+<summary>For developers: 2</summary>
 
-- **Hooks:** useNotification, useWorker
 - **Helpers without a page of their own:** Calendar Systems, Widget Layout
 
 </details>

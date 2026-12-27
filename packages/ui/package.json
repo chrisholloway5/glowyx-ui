@@ -3640,6 +3640,10 @@
       "types": "./dist/hooks/use-motion-scope.d.ts",
       "default": "./dist/hooks/use-motion-scope.js"
     },
+    "./use-notification": {
+      "types": "./dist/hooks/use-notification.d.ts",
+      "default": "./dist/hooks/use-notification.js"
+    },
     "./use-now": {
       "types": "./dist/hooks/use-now.d.ts",
       "default": "./dist/hooks/use-now.js"
@@ -3748,6 +3752,10 @@
       "types": "./dist/hooks/use-scroll-state.d.ts",
       "default": "./dist/hooks/use-scroll-state.js"
     },
+    "./use-search-list": {
+      "types": "./dist/hooks/use-search-list.d.ts",
+      "default": "./dist/hooks/use-search-list.js"
+    },
     "./use-section-pointer": {
       "types": "./dist/hooks/use-section-pointer.d.ts",
       "default": "./dist/hooks/use-section-pointer.js"
@@ -3767,6 +3775,10 @@
     "./use-sound": {
       "types": "./dist/hooks/use-sound.d.ts",
       "default": "./dist/hooks/use-sound.js"
+    },
+    "./use-speech": {
+      "types": "./dist/hooks/use-speech.d.ts",
+      "default": "./dist/hooks/use-speech.js"
     },
     "./use-stable-callback": {
       "types": "./dist/hooks/use-stable-callback.d.ts",
@@ -3832,9 +3844,21 @@
       "types": "./dist/hooks/use-tree.d.ts",
       "default": "./dist/hooks/use-tree.js"
     },
+    "./use-tween": {
+      "types": "./dist/hooks/use-tween.d.ts",
+      "default": "./dist/hooks/use-tween.js"
+    },
     "./use-undo": {
       "types": "./dist/hooks/use-undo.d.ts",
       "default": "./dist/hooks/use-undo.js"
+    },
+    "./use-variant": {
+      "types": "./dist/hooks/use-variant.d.ts",
+      "default": "./dist/hooks/use-variant.js"
+    },
+    "./use-view-time": {
+      "types": "./dist/hooks/use-view-time.d.ts",
+      "default": "./dist/hooks/use-view-time.js"
     },
     "./use-virtual-rows": {
       "types": "./dist/hooks/use-virtual-rows.d.ts",
@@ -3852,6 +3876,10 @@
       "types": "./dist/hooks/use-web-font.d.ts",
       "default": "./dist/hooks/use-web-font.js"
     },
+    "./use-websocket": {
+      "types": "./dist/hooks/use-websocket.d.ts",
+      "default": "./dist/hooks/use-websocket.js"
+    },
     "./use-why-render": {
       "types": "./dist/hooks/use-why-render.d.ts",
       "default": "./dist/hooks/use-why-render.js"
@@ -3859,6 +3887,10 @@
     "./use-window-size": {
       "types": "./dist/hooks/use-window-size.d.ts",
       "default": "./dist/hooks/use-window-size.js"
+    },
+    "./use-worker": {
+      "types": "./dist/hooks/use-worker.d.ts",
+      "default": "./dist/hooks/use-worker.js"
     },
     "./user-menu": {
       "types": "./dist/components/ui/user-menu.d.ts",

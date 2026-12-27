@@ -22538,6 +22538,18 @@
       ]
     },
     {
+      "name": "use-notification",
+      "type": "registry:hook",
+      "title": "useNotification",
+      "description": "Tells people with a message of the system when they are in another tab or program.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-notification.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-now",
       "type": "registry:hook",
       "title": "useNow",
@@ -22850,6 +22862,18 @@
       ]
     },
     {
+      "name": "use-search-list",
+      "type": "registry:hook",
+      "title": "useSearchList",
+      "description": "Finds items in a list while somebody types, also with a slip of the pen.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-search-list.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-selection",
       "type": "registry:hook",
       "title": "useSelection",
@@ -22893,6 +22917,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-sound.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-speech",
+      "type": "registry:hook",
+      "title": "useSpeech",
+      "description": "Reads a text aloud with a voice of the device, and tells which word is spoken.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-speech.ts",
           "type": "registry:hook"
         }
       ]
@@ -23078,6 +23114,18 @@
       ]
     },
     {
+      "name": "use-tween",
+      "type": "registry:hook",
+      "title": "useTween",
+      "description": "Leads a number to its new value over time, for charts, meters and sums.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-tween.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-undo",
       "type": "registry:hook",
       "title": "useUndo",
@@ -23085,6 +23133,30 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-undo.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-variant",
+      "type": "registry:hook",
+      "title": "useVariant",
+      "description": "Gives each visitor one of several versions, and the same one at the next visit.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-variant.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-view-time",
+      "type": "registry:hook",
+      "title": "useViewTime",
+      "description": "How long somebody has really looked at an element, in seconds.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-view-time.ts",
           "type": "registry:hook"
         }
       ]
@@ -23138,6 +23210,18 @@
       ]
     },
     {
+      "name": "use-websocket",
+      "type": "registry:hook",
+      "title": "useWebSocket",
+      "description": "A WebSocket that comes back after a cut and tells how it is.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-websocket.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-why-render",
       "type": "registry:hook",
       "title": "useWhyRender",
@@ -23157,6 +23241,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-window-size.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-worker",
+      "type": "registry:hook",
+      "title": "useWorker",
+      "description": "Does heavy work in a worker, so that typing and scrolling stay smooth.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-worker.ts",
           "type": "registry:hook"
         }
       ]

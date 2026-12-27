@@ -8449,6 +8449,12 @@ export {
   useMotionScope,
 } from "./hooks/use-motion-scope.js";
 export {
+  type NotificationMessage,
+  type UseNotificationOptions,
+  type UseNotificationReturn,
+  useNotification,
+} from "./hooks/use-notification.js";
+export {
   type NowRhythm,
   type UseNowOptions,
   type UseTodayOptions,
@@ -8567,6 +8573,12 @@ export {
   type UseScrollStateReturn,
   useScrollState,
 } from "./hooks/use-scroll-state.js";
+export {
+  type SearchHit,
+  type UseSearchListOptions,
+  type UseSearchListReturn,
+  useSearchList,
+} from "./hooks/use-search-list.js";
 export { type SectionPointerHandlers, useSectionPointer } from "./hooks/use-section-pointer.js";
 export {
   type SelectionModel,
@@ -8580,6 +8592,12 @@ export {
   useSmoothText,
 } from "./hooks/use-smooth-text.js";
 export { type UseSoundOptions, type UseSoundReturn, useSound } from "./hooks/use-sound.js";
+export {
+  type SpeechStatus,
+  type UseSpeechOptions,
+  type UseSpeechReturn,
+  useSpeech,
+} from "./hooks/use-speech.js";
 export { useStableCallback } from "./hooks/use-stable-callback.js";
 export { type UseSteadyPendingOptions, useSteadyPending } from "./hooks/use-steady-pending.js";
 export {
@@ -8646,12 +8664,15 @@ export {
   type UseTreeRow,
   useTree,
 } from "./hooks/use-tree.js";
+export { type UseTweenOptions, useTween } from "./hooks/use-tween.js";
 export {
   type UndoSetOptions,
   type UseUndoOptions,
   type UseUndoReturn,
   useUndo,
 } from "./hooks/use-undo.js";
+export { type UseVariantOptions, useVariant } from "./hooks/use-variant.js";
+export { type UseViewTimeOptions, useViewTime } from "./hooks/use-view-time.js";
 export {
   useVirtualRows,
   type VirtualRow,
@@ -8674,11 +8695,20 @@ export {
   type WebFontStatus,
 } from "./hooks/use-web-font.js";
 export {
+  type SocketAddress,
+  type SocketData,
+  type SocketStatus,
+  type UseWebSocketOptions,
+  type UseWebSocketReturn,
+  useWebSocket,
+} from "./hooks/use-websocket.js";
+export {
   type UseWhyRenderOptions,
   useWhyRender,
   type WhyRenderChange,
 } from "./hooks/use-why-render.js";
 export { useWindowSize } from "./hooks/use-window-size.js";
+export { type UseWorkerOptions, type UseWorkerReturn, useWorker } from "./hooks/use-worker.js";
 export {
   type ActivityActor,
   type ActivityDay,

@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->685 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->119 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->685 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->127 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -32,7 +32,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Themes and styles](#themes-and-styles) (20) ·
 [Typography](#typography) (24) ·
 [Fonts and pairings](#fonts-and-pairings) (586) ·
-[Hooks](#hooks) (119)
+[Hooks](#hooks) (127)
 
 <!-- /sync:contents -->
 
@@ -1670,6 +1670,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [useMergedRefs](https://glowyx-ui.com/docs/hooks/use-merged-refs/) | Gives one element to several refs: the caller's, your own and a hook's. |
 | [useMoney](https://glowyx-ui.com/docs/hooks/use-money/) | Sets currency, locale and tax wording once for every price below it. |
 | [useMotionScope](https://glowyx-ui.com/docs/hooks/use-motion-scope/) | Whether the page, or a part of it, has been asked to stand still. |
+| [useNotification](https://glowyx-ui.com/docs/hooks/use-notification/) | Tells people with a message of the system when they are in another tab or program. |
 | [useNow](https://glowyx-ui.com/docs/hooks/use-now/) | The current time and the current day, ticking only as often as needed, safe on a server. |
 | [useObjectUrl](https://glowyx-ui.com/docs/hooks/use-object-url/) | Gives a chosen file an address to show it by, and frees it when it is done with. |
 | [useOptimisticValue](https://glowyx-ui.com/docs/hooks/use-optimistic-value/) | Shows a change at once, sends the last one, and goes back when saving fails. |
@@ -1696,10 +1697,12 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [useScrollRestore](https://glowyx-ui.com/docs/hooks/use-scroll-restore/) | Brings a scrolling area back to where it was when people return to a page. |
 | [useScrollSpy](https://glowyx-ui.com/docs/hooks/use-scroll-spy/) | Tells which section of a page the reader is in. |
 | [useScrollState](https://glowyx-ui.com/docs/hooks/use-scroll-state/) | Tells whether the page or an area is at its start, at its end, and which way it moves. |
+| [useSearchList](https://glowyx-ui.com/docs/hooks/use-search-list/) | Finds items in a list while somebody types, also with a slip of the pen. |
 | [useSelection](https://glowyx-ui.com/docs/hooks/use-selection/) | Which rows or cards are chosen: one, all, or a stretch with Shift. |
 | [useSharedState](https://glowyx-ui.com/docs/hooks/use-shared-state/) | State that several parts of an app share, without a provider or a package. |
 | [useSmoothText](https://glowyx-ui.com/docs/hooks/use-smooth-text/) | Lets text that arrives in lumps appear at an even pace, without falling behind. |
 | [useSound](https://glowyx-ui.com/docs/hooks/use-sound/) | Plays a short sound for an event, once people have allowed it with a press. |
+| [useSpeech](https://glowyx-ui.com/docs/hooks/use-speech/) | Reads a text aloud with a voice of the device, and tells which word is spoken. |
 | [useStableCallback](https://glowyx-ui.com/docs/hooks/use-stable-callback/) | A function that keeps its identity and still sees the newest props and state. |
 | [useSteadyPending](https://glowyx-ui.com/docs/hooks/use-steady-pending/) | Turns a loading flag into one that never flickers: it waits, then stays a moment. |
 | [useSteadyValue](https://glowyx-ui.com/docs/hooks/use-steady-value/) | Hands out the same object while its content is the same, so nothing runs again. |
@@ -1715,13 +1718,18 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [useTimeout](https://glowyx-ui.com/docs/hooks/use-timeout/) | Runs something once after a while, unless the component goes away first. |
 | [useToggle](https://glowyx-ui.com/docs/hooks/use-toggle/) | On and off, or the next of a few values, with functions safe to hand to onClick. |
 | [useTree](https://glowyx-ui.com/docs/hooks/use-tree/) | The state and the keys of a tree: what is open, chosen, ticked and in focus. |
+| [useTween](https://glowyx-ui.com/docs/hooks/use-tween/) | Leads a number to its new value over time, for charts, meters and sums. |
 | [useUndo](https://glowyx-ui.com/docs/hooks/use-undo/) | State with undo and redo, in steps that a person would call one step. |
+| [useVariant](https://glowyx-ui.com/docs/hooks/use-variant/) | Gives each visitor one of several versions, and the same one at the next visit. |
+| [useViewTime](https://glowyx-ui.com/docs/hooks/use-view-time/) | How long somebody has really looked at an element, in seconds. |
 | [useVirtualRows](https://glowyx-ui.com/docs/hooks/use-virtual-rows/) | Works out which rows of a long list are on screen, with rows of any height. |
 | [useVoiceRecorder](https://glowyx-ui.com/docs/hooks/use-voice-recorder/) | Records the microphone and hands you the sound, with its permission and its errors. |
 | [useWakeLock](https://glowyx-ui.com/docs/hooks/use-wake-lock/) | Keeps the screen from going dark while somebody cooks, presents or scans. |
 | [useWebFont](https://glowyx-ui.com/docs/hooks/use-web-font/) | Loads a font when it is first needed and says when it is there. |
+| [useWebSocket](https://glowyx-ui.com/docs/hooks/use-websocket/) | A WebSocket that comes back after a cut and tells how it is. |
 | [useWhyRender](https://glowyx-ui.com/docs/hooks/use-why-render/) | Writes to the console which prop or state made a component render, in development. |
 | [useWindowSize](https://glowyx-ui.com/docs/hooks/use-window-size/) | The width and height of the window, at most once a frame. |
+| [useWorker](https://glowyx-ui.com/docs/hooks/use-worker/) | Does heavy work in a worker, so that typing and scrolling stay smooth. |
 
 <!-- /sync:catalogue -->
 

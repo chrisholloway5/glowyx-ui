@@ -3,6 +3,9 @@ import { itemPage } from "./page.js";
 
 const { open } = itemPage("use-notification");
 
+// The others hand no worker's file to a test, and would show the messages on the desktop.
+test.skip(({ browserName }) => browserName !== "chromium", "only Chromium can do it unseen");
+
 // Playwright's small Chromium says no to every message, whatever it was allowed. The whole one takes them, and
 // without the system's own messages it shows them to nobody.
 test.use({
