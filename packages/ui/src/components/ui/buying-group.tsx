@@ -339,8 +339,9 @@ export const BuyingGroup = forwardRef<HTMLElement, BuyingGroupProps>(function Bu
               {!tie || tie.strength === "none" ? (
                 labels.none
               ) : (
-                <>
-                  <bdi>{labels[tie.strength](tie.with)}</bdi>
+                // One run of its own, or the parts change places from right to left.
+                <bdi>
+                  {labels[tie.strength](tie.with)}
                   {tie.last !== undefined && (
                     <>
                       {" · "}
@@ -353,7 +354,7 @@ export const BuyingGroup = forwardRef<HTMLElement, BuyingGroupProps>(function Bu
                       />
                     </>
                   )}
-                </>
+                </bdi>
               )}
             </span>
           </div>
