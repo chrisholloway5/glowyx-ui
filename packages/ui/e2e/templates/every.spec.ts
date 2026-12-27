@@ -63,6 +63,10 @@ for (const { id, pages, size } of templates) {
         const title = await page.title();
         expect(titles.get(title), `${path} has the title of another page`).toBeUndefined();
         titles.set(title, path);
+        // The first page stands beside the layout, whose pattern for titles goes only to the pages below it.
+        const [name = ""] = await attributes(page, "meta[property='og:site_name']", "content");
+        expect(name, `${path}: the name of the site`).not.toBe("");
+        expect(title, path).toContain(name);
         const [description = ""] = await attributes(page, "meta[name=description]", "content");
         expect(description.length, `${path}: its description`).toBeGreaterThan(40);
         expect(description.length, `${path}: its description`).toBeLessThan(170);

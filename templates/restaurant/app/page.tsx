@@ -19,12 +19,15 @@ import { SupperCard } from "@/components/supper-card";
 import { evenings } from "@/content/evenings";
 import { dishes } from "@/content/house";
 import { larder } from "@/content/larder";
-import { pages } from "@/content/site";
+import { pages, site } from "@/content/site";
 import { home } from "@/content/words";
 import { metadataOf } from "@/lib/metadata";
 import { restaurantData } from "@/lib/restaurant-data";
 
-export const metadata = metadataOf(pages.home);
+export const metadata = {
+  ...metadataOf(pages.home),
+  title: { absolute: `${site.name}: ${pages.home.title}` },
+};
 
 export default function Home() {
   const few = home.few.dishes.flatMap((id) => dishes.find((dish) => dish.id === id) ?? []);
