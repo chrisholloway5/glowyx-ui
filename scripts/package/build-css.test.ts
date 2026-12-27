@@ -86,18 +86,26 @@ describe("build.css", () => {
   );
 
   // A class it leaves out does nothing on the prebuilt route, and nothing else would tell.
-  it("leaves out no class that a component uses, but Table's two that it says in a layer", () => {
+  it("leaves out no class that a component uses, but the three that it says in rules of its own", () => {
     expect(leftOut).toContain("container");
     const layered = leftOut.filter((name) => name.includes("var(--glowyx-table-cell-color,"));
     expect(layered).toHaveLength(2);
+    const lines = leftOut.filter((name) => name.startsWith("[@layer_glowyx-lines]:"));
+    expect(lines).toHaveLength(1);
     const used = files.flatMap((file) =>
       words(readFileSync(join(src, file), "utf8"))
         .filter((word) => leftOut.includes(word))
         .map((word) => `${file}: ${word}`),
     );
-    // As Table writes them, or styles.css would have each of them twice.
+    // As Table and TimePicker write them, or styles.css would have each of them twice.
     const table = join("components", "ui", "table.tsx");
-    expect(used).toEqual(layered.map((name) => `${table}: ${name}`));
+    const timePicker = join("components", "ui", "time-picker.tsx");
+    expect(used.sort()).toEqual(
+      [
+        ...layered.map((name) => `${table}: ${name}`),
+        ...lines.map((name) => `${timePicker}: ${name}`),
+      ].sort(),
+    );
   });
 
   // Tailwind declares every name of our theme that it reads in a source, there and in no layer: a page
