@@ -18,7 +18,7 @@ import { useDateSettings } from "../../hooks/use-date-settings.js";
 import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { missingControl, useDeletionLook } from "../../lib/deletion-check-look.js";
-import { dayText, verdictOf, wayOf, waysOf } from "../../lib/deletion-check-verdict.js";
+import { attempt, dayText, verdictOf, wayOf, waysOf } from "../../lib/deletion-check-verdict.js";
 import { deletionCheckWords } from "../../lib/deletion-check-words.js";
 import { Alert, AlertDescription, AlertTitle } from "./alert.js";
 import {
@@ -244,7 +244,7 @@ function Body({
     async ({ signal }, what: "delete" | "archive", ways: DeletionWays) => {
       onBusy(true);
       try {
-        await (what === "delete" ? onDelete(ways) : onArchive?.());
+        await attempt(() => (what === "delete" ? onDelete(ways) : onArchive?.()));
       } finally {
         if (!signal.aborted) onBusy(false);
       }
@@ -265,7 +265,7 @@ function Body({
     if (open) action.run(what, ways);
   };
 
-  const { links = [], stuck = [], isLater, mayDelete } = report ? judge(report) : {};
+  const { links = [], stuck = [], from, mayDelete } = report ? judge(report) : {};
   const date = (value: string) => dayText(value, { locale, timeZone });
 
   function refuse(at: number, message: string) {
@@ -337,9 +337,7 @@ function Body({
               {countOf(link)}
             </Reason>
           ))}
-          {isLater && report.allowedFrom && (
-            <Reason icon={CalendarClockIcon}>{say.from(date(report.allowedFrom))}</Reason>
-          )}
+          {from && <Reason icon={CalendarClockIcon}>{say.from(date(from))}</Reason>}
         </ul>
       )}
       {mayDelete &&
@@ -553,7 +551,7 @@ export const DeletionCheck = forwardRef<HTMLDivElement, DeletionCheckProps>(func
       open={open}
       actionsRef={actions}
       onOpenChange={(next, details) => {
-        if (!next && busy.current) {
+        if (busy.current) {
           details.cancel();
           return;
         }

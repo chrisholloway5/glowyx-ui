@@ -223,6 +223,17 @@ describe("DeletionCheck", () => {
     expect(screen.getByRole("alertdialog")).toBeInTheDocument();
   });
 
+  it.each([undefined, "a text", new Error("")])(
+    "has its own words when %o refuses",
+    async (error) => {
+      const check = async () => ({ ...empty, blockers: [{ id: "a", text: "An open bill" }] });
+      const onArchive = () => Promise.reject(error);
+      render(view({ check, onArchive, labels: { failed: "Nicht gelöscht" } }));
+      await userEvent.click(await screen.findByRole("button", { name: "Archive instead" }));
+      expect(await screen.findByRole("alert")).toHaveTextContent("Nicht gelöscht");
+    },
+  );
+
   const linked = {
     blockers: [],
     links: [{ kind: "inv", label: "invoices", count: 1234, ways: ["delete", "move"] as const }],

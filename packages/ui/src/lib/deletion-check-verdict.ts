@@ -31,8 +31,8 @@ export interface DeletionVerdict {
   links: DeletionReport["links"];
   /** Those with no way at all: they stand in the way, as a blocker does. */
   stuck: DeletionReport["links"];
-  /** It may be deleted, but not yet. */
-  isLater: boolean;
+  /** The day it waits for, unless that has come. */
+  from: string | undefined;
   mayDelete: boolean;
 }
 
@@ -46,12 +46,13 @@ export function verdictOf(
     .filter(({ count }) => count > 0)
     .map((link) => ({ ...link, ways: link.ways.filter(isOffered) }));
   const stuck = links.filter(({ ways }) => ways.length === 0);
-  const isLater = report.allowedFrom ? isAhead(report.allowedFrom, now, timeZone) : false;
+  const { allowedFrom } = report;
+  const from = allowedFrom && isAhead(allowedFrom, now, timeZone) ? allowedFrom : undefined;
   return {
     links,
     stuck,
-    isLater,
-    mayDelete: !isLater && stuck.length === 0 && report.blockers.length === 0,
+    from,
+    mayDelete: !from && stuck.length === 0 && report.blockers.length === 0,
   };
 }
 
@@ -83,4 +84,13 @@ export function waysOf(
     else return { at, missing: "target" };
   }
   return { ways };
+}
+
+/** Runs a handler of the app's. Who refuses without a word still refuses. */
+export async function attempt(handler: () => unknown): Promise<void> {
+  try {
+    await handler();
+  } catch (error) {
+    throw error ?? new Error();
+  }
 }

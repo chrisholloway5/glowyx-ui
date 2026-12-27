@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { DeletionReport } from "../components/ui/deletion-check.js";
-import { dayText, isAhead, verdictOf, wayOf, waysOf } from "./deletion-check-verdict.js";
+import { attempt, dayText, isAhead, verdictOf, wayOf, waysOf } from "./deletion-check-verdict.js";
 
 const zone = "America/New_York";
 const at = (iso: string) => Date.parse(iso);
@@ -42,13 +42,13 @@ describe("verdictOf", () => {
   it("lets go what nothing holds", () => {
     expect(verdict({}).mayDelete).toBe(true);
     expect(verdict({ links: [link], allowedFrom: "2029-01-01" }).mayDelete).toBe(true);
-    expect(verdict({ allowedFrom: null })).toMatchObject({ isLater: false, mayDelete: true });
+    expect(verdict({ allowedFrom: null })).toMatchObject({ from: undefined, mayDelete: true });
   });
 
   it("holds for a blocker, for a later day and for a kind with no way", () => {
     expect(verdict({ blockers: [{ id: "a", text: "A bill is open" }] }).mayDelete).toBe(false);
     expect(verdict({ allowedFrom: "2031-01-01" })).toMatchObject({
-      isLater: true,
+      from: "2031-01-01",
       mayDelete: false,
     });
     const stuck = verdict({ links: [{ ...link, ways: ["move"] }] }, false);
@@ -95,5 +95,14 @@ describe("waysOf", () => {
     expect(waysOf(links, { b: "delete" }, { b: "c2" })).toEqual({
       ways: { a: { way: "keep" }, b: { way: "delete" } },
     });
+  });
+});
+
+describe("attempt", () => {
+  it("passes on a refusal, and one without a word as an error without words", async () => {
+    const no = new Error("No.");
+    await expect(attempt(() => Promise.reject(no))).rejects.toBe(no);
+    await expect(attempt(() => Promise.reject())).rejects.toEqual(new Error());
+    await expect(attempt(() => "yes")).resolves.toBeUndefined();
   });
 });
