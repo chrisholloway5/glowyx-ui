@@ -1,5 +1,5 @@
-import { useStableCallback } from "glowyx-ui";
-import { type RefObject, useEffect, useState, useSyncExternalStore } from "react";
+import { useHydrated, useStableCallback } from "glowyx-ui";
+import { type RefObject, useEffect, useState } from "react";
 
 /** After so long, in milliseconds, it stops waiting. */
 const PATIENCE = 30_000;
@@ -100,8 +100,6 @@ export function useLoaded<T>(
   };
 }
 
-const quiet = () => () => {};
-
 /** The address of the page with one name set in its query, and without a place on the page. */
 export function addressWith(name: string, value: string): string {
   const url = new URL(window.location.href);
@@ -109,13 +107,12 @@ export function addressWith(name: string, value: string): string {
   url.hash = "";
   return url.href;
 }
-/** The same for what is drawn. It is empty on the server. */
-export const usePageAddress = (name: string, value: string) =>
-  useSyncExternalStore(
-    quiet,
-    () => addressWith(name, value),
-    () => "",
-  );
+
+/** The same for what is drawn. It is empty on the server, and until the server's page has been taken over. */
+export const usePageAddress = (name: string, value: string) => {
+  const isAwake = useHydrated();
+  return isAwake ? addressWith(name, value) : "";
+};
 
 /**
  * Prints in the light colours, also at night and with the browser's own command: it leaves the dark ground off the

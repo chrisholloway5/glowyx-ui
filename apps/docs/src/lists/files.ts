@@ -19496,6 +19496,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-edge-inset",
     "hooks/use-form-reset",
     "hooks/use-format-locale",
+    "hooks/use-hydrated",
     "hooks/use-in-view",
     "hooks/use-isomorphic-layout-effect",
     "hooks/use-merged-refs",

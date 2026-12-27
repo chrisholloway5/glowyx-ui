@@ -215,7 +215,9 @@ export function ToolRecord({
               variant={at === all.length - 1 ? "default" : "outline"}
               loading={going === to}
               disabled={going !== undefined && going !== to}
-              onClick={async () => {
+              onClick={async ({ detail }) => {
+                // "Hand out" may stand here once "Take back" is done. A double click isn't meant for both.
+                if (detail > 1) return;
                 setProblem(undefined);
                 setGoing(to);
                 try {

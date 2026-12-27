@@ -62,6 +62,10 @@ const titleOf = (name: string) => {
   return words.charAt(0).toUpperCase() + words.slice(1);
 };
 
+/** The chapters of a version. An empty folder is none: git doesn't keep it, so the site has no such chapter elsewhere. */
+const chaptersIn = (version: VersionId) =>
+  numbered(version, "").filter(([, own]) => numbered(`${version}/${own}`, ".md").length > 0);
+
 /** Calls `change` with every link in some blocks. */
 function eachLink(blocks: readonly Block[], change: (link: Inline & { kind: "link" }) => void) {
   const inline = (all: readonly Inline[]) => {
@@ -86,7 +90,7 @@ function eachLink(blocks: readonly Block[], change: (link: Inline & { kind: "lin
 function readVersion(version: VersionId): Chapter[] {
   let place = 0;
   const files = new Map<string, { sheet: Sheet; source: string }>();
-  const chapters = numbered(version, "").map(([name, own], i): Chapter => {
+  const chapters = chaptersIn(version).map(([name, own], i): Chapter => {
     const chapter = titleOf(name);
     const sheets = numbered(`${version}/${own}`, ".md").map(([rest, file], j): Sheet => {
       const from = `content/handbook/${version}/${own}/${file}`;
