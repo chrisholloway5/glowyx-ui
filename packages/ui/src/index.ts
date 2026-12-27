@@ -6567,6 +6567,8 @@ export {
   type ShortcutKeysLabels,
   type ShortcutKeysOwnProps,
   type ShortcutKeysProps,
+} from "./components/ui/shortcut-keys.js";
+export {
   ShortcutsHelp,
   ShortcutsHelpContent,
   type ShortcutsHelpContentOwnProps,
@@ -8630,6 +8632,7 @@ export {
   type ParsedCron,
   parseCron,
 } from "./lib/cron.js";
+export { currencyDigits } from "./lib/currency-digits.js";
 export {
   type ExportTableOptions,
   exportTable,
@@ -9104,7 +9107,6 @@ export {
   countryCurrency,
   countryName,
   currencyCodes,
-  currencyDigits,
   currencyName,
   sortByName,
 } from "./lib/region-data.js";

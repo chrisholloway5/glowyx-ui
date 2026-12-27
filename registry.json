@@ -23601,6 +23601,18 @@
       ]
     },
     {
+      "name": "currency-digits",
+      "type": "registry:lib",
+      "title": "Currency Digits",
+      "description": "How many digits a currency has after the point, by ISO 4217.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/currency-digits.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "dashboard-math",
       "type": "registry:lib",
       "title": "Dashboard Math",
@@ -26668,6 +26680,30 @@
       "files": [
         {
           "path": "packages/ui/src/lib/shop-query.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "shortcut-keys",
+      "type": "registry:component",
+      "title": "Shortcut Keys",
+      "description": "Draws a keyboard shortcut in keys, as each system writes it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/shortcut-keys.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "shortcut-words",
+      "type": "registry:lib",
+      "title": "Shortcut Words",
+      "description": "The keys of a shortcut in words, for screen readers.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/shortcut-words.ts",
           "type": "registry:lib"
         }
       ]

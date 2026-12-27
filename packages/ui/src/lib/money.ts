@@ -1,5 +1,5 @@
+import { currencyDigits } from "./currency-digits.js";
 import { decimalParts, roundDecimal } from "./decimal-text.js";
-import { currencyDigits } from "./region-data.js";
 
 /**
  * An amount in the currency's main unit: 19.99 or "19.99", with a point in every language. A text

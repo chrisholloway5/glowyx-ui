@@ -836,6 +836,10 @@
       "types": "./dist/lib/cron.d.ts",
       "default": "./dist/lib/cron.js"
     },
+    "./currency-digits": {
+      "types": "./dist/lib/currency-digits.d.ts",
+      "default": "./dist/lib/currency-digits.js"
+    },
     "./currency-input": {
       "types": "./dist/components/ui/currency-input.d.ts",
       "default": "./dist/components/ui/currency-input.js"
@@ -2683,6 +2687,10 @@
     "./shop-data": {
       "types": "./dist/lib/shop-data.d.ts",
       "default": "./dist/lib/shop-data.js"
+    },
+    "./shortcut-keys": {
+      "types": "./dist/components/ui/shortcut-keys.d.ts",
+      "default": "./dist/components/ui/shortcut-keys.js"
     },
     "./shortcuts-help": {
       "types": "./dist/components/ui/shortcuts-help.d.ts",

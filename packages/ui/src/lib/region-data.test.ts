@@ -8,7 +8,6 @@ import {
   countryCurrency,
   countryName,
   currencyCodes,
-  currencyDigits,
   currencyName,
   sortByName,
 } from "./region-data.js";
@@ -71,19 +70,6 @@ describe("names", () => {
     for (const code of ["QQQ", "€"]) expect(currencyName(code, "en")).toBe(code);
     vi.stubGlobal("Intl", { ...Intl, DisplayNames: undefined });
     expect(countryName("DE", "en")).toBe("DE");
-  });
-});
-
-describe("currencyDigits", () => {
-  it.each([
-    ["EUR", 2],
-    ["JPY", 0],
-    ["KWD", 3],
-    ["CLF", 4],
-    ["HUF", 2],
-    ["IDR", 2],
-  ])("follows ISO 4217 for %s: %i", (code, digits) => {
-    expect(currencyDigits(code)).toBe(digits);
   });
 });
 
