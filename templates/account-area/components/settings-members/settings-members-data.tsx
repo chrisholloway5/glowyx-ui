@@ -21,8 +21,8 @@ export interface Member {
   status: "active" | "suspended";
   /** Left out for somebody who has never been there. */
   lastActiveAt?: string;
-  /** Whether they sign in with a second step. */
-  twoFactor: boolean;
+  /** Whether they sign in with a second step. Left out for whoever may not know it: to a thief it says where to begin. */
+  twoFactor?: boolean;
   /** How many keys they have now. Removing them says what becomes of these. */
   plans?: number;
   /** The directory that keeps them, such as "Northpass". They are changed there and not here. */

@@ -102,7 +102,8 @@ export interface SettingsMembersProps extends Omit<SettingsPanelProps, "children
   members?: readonly Member[];
   /** For thousands of people, whom your server searches, sorts and sends page by page. */
   paging?: MembersPaging | null;
-  invitations?: readonly Invitation[];
+  /** `null` for whoever may not see them: then there is no tab for them either. */
+  invitations?: readonly Invitation[] | null;
   requests?: readonly JoinRequest[];
   roles?: readonly MemberRole[];
   /** The role that whoever asks gets, until somebody picks another one. */
@@ -200,9 +201,10 @@ export function SettingsMembers({
   const first = givenMembers ?? (isOurs ? ourMembers : none);
   const { members, total, owners, change, ...pages } = useMembers(first, paging, roles);
   const [invitations, changeInvitations] = useKept(
-    givenInvitations ?? (isOurs ? ourInvitations : none),
+    givenInvitations ?? (isOurs && givenInvitations !== null ? ourInvitations : none),
   );
   const [requests, changeRequests] = useKept(givenRequests ?? (isOurs ? ourRequests : none));
+  const hidesInvitations = givenInvitations === null;
   const labels = { ...ourLabels, ...ownLabels };
   const Heading = `h${headingLevel}` as "h2";
   const Below = `h${headingLevel + 1}` as "h3";
@@ -539,16 +541,21 @@ export function SettingsMembers({
           <p role="status">{labels.left(team.name)}</p>
         ) : (
           <PeopleContext.Provider value={people}>
-            <Tabs defaultValue={defaultTab} className="@container/members min-w-0">
+            <Tabs
+              defaultValue={hidesInvitations && defaultTab === "invited" ? "members" : defaultTab}
+              className="@container/members min-w-0"
+            >
               <TabsList variant="line" aria-label={labels.tabs}>
                 <TabsTrigger value="members">
                   {labels.members}
                   {isThere && <TabsCount value={total} max={9999} locale={locale} />}
                 </TabsTrigger>
-                <TabsTrigger value="invited">
-                  {labels.invited}
-                  {isThere && <TabsCount value={invitations.length} max={9999} locale={locale} />}
-                </TabsTrigger>
+                {!hidesInvitations && (
+                  <TabsTrigger value="invited">
+                    {labels.invited}
+                    {isThere && <TabsCount value={invitations.length} max={9999} locale={locale} />}
+                  </TabsTrigger>
+                )}
                 {hasAsked && (
                   <TabsTrigger value="requests">
                     {labels.requests}
@@ -586,7 +593,7 @@ export function SettingsMembers({
                     )}
                   </div>
                 </PeopleTable>
-                {total === 1 && invitations.length === 0 && !loading && (
+                {total === 1 && !hidesInvitations && invitations.length === 0 && !loading && (
                   <EmptyState>
                     <EmptyStateTitle render={<Below />}>{labels.alone}</EmptyStateTitle>
                     <EmptyStateDescription>{labels.aloneText}</EmptyStateDescription>

@@ -319,9 +319,12 @@ export function PersonSheet(props: PersonSheetProps) {
   const reason = reasonFor(whyNoRemoval(person, people), person, labels);
   const isSuspended = person.status === "suspended";
   const isMe = person.id === me?.id;
+  const secondStep = person.twoFactor ? labels.secondStepOn : labels.secondStepOff;
   const facts: [string, ReactNode][] = [
     [labels.state, isSuspended ? labels.suspended : labels.active],
-    [labels.secondStep, person.twoFactor ? labels.secondStepOn : labels.secondStepOff],
+    ...(person.twoFactor === undefined
+      ? []
+      : [[labels.secondStep, secondStep] as [string, string]]),
     [labels.lastActive, <LastActive key="active" at={person.lastActiveAt} isWhole />],
     ...(person.plans === undefined ? [] : [[labels.plans, person.plans] as [string, number]]),
   ];

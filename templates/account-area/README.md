@@ -40,7 +40,7 @@ TypeScript names whatever is still missing.
 
 A page can hide a button. Whoever wants to can still send what the button would have sent, so each function in `server/connect.ts` has to look for itself:
 
-- **Who asks, and what they may do.** With each request, from the cookie. `lib/rights.ts` has the rights of each role, for both sides.
+- **Who asks, and what they may do.** With each request, from the cookie. `lib/rights.ts` has the rights of each role, for both sides. Leave out of an answer what somebody may not know, such as who has no second step: what a page only hides can be read all the same.
 - **The same answer for every address.** `signUp`, `askNewPassword` and `signIn` never say whether an address has an account, and neither may the time they take: send the mail after the answer, or answer after a fixed time.
 - **How often somebody may try.** Count wrong passwords for each name, for each network address and over all, and wrong codes for each person. Answer with `retryAfter`, and the page counts the seconds down.
 - **Passwords.** Insist on the length in `content/site.ts`, refuse those that are known from leaks, and keep a slow hash made for passwords, such as Argon2id. The stand-in does the last two only for show.
