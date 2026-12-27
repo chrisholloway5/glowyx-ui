@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 796,
+    "components": 802,
     "templates": 6,
     "icons": 7085,
     "fonts": 532,
@@ -430,6 +430,7 @@
       "invite-accept": "Accept an Invitation | Says who invites whom into what, with a way for the wrong account and a dead link.",
       "check-inbox": "Check Your Inbox | Says which mail to look for, sends it again and lets people mend a wrong address.",
       "forgot-password": "Forgot Password | Asks for the address and sends a link, without telling who has an account.",
+      "invite-team": "Invite People | Many addresses at once with a role, or a link to share, on a page or in a dialog.",
       "new-password": "New Password | Sets a new password from the link in the mail, and says what happens to other devices.",
       "sign-in-card": "Sign-in Card | Address, password, passkey and two providers in one quiet card: what most apps need.",
       "sign-up-card": "Sign-up Card | Name, address and one password with honest advice: an account in under a minute.",
@@ -438,7 +439,12 @@
     },
     "sections-settings": {
       "settings-account": "Account Settings | The address you sign in with, the ones that get you back in, a phone number, and the end.",
+      "settings-appearance": "Appearance Settings | Light or dark, colour, text size, room, contrast and movement, shown as you choose.",
+      "settings-billing": "Billing Settings | The plan, the next payment to the cent, how it is paid and the last bills.",
+      "settings-plans": "Change Plan | The plans from inside the app, with today's sum before anything changes.",
       "settings-sessions": "Devices and Sessions | Every device and program that is signed in, and one press to end any of it.",
+      "settings-members": "Members | Who is in the workspace, with roles, open invitations and requests to join.",
+      "settings-notifications": "Notification Settings | What to be told about and where, with a pause, quiet hours and a daily summary.",
       "settings-password": "Password Settings | Changes the password, or adds a first one for people who came in through a provider.",
       "settings-profile": "Profile Settings | Picture, name, short name and a few lines about yourself, beside the card that others see.",
       "settings-security": "Security Settings | What protects the account at a glance, the next thing to do, and what happened lately.",

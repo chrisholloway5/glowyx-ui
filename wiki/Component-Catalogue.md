@@ -27,7 +27,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Commerce](#commerce) (62) ·
 [Templates](#templates) (6) ·
 [Website sections](#website-sections) (82) ·
-[App sections](#app-sections) (32) ·
+[App sections](#app-sections) (38) ·
 [Shop sections](#shop-sections) (16) ·
 [Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (24) ·
@@ -864,7 +864,10 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [AI: project space](https://glowyx-ui.com/docs/blocks/ai-projects/) | Chats, files and standing instructions for one piece of work, kept together. |
 | [AI: start](https://glowyx-ui.com/docs/blocks/ai-start/) | The first screen of an assistant: a greeting, a box to ask in and ideas to begin. |
 | [Analytics dashboard](https://glowyx-ui.com/docs/blocks/analytics-dashboard/) | A sales dashboard you install and make your own: key numbers, charts, a target and recent orders, built from Glowyx's charts and components. |
+| [Appearance Settings](https://glowyx-ui.com/docs/blocks/settings-appearance/) | Light or dark, colour, text size, room, contrast and movement, shown as you choose. |
+| [Billing Settings](https://glowyx-ui.com/docs/blocks/settings-billing/) | The plan, the next payment to the cent, how it is paid and the last bills. |
 | [Bulk Change](https://glowyx-ui.com/docs/blocks/bulk-change/) | Changes some fields of many records at once, with a look at the result before. |
+| [Change Plan](https://glowyx-ui.com/docs/blocks/settings-plans/) | The plans from inside the app, with today's sum before anything changes. |
 | [Check Your Inbox](https://glowyx-ui.com/docs/blocks/check-inbox/) | Says which mail to look for, sends it again and lets people mend a wrong address. |
 | [Confirm Address Email](https://glowyx-ui.com/docs/blocks/email-confirm/) | Asks to confirm an address by button or code, and says what to do if it wasn't you. |
 | [Create Form](https://glowyx-ui.com/docs/blocks/form-create/) | A form page in sections, each with its explanation beside the fields, then Create. |
@@ -873,8 +876,11 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Export Dialog](https://glowyx-ui.com/docs/blocks/export-dialog/) | Which rows, which columns and in what form: a file that arrives as expected. |
 | [Figures in a Row](https://glowyx-ui.com/docs/blocks/figures-row/) | Three to six key figures side by side, each with its change and a small line. |
 | [Forgot Password](https://glowyx-ui.com/docs/blocks/forgot-password/) | Asks for the address and sends a link, without telling who has an account. |
+| [Invite People](https://glowyx-ui.com/docs/blocks/invite-team/) | Many addresses at once with a role, or a link to share, on a page or in a dialog. |
+| [Members](https://glowyx-ui.com/docs/blocks/settings-members/) | Who is in the workspace, with roles, open invitations and requests to join. |
 | [Needs You Now](https://glowyx-ui.com/docs/blocks/panel-attention/) | What has to be dealt with today, worst first, each with its next step and an Undo. |
 | [New Password](https://glowyx-ui.com/docs/blocks/new-password/) | Sets a new password from the link in the mail, and says what happens to other devices. |
+| [Notification Settings](https://glowyx-ui.com/docs/blocks/settings-notifications/) | What to be told about and where, with a pause, quiet hours and a daily summary. |
 | [Password Settings](https://glowyx-ui.com/docs/blocks/settings-password/) | Changes the password, or adds a first one for people who came in through a provider. |
 | [Profile Settings](https://glowyx-ui.com/docs/blocks/settings-profile/) | Picture, name, short name and a few lines about yourself, beside the card that others see. |
 | [Quick Create Drawer](https://glowyx-ui.com/docs/blocks/form-drawer/) | A short form that opens over the list, saves, and can begin the next one at once. |

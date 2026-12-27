@@ -1169,6 +1169,7 @@ import inputGroupContextItem from "../content/items/input-group-context.ts";
 import intervalPlanItem from "../content/items/interval-plan.ts";
 import intervalTimerItem from "../content/items/interval-timer.ts";
 import inviteAcceptItem from "../content/items/invite-accept.ts";
+import inviteTeamItem from "../content/items/invite-team.ts";
 import invoiceItem from "../content/items/invoice.ts";
 import invoiceCheckItem from "../content/items/invoice-check.ts";
 import itemListItem from "../content/items/item-list.ts";
@@ -1574,11 +1575,16 @@ import sequenceDiagramLinesItem from "../content/items/sequence-diagram-lines.ts
 import sequenceDiagramRowsItem from "../content/items/sequence-diagram-rows.ts";
 import sessionTimeoutItem from "../content/items/session-timeout.ts";
 import settingsAccountItem from "../content/items/settings-account.ts";
+import settingsAppearanceItem from "../content/items/settings-appearance.ts";
+import settingsBillingItem from "../content/items/settings-billing.ts";
 import settingsFormsItem from "../content/items/settings-forms.ts";
 import settingsListItem from "../content/items/settings-list.ts";
+import settingsMembersItem from "../content/items/settings-members.ts";
+import settingsNotificationsItem from "../content/items/settings-notifications.ts";
 import settingsPageItem from "../content/items/settings-page.ts";
 import settingsPartsItem from "../content/items/settings-parts.ts";
 import settingsPasswordItem from "../content/items/settings-password.ts";
+import settingsPlansItem from "../content/items/settings-plans.ts";
 import settingsProfileItem from "../content/items/settings-profile.ts";
 import settingsSecurityItem from "../content/items/settings-security.ts";
 import settingsSessionsItem from "../content/items/settings-sessions.ts";
@@ -2750,7 +2756,10 @@ export const items = listOf(
   aiProjectsItem,
   aiStartItem,
   analyticsDashboardItem,
+  settingsAppearanceItem,
+  settingsBillingItem,
   bulkChangeItem,
+  settingsPlansItem,
   checkInboxItem,
   emailConfirmItem,
   formCreateItem,
@@ -2759,8 +2768,11 @@ export const items = listOf(
   exportDialogItem,
   figuresRowItem,
   forgotPasswordItem,
+  inviteTeamItem,
+  settingsMembersItem,
   panelAttentionItem,
   newPasswordItem,
+  settingsNotificationsItem,
   settingsPasswordItem,
   settingsProfileItem,
   formDrawerItem,

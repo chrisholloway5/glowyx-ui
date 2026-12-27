@@ -25,6 +25,8 @@ testSectionContract(SettingsMembers, {
     { members: [], loading: true },
   ],
   data,
+  // Only a browser says aloud that the table is loading, half a second after the script is there.
+  changing: "[data-slot=announcer]",
   addresses: ["members"],
   later: [
     // Drawn with a row that needs it, in a menu, a dialog or the sheet, or on another tab.

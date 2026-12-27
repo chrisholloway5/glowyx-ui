@@ -20,7 +20,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 11 of 17 points finished | 392 finished, 2 being made, 30 to come, 436 fonts and pairings finished |
+| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 11 of 17 points finished | 398 finished, 2 being made, 24 to come, 436 fonts and pairings finished |
 | [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 1,083 to come |
 | [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 778 to come |
 | [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 643 to come |
@@ -33,7 +33,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | | Released | Finished for 0.3.0 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
-| **React components**, with sections and pages to copy | 417 | +379 | +1 | **797** | 6,000 or more | 0.6.0 | 13 % `■□□□□□□□□□` |
+| **React components**, with sections and pages to copy | 417 | +385 | +1 | **803** | 6,000 or more | 0.6.0 | 13 % `■□□□□□□□□□` |
 | **Whole templates**: a finished website or app to start from | 0 | +6 | 0 | **6** | 30 or more | 0.6.0 | 20 % `■■□□□□□□□□` |
 | **Icons**, each counted once, though every one comes in five styles | 1,245 | +5,840 | 0 | **7,085** | 30,000 or more | 0.6.0 | 23 % `■■□□□□□□□□` |
 | **Fonts**, without the pairings | 130 | +402 | 0 | **532** | 1,500 or more | 0.6.0 | 35 % `■■■□□□□□□□` |
@@ -76,9 +76,9 @@ The React components by group, each with a goal of its own for 0.6.0:
 | Interactive effects | 23 | +12 | 96 | 134 | 265 | 13 % `■□□□□□□□□□` |
 | Animated icons | 20 | +18 | 124 | 148 | 310 | 12 % `■□□□□□□□□□` |
 | Sections and pages for websites | 0 | +82 | 446 | 482 | 1,010 | 8 % `□□□□□□□□□□` |
-| Sections and pages for apps | 1 | +31 | 441 | 547 | 1,020 | 3 % `□□□□□□□□□□` |
+| Sections and pages for apps | 1 | +37 | 435 | 547 | 1,020 | 3 % `□□□□□□□□□□` |
 | Sections and pages for shops and bookings | 0 | +16 | 125 | 119 | 260 | 6 % `□□□□□□□□□□` |
-| **Together** | 417 | +379 | 2,367 | 3,197 | 6,360 | 12 % `■□□□□□□□□□` |
+| **Together** | 417 | +385 | 2,361 | 3,197 | 6,360 | 12 % `■□□□□□□□□□` |
 
 - **Released** is what the newest version has.
 - **Finished for 0.3.0** is new and checked, and waits for that version. You can't install it yet.
@@ -225,7 +225,7 @@ The components work in Safari's engine and on a screen as small as a phone's, an
 
 Checked, and brought together on [a branch of its own](https://github.com/chrisholloway5/glowyx-ui/tree/pieces). `npm install glowyx-ui` doesn't have it yet.
 
-**828 pieces wait for 0.3.0.** [The page on 0.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.0.md) says of each what it is.
+**834 pieces wait for 0.3.0.** [The page on 0.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.0.md) says of each what it is.
 
 <details>
 <summary>Components: 195</summary>
@@ -283,11 +283,11 @@ Animated Actions, Animated Alerts, Animated Arrows, Animated Communication, Anim
 </details>
 
 <details>
-<summary>Sections and pages for apps: 31</summary>
+<summary>Sections and pages for apps: 37</summary>
 
 - **Dashboards:** Figures in a Row, Needs You Now, Start Page, Trend with a Breakdown
-- **Sign-in and first steps:** Accept an Invitation, Check Your Inbox, Forgot Password, New Password, Sign-in Card, Sign-up Card, Two-step Challenge, Verify Code
-- **Settings:** Account Settings, Devices and Sessions, Password Settings, Profile Settings, Security Settings, Settings on One Page, Settings Shell, Two-step Setup
+- **Sign-in and first steps:** Accept an Invitation, Check Your Inbox, Forgot Password, Invite People, New Password, Sign-in Card, Sign-up Card, Two-step Challenge, Verify Code
+- **Settings:** Account Settings, Appearance Settings, Billing Settings, Change Plan, Devices and Sessions, Members, Notification Settings, Password Settings, Profile Settings, Security Settings, Settings on One Page, Settings Shell, Two-step Setup
 - **Work screens:** Bulk Change, Create Form, Export Dialog, Quick Create Drawer, Sidebar Shell
 - **AI:** AI: ask your documents, AI: chat, AI: project space, AI: start
 - **Messages and media:** Confirm Address Email, Digest Email
@@ -582,7 +582,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 - [x] **Help inside an app:** a search for every page and command, a list of the keyboard shortcuts, a help panel, and a corner that shows what is still running.
 - [x] **Movement:** more icons that move, signs that something is loading, and a button that stops everything moving on a page.
 
-**By name:** 392 finished, 2 being made, 30 to come, 436 fonts and pairings finished. [The page on 0.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 820 React components.
+**By name:** 398 finished, 2 being made, 24 to come, 436 fonts and pairings finished. [The page on 0.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 820 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -591,7 +591,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 | Effects | 24 | 0 | 0 |
 | Animated icons | 18 | 0 | 0 |
 | Sections and pages for websites | 82 | 0 | 4 |
-| Sections and pages for apps | 31 | 0 | 13 |
+| Sections and pages for apps | 37 | 0 | 7 |
 | Sections and pages for shops and bookings | 16 | 0 | 4 |
 | Whole templates | 6 | 0 | 4 |
 | For developers | 5 | 2 | 2 |
@@ -616,10 +616,9 @@ Still to come in 0.3.0:
 </details>
 
 <details>
-<summary>Sections and pages for apps: 13</summary>
+<summary>Sections and pages for apps: 7</summary>
 
-- **Sign-in and first steps:** Invite People
-- **Settings:** Appearance Settings, Assistant Settings, Billing Settings, Change Plan, Members, Notification Settings, Payment Failed, Usage and Limits
+- **Settings:** Assistant Settings, Payment Failed, Usage and Limits
 - **Work screens:** Record Page, Report Page, Table Screen, Table with Detail Panel
 
 </details>
@@ -720,7 +719,7 @@ Each of them goes through the same steps:
 - [ ] The changelog, and what somebody who updates from 0.2 has to know.
 - [ ] It is approved, and published on npm. The command that starts a template works from that moment on.
 
-**Ready so far, and not released yet: 379 more React components, 6 more whole templates, 5,840 more icons, 402 more fonts, 633 more CSS variables and 3 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.2.
+**Ready so far, and not released yet: 385 more React components, 6 more whole templates, 5,840 more icons, 402 more fonts, 633 more CSS variables and 3 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.2.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
@@ -728,7 +727,7 @@ Each of them goes through the same steps:
 | The same in every variant, size and state | 29,842 | 9,658 | Every combination that you can ask for with props |
 | [Icons](https://glowyx-ui.com/docs/icons/) | 7,085 | 5,840 | Each in 5 styles: outline, thin, bold, solid and duotone |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 105 | 3 | Among the new ones: useWebFont, useEventDrag, useRouterLinks |
-| [Sections](https://glowyx-ui.com/docs/blocks/) | 130 | 129 | Parts of a page and whole pages, to copy |
+| [Sections](https://glowyx-ui.com/docs/blocks/) | 136 | 135 | Parts of a page and whole pages, to copy |
 | [Fonts](https://glowyx-ui.com/docs/fonts/) | 586 | 436 | 532 typefaces, and 54 pairings of them |
 | [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 1,269 | 633 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 

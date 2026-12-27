@@ -9594,6 +9594,62 @@
       ]
     },
     {
+      "name": "settings-appearance",
+      "type": "registry:block",
+      "title": "Appearance Settings",
+      "description": "Light or dark, colour, text size, room, contrast and movement, shown as you choose.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/settings-appearance/settings-appearance.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-appearance/settings-appearance-choices.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-appearance/settings-appearance-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-appearance/settings-appearance-formats.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-appearance/settings-appearance-preview.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-billing",
+      "type": "registry:block",
+      "title": "Billing Settings",
+      "description": "The plan, the next payment to the cent, how it is paid and the last bills.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/settings-billing/settings-billing.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-billing/settings-billing-act.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-billing/settings-billing-bill-to.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-billing/settings-billing-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-billing/settings-billing-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "bulk-change",
       "type": "registry:block",
       "title": "Bulk Change",
@@ -9629,6 +9685,30 @@
         },
         {
           "path": "apps/docs/src/blocks/bulk-change/bulk-change-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-plans",
+      "type": "registry:block",
+      "title": "Change Plan",
+      "description": "The plans from inside the app, with today's sum before anything changes.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/settings-plans/settings-plans.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-plans/settings-plans-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-plans/settings-plans-order.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-plans/settings-plans-sample.ts",
           "type": "registry:component"
         }
       ]
@@ -9826,6 +9906,82 @@
       ]
     },
     {
+      "name": "invite-team",
+      "type": "registry:block",
+      "title": "Invite People",
+      "description": "Many addresses at once with a role, or a link to share, on a page or in a dialog.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/invite-team/invite-team.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/invite-team/invite-team-addresses.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/invite-team/invite-team-choice.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/invite-team/invite-team-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/invite-team/invite-team-link.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/invite-team/invite-team-sample.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/invite-team/invite-team-state.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-members",
+      "type": "registry:block",
+      "title": "Members",
+      "description": "Who is in the workspace, with roles, open invitations and requests to join.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/settings-members/settings-members.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-members/settings-members-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-members/settings-members-pages.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-members/settings-members-people.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-members/settings-members-person.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-members/settings-members-rules.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-members/settings-members-sample.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-members/settings-members-waiting.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "panel-attention",
       "type": "registry:block",
       "title": "Needs You Now",
@@ -9869,6 +10025,42 @@
         },
         {
           "path": "apps/docs/src/blocks/new-password/new-password-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-notifications",
+      "type": "registry:block",
+      "title": "Notification Settings",
+      "description": "What to be told about and where, with a pause, quiet hours and a daily summary.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/settings-notifications/settings-notifications.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-notifications/settings-notifications-browser.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-notifications/settings-notifications-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-notifications/settings-notifications-known.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-notifications/settings-notifications-pause.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-notifications/settings-notifications-sample.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-notifications/settings-notifications-times.tsx",
           "type": "registry:component"
         }
       ]
