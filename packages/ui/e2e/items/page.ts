@@ -114,8 +114,9 @@ export interface PageChecks {
 export const isOfFirefox = (text: string) =>
   // Of each that changes while it scrolls: where a menu goes along with its button, or rows are drawn on the way.
   /scroll-linked positioning effect/.test(text) ||
-  // Of Playwright's own script, which looks at a page with touch before it has loaded.
-  text.includes("chrome://juggler/");
+  // Of Playwright's own scripts, which look at a page before it has loaded: with touch, or to find a part.
+  text.includes("chrome://juggler/") ||
+  /Layout was forced before the page was fully loaded.*debugger eval code/.test(text);
 
 /**
  * items/<slug>.fixture.tsx, whose exported components are its scenes: rendered to HTML in Node, and
