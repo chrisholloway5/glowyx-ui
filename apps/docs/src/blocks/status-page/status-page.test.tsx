@@ -203,7 +203,13 @@ describe("the page", () => {
   });
 
   it("marks planned work that is going on, says so at the top, and drops what is over", () => {
-    const work = (id: string, from: string, to: string) => ({ id, title: id, from, to, services: [] });
+    const work = (id: string, from: string, to: string) => ({
+      id,
+      title: id,
+      from,
+      to,
+      services: [],
+    });
     render(
       <StatusPage
         now={Date.parse(updatedAt)}

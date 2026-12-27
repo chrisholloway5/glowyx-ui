@@ -41,10 +41,10 @@ import {
   labels as ourLabels,
   locale as ourLocale,
   planned as ourPlanned,
+  updatedAt as ourUpdated,
   type StatusGroup,
   type StatusPageIncident,
   type StatusWork,
-  updatedAt as ourUpdated,
   text,
 } from "./status-page-data";
 import { knownStatus, type OverallStatus, overallOf, shareBelow } from "./status-page-rules";
@@ -191,7 +191,7 @@ export function StatusPage({
   const course = (incident: StatusPageIncident) => (
     <Timeline size="sm" className="mt-3">
       {incident.updates.map((update, i) => (
-        // Two steps may have one moment. Counted from the first one, as new ones come before it.
+        // biome-ignore lint/suspicious/noArrayIndexKey: two steps may have one moment. Counted from the first one, as new ones come before it.
         <TimelineItem key={incident.updates.length - i}>
           <TimelineMarker />
           <TimelineContent>
@@ -347,6 +347,7 @@ export function StatusPage({
           </div>
         ))}
 
+        {/* biome-ignore lint/a11y/noStaticElementInteractions: it only notes where the focus is. */}
         <div
           className="min-w-0"
           onFocus={() => {
