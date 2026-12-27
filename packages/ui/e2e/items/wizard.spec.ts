@@ -210,8 +210,12 @@ for (const width of [320, 1000]) {
 test("a step comes from the side people go to, and with reduced motion it doesn't move", async ({
   page,
 }) => {
-  const comes = () =>
-    page.evaluate(async () => {
+  const comes = async () => {
+    // It takes 150 ms, and two frames can take longer than that on a busy computer.
+    await page.addStyleTag({
+      content: "[data-slot=wizard-step] { transition-duration: 60s !important }",
+    });
+    return page.evaluate(async () => {
       const [first] = document.querySelectorAll<HTMLElement>("[data-slot=wizard-step]");
       const next = document.querySelector<HTMLElement>("[data-slot=wizard-next]");
       if (!first || !next) throw new Error("It isn't there");
@@ -223,6 +227,7 @@ test("a step comes from the side people go to, and with reduced motion it doesn'
         (each) => (each.effect as KeyframeEffect).getKeyframes()[0]?.translate,
       );
     });
+  };
   await open(page, "Slow");
   expect(await comes()).toContain("8px");
   await open(page, "Slow", { dir: "rtl" });
