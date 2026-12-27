@@ -353,7 +353,11 @@ export function EmailFacts({
               const fact = pair[at];
               return fact ? (
                 <EmailText key={at} size="sm" space={row < pairs.length - 1 ? 12 : space}>
-                  <span data-slot="email-facts-label" style={{ color: emailColors.muted }}>
+                  <span
+                    data-slot="email-facts-label"
+                    suppressHydrationWarning
+                    style={{ color: emailColors.muted }}
+                  >
                     {fact.label}
                   </span>
                   <br />
@@ -386,6 +390,8 @@ export function EmailFacts({
             >
               <th
                 scope="row"
+                // It may be a day, which a server and a browser of another age write differently.
+                suppressHydrationWarning
                 style={{
                   ...cell,
                   ...labelBreaks(label),
