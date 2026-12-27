@@ -4,8 +4,6 @@ import { cn } from "cn";
 import {
   type ForwardedRef,
   forwardRef,
-  type KeyboardEvent,
-  type MouseEvent,
   type ReactElement,
   type SyntheticEvent,
   useEffect,
@@ -20,6 +18,15 @@ import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { initialsOf } from "../../lib/avatar-initials.js";
+import {
+  controlIn,
+  type FieldHold,
+  focusControl,
+  holdField,
+  isText,
+  keepFrom,
+  typeInto,
+} from "../../lib/field-in-use-hold.js";
 import { Avatar, AvatarFallback, AvatarImage } from "./avatar.js";
 import { Button } from "./button.js";
 
@@ -45,6 +52,8 @@ export interface FieldInUseLabels {
   asked: string;
   /** Before the text that was not taken. Default "What you typed:". */
   typed: string;
+  /** Said when a text was not taken. Default "What you typed is kept below the field". */
+  kept: string;
   /** Default "Put it back in". */
   putBack: string;
   /** Default "Let it go". */
@@ -58,6 +67,7 @@ const english: FieldInUseLabels = {
   ask: "Ask for it",
   asked: "Asked",
   typed: "What you typed:",
+  kept: "What you typed is kept below the field",
   putBack: "Put it back in",
   drop: "Let it go",
 };
@@ -65,13 +75,16 @@ const english: FieldInUseLabels = {
 export interface FieldInUseOwnProps {
   /** Who is typing in it now, somebody else. Default `null`. */
   by?: FieldInUsePerson | null | undefined;
-  /** The Field with its control. */
-  children: ReactElement;
-  /** Milliseconds without a key after which it is let go. Default `20000`. */
+  /**
+   * The Field with its control. As a function it is told whether the field is somebody else's: give
+   * `readOnly` to a control that knows it itself, such as a Select, or `disabled` to a Slider.
+   */
+  children: ReactElement | ((field: { readOnly: boolean }) => ReactElement);
+  /** Milliseconds without a change after which it is let go; `Infinity` for never. Default `20000`. */
   releaseAfter?: number | undefined;
-  /** Called with the first key or change. `false`, also later, refuses it. Default: none. */
+  /** Called with the first change. `false`, also later, refuses it. Default: none. */
   // biome-ignore lint/suspicious/noConfusingVoidType: a function that returns nothing must fit too.
-  onClaim?: (() => void | Promise<boolean>) | undefined;
+  onClaim?: (() => void | boolean | Promise<boolean | void>) | undefined;
   /** Called when the field is let go again. Default: none. */
   onRelease?: ((reason: FieldInUseReason) => void) | undefined;
   /** "Ask for it". Without it there is no button. Default: none. */
@@ -87,42 +100,16 @@ export type FieldInUseProps = FieldInUseOwnProps & Omit<PartProps<"div">, keyof 
 /** A minute of nothing from the other person. */
 const SILENT = 60_000;
 
-const CONTROL = "[role=combobox],textarea,input:not([type=hidden]):not([aria-hidden=true]),select";
+/** Longer than this a timer of the browser fires at once. */
+const LONGEST = 2 ** 31 - 1;
+/** So long after a press or a key a new value is what the reader did. */
+const DOING = 500;
 
-type Control = HTMLElement & { value?: string; readOnly?: boolean };
-
-const isText = (control: Element | null): control is HTMLInputElement | HTMLTextAreaElement =>
-  control instanceof HTMLTextAreaElement ||
-  (control instanceof HTMLInputElement && !/checkbox|radio|file|range|color/.test(control.type));
-
-/** What is in it, for a person who types: nothing for a control of another kind. */
-const textOf = (control: Element | null) => (isText(control) ? control.value : "");
-
-/** Sets what the reader may see of a field that is somebody else's, and takes it back. */
-function lock(control: Control, describedBy: string | null) {
-  const set = (name: string, value: string | null) => {
-    if (control.getAttribute(name) === value) return;
-    if (value === null) control.removeAttribute(name);
-    else control.setAttribute(name, value);
-  };
-  const ids = (control.getAttribute("aria-describedby") ?? "")
-    .split(" ")
-    .filter((id) => id && !id.endsWith("-in-use"));
-  set("aria-describedby", [...ids, describedBy].filter(Boolean).join(" ") || null);
-  if (describedBy !== null) {
-    set("aria-readonly", "true");
-    if (isText(control) && !control.readOnly) {
-      control.readOnly = true;
-      control.dataset.inUseLocked = "";
-    }
-  } else if (control.dataset.inUseLocked !== undefined) {
-    delete control.dataset.inUseLocked;
-    control.readOnly = false;
-    set("aria-readonly", null);
-  } else if (!isText(control)) {
-    set("aria-readonly", null);
-  }
-}
+/** All that a reader can do to a field. */
+const ACTS =
+  "KeyDown KeyUp PointerDown PointerUp MouseDown MouseUp Click DoubleClick TouchStart Wheel Paste Cut Drop DragOver".split(
+    " ",
+  );
 
 /**
  * Keeps a field for the person who types in it: somebody else's is read-only, has their name and face
@@ -147,21 +134,44 @@ export const FieldInUse = forwardRef<HTMLDivElement, FieldInUseProps>(function F
   const id = `${useId()}-in-use`;
   const root = useRef<HTMLElement>(null);
   const ref = useMergedRefs(root, forwardedRef);
-  const control = useRef<Control | null>(null);
-  const find = () => root.current?.querySelector<Control>(CONTROL) ?? null;
+  const isTold = typeof children === "function";
 
   const [mine, setMine] = useState<"claiming" | "mine" | null>(null);
   /** What was typed and not taken. */
-  const [kept, setKept] = useState<string | null>(null);
+  const [kept, setKept] = useState<readonly { key: number; text: string }[]>([]);
   const [asked, setAsked] = useState<string | null>(null);
   const [silent, setSilent] = useState<string | null>(null);
 
   const claimed = useRef(false);
+  /** Without an answer nobody knows whether what was typed is taken. */
+  const answered = useRef(true);
   const claim = useRef(0);
   const typed = useRef("");
   const pause = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const acted = useRef(0);
+
+  const count = useRef(0);
+  /** The kept text that is being typed on. */
+  const live = useRef<number | null>(null);
+  const isNews = useRef(false);
+  const keepText = (text: string) => {
+    if (!text) return;
+    live.current ??= ++count.current;
+    const key = live.current;
+    isNews.current = true;
+    setKept((all) =>
+      all.some((one) => one.key === key)
+        ? all.map((one) => (one.key === key ? { key, text } : one))
+        : [...all, { key, text }],
+    );
+  };
+  const letGo = (key: number | null) => {
+    if (live.current === key) live.current = null;
+    setKept((all) => all.filter((one) => one.key !== key));
+  };
 
   const release = useStableCallback((reason: FieldInUseReason) => {
+    acted.current = 0;
     if (!claimed.current) return;
     claimed.current = false;
     setMine(null);
@@ -171,33 +181,44 @@ export const FieldInUse = forwardRef<HTMLDivElement, FieldInUseProps>(function F
   /** Whoever else it is, the text stays beside. */
   const lose = useStableCallback(() => {
     claimed.current = false;
+    answered.current = true;
+    claim.current += 1;
+    acted.current = 0;
     setMine(null);
-    if (typed.current) setKept(typed.current);
+    keepText(typed.current);
   });
 
   const begin = () => {
     clearTimeout(pause.current);
-    pause.current = setTimeout(release, releaseAfter, "pause");
+    if (releaseAfter <= LONGEST) pause.current = setTimeout(release, releaseAfter, "pause");
     if (claimed.current) return;
     claimed.current = true;
+    answered.current = false;
     claim.current += 1;
     const turn = claim.current;
+    // biome-ignore lint/suspicious/noConfusingVoidType: no answer is a yes.
+    const settle = (yes: boolean | void) => {
+      if (turn !== claim.current) return;
+      if (yes === false) {
+        lose();
+        return;
+      }
+      answered.current = true;
+      if (claimed.current) setMine("mine");
+      if (live.current !== null) letGo(live.current);
+    };
     const answer = onClaim?.();
-    if (!answer) {
-      setMine("mine");
+    if (typeof answer !== "object") {
+      settle(answer);
       return;
     }
     setMine("claiming");
-    const settle = (yes: boolean) => {
-      if (turn !== claim.current) return;
-      if (!yes) lose();
-      else if (claimed.current) setMine("mine");
-    };
     answer.then(settle, () => settle(false));
   };
 
-  const input = () => {
-    typed.current = textOf(find());
+  const type = (control: Element | null) => {
+    typed.current = isText(control) ? control.value : "";
+    if (!typed.current) live.current = null;
     begin();
   };
 
@@ -214,43 +235,43 @@ export const FieldInUse = forwardRef<HTMLDivElement, FieldInUseProps>(function F
   const byId = by?.id ?? null;
   // Somebody else has it: what one had claimed is theirs now.
   useIsomorphicLayoutEffect(() => {
-    if (byId !== null && claimed.current) lose();
+    if (byId !== null && (claimed.current || !answered.current)) lose();
+    live.current = null;
   }, [byId, lose]);
 
-  // The control is drawn by the Field, which may draw it again at any time.
-  const describedBy = by ? id : null;
-  useIsomorphicLayoutEffect(() => {
-    const element = root.current as HTMLElement;
-    const apply = () => {
-      const found = find();
-      control.current = found;
-      if (found) lock(found, describedBy);
-    };
-    apply();
-    const observer = new MutationObserver(apply);
-    observer.observe(element, {
-      subtree: true,
-      childList: true,
-      attributeFilter: ["aria-describedby", "readonly"],
-    });
-    return () => observer.disconnect();
+  const hold = useRef<FieldHold | null>(null);
+  // A step, a tick or a day has no input event: it is one's own when it follows one's own press.
+  const onValue = useStableCallback(() => {
+    const element = root.current;
+    if (by || !(Date.now() - acted.current < DOING || element?.matches(":active"))) return;
+    type(controlIn(element));
   });
+  useIsomorphicLayoutEffect(() => {
+    const holding = holdField(root.current as HTMLElement, onValue);
+    hold.current = holding;
+    return holding.end;
+  }, [onValue]);
+  const describedBy = by ? id : null;
+  useIsomorphicLayoutEffect(() => hold.current?.set(describedBy, isTold));
 
   /** Where the caret was, to stay there when their value comes. */
   const caret = useRef<readonly [number, number] | null>(null);
   const keep = () => {
-    const found = find();
+    const found = controlIn(root.current);
     if (isText(found) && found.selectionStart !== null) {
       caret.current = [found.selectionStart, found.selectionEnd as number];
     }
   };
+  const before = useRef(by);
   const [value, setValue] = useState("");
   useIsomorphicLayoutEffect(() => {
-    const found = find();
+    const found = controlIn(root.current);
     const now = isText(found) ? found.value : (found?.textContent ?? "");
     if (now === value) return;
     setValue(now);
-    if (!by || !isText(found) || found !== found.ownerDocument.activeElement) return;
+    // Their last value may come together with the field.
+    const isTheirs = by || before.current;
+    if (!isTheirs || !isText(found) || found !== found.ownerDocument.activeElement) return;
     const [start, end] = caret.current ?? [now.length, now.length];
     if (found.selectionStart !== null) {
       found.setSelectionRange(Math.min(start, now.length), Math.min(end, now.length));
@@ -266,38 +287,45 @@ export const FieldInUse = forwardRef<HTMLDivElement, FieldInUseProps>(function F
   }, [byId, value]);
 
   const { announce, region } = useAnnounce({ delay: 100 });
-  const before = useRef(by);
+  const isInUse = () => {
+    const element = root.current;
+    const isOpen = element?.querySelector("[aria-expanded=true]");
+    return isOpen || element?.contains(element.ownerDocument.activeElement);
+  };
   const say = useStableCallback(() => {
     const was = before.current;
     before.current = by;
-    const element = root.current;
-    if (!element?.contains(element.ownerDocument.activeElement)) return;
-    if (by) announce(words.editing(by.name));
-    else if (was) announce(words.free(was.name));
+    const news = isNews.current ? [words.kept] : [];
+    isNews.current = false;
+    if (by?.id !== was?.id) news.unshift(by ? words.editing(by.name) : words.free(was?.name ?? ""));
+    if (news.length > 0 && isInUse()) announce(news.join(". "));
   });
-  useEffect(() => {
-    if (before.current?.id !== (byId ?? undefined)) say();
-  }, [byId, say]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: these two are what there is to say
+  useEffect(() => say(), [byId, kept, say]);
   // A new person has not been asked.
   if (asked !== null && asked !== byId) setAsked(null);
 
-  useFocusHandover(root, `${byId} ${kept === null}`, find);
+  useFocusHandover(root, `${byId} ${!onAsk} ${kept.length}`, () => focusControl(root.current));
 
-  /** A control that takes no readOnly, such as a Select, must not be opened or changed. */
-  const block = (event: SyntheticEvent) => {
-    if (!by || (event.target as Element).closest?.("[data-slot=field-in-use-note]")) return false;
-    if (isText(find())) return false;
-    const { key, ctrlKey, metaKey } = event as unknown as KeyboardEvent;
-    if (key === "Tab" || key === "Escape" || ctrlKey || metaKey) return false;
-    event.preventDefault();
+  const act = (event: SyntheticEvent) => {
+    if (!by) {
+      if ((event as SyntheticEvent & { key?: string }).key !== "Tab") acted.current = Date.now();
+    } else keepFrom(root.current as HTMLElement, event, isTold);
+    keep();
+  };
+  /** Dictation, an input method and a password manager write past every lock. */
+  const pastLock = (event: SyntheticEvent) => {
+    const target = event.target as Element;
+    if (!by || (isTold && !isText(target))) return;
     event.stopPropagation();
-    // A prevented press gives no focus, and the mouse events may never follow.
-    if (/^(pointer|mouse)down$/.test(event.type)) find()?.focus();
-    return true;
+    const text = hold.current?.undo(target) ?? "";
+    const last = kept.find((one) => one.key === live.current)?.text ?? "";
+    if (text && !text.startsWith(last)) live.current = null;
+    keepText(text);
   };
 
   const face = size === "sm" ? "xs" : "sm";
-  const note = (by || kept !== null) && (
+  const note = (by || kept.length > 0) && (
     <div
       data-slot="field-in-use-note"
       className={cn("flex min-w-0 flex-col gap-1.5", size === "sm" ? "text-xs" : "text-sm")}
@@ -308,7 +336,7 @@ export const FieldInUse = forwardRef<HTMLDivElement, FieldInUseProps>(function F
             {by.src && <AvatarImage src={by.src} alt="" />}
             <AvatarFallback>{initialsOf(by.name)}</AvatarFallback>
           </Avatar>
-          <span id={id} data-slot="field-in-use-status" className="wrap-anywhere min-w-0 flex-1">
+          <span id={id} data-slot="field-in-use-status" className="wrap-anywhere min-w-0 flex-auto">
             {silent === by.id ? words.silent(by.name) : words.editing(by.name)}
           </span>
           {onAsk && (
@@ -327,25 +355,36 @@ export const FieldInUse = forwardRef<HTMLDivElement, FieldInUseProps>(function F
           )}
         </div>
       )}
-      {kept !== null && (
-        <div data-slot="field-in-use-kept" className="flex min-w-0 flex-wrap items-center gap-2">
+      {kept.map(({ key, text }) => (
+        <div
+          key={key}
+          data-slot="field-in-use-kept"
+          className="flex min-w-0 flex-wrap items-center gap-2"
+        >
           <span
+            id={`${id}-${key}`}
             data-slot="field-in-use-typed"
-            className="wrap-anywhere min-w-0 flex-1 whitespace-pre-wrap"
+            className="wrap-anywhere min-w-0 flex-auto whitespace-pre-wrap"
           >
-            {words.typed} <bdi>{kept}</bdi>
+            {words.typed} <bdi>{text}</bdi>
           </span>
           {!by && (
             <Button
               size="sm"
               variant="outline"
+              aria-describedby={`${id}-${key}`}
               onClick={() => {
-                const found = find() as HTMLInputElement;
-                const proto = Object.getPrototypeOf(found);
-                Object.getOwnPropertyDescriptor(proto, "value")?.set?.call(found, kept);
-                found.focus();
-                setKept(null);
-                found.dispatchEvent(new Event("input", { bubbles: true }));
+                const found = controlIn(root.current);
+                if (!isText(found)) return;
+                const stood = found.value;
+                live.current = null;
+                // What one has typed there meanwhile is not lost for it either.
+                if (stood === typed.current && kept.every((one) => one.text !== stood)) {
+                  keepText(stood);
+                }
+                letGo(key);
+                live.current = null;
+                typeInto(found, text);
               }}
             >
               {words.putBack}
@@ -354,15 +393,16 @@ export const FieldInUse = forwardRef<HTMLDivElement, FieldInUseProps>(function F
           <Button
             size="sm"
             variant="ghost"
+            aria-describedby={`${id}-${key}`}
             onClick={() => {
-              find()?.focus();
-              setKept(null);
+              focusControl(root.current)?.focus();
+              letGo(key);
             }}
           >
             {words.drop}
           </Button>
         </div>
-      )}
+      ))}
     </div>
   );
 
@@ -374,7 +414,7 @@ export const FieldInUse = forwardRef<HTMLDivElement, FieldInUseProps>(function F
       ...props,
       children: (
         <>
-          {children}
+          {typeof children === "function" ? children({ readOnly: by !== null }) : children}
           {note}
           {region}
         </>
@@ -382,36 +422,21 @@ export const FieldInUse = forwardRef<HTMLDivElement, FieldInUseProps>(function F
     },
     ref as ForwardedRef<HTMLElement>,
     {
-      onInput: input,
-      onKeyDownCapture: (event: KeyboardEvent<HTMLElement>) => {
-        if (block(event) || by) return;
-        const found = find();
-        const changes = event.key.length === 1 || /^(Backspace|Delete)$/.test(event.key);
-        // A text field says so itself, with input.
-        if (!isText(found) && changes && !event.ctrlKey && !event.metaKey) begin();
-      },
-      onKeyUpCapture: keep,
-      onMouseUpCapture: (event: MouseEvent<HTMLElement>) => {
-        if (!block(event)) keep();
+      ...Object.fromEntries(ACTS.map((name) => [`on${name}Capture`, act])),
+      onInputCapture: pastLock,
+      onChangeCapture: pastLock,
+      onInput: ({ target }: SyntheticEvent) => {
+        // Not the search in a popup.
+        if (root.current?.contains(target as Element)) type(target as Element);
       },
       onSelectCapture: keep,
-      onMouseDownCapture: block,
-      onPointerDownCapture: block,
-      onPointerUpCapture: block,
-      onClickCapture: (event: MouseEvent<HTMLElement>) => {
-        if (block(event) || by) return;
-        if ((event.target as Element).closest("[role=option]")) begin();
-      },
       onBlur: () => {
         setTimeout(() => {
-          const element = root.current;
-          const found = control.current;
-          if (!element || found?.getAttribute("aria-expanded") === "true") return;
-          if (!element.contains(element.ownerDocument.activeElement)) release("blur");
+          if (root.current && !isInUse()) release("blur");
         });
       },
       "data-size": size,
-      "data-state": by ? "theirs" : kept !== null ? "refused" : (mine ?? "free"),
+      "data-state": by ? "theirs" : kept.length > 0 ? "refused" : (mine ?? "free"),
     },
   );
 });

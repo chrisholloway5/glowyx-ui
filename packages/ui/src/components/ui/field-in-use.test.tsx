@@ -458,6 +458,231 @@ describe("FieldInUse", () => {
     expect(said()).toBe("Cleo is done, you can type");
   });
 
+  it("takes no text that comes past the lock, and keeps it beside", async () => {
+    const user = userEvent.setup();
+    const onClaim = vi.fn();
+    const changed = vi.fn();
+    const draw = (by?: typeof ben, uncontrolled = false) => (
+      <FieldInUse by={by} onClaim={onClaim}>
+        <Input
+          aria-label="Title"
+          {...(uncontrolled ? { defaultValue: "Plan" } : { value: "Plan" })}
+          onChange={changed}
+          onInput={changed}
+        />
+      </FieldInUse>
+    );
+    // The end of a word of an input method, dictation, a password manager.
+    const dictate = (text: string) => {
+      const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
+      set?.call(box(), text);
+      fireEvent.input(box(), { inputType: "insertCompositionText" });
+    };
+    for (const uncontrolled of [false, true]) {
+      const view = render(draw(ben, uncontrolled));
+      dictate("Planning");
+      expect(box()).toHaveValue("Plan");
+      expect(changed).not.toHaveBeenCalled();
+      expect(onClaim).not.toHaveBeenCalled();
+      expect(root()).toHaveTextContent("What you typed: Planning");
+      await user.click(screen.getByRole("button", { name: "Let it go" }));
+      view.unmount();
+    }
+  });
+
+  it("says a false that comes at once is a refusal, and no answer is none", async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<App onClaim={() => false} />);
+    await user.type(box(), "a");
+    expect(root()).toHaveTextContent("What you typed: a");
+    unmount();
+    render(<App onClaim={async () => {}} />);
+    await user.type(box(), "b");
+    await act(async () => {});
+    expect(root()).toHaveAttribute("data-state", "mine");
+    expect(root()).not.toHaveTextContent("What you typed");
+  });
+
+  it("what was let go doesn't come back with a late refusal", async () => {
+    const user = userEvent.setup();
+    let answer: (yes: boolean) => void = () => {};
+    const onClaim = () => new Promise<boolean>((done) => (answer = done));
+    const { rerender } = render(<App onClaim={onClaim} />);
+    await user.type(box(), "Mine");
+    rerender(<App onClaim={onClaim} by={ben} />);
+    await user.click(screen.getByRole("button", { name: "Let it go" }));
+    await act(async () => answer(false));
+    expect(root()).not.toHaveTextContent("What you typed");
+  });
+
+  it("keeps what was typed without an answer, also when it was let go before they came", async () => {
+    const user = userEvent.setup();
+    const onClaim = () => new Promise<boolean>(() => {});
+    const { rerender } = render(<App onClaim={onClaim} />);
+    await user.type(box(), "Mine");
+    await user.click(screen.getByRole("button", { name: "Elsewhere" }));
+    await act(() => new Promise((done) => setTimeout(done, 20)));
+    rerender(<App onClaim={onClaim} by={ben} text="Theirs" />);
+    expect(root()).toHaveTextContent("What you typed: Mine");
+  });
+
+  it("a second refusal doesn't take the place of the first", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<App onClaim={() => Promise.resolve(false)} />);
+    await user.type(box(), "Mine");
+    await waitFor(() => expect(root()).toHaveTextContent("What you typed: Mine"));
+    await user.clear(box());
+    await user.type(box(), "Other");
+    await waitFor(() => expect(root()).toHaveTextContent("Other"));
+    expect(root()).toHaveTextContent("Mine");
+    rerender(<App />);
+    const [first, second] = screen.getAllByRole("button", { name: "Put it back in" });
+    expect(first).toHaveAccessibleDescription("What you typed: Mine");
+    expect(second).toHaveAccessibleDescription(/Other/);
+    await user.click(first as HTMLElement);
+    expect(box()).toHaveValue("Mine");
+    // What stood there was typed too.
+    expect(root()).toHaveTextContent("Other");
+  });
+
+  it("a text that is typed on is kept once, as it is in the end", async () => {
+    const user = userEvent.setup();
+    render(<App onClaim={() => Promise.resolve(false)} />);
+    await user.type(box(), "Mine and more");
+    await waitFor(() => expect(root()).toHaveTextContent("What you typed: Mine and more"));
+    expect(screen.getAllByRole("button", { name: "Let it go" })).toHaveLength(1);
+  });
+
+  it("says that the text is kept, to somebody who can't see it", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const { rerender } = render(<App />);
+    await user.type(box(), "Mine");
+    rerender(<App by={ben} text="Theirs" />);
+    await passTime(300);
+    expect(said()).toBe("Ben is editing this. What you typed is kept below the field");
+  });
+
+  it("the caret stays when their last value comes with the field", () => {
+    const { rerender } = render(<App by={ben} text="Summer" />);
+    act(() => box().focus());
+    box().setSelectionRange(2, 2);
+    fireEvent.keyUp(box());
+    rerender(<App text="Summer plan" />);
+    expect(box().selectionStart).toBe(2);
+  });
+
+  it("gives back a readOnly and an aria-readonly that the app has set meanwhile", async () => {
+    const draw = (by: typeof ben | undefined, readOnly: boolean) => (
+      <FieldInUse by={by}>
+        <Input aria-label="Title" value="x" readOnly={readOnly} onChange={() => {}} />
+      </FieldInUse>
+    );
+    const { rerender } = render(draw(ben, false));
+    rerender(draw(ben, true));
+    await act(async () => {});
+    rerender(draw(undefined, true));
+    expect(box()).toHaveAttribute("readonly");
+    rerender(draw(ben, true));
+    rerender(draw(undefined, true));
+    rerender(draw(undefined, false));
+    await act(async () => {});
+    expect(box()).not.toHaveAttribute("readonly");
+    expect(box()).not.toHaveAttribute("aria-readonly");
+  });
+
+  it("holds without an end when it is told to", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const onRelease = vi.fn();
+    render(<App releaseAfter={Number.POSITIVE_INFINITY} onRelease={onRelease} />);
+    await user.type(box(), "a");
+    await passTime(60_000, 10_000);
+    expect(onRelease).not.toHaveBeenCalled();
+  });
+
+  it("a control that knows readOnly itself is told so, and is left alone otherwise", async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    const onClaim = vi.fn();
+    const draw = (by?: typeof ben) => (
+      <FieldInUse by={by} onClaim={onClaim}>
+        {({ readOnly }) => (
+          <Field>
+            <Select readOnly={readOnly} defaultValue="s" onValueChange={onValueChange}>
+              <SelectTrigger aria-label="Size">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="s">Small</SelectItem>
+                <SelectItem value="l">Large</SelectItem>
+              </SelectContent>
+            </Select>
+          </Field>
+        )}
+      </FieldInUse>
+    );
+    const { rerender } = render(draw(ben));
+    const size = screen.getByRole("combobox");
+    expect(size).toHaveAttribute("aria-readonly", "true");
+    expect(size).toHaveAccessibleDescription("Ben is editing this");
+    // It may be opened, to see what there is to choose, and nothing can be chosen.
+    await user.click(size);
+    await user.click(await screen.findByRole("option", { name: "Large" }));
+    expect(onValueChange).not.toHaveBeenCalled();
+    await user.keyboard("{Escape}");
+    rerender(draw());
+    expect(size).not.toHaveAttribute("aria-readonly", "true");
+    act(() => size.focus());
+    await user.keyboard("{Enter}");
+    await screen.findByRole("listbox");
+    expect(onClaim).not.toHaveBeenCalled();
+    await user.keyboard("{ArrowDown}{Enter}");
+    expect(onValueChange.mock.calls.map(([next]) => next)).toEqual(["l"]);
+    expect(onClaim).toHaveBeenCalledTimes(1);
+  });
+
+  it("a key that types does nothing else in a text that takes none", () => {
+    for (const isTold of [false, true]) {
+      const field = <Input aria-label="Title" defaultValue="Plan" />;
+      const { unmount } = render(<FieldInUse by={ben}>{isTold ? () => field : field}</FieldInUse>);
+      // Some browsers go back a page, or scroll it, for these.
+      for (const key of ["Backspace", " ", "a"]) {
+        expect(fireEvent.keyDown(box(), { key })).toBe(false);
+      }
+      for (const key of ["ArrowLeft", "End", "Enter"]) {
+        expect(fireEvent.keyDown(box(), { key })).toBe(true);
+      }
+      expect(fireEvent.keyDown(box(), { key: "c", ctrlKey: true })).toBe(true);
+      unmount();
+    }
+  });
+
+  it("leaves the keys of the browser and a link in the field alone", async () => {
+    const user = userEvent.setup();
+    const pressed = vi.fn((event: { preventDefault: () => void }) => event.preventDefault());
+    render(
+      <FieldInUse by={ben}>
+        <div>
+          <input type="checkbox" aria-label="Sent" />
+          <a href="/help" onClick={pressed}>
+            Help
+          </a>
+        </div>
+      </FieldInUse>,
+    );
+    await user.click(screen.getByRole("link"));
+    expect(pressed).toHaveBeenCalledTimes(1);
+    const box = screen.getByRole("checkbox");
+    for (const key of ["F5", "Tab", "Escape", "ContextMenu"]) {
+      expect(fireEvent.keyDown(box, { key })).toBe(true);
+    }
+    expect(fireEvent.keyDown(box, { key: "ArrowLeft", altKey: true })).toBe(true);
+    expect(fireEvent.keyDown(box, { key: "s", ctrlKey: true })).toBe(true);
+    expect(fireEvent.keyDown(box, { key: " " })).toBe(false);
+    expect(fireEvent.keyDown(box, { key: "ArrowDown", altKey: true })).toBe(false);
+  });
+
   it("uses its words", () => {
     render(<App by={ben} labels={{ editing: (name) => `${name} schreibt` }} />);
     expect(root()).toHaveTextContent("Ben schreibt");
