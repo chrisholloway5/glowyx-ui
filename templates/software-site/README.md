@@ -25,6 +25,8 @@ Loomferry doesn't exist, and nor do its customers. In this order you never see h
 10. **A wrong address:** `components/not-found-page/not-found-page-data.tsx` has the words of that page and the pages that it names. If you take a page down, write it into `removed` there, and an old link still leads on.
 11. **Customers:** the names in `components/logos-row/logos-row-data.tsx` are invented, and the quotes in `components/testimonials-grid/testimonials-grid-data.tsx` are samples. The page says so with the word Sample until no `sample: true` is left in both files. Put in customers who agreed to stand there and what they have said, or take both sections out of `app/page.tsx`.
 
+**Another language:** put it into `lang` on `<html>` in `app/layout.tsx`, and into `locale` in `content/prices.ts` and in the `-data.tsx` files that have one. One that is written from right to left also takes two things in that layout: `dir="rtl"` on `<html>`, which turns the pages round, and `<DirectionProvider direction="rtl">`, a component of Glowyx UI, around all that stands in `<body>`, so that the arrow keys turn too.
+
 ## Pictures of your product
 
 The eight screens of Loomferry lie in `public/product/`, and `content/pictures.ts` says what each shows, for people who don't see it. Put yours in their place, under the same names and in the same sizes, and write their sentences anew:

@@ -476,6 +476,8 @@ test("guesses from a wrong address which page was meant, and leads to it", async
   const guess = main.getByRole("heading", { name: "Did you mean" }).locator("..");
   await expect(guess.getByRole("link")).toHaveAttribute("href", `${pathOf(id)}/pricing`);
   expect(await main.getByRole("link").count()).toBeGreaterThan(4);
+  // What Next.js hands to a page stays out of the elements.
+  await expect(page.locator("[params], [searchparams]")).toHaveCount(0);
   await guess.getByRole("link").click();
   await expect(page).toHaveURL(/\/pricing\/?$/);
 });

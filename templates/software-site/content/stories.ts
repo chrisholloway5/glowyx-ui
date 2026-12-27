@@ -27,6 +27,6 @@ export const stories = {
     id: "offline",
     title: "Works in the cellar",
     description:
-      "No signal under the stage? The day is on every phone, and catches up when there is one.",
+      "No signal under the stage? The day is on every phone, and catches up with the others as soon as there is one.",
   },
 } satisfies { [Id in Story["id"]]: Story & { id: Id } };
