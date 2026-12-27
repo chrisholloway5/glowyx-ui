@@ -82,6 +82,7 @@ The site is built from the goods, so a new article, another name or a new campai
 - [ ] `isPretend` in `lib/server.ts` is `false`, the three files that pretend are gone, and your server checks all that stands above.
 - [ ] You have bought something yourself, had a payment refused, and sent something back.
 - [ ] Terms and privacy notice are yours, a lawyer has read them, and the notices above them are gone. The privacy notice says what your server, your payment provider and your carrier keep.
+- [ ] What the law of your countries asks of a shop besides these pages is there. In the EU that is, among other things, a button with which people withdraw from the contract (since 19 June 2026: here they do it by letter, by mail or with a return), the address of the maker and the warnings beside each article, and words on the button that orders which say that it costs money (`place` in `components/checkout-steps/checkout-steps-data.tsx`). Your lawyer knows the rest.
 - [ ] The privacy notice names all that you have added. The site as it comes sets no cookies and loads nothing from other servers. A payment provider and statistics change that.
 
 `npm run build` writes a site that any host for Next.js can serve. If it stands below a path, such as `/shop`, set `NEXT_PUBLIC_BASE_PATH=/shop` both when you build it and when you start it with `npm start`. The campaign and what is “new” are decided by the day of the build.
