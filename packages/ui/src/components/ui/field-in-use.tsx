@@ -167,10 +167,7 @@ export const FieldInUse = forwardRef<HTMLDivElement, FieldInUseProps>(function F
         : [...all, { key, text }],
     );
   };
-  const letGo = (key: number | null) => {
-    if (live.current === key) live.current = null;
-    setKept((all) => all.filter((one) => one.key !== key));
-  };
+  const letGo = (key: number | null) => setKept((all) => all.filter((one) => one.key !== key));
 
   const release = useStableCallback((reason: FieldInUseReason) => {
     acted.current = 0;
@@ -207,7 +204,7 @@ export const FieldInUse = forwardRef<HTMLDivElement, FieldInUseProps>(function F
       }
       answered.current = true;
       if (claimed.current) setMine("mine");
-      if (live.current !== null) letGo(live.current);
+      letGo(live.current);
     };
     const answer = onClaim?.();
     if (typeof answer !== "object") {
@@ -240,7 +237,7 @@ export const FieldInUse = forwardRef<HTMLDivElement, FieldInUseProps>(function F
   const byId = by?.id ?? null;
   // Somebody else has it: what one had claimed is theirs now.
   useIsomorphicLayoutEffect(() => {
-    if (byId !== null && (claimed.current || !answered.current)) lose();
+    if (claimed.current || !answered.current) lose();
     live.current = null;
   }, [byId, lose]);
 
@@ -329,7 +326,7 @@ export const FieldInUse = forwardRef<HTMLDivElement, FieldInUseProps>(function F
     if (!root.current?.contains(target)) return;
     const text = hold.current?.undo(target) ?? "";
     const last = kept.find((one) => one.key === live.current)?.text ?? "";
-    if (text && !text.startsWith(last)) live.current = null;
+    if (!text.startsWith(last)) live.current = null;
     keepText(text);
   };
 

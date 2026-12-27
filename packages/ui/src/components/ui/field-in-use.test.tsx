@@ -55,6 +55,25 @@ function Resets({ answer }: { answer: () => boolean }) {
   );
 }
 
+/** Sending takes back what was switched on. */
+function Sent({ onClaim }: { onClaim: () => void }) {
+  const [isOn, setIsOn] = useState(false);
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        setIsOn(false);
+      }}
+    >
+      <FieldInUse onClaim={onClaim}>
+        <button type="submit" role="switch" aria-checked={isOn} onFocus={() => setIsOn(true)}>
+          On
+        </button>
+      </FieldInUse>
+    </form>
+  );
+}
+
 const box = () => screen.getByRole("textbox", { name: "Title" }) as HTMLInputElement;
 const root = () => document.querySelector("[data-slot=field-in-use]") as HTMLElement;
 const said = () => root().querySelector("[data-slot=announcer]")?.textContent;
@@ -493,30 +512,49 @@ describe("FieldInUse", () => {
     const user = userEvent.setup();
     const onClaim = vi.fn();
     const changed = vi.fn();
-    const draw = (by?: typeof ben, uncontrolled = false) => (
-      <FieldInUse by={by} onClaim={onClaim}>
+    const draw = (by?: typeof ben, uncontrolled = false, isTold = false) => {
+      const field = (
         <Input
           aria-label="Title"
           {...(uncontrolled ? { defaultValue: "Plan" } : { value: "Plan" })}
           onChange={changed}
           onInput={changed}
         />
-      </FieldInUse>
-    );
+      );
+      return (
+        <FieldInUse by={by} onClaim={onClaim}>
+          {isTold ? () => field : field}
+        </FieldInUse>
+      );
+    };
     // The end of a word of an input method, dictation, a password manager.
     const dictate = (text: string) => {
       const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
       set?.call(box(), text);
       fireEvent.input(box(), { inputType: "insertCompositionText" });
     };
-    for (const uncontrolled of [false, true]) {
-      const view = render(draw(ben, uncontrolled));
+    for (const [uncontrolled, isTold] of [
+      [false, false],
+      [true, false],
+      [true, true],
+    ]) {
+      const view = render(draw(ben, uncontrolled, isTold));
       dictate("Planning");
       expect(box()).toHaveValue("Plan");
       expect(changed).not.toHaveBeenCalled();
       expect(onClaim).not.toHaveBeenCalled();
       expect(root()).toHaveTextContent("What you typed: Planning");
-      await user.click(screen.getByRole("button", { name: "Let it go" }));
+      const rows = () => root().querySelectorAll("[data-slot=field-in-use-kept]");
+      // The next words of the same, and then other ones.
+      dictate("Planning it");
+      expect(rows()).toHaveLength(1);
+      dictate("Planted");
+      expect(rows()).toHaveLength(2);
+      expect(root()).toHaveTextContent("What you typed: Planning it");
+      for (let left = 2; left > 0; left -= 1) {
+        await user.click(screen.getAllByRole("button", { name: "Let it go" })[0] as HTMLElement);
+      }
+      expect(rows()).toHaveLength(0);
       view.unmount();
     }
   });
@@ -744,6 +782,211 @@ describe("FieldInUse", () => {
     expect(fireEvent.keyDown(box, { key: "s", ctrlKey: true })).toBe(true);
     expect(fireEvent.keyDown(box, { key: " " })).toBe(false);
     expect(fireEvent.keyDown(box, { key: "ArrowDown", altKey: true })).toBe(false);
+  });
+
+  it("a refused tick keeps no text, and what the app then resets claims nothing", async () => {
+    const onClaim = vi.fn(() => false);
+    render(
+      <FieldInUse onClaim={onClaim}>
+        <input type="checkbox" aria-label="Sent" />
+      </FieldInUse>,
+    );
+    await userEvent.setup().click(screen.getByRole("checkbox"));
+    await waitFor(() => expect(onClaim).toHaveBeenCalledTimes(1));
+    expect(document.querySelector("[data-slot=field-in-use-kept]")).toBeNull();
+  });
+
+  it("a value that the app sets anew after sending is no change of one's own", async () => {
+    const user = userEvent.setup();
+    const onClaim = vi.fn();
+    render(<Sent onClaim={onClaim} />);
+    await user.click(screen.getByRole("switch"));
+    await act(() => new Promise((done) => setTimeout(done, 20)));
+    expect(screen.getByRole("switch")).toHaveAttribute("aria-checked", "false");
+    expect(onClaim).toHaveBeenCalledTimes(1);
+  });
+
+  it("without an answer the text is kept once, for the first who comes", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<App onClaim={() => new Promise(() => {})} />);
+    await user.type(box(), "Mine");
+    rerender(<App by={ben} text="Theirs" />);
+    await user.click(screen.getByRole("button", { name: "Let it go" }));
+    rerender(<App text="Theirs" />);
+    expect(root()).toHaveAttribute("data-state", "free");
+    rerender(<App by={{ id: "cem", name: "Cem" }} text="Theirs" />);
+    expect(root()).not.toHaveTextContent("What you typed:");
+  });
+
+  it("a refused text that is typed on and then taken is kept no longer", async () => {
+    const user = userEvent.setup();
+    const answers = [false, true];
+    render(<App onClaim={() => answers.shift()} />);
+    await user.type(box(), "a");
+    expect(root()).toHaveTextContent("What you typed: a");
+    await user.type(box(), "b");
+    expect(box()).toHaveValue("ab");
+    expect(root()).not.toHaveTextContent("What you typed:");
+  });
+
+  it("a text of an earlier turn stays, though one goes on from the same words", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<App onClaim={() => new Promise(() => {})} />);
+    await user.type(box(), "Mine");
+    rerender(<App by={ben} onClaim={() => false} />);
+    rerender(<App onClaim={() => false} />);
+    await user.type(box(), "{Backspace}");
+    const rows = () => [...root().querySelectorAll("bdi")].map((row) => row.textContent);
+    await waitFor(() => expect(rows()).toEqual(["Mine", "Min"]));
+  });
+
+  it("a drag that lasts is one's own, but not while the field is somebody else's", async () => {
+    const onClaim = vi.fn();
+    const draw = (now: number, by?: typeof ben) => (
+      <FieldInUse by={by} onClaim={onClaim}>
+        {/* biome-ignore lint/a11y/useFocusableInteractive: only its value counts here */}
+        <span role="slider" aria-label="Volume" aria-valuenow={now} />
+      </FieldInUse>
+    );
+    const { rerender } = render(draw(1, ben));
+    vi.spyOn(root(), "matches").mockImplementation((selector) => selector === ":active");
+    rerender(draw(2, ben));
+    await act(async () => {});
+    expect(onClaim).not.toHaveBeenCalled();
+    rerender(draw(2));
+    rerender(draw(3));
+    await waitFor(() => expect(onClaim).toHaveBeenCalledTimes(1));
+  });
+
+  it("their value moves no caret of a text, and asks none of what has none", () => {
+    const { rerender } = render(<App />);
+    fireEvent.change(box(), { target: { value: "Sum" } });
+    act(() => box().focus());
+    box().setSelectionRange(1, 1);
+    fireEvent.keyUp(box());
+    rerender(<App by={ben} text="Summer" />);
+    expect(box().selectionStart).toBe(1);
+    // On its way, before the key has come up again.
+    box().setSelectionRange(3, 3);
+    rerender(<App by={ben} text="Summer" size="sm" />);
+    expect(box().selectionStart).toBe(3);
+
+    const draw = (value: string, by?: typeof ben) => (
+      <FieldInUse by={by}>
+        {value.length > 1 ? (
+          <button type="button" role="combobox" aria-expanded="false" aria-controls="none">
+            {value}
+          </button>
+        ) : (
+          <input type="number" aria-label="Copies" value={value} onChange={() => {}} />
+        )}
+      </FieldInUse>
+    );
+    const other = render(draw("1"));
+    const copies = screen.getByRole("spinbutton");
+    act(() => copies.focus());
+    fireEvent.keyUp(copies);
+    other.rerender(draw("2", ben));
+    expect(copies).toHaveFocus();
+    other.rerender(draw("Small", ben));
+    act(() => screen.getByRole("combobox").focus());
+    other.rerender(draw("Large", ben));
+    expect(screen.getByRole("combobox")).toHaveFocus();
+  });
+
+  it("a choice of theirs begins the silent minute anew too", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const draw = (value: string) => (
+      <FieldInUse by={ben}>
+        <button type="button" role="combobox" aria-expanded="false" aria-controls="none">
+          {value}
+        </button>
+      </FieldInUse>
+    );
+    const { rerender } = render(draw("Small"));
+    await passTime(40_000, 10_000);
+    rerender(draw("Large"));
+    await passTime(40_000, 10_000);
+    expect(root()).toHaveTextContent("Ben is editing this");
+    await passTime(30_000, 10_000);
+    expect(root()).not.toHaveTextContent("Ben is editing this");
+  });
+
+  it("keeps the claim while a popup of the field has the focus, and stands a field without a control", async () => {
+    const user = userEvent.setup();
+    const onRelease = vi.fn();
+    const draw = (isOpen: boolean) => (
+      <>
+        <FieldInUse onRelease={onRelease}>
+          <Input aria-label="Title" role="combobox" aria-expanded={isOpen} aria-controls="none" />
+        </FieldInUse>
+        <FieldInUse>
+          <p>Loading</p>
+        </FieldInUse>
+        <button type="button">Elsewhere</button>
+      </>
+    );
+    const { rerender } = render(draw(true));
+    await user.type(screen.getByRole("combobox"), "a");
+    act(() => screen.getByRole("button", { name: "Elsewhere" }).focus());
+    await act(() => new Promise((done) => setTimeout(done, 20)));
+    expect(onRelease).not.toHaveBeenCalled();
+    rerender(draw(false));
+    await user.click(screen.getByText("Loading"));
+    await user.click(screen.getByRole("combobox"));
+    await user.click(screen.getByRole("button", { name: "Elsewhere" }));
+    await waitFor(() => expect(onRelease.mock.calls).toEqual([["blur"]]));
+  });
+
+  it("the same person who comes back can be asked again", async () => {
+    const user = userEvent.setup();
+    const onAsk = vi.fn();
+    const { rerender } = render(<App by={ben} onAsk={onAsk} />);
+    const ask = () => root().querySelector("button") as HTMLElement;
+    await user.click(ask());
+    expect(ask()).toHaveAttribute("aria-disabled", "true");
+    rerender(<App onAsk={onAsk} />);
+    rerender(<App by={ben} onAsk={onAsk} />);
+    await user.click(ask());
+    expect(onAsk).toHaveBeenCalledTimes(2);
+  });
+
+  it("a value that comes while one goes through with Tab is not one's own", async () => {
+    const onClaim = vi.fn();
+    const draw = (isOn: boolean) => (
+      <FieldInUse onClaim={onClaim}>
+        <button type="button" role="switch" aria-checked={isOn}>
+          On
+        </button>
+      </FieldInUse>
+    );
+    const { rerender } = render(draw(false));
+    fireEvent.keyUp(screen.getByRole("switch"), { key: "Tab" });
+    rerender(draw(true));
+    await act(async () => {});
+    expect(onClaim).not.toHaveBeenCalled();
+    fireEvent.keyUp(screen.getByRole("switch"), { key: " " });
+    rerender(draw(false));
+    await waitFor(() => expect(onClaim).toHaveBeenCalledTimes(1));
+  });
+
+  it("what is told by itself is left to the app, also what is no text", () => {
+    const onChange = vi.fn();
+    render(
+      <FieldInUse by={ben}>
+        {({ readOnly }) => (
+          <input
+            type="checkbox"
+            aria-label="Sent"
+            aria-readonly={readOnly}
+            checked={false}
+            onChange={onChange}
+          />
+        )}
+      </FieldInUse>,
+    );
+    fireEvent.click(screen.getByRole("checkbox"));
+    expect(onChange).toHaveBeenCalledTimes(1);
   });
 
   it("uses its words", () => {
