@@ -68,6 +68,7 @@ export function useGridEdit<Row>(options: GridEditOptions<Row>) {
     // Its field stands there anyway.
     if (options.editorOf(column)?.always) return false;
     options.reveal(cell);
+    line.current = cell.row;
     const place = { id: getRowId(row), column: column.id };
     const before = heldValue(column, row, store.markOf(place.id, place.column));
     // Nobody has to type again what couldn't be saved. A letter begins a new value all the same.
@@ -92,12 +93,19 @@ export function useGridEdit<Row>(options: GridEditOptions<Row>) {
     return true;
   };
 
+  /** The row that is written in, as it was drawn last. */
+  const line = useRef(-1);
   // Its row or its column is gone, or it was locked.
   useIsomorphicLayoutEffect(() => {
     const { edit, active } = store.getState();
     if (!edit) return;
     const cell = placeOf(edit);
-    if (cell && canEdit(rows[cell.row] as Row, columns[cell.column] as DataColumn<Row>)) return;
+    if (cell && canEdit(rows[cell.row] as Row, columns[cell.column] as DataColumn<Row>)) {
+      // The rows were sorted anew, and people want to see what they write.
+      if (cell.row !== line.current) options.reveal(cell);
+      line.current = cell.row;
+      return;
+    }
     store.set({ edit: null });
     spill.current = { at: active, until: performance.now() + REST };
     say(cell ? words.fixed : words.gone);

@@ -679,6 +679,23 @@ describe("DataGrid's rows while they change", () => {
   });
 });
 
+describe("DataGrid that is sorted while somebody writes", () => {
+  it("lets them write on in the same row", async () => {
+    const user = userEvent.setup();
+    render(<Sheet />);
+    goTo(1, 3);
+    await user.keyboard("he");
+    act(() => table.setSort([{ column: "price", direction: "ascending" }]));
+    expect(names()[3]).toBe("Elm table");
+    expect(field()).toHaveFocus();
+    await user.keyboard("llo{Enter}");
+    expect(asked.mock.calls).toEqual([
+      [[{ id: "elm", column: "note", value: "hello", before: "Two parts" }]],
+    ]);
+    expect(cell(3, 3)).toHaveFocus();
+  });
+});
+
 describe("DataGrid when a cell goes from under somebody who writes in it", () => {
   it("keeps the rest of the word out of the row that moves up", async () => {
     const now = vi.spyOn(performance, "now").mockReturnValue(0);

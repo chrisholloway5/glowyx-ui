@@ -153,13 +153,15 @@ export interface GridSpots {
 
 /**
  * Where somebody is and what is marked, in numbers. Both go along when rows come in above or columns change
- * places. After a new sort or another page the cell stays where it was on the page, and nothing is marked.
+ * places. After a new sort or another page the cell stays where it was on the page, and nothing is marked. A cell that
+ * somebody writes in goes with its row then, too.
  */
 export function useGridSpots<Row>(
   rows: readonly Row[],
   columns: readonly DataColumn<Row>[],
   { state, getRowId }: DataTableModel<Row>,
   begin: () => GridSpots,
+  isWriting: () => boolean,
 ): [GridSpots, (change: (last: GridSpots) => GridSpots) => void] {
   const question = questionOf(state);
   const [held, setHeld] = useState(() => ({ rows, columns, question, spots: begin() }));
@@ -168,7 +170,7 @@ export function useGridSpots<Row>(
   if (held.rows !== rows || held.columns !== columns || !isSameQuestion) {
     const rowNow = (at: number) => {
       const row = held.rows[at];
-      if (at < 0 || row === undefined || !isSameQuestion) return at;
+      if (at < 0 || row === undefined || !(isSameQuestion || isWriting())) return at;
       const id = getRowId(row);
       const there = rows[at];
       if (there !== undefined && getRowId(there) === id) return at;

@@ -218,10 +218,16 @@ function DataGridRender<Row>(props: DataGridProps<Row>, ref: ForwardedRef<HTMLEl
     const column = columns.findIndex((each) => each.id === place.column);
     return row < 0 || column < 0 ? null : { row, column };
   };
-  const [spots, setSpots] = useGridSpots(rows, columns, table, () => ({
-    active: (defaultActive && placeOf(defaultActive)) ?? { row: 0, column: 0 },
-    range: null,
-  }));
+  const [spots, setSpots] = useGridSpots(
+    rows,
+    columns,
+    table,
+    () => ({
+      active: (defaultActive && placeOf(defaultActive)) ?? { row: 0, column: 0 },
+      range: null,
+    }),
+    () => store.getState().edit !== null,
+  );
   const isRows = selection === "rows";
   const toRows = (range: CellRange | null): CellRange | null =>
     range && isRows
