@@ -80,7 +80,7 @@ export function CtaLight({
                 "min-w-0 grow basis-96 tracking-[-0.03em] @max-2xl:basis-full",
                 isLong
                   ? "max-w-[24ch]"
-                  : "max-w-[12ch] text-[length:calc(clamp(2.5rem,1.5rem+5.4cqi,5.5rem)*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] leading-[1.05]",
+                  : "max-w-[12ch] text-[length:calc(clamp(2.5rem,1.5rem+5.4cqi,5.5rem)*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] leading-[calc(1.05+var(--glowyx-text-leading-extra,var(--glowyx-script-room,0)))]",
               )}
             >
               {title}

@@ -61,7 +61,9 @@ function edgesOf(pen: CanvasRenderingContext2D, name: string, size: number): [nu
   const drawn = pen.measureText(name);
   const left = -drawn.actualBoundingBoxLeft;
   const right = drawn.width - drawn.actualBoundingBoxRight;
-  if (Math.abs(left) > 0.01 || Math.abs(right) > 0.01) return [left / size, right / size];
+  // Safari may know the one side, where ink goes over the edge, and be silent on the other.
+  const [knowsLeft, knowsRight] = [Math.abs(left) > 0.01, Math.abs(right) > 0.01];
+  if (knowsLeft && knowsRight) return [left / size, right / size];
   const { canvas, font } = pen;
   const width = Math.ceil(drawn.width);
   canvas.width = width;
@@ -77,7 +79,8 @@ function edgesOf(pen: CanvasRenderingContext2D, name: string, size: number): [nu
     first = Math.min(first, x);
     last = Math.max(last, x + 1);
   }
-  return first < last ? [first / size, (drawn.width - last) / size] : [0, 0];
+  const [seenLeft, seenRight] = first < last ? [first, drawn.width - last] : [0, 0];
+  return [(knowsLeft ? left : seenLeft) / size, (knowsRight ? right : seenRight) / size];
 }
 
 /** The same as it really is, in the font that is there now. `null` for letters that aren't shown. */
@@ -169,8 +172,9 @@ function Letters({
         } as CSSProperties
       }
       className={cn(
-        "absolute flex w-max items-baseline whitespace-pre leading-[0] before:content-[attr(data-name)]",
-        "text-[length:calc(98.5cqi/var(--ink))]",
+        "absolute flex w-max items-baseline whitespace-pre before:content-[attr(data-name)]",
+        // In this order: a size of text takes the line height before it away.
+        "text-[length:calc(98.5cqi/var(--ink))] leading-[0]",
         // Their ink begins at the edge.
         "bottom-[calc(var(--below)*1em)] left-[calc(0.75cqi-var(--left)*1em)]",
         className,

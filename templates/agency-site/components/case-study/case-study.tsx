@@ -98,6 +98,7 @@ export function CaseStudy({
   locale = ourLocale,
   labels: ownLabels,
   headingLevel = 1,
+  className,
   ...props
 }: CaseStudyProps) {
   const labels = { ...ourLabels, ...ownLabels };
@@ -110,7 +111,13 @@ export function CaseStudy({
   const hasFacts = known.length > 0;
 
   return (
-    <Section headingLevel={headingLevel} spacing="sm" {...props}>
+    <Section
+      headingLevel={headingLevel}
+      spacing="sm"
+      {...props}
+      // Paper has edges of its own.
+      className={cn("print:py-0", className)}
+    >
       <article className="grid min-w-0 grid-cols-1 gap-12 @5xl:gap-20 print:gap-6">
         <header className="min-w-0">
           {back && (
@@ -297,7 +304,7 @@ function Chapter({
     <div className="min-w-0">
       <SectionItemTitle
         id={id}
-        className="scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+2rem)] text-2xl/8 tracking-tight @5xl:text-3xl/9 print:break-after-avoid print:text-lg"
+        className="scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+2rem)] text-2xl/8 tracking-tight @5xl:text-3xl/9 print:break-after-avoid print:text-lg"
       >
         {title}
       </SectionItemTitle>
@@ -363,16 +370,18 @@ function Facts({
   );
 }
 
-/** How wide it is in ems, so that it can be as large as its place allows and never wraps. */
+/** How wide it is in ems, in a wide font such as Linux has, so that it can be as large as its place allows and never wraps. */
 const widthOf = (value: string) =>
   Array.from(value).reduce(
     (sum, sign) =>
       sum +
       (/[\s.,:'’·|]/.test(sign)
-        ? 0.3
-        : /[\p{Lu}%‰\u3000-\u9fff\uac00-\ud7af]/u.test(sign)
-          ? 0.95
-          : 0.62),
+        ? 0.35
+        : /[WMm@‰]/.test(sign)
+          ? 1.1
+          : /[\p{Lu}w%+−\u3000-\u9fff\uac00-\ud7af]/u.test(sign)
+            ? 1
+            : 0.68),
     0,
   );
 
