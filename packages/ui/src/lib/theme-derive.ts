@@ -39,9 +39,9 @@ export interface ThemeSeed {
 
 /** How far a colour is from the one that was asked for, in OKLab. People begin to see it at about 0.02. */
 export interface ThemeMoves {
-  primary?: number;
-  background?: number;
-  accent?: number;
+  primary?: number | undefined;
+  background?: number | undefined;
+  accent?: number | undefined;
 }
 
 export interface DerivedTheme extends ThemeValues {
