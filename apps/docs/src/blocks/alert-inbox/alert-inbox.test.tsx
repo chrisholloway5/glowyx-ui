@@ -5,7 +5,15 @@ import { expectNoA11yViolations } from "../../../../../packages/ui/test/a11y";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { type AlertActions, AlertInbox } from "./alert-inbox";
 import * as data from "./alert-inbox-data";
-import { type Alert, gather, rowsOf, safeLink } from "./alert-inbox-rules";
+import {
+  type Alert,
+  type AlertGroup,
+  gather,
+  hasWoken,
+  isAsleep,
+  rowsOf,
+  safeLink,
+} from "./alert-inbox-rules";
 
 afterEach(() => {
   cleanup();
@@ -99,6 +107,26 @@ describe("gather", () => {
     ]);
     expect(groups.map((group) => group.id)).toEqual(["open:k", "closed:k"]);
     expect(groups[1]).toMatchObject({ firstAt: 0, lastAt: 0 });
+  });
+
+  it("takes the gravest of them, wherever it stands", () => {
+    const [group] = gather([
+      one("a", { key: "k", lastAt: "2026-12-27T08:30:00Z" }),
+      one("b", { key: "k", severity: "critical", lastAt: "2026-12-27T08:20:00Z" }),
+      one("c", { key: "k", severity: "info", lastAt: "2026-12-27T08:10:00Z" }),
+    ]);
+    expect(group?.severity).toBe("critical");
+  });
+
+  it("calls only an open one that was put to sleep asleep or woken", () => {
+    const [never, closed] = gather([
+      one("a"),
+      one("b", { status: "closed", sleepUntil: "2026-12-27T10:00:00Z" }),
+    ]) as [AlertGroup, AlertGroup];
+    expect(isAsleep(never, NOW)).toBe(false);
+    expect(hasWoken(never, NOW)).toBe(false);
+    expect(isAsleep(closed, NOW)).toBe(false);
+    expect(hasWoken(closed, NOW + 2 * 3_600_000)).toBe(false);
   });
 
   it("sleeps for the repeats, and wakes for a graver one", () => {
@@ -251,6 +279,33 @@ describe("AlertInbox", () => {
     expect(screen.getByRole("checkbox", { name: "Choose b" }).getAttribute("aria-checked")).toBe(
       "true",
     );
+  });
+
+  it("lets go of the choice and the question when it is done, and offers to reopen only after a close", async () => {
+    render(<AlertInbox alerts={[one("a"), one("b")]} actions={fakes()} now={NOW} />);
+    fireEvent.click(screen.getByRole("checkbox", { name: "Choose a" }));
+    const bar = await screen.findByRole("toolbar", {}, { timeout: 10_000 });
+    fireEvent.click(within(bar).getByRole("button", { name: "Sleep" }));
+    answer("For how long", "15");
+    press("Put to sleep");
+    await settle();
+    expect(screen.queryByLabelText("For how long")).toBeNull();
+    expect(screen.getByRole("checkbox", { name: "Choose a" }).getAttribute("aria-checked")).toBe(
+      "false",
+    );
+    expect(screen.queryByRole("button", { name: "Reopen them" })).toBeNull();
+  });
+
+  it("asks to try again when the refusal gives no reason, and keeps the focus", async () => {
+    const actions = fakes();
+    actions.take = vi.fn(() => Promise.reject("no"));
+    render(<AlertInbox alerts={[one("a")]} actions={actions} now={NOW} />);
+    await open("a");
+    (document.activeElement as HTMLElement | null)?.blur();
+    press("Take");
+    await settle();
+    expect(notice()).toContain("Not done. Try again.");
+    expect(document.activeElement).not.toBe(document.body);
   });
 
   it("only shows alarms that come without actions", () => {
