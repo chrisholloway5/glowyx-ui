@@ -15,9 +15,12 @@ const ownProps = {
   },
   bandsKey: {
     type: "keyof T",
-    description: "A field with the ends of three ranges of the row, [low, middle, high].",
+    description: "A field with the ends of the ranges of the row, such as [low, middle, high].",
   },
-  bands: { type: "readonly number[]", description: "The same ends for every row." },
+  bands: {
+    type: "readonly number[]",
+    description: "The same ends for every row. From two to five ranges.",
+  },
   compareKey: {
     type: "NumericKey<T>",
     description: "A field with a second figure, drawn as a dotted line.",
@@ -25,7 +28,7 @@ const ownProps = {
   bandLabels: {
     type: "readonly string[]",
     default: '["Poor", "Fair", "Good"]',
-    description: "What the ranges mean, from the worst.",
+    description: "What the ranges mean, from the worst: one for each range.",
   },
   lowerIsBetter: {
     type: "boolean",
@@ -58,7 +61,7 @@ const ownProps = {
     type: "Partial<BulletChartLabels>",
     default: "English",
     description:
-      "The other words: the range and the second figure in the head, lower is better, the summary.",
+      "The other words: the range and the second figure in the head, lower is better, the summary. `summary` gets how many reach their target, how many have a target and a figure, and how many have no figure.",
   },
   label: chartRows.label,
   description: chartRows.description,
@@ -122,8 +125,13 @@ export default {
       title: "One scale or many",
       text: 'Each row has its own scale from zero, so that unlike units stand side by side. Pass `scale="shared"` where the rows count the same thing and their lengths are to be compared. A value past the last range makes the scale longer.',
     },
+    {
+      id: "borders",
+      title: "Right on a border",
+      text: 'A figure right on the border of two ranges is in the better one, also where less is better. A figure that would be rounded to its target gets the digits that tell them apart: "$249.6K" beside "$250K".',
+    },
     layoutNote(
-      "A Bullet Chart is as wide as its place. In a narrow one the target and the range are left to screen readers.",
+      "A Bullet Chart is as wide as its place. In a narrow one the target and the range stand below the bar instead of in columns.",
       "In a right-to-left page the table and its bars are mirrored.",
     ),
     chartColoursNote,
