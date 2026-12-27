@@ -1,3 +1,5 @@
+"use client";
+
 import {
   AuthDescription,
   AuthHeader,
@@ -8,7 +10,7 @@ import {
   buttonVariants,
   Skeleton,
 } from "glowyx-ui";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect, useRef } from "react";
 
 const wide = "wrap-anywhere h-auto min-h-10 w-full whitespace-normal py-2 text-center";
 
@@ -22,11 +24,20 @@ interface AtTheDoorProps {
 
 /** A few words in a doorway where there is no form: something is over, missing or done. */
 export function AtTheDoor({ title, children, action, below }: AtTheDoorProps) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  const last = useRef(title);
+  useEffect(() => {
+    if (last.current === title) return;
+    last.current = title;
+    // The pressed button has gone with the words before, and nobody should have to start at the top of the page.
+    const { activeElement, body } = document;
+    if (!activeElement || activeElement === body) heading.current?.focus();
+  }, [title]);
   return (
     <AuthPage words="start" render={<section />}>
       <AuthPanel>
         <AuthHeader>
-          <AuthTitle render={<h1>{title}</h1>} />
+          <AuthTitle ref={heading} tabIndex={-1} render={<h1>{title}</h1>} />
           <AuthDescription render={<div />}>{children}</AuthDescription>
         </AuthHeader>
         {action && (
