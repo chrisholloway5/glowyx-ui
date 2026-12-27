@@ -229,6 +229,18 @@ describe("a link that somebody was sent", () => {
     await panelOf(102);
   });
 
+  it("says so when what draws a record can’t be fetched, and fetches it with the next press", async () => {
+    vi.doMock("./table-beside-record", () => {
+      throw new TypeError("Failed to fetch dynamically imported module");
+    });
+    draw({ server: server() });
+    await choose(102);
+    expect(await screen.findByText(data.labels.panel.failed)).toBeTruthy();
+    vi.doUnmock("./table-beside-record");
+    await press("Try again");
+    await panelOf(102);
+  });
+
   it("keeps the record when the list can’t be loaded", async () => {
     at("?open=T-102");
     const own = server();

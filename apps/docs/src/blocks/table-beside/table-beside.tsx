@@ -58,7 +58,6 @@ import {
   text,
 } from "./table-beside-data";
 import { heard, useList } from "./table-beside-load";
-import { ToolRecord } from "./table-beside-record";
 import { sampleFirst, sampleNote, sampleServer } from "./table-beside-sample";
 
 const none: readonly Tool[] = [];
@@ -189,6 +188,8 @@ export function TableBeside({
   /** Something was saved that may change which rows match, and where they stand. */
   const isStale = useRef(false);
 
+  /** What draws a record. It comes with the first one that is opened, and not with the list. */
+  const [drawing, setDrawing] = useState<typeof import("./table-beside-record")>();
   const panel = useRecordPanel({
     table,
     value,
@@ -201,7 +202,12 @@ export function TableBeside({
       if (isStale.current) list.reload();
       isStale.current = false;
     },
-    load: (id, { signal }) => inTime(server.open(id, { signal })),
+    async load(id, { signal }) {
+      const answer = inTime(server.open(id, { signal }));
+      const [found, file] = await Promise.all([answer, import("./table-beside-record")]);
+      setDrawing(file);
+      return found;
+    },
     canLeave({ reason }) {
       const go = () => {
         isWalking.current = reason === "next-press" || reason === "previous-press";
@@ -402,25 +408,27 @@ export function TableBeside({
           labels={labels.panel}
           locale={locale}
         >
-          {(tool) => (
-            <ToolRecord
-              tool={newer(tool, saved[tool.id])}
-              labels={labels}
-              states={states}
-              withheld={withheld}
-              note={ownServer || !saved[tool.id] ? undefined : sampleNote}
-              onSave={server.save && save}
-              onWriting={(field, isWriting) =>
-                setWriting((last) => [
-                  ...last.filter((one) => one !== field),
-                  ...(isWriting ? [field] : []),
-                ])
-              }
-              headingLevel={(headingLevel + 1) as 2 | 3 | 4}
-              currency={currency}
-              locale={locale}
-            />
-          )}
+          {(tool) =>
+            drawing && (
+              <drawing.ToolRecord
+                tool={newer(tool, saved[tool.id])}
+                labels={labels}
+                states={states}
+                withheld={withheld}
+                note={ownServer || !saved[tool.id] ? undefined : sampleNote}
+                onSave={server.save && save}
+                onWriting={(field, isWriting) =>
+                  setWriting((last) => [
+                    ...last.filter((one) => one !== field),
+                    ...(isWriting ? [field] : []),
+                  ])
+                }
+                headingLevel={(headingLevel + 1) as 2 | 3 | 4}
+                currency={currency}
+                locale={locale}
+              />
+            )
+          }
         </RecordPanel>
       </div>
 
