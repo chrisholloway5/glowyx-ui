@@ -95,9 +95,14 @@ export function pastedAddress(text: string): string | null {
   return /^(?:https?:\/\/|mailto:|www\.)\S+$/i.test(only) ? typedAddress(only) : null;
 }
 
-/** The address of a picture. `blob:` and `data:` show one from this very page, and can't run in an `img`. */
-const pictureAddress = (text: string) =>
-  safeUrl(text, { schemes: ["http", "https", "blob", "data"] })?.href ?? null;
+/**
+ * The address of a picture. `blob:` and `data:` show one from this very page. No other `data:` than a
+ * picture, and no SVG: in an `img` it can't run, but somebody may open what the text is saved with.
+ */
+export const pictureAddress = (text: string): string | null =>
+  /^\s*data:(?!image\/(?:png|jpe?g|gif|webp|avif|bmp)[;,])/i.test(text)
+    ? null
+    : (safeUrl(text, { schemes: ["http", "https", "blob", "data"] })?.href ?? null);
 
 /** A line between two parts of a text. */
 export class DividerNode extends DecoratorNode<null> {

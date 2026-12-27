@@ -68,3 +68,19 @@ describe("a list", () => {
     expect(through('<ol start="-3"><li>a</li></ol>')).toBe('<ol start="-3"><li>a</li></ol>');
   });
 });
+
+describe("a picture", () => {
+  it("has an address on the web, or is a picture itself", () => {
+    const image = (src: string) => through(`<img src="${src}" alt="A rose">`);
+    expect(image("https://example.com/a.jpg")).toContain("https://example.com/a.jpg");
+    expect(image("data:image/png;base64,AAAA")).toContain("data:image/png;base64,AAAA");
+    for (const src of [
+      "javascript:alert(1)",
+      "data:text/html,<script>alert(1)</script>",
+      "data:image/svg+xml,<svg onload='alert(1)'/>",
+      "vbscript:x",
+    ]) {
+      expect(image(src), src).toBe("");
+    }
+  });
+});
