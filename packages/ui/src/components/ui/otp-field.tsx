@@ -16,6 +16,7 @@ import {
   useMemo,
   useRef,
   useState,
+  version,
 } from "react";
 import { flushSync } from "react-dom";
 import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
@@ -435,6 +436,9 @@ export const OTPFieldSlot = forwardRef<HTMLInputElement, OTPFieldSlotProps>(func
               `Character ${index + 1} of ${length}`);
         return (
           <input
+            // Base UI counts the boxes as they are drawn. In StrictMode React 18 draws each twice, and warns of the
+            // ids that come of it. They are right again before anybody sees them.
+            suppressHydrationWarning={version.startsWith("18.")}
             {...slot}
             ref={ref}
             // biome-ignore lint/a11y/noAutofocus: only when the app asks for it

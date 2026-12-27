@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, StrictMode, useState } from "react";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -541,5 +542,32 @@ describe("OTPField", () => {
     const slots = [...page.querySelectorAll<HTMLInputElement>("[data-slot=otp-field-slot]")];
     expect(slots.map((slot) => slot.value).join("")).toBe("123456");
     expect(slots[5]).toHaveAttribute("aria-label", "Character 6 of 6");
+  });
+
+  it("takes over a server's page in StrictMode without a word in the console", async () => {
+    const page = (
+      <StrictMode>
+        <Field>
+          <FieldLabel>Code</FieldLabel>
+          <OTPField length={3} />
+        </Field>
+      </StrictMode>
+    );
+    const container = document.createElement("div");
+    container.innerHTML = renderToString(page);
+    document.body.append(container);
+    const ids = () =>
+      Array.from(container.querySelectorAll("input"), ({ id, maxLength }) => [id, maxLength]);
+    const sent = ids();
+    const said = vi.spyOn(console, "error");
+    const root = await act(async () => hydrateRoot(container, page));
+    // This server runs in jsdom, where React 18 warns of each useLayoutEffect.
+    const calls = said.mock.calls.filter(([text]) => !/useLayoutEffect does nothing/.test(text));
+    expect(calls).toEqual([]);
+    expect(ids()).toEqual(sent);
+    expect(container.querySelector("label")).toHaveAttribute("for", String(sent[0]?.[0]));
+    act(() => root.unmount());
+    container.remove();
+    said.mockRestore();
   });
 });
