@@ -26,7 +26,7 @@ export default function UseDragScrollBasic() {
           key={name}
           className="w-44 shrink-0 snap-start overflow-hidden rounded-xl border border-border bg-card text-card-foreground"
         >
-          <div className={`h-24 bg-linear-to-br ${from} to-transparent`} />
+          <div className={`h-24 bg-linear-to-br forced-color-adjust-none ${from} to-transparent`} />
           <div className="p-3 text-sm">
             <a
               href={`#${name.toLowerCase().replaceAll(" ", "-")}`}

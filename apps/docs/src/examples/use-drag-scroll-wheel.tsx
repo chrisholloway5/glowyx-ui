@@ -35,7 +35,7 @@ export default function UseDragScrollWheel() {
             </p>
             <ul className="flex flex-col gap-2">
               {jobs[day]?.map((job) => (
-                <li key={job} className="rounded-md bg-muted p-2">
+                <li key={job} className="rounded-md bg-muted p-2 forced-colors:border">
                   {job}
                 </li>
               ))}
