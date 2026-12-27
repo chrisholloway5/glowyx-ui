@@ -88,12 +88,17 @@ export default {
     {
       id: "begin",
       title: "Where a box begins",
-      text: "Beside the items: not on one of them, nor on a button, a link or a field. Leave room between the items, or there is nowhere to begin. A finger scrolls as always, so a box is for a mouse or a pen.",
+      text: "Beside the items: not on one of them, nor on a button, a link or a field. Leave room between the items, or there is nowhere to begin. A finger scrolls as always, and in some browsers a pen does too, so a box is for a mouse.",
     },
     {
       id: "scrolling",
       title: "An area that scrolls",
       text: "When the pointer comes near the edge, the area scrolls along, or whatever scrolls around it. The items are measured once, at the start. Items that a virtual list hasn't drawn aren't found.",
+    },
+    {
+      id: "many",
+      title: "Many items",
+      text: "The component with the hook renders at each move of the pointer. Give a long list a component of its own in `memo`, and it renders only when something else is chosen.",
     },
     {
       id: "additive",

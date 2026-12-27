@@ -7,6 +7,7 @@ import {
   useState,
 } from "react";
 import { usePointerDrag } from "./use-pointer-drag.js";
+import { useStableCallback } from "./use-stable-callback.js";
 
 /** The box that is drawn, in px from the top left corner of the area. */
 export interface BoxSelectRect {
@@ -42,7 +43,7 @@ export interface UseBoxSelectReturn {
 
 /** What has a use of its own for a press. */
 const CONTROLS =
-  "a,button,input,label,select,summary,textarea,[contenteditable],[draggable=true],[role=button]";
+  "a,button,input,label,select,summary,textarea,[contenteditable],[draggable=true],[role=button],[tabindex='0']";
 /** So near to an edge the area scrolls along, in px. */
 const EDGE = 16;
 /** How fast it scrolls, in px a millisecond. */
@@ -51,13 +52,13 @@ const SPEED = 0.6;
 const between = (value: number, least: number, most: number) =>
   Math.max(least, Math.min(value, most));
 
-/** The nearest thing that scrolls: the area itself, something around it, or the page. */
-function scrollerOf(area: Element): Element | null {
+/** The nearest thing that scrolls this way: the area itself, something around it, or the page. */
+function scrollerOf(area: Element, way: "left" | "top"): Element | null {
   for (let at: Element | null = area; at; at = at.parentElement) {
     const { overflowX, overflowY } = getComputedStyle(at);
-    const scrolls = /auto|scroll/;
-    if (at.scrollHeight > at.clientHeight && scrolls.test(overflowY)) return at;
-    if (at.scrollWidth > at.clientWidth && scrolls.test(overflowX)) return at;
+    const isLonger =
+      way === "top" ? at.scrollHeight > at.clientHeight : at.scrollWidth > at.clientWidth;
+    if (isLonger && /auto|scroll/.test(way === "top" ? overflowY : overflowX)) return at;
   }
   return document.scrollingElement;
 }
@@ -84,7 +85,8 @@ function drawBox(
     return { id: item.dataset.id, ...place(left, top), width, height };
   });
   const from = place(down.clientX, down.clientY);
-  const scroller = scrollerOf(area);
+  const sideways = scrollerOf(area, "left");
+  const upright = scrollerOf(area, "top");
   let last = down;
   let told: string | undefined;
 
@@ -119,16 +121,21 @@ function drawBox(
     const by = Math.min(50, now - before) * SPEED;
     before = now;
     frame = requestAnimationFrame(scroll);
-    if (!scroller) return;
-    const isPage = scroller === document.scrollingElement;
-    const { left, top, right, bottom } = isPage
-      ? { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight }
-      : scroller.getBoundingClientRect();
     const way = (at: number, start: number, end: number) =>
       at < start + EDGE ? -by : at > end - EDGE ? by : 0;
-    const x = way(last.clientX, left, right);
-    const y = way(last.clientY, top, bottom);
-    if (x || y) scroller.scrollBy({ left: x, top: y, behavior: "instant" });
+    const page = new DOMRect(0, 0, window.innerWidth, window.innerHeight);
+    const boxOf = (scroller: Element) =>
+      scroller === document.scrollingElement ? page : scroller.getBoundingClientRect();
+    if (sideways) {
+      const { left, right } = boxOf(sideways);
+      const x = way(last.clientX, left, right);
+      if (x) sideways.scrollBy({ left: x, behavior: "instant" });
+    }
+    if (upright) {
+      const { top, bottom } = boxOf(upright);
+      const y = way(last.clientY, top, bottom);
+      if (y) upright.scrollBy({ top: y, behavior: "instant" });
+    }
   };
   let frame = requestAnimationFrame(scroll);
   document.addEventListener("scroll", draw, true);
@@ -159,20 +166,17 @@ export function useBoxSelect({
   const [rect, setRect] = useState<BoxSelectRect | null>(null);
   const pressed = useRef<{ area: HTMLElement; down: PointerEvent; additive: boolean } | null>(null);
   const drawn = useRef<ReturnType<typeof drawBox> | null>(null);
-  const latest = useRef(onSelect);
+  const tell = useStableCallback(onSelect);
 
   const drag = usePointerDrag({
     disabled: !enabled,
     onMove: ({ event }) => {
       if (!pressed.current) return;
-      latest.current = onSelect;
       const { area, down, additive } = pressed.current;
       if (!drawn.current) {
         const way = Math.hypot(event.clientX - down.clientX, event.clientY - down.clientY);
         if (way < distance) return;
-        drawn.current = drawBox(area, down, selector, setRect, (ids) =>
-          latest.current(ids, { additive }),
-        );
+        drawn.current = drawBox(area, down, selector, setRect, (ids) => tell(ids, { additive }));
       }
       drawn.current.move(event);
     },

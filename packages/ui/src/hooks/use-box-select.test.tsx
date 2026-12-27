@@ -21,6 +21,8 @@ function Files(options: Partial<UseBoxSelectOptions>) {
         <div key={id} data-id={id} data-testid={id} />
       ))}
       <button type="button">Open</button>
+      {/* biome-ignore lint/a11y/noNoninteractiveTabindex: stands for a control that somebody has made */}
+      <span tabIndex={0}>Own</span>
     </div>
   );
 }
@@ -133,6 +135,7 @@ describe("useBoxSelect", () => {
     };
     tryFrom(20, {}, screen.getByTestId("a"));
     tryFrom(200, {}, screen.getByRole("button"));
+    tryFrom(200, {}, screen.getByText("Own"));
     tryFrom(290);
     tryFrom(200, { button: 2, buttons: 2 });
     tryFrom(200, { pointerType: "touch" });
@@ -155,6 +158,46 @@ describe("useBoxSelect", () => {
     pointer("pointerup", 60, 330);
     vi.advanceTimersByTime(1000);
     expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("scrolls each way what scrolls that way, though only something around it does", () => {
+    render(
+      <div data-testid="around">
+        <Files />
+      </div>,
+    );
+    const around = screen.getByTestId("around");
+    const size = (element: HTMLElement, sizes: Record<string, number>) => {
+      for (const [name, value] of Object.entries(sizes))
+        Object.defineProperty(element, name, { configurable: true, value });
+      element.getBoundingClientRect = () => new DOMRect(100, 100, 300, 300);
+      const scrollBy = vi.fn();
+      element.scrollBy = scrollBy as Element["scrollBy"];
+      return scrollBy;
+    };
+    const width = { clientWidth: 300, clientHeight: 300 };
+    const sideways = size(area(), { ...width, scrollWidth: 900, scrollHeight: 300 });
+    const upright = size(around, { ...width, scrollWidth: 300, scrollHeight: 900 });
+    area().style.overflowX = "auto";
+    around.style.overflowY = "auto";
+    pointer("pointerdown", 150, 150);
+    pointer("pointermove", 298, 298);
+    vi.advanceTimersByTime(40);
+    expect(sideways).toHaveBeenCalledWith({ left: expect.any(Number), behavior: "instant" });
+    expect(upright).toHaveBeenCalledWith({ top: expect.any(Number), behavior: "instant" });
+    pointer("pointerup", 298, 298);
+  });
+
+  it("tells the newest function what a box touches that scrolls under a still pointer", () => {
+    const { rerender } = setUp();
+    pointer("pointerdown", 5, 200);
+    pointer("pointermove", 60, 330);
+    const newest = vi.fn();
+    rerender(<Files onSelect={newest} />);
+    vi.advanceTimersByTime(1000);
+    fireEvent.scroll(area());
+    expect(newest).toHaveBeenLastCalledWith(["d"], { additive: false });
+    pointer("pointerup", 60, 330);
   });
 
   it("is canceled by Escape, by a lost pointer and when it is turned off", () => {
