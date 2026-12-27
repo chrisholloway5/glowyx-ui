@@ -2,7 +2,7 @@
   "version": "0.3.0",
   "counts": {
     "components": 817,
-    "templates": 7,
+    "templates": 8,
     "icons": 7085,
     "fonts": 532,
     "variables": 1269,
@@ -486,6 +486,7 @@
     },
     "templates": {
       "admin-panel": "Admin Panel | The inside of a shop or a product: lists to work through, records and figures.",
+      "agency-site": "Agency | A website for a studio or an office that sells projects, and hires people for them.",
       "ai-chat-app": "AI Chat | An app to talk with an assistant of your own, which keeps long talks easy to find.",
       "docs-site": "Documentation | A handbook for a product: guides and reference from Markdown files, with a search.",
       "magazine": "Magazine | A magazine for several writers, with articles as files, letters by mail and a feed.",

@@ -61,7 +61,7 @@ type Times = readonly (string | TimeSlotOption)[];
 export interface Booking extends Appointment {
   /**
    * The same whenever one visitor sends one time again, because no answer came: answer then as you did the first
-   * time, and nothing is booked twice.
+   * time. After a reload and in another tab it is a new one.
    */
   id: string;
   /** The visitor's own, for what you write to them. */
@@ -200,8 +200,11 @@ export function ContactBookingForm({
   /** What your app has refused, also where its list doesn't know it yet. */
   const [gone, setGone] = useState<readonly number[]>([]);
   const [near, setNear] = useState<readonly Appointment[]>([]);
-  /** Whether this time was sent and no answer came: it may be booked, and nobody here knows. */
-  const [isUnsure, setIsUnsure] = useState(false);
+  /** One time has one id here, however often it is sent, and whatever was tried in between. */
+  const [visit] = useState(newId);
+  /** The bookings that were sent and got no answer: each may stand, and nobody here knows. */
+  const [unsure, setUnsure] = useState<readonly string[]>([]);
+  const isUnsure = time !== null && unsure.includes(time.id);
   /** What your app has booked. */
   const [booked, setBooked] = useState<Booking & { href?: string | undefined }>();
 
@@ -293,11 +296,11 @@ export function ContactBookingForm({
         try {
           answer = await inTime(PATIENCE.book, signal, (own) => book(booking, { signal: own }));
         } catch (error) {
-          setIsUnsure(true);
+          setUnsure((last) => [...last, time.id]);
           throw error;
         }
       }
-      setIsUnsure(false);
+      setUnsure((last) => last.filter((id) => id !== time.id));
       if (answer?.taken) {
         setGone((last) => [...last, at]);
         // Without them the way back to all times is still there.
@@ -337,11 +340,7 @@ export function ContactBookingForm({
     form.reset();
     setNear([]);
     setMarked(chosen);
-    // The same time again is the same booking, as nobody may know what became of the first try.
-    if (chosen.start !== time?.start) {
-      setTime({ ...chosen, id: newId() });
-      setIsUnsure(false);
-    }
+    setTime({ ...chosen, id: `${visit}${epochOf(chosen.start)}` });
     setStep("form");
     next.current = "form";
   };

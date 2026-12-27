@@ -417,6 +417,27 @@ test("a pixel is a centimetre wherever the foot of the page says so", async ({ p
   expect(new Set(seen)).toEqual(new Set(["house-in-a-row", "between-roofs"]));
 });
 
+test("on paper as well, the numbers of a stair stand clear of what comes before them", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 718, height: 1000 });
+  await open(page, "/work/beach/");
+  await page.emulateMedia({ media: "print" });
+  const room = await page.getByRole("heading", { name: "214 steps", exact: true }).evaluate((h) => {
+    const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    const top = h.getBoundingClientRect().top;
+    let last = 0;
+    for (let text = texts.nextNode(); text && !h.contains(text); text = texts.nextNode()) {
+      if (!text.parentElement?.checkVisibility() || !text.textContent?.trim()) continue;
+      range.selectNodeContents(text);
+      last = Math.max(last, range.getBoundingClientRect().bottom);
+    }
+    return top - last;
+  });
+  expect(room).toBeGreaterThan(24);
+});
+
 test.describe("the drawing board", () => {
   test("draws with the keys alone, and the stair goes along to the talk", async ({ page }) => {
     await open(page, "/services/stairs-in-houses/");

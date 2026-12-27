@@ -460,6 +460,9 @@ body:has(.own-stair[data-smaller]) .one-to-one {
   }
 }
 @media print {
+  .own-stair {
+    margin-top: 2rem;
+  }
   .own-stair-body {
     display: none;
   }

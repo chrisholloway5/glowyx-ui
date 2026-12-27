@@ -20,6 +20,7 @@ import addressFormatsItem from "../content/items/address-formats.ts";
 import adjacencyMatrixItem from "../content/items/adjacency-matrix.ts";
 import adjacencyMatrixViewItem from "../content/items/adjacency-matrix-view.ts";
 import adminPanelItem from "../content/items/admin-panel.ts";
+import agencySiteItem from "../content/items/agency-site.ts";
 import agendaRowsItem from "../content/items/agenda-rows.ts";
 import agentPlanItem from "../content/items/agent-plan.ts";
 import agentPlanTasksItem from "../content/items/agent-plan-tasks.ts";
@@ -2695,6 +2696,7 @@ export const items = listOf(
   voucherItem,
   wishlistButtonItem,
   adminPanelItem,
+  agencySiteItem,
   aiChatAppItem,
   docsSiteItem,
   magazineItem,

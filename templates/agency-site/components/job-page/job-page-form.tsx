@@ -127,7 +127,8 @@ function Place(props: JobPageFormProps) {
           </>
         )}
       </div>
-      {applied.known && applied.value && !isAgain && !isSent ? (
+      {/* A form somebody has begun stays, also when the note comes from another tab or a moment before the answer. */}
+      {applied.known && applied.value && !isAgain && !isBegun ? (
         <div className="min-w-0 self-start">
           <p className="font-medium text-lg">
             {fill(labels.before, { date: dayOf(applied.value, props.locale) })}
