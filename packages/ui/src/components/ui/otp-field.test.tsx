@@ -466,6 +466,28 @@ describe("OTPField", () => {
     expect(separators).toHaveLength(groups ? expected.length - 1 : 0);
   });
 
+  it("puts what stands in a separator in place of the dash", () => {
+    const { container } = render(
+      <OTPField aria-label="Code" length={6}>
+        <OTPFieldGroup>
+          <OTPFieldSlot />
+          <OTPFieldSlot />
+          <OTPFieldSlot />
+        </OTPFieldGroup>
+        <OTPFieldSeparator>and</OTPFieldSeparator>
+        <OTPFieldGroup>
+          <OTPFieldSlot />
+          <OTPFieldSlot />
+          <OTPFieldSlot />
+        </OTPFieldGroup>
+      </OTPField>,
+    );
+    const separator = container.querySelector("[data-slot=otp-field-separator]") as HTMLElement;
+    expect(separator).toHaveTextContent("and");
+    expect(separator).not.toHaveClass("w-3");
+    expect(separator).not.toHaveClass("border-t-2");
+  });
+
   it("takes a layout of its owner's, whose handlers come first", async () => {
     const onKeyDown = vi.fn();
     render(
