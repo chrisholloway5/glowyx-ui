@@ -18,9 +18,15 @@ import { useDeadline } from "../../hooks/use-deadline.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
-import { formatDate } from "../../lib/date-format.js";
+import {
+  type DraftNoticeLabels,
+  draftNoticeWords,
+  draftTime,
+  messageOf,
+  stampOf,
+} from "../../lib/draft-notice-words.js";
 import { tabbableIn } from "../../lib/tabbable.js";
-import { epochOf, type InstantLike, type TimeZoneId, toWallTime } from "../../lib/time-zone.js";
+import type { InstantLike, TimeZoneId } from "../../lib/time-zone.js";
 import { toneSurfaces } from "../../lib/tone-styles.js";
 import { Button } from "./button.js";
 import { Menu, MenuContent, MenuRadioGroup, MenuRadioItem, MenuTrigger } from "./menu.js";
@@ -39,54 +45,6 @@ export interface DraftNoticeListDraft extends DraftNoticeDraft {
   id: string;
   title?: string | undefined;
 }
-
-export interface DraftNoticeLabels {
-  /** The region's name. Default "Unfinished draft". */
-  region: string;
-  /** Default "You have an unfinished draft from Tuesday, 14:20". */
-  found: (when: string) => string;
-  /** Default "Ben’s draft from Tuesday, 14:20". */
-  theirs: (name: string, when: string) => string;
-  /** With several. Default "3 unfinished drafts". */
-  several: (count: number) => string;
-  /** Default "3 changes". */
-  changes: (count: number) => string;
-  /** Default "The record has changed since this draft was begun". */
-  outdated: string;
-  /** Default "Go on with it". */
-  continue: string;
-  /** Default "See what differs". */
-  compare: string;
-  /** Default "Throw it away". */
-  discard: string;
-  /** Said of each button. Default "draft from Tuesday, 14:20". */
-  draftFrom: (when: string) => string;
-  /** Default "Draft from Tuesday, 14:20 thrown away". */
-  thrown: (when: string) => string;
-  /** Default "Undo". */
-  undo: string;
-  /** The menu's button. Default "Choose a draft". */
-  choose: string;
-  /** Default "That didn’t work. Try again.". */
-  failed: string;
-}
-
-const english: DraftNoticeLabels = {
-  region: "Unfinished draft",
-  found: (when) => `You have an unfinished draft from ${when}`,
-  theirs: (name, when) => `${name}’s draft from ${when}`,
-  several: (count) => `${count} unfinished drafts`,
-  changes: (count) => `${count} ${count === 1 ? "change" : "changes"}`,
-  outdated: "The record has changed since this draft was begun",
-  continue: "Go on with it",
-  compare: "See what differs",
-  discard: "Throw it away",
-  draftFrom: (when) => `draft from ${when}`,
-  thrown: (when) => `Draft from ${when} thrown away`,
-  undo: "Undo",
-  choose: "Choose a draft",
-  failed: "That didn’t work. Try again.",
-};
 
 // biome-ignore lint/suspicious/noConfusingVoidType: a function that returns nothing must fit too.
 type Answer = void | Promise<unknown>;
@@ -130,16 +88,6 @@ const textual =
 const keyOf = (draft: DraftNoticeDraft & { id?: string }) =>
   `${draft.id ?? ""} ${String(draft.savedAt)}`;
 
-/** The moment in milliseconds, or `null` for what can't be read, which mustn't take the page down. */
-function stampOf(value: InstantLike): number | null {
-  try {
-    const ms = Number(epochOf(value));
-    return Number.isFinite(ms) ? ms : null;
-  } catch {
-    return null;
-  }
-}
-
 /** One that was pressed: the handler and what it acts on are those of that moment. */
 interface Thrown {
   id: string | undefined;
@@ -147,11 +95,6 @@ interface Thrown {
   when: string;
   until: number;
   run: Handler;
-}
-
-function messageOf(error: unknown, fallback: string): string {
-  const message = error instanceof Error ? error.message : error;
-  return typeof message === "string" && message ? message : fallback;
 }
 
 const apart = { position: "fixed" } as const;
@@ -179,7 +122,7 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
   },
   forwardedRef,
 ) {
-  const words = { ...english, ...labels };
+  const words = { ...draftNoticeWords, ...labels };
   const { locale, timeZone } = useDateSettings({ locale: ownLocale, timeZone: ownZone });
   const { announce, region } = useAnnounce({ delay: 100 });
 
@@ -195,21 +138,7 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
   const shown = offered.find(({ id }) => id !== undefined && id === chosen) ?? offered[0];
   const key = shown ? keyOf(shown) : null;
 
-  /** "Tuesday, 14:20" for the last six days, "2 Mar, 08:00" before. */
-  const when = (savedAt: InstantLike) => {
-    const then = stampOf(savedAt);
-    if (then === null) return String(savedAt);
-    const wall = toWallTime(then, timeZone);
-    const current = Number(now === undefined ? Date.now() : epochOf(now));
-    const near = current - then < 6 * 86_400_000;
-    // Written apart, as some languages put no comma between a day and a time.
-    const day = formatDate(wall, {
-      locale,
-      parts: near ? { weekday: "long" } : { day: "numeric", month: "short" },
-    });
-    const time = formatDate(wall, { locale, parts: { hour: "numeric", minute: "2-digit" } });
-    return `${day}, ${time}`;
-  };
+  const when = (savedAt: InstantLike) => draftTime(savedAt, { locale, timeZone, now });
 
   const [thrown, setThrown] = useState<Thrown | null>(null);
   /** Its time is over and the app is at it: nothing more to undo, nothing else to show. */

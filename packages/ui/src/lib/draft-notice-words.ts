@@ -1,0 +1,93 @@
+import { formatDate } from "./date-format.js";
+import { epochOf, type InstantLike, type TimeZoneId, toWallTime } from "./time-zone.js";
+
+export interface DraftNoticeLabels {
+  /** The region's name. Default "Unfinished draft". */
+  region: string;
+  /** Default "You have an unfinished draft from Tuesday, 14:20". */
+  found: (when: string) => string;
+  /** Default "Ben’s draft from Tuesday, 14:20". */
+  theirs: (name: string, when: string) => string;
+  /** With several. Default "3 unfinished drafts". */
+  several: (count: number) => string;
+  /** Default "3 changes". */
+  changes: (count: number) => string;
+  /** Default "The record has changed since this draft was begun". */
+  outdated: string;
+  /** Default "Go on with it". */
+  continue: string;
+  /** Default "See what differs". */
+  compare: string;
+  /** Default "Throw it away". */
+  discard: string;
+  /** Said of each button. Default "draft from Tuesday, 14:20". */
+  draftFrom: (when: string) => string;
+  /** Default "Draft from Tuesday, 14:20 thrown away". */
+  thrown: (when: string) => string;
+  /** Default "Undo". */
+  undo: string;
+  /** The menu's button. Default "Choose a draft". */
+  choose: string;
+  /** Default "That didn’t work. Try again.". */
+  failed: string;
+}
+
+export const draftNoticeWords: DraftNoticeLabels = {
+  region: "Unfinished draft",
+  found: (when) => `You have an unfinished draft from ${when}`,
+  theirs: (name, when) => `${name}’s draft from ${when}`,
+  several: (count) => `${count} unfinished drafts`,
+  changes: (count) => `${count} ${count === 1 ? "change" : "changes"}`,
+  outdated: "The record has changed since this draft was begun",
+  continue: "Go on with it",
+  compare: "See what differs",
+  discard: "Throw it away",
+  draftFrom: (when) => `draft from ${when}`,
+  thrown: (when) => `Draft from ${when} thrown away`,
+  undo: "Undo",
+  choose: "Choose a draft",
+  failed: "That didn’t work. Try again.",
+};
+
+/** The moment in milliseconds, or `null` for what can't be read, which mustn't take the page down. */
+export function stampOf(value: InstantLike): number | null {
+  try {
+    const ms = Number(epochOf(value));
+    return Number.isFinite(ms) ? ms : null;
+  } catch {
+    return null;
+  }
+}
+
+/** "Tuesday, 14:20" for the last six days, "2 Mar, 8:00" before. */
+export function draftTime(
+  savedAt: InstantLike,
+  {
+    locale,
+    timeZone,
+    now,
+  }: {
+    locale?: Intl.LocalesArgument | undefined;
+    timeZone: TimeZoneId;
+    now?: InstantLike | undefined;
+  },
+): string {
+  const then = stampOf(savedAt);
+  if (then === null) return String(savedAt);
+  const wall = toWallTime(then, timeZone);
+  const current = Number(now === undefined ? Date.now() : epochOf(now));
+  const near = current - then < 6 * 86_400_000;
+  // Written apart, as some languages put no comma between a day and a time.
+  const day = formatDate(wall, {
+    locale,
+    parts: near ? { weekday: "long" } : { day: "numeric", month: "short" },
+  });
+  const time = formatDate(wall, { locale, parts: { hour: "numeric", minute: "2-digit" } });
+  return `${day}, ${time}`;
+}
+
+/** What a refusal says, else the words given. */
+export function messageOf(error: unknown, fallback: string): string {
+  const message = error instanceof Error ? error.message : error;
+  return typeof message === "string" && message ? message : fallback;
+}
