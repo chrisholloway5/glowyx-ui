@@ -22,6 +22,7 @@ import {
   SearchField,
   SegmentedControl,
   SegmentedControlItem,
+  safeUrl,
   useAddressState,
   useAnnounce,
   useNow,
@@ -350,10 +351,12 @@ export const PeopleDirectory = forwardRef<HTMLElement, PeopleDirectoryProps>(
       const zone = person.timeZone ?? places.find((one) => one.id === person.place)?.timeZone;
       const hour = zone && now !== null ? hourIn(now, zone) : Number.NaN;
       const since = now === null || !person.joined ? Number.NaN : now - Date.parse(person.joined);
-      const name = person.href ? (
+      // The address comes with the data: one that runs a script is no link.
+      const to = safeUrl(person.href)?.href;
+      const name = to ? (
         <a
           data-person=""
-          href={person.href}
+          href={to}
           className="underline-offset-4 hover:underline focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
         >
           <bdi>{person.name}</bdi>

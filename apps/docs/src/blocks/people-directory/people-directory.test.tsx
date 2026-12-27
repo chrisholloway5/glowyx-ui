@@ -143,6 +143,12 @@ describe("PeopleDirectory", () => {
     expect(screen.queryByRole("link", { name: "Write to Élise Roy" })).toBeNull();
   });
 
+  it("makes no link of an address that runs a script, and keeps the name", () => {
+    draw({ people: [who("1", "Ada Berg", { href: " java\nscript:alert(1)" })] });
+    expect(screen.queryByRole("link", { name: "Ada Berg" })).toBeNull();
+    expect(screen.getByText("Ada Berg")).toBeTruthy();
+  });
+
   it("says who is in today, who is new and where it is night", () => {
     const people = [
       who("1", "Ada Berg", { today: "remote", joined: "2026-04-20", seat: "Desk 4" }),
