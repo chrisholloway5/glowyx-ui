@@ -248,6 +248,142 @@ describe("DraftNotice", () => {
     await waitFor(() => expect(document.activeElement).not.toBe(document.body));
   });
 
+  it("says one change, and writes a time without now", () => {
+    render(<App now={undefined} draft={{ savedAt: new Date().toISOString(), changes: 1 }} />);
+    expect(root()).toHaveTextContent("1 change");
+    expect(root()).not.toHaveTextContent("1 changes");
+    expect(root()?.textContent).toMatch(/from \w+day, \d\d:\d\d/);
+  });
+
+  it.each([
+    ["a text", "Locked by Ben.", "Locked by Ben."],
+    ["nothing", undefined, "That didn’t work. Try again."],
+    ["an empty error", new Error(""), "That didn’t work. Try again."],
+  ])("says a refusal that is %s", async (_, thrown, seen) => {
+    const user = userEvent.setup();
+    render(<App onContinue={() => Promise.reject(thrown)} />);
+    await user.click(go());
+    await waitFor(() => expect(root()).toHaveTextContent(seen));
+  });
+
+  it("while the app throws it away it does not offer the draft again", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    let done: () => void = () => {};
+    const onDiscard = () => new Promise<void>((resolve) => (done = resolve));
+    render(<App onDiscard={onDiscard} undoMs={100} />);
+    await user.click(throwAway());
+    act(() => undo().blur());
+    fireEvent.pointerLeave(root() as HTMLElement);
+    await passTime(500);
+    expect(root()).toHaveTextContent("thrown away");
+    expect(undo()).toHaveAttribute("aria-disabled", "true");
+    expect(screen.queryByRole("button", { name: /Go on/ })).toBeNull();
+    await act(async () => done());
+    expect(root()).toBeNull();
+  });
+
+  it("discards when the page is left, without being unmounted", async () => {
+    const user = userEvent.setup();
+    const onDiscard = vi.fn();
+    render(<App onDiscard={onDiscard} />);
+    await user.click(throwAway());
+    act(() => void window.dispatchEvent(new Event("pagehide")));
+    expect(onDiscard).toHaveBeenCalledTimes(1);
+  });
+
+  it("a draft of a list that goes during the undo is thrown away, and the next one shows", async () => {
+    const user = userEvent.setup();
+    const onDiscard = vi.fn();
+    const drafts = [
+      { id: "a", title: "Spring", savedAt: "2026-05-05T14:20:00Z" },
+      { id: "b", title: "Autumn", savedAt: "2026-05-06T09:00:00Z" },
+    ];
+    const { rerender } = render(<App draft={null} drafts={drafts} onDiscard={onDiscard} />);
+    await user.click(throwAway());
+    rerender(<App draft={null} drafts={drafts.slice(0, 1)} onDiscard={onDiscard} />);
+    expect(onDiscard).toHaveBeenCalledExactlyOnceWith("b");
+    expect(root()).toHaveTextContent("Spring");
+    // To the words, so that nothing is run on a draft that wasn't read.
+    await waitFor(() =>
+      expect(document.activeElement).toHaveAttribute("data-slot", "draft-notice-sentence"),
+    );
+  });
+
+  it("another draft under the focused button takes the focus to its words", async () => {
+    const onContinue = vi.fn();
+    const { rerender } = render(<App onContinue={onContinue} />);
+    act(() => go().focus());
+    rerender(<App onContinue={onContinue} draft={other} />);
+    expect(document.activeElement).toHaveAttribute("data-slot", "draft-notice-sentence");
+  });
+
+  it("the second half of a double press, and a held Enter, run nothing", async () => {
+    const user = userEvent.setup();
+    const onContinue = vi.fn();
+    render(<App onContinue={onContinue} />);
+    fireEvent.click(go(), { detail: 2 });
+    fireEvent.click(throwAway(), { detail: 2 });
+    expect(onContinue).not.toHaveBeenCalled();
+    expect(go()).toBeInTheDocument();
+    expect(fireEvent.keyDown(go(), { key: "Enter", repeat: true })).toBe(false);
+    expect(fireEvent.keyDown(go(), { key: " ", repeat: true })).toBe(false);
+    expect(fireEvent.keyDown(go(), { key: "Tab", repeat: true })).toBe(true);
+    expect(fireEvent.keyDown(go(), { key: "Enter" })).toBe(true);
+    await user.click(throwAway());
+    fireEvent.click(undo(), { detail: 2 });
+    expect(undo()).toBeInTheDocument();
+  });
+
+  it("goes to the first field when none is empty, and leaves a focus that is elsewhere", async () => {
+    const { rerender } = render(
+      <form>
+        <DraftNotice draft={draft} onContinue={() => {}} onDiscard={() => {}} />
+        <input aria-label="First" defaultValue="x" />
+        <input aria-label="Second" defaultValue="y" />
+      </form>,
+    );
+    const draw = (now: typeof draft | null) => (
+      <form>
+        <DraftNotice draft={now} onContinue={() => {}} onDiscard={() => {}} />
+        <input aria-label="First" defaultValue="x" />
+        <input aria-label="Second" defaultValue="y" />
+      </form>
+    );
+    act(() => go().focus());
+    rerender(draw(null));
+    await waitFor(() => expect(screen.getByRole("textbox", { name: "First" })).toHaveFocus());
+    rerender(draw(draft));
+    act(() => go().focus());
+    act(() => screen.getByRole("textbox", { name: "Second" }).focus());
+    rerender(draw(null));
+    expect(screen.getByRole("textbox", { name: "Second" })).toHaveFocus();
+  });
+
+  it("keeps the app's own handlers and name", async () => {
+    const user = userEvent.setup();
+    const heard = {
+      onFocus: vi.fn(),
+      onBlur: vi.fn(),
+      onKeyDown: vi.fn(),
+      onPointerEnter: vi.fn(),
+      onPointerLeave: vi.fn(),
+    };
+    render(<App {...heard} aria-label="Old work" />);
+    act(() => go().focus());
+    await user.keyboard("a");
+    await user.hover(root() as HTMLElement);
+    await user.unhover(root() as HTMLElement);
+    act(() => go().blur());
+    for (const handler of Object.values(heard)) expect(handler).toHaveBeenCalled();
+    expect(screen.getByRole("region", { name: "Old work" })).toBeInTheDocument();
+  });
+
+  it("shows a time it can't read as it is, and the page stays", () => {
+    render(<App draft={{ savedAt: "last week" }} />);
+    expect(root()).toHaveTextContent("from last week");
+  });
+
   it("uses its words", () => {
     render(<App labels={{ found: (when) => `Entwurf ${when}` }} />);
     expect(root()).toHaveTextContent("Entwurf Tuesday, 14:20");

@@ -2,7 +2,16 @@
 
 import { cn } from "cn";
 import { ChevronDownIcon } from "lucide-react";
-import { type ForwardedRef, forwardRef, type RefObject, useEffect, useRef, useState } from "react";
+import {
+  type FocusEvent,
+  type ForwardedRef,
+  forwardRef,
+  type KeyboardEvent,
+  type RefObject,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useDateSettings } from "../../hooks/use-date-settings.js";
 import { useDeadline } from "../../hooks/use-deadline.js";
@@ -119,7 +128,17 @@ const textual =
   "textarea:not([readonly]),input:not([readonly],[type=hidden],[type=checkbox],[type=radio],[type=button],[type=submit],[type=reset],[type=file])";
 
 const keyOf = (draft: DraftNoticeDraft & { id?: string }) =>
-  `${draft.id ?? ""} ${epochOf(draft.savedAt)}`;
+  `${draft.id ?? ""} ${String(draft.savedAt)}`;
+
+/** The moment in milliseconds, or `null` for what can't be read, which mustn't take the page down. */
+function stampOf(value: InstantLike): number | null {
+  try {
+    const ms = Number(epochOf(value));
+    return Number.isFinite(ms) ? ms : null;
+  } catch {
+    return null;
+  }
+}
 
 /** One that was pressed: the handler and what it acts on are those of that moment. */
 interface Thrown {
@@ -165,7 +184,7 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
   const { announce, region } = useAnnounce({ delay: 100 });
 
   const all: readonly (DraftNoticeDraft & { id?: string; title?: string })[] = drafts?.length
-    ? [...drafts].sort((a, b) => Number(epochOf(b.savedAt)) - Number(epochOf(a.savedAt)))
+    ? [...drafts].sort((a, b) => (stampOf(b.savedAt) ?? 0) - (stampOf(a.savedAt) ?? 0))
     : draft
       ? [draft]
       : [];
@@ -178,9 +197,11 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
 
   /** "Tuesday, 14:20" for the last six days, "2 Mar, 08:00" before. */
   const when = (savedAt: InstantLike) => {
-    const wall = toWallTime(savedAt, timeZone);
+    const then = stampOf(savedAt);
+    if (then === null) return String(savedAt);
+    const wall = toWallTime(then, timeZone);
     const current = Number(now === undefined ? Date.now() : epochOf(now));
-    const near = current - Number(epochOf(savedAt)) < 6 * 86_400_000;
+    const near = current - then < 6 * 86_400_000;
     // Written apart, as some languages put no comma between a day and a time.
     const day = formatDate(wall, {
       locale,
@@ -191,6 +212,8 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
   };
 
   const [thrown, setThrown] = useState<Thrown | null>(null);
+  /** Its time is over and the app is at it: nothing more to undo, nothing else to show. */
+  const [sending, setSending] = useState<Thrown | null>(null);
   /** What goes on, and what failed, each by the draft it is about. */
   const [busy, setBusy] = useState<string | null>(null);
   const [failure, setFailure] = useState<{ key: string; message: string } | null>(null);
@@ -207,9 +230,9 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
     const settle = (failed: unknown) => {
       if (failed === undefined) setGone((last) => [...last, what.key]);
       else setFailure({ key: what.key, message: messageOf(failed, words.failed) });
-      setBusy((now) => (now === what.key ? null : now));
+      setSending(null);
     };
-    setBusy(what.key);
+    setSending(what);
     try {
       const answer = what.run(what.id);
       if (answer instanceof Promise)
@@ -254,6 +277,7 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
 
   /** The place that stands when the notice is gone, and whether the focus is in it. */
   const place = useRef<Element | null>(null);
+  const undid = useRef(false);
   const holds = useRef(false);
   const leave = useStableCallback(() => {
     const target =
@@ -268,7 +292,8 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
     target?.focus();
   });
 
-  const view = thrown && !stale ? "thrown" : shown ? "draft" : null;
+  const away = sending ?? (stale ? null : thrown);
+  const view = away ? "thrown" : shown ? "draft" : null;
   const before = useRef(view);
   useEffect(() => {
     const was = before.current;
@@ -283,9 +308,12 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
       leave();
       return;
     }
-    // After Undo, back to the button it came from.
-    const back = was === "thrown" ? element?.querySelector<HTMLElement>("[data-back]") : null;
-    (back ?? element?.querySelector<HTMLElement>("[data-first]"))?.focus();
+    // After Undo, back to the button it came from. Otherwise to the words, never to a button that runs
+    // something: a held Enter would do it unread.
+    const undone = was === "thrown" && undid.current;
+    undid.current = false;
+    const to = view === "thrown" ? "[data-first]" : undone ? "[data-back]" : "[data-words]";
+    element?.querySelector<HTMLElement>(to)?.focus();
   });
   // Undo takes the focus over from the button that began it.
   useEffect(() => {
@@ -293,6 +321,20 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
   }, [thrown]);
   useEffect(() => {
     place.current = root.current?.closest("form") ?? root.current?.parentElement ?? place.current;
+  });
+
+  // Another draft stands under the button that has the focus: to its words, so that it is read first.
+  const last = useRef(key);
+  useEffect(() => {
+    const was = last.current;
+    last.current = key;
+    if (was === null || key === null || was === key || view !== "draft") return;
+    if (
+      document.activeElement?.closest("[data-acts]") &&
+      root.current?.contains(document.activeElement)
+    ) {
+      root.current.querySelector<HTMLElement>("[data-words]")?.focus();
+    }
   });
 
   const later = () => {
@@ -354,17 +396,21 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
       <span data-slot="draft-notice-status" style={apart}>
         {region}
       </span>
-      {view === "thrown" && thrown ? (
+      {away ? (
         <>
           <p data-slot="draft-notice-thrown" className="wrap-anywhere m-0 min-w-0 flex-1">
-            {words.thrown(thrown.when)}
+            {words.thrown(away.when)}
           </p>
           <Button
             {...action(words.undo)}
-            aria-label={`${words.undo}, ${words.draftFrom(thrown.when)}`}
+            aria-label={`${words.undo}, ${words.draftFrom(away.when)}`}
             variant="outline"
             data-first=""
-            onClick={() => {
+            disabled={!thrown}
+            focusableWhenDisabled
+            onClick={(event) => {
+              if (event.detail > 1) return;
+              undid.current = true;
               pending.current = null;
               setThrown(null);
             }}
@@ -381,7 +427,12 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
                   {words.several(offered.length)}
                 </span>
               )}
-              <span data-slot="draft-notice-sentence" className="wrap-anywhere">
+              <span
+                data-slot="draft-notice-sentence"
+                data-words=""
+                tabIndex={-1}
+                className="wrap-anywhere rounded-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
+              >
                 {title && <bdi>{title}: </bdi>}
                 {heading}
                 {shown.changes !== undefined && ` · ${words.changes(shown.changes)}`}
@@ -426,15 +477,20 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
               <Button
                 {...action(words.continue)}
                 data-first=""
+                data-acts=""
                 loading={busy === key}
                 focusableWhenDisabled
-                onClick={later}
+                onClick={(event) => {
+                  // The second half of a double press may stand on the next draft.
+                  if (event.detail < 2) later();
+                }}
               >
                 {words.continue}
               </Button>
               {onCompare && (
                 <Button
                   {...action(words.compare)}
+                  data-acts=""
                   variant="outline"
                   onClick={() => onCompare(shown.id)}
                 >
@@ -446,8 +502,10 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
                   {...action(words.discard)}
                   variant="ghost"
                   data-back=""
+                  data-acts=""
                   disabled={busy === key}
-                  onClick={() => {
+                  onClick={(event) => {
+                    if (event.detail > 1) return;
                     const what: Thrown = {
                       id: shown.id,
                       key: key as string,
@@ -482,6 +540,14 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
     ),
     {
       ...props,
+      children,
+    },
+    ref as ForwardedRef<HTMLElement>,
+    {
+      // A held Enter would go on to whatever comes under the focus next.
+      onKeyDown: (event: KeyboardEvent<HTMLElement>) => {
+        if (event.repeat && (event.key === "Enter" || event.key === " ")) event.preventDefault();
+      },
       onPointerEnter: () => {
         hover.current = true;
         still();
@@ -490,23 +556,24 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
         hover.current = false;
         still();
       },
-      onFocus: (event) => {
+      onFocus: (event: FocusEvent<HTMLElement>) => {
         holds.current = true;
         // A press leaves a focus that doesn't show, and nobody reads there: the time goes on.
         focus.current = event.target.matches(":focus-visible");
         still();
       },
-      onBlur: (event) => {
+      onBlur: (event: FocusEvent<HTMLElement>) => {
         if (event.currentTarget.contains(event.relatedTarget)) return;
         // Where the focus went elsewhere, it stays there. A button that goes keeps the claim.
         if (event.relatedTarget) holds.current = false;
         focus.current = false;
         still();
       },
-      children,
+      "aria-label": words.region,
+      "data-tone": tone,
+      "data-variant": variant,
+      "data-size": size,
     },
-    ref as ForwardedRef<HTMLElement>,
-    { "aria-label": words.region, "data-tone": tone, "data-variant": variant, "data-size": size },
   );
   return view ? element : null;
 });

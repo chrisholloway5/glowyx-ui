@@ -168,6 +168,8 @@ describe("RecordViewers", () => {
     await waitFor(() => expect(document.activeElement).not.toBe(document.body));
     await user.keyboard("{Escape}");
     await waitFor(() => expect(trigger()).toHaveFocus());
+    await act(() => new Promise((done) => setTimeout(done, 100)));
+    expect(trigger()).toHaveTextContent("Nobody else has this open");
     await user.tab();
     expect(container).toBeEmptyDOMElement();
   });
@@ -255,6 +257,78 @@ describe("RecordViewers", () => {
       />,
     );
     expect(screen.getByRole("button")).toHaveAccessibleName("Ana hat das offen");
+  });
+
+  it("says two writers, and two in a part, in the plural", () => {
+    const two: Viewer[] = [ben, { ...ana, doing: "writing", part: "prices" }];
+    const { container } = render(
+      <RecordViewers viewers={two} locale="en-US">
+        <RecordViewersHere part="prices" />
+      </RecordViewers>,
+    );
+    expect(trigger()).toHaveAccessibleName("Ben and Ana have this open, Ben and Ana are writing");
+    expect(container).toHaveTextContent("Ben and Ana are here, Ben and Ana are writing");
+  });
+
+  it("lists one id once", () => {
+    render(<RecordViewers viewers={[ana, { ...ana, name: "Ana again" }]} locale="en-US" />);
+    expect(trigger()).toHaveAccessibleName("Ana has this open");
+  });
+
+  it("keeps those who came later in their places too", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<RecordViewers viewers={[ana]} />);
+    await user.click(trigger());
+    rerender(<RecordViewers viewers={[ana, dov]} />);
+    rerender(<RecordViewers viewers={[eve, dov, ana]} />);
+    expect(rows()).toEqual(["Ana", "Dov", "Eve"]);
+  });
+
+  it("marks the faces and the entries, and writes reading", async () => {
+    const user = userEvent.setup();
+    render(<RecordViewers viewers={[ben, { ...cleo, idle: true }, ana]} />);
+    const faces = document.querySelector("[data-slot=record-viewers-faces]") as HTMLElement;
+    expect(faces).toHaveAttribute("aria-hidden", "true");
+    const [first, second] = faces.querySelectorAll("[data-slot=record-viewers-face]");
+    expect(first).toHaveAttribute("data-writing", "true");
+    expect(first).not.toHaveAttribute("data-idle");
+    expect(first?.querySelector("[data-slot=record-viewers-writing]")).not.toBeNull();
+    expect(second).toHaveAttribute("data-idle", "true");
+    expect(second).not.toHaveAttribute("data-writing");
+    expect(second?.querySelector("[data-slot=record-viewers-writing]")).toBeNull();
+    expect(document.querySelector("[data-slot=record-viewers-rest]")).toBeNull();
+    await user.click(trigger());
+    const list = screen.getByRole("dialog", { name: "Also here" });
+    expect(list).toHaveTextContent("Reading");
+    expect(list).not.toHaveTextContent("Since");
+  });
+
+  it("does not take moving into somebody's part for their beginning", async () => {
+    vi.useFakeTimers();
+    const draw = (part: string | undefined) => (
+      <RecordViewers viewers={[{ ...me, part }, ben]} self="me" parts={parts} announce />
+    );
+    const { rerender } = render(draw(undefined));
+    rerender(draw("prices"));
+    await passTime(1000);
+    expect(said()).toBe("");
+  });
+
+  it("keeps the app's own handlers and name", async () => {
+    const user = userEvent.setup();
+    const onFocus = vi.fn();
+    const onKeyDown = vi.fn();
+    render(
+      <RecordViewers viewers={[ana]} aria-label="Who" onFocus={onFocus} onKeyDown={onKeyDown}>
+        <RecordViewersHere part="address" aria-label="There" onFocus={onFocus} />
+      </RecordViewers>,
+    );
+    await user.tab();
+    await user.keyboard("a");
+    expect(onFocus).toHaveBeenCalled();
+    expect(onKeyDown).toHaveBeenCalled();
+    expect(document.querySelector("[aria-label=Who]")).not.toBeNull();
+    expect(document.querySelector("[aria-label=There]")).not.toBeNull();
   });
 
   it("merges className last and forwards ref", () => {

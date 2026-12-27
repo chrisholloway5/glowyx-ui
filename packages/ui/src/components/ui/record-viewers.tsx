@@ -323,9 +323,12 @@ function useWritingNews(
   const before = useRef<ReadonlySet<string> | null>(null);
   const told = useRef(Number.NEGATIVE_INFINITY);
   useEffect(() => {
-    const writers = people.filter((viewer) => isWriting(viewer) && viewer.part === part);
-    const fresh = writers.find(({ id }) => before.current && !before.current.has(id));
-    before.current = new Set(part === undefined ? [] : writers.map(({ id }) => id));
+    // All who write, wherever: moving into somebody's part is not their beginning.
+    const writers = people.filter(isWriting);
+    const fresh = writers.find(
+      (viewer) => viewer.part === part && before.current && !before.current.has(viewer.id),
+    );
+    before.current = new Set(writers.map(({ id }) => id));
     if (part === undefined || !fresh || !say || Date.now() - told.current < 10_000) return;
     told.current = Date.now();
     say(fresh.name);
@@ -375,7 +378,7 @@ export const RecordViewers = forwardRef<HTMLElement, RecordViewersProps>(functio
   useWritingNews(
     people,
     own,
-    announce && name !== undefined ? (who) => speak(words.began(who, name)) : undefined,
+    name !== undefined ? (who) => speak(words.began(who, name)) : undefined,
   );
 
   const element = usePart(

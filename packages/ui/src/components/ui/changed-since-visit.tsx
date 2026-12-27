@@ -82,8 +82,13 @@ const Context = createContext<Around | null>(null);
 
 const stampOf = (value: InstantLike | null | undefined): number | null => {
   if (value === null || value === undefined) return null;
-  const ms = Number(epochOf(value));
-  return Number.isFinite(ms) ? ms : null;
+  try {
+    const ms = Number(epochOf(value));
+    return Number.isFinite(ms) ? ms : null;
+  } catch {
+    // What can't be read is no time: it marks nothing, and the page stays.
+    return null;
+  }
 };
 
 export interface ChangedSinceVisitOwnProps {
@@ -136,12 +141,13 @@ export const ChangedSinceVisit = forwardRef<HTMLDivElement, ChangedSinceVisitPro
     );
 
     // Read once for each record: what is stored next, here or in another tab, takes no mark away.
+    // Without a key and without a time it isn't known yet: it may still be on its way.
     const found =
       lastVisit !== undefined
         ? stampOf(lastVisit)
-        : rememberKey && !stored.known
-          ? undefined
-          : stored.value;
+        : rememberKey && stored.known
+          ? stored.value
+          : undefined;
     const [kept, setKept] = useState({ key: rememberKey, since: found });
     const [seenAt, setSeenAt] = useState<number | null>(null);
     let { since } = kept;
@@ -307,7 +313,7 @@ export const ChangedBar = forwardRef<HTMLDivElement, ChangedBarProps>(function C
   const words = around?.words ?? english;
   const day = around?.day(since ?? 0) ?? "";
   const unseen = entries.some((entry) => entry.at > (around?.seenAt ?? Number.NEGATIVE_INFINITY));
-  const place = entries.findIndex((entry) => entry === current);
+  const place = entries.indexOf(current as Entry);
   const line = (entry: Entry, at: number) =>
     words.place(at + 1, entries.length, entry.label, around?.day(entry.at) ?? "", entry.by);
 

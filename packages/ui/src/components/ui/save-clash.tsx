@@ -3,6 +3,7 @@
 import {
   type ForwardedRef,
   forwardRef,
+  type KeyboardEvent,
   type ReactNode,
   useEffect,
   useId,
@@ -47,10 +48,10 @@ export type SaveClashChoices = Readonly<Record<string, { side: SaveClashSide; va
 
 /** The same text for the same content, whatever the order of keys. */
 function written(value: unknown): string {
+  // A date becomes its time by itself.
   return `${JSON.stringify(value, function (this: Record<string, unknown>, key, after) {
     // Before toJSON has had its turn.
     const raw = this[key];
-    if (raw instanceof Date) return { date: raw.getTime() };
     if (raw instanceof Set || raw instanceof Map) return [...raw];
     if (after && typeof after === "object" && !Array.isArray(after)) {
       return Object.fromEntries(Object.entries(after).sort(([a], [b]) => (a < b ? -1 : 1)));
@@ -245,7 +246,6 @@ export const SaveClash = forwardRef<HTMLDivElement, SaveClashProps>(function Sav
   const [again, setAgain] = useState<string | null>(null);
   const [save, setSave] = useState<{ pending: boolean; failure?: string }>({ pending: false });
   const turn = useRef(0);
-  const busy = useRef(false);
 
   // A second clash while this one is decided: what still fits stays.
   const before = useRef(signature);
@@ -254,7 +254,6 @@ export const SaveClash = forwardRef<HTMLDivElement, SaveClashProps>(function Sav
     if (before.current === signature) return;
     before.current = signature;
     turn.current += 1;
-    busy.current = false;
     setSave({ pending: false });
     setAsked(false);
     const kept = Object.fromEntries(
@@ -271,13 +270,24 @@ export const SaveClash = forwardRef<HTMLDivElement, SaveClashProps>(function Sav
     announce(news);
   }, [signature]);
 
+  // Never to Save or to "Keep mine": a held Enter would run it on what nobody has read.
+  const heading = () => root.current?.querySelector<HTMLElement>("[data-slot=save-clash-title]");
   useFocusHandover(
     root,
     `${deleted} ${signature}`,
     () =>
       root.current?.querySelector<HTMLElement>("[data-slot=save-clash-open] [role=radio]") ??
-      root.current?.querySelector<HTMLElement>("[data-first]"),
+      heading(),
   );
+  // Another clash under the button that has the focus: to the heading, so that it is read first.
+  const last = useRef(`${deleted} ${signature}`);
+  useEffect(() => {
+    const now = `${deleted} ${signature}`;
+    if (last.current === now) return;
+    last.current = now;
+    const active = document.activeElement;
+    if (active?.hasAttribute("data-first") && root.current?.contains(active)) heading()?.focus();
+  });
 
   const choose = (field: ClashField, side: SaveClashSide, own?: unknown) => {
     if (side === "own") against.current.set(field.name, written(field.theirs));
@@ -296,13 +306,9 @@ export const SaveClash = forwardRef<HTMLDivElement, SaveClashProps>(function Sav
   });
 
   const resolve = (values: Record<string, unknown>) => {
-    if (busy.current) return;
-    busy.current = true;
-    turn.current += 1;
     const mine = turn.current;
     const done = (error?: unknown) => {
       if (mine !== turn.current) return;
-      busy.current = false;
       if (error === undefined) return setSave({ pending: false });
       const message = error instanceof Error ? error.message : error;
       const failure = typeof message === "string" && message ? message : words.failed;
@@ -352,7 +358,7 @@ export const SaveClash = forwardRef<HTMLDivElement, SaveClashProps>(function Sav
         </span>
       );
     if (field.render) return field.render(one);
-    if (one instanceof Date) {
+    if (one instanceof Date && !Number.isNaN(one.getTime())) {
       return formatDate(toWallTime(one, timeZone).slice(0, 10) as `${number}-${number}-${number}`, {
         locale,
       });
@@ -452,7 +458,8 @@ export const SaveClash = forwardRef<HTMLDivElement, SaveClashProps>(function Sav
             <Heading
               data-slot="save-clash-title"
               id={`${id}-heading`}
-              className="wrap-anywhere m-0 font-semibold text-lg"
+              tabIndex={-1}
+              className="wrap-anywhere m-0 rounded-sm font-semibold text-lg focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
             >
               {deleted ? words.deleted(their.name) : words.title(their.name)}
             </Heading>
@@ -510,9 +517,10 @@ export const SaveClash = forwardRef<HTMLDivElement, SaveClashProps>(function Sav
                   loading={save.pending}
                   focusableWhenDisabled
                   className="h-auto min-h-10 whitespace-normal py-1"
-                  onClick={() =>
-                    resolve(Object.fromEntries(fields.map(({ name, mine }) => [name, mine])))
-                  }
+                  onClick={(event) => {
+                    if (event.detail > 1) return;
+                    resolve(Object.fromEntries(fields.map(({ name, mine }) => [name, mine])));
+                  }}
                 >
                   {words.keep}
                 </Button>
@@ -529,7 +537,10 @@ export const SaveClash = forwardRef<HTMLDivElement, SaveClashProps>(function Sav
                   data-first=""
                   loading={save.pending}
                   focusableWhenDisabled
-                  onClick={submit}
+                  onClick={(event) => {
+                    // The second half of a double press may stand on the next clash.
+                    if (event.detail < 2) submit();
+                  }}
                 >
                   {words.save}
                 </Button>
@@ -548,8 +559,11 @@ export const SaveClash = forwardRef<HTMLDivElement, SaveClashProps>(function Sav
     ref as ForwardedRef<HTMLElement>,
     {
       role: "group",
-      "aria-labelledby": `${id}-heading`,
+      "aria-labelledby": props["aria-label"] ? undefined : `${id}-heading`,
       "data-status": deleted ? "deleted" : "open",
+      onKeyDown: (event: KeyboardEvent<HTMLElement>) => {
+        if (event.repeat && (event.key === "Enter" || event.key === " ")) event.preventDefault();
+      },
     },
   );
 });

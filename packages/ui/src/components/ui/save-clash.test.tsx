@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createRef } from "react";
 import { renderToString } from "react-dom/server";
@@ -70,6 +70,11 @@ describe("joinFields", () => {
     expect(x({ a: 1 }, { a: 2 }, { a: 1 }).joined[0]?.from).toBe("mine");
     expect(x(new Set([1]), new Set([2]), new Set([1])).joined[0]?.from).toBe("mine");
     expect(x(null, undefined, null).joined[0]?.from).toBe("mine");
+  });
+
+  it("keeps a map by what is in it, and a list apart from an object", () => {
+    expect(x(new Map([[1, 2]]), new Map([[1, 3]]), new Map([[1, 2]])).joined[0]?.from).toBe("mine");
+    expect(x({ 0: 1 }, [1], { 0: 1 }).joined[0]?.from).toBe("mine");
   });
 
   it("takes an equal of the field", () => {
@@ -221,7 +226,8 @@ describe("SaveClash", () => {
     rerender(draw({ fields: [title, note] }));
     expect(within(group("Title")).getAllByRole("radio")[0]).toHaveFocus();
     rerender(draw({ fields: [note] }));
-    expect(save()).toHaveFocus();
+    // Not to Save: a held Enter would save what nobody has read.
+    expect(screen.getByRole("heading")).toHaveFocus();
     expect(screen.queryByRole("radiogroup")).toBeNull();
   });
 
@@ -236,7 +242,7 @@ describe("SaveClash", () => {
     expect(screen.queryByRole("radiogroup")).toBeNull();
     expect(screen.queryByRole("button", { name: "Save" })).toBeNull();
     const keep = screen.getByRole("button", { name: "Keep mine as a new record" });
-    expect(keep).toHaveFocus();
+    expect(screen.getByRole("heading")).toHaveFocus();
     expect(root()).not.toHaveTextContent("saved again");
     await user.click(keep);
     expect(onResolve).toHaveBeenCalledWith({ title: "My plan", due: "12 May", note: "" });
@@ -314,6 +320,111 @@ describe("SaveClash", () => {
     await user.click(save());
     expect(root()).toHaveTextContent("20 fields still to choose");
     expect(within(group("Field 1")).getAllByRole("radio")[0]).toHaveFocus();
+  });
+
+  it("another clash under the focused button takes the focus to the heading", () => {
+    const { rerender } = render(draw({ fields: [note] }));
+    act(() => save().focus());
+    rerender(draw({ fields: [{ ...note, theirs: "Very urgent" }] }));
+    expect(screen.getByRole("heading")).toHaveFocus();
+    act(() => save().focus());
+    rerender(draw({ fields: [note], deleted: true }));
+    expect(screen.getByRole("heading")).toHaveFocus();
+  });
+
+  it("the second half of a double press, and a held Enter, save nothing", () => {
+    const onResolve = vi.fn();
+    const { rerender } = render(draw({ fields: [note], onResolve }));
+    fireEvent.click(save(), { detail: 2 });
+    expect(fireEvent.keyDown(save(), { key: "Enter", repeat: true })).toBe(false);
+    expect(fireEvent.keyDown(save(), { key: " ", repeat: true })).toBe(false);
+    expect(fireEvent.keyDown(save(), { key: "Enter" })).toBe(true);
+    expect(fireEvent.keyDown(save(), { key: "Tab", repeat: true })).toBe(true);
+    rerender(draw({ fields: [note], deleted: true, onResolve }));
+    fireEvent.click(screen.getByRole("button", { name: /Keep mine/ }), { detail: 2 });
+    expect(onResolve).not.toHaveBeenCalled();
+  });
+
+  it("saves what was joined without a touch, and can be pressed again afterwards", async () => {
+    const user = userEvent.setup();
+    let done: () => void = () => {};
+    const onResolve = vi.fn(() => new Promise<void>((resolve) => (done = resolve)));
+    render(draw({ fields: [note], onResolve }));
+    await user.click(save());
+    expect(onResolve).toHaveBeenCalledWith({ note: "Urgent" });
+    await act(async () => done());
+    expect(save()).not.toHaveAttribute("aria-busy", "true");
+    await user.click(save());
+    expect(onResolve).toHaveBeenCalledTimes(2);
+  });
+
+  it.each([
+    ["a text", "Locked by Ben.", "Locked by Ben."],
+    ["nothing", undefined, "That didn’t work. Try again."],
+    ["an empty error", new Error(""), "That didn’t work. Try again."],
+  ])("says a refusal that is %s, until a choice is made", async (_, thrown, seen) => {
+    const user = userEvent.setup();
+    render(draw({ fields: [title], onResolve: () => Promise.reject(thrown) }));
+    await user.click(choice("Title", /Mine/));
+    await user.click(save());
+    await waitFor(() => expect(root()).toHaveTextContent(seen));
+    await waitFor(() => expect(said()).toBe(seen));
+    await user.click(choice("Title", /Ben/));
+    expect(root().querySelector("[data-slot=save-clash-error]")).toBeNull();
+  });
+
+  it("marks the open groups as wrong after Save, and no longer after another clash", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(draw());
+    const first = () => within(group("Title")).getAllByRole("radio")[0] as HTMLElement;
+    expect(first()).not.toHaveAttribute("aria-invalid");
+    await user.click(choice("Due", /Mine/));
+    await user.click(save());
+    expect(first()).toHaveAttribute("aria-invalid", "true");
+    expect(choice("Due", /Mine/)).not.toHaveAttribute("aria-invalid");
+    rerender(draw({ fields: [{ ...title, theirs: "Newer" }, due, note] }));
+    expect(first()).not.toHaveAttribute("aria-invalid");
+    expect(root()).not.toHaveTextContent("still to choose");
+  });
+
+  it("says how many choices no longer fit, and writes empty for every kind of nothing", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(draw());
+    await user.click(choice("Title", /Mine/));
+    await user.click(choice("Due", /Mine/));
+    rerender(draw({ fields: [{ ...title, mine: null }, { ...due, mine: undefined }, note] }));
+    expect(root()).toHaveTextContent("2 choices no longer fit");
+    expect(choice("Title", /Mine: Empty/)).toBeInTheDocument();
+    expect(choice("Due", /Mine: Empty/)).toBeInTheDocument();
+  });
+
+  it("the editor takes the focus once, when it is asked for", async () => {
+    const user = userEvent.setup();
+    const editable: ClashField = { ...title, edit: () => <input aria-label="New title" /> };
+    const held = { title: { side: "own", value: "x" } } as const;
+    render(draw({ fields: [editable, due] }));
+    await user.click(choice("Title", /Another value/));
+    act(() => choice("Due", /Mine/).focus());
+    await user.click(choice("Due", /Mine/));
+    expect(choice("Due", /Mine/)).toHaveFocus();
+    render(draw({ fields: [editable], value: held }));
+    expect(screen.getAllByRole("textbox")).toHaveLength(2);
+  });
+
+  it("keeps the app's own handlers and name", async () => {
+    const user = userEvent.setup();
+    const heard = { onFocus: vi.fn(), onKeyDown: vi.fn() };
+    render(draw({ ...heard, "aria-label": "Merge" } as Partial<SaveClashProps>));
+    await user.tab();
+    await user.keyboard("a");
+    expect(heard.onFocus).toHaveBeenCalled();
+    expect(heard.onKeyDown).toHaveBeenCalled();
+    expect(screen.getByRole("group", { name: "Merge" })).toBeInTheDocument();
+  });
+
+  it("writes a date that is none as it is", () => {
+    render(draw({ fields: [{ ...title, mine: new Date("x") }] }));
+    expect(choice("Title", /Mine: Invalid Date/)).toBeInTheDocument();
   });
 
   it("takes a heading level, their time and its words", () => {

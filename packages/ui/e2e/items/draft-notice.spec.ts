@@ -31,3 +31,13 @@ test("with the keyboard the time waits on Undo, and the narrow notice stays insi
   const overflow = await page.getByRole("region").evaluate((e) => e.scrollWidth - e.clientWidth);
   expect(overflow).toBe(0);
 });
+
+test("a held Enter goes no further than Undo", { tag: "@engines" }, async ({ page }) => {
+  await open(page, "Form");
+  await page.getByRole("button", { name: /^Throw it away/ }).focus();
+  await page.keyboard.down("Enter");
+  await page.keyboard.down("Enter");
+  await page.keyboard.down("Enter");
+  await page.keyboard.up("Enter");
+  await expect(page.getByRole("button", { name: /^Undo/ })).toBeFocused();
+});

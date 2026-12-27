@@ -1,6 +1,6 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { createRef } from "react";
+import { createRef, StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -227,6 +227,93 @@ describe("ChangedSinceVisit", () => {
   it("a date without a key or lastVisit marks nothing", () => {
     render(<App />);
     expect(marked()).toEqual([]);
+  });
+
+  it("says one change, and nobody where nobody is named", () => {
+    render(<App lastVisit={VISIT} list={[parts[2] as Part]} />);
+    expect(bar()).toHaveTextContent("1 change since April 28");
+    expect(part("prices").textContent).toBe("Changed on May 4");
+  });
+
+  it("takes a date that can't be read for none", () => {
+    render(<App lastVisit={VISIT} list={[{ id: "name", changedAt: "soon" }]} />);
+    expect(marked()).toEqual([]);
+    expect(part("name")).not.toHaveAttribute("tabindex");
+  });
+
+  it("waits for a visit that comes later from the app", () => {
+    const { rerender } = render(<App />);
+    expect(bar()).toBeNull();
+    rerender(<App lastVisit={VISIT} />);
+    expect(marked()).toEqual(["address", "prices"]);
+    rerender(<App lastVisit={NOW} />);
+    expect(marked()).toEqual(["address", "prices"]);
+  });
+
+  it("another record has not been seen because this one was", async () => {
+    const user = userEvent.setup();
+    remember("c", Date.parse(VISIT));
+    remember("d", Date.parse(VISIT));
+    const { rerender } = render(<App rememberKey="c" />);
+    await user.click(await screen.findByRole("button", { name: "Mark all as seen" }));
+    rerender(<App rememberKey="d" />);
+    await waitFor(() => expect(marked()).toHaveLength(2));
+    expect(part("address")).not.toHaveAttribute("data-seen");
+  });
+
+  it("tells of one visit once, also in strict mode, by the clock without now", () => {
+    const onSeen = vi.fn();
+    render(
+      <StrictMode>
+        <ChangedSinceVisit lastVisit={VISIT} onSeen={onSeen}>
+          <ChangedBar />
+        </ChangedSinceVisit>
+      </StrictMode>,
+    );
+    expect(onSeen).toHaveBeenCalledTimes(1);
+    expect(Math.abs(onSeen.mock.calls[0]?.[0] - Date.now())).toBeLessThan(5000);
+  });
+
+  it("goes by the place in the page, and calls a part without a label by its id", async () => {
+    const user = userEvent.setup();
+    const draw = (first: string | null) => (
+      <ChangedSinceVisit lastVisit={VISIT} locale="en-US" timeZone="UTC">
+        <ChangedBar />
+        <ChangedPart id="top" changedAt={first}>
+          a
+        </ChangedPart>
+        <ChangedPart id="bottom" changedAt={NOW}>
+          b
+        </ChangedPart>
+      </ChangedSinceVisit>
+    );
+    const { rerender } = render(draw(null));
+    rerender(draw(NOW));
+    await user.click(next());
+    expect(part("top")).toHaveFocus();
+    expect(at()).toBe("1 of 2, top, changed on May 10");
+  });
+
+  it("keeps the app's own handlers and names", async () => {
+    const user = userEvent.setup();
+    const heard = { onFocus: vi.fn(), onKeyDown: vi.fn() };
+    render(
+      <ChangedSinceVisit lastVisit={VISIT} aria-label="Page" {...heard}>
+        <ChangedBar aria-label="News" {...heard} />
+        <ChangedPart id="a" changedAt={NOW} aria-label="Part" {...heard}>
+          <input aria-label="x" />
+        </ChangedPart>
+      </ChangedSinceVisit>,
+    );
+    await user.click(screen.getByRole("textbox"));
+    await user.keyboard("a");
+    // The part's and the root's.
+    expect(heard.onFocus).toHaveBeenCalledTimes(2);
+    expect(heard.onKeyDown).toHaveBeenCalledTimes(2);
+    expect(screen.getByRole("group", { name: "News" })).toBeInTheDocument();
+    for (const name of ["Page", "Part"]) {
+      expect(document.querySelector(`[aria-label=${name}]`)).not.toBeNull();
+    }
   });
 
   it("uses its words", () => {

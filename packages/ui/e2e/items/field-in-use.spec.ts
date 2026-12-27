@@ -21,4 +21,7 @@ test("theirs keeps the focus and the caret, and can be copied but not changed", 
   await expect(title).toHaveValue("Summer plan for everybody");
   expect(await title.evaluate((element: HTMLInputElement) => element.selectionStart)).toBe(2);
   await expect(title).toHaveAccessibleDescription("Ben is editing this");
+  // In a Form it still has its value, also while it is theirs.
+  await title.press("Enter");
+  await expect(page.locator("body")).toHaveAttribute("data-sent", "Summer plan for everybody");
 });

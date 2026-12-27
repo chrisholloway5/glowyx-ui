@@ -160,7 +160,6 @@ export const FieldInUse = forwardRef<HTMLDivElement, FieldInUseProps>(function F
   const pause = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const release = useStableCallback((reason: FieldInUseReason) => {
-    clearTimeout(pause.current);
     if (!claimed.current) return;
     claimed.current = false;
     setMine(null);
@@ -169,14 +168,12 @@ export const FieldInUse = forwardRef<HTMLDivElement, FieldInUseProps>(function F
 
   /** Whoever else it is, the text stays beside. */
   const lose = useStableCallback(() => {
-    clearTimeout(pause.current);
     claimed.current = false;
     setMine(null);
     if (typed.current) setKept(typed.current);
   });
 
   const begin = () => {
-    if (by) return;
     clearTimeout(pause.current);
     pause.current = setTimeout(release, releaseAfter, "pause");
     if (claimed.current) return;
@@ -198,7 +195,6 @@ export const FieldInUse = forwardRef<HTMLDivElement, FieldInUseProps>(function F
   };
 
   const input = () => {
-    if (by) return;
     typed.current = textOf(find());
     begin();
   };
@@ -374,6 +370,16 @@ export const FieldInUse = forwardRef<HTMLDivElement, FieldInUseProps>(function F
     "flex min-w-0 flex-col gap-1.5",
     {
       ...props,
+      children: (
+        <>
+          {children}
+          {note}
+          {region}
+        </>
+      ),
+    },
+    ref as ForwardedRef<HTMLElement>,
+    {
       onInput: input,
       onKeyDownCapture: (event) => {
         if (block(event) || by) return;
@@ -402,16 +408,6 @@ export const FieldInUse = forwardRef<HTMLDivElement, FieldInUseProps>(function F
           if (!element.contains(element.ownerDocument.activeElement)) release("blur");
         });
       },
-      children: (
-        <>
-          {children}
-          {note}
-          {region}
-        </>
-      ),
-    },
-    ref as ForwardedRef<HTMLElement>,
-    {
       "data-size": size,
       "data-state": by ? "theirs" : kept !== null ? "refused" : (mine ?? "free"),
     },
