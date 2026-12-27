@@ -106,8 +106,10 @@ describe("five thousand people", () => {
     expect(await screen.findByText("Person 25")).toBeVisible();
     expect(lastQuery(server)).toMatchObject({ page: 2, pageSize: 25, search: "", sort: null });
     await user.type(screen.getByRole("searchbox", { name: labels.search }), "person.4000@");
+    // First the request and then the row, so that a failure says which of them didn't come.
+    const asked = { page: 1, search: "person.4000@" };
+    await waitFor(() => expect(lastQuery(server)).toMatchObject(asked));
     expect(await screen.findByText("Person 4000")).toBeVisible();
-    expect(lastQuery(server)).toMatchObject({ page: 1, search: "person.4000@" });
     expect(names()).toHaveLength(1);
   });
 

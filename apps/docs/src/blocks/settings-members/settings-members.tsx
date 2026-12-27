@@ -517,7 +517,7 @@ export function SettingsMembers({
           </SettingsPanelTitle>
           {!hasLeft && isThere && (
             <SettingsPanelDescription>
-              {labels.count(total, team.seats)}{" "}
+              <span suppressHydrationWarning>{labels.count(total, team.seats)}</span>{" "}
               {seatsHref && canManage && (
                 <a
                   href={seatsHref}

@@ -182,7 +182,7 @@ export function SettingsPlans({
         <SettingsPanelTitle render={<Heading />} ref={heading} tabIndex={-1}>
           {title ?? labels.title}
         </SettingsPanelTitle>
-        <SettingsPanelDescription>
+        <SettingsPanelDescription suppressHydrationWarning>
           {labels.now(nameOf(current), current.seats, current.period)}{" "}
           {coming
             ? labels.coming(nameOf(coming), coming.seats, coming.period, day(coming.date))
