@@ -232,7 +232,7 @@ export const QueueStatus = forwardRef<HTMLElement, QueueStatusProps>(function Qu
                       sizes[size],
                     )}
                   >
-                    <strong data-slot="queue-status-name" className="min-w-0 flex-1">
+                    <strong data-slot="queue-status-name" className="min-w-0 flex-auto">
                       <bdi>{queue.label}</bdi>
                     </strong>
                     <span
