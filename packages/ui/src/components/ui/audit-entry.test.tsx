@@ -322,10 +322,18 @@ describe("what stands in it", () => {
       note: "was old-secret-value until today",
       deep: [{ key: "old-secret-value" }],
       price: 64,
+      written: "80 €",
+      when: new Date(0),
     };
     const text = await copied(raw);
     expect(text).not.toContain("secret-value");
-    expect(JSON.parse(text)).toMatchObject({ key: "Changed, not shown", price: 64 });
+    expect(JSON.parse(text)).toMatchObject({
+      key: "Changed, not shown",
+      price: 64,
+      // Of a change that isn't hidden.
+      written: "80 €",
+      when: "1970-01-01T00:00:00.000Z",
+    });
     fireEvent.click(screen.getByRole("button", { name: "Raw record" }));
     await screen.findByRole("tree");
     expect(document.body).not.toHaveTextContent("secret-value");
