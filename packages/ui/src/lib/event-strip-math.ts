@@ -1,37 +1,72 @@
-import { readTime, type TimeValue } from "./chart-time.js";
+import {
+  formatTime,
+  readTime,
+  type TimeTicks,
+  type TimeUnit,
+  type TimeValue,
+  timeTicks,
+  timeTickTexts,
+} from "./chart-time.js";
 
 /** How finely the strokes are told apart: closer ones become one. */
 export const EVENT_SLOTS = 600;
 
+/** About how many stretches the cursor and the table count by. */
+const STRETCHES = 16;
 const SECOND = 1000;
 const MINUTE = 60 * SECOND;
-const HOUR = 60 * MINUTE;
-const DAY = 24 * HOUR;
-/** The stretches that the cursor and the table count by. */
-const STRETCHES = [
-  1,
-  10,
-  100,
-  ...[1, 5, 10, 30].map((n) => n * SECOND),
-  ...[1, 5, 10, 15, 30].map((n) => n * MINUTE),
-  ...[1, 3, 6, 12].map((n) => n * HOUR),
-  ...[1, 7, 30, 91, 365].map((n) => n * DAY),
-];
+const DAY = 86_400_000;
+const LENGTHS = {
+  day: DAY,
+  hour: 3_600_000,
+  minute: MINUTE,
+  second: SECOND,
+  millisecond: 1,
+} as const;
+
+export interface EventStretch {
+  from: number;
+  to: number;
+  count: number;
+}
 
 export interface EventStripRowPlace {
   /** Nothing to line this row up on. */
   unaligned: boolean;
   /** How many events fall on each place where one stands, from 0 to `EVENT_SLOTS`. */
   slots: Map<number, number>;
-  /** How many fall into each stretch that has any, in order. */
-  stretches: { at: number; count: number }[];
+  /** How many fall into each stretch that has any, in order. One on a border belongs to the later stretch. */
+  stretches: EventStretch[];
 }
 
 export interface EventStripPlaces {
   from: number;
   to: number;
-  stretch: number;
+  /** What the borders between the stretches count: whole hours, whole days. */
+  unit: TimeUnit;
   rows: EventStripRowPlace[];
+}
+
+/**
+ * Where a line is cut into stretches, both ends with it: at round times of the zone's clock and calendar, and lined up at
+ * round lengths from the shared event.
+ */
+function cuts(from: number, to: number, timeZone: string | undefined, isLength: boolean) {
+  const { ticks, unit } = isLength ? lengths(from, to) : timeTicks(from, to, STRETCHES, timeZone);
+  return { unit, at: [from, ...ticks.filter((tick) => tick > from && tick < to), to] };
+}
+
+function lengths(from: number, to: number): TimeTicks {
+  const { ticks, unit } = timeTicks(0, to - from, STRETCHES);
+  // Weeks and months of a calendar are no lengths.
+  const isShort = (ticks[1] ?? DAY) < DAY;
+  const step = isShort ? (ticks[1] as number) : Math.ceil((to - from) / STRETCHES / DAY) * DAY;
+  const first = Math.ceil(from / step);
+  const count = Math.floor(to / step) - first + 1;
+  return {
+    ticks: Array.from({ length: count }, (_, i) => (first + i) * step),
+    unit: isShort ? unit : "day",
+  };
 }
 
 /** Where the events of each row stand. With `alignOn`, times are counted from each row's own. */
@@ -74,12 +109,12 @@ export function eventPlaces(
     end = start + MINUTE;
   }
   const span = end - start;
-  const stretch = STRETCHES.find((size) => size >= span / 48) ?? Math.ceil(span / 48);
+  const { at: borders, unit } = cuts(start, end, timeZone, alignOn !== undefined);
 
   return {
     from: start,
     to: end,
-    stretch,
+    unit,
     rows: times.map(({ unaligned, list }) => {
       const slots = new Map<number, number>();
       const counts = new Map<number, number>();
@@ -87,15 +122,30 @@ export function eventPlaces(
         if (at < start || at > end) continue;
         const slot = Math.round(((at - start) / span) * EVENT_SLOTS);
         slots.set(slot, (slots.get(slot) ?? 0) + 1);
-        // The last moment belongs to the last stretch, not to one of its own.
-        const key = Math.floor(Math.min(at, end - 1) / stretch) * stretch;
-        counts.set(key, (counts.get(key) ?? 0) + 1);
+        // The last border that isn't after it. The very end belongs to the last stretch.
+        let low = 0;
+        let high = borders.length - 1;
+        while (high - low > 1) {
+          const middle = (low + high) >> 1;
+          if ((borders[middle] as number) <= at) low = middle;
+          else high = middle;
+        }
+        counts.set(low, (counts.get(low) ?? 0) + 1);
       }
-      const stretches = [...counts].sort(([a], [b]) => a - b).map(([at, count]) => ({ at, count }));
+      const stretches = [...counts]
+        .sort(([a], [b]) => a - b)
+        .map(([i, count]) => ({
+          from: borders[i] as number,
+          to: borders[i + 1] as number,
+          count,
+        }));
       return { unaligned, slots, stretches };
     }),
   };
 }
+
+/** Where a stroke begins, from the top of its row: the more events, the taller. */
+const TOPS = [0.4, 0.2, 0] as const;
 
 /** The strokes of a row as paths: one for single events, one for a few, one for many on one place. */
 export function eventPaths(
@@ -104,7 +154,64 @@ export function eventPaths(
   const paths = ["", "", ""];
   for (const [slot, count] of slots) {
     const i = count > 4 ? 2 : count > 1 ? 1 : 0;
-    paths[i] += `M${slot} 0V1`;
+    paths[i] += `M${slot} ${TOPS[i]}V1`;
   }
   return paths.flatMap((d, i) => (d ? [{ strength: (i + 1) as 1 | 2 | 3, d }] : []));
+}
+
+/** How the times of a strip are written, each no finer than it has to be to tell it from the next. */
+export function eventTexts(
+  places: EventStripPlaces,
+  {
+    isLinedUp,
+    locale,
+    timeZone,
+  }: { isLinedUp: boolean; locale: Intl.LocalesArgument; timeZone: string },
+) {
+  const isClock = (unit: TimeUnit) => unit in LENGTHS && unit !== "day";
+  const dayOf = (at: number) => formatTime(at, "day", locale, timeZone);
+  /** A time in full, or without its day. An hour that comes twice keeps the offset that tells which. */
+  const clock = (at: number, unit: TimeUnit, isShort: boolean) => {
+    const full = formatTime(at, unit, locale, timeZone);
+    const [short] = timeTickTexts([at], unit, locale, timeZone);
+    return isShort ? full.slice(Math.max(0, full.indexOf(short?.text ?? ""))) : full;
+  };
+  /** Lined up, a time is how long after the shared event. */
+  const after = (at: number, unit: TimeUnit) =>
+    new Intl.NumberFormat(locale, {
+      style: "unit",
+      unit,
+      signDisplay: "exceptZero",
+      maximumFractionDigits: 1,
+    }).format(at / LENGTHS[unit as "day"]);
+
+  const isOneDay = dayOf(places.from) === dayOf(places.to);
+  const time = (at: number, unit = places.unit) =>
+    isLinedUp ? after(at, unit) : clock(at, unit, isOneDay && isClock(unit));
+
+  /** Where a stretch begins and ends. */
+  const between = ({ from, to }: { from: number; to: number }): [from: string, to: string] => {
+    const written = (unit: TimeUnit): [string, string] => [
+      time(from, unit),
+      isLinedUp ? after(to, unit) : clock(to, unit, isClock(unit) && dayOf(from) === dayOf(to)),
+    ];
+    // The ends of the line are no round times: written like the others, one may read as the border beside it.
+    for (const unit of [places.unit, "minute", "second"] as const) {
+      const [first, last] = written(unit);
+      if (first !== last) return [first, last];
+    }
+    return written("millisecond");
+  };
+
+  const ends = [places.from, (places.from + places.to) / 2, places.to];
+  const span = places.to - places.from;
+  const largest = (["day", "hour", "minute", "second"] as const).find(
+    (unit) => span >= 2 * LENGTHS[unit],
+  );
+  const axis: { at: number; text: string; major?: string | undefined }[] = isLinedUp
+    ? ends.map((at) => ({ at, text: after(at, largest ?? "millisecond") }))
+    : timeTickTexts(ends, isClock(places.unit) ? places.unit : "day", locale, timeZone).map(
+        (tick, i) => ({ ...tick, at: ends[i] as number }),
+      );
+  return { time, between, axis };
 }
