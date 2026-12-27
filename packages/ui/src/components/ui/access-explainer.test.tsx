@@ -85,6 +85,21 @@ describe("AccessExplainer", () => {
     );
   });
 
+  it("draws no link to an address that runs a script, and keeps its words", () => {
+    const [group] = steps as [AccessStep];
+    const href = " java\tscript:alert(1)";
+    render(
+      explainer({
+        thing: { name: "Payroll", href },
+        steps: [{ ...group, source: { ...group.source, href } }],
+      }),
+    );
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
+    expect(document.querySelector("a")).toBeNull();
+    expect(sentence()).toBe("Mara Lund can't open Payroll");
+    expect(screen.getByText("Finance", { exact: false, selector: "p" })).toBeInTheDocument();
+  });
+
   it("writes the day for a German reader without the server and the browser telling apart", async () => {
     const Real = Intl.DateTimeFormat;
     const page = explainer({ locale: undefined, result: "allowed" });

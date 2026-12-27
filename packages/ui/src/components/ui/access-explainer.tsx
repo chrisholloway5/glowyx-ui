@@ -15,6 +15,7 @@ import { accessDay } from "../../lib/access-day.js";
 import { initialsOf } from "../../lib/avatar-initials.js";
 import { refusalText, runOrRefuse } from "../../lib/refusal-text.js";
 import type { RightSource } from "../../lib/right-source.js";
+import { runsScript } from "../../lib/script-address.js";
 import type { InstantLike, TimeZoneId } from "../../lib/time-zone.js";
 import { Avatar, AvatarFallback, AvatarImage } from "./avatar.js";
 import { Button } from "./button.js";
@@ -220,19 +221,20 @@ export const AccessExplainer = forwardRef<HTMLDivElement, AccessExplainerProps>(
         {person.name}
       </bdi>
     );
-    const named = thing.href ? (
-      <a
-        data-slot="access-explainer-thing"
-        href={thing.href}
-        className="rounded-sm font-semibold underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
-      >
-        <bdi>{thing.name}</bdi>
-      </a>
-    ) : (
-      <bdi data-slot="access-explainer-thing" className="font-semibold">
-        {thing.name}
-      </bdi>
-    );
+    const named =
+      thing.href && !runsScript(thing.href) ? (
+        <a
+          data-slot="access-explainer-thing"
+          href={thing.href}
+          className="rounded-sm font-semibold underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
+        >
+          <bdi>{thing.name}</bdi>
+        </a>
+      ) : (
+        <bdi data-slot="access-explainer-thing" className="font-semibold">
+          {thing.name}
+        </bdi>
+      );
 
     const what = thing.kind ? (
       <>
@@ -307,7 +309,7 @@ export const AccessExplainer = forwardRef<HTMLDivElement, AccessExplainerProps>(
                   </span>
                   {words.source(
                     step.source.kind,
-                    step.source.href ? (
+                    step.source.href && !runsScript(step.source.href) ? (
                       <a
                         data-slot="access-explainer-link"
                         href={step.source.href}
