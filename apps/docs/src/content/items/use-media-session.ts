@@ -85,7 +85,7 @@ export default {
     {
       id: "sound",
       title: "Only while something plays",
-      text: "Browsers show it while an `<audio>` or a `<video>` of the page plays, and some leave out sounds of a few seconds. The hook plays nothing itself. Audio Player and Media Player show their own track already.",
+      text: "Browsers show it while an `<audio>` or a `<video>` of the page plays, and some leave out sounds of a few seconds. The hook plays nothing itself. Audio Player shows its own track already.",
     },
     {
       id: "buttons",
@@ -95,7 +95,7 @@ export default {
     {
       id: "many",
       title: "Many players on a page",
-      text: "There is one lock screen. The player that came last has it, and when that goes, the one before gets it back. Turn `enabled` on for the one that plays.",
+      text: "There is one lock screen. It belongs to the player that began to play last, and when that goes, the one before gets it back. `enabled: false` keeps a player off it, such as one for short sounds.",
     },
   ],
   signature: "useMediaSession(options: UseMediaSessionOptions): void",

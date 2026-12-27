@@ -38,14 +38,27 @@ export interface UseMediaSessionOptions {
 /** How far a button goes when the browser doesn't say. */
 const STEP = 10;
 
-/** The players of the page. There is one lock screen, and the last one has it. */
+/** The players of the page. There is one lock screen, and the last one has it: who began to play last. */
 const players: ReturnType<typeof createPlayer>[] = [];
+
+/** The browser throws for a picture whose address it can't read. The rest is shown all the same. */
+function metadataOf(track: MediaMetadataInit) {
+  try {
+    return new MediaMetadata(track);
+  } catch (error) {
+    reportError(error);
+    return new MediaMetadata({ ...track, artwork: [] });
+  }
+}
 
 /** Outside of React, for a player that goes hands the lock screen back to the one before it. */
 function createPlayer() {
   let options: UseMediaSessionOptions = { track: null, playing: false };
   /** What this one has written, as texts, so that the lock screen doesn't flicker. */
   const written = new Map<string, string>();
+  let ours: MediaMetadata | null = null;
+  /** Something else on the page may have taken it, such as an Audio Player. */
+  const isOurs = () => players.at(-1) === player && navigator.mediaSession.metadata === ours;
 
   const seek = (seconds: number) => {
     const { duration = Number.POSITIVE_INFINITY, onSeek } = options;
@@ -73,7 +86,8 @@ function createPlayer() {
   const write = ({ track, playing, position = 0, duration = 0, rate, ...on } = options) => {
     const session = navigator.mediaSession;
     once("track", track, (text) => {
-      session.metadata = track && new MediaMetadata(JSON.parse(text));
+      ours = track && metadataOf(JSON.parse(text));
+      session.metadata = ours;
     });
     once("state", track ? (playing ? "playing" : "paused") : "none", (text) => {
       session.playbackState = JSON.parse(text);
@@ -85,7 +99,7 @@ function createPlayer() {
       position: Math.max(0, Math.min(position || 0, duration)),
       playbackRate: rate || 1,
     };
-    once("place", place, () => session.setPositionState(place || undefined));
+    once("place", place, () => session.setPositionState?.(place || undefined));
     const isGiven: Partial<Record<MediaSessionAction, unknown>> = {
       play: on.onPlay,
       pause: on.onPause,
@@ -108,9 +122,16 @@ function createPlayer() {
   };
 
   const player = {
+    isPlaying: () => options.playing,
     use(next: UseMediaSessionOptions) {
+      const begins = next.playing && !options.playing;
       options = next;
-      if (players.at(-1) === player) write();
+      const at = players.indexOf(player);
+      if (at < 0) return;
+      if (begins) {
+        players.push(...players.splice(at, 1));
+        player.take();
+      } else if (isOurs()) write();
     },
     /** Everything is written, also what this one doesn't have: it may be left from another. */
     take() {
@@ -119,10 +140,12 @@ function createPlayer() {
     },
     enter() {
       if (!("mediaSession" in navigator)) return;
-      players.push(player);
-      player.take();
+      // One that doesn't play yet takes nothing from one that does.
+      const isNext = !options.playing && players.at(-1)?.isPlaying();
+      players.splice(isNext ? -1 : players.length, 0, player);
+      if (!isNext) player.take();
       return () => {
-        const hadIt = players.at(-1) === player;
+        const hadIt = isOurs();
         players.splice(players.indexOf(player), 1);
         if (!hadIt) return;
         const before = players.at(-1);

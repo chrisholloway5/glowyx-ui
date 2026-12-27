@@ -9,7 +9,9 @@ import {
 } from "./use-media-session.js";
 
 class FakeMetadata {
-  constructor(readonly init: MediaMetadataInit) {}
+  constructor(readonly init: MediaMetadataInit) {
+    for (const { src } of init.artwork ?? []) new URL(src, "https://example.com");
+  }
 }
 
 /** The browser's one lock screen, as strict as a real one. */
@@ -22,8 +24,13 @@ class FakeSession {
   handlers = new Map<string, MediaSessionActionHandler>();
   unknown = new Set<string>();
 
+  private now: FakeMetadata | null = null;
+  get metadata() {
+    return this.now;
+  }
   set metadata(value: FakeMetadata | null) {
     this.writes++;
+    this.now = value;
     this.shown = value?.init ?? null;
   }
   setPositionState(state?: MediaPositionState) {
@@ -130,6 +137,55 @@ describe("useMediaSession", () => {
     expect(session.place).toBeUndefined();
     rerender({ position: 5, duration: Number.NaN });
     expect(session.place).toBeUndefined();
+  });
+
+  it("belongs to the one that began to play last", () => {
+    const first = play({ playing: false, onPlay: () => {} });
+    const second = play({ track: { title: "Low Tide" }, playing: false, onPause: () => {} });
+    expect(session.shown?.title).toBe("Low Tide");
+    first.rerender({ playing: true, onPlay: () => {} });
+    expect(session.shown?.title).toBe("Night Bus");
+    expect([...session.handlers.keys()]).toEqual(["play"]);
+    // One that comes and is silent takes nothing away.
+    const third = play({ track: { title: "Paper Forest" }, playing: false });
+    expect(session.shown?.title).toBe("Night Bus");
+    first.unmount();
+    expect(session.shown?.title).toBe("Paper Forest");
+    third.unmount();
+    expect(session.shown?.title).toBe("Low Tide");
+    second.unmount();
+    expect(session.shown).toBeNull();
+  });
+
+  it("leaves it to something else on the page that has taken it, until it plays again", () => {
+    const { rerender, unmount } = play({ position: 1, duration: 9 });
+    rerender({ playing: false, position: 1, duration: 9 });
+    const theirs = new FakeMetadata({ title: "Theirs" });
+    session.metadata = theirs;
+    session.playbackState = "playing";
+    rerender({ playing: false, position: 2, duration: 9 });
+    expect(session.playbackState).toBe("playing");
+    expect(session.place?.position).toBe(1);
+    rerender({ playing: true, position: 2, duration: 9 });
+    expect(session.shown).toEqual(track);
+    expect(session.place?.position).toBe(2);
+    session.metadata = theirs;
+    unmount();
+    expect(session.metadata).toBe(theirs);
+  });
+
+  it("shows the rest when the browser can't read the address of a picture", () => {
+    const report = vi.fn();
+    vi.stubGlobal("reportError", report);
+    play({ track: { title: "Low Tide", artwork: [{ src: "https://[" }] } });
+    expect(session.shown).toEqual({ title: "Low Tide", artwork: [] });
+    expect(report).toHaveBeenCalledTimes(1);
+  });
+
+  it("does without the place in a browser that shows none", () => {
+    Object.assign(session, { setPositionState: undefined });
+    play({ position: 1, duration: 9 });
+    expect(session.shown).toEqual(track);
   });
 
   it("belongs to the last player, and goes back to the one before it", () => {
