@@ -5,16 +5,22 @@ export function Fold({
   id,
   title,
   note,
+  onOpen,
   children,
 }: {
   id: string;
   title: string;
   /** How much is in it. */
   note: ReactNode;
+  /** Each time it is opened, for what is fetched only then. */
+  onOpen?: () => void;
   children: ReactNode;
 }) {
   return (
-    <details className="fold">
+    <details
+      className="fold"
+      {...(onOpen && { onToggle: (event) => event.currentTarget.open && onOpen() })}
+    >
       <summary>
         <h3 id={id}>{title}</h3>
         <span>{note}</span>

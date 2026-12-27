@@ -168,12 +168,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       content: (
         <>
           <P>
-            These are the pieces that write something themselves, with the props that take your
-            words. A prop such as <InlineCode>labels</InlineCode> holds several.
+            These pieces write something themselves. Open a group to see what each says in English,
+            and which prop takes your word. A prop such as <InlineCode>labels</InlineCode> holds
+            several.
           </P>
           <WordList />
           <P>
-            All the words in English are in one file for your translators,{" "}
+            They are in one file too, for your translators:{" "}
             <a href={withBasePath(WORDS)} className="prose-link">
               words.json
             </a>

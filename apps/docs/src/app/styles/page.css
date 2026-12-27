@@ -260,7 +260,7 @@ html[data-motion] [data-held] *::after {
     @apply border-border border-t pt-2 pb-2;
 
     & summary {
-      @apply flex cursor-pointer items-baseline gap-3 rounded-md py-1.5 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring;
+      @apply -mx-2 flex cursor-pointer items-baseline gap-3 rounded-md px-2 py-1.5 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring;
     }
     & h3 {
       @apply wrap-break-word min-w-0 font-semibold underline decoration-border underline-offset-4;
@@ -277,7 +277,8 @@ html[data-motion] [data-held] *::after {
       content: "";
       @apply size-2 shrink-0 -translate-y-1 rotate-45 border-current border-r-2 border-b-2 text-muted-foreground;
     }
-    &[open] > summary::after {
+    &[open] > summary::after,
+    & [open] > summary::after {
       @apply translate-y-0 rotate-225;
     }
   }

@@ -1,16 +1,6 @@
 "use client";
 
-import {
-  DatePicker,
-  DatePickerContent,
-  DatePickerField,
-  Field,
-  FieldLabel,
-  PagerRange,
-  Price,
-  Toggle,
-  ToggleGroup,
-} from "glowyx-ui";
+import { Field, FieldLabel, LocalTime, PagerRange, Price, Toggle, ToggleGroup } from "glowyx-ui";
 import { useState } from "react";
 import { NumberField, Pager } from "../snippets/with-words";
 import { type Language, WordsProvider } from "../snippets/words-provider";
@@ -31,19 +21,14 @@ export function WordsPanel() {
     <div className="overflow-hidden rounded-lg border border-border">
       <WordsProvider language={language}>
         <div lang={language} className="flex flex-col gap-6 bg-card p-4 sm:p-6">
-          <div className="grid gap-6 sm:grid-cols-2">
-            <Field>
-              <FieldLabel>{texts.date}</FieldLabel>
-              <DatePicker defaultValue="2026-12-24">
-                <DatePickerField />
-                <DatePickerContent />
-              </DatePicker>
-            </Field>
-            <Field>
-              <FieldLabel>{texts.guests}</FieldLabel>
-              <NumberField defaultValue={2} min={1} max={40} />
-            </Field>
-          </div>
+          <Field className="max-w-64">
+            <FieldLabel>{texts.guests}</FieldLabel>
+            <NumberField defaultValue={2} min={1} max={40} />
+          </Field>
+          <p className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <span>{texts.date}</span>
+            <LocalTime value="2026-12-24" dateStyle="full" className="font-medium" />
+          </p>
           <p className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <span>{texts.price}</span>
             <Price value={1249.5} />
