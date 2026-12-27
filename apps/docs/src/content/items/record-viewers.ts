@@ -72,7 +72,7 @@ export default {
   keywords: ["who is viewing", "presence", "live collaboration", "someone is editing", "avatars"],
   imports: ["RecordViewers", "RecordViewersHere"],
   usage:
-    '<RecordViewers\n  self="you"\n  viewers={[{ id: "ana", name: "Ana Silva", doing: "writing" }]}\n/>',
+    '<RecordViewers\n  self="you"\n  viewers={[{ id: "ana", name: "Ana Silva", doing: "writing", part: "address" }]}\n>\n  <RecordViewersHere part="address" />\n</RecordViewers>',
   examples: ["record-viewers-basic", "record-viewers-by-part", "record-viewers-writing"],
   exampleTitles: {
     "record-viewers-basic": "Who is here",

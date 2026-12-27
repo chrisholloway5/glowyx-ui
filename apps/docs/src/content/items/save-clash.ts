@@ -68,7 +68,7 @@ export default {
   description: "Two people saved one record: take yours, theirs or the old value, field by field.",
   category: "overlays",
   keywords: ["merge conflict", "edit conflict", "three way merge", "concurrent save", "resolve"],
-  imports: ["SaveClash", "joinFields"],
+  imports: ["SaveClash"],
   usageImports: [{ from: "./api", names: ["save"] }],
   clientUsage: true,
   usage:
