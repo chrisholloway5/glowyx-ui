@@ -84,14 +84,14 @@ export function errorBudget({
   const early = elapsed < length / 100 || elapsed === 0;
 
   let goneAt: number | null = null;
-  if (used > 0 && used >= allowed) {
+  if (used >= allowed) {
     let spent = 0;
     goneAt =
       within.find((p) => {
         spent += p.bad;
         return p.bad > 0 && tidy(spent) >= allowed;
       })?.at ?? null;
-  } else if (used > 0 && !early) {
+  } else if (!early) {
     const at = start + (elapsed * allowed) / used;
     goneAt = at < end ? at : null;
   }

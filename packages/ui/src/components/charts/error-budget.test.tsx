@@ -133,6 +133,71 @@ describe("ErrorBudget", () => {
     container.remove();
   });
 
+  it("leaves out points before the window, and keeps numbers at the edges", () => {
+    const early = { at: "2026-04-30", bad: 99, total: 1 };
+    const base = { target: 0.999, window: may, points: [early, point(5, 10)] };
+    expect(errorBudget(base).used).toBe(10);
+    const start = errorBudget({ ...base, unit: "requests", now: "2026-05-01" });
+    expect(start).toMatchObject({ allowed: 0, used: 0, goneAt: null });
+    const strict = errorBudget({
+      ...base,
+      target: 1,
+      points: [point(2, 0), point(5, 10)],
+      now: "2026-05-05T00:30",
+    });
+    expect(strict.goneAt).toBe(Date.UTC(2026, 4, 5));
+    expect(strict.burn[0]).toEqual({ over: 1, rate: 0, warn: true });
+  });
+
+  const table = () =>
+    screen.getAllByRole("row").map((r) => Array.from(r.children, (c) => c.textContent).slice(1));
+  const slot = (name: string) => document.querySelectorAll(`[data-slot=error-budget-${name}]`);
+
+  it("tables the share that is left and the even pace to the end of the window", () => {
+    const { rerender } = render(chart({ points: [point(11, 21.6)] }));
+    expect(table()).toEqual([
+      ["Budget left", "Even pace"],
+      ["100%", "100%"],
+      ["50%", "67%"],
+      ["No data", "0%"],
+    ]);
+    rerender(chart({ points: [point(31, 0)] }));
+    expect(table()).toHaveLength(3);
+    rerender(chart({ target: 1, points: [point(2, 0), point(11, 1)] }));
+    expect(
+      table()
+        .slice(2, 4)
+        .map((r) => r[0]),
+    ).toEqual(["100%", "0%"]);
+    expect(sentence()).toBe("No failure is allowed, over by 1 min, used up on May 11");
+    rerender(chart({ target: 1, points: [point(11, 0)] }));
+    expect(sentence()).toBe("No failure is allowed");
+    rerender(chart({ window: { from: "2026-05-11", to: "2026-05-11" }, points: [point(11, 0)] }));
+    expect(table()[2]).toEqual(["100%", "0%"]);
+  });
+
+  it("colours the bar by the pace, marks the end, and names a fast burn", () => {
+    const bar = () => screen.getByRole("meter").innerHTML;
+    const { rerender } = render(chart({ points: [point(11, 1)] }));
+    const calm = bar();
+    expect(sentence()).toContain("lasts the window");
+    expect(slot("burn")[0]).not.toHaveAttribute("data-warn");
+    expect(slot("burn")[0]?.textContent).toBe(
+      "Last 1 hr: 69.4 times the even pace".replace("69.4", "0.7"),
+    );
+    expect(document.querySelector("[data-slot*=annotation]")).toBeNull();
+    rerender(chart({ points: [point(11, 30)] }));
+    const fast = bar();
+    expect(document.querySelector("[data-slot*=annotation]")).not.toBeNull();
+    expect(slot("burn")[0]).toHaveAttribute("data-warn");
+    expect(slot("burn")[0]).toHaveTextContent(/^Burning fast\. /);
+    expect(slot("burn")[0]?.className).toContain("border-destructive");
+    rerender(chart({ points: [point(11, 50)] }));
+    expect(new Set([calm, fast, bar()]).size).toBe(3);
+    rerender(chart({ burn: [{ over: 24, warnAt: 2 }] }));
+    expect(slot("burn")).toHaveLength(1);
+  });
+
   it("has no axe violations", async () => {
     render(chart());
     await expectNoA11yViolations(document.body);

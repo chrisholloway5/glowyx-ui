@@ -150,6 +150,64 @@ describe("BulletChart", () => {
     container.remove();
   });
 
+  const slot = (name: string) => document.querySelectorAll(`[data-slot=bullet-chart-${name}]`);
+  const heads = () => screen.getAllByRole("columnheader").map((h) => h.textContent);
+
+  it("reads ranges from a field, and leaves out what isn't a number", () => {
+    const data = [{ name: "A", now: 5, ends: [10, "x", 20] as unknown as number[] }];
+    render(<BulletChart label="Own" data={data} index="name" valueKey="now" bandsKey="ends" />);
+    expect(slot("band")).toHaveLength(2);
+  });
+
+  it("has no column, key or sentence for what nobody asked for", () => {
+    render(chart({ targetKey: undefined, bands: undefined, lowerIsBetterKey: undefined }));
+    expect(heads()).toEqual(["name", "Actual"]);
+    expect(slot("key")).toHaveLength(0);
+    expect(slot("detail")).toHaveLength(0);
+    expect(slot("band")).toHaveLength(3);
+    expect(screen.getByRole("figure")).not.toHaveAccessibleDescription();
+  });
+
+  it("keys the marks that are there, and writes a line under a name", () => {
+    const data = [{ name: "A", now: 5, last: 4, unit: "in days" }];
+    const own = { label: "Own", data, index: "name", valueKey: "now" } as const;
+    const { rerender } = render(<BulletChart {...own} compareKey="last" detailKey="unit" />);
+    expect(slot("key-item")).toHaveLength(1);
+    expect(slot("key")[0]).toHaveTextContent("Before");
+    expect(slot("detail")[0]).toHaveTextContent(/^in days$/);
+    rerender(<BulletChart {...own} lowerIsBetter />);
+    expect(slot("detail")[0]).toHaveTextContent(/^lower is better$/);
+    rerender(<BulletChart {...own} targetKey="last" />);
+    expect(slot("key-item")).toHaveLength(1);
+    expect(slot("key")[0]).toHaveTextContent("Target");
+  });
+
+  it("draws bars that lie, or stand from the foot up", () => {
+    const style = (name: string) => (slot(name)[0] as HTMLElement).style;
+    const { rerender } = render(chart({ compareKey: "last" }));
+    const classes = () =>
+      ["drawing", "band", "value", "compare", "target"].map((name) => slot(name)[0]?.className);
+    const lying = classes();
+    expect(style("value").width).toBe("90%");
+    expect(style("value").height).toBe("");
+    rerender(chart({ compareKey: "last", orientation: "vertical" }));
+    expect(style("value").height).toBe("90%");
+    expect(style("value").bottom).toBe("0%");
+    expect(style("target").bottom).toBe("83.333%");
+    for (const [i, name] of classes().entries()) expect(name).not.toBe(lying[i]);
+    expect(screen.getAllByRole("row")[0]?.children).toHaveLength(5);
+  });
+
+  it("is one figure for all on a shared scale, and counts less as reached", () => {
+    const data = [
+      { name: "A", now: 8, goal: 10, fewer: true },
+      { name: "B", now: 100, goal: 90 },
+    ];
+    render(chart({ data, scale: "shared", bands: undefined }));
+    expect(parts("A", "value")[0]?.style.width).toBe("8%");
+    expect(screen.getByRole("figure")).toHaveAccessibleDescription("2 of 2 reach their target.");
+  });
+
   it("has no axe violations", async () => {
     render(chart({ compareKey: "last" }));
     await expectNoA11yViolations(document.body);

@@ -157,6 +157,50 @@ describe("UptimeBar", () => {
     container.remove();
   });
 
+  it("writes whole hours and no time without a number", () => {
+    const one = (value?: number) => [{ id: "a", label: "Day", status: "down" as const, value }];
+    const { rerender } = render(bar({ items: one(120) }));
+    expect(slider()).toHaveAttribute("aria-valuetext", "Day: Down, 2 hours");
+    rerender(bar({ items: one(0) }));
+    expect(slider()).toHaveAttribute("aria-valuetext", "Day: Down, 0 minutes");
+    rerender(bar({ items: one(), format: { style: "unit", unit: "minute" } }));
+    expect(slider()).toHaveAttribute("aria-valuetext", "Day: Down");
+  });
+
+  it("counts the bars in the size of the page's letters", () => {
+    wide(600);
+    document.documentElement.style.fontSize = "32px";
+    render(bar({ items: days(100) }));
+    expect(slider()).toHaveAttribute("max", "29");
+    document.documentElement.style.fontSize = "";
+  });
+
+  it("shows every bar to the keys before it is measured", () => {
+    render(bar({ items: days(100) }));
+    expect(slider()).toHaveAttribute("max", "89");
+  });
+
+  it("marks the bar one is on and the picked one, and shows them only when there is something to say", () => {
+    const { rerender } = render(bar());
+    expect(all("action")).toHaveLength(0);
+    expect(all("uptime")).toHaveLength(0);
+    expect(document.querySelector("[data-active], [data-picked]")).toBeNull();
+    fireEvent.focus(slider());
+    fireEvent.change(slider(), { target: { value: "1" } });
+    expect(all("bar").map((b) => b.hasAttribute("data-active"))).toEqual([false, true, false]);
+    expect(screen.getByText("13 December", { selector: "[data-slot*=tooltip] *" })).toBeVisible();
+    rerender(bar({ value: "a" }));
+    expect(all("bar").map((b) => b.hasAttribute("data-picked"))).toEqual([true, false, false]);
+    expect(screen.getByRole("button", { name: "Select 13 December" })).toBeInTheDocument();
+    expect(all("action-text")[0]).toHaveTextContent("13 December: Down, 5 minutes");
+  });
+
+  it("says what to do before anybody has been on the strip", () => {
+    render(bar({ onValueChange: () => {} }));
+    expect(all("action-text")[0]).toHaveTextContent("Point at a bar to select it");
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
   it("has no axe violations", async () => {
     render(bar({ onValueChange: () => {}, uptimeText: "99.9 % uptime" }));
     await expectNoA11yViolations(document.body);

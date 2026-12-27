@@ -104,7 +104,7 @@ export const Gauge = forwardRef<HTMLElement, GaugeProps>(function Gauge(
     bands,
     ticks: ticks === true ? 5 : ticks === false ? [] : ticks,
   });
-  const number = exactFormat([min, max, value ?? null, target ?? null], locale, format);
+  const number = exactFormat([min, max], locale, format);
   const known = scale.fraction !== null && typeof value === "number";
   const text = known ? number.format(value) : noValueLabel;
   const half = sweep / 2;
@@ -117,7 +117,7 @@ export const Gauge = forwardRef<HTMLElement, GaugeProps>(function Gauge(
   const side = OUTER + pad;
   const top = -OUTER - pad;
   const below = Math.max(0, pointOnCircle(half, OUTER).y);
-  const bottom = round(Math.max(below + pad, sweep === 180 ? 14 : 0));
+  const bottom = round(below + pad);
   const height = round(bottom - top);
   const place = (y: number) => `${round(((y - top) / height) * 100)}%`;
 

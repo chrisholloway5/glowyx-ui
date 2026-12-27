@@ -101,8 +101,7 @@ const widths = { sm: "w-3", md: "w-5", lg: "w-7" } as const;
 const mark = "absolute [print-color-adjust:exact]";
 const inked = "forced-colors:bg-[CanvasText]";
 
-const field = (row: object, key: string | undefined) =>
-  key === undefined ? undefined : (row as Record<string, unknown>)[key];
+const field = (row: object, key = "") => (row as Record<string, unknown>)[key];
 
 const Chart = forwardRef<HTMLElement, ErasedProps>(function BulletChart(
   {
@@ -145,10 +144,10 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BulletChart(
       row,
       name: labelOf(row, index),
       value: readValue(row, valueKey),
-      target: targetKey === undefined ? null : readValue(row, targetKey),
-      compare: compareKey === undefined ? null : readValue(row, compareKey),
+      target: readValue(row, targetKey ?? ""),
+      compare: readValue(row, compareKey ?? ""),
       ends: [...ends].sort((a, b) => a - b),
-      lower: lowerIsBetterKey === undefined ? lowerIsBetter : Boolean(field(row, lowerIsBetterKey)),
+      lower: Boolean(field(row, lowerIsBetterKey) ?? lowerIsBetter),
     };
   });
   const reach = (rows: typeof read) => {

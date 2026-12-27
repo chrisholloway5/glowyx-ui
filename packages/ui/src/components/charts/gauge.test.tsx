@@ -120,6 +120,76 @@ describe("Gauge", () => {
     container.remove();
   });
 
+  const slots = (name: string) => document.querySelectorAll(`[data-slot=gauge-${name}]`);
+  const attr = (name: string, key: string) => part(name)?.getAttribute(key) ?? "";
+
+  it("draws only the pointer that is asked for", () => {
+    for (const indicator of ["fill", "needle", "marker"] as const) {
+      const { unmount } = render(gauge({ indicator, value: 140 }));
+      expect(["fill", "needle", "marker"].filter((name) => part(name))).toEqual([indicator]);
+      unmount();
+      render(gauge({ indicator, value: null }));
+      for (const name of ["fill", "needle", "marker", "overflow", "zone", "target"])
+        expect(part(name)).toBeNull();
+      document.body.innerHTML = "";
+    }
+  });
+
+  it("draws zones as they are asked for", () => {
+    const { rerender } = render(gauge({ bands: [{ to: 50, label: "Low", tone: "error" }] }));
+    const classes = () => Array.from(slots("track"), (p) => p.getAttribute("class"));
+    expect(classes()[0]).toContain("fill-destructive");
+    expect(classes()[1]).toContain("fill-muted");
+    expect(attr("fill", "stroke-width")).toBe("8");
+    expect(attr("fill", "class")).toContain("stroke-foreground");
+    expect(part("zone")).toBeNull();
+    const gapped = attr("track", "d");
+    rerender(gauge({ bands, track: "solid" }));
+    expect(slots("track")).toHaveLength(1);
+    expect(attr("fill", "stroke-width")).toBe("20");
+    expect(attr("fill", "class")).toContain("stroke-primary");
+    expect(attr("track", "d")).not.toBe(gapped);
+    rerender(gauge({ bands, track: "segments" }));
+    expect(slots("track")).toHaveLength(20);
+    expect(attr("fill", "stroke-width")).toBe("20");
+    rerender(gauge({ track: "bands" }));
+    expect(slots("track")).toHaveLength(1);
+  });
+
+  it("turns the large arc the long way, and points the arrow outwards", () => {
+    const { rerender } = render(gauge({ sweep: 180, value: 140 }));
+    expect(attr("fill", "d")).toContain("0 0 1");
+    const above = [attr("overflow", "d"), part("overflow")?.style.rotate];
+    rerender(gauge({ sweep: 240, value: -5 }));
+    expect(attr("fill", "d")).toContain("0 1 1");
+    expect([attr("overflow", "d"), part("overflow")?.style.rotate]).not.toEqual(above);
+    expect(above).toEqual(["M-5 -98L7 -90L-5 -82Z", "98deg"]);
+  });
+
+  it("writes the ticks it is given, each on its own side", () => {
+    render(gauge({ ticks: [0, 50, 100] }));
+    const ticks = Array.from(slots("tick"), (t) => t.getAttribute("text-anchor"));
+    expect(ticks).toEqual(["end", "middle", "start"]);
+    expect(box()[0]).toBe(-134);
+  });
+
+  it("places the number by the shape of the dial, and hides it from a second reading", () => {
+    const style = () => part("reading")?.getAttribute("style") ?? "";
+    const seen = new Set<string>();
+    for (const sweep of [180, 240] as const)
+      for (const indicator of ["fill", "needle"] as const) {
+        const { unmount } = render(gauge({ sweep, indicator }));
+        expect(part("reading")).toHaveAttribute("aria-hidden", "true");
+        seen.add(style());
+        unmount();
+      }
+    expect(seen.size).toBe(4);
+    render(gauge({ value: null }));
+    expect(part("reading")).not.toHaveAttribute("aria-hidden");
+    expect(screen.getByRole("group")).not.toHaveAttribute("aria-describedby");
+    expect(part("caption")).toBeNull();
+  });
+
   it("has no axe violations", async () => {
     render(gauge({ bands, caption: "Since Monday" }));
     await expectNoA11yViolations(document.body);

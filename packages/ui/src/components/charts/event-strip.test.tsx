@@ -158,6 +158,99 @@ describe("EventStrip", () => {
     expect([none.from, none.to]).toEqual([-30_000, 30_000]);
   });
 
+  const one = (events: (number | string)[], props: Partial<EventStripProps> = {}) => (
+    <EventStrip
+      label="Restarts"
+      rows={[{ id: "a", label: "A", events }]}
+      locale="en-US"
+      {...props}
+    />
+  );
+  const ticks = () => Array.from(all("tick"), (t) => t.textContent);
+  const DAY = 86_400_000;
+
+  it.each([
+    [30_000, /^00:00:00$/],
+    [3_600_000, /^00:00$/],
+    [3 * DAY, /Jan 1/],
+  ])("writes times as finely as a line of %i ms needs", (span, first) => {
+    render(one([0, span]));
+    expect(ticks()[0]).toMatch(first);
+  });
+
+  it.each([
+    [60_000, "+60 sec"],
+    [3_600_000, "+60 min"],
+    [DAY, "+24 hr"],
+    [3 * DAY, "+3 days"],
+  ])("counts %i ms after the shared event in a unit that fits", (span, last) => {
+    render(one([0, span], { alignOn: { a: 0 } }));
+    expect(ticks().at(-1)).toBe(last);
+    expect(all("marker")).toHaveLength(1);
+  });
+
+  it("goes to the ends of a row, and leaves other keys to the slider", () => {
+    render(strip());
+    fireEvent.focus(slider());
+    key("End");
+    expect(says()).toBe("Server 1, 1 event between 10:40 and 10:45");
+    key("ArrowLeft");
+    expect(says()).toBe("Server 1, 3 events between 10:00 and 10:05");
+    key("PageUp");
+    expect(says()).toContain("Server 1, 1 event");
+    key("ArrowUp");
+    expect(says()).toContain("Server 1");
+  });
+
+  it("marks the row one is on and the picked one, with a tooltip", () => {
+    const { rerender } = render(strip());
+    expect(document.querySelector("[data-active], [data-picked]")).toBeNull();
+    expect(all("action")).toHaveLength(0);
+    expect(all("notes")).toHaveLength(0);
+    expect(all("marker")).toHaveLength(0);
+    fireEvent.focus(slider());
+    key("ArrowDown");
+    const rowsWith = (name: string) => Array.from(all("row"), (r) => r.hasAttribute(name));
+    expect(rowsWith("data-active")).toEqual([false, true, false]);
+    expect(document.querySelector("[data-slot*=tooltip]")).toHaveTextContent(
+      "Server 210:001 event",
+    );
+    rerender(strip({ value: "c" }));
+    expect(rowsWith("data-picked")).toEqual([false, false, true]);
+    expect(Array.from(all("name"), (r) => r.hasAttribute("data-picked"))).toEqual([
+      false,
+      false,
+      true,
+    ]);
+    expect(screen.getByRole("button", { name: "Select Server 2" })).toBeInTheDocument();
+  });
+
+  it("says what to do, and takes marks only inside the line", () => {
+    const markers = ["nonsense", at("09:00"), at("12:00")].map((at) => ({ at, label: "Off" }));
+    render(strip({ markers, onValueChange: () => {} }));
+    expect(all("marker")).toHaveLength(0);
+    expect(all("action-text")[0]).toHaveTextContent("Point at a row to select it");
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("shows a row's own colour, and many on one place wider", () => {
+    const rows = [{ id: "a", label: "A", tone: "red", events: [1, 1, 1, 1, 1, 9000] }];
+    render(<EventStrip label="Restarts" rows={rows} />);
+    const strokes = Array.from(all("stroke"));
+    expect(strokes.map((s) => s.getAttribute("stroke"))).toEqual(["red", "red"]);
+    expect(strokes.map((s) => s.getAttribute("stroke-width"))).toEqual(["1.5", "2"]);
+  });
+
+  it("keeps the rows when none of them can be lined up, and names them", () => {
+    render(strip({ alignOn: {}, from: undefined, to: undefined }));
+    expect(all("row")).toHaveLength(3);
+    expect(all("note")).toHaveLength(3);
+    expect(document.querySelector("[data-slot=event-strip-name]")).toHaveTextContent("Server 1 *");
+    fireEvent.focus(slider());
+    expect(says()).toBe("Server 1, nothing to line it up on");
+    expect(all("tooltip")).toHaveLength(0);
+  });
+
   it("has no axe violations", async () => {
     render(strip({ onValueChange: () => {} }));
     await expectNoA11yViolations(document.body);
