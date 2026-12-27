@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { openPiece } from "./page.js";
+import { brokenWords, openPiece } from "./page.js";
 
 const show = { id: "settings-security", show: "block" };
 const odd = {
@@ -56,4 +56,17 @@ test("breaks the words of the steps' links on a phone with large text", {
     const box = await link.boundingBox();
     expect((box?.x ?? 0) + (box?.width ?? 999), name).toBeLessThanOrEqual(320);
   }
+});
+
+test("cuts no word of its rows on a phone with large text", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await openPiece(page, show);
+  // A page round it keeps some room at its sides. The font is one with the same widths everywhere.
+  await page.addStyleTag({
+    content: "html{font-size:200%}body{padding-inline:20px}body *{font-family:Arial,sans-serif}",
+  });
+  const rows = page.getByRole("region", { name: "How you get in" }).getByRole("listitem");
+  expect(await brokenWords(rows.locator("p, a"))).toEqual([]);
 });

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { openPiece } from "./page.js";
+import { brokenWords, openPiece } from "./page.js";
 
 const show = { id: "settings-billing", show: "block" };
 
@@ -36,4 +36,22 @@ test("asks before typed words are lost", { tag: "@engines" }, async ({ page }) =
   await expect(page.getByRole("alertdialog", { name: "Leave without saving?" })).toBeVisible();
   await page.getByRole("button", { name: "Keep editing" }).click();
   await expect(page.getByRole("textbox", { name: "Tax number" })).toHaveValue("GB 123");
+});
+
+test("cuts no word of the card, the use and the bills on a phone with large text", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await openPiece(page, show);
+  // A page round it keeps some room at its sides. The font is one with the same widths everywhere.
+  await page.addStyleTag({
+    content: "html{font-size:200%}body{padding-inline:20px}body *{font-family:Arial,sans-serif}",
+  });
+  for (const name of ["How it is paid", "What you use", "Bills"]) {
+    const region = page.getByRole("region", { name, exact: true });
+    await expect(region).toBeVisible();
+    expect(await brokenWords(region.locator("p, a, bdi, [data-slot=meter-label]")), name).toEqual(
+      [],
+    );
+  }
 });
