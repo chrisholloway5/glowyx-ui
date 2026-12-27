@@ -8,7 +8,7 @@ type Answer = "unasked" | "asking" | "none";
 const words: Record<Answer, string> = {
   unasked: "",
   asking: "Looking for a new version.",
-  none: "There is no newer version.",
+  none: "No newer version was found.",
 };
 
 export default function UseAppUpdateCheck() {

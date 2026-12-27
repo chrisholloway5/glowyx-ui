@@ -133,13 +133,30 @@ describe("useAppUpdate", () => {
     expect(reload).not.toHaveBeenCalled();
   });
 
-  it("doesn't load the page for a change that another tab began", async () => {
+  it("doesn't load the page for a change that another tab began, and says that it is old", async () => {
     container.registration.install(new Worker());
     const { result } = await setUp();
     container.registration.waiting = null;
     act(() => void container.dispatchEvent(new Event("controllerchange")));
     expect(reload).not.toHaveBeenCalled();
+    expect(result.current.status).toBe("ready");
+    await act(async () => expect(await result.current.check()).toBe(true));
+    act(() => result.current.apply());
+    expect(result.current.status).toBe("applying");
+    expect(reload).toHaveBeenCalledTimes(1);
+    // Somebody was asked whether to leave the page, and stayed.
+    act(() => void vi.advanceTimersByTime(5000));
+    expect(result.current.status).toBe("ready");
+  });
+
+  it("takes the first worker that takes the page over for no update", async () => {
+    container.controller = null;
+    const { result } = await setUp();
+    container.controller = {};
+    act(() => void container.dispatchEvent(new Event("controllerchange")));
     expect(result.current.status).toBe("none");
+    act(() => void container.dispatchEvent(new Event("controllerchange")));
+    expect(result.current.status).toBe("ready");
   });
 
   it("answers a check once the new version has been loaded, and not before", async () => {

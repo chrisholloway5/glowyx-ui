@@ -4,8 +4,8 @@ import { useEffect, useInsertionEffect, useState } from "react";
 import { useStore } from "../lib/use-store.js";
 
 /**
- * `ready`: a new version waits until nobody has the old one open. `applying`: it takes over, and then
- * the page is loaded anew.
+ * `ready`: a new version waits until nobody has the old one open, or has taken over behind this page,
+ * which is still the old one. `applying`: it takes over, and then the page is loaded anew.
  */
 export type AppUpdateStatus = "none" | "ready" | "applying";
 
@@ -55,6 +55,8 @@ function createWatch() {
   let options: UseAppUpdateOptions = {};
   let status: AppUpdateStatus = "none";
   let watched: { registration: ServiceWorkerRegistration; signal: AbortSignal } | undefined;
+  /** Another tab has changed to the new version, or its worker didn't wait. Only this page is old. */
+  let isOld = false;
   let last = 0;
   let timer: ReturnType<typeof setTimeout> | undefined;
   let patience: ReturnType<typeof setTimeout> | undefined;
@@ -68,10 +70,12 @@ function createWatch() {
   };
 
   /** Without a controller this is the first visit, and what waits is no update. */
-  const isWaiting = () =>
-    Boolean(watched?.registration.waiting && navigator.serviceWorker.controller);
+  const isThere = () =>
+    Boolean(
+      watched && (isOld || (watched.registration.waiting && navigator.serviceWorker.controller)),
+    );
   const look = () => {
-    if (status !== "applying") set(isWaiting() ? "ready" : "none");
+    if (status !== "applying") set(isThere() ? "ready" : "none");
   };
   const follow = async () => {
     if (!watched) return;
@@ -97,7 +101,7 @@ function createWatch() {
       // Without a network nothing is known, and what waited still waits.
     }
     await follow();
-    return isWaiting();
+    return isThere();
   };
 
   return {
@@ -118,6 +122,7 @@ function createWatch() {
       if (!container) return;
       const end = new AbortController();
       const { signal } = end;
+      let { controller } = container;
       container.ready.then((registration) => {
         if (signal.aborted) return;
         watched = { registration, signal };
@@ -129,6 +134,9 @@ function createWatch() {
       container.addEventListener(
         "controllerchange",
         () => {
+          // The first worker of all makes nothing old.
+          isOld ||= controller !== null;
+          controller = container.controller;
           // Another tab may have changed to it. This one keeps what somebody is writing.
           if (status === "applying") location.reload();
           else look();
@@ -152,11 +160,13 @@ function createWatch() {
     },
     check,
     apply() {
+      if (!isThere() || status === "applying") return;
       const waiting = watched?.registration.waiting;
-      if (!waiting || status === "applying") return;
       set("applying");
-      waiting.postMessage(options.message ?? { type: "SKIP_WAITING" });
-      patience = setTimeout(() => set(isWaiting() ? "ready" : "none"), PATIENCE);
+      // Also when somebody stays, because the page asks whether to leave what isn't saved.
+      patience = setTimeout(() => set(isThere() ? "ready" : "none"), PATIENCE);
+      if (waiting) waiting.postMessage(options.message ?? { type: "SKIP_WAITING" });
+      else location.reload();
     },
   };
 }

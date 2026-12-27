@@ -25,12 +25,12 @@ const rows: PropDocs<UseAppUpdateReturn> = {
   status: {
     type: '"none" | "ready" | "applying"',
     description:
-      '`"ready"` while a new version waits, `"applying"` from `apply()` until the page is loaded anew. `"none"` otherwise, and on a server.',
+      '`"ready"` while a new version waits, or once it has taken over behind this page, `"applying"` from `apply()` until the page is loaded anew. `"none"` otherwise, and on a server.',
   },
   check: {
     type: "() => Promise<boolean>",
     description:
-      "Looks now, for a button. Resolves with whether a new version waits, once it is loaded. It never rejects: without a network nothing new is found.",
+      "Looks now, for a button. Resolves with whether there is a new version, once it is loaded. It never rejects: without a network nothing new is found.",
   },
   apply: {
     type: "() => void",
@@ -86,7 +86,7 @@ export default {
     {
       id: "message",
       title: "What the worker has to do",
-      text: 'A new worker waits until every tab with the old one is closed. `apply()` sends it `{ type: "SKIP_WAITING" }`, and it has to answer with `self.skipWaiting()`, as the workers of most build tools do. A worker that calls `skipWaiting()` by itself never waits, so there is nothing to tell. When nothing has happened after five seconds the status is `"ready"` again.',
+      text: 'A new worker waits until every tab with the old one is closed. `apply()` sends it `{ type: "SKIP_WAITING" }`, and it has to answer with `self.skipWaiting()`, as the workers of most build tools do. A worker that calls `skipWaiting()` by itself never waits: the status is `"ready"` once it has taken over, and `apply()` only loads the page. When nothing has happened after five seconds the status is `"ready"` again.',
     },
     {
       id: "first",
@@ -96,7 +96,7 @@ export default {
     {
       id: "tabs",
       title: "Other tabs",
-      text: "The change is for all tabs at once, but only the one in which `apply()` was called is loaded anew. The others go on with the old page, so that nobody loses what they are writing; files that they load later come from the new version.",
+      text: 'The change is for all tabs at once, but only the one in which `apply()` was called is loaded anew. The others go on with the old page, so that nobody loses what they are writing, and say `"ready"` until `apply()` loads them too. Files that they load meanwhile come from the new version.',
     },
   ],
   signature: "useAppUpdate(options?: UseAppUpdateOptions): UseAppUpdateReturn",
