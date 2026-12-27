@@ -104,6 +104,18 @@ describe("useMediaSession", () => {
     expect(onPlay).toHaveBeenCalledTimes(1);
   });
 
+  it.each([
+    ["pause", "onPause"],
+    ["stop", "onStop"],
+    ["nexttrack", "onNext"],
+    ["previoustrack", "onPrevious"],
+  ] as const)("calls the function of the button %s", (action, name) => {
+    const press = vi.fn();
+    play({ [name]: press });
+    session.press(action);
+    expect(press).toHaveBeenCalledTimes(1);
+  });
+
   it("goes on where the browser doesn't know a button", () => {
     session.unknown.add("stop");
     play({ onStop: () => {}, onNext: () => {} });
@@ -123,6 +135,8 @@ describe("useMediaSession", () => {
     rerender({ onSeek, position: 28, duration: 30 });
     session.press("seekforward", { seekOffset: 5 });
     expect(seconds()).toBe(30);
+    session.press("seekbackward", { seekOffset: 5 });
+    expect(seconds()).toBe(23);
   });
 
   it("writes only places that the browser takes", () => {
@@ -136,6 +150,8 @@ describe("useMediaSession", () => {
     rerender({ position: 5, duration: Number.POSITIVE_INFINITY });
     expect(session.place).toBeUndefined();
     rerender({ position: 5, duration: Number.NaN });
+    expect(session.place).toBeUndefined();
+    rerender({ position: 5, duration: 60, track: null });
     expect(session.place).toBeUndefined();
   });
 
