@@ -57,3 +57,23 @@ for (const [kind, find, value] of kinds) {
     if (kind === "checkbox") await expect(find(page)).not.toBeChecked();
   });
 }
+
+test("takes a quick press elsewhere, and a later one at the same place", async ({ page }) => {
+  await open(page);
+  const setting = page.getByTestId("select");
+  const own = setting.getByRole("button", { name: "Set our own" });
+  const language = page.getByRole("combobox", { name: "Language" });
+  const box = await own.boundingBox();
+  const at = [(box?.x ?? 0) + 20, (box?.y ?? 0) + 10] as const;
+  await page.mouse.click(...at);
+  await expect(language).toBeFocused();
+  await setting.getByRole("button", { name: /^Back to/ }).click();
+  await expect(own).toBeFocused();
+  // Longer than any double press.
+  await page.waitForTimeout(700);
+  await page.mouse.click(...at);
+  await expect(language).toBeFocused();
+  await page.waitForTimeout(700);
+  await page.mouse.click(...at);
+  await expect(page.getByRole("listbox")).toBeVisible();
+});

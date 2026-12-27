@@ -296,6 +296,29 @@ describe("InheritedSetting", () => {
     await vi.waitFor(() => expect(sent()).toBe(""));
   });
 
+  it("goes back from one own value to the first one when its form is reset", async () => {
+    render(<form data-testid="form">{setting({ defaultValue: { own: true, value: 7 } })}</form>);
+    fireEvent.change(screen.getByRole("spinbutton"), { target: { value: "9" } });
+    expect(screen.getByRole("spinbutton")).toHaveValue(9);
+    screen.getByTestId<HTMLFormElement>("form").reset();
+    await vi.waitFor(() => expect(screen.getByRole("spinbutton")).toHaveValue(7));
+  });
+
+  it("moves the focus once, and not again with each draw after it", () => {
+    const { rerender } = render(setting());
+    fireEvent.click(screen.getByRole("button", { name: "Set our own" }));
+    expect(screen.getByRole("spinbutton")).toHaveFocus();
+    const back = screen.getByRole("button", { name: /^Back to/ });
+    back.focus();
+    rerender(setting({ above: { value: 31, from: "Company" } }));
+    expect(back).toHaveFocus();
+  });
+
+  it("isn't locked by null, as an app has it that found no reason", () => {
+    render(setting({ locked: null }));
+    expect(screen.getByRole("button", { name: "Set our own" })).toBeInTheDocument();
+  });
+
   it("keeps the app's own handlers and label", () => {
     const onFocus = vi.fn();
     const onKeyDown = vi.fn();
@@ -411,7 +434,10 @@ describe("InheritedSetting", () => {
     expect(changed).not.toHaveBeenCalled();
     fireEvent.mouseDown(screen.getByRole("button", { name: "Toggle" }), { detail: 1 });
     fireEvent.click(screen.getByRole("button", { name: "Toggle" }), { detail: 1 });
-    expect(changed).toHaveBeenCalled();
+    expect(changed).toHaveBeenCalledTimes(1);
+    // From then on two quick presses are two.
+    fireEvent.click(screen.getByRole("button", { name: "Toggle" }), { detail: 2 });
+    expect(changed).toHaveBeenCalledTimes(2);
   });
 
   it("has no group without a name, and describes a group of choices as a whole, once", async () => {
