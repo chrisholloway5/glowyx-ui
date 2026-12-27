@@ -25,7 +25,10 @@ export interface OrderConfirmationOrder
      * isn't through yet, `"open"` one that nobody has made, and `"failed"` one that took no money.
      */
     state: "paid" | "later" | "checking" | "open" | "failed";
-    /** Until when it has to be there, or how long the goods are held after a payment that has failed. */
+    /**
+     * Until when it has to be there, or how long the goods are held after a payment that has failed. A day that has gone by isn't
+     * said any more.
+     */
     until?: OrderLimit | undefined;
     /** Where to pay. */
     href?: string | undefined;

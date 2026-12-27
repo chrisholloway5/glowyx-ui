@@ -134,6 +134,51 @@ it("shows nobody a name, an address, an email, a card or a code whom it doesn't 
   }
 });
 
+it("shows no address either when only the name was left out, and hides nothing from its owner", () => {
+  const { customer, addresses, ...open } = order;
+  expect(show({ order: { ...open, addresses } })).not.toMatch(/Ravi|Haselnussweg|Salzburg/);
+  expect(screen.queryByRole("link", { name: labels.changeAddress })).toBeNull();
+  cleanup();
+  // What is collected has no address that it goes to, so nothing is kept from anybody.
+  expect(show({ order: { ...open, customer } })).not.toContain(labels.hidden);
+});
+
+it("says no last day that has gone by, and leads to no change that is too late", () => {
+  const later = "2026-01-20T09:00:00+01:00";
+  for (const state of ["open", "failed"] as const) {
+    const words = show({ order: pays({ state, href: "/pay", until: "2026-01-19" }), now: later });
+    expect(words, state).not.toContain("19 January");
+    cleanup();
+    expect(show({ order: pays({ state, until: "2026-01-20" }), now: later })).toContain(
+      "20 January",
+    );
+    cleanup();
+  }
+  show({ now: "2026-01-12T17:59:00+01:00" });
+  expect(screen.getByRole("link", { name: labels.changeAddress })).toBeTruthy();
+  cleanup();
+  show({ now: "2026-01-12T18:00:00+01:00" });
+  expect(screen.queryByRole("link", { name: labels.changeAddress })).toBeNull();
+});
+
+it("makes the account with the corrected email, and forgets it with the next order", async () => {
+  const user = userEvent.setup();
+  const known = () => document.querySelector<HTMLInputElement>("[autocomplete=username]")?.value;
+  const props = { now: data.now, onChangeEmail: async () => undefined };
+  const { rerender } = render(<OrderConfirmation {...props} />);
+  expect(known()).toBe("ravi@example.com");
+  await user.click(screen.getByRole("button", { name: labels.email.change }));
+  const field = screen.getByRole("textbox", { name: "Your email" });
+  await user.clear(field);
+  await user.type(field, "ravi@example.org{Enter}");
+  await screen.findByText(labels.email.done("ravi@example.org"));
+  expect(known()).toBe("ravi@example.org");
+  const customer = { name: "Ida", email: "ida@example.com", guest: true };
+  rerender(<OrderConfirmation {...props} order={{ ...order, number: "5306", customer }} />);
+  expect(wordsOf(document.body)).not.toContain("ravi@example.org");
+  expect(known()).toBe("ida@example.com");
+});
+
 it("sends the confirmation again to a corrected email, and says so", async () => {
   const user = userEvent.setup();
   const onChangeEmail = vi.fn(async () => undefined);

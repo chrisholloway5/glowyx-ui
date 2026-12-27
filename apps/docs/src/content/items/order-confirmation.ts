@@ -14,8 +14,8 @@ export default {
       code: '<OrderConfirmation\n  order={{ ...order, payment: { ...order.payment, state: "checking" } }}\n/>',
     },
     {
-      text: "The link in the mail is passed on and stays in the history of shared computers. Send `customer` and `addresses` only to somebody who has signed in or has just paid in this browser. For everybody else leave them out on your server: the page then says that they aren't shown, without the card's digits and the code for the shop, and `unlock` leads to where people say who they are.",
-      code: "const { customer, addresses, pickupCode, ...open } = await orderOf(number);\n\nreturn <OrderConfirmation order={isTheirs ? { ...open, customer, addresses, pickupCode } : open} />;",
+      text: "The link in the mail is passed on and stays in the history of shared computers. Send `customer` and `addresses` only to somebody who has signed in or has just paid in this browser. For everybody else leave them out on your server, with the card's digits, the code for the shop and the carrier's news, which may name a neighbour: what was sent can be read by everybody, whether the page shows it or not. The page then says that they aren't shown, and `unlock` leads to where people say who they are.",
+      code: "const order = await orderOf(number);\nconst { customer, addresses, pickupCode, ...open } = order;\nconst forAll = {\n  ...open,\n  payment: { ...open.payment, last4: undefined },\n  shipments: open.shipments.map((shipment) => ({ ...shipment, events: [] })),\n};\n\nreturn <OrderConfirmation order={isTheirs ? order : forAll} />;",
     },
     {
       text: "`onChangeEmail` corrects a mistyped email and sends the confirmation again. Allow it for a few hours, a few times, and only to the one who ordered. Give back `{ error }` when it can't be done. Without it the page says that nothing was changed.",

@@ -57,14 +57,15 @@ const isEmail = (text: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text);
 
 interface EmailProps {
   email: string;
+  /** Tells the page which one it is now. */
+  onChanged: (email: string) => void;
   onChange: ((email: string) => OrderConfirmationAnswer) | undefined;
   labels: Partial<typeof ourLabels.email> | undefined;
 }
 
 /** Where the confirmation goes, written out: a mistyped address is the usual reason why none comes. */
-export function OrderConfirmationEmail({ email, onChange, labels: own }: EmailProps) {
+export function OrderConfirmationEmail({ email, onChanged, onChange, labels: own }: EmailProps) {
   const labels = { ...ourLabels.email, ...own };
-  const [known, setKnown] = useState(email);
   const [isOpen, setOpen] = useState(false);
   const [isBusy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
@@ -90,7 +91,7 @@ export function OrderConfirmationEmail({ email, onChange, labels: own }: EmailPr
     );
     setBusy(false);
     if (wrong) return setError(wrong);
-    setKnown(next);
+    onChanged(next);
     setDone(labels.done(next));
     setOpen(false);
   };
@@ -98,7 +99,7 @@ export function OrderConfirmationEmail({ email, onChange, labels: own }: EmailPr
   return (
     <div className="min-w-0 rounded-xl bg-muted p-5 @lg/section:px-6 @max-[14rem]/section:px-3">
       <p className="m-0 wrap-anywhere">
-        {labels.sent} <bdi className="font-medium">{known}</bdi>
+        {labels.sent} <bdi className="font-medium">{email}</bdi>
       </p>
       {isOpen ? (
         <Form
@@ -116,7 +117,7 @@ export function OrderConfirmationEmail({ email, onChange, labels: own }: EmailPr
             }}
           >
             <FieldLabel>{labels.label}</FieldLabel>
-            <Input ref={field} type="email" autoComplete="email" defaultValue={known} />
+            <Input ref={field} type="email" autoComplete="email" defaultValue={email} />
             <FieldError />
           </Field>
           <div className="flex flex-wrap gap-2">

@@ -34,7 +34,7 @@ import {
   type TimeZoneId,
   toWallTime,
 } from "glowyx-ui";
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import {
   OrderConfirmationAccount,
   type OrderConfirmationAnswer,
@@ -130,7 +130,15 @@ export function OrderConfirmation({
   ...props
 }: OrderConfirmationProps) {
   const labels = { ...ourLabels, ...ownLabels };
-  const { number, customer, addresses, payment, pickup, currency, amounts } = order;
+  const { number, customer, payment, pickup, currency, amounts } = order;
+  // An address without its name is one that somebody forgot to leave out.
+  const addresses = customer && order.addresses;
+  const [corrected, setCorrected] = useState<{ number: string; from: string; email: string }>();
+  /** The one that was corrected here, until your server has another. */
+  const email =
+    corrected?.number === number && corrected.from === customer?.email
+      ? corrected.email
+      : (customer?.email ?? "");
   const isCancelled = order.status === "cancelled";
   const state = isCancelled ? "cancelled" : payment.state;
   const waits = state === "open" || state === "checking" || state === "failed";
@@ -140,9 +148,11 @@ export function OrderConfirmation({
   const today = todayAt(now, timeZone);
   const day = (date: string) =>
     formatDate(date, { locale, parts: { weekday: "long", day: "numeric", month: "long" } });
-  /** "13 January", or with the time of one that ends within a day. */
+  const isOver = (until: OrderLimit) =>
+    isPlainDate(until) ? today.slice(0, 10) > until : today >= toWallTime(until, timeZone);
+  /** "13 January", or with the time of one that ends within a day. One that has gone by isn't said any more. */
   const limit = (until: OrderLimit | undefined) => {
-    if (until === undefined) return undefined;
+    if (until === undefined || isOver(until)) return undefined;
     if (isPlainDate(until)) return day(until);
     return formatDate(toWallTime(until, timeZone), {
       locale,
@@ -163,6 +173,10 @@ export function OrderConfirmation({
     cancelled: labels.cancelledNote,
   };
   const { transfer } = payment;
+  const changeUntil = limit(order.changeAddress?.until);
+  // Once it is too late the link would lead to a page that says so.
+  const changeAddress =
+    order.changeAddress?.until === undefined || changeUntil ? order.changeAddress : undefined;
   const isClosed = isCancelled || order.status === "returned" || order.status === "refunded";
   const wasSent = order.shipments.length > 0;
   const isUpcoming = (date: string | undefined): date is string =>
@@ -193,7 +207,6 @@ export function OrderConfirmation({
   const lines = new Map(order.lines.map((line) => [line.id, line]));
   const pieces = order.lines.reduce((sum, { quantity }) => sum + quantity, 0);
   const isSame = JSON.stringify(addresses?.delivery) === JSON.stringify(addresses?.billing);
-  const isHidden = !customer || !addresses;
 
   return (
     <Section headingLevel={headingLevel} spacing="sm" {...props}>
@@ -357,7 +370,9 @@ export function OrderConfirmation({
 
           {customer && !isClosed && (
             <OrderConfirmationEmail
-              email={customer.email}
+              key={`email-${number}`}
+              email={email}
+              onChanged={(email) => setCorrected({ number, from: customer.email, email })}
               onChange={onChangeEmail}
               labels={ownLabels?.email}
             />
@@ -378,14 +393,14 @@ export function OrderConfirmation({
                 addresses && (
                   <Fact name={labels.goesTo}>
                     <AddressDisplay address={addresses.delivery} locale={locale} size="sm" />
-                    {order.changeAddress && !isClosed && !wasSent && (
+                    {changeAddress && !isClosed && !wasSent && (
                       <span className="mt-2 block">
-                        <Link href={order.changeAddress.href} tone="default">
+                        <Link href={changeAddress.href} tone="default">
                           {labels.changeAddress}
                         </Link>
-                        {order.changeAddress.until !== undefined && (
+                        {changeUntil && (
                           <span className="block text-muted-foreground" suppressHydrationWarning>
-                            {labels.changeUntil(limit(order.changeAddress.until) ?? "")}
+                            {labels.changeUntil(changeUntil)}
                           </span>
                         )}
                       </span>
@@ -405,7 +420,7 @@ export function OrderConfirmation({
                 </span>
               </Fact>
             </dl>
-            {isHidden && (
+            {!customer && (
               <div className="mt-5 border-border border-t pt-5 text-sm leading-6">
                 <p className="m-0 max-w-prose text-muted-foreground">{labels.hidden}</p>
                 {unlock && (
@@ -474,7 +489,8 @@ export function OrderConfirmation({
 
           {account && customer?.guest && !isClosed && (
             <OrderConfirmationAccount
-              email={customer.email}
+              key={`account-${number}`}
+              email={email}
               length={passwordLength}
               onCreate={onCreateAccount}
               headingLevel={level}
