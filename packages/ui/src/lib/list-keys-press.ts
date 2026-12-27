@@ -183,8 +183,8 @@ export function holdShiftSpace<Id extends string>(
 export interface ListKeysActs<Id extends string> {
   ids: readonly Id[];
   columns: readonly string[] | undefined;
-  column: string;
-  move: (id: Id, column: string) => void;
+  /** Without a column it stays in the one it is in. */
+  move: (id: Id, column: string | undefined) => void;
   extend: (from: Id, to: Id) => void;
   /** Chooses these, all or none. `false` if that changes nothing, and the press goes on. */
   whole: (ids: readonly Id[]) => boolean;
@@ -226,7 +226,7 @@ export function pressList<Id extends string>(
     done(event);
     const found = ids[ask.at] as Id;
     if (ask.extend) acts.extend(id, found);
-    acts.move(found, columns?.[ask.column] ?? acts.column);
+    acts.move(found, columns?.[ask.column]);
   } else if (ask.to === "all" || ask.to === "clear") {
     if (acts.whole(ask.to === "all" ? ids : [])) done(event);
   } else if (ask.to === "enter" || (!acts.open && target === cell)) {

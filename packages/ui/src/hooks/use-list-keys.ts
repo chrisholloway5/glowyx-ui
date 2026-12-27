@@ -243,7 +243,6 @@ export function useListKeys<Id extends string = string>(
     pressList(event, stopOf(event.target), {
       ids,
       columns,
-      column,
       move,
       extend: (from, to) => choose(extendChoice(held, ids, chosen, from, to)),
       whole(next) {

@@ -776,6 +776,8 @@ describe("useListKeys", () => {
   it("goes into the cell by Enter where nothing is opened", () => {
     draw(<Small onOpen={undefined} />);
     act(() => screen.getByRole("link", { name: "Read a" }).focus());
+    // The link is followed all the same.
+    expect(press("Enter")).toBe(true);
     press("ArrowRight");
     expect(press("Enter")).toBe(false);
     expect(at()).toBe(screen.getByRole("textbox", { name: "Field a" }));
