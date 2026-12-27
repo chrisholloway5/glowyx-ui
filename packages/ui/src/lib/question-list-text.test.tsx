@@ -58,9 +58,16 @@ describe("matchQuestions", () => {
   it("leaves the signs around a word aside", () => {
     expect(ids("“late”?")).toEqual(["late"]);
     expect(ids("¿card?")).toEqual(["card"]);
+    expect(ids('late "!')).toEqual(["late"]);
     // But not those that are a part of it.
     expect(matchQuestions([ask("c", "Do you teach C#?", "No.")], "c#")).toHaveLength(1);
     expect(matchQuestions([ask("c", "Do you teach C?", "No.")], "c#")).toHaveLength(0);
+  });
+
+  it("reads a long row of signs at once", () => {
+    const began = performance.now();
+    expect(ids(`${"!".repeat(100_000)}a`)).toEqual([]);
+    expect(performance.now() - began).toBeLessThan(1000);
   });
 
   it("gives all of them for an empty query, and nothing for no questions", () => {
