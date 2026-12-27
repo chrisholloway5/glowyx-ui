@@ -336,7 +336,11 @@ export const FieldInUse = forwardRef<HTMLDivElement, FieldInUseProps>(function F
             {by.src && <AvatarImage src={by.src} alt="" />}
             <AvatarFallback>{initialsOf(by.name)}</AvatarFallback>
           </Avatar>
-          <span id={id} data-slot="field-in-use-status" className="wrap-anywhere min-w-0 flex-auto">
+          <span
+            id={id}
+            data-slot="field-in-use-status"
+            className="wrap-anywhere min-w-0 flex-1 basis-40"
+          >
             {silent === by.id ? words.silent(by.name) : words.editing(by.name)}
           </span>
           {onAsk && (
