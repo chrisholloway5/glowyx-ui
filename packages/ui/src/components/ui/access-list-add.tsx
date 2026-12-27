@@ -5,17 +5,17 @@ import { type FormEvent, type ForwardedRef, forwardRef, type ReactNode, useState
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useAsyncAction } from "../../hooks/use-async-action.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { AccessRightSelect } from "../../lib/access-list-parts.js";
 import {
   type AccessListLabels,
   type AccessRight,
+  type AccessSize,
   accessListLabels,
+  accessSizes,
 } from "../../lib/access-list-rules.js";
-import { AccessRightSelect } from "./access-list.js";
+import { refusalText, runOrRefuse } from "../../lib/refusal-text.js";
 import { Button } from "./button.js";
 import { Textarea } from "./textarea.js";
-
-type Size = "sm" | "md" | "lg";
-const sizes = { sm: "text-[0.8125rem]/5", md: "text-sm", lg: "text-base" };
 
 export interface AccessListAddOwnProps {
   /** Draws the field in which people are chosen. */
@@ -27,7 +27,7 @@ export interface AccessListAddOwnProps {
   /** The id of the right that is chosen at first. Default the first one. */
   defaultRight?: string | undefined;
   /** Default `"md"`. */
-  size?: Size | undefined;
+  size?: AccessSize | undefined;
   /** The words, for another language. */
   labels?: Partial<AccessListLabels> | undefined;
 }
@@ -42,20 +42,22 @@ export const AccessListAdd = forwardRef<HTMLFormElement, AccessListAddProps>(fun
 ) {
   const words = { ...accessListLabels, ...labels };
   const [ids, setIds] = useState<string[]>([]);
-  const [right, setRight] = useState(defaultRight ?? rights[0]?.id ?? "");
+  const [right, setRight] = useState<string | undefined>(undefined);
   const [note, setNote] = useState("");
   const [isMissing, setMissing] = useState(false);
   const { announce, region } = useAnnounce();
-  // A right that is no longer offered isn't given.
-  const chosen = rights.some((each) => each.id === right) ? right : (rights[0]?.id ?? "");
-  const action = useAsyncAction(async () => {
-    await onAdd(ids, chosen, note.trim());
-  });
+  // A right that is no longer offered isn't given, and the first in the list may be the highest.
+  const chosen = [right, defaultRight, rights[0]?.id].find((id) =>
+    rights.some((each) => each.id === id),
+  );
+  const action = useAsyncAction((_, given: string) =>
+    runOrRefuse(() => onAdd(ids, given, note.trim())),
+  );
 
   return usePart(
     "form",
     "access-list-add",
-    cn("flex w-full min-w-0 flex-col items-start gap-2", sizes[size]),
+    cn("flex w-full min-w-0 flex-col items-start gap-2", accessSizes[size]),
     {
       className,
       ...props,
@@ -88,18 +90,24 @@ export const AccessListAdd = forwardRef<HTMLFormElement, AccessListAddProps>(fun
           >
             <AccessRightSelect
               name={words.newRight}
-              value={chosen}
+              value={chosen ?? ""}
               rights={rights}
               size={size}
               onChange={setRight}
             />
-            <Button type="submit" size={size} loading={action.pending} focusableWhenDisabled>
+            <Button
+              type="submit"
+              size={size}
+              loading={action.pending}
+              disabled={chosen === undefined}
+              focusableWhenDisabled
+            >
               {words.add}
             </Button>
           </div>
           {action.error !== null && (
             <p data-slot="access-list-failed" role="alert" className="text-destructive">
-              {(action.error as Error).message || words.failed}
+              {refusalText(action.error, words.failed)}
             </p>
           )}
           {region}
@@ -111,9 +119,15 @@ export const AccessListAdd = forwardRef<HTMLFormElement, AccessListAddProps>(fun
       noValidate: true,
       onSubmit: async (event: FormEvent) => {
         event.preventDefault();
+        // React hands it on to a form round the dialog that this one may stand in.
+        event.stopPropagation();
+        if (chosen === undefined) return;
         setMissing(ids.length === 0);
-        if (ids.length === 0) return;
-        const result = await action.run();
+        if (ids.length === 0) {
+          action.reset();
+          return;
+        }
+        const result = await action.run(chosen);
         if (!result.ok) return;
         // What was chosen or written while it was on its way stays.
         setIds((now) => now.filter((id) => !ids.includes(id)));

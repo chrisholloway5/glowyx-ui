@@ -1,6 +1,6 @@
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef, useState } from "react";
+import { createRef, type ReactNode, useState } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
@@ -72,7 +72,7 @@ describe("AccessList", () => {
     render(list());
     expect(screen.getAllByRole("listitem")).toHaveLength(4);
     expect(select("Ben Okoro")).toHaveTextContent("Can view");
-    expect(screen.getByText("until May 3")).toBeInTheDocument();
+    expect(screen.getByText("until May 3, 2027")).toBeInTheDocument();
     expect(screen.getByText("Guest")).toBeInTheDocument();
     expect(screen.getByText("Invited")).toBeInTheDocument();
     expect(screen.queryByRole("combobox", { name: "Right of Marketing" })).not.toBeInTheDocument();
@@ -106,7 +106,7 @@ describe("AccessList", () => {
       HTMLElement,
     ];
     expect(ana).toHaveTextContent("Ana Silva(you)");
-    expect(ana).toHaveTextContent("ana@x, until May 3");
+    expect(ana).toHaveTextContent("ana@x, until May 3, 2027");
     expect(ana).not.toHaveTextContent("Group");
     expect(ana).not.toHaveAttribute("data-pending");
     expect(ana).not.toHaveAttribute("aria-busy");
@@ -171,7 +171,7 @@ describe("AccessList", () => {
   });
 
   it("takes an old refusal away at the next try, and has words for one without", async () => {
-    let answer: Promise<void> = Promise.reject("no");
+    let answer: Promise<void> = Promise.reject();
     answer.catch(() => {});
     render(list({ onRightChange: () => answer }));
     await choose("Ben Okoro", "Can edit");
@@ -297,9 +297,7 @@ describe("AccessList", () => {
       act(() => select("Ben Okoro").focus());
       view.rerender(content([]));
       expect(document.activeElement).toBe(
-        withAdd
-          ? screen.getByRole("textbox")
-          : view.container.querySelector("[data-slot=access-list]"),
+        withAdd ? screen.getByRole("textbox") : screen.getByRole("list"),
       );
       view.unmount();
     }
@@ -324,7 +322,7 @@ describe("AccessList", () => {
   it("moves the focus on after one removed their own entry through the question", async () => {
     render(<Own />);
     await userEvent.click(screen.getByRole("button", { name: "Remove Ben Okoro" }));
-    await userEvent.click(screen.getByRole("button", { name: "Change my access" }));
+    await userEvent.click(screen.getByRole("button", { name: "Remove my access" }));
     await waitFor(() => expect(select("Lea Novak")).toHaveFocus());
   });
 
@@ -337,7 +335,10 @@ describe("AccessList", () => {
     }));
     const drawn = vi.fn((name: string) => `Right of ${name}`);
     const labels: Partial<AccessListLabels> = { rightOf: drawn };
-    render(<AccessList entries={many} rights={rights} labels={labels} onRightChange={() => {}} />);
+    const onRightChange = async () => {};
+    render(
+      <AccessList entries={many} rights={rights} labels={labels} onRightChange={onRightChange} />,
+    );
     drawn.mockClear();
     await choose("Person 7", "Can edit");
     expect(new Set(drawn.mock.calls.map((call) => call[0]))).toEqual(new Set(["Person 7"]));
@@ -359,7 +360,7 @@ describe("AccessList", () => {
     const onRecoverableError = vi.fn();
     const root = await act(async () => hydrateRoot(host, page, { onRecoverableError }));
     expect(onRecoverableError).not.toHaveBeenCalled();
-    expect(host).toHaveTextContent("until 3. Mai");
+    expect(host).toHaveTextContent("until 3. Mai 2027");
     act(() => root.unmount());
     host.remove();
     vi.restoreAllMocks();
@@ -439,7 +440,7 @@ describe("AccessList", () => {
     rerender(list({ onRightChange: undefined, onRemove: () => {} }));
     expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
     expect(screen.getAllByText("Can view")).toHaveLength(2);
-    expect(container.firstElementChild).toHaveFocus();
+    expect(container.querySelector("ul")).toHaveFocus();
     rerender(list({ onRightChange: undefined }));
     expect(screen.queryByText("Make somebody else an owner first")).not.toBeInTheDocument();
   });
@@ -469,5 +470,209 @@ describe("AccessList", () => {
     expect(onRemove).not.toHaveBeenCalled();
     fireEvent.click(button, { detail: 1 });
     expect(onRemove).toHaveBeenCalledWith("ben");
+  });
+
+  const owners: AccessEntry[] = [
+    { id: "ana", kind: "person", name: "Ana Silva", right: "own" },
+    { id: "ben", kind: "person", name: "Ben Okoro", right: "own" },
+    { id: "lea", kind: "guest", name: "Lea Novak", right: "view" },
+  ];
+  const withOwners = (props: Partial<AccessListProps> = {}) =>
+    list({ entries: owners, onRemove: () => {}, ...props });
+  const remove = (name: string) => screen.getByRole("button", { name: `Remove ${name}` });
+
+  it("counts an owner who is being removed no longer as an owner", async () => {
+    const onRemove = vi.fn(() => new Promise(() => {}));
+    render(withOwners({ onRemove }));
+    await userEvent.click(remove("Ben Okoro"));
+    fireEvent.click(remove("Ana Silva"), { detail: 1 });
+    expect(onRemove).toHaveBeenCalledTimes(1);
+  });
+
+  it("removes once for two presses", async () => {
+    const onRemove = vi.fn(() => new Promise(() => {}));
+    render(withOwners({ onRemove }));
+    fireEvent.click(remove("Lea Novak"), { detail: 1 });
+    fireEvent.click(remove("Lea Novak"), { detail: 1 });
+    expect(onRemove).toHaveBeenCalledTimes(1);
+  });
+
+  it("shows that a row waits", async () => {
+    render(withOwners({ onRemove: () => new Promise(() => {}) }));
+    const before = remove("Lea Novak").closest("li")?.textContent;
+    await userEvent.click(remove("Lea Novak"));
+    expect(remove("Lea Novak").closest("li")?.textContent).not.toBe(before);
+  });
+
+  it("takes a text as a refusal's words", async () => {
+    render(withOwners({ onRemove: () => Promise.reject("Only owners") }));
+    await userEvent.click(remove("Lea Novak"));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Only owners");
+  });
+
+  it("has words for every button of the question", async () => {
+    render(
+      withOwners({
+        self: "lea",
+        labels: {
+          ownTitle: "Eigenes?",
+          ownText: "Text",
+          ownAction: "Ja",
+          ownCancel: "Nein",
+        } as never,
+      }),
+    );
+    await userEvent.click(remove("Lea Novak"));
+    const dialog = screen.getByRole("alertdialog");
+    expect(within(dialog).queryByRole("button", { name: "Cancel" })).toBeNull();
+  });
+
+  it("says the year of an end that isn't this year's", () => {
+    render(
+      withOwners({
+        entries: [{ id: "x", kind: "guest", name: "X", right: "view", until: "2031-05-03" }],
+      }),
+    );
+    expect(screen.getByRole("listitem")).toHaveTextContent("2031");
+  });
+
+  it("says an end that is over as over", () => {
+    render(
+      withOwners({
+        entries: [{ id: "x", kind: "guest", name: "X", right: "view", until: "2020-05-03" }],
+      }),
+    );
+    expect(screen.getByRole("listitem")).not.toHaveTextContent("until");
+  });
+
+  it("tells two people of one name apart", () => {
+    render(
+      withOwners({
+        entries: [
+          { id: "1", kind: "person", name: "Ana Silva", detail: "ana@a.example", right: "view" },
+          { id: "2", kind: "person", name: "Ana Silva", detail: "ana@b.example", right: "view" },
+        ],
+      }),
+    );
+    const [first, second] = screen.getAllByRole("button", { name: "Remove Ana Silva" });
+    expect(first).toHaveAccessibleDescription("ana@a.example");
+    expect(second).toHaveAccessibleDescription("ana@b.example");
+    expect(screen.getAllByRole("combobox")[1]).toHaveAccessibleDescription("ana@b.example");
+  });
+
+  it("believes the app again once it has given the entry anew", async () => {
+    const { rerender } = render(withOwners({ onRightChange: async () => {} }));
+    await choose("Lea Novak", "Can edit");
+    await act(async () => {});
+    // The list is fetched again: somebody has taken it back meanwhile.
+    rerender(
+      withOwners({ onRightChange: async () => {}, entries: owners.map((entry) => ({ ...entry })) }),
+    );
+    expect(select("Lea Novak")).toHaveTextContent("Can view");
+  });
+
+  it("gives the focus back to the button after Cancel, whatever went before", async () => {
+    const { rerender } = render(
+      <>
+        {withOwners({ self: "ana" })}
+        <button type="button">Out</button>
+      </>,
+    );
+    act(() => select("Lea Novak").focus());
+    act(() => screen.getByRole("button", { name: "Out" }).focus());
+    rerender(
+      <>
+        {withOwners({ self: "ana", entries: owners.slice(0, 2) })}
+        <button type="button">Out</button>
+      </>,
+    );
+    await userEvent.click(remove("Ana Silva"));
+    await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+    await waitFor(() => expect(remove("Ana Silva")).toHaveFocus());
+  });
+
+  it("the question about leaving says that one leaves", async () => {
+    render(withOwners({ self: "lea" }));
+    await userEvent.click(remove("Lea Novak"));
+    expect(screen.getByRole("alertdialog")).toHaveAccessibleName(/remove/i);
+  });
+
+  it("writes a moment in the zone of the reader after hydration", async () => {
+    const page = withOwners({
+      entries: [
+        { id: "x", kind: "guest", name: "X", right: "view", until: "2031-05-03T23:30:00Z" },
+      ],
+    });
+    const host = document.createElement("div");
+    document.body.append(host);
+    host.innerHTML = renderToString(page);
+    const Real = Intl.DateTimeFormat;
+    vi.spyOn(Intl, "DateTimeFormat").mockImplementation(function auckland(
+      locale?: Intl.LocalesArgument,
+      options?: Intl.DateTimeFormatOptions,
+    ) {
+      return new Real(locale, { ...options, timeZone: options?.timeZone ?? "Pacific/Auckland" });
+    } as never);
+    const root = await act(async () => hydrateRoot(host, page));
+    const text = host.textContent;
+    act(() => root.unmount());
+    host.remove();
+    vi.restoreAllMocks();
+    expect(text).toContain("May 4");
+  });
+
+  it("keeps the focus when it is removed under the own question by somebody else, near gone", async () => {
+    const { rerender } = render(withOwners({ self: "lea" }));
+    await userEvent.click(remove("Lea Novak"));
+    rerender(withOwners({ self: "lea", entries: owners.slice(0, 2) }));
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+    await waitFor(() => expect(document.body).not.toHaveFocus());
+  });
+
+  it("draws the initials like every other avatar", () => {
+    render(
+      withOwners({
+        entries: [{ id: "x", kind: "person", name: "ana maría lópez (Sales)", right: "view" }],
+      }),
+    );
+    expect(screen.getByText("AL")).toBeInTheDocument();
+  });
+
+  it("does nothing to a row that is being removed", async () => {
+    const onRightChange = vi.fn();
+    render(withOwners({ onRightChange, onRemove: () => new Promise(() => {}) }));
+    await userEvent.click(remove("Lea Novak"));
+    await userEvent.click(select("Lea Novak"));
+    const option = screen.queryByRole("option", { name: "Can edit" });
+    if (option) await userEvent.click(option);
+    expect(onRightChange).not.toHaveBeenCalled();
+  });
+
+  it("counts one who is being made an owner only once the app has agreed", async () => {
+    let agree = () => {};
+    const onRightChange = () =>
+      new Promise<void>((done) => {
+        agree = done;
+      });
+    const one = [owners[0], { ...owners[1], right: "view" }] as AccessEntry[];
+    render(withOwners({ entries: one, onRightChange }));
+    await choose("Ben Okoro", "Owner");
+    expect(remove("Ana Silva")).toHaveAttribute("aria-disabled", "true");
+    await act(async () => agree());
+    expect(remove("Ana Silva")).not.toHaveAttribute("aria-disabled", "true");
+  });
+
+  it("shows what the app has when its handler gives no promise", async () => {
+    render(withOwners());
+    await choose("Lea Novak", "Can edit");
+    expect(select("Lea Novak")).toHaveTextContent("Can view");
+    expect(await said()).toBe("");
+  });
+
+  it("says what somebody else's data name, also in a language written the other way", () => {
+    const from = (name: ReactNode) => <>{name} (oben)</>;
+    render(list({ labels: { from } }));
+    expect(screen.getByText("Marketing").closest("li")).toHaveTextContent("Company (oben)");
   });
 });

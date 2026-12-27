@@ -18,11 +18,12 @@ const ownProps: PropDocs<AccessListOwnProps> = {
   onRightChange: {
     type: "(id: string, right: string) => unknown",
     description:
-      "Runs when a right is chosen. A promise keeps the row waiting; a refusal brings the old right back with its message. Without it the rights are text.",
+      "Runs when a right is chosen. Give a promise: the row shows the choice and waits, and a refusal brings the old right back with its message. Without a promise the row shows what your entries say. Without it the rights are text.",
   },
   onRemove: {
     type: "(id: string) => unknown",
-    description: "Removes an entry. It shows the button.",
+    description:
+      "Removes an entry. It shows the button. A promise keeps the row waiting, and a refusal keeps the entry.",
   },
   owner: {
     type: "string",
@@ -39,10 +40,18 @@ const ownProps: PropDocs<AccessListOwnProps> = {
     description: "The size of the text and the controls.",
   },
   locale: { type: "Intl.LocalesArgument", description: "The language of days." },
+  timeZone: {
+    type: "string",
+    description: "Whose day it is. Default: that of DateSettingsProvider, else the visitor's.",
+  },
+  now: {
+    type: "InstantLike",
+    description: "The time on the server, for what has ended. It keeps the first picture right.",
+  },
   labels: {
     type: "Partial<AccessListLabels>",
     description:
-      "The words, for another language: list, empty, you, guest, group, pending, from, until, rightOf, remove, changed, removed, lastOwner, failed, ownTitle, ownText and ownAction.",
+      "The words, for another language: list, empty, you, guest, group, pending, from, until, ended, saving, rightOf, remove, changed, removed, lastOwner, failed, ownTitle, ownText, ownAction, leaveTitle, leaveAction and ownCancel.",
   },
 };
 
@@ -80,6 +89,11 @@ export default {
       text: "Your server has to refuse what a person may not do, also to the last owner. The list only says so before anybody tries.",
     },
     {
+      id: "same-name",
+      title: "Two people with one name",
+      text: "Give each entry a detail, such as an address. It is shown below the name, and a screen reader reads it with the right and the button of the row.",
+    },
+    {
       id: "open",
       title: "Put an open link first",
       text: "Access List Link goes above the list, so that whoever opens it sees that others get in. Access List Add adds people.",
@@ -92,5 +106,5 @@ export default {
     { keys: "Enter, Space, Arrow keys", action: "Open a right and choose." },
   ],
   accessibility:
-    "A list, with each select named after whom it is for. A change is said, a refusal is read at once in its row, and after a removal the focus goes to the next entry.",
+    "A list, with each select named after whom it is for. A change is said once it is so, a refusal is read at once in its row, and after a removal the focus goes to the next entry.",
 } as const satisfies Item;
