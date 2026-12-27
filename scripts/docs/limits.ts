@@ -1,6 +1,8 @@
 /**
  * Weighs the finished docs site, by kind of page, and says what is over its limit:
  *   node scripts/docs/limits.ts apps/docs/out
+ * What the build has put beside it for another address (other-addresses.ts) counts as the site's, page by page
+ * and file by file, but each address has a gigabyte of its own.
  * Prints a table, and adds it to the summary of a run on GitHub. Exit 1 when something is over. From
  * 95% of a limit it warns. A kB is 1,000 bytes.
  */
@@ -14,6 +16,7 @@ import type { Item } from "../../apps/docs/src/content/item.ts";
 import { hasPage, isDrawn, itemHref } from "../../apps/docs/src/content/kinds.ts";
 import { blockFiles, loadLibrary } from "../items/library.ts";
 import { betweenTags, decoded, withoutScripts } from "./html.ts";
+import { foldersBeside } from "./other-addresses.ts";
 
 interface Limit {
   title: string;
@@ -429,7 +432,7 @@ const later: readonly { title: string; files: RegExp; most: number; together?: t
 ];
 
 /**
- * GitHub Pages takes 1 GB. The fonts are more than 500 typefaces, each in all its scripts. What a page of a
+ * For one address: GitHub Pages takes 1 GB. The fonts are more than 500 typefaces, each in all its scripts. What a page of a
  * live template may weigh on its way to a reader is held in the tests of all templates
  * (packages/ui/e2e/templates).
  */
@@ -551,6 +554,8 @@ export interface Weights {
   pages: Page[];
   /** Everything in the export, by its path. */
   files: ReadonlyMap<string, number>;
+  /** The same of each other address, by its name. */
+  others?: ReadonlyMap<string, ReadonlyMap<string, number>>;
   /** What is fetched later, gzipped, by its path. */
   late: ReadonlyMap<string, number>;
   problems: string[];
@@ -566,12 +571,8 @@ async function each<T>(all: readonly T[], run: (one: T) => Promise<void>): Promi
   );
 }
 
-/** Reads the whole export. `sourcesOf` gives the text of a section's files. */
-export async function weigh(
-  out: string,
-  items: readonly Item[],
-  sourcesOf: (item: Item) => readonly string[] = () => [],
-): Promise<Weights> {
+/** Each file in a folder with its bytes. */
+async function sizesIn(out: string): Promise<Map<string, number>> {
   const entries = await readdir(out, { recursive: true, withFileTypes: true });
   const files = new Map<string, number>();
   await each(
@@ -582,6 +583,21 @@ export async function weigh(
       files.set(name, (await stat(path)).size);
     },
   );
+  return files;
+}
+
+/**
+ * Reads the whole export, and what `others` have of it. `sourcesOf` gives the text of a section's files.
+ */
+export async function weigh(
+  out: string,
+  items: readonly Item[],
+  sourcesOf: (item: Item) => readonly string[] = () => [],
+  others: readonly { name: string; out: string }[] = [],
+): Promise<Weights> {
+  const files = await sizesIn(out);
+  const elsewhere = new Map<string, Map<string, number>>();
+  for (const { name, out } of others) elsewhere.set(name, await sizesIn(out));
 
   const byPath = byPage(items);
   const weighFile = scales(out);
@@ -616,13 +632,23 @@ export async function weigh(
   });
 
   const late = new Map<string, number>();
-  await each(
-    [...files.keys()].filter((path) => later.some(({ files }) => files.test(path))),
-    async (path) => {
-      late.set(path, await weighFile(path));
-    },
-  );
-  return { pages: pages.sort((a, b) => (a.path < b.path ? -1 : 1)), files, late, problems };
+  const isLate = (path: string) => later.some(({ files }) => files.test(path));
+  await each([...files.keys()].filter(isLate), async (path) => {
+    late.set(path, await weighFile(path));
+  });
+  for (const place of others) {
+    const weighOther = scales(place.out);
+    await each([...(elsewhere.get(place.name)?.keys() ?? [])].filter(isLate), async (path) => {
+      late.set(path, await weighOther(path));
+    });
+  }
+  return {
+    pages: pages.sort((a, b) => (a.path < b.path ? -1 : 1)),
+    files,
+    ...(elsewhere.size > 0 && { others: elsewhere }),
+    late,
+    problems,
+  };
 }
 
 /** One line of the report. */
@@ -672,7 +698,7 @@ function row(
 const nameOf = (path: string) => `/${path.replace(/index\.html$/, "")}`;
 
 /** Holds the weights against the limits: a row for each, and a line for each page or file that is over. */
-export function judge({ pages, files, late, problems: found }: Weights) {
+export function judge({ pages, files, others = new Map(), late, problems: found }: Weights) {
   const rows: Row[] = [];
   const problems = [...found];
   const over = (name: string, size: number, limit: number, what: string) => {
@@ -723,19 +749,14 @@ export function judge({ pages, files, late, problems: found }: Weights) {
     if (together) over(title, sum, most, "together, gzipped");
     else for (const [path, size] of own) over(`/${path}`, size, most, "gzipped");
   }
-  // By folder, which says where the weight is.
-  const folders = new Map<string, number>();
-  for (const [path, size] of files) {
-    const [folder = ""] = path.split("/");
-    const name = path.includes("/") ? `/${folder}/` : "/";
-    folders.set(name, (folders.get(name) ?? 0) + size);
-  }
-  const fonts = folders.get("/fonts/") ?? 0;
-  const own = [...files].filter(([path]) => path.startsWith("fonts/"));
+  // Wherever it stands. A page that only leads on has the path of the one that it leads to, which counts.
+  const everything = new Map([...files, ...[...others.values()].flatMap((other) => [...other])]);
+  const own = [...everything].filter(([path]) => path.startsWith("fonts/"));
+  const fonts = total(own.map(([, size]) => size));
   if (fonts > 0) rows.push(row("Fonts to look at", own, whole.fonts, fonts));
   over("Fonts to look at", fonts, whole.fonts, "together");
   const sites = new Map<string, { shared: number; written: number; pages: number }>();
-  for (const [path, size] of files) {
+  for (const [path, size] of everything) {
     const folder = liveOf(path);
     if (!folder) continue;
     const site = sites.get(folder) ?? { shared: 0, written: 0, pages: 0 };
@@ -754,26 +775,35 @@ export function judge({ pages, files, late, problems: found }: Weights) {
     for (const [name, size] of shared) over(name, size, live.shared, "beside its pages");
     for (const [name, size] of page) over(name, size, live.page, "for a page, on average");
   }
-  const bytes = total([...files.values()]);
-  rows.push({
-    ...row("Whole site, by folder", [...folders], whole.bytes, bytes),
-    count: files.size,
-  });
-  over("The whole site", bytes, whole.bytes, "altogether");
-  const count = files.size;
-  rows.push({
-    title: "Whole site: files",
-    count,
-    sum: count,
-    average: 0,
-    largest: [],
-    limit: whole.files,
-    unit: "files",
-    state: stateOf(count, whole.files),
-  });
-  if (count > whole.files) {
-    problems.push(`The whole site: ${number(count)} files, over ${number(whole.files)}`);
-  }
+  const address = (title: string, name: string, files: ReadonlyMap<string, number>) => {
+    // By folder, which says where the weight is.
+    const folders = new Map<string, number>();
+    for (const [path, size] of files) {
+      const [folder = ""] = path.split("/");
+      const name = path.includes("/") ? `/${folder}/` : "/";
+      folders.set(name, (folders.get(name) ?? 0) + size);
+    }
+    const bytes = total([...files.values()]);
+    const count = files.size;
+    rows.push({ ...row(`${title}, by folder`, [...folders], whole.bytes, bytes), count });
+    over(name, bytes, whole.bytes, "altogether");
+    rows.push({
+      title: `${title}: files`,
+      count,
+      sum: count,
+      average: 0,
+      largest: [],
+      limit: whole.files,
+      unit: "files",
+      state: stateOf(count, whole.files),
+    });
+    if (count > whole.files) {
+      problems.push(`${name}: ${number(count)} files, over ${number(whole.files)}`);
+    }
+  };
+  if (others.size === 0) address("Whole site", "The whole site", files);
+  else address("Site without its other addresses", "The site without its other addresses", files);
+  for (const [name, own] of others) address(`Address "${name}"`, `The address "${name}"`, own);
   return { rows, problems };
 }
 
@@ -838,7 +868,9 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   }
   const library = await loadLibrary();
   const filesOf = (item: Item) => blockFiles(library, item.id).map(library.read);
-  const { rows, problems } = judge(await weigh(out, library.items, filesOf));
+  const { rows, problems } = judge(
+    await weigh(out, library.items, filesOf, foldersBeside(join(out))),
+  );
   console.log(asText(rows));
   const summary = process.env.GITHUB_STEP_SUMMARY;
   if (summary) appendFileSync(summary, asMarkdown(rows, problems));
