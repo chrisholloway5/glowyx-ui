@@ -1,7 +1,9 @@
 "use client";
 
+import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
 import {
+  type ComponentPropsWithoutRef,
   type CSSProperties,
   createContext,
   forwardRef,
@@ -219,17 +221,14 @@ export const ResponsivePopoverTrigger = forwardRef<
       {...shared}
       ref={setOwn}
       render={(sheetProps) => {
-        const rest: Record<string, unknown> = { ...sheetProps };
+        const rest: Record<string, unknown> = {
+          ...sheetProps,
+          "data-slot": "responsive-popover-trigger",
+        };
         if (!sheet) for (const name of stateOf) delete rest[name];
-        return (
-          <PopoverTrigger
-            {...shared}
-            {...{ openOnHover, delay, closeDelay }}
-            {...rest}
-            data-slot="responsive-popover-trigger"
-            {...props}
-          />
-        );
+        // Merged, or a handler of the caller's would take the place of the one that opens the sheet.
+        const all = mergeProps<"button">(rest, props as ComponentPropsWithoutRef<"button">);
+        return <PopoverTrigger {...shared} {...{ openOnHover, delay, closeDelay }} {...all} />;
       }}
     />
   );

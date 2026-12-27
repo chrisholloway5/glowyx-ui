@@ -1,6 +1,6 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef, StrictMode } from "react";
+import { createRef, type MouseEvent, StrictMode } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -134,6 +134,33 @@ describe("ResponsivePopover", () => {
     expect(trigger()).toHaveAttribute("aria-expanded", "true");
     expect(trigger()).toHaveAttribute("aria-controls", sheet.id);
   });
+
+  it.each([true, false])(
+    "opens with a handler of the page's on its trigger, too: wide %s",
+    async (isWide) => {
+      wide = isWide;
+      const onRow = vi.fn();
+      const own = { onClick: vi.fn((event: MouseEvent) => event.stopPropagation()) };
+      render(
+        // biome-ignore lint/a11y: a row that can be pressed, as lists of files have
+        <div onClick={onRow}>
+          <ResponsivePopover>
+            <ResponsivePopoverTrigger className="ms-2" {...own}>
+              Filter
+            </ResponsivePopoverTrigger>
+            <ResponsivePopoverContent aria-label="Filter orders">
+              <Mode />
+            </ResponsivePopoverContent>
+          </ResponsivePopover>
+        </div>,
+      );
+      expect(await open()).toHaveTextContent(isWide ? "popover" : "sheet");
+      expect(own.onClick).toHaveBeenCalledTimes(1);
+      expect(onRow).not.toHaveBeenCalled();
+      expect(trigger()).toHaveClass("ms-2");
+      expect(trigger()).toHaveAttribute("data-slot", "responsive-popover-trigger");
+    },
+  );
 
   it("keeps a ticked box when the window gets narrow, and takes the new form next time", async () => {
     render(<Filters />);
