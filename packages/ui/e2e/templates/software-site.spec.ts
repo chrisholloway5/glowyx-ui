@@ -212,7 +212,10 @@ test("keeps to one address for mail, and says that the message of a sample goes 
   const message = page.locator("main form");
   await message.getByLabel("Name").fill("Ines Moreau");
   await message.getByLabel("Email").fill("ines@example.com");
-  await message.getByLabel("Message").fill("Can we bring our own chairs?");
+  const words = message.getByLabel("Message");
+  await words.fill("a".repeat(3999));
+  await expect(message.getByText("1 character left").first()).toBeVisible();
+  await words.fill("Can we bring our own chairs?");
   await message.getByRole("button", { name: "Send message" }).click();
   await expect(page.locator("main")).toContainText("This is a sample, and nothing was sent.");
 });

@@ -24,6 +24,11 @@ const titles = () =>
 const search = (words: string) =>
   fireEvent.change(screen.getByRole("searchbox"), { target: { value: words } });
 
+it("counts a single change as people say it", () => {
+  expect(labels.found(1, 21)).toBe("1 of 21 changes");
+  expect(labels.found(1, 1)).toBe("1 of 1 change");
+});
+
 it("leaves only the lines of one kind, and says how many", () => {
   render(<ChangelogPage />);
   fireEvent.click(screen.getByRole("radio", { name: labels.kinds.fixed }));

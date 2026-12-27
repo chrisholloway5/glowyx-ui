@@ -68,8 +68,10 @@ export const labels = {
   invalid: "Check the address. It should look like name@example.com.",
   tooLong: "This is too long. Shorten it to send it.",
   /** Near the limit, and below 0 over it. */
-  left: (count: number) =>
-    count < 0 ? `${-count} characters too many` : `${count} characters left`,
+  left: (count: number) => {
+    const characters = Math.abs(count) === 1 ? "1 character" : `${Math.abs(count)} characters`;
+    return `${characters} ${count < 0 ? "too many" : "left"}`;
+  },
   limit: (max: number) => `Up to ${max} characters`,
   failed: "Your message wasn't sent. Try again, or call us. What you wrote is still here.",
   offline: "You're offline. Go on writing, and send it when you're connected again.",

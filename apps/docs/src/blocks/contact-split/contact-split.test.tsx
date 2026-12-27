@@ -41,6 +41,16 @@ it("leaves no trace of a fact that isn't known", () => {
   expect(screen.queryAllByRole("term")).toEqual([]);
 });
 
+it("counts a single character as people say it", () => {
+  const { left } = data.labels;
+  expect([left(12), left(1), left(-1), left(-3)]).toEqual([
+    "12 characters left",
+    "1 character left",
+    "1 character too many",
+    "3 characters too many",
+  ]);
+});
+
 it("takes a form of your own", () => {
   render(<ContactSplit form={<form aria-label="Mine" />} />);
   expect(screen.getAllByRole("form")).toHaveLength(1);

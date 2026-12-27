@@ -45,7 +45,7 @@ export const labels = {
   version: "Version",
   notice: "Needs a change on your side.",
   /** How many of the changes are left. */
-  found: (some: number, all: number) => `${some} of ${all} changes`,
+  found: (some: number, all: number) => `${some} of ${all} ${all === 1 ? "change" : "changes"}`,
   nothing: "Nothing found. Try another word.",
   earlier: "Earlier releases",
 };

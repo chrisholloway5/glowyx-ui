@@ -364,7 +364,7 @@ Finished too, beside these pieces:
 | What | For | Steps done |
 |:---|:---|:---|
 | [Components that are being made](#components-that-are-being-made) | 0.3.0 | 1 of 5 |
-| [The first whole template: Software Product](#the-first-whole-template-software-product) | 0.3.0 | 9 of 14 |
+| [The first whole template: Software Product](#the-first-whole-template-software-product) | 0.3.0 | 10 of 14 |
 | [From 2,000 to 6,000 React components](#from-2000-to-6000-react-components) | 0.4.0 | 5 of 12 |
 | [Icons: from 1,245 to 30,000](#icons-from-1245-to-30000) | 0.3.0 | 9 of 12 |
 | [The Figma kit](#the-figma-kit) | 0.3.0 | 8 of 11 |
@@ -416,7 +416,7 @@ For 0.3.0. A website for a software product, to change into your own. What it ha
 - [ ] Pages for terms and privacy, with words that say they are samples.
 - [ ] Four small screens of the product, made from real components, in place of drawn scenes.
 - [ ] The same trial in a browser, with a press on each form and button.
-- [ ] A small fault: a free plan that holds a single event says "1 events a year".
+- [x] A small fault: a free plan that holds a single event said "1 events a year", and the form to get in touch said "1 characters left".
 - [x] A page on the docs site with a preview and a download.
 
 ### From 2,000 to 6,000 React components
