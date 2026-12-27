@@ -103,6 +103,16 @@ describe("BlogArchive", () => {
     expect(screen.queryByRole("navigation")).toBeNull();
   });
 
+  // Firefox warns of an address without a name in its console.
+  it("looks for no year on the page when none is left", () => {
+    const look = vi.spyOn(document, "getElementById");
+    render(<BlogArchive />);
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "zebra" } });
+    expect(look).toHaveBeenCalledWith("year-2026");
+    expect(look).not.toHaveBeenCalledWith("");
+    look.mockRestore();
+  });
+
   it("speaks of words only when there are some", () => {
     render(<BlogArchive pieces={[one("2021-03-07", "We are back")]} gaps={{}} />);
     fireEvent.click(screen.getByRole("radio", { name: "Books" }));

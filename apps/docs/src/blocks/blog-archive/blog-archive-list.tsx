@@ -283,7 +283,7 @@ export function BlogArchiveList({
   const total = shown.reduce((sum, { articles }) => sum + articles.length, 0);
   const most = Math.max(1, ...all.map(({ articles }) => articles.length));
   const ids = shown.map(({ key }) => idOf(key)).join(" ");
-  const { active } = useScrollSpy({ ids: useMemo(() => ids.split(" "), [ids]) });
+  const { active } = useScrollSpy({ ids: useMemo(() => ids.split(" ").filter(Boolean), [ids]) });
 
   // Whoever asks from far down sees the first answer, and not what has moved up to where they were.
   const before = useRef(`${query} ${chosen}`);
