@@ -215,6 +215,12 @@ describe("the whole templates that a pull request touches", () => {
     [`${docs}/content/items/font-unused.ts`, []],
     ["packages/ui/src/lib/font-fallbacks.ts", templates],
     ["scripts/templates/files.ts", templates],
+    // A test named after a template, and what it is made of.
+    ["packages/ui/e2e/templates/shop.spec.ts", ["shop"]],
+    ["packages/ui/e2e/templates/press.visitor.ts", ["press"]],
+    ["packages/ui/e2e/templates/page.ts", templates],
+    ["packages/ui/e2e/templates/shopper.ts", templates],
+    ["packages/ui/e2e/templates/left.spec.ts", templates],
     [`${docs}/app/page.tsx`, []],
   ])("are those that are made of %s", (path, ids) => {
     expect([...found(path)].sort()).toEqual([...ids].sort());
@@ -330,6 +336,11 @@ describe("the jobs that are left out", () => {
   const isFile = (file: string) =>
     existsSync(join(repo, file)) && statSync(join(repo, file)).isFile();
 
+  /** The template that a file of the browser tests is named after, as account-area.visitor.ts is. */
+  const ids = library.items.filter(({ kind }) => kind === "template").map(({ id }) => id);
+  const templateOf = (file: string) =>
+    ids.find((id) => file.startsWith(`packages/ui/e2e/templates/${id}.`));
+
   /** The file that a relative import leads to. A package's name leads to none. */
   const target = (from: string, name: string) => {
     if (!name.startsWith(".")) return undefined;
@@ -384,11 +395,9 @@ describe("the jobs that are left out", () => {
   });
 
   it("are there for every whole template when a file changes that all of them are made with", () => {
-    const first = files.filter((file) =>
-      /^(?:scripts\/templates\/(?!base\/)|packages\/ui\/e2e\/templates\/).*(?<!\.test|\.spec)\.ts$/.test(
-        file,
-      ),
-    );
+    const shared =
+      /^(?:scripts\/templates\/(?!base\/)|packages\/ui\/e2e\/templates\/).*(?<!\.test|\.spec)\.ts$/;
+    const first = files.filter((file) => shared.test(file) && !templateOf(file));
     const reached = new Set(first);
     for (const file of reached) {
       for (const { from } of readModule(file, readFileSync(join(repo, file), "utf8")).imports) {
@@ -401,6 +410,20 @@ describe("the jobs that are left out", () => {
       (path) => touched([path], withTemplates).templates.length < templates.length,
     );
     expect(missed).toEqual([]);
+  });
+
+  it("read of another template nothing in a file that is named after one", () => {
+    const own = files.filter((file) => /^packages\/ui\/e2e\/templates\/.*\.spec\.ts$/.test(file));
+    const unnamed = own.filter((file) => !templateOf(file));
+    expect(unnamed).toEqual(["packages/ui/e2e/templates/every.spec.ts"]);
+    const lines: string[] = [];
+    for (const file of files.filter(templateOf)) {
+      for (const { from } of readModule(file, readFileSync(join(repo, file), "utf8")).imports) {
+        const other = templateOf(target(file, from) ?? "");
+        if (other && other !== templateOf(file)) lines.push(`${file} reads ${from}`);
+      }
+    }
+    expect(lines).toEqual([]);
   });
 
   it("read none of the words", () => {

@@ -40,13 +40,16 @@ const WORDS: readonly string[] = [
   "wiki/",
 ];
 
+/** The browser tests of the whole templates. One that is named after a template is that one's alone. */
+const TEMPLATE_TESTS = "packages/ui/e2e/templates/";
+
 /**
  * What every whole template is made with and checked by, and no piece is. touched.test.ts finds out when
  * one is missing.
  */
 const TEMPLATES: readonly string[] = [
   "scripts/templates/",
-  "packages/ui/e2e/templates/",
+  TEMPLATE_TESTS,
   "apps/docs/src/content/template-look.ts",
   // The archive that people download, and the package to try it with.
   "scripts/docs/local-package.ts",
@@ -144,7 +147,10 @@ function touchedTemplates(
   fonts: ReadonlySet<string> = new Set(),
 ): string[] {
   const all = library.items.filter((item) => item.kind === "template");
-  if (only === "all" || paths.some((path) => isIn(path, TEMPLATES))) return all.map(({ id }) => id);
+  const isNamedAfter = (id: string, path: string) => path.startsWith(`${TEMPLATE_TESTS}${id}.`);
+  const isShared = (path: string) =>
+    isIn(path, TEMPLATES) && !all.some(({ id }) => isNamedAfter(id, path));
+  if (only === "all" || paths.some(isShared)) return all.map(({ id }) => id);
   const uses = usesOf(library);
   const newFonts = library.items.filter(
     (item) => item.kind === "font" && fonts.has(item.font.dependency),
@@ -155,7 +161,7 @@ function touchedTemplates(
       const folder = `${folderOf(item.id)}/`;
       return (
         only.has(item.id) ||
-        paths.some((path) => path.startsWith(folder)) ||
+        paths.some((path) => path.startsWith(folder) || isNamedAfter(item.id, path)) ||
         [...uses(item)].some((id) => changed.has(id))
       );
     })
