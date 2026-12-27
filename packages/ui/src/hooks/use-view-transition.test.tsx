@@ -1,5 +1,5 @@
 import { act, render, screen } from "@testing-library/react";
-import { StrictMode, startTransition, useEffect, useState } from "react";
+import { StrictMode, Suspense, startTransition, useEffect, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setReducedMotion } from "../../test/observers.js";
@@ -35,6 +35,26 @@ function Site() {
 function Page2() {
   view = useViewTransition();
   return <p>list</p>;
+}
+
+/** What the next page still waits for, such as its data. */
+let loading: Promise<void> | undefined;
+
+function Detail() {
+  if (loading) throw loading;
+  return "detail";
+}
+
+/** As a router: the old page stays until the next one has all it needs. */
+function Router() {
+  const [shown, setShown] = useState("list");
+  view = useViewTransition();
+  show = (next) => startTransition(() => setShown(next));
+  return (
+    <p>
+      <Suspense fallback="empty">{shown === "list" ? "list" : <Detail />}</Suspense>
+    </p>
+  );
 }
 
 /** Moves the page when something outside of it has changed, as an address does. */
@@ -133,6 +153,7 @@ afterEach(async () => {
   for (const run of runs) await act(async () => run.end());
   Reflect.deleteProperty(document, "startViewTransition");
   setReducedMotion(false);
+  vi.useRealTimers();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
@@ -405,6 +426,112 @@ describe("useViewTransition", () => {
       });
     });
     expect(shown).toContain("detail");
+  });
+
+  /** Makes the change, and tells what stood on the page when the picture was taken. */
+  const picture = async () => {
+    const taken = vi.fn<(text: string | null) => void>();
+    await act(async () => {
+      runs[0]?.frame().then(() => taken(document.body.textContent));
+    });
+    return taken;
+  };
+  const pass = (time: number) => act(() => vi.advanceTimersByTimeAsync(time));
+
+  it.each([
+    ["half a second with a promise", async () => show("detail"), 500],
+    ["a tenth without", () => show("detail"), 100],
+  ])(
+    "waits for a page that is still loading, but no longer than %s",
+    async (_, change, longest) => {
+      vi.useFakeTimers();
+      for (const comes of [true, false]) {
+        runs = [];
+        let arrive = () => {};
+        loading = new Promise((resolve) => {
+          arrive = () => {
+            loading = undefined;
+            resolve();
+          };
+        });
+        const { unmount } = render(<Router />);
+        start(change);
+        const taken = await picture();
+        await pass(longest - 1);
+        expect(taken).not.toHaveBeenCalled();
+        if (comes) await act(async () => arrive());
+        else await pass(1);
+        expect(taken).toHaveBeenCalledWith(comes ? "detail" : "list");
+        await end();
+        unmount();
+      }
+      loading = undefined;
+    },
+  );
+
+  it("makes the change of the run before first, and asks for that one's elements no more", async () => {
+    render(<Page />);
+    const box = document.createElement("div");
+    const first = vi.fn(() => box);
+    start(() => show("one"), { names: { cover: first } });
+    const seen: (string | null)[] = [];
+    const second = () => {
+      seen.push(document.body.textContent);
+      return null;
+    };
+    await act(async () => {
+      view.transition(() => show("two"), { names: { cover: second } });
+    });
+    await end(0);
+    await end(1);
+    expect(seen).toEqual(["one runs", "two runs"]);
+    expect(first).toHaveBeenCalledTimes(1);
+  });
+
+  it("says skipped when the browser lets it go by itself", async () => {
+    render(<Page />);
+    const ended = start(() => show("detail"));
+    await act(async () => running?.skip());
+    await end();
+    expect(ended).toHaveBeenCalledWith("skipped");
+    expect(screen.getByText("detail rests")).toBeInTheDocument();
+  });
+
+  it("leaves a name alone that the app has given meanwhile", async () => {
+    render(<Page />);
+    const box = document.createElement("div");
+    start(() => {}, { names: { cover: box } });
+    await frame();
+    box.style.viewTransitionName = "mine";
+    await end();
+    expect(nameOf(box)).toBe("mine");
+  });
+
+  it("can be asked for in an effect when nothing moves", async () => {
+    const said = vi.spyOn(console, "error").mockImplementation(() => {});
+    setReducedMotion(true);
+    const steps: string[] = [];
+    render(
+      <>
+        <Page />
+        <Follower at="one" onChange={(now) => steps.push(now)} />
+      </>,
+    );
+    await act(async () => {});
+    expect(steps).toEqual(["one"]);
+    expect(said).not.toHaveBeenCalled();
+  });
+
+  it("leaves a router a moment when the component has gone with the old page", async () => {
+    vi.useFakeTimers();
+    render(<Site />);
+    start(async () => show("detail"));
+    const taken = await picture();
+    expect(screen.getByText("detail")).toBeInTheDocument();
+    await pass(99);
+    expect(taken).not.toHaveBeenCalled();
+    await pass(1);
+    expect(taken).toHaveBeenCalledWith("detail");
   });
 
   it("rests on a server", () => {

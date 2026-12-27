@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useReducer, useRef } from "react";
+import { startTransition, useDeferredValue, useReducer, useRef } from "react";
 import { flushSync } from "react-dom";
 import { useIsomorphicLayoutEffect } from "./use-isomorphic-layout-effect.js";
 import { useMotionScope } from "./use-motion-scope.js";
@@ -85,34 +85,27 @@ export function useViewTransition(): UseViewTransitionReturn {
   const reduced = useReducedMotion();
   const paused = useMotionScope()?.paused;
   const [runs, count] = useReducer((now: number, more: number) => now + more, 0);
-  const [drawing, draw] = useReducer((now: number) => now + 1, 0);
+  const [joined, join] = useReducer((now: number) => now + 1, 0);
+  const [asked, ask] = useReducer((now: number) => now + 1, 0);
+  // React draws this after all else that it has to draw and can.
+  const last = useDeferredValue(asked);
   const waiting = useRef<{ here: boolean; tell: (() => void)[] }>({ here: false, tell: [] });
 
   // Runs with each drawing that was asked for.
   useIsomorphicLayoutEffect(() => {
     const now = waiting.current;
-    const tell = () => {
-      for (const one of now.tell.splice(0)) one();
-    };
     now.here = true;
-    tell();
-    // The change may take this component away too, and then it is drawn as well.
+    // Before the next one, and also when the change takes this component away: then it is drawn as well.
     return () => {
       now.here = false;
-      tell();
+      for (const tell of now.tell.splice(0)) tell();
     };
-  }, [drawing]);
+  }, [joined, last]);
 
-  /**
-   * Waits until React has drawn all that was set before, also what a router sets with low priority: that is
-   * drawn together. Not for ever, as something in it may still be loading.
-   */
-  const drawn = (longest: number) =>
+  const drawn = (draw: () => void) =>
     new Promise<void>((resolve) => {
-      const { here, tell } = waiting.current;
-      setTimeout(resolve, here ? longest : 100);
-      tell.push(resolve);
-      startTransition(() => draw());
+      waiting.current.tell.push(resolve);
+      draw();
     });
 
   const transition = useStableCallback(
@@ -129,8 +122,18 @@ export function useViewTransition(): UseViewTransitionReturn {
       const make = async () => {
         const answer = flushSync(update);
         const takesTime = typeof (answer as PromiseLike<unknown> | undefined)?.then === "function";
-        if (takesTime) await answer;
-        if (takesTime || !isStill) await drawn(takesTime ? 500 : 100);
+        if (isStill && !takesTime) return;
+        // Routers draw the new page with low priority. What is set at one time is drawn at one time, so this
+        // waits for a page that is still loading.
+        const page = drawn(() => startTransition(() => join()));
+        await answer;
+        await new Promise<void>((resolve) => {
+          const now = waiting.current;
+          // Not for ever, as something may never come. And without this component nothing tells of it.
+          setTimeout(resolve, takesTime && now.here ? 500 : 100);
+          // The second one is for what was set later.
+          if (now.here) page.then(() => (now.here ? drawn(ask) : undefined)).then(resolve);
+        });
       };
       if (isStill) {
         // As late as with a browser that moves it, which also lets an effect ask for it.

@@ -78,18 +78,33 @@ test("waits for a change that takes its time", { tag: "@engines" }, async ({ pag
   await expect(page.getByTestId("picture")).toHaveCSS("width", "200px");
 });
 
-test("waits for what a router draws in its own time", { tag: "@engines" }, async ({ page }) => {
-  await still(page);
-  await press(page, "Route");
+/** How wide the picture gets, which is as wide as it was on the page when the browser took its look. */
+async function grown(page: Page) {
   await expect.poll(() => parts(page)).toContain("::view-transition-new(photo)");
-  // It grows to the size that the picture has on the new page.
-  const width = await page.evaluate(() => {
+  return page.evaluate(() => {
     for (const one of document.getAnimations()) one.currentTime = 59_990;
     return Number.parseFloat(
       getComputedStyle(document.documentElement, "::view-transition-group(photo)").width,
     );
   });
-  expect(width).toBeGreaterThan(190);
+}
+
+test("waits for what a router draws in its own time", { tag: "@engines" }, async ({ page }) => {
+  await still(page);
+  await press(page, "Route");
+  expect(await grown(page)).toBeGreaterThan(190);
+});
+
+// React 19 draws such changes one by one, and each tenth time not in the order in which they were made.
+test("waits for it whatever has been drawn before", { tag: "@engines" }, async ({ page }) => {
+  const widths: number[] = [];
+  for (let before = 0; before < 10; before += 1) {
+    await still(page);
+    for (let i = 0; i < before; i += 1) await press(page, "Draw");
+    await press(page, "Fetch");
+    widths.push(Math.round((await grown(page)) / 100));
+  }
+  expect(widths).toEqual(Array(10).fill(2));
 });
 
 test("takes a run that another one asks for", { tag: "@engines" }, async ({ page }) => {

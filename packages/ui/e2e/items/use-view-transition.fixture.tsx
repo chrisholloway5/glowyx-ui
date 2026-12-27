@@ -19,6 +19,7 @@ function Page() {
   const [isLarge, setIsLarge] = useState(false);
   const [ends, setEnds] = useState<string[]>([]);
   const [presses, setPresses] = useState(0);
+  const [, setDraws] = useState(0);
   const picture = useRef<HTMLDivElement>(null);
   const size = isLarge ? 200 : 40;
 
@@ -56,6 +57,20 @@ function Page() {
       {/* As a router does: with low priority, and without a promise. */}
       <button type="button" onClick={() => go(() => startTransition(() => setIsLarge(true)))}>
         Route
+      </button>
+      <button
+        type="button"
+        onClick={() =>
+          go(async () => {
+            await later();
+            startTransition(() => setIsLarge(true));
+          })
+        }
+      >
+        Fetch
+      </button>
+      <button type="button" onClick={() => startTransition(() => setDraws((now) => now + 1))}>
+        Draw
       </button>
       <button type="button" onClick={() => go(() => go(() => setIsLarge(true)))}>
         Nest
