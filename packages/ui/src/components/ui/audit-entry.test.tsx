@@ -1,10 +1,11 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { createRef, type ReactNode } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { covered } from "../../lib/audit-entry-raw.js";
 import { AuditEntry, type AuditEntryData } from "./audit-entry.js";
 
 const entry: AuditEntryData = {
@@ -360,6 +361,16 @@ describe("what stands in it", () => {
 
   it("copies a text without quotes", async () => {
     expect(await copied("2026-12-24 price 64")).toBe("2026-12-24 price 64");
+  });
+
+  it("covers no more than the secrets", () => {
+    const raw = { empty: "", on: "true", big: 5200n, none: null };
+    const hidden = (before: ReactNode, after: ReactNode) => [
+      { label: "Key", before, after, hidden: true },
+    ];
+    expect(covered(raw, hidden("", true), "x")).toBe(raw);
+    expect(covered(raw, hidden("", 5200), "x")).toEqual({ ...raw, big: "x" });
+    expect(covered(raw, [{ label: "Key", after: 5200 }], "x")).toBe(raw);
   });
 
   it("covers a text that is no JSON, a key, and a secret that begins like another", async () => {
