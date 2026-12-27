@@ -74,7 +74,7 @@ No password, code or link is kept in the browser. What stands after the `#` in t
 
 - [ ] `server/connect.ts` names your own services, and the stand-in is gone.
 - [ ] You have tried each state of the page **All states** with them, above all a payment that is refused, one that answers late, and one that never does.
-- [ ] `url`, `email` and `address` in `content/site.ts` are yours. The address stands in every mail.
+- [ ] `url`, `email`, `address` and `taxNumber` in `content/site.ts` are yours. The address stands in every mail and on every bill.
 - [ ] The terms and the privacy page are your own. `app/terms/page.tsx` and `app/privacy/page.tsx` are samples and no legal advice.
 - [ ] Somebody else has looked for ways round it. A sign-in is worth a second pair of eyes.
 
