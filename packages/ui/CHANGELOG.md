@@ -29,7 +29,7 @@ npm install glowyx-ui@latest
 Every name and path of 0.2 is still there, and React, the browsers and the packages that it needs are the same as before. This is different:
 
 - **The stylesheets are 51% heavier,** because they hold the classes of every component. `styles.css` is 240 kB gzipped and was 159. With Tailwind CSS and `theme.css`, an app's stylesheet starts at 234 kB and started at 155. There, `glowyx-ui sources` leaves out what you don't use. Without Tailwind there is no smaller file yet.
-- **If you wrote the lines for `theme-only.css` by hand, write them anew.** 290 of the 519 pieces that 0.2 had now take classes from more files, and would miss some without them. `glowyx-ui sources` writes the lines for you.
+- **If you wrote the lines for `theme-only.css` by hand, write them anew.** 22 of the 519 pieces that 0.2 had now take classes from a file that wasn't among their lines, and would miss some without it. `glowyx-ui sources` writes the lines for you.
 - **Some things look different:**
   - In Bottom Nav, a name that has no room goes on in a second line, and the bar grows with it. It was cut before.
   - The messages of Toaster, Speed Dial and other floating buttons stand above a bar at the lower edge of the window, and no longer over it.
