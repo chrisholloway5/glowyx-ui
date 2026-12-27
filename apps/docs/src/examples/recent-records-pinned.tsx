@@ -1,3 +1,5 @@
+"use client";
+
 import { type RecentRecord, RecentRecords } from "glowyx-ui";
 import { useState } from "react";
 

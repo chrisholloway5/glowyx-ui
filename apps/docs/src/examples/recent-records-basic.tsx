@@ -1,3 +1,5 @@
+"use client";
+
 import { Button, RecentRecords, useRecentRecords } from "glowyx-ui";
 
 const key = "glowyx-example-recent";

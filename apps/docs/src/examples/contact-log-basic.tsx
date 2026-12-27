@@ -1,3 +1,5 @@
+"use client";
+
 import { ContactLog } from "glowyx-ui";
 
 const kinds = [

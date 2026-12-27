@@ -1,3 +1,5 @@
+"use client";
+
 import { ContactLog } from "glowyx-ui";
 import { useState } from "react";
 

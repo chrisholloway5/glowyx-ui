@@ -1,3 +1,5 @@
+"use client";
+
 import { BuyingGroup } from "glowyx-ui";
 import { useState } from "react";
 

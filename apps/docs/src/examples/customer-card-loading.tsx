@@ -1,3 +1,5 @@
+"use client";
+
 import { CustomerCard, CustomerCardSection } from "glowyx-ui";
 import { useState } from "react";
 

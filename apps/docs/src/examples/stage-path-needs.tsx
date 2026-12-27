@@ -1,3 +1,5 @@
+"use client";
+
 import { Button, StagePath } from "glowyx-ui";
 import { useState } from "react";
 

@@ -1,3 +1,5 @@
+"use client";
+
 import { Button, FieldHistory, type FieldHistoryEntry } from "glowyx-ui";
 import { useState } from "react";
 
