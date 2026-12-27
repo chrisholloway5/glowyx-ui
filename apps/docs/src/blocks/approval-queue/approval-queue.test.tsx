@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { StrictMode } from "react";
+import { type ComponentProps, StrictMode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { passTime } from "../../../../../packages/ui/test/pass-time";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
@@ -69,6 +69,9 @@ const decideByPress = async () => {
 };
 const said = () => document.querySelector("section > [data-slot=announcer]")?.textContent;
 const list = () => within(screen.getByRole("navigation", { name: "Waiting" }));
+
+/** The link of an app's own router. */
+const Own = (props: ComponentProps<"a">) => <a {...props} data-own="" />;
 
 describe("ApprovalQueue", () => {
   // Each test has an address of its own, or what one writes late would come into the next.
@@ -546,6 +549,20 @@ describe("ApprovalQueue", () => {
     expect(screen.getByText("The details couldn’t be loaded.")).toBeTruthy();
     expect(screen.queryByText("Wait for the details before you decide.")).toBeNull();
     expect(screen.getByText("Load the details before you decide.")).toBeTruthy();
+  });
+
+  it("leads to the page of the open one, by the app's own link, and tells the app's router", async () => {
+    const navigate = vi.fn();
+    draw({
+      items: [item(1, { href: "/one" }), item(2, { href: "java\nscript:alert(1)" })],
+      navigate,
+      renderLink: ({ href }) => <Own href={href} />,
+    });
+    expect(screen.getByRole("link", { name: "Open its page" }).hasAttribute("data-own")).toBe(true);
+    fireEvent.click(screen.getByRole("button", { name: /^Thing 2/ }));
+    await passTime(1_000);
+    expect(navigate).toHaveBeenCalledWith(expect.stringContaining("open="), "replace");
+    expect(screen.queryByRole("link", { name: "Open its page" })).toBeNull();
   });
 
   it("counts days as the calendar does", () => {

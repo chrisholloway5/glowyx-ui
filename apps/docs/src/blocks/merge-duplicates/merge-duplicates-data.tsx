@@ -5,6 +5,8 @@ export interface DoubleRecord {
   id: string;
   /** What people call it, such as its number. */
   label: string;
+  /** Its own page, to look closer. */
+  href?: string | undefined;
   /** When it was made, as an ISO day or time. The oldest one stays. */
   createdAt: string;
   /** By the ids of the fields. */

@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import type { ComponentProps } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { passTime } from "../../../../../packages/ui/test/pass-time";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
@@ -73,6 +74,9 @@ const said = () =>
   [...document.querySelectorAll("[data-slot=announcer]")].map((one) => one.textContent).join("");
 const menuOf = (company: string) => screen.getByRole("button", { name: `Actions for ${company}` });
 
+/** The link of an app's own router. */
+const Own = (props: ComponentProps<"a">) => <a {...props} data-own="" />;
+
 describe("DealsBoard", () => {
   beforeEach(() => {
     window.history.replaceState(null, "", `/deals-${page++}`);
@@ -104,16 +108,22 @@ describe("DealsBoard", () => {
     expect(column("Agreed").textContent).toContain("No deals");
   });
 
-  it("expects amount times chance to the cent, and opens it as a list", async () => {
+  it("expects amount times chance to the cent, and opens it as a list", () => {
     draw({ deals: [deal("1", "Alpha", { amount: 10.1, chance: 0.33 }), ...some.slice(2)] });
     // 3.333 is 3.33, and 30 × 40 % is 12.
-    fireEvent.click(screen.getByRole("button", { name: "Expected €15.33" }));
-    await passTime(100);
-    expect(screen.getByRole("dialog").textContent).toContain("€10.10 × 33% = €3.33");
-    expect(screen.getByRole("dialog").textContent).toContain("€30 × 40% = €12");
+    const sum = screen.getByRole("button", { name: "Expected €15.33" });
+    expect(sum.getAttribute("aria-expanded")).toBe("false");
+    fireEvent.click(sum);
+    expect(sum.getAttribute("aria-expanded")).toBe("true");
+    const list = document.getElementById(sum.getAttribute("aria-controls") ?? "");
+    expect(list?.hidden).toBe(false);
+    expect(list?.textContent).toContain("€10.10 × 33% = €3.33");
+    expect(list?.textContent).toContain("€30 × 40% = €12");
+    fireEvent.click(sum);
+    expect(list?.hidden).toBe(true);
   });
 
-  it("converts other currencies with the rate's day, and keeps apart what has no rate", async () => {
+  it("converts other currencies with the rate's day, and keeps apart what has no rate", () => {
     draw({
       deals: [
         deal("1", "Alpha", { amount: 100, currency: "USD" }),
@@ -123,9 +133,9 @@ describe("DealsBoard", () => {
     });
     expect(column("First talk").textContent).toContain("€90");
     expect(column("First talk").textContent).toContain("+ £50 not converted");
-    fireEvent.click(screen.getByRole("button", { name: /^Expected €9 / }));
-    await passTime(100);
-    const text = screen.getByRole("dialog").textContent;
+    const sum = screen.getByRole("button", { name: /^Expected €9 / });
+    fireEvent.click(sum);
+    const text = document.getElementById(sum.getAttribute("aria-controls") ?? "")?.textContent;
     expect(text).toContain("Other currencies with the rate of May 1.");
     expect(text).toContain("+ £50 not converted");
     expect(text).not.toContain("Beta");
@@ -318,6 +328,19 @@ describe("DealsBoard", () => {
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "cafe ost" } });
     expect(companies("First talk")).toEqual(["Café Öst"]);
     expect(screen.getByRole("link", { name: "Café Öst" }).getAttribute("href")).toBe("/deals/1");
+  });
+
+  it("draws a deal's link with the app's own, and none that runs a script", () => {
+    draw({
+      deals: [
+        deal("1", "Alpha", { href: "/1" }),
+        deal("2", "Beta", { href: "java\nscript:alert(1)" }),
+      ],
+      renderLink: ({ href }) => <Own href={href} />,
+    });
+    const links = screen.getAllByRole("link");
+    expect(links.map((link) => link.textContent)).toEqual(["Alpha"]);
+    expect(links[0]?.hasAttribute("data-own")).toBe(true);
   });
 
   it("reads an amount as it is written there, names its currency and shows it at once", async () => {

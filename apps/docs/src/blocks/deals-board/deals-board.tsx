@@ -2,6 +2,7 @@
 
 import { cn } from "cn";
 import {
+  type AddressSearch,
   addressField,
   Button,
   formatMoney,
@@ -13,17 +14,16 @@ import {
   KanbanColumnHeader,
   type KanbanLabels,
   type KanbanMove,
+  Link,
   Menu,
   MenuContent,
   MenuItem,
   MenuTrigger,
   multiplyMoney,
   NativeSelect,
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
   parseDecimal,
   SearchField,
+  safeUrl,
   sumMoney,
   Textarea,
   toWallTime,
@@ -32,13 +32,14 @@ import {
   useNow,
   useStableCallback,
 } from "glowyx-ui";
-import { BellOffIcon, EllipsisIcon } from "lucide-react";
+import { BellOffIcon, ChevronDownIcon, EllipsisIcon } from "lucide-react";
 import {
   type ComponentPropsWithoutRef,
   type FocusEvent,
   type FormEvent,
   forwardRef,
   type KeyboardEvent,
+  type ReactElement,
   type ReactNode,
   useEffect,
   useId,
@@ -83,6 +84,12 @@ export interface DealsBoardProps extends Omit<ComponentPropsWithoutRef<"section"
   actions?: DealActions | undefined;
   /** Stands before the names in the address. Default `""`. */
   prefix?: string | undefined;
+  /** The query of the page's address as your server has it: the page's `searchParams`. */
+  address?: AddressSearch | undefined;
+  /** Writes the address in place of `window.history`, for a router that keeps a state of its own. */
+  navigate?: ((search: string, history: "replace" | "push") => void) | undefined;
+  /** Draws the links with your router's own: `({ href }) => <NextLink href={href} />`. */
+  renderLink?: ((link: { href: string }) => ReactElement) | undefined;
   now?: string | number | Date | undefined;
   timeZone?: string | undefined;
   /** The level of the title. Default 2. */
@@ -143,6 +150,9 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
     rates: ownRates,
     actions,
     prefix,
+    address,
+    navigate,
+    renderLink,
     now: ownNow,
     timeZone = ourTimeZone,
     headingLevel = 2,
@@ -219,7 +229,7 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
 
   const [asked, setAsked] = useAddressState(
     { q: addressField.text(""), owner: addressField.text("") },
-    { prefix },
+    { prefix, initial: address, navigate },
   );
   const owners = [...new Set(deals.map((deal) => deal.owner))].sort(
     new Intl.Collator(locale).compare,
@@ -282,6 +292,8 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
     ),
   );
   const all = sumsOf(open);
+
+  const [isExplained, setExplained] = useState(false);
 
   // ---- Moving.
 
@@ -462,6 +474,18 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
     // says nothing here.
     if (document.activeElement !== event.target) focused.current = null;
   };
+  const nameView = ({ id: of, company, href }: Deal) => {
+    // The address comes with the data: one that runs a script is no link.
+    const to = safeUrl(href)?.href;
+    const name = <bdi data-deal={of}>{company}</bdi>;
+    return to ? (
+      <Link href={to} variant="quiet" tone="default" render={renderLink?.({ href: to })}>
+        {name}
+      </Link>
+    ) : (
+      name
+    );
+  };
   const titleId = `${id}title`;
 
   return (
@@ -484,43 +508,55 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
         <Heading id={titleId} className="font-semibold text-xl">
           {title}
         </Heading>
-        <Popover>
-          <PopoverTrigger
-            suppressHydrationWarning
-            render={<Button variant="outline" className="h-auto whitespace-normal" />}
-          >
-            <span>
-              {labels.expected(expected)}
-              {all.missing > 0 && (
-                <>
-                  {" "}
-                  <span className="block font-normal text-xs">
-                    {labels.without(all.missing, written.format(all.missing))}
+        <Button
+          suppressHydrationWarning
+          variant="outline"
+          className="h-auto min-h-10 whitespace-normal py-1.5"
+          aria-expanded={isExplained}
+          aria-controls={`${id}expected`}
+          onClick={() => setExplained(!isExplained)}
+        >
+          <span>
+            {labels.expected(expected)}
+            {all.missing > 0 && (
+              <>
+                {" "}
+                <span className="block font-normal text-xs">
+                  {labels.without(all.missing, written.format(all.missing))}
+                </span>
+              </>
+            )}
+          </span>
+          <ChevronDownIcon
+            aria-hidden="true"
+            className={cn("size-4 shrink-0", isExplained && "rotate-180")}
+          />
+        </Button>
+      </div>
+      <div
+        id={`${id}expected`}
+        hidden={!isExplained}
+        className="rounded-lg border border-border bg-card p-4 text-card-foreground text-sm tabular-nums"
+      >
+        {isExplained && (
+          <div className="flex min-w-0 flex-col gap-2">
+            <p className="font-medium">{labels.expectedTitle}</p>
+            <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(16rem,100%),1fr))] gap-2">
+              {expectedLines.map(({ deal, value, weighted }) => (
+                <li key={deal.id}>
+                  <bdi className="font-medium">{deal.company}</bdi>
+                  <span className="block">
+                    {labels.line(money(value), percent.format(chanceOf(deal)), money(weighted))}
                   </span>
-                </>
-              )}
-            </span>
-          </PopoverTrigger>
-          <PopoverContent aria-label={labels.expectedTitle}>
-            <div className="flex min-w-0 flex-col gap-2 text-sm tabular-nums wrap-anywhere">
-              <p className="font-medium">{labels.expectedTitle}</p>
-              <ul className="flex max-h-64 flex-col gap-2 overflow-y-auto">
-                {expectedLines.map(({ deal, value, weighted }) => (
-                  <li key={deal.id}>
-                    <bdi className="font-medium">{deal.company}</bdi>
-                    <span className="block">
-                      {labels.line(money(value), percent.format(chanceOf(deal)), money(weighted))}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              {all.converted && rates && <p>{labels.converted(sayDay(rates.day))}</p>}
-              {all.apart.map((line) => (
-                <p key={line}>{line}</p>
+                </li>
               ))}
-            </div>
-          </PopoverContent>
-        </Popover>
+            </ul>
+            {all.converted && rates && <p>{labels.converted(sayDay(rates.day))}</p>}
+            {all.apart.map((line) => (
+              <p key={line}>{line}</p>
+            ))}
+          </div>
+        )}
       </div>
       <div className="flex min-w-0 flex-wrap items-center gap-2">
         <SearchField
@@ -624,12 +660,7 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
                   );
                   const isAsking = change?.phase === "asking";
                   return (
-                    <KanbanCard
-                      key={deal.id}
-                      value={deal.id}
-                      href={deal.href}
-                      title={<bdi data-deal={deal.id}>{deal.company}</bdi>}
-                    >
+                    <KanbanCard key={deal.id} value={deal.id} title={nameView(deal)}>
                       {/* The menu and the question are drawn inside the card, under its title. */}
                       <div data-card={deal.id} className="flex min-w-0 flex-col gap-1.5 text-sm">
                         <p suppressHydrationWarning className="tabular-nums">

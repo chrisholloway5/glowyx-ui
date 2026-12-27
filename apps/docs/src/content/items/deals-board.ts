@@ -36,6 +36,14 @@ export default {
     {
       text: "Deals stand in each column by the day of their next step, so there is no order by hand. The search and the owner stand in the address.",
     },
+    {
+      text: "With a router of your own, pass `renderLink` for the links and `navigate` for what stands in the address, from a client component of yours. Hand the page's `searchParams` on as `address`, and the server draws what was asked for.",
+      code: `<DealsBoard
+  renderLink={({ href }) => <NextLink href={href} />}
+  navigate={(search) => router.replace(pathname + search, { scroll: false })}
+  address={address}
+/>`,
+    },
   ],
   keyboard: [
     { keys: "Alt + ← →", action: "On a card's handle: moves the deal to the stage beside it." },

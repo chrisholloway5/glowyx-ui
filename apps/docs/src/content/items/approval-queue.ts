@@ -37,6 +37,17 @@ export default {
     {
       text: "Single keys are off by default, as they get in the way of screen readers and of dictation. Switch them on with `keys`, and say on your page what they do.",
     },
+    {
+      text: "The open one stands in the address, so that a link leads to it. A thing with an `href` has a link to its own page.",
+    },
+    {
+      text: "With a router of your own, pass `renderLink` for the links and `navigate` for what stands in the address, from a client component of yours. Hand the page's `searchParams` on as `address`, and the server draws what was asked for.",
+      code: `<ApprovalQueue
+  renderLink={({ href }) => <NextLink href={href} />}
+  navigate={(search) => router.replace(pathname + search, { scroll: false })}
+  address={address}
+/>`,
+    },
   ],
   keyboard: [
     { keys: "A", action: "With `keys`: approves the open one. Never while you write in a field." },

@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import type { ComponentProps } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { passTime } from "../../../../../packages/ui/test/pass-time";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
@@ -84,6 +85,9 @@ const checked = (name: string) =>
     .getAllByRole<HTMLInputElement>(name === "Phones" ? "checkbox" : "radio")
     .map((one) => one.checked);
 const said = () => document.querySelector("section > [data-slot=announcer]")?.textContent;
+
+/** The link of an app's own router. */
+const Own = (props: ComponentProps<"a">) => <a {...props} data-own="" />;
 
 describe("MergeDuplicates", () => {
   beforeEach(() => vi.useFakeTimers());
@@ -438,6 +442,17 @@ describe("MergeDuplicates", () => {
       keep: "E",
       records: [{ id: "E" }, { id: "F" }],
     });
+  });
+
+  it("leads to the page of each record, by the app's own link", () => {
+    const one = (id: string, href: string) => ({ ...record(id, "2024-01-01", { name: id }), href });
+    draw({
+      pairs: [pair("p1", [one("A", "/a"), one("B", "java\nscript:alert(1)")])],
+      renderLink: ({ href }) => <Own href={href} />,
+    });
+    const links = screen.getAllByRole("link");
+    expect(links.map((link) => link.getAttribute("href"))).toEqual(["/a"]);
+    expect(links[0]?.hasAttribute("data-own")).toBe(true);
   });
 
   it("has no buttons to leave one out of two", () => {

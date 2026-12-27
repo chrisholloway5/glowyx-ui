@@ -31,7 +31,7 @@ export default {
       text: "When a pair changes or is settled by somebody else, pass your new `pairs`. The page says so, and the choice begins anew. A pair that holds a record which has just gone into another one waits for your new list.",
     },
     {
-      text: "Of three records one can be left out. `Later` puts a pair at the end.",
+      text: "A record with an `href` has a link to its own page; `renderLink` draws it with your router's. Of three records one can be left out. `Later` puts a pair at the end.",
     },
   ],
   accessibility:

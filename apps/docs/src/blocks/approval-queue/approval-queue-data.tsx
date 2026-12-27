@@ -25,6 +25,8 @@ export interface ApprovalDetails {
 export interface ApprovalItem extends ApprovalDetails {
   id: string;
   title: string;
+  /** Its own page. */
+  href?: string | undefined;
   /** Who asks. */
   by: string;
   /** When it was asked: an ISO time with its zone. */
@@ -206,6 +208,7 @@ export const labels = {
   loadFailed: "The details couldn’t be loaded.",
   retry: "Try again",
   stillLoading: "Wait for the details before you decide.",
+  whole: "Open its page",
   loadFirst: "Load the details before you decide.",
   empty: "Nothing waits for you",
   emptyText: "New requests show up here.",

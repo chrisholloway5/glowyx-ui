@@ -10,6 +10,8 @@ import {
   InlineEdit,
   type InlineEditLabels,
   isPlainDate,
+  Link,
+  safeUrl,
   useAnnounce,
   useStableCallback,
 } from "glowyx-ui";
@@ -18,6 +20,7 @@ import {
   type FocusEvent,
   forwardRef,
   type MouseEvent,
+  type ReactElement,
   type ReactNode,
   useEffect,
   useId,
@@ -56,6 +59,8 @@ export interface MergeDuplicatesProps extends Omit<ComponentPropsWithoutRef<"sec
   headingLevel?: 1 | 2 | 3 | undefined;
   labels?: Partial<typeof ourLabels> | undefined;
   editLabels?: Partial<InlineEditLabels> | undefined;
+  /** Draws the links with your router's own: `({ href }) => <NextLink href={href} />`. */
+  renderLink?: ((link: { href: string }) => ReactElement) | undefined;
   timeZone?: string | undefined;
   locale?: string | undefined;
 }
@@ -202,6 +207,7 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
       headingLevel = 2,
       labels: ownLabels,
       editLabels = ourEditLabels,
+      renderLink,
       timeZone = ourTimeZone,
       locale = ourLocale,
       className,
@@ -491,6 +497,18 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
       }
     };
 
+    const nameView = ({ label, href }: DoubleRecord) => {
+      // The address comes with the data: one that runs a script is no link.
+      const to = safeUrl(href)?.href;
+      const name = <bdi>{label}</bdi>;
+      return to ? (
+        <Link href={to} render={renderLink?.({ href: to })}>
+          {name}
+        </Link>
+      ) : (
+        name
+      );
+    };
     const show = (field: DoubleField, value: unknown, other?: unknown) => {
       if (isEmpty(value)) return <span className="text-muted-foreground">{labels.empty}</span>;
       if (field.render) return field.render(value);
@@ -622,7 +640,7 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
             <ul className="grid grid-cols-[minmax(0,1fr)] gap-2 text-muted-foreground text-sm @xl:grid-cols-[repeat(auto-fit,minmax(10rem,1fr))]">
               {everyone.map((record) => (
                 <li key={record.id} className="min-w-0">
-                  <bdi className="font-medium text-foreground">{record.label}</bdi>
+                  <span className="font-medium text-foreground">{nameView(record)}</span>
                   <span className="block" suppressHydrationWarning>
                     {labels.made(madeOn(record))}
                   </span>

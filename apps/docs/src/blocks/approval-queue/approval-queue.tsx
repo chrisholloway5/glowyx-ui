@@ -2,6 +2,7 @@
 
 import { cn } from "cn";
 import {
+  type AddressSearch,
   Alert,
   AlertDescription,
   addressField,
@@ -18,7 +19,9 @@ import {
   type FileItemLabels,
   formatMoney,
   isEditable,
+  Link,
   matchesHotkey,
+  safeUrl,
   sumMoney,
   toWallTime,
   useAddressState,
@@ -33,6 +36,7 @@ import {
   forwardRef,
   type KeyboardEvent,
   type MouseEvent,
+  type ReactElement,
   type ReactNode,
   useEffect,
   useId,
@@ -84,6 +88,12 @@ export interface ApprovalQueueProps
   keys?: boolean | undefined;
   /** Stands before the name in the address. Default `""`. */
   prefix?: string | undefined;
+  /** The query of the page's address as your server has it: the page's `searchParams`. */
+  address?: AddressSearch | undefined;
+  /** Writes the address in place of `window.history`, for a router that keeps a state of its own. */
+  navigate?: ((search: string, history: "replace" | "push") => void) | undefined;
+  /** Draws the links with your router's own: `({ href }) => <NextLink href={href} />`. */
+  renderLink?: ((link: { href: string }) => ReactElement) | undefined;
   now?: string | number | Date | undefined;
   currency?: string | undefined;
   timeZone?: string | undefined;
@@ -134,6 +144,9 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
     undoFor = 5_000,
     keys = false,
     prefix,
+    address: given,
+    navigate,
+    renderLink,
     now: ownNow,
     currency = ourCurrency,
     timeZone = ourTimeZone,
@@ -207,7 +220,7 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
 
   const [address, setAddress] = useAddressState(
     { open: addressField.text(defaultValue) },
-    { prefix },
+    { prefix, initial: given, navigate },
   );
   const wanted = value ?? address.open;
   /** The one that was drawn, and where it stood: what takes its place when it has gone. */
@@ -440,6 +453,9 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
   };
   const eligible = queue.filter((item) => brokenIn(item, detailsOf(item), !!load) === 0);
   const picked = eligible.filter((item) => selected.includes(keyOf(item)));
+
+  // The address comes with the data: one that runs a script is no link.
+  const page = safeUrl(current?.href)?.href;
 
   // ---- Presses and keys.
 
@@ -690,6 +706,13 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
                 <p suppressHydrationWarning className="text-muted-foreground text-sm">
                   <bdi>{labels.asked(current.by)}</bdi> · {labels.askedAt(dated(current))}
                 </p>
+                {page && (
+                  <p className="text-sm">
+                    <Link href={page} render={renderLink?.({ href: page })}>
+                      {labels.whole}
+                    </Link>
+                  </p>
+                )}
               </div>
               {isBack && (
                 // It has been said when it came back.
