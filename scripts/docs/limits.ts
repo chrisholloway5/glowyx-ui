@@ -430,6 +430,10 @@ export const exceptions: Readonly<
     gz: 104 * kB,
     why: "Two of its examples draw the coasts of the whole earth, 30 kB each.",
   },
+  "/docs/components/usual-range-chart/": {
+    gz: 140 * kB,
+    why: "Three charts of a whole year: each of 365 days stands in up to five curves and in a row of the table for screen readers. Numbers that differ hardly shrink.",
+  },
 };
 
 /** What is fetched later, gzipped: each file, or all of them together. */
