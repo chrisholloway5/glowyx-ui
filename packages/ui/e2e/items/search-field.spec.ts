@@ -47,3 +47,20 @@ test("Escape clears first, and closes the dialog around it only then", async ({ 
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
+
+test("what is typed before the page wakes up stays, and is looked for", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await openPage(page);
+  const field = page.getByRole("searchbox", { name: "Late" });
+  await field.pressSequentially("teapot");
+  // Without a press, which would take the focus and the place in the text.
+  await page
+    .getByRole("button", { name: "Wake up" })
+    .evaluate((button: HTMLButtonElement) => button.click());
+  await expect(page.locator("output")).toHaveText("teapot");
+  await expect(field).toBeFocused();
+  await page.keyboard.type("s");
+  await expect(field).toHaveValue("teapots");
+  await expect(page.locator("output")).toHaveText("teapots");
+});

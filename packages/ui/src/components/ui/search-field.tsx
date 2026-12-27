@@ -150,6 +150,19 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(functi
     if (!text.trim()) searchNow(text);
     else if (delay > 0) searchLater();
   };
+  const hydrated = useHydrated();
+  // What people typed into a server's page before it woke up. React doesn't know of it, and would put
+  // back the text at the start with the next thing that changes here.
+  const isTaken = useRef(false);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: only as it wakes up
+  useEffect(() => {
+    const typed = input.current?.value ?? value;
+    if (hydrated || typed === value) return;
+    // React's strict mode runs this twice.
+    if (!isTaken.current) change(typed, { reason: "input-change", event: new Event("input") });
+    isTaken.current = true;
+    searchAfter(typed);
+  }, []);
   const clear = (reason: "clear-press" | "escape-key", event: Event) => {
     change("", { reason, event });
     searchNow("");
@@ -174,7 +187,6 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(functi
     { inDialogs: true },
   );
   // A server can't know whose keyboard it is.
-  const hydrated = useHydrated();
   const apple = hydrated && isApple();
 
   const { announce, region } = useAnnounce({ delay: Math.max(PAUSE, delay + 200) });

@@ -1,5 +1,17 @@
 import { Dialog, DialogContent, DialogTitle, DialogTrigger, SearchField } from "glowyx-ui";
-import { createRoot } from "react-dom/client";
+import { useState } from "react";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
+
+function Late() {
+  const [found, setFound] = useState("nothing yet");
+  return (
+    <>
+      <SearchField aria-label="Late" delay={200} onSearch={setFound} />
+      <output>{found}</output>
+    </>
+  );
+}
 
 createRoot(document.getElementById("root") as HTMLElement).render(
   <main style={{ display: "grid", gap: 20, justifyItems: "start", padding: 20 }}>
@@ -21,3 +33,11 @@ createRoot(document.getElementById("root") as HTMLElement).render(
     </Dialog>
   </main>,
 );
+
+/** As a server sends it, before the page's script. A press on "Wake up" brings that. */
+const late = document.createElement("div");
+late.innerHTML = renderToString(<Late />);
+const wake = document.createElement("button");
+wake.textContent = "Wake up";
+wake.onclick = () => hydrateRoot(late, <Late />);
+document.body.append(late, wake);
