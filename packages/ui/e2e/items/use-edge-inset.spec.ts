@@ -314,3 +314,74 @@ test("typing brings back a field that isn't in its place", { tag: "@engines" }, 
   await page.keyboard.press("a");
   await expect.poll(() => gap(inPage)).toBeGreaterThanOrEqual(least);
 });
+
+/** The name of what has the focus. */
+const focused = (page: Page) =>
+  page.evaluate(() => document.activeElement?.getAttribute("aria-label") ?? null);
+
+for (const scene of [
+  "TypeInNavbar",
+  "TypeInBars",
+  "TypeInShell",
+  "TypeInBanner",
+  "TypeInSticky",
+  "TypeInSitePage",
+  "TypeInScreen",
+]) {
+  test(`Tab goes into the fields of a bar without moving the page, ${scene}`, {
+    tag: "@engines",
+  }, async ({ page }) => {
+    await page.setViewportSize({ width: 900, height: 640 });
+    await open(page, scene);
+    const scroller = scene === "TypeInScreen" ? "[data-slot=app-screen-body]" : "html";
+    const at = () => page.locator(scroller).evaluate((el) => Math.round(el.scrollTop));
+    const fields = page.getByRole("textbox").and(page.locator(":not([aria-label='In the page'])"));
+    const count = await fields.count();
+    expect(count).toBeGreaterThan(0);
+    for (let i = 0; i < count; i += 1) {
+      const field = fields.nth(i);
+      await rest(page, 600, scroller);
+      // From a button right before it, and back from one right after it.
+      for (const [where, key] of [
+        ["beforebegin", "Tab"],
+        ["afterend", "Shift+Tab"],
+      ] as const) {
+        const button = await field.evaluateHandle((el, side) => {
+          const made = document.createElement("button");
+          el.insertAdjacentElement(side, made);
+          made.focus({ preventScroll: true });
+          return made;
+        }, where);
+        expect(await at()).toBe(600);
+        await page.keyboard.press(key);
+        await expect(field).toBeFocused();
+        // A smooth page would only be on its way.
+        await page.waitForTimeout(250);
+        expect(await at(), `${key} to field ${i + 1}`).toBe(600);
+        await button.evaluate((el) => el.remove());
+      }
+    }
+  });
+}
+
+test("Tab from a field in a bar to one in the page shows that one below the bar", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await page.setViewportSize({ width: 900, height: 640 });
+  await open(page, "SearchInBar");
+  const bottom = async () =>
+    Math.max(
+      (await box(page.getByRole("banner"))).bottom,
+      (await box(page.locator("[data-slot=sticky-bar]"))).bottom,
+    );
+  await rest(page, 300);
+  await press(page, page.getByLabel("Field"));
+  // Right after a letter, when the page may still be held.
+  await page.keyboard.press("a");
+  // The one in the page is out of sight above, so that the browser brings it to the bar's edge.
+  await page.evaluate(() => scrollTo({ top: 1100, behavior: "instant" }));
+  await page.keyboard.press("Tab");
+  await expect.poll(() => focused(page)).toBe("In the page");
+  const inPage = page.getByLabel("In the page");
+  await expect.poll(async () => (await box(inPage)).y - (await bottom())).toBeGreaterThanOrEqual(0);
+});
