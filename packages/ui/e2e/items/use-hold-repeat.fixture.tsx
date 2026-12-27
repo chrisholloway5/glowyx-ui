@@ -3,9 +3,21 @@ import { useHoldRepeat } from "glowyx-ui";
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 
+declare global {
+  interface Window {
+    /** How often it has run. What is drawn comes a moment later. */
+    runs: number;
+  }
+}
+window.runs = 0;
+
 function Page() {
   const [count, setCount] = useState(0);
-  const more = useHoldRepeat(() => setCount((now) => now + 1), { delay: 200, every: 40 });
+  const run = () => {
+    window.runs += 1;
+    setCount(window.runs);
+  };
+  const more = useHoldRepeat(run, { delay: 200, every: 40 });
   return (
     <main>
       <input aria-label="Name" />

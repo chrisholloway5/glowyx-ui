@@ -8446,6 +8446,7 @@ export {
   type UseAutoAdvanceReturn,
   useAutoAdvance,
 } from "./hooks/use-auto-advance.js";
+export { type UseBackToCloseOptions, useBackToClose } from "./hooks/use-back-to-close.js";
 export {
   type BoxSelectRect,
   type UseBoxSelectOptions,
@@ -8599,6 +8600,7 @@ export {
   type UseDragOrderReturn,
   useDragOrder,
 } from "./hooks/use-drag-order.js";
+export { type UseDragScrollOptions, useDragScroll } from "./hooks/use-drag-scroll.js";
 export { type UseEdgeInsetOptions, useEdgeInset } from "./hooks/use-edge-inset.js";
 export { type UseElapsedOptions, useElapsed } from "./hooks/use-elapsed.js";
 export {
@@ -8703,6 +8705,11 @@ export {
 } from "./hooks/use-grid-rows.js";
 export { type UseHashOptions, useHash } from "./hooks/use-hash.js";
 export { type UseHeldKeyOptions, useHeldKey } from "./hooks/use-held-key.js";
+export {
+  type UseHoldRepeatOptions,
+  type UseHoldRepeatReturn,
+  useHoldRepeat,
+} from "./hooks/use-hold-repeat.js";
 export { type UseHotkeyOptions, useHotkey } from "./hooks/use-hotkey.js";
 export { type UseHoverOptions, useHover } from "./hooks/use-hover.js";
 export { useHydrated } from "./hooks/use-hydrated.js";
@@ -8745,6 +8752,12 @@ export {
   type UseKeyboardInsetOptions,
   useKeyboardInset,
 } from "./hooks/use-keyboard-inset.js";
+export {
+  type KeyframesResult,
+  type UseKeyframesOptions,
+  type UseKeyframesReturn,
+  useKeyframes,
+} from "./hooks/use-keyframes.js";
 export { type UseLayoutMotionOptions, useLayoutMotion } from "./hooks/use-layout-motion.js";
 export {
   type LeaveRouter,
@@ -8875,6 +8888,11 @@ export {
   usePictureInPicture,
 } from "./hooks/use-picture-in-picture.js";
 export {
+  type UsePlayInViewOptions,
+  type UsePlayInViewReturn,
+  usePlayInView,
+} from "./hooks/use-play-in-view.js";
+export {
   type PointerDragEnd,
   type PointerDragPoint,
   type UsePointerDragOptions,
@@ -8897,6 +8915,12 @@ export {
 } from "./hooks/use-preload.js";
 export { type UsePreviousOptions, usePrevious } from "./hooks/use-previous.js";
 export { type UsePrintOptions, type UsePrintReturn, usePrint } from "./hooks/use-print.js";
+export {
+  type PushMessagesStatus,
+  type UsePushMessagesOptions,
+  type UsePushMessagesReturn,
+  usePushMessages,
+} from "./hooks/use-push-messages.js";
 export {
   type RecordPanelChangeDetails,
   type RecordPanelModel,
@@ -8963,6 +8987,7 @@ export {
   type UseScrollStateReturn,
   useScrollState,
 } from "./hooks/use-scroll-state.js";
+export { type UseScrollSyncOptions, useScrollSync } from "./hooks/use-scroll-sync.js";
 export {
   type SearchHit,
   type UseSearchListOptions,
@@ -9024,6 +9049,7 @@ export {
   type UseStickToBottomReturn,
   useStickToBottom,
 } from "./hooks/use-stick-to-bottom.js";
+export { type StuckEdge, type UseStuckOptions, useStuck } from "./hooks/use-stuck.js";
 export {
   type RectTarget,
   type TargetRect,

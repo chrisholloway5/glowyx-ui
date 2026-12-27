@@ -24,7 +24,7 @@
 [![7,085 icons](https://img.shields.io/badge/icons-7%2C085-7c3aed)](https://glowyx-ui.com/docs/icons/)
 [![38 animated icons](https://img.shields.io/badge/animated%20icons-38-7c3aed)](https://glowyx-ui.com/docs/categories/icons/)
 [![532 fonts](https://img.shields.io/badge/fonts-532-7c3aed)](https://glowyx-ui.com/docs/fonts/)
-[![151 hooks](https://img.shields.io/badge/hooks-151-7c3aed)](https://glowyx-ui.com/docs/hooks/)
+[![159 hooks](https://img.shields.io/badge/hooks-159-7c3aed)](https://glowyx-ui.com/docs/hooks/)
 
 <!-- /sync:badges -->
 
@@ -71,7 +71,7 @@
 
 </div>
 
-Glowyx UI is a free React library of <!-- sync:components -->722 components<!-- /sync:components -->: buttons, form controls, date pickers, dialogs, menus, tables, charts, animated effects, and pieces for chats and shops. There are also <!-- sync:icons -->7,085 icons<!-- /sync:icons -->, <!-- sync:hooks -->151 hooks<!-- /sync:hooks --> and <!-- sync:fonts -->532 fonts<!-- /sync:fonts -->. Install it as a package, like MUI, or copy a component's source into your project, like shadcn/ui. Both come from the same files, and the package works with or without Tailwind CSS.
+Glowyx UI is a free React library of <!-- sync:components -->722 components<!-- /sync:components -->: buttons, form controls, date pickers, dialogs, menus, tables, charts, animated effects, and pieces for chats and shops. There are also <!-- sync:icons -->7,085 icons<!-- /sync:icons -->, <!-- sync:hooks -->159 hooks<!-- /sync:hooks --> and <!-- sync:fonts -->532 fonts<!-- /sync:fonts -->. Install it as a package, like MUI, or copy a component's source into your project, like shadcn/ui. Both come from the same files, and the package works with or without Tailwind CSS.
 
 ```bash
 npm install glowyx-ui
@@ -114,7 +114,7 @@ Counted in every variant, size and state you can ask for with props, the library
 | [Themes&nbsp;and&nbsp;styles&nbsp;(20)](https://glowyx-ui.com/docs/themes/) | [Glowyx theme](https://glowyx-ui.com/docs/themes/theme/), [Brand colour presets](https://glowyx-ui.com/docs/themes/preset-brand/), [Density presets](https://glowyx-ui.com/docs/themes/preset-density/), [Corner presets](https://glowyx-ui.com/docs/themes/preset-radius/), [More contrast mode](https://glowyx-ui.com/docs/themes/mode-contrast/), [Gradients](https://glowyx-ui.com/docs/themes/effect-gradients/), [Shadows](https://glowyx-ui.com/docs/themes/effect-shadows/), [Frosted surfaces](https://glowyx-ui.com/docs/themes/effect-glass/) |
 | [Typography&nbsp;(24)](https://glowyx-ui.com/docs/categories/typography/) | [Link](https://glowyx-ui.com/docs/components/link/), [List](https://glowyx-ui.com/docs/components/list/), [Truncate](https://glowyx-ui.com/docs/components/truncate/), [Fit Text](https://glowyx-ui.com/docs/components/fit-text/), [Drop Cap](https://glowyx-ui.com/docs/components/drop-cap/), [Pull Quote](https://glowyx-ui.com/docs/components/pull-quote/), [Sidenote](https://glowyx-ui.com/docs/components/sidenote/), [Search Highlight](https://glowyx-ui.com/docs/components/search-highlight/) |
 | [Fonts&nbsp;and&nbsp;pairings&nbsp;(586)](https://glowyx-ui.com/docs/fonts/) | [Inter](https://glowyx-ui.com/docs/fonts/font-inter/), [Geist](https://glowyx-ui.com/docs/fonts/font-geist/), [Playfair Display](https://glowyx-ui.com/docs/fonts/font-playfair-display/), [JetBrains Mono](https://glowyx-ui.com/docs/fonts/font-jetbrains-mono/), [Atkinson Hyperlegible Next](https://glowyx-ui.com/docs/fonts/font-atkinson-hyperlegible-next/), [Noto Sans Arabic](https://glowyx-ui.com/docs/fonts/font-noto-sans-arabic/), [Noto Sans JP](https://glowyx-ui.com/docs/fonts/font-noto-sans-jp/), [Editorial Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-editorial/) |
-| [Hooks&nbsp;(151)](https://glowyx-ui.com/docs/hooks/) | [useCopy](https://glowyx-ui.com/docs/hooks/use-copy/), [useHotkey](https://glowyx-ui.com/docs/hooks/use-hotkey/), [useMediaQuery](https://glowyx-ui.com/docs/hooks/use-media-query/), [useInView](https://glowyx-ui.com/docs/hooks/use-in-view/), [useUndo](https://glowyx-ui.com/docs/hooks/use-undo/), [useScrollLock](https://glowyx-ui.com/docs/hooks/use-scroll-lock/), [useDataTable](https://glowyx-ui.com/docs/hooks/use-data-table/), [useVirtualRows](https://glowyx-ui.com/docs/hooks/use-virtual-rows/) |
+| [Hooks&nbsp;(159)](https://glowyx-ui.com/docs/hooks/) | [useCopy](https://glowyx-ui.com/docs/hooks/use-copy/), [useHotkey](https://glowyx-ui.com/docs/hooks/use-hotkey/), [useMediaQuery](https://glowyx-ui.com/docs/hooks/use-media-query/), [useInView](https://glowyx-ui.com/docs/hooks/use-in-view/), [useUndo](https://glowyx-ui.com/docs/hooks/use-undo/), [useScrollLock](https://glowyx-ui.com/docs/hooks/use-scroll-lock/), [useDataTable](https://glowyx-ui.com/docs/hooks/use-data-table/), [useVirtualRows](https://glowyx-ui.com/docs/hooks/use-virtual-rows/) |
 
 <!-- /sync:groups -->
 

@@ -3588,6 +3588,10 @@
       "types": "./dist/hooks/use-auto-advance.d.ts",
       "default": "./dist/hooks/use-auto-advance.js"
     },
+    "./use-back-to-close": {
+      "types": "./dist/hooks/use-back-to-close.d.ts",
+      "default": "./dist/hooks/use-back-to-close.js"
+    },
     "./use-box-select": {
       "types": "./dist/hooks/use-box-select.d.ts",
       "default": "./dist/hooks/use-box-select.js"
@@ -3696,6 +3700,10 @@
       "types": "./dist/hooks/use-drag-order.d.ts",
       "default": "./dist/hooks/use-drag-order.js"
     },
+    "./use-drag-scroll": {
+      "types": "./dist/hooks/use-drag-scroll.d.ts",
+      "default": "./dist/hooks/use-drag-scroll.js"
+    },
     "./use-edge-inset": {
       "types": "./dist/hooks/use-edge-inset.d.ts",
       "default": "./dist/hooks/use-edge-inset.js"
@@ -3796,6 +3804,10 @@
       "types": "./dist/hooks/use-held-key.d.ts",
       "default": "./dist/hooks/use-held-key.js"
     },
+    "./use-hold-repeat": {
+      "types": "./dist/hooks/use-hold-repeat.d.ts",
+      "default": "./dist/hooks/use-hold-repeat.js"
+    },
     "./use-hotkey": {
       "types": "./dist/hooks/use-hotkey.d.ts",
       "default": "./dist/hooks/use-hotkey.js"
@@ -3855,6 +3867,10 @@
     "./use-keyboard-inset": {
       "types": "./dist/hooks/use-keyboard-inset.d.ts",
       "default": "./dist/hooks/use-keyboard-inset.js"
+    },
+    "./use-keyframes": {
+      "types": "./dist/hooks/use-keyframes.d.ts",
+      "default": "./dist/hooks/use-keyframes.js"
     },
     "./use-layout-motion": {
       "types": "./dist/hooks/use-layout-motion.d.ts",
@@ -3956,6 +3972,10 @@
       "types": "./dist/hooks/use-picture-in-picture.d.ts",
       "default": "./dist/hooks/use-picture-in-picture.js"
     },
+    "./use-play-in-view": {
+      "types": "./dist/hooks/use-play-in-view.d.ts",
+      "default": "./dist/hooks/use-play-in-view.js"
+    },
     "./use-pointer-drag": {
       "types": "./dist/hooks/use-pointer-drag.d.ts",
       "default": "./dist/hooks/use-pointer-drag.js"
@@ -3975,6 +3995,10 @@
     "./use-print": {
       "types": "./dist/hooks/use-print.d.ts",
       "default": "./dist/hooks/use-print.js"
+    },
+    "./use-push-messages": {
+      "types": "./dist/hooks/use-push-messages.d.ts",
+      "default": "./dist/hooks/use-push-messages.js"
     },
     "./use-record-panel": {
       "types": "./dist/hooks/use-record-panel.d.ts",
@@ -4040,6 +4064,10 @@
       "types": "./dist/hooks/use-scroll-state.d.ts",
       "default": "./dist/hooks/use-scroll-state.js"
     },
+    "./use-scroll-sync": {
+      "types": "./dist/hooks/use-scroll-sync.d.ts",
+      "default": "./dist/hooks/use-scroll-sync.js"
+    },
     "./use-search-list": {
       "types": "./dist/hooks/use-search-list.d.ts",
       "default": "./dist/hooks/use-search-list.js"
@@ -4103,6 +4131,10 @@
     "./use-stick-to-bottom": {
       "types": "./dist/hooks/use-stick-to-bottom.d.ts",
       "default": "./dist/hooks/use-stick-to-bottom.js"
+    },
+    "./use-stuck": {
+      "types": "./dist/hooks/use-stuck.d.ts",
+      "default": "./dist/hooks/use-stuck.js"
     },
     "./use-target-rect": {
       "types": "./dist/hooks/use-target-rect.d.ts",

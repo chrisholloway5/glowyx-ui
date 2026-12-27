@@ -1221,6 +1221,7 @@ import hierarchyDataItem from "../content/items/hierarchy-data.ts";
 import hierarchyTrailItem from "../content/items/hierarchy-trail.ts";
 import highlightCodeItem from "../content/items/highlight-code.ts";
 import histogramItem from "../content/items/histogram.ts";
+import historyEntryItem from "../content/items/history-entry.ts";
 import holdHiddenInputsItem from "../content/items/hold-hidden-inputs.ts";
 import holdNoticeItem from "../content/items/hold-notice.ts";
 import horizonChartItem from "../content/items/horizon-chart.ts";
@@ -2019,6 +2020,7 @@ import useAsyncOptionsItem from "../content/items/use-async-options.ts";
 import useAttachItem from "../content/items/use-attach.ts";
 import useAudioLevelItem from "../content/items/use-audio-level.ts";
 import useAutoAdvanceItem from "../content/items/use-auto-advance.ts";
+import useBackToCloseItem from "../content/items/use-back-to-close.ts";
 import useBackgroundItem from "../content/items/use-background.ts";
 import useBoxSelectItem from "../content/items/use-box-select.ts";
 import useBreakpointItem from "../content/items/use-breakpoint.ts";
@@ -2054,6 +2056,7 @@ import useDoublePressItem from "../content/items/use-double-press.ts";
 import useDraftItem from "../content/items/use-draft.ts";
 import useDragGestureItem from "../content/items/use-drag-gesture.ts";
 import useDragOrderItem from "../content/items/use-drag-order.ts";
+import useDragScrollItem from "../content/items/use-drag-scroll.ts";
 import useEarlyTextItem from "../content/items/use-early-text.ts";
 import useEdgeInsetItem from "../content/items/use-edge-inset.ts";
 import useElapsedItem from "../content/items/use-elapsed.ts";
@@ -2090,6 +2093,7 @@ import useHashItem from "../content/items/use-hash.ts";
 import useHeatmapPlaceItem from "../content/items/use-heatmap-place.ts";
 import useHeldKeyItem from "../content/items/use-held-key.ts";
 import useHierarchyViewItem from "../content/items/use-hierarchy-view.ts";
+import useHoldRepeatItem from "../content/items/use-hold-repeat.ts";
 import useHotkeyItem from "../content/items/use-hotkey.ts";
 import useHoverItem from "../content/items/use-hover.ts";
 import useHydratedItem from "../content/items/use-hydrated.ts";
@@ -2106,6 +2110,7 @@ import useIsomorphicLayoutEffectItem from "../content/items/use-isomorphic-layou
 import useItemListItem from "../content/items/use-item-list.ts";
 import useJourneyMapPaperItem from "../content/items/use-journey-map-paper.ts";
 import useKeyboardInsetItem from "../content/items/use-keyboard-inset.ts";
+import useKeyframesItem from "../content/items/use-keyframes.ts";
 import useLayoutMotionItem from "../content/items/use-layout-motion.ts";
 import useLeaveGuardItem from "../content/items/use-leave-guard.ts";
 import useLeftTextItem from "../content/items/use-left-text.ts";
@@ -2136,12 +2141,14 @@ import usePartItem from "../content/items/use-part.ts";
 import usePasskeyItem from "../content/items/use-passkey.ts";
 import usePasswordStrengthInputItem from "../content/items/use-password-strength-input.ts";
 import usePictureInPictureItem from "../content/items/use-picture-in-picture.ts";
+import usePlayInViewItem from "../content/items/use-play-in-view.ts";
 import usePointerDragItem from "../content/items/use-pointer-drag.ts";
 import usePointerFollowItem from "../content/items/use-pointer-follow.ts";
 import usePositionItem from "../content/items/use-position.ts";
 import usePreloadItem from "../content/items/use-preload.ts";
 import usePreviousItem from "../content/items/use-previous.ts";
 import usePrintItem from "../content/items/use-print.ts";
+import usePushMessagesItem from "../content/items/use-push-messages.ts";
 import useRateLimitedItem from "../content/items/use-rate-limited.ts";
 import useRecordPanelItem from "../content/items/use-record-panel.ts";
 import useRecordsItem from "../content/items/use-records.ts";
@@ -2164,6 +2171,7 @@ import useScrollProgressItem from "../content/items/use-scroll-progress.ts";
 import useScrollRestoreItem from "../content/items/use-scroll-restore.ts";
 import useScrollSpyItem from "../content/items/use-scroll-spy.ts";
 import useScrollStateItem from "../content/items/use-scroll-state.ts";
+import useScrollSyncItem from "../content/items/use-scroll-sync.ts";
 import useSearchListItem from "../content/items/use-search-list.ts";
 import useSectionPointerItem from "../content/items/use-section-pointer.ts";
 import useSeekSliderItem from "../content/items/use-seek-slider.ts";
@@ -2183,6 +2191,7 @@ import useStepUpItem from "../content/items/use-step-up.ts";
 import useStepsItem from "../content/items/use-steps.ts";
 import useStickToBottomItem from "../content/items/use-stick-to-bottom.ts";
 import useStoreItem from "../content/items/use-store.ts";
+import useStuckItem from "../content/items/use-stuck.ts";
 import useTargetRectItem from "../content/items/use-target-rect.ts";
 import useTextFitItem from "../content/items/use-text-fit.ts";
 import useTextFormatItem from "../content/items/use-text-format.ts";
@@ -3764,6 +3773,7 @@ export const items = listOf(
   useAsyncOptionsItem,
   useAudioLevelItem,
   useAutoAdvanceItem,
+  useBackToCloseItem,
   useBoxSelectItem,
   useBreakpointItem,
   useCaretPlaceItem,
@@ -3789,6 +3799,7 @@ export const items = listOf(
   useDraftItem,
   useDragGestureItem,
   useDragOrderItem,
+  useDragScrollItem,
   useEdgeInsetItem,
   useElapsedItem,
   useElementSizeItem,
@@ -3812,6 +3823,7 @@ export const items = listOf(
   useGridCellsItem,
   useHashItem,
   useHeldKeyItem,
+  useHoldRepeatItem,
   useHotkeyItem,
   useHoverItem,
   useHydratedItem,
@@ -3826,6 +3838,7 @@ export const items = listOf(
   useIsomorphicLayoutEffectItem,
   useItemListItem,
   useKeyboardInsetItem,
+  useKeyframesItem,
   useLayoutMotionItem,
   useLeaveGuardItem,
   useListKeysItem,
@@ -3848,11 +3861,13 @@ export const items = listOf(
   usePanZoomItem,
   usePasskeyItem,
   usePictureInPictureItem,
+  usePlayInViewItem,
   usePointerDragItem,
   usePositionItem,
   usePreloadItem,
   usePreviousItem,
   usePrintItem,
+  usePushMessagesItem,
   useRecordsItem,
   useReducedMotionItem,
   useRememberedItem,
@@ -3868,6 +3883,7 @@ export const items = listOf(
   useScrollRestoreItem,
   useScrollSpyItem,
   useScrollStateItem,
+  useScrollSyncItem,
   useSearchListItem,
   useSelectionItem,
   useSharedStateItem,
@@ -3883,6 +3899,7 @@ export const items = listOf(
   useStepsItem,
   useStepUpItem,
   useStickToBottomItem,
+  useStuckItem,
   useTargetRectItem,
   useTextFitItem,
   useTextFormatItem,
@@ -4172,6 +4189,7 @@ export const items = listOf(
   hierarchyDataItem,
   hierarchyTrailItem,
   highlightCodeItem,
+  historyEntryItem,
   holdHiddenInputsItem,
   holdNoticeItem,
   horizonChartBandsItem,

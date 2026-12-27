@@ -20,8 +20,8 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.3.1: apps for companies, with rights, approvals, logs and a data grid](#031-apps-for-companies-with-rights-approvals-logs-and-a-data-grid) | finished, not released yet | 112 finished |
-| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 998 to come |
+| [0.3.1: apps for companies, with rights, approvals, logs and a data grid](#031-apps-for-companies-with-rights-approvals-logs-and-a-data-grid) | finished, not released yet | 120 finished |
+| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 997 to come |
 | [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 768 to come |
 | [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 641 to come |
 | [0.3.0: from 416 components to 669](#030-from-416-components-to-669) | **out, the newest** |  |
@@ -45,7 +45,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 | **CSS variables**: settings for colours, sizes and corners | 1,269 | 0 | 0 | **1,269** | 6,000 or more | 0.6.0 | 21 % `■■□□□□□□□□` |
 | **A Figma kit** for designers | 0 | 0 | +1 | **1** | 1 | 0.4.0 | 0 % `▨▨▨▨▨▨▨▨▨▨` |
 | **Themes**: ready-made looks | 1 | +3 | 0 | **4** | 180 or more | 0.6.0 | 2 % `□□□□□□□□□□` |
-| **Hooks**: small helpers for developers | 105 | +46 | 0 | **151** | 600 or more | 0.6.0 | 25 % `■■□□□□□□□□` |
+| **Hooks**: small helpers for developers | 105 | +54 | 0 | **159** | 600 or more | 0.6.0 | 26 % `■■□□□□□□□□` |
 
 <!-- /sync:goals -->
 
@@ -245,7 +245,7 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 
 <!-- sync:finished -->
 
-**112 pieces wait for 0.3.1.** [The page on 0.3.1](docs/roadmap/0.3.1.md) says of each what it is.
+**120 pieces wait for 0.3.1.** [The page on 0.3.1](docs/roadmap/0.3.1.md) says of each what it is.
 
 <details>
 <summary>Components: 48</summary>
@@ -282,9 +282,9 @@ Accounts and Billing, Online Shop
 </details>
 
 <details>
-<summary>For developers: 46</summary>
+<summary>For developers: 54</summary>
 
-- **Hooks:** useAppUpdate, useBoxSelect, useCaretPlace, useComposing, useCrossFilter, useDashboardState, useDeviceTilt, useDoublePress, useEnterToNext, useEyeDropper, useFilePicker, useFormChanges, useFrameMessages, useGamepad, useHover, useInstallPrompt, useItemList, useListKeys, useMediaRecorder, useMediaSession, useMotionBudget, useMutationObserver, useNotification, usePictureInPicture, usePosition, usePreload, useScreenShare, useScript, useSearchList, useSelection, useSharedState, useShrinkImages, useSmsCode, useSpeech, useSpring, useSteadyValue, useTextSelection, useTextStream, useTurnGesture, useTween, useTwoFingers, useVariant, useVideoStills, useViewTime, useWebSocket, useWorker
+- **Hooks:** useAppUpdate, useBackToClose, useBoxSelect, useCaretPlace, useComposing, useCrossFilter, useDashboardState, useDeviceTilt, useDoublePress, useDragScroll, useEnterToNext, useEyeDropper, useFilePicker, useFormChanges, useFrameMessages, useGamepad, useHoldRepeat, useHover, useInstallPrompt, useItemList, useKeyframes, useListKeys, useMediaRecorder, useMediaSession, useMotionBudget, useMutationObserver, useNotification, usePictureInPicture, usePlayInView, usePosition, usePreload, usePushMessages, useScreenShare, useScript, useScrollSync, useSearchList, useSelection, useSharedState, useShrinkImages, useSmsCode, useSpeech, useSpring, useSteadyValue, useStuck, useTextSelection, useTextStream, useTurnGesture, useTween, useTwoFingers, useVariant, useVideoStills, useViewTime, useWebSocket, useWorker
 
 </details>
 
@@ -474,7 +474,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 <!-- sync:plan-0.3.1 -->
 
-**By name:** 112 finished. [The page on 0.3.1](docs/roadmap/0.3.1.md) names all of them and says of each what it is. With all of these, there are 878 React components.
+**By name:** 120 finished. [The page on 0.3.1](docs/roadmap/0.3.1.md) names all of them and says of each what it is. With all of these, there are 878 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -482,7 +482,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 | Charts | 5 | 0 | 0 |
 | Sections and pages for apps | 8 | 0 | 0 |
 | Whole templates | 2 | 0 | 0 |
-| For developers | 46 | 0 | 0 |
+| For developers | 54 | 0 | 0 |
 | Themes and styles | 3 | 0 | 0 |
 
 <!-- /sync:plan-0.3.1 -->
@@ -500,14 +500,14 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 <!-- sync:next -->
 
-**Ready so far, and not released yet: 61 more React components, 2 more whole templates, 46 more hooks and 3 more themes.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
+**Ready so far, and not released yet: 61 more React components, 2 more whole templates, 54 more hooks and 3 more themes.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
 
 | In 0.3.1 | In all | New | What they are |
 |:---|---:|---:|:---|
 | [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 722 | 53 | Each with a live preview, its code, its props and accessibility notes |
 | The same in every variant, size and state | 30,335 | 362 | Every combination that you can ask for with props |
 | [Whole templates](https://glowyx-ui.com/docs/templates/) | 10 | 2 | A finished website or app to start from |
-| [Hooks](https://glowyx-ui.com/docs/hooks/) | 151 | 46 | Among the new ones: useScript, useListKeys, useSelection, useFilePicker |
+| [Hooks](https://glowyx-ui.com/docs/hooks/) | 159 | 54 | Among the new ones: useScript, useListKeys, useSelection, useFilePicker |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 156 | 8 | Parts of a page and whole pages, to copy |
 | [Themes](https://glowyx-ui.com/docs/themes/) | 4 | 3 | Colours, corners and shadows, for light and dark mode |
 
@@ -546,7 +546,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 <!-- sync:plan-0.4.0 -->
 
-**By name:** 998 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,832 React components.
+**By name:** 997 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,832 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -558,7 +558,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 | Sections and pages for apps | 0 | 0 | 139 |
 | Sections and pages for shops and bookings | 0 | 0 | 64 |
 | Whole templates | 0 | 0 | 8 |
-| For developers | 0 | 0 | 25 |
+| For developers | 0 | 0 | 24 |
 | Themes and styles | 0 | 0 | 11 |
 
 Still to come in 0.4.0:
@@ -649,9 +649,9 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 </details>
 
 <details>
-<summary>For developers: 25</summary>
+<summary>For developers: 24</summary>
 
-- **Hooks:** useCodeScanner, useDownload, useEffectBudget, useLoad, useLoadPages, useLocalDatabase, useLocalFile, useMediaDevices, useOutbox, usePushMessages, useRevealInvalid with tabs, useSendOnLeave, useServerClock, useServerEvents, useTabLeader, useTabTalk, useTaskQueue, useTogether, useUpload
+- **Hooks:** useCodeScanner, useDownload, useEffectBudget, useLoad, useLoadPages, useLocalDatabase, useLocalFile, useMediaDevices, useOutbox, useRevealInvalid with tabs, useSendOnLeave, useServerClock, useServerEvents, useTabLeader, useTabTalk, useTaskQueue, useTogether, useUpload
 - **Helpers without a page of their own:** Pattern Tiles, Shader Parts, Tile Math, useCanvasLayer, useShaderLayer, useThemeInks
 
 </details>

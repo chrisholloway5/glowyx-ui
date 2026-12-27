@@ -22388,6 +22388,18 @@
       ]
     },
     {
+      "name": "use-back-to-close",
+      "type": "registry:hook",
+      "title": "useBackToClose",
+      "description": "Lets Back, and a phone's back gesture, close a dialog instead of leaving the page.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-back-to-close.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-box-select",
       "type": "registry:hook",
       "title": "useBoxSelect",
@@ -22688,6 +22700,18 @@
       ]
     },
     {
+      "name": "use-drag-scroll",
+      "type": "registry:hook",
+      "title": "useDragScroll",
+      "description": "Lets a mouse drag a row, a board or a wide table along, as a finger does.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-drag-scroll.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-edge-inset",
       "type": "registry:hook",
       "title": "useEdgeInset",
@@ -22964,6 +22988,18 @@
       ]
     },
     {
+      "name": "use-hold-repeat",
+      "type": "registry:hook",
+      "title": "useHoldRepeat",
+      "description": "Repeats an action while a button is held, slowly at first and then faster.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-hold-repeat.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-hotkey",
       "type": "registry:hook",
       "title": "useHotkey",
@@ -23127,6 +23163,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-keyboard-inset.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-keyframes",
+      "type": "registry:hook",
+      "title": "useKeyframes",
+      "description": "Plays a short movement when something happens, such as a shake or a flash.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-keyframes.ts",
           "type": "registry:hook"
         }
       ]
@@ -23396,6 +23444,18 @@
       ]
     },
     {
+      "name": "use-play-in-view",
+      "type": "registry:hook",
+      "title": "usePlayInView",
+      "description": "Plays a silent video while it is in view, and lets people have the last word.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-play-in-view.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-pointer-drag",
       "type": "registry:hook",
       "title": "usePointerDrag",
@@ -23451,6 +23511,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-print.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-push-messages",
+      "type": "registry:hook",
+      "title": "usePushMessages",
+      "description": "Turns push messages on and off, those that come while your site is closed.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-push-messages.ts",
           "type": "registry:hook"
         }
       ]
@@ -23636,6 +23708,18 @@
       ]
     },
     {
+      "name": "use-scroll-sync",
+      "type": "registry:hook",
+      "title": "useScrollSync",
+      "description": "Keeps boxes that scroll in step, such as a text and its preview.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-scroll-sync.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-search-list",
       "type": "registry:hook",
       "title": "useSearchList",
@@ -23811,6 +23895,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-stick-to-bottom.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-stuck",
+      "type": "registry:hook",
+      "title": "useStuck",
+      "description": "Tells when a sticky header or column is stuck, such as to give it a shadow.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-stuck.ts",
           "type": "registry:hook"
         }
       ]
@@ -27267,6 +27363,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/highlight-code.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "history-entry",
+      "type": "registry:lib",
+      "title": "History Entry",
+      "description": "Adds an entry to the browser's history, without a jump of the page on the way back.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/history-entry.ts",
           "type": "registry:lib"
         }
       ]

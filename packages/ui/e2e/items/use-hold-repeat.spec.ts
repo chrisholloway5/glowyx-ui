@@ -3,7 +3,7 @@ import { fixture } from "../support.js";
 
 const open = fixture("../items/use-hold-repeat.fixture");
 
-const count = async (page: Page) => Number(await page.getByRole("status").textContent());
+const count = (page: Page) => page.evaluate(() => window.runs);
 
 test("a hold runs on, and its click isn't one more", { tag: "@engines" }, async ({ page }) => {
   await open(page);
