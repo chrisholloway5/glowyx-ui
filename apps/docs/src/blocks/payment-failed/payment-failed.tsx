@@ -50,12 +50,16 @@ type Answer = Promise<FormResult | void>;
 
 export interface PaymentFailedActions {
   /**
-   * Pays the bill, once: give your provider the number of the bill, so that a second request for it charges
-   * nothing. `before` says that it was paid already. A promise that is rejected counts as no answer, and
-   * nobody can pay again before `check` has said how it ended.
+   * Pays the bill. Your server lets one payment at a time begin for it. While one is under way, from another
+   * window or by a try of your own, it begins none and answers `{ status: "unclear" }`. `before` says that the
+   * bill was paid already. Nothing in return counts as paid, and a promise that is rejected as no answer:
+   * nobody can pay again then before `check` has said how it ended.
    */
   pay: (how: How) => Promise<PayAnswer | { status: "paid"; before: true }>;
-  /** Asks your server how the payment ended, when no answer came or the bank had to be asked. */
+  /**
+   * Asks your server how it ended, when no answer came or the bank had to be asked. `"failed"` offers to pay
+   * again, so it is only for a bill with no payment under way any more, wherever it began.
+   */
   check: () => Promise<PayCheck>;
   /** Sends a new link to the address for the bills, for one that has run out. Without it there is only the sign-in. */
   sendLink?: (options: { signal: AbortSignal }) => Answer;
@@ -111,14 +115,32 @@ export function PaymentFailed({
   const titleId = useId();
   const isSample = actions === undefined;
 
-  /** What came of a payment here. It counts for this bill, also while the page around still says otherwise. */
-  const [last, setLast] = useState<Run & { number: string }>();
-  const run = bill && last?.number === bill.number ? last : undefined;
+  /** What came of the payments here, by the bill. It counts, also while the page around still says otherwise. */
+  const [runs, setRuns] = useState<Readonly<Record<string, Run>>>({});
+  const run = bill ? runs[bill.number] : undefined;
   const paidHere = run?.status === "paid" ? run : undefined;
   const view = !bill ? "gone" : paidHere || bill.status === "paid" ? "paid" : "open";
+
+  const [seen, setSeen] = useState({ number: bill?.number, status: bill?.status });
+  if (seen.number !== bill?.number || seen.status !== bill?.status) {
+    setSeen({ number: bill?.number, status: bill?.status });
+    const isSame = seen.number === bill?.number;
+    const left = seen.number === undefined ? undefined : runs[seen.number];
+    if (seen.number !== undefined && left && isOpen(left) && (!isSame || bill?.status === "paid")) {
+      // Its button goes, and nobody hears the answer any more. Whoever comes back has to look first.
+      setRuns({ ...runs, [seen.number]: { ...left, status: "unclear", isOwn: false } });
+    } else if (isSame && left?.status === "error" && bill?.status === "checking") {
+      // Another payment has begun after the one that was refused here, in another window or by itself.
+      const { [bill.number]: _, ...others } = runs;
+      setRuns(others);
+    }
+  }
   // Somebody has paid and opened the page again: they mustn't pay twice while it isn't known how it ended.
   // A payment that began on this page says so itself, and the fields of the provider have to stay for it.
-  const isChecking = bill?.status === "checking" && !run?.isOwn && run?.status !== "error";
+  const isChecking =
+    !run?.isOwn &&
+    (run?.status === "unclear" || (bill?.status === "checking" && run?.status !== "error"));
+  const isUnsure = isChecking || run?.status === "unclear" || run?.status === "confirm";
 
   const title = useRef<HTMLElement>(null);
   const [isNews, setIsNews] = useState(false);
@@ -139,10 +161,10 @@ export function PaymentFailed({
     ? labels.gone
     : view === "paid"
       ? labels.paid
-      : bill.status === "stopped"
-        ? labels.stopped(sum)
-        : isChecking
-          ? labels.checking(sum)
+      : isUnsure
+        ? labels.checking(sum)
+        : bill.status === "stopped"
+          ? labels.stopped(sum)
           : labels.open(sum);
 
   return (
@@ -206,8 +228,8 @@ export function PaymentFailed({
             key={bill.number}
             actions={actions ?? pretend}
             run={run}
-            onRun={(next) => setLast({ ...next, number: bill.number })}
-            {...{ bill, isChecking, today, cardFields, labels, locale, day }}
+            onRun={(next) => setRuns((all) => ({ ...all, [bill.number]: next }))}
+            {...{ bill, isChecking, isUnsure, today, cardFields, labels, locale, day }}
           />
         )}
 
@@ -237,12 +259,18 @@ interface Run {
   hadStopped: boolean;
 }
 
+/** Whether nobody knows yet how it ended. */
+const isOpen = ({ status }: Run) =>
+  status === "pending" || status === "confirm" || status === "unclear";
+
 interface OpenProps {
   bill: FailedBill;
   today: string;
   actions: PaymentFailedActions;
   cardFields: ReactNode;
   isChecking: boolean;
+  /** Nobody knows how a payment has ended. Then nothing here may ask for another one. */
+  isUnsure: boolean;
   run: Run | undefined;
   onRun: (run: Run) => void;
   labels: typeof ourLabels;
@@ -251,7 +279,7 @@ interface OpenProps {
 }
 
 function Open(props: OpenProps) {
-  const { bill, isChecking, today, actions, cardFields, run, onRun } = props;
+  const { bill, isChecking, isUnsure, today, actions, cardFields, run, onRun } = props;
   const { labels, locale, day } = props;
   const { card, reason, status, until, amount, currency } = bill;
   const hasRunOut = card !== null && (reason === "expired" || card.expires < today.slice(0, 7));
@@ -260,8 +288,7 @@ function Open(props: OpenProps) {
   // The page may hand in the bill anew, without the card or with it run out.
   const how = canRepeat ? chosen : "another";
 
-  const own = run?.status ?? "idle";
-  const isBusy = own === "pending" || own === "confirm" || own === "unclear";
+  const isBusy = run !== undefined && isOpen(run);
   /** What the press has set off, for the news that come after it. */
   const press = useRef({ isOwn: false, before: false });
 
@@ -274,7 +301,7 @@ function Open(props: OpenProps) {
   return (
     <>
       <div className="wrap-anywhere flex min-w-0 flex-col gap-3 text-pretty text-sm leading-6">
-        {!isChecking && <p>{labels.reasons[hasRunOut ? "expired" : reason](name)}</p>}
+        {!isUnsure && <p>{labels.reasons[hasRunOut ? "expired" : reason](name)}</p>}
         {status === "stopped" ? (
           <p suppressHydrationWarning>{labels.ended(day(until))}</p>
         ) : (
@@ -341,10 +368,15 @@ function Open(props: OpenProps) {
             press.current.before = Boolean(answer && "before" in answer);
             return answer;
           }}
-          onCheck={actions.check}
+          onCheck={() => {
+            if (isChecking) press.current = { isOwn: false, before: false };
+            return actions.check();
+          }}
           onStatusChange={(next, { error }) => {
             if (error !== undefined) console.error(error);
-            onRun({ ...press.current, status: next, hadStopped: status === "stopped" });
+            // While a payment is looked after, the bill doesn't say that its plan has stopped.
+            const hadStopped = status === "stopped" || (status === "checking" && today > until);
+            onRun({ ...press.current, status: next, hadStopped });
           }}
           labels={labels.pay}
         />

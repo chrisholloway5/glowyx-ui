@@ -114,6 +114,14 @@ describe("the page", () => {
     await userEvent.click(payButton());
     expect(actions.pay).toHaveBeenCalledWith("another");
   });
+
+  it("asks nobody to try a card once more that was taken away", () => {
+    for (const reason of ["confirm", "unknown"] as const) {
+      render(<PaymentFailed bill={{ ...bill, card: null, reason }} />);
+      expect(screen.queryByText(/with it once more|Try it once more/)).toBeNull();
+      cleanup();
+    }
+  });
 });
 
 describe("paying", () => {
@@ -210,6 +218,59 @@ describe("paying", () => {
     // It is known now that nothing was paid.
     await userEvent.click(payButton());
     expect(actions.pay).toHaveBeenCalledTimes(1);
+  });
+
+  it("offers no payment while another window pays, also after one that was refused here", async () => {
+    const actions = actionsWith({
+      pay: vi.fn(async () => ({ error: "Your bank said no again." })),
+      check: vi.fn(async (): Promise<PayCheck> => "failed"),
+    });
+    const page = (status: "open" | "checking") => (
+      <PaymentFailed bill={{ ...bill, status }} actions={actions} />
+    );
+    const { rerender } = render(page("open"));
+    await userEvent.click(payButton());
+    expect(await screen.findByText("Your bank said no again.")).toBeVisible();
+    rerender(page("checking"));
+    expect(title()).toHaveTextContent("A payment of $108.00 is under way");
+    expect(screen.queryByRole("button", { name: /^Pay/ })).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: labels.pay.check }));
+    // That was known only after the bill said so, and holds until it says something else.
+    rerender(page("checking"));
+    expect(payButton()).toBeEnabled();
+  });
+
+  it("doesn't forget a payment under way when the page shows another bill in between", async () => {
+    const actions = actionsWith({ pay: vi.fn(() => new Promise<never>(() => {})) });
+    const page = (shown: typeof bill | null) => <PaymentFailed bill={shown} actions={actions} />;
+    const { rerender } = render(page(bill));
+    await userEvent.click(payButton());
+    for (const other of [null, { ...bill, number: "TOL-0015" }]) {
+      rerender(page(other));
+      rerender(page({ ...bill }));
+      expect(screen.queryByRole("button", { name: /^Pay/ })).toBeNull();
+    }
+    await userEvent.click(screen.getByRole("button", { name: labels.pay.check }));
+    expect(actions.pay).toHaveBeenCalledTimes(1);
+    expect(title()).toHaveTextContent("Paid");
+  });
+
+  it("tells nobody to use another card while it isn't known how the payment ended", async () => {
+    const pay = async () => ({ status: "unclear" as const });
+    render(<PaymentFailed actions={actionsWith({ pay, check: async () => "failed" })} />);
+    await userEvent.click(payButton());
+    expect(title()).toHaveTextContent("A payment of $108.00 is under way");
+    expect(screen.queryByText(/use another card/)).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: labels.pay.check }));
+    expect(title()).toHaveTextContent("We couldn’t charge $108.00");
+    expect(screen.getByText(/use another card/)).toBeVisible();
+  });
+
+  it("knows after a look that a plan had stopped before somebody paid", async () => {
+    const late = { ...bill, status: "checking" as const, nextTry: null };
+    render(<PaymentFailed bill={late} today="2026-07-02" actions={actionsWith()} />);
+    await userEvent.click(screen.getByRole("button", { name: labels.pay.check }));
+    expect(screen.getByText(labels.worksAgain)).toBeVisible();
   });
 
   it("keeps the fields of the provider while the page hears of the payment that began here", async () => {

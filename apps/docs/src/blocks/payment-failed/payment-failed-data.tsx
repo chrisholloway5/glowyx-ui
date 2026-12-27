@@ -12,11 +12,11 @@ export type Reason = "declined" | "expired" | "confirm" | "unknown";
 /** What the page needs of the bill, and nothing else of the account. */
 export interface FailedBill {
   /**
-   * `open` is still to be paid, and so is `stopped`: its plan has ended meanwhile. `checking`: somebody has
-   * paid just now, and it isn't known yet how it ended. `paid`: here, elsewhere or by another try.
+   * `open` is still to be paid, and so is `stopped`: its plan has ended meanwhile. `checking`: a payment is
+   * under way, wherever it began, and it isn't known yet how it ended. `paid`: here, elsewhere or by another try.
    */
   status: "open" | "checking" | "stopped" | "paid";
-  /** The number on the bill. Your server takes one payment for it, whatever is pressed. */
+  /** The number on the bill. Your server takes one payment for it, whatever is pressed, and in how many windows. */
   number: string;
   /** The day on the bill: "2026-06-15". */
   date: string;
@@ -92,9 +92,13 @@ export const labels = {
     expired: (card: string | undefined) =>
       `${card ?? "The card"} has run out. Use another card, or the new one from your bank.`,
     confirm: (card: string | undefined) =>
-      `Your bank wants a yes from you${card ? ` for ${card}` : ""}. Pay with it once more, and they will ask.`,
+      card
+        ? `Your bank wants a yes from you for ${card}. Pay with it once more, and they will ask.`
+        : "Your bank wants a yes from you. Pay once more, and they will ask.",
     unknown: (card: string | undefined) =>
-      `${card ?? "The card"} didn’t go through, and the bank gave no reason. Try it once more, or use another card.`,
+      card
+        ? `${card} didn’t go through, and the bank gave no reason. Try it once more, or use another card.`
+        : "The card didn’t go through, and the bank gave no reason. Use another one.",
   } satisfies Record<Reason, (card: string | undefined) => string>,
 
   until: (day: string) => `Everything keeps working until ${day}.`,
