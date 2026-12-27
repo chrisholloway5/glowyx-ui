@@ -286,6 +286,35 @@ describe("UptimeBar", () => {
     expect(slider()).toHaveAttribute("aria-valuetext", "13 December: Down, 5 minutes");
   });
 
+  it.each([
+    ["ltr", "12 December", true],
+    ["rtl", "14 December", false],
+  ] as const)(
+    "finds the bar under a pointer, and turns the arrows only from the right, %s",
+    (dir, first, own) => {
+      vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(
+        new DOMRect(0, 0, 300, 32),
+      );
+      render(<div dir={dir}>{bar()}</div>);
+      const plot = document.querySelector("[data-slot=uptime-bar-plot]") as HTMLElement;
+      fireEvent.pointerMove(plot, { clientX: 10, clientY: 5, pointerType: "mouse" });
+      expect(tooltip()).toHaveTextContent(first);
+      expect(all("active")).toHaveLength(1);
+      fireEvent.focus(slider());
+      // False once the strip has taken the key for itself.
+      expect(fireEvent.keyDown(slider(), { key: "ArrowRight" })).toBe(own);
+      expect(fireEvent.keyDown(slider(), { key: "ArrowUp" })).toBe(true);
+    },
+  );
+
+  it("picks nothing where nobody asked for it, and draws for the eye alone", () => {
+    render(bar({ defaultValue: null }));
+    fireEvent.focus(slider());
+    fireEvent.keyDown(slider(), { key: "Enter" });
+    expect(document.querySelector("[data-picked]")).toBeNull();
+    expect(all("bars")[0]).toHaveAttribute("aria-hidden", "true");
+  });
+
   it("keeps each text of the ends in one piece in a page from the right", () => {
     render(bar());
     for (const text of [...(all("start")[0]?.children ?? []), all("end-label")[0]?.firstChild])

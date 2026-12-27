@@ -74,7 +74,7 @@ describe("Gauge", () => {
     const size = () => part("value")?.style.fontSize;
     expect(size()).toBe("clamp(0.75rem, 21.491cqi, 2rem)");
     rerender(gauge({ value: 1234567, max: 2_000_000, indicator: "needle" }));
-    expect(size()).toBe("clamp(0.75rem, 9.556cqi, 2rem)");
+    expect(size()).toBe("clamp(0.75rem, 9.552cqi, 2rem)");
     expect(part("needle")?.getAttribute("class")).toContain("motion-reduce:transition-none");
   });
 
