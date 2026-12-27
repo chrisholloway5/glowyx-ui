@@ -70,6 +70,12 @@ export type UptimeBarProps = UptimeBarOwnProps &
 
 const slot = "uptime-bar";
 const heights = { sm: "h-6", md: "h-8", lg: "h-12" } as const;
+/** As high as the strip and the line under it, without and with the button: nothing jumps when the days come. */
+const emptyHeights = {
+  sm: ["[&>[data-slot=uptime-bar-empty]]:min-h-13", "[&>[data-slot=uptime-bar-empty]]:min-h-24"],
+  md: ["[&>[data-slot=uptime-bar-empty]]:min-h-15", "[&>[data-slot=uptime-bar-empty]]:min-h-26"],
+  lg: ["[&>[data-slot=uptime-bar-empty]]:min-h-19", "[&>[data-slot=uptime-bar-empty]]:min-h-30"],
+} as const;
 const statuses: Record<UptimeStatus, string> = {
   up: "Up",
   degraded: "Degraded",
@@ -226,7 +232,7 @@ export const UptimeBar = forwardRef<HTMLElement, UptimeBarProps>(function Uptime
       ref={useMergedRefs(ref, rootRef)}
       slot={slot}
       // Nothing in it has a width of its own: in a row that doesn't stretch it would be 0 wide.
-      classes="w-full"
+      classes={cn("w-full", emptyHeights[size][canPick ? 1 : 0])}
       empty={bars.length === 0}
       summaryText={labels.summary(
         bars.length,
