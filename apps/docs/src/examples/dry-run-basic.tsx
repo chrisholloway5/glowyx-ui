@@ -1,3 +1,5 @@
+"use client";
+
 import { DryRun, type DryRunPlan } from "glowyx-ui";
 
 const plan: DryRunPlan = {

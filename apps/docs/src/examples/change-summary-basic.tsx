@@ -1,3 +1,5 @@
+"use client";
+
 import { Button, ChangeSummaryDialog } from "glowyx-ui";
 
 export default function ChangeSummaryBasic() {

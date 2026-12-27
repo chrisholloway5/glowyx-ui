@@ -1,3 +1,5 @@
+"use client";
+
 import { Button, DeletionCheck } from "glowyx-ui";
 
 export default function DeletionCheckLater() {

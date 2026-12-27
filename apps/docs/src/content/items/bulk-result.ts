@@ -117,7 +117,7 @@ export default {
     },
   ],
   props: [
-    { component: "BulkResult", rows: ownProps, inherits: renderNote("section") },
+    { component: "BulkResult", rows: ownProps, inherits: renderNote("div") },
     { component: "labels", rows: labelRows },
   ],
   variants: { axes: { size: ["sm", "md", "lg"] } },

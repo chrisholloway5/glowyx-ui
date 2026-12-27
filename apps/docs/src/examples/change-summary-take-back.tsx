@@ -1,3 +1,5 @@
+"use client";
+
 import { ChangeSummary, type SummaryChange } from "glowyx-ui";
 import { useState } from "react";
 

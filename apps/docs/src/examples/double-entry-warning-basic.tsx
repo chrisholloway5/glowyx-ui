@@ -1,3 +1,5 @@
+"use client";
+
 import { DoubleEntryWarning, Input } from "glowyx-ui";
 import { useState } from "react";
 

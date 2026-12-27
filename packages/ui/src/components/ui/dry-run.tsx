@@ -16,6 +16,7 @@ import { useAsyncAction } from "../../hooks/use-async-action.js";
 import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { dryRunWords } from "../../lib/dry-run-words.js";
 import { Alert, AlertDescription, AlertTitle } from "./alert.js";
 import { Button } from "./button.js";
 import { ChoiceChip, ChoiceChips } from "./choice-chips.js";
@@ -133,36 +134,7 @@ export type DryRunProps = DryRunOwnProps &
   Omit<PartProps<"div">, keyof DryRunOwnProps | "children">;
 
 const kinds: readonly PlannedChangeKind[] = ["add", "change", "remove", "skip"];
-const verbs = { add: "adds", change: "changes", remove: "removes", skip: "leaves out" };
-const words = { add: "Add", change: "Change", remove: "Remove", skip: "Leave out" };
 const icons = { add: PlusIcon, change: PencilIcon, remove: Trash2Icon, skip: BanIcon };
-
-const defaults: DryRunLabels = {
-  summary: (parts) => {
-    const text = parts.map(({ kind, text }) => `${verbs[kind]} ${text}`).join(", ");
-    return text.charAt(0).toUpperCase() + text.slice(1);
-  },
-  kind: (kind) => words[kind],
-  all: "All",
-  filter: "Show",
-  list: "Planned changes",
-  untouched: "Nothing has been changed yet",
-  planning: "Working out what would happen",
-  nothing: "Nothing to do: no record would change",
-  outdated: "The data changed meanwhile",
-  error: "What would happen couldn’t be worked out",
-  planAgain: "Work it out again",
-  more: "Show more",
-  held: "More than expected",
-  overRemove: (count) => `Removes ${count} records, which is at or over the limit`,
-  overChange: (count, limit) => `Changes ${count} records, and ${limit} is the limit`,
-  overShare: (count, total) => `Touches ${count} of ${total} records`,
-  overExpected: (count, expected) => `Touches ${count} records, and ${expected} were expected`,
-  type: (count) => `Type ${count} to go on`,
-  missing: (count) => `Type ${count} in the field to go on`,
-  ran: "Started",
-  failed: "That didn’t work. Try again.",
-};
 
 const sizes = { sm: "gap-2 p-3 text-sm", md: "gap-3 p-4 text-sm", lg: "gap-4 p-6 text-base" };
 
@@ -226,7 +198,7 @@ export const DryRun = forwardRef<HTMLElement, DryRunProps>(function DryRun(
   },
   forwardedRef,
 ) {
-  const say = { ...defaults, ...labels };
+  const say = { ...dryRunWords, ...labels };
   const format = new Intl.NumberFormat(locale);
   const text = (n: number) => format.format(n);
   const root = useRef<HTMLElement>(null);

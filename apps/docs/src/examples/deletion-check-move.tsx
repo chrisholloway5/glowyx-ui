@@ -1,3 +1,5 @@
+"use client";
+
 import { Button, DeletionCheck, Input } from "glowyx-ui";
 
 export default function DeletionCheckMove() {

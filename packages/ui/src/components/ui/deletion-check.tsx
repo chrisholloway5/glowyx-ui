@@ -17,6 +17,7 @@ import { useAnnounce } from "../../hooks/use-announce.js";
 import { useAsyncAction } from "../../hooks/use-async-action.js";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { deletionCheckWords } from "../../lib/deletion-check-words.js";
 import { Alert, AlertDescription, AlertTitle } from "./alert.js";
 import {
   AlertDialog,
@@ -136,43 +137,23 @@ export interface DeletionCheckOwnProps {
 export type DeletionCheckProps = DeletionCheckOwnProps &
   Omit<AlertDialogContentProps, keyof DeletionCheckOwnProps>;
 
-const words = { delete: "Delete along", move: "Move to another", keep: "Keep" };
-
-const defaults: DeletionCheckLabels = {
-  title: (name) => <>Delete {name}?</>,
-  looking: "Looking for what belongs to it",
-  clear: (kind) => `Nothing else hangs on this ${kind}.`,
-  links: "What belongs to it",
-  count: (count, label) => `${count} ${label}`,
-  way: (way) => words[way],
-  examples: "Show examples",
-  more: (count) => `and ${count} more`,
-  blocked: "It can’t be deleted yet",
-  until: (date) => `Until ${date}`,
-  from: (date) => `It may be deleted from ${date}`,
-  archive: "Archive instead",
-  lookFailed: "Couldn’t look for what belongs to it",
-  retry: "Try again",
-  choose: (label) => `Choose what happens to the ${label}`,
-  target: (label) => `Choose where the ${label} go`,
-  type: (text) => `Type ${text} to confirm`,
-  mismatch: (text) => `This doesn’t match ${text}`,
-  delete: "Delete",
-  cancel: "Cancel",
-  failed: "That didn’t work. Try again.",
-};
-
-const messageOf = (error: unknown, fallback: string) =>
-  error instanceof Error && error.message ? error.message : fallback;
-
-const same = (text: string) => text.normalize("NFC").trim();
+/** A link where there is somewhere to look. */
+const named = (href: string | undefined, content: ReactNode) =>
+  href ? (
+    <a href={href} className="underline underline-offset-4">
+      {content}
+    </a>
+  ) : (
+    content
+  );
 
 type BodyProps = Omit<
   DeletionCheckOwnProps,
   "children" | "open" | "defaultOpen" | "onOpenChange"
 > & {
   open: boolean;
-  busy: RefObject<boolean>;
+  /** Told while it deletes, when nothing may close it. */
+  onBusy: (busy: boolean) => void;
   cancelButton: RefObject<HTMLElement | null>;
   close: () => void;
 };
@@ -190,28 +171,29 @@ function Body({
   now,
   labels,
   open,
-  busy,
+  onBusy,
   cancelButton,
   close,
 }: BodyProps) {
-  const say = { ...defaults, ...labels };
+  const say = { ...deletionCheckWords, ...labels };
   const [look, setLook] = useState<{ report?: DeletionReport; failed?: boolean }>({});
   const [attempt, setAttempt] = useState(0);
   const [chosen, setChosen] = useState<Record<string, DeletionWay>>({});
   const [targets, setTargets] = useState<Record<string, string | null>>({});
-  const [wrong, setWrong] = useState<{ kind: string | null; message: string } | null>(null);
+  const [wrong, setWrong] = useState<{ at: number; message: string } | null>(null);
   const [typed, setTyped] = useState("");
   const form = useRef<HTMLFormElement>(null);
   const id = useId();
   const { announce, region } = useAnnounce({ delay: 100 });
   const run = useStableCallback(check);
+  const sayLooking = useStableCallback(() => announce(say.looking));
+  const [clock] = useState(() => Date.now());
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: each attempt looks anew
   useEffect(() => {
     if (!open) return;
     const controller = new AbortController();
-    setLook({});
-    announce(say.looking);
+    sayLooking();
     const settle = (next: typeof look) => {
       if (!controller.signal.aborted) setLook(next);
     };
@@ -222,15 +204,15 @@ function Body({
         () => settle({ failed: true }),
       );
     return () => controller.abort();
-  }, [open, attempt, run]);
+  }, [open, attempt, run, sayLooking]);
 
   const { report, failed } = look;
   const action = useAsyncAction(async (_, what: "delete" | "archive", ways: DeletionWays) => {
-    busy.current = true;
+    onBusy(true);
     try {
       await (what === "delete" ? onDelete(ways) : onArchive?.());
     } finally {
-      busy.current = false;
+      onBusy(false);
     }
     close();
   });
@@ -238,9 +220,7 @@ function Body({
   const format = new Intl.NumberFormat(locale);
   const date = (iso: string) =>
     new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone }).format(new Date(iso));
-  const later = report?.allowedFrom
-    ? Date.parse(report.allowedFrom) > Number(now ?? Date.now())
-    : false;
+  const later = report?.allowedFrom ? Date.parse(report.allowedFrom) > Number(now ?? clock) : false;
   const blocked = Boolean(report && report.blockers.length > 0);
   const mayDelete = Boolean(report) && !blocked && !later;
   const links = report?.links.filter(({ count }) => count > 0) ?? [];
@@ -250,22 +230,17 @@ function Body({
     const offered = waysOf(link);
     return (
       chosen[link.kind] ??
-      (offered.length === 1 || offered.includes("keep")
-        ? offered.includes("keep")
-          ? "keep"
-          : offered[0]
-        : undefined)
+      (offered.includes("keep") ? "keep" : offered.length === 1 ? offered[0] : undefined)
     );
   };
 
-  function refuse(kind: string | null, message: string) {
-    setWrong({ kind, message });
-    const place = kind === null ? "[data-confirm]" : `[data-kind="${CSS.escape(kind)}"]`;
-    const group = form.current?.querySelector<HTMLElement>(place);
+  function refuse(at: number, message: string) {
+    setWrong({ at, message });
+    const group = form.current?.querySelector<HTMLElement>(`[data-at="${at}"]`);
     // Where the kind has a picker of its own, that is what is missing.
     const target =
       group?.querySelector<HTMLElement>("[data-target] :is(input,button,select,[tabindex])") ??
-      group?.querySelector<HTMLElement>("input:not([type=radio]), [role=radio]");
+      group?.querySelector<HTMLElement>("input:not([type=radio]),[role=radio]");
     target?.focus();
   }
 
@@ -274,15 +249,15 @@ function Body({
     event.stopPropagation();
     if (!mayDelete || action.pending) return;
     const ways: DeletionWays = {};
-    for (const link of links) {
+    for (const [at, link] of links.entries()) {
       const way = wayOf(link);
-      if (!way) return refuse(link.kind, say.choose(link.label));
+      if (!way) return refuse(at, say.choose(link.label));
       const to = targets[link.kind];
-      if (way === "move" && !to) return refuse(link.kind, say.target(link.label));
+      if (way === "move" && !to) return refuse(at, say.target(link.label));
       ways[link.kind] = way === "move" ? { way, to: to as string } : { way };
     }
-    if (confirmText && same(typed) !== same(confirmText)) {
-      return refuse(null, say.mismatch(confirmText));
+    if (confirmText && typed.normalize().trim() !== confirmText.normalize().trim()) {
+      return refuse(-1, say.mismatch(confirmText));
     }
     action.run("delete", ways);
   }
@@ -315,7 +290,14 @@ function Body({
       {failed && (
         <Alert variant="error" size="sm">
           <AlertTitle>{say.lookFailed}</AlertTitle>
-          <Button variant="outline" size="sm" onClick={() => setAttempt(attempt + 1)}>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              setLook({});
+              setAttempt(attempt + 1);
+            }}
+          >
             {say.retry}
           </Button>
         </Alert>
@@ -326,13 +308,7 @@ function Body({
             <li key={blocker.id} className="flex min-w-0 items-start gap-2">
               <BanIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-destructive" />
               <span className="wrap-anywhere min-w-0">
-                {blocker.href ? (
-                  <a href={blocker.href} className="underline underline-offset-4">
-                    {blocker.text}
-                  </a>
-                ) : (
-                  blocker.text
-                )}
+                {named(blocker.href, blocker.text)}
                 {blocker.until && (
                   <span className="block text-muted-foreground">
                     {say.until(date(blocker.until))}
@@ -352,16 +328,16 @@ function Body({
         links.map((link, index) => {
           const way = wayOf(link);
           const offered = waysOf(link);
-          const labelId = `${id}-${index}`;
+          const labelId = id + index;
           const examples = link.examples ?? [];
           return (
             <div
               key={link.kind}
               data-slot="deletion-check-link"
-              data-kind={link.kind}
+              data-at={index}
               className="flex min-w-0 flex-col gap-2 rounded-lg border border-border p-3"
             >
-              <span id={labelId} className="wrap-anywhere font-medium">
+              <span id={labelId} className="font-medium wrap-anywhere">
                 {say.count(format.format(link.count), link.label)}
               </span>
               {examples.length > 0 && (
@@ -377,13 +353,7 @@ function Body({
                     <ul className="m-0 flex list-none flex-col gap-1 ps-5">
                       {examples.map((example) => (
                         <li key={example.id} className="wrap-anywhere">
-                          {example.href ? (
-                            <a href={example.href} className="underline underline-offset-4">
-                              <bdi>{example.title}</bdi>
-                            </a>
-                          ) : (
-                            <bdi>{example.title}</bdi>
-                          )}
+                          {named(example.href, <bdi>{example.title}</bdi>)}
                         </li>
                       ))}
                       {link.count > examples.length && (
@@ -424,7 +394,7 @@ function Body({
                   })}
                 </div>
               )}
-              {wrong?.kind === link.kind && (
+              {wrong?.at === index && (
                 <p role="alert" className="m-0 text-destructive text-sm">
                   {wrong.message}
                 </p>
@@ -433,8 +403,8 @@ function Body({
           );
         })}
       {mayDelete && confirmText && (
-        <div data-confirm="">
-          <Field invalid={wrong?.kind === null}>
+        <div data-at="-1">
+          <Field invalid={wrong?.at === -1}>
             <FieldLabel>
               <span className="wrap-anywhere min-w-0">{say.type(confirmText)}</span>
             </FieldLabel>
@@ -448,7 +418,7 @@ function Body({
                 setWrong(null);
               }}
             />
-            {wrong?.kind === null && (
+            {wrong?.at === -1 && (
               <FieldError match role="alert" className="wrap-anywhere">
                 {wrong.message}
               </FieldError>
@@ -458,7 +428,9 @@ function Body({
       )}
       {action.error != null && (
         <Alert variant="error" size="sm">
-          <AlertDescription>{messageOf(action.error, say.failed)}</AlertDescription>
+          <AlertDescription>
+            {(action.error instanceof Error && action.error.message) || say.failed}
+          </AlertDescription>
         </Alert>
       )}
       <AlertDialogFooter>
@@ -544,7 +516,10 @@ export const DeletionCheck = forwardRef<HTMLDivElement, DeletionCheckProps>(func
         <Body
           key={opening.count}
           {...{ check, thing, movePicker, onDelete, onArchive, confirmText, locale, timeZone, now }}
-          {...{ labels, open, busy, cancelButton }}
+          {...{ labels, open, cancelButton }}
+          onBusy={(next) => {
+            busy.current = next;
+          }}
           close={() => actions.current?.close()}
         />
       </AlertDialogContent>

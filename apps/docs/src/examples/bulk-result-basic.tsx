@@ -1,3 +1,5 @@
+"use client";
+
 import { type BulkOutcome, BulkResult } from "glowyx-ui";
 import { useState } from "react";
 
