@@ -200,6 +200,8 @@ export const blocks = {
     import("../blocks/invite-accept/invite-accept.tsx").then((file) => ({
       default: file.InviteAccept,
     })),
+  "invite-team": () =>
+    import("../blocks/invite-team/invite-team.tsx").then((file) => ({ default: file.InviteTeam })),
   "job-page": () =>
     import("../blocks/job-page/job-page.tsx").then((file) => ({ default: file.JobPage })),
   "legal-page": () =>
@@ -294,6 +296,22 @@ export const blocks = {
     import("../blocks/settings-account/settings-account.tsx").then((file) => ({
       default: file.SettingsAccount,
     })),
+  "settings-appearance": () =>
+    import("../blocks/settings-appearance/settings-appearance.tsx").then((file) => ({
+      default: file.SettingsAppearance,
+    })),
+  "settings-billing": () =>
+    import("../blocks/settings-billing/settings-billing.tsx").then((file) => ({
+      default: file.SettingsBilling,
+    })),
+  "settings-members": () =>
+    import("../blocks/settings-members/settings-members.tsx").then((file) => ({
+      default: file.SettingsMembers,
+    })),
+  "settings-notifications": () =>
+    import("../blocks/settings-notifications/settings-notifications.tsx").then((file) => ({
+      default: file.SettingsNotifications,
+    })),
   "settings-page": () =>
     import("../blocks/settings-page/settings-page.tsx").then((file) => ({
       default: file.SettingsPage,
@@ -301,6 +319,10 @@ export const blocks = {
   "settings-password": () =>
     import("../blocks/settings-password/settings-password.tsx").then((file) => ({
       default: file.SettingsPassword,
+    })),
+  "settings-plans": () =>
+    import("../blocks/settings-plans/settings-plans.tsx").then((file) => ({
+      default: file.SettingsPlans,
     })),
   "settings-profile": () =>
     import("../blocks/settings-profile/settings-profile.tsx").then((file) => ({
