@@ -25,6 +25,13 @@ const view = (props: Partial<OnDutyOwnProps>) => (
 );
 const sentence = () => document.querySelector("[data-slot=on-duty-sentence]")?.textContent ?? "";
 
+const until = "2026-05-04T22:00:00Z";
+const ben = { id: "b", name: "Ben", phone: "+351 21 000 0000" };
+const isAt = (time: string) => void vi.setSystemTime(new Date(time));
+/** The hour that this computer's clock shows then. */
+const clockOf = (time: string) =>
+  new Date(time).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+
 function Taken() {
   const [self, setSelf] = useState("x");
   return view({
@@ -148,6 +155,44 @@ describe("OnDuty", () => {
     expect(sentence()).toBe("On duty: Ana Silva");
   });
 
+  it("takes the end from whatever it is given", () => {
+    const next = { person: ben, from: until };
+    const { rerender } = render(view({ duty: { label: "Night desk", now: ana, next } }));
+    expect(sentence()).toMatch(/^On duty: Ana Silva, until \d\d:00, then Ben$/);
+    rerender(view({ duty: { label: "Night desk", now: null, until } }));
+    expect(sentence()).toMatch(/^Nobody until \d\d:00$/);
+    rerender(
+      view({ duty: { label: "Night desk", now: null, until: "2026-05-04T21:00:00Z", next } }),
+    );
+    // Who comes counts more than when the plan ended.
+    expect(sentence()).toBe(`Nobody until ${clockOf(until)}`);
+  });
+
+  it("offers each way to reach them, and nothing around it without one", () => {
+    const actions = () => document.querySelector("[data-slot=on-duty-actions]");
+    const only = (part: object, props: Partial<OnDutyOwnProps> = {}) =>
+      view({ duty: { label: "Night desk", now: { id: "c", name: "Cem", ...part } }, ...props });
+    const { rerender } = render(only({}));
+    expect(actions()).toBeNull();
+    rerender(only({ href: "mailto:c@example.com" }));
+    expect(actions()).toHaveTextContent(/^Write to Cem$/);
+    rerender(only({ phone: "+351 21 000 0000" }));
+    expect(actions()).toHaveTextContent(/^Call Cem$/);
+    rerender(only({}, { onStandIn: () => {} }));
+    expect(actions()).toHaveTextContent(/^Stand in for Cem$/);
+  });
+
+  it("looks like nobody's time once it is over", async () => {
+    isAt("2026-05-04T21:59:30Z");
+    const { container } = render(view({}));
+    await act(async () => {});
+    expect(container).toHaveTextContent("Changes in 1 min");
+    expect(container.firstElementChild).toHaveAttribute("data-state", "on");
+    await passTime(120_000, 30_000);
+    expect(container).not.toHaveTextContent("Changes in");
+    expect(container.firstElementChild).toHaveAttribute("data-state", "nobody");
+  });
+
   it("tells whoever styles it where it stands", () => {
     const { container, rerender } = render(view({}));
     const root = container.firstElementChild;
@@ -176,10 +221,6 @@ describe("OnDuty", () => {
     render(view({ self: "a", onStandIn: () => {} }));
     expect(document.body).toHaveFocus();
   });
-
-  const until = "2026-05-04T22:00:00Z";
-  const ben = { id: "b", name: "Ben", phone: "+351 21 000 0000" };
-  const isAt = (time: string) => void vi.setSystemTime(new Date(time));
 
   it("says a gap before it comes and while it lasts, and calls whoever should be there", async () => {
     isAt("2026-05-04T21:50:00Z");
