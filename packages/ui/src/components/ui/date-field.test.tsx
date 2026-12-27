@@ -1,9 +1,9 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef, type FormEvent, useState } from "react";
+import { type ComponentType, createRef, type FormEvent, StrictMode, useState } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { DateSettingsProvider } from "../../hooks/use-date-settings.js";
 import { DateField, type DateFieldProps } from "./date-field.js";
@@ -288,6 +288,63 @@ it("is disabled by itself, its Field or a fieldset, and hands out its frame and 
   expect(ref.current).toHaveClass("w-40");
   expect(ref.current).toContainElement(inputRef.current);
   expect(inputRef.current).toHaveAttribute("aria-label", "month");
+});
+
+describe("in a page that a server sent", () => {
+  /** What somebody types into it before React wakes it, part by part, and where the focus is then. */
+  async function early(
+    typed: Record<string, string>,
+    focused?: string,
+    props?: DateFieldProps,
+    Example: ComponentType<DateFieldProps> = Birthday,
+  ) {
+    const onValueChange = vi.fn();
+    const page = (
+      <StrictMode>
+        <Example onValueChange={onValueChange} {...props} />
+      </StrictMode>
+    );
+    const container = document.createElement("div");
+    container.innerHTML = renderToString(page);
+    document.body.append(container);
+    onTestFinished(() => container.remove());
+    for (const [name, text] of Object.entries(typed)) part(name).value = text;
+    if (focused) part(focused).focus();
+    const root = await act(async () => hydrateRoot(container, page));
+    onTestFinished(() => act(() => root.unmount()));
+    return onValueChange;
+  }
+
+  it("keeps the parts that were typed before React woke the page", async () => {
+    const onValueChange = await early({ day: "4", month: "12", year: "1990" });
+    expect(texts()).toEqual(["04", "12", "1990"]);
+    expect(onValueChange.mock.calls).toEqual([["1990-12-04"]]);
+    expect(document.body).toHaveFocus();
+  });
+
+  it("goes on where somebody stopped, who typed all of it into the first part", async () => {
+    const onValueChange = await early({ day: "24.12.19" }, "day");
+    expect(texts()).toEqual(["24", "12", "19"]);
+    expect(part("year")).toHaveFocus();
+    await userEvent.keyboard("90");
+    expect(texts()).toEqual(["24", "12", "1990"]);
+    expect(onValueChange.mock.calls).toEqual([["1990-12-24"]]);
+  });
+
+  it("says what is wrong once the focus has gone elsewhere", async () => {
+    await early({ day: "4", month: "2" }, undefined, { locale: "en-GB" }, DateField);
+    expect(texts()).toEqual(["04", "02", "-"]);
+    expect(part("day")).toHaveAttribute("aria-invalid", "true");
+  });
+
+  it("says nothing when nobody has typed, and hears the first digit in a part that had the focus", async () => {
+    const onValueChange = await early({}, "month", { defaultValue: "1990-12-24" });
+    expect(texts()).toEqual(["24", "12", "1990"]);
+    expect(part("month")).toHaveFocus();
+    expect(onValueChange).not.toHaveBeenCalled();
+    await userEvent.keyboard("5");
+    expect(texts()).toEqual(["24", "05", "1990"]);
+  });
 });
 
 it("hydrates without a difference", async () => {

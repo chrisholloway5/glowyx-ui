@@ -182,7 +182,7 @@ export default {
   accessibility:
     "Each part is a spinbutton with its name in the reader's language, its number and its words: December for 12, 2 PM for the hour 14. Digits, letters of a month, arrows, Page Up and Page Down, Home, End, Backspace and Delete work in each, and Tab goes through them. After a part is left with a mistake, the parts have `aria-invalid`. Name the group: a part alone says only day or hour.",
   size: {
-    limit: 4100,
-    why: "It reads keys, phones without key names, input methods and the clipboard, for every part of a date and a time, so that no field does it again.",
+    limit: 4200,
+    why: "It reads keys, phones without key names, input methods, the clipboard and what was typed before the page woke up, for every part of a date and a time, so that no field does it again.",
   },
 } as const satisfies Item;
