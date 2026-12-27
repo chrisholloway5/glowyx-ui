@@ -75,7 +75,7 @@ export function FoodItem({
             )}
             <SectionTitle>{dish.name}</SectionTitle>
             <SectionDescription>{dish.description}</SectionDescription>
-            <p className="m-0 mt-1 font-medium text-lg tabular-nums">
+            <p suppressHydrationWarning className="m-0 mt-1 font-medium text-lg tabular-nums">
               {grows ? words.from(price) : price}
             </p>
           </SectionHeader>
