@@ -147,7 +147,12 @@ export default {
     {
       id: "clean-on-the-server",
       title: "Clean it on the server too",
-      text: "The editor takes out scripts, handlers, styles and unsafe links, whatever is pasted or in the value. But anybody can send your server a text without the editor. Clean the HTML there, before you show it to others.",
+      text: 'The editor takes out scripts, handlers, styles and unsafe links, whatever is pasted or in the value. But anybody can send your server a text without the editor. Clean the HTML there before you show it to others, with a list of what may stay: the tags of your `features`, `href` with http, https, mailto or tel, and `src` and `alt` of pictures. A picture is loaded from wherever its address leads, and that server learns who reads the text: allow your own addresses alone, or leave "image" out.',
+    },
+    {
+      id: "what-stays",
+      title: "What stays of a pasted text",
+      text: "Headings, lists, links and marks stay, from a web page, a mail or a word processor. Fonts, colours and alignment go. A table becomes a line for each row, with its words in it. In code, only the letters arrive.",
     },
     {
       id: "buttons",
@@ -180,7 +185,7 @@ export default {
     {
       id: "pictures",
       title: "Pictures",
-      text: "A picture is in the value once its address is there, so a form that is sent before goes without it. Give an `alt` with the address, or people who can't see the picture don't know of it. Pictures in a copied web page stay out: they are on somebody else's server.",
+      text: "A picture is in the value once its address is there, so a form that is sent before goes without it. Give an `alt` with the address, or people who can't see the picture don't know of it. Pictures in a copied web page stay out: they are on somebody else's server. The file can be anything that calls itself a picture, so check it on your server, and don't serve an SVG from your own address: it can hold a script.",
     },
     {
       id: "a-value-from-elsewhere",
@@ -190,7 +195,7 @@ export default {
     {
       id: "nodes-of-your-own",
       title: "Mentions and other nodes",
-      text: "For something that the editor doesn't have, such as a mention, a comment or a place to fill in, write a node of Lexical and give it in `additions`. `$read` makes it of an element in HTML, also of a pasted one, so check what is in it. `$write` says which element it is, and the editor escapes it. A child of the editor puts it in, with the `editor` of `useRichText`.",
+      text: "For something that the editor doesn't have, such as a mention, a comment or a place to fill in, write a node of Lexical and give it in `additions`. `$read` makes it of an element in HTML, also of a pasted one, so check what is in it. `$write` says which element it is, also when it is copied. The editor escapes it, but an address in an attribute is for you to check. A node holds words, in a line or as a block of its own, and no paragraphs, lists or tables. A child of the editor puts it in, with the `editor` of `useRichText`.",
       code: `const mention: RichTextAddition<MentionNode> = {
   node: MentionNode,
   $read: (element) => {
