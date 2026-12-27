@@ -1,3 +1,5 @@
+import { letterOf } from "./key-letter.js";
+
 /**
  * The keys of useListKeys, the list of them and the run of an action. It holds nothing: what a press
  * changes, it asks of the hook. Kept free of "use client".
@@ -54,12 +56,14 @@ const PAGE = 10;
 export function readListKey(
   {
     key,
+    code,
     shiftKey,
     ctrlKey,
     metaKey,
     altKey,
   }: {
     key: string;
+    code: string;
     shiftKey: boolean;
     ctrlKey: boolean;
     metaKey: boolean;
@@ -78,7 +82,7 @@ export function readListKey(
     if (shiftKey) return null;
     if (key === "Home") return to(0);
     if (key === "End") return to(rows - 1);
-    return key.toLowerCase() === "a" ? { to: "all" } : null;
+    return letterOf({ key, code }) === "a" ? { to: "all" } : null;
   }
   if (key === "ArrowUp") return to(row - 1, column, shiftKey);
   if (key === "ArrowDown") return to(row + 1, column, shiftKey);
@@ -150,6 +154,7 @@ export interface ListKeysStop {
 
 interface Press {
   key: string;
+  code: string;
   shiftKey: boolean;
   ctrlKey: boolean;
   metaKey: boolean;

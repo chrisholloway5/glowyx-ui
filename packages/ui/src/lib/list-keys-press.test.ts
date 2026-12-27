@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { listKeysHelp, readListKey } from "./list-keys-press.js";
 
 const at = { row: 0, rows: 3, column: -1, columns: 0, rtl: false };
-const none = { shiftKey: false, ctrlKey: false, metaKey: false, altKey: false };
+const none = { code: "", shiftKey: false, ctrlKey: false, metaKey: false, altKey: false };
 
 describe("readListKey", () => {
   it("holds a move within the list", () => {
@@ -18,12 +18,24 @@ describe("readListKey", () => {
   it.each([
     ["Ctrl+Shift+Home", { ctrlKey: true, shiftKey: true, key: "Home" }],
     ["Ctrl+B", { ctrlKey: true, key: "b" }],
+    ["Ctrl+Q on a French keyboard", { ctrlKey: true, key: "q", code: "KeyA" }],
     ["Shift+Page Up", { shiftKey: true, key: "PageUp" }],
     ["Shift+Home", { shiftKey: true, key: "Home" }],
     ["Shift+Enter", { shiftKey: true, key: "Enter" }],
     ["a letter", { key: "x" }],
   ])("leaves %s to the browser and the app", (_, press) => {
     expect(readListKey({ ...none, ...press }, at)).toBeNull();
+  });
+
+  it.each([
+    ["a Latin keyboard", { key: "a", code: "KeyA" }],
+    ["one with Caps Lock on", { key: "A", code: "KeyA" }],
+    ["a French one, where the A is elsewhere", { key: "a", code: "KeyQ" }],
+    ["a Russian one", { key: "ф", code: "KeyA" }],
+    ["a Greek one", { key: "α", code: "KeyA" }],
+  ])("chooses all with Ctrl or Cmd and A on %s", (_, press) => {
+    expect(readListKey({ ...none, ...press, ctrlKey: true }, at)).toEqual({ to: "all" });
+    expect(readListKey({ ...none, ...press, metaKey: true }, at)).toEqual({ to: "all" });
   });
 
   it("lists the keys that do something in this list, and no others", () => {
