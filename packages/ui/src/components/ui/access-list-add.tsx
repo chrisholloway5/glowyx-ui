@@ -1,0 +1,117 @@
+"use client";
+
+import { cn } from "cn";
+import { type FormEvent, type ForwardedRef, forwardRef, type ReactNode, useState } from "react";
+import { useAnnounce } from "../../hooks/use-announce.js";
+import { useAsyncAction } from "../../hooks/use-async-action.js";
+import { type PartProps, usePart } from "../../hooks/use-part.js";
+import {
+  type AccessListLabels,
+  type AccessRight,
+  accessListLabels,
+} from "../../lib/access-list-rules.js";
+import { AccessRightSelect } from "./access-list.js";
+import { Button } from "./button.js";
+import { Textarea } from "./textarea.js";
+
+type Size = "sm" | "md" | "lg";
+const sizes = { sm: "text-[0.8125rem]/5", md: "text-sm", lg: "text-base" };
+
+export interface AccessListAddOwnProps {
+  /** Draws the field in which people are chosen. */
+  picker: (props: { value: string[]; onValueChange: (value: string[]) => void }) => ReactNode;
+  /** Adds them. A rejected promise keeps what was entered and shows its message. */
+  onAdd: (ids: string[], right: string, note: string) => unknown;
+  /** What can be given. */
+  rights: readonly AccessRight[];
+  /** The id of the right that is chosen at first. Default the first one. */
+  defaultRight?: string | undefined;
+  /** Default `"md"`. */
+  size?: Size | undefined;
+  /** The words, for another language. */
+  labels?: Partial<AccessListLabels> | undefined;
+}
+
+export type AccessListAddProps = Omit<PartProps<"form">, keyof AccessListAddOwnProps | "children"> &
+  AccessListAddOwnProps;
+
+/** Adds people with a right and a note. */
+export const AccessListAdd = forwardRef<HTMLFormElement, AccessListAddProps>(function AccessListAdd(
+  { picker, onAdd, rights, defaultRight, size = "md", labels, className, ...props },
+  ref,
+) {
+  const words = { ...accessListLabels, ...labels };
+  const [ids, setIds] = useState<string[]>([]);
+  const [right, setRight] = useState(defaultRight ?? rights[0]?.id ?? "");
+  const [note, setNote] = useState("");
+  const [isMissing, setMissing] = useState(false);
+  const { announce, region } = useAnnounce();
+  const action = useAsyncAction(async () => {
+    await onAdd(ids, right, note.trim());
+  });
+
+  return usePart(
+    "form",
+    "access-list-add",
+    cn("flex w-full min-w-0 flex-col items-start gap-2", sizes[size]),
+    {
+      className,
+      noValidate: true,
+      onSubmit: async (event: FormEvent) => {
+        event.preventDefault();
+        setMissing(ids.length === 0);
+        if (ids.length === 0) return;
+        const result = await action.run();
+        if (!result.ok) return;
+        setIds([]);
+        setNote("");
+        announce(words.added(ids.length));
+      },
+      ...props,
+      children: (
+        <>
+          <div data-slot="access-list-picker" className="w-full min-w-0">
+            {picker({
+              value: ids,
+              onValueChange: (next) => {
+                setIds(next);
+                setMissing(false);
+              },
+            })}
+          </div>
+          {isMissing && (
+            <p data-slot="access-list-failed" role="alert" className="text-destructive">
+              {words.nobody}
+            </p>
+          )}
+          <Textarea
+            rows={2}
+            aria-label={words.note}
+            placeholder={words.note}
+            value={note}
+            onChange={(event) => setNote(event.target.value)}
+          />
+          <div data-slot="access-list-actions" className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
+            <AccessRightSelect
+              name={words.newRight}
+              value={right}
+              rights={rights}
+              size={size}
+              onChange={setRight}
+            />
+            <Button type="submit" size={size} loading={action.pending} focusableWhenDisabled>
+              {words.add}
+            </Button>
+          </div>
+          {action.error !== null && (
+            <p data-slot="access-list-failed" role="alert" className="text-destructive">
+              {(action.error as Error).message || words.failed}
+            </p>
+          )}
+          {region}
+        </>
+      ),
+    },
+    ref as ForwardedRef<HTMLElement>,
+  );
+});

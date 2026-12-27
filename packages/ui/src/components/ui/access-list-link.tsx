@@ -1,0 +1,111 @@
+"use client";
+
+import { cn } from "cn";
+import { LinkIcon } from "lucide-react";
+import { type ForwardedRef, forwardRef } from "react";
+import { useAsyncAction } from "../../hooks/use-async-action.js";
+import { type PartProps, usePart } from "../../hooks/use-part.js";
+import {
+  type AccessLink,
+  type AccessListLabels,
+  type AccessRight,
+  accessDay,
+  accessListLabels,
+} from "../../lib/access-list-rules.js";
+import { AccessRightSelect } from "./access-list.js";
+import { CopyField } from "./copy-field.js";
+import { Switch } from "./switch.js";
+
+type Size = "sm" | "md" | "lg";
+const sizes = { sm: "text-[0.8125rem]/5", md: "text-sm", lg: "text-base" };
+
+export interface AccessListLinkOwnProps {
+  /** The link: `right` is `null` while only the people on the list get in. */
+  link: AccessLink;
+  /** What the link can give. */
+  rights: readonly AccessRight[];
+  /** Runs with the link as it should be. A rejected promise shows its message. */
+  onLinkChange?: ((next: AccessLink) => unknown) | undefined;
+  /** Default `"md"`. */
+  size?: Size | undefined;
+  /** The language of days. Default the visitor's. */
+  locale?: Intl.LocalesArgument | undefined;
+  /** The words, for another language. */
+  labels?: Partial<AccessListLabels> | undefined;
+}
+
+export type AccessListLinkProps = Omit<
+  PartProps<"div">,
+  keyof AccessListLinkOwnProps | "children"
+> &
+  AccessListLinkOwnProps;
+
+/** The link to the thing: who gets in with it, and the address to copy. */
+export const AccessListLink = forwardRef<HTMLDivElement, AccessListLinkProps>(
+  function AccessListLink(
+    { link, rights, onLinkChange, size = "md", locale, labels, className, ...props },
+    ref,
+  ) {
+    const words = { ...accessListLabels, ...labels };
+    const action = useAsyncAction(async (_, next: AccessLink) => {
+      await onLinkChange?.(next);
+    });
+    const isOpen = link.right !== null;
+
+    return usePart(
+      "div",
+      "access-list-link",
+      cn("flex w-full min-w-0 flex-col items-start gap-2 wrap-anywhere", sizes[size]),
+      {
+        className,
+        "aria-busy": action.pending || undefined,
+        ...props,
+        children: (
+          <>
+            <div data-slot="access-list-line" className="flex flex-wrap items-center gap-2">
+              <LinkIcon data-slot="access-list-icon" aria-hidden="true" className="size-4" />
+              <span data-slot="access-list-text" className="font-medium">
+                {words.link}
+              </span>
+              <AccessRightSelect
+                name={words.link}
+                none={words.linkOff}
+                value={link.right ?? ""}
+                rights={rights}
+                size={size}
+                onChange={(right) => action.run({ ...link, right: right || null })}
+              />
+            </div>
+            {isOpen && (
+              <>
+                <CopyField size={size} label={words.address} value={link.url} />
+                <div data-slot="access-list-line" className="flex flex-wrap items-center gap-2">
+                  <Switch
+                    aria-label={words.password}
+                    checked={link.password ?? false}
+                    onCheckedChange={(password) => action.run({ ...link, password })}
+                  />
+                  <span data-slot="access-list-text" aria-hidden="true">
+                    {words.password}
+                  </span>
+                </div>
+              </>
+            )}
+            {isOpen && link.until !== undefined && (
+              <p data-slot="access-list-detail" suppressHydrationWarning>
+                {words.until(accessDay(link.until, locale))}
+              </p>
+            )}
+            {action.error !== null && (
+              <p data-slot="access-list-failed" role="alert" className="text-destructive">
+                {(action.error as Error).message || words.failed}
+              </p>
+            )}
+          </>
+        ),
+      },
+      ref as ForwardedRef<HTMLElement>,
+      { "data-open": isOpen ? "" : undefined },
+    );
+  },
+);

@@ -1,0 +1,32 @@
+import { expect, test } from "@playwright/test";
+import { fixture } from "../support.js";
+import type {} from "./access-list.fixture.js";
+
+const open = fixture("../items/access-list.fixture");
+
+test("fits a narrow screen with long names", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await open(page);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+  ).toBeLessThanOrEqual(0);
+});
+
+test("changes a right and removes a person from the keyboard", async ({ page }) => {
+  await open(page);
+  const select = page.getByRole("combobox", { name: "Right of Ben Okoro" });
+  await select.focus();
+  await page.keyboard.press("Enter");
+  await page.getByRole("option", { name: "Owner" }).press("Enter");
+  await expect(select).toContainText("Owner");
+  await expect(select).toBeFocused();
+  await page.getByRole("button", { name: "Remove Ben Okoro" }).press("Enter");
+  await expect(page.getByRole("combobox", { name: "Right of Lea Novak" })).toBeFocused();
+});
+
+test("puts the rights at the far side in right-to-left text", async ({ page }) => {
+  await open(page, { dir: "rtl" });
+  const name = await page.getByText("Ben Okoro", { exact: true }).boundingBox();
+  const select = await page.getByRole("combobox", { name: "Right of Ben Okoro" }).boundingBox();
+  expect(select?.x).toBeLessThan(name?.x ?? 0);
+});

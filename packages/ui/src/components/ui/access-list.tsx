@@ -1,0 +1,436 @@
+"use client";
+
+import { cn } from "cn";
+import { UsersIcon, XIcon } from "lucide-react";
+import { type ForwardedRef, forwardRef, memo, useEffect, useId, useRef, useState } from "react";
+import { useAnnounce } from "../../hooks/use-announce.js";
+import { useMergedRefs } from "../../hooks/use-merged-refs.js";
+import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import {
+  type AccessEntry,
+  type AccessListLabels,
+  type AccessRight,
+  accessDay,
+  accessInitials,
+  accessListLabels,
+  isLastOwner,
+} from "../../lib/access-list-rules.js";
+import { Avatar, AvatarFallback, AvatarImage } from "./avatar.js";
+import { Badge } from "./badge.js";
+import { Button } from "./button.js";
+import { ConfirmDialog } from "./confirm.js";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./select.js";
+
+type Size = "sm" | "md" | "lg";
+const sizes = { sm: "text-[0.8125rem]/5", md: "text-sm", lg: "text-base" };
+
+/** The select of a right, also of the pieces that add to the list. `name` is what a screen reader calls it. */
+export function AccessRightSelect({
+  name,
+  value,
+  rights,
+  size,
+  onChange,
+  none,
+  only,
+}: {
+  name: string;
+  value: string;
+  rights: readonly AccessRight[];
+  size: Size;
+  onChange: (right: string) => void;
+  /** A first choice that stands for no right, with the value "". */
+  none?: string | undefined;
+  /** The one right that can still be chosen. */
+  only?: string | undefined;
+}) {
+  const items = [
+    ...(none === undefined ? [] : [{ value: "", label: none, hint: undefined }]),
+    ...rights.map(({ id, label, hint }) => ({ value: id, label, hint })),
+  ];
+  return (
+    <Select items={items} value={value} onValueChange={(next) => onChange(next as string)}>
+      <SelectTrigger size={size} aria-label={name} className="w-auto min-w-0 max-w-full">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        {items.map((item) => (
+          <SelectItem
+            key={item.value}
+            value={item.value}
+            disabled={only !== undefined && item.value !== only}
+          >
+            <span data-slot="access-list-choice" className="flex flex-col">
+              {item.label}
+              {item.hint !== undefined && (
+                <span data-slot="access-list-hint" className="text-muted-foreground text-xs">
+                  {item.hint}
+                </span>
+              )}
+            </span>
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  );
+}
+
+interface RowProps {
+  entry: AccessEntry;
+  right: string;
+  rights: readonly AccessRight[];
+  words: AccessListLabels;
+  size: Size;
+  locale: Intl.LocalesArgument;
+  isSelf: boolean;
+  isLast: boolean;
+  isFixed: boolean;
+  isBusy: boolean;
+  failure: string | undefined;
+  owner: string | undefined;
+  canRemove: boolean;
+  onChange: (id: string, right: string) => void;
+  onRemove: (id: string) => void;
+}
+
+const Row = memo(function AccessListRow({
+  entry,
+  right,
+  rights,
+  words,
+  size,
+  locale,
+  isSelf,
+  isLast,
+  isFixed,
+  isBusy,
+  failure,
+  owner,
+  canRemove,
+  onChange,
+  onRemove,
+}: RowProps) {
+  const id = useId();
+  const label = rights.find((each) => each.id === right)?.label ?? right;
+  const { inherited } = entry;
+  return (
+    <li
+      data-slot="access-list-entry"
+      data-entry={entry.id}
+      data-kind={entry.kind}
+      data-pending={entry.pending ? "" : undefined}
+      aria-busy={isBusy || undefined}
+      className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 py-2"
+    >
+      <Avatar size="sm" aria-hidden="true">
+        {entry.src && <AvatarImage src={entry.src} alt="" />}
+        <AvatarFallback>
+          {entry.kind === "group" ? (
+            <UsersIcon data-slot="access-list-icon" className="size-4" />
+          ) : (
+            accessInitials(entry.name)
+          )}
+        </AvatarFallback>
+      </Avatar>
+      <div data-slot="access-list-who" className="min-w-40 flex-1">
+        <p data-slot="access-list-line" className="flex flex-wrap items-center gap-x-2">
+          <bdi data-slot="access-list-name" className="font-medium">
+            {entry.name}
+          </bdi>
+          {isSelf && (
+            <span data-slot="access-list-you" className="text-muted-foreground">
+              {words.you}
+            </span>
+          )}
+          {entry.kind !== "person" && (
+            <Badge variant="outline">{entry.kind === "guest" ? words.guest : words.group}</Badge>
+          )}
+          {entry.pending && <Badge variant="secondary">{words.pending}</Badge>}
+        </p>
+        <p
+          data-slot="access-list-detail"
+          className="text-muted-foreground"
+          suppressHydrationWarning
+        >
+          {entry.detail && <bdi data-slot="access-list-text">{entry.detail}</bdi>}
+          {entry.detail && entry.until ? ", " : null}
+          {entry.until && words.until(accessDay(entry.until, locale))}
+        </p>
+      </div>
+      <div data-slot="access-list-right" className="flex items-center justify-end gap-1">
+        {inherited || isFixed ? (
+          <span data-slot="access-list-fixed" className="text-end">
+            {label}
+            {inherited && (
+              <span data-slot="access-list-from" className="block text-muted-foreground text-xs">
+                {words.from}{" "}
+                {inherited.href ? (
+                  <a
+                    data-slot="access-list-link"
+                    href={inherited.href}
+                    className="inline-block min-h-6 rounded-sm underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
+                  >
+                    <bdi>{inherited.from}</bdi>
+                  </a>
+                ) : (
+                  <bdi data-slot="access-list-text">{inherited.from}</bdi>
+                )}
+              </span>
+            )}
+          </span>
+        ) : (
+          <>
+            <AccessRightSelect
+              name={words.rightOf(entry.name)}
+              value={right}
+              rights={rights}
+              size={size}
+              only={isLast ? owner : undefined}
+              onChange={(next) => onChange(entry.id, next)}
+            />
+            {canRemove && (
+              <Button
+                variant="ghost"
+                size={size === "lg" ? "icon" : "icon-sm"}
+                aria-label={words.remove(entry.name)}
+                aria-describedby={isLast ? `${id}last` : undefined}
+                disabled={isLast}
+                focusableWhenDisabled
+                onClick={() => onRemove(entry.id)}
+              >
+                <XIcon data-slot="access-list-icon" aria-hidden="true" />
+              </Button>
+            )}
+          </>
+        )}
+      </div>
+      {isLast && !isFixed && (
+        <p
+          id={`${id}last`}
+          data-slot="access-list-last"
+          className="basis-full text-muted-foreground text-xs"
+        >
+          {words.lastOwner}
+        </p>
+      )}
+      {failure !== undefined && (
+        <p data-slot="access-list-failed" role="alert" className="basis-full text-destructive">
+          {failure}
+        </p>
+      )}
+    </li>
+  );
+});
+
+export interface AccessListOwnProps {
+  /** Who has access. Default none. */
+  entries?: readonly AccessEntry[] | undefined;
+  /** What can be given. Default none. */
+  rights?: readonly AccessRight[] | undefined;
+  /** Runs when a right is chosen. A promise keeps the row waiting; a refusal brings the old right back. */
+  onRightChange?: ((id: string, right: string) => unknown) | undefined;
+  /** Removes an entry. It shows the button. Default none. */
+  onRemove?: ((id: string) => unknown) | undefined;
+  /** The id of the right that owns. The last person with it can't lose it. Default none. */
+  owner?: string | undefined;
+  /** The id of the entry of whoever looks. Changing it asks first. Default none. */
+  self?: string | undefined;
+  /** Text in place of the selects. Default `false`. */
+  readOnly?: boolean | undefined;
+  /** Default `"md"`. */
+  size?: Size | undefined;
+  /** The language of days. Default the visitor's. */
+  locale?: Intl.LocalesArgument | undefined;
+  /** The words, for another language. */
+  labels?: Partial<AccessListLabels> | undefined;
+}
+
+export type AccessListProps = Omit<PartProps<"div">, keyof AccessListOwnProps | "children"> &
+  AccessListOwnProps;
+
+/** What was chosen and hasn't come back from the app yet. */
+interface Choice {
+  right: string;
+  /** The right of the entry when it was chosen. Another one means that the app has moved on. */
+  was: string;
+  turn: number;
+  busy: boolean;
+}
+
+/** Who may see or change something: people and groups, with their rights. */
+export const AccessList = forwardRef<HTMLDivElement, AccessListProps>(function AccessList(
+  {
+    entries = [],
+    rights = [],
+    onRightChange,
+    onRemove,
+    owner,
+    self,
+    readOnly = false,
+    size = "md",
+    locale,
+    labels,
+    className,
+    ...props
+  },
+  forwardedRef,
+) {
+  const merged = useRef({ labels, words: { ...accessListLabels, ...labels } });
+  if (merged.current.labels !== labels) {
+    merged.current = { labels, words: { ...accessListLabels, ...labels } };
+  }
+  const words = merged.current.words;
+  const root = useRef<HTMLDivElement>(null);
+  const ref = useMergedRefs(root, forwardedRef);
+  const { announce, region } = useAnnounce();
+  const [choices, setChoices] = useState<Record<string, Choice>>({});
+  const [failures, setFailures] = useState<Record<string, string>>({});
+  const [question, setQuestion] = useState<{ id: string; right: string | null } | null>(null);
+  const [asking, setAsking] = useState(false);
+  const turns = useRef<Record<string, number>>({});
+  /** The entry that was removed and the ids that stood after and before it. */
+  const gone = useRef<{ id: string; near: string[] } | null>(null);
+
+  const rightOf = (entry: AccessEntry) => {
+    const choice = choices[entry.id];
+    return choice && choice.was === entry.right ? choice.right : entry.right;
+  };
+  const shown = entries.map((entry) => ({ ...entry, right: rightOf(entry) }));
+
+  const run = async (id: string, right: string | null) => {
+    const entry = entries.find((each) => each.id === id);
+    if (!entry) return;
+    const turn = (turns.current[id] ?? 0) + 1;
+    turns.current[id] = turn;
+    setFailures(({ [id]: _, ...rest }) => rest);
+    const choice = { right: right ?? rightOf(entry), was: entry.right, turn, busy: true };
+    setChoices((all) => ({ ...all, [id]: choice }));
+    if (right === null) {
+      const at = entries.indexOf(entry);
+      gone.current = {
+        id,
+        near: [...entries.slice(at + 1), ...entries.slice(0, at).reverse()].map((each) => each.id),
+      };
+    }
+    try {
+      await (right === null ? onRemove?.(id) : onRightChange?.(id, right));
+      if (turns.current[id] !== turn) return;
+      setChoices((all) => ({ ...all, [id]: { ...choice, busy: false } }));
+      announce(
+        right === null
+          ? words.removed(entry.name)
+          : words.changed(entry.name, rights.find((each) => each.id === right)?.label ?? right),
+      );
+    } catch (error) {
+      // An answer to what has been chosen anew since says nothing.
+      if (turns.current[id] !== turn) return;
+      if (right === null) gone.current = null;
+      setChoices(({ [id]: _, ...rest }) => rest);
+      setFailures((all) => ({
+        ...all,
+        [id]: (error instanceof Error && error.message) || words.failed,
+      }));
+    }
+  };
+
+  const change = useStableCallback((id: string, right: string) => {
+    const entry = shown.find((each) => each.id === id);
+    if (!entry || entry.right === right) return;
+    if (id === self) {
+      setQuestion({ id, right });
+      setAsking(true);
+    } else run(id, right);
+  });
+  const remove = useStableCallback((id: string) => {
+    if (id === self) {
+      setQuestion({ id, right: null });
+      setAsking(true);
+    } else run(id, null);
+  });
+
+  useEffect(() => {
+    const last = gone.current;
+    const box = root.current;
+    if (!last || !box || entries.some((entry) => entry.id === last.id)) return;
+    gone.current = null;
+    const active = box.ownerDocument.activeElement;
+    // Not from somewhere else, where somebody has gone to meanwhile.
+    if (active && active !== box.ownerDocument.body && !box.contains(active)) return;
+    const rows = [...box.querySelectorAll<HTMLElement>("[data-entry]")];
+    const next = last.near
+      .map((id) => rows.find((row) => row.dataset.entry === id))
+      .map((row) => row?.querySelector<HTMLElement>("[role=combobox]"))
+      .find(Boolean);
+    const add = box.parentElement?.querySelector<HTMLElement>(
+      "[data-slot=access-list-add] :is(input, [role=combobox])",
+    );
+    (next ?? add ?? box).focus();
+  });
+
+  return usePart(
+    "div",
+    "access-list",
+    cn(
+      "w-full min-w-0 rounded-sm text-foreground wrap-anywhere focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
+      sizes[size],
+    ),
+    {
+      className,
+      tabIndex: -1,
+      ...props,
+      children: (
+        <>
+          <ul
+            data-slot="access-list-list"
+            // Safari takes a list without the browser's own numbers for no list.
+            // biome-ignore lint/a11y/noRedundantRoles: see above
+            role="list"
+            aria-label={words.list}
+            className="flex list-none flex-col"
+          >
+            {shown.map((entry) => (
+              <Row
+                key={entry.id}
+                entry={entries.find((each) => each.id === entry.id) as AccessEntry}
+                right={entry.right}
+                rights={rights}
+                words={words}
+                size={size}
+                locale={locale}
+                isSelf={entry.id === self}
+                isLast={isLastOwner(shown, entry.id, owner)}
+                isFixed={readOnly}
+                isBusy={choices[entry.id]?.busy ?? false}
+                failure={failures[entry.id]}
+                owner={owner}
+                canRemove={onRemove !== undefined}
+                onChange={change}
+                onRemove={remove}
+              />
+            ))}
+          </ul>
+          {shown.length === 0 && (
+            <p data-slot="access-list-empty" className="text-muted-foreground">
+              {words.empty}
+            </p>
+          )}
+          <ConfirmDialog
+            open={asking}
+            onOpenChange={setAsking}
+            variant="destructive"
+            title={words.ownTitle}
+            description={words.ownText}
+            action={words.ownAction}
+            onConfirm={() => {
+              if (question) run(question.id, question.right);
+            }}
+          />
+          {region}
+        </>
+      ),
+    },
+    ref as ForwardedRef<HTMLElement>,
+    { "data-size": size },
+  );
+});
