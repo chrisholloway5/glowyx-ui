@@ -58,7 +58,8 @@ const whole = (record: data.Tool): data.Tool => ({
   },
 });
 
-function server(count = 60) {
+/** Few tools, as each row takes its time to draw here. With 60 there are pages to turn. */
+function server(count = 8) {
   const all = new Map<string, data.Tool>(
     Array.from({ length: count }, (_, at) => [`T-${at + 101}`, tool(at + 101)]),
   );
@@ -163,7 +164,7 @@ describe("one after another", () => {
   it("goes on to the first of the next page, and Back closes the record all the same", async () => {
     at("?q=Tool");
     const length = window.history.length;
-    draw({ server: server() });
+    draw({ server: server(60) });
     await choose(125);
     await panelOf(125);
     await press("Next tool");
@@ -206,11 +207,11 @@ it("lies over the list on a phone, which then shows its first columns only", asy
 describe("a link that somebody was sent", () => {
   it("opens the list and the record, also one that isn’t in it", async () => {
     at("?q=Tool+11&open=T-140");
-    const own = server();
+    const own = server(60);
     draw({ server: own });
     await panelOf(140);
     expect(own.find.mock.calls.at(-1)?.[0]).toMatchObject({ search: "Tool 11" });
-    expect(screen.getByText(data.labels.panel.notInList)).toBeTruthy();
+    expect(screen.getAllByText(data.labels.panel.notInList).length).toBeGreaterThan(0);
     // There is no list to go back to, so closing leaves the page where it is.
     await press("Close");
     await waitFor(() => expect(window.location.search).toBe("?q=Tool+11"));
@@ -264,7 +265,7 @@ describe("changing a record", () => {
     await choose(103);
     await panelOf(103);
     await write("price a day", "cheap{Enter}");
-    expect(await screen.findByText(data.labels.needRate)).toBeTruthy();
+    expect((await screen.findAllByText(data.labels.needRate)).length).toBeGreaterThan(0);
     expect(own.save).not.toHaveBeenCalled();
     expect([readRate(" 24,5 "), readRate("0"), readRate("-3"), readRate("1.234")]).toEqual([
       24.5,
@@ -310,11 +311,14 @@ describe("changing a record", () => {
     await panelOf(103);
     own.save.mockRejectedValueOnce(new TypeError("Failed to fetch"));
     const box = await write("name", "Mine{Enter}");
-    expect(await screen.findByText(data.labels.notSaved)).toBeTruthy();
+    // It stands at the field, and a moment later where a screen reader hears it, too.
+    expect((await screen.findAllByText(data.labels.notSaved)).length).toBeGreaterThan(0);
     expect((box as HTMLInputElement).value).toBe("Mine");
     own.save.mockRejectedValueOnce(new Error("This tool is locked for the stocktaking."));
     await userEvent.type(screen.getByRole("textbox", { name: "name" }), "{Enter}");
-    expect(await screen.findByText("This tool is locked for the stocktaking.")).toBeTruthy();
+    expect(
+      (await screen.findAllByText("This tool is locked for the stocktaking.")).length,
+    ).toBeGreaterThan(0);
   });
 
   it("takes a no that is returned for a no", async () => {
