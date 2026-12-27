@@ -53,7 +53,11 @@ describe("a node of somebody else's", () => {
   });
 
   it("is nothing when no letter is left in it", () => {
-    expect(through("<p><mark></mark></p>", { additions })).toBe("");
+    for (const html of ["<mark></mark>", "<mark><mark></mark></mark>", "<mark><br></mark>"]) {
+      expect(through(`<p>${html}</p>`, { additions }), html).toBe("");
+    }
+    const smiley = '<p><mark><img class="smiley"></mark></p>';
+    expect(through(smiley, { additions })).toBe(smiley);
     expect(through("<aside></aside>", { additions })).toBe("<aside><br></aside>");
   });
 

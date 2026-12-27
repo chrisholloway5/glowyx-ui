@@ -133,6 +133,9 @@ it("takes a smiley for the letters that it draws", () => {
   for (const sign of ["😀", "👩🏽‍🌾", "❤️", "🇨🇭"]) {
     expect(smiley(sign)).toBe(`<p>Hi <strong>${sign}</strong>!</p>`);
   }
+  expect(through('<pre>a <img src="s.png" alt="😀"><img src="s.png" alt="Logo"></pre>')).toBe(
+    "<pre><code>a 😀</code></pre>",
+  );
   for (const words of ["Logo", "", "1", "😀 Logo"]) expect(smiley(words)).toBe("<p>Hi !</p>");
 });
 

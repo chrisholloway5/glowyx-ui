@@ -370,7 +370,7 @@ const $isEmptyText = (additions: Additions) =>
   $getRoot().getTextContent().trim() === "" &&
   !additions.some(({ node }) =>
     // One that stood around letters, as a comment does, is nothing without them.
-    $nodesOfType(node).some((each) => !($isElementNode(each) && each.isInline() && each.isEmpty())),
+    $nodesOfType(node).some((each) => !($isElementNode(each) && each.isInline())),
   ) &&
   !$getRoot()
     .getChildren()

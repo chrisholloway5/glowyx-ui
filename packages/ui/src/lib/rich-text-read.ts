@@ -115,6 +115,10 @@ function wordItem(element: HTMLElement): { type: "bullet" | "number"; level: num
 const isWordMarker = (element: Element) =>
   /mso-list:\s*ignore/i.test(element.getAttribute("style") ?? "");
 
+/** Whether a picture draws letters, as mails and chats do with their smileys. */
+const isSmiley = (alt: string) =>
+  /^(?:[\p{Extended_Pictographic}\p{RI}\p{EMod}]|\u200d|\ufe0f)+$/u.test(alt);
+
 /** What a browser doesn't show, or what a program put there for itself. */
 const isHidden = (element: Element) =>
   // Those of a drawing or a formula, which may be named as those of a text are.
@@ -245,9 +249,7 @@ function $blocksIn(
       const src = pictureAddress(element.getAttribute("src") ?? "");
       const alt = element.getAttribute("alt") ?? "";
       if (src && pictures(src)) add([$createPicture(src, alt)]);
-      // Mails and chats draw their smileys, which are letters.
-      else if (/^(?:[\p{Extended_Pictographic}\p{RI}\p{EMod}]|\u200d|\ufe0f)+$/u.test(alt))
-        write(alt, run);
+      else if (isSmiley(alt)) write(alt, run);
       return;
     }
     if (tag === "hr") {
@@ -273,7 +275,9 @@ function $blocksIn(
     if (tag === "pre" && allowed.has("codeblock")) {
       for (const br of element.querySelectorAll("br")) br.replaceWith("\n");
       for (const each of element.querySelectorAll("*")) {
+        const alt = each.getAttribute("alt") ?? "";
         if (isHidden(each) || unread.has(each.localName)) each.remove();
+        else if (isSmiley(alt)) each.replaceWith(alt);
       }
       const named = element.querySelector("code[class*=language-]") ?? element;
       const code = $createCodeNode(/(?:^|\s)language-([\w+#.-]+)/.exec(named.className)?.[1]);
