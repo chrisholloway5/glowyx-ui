@@ -488,7 +488,7 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
         <Heading id={titleId} className="font-semibold text-xl">
           {title}
         </Heading>
-        <p className="text-muted-foreground text-sm tabular-nums">
+        <p suppressHydrationWarning className="text-muted-foreground text-sm tabular-nums">
           {labels.left(queue.length, written.format(queue.length))}
         </p>
       </div>
@@ -519,7 +519,7 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
                     onClick={() => open(item.id)}
                   >
                     <bdi className="font-medium">{item.title}</bdi>{" "}
-                    <span className="text-muted-foreground">
+                    <span suppressHydrationWarning className="text-muted-foreground">
                       <bdi>{labels.asked(item.by)}</bdi>
                       {item.amount !== undefined && <> · {money(item.amount)}</>}
                     </span>{" "}
@@ -529,7 +529,7 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
                       {refused[item.id] !== undefined && <> · {labels.refusedShort}</>}
                     </span>{" "}
                     {!!broken && (
-                      <span className="flex items-center gap-1">
+                      <span suppressHydrationWarning className="flex items-center gap-1">
                         <TriangleAlertIcon aria-hidden="true" className="size-3.5 shrink-0" />
                         {labels.broken(broken, written.format(broken))}
                       </span>
@@ -545,7 +545,7 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
               className="mt-2 flex flex-wrap items-center gap-2 rounded-md border border-border p-2"
               onClickCapture={hold}
             >
-              <p className="text-sm tabular-nums">
+              <p suppressHydrationWarning className="text-sm tabular-nums">
                 {labels.selected(picked.length, written.format(picked.length))}
                 {picked.some((item) => item.amount !== undefined) && (
                   <>
@@ -562,6 +562,7 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
                 )}
               </p>
               <Button
+                suppressHydrationWarning
                 size="sm"
                 onClick={(event) => {
                   if (event.detail < 2) decide(picked, "yes", "");
@@ -626,7 +627,7 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
                 >
                   <bdi>{current.title}</bdi>
                 </Below>
-                <p className="text-muted-foreground text-sm">
+                <p suppressHydrationWarning className="text-muted-foreground text-sm">
                   <bdi>{labels.asked(current.by)}</bdi> · {labels.askedAt(dated(current))}
                 </p>
               </div>
@@ -638,7 +639,14 @@ export const ApprovalQueue = forwardRef<HTMLElement, ApprovalQueueProps>(functio
                 </Alert>
               )}
               {current.amount !== undefined && (
-                <DescriptionList items={[{ term: labels.amount, value: money(current.amount) }]} />
+                <DescriptionList
+                  items={[
+                    {
+                      term: labels.amount,
+                      value: <span suppressHydrationWarning>{money(current.amount)}</span>,
+                    },
+                  ]}
+                />
               )}
               {facts.length > 0 && (
                 <DescriptionList

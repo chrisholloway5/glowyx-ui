@@ -156,7 +156,7 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
   const today =
     now === null
       ? ""
-      : new Intl.DateTimeFormat("en-CA", { timeZone, dateStyle: "short" }).format(now);
+      : new Intl.DateTimeFormat("en-CA-u-nu-latn", { timeZone, dateStyle: "short" }).format(now);
 
   // ---- What is changed and not yet shown by the app.
 
@@ -385,13 +385,6 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
     (a.next?.day ?? "9999").localeCompare(b.next?.day ?? "9999"),
   );
   const cards = ordered.map((deal) => ({ id: deal.id, column: deal.stage, deal }));
-  const nameOf = (deal: Deal) =>
-    [
-      deal.company,
-      money(deal.amount, deal.currency ?? currency),
-      deal.next ? labels.next(deal.next.what, sayDay(deal.next.day)) : labels.noStep,
-    ].join(", ");
-
   const focusIn = (event: FocusEvent<HTMLElement>) => {
     onFocus?.(event);
     inside.current = true;
@@ -425,6 +418,7 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
         </Heading>
         <Popover>
           <PopoverTrigger
+            suppressHydrationWarning
             render={<Button variant="outline" className="h-auto whitespace-normal" />}
           >
             {labels.expected(expected)}
@@ -474,6 +468,7 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
         </NativeSelect>
       </div>
       <p
+        suppressHydrationWarning
         ref={status}
         tabIndex={-1}
         className="text-muted-foreground text-sm focus-visible:outline-hidden"
@@ -505,7 +500,8 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
         label={labels.board}
         columns={columns}
         cards={cards}
-        getCardLabel={(card) => nameOf(card.deal)}
+        // Money and days are written otherwise by another browser: they stay out of the labels.
+        getCardLabel={(card) => card.deal.company}
         headingLevel={(headingLevel + 1) as 3 | 4}
         columnWidth="minmax(14rem, 1fr)"
         labels={boardLabels}
@@ -518,10 +514,14 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
           return (
             <KanbanColumn value={column.id} aria-describedby={sumId}>
               <KanbanColumnHeader count={null} />
-              <p id={sumId} className="px-3 pb-2 text-muted-foreground text-xs tabular-nums">
+              <p
+                suppressHydrationWarning
+                id={sumId}
+                className="px-3 pb-2 text-muted-foreground text-xs tabular-nums"
+              >
                 {labels.deals(stageDeals.length, written.format(stageDeals.length))} · {sums.sum}
                 {sums.apart.map((line) => (
-                  <span key={line} className="block">
+                  <span suppressHydrationWarning key={line} className="block">
                     {line}
                   </span>
                 ))}
@@ -541,11 +541,11 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
                     >
                       {/* The menu and the question are drawn inside the card, under its title. */}
                       <div data-card={deal.id} className="flex min-w-0 flex-col gap-1.5 text-sm">
-                        <p className="tabular-nums">
+                        <p suppressHydrationWarning className="tabular-nums">
                           {money(deal.amount, deal.currency ?? currency)}
                         </p>
                         <p className="text-muted-foreground text-xs">
-                          <bdi>
+                          <bdi suppressHydrationWarning>
                             {deal.next
                               ? labels.next(deal.next.what, sayDay(deal.next.day))
                               : labels.noStep}
@@ -553,7 +553,7 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
                           · <bdi>{deal.owner}</bdi>
                         </p>
                         {quietFor > quietAfter && (
-                          <p className="flex items-center gap-1 text-xs">
+                          <p suppressHydrationWarning className="flex items-center gap-1 text-xs">
                             <BellOffIcon aria-hidden="true" className="size-3.5 shrink-0" />
                             {labels.quiet(quietFor, written.format(quietFor))}
                           </p>

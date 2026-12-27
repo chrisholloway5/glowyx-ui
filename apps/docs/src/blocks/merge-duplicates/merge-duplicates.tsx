@@ -382,7 +382,7 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
           <Heading id={titleId} className="font-semibold text-xl">
             {title}
           </Heading>
-          <p className="text-muted-foreground text-sm tabular-nums">
+          <p suppressHydrationWarning className="text-muted-foreground text-sm tabular-nums">
             {labels.left(queue.length, written.format(queue.length))}
           </p>
         </div>
@@ -433,7 +433,9 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
               tabIndex={-1}
               className="rounded-sm font-semibold text-lg focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
             >
-              <bdi>{list.format(records.map((record) => record.label))}</bdi>
+              <bdi suppressHydrationWarning>
+                {list.format(records.map((record) => record.label))}
+              </bdi>
             </Below>
             {refused[current.id] !== undefined && (
               <p role="alert" className="text-destructive text-sm">
@@ -453,7 +455,9 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
               {records.map((record) => (
                 <li key={record.id} className="min-w-0">
                   <bdi className="font-medium text-foreground">{record.label}</bdi>
-                  <span className="block">{labels.made(madeOn(record))}</span>
+                  <span className="block" suppressHydrationWarning>
+                    {labels.made(madeOn(record))}
+                  </span>
                   <span className="block">
                     {record.id === kept.id ? labels.keeps : labels.goes}
                   </span>
@@ -559,7 +563,7 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
               ))}
               {others.flatMap((record) =>
                 record.linked.map((link) => (
-                  <p key={`${record.id} ${link.label}`}>
+                  <p suppressHydrationWarning key={`${record.id} ${link.label}`}>
                     {labels.moves(link.count, written.format(link.count), link.label)}
                   </p>
                 )),

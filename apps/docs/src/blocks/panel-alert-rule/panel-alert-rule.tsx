@@ -367,7 +367,7 @@ export const PanelAlertRule = forwardRef<HTMLElement, PanelAlertRuleProps>(funct
         {title}
       </Heading>
       {madeBy && (
-        <p className="text-muted-foreground text-sm">
+        <p suppressHydrationWarning className="text-muted-foreground text-sm">
           {people.some((person) => person.label === madeBy.name)
             ? labels.madeBy(madeBy.name, sayDay(madeBy.at))
             : labels.left(madeBy.name, sayDay(madeBy.at))}
@@ -377,6 +377,7 @@ export const PanelAlertRule = forwardRef<HTMLElement, PanelAlertRuleProps>(funct
         <>
           {/* biome-ignore lint/a11y/useSemanticElements: a fieldset would need a legend that is seen */}
           <div
+            suppressHydrationWarning
             ref={sentence}
             role="group"
             tabIndex={-1}
@@ -462,7 +463,9 @@ export const PanelAlertRule = forwardRef<HTMLElement, PanelAlertRuleProps>(funct
             </label>
             {!rule.on && <p className="font-medium">{labels.off}</p>}
           </div>
-          <p className="text-muted-foreground text-sm">{summary}</p>
+          <p suppressHydrationWarning className="text-muted-foreground text-sm">
+            {summary}
+          </p>
           {data && (
             <figure
               aria-label={labels.chart(figure.label)}
@@ -516,6 +519,7 @@ export const PanelAlertRule = forwardRef<HTMLElement, PanelAlertRuleProps>(funct
                 {isComplete && (
                   // The line itself, a slider that is tied to the field of the limit.
                   <div
+                    suppressHydrationWarning
                     role="slider"
                     tabIndex={0}
                     aria-label={labels.limit}
@@ -530,20 +534,25 @@ export const PanelAlertRule = forwardRef<HTMLElement, PanelAlertRuleProps>(funct
                     onKeyDown={onSliderKey}
                   >
                     <span className="h-0.5 w-full bg-destructive forced-colors:bg-[CanvasText]" />
-                    <span className="absolute end-0 rounded-sm border border-border bg-background px-1 text-xs">
+                    <span
+                      suppressHydrationWarning
+                      className="absolute end-0 rounded-sm border border-border bg-background px-1 text-xs"
+                    >
                       {written.format(rule.limit)}
                     </span>
                   </div>
                 )}
               </div>
               <figcaption className="flex flex-wrap justify-between gap-2 text-muted-foreground text-xs">
-                <span>{sayDay(data.first)}</span>
+                <span suppressHydrationWarning>{sayDay(data.first)}</span>
                 {usual && <span>{labels.usual}</span>}
-                <span>{sayDay(data.last)}</span>
+                <span suppressHydrationWarning>{sayDay(data.last)}</span>
               </figcaption>
             </figure>
           )}
-          <p className="font-medium text-sm">{answer}</p>
+          <p suppressHydrationWarning className="font-medium text-sm">
+            {answer}
+          </p>
           {(problem || failure) && (
             <p role="alert" className="text-destructive text-sm">
               {problem || failure}

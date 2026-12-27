@@ -122,7 +122,11 @@ function lettered(people: readonly DirectoryPerson[], locale: string, other: str
 /** The hour on the clock of a place, or NaN for a zone that nobody knows. */
 function hourIn(time: number, timeZone: string) {
   try {
-    const hour = new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone });
+    const hour = new Intl.DateTimeFormat("en-GB-u-nu-latn", {
+      hour: "numeric",
+      hourCycle: "h23",
+      timeZone,
+    });
     return Number(hour.format(time));
   } catch {
     return Number.NaN;
@@ -504,6 +508,7 @@ export const PeopleDirectory = forwardRef<HTMLElement, PeopleDirectoryProps>(
             {title}
           </Heading>
           <p
+            suppressHydrationWarning
             ref={count}
             tabIndex={-1}
             className="text-muted-foreground text-sm tabular-nums focus-visible:outline-hidden"
