@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { diffObjects, type ObjectDiffOptions } from "./object-diff-math.js";
+import { diffObjects, type ObjectDiffOptions, plainValue, writeEntry } from "./object-diff-math.js";
 
 const short = (before: unknown, after: unknown, options?: ObjectDiffOptions) =>
   diffObjects(before, after, options).map(({ kind, path }) => `${kind} ${path.join(".")}`);
@@ -191,6 +191,78 @@ describe("diffObjects", () => {
   it("gives the places of what moved", () => {
     expect(diffObjects([a, b], [b, a], byId)).toEqual([
       { path: ["b"], kind: "moved", before: 1, after: 0 },
+    ]);
+  });
+});
+
+describe("plainValue", () => {
+  it("gives a list and a moment as they are, and others as what they hold or say", () => {
+    const list = [1];
+    const moment = day("2027-01-01");
+    expect(plainValue(list)).toBe(list);
+    expect(plainValue(moment)).toBe(moment);
+    expect(plainValue(null)).toBeNull();
+    expect(plainValue(new Set([1, 2]))).toEqual([1, 2]);
+    expect(plainValue(new Map([["a", 1]]))).toEqual({ a: 1 });
+    expect(plainValue(/a/)).toBe("/a/");
+    // An error with keys of its own is told by those.
+    const error = Object.assign(new Error("no"), { code: 7 });
+    expect(plainValue(error)).toBe(error);
+  });
+});
+
+describe("writeEntry", () => {
+  const written = (before: unknown, after: unknown, how: ObjectDiffOptions = {}) =>
+    diffObjects(before, after, how).map((entry) => {
+      const texts = writeEntry(entry, { before, after }, how);
+      return [texts.before, texts.after];
+    });
+
+  it("writes lists and records like JSON, and leaves out what is hidden or ignored", () => {
+    const how: ObjectDiffOptions = {
+      listKey: "id",
+      hidden: (path) => path.join(".") === "x.b.secret",
+      ignore: (path) => path.at(-1) === "at",
+    };
+    const x = [
+      { id: "a", secret: 1, at: 2 },
+      { id: "b", secret: 3, t: "u", d: day("2027-01-01T00:00:00Z") },
+    ];
+    expect(written({}, { x }, how)).toEqual([
+      [
+        "undefined",
+        '[{"id": "a", "secret": 1}, {"id": "b", "secret": •••, "t": "u", "d": 2027-01-01T00:00:00.000Z}]',
+      ],
+    ]);
+  });
+
+  it("writes no holder of a value again, whether its lists go by ids or by places", () => {
+    for (const listKey of ["id", undefined]) {
+      const whole: Record<string, unknown> = { password: "secret" };
+      const item: Record<string, unknown> = { id: 7, whole };
+      whole.items = [{ id: 1 }, item];
+      const before = { items: [{ id: 1 }, { id: 7 }] };
+      const texts = written(before, whole, { listKey });
+      expect(texts).toEqual([
+        ["undefined", "…"],
+        ["undefined", "secret"],
+      ]);
+      expect(written({ items: [{ id: 1 }, { id: 7, whole: 1 }] }, whole, { listKey })[0]).toEqual([
+        "1",
+        "…",
+      ]);
+    }
+  });
+
+  it("puts in quotes and spells out only what would be missed", () => {
+    expect(written({ a: "x", b: "y ", c: 5n }, { a: "z", b: "w", c: 6 })).toEqual([
+      ["x", "z"],
+      ['"y "', "w"],
+      ["5", "6"],
+    ]);
+    expect(written({ a: 5n, b: "é" }, { a: "5", b: "e\u0301" })).toEqual([
+      ["5n", '"5"'],
+      ['"é"', '"e\\u0301"'],
     ]);
   });
 });
