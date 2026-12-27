@@ -31,7 +31,7 @@ export default function UseSpringPointer() {
         <span
           ref={dot}
           aria-hidden="true"
-          className="absolute size-8 -translate-1/2 rounded-full bg-primary forced-colors:bg-[Highlight]"
+          className="absolute top-1/2 left-1/2 size-8 -translate-1/2 rounded-full bg-primary forced-colors:bg-[Highlight]"
         />
       </div>
       <Button variant="outline" size="sm" onClick={() => setPlace(middle)}>

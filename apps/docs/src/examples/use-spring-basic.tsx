@@ -8,14 +8,14 @@ const days = ["Friday", "Saturday", "Sunday"];
 export default function UseSpringBasic() {
   const [chosen, setChosen] = useState(0);
   // In widths of the marker, which is as wide as a button.
-  const place = useSpring(chosen * 100, { damping: 0.6 });
+  const place = useSpring(chosen * 100, { damping: 0.8 });
 
   return (
     <div className="relative grid w-full max-w-sm grid-cols-3 rounded-lg border border-border bg-muted p-1">
       <span aria-hidden="true" className="absolute inset-1 grid grid-cols-3">
         <span
-          className="rounded-md bg-primary forced-colors:bg-[Highlight]"
-          style={{ transform: `translateX(${place}%)` }}
+          className="relative rounded-md bg-primary forced-colors:bg-[Highlight]"
+          style={{ insetInlineStart: `${place}%` }}
         />
       </span>
       {days.map((day, at) => (
