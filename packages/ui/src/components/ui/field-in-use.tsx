@@ -305,7 +305,7 @@ export const FieldInUse = forwardRef<HTMLDivElement, FieldInUseProps>(function F
       className={cn("flex min-w-0 flex-col gap-1.5", size === "sm" ? "text-xs" : "text-sm")}
     >
       {by && (
-        <div className="flex min-w-0 flex-wrap items-center gap-2">
+        <div data-slot="field-in-use-who" className="flex min-w-0 flex-wrap items-center gap-2">
           <Avatar size={face} aria-hidden="true">
             {by.src && <AvatarImage src={by.src} alt="" />}
             <AvatarFallback>{initialsOf(by.name)}</AvatarFallback>
@@ -331,7 +331,10 @@ export const FieldInUse = forwardRef<HTMLDivElement, FieldInUseProps>(function F
       )}
       {kept !== null && (
         <div data-slot="field-in-use-kept" className="flex min-w-0 flex-wrap items-center gap-2">
-          <span className="wrap-anywhere min-w-0 flex-1 whitespace-pre-wrap">
+          <span
+            data-slot="field-in-use-typed"
+            className="wrap-anywhere min-w-0 flex-1 whitespace-pre-wrap"
+          >
             {words.typed} <bdi>{kept}</bdi>
           </span>
           {!by && (

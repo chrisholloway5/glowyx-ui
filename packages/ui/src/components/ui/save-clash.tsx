@@ -345,7 +345,12 @@ export const SaveClash = forwardRef<HTMLDivElement, SaveClashProps>(function Sav
   };
 
   const text = (field: ClashField, one: unknown): ReactNode => {
-    if (isEmpty(one)) return <span className="text-muted-foreground italic">{words.empty}</span>;
+    if (isEmpty(one))
+      return (
+        <span data-slot="save-clash-empty" className="text-muted-foreground italic">
+          {words.empty}
+        </span>
+      );
     if (field.render) return field.render(one);
     if (one instanceof Date) {
       return formatDate(toWallTime(one, timeZone).slice(0, 10) as `${number}-${number}-${number}`, {
@@ -364,8 +369,13 @@ export const SaveClash = forwardRef<HTMLDivElement, SaveClashProps>(function Sav
       (one) => one as SaveClashSide,
     );
     return (
-      <div key={field.name} data-field={field.name} className="flex min-w-0 flex-col gap-2">
-        <span id={label} className="wrap-anywhere font-medium">
+      <div
+        data-slot="save-clash-field"
+        key={field.name}
+        data-field={field.name}
+        className="flex min-w-0 flex-col gap-2"
+      >
+        <span data-slot="save-clash-label" id={label} className="wrap-anywhere font-medium">
           {field.label}
         </span>
         <RadioGroup<SaveClashSide | null>
@@ -381,6 +391,7 @@ export const SaveClash = forwardRef<HTMLDivElement, SaveClashProps>(function Sav
         >
           {sides.map((one) => (
             <label
+              data-slot="save-clash-choice"
               key={one}
               className="flex min-h-6 min-w-0 cursor-(--glowyx-cursor-action,pointer) items-start gap-2 rounded-md border border-input p-2 has-data-checked:border-primary has-data-checked:inset-ring has-data-checked:inset-ring-primary"
             >
@@ -389,8 +400,11 @@ export const SaveClash = forwardRef<HTMLDivElement, SaveClashProps>(function Sav
                 aria-invalid={(asked && !side) || undefined}
                 className="mt-0.5"
               />
-              <span className="wrap-anywhere min-w-0 whitespace-pre-line">
-                <span className="font-medium">
+              <span
+                data-slot="save-clash-choice-text"
+                className="wrap-anywhere min-w-0 whitespace-pre-line"
+              >
+                <span data-slot="save-clash-side" className="font-medium">
                   {one === "mine"
                     ? words.mine
                     : one === "theirs"
@@ -411,7 +425,7 @@ export const SaveClash = forwardRef<HTMLDivElement, SaveClashProps>(function Sav
           ))}
         </RadioGroup>
         {side === "own" && choice && (
-          <div data-editor={field.name} className="min-w-0">
+          <div data-slot="save-clash-editor" data-editor={field.name} className="min-w-0">
             {field.edit?.({
               value: choice.value,
               onValueChange: (next) => choose(field, "own", next),
@@ -434,8 +448,12 @@ export const SaveClash = forwardRef<HTMLDivElement, SaveClashProps>(function Sav
       children: (
         <>
           {region}
-          <div className="flex min-w-0 flex-col gap-1">
-            <Heading id={`${id}-heading`} className="wrap-anywhere m-0 font-semibold text-lg">
+          <div data-slot="save-clash-head" className="flex min-w-0 flex-col gap-1">
+            <Heading
+              data-slot="save-clash-title"
+              id={`${id}-heading`}
+              className="wrap-anywhere m-0 font-semibold text-lg"
+            >
               {deleted ? words.deleted(their.name) : words.title(their.name)}
             </Heading>
             {their.at !== undefined && (
@@ -446,7 +464,11 @@ export const SaveClash = forwardRef<HTMLDivElement, SaveClashProps>(function Sav
                 tone="muted"
               />
             )}
-            {again && !deleted && <p className="m-0 text-muted-foreground">{again}</p>}
+            {again && !deleted && (
+              <p data-slot="save-clash-again" className="m-0 text-muted-foreground">
+                {again}
+              </p>
+            )}
           </div>
           {!deleted && (
             <>
@@ -454,7 +476,7 @@ export const SaveClash = forwardRef<HTMLDivElement, SaveClashProps>(function Sav
                 <Collapsible>
                   <CollapsibleTrigger>{words.joined(joined.length)}</CollapsibleTrigger>
                   <CollapsibleContent>
-                    <div className="flex flex-col gap-4 pt-2">
+                    <div data-slot="save-clash-joined" className="flex flex-col gap-4 pt-2">
                       {joined.map(({ name, from }) =>
                         fieldChoice(fieldNamed(name), from === "both" ? "mine" : from),
                       )}

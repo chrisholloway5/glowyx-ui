@@ -181,8 +181,15 @@ function Face({
         <AvatarFallback>{initialsOf(name)}</AvatarFallback>
       </Avatar>
       {writing && (
-        <span className="absolute -end-1 -bottom-1 flex size-3.5 items-center justify-center rounded-full border border-border bg-background">
-          <PencilIcon aria-hidden="true" className="size-2.5 rtl:-scale-x-100" />
+        <span
+          data-slot="record-viewers-writing"
+          className="absolute -end-1 -bottom-1 flex size-3.5 items-center justify-center rounded-full border border-border bg-background"
+        >
+          <PencilIcon
+            data-slot="record-viewers-pen"
+            aria-hidden="true"
+            className="size-2.5 rtl:-scale-x-100"
+          />
         </span>
       )}
     </span>
@@ -245,7 +252,7 @@ function ViewerList({ people, parts, onGoTo, around, now }: ListProps) {
     >
       <PopoverTitle>{people.length > 0 ? words.title : words.nobody}</PopoverTitle>
       {people.length > 0 && (
-        <ul className="m-0 flex list-none flex-col gap-3 p-0">
+        <ul data-slot="record-viewers-entries" className="m-0 flex list-none flex-col gap-3 p-0">
           {people.map((viewer) => {
             const part = viewer.part === undefined ? undefined : parts[viewer.part];
             return (
@@ -262,11 +269,17 @@ function ViewerList({ people, parts, onGoTo, around, now }: ListProps) {
                   writing={isWriting(viewer)}
                   size={around.size}
                 />
-                <span className="flex min-w-0 flex-1 flex-col text-sm">
+                <span
+                  data-slot="record-viewers-entry"
+                  className="flex min-w-0 flex-1 flex-col text-sm"
+                >
                   <bdi data-slot="record-viewers-name" className="wrap-anywhere font-medium">
                     {viewer.name}
                   </bdi>
-                  <span className="wrap-anywhere text-muted-foreground text-xs">
+                  <span
+                    data-slot="record-viewers-about"
+                    className="wrap-anywhere text-muted-foreground text-xs"
+                  >
                     {[
                       viewer.idle ? words.away : isWriting(viewer) ? words.writes : words.reading,
                       part,
@@ -399,7 +412,12 @@ export const RecordViewers = forwardRef<HTMLElement, RecordViewersProps>(functio
               >
                 <Faces people={people} max={max} size={size} />
                 {people.length === 0 && (
-                  <span className="px-2 text-muted-foreground text-xs">{words.nobody}</span>
+                  <span
+                    data-slot="record-viewers-nobody"
+                    className="px-2 text-muted-foreground text-xs"
+                  >
+                    {words.nobody}
+                  </span>
                 )}
               </PopoverTrigger>
               <PopoverContent
@@ -469,7 +487,7 @@ export const RecordViewersHere = forwardRef<HTMLSpanElement, RecordViewersHerePr
         children: (
           <>
             <Faces people={people} max={3} size={size} />
-            <span className="sr-only">
+            <span data-slot="record-viewers-here-text" className="sr-only">
               {people.length > 0 &&
                 sentence(people, words.here, {
                   locale: ownLocale ? locale : (around?.locale ?? locale),

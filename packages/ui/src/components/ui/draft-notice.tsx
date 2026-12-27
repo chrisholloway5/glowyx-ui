@@ -356,7 +356,9 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
       </span>
       {view === "thrown" && thrown ? (
         <>
-          <p className="wrap-anywhere m-0 min-w-0 flex-1">{words.thrown(thrown.when)}</p>
+          <p data-slot="draft-notice-thrown" className="wrap-anywhere m-0 min-w-0 flex-1">
+            {words.thrown(thrown.when)}
+          </p>
           <Button
             {...action(words.undo)}
             aria-label={`${words.undo}, ${words.draftFrom(thrown.when)}`}
@@ -379,7 +381,7 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
                   {words.several(offered.length)}
                 </span>
               )}
-              <span className="wrap-anywhere">
+              <span data-slot="draft-notice-sentence" className="wrap-anywhere">
                 {title && <bdi>{title}: </bdi>}
                 {heading}
                 {shown.changes !== undefined && ` · ${words.changes(shown.changes)}`}
@@ -401,7 +403,11 @@ export const DraftNotice = forwardRef<HTMLElement, DraftNoticeProps>(function Dr
                   <MenuTrigger
                     render={<Button size="sm" variant="ghost" aria-label={words.choose} />}
                   >
-                    <ChevronDownIcon aria-hidden="true" className="size-4" />
+                    <ChevronDownIcon
+                      data-slot="draft-notice-chevron"
+                      aria-hidden="true"
+                      className="size-4"
+                    />
                   </MenuTrigger>
                   <MenuContent>
                     <MenuRadioGroup

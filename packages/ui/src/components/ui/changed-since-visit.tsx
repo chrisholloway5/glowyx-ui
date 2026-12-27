@@ -265,7 +265,9 @@ export const ChangedPart = forwardRef<HTMLDivElement, ChangedPartProps>(function
                   seen && "opacity-30",
                 )}
               />
-              <span className="sr-only">{around?.words.changed(around.day(at), by)}</span>
+              <span data-slot="changed-changed-text" className="sr-only">
+                {around?.words.changed(around.day(at), by)}
+              </span>
             </>
           )}
           {children}
@@ -329,7 +331,7 @@ export const ChangedBar = forwardRef<HTMLDivElement, ChangedBarProps>(function C
       ...props,
       children: (
         <>
-          <span className="wrap-anywhere min-w-0 flex-1">
+          <span data-slot="changed-bar-text" className="wrap-anywhere min-w-0 flex-1">
             {entries.length > 0 ? words.count(entries.length, day) : words.none(day)}
             {place >= 0 && (
               <span data-slot="changed-bar-at" className="block text-muted-foreground">
@@ -338,7 +340,7 @@ export const ChangedBar = forwardRef<HTMLDivElement, ChangedBarProps>(function C
             )}
           </span>
           {entries.length > 0 && (
-            <span className="flex flex-wrap items-center gap-1.5">
+            <span data-slot="changed-bar-actions" className="flex flex-wrap items-center gap-1.5">
               <Button size="sm" variant="outline" onClick={() => go(-1)}>
                 {words.previous}
               </Button>
