@@ -81,6 +81,7 @@ test.describe("an article's file", () => {
     "a photo with a blank in its name": ["![A quay](my photo.jpg)", 1, /no blank in it/],
     "a picture within a line": ["Look: ![A quay](quay.svg)", 1, /a line of its own/],
     "a row without its end": ["| a | b |\n|---|---|\n| 1 | 2", 3, /begins and ends with/],
+    "a head without its signs": ["a | b\n|---|---|\n| 1 | 2 |", 1, /begins and ends with/],
     "a table without a line below its head": ["| a | b |\n| 1 | 2 |", 1, /begins with its head/],
     "a heading without a blank": ["One\n\n##Two", 3, /stands a blank/],
     "a heading with a line below it": ["Two\n---\n\nOne", 2, /a heading with ##/],

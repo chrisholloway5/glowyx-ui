@@ -262,6 +262,7 @@ export function readBlocks(
           stop(`this row has ${cells.length} cells, and its table ${head.length}`);
         rows.push(cells);
       }
+      if (/^\s*\|/.test(lineAt(at))) stop("a row of a table begins and ends with |");
       blocks.push({ kind: "table", head, numeric, rows });
       continue;
     }
@@ -278,8 +279,10 @@ export function readBlocks(
     if (/^\s*<[a-z!/]/i.test(line)) stop("HTML isn't read here");
     if (/^\s*(?:-{3,}|\*{3,}|_{3,})\s*$/.test(line))
       stop("a heading parts a sheet, and no line does");
-    if (/^\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)+$/.test(lineAt(at + 1)))
+    if (/^\s*\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)+\|?\s*$/.test(lineAt(at + 1)))
       stop("a row of a table begins and ends with |");
+    if (/^\s*\|/.test(line))
+      stop("a table begins with its head, and below that stands | --- | with as many parts");
     if (/^\[[^\]]+\]:\s/.test(line))
       stop("write the address of a link behind its words: [words](address)");
     const from = at;

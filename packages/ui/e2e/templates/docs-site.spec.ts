@@ -509,6 +509,10 @@ test("stops the build at a mistake in a sheet, and says where it is", async () =
     ["Text\n\n![](a.svg)", /one\.md:9/],
     ["```js colour=red\nx\n```", /one\.md:7.*colour/],
     ["Text\n\nA | B\n--|--\n1 | 2", /one\.md:9.*begins and ends/],
+    ["Text\n\n| A | B\n|---|---\n| 1 | 2", /one\.md:9.*begins and ends/],
+    ["Text\n\nA | B\n|---|---|\n| 1 | 2 |", /one\.md:9.*begins and ends/],
+    ["Text\n\n| 1 | 2 |\n| 3 | 4 |", /one\.md:9.*begins with its head/],
+    ["| A | B |\n|---|---|\n| 1 | 2 |\n| 3 | 4", /one\.md:10.*begins and ends/],
     ["A [word][a].\n\n[a]: https://a.example", /one\.md:9.*behind its words/],
   ];
   for (const [text, says] of cases) {

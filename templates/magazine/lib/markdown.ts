@@ -412,7 +412,7 @@ function readBlocks(lines: readonly string[], options: ReadOptions): Block[] {
     if (LINE.test(line)) stop("a heading with ## parts an article, and no line does");
     if (/^#{2,}[^#\s]/.test(line)) stop("between ## and the words of a heading stands a blank");
     if (/^\s*(?:[-*+]|\d{1,9}[.)])\s*$/.test(line)) stop("this point of a list has no words");
-    if (/^\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)+$/.test(lineAt(at + 1)))
+    if (/^\s*\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)+\|?\s*$/.test(lineAt(at + 1)))
       stop("a row of a table begins and ends with |");
     if (/^\s*\|/.test(line))
       stop("a table begins with its head, and below that stands | --- | with as many parts");
