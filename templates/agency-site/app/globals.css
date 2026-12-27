@@ -98,6 +98,10 @@ blockquote,
 figcaption {
   font-family: var(--font-serif);
 }
+/* In these weights the font that stands in until Archivo is there is no wider, and no line of a title breaks anew. */
+:root {
+  --glowyx-heading-weight: 700;
+}
 :where(h1, h2, h3, h4) {
   --font-weight-semibold: 760;
   --font-weight-bold: 800;
@@ -119,7 +123,7 @@ figcaption {
   display: grid;
   grid-template-columns: repeat(calc(var(--lines) - 1), var(--tread)) minmax(0, 1fr);
   --tread: clamp(1.25rem, 7cqi, 6rem);
-  font-weight: 820;
+  font-weight: 800;
   font-size: var(--size);
   letter-spacing: -0.045em;
 }
