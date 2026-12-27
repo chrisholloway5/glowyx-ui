@@ -124,8 +124,8 @@ test("the button prints the report and nothing beside it", async ({ page }) => {
     .toEqual(["Ostrand Swimming Hall: first quarter of 2026", "ARTICLE"]);
 });
 
-for (const dir of ["ltr", "rtl"] as const) {
-  test(`fits a small phone, ${dir}`, async ({ page }) => {
+for (const dir of [undefined, "rtl"] as const) {
+  test(`fits a small phone, ${dir ?? "ltr"}`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
     await openPiece(page, show, { dir });
     await expect(page.getByRole("figure", { name: "Heat in each week" })).toBeVisible();

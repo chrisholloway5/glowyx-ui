@@ -11,14 +11,12 @@ export default {
   keywords: [
     "report",
     "quarterly report",
-    "monthly report",
     "business review",
     "kpi",
     "print",
     "pdf",
     "charts",
     "analytics",
-    "statement",
   ],
   makeItYours: [
     {

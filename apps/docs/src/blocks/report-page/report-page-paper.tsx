@@ -217,7 +217,7 @@ export function Paper({
               text && (
                 <p
                   key={text}
-                  className="mt-3 text-pretty print:orphans-3 print:widows-3"
+                  className="mt-3 text-pretty print:[orphans:3] print:[widows:3]"
                   suppressHydrationWarning
                 >
                   {text}
