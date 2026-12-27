@@ -90,7 +90,10 @@ test("takes no press that was meant for the sum before the tip", { tag }, async 
   // The press is what ends the typing: the button still said the sum without the tip as the hand went down.
   await last(page).click();
   await expect(last(page)).toHaveText("Order, €40.20");
-  await expect(page.getByText("It comes to €40.20 now.").filter({ visible: true })).toBeVisible();
+  // Not by its words alone: they are read out from an element of their own as well.
+  await expect(
+    page.locator("[data-slot=inline-message-text]", { hasText: "It comes to €40.20 now." }),
+  ).toBeVisible();
   await expect(page.getByText("One moment, we are asking the kitchen.")).toHaveCount(0);
   await page.waitForTimeout(600);
   await expect(last(page)).toHaveText("Order, €40.20");

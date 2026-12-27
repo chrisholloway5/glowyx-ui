@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 794,
+    "components": 796,
     "templates": 6,
     "icons": 7085,
     "fonts": 532,
@@ -407,6 +407,8 @@
       "checkout-steps": "Checkout in Steps | A checkout that asks one thing at a time and folds each answer into a line.",
       "delivery-returns": "Delivery and Returns | What sending costs and how long it takes, by country, and how to send something back.",
       "food-item": "Dish Options | One dish with its sizes, extras and wishes, priced as you choose.",
+      "food-checkout": "Food Checkout | Where, when, a tip and how to pay, with a reason for every fee before ordering.",
+      "food-order-tracking": "Order on Its Way | A meal being cooked and brought: when it comes, how far it is, and whom to ask.",
       "product-details": "Product Details | The story, facts, care and papers of a product, open enough to be found.",
       "product-list": "Product List | A department of a shop: filters with the number behind each, an order, and more.",
       "product-page": "Product Page | One product with its pictures, choices, delivery day and the way into the cart.",

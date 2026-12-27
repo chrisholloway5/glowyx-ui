@@ -1072,8 +1072,10 @@ import fontZenKakuGothicNewItem from "../content/items/font-zen-kaku-gothic-new.
 import fontZenMaruGothicItem from "../content/items/font-zen-maru-gothic.ts";
 import fontZenOldMinchoItem from "../content/items/font-zen-old-mincho.ts";
 import fontZillaSlabItem from "../content/items/font-zilla-slab.ts";
+import foodCheckoutItem from "../content/items/food-checkout.ts";
 import foodItemItem from "../content/items/food-item.ts";
 import foodMenuItem from "../content/items/food-menu.ts";
+import foodOrderTrackingItem from "../content/items/food-order-tracking.ts";
 import footnotesItem from "../content/items/footnotes.ts";
 import forceLayoutItem from "../content/items/force-layout.ts";
 import forgotPasswordItem from "../content/items/forgot-password.ts";
@@ -2779,6 +2781,8 @@ export const items = listOf(
   checkoutStepsItem,
   deliveryReturnsItem,
   foodItemItem,
+  foodCheckoutItem,
+  foodOrderTrackingItem,
   productDetailsItem,
   productListItem,
   productPageItem,

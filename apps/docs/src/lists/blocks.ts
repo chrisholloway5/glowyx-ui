@@ -160,10 +160,18 @@ export const blocks = {
     })),
   "figures-row": () =>
     import("../blocks/figures-row/figures-row.tsx").then((file) => ({ default: file.FiguresRow })),
+  "food-checkout": () =>
+    import("../blocks/food-checkout/food-checkout.tsx").then((file) => ({
+      default: file.FoodCheckout,
+    })),
   "food-item": () =>
     import("../blocks/food-item/food-item.tsx").then((file) => ({ default: file.FoodItem })),
   "food-menu": () =>
     import("../blocks/food-menu/food-menu.tsx").then((file) => ({ default: file.FoodMenu })),
+  "food-order-tracking": () =>
+    import("../blocks/food-order-tracking/food-order-tracking.tsx").then((file) => ({
+      default: file.FoodOrderTracking,
+    })),
   "forgot-password": () =>
     import("../blocks/forgot-password/forgot-password.tsx").then((file) => ({
       default: file.ForgotPassword,
