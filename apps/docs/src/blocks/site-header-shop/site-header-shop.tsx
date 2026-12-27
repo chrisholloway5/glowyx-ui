@@ -137,7 +137,7 @@ export function SiteHeaderShop({
       first={
         <Container
           size="xl"
-          className="flex min-h-14 items-center gap-1 py-1.5 md:min-h-18 md:gap-6"
+          className="flex min-h-14 items-center gap-1 py-1.5 md:min-h-18 md:gap-[min(--spacing(6),4vw)]"
         >
           {everything.length > 0 && sheet}
           <div className="flex min-w-8">
