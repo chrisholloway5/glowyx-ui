@@ -1,6 +1,7 @@
 import { act, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -84,6 +85,25 @@ describe("AccessExplainer", () => {
     );
   });
 
+  it("writes the day for a German reader without the server and the browser telling apart", async () => {
+    const Real = Intl.DateTimeFormat;
+    const page = explainer({ locale: undefined, result: "allowed" });
+    const host = document.createElement("div");
+    document.body.append(host);
+    host.innerHTML = renderToString(page);
+    expect(host).toHaveTextContent("until May 3, 2027");
+    vi.spyOn(Intl, "DateTimeFormat").mockImplementation(function german(locale, options) {
+      return new Real(locale ?? "de-DE", options);
+    } as never);
+    const onRecoverableError = vi.fn();
+    const root = await act(async () => hydrateRoot(host, page, { onRecoverableError }));
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    expect(host).toHaveTextContent("until 3. Mai 2027");
+    act(() => root.unmount());
+    host.remove();
+    vi.restoreAllMocks();
+  });
+
   it("asks for access once, and says a refusal", async () => {
     let answer: (error?: Error) => void = () => {};
     const onAsk = vi.fn(
@@ -117,6 +137,14 @@ describe("AccessExplainer", () => {
     rerender(explainer({ status: "error", onRetry }));
     await userEvent.click(screen.getByRole("button", { name: "Try again" }));
     expect(onRetry).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps the focus when the button that was pressed goes", async () => {
+    const onRetry = vi.fn();
+    const { rerender, container } = render(explainer({ status: "error", onRetry }));
+    await userEvent.click(screen.getByRole("button", { name: "Try again" }));
+    rerender(explainer({ status: "loading", onRetry }));
+    expect(container.firstElementChild).toHaveFocus();
   });
 
   it("renders on a server, passes axe, merges className last and forwards ref", async () => {

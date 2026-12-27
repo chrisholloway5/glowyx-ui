@@ -6,6 +6,7 @@ import { type ForwardedRef, forwardRef, type ReactNode, useEffect, useRef, useSt
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useAsyncAction } from "../../hooks/use-async-action.js";
 import { useDateSettings } from "../../hooks/use-date-settings.js";
+import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import type { RightSource } from "../../lib/right-source.js";
@@ -183,6 +184,9 @@ export const AccessExplainer = forwardRef<HTMLDivElement, AccessExplainerProps>(
     const action = useAsyncAction(async () => {
       await onAsk?.();
     });
+
+    // "Try again" and "Ask for access" go once they have done their work.
+    useFocusHandover(root, `${status} ${result}`, () => root.current);
 
     // What has arrived after a wait is said, since nothing else tells of it.
     const before = useRef(status);
@@ -379,9 +383,13 @@ export const AccessExplainer = forwardRef<HTMLDivElement, AccessExplainerProps>(
     return usePart(
       "div",
       "access-explainer",
-      cn("flex w-full min-w-0 flex-col gap-3 text-foreground wrap-anywhere", sizes[size]),
+      cn(
+        "flex w-full min-w-0 flex-col gap-3 rounded-sm text-foreground wrap-anywhere focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
+        sizes[size],
+      ),
       {
         className,
+        tabIndex: -1,
         ...props,
         children: (
           <>
