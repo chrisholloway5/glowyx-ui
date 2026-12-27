@@ -61,7 +61,10 @@ export default function DataTableCardsOwnCardExample() {
     <DataTableCards table={table} label="Lamps" minCardWidth="12rem" rowHref={({ id }) => `#${id}`}>
       {({ maker, price, left, light }, { select, title }) => (
         <>
-          <div aria-hidden="true" className={`aspect-4/3 bg-linear-to-br ${light}`} />
+          <div
+            aria-hidden="true"
+            className={`aspect-4/3 forced-color-adjust-none bg-linear-to-br ${light}`}
+          />
           <div className="absolute start-3 top-3 rounded-md bg-card px-1.5">{select}</div>
           <div className="grid gap-1 p-4 text-sm">
             {title}
