@@ -1,12 +1,14 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { formatMoney } from "glowyx-ui";
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, expect, it, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { FoodMenu } from "./food-menu";
 import * as data from "./food-menu-data";
 import { isServed, type MenuLine, obstacleOf, sumsOf } from "./food-menu-order";
 
+// It is fetched with the first press, which on a busy machine takes longer than a test waits.
+beforeAll(() => import("./food-menu-windows"));
 afterEach(cleanup);
 
 const { labels, courses, delivery } = data;
@@ -116,6 +118,22 @@ it("asks for size and sauce, and doesn't add before both are chosen", async () =
   fireEvent.click(within(dialog).getByRole("button", { name: labels.addSum(euro("13.50")) }));
   await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   expect(within(order()).getByText("For two, Roasted pepper")).toBeTruthy();
+});
+
+it("says so when the sizes can't be fetched, and tries again with the next press", async () => {
+  vi.doMock("./food-menu-windows", () => {
+    throw new Error("offline");
+  });
+  render(<FoodMenu />);
+  const choose = screen.getByRole("button", { name: /^Choose for Flat bread with herbs/ });
+  fireEvent.click(choose);
+  // Beside the dish, and once more for who only hears the page.
+  await waitFor(() => expect(screen.getAllByText(labels.lost)).toHaveLength(2));
+  expect(screen.queryByRole("dialog")).toBeNull();
+  vi.doUnmock("./food-menu-windows");
+  fireEvent.click(choose);
+  expect(await screen.findByRole("dialog")).toBeTruthy();
+  expect(choose.closest("li")?.textContent).not.toContain(labels.lost);
 });
 
 it("leaves out what has nuts and what nobody has said, and names both", async () => {

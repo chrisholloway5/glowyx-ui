@@ -11,13 +11,10 @@ import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-  Drawer,
-  DrawerContent,
-  DrawerTitle,
-  DrawerTrigger,
   formatDate,
   formatMoney,
   formatTimeOfDay,
+  InlineMessage,
   Link,
   openingState,
   SearchField,
@@ -50,7 +47,7 @@ import {
   phone as ourPhone,
 } from "./food-menu-data";
 import { FoodMenuDish } from "./food-menu-dish";
-import { FoodMenuOptions } from "./food-menu-options";
+import { useLateWindows } from "./food-menu-late";
 import {
   containsOf,
   isServed,
@@ -139,6 +136,19 @@ export function FoodMenuBoard({
   const [isSending, setSending] = useState(false);
   const [answer, setAnswer] = useState<{ text: string; isFine: boolean } | null>(null);
   const { announce, region } = useAnnounce();
+  /** What couldn't be fetched: the id of a dish, or `true` for the order. */
+  const [missing, setMissing] = useState<string | true | null>(null);
+  const late = useLateWindows(open !== null || isOrderOpen, () => {
+    setMissing(open ?? true);
+    setOpen(null);
+    setOrderOpen(false);
+    announce(labels.lost);
+  });
+  const noWindow = (
+    <InlineMessage tone="error" toneLabel={null}>
+      {labels.lost}
+    </InlineMessage>
+  );
 
   // What the clock of the kitchen says. Before the page has woken up nobody knows it.
   const now = useNow({ now: at, paused: at !== null });
@@ -357,7 +367,12 @@ export function FoodMenuBoard({
   );
 
   return (
-    <div className="grid min-w-0 grid-cols-1 gap-y-6">
+    // biome-ignore lint/a11y/noStaticElementInteractions: it only fetches what a press will open
+    <div
+      className="grid min-w-0 grid-cols-1 gap-y-6"
+      onPointerEnter={late.fetch}
+      onFocus={late.fetch}
+    >
       <div className="flex min-w-0 flex-wrap items-center gap-x-6 gap-y-3">
         {delivery && collection && (
           <SegmentedControl
@@ -406,7 +421,7 @@ export function FoodMenuBoard({
               </p>
             )}
             {lost.length > 0 && (
-              <p className="m-0">
+              <p suppressHydrationWarning className="m-0">
                 {labels.missingNow} {lost.join(", ")}
               </p>
             )}
@@ -566,17 +581,19 @@ export function FoodMenuBoard({
                             headingLevel={headingLevel + 2}
                             count={count}
                             closed={closed}
-                            onAdd={() =>
-                              dish.groups?.length
-                                ? setOpen(dish.id)
-                                : addOne({ dish: dish.id, choices: {}, quantity: 1 })
-                            }
+                            isLoading={open === dish.id && late.isSlow}
+                            onAdd={() => {
+                              setMissing(null);
+                              if (dish.groups?.length) setOpen(dish.id);
+                              else addOne({ dish: dish.id, choices: {}, quantity: 1 });
+                            }}
                             allergens={allergens}
                             diets={diets}
                             currency={currency}
                             locale={locale}
                             labels={labels}
                           />
+                          {missing === dish.id && <div className="pb-4">{noWindow}</div>}
                         </li>
                       );
                     })}
@@ -605,38 +622,51 @@ export function FoodMenuBoard({
       {/* While it is open it stays, also without a line: the last one can be put back in there. */}
       {(lines.length > 0 || isOrderOpen) && (
         <StickyBar edge="bottom" variant="surface" className="py-3 @5xl/section:hidden">
-          <Drawer side="bottom" open={isOrderOpen} onOpenChange={setOrderOpen}>
-            <DrawerTrigger
-              render={
-                <Button
-                  size="lg"
-                  className="h-auto min-h-11 w-full whitespace-normal py-2"
-                  suppressHydrationWarning
-                />
-              }
-            >
-              <ShoppingBasketIcon aria-hidden="true" />
-              {labels.viewOrder(
-                sums.count,
-                sums.isAbout ? labels.about(money(sums.total)) : money(sums.total),
-              )}
-            </DrawerTrigger>
-            <DrawerContent closeLabel={labels.close}>
-              {cart(<DrawerTitle>{labels.order}</DrawerTitle>)}
-            </DrawerContent>
-          </Drawer>
+          {missing === true && <div className="pb-2">{noWindow}</div>}
+          <Button
+            size="lg"
+            className="h-auto min-h-11 w-full whitespace-normal py-2"
+            aria-haspopup="dialog"
+            aria-expanded={isOrderOpen && late.isReady}
+            loading={isOrderOpen && late.isSlow}
+            suppressHydrationWarning
+            onClick={(event) => {
+              // Safari doesn't focus what is pressed, and the drawer gives the focus back to what had it.
+              event.currentTarget.focus();
+              setMissing(null);
+              setOrderOpen(true);
+            }}
+          >
+            <ShoppingBasketIcon aria-hidden="true" />
+            {labels.viewOrder(
+              sums.count,
+              sums.isAbout ? labels.about(money(sums.total)) : money(sums.total),
+            )}
+          </Button>
         </StickyBar>
       )}
-      <FoodMenuOptions
-        dish={open === null ? null : (placeOf(courses, { dish: open })?.dish ?? null)}
-        onAdd={addOne}
-        onClose={() => setOpen(null)}
-        allergens={allergens}
-        without={choice.without}
-        currency={currency}
-        locale={locale}
-        labels={labels}
-      />
+      {late.windows && (
+        <>
+          <late.windows.FoodMenuOrder
+            open={isOrderOpen && late.isReady}
+            onOpenChange={setOrderOpen}
+            title={labels.order}
+            closeLabel={labels.close}
+          >
+            {cart}
+          </late.windows.FoodMenuOrder>
+          <late.windows.FoodMenuOptions
+            dish={(late.isReady && open && placeOf(courses, { dish: open })?.dish) || null}
+            onAdd={addOne}
+            onClose={() => setOpen(null)}
+            allergens={allergens}
+            without={choice.without}
+            currency={currency}
+            locale={locale}
+            labels={labels}
+          />
+        </>
+      )}
       {region}
     </div>
   );
