@@ -47,6 +47,7 @@ import {
   type LexicalNode,
   mergeRegister,
   ParagraphNode,
+  type PointCaret,
   type SerializedLexicalNode,
   type TextFormatType,
   TextNode,
@@ -283,6 +284,14 @@ function wordItem(element: HTMLElement): { type: "bullet" | "number"; level: num
 const isWordMarker = (element: Element) =>
   /mso-list:\s*ignore/i.test(element.getAttribute("style") ?? "");
 
+/** What a browser doesn't show, or what a program put there for itself. */
+const isLeftOut = (element: HTMLElement) =>
+  unread.has(element.localName) ||
+  element.hidden ||
+  element.style.display === "none" ||
+  isWordMarker(element) ||
+  element.className === "Apple-interchange-newline";
+
 /** Which heading stands for one of `level`: the text's own begin at the second. */
 function headingFor(level: number, allowed: Allowed): "h2" | "h3" | null {
   const [first, second] = level < 3 ? (["h2", "h3"] as const) : (["h3", "h2"] as const);
@@ -359,8 +368,7 @@ function $blocksIn(
 
   const readElement = (element: HTMLElement, outer: Run) => {
     const tag = element.localName;
-    if (unread.has(tag) || element.hidden || element.style.display === "none") return;
-    if (isWordMarker(element) || element.className === "Apple-interchange-newline") return;
+    if (isLeftOut(element)) return;
     const run = runOf(element, outer, allowed);
     if (tag === "br") {
       line().append($createLineBreakNode());
@@ -394,6 +402,8 @@ function $blocksIn(
     }
     if (tag === "pre" && allowed.has("codeblock")) {
       for (const br of element.querySelectorAll("br")) br.replaceWith("\n");
+      for (const each of element.querySelectorAll<HTMLElement>("*"))
+        if (isLeftOut(each)) each.remove();
       const named = element.querySelector("code[class*=language-]") ?? element;
       const code = $createCodeNode(/(?:^|\s)language-([\w+#.-]+)/.exec(named.className)?.[1]);
       const text = (element.textContent ?? "").replace(/\r\n?/g, "\n").replace(/\n$/, "");
@@ -463,18 +473,22 @@ function $fillList(
   $read: (item: Element) => LexicalNode[],
 ): LexicalNode[] {
   const pictures: LexicalNode[] = [];
-  for (const child of element.children) {
-    const nested = /^[uo]l$/.test(child.localName);
-    if (child.localName !== "li" && !nested) continue;
-    let made: LexicalNode[];
-    if (nested) {
-      // An old page may have a list right in a list, without an item around it.
-      const around = child.ownerDocument.createElement("li");
-      around.append(child.cloneNode(true));
-      made = $read(around);
-    } else {
-      made = $read(child);
+  // What stands in it without an item gets one: a list, as in old pages, or letters.
+  const added = new Set<Element>();
+  let around: Element | null = null;
+  for (const child of [...element.childNodes]) {
+    if ((child as Element).localName === "li") around = null;
+    else {
+      if (!around) {
+        around = element.ownerDocument.createElement("li");
+        child.before(around);
+        added.add(around);
+      }
+      around.append(child);
     }
+  }
+  for (const child of element.children) {
+    const made = $read(child);
     let item: ListItemNode | null = null;
     for (const each of made) {
       if ($isListNode(each)) {
@@ -489,7 +503,7 @@ function $fillList(
         list.append(item);
       } else if (each instanceof PictureNode) pictures.push(each);
     }
-    if (made.length === 0) list.append($createListItemNode());
+    if (made.length === 0 && !added.has(child)) list.append($createListItemNode());
   }
   return pictures;
 }
@@ -635,8 +649,8 @@ function $block(node: LexicalNode): string {
   if ($isCodeNode(node)) {
     const language = node.getLanguage();
     const named = language ? ` class="language-${quoted(language)}"` : "";
-    // Of a line break right after the tag, HTML makes nothing.
-    const text = node.getTextContent().replace(/^\n/, "\n\n");
+    // A browser shows nothing of a line break at the end, and it is left out again when it is read.
+    const text = node.getTextContent().replace(/\n$/, "\n\n");
     return `<pre><code${named}>${escaped(text)}</code></pre>`;
   }
   if (!$isElementNode(node)) return "";
@@ -687,11 +701,37 @@ const $unwrap = (node: ElementNode) => {
   node.remove();
 };
 
-/** Puts a divider or a picture between the blocks: what it came into is split. */
-export function $lift(node: LexicalNode): void {
-  if ($isRootNode(node.getParent())) return;
-  const at = $getSiblingCaret(node, "next");
-  $insertNodeToNearestRootAtCaret(node, at, { removeEmptyDestination: true });
+/** Puts a divider or a picture between the blocks. What it goes into is split, where both halves have something. */
+export function $putBetween(node: LexicalNode, at: PointCaret<"next">): void {
+  $insertNodeToNearestRootAtCaret(node, at, { $shouldSplit: () => false });
+}
+
+/** The same with one that is in a block, in whichever way it came there. */
+const $lift = (node: LexicalNode) => {
+  if (!$isRootNode(node.getParent())) $putBetween(node, $getSiblingCaret(node, "next"));
+};
+
+const $isBlock = (node: LexicalNode | null): node is ElementNode =>
+  $isElementNode(node) && !node.isInline();
+
+/** An item holds letters, or another list alone. Whatever else is pasted into it gets items beside it. */
+function $spread(item: ListItemNode): void {
+  const children = item.getChildren();
+  const [first] = children;
+  if (!children.some($isBlock) || (children.length === 1 && $isListNode(first))) return;
+  let last = item;
+  let line: ListItemNode | null = null;
+  for (const child of children) {
+    const own = $isBlock(child);
+    if (own || !line) {
+      line = $createListItemNode();
+      last.insertAfter(line);
+      last = line;
+    }
+    line.append(...(own && !$isListNode(child) ? child.getChildren() : [child]));
+    if (own) line = null;
+  }
+  item.remove();
 }
 
 /** No alignment, indent or style of a block: nothing here writes them. */
@@ -714,7 +754,10 @@ export function keepAllowed(editor: LexicalEditor, allowed: Allowed): () => void
       if (node.getStyle()) node.setStyle("");
     }),
     editor.registerNodeTransform(ParagraphNode, $plain),
-    editor.registerNodeTransform(ListItemNode, $plain),
+    editor.registerNodeTransform(ListItemNode, (node) => {
+      $plain(node);
+      $spread(node);
+    }),
     editor.registerNodeTransform(HeadingNode, (node) => {
       const tag = headingFor(Number(node.getTag()[1]), allowed);
       if (!tag) node.replace($createParagraphNode(), true);

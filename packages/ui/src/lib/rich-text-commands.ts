@@ -32,6 +32,7 @@ import {
   $isQuoteNode,
 } from "@lexical/rich-text";
 import {
+  $addUpdateTag,
   $caretFromPoint,
   $create,
   $createLineBreakNode,
@@ -41,7 +42,6 @@ import {
   $getRoot,
   $getSelection,
   $insertNodes,
-  $insertNodeToNearestRootAtCaret,
   $isDecoratorNode,
   $isElementNode,
   $isLineBreakNode,
@@ -50,13 +50,14 @@ import {
   $isRootNode,
   $isTextNode,
   type ElementNode,
+  HISTORY_PUSH_TAG,
   INDENT_CONTENT_COMMAND,
   type LexicalEditor,
   type LexicalNode,
   OUTDENT_CONTENT_COMMAND,
   type RangeSelection,
 } from "lexical";
-import { DividerNode, type RichTextFeature, textMarks } from "./rich-text-format.js";
+import { $putBetween, DividerNode, type RichTextFeature, textMarks } from "./rich-text-format.js";
 
 export type Kind = "paragraph" | "h2" | "h3" | "bullets" | "numbers" | "quote" | "codeblock";
 type Active = Readonly<Partial<Record<Kind | RichTextFeature, boolean | "mixed">>>;
@@ -194,8 +195,8 @@ export function $insertObject(node: LexicalNode): void {
       selection.anchor.getNode(),
       (each) => $isElementNode(each) && !each.isInline() && !$isRootNode(each),
     );
-    $insertNodeToNearestRootAtCaret(node, at, { removeEmptyDestination: true });
-    // The caret stood at its start, so there is no first half.
+    $putBetween(node, at);
+    // It takes the place of an empty line.
     if ($isElementNode(line) && line.isEmpty()) line.remove();
   } else $insertNodes([node]);
   const next = node.getNextSibling();
@@ -293,36 +294,6 @@ export function $moveItem(editor: LexicalEditor, out: boolean): void {
   editor.dispatchCommand(out ? OUTDENT_CONTENT_COMMAND : INDENT_CONTENT_COMMAND, undefined);
 }
 
-export function $pasteText(text: string): void {
-  const lines = text.replace(/\r\n?/g, "\n").replace(/(?<!\n)\n+$/, "");
-  const selection = $getSelection();
-  if (!/\n{2,}/.test(lines)) {
-    if ($isRangeSelection(selection)) selection.insertRawText(lines);
-    return;
-  }
-  // An empty line stands between two paragraphs.
-  $insertNodes(
-    lines.split(/\n{2,}/).map((part) => {
-      const block = $createParagraphNode();
-      for (const [i, line] of part.split("\n").entries()) {
-        if (i > 0) block.append($createLineBreakNode());
-        if (line) block.append($createTextNode(line));
-      }
-      return block;
-    }),
-  );
-}
-
-/**
- * Whether the files of a paste only picture its text, as with cells of a spreadsheet. A file that is
- * copied in a file manager brings its name as text, and then the file is meant.
- */
-export function isPictureOfText(files: readonly File[], data: DataTransfer): boolean {
-  const text = data.getData("text/plain").trim();
-  if (!text) return false;
-  return !text.split(/[\r\n]+/).every((line) => files.some(({ name }) => line.endsWith(name)));
-}
-
 /** Links what is selected, changes the link at the caret, or writes the address where neither is. */
 export function $setLink(address: string | null): void {
   const selection = $getSelection();
@@ -336,6 +307,8 @@ export function $setLink(address: string | null): void {
     }
     return;
   }
+  // A link that only gets another address counts as no change otherwise, and Undo would pass over it.
+  $addUpdateTag(HISTORY_PUSH_TAG);
   $toggleLink(address, { rel: null });
 }
 

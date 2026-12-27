@@ -1,8 +1,7 @@
 "use client";
 
-import { $isCodeNode, registerCodeIndentation } from "@lexical/code-core";
+import { registerCodeIndentation } from "@lexical/code-core";
 import { createEmptyHistoryState, registerHistory } from "@lexical/history";
-import { $createLinkNode, $toggleLink } from "@lexical/link";
 import { registerList } from "@lexical/list";
 import { registerMarkdownShortcuts } from "@lexical/markdown";
 import { DRAG_DROP_PASTE, registerRichText } from "@lexical/rich-text";
@@ -12,16 +11,11 @@ import {
   $create,
   $createNodeSelection,
   $createParagraphNode,
-  $createTextNode,
-  $findMatchingParent,
   $getNearestNodeFromDOMNode,
   $getRoot,
   $getSelection,
-  $insertNodes,
   $isDecoratorNode,
-  $isElementNode,
   $isNodeSelection,
-  $isParagraphNode,
   $isRangeSelection,
   $nodesOfType,
   $onUpdate,
@@ -88,11 +82,9 @@ import {
   $isInCode,
   $isTabTaken,
   $moveItem,
-  $pasteText,
   $setKind,
   $setLink,
   type AtCaret,
-  isPictureOfText,
   type Kind,
   shortcutsFor,
 } from "../../lib/rich-text-commands.js";
@@ -105,16 +97,15 @@ import {
   $writeJson,
   $writeText,
   DividerNode,
-  isInlineHtml,
   keepAllowed,
   PictureNode,
-  pastedAddress,
   pictureAddress,
   plainText,
   richTextNodes,
   textMarks,
   typedAddress,
 } from "../../lib/rich-text-format.js";
+import { $paste, isPictureOfText } from "../../lib/rich-text-paste.js";
 import { $keepPlace, $putPlace } from "../../lib/rich-text-place.js";
 import { FormValue, type FormValueField } from "./form-value.js";
 
@@ -513,43 +504,9 @@ function useLexical(options: Options) {
     }
   });
 
-  const $paste = useStableCallback((html: string, text: string) => {
-    const selection = $getSelection();
-    if (!$isRangeSelection(selection) && !$isNodeSelection(selection)) return;
-    if ($isRangeSelection(selection)) {
-      if ($findMatchingParent(selection.anchor.getNode(), $isCodeNode)) {
-        selection.insertRawText(text);
-        return;
-      }
-      const address = allowed.has("link") ? pastedAddress(text) : null;
-      if (address && !selection.isCollapsed()) {
-        $toggleLink(address, { rel: null });
-        return;
-      }
-      if (address) {
-        $insertNodes([
-          $createLinkNode(address, { rel: null }).append($createTextNode(text.trim())),
-        ]);
-        return;
-      }
-    }
+  const $take = useStableCallback((html: string, text: string) => {
     const pictures = (src: string) => copied.has(src) || uploads.current.has(src);
-    const nodes = html ? $readHtml(html, { allowed, pictures }) : [];
-    const [only] = nodes;
-    if (
-      nodes.length === 1 &&
-      $isElementNode(only) &&
-      $isParagraphNode(only) &&
-      isInlineHtml(html)
-    ) {
-      $insertNodes(only.getChildren());
-    } else if (nodes.length > 0) {
-      $insertNodes(nodes);
-    } else if (text) {
-      $pasteText(text);
-    } else if (/<img[\s/]/i.test(html)) {
-      options.onNotice(options.labels.pictureRefused);
-    }
+    if (!$paste(html, text, { allowed, pictures })) options.onNotice(options.labels.pictureRefused);
   });
 
   const onUpdate = useStableCallback((tags: ReadonlySet<string>, changed: boolean) => {
@@ -630,7 +587,7 @@ function useLexical(options: Options) {
               return true;
             }
             const [html, text] = [data.getData("text/html"), data.getData("text/plain")];
-            editor.update(() => $paste(html, text), { tag: PASTE_TAG });
+            editor.update(() => $take(html, text), { tag: PASTE_TAG });
             return true;
           },
           COMMAND_PRIORITY_LOW,
@@ -644,7 +601,7 @@ function useLexical(options: Options) {
             const text = data.getData("text/plain");
             if (/Drop$|Yank$/.test(given.inputType)) {
               $addUpdateTag(PASTE_TAG);
-              $paste(data.getData("text/html"), text);
+              $take(data.getData("text/html"), text);
             } else $getSelection()?.insertText(text || given.data || "");
             return true;
           },
@@ -723,7 +680,7 @@ function useLexical(options: Options) {
           COMMAND_PRIORITY_LOW,
         ),
       ),
-    [editor, store, latest, onUpdate, addPictures, $paste],
+    [editor, store, latest, onUpdate, addPictures, $take],
   );
 
   const run = useStableCallback((command: RichTextCommand, value?: string | null): boolean => {

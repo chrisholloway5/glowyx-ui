@@ -12,6 +12,7 @@ import {
   keepAllowed,
   richTextNodes,
 } from "./rich-text-format.js";
+import { $paste } from "./rich-text-paste.js";
 
 const allowed = new Set(richTextFeatures);
 
@@ -38,6 +39,21 @@ function after(html: string, run: (editor: LexicalEditor) => void): string {
   editor.update(() => $getRoot().getAllTextNodes(), discrete);
   return editor.getEditorState().read($writeHtml);
 }
+
+describe("pasted blocks", () => {
+  const list = "<ul><li>a<ul><li>de|ep</li><li>x</li></ul></li></ul>";
+
+  it("become items in a list within a list", () => {
+    const html = "<p>one</p><h2>two</h2><p>three</p>";
+    const out = after(list, () => void $paste(html, "", { allowed, pictures: true }));
+    expect(
+      out
+        .replace(/<[^>]*>/g, " ")
+        .trim()
+        .split(/\s+/),
+    ).toEqual(["a", "deone", "two", "threeep", "x"]);
+  });
+});
 
 describe("a divider or a picture", () => {
   it.each([

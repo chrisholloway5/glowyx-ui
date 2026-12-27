@@ -322,6 +322,16 @@ describe("commands", () => {
     expect(last()).toBe("<p>bench</p>");
   });
 
+  it("take back the new address of a link", async () => {
+    const link = '<p><a href="https://example.com/a">bench</a></p>';
+    const { last } = draw({ defaultValue: link });
+    await selectAll();
+    await does(() => api.run("link", "example.com/b"));
+    expect(last()).toBe(link.replace("/a", "/b"));
+    await does(() => api.run("undo"));
+    expect(last()).toBe(link);
+  });
+
   it("ask for an address", async () => {
     const onLinkRequest = vi.fn(async () => "ines@example.com");
     const { last } = draw({ defaultValue: "<p>Ines</p>", onLinkRequest });

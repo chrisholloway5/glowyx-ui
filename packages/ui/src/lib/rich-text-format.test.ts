@@ -71,7 +71,22 @@ describe("what a word processor copies", () => {
   });
 });
 
+it("keeps the empty lines at both ends of code", () => {
+  const code = "<pre><code>\n\na\n\n</code></pre>";
+  expect(through(code)).toBe(code);
+});
+
+it("leaves out of code what doesn't show either", () => {
+  expect(through("<pre>a<script>x</script><br>b</pre>")).toBe("<pre><code>a\nb</code></pre>");
+});
+
 describe("a list", () => {
+  it("keeps what stands in it without an item", () => {
+    expect(
+      through("<ul> <li>a</li> b <b>c</b><ul><li>d</li></ul> <!-- x --> <li></li> </ul>"),
+    ).toBe("<ul><li>a</li><li>b <strong>c</strong><ul><li>d</li></ul></li><li></li></ul>");
+  });
+
   it("begins with a number that a list can have", () => {
     expect(through('<ol start="99999999999999999999"><li>a</li></ol>')).toBe("<ol><li>a</li></ol>");
     expect(through('<ol start="-3"><li>a</li></ol>')).toBe('<ol start="-3"><li>a</li></ol>');
