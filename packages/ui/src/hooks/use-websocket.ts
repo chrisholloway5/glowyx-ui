@@ -68,7 +68,7 @@ export type SocketAddress = string | null | (() => string | Promise<string>);
 /** How long it has to hold until the pauses begin with the shortest again, in milliseconds. */
 const HELD = 10_000;
 
-const isRefusal = ({ code }: CloseEvent) => code === 1008 || (code >= 4000 && code < 5000);
+const isRefusal = ({ code }: CloseEvent) => code === 1008 || code >= 4000;
 
 type Answer = Pick<UseWebSocketReturn, "status" | "retryAt">;
 const idle: Answer = { status: "idle", retryAt: null };

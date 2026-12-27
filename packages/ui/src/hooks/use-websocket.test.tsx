@@ -206,6 +206,56 @@ describe("useWebSocket", () => {
     expect(address).toHaveBeenCalledTimes(asked + 1);
   });
 
+  it.each([
+    ["the network is back", () => window.dispatchEvent(new Event("online"))],
+    ["the tab is shown", () => setVisible("visible")],
+    ["it is asked to", (reconnect: () => void) => reconnect()],
+  ])("tries at once when %s, and not when the tab is hidden", async (_, happen) => {
+    const { result } = await start({ address: "wss://a", retry: steady });
+    last().cut();
+    setVisible("hidden");
+    await settle();
+    expect(made()).toHaveLength(1);
+    act(() => void happen(result.current.reconnect));
+    await settle();
+    expect(made()).toHaveLength(2);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("begins with the shortest pause again when somebody asks for a try", async () => {
+    const { result } = await start({ address: "wss://a", retry: steady });
+    last().cut();
+    await pass(1000);
+    last().cut();
+    act(() => result.current.reconnect());
+    await settle();
+    last().cut();
+    expect(result.current.retryAt).toBe(Date.now() + 1000);
+  });
+
+  it("stays idle without an address, whatever is asked", async () => {
+    const { result } = await start({ address: null });
+    act(() => {
+      result.current.reconnect();
+      result.current.close();
+      window.dispatchEvent(new Event("pagehide"));
+      window.dispatchEvent(new Event("pageshow"));
+    });
+    await settle();
+    expect(result.current.status).toBe("idle");
+    expect(made()).toHaveLength(0);
+  });
+
+  it("sends nothing into a line that is ending, nor before it is open without a queue", async () => {
+    const { result } = await start({ address: "wss://a" });
+    expect(result.current.send("early")).toBe(false);
+    last().open();
+    // The server has said goodbye, and the browser hasn't told yet.
+    last().readyState = 2;
+    expect(result.current.send("late")).toBe(false);
+    expect(last().sent).toEqual([]);
+  });
+
   it("asks for a sign of life after each silence, and leaves a dead socket at once", async () => {
     const heartbeat = { message: "ping", every: 1000, timeout: 500 };
     const { result } = await start({ address: "wss://a", retry: steady, heartbeat });
@@ -285,6 +335,28 @@ describe("useWebSocket", () => {
     expect(made()).toHaveLength(0);
   });
 
+  it("plans nothing for an address that fails too late, nor for a socket that opens too late", async () => {
+    let refuse = () => {};
+    const address = () => new Promise<string>((_, no) => (refuse = () => no(new Error("late"))));
+    const { rerender, result } = await start({ address });
+    rerender({ address: "wss://b" });
+    refuse();
+    await settle();
+    expect(vi.getTimerCount()).toBe(0);
+    const old = last();
+    rerender({ address: "wss://c" });
+    await settle();
+    old.open();
+    expect(result.current.status).toBe("connecting");
+  });
+
+  it("asks for a sign of life also where nothing has ever come", async () => {
+    await start({ address: "wss://a", heartbeat: { message: "ping", every: 1000, timeout: 500 } });
+    last().open();
+    await pass(1000);
+    expect(last().sent).toEqual(["ping"]);
+  });
+
   it("keeps as many messages as it may until it is open, and none for another address", async () => {
     const { result, rerender } = await start({ address: "wss://a", queue: 2 });
     const { send } = result.current;
@@ -317,6 +389,7 @@ describe("useWebSocket", () => {
     last().cut();
     act(() => result.current.close());
     act(() => void window.dispatchEvent(new Event("online")));
+    act(() => void window.dispatchEvent(new Event("pagehide")));
     act(() => void window.dispatchEvent(new Event("pageshow")));
     await pass(60_000);
     expect(made()).toHaveLength(1);
