@@ -96,7 +96,7 @@ export default {
       id: "tomorrow",
       title: "Tomorrow, and elsewhere",
       text: 'A preset stays a name in the address: "Last 7 days" are other days tomorrow, and whoever opens the link sees them by the time zone and the first day of the week that you give resolvePeriod. For a link that always shows the same days, write the days.',
-      code: 'const days = resolvePeriod(state.period, today);\nconst period = days\n  ? { ...days.current, compare: days.previous ?? "none" }\n  : state.period;\nconst link = state.queryFor({ period });',
+      code: 'const days = resolvePeriod(state.period, today);\nconst link = days && state.queryFor({\n  period: { ...days.current, compare: days.previous ?? "none" },\n});',
     },
     {
       id: "minutes",

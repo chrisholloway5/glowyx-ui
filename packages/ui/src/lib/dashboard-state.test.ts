@@ -129,8 +129,8 @@ describe("there and back", () => {
     );
     // Over the night in which most of Europe changes its clocks.
     const days = resolvePeriod(period, "2026-03-31");
-    const fixed = days && { ...days.current, compare: days.previous ?? "none" };
-    expect(dashboardStateToQuery({ period: fixed ?? period }, options)).toBe(
+    const fixed = days && { period: { ...days.current, compare: days.previous ?? undefined } };
+    expect(dashboardStateToQuery(fixed ?? {}, options)).toBe(
       "?period=2026-03-25..2026-03-31&compare=2026-03-18..2026-03-24",
     );
   });
