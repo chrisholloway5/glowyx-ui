@@ -30,6 +30,7 @@ export function ProofForm({ email, ways, onCheck, children, actions }: ProofForm
   const text = problem?.way === way ? problem.text : undefined;
   const [isBusy, setIsBusy] = useState(false);
   const other = ways.find((each) => each !== way);
+  const [first] = useState(way);
 
   const box = useRef<HTMLFormElement>(null);
   useEffect(() => {
@@ -50,7 +51,8 @@ export function ProofForm({ email, ways, onCheck, children, actions }: ProofForm
   const field = {
     name: way,
     value,
-    autoFocus: true,
+    // Only the second one. A window gives the first its focus, and has to see before that where the focus came from.
+    autoFocus: chosen !== undefined || way !== first,
     onChange: ({ target }: ChangeEvent<HTMLInputElement>) => {
       setTyped({ way, value: target.value });
       setProblem(undefined);

@@ -69,6 +69,15 @@ async function typeCode(page: Page, code: string) {
   await page.keyboard.type(code);
 }
 
+/** Its end comes without a word to this page, as when somebody signs out all others from another device. */
+async function endAllVisits(page: Page) {
+  await page.evaluate(() => {
+    const data = JSON.parse(localStorage.getItem("sample-database") ?? "");
+    for (const visit of data.visits) visit.endsAt = 0;
+    localStorage.setItem("sample-database", JSON.stringify(data));
+  });
+}
+
 /** Everything that a browser keeps of a page after somebody has left it. */
 async function kept(page: Page): Promise<string> {
   let all = "";
@@ -268,12 +277,7 @@ test.describe("while somebody is in", () => {
   }) => {
     await open(page, "/settings/profile", "holder");
     await nickname(page).fill("Not lost");
-    // Its end comes without a word to this page, as when somebody signs out all others from another device.
-    await page.evaluate(() => {
-      const data = JSON.parse(localStorage.getItem("sample-database") ?? "");
-      for (const visit of data.visits) visit.endsAt = 0;
-      localStorage.setItem("sample-database", JSON.stringify(data));
-    });
+    await endAllVisits(page);
     await button(page, /^Save/).first().click();
     const again = page.getByRole("alertdialog");
     await again.getByLabel("Password", { exact: true }).fill(password);
@@ -347,6 +351,44 @@ test.describe("while somebody is in", () => {
     await asked.getByLabel("Password", { exact: true }).fill(password);
     await asked.getByRole("button", { name: /go on|confirm|check/i }).click();
     await expect(title(page)).toHaveText("Your second step is off");
+  });
+
+  test("whoever was asked who they are goes on with the keyboard where they were", async ({
+    page,
+  }) => {
+    const field = page.getByLabel("Password", { exact: true });
+    await open(page, "/settings/plan", "owner+card-refused");
+    await button(page, "One more person").click();
+    const pay = button(page, /^Pay £/);
+    await pay.press("Enter");
+    await expect(field).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(field).toHaveCount(0);
+    await expect(pay).toBeFocused();
+    await pay.press("Enter");
+    await expect(field).toBeFocused();
+    await page.keyboard.type(password);
+    await page.keyboard.press("Enter");
+    await expect(page.locator("main")).toContainText("Your bank has refused it");
+    await expect(pay).toBeFocused();
+    // The same after the end of a session.
+    await open(page, "/settings/profile", "holder");
+    await nickname(page).fill("Nour, or No");
+    await endAllVisits(page);
+    await nickname(page).press("Enter");
+    await expect(field).toBeFocused();
+    await page.keyboard.type(password);
+    await page.keyboard.press("Enter");
+    await expect(field).toHaveCount(0);
+    await expect(nickname(page)).toBeFocused();
+  });
+
+  test("the code after the password has the focus when a session has ended", async ({ page }) => {
+    await open(page, "/settings/profile", "owner+short:4");
+    await expect(page.getByLabel("Password", { exact: true })).toBeFocused();
+    await page.keyboard.type(password);
+    await page.keyboard.press("Enter");
+    await expect(page.getByLabel("Code from your app")).toBeFocused();
   });
 
   test("closes an account when it was ticked and proven, and then nobody is in any more", async ({
