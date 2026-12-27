@@ -206,7 +206,7 @@ export function Detail({
   ]);
   const facts: [string, ReactNode][] = [
     ...(sources ? [[labels.source, <bdi key="source">{sources}</bdi>] as [string, ReactNode]] : []),
-    [labels.came, several],
+    [labels.came, <bdi key="came">{several}</bdi>],
     [labels.first, moment(group.firstAt)],
     [labels.last, moment(group.lastAt)],
     [labels.owner, group.owner ? <bdi key="owner">{group.owner.name}</bdi> : labels.nobody],
