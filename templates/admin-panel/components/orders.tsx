@@ -168,7 +168,8 @@ function OrdersAt({
             >
               {order.id}
             </a>
-            <span className="block max-w-40 truncate text-muted-foreground text-xs @lg/records:hidden">
+            {/* As wide as a narrow phone leaves it beside the state and a total of four figures. */}
+            <span className="block max-w-[min(10rem,100cqw-14.625rem)] truncate text-muted-foreground text-xs @lg/records:hidden">
               {order.customer}
             </span>
           </>

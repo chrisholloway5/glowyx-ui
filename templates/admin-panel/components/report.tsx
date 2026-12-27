@@ -355,7 +355,10 @@ function Rows({
         {data
           ? data.rows.map((row) => (
               <TableRow key={row.id}>
-                <TableHead scope="row" className={`${edges} font-normal text-foreground`}>
+                <TableHead
+                  scope="row"
+                  className={`${edges} font-normal text-foreground @max-lg/records:whitespace-normal`}
+                >
                   {nameOf(row)}
                 </TableHead>
                 {cells(row)}

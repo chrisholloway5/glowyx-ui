@@ -355,6 +355,17 @@ test("keeps the message about the last step clear of the bar for what is ticked"
   }
 });
 
+test("shows whole figures at the edge of a narrow phone", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  for (const path of ["/orders/", "/reports/", "/products/"]) {
+    await open(page, path);
+    const table = page.locator("main table").last();
+    await expect(table.locator("tbody tr").first()).toContainText(/€\d/);
+    const ends = await table.evaluate((all) => all.getBoundingClientRect().right);
+    expect(ends, path).toBeLessThanOrEqual(360);
+  }
+});
+
 test("counts the pieces in the report's table on a phone when the picture shows them", async ({
   page,
 }) => {
