@@ -16,7 +16,6 @@ import {
   type MouseEvent,
   type RefObject,
   useEffect,
-  useId,
   useRef,
   useState,
 } from "react";
@@ -24,13 +23,13 @@ import { useAnnounce } from "../../hooks/use-announce.js";
 import { useAsyncAction } from "../../hooks/use-async-action.js";
 import { useDateSettings } from "../../hooks/use-date-settings.js";
 import { useFocusHandover } from "../../hooks/use-focus-handover.js";
+import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useNow } from "../../hooks/use-now.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
-import { safeUrl } from "../../lib/safe-url.js";
+import { StagePathEndQuestion, StagePathNeeds } from "../../lib/stage-path-question.js";
 import { epochOf, type InstantLike } from "../../lib/time-zone.js";
 import { Button } from "./button.js";
-import { Input } from "./input.js";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "./menu.js";
 
 export interface StagePathNeed {
@@ -216,21 +215,13 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
   ref,
 ) {
   const labels = { ...english, ...words };
-  const {
-    locale,
-    timeZone,
-    now: settingsNow,
-  } = useDateSettings({
-    locale: ownLocale,
-    now: ownNow,
-  });
+  const { timeZone, now: settingsNow } = useDateSettings({ now: ownNow });
+  const locale = useFormatLocale(ownLocale);
   const [own, setOwn] = useState(defaultValue ?? stages[0]?.id ?? "");
   const [ownEnded, setOwnEnded] = useState<StagePathEnded>();
   const current = value ?? own;
   const ended = givenEnded ?? ownEnded;
   const [asking, setAsking] = useState<Asking | null>(null);
-  const [note, setNote] = useState("");
-  const [lacking, setLacking] = useState(false);
   /** A sentence under the path: why a press did nothing, or what was refused. */
   const [told, setTold] = useState<{ text: string; from: string; n: number } | null>(null);
   const [heading, setHeading] = useState<{ to: string; from: string } | null>(null);
@@ -238,7 +229,6 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
   const here = useRef<HTMLElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const times = useRef(0);
-  const id = useId();
   const { announce, region } = useAnnounce();
 
   const say = (text: string) => {
@@ -333,7 +323,6 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
     }
     if (to > index && needsUpTo(to).some((need) => !need.done)) {
       setTold(null);
-      setNote("");
       setAsking({ to: stage.id, from: current });
       return;
     }
@@ -374,20 +363,8 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
   const askingEnd = asking ? ends.find((one) => one.id === asking.to) : undefined;
   const askingStage = asking ? stages.findIndex((stage) => stage.id === asking.to) : -1;
   const needs = askingStage >= 0 ? needsUpTo(askingStage) : [];
-  const ready = needs.every((need) => need.done);
   const many = stages.length > 3;
   const small = size === "sm";
-
-  const confirmEnd = () => {
-    if (askingEnd?.kind !== "lost") return go(askingEnd?.id ?? "");
-    const text = note.trim();
-    if (!text || (reasons && !reasons.includes(text))) {
-      setLacking(true);
-      announce(labels.reasonNeeded);
-      return;
-    }
-    go(askingEnd.id, text);
-  };
 
   return usePart(
     "div",
@@ -512,7 +489,7 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
 
           {ended && (
             <p
-              ref={here as RefObject<HTMLParagraphElement | null>}
+              ref={here as RefObject<HTMLParagraphElement>}
               tabIndex={-1}
               data-slot="stage-path-ended"
               data-kind={end?.kind}
@@ -584,143 +561,30 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
           )}
 
           {asking && askingStage >= 0 && (
-            <fieldset
-              ref={panel}
-              tabIndex={-1}
-              data-slot="stage-path-needs"
+            <StagePathNeeds
+              panelRef={panel}
+              title={labels.before(nameOf(asking.to))}
+              needs={needs}
+              labels={labels}
               onKeyDown={onKeyDown}
-              className={cn(
-                "flex min-w-0 flex-col items-start gap-2 border border-border p-3",
-                ring,
-              )}
-            >
-              <legend data-slot="stage-path-legend" className="px-1 font-medium">
-                {labels.before(nameOf(asking.to))}
-              </legend>
-              <ul data-slot="stage-path-list" className="flex flex-col gap-1">
-                {needs.map((need) => {
-                  const address = safeUrl(need.href)?.href;
-                  return (
-                    <li
-                      data-slot="stage-path-item"
-                      key={need.id}
-                      className="flex min-h-6 flex-wrap items-center gap-2"
-                    >
-                      {need.done ? (
-                        <CheckIcon
-                          data-slot="stage-path-icon"
-                          aria-hidden="true"
-                          className="size-4 shrink-0"
-                        />
-                      ) : (
-                        <CircleIcon
-                          data-slot="stage-path-icon"
-                          aria-hidden="true"
-                          className="size-3 shrink-0"
-                        />
-                      )}
-                      <span data-slot="stage-path-text" className="min-w-0 wrap-anywhere">
-                        <span data-slot="stage-path-text" className="sr-only">
-                          {need.done ? labels.done : labels.missing}:{" "}
-                        </span>
-                        <bdi>{need.label}</bdi>
-                      </span>
-                      {address && !need.done && (
-                        <a
-                          data-slot="stage-path-link"
-                          href={address}
-                          aria-label={labels.open(need.label)}
-                          className={cn("underline underline-offset-4", ring)}
-                        >
-                          {labels.open(need.label)}
-                        </a>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-              {ready && <p>{labels.allDone}</p>}
-              <div data-slot="stage-path-line" className="flex flex-wrap gap-2">
-                <Button
-                  size="sm"
-                  // Kept in the Tab order, so that it is read with what is missing above it.
-                  disabled={!ready}
-                  focusableWhenDisabled
-                  onClick={(event) => event.detail < 2 && go(asking.to)}
-                >
-                  {labels.move}
-                </Button>
-                <Button size="sm" variant="ghost" onClick={close}>
-                  {labels.cancel}
-                </Button>
-              </div>
-            </fieldset>
+              onMove={() => go(asking.to)}
+              onCancel={close}
+            />
           )}
 
           {asking && askingEnd && (
-            <fieldset
-              ref={panel}
-              tabIndex={-1}
-              data-slot="stage-path-end"
+            <StagePathEndQuestion
+              key={askingEnd.id}
+              panelRef={panel}
+              title={labels.endAs(askingEnd.label)}
+              lost={askingEnd.kind === "lost"}
+              reasons={reasons}
+              labels={labels}
               onKeyDown={onKeyDown}
-              className={cn(
-                "flex min-w-0 flex-col items-start gap-2 border border-border p-3",
-                ring,
-              )}
-            >
-              <legend data-slot="stage-path-legend" className="px-1 font-medium">
-                {labels.endAs(askingEnd.label)}
-              </legend>
-              {askingEnd.kind === "lost" &&
-                (reasons ? (
-                  <div
-                    data-slot="stage-path-line"
-                    role="radiogroup"
-                    aria-label={labels.reason}
-                    className="flex flex-col"
-                  >
-                    {reasons.map((reason) => (
-                      <label
-                        data-slot="stage-path-choice"
-                        key={reason}
-                        className="flex min-h-6 items-center gap-2"
-                      >
-                        <input
-                          type="radio"
-                          name={`${id}-reason`}
-                          checked={note === reason}
-                          onChange={() => {
-                            setNote(reason);
-                            setLacking(false);
-                          }}
-                        />
-                        <bdi>{reason}</bdi>
-                      </label>
-                    ))}
-                  </div>
-                ) : (
-                  <Input
-                    size="sm"
-                    aria-label={labels.reason}
-                    placeholder={labels.reason}
-                    aria-invalid={lacking || undefined}
-                    value={note}
-                    onChange={(event) => {
-                      setNote(event.target.value);
-                      setLacking(false);
-                    }}
-                  />
-                ))}
-              {lacking && <p>{labels.reasonNeeded}</p>}
-              <div data-slot="stage-path-line" className="flex flex-wrap gap-2">
-                <Button size="sm" onClick={(event) => event.detail < 2 && confirmEnd()}>
-                  {labels.endAs(askingEnd.label)}
-                </Button>
-                <Button size="sm" variant="ghost" onClick={close}>
-                  {labels.cancel}
-                </Button>
-              </div>
-            </fieldset>
+              onLacking={() => announce(labels.reasonNeeded)}
+              onEnd={(text) => go(askingEnd.id, text)}
+              onCancel={close}
+            />
           )}
 
           {acts && ends.length > 0 && (
@@ -734,8 +598,6 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
                   focusableWhenDisabled
                   onClick={(event) => {
                     opener.current = event.currentTarget as HTMLElement;
-                    setNote("");
-                    setLacking(false);
                     setTold(null);
                     setAsking({ to: one.id, from: current });
                   }}

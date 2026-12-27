@@ -94,7 +94,7 @@ export default {
   description: "Who is writing or calling: plan, orders, open cases and notes, beside the chat.",
   category: "data-display",
   keywords: ["customer profile", "caller card", "contact summary", "customer sidebar", "crm card"],
-  imports: ["CustomerCard", "CustomerCardFacts", "CustomerCardSection"],
+  imports: ["CustomerCard", "CustomerCardSection"],
   usage:
     '<CustomerCard name="Ana Ruiz" detail="Nordwind · Team plan since 2023">\n  <CustomerCardSection title="Open cases" count={1}>\n    <a href="/cases/42">Parcel is late</a>\n  </CustomerCardSection>\n</CustomerCard>',
   examples: ["customer-card-basic", "customer-card-loading", "customer-card-narrow"],

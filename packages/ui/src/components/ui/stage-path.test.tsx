@@ -315,6 +315,67 @@ describe("StagePath", () => {
     expect(screen.getByText("1 day, usually 0")).toBeInTheDocument();
   });
 
+  it("keeps Escape to itself while it asks, and lets it through otherwise", async () => {
+    const outer = vi.fn();
+    render(
+      // biome-ignore lint/a11y/noStaticElementInteractions: it stands for a dialog around it
+      <div onKeyDown={outer}>{path({ ends })}</div>,
+    );
+    await userEvent.click(to("Offer"));
+    await userEvent.keyboard("{Escape}");
+    expect(outer).not.toHaveBeenCalled();
+    expect(screen.queryByRole("group")).toBeNull();
+    await userEvent.keyboard("{Escape}");
+    expect(outer).toHaveBeenCalled();
+  });
+
+  it("takes one press for an end, can cancel it, and offers no end while it moves", async () => {
+    const answer = later();
+    const onMove = vi.fn(() => answer.promise);
+    render(path({ onMove, ends }));
+    const end = () => screen.getByRole("button", { name: "End as Won" });
+    await userEvent.click(end());
+    await userEvent.click(
+      within(screen.getByRole("group")).getByRole("button", { name: "Cancel" }),
+    );
+    expect(screen.queryByRole("group")).toBeNull();
+    expect(end()).toHaveFocus();
+    await userEvent.click(end());
+    fireEvent.click(within(screen.getByRole("group")).getByRole("button", { name: "End as Won" }), {
+      detail: 2,
+    });
+    expect(onMove).not.toHaveBeenCalled();
+    await userEvent.click(to("New"));
+    expect(end()).toHaveAttribute("aria-disabled", "true");
+    await userEvent.click(to("Offer"));
+    expect(screen.queryByRole("group")).toBeNull();
+    expect(onMove).toHaveBeenCalledTimes(1);
+    await act(async () => answer.yes());
+  });
+
+  it("goes back without asking for what is undone, and links only what is missing", async () => {
+    const onMove = vi.fn();
+    const linked: StagePathStage[] = stages.map((stage) =>
+      stage.id === "talk"
+        ? {
+            ...stage,
+            needs: [
+              { id: "b", label: "Budget known", done: false, href: "/budget" },
+              { id: "d", label: "Date set", done: true, href: "/date" },
+            ],
+          }
+        : stage,
+    );
+    render(path({ onMove, stages: linked }));
+    await userEvent.click(to("Offer"));
+    expect(screen.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
+      "/budget",
+    ]);
+    await userEvent.click(to("New"));
+    expect(onMove).toHaveBeenCalledWith("new", { from: "talk", note: undefined });
+    expect(screen.queryByRole("group")).toBeNull();
+  });
+
   it("shows the narrow form with all stages in a menu", async () => {
     const onMove = vi.fn();
     render(path({ onMove, value: "new" }));

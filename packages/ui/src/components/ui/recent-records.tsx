@@ -439,21 +439,22 @@ function RecordList({
                   const kind = kinds?.[record.kind];
                   const index = shown.indexOf(record);
                   const about = `${id}-about-${index}`;
-                  const focus = (part: string) => () => {
-                    at.current = { key, part, index };
-                  };
                   return (
                     <li
                       key={key}
                       data-slot="recent-records-row"
                       data-key={key}
                       className="flex min-w-0 items-start gap-1"
+                      // Which of its controls has the focus.
+                      onFocus={(event) => {
+                        const part = (event.target as HTMLElement).dataset.part;
+                        if (part) at.current = { key, part, index };
+                      }}
                     >
                       <a
                         data-slot="recent-records-link"
                         href={safeUrl(record.href)?.href}
                         data-part="link"
-                        onFocus={focus("link")}
                         onClick={(event) => {
                           // Not for a new tab, which leaves the list where it is.
                           if (!(event.metaKey || event.ctrlKey || event.shiftKey)) onFollow?.();
@@ -498,7 +499,6 @@ function RecordList({
                           aria-pressed={record.pinned === true}
                           aria-describedby={about}
                           data-part="pin"
-                          onFocus={focus("pin")}
                           onClick={(event) =>
                             press(
                               event,
@@ -519,7 +519,6 @@ function RecordList({
                           label={labels.remove(record.title)}
                           aria-describedby={about}
                           data-part="remove"
-                          onFocus={focus("remove")}
                           onClick={(event) =>
                             press(event, () => remove(record), labels.wasRemoved(record.title))
                           }

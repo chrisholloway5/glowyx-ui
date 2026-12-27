@@ -317,6 +317,35 @@ describe("ContactLog", () => {
     expect(screen.getByRole("option")).toHaveTextContent("Ben Ode");
   });
 
+  it("sends and names who was chosen", async () => {
+    const onSave = vi.fn();
+    render(log({ onSave }));
+    await userEvent.click(screen.getByRole("combobox", { name: "With" }));
+    await userEvent.keyboard("ben");
+    await userEvent.click(await screen.findByRole("option", { name: /Ben Ode/ }));
+    await userEvent.keyboard("{Escape}");
+    await userEvent.click(save());
+    expect(onSave.mock.calls[0]?.[0]).toMatchObject({ people: ["ben"] });
+    await waitFor(() => expect(said()).toContain("Call with Ben Ode saved"));
+  });
+
+  it("shows a next step that is already there, and forgets what was open for the next one", () => {
+    const view = render(
+      log({ draftKey: "a", defaultValue: { kind: "visit", people: [], note: "" } }),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Add a next step" }));
+    fireEvent.change(what(), { target: { value: "Ring" } });
+    fireEvent.click(save());
+    expect(screen.getByText("The next step needs what and a day.")).toBeInTheDocument();
+    view.rerender(log({ draftKey: "b" }));
+    expect(screen.queryByText("The next step needs what and a day.")).toBeNull();
+    expect(screen.queryByRole("textbox", { name: "Next step" })).toBeNull();
+    view.rerender(
+      log({ value: { kind: "visit", people: [], note: "", next: { what: "Ring", day: "" } } }),
+    );
+    expect(what()).toHaveValue("Ring");
+  });
+
   it("keeps the app's handlers, class, name and ref", () => {
     const onFocus = vi.fn();
     const ref = createRef<never>();

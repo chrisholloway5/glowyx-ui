@@ -20,23 +20,17 @@ import { useDateSettings } from "../../hooks/use-date-settings.js";
 import { useDraft } from "../../hooks/use-draft.js";
 import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
-import { type InstantLike, type TimeZoneId, toInstant, toWallTime } from "../../lib/time-zone.js";
+import { ContactLogNext, type ContactNextStep } from "../../lib/contact-log-next.js";
+import { type TimeZoneId, toInstant, toWallTime } from "../../lib/time-zone.js";
 import { Button } from "./button.js";
 import { ChoiceChip, ChoiceChips } from "./choice-chips.js";
 import { DateTextInput } from "./date-text-input.js";
 import { DurationField } from "./duration-field.js";
 import { Field, FieldLabel } from "./field.js";
-import { Input } from "./input.js";
 import { PeoplePicker, type PickerPerson } from "./people-picker.js";
 import { Textarea } from "./textarea.js";
 
-export interface ContactNextStep {
-  what: string;
-  /** A plain day, "2027-03-05". */
-  day: string;
-  /** The id of who does it. */
-  person?: string | undefined;
-}
+export type { ContactNextStep };
 
 /** What is saved of one call, visit or mail. */
 export interface ContactEntry {
@@ -139,8 +133,6 @@ export interface ContactLogOwnProps {
   locale?: Intl.LocalesArgument | undefined;
   /** The zone the time is typed in. Default: the reader's own. */
   timeZone?: TimeZoneId | undefined;
-  /** What "tomorrow" in the fields is counted from. Default: the clock. */
-  now?: InstantLike | undefined;
   /** The words. Default: English. */
   labels?: Partial<ContactLogLabels> | undefined;
 }
@@ -173,7 +165,6 @@ export const ContactLog = forwardRef<HTMLFormElement, ContactLogProps>(function 
     disabled = false,
     locale: ownLocale,
     timeZone: ownZone,
-    now,
     labels: words,
     className,
     onKeyDown,
@@ -255,6 +246,7 @@ export const ContactLog = forwardRef<HTMLFormElement, ContactLogProps>(function 
   latest.current = { text: JSON.stringify(current), key: draftKey };
 
   const save = useAsyncAction(
+    // eslint-disable-next-line -- the rest is only handed on to onSuccess and onError
     async (_context, entry: ContactEntry, _sent: string, _of: string | undefined, _said: string) =>
       onSave(entry),
     {
@@ -474,69 +466,27 @@ export const ContactLog = forwardRef<HTMLFormElement, ContactLogProps>(function 
         </div>
 
         {showNext ? (
-          <fieldset
-            data-slot="contact-log-next"
-            className="flex min-w-0 flex-col gap-2 rounded-md border border-border p-3"
-          >
-            <legend data-slot="contact-log-legend" className="px-1 font-medium">
-              {labels.nextWhat}
-            </legend>
-            <Field>
-              <FieldLabel>{labels.nextWhat}</FieldLabel>
-              <Input
-                ref={whatField}
-                size={size}
-                required={needsNext}
-                aria-invalid={(lacking && !next.what.trim()) || undefined}
-                value={next.what}
-                onChange={(event) => change({ next: { ...next, what: event.target.value } })}
-              />
-            </Field>
-            <Field>
-              <FieldLabel>{labels.nextDay}</FieldLabel>
-              <DateTextInput
-                ref={dayField}
-                size={size}
-                required={needsNext}
-                locale={locale}
-                timeZone={timeZone}
-                disabled={disabled}
-                invalid={lacking && !next.day}
-                value={next.day || null}
-                onValueChange={(day) => change({ next: { ...next, day: day ?? "" } })}
-              />
-            </Field>
-            <Field>
-              <FieldLabel>{labels.nextPerson}</FieldLabel>
-              <PeoplePicker
-                load={search}
-                recent={people}
-                knownPeople={people}
-                size={size}
-                disabled={disabled}
-                value={next.person ?? null}
-                onValueChange={(person, details) => {
-                  known(details.people);
-                  change({ next: { ...next, person: person ?? undefined } });
-                }}
-              />
-            </Field>
-            {!needsNext && (
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                className="self-start"
-                onClick={() => {
-                  setNextOpen(false);
-                  setLacking(false);
-                  change({ next: undefined });
-                }}
-              >
-                {labels.removeNext}
-              </Button>
-            )}
-          </fieldset>
+          <ContactLogNext
+            next={next}
+            needed={needsNext}
+            lacking={lacking}
+            labels={labels}
+            people={people}
+            load={search}
+            onPeople={known}
+            size={size}
+            disabled={disabled}
+            locale={locale}
+            timeZone={timeZone}
+            whatRef={whatField}
+            dayRef={dayField}
+            onChange={(step) => change({ next: step })}
+            onRemove={() => {
+              setNextOpen(false);
+              setLacking(false);
+              change({ next: undefined });
+            }}
+          />
         ) : (
           <Button
             type="button"

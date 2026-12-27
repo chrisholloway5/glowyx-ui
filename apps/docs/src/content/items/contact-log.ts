@@ -39,10 +39,6 @@ const ownProps: PropDocs<ContactLogOwnProps> = {
     description: "For dates and names. Without it the reader's own.",
   },
   timeZone: { type: "string", description: "The zone the time is typed in." },
-  now: {
-    type: "string | number | Date",
-    description: "The server's time, for its HTML. A save asks the clock.",
-  },
   labels: { type: "Partial<ContactLogLabels>", description: "The words." },
 };
 
@@ -55,8 +51,9 @@ export default {
   category: "forms",
   keywords: ["log a call", "activity entry", "call notes", "visit report", "crm note"],
   imports: ["ContactLog"],
+  clientUsage: true,
   usage:
-    '<ContactLog\n  kinds={[{ id: "call", label: "Call" }]}\n  onSave={(entry) => save(entry)}\n/>',
+    'export function Log({ save }: { save: (entry: unknown) => Promise<void> }) {\n  return <ContactLog kinds={[{ id: "call", label: "Call" }]} onSave={save} />;\n}',
   examples: ["contact-log-basic", "contact-log-call", "contact-log-next-step"],
   exampleTitles: {
     "contact-log-call": "A call with its outcomes",

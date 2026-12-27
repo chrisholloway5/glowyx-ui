@@ -170,7 +170,6 @@ const timeOf = (at: InstantLike) => moment(at) ?? Number.NEGATIVE_INFINITY;
 interface Refusal {
   id: string;
   message: string;
-  opening: number;
 }
 
 /** A button at a field, and every value the field has had: who set it, when and why. */
@@ -206,15 +205,6 @@ export const FieldHistory = forwardRef<HTMLElement, FieldHistoryProps>(function 
   // Each time it opens has a number, so that a late answer knows whether it is still meant.
   const opening = useRef(0);
   const isOpen = useRef(open);
-  // It ends where it closes, whoever closed it: the app can do that without telling.
-  useIsomorphicLayoutEffect(() => {
-    isOpen.current = open;
-    if (!open) return;
-    return () => {
-      isOpen.current = false;
-      opening.current += 1;
-    };
-  }, [open]);
   const change = (next: boolean) => {
     setOwn(next);
     onOpenChange?.(next);
@@ -263,12 +253,25 @@ export const FieldHistory = forwardRef<HTMLElement, FieldHistoryProps>(function 
   const [refusal, setRefusal] = useState<Refusal | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   // What comes back late is said where a reader of the open list hears it.
-  const [late, setLate] = useState<{ text: string; opening: number } | null>(null);
+  const [late, setLate] = useState<{ text: string } | null>(null);
+  // It ends where it closes, whoever closed it: the app can do that without telling.
+  useIsomorphicLayoutEffect(() => {
+    isOpen.current = open;
+    if (!open) return;
+    return () => {
+      isOpen.current = false;
+      opening.current += 1;
+      // What was refused or came late was for this opening.
+      setRefusal(null);
+      setLate(null);
+    };
+  }, [open]);
   const tell = (text: string) => {
-    if (isOpen.current) setLate({ text, opening: opening.current });
+    if (isOpen.current) setLate({ text });
     else announce(text);
   };
   const restore = useAsyncAction(
+    // eslint-disable-next-line -- the rest is only handed on to onSuccess and onError
     async (_context, id: string, _opening: number, _said: string) => onRestore?.(id),
     {
       failedMessage: labels.restoreFailed,
@@ -285,7 +288,7 @@ export const FieldHistory = forwardRef<HTMLElement, FieldHistoryProps>(function 
       onError: (error, id, at) => {
         const message =
           (error instanceof Error ? error.message : String(error ?? "")) || labels.restoreFailed;
-        if (at === opening.current) setRefusal({ id, message, opening: at });
+        if (at === opening.current) setRefusal({ id, message });
         else tell(message);
       },
     },
@@ -300,8 +303,8 @@ export const FieldHistory = forwardRef<HTMLElement, FieldHistoryProps>(function 
     [cancel, resetKey],
   );
 
-  const all = load ? loaded.entries : (entries ?? []);
-  const sorted = useMemo(() => [...all].sort((a, b) => timeOf(b.at) - timeOf(a.at)), [all]);
+  const all = load ? loaded.entries : entries;
+  const sorted = useMemo(() => [...(all ?? [])].sort((a, b) => timeOf(b.at) - timeOf(a.at)), [all]);
   const numbers = useMemo(() => new Intl.NumberFormat(locale), [locale]);
   const textOf = (value: ReactNode) =>
     isEmpty(value)
@@ -365,8 +368,8 @@ export const FieldHistory = forwardRef<HTMLElement, FieldHistoryProps>(function 
                 dateOf={dateOf}
                 canRestore={onRestore !== undefined}
                 busy={restore.pending ? busy : null}
-                refusal={refusal?.opening === opening.current ? refusal : null}
-                late={late?.opening === opening.current ? late : null}
+                refusal={refusal}
+                late={late}
                 onRetry={() => void page(null)}
                 onMore={page}
                 onRestore={run}

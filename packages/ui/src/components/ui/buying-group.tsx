@@ -159,10 +159,8 @@ const rowOf = (person: BuyingPerson) => JSON.stringify([person.id, person.part])
 const ring =
   "rounded-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring";
 
-const without = <T,>(record: Record<string, T>, key: string): Record<string, T> => {
-  const { [key]: _gone, ...rest } = record;
-  return rest;
-};
+const without = <T,>(record: Record<string, T>, key: string): Record<string, T> =>
+  Object.fromEntries(Object.entries(record).filter(([one]) => one !== key));
 
 /** The people at a customer who decide together: their parts, their stance and who knows them. */
 export const BuyingGroup = forwardRef<HTMLElement, BuyingGroupProps>(function BuyingGroup(

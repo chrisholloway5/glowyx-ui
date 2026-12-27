@@ -58,7 +58,7 @@ export default {
   description: "The records one had open last, with the pinned ones on top and a search.",
   category: "navigation",
   keywords: ["recently viewed", "history of pages", "pinned items", "jump back", "quick access"],
-  imports: ["RecentRecords", "useRecentRecords"],
+  imports: ["RecentRecords"],
   usage: '<RecentRecords storageKey="my-app:recent" />',
   examples: ["recent-records-basic", "recent-records-pinned"],
   exampleTitles: { "recent-records-pinned": "A list in the page, kept by the app" },
