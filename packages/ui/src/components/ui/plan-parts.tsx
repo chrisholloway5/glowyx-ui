@@ -141,6 +141,8 @@ export interface BillingPeriodSwitchOwnProps {
    * "Save 20%".
    */
   savingLabel?: ((percent: string, upTo: boolean) => string) | undefined;
+  /** The language the percent is written in. Default: the MoneyProvider's, then the visitor's. */
+  locale?: Intl.LocalesArgument | undefined;
   /** The height, as Button's. Default `"md"`. */
   size?: SegmentedControlProps["size"] | undefined;
   /** Default `false`. */
@@ -159,6 +161,7 @@ export const BillingPeriodSwitch = forwardRef<HTMLDivElement, BillingPeriodSwitc
       monthLabel = "Monthly",
       yearLabel = "Yearly",
       savingLabel = (percent, upTo) => (upTo ? `Save up to ${percent}` : `Save ${percent}`),
+      locale: givenLocale,
       size,
       disabled,
       ...props
@@ -169,7 +172,7 @@ export const BillingPeriodSwitch = forwardRef<HTMLDivElement, BillingPeriodSwitc
     if (!billing) {
       throw new Error("Glowyx UI: BillingPeriodSwitch must be inside a BillingPeriodProvider.");
     }
-    const { locale } = useMoney();
+    const { locale } = useMoney({ locale: givenLocale });
     const savingId = useId();
     // Without a price by the month there is nothing to save, and no reason for the others' "up to".
     const savings = plans

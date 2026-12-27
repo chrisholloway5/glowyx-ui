@@ -62,6 +62,16 @@ export interface PlanPickerLabels {
   monthly: string;
   /** Default "Yearly". */
   yearly: string;
+  /**
+   * Beside the switch, what a year saves. `upTo` is false when every plan saves as much. Default
+   * "Save up to 20%", or "Save 20%".
+   */
+  saving: (percent: string, upTo: boolean) => string;
+  /**
+   * What is said to a screen reader when the switch changes the prices. Default "Prices for yearly
+   * billing shown", or what a BillingPeriodProvider around the picker says.
+   */
+  shown: (period: BillingPeriod) => string;
   /** Beside the plan that the person has: "Your plan now", or "Your plan, monthly" in the other period. */
   current: (otherPeriod: PlanPeriod | null) => string;
   /** Beside the plan that you recommend. Default "Recommended". */
@@ -90,6 +100,8 @@ export interface PlanPickerLabels {
   loading: string;
   /** Default "What it costs couldn't be worked out." */
   failed: string;
+  /** Read before what went wrong, where others see the icon. Default "Error:". */
+  error: string;
   /** Default "Try again". */
   retry: string;
 }
@@ -114,6 +126,8 @@ const english: PlanPickerLabels = {
   period: "Billing period",
   monthly: "Monthly",
   yearly: "Yearly",
+  saving: (percent, upTo) => (upTo ? `Save up to ${percent}` : `Save ${percent}`),
+  shown: (period) => `Prices for ${period === "year" ? "yearly" : "monthly"} billing shown`,
   current: (otherPeriod) => (otherPeriod === null ? "Your plan now" : yours[otherPeriod]),
   recommended: "Recommended",
   quantity: ({ quantity, price, unit, period }) =>
@@ -129,6 +143,7 @@ const english: PlanPickerLabels = {
   losses: "What you lose",
   loading: "Working out what it costs",
   failed: "What it costs couldn't be worked out.",
+  error: "Error:",
   retry: "Try again",
 };
 
@@ -354,6 +369,8 @@ export const PlanPicker = forwardRef<HTMLDivElement, PlanPickerProps>(function P
             label={words.period}
             monthLabel={words.monthly}
             yearLabel={words.yearly}
+            savingLabel={words.saving}
+            locale={locale}
           />
         </BaseField.Root>
       )}
@@ -430,6 +447,7 @@ export const PlanPicker = forwardRef<HTMLDivElement, PlanPickerProps>(function P
         <BillingPeriodProvider
           {...root}
           value={period}
+          changeLabel={words.shown}
           onValueChange={(next) => {
             setPeriod(next);
             onPeriodChange?.(next);
@@ -856,7 +874,7 @@ export const PlanPickerChange = forwardRef<HTMLElement, PlanPickerChangeProps>(
             </p>
             {hasFailed ? (
               <div data-slot="plan-picker-failed" className="flex flex-col items-start gap-2">
-                <InlineMessage tone="error" size={size}>
+                <InlineMessage tone="error" toneLabel={words.error} size={size}>
                   {error === true ? words.failed : error}
                 </InlineMessage>
                 {onRetry && (

@@ -85,7 +85,7 @@ const root: PropDocs<PlanPickerOwnProps> = {
   labels: {
     type: "Partial<PlanPickerLabels>",
     description:
-      "The words, for another language: name, period, monthly, yearly, recommended, unchanged, credit, dueNow, next, losses, loading, failed and retry are text, and current, quantity, tooSmall, change, starts and nextPayment are functions.",
+      "The words, for another language: name, period, monthly, yearly, recommended, unchanged, credit, dueNow, next, losses, loading, failed, error and retry are text, and saving, shown, current, quantity, tooSmall, change, starts and nextPayment are functions.",
   },
   priceLabels: {
     type: "Partial<PlanPriceLabels>",
