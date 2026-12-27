@@ -20,10 +20,10 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.3.1: apps for companies, with rights, approvals, logs and a data grid](#031-apps-for-companies-with-rights-approvals-logs-and-a-data-grid) | finished, not released yet | 149 finished |
-| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 976 to come |
-| [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 768 to come |
-| [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 641 to come |
+| [0.3.1: apps for companies, with rights, approvals, logs and a data grid](#031-apps-for-companies-with-rights-approvals-logs-and-a-data-grid) | finished, not released yet | 182 finished |
+| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 968 to come |
+| [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 752 to come |
+| [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 632 to come |
 | [0.3.0: from 416 components to 669](#030-from-416-components-to-669) | **out, the newest** |  |
 | [0.2.2: fixes](#022-fixes) | out |  |
 | [0.2.1: fixes](#021-fixes) | out |  |
@@ -44,7 +44,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 | **Fonts**, without the pairings | 532 | 0 | 0 | **532** | 1,500 or more | 0.6.0 | 35 % `■■■□□□□□□□` |
 | **CSS variables**: settings for colours, sizes and corners | 1,269 | 0 | 0 | **1,269** | 6,000 or more | 0.6.0 | 21 % `■■□□□□□□□□` |
 | **A Figma kit** for designers | 0 | 0 | +1 | **1** | 1 | 0.4.0 | 0 % `▨▨▨▨▨▨▨▨▨▨` |
-| **Themes**: ready-made looks | 1 | +3 | 0 | **4** | 180 or more | 0.6.0 | 2 % `□□□□□□□□□□` |
+| **Themes**: ready-made looks | 1 | +36 | 0 | **37** | 180 or more | 0.6.0 | 20 % `■■□□□□□□□□` |
 | **Hooks**: small helpers for developers | 105 | +68 | 0 | **173** | 600 or more | 0.6.0 | 28 % `■■□□□□□□□□` |
 
 <!-- /sync:goals -->
@@ -245,7 +245,7 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 
 <!-- sync:finished -->
 
-**149 pieces wait for 0.3.1.** [The page on 0.3.1](docs/roadmap/0.3.1.md) says of each what it is.
+**182 pieces wait for 0.3.1.** [The page on 0.3.1](docs/roadmap/0.3.1.md) says of each what it is.
 
 <details>
 <summary>Components: 54</summary>
@@ -297,9 +297,9 @@ Accounts and Billing, Online Shop
 </details>
 
 <details>
-<summary>Themes and styles: 3</summary>
+<summary>Themes and styles: 36</summary>
 
-- **Colour themes:** Forest, Ink, Teal
+- **Colour themes:** Arcade, Blossom, Blue, Citrus, Civic, Clinic, Denim, Desert, Dusk, Emerald, Espresso, Flamingo, Forest, Glacier, Harbour, Ink, Lavender, Manuscript, Matcha, Midnight, Mint and Cocoa, Neon, Newsprint, Orange, Polar Lights, Porcelain, Poster, Red, Rose, Slate, Stone, Teal, Terminal Green, Two Inks, Velvet, Violet
 
 </details>
 
@@ -481,7 +481,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 <!-- sync:plan-0.3.1 -->
 
-**By name:** 149 finished. [The page on 0.3.1](docs/roadmap/0.3.1.md) names all of them and says of each what it is. With all of these, there are 893 React components.
+**By name:** 182 finished. [The page on 0.3.1](docs/roadmap/0.3.1.md) names all of them and says of each what it is. With all of these, there are 893 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -491,7 +491,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 | Sections and pages for apps | 11 | 0 | 0 |
 | Whole templates | 2 | 0 | 0 |
 | For developers | 68 | 0 | 0 |
-| Themes and styles | 3 | 0 | 0 |
+| Themes and styles | 36 | 0 | 0 |
 
 <!-- /sync:plan-0.3.1 -->
 
@@ -508,7 +508,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 <!-- sync:next -->
 
-**Ready so far, and not released yet: 76 more React components, 2 more whole templates, 68 more hooks and 3 more themes.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
+**Ready so far, and not released yet: 76 more React components, 2 more whole templates, 68 more hooks and 36 more themes.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
 
 | In 0.3.1 | In all | New | What they are |
 |:---|---:|---:|:---|
@@ -517,7 +517,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 | [Whole templates](https://glowyx-ui.com/docs/templates/) | 10 | 2 | A finished website or app to start from |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 173 | 68 | Among the new ones: useLoad, useScript, useListKeys, useSelection |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 160 | 12 | Parts of a page and whole pages, to copy |
-| [Themes](https://glowyx-ui.com/docs/themes/) | 4 | 3 | Colours, corners and shadows, for light and dark mode |
+| [Themes](https://glowyx-ui.com/docs/themes/) | 37 | 36 | Colours, corners and shadows, for light and dark mode |
 
 <details>
 <summary>The groups with something new</summary>
@@ -555,7 +555,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 <!-- sync:plan-0.4.0 -->
 
-**By name:** 976 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,832 React components.
+**By name:** 968 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,832 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -568,7 +568,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 | Sections and pages for shops and bookings | 0 | 0 | 64 |
 | Whole templates | 0 | 0 | 8 |
 | For developers | 0 | 0 | 18 |
-| Themes and styles | 0 | 0 | 11 |
+| Themes and styles | 0 | 0 | 3 |
 
 Still to come in 0.4.0:
 
@@ -666,9 +666,9 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 </details>
 
 <details>
-<summary>Themes and styles: 11</summary>
+<summary>Themes and styles: 3</summary>
 
-- **Colour themes:** Blue, Emerald, Orange, Pocket, Red, Rose, Slate, Stone, Violet
+- **Colour themes:** Pocket
 - **Modes:** System mode
 - **Ready-made styles:** Glows
 
@@ -732,7 +732,7 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 
 <!-- sync:plan-0.5.0 -->
 
-**By name:** 768 to come. [The page on 0.5.0](docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 2,554 React components.
+**By name:** 752 to come. [The page on 0.5.0](docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 2,554 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -745,7 +745,7 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 | Sections and pages for shops and bookings | 0 | 0 | 1 |
 | Whole templates | 0 | 0 | 7 |
 | For developers | 0 | 0 | 1 |
-| Themes and styles | 0 | 0 | 35 |
+| Themes and styles | 0 | 0 | 19 |
 
 Still to come in 0.5.0:
 
@@ -839,9 +839,9 @@ Charity, Insurance Claims, Podcast, Public Services, Purchasing, Trip Companion,
 </details>
 
 <details>
-<summary>Themes and styles: 35</summary>
+<summary>Themes and styles: 19</summary>
 
-- **Colour themes:** Blossom, Blueprint, Candlelight, Candy, Citrus, Civic, Clay, Clinic, Concrete, Desert, Eclipse, Glacier, Glasshouse, Graphite, Lagoon, Manuscript, Matcha, Midnight, Neon, Newsprint, Polar Lights, Porcelain, Poster, Sketchbook, Sky, Terminal Green, Two Inks, Volcano, Volt
+- **Colour themes:** Blueprint, Candlelight, Candy, Clay, Concrete, Eclipse, Glasshouse, Graphite, Lagoon, Sketchbook, Sky, Volcano, Volt
 - **Modes:** Brand section, Print mode
 - **Ready-made styles:** Chart palettes, Entrances and exits, Moulded surfaces, Theme gradients
 
@@ -877,7 +877,7 @@ Charity, Insurance Claims, Podcast, Public Services, Purchasing, Trip Companion,
 
 <!-- sync:plan-0.6.0 -->
 
-**By name:** 641 to come. [The page on 0.6.0](docs/roadmap/0.6.0.md) names all of them and says of each what it is. With all of these, there are 3,164 React components.
+**By name:** 632 to come. [The page on 0.6.0](docs/roadmap/0.6.0.md) names all of them and says of each what it is. With all of these, there are 3,164 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -890,7 +890,7 @@ Charity, Insurance Claims, Podcast, Public Services, Purchasing, Trip Companion,
 | Sections and pages for shops and bookings | 0 | 0 | 56 |
 | Whole templates | 0 | 0 | 6 |
 | For developers | 0 | 0 | 2 |
-| Themes and styles | 0 | 0 | 20 |
+| Themes and styles | 0 | 0 | 11 |
 
 Still to come in 0.6.0:
 
@@ -984,9 +984,9 @@ Banking, Community, Health Care, Hotel, Marketplace, Smart Home
 </details>
 
 <details>
-<summary>Themes and styles: 20</summary>
+<summary>Themes and styles: 11</summary>
 
-- **Colour themes:** Arcade, Butter, Chalkboard, Chrome, Copper, Denim, Dusk, Espresso, Flamingo, Harbour, Lavender, Ledger, Mint and Cocoa, Storm, Toybox, Tundra, Velvet, Vinyl
+- **Colour themes:** Butter, Chalkboard, Chrome, Copper, Ledger, Storm, Toybox, Tundra, Vinyl
 - **Ready-made styles:** Cut-out shapes, Text lights
 
 </details>

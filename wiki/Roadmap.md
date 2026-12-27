@@ -20,10 +20,10 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.3.1: apps for companies, with rights, approvals, logs and a data grid](#031-apps-for-companies-with-rights-approvals-logs-and-a-data-grid) | finished, not released yet | 149 finished |
-| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 976 to come |
-| [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 768 to come |
-| [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 641 to come |
+| [0.3.1: apps for companies, with rights, approvals, logs and a data grid](#031-apps-for-companies-with-rights-approvals-logs-and-a-data-grid) | finished, not released yet | 182 finished |
+| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 968 to come |
+| [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 752 to come |
+| [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 632 to come |
 | [0.3.0: from 416 components to 669](#030-from-416-components-to-669) | **out, the newest** |  |
 | [0.2.2: fixes](#022-fixes) | out |  |
 | [0.2.1: fixes](#021-fixes) | out |  |
@@ -40,7 +40,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 | **Fonts**, without the pairings | 532 | 0 | 0 | **532** | 1,500 or more | 0.6.0 | 35 % `■■■□□□□□□□` |
 | **CSS variables**: settings for colours, sizes and corners | 1,269 | 0 | 0 | **1,269** | 6,000 or more | 0.6.0 | 21 % `■■□□□□□□□□` |
 | **A Figma kit** for designers | 0 | 0 | +1 | **1** | 1 | 0.4.0 | 0 % `▨▨▨▨▨▨▨▨▨▨` |
-| **Themes**: ready-made looks | 1 | +3 | 0 | **4** | 180 or more | 0.6.0 | 2 % `□□□□□□□□□□` |
+| **Themes**: ready-made looks | 1 | +36 | 0 | **37** | 180 or more | 0.6.0 | 20 % `■■□□□□□□□□` |
 | **Hooks**: small helpers for developers | 105 | +68 | 0 | **173** | 600 or more | 0.6.0 | 28 % `■■□□□□□□□□` |
 
 On 26 December 2026 every goal was made three times as high as before. The earlier ones, such as 2,000 React components, are now steps on the way:
@@ -229,7 +229,7 @@ The components work in Safari's engine and on a screen as small as a phone's, an
 
 Checked, and brought together on [a branch of its own](https://github.com/chrisholloway5/glowyx-ui/tree/pieces). `npm install glowyx-ui` doesn't have it yet.
 
-**149 pieces wait for 0.3.1.** [The page on 0.3.1](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.1.md) says of each what it is.
+**182 pieces wait for 0.3.1.** [The page on 0.3.1](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.1.md) says of each what it is.
 
 <details>
 <summary>Components: 54</summary>
@@ -281,9 +281,9 @@ Accounts and Billing, Online Shop
 </details>
 
 <details>
-<summary>Themes and styles: 3</summary>
+<summary>Themes and styles: 36</summary>
 
-- **Colour themes:** Forest, Ink, Teal
+- **Colour themes:** Arcade, Blossom, Blue, Citrus, Civic, Clinic, Denim, Desert, Dusk, Emerald, Espresso, Flamingo, Forest, Glacier, Harbour, Ink, Lavender, Manuscript, Matcha, Midnight, Mint and Cocoa, Neon, Newsprint, Orange, Polar Lights, Porcelain, Poster, Red, Rose, Slate, Stone, Teal, Terminal Green, Two Inks, Velvet, Violet
 
 </details>
 
@@ -453,11 +453,11 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 - [x] **More sections and pages for apps,** for settings that 0.3.0 lacked and for daily work, such as a queue of approvals, a directory of people and a board of deals.
 - [x] **More hooks,** each for a job that people otherwise solve by hand.
 - [x] **Two more whole templates:** Online Shop, and Accounts and Billing. With them there are ten.
-- [x] **Three more themes:** Forest, Ink and Teal.
+- [x] **36 more themes,** each with its contrast checked by day and by night. Among them are Blue, Emerald, Red and Stone, Civic for public services, Manuscript for long reading, and Midnight and Terminal Green, which are at their best in the dark.
 - [x] **Less script, and less work for the browser:** a bundler leaves out the parts of our files that an app doesn't use, Mobile Nav fetches its drawer later, and a menu opens without the whole page being styled again, in apps with Tailwind CSS too.
 - [x] **Repairs:** among them words that were lost when somebody typed before a page from a server had woken up, forms that an old error held back, and parts that ran out of a phone with large text. The changelog names each. What is still open stands under [Faults that we know](#faults-that-we-know).
 
-**By name:** 149 finished. [The page on 0.3.1](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.1.md) names all of them and says of each what it is. With all of these, there are 893 React components.
+**By name:** 182 finished. [The page on 0.3.1](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.1.md) names all of them and says of each what it is. With all of these, there are 893 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -467,7 +467,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 | Sections and pages for apps | 11 | 0 | 0 |
 | Whole templates | 2 | 0 | 0 |
 | For developers | 68 | 0 | 0 |
-| Themes and styles | 3 | 0 | 0 |
+| Themes and styles | 36 | 0 | 0 |
 
 #### Step by step
 
@@ -480,7 +480,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 - [x] Each of the ten templates tried from its first command to a running website.
 - [ ] All of it through GitHub's checks in three browser engines, the changelog, and npm.
 
-**Ready so far, and not released yet: 76 more React components, 2 more whole templates, 68 more hooks and 3 more themes.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
+**Ready so far, and not released yet: 76 more React components, 2 more whole templates, 68 more hooks and 36 more themes.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
 
 | In 0.3.1 | In all | New | What they are |
 |:---|---:|---:|:---|
@@ -489,7 +489,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 | [Whole templates](https://glowyx-ui.com/docs/templates/) | 10 | 2 | A finished website or app to start from |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 173 | 68 | Among the new ones: useLoad, useScript, useListKeys, useSelection |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 160 | 12 | Parts of a page and whole pages, to copy |
-| [Themes](https://glowyx-ui.com/docs/themes/) | 4 | 3 | Colours, corners and shadows, for light and dark mode |
+| [Themes](https://glowyx-ui.com/docs/themes/) | 37 | 36 | Colours, corners and shadows, for light and dark mode |
 
 <details>
 <summary>The groups with something new</summary>
@@ -515,7 +515,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 - [ ] **About 90 components** for tables, boards, maps, files and texts, among them a file tree and a street map.
 - [ ] **More charts,** among them a scatter chart, a treemap and a sankey chart.
 - [ ] **About 30 effects,** among them sparkles, parallax and a globe.
-- [ ] **About 36 more themes,** the first nine of them named below, and a small panel in which people choose one.
+- [ ] **Three more themes,** one of them for phones, and a small panel in which people choose one. The other 33 that were planned here are ready in 0.3.1.
 - [ ] **What is left of the pieces that got their name on 26 December,** among them an editor made of blocks, panels that people dock where they like, and more of what [large companies need](#what-large-companies-need).
 - [ ] **About 170 more React components** that still need a name.
 - [ ] **About 7,000 more icons,** 3,000 of them from [the list](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/icons.md).
@@ -523,7 +523,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 - [ ] **More hooks, 250 or more in all,** each for a job that people otherwise solve by hand.
 - [ ] **Repairs:** the [faults that we know](#faults-that-we-know).
 
-**By name:** 976 to come. [The page on 0.4.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,832 React components.
+**By name:** 968 to come. [The page on 0.4.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,832 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -536,7 +536,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 | Sections and pages for shops and bookings | 0 | 0 | 64 |
 | Whole templates | 0 | 0 | 8 |
 | For developers | 0 | 0 | 18 |
-| Themes and styles | 0 | 0 | 11 |
+| Themes and styles | 0 | 0 | 3 |
 
 Still to come in 0.4.0:
 
@@ -634,9 +634,9 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 </details>
 
 <details>
-<summary>Themes and styles: 11</summary>
+<summary>Themes and styles: 3</summary>
 
-- **Colour themes:** Blue, Emerald, Orange, Pocket, Red, Rose, Slate, Stone, Violet
+- **Colour themes:** Pocket
 - **Modes:** System mode
 - **Ready-made styles:** Glows
 
@@ -654,7 +654,8 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 **The themes:**
 
 - [x] The theme maker, which makes one from a colour.
-- [ ] The first nine, each with its contrast checked by day and by night.
+- [x] Eight of the first nine, each with its contrast checked by day and by night. They come earlier, in 0.3.1, and 25 others with them.
+- [ ] The ninth, Pocket, for phones.
 - [ ] The others, in families: calm, strong, warm, cold, for reading, and for screens in the dark.
 - [ ] The panel in which people choose one.
 
@@ -695,7 +696,7 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 - [ ] **About 70 more themes,** and a builder that makes one from a few choices.
 - [ ] **About 350 more fonts and 180 more hooks.**
 
-**By name:** 768 to come. [The page on 0.5.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 2,554 React components.
+**By name:** 752 to come. [The page on 0.5.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 2,554 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -708,7 +709,7 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 | Sections and pages for shops and bookings | 0 | 0 | 1 |
 | Whole templates | 0 | 0 | 7 |
 | For developers | 0 | 0 | 1 |
-| Themes and styles | 0 | 0 | 35 |
+| Themes and styles | 0 | 0 | 19 |
 
 Still to come in 0.5.0:
 
@@ -802,9 +803,9 @@ Charity, Insurance Claims, Podcast, Public Services, Purchasing, Trip Companion,
 </details>
 
 <details>
-<summary>Themes and styles: 35</summary>
+<summary>Themes and styles: 19</summary>
 
-- **Colour themes:** Blossom, Blueprint, Candlelight, Candy, Citrus, Civic, Clay, Clinic, Concrete, Desert, Eclipse, Glacier, Glasshouse, Graphite, Lagoon, Manuscript, Matcha, Midnight, Neon, Newsprint, Polar Lights, Porcelain, Poster, Sketchbook, Sky, Terminal Green, Two Inks, Volcano, Volt
+- **Colour themes:** Blueprint, Candlelight, Candy, Clay, Concrete, Eclipse, Glasshouse, Graphite, Lagoon, Sketchbook, Sky, Volcano, Volt
 - **Modes:** Brand section, Print mode
 - **Ready-made styles:** Chart palettes, Entrances and exits, Moulded surfaces, Theme gradients
 
@@ -836,7 +837,7 @@ Charity, Insurance Claims, Podcast, Public Services, Purchasing, Trip Companion,
 - [ ] **Six more whole templates:** Health Care, Banking, Hotel, Marketplace, Community and Smart Home.
 - [ ] **About 8,000 more icons, 350 more fonts, 170 more hooks and 70 more themes.**
 
-**By name:** 641 to come. [The page on 0.6.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.6.0.md) names all of them and says of each what it is. With all of these, there are 3,164 React components.
+**By name:** 632 to come. [The page on 0.6.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.6.0.md) names all of them and says of each what it is. With all of these, there are 3,164 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -849,7 +850,7 @@ Charity, Insurance Claims, Podcast, Public Services, Purchasing, Trip Companion,
 | Sections and pages for shops and bookings | 0 | 0 | 56 |
 | Whole templates | 0 | 0 | 6 |
 | For developers | 0 | 0 | 2 |
-| Themes and styles | 0 | 0 | 20 |
+| Themes and styles | 0 | 0 | 11 |
 
 Still to come in 0.6.0:
 
@@ -943,9 +944,9 @@ Banking, Community, Health Care, Hotel, Marketplace, Smart Home
 </details>
 
 <details>
-<summary>Themes and styles: 20</summary>
+<summary>Themes and styles: 11</summary>
 
-- **Colour themes:** Arcade, Butter, Chalkboard, Chrome, Copper, Denim, Dusk, Espresso, Flamingo, Harbour, Lavender, Ledger, Mint and Cocoa, Storm, Toybox, Tundra, Velvet, Vinyl
+- **Colour themes:** Butter, Chalkboard, Chrome, Copper, Ledger, Storm, Toybox, Tundra, Vinyl
 - **Ready-made styles:** Cut-out shapes, Text lights
 
 </details>

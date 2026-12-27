@@ -5176,17 +5176,149 @@
       "types": "./dist/themes/preset-text.css.d.ts",
       "default": "./dist/themes/preset-text.css"
     },
+    "./themes/theme-arcade.css": {
+      "types": "./dist/themes/theme-arcade.css.d.ts",
+      "default": "./dist/themes/theme-arcade.css"
+    },
+    "./themes/theme-blossom.css": {
+      "types": "./dist/themes/theme-blossom.css.d.ts",
+      "default": "./dist/themes/theme-blossom.css"
+    },
+    "./themes/theme-blue.css": {
+      "types": "./dist/themes/theme-blue.css.d.ts",
+      "default": "./dist/themes/theme-blue.css"
+    },
+    "./themes/theme-citrus.css": {
+      "types": "./dist/themes/theme-citrus.css.d.ts",
+      "default": "./dist/themes/theme-citrus.css"
+    },
+    "./themes/theme-civic.css": {
+      "types": "./dist/themes/theme-civic.css.d.ts",
+      "default": "./dist/themes/theme-civic.css"
+    },
+    "./themes/theme-clinic.css": {
+      "types": "./dist/themes/theme-clinic.css.d.ts",
+      "default": "./dist/themes/theme-clinic.css"
+    },
+    "./themes/theme-denim.css": {
+      "types": "./dist/themes/theme-denim.css.d.ts",
+      "default": "./dist/themes/theme-denim.css"
+    },
+    "./themes/theme-desert.css": {
+      "types": "./dist/themes/theme-desert.css.d.ts",
+      "default": "./dist/themes/theme-desert.css"
+    },
+    "./themes/theme-dusk.css": {
+      "types": "./dist/themes/theme-dusk.css.d.ts",
+      "default": "./dist/themes/theme-dusk.css"
+    },
+    "./themes/theme-emerald.css": {
+      "types": "./dist/themes/theme-emerald.css.d.ts",
+      "default": "./dist/themes/theme-emerald.css"
+    },
+    "./themes/theme-espresso.css": {
+      "types": "./dist/themes/theme-espresso.css.d.ts",
+      "default": "./dist/themes/theme-espresso.css"
+    },
+    "./themes/theme-flamingo.css": {
+      "types": "./dist/themes/theme-flamingo.css.d.ts",
+      "default": "./dist/themes/theme-flamingo.css"
+    },
     "./themes/theme-forest.css": {
       "types": "./dist/themes/theme-forest.css.d.ts",
       "default": "./dist/themes/theme-forest.css"
+    },
+    "./themes/theme-glacier.css": {
+      "types": "./dist/themes/theme-glacier.css.d.ts",
+      "default": "./dist/themes/theme-glacier.css"
+    },
+    "./themes/theme-harbor.css": {
+      "types": "./dist/themes/theme-harbor.css.d.ts",
+      "default": "./dist/themes/theme-harbor.css"
     },
     "./themes/theme-ink.css": {
       "types": "./dist/themes/theme-ink.css.d.ts",
       "default": "./dist/themes/theme-ink.css"
     },
+    "./themes/theme-lavender.css": {
+      "types": "./dist/themes/theme-lavender.css.d.ts",
+      "default": "./dist/themes/theme-lavender.css"
+    },
+    "./themes/theme-manuscript.css": {
+      "types": "./dist/themes/theme-manuscript.css.d.ts",
+      "default": "./dist/themes/theme-manuscript.css"
+    },
+    "./themes/theme-matcha.css": {
+      "types": "./dist/themes/theme-matcha.css.d.ts",
+      "default": "./dist/themes/theme-matcha.css"
+    },
+    "./themes/theme-midnight.css": {
+      "types": "./dist/themes/theme-midnight.css.d.ts",
+      "default": "./dist/themes/theme-midnight.css"
+    },
+    "./themes/theme-mint.css": {
+      "types": "./dist/themes/theme-mint.css.d.ts",
+      "default": "./dist/themes/theme-mint.css"
+    },
+    "./themes/theme-neon.css": {
+      "types": "./dist/themes/theme-neon.css.d.ts",
+      "default": "./dist/themes/theme-neon.css"
+    },
+    "./themes/theme-newsprint.css": {
+      "types": "./dist/themes/theme-newsprint.css.d.ts",
+      "default": "./dist/themes/theme-newsprint.css"
+    },
+    "./themes/theme-orange.css": {
+      "types": "./dist/themes/theme-orange.css.d.ts",
+      "default": "./dist/themes/theme-orange.css"
+    },
+    "./themes/theme-polar-lights.css": {
+      "types": "./dist/themes/theme-polar-lights.css.d.ts",
+      "default": "./dist/themes/theme-polar-lights.css"
+    },
+    "./themes/theme-porcelain.css": {
+      "types": "./dist/themes/theme-porcelain.css.d.ts",
+      "default": "./dist/themes/theme-porcelain.css"
+    },
+    "./themes/theme-poster.css": {
+      "types": "./dist/themes/theme-poster.css.d.ts",
+      "default": "./dist/themes/theme-poster.css"
+    },
+    "./themes/theme-red.css": {
+      "types": "./dist/themes/theme-red.css.d.ts",
+      "default": "./dist/themes/theme-red.css"
+    },
+    "./themes/theme-riso.css": {
+      "types": "./dist/themes/theme-riso.css.d.ts",
+      "default": "./dist/themes/theme-riso.css"
+    },
+    "./themes/theme-rose.css": {
+      "types": "./dist/themes/theme-rose.css.d.ts",
+      "default": "./dist/themes/theme-rose.css"
+    },
+    "./themes/theme-slate.css": {
+      "types": "./dist/themes/theme-slate.css.d.ts",
+      "default": "./dist/themes/theme-slate.css"
+    },
+    "./themes/theme-stone.css": {
+      "types": "./dist/themes/theme-stone.css.d.ts",
+      "default": "./dist/themes/theme-stone.css"
+    },
     "./themes/theme-teal.css": {
       "types": "./dist/themes/theme-teal.css.d.ts",
       "default": "./dist/themes/theme-teal.css"
+    },
+    "./themes/theme-terminal.css": {
+      "types": "./dist/themes/theme-terminal.css.d.ts",
+      "default": "./dist/themes/theme-terminal.css"
+    },
+    "./themes/theme-velvet.css": {
+      "types": "./dist/themes/theme-velvet.css.d.ts",
+      "default": "./dist/themes/theme-velvet.css"
+    },
+    "./themes/theme-violet.css": {
+      "types": "./dist/themes/theme-violet.css.d.ts",
+      "default": "./dist/themes/theme-violet.css"
     },
     "./colors.css": {
       "types": "./dist/colors.css.d.ts",
