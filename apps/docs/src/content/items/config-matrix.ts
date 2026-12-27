@@ -64,7 +64,7 @@ export default {
     {
       id: "values",
       title: "null, missing and empty",
-      text: "A place without a key is missing the setting, null is set to nothing, and an empty text is a value.",
+      text: "A place without a key is missing the setting, null is set to nothing, and an empty text is a value, also for a secret: it needs no fingerprint.",
     },
     {
       id: "saving",
@@ -75,5 +75,5 @@ export default {
   props: [{ component: "ConfigMatrix", rows: ownProps, inherits: renderNote("div") }],
   variants: { axes: { size: ["sm", "md", "lg"] } },
   accessibility:
-    "A table with a heading for each setting and place. Each cell says its value and, in words and with a sign, what is wrong with it. Copying is a menu on the cell; a protected place asks first. Keys and values run from left to right in every language.",
+    "A table with a heading for each setting and place. Each cell says its value and, in words and with a sign, what is wrong with it. Copying is a menu on the cell; a protected place asks first, and the question goes, with a word why, when somebody else changes one of its two values. When a row goes, the focus is on the one that took its place. Keys and values run from left to right in every language.",
 } as const satisfies Item;

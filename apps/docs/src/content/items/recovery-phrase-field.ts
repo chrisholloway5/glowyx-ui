@@ -78,27 +78,31 @@ export default {
     {
       id: "secret",
       title: "Keep it at home",
-      text: "A recovery phrase opens everything it protects. Send it nowhere unless the person knows where it goes and why, keep it out of logs and analytics, and prefer to use it in the browser. The fields ask the browser not to remember, correct or capitalize them; an extension can still read the page.",
+      text: "A recovery phrase opens everything it protects. Send it nowhere unless the person knows where it goes and why, keep it out of logs and analytics, and prefer to use it in the browser. No word stands in the page's HTML, neither here nor from a server. The fields ask the browser not to remember, correct or capitalize them; an extension can still read them.",
     },
     {
       id: "list",
       title: "The word list is yours",
-      text: "Glowyx UI brings no list. Pass the 2,048 words of your standard as words, in small letters. Without words any word goes and nothing is offered.",
+      text: "Glowyx UI brings no list. Pass the 2,048 words of your standard as words, in small letters. Without words any word goes and nothing is offered. Large letters and the two ways to write an accent make no difference.",
     },
     {
       id: "check",
       title: "Checking the whole",
-      text: "check runs when every word is there and known. It gives true, false or a text that says what is wrong.",
+      text: "check runs when every word is there and known. It gives true, or false or a text that says what is wrong; nothing at all counts as wrong.",
     },
   ],
   props: [{ component: "RecoveryPhraseField", rows: ownProps, inherits: renderNote("div") }],
   variants: { axes: { size: ["sm", "md", "lg"] } },
   keyboard: [
     { keys: "Arrow down, Arrow up", action: "To the next or the previous offered word." },
-    { keys: "Enter, Space", action: "Takes the word and goes to the next field." },
+    {
+      keys: "Enter, Space",
+      action:
+        "Takes the word and goes to the next field. A word that only looks like the typed one is taken when an arrow has chosen it.",
+    },
     { keys: "Backspace", action: "In an empty field: back to the one before." },
     { keys: "Escape", action: "Closes the list." },
   ],
   accessibility:
-    "A group with a field for each word, named by its number, such as Word 3 of 12. The field with the focus is a combobox with one list of words. Messages name the number of a word, never the word.",
+    "A group with a field for each word, named by its number, such as Word 3 of 12. The field with the focus is a combobox with one list of words. Messages name the number of a word, never the word: after a paste, that words 2 and 7 are not in the list.",
 } as const satisfies Item;
