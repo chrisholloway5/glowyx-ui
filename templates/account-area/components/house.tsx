@@ -92,11 +92,13 @@ interface DoorwayProps {
   above?: ReactNode;
   /** For what needs more room than a form. */
   isWide?: boolean;
+  /** For a page with more to say, so that its door is as high while it is still on its way. */
+  isTall?: boolean;
   children: ReactNode;
 }
 
 /** An open door, with what somebody has to do in it. The section inside loses its own card: the door is one. */
-export function Doorway({ beside, above, isWide, children }: DoorwayProps) {
+export function Doorway({ beside, above, isWide, isTall, children }: DoorwayProps) {
   return (
     <div className="relative isolate flex flex-1 flex-col overflow-x-clip pt-6 sm:pt-10 [@media(min-height:60rem)]:sm:pt-24">
       <Bricks />
@@ -111,6 +113,7 @@ export function Doorway({ beside, above, isWide, children }: DoorwayProps) {
           <Fanlight />
           <div
             className={cn(
+              isTall ? "min-h-136" : "min-h-108",
               "border-stone border-t-8 bg-card *:min-h-0 *:bg-transparent *:py-6 sm:*:py-8",
               "[&_[data-slot=auth-page-content]]:px-5 sm:[&_[data-slot=auth-page-content]]:px-8",
               "[&_[data-slot=auth-panel]]:max-w-none [&_[data-slot=auth-panel]]:rounded-none [&_[data-slot=auth-panel]]:border-0 [&_[data-slot=auth-panel]]:bg-transparent [&_[data-slot=auth-panel]]:p-0 [&_[data-slot=auth-panel]]:shadow-none",
@@ -132,7 +135,7 @@ export function Doorway({ beside, above, isWide, children }: DoorwayProps) {
       {/* The street. It takes what is left, so that a door that grows by a line moves nothing above it. */}
       <div
         aria-hidden="true"
-        className="min-h-4 flex-1 border-stone-edge border-t-2 bg-step print:hidden"
+        className="min-h-4 flex-1 bg-[linear-gradient(90deg,var(--stone-edge)_2px,transparent_2px),linear-gradient(var(--stone-edge)_2px,transparent_2px)] bg-size-[10rem_5rem] bg-step print:hidden"
       />
     </div>
   );

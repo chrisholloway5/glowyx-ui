@@ -49,7 +49,7 @@ const mails: readonly Mail[] = kinds.map((kind) => ({
 
 /** Every mail that the site speaks of. */
 export function Letters() {
-  const [shown, setShown] = useState<string>(kinds[0] ?? "");
+  const [shown, setShown] = useState<string>();
   return (
     <div className="grid gap-4 md:grid-cols-[18rem_1fr]">
       <ul className="flex flex-col border-border border-t max-md:max-h-60 max-md:overflow-y-auto">
@@ -67,6 +67,11 @@ export function Letters() {
         ))}
       </ul>
       {mails.map((mail) => mail.id === shown && <LetterView key={mail.id} mail={mail} />)}
+      {shown === undefined && (
+        <p className="noscript:hidden grid min-h-60 place-items-center border border-border border-dashed p-6 text-muted-foreground">
+          Choose a mail to read it here.
+        </p>
+      )}
     </div>
   );
 }

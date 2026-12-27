@@ -8,7 +8,7 @@ export const metadata = metadataOf(pages.closeAccount);
 
 export default function CloseAccountPage() {
   return (
-    <Doorway beside={<NewKey />}>
+    <Doorway isTall beside={<NewKey />}>
       <CloseAccount />
     </Doorway>
   );

@@ -1,4 +1,424 @@
-import { test } from "@playwright/test";
+import { expect, type FrameLocator, type Page, test } from "@playwright/test";
+import { pages, site } from "../../../../templates/account-area/content/site.ts";
+import { samplePassword as password } from "../../../../templates/account-area/stand-in/words.ts";
+import type { PieceOptions } from "../pieces/page.ts";
 import { serverTests } from "./account-area.server.ts";
+import { needsBuild, openTemplate } from "./page.ts";
+
+const id = "account-area";
+const root = `/templates/${id}`;
+const at = "snecklow.example";
+
+/**
+ * Opens a page, such as "/sign-in", in a state that stand-in/pretend.ts knows. The sample is as it was at first,
+ * unless `state` begins with "+".
+ */
+async function open(page: Page, path: string, state = "", options?: PieceOptions) {
+  const words = state.startsWith("+") ? state.slice(1) : `normal+${state}`;
+  await openTemplate(page, { id, show: `${path}/?pretend=${words}` }, options);
+  await wire(page);
+}
+
+/** A host sends "/keys" on to "/keys/", which the server of these tests doesn't. */
+async function wire(page: Page) {
+  await page.route(/^https?:\/\/[^/]+(?:\/[^./?#]+)+(?:\?.*)?$/, async (route) => {
+    const url = new URL(route.request().url());
+    if (!route.request().isNavigationRequest()) return route.fallback();
+    url.pathname += "/";
+    return route.fulfill({ status: 301, headers: { location: url.href } });
+  });
+}
+
+const go = (page: Page, path: string) => page.goto(new URL(`${root}${path}/`, page.url()).href);
+/** Waits until a page of the template is there: its address, and whatever stands behind it. */
+const isAt = (page: Page, path: string, rest = "") =>
+  expect(page).toHaveURL(
+    (url) => url.pathname.replace(/\/$/, "") === `${root}${path}` && url.search + url.hash === rest,
+  );
+const title = (page: Page) => page.locator("main h1");
+const button = (page: Page, name: string | RegExp) => page.getByRole("button", { name });
+
+async function signIn(page: Page, who: string, word = password) {
+  await page.getByLabel("Email address").fill(`${who}@${at}`);
+  await page.getByLabel("Password", { exact: true }).fill(word);
+  await button(page, "Sign in").click();
+}
+
+/** Opens the letterbox of the sample, whose first mail is open in it. */
+async function post(page: Page): Promise<FrameLocator> {
+  await button(page, /^Post/).click();
+  const letter = page.frameLocator("iframe");
+  await letter.locator("body").waitFor();
+  return letter;
+}
+
+/** Everything that a browser keeps of a page after somebody has left it. */
+const kept = (page: Page) =>
+  page.evaluate(async () => {
+    const databases = (await indexedDB.databases?.()) ?? [];
+    return JSON.stringify([
+      { ...localStorage },
+      { ...sessionStorage },
+      document.cookie,
+      location.href,
+      history.state,
+      databases,
+      await caches.keys(),
+    ]);
+  });
 
 test.describe("server", serverTests);
+
+test.describe("getting in", () => {
+  test("a new account leaves neither its password nor its link anywhere", async ({ page }) => {
+    const said: string[] = [];
+    const visited: string[] = [];
+    page.on("console", (message) => said.push(message.text()));
+    page.on("framenavigated", (frame) => {
+      if (frame === page.mainFrame()) visited.push(frame.url());
+    });
+    await open(page, "/sign-up", "out");
+    const secret = "a wet dog in the hall";
+    await page.getByLabel(/name/i).first().fill("Greta Olufsen");
+    await page.getByLabel("Email address").fill("greta@people.example");
+    await page.getByLabel("Password", { exact: true }).fill(secret);
+    await button(page, /create|sign up/i).click();
+    await isAt(page, "/sign-up/inbox");
+    await expect(page.locator("main")).toContainText("greta@people.example");
+
+    const link = (await post(page)).getByRole("link", { name: /it is mine/ }).first();
+    const href = (await link.getAttribute("href")) ?? "";
+    const [, hidden = ""] = href.split("#");
+    expect(hidden.length).toBeGreaterThan(24);
+    await link.click();
+    await expect(title(page)).toHaveText("Is this your address?");
+    await isAt(page, "/confirm");
+    // Opened again in the middle, it still knows which mail it was.
+    await page.reload();
+    await button(page, /open my account/).click();
+    await isAt(page, "/keys");
+    await expect(page.locator("main")).toContainText("Greta’s place");
+
+    for (const place of [await kept(page), said.join("\n")]) {
+      expect(place).not.toContain(secret);
+      expect(place).not.toContain(hidden);
+    }
+    // Neither does the way back lead over it.
+    for (let step = 0; step < 4; step += 1) {
+      await page.goBack().catch(() => null);
+      expect(page.url()).not.toContain(hidden);
+      expect(await kept(page)).not.toContain(hidden);
+    }
+    expect(visited.filter((url) => url.includes(secret))).toEqual([]);
+
+    await page.goto(href);
+    await expect(title(page)).toHaveText("That is done already");
+  });
+
+  test("leads to the door and back to the same place, and says no more than it has to", async ({
+    page,
+  }) => {
+    await open(page, "/settings/security", "out");
+    await isAt(page, "/sign-in", `?next=${encodeURIComponent(`${root}/settings/security/`)}`);
+    const alert = page.locator("main [role=alert]").filter({ hasText: /\w/ });
+    await signIn(page, "nobody", "wrong");
+    const unknown = await alert.first().innerText();
+    await signIn(page, "maren", "wrong");
+    await expect(alert.first()).toHaveText(unknown, { useInnerText: true });
+    await signIn(page, "maren");
+    await isAt(page, "/sign-in/code");
+    const letter = await post(page);
+    const [code = ""] = /\b\d{3}\s?\d{3}\b/.exec(await letter.locator("body").innerText()) ?? [];
+    await page.keyboard.press("Escape");
+    // A reload in the middle of it asks for the same code.
+    await page.reload();
+    await page.getByRole("textbox").first().click();
+    await page.keyboard.type(code.replace(/\s/, ""));
+    await isAt(page, "/settings/security");
+    expect(await kept(page)).not.toContain(code.replace(/\s/, ""));
+  });
+
+  test("a new password comes by mail, and a second link beside the first counts", async ({
+    page,
+  }) => {
+    await open(page, "/forgot-password", "out");
+    await page.getByLabel("Email address").fill(`maren@${at}`);
+    await button(page, /send|link/i).click();
+    await expect(title(page)).not.toHaveText(/forgot/i);
+    const letter = await post(page);
+    await letter
+      .getByRole("link", { name: /Choose a password/ })
+      .first()
+      .click();
+    await isAt(page, "/new-password");
+    const word = "three blue bicycles left";
+    await page.getByLabel("New password").fill(word);
+    // The page of another mail in the same window: only the end of the address changes.
+    await page.evaluate(() => {
+      window.location.hash = "e999.AAAAAAAAAAAAAAAAAAAAAAAAAA";
+    });
+    await expect(page.getByLabel("New password")).toHaveCount(0);
+    expect(page.url()).not.toContain("AAAA");
+    await expect(page.getByRole("link", { name: /link|mail/i }).first()).toHaveAttribute(
+      "href",
+      new RegExp(`^${pages.forgotPassword.href.replace(/^.*(?=\/f)/, ".*")}`),
+    );
+  });
+
+  test("a link that was opened for somebody else waits until they are signed in", async ({
+    page,
+  }) => {
+    await open(page, "/invite", "out+invite:other");
+    await expect(page.locator("main")).toContainText("Nour");
+    await expect(button(page, /^Join/)).toHaveCount(0);
+  });
+
+  test("says who is signed in already, and lets them go on", async ({ page }) => {
+    await open(page, "/sign-in", "owner");
+    await page.getByRole("link", { name: "Go on" }).click();
+    await isAt(page, "/keys");
+  });
+});
+
+test.describe("while somebody is in", () => {
+  test("a session that ends while somebody types keeps their words", async ({ page }) => {
+    await open(page, "/settings/profile", "holder+short:4");
+    const about = page.getByLabel(/about/i);
+    await about.fill("I bind books, and mend the ones that");
+    const again = page.getByRole("alertdialog", { name: /sign|end|out/i });
+    await expect(button(page, "Sign in again")).toBeVisible();
+    await again.getByLabel("Password").fill("wrong");
+    await button(page, "Sign in again").click();
+    await expect(again).toContainText("isn’t your password");
+    await again.getByLabel("Password").fill(password);
+    await button(page, "Sign in again").click();
+    await expect(again).toHaveCount(0);
+    await expect(about).toHaveValue("I bind books, and mend the ones that");
+    await isAt(page, "/settings/profile");
+    expect(await kept(page)).not.toContain(password);
+  });
+
+  test("what is saved after the end of a session is saved once somebody is in again", async ({
+    page,
+    context,
+  }) => {
+    await open(page, "/settings/profile", "holder");
+    await page.getByLabel(/about/i).fill("Not lost");
+    // Somebody ends the session from another device.
+    const other = await context.newPage();
+    await open(other, "/keys", "+holder");
+    await go(other, "/settings/security");
+    await button(other, /Sign out of all others|Sign out everywhere|all other/i)
+      .first()
+      .click();
+    const sure = other.getByRole("alertdialog");
+    if (await sure.count()) await sure.getByRole("button", { name: /sign out/i }).click();
+    await other.close();
+    await button(page, /^Save/).first().click();
+    const again = page.getByRole("alertdialog");
+    await again.getByLabel("Password").fill(password);
+    await button(page, "Sign in again").click();
+    await expect(again).toHaveCount(0);
+    await page.reload();
+    await expect(page.getByLabel(/about/i)).toHaveValue("Not lost");
+  });
+
+  test("saves nothing for somebody who has signed in meanwhile in another tab", async ({
+    page,
+    context,
+  }) => {
+    await open(page, "/settings/profile", "holder");
+    await page.getByLabel(/about/i).fill("Written by Nour");
+    const other = await context.newPage();
+    await open(other, "/keys", "+guest");
+    await expect(button(other, /Tobiah/)).toBeVisible();
+    await button(page, /^Save/).first().click();
+    await expect(page.getByRole("alertdialog")).toContainText("Somebody else has signed in");
+    await button(page, "Back to the page").click();
+    await expect(page.getByLabel(/about/i)).toHaveValue("Written by Nour");
+    await go(other, "/settings/profile");
+    await expect(other.getByLabel(/about/i)).toHaveValue("");
+  });
+
+  test("signing out empties the page, also behind the Back button", async ({ page }) => {
+    await open(page, "/keys", "owner");
+    await expect(page.locator("main")).toContainText("Kiln room");
+    await button(page, /Odile/).click();
+    await page.getByRole("menuitem", { name: "Sign out" }).click();
+    await isAt(page, "/sign-in");
+    await page.goBack();
+    await expect(page).toHaveURL(/\/sign-in\//);
+    await expect(page.locator("main")).not.toContainText("Kiln room");
+  });
+
+  test("asks who it is before the second step goes, and stops when nobody says it", async ({
+    page,
+  }) => {
+    await open(page, "/settings/security/second-step", "owner");
+    await button(page, "Turn it off").click();
+    const asked = page.getByRole("dialog").or(page.getByRole("alertdialog"));
+    await expect(asked).toContainText(/password|code/i);
+    await page.keyboard.press("Escape");
+    await expect(title(page)).toHaveText("You have a second step");
+    await button(page, "Turn it off").click();
+    await asked.getByLabel("Password").fill(password);
+    await asked.getByRole("button", { name: /go on|confirm|check/i }).click();
+    await expect(title(page)).toHaveText("Your second step is off");
+  });
+
+  test("the only owner can neither leave nor close their account", async ({ page }) => {
+    await open(page, "/settings/profile/close", "owner+proven");
+    await expect(title(page)).toHaveText("You can’t leave yet");
+    await expect(button(page, "Close it for good")).toHaveCount(0);
+    await go(page, "/settings/members");
+    await expect(page.locator("main")).toContainText("Odile Varnham");
+  });
+
+  test("closes to each role what is closed on the server, and says whom to ask", async ({
+    page,
+  }) => {
+    await open(page, "/settings/billing", "holder");
+    await expect(page.locator("main")).toContainText(/closed for you/);
+    await expect(page.getByRole("link", { name: "Write to Odile Varnham" })).toHaveAttribute(
+      "href",
+      `mailto:odile@${at}`,
+    );
+    await go(page, "/settings/members");
+    await expect(page.locator("main")).toContainText("Bram Kettlestone");
+    await expect(page.locator("#invite")).toHaveCount(0);
+  });
+});
+
+test.describe("money", () => {
+  const more = async (page: Page) => {
+    await button(page, "One more person").click();
+    await expect(button(page, "One more person")).toBeEnabled();
+  };
+  const pay = (page: Page) => button(page, /^Pay £[\d.]+ and change$/);
+  const bills = async (page: Page) => {
+    await go(page, "/settings/billing/bills");
+    const rows = page.locator("main li").filter({ hasText: /SNK-/ });
+    await expect(rows.first()).toBeVisible();
+    return rows.count();
+  };
+
+  test("shows today's sum before anybody pays, and writes one bill over the same", async ({
+    page,
+  }) => {
+    await open(page, "/settings/plan", "owner+proven");
+    await more(page);
+    const words = await pay(page).innerText();
+    const [sum = ""] = /£[\d.]+/.exec(words) ?? [];
+    await pay(page).click();
+    await expect(page.locator("main")).toContainText("Done. You have Terrace now.");
+    expect(await bills(page)).toBe(10);
+    await expect(page.locator("main li").filter({ hasText: "SNK-0032" })).toContainText(sum);
+  });
+
+  test("a card that is refused is no payment, and says what to do", async ({ page }) => {
+    await open(page, "/settings/plan", "owner+proven+card-refused");
+    await more(page);
+    await pay(page).click();
+    await expect(page.locator("main")).toContainText("Your bank has refused it");
+    await expect(pay(page)).toBeEnabled();
+    expect(await bills(page)).toBe(9);
+  });
+
+  test("a bank that answers late is waited for, and is paid once", async ({ page }) => {
+    await open(page, "/settings/plan", "owner+proven+card-late");
+    await more(page);
+    await pay(page).click();
+    await expect(page.locator("main")).toContainText("Done. You have Terrace now.", {
+      timeout: 30_000,
+    });
+    expect(await bills(page)).toBe(10);
+  });
+
+  test("silence says that it may have been paid, and another try pays nothing more", async ({
+    page,
+  }) => {
+    await open(page, "/settings/plan", "owner+proven+card-lost");
+    await more(page);
+    await pay(page).click();
+    await expect(page.locator("main")).toContainText("it may have been paid or not");
+    await pay(page).click();
+    await expect(page.locator("main")).toContainText("Done. You have Terrace now.");
+    expect(await bills(page)).toBe(10);
+  });
+
+  test("a missing payment is made good with another card", async ({ page }) => {
+    await open(page, "/settings/billing", "owner+proven+failed");
+    await expect(page.locator("main")).toContainText("£30.00");
+    await button(page, /card/i).first().click();
+    await isAt(page, "/sample/card");
+    // It takes no number, so that nobody types a true one.
+    await expect(page.locator("input")).toHaveCount(0);
+    await button(page, /1881/).click();
+    await isAt(page, "/settings/billing");
+    await expect(page.locator("main")).toContainText("1881");
+    await expect(page.locator("main")).not.toContainText("refused the card");
+  });
+
+  test("a bill is one sheet of paper", async ({ page }) => {
+    await open(page, "/settings/billing/bills", "owner");
+    await page.getByRole("link", { name: "SNK-0031" }).click();
+    await expect(page.locator("main")).toContainText("Quillet Yard Ltd");
+    await expect(page.locator("main")).toContainText(site.address.split(", ")[1] ?? "");
+    await page.emulateMedia({ media: "print" });
+    await expect(page.getByRole("navigation")).toHaveCount(0);
+    await expect(page.locator("header", { hasText: "Keys" })).toBeHidden();
+    const { pathname, search } = new URL(page.url());
+    expect(pathname + search).toBe(`${root}/settings/billing/bills/?number=SNK-0031`);
+    const sheets = (await page.pdf({ format: "A4" })).toString("latin1");
+    expect(sheets.match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
+  });
+});
+
+test.describe("states", () => {
+  needsBuild(id);
+  const parts = 4;
+  for (let part = 0; part < parts; part += 1) {
+    test(`each has a page that says what it is, part ${part + 1}`, async ({ page }) => {
+      const said: string[] = [];
+      page.on("pageerror", (error) => said.push(error.message));
+      page.on("console", (message) => {
+        // The browser itself notes each answer of a file that isn't there.
+        if (["error", "warning"].includes(message.type())) said.push(message.text());
+      });
+      await open(page, "/sample");
+      const all = await page
+        .locator("main a[rel=external]")
+        .evaluateAll((links) => links.map((link) => link.getAttribute("href") ?? ""));
+      expect(all.length).toBeGreaterThan(70);
+      for (const href of all.filter((_, at) => at % parts === part)) {
+        const [path = "", words = ""] = href.split("?pretend=");
+        await page.goto(new URL(`${path}/?pretend=${words}+slow:1`, page.url()).href);
+        await expect(page, href).toHaveURL((url) => !url.searchParams.has("pretend"));
+        await expect(title(page), href).toHaveCount(1);
+        await expect(title(page), href).toHaveText(/\w/);
+        await expect(page.locator("main .animate-pulse"), href).toHaveCount(0);
+        expect(said, href).toEqual([]);
+      }
+    });
+  }
+
+  test("has the sixteen mails, each with a subject, a text and no address that is broken", async ({
+    page,
+  }) => {
+    await open(page, "/sample");
+    const mails = page.locator("button[aria-pressed]");
+    await expect(mails).toHaveCount(16);
+    for (const mail of await mails.all()) {
+      await mail.click();
+      const letter = page.locator("iframe");
+      await expect(letter).toHaveAttribute("title", await mail.innerText());
+      const body = page.frameLocator("iframe").locator("body");
+      await expect(body).toContainText(site.address);
+      await expect(body).not.toContainText(/undefined|\[object|NaN/);
+      const links = await body
+        .locator("a[href]")
+        .evaluateAll((all) => all.map((each) => each.getAttribute("href") ?? ""));
+      for (const href of links) expect(href).toMatch(/^(?:https?:\/\/|mailto:)[^\s]+$/);
+    }
+  });
+});

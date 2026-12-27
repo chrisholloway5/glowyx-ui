@@ -12,7 +12,7 @@ export default function InvitePage() {
   return (
     <Front>
       <HideSecret />
-      <Doorway beside={<Bells />}>
+      <Doorway isTall beside={<Bells />}>
         <Invitation />
       </Doorway>
     </Front>

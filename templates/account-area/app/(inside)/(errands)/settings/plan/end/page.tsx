@@ -8,7 +8,7 @@ export const metadata = metadataOf(pages.endPlan);
 
 export default function EndPlanPage() {
   return (
-    <Doorway beside={<NewKey />}>
+    <Doorway isTall beside={<NewKey />}>
       <EndPlan />
     </Doorway>
   );
