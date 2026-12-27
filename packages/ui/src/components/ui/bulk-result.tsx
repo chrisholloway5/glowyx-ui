@@ -19,6 +19,7 @@ import {
 } from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useFocusHandover } from "../../hooks/use-focus-handover.js";
+import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { downloadText, type TableFileColumn, toCsv, toTsv } from "../../lib/table-file.js";
@@ -187,7 +188,7 @@ export const BulkResult = forwardRef<HTMLElement, BulkResultProps>(function Bulk
     children,
     autoFocus = false,
     size = "md",
-    locale,
+    locale: givenLocale,
     labels,
     className,
     ...props
@@ -195,6 +196,7 @@ export const BulkResult = forwardRef<HTMLElement, BulkResultProps>(function Bulk
   forwardedRef,
 ) {
   const say = { ...defaults, ...labels };
+  const locale = useFormatLocale(givenLocale);
   const format = new Intl.NumberFormat(locale);
   const text = (n: number) => format.format(n);
   const root = useRef<HTMLElement>(null);

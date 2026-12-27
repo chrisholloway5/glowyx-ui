@@ -8,6 +8,7 @@ import {
   type ReactElement,
   type ReactNode,
   type RefObject,
+  useEffect,
   useId,
   useRef,
   useState,
@@ -343,18 +344,28 @@ export const ChangeSummaryDialog = forwardRef<HTMLDivElement, ChangeSummaryDialo
     /** What is being saved, so that the list stays although the page empties `changes`. */
     const [saved, setSaved] = useState<readonly SummaryChange[] | null>(null);
     const [wasOpen, setWasOpen] = useState(open);
+    /** Counts the closings: an answer to an opening that is gone does nothing. */
+    const closings = useRef(0);
+    useEffect(() => {
+      if (!open) return;
+      return () => {
+        closings.current += 1;
+        busy.current = false;
+      };
+    }, [open]);
     const run = useAsyncAction(async () => {
+      const mine = closings.current;
       setSaved(changes);
       busy.current = true;
       try {
         await onSave();
       } catch (error) {
-        setSaved(null);
+        if (mine === closings.current) setSaved(null);
         throw error;
       } finally {
-        busy.current = false;
+        if (mine === closings.current) busy.current = false;
       }
-      actions.current?.close();
+      if (mine === closings.current) actions.current?.close();
     });
     if (open !== wasOpen) {
       setWasOpen(open);

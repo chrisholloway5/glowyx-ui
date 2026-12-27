@@ -1,7 +1,8 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { createRef } from "react";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { passTime } from "../../../test/pass-time.js";
 import {
@@ -109,5 +110,62 @@ describe("DoubleEntryWarning", () => {
       expect(room()).toBeNull();
       delete (HTMLElement.prototype as { offsetHeight?: number }).offsetHeight;
     });
+  });
+
+  it("hydrates for a German reader without a mismatch, and then writes as they do", async () => {
+    const html = renderToString(
+      <DoubleEntryWarning
+        matches={Array.from({ length: 1237 }, (_, i) => ({
+          id: String(i),
+          title: "A",
+          alike: ["same"],
+        }))}
+      />,
+    );
+    expect(html).toContain("1,234");
+    const container = document.createElement("div");
+    container.innerHTML = html;
+    document.body.append(container);
+    onTestFinished(() => container.remove());
+    // What is asked without a language comes out German, as in that reader's browser.
+    const Original = Intl.NumberFormat;
+    class German extends Original {
+      constructor(locales?: Intl.LocalesArgument, options?: Intl.NumberFormatOptions) {
+        super(locales ?? "de-DE", options);
+      }
+    }
+    vi.spyOn(Intl, "NumberFormat").mockImplementation(German);
+    const onRecoverableError = vi.fn();
+    await act(async () => {
+      hydrateRoot(
+        container,
+        <DoubleEntryWarning
+          matches={Array.from({ length: 1237 }, (_, i) => ({
+            id: String(i),
+            title: "A",
+            alike: ["same"],
+          }))}
+        />,
+        { onRecoverableError },
+      );
+    });
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    await act(async () => {});
+    expect(container).toHaveTextContent("1.234");
+    vi.restoreAllMocks();
+  });
+
+  it("goes back to the field when the matches go by themselves", () => {
+    const entry = { id: "a", title: "A", alike: ["same"] };
+    const at = (matches: (typeof entry)[]) => (
+      <>
+        <input aria-label="Name" />
+        <DoubleEntryWarning matches={matches} />
+      </>
+    );
+    const { rerender } = render(at([entry]));
+    screen.getByRole("button", { name: "It is a new one" }).focus();
+    rerender(at([]));
+    expect(screen.getByRole("textbox")).toHaveFocus();
   });
 });

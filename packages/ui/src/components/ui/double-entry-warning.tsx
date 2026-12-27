@@ -6,12 +6,15 @@ import {
   forwardRef,
   type MouseEvent,
   type ReactNode,
+  type RefObject,
   useEffect,
   useRef,
   useState,
 } from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
+import { useFocusHandover } from "../../hooks/use-focus-handover.js";
+import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import type { PartProps } from "../../hooks/use-part.js";
@@ -91,6 +94,26 @@ const none: readonly string[] = [];
 /** How long the room stays once the matches are gone, so that nothing below jumps under a finger. */
 const KEEP = 1000;
 
+/** What the notice stands in: it stays when the notice goes, and hands the focus on. */
+function Place({
+  root,
+  part,
+  find,
+  children,
+}: {
+  root: RefObject<HTMLDivElement | null>;
+  part: string;
+  find: () => HTMLElement | null | undefined;
+  children: ReactNode;
+}) {
+  useFocusHandover(root, part, find);
+  return (
+    <div ref={root} data-slot="double-entry-warning-place" className="contents">
+      {children}
+    </div>
+  );
+}
+
 /**
  * Shows entries that look like the one being typed, so that nobody makes the same twice. It compares
  * nothing itself and never stops saving.
@@ -108,7 +131,7 @@ export const DoubleEntryWarning = forwardRef<HTMLDivElement, DoubleEntryWarningP
       dismissed: dismissedProp,
       defaultDismissed = none,
       size = "md",
-      locale,
+      locale: givenLocale,
       labels,
       className,
       ...props
@@ -156,6 +179,7 @@ export const DoubleEntryWarning = forwardRef<HTMLDivElement, DoubleEntryWarningP
     const entries = (matches ?? found).filter(({ id }) => !dismissed.includes(id));
     const shown = entries.slice(0, max);
     const sure = entries.some((entry) => entry.sure);
+    const locale = useFormatLocale(givenLocale);
     const count = new Intl.NumberFormat(locale);
 
     const set = entries
@@ -188,19 +212,26 @@ export const DoubleEntryWarning = forwardRef<HTMLDivElement, DoubleEntryWarningP
       return () => clearTimeout(timer);
     }, [held]);
 
+    // The field before the notice, where the focus goes when what had it goes.
+    const place = useRef<HTMLDivElement>(null);
+    // No element until there is something to say; then it stays, to see the focus go.
+    const [had, setHad] = useState(false);
+    if (!had && shown.length > 0) setHad(true);
+    const field = () => {
+      const element = place.current;
+      if (!element) return null;
+      const scope = element.closest("form, [role=dialog]") ?? element.ownerDocument.body;
+      const before = tabbableIn(scope).filter(
+        (stop) =>
+          !element.contains(stop) &&
+          element.compareDocumentPosition(stop) & Node.DOCUMENT_POSITION_PRECEDING,
+      );
+      return before[before.length - 1];
+    };
+
     function dismiss() {
       const ids = entries.map(({ id }) => id);
-      // The button goes with the notice, so the focus returns to the field before it.
-      const element = root.current;
-      if (element) {
-        const scope = element.closest("form, [role=dialog]") ?? element.ownerDocument.body;
-        const before = tabbableIn(scope).filter(
-          (stop) =>
-            !element.contains(stop) &&
-            element.compareDocumentPosition(stop) & Node.DOCUMENT_POSITION_PRECEDING,
-        );
-        before[before.length - 1]?.focus();
-      }
+      field()?.focus();
       setDismissed([...dismissed, ...ids]);
       onDismiss?.(ids);
     }
@@ -208,58 +239,64 @@ export const DoubleEntryWarning = forwardRef<HTMLDivElement, DoubleEntryWarningP
     return (
       <>
         {region}
-        {shown.length > 0 ? (
-          <Callout
-            ref={ref}
-            tone={sure ? "warning" : "info"}
-            size={size}
-            className={cn("wrap-break-word w-full min-w-0", className as string)}
-            role="region"
-            aria-label={say.region}
-            {...props}
-            data-slot="double-entry-warning"
-            data-sure={sure ? "" : undefined}
-          >
-            <CalloutTitle>{sure ? say.sure : say.title}</CalloutTitle>
-            <CalloutContent className="flex min-w-0 flex-col gap-2">
-              <ItemList size="sm" aria-label={say.region}>
-                {shown.map((entry) => (
-                  <Item
-                    key={entry.id}
-                    href={entry.href}
-                    onClick={onOpen ? (event) => onOpen(entry, event) : undefined}
-                  >
-                    <ItemContent>
-                      <ItemTitle lines={3} className="line-clamp-none">
-                        <bdi>{entry.title}</bdi>
-                      </ItemTitle>
-                      <ItemDescription lines={3} className="line-clamp-none" render={<div />}>
-                        {entry.detail != null && <div>{entry.detail}</div>}
-                        <div data-slot="double-entry-warning-alike">{entry.alike.join(", ")}</div>
-                      </ItemDescription>
-                    </ItemContent>
-                  </Item>
-                ))}
-              </ItemList>
-              {entries.length > shown.length && (
-                <p data-slot="double-entry-warning-note" className="m-0">
-                  {say.more(count.format(entries.length - shown.length))}
-                </p>
-              )}
-              <Button variant="outline" size="sm" className="self-start" onClick={dismiss}>
-                {say.dismiss}
-              </Button>
-            </CalloutContent>
-          </Callout>
-        ) : (
-          held > 0 && (
-            <div
-              ref={ref as ForwardedRef<HTMLDivElement>}
-              data-slot="double-entry-warning-room"
-              aria-hidden="true"
-              style={{ minHeight: held }}
-            />
-          )
+        {had && (
+          <Place root={place} part={set} find={field}>
+            {shown.length > 0 ? (
+              <Callout
+                ref={ref}
+                tone={sure ? "warning" : "info"}
+                size={size}
+                className={cn("wrap-break-word w-full min-w-0", className as string)}
+                role="region"
+                aria-label={say.region}
+                {...props}
+                data-slot="double-entry-warning"
+                data-sure={sure ? "" : undefined}
+              >
+                <CalloutTitle>{sure ? say.sure : say.title}</CalloutTitle>
+                <CalloutContent className="flex min-w-0 flex-col gap-2">
+                  <ItemList size="sm" aria-label={say.region}>
+                    {shown.map((entry) => (
+                      <Item
+                        key={entry.id}
+                        href={entry.href}
+                        onClick={onOpen ? (event) => onOpen(entry, event) : undefined}
+                      >
+                        <ItemContent>
+                          <ItemTitle lines={3} className="line-clamp-none">
+                            <bdi>{entry.title}</bdi>
+                          </ItemTitle>
+                          <ItemDescription lines={3} className="line-clamp-none" render={<div />}>
+                            {entry.detail != null && <div>{entry.detail}</div>}
+                            <div data-slot="double-entry-warning-alike">
+                              {entry.alike.join(", ")}
+                            </div>
+                          </ItemDescription>
+                        </ItemContent>
+                      </Item>
+                    ))}
+                  </ItemList>
+                  {entries.length > shown.length && (
+                    <p data-slot="double-entry-warning-note" className="m-0">
+                      {say.more(count.format(entries.length - shown.length))}
+                    </p>
+                  )}
+                  <Button variant="outline" size="sm" className="self-start" onClick={dismiss}>
+                    {say.dismiss}
+                  </Button>
+                </CalloutContent>
+              </Callout>
+            ) : (
+              held > 0 && (
+                <div
+                  ref={ref as ForwardedRef<HTMLDivElement>}
+                  data-slot="double-entry-warning-room"
+                  aria-hidden="true"
+                  style={{ minHeight: held }}
+                />
+              )
+            )}
+          </Place>
         )}
       </>
     );

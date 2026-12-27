@@ -13,10 +13,11 @@ import {
   useRef,
   useState,
 } from "react";
-import { useAnnounce } from "../../hooks/use-announce.js";
 import { useAsyncAction } from "../../hooks/use-async-action.js";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
-import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { useDateSettings } from "../../hooks/use-date-settings.js";
+import { useFocusHandover } from "../../hooks/use-focus-handover.js";
+import { useDeletionLook } from "../../lib/deletion-check-look.js";
 import { deletionCheckWords } from "../../lib/deletion-check-words.js";
 import { Alert, AlertDescription, AlertTitle } from "./alert.js";
 import {
@@ -171,9 +172,9 @@ function Body({
   onDelete,
   onArchive,
   confirmText,
-  locale,
-  timeZone,
-  now,
+  locale: givenLocale,
+  timeZone: givenZone,
+  now: givenNow,
   labels,
   open,
   onBusy,
@@ -181,51 +182,51 @@ function Body({
   close,
 }: BodyProps) {
   const say = { ...deletionCheckWords, ...labels };
-  const [look, setLook] = useState<{ report?: DeletionReport; failed?: boolean }>({});
-  const [attempt, setAttempt] = useState(0);
   const [chosen, setChosen] = useState<Record<string, DeletionWay>>({});
   const [targets, setTargets] = useState<Record<string, string | null>>({});
   const [wrong, setWrong] = useState<{ at: number; message: string } | null>(null);
   const [typed, setTyped] = useState("");
   const form = useRef<HTMLFormElement>(null);
   const id = useId();
-  const { announce, region } = useAnnounce({ delay: 100 });
-  const run = useStableCallback(check);
-  const sayLooking = useStableCallback(() => announce(say.looking));
+  const { locale, timeZone, now } = useDateSettings({
+    locale: givenLocale,
+    timeZone: givenZone,
+    now: givenNow,
+  });
   const [clock] = useState(() => Date.now());
-
-  // biome-ignore lint/correctness/useExhaustiveDependencies: each attempt looks anew
+  const isLater = (found: DeletionReport) =>
+    found.allowedFrom !== undefined &&
+    Date.parse(found.allowedFrom) > new Date(now ?? clock).getTime();
+  const { report, failed, again, region } = useDeletionLook(check, open, say, (found) => {
+    if (found.blockers.length || isLater(found)) return say.blocked;
+    return found.links.some(({ count }) => count > 0) ? say.links : say.clear(thing.kind);
+  });
+  // A dialog that was closed meanwhile must neither close nor hold the next one.
+  const gone = useRef(false);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: only when it goes
   useEffect(() => {
-    if (!open) return;
-    const controller = new AbortController();
-    sayLooking();
-    const settle = (next: typeof look) => {
-      if (!controller.signal.aborted) setLook(next);
+    gone.current = false;
+    return () => {
+      gone.current = true;
+      onBusy(false);
     };
-    Promise.resolve()
-      .then(() => (controller.signal.aborted ? undefined : run(controller.signal)))
-      .then(
-        (report) => report && settle({ report }),
-        () => settle({ failed: true }),
-      );
-    return () => controller.abort();
-  }, [open, attempt, run, sayLooking]);
-
-  const { report, failed } = look;
+  }, []);
+  // "Try again" goes as it is pressed.
+  useFocusHandover(form, `${report !== undefined} ${failed}`, () => cancelButton.current);
   const action = useAsyncAction(async (_, what: "delete" | "archive", ways: DeletionWays) => {
     onBusy(true);
     try {
       await (what === "delete" ? onDelete(ways) : onArchive?.());
     } finally {
-      onBusy(false);
+      if (!gone.current) onBusy(false);
     }
-    close();
+    if (!gone.current) close();
   });
 
   const format = new Intl.NumberFormat(locale);
   const date = (iso: string) =>
     new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone }).format(new Date(iso));
-  const later = report?.allowedFrom ? Date.parse(report.allowedFrom) > Number(now ?? clock) : false;
+  const later = report !== undefined && isLater(report);
   const blocked = Boolean(report && report.blockers.length > 0);
   const mayDelete = Boolean(report) && !blocked && !later;
   const links = report?.links.filter(({ count }) => count > 0) ?? [];
@@ -295,14 +296,7 @@ function Body({
       {failed && (
         <Alert variant="error" size="sm">
           <AlertTitle>{say.lookFailed}</AlertTitle>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              setLook({});
-              setAttempt(attempt + 1);
-            }}
-          >
+          <Button variant="outline" size="sm" onClick={again}>
             {say.retry}
           </Button>
         </Alert>
@@ -330,9 +324,7 @@ function Body({
               </span>
             </li>
           ))}
-          {later && report.allowedFrom && (
-            <li suppressHydrationWarning>{say.from(date(report.allowedFrom))}</li>
-          )}
+          {later && report.allowedFrom && <li>{say.from(date(report.allowedFrom))}</li>}
         </ul>
       )}
       {report &&
@@ -396,6 +388,8 @@ function Body({
                   value={way ?? null}
                   onValueChange={(next) => {
                     setChosen({ ...chosen, [link.kind]: next as DeletionWay });
+                    // The picker goes, and what was picked in it.
+                    setTargets(({ [link.kind]: _, ...others }) => others);
                     setWrong(null);
                   }}
                   disabled={action.pending}

@@ -1,9 +1,10 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { createRef, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { DateSettingsProvider } from "../../hooks/use-date-settings.js";
 import {
   DeletionCheck,
   type DeletionCheckOwnProps,
@@ -37,6 +38,21 @@ const view = (props: Partial<DeletionCheckOwnProps>) => (
   />
 );
 const del = () => screen.findByRole("button", { name: "Delete" });
+
+function Picker({ choose }: { choose: (id: string) => void }) {
+  const [chosen, setChosen] = useState("nobody");
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        setChosen("Ben");
+        choose("ben");
+      }}
+    >
+      {chosen}
+    </button>
+  );
+}
 
 describe("DeletionCheck", () => {
   it("merges className last and forwards ref", async () => {
@@ -181,5 +197,102 @@ describe("DeletionCheck", () => {
     await userEvent.click(await del());
     expect(await screen.findByText("Held.")).toBeInTheDocument();
     expect(screen.getByRole("alertdialog")).toBeInTheDocument();
+  });
+
+  const linked = {
+    blockers: [],
+    links: [{ kind: "inv", label: "invoices", count: 1234, ways: ["delete", "move"] as const }],
+  };
+
+  it("writes numbers as the date settings around it say", async () => {
+    render(
+      <DateSettingsProvider locale="de-DE">
+        <DeletionCheck
+          defaultOpen
+          thing={{ name: "N", kind: "customer" }}
+          check={async () => linked}
+          onDelete={() => {}}
+        />
+      </DateSettingsProvider>,
+    );
+    expect(await screen.findByText(/1\.234/)).toBeInTheDocument();
+  });
+
+  it("keeps the focus in the dialog when it looks again", async () => {
+    render(
+      <DeletionCheck
+        defaultOpen
+        thing={{ name: "N", kind: "customer" }}
+        check={() => Promise.reject(new Error("x"))}
+        onDelete={() => {}}
+      />,
+    );
+    await userEvent.click(await screen.findByRole("button", { name: "Try again" }));
+    expect(document.body).not.toHaveFocus();
+  });
+
+  it("forgets whom to move to when the picker goes", async () => {
+    const onDelete = vi.fn();
+    render(
+      <DeletionCheck
+        defaultOpen
+        thing={{ name: "N", kind: "customer" }}
+        check={async () => linked}
+        onDelete={onDelete}
+        movePicker={(_, choose) => <Picker choose={choose} />}
+      />,
+    );
+    await userEvent.click(await screen.findByRole("radio", { name: "Move to another" }));
+    await userEvent.click(screen.getByRole("button", { name: "nobody" }));
+    await userEvent.click(screen.getByRole("radio", { name: "Delete along" }));
+    await userEvent.click(screen.getByRole("radio", { name: "Move to another" }));
+    await userEvent.click(screen.getByRole("button", { name: "Delete" }));
+    expect(onDelete).not.toHaveBeenCalled();
+  });
+
+  it("says what came of the look", async () => {
+    render(
+      <DeletionCheck
+        defaultOpen
+        thing={{ name: "N", kind: "customer" }}
+        check={async () => ({ blockers: [{ id: "a", text: "An open bill" }], links: [] })}
+        onDelete={() => {}}
+      />,
+    );
+    await screen.findByText("An open bill");
+    await waitFor(() =>
+      expect(
+        screen
+          .getAllByRole("status")
+          .map((el) => el.textContent)
+          .join(),
+      ).toContain("deleted yet"),
+    );
+  });
+
+  it("lets a late answer close nothing that was opened again", async () => {
+    let end = () => {};
+    const onOpenChange = vi.fn();
+    const at = (open: boolean) => (
+      <DeletionCheck
+        open={open}
+        onOpenChange={onOpenChange}
+        thing={{ name: "N", kind: "customer" }}
+        check={async () => ({ blockers: [], links: [] })}
+        onDelete={() =>
+          new Promise<void>((done) => {
+            end = done;
+          })
+        }
+      />
+    );
+    const { rerender } = render(at(true));
+    await userEvent.click(await screen.findByRole("button", { name: "Delete" }));
+    rerender(at(false));
+    rerender(at(true));
+    await act(async () => end());
+    expect(onOpenChange).not.toHaveBeenCalled();
+    await userEvent.click(await screen.findByRole("button", { name: "Cancel" }));
+    expect(onOpenChange).toHaveBeenCalled();
   });
 });

@@ -14,6 +14,7 @@ import {
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useAsyncAction } from "../../hooks/use-async-action.js";
 import { useFocusHandover } from "../../hooks/use-focus-handover.js";
+import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { dryRunWords } from "../../lib/dry-run-words.js";
@@ -191,7 +192,7 @@ export const DryRun = forwardRef<HTMLElement, DryRunProps>(function DryRun(
     runLabel,
     title,
     size = "md",
-    locale,
+    locale: givenLocale,
     labels,
     className,
     ...props
@@ -199,6 +200,7 @@ export const DryRun = forwardRef<HTMLElement, DryRunProps>(function DryRun(
   forwardedRef,
 ) {
   const say = { ...dryRunWords, ...labels };
+  const locale = useFormatLocale(givenLocale);
   const format = new Intl.NumberFormat(locale);
   const text = (n: number) => format.format(n);
   const root = useRef<HTMLElement>(null);

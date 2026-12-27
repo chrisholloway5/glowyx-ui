@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, useState } from "react";
 import { renderToString } from "react-dom/server";
@@ -104,5 +104,30 @@ describe("ChangeSummary", () => {
     await userEvent.click(await screen.findByRole("button", { name: "Save" }));
     expect(await screen.findByText("Too late.")).toBeInTheDocument();
     expect(screen.getByRole("dialog")).toBeInTheDocument();
+  });
+
+  it("lets a late save close nothing that was opened again", async () => {
+    let end = () => {};
+    const onOpenChange = vi.fn();
+    const at = (open: boolean) => (
+      <ChangeSummaryDialog
+        open={open}
+        onOpenChange={onOpenChange}
+        changes={[{ name: "a", label: "A", before: "1", after: "2" }]}
+        onSave={() =>
+          new Promise<void>((done) => {
+            end = done;
+          })
+        }
+      />
+    );
+    const { rerender } = render(at(true));
+    await userEvent.click(screen.getByRole("button", { name: "Save" }));
+    rerender(at(false));
+    rerender(at(true));
+    await act(async () => end());
+    expect(onOpenChange).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(onOpenChange).toHaveBeenCalled();
   });
 });

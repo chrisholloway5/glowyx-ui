@@ -1,8 +1,9 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { type BulkOutcome, BulkResult, type BulkResultOwnProps } from "./bulk-result.js";
 
@@ -125,5 +126,44 @@ describe("BulkResult", () => {
       reader.readAsText(blob as Blob);
     });
     expect(text.replace("﻿", "").split("\r\n")[0]).toBe("Name,Result,Reason");
+  });
+
+  it("hydrates for a German reader without a mismatch, and then writes as they do", async () => {
+    const html = renderToString(
+      <BulkResult
+        verb={{ done: "changed", failed: "x" }}
+        outcomes={[]}
+        counts={{ done: 1234, skipped: 0, failed: 0 }}
+      />,
+    );
+    expect(html).toContain("1,234");
+    const container = document.createElement("div");
+    container.innerHTML = html;
+    document.body.append(container);
+    onTestFinished(() => container.remove());
+    // What is asked without a language comes out German, as in that reader's browser.
+    const Original = Intl.NumberFormat;
+    class German extends Original {
+      constructor(locales?: Intl.LocalesArgument, options?: Intl.NumberFormatOptions) {
+        super(locales ?? "de-DE", options);
+      }
+    }
+    vi.spyOn(Intl, "NumberFormat").mockImplementation(German);
+    const onRecoverableError = vi.fn();
+    await act(async () => {
+      hydrateRoot(
+        container,
+        <BulkResult
+          verb={{ done: "changed", failed: "x" }}
+          outcomes={[]}
+          counts={{ done: 1234, skipped: 0, failed: 0 }}
+        />,
+        { onRecoverableError },
+      );
+    });
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    await act(async () => {});
+    expect(container).toHaveTextContent("1.234");
+    vi.restoreAllMocks();
   });
 });
