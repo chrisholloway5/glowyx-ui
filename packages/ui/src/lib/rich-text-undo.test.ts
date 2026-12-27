@@ -9,7 +9,8 @@ import {
 import { expect, it } from "vitest";
 import { richTextFeatures } from "../components/ui/rich-text-editor.js";
 import { $setLink } from "./rich-text-commands.js";
-import { $appendBlocks, $readHtml, $writeHtml, richTextNodes } from "./rich-text-format.js";
+import { $writeHtml, richTextNodes } from "./rich-text-format.js";
+import { $appendBlocks, $readHtml } from "./rich-text-read.js";
 import { registerUndo } from "./rich-text-undo.js";
 
 const discrete = { discrete: true } as const;

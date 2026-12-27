@@ -29,10 +29,7 @@ import {
   type Kind,
 } from "../../src/lib/rich-text-commands.js";
 import {
-  $appendBlocks,
   $createPicture,
-  $readHtml,
-  $readJson,
   $writeHtml,
   $writeJson,
   DividerNode,
@@ -45,6 +42,7 @@ import {
 import { plainText } from "../../src/lib/rich-text-letters.js";
 import { $paste } from "../../src/lib/rich-text-paste.js";
 import { $keepPlace, $putPlace } from "../../src/lib/rich-text-place.js";
+import { $appendBlocks, $readHtml, $readJson } from "../../src/lib/rich-text-read.js";
 import { registerUndo } from "../../src/lib/rich-text-undo.js";
 import { holds, reads, textOf } from "./fuzz.js";
 

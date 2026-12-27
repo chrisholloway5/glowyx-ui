@@ -3,9 +3,6 @@ import { describe, expect, it } from "vitest";
 import { quickest } from "../../test/quickest.js";
 import { richTextFeatures } from "../components/ui/rich-text-editor.js";
 import {
-  $appendBlocks,
-  $readHtml,
-  $readJson,
   $writeHtml,
   keepAllowed,
   type RichTextAddition,
@@ -13,6 +10,7 @@ import {
   richTextNodes,
 } from "./rich-text-format.js";
 import { plainText } from "./rich-text-letters.js";
+import { $appendBlocks, $readHtml, $readJson } from "./rich-text-read.js";
 
 /** What the editor makes of a text, without a page around it. */
 function through(

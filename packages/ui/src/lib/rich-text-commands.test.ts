@@ -11,15 +11,9 @@ import {
 import { describe, expect, it } from "vitest";
 import { richTextFeatures } from "../components/ui/rich-text-editor.js";
 import { $insertObject, $setLink } from "./rich-text-commands.js";
-import {
-  $appendBlocks,
-  $readHtml,
-  $writeHtml,
-  DividerNode,
-  keepAllowed,
-  richTextNodes,
-} from "./rich-text-format.js";
+import { $writeHtml, DividerNode, keepAllowed, richTextNodes } from "./rich-text-format.js";
 import { $paste } from "./rich-text-paste.js";
+import { $appendBlocks, $readHtml } from "./rich-text-read.js";
 
 const allowed = new Set(richTextFeatures);
 

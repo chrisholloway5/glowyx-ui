@@ -5,9 +5,9 @@ export default {
   id: "rich-text-format",
   title: "Rich Text Format",
   description:
-    "Reads and writes the HTML of the rich text editor, and keeps it to what is allowed.",
+    "What a rich text may hold: writes it as HTML or JSON, and keeps it to what is allowed.",
   size: {
-    limit: 6_000,
-    why: "It reads what word processors and web pages put on a clipboard, writes HTML back, and has the editor's divider and picture.",
+    limit: 4_500,
+    why: "It writes HTML that says the same when it is read again, has the editor's divider and picture, and goes over everything that comes into a text.",
   },
 } as const satisfies Item;

@@ -90,10 +90,7 @@ import {
   shortcutsFor,
 } from "../../lib/rich-text-commands.js";
 import {
-  $appendBlocks,
   $createPicture,
-  $readHtml,
-  $readJson,
   $writeHtml,
   $writeJson,
   $writeText,
@@ -109,6 +106,7 @@ import {
 import { plainText } from "../../lib/rich-text-letters.js";
 import { $paste, isPictureOfText } from "../../lib/rich-text-paste.js";
 import { $keepPlace, $putPlace } from "../../lib/rich-text-place.js";
+import { $appendBlocks, $readHtml, $readJson } from "../../lib/rich-text-read.js";
 import { registerUndo } from "../../lib/rich-text-undo.js";
 import { FormValue, type FormValueField } from "./form-value.js";
 
