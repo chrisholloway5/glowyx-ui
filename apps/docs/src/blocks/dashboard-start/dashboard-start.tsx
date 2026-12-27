@@ -191,7 +191,7 @@ export function DashboardStart({
           onRetry={onRetry && retry}
           isRetrying={retrying}
           className={
-            part === "recent" ? "min-h-36 rounded-xl border border-border border-dashed" : ""
+            part === "recent" ? "min-h-40 rounded-xl border border-border border-dashed" : ""
           }
         />
       )}
@@ -354,7 +354,7 @@ export function DashboardStart({
                 {[0, 1, 2, 3].map((at) => (
                   <Skeleton
                     key={at}
-                    className="h-36 w-[80%] shrink-0 rounded-xl @xl/dashboard:w-auto @xl/dashboard:shrink @xl/dashboard:grow"
+                    className="h-40 w-[80%] shrink-0 rounded-xl @xl/dashboard:w-auto @xl/dashboard:shrink @xl/dashboard:grow"
                   />
                 ))}
               </div>
@@ -517,7 +517,7 @@ function CardLink({ href, title, kind, text, when }: CardLinkProps) {
   return (
     <a
       href={href}
-      className="group wrap-anywhere flex h-full min-h-36 min-w-0 flex-col rounded-xl border border-border bg-card p-4 text-card-foreground text-sm shadow-foreground/6 shadow-xs transition-colors hover:bg-muted/50 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring motion-reduce:transition-none"
+      className="group wrap-anywhere flex h-full min-h-40 min-w-0 flex-col rounded-xl border border-border bg-card p-4 text-card-foreground text-sm shadow-foreground/6 shadow-xs transition-colors hover:bg-muted/50 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring motion-reduce:transition-none"
     >
       {kind && (
         <span className="mb-1 flex min-w-0 items-center gap-1.5 text-muted-foreground [&>svg]:size-4 [&>svg]:shrink-0">
