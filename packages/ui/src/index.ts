@@ -1569,6 +1569,15 @@ export {
   type AppointmentRange,
 } from "./components/ui/appointment-picker.js";
 export {
+  ApprovalActions,
+  type ApprovalActionsOwnProps,
+  type ApprovalActionsProps,
+  ApprovalChain,
+  type ApprovalChainOwnProps,
+  type ApprovalChainProps,
+  type ApprovalDecision,
+} from "./components/ui/approval-chain.js";
+export {
   ArticleByline,
   type ArticleBylineOwnProps,
   type ArticleBylineProps,
@@ -2177,6 +2186,17 @@ export {
   CartLineTitle,
   type CartLineTitleProps,
 } from "./components/ui/cart-line.js";
+export {
+  type AskReasonOptions,
+  askReason,
+  type ChangeReason,
+  type ChangeReasonChange,
+  ChangeReasonDialog,
+  type ChangeReasonDialogOwnProps,
+  type ChangeReasonDialogProps,
+  type ChangeReasonLabels,
+  changeReasonLabels,
+} from "./components/ui/change-reason.js";
 export {
   ChangeReview,
   ChangeReviewBar,
@@ -3048,6 +3068,15 @@ export {
   type DayHeadingOwnProps,
   type DayHeadingProps,
 } from "./components/ui/day-heading.js";
+export {
+  type Decision,
+  type DecisionAnswer,
+  DecisionBox,
+  type DecisionBoxLabels,
+  type DecisionBoxOwnProps,
+  type DecisionBoxProps,
+  decisionBoxLabels,
+} from "./components/ui/decision-box.js";
 export {
   type DeliveryDay,
   DeliveryEstimate,
@@ -5307,6 +5336,13 @@ export {
   type ScheduledPayment,
   type TeaserPayments,
 } from "./components/ui/payment-schedule.js";
+export {
+  PendingValue,
+  type PendingValueLabels,
+  type PendingValueOwnProps,
+  type PendingValueProps,
+  pendingValueLabels,
+} from "./components/ui/pending-value.js";
 export {
   type PeriodCompareOption,
   PeriodPicker,
@@ -7620,6 +7656,16 @@ export {
 } from "./components/ui/tree-view.js";
 export { Truncate, type TruncateOwnProps, type TruncateProps } from "./components/ui/truncate.js";
 export {
+  type ReleaseChange,
+  type ReleaseField,
+  type ReleaseState,
+  TwoPersonRelease,
+  type TwoPersonReleaseLabels,
+  type TwoPersonReleaseOwnProps,
+  type TwoPersonReleaseProps,
+  twoPersonReleaseLabels,
+} from "./components/ui/two-person-release.js";
+export {
   toastUndo,
   type UndoableLabels,
   type UndoCommitContext,
@@ -8496,6 +8542,14 @@ export {
   euAllergens,
 } from "./lib/allergen-facts.js";
 export { answerCalls } from "./lib/answer-calls.js";
+export {
+  type ApprovalChainLabels,
+  type ApprovalPerson,
+  type ApprovalPersonState,
+  type ApprovalStep,
+  type ApprovalStepStatus,
+  approvalChainLabels,
+} from "./lib/approval-steps.js";
 export type { ArcDiagramText } from "./lib/arc-diagram-text.js";
 export {
   type Article,

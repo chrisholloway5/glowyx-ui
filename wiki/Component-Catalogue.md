@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->669 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->674 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -10,14 +10,14 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 <!-- sync:contents -->
 
-[Forms and inputs](#forms-and-inputs) (87) ·
+[Forms and inputs](#forms-and-inputs) (88) ·
 [Dates and times](#dates-and-times) (45) ·
-[Data display](#data-display) (64) ·
+[Data display](#data-display) (66) ·
 [Media](#media) (36) ·
 [Navigation](#navigation) (45) ·
 [Layout](#layout) (23) ·
-[Overlays](#overlays) (25) ·
-[Feedback](#feedback) (44) ·
+[Overlays](#overlays) (26) ·
+[Feedback](#feedback) (45) ·
 [Charts](#charts) (71) ·
 [Text effects](#text-effects) (16) ·
 [Background effects](#background-effects) (9) ·
@@ -62,6 +62,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Copy Field](https://glowyx-ui.com/docs/components/copy-field/) | Shows a link, a key or a command to take away, with a button that copies it. |
 | [Country Select](https://glowyx-ui.com/docs/components/country-select/) | Picks a country by name in any language, by code or by an older name. |
 | [Currency Input](https://glowyx-ui.com/docs/components/currency-input/) | An amount of money, typed as people write it and kept exact. |
+| [Decision Box](https://glowyx-ui.com/docs/components/decision-box/) | Approves, refuses or sends back, with a reason where needed, or hands it over. |
 | [Email Field](https://glowyx-ui.com/docs/components/email-field/) | An e-mail input that notices a mistyped provider and offers the right one. |
 | [Error Summary](https://glowyx-ui.com/docs/components/error-summary/) | Lists what is wrong with a form after a submit, with a link to each field. |
 | [Expanding Button](https://glowyx-ui.com/docs/components/expanding-button/) | An icon button that opens to show its words when it matters. |
@@ -185,6 +186,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | Name | What it is |
 |---|---|
 | [Activity Feed](https://glowyx-ui.com/docs/components/activity-feed/) | Who did what and when: a history of people's actions, grouped by day. |
+| [Approval Chain](https://glowyx-ui.com/docs/components/approval-chain/) | Who has to agree, in which order, who did, and whose turn it is. |
 | [Article Parts](https://glowyx-ui.com/docs/components/article-parts/) | The card, the byline and the topics that every blog list and article shares. |
 | [Avatar](https://glowyx-ui.com/docs/components/avatar/) | A person's picture, with their initials when there is no picture, alone or in a group. |
 | [Avatar Group](https://glowyx-ui.com/docs/components/avatar-group/) | The first few avatars of a group, a number for the rest, and a list of everybody. |
@@ -225,6 +227,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Meter](https://glowyx-ui.com/docs/components/meter/) | A thin bar for a level within known limits: disk space, a quota, a score. |
 | [Org Chart](https://glowyx-ui.com/docs/components/org-chart/) | People and their teams as a tree of cards that opens level by level. |
 | [Parameter List](https://glowyx-ui.com/docs/components/parameter-list/) | Documents props, settings or an API's fields with type, default and meaning. |
+| [Pending Value](https://glowyx-ui.com/docs/components/pending-value/) | The value in force beside the one that waits for a yes, and who changed it. |
 | [Person Parts](https://glowyx-ui.com/docs/components/person-parts/) | A colleague's picture, name, role and links, for team pages of every shape. |
 | [Poll](https://glowyx-ui.com/docs/components/poll/) | A question with a few answers to choose from and what others chose. |
 | [Product Illustrations](https://glowyx-ui.com/docs/components/product-illustrations/) | Pictures that explain a feature: safety, teams, speed, reports and more. |
@@ -390,6 +393,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Popover](https://glowyx-ui.com/docs/components/popover/) | Extra content or controls in a panel that opens from a button. |
 | [Popover Layout](https://glowyx-ui.com/docs/components/popover-layout/) | An arrow, five widths, and a body that scrolls between a fixed head and foot. |
 | [Preview Card](https://glowyx-ui.com/docs/components/preview-card/) | A preview of a link's destination that appears on hover. |
+| [Reason for Change](https://glowyx-ui.com/docs/components/change-reason/) | Asks why a value is changed before the change counts, from a list or in words. |
 | [Responsive Dialog](https://glowyx-ui.com/docs/components/responsive-dialog/) | A dialog on wide screens that is a bottom sheet on phones. |
 | [Responsive Popover](https://glowyx-ui.com/docs/components/responsive-popover/) | A popover on wide screens that is a bottom sheet on phones. |
 | [Session Timeout](https://glowyx-ui.com/docs/components/session-timeout/) | Warns before somebody is signed out and lets them stay with one press. |
@@ -444,6 +448,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Task Tray](https://glowyx-ui.com/docs/components/task-tray/) | Uploads, exports and other work that goes on in a corner while people move about. |
 | [Toast](https://glowyx-ui.com/docs/components/toast/) | Short messages at the edge of the screen that go away on their own, or wait for an answer. |
 | [Toast Extras](https://glowyx-ui.com/docs/components/toast-extras/) | Progress, pictures, two buttons and time left for toasts. |
+| [Two Person Release](https://glowyx-ui.com/docs/components/two-person-release/) | A change by one person waits until a second one releases it, in plain sight. |
 | [Undo Toast](https://glowyx-ui.com/docs/components/undo-toast/) | Does the thing at once and gives a few seconds to take it back. |
 | [Watermark](https://glowyx-ui.com/docs/components/watermark/) | Repeats a word such as Draft or Confidential faintly over what it covers. |
 

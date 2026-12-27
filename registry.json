@@ -244,6 +244,18 @@
       ]
     },
     {
+      "name": "decision-box",
+      "type": "registry:ui",
+      "title": "Decision Box",
+      "description": "Approves, refuses or sends back, with a reason where needed, or hands it over.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/decision-box.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "email-field",
       "type": "registry:ui",
       "title": "Email Field",
@@ -1603,6 +1615,18 @@
       ]
     },
     {
+      "name": "approval-chain",
+      "type": "registry:ui",
+      "title": "Approval Chain",
+      "description": "Who has to agree, in which order, who did, and whose turn it is.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/approval-chain.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "article-parts",
       "type": "registry:ui",
       "title": "Article Parts",
@@ -2079,6 +2103,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/parameter-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pending-value",
+      "type": "registry:ui",
+      "title": "Pending Value",
+      "description": "The value in force beside the one that waits for a yes, and who changed it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/pending-value.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3834,6 +3870,18 @@
       ]
     },
     {
+      "name": "change-reason",
+      "type": "registry:ui",
+      "title": "Reason for Change",
+      "description": "Asks why a value is changed before the change counts, from a list or in words.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/change-reason.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "responsive-dialog",
       "type": "registry:ui",
       "title": "Responsive Dialog",
@@ -4421,6 +4469,18 @@
         }
       ],
       "registryDependencies": ["toast"]
+    },
+    {
+      "name": "two-person-release",
+      "type": "registry:ui",
+      "title": "Two Person Release",
+      "description": "A change by one person waits until a second one releases it, in plain sight.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/two-person-release.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "undo-toast",
@@ -22944,6 +23004,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/appointment-days.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "approval-steps",
+      "type": "registry:lib",
+      "title": "Approval steps",
+      "description": "The steps of an approval, their words, where each one is and its days.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/approval-steps.ts",
           "type": "registry:lib"
         }
       ]

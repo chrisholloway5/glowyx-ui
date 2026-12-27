@@ -192,6 +192,14 @@
       "types": "./dist/components/ui/appointment-picker.d.ts",
       "default": "./dist/components/ui/appointment-picker.js"
     },
+    "./approval-chain": {
+      "types": "./dist/components/ui/approval-chain.d.ts",
+      "default": "./dist/components/ui/approval-chain.js"
+    },
+    "./approval-steps": {
+      "types": "./dist/lib/approval-steps.d.ts",
+      "default": "./dist/lib/approval-steps.js"
+    },
     "./arc-diagram": {
       "types": "./dist/components/charts/arc-diagram.d.ts",
       "default": "./dist/components/charts/arc-diagram.js"
@@ -479,6 +487,10 @@
     "./cause-diagram": {
       "types": "./dist/components/charts/cause-diagram.d.ts",
       "default": "./dist/components/charts/cause-diagram.js"
+    },
+    "./change-reason": {
+      "types": "./dist/components/ui/change-reason.d.ts",
+      "default": "./dist/components/ui/change-reason.js"
     },
     "./change-review": {
       "types": "./dist/components/ui/change-review.d.ts",
@@ -959,6 +971,10 @@
     "./decimal-text": {
       "types": "./dist/lib/decimal-text.d.ts",
       "default": "./dist/lib/decimal-text.js"
+    },
+    "./decision-box": {
+      "types": "./dist/components/ui/decision-box.d.ts",
+      "default": "./dist/components/ui/decision-box.js"
     },
     "./delivery-estimate": {
       "types": "./dist/components/ui/delivery-estimate.d.ts",
@@ -2099,6 +2115,10 @@
     "./pdf-source": {
       "types": "./dist/lib/pdf-source.d.ts",
       "default": "./dist/lib/pdf-source.js"
+    },
+    "./pending-value": {
+      "types": "./dist/components/ui/pending-value.d.ts",
+      "default": "./dist/components/ui/pending-value.js"
     },
     "./period-picker": {
       "types": "./dist/components/ui/period-picker.d.ts",
@@ -3251,6 +3271,10 @@
     "./truncate": {
       "types": "./dist/components/ui/truncate.d.ts",
       "default": "./dist/components/ui/truncate.js"
+    },
+    "./two-person-release": {
+      "types": "./dist/components/ui/two-person-release.d.ts",
+      "default": "./dist/components/ui/two-person-release.js"
     },
     "./type-classes": {
       "types": "./dist/lib/type-classes.d.ts",

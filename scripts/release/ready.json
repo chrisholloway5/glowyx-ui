@@ -1,7 +1,7 @@
 {
   "version": "0.4.0",
   "counts": {
-    "components": 820,
+    "components": 825,
     "templates": 8,
     "icons": 7085,
     "fonts": 532,
@@ -11,6 +11,19 @@
     "kits": 0
   },
   "pieces": {
+    "forms": {
+      "decision-box": "Decision Box | Approves, refuses or sends back, with a reason where needed, or hands it over."
+    },
+    "data-display": {
+      "approval-chain": "Approval Chain | Who has to agree, in which order, who did, and whose turn it is.",
+      "pending-value": "Pending Value | The value in force beside the one that waits for a yes, and who changed it."
+    },
+    "overlays": {
+      "change-reason": "Reason for Change | Asks why a value is changed before the change counts, from a list or in words."
+    },
+    "feedback": {
+      "two-person-release": "Two Person Release | A change by one person waits until a second one releases it, in plain sight."
+    },
     "sections-settings": {
       "settings-assistant": "Assistant Settings | How the app's assistant behaves: its manner, what it remembers, what it may touch.",
       "payment-failed": "Payment Failed | Why a bill wasn't paid, until when all goes on, and the shortest way to pay it.",

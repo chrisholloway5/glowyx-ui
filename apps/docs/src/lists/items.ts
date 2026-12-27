@@ -62,6 +62,8 @@ import appShellItem from "../content/items/app-shell.ts";
 import appStoreButtonItem from "../content/items/app-store-button.ts";
 import appointmentDaysItem from "../content/items/appointment-days.ts";
 import appointmentPickerItem from "../content/items/appointment-picker.ts";
+import approvalChainItem from "../content/items/approval-chain.ts";
+import approvalStepsItem from "../content/items/approval-steps.ts";
 import arcDiagramItem from "../content/items/arc-diagram.ts";
 import arcDiagramLayoutItem from "../content/items/arc-diagram-layout.ts";
 import arcDiagramLooksItem from "../content/items/arc-diagram-looks.ts";
@@ -176,6 +178,7 @@ import caseStudyItem from "../content/items/case-study.ts";
 import categoryTilesItem from "../content/items/category-tiles.ts";
 import causeDiagramItem from "../content/items/cause-diagram.ts";
 import changeDetailsItem from "../content/items/change-details.ts";
+import changeReasonItem from "../content/items/change-reason.ts";
 import changeReviewItem from "../content/items/change-review.ts";
 import changelogPageItem from "../content/items/changelog-page.ts";
 import characterCountItem from "../content/items/character-count.ts";
@@ -357,6 +360,7 @@ import dateTimePickerValueItem from "../content/items/date-time-picker-value.ts"
 import dateUtilsItem from "../content/items/date-utils.ts";
 import dayHeadingItem from "../content/items/day-heading.ts";
 import decimalTextItem from "../content/items/decimal-text.ts";
+import decisionBoxItem from "../content/items/decision-box.ts";
 import deliveryEstimateItem from "../content/items/delivery-estimate.ts";
 import deliveryEstimateTimeItem from "../content/items/delivery-estimate-time.ts";
 import deliveryReturnsItem from "../content/items/delivery-returns.ts";
@@ -1386,6 +1390,7 @@ import paymentMarkItem from "../content/items/payment-mark.ts";
 import paymentMethodPickerItem from "../content/items/payment-method-picker.ts";
 import paymentScheduleItem from "../content/items/payment-schedule.ts";
 import pdfSourceItem from "../content/items/pdf-source.ts";
+import pendingValueItem from "../content/items/pending-value.ts";
 import periodPickerItem from "../content/items/period-picker.ts";
 import periodStepperItem from "../content/items/period-stepper.ts";
 import periodStepperPickerItem from "../content/items/period-stepper-picker.ts";
@@ -1839,6 +1844,7 @@ import treeViewItem from "../content/items/tree-view.ts";
 import treeViewSearchItem from "../content/items/tree-view-search.ts";
 import treemapLayoutItem from "../content/items/treemap-layout.ts";
 import truncateItem from "../content/items/truncate.ts";
+import twoPersonReleaseItem from "../content/items/two-person-release.ts";
 import twoStepChallengeItem from "../content/items/two-step-challenge.ts";
 import twoStepSetupItem from "../content/items/two-step-setup.ts";
 import typeClassesItem from "../content/items/type-classes.ts";
@@ -2073,6 +2079,7 @@ export const items = listOf(
   copyFieldItem,
   countrySelectItem,
   currencyInputItem,
+  decisionBoxItem,
   emailFieldItem,
   errorSummaryItem,
   expandingButtonItem,
@@ -2186,6 +2193,7 @@ export const items = listOf(
   wheelPickerItem,
   yearCalendarItem,
   activityFeedItem,
+  approvalChainItem,
   articlePartsItem,
   avatarItem,
   avatarGroupItem,
@@ -2226,6 +2234,7 @@ export const items = listOf(
   meterItem,
   orgChartItem,
   parameterListItem,
+  pendingValueItem,
   personPartsItem,
   pollItem,
   productIllustrationsItem,
@@ -2371,6 +2380,7 @@ export const items = listOf(
   popoverItem,
   popoverLayoutItem,
   previewCardItem,
+  changeReasonItem,
   responsiveDialogItem,
   responsivePopoverItem,
   sessionTimeoutItem,
@@ -2420,6 +2430,7 @@ export const items = listOf(
   taskTrayItem,
   toastItem,
   toastExtrasItem,
+  twoPersonReleaseItem,
   undoToastItem,
   watermarkItem,
   adjacencyMatrixItem,
@@ -3603,6 +3614,7 @@ export const items = listOf(
   answerCallsItem,
   appScreenItem,
   appointmentDaysItem,
+  approvalStepsItem,
   arcDiagramLayoutItem,
   arcDiagramLooksItem,
   arcDiagramTextItem,

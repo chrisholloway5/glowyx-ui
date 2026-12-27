@@ -306,12 +306,12 @@ function ReasonForm({
       </p>
     );
   return (
-    // eslint-disable-next-line -- as above
     <form
       ref={form as RefObject<HTMLFormElement>}
       noValidate
       data-slot="change-reason-form"
       className="contents"
+      // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
       onSubmit={submit}
     >
       <DialogHeader>
