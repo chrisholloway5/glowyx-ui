@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { createRef } from "react";
-import { hydrateRoot } from "react-dom/client";
+import { hydrateRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -116,8 +116,11 @@ describe("QueueStatus", () => {
     }
     vi.spyOn(Intl, "NumberFormat").mockImplementation(German);
     const onRecoverableError = vi.fn();
+    let root: Root | undefined;
+    // Else its clock would go on in the tests after this one.
+    onTestFinished(() => act(() => root?.unmount()));
     await act(async () => {
-      hydrateRoot(container, <QueueStatus queues={[queue("a", { waiting: 1840 })]} />, {
+      root = hydrateRoot(container, <QueueStatus queues={[queue("a", { waiting: 1840 })]} />, {
         onRecoverableError,
       });
     });
@@ -137,5 +140,33 @@ describe("QueueStatus", () => {
     expect(names()).toEqual(["Queue b", "Queue a"]);
     fireEvent.click(screen.getAllByRole("button")[0] as Element);
     expect(onQueueClick).toHaveBeenCalledWith("b");
+  });
+
+  it("puts a queue that has just come below the others while a pointer is there", () => {
+    const { rerender } = render(view([queue("a", late), queue("b")]));
+    const list = screen.getByRole("list").parentElement as HTMLElement;
+    fireEvent.pointerEnter(list);
+    const none = queue("c", { waiting: 9, agents: { free: 0, busy: 1, away: 0 } });
+    rerender(view([none, queue("a", late), queue("b")]));
+    expect(names()).toEqual(["Queue a", "Queue b", "Queue c"]);
+    fireEvent.pointerLeave(list);
+    expect(names()[0]).toBe("Queue c");
+  });
+
+  it("calls no queue closed in which somebody waits", () => {
+    render(view([queue("a"), queue("b", { waiting: 4, agents: { free: 0, busy: 0, away: 0 } })]));
+    expect(names()[0]).toBe("Queue b");
+    expect(screen.getAllByRole("listitem")[0]).toHaveTextContent("Nobody free");
+    expect(screen.queryByText("Closed")).toBeNull();
+  });
+
+  it("lets the page listen too", () => {
+    const heard = { onFocus: vi.fn(), onBlur: vi.fn(), onPointerEnter: vi.fn() };
+    const { container } = render(<QueueStatus queues={[queue("a")]} {...heard} />);
+    const root = container.firstElementChild as HTMLElement;
+    act(() => root.focus());
+    fireEvent.pointerEnter(root);
+    act(() => root.blur());
+    for (const each of Object.values(heard)) expect(each).toHaveBeenCalledTimes(1);
   });
 });

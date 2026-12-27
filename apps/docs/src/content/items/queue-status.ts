@@ -86,7 +86,7 @@ export default {
     {
       id: "order",
       title: "The order",
-      text: "Worst first is worked out again at most every ten seconds, and not while the pointer or the focus is in the list, so that a row does not move from under a press.",
+      text: "Worst first is worked out again at most every ten seconds, and not while the pointer or the focus is in the list, so that a row does not move from under a press. A queue that comes meanwhile stands last.",
     },
   ],
   props: [

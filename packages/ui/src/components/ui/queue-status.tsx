@@ -8,7 +8,7 @@ import {
   ClockIcon,
   UserXIcon,
 } from "lucide-react";
-import { forwardRef, useRef, useState } from "react";
+import { type FocusEvent, forwardRef, useRef, useState } from "react";
 import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
@@ -115,10 +115,10 @@ function read({ longest, target, waiting, agents }: QueueState, now: number | nu
       ? Math.max(0, Math.floor((now - new Date(longest).getTime()) / 60_000))
       : null;
   const level: QueueLevel =
-    agents.free + agents.busy + agents.away === 0
-      ? "closed"
-      : waiting > 0 && agents.free === 0
-        ? "nobody"
+    waiting > 0 && agents.free === 0
+      ? "nobody"
+      : agents.free + agents.busy + agents.away === 0
+        ? "closed"
         : minutes !== null && target !== undefined && minutes > target
           ? "over"
           : minutes !== null && target !== undefined && minutes >= target * 0.8
@@ -174,7 +174,9 @@ export const QueueStatus = forwardRef<HTMLElement, QueueStatusProps>(function Qu
     }
   }
   if (sort === "worst") {
-    const place = (id: string) => kept.order.indexOf(id);
+    // One that has just come goes to the end while the order is held.
+    const { order } = kept;
+    const place = (id: string) => (order.includes(id) ? order.indexOf(id) : order.length);
     rows.sort((a, b) => place(a.queue.id) - place(b.queue.id));
   }
   const old = clock !== null && updatedAt !== undefined ? clock - new Date(updatedAt).getTime() : 0;
@@ -185,21 +187,13 @@ export const QueueStatus = forwardRef<HTMLElement, QueueStatusProps>(function Qu
     "queue-status",
     cn("wrap-anywhere flex w-full min-w-0 flex-col gap-2 text-foreground", className),
     {
-      tabIndex: -1,
       ...props,
-      onPointerEnter: () => setBusy((last) => ({ ...last, pointer: true })),
-      onPointerLeave: () => setBusy((last) => ({ ...last, pointer: false })),
-      onFocus: () => setBusy((last) => ({ ...last, focus: true })),
-      onBlur: (event) => {
-        if (!event.currentTarget.contains(event.relatedTarget))
-          setBusy((last) => ({ ...last, focus: false }));
-      },
       children: (
         <>
           {stale && (
             <p
               data-slot="queue-status-stale"
-              className="m-0 text-muted-foreground text-sm"
+              className="m-0 font-medium text-sm"
               suppressHydrationWarning
             >
               {say.stale(count.format(Math.floor(old / 60_000)))}
@@ -213,7 +207,7 @@ export const QueueStatus = forwardRef<HTMLElement, QueueStatusProps>(function Qu
               layout === "tiles"
                 ? "grid grid-cols-[repeat(auto-fill,minmax(min(100%,16rem),1fr))]"
                 : "flex flex-col",
-              stale && "opacity-60",
+              stale && "text-muted-foreground",
             )}
           >
             {rows.map(({ queue, minutes, level }) => {
@@ -270,7 +264,10 @@ export const QueueStatus = forwardRef<HTMLElement, QueueStatusProps>(function Qu
                       <Icon
                         data-slot="queue-status-icon"
                         aria-hidden="true"
-                        className={cn("size-[1em] shrink-0", colors[level])}
+                        className={cn(
+                          "size-[1em] shrink-0",
+                          stale ? "text-muted-foreground" : colors[level],
+                        )}
                       />
                       {say.level(level)}
                     </span>
@@ -283,6 +280,16 @@ export const QueueStatus = forwardRef<HTMLElement, QueueStatusProps>(function Qu
       ),
     },
     merged,
-    { "data-size": size, "data-layout": layout },
+    {
+      "data-size": size,
+      "data-layout": layout,
+      tabIndex: -1,
+      onPointerEnter: () => setBusy((last) => ({ ...last, pointer: true })),
+      onPointerLeave: () => setBusy((last) => ({ ...last, pointer: false })),
+      onFocus: () => setBusy((last) => ({ ...last, focus: true })),
+      onBlur: ({ currentTarget, relatedTarget }: FocusEvent) => {
+        if (!currentTarget.contains(relatedTarget)) setBusy((last) => ({ ...last, focus: false }));
+      },
+    },
   );
 });
