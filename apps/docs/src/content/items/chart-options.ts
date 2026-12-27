@@ -50,6 +50,7 @@ export default {
   category: "charts",
   keywords: ["chart toolbar", "chart controls", "period picker", "group by", "chart type switch"],
   imports: ["ChartOptions"],
+  clientUsage: true,
   usage:
     'export function Options() {\n  return (\n    <ChartOptions\n      label="Sales"\n      options={[\n        {\n          id: "view",\n          label: "Show as",\n          kind: "view",\n          choices: [\n            { value: "bars", label: "Bars" },\n            { value: "table", label: "Table" },\n          ],\n        },\n      ]}\n      onValueChange={(value) => console.log(value)}\n    />\n  );\n}',
   examples: ["chart-options-basic", "chart-options-narrow"],

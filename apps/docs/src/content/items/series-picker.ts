@@ -63,7 +63,9 @@ export default {
     "multi select legend",
     "isolate series",
   ],
-  imports: ["SeriesPicker", "useSeriesColors"],
+  imports: ["SeriesPicker"],
+  usageImports: [{ names: ["useState"], from: "react" }],
+  clientUsage: true,
   usage:
     'export function Cities() {\n  const [chosen, setChosen] = useState(["oslo"]);\n\n  return (\n    <SeriesPicker\n      series={[\n        { id: "oslo", label: "Oslo" },\n        { id: "rome", label: "Rome" },\n      ]}\n      value={chosen}\n      onValueChange={setChosen}\n    />\n  );\n}',
   examples: ["series-picker-basic", "series-picker-groups", "series-picker-limit"],
