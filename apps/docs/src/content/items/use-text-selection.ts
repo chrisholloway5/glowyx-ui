@@ -7,7 +7,7 @@ const options: PropDocs<UseTextSelectionOptions> = {
     type: "number",
     default: "1",
     description:
-      "A selection of fewer characters than this is ignored. Spaces alone never count, whatever this is.",
+      "A selection of fewer characters than this is ignored. Spaces at its ends don't count.",
   },
   enabled: {
     type: "boolean",
@@ -20,7 +20,7 @@ export default {
   kind: "hook",
   id: "use-text-selection",
   title: "useTextSelection",
-  description: "The text selected inside an element, and the place where a bar can float over it.",
+  description: "The text somebody has selected inside an element, and where it stands.",
   category: "hooks",
   keywords: [
     "text selection",
@@ -32,7 +32,7 @@ export default {
     "selectionchange",
     "highlight words",
   ],
-  imports: ["Button", "Popover", "PopoverContent", "PopoverTrigger", "useTextSelection"],
+  imports: ["Button", "Popover", "PopoverContent", "useTextSelection"],
   usageImports: [{ from: "react", names: ["useRef"] }],
   usage: `export function Quote() {
   const words = useRef<HTMLDivElement>(null);
@@ -43,7 +43,13 @@ export default {
       <p>Some words that somebody may want to quote.</p>
       {selection && (
         <Popover open>
-          <PopoverContent anchor={selection.anchor} side="top">
+          <PopoverContent
+            anchor={selection.anchor}
+            side="bottom"
+            size="auto"
+            initialFocus={false}
+            aria-label="Selected text"
+          >
             <Button size="sm" onClick={() => selection.clear()}>
               Quote
             </Button>
@@ -57,38 +63,33 @@ export default {
   examples: ["use-text-selection-basic", "use-text-selection-comment"],
   exampleTitles: {
     "use-text-selection-basic": "Quote selected words",
-    "use-text-selection-comment": "A bar with two actions in a Popover",
+    "use-text-selection-comment": "Two actions, and the same ones below the text",
   },
   notes: [
     {
-      id: "editor",
-      title: "For an editor, use Rich Text Editor",
-      text: "It keeps its own selection and draws its own bar over it, and knows about marks and lists. This hook is for ordinary text on a page.",
+      id: "ready-made",
+      title: "For a bar that is ready made, use Ask Selection",
+      text: "It has the bar, the shortcut that leads to it and the words for screen readers. This hook is for a bar of your own. An editor such as Rich Text Editor has its own too.",
     },
     {
-      id: "fields",
-      title: "Text in a field is not seen",
-      text: "A selection inside an `Input` or a `Textarea` is the field's own: the browser draws its own carets and menu over it, and the hook answers `null`.",
+      id: "popover",
+      title: "Give the Popover `initialFocus={false}`",
+      text: "It would take the focus as soon as somebody has selected a word. Give it an `aria-label` as well, since it has no title.",
     },
     {
       id: "press",
-      title: "A button in the bar clears the selection",
-      text: "Some browsers clear the selection on `pointerdown`, before the click arrives, so the bar would go away under the finger. The hook keeps the last selection until the press is over. In your own bar, call `event.preventDefault()` on `pointerdown` as well, so the selection stays for the click.",
+      title: "A press on the bar",
+      text: "In some browsers a press on a button takes the selection away before the click arrives. The hook looks again only after the click, so `selection` still has the words in your `onClick`. To keep them marked on the page too, call `event.preventDefault()` in the bar's `onMouseDown`.",
+    },
+    {
+      id: "fields",
+      title: "Text in a field isn't seen",
+      text: "A selection in an `Input` or a `Textarea` is the field's own, and the hook answers `null`. The same happens when somebody goes into a field in your bar: keep the words in a state of your own before you show one.",
     },
     {
       id: "touch",
       title: "On a phone the system draws its own menu",
-      text: "iOS and Android put a menu of their own over the words, so a bar above them is hidden. Place the bar beneath the selection on small screens, or open it from a button of your own.",
-    },
-    {
-      id: "keyboard",
-      title: "Selecting with the keyboard",
-      text: "Shift and the arrows select too, and the hook waits for a rest of 300 ms before it answers. The bar is only reachable if you move the focus to it yourself, with a shortcut you tell people about. Offer the same actions somewhere fixed as well, so that nobody needs the bar.",
-    },
-    {
-      id: "anchor",
-      title: "The anchor follows the page",
-      text: "`anchor.getBoundingClientRect()` is read when it is asked for, never stored, so the bar stays over the words while the page scrolls. The rectangle is that of the end where the selection stopped, on its last line.",
+      text: 'It mostly stands above the words, so put your bar below them with `side="bottom"`.',
     },
   ],
   signature:
@@ -104,8 +105,8 @@ export default {
   returns: {
     type: "TextSelection | null",
     description:
-      "The selected words, their place, the range itself and a clear function. null while nothing in the element is selected, and on a server.",
+      "`text`, `anchor` for a PopoverContent, the `range` and `clear()`. The anchor is the last line of the selection and is measured each time it is asked for. null while nothing in the element is selected, and on a server.",
   },
   accessibility:
-    "Selecting also works with Shift and the arrows, so the bar must be reachable: move the focus to it with a shortcut that you tell people about, not by itself. Offer the same actions somewhere fixed as well.",
+    "People select with Shift and the arrow keys too, and the hook answers once the keys have rested for 300 ms. They need a way to the bar: a shortcut that you tell them about, or the same actions in a place that is always there. Never move the focus to the bar by itself.",
 } as const satisfies Item;

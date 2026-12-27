@@ -1,263 +1,228 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { renderToString } from "react-dom/server";
 import { type ReactNode, StrictMode, useRef } from "react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { renderToString } from "react-dom/server";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   type TextSelection,
   type UseTextSelectionOptions,
   useTextSelection,
 } from "./use-text-selection.js";
 
-function Group({
-  children,
-  words = "Hello world",
-  shown = true,
+/** What the hook answered last. */
+let answer: TextSelection | null = null;
+
+function Words({
+  children = <p id="a">Hello world</p>,
+  onPress,
   ...options
-}: UseTextSelectionOptions & { children?: ReactNode; words?: string; shown?: boolean }) {
+}: UseTextSelectionOptions & { children?: ReactNode; onPress?: (text?: string) => void }) {
   const ref = useRef<HTMLDivElement>(null);
-  const selection = useTextSelection(ref, options);
+  answer = useTextSelection(ref, options);
   return (
     <>
-      <p>Before</p>
-      <div ref={ref} data-testid="words">
-        {shown && words}
-        {children}
-      </div>
-      <p>After</p>
-      <output>{selection?.text ?? "none"}</output>
+      <p id="before">Before</p>
+      <div ref={ref}>{children}</div>
+      <p id="after">After</p>
+      <button type="button" onClick={() => onPress?.(answer?.text)}>
+        Quote
+      </button>
     </>
   );
 }
 
-const draw = (ui: ReactNode = <Group />) => render(ui, { wrapper: StrictMode });
-const state = () => screen.getByRole("status").textContent;
+const draw = (ui: ReactNode = <Words />) => render(ui, { wrapper: StrictMode });
+const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms));
+/** jsdom says nothing of it by itself. */
+const changed = () => fireEvent(document, new Event("selectionchange"));
+const letters = (id: string) => document.getElementById(id)?.firstChild as Text;
 
-/** The first text node of an element, for making a selection over it. */
-function text(parent: Element): Node {
-  const node = parent.firstChild;
-  if (!node) throw new Error("Nothing to select.");
-  return node;
+function select(id: string, from: number, to: number, toId = id) {
+  getSelection()?.setBaseAndExtent(letters(id), from, letters(toId), to);
+  changed();
 }
-
-/** Puts the selection over part of the words, as a drag would, and tells of it. */
-function select(from: number, to: number) {
-  const selection = window.getSelection();
-  if (!selection) throw new Error("The page has no selection.");
-  const range = document.createRange();
-  range.setStart(text(screen.getByTestId("words")), from);
-  range.setEnd(text(screen.getByTestId("words")), to);
-  selection.removeAllRanges();
-  selection.addRange(range);
-  act(() => {
-    document.dispatchEvent(new Event("selectionchange"));
-  });
-}
-
-/** Puts the selection over a whole element, and tells of it. */
-function selectOver(start: Element, end: Element) {
-  const selection = window.getSelection();
-  if (!selection) throw new Error("The page has no selection.");
-  const range = document.createRange();
-  range.setStart(text(start), 0);
-  range.setEnd(text(end), text(end).textContent?.length ?? 0);
-  selection.removeAllRanges();
-  selection.addRange(range);
-  act(() => {
-    document.dispatchEvent(new Event("selectionchange"));
-  });
-}
-
-/** A selection over the words, with the pointer down, as a drag is. */
-function drag(from: number, to: number) {
+/** As somebody does it with a mouse. */
+function drag(id: string, from: number, to: number, toId = id) {
   fireEvent.pointerDown(document.body);
-  select(from, to);
+  select(id, from, to, toId);
   fireEvent.pointerUp(document.body);
+  wait(0);
 }
 
+let lines: DOMRect[] = [];
+beforeEach(() => {
+  vi.useFakeTimers();
+  // jsdom has no layout.
+  Range.prototype.getClientRects = () => lines as unknown as DOMRectList;
+});
 afterEach(() => {
+  getSelection()?.removeAllRanges();
   vi.useRealTimers();
-  window.getSelection()?.removeAllRanges();
+  Reflect.deleteProperty(Range.prototype, "getClientRects");
 });
 
 describe("useTextSelection", () => {
-  it("stays null until the pointer is let go", () => {
-    draw();
-    expect(state()).toBe("none");
-    drag(0, 5);
-    expect(state()).toBe("Hello");
-  });
-
-  it("counts a selection made with the keyboard after a rest", () => {
-    vi.useFakeTimers();
-    draw();
-    select(0, 5);
-    expect(state()).toBe("none");
-    act(() => vi.advanceTimersByTime(299));
-    expect(state()).toBe("none");
-    act(() => vi.advanceTimersByTime(1));
-    expect(state()).toBe("Hello");
-  });
-
-  it("counts only the part inside when the selection crosses the border", () => {
+  it("answers once the pointer is let go", () => {
     draw();
     fireEvent.pointerDown(document.body);
-    selectOver(screen.getByText("Before"), screen.getByText("After"));
+    select("a", 0, 5);
+    wait(1000);
+    expect(answer).toBeNull();
     fireEvent.pointerUp(document.body);
-    expect(state()).toBe("Hello world");
+    wait(0);
+    expect(answer?.text).toBe("Hello");
+    expect(answer?.range.toString()).toBe("Hello");
   });
 
-  it("answers null when React takes the selected words away", () => {
-    vi.useFakeTimers();
-    const { rerender } = draw();
-    drag(0, 5);
-    expect(state()).toBe("Hello");
-    rerender(<Group shown={false} />);
-    act(() => {
-      document.dispatchEvent(new Event("selectionchange"));
-    });
-    act(() => vi.advanceTimersByTime(400));
-    expect(state()).toBe("none");
+  it("answers for the keyboard after a rest of 300 ms", () => {
+    draw();
+    select("a", 0, 4);
+    wait(299);
+    select("a", 0, 5);
+    wait(299);
+    expect(answer).toBeNull();
+    wait(1);
+    expect(answer?.text).toBe("Hello");
   });
 
-  it("does not see text in an input", () => {
+  it("answers null when a drag goes back to nothing", () => {
+    draw();
+    drag("a", 0, 5);
+    fireEvent.pointerDown(document.body);
+    select("a", 0, 8);
+    select("a", 0, 0);
+    fireEvent.pointerUp(document.body);
+    wait(0);
+    expect(answer).toBeNull();
+  });
+
+  it("has only the part inside of a selection that crosses the edge", () => {
+    draw();
+    drag("before", 2, 5, "a");
+    expect(answer?.text).toBe("Hello");
+    drag("a", 6, 3, "after");
+    expect(answer?.text).toBe("world");
+    drag("before", 0, 5, "after");
+    expect(answer?.text).toBe("Hello world");
+  });
+
+  it("knows nothing of a selection beside the element", () => {
+    draw();
+    drag("after", 0, 5);
+    expect(answer).toBeNull();
+    drag("before", 0, 6);
+    expect(answer).toBeNull();
+  });
+
+  it("puts a line break between blocks", () => {
     draw(
-      <Group>
-        <textarea aria-label="Note" defaultValue="Ada" />
-      </Group>,
+      <Words>
+        <p id="a">First</p>
+        <p id="b">Second</p>
+      </Words>,
     );
-    const selection = window.getSelection();
-    if (!selection) throw new Error("The page has no selection.");
-    const field = screen.getByLabelText("Note");
-    const node = field.firstChild ?? field;
-    const range = document.createRange();
-    range.setStart(node, 0);
-    range.setEnd(node, Math.min(3, node.textContent?.length ?? 0));
-    selection.removeAllRanges();
-    selection.addRange(range);
-    act(() => {
-      document.dispatchEvent(new Event("selectionchange"));
-    });
-    expect(state()).toBe("none");
+    drag("a", 0, 6, "b");
+    expect(answer?.text).toBe("First\n\nSecond");
   });
 
-  it("reads the place of the bar when it is asked for, not when it is made", () => {
-    const held: { current: TextSelection | null } = { current: null };
-    const Probe = () => {
-      const ref = useRef<HTMLDivElement>(null);
-      const selection = useTextSelection(ref);
-      held.current = selection;
-      return (
-        <div ref={ref} data-testid="words">
-          Hello world
-        </div>
-      );
-    };
-    render(<Probe />);
-    drag(0, 5);
-    const anchor = held.current?.anchor;
-    if (!anchor) throw new Error("Nothing is selected.");
-    const range = held.current.range;
-    let calls = 0;
-    range.getBoundingClientRect = () => {
-      calls += 1;
-      return new DOMRect(calls * 10, 0, 0, 0);
-    };
-    expect(anchor.getBoundingClientRect().x).toBe(10);
-    expect(anchor.getBoundingClientRect().x).toBe(20);
+  it("still has the words in the click of a bar that took them away", () => {
+    const onPress = vi.fn();
+    draw(<Words onPress={onPress} />);
+    drag("a", 0, 5);
+    const button = screen.getByRole("button");
+    fireEvent.pointerDown(button);
+    getSelection()?.removeAllRanges();
+    changed();
+    wait(1000);
+    fireEvent.pointerUp(button);
+    fireEvent.click(button);
+    expect(onPress).toHaveBeenCalledWith("Hello");
+    wait(0);
+    expect(answer).toBeNull();
   });
 
-  it("keeps the same object while the words and the place are the same", () => {
-    const held: { current: TextSelection | null } = { current: null };
-    const Probe = () => {
-      const ref = useRef<HTMLDivElement>(null);
-      const selection = useTextSelection(ref);
-      held.current = selection;
-      return (
-        <div ref={ref} data-testid="words">
-          Hello world
-        </div>
-      );
-    };
-    render(<Probe />);
-    drag(0, 5);
-    const first = held.current;
-    drag(0, 5);
-    expect(held.current).toBe(first);
-  });
-
-  it("ignores a selection of spaces alone", () => {
-    draw(<Group words="   " />);
-    drag(0, 3);
-    expect(state()).toBe("none");
-  });
-
-  it("ignores a selection shorter than minLength", () => {
-    draw(<Group minLength={6} />);
-    drag(0, 5);
-    expect(state()).toBe("none");
-  });
-
-  it("clears the selection and answers null again", () => {
-    const held: { current: TextSelection | null } = { current: null };
-    const Probe = () => {
-      const ref = useRef<HTMLDivElement>(null);
-      const selection = useTextSelection(ref);
-      held.current = selection;
-      return (
-        <div ref={ref} data-testid="words">
-          Hello world
-        </div>
-      );
-    };
-    render(<Probe />);
-    drag(0, 5);
-    expect(held.current?.text).toBe("Hello");
-    act(() => held.current?.clear());
-    expect(held.current).toBeNull();
-    expect(window.getSelection()?.rangeCount).toBe(0);
-  });
-
-  it("starts again when minLength or enabled changes in the middle", () => {
+  it("answers null when the words are taken away or replaced", async () => {
     const { rerender } = draw();
-    drag(0, 5);
-    expect(state()).toBe("Hello");
-    rerender(<Group minLength={6} />);
-    expect(state()).toBe("none");
-    rerender(<Group enabled={false} />);
-    expect(state()).toBe("none");
-    rerender(<Group />);
-    expect(state()).toBe("none");
+    drag("a", 0, 5);
+    rerender(<Words>{null}</Words>);
+    await act(async () => {});
+    expect(answer).toBeNull();
+
+    rerender(<Words />);
+    drag("a", 0, 5);
+    expect(answer?.text).toBe("Hello");
+    letters("a").data = "Something else";
+    await act(async () => {});
+    expect(answer).toBeNull();
   });
 
-  it("leaves nothing behind when it goes", () => {
-    vi.useFakeTimers();
-    const held: { current: TextSelection | null } = { current: null };
-    const Probe = () => {
-      const ref = useRef<HTMLDivElement>(null);
-      const selection = useTextSelection(ref);
-      held.current = selection;
-      return (
-        <div ref={ref} data-testid="words">
-          Hello world
-        </div>
-      );
-    };
-    const { unmount } = render(<Probe />);
-    drag(0, 5);
-    expect(held.current?.text).toBe("Hello");
+  it("doesn't see text in a field", () => {
+    draw(
+      <Words>
+        <textarea id="a" defaultValue="Ada" />
+      </Words>,
+    );
+    drag("a", 0, 3);
+    expect(answer).toBeNull();
+  });
+
+  it("measures the last line each time it is asked", () => {
+    draw();
+    drag("a", 0, 11);
+    const at = () => answer?.anchor.getBoundingClientRect().y;
+    lines = [
+      new DOMRect(50, 100, 200, 20),
+      new DOMRect(0, 120, 80, 20),
+      new DOMRect(0, 140, 0, 20),
+    ];
+    expect(at()).toBe(120);
+    lines = [new DOMRect(50, 40, 200, 20), new DOMRect(0, 60, 80, 20)];
+    expect(at()).toBe(60);
+  });
+
+  it("keeps its object while the same words are selected", () => {
+    draw();
+    drag("a", 0, 5);
+    const first = answer;
+    drag("a", 0, 5);
+    expect(answer).toBe(first);
+    drag("a", 0, 6);
+    expect(answer).not.toBe(first);
+  });
+
+  it("counts neither spaces alone nor what is shorter than minLength", () => {
+    const { rerender } = draw();
+    drag("a", 5, 6);
+    expect(answer).toBeNull();
+    rerender(<Words minLength={5} />);
+    drag("a", 0, 4);
+    expect(answer).toBeNull();
+    drag("a", 0, 5);
+    expect(answer?.text).toBe("Hello");
+  });
+
+  it("clears the selection of the page", () => {
+    draw();
+    drag("a", 0, 5);
+    act(() => answer?.clear());
+    expect(answer).toBeNull();
+    expect(getSelection()?.rangeCount).toBe(0);
+  });
+
+  it("listens to nothing while it isn't enabled, and after it has gone", () => {
+    const { rerender, unmount } = draw();
+    drag("a", 0, 5);
+    rerender(<Words enabled={false} />);
+    expect(answer).toBeNull();
+    drag("a", 0, 6);
+    expect(answer).toBeNull();
+    rerender(<Words />);
+    select("a", 0, 5);
     unmount();
-    // A rest that was still to come, and an event of a page that is gone, change nothing.
-    act(() => vi.advanceTimersByTime(1000));
-    act(() => {
-      document.dispatchEvent(new Event("selectionchange"));
-    });
-    fireEvent.pointerUp(document.body);
-    expect(held.current?.text).toBe("Hello");
-    expect(document.querySelector("[data-testid=words]")).toBeNull();
+    expect(vi.getTimerCount()).toBe(0);
   });
 
-  it("answers null on a server, and does not throw", () => {
-    const html = renderToString(<Group />);
-    expect(html).toContain("none");
+  it("answers null on a server", () => {
+    expect(renderToString(<Words />)).toContain("Hello world");
+    expect(answer).toBeNull();
   });
 });

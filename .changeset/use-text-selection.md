@@ -2,4 +2,4 @@
 "glowyx-ui": minor
 ---
 
-**useTextSelection:** Gives the text selected inside an element and the place of the selection, so a small bar with "Quote" or "Comment" can float over the words and follow the page as it scrolls.
+Add `useTextSelection`: the text somebody has selected inside an element, and where it stands, for a small bar of your own with "Quote" or "Comment" beside the words.
