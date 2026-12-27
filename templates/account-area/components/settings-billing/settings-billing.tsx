@@ -248,7 +248,8 @@ export function SettingsBilling({
                 ? labels.replacedSoon
                 : labels.replaced
         }
-        isMain={from === "notice"}
+        // Paying it now is the shorter way out, where there is a page for it.
+        isMain={from === "notice" && !hrefs.pay}
         {...{ isSample, labels }}
       >
         {words}
@@ -274,7 +275,14 @@ export function SettingsBilling({
           <CalloutContent suppressHydrationWarning>
             {labels.failedText(failed.reason, until && day(until))}
           </CalloutContent>
-          <CalloutActions>{replace(labels.replace, "notice")}</CalloutActions>
+          <CalloutActions>
+            {hrefs.pay && (
+              <a href={hrefs.pay} className={cn(buttonVariants({ size: "sm" }), breaks)}>
+                {labels.pay(money(failed.amount))}
+              </a>
+            )}
+            {replace(labels.replace, "notice")}
+          </CalloutActions>
         </Callout>
       )}
       {status === "ending" && until && (

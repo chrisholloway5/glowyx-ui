@@ -67,9 +67,9 @@ export function LookPreview({
                 {state}
               </Badge>
             </span>
-            <span className="h-1.5 overflow-hidden rounded-full bg-muted">
+            <span className="h-1.5 overflow-hidden rounded-full bg-muted forced-colors:border">
               <span
-                className="block h-full rounded-full bg-primary"
+                className="block h-full rounded-full bg-primary forced-colors:bg-[Highlight]"
                 style={{ inlineSize: `${share}%` }}
               />
             </span>
@@ -81,10 +81,10 @@ export function LookPreview({
 }
 
 const lines = [
-  { id: "title", className: "h-1.5 w-2/5 bg-foreground" },
-  { id: "one", className: "h-1 w-full bg-muted-foreground/60" },
-  { id: "two", className: "h-1 w-4/5 bg-muted-foreground/60" },
-  { id: "button", className: "mt-1 h-2.5 w-1/3 bg-primary" },
+  { id: "title", className: "h-1.5 w-2/5 bg-foreground forced-colors:bg-[CanvasText]" },
+  { id: "one", className: "h-1 w-full bg-muted-foreground/60 forced-colors:bg-[CanvasText]" },
+  { id: "two", className: "h-1 w-4/5 bg-muted-foreground/60 forced-colors:bg-[CanvasText]" },
+  { id: "button", className: "mt-1 h-2.5 w-1/3 bg-primary forced-colors:bg-[Highlight]" },
 ];
 
 const Page = ({ mode }: { mode: "light" | "dark" }) => (

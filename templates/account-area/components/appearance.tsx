@@ -15,8 +15,10 @@ export function Appearance({ data }: { data: DataOf<"appearance"> }) {
     <SettingsAppearance
       appearance={look}
       isEverywhere={isEverywhere}
-      onChange={(next, where) => {
+      onChange={async (next, where) => {
         put(next);
+        // Two quick choices reach the server in their order, or the older one would stay.
+        await where.earlier;
         const saved = where.isEverywhere && !isEverywhere ? next : where.change;
         return change("saveAppearance", { change: saved, isEverywhere: where.isEverywhere });
       }}

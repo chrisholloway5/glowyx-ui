@@ -2,14 +2,11 @@
 
 import { cn } from "cn";
 import {
-  BillingPeriodProvider,
-  BillingPeriodSwitch,
   Button,
   buttonVariants,
   type FormResult,
   formatMoney,
   InlineMessage,
-  MoneyProvider,
   PlanPicker,
   type PlanPickerOption,
   PlanPickerPlan,
@@ -52,8 +49,9 @@ export interface PlanActions {
   quote: (choice: PlanChoice, options: Options) => Promise<PlanQuote>;
   /**
    * Pays and changes, for the sum that was shown. Check that it is still right, and say so if it isn't.
-   * `key` is the same when somebody tries the same change again, so that nobody pays twice. When the bank
-   * asks for a confirmation, do that in here too.
+   * `key` is the same for each try of one change, as long as the page is open. After a reload and in another
+   * tab it is a new one: take one change at a time for each workspace, and refuse the next while nobody knows
+   * how the last one ended. When the bank asks for a confirmation, do that in here too.
    */
   change: (
     order: PlanChoice & { dueNow: string; key: string },
@@ -87,12 +85,6 @@ export interface SettingsPlansProps extends Omit<SettingsPanelProps, "children" 
 }
 
 const breaks = "wrap-anywhere h-auto min-h-8 max-w-full whitespace-normal";
-/** A plan with one of its prices, or the picker would bring a second switch for them. */
-const pricedBy = (plan: PlanPickerOption, period: PlanChoice["period"]): PlanPickerOption =>
-  plan.prices?.[period] === undefined
-    ? plan
-    : { ...plan, price: undefined, prices: { [period]: plan.prices[period] } };
-
 /** Another plan, period or number of people, with the sum before anything happens. */
 export function SettingsPlans({
   title,
@@ -196,28 +188,13 @@ export function SettingsPlans({
           <InlineMessage size="md" tone={isSample ? "info" : "success"} live="polite">
             {said}
           </InlineMessage>
-          <MoneyProvider locale={locale}>
-            <BillingPeriodProvider
-              value={choice.period}
-              onValueChange={(period) => write({ period })}
-              changeLabel={labels.periodShown}
-            >
-              <BillingPeriodSwitch
-                plans={plans}
-                label={labels.period}
-                monthLabel={labels.monthly}
-                yearLabel={labels.yearly}
-                savingLabel={labels.saving}
-                size="sm"
-              />
-            </BillingPeriodProvider>
-          </MoneyProvider>
           <PlanPicker
-            plans={plans.map((one) => pricedBy(one, choice.period))}
+            plans={plans}
             value={choice.plan}
             onValueChange={(plan) => write({ plan })}
             disabled={pending}
             period={choice.period}
+            onPeriodChange={(period) => write({ period })}
             current={{ plan: current.plan, period: current.period }}
             quantity={choice.seats}
             size="sm"

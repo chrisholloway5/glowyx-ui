@@ -122,6 +122,7 @@ export const labels = {
       ? `After that it costs ${sum} each time. Cancel before then, and nothing is charged.`
       : "After that it ends by itself, and nothing is charged.",
   failed: (sum: string, day: string) => `The payment of ${sum} on ${day} didn’t go through`,
+  pay: (sum: string) => `Pay ${sum}`,
   failedText: (reason: string, until: string | undefined) =>
     until
       ? `${reason} Everything goes on until ${until}. After that nobody can take a key.`
