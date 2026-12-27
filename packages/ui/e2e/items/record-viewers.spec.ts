@@ -31,3 +31,20 @@ test("a long name breaks inside a narrow list", async ({ page }) => {
   await expect(list).toBeInViewport({ ratio: 1 });
   expect(await list.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0);
 });
+
+test("sixty people fit a small screen, and the keyboard reaches the last of them", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 480 });
+  await open(page, "Many");
+  await page.getByRole("button", { name: /have this open/ }).focus();
+  await page.keyboard.press("Enter");
+  const list = page.getByRole("dialog");
+  await expect(list).toBeInViewport({ ratio: 1 });
+  const last = list.getByText("Person 59", { exact: true });
+  await expect(last).not.toBeInViewport();
+  await expect(async () => {
+    await page.keyboard.press("PageDown");
+    await expect(last).toBeInViewport({ timeout: 200 });
+  }).toPass();
+});

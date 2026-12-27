@@ -17,13 +17,23 @@ import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { initialsOf } from "../../lib/avatar-initials.js";
+import {
+  cameAt,
+  inOrder,
+  isWriting,
+  partOf,
+  peopleOf,
+  writingNews,
+} from "../../lib/record-viewers-people.js";
 import { Avatar, AvatarFallback, AvatarImage } from "./avatar.js";
 import { Button } from "./button.js";
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "./popover.js";
 import { RelativeTime, type RelativeTimeProps } from "./relative-time.js";
 
 export interface Viewer {
+  /** The person. Who is there in two tabs may be given twice, and is drawn once. */
   id: string;
   name: string;
   /** Their picture. Without one it shows their initials. */
@@ -52,7 +62,7 @@ export interface RecordViewersLabels {
   writes: string;
   /** Default "Away". */
   away: string;
-  /** Goes before the time: "since 5 minutes ago". Default "Since". */
+  /** Goes before the time: "Came 5 minutes ago". Default "Came". */
   since: string;
   /** Default "Go to Address". */
   goTo: (part: string) => string;
@@ -71,7 +81,7 @@ const english: RecordViewersLabels = {
   reading: "Reading",
   writes: "Writing",
   away: "Away",
-  since: "Since",
+  since: "Came",
   goTo: (part) => `Go to ${part}`,
   began: (name, part) => `${name} is writing in ${part}`,
   here: (who, count) => `${who} ${count === 1 ? "is" : "are"} here`,
@@ -104,6 +114,7 @@ export type RecordViewersProps = RecordViewersOwnProps &
   Omit<PartProps<"div">, keyof RecordViewersOwnProps>;
 
 interface Around {
+  /** Everybody else, somebody in two tabs twice, in the order in which they came. */
   others: readonly Viewer[];
   locale: Intl.LocalesArgument;
   words: RecordViewersLabels;
@@ -114,23 +125,17 @@ const Context = createContext<Around | null>(null);
 
 const faces = { sm: "xs", md: "sm", lg: "md" } as const;
 
-/** Those who are not oneself, each id once. */
-function othersOf(viewers: readonly Viewer[], self: string | undefined): Viewer[] {
-  const seen = new Set<string | undefined>([self]);
-  return viewers.filter(({ id }) => !seen.has(id) && seen.add(id));
-}
-
-/** In the order they came: a new one goes to the end, and whoever stays keeps the place. */
+/**
+ * In the order they came: a new one goes to the end, and whoever stays keeps the place. So does who
+ * comes back, or the faces would jump each time that a connection breaks for a moment.
+ */
 function useArrivalOrder(viewers: readonly Viewer[]): Viewer[] {
-  const [order, setOrder] = useState<readonly string[]>(() => viewers.map(({ id }) => id));
-  const byId = new Map(viewers.map((viewer) => [viewer.id, viewer]));
-  const kept = order.filter((id) => byId.has(id));
-  const next = [...kept, ...viewers.map(({ id }) => id).filter((id) => !kept.includes(id))];
-  if (next.length !== order.length || next.some((id, at) => id !== order[at])) setOrder(next);
-  return next.map((id) => byId.get(id) as Viewer);
+  const [order, setOrder] = useState<readonly string[]>([]);
+  const known = new Set(order);
+  for (const { id } of viewers) known.add(id);
+  if (known.size > order.length) setOrder([...known]);
+  return inOrder(viewers, [...known]);
 }
-
-const isWriting = ({ doing, idle }: Viewer) => doing === "writing" && !idle;
 
 function listOf(names: readonly string[], locale: Intl.LocalesArgument): string {
   return new Intl.ListFormat(locale).format(names);
@@ -205,10 +210,12 @@ function Faces({
   people,
   max,
   size,
+  locale,
 }: {
   people: readonly Viewer[];
   max: number;
   size: "sm" | "md" | "lg";
+  locale: Intl.LocalesArgument;
 }) {
   return (
     <span aria-hidden="true" data-slot="record-viewers-faces" className="flex items-center gap-1">
@@ -224,7 +231,7 @@ function Faces({
       ))}
       {people.length > max && (
         <span data-slot="record-viewers-rest" dir="ltr" className="text-muted-foreground text-xs">
-          +{people.length - max}
+          {new Intl.NumberFormat(locale, { signDisplay: "always" }).format(people.length - max)}
         </span>
       )}
     </span>
@@ -259,7 +266,8 @@ function ViewerList({ people, parts, onGoTo, around, now }: ListProps) {
       {people.length > 0 && (
         <ul data-slot="record-viewers-entries" className="m-0 flex list-none flex-col gap-3 p-0">
           {people.map((viewer) => {
-            const part = viewer.part === undefined ? undefined : parts[viewer.part];
+            const part = partOf(parts, viewer.part);
+            const came = cameAt(viewer.since, now);
             return (
               <li
                 key={viewer.id}
@@ -291,11 +299,10 @@ function ViewerList({ people, parts, onGoTo, around, now }: ListProps) {
                     ]
                       .filter(Boolean)
                       .join(" · ")}
-                    {viewer.since !== undefined && (
+                    {came !== null && (
                       <>
                         {" · "}
-                        {words.since}{" "}
-                        <RelativeTime value={viewer.since} locale={locale} now={now} />
+                        {words.since} <RelativeTime value={came} locale={locale} now={now} />
                       </>
                     )}
                   </span>
@@ -319,25 +326,27 @@ function ViewerList({ people, parts, onGoTo, around, now }: ListProps) {
   );
 }
 
-/** Says who begins to write in the reader's part: one in ten seconds at the most. */
+/** Says who begins to write in one of the reader's parts: one in ten seconds at the most. */
 function useWritingNews(
-  people: readonly Viewer[],
-  part: string | undefined,
-  say: ((name: string) => void) | undefined,
+  others: readonly Viewer[],
+  own: readonly (string | undefined)[],
+  say: (viewer: Viewer) => void,
 ): void {
-  const before = useRef<ReadonlySet<string> | null>(null);
-  const told = useRef(Number.NEGATIVE_INFINITY);
-  useEffect(() => {
-    // All who write, wherever: moving into somebody's part is not their beginning.
-    const writers = people.filter(isWriting);
-    const fresh = writers.find(
-      (viewer) => viewer.part === part && before.current && !before.current.has(viewer.id),
+  const [news] = useState(writingNews<Viewer>);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const [, askAgain] = useState(0);
+  const ask = useStableCallback(() => {
+    clearTimeout(timer.current);
+    const { tell, again } = news(
+      others,
+      (part) => part !== undefined && own.includes(part),
+      Date.now(),
     );
-    before.current = new Set(writers.map(({ id }) => id));
-    if (part === undefined || !fresh || !say || Date.now() - told.current < 10_000) return;
-    told.current = Date.now();
-    say(fresh.name);
+    if (tell) say(tell);
+    if (again) timer.current = setTimeout(askAgain, again, (last: number) => last + 1);
   });
+  useEffect(() => ask());
+  useEffect(() => () => clearTimeout(timer.current), []);
 }
 
 /**
@@ -363,8 +372,9 @@ export const RecordViewers = forwardRef<HTMLElement, RecordViewersProps>(functio
 ) {
   const words = { ...english, ...labels };
   const locale = useFormatLocale(ownLocale);
-  const people = useArrivalOrder(othersOf(viewers, self));
-  const around: Around = { others: people, locale, words, size };
+  const others = useArrivalOrder(viewers.filter(({ id }) => id !== self));
+  const people = peopleOf(others);
+  const around: Around = { others, locale, words, size };
 
   const root = useRef<HTMLElement>(null);
   const ref = useMergedRefs(root, forwardedRef);
@@ -378,13 +388,11 @@ export const RecordViewers = forwardRef<HTMLElement, RecordViewersProps>(functio
   const shows = people.length > 0 || open || held;
 
   const { announce: speak, region } = useAnnounce();
-  const own = viewers.find(({ id }) => id === self)?.part;
-  const name = own === undefined ? undefined : parts[own];
-  useWritingNews(
-    people,
-    own,
-    name !== undefined ? (who) => speak(words.began(who, name)) : undefined,
-  );
+  const own = viewers.filter(({ id }) => id === self).map(({ part }) => part);
+  useWritingNews(others, own, (writer) => {
+    const name = partOf(parts, writer.part);
+    if (name !== undefined) speak(words.began(writer.name, name));
+  });
 
   const element = usePart(
     "div",
@@ -415,7 +423,7 @@ export const RecordViewers = forwardRef<HTMLElement, RecordViewersProps>(functio
                 data-slot="record-viewers-summary"
                 className="relative inline-flex min-h-6 min-w-6 items-center p-0.5"
               >
-                <Faces people={people} max={max} size={size} />
+                <Faces people={people} max={max} size={size} locale={locale} />
                 {people.length === 0 && (
                   <span
                     data-slot="record-viewers-nobody"
@@ -433,7 +441,8 @@ export const RecordViewers = forwardRef<HTMLElement, RecordViewersProps>(functio
                     people.length > 0 ? sentence(people, words.open, around) : words.nobody
                   }
                   onFocus={() => setHeld(true)}
-                  onBlur={() => setHeld(false)}
+                  // Not when only the window has lost the focus.
+                  onBlur={(event) => setHeld(event.target === document.activeElement)}
                   className="absolute inset-0 cursor-(--glowyx-cursor-action,pointer) rounded-full focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
                 />
               </span>
@@ -491,9 +500,10 @@ export const RecordViewersHere = forwardRef<HTMLSpanElement, RecordViewersHerePr
   ) {
     const around = useContext(Context);
     const words = { ...english, ...around?.words, ...labels };
-    const locale = useFormatLocale(ownLocale);
-    const all = viewers ? othersOf(viewers, self) : (around?.others ?? []);
-    const people = all.filter((viewer) => viewer.part === part);
+    const given = useFormatLocale(ownLocale);
+    const locale = ownLocale ? given : (around?.locale ?? given);
+    const all = viewers ? viewers.filter(({ id }) => id !== self) : (around?.others ?? []);
+    const people = peopleOf(all.filter((viewer) => viewer.part === part));
     const size = ownSize ?? around?.size ?? "sm";
     const element = usePart(
       "span",
@@ -503,13 +513,9 @@ export const RecordViewersHere = forwardRef<HTMLSpanElement, RecordViewersHerePr
         ...props,
         children: (
           <>
-            <Faces people={people} max={3} size={size} />
+            <Faces people={people} max={3} size={size} locale={locale} />
             <span data-slot="record-viewers-here-text" className="sr-only" suppressHydrationWarning>
-              {people.length > 0 &&
-                sentence(people, words.here, {
-                  locale: ownLocale ? locale : (around?.locale ?? locale),
-                  words,
-                })}
+              {people.length > 0 && sentence(people, words.here, { locale, words })}
             </span>
           </>
         ) as ReactNode,

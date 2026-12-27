@@ -20,7 +20,8 @@ const ownProps: PropDocs<RecordViewersOwnProps> = {
   announce: {
     type: "boolean",
     default: "false",
-    description: "Says who begins to write in the reader's own part, once in ten seconds at most.",
+    description:
+      "Says who begins to write in the reader's own part, one in ten seconds at most. Another one waits, and is said if they still write.",
   },
   locale: { type: "Intl.LocalesArgument", description: "The language of lists and times." },
   now: {
@@ -31,7 +32,11 @@ const ownProps: PropDocs<RecordViewersOwnProps> = {
 };
 
 const viewerRows: PropDocs<Viewer> = {
-  id: { type: "string", description: "Required. One person, once." },
+  id: {
+    type: "string",
+    description:
+      "Required. The person. Who is there in two tabs may be given twice, and is drawn once.",
+  },
   name: { type: "string", description: "Required." },
   src: { type: "string", description: "Their picture. Without one it shows their initials." },
   doing: { type: '"reading" | "writing"', description: "Required." },
@@ -89,6 +94,11 @@ export default {
       id: "going-there",
       title: "Going to a part",
       text: "`onGoTo` only tells your app, which scrolls and may move the focus there. If it moves nothing, the focus goes back to the button.",
+    },
+    {
+      id: "coming-and-going",
+      title: "Coming and going",
+      text: "Who comes back gets the old place again, and with `announce` a break of less than ten seconds in the writing is no new beginning. Somebody whose connection breaks still vanishes at once, as you say so. Wait some seconds before you take somebody out of `viewers`, or the only other person flickers.",
     },
   ],
   props: [

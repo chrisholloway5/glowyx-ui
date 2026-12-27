@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
 import { renderToString } from "react-dom/server";
@@ -103,7 +103,7 @@ describe("RecordViewers", () => {
     const list = screen.getByRole("dialog");
     expect(list).toHaveTextContent("Prices");
     expect(list).toHaveTextContent("Writing");
-    expect(list).toHaveTextContent("Since");
+    expect(list).toHaveTextContent("Came");
     // Cleo is in no part: one button only.
     expect(within(list).getAllByRole("button", { name: /Go to/ })).toHaveLength(1);
     await user.click(within(list).getByRole("button", { name: "Go to Prices" }));
@@ -224,9 +224,12 @@ describe("RecordViewers", () => {
     );
     await passTime(600);
     expect(said()).not.toContain("Ben");
-    await passTime(10_000);
+    // Later, as Ben is still at it.
+    await passTime(4500, 500);
+    expect(said()).toBe("Ben is writing in Prices");
     rerender(draw([quiet, { ...ben, part: "prices" }, { ...cleo, doing: "writing" }]));
-    await passTime(600);
+    await passTime(12_000, 1000);
+    // Cleo writes in no part of the reader's.
     expect(said()).toBe("");
     rerender(draw([{ ...quiet, doing: "writing" }]));
     await passTime(600);
@@ -245,6 +248,156 @@ describe("RecordViewers", () => {
     expect(said() ?? "").toBe("");
     rerender(<RecordViewers viewers={[{ ...me, part: undefined }, ben]} self="me" announce />);
     await passTime(1000);
+    expect(said()).toBe("");
+  });
+
+  it("one person in two tabs is one, as they are in the livelier one, and is in both parts", async () => {
+    const user = userEvent.setup();
+    const tabs: Viewer[] = [
+      { ...ana, idle: true },
+      cleo,
+      { ...ana, doing: "writing", part: "prices" },
+    ];
+    const { container } = render(
+      <RecordViewers viewers={tabs} parts={parts} locale="en-US">
+        <RecordViewersHere part="address" data-testid="address" />
+        <RecordViewersHere part="prices" data-testid="prices" />
+      </RecordViewers>,
+    );
+    expect(trigger()).toHaveAccessibleName("Ana and Cleo have this open, Ana is writing");
+    expect(screen.getByTestId("address")).toHaveTextContent(/Ana is here$/);
+    expect(screen.getByTestId("prices")).toHaveTextContent("Ana is here, Ana is writing");
+    expect(container.querySelectorAll("[data-slot=record-viewers-face]")).toHaveLength(4);
+    await user.click(trigger());
+    expect(rows()).toEqual(["Ana", "Cleo"]);
+    expect(screen.getByRole("dialog")).toHaveTextContent("Writing · Prices");
+  });
+
+  it("says who begins in the part of either of one's own tabs", async () => {
+    vi.useFakeTimers();
+    const draw = (...viewers: Viewer[]) => (
+      <RecordViewers
+        viewers={[{ ...me, part: "address" }, me, ...viewers]}
+        self="me"
+        parts={parts}
+        announce
+      />
+    );
+    const { rerender } = render(draw());
+    rerender(draw(ben));
+    await passTime(600);
+    expect(said()).toBe("Ben is writing in Prices");
+  });
+
+  it("says a second one who begins as soon as the ten seconds are over, if they still write", async () => {
+    vi.useFakeTimers();
+    const draw = (...viewers: Viewer[]) => (
+      <RecordViewers viewers={[me, ...viewers]} self="me" parts={parts} announce locale="en-US" />
+    );
+    const cleoWrites: Viewer = { ...cleo, doing: "writing", part: "prices" };
+    const dovWrites: Viewer = { ...dov, doing: "writing", part: "prices" };
+    const { rerender } = render(draw());
+    rerender(draw(ben));
+    await passTime(600);
+    expect(said()).toBe("Ben is writing in Prices");
+    rerender(draw(ben, dovWrites, cleoWrites));
+    rerender(draw(ben, dov, cleoWrites));
+    await passTime(9000, 1000);
+    expect(said()).toBe("");
+    await passTime(1500, 500);
+    expect(said()).toBe("Cleo is writing in Prices");
+    await passTime(20_000, 1000);
+    expect(said()).toBe("");
+  });
+
+  it("a connection that breaks for a moment is no new beginning, and changes no place", async () => {
+    vi.useFakeTimers();
+    const draw = (...viewers: Viewer[]) => (
+      <RecordViewers viewers={[me, ...viewers]} self="me" parts={parts} announce locale="en-US" />
+    );
+    const { rerender } = render(draw(ana));
+    rerender(draw(ana, ben, cleo));
+    await passTime(600);
+    expect(said()).toBe("Ben is writing in Prices");
+    await passTime(12_000, 1000);
+    rerender(draw(ana, cleo));
+    await passTime(2000);
+    rerender(draw(ana, cleo, ben));
+    await passTime(12_000, 1000);
+    expect(said()).toBe("");
+    expect(trigger()).toHaveAccessibleName("Ana, Ben, and Cleo have this open, Ben is writing");
+    // Later they do begin again.
+    rerender(draw(ana, cleo, { ...ben, doing: "reading" }));
+    await passTime(11_000, 1000);
+    rerender(draw(ana, cleo, ben));
+    await passTime(600);
+    expect(said()).toBe("Ben is writing in Prices");
+  });
+
+  it("nobody came in the future, when the clock of the server is ahead", async () => {
+    const user = userEvent.setup();
+    const at = Date.now();
+    render(
+      <RecordViewers
+        viewers={[
+          { ...ana, since: at + 150_000 },
+          { ...ben, since: at - 300_000 },
+          { ...cleo, since: "soon" },
+        ]}
+        parts={parts}
+        locale="en-US"
+      />,
+    );
+    await user.click(trigger());
+    const [first, second, third] = document.querySelectorAll("[data-slot=record-viewers-about]");
+    expect(first).toHaveTextContent("Reading · Address · Came now");
+    expect(second).toHaveTextContent("Writing · Prices · Came 5 minutes ago");
+    expect(third).toHaveTextContent(/^Reading$/);
+  });
+
+  it("writes how many more there are as the language does", () => {
+    render(<RecordViewers viewers={[ana, ben, cleo, dov, eve]} max={2} locale="ar-EG" />);
+    expect(document.querySelector("[data-slot=record-viewers-rest]")?.textContent).toContain("٣");
+  });
+
+  it("knows no part by a name that every object has", async () => {
+    const user = userEvent.setup();
+    render(<RecordViewers viewers={[{ ...ana, part: "constructor" }]} parts={parts} />);
+    await user.click(trigger());
+    expect(document.querySelector("[data-slot=record-viewers-about]")).toHaveTextContent(
+      /^Reading$/,
+    );
+  });
+
+  it("the button for nobody stays when only the window has lost the focus", () => {
+    const { rerender } = render(<RecordViewers viewers={[ana]} />);
+    act(() => trigger().focus());
+    fireEvent.focusOut(trigger());
+    rerender(<RecordViewers viewers={[]} />);
+    expect(trigger()).toHaveFocus();
+  });
+
+  it("stays quiet and in place through a hundred updates in a row", async () => {
+    vi.useFakeTimers();
+    const draw = (step: number) => (
+      <RecordViewers
+        viewers={[me, ...(step % 2 ? [ana] : [{ ...ben, doing: "reading" as const }, ana])]}
+        self="me"
+        parts={parts}
+        announce
+        locale="en-US"
+      />
+    );
+    const { rerender } = render(draw(0));
+    act(() => trigger().focus());
+    const button = trigger();
+    for (let step = 1; step <= 100; step += 1) {
+      rerender(draw(step));
+      await passTime(16);
+    }
+    expect(trigger()).toBe(button);
+    expect(button).toHaveFocus();
+    expect(button).toHaveAccessibleName("Ben and Ana have this open");
     expect(said()).toBe("");
   });
 
@@ -300,7 +453,7 @@ describe("RecordViewers", () => {
     await user.click(trigger());
     const list = screen.getByRole("dialog", { name: "Also here" });
     expect(list).toHaveTextContent("Reading");
-    expect(list).not.toHaveTextContent("Since");
+    expect(list).not.toHaveTextContent("Came");
   });
 
   it("does not take moving into somebody's part for their beginning", async () => {

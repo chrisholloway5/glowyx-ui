@@ -33,3 +33,17 @@ export function Narrow() {
     </div>
   );
 }
+
+const many: Viewer[] = Array.from({ length: 60 }, (_, at) => ({
+  id: String(at),
+  name: at % 3 === 1 ? `نور ${at}` : `Person ${at}`,
+  doing: at % 5 === 0 ? "writing" : "reading",
+}));
+
+export function Many() {
+  return (
+    <div style={{ padding: 12 }}>
+      <RecordViewers viewers={many} />
+    </div>
+  );
+}
