@@ -141,7 +141,9 @@ function addEntry(state: unknown, address: string) {
   restoration = own;
   history.scrollRestoration = "manual";
   history.pushState(state, "", address);
-  history.scrollRestoration = own;
+  // Put back in the middle of a way back, it has to wait as the list does: WebKit scrolls afterwards, to the
+  // place of the entry that is there by then, and a new one stands at the top.
+  if (!isResting) history.scrollRestoration = own;
 }
 
 /** Back at the list: from another page the browser is to find its place there as ever. */
