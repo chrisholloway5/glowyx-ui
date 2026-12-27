@@ -315,4 +315,35 @@ describe("usePosition", () => {
     expect(html).toContain(">null<");
     expect(error).not.toHaveBeenCalled();
   });
+
+  it("tells the handler of the newest render while it watches", () => {
+    const { geo, putBack } = stubGeolocation();
+    const [old, now] = [vi.fn(), vi.fn()];
+    const { result, rerender } = renderHook(
+      ({ onPosition }) => usePosition({ watch: true, onPosition }),
+      { initialProps: { onPosition: old } },
+    );
+    act(() => {
+      void result.current.ask();
+    });
+    rerender({ onPosition: now });
+    act(() => geo.watchPosition.mock.calls[0]?.[0](fix(1, 2)));
+    expect(old).not.toHaveBeenCalled();
+    expect(now).toHaveBeenCalledOnce();
+    putBack();
+  });
+
+  it("has no heading for somebody who stands still", () => {
+    const { geo, putBack } = stubGeolocation();
+    const { result } = renderHook(() => usePosition());
+    act(() => {
+      void result.current.ask();
+    });
+    const { coords, timestamp } = fix(1, 2);
+    // What browsers give at a speed of 0.
+    const still = { coords: { ...coords, speed: 0, heading: Number.NaN }, timestamp };
+    act(() => geo.getCurrentPosition.mock.calls[0]?.[0](still));
+    expect(result.current.position).toMatchObject({ speed: 0, heading: null });
+    putBack();
+  });
 });

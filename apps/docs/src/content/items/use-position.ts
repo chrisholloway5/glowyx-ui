@@ -11,7 +11,7 @@ const rows: PropDocs<UsePositionReturn> = {
   position: {
     type: "Position | null",
     description:
-      "The last position the browser gave: `latitude`, `longitude`, `accuracy` in metres, `altitude`, `heading` and `speed` (each `null` where the device doesn't give it), and `at` as `Date.now()` gives it. `null` until there is one.",
+      "The last position the browser gave: `latitude`, `longitude`, `accuracy` in metres, `altitude`, `heading` and `speed` (each `null` where the device doesn't give it, and `heading` while somebody stands still), and `at` as `Date.now()` gives it. `null` until there is one.",
   },
   ask: {
     type: "() => Promise<Position | null>",

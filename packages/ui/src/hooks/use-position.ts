@@ -16,7 +16,9 @@ export interface Position {
   /** How far the answer may be off, in metres. */
   accuracy: number;
   altitude: number | null;
+  /** The way somebody moves, in degrees from north and clockwise. `null` while they stand still. */
   heading: number | null;
+  /** In metres per second. */
   speed: number | null;
   /** When the answer was taken, as `Date.now()` gives it. */
   at: number;
@@ -89,6 +91,9 @@ export function usePosition({
     };
   }, []);
 
+  // The handler of the newest render: a watch goes on for hours.
+  const tell = useStableCallback(onPosition);
+
   const ask = useStableCallback((): Promise<Position | null> => {
     const geo = browser();
     // The browser tells a place only to a page with https.
@@ -122,7 +127,8 @@ export function usePosition({
         longitude: coords.longitude,
         accuracy: coords.accuracy,
         altitude: coords.altitude,
-        heading: coords.heading,
+        // Not a number at a speed of 0.
+        heading: Number.isNaN(coords.heading) ? null : coords.heading,
         speed: coords.speed,
         at: answer.timestamp,
       };
@@ -131,7 +137,7 @@ export function usePosition({
         answered = true;
         request.resolve(position);
       }
-      onPosition?.(position);
+      tell(position);
     };
 
     const bad = (error: GeolocationPositionError) => {
