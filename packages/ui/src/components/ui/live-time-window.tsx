@@ -13,6 +13,7 @@ import {
   useState,
 } from "react";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
+import { useDateSettings } from "../../hooks/use-date-settings.js";
 import { useNow } from "../../hooks/use-now.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { formatDuration } from "../../lib/duration-format.js";
@@ -167,7 +168,7 @@ export const LiveTimeWindow = forwardRef<HTMLElement, LiveTimeWindowProps>(funct
     size = "md",
     variant = "outline",
     disabled = false,
-    locale,
+    locale: ownLocale,
     timeZone: zoneProp,
     now: serverNow,
     labels: own,
@@ -182,7 +183,7 @@ export const LiveTimeWindow = forwardRef<HTMLElement, LiveTimeWindowProps>(funct
     defaultValue,
     onValueChange,
   });
-  const zone = zoneProp ?? new Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const { locale, timeZone: zone } = useDateSettings({ locale: ownLocale, timeZone: zoneProp });
   const { from, to, live } = useTimeWindow(value, { step: 60_000, now: serverNow });
   const [open, setOpen] = useState(false);
   const [typed, setTyped] = useState("");

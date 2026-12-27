@@ -216,7 +216,7 @@ function createBuffer(publish: (change: (kept: Kept) => Kept) => void) {
 export function useLogBuffer({ limit = 10_000 }: UseLogBufferOptions = {}): UseLogBufferReturn {
   const [kept, setKept] = useState(nothing);
   const [buffer] = useState(() => createBuffer(setKept));
-  buffer.use(limit);
+  useEffect(() => buffer.use(limit), [buffer, limit]);
   useEffect(() => buffer.stop, [buffer]);
   return { ...kept, push: buffer.push, clear: buffer.clear };
 }

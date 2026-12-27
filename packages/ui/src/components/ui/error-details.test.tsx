@@ -1,8 +1,9 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { ErrorDetails, errorReport, hideSecrets } from "./error-details.js";
 
@@ -186,4 +187,32 @@ describe("ErrorDetails", () => {
     render(<ErrorDetails code="4F2A" error={new Error("broke")} onSend={() => {}} defaultOpen />);
     await expectNoA11yViolations(document.body);
   });
+});
+
+it("hydrates for a German reader without a difference", async () => {
+  const page = <ErrorDetails error={new Error("no")} at="2026-12-24T10:00:00Z" />;
+  const container = document.createElement("div");
+  container.innerHTML = renderToString(page);
+  document.body.append(container);
+  onTestFinished(() => container.remove());
+  // A call with no locale formats in German, as a visitor's browser might.
+  for (const name of ["NumberFormat", "DateTimeFormat"] as const) {
+    const Original = Intl[name] as unknown as new (l?: Intl.LocalesArgument, o?: object) => object;
+    class German extends Original {
+      constructor(locales?: Intl.LocalesArgument, options?: object) {
+        super(locales ?? "de-DE", options);
+      }
+    }
+    vi.spyOn(Intl, name).mockImplementation(German as never);
+  }
+  const onRecoverableError = vi.fn();
+  const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+  const root = await act(async () => hydrateRoot(container, page, { onRecoverableError }));
+  await act(async () => {});
+  expect(onRecoverableError).not.toHaveBeenCalled();
+  expect(consoleError).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole("button", { name: "Technical details" }));
+  expect(container).toHaveTextContent("24.12.2026");
+  await act(async () => root.unmount());
+  vi.restoreAllMocks();
 });

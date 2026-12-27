@@ -14,7 +14,10 @@ import {
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useAsyncAction } from "../../hooks/use-async-action.js";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
+import { useDateSettings } from "../../hooks/use-date-settings.js";
+import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
+import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { useVirtualRows } from "../../hooks/use-virtual-rows.js";
@@ -123,8 +126,8 @@ export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogVie
     dropped = 0,
     onLoadOlder,
     renderDetail,
-    locale,
-    timeZone,
+    locale: ownLocale,
+    timeZone: ownZone,
     labels: own,
     children,
     ...props
@@ -132,6 +135,7 @@ export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogVie
   ref,
 ) {
   const labels = { ...logWords, ...own };
+  const { locale, timeZone } = useDateSettings({ locale: ownLocale, timeZone: ownZone });
   const [follow, setFollow] = useControllableState<boolean>({
     value: followProp,
     defaultValue: defaultFollow,
@@ -220,6 +224,11 @@ export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogVie
   }, [follow, selecting, lastId, toEnd]);
 
   const handlers = useFollowing(setFollow, toEnd);
+
+  // A line that the buffer drops, or the button for older ones, may go with the focus on it.
+  const root = useRef<HTMLElement>(null);
+  useFocusHandover(root, rows.items, () => box.current);
+  const rootRef = useMergedRefs(ref as ForwardedRef<HTMLElement>, root);
 
   // ---- What has come since the reader left.
   const [mark, setMark] = useState<string | null>(null);
@@ -356,11 +365,9 @@ export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogVie
               size === "sm" ? "text-xs leading-5" : "text-[0.8125rem] leading-5",
             )}
             {...handlers}
-            onFocus={(event: FocusEvent<HTMLElement>) =>
-              setFocused(
-                event.target.closest<HTMLElement>("[data-log-id]")?.dataset["logId"] ?? null,
-              )
-            }
+            onFocus={(event: FocusEvent<HTMLElement>) => {
+              if (event.target === event.currentTarget) setFocused(null);
+            }}
             onBlur={(event) => {
               if (!event.currentTarget.contains(event.relatedTarget)) setFocused(null);
             }}
@@ -374,10 +381,11 @@ export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogVie
                 {rows.items.map((row) => {
                   const entry = shown[row.index] as LogEntry;
                   return (
+                    // biome-ignore lint/a11y/noStaticElementInteractions: it only hears which line has the focus
                     <div
                       key={row.key}
                       ref={row.measure}
-                      data-log-id={entry.id}
+                      onFocus={() => setFocused(entry.id)}
                       style={row.gap ? { marginTop: row.gap } : undefined}
                       className="flow-root"
                     >
@@ -431,7 +439,7 @@ export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogVie
         </LogViewerContext.Provider>
       ),
     },
-    ref as ForwardedRef<HTMLElement>,
+    rootRef,
     { "data-size": size, "data-surface": surface, "data-follow": follow ? "" : undefined },
   );
 });

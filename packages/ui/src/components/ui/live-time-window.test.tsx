@@ -1,7 +1,8 @@
 import { act, fireEvent, render, renderHook, screen } from "@testing-library/react";
 import { createRef } from "react";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { passTime } from "../../../test/pass-time.js";
 import { LiveTimeWindow, type TimeWindow, useTimeWindow } from "./live-time-window.js";
@@ -188,4 +189,38 @@ describe("LiveTimeWindow", () => {
     await screen.findByRole("textbox");
     await expectNoA11yViolations(document.body);
   });
+});
+
+it("hydrates for a German reader without a difference", async () => {
+  const page = (
+    <LiveTimeWindow
+      defaultValue={{
+        from: Date.parse("2026-12-24T10:00:00Z"),
+        to: Date.parse("2026-12-24T11:00:00Z"),
+      }}
+    />
+  );
+  const container = document.createElement("div");
+  container.innerHTML = renderToString(page);
+  document.body.append(container);
+  onTestFinished(() => container.remove());
+  // A call with no locale formats in German, as a visitor's browser might.
+  for (const name of ["NumberFormat", "DateTimeFormat"] as const) {
+    const Original = Intl[name] as unknown as new (l?: Intl.LocalesArgument, o?: object) => object;
+    class German extends Original {
+      constructor(locales?: Intl.LocalesArgument, options?: object) {
+        super(locales ?? "de-DE", options);
+      }
+    }
+    vi.spyOn(Intl, name).mockImplementation(German as never);
+  }
+  const onRecoverableError = vi.fn();
+  const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+  const root = await act(async () => hydrateRoot(container, page, { onRecoverableError }));
+  await act(async () => {});
+  expect(onRecoverableError).not.toHaveBeenCalled();
+  expect(consoleError).not.toHaveBeenCalled();
+  expect(container).toHaveTextContent("Dez");
+  await act(async () => root.unmount());
+  vi.restoreAllMocks();
 });

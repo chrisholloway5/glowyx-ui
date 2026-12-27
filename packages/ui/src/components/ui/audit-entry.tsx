@@ -13,7 +13,9 @@ import {
   useState,
 } from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
+import { useDateSettings } from "../../hooks/use-date-settings.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { written } from "../../lib/audit-entry-raw.js";
 import { buttonVariants } from "../../lib/button-variants.js";
 import { safeUrl } from "../../lib/safe-url.js";
 import { Button } from "./button.js";
@@ -165,7 +167,7 @@ export type AuditEntryProps = AuditEntryOwnProps &
 function timeOf(at: AuditEntryData["at"], locale: Intl.LocalesArgument, timeZone: string) {
   const date = new Date(at);
   if (Number.isNaN(date.getTime())) return { iso: undefined, text: String(at) };
-  const text = date.toLocaleString(locale as string | undefined, {
+  const text = new Intl.DateTimeFormat(locale, {
     timeZone,
     year: "numeric",
     month: "short",
@@ -174,31 +176,8 @@ function timeOf(at: AuditEntryData["at"], locale: Intl.LocalesArgument, timeZone
     minute: "2-digit",
     second: "2-digit",
     timeZoneName: "short",
-  });
+  }).format(date);
   return { iso: date.toISOString(), text };
-}
-
-/** The record as text. A circle or a huge number must not stop the copy. */
-function written(raw: unknown): string {
-  const seen = new WeakSet<object>();
-  try {
-    return (
-      JSON.stringify(
-        raw,
-        (_, value: unknown) => {
-          if (typeof value === "bigint") return value.toString();
-          if (value !== null && typeof value === "object") {
-            if (seen.has(value)) return "[circle]";
-            seen.add(value);
-          }
-          return value;
-        },
-        2,
-      ) ?? String(raw)
-    );
-  } catch {
-    return String(raw);
-  }
 }
 
 /** Addresses and ids: every sign as wide as the next, read in their own direction, broken where needed. */
@@ -287,7 +266,7 @@ export const AuditEntry = forwardRef<HTMLElement, AuditEntryProps>(function Audi
     next,
     variant = "full",
     headingLevel = 3,
-    locale,
+    locale: ownLocale,
     timeZone = "UTC",
     labels: own,
     ...props
@@ -300,6 +279,7 @@ export const AuditEntry = forwardRef<HTMLElement, AuditEntryProps>(function Audi
   const { announce, region } = useAnnounce({ delay: 100 });
   const Heading = `h${headingLevel}` as const;
   const { actor, subject, place, client, changes = [], result = "done", raw } = entry;
+  const { locale } = useDateSettings({ locale: ownLocale });
   const time = timeOf(entry.at, locale, timeZone);
   const full = variant === "full";
   const subjectLink = safeUrl(subject?.href);

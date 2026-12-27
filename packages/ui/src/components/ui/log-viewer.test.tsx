@@ -1,7 +1,8 @@
 import { act, fireEvent, render, renderHook, screen } from "@testing-library/react";
 import { createRef, Profiler } from "react";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { passTime } from "../../../test/pass-time.js";
 import { type LogEntry, parseLogLine, useLogBuffer } from "../../lib/log-viewer-data.js";
@@ -156,10 +157,10 @@ describe("LogViewer", () => {
     expect(hits()).toBe("1 of 4");
     fireEvent.keyDown(field, { key: "Enter", shiftKey: true });
     expect(hits()).toBe("4 of 4");
-    expect(document.querySelector("mark[data-current]")?.closest("[data-log-id]")).toHaveAttribute(
-      "data-log-id",
-      "2",
-    );
+    // The last of the four stands in the second line.
+    expect(
+      document.querySelector("mark[data-current]")?.closest("[data-slot=log-viewer-line]"),
+    ).toHaveTextContent("disk almost full");
     fireEvent.change(field, { target: { value: "nothing like it" } });
     expect(hits()).toBe("No hits");
   });
@@ -298,6 +299,21 @@ describe("LogViewer", () => {
     expect(screen.getByText("of 2")).toBeInTheDocument();
   });
 
+  it("keeps the focus in the box when the focused line or button goes", () => {
+    const detail = () => "more";
+    const { rerender } = render(
+      <LogViewer label="Server" lines={three} renderDetail={detail} onLoadOlder={() => {}} />,
+    );
+    const press = screen.getAllByRole("button", { name: "Details" })[0] as HTMLElement;
+    act(() => press.focus());
+    rerender(<LogViewer label="Server" lines={three.slice(1)} renderDetail={detail} />);
+    expect(box()).toHaveFocus();
+    // Somewhere else it stays where it is.
+    act(() => box().blur());
+    rerender(<LogViewer label="Server" lines={three.slice(2)} renderDetail={detail} />);
+    expect(document.body).toHaveFocus();
+  });
+
   it("merges className last and forwards ref", () => {
     const ref = createRef<never>();
     const { container } = render(
@@ -319,4 +335,31 @@ describe("LogViewer", () => {
     );
     await expectNoA11yViolations(document.body);
   });
+});
+
+it("hydrates for a German reader without a difference", async () => {
+  const page = <LogViewer label="Server" lines={["one\ntwo\nthree"]} dropped={1204} />;
+  const container = document.createElement("div");
+  container.innerHTML = renderToString(page);
+  document.body.append(container);
+  onTestFinished(() => container.remove());
+  // A call with no locale formats in German, as a visitor's browser might.
+  for (const name of ["NumberFormat", "DateTimeFormat"] as const) {
+    const Original = Intl[name] as unknown as new (l?: Intl.LocalesArgument, o?: object) => object;
+    class German extends Original {
+      constructor(locales?: Intl.LocalesArgument, options?: object) {
+        super(locales ?? "de-DE", options);
+      }
+    }
+    vi.spyOn(Intl, name).mockImplementation(German as never);
+  }
+  const onRecoverableError = vi.fn();
+  const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+  const root = await act(async () => hydrateRoot(container, page, { onRecoverableError }));
+  await act(async () => {});
+  expect(onRecoverableError).not.toHaveBeenCalled();
+  expect(consoleError).not.toHaveBeenCalled();
+  expect(container).toHaveTextContent("1.204");
+  await act(async () => root.unmount());
+  vi.restoreAllMocks();
 });

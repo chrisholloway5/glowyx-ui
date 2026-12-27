@@ -6,6 +6,7 @@ import { type ForwardedRef, forwardRef, useEffect, useId, useState } from "react
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useAsyncAction } from "../../hooks/use-async-action.js";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
+import { useDateSettings } from "../../hooks/use-date-settings.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { Button } from "./button.js";
 import {
@@ -257,8 +258,8 @@ export const ErrorDetails = forwardRef<HTMLElement, ErrorDetailsProps>(function 
     defaultOpen = false,
     onOpenChange,
     size = "md",
-    locale,
-    timeZone,
+    locale: ownLocale,
+    timeZone: ownZone,
     labels: own,
     ...props
   },
@@ -272,6 +273,7 @@ export const ErrorDetails = forwardRef<HTMLElement, ErrorDetailsProps>(function 
     onValueChange: onOpenChange,
     name: "open",
   });
+  const { locale, timeZone } = useDateSettings({ locale: ownLocale, timeZone: ownZone });
   const report = () => errorReport({ error, code, at, facts, hide, locale, timeZone, labels });
   // Written only when it is shown: a long trace takes a moment to go through.
   const shown = open ? report() : "";

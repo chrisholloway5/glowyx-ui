@@ -6,6 +6,7 @@ import { type ForwardedRef, forwardRef, useCallback, useEffect, useRef, useState
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useAsyncAction } from "../../hooks/use-async-action.js";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
+import { useDateSettings } from "../../hooks/use-date-settings.js";
 import { useNow } from "../../hooks/use-now.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { formatRelativeTime, nextRelativeChange } from "../../lib/relative-format.js";
@@ -121,7 +122,7 @@ export const RefreshControl = forwardRef<HTMLElement, RefreshControlProps>(funct
     size = "md",
     variant = "outline",
     disabled = false,
-    locale,
+    locale: ownLocale,
     now: serverNow,
     labels: own,
     ...props
@@ -194,6 +195,7 @@ export const RefreshControl = forwardRef<HTMLElement, RefreshControlProps>(funct
     },
     [came, stale, again],
   );
+  const { locale } = useDateSettings({ locale: ownLocale });
   const now = useNow({ every: rhythm, now: serverNow });
 
   const relative = (moment: number, unitStyle: "long" | "short") =>
