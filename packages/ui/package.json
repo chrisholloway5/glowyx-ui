@@ -1,6 +1,6 @@
 {
   "name": "glowyx-ui",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "description": "Free React UI component library: accessible components, charts, animated effects, icons and hooks, with or without Tailwind CSS. Install the package or copy the source with the shadcn CLI.",
   "license": "MIT",
   "type": "module",

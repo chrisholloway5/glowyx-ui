@@ -14,7 +14,7 @@
     "@fontsource-variable/instrument-sans": "^5.3.1",
     "@fontsource/instrument-serif": "^5.3.1",
     "cn": "^0.5.2",
-    "glowyx-ui": "^0.2.2",
+    "glowyx-ui": "^0.3.0",
     "lucide-react": "^1.95.0",
     "next": "^16.5.3",
     "react": "^19.3.1",
