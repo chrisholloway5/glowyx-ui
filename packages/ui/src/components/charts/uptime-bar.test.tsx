@@ -1,10 +1,140 @@
-import { describe, it } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
+import { createRef } from "react";
+import { renderToString } from "react-dom/server";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { UptimeBar, type UptimeBarItem, type UptimeBarProps } from "./uptime-bar.js";
+
+const days = (n: number): UptimeBarItem[] =>
+  Array.from({ length: n }, (_, i) => ({ id: `d${i}`, label: `Day ${i + 1}`, status: "up" }));
+const some: UptimeBarItem[] = [
+  { id: "a", label: "12 December", status: "up" },
+  { id: "b", label: "13 December", status: "down", value: 5 },
+  { id: "c", label: "14 December", status: "degraded", value: 130, note: "slow uploads" },
+];
+const bar = (props: Partial<UptimeBarProps> = {}) => (
+  <UptimeBar label="Uploads" items={some} locale="en-US" {...props} />
+);
+const all = (slot: string) =>
+  Array.from(document.querySelectorAll<HTMLElement>(`[data-slot=uptime-bar-${slot}]`));
+const slider = () => screen.getByRole("slider", { name: "Uploads" });
+
+/** The width that the plot says it has: jsdom lays nothing out. */
+const wide = (width: number) =>
+  vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(width);
+afterEach(() => vi.restoreAllMocks());
 
 describe("UptimeBar", () => {
-  it.todo("days hidden by a narrow box are not reachable by keys");
-  it.todo("label and number of bars agree at three widths");
-  it.todo("each state has its own shape");
-  it.todo("says day, status, time and note");
-  it.todo("one listener, however many bars");
-  it.todo("empty and loading keep a height");
+  it.each([
+    [300, 30],
+    [500, 60],
+    [900, 90],
+  ])("at %ipx the keys reach the newest %i bars and no hidden one", (width, count) => {
+    wide(width);
+    render(bar({ items: days(100) }));
+    expect(slider()).toHaveAttribute("max", String(count - 1));
+    fireEvent.focus(slider());
+    fireEvent.change(slider(), { target: { value: "0" } });
+    expect(slider()).toHaveAttribute("aria-valuetext", `Day ${101 - count}: Up`);
+  });
+
+  it("hides the oldest bars by container query, and says as many days at the start", () => {
+    render(bar({ items: days(100) }));
+    const bars = all("bar");
+    expect(bars).toHaveLength(90);
+    const shown = (hidden: string) => bars.filter((b) => !b.className.includes(hidden)).length;
+    expect(bars.filter((b) => !/@max-(md|2xl):hidden/.test(b.className))).toHaveLength(30);
+    expect(shown("@max-2xl:hidden")).toBe(60);
+    expect(all("start-sm")[0]).toHaveTextContent("30 days ago");
+    expect(all("start-md")[0]).toHaveTextContent("60 days ago");
+    expect(all("start-lg")[0]).toHaveTextContent("90 days ago");
+  });
+
+  it("says no more days than there are", () => {
+    render(bar());
+    expect(all("start-sm")[0]).toHaveTextContent("3 days ago");
+  });
+
+  it("gives each state its own shape, and leaves none hollow", () => {
+    const states = ["up", "degraded", "down", "maintenance", "none"] as const;
+    render(bar({ items: states.map((status) => ({ id: status, label: status, status })) }));
+    const shape = (b: HTMLElement) =>
+      Array.from(b.children, (part) =>
+        part.className.replace(/(^| )(forced-colors:)?bg-\S+/g, ""),
+      ).join("|");
+    expect(new Set(all("bar").map(shape)).size).toBe(5);
+    const none = all("bar")[4]?.firstElementChild;
+    expect(none?.className).toContain("border");
+    expect(none?.className).not.toMatch(/bg-/);
+    expect(all("bar")[0]?.className).not.toContain("min-w-[3px]");
+    expect(all("bar")[2]?.className).toContain("min-w-[3px]");
+  });
+
+  it("says day, status, time and note", () => {
+    render(bar());
+    expect(slider()).toHaveAttribute(
+      "aria-valuetext",
+      "14 December: Degraded, 2 hours 10 minutes, slow uploads",
+    );
+    expect(screen.getByRole("figure", { name: "Uploads" })).toHaveAccessibleDescription(
+      "3 in all: 1 Up, 1 Degraded, 1 Down.",
+    );
+    expect(screen.getByRole("table")).toHaveTextContent("13 DecemberDown5 minutes");
+  });
+
+  it("takes words and a format of your own", () => {
+    render(
+      bar({
+        format: { style: "unit", unit: "millisecond" },
+        statusLabels: { degraded: "Slow" },
+        endLabel: "Now",
+        uptimeText: "99.9 % uptime",
+      }),
+    );
+    expect(slider()).toHaveAttribute("aria-valuetext", "14 December: Slow, 130 ms, slow uploads");
+    expect(all("uptime")[0]).toHaveTextContent("99.9 % uptime");
+    expect(all("end-label")[0]).toHaveTextContent("Now");
+  });
+
+  it("picks a bar with Enter and with the button, and lets go of it", async () => {
+    const user = userEvent.setup();
+    const change = vi.fn();
+    render(bar({ onValueChange: change }));
+    await user.tab();
+    await user.keyboard("{Enter}");
+    expect(change).toHaveBeenLastCalledWith("c");
+    await user.click(screen.getByRole("button", { name: "Deselect 14 December" }));
+    expect(change).toHaveBeenLastCalledWith(null);
+  });
+
+  it("hangs no listener on a bar, however many there are", () => {
+    const add = vi.spyOn(EventTarget.prototype, "addEventListener");
+    const { unmount } = render(bar({ items: days(90) }));
+    const onBars = () =>
+      add.mock.contexts.filter((on) => (on as HTMLElement).dataset?.slot === "uptime-bar-bar");
+    expect(onBars()).toHaveLength(0);
+    unmount();
+  });
+
+  it("is empty or loading in a box that keeps a height", () => {
+    const { rerender } = render(bar({ items: [] }));
+    expect(screen.queryByRole("slider")).toBeNull();
+    expect(screen.getByText("No data")).toHaveClass("min-h-16");
+    rerender(bar({ items: [], loading: true }));
+    expect(screen.getByRole("figure")).toHaveAttribute("aria-busy", "true");
+  });
+
+  it("merges className last, forwards ref, and renders on a server", () => {
+    const ref = createRef<HTMLElement>();
+    const { container } = render(bar({ ref, className: "opacity-50" } as never));
+    expect(ref.current).toBe(container.firstElementChild);
+    expect(container.firstElementChild).toHaveClass("opacity-50");
+    expect(renderToString(bar())).toContain("uptime-bar");
+  });
+
+  it("has no axe violations", async () => {
+    render(bar({ onValueChange: () => {}, uptimeText: "99.9 % uptime" }));
+    await expectNoA11yViolations(document.body);
+  });
 });

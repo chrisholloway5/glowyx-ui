@@ -1,0 +1,334 @@
+"use client";
+
+import { cn } from "cn";
+import { type ForwardedRef, forwardRef, useRef, useState } from "react";
+import { useOwnState } from "../../hooks/chart-context.js";
+import { useChartCursor } from "../../hooks/use-chart-cursor.js";
+import { useElementSize } from "../../hooks/use-element-size.js";
+import { useFormatLocale } from "../../hooks/use-format-locale.js";
+import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
+import type { PartProps } from "../../hooks/use-part.js";
+import { round } from "../../lib/chart-utils.js";
+import { ChartFigure, ChartFigurePlot, type ChartFigureProps } from "./chart-figure.js";
+import { ChartTooltip } from "./chart-tooltip.js";
+import { MarkAction } from "./mark-action.js";
+
+export type UptimeStatus = "up" | "degraded" | "down" | "maintenance" | "none";
+
+export interface UptimeBarItem {
+  id: string;
+  /** What the bar stands for, such as "14 December". */
+  label: string;
+  status: UptimeStatus;
+  /** How long it was not well, in minutes unless `format` says otherwise. */
+  value?: number | null | undefined;
+  note?: string | undefined;
+}
+
+export interface UptimeBarLabels {
+  time: string;
+  status: string;
+  value: string;
+  note: string;
+  hint: string;
+  select: (name: string) => string;
+  deselect: (name: string) => string;
+  start: (count: number) => string;
+  summary: (total: number, parts: string) => string;
+}
+
+export interface UptimeBarOwnProps extends Omit<ChartFigureProps, "animate"> {
+  /** Oldest first. */
+  items: readonly UptimeBarItem[];
+  /** The words for the states. Default "Up", "Degraded", "Down", "Maintenance" and "No data". */
+  statusLabels?: Partial<Record<UptimeStatus, string>> | undefined;
+  /** How many bars a narrow, a middle and a wide strip show. Default 30, 60 and 90. */
+  visible?: { sm: number; md: number; lg: number } | undefined;
+  /** What stands at the start for each of those widths. Default "30 days ago" and so on. */
+  startLabels?: { sm: string; md: string; lg: string } | undefined;
+  /** Default "Today". */
+  endLabel?: string | undefined;
+  /** A share that you worked out, such as "99.98 % uptime". Default none. */
+  uptimeText?: string | undefined;
+  /** How strong the colours are. Default "soft". */
+  variant?: "soft" | "solid" | undefined;
+  /** The picked bar, by its id. With it or `onValueChange` bars can be picked. */
+  value?: string | null | undefined;
+  /** Default none. */
+  defaultValue?: string | null | undefined;
+  onValueChange?: ((value: string | null) => void) | undefined;
+  /** The other words. Default English. */
+  labels?: Partial<UptimeBarLabels> | undefined;
+}
+
+export type UptimeBarProps = UptimeBarOwnProps &
+  Omit<PartProps<"figure">, "children" | "defaultValue">;
+
+const slot = "uptime-bar";
+const heights = { sm: "h-6", md: "h-8", lg: "h-12" } as const;
+const statuses: Record<UptimeStatus, string> = {
+  up: "Up",
+  degraded: "Degraded",
+  down: "Down",
+  maintenance: "Maintenance",
+  none: "No data",
+};
+const words: UptimeBarLabels = {
+  time: "Time",
+  status: "Status",
+  value: "Time affected",
+  note: "Note",
+  hint: "Point at a bar to select it",
+  select: (name) => `Select ${name}`,
+  deselect: (name) => `Deselect ${name}`,
+  start: (count) => `${count} days ago`,
+  summary: (total, parts) => `${total} in all: ${parts}.`,
+};
+
+const fill =
+  "absolute inset-x-0 rounded-xs [print-color-adjust:exact] forced-colors:bg-[CanvasText]";
+const colours = {
+  soft: {
+    up: "bg-success/70",
+    degraded: "bg-warning/80",
+    down: "bg-destructive/75",
+    maintenance: "bg-info/70",
+  },
+  solid: {
+    up: "bg-success",
+    degraded: "bg-warning",
+    down: "bg-destructive",
+    maintenance: "bg-info",
+  },
+} as const;
+
+/** Where the pieces of a state stand, so that the states differ by shape and not by colour alone. */
+const shapes: Record<Exclude<UptimeStatus, "none">, readonly string[]> = {
+  up: ["inset-y-0"],
+  degraded: ["bottom-0 h-2/3 [clip-path:polygon(0_0,20%_0,50%_35%,80%_0,100%_0,100%_100%,0_100%)]"],
+  down: ["top-0 h-[38%]", "bottom-0 h-[38%]"],
+  maintenance: ["top-0 h-[18%]", "top-[27%] h-[18%]", "top-[55%] h-[18%]", "bottom-0 h-[18%]"],
+};
+
+/** Hours and minutes in words, for a number of minutes. */
+function duration(minutes: number, locale: Intl.LocalesArgument) {
+  const unit = (n: number, unit: "hour" | "minute") =>
+    new Intl.NumberFormat(locale, { style: "unit", unit, unitDisplay: "long" }).format(n);
+  const hours = Math.floor(minutes / 60);
+  const rest = Math.round((minutes % 60) * 10) / 10;
+  return [hours ? unit(hours, "hour") : "", rest || !hours ? unit(rest, "minute") : ""]
+    .filter(Boolean)
+    .join(" ");
+}
+
+/** A thin strip of days or checks that shows when a service was up, slow or down. */
+export const UptimeBar = forwardRef<HTMLElement, UptimeBarProps>(function UptimeBar(
+  {
+    items,
+    statusLabels,
+    visible = { sm: 30, md: 60, lg: 90 },
+    startLabels,
+    endLabel = "Today",
+    uptimeText,
+    variant = "soft",
+    value,
+    defaultValue = null,
+    onValueChange,
+    labels: givenLabels,
+    size = "md",
+    format,
+    locale: given,
+    indexLabel,
+    noValueLabel = "No data",
+    ...props
+  },
+  ref: ForwardedRef<HTMLElement>,
+) {
+  const locale = useFormatLocale(given);
+  const labels = { ...words, ...givenLabels };
+  const states = { ...statuses, none: noValueLabel, ...statusLabels };
+  const bars = items.slice(-visible.lg);
+
+  const plotRef = useRef<HTMLDivElement>(null);
+  const width = useElementSize(plotRef)?.width;
+  const [rtl, setRtl] = useState(false);
+  const [rem, setRem] = useState(16);
+  useIsomorphicLayoutEffect(() => {
+    const plot = plotRef.current;
+    if (!plot) return;
+    setRtl(getComputedStyle(plot).direction === "rtl");
+    setRem(Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16);
+  }, [width]);
+  // The same widths as the classes that hide the bars: 28rem and 42rem.
+  const count = !width
+    ? visible.lg
+    : width < 28 * rem
+      ? visible.sm
+      : width < 42 * rem
+        ? visible.md
+        : visible.lg;
+  const reach = bars.slice(-count);
+
+  const amount = (n: number | null | undefined) =>
+    typeof n !== "number" || !Number.isFinite(n)
+      ? undefined
+      : format
+        ? new Intl.NumberFormat(locale, format).format(n)
+        : duration(n, locale);
+  const textOf = (item: UptimeBarItem) =>
+    `${item.label}: ${[states[item.status], amount(item.value), item.note].filter(Boolean).join(", ")}`;
+
+  const [picked, setPicked] = useOwnState(value, defaultValue, onValueChange);
+  const canPick = value !== undefined || onValueChange !== undefined;
+  const pick = (id: string) => setPicked(id === picked ? null : id);
+
+  const cursor = useChartCursor({
+    items: reach.map((item) => item.id),
+    plotRef,
+    locate: ({ x, width }) => {
+      const share = rtl ? 1 - x / width : x / width;
+      return Math.min(reach.length - 1, Math.max(0, Math.floor(share * reach.length)));
+    },
+    textAt: (i) => {
+      const item = reach[i];
+      return item ? textOf(item) : "";
+    },
+    onPick: canPick ? (i) => pick(reach[i]?.id ?? "") : undefined,
+  });
+  const active = cursor.active === null ? undefined : reach[cursor.active];
+  const last = cursor.index === null ? undefined : reach[cursor.index];
+
+  const found = (Object.keys(statuses) as UptimeStatus[]).flatMap((status) => {
+    const n = bars.filter((item) => item.status === status).length;
+    return n ? [`${n} ${states[status]}`] : [];
+  });
+  const starts = startLabels ?? {
+    sm: labels.start(Math.min(visible.sm, bars.length)),
+    md: labels.start(Math.min(visible.md, bars.length)),
+    lg: labels.start(bars.length),
+  };
+  const at = cursor.active === null ? 0 : ((cursor.active + 0.5) / reach.length) * 100;
+
+  return (
+    <ChartFigure
+      {...props}
+      ref={ref}
+      slot={slot}
+      empty={bars.length === 0}
+      summaryText={labels.summary(
+        bars.length,
+        new Intl.ListFormat(locale, { type: "unit" }).format(found),
+      )}
+      table={{
+        head: [indexLabel ?? labels.time, labels.status, labels.value, labels.note],
+        rows: bars.map((item) => ({
+          header: item.label,
+          cells: [states[item.status], amount(item.value) ?? "", item.note ?? ""],
+        })),
+      }}
+    >
+      <div data-slot={`${slot}-strip`} className={cn("flex shrink-0 flex-col", heights[size])}>
+        <ChartFigurePlot
+          slot={slot}
+          label={props.label}
+          // The newest is at the end, so the arrows go the way of the page.
+          cursor={{
+            plot: cursor.plot,
+            input: { ...cursor.input, dir: rtl ? ("rtl" as "ltr") : "ltr" },
+          }}
+          plotRef={plotRef}
+        >
+          <div
+            data-slot={`${slot}-bars`}
+            aria-hidden="true"
+            className="absolute inset-0 flex justify-end gap-0.5"
+          >
+            {bars.map((item, i) => {
+              const age = bars.length - 1 - i;
+              return (
+                <span
+                  key={item.id}
+                  data-slot={`${slot}-bar`}
+                  data-status={item.status}
+                  data-active={active === item ? "" : undefined}
+                  data-picked={picked === item.id ? "" : undefined}
+                  className={cn(
+                    "pointer-events-none relative min-w-px flex-1 data-active:bg-foreground/15 data-active:ring-1 data-active:ring-foreground data-picked:ring-2 data-picked:ring-foreground",
+                    item.status !== "up" && item.status !== "none" && "min-w-[3px]",
+                    age >= visible.md ? "@max-2xl:hidden" : age >= visible.sm && "@max-md:hidden",
+                  )}
+                >
+                  {item.status === "none" ? (
+                    <span
+                      data-slot={`${slot}-part`}
+                      className="absolute inset-0 rounded-xs border border-muted-foreground/60 forced-colors:border-[CanvasText]"
+                    />
+                  ) : (
+                    shapes[item.status].map((shape) => (
+                      <span
+                        key={shape}
+                        data-slot={`${slot}-part`}
+                        className={cn(fill, shape, colours[variant][item.status as "up"])}
+                      />
+                    ))
+                  )}
+                </span>
+              );
+            })}
+          </div>
+          {active ? (
+            <ChartTooltip
+              x={round(rtl ? 100 - at : at)}
+              y={0}
+              title={active.label}
+              rows={[
+                { label: labels.status, value: states[active.status], note: amount(active.value) },
+              ]}
+            />
+          ) : null}
+        </ChartFigurePlot>
+      </div>
+      <div
+        data-slot={`${slot}-ends`}
+        className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-3 text-muted-foreground"
+      >
+        <span
+          data-slot={`${slot}-start`}
+          className="min-w-0 wrap-anywhere"
+          suppressHydrationWarning
+        >
+          <span data-slot={`${slot}-start-sm`} className="@md:hidden">
+            {starts.sm}
+          </span>
+          <span data-slot={`${slot}-start-md`} className="@max-md:hidden @2xl:hidden">
+            {starts.md}
+          </span>
+          <span data-slot={`${slot}-start-lg`} className="@max-2xl:hidden">
+            {starts.lg}
+          </span>
+        </span>
+        {uptimeText ? (
+          <bdi
+            data-slot={`${slot}-uptime`}
+            className="min-w-0 wrap-anywhere font-medium text-foreground"
+          >
+            {uptimeText}
+          </bdi>
+        ) : null}
+        <span data-slot={`${slot}-end-label`} className="min-w-0 wrap-anywhere">
+          {endLabel}
+        </span>
+      </div>
+      {canPick ? (
+        <MarkAction
+          slot={`${slot}-action`}
+          text={last ? textOf(last) : labels.hint}
+          actionLabel={
+            last ? (last.id === picked ? labels.deselect : labels.select)(last.label) : undefined
+          }
+          onAction={last ? () => pick(last.id) : undefined}
+        />
+      ) : null}
+    </ChartFigure>
+  );
+});
