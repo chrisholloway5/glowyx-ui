@@ -54,6 +54,10 @@ export async function answerProblems(
     const text = await response.text();
     if (response.status !== status) problems.push(`${path} answers ${response.status}`);
     else if (!text.includes(holds)) problems.push(`${path} has no ${holds}`);
+    // Another site could lay its own buttons over ours, and catch the clicks.
+    else if (!response.headers.get("content-security-policy")?.includes("frame-ancestors")) {
+      problems.push(`${path} may stand in a frame of another site`);
+    }
   }
   return problems;
 }
