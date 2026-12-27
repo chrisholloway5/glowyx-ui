@@ -3,7 +3,7 @@ import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { UptimeBar, type UptimeBarItem, type UptimeBarProps } from "./uptime-bar.js";
 
@@ -155,6 +155,30 @@ describe("UptimeBar", () => {
     expect(container).toHaveTextContent("2 Stunden");
     vi.restoreAllMocks();
     container.remove();
+  });
+
+  it("says nothing of a browser that writes numbers in other words than the server", async () => {
+    const container = document.body.appendChild(document.createElement("div"));
+    onTestFinished(() => container.remove());
+    const chart = <UptimeBar label="Uploads" items={some} locale="en-US" />;
+    container.innerHTML = renderToString(chart);
+    const Numbers = Intl.NumberFormat;
+    // As if its language data were of another version: other words for the same locale.
+    vi.spyOn(Intl, "NumberFormat").mockImplementation(
+      class extends Numbers {
+        constructor(_: Intl.LocalesArgument, options?: Intl.NumberFormatOptions) {
+          super("ar-EG", options);
+        }
+      },
+    );
+    onTestFinished(() => void vi.restoreAllMocks());
+    const complaint = vi.fn();
+    vi.spyOn(console, "error").mockImplementation(complaint);
+    await act(async () => {
+      // React 19 tells of a text that differs here, not in the console.
+      hydrateRoot(container, chart, { onRecoverableError: complaint });
+    });
+    expect(complaint).not.toHaveBeenCalled();
   });
 
   it("writes whole hours and no time without a number", () => {

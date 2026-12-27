@@ -313,19 +313,19 @@ export const UptimeBar = forwardRef<HTMLElement, UptimeBarProps>(function Uptime
         data-slot={`${slot}-ends`}
         className="flex min-w-0 flex-wrap items-baseline gap-x-3 text-muted-foreground"
       >
-        <span
-          data-slot={`${slot}-start`}
-          className="min-w-0 flex-1 wrap-anywhere"
-          suppressHydrationWarning
-        >
+        <span data-slot={`${slot}-start`} className="min-w-0 flex-1 wrap-anywhere">
           {/* Each in a bdi, or a page from the right begins with "days ago" and ends with the number. */}
-          <bdi data-slot={`${slot}-start-sm`} className="@md:hidden">
+          <bdi data-slot={`${slot}-start-sm`} className="@md:hidden" suppressHydrationWarning>
             {starts.sm}
           </bdi>
-          <bdi data-slot={`${slot}-start-md`} className="@max-md:hidden @2xl:hidden">
+          <bdi
+            data-slot={`${slot}-start-md`}
+            className="@max-md:hidden @2xl:hidden"
+            suppressHydrationWarning
+          >
             {starts.md}
           </bdi>
-          <bdi data-slot={`${slot}-start-lg`} className="@max-2xl:hidden">
+          <bdi data-slot={`${slot}-start-lg`} className="@max-2xl:hidden" suppressHydrationWarning>
             {starts.lg}
           </bdi>
         </span>
