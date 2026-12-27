@@ -3,7 +3,8 @@ import { fixture } from "../support.js";
 
 const open = fixture("../items/use-play-in-view.fixture", "body{margin:0}");
 
-const paused = (page: Page) => page.locator("video").evaluate((video) => video.paused);
+const paused = (page: Page) =>
+  page.locator("video").evaluate((video: HTMLVideoElement) => video.paused);
 const scroll = (page: Page, top: number) => page.evaluate((top) => scrollTo(0, top), top);
 const resting = (page: Page) => page.getByRole("status");
 
@@ -30,14 +31,14 @@ test("a pause of the browser's own controls holds, and so does a play", async ({
   await scroll(page, 1400);
   await expect.poll(() => paused(page)).toBe(false);
   // As the controls do it: the page hears of it only through the event.
-  await page.locator("video").evaluate((video) => video.pause());
+  await page.locator("video").evaluate((video: HTMLVideoElement) => video.pause());
   await expect(resting(page)).toHaveText("person");
   await scroll(page, 0);
   await page.waitForTimeout(100);
   await scroll(page, 1400);
   await page.waitForTimeout(200);
   expect(await paused(page)).toBe(true);
-  await page.locator("video").evaluate((video) => video.play());
+  await page.locator("video").evaluate((video: HTMLVideoElement) => video.play());
   await scroll(page, 0);
   await expect.poll(() => paused(page)).toBe(true);
   await scroll(page, 1400);
