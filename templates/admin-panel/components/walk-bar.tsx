@@ -17,7 +17,7 @@ import { getPiles } from "@/lib/server";
 import { useAnswer } from "@/lib/use-answer";
 import { FIRST, listOfView, type Walk } from "@/lib/walk";
 import { LinkButton } from "./link-button";
-import { numberText } from "./money";
+import { countText, numberText } from "./money";
 
 /** The next one after this order that nobody has dealt with. */
 export function nextOf({ ids, done }: Walk, from: string): string | undefined {
@@ -69,7 +69,7 @@ export function WalkBar({
         <p className="min-w-0 flex-1 truncate text-muted-foreground text-sm tabular-nums">
           {walk &&
             (at < 0
-              ? `Not among its ${numberText(count)} orders`
+              ? `Not among its ${countText(count, "order")}`
               : id === null
                 ? "The end"
                 : `${numberText(at + 1)} of ${numberText(count)}`)}

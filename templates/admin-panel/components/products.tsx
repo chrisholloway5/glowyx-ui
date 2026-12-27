@@ -35,7 +35,7 @@ import { useSearchText } from "@/lib/use-search-text";
 import { useSettings } from "@/lib/use-settings";
 import { LateActiveFilters, LateExport, LateFilters } from "./late-tools";
 import { LinkButton } from "./link-button";
-import { Money, moneyText, numberText } from "./money";
+import { countText, Money, moneyText, numberText } from "./money";
 import { gutter, PageTop } from "./page-top";
 import { RecordsTable } from "./records-table";
 
@@ -127,7 +127,7 @@ function ProductsAt({
               >
                 {stock === "out"
                   ? stocks.out.label
-                  : `${stocks.low.label}${lasts === null ? "" : `, for ${lasts} days`}`}
+                  : `${stocks.low.label}${lasts === null ? "" : `, for ${countText(lasts, "day")}`}`}
               </span>
             )}
             <InlineEdit
@@ -166,9 +166,7 @@ function ProductsAt({
         line={false}
         title={pages.products.title}
         about={
-          <span aria-live="polite">
-            {data ? `${numberText(data.rows.length)} products` : "\u00a0"}
-          </span>
+          <span aria-live="polite">{data ? countText(data.rows.length, "product") : "\u00a0"}</span>
         }
       >
         {mayChange && (

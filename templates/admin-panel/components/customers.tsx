@@ -33,7 +33,7 @@ import { useSearchText } from "@/lib/use-search-text";
 import { useSettings } from "@/lib/use-settings";
 import { writeOrders } from "@/lib/walk";
 import { Failure } from "./failure";
-import { Money, moneyText, numberText } from "./money";
+import { countText, Money, moneyText, numberText } from "./money";
 import { DueText, OrderStatus } from "./order-parts";
 import { PageTop } from "./page-top";
 import { More } from "./part";
@@ -135,7 +135,7 @@ function CustomersAt({
               ? "\u00a0"
               : words.length > 0
                 ? `${numberText(rows.length)} of ${numberText(answer.data?.length ?? 0)}`
-                : `${numberText(rows.length)} workshops, shops and clubs`}
+                : countText(rows.length, "customer", "workshops, shops and clubs")}
           </span>
         }
       />
@@ -368,7 +368,7 @@ function CustomerOpen({ id }: { id: string }) {
       <section className={line} aria-labelledby="theirs">
         <h3 id="theirs" className={heading}>
           <span className="flex-1">
-            {numberText(figures.orders)} orders, {moneyText(figures.sales)}
+            {countText(figures.orders, "order")}, {moneyText(figures.sales)}
           </span>
           <More href={all}>All of them</More>
         </h3>

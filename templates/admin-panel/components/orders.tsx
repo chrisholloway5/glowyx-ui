@@ -40,7 +40,7 @@ import { useSearchText } from "@/lib/use-search-text";
 import { useSettings } from "@/lib/use-settings";
 import { endWalks, FIRST, listOf, readOrders, writeOrders } from "@/lib/walk";
 import { LateActiveFilters, LateExport, LateFilters } from "./late-tools";
-import { Money, moneyText, numberText } from "./money";
+import { countText, Money, moneyText, numberText } from "./money";
 import { DueText, OrderStatus } from "./order-parts";
 import { gutter, PageTop } from "./page-top";
 import { OPENS, RecordsTable } from "./records-table";
@@ -200,7 +200,7 @@ function OrdersAt({
         title={pages.orders.title}
         about={
           <span className="tabular-nums" aria-live="polite">
-            {data ? `${numberText(data.count)} orders, ${moneyText(data.sales)}` : "\u00a0"}
+            {data ? `${countText(data.count, "order")}, ${moneyText(data.sales)}` : "\u00a0"}
           </span>
         }
       >

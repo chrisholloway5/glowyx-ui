@@ -96,6 +96,14 @@ test.describe("the list of orders", () => {
     await expect(rows(page)).toHaveCount(50);
   });
 
+  test("counts a single order as one", async ({ page }) => {
+    await open(page, "/orders/");
+    const number = (await rows(page).first().textContent())?.match(/\d{5}/)?.[0] ?? "";
+    expect(number).not.toBe("");
+    await page.getByRole("searchbox", { name: "Search orders" }).fill(number);
+    await expect(about(page)).toHaveText(/^1 order, /);
+  });
+
   test("goes back to the filter before with the browser's button", async ({ page }) => {
     await open(page, "/orders/");
     await expect(rows(page)).toHaveCount(50);
