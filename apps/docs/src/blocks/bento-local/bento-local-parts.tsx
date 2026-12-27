@@ -58,7 +58,8 @@ export function BentoLocalHours({
       </p>
       <OpeningHoursTable
         aria-label={labels.hours}
-        className="text-sm/5 @max-3xs/section:text-xs/5 @max-3xs/section:[&_th]:pe-2"
+        // Large letters on a narrow phone: the hours may break after their dash, or they were cut off.
+        className="text-sm/5 @max-3xs/section:text-xs/5 @max-3xs/section:[&_span]:whitespace-normal @max-3xs/section:[&_th]:pe-2 @min-[64rem]/section:[&_th]:pe-2 @min-[74rem]/section:[&_th]:pe-6"
       />
     </OpeningHours>
   );
