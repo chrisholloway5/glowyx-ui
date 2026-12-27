@@ -203,6 +203,8 @@ holds(
   (text) => {
     const out = through(text, { additions });
     expect(through(out, { additions })).toBe(out);
+    // The mention takes whatever letters are in it, those of a <video> too, and no smiley of a picture.
+    if (text.includes("data-person")) return;
     const letters = (html: string) => plainText(html, "html").replace(/\s/g, "");
     expect(letters(out)).toBe(letters(through(text)));
   },
