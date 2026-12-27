@@ -20,7 +20,7 @@ const rows: readonly Row[] = [
   ["imke", "Imke Brandsholt", "bookkeeping", 3 * DAY],
   ["tobiah", "Tobiah Kestrelman", "guest", 6 * HOUR],
   ["nour", "Nour Abensaleh", "holder", 2 * HOUR],
-  ["friederike", "Friederike Schweinsteiger-Oberländerhausen", "holder", DAY],
+  ["friederike", "Friederike Schwalbensteig-Oberländerhausen", "holder", DAY],
   ["kwesi", "Kwesi Ampadu-Larne", "holder", 5 * HOUR],
   ["maren", "Maren Tollefsby", "holder", 9 * DAY],
   ["li", "Li Fenwright", "holder", null],
