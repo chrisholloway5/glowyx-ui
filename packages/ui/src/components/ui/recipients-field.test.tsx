@@ -293,6 +293,62 @@ describe("RecipientsField", () => {
     }
   });
 
+  it("opens the menu at F2 and the menu key, and removes at Backspace", async () => {
+    render(<RecipientsField defaultValue={{ to: [ana, ben] }} />);
+    for (const key of ["F2", "ContextMenu"]) {
+      chip(/^Ana Silva/).focus();
+      fireEvent.keyDown(chip(/^Ana Silva/), { key });
+      await screen.findByRole("menu");
+      await userEvent.keyboard("{Escape}");
+      await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+    }
+    chip(/^Ana Silva/).focus();
+    await userEvent.keyboard("x");
+    expect(screen.queryByRole("menu")).toBeNull();
+    await userEvent.keyboard("{Backspace}");
+    expect(chips()).toEqual(["ben@example.com"]);
+  });
+
+  it("walks on to the next chip and then into the box, mirrored right to left", async () => {
+    for (const [dir, on] of [
+      ["ltr", "{ArrowRight}"],
+      ["rtl", "{ArrowLeft}"],
+    ] as const) {
+      const view = render(
+        <div style={{ direction: dir }}>
+          <RecipientsField defaultValue={{ to: [ana, ben] }} />
+        </div>,
+      );
+      chip(/^Ana Silva/).focus();
+      await userEvent.keyboard(on);
+      expect(chip(/^Ben Okoro/)).toHaveFocus();
+      await userEvent.keyboard(on);
+      expect(box()).toHaveFocus();
+      view.unmount();
+    }
+  });
+
+  it("shows no suggestions without somebody to suggest, and closes them after a choice", async () => {
+    const view = render(<RecipientsField />);
+    await userEvent.type(box(), "an");
+    expect(box()).toHaveAttribute("aria-expanded", "false");
+    view.unmount();
+    const load = vi.fn(async ({ query }: { query: string }) => ({
+      items: query === "an" ? [ana] : [],
+    }));
+    render(<RecipientsField load={load} />);
+    await userEvent.type(box(), "zz");
+    await waitFor(() => expect(load).toHaveBeenCalled());
+    expect(box()).toHaveAttribute("aria-expanded", "false");
+    await userEvent.clear(box());
+    await userEvent.type(box(), "an");
+    await userEvent.click(await screen.findByRole("option", { name: /Ana Silva/ }));
+    expect(chips()).toEqual(["ana@example.com"]);
+    expect(box()).toHaveValue("");
+    expect(box()).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByRole("listbox")).toBeNull();
+  });
+
   it("moves a chip that is dropped on another line", () => {
     render(<RecipientsField defaultValue={{ to: [ana] }} defaultShowCc />);
     const data = new Map<string, string>();
