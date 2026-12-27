@@ -18,9 +18,9 @@ export default function UseEyeDropperBasic() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-2 rounded-xl border border-border bg-card p-6 text-card-foreground">
       <Label htmlFor={id}>Colour of the brand</Label>
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <span
-          className="size-9 shrink-0 rounded-md border border-border"
+          className="size-9 shrink-0 rounded-md border border-border forced-color-adjust-none"
           style={{ backgroundColor: colour }}
         />
         <Input
@@ -29,6 +29,8 @@ export default function UseEyeDropperBasic() {
           onChange={(event) => setColour(event.target.value)}
           spellCheck={false}
           autoComplete="off"
+          dir="ltr"
+          className="flex-1 basis-28"
         />
         {/* Many browsers have no dropper. The field is there for everybody. */}
         {supported && (
