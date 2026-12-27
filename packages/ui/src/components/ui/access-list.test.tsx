@@ -405,6 +405,28 @@ describe("AccessList", () => {
     expect(await said()).toBe("");
   });
 
+  it("keeps the later of two quick changes when the first is taken", async () => {
+    const answers: (() => void)[] = [];
+    const onRightChange = () =>
+      new Promise<void>((done) => {
+        answers.push(done);
+      });
+    render(list({ onRightChange }));
+    await choose("Ben Okoro", "Can edit");
+    await choose("Ben Okoro", "Owner");
+    await act(async () => answers[0]?.());
+    expect(select("Ben Okoro")).toHaveTextContent("Owner");
+  });
+
+  it("doesn't say a refused change when somebody else makes it later", async () => {
+    const onRightChange = () => Promise.reject(new Error("No"));
+    const { rerender } = render(list({ onRightChange }));
+    await choose("Ben Okoro", "Can edit");
+    await screen.findByRole("alert");
+    rerender(list({ onRightChange, entries: changed("ben", "edit") }));
+    expect(await said()).toBe("");
+  });
+
   it("drops a refusal once somebody else has changed the right", async () => {
     const onRightChange = () => Promise.reject(new Error("Not yours"));
     const { rerender } = render(list({ onRightChange }));
