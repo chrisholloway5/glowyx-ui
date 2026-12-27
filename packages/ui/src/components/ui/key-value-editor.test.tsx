@@ -126,6 +126,31 @@ describe("KeyValueEditor", () => {
     ]);
   });
 
+  it("keeps a pair that was emptied but isn't the last one among them", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <KeyValueEditor
+        aria-label="Variables"
+        defaultValue={[pair("a", "A", "1"), pair("b", "B", "2")]}
+        onValueChange={onValueChange}
+      />,
+    );
+    await userEvent.clear(valueIn("A"));
+    await userEvent.clear(nameOf(1));
+    // Only the row at the end becomes the empty row again; this one stays, with nothing in it.
+    expect(onValueChange).toHaveBeenLastCalledWith([pair("a", "", ""), pair("b", "B", "2")], {
+      reason: "edit",
+    });
+    expect(shown()).toEqual([
+      ["", ""],
+      ["B", "2"],
+      ["", ""],
+    ]);
+    // It is still a pair of its own, and not the empty row that waits for the next one.
+    expect(nameOf(1)).not.toHaveAttribute("placeholder");
+    expect(nameOf(3)).toHaveAttribute("placeholder", "Name");
+  });
+
   it("takes a whole .env file into any name, and one undo takes it back", async () => {
     const onValueChange = vi.fn();
     render(
