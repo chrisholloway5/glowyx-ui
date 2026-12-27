@@ -384,30 +384,30 @@ export function Bar({
         locale={locale}
       >
         <SelectionBarCount />
+        {/* Each one straight inside: those in a fragment would go into the menu together. */}
         <SelectionBarActions>
-          {open ? (
-            <>
-              <SelectionBarAction loading={pending} onClick={() => act("take", targets)}>
-                {others > 0 ? labels.takeMany(others, count.format(others)) : labels.take}
-              </SelectionBarAction>
-              <SelectionBarAction onClick={() => question("close", targets, "bar")}>
-                {labels.close}
-              </SelectionBarAction>
-              <SelectionBarAction onClick={() => question("sleep", targets, "bar")}>
-                {labels.sleep}
-              </SelectionBarAction>
-              {people.length > 0 && (
-                <SelectionBarAction onClick={() => question("give", targets, "bar")}>
-                  {labels.give}
-                </SelectionBarAction>
-              )}
-            </>
-          ) : (
-            <SelectionBarAction
-              key="reopen"
-              loading={pending}
-              onClick={() => act("reopen", targets)}
-            >
+          {open && (
+            <SelectionBarAction loading={pending} onClick={() => act("take", targets)}>
+              {others > 0 ? labels.takeMany(others, count.format(others)) : labels.take}
+            </SelectionBarAction>
+          )}
+          {open && (
+            <SelectionBarAction onClick={() => question("close", targets, "bar")}>
+              {labels.close}
+            </SelectionBarAction>
+          )}
+          {open && (
+            <SelectionBarAction onClick={() => question("sleep", targets, "bar")}>
+              {labels.sleep}
+            </SelectionBarAction>
+          )}
+          {open && people.length > 0 && (
+            <SelectionBarAction onClick={() => question("give", targets, "bar")}>
+              {labels.give}
+            </SelectionBarAction>
+          )}
+          {!open && (
+            <SelectionBarAction loading={pending} onClick={() => act("reopen", targets)}>
               {labels.reopen}
             </SelectionBarAction>
           )}

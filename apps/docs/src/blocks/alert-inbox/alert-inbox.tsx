@@ -624,7 +624,7 @@ export function AlertInbox({
                                     {wordOf(group.severity)}
                                   </span>
                                   {group.count > 1 && (
-                                    <span suppressHydrationWarning>{several(group)}</span>
+                                    <bdi suppressHydrationWarning>{several(group)}</bdi>
                                   )}
                                   {moment(group.lastAt)}
                                 </p>
