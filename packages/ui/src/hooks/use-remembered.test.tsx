@@ -1,5 +1,5 @@
 import { act, render, renderHook, screen } from "@testing-library/react";
-import { StrictMode, useEffect } from "react";
+import { StrictMode, useEffect, useState } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -70,6 +70,18 @@ function Panel({ name, options }: { name: string | undefined; options?: Options 
       {value} {String(known)}
     </output>
   );
+}
+
+/** As apps do it: what is worked out from the value goes into state of their own. */
+function Basket({ name, from }: { name: string; from: "defaultValue" | "serverValue" }) {
+  const { value } = useRemembered<string[]>(name, { defaultValue: [], [from]: [] });
+  const [lines, setLines] = useState<string[]>();
+  log.push("basket");
+  // Once too often, it would never end, so this one stops by itself.
+  useEffect(() => {
+    if (log.length < 50) setLines([...value]);
+  }, [value]);
+  return <output>{lines?.length}</output>;
 }
 
 function Child({ set }: { set: (value: number) => void }) {
@@ -263,6 +275,60 @@ describe("useRemembered", () => {
     expect(result.current.value).toBe(first.value);
     expect(result.current.setValue).toBe(first.setValue);
     expect(result.current.forget).toBe(first.forget);
+  });
+
+  it("gives the same default while it says the same, though each render writes it anew", () => {
+    for (const from of ["defaultValue", "serverValue"] as const) {
+      log.length = 0;
+      const { unmount } = render(<Basket name={key} from={from} />);
+      expect(screen.getByRole("status")).toHaveTextContent("0");
+      expect(log.length).toBeLessThan(5);
+      unmount();
+    }
+  });
+
+  it("gives another default when it says something else, or can't be compared", () => {
+    const { result, rerender } = renderHook(
+      ({ to }: { to: unknown }) => useRemembered<unknown>(key, { defaultValue: to }).value,
+      { initialProps: { to: { sort: { by: "name" }, tags: ["a"] } as unknown } },
+    );
+    const first = result.current;
+    rerender({ to: { sort: { by: "name" }, tags: ["a"] } });
+    expect(result.current).toBe(first);
+    const others = [
+      { sort: { by: "date" }, tags: ["a"] },
+      { sort: { by: "name" }, tags: ["a", "b"] },
+      { sort: { by: "name" } },
+      { sort: { by: "name" }, tags: undefined },
+      ["a"],
+      { 0: "a" },
+      new Date(1),
+      new Date(2),
+      new Map([["a", 1]]),
+      new Map([["a", 2]]),
+      null,
+      Number.NaN,
+    ];
+    for (const to of others) {
+      rerender({ to });
+      expect(result.current).toBe(to);
+    }
+    const round: Record<string, unknown> = {};
+    round.self = round;
+    const roundToo: Record<string, unknown> = {};
+    roundToo.self = roundToo;
+    rerender({ to: round });
+    rerender({ to: roundToo });
+    expect(result.current).toBe(roundToo);
+  });
+
+  it("goes back to the same default when what is stored is forgotten", () => {
+    const { result } = renderHook(() => useRemembered<string[]>(key, { defaultValue: [] }));
+    const first = result.current.value;
+    act(() => result.current.setValue(["tea"]));
+    expect(result.current.value).toEqual(["tea"]);
+    act(() => result.current.forget());
+    expect(result.current.value).toBe(first);
   });
 
   it("lets a child set it in its first effect", () => {
