@@ -559,6 +559,21 @@ describe("FieldInUse", () => {
     }
   });
 
+  it("takes back a step that comes past the lock, as from a screen reader", () => {
+    const changed = vi.fn();
+    render(
+      <FieldInUse by={ben}>
+        <input type="range" aria-label="Volume" defaultValue={5} max={10} onInput={changed} />
+      </FieldInUse>,
+    );
+    const slider = screen.getByRole("slider") as HTMLInputElement;
+    slider.value = "9";
+    fireEvent.input(slider);
+    expect(slider).toHaveValue("5");
+    expect(changed).not.toHaveBeenCalled();
+    expect(root()).not.toHaveTextContent("What you typed:");
+  });
+
   it("says a false that comes at once is a refusal, and no answer is none", async () => {
     const user = userEvent.setup();
     const { unmount } = render(<App onClaim={() => false} />);
