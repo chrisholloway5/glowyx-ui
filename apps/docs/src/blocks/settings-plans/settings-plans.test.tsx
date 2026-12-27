@@ -2,7 +2,7 @@
 import "../../../../../packages/ui/test/setup";
 import { act, cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { sumMoney } from "glowyx-ui";
+import { type PlanPickerOption, sumMoney } from "glowyx-ui";
 import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { type PlanActions, SettingsPlans } from "./settings-plans";
@@ -89,8 +89,9 @@ describe("what one has", () => {
   });
 
   it("has one switch for the period, in its own words, also when a plan has no price for a year", async () => {
-    const plans = data.plans.map((plan) =>
-      plan.id === "starter" ? { ...plan, prices: { month: plan.prices?.month } } : plan,
+    const plans = data.plans.map(
+      (plan): PlanPickerOption =>
+        plan.id === "starter" ? { ...plan, price: undefined, prices: { month: "5.00" } } : plan,
     );
     render(<SettingsPlans plans={plans} actions={actionsWith()} />);
     await choose(/^By the year/);
