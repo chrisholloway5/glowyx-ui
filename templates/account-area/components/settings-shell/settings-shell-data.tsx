@@ -3,6 +3,7 @@ import {
   CircleUserRoundIcon,
   CreditCardIcon,
   DoorOpenIcon,
+  LayersIcon,
   PaletteIcon,
   ShieldCheckIcon,
   UsersRoundIcon,
@@ -76,6 +77,22 @@ export const groups: readonly SettingsPageGroup[] = [
         ],
       },
       {
+        ...page(inside.appearance),
+        icon: <PaletteIcon />,
+        places: [
+          { label: "Dark mode", id: "theme", words: "night light colour color" },
+          { label: "Time zone", id: "formats", words: "language date clock" },
+        ],
+      },
+      {
+        ...page(inside.notifications),
+        icon: <BellIcon />,
+        places: [
+          { label: "Pause everything", id: "pause", words: "mute silence" },
+          { label: "Quiet hours", id: "times", words: "night weekend summary" },
+        ],
+      },
+      {
         ...page(inside.security),
         icon: <ShieldCheckIcon />,
         places: [
@@ -89,7 +106,36 @@ export const groups: readonly SettingsPageGroup[] = [
     label: "Your place",
     scope: "For everybody in your place",
     icon: <DoorOpenIcon />,
-    pages: [],
+    pages: [
+      {
+        ...page(inside.members),
+        icon: <UsersRoundIcon />,
+        places: [
+          { label: "Invite people", id: "invite", words: "add user team mail" },
+          { label: "Leave the place", id: "people", words: "quit exit" },
+        ],
+      },
+      {
+        ...page(inside.billing),
+        icon: <CreditCardIcon />,
+        right: "bills",
+        ask: true,
+        places: [
+          { label: "Card", id: "card", words: "payment method credit debit" },
+          { label: "Bills", id: "bills", words: "invoice receipt" },
+        ],
+      },
+      {
+        ...page(inside.plan),
+        icon: <LayersIcon />,
+        right: "plan",
+        ask: true,
+        places: [
+          { label: "Number of people", id: "seats", words: "seats users more" },
+          { label: "End the plan", id: "plans", words: "cancel stop subscription" },
+        ],
+      },
+    ],
   },
 ];
 

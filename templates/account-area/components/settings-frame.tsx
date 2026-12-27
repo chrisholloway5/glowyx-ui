@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { addressOf } from "@/content/site";
+import { addressOf, inside } from "@/content/site";
 import { useGo } from "@/lib/use-go";
 import { useSession } from "./session";
 import { SettingsShell } from "./settings-shell/settings-shell";
@@ -11,10 +11,16 @@ import { SettingsShell } from "./settings-shell/settings-shell";
 export function SettingsFrame({ children }: { children: ReactNode }) {
   const push = useGo();
   const { me } = useSession();
+  const path = addressOf(usePathname());
   return (
     <SettingsShell
       size="xl"
-      path={addressOf(usePathname())}
+      path={path}
+      // It belongs to another page of the list, and has a title of its own.
+      {...(path === inside.bills.href && {
+        pageTitle: inside.bills.title,
+        pageDescription: inside.bills.description,
+      })}
       router={{ push }}
       {...(me && { rights: me.rights, marks: me.marks, keeper: me.keeper })}
     >

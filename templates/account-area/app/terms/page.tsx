@@ -1,7 +1,7 @@
 import { Callout } from "glowyx-ui";
 import { Front } from "@/components/front";
 import { Part, Sheet } from "@/components/sheet";
-import { pages, site } from "@/content/site";
+import { pages } from "@/content/site";
 import { metadataOf } from "@/lib/metadata";
 
 export const metadata = metadataOf(pages.terms);

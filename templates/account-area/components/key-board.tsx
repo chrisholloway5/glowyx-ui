@@ -1,17 +1,17 @@
 "use client";
 
 import { buttonVariants, Callout } from "glowyx-ui";
-import { inside, site } from "@/content/site";
+import { inside } from "@/content/site";
 import type { Key } from "@/lib/acts";
+import { useFormats } from "@/lib/formats";
 import { Panels } from "./panels";
 import { useAnswer, useSession } from "./session";
 
 const DAY = 86_400_000;
 
 /** "since 14:20", or with the day if it was an earlier one. */
-function sinceWhen(moment: string): string {
+function sinceWhen(moment: string, locale: string, timeZone: string): string {
   const at = new Date(moment);
-  const { locale, timeZone } = site;
   const isToday = Date.now() - at.getTime() < DAY / 2;
   const form = new Intl.DateTimeFormat(locale, {
     timeZone,
@@ -51,6 +51,7 @@ export function KeyBoard() {
 }
 
 function Board({ keys }: { keys: readonly Key[] }) {
+  const { locale, timeZone } = useFormats();
   return (
     <ul className="grid grid-cols-2 gap-x-3 gap-y-6 rounded-xs border-8 border-wood-edge bg-wood px-3 pt-5 pb-7 sm:grid-cols-3 sm:gap-x-6 sm:px-6 lg:grid-cols-4">
       {keys.map(({ id, name, holder, since }) => (
@@ -59,7 +60,9 @@ function Board({ keys }: { keys: readonly Key[] }) {
           <div className="w-full flex-1 rounded-xs bg-paper px-3 py-2.5 text-center text-ink shadow-sm">
             <p className="wrap-anywhere font-bold">{name}</p>
             <p className="wrap-anywhere text-ink-soft text-sm">
-              {holder === null ? "Here" : `${holder}, ${since ? sinceWhen(since) : "for good"}`}
+              {holder === null
+                ? "Here"
+                : `${holder}, ${since ? sinceWhen(since, locale, timeZone) : "for good"}`}
             </p>
           </div>
         </li>

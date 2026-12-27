@@ -23,10 +23,12 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import { look as siteLook } from "@/content/look";
 import { front, site } from "@/content/site";
 import type { Act, DataOf, InputOf, Me } from "@/lib/acts";
 import { answerTo, askFor, onAnswer, type Reading, refresh, roundNow } from "@/lib/answers";
 import { ask } from "@/lib/ask";
+import { isSameLook, useLook } from "@/lib/look";
 import { useGo } from "@/lib/use-go";
 import { silent } from "@/lib/words";
 import { ConfirmIdentity } from "./confirm-identity";
@@ -72,6 +74,7 @@ const signInHref = () => {
  */
 export function SessionProvider({ children }: { children: ReactNode }) {
   const go = useGo();
+  const { look, put } = useLook(siteLook.brand);
   const [me, setMe] = useState<Me>();
   const [problem, setProblem] = useState<string>();
   const [endsAt, setEndsAt] = useState<string | null>(null);
@@ -102,6 +105,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       whose.current = answer.data.id;
       setMe(answer.data);
       setEndsAt(answer.data.endsAt);
+      const { appearance } = answer.data;
+      // It may have been changed on another device since.
+      if (appearance && !isSameLook(appearance, look)) put(appearance);
     } catch {
       setProblem(silent);
     }
@@ -162,7 +168,6 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     const onReturn = () => {
       if (Date.now() - left < 30_000) return;
       refresh();
-      void load();
     };
     window.addEventListener("blur", onLeave);
     window.addEventListener("focus", onReturn);
@@ -170,7 +175,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       window.removeEventListener("blur", onLeave);
       window.removeEventListener("focus", onReturn);
     };
-  }, [load]);
+  }, []);
+
+  // Something was changed, and it may be the name on the plate or what waits on a page.
+  const round = useSyncExternalStore(onAnswer, roundNow, () => 0);
+  useEffect(() => {
+    if (round > 0) void load();
+  }, [round, load]);
 
   // Typing is a sign of life too, which the server would know nothing of.
   const stay = useStableCallback(async () => {

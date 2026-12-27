@@ -4,7 +4,30 @@
  */
 
 import type { Account } from "@/components/settings-account/settings-account-data";
+import type { Appearance } from "@/components/settings-appearance/settings-appearance-data";
+import type {
+  Bill,
+  BillTo,
+  PaymentMethod,
+  Subscription,
+  Usage,
+} from "@/components/settings-billing/settings-billing-data";
+import type {
+  Invitation,
+  JoinRequest,
+  Member,
+} from "@/components/settings-members/settings-members-data";
+import type { Tick } from "@/components/settings-notifications/settings-notifications";
+import type {
+  Notifications,
+  NotificationTimes,
+} from "@/components/settings-notifications/settings-notifications-data";
 import type { SettingsPassword } from "@/components/settings-password/settings-password";
+import type {
+  ComingChange,
+  PlanChoice,
+  PlanQuote,
+} from "@/components/settings-plans/settings-plans-data";
 import type { Profile } from "@/components/settings-profile/settings-profile-data";
 import type {
   Protection,
@@ -12,6 +35,8 @@ import type {
 } from "@/components/settings-security/settings-security-data";
 import type { Session } from "@/components/settings-sessions/settings-sessions-data";
 import type { Right } from "./rights";
+
+export type { PlanChoice, PlanQuote };
 
 /** Said in place of what was asked for. Nothing was changed then, whatever else it says. */
 export interface Refusal {
@@ -32,6 +57,8 @@ export interface Refusal {
   signedOut?: true;
   /** Somebody else has signed in with this browser since the page was opened. */
   isOther?: true;
+  /** Of a payment: the bank hasn't answered yet. Ask again with the same key, and nobody pays twice. */
+  underWay?: true;
 }
 
 export type Answer<Data = undefined> = Promise<{ ok: true; data: Data } | Refusal>;
@@ -122,6 +149,8 @@ export interface Me {
   endsAt: string;
   /** How they can show that it is still them. */
   proofs: ("password" | "code")[];
+  /** How it looks for them, on every device. `null` when each browser keeps that for itself. */
+  appearance: Appearance | null;
   /** What waits for them on a page of the settings, by its path: "/settings/billing". */
   marks: Record<string, string>;
 }
@@ -228,10 +257,88 @@ export interface TeamService {
   keys(input: null): Answer<Key[]>;
   joinPlace(input: null): Answer<GoOn>;
   joinAsNew(input: { name: string; password: string }): Answer<GoOn>;
+  /** Whoever comes with a link that doesn't let them in asks for another one. */
   askInviter(input: { for: "again" | "current" | "room" }): Answer;
+
+  team(input: null): Answer<{
+    name: string;
+    /** For how many it is paid. */
+    seats: number;
+    seatPrice: string;
+    members: Member[];
+    /** Empty for whoever may not manage them. */
+    invitations: Invitation[];
+    requests: JoinRequest[];
+  }>;
+  setRole(input: { ids: readonly string[]; role: string }): Answer<Refused>;
+  suspend(input: { ids: readonly string[]; isSuspended: boolean }): Answer<Refused>;
+  removeMembers(input: { ids: readonly string[] }): Answer<Refused>;
+  leavePlace(input: null): Answer;
+  invite(input: { addresses: string[]; role: string; note: string }): Answer<Refused>;
+  sendInvitationAgain(input: { id: string }): Answer<{ expiresAt: string }>;
+  withdrawInvitation(input: { id: string }): Answer;
+  /** `role` is `null` for a no. A yes sends a mail with a link: whoever asked may have written any address. */
+  answerRequest(input: { id: string; role: string | null }): Answer<{ expiresAt: string } | null>;
 }
 
-export type Acts = SignInService & AccountService & TeamService;
+/** Those it didn't work for, by id or address, each with the reason. The others are done. */
+export interface Refused {
+  refused: Record<string, string>;
+}
+
+/** What somebody has chosen for themselves: your own database. */
+export interface ChoiceService {
+  /** `null` for whoever keeps it in the browser alone. */
+  appearance(input: null): Answer<Appearance | null>;
+  /** Only what was changed. `isEverywhere` false forgets it, and the browser keeps it. */
+  saveAppearance(input: { change: Partial<Appearance>; isEverywhere: boolean }): Answer;
+  notifications(input: null): Answer<Notifications>;
+  saveTicks(input: { ticks: readonly Tick[] }): Answer;
+  pause(input: { id: string }): Answer<{ until: string }>;
+  endPause(input: null): Answer;
+  saveTimes(input: NotificationTimes): Answer;
+}
+
+/** What there is to see and to do about the plan of a place, and how it is paid. */
+export interface Bills {
+  subscription: Subscription;
+  payment: PaymentMethod | null;
+  billTo: BillTo;
+  usage: Usage[];
+  /** The newest three. */
+  last: Bill[];
+  /** The same as the subscription, as somebody would choose it. */
+  choice: PlanChoice;
+  /** What was chosen and begins later. */
+  coming: ComingChange | null;
+  people: number;
+  /** The bank hasn't said yet what came of a payment. */
+  isUnderWay: boolean;
+}
+
+/** What is paid, and how. Every sum is worked out here and nowhere else. */
+export interface BillingService {
+  /** `bills` is `null` for somebody who may not see them. */
+  billing(input: null): Answer<{ plan: string; bills: Bills | null }>;
+  bills(input: null): Answer<{
+    billTo: BillTo;
+    bills: (Bill & { lines: { text: string; amount: string }[] })[];
+  }>;
+  quotePlan(input: PlanChoice): Answer<PlanQuote>;
+  /**
+   * Pays `dueNow`, which has to be what the server would ask for now, and changes the plan. With a `key` that it
+   * knows it does nothing, and says what came of it the first time.
+   */
+  changePlan(input: PlanChoice & { dueNow: string; key: string }): Answer;
+  /** At the end of what is paid. */
+  endPlan(input: null): Answer<{ until: string }>;
+  keepPlan(input: null): Answer<Pick<Subscription, "next">>;
+  /** The page of your payment service that takes a card. No number of one ever comes through this site. */
+  startCard(input: null): Answer<{ href: string }>;
+  saveBillTo(input: BillTo): Answer<BillTo>;
+}
+
+export type Acts = SignInService & AccountService & TeamService & BillingService & ChoiceService;
 export type Act = keyof Acts;
 export type InputOf<Name extends Act> = Parameters<Acts[Name]>[0];
 export type DataOf<Name extends Act> = Extract<
