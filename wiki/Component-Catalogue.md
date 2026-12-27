@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->706 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->142 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->706 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->143 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -32,7 +32,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Themes and styles](#themes-and-styles) (20) ·
 [Typography](#typography) (24) ·
 [Fonts and pairings](#fonts-and-pairings) (586) ·
-[Hooks](#hooks) (142)
+[Hooks](#hooks) (143)
 
 <!-- /sync:contents -->
 
@@ -1641,6 +1641,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [useControllableState](https://glowyx-ui.com/docs/hooks/use-controllable-state/) | State that a component keeps itself, or leaves to its owner, with one line. |
 | [useCopy](https://glowyx-ui.com/docs/hooks/use-copy/) | Copies text and tells for two seconds whether it worked. |
 | [useCrossFilter](https://glowyx-ui.com/docs/hooks/use-cross-filter/) | One set of rows, many charts: a pick in one filters all the others. |
+| [useDashboardState](https://glowyx-ui.com/docs/hooks/use-dashboard-state/) | A page's period, filters and chosen marks, kept in the address for shared links. |
 | [useDataTable](https://glowyx-ui.com/docs/hooks/use-data-table/) | Holds a table's sort, filters, page, selection and columns, and gives its rows. |
 | [useDateSegments](https://glowyx-ui.com/docs/hooks/use-date-segments/) | The engine behind date, time and duration fields: one small input for each part. |
 | [useDateSettings](https://glowyx-ui.com/docs/hooks/use-date-settings/) | One place to set language, time zone, first weekday and clock for all date pieces. |

@@ -14,6 +14,7 @@ import addToCalendarItem from "../content/items/add-to-calendar.ts";
 import addToCartButtonItem from "../content/items/add-to-cart-button.ts";
 import addressCheckItem from "../content/items/address-check.ts";
 import addressCheckDiffItem from "../content/items/address-check-diff.ts";
+import addressConditionsItem from "../content/items/address-conditions.ts";
 import addressDisplayItem from "../content/items/address-display.ts";
 import addressFormItem from "../content/items/address-form.ts";
 import addressFormFieldsItem from "../content/items/address-form-fields.ts";
@@ -337,6 +338,8 @@ import cvPageItem from "../content/items/cv-page.ts";
 import dashboardMathItem from "../content/items/dashboard-math.ts";
 import dashboardPartsItem from "../content/items/dashboard-parts.ts";
 import dashboardStartItem from "../content/items/dashboard-start.ts";
+import dashboardStateItem from "../content/items/dashboard-state.ts";
+import dashboardWordsItem from "../content/items/dashboard-words.ts";
 import dataTableItem from "../content/items/data-table.ts";
 import dataTableBulkBarItem from "../content/items/data-table-bulk-bar.ts";
 import dataTableCardsItem from "../content/items/data-table-cards.ts";
@@ -1970,6 +1973,7 @@ import useControllableStateItem from "../content/items/use-controllable-state.ts
 import useCopyItem from "../content/items/use-copy.ts";
 import useCrossFilterItem from "../content/items/use-cross-filter.ts";
 import useCurrentLinkItem from "../content/items/use-current-link.ts";
+import useDashboardStateItem from "../content/items/use-dashboard-state.ts";
 import useDataTableItem from "../content/items/use-data-table.ts";
 import useDateSegmentsItem from "../content/items/use-date-segments.ts";
 import useDateSettingsItem from "../content/items/use-date-settings.ts";
@@ -3674,6 +3678,7 @@ export const items = listOf(
   useControllableStateItem,
   useCopyItem,
   useCrossFilterItem,
+  useDashboardStateItem,
   useDataTableItem,
   useDateSegmentsItem,
   useDateSettingsItem,
@@ -3805,6 +3810,7 @@ export const items = listOf(
   activityGroupsItem,
   addOnRulesItem,
   addressCheckDiffItem,
+  addressConditionsItem,
   addressFormFieldsItem,
   addressFormatsItem,
   adjacencyMatrixViewItem,
@@ -3926,6 +3932,8 @@ export const items = listOf(
   currencyDigitsItem,
   dashboardMathItem,
   dashboardPartsItem,
+  dashboardStateItem,
+  dashboardWordsItem,
   objectDiffMathItem,
   dataTableExportRowsItem,
   dataTableFilterValuesItem,

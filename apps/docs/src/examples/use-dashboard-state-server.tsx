@@ -37,7 +37,7 @@ export default function UseDashboardStateServer() {
       <div>
         <dt className="font-medium">What the server says</dt>
         <dd className="text-muted-foreground">
-          <bdi>{title}</bdi>
+          <bdi suppressHydrationWarning>{title}</bdi>
         </dd>
       </div>
       <div>

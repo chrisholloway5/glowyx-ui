@@ -900,6 +900,14 @@
       "types": "./dist/components/ui/dashboard-parts.d.ts",
       "default": "./dist/components/ui/dashboard-parts.js"
     },
+    "./dashboard-state": {
+      "types": "./dist/lib/dashboard-state.d.ts",
+      "default": "./dist/lib/dashboard-state.js"
+    },
+    "./dashboard-words": {
+      "types": "./dist/lib/dashboard-words.d.ts",
+      "default": "./dist/lib/dashboard-words.js"
+    },
     "./data-table": {
       "types": "./dist/components/ui/data-table.d.ts",
       "default": "./dist/components/ui/data-table.js"
@@ -3527,6 +3535,10 @@
     "./use-cross-filter": {
       "types": "./dist/hooks/use-cross-filter.d.ts",
       "default": "./dist/hooks/use-cross-filter.js"
+    },
+    "./use-dashboard-state": {
+      "types": "./dist/hooks/use-dashboard-state.d.ts",
+      "default": "./dist/hooks/use-dashboard-state.js"
     },
     "./use-data-table": {
       "types": "./dist/hooks/use-data-table.d.ts",

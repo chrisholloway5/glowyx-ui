@@ -6,7 +6,7 @@
     "icons": 7085,
     "fonts": 532,
     "variables": 1269,
-    "hooks": 142,
+    "hooks": 143,
     "themes": 4,
     "kits": 0
   },
@@ -65,6 +65,7 @@
       "use-box-select": "useBoxSelect | Chooses many things by drawing a box around them with the mouse.",
       "use-composing": "useComposing | Tells while a Japanese, Chinese or Korean word is put together, so Enter waits.",
       "use-cross-filter": "useCrossFilter | One set of rows, many charts: a pick in one filters all the others.",
+      "use-dashboard-state": "useDashboardState | A page's period, filters and chosen marks, kept in the address for shared links.",
       "use-device-tilt": "useDeviceTilt | Tells how a phone is held and when it is shaken, once people have allowed it.",
       "use-double-press": "useDoublePress | Tells one press from two, by mouse and by finger, and waits only if you ask it to.",
       "use-eye-dropper": "useEyeDropper | Picks a colour from anywhere on the screen with the browser's own dropper.",

@@ -8359,6 +8359,12 @@ export {
   useCrossFilter,
 } from "./hooks/use-cross-filter.js";
 export {
+  type SetDashboardOptions,
+  type UseDashboardStateOptions,
+  type UseDashboardStateResult,
+  useDashboardState,
+} from "./hooks/use-dashboard-state.js";
+export {
   type DataTableModel,
   type UseDataTableOptions,
   useDataTable,
@@ -9173,6 +9179,22 @@ export {
   parseCron,
 } from "./lib/cron.js";
 export { currencyDigits } from "./lib/currency-digits.js";
+export {
+  type DashboardChange,
+  type DashboardDropped,
+  type DashboardOptions,
+  type DashboardPeriod,
+  type DashboardQueryOptions,
+  type DashboardSearch,
+  type DashboardState,
+  dashboardStateToQuery,
+  parseDashboardState,
+} from "./lib/dashboard-state.js";
+export {
+  type DashboardStateLabels,
+  type DescribeDashboardOptions,
+  describeDashboardState,
+} from "./lib/dashboard-words.js";
 export {
   type ExportTableOptions,
   exportTable,

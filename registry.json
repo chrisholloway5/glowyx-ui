@@ -22182,6 +22182,18 @@
       ]
     },
     {
+      "name": "use-dashboard-state",
+      "type": "registry:hook",
+      "title": "useDashboardState",
+      "description": "A page's period, filters and chosen marks, kept in the address for shared links.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-dashboard-state.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-data-table",
       "type": "registry:hook",
       "title": "useDataTable",
@@ -23754,6 +23766,18 @@
       ]
     },
     {
+      "name": "address-conditions",
+      "type": "registry:lib",
+      "title": "Address Conditions",
+      "description": "Writes one filter as the text of a parameter in an address, and reads it back.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/address-conditions.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "address-form-fields",
       "type": "registry:lib",
       "title": "Address Form Fields",
@@ -25202,6 +25226,30 @@
         {
           "path": "packages/ui/src/components/ui/dashboard-parts.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-state",
+      "type": "registry:lib",
+      "title": "Dashboard State",
+      "description": "Writes a dashboard's period and filters into an address, and reads them on a server.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/dashboard-state.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-words",
+      "type": "registry:lib",
+      "title": "Dashboard Words",
+      "description": "Says a dashboard's period and filters in one sentence, on a server too.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/dashboard-words.ts",
+          "type": "registry:lib"
         }
       ]
     },

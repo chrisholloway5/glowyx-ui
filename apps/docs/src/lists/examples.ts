@@ -2969,6 +2969,9 @@ export const examples = {
   "use-cross-filter-address": () => import("../examples/use-cross-filter-address.tsx"),
   "use-cross-filter-basic": () => import("../examples/use-cross-filter-basic.tsx"),
   "use-cross-filter-range": () => import("../examples/use-cross-filter-range.tsx"),
+  "use-dashboard-state-cross-filter": () =>
+    import("../examples/use-dashboard-state-cross-filter.tsx"),
+  "use-dashboard-state-server": () => import("../examples/use-dashboard-state-server.tsx"),
   "use-data-table-client": () => import("../examples/use-data-table-client.tsx"),
   "use-data-table-in-the-address": () => import("../examples/use-data-table-in-the-address.tsx"),
   "use-data-table-selection": () => import("../examples/use-data-table-selection.tsx"),
