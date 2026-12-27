@@ -132,6 +132,25 @@ test("a film and a picture have room above them, and a box to tick stays in the 
   expect(box).toBeLessThan(text + 16 * 1.6);
 });
 
+test("a Code Block has room above it, and none that the browser adds", {
+  tag: "@engines",
+}, async ({ page }) => {
+  const prose = await open(page, "Code");
+  const rooms = await prose
+    .locator("[data-slot=code-block]")
+    .evaluateAll((blocks) => blocks.map((block) => getComputedStyle(block).margin));
+  const gap = 16 * 1.15;
+  const above = rooms.map((room) => Number.parseFloat(room));
+  expect(above[0]).toBeGreaterThan(gap - 1);
+  // The app's own class wins.
+  expect(above[1]).toBe(4);
+  // Closer to a heading, which belongs to it.
+  expect(above[2]).toBeGreaterThan(gap * 0.5);
+  expect(above[2]).toBeLessThan(gap);
+  expect(above[3]).toBe(0);
+  for (const room of rooms) expect(room).toMatch(/^[\d.]+px( 0px 0px)?$/);
+});
+
 test("a text in a component is set as any other", async ({ page }) => {
   const looks = (prose: Locator) =>
     prose.evaluate((root) =>
