@@ -65,7 +65,9 @@ for (const dir of [undefined, "rtl"] as const) {
     await page.addStyleTag({
       content: 'body, body * { font-family: Verdana, "DejaVu Sans", sans-serif !important }',
     });
-    for (const width of [320, 345, 360, 390, 412, 430, 480, 540, 640, 768, 900, 1024, 1280, 1920]) {
+    for (const width of [
+      320, 345, 360, 390, 412, 430, 480, 540, 640, 700, 768, 900, 1024, 1280, 1920,
+    ]) {
       await page.setViewportSize({ width, height: 900 });
       const whole = await page.evaluate(() => {
         const names = [...document.querySelectorAll("svg text")];
@@ -81,8 +83,12 @@ for (const dir of [undefined, "rtl"] as const) {
           one.top < other.bottom - 1;
         const seen = names.flatMap((name) => {
           const box = name.getBoundingClientRect();
-          const isPast = box.left < frame.left - 1 || box.right > frame.right + 1;
-          return box.width > 1 && meets(box, frame)
+          const isPast =
+            box.left < frame.left - 1 ||
+            box.right > frame.right + 1 ||
+            box.top < frame.top - 1 ||
+            box.bottom > frame.bottom + 1;
+          return Number.parseFloat(getComputedStyle(name).fontSize) > 0 && meets(box, frame)
             ? [{ name: name.textContent, isCut: isPast || meets(box, under) }]
             : [];
         });
