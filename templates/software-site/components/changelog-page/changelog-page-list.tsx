@@ -79,7 +79,7 @@ const Entry = memo(function Entry({
       id={id}
       tabIndex={-1}
       className={cn(
-        "group/release relative scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+2rem)] rounded-sm pb-14 last:pb-0 focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-ring focus-visible:outline-offset-8 @5xl:grid @5xl:grid-cols-12 @5xl:gap-x-8 @5xl:pb-20",
+        "group/release relative scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+2rem)] mb-14 rounded-sm last:mb-0 focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-ring focus-visible:outline-offset-8 @5xl:grid @5xl:grid-cols-12 @5xl:mb-20 @5xl:gap-x-8 @5xl:last:mb-0",
         // In the page for a link and for a search engine, and out of sight until somebody asks for it. Without
         // scripts nobody can ask, so it is in sight.
         folded && "not-target:hidden noscript:block! noscript:@5xl:grid!",
@@ -254,7 +254,8 @@ export function ChangelogPageList({
       <p role="status" className="not-empty:-mt-4 not-empty:mb-10 text-muted-foreground text-sm">
         {asked && (found.length > 0 ? labels.found(total(found), total(releases)) : labels.nothing)}
       </p>
-      <ol ref={list}>
+      {/* It holds the room below its last entry, which would otherwise run into that above the button. */}
+      <ol ref={list} className="flow-root">
         {found.map(({ release, changes }, index) => (
           <Entry
             key={release.id}
