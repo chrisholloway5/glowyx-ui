@@ -18,6 +18,7 @@ export default function EventStripLinedUp() {
         events: after.map((minute) => (login ?? day(15, 0)) + minute * 60_000),
       }))}
       alignOn={Object.fromEntries(visits.flatMap((v) => (v.login ? [[v.id, v.login]] : [])))}
+      labels={{ shared: "Signed in" }}
       locale="en-US"
       className="max-w-2xl"
     />

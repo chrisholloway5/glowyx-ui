@@ -9,7 +9,8 @@ const ownProps = {
   rows: { type: "readonly EventStripRow[]", description: "One row for each source." },
   from: {
     type: "string | number | Date",
-    description: "Where the line begins. Default the first event.",
+    description:
+      "Where the line begins. Default the first event. With from and to a line without events shows its empty rows.",
   },
   to: { type: "string | number | Date", description: "Where it ends. Default the last event." },
   alignOn: {
@@ -32,7 +33,8 @@ const ownProps = {
   labels: {
     type: "Partial<EventStripLabels>",
     default: "English",
-    description: "The other words: what the slider says, the pick button and the notes.",
+    description:
+      "The other words: what the slider says, the pick button and the notes. `shared` names what the rows are lined up on. `events` and `summary` get their count as a number and as it is written.",
   },
   label: chartRows.label,
   description: chartRows.description,
@@ -91,7 +93,12 @@ export default {
     {
       id: "strokes",
       title: "Thousands of events",
-      text: "Events closer together than a stroke become one, drawn stronger the more they are, so that a row stays one drawing however many there are. For things that last, use Timeline Chart.",
+      text: "Events closer together than a stroke become one, taller and wider the more they are, so that a row stays one drawing however many there are. For things that last, use Timeline Chart.",
+    },
+    {
+      id: "none",
+      title: "No events isn't no data",
+      text: 'Pass `from` and `to` and a row without events says "no events", also when all of them are empty. Leave a source out of `rows` that sent nothing you can trust. The groups that the cursor counts are cut at whole minutes, hours or days in `timeZone`, and never reach past the ends of the line.',
     },
     layoutNote(
       "An Event Strip is as wide as its place, and each row is 24 or 32px high. Long names are shortened beside the rows and stand whole in the table and the tooltip.",
@@ -100,5 +107,5 @@ export default {
     chartColoursNote,
   ],
   accessibility:
-    'The strip is one tab stop. Up and Down go from row to row, Left and Right from one group of events to the next, and each is said: "Server 2, 14 events between 10:00 and 10:05". A table for screen readers counts the events of every row by stretch of time.',
+    'The strip is one tab stop. Up and Down go from row to row, Left and Right from one group of events to the next, and each is said: "Server 2, 14 events between 10:00 AM and 10:05 AM". A table for screen readers counts the events of every row by stretch of time, without the rows that nothing lines up.',
 } as const satisfies Item;
