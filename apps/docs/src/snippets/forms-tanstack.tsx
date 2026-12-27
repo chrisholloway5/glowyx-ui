@@ -1,16 +1,8 @@
 "use client";
 
 import { useForm } from "@tanstack/react-form";
-import {
-  Button,
-  Field,
-  FieldError,
-  FieldLabel,
-  Form,
-  type FormResult,
-  Input,
-  useFormSubmit,
-} from "glowyx-ui";
+import type { FormResult } from "glowyx-ui";
+import { Button, Field, FieldError, FieldLabel, Form, Input, useFormSubmit } from "glowyx-ui";
 import { useRef } from "react";
 import { z } from "zod";
 
