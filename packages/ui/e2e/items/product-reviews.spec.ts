@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { openPiece } from "./page.js";
+import { withoutScripts } from "./without-scripts.js";
 
 const show = { id: "product-reviews", show: "block" };
 const count = (page: Page) => page.locator("p[role=status]");
@@ -71,6 +72,30 @@ test("from a picture in a review the focus comes back to the reviews, not to the
   await expect(next).toBeInViewport();
 });
 
+test("a press on a picture counts also when its drawing comes in that moment", {
+  tag: "@engines",
+}, async ({ page }) => {
+  let come = () => {};
+  const late = new Promise<void>((done) => {
+    come = done;
+  });
+  // After the page's own routes, for the last one is asked first.
+  page.once("request", () =>
+    page.route(/\/sample-goods-/, async (route) => {
+      await late;
+      await route.fallback();
+    }),
+  );
+  await openPiece(page, show);
+  const link = page.getByRole("article").first().getByRole("link").first();
+  await link.hover();
+  await page.mouse.down();
+  come();
+  await expect(link.locator("path").first()).toBeAttached();
+  await page.mouse.up();
+  await expect(page.getByRole("dialog", { name: "Pictures from buyers" })).toBeVisible();
+});
+
 test("on a phone the number stands above the two choices, which share a line", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await openPiece(page, show);
@@ -110,4 +135,15 @@ test("with text twice as large what is chosen can still be read on a phone", asy
     expect(await value.evaluate((one) => one.scrollWidth - one.clientWidth)).toBeLessThanOrEqual(1);
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(280);
+});
+
+test("without scripts it says how many reviews there are, and shows nothing that does nothing", async ({
+  browser,
+  page,
+}) => {
+  await openPiece(page, show);
+  const still = await withoutScripts(browser, page);
+  await expect(count(still)).toHaveText("7 reviews");
+  await expect(still.getByRole("combobox")).toHaveCount(0);
+  await still.context().close();
 });

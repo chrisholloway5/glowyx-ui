@@ -450,7 +450,7 @@ export function ProductListBrowse({
         >
           <div
             className={cn(
-              "mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 noscript:hidden",
+              "mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 noscript:static",
               // Under the page's header, where a list gets long.
               "sticky top-(--glowyx-sticky-top,var(--glowyx-inset-top,0px)) z-10 bg-(--glowyx-section-ground,var(--background)) py-2",
               place === "side" && "@4xl:static",
@@ -471,7 +471,7 @@ export function ProductListBrowse({
                 render={
                   <Button
                     variant="outline"
-                    className={cn("min-w-0", place === "side" && "@4xl:hidden")}
+                    className={cn("min-w-0 noscript:hidden", place === "side" && "@4xl:hidden")}
                   />
                 }
               >
@@ -520,7 +520,7 @@ export function ProductListBrowse({
             >
               <SelectTrigger
                 aria-label={labels.sort}
-                className="h-auto min-h-10 w-auto min-w-0 max-w-full"
+                className="h-auto min-h-10 w-auto min-w-0 max-w-full noscript:hidden"
               >
                 <SelectValue className="min-w-0 whitespace-normal text-start wrap-anywhere" />
               </SelectTrigger>

@@ -250,12 +250,13 @@ export function ProductReviewsBrowse({
           )}
 
           {reviews.length > 1 && (
-            <div className="mb-6 grid grid-cols-1 gap-4 noscript:hidden">
+            <div className="mb-6 grid grid-cols-1 gap-4">
               {used.length > 0 && (
                 <ChoiceChips
                   aria-label={labels.topics}
                   size="sm"
                   clearable
+                  className="noscript:hidden"
                   value={choice.topic}
                   onValueChange={(topic) => choose({ topic })}
                   locale={locale}
@@ -285,7 +286,11 @@ export function ProductReviewsBrowse({
                     value={choice.same ?? ""}
                     onValueChange={(same) => choose({ same: same || null })}
                   >
-                    <SelectTrigger aria-label={sameAs} size="sm" className={wraps.trigger}>
+                    <SelectTrigger
+                      aria-label={sameAs}
+                      size="sm"
+                      className={cn(wraps.trigger, "noscript:hidden")}
+                    >
                       <SelectValue className={wraps.value} />
                     </SelectTrigger>
                     <SelectContent align="end">
@@ -303,7 +308,11 @@ export function ProductReviewsBrowse({
                   value={order}
                   onValueChange={(next) => next && setOrder(next)}
                 >
-                  <SelectTrigger aria-label={labels.sort} size="sm" className={wraps.trigger}>
+                  <SelectTrigger
+                    aria-label={labels.sort}
+                    size="sm"
+                    className={cn(wraps.trigger, "noscript:hidden")}
+                  >
                     <SelectValue className={wraps.value} />
                   </SelectTrigger>
                   <SelectContent align="end">
