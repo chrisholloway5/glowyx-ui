@@ -151,6 +151,7 @@ const Figures = forwardRef<HTMLElement, FiguresProps>(function Figures(
     {
       role: "group",
       "aria-label": words.group(count.format(source.size)),
+      suppressHydrationWarning: true,
       ...props,
       children: (
         <>
@@ -170,6 +171,7 @@ const Figures = forwardRef<HTMLElement, FiguresProps>(function Figures(
                   data-kind={kind}
                   aria-label={value === null ? undefined : words.copy(words[kind], text)}
                   aria-disabled={value === null || undefined}
+                  suppressHydrationWarning
                   onClick={async (event) => {
                     if (value === null) return;
                     setPressed(kind);
