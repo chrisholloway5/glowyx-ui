@@ -10308,6 +10308,10 @@
           "type": "registry:component"
         },
         {
+          "path": "apps/docs/src/blocks/record-page/record-page-hours.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "apps/docs/src/blocks/record-page/record-page-load.ts",
           "type": "registry:component"
         },
@@ -10577,6 +10581,14 @@
         },
         {
           "path": "apps/docs/src/blocks/table-screen/table-screen-change.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/table-screen/table-screen-column-list.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/table-screen/table-screen-columns-button.tsx",
           "type": "registry:component"
         },
         {
