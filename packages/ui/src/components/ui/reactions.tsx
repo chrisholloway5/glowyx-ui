@@ -749,6 +749,8 @@ export const Reactions = forwardRef<HTMLDivElement, ReactionsProps>(
             clearTimeout(timer.current);
             setPointed(true);
           },
+          // Once more, because React 18 draws what comes of entering only after a click that follows at once.
+          onPointerDown: () => setPointed(true),
           onPointerLeave: (event) => {
             clearTimeout(timer.current);
             if (event.pointerType === "mouse") setPointed(false);
