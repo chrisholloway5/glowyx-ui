@@ -225,6 +225,148 @@ describe("ScopePicker", () => {
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/^Couldn’t load/));
   });
 
+  it("fetches again after a failure, names what came, and hides it with its unit", async () => {
+    const user = userEvent.setup();
+    const units = [{ id: "porto", name: "Porto" }];
+    let bring = (_: Unit[]) => {};
+    const loadChildren = vi
+      .fn()
+      .mockRejectedValueOnce(new Error("Offline"))
+      .mockImplementation(() => new Promise<Unit[]>((resolve) => (bring = resolve)));
+    render(view({ ...lazy, loadChildren }));
+    const expand = screen.getByRole("button", { name: "Show the units below Sales" });
+    expect(expand).toHaveAttribute("aria-expanded", "false");
+    await user.click(expand);
+    expect(expand).toHaveAttribute("aria-expanded", "true");
+    const retry = await screen.findByRole("button", { name: /Try again$/ });
+    await user.click(expand);
+    expect(retry).not.toBeInTheDocument();
+    // Opening it once more asks too, without a press on the button.
+    await user.click(expand);
+    expect(loadChildren).toHaveBeenCalledTimes(2);
+    const loading = () => document.querySelector("[data-slot=scope-picker-loading]");
+    expect(loading()).toHaveTextContent("Loading");
+    expect(screen.queryByRole("button", { name: /Try again$/ })).toBeNull();
+    await user.click(expand);
+    expect(loading()).toBeNull();
+    await user.click(expand);
+    await act(async () => bring(units));
+    expect(loading()).toBeNull();
+    await user.click(screen.getByRole("checkbox", { name: "Porto" }));
+    expect(sentence()).toBe("Porto and all below");
+    await user.click(expand);
+    expect(screen.queryByRole("checkbox", { name: "Porto" })).toBeNull();
+  });
+
+  it("asks again from its button, and keeps the focus at the unit", async () => {
+    const user = userEvent.setup();
+    const loadChildren = vi.fn().mockRejectedValue(new Error("Offline"));
+    render(view({ ...lazy, loadChildren }));
+    const expand = screen.getByRole("button", { name: "Show the units below Sales" });
+    await user.click(expand);
+    await user.click(await screen.findByRole("button", { name: /Try again$/ }));
+    expect(loadChildren).toHaveBeenCalledTimes(2);
+    expect(expand).toHaveFocus();
+  });
+
+  it("ticks a unit that has nothing below it, and tells the state of each", async () => {
+    const user = userEvent.setup();
+    render(view({}));
+    const states = () =>
+      screen.getAllByRole("listitem").map((unit) => unit.getAttribute("data-state"));
+    await pick(user, "Support", "Only this one");
+    expect(states()).toEqual(["off", "on"]);
+    expect(screen.queryByRole("button", { name: "Show the units below Support" })).toBeNull();
+    await pick(user, "Sales", "Only this one");
+    expect(states()).toEqual(["mixed", "on"]);
+  });
+
+  it("speaks of the whole company when every unit is in with all below", () => {
+    const both = (below: boolean): Scope => ({
+      include: [
+        { id: "sales", below: true },
+        { id: "support", below },
+      ],
+      except: [],
+    });
+    const { rerender } = render(view({ value: both(true) }));
+    expect(sentence()).toBe("The whole company");
+    rerender(view({ value: both(false) }));
+    expect(sentence()).toMatch(/^Sales and all below/);
+    rerender(view({ value: { ...both(true), except: [{ id: "porto", below: true }] } }));
+    expect(sentence()).toContain("except Porto");
+    rerender(view({ value: all }));
+    expect(sentence()).toBe("Sales and all below");
+    // Before the units have come nobody can say so.
+    rerender(view({ nodes: [], value: both(true) }));
+    expect(sentence()).not.toContain("The whole company");
+  });
+
+  it("says how many the whole company is", async () => {
+    const include = nodes.map(({ id }) => ({ id, below: true }));
+    render(view({ defaultValue: { include, except: [] }, count: () => 1200 }));
+    await waitFor(() => expect(sentence()).toBe("The whole company: 1,200 people"));
+  });
+
+  it("says a count again after going there and back", async () => {
+    render(view({ defaultValue: all, count: ({ include }) => include.length }));
+    const support = screen.getByRole("checkbox", { name: "Support" });
+    await waitFor(() => expect(sentence()).toContain(": 1 person"));
+    await userEvent.click(support);
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("2 people"));
+    await userEvent.click(support);
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("1 person"));
+  });
+
+  it("has a name and its sentence as description when it stands in the page", () => {
+    const { rerender } = render(view({ defaultValue: all, "aria-label": "Who" } as never));
+    const group = () => screen.getByRole("group", { name: "Who" });
+    expect(group()).toHaveAccessibleDescription("Sales and all below");
+    rerender(view({ defaultValue: all, "aria-label": "Who", variant: "field" } as never));
+    expect(group()).not.toHaveAttribute("aria-describedby");
+  });
+
+  it("rests with its field, tells it of the focus, and shows that it is wrong", async () => {
+    const field = (props: object) => (
+      <form>
+        <Field name="scope" data-testid="field" {...props}>
+          <FieldLabel>Who sees it</FieldLabel>
+          {view({ variant: "field", required: true })}
+        </Field>
+        <button type="submit">Save</button>
+      </form>
+    );
+    const { rerender } = render(field({ disabled: true }));
+    const trigger = () => document.querySelector("[data-slot=popover-trigger]") as HTMLElement;
+    expect(trigger()).toBeDisabled();
+    rerender(field({}));
+    expect(trigger()).toBeEnabled();
+    expect(trigger()).not.toHaveAttribute("data-invalid");
+    act(() => trigger().focus());
+    expect(screen.getByTestId("field")).toHaveAttribute("data-focused");
+    await act(async () => trigger().blur());
+    expect(screen.getByTestId("field")).toHaveAttribute("data-touched");
+    rerender(field({ invalid: true }));
+    expect(trigger()).toHaveAttribute("data-invalid");
+  });
+
+  it("posts nothing while it is disabled, and holds no form back while it is read only", () => {
+    const form = (props: Partial<ScopePickerOwnProps<Unit>>) => (
+      <form data-testid="form">{view({ name: "scope", ...props })}</form>
+    );
+    const { rerender } = render(form({ defaultValue: all }));
+    const element = screen.getByTestId<HTMLFormElement>("form");
+    expect(new FormData(element).get("scope")).toBe(JSON.stringify(all));
+    rerender(form({ disabled: true }));
+    expect(new FormData(element).get("scope")).toBeNull();
+    rerender(
+      <form data-testid="form">
+        {view({ key: "new", required: true, readOnly: true } as never)}
+      </form>,
+    );
+    expect(element.checkValidity()).toBe(true);
+  });
+
   it("says a count aloud after a change, and not when the page opens", async () => {
     const count = vi.fn(() => 1);
     render(view({ defaultValue: all, count }));
