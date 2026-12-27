@@ -89,7 +89,7 @@ export default {
     {
       id: "key",
       title: "The key is all that starts it",
-      text: "A new load function starts nothing, so it may stand in the render. Put into the key whatever the answer depends on, such as `order:42`. Parts with one key share one request and one answer, so two different loads need two keys.",
+      text: "A new load function starts nothing, so it may stand in the render. Put into the key whatever the answer depends on, such as `order:42`, and the account where people can change it. Parts with one key share one request and one answer, so two different loads need two keys.",
     },
     {
       id: "fails",
