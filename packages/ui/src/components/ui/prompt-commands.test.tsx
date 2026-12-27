@@ -348,7 +348,7 @@ describe("groups and parts of your own", () => {
   it("closes without a match when there is nothing to say", async () => {
     render(<Prompt empty={null} />);
     await type("/xyz");
-    expect(list()).toBeNull();
+    await waitFor(() => expect(list()).toBeNull());
     expect(box().hasAttribute("aria-autocomplete")).toBe(false);
   });
 });
