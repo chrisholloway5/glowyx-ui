@@ -111,7 +111,7 @@ export const RightsTable = forwardRef<HTMLDivElement, RightsTableProps>(function
     role?: string | undefined;
     right?: string | undefined;
     /** While only the changes show, the row somebody stands on stays, changed or not. */
-    stays?: boolean;
+    stays?: boolean | undefined;
   }>({ row: 0, column: 0 });
   const [narrow, setNarrow] = useState(false);
   const [menu, setMenu] = useState<{ role: string; right: string; open: boolean } | null>(null);
@@ -276,7 +276,7 @@ export const RightsTable = forwardRef<HTMLDivElement, RightsTableProps>(function
             )}
             {saved !== undefined && (
               <>
-                <span data-slot="rights-table-count" className="ms-auto">
+                <span data-slot="rights-table-count" className="ms-auto" suppressHydrationWarning>
                   {words.unsaved(changes.count)}
                 </span>
                 <Button
