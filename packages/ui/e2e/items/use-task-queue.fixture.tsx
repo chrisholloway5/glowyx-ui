@@ -1,9 +1,14 @@
 import { useTaskQueue } from "glowyx-ui";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 
 export function Jobs() {
+  // Written past React, or counting the draws would differ on the server.
   const draws = useRef(0);
-  draws.current += 1;
+  const shown = useRef<HTMLOutputElement>(null);
+  useEffect(() => {
+    draws.current += 1;
+    if (shown.current) shown.current.textContent = String(draws.current);
+  });
   const { add, tasks, progress } = useTaskQueue(
     (_: number, { onProgress }) =>
       new Promise<void>((resolve) => {
@@ -28,7 +33,7 @@ export function Jobs() {
         {tasks.filter((task) => task.status === "done").length} of {tasks.length},{" "}
         {Math.round(progress)}
       </p>
-      <output>{draws.current}</output>
+      <output ref={shown} />
     </>
   );
 }
