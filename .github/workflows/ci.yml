@@ -338,6 +338,8 @@ jobs:
       - run: npm run docs:build
         env:
           REGISTRY_BASE_URL: https://glowyx-ui.com
+          # In two parts once the live site is (docs/addresses.md): the job below serves the second one here.
+          NEXT_PUBLIC_LIVE_URL: ${{ vars.LIVE_URL && 'http://127.0.0.1:4330' }}
       # What it weighs, page by page: the table is on the run's page.
       - run: node scripts/docs/limits.ts apps/docs/out
       # One of each sort of picture. docs.yml takes them all after the merge, where a mistake holds nothing back.
@@ -348,6 +350,7 @@ jobs:
           name: docs-site
           path: |
             apps/docs/out
+            apps/docs/out-live
             packages/ui/dist
           if-no-files-found: error
           retention-days: 1
@@ -361,6 +364,9 @@ jobs:
       fail-fast: false
       matrix:
         part: [1, 2, 3, 4, 5, 6]
+    # As the job above builds it.
+    env:
+      NEXT_PUBLIC_LIVE_URL: ${{ vars.LIVE_URL && 'http://127.0.0.1:4330' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

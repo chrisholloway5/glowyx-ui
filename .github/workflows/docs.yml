@@ -88,6 +88,8 @@ jobs:
       - run: npm run docs:build
         env:
           REGISTRY_BASE_URL: https://glowyx-ui.com
+          # Empty until the second address is set up (docs/addresses.md). Then everything is at one.
+          NEXT_PUBLIC_LIVE_URL: ${{ vars.LIVE_URL }}
       # Also when the build failed, so that the next one needn't begin again.
       - if: ${{ !cancelled() }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -114,11 +116,57 @@ jobs:
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: apps/docs/out
+      - if: vars.LIVE_URL != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: live-address
+          path: apps/docs/out-live
+          # .nojekyll is one, and without it GitHub Pages leaves out the folders of Next.js.
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 3
+
+  # The second address goes first, so that no page of ours leads to something that isn't there yet. When it
+  # can't be had, the docs stay as they are too.
+  live-address:
+    name: Put the second address online
+    needs: build
+    if: github.ref == 'refs/heads/main' && vars.LIVE_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # It keeps the key, for runs of main alone.
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: live-address
+          path: built
+      # With a key that opens this one repository and nothing else. The push below needs it too.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ vars.LIVE_REPOSITORY }}
+          ssh-key: ${{ secrets.LIVE_DEPLOY_KEY }}
+          path: clone
+          persist-credentials: true
+      - run: node scripts/docs/put-online.ts built clone
+      - run: node scripts/docs/put-online.ts --wait built "$LIVE_URL"
+        env:
+          LIVE_URL: ${{ vars.LIVE_URL }}
 
   deploy:
     name: Deploy to GitHub Pages
-    needs: build
-    if: github.ref == 'refs/heads/main'
+    needs: [build, live-address]
+    # Without a second address its job is left out, and that is no failure.
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' && needs.build.result == 'success' &&
+      (needs.live-address.result == 'success' || needs.live-address.result == 'skipped')
     runs-on: ubuntu-latest
     # The action gives up after ten minutes, and then takes its deployment back.
     timeout-minutes: 15
@@ -135,6 +183,8 @@ jobs:
   live:
     name: Check the live site
     needs: [build, deploy]
+    # Said here, or a job left out before the deploy would leave this one out as well.
+    if: ${{ !cancelled() && needs.deploy.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
