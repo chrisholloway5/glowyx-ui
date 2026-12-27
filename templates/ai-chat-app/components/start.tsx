@@ -1,8 +1,8 @@
 "use client";
 
-import { Heading, SidebarTrigger } from "glowyx-ui";
+import { Heading, SidebarTrigger, useIsomorphicLayoutEffect } from "glowyx-ui";
 import { usePathname, useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useRef } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { addressOf, chatHref, pages, site } from "@/content/site";
 import { starters } from "@/content/starters";
 import { beginChat } from "@/lib/chats";
@@ -73,9 +73,7 @@ function Box() {
         <div className="sticky bottom-[min(0px,calc(100dvh-22rem))] z-1 rounded-t-2xl bg-background px-3 pt-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-5 sm:pt-5 lg:rounded-b-2xl">
           <WithoutScripts>A script takes your question along and brings the answer.</WithoutScripts>
           <div className="noscript:hidden">
-            <Suspense fallback={<PromptBox onAsk={ask} minRows={2} />}>
-              <WithFile ask={ask} />
-            </Suspense>
+            <Question ask={ask} />
             <StandInNote />
           </div>
         </div>
@@ -84,19 +82,35 @@ function Box() {
   );
 }
 
-/** A file from the page of files comes along in the address. */
-function WithFile({ ask }: { ask: (text: string, files: readonly string[]) => boolean }) {
-  const file = useSearchParams().get("file");
+/**
+ * The sheet to write on. A file from the page of files comes along in the address, which nobody knows while the
+ * page is built. The sheet doesn't wait for it: a second one in its place would lose what somebody has written
+ * on the first before the page woke up.
+ */
+function Question({ ask }: { ask: (text: string, files: readonly string[]) => boolean }) {
+  const [file, setFile] = useState<string | null>(null);
   const field = useRef<HTMLTextAreaElement>(null);
   return (
-    <PromptBox
-      key={file}
-      onAsk={ask}
-      field={field}
-      files={file ? [file] : []}
-      autoFocus={Boolean(file)}
-      minRows={2}
-      draftKey={`${site.keptAs}-new`}
-    />
+    <>
+      <Suspense>
+        <FileOfAddress onFile={setFile} />
+      </Suspense>
+      <PromptBox
+        key={file}
+        onAsk={ask}
+        field={field}
+        files={file ? [file] : []}
+        autoFocus={Boolean(file)}
+        minRows={2}
+        draftKey={`${site.keptAs}-new`}
+      />
+    </>
   );
+}
+
+/** Draws nothing, and says which file the address names. */
+function FileOfAddress({ onFile }: { onFile: (file: string | null) => void }) {
+  const file = useSearchParams().get("file");
+  useIsomorphicLayoutEffect(() => onFile(file), [file, onFile]);
+  return null;
 }

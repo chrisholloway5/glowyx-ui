@@ -472,6 +472,28 @@ test.describe("asking", () => {
     await expect(words(page)).toHaveText(text, { useInnerText: true });
   });
 
+  test("keeps what somebody wrote before the page woke up, and the cursor in it", async ({
+    page,
+  }) => {
+    await open(page, "/privacy/");
+    let wake = () => {};
+    const awake = new Promise<void>((done) => {
+      wake = done;
+    });
+    await page.route("**/*.js", async (route) => {
+      await awake;
+      await route.fallback();
+    });
+    await page.goto(new URL("../", page.url()).href, { waitUntil: "commit" });
+    await field(page).pressSequentially("How much juice");
+    wake();
+    await expect(page.getByRole("button", { name: "Ask", exact: true })).toBeEnabled();
+    await expect(field(page)).toBeFocused();
+    await page.keyboard.type(" is that?");
+    await page.keyboard.press("Enter");
+    await expect(cards(page).last()).toContainText("How much juice is that?");
+  });
+
   test("stopping keeps what is there, and it can go on from its last word", async ({ page }) => {
     await open(page);
     await ask(page, askOf("year"));
