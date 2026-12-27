@@ -96,8 +96,9 @@ if (typeof window !== "undefined") {
   window.addEventListener("appinstalled", done);
   const own = window.matchMedia?.(OWN_WINDOW);
   if (own?.matches) done();
-  // A page that has just been installed moves to a window of its own.
-  own?.addEventListener("change", () => {
+  // A page that has just been installed moves to a window of its own. This runs in every app that imports the
+  // library, also with a matchMedia that a test made up without listeners.
+  own?.addEventListener?.("change", () => {
     if (own.matches) done();
   });
 }
