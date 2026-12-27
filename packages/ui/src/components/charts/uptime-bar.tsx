@@ -155,7 +155,9 @@ export const UptimeBar = forwardRef<HTMLElement, UptimeBarProps>(function Uptime
   // A state that a server has and this chart hasn't is one that nothing is known of.
   const bars = items
     .slice(-visible.lg)
-    .map((item) => (item.status in statuses ? item : { ...item, status: "none" as const }));
+    .map((item) =>
+      Object.hasOwn(statuses, item.status) ? item : { ...item, status: "none" as const },
+    );
 
   const plotRef = useRef<HTMLDivElement>(null);
   const width = useElementSize(plotRef)?.width;

@@ -10,12 +10,17 @@ const history = (service: number): UptimeBarItem[] =>
 
 export default function UptimeBarPage() {
   return (
-    <ul className="flex w-full max-w-2xl flex-col gap-4">
-      {services.map((name, i) => (
-        <li key={name} className="min-w-0">
-          <UptimeBar label={name} showLabel size="sm" items={history(i)} locale="en-US" />
-        </li>
-      ))}
-    </ul>
+    <div className="flex w-full max-w-2xl flex-col gap-4">
+      <p className="text-muted-foreground text-sm">
+        A full bar is a day without trouble. A shorter one with a notch is a day that was slow.
+      </p>
+      <ul className="flex flex-col gap-4">
+        {services.map((name, i) => (
+          <li key={name} className="min-w-0">
+            <UptimeBar label={name} showLabel size="sm" items={history(i)} locale="en-US" />
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

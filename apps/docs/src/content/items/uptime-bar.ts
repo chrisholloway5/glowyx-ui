@@ -21,7 +21,8 @@ const ownProps = {
   startLabels: {
     type: "{ sm, md, lg }",
     default: '"30 days ago" and so on',
-    description: "What stands under the oldest bar at each of those widths.",
+    description:
+      "What stands under the oldest bar at each of those widths. Set it for bars that aren't days.",
   },
   endLabel: {
     type: "string",
@@ -49,7 +50,8 @@ const ownProps = {
   labels: {
     type: "Partial<UptimeBarLabels>",
     default: "English",
-    description: "The other words: table headings, the pick button, the start and the summary.",
+    description:
+      "The other words: table headings, the pick button, the start and the summary. `start` and `summary` get the count as a number and as it is written.",
   },
   description: chartRows.description,
   showLabel: chartBaseRows.showLabel,
@@ -81,7 +83,7 @@ const itemProps = {
   label: { type: "string", description: "What it stands for, such as 14 December." },
   status: {
     type: '"up" | "degraded" | "down" | "maintenance" | "none"',
-    description: 'How it went. "none" is a time before there was data.',
+    description: 'How it went. "none" is a time that nobody measured.',
   },
   value: { type: "number | null", description: "How many minutes were not well." },
   note: { type: "string", description: "What happened." },
@@ -119,7 +121,7 @@ export default {
       },
       {
         when: { state: ["loading", "empty"], size: ["sm", "lg"] },
-        why: "The box for no data is the same height at every size.",
+        why: "The box for no data is only as high as the strip would be.",
       },
     ],
   },
@@ -132,7 +134,13 @@ export default {
     {
       id: "share",
       title: "The share is yours",
-      text: "What counts as downtime is your rule, so work out the share yourself and hand it over as `uptimeText`.",
+      text: "What counts as downtime is your rule, so work out the share yourself and hand it over as `uptimeText`. Cut the number instead of rounding it: 99.996 % written with two digits is 100 %, and that isn't true.",
+      code: 'const share = 1 - minutesDown / minutesMeasured;\n\n<UptimeBar\n  label="File uploads"\n  items={days}\n  uptimeText={`${Math.floor(share * 10000) / 100}% uptime`}\n/>',
+    },
+    {
+      id: "days",
+      title: "One bar for each day",
+      text: 'The strip knows no dates: each item is one bar, all as wide. Send a day without a measurement as `"none"`, or the days before it move up. Cut the days in one time zone, your own or that of the service: a day on which the clocks change is then one bar like the others.',
     },
     layoutNote(
       "An Uptime Bar is as wide as its place and 24, 32 or 48px high. A narrow one shows the newest 30 bars, a middle one 60 and a wide one 90.",

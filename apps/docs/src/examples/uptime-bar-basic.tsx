@@ -18,7 +18,7 @@ export default function UptimeBarBasic() {
       showLabel
       items={days}
       endLabel="29 November"
-      uptimeText="99.9 % uptime"
+      uptimeText="99.96% uptime"
       locale="en-US"
       className="max-w-2xl"
     />
