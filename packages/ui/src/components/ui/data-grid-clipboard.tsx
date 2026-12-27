@@ -23,8 +23,10 @@ export interface GridClipboardLabels extends PastePreviewLabels {
   copied: (rows: string, columns: string) => string;
   /** Said aloud: "Cut 3 rows by 2 columns, 1 skipped". `skipped` is how many cells can't be changed, missing for none. */
   cut: (rows: string, columns: string, skipped: string | undefined) => string;
-  /** Said aloud: "Pasted 24 cells, 2 skipped". `skipped` is missing when there are none. */
-  pasted: (count: string, skipped: string | undefined) => string;
+  /**
+   * Said aloud: "Pasted 24 cells, 2 skipped, 1 marked as wrong". `skipped` and `wrong` are missing when there are none.
+   */
+  pasted: (count: string, skipped: string | undefined, wrong: string | undefined) => string;
   /** Said aloud: "Filled 12 cells, 2 skipped". */
   filled: (count: string, skipped: string | undefined) => string;
   /** Said aloud when the browser doesn't let a button copy. Default "The browser didn't allow it to be copied". */
@@ -77,13 +79,14 @@ const block = (word: string) => (rows: string, columns: string, skipped?: string
 const cells = (word: string) => (count: string, skipped: string | undefined) =>
   `${word} ${some(count, "cell")}${but(skipped)}`;
 
-const defaultLabels = {
+const defaultLabels: Omit<GridClipboardLabels, keyof PastePreviewLabels> = {
   copied: block("Copied"),
   cut: block("Cut"),
-  pasted: cells("Pasted"),
+  pasted: (count, skipped, wrong) =>
+    `${cells("Pasted")(count, skipped)}${wrong ? `, ${wrong} marked as wrong` : ""}`,
   filled: cells("Filled"),
   refused: "The browser didn't allow it to be copied",
-  notAdded: (reason: string | undefined) => `No rows could be added.${reason ? ` ${reason}` : ""}`,
+  notAdded: (reason) => `No rows could be added.${reason ? ` ${reason}` : ""}`,
 };
 
 /** A paste that waits: for an answer, or for new rows. */
@@ -114,14 +117,14 @@ export function useGridClipboard<Row>(
   const [waiting, setWaiting] = useState<Waiting | null>(null);
 
   const count = (value: number) => new Intl.NumberFormat(locale).format(value);
+  const orNone = (value: number) => (value > 0 ? count(value) : undefined);
   const tell = (message: string) => {
     held.current?.announce(message);
     options.onMessage?.(message);
   };
   const { fill, corner } = useGridFill<Row>({
     grid: () => held.current,
-    tell: (filled, skipped) =>
-      tell(words.filled(count(filled), skipped ? count(skipped) : undefined)),
+    tell: (filled, skipped) => tell(words.filled(count(filled), orNone(skipped))),
   });
 
   const written = (grid: DataGridHandle<Row>, area: BlockArea) =>
@@ -138,7 +141,7 @@ export function useGridClipboard<Row>(
     const left = skipped + plan.rowsOver * plan.area.wide + plan.columnsOver * plan.area.high;
     // Where it held the same already it is pasted all the same.
     const done = plan.changes.length - skipped;
-    tell(words.pasted(count(Math.max(done, changes.length)), left ? count(left) : undefined));
+    tell(words.pasted(count(Math.max(done, changes.length)), orNone(left), orNone(plan.wrong)));
     setWaiting(null);
   };
 
@@ -240,7 +243,7 @@ export function useGridClipboard<Row>(
     );
     // Where nothing can be changed it is on the clipboard all the same, and stays in the cells too.
     if (skipped > 0 && changes.length === 0) tell(words.copied(...size));
-    else tell(words.cut(...size, skipped ? count(skipped) : undefined));
+    else tell(words.cut(...size, orNone(skipped)));
   });
 
   const attach = useStableCallback((grid: DataGridHandle<Row>) => {

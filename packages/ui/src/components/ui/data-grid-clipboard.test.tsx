@@ -272,7 +272,7 @@ describe("useGridClipboard", () => {
     expect(marked()).toBe(8);
     expect(cell(1, "name")).toHaveFocus();
     expect(cell(2, "price")).toHaveAttribute("aria-invalid", "true");
-    await waitFor(() => expect(said()).toBe("Pasted 8 cells"));
+    await waitFor(() => expect(said()).toBe("Pasted 8 cells, 1 marked as wrong"));
     await user.keyboard("{Control>}z{/Control}");
     expect(rowsNow).toEqual(start);
   });
