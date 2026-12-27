@@ -486,6 +486,16 @@ describe("choosing", () => {
     expect(chosen()).toBe("fruit apple berries blueberry blackberry herbs mint empty");
   });
 
+  it("takes all with Ctrl and the A of a Russian keyboard, but not with the letter alone", () => {
+    render(<Tree selectionMode="multiple" />);
+    act(() => row("fruit").focus());
+    fireEvent.keyDown(row("fruit"), { key: "ф", code: "KeyA" });
+    expect(tree.rows.some((one) => one.checked)).toBe(false);
+    expect(focused()).toBe("fruit");
+    expect(fireEvent.keyDown(row("fruit"), { key: "ф", code: "KeyA", ctrlKey: true })).toBe(false);
+    expect(tree.rows.every((one) => one.checked)).toBe(true);
+  });
+
   it("begins a row of choices at the focus, and leaves out what is disabled", async () => {
     const user = userEvent.setup();
     render(<Tree selectionMode="multiple" defaultExpanded />);
