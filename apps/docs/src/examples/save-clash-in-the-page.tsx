@@ -1,3 +1,5 @@
+"use client";
+
 import { SaveClash } from "glowyx-ui";
 
 export default function SaveClashInThePage() {

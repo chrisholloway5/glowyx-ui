@@ -1,3 +1,5 @@
+"use client";
+
 import { Input, SaveClash } from "glowyx-ui";
 
 export default function SaveClashOwnValue() {

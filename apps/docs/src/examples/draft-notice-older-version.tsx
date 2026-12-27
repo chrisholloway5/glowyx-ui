@@ -1,3 +1,5 @@
+"use client";
+
 import { DraftNotice } from "glowyx-ui";
 
 export default function DraftNoticeOlderVersion() {

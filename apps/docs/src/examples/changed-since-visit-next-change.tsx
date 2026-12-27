@@ -1,3 +1,5 @@
+"use client";
+
 import { Button, ChangedBar, ChangedPart, ChangedSinceVisit } from "glowyx-ui";
 import { useState } from "react";
 

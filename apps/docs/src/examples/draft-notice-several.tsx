@@ -1,3 +1,5 @@
+"use client";
+
 import { DraftNotice, type DraftNoticeListDraft } from "glowyx-ui";
 import { useState } from "react";
 

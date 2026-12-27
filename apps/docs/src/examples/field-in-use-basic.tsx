@@ -1,3 +1,5 @@
+"use client";
+
 import { Button, Field, FieldInUse, FieldLabel, Input } from "glowyx-ui";
 import { useState } from "react";
 

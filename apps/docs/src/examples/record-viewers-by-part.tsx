@@ -1,3 +1,5 @@
+"use client";
+
 import { RecordViewers, RecordViewersHere, type Viewer } from "glowyx-ui";
 
 const viewers: Viewer[] = [

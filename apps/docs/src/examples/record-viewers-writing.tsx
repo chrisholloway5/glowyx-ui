@@ -1,3 +1,5 @@
+"use client";
+
 import { Button, RecordViewers, type Viewer } from "glowyx-ui";
 import { useState } from "react";
 

@@ -1,3 +1,5 @@
+"use client";
+
 import { DraftNotice, Field, FieldLabel, Input } from "glowyx-ui";
 import { useState } from "react";
 
