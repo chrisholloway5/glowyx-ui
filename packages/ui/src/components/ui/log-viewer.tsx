@@ -29,12 +29,7 @@ import {
   useSelecting,
 } from "../../lib/log-viewer-hooks.js";
 import { type LineWords, LogLine, lineText } from "../../lib/log-viewer-line.js";
-import {
-  type LogToolbarLabels,
-  LogViewerContext,
-  type LogViewerState,
-  logLevels,
-} from "../../lib/log-viewer-toolbar.js";
+import { LogViewerContext, type LogViewerState, logLevels } from "../../lib/log-viewer-toolbar.js";
 import { Button } from "./button.js";
 
 /** Up to here every line stays in the page, so that the browser's own search finds it. */
@@ -194,6 +189,7 @@ export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogVie
       });
     }
     return all;
+    // eslint-disable-next-line -- rangesOf reads nothing but `found`, which is listed
   }, [shown, found]);
   const [stood, setStood] = useState<{ id: string; n: number; query: string } | null>(null);
   const current =

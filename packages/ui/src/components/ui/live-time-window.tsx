@@ -144,6 +144,11 @@ export interface LiveTimeWindowOwnProps {
 export type LiveTimeWindowProps = LiveTimeWindowOwnProps &
   Omit<PartProps<"div">, keyof LiveTimeWindowOwnProps | "children" | "defaultValue">;
 
+/** The time it is: the reader's clock, or what was given in its place. Only for events. */
+function timeNow(given: InstantLike | undefined): number {
+  return given === undefined ? Date.now() : epochOf(given);
+}
+
 const iconSizes = { sm: "icon-sm", md: "icon", lg: "icon-lg" } as const;
 
 /**
@@ -184,7 +189,7 @@ export const LiveTimeWindow = forwardRef<HTMLElement, LiveTimeWindowProps>(funct
   const [wrong, setWrong] = useState(false);
   const first = earliest === undefined ? Number.NEGATIVE_INFINITY : epochOf(earliest);
 
-  const clock = () => (serverNow === undefined ? Date.now() : epochOf(serverNow));
+  const clock = () => timeNow(serverNow);
   /** Where the window is at this moment, to the millisecond. */
   const bounds = () => {
     if (!("last" in value)) return value;
