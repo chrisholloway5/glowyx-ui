@@ -159,6 +159,8 @@ export class DividerNode extends DecoratorNode<null> {
 }
 
 type SerializedPicture = SerializedLexicalNode & { src: string; alt: string };
+// biome-ignore lint/suspicious/noExplicitAny: Lexical types it by the class's own form, which is this one
+type OwnForm = any; // eslint-disable-line -- as said above
 
 /** A picture on a line of its own. While it is on its way, `src` shows the file from this computer. */
 export class PictureNode extends DecoratorNode<null> {
@@ -175,13 +177,11 @@ export class PictureNode extends DecoratorNode<null> {
     this.__alt = from.__alt;
     this.__upload = from.__upload;
   }
-  // biome-ignore lint/suspicious/noExplicitAny: Lexical types it by the class's own form, which is this one
-  updateFromJSON(from: any): this {
+  updateFromJSON(from: OwnForm): this {
     const { src, alt } = from as Partial<SerializedPicture>;
     return super.updateFromJSON(from).setPicture(String(src ?? ""), String(alt ?? ""));
   }
-  // biome-ignore lint/suspicious/noExplicitAny: as above
-  exportJSON(): any {
+  exportJSON(): OwnForm {
     return { ...super.exportJSON(), src: this.getSrc(), alt: this.getAlt() };
   }
   getSrc(): string {
