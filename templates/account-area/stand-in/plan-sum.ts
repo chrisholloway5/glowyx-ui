@@ -155,19 +155,23 @@ export function sumOf(now: KeptPlan, wanted: PlanChoice, there: number, today: s
     const length = daysBetween(now.from, now.to);
     const left = Math.max(0, daysBetween(today, now.to));
     const isNewPeriod = before === 0 || isLonger;
-    const unused = before === 0 ? 0 : Math.round((before * left) / length);
+    // One that has stopped was paid for as soon as its bill is, and that is paid along with this.
+    const { missing } = now;
+    const isStopped = now.status === "free" && missing !== null;
+    const unused = Math.round(((isStopped ? missing.amount : before) * left) / length);
     const price = isNewPeriod ? full : Math.round((full * left) / length);
     const days = isNewPeriod ? `for a ${choice.period}` : `for ${left} of ${length} days`;
     // Whoever takes back an end, or a change that was to come, buys nothing.
     if (!isSameChoice(now, choice)) {
       lines = [{ text: `${name} for ${people(choice.seats)}, ${days}`, amount: price }];
       if (unused > 0) {
-        const old = `${nameOf(now)} for ${people(now.seats)}, ${left} unused days`;
+        const was = (isStopped && missing.stopped) || now;
+        const old = `${nameOf(was)} for ${people(was.seats)}, ${left} unused days`;
         lines.push({ text: old, amount: -unused });
       }
     }
-    if (now.missing) {
-      const { amount } = now.missing;
+    if (missing) {
+      const { amount } = missing;
       lines.push({ text: "The payment that is still missing", amount, isMissing: true });
     }
     const credit = Math.max(0, now.credit - totalOf(lines));

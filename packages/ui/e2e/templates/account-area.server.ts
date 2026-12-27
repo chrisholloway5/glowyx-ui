@@ -981,6 +981,28 @@ export function serverTests(): void {
       });
     });
 
+    test("whoever chooses a plan anew after it has stopped pays no day of it twice", async () => {
+      setClock(noon);
+      const odile = await as("owner+failed");
+      setClock("2027-02-05T12:00:00Z");
+      await odile.pretend("proven");
+      const before = await billsOf(odile);
+      // The old bill is for the days until 19 February. 14 of its 31 days come after today: 13.55 of 30.00.
+      const { dueNow, lines, next } = await odile.get<Quote>("quotePlan", ten);
+      expect(lines?.map(({ amount }) => amount)).toEqual(["30.00", "-13.55", "30.00"]);
+      expect([dueNow, next]).toEqual(["46.45", { amount: "30.00", date: "2027-03-05" }]);
+      await odile.get("changePlan", { ...ten, dueNow, key: "one" });
+      const after = await billsOf(odile);
+      expect(after.map(({ status }) => status)).not.toContain("failed");
+      expect(sumOf(after) - sumOf(before) + 3000).toBe(4645);
+
+      // Once those days are over nothing of them is left.
+      const late = await as("owner+failed");
+      setClock("2027-06-01T12:00:00Z");
+      await late.pretend("owner+proven");
+      expect((await late.get<Quote>("quotePlan", ten)).dueNow).toBe("60.00");
+    });
+
     test("what is left over from a payment is taken off the next bills", async () => {
       setClock(noon);
       const odile = await as("owner+proven");
