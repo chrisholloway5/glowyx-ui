@@ -293,6 +293,24 @@ export const exceptions: Readonly<
     script: 355 * kB,
     why: "A picture that is cut to size before it is sent, 36 kB of script, and links that can be put in another order.",
   },
+  "/blocks/settings-members/": {
+    script: 465 * kB,
+    html: 236 * kB,
+    why: "Everybody in a workspace in a table with a search, filters and pages, a role to choose and a menu in each row, a sheet for one person and a question before a change. The table is there without scripts, and two thirds of its HTML are the class names of those controls: gzipped it is as light as others.",
+  },
+  "/docs/blocks/settings-members/": {
+    html: 143 * kB,
+    gz: 24 * kB,
+    why: "It is made of 20 components and eight files, each with its link or its button to copy.",
+  },
+  "/blocks/settings-notifications/": {
+    html: 286 * kB,
+    why: "A table of what can be told by which way, a box to tick in each cell, all there without scripts. Two thirds of it are class names, nearly 3 kB for each box: gzipped it is as light as others.",
+  },
+  "/blocks/settings-appearance/": {
+    script: 352 * kB,
+    why: "Cards, colours and switches, and below them three lists and a field for the time zone, with all zones of the world to search in.",
+  },
   "/docs/components/resource-scheduler/": {
     script: 470 * kB,
     why: "Four calendars with rows for people and rooms. Events are moved in them, and changed in a panel with its form.",
