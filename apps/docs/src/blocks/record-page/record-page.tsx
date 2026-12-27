@@ -321,7 +321,8 @@ function OneRecord({
             moreLabel={labels.morePages}
             backLabel={labels.backTo}
             {...(renderLink && {
-              renderLink: ({ href }: { href?: string }) => renderLink({ href: href ?? "" }),
+              renderLink: ({ href }: { href?: string | undefined }) =>
+                renderLink({ href: href ?? "" }),
             })}
           />
         </PageHeaderTop>

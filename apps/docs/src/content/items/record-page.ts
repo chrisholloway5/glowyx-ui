@@ -10,9 +10,7 @@ export default {
     "One record on a page of its own: its state, tabs for what belongs to it, its facts at the side, and what can be done with it.",
   keywords: [
     "detail page",
-    "details",
     "entity page",
-    "profile",
     "tabs",
     "history",
     "audit trail",
