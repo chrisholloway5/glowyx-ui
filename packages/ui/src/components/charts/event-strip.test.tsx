@@ -372,6 +372,43 @@ describe("EventStrip", () => {
     for (const stroke of strokes) expect(stroke).not.toHaveAttribute("stroke-opacity");
   });
 
+  it("picks nothing where nobody asked for it", () => {
+    render(strip());
+    fireEvent.focus(slider());
+    key("Enter");
+    expect(document.querySelector("[data-picked]")).toBeNull();
+  });
+
+  it("marks and notes only the rows that can't be lined up", () => {
+    render(strip({ alignOn: { a: at("10:01"), b: at("10:03") }, from: undefined, to: undefined }));
+    const names = Array.from(all("name"), (name) => name.textContent);
+    expect(names).toEqual(["Server 1", "Server 2", "Server 3 *"]);
+    expect(Array.from(all("note"), (note) => note.textContent)).toEqual([
+      expect.not.stringContaining("Server"),
+      "* Server 3, nothing to line it up on",
+    ]);
+  });
+
+  it("draws for the eye from left to right, and leaves the words to the slider and the table", () => {
+    render(strip());
+    expect(all("body")[0]).toHaveAttribute("dir", "ltr");
+    for (const slot of ["names", "rows", "axis"])
+      expect(all(slot)[0]).toHaveAttribute("aria-hidden", "true");
+    expect(all("tick-major")).toHaveLength(1);
+    const colours = Array.from(all("stroke"), (stroke) => stroke.getAttribute("stroke"));
+    expect(new Set(colours).size).toBe(2);
+    expect(colours).not.toContain(null);
+  });
+
+  it("marks the stretch that it speaks of, and says it beside the button", () => {
+    render(strip({ onValueChange: () => {} }));
+    expect(all("active")).toHaveLength(0);
+    fireEvent.focus(slider());
+    expect(all("active")).toHaveLength(1);
+    expect(all("active")[0]?.parentElement).toBe(all("row")[0]);
+    expect(all("action-text")[0]).toHaveTextContent(says() ?? "nothing");
+  });
+
   it("has no axe violations", async () => {
     render(strip({ onValueChange: () => {} }));
     await expectNoA11yViolations(document.body);
