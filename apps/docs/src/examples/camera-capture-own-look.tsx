@@ -22,6 +22,7 @@ export default function CameraCaptureOwnLook() {
         ) : (
           <video
             ref={videoRef}
+            tabIndex={-1}
             muted
             aria-label="Camera preview"
             className="size-full -scale-x-100 object-cover"

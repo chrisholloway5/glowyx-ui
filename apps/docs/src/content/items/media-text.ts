@@ -83,7 +83,7 @@ export default {
       id: "video",
       title: "Videos and moving light",
       text: "A video or another element can't be the background of letters. So the words stand on a panel in the page's own colour, and each letter is a hole in it. On a card, set `panel=\"card\"`, and on any other plain colour set `--glowyx-media-text-panel`. Over a picture or a gradient the panel would show: use `image` there. In a `<p>` put only what HTML allows in one, such as a video. An Aurora needs a heading or a `<div>`.",
-      code: '<MediaText\n  render={<h1 />}\n  media={<video src="/tide.mp4" poster="/tide.jpg" autoPlay muted loop playsInline />}\n>\n  High tide\n</MediaText>',
+      code: '<MediaText\n  render={<h1 />}\n  media={<video src="/tide.mp4" poster="/tide.jpg" autoPlay muted loop playsInline tabIndex={-1} />}\n>\n  High tide\n</MediaText>',
     },
   ],
   examples: ["media-text-basic", "media-text-drift", "media-text-light", "media-text-video"],

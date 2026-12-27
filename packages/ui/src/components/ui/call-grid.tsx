@@ -209,6 +209,8 @@ function StreamPicture({ stream, mirrored, whole }: PictureProps & { stream: Med
     <video
       ref={video as RefObject<HTMLVideoElement>}
       data-slot="call-tile-picture"
+      // Firefox stops at every video with Tab.
+      tabIndex={-1}
       autoPlay
       playsInline
       // The sound has an element of its own, which goes on while this one comes and goes.
