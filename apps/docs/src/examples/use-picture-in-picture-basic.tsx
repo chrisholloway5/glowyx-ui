@@ -58,6 +58,7 @@ export default function UsePictureInPictureBasic() {
         muted
         autoPlay
         playsInline
+        tabIndex={-1}
         className="aspect-video w-full rounded-lg bg-muted"
       />
       {supported && (
