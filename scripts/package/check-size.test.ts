@@ -57,7 +57,7 @@ ${extra}
 ${icon("Calendar")}${icon("Camera")}`;
 
 /** Text that is over the budget even gzipped, as hashes hardly shrink. */
-const heavy = Array.from({ length: 400 }, (_, i) =>
+const heavy = Array.from({ length: 600 }, (_, i) =>
   createHash("sha512").update(`${i}`).digest("base64"),
 ).join("");
 
@@ -68,8 +68,15 @@ const pieces = [
   ["GradientText", "components/effects/gradient-text.js"],
 ] as const;
 
+/** What nobody looks at one by one: Button, and the two that are weighed together. */
+const others = [
+  ["Button", "components/ui/button.js"],
+  ["DataGrid", "components/ui/data-grid.js"],
+  ["useDataTable", "hooks/use-data-table.js"],
+] as const;
+
 /** As the compiler leaves it: a comma stays where a type was. */
-const index = [...pieces, ["Button", "components/ui/button.js"]]
+const index = [...pieces, ...others]
   .map(([name, path]) => `export { ${name}, } from "./${path}";\n`)
   .join("");
 
@@ -79,9 +86,11 @@ function install(changed: Record<string, string> = {}): void {
     "package.json": manifest(["*.css"]),
     "dist/index.js": index,
     ...Object.fromEntries(
-      pieces.map(([name, path]) => [`dist/${path}`, component(name, name.toLowerCase())]),
+      [...pieces, ...others].map(([name, path]) => [
+        `dist/${path}`,
+        component(name, name.toLowerCase()),
+      ]),
     ),
-    "dist/components/ui/button.js": component("Button", "button"),
     "dist/icons/index.js": `export { BellIcon, BellSolidIcon } from "./icons-b.js";
 export { CalendarIcon, CalendarSolidIcon, CameraIcon, CameraSolidIcon } from "./icons-ca.js";
 `,
@@ -278,6 +287,22 @@ export { ChartLegend } from "./components/charts/chart-legend.js";
       printed: "",
       problems: expect.stringMatching(
         /^the aurora build is \d+ B gzipped, over its budget of \d+ B\n$/,
+      ),
+    });
+  });
+
+  it("fails a data grid over its budget, or with a part that an app has to ask for", () => {
+    const extra = `import { text } from "./data-grid-editing.js";\nglobalThis.probe = text;`;
+    install({
+      "dist/components/ui/data-grid.js": component("DataGrid", "data-grid", extra),
+      "dist/components/ui/data-grid-editing.js": `export const text = "${heavy}";`,
+    });
+
+    expect(check()).toEqual({
+      code: 1,
+      printed: "",
+      problems: expect.stringMatching(
+        /^the data grid build contains data-grid-editing\nthe data grid build is \d+ B gzipped, over its budget of \d+ B\n$/,
       ),
     });
   });

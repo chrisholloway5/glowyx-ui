@@ -1,8 +1,8 @@
 /**
  * Verifies what an app bundles from the built package: Button brings no chart or effect code, each
  * chart and effect comes without the others (but a chart may bring the parts that charts are made
- * of), an icon brings only itself, and an icon and the effects of size-budgets.ts fit their budgets with
- * all that they bring. What a piece's own file weighs is size.ts's work. Exits non-zero with one line
+ * of), an icon brings only itself, and an icon, the effects and the pieces used together that
+ * size-budgets.ts names fit their budgets with all that they bring. What a piece's own file weighs is size.ts's work. Exits non-zero with one line
  * per problem, or prints `size ok (<n> charts and effects)`. Run:
  * `node scripts/package/check-size.ts [app]`, where `app` is a folder with glowyx-ui in its
  * node_modules (default: this repo).
@@ -11,7 +11,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { build, createLogger, type Rolldown } from "vite";
-import { drawnIcons, effects } from "./size-budgets.ts";
+import { drawnIcons, effects, together } from "./size-budgets.ts";
 
 const app = process.argv[2] ?? join(import.meta.dirname, "..", "..");
 const modules = join(app, "node_modules");
@@ -138,6 +138,21 @@ async function checkPiece(path: string): Promise<string[]> {
   return found;
 }
 
+async function checkTogether(label: string): Promise<string[]> {
+  const { names = [], budget = 0, without = [] } = together[label] ?? {};
+  const all = await bundle(label, names);
+  if (!all) return [];
+  const brought = all.files.map((file) => nameOf(file.replaceAll("\\", "/")));
+  const others = without.filter((other) => brought.includes(other));
+  const size = gzipSync(all.code).length;
+  return [
+    ...(others.length > 0 ? [`the ${label} build contains ${others.join(", ")}`] : []),
+    ...(size > budget
+      ? [`the ${label} build is ${size} B gzipped, over its budget of ${budget} B`]
+      : []),
+  ];
+}
+
 for (const id of Object.keys(effects)) {
   if (!pieces.includes(`components/effects/${id}.js`))
     problems.push(`size-budgets.ts has a budget for ${id}, which is no effect`);
@@ -153,6 +168,7 @@ await Promise.all(
   }),
 );
 problems.push(...results.flat(), ...(await checkIcon()));
+for (const label of Object.keys(together)) problems.push(...(await checkTogether(label)));
 
 /** One icon in one style: its paths, and the few lines that all icons share. */
 async function checkIcon(): Promise<string[]> {
