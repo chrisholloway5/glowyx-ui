@@ -27,6 +27,8 @@ interface Drag {
   /** The value under the press. */
   pressed: number;
   before: ChartRange;
+  /** Whether that ended at the latest row, and so goes on with new ones. */
+  atEnd: boolean;
   moved: boolean;
 }
 
@@ -53,9 +55,9 @@ export function useBrushDrag({
 }) {
   const { places, state } = rows;
   const last = places.length - 1;
-  const latest = useRef({ rows, domain, held, disabled, onRangeCommitted });
+  const latest = useRef({ rows, domain, held, onRangeCommitted });
   useBrowserLayoutEffect(() => {
-    latest.current = { rows, domain, held, disabled, onRangeCommitted };
+    latest.current = { rows, domain, held, onRangeCommitted };
   });
 
   /** Moves one end to the row at `at`, and never past the other. */
@@ -66,11 +68,12 @@ export function useBrushDrag({
     let next = at;
     if (end === 0) while (next > 0 && other - (places[next] as number) < least) next--;
     else while (next < places.length - 1 && (places[next] as number) - other < least) next++;
+    const value = places[next] as number;
     // Beyond the data, so that the end is the data's own, and new rows are followed.
-    const value =
-      next === 0 ? -Infinity : next === places.length - 1 ? Infinity : (places[next] as number);
     state.set(
-      end === 0 ? [value, state.range?.[1] ?? Infinity] : [state.range?.[0] ?? -Infinity, value],
+      end === 0
+        ? [next === 0 ? -Infinity : value, state.range?.[1] ?? Infinity]
+        : [state.range?.[0] ?? -Infinity, next === places.length - 1 ? Infinity : value],
     );
   };
 
@@ -109,7 +112,8 @@ export function useBrushDrag({
     }
     drag.current = null;
     window.removeEventListener("keydown", onEscape, true);
-    commit(now.before);
+    // Without a step of the reader's own it was the data that moved it.
+    if (now.moved || now.kind === "beside") commit(now.before);
   };
   // Made once for the listener on the window: it reads nothing but refs.
   const [onEscape] = useState(() => {
@@ -123,7 +127,11 @@ export function useBrushDrag({
       waiting.current = null;
       drag.current = null;
       window.removeEventListener("keydown", listen, true);
-      latest.current.rows.state.set(now.before);
+      const { places, state } = latest.current.rows;
+      const { before } = now;
+      // Back to the stretch that it was, which has gone on with the rows that came meanwhile.
+      const on = before && now.atEnd ? (places[places.length - 1] ?? before[1]) - before[1] : 0;
+      state.set(before && [before[0] + on, before[1] + on]);
     };
     return listen;
   });
@@ -142,7 +150,8 @@ export function useBrushDrag({
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (disabled || event.button !== 0 || last < 1 || drag.current) return;
     event.preventDefault();
-    const handle = (event.target as Element).closest<HTMLElement>("[data-end]")?.dataset.end;
+    const target = event.target as Element;
+    const handle = target.closest<HTMLElement>("[data-end]")?.dataset.end;
     const pressed = valueAt(event.clientX);
     const range = state.range;
     const kind: Drag["kind"] =
@@ -152,7 +161,8 @@ export function useBrushDrag({
           ? "to"
           : !range
             ? "draw"
-            : pressed >= range[0] && pressed <= range[1]
+            : target.matches('[data-slot="chart-brush-body"]') ||
+                (pressed >= range[0] && pressed <= range[1])
               ? "move"
               : "beside";
     const edge = kind === "from" ? held[0] : kind === "to" ? held[1] : null;
@@ -169,6 +179,7 @@ export function useBrushDrag({
       grab,
       pressed,
       before: range,
+      atEnd: range?.[1] === places[last],
       moved: false,
     };
     if (edge !== null) inputs[kind === "from" ? 0 : 1]?.current?.focus({ preventScroll: true });
@@ -179,7 +190,8 @@ export function useBrushDrag({
   const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
     const now = drag.current;
     if (!now || event.pointerId !== now.id) return;
-    // Let go where nobody told us.
+    // Taken out of the hand by the app, or let go where nobody told us.
+    if (disabled) return end(false);
     if (event.buttons === 0) return end(true);
     if (!now.moved && Math.abs(event.clientX - now.x) <= STILL) return;
     now.moved = true;

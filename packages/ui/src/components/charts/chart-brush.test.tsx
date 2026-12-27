@@ -115,7 +115,7 @@ describe("ChartBrush", () => {
     expect(shown()[1]).toBe("Day 100");
     key(start(), "Home");
     expect(change).toHaveBeenLastCalledWith(null);
-    expect(commit).toHaveBeenCalledTimes(commit.mock.calls.length);
+    expect(commit).toHaveBeenCalledTimes(8);
     act(() => vi.advanceTimersByTime(600));
     expect(screen.getByRole("status")).toHaveTextContent("Showing Day 0 to Day 100, 101 of 101");
   });
@@ -187,6 +187,20 @@ describe("ChartBrush", () => {
     move(100);
     up(100);
     expect(shown()).toEqual(["Day 35", "Day 37"]);
+  });
+
+  it("moves a narrow window by the room between its ends, though that is wider", () => {
+    render(brush({ defaultRange: [49, 51] }));
+    const body = document.querySelector('[data-slot="chart-brush-body"]') as HTMLElement;
+    // 3 px beside the window, which is 8 px wide: it neither jumps there nor draws a new one.
+    down(207, body);
+    move(247);
+    up(247);
+    expect(shown()).toEqual(["Day 59", "Day 61"]);
+    // With everything in view a drag there draws, so there is nothing to take hold of.
+    key(start(), "Home");
+    key(end(), "End");
+    expect(document.querySelector('[data-slot="chart-brush-body"]')).toBeNull();
   });
 
   it("centres the window on a press beside it, and draws a new one by a drag there", () => {
@@ -363,13 +377,77 @@ describe("ChartBrush", () => {
     act(() => end().focus());
     down(200);
     rerender(brush({ data: [] }));
-    expect(screen.queryByRole("slider")).toBeNull();
+    // An app that asks for finer rows has none for a moment.
+    expect(document.activeElement).toBe(end());
+    expect(end()).toHaveAttribute("aria-disabled", "true");
+    expect(end().tabIndex).toBe(-1);
+    expect(document.querySelector('[data-slot="chart-brush-window"]')).toBeNull();
+    key(end(), "ArrowLeft");
     move(300);
     up(300);
+    expect(change).not.toHaveBeenCalled();
     rerender(brush({ data: rows.slice(0, 1) }));
     down(200);
     move(300);
     expect(change).not.toHaveBeenCalledWith(expect.arrayContaining([Number.NaN]));
+    rerender(brush());
+    expect(document.activeElement).toBe(end());
+    expect(end().tabIndex).toBe(0);
+  });
+
+  it("lets go of a drag when the app switches it off", () => {
+    const { rerender } = render(brush({ defaultRange: [25, 75] }));
+    down(200);
+    move(220);
+    rerender(brush({ disabled: true }));
+    move(260);
+    expect(shown()).toEqual(["Day 30", "Day 80"]);
+    expect(commit).toHaveBeenCalledTimes(1);
+    rerender(brush());
+    move(300);
+    expect(shown()).toEqual(["Day 30", "Day 80"]);
+  });
+
+  it("takes rows that come during a press for no choice of the reader's", () => {
+    const more = [...rows, { day: "Day 101", steps: 1 }, { day: "Day 102", steps: 2 }];
+    const { rerender } = render(brush({ defaultRange: [80, 100] }));
+    down(380);
+    rerender(brush({ data: more }));
+    up(380);
+    expect(shown()).toEqual(["Day 82", "Day 102"]);
+    expect(commit).not.toHaveBeenCalled();
+  });
+
+  it("goes back with Escape to the latest rows, also where some have come", () => {
+    const more = [...rows, { day: "Day 101", steps: 1 }, { day: "Day 102", steps: 2 }];
+    const { rerender } = render(brush({ defaultRange: [80, 100] }));
+    down(360);
+    move(300);
+    rerender(brush({ data: more }));
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(shown()).toEqual(["Day 82", "Day 102"]);
+    // One that didn't end there stays where it was, and all stays all.
+    key(end(), "PageDown");
+    down(340);
+    move(300);
+    rerender(brush({ data: [...more, { day: "Day 103", steps: 3 }] }));
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(shown()).toEqual(["Day 82", "Day 92"]);
+    key(start(), "Home");
+    key(end(), "End");
+    down(100);
+    move(200);
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(change).toHaveBeenLastCalledWith(null);
+  });
+
+  it("goes down to a single row with a shortest stretch of none", () => {
+    render(brush({ minSpan: 0 }));
+    key(start(), "End");
+    expect(shown()).toEqual(["Day 100", "Day 100"]);
+    key(start(), "Home");
+    key(end(), "Home");
+    expect(shown()).toEqual(["Day 0", "Day 0"]);
   });
 
   it("is read but not moved while disabled", () => {

@@ -154,6 +154,14 @@ const Window = forwardRef<HTMLElement, Common & { rows: Rows }>(function Window(
     inputs,
   });
 
+  // The ends stand inside the window, and outside one that has no room for them and for 24 px between, by which it is
+  // moved.
+  const lefts = [
+    `max(0px, min(${from}%, ${middle}% - 2.25rem, 100% - 4.5rem))`,
+    `min(100% - 1.5rem, max(${to}% - 1.5rem, ${middle}% + 0.75rem, 3rem))`,
+  ];
+  // Without rows they stay, for whoever has the focus on one while other rows are on their way.
+  const isOff = disabled || last < 1;
   const handle = (which: 0 | 1) => {
     const at = which === 0 ? held[0] : held[1];
     return (
@@ -162,15 +170,10 @@ const Window = forwardRef<HTMLElement, Common & { rows: Rows }>(function Window(
         data-end={which}
         className={cn(
           "absolute inset-y-0 flex w-6 items-center justify-center rounded-sm has-[input:focus-visible]:outline-hidden has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-ring",
-          disabled ? "cursor-default" : "cursor-ew-resize",
+          isOff ? "cursor-default" : "cursor-ew-resize",
+          last < 1 && "opacity-0",
         )}
-        style={{
-          // The ends stand inside the window, and outside one that has no room for them.
-          left:
-            which === 0
-              ? `max(0px, min(${from}%, ${middle}% - 1.5rem, 100% - 3rem))`
-              : `min(100% - 1.5rem, max(${to}% - 1.5rem, ${middle}%, 1.5rem))`,
-        }}
+        style={{ left: lefts[which] }}
       >
         <span
           data-slot="chart-brush-grip"
@@ -192,9 +195,10 @@ const Window = forwardRef<HTMLElement, Common & { rows: Rows }>(function Window(
           aria-valuetext={name(at)}
           suppressHydrationWarning
           // Not `disabled`: what has the focus keeps it.
-          aria-disabled={disabled || undefined}
+          aria-disabled={isOff || undefined}
+          tabIndex={last < 1 ? -1 : undefined}
           onChange={(event) => {
-            if (disabled || last < 1) return;
+            if (isOff) return;
             const before = state.range;
             flushSync(() => moveEnd(which, Number(event.target.value)));
             commit(before);
@@ -204,7 +208,7 @@ const Window = forwardRef<HTMLElement, Common & { rows: Rows }>(function Window(
             const next = brushKey(event.key, at, Math.max(0, last));
             if (next === null) return;
             event.preventDefault();
-            if (disabled || last < 1 || next === at) return;
+            if (isOff || next === at) return;
             const before = state.range;
             flushSync(() => moveEnd(which, next));
             commit(before);
@@ -230,25 +234,30 @@ const Window = forwardRef<HTMLElement, Common & { rows: Rows }>(function Window(
           className={cn(
             "relative touch-pan-y touch-pinch-zoom border-border border-b",
             size === "sm" ? "h-8" : "h-12",
-            disabled ? "cursor-default opacity-100" : "cursor-crosshair",
+            isOff ? "cursor-default" : "cursor-crosshair",
           )}
           {...handlers}
         >
           <ChartBrushPreview lines={rows.lines} places={places} domain={domain} preview={preview} />
           {last > 0 ? (
-            <>
-              <span
-                data-slot="chart-brush-window"
-                className={cn(
-                  "absolute inset-y-0 rounded-sm border-2 bg-primary/10 forced-colors:border-[Highlight]",
-                  disabled ? "border-muted-foreground" : "cursor-grab border-primary",
-                )}
-                style={{ left: `${from}%`, width: `${round(to - from)}%` }}
-              />
-              {handle(0)}
-              {handle(1)}
-            </>
+            <span
+              data-slot="chart-brush-window"
+              className={cn(
+                "absolute inset-y-0 rounded-sm border-2 bg-primary/10 forced-colors:border-[Highlight]",
+                disabled ? "border-muted-foreground" : "border-primary",
+              )}
+              style={{ left: `${from}%`, width: `${round(to - from)}%` }}
+            />
           ) : null}
+          {state.range ? (
+            <span
+              data-slot="chart-brush-body"
+              className={cn("absolute inset-y-0", !disabled && "cursor-grab")}
+              style={{ left: `calc(${lefts[0]} + 1.5rem)`, right: `calc(100% - ${lefts[1]})` }}
+            />
+          ) : null}
+          {handle(0)}
+          {handle(1)}
         </div>
       ),
     },
