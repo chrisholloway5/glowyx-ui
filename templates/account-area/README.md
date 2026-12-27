@@ -31,7 +31,7 @@ The sixteen mails are in `mails/letters.ts`. `renderMail` in `mails/render.tsx` 
 Then take the stand-in out:
 
 1. Delete `stand-in/`, `app/sample/` and `app/api/sample/`.
-2. Delete `<SampleStrip />` in `components/front.tsx` and `components/hall.tsx`, and the page `sample` in `content/site.ts`.
+2. Delete `<SampleStrip />` in `components/front.tsx` and `components/hall.tsx`, and the pages `sample` and `sampleCard` in `content/site.ts`.
 3. In `lib/ask.ts` write `return askServer(act, input, options)` in `ask`, and delete the part for `NEXT_PUBLIC_WITHOUT_SERVER`.
 
 TypeScript names whatever is still missing.
