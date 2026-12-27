@@ -34,19 +34,26 @@ const unavailable: Answer = { status: "unavailable", word: null };
 
 /** Chrome falls silent after some 15 seconds of one text, so a long one is spoken in pieces. */
 const LONGEST = 200;
+/** As long to say in Chinese, Japanese and Korean, where a sign is a syllable or a word. */
+const LONGEST_IN_SIGNS = 60;
+const SIGNS = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;
 const SENTENCE_ENDS = /[.!?\u2026]["'\u201d\u2019)]*\s+|[\u3002\uff01\uff1f]|\n/g;
+/** How long a voice may take to begin, one from the network too. On a device without any nothing ever happens. */
+const PATIENCE = 10_000;
 
-function cut(text: string) {
+function cut(text: string, rate: number) {
+  const slowness = Math.min(1, Math.max(0.1, rate));
+  const longest = Math.floor((SIGNS.test(text) ? LONGEST_IN_SIGNS : LONGEST) * slowness);
   const pieces: { text: string; start: number }[] = [];
   let start = 0;
   while (start < text.length) {
-    let piece = text.slice(start, start + LONGEST);
+    let piece = text.slice(start, start + longest);
     if (piece.length < text.length - start) {
       // After a sentence, or between two words.
       const end = [...piece.matchAll(SENTENCE_ENDS)].at(-1) ?? [...piece.matchAll(/\s+/g)].at(-1);
       if (end) piece = piece.slice(0, end.index + end[0].length);
     }
-    pieces.push({ text: piece, start });
+    if (piece.trim()) pieces.push({ text: piece, start });
     start += piece.length;
   }
   return pieces;
@@ -74,6 +81,7 @@ function createSpeech() {
   let own: SpeechSynthesisUtterance | undefined;
   /** Android ends what is paused. */
   let isBroken = false;
+  let patience: ReturnType<typeof setTimeout> | undefined;
   const listeners = new Set<() => void>();
 
   const say = (status: SpeechStatus, word: Answer["word"] = null) => {
@@ -81,14 +89,18 @@ function createSpeech() {
     for (const listener of [...listeners]) listener();
   };
 
+  /** Ours has ended. The browser may speak for somebody else by now, so it is left alone. */
   const end = (status: SpeechStatus) => {
-    const isOurs = own !== undefined && own === spoken;
+    if (own === spoken) spoken = undefined;
     own = undefined;
-    if (isOurs) {
-      spoken = undefined;
-      silence();
-    }
+    clearTimeout(patience);
     if (status !== answer.status) say(status);
+  };
+
+  const stop = (status: SpeechStatus) => {
+    const isOurs = own !== undefined && own === spoken;
+    end(status);
+    if (isOurs) silence();
   };
 
   const next = () => {
@@ -103,8 +115,7 @@ function createSpeech() {
     const voice = speechSynthesis.getVoices().find((one) => one.voiceURI === options.voice);
     if (voice) utterance.voice = voice;
     // Android goes by the language and not by the voice.
-    const lang = voice?.lang ?? options.lang;
-    if (lang) utterance.lang = lang;
+    utterance.lang = voice?.lang ?? options.lang ?? document.documentElement.lang;
     utterance.rate = options.rate ?? 1;
     // What an older one says isn't heard any more.
     const heard =
@@ -119,23 +130,28 @@ function createSpeech() {
       const start = piece.start + charIndex;
       say(answer.status, { start, end: start + length });
     });
+    utterance.onstart = heard(() => clearTimeout(patience));
     utterance.onend = heard(() => {
-      if (answer.status === "paused") {
+      // Somebody else speaks now. Chrome calls that an error, Firefox an end like any other.
+      if (spoken !== utterance || speechSynthesis.pending) {
+        end("idle");
+      } else if (answer.status === "paused") {
         isBroken = true;
-        return;
+      } else {
+        at += 1;
+        next();
       }
-      at += 1;
-      next();
     });
     utterance.onerror = heard(({ error }: SpeechSynthesisErrorEvent) => {
       const isEnded = error === "canceled" || error === "interrupted";
       if (isEnded && answer.status === "paused" && spoken === utterance) isBroken = true;
-      // Another component speaks now.
       else end(isEnded ? "idle" : "failed");
     });
     own = utterance;
     spoken = utterance;
     isBroken = false;
+    clearTimeout(patience);
+    patience = setTimeout(() => stop("failed"), PATIENCE);
     speechSynthesis.speak(utterance);
   };
 
@@ -152,7 +168,9 @@ function createSpeech() {
     },
     arrive() {
       isHere = true;
-      const leave = () => end("idle");
+      // Chrome begins to look for the voices at the first question, and has none until then.
+      window.speechSynthesis?.getVoices();
+      const leave = () => stop("idle");
       // Chrome goes on speaking when somebody has left the page.
       window.addEventListener("pagehide", leave);
       return () => {
@@ -163,17 +181,19 @@ function createSpeech() {
     },
     actions: {
       speak(text: string) {
-        if (!isHere || !("speechSynthesis" in window) || !text.trim()) return;
+        if (!isHere || !("speechSynthesis" in window)) return;
+        if (!text.trim()) return stop("idle");
         own = undefined;
         spoken = undefined;
         silence();
-        pieces = cut(text);
+        pieces = cut(text, options.rate ?? 1);
         at = 0;
         say("speaking");
         next();
       },
       pause() {
         if (answer.status !== "speaking" || own !== spoken) return;
+        clearTimeout(patience);
         say("paused", answer.word);
         window.speechSynthesis.pause();
       },
@@ -188,7 +208,7 @@ function createSpeech() {
         silence();
         next();
       },
-      stop: () => end("idle"),
+      stop: () => stop("idle"),
     },
   };
 }

@@ -20,6 +20,7 @@ class FakeUtterance {
   lang = "";
   rate = 1;
   voice: FakeVoice | null = null;
+  onstart: (() => void) | null = null;
   onend: (() => void) | null = null;
   onerror: ((event: { error: string }) => void) | null = null;
   onboundary: ((event: { name?: string; charIndex: number; charLength: number }) => void) | null =
@@ -35,6 +36,9 @@ const said: FakeUtterance[] = [];
 
 class FakeSynthesis {
   paused = false;
+
+  /** One waits behind what is being said, or for its turn after a cancel. */
+  pending = false;
 
   speak(utterance: FakeUtterance): void {
     said.push(utterance);
@@ -386,6 +390,127 @@ describe("useSpeech", () => {
     expect(onEnd).not.toHaveBeenCalled();
     speak("Three.");
     expect(said).toHaveLength(0);
+  });
+
+  it.each([
+    ["Chrome", (one: FakeUtterance) => one.onerror?.({ error: "interrupted" })],
+    ["Firefox", (one: FakeUtterance) => one.onend?.()],
+  ])("lets other code speak that has taken the voice, as %s tells it", (_, tell) => {
+    const onEnd = vi.fn();
+    const { result } = start({ options: { onEnd } });
+    act(() => result.current.speak("One two three. ".repeat(30)));
+    const mine = current();
+    // What VoicePicker does for a sample. The browser tells us a little later.
+    said.length = 0;
+    synth.speak(new FakeUtterance("A sample."));
+    synth.pending = true;
+    act(() => tell(mine));
+    expect(said.map(({ text }) => text)).toEqual(["A sample."]);
+    expect(result.current.status).toBe("idle");
+    expect(onEnd).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["speaks", false],
+    ["is paused", true],
+  ])(
+    "doesn't go on when another component speaks while it %s, and Firefox says so late",
+    (_, isPaused) => {
+      const mine = start();
+      act(() => mine.result.current.speak("One two three. ".repeat(30)));
+      const first = current();
+      if (isPaused) act(() => mine.result.current.pause());
+      const other = renderHook(() => useSpeech());
+      vi.spyOn(synth, "cancel").mockImplementation(() => {
+        said.length = 0;
+      });
+      act(() => other.result.current.speak("Theirs."));
+      act(() => first.onend?.());
+      expect(said.map(({ text }) => text)).toEqual(["Theirs."]);
+      expect(mine.result.current.status).toBe("idle");
+      expect(other.result.current.status).toBe("speaking");
+    },
+  );
+
+  it.each([
+    [0.5, "word ", 100],
+    [0.1, "word ", 20],
+    [1, "これは長い文章です、", 60],
+    [2, "word ", 200],
+  ])("at a rate of %s it takes shorter pieces of %s", (rate, words, longest) => {
+    const { result } = start({ options: { rate } });
+    act(() => result.current.speak(words.repeat(90)));
+    expect(current().text.length).toBeLessThanOrEqual(longest);
+    expect(current().text.length).toBeGreaterThan(longest / 2);
+  });
+
+  it("leaves out a piece that is only empty space, and still counts it", () => {
+    const { result } = start();
+    act(() => result.current.speak(`One.\n${" ".repeat(400)}Two.${" ".repeat(300)}`));
+    act(() => endCurrent());
+    const second = current();
+    expect(second.text).toContain("Two.");
+    act(() => say(second, second.text.indexOf("Two"), 3));
+    expect(result.current.word).toEqual({ start: 405, end: 408 });
+    act(() => endCurrent());
+    expect(said).toHaveLength(0);
+    expect(result.current.status).toBe("idle");
+  });
+
+  it("falls silent for an empty text", () => {
+    const { result } = start();
+    act(() => result.current.speak("Hello there."));
+    act(() => result.current.speak(" "));
+    expect(said).toHaveLength(0);
+    expect(result.current.status).toBe("idle");
+  });
+
+  it("asks for the voices when it comes, for Chrome has none at the first question", () => {
+    const ask = vi.spyOn(synth, "getVoices");
+    start();
+    expect(ask).toHaveBeenCalled();
+  });
+
+  it("names the language of the page where none is given", () => {
+    document.documentElement.lang = "de";
+    const { result } = start();
+    act(() => result.current.speak("Guten Tag."));
+    expect(current().lang).toBe("de");
+    document.documentElement.lang = "";
+  });
+
+  describe("on a device that has no voice, where nothing happens at all", () => {
+    beforeEach(() => void vi.useFakeTimers());
+    afterEach(() => void vi.useRealTimers());
+
+    it("has failed after ten seconds", () => {
+      const { result } = start();
+      act(() => result.current.speak("Hello there."));
+      act(() => void vi.advanceTimersByTime(9_999));
+      expect(result.current.status).toBe("speaking");
+      act(() => void vi.advanceTimersByTime(1));
+      expect(result.current.status).toBe("failed");
+      expect(said).toHaveLength(0);
+      act(() => result.current.speak("Once more."));
+      expect(result.current.status).toBe("speaking");
+    });
+
+    it("waits no longer once it has begun, was stopped or has gone", () => {
+      const { result, unmount } = start();
+      act(() => result.current.speak("Hello there."));
+      act(() => current().onstart?.());
+      expect(vi.getTimerCount()).toBe(0);
+      act(() => result.current.speak("Hello there."));
+      expect(vi.getTimerCount()).toBe(1);
+      act(() => result.current.pause());
+      expect(vi.getTimerCount()).toBe(0);
+      act(() => result.current.speak("Hello there."));
+      act(() => result.current.stop());
+      expect(vi.getTimerCount()).toBe(0);
+      act(() => result.current.speak("Hello there."));
+      unmount();
+      expect(vi.getTimerCount()).toBe(0);
+    });
   });
 
   it("ends only what it says when it goes, and not what another component says", () => {
