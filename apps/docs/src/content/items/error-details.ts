@@ -66,7 +66,7 @@ export default {
     "copy error",
   ],
   imports: ["ErrorDetails"],
-  usage: '<ErrorDetails code="4F2A-91" error={error} />',
+  usage: '<ErrorDetails code="4F2A-91" error={new Error("No totals for December")} />',
   examples: ["error-details-basic", "error-details-with-send", "error-details-in-a-boundary"],
   exampleTitles: {
     "error-details-with-send": "Sent to support",

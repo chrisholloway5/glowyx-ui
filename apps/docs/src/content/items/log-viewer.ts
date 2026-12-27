@@ -68,9 +68,17 @@ export default {
   description: "Reads long and live logs: follows the end, filters by level and searches.",
   category: "data-display",
   keywords: ["logs", "live tail", "console output", "ansi", "server log", "log search"],
-  imports: ["LogViewer", "LogToolbar", "useLogBuffer", "parseLogLine"],
+  imports: ["LogViewer", "LogToolbar", "useLogBuffer"],
   usage:
-    'const { lines, push, dropped } = useLogBuffer();\n\n<LogViewer label="Server log" lines={lines} dropped={dropped} live>\n  <LogToolbar />\n</LogViewer>',
+    'export function ServerLog() {
+  const { lines, dropped } = useLogBuffer();
+
+  return (
+    <LogViewer label="Server log" lines={lines} dropped={dropped} live>
+      <LogToolbar />
+    </LogViewer>
+  );
+}',
   examples: ["log-viewer-live", "log-viewer-finished", "log-viewer-search", "log-viewer-details"],
   exampleTitles: {
     "log-viewer-live": "A live log",
@@ -98,16 +106,14 @@ export default {
   props: [
     {
       component: "LogViewer",
-      rows: { ...ownProps, render: renderRow },
+      rows: ...ownProps, render: renderRow ,
       inherits: renderNote("div"),
     },
   ],
   variants: {
-    axes: {
       size: ["sm", "md"],
       surface: ["theme", "dark"],
-      text: ["plain", "wrapped", "untimed", "empty"],
-    },
+      text: ["plain", "wrapped", "untimed", "empty"],,
   },
   keyboard: [
     { keys: "Tab", action: "Through the toolbar to the log, then to the buttons of its lines." },

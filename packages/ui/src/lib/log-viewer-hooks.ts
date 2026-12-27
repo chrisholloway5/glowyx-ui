@@ -24,7 +24,7 @@ export interface LogViewerLabels extends LogToolbarLabels {
   level: (level: LogLevel) => string;
   /** Default "No lines yet". */
   empty: string;
-  /** Default "All lines are hidden by the filter". */
+  /** Default "The chosen levels hide every line". */
   allHidden: string;
   /** Default "1,204 older lines were dropped". `count` is written already. */
   dropped: (count: string, number: number) => string;
@@ -65,7 +65,7 @@ export const logWords: LogViewerLabels = {
   download: "Download",
   level: (level) => `${level.charAt(0).toUpperCase()}${level.slice(1)}`,
   empty: "No lines yet",
-  allHidden: "All lines are hidden by the filter",
+  allHidden: "The chosen levels hide every line",
   dropped: (count, number) =>
     `${count} older ${lines(number)} ${number === 1 ? "was" : "were"} dropped`,
   hidden: (count, number) => `${count} ${lines(number)} hidden`,

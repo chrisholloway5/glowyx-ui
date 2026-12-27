@@ -78,7 +78,7 @@ export default {
     "live dashboard",
   ],
   imports: ["RefreshControl"],
-  usage: "<RefreshControl updatedAt={updatedAt} onRefresh={() => load()} />",
+  usage: '<RefreshControl onRefresh={() => fetch("/api/orders")} />',
   examples: ["refresh-control-basic", "refresh-control-every-minute", "refresh-control-paused"],
   exampleTitles: {
     "refresh-control-every-minute": "Loads by itself",

@@ -59,9 +59,8 @@ export default {
     "live chart",
     "zoom time",
   ],
-  imports: ["LiveTimeWindow", "useTimeWindow"],
-  usage:
-    "const [range, setRange] = useState<TimeWindow>({ last: 900 });\nconst { from, to } = useTimeWindow(range);\n\n<LiveTimeWindow value={range} onValueChange={setRange} />",
+  imports: ["LiveTimeWindow"],
+  usage: "<LiveTimeWindow defaultValue={{ last: 3600 }} />",
   examples: ["live-time-window-basic", "live-time-window-typed", "live-time-window-held"],
   exampleTitles: {
     "live-time-window-typed": "Lengths of your own",

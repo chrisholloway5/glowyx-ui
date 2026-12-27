@@ -273,7 +273,7 @@ describe("LogViewer", () => {
     expect(screen.getByText("1,204 older lines were dropped")).toBeInTheDocument();
     expect(screen.getByText("No lines yet")).toBeInTheDocument();
     rerender(<LogViewer label="Server" lines={[entry(1, "a")]} levels={["error"]} />);
-    expect(screen.getByText("All lines are hidden by the filter")).toBeInTheDocument();
+    expect(screen.getByText("The chosen levels hide every line")).toBeInTheDocument();
   });
 
   it("does not draw thousands of rows for one more line", () => {
