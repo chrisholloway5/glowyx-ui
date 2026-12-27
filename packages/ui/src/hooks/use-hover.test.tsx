@@ -120,7 +120,7 @@ describe("useHover", () => {
   it("watches the page only while the pointer is there", () => {
     const begin = vi.spyOn(MutationObserver.prototype, "observe");
     const end = vi.spyOn(MutationObserver.prototype, "disconnect");
-    draw(<Box openDelay={200} />);
+    const view = draw(<Box openDelay={200} />);
     enter();
     expect(begin).toHaveBeenCalled();
     expect(end).not.toHaveBeenCalled();
@@ -131,8 +131,21 @@ describe("useHover", () => {
     wait(200);
     leave();
     expect(end).toHaveBeenCalledTimes(2);
+    // It goes from under the pointer.
+    enter();
+    view.unmount();
+    expect(end).toHaveBeenCalledTimes(3);
     begin.mockRestore();
     end.mockRestore();
+  });
+
+  it("counts the wait from the first sign, however the pointer moves", () => {
+    draw(<Box openDelay={200} />);
+    enter();
+    wait(150);
+    send("pointerMove");
+    wait(50);
+    expect(answer()).toBe("true");
   });
 
   it("turns false when the element goes", () => {
@@ -156,10 +169,28 @@ describe("useHover", () => {
     const element = document.body.appendChild(document.createElement("div"));
     const { result } = renderHook(() => useHover({ current: element }, { onChange: change }));
     act(() => void fireEvent(element, createEvent.pointerEnter(element, { pointerType: "mouse" })));
+    // Something else on the page.
+    await act(async () => document.body.append(document.createElement("p")));
     expect(result.current).toBe(true);
     await act(async () => element.remove());
     expect(result.current).toBe(false);
     expect(change.mock.calls).toEqual([[true], [false]]);
+    // Put back, as by a library that sorts.
+    document.body.append(element);
+    act(() => void fireEvent(element, createEvent.pointerEnter(element, { pointerType: "mouse" })));
+    expect(result.current).toBe(true);
+    element.remove();
+  });
+
+  it("turns false when what holds its shadow root is taken away", async () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    const element = document.createElement("div");
+    host.attachShadow({ mode: "open" }).append(element);
+    const { result } = renderHook(() => useHover({ current: element }));
+    act(() => void fireEvent(element, createEvent.pointerEnter(element, { pointerType: "mouse" })));
+    expect(result.current).toBe(true);
+    await act(async () => host.remove());
+    expect(result.current).toBe(false);
   });
 
   it("turns false and stays so while it is off", () => {
@@ -170,6 +201,23 @@ describe("useHover", () => {
     enter();
     expect(answer()).toBe("false");
     expect(change.mock.calls).toEqual([[true], [false]]);
+  });
+
+  it("is false in the very draw that switches it off", () => {
+    const element = document.body.appendChild(document.createElement("div"));
+    const answers: string[] = [];
+    const view = renderHook(
+      ({ enabled }) => {
+        const hovered = useHover({ current: element }, { enabled });
+        answers.push(`${enabled} ${hovered}`);
+      },
+      { initialProps: { enabled: true } },
+    );
+    act(() => void fireEvent(element, createEvent.pointerEnter(element, { pointerType: "mouse" })));
+    view.rerender({ enabled: false });
+    expect(answers).toContain("true true");
+    expect(answers).not.toContain("false true");
+    element.remove();
   });
 
   it("says false at last when the component goes, and leaves no timer", () => {

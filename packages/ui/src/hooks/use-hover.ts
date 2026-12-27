@@ -51,13 +51,9 @@ export function useHover(
         setHovered(next);
         callChange(next);
       };
-      const unwatch = () => {
-        watcher?.disconnect();
-        watcher = undefined;
-      };
       const forget = () => {
         clearTimeout(timer);
-        unwatch();
+        watcher?.disconnect();
         inside = false;
         tell(false);
       };
@@ -66,9 +62,8 @@ export function useHover(
         inside = next;
         clearTimeout(timer);
         if (next) watch();
-        else unwatch();
+        else watcher?.disconnect();
         const wait = next ? delays.current.openDelay : delays.current.closeDelay;
-        if (next === told) return;
         if (wait > 0) timer = setTimeout(() => tell(next), wait);
         else tell(next);
       };
