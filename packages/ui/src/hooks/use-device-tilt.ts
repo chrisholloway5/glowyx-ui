@@ -15,14 +15,17 @@ export interface DeviceTilt {
   front: number;
   /** Over 0 when its right side is lower, under 0 when its left side is. */
   side: number;
-  /** Which way it is turned, from 0 to 360. Where 0 is differs, so only a change says something. */
+  /**
+   * Which way it is turned, from 0 to 360, more when it is turned to the left. Where 0 is differs, so
+   * only a change says something.
+   */
   turn: number | null;
 }
 
 export interface UseDeviceTiltOptions {
-  /** Called at each word of the sensor, about 60 times a second, without a render. */
+  /** Called at each word of the sensor, about 60 times a second. */
   onTilt?: ((tilt: DeviceTilt) => void) | undefined;
-  /** Called when the device is shaken, once a second at most. */
+  /** Called when the device is shaken there, back and there again, once a second at most. */
   onShake?: (() => void) | undefined;
   /** How hard a shake is, in metres per second squared. Default `15`. */
   shakeAt?: number | undefined;
@@ -30,9 +33,12 @@ export interface UseDeviceTiltOptions {
 
 export interface UseDeviceTiltReturn {
   status: DeviceTiltStatus;
-  /** How it is held now. `null` before the first word. Stays after `stop()`. */
+  /**
+   * How it is held now. `null` before the first word. Stays after `stop()`. A component that doesn't
+   * read it isn't drawn for it.
+   */
   tilt: DeviceTilt | null;
-  /** Begins to listen. Call it in a press: an iPhone asks people first. Whether it hears something. */
+  /** Begins to listen. Call it in a press: some phones ask people first. Whether it hears something. */
   start: () => Promise<boolean>;
   /** Listens no more. */
   stop: () => void;
@@ -92,7 +98,7 @@ function moveOf({ acceleration, accelerationIncludingGravity }: DeviceMotionEven
 
 const isOpposite = (a: Force, b: Force) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2] < 0;
 
-/** What an iPhone has beside the event: the question has to be asked in a press. */
+/** What iPhones, and Chrome since 152, have beside the event: the question has to be asked in a press. */
 type Asks = { requestPermission?: () => Promise<string> };
 
 /** Outside of React, since the sensor speaks far more often than a page is drawn. */

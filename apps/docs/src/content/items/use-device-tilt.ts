@@ -6,12 +6,12 @@ const options: PropDocs<UseDeviceTiltOptions> = {
   onTilt: {
     type: "(tilt: DeviceTilt) => void",
     description:
-      "Called at each word of the sensor, about 60 times a second, without a render: for what is moved by hand.",
+      "Called at each word of the sensor, about 60 times a second, for what is moved by hand. The component is drawn for it only if it reads `tilt` as well.",
   },
   onShake: {
     type: "() => void",
     description:
-      "Called when the device is shaken, once a second at most. The browser is only asked for shakes while you give it.",
+      "Called when the device is shaken there, back and there again, once a second at most. One knock, such as on a table, is no shake. The browser is only asked for shakes while you give it.",
   },
   shakeAt: {
     type: "number",
@@ -30,7 +30,7 @@ const rows: PropDocs<UseDeviceTiltReturn> = {
   tilt: {
     type: "DeviceTilt | null",
     description:
-      "`front`: 0 when it lies flat, 90 when it stands upright. `side`: over 0 when its right side is lower. `turn`: which way it is turned, from 0 to 360, or `null`. All in degrees. It stays after `stop()`.",
+      "`front`: 0 when it lies flat, 90 when it stands upright. `side`: over 0 when its right side is lower. `turn`: which way it is turned, from 0 to 360, more when it is turned to the left, or `null`. All in degrees. It stays after `stop()`. A component that doesn't read it isn't drawn for it.",
   },
   start: {
     type: "() => Promise<boolean>",
@@ -57,10 +57,15 @@ export default {
   ],
   imports: ["Button", "useDeviceTilt"],
   usage: `export function Level() {
-  const { status, tilt, start } = useDeviceTilt();
+  const { status, tilt, start, stop } = useDeviceTilt();
+  const isOn = status === "on";
 
-  if (status !== "on") return <Button onClick={start}>Measure with this phone</Button>;
-  return <p>{tilt?.side}° to the side</p>;
+  return (
+    <div>
+      <p>{isOn ? \`\${tilt?.side}° to the side\` : "Lay your phone on the table."}</p>
+      <Button onClick={isOn ? stop : start}>{isOn ? "Stop" : "Measure"}</Button>
+    </div>
+  );
 }`,
   clientUsage: true,
   examples: ["use-device-tilt-basic", "use-device-tilt-shake"],
@@ -72,7 +77,7 @@ export default {
     {
       id: "press",
       title: "Begin in a press",
-      text: "An iPhone asks people whether the page may use its sensors, and only in a press. Say before what you need them for: after a no it doesn't ask again until the page is loaded anew.",
+      text: "An iPhone asks people whether the page may use its sensors, and only in a press. Chrome may ask too, from version 152 on. Say before what you need them for: after a no an iPhone doesn't ask again until the page is loaded anew.",
     },
     {
       id: "page",
@@ -83,6 +88,11 @@ export default {
       id: "upright",
       title: "Best held like a book",
       text: "The browser's angles jump when a phone passes the point where it stands upright. Take changes near where people hold it, and bound them.",
+    },
+    {
+      id: "frame",
+      title: "In an iframe",
+      text: 'The page around it has to allow it, with `allow="accelerometer; gyroscope"` on the iframe. Otherwise nothing is heard, and the status is `"refused"` or `"unavailable"`.',
     },
     {
       id: "motion",

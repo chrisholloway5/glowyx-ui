@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, type DeviceTiltStatus, useDeviceTilt } from "glowyx-ui";
+import { Button, type DeviceTiltStatus, useDebouncedValue, useDeviceTilt } from "glowyx-ui";
 
 const words: Record<DeviceTiltStatus, string> = {
   idle: "Lay your phone on a table or a shelf.",
@@ -16,6 +16,8 @@ export default function UseDeviceTiltBasic() {
   const { status, tilt, start, stop } = useDeviceTilt();
   const { front, side } = tilt ?? { front: 0, side: 0 };
   const isLevel = status === "on" && Math.abs(front) < 1 && Math.abs(side) < 1;
+  // Said only once it lies still, or a hand that trembles would have it said again and again.
+  const saysLevel = useDebouncedValue(isLevel, 600);
 
   return (
     <div className="flex w-full max-w-xs flex-col items-center gap-4">
@@ -31,20 +33,20 @@ export default function UseDeviceTiltBasic() {
         />
       </div>
       <p role="status" className="text-center text-sm">
-        {isLevel ? "It lies level." : words[status]}
+        {status === "on" && saysLevel ? "It lies level." : words[status]}
       </p>
-      {status === "on" ? (
-        <>
-          <p className="text-muted-foreground text-sm tabular-nums">
-            {side.toFixed(1)}° to the side, {front.toFixed(1)}° to the front
-          </p>
-          <Button variant="outline" onClick={stop}>
-            Stop
-          </Button>
-        </>
-      ) : (
-        <Button onClick={start}>Measure</Button>
+      {status === "on" && (
+        <p className="text-muted-foreground text-sm tabular-nums">
+          {side.toFixed(1)}° to the side, {front.toFixed(1)}° to the front
+        </p>
       )}
+      {/* One button for both, so that the focus stays on it. */}
+      <Button
+        variant={status === "on" ? "outline" : "default"}
+        onClick={status === "on" ? stop : start}
+      >
+        {status === "on" ? "Stop" : "Measure"}
+      </Button>
     </div>
   );
 }
