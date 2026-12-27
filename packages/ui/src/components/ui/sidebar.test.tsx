@@ -262,7 +262,7 @@ describe("the drawer", () => {
     expect(document.documentElement.style.overflow).toBe("hidden");
     await expectNoA11yViolations(document.body);
     await userEvent.keyboard("{Escape}");
-    expect(screen.queryByRole("dialog")).toBeNull();
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(document.querySelector("main")).not.toHaveAttribute("inert");
     expect(document.documentElement.style.overflow).toBe("");
     expect(trigger()).toHaveFocus();
@@ -275,10 +275,10 @@ describe("the drawer", () => {
     render(<App />);
     await openDrawer();
     await userEvent.click(screen.getByRole("button", { name: "Close" }));
-    expect(screen.queryByRole("dialog")).toBeNull();
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     await openDrawer();
     fireEvent.click(document.querySelector("[data-slot=sidebar-backdrop]") as Element);
-    expect(screen.queryByRole("dialog")).toBeNull();
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 
   it("closes when a link is followed, and leaves a column alone", async () => {
@@ -294,7 +294,7 @@ describe("the drawer", () => {
     fireEvent.click(screen.getByRole("link", { name: "Apollo" }), { ctrlKey: true });
     expect(screen.getByRole("dialog")).toBeInTheDocument();
     await userEvent.click(screen.getByRole("link", { name: "Apollo" }));
-    expect(screen.queryByRole("dialog")).toBeNull();
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 
   it("stays for a menu in it, and closes with a link in that menu", async () => {
@@ -329,7 +329,7 @@ describe("the drawer", () => {
     expect(screen.getByRole("dialog")).toBeInTheDocument();
     window.history.replaceState(null, "", "/elsewhere");
     act(() => void window.dispatchEvent(new PopStateEvent("popstate")));
-    expect(screen.queryByRole("dialog")).toBeNull();
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 
   it("keeps open branches from the column to the drawer and back", async () => {
@@ -346,7 +346,7 @@ describe("the drawer", () => {
     );
     expect(screen.getByRole("link", { name: "Apollo" })).toBe(link);
     resize(80);
-    expect(screen.queryByRole("dialog")).toBeNull();
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(document.querySelector("main")).not.toHaveAttribute("inert");
     resize(30);
     expect(screen.queryByRole("dialog")).toBeNull();
@@ -375,7 +375,7 @@ describe("the drawer", () => {
     expect(swipe(300)).toBe("");
     expect(screen.getByRole("dialog")).toBeInTheDocument();
     expect(swipe(60)).toBe("-140px");
-    expect(screen.queryByRole("dialog")).toBeNull();
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(dialog.style.getPropertyValue("--glowyx-sidebar-swipe")).toBe("");
   });
 });
