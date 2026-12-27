@@ -11,6 +11,9 @@ const willEnd = (animation: Animation) => {
   return animation.playState === "running" && Number.isFinite(Number(end));
 };
 
+/** The place of a drawing whose code is still on its way, which the page fetches when it needs one. */
+const unfinished = "svg[data-slot=shop-picture]:empty";
+
 /** Waits until all that ends by itself has ended: what reveals or fades in, and pictures that load. */
 export async function settle(limit = 5000): Promise<void> {
   // Not performance.now(), which stands still with the page's clock.
@@ -19,7 +22,9 @@ export async function settle(limit = 5000): Promise<void> {
   let quiet = 0;
   while (quiet < 3 && now() < until) {
     await frames(1);
-    const loading = Array.from(document.images).some((image) => !image.complete);
+    const loading =
+      Array.from(document.images).some((image) => !image.complete) ||
+      document.querySelector(unfinished) !== null;
     quiet = loading || document.getAnimations().some(willEnd) ? 0 : quiet + 1;
   }
 }
