@@ -228,6 +228,30 @@ it("doesn't say whether it is booked when no answer comes, and sends the same bo
   expect(second).toBe(first);
 });
 
+it("sends a time without an answer as the same booking, also after another one was refused in between", async () => {
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  const { book, user } = show();
+  book.mockRejectedValueOnce(new TypeError("Failed to fetch"));
+  book.mockResolvedValueOnce({ message: "Not on that day." });
+  await choose(user, "10:00 AM");
+  await fill(user);
+  await press(user, labels.book);
+  await screen.findByText(labels.failed);
+  await press(user, labels.back);
+  await choose(user, "10:30 AM");
+  await press(user, labels.book);
+  await screen.findByText("Not on that day.");
+  await press(user, labels.back);
+  await choose(user, "10:00 AM");
+  // Nobody knows yet whether that one is booked.
+  expect(screen.queryByText(labels.notYet)).toBeNull();
+  await press(user, labels.book);
+  await screen.findByText(labels.booked);
+  const [first, other, again] = book.mock.calls.map(([booking]) => booking.id);
+  expect(again).toBe(first);
+  expect(other).not.toBe(first);
+});
+
 it("knows that a time may be taken by the visitor's own first try", async () => {
   vi.spyOn(console, "error").mockImplementation(() => {});
   const { book, user } = show();
