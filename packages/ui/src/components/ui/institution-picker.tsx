@@ -223,14 +223,20 @@ export const InstitutionPicker = forwardRef(function InstitutionPicker(
 
   const renderItem = (institution: Institution) => (
     <span data-slot="institution-picker-option" className="flex min-w-0 items-center gap-2">
-      <Avatar size="sm" shape="square">
+      <Avatar aria-hidden="true" size="sm" shape="square">
         {institution.src !== undefined && <AvatarImage src={institution.src} alt="" />}
         <AvatarFallback>{initialsOf(institution.name)}</AvatarFallback>
       </Avatar>
       <span data-slot="institution-picker-text" className="flex min-w-0 flex-col wrap-anywhere">
-        <bdi>
-          <MatchText text={institution.name} ranges={matchScore(institution.name, query)?.ranges} />
-        </bdi>
+        {/* A `bdi` that is a flex item itself goes to its own side, and not to the list's. */}
+        <span data-slot="institution-picker-name">
+          <bdi>
+            <MatchText
+              text={institution.name}
+              ranges={matchScore(institution.name, query)?.ranges}
+            />
+          </bdi>
+        </span>
         <span data-slot="institution-picker-facts" className="text-muted-foreground text-xs">
           {[...new Set([institution.short, institution.town, institution.country])].map(
             (note) =>

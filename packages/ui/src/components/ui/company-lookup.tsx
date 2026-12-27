@@ -266,7 +266,10 @@ export const CompanyLookup = forwardRef(function CompanyLookup(
     const state = stateWords(company);
     return (
       <span data-slot="company-lookup-option" className="flex min-w-0 flex-col wrap-anywhere">
-        <bdi>{company.name}</bdi>
+        {/* A `bdi` that is a flex item itself goes to its own side, and not to the list's. */}
+        <span data-slot="company-lookup-title">
+          <bdi>{company.name}</bdi>
+        </span>
         <span
           data-slot="company-lookup-facts"
           className="flex flex-wrap gap-x-2 text-muted-foreground text-xs"

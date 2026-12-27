@@ -332,7 +332,7 @@ export const RecipientsLineField = forwardRef<RecipientsLineHandle, RecipientsLi
                 }
               }}
             />
-            <RecipientsSuggestions />
+            <RecipientsSuggestions anchor={frame} />
           </BaseAutocomplete.Root>
           <span id={hintId} hidden>
             {labels.hint}

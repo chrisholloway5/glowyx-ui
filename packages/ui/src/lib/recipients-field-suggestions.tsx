@@ -1,6 +1,6 @@
 import { Autocomplete as BaseAutocomplete } from "@base-ui/react/autocomplete";
 import { cn } from "cn";
-import type { ReactElement } from "react";
+import type { ReactElement, RefObject } from "react";
 import { type AsyncOptions, useAsyncOptions } from "../hooks/use-async-options.js";
 import { popupClasses } from "./popup-styles.js";
 import type { Recipient } from "./recipients-field-text.js";
@@ -27,11 +27,17 @@ export const useRecipientsSuggestions = (
   });
 
 /** The people and groups that a line of a Recipients Field suggests, under its box. */
-export function RecipientsSuggestions(): ReactElement {
+export function RecipientsSuggestions({
+  anchor,
+}: {
+  /** What it stands under, as wide as this: the whole line, since the box may be short. */
+  anchor?: RefObject<Element | null> | undefined;
+}): ReactElement {
   return (
     <BaseAutocomplete.Portal>
       <BaseAutocomplete.Positioner
         data-slot="recipients-field-positioner"
+        anchor={anchor}
         className={popupClasses.positioner}
         sideOffset={6}
       >
@@ -42,14 +48,22 @@ export function RecipientsSuggestions(): ReactElement {
             "max-h-72 w-(--anchor-width) min-w-60 overflow-y-auto",
           )}
         >
-          <BaseAutocomplete.List>
+          <BaseAutocomplete.List data-slot="recipients-field-suggestions-list">
             {(one: Recipient) => (
-              <BaseAutocomplete.Item key={one.address} value={one} className={popupClasses.item}>
+              <BaseAutocomplete.Item
+                key={one.address}
+                data-slot="recipients-field-suggestions-item"
+                value={one}
+                className={popupClasses.item}
+              >
                 <span
                   data-slot="recipients-field-suggestion"
                   className="flex min-w-0 flex-col wrap-anywhere"
                 >
-                  <bdi>{one.name || one.address}</bdi>
+                  {/* A `bdi` that is a flex item itself goes to its own side, and not to the list's. */}
+                  <span data-slot="recipients-field-suggestion-name">
+                    <bdi>{one.name || one.address}</bdi>
+                  </span>
                   {one.name && (
                     <span
                       data-slot="recipients-field-suggestion-address"
