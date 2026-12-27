@@ -81,13 +81,13 @@ export interface AiChatProps extends Omit<ComponentProps<"div">, "children" | "t
   /** The first words of each conversation, by its id. They tell two with the same title apart, and the search finds them. */
   previews?: Readonly<Record<string, string>>;
   /** The address of a conversation, so that it opens in a new tab too. Without it each is a button. */
-  hrefOf?: (id: string) => string;
+  hrefOf?: ((id: string) => string) | undefined;
   /** Whether the first conversations of the list are on their way. */
-  loading?: boolean;
+  loading?: boolean | undefined;
   /** Whether the open conversation is on its way. */
   opening?: boolean;
-  hasMore?: ConversationListProps["hasMore"];
-  onLoadMore?: ConversationListProps["onLoadMore"];
+  hasMore?: ConversationListProps["hasMore"] | undefined;
+  onLoadMore?: ConversationListProps["onLoadMore"] | undefined;
   /** What may go along with a question, `null` for nothing. A file that is dropped then gets an answer in words. */
   files?: FileRules | null;
   /** Reads or uploads a file before it goes along. Throw when it can't be read. */
@@ -98,9 +98,9 @@ export interface AiChatProps extends Omit<ComponentProps<"div">, "children" | "t
   onModelChange?: (model: string) => void;
   /** What people said of answers, by the id of the answer. */
   defaultRatings?: Readonly<Record<string, Rating>>;
-  onRate?: (id: string, rating: Rating | null) => void;
+  onRate?: ((id: string, rating: Rating | null) => void) | undefined;
   /** Takes what is wrong with an answer. Without it nobody is asked, since nobody would read it. */
-  onFeedback?: (id: string, feedback: Feedback) => unknown;
+  onFeedback?: ((id: string, feedback: Feedback) => unknown) | undefined;
   /** The level of the page's heading. */
   headingLevel?: 1 | 2;
   labels?: Partial<Labels>;

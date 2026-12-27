@@ -10,7 +10,7 @@ export interface DocFile {
   /** Only one that is `ready` can be asked. */
   status: "ready" | "reading" | "failed";
   /** How far the reading is, in percent. */
-  progress?: number;
+  progress?: number | undefined;
   /** Why it can't be read, and what helps. */
   error?: string;
   /** The text of each page. An empty line begins a new paragraph. */
@@ -41,7 +41,7 @@ export interface Turn {
   status: "pending" | "running" | "done" | "stopped" | "error";
   /** A time stamp in milliseconds. */
   createdAt: number;
-  passages?: readonly Passage[];
+  passages?: readonly Passage[] | undefined;
   /** In how many files this answer was looked for. */
   files?: number;
   /** What the server said, when it failed. */
