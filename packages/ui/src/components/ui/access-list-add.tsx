@@ -1,9 +1,18 @@
 "use client";
 
 import { cn } from "cn";
-import { type FormEvent, type ForwardedRef, forwardRef, type ReactNode, useState } from "react";
+import {
+  type FormEvent,
+  type ForwardedRef,
+  forwardRef,
+  type ReactNode,
+  type Ref,
+  useRef,
+  useState,
+} from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useAsyncAction } from "../../hooks/use-async-action.js";
+import { useEarlyText } from "../../hooks/use-early-text.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { AccessRightSelect } from "../../lib/access-list-parts.js";
 import {
@@ -44,6 +53,9 @@ export const AccessListAdd = forwardRef<HTMLFormElement, AccessListAddProps>(fun
   const [ids, setIds] = useState<string[]>([]);
   const [right, setRight] = useState<string | undefined>(undefined);
   const [note, setNote] = useState("");
+  // The hook wants an input; a textarea has the same value.
+  const field = useRef<HTMLInputElement>(null);
+  useEarlyText(field, ({ value }) => setNote(value));
   const [isMissing, setMissing] = useState(false);
   const { announce, region } = useAnnounce();
   // A right that is no longer offered isn't given, and the first in the list may be the highest.
@@ -78,6 +90,7 @@ export const AccessListAdd = forwardRef<HTMLFormElement, AccessListAddProps>(fun
             </p>
           )}
           <Textarea
+            ref={field as Ref<HTMLElement> as Ref<HTMLTextAreaElement>}
             rows={2}
             aria-label={words.note}
             placeholder={words.note}

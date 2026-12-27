@@ -1,8 +1,9 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { createRef, StrictMode } from "react";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { AccessListAdd, type AccessListAddProps } from "./access-list-add.js";
 
@@ -31,6 +32,26 @@ describe("AccessListAdd", () => {
     expect(onAdd).toHaveBeenCalledWith(["ana"], "edit", "Welcome");
     expect(screen.getByRole("button", { name: "0 chosen" })).toBeInTheDocument();
     expect(screen.getByRole("textbox", { name: /Note/ })).toHaveValue("");
+  });
+
+  it("keeps a note that was typed before a server's page woke up, and sends it", async () => {
+    const onAdd = vi.fn(async () => {});
+    const page = (
+      <StrictMode>
+        <AccessListAdd picker={picker} rights={rights} onAdd={onAdd} />
+      </StrictMode>
+    );
+    const host = document.createElement("div");
+    host.innerHTML = renderToString(page);
+    document.body.append(host);
+    onTestFinished(() => host.remove());
+    (screen.getByRole("textbox", { name: /Note/ }) as HTMLTextAreaElement).value = "Welcome";
+    const root = await act(async () => hydrateRoot(host, page));
+    expect(screen.getByRole("textbox", { name: /Note/ })).toHaveValue("Welcome");
+    await userEvent.click(screen.getByRole("button", { name: "0 chosen" }));
+    await userEvent.click(screen.getByRole("button", { name: "Add" }));
+    expect(onAdd).toHaveBeenCalledWith(["ana"], "view", "Welcome");
+    act(() => root.unmount());
   });
 
   it("starts with the first right, takes another, and says how many were added", async () => {
