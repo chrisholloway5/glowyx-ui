@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { sampleProducts, useBuyBox } from "glowyx-ui";
 import { renderToString } from "react-dom/server";
@@ -7,6 +7,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { testSectionContract, textsIn } from "../../../../../packages/ui/test/section-contract";
 import { ProductPage } from "./product-page";
 import * as data from "./product-page-data";
+// Fetched with the first press. Here it is ready, or a busy computer would load it within a test's wait.
+import "./product-page-sizes";
 
 afterEach(cleanup);
 let page = 0;
@@ -139,21 +141,6 @@ describe("what people choose", () => {
     document.body.innerHTML = "";
   });
 
-  it("says so when the guide can't be fetched, and fetches it with the next press", async () => {
-    vi.doMock("./product-page-sizes", () => {
-      throw new Error("offline");
-    });
-    const user = userEvent.setup();
-    render(<ProductPage />);
-    const guide = screen.getByRole("button", { name: labels.guide });
-    await user.click(guide);
-    expect(await screen.findByText(labels.guideLost)).toBeTruthy();
-    vi.doUnmock("./product-page-sizes");
-    await user.click(guide);
-    expect(await screen.findByRole("dialog", { name: "Sizes, Rain coat" })).toBeTruthy();
-    expect(screen.queryByText(labels.guideLost)).toBeNull();
-  });
-
   it("takes a size from the guide, which marks those that are sold out", async () => {
     const user = userEvent.setup();
     render(<ProductPage />);
@@ -270,3 +257,28 @@ describe("other products", () => {
 function Chosen() {
   return <p data-testid="chosen">{useBuyBox().names.join(", ")}</p>;
 }
+
+describe("without a network", () => {
+  // Last in this file: from a `doMock` on vitest answers each fetch itself, on a busy computer after seconds.
+  it("says so when the guide can't be fetched, and fetches it with the next press", async () => {
+    const fetched = () =>
+      act(async () => void (await import("./product-page-sizes").catch(() => {})));
+    vi.doMock("./product-page-sizes", () => {
+      throw new Error("offline");
+    });
+    // It counts from the first fetch after it.
+    await fetched();
+    const user = userEvent.setup();
+    render(<ProductPage />);
+    const guide = screen.getByRole("button", { name: labels.guide });
+    await user.click(guide);
+    await fetched();
+    expect(await screen.findByText(labels.guideLost)).toBeTruthy();
+    vi.doUnmock("./product-page-sizes");
+    await fetched();
+    await user.click(guide);
+    await fetched();
+    expect(await screen.findByRole("dialog", { name: "Sizes, Rain coat" })).toBeTruthy();
+    expect(screen.queryByText(labels.guideLost)).toBeNull();
+  });
+});

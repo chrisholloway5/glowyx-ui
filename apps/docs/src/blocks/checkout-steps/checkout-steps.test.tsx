@@ -17,10 +17,7 @@ import * as data from "./checkout-steps-data";
 // The page fetches it once it stands. Here it is ready, so that it always comes at once, and never only on some computers.
 import "./checkout-steps-choices";
 
-afterEach(() => {
-  cleanup();
-  vi.doUnmock("./checkout-steps-choices");
-});
+afterEach(cleanup);
 let page = 0;
 beforeEach(() => {
   sessionStorage.clear();
@@ -239,24 +236,6 @@ describe("the steps", () => {
     // Once at its own step, and once more in short.
     const check = step(labels.check).textContent;
     for (const word of ["Lindengasse 3", "Invoice", "14 January"]) expect(check).toContain(word);
-  });
-
-  it("say so when the ways to pay can't be fetched, and fetch them again when asked to", async () => {
-    vi.doMock("./checkout-steps-choices", () => {
-      throw new Error("offline");
-    });
-    const user = show({ known: { ...ida, shipping: "noon" } });
-    expect(await screen.findByText(labels.choiceLost)).toBeDefined();
-    // Nobody gets past a choice that isn't there.
-    await user.click(goOn(labels.payment));
-    expect(await screen.findByText(labels.notYet)).toBeDefined();
-    expect(isOpen(labels.payment)).toBe(true);
-    vi.doUnmock("./checkout-steps-choices");
-    await user.click(screen.getByRole("button", { name: labels.again }));
-    await user.click(await screen.findByRole("radio", { name: /^Invoice/ }));
-    expect(screen.queryByText(labels.choiceLost)).toBeNull();
-    await user.click(goOn(labels.payment));
-    await waitFor(() => expect(isOpen(labels.check)).toBe(true));
   });
 
   it("have the shops to collect from", async () => {
@@ -716,5 +695,33 @@ describe("an order in doubt", () => {
       "delivery.country": "AT",
       way: "ship",
     });
+  });
+});
+
+describe("the ways to pay without a network", () => {
+  // Last in this file: from a `doMock` on vitest answers each fetch itself, on a busy computer after seconds.
+  it("say so when the ways to pay can't be fetched, and fetch them again when asked to", async () => {
+    const fetched = () =>
+      act(async () => void (await import("./checkout-steps-choices").catch(() => {})));
+    vi.doMock("./checkout-steps-choices", () => {
+      throw new Error("offline");
+    });
+    // It counts from the first fetch after it.
+    await fetched();
+    const user = show({ known: { ...ida, shipping: "noon" } });
+    await fetched();
+    expect(await screen.findByText(labels.choiceLost)).toBeDefined();
+    // Nobody gets past a choice that isn't there.
+    await user.click(goOn(labels.payment));
+    expect(await screen.findByText(labels.notYet)).toBeDefined();
+    expect(isOpen(labels.payment)).toBe(true);
+    vi.doUnmock("./checkout-steps-choices");
+    await fetched();
+    await user.click(screen.getByRole("button", { name: labels.again }));
+    await fetched();
+    await user.click(await screen.findByRole("radio", { name: /^Invoice/ }));
+    expect(screen.queryByText(labels.choiceLost)).toBeNull();
+    await user.click(goOn(labels.payment));
+    await waitFor(() => expect(isOpen(labels.check)).toBe(true));
   });
 });

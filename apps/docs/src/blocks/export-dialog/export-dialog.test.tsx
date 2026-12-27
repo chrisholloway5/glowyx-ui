@@ -132,13 +132,18 @@ describe("ExportDialog", () => {
   const rowsFor = (count: number) =>
     Array.from({ length: count }, (_, at) => ({ ...row, number: `L-${at + 1}` }));
   const getRows = vi.fn(async (_: string, { limit }: GetRowsOptions) => rowsFor(limit));
-  const dialog = () => screen.findByRole("dialog", { name: data.text.title });
+  /** Until the fetch is over: after a `doMock` each one asks vitest first, which may be busy for seconds. */
+  const fetched = () =>
+    act(async () => void (await import("./export-dialog-panel").catch(() => {})));
+  async function dialog() {
+    await fetched();
+    const panel = await screen.findByRole("dialog", { name: data.text.title });
+    await act(async () => {});
+    return panel;
+  }
   const press = async (name: string | RegExp) => {
     await act(async () => void fireEvent.click(screen.getByRole("button", { name })));
-    // It is fetched with the first press.
-    if (name !== labels.open) return;
-    await dialog();
-    await act(async () => {});
+    if (name === labels.open) await dialog();
   };
   const choose = (name: string | RegExp) =>
     act(async () => void fireEvent.click(screen.getByRole("radio", { name })));
@@ -150,14 +155,18 @@ describe("ExportDialog", () => {
     vi.doMock("./export-dialog-panel", () => {
       throw new Error("offline");
     });
+    // It counts from the first fetch after it.
+    await fetched();
     const onOpenChange = vi.fn();
     render(<ExportDialog onOpenChange={onOpenChange} />);
     const opener = screen.getByRole("button", { name: labels.open });
     await act(async () => void fireEvent.click(opener));
+    await fetched();
     expect(await screen.findByText(labels.lost)).toBeTruthy();
     expect(onOpenChange.mock.calls).toEqual([[true], [false]]);
     expect(screen.queryByRole("dialog")).toBeNull();
     vi.doUnmock("./export-dialog-panel");
+    await fetched();
     await press(labels.open);
     expect(screen.queryByText(labels.lost)).toBeNull();
     expect(onOpenChange.mock.calls).toEqual([[true], [false], [true]]);

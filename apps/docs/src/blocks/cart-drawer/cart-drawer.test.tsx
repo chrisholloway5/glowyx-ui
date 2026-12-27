@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, expect, it, vi } from "vitest";
 import { testSectionContract, textsIn } from "../../../../../packages/ui/test/section-contract";
@@ -43,23 +43,6 @@ it("opens for the first thing that is put in, with it on top, and not for the ne
   await user.click(add("Espresso cup"));
   await waitFor(() => expect(opener().getAttribute("aria-label")).toBe("Cart, 5 items"));
   expect(screen.queryByRole("dialog")).toBeNull();
-});
-
-it("says so when the drawer can't be fetched, with the way to the whole cart, and tries again", async () => {
-  vi.doMock("./cart-drawer-panel", () => {
-    throw new Error("offline");
-  });
-  const user = userEvent.setup();
-  render(<CartDrawer />);
-  await user.click(opener());
-  expect((await screen.findByText(data.labels.lost)).querySelector("a")?.textContent).toBe(
-    data.whole?.label,
-  );
-  expect(opener().getAttribute("aria-expanded")).toBe("false");
-  vi.doUnmock("./cart-drawer-panel");
-  await user.click(opener());
-  expect(await drawer()).toBeTruthy();
-  expect(screen.queryByText(data.labels.lost)).toBeNull();
 });
 
 it("opens each time or never, as it is told", async () => {
@@ -129,4 +112,28 @@ it("follows a cart that changes elsewhere", async () => {
   expect(cart.textContent).toContain("5 items");
   // Nothing that the cart can't do is offered.
   expect(within(cart).queryByRole("button", { name: /Remove/ })).toBeNull();
+});
+
+// Last in this file: from a `doMock` on vitest answers each fetch itself, on a busy computer after seconds.
+it("says so when the drawer can't be fetched, with the way to the whole cart, and tries again", async () => {
+  const fetched = () => act(async () => void (await import("./cart-drawer-panel").catch(() => {})));
+  vi.doMock("./cart-drawer-panel", () => {
+    throw new Error("offline");
+  });
+  // It counts from the first fetch after it.
+  await fetched();
+  const user = userEvent.setup();
+  render(<CartDrawer />);
+  await user.click(opener());
+  await fetched();
+  expect((await screen.findByText(data.labels.lost)).querySelector("a")?.textContent).toBe(
+    data.whole?.label,
+  );
+  expect(opener().getAttribute("aria-expanded")).toBe("false");
+  vi.doUnmock("./cart-drawer-panel");
+  await fetched();
+  await user.click(opener());
+  await fetched();
+  expect(await drawer()).toBeTruthy();
+  expect(screen.queryByText(data.labels.lost)).toBeNull();
 });
