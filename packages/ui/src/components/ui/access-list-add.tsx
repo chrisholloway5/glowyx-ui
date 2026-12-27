@@ -46,8 +46,10 @@ export const AccessListAdd = forwardRef<HTMLFormElement, AccessListAddProps>(fun
   const [note, setNote] = useState("");
   const [isMissing, setMissing] = useState(false);
   const { announce, region } = useAnnounce();
+  // A right that is no longer offered isn't given.
+  const chosen = rights.some((each) => each.id === right) ? right : (rights[0]?.id ?? "");
   const action = useAsyncAction(async () => {
-    await onAdd(ids, right, note.trim());
+    await onAdd(ids, chosen, note.trim());
   });
 
   return usePart(
@@ -63,8 +65,9 @@ export const AccessListAdd = forwardRef<HTMLFormElement, AccessListAddProps>(fun
         if (ids.length === 0) return;
         const result = await action.run();
         if (!result.ok) return;
-        setIds([]);
-        setNote("");
+        // What was chosen or written while it was on its way stays.
+        setIds((now) => now.filter((id) => !ids.includes(id)));
+        setNote((now) => (now === note ? "" : now));
         announce(words.added(ids.length));
       },
       ...props,
@@ -97,7 +100,7 @@ export const AccessListAdd = forwardRef<HTMLFormElement, AccessListAddProps>(fun
           >
             <AccessRightSelect
               name={words.newRight}
-              value={right}
+              value={chosen}
               rights={rights}
               size={size}
               onChange={setRight}

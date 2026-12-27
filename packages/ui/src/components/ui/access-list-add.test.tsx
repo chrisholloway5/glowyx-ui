@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
 import { renderToString } from "react-dom/server";
@@ -22,12 +22,33 @@ describe("AccessListAdd", () => {
     render(<AccessListAdd picker={picker} rights={rights} defaultRight="edit" onAdd={onAdd} />);
     await userEvent.click(screen.getByRole("button", { name: "Add" }));
     expect(screen.getByRole("alert")).toHaveTextContent("Choose somebody first");
+    expect(onAdd).not.toHaveBeenCalled();
+    // The page isn't sent away.
+    expect(fireEvent.submit(screen.getByRole("button", { name: "Add" }))).toBe(false);
     await userEvent.click(screen.getByRole("button", { name: "0 chosen" }));
     await userEvent.type(screen.getByRole("textbox", { name: /Note/ }), " Welcome ");
     await userEvent.click(screen.getByRole("button", { name: "Add" }));
     expect(onAdd).toHaveBeenCalledWith(["ana"], "edit", "Welcome");
     expect(screen.getByRole("button", { name: "0 chosen" })).toBeInTheDocument();
     expect(screen.getByRole("textbox", { name: /Note/ })).toHaveValue("");
+  });
+
+  it("starts with the first right, takes another, and says how many were added", async () => {
+    const onAdd = vi.fn(async () => {});
+    const { container } = render(<AccessListAdd picker={picker} rights={rights} onAdd={onAdd} />);
+    await userEvent.click(screen.getByRole("button", { name: "Add" }));
+    await userEvent.click(screen.getByRole("button", { name: "0 chosen" }));
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Add" }));
+    expect(onAdd).toHaveBeenLastCalledWith(["ana"], "view", "");
+    await vi.waitFor(() =>
+      expect(container.querySelector("[data-slot=announcer]")).toHaveTextContent("1 added"),
+    );
+    await userEvent.click(screen.getByRole("combobox", { name: "Right for those you add" }));
+    await userEvent.click(await screen.findByRole("option", { name: "Can edit" }));
+    await userEvent.click(screen.getByRole("button", { name: "0 chosen" }));
+    await userEvent.click(screen.getByRole("button", { name: "Add" }));
+    expect(onAdd).toHaveBeenLastCalledWith(["ana"], "edit", "");
   });
 
   it("keeps what was entered when it is refused", async () => {
@@ -64,5 +85,47 @@ describe("AccessListAdd", () => {
     expect(ref.current).toBe(container.firstElementChild);
     expect(container.firstElementChild).toHaveClass("opacity-90");
     await expectNoA11yViolations(document.body);
+  });
+
+  it("keeps what is chosen and written while it is on its way", async () => {
+    let done: () => void = () => {};
+    const onAdd = vi.fn(
+      () =>
+        new Promise<void>((resolve) => {
+          done = resolve;
+        }),
+    );
+    const two: AccessListAddProps["picker"] = ({ value, onValueChange }) => (
+      <>
+        <button type="button" onClick={() => onValueChange([...value, "ana"])}>
+          Ana
+        </button>
+        <button type="button" onClick={() => onValueChange([...value, "ben"])}>
+          Ben
+        </button>
+        <p>{value.join()}</p>
+      </>
+    );
+    render(<AccessListAdd picker={two} rights={rights} onAdd={onAdd} />);
+    await userEvent.click(screen.getByRole("button", { name: "Ana" }));
+    await userEvent.click(screen.getByRole("button", { name: "Add" }));
+    await userEvent.click(screen.getByRole("button", { name: "Ben" }));
+    await userEvent.type(screen.getByRole("textbox", { name: /Note/ }), "Next");
+    await act(async () => done());
+    expect(screen.getByText("ben")).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: /Note/ })).toHaveValue("Next");
+  });
+
+  it("gives no right that is offered no longer", async () => {
+    const onAdd = vi.fn();
+    const form = (offered = rights) => (
+      <AccessListAdd picker={picker} rights={offered} defaultRight="edit" onAdd={onAdd} />
+    );
+    const { rerender } = render(form());
+    rerender(form(rights.slice(0, 1)));
+    expect(screen.getByRole("combobox")).toHaveTextContent("Can view");
+    await userEvent.click(screen.getByRole("button", { name: "0 chosen" }));
+    await userEvent.click(screen.getByRole("button", { name: "Add" }));
+    expect(onAdd).toHaveBeenCalledWith(["ana"], "view", "");
   });
 });
