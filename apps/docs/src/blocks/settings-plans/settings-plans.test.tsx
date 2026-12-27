@@ -95,7 +95,7 @@ describe("what one has", () => {
     );
     render(<SettingsPlans plans={plans} actions={actionsWith()} />);
     await choose(/^By the year/);
-    expect(await screen.findByText(data.pickerLabels.periodShown("year"))).toBeInTheDocument();
+    expect(await screen.findByText(data.pickerLabels.shown("year"))).toBeInTheDocument();
     expect(screen.getAllByRole("radiogroup")).toHaveLength(2);
     expect(screen.getAllByText(/less by the year/)).toHaveLength(1);
     expect(screen.queryByText(/Save|Monthly|Yearly/)).toBeNull();
