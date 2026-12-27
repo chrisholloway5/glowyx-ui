@@ -408,6 +408,7 @@ export const RequestBuilder = forwardRef<HTMLElement, RequestBuilderProps>(funct
         await onSend?.(ready, { signal, value: sent });
       } catch (error) {
         // A browser may write the whole address into it, with the password and what a variable stands for.
+        // eslint-disable-next-line -- the first error as its cause would bring them along
         throw new Error(
           error instanceof Error ? hideSecrets(error.message, sent, variables) : undefined,
         );
