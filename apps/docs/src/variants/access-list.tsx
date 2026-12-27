@@ -7,6 +7,7 @@ export default function AccessListVariant(props: CombinationOf<typeof entry>) {
     <div className="w-80 max-w-full">
       <AccessList
         {...props}
+        onRightChange={() => {}}
         entries={[{ id: "ana", kind: "person", name: "Ana Silva", right: "view" }]}
         rights={[{ id: "view", label: "Can view" }]}
       />
