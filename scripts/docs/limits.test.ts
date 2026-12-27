@@ -263,17 +263,33 @@ describe("judge", () => {
     expect(rows.at(-1)).toMatchObject({ unit: "files", count: 3 });
   });
 
-  it("holds each live template by itself, with all of its files", () => {
+  it("holds each live template by itself: what its pages share, and a page on average", () => {
     const files = new Map([
-      ["templates/shop/index.html", 5_000_000],
+      ["templates/shop/index.html", 200_000],
       ["templates/shop/_next/static/a.js", 9_000_000],
-      ["templates/cafe/index.html", 1_000_000],
+      ["templates/cafe/index.html", 500_000],
+      ["templates/cafe/index.txt", 100_000],
+      ["templates/cafe/menu/index.html", 150_000],
+      ["templates/cafe/menu/index.txt", 50_000],
       ["templates/shop.zip", 9_000_000],
       ["templates/index.html", 9_000],
     ]);
     const { rows, problems } = judge(weights({ files }));
-    expect(problems).toEqual(["/templates/shop/: 14 MB as a live site, over 12 MB"]);
-    expect(rows.find(({ title }) => title === "Live template")).toMatchObject({ count: 2 });
+    expect(problems).toEqual([
+      "/templates/shop/: 9 MB beside its pages, over 8 MB",
+      "/templates/cafe/: 400 kB for a page, on average, over 350 kB",
+    ]);
+    const live = rows.filter(({ title }) => title.startsWith("Live template"));
+    expect(live.map(({ count, state }) => [count, state])).toEqual([
+      [2, "over"],
+      [2, "over"],
+    ]);
+  });
+
+  it("lets a live template have as many pages as it needs", () => {
+    const pages = Array.from({ length: 200 }, (_, at) => `templates/news/${at}/index.html`);
+    const files = new Map(pages.map((path) => [path, 300_000]));
+    expect(judge(weights({ files })).problems).toEqual([]);
   });
 
   it("prints a table for the terminal and one for a run's summary", () => {

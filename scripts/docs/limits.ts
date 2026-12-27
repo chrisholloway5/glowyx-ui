@@ -416,11 +416,22 @@ const later: readonly { title: string; files: RegExp; most: number; together?: t
 ];
 
 /**
- * GitHub Pages takes 1 GB. The fonts are more than 500 typefaces, each in all its scripts. `live` is for one
- * template as a site of its own, with its scripts and its fonts: what one of its pages may weigh is held in
- * the tests of all templates (packages/ui/e2e/templates).
+ * GitHub Pages takes 1 GB. The fonts are more than 500 typefaces, each in all its scripts. What a page of a
+ * live template may weigh on its way to a reader is held in the tests of all templates
+ * (packages/ui/e2e/templates).
  */
-export const whole = { bytes: 850 * MB, files: 40_000, fonts: 90 * MB, live: 12 * MB } as const;
+export const whole = { bytes: 850 * MB, files: 40_000, fonts: 90 * MB } as const;
+
+/**
+ * For one template as a site of its own. By the page, not for the site as a whole: a magazine of forty articles
+ * has 74 pages where an app has seven, and is 30 MB with pages hardly heavier than those of a documentation.
+ */
+export const live = {
+  /** What its pages share: scripts, styles, fonts and pictures. The heaviest has 6 MB. */
+  shared: 8 * MB,
+  /** A page on average, with the index.txt that a click on a link asks for. Most have 90 to 210 kB. */
+  page: 350 * kB,
+} as const;
 
 /** The live template that a file belongs to. */
 const liveOf = (path: string) => /^templates\/[^/]+(?=\/)/.exec(path)?.[0];
@@ -710,13 +721,26 @@ export function judge({ pages, files, late, problems: found }: Weights) {
   const own = [...files].filter(([path]) => path.startsWith("fonts/"));
   if (fonts > 0) rows.push(row("Fonts to look at", own, whole.fonts, fonts));
   over("Fonts to look at", fonts, whole.fonts, "together");
-  const live = new Map<string, number>();
+  const sites = new Map<string, { shared: number; written: number; pages: number }>();
   for (const [path, size] of files) {
-    const site = liveOf(path);
-    if (site) live.set(`/${site}/`, (live.get(`/${site}/`) ?? 0) + size);
+    const folder = liveOf(path);
+    if (!folder) continue;
+    const site = sites.get(folder) ?? { shared: 0, written: 0, pages: 0 };
+    sites.set(folder, site);
+    const isPage = path.endsWith(".html");
+    if (isPage) site.pages += 1;
+    if (isPage || path.endsWith("/index.txt")) site.written += size;
+    else site.shared += size;
   }
-  if (live.size > 0) rows.push(row("Live template", [...live], whole.live));
-  for (const [site, size] of live) over(site, size, whole.live, "as a live site");
+  if (sites.size > 0) {
+    const all = [...sites].map(([folder, site]) => ({ name: `/${folder}/`, ...site }));
+    const shared = all.map((site) => [site.name, site.shared] as const);
+    const page = all.map((site) => [site.name, site.written / Math.max(site.pages, 1)] as const);
+    rows.push(row("Live template: what its pages share", shared, live.shared));
+    rows.push(row("Live template: a page, on average", page, live.page));
+    for (const [name, size] of shared) over(name, size, live.shared, "beside its pages");
+    for (const [name, size] of page) over(name, size, live.page, "for a page, on average");
+  }
   const bytes = total([...files.values()]);
   rows.push({
     ...row("Whole site, by folder", [...folders], whole.bytes, bytes),
