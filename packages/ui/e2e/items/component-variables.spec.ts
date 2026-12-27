@@ -3,6 +3,8 @@ import { loadLibrary } from "../../../../scripts/items/library.ts";
 import { onlyPieces } from "../../../../scripts/items/only.ts";
 import { componentGroups, loadGroups, type Token } from "../../../../scripts/theme/tokens.ts";
 import { pagesOf } from "../pieces/list.js";
+import { needsReact19 } from "../pieces/needs-react-19.js";
+import { onReact18 } from "../react.js";
 import { fixture } from "../support.js";
 import { openPiece } from "./page.js";
 
@@ -171,7 +173,8 @@ async function show(page: Page, id: string) {
   await expect(page.locator(`[data-slot=${id}-content],[data-slot=toast]`).first()).toBeVisible();
 }
 
-const { items } = await loadLibrary();
+const library = await loadLibrary();
+const { items } = library;
 const own = componentGroups(items);
 
 test(
@@ -355,9 +358,10 @@ const alsoOn: Readonly<Record<string, string>> = {
 const only = onlyPieces();
 for (const { id, tokens } of own) {
   if (overIt.has(id) || only?.has(id) === false) continue;
-  const pages = [alsoOn[id], id].flatMap((name) =>
-    items.filter((item) => item.id === name).flatMap(pagesOf),
-  );
+  const pages = [alsoOn[id], id]
+    .flatMap((name) => items.filter((item) => item.id === name).flatMap(pagesOf))
+    // The example of Form with an action of React's is one for React 19, and draws nothing with 18.
+    .filter((page) => !onReact18 || !needsReact19(library, page));
   test(`the variables of its own do to ${id} what they are called`, async ({ page }) => {
     const [show, open] = opens[id] ?? [];
     let left = tokens.flatMap((token) => (token.parts ?? [id]).map((part) => ({ token, part })));

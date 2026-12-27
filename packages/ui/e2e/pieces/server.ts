@@ -11,14 +11,15 @@
  * Needs npm run build. Prints a line "<id> <example> (React 18, on the server): <problem>" for each problem.
  */
 import { spawn } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { type Alias, build } from "vite";
-import { blockFiles, type Library, loadLibrary } from "../../../../scripts/items/library.ts";
-import { react18, toReact18 } from "../react.ts";
+import { loadLibrary } from "../../../../scripts/items/library.ts";
+import { toReact18 } from "../react.ts";
 import { appDir, shared } from "./build.ts";
 import { exceptionFor, loadPieces, type Shown } from "./list.ts";
+import { needsReact19 } from "./needs-react-19.ts";
 import type { Job, Page } from "./server-run.ts";
 
 const here = import.meta.dirname;
@@ -49,21 +50,6 @@ async function buildFor(react: (typeof versions)[number], outDir: string): Promi
       },
     },
   });
-}
-
-/**
- * Whether a page's own files import something from React that React 18 doesn't have, such as
- * useActionState. Only the files of examples and blocks may: the library itself works on both.
- */
-function needsReact19(library: Library, { id, show, kind }: Shown): boolean {
-  const files =
-    kind === "block"
-      ? blockFiles(library, id)
-      : [`apps/docs/src/${show === "variants" ? `variants/${id}` : `examples/${show}`}.tsx`];
-  return files
-    .filter((path) => existsSync(join(library.root, path)))
-    .flatMap((path) => library.facts(path).imports)
-    .some(({ from, names }) => from === "react" && names.some((name) => !(name in react18)));
 }
 
 /** Runs one part in a process with a time zone of its own, and gives the pages back with what it found. */
