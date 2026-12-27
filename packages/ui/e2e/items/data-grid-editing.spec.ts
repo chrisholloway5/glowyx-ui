@@ -141,7 +141,7 @@ test("a button that takes a step back shows the cell and keeps the focus", async
   await page.keyboard.press("Control+End");
   await expect(cell(page, "Many", 1999, "site")).toBeInViewport();
   const undo = page.getByRole("button", { name: "Undo" }).last();
-  await undo.click();
+  await undo.press("Enter");
   await expect(cell(page, "Many", 0, "name")).toBeInViewport();
   await expect(cell(page, "Many", 0, "name")).toHaveText("Row 0");
   await expect(undo).toBeFocused();

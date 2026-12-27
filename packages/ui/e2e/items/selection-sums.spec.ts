@@ -29,6 +29,10 @@ withClipboard(
   "copies the plain number to the clipboard",
   everywhere,
   async ({ page, browserName }) => {
+    // With an address: from a page without one, Safari puts nothing into the clipboard for others.
+    const address = "https://glowyx.test/";
+    await page.route(address, (route) => route.fulfill({ contentType: "text/html", body: "" }));
+    await page.goto(address);
     await open(page);
     await cell(page, "1:1").click();
     await page.keyboard.press("Control+Space");
@@ -38,6 +42,8 @@ withClipboard(
     }
     await page.getByRole("button", { name: "Sum 799,990,000, copy" }).click();
     await expect(page.locator("[data-kind=sum] [data-on]")).toBeVisible();
+    // On Windows, Playwright's WebKit puts nothing into the clipboard that comes from a page.
+    if (browserName === "webkit" && process.platform === "win32") return;
     // Pasted as a person would: not every browser lets a page read the clipboard.
     await page.evaluate(() => {
       const field = document.createElement("input");
