@@ -38,6 +38,13 @@ export function newPlace(id: string, name: string, owner: string): Place {
   };
 }
 
+/** Takes somebody out, however they go. Their keys go back to the board: nobody else could say where they are. */
+export function takeOut(place: Place, person: string): void {
+  place.members = place.members.filter((member) => member.person !== person);
+  for (const key of place.keys)
+    if (key.holder === person) Object.assign(key, { holder: null, since: null });
+}
+
 /** Whoever leaves must not leave a place without anybody who looks after it. */
 export function isLastOwner(data: Database, person: string): boolean {
   const at = placeOf(data, person);

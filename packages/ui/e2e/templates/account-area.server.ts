@@ -641,6 +641,31 @@ export function serverTests(): void {
     expect(await nell.get<Me>("me")).toMatchObject({ role: "holder", place: "Quillet Yard" });
   });
 
+  test("whoever goes leaves their keys behind, whichever way they go", async () => {
+    interface Key {
+      id: string;
+      holder: string | null;
+      since: string | null;
+    }
+    const nour = await as("holder+proven", "203.0.113.73");
+    const nell = await new Visitor("203.0.113.74").pretend("new+proven");
+    const odile = await new Visitor().pretend("owner+proven");
+    await nell.get("invite", { addresses: [`nour@${at}`], role: "holder", note: "" });
+    const { secret } = await nell.mailTo(`nour@${at}`, "invitation");
+    await nour.get("openLink", { kind: "invite", secret });
+    await nour.get("joinPlace");
+    const kwesi = await new Visitor("203.0.113.75").pretend("proven");
+    await kwesi.get("signIn", signingIn(`kwesi@${at}`));
+    const mail = await kwesi.mailTo(`kwesi@${at}`, "sign-in-code");
+    await kwesi.get("checkCode", { way: "mail", code: mail.secret, remember: false });
+    await kwesi.get("closeAccount");
+    const keys = (await odile.get<Key[]>("keys")).filter(({ id }) => ["van", "store"].includes(id));
+    expect(keys.map(({ holder, since }) => [holder, since])).toEqual([
+      [null, null],
+      [null, null],
+    ]);
+  });
+
   test("whoever is removed or paused is out at once", async () => {
     const nour = await as("holder", "203.0.113.71");
     const odile = await new Visitor().pretend("owner+proven");

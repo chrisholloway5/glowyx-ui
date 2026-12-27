@@ -17,7 +17,7 @@ import {
 } from "./common";
 import type { Database, Person } from "./database";
 import { served } from "./one-by-one";
-import { isLastOwner } from "./places";
+import { isLastOwner, takeOut } from "./places";
 import { post } from "./post";
 import { DAY } from "./sample";
 import { appStepOf, appUri, markOf, recoveryCodesOf } from "./secrets";
@@ -184,10 +184,7 @@ export const accountService = served<AccountService>({
     data.people = data.people.filter((other) => other !== person);
     data.visits = data.visits.filter((visit) => visit.person !== person.id);
     data.errands = data.errands.filter((errand) => errand.person !== person.id);
-    for (const each of data.places) {
-      each.members = each.members.filter((member) => member.person !== person.id);
-      for (const key of each.keys) if (key.holder === person.id) key.holder = null;
-    }
+    for (const each of data.places) takeOut(each, person.id);
     // With the last one goes the place, and its plan with it, so nothing is charged any more.
     data.places = data.places.filter(({ members }) => members.length > 0);
     caller.setCookie("session", null);

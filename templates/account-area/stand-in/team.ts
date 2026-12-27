@@ -28,7 +28,7 @@ import {
 } from "./common";
 import type { Belonging, Database, Invited, Place } from "./database";
 import { served } from "./one-by-one";
-import { isFull, isLastOwner, newPlace } from "./places";
+import { isFull, isLastOwner, newPlace, takeOut } from "./places";
 import { dayInWords, dayOf } from "./plan-sum";
 import { post } from "./post";
 import { DAY } from "./sample";
@@ -50,9 +50,7 @@ async function invitedBy(data: Database, id: string | null) {
 }
 
 function moveIn(data: Database, place: Place, person: string, invited: Invited): void {
-  for (const other of data.places) {
-    other.members = other.members.filter((member) => member.person !== person);
-  }
+  for (const other of data.places) takeOut(other, person);
   const { role } = invited;
   place.members.push({ person, role, status: "active", lastActiveAt: Date.now() });
   place.invited = place.invited.filter((each) => each !== invited);
@@ -415,15 +413,9 @@ export const teamService = served<TeamService>({
   },
 });
 
-/** Their keys go back to the board, and they to a place of their own. */
+/** They go to a place of their own. */
 function remove(data: Database, { place }: Present, id: string, isThrownOut = true): void {
-  place.members = place.members.filter(({ person }) => person !== id);
-  for (const key of place.keys) {
-    if (key.holder === id) {
-      key.holder = null;
-      key.since = null;
-    }
-  }
+  takeOut(place, id);
   if (isThrownOut) throwOut(data, id);
   giveOwnPlace(data, id, personIn(data, id)?.profile.nickname ?? "");
 }
