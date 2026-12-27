@@ -62,7 +62,7 @@ export const lists: readonly FooterList[] = [
   {
     heading: "Say something",
     lines: [
-      { text: "hello@sillmoor.example", href: "mailto:hello@sillmoor.example" },
+      { text: "ask@sillmoor.example", href: "mailto:ask@sillmoor.example" },
       { text: "Half an hour with Maud", href: "#talk" },
       { text: "Pictures from the sites", href: "https://pictures.example", external: true },
     ],

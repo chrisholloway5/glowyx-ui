@@ -42,5 +42,5 @@ it("draws a short name for a phone beside the long one, and only then", () => {
 it("keeps a line of an address as text", () => {
   render(<SiteFooterWordmark />);
   expect(screen.getByText("9000 Ghent").closest("a")).toBeNull();
-  expect(screen.getByRole("link", { name: "hello@sillmoor.example" })).toBeDefined();
+  expect(screen.getByRole("link", { name: "ask@sillmoor.example" })).toBeDefined();
 });
