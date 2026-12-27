@@ -27,6 +27,7 @@ import {
   accessInitials,
   accessListLabels,
   isLastOwner,
+  isStillAsked,
 } from "../../lib/access-list-rules.js";
 import { Avatar, AvatarFallback, AvatarImage } from "./avatar.js";
 import { Badge } from "./badge.js";
@@ -102,12 +103,13 @@ interface RowProps {
   isLast: boolean;
   isFixed: boolean;
   isBusy: boolean;
-  failure: string | undefined;
+  failure: { text: string; was: string } | undefined;
   owner: string | undefined;
+  canChange: boolean;
   canRemove: boolean;
   held: RefObject<string | null>;
-  onChange: (id: string, right: string) => void;
-  onRemove: (id: string) => void;
+  /** A right for an entry, or `null` to remove it. */
+  onPick: (id: string, right: string | null) => void;
 }
 
 const Row = memo(function AccessListRow({
@@ -123,10 +125,10 @@ const Row = memo(function AccessListRow({
   isBusy,
   failure,
   owner,
+  canChange,
   canRemove,
   held,
-  onChange,
-  onRemove,
+  onPick,
 }: RowProps) {
   const id = useId();
   const box = useRef<HTMLDivElement>(null);
@@ -203,17 +205,21 @@ const Row = memo(function AccessListRow({
           </span>
         ) : (
           <>
-            <div ref={box} data-slot="access-list-select">
-              <AccessRightSelect
-                name={words.rightOf(entry.name)}
-                value={right}
-                rights={rights}
-                size={size}
-                container={box}
-                only={isLast ? owner : undefined}
-                onChange={(next) => onChange(entry.id, next)}
-              />
-            </div>
+            {canChange ? (
+              <div ref={box} data-slot="access-list-select">
+                <AccessRightSelect
+                  name={words.rightOf(entry.name)}
+                  value={right}
+                  rights={rights}
+                  size={size}
+                  container={box}
+                  only={isLast ? owner : undefined}
+                  onChange={(next) => onPick(entry.id, next)}
+                />
+              </div>
+            ) : (
+              <span data-slot="access-list-fixed">{label}</span>
+            )}
             {canRemove && (
               <Button
                 variant="ghost"
@@ -222,7 +228,7 @@ const Row = memo(function AccessListRow({
                 aria-describedby={isLast ? `${id}last` : undefined}
                 disabled={isLast}
                 focusableWhenDisabled
-                onClick={() => onRemove(entry.id)}
+                onClick={() => onPick(entry.id, null)}
               >
                 <XIcon data-slot="access-list-icon" aria-hidden="true" />
               </Button>
@@ -230,7 +236,7 @@ const Row = memo(function AccessListRow({
           </>
         )}
       </div>
-      {isLast && !isFixed && (
+      {isLast && !isFixed && (canChange || canRemove) && (
         <p
           id={`${id}last`}
           data-slot="access-list-last"
@@ -239,9 +245,9 @@ const Row = memo(function AccessListRow({
           {words.lastOwner}
         </p>
       )}
-      {failure !== undefined && (
+      {failure?.was === entry.right && (
         <p data-slot="access-list-failed" role="alert" className="basis-full text-destructive">
-          {failure}
+          {failure.text}
         </p>
       )}
     </li>
@@ -307,21 +313,28 @@ export const AccessList = forwardRef<HTMLDivElement, AccessListProps>(function A
   const ref = useMergedRefs(root, forwardedRef);
   const { announce, region } = useAnnounce();
   const [choices, setChoices] = useState<Record<string, Choice>>({});
-  const [failures, setFailures] = useState<Record<string, string>>({});
-  const [question, setQuestion] = useState<{ id: string; right: string | null } | null>(null);
+  const [failures, setFailures] = useState<Record<string, { text: string; was: string }>>({});
+  const [question, setQuestion] = useState<{
+    id: string;
+    right: string | null;
+    was: string;
+  } | null>(null);
   const [asking, setAsking] = useState(false);
   const turns = useRef<Record<string, number>>({});
   /** The entry that has the focus, also in a list that one of its controls has opened. */
   const held = useRef<string | null>(null);
   /** The ids that stood near an entry that went with the focus, the next one first. */
   const near = useRef<string[] | null>(null);
-  const ids = useRef<string[]>([]);
+  const last = useRef<readonly AccessEntry[]>([]);
 
   const rightOf = (entry: AccessEntry) => {
     const choice = choices[entry.id];
     return choice && choice.was === entry.right ? choice.right : entry.right;
   };
   const shown = entries.map((entry) => ({ ...entry, right: rightOf(entry) }));
+  // A question about what somebody else has changed meanwhile is taken back.
+  const stale = readOnly || !isStillAsked(shown, question, owner);
+  if (asking && stale) setAsking(false);
 
   const run = async (id: string, right: string | null) => {
     const entry = entries.find((each) => each.id === id);
@@ -335,6 +348,9 @@ export const AccessList = forwardRef<HTMLDivElement, AccessListProps>(function A
       await (right === null ? onRemove?.(id) : onRightChange?.(id, right));
       if (turns.current[id] !== turn) return;
       setChoices((all) => ({ ...all, [id]: { ...choice, busy: false } }));
+      // Nothing is said of a right that somebody else has changed meanwhile.
+      const now = last.current.find((each) => each.id === id);
+      if (right !== null && now?.right !== choice.was && now?.right !== right) return;
       announce(
         right === null
           ? words.removed(entry.name)
@@ -344,26 +360,18 @@ export const AccessList = forwardRef<HTMLDivElement, AccessListProps>(function A
       // An answer to what has been chosen anew since says nothing.
       if (turns.current[id] !== turn) return;
       setChoices(({ [id]: _, ...rest }) => rest);
-      setFailures((all) => ({
-        ...all,
-        [id]: (error instanceof Error && error.message) || words.failed,
-      }));
+      const text = (error instanceof Error && error.message) || words.failed;
+      setFailures((all) => ({ ...all, [id]: { text, was: entry.right } }));
     }
   };
 
-  const change = useStableCallback((id: string, right: string) => {
+  const pick = useStableCallback((id: string, right: string | null) => {
     const entry = shown.find((each) => each.id === id);
     if (!entry || entry.right === right) return;
     if (id === self) {
-      setQuestion({ id, right });
+      setQuestion({ id, right, was: entry.right });
       setAsking(true);
     } else run(id, right);
-  });
-  const remove = useStableCallback((id: string) => {
-    if (id === self) {
-      setQuestion({ id, right: null });
-      setAsking(true);
-    } else run(id, null);
   });
 
   /** Where the focus goes after the row that had it: a row near by, else the field that adds. */
@@ -380,17 +388,20 @@ export const AccessList = forwardRef<HTMLDivElement, AccessListProps>(function A
     return next ?? add ?? box;
   };
   useIsomorphicLayoutEffect(() => {
-    const before = ids.current;
-    ids.current = entries.map((entry) => entry.id);
+    const before = last.current.map((entry) => entry.id);
+    last.current = entries;
     const at = before.indexOf(held.current ?? "");
-    if (at < 0 || ids.current.includes(held.current as string)) return;
+    if (at < 0 || entries.some((entry) => entry.id === held.current)) return;
     held.current = null;
     near.current = [...before.slice(at + 1), ...before.slice(0, at).reverse()];
   });
-  useFocusHandover(root, entries.map((entry) => entry.id).join(), () => {
+  // Rows, and the controls of a row, can go by what somebody else does.
+  const controls = [!readOnly && !!onRightChange, !readOnly && !!onRemove];
+  const drawn = entries.map((entry) => `${entry.id} ${!entry.inherited}`);
+  useFocusHandover(root, `${controls} ${drawn}`, () => {
     const list = near.current;
     near.current = null;
-    return list && nextAfter(list);
+    return list ? nextAfter(list) : root.current;
   });
 
   return usePart(
@@ -429,10 +440,10 @@ export const AccessList = forwardRef<HTMLDivElement, AccessListProps>(function A
                 isBusy={choices[entry.id]?.busy ?? false}
                 failure={failures[entry.id]}
                 owner={owner}
+                canChange={onRightChange !== undefined}
                 canRemove={onRemove !== undefined}
                 held={held}
-                onChange={change}
-                onRemove={remove}
+                onPick={pick}
               />
             ))}
           </ul>
@@ -452,7 +463,9 @@ export const AccessList = forwardRef<HTMLDivElement, AccessListProps>(function A
             finalFocus={() => {
               const list = near.current;
               near.current = null;
-              return list ? nextAfter(list) : true;
+              if (list) return nextAfter(list);
+              // What opened it may be gone, when somebody else has decided.
+              return stale && question ? nextAfter([question.id]) : true;
             }}
             onConfirm={() => {
               if (question) run(question.id, question.right);

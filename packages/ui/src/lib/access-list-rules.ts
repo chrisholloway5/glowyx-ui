@@ -116,3 +116,18 @@ export function accessDay(day: string, locale: Intl.LocalesArgument): string {
     ...(day.length === 10 ? { timeZone: "UTC" } : {}),
   }).format(date);
 }
+
+/** Whether a question about an entry can still be asked: nobody else has decided it meanwhile. */
+export function isStillAsked(
+  entries: readonly AccessEntry[],
+  question: { id: string; was: string } | null,
+  owner: string | undefined,
+): boolean {
+  const entry = entries.find((each) => each.id === question?.id);
+  return (
+    !!entry &&
+    entry.right === question?.was &&
+    !entry.inherited &&
+    !isLastOwner(entries, entry.id, owner)
+  );
+}

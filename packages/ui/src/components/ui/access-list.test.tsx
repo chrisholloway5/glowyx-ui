@@ -27,7 +27,14 @@ const entries: AccessEntry[] = [
 ];
 
 const list = (props: Partial<AccessListProps> = {}) => (
-  <AccessList entries={entries} rights={rights} owner="own" locale="en-US" {...props} />
+  <AccessList
+    entries={entries}
+    rights={rights}
+    owner="own"
+    locale="en-US"
+    onRightChange={() => {}}
+    {...props}
+  />
 );
 const select = (name: string) => screen.getByRole("combobox", { name: `Right of ${name}` });
 const choose = async (name: string, right: string) => {
@@ -41,6 +48,7 @@ function Removing() {
     <AccessList
       entries={shown}
       rights={rights}
+      onRightChange={() => {}}
       onRemove={(id) => setShown((all) => all.filter((entry) => entry.id !== id))}
     />
   );
@@ -53,6 +61,7 @@ function Own() {
       entries={shown}
       rights={rights}
       self="ben"
+      onRightChange={() => {}}
       onRemove={(id) => setShown((all) => all.filter((entry) => entry.id !== id))}
     />
   );
@@ -68,6 +77,62 @@ describe("AccessList", () => {
     expect(screen.getByText("Invited")).toBeInTheDocument();
     expect(screen.queryByRole("combobox", { name: "Right of Marketing" })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Company" })).toHaveAttribute("href", "/company");
+  });
+
+  it("shows of each what it is, and offers each right with its hint", async () => {
+    const rows: AccessEntry[] = [
+      {
+        id: "ana",
+        kind: "person",
+        name: "Ana Silva",
+        right: "own",
+        detail: "ana@x",
+        until: "2027-05-03",
+      },
+      { id: "ben", kind: "person", name: "Ben Okoro", right: "gone", pending: true },
+      { id: "mkt", kind: "group", name: "Marketing", right: "view" },
+    ];
+    render(
+      list({
+        entries: rows,
+        self: "ana",
+        owner: "own",
+        rights: [...rights.slice(0, 2), { id: "own", label: "Owner", hint: "Also who gets in" }],
+      }),
+    );
+    const [ana, ben, group] = screen.getAllByRole("listitem") as [
+      HTMLElement,
+      HTMLElement,
+      HTMLElement,
+    ];
+    expect(ana).toHaveTextContent("Ana Silva(you)");
+    expect(ana).toHaveTextContent("ana@x, until May 3");
+    expect(ana).not.toHaveTextContent("Group");
+    expect(ana).not.toHaveAttribute("data-pending");
+    expect(ana).not.toHaveAttribute("aria-busy");
+    expect(ben).toHaveAttribute("data-pending", "");
+    expect(ben).not.toHaveTextContent("(you)");
+    expect(ben).not.toHaveTextContent(",");
+    expect(select("Ben Okoro")).toHaveTextContent("gone");
+    expect(group).toHaveTextContent("Group");
+    expect(group.querySelector("[data-slot=access-list-icon]")).not.toBeNull();
+    expect(ana.querySelector("[data-slot=avatar]")).toHaveAttribute("aria-hidden", "true");
+    await userEvent.click(select("Ana Silva"));
+    const options = await screen.findAllByRole("option");
+    expect(options.map((option) => option.textContent)).toEqual([
+      "Can view",
+      "Can edit",
+      "OwnerAlso who gets in",
+    ]);
+    expect(options[2]).not.toHaveAttribute("aria-disabled", "true");
+  });
+
+  it("marks only the row that waits as busy", async () => {
+    render(list({ onRightChange: () => new Promise(() => {}) }));
+    await choose("Ben Okoro", "Can edit");
+    const busy = screen.getAllByRole("listitem").filter((row) => row.getAttribute("aria-busy"));
+    expect(busy).toHaveLength(1);
+    expect(busy[0]).toHaveTextContent("Ben Okoro");
   });
 
   it("says a change, and a refused one goes back with words in its row", async () => {
@@ -86,6 +151,76 @@ describe("AccessList", () => {
     await choose("Ben Okoro", "Owner");
     expect(await screen.findByRole("alert")).toHaveTextContent("Only owners can do that");
     expect(select("Ben Okoro")).toHaveTextContent("Can view");
+  });
+
+  it("shows what the app says once it has moved on, and nothing that was not asked", async () => {
+    const onRightChange = vi.fn(async () => {});
+    const { rerender } = render(list({ onRightChange }));
+    await choose("Ben Okoro", "Can view");
+    expect(onRightChange).not.toHaveBeenCalled();
+    await choose("Ben Okoro", "Can edit");
+    const ben = () => select("Ben Okoro").closest("li");
+    await waitFor(() => expect(ben()).not.toHaveAttribute("aria-busy"));
+    rerender(
+      list({
+        onRightChange,
+        entries: entries.map((entry) => (entry.id === "ben" ? { ...entry, right: "own" } : entry)),
+      }),
+    );
+    expect(select("Ben Okoro")).toHaveTextContent("Owner");
+  });
+
+  it("takes an old refusal away at the next try, and has words for one without", async () => {
+    let answer: Promise<void> = Promise.reject("no");
+    answer.catch(() => {});
+    render(list({ onRightChange: () => answer }));
+    await choose("Ben Okoro", "Can edit");
+    expect(await screen.findByRole("alert")).toHaveTextContent("That didn't work");
+    answer = new Promise(() => {});
+    await choose("Ben Okoro", "Can edit");
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("says a removal, keeps what was chosen while it runs, and nothing of an answer outdated", async () => {
+    const answers: (() => void)[] = [];
+    const wait = () =>
+      new Promise<void>((done) => {
+        answers.push(done);
+      });
+    render(list({ onRightChange: wait, onRemove: wait }));
+    await choose("Ben Okoro", "Can edit");
+    await userEvent.click(screen.getByRole("button", { name: "Remove Ben Okoro" }));
+    expect(select("Ben Okoro")).toHaveTextContent("Can edit");
+    await act(async () => answers[0]?.());
+    await new Promise((done) => setTimeout(done, 700));
+    expect(screen.queryByText("Ben Okoro now has: Can edit")).not.toBeInTheDocument();
+    await act(async () => answers[1]?.());
+    await waitFor(() => expect(screen.getByText("Ben Okoro was removed")).toBeInTheDocument());
+  });
+
+  it("says that nobody has access, only then", () => {
+    const { rerender } = render(list());
+    expect(screen.queryByText("Nobody has access yet")).not.toBeInTheDocument();
+    rerender(list({ entries: [] }));
+    expect(screen.getByText("Nobody has access yet")).toBeInTheDocument();
+  });
+
+  it("has no button to remove without onRemove, no hint for an owner read only, and plain sources", () => {
+    const { rerender } = render(
+      list({
+        entries: [
+          { id: "a", kind: "person", name: "Ana Silva", right: "own", detail: "ana@x" },
+          { id: "m", kind: "group", name: "All", right: "view", inherited: { from: "Company" } },
+        ],
+      }),
+    );
+    expect(screen.queryByRole("button", { name: /^Remove/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
+    expect(screen.getByText("Company")).toBeInTheDocument();
+    expect(screen.getAllByRole("listitem")[0]).not.toHaveTextContent(",");
+    expect(screen.getByText("Make somebody else an owner first")).toBeInTheDocument();
+    rerender(list({ readOnly: true }));
+    expect(screen.queryByText("Make somebody else an owner first")).not.toBeInTheDocument();
   });
 
   it("lets the later of two quick changes win", async () => {
@@ -145,6 +280,31 @@ describe("AccessList", () => {
     await waitFor(() => expect(select("Ana Silva")).toHaveFocus());
   });
 
+  it("goes to the field that adds after the last row, and to the list without one", () => {
+    const one = entries.slice(1, 2);
+    for (const withAdd of [true, false]) {
+      const content = (shown: AccessEntry[]) => (
+        <div>
+          <AccessList entries={shown} rights={rights} onRightChange={() => {}} />
+          {withAdd && (
+            <form data-slot="access-list-add">
+              <input aria-label="Who" />
+            </form>
+          )}
+        </div>
+      );
+      const view = render(content(one));
+      act(() => select("Ben Okoro").focus());
+      view.rerender(content([]));
+      expect(document.activeElement).toBe(
+        withAdd
+          ? screen.getByRole("textbox")
+          : view.container.querySelector("[data-slot=access-list]"),
+      );
+      view.unmount();
+    }
+  });
+
   it("moves the focus when the app takes a row away, also with its list of rights open", async () => {
     const { rerender } = render(list());
     await userEvent.click(select("Ben Okoro"));
@@ -190,7 +350,10 @@ describe("AccessList", () => {
     document.body.append(host);
     host.innerHTML = renderToString(page);
     expect(host).toHaveTextContent("until May 3");
-    vi.spyOn(Intl, "DateTimeFormat").mockImplementation(function german(locale, options) {
+    vi.spyOn(Intl, "DateTimeFormat").mockImplementation(function german(
+      locale?: Intl.LocalesArgument,
+      options?: Intl.DateTimeFormatOptions,
+    ) {
       return new Real(locale ?? "de-DE", options);
     } as never);
     const onRecoverableError = vi.fn();
@@ -217,5 +380,67 @@ describe("AccessList", () => {
     expect(ref.current).toBe(container.firstElementChild);
     expect(container.firstElementChild).toHaveClass("opacity-90");
     await expectNoA11yViolations(document.body);
+  });
+
+  const said = async () => {
+    await act(() => new Promise((done) => setTimeout(done, 700)));
+    return document.querySelector("[data-slot=announcer]")?.textContent;
+  };
+  const changed = (id: string, right: string) =>
+    entries.map((entry) => (entry.id === id ? { ...entry, right } : entry));
+
+  it("says nothing of a right that somebody else has changed meanwhile", async () => {
+    let done: () => void = () => {};
+    const onRightChange = () =>
+      new Promise<void>((resolve) => {
+        done = resolve;
+      });
+    const { rerender } = render(list({ onRightChange }));
+    await choose("Ben Okoro", "Can edit");
+    rerender(list({ onRightChange, entries: changed("ben", "own") }));
+    await act(async () => done());
+    expect(select("Ben Okoro")).toHaveTextContent("Owner");
+    expect(await said()).toBe("");
+  });
+
+  it("drops a refusal once somebody else has changed the right", async () => {
+    const onRightChange = () => Promise.reject(new Error("Not yours"));
+    const { rerender } = render(list({ onRightChange }));
+    await choose("Ben Okoro", "Can edit");
+    expect(screen.getByRole("alert")).toHaveTextContent("Not yours");
+    rerender(list({ onRightChange, entries: changed("ben", "edit") }));
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ["has gone", entries.filter((entry) => entry.id !== "ben")],
+    ["has another right", changed("ben", "edit")],
+    [
+      "is inherited from now on",
+      entries.map((entry) =>
+        entry.id === "ben" ? { ...entry, inherited: { from: "Company" } } : entry,
+      ),
+    ],
+  ])("takes its question back when the entry %s", async (_, next) => {
+    const onRemove = vi.fn();
+    const { rerender } = render(list({ self: "ben", onRemove }));
+    await userEvent.click(screen.getByRole("button", { name: "Remove Ben Okoro" }));
+    expect(screen.getByRole("alertdialog")).toBeInTheDocument();
+    rerender(list({ self: "ben", onRemove, entries: next }));
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument());
+    expect(onRemove).not.toHaveBeenCalled();
+    await waitFor(() => expect(document.activeElement).not.toBe(document.body));
+  });
+
+  it("is text without handlers, and keeps the focus when the controls go", () => {
+    const onRightChange = () => {};
+    const { rerender, container } = render(list({ onRightChange }));
+    select("Ben Okoro").focus();
+    rerender(list({ onRightChange: undefined, onRemove: () => {} }));
+    expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
+    expect(screen.getAllByText("Can view")).toHaveLength(2);
+    expect(container.firstElementChild).toHaveFocus();
+    rerender(list({ onRightChange: undefined }));
+    expect(screen.queryByText("Make somebody else an owner first")).not.toBeInTheDocument();
   });
 });
