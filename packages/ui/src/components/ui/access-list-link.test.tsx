@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
 import { renderToString } from "react-dom/server";
@@ -168,5 +168,26 @@ describe("AccessListLink", () => {
     expect(screen.getByRole("textbox")).toHaveFocus();
     rerender(<AccessListLink link={{ right: null, url }} rights={rights} />);
     expect(screen.getByText("Gets nothing")).toBeInTheDocument();
+  });
+
+  it("keeps the app's own handlers and label", () => {
+    const onFocus = vi.fn();
+    const onKeyDown = vi.fn();
+    const onKeyDownCapture = vi.fn();
+    const { container } = render(
+      <AccessListLink
+        link={{ right: null, url }}
+        rights={rights}
+        {...{ onFocus, onKeyDown, onKeyDownCapture }}
+        aria-label="Ours"
+      />,
+    );
+    const part = container.querySelector("[data-slot=access-list-link]") as HTMLElement;
+    expect(part).toHaveAttribute("aria-label", "Ours");
+    fireEvent.focus(part);
+    fireEvent.keyDown(part, { key: "a" });
+    expect(onFocus).toHaveBeenCalled();
+    expect(onKeyDown).toHaveBeenCalled();
+    expect(onKeyDownCapture).toHaveBeenCalled();
   });
 });

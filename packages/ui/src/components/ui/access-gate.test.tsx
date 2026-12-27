@@ -363,4 +363,20 @@ describe("AccessGate", () => {
     rerender(page(() => true, asking, 2));
     expect(button()).toHaveFocus();
   });
+
+  it("keeps the app's own handlers and label", () => {
+    const onFocus = vi.fn();
+    const onKeyDown = vi.fn();
+    const onKeyDownCapture = vi.fn();
+    const { container } = render(
+      page(() => true, gate({ onFocus, onKeyDown, onKeyDownCapture, "aria-label": "Ours" })),
+    );
+    const part = container.querySelector("[data-slot=access-gate]") as HTMLElement;
+    expect(part).toHaveAttribute("aria-label", "Ours");
+    fireEvent.focus(part);
+    fireEvent.keyDown(part, { key: "a" });
+    expect(onFocus).toHaveBeenCalled();
+    expect(onKeyDown).toHaveBeenCalled();
+    expect(onKeyDownCapture).toHaveBeenCalled();
+  });
 });

@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
 import { hydrateRoot } from "react-dom/client";
@@ -285,5 +285,21 @@ describe("AccessExplainer", () => {
     screen.getByRole("link", { name: "Finance" }).focus();
     rerender(explainer({ result: "allowed", steps: steps.slice(1) }));
     expect(container.firstElementChild).toHaveFocus();
+  });
+
+  it("keeps the app's own handlers and label", () => {
+    const onFocus = vi.fn();
+    const onKeyDown = vi.fn();
+    const onKeyDownCapture = vi.fn();
+    const { container } = render(
+      explainer({ onFocus, onKeyDown, onKeyDownCapture, "aria-label": "Ours" }),
+    );
+    const part = container.querySelector("[data-slot=access-explainer]") as HTMLElement;
+    expect(part).toHaveAttribute("aria-label", "Ours");
+    fireEvent.focus(part);
+    fireEvent.keyDown(part, { key: "a" });
+    expect(onFocus).toHaveBeenCalled();
+    expect(onKeyDown).toHaveBeenCalled();
+    expect(onKeyDownCapture).toHaveBeenCalled();
   });
 });
