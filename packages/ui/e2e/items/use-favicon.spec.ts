@@ -15,7 +15,8 @@ const ask = (page: Page, options: Parameters<Window["ask"]>[0]) =>
 const colors = (page: Page, ...places: [number, number][]) =>
   page.evaluate(async (places) => {
     const link = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-    if (!link?.href.startsWith("data:image/png")) return [];
+    // Drawn by the hook, and not the one that a test puts there and nobody can read.
+    if (!link?.href.startsWith("data:image/png;base64")) return [];
     const image = new Image();
     image.src = link.href;
     await image.decode();
