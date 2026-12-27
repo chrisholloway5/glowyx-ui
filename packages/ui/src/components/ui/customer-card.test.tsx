@@ -396,3 +396,39 @@ describe("CustomerCard", () => {
     await expectNoA11yViolations(document.body);
   });
 });
+
+describe("CustomerCardSection, with a list of its own", () => {
+  it("says that there is nothing for an empty list", () => {
+    const orders: string[] = [];
+    render(
+      <CustomerCard name="Ana Ruiz">
+        <CustomerCardSection title="Orders" emptyText="No orders yet">
+          {orders.map((order) => (
+            <p key={order}>{order}</p>
+          ))}
+        </CustomerCardSection>
+      </CustomerCard>,
+    );
+    expect(screen.getByText("No orders yet")).toBeInTheDocument();
+  });
+
+  it("doesn't show an older refusal once it fails anew", async () => {
+    let fail = true;
+    const section = (status: "error" | "loading") => (
+      <CustomerCard name="Ana Ruiz">
+        <CustomerCardSection
+          title="Orders"
+          status={status}
+          onRetry={() => (fail ? Promise.reject(new Error("Locked.")) : undefined)}
+        />
+      </CustomerCard>
+    );
+    const view = render(section("error"));
+    await userEvent.click(screen.getByRole("button", { name: /Try again/ }));
+    expect(await screen.findByText("Locked.", { selector: "p" })).toBeInTheDocument();
+    view.rerender(section("loading"));
+    view.rerender(section("error"));
+    expect(screen.queryByText("Locked.", { selector: "p" })).toBeNull();
+    fail = false;
+  });
+});

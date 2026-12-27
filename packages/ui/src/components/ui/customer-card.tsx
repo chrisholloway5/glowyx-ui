@@ -3,6 +3,7 @@
 import { cn } from "cn";
 import { ChevronDownIcon } from "lucide-react";
 import {
+  Children,
   createContext,
   type ForwardedRef,
   Fragment,
@@ -391,18 +392,21 @@ export const CustomerCardSection = forwardRef<HTMLElement, CustomerCardSectionPr
     }, [refused, announce]);
 
     const before = useRef(status);
+    const { reset } = retry;
     useEffect(() => {
       const last = before.current;
       before.current = status;
       if (last === status) return;
+      // The next failure is another one.
+      if (status !== "error") reset();
       if (status === "error") announce(labels.failed(title));
       else if (status === "ready" && last !== "ready") announce(labels.loaded(title));
-    }, [status, announce, labels, title]);
+    }, [status, announce, labels, title, reset]);
 
     const written = count === undefined ? "" : new Intl.NumberFormat(locale).format(count);
     const shownCount = status === "ready" && count !== undefined;
     const address = safeUrl(href)?.href;
-    const empty = count === 0 || children === undefined || children === null || children === false;
+    const empty = count === 0 || Children.toArray(children).length === 0;
 
     return usePart(
       "section",
