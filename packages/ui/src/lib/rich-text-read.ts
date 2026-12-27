@@ -238,7 +238,11 @@ function $blocksIn(
     }
     if (tag === "img") {
       const src = pictureAddress(element.getAttribute("src") ?? "");
-      if (src && pictures(src)) add([$createPicture(src, element.getAttribute("alt") ?? "")]);
+      const alt = element.getAttribute("alt") ?? "";
+      if (src && pictures(src)) add([$createPicture(src, alt)]);
+      // Mails and chats draw their smileys, which are letters.
+      else if (/^(?:[\p{Extended_Pictographic}\p{RI}\p{EMod}]|\u200d|\ufe0f)+$/u.test(alt))
+        write(alt, run);
       return;
     }
     if (tag === "hr") {

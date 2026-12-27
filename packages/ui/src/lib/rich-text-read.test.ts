@@ -123,6 +123,17 @@ it("reads a long row of spaces at once", () => {
   expect(quickest(1000, () => void through(html))).toBeLessThan(1000);
 });
 
+it("takes a smiley for the letters that it draws", () => {
+  const smiley = (alt: string) =>
+    through(`<p>Hi <b><img src="https://example.com/s.png" alt="${alt}"></b>!</p>`, {
+      features: ["bold"],
+    });
+  for (const sign of ["😀", "👩🏽‍🌾", "❤️", "🇨🇭"]) {
+    expect(smiley(sign)).toBe(`<p>Hi <strong>${sign}</strong>!</p>`);
+  }
+  for (const words of ["Logo", "", "1", "😀 Logo"]) expect(smiley(words)).toBe("<p>Hi !</p>");
+});
+
 describe("Lexical's JSON", () => {
   const json = (...children: object[]) => JSON.stringify({ root: { type: "root", children } });
   const letters = (text: string) => ({ type: "text", version: 1, text });
