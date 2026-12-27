@@ -147,6 +147,7 @@ export const GridCell = memo(
             column={column}
             label={view.nameOf(row, column)}
             error={wrong}
+            describedBy={note ? noteId : undefined}
             locale={view.locale}
           />
         ) : (

@@ -160,6 +160,33 @@ beforeEach(() => {
 });
 
 describe("gridEditors", () => {
+  it("tells in the field what stands at the cell", async () => {
+    const user = userEvent.setup();
+    const wrong = { state: "gone", due: "soon", site: "x y", done: "maybe", note: "", name: "" };
+    render(
+      <Sheet
+        start={[task("a", "", wrong)]}
+        cols={columns.map((column) => ({
+          ...column,
+          validate: (value) => (value === "" ? "Missing" : ""),
+        }))}
+      />,
+    );
+    for (const [column, words] of [
+      ["name", "Missing"],
+      ["state", "This is not one of the choices"],
+      ["due", "This is not a date"],
+      ["note", "Missing"],
+      ["site", "This is not a link"],
+    ] as const) {
+      goTo(0, column);
+      await user.keyboard("{F2}");
+      expect(field(), column).toHaveAccessibleDescription(words);
+      await user.keyboard("{Escape}");
+    }
+    expect(screen.getByRole("checkbox")).toHaveAccessibleDescription("This is neither yes nor no");
+  });
+
   it("renders on a server, and has no axe violations", async () => {
     const buttons = () => (
       <>

@@ -49,7 +49,14 @@ GridDateEditor.misread = (value: unknown) =>
   isEmpty(value) || isPlainDate(value) ? undefined : "date";
 
 /** Several lines. Enter ends it as in any other cell, and Shift or Alt with Enter begins a new line. */
-export function GridLongTextEditor({ value, firstKey, label, error, ...props }: GridEditorProps) {
+export function GridLongTextEditor({
+  value,
+  firstKey,
+  label,
+  error,
+  describedBy,
+  ...props
+}: GridEditorProps) {
   // As it was then: another value may come while somebody only reads this one.
   const [began] = useState(() => asText(value));
   const [text, setText] = useState(firstKey ?? began);
@@ -67,6 +74,7 @@ export function GridLongTextEditor({ value, firstKey, label, error, ...props }: 
       data-slot="data-grid-editor"
       aria-label={label}
       aria-invalid={error ? true : undefined}
+      aria-describedby={describedBy}
       autoComplete="off"
       rows={4}
       value={text}
@@ -141,13 +149,20 @@ GridLinkEditor.draw = (value: unknown): ReactNode => {
 GridLinkEditor.misread = (value: unknown) => (isEmpty(value) || linkOf(value) ? undefined : "link");
 
 /** Yes or no, to be pressed at any time. Space ticks it while somebody is on the cell. */
-export function GridCheckboxEditor({ value, onCommit, label, error }: GridEditorProps) {
+export function GridCheckboxEditor({
+  value,
+  onCommit,
+  label,
+  error,
+  describedBy,
+}: GridEditorProps) {
   return (
     // Around the box the cell itself can be pressed, which goes there and changes nothing.
     <span data-slot="data-grid-check" className="flex justify-center px-2">
       <Checkbox
         aria-label={label}
         aria-invalid={error ? true : undefined}
+        aria-describedby={describedBy}
         checked={value === true}
         onCheckedChange={(checked) => onCommit(checked)}
         className="relative after:absolute after:-inset-1.5 after:content-['']"
@@ -181,6 +196,7 @@ export function GridSelectEditor({
   firstKey,
   label,
   error,
+  describedBy,
   column,
   ...props
 }: GridEditorProps) {
@@ -206,6 +222,7 @@ export function GridSelectEditor({
       data-slot="data-grid-editor"
       aria-label={label}
       aria-invalid={error ? true : undefined}
+      aria-describedby={describedBy}
       value={chosen}
       onChange={(event) => setChosen(event.target.value)}
       onKeyDown={(event: KeyboardEvent<HTMLSelectElement>) => {

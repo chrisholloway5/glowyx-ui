@@ -81,6 +81,8 @@ export interface GridEditorProps<Row = unknown> {
   label: string;
   /** What is wrong with the value as it was. */
   error?: string | undefined;
+  /** The id of what stands at the cell, such as that error or why it wasn't saved: for the field's `aria-describedby`. */
+  describedBy?: string | undefined;
   locale?: Intl.LocalesArgument | undefined;
 }
 

@@ -79,6 +79,7 @@ export function GridFieldEditor({
   firstKey,
   label,
   error,
+  describedBy,
   column,
   write,
   read,
@@ -104,6 +105,7 @@ export function GridFieldEditor({
       data-slot="data-grid-editor"
       aria-label={label}
       aria-invalid={error ? true : undefined}
+      aria-describedby={describedBy}
       autoComplete="off"
       inputMode={props.inputMode}
       value={text}
