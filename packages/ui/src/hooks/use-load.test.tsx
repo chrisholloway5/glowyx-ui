@@ -234,10 +234,36 @@ describe("useLoad", () => {
     expect(load).toHaveBeenCalledTimes(2);
   });
 
+  it.each([
+    ["an answer", () => "there"],
+    [
+      "a failure",
+      () => {
+        throw new Error("no");
+      },
+    ],
+  ])("doesn't ask without end when a part is only drawn after %s", async (name, answer) => {
+    vi.useFakeTimers();
+    const load = vi.fn(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      return answer();
+    });
+    const Inner = () => createElement("p", null, useLoad(name, load).status);
+    // As in many an app: a word while it loads, and then what uses the same key.
+    const Outer = () =>
+      useLoad(name, load).status === "loading" ? "Loading" : createElement(Inner);
+    const page = render(createElement(Outer));
+    await passTime(200, 10);
+    expect(load).toHaveBeenCalledTimes(1);
+    expect(page.container.textContent).toMatch(/success|error/);
+  });
+
   it("asks again for a later part without freshFor, and shows what there is", async () => {
+    vi.useFakeTimers();
     const { load, call } = server();
     part("later", load);
     await call(0).give("first");
+    await passTime(1000);
     const two = part("later", load);
     expect(two.result.current).toMatchObject({ data: "first", status: "loading" });
     expect(load).toHaveBeenCalledTimes(2);
@@ -298,12 +324,14 @@ describe("useLoad", () => {
   });
 
   it("doesn't call a failed answer fresh", async () => {
+    vi.useFakeTimers();
     const { load, call } = server();
     const options = { freshFor: 60_000 };
     const one = part("stale", load, options);
     await call(0).give("good");
     act(() => void one.result.current.reload());
     await call(1).fail(new Error("no"));
+    await passTime(1000);
     part("stale", load, options);
     expect(load).toHaveBeenCalledTimes(3);
   });

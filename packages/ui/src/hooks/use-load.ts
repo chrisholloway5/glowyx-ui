@@ -19,7 +19,10 @@ export interface UseLoadOptions<T> {
   initial?: T | undefined;
   /** Leaves the data of the key before in place while a new one loads. Default `true`. */
   keepPrevious?: boolean | undefined;
-  /** For how many milliseconds an answer is good enough for a part that comes later. Default `0`. */
+  /**
+   * For how many milliseconds an answer is good enough for a part that comes later. While another
+   * part is there it is for a second at least. Default `0`.
+   */
   freshFor?: number | undefined;
   /** Loads again when the window is come back to, or every so many milliseconds. */
   again?: { onFocus?: boolean | undefined; every?: number | undefined } | undefined;
@@ -55,9 +58,10 @@ interface Entry {
   state: State;
   /** How many parts want it. */
   users: number;
-  /** When the data came, and when it was last asked for. */
+  /** When the data came, when it was last asked for, and when that ended, well or not. */
   at: number;
   asked: number;
+  ended: number;
   run?: { controller: AbortController; done: Promise<void> } | undefined;
   drop?: ReturnType<typeof setTimeout> | undefined;
 }
@@ -68,6 +72,8 @@ const listeners = new Map<string, Set<() => void>>();
 
 const NOTHING: State = { status: "idle" };
 const PENDING: State = { status: "loading" };
+/** A part that comes this soon after an answer, or a failure, was drawn because of it. */
+const JUST_NOW = 1000;
 
 function put(key: string, entry: Entry, state: State) {
   entry.state = state;
@@ -100,7 +106,8 @@ function start<T>(key: string, load: Load<T>, tries: number): Promise<void> {
   const settle = (state: State) => {
     // Something later has taken its place.
     if (entry.run !== run) return;
-    if (state.status === "success") entry.at = Date.now();
+    entry.ended = Date.now();
+    if (state.status === "success") entry.at = entry.ended;
     entry.run = undefined;
     put(key, entry, state);
     done();
@@ -126,7 +133,7 @@ function rest(key: string, entry: Entry) {
 function hold(key: string, freshFor: number) {
   let entry = entries.get(key);
   if (!entry) {
-    entry = { state: PENDING, users: 0, at: 0, asked: 0 };
+    entry = { state: PENDING, users: 0, at: 0, asked: 0, ended: 0 };
     entries.set(key, entry);
   }
   const mine = entry;
@@ -199,7 +206,9 @@ export function useLoad<T>(
     const entry = entries.get(key) as Entry;
     const { load, tries, freshFor } = latest.current;
     const fresh = entry.state.status === "success" && Date.now() - entry.at < freshFor;
-    if (!entry.run && !fresh) start(key, load, tries);
+    // Else what is drawn only while nothing loads would ask, go, come back and ask, without end.
+    const caused = entry.users > 1 && Date.now() - entry.ended < JUST_NOW;
+    if (!entry.run && !fresh && !caused) start(key, load, tries);
     return release;
   }, [key]);
 

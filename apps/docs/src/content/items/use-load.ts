@@ -16,7 +16,7 @@ const options: PropDocs<UseLoadOptions<unknown>> = {
     type: "number",
     default: "0",
     description:
-      "For how many milliseconds an answer is good enough for a part that comes later, without a new request.",
+      "For how many milliseconds an answer is good enough for a part that comes later, without a new request. While another part with the key is there, it is for a second at least.",
   },
   again: {
     type: "{ onFocus?: boolean; every?: number }",
