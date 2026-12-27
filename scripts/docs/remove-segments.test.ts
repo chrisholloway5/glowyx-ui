@@ -1,8 +1,11 @@
+import { globSync, readFileSync } from "node:fs";
 import { mkdir, mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { removeSegments } from "./remove-segments.ts";
+
+const repo = join(import.meta.dirname, "..", "..");
 
 let out: string;
 
@@ -52,4 +55,13 @@ describe("removeSegments", () => {
     await put("docs/index.html", "docs");
     expect(await removeSegments(out)).toEqual({ files: 0, bytes: 0 });
   });
+});
+
+it("takes nothing that a template asks for: none has a link that fetches ahead", () => {
+  const files = globSync("templates/*/{app,components,content,lib}/**/*.{ts,tsx}", { cwd: repo });
+  expect(files.length).toBeGreaterThan(100);
+  const ahead = files.filter((path) =>
+    /from "next\/link"|\bprefetch\(/.test(readFileSync(join(repo, path), "utf8")),
+  );
+  expect(ahead).toEqual([]);
 });

@@ -69,11 +69,10 @@ run("npm", ["run", "build", "-w", "docs"]);
 // Out of the finished pages, so after them.
 console.log(`\nguides as Markdown: ${await guideTwins(out)}`);
 
+putLive(out, templates);
+// After the templates are in, because their links fetch nothing ahead either.
 const { files, bytes } = await removeSegments(out);
 console.log(`\nremoved ${files} files that no link fetches, ${(bytes / 1e6).toFixed(1)} MB`);
-
-// After the last step: a template's own links do fetch ahead.
-putLive(out, templates);
 const zipped = putZips(out, templates);
 console.log(`templates: ${templates.length} live, ${zipped.length} to download`);
 
