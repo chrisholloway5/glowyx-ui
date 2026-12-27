@@ -144,12 +144,30 @@ describe("useSearchList", () => {
   it("forgives a slip in the beginning of a word, and two letters in the wrong order", () => {
     const items: readonly Town[] = [{ name: "Bristol Airport" }];
     const { result, rerender } = watch({ items });
-    for (const query of ["airbo", "brsitol", "bristol aiport"]) {
+    for (const query of ["airbo", "brsitol", "bristol aiport", "airprt bristl"]) {
       rerender({ query, items, text: byName });
       expect(names(result.current.hits), query).toEqual(["Bristol Airport"]);
     }
     rerender({ query: "airboat", items, text: byName });
     expect(result.current.hits).toEqual([]);
+  });
+
+  it.each([
+    ["one letter more", "lissbon", true],
+    ["one letter less", "libon", true],
+    ["another letter", "lixbon", true],
+    ["two that changed places", "libson", true],
+    ["two others", "lixxon", false],
+    ["one that moved and another", "libxon", false],
+    ["another and one that moved", "lixson", false],
+    ["two that changed places and another", "libsxn", false],
+    ["two more", "lisssbon", false],
+    ["only signs", "?!", false],
+  ])("counts %s as a slip or not", (_, query, isHit) => {
+    const items: readonly Town[] = [{ name: "Lisbon" }];
+    const { result, rerender } = watch({ items });
+    rerender({ query, items, text: byName });
+    expect(names(result.current.hits)).toEqual(isHit ? ["Lisbon"] : []);
   });
 
   it("takes a number as it is, for another one is no slip", () => {
