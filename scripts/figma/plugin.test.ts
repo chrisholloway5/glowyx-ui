@@ -75,7 +75,9 @@ describe("the built plugin", () => {
   });
 
   it("comes with a readme and the licences, and as one file to hand on", () => {
-    expect(file("LICENSES.txt")).toMatch(/^MIT License[\s\S]+Lucide[\s\S]+ISC License/);
+    expect(file("LICENSES.txt")).toMatch(
+      /^Required Notice: [\s\S]+PolyForm Noncommercial[\s\S]+Lucide[\s\S]+ISC License/,
+    );
     expect(file("README.txt")).toBe(
       readFileSync(join(import.meta.dirname, "../../apps/figma/README.md"), "utf8"),
     );

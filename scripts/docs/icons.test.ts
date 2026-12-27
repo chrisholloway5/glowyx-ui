@@ -123,7 +123,7 @@ export const b = ${jsxCode(given, look)}`;
 
 describe("the files to fetch and to download", () => {
   const facts = iconFacts().filter(({ id }) => TEN.includes(id));
-  const files = iconFilesOf(facts, drawn, "MIT License");
+  const files = iconFilesOf(facts, drawn, "The licence");
 
   it("are the shapes of each category in each style, the names and the tags", () => {
     const read = (name: string) => JSON.parse(files.get(`icons/${name}.json`) as string);
@@ -144,6 +144,6 @@ describe("the files to fetch and to download", () => {
     expect(solid.get("glowyx-icons/solid/cup.svg")?.toString()).toBe(
       svg(drawn.get("cup")?.solid as Art),
     );
-    expect(solid.get("glowyx-icons/LICENSE.txt")?.toString()).toBe("MIT License");
+    expect(solid.get("glowyx-icons/LICENSE.txt")?.toString()).toBe("The licence");
   });
 });
