@@ -14,18 +14,21 @@ export default {
       code: "<LogSearch\n  search={({ query, window, cursor, signal }) => api.logs({ query, window, cursor, signal })}\n  counts={({ query, window, signal }) => api.histogram({ query, window, signal })}\n  fields={facets}\n  subscribe={(onEntry) => stream.listen(onEntry)}\n/>",
     },
     {
-      text: "A search line is words, quoted texts, `field:value` and a minus for without. `parseLogQuery` of `log-search-query.ts` reads it on your server too. A word with a minus keeps it.",
+      text: "A search line is words, quoted texts, `field:value` and a minus for without. `parseLogQuery` of `log-search-query.ts` reads it on your server too, as `words`, `without` and `fields`.",
+    },
+    {
+      text: "`search` answers with `entries`, `more`, and the `cursor` for the next part. Give `total` if you know it. Without it the page says that there are more, and not how many. A search without an answer ends after 30 seconds.",
     },
     {
       text: "Entries are `LogEntry`, with `values` for what else each one says. Every value gets Only this and Without this.",
     },
     {
-      text: 'What is searched and the time stand in the address as `log-q`, `log-last`, `log-from` and `log-to`. Copy link writes the moments that were searched, not "the last hour".',
+      text: 'What is searched and the time stand in the address as `log-q`, `log-last`, `log-from` and `log-to`. Copy link writes the moments that were searched, not "the last hour". Change the names with `prefix`. For a router of your own, pass `navigate`, and your page\'s `searchParams` as `address`.',
     },
     {
-      text: "Entries of `subscribe` are filtered by the words and values of the line, which may differ from how your server searches. Only the newest 200 are kept in the page.",
+      text: "With `subscribe` there is a Live button. It searches once more, so that nothing is missing in between, and counts the bars again every 30 seconds. Live entries are filtered by `fitsLogQuery`, which may differ from how your server searches. After 200 of them the page shows only the newest, and says so.",
     },
   ],
   accessibility:
-    "The search is a landmark, the entries a table called Log entries, and each message a button that opens all values. The bars are one stop of Tab: arrows move, a press narrows to that stretch, and a table says the same. New entries are counted aloud at most every ten seconds, and wait above while you read. J and K move between entries once you switch them on. The time window comes after the page, so that it loads lighter.",
+    "The search is a landmark, the entries a table called Log entries, and each message a button that opens all values. The bars are one stop of Tab: arrows move, a press narrows to that stretch, and a table says the same. New entries are counted aloud at most every ten seconds, and wait above while you read. J and K move between entries once you switch them on. When a new search takes away what has the focus, the focus goes to the line that says what was found.",
 } as const satisfies Item;
