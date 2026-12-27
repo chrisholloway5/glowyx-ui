@@ -22,6 +22,9 @@ const rows = () =>
 const said = () =>
   document.querySelector("[data-slot=record-viewers] [data-slot=announcer]")?.textContent;
 
+// As by hand: nothing is taken away in the instant in which it gets the focus.
+const focusOn = (element: HTMLElement) => act(async () => element.focus());
+
 afterEach(() => vi.useRealTimers());
 
 function GoingApp() {
@@ -139,7 +142,7 @@ describe("RecordViewers", () => {
     const props = { parts, onGoTo: () => {}, locale: "en-US" };
     const { rerender } = render(<RecordViewers viewers={[ana, ben]} {...props} />);
     await user.click(trigger());
-    screen.getByRole("button", { name: "Go to Address" }).focus();
+    await focusOn(screen.getByRole("button", { name: "Go to Address" }));
     rerender(<RecordViewers viewers={[ben]} {...props} />);
     const list = screen.getByRole("dialog");
     await waitFor(() => expect(list).toContainElement(document.activeElement as HTMLElement));
@@ -163,7 +166,7 @@ describe("RecordViewers", () => {
       <RecordViewers viewers={[ana]} parts={parts} onGoTo={() => {}} locale="en-US" />,
     );
     await user.click(trigger());
-    screen.getByRole("button", { name: "Go to Address" }).focus();
+    await focusOn(screen.getByRole("button", { name: "Go to Address" }));
     rerender(<RecordViewers viewers={[]} locale="en-US" />);
     expect(screen.getByRole("dialog")).toHaveTextContent("Nobody else has this open");
     await waitFor(() => expect(document.activeElement).not.toBe(document.body));
