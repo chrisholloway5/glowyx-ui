@@ -426,6 +426,8 @@ export const PayButton = forwardRef<HTMLElement, PayButtonProps>(function PayBut
         tone={status === "confirm" ? "info" : "default"}
         data-slot="pay-button-line"
         className={cn("text-muted-foreground", note && "mt-2")}
+        // It may name a price.
+        suppressHydrationWarning
       >
         {note}
       </InlineMessage>

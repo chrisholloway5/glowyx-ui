@@ -1,8 +1,9 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, StrictMode, useState } from "react";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Input } from "./input.js";
 import {
@@ -348,6 +349,24 @@ it("has its live regions before anything is pressed", () => {
   const html = renderToString(element());
   expect(html.match(/role="status"/g)).toHaveLength(2);
   expect(html.match(/role="alert"/g)).toHaveLength(1);
+});
+
+it("takes over a price below the button that the server wrote in another way", async () => {
+  const container = document.createElement("div");
+  container.innerHTML = renderToString(element({ blocked: "The least is SEK 200." }));
+  document.body.append(container);
+  const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+  const onRecoverableError = vi.fn();
+  const root = await act(async () =>
+    hydrateRoot(container, element({ blocked: "The least is 200 kr." }), { onRecoverableError }),
+  );
+  onTestFinished(() => {
+    act(() => root.unmount());
+    container.remove();
+    consoleError.mockRestore();
+  });
+  expect(onRecoverableError).not.toHaveBeenCalled();
+  expect(consoleError).not.toHaveBeenCalled();
 });
 
 it("has no accessibility violations", async () => {
