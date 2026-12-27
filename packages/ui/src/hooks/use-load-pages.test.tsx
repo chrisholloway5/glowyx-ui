@@ -1,7 +1,8 @@
-import { act, renderHook } from "@testing-library/react";
+import { act, render, renderHook, screen } from "@testing-library/react";
 import { createElement, StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
+import { LoadMore } from "../components/ui/load-more.js";
 import {
   type LoadedPage,
   type LoadPagesRequest,
@@ -124,16 +125,44 @@ describe("useLoadPages", () => {
     expect(load).toHaveBeenCalledTimes(6);
   });
 
-  it("tries a failed first page again, and loadMore doesn't", async () => {
+  it("tries a failed first page again, by retry and by loadMore", async () => {
     const { load, call } = server();
     const hook = list(load);
     await call(1).fail();
-    expect(hook.result.current).toMatchObject({ status: "error", items: [] });
-    await act(() => hook.result.current.loadMore());
-    expect(load).toHaveBeenCalledTimes(2);
+    // There is more: else Load More would say that this was all.
+    expect(hook.result.current).toMatchObject({ status: "error", items: [], hasMore: true });
+    act(() => void hook.result.current.loadMore());
+    expect(hook.result.current).toMatchObject({ status: "loading", loadingMore: false });
+    await call(2).fail();
     act(() => hook.result.current.retry());
-    await call(2).give(["a"]);
+    await call(3).give(["a"]);
+    expect(hook.result.current).toMatchObject({ status: "success", hasMore: false });
     expect(ids(hook)).toEqual(["a"]);
+  });
+
+  it("offers another try in Load More when the first page or a reload fails", async () => {
+    const { load, call } = server();
+    let reload = async () => {};
+    function Orders() {
+      const pages = useLoadPages("orders", load, { getId });
+      reload = pages.reload;
+      return createElement(LoadMore, {
+        hasMore: pages.hasMore,
+        loading: pages.status === "loading",
+        error: pages.error,
+        loaded: pages.items.length,
+        onLoadMore: pages.loadMore,
+      });
+    }
+    render(createElement(Orders));
+    await call(0).fail();
+    act(() => screen.getByRole("button", { name: "Try again" }).click());
+    await call(1).give(["a"], "2");
+    expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
+    act(() => void reload());
+    await call(2).fail();
+    act(() => screen.getByRole("button", { name: "Try again" }).click());
+    expect(call(3).cursor).toBeUndefined();
   });
 
   it("keeps the old entries until the first new page is there", async () => {

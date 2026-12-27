@@ -30,7 +30,7 @@ export interface UseLoadPagesReturn<Item> {
   status: LoadStatus;
   /** Whether a further page is on its way. */
   loadingMore: boolean;
-  /** Whether there is a further page. */
+  /** Whether there is a further page. Also `true` when the first one failed. */
   hasMore: boolean;
   /** What `load` threw, while `status` is `error`. */
   error: unknown;
@@ -105,7 +105,8 @@ function createPages<Item>(
       items,
       status: key === null ? "idle" : status,
       loadingMore: running?.kind === "more",
-      hasMore: !!cursor,
+      // Nobody knows yet, and Load More would say that this was all.
+      hasMore: !!cursor || failed?.kind === "first",
       error: failed?.error,
     });
   };
@@ -203,7 +204,8 @@ function createPages<Item>(
     loadMore(of: string | null): Promise<void> {
       if (of !== key) return Promise.resolve();
       if (running) return running.done;
-      return cursor && failed?.kind !== "first" ? run("more") : Promise.resolve();
+      if (failed) return run(failed.kind);
+      return cursor ? run("more") : Promise.resolve();
     },
     retry(of: string | null) {
       if (of === key && failed) void run(failed.kind);

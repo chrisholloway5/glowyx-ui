@@ -28,7 +28,7 @@ const rows: PropDocs<UseLoadPagesReturn<unknown>> = {
   },
   hasMore: {
     type: "boolean",
-    description: "Whether there is a further page.",
+    description: "Whether there is a further page. Also true when the first one failed.",
   },
   error: {
     type: "unknown",
