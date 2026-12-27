@@ -51,6 +51,8 @@ run(process.execPath, [
   "--out",
   "apps/docs/public",
 ]);
+// The site's own build writes these lists too, but words.json is made of one of them, and a fresh checkout has none.
+run(process.execPath, [join(repo, "scripts", "docs", "write-pages.ts")]);
 run(process.execPath, [join(repo, "scripts", "docs", "write-assets.ts")]);
 const library = await loadLibrary();
 // Each template is a site of its own. They come first, because a mistake in one shows sooner than in ours.
