@@ -106,7 +106,7 @@ export function holdField(root: HTMLElement, onValue: () => void): FieldHold {
     }
     for (const control of root.querySelectorAll<HTMLInputElement>(CONTROLS)) {
       const described = (control.getAttribute("aria-describedby") ?? "").split(" ");
-      const ids = described.filter((one) => one && !one.endsWith("-in-use"));
+      const ids = described.filter((one) => !one.endsWith("-in-use"));
       put(control, "aria-describedby", [...ids, id].filter(Boolean).join(" ") || null);
       values.set(control, [control.value, control.checked]);
 

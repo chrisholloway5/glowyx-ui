@@ -160,7 +160,7 @@ describe("FieldInUse", () => {
     expect(box()).toHaveValue("Mine");
     expect(box()).toHaveFocus();
     expect(onClaim).toHaveBeenCalledTimes(2);
-    expect(root()).not.toHaveTextContent("What you typed");
+    expect(root()).not.toHaveTextContent("What you typed:");
   });
 
   it("keeps the text when the field becomes theirs while one types", async () => {
@@ -172,7 +172,20 @@ describe("FieldInUse", () => {
     expect(root()).toHaveTextContent("What you typed: Mine");
     expect(onRelease).not.toHaveBeenCalled();
     await user.click(screen.getByRole("button", { name: "Let it go" }));
-    expect(root()).not.toHaveTextContent("What you typed");
+    expect(root()).not.toHaveTextContent("What you typed:");
+    expect(box()).toHaveFocus();
+  });
+
+  it("putting it back leads to the field, also where a press doesn't focus a button", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<App />);
+    await user.type(box(), "Mine");
+    rerender(<App by={ben} text="Theirs" />);
+    rerender(<App />);
+    fireEvent.change(box(), { target: { value: "" } });
+    act(() => box().blur());
+    fireEvent.click(screen.getByRole("button", { name: "Put it back in" }));
+    expect(box()).toHaveValue("Mine");
     expect(box()).toHaveFocus();
   });
 
@@ -187,7 +200,7 @@ describe("FieldInUse", () => {
     await user.type(box(), "b");
     await act(async () => answers[1]?.(true));
     await act(async () => answers[0]?.(false));
-    expect(root()).not.toHaveTextContent("What you typed");
+    expect(root()).not.toHaveTextContent("What you typed:");
     expect(root()).toHaveAttribute("data-state", "mine");
   });
 
@@ -396,7 +409,7 @@ describe("FieldInUse", () => {
     await user.click(screen.getByRole("button", { name: "Elsewhere" }));
     await act(() => new Promise((done) => setTimeout(done, 20)));
     rerender(<App by={ben} />);
-    expect(root()).not.toHaveTextContent("What you typed");
+    expect(root()).not.toHaveTextContent("What you typed:");
   });
 
   it("an open Select keeps the claim, and a refused one has nothing to put back", async () => {
@@ -430,7 +443,7 @@ describe("FieldInUse", () => {
     expect(onRelease).not.toHaveBeenCalled();
     await act(async () => answer(false));
     expect(root()).toHaveAttribute("data-state", "free");
-    expect(root()).not.toHaveTextContent("What you typed");
+    expect(root()).not.toHaveTextContent("What you typed:");
     await user.keyboard("{Escape}");
     rerender(draw(ben));
     rerender(draw());
@@ -518,7 +531,7 @@ describe("FieldInUse", () => {
     await user.type(box(), "b");
     await act(async () => {});
     expect(root()).toHaveAttribute("data-state", "mine");
-    expect(root()).not.toHaveTextContent("What you typed");
+    expect(root()).not.toHaveTextContent("What you typed:");
   });
 
   it("what was let go doesn't come back with a late refusal", async () => {
@@ -530,7 +543,7 @@ describe("FieldInUse", () => {
     rerender(<App onClaim={onClaim} by={ben} />);
     await user.click(screen.getByRole("button", { name: "Let it go" }));
     await act(async () => answer(false));
-    expect(root()).not.toHaveTextContent("What you typed");
+    expect(root()).not.toHaveTextContent("What you typed:");
   });
 
   it("keeps what was typed without an answer, also when it was let go before they came", async () => {
@@ -600,7 +613,7 @@ describe("FieldInUse", () => {
     expect(onClaim).not.toHaveBeenCalled();
     rerender(draw(ben));
     fireEvent.input(search, { target: { value: "app" } });
-    expect(root()).not.toHaveTextContent("What you typed");
+    expect(root()).not.toHaveTextContent("What you typed:");
   });
 
   it("says that the text is kept, to somebody who can't see it", async () => {
