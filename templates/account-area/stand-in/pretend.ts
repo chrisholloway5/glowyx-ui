@@ -127,6 +127,9 @@ const settings: Record<string, Setting> = {
   "card-late": (data) => {
     data.pretending.card = "late";
   },
+  "card-late-refused": (data) => {
+    data.pretending.card = "late-refused";
+  },
   "card-lost": (data) => {
     data.pretending.card = "lost";
   },

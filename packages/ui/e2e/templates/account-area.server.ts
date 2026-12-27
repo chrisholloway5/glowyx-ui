@@ -51,13 +51,14 @@ interface Quote {
 interface Billing {
   bills: {
     isUnderWay: boolean;
+    wasRefused: boolean;
     choice: { seats: number };
     subscription: { status: string; next: unknown };
     payment: { last4: string } | null;
   } | null;
 }
 interface LateBill {
-  bill: { status: string; number: string; amount: string } | null;
+  bill: { status: string; number: string; amount: string; tries: string[] } | null;
   comesBack: boolean;
 }
 interface Bill {
@@ -905,6 +906,28 @@ export function serverTests(): void {
       expect((await odile.get<Billing>("billing")).bills?.choice.seats).toBe(12);
     });
 
+    test("a bank that says no after a while changes nothing, and it is said later too", async () => {
+      setClock(noon);
+      const odile = await as("owner+proven+card-late-refused");
+      const count = (await billsOf(odile)).length;
+      const order = { ...ten, seats: 12, dueNow: "3.67", key: "one" };
+      const billing = async () => (await odile.get<Billing>("billing")).bills;
+      expect(await odile.ask("changePlan", order)).toMatchObject({ ok: false, underWay: true });
+      expect(await billing()).toMatchObject({ isUnderWay: true, wasRefused: false });
+      later(10_000);
+      expect((await odile.refused("changePlan", order)).message).toContain("refused");
+      expect(await billing()).toMatchObject({
+        isUnderWay: false,
+        wasRefused: true,
+        choice: { seats: 10 },
+      });
+      expect(await billsOf(odile)).toHaveLength(count);
+      // Another try is another payment, and the no before it is of no matter any more.
+      const again = { ...order, key: "two" };
+      expect(await odile.ask("changePlan", again)).toMatchObject({ underWay: true });
+      expect(await billing()).toMatchObject({ isUnderWay: true, wasRefused: false });
+    });
+
     test("nobody ends a plan, or keeps it, beside a change that would undo that", async () => {
       setClock(noon);
       const odile = await as("owner+proven+card-late");
@@ -1149,6 +1172,20 @@ export function serverTests(): void {
       expect(await billsOf(odile)).toHaveLength(before.length);
       // The sum with the missing payment in it isn't right any more.
       expect((await odile.refused("changePlan", change)).ok).toBe(false);
+    });
+
+    test("a late no to a missing bill leaves it to be paid, and is counted as a try", async () => {
+      setClock(noon);
+      const odile = await as("owner+failed+card-late-refused");
+      const { bill } = await openBill(odile);
+      const order = await orderOf(odile);
+      expect(await odile.ask("payBill", order)).toMatchObject({ ok: false, underWay: true });
+      expect((await openBill(odile)).bill?.status).toBe("checking");
+      later(10_000);
+      const after = (await openBill(odile)).bill;
+      expect(after).toMatchObject({ status: "open", reason: "declined" });
+      expect(after?.tries).toHaveLength((bill?.tries.length ?? 0) + 1);
+      expect(await odile.get<Billing>("billing")).toMatchObject({ bills: { wasRefused: false } });
     });
 
     test("an answer that is lost was paid once, and the next try says so", async () => {

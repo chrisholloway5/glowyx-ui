@@ -29,6 +29,7 @@ import {
   sumOf,
 } from "./plan-sum";
 import { post } from "./post";
+import { DAY } from "./sample";
 
 /** For so long the bank of the sample thinks about a payment that is to come late. */
 const LATE = 9000;
@@ -134,7 +135,21 @@ const hasRunOut = ({ payment }: Place) =>
 function bankSays({ pretending: { card } }: Database, place: Place): Payment["state"] {
   if (place.payment?.kind !== "card") return "paid";
   if (card === "refused" || hasRunOut(place)) return "refused";
-  return card === "late" ? "open" : "paid";
+  return card === "late" || card === "late-refused" ? "open" : "paid";
+}
+
+/** The bank has said no to the last change, and only after a while: whoever left the page meanwhile hears it for a day. */
+function wasRefused({ payments }: Place): boolean {
+  const last = payments.at(-1);
+  if (last?.state !== "refused" || !("sum" in last)) return false;
+  return last.settlesAt > Date.now() - DAY;
+}
+
+/** The bill is still to be paid, and one more try stands beside it. */
+function billIsRefused(place: Place, missing: Missing): void {
+  const today = dayOf(Date.now());
+  missing.reason = hasRunOut(place) ? "expired" : "declined";
+  if (missing.tries.at(-1) !== today) missing.tries.push(today);
 }
 
 /**
@@ -142,7 +157,6 @@ function bankSays({ pretending: { card } }: Database, place: Place): Payment["st
  * another one may contain the same bill.
  */
 function payMissing(data: Database, place: Place, missing: Missing, by: string): Payment["state"] {
-  const today = dayOf(Date.now());
   const state = bankSays(data, place);
   const key = numberFor(data, "p");
   const settlesAt = state === "open" ? Date.now() + LATE : 0;
@@ -151,10 +165,7 @@ function payMissing(data: Database, place: Place, missing: Missing, by: string):
     { key, by, state, settlesAt, bill: missing.bill },
   ];
   if (state === "paid") billIsPaid(place);
-  if (state === "refused") {
-    missing.reason = hasRunOut(place) ? "expired" : "declined";
-    if (missing.tries.at(-1) !== today) missing.tries.push(today);
-  }
+  if (state === "refused") billIsRefused(place, missing);
   return state;
 }
 
@@ -214,8 +225,12 @@ function rollOver(place: Place): void {
 function settle(data: Database, place: Place): void {
   for (const payment of place.payments) {
     if (payment.state !== "open" || payment.settlesAt > Date.now()) continue;
-    payment.state = "paid";
-    if ("sum" in payment) carryOut(data, place, payment);
+    const { missing } = place.plan;
+    payment.state = data.pretending.card === "late-refused" ? "refused" : "paid";
+    if (payment.state === "refused") {
+      // The plan stays as it was. A change that would have paid the missing bill as well was no try at that bill.
+      if (!("sum" in payment) && missing) billIsRefused(place, missing);
+    } else if ("sum" in payment) carryOut(data, place, payment);
     else billIsPaid(place);
   }
 }
@@ -326,6 +341,7 @@ export const billingService = served<BillingService>({
         credit: amountOf(place.plan.credit),
         people: members.length,
         isUnderWay: isUnderWay(place),
+        wasRefused: wasRefused(place),
       },
     };
   },

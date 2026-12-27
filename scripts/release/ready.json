@@ -2,7 +2,7 @@
   "version": "0.3.1",
   "counts": {
     "components": 836,
-    "templates": 8,
+    "templates": 9,
     "icons": 7085,
     "fonts": 532,
     "variables": 1269,
@@ -55,6 +55,9 @@
       "settings-assistant": "Assistant Settings | How the app's assistant behaves: its manner, what it remembers, what it may touch.",
       "payment-failed": "Payment Failed | Why a bill wasn't paid, until when all goes on, and the shortest way to pay it.",
       "settings-usage": "Usage and Limits | What a workspace has used of its plan, by whom, and what it will cost at this pace."
+    },
+    "templates": {
+      "account-area": "Accounts and Billing | Everything round an account: getting in, settings, a team, a plan and its bills."
     },
     "themes": {
       "theme-forest": "Forest | Fir green, bark and a patch of low sun.",

@@ -51,8 +51,9 @@ const choices: Service<ChoiceService> = choiceService;
  *   `changePlan` gets the sum that was shown only to refuse when it isn't right any more.
  * - The key. Hand it on as the "idempotency key" of the payment. Then a second try after silence pays nothing twice.
  * - The late answer. Banks ask people for a confirmation, and that takes minutes. Answer `underWay` until your
- *   payment service has called you (a "webhook"), and change the plan there and not in `changePlan`. Check its
- *   signature, and expect each call more than once.
+ *   payment service has called you (a "webhook"), and change the plan there and not in `changePlan`. It
+ *   can be a no as well: then leave the plan as it is, and say `wasRefused`. Check the signature of each call, and
+ *   expect it more than once.
  * - The bill that wasn't paid. `payBill` lets one payment at a time begin for it. Mark it as under way in the same
  *   step in which you look whether it is still to be paid, or two windows pay it twice.
  * - The card. `startCard` leads to a page of the payment service, so that no number of a card comes through here.

@@ -8,6 +8,7 @@ import { planOf } from "@/content/plans";
 import { inside } from "@/content/site";
 import type { DataOf } from "@/lib/acts";
 import { useFormats } from "@/lib/formats";
+import { BankSays } from "./bank-says";
 import { useChange, useSession } from "./session";
 
 export function Billing({ data: { bills } }: { data: DataOf<"billing"> }) {
@@ -22,12 +23,7 @@ export function Billing({ data: { bills } }: { data: DataOf<"billing"> }) {
   const missing = subscription.status !== "failed" && !isUnderWay && me?.missing;
   return (
     <>
-      {isUnderWay && (
-        <InlineMessage tone="info" role="status">
-          Your bank hasn’t answered yet. This page looks again by itself, and nothing has to be paid
-          a second time.
-        </InlineMessage>
-      )}
+      <BankSays {...bills} />
       {missing && (
         <InlineMessage tone="warning">
           Bill {missing.number} of{" "}

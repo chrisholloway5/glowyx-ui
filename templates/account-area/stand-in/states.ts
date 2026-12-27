@@ -150,6 +150,10 @@ export const states: readonly { title: string; states: readonly State[] }[] = [
       },
       { label: "The bank answers late", href: to(inside.payBill, "owner+failed+card-late") },
       {
+        label: "The bank says no after a while",
+        href: to(inside.payBill, "owner+failed+card-late-refused"),
+      },
+      {
         label: "The answer gets lost, and it is paid",
         href: to(inside.payBill, "owner+failed+card-lost"),
       },
@@ -164,6 +168,10 @@ export const states: readonly { title: string; states: readonly State[] }[] = [
       { label: "As it is", href: to(inside.plan, "owner") },
       { label: "The bank refuses", href: to(inside.plan, "owner+card-refused") },
       { label: "The bank answers late", href: to(inside.plan, "owner+card-late") },
+      {
+        label: "The bank says no after a while",
+        href: to(inside.plan, "owner+card-late-refused"),
+      },
       { label: "The answer gets lost, and it is paid", href: to(inside.plan, "owner+card-lost") },
       { label: "The sum can’t be worked out", href: to(inside.plan, "owner+broken:quotePlan") },
       { label: "For somebody who may not change it", href: to(inside.plan, "bookkeeping") },

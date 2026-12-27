@@ -636,6 +636,32 @@ test.describe("money", () => {
     expect(await bills(page)).toBe(10);
   });
 
+  test("a bank that says no after a while says it here, and to whoever comes back later", async ({
+    page,
+  }) => {
+    await open(page, "/settings/plan", "owner+proven+card-late-refused");
+    await more(page);
+    await pay(page).click();
+    await expect(page.locator("main")).toContainText("Your bank has refused it", {
+      timeout: 30_000,
+    });
+    await expect(pay(page)).toBeEnabled();
+    // Once is enough: the button has said it.
+    const no = "Your bank has refused the payment for the change of your plan";
+    await expect(page.locator("main")).not.toContainText("Your bank hasn’t answered yet");
+    await expect(page.locator("main")).not.toContainText(no);
+    await pay(page).click();
+    await expect(page.locator("main")).toContainText("Your bank hasn’t answered yet");
+    // Whoever loads the page anew in the middle of it has lost the button that waited.
+    await page.reload();
+    await expect(page.locator("main")).toContainText("Your bank hasn’t answered yet");
+    await expect(page.locator("main")).toContainText(no, { timeout: 30_000 });
+    await expect(page.locator("main")).not.toContainText("Your bank hasn’t answered yet");
+    await go(page, "/settings/billing");
+    await expect(page.locator("main")).toContainText(no);
+    expect(await bills(page)).toBe(9);
+  });
+
   test("silence says that it may have been paid, and another try pays nothing more", async ({
     page,
   }) => {

@@ -25,7 +25,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Animated icons](#animated-icons) (38) ·
 [Chat and AI](#chat-and-ai) (45) ·
 [Commerce](#commerce) (62) ·
-[Templates](#templates) (8) ·
+[Templates](#templates) (9) ·
 [Website sections](#website-sections) (86) ·
 [App sections](#app-sections) (45) ·
 [Shop sections](#shop-sections) (20) ·
@@ -778,6 +778,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 | Name | What it is |
 |---|---|
+| [Accounts and Billing](https://glowyx-ui.com/docs/templates/account-area/) | Everything round an account: getting in, settings, a team, a plan and its bills. |
 | [Admin Panel](https://glowyx-ui.com/docs/templates/admin-panel/) | The inside of a shop or a product: lists to work through, records and figures. |
 | [Agency](https://glowyx-ui.com/docs/templates/agency-site/) | A website for a studio or an office that sells projects, and hires people for them. |
 | [AI Chat](https://glowyx-ui.com/docs/templates/ai-chat-app/) | An app to talk with an assistant of your own, which keeps long talks easy to find. |

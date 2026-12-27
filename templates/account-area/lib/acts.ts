@@ -324,6 +324,8 @@ export interface Bills {
   people: number;
   /** The bank hasn't said yet what came of a payment. */
   isUnderWay: boolean;
+  /** It has said no to the last change of the plan, and only after a while. Until the next try, or for a day. */
+  wasRefused: boolean;
 }
 
 export interface LateBill {

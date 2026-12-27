@@ -3,6 +3,7 @@
 import type { Item } from "../content/item.ts";
 import aboveKeyboardItem from "../content/items/above-keyboard.ts";
 import accordionItem from "../content/items/accordion.ts";
+import accountAreaItem from "../content/items/account-area.ts";
 import accountDataItem from "../content/items/account-data.ts";
 import actionSheetItem from "../content/items/action-sheet.ts";
 import activityFeedItem from "../content/items/activity-feed.ts";
@@ -2764,6 +2765,7 @@ export const items = listOf(
   variantPickerItem,
   voucherItem,
   wishlistButtonItem,
+  accountAreaItem,
   adminPanelItem,
   agencySiteItem,
   aiChatAppItem,

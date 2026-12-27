@@ -150,7 +150,7 @@ export interface Pretending {
   /** How long a session holds without a sign of life, in milliseconds. */
   idle?: number;
   /** What the bank says to the next payment. */
-  card?: "refused" | "late" | "lost";
+  card?: "refused" | "late" | "late-refused" | "lost";
 }
 
 export interface Database {
