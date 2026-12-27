@@ -1,7 +1,7 @@
 import { cn } from "cn";
 import { buttonVariants, SectionPanel } from "glowyx-ui";
-import type { featured as ourFeatured } from "./events-page-data";
 import type { EventDate } from "./events-page-dates";
+import type { featured as ourFeatured } from "./events-page-featured";
 import { BookLink, EventFacts, type EventWords, sayPrice, sayWhen } from "./events-page-list";
 
 /** The one that nobody should miss, until it is over. */

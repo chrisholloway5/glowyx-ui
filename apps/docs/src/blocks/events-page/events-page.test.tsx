@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { expectNoA11yViolations } from "../../../../../packages/ui/test/a11y";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { EventsPage } from "./events-page";
-import * as data from "./events-page-data";
+import * as facts from "./events-page-data";
 import {
   datesOf,
   daysOf,
@@ -14,6 +14,7 @@ import {
   todayIn,
   weekendFrom,
 } from "./events-page-dates";
+import { featured } from "./events-page-featured";
 
 // A page of its own for each test: what one of them has chosen is still on its way into the address.
 let page = 0;
@@ -21,6 +22,7 @@ beforeEach(() => history.replaceState(null, "", `/${++page}`));
 afterEach(cleanup);
 const ask = (query: string) => history.replaceState(null, "", `/${page}?${query}`);
 
+const data = { ...facts, featured };
 const { labels, events, timeZone: zone } = data;
 const now = Date.parse(data.at as string);
 
@@ -36,7 +38,7 @@ testSectionContract(EventsPage, {
   data,
   addresses: ["#"],
   // What is on later than in the first days.
-  later: ["Europe/London", ...events.map(({ title }) => title)],
+  later: ["Europe/London", labels.filtersLost, ...events.map(({ title }) => title)],
 });
 
 const base = { kind: "music", place: "Hall" } as const;

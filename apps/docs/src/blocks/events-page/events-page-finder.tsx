@@ -6,39 +6,35 @@ import {
   addDays,
   addressField,
   Button,
-  Calendar,
+  type CalendarProps,
   ChoiceChip,
   ChoiceChips,
-  DateStrip,
   EmptyState,
   EmptyStateActions,
   EmptyStateDescription,
   EmptyStateTitle,
   epochOf,
+  InlineMessage,
   type InstantLike,
   NativeSelect,
   type PlainDate,
-  ResponsiveDialog,
-  ResponsiveDialogBody,
-  ResponsiveDialogContent,
-  ResponsiveDialogFooter,
-  ResponsiveDialogHeader,
-  ResponsiveDialogTitle,
   SegmentedControl,
   SegmentedControlItem,
   Skeleton,
   useAddressState,
+  useInView,
   useNow,
+  useSteadyPending,
   weekendOf,
 } from "glowyx-ui";
 import { SlidersHorizontalIcon } from "lucide-react";
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { type ReactNode, useEffect, useId, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import {
   access as ourAccess,
   at as ourAt,
   currency as ourCurrency,
   events as ourEvents,
-  featured as ourFeatured,
   kinds as ourKinds,
   labels as ourLabels,
   locale as ourLocale,
@@ -56,8 +52,10 @@ import {
   todayIn,
   weekendFrom,
 } from "./events-page-dates";
+import type { featured as ourFeatured } from "./events-page-featured";
 import { EventPiece, EventsDay, type EventWords, sayDay } from "./events-page-list";
 import { EventsPageNext } from "./events-page-next";
+import type { EventsPageSheet, EventsPageSheetProps } from "./events-page-sheet";
 
 const fields = {
   when: addressField.choice(["today", "weekend"], null),
@@ -100,7 +98,7 @@ export interface EventsPageFinderProps {
 export function EventsPageFinder({
   headingLevel,
   events = ourEvents,
-  featured = ourFeatured,
+  featured = null,
   kinds = ourKinds,
   access = ourAccess,
   state = "ready",
@@ -123,7 +121,6 @@ export function EventsPageFinder({
   const clock = useNow({ now: made ?? null });
   const now = at === null ? clock : epochOf(at);
   const [more, setMore] = useState(0);
-  const [isOpen, setOpen] = useState(false);
   const [jumps, setJumps] = useState(0);
   const list = useRef<HTMLDivElement>(null);
   const Heading = `h${Math.min(headingLevel, 6)}` as "h2";
@@ -240,6 +237,11 @@ export function EventsPageFinder({
     />
   );
 
+  const calendar: DayPickerProps = {
+    ...{ value: when ? null : day, onValueChange: goTo },
+    ...{ min: today, max: last, today, locale, marks },
+    ...{ labels: labels.days, "aria-label": labels.calendar },
+  };
   const isEmpty = isByEvent ? pieces.length === 0 : shown.length === 0;
   return (
     <>
@@ -252,20 +254,7 @@ export function EventsPageFinder({
           !past && "@5xl/section:grid-cols-[18rem_minmax(0,1fr)] @5xl/section:noscript:grid-cols-1",
         )}
       >
-        {!past && (
-          <div className="hidden min-w-0 @5xl/section:block @5xl/section:noscript:hidden print:hidden!">
-            <div className="sticky top-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1rem)] grid grid-cols-1 gap-6">
-              <Calendar
-                aria-label={labels.calendar}
-                value={when ? null : day}
-                onValueChange={goTo}
-                {...{ min: today, max: last, today, locale, marks }}
-                labels={labels.days}
-              />
-              {filters}
-            </div>
-          </div>
-        )}
+        {!past && <Beside calendar={calendar}>{filters}</Beside>}
         <div className="min-w-0">
           {past ? (
             <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
@@ -297,16 +286,7 @@ export function EventsPageFinder({
                 <ChoiceChip value="weekend">{labels.weekend}</ChoiceChip>
                 <ChoiceChip value="free">{labels.free}</ChoiceChip>
               </ChoiceChips>
-              <DateStrip
-                aria-label={labels.calendar}
-                className="@5xl/section:hidden"
-                aligned={false}
-                size="sm"
-                value={when ? null : day}
-                onValueChange={goTo}
-                {...{ min: today, max: last, today, locale, marks }}
-                labels={labels.days}
-              />
+              <Days {...calendar} />
               <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-6 gap-y-3">
                 <p
                   role="status"
@@ -328,15 +308,14 @@ export function EventsPageFinder({
                     <SegmentedControlItem value="day">{labels.byDay}</SegmentedControlItem>
                     <SegmentedControlItem value="event">{labels.byEvent}</SegmentedControlItem>
                   </SegmentedControl>
-                  <Button
-                    variant="outline"
-                    className="@5xl/section:hidden"
-                    aria-haspopup="dialog"
-                    onClick={() => setOpen(true)}
+                  <FiltersButton
+                    set={kind.length + need.length + (place ? 1 : 0)}
+                    count={counted}
+                    onClear={isNarrow ? clear : null}
+                    labels={labels}
                   >
-                    <SlidersHorizontalIcon />
-                    {labels.filtersSet(kind.length + need.length + (place ? 1 : 0))}
-                  </Button>
+                    {filters}
+                  </FiltersButton>
                 </div>
               </div>
             </div>
@@ -394,23 +373,140 @@ export function EventsPageFinder({
           </div>
         </div>
       </div>
-      <ResponsiveDialog open={isOpen} onOpenChange={setOpen}>
-        <ResponsiveDialogContent closeLabel={labels.close}>
-          <ResponsiveDialogHeader>
-            <ResponsiveDialogTitle>{labels.filters}</ResponsiveDialogTitle>
-          </ResponsiveDialogHeader>
-          <ResponsiveDialogBody>{filters}</ResponsiveDialogBody>
-          <ResponsiveDialogFooter>
-            {isNarrow && (
-              <Button variant="outline" onClick={clear}>
-                {labels.clear}
-              </Button>
-            )}
-            <Button onClick={() => setOpen(false)}>{labels.show(counted)}</Button>
-          </ResponsiveDialogFooter>
-        </ResponsiveDialogContent>
-      </ResponsiveDialog>
     </>
+  );
+}
+
+/** What the calendar and the row of days are both told. */
+type DayPickerProps = Pick<CalendarProps, "min" | "max" | "today" | "locale" | "marks"> & {
+  value: PlainDate | null;
+  onValueChange: (value: PlainDate | null) => void;
+  labels: typeof ourLabels.days;
+  "aria-label": string;
+};
+
+const fetchCalendar = () => import("./events-page-calendar");
+const fetchDays = () => import("./events-page-days");
+
+/** Fetches a part once its place is almost in sight, and never where the page has no room for it. */
+function useWhenSeen<Part>(fetchPart: () => Promise<Part>) {
+  const box = useRef<HTMLDivElement>(null);
+  const isNear = useInView(box, { rootMargin: "100% 0px", once: true });
+  const [part, setPart] = useState<Part | null>(null);
+  const [tries, setTries] = useState(0);
+  useEffect(() => {
+    if (!isNear || part) return;
+    let isGone = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    fetchPart().then(
+      (loaded) => {
+        if (!isGone) setPart(loaded);
+      },
+      () => {
+        // As without a network. The list is there all the same.
+        if (!isGone) timer = setTimeout(() => setTries(tries + 1), 3000);
+      },
+    );
+    return () => {
+      isGone = true;
+      clearTimeout(timer);
+    };
+  }, [isNear, part, tries, fetchPart]);
+  return { box, isNear, part };
+}
+
+/** The row of days above the list, where there is no room for the calendar. */
+function Days(props: DayPickerProps) {
+  const { box, part } = useWhenSeen(fetchDays);
+  return (
+    <div ref={box} className="min-w-0 @5xl/section:hidden">
+      {part ? (
+        <part.DateStrip aligned={false} size="sm" {...props} />
+      ) : (
+        <Skeleton className="h-28" />
+      )}
+    </div>
+  );
+}
+
+/** The calendar and the filters beside the list. Where they are hidden, nothing of them is made. */
+function Beside({ calendar, children }: { calendar: DayPickerProps; children: ReactNode }) {
+  const { box, isNear, part } = useWhenSeen(fetchCalendar);
+  return (
+    <div
+      ref={box}
+      className="hidden min-w-0 @5xl/section:block @5xl/section:noscript:hidden print:hidden!"
+    >
+      <div className="sticky top-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1rem)] grid grid-cols-1 gap-6">
+        {part ? <part.Calendar {...calendar} /> : <Skeleton className="h-77" />}
+        {isNear && children}
+      </div>
+    </div>
+  );
+}
+
+/** Opens the filters where there is no room beside the list. Their sheet comes with the first press. */
+function FiltersButton({
+  set,
+  children,
+  ...sheet
+}: Omit<EventsPageSheetProps, "open" | "onOpenChange"> & {
+  /** How many are set. */
+  set: number;
+}) {
+  const { labels } = sheet;
+  const button = useRef<HTMLButtonElement>(null);
+  const [Sheet, setSheet] = useState<typeof EventsPageSheet | null>(null);
+  const [isOpen, setOpen] = useState(false);
+  const [isFetching, setFetching] = useState(false);
+  const [isLost, setLost] = useState(false);
+  const isSlow = useSteadyPending(isFetching);
+
+  async function open() {
+    if (isFetching) return;
+    // Safari doesn't focus what is pressed, and the sheet gives the focus back to what had it.
+    button.current?.focus();
+    setLost(false);
+    if (!Sheet) {
+      setFetching(true);
+      try {
+        const loaded = await import("./events-page-sheet");
+        // It is there closed for a moment, so that it slides in the first time as well.
+        flushSync(() => setSheet(() => loaded.EventsPageSheet));
+      } catch {
+        setLost(true);
+        return;
+      } finally {
+        setFetching(false);
+      }
+      // Nobody who has gone on to something else is called back.
+      if (document.activeElement !== button.current) return;
+    }
+    setOpen(true);
+  }
+
+  return (
+    <div className="flex min-w-0 flex-col items-end gap-1.5 @5xl/section:hidden">
+      <Button
+        ref={button}
+        variant="outline"
+        aria-haspopup="dialog"
+        aria-expanded={isOpen}
+        loading={isSlow}
+        onClick={open}
+      >
+        <SlidersHorizontalIcon />
+        {labels.filtersSet(set)}
+      </Button>
+      <InlineMessage tone="error" live="polite">
+        {isLost && labels.filtersLost}
+      </InlineMessage>
+      {Sheet && (
+        <Sheet {...sheet} open={isOpen} onOpenChange={setOpen}>
+          {children}
+        </Sheet>
+      )}
+    </div>
   );
 }
 

@@ -93,6 +93,52 @@ test("has the choice in the address, for the friend who is sent it", { tag }, as
   await expect(page.getByRole("button", { name: "Filters (1)" })).toBeVisible();
 });
 
+for (const { width, part, below } of [
+  { width: 390, part: "days", below: "[data-day]" },
+  { width: 1280, part: "calendar", below: "[data-slot=native-select]" },
+]) {
+  test(`moves nothing as its ${part} come at ${width} px`, { tag }, async ({ page }) => {
+    let letGo = () => {};
+    const isWanted = new Promise<void>((goOn) => {
+      letGo = goOn;
+    });
+    const asked: string[] = [];
+    await open(page, width, 900);
+    await page.route(/events-page-(days|calendar)/, async (route) => {
+      asked.push(/events-page-(\w+)/.exec(route.request().url())?.[1] ?? "");
+      await isWanted;
+      await route.fallback();
+    });
+    await again(page);
+    const next = page.locator(below).filter({ visible: true }).first();
+    const at = async () => (await next.boundingBox())?.y ?? -1;
+    const before = await at();
+    await expect.poll(() => asked).toEqual([part]);
+    letGo();
+    await expect(page.getByRole("button", { name: /18 March/ }).first()).toBeVisible();
+    expect((await at()) - before).toBeCloseTo(0, 0);
+    expect(asked).toEqual([part]);
+  });
+}
+
+test("says that the filters didn't come, and fetches them with the next press", { tag }, async ({
+  page,
+}) => {
+  await open(page, 390, 760);
+  await page.route(/events-page-sheet/, (route) => route.abort());
+  const button = page.getByRole("button", { name: "Filters", exact: true });
+  await button.click();
+  await expect(
+    page.getByText("The filters can’t be loaded. Press once more.").first(),
+  ).toBeVisible();
+  await expect(button).toBeFocused();
+  await page.unroute(/events-page-sheet/);
+  await button.click();
+  await expect(page.getByRole("dialog", { name: "Filters" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(button).toBeFocused();
+});
+
 test("brings more days, and the focus goes to the first of them", { tag }, async ({ page }) => {
   await open(page, 390, 760);
   await expect(days(page)).toHaveCount(7);

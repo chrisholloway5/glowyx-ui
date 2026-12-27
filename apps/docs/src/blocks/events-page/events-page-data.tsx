@@ -1,5 +1,3 @@
-import { SamplePicture } from "glowyx-ui";
-import type { ReactNode } from "react";
 import type { EventEntry } from "./events-page-dates";
 
 export type { EventChange, EventEntry } from "./events-page-dates";
@@ -37,16 +35,6 @@ export const access: readonly { id: string; label: string }[] = [
 
 /** The address of all of them as a calendar, which a phone subscribes to. */
 export const feed: string | null = "webcal://brindlemoor.example/events.ics";
-
-/** Which one stands large on top, by its `id`, and its picture. */
-export const featured: { id: string; picture?: ReactNode; description?: string } | null = {
-  id: "lanterns",
-  picture: (
-    <SamplePicture scene="harbour" light="dusk" label="Boats at the quay in the last light" />
-  ),
-  description:
-    "Four hundred paper lights go down the river at dusk. Bring one, or fold one with us from three o’clock.",
-};
 
 /** In any order. One that repeats stands here once, with its rule. */
 export const events: readonly EventEntry[] = [
@@ -242,6 +230,7 @@ export const labels = {
   filters: "Filters",
   /** On the button of a phone, with how many are set. */
   filtersSet: (count: number) => (count > 0 ? `Filters (${count})` : "Filters"),
+  filtersLost: "The filters can’t be loaded. Press once more.",
   kind: "Kind",
   place: "Place",
   anyPlace: "Any place",
