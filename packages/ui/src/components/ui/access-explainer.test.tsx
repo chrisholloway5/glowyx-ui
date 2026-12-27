@@ -1,11 +1,130 @@
-import { describe, it } from "vitest";
+import { act, render, screen } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
+import { createRef } from "react";
+import { renderToString } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { AccessExplainer, type AccessExplainerProps, type AccessStep } from "./access-explainer.js";
+
+const steps: AccessStep[] = [
+  {
+    id: "group",
+    text: "Mara is a member of Finance",
+    source: { kind: "group", label: "Finance", href: "/groups/finance" },
+    effect: "allow",
+    until: "2027-05-03",
+  },
+  {
+    id: "rule",
+    text: "Only from the office",
+    source: { kind: "rule", label: "Network rule" },
+    effect: "deny",
+    decides: true,
+  },
+  {
+    id: "second",
+    text: "Payroll is closed at night",
+    source: { kind: "rule", label: "Hours" },
+    effect: "deny",
+    decides: true,
+  },
+  {
+    id: "other",
+    text: "No rule for guests",
+    source: { kind: "rule", label: "Guests" },
+    effect: "none",
+  },
+];
+
+const explainer = (props: Partial<AccessExplainerProps> = {}) => (
+  <AccessExplainer
+    person={{ id: "m", name: "Mara Lund" }}
+    thing={{ name: "Payroll" }}
+    right="open"
+    result="denied"
+    steps={steps}
+    locale="en-US"
+    {...props}
+  />
+);
+const sentence = () => screen.getByRole("heading").textContent;
 
 describe("AccessExplainer", () => {
-  it.todo("says the result as a heading, one sentence for each result");
-  it.todo("marks exactly one deciding step, the first of two that claim it");
-  it.todo("keeps the steps that do not decide in a disclosure that counts them");
-  it.todo("says until when an allow holds");
-  it.todo("asks for access once while it is on its way, and says a refusal");
-  it.todo("shows loading and error, with a way to try again");
-  it.todo("server, axe, className and ref");
+  it("says the result as a heading, one sentence for each result", () => {
+    const { rerender } = render(explainer());
+    expect(sentence()).toBe("Mara Lund can't open Payroll");
+    rerender(explainer({ result: "allowed" }));
+    expect(sentence()).toBe("Mara Lund can open Payroll");
+    rerender(explainer({ result: "own" }));
+    expect(sentence()).toBe("Mara Lund can open Payroll, but only what is their own");
+    rerender(explainer({ result: "unknown" }));
+    expect(sentence()).toBe("It couldn't be worked out whether Mara Lund can open Payroll");
+  });
+
+  it("marks exactly one deciding step, the first of two that claim it", () => {
+    render(explainer());
+    const marked = screen.getAllByText("This decides");
+    expect(marked).toHaveLength(1);
+    expect(marked[0]?.closest("li")).toHaveTextContent("Only from the office");
+  });
+
+  it("keeps the steps that do not decide in a disclosure that counts them", async () => {
+    render(explainer());
+    expect(screen.queryByText("No rule for guests")).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "1 more was looked at" }));
+    expect(screen.getByText("No rule for guests")).toBeInTheDocument();
+  });
+
+  it("says until when an allow holds, and links where it is changed", () => {
+    render(explainer({ result: "allowed", timeZone: "Pacific/Auckland" }));
+    expect(screen.getByText(", until May 3, 2027")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Finance" })).toHaveAttribute(
+      "href",
+      "/groups/finance",
+    );
+  });
+
+  it("asks for access once, and says a refusal", async () => {
+    let answer: (error?: Error) => void = () => {};
+    const onAsk = vi.fn(
+      () =>
+        new Promise<void>((done, fail) => {
+          answer = (error) => (error ? fail(error) : done());
+        }),
+    );
+    render(explainer({ onAsk }));
+    const button = screen.getByRole("button", { name: "Ask for access" });
+    await userEvent.click(button);
+    await userEvent.click(button);
+    expect(onAsk).toHaveBeenCalledTimes(1);
+    await act(async () => answer(new Error("Nobody is there to ask")));
+    expect(screen.getByRole("alert")).toHaveTextContent("Nobody is there to ask");
+    await userEvent.click(button);
+    await act(async () => answer());
+    expect(
+      screen.getByText("Access was asked for", { selector: "[data-slot=access-explainer-asked]" }),
+    ).toBeInTheDocument();
+    expect(button).toHaveFocus();
+    await userEvent.click(button);
+    expect(onAsk).toHaveBeenCalledTimes(2);
+  });
+
+  it("shows loading and error, with a way to try again", async () => {
+    const onRetry = vi.fn();
+    const { rerender } = render(explainer({ status: "loading" }));
+    expect(screen.getByText("Working out who can do what")).toBeInTheDocument();
+    expect(screen.queryByRole("heading")).not.toBeInTheDocument();
+    rerender(explainer({ status: "error", onRetry }));
+    await userEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(onRetry).toHaveBeenCalledTimes(1);
+  });
+
+  it("renders on a server, passes axe, merges className last and forwards ref", async () => {
+    expect(renderToString(explainer())).toContain("Payroll");
+    const ref = createRef<HTMLDivElement>();
+    const { container } = render(explainer({ ref, className: "opacity-90" } as never));
+    expect(ref.current).toBe(container.firstElementChild);
+    expect(container.firstElementChild).toHaveClass("opacity-90");
+    await expectNoA11yViolations(document.body);
+  });
 });
