@@ -5,7 +5,7 @@ import { passTime } from "../../../../../packages/ui/test/pass-time";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { PanelAlertRule, type PanelAlertRuleProps } from "./panel-alert-rule";
 import * as data from "./panel-alert-rule-data";
-import { wouldRing } from "./panel-alert-rule-math";
+import { handyStep, wouldRing } from "./panel-alert-rule-math";
 
 testSectionContract(PanelAlertRule, {
   level: 2,
@@ -96,6 +96,24 @@ describe("wouldRing", () => {
     expect(wouldRing(points, rule())).toEqual([{ from: 20 * MINUTE, to: 20 * MINUTE }]);
     expect(wouldRing([], rule())).toEqual([]);
   });
+
+  it("takes times as they are written", () => {
+    const points = series([30, 30, 30]).map(({ at, value }) => ({
+      at: new Date(at).toISOString(),
+      value,
+    }));
+    expect(wouldRing(points, rule())).toEqual([{ from: 20 * MINUTE, to: 20 * MINUTE }]);
+  });
+});
+
+it.each([
+  [120, 1],
+  [250, 2],
+  [600, 5],
+  [900, 10],
+  [0.25, 0.002],
+])("goes through a range of %d in steps of %d", (range, step) => {
+  expect(handyStep(range)).toBeCloseTo(step, 9);
 });
 
 const HOUR = 60 * MINUTE;
