@@ -39,9 +39,9 @@ function keyOf({ enabled = true, ...options }: UseMutationObserverOptions): stri
 }
 
 /**
- * Runs `onChange` when something outside of React changes the element in `ref`: its children, its text
- * or its attributes. Without a wish in `options` it watches the children and theirs. `onChange` and
- * `options` may be written anew in every render.
+ * Runs `onChange` when the element in `ref` is changed: its children, its text or its attributes. It is
+ * for changes that React knows nothing of, and tells of React's own as well. Without a wish in `options`
+ * it watches the children and theirs. `onChange` and `options` may be written anew in every render.
  *
  * What `onChange` itself changes in the element is told again. To leave that out, call
  * `observer.takeRecords()` after it.
@@ -68,7 +68,11 @@ export function useMutationObserver(
     const observer = new MutationObserver((records) => report(records, observer));
     observer.observe(element, JSON.parse(key));
     watch.current = { element, key, observer };
-    if (held && untold.length) report(untold, held.observer);
+    if (!held || untold.length === 0) return;
+    // Told as the browser does it: an error in `onChange` is one for the console, not the end of the page.
+    queueMicrotask(() => {
+      if (watch.current) report(untold, observer);
+    });
   });
 
   useIsomorphicLayoutEffect(

@@ -94,6 +94,45 @@ describe("useMutationObserver", () => {
     expect(told(onChange).map((record) => record.type)).toEqual(["attributes"]);
   });
 
+  it("keeps the page when onChange throws at what the old watch had found", () => {
+    // Its errors go to the console, as those of the browser's own call do.
+    const later: (() => void)[] = [];
+    vi.stubGlobal("queueMicrotask", (run: () => void) => later.push(run));
+    const onChange = vi.fn(() => {
+      throw new Error("The app is wrong.");
+    });
+    const { rerender } = render(<Box onChange={onChange} attributes />);
+    box().setAttribute("class", "marked");
+    rerender(<Box onChange={onChange} attributes subtree />);
+    expect(box()).toBeInTheDocument();
+    expect(later).toHaveLength(1);
+    expect(later[0]).toThrow("The app is wrong.");
+    vi.unstubAllGlobals();
+  });
+
+  it("hands on the watch that goes on, so that takeRecords() leaves out what onChange does", async () => {
+    const onChange = vi.fn((_: MutationRecord[], observer: MutationObserver) => {
+      box().setAttribute("title", "seen");
+      observer.takeRecords();
+    });
+    const { rerender } = render(<Box onChange={onChange} attributes />);
+    box().setAttribute("class", "marked");
+    rerender(<Box onChange={onChange} attributes subtree />);
+    await settle(() => {});
+    await settle(() => {});
+    expect(onChange).toHaveBeenCalledOnce();
+  });
+
+  it("tells nothing of the old watch when the component goes at once", async () => {
+    const onChange = vi.fn();
+    const { rerender, unmount } = render(<Box onChange={onChange} attributes />);
+    box().setAttribute("class", "marked");
+    rerender(<Box onChange={onChange} attributes subtree />);
+    unmount();
+    await settle(() => {});
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
   it("says nothing while enabled is false and nothing after unmounting", async () => {
     const onChange = vi.fn();
     const disconnect = vi.spyOn(MutationObserver.prototype, "disconnect");
