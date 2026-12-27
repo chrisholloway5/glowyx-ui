@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { downloadFile } from "../lib/download-file.js";
 import { fileNameOf, fromAddress, plain } from "../lib/file-name-of.js";
+import { refusalOf } from "../lib/refusal-of.js";
 import type { LoadStatus } from "./use-load.js";
 
 export interface DownloadOptions {
@@ -15,7 +16,9 @@ export interface DownloadOptions {
   as?: "ask" | "downloads" | undefined;
 }
 
-export type DownloadRequest = string | Request | (() => Promise<Response>);
+/** An address, a request, or what makes one of your own. `signal` is aborted by `stop`. */
+export type DownloadRequest =
+  string | Request | ((request: { signal: AbortSignal }) => Promise<Response>);
 
 export interface DownloadState {
   status: LoadStatus;
@@ -27,31 +30,37 @@ export interface DownloadState {
   progress?: number | undefined;
   /** Bytes a second, while it comes. */
   speed?: number | undefined;
-  /** What failed. For an answer that refuses, its `message` is what the server wrote. */
+  /**
+   * What failed. For an answer that refuses, its `message` is the first line of a plain text, or the
+   * sentence in a JSON, and else the number: anything more could hold what nobody should read.
+   */
   error?: unknown | undefined;
 }
 
 export interface UseDownloadReturn extends DownloadState {
-  /** Fetches and saves. While one is on its way, another call gets the same promise. */
+  /**
+   * Fetches and saves. Resolves when that has ended, well or not: `status` says which. While one is on
+   * its way, another call gets the same promise.
+   */
   download: (request: DownloadRequest, options?: DownloadOptions) => Promise<void>;
-  /** Ends it, and leaves no half file. */
+  /** Ends it, and leaves no file behind. */
   stop: () => void;
 }
 
-interface Sink {
-  write: (chunk: Uint8Array) => Promise<void> | void;
+interface Writable {
+  write: (chunk: Uint8Array) => Promise<void>;
   close: () => Promise<void>;
   /** Throws away what was written. */
-  drop: () => Promise<void> | void;
+  abort: () => Promise<void>;
 }
 
-type SavePicker = (options: { suggestedName: string }) => Promise<{
-  createWritable: () => Promise<{
-    write: (chunk: Uint8Array) => Promise<void>;
-    close: () => Promise<void>;
-    abort: () => Promise<void>;
-  }>;
-}>;
+/** Where the person chose. Only some browsers can take a file away again. */
+interface Handle {
+  createWritable: () => Promise<Writable>;
+  remove?: () => Promise<void>;
+}
+
+type SavePicker = (options: { suggestedName: string }) => Promise<Handle>;
 
 /** Where the person chose, or `undefined` where the browser can't ask. */
 async function chosen(name: string) {
@@ -65,13 +74,10 @@ async function chosen(name: string) {
   }
 }
 
-async function refused(response: Response): Promise<Error> {
-  const type = response.headers.get("content-type") ?? "";
-  // A page of HTML says nothing that can be shown.
-  const text = type.includes("html") ? "" : (await response.text().catch(() => "")).trim();
-  const error = new Error(text.slice(0, 500) || `${response.status} ${response.statusText}`.trim());
-  return Object.assign(error, { status: response.status });
-}
+const quietly = (task: (() => unknown) | undefined) =>
+  Promise.resolve()
+    .then(task)
+    .catch(() => {});
 
 const idle: DownloadState = { status: "idle", loaded: 0 };
 
@@ -88,74 +94,63 @@ function createDownload(setState: (state: DownloadState) => void) {
   ) {
     const address =
       typeof request === "string" ? request : typeof request === "function" ? "" : request.url;
+    const own = plain((name ?? "").replace(/[/\\]/g, "-"));
     // Asked before anything is waited for, as the browser wants it in the press itself.
-    const handle =
-      as === "ask" ? await chosen(plain(name ?? "") ?? fromAddress(address) ?? "download") : null;
-    signal.throwIfAborted();
-    const response =
-      typeof request === "function" ? await request() : await fetch(request, { signal });
-    if (signal.aborted) {
-      // A function of the app has no signal: what it brings is let go.
-      void response.body?.cancel().catch(() => {});
-      signal.throwIfAborted();
-    }
-    if (!response.ok) throw await refused(response);
-
-    const length = Number(response.headers.get("content-length") ?? "");
-    // Packed, the length is that of the packet, and not of what is counted.
-    const packed = response.headers.get("content-encoding");
-    let total = length > 0 && (!packed || packed === "identity") ? length : undefined;
-    const chunks: Uint8Array[] = [];
-    let sink: Sink;
-    if (handle) {
-      const file = await handle.createWritable();
-      sink = {
-        write: (chunk) => file.write(chunk),
-        close: file.close.bind(file),
-        drop: () => file.abort(),
-      };
-    } else {
-      sink = {
-        write: (chunk) => {
-          chunks.push(chunk);
-        },
-        close: async () => {
-          const type = response.headers.get("content-type") ?? "application/octet-stream";
-          const saved = plain(name ?? "") ?? fileNameOf(response);
-          downloadFile(
-            new Blob(chunks as BlobPart[], { type }),
-            saved ?? fromAddress(response.url || address) ?? "download",
-          );
-        },
-        drop: () => {},
-      };
-    }
-
-    const reader = response.body?.getReader();
-    const stop = () => void reader?.cancel().catch(() => {});
-    signal.addEventListener("abort", stop, { once: true });
-    const started = Date.now();
-    let loaded = 0;
-    let shown = 0;
-    const state = (): DownloadState => {
-      // More came than was said: the length was of something else.
-      if (total !== undefined && loaded > total) total = undefined;
-      const seconds = (Date.now() - started) / 1000;
-      return {
-        status: "loading",
-        loaded,
-        total,
-        progress: total ? (loaded / total) * 100 : undefined,
-        speed: seconds >= 0.5 ? loaded / seconds : undefined,
-      };
+    let handle = as === "ask" ? await chosen(own ?? fromAddress(address) ?? "download") : undefined;
+    let file: Writable | undefined;
+    let reader: ReadableStreamDefaultReader<Uint8Array> | undefined;
+    const drop = async () => {
+      // Once, and as soon as it is stopped: later the person may have saved another one there.
+      const made = handle;
+      handle = undefined;
+      void quietly(() => reader?.cancel());
+      await quietly(() => file?.abort());
+      // The browser made it when it was chosen, and an empty file looks like a saved one.
+      await quietly(() => made?.remove?.());
     };
-    show(state());
+    signal.addEventListener("abort", drop, { once: true });
     try {
+      signal.throwIfAborted();
+      const response = await (typeof request === "function"
+        ? request({ signal })
+        : fetch(request, { signal }));
+      if (signal.aborted) {
+        // A function of the app needn't heed the signal: what it brings is let go.
+        void quietly(() => response.body?.cancel());
+        signal.throwIfAborted();
+      }
+      if (!response.ok) throw await refusalOf(response);
+
+      const length = Number(response.headers.get("content-length") ?? "");
+      // Packed, the length is that of the packet, and not of what is counted.
+      const packed = response.headers.get("content-encoding");
+      let total = length > 0 && (!packed || packed === "identity") ? length : undefined;
+      reader = response.body?.getReader();
+      file = await handle?.createWritable();
+      signal.throwIfAborted();
+      const chunks: Uint8Array[] = [];
+      const started = Date.now();
+      let loaded = 0;
+      let shown = 0;
+      const state = (): DownloadState => {
+        // More came than was said: the length was of something else.
+        if (total !== undefined && loaded > total) total = undefined;
+        const seconds = (Date.now() - started) / 1000;
+        return {
+          status: "loading",
+          loaded,
+          total,
+          progress: total ? (loaded / total) * 100 : undefined,
+          speed: seconds >= 0.5 ? loaded / seconds : undefined,
+        };
+      };
+      show(state());
       while (reader) {
         const { done, value } = await reader.read();
         signal.throwIfAborted();
         if (done) break;
-        await sink.write(value);
+        if (file) await file.write(value);
+        else chunks.push(value);
         signal.throwIfAborted();
         loaded += value.byteLength;
         // Ten times a second is as much as anybody reads.
@@ -164,15 +159,37 @@ function createDownload(setState: (state: DownloadState) => void) {
           show(state());
         }
       }
-      if (total !== undefined && loaded < total) throw new TypeError("The download was cut off");
-      await sink.close();
+      if (total !== undefined && loaded < total) {
+        // Another site doesn't tell that its answer is packed, and a packed zip is longer.
+        if (response.type !== "cors") throw new TypeError("The download was cut off");
+        total = loaded;
+      }
+      if (file) {
+        await file.close().catch((cause: Error) => {
+          // An AbortError here is the browser's own refusal, and nobody has stopped anything.
+          throw new Error(cause.message, { cause });
+        });
+      } else {
+        const type = response.headers.get("content-type") ?? "application/octet-stream";
+        downloadFile(
+          new Blob(chunks as BlobPart[], { type }),
+          own ?? fileNameOf(response) ?? fromAddress(response.url || address) ?? "download",
+        );
+      }
       show({ ...state(), status: "success", speed: undefined });
     } catch (error) {
-      await Promise.resolve(sink.drop()).catch(() => {});
+      await drop();
       throw error;
     } finally {
-      signal.removeEventListener("abort", stop);
+      signal.removeEventListener("abort", drop);
     }
+  }
+
+  function stop() {
+    if (!current) return;
+    current.controller.abort();
+    current = undefined;
+    setState(idle);
   }
 
   return {
@@ -204,12 +221,7 @@ function createDownload(setState: (state: DownloadState) => void) {
       );
       return mine.done;
     },
-    stop() {
-      if (!current) return;
-      current.controller.abort();
-      current = undefined;
-      setState(idle);
-    },
+    stop,
     mount() {
       gone = leaving = false;
     },
@@ -220,8 +232,8 @@ function createDownload(setState: (state: DownloadState) => void) {
       queueMicrotask(() => {
         if (!leaving) return;
         gone = true;
-        current?.controller.abort();
-        current = undefined;
+        // It may only be hidden, and must not say that it loads when it comes back.
+        stop();
       });
     },
   };

@@ -4,13 +4,13 @@ import type { PropDocs } from "../types.ts";
 
 const rows: PropDocs<UseDownloadReturn> = {
   download: {
-    type: '(request: string | Request | (() => Promise<Response>), { name?, as?: "ask" | "downloads" }) => Promise<void>',
+    type: '(request: string | Request | (({ signal }) => Promise<Response>), { name?, as?: "ask" | "downloads" }) => Promise<void>',
     description:
-      "Fetches and saves. While one is on its way, another call gets the same promise. A function gets no signal: stop then ends the reading.",
+      "Fetches and saves. Resolves when that has ended, well or not: status says which. While one is on its way, another call gets the same promise. A function hands signal to fetch, so that stop ends the request.",
   },
   stop: {
     type: "() => void",
-    description: "Ends it, and leaves no half file.",
+    description: "Ends it, and leaves no file behind.",
   },
   status: {
     type: '"idle" | "loading" | "success" | "error"',
@@ -35,7 +35,7 @@ const rows: PropDocs<UseDownloadReturn> = {
   error: {
     type: "unknown",
     description:
-      "What failed. For an answer that refuses, its message is what the server wrote, and status is the number.",
+      "What failed. For an answer that refuses, status is the number, and message the first line of a plain text or the detail, message, error or title of a JSON. Anything else isn't shown, since it may hold keys.",
   },
 };
 
@@ -55,7 +55,7 @@ export default {
   ],
   imports: ["Button", "useDownload"],
   usage:
-    'export function Export({ token }: { token: string }) {\n  const { download, status, loaded } = useDownload();\n  const request = () => fetch("/api/export", { headers: { authorization: "Bearer " + token } });\n\n  return (\n    <Button loading={status === "loading"} onClick={() => void download(request)}>\n      Export ({loaded} bytes)\n    </Button>\n  );\n}',
+    'export function Export({ token }: { token: string }) {\n  const { download, status, loaded } = useDownload();\n  const request = ({ signal }: { signal: AbortSignal }) =>\n    fetch("/api/export", { signal, headers: { authorization: "Bearer " + token } });\n\n  return (\n    <Button loading={status === "loading"} onClick={() => void download(request)}>\n      Export ({loaded} bytes)\n    </Button>\n  );\n}',
   clientUsage: true,
   examples: ["use-download-basic"],
   notes: [

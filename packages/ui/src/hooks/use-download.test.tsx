@@ -1,9 +1,21 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
-import { createElement, StrictMode, useLayoutEffect } from "react";
+import * as React from "react";
+import {
+  type ComponentType,
+  createElement,
+  type ReactNode,
+  StrictMode,
+  useLayoutEffect,
+} from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fileNameOf } from "../lib/file-name-of.js";
 import { useDownload } from "./use-download.js";
+
+// Since React 19.2.
+const Activity = (
+  React as { Activity?: ComponentType<{ mode: "visible" | "hidden"; children: ReactNode }> }
+).Activity;
 
 /** An answer whose pieces the test hands out. */
 function answer(headers: Record<string, string> = {}, status = 200) {
@@ -59,6 +71,9 @@ describe("fileNameOf", () => {
     ["attachment; filename=report.csv", "report.csv"],
     ['attachment; filename="a \\"b\\"; c.txt"', 'a "b"; c.txt'],
     ["attachment; filename=\"e.txt\"; filename*=UTF-8''%e2%82%ac%20rates.txt", "€ rates.txt"],
+    // Sent as UTF-8, which a header is read as something else.
+    ['attachment; filename="\u00c3\u009cbersicht.pdf"', "Übersicht.pdf"],
+    ['attachment; filename="caf\u00e9.pdf"', "café.pdf"],
     ["attachment; filename*=iso-8859-1'en'%A3.txt", "£.txt"],
     ["attachment; filename=plain.txt; filename*=UTF-8''%E2%82", "plain.txt"],
     ['attachment; filename="../../etc/passwd"', "passwd"],
@@ -200,6 +215,31 @@ describe("useDownload", () => {
     expect(hook.result.current.error).toMatchObject({ message: "403 Forbidden" });
     await refuse("x".repeat(900), "text/plain");
     expect((hook.result.current.error as Error).message).toHaveLength(500);
+  });
+
+  it.each([
+    [
+      "application/xml",
+      "<Error><Code>SignatureDoesNotMatch</Code><AWSAccessKeyId>AK1</AWSAccessKeyId></Error>",
+      "403 Forbidden",
+    ],
+    ["", "secret=1", "403 Forbidden"],
+    ["application/json", '{"error":"Ask your admin.","token":"t1"}', "Ask your admin."],
+    ["application/problem+json", '{"title":"No","detail":"Only for owners"}', "Only for owners"],
+    ["application/json", '{"message":{"token":"t1"}}', "403 Forbidden"],
+    ["application/json", '"t1"', "403 Forbidden"],
+    ["application/json", "null", "403 Forbidden"],
+    ["application/json", "{broken", "403 Forbidden"],
+    ["text/plain", "It broke\n   at /srv/app.js\n\nauthorization: Bearer t1", "It broke"],
+  ])("shows of a refusal in %s no more than its words: %s", async (type, body, message) => {
+    const hook = hooked();
+    const headers = { "content-type": type };
+    await act(() =>
+      hook.result.current.download(
+        async () => new Response(body, { status: 403, statusText: "Forbidden", headers }),
+      ),
+    );
+    expect(hook.result.current.error).toMatchObject({ message, status: 403 });
   });
 
   it("writes to the chosen file where the browser can", async () => {
@@ -394,6 +434,133 @@ describe("useDownload", () => {
     expect(hook.result.current.status).toBe("loading");
     await next.end();
     await waitFor(() => expect(hook.result.current.status).toBe("success"));
+  });
+
+  it("leaves no empty file where one was chosen and nothing came", async () => {
+    const remove = vi.fn(async () => {});
+    const abort = vi.fn(async () => {});
+    const file = { write: async () => {}, close: vi.fn(async () => {}), abort };
+    const handle = { createWritable: async () => file, remove };
+    vi.stubGlobal("showSaveFilePicker", async () => handle);
+    const hook = hooked();
+    const ask = (request: () => Promise<Response>) =>
+      void hook.result.current.download(request, { as: "ask" });
+    // The browser makes the file as it is chosen, before anything is asked for.
+    await act(async () => ask(async () => new Response(null, { status: 403 })));
+    await waitFor(() => expect(hook.result.current.status).toBe("error"));
+    expect(remove).toHaveBeenCalledTimes(1);
+
+    const { response, give } = answer();
+    await act(async () => ask(async () => response));
+    await give(1);
+    act(() => hook.result.current.stop());
+    await waitFor(() => expect(remove).toHaveBeenCalledTimes(2));
+    expect(abort.mock.invocationCallOrder[0]).toBeLessThan(
+      remove.mock.invocationCallOrder[1] as number,
+    );
+
+    let late!: (response: Response) => void;
+    await act(async () =>
+      ask(
+        () =>
+          new Promise<Response>((resolve) => {
+            late = resolve;
+          }),
+      ),
+    );
+    act(() => hook.result.current.stop());
+    await waitFor(() => expect(remove).toHaveBeenCalledTimes(3));
+    await act(async () => ask(async () => new Response("x")));
+    await waitFor(() => expect(hook.result.current.status).toBe("success"));
+    // The old answer comes at last, and the same place may hold the new file by now.
+    await act(async () => late(new Response("old")));
+    expect(remove).toHaveBeenCalledTimes(3);
+  });
+
+  it("lets go of the answer when the disk is full", async () => {
+    const file = {
+      write: async () => {
+        throw new DOMException("full", "QuotaExceededError");
+      },
+      close: async () => {},
+      abort: async () => {},
+    };
+    vi.stubGlobal("showSaveFilePicker", async () => ({ createWritable: async () => file }));
+    const hook = hooked();
+    const { response, give, cancel } = answer();
+    act(() => void hook.result.current.download(async () => response, { as: "ask" }));
+    await give(1);
+    await waitFor(() => expect(hook.result.current.status).toBe("error"));
+    expect(cancel).toHaveBeenCalled();
+  });
+
+  it("says that it failed when the browser refuses the file at its end", async () => {
+    const file = {
+      write: async () => {},
+      close: async () => {
+        throw new DOMException("not safe", "AbortError");
+      },
+      abort: async () => {},
+    };
+    vi.stubGlobal("showSaveFilePicker", async () => ({ createWritable: async () => file }));
+    const hook = hooked();
+    await act(() => hook.result.current.download(async () => new Response("x"), { as: "ask" }));
+    expect(hook.result.current.status).toBe("error");
+  });
+
+  it("takes a packed answer of another site, whose packing it can't see", async () => {
+    // A zip that a server packs once more is longer on its way than on the disk.
+    const hook = hooked();
+    const { response, give, end } = answer({ "content-length": "9" });
+    Object.defineProperty(response, "type", { value: "cors" });
+    act(() => void hook.result.current.download(async () => response));
+    await give(5);
+    await end();
+    await waitFor(() => expect(hook.result.current.status).toBe("success"));
+    expect(hook.result.current).toMatchObject({ loaded: 5, total: 5, progress: 100 });
+    expect(saved).toHaveLength(1);
+  });
+
+  it("gives a function the signal, so that stop ends its request", async () => {
+    const hook = hooked();
+    let signal!: AbortSignal;
+    act(
+      () =>
+        void hook.result.current.download((given) => {
+          signal = given.signal;
+          return new Promise<Response>(() => {});
+        }),
+    );
+    expect(signal.aborted).toBe(false);
+    act(() => hook.result.current.stop());
+    expect(signal.aborted).toBe(true);
+  });
+
+  it("keeps the whole of a name that was given with a slash", async () => {
+    const hook = hooked();
+    await act(() =>
+      hook.result.current.download(async () => new Response("x"), { name: "Q1/Q2 orders.csv" }),
+    );
+    expect(saved[0]?.name).toBe("Q1-Q2 orders.csv");
+  });
+
+  it.skipIf(!Activity)("doesn't load for ever when React has hidden it for a while", async () => {
+    if (!Activity) return;
+    let isHidden = false;
+    const hook = renderHook(() => useDownload(), {
+      wrapper: ({ children }) => (
+        <Activity mode={isHidden ? "hidden" : "visible"}>{children}</Activity>
+      ),
+    });
+    act(() => void hook.result.current.download(async () => answer().response));
+    isHidden = true;
+    hook.rerender();
+    await act(async () => {});
+    isHidden = false;
+    hook.rerender();
+    expect(hook.result.current.status).toBe("idle");
+    await act(() => hook.result.current.download(async () => new Response("x")));
+    expect(hook.result.current.status).toBe("success");
   });
 
   it("can be started as the page comes, under StrictMode", async () => {

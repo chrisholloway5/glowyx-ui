@@ -10,6 +10,16 @@ export function plain(name: string): string | null {
   return clean === "" || clean === "." || clean === ".." ? null : clean;
 }
 
+/** A header is read as Latin-1, though many servers write UTF-8 into it. */
+function written(text: string): string {
+  try {
+    const bytes = Uint8Array.from(text, (sign) => sign.charCodeAt(0));
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  } catch {
+    return text;
+  }
+}
+
 /** The name in `Content-Disposition`, `filename*` before `filename`, or `null`. */
 export function fileNameOf(response: Response): string | null {
   const header = response.headers.get("content-disposition") ?? "";
@@ -28,7 +38,7 @@ export function fileNameOf(response: Response): string | null {
     }
   }
   const given = /;\s*filename\s*=\s*(?:"((?:\\.|[^"\\])*)"|([^;]*))/i.exec(header);
-  return plain(given?.[1]?.replace(/\\(.)/g, "$1") ?? given?.[2] ?? "");
+  return plain(written(given?.[1]?.replace(/\\(.)/g, "$1") ?? given?.[2] ?? ""));
 }
 
 export function fromAddress(address: string): string | null {
