@@ -1,4 +1,4 @@
-import { act, render, renderHook } from "@testing-library/react";
+import { act, render, renderHook, screen } from "@testing-library/react";
 import { createElement, StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -50,6 +50,23 @@ const serverLoad = vi.fn(async () => "no");
 function OnServer({ id = "server" }: { id?: string | null | undefined }) {
   const { status } = useLoad(id, serverLoad);
   return createElement("p", null, status);
+}
+
+interface PartProps {
+  id: string;
+  load: (request: UseLoadRequest) => Promise<string>;
+}
+
+function Inner({ id, load }: PartProps) {
+  return createElement("p", null, useLoad(id, load).status);
+}
+
+/** As in many an app: a word while it loads, and then what uses the same key. */
+function Outer({ id, load }: PartProps) {
+  const { status, stop } = useLoad(id, load);
+  return status === "loading"
+    ? createElement("button", { type: "button", onClick: stop }, "Stop")
+    : createElement(Inner, { id, load });
 }
 
 describe("useLoad", () => {
@@ -148,17 +165,22 @@ describe("useLoad", () => {
     expect(hook.result.current.data).toBe("there");
   });
 
-  it("resolves reload when it has ended, or was put aside", async () => {
+  it("resolves reload when the answer is there, also when another reload took its place", async () => {
     const { load, call } = server();
     const hook = part("reload", load);
     await call(0).give("one");
     const done = vi.fn();
     act(() => void hook.result.current.reload().then(done));
     act(() => void hook.result.current.reload().then(done));
+    expect(call(1).signal.aborted).toBe(true);
     await tick();
-    expect(done).toHaveBeenCalledTimes(1);
+    expect(done).not.toHaveBeenCalled();
     await call(2).give("three");
     expect(done).toHaveBeenCalledTimes(2);
+    act(() => void hook.result.current.reload().then(done));
+    act(() => hook.result.current.stop());
+    await tick();
+    expect(done).toHaveBeenCalledTimes(3);
   });
 
   it("stops, and sets a value over a late answer", async () => {
@@ -216,12 +238,7 @@ describe("useLoad", () => {
     vi.useFakeTimers();
     const load = vi.fn(async () => "kept");
     const options = { freshFor: 1000 };
-    const Two = () => {
-      useLoad("both", load, options);
-      useLoad("both", load, options);
-      return null;
-    };
-    const both = render(createElement(Two));
+    const both = renderHook(() => [useLoad("both", load, options), useLoad("both", load, options)]);
     await passTime(0);
     both.unmount();
     await passTime(500);
@@ -248,11 +265,7 @@ describe("useLoad", () => {
       await new Promise((resolve) => setTimeout(resolve, 10));
       return answer();
     });
-    const Inner = () => createElement("p", null, useLoad(name, load).status);
-    // As in many an app: a word while it loads, and then what uses the same key.
-    const Outer = () =>
-      useLoad(name, load).status === "loading" ? "Loading" : createElement(Inner);
-    const page = render(createElement(Outer));
+    const page = render(createElement(Outer, { id: name, load }));
     await passTime(200, 10);
     expect(load).toHaveBeenCalledTimes(1);
     expect(page.container.textContent).toMatch(/success|error/);
@@ -260,15 +273,8 @@ describe("useLoad", () => {
 
   it("stays stopped when that draws another part", async () => {
     const { load } = server();
-    const Inner = () => createElement("p", null, useLoad("halted", load).status);
-    let stop = () => {};
-    const Outer = () => {
-      const team = useLoad("halted", load);
-      stop = team.stop;
-      return team.status === "loading" ? "Loading" : createElement(Inner);
-    };
-    const page = render(createElement(Outer));
-    act(() => stop());
+    const page = render(createElement(Outer, { id: "halted", load }));
+    act(() => screen.getByRole("button", { name: "Stop" }).click());
     await tick();
     expect(load).toHaveBeenCalledTimes(1);
     expect(page.container.textContent).toBe("idle");

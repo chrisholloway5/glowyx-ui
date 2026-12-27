@@ -62,7 +62,7 @@ interface Entry {
   at: number;
   asked: number;
   ended: number;
-  run?: { controller: AbortController; done: Promise<void> } | undefined;
+  run?: { controller: AbortController; done: Promise<void>; end: () => void } | undefined;
   drop?: ReturnType<typeof setTimeout> | undefined;
 }
 
@@ -81,26 +81,27 @@ function put(key: string, entry: Entry, state: State) {
 }
 
 function halt(entry: Entry) {
-  entry.run?.controller.abort();
+  const { run } = entry;
   entry.run = undefined;
+  run?.controller.abort();
+  // Also for a load that doesn't heed the signal.
+  run?.end();
 }
 
 function start<T>(key: string, load: Load<T>, tries: number): Promise<void> {
   const entry = entries.get(key);
   if (!entry) return Promise.resolve();
-  halt(entry);
+  const before = entry.run;
   const controller = new AbortController();
   const { signal } = controller;
-  let done = () => {};
-  const run = {
-    controller,
-    done: new Promise<void>((resolve) => {
-      done = resolve;
-    }),
-  };
-  // A load that doesn't heed the signal must not keep a promise of `reload` open.
-  signal.addEventListener("abort", () => done());
+  let end = () => {};
+  const done = new Promise<void>((resolve) => {
+    end = resolve;
+  });
+  // Who waits for the one before waits for this one: the answer isn't there yet.
+  const run = { done, end, ...before, controller };
   entry.run = run;
+  before?.controller.abort();
   entry.asked = Date.now();
   put(key, entry, { ...entry.state, status: "loading", error: undefined });
   const settle = (state: State) => {
@@ -110,7 +111,7 @@ function start<T>(key: string, load: Load<T>, tries: number): Promise<void> {
     if (state.status === "success") entry.at = entry.ended;
     entry.run = undefined;
     put(key, entry, state);
-    done();
+    run.end();
   };
   retry((attempt) => load({ key, signal: attempt.signal }), {
     signal,
