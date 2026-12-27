@@ -18,6 +18,7 @@ export default {
     "admin panel",
     "crud",
   ],
+  picture: { press: "Breaker" },
   makeItYours: [
     {
       text: "Pass `server`. `find` answers with one page of the list, `open` with a whole record, or null when there is none, and `save` changes a field of it. Without `save` everything can only be read.",
