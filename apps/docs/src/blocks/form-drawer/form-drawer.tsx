@@ -23,11 +23,13 @@ import {
   TableHeader,
   TableRow,
   useHash,
+  useSteadyPending,
 } from "glowyx-ui";
 import { PlusIcon } from "lucide-react";
 import {
   type ComponentPropsWithoutRef,
   type ReactNode,
+  useCallback,
   useEffect,
   useId,
   useRef,
@@ -47,7 +49,7 @@ import {
   receiptFrom as ourReceiptFrom,
   text,
 } from "./form-drawer-data";
-import { QuickForm } from "./form-drawer-form";
+import type { QuickForm } from "./form-drawer-form";
 import { pretend, sampleNote } from "./form-drawer-sample";
 
 export interface FormDrawerProps
@@ -131,7 +133,12 @@ export function FormDrawer({
   const line = useRef<HTMLParagraphElement>(null);
   const latest = useRef(last);
 
-  const open = hash ? address === hash : isOpenHere;
+  const isWanted = hash ? address === hash : isOpenHere;
+  const late = useLateForm(isWanted, () => {
+    setOpen(false);
+    setNote(labels.formLost);
+  });
+  const open = isWanted && late.isReady;
   const Title = `h${headingLevel}` as "h1";
   const Heading = `h${headingLevel + 1}` as "h2";
   const money = (amount: string) => formatMoney(amount, { currency, locale });
@@ -273,7 +280,17 @@ export function FormDrawer({
   );
 
   const addButton = (
-    <Button onClick={() => setOpen(true)}>
+    <Button
+      aria-haspopup="dialog"
+      loading={late.isSlow}
+      onPointerEnter={late.fetch}
+      onFocus={late.fetch}
+      onClick={(event) => {
+        // Safari doesn't focus what is pressed, and the form gives the focus back to what had it.
+        event.currentTarget.focus();
+        setOpen(true);
+      }}
+    >
       <PlusIcon aria-hidden="true" />
       {labels.add}
     </Button>
@@ -414,16 +431,63 @@ export function FormDrawer({
       )}
       {!onAdd && added.length > 0 && <p className="text-muted-foreground text-sm">{sampleNote}</p>}
 
-      <QuickForm
-        as={as}
-        open={open && wasReady}
-        onOpenChange={setOpen}
-        onAdd={add}
-        last={open && lastLine}
-        {...{ projects, people, receiptFrom, labels, locale, currency }}
-      />
+      {late.Form && (
+        <late.Form
+          as={as}
+          open={open && wasReady}
+          onOpenChange={setOpen}
+          onAdd={add}
+          last={open && lastLine}
+          {...{ projects, people, receiptFrom, labels, locale, currency }}
+        />
+      )}
     </section>
   );
+}
+
+/**
+ * The form with its drawer, its calendar and its lists. Who only reads the list does without it, so it is
+ * fetched when somebody is about to open it, and `onLost` runs when that doesn't work.
+ */
+function useLateForm(isWanted: boolean, onLost: () => void) {
+  const [Form, setForm] = useState<typeof QuickForm | null>(null);
+  const [isReady, setReady] = useState(false);
+  const isSlow = useSteadyPending(isWanted && !Form);
+  const fetched = useRef<Promise<typeof import("./form-drawer-form")>>(undefined);
+  const fetch = useCallback(() => {
+    if (!fetched.current) {
+      fetched.current = import("./form-drawer-form");
+      // As without a network. The next press tries again.
+      fetched.current.catch(() => {
+        fetched.current = undefined;
+      });
+    }
+    return fetched.current;
+  }, []);
+
+  const lost = useRef(onLost);
+  useEffect(() => {
+    lost.current = onLost;
+  });
+  useEffect(() => {
+    if (!isWanted || Form) return;
+    let isGone = false;
+    fetch().then(
+      (loaded) => {
+        if (isGone) return;
+        // It is there closed for a moment, so that it slides in the first time as well.
+        flushSync(() => setForm(() => loaded.QuickForm));
+        setReady(true);
+      },
+      () => {
+        if (!isGone) lost.current();
+      },
+    );
+    return () => {
+      isGone = true;
+    };
+  }, [isWanted, Form, fetch]);
+  return { Form, isReady, isSlow, fetch };
 }
 
 /** Rows as high as real ones, so that nothing moves when they come. */

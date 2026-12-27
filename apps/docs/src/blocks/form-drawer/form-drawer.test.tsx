@@ -1,11 +1,13 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { FormDrawer } from "./form-drawer";
 import * as data from "./form-drawer-data";
 
+// It is fetched with the first press, which on a busy machine takes longer than a test waits.
+beforeAll(() => import("./form-drawer-form"));
 afterEach(() => {
   cleanup();
   history.replaceState(null, "", "/");
@@ -35,7 +37,11 @@ describe("FormDrawer", () => {
   const { labels } = data;
   const dialog = () => screen.getByRole("dialog", { name: labels.formTitle });
   const button = (name: string) => screen.getByRole("button", { name });
-  const press = (name: string) => act(async () => void fireEvent.click(button(name)));
+  const press = async (name: string) => {
+    await act(async () => void fireEvent.click(button(name)));
+    // It is fetched with the first press.
+    if (name === labels.add) await screen.findByRole("dialog", { name: labels.formTitle });
+  };
   const box = (name: string) => within(dialog()).getByRole("textbox", { name }) as HTMLInputElement;
   const type = (name: string, value: string) =>
     act(async () => {
@@ -209,11 +215,26 @@ describe("FormDrawer", () => {
   it("has an address when it is given one, and opens for it", async () => {
     history.replaceState(null, "", "/#new");
     render(<FormDrawer hash="new" />);
-    expect(dialog()).toBeTruthy();
+    expect(await screen.findByRole("dialog", { name: labels.formTitle })).toBeTruthy();
     await press(labels.cancel);
     expect(location.hash).toBe("");
     await isClosed();
     await press(labels.add);
+    expect(location.hash).toBe("#new");
+  });
+
+  it("says so when the form can't be fetched, and tries again with the next press", async () => {
+    vi.doMock("./form-drawer-form", () => {
+      throw new Error("offline");
+    });
+    render(<FormDrawer hash="new" />);
+    await userEvent.click(button(labels.add));
+    await waitFor(() => expect(line()).toContain(labels.formLost));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    await waitFor(() => expect(location.hash).toBe(""));
+    vi.doUnmock("./form-drawer-form");
+    await press(labels.add);
+    expect(line()).not.toContain(labels.formLost);
     expect(location.hash).toBe("#new");
   });
 

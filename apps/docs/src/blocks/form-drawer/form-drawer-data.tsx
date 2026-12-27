@@ -133,6 +133,7 @@ export const labels = {
   notLoaded: "The expenses could not be loaded",
   retry: "Try again",
   // The form
+  formLost: "The form could not be loaded. Try again.",
   formTitle: "New expense",
   whatHint: "As you would tell a colleague.",
   choose: "Choose",
