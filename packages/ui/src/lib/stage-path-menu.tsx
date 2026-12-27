@@ -1,5 +1,3 @@
-"use client";
-
 import { CheckIcon } from "lucide-react";
 import { Button } from "../components/ui/button.js";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "../components/ui/menu.js";

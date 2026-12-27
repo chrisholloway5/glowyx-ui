@@ -1,5 +1,3 @@
-"use client";
-
 import { cn } from "cn";
 import { TriangleAlertIcon, TrophyIcon, XIcon } from "lucide-react";
 import { forwardRef } from "react";

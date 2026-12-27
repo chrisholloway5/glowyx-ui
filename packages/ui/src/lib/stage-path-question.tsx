@@ -1,5 +1,3 @@
-"use client";
-
 import { cn } from "cn";
 import { CheckIcon, CircleIcon } from "lucide-react";
 import { type KeyboardEvent, type RefObject, useId, useState } from "react";

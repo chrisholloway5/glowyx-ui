@@ -1,5 +1,3 @@
-"use client";
-
 import type { RefObject } from "react";
 import { Button } from "../components/ui/button.js";
 import { DateTextInput } from "../components/ui/date-text-input.js";
