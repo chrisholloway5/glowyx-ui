@@ -49,7 +49,7 @@ export default {
     <div>
       <video ref={video} src="/talk.mp4" controls />
       {supported && (
-        <Button onClick={toggle}>{active ? "Back to the page" : "Keep it above other windows"}</Button>
+        <Button onClick={toggle}>{active ? "Back to the page" : "Keep it in sight"}</Button>
       )}
     </div>
   );

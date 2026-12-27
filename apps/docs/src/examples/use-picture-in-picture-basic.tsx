@@ -27,7 +27,12 @@ function filmTimer() {
   };
   draw();
   const timer = setInterval(draw, 500);
-  return { stream: canvas.captureStream?.(), stop: () => clearInterval(timer) };
+  const stream = canvas.captureStream?.();
+  const stop = () => {
+    clearInterval(timer);
+    for (const track of stream?.getTracks() ?? []) track.stop();
+  };
+  return { stream, stop };
 }
 
 export default function UsePictureInPictureBasic() {
@@ -53,7 +58,7 @@ export default function UsePictureInPictureBasic() {
       {supported && (
         <Button variant="outline" onClick={toggle}>
           <PictureInPicture2Icon />
-          {active ? "Back to the page" : "Keep it above other windows"}
+          {active ? "Back to the page" : "Keep it in sight"}
         </Button>
       )}
       <p className="text-muted-foreground text-sm">
