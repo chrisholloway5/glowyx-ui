@@ -75,7 +75,7 @@ export default function UseMediaSessionBasic() {
       </div>
       <div className="flex gap-2">
         <Button size="icon" variant="ghost" aria-label="Previous song" onClick={() => go(-1)}>
-          <SkipBackIcon />
+          <SkipBackIcon className="rtl:-scale-x-100" />
         </Button>
         <Button
           size="icon"
@@ -85,7 +85,7 @@ export default function UseMediaSessionBasic() {
           {playing ? <PauseIcon /> : <PlayIcon />}
         </Button>
         <Button size="icon" variant="ghost" aria-label="Next song" onClick={() => go(1)}>
-          <SkipForwardIcon />
+          <SkipForwardIcon className="rtl:-scale-x-100" />
         </Button>
       </div>
       <p className="text-center text-muted-foreground text-sm">
