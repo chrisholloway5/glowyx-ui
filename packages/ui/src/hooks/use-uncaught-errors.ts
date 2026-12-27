@@ -42,6 +42,9 @@ function messageOf(reason: unknown): string {
   if (typeof message === "string" && message) return message;
   const name = nameOf(reason);
   if (typeof name === "string" && name) return name;
+  // An answer of fetch, or an event: as JSON they would be "{}".
+  const kind = Object.prototype.toString.call(reason);
+  if (typeof reason === "object" && !/ (Object|Array|Null)\]$/.test(kind)) return kind;
   try {
     const text = reason === undefined ? "" : JSON.stringify(reason);
     if (text) return text.slice(0, 200);

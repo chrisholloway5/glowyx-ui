@@ -46,6 +46,17 @@ afterEach(() => {
 });
 
 describe("useUncaughtErrors", () => {
+  it("says what kind of thing was thrown when that has no words of its own", () => {
+    const said: string[] = [];
+    render(<Collector onError={({ message }) => said.push(message)} />);
+    // As code often does with an answer that isn't ok.
+    fireRejection(new Response(null, { status: 500 }));
+    fireRejection(new Event("closed"));
+    fireRejection({ status: 500 });
+    fireRejection(Object.create(null));
+    expect(said).toEqual(["[object Response]", "[object Event]", '{"status":500}', "{}"]);
+  });
+
   it("tells an error and a rejection, with the message and the kind", () => {
     const heard: UncaughtError[] = [];
     render(<Collector onError={(error) => heard.push(error)} />);
