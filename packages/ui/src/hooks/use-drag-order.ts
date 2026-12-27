@@ -502,20 +502,20 @@ function lift(
 
 /** Eats the click that follows a drag, which would open the handle's menu or follow a link. */
 function swallowClick(view: Window, isUp: boolean): void {
-  let timer: number | undefined;
+  let timer: ReturnType<typeof setTimeout> | undefined;
   const swallow = (event: Event) => {
     event.preventDefault();
     event.stopPropagation();
   };
   const stop = () => {
-    window.clearTimeout(timer);
+    clearTimeout(timer);
     view.removeEventListener("click", swallow, true);
     view.removeEventListener("pointerup", wait, true);
     view.removeEventListener("pointerdown", stop, true);
   };
   // The click comes right after, but not in the same breath in every browser.
   const wait = () => {
-    timer = window.setTimeout(stop, 50);
+    timer = setTimeout(stop, 50);
   };
   view.addEventListener("click", swallow, true);
   view.addEventListener("pointerdown", stop, true);

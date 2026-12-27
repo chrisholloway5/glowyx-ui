@@ -105,7 +105,7 @@ describe("DeletionCheck", () => {
     // Without a button of the page's own there is none.
     expect(container.querySelector("button")).toBeNull();
     expect(await screen.findByText("Nothing else hangs on this customer.")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Cancel" })).toHaveFocus();
+    await waitFor(() => expect(screen.getByRole("button", { name: "Cancel" })).toHaveFocus());
     await userEvent.click(await del());
     expect(onDelete).toHaveBeenCalledWith({});
     await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
