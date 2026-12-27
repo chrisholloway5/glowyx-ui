@@ -1,0 +1,445 @@
+"use client";
+
+import { cn } from "cn";
+import { TriangleAlertIcon } from "lucide-react";
+import { type ForwardedRef, forwardRef, type ReactNode, useEffect, useRef, useState } from "react";
+import { useAsyncAction } from "../../hooks/use-async-action.js";
+import { useMergedRefs } from "../../hooks/use-merged-refs.js";
+import { useNow } from "../../hooks/use-now.js";
+import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { Button } from "./button.js";
+import { Checkbox } from "./checkbox.js";
+import { Input } from "./input.js";
+
+export interface EscalationTarget {
+  kind: "person" | "team" | "rota";
+  id: string;
+  name: string;
+  /** Who a rota is right now. */
+  now?: string | undefined;
+}
+
+export type EscalationWay = "push" | "call" | "text" | "mail";
+
+export interface EscalationStep {
+  id: string;
+  /** Minutes after the fault. */
+  after: number;
+  targets: readonly EscalationTarget[];
+  ways: readonly EscalationWay[];
+}
+
+export interface EscalationFault {
+  step: string;
+  fault: "nobody" | "no-way" | "too-close";
+}
+
+const byTime = (steps: readonly EscalationStep[]) => [...steps].sort((a, b) => a.after - b.after);
+
+/** The steps that reach nobody, have no way to, or come in the same minute as the one before. */
+export function policyFaults(steps: readonly EscalationStep[]): EscalationFault[] {
+  return byTime(steps).flatMap((step, index, sorted) => {
+    const faults: EscalationFault[] = [];
+    const before = sorted[index - 1];
+    if (step.targets.length === 0) faults.push({ step: step.id, fault: "nobody" });
+    if (step.ways.length === 0) faults.push({ step: step.id, fault: "no-way" });
+    if (before && step.after - before.after < 1) faults.push({ step: step.id, fault: "too-close" });
+    return faults;
+  });
+}
+
+export interface EscalationPolicyLabels {
+  /** Names the list. Default "Escalation steps". */
+  list: string;
+  /** Default "At once" and "After 10 min". */
+  after: (minutes: number, text: string) => string;
+  /** How somebody is told. Default "push to", "call", "text" and "mail". */
+  way: (way: EscalationWay) => string;
+  /** A rota and who it is. Default "Night rota (now Ana)". */
+  rota: (name: string, now: string) => string;
+  /** Default "Nobody", "No way to reach them" and "Comes in the same minute as the one before". */
+  fault: (fault: EscalationFault["fault"]) => string;
+  /** The running step. Default "Now". */
+  now: string;
+  /** Default "Next in 6 min". */
+  next: (text: string) => string;
+  /** Default "Then again from the start, up to 3 times". */
+  repeats: (text: string) => string;
+  /** Default "Ben answered". */
+  answered: (name: string) => string;
+  /** Default "Edit step 2". */
+  edit: (number: string) => string;
+  /** Default "Done". */
+  done: string;
+  /** Default "Add a step". */
+  add: string;
+  /** Default "Remove step". */
+  remove: string;
+  /** Default "Minutes after the fault". */
+  minutes: string;
+  /** Default "Who". */
+  who: string;
+  /** Default "Take out Ana". */
+  takeOut: (name: string) => string;
+  /** Default "Test on me". */
+  test: string;
+  /** Default "That didn't work. Try again.". */
+  failed: string;
+}
+
+export interface EscalationPolicyOwnProps {
+  steps: readonly EscalationStep[];
+  /** How often it starts again from the start. Default `0`. */
+  repeat?: number | undefined;
+  /** Makes the steps editable. */
+  onStepsChange?: ((steps: EscalationStep[]) => void) | undefined;
+  /** The fault that is running: its step, since when it is in it, and who answered. */
+  active?:
+    | { step: string; since: string | number | Date; answeredBy?: string | undefined }
+    | undefined;
+  /** Chooses who a step tells. Without it, they can only be taken out. */
+  targetPicker?:
+    | ((props: {
+        value: readonly EscalationTarget[];
+        onValueChange: (value: EscalationTarget[]) => void;
+      }) => ReactNode)
+    | undefined;
+  /** Sends a test of a step to the reader alone. */
+  onTest?: ((step: EscalationStep) => unknown) | undefined;
+  /** Default `false`. */
+  readOnly?: boolean | undefined;
+  /** Default `"md"`. */
+  size?: "sm" | "md" | "lg" | undefined;
+  /** The language of lists and numbers. Default: the visitor's. */
+  locale?: Intl.LocalesArgument | undefined;
+  /** The time now. Default: the clock. */
+  now?: string | number | Date | undefined;
+  /** Its words, for another language. */
+  labels?: Partial<EscalationPolicyLabels> | undefined;
+}
+
+export type EscalationPolicyProps = EscalationPolicyOwnProps &
+  Omit<PartProps<"div">, keyof EscalationPolicyOwnProps | "children">;
+
+const ways = { push: "push to", call: "call", text: "text", mail: "mail" };
+const faults = {
+  nobody: "Nobody",
+  "no-way": "No way to reach them",
+  "too-close": "Comes in the same minute as the one before",
+};
+const defaults: EscalationPolicyLabels = {
+  list: "Escalation steps",
+  after: (minutes, text) => (minutes === 0 ? "At once" : `After ${text} min`),
+  way: (way) => ways[way],
+  rota: (name, now) => `${name} (now ${now})`,
+  fault: (fault) => faults[fault],
+  now: "Now",
+  next: (text) => `Next in ${text} min`,
+  repeats: (text) => `Then again from the start, up to ${text} times`,
+  answered: (name) => `${name} answered`,
+  edit: (number) => `Edit step ${number}`,
+  done: "Done",
+  add: "Add a step",
+  remove: "Remove step",
+  minutes: "Minutes after the fault",
+  who: "Who",
+  takeOut: (name) => `Take out ${name}`,
+  test: "Test on me",
+  failed: "That didn’t work. Try again.",
+};
+
+const sizes = { sm: "gap-2 text-sm", md: "gap-3 text-sm", lg: "gap-4 text-base" };
+const allWays: readonly EscalationWay[] = ["push", "call", "text", "mail"];
+
+/** Who is told first about a fault, and who next if nobody answers in time. It sends nothing. */
+export const EscalationPolicy = forwardRef<HTMLElement, EscalationPolicyProps>(
+  function EscalationPolicy(
+    {
+      steps,
+      repeat = 0,
+      onStepsChange,
+      active,
+      targetPicker,
+      onTest,
+      readOnly = false,
+      size = "md",
+      locale,
+      now,
+      labels,
+      className,
+      ...props
+    },
+    forwardedRef,
+  ) {
+    const say = { ...defaults, ...labels };
+    const count = new Intl.NumberFormat(locale);
+    const list = new Intl.ListFormat(locale);
+    const root = useRef<HTMLElement>(null);
+    const ref = useMergedRefs(root, forwardedRef);
+    const clock = useNow({ every: "second", now });
+    const [editing, setEditing] = useState<string | null>(null);
+    const edits = !readOnly && onStepsChange !== undefined;
+    const sorted = byTime(steps);
+    const found = policyFaults(steps);
+    const running = sorted.findIndex(({ id }) => id === active?.step);
+    const test = useAsyncAction(async (_, step: EscalationStep) => {
+      await onTest?.(step);
+    });
+
+    // Where the focus goes after the next draw.
+    const wanted = useRef<string | null>(null);
+    const last = useRef<HTMLElement | null>(null);
+    useEffect(() => {
+      const element = root.current;
+      if (!element) return;
+      if (wanted.current) {
+        element.querySelector<HTMLElement>(wanted.current)?.focus();
+        wanted.current = null;
+      } else if (
+        last.current?.isConnected &&
+        element.ownerDocument.activeElement === element.ownerDocument.body
+      ) {
+        // A changed minute moved the step, and the focus stays in its field.
+        last.current.focus();
+      }
+    });
+
+    const change = (id: string, part: Partial<EscalationStep>) =>
+      onStepsChange?.(steps.map((step) => (step.id === id ? { ...step, ...part } : step)));
+    const sentence = (step: EscalationStep) => {
+      const who = step.targets.map((target) =>
+        target.now ? say.rota(target.name, target.now) : target.name,
+      );
+      const how = list.format(step.ways.map((way) => say.way(way)));
+      return `${say.after(step.after, count.format(step.after))}: ${how} ${who.length ? list.format(who) : say.fault("nobody")}`;
+    };
+    const left = () => {
+      const current = sorted[running];
+      const next = sorted[running + 1];
+      if (!current || !next || !active || clock === null) return null;
+      const gone = clock - new Date(active.since).getTime();
+      return Math.max(0, Math.ceil(next.after - current.after - gone / 60_000));
+    };
+
+    function add() {
+      const id = `step-${Date.now()}`;
+      const end = sorted[sorted.length - 1];
+      onStepsChange?.([
+        ...steps,
+        { id, after: end ? end.after + 10 : 0, targets: [], ways: ["push"] },
+      ]);
+      setEditing(id);
+      wanted.current = "[data-first]";
+    }
+    function remove(index: number) {
+      const id = sorted[index]?.id;
+      onStepsChange?.(steps.filter((step) => step.id !== id));
+      setEditing(null);
+      const next = sorted[index + 1] ?? sorted[index - 1];
+      wanted.current = next ? `[data-edit="${CSS.escape(next.id)}"]` : "[data-add]";
+    }
+
+    return usePart(
+      "div",
+      "escalation-policy",
+      cn("wrap-anywhere flex w-full min-w-0 flex-col text-foreground", sizes[size], className),
+      {
+        ...props,
+        onFocus: (event) => {
+          last.current = event.target as HTMLElement;
+        },
+        children: (
+          <>
+            <ol
+              data-slot="escalation-policy-list"
+              aria-label={say.list}
+              className="m-0 flex list-none flex-col gap-2 p-0"
+            >
+              {sorted.map((step, index) => {
+                const number = count.format(index + 1);
+                const own = found.filter((fault) => fault.step === step.id);
+                const current = index === running;
+                const minutes = current ? left() : null;
+                const open = editing === step.id && edits;
+                return (
+                  <li
+                    key={step.id}
+                    data-slot="escalation-policy-step"
+                    aria-current={current ? "step" : undefined}
+                    className={cn(
+                      "flex min-w-0 flex-col gap-2 rounded-lg border border-border bg-card p-3",
+                      current && "border-2 border-primary",
+                      own.length > 0 && "border-warning",
+                    )}
+                  >
+                    <span
+                      data-slot="escalation-policy-sentence"
+                      className="min-w-0"
+                      suppressHydrationWarning
+                    >
+                      {current && !active?.answeredBy && (
+                        <strong data-slot="escalation-policy-now">{say.now}. </strong>
+                      )}
+                      {sentence(step)}
+                    </span>
+                    {own.map(({ fault }) => (
+                      <span
+                        data-slot="escalation-policy-fault"
+                        key={fault}
+                        className="flex items-center gap-1.5 font-medium"
+                      >
+                        <TriangleAlertIcon
+                          data-slot="escalation-policy-icon"
+                          aria-hidden="true"
+                          className="size-4 shrink-0 text-warning"
+                        />
+                        {say.fault(fault)}
+                      </span>
+                    ))}
+                    {current && active?.answeredBy && (
+                      <span data-slot="escalation-policy-answered" className="font-medium">
+                        {say.answered(active.answeredBy)}
+                      </span>
+                    )}
+                    {minutes !== null && !active?.answeredBy && (
+                      <span
+                        data-slot="escalation-policy-next"
+                        className="text-muted-foreground tabular-nums"
+                        suppressHydrationWarning
+                      >
+                        {say.next(count.format(minutes))}
+                      </span>
+                    )}
+                    {open && (
+                      <div
+                        data-slot="escalation-policy-fields"
+                        className="flex min-w-0 flex-col gap-3"
+                      >
+                        <label data-slot="escalation-policy-label" className="flex flex-col gap-1">
+                          {say.minutes}
+                          <Input
+                            data-first=""
+                            type="number"
+                            min={0}
+                            defaultValue={step.after}
+                            onValueChange={(value) =>
+                              value !== "" &&
+                              change(step.id, { after: Math.max(0, Math.floor(Number(value))) })
+                            }
+                          />
+                        </label>
+                        <div
+                          data-slot="escalation-policy-ways"
+                          className="flex flex-wrap gap-x-4 gap-y-2"
+                        >
+                          {allWays.map((way) => (
+                            <label
+                              data-slot="escalation-policy-way"
+                              key={way}
+                              className="flex min-h-6 items-center gap-2"
+                            >
+                              <Checkbox
+                                checked={step.ways.includes(way)}
+                                onCheckedChange={(on) =>
+                                  change(step.id, {
+                                    ways: allWays.filter((one) =>
+                                      one === way ? on : step.ways.includes(one),
+                                    ),
+                                  })
+                                }
+                              />
+                              {say.way(way)}
+                            </label>
+                          ))}
+                        </div>
+                        <fieldset
+                          data-slot="escalation-policy-who"
+                          className="m-0 flex min-w-0 flex-col gap-2 border-0 p-0"
+                        >
+                          <legend data-slot="escalation-policy-legend">{say.who}</legend>
+                          {targetPicker
+                            ? targetPicker({
+                                value: step.targets,
+                                onValueChange: (targets) => change(step.id, { targets }),
+                              })
+                            : step.targets.map((target) => (
+                                <Button
+                                  key={target.id}
+                                  variant="outline"
+                                  size="sm"
+                                  className="self-start"
+                                  onClick={() => {
+                                    wanted.current = "[data-first]";
+                                    change(step.id, {
+                                      targets: step.targets.filter(({ id }) => id !== target.id),
+                                    });
+                                  }}
+                                >
+                                  {say.takeOut(target.name)}
+                                </Button>
+                              ))}
+                        </fieldset>
+                      </div>
+                    )}
+                    {(edits || onTest) && (
+                      <div data-slot="escalation-policy-actions" className="flex flex-wrap gap-2">
+                        {edits && (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            data-edit={step.id}
+                            aria-expanded={open}
+                            onClick={() => {
+                              setEditing(open ? null : step.id);
+                              wanted.current = open
+                                ? `[data-edit="${CSS.escape(step.id)}"]`
+                                : "[data-first]";
+                            }}
+                          >
+                            {open ? say.done : say.edit(number)}
+                          </Button>
+                        )}
+                        {open && (
+                          <Button variant="ghost" size="sm" onClick={() => remove(index)}>
+                            {say.remove}
+                          </Button>
+                        )}
+                        {onTest && (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            loading={test.pending}
+                            onClick={() => test.run(step)}
+                          >
+                            {say.test}
+                          </Button>
+                        )}
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+            {test.error != null && (
+              <p data-slot="escalation-policy-failed" role="alert" className="m-0 text-destructive">
+                {(test.error instanceof Error && test.error.message) || say.failed}
+              </p>
+            )}
+            {repeat > 0 && (
+              <p data-slot="escalation-policy-repeat" className="m-0" suppressHydrationWarning>
+                {say.repeats(count.format(repeat))}
+              </p>
+            )}
+            {edits && (
+              <Button variant="outline" size="sm" className="self-start" data-add="" onClick={add}>
+                {say.add}
+              </Button>
+            )}
+          </>
+        ),
+      },
+      ref as ForwardedRef<HTMLElement>,
+      { "data-size": size },
+    );
+  },
+);
