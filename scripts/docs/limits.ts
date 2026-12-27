@@ -126,6 +126,20 @@ export const exceptions: Readonly<
     html: 202 * kB,
     why: "A whole menu of twenty dishes, all there without scripts, each with a button of its own. Gzipped it is as light as others.",
   },
+  "/blocks/food-checkout/": {
+    script: 368 * kB,
+    html: 175 * kB,
+    why: "A whole order: where, when, a tip and how to pay, each with its fields, and what it comes to beside them. The sheet of a phone comes with the first press on a row, and the field for a tip of one's own with its chip.",
+  },
+  "/docs/blocks/food-checkout/": {
+    html: 148 * kB,
+    gz: 24 * kB,
+    why: "It is made of 22 components and ten files, each with its link or its button to copy.",
+  },
+  "/blocks/hero-portfolio/": {
+    gz: 24 * kB,
+    why: "Four pictures and a portrait are drawn in place of photos, and React's data has them again: a fifth of what is sent.",
+  },
   "/blocks/panel-trend/": {
     script: 380 * kB,
     why: "A chart as lines, areas or bars, with its axes, its marks and its table: 73 kB of script, and a list and buttons to choose what it shows.",

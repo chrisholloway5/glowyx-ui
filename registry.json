@@ -10900,7 +10900,15 @@
           "type": "registry:component"
         },
         {
+          "path": "apps/docs/src/blocks/food-checkout/food-checkout-late.ts",
+          "type": "registry:component"
+        },
+        {
           "path": "apps/docs/src/blocks/food-checkout/food-checkout-order.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/food-checkout/food-checkout-own-tip.tsx",
           "type": "registry:component"
         },
         {
@@ -10909,6 +10917,10 @@
         },
         {
           "path": "apps/docs/src/blocks/food-checkout/food-checkout-sample.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/food-checkout/food-checkout-sheet.tsx",
           "type": "registry:component"
         },
         {
