@@ -4,9 +4,8 @@
 [![Types included](https://img.shields.io/npm/types/glowyx-ui?logo=typescript&logoColor=white)](https://www.npmjs.com/package/glowyx-ui)
 [![React 18.2 or later](https://img.shields.io/npm/dependency-version/glowyx-ui/peer/react?logo=react&logoColor=white)](https://github.com/chrisholloway5/glowyx-ui#get-started)
 [![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-v4-06b6d4?logo=tailwindcss&logoColor=white)](https://glowyx-ui.com/docs/getting-started/)
-[![License: MIT](https://img.shields.io/npm/l/glowyx-ui)](https://github.com/chrisholloway5/glowyx-ui/blob/main/LICENSE)
+[![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm_Noncommercial-blue.svg)](https://github.com/chrisholloway5/glowyx-ui/blob/main/LICENSE)
 [![CI](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/ci.yml)
-[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18728/badge)](https://www.bestpractices.dev/projects/18728)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/chrisholloway5/glowyx-ui/badge)](https://scorecard.dev/viewer/?uri=github.com/chrisholloway5/glowyx-ui)
 [![Published with provenance](https://img.shields.io/badge/provenance-signed-2ea44f?logo=npm)](https://www.npmjs.com/package/glowyx-ui#provenance)
 [![Socket score](https://badge.socket.dev/npm/package/glowyx-ui)](https://socket.dev/npm/package/glowyx-ui)
@@ -26,7 +25,7 @@
 
 Glowyx UI gives React <!-- sync:components -->733 components<!-- /sync:components -->: buttons, form controls, date pickers, dialogs, menus, tables, charts, animated effects, and pieces for chats and shops. The package also has <!-- sync:icons -->7,085 icons<!-- /sync:icons --> and <!-- sync:hooks -->173 hooks<!-- /sync:hooks -->.
 
-Everything has light and dark mode. We build to WCAG 2.2, level AA: the docs say [what we test and what we don't](https://glowyx-ui.com/docs/accessibility/). The parts with hard keyboard and focus rules, such as Dialog, Menu and Select, are built on [Base UI](https://base-ui.com). Glowyx UI is free under the MIT licence.
+Everything has light and dark mode. We build to WCAG 2.2, level AA: the docs say [what we test and what we don't](https://glowyx-ui.com/docs/accessibility/). The parts with hard keyboard and focus rules, such as Dialog, Menu and Select, are built on [Base UI](https://base-ui.com). It is [free for non-commercial use](#licence).
 
 Use it in one of two ways: install this package, with or without Tailwind CSS, or copy a component's source into your project with the shadcn CLI.
 
@@ -234,4 +233,8 @@ Until 1.0, names and props may change in a minor version, such as 0.3.0. The [ch
 
 ## Licence
 
-MIT © chrisholloway5
+[PolyForm Noncommercial 1.0.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/LICENSE), from version 0.3.1 on. You may use, change and share Glowyx UI for anything that isn't commercial: to learn, for a hobby, and in schools, charities, public research and government.
+
+**Commercial use needs a licence of its own**, also inside a company and in work for a client: [licence and prices](https://glowyx-ui.com/docs/pricing/).
+
+Versions up to 0.3.0 came out under the MIT licence, and they keep it. Fonts, the drawings from Lucide and other people's work keep the licences they came with.

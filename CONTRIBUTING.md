@@ -1,6 +1,6 @@
 # Contributing to Glowyx UI
 
-Thanks for wanting to help! Glowyx UI is a free, open-source React component library. Every component ships two ways: as an npm package and as copy-paste source through the shadcn CLI.
+Thanks for wanting to help! Glowyx UI is a React component library. Its source is open to read, and free for non-commercial use. Every component ships two ways: as an npm package and as copy-paste source through the shadcn CLI.
 
 **Code contributions are welcome.** Please [open or find an issue first](#making-a-change) so we can agree on the approach, and follow the steps under "Making a change". Ideas, component requests and feedback on the design help just as much. The [roadmap](ROADMAP.md) shows what is planned.
 
@@ -141,4 +141,6 @@ Please **don't** open a public issue. See [SECURITY.md](SECURITY.md).
 
 ## Licence
 
-By contributing, you agree that your contributions will be licensed under the [MIT License](LICENSE).
+Glowyx UI is under the [PolyForm Noncommercial License](LICENSE), and [commercial licences](https://glowyx-ui.com/docs/pricing/) are sold beside it.
+
+By contributing, you confirm that the work is your own, and you give the owner of the project, chrisholloway5, the lasting right to use it, to change it and to publish it under this licence and any other, commercial ones included, without payment. You keep the copyright in your work.

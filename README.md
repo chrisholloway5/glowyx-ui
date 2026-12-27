@@ -14,7 +14,7 @@
 [![Base UI](https://img.shields.io/npm/dependency-version/glowyx-ui/@base-ui/react)](https://base-ui.com)
 [![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-v4-06b6d4?logo=tailwindcss&logoColor=white)](https://glowyx-ui.com/docs/getting-started/)
 [![shadcn registry](https://img.shields.io/badge/shadcn-registry-18181b?logo=shadcnui)](#or-copy-the-source)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm_Noncommercial-blue.svg)](LICENSE)
 
 <!-- sync:badges -->
 
@@ -38,7 +38,6 @@
 [![Tested in Chromium, Firefox and WebKit](https://img.shields.io/badge/tested_in-Chromium_%7C_Firefox_%7C_WebKit-2ea44f)](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/ci.yml)
 [![Built to WCAG 2.2, level AA](https://img.shields.io/badge/built_to-WCAG_2.2_AA-2ea44f)](https://glowyx-ui.com/docs/accessibility/)
 
-[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18728/badge)](https://www.bestpractices.dev/projects/18728)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/chrisholloway5/glowyx-ui/badge)](https://scorecard.dev/viewer/?uri=github.com/chrisholloway5/glowyx-ui)
 [![CodeQL](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/codeql.yml/badge.svg)](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/codeql.yml)
 [![Fuzzing](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/fuzz.yml/badge.svg)](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/fuzz.yml)
@@ -71,7 +70,7 @@
 
 </div>
 
-Glowyx UI is a free React library of <!-- sync:components -->733 components<!-- /sync:components -->: buttons, form controls, date pickers, dialogs, menus, tables, charts, animated effects, and pieces for chats and shops. There are also <!-- sync:icons -->7,085 icons<!-- /sync:icons -->, <!-- sync:hooks -->173 hooks<!-- /sync:hooks --> and <!-- sync:fonts -->532 fonts<!-- /sync:fonts -->. Install it as a package, like MUI, or copy a component's source into your project, like shadcn/ui. Both come from the same files, and the package works with or without Tailwind CSS.
+Glowyx UI is a React library, [free for non-commercial use](#licence), of <!-- sync:components -->733 components<!-- /sync:components -->: buttons, form controls, date pickers, dialogs, menus, tables, charts, animated effects, and pieces for chats and shops. There are also <!-- sync:icons -->7,085 icons<!-- /sync:icons -->, <!-- sync:hooks -->173 hooks<!-- /sync:hooks --> and <!-- sync:fonts -->532 fonts<!-- /sync:fonts -->. Install it as a package, like MUI, or copy a component's source into your project, like shadcn/ui. Both come from the same files, and the package works with or without Tailwind CSS.
 
 ```bash
 npm install glowyx-ui
@@ -304,4 +303,8 @@ If Glowyx UI is useful to you, a star helps other developers find it.
 
 ## Licence
 
-[MIT](LICENSE). Free for personal and commercial use.
+[PolyForm Noncommercial 1.0.0](LICENSE), from version 0.3.1 on. You may use, change and share Glowyx UI for anything that isn't commercial: to learn, for a hobby, and in schools, charities, public research and government.
+
+**Commercial use needs a licence of its own**, also inside a company and in work for a client: [licence and prices](https://glowyx-ui.com/docs/pricing/).
+
+Versions up to 0.3.0 came out under the MIT licence, and they keep it. Fonts, the drawings from Lucide and other people's work keep the licences they came with.

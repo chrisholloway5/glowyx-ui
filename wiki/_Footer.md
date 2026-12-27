@@ -1,1 +1,1 @@
-Glowyx UI is free and MIT-licensed · [⭐ Star on GitHub](https://github.com/chrisholloway5/glowyx-ui) · Edit these pages in the [`wiki/`](https://github.com/chrisholloway5/glowyx-ui/tree/main/wiki) folder
+Glowyx UI is free for non-commercial use · [Licence and prices](https://glowyx-ui.com/docs/pricing/) · [⭐ Star on GitHub](https://github.com/chrisholloway5/glowyx-ui) · Edit these pages in the [`wiki/`](https://github.com/chrisholloway5/glowyx-ui/tree/main/wiki) folder

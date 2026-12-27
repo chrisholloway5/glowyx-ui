@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "Glowyx UI",
-  "description": "Free React component library: accessible components on Base UI, charts in plain SVG, animated effects, icons and hooks. Install glowyx-ui from npm or copy the source with the shadcn CLI.",
+  "description": "React component library, free for non-commercial use: accessible components on Base UI, charts in plain SVG, animated effects, icons and hooks. Install glowyx-ui from npm or copy the source with the shadcn CLI.",
   "folders": ["docs", "wiki", "packages/ui"],
   "excludeFolders": [
     "docs/superpowers",
