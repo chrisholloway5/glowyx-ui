@@ -164,6 +164,17 @@ test("opens an address with a place in it below the header, with scripts and wit
   await context.close();
 });
 
+test("shows a page from its top again by the link to it in its own footer", async ({ page }) => {
+  await open(page, "/terms/");
+  const top = () => page.evaluate(() => Math.round(window.scrollY));
+  const link = page.locator("footer").getByRole("link", { name: "Terms", exact: true });
+  await link.scrollIntoViewIfNeeded();
+  expect(await top()).toBeGreaterThan(1000);
+  await link.click();
+  await expect.poll(top).toBe(0);
+  await expect(page).toHaveURL(/\/terms\/?$/);
+});
+
 test("asks for an address for the news by mail, and says that the sample sends nothing", async ({
   page,
 }) => {
