@@ -153,6 +153,23 @@ describe("ChangeReasonDialog", () => {
     expect(onOpenChange).toHaveBeenCalledWith(false, expect.anything());
   });
 
+  it("isn't freed by the late refusal of the last opening while it saves", async () => {
+    const fails: ((error: Error) => void)[] = [];
+    const onConfirm = vi.fn(() => new Promise<void>((_, reject) => fails.push(reject)));
+    const at = (open: boolean) => scene({ open, reasons: undefined, onConfirm });
+    const { rerender } = render(at(true));
+    await userEvent.type(words(), "First");
+    await userEvent.click(save());
+    rerender(at(false));
+    rerender(at(true));
+    await userEvent.type(words(), "Second");
+    await userEvent.click(save());
+    await act(async () => fails[0]?.(new Error("Locked.")));
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    fireEvent.submit(words());
+    expect(onConfirm).toHaveBeenCalledTimes(2);
+  });
+
   it("doesn't send a form around its trigger", async () => {
     const onSubmit = vi.fn((event: FormEvent) => event.preventDefault());
     render(<form onSubmit={onSubmit}>{scene({ reasons: undefined })}</form>);

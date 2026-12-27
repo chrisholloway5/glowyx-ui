@@ -94,6 +94,30 @@ describe("DecisionBox", () => {
     );
   });
 
+  it("doesn't say twice what the focus is on", async () => {
+    render(<DecisionBox subject={subject} />);
+    await userEvent.click(approve());
+    expect(screen.getByText(`You approved ${subject}`).closest("p")).toHaveFocus();
+    await new Promise((done) => setTimeout(done, 700));
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
+  });
+
+  it("closes an open reason when the answer is yes after all", async () => {
+    const answer = later();
+    render(<DecisionBox subject={subject} onDecide={() => answer.promise} />);
+    await userEvent.click(refuse());
+    await userEvent.click(approve());
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+    expect(approve()).toHaveAttribute("aria-busy", "true");
+  });
+
+  it("has buttons under each other, of the size that is asked for", () => {
+    render(<DecisionBox subject={subject} layout="stack" size="lg" />);
+    expect(approve().parentElement).toHaveClass("flex-col");
+    for (const name of ["Approve", "Refuse", "Send back"])
+      expect(button(`${name} ${subject}`)).toHaveAttribute("data-size", "lg");
+  });
+
   it("asks for a reason to refuse, and shows that it is missing in the field", async () => {
     const onDecide = vi.fn();
     render(<DecisionBox subject={subject} onDecide={onDecide} />);

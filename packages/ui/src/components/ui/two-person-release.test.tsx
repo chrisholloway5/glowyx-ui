@@ -136,6 +136,24 @@ describe("TwoPersonRelease", () => {
     expect(release()).toBeVisible();
   });
 
+  it("doesn't say twice what the focus is on", async () => {
+    vi.useFakeTimers();
+    render(<TwoPersonRelease {...props} />);
+    act(() => release().focus());
+    await act(async () => fireEvent.click(release()));
+    expect(state()).toHaveFocus();
+    act(() => vi.advanceTimersByTime(600));
+    expect(spoken()).toBe("");
+  });
+
+  it("says nothing of another change that has its own state", () => {
+    vi.useFakeTimers();
+    const { rerender } = render(<TwoPersonRelease {...props} />);
+    rerender(<TwoPersonRelease {...props} change={{ ...change, id: "2" }} state="refused" />);
+    act(() => vi.advanceTimersByTime(600));
+    expect(spoken()).toBe("");
+  });
+
   it("says a new state to somebody whose focus isn't on it, and nothing at first", async () => {
     vi.useFakeTimers();
     const { rerender } = render(<TwoPersonRelease {...props} />);
@@ -173,6 +191,18 @@ describe("TwoPersonRelease", () => {
     expect(screen.getByText("Bitte begründen.")).toBeVisible();
   });
 
+  it("has its own words when the server gives none", async () => {
+    render(
+      <TwoPersonRelease
+        {...props}
+        labels={{ failed: "Ging nicht." }}
+        onRelease={() => Promise.reject(new Error())}
+      />,
+    );
+    await userEvent.click(release());
+    expect(screen.getByRole("alert")).toHaveTextContent("Ging nicht.");
+  });
+
   it("asks a reason to refuse", async () => {
     const onRefuse = vi.fn();
     render(<TwoPersonRelease {...props} onRefuse={onRefuse} />);
@@ -187,10 +217,22 @@ describe("TwoPersonRelease", () => {
 
   it("lets the maker withdraw, and shows why it failed", async () => {
     const onWithdraw = vi.fn(() => Promise.reject(new Error("Already released.")));
-    render(<TwoPersonRelease {...props} self="mara" onWithdraw={onWithdraw} />);
+    const { rerender } = render(
+      <TwoPersonRelease {...props} self="mara" onWithdraw={onWithdraw} />,
+    );
     await userEvent.click(button("Withdraw Raise the price"));
     expect(screen.getByRole("alert")).toHaveTextContent("Already released.");
     expect(button("Withdraw Raise the price")).toHaveFocus();
+    // It is about this change, not the next one.
+    rerender(
+      <TwoPersonRelease
+        {...props}
+        self="mara"
+        onWithdraw={onWithdraw}
+        change={{ ...change, id: "2" }}
+      />,
+    );
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
   it("says that it is withdrawn, and gives the focus to the state", async () => {
@@ -281,14 +323,17 @@ describe("TwoPersonRelease", () => {
   });
 
   it("doesn't take a late answer about one change for the next", async () => {
-    let finish!: () => void;
-    const onRelease = () => new Promise<void>((done) => (finish = done));
+    const ends: (() => void)[] = [];
+    const onRelease = () => new Promise<void>((done) => ends.push(done));
     const { rerender } = render(<TwoPersonRelease {...props} onRelease={onRelease} />);
     await userEvent.click(release());
     rerender(<TwoPersonRelease {...props} onRelease={onRelease} change={{ ...change, id: "2" }} />);
-    await act(async () => finish());
-    expect(state()).toHaveTextContent("Waiting for a second person");
     expect(release()).not.toHaveAttribute("aria-busy");
+    await userEvent.click(release());
+    await act(async () => ends[1]?.());
+    expect(state()).toHaveTextContent("Released");
+    await act(async () => ends[0]?.());
+    expect(state()).toHaveTextContent("Released");
   });
 
   it("merges className last and forwards ref", () => {

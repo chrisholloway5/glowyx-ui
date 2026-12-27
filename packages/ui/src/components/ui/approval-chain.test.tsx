@@ -248,6 +248,21 @@ describe("ApprovalChain", () => {
     expect(spoken()).toBe("");
   });
 
+  it("keeps the focus on the last step once there is none after it", async () => {
+    const chain = (ben: ApprovalPerson["state"]) => (
+      <ApprovalChain
+        steps={withFinance(person("ben", "Ben", ben)).slice(0, 2)}
+        self="ben"
+        onDecide={async () => {}}
+        {...props}
+      />
+    );
+    const { rerender } = render(chain("waiting"));
+    await userEvent.click(approve());
+    rerender(chain("yes"));
+    expect(rows()[1]).toHaveFocus();
+  });
+
   it("keeps the focus when somebody else decides while you write", async () => {
     const chain = (cleo: ApprovalPerson["state"]) => (
       <ApprovalChain
@@ -394,6 +409,21 @@ describe("ApprovalChain", () => {
     expect(approve()).toBeVisible();
     // Taken away by somebody else: there is nothing of yours to say.
     rerender(box("yes"));
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it("alone, says nothing of a decision that failed", async () => {
+    const box = (ben: ApprovalPerson["state"]) => (
+      <ApprovalActions
+        steps={withFinance(person("ben", "Ben", ben))}
+        self="ben"
+        onDecide={() => Promise.reject(new Error("Too late."))}
+      />
+    );
+    const { container, rerender } = render(box("waiting"));
+    await userEvent.click(approve());
+    expect(screen.getByRole("alert")).toHaveTextContent("Too late.");
+    rerender(box("away"));
     expect(container).toBeEmptyDOMElement();
   });
 

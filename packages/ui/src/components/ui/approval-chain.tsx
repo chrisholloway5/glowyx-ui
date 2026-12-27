@@ -161,7 +161,7 @@ function Remind({
   words: ApprovalChainLabels;
   announce: (message: string) => void;
 }) {
-  /** Whom it has reminded. Somebody who comes later can be reminded too. */
+  /** Whom it has just reminded. Somebody who comes later can be reminded too. */
   const [sent, setSent] = useState<{ ids: string[]; names: string } | null>(null);
   const ids = people.map((person) => person.id);
   const action = useAsyncAction(async () => {
@@ -179,7 +179,7 @@ function Remind({
         onClick={async () => {
           const result = await action.run();
           if (!result.ok) return;
-          setSent({ ids: [...(sent?.ids ?? []), ...ids], names });
+          setSent({ ids, names });
           announce(words.reminded(names));
         }}
       >
@@ -234,21 +234,15 @@ export const ApprovalChain = forwardRef<HTMLDivElement, ApprovalChainProps>(func
   const list = new Intl.ListFormat(locale, { type: "conjunction" });
 
   // What was just decided, until the app has taken the box away.
-  const decided = useRef<{ step: string; words: string; ok: boolean; said: boolean } | null>(null);
+  const decided = useRef<{ step: string; words: string; said: boolean } | null>(null);
   const [, setSettled] = useState(0);
   const decide = onDecide
     ? async (decision: Decision, answer: ApprovalDecision) => {
         const { step } = answer;
         const subject = words.subject(turn?.number ?? 0, step.title);
-        const said = { ...decisionBoxLabels, ...decisionLabels }.decided(decision, subject);
-        decided.current = { step: step.id, words: said, ok: false, said: false };
-        try {
-          await onDecide(decision, answer);
-        } catch (error) {
-          decided.current = null;
-          throw error;
-        }
-        if (decided.current) decided.current.ok = true;
+        const { decided: wordsOf } = { ...decisionBoxLabels, ...decisionLabels };
+        await onDecide(decision, answer);
+        decided.current = { step: step.id, words: wordsOf(decision, subject), said: false };
         setSettled((count) => count + 1);
       }
     : undefined;
@@ -265,7 +259,7 @@ export const ApprovalChain = forwardRef<HTMLDivElement, ApprovalChainProps>(func
   useEffect(() => {
     lastOpen.current = steps[open]?.id ?? lastOpen.current;
     const last = decided.current;
-    if (!last?.ok) return;
+    if (!last) return;
     // While the box stands, it says by itself what was decided.
     if (turn?.step.id === last.step) last.said = true;
     else {

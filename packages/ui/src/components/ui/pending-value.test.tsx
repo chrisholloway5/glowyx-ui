@@ -123,6 +123,15 @@ describe("PendingValue", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
+  it("looks like the text around it once nothing waits", () => {
+    const { container, rerender } = render(<PendingValue value="12" pending="14" size="sm" />);
+    expect(root(container)).toHaveClass("text-sm");
+    expect(current()).toHaveClass("font-semibold");
+    rerender(<PendingValue value="14" size="sm" />);
+    expect(root(container)).not.toHaveClass("text-sm");
+    expect(current()).not.toHaveClass("font-semibold");
+  });
+
   it("takes the focus from nobody when somebody says yes", () => {
     const { rerender } = render(<PendingValue value="12" pending="14" by="Ben" />);
     rerender(<PendingValue value="14" by="Ben" />);
