@@ -53,14 +53,14 @@ const between = (value: number, least: number, most: number) =>
   Math.max(least, Math.min(value, most));
 
 /** The nearest thing that scrolls this way: the area itself, something around it, or the page. */
-function scrollerOf(area: Element, way: "left" | "top"): Element | null {
+function scrollerOf(area: Element, way: "left" | "top"): Element {
   for (let at: Element | null = area; at; at = at.parentElement) {
     const { overflowX, overflowY } = getComputedStyle(at);
     const isLonger =
       way === "top" ? at.scrollHeight > at.clientHeight : at.scrollWidth > at.clientWidth;
     if (isLonger && /auto|scroll/.test(way === "top" ? overflowY : overflowX)) return at;
   }
-  return document.scrollingElement;
+  return document.documentElement;
 }
 
 /** Draws from `down` on, until `stop`. The items are measured once, and move with the area. */
@@ -71,8 +71,9 @@ function drawBox(
   show: (rect: BoxSelectRect) => void,
   tell: (ids: string[]) => void,
 ) {
-  const { clientWidth, clientHeight, scrollWidth, scrollHeight } = area;
-  const isRtl = getComputedStyle(area).direction === "rtl";
+  const { clientWidth, scrollWidth, scrollHeight } = area;
+  // From right to left it begins at the right, and what is scrolled to lies before 0.
+  const start = getComputedStyle(area).direction === "rtl" ? clientWidth - scrollWidth : 0;
   const place = (clientX: number, clientY: number) => {
     const { left, top } = area.getBoundingClientRect();
     return {
@@ -85,16 +86,15 @@ function drawBox(
     return { id: item.dataset.id, ...place(left, top), width, height };
   });
   const from = place(down.clientX, down.clientY);
-  const sideways = scrollerOf(area, "left");
-  const upright = scrollerOf(area, "top");
+  const scrollers = { left: scrollerOf(area, "left"), top: scrollerOf(area, "top") };
   let last = down;
   let told: string | undefined;
 
   const draw = () => {
     const to = place(last.clientX, last.clientY);
     // Not over the end of the area: what is drawn there would make it longer and longer.
-    to.x = between(to.x, isRtl ? clientWidth - scrollWidth : 0, isRtl ? clientWidth : scrollWidth);
-    to.y = between(to.y, 0, Math.max(clientHeight, scrollHeight));
+    to.x = between(to.x, start, start + scrollWidth);
+    to.y = between(to.y, 0, scrollHeight);
     const x = Math.min(from.x, to.x);
     const y = Math.min(from.y, to.y);
     const width = Math.abs(to.x - from.x);
@@ -115,27 +115,27 @@ function drawBox(
     tell(ids);
   };
 
+  /** Scrolls by so many px what scrolls this way, when the pointer is at one of its edges. */
+  const scrollAlong = (way: "left" | "top", by: number) => {
+    const scroller = scrollers[way];
+    const { left, right, top, bottom } =
+      scroller === document.documentElement
+        ? new DOMRect(0, 0, innerWidth, innerHeight)
+        : scroller.getBoundingClientRect();
+    const [at, near, far] =
+      way === "top" ? [last.clientY, top, bottom] : [last.clientX, left, right];
+    const step = at < near + EDGE ? -by : at > far - EDGE ? by : 0;
+    if (step) scroller.scrollBy({ [way]: step, behavior: "instant" });
+  };
+
   /** A pointer that rests at an edge moves no more, so this goes by frames. */
   let before = performance.now();
   const scroll = (now: number) => {
     const by = Math.min(50, now - before) * SPEED;
     before = now;
     frame = requestAnimationFrame(scroll);
-    const way = (at: number, start: number, end: number) =>
-      at < start + EDGE ? -by : at > end - EDGE ? by : 0;
-    const page = new DOMRect(0, 0, window.innerWidth, window.innerHeight);
-    const boxOf = (scroller: Element) =>
-      scroller === document.scrollingElement ? page : scroller.getBoundingClientRect();
-    if (sideways) {
-      const { left, right } = boxOf(sideways);
-      const x = way(last.clientX, left, right);
-      if (x) sideways.scrollBy({ left: x, behavior: "instant" });
-    }
-    if (upright) {
-      const { top, bottom } = boxOf(upright);
-      const y = way(last.clientY, top, bottom);
-      if (y) upright.scrollBy({ top: y, behavior: "instant" });
-    }
+    scrollAlong("left", by);
+    scrollAlong("top", by);
   };
   let frame = requestAnimationFrame(scroll);
   document.addEventListener("scroll", draw, true);

@@ -74,3 +74,8 @@ export function Nested() {
     </div>
   );
 }
+
+/** Nothing but the page itself scrolls. */
+export function Tall() {
+  return <Files width={500} height={1100} />;
+}

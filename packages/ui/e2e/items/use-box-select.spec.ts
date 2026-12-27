@@ -83,3 +83,18 @@ test("scrolls what is around it downwards, and itself sideways @engines", async 
   await expect.poll(async () => (await places())[1]).toBeGreaterThan(50);
   await page.mouse.up();
 });
+
+test("scrolls the page where nothing else scrolls, there and back @engines", async ({ page }) => {
+  await open(page, "Tall");
+  const { height } = page.viewportSize() ?? { height: 0 };
+  const area = await draw(page, [20, 20], [70, height - 40]);
+  const scrolled = () => page.evaluate(() => window.scrollY);
+  expect(await scrolled()).toBe(0);
+  await page.mouse.move(area.x + 70, height - 5);
+  await expect.poll(scrolled).toBeGreaterThan(200);
+  // The box still begins where the button went down.
+  await expect(page.locator("output")).toHaveText(/^1 5 9 13/);
+  await page.mouse.move(area.x + 70, 5);
+  await expect.poll(scrolled).toBe(0);
+  await page.mouse.up();
+});
