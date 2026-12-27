@@ -32,7 +32,7 @@ export default function UseWorkerBasic() {
 
   const count = async () => {
     setSaid("");
-    const result = await run(4_000_000);
+    const result = await run(20_000_000);
     if (result.ok) setSaid(`${result.data.toLocaleString("en-GB")} prime numbers.`);
     else if (result.reason === "cancelled") setSaid("Stopped.");
   };
@@ -40,7 +40,7 @@ export default function UseWorkerBasic() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-4">
       <p className="text-sm">
-        How many prime numbers are there below four million? The page stays quick meanwhile.
+        How many prime numbers are there below twenty million? The page stays quick meanwhile.
       </p>
       <Progress aria-label="Counting" value={progress * 100} />
       <div className="flex gap-2">
