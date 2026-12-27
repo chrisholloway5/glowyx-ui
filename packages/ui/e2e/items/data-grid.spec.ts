@@ -225,6 +225,32 @@ test(
   },
 );
 
+test(
+  "leaves a text where it is when somebody comes to it, also from right to left",
+  everywhere,
+  async ({ page }) => {
+    await open(page);
+    for (const dir of ["ltr", "rtl"]) {
+      await page.evaluate((dir) => {
+        document.documentElement.dir = dir;
+      }, dir);
+      for (const place of ["1:0", "1:2", "3:1"]) {
+        const name = place === "1:0" || place === "1:2" ? "Parts" : "Small";
+        const own = cell(page, name, place);
+        const at = () =>
+          own.locator("bdi").evaluate((text) => {
+            const range = document.createRange();
+            range.selectNodeContents(text);
+            return Math.round(range.getBoundingClientRect().left);
+          });
+        const before = await at();
+        await own.click();
+        expect(Math.abs((await at()) - before), `${dir} ${place}`).toBeLessThanOrEqual(1);
+      }
+    }
+  },
+);
+
 test.describe("with a finger", () => {
   test.use({ hasTouch: true, viewport: { width: 390, height: 800 } });
   test("goes to a cell with a tap and writes with a second one", async ({ page }) => {
