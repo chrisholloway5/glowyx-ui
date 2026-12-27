@@ -374,6 +374,10 @@ export const exceptions: Readonly<
     html: 236 * kB,
     why: "A table with search, filters and pages, and a panel beside it that becomes a drawer on a phone. Its 25 rows are three quarters of its HTML. What draws a record comes with the first one that is opened.",
   },
+  "/docs/blocks/record-page/": {
+    html: 135 * kB,
+    why: "It is made of many components and several files, each with its link or its button to copy, and its notes say what your server has to check.",
+  },
   "/blocks/record-page/": {
     script: 360 * kB,
     why: "A record with its head, its tabs, its actions and forms for its facts. The chart, the table, the files and the history come with what stands in them.",
