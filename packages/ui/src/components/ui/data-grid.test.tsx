@@ -112,6 +112,8 @@ const marked = () =>
   [...document.querySelectorAll("[data-selected]")].map((each) =>
     each.getAttribute("data-grid-cell"),
   );
+/** An editor of the app's own, which says neither how to write nor how to read. */
+const Bare = () => null;
 const goTo = (row: number, column: number) => act(() => cell(row, column).focus());
 /** Until all that is to be said has been said. */
 const quiet = () => act(() => new Promise((done) => setTimeout(done, 600)));
@@ -201,6 +203,30 @@ describe("DataGrid's cells while somebody moves", () => {
     fireEvent.mouseUp(document);
     expect(cell(0, 1)).toHaveAttribute("data-edge", "top start end");
     expect(cell(1, 1)).toHaveAttribute("data-edge", "start end");
+    expect(cell(2, 1)).toHaveAttribute("data-edge", "bottom start end");
+  });
+
+  it("draws the rows that a step, a range or a deed is about, and no others", async () => {
+    const user = userEvent.setup();
+    // Each cell of a row that is drawn asks it.
+    const editable = vi.fn((row: Product) => row.id !== "none");
+    render(<Sheet editable={editable} />);
+    const drawn = () => {
+      const ids = new Set(editable.mock.calls.map(([row]) => row.id));
+      editable.mockClear();
+      return [...ids];
+    };
+    goTo(0, 1);
+    drawn();
+    await user.keyboard("{ArrowDown}");
+    expect(drawn()).toEqual(["oak", "elm"]);
+    await user.keyboard("{Shift>}{ArrowDown}{/Shift}");
+    expect(drawn()).toEqual(["elm", "ash"]);
+    await user.keyboard("{Shift>}{ArrowDown}{/Shift}");
+    expect(drawn()).toEqual(["ash", "fir"]);
+    expect(cell(2, 1)).toHaveAttribute("data-edge", "start end");
+    await user.keyboard("{Shift>}{ArrowUp}{/Shift}");
+    expect(drawn()).toEqual(["ash", "fir"]);
     expect(cell(2, 1)).toHaveAttribute("data-edge", "bottom start end");
   });
 
@@ -1178,6 +1204,36 @@ describe("DataGrid's handle and features", () => {
     expect(current.canEdit(elm, price)).toBe(false);
   });
 
+  it("writes and empties by what a cell holds where no editor says how", async () => {
+    const user = userEvent.setup();
+    const kinds = ["name", "price", "stock", "note"].map((id) => ({ id, header: id, edit: Bare }));
+    const row = { id: "oak", name: "Oak", price: 1480.5, stock: true, note: null };
+    render(
+      <Sheet
+        locale="de"
+        start={[row as unknown as Product]}
+        cols={[...kinds, { id: "fixed", header: "Fixed", value: () => 1e-7 }]}
+      />,
+    );
+    const { write } = grid.current as DataGridHandle<Product>;
+    const [first] = table.rows as [Product];
+    expect(table.columns.map((column) => write(first, column))).toEqual([
+      "Oak",
+      "1480,5",
+      text(0, 2),
+      "",
+      "1e-7",
+    ]);
+    goTo(0, 0);
+    await user.keyboard("{Shift>}{ArrowRight}{ArrowRight}{ArrowRight}{ArrowRight}{/Shift}{Delete}");
+    // What is empty already is no change, and what is fixed stays.
+    expect(asked.mock.lastCall?.[0].map(({ column, value }) => [column, value])).toEqual([
+      ["name", ""],
+      ["price", null],
+      ["stock", false],
+    ]);
+  });
+
   it("leaves a cell alone that no longer holds what somebody thinks it does", () => {
     render(<Sheet />);
     let answer: unknown;
@@ -1206,5 +1262,19 @@ describe("DataGrid's handle and features", () => {
     expect(cell(0, 2)).toHaveAccessibleDescription("Counted by Mia. Low.");
     act(() => grid.current?.mark("b", []));
     expect(cell(0, 2)).toHaveAttribute("data-tone", "info");
+    act(() => {
+      grid.current?.mark("a", [
+        { id: "oak", column: "price", text: "Too dear.", tone: "error" },
+        { id: "oak", column: "stock", text: "Too few.", busy: true },
+      ]);
+      grid.current?.mark("b", [
+        { id: "oak", column: "price", text: "Seen.", tone: "info" },
+        { id: "oak", column: "stock", text: "Low." },
+      ]);
+    });
+    expect(cell(0, 1)).toHaveAttribute("data-tone", "error");
+    expect(cell(0, 1)).toHaveAccessibleDescription("Too dear. Seen.");
+    expect(cell(0, 2)).toHaveAttribute("data-busy");
+    expect(cell(0, 2)).toHaveAccessibleDescription("Too few. Low.");
   });
 });
