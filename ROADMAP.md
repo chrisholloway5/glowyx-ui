@@ -422,7 +422,7 @@ In components that are out:
 - [ ] **Mobile Nav and Navbar:** a header with menus and a drawer brings 98 kB of scripts. The drawer should load when it is first opened.
 - [ ] **Analytics dashboard:** its numbers can only be changed in its code.
 - [ ] **Beside shadcn/ui:** a plain import of our `styles.css` changes its buttons and fields too. [Getting started](https://glowyx-ui.com/docs/getting-started/) has the import that doesn't.
-- [ ] **Form with `errors`, useFormSubmit and useMessageForm:** when somebody corrects a field while the server still answers, an error about the old value stays on it, and the form is sent again only once that field is changed again.
+- [x] **Form with `errors`, useFormSubmit and useMessageForm:** when somebody corrects a field while the server still answers, an error about the old value stays on it, and the form is sent again only once that field is changed again.
 - [ ] **useImageColors:** a `fallback` written straight into the call gives other `colors` in every render until the picture is read. Keep it outside the component.
 - [ ] **Select:** in Safari's engine it shut right after it had opened, about once in a hundred of our tests. We don't know yet why.
 - [ ] **On paper:** filled buttons and selected rows lose their look, and dark pages come out pale. No version yet.

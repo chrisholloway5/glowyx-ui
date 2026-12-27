@@ -1,6 +1,9 @@
 import { act, render, renderHook, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { expect, it, vi } from "vitest";
+import { Field, FieldError, FieldLabel } from "../components/ui/field.js";
+import { Form } from "../components/ui/form.js";
+import { Input } from "../components/ui/input.js";
 import {
   type MessageFormAnswer,
   type MessageFormSend,
@@ -15,6 +18,21 @@ function Bare({ onSend }: { onSend: MessageFormSend }) {
     <button type="button" onClick={() => submit(values)}>
       Go
     </button>
+  );
+}
+
+/** Sends the one field of a form. */
+function Question({ onSend }: { onSend: MessageFormSend }) {
+  const { errors, submit } = useMessageForm(onSend);
+  return (
+    <Form errors={errors} onFormSubmit={submit}>
+      <Field name="name">
+        <FieldLabel>Name</FieldLabel>
+        <Input />
+        <FieldError />
+      </Field>
+      <button type="submit">Send</button>
+    </Form>
   );
 }
 
@@ -98,4 +116,28 @@ it("keeps to words of its own when no answer comes", async () => {
   await act(async () => result.current.submit({}));
   expect(result.current).toMatchObject({ status: "error", message: "Not sent." });
   expect(onError).toHaveBeenCalledTimes(2);
+});
+
+it("sends again after a late answer about a field that was mended meanwhile", async () => {
+  let answer: (said: MessageFormAnswer) => void = () => {};
+  const onSend = vi.fn<MessageFormSend>(
+    () =>
+      new Promise((resolve) => {
+        answer = resolve;
+      }),
+  );
+  render(<Question onSend={onSend} />);
+  const name = screen.getByRole("textbox", { name: "Name" });
+  // The second press comes too early, and sends nothing.
+  await userEvent.type(name, "a{Enter}");
+  await userEvent.type(name, "bc{Enter}");
+  expect(onSend).toHaveBeenCalledTimes(1);
+  await act(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    answer({ errors: { name: "Too short." } });
+  });
+  expect(name).toBeInvalid();
+  await userEvent.click(screen.getByRole("button", { name: "Send" }));
+  expect(onSend).toHaveBeenCalledTimes(2);
+  expect(onSend.mock.lastCall?.[0]).toEqual({ name: "abc" });
 });
