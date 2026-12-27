@@ -314,6 +314,8 @@ export interface TemplateLook {
 export interface ThemeItem extends WithPage {
   kind: "theme";
   category: "themes";
+  /** Its main colour is black, white or a grey, by day and by night, and stays so with more contrast. */
+  hueless?: true;
 }
 
 /**
