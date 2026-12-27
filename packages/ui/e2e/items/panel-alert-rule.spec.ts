@@ -22,6 +22,36 @@ test("the line is dragged and moved by keys, and the field follows", async ({ pa
   await expect(field(page)).toHaveValue(String(dragged + 1));
 });
 
+test("Escape in a drag puts the limit back", async ({ page }) => {
+  await openPiece(page, show);
+  await slider(page).scrollIntoViewIfNeeded();
+  const box = await slider(page).boundingBox();
+  if (!box) throw new Error("no line");
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 + 5);
+  await page.mouse.down();
+  // Taken beside its middle, the line doesn't jump.
+  await expect(field(page)).toHaveValue("40");
+  await page.mouse.move(box.x + box.width / 2, box.y - 60, { steps: 5 });
+  await expect(field(page)).not.toHaveValue("40");
+  await page.keyboard.press("Escape");
+  await expect(field(page)).toHaveValue("40");
+  await page.mouse.up();
+  await expect(field(page)).toHaveValue("40");
+});
+
+test.describe("with a finger", () => {
+  test.use({ hasTouch: true });
+  test("a tap on the chart leaves the limit alone", async ({ page }) => {
+    await openPiece(page, show);
+    const chart = page.getByRole("figure");
+    await chart.scrollIntoViewIfNeeded();
+    const box = await chart.boundingBox();
+    if (!box) throw new Error("no chart");
+    await page.touchscreen.tap(box.x + box.width / 3, box.y + 20);
+    await expect(field(page)).toHaveValue("40");
+  });
+});
+
 test("on a narrow screen the sentence breaks into lines", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   const long = "Aktiengesellschaftsversammlungsprotokoll".repeat(2);

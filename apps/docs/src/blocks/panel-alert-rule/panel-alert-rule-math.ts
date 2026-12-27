@@ -55,10 +55,10 @@ export const digitsOf = (step: number) =>
 export const snap = (value: number, step: number, round = Math.round) =>
   Number((round(value / step) * step).toFixed(digitsOf(step)));
 
-/** The figures in order of time, without those whose time can't be read. */
+/** The figures in order of time, without those whose time can't be read. What is no number is unknown. */
 export function inOrder(points: readonly FigurePoint[]) {
   return points
-    .map((point) => ({ at: timeOf(point.at), value: point.value }))
+    .map(({ at, value }) => ({ at: timeOf(at), value: Number.isFinite(value) ? value : null }))
     .filter((point) => Number.isFinite(point.at))
     .sort((a, b) => a.at - b.at);
 }

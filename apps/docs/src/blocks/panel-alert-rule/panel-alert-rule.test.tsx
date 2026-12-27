@@ -127,6 +127,13 @@ describe("PanelAlertRule", () => {
     };
   };
 
+  it("takes a figure that is no number for one that nobody knows", () => {
+    // What dividing by nothing gives.
+    draw({ figure: figure([50, Number.NaN, 30, 30, Number.POSITIVE_INFINITY, 50]) });
+    expect(document.querySelector("figure")?.outerHTML).not.toMatch(/NaN|Infinity|∞/);
+    expect(document.querySelectorAll("[data-slot=panel-alert-rule-line]")).toHaveLength(3);
+  });
+
   it("reads as one sentence, and says how often it would have rung once it rests", async () => {
     draw({ defaultValue: rule({ minutes: 60, people: ["ana", "bo"] }) });
     expect(
