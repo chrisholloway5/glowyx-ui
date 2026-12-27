@@ -1,0 +1,23 @@
+import { UsualRangeChart } from "glowyx-ui";
+
+// Water used in a building, litres a day, with a leak since the middle of May.
+const water = Array.from({ length: 8 * 365 + 150 }, (_, i) => {
+  const date = new Date(Date.UTC(2019, 0, 1 + i));
+  const leak = date >= new Date(Date.UTC(2027, 4, 12)) ? 900 : 0;
+  return {
+    date: date.toISOString().slice(0, 10),
+    value: 2400 + ((i * 137) % 330) + leak,
+  };
+});
+
+export default function UsualRangeChartOutside() {
+  return (
+    <UsualRangeChart
+      data={water}
+      valueLabel="Litres"
+      label="Water used a day"
+      show={["band", "middle"]}
+      size="sm"
+    />
+  );
+}
