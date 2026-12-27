@@ -9,9 +9,9 @@ const ownProps: PropDocs<AccessExplainerOwnProps> = {
     description: "Whom it is about.",
   },
   thing: {
-    type: "{ name: string; kind?: string; href?: string }",
+    type: "{ id?: string; name: string; kind?: string; href?: string }",
     description:
-      "What it is about. For a thing the reader mustn't know, pass words such as \"a folder you can't see\".",
+      "What it is about. For a thing the reader mustn't know, pass words such as \"a folder you can't see\", and an id, so that a second one isn't taken for the first. kind is a word such as folder.",
   },
   right: { type: "string", description: 'The right as it reads in a sentence: "open", "delete".' },
   result: {
@@ -22,7 +22,7 @@ const ownProps: PropDocs<AccessExplainerOwnProps> = {
     type: "{ id, text, source, effect, decides?, until? }[]",
     default: "[]",
     description:
-      'What was looked at, in order. Steps with effect "none" wait in a disclosure; of several that decide, the first counts.',
+      'What was looked at, in order. Steps with effect "none" wait in a disclosure; of several that decide, the first counts, and none while the result is unknown.',
   },
   onAsk: {
     type: "() => unknown",
@@ -43,11 +43,11 @@ const ownProps: PropDocs<AccessExplainerOwnProps> = {
     type: "string",
     description: "Whose day it is. Default: that of DateSettingsProvider.",
   },
-  now: { type: "InstantLike", description: "The time on the server." },
+  now: { type: "InstantLike", description: "The time on the server, for what has ended." },
   labels: {
     type: "Partial<AccessExplainerLabels>",
     description:
-      "The words, for another language: allowed, own, denied, unknown, why, decides, allows, denies, noEffect, until, more, ask, asked, askFailed, loading, error and retry.",
+      "The words, for another language: allowed, own, denied, unknown, why, decides, allows, denies, noEffect, source, until, ended, more, ask, asked, askFailed, loading, error and retry.",
   },
 };
 
@@ -86,5 +86,5 @@ export default {
     { keys: "Enter, Space", action: "Opens the other steps, or asks for access." },
   ],
   accessibility:
-    "The answer is a heading. The steps are an ordered list; the one that decides says so in words, and each says whether it allows, refuses or changes nothing.",
+    "The answer is a heading. The steps are an ordered list; the one that decides says so in words, and each says whether it allows, refuses or changes nothing, and what kind of source it has.",
 } as const satisfies Item;

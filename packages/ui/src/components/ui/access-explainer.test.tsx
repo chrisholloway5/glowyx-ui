@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { createRef, type ReactNode } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
@@ -149,9 +149,9 @@ describe("AccessExplainer", () => {
     render(explainer());
     await userEvent.click(screen.getByRole("button", { name: "1 more was looked at" }));
     const [group, rule, second, other] = screen.getAllByRole("listitem") as HTMLElement[];
-    expect(group).toHaveTextContent("Allows. Finance");
-    expect(rule).toHaveTextContent("Refuses. Network rule");
-    expect(other).toHaveTextContent("Changes nothing. Guests");
+    expect(group).toHaveTextContent("Allows. Group: Finance");
+    expect(rule).toHaveTextContent("Refuses. Rule: Network rule");
+    expect(other).toHaveTextContent("Changes nothing. Rule: Guests");
     expect(rule).toHaveAttribute("data-decides", "");
     expect(second).not.toHaveAttribute("data-decides");
     expect(screen.getAllByRole("link")).toHaveLength(1);
@@ -301,5 +301,67 @@ describe("AccessExplainer", () => {
     expect(onFocus).toHaveBeenCalled();
     expect(onKeyDown).toHaveBeenCalled();
     expect(onKeyDownCapture).toHaveBeenCalled();
+  });
+
+  it("keeps the focus when the way to ask goes, or a link", () => {
+    const { rerender, container } = render(explainer({ onAsk: () => {} }));
+    screen.getByRole("button", { name: "Ask for access" }).focus();
+    rerender(explainer());
+    expect(container.firstElementChild).toHaveFocus();
+    screen.getByRole("link", { name: "Finance" }).focus();
+    rerender(
+      explainer({
+        steps: steps.map((s) => ({ ...s, source: { kind: s.source.kind, label: s.source.label } })),
+      }),
+    );
+    expect(container.firstElementChild).toHaveFocus();
+  });
+
+  it("asks anew for another thing of the same words", async () => {
+    const { rerender } = render(
+      explainer({ onAsk: () => {}, thing: { id: "1", name: "a folder you can't see" } }),
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Ask for access" }));
+    rerender(explainer({ onAsk: () => {}, thing: { id: "2", name: "a folder you can't see" } }));
+    expect(screen.getByRole("button", { name: "Ask for access" })).not.toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
+  });
+
+  it("shows the kind of the thing, and of each source", () => {
+    const { container } = render(explainer({ thing: { name: "Payroll", kind: "folder" } }));
+    expect(container).toHaveTextContent(/folder/);
+    expect(container).toHaveTextContent(/Group/);
+    expect(container).toHaveTextContent(/Rule/);
+  });
+
+  it("says of no step that it decides while the answer isn't known", () => {
+    render(explainer({ result: "unknown" }));
+    expect(screen.queryByText("This decides")).toBeNull();
+  });
+
+  it.each([[undefined], ["Nobody there"]])("has words for a refusal: %s", async (why) => {
+    render(explainer({ onAsk: () => Promise.reject(why) }));
+    await userEvent.click(screen.getByRole("button", { name: "Ask for access" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(why ?? "That didn't work");
+  });
+
+  it("says of a right that is over that it has ended", () => {
+    const step = { ...(steps[0] as AccessStep), until: "2020-05-03" };
+    render(explainer({ steps: [step] }));
+    expect(screen.getByText(", ended on May 3, 2020")).toBeInTheDocument();
+  });
+
+  it("puts the kind and the name of a source in the order of another language", () => {
+    const source = (kind: string, name: ReactNode) => (
+      <>
+        {name} ({kind === "rule" ? "Regel" : "Gruppe"})
+      </>
+    );
+    render(explainer({ labels: { source } }));
+    expect(screen.getByText("Network rule").parentElement).toHaveTextContent(
+      "Network rule (Regel)",
+    );
   });
 });

@@ -9,7 +9,11 @@ import { useDateSettings } from "../../hooks/use-date-settings.js";
 import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
+import { useToday } from "../../hooks/use-now.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { accessDay } from "../../lib/access-day.js";
+import { initialsOf } from "../../lib/avatar-initials.js";
+import { refusalText, runOrRefuse } from "../../lib/refusal-text.js";
 import type { RightSource } from "../../lib/right-source.js";
 import type { InstantLike, TimeZoneId } from "../../lib/time-zone.js";
 import { Avatar, AvatarFallback, AvatarImage } from "./avatar.js";
@@ -24,7 +28,7 @@ export interface AccessStep {
   text: ReactNode;
   source: RightSource;
   effect: "allow" | "deny" | "none";
-  /** This step decides. Of several the first counts. */
+  /** This step decides. Of several the first counts, and none while the answer is unknown. */
   decides?: boolean | undefined;
   /** The last day on which it holds, such as "2027-05-03". */
   until?: string | undefined;
@@ -41,7 +45,10 @@ export interface AccessExplainerLabels {
   allows: string;
   denies: string;
   noEffect: string;
+  /** Where a step comes from: a group, a role, a rule. */
+  source: (kind: RightSource["kind"], name: ReactNode) => ReactNode;
   until: (day: string) => string;
+  ended: (day: string) => string;
   more: (count: number) => string;
   ask: string;
   asked: string;
@@ -50,6 +57,8 @@ export interface AccessExplainerLabels {
   error: string;
   retry: string;
 }
+
+const kinds = { own: "Own right", role: "Role", group: "Group", above: "From above", rule: "Rule" };
 
 const defaultLabels: AccessExplainerLabels = {
   allowed: (person, right, thing) => (
@@ -77,7 +86,13 @@ const defaultLabels: AccessExplainerLabels = {
   allows: "Allows",
   denies: "Refuses",
   noEffect: "Changes nothing",
+  source: (kind, name) => (
+    <>
+      {kinds[kind]}: {name}
+    </>
+  ),
   until: (day) => `until ${day}`,
+  ended: (day) => `ended on ${day}`,
   more: (count) => `${count} more ${count === 1 ? "was" : "were"} looked at`,
   ask: "Ask for access",
   asked: "Access was asked for",
@@ -90,8 +105,16 @@ const defaultLabels: AccessExplainerLabels = {
 export interface AccessExplainerOwnProps {
   /** Whom it is about. */
   person: { id: string; name: string; src?: string | undefined };
-  /** What it is about. Name what the reader mustn't know in words such as "a folder you can't see". */
-  thing: { name: string; kind?: string | undefined; href?: string | undefined };
+  /**
+   * What it is about. Name what the reader mustn't know in words such as "a folder you can't see", and
+   * give it an `id`: two of them have the same name then. `kind` is a word such as "folder".
+   */
+  thing: {
+    id?: string | undefined;
+    name: string;
+    kind?: string | undefined;
+    href?: string | undefined;
+  };
   /** The right, as it reads in a sentence: "open", "delete". */
   right: string;
   /** The answer. */
@@ -130,25 +153,6 @@ const marks = {
   none: [CircleIcon, "border-input border-dashed text-muted-foreground [&>svg]:size-2"],
 } as const;
 
-const initials = (name: string) =>
-  name
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((word) => [...word][0] ?? "")
-    .join("");
-
-/** A day that is written as one is the same day in every time zone. */
-function dayOf(day: string, locale: Intl.LocalesArgument, timeZone: string) {
-  const date = new Date(day);
-  if (Number.isNaN(date.getTime())) return day;
-  return new Intl.DateTimeFormat(locale, {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: day.length === 10 ? "UTC" : timeZone,
-  }).format(date);
-}
-
 /**
  * Says why somebody can or can't open a thing, and which group, role or rule decides it. It works
  * nothing out: it shows the steps that the app gives it.
@@ -167,7 +171,7 @@ export const AccessExplainer = forwardRef<HTMLDivElement, AccessExplainerProps>(
       size = "md",
       locale: ownLocale,
       timeZone: ownZone,
-      now,
+      now: ownNow,
       labels,
       className,
       ...props
@@ -175,16 +179,16 @@ export const AccessExplainer = forwardRef<HTMLDivElement, AccessExplainerProps>(
     forwardedRef,
   ) {
     const words = { ...defaultLabels, ...labels };
-    const { locale, timeZone } = useDateSettings({ locale: ownLocale, timeZone: ownZone, now });
+    const settings = { locale: ownLocale, timeZone: ownZone, now: ownNow };
+    const { locale, timeZone, now } = useDateSettings(settings);
+    const today = useToday({ timeZone, now });
     const { announce, region } = useAnnounce();
     const root = useRef<HTMLDivElement>(null);
     const ref = useMergedRefs(root, forwardedRef);
     const [asked, setAsked] = useState<string | null>(null);
     // Asked for one thing is not asked for the next.
-    const about = `${person.id}\n${thing.name}\n${right}`;
-    const action = useAsyncAction(async () => {
-      await onAsk?.();
-    });
+    const about = JSON.stringify([person.id, thing.id, thing.href, thing.name, right]);
+    const action = useAsyncAction(() => runOrRefuse(() => onAsk?.()));
 
     // A late answer to a question about something else says nothing.
     useIsomorphicLayoutEffect(
@@ -205,18 +209,18 @@ export const AccessExplainer = forwardRef<HTMLDivElement, AccessExplainerProps>(
       announce(sentence?.textContent ?? "");
     });
 
-    const decisive = steps.find((step) => step.decides)?.id;
+    const decisive = result === "unknown" ? undefined : steps.find((step) => step.decides)?.id;
     const path = steps.filter((step) => step.effect !== "none" || step.id === decisive);
     const rest = steps.filter((step) => !path.includes(step));
-    // What had the focus may go: a button that has done its work, or a step that is no longer there.
-    const drawn = `${path.map((step) => step.id)} | ${rest.map((step) => step.id)}`;
-    useFocusHandover(root, `${status} ${result} ${drawn}`, () => root.current);
+    // What had the focus may go: a button that has done its work, a step, or the address of one. So it
+    // is looked for each time.
+    useFocusHandover(root, {}, () => root.current);
     const name = (
       <bdi data-slot="access-explainer-name" className="font-semibold">
         {person.name}
       </bdi>
     );
-    const what = thing.href ? (
+    const named = thing.href ? (
       <a
         data-slot="access-explainer-thing"
         href={thing.href}
@@ -228,6 +232,17 @@ export const AccessExplainer = forwardRef<HTMLDivElement, AccessExplainerProps>(
       <bdi data-slot="access-explainer-thing" className="font-semibold">
         {thing.name}
       </bdi>
+    );
+
+    const what = thing.kind ? (
+      <>
+        {named}{" "}
+        <span data-slot="access-explainer-kind" className="text-muted-foreground">
+          ({thing.kind})
+        </span>
+      </>
+    ) : (
+      named
     );
 
     const list = (of: readonly AccessStep[], label: string) => (
@@ -242,6 +257,7 @@ export const AccessExplainer = forwardRef<HTMLDivElement, AccessExplainerProps>(
         {of.map((step, at) => {
           const [Icon, tone] = marks[step.effect];
           const decides = step.id === decisive;
+          const source = <bdi data-slot="access-explainer-label">{step.source.label}</bdi>;
           return (
             <li
               key={step.id}
@@ -289,20 +305,23 @@ export const AccessExplainer = forwardRef<HTMLDivElement, AccessExplainerProps>(
                         : words.noEffect}
                     {". "}
                   </span>
-                  {step.source.href ? (
-                    <a
-                      data-slot="access-explainer-link"
-                      href={step.source.href}
-                      className="inline-block min-h-6 rounded-sm underline underline-offset-4 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
-                    >
-                      <bdi>{step.source.label}</bdi>
-                    </a>
-                  ) : (
-                    <bdi data-slot="access-explainer-label">{step.source.label}</bdi>
+                  {words.source(
+                    step.source.kind,
+                    step.source.href ? (
+                      <a
+                        data-slot="access-explainer-link"
+                        href={step.source.href}
+                        className="inline-block min-h-6 rounded-sm underline underline-offset-4 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
+                      >
+                        {source}
+                      </a>
+                    ) : (
+                      source
+                    ),
                   )}
                   {step.until !== undefined && (
                     <span data-slot="access-explainer-until" suppressHydrationWarning>
-                      {`, ${words.until(dayOf(step.until, locale, timeZone))}`}
+                      {`, ${accessDay(step.until, { locale, timeZone, today }, words)}`}
                     </span>
                   )}
                 </p>
@@ -337,7 +356,7 @@ export const AccessExplainer = forwardRef<HTMLDivElement, AccessExplainerProps>(
           <div data-slot="access-explainer-head" className="flex min-w-0 items-start gap-3">
             <Avatar size="sm" aria-hidden="true">
               {person.src && <AvatarImage src={person.src} alt="" />}
-              <AvatarFallback>{initials(person.name)}</AvatarFallback>
+              <AvatarFallback>{initialsOf(person.name)}</AvatarFallback>
             </Avatar>
             <h3 data-slot="access-explainer-sentence" className="min-w-0 flex-1 text-balance">
               {words[result](name, right, what)}
@@ -382,7 +401,7 @@ export const AccessExplainer = forwardRef<HTMLDivElement, AccessExplainerProps>(
               )}
               {action.error !== null && (
                 <span data-slot="access-explainer-failed" role="alert" className="text-destructive">
-                  {(action.error as Error).message || words.askFailed}
+                  {refusalText(action.error, words.askFailed)}
                 </span>
               )}
             </div>

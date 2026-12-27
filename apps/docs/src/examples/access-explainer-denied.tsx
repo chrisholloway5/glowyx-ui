@@ -29,7 +29,7 @@ export default function AccessExplainerDenied() {
         },
         {
           id: "own",
-          text: "Nobody gave Mara a right of her own",
+          text: "Nobody gave Mara a right directly",
           source: { kind: "own", label: "Payroll" },
           effect: "none",
         },

@@ -6,7 +6,7 @@ export default function AccessExplainerAsk() {
   return (
     <AccessExplainer
       person={{ id: "sam", name: "Sam Ortiz" }}
-      thing={{ name: "a folder you can't see" }}
+      thing={{ id: "f81", name: "a folder you can't see" }}
       right="open"
       result="denied"
       steps={[
