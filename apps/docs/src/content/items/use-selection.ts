@@ -61,6 +61,11 @@ export function People() {
       text: "Call `toggle(id, { range: event.shiftKey })` in the `onClick` of a button with `aria-pressed`, as the second example does.",
     },
     {
+      id: "labels",
+      title: "Shift on a label",
+      text: "Firefox does nothing for a press with Shift on the text of a label, so there a range needs the box itself. Where the whole row is to be pressed, make it a button that calls `toggle`.",
+    },
+    {
       id: "data-table",
       title: "Data Table has its own",
       text: "It chooses rows by itself, also with Shift. This hook is for galleries, mail lists and grids of files that you build.",
