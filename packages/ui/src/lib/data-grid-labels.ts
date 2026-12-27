@@ -11,7 +11,10 @@ export interface DataGridLabels
   fixed: string;
   /** Said aloud after Delete: "12 cells emptied, 2 can't be changed". `skipped` is missing when there are none. */
   emptied: (count: string, skipped: string | undefined) => string;
-  /** Stands at a value that couldn't be read, such as a text among numbers: "This is not a number". */
+  /**
+   * Stands at a value that couldn't be read, such as a text among numbers: "This is not a number". `kind` is
+   * `"number"`, `"date"`, `"link"`, `"choice"`, `"boolean"` or what an editor of yours says.
+   */
   misread: (kind: string) => string;
   /** Stands at a cell while your promise is on its way. Default "Being saved". */
   saving: string;
@@ -31,7 +34,12 @@ export const dataGridLabels: DataGridLabels = {
   fixed: "This cell can't be changed",
   emptied: (count, skipped) =>
     `${some(count, "cell", "cells")} emptied${skipped ? `, ${skipped} can't be changed` : ""}`,
-  misread: (kind) => `This is not a ${kind}`,
+  misread: (kind) =>
+    kind === "choice"
+      ? "This is not one of the choices"
+      : kind === "boolean"
+        ? "This is neither yes nor no"
+        : `This is not a ${kind}`,
   saving: "Being saved",
   refused: (reason) => (reason ? `Not saved. ${reason}` : "Not saved"),
   overwritten: (value) => `It said ${value} in the meantime`,

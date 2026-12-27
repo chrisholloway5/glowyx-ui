@@ -187,11 +187,13 @@ function DataGridRender<Row>(props: DataGridProps<Row>, ref: ForwardedRef<HTMLEl
   // ---- What can be changed.
 
   const isFixed = readOnly || editable === false || !onCellsChange;
-  const { editorOf, canEdit, problemOf } = useGridRights<Row>({
+  const { editorOf, canEdit, problemOf, textOf, parse } = useGridRights<Row>({
     editors: { ...ownEditors, ...editors },
     isFixed,
     editable,
     misread: words.misread,
+    locale,
+    show: write,
   });
 
   // ---- Where the columns stand.
@@ -287,15 +289,26 @@ function DataGridRender<Row>(props: DataGridProps<Row>, ref: ForwardedRef<HTMLEl
     getRowId,
     placeOf,
     goTo: cells.focus,
+    scrollTo: reveal,
     setSpots,
     hush,
     startEdit: writing.start,
     change,
-    problem: (row, column) => {
+    canEdit,
+    problem(row, column, ...asked) {
+      if (asked.length > 0) return problemOf(column, row, asked[0]);
       const mark = store.markOf(getRowId(row), column.id);
       const wrong = problemOf(column, row, heldValue(column, row, mark));
       return wrong ?? (mark?.tone === "error" ? mark.text : undefined);
     },
+    write: (row, column, ...asked) =>
+      textOf(
+        column,
+        asked.length > 0
+          ? asked[0]
+          : heldValue(column, row, store.markOf(getRowId(row), column.id)),
+      ),
+    parse,
     announce: say,
     handleRef,
   });

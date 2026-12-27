@@ -75,7 +75,7 @@ const gridRows: PropDocs<DataGridOwnProps<unknown>> = {
   handleRef: {
     type: "Ref<DataGridHandle<Row>>",
     description:
-      "Gets what can be done from outside: focus, select, edit, change, mark, announce, getState and subscribe.",
+      "Gets what can be done from outside: focus, reveal, select, edit, change, problem, mark, announce, getState and subscribe.",
   },
   loading: {
     type: "boolean",
@@ -147,7 +147,8 @@ export default {
     "virtualized grid",
     "excel",
   ],
-  imports: ["DataGrid", "useDataTable", "applyGridChanges", "DataGridStatus"],
+  imports: ["DataGrid", "useDataTable", "applyGridChanges"],
+  usageImports: [{ from: "react", names: ["useState"] }],
   usage:
     'const columns = [\n  { id: "name", header: "Product", rowHeader: true, edit: "text" },\n  { id: "price", header: "Price", edit: "number", align: "end" as const },\n];\n\nexport function Prices({ products }: { products: { id: string; name: string; price: number }[] }) {\n  const [rows, setRows] = useState(products);\n  const table = useDataTable({\n    rows,\n    columns,\n    getRowId: (product) => product.id,\n    defaultState: { pageSize: "all" },\n  });\n\n  return (\n    <DataGrid\n      table={table}\n      label="Prices"\n      onCellsChange={(changes) =>\n        setRows((last) => applyGridChanges(last, changes, (product) => product.id))\n      }\n    />\n  );\n}',
   clientUsage: true,

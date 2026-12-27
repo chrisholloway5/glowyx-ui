@@ -3,17 +3,22 @@
 import { type Ref, type RefObject, useImperativeHandle, useState } from "react";
 import { flushSync } from "react-dom";
 import type { DataGridHandle, GridPlace, GridRange, GridStore } from "../lib/data-grid-store.js";
+import type { DataColumn } from "../lib/table-model.js";
 import type { GridSpots } from "./data-grid-rows.js";
 import type { CellPosition } from "./use-grid-cells.js";
 import { useStableCallback } from "./use-stable-callback.js";
 
 export interface GridHandleOptions<Row>
-  extends Pick<DataGridHandle<Row>, "change" | "problem" | "announce"> {
+  extends Pick<
+    DataGridHandle<Row>,
+    "change" | "canEdit" | "problem" | "write" | "parse" | "announce"
+  > {
   store: GridStore<Row>;
   scroller: RefObject<HTMLElement | null>;
   getRowId: (row: Row) => string;
   placeOf: (place: GridPlace) => CellPosition | null;
   goTo: (cell: CellPosition) => void;
+  scrollTo: (cell: CellPosition) => void;
   setSpots: (change: (last: GridSpots) => GridSpots) => void;
   /** Whoever marks from outside says so in words of their own. */
   hush: () => void;
@@ -29,6 +34,10 @@ export function useGridHandle<Row>(options: GridHandleOptions<Row>): DataGridHan
     const cell = placeOf(place);
     if (cell) goTo(cell);
     return cell !== null;
+  });
+  const reveal = useStableCallback((place: GridPlace) => {
+    const cell = placeOf(place);
+    if (cell) options.scrollTo(cell);
   });
   const select = useStableCallback((range: GridRange | null) => {
     const [from, to] = [range && placeOf(range.from), range && placeOf(range.to)];
@@ -52,8 +61,17 @@ export function useGridHandle<Row>(options: GridHandleOptions<Row>): DataGridHan
     flushSync(() => goTo(cell));
     return options.startEdit(cell, firstKey);
   });
+  const canEdit = useStableCallback((row: Row, column: DataColumn<Row>) =>
+    options.canEdit(row, column),
+  );
   const problem = useStableCallback((...of: Parameters<typeof options.problem>) =>
     options.problem(...of),
+  );
+  const write = useStableCallback((...of: Parameters<typeof options.write>) =>
+    options.write(...of),
+  );
+  const parse = useStableCallback((text: string, column: DataColumn<Row>) =>
+    options.parse(text, column),
   );
   const { change, announce } = options;
   const [grid] = useState<DataGridHandle<Row>>(() => ({
@@ -62,10 +80,14 @@ export function useGridHandle<Row>(options: GridHandleOptions<Row>): DataGridHan
     mark: store.mark,
     getRowId,
     focus,
+    reveal,
     select,
     edit,
     change,
+    canEdit,
     problem,
+    write,
+    parse,
     announce,
     element: () => scroller.current?.querySelector<HTMLElement>("[role=grid]") ?? null,
   }));

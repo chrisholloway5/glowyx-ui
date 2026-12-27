@@ -762,6 +762,43 @@ describe("DataGrid's handle and features", () => {
     );
     await act(async () => void current?.change([{ id: "oak", column: "price", value: 1 }]));
     expect(current?.problem(oak, price)).toBe("Not saved. Closed.");
+    // Of a value that isn't there yet it tells the same.
+    expect(current?.problem(oak, price, "much")).toBe("This is not a number");
+    expect(current?.problem(oak, price, 3)).toBeUndefined();
+  });
+
+  it("writes a cell as its editor does, and reads such a text again", () => {
+    const { rerender } = render(<Sheet locale="de" />);
+    const [, elm] = products as [Product, Product];
+    const [name, price, , note] = columns;
+    const { current } = grid;
+    if (!current || !name || !price || !note) throw new Error("no grid");
+    expect(current.write(elm, price)).toBe("480,5");
+    expect(current.write(elm, price, 1200.25)).toBe("1200,25");
+    expect(current.write(elm, price, null)).toBe("");
+    expect(current.write(elm, name)).toBe("Elm table");
+    expect(current.parse("1.200,25", price)).toBe(1200.25);
+    expect(current.parse("much", price)).toBe("much");
+    expect(current.parse("1.200,25", note)).toBe("1.200,25");
+    expect([name, price].map((column) => current.canEdit(elm, column))).toEqual([false, true]);
+    rerender(<Sheet locale="de" readOnly />);
+    expect(current.canEdit(elm, price)).toBe(false);
+  });
+
+  it("leaves a cell alone that no longer holds what somebody thinks it does", () => {
+    render(<Sheet />);
+    let answer: unknown;
+    act(() => {
+      answer = grid.current?.change([
+        { id: "oak", column: "stock", value: 7, before: 4 },
+        { id: "elm", column: "stock", value: 7, before: 4 },
+      ]);
+    });
+    expect(answer).toEqual({
+      changes: [{ id: "oak", column: "stock", value: 7, before: 4 }],
+      skipped: 1,
+    });
+    expect([text(0, 2), text(1, 2)]).toEqual(["7", "1"]);
   });
 
   it("says what a feature says of a cell, the worst of several first", () => {

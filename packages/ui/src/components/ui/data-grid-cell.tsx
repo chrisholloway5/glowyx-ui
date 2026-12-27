@@ -2,7 +2,7 @@
 
 import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
-import { type CSSProperties, type HTMLAttributes, memo, type ReactNode } from "react";
+import { type CSSProperties, type HTMLAttributes, memo } from "react";
 import type { GridColumns } from "../../lib/data-grid-columns.js";
 import { cellFrame, cellHeights, cellLines, cellRoom, pinOf } from "../../lib/data-grid-look.js";
 import {
@@ -23,7 +23,7 @@ const toned =
   "data-tone:before:pointer-events-none data-tone:before:absolute data-tone:before:end-0 data-tone:before:top-0 data-tone:before:z-2 data-tone:before:border-s-8 data-tone:before:border-t-8 data-tone:before:border-s-transparent data-tone:before:content-[''] forced-colors:data-tone:before:border-s-[Canvas] data-[tone=error]:before:border-t-destructive data-[tone=info]:before:border-t-info data-[tone=warning]:before:border-t-warning";
 /** Somebody who is there reads all of a text that is cut. */
 const whole =
-  "in-focus:absolute in-focus:inset-x-0 in-focus:top-0 in-focus:z-1 in-focus:flex in-focus:max-h-40 in-focus:min-h-full in-focus:flex-col in-focus:justify-center in-focus:overflow-y-auto in-focus:whitespace-pre-line in-focus:wrap-break-word in-focus:bg-card in-focus:outline-2 in-focus:outline-ring in-focus:-outline-offset-2";
+  "group-focus-within/cell:absolute group-focus-within/cell:inset-x-0 group-focus-within/cell:top-0 group-focus-within/cell:z-1 group-focus-within/cell:flex group-focus-within/cell:max-h-40 group-focus-within/cell:min-h-full group-focus-within/cell:flex-col group-focus-within/cell:justify-center group-focus-within/cell:overflow-y-auto group-focus-within/cell:whitespace-pre-line group-focus-within/cell:wrap-break-word group-focus-within/cell:bg-card group-focus-within/cell:outline-2 group-focus-within/cell:outline-ring group-focus-within/cell:-outline-offset-2";
 /** A finger's drag scrolls. It pulls these to mark more. */
 const Pull = ({
   view,
@@ -179,9 +179,20 @@ export const GridCell = memo(
         {isWide && has(sign.bottom) && has(sign.end) && (
           <>
             <Pull view={view} corner="end" className="-end-3 -bottom-3" />
-            {view.features.map(({ id: feature, corner }) => (
-              <CornerOf key={feature}>{corner}</CornerOf>
-            ))}
+            {view.features.map(
+              ({ id: feature, corner }) =>
+                corner && (
+                  <span
+                    key={feature}
+                    aria-hidden="true"
+                    data-slot="data-grid-corner"
+                    onPointerDown={(event) => view.press("end", event)}
+                    className="contents"
+                  >
+                    {corner}
+                  </span>
+                ),
+            )}
           </>
         )}
       </Tag>
@@ -201,8 +212,6 @@ export const GridCell = memo(
         !readsRow(b.view, b.column) &&
         Object.is(heldValue(a.column, a.row), heldValue(b.column, b.row)))),
 );
-
-const CornerOf = ({ children }: { children?: ReactNode }) => children;
 
 const Editing = ({ editor: Editor, ...props }: GridEditorProps & { editor: GridEditor }) => (
   <Editor {...props} />

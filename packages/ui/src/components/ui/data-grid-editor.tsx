@@ -64,15 +64,26 @@ export function useGridEditor({
   };
 }
 
-interface FieldProps extends GridEditorProps {
+export interface GridFieldEditorProps extends GridEditorProps {
   /** The value as people write it. */
   write: (value: unknown) => string;
   /** What they have written, as a value. */
   read: (text: string) => unknown;
-  inputMode?: "decimal" | undefined;
+  /** Which keys a phone shows. Default: letters. */
+  inputMode?: "decimal" | "numeric" | "email" | "tel" | "url" | undefined;
 }
 
-function Field({ value, firstKey, label, error, column, write, read, ...props }: FieldProps) {
+/** One line to write in, for an editor of your own: say how a value is written and how it is read. */
+export function GridFieldEditor({
+  value,
+  firstKey,
+  label,
+  error,
+  column,
+  write,
+  read,
+  ...props
+}: GridFieldEditorProps) {
   const [began] = useState(() => firstKey ?? write(value));
   const [text, setText] = useState(began);
   const isTyped = firstKey !== undefined;
@@ -112,7 +123,7 @@ const asText = (value: unknown) => String(value ?? "");
 
 /** One line of text. */
 export function GridTextEditor(props: GridEditorProps) {
-  return <Field {...props} write={asText} read={(text) => text} />;
+  return <GridFieldEditor {...props} write={asText} read={(text) => text} />;
 }
 
 /**
@@ -120,21 +131,22 @@ export function GridTextEditor(props: GridEditorProps) {
  * and the grid marks it. An emptied field is `null`.
  */
 export function GridNumberEditor(props: GridEditorProps) {
-  const { locale } = props;
+  const { column, locale } = props;
   return (
-    <Field
+    <GridFieldEditor
       {...props}
       inputMode="decimal"
-      write={(value) =>
-        formatDecimal(asText(value), { locale, useGrouping: false }) || asText(value)
-      }
-      read={(text) => {
-        if (!text.trim()) return null;
-        const plain = parseDecimal(text, locale);
-        return plain === null ? text : Number(plain);
-      }}
+      write={(value) => GridNumberEditor.write(value, column, locale)}
+      read={(text) => GridNumberEditor.parse(text, column, locale)}
     />
   );
 }
+GridNumberEditor.write = (value: unknown, _: unknown, locale?: Intl.LocalesArgument) =>
+  formatDecimal(asText(value), { locale, useGrouping: false }) || asText(value);
+GridNumberEditor.parse = (text: string, _: unknown, locale?: Intl.LocalesArgument) => {
+  if (!text.trim()) return null;
+  const plain = parseDecimal(text, locale);
+  return plain === null ? text : Number(plain);
+};
 GridNumberEditor.misread = (value: unknown) =>
   typeof value === "string" && value.trim() ? "number" : undefined;

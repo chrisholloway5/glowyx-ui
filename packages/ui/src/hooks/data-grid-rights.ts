@@ -2,7 +2,8 @@
 
 import { useCallback } from "react";
 import type { GridEditor } from "../lib/data-grid-store.js";
-import type { DataColumn } from "../lib/table-model.js";
+import { formatDecimal } from "../lib/decimal-text.js";
+import type { DataColumn, DataValue } from "../lib/table-model.js";
 import { useSameMembers } from "./data-grid-rows.js";
 
 /** What a bundler puts in: a copied file must compile without Node's types. */
@@ -32,13 +33,21 @@ export interface GridRightsOptions<Row> {
   editable: boolean | ((row: Row, column: DataColumn<Row>) => boolean);
   /** What stands at a value that is no number, no date and so on. */
   misread: (kind: string) => string;
+  locale: Intl.LocalesArgument | undefined;
+  /** A value as it is shown. */
+  show: (value: DataValue) => string | null;
 }
 
-/** Which editor a column has, whether a cell can be changed and what is wrong with it. No editor means fixed. */
+/**
+ * Which editor a column has and what follows from it: whether a cell can be changed, what is wrong with a value, and
+ * how it becomes a text and is read again. No editor means fixed.
+ */
 export function useGridRights<Row>({
   isFixed,
   editable,
   misread,
+  locale,
+  show,
   ...options
 }: GridRightsOptions<Row>) {
   const editors = useSameMembers(options.editors);
@@ -61,10 +70,27 @@ export function useGridRights<Row>({
   const problemOf = useCallback(
     (column: DataColumn<Row>, row: Row, value: unknown): string | undefined => {
       const own = column.validate?.(value, row);
-      const kind = own ? undefined : editorOf(column)?.misread?.(value);
+      const kind = own ? undefined : editorOf(column)?.misread?.(value, column);
       return own || (kind && misread(kind));
     },
     [editorOf, misread],
   );
-  return { editorOf, canEdit, problemOf };
+  return {
+    editorOf,
+    canEdit,
+    problemOf,
+    /** A value as a text for another program. Its numbers have no separators between the thousands. */
+    textOf(column: DataColumn<Row>, value: unknown): string {
+      const { write } = editorOf(column) ?? {};
+      if (value === null || value === undefined) return "";
+      if (write) return write(value, column, locale);
+      return typeof value === "number"
+        ? formatDecimal(String(value), { locale, useGrouping: false }) || String(value)
+        : (show(value as DataValue) ?? "");
+    },
+    parse: (text: string, column: DataColumn<Row>): unknown => {
+      const { parse } = editorOf(column) ?? {};
+      return parse ? parse(text, column, locale) : text;
+    },
+  };
 }

@@ -54,7 +54,7 @@ export interface GridMark extends GridPlace {
   /** It is being saved. */
   busy?: boolean | undefined;
   /** Shown in place of the row's own value, until the row has it. */
-  value?: unknown;
+  value?: unknown | undefined;
 }
 
 /** From one corner to the one across. */
@@ -93,8 +93,12 @@ export type GridEditor = ComponentType<GridEditorProps<AnyRow>> & {
   always?: boolean | undefined;
   /** What the cell shows while nobody writes in it, for a column without a `cell`. Default: the value as text. */
   draw?(value: unknown, column: DataColumn<AnyRow>, locale?: Intl.LocalesArgument): ReactNode;
+  /** The value as a text that people can write in the cell and take to another program. Default: as it is shown. */
+  write?(value: unknown, column: DataColumn<AnyRow>, locale?: Intl.LocalesArgument): string;
+  /** Reads such a text, also one that was pasted. What can't be read stays the text. Default: the text. */
+  parse?(text: string, column: DataColumn<AnyRow>, locale?: Intl.LocalesArgument): unknown;
   /** Says what a value should have been and isn't, such as `"number"`: it stays as it was typed, and is marked. */
-  misread?(value: unknown): string | undefined;
+  misread?(value: unknown, column: DataColumn<AnyRow>): string | undefined;
 };
 
 /** What a grid is at this moment. A new object when something changed. */
@@ -119,20 +123,28 @@ export interface DataGridHandle<Row> {
   getRowId: (row: Row) => string;
   /** Goes to a cell, also to one that isn't drawn. Returns `false` when there is no such cell. */
   focus: (place: GridPlace) => boolean;
+  /** Scrolls to a cell, and leaves the focus where it is. */
+  reveal: (place: GridPlace) => void;
   /** Marks a rectangle of cells, or nothing. */
   select: (range: GridRange | null) => void;
   /** Begins to write in a cell. Returns `false` when it can't be changed. */
   edit: (place: GridPlace, firstKey?: string) => boolean;
   /**
-   * Asks the app for new values, all in one go. Cells that can't be changed are left out and counted. `by` says who
-   * asks, for features that listen.
+   * Asks the app for new values, all in one go. Cells that can't be changed are left out and counted, and so is one
+   * that no longer holds its `before`. `by` says who asks, for features that listen.
    */
   change: (
-    changes: readonly (GridPlace & { value: unknown })[],
+    changes: readonly (GridPlace & { value: unknown; before?: unknown })[],
     by?: string,
   ) => { changes: readonly GridChange[]; skipped: number };
-  /** What is wrong with a cell: with its value, or why it wasn't saved. */
-  problem: (row: Row, column: DataColumn<Row>) => string | undefined;
+  /** Whether somebody may change a cell. */
+  canEdit: (row: Row, column: DataColumn<Row>) => boolean;
+  /** What is wrong with a cell: with its value, or why it wasn't saved. With a `value`, what would be wrong with that. */
+  problem: (row: Row, column: DataColumn<Row>, value?: unknown) => string | undefined;
+  /** What a cell holds, as a text to copy. With a `value`, that one. */
+  write: (row: Row, column: DataColumn<Row>, value?: unknown) => string;
+  /** The value that a column makes of a text, such as a pasted one. */
+  parse: (text: string, column: DataColumn<Row>) => unknown;
   /** Says something of cells, in place of what the same `source` said before. */
   mark: (source: string, marks: readonly GridMark[]) => void;
   /** Says a sentence to screen readers. */
@@ -162,7 +174,7 @@ export interface GridFeature<Row>
   onChange?(changes: readonly GridChange[], by: string, saved: Promise<unknown> | undefined): void;
   /** Attributes of the `table`, such as what listens to a paste. */
   gridProps?: HTMLAttributes<HTMLTableElement> | undefined;
-  /** Stands in the last cell of the range, such as a handle that fills. */
+  /** Stands in the last cell of the range, for the pointer alone. Dragged, it makes the range larger. */
   corner?: ReactNode | undefined;
   /** Stands beside the grid, such as a dialog. */
   aside?: ReactNode | undefined;
@@ -288,6 +300,11 @@ export function createGridStore<Row>() {
     },
   };
 }
+
+/** Whether two values are the same to a person: a list that came back from a server is another object. */
+export const isSameValue = (a: unknown, b: unknown): boolean =>
+  Object.is(a, b) ||
+  (typeof a === "object" && typeof b === "object" && JSON.stringify(a) === JSON.stringify(b));
 
 /** What a cell holds: what is being saved, or what its row has. */
 export function heldValue<Row>(

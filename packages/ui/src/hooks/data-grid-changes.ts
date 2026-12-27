@@ -7,6 +7,7 @@ import {
   type GridFeature,
   type GridMark,
   heldValue,
+  isSameValue,
 } from "../lib/data-grid-store.js";
 import { type DataColumn, leafColumns } from "../lib/table-model.js";
 import type { DataTableModel } from "./use-data-table.js";
@@ -69,7 +70,8 @@ export function useGridChanges<Row>(options: GridChangesOptions<Row>) {
     );
     const changes: GridChange[] = [];
     let skipped = 0;
-    for (const { id, column: name, value } of wanted) {
+    for (const each of wanted) {
+      const { id, column: name, value } = each;
       const row = rows.get(id);
       const column = columns.get(name);
       if (!onCellsChange || row === undefined || !column || !canEdit(row, column)) {
@@ -77,7 +79,11 @@ export function useGridChanges<Row>(options: GridChangesOptions<Row>) {
         continue;
       }
       const before = heldValue(column, row, markOf(id, name));
-      if (!Object.is(before, value)) changes.push({ id, column: name, value, before });
+      if ("before" in each && !isSameValue(each.before, before)) {
+        skipped += 1;
+        continue;
+      }
+      if (!isSameValue(before, value)) changes.push({ id, column: name, value, before });
     }
     if (!onCellsChange || changes.length === 0) return { changes, skipped };
 

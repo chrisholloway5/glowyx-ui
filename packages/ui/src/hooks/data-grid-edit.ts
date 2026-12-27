@@ -9,6 +9,7 @@ import {
   type GridPlace,
   type GridStore,
   heldValue,
+  isSameValue,
 } from "../lib/data-grid-store.js";
 import type { DataColumn } from "../lib/table-model.js";
 import type { CellPosition, CellRange } from "./use-grid-cells.js";
@@ -109,10 +110,10 @@ export function useGridEdit<Row>(options: GridEditOptions<Row>) {
     const row = rows[cell?.row ?? -1] as Row;
     const now = column && heldValue(column, row, store.markOf(place.id, place.column));
     if (isField) store.set({ edit: null });
-    if (!Object.is(now, value)) {
+    if (!isSameValue(now, value)) {
       options.change([{ ...place, value }]);
       // Somebody else had written there meanwhile. The one who typed last wins, and hears of it.
-      if (isField && !Object.is(edit.before, now)) say(words.overwritten(options.write(now)));
+      if (isField && !isSameValue(edit.before, now)) say(words.overwritten(options.write(now)));
     }
     if (cell && move !== "stay") goOn(cell, move);
   });

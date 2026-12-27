@@ -14,7 +14,7 @@ export const cellLines = {
 };
 /** The frame of the cell somebody is on: strong while the focus is there, and a thin trace of it after. */
 export const cellFrame =
-  "outline-ring -outline-offset-1 data-active:outline-1 focus:-outline-offset-2 focus:outline-2 forced-colors:outline-[Highlight]";
+  "outline-ring -outline-offset-1 data-active:outline-1 focus-within:-outline-offset-2 focus-within:outline-2 forced-colors:outline-[Highlight]";
 /** The numbers of the rows. */
 export const numberCell =
   "sticky start-0 select-none bg-muted p-0 text-center font-normal text-muted-foreground tabular-nums";
