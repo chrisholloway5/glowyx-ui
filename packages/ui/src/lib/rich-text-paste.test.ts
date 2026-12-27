@@ -1,3 +1,4 @@
+import { $getSelection, $isRangeSelection } from "lexical";
 import { describe, expect, it } from "vitest";
 import { after } from "../../test/rich-text.js";
 import { richTextFeatures } from "../components/ui/rich-text-editor.js";
@@ -42,6 +43,18 @@ describe("what is pasted", () => {
 
   it("takes the place of what is selected", () => {
     expect(pasted("<p>a |bench|</p>", "", "stool")).toBe("<p>a stool</p>");
+  });
+
+  it("has the marks of the caret when it is letters alone", () => {
+    const $give = (plain: string) => {
+      const selection = $getSelection();
+      if ($isRangeSelection(selection)) selection.toggleFormat("bold");
+      $paste("", plain, options);
+    };
+    expect(after("<p>a|</p>", () => $give("b\nc"))).toBe("<p>a<strong>b<br>c</strong></p>");
+    expect(after("<p>a|</p>", () => $give("b\n\nc\td\n"))).toBe(
+      "<p>a<strong>b</strong></p><p><strong>c d</strong></p>",
+    );
   });
 
   it("keeps the words of a link, and links an address", () => {

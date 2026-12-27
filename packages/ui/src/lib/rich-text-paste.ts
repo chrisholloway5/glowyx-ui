@@ -72,23 +72,25 @@ export function $paste(html: string, text: string, options: ReadOptions): boolea
   return true;
 }
 
-/** An empty line stands between two paragraphs. */
+/** An empty line stands between two paragraphs. The letters have the marks of those at the caret. */
 function $pasteText(text: string): void {
-  const lines = text.replace(/\r\n?/g, "\n").replace(/(?<!\n)\n+$/, "");
   const selection = $getSelection();
-  if ($isRangeSelection(selection) && !lines.includes("\n\n")) {
-    selection.insertRawText(lines);
-    return;
-  }
+  const format = $isRangeSelection(selection) ? selection.format : 0;
+  const parts = text
+    .replace(/\r\n?/g, "\n")
+    .replace(/(?<!\n)\n+$/, "")
+    .split(/\n{2,}/);
+  const lines = parts.map((part) =>
+    part
+      .split("\n")
+      .flatMap((line, i) => [
+        ...(i > 0 ? [$createLineBreakNode()] : []),
+        ...(line ? [$createTextNode(line).setFormat(format)] : []),
+      ]),
+  );
+  const [first = [], ...rest] = lines;
   $insertNodes(
-    lines.split(/\n{2,}/).map((part) => {
-      const block = $createParagraphNode();
-      for (const [i, line] of part.split("\n").entries()) {
-        if (i > 0) block.append($createLineBreakNode());
-        if (line) block.append($createTextNode(line));
-      }
-      return block;
-    }),
+    rest.length > 0 ? lines.map((line) => $createParagraphNode().append(...line)) : first,
   );
 }
 

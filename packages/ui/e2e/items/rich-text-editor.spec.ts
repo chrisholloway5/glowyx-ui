@@ -238,6 +238,14 @@ test("pastes what is allowed, and links what is selected", everywhere, async ({ 
   expect(await page.title()).not.toBe("1");
 });
 
+test("letters that are pasted over bold ones are bold", everywhere, async ({ page }) => {
+  await open(page, "Misspelt");
+  await putCaret(page, "teh", 4);
+  for (let i = 0; i < 3; i += 1) await page.keyboard.press("Shift+ArrowRight");
+  await paste(page, { "text/plain": "the" });
+  await expect(value(page)).toHaveText("<p>Dig <strong>the</strong> roots</p>");
+});
+
 test("copies and pastes itself", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await open(page, "List");
