@@ -65,7 +65,7 @@ export default {
   imports: ["TwoPersonRelease"],
   clientUsage: true,
   usage:
-    'export function Change({ change, release }: { change: ReleaseChange; release: () => Promise<void> }) {\n  return <TwoPersonRelease change={change} self="ben" onRelease={release} />;\n}',
+    'const change = {\n  id: "price",\n  title: "Raise the price",\n  maker: { id: "mara", name: "Mara" },\n  at: "2026-05-02T09:00:00Z",\n  fields: [{ name: "price", label: "Price", before: "12", after: "14" }],\n};\n\nexport function Change() {\n  return <TwoPersonRelease change={change} self="ben" onRelease={(note) => console.log(note)} />;\n}',
   examples: [
     "two-person-release-basic",
     "two-person-release-own-change",

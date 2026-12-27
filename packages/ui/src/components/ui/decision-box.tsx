@@ -28,7 +28,7 @@ export type Decision = "yes" | "no" | "back";
 /** What goes with it. */
 export interface DecisionAnswer {
   /** The id of the ready reason that was chosen. */
-  reason?: string;
+  reason?: string | undefined;
   /** What was written, `""` for nothing. */
   note: string;
 }

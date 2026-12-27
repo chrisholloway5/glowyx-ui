@@ -57,7 +57,6 @@ export default {
     "draft value",
   ],
   imports: ["PendingValue"],
-  clientUsage: true,
   usage:
     'export function Fee() {\n  return <PendingValue value="1,200" pending="1,350" by="Ben" />;\n}',
   examples: ["pending-value-basic", "pending-value-in-a-table", "pending-value-cancel"],

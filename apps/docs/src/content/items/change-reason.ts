@@ -64,7 +64,7 @@ export default {
   imports: ["askReason", "ChangeReasonDialog"],
   clientUsage: true,
   usage:
-    'export async function save(before: string, after: string) {\n  const reason = await askReason({ changes: [{ label: "Price", before, after }] });\n  return reason;\n}',
+    'const changes = [{ label: "Price", before: "12", after: "14" }];\n\nexport function Price() {\n  return (\n    <>\n      <ChangeReasonDialog changes={changes}>\n        <button type="button">Change price</button>\n      </ChangeReasonDialog>\n      <button type="button" onClick={() => askReason({ changes })}>\n        Ask in one line\n      </button>\n    </>\n  );\n}',
   examples: ["change-reason-basic", "change-reason-own-words", "change-reason-in-place"],
   exampleTitles: {
     "change-reason-own-words": "In one's own words, with the last reason",

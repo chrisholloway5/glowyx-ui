@@ -71,7 +71,7 @@ export default {
   imports: ["ApprovalActions", "ApprovalChain"],
   clientUsage: true,
   usage:
-    'export function Order({ steps }: { steps: ApprovalStep[] }) {\n  return <ApprovalChain steps={steps} self="ben" onDecide={(decision, { note }) => console.log(decision, note)} />;\n}',
+    'const steps = [\n  {\n    id: "lead",\n    need: "one" as const,\n    people: [{ id: "ben", name: "Ben", state: "waiting" as const }],\n  },\n];\n\nexport function Order() {\n  return (\n    <>\n      <ApprovalChain steps={steps} self="ben" onDecide={(decision) => console.log(decision)} />\n      <ApprovalActions steps={steps} self="ben" onDecide={(decision) => console.log(decision)} />\n    </>\n  );\n}',
   examples: [
     "approval-chain-basic",
     "approval-chain-yours",

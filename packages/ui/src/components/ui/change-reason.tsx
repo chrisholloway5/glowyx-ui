@@ -79,7 +79,7 @@ export const changeReasonLabels: ChangeReasonLabels = {
 
 /** What was said. `reason` is the id of a ready one. */
 export interface ChangeReason {
-  reason?: string;
+  reason?: string | undefined;
   text: string;
 }
 
