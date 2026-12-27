@@ -14,6 +14,7 @@ import {
 } from "glowyx-ui";
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
+import { formAction } from "./form-action.ts";
 
 const fruits = [
   { value: "apple", label: "Apple" },
@@ -71,7 +72,7 @@ function App() {
       <Fruit label="Invalid" trigger={{ "aria-invalid": true }} />
       <Fruit label="Disabled" disabled />
       <Fruit label="Chosen" defaultValue="apple" />
-      <form action={async () => {}} aria-label="Order">
+      <form {...formAction(() => {})} aria-label="Order">
         <Fruit label="In a form" name="fruit" defaultValue="apple" />
       </form>
       <form>
