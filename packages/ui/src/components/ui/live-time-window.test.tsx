@@ -306,7 +306,7 @@ describe("LiveTimeWindow", () => {
 
   it("merges className last and forwards ref", () => {
     const ref = createRef<never>();
-    const { container } = render(<Sample ref={ref} className="opacity-50" />);
+    const { container } = render(<LiveTimeWindow ref={ref} className="opacity-50" />);
     expect(ref.current).toBe(container.firstElementChild);
     expect(container.firstElementChild).toHaveClass("opacity-50");
   });
