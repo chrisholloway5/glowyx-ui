@@ -2,9 +2,11 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { releases } from "../../../apps/docs/src/content/changelog.ts";
 import { changelogMarkdown } from "../../../apps/docs/src/content/changelog-text.ts";
+import { functionsOf, isHelper } from "../../../apps/docs/src/content/helpers.ts";
 import type { Item, PageItem } from "../../../apps/docs/src/content/item.ts";
 import { hasPage, isDrawn, itemHref, kinds } from "../../../apps/docs/src/content/kinds.ts";
 import {
+  helpersMarkdown,
   iconCategoryMarkdown,
   iconsMarkdown,
   listMarkdown,
@@ -22,6 +24,7 @@ import { ENTRIES, repo } from "../../items/load.ts";
 import { variableGroups, variableRows } from "../../items/variables.ts";
 import { iconFacts } from "../icons.ts";
 import { lastChanges } from "../last-changes.ts";
+import { helperRows } from "../pages/helpers.ts";
 import type { AssetWriter } from "../pages/types.ts";
 
 /** The image of a link to any page without one of its own. `node scripts/docs/share.ts --site` draws it. */
@@ -111,6 +114,7 @@ function ownMarkdown(page: SitePage, items: readonly Item[]): string | undefined
   if (page.path === "/docs/icons/") return iconsMarkdown(page);
   if (page.path.startsWith("/docs/icons/"))
     return iconCategoryMarkdown(page, drawingsAt(page.path));
+  if (page.path === "/docs/helpers/") return helpersMarkdown(page, helperRows(items));
   if (page.path === "/docs/variables/")
     return variablesMarkdown(page, variableRows(items), variableGroups);
   return listMarkdown(page, listedOn(page, items.filter(hasPage)));
@@ -136,6 +140,7 @@ export const textFiles: AssetWriter = async (all, only) => {
   const counted: Readonly<Record<string, number>> = {
     "/docs/icons/": counts.drawings,
     "/docs/variables/": counts.variables,
+    "/docs/helpers/": all.filter(isHelper).flatMap(functionsOf).length,
   };
   const count = (path: string) =>
     counted[path] ?? (listedOn({ path: path as `/${string}/` }, pieces).length || undefined);

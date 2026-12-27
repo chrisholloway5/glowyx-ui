@@ -15,6 +15,7 @@ import {
   npmSnippet,
   rulesSnippet,
 } from "../site/fonts/install.ts";
+import type { HelperRow } from "../site/helpers/rows.ts";
 import { CHANGELOG } from "./changelog.ts";
 import { copiedFrom } from "./copied.ts";
 import type {
@@ -555,6 +556,32 @@ export function iconCategoryMarkdown(
     description,
     list([`Page: ${SITE_URL}${path}`, `How to import one: ${twinUrl(ICONS)}`]),
     list(drawings.map(({ id, tags }) => `${pascal(id)}Icon: ${tags.join(", ")}`)),
+  ]);
+}
+
+/** The page of helper functions as Markdown: each file with its names, and its source, which says the rest. */
+export function helpersMarkdown(
+  { title, description, path }: SitePage,
+  rows: readonly HelperRow[],
+): string {
+  const [first] = rows;
+  return textOf([
+    `# ${title}`,
+    description,
+    list([`Page: ${SITE_URL}${path}`, `Setup: ${twinUrl("/docs/getting-started/")}`]),
+    ...(first
+      ? [
+          "Import them from the package, or copy the file by its name in the registry:",
+          fence("ts", `import { ${first.functions[0]} } from "glowyx-ui";`),
+          fence("bash", `npx shadcn@latest add ${REGISTRY_URL}/${first.id}.json`),
+        ]
+      : []),
+    list(
+      rows.map(({ id, title, description, functions, source }) => {
+        const missing = isNew(id) ? " Not in the version on npm yet." : "";
+        return `[${title}](${sourceUrl(source)}) (${code(id)}): ${description} ${functions.map(code).join(", ")}.${missing}`;
+      }),
+    ),
   ]);
 }
 
