@@ -65,7 +65,7 @@ export default {
     {
       id: "who",
       title: "Who leads",
-      text: "Whichever box somebody scrolls, with a wheel, a finger, the keys or its scrollbar. The others are there in the same frame, also when their CSS makes them glide. A box that shows all it has neither leads nor follows.",
+      text: "Whichever box somebody scrolls, with a wheel, a finger, the keys or its scrollbar. The others are there in the same frame, also when their CSS makes them glide. A box that shows all it has neither leads nor follows, and one whose content gets longer or shorter doesn't take the lead by that.",
     },
     {
       id: "boxes",

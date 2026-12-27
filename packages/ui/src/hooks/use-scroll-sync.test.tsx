@@ -157,6 +157,16 @@ describe("useScrollSync", () => {
     expect(first.element.scrollTop).toBe(1000);
   });
 
+  it("leaves the others at their start while Safari pulls one beyond its own", () => {
+    const first = makePane({ height: 1500, view: 500 });
+    const second = makePane({ height: 1500, view: 500 });
+    mount([first, second]);
+    scroll(first, 100);
+    expect(second.element.scrollTop).toBe(100);
+    scroll(first, -60);
+    expect(second.element.scrollTop).toBe(0);
+  });
+
   it("an area with nothing to scroll neither leads nor follows", () => {
     const first = makePane({ height: 1000, view: 500 });
     const still = makePane({ height: 500, view: 500 });
@@ -197,6 +207,28 @@ describe("useScrollSync", () => {
 
     view.again({});
     expect(second.element.scrollTop).toBe(1500);
+  });
+
+  it("lets one lead that has grown since, at the second scrolling at the latest", () => {
+    const first = makePane({ height: 1000, view: 500 });
+    const second = makePane({ height: 2000, view: 500 });
+    const view = mount([first, second]);
+    scroll(first, 250);
+    Object.defineProperty(second.element, "scrollHeight", { value: 2500 });
+    // Perhaps the browser has moved it, and perhaps a person.
+    scroll(second, 800);
+    expect([first.element.scrollTop, second.element.scrollTop]).toEqual([250, 800]);
+    scroll(second, 1000);
+    expect(first.element.scrollTop).toBe(250);
+    scroll(second, 2000);
+    expect(first.element.scrollTop).toBe(500);
+
+    scroll(first, 250);
+    view.again({ enabled: false });
+    Object.defineProperty(second.element, "scrollHeight", { value: 1500 });
+    scroll(second, 0);
+    view.again();
+    expect(first.element.scrollTop).toBe(0);
   });
 
   it("takes the one that was scrolled last when they are brought together", () => {

@@ -46,6 +46,35 @@ test("the others follow, and none leads back", { tag: "@engines" }, async ({ pag
   }
 });
 
+test("content that changes in a follower doesn't make it the leader", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page);
+  await page
+    .getByTestId("short")
+    .evaluate((box) => box.scrollTo({ top: 250, left: 200, behavior: "instant" }));
+  const all = Array(3).fill([50, 50]);
+  await expect.poll(() => shares(page)).toEqual(all);
+  // Shorter than where it stands: the browser takes it back to its end, and tells of a scroll.
+  const long = page.getByTestId("long");
+  await long.locator("div").evaluate((content) => {
+    content.style.height = "900px";
+  });
+  await page.waitForTimeout(150);
+  expect(await shares(page)).toEqual(all);
+  // Longer above what is seen: some browsers hold that in its place, with a scroll as well.
+  await long.evaluate((box) => {
+    const picture = document.createElement("p");
+    picture.style.cssText = "height: 400px; margin: 0";
+    box.prepend(picture);
+  });
+  await page.waitForTimeout(150);
+  expect((await shares(page))[0]).toEqual([50, 50]);
+  // Somebody who scrolls it now leads all the same.
+  await long.evaluate((box) => box.scrollTo({ top: 0, left: 0, behavior: "instant" }));
+  await expect.poll(() => shares(page)).toEqual(Array(3).fill([0, 0]));
+});
+
 test("a wheel leads from whichever box it turns over", async ({ page }) => {
   await open(page);
   for (const id of ["short", "rtl", "short"]) {
