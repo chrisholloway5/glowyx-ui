@@ -2,6 +2,8 @@
 
 import { cn } from "cn";
 import { type FocusEvent, type KeyboardEvent, useCallback, useRef, useState } from "react";
+import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
+import { keepInside } from "../../lib/data-grid-look.js";
 import type { GridEditorProps } from "../../lib/data-grid-store.js";
 import { formatDecimal, parseDecimal } from "../../lib/decimal-text.js";
 
@@ -96,11 +98,20 @@ export function GridFieldEditor({
     read: () => (!isTyped && text === began ? value : read(text)),
     arrows: isTyped,
   });
+  const input = useRef<HTMLInputElement | null>(null);
   // The browsers don't agree on where the caret is in a field that has the focus from the start.
   const toEnd = useCallback((field: HTMLInputElement | null) => {
-    field?.focus();
-    field?.setSelectionRange(field.value.length, field.value.length);
+    input.current = field;
+    if (!field) return;
+    // First, or the browser would scroll to where it was.
+    keepInside(field);
+    field.focus();
+    field.setSelectionRange(field.value.length, field.value.length);
   }, []);
+  // It grows with the text.
+  useIsomorphicLayoutEffect(() => {
+    if (input.current) keepInside(input.current);
+  }, [text]);
   return (
     <input
       ref={toEnd}
@@ -115,7 +126,7 @@ export function GridFieldEditor({
       {...keys}
       className={cn(
         // Over the cells beside it while the text is longer than the cell.
-        "field-sizing-content absolute inset-y-0 start-0 z-10 h-full min-w-full max-w-sm cursor-text select-text bg-background px-2 text-base text-foreground outline-2 outline-ring -outline-offset-2 md:text-sm",
+        "field-sizing-content absolute inset-y-0 start-0 z-5 h-full min-w-full max-w-sm cursor-text select-text bg-background px-2 text-base text-foreground outline-2 outline-ring -outline-offset-2 md:text-sm",
         column.align === "end" && "text-end tabular-nums",
         column.align === "center" && "text-center",
       )}

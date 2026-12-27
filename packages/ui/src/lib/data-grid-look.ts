@@ -40,3 +40,30 @@ export function pinOf({ starts, pins }: GridColumns, at: number) {
   const after = (starts[count] ?? 0) - (starts[at + 1] ?? 0);
   return { side: "end", line, style: { insetInlineEnd: rem(after) } };
 }
+
+/** How far a remark stands from its cell, in px. */
+const GAP = 4;
+
+/**
+ * Moves what hangs out of a cell back into the box that the rows scroll in, or people would write and read past its
+ * edge. With `isBelow` it goes above the cell where it has no room below it.
+ */
+export function keepInside(element: HTMLElement, isBelow = false) {
+  const box = element.closest("[data-slot=data-grid-scroller]");
+  const cell = element.closest("[data-grid-cell]");
+  if (!box || !cell) return;
+  Object.assign(element.style, { translate: "", maxWidth: "" });
+  const edge = box.getBoundingClientRect();
+  const left = edge.left + box.clientLeft;
+  const right = left + box.clientWidth;
+  if (element.offsetWidth > box.clientWidth) element.style.maxWidth = `${box.clientWidth}px`;
+  const own = element.getBoundingClientRect();
+  // It isn't shown now.
+  if (own.width === 0) return;
+  const x = own.right > right ? right - own.right : Math.max(0, left - own.left);
+  const { top } = cell.getBoundingClientRect();
+  const head = box.querySelector("thead")?.getBoundingClientRect().bottom ?? edge.top;
+  const isCut = isBelow && own.bottom > edge.bottom && top - GAP - own.height > head;
+  const y = isCut ? top - GAP - own.bottom : 0;
+  if (x || y) element.style.translate = `${x}px ${y}px`;
+}

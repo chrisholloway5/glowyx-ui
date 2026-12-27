@@ -225,6 +225,33 @@ test(
   },
 );
 
+test("keeps what is said of a cell inside the box, above it where there is no room below", async ({
+  page,
+}) => {
+  await open(page);
+  const text = "Counted by Mia in the second hall, where the lamps stand";
+  await page.evaluate((text) => {
+    const marks = ["B", "E", "G"].flatMap((column) =>
+      ["2", "8"].map((id) => ({ id, column, text })),
+    );
+    window.grids.Sheet?.mark("test", marks);
+  }, text);
+  // The last ones bring the box along, and then the first column isn't drawn any more.
+  for (const place of ["2:1", "8:1", "2:4", "8:4", "2:6", "8:6"]) {
+    const own = cell(page, "Sheet", place);
+    await own.hover();
+    const note = own.locator("[data-slot=data-grid-note]");
+    await expect(note).toBeVisible();
+    const isSeen = await note.evaluate((note) => {
+      const { left, right, top, bottom } = note.getBoundingClientRect();
+      return [left + 8, right - 8].every((x) =>
+        [top + 8, bottom - 8].every((y) => note.contains(document.elementFromPoint(x, y))),
+      );
+    });
+    expect(isSeen, place).toBe(true);
+  }
+});
+
 test(
   "leaves a text where it is when somebody comes to it, also from right to left",
   everywhere,

@@ -2,6 +2,7 @@
 
 import { cn } from "cn";
 import { type KeyboardEvent, type ReactNode, useCallback, useRef, useState } from "react";
+import { keepInside } from "../../lib/data-grid-look.js";
 import type { GridEditorProps } from "../../lib/data-grid-store.js";
 import { formatDate, parseTypedDate } from "../../lib/date-format.js";
 import { isPlainDate } from "../../lib/date-utils.js";
@@ -15,7 +16,7 @@ const asText = (value: unknown) => String(value ?? "");
 const isEmpty = (value: unknown) => value === null || value === undefined || value === "";
 /** Over the cell while somebody writes in it, as the field for text is. */
 const over =
-  "absolute start-0 top-0 z-10 min-w-full bg-background px-2 text-base text-foreground outline-2 outline-ring -outline-offset-2 md:text-sm";
+  "absolute start-0 top-0 z-5 min-w-full bg-background px-2 text-base text-foreground outline-2 outline-ring -outline-offset-2 md:text-sm";
 
 /** What is written of a day in the field, and read back from it: "12/24/2026". */
 const digits = { year: "numeric", month: "2-digit", day: "2-digit" } as const;
@@ -65,8 +66,10 @@ export function GridLongTextEditor({
     read: () => (text === began ? value : text),
   });
   const toEnd = useCallback((field: HTMLTextAreaElement | null) => {
-    field?.focus();
-    field?.setSelectionRange(field.value.length, field.value.length);
+    if (!field) return;
+    keepInside(field);
+    field.focus();
+    field.setSelectionRange(field.value.length, field.value.length);
   }, []);
   return (
     <textarea
@@ -214,7 +217,11 @@ export function GridSelectEditor({
     ...props,
     read: () => (chosen === began ? value : chosen),
   });
-  const toFocus = useCallback((field: HTMLSelectElement | null) => field?.focus(), []);
+  const toFocus = useCallback((field: HTMLSelectElement | null) => {
+    if (!field) return;
+    keepInside(field);
+    field.focus();
+  }, []);
   const isKnown = options.some((option) => option.value === began);
   return (
     <select

@@ -2,9 +2,16 @@
 
 import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
-import { type CSSProperties, type HTMLAttributes, memo } from "react";
+import { type CSSProperties, type HTMLAttributes, memo, useEffect, useRef } from "react";
 import type { GridColumns } from "../../lib/data-grid-columns.js";
-import { cellFrame, cellHeights, cellLines, cellRoom, pinOf } from "../../lib/data-grid-look.js";
+import {
+  cellFrame,
+  cellHeights,
+  cellLines,
+  cellRoom,
+  keepInside,
+  pinOf,
+} from "../../lib/data-grid-look.js";
 import {
   type CellMark,
   type GridEditor,
@@ -12,6 +19,7 @@ import {
   heldValue,
   sign,
 } from "../../lib/data-grid-store.js";
+import { observeSize } from "../../lib/observe-size.js";
 import type { DataColumn } from "../../lib/table-model.js";
 import { CellContent, contextOf, type GridView, readsRow } from "./data-grid-content.js";
 
@@ -24,6 +32,28 @@ const toned =
 /** Somebody who is there reads all of a text that is cut. */
 const whole =
   "group-focus-within/cell:absolute group-focus-within/cell:inset-x-0 group-focus-within/cell:top-0 group-focus-within/cell:z-1 group-focus-within/cell:flex group-focus-within/cell:max-h-40 group-focus-within/cell:min-h-full group-focus-within/cell:flex-col group-focus-within/cell:justify-center group-focus-within/cell:overflow-y-auto group-focus-within/cell:whitespace-pre-line group-focus-within/cell:wrap-break-word group-focus-within/cell:bg-card group-focus-within/cell:outline-2 group-focus-within/cell:outline-ring group-focus-within/cell:-outline-offset-2 *:[text-align:-webkit-match-parent] *:supports-[text-align:match-parent]:[text-align:match-parent]";
+
+/** What stands at a cell, inside the box that the rows scroll in. */
+function Note({ className, ...props }: HTMLAttributes<HTMLSpanElement>) {
+  const note = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const { current } = note;
+    // Each time it is shown, and when it says something else.
+    return current ? observeSize(current, () => keepInside(current, true)) : undefined;
+  }, []);
+  return (
+    <span
+      ref={note}
+      data-slot="data-grid-note"
+      className={cn(
+        "absolute top-full z-5 mt-1 hidden w-max max-w-64 rounded-md border border-border bg-popover px-2 py-1 text-start font-normal text-popover-foreground text-xs shadow-md group-focus-within/cell:block group-hover/cell:block",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
 /** A finger's drag scrolls. It pulls these to mark more. */
 const Pull = ({
   view,
@@ -164,17 +194,16 @@ export const GridCell = memo(
           </div>
         )}
         {note && (
-          <span
+          <Note
             id={noteId}
-            data-slot="data-grid-note"
             className={cn(
-              "absolute z-1 hidden w-max max-w-64 rounded-md border border-border bg-popover px-2 py-1 text-start font-normal text-popover-foreground text-xs shadow-md group-focus-within/cell:block group-hover/cell:block",
-              has(sign.last) ? "bottom-full mb-1" : "top-full mt-1",
+              // Known beforehand, so that nobody can scroll to where it would have been.
+              has(sign.last) && "top-auto bottom-full mt-0 mb-1",
               x === layout.starts.length - 2 ? "end-0" : "start-0",
             )}
           >
             {note}
-          </span>
+          </Note>
         )}
         {isWide && has(sign.top) && has(sign.start) && (
           <Pull view={view} corner="start" className="-start-3 -top-3" />

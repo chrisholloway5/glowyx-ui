@@ -90,7 +90,8 @@ export const GridHead = memo(function GridHead({
     },
     className: cn(
       "sticky top-0 cursor-default select-none bg-muted p-0 text-start align-middle font-medium text-muted-foreground data-marked:text-foreground forced-colors:data-marked:underline",
-      pin ? "z-5" : "z-4",
+      // Over what hangs out of a cell while the rows scroll.
+      pin ? "z-7" : "z-6",
       cellHeights[size],
       cellLines[lines],
       pin?.line,

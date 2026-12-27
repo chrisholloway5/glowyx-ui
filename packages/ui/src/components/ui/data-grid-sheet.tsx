@@ -299,7 +299,7 @@ export const DataGridSheet = memo(function DataGridSheet({
               aria-hidden="true"
               data-slot="data-grid-number"
               onClick={() => onMark(null, null, false)}
-              className={cn(numberCell, "top-0 z-5", cellHeights[size], cellLines[view.lines])}
+              className={cn(numberCell, "top-0 z-7", cellHeights[size], cellLines[view.lines])}
             />
           )}
           {plan.map((x, i) => {

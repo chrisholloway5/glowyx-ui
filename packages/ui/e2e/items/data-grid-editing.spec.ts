@@ -44,6 +44,52 @@ test("fills in a row with the keyboard alone", everywhere, async ({ page }) => {
   await expect(cell(page, "Few", 1, "note")).toHaveText("One");
 });
 
+for (const dir of ["ltr", "rtl"] as const) {
+  test(`shows all of the field at the edge of the box, ${dir}`, everywhere, async ({ page }) => {
+    await open(page);
+    await page.setViewportSize({ width: 480, height: 700 });
+    await page.evaluate((dir) => {
+      document.documentElement.dir = dir;
+    }, dir);
+    /** How far the field is inside of its box at both sides, and how far the box can be scrolled past the table. */
+    const room = () =>
+      field(page).evaluate((field) => {
+        const box = field.closest("[data-slot=data-grid-scroller]") as HTMLElement;
+        const [own, around] = [field.getBoundingClientRect(), box.getBoundingClientRect()];
+        const table = box.querySelector("table") as HTMLElement;
+        return [
+          own.left - around.left,
+          around.right - own.right,
+          table.offsetWidth - box.scrollWidth,
+        ];
+      });
+    for (const column of ["note", "tags", "site"]) {
+      await cell(page, "Few", 1, "name").click();
+      await cell(page, "Few", 1, column).click();
+      await page.keyboard.press("F2");
+      await page.keyboard.type(" and many more words, one after the other");
+      for (const px of await room()) expect(px, column).toBeGreaterThanOrEqual(0);
+      await page.keyboard.press("Escape");
+    }
+  });
+}
+
+test("goes under the header with a field while the rows are scrolled", async ({ page }) => {
+  await open(page);
+  await cell(page, "Many", 2, "note").click();
+  await page.keyboard.press("F2");
+  await grid(page, "Many")
+    .locator("..")
+    .evaluate((box) => box.scrollTo({ top: 70 }));
+  const head = grid(page, "Many").getByRole("columnheader", { name: "Note" });
+  const isOver = await head.evaluate((head) => {
+    const { left, top, width, height } = head.getBoundingClientRect();
+    return head.contains(document.elementFromPoint(left + width / 2, top + height / 2));
+  });
+  expect(isOver).toBe(true);
+  await expect(field(page)).toBeFocused();
+});
+
 test("chooses by the first letters and not by the last one", everywhere, async ({ page }) => {
   await open(page);
   await cell(page, "Few", 1, "state").click();
