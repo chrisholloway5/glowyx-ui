@@ -328,6 +328,25 @@ describe("docs.yml", () => {
     expect(build).toContain(`NEXT_PUBLIC_LIVE_URL: ${expression("vars.LIVE_URL")}\n`);
   });
 
+  // The page of a piece that npm doesn't have yet is longer. On 27 December 2026 a site passed its limits in the
+  // pull request and was over them after the merge.
+  it("ci.yml builds the site for what npm has, as the deploy does, and looks at it with the same in mind", () => {
+    const [docs = "", browsers = ""] = ["docs", "docs-browser"].map((id) =>
+      jobsOf("ci.yml").get(id),
+    );
+    const ask =
+      'npm view glowyx-ui version exports --json | node scripts/docs/ask-npm.ts | tee -a "$GITHUB_ENV" >> "$GITHUB_OUTPUT"\n';
+    expect(docs).toContain(`- id: npm\n        shell: bash\n        run: ${ask}`);
+    expect(docs.indexOf(ask)).toBeLessThan(docs.indexOf("npm run docs:build"));
+    // The archive of a template is made of the version that npm has.
+    for (const job of [build, docs]) expect(job).toContain("fetch-depth: 0\n");
+    for (const name of ["NPM_VERSION", "NPM_EXPORTS"]) {
+      const output = name.toLowerCase();
+      expect(docs).toContain(`${output}: ${expression(`steps.npm.outputs.${name}`)}\n`);
+      expect(browsers).toContain(`${name}: ${expression(`needs.docs.outputs.${output}`)}\n`);
+    }
+  });
+
   it("deploys nothing that is over its limits", () => {
     const [weighed, sent] = ["scripts/docs/limits.ts", "actions/upload-pages-artifact"];
     expect(build).toContain(weighed);
