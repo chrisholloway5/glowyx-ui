@@ -60,6 +60,8 @@ export function ProofForm({ email, ways, onCheck, children, actions }: ProofForm
     // A plain form: Form sends nothing as long as a field is marked, and after a silence the same word is right.
     <form
       ref={box}
+      // Whatever a browser may send by itself, a password never stands in an address.
+      method="post"
       noValidate
       onSubmit={(event) => {
         event.preventDefault();
