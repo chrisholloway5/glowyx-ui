@@ -78,6 +78,8 @@ export const SHARED: readonly string[] = [
   "apps/docs/src/content/source-file.ts",
   "apps/docs/src/content/theme-css.ts",
   "apps/docs/src/content/types.ts",
+  // The oldest TypeScript, which the package's types are read with, and what packs the package for that.
+  "apps/docs/src/content/typescript.ts",
   "apps/docs/src/content/variants.ts",
   "apps/docs/src/examples/",
   // A browser test draws letters with one of them.
@@ -86,6 +88,7 @@ export const SHARED: readonly string[] = [
   "apps/docs/src/variants/",
   // Vite follows it for each example.
   "apps/docs/tsconfig.json",
+  "scripts/docs/local-package.ts",
 ];
 
 const EXAMPLES = "apps/docs/src/examples/";

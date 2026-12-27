@@ -338,10 +338,14 @@ describe("the jobs that are left out", () => {
     return ends.map((end) => path + end).find(isFile);
   };
 
-  /** Paths that a text names, also piece by piece, as in join("apps", "docs", "src"). */
+  /** Paths that a text names, also piece by piece, as in join("apps", "docs", "src"). A link reads nothing. */
   const named = (text: string) =>
-    Array.from(text.replace(/["'], ["']/g, "/").matchAll(/["'`]([\w./*@-]+)/g), ([, path = ""]) =>
-      path.replace(/^(?:\.\.?\/)+/, "").replace(/\*.*$/, ""),
+    Array.from(
+      text
+        .replace(/\bsourceUrl\("[^"]*"\)/g, "")
+        .replace(/["'], ["']/g, "/")
+        .matchAll(/["'`]([\w./*@-]+)/g),
+      ([, path = ""]) => path.replace(/^(?:\.\.?\/)+/, "").replace(/\*.*$/, ""),
     );
 
   /** A line for each of these files, and of those they import, that names what `isUnseen`. */
