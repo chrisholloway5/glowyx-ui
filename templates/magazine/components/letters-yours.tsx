@@ -1,7 +1,7 @@
 "use client";
 
 import { buttonVariants } from "glowyx-ui";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NewsletterTopics } from "@/components/newsletter-topics/newsletter-topics";
 import type { Letter } from "@/components/newsletter-topics/newsletter-topics-data";
 import { confirm, yours as words } from "@/content/letter-words";
@@ -24,26 +24,48 @@ export function LettersYours({
   };
   useEffect(look, []);
 
+  // A pressed "Try again" is gone while the browser looks anew. The focus goes to what came of it.
+  const box = useRef<HTMLDivElement>(null);
+  const hasPressed = useRef(false);
+  useEffect(() => {
+    if (!hasPressed.current || reader === "looking") return;
+    const target = box.current?.querySelector<HTMLElement>("h2, [role=alert] button");
+    if (target?.tagName === "H2") target.tabIndex = -1;
+    target?.focus();
+  }, [reader]);
+
   if (typeof reader === "object" && reader !== null) {
     return (
-      <NewsletterTopics
-        headingLevel={2}
-        title={words.title}
-        description={words.text}
-        letters={letters}
-        chosen={reader.letters}
-        email={reader.email}
-        privacyHref={privacyHref}
-      />
+      <div ref={box} className="[&_h2]:outline-hidden">
+        <NewsletterTopics
+          headingLevel={2}
+          title={words.title}
+          description={words.text}
+          letters={letters}
+          chosen={reader.letters}
+          email={reader.email}
+          privacyHref={privacyHref}
+        />
+      </div>
     );
   }
   return (
-    <div className="mx-auto min-h-64 max-w-(--breakpoint-xl) px-4 py-12 sm:px-6 lg:px-8">
+    <div
+      ref={box}
+      className="mx-auto min-h-64 max-w-(--breakpoint-xl) px-4 py-12 sm:px-6 lg:px-8 [&_h2]:outline-hidden"
+    >
       {reader === "looking" && <p className="text-lg/7">{confirm.looking}</p>}
       {reader === "failed" && (
         <div role="alert">
           <p className="text-lg/7">{confirm.failed}</p>
-          <button type="button" onClick={look} className={`${buttonVariants({ size: "lg" })} mt-6`}>
+          <button
+            type="button"
+            onClick={() => {
+              hasPressed.current = true;
+              look();
+            }}
+            className={`${buttonVariants({ size: "lg" })} mt-6`}
+          >
             {confirm.retry}
           </button>
         </div>
