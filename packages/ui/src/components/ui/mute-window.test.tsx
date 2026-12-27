@@ -1,11 +1,12 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { createRef } from "react";
+import { createRef, type FormEvent } from "react";
 import { hydrateRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { passTime } from "../../../test/pass-time.js";
 import { DateSettingsProvider } from "../../hooks/use-date-settings.js";
+import type { MuteValue } from "../../lib/mute-window-value.js";
 import { MuteStrip, MuteWindowDialog, type MuteWindowDialogOwnProps } from "./mute-window.js";
 
 const start = new Date("2026-05-04T10:00:00Z").getTime();
@@ -227,6 +228,74 @@ describe("MuteWindow", () => {
     expect(onOpenChange).not.toHaveBeenCalled();
   });
 
+  it("stays until it has muted, whatever is pressed meanwhile, and then closes", async () => {
+    let done = () => {};
+    const onMute = vi.fn(() => new Promise<void>((resolve) => (done = resolve)));
+    const onOpenChange = vi.fn();
+    render(view({ onMute, onOpenChange }));
+    why("x");
+    await press("Mute");
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    await press("Mute");
+    await passTime(1000);
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(onOpenChange).not.toHaveBeenCalled();
+    expect(onMute).toHaveBeenCalledTimes(1);
+    await act(async () => done());
+    await passTime(1000);
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("shows a refusal, keeps what was written, and can be sent or closed after it", async () => {
+    const onMute = vi.fn().mockRejectedValueOnce(new Error("Not on your shift"));
+    onMute.mockRejectedValue("no");
+    render(view({ onMute }));
+    why("Works");
+    await press("Mute");
+    expect(screen.getByRole("alert")).toHaveTextContent("Not on your shift");
+    expect(screen.getByRole("textbox", { name: "Why" })).toHaveValue("Works");
+    await press("Mute");
+    expect(screen.getByRole("alert")).toHaveTextContent("That didn’t work. Try again.");
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+    await passTime(1000);
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("sends its form to itself only, and not to one around it", async () => {
+    const onSubmit = vi.fn((event: FormEvent) => event.preventDefault());
+    const onMute = vi.fn();
+    render(<form onSubmit={onSubmit}>{view({ onMute })}</form>);
+    why("x");
+    await press("Mute");
+    expect(onMute).toHaveBeenCalledTimes(1);
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it("asks for the preview of what the fields hold, and reads the answer out", async () => {
+    const preview = vi.fn().mockResolvedValue({ total: 1400, critical: 2, examples: ["Pump 3"] });
+    render(view({ preview }));
+    await passTime(600);
+    fireEvent.click(screen.getByRole("switch", { name: "Critical ones still ring" }));
+    fireEvent.click(screen.getByRole("radio", { name: "4 h" }));
+    await passTime(600);
+    const [value, signal] = preview.mock.lastCall as [MuteValue, AbortSignal];
+    expect(value).toMatchObject({ from: null, exceptCritical: false });
+    expect(Math.round((value.to - start) / 60_000)).toBe(240);
+    expect(signal.aborted).toBe(false);
+    await passTime(200);
+    const status = [...document.querySelectorAll("[role=status]")].map((one) => one.textContent);
+    expect(status.join()).toContain("1,400 alarms, 2 of them critical");
+    expect(screen.getByRole("listitem")).toHaveTextContent("Pump 3");
+  });
+
+  it("begins with the focus on the length that is chosen", async () => {
+    render(view({ defaultOpen: false, children: <button type="button">Quiet</button> }));
+    await press("Quiet");
+    await passTime(1000);
+    expect(screen.getByRole("radio", { name: "1 h" })).toHaveFocus();
+  });
+
   it("opens from its button, and asks for no preview that nobody gives", async () => {
     render(
       <MuteWindowDialog scope="x" onMute={() => {}}>
@@ -311,6 +380,47 @@ describe("MuteWindow", () => {
     expect(time()).toBe("Quiet until Thu 10:00");
     rerender(strip(start + 240 * 3_600_000));
     expect(time()).toMatch(/^Quiet until 14 May/);
+  });
+
+  it("says from when, until when, and that the end is near, each in its time", async () => {
+    const { container } = render(strip(start + 3_600_000, { from: start + 60_000 }));
+    const root = () => container.querySelector("[data-slot=mute-strip]");
+    const isNow = (state: string, text: string) => {
+      expect(root()).toHaveAttribute("data-state", state);
+      expect(time()).toBe(text);
+    };
+    await act(async () => {});
+    isNow("planned", "Quiet from 10:01");
+    expect(root()).not.toHaveClass("border-warning");
+    await passTime(60_000, 1000);
+    isNow("running", "Quiet until 11:00");
+    await passTime(48 * 60_000, 60_000);
+    isNow("running", "Quiet until 11:00");
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
+    await passTime(60_000, 1000);
+    isNow("soon", "Quiet until 11:00");
+    expect(root()).toHaveClass("border-warning");
+    await passTime(200);
+    expect(screen.getByRole("status")).toHaveTextContent("Ends in 10 min");
+  });
+
+  it("says that the end is near again when it was made longer", async () => {
+    const { rerender } = render(strip(start + 600_000));
+    await passTime(200);
+    expect(screen.getByRole("status")).toHaveTextContent("Ends in 10 min");
+    await passTime(60_000, 1000);
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
+    rerender(strip(start + 1_800_000));
+    await passTime(1000);
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
+    await passTime(1_140_000, 60_000);
+    expect(screen.getByRole("status")).toHaveTextContent("Ends in 10 min");
+  });
+
+  it("has words of its own for a refusal without any", async () => {
+    render(strip(start + 3_600_000, { onEnd: () => Promise.reject("no") }));
+    await press("End");
+    expect(screen.getByRole("alert")).toHaveTextContent("That didn’t work. Try again.");
   });
 
   it("says that the alarms ring again, but not of a window that was over before", async () => {
