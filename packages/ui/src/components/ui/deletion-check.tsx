@@ -42,13 +42,18 @@ export type DeletionWay = "delete" | "move" | "keep";
 
 export interface DeletionReport {
   /** What stands in the way. With any of them there is no Delete. */
-  blockers: readonly { id: string; text: ReactNode; href?: string; until?: string }[];
+  blockers: readonly {
+    id: string;
+    text: ReactNode;
+    href?: string | undefined;
+    until?: string | undefined;
+  }[];
   /** What hangs on the thing, by kind. */
   links: readonly {
     kind: string;
     label: string;
     count: number;
-    examples?: readonly { id: string; title: string; href?: string }[];
+    examples?: readonly { id: string; title: string; href?: string | undefined }[] | undefined;
     ways: readonly DeletionWay[];
   }[];
   /** The first moment it may be deleted, as an ISO date. */
@@ -56,7 +61,7 @@ export interface DeletionReport {
 }
 
 /** What to do with each kind. */
-export type DeletionWays = Record<string, { way: DeletionWay; to?: string }>;
+export type DeletionWays = Record<string, { way: DeletionWay; to?: string | undefined }>;
 
 export interface DeletionCheckLabels {
   /** Default "Delete Nordwind GmbH?". */

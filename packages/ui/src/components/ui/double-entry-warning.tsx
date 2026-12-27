@@ -1,7 +1,15 @@
 "use client";
 
 import { cn } from "cn";
-import { type ForwardedRef, forwardRef, type MouseEvent, useEffect, useRef, useState } from "react";
+import {
+  type ForwardedRef,
+  forwardRef,
+  type MouseEvent,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
@@ -17,7 +25,7 @@ export interface DoubleEntry {
   id: string;
   title: string;
   href?: string | undefined;
-  detail?: React.ReactNode | undefined;
+  detail?: ReactNode | undefined;
   /** What is alike, such as "same phone number". */
   alike: readonly string[];
   /** It surely is the same. */

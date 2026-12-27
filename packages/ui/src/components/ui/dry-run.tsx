@@ -270,10 +270,16 @@ export const DryRun = forwardRef<HTMLElement, DryRunProps>(function DryRun(
     </Button>
   );
 
-  const row = (item: PlannedChange) => {
+  /** In the long list a row stands in a list item already. */
+  const row = (item: PlannedChange, alone?: boolean) => {
     const Icon = icons[item.kind];
     return (
-      <Item key={item.id} href={item.href} data-kind={item.kind}>
+      <Item
+        key={item.id}
+        href={item.href}
+        data-kind={item.kind}
+        render={alone ? <div /> : undefined}
+      >
         <ItemMedia>
           <Icon aria-hidden="true" />
         </ItemMedia>
@@ -360,10 +366,12 @@ export const DryRun = forwardRef<HTMLElement, DryRunProps>(function DryRun(
                   estimate={56}
                   className="h-96"
                 >
-                  {(item) => <ItemList aria-label={say.list}>{row(item)}</ItemList>}
+                  {(item) => row(item, true)}
                 </VirtualList>
               ) : (
-                items.length > 0 && <ItemList aria-label={say.list}>{items.map(row)}</ItemList>
+                items.length > 0 && (
+                  <ItemList aria-label={say.list}>{items.map((item) => row(item))}</ItemList>
+                )
               )}
               {plan.more && onLoadMore && (
                 <Button

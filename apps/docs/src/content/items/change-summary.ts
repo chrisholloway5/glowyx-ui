@@ -80,10 +80,9 @@ export default {
   description: "Lists what will be different before one saves: each field with old and new value.",
   category: "overlays",
   keywords: ["review changes", "confirm changes", "diff", "before and after", "save preview"],
-  imports: ["ChangeSummary", "ChangeSummaryDialog"],
+  imports: ["ChangeSummary"],
   usage:
     'export function PriceChange() {\n  return (\n    <ChangeSummary changes={[{ name: "price", label: "Price", before: "9 €", after: "11 €" }]} />\n  );\n}',
-  clientUsage: true,
   examples: ["change-summary-basic", "change-summary-take-back", "change-summary-in-the-page"],
   exampleTitles: {
     "change-summary-basic": "Before saving",

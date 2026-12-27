@@ -78,7 +78,6 @@ export default {
   imports: ["DoubleEntryWarning"],
   usage:
     'export function NewContact() {\n  return (\n    <DoubleEntryWarning\n      matches={[{ id: "7", title: "Ana Silva", href: "/contacts/7", alike: ["same phone number"] }]}\n    />\n  );\n}',
-  clientUsage: true,
   examples: [
     "double-entry-warning-basic",
     "double-entry-warning-open-the-old",

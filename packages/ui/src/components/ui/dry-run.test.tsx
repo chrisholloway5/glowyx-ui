@@ -51,6 +51,8 @@ describe("DryRun", () => {
     const rows = container.querySelectorAll("[data-slot=item]").length;
     expect(rows).toBeGreaterThan(0);
     expect(rows).toBeLessThan(60);
+    // One list, not a list in each of its items.
+    expect(screen.getAllByRole("list")).toHaveLength(1);
   });
 
   it("opens the guard at the limit and not one below", () => {

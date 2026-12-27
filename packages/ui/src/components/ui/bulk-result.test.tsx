@@ -84,6 +84,15 @@ describe("BulkResult", () => {
     );
   });
 
+  it("tries two groups side by side, and neither twice", async () => {
+    const onRetry = vi.fn(() => new Promise<void>(() => {}));
+    render(view({ onRetry }));
+    await userEvent.click(screen.getByRole("button", { name: "Try these 2 again" }));
+    await userEvent.click(screen.getByRole("button", { name: "Try this one again" }));
+    await userEvent.click(screen.getByRole("button", { name: /Try these 2 again/ }));
+    expect(onRetry).toHaveBeenCalledTimes(2);
+  });
+
   it("makes only the group that is retried wait", () => {
     render(view({ onRetry: () => {}, retrying: ["Locked-0"] }));
     expect(screen.getAllByRole("progressbar")).toHaveLength(1);

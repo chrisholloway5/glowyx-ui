@@ -232,25 +232,26 @@ export const BulkResult = forwardRef<HTMLElement, BulkResultProps>(function Bulk
     announce(say.again(text(Math.max(0, values.done - last.done)), text(values.failed)));
   });
 
-  const [busy, setBusy] = useState<string | null>(null);
+  const [busy, setBusy] = useState<readonly string[]>([]);
   const [failure, setFailure] = useState<{ key: string; message: string } | null>(null);
   /** The place of the group that was pressed: its head, or the next, keeps the focus. */
   const pressed = useRef(0);
-  const working = useRef(false);
+  /** Each group is tried by itself, and never twice at a time. */
+  const working = useRef(new Set<string>());
 
   async function retry(group: Group, place: number) {
-    if (working.current) return;
-    working.current = true;
+    if (working.current.has(group.key)) return;
+    working.current.add(group.key);
     pressed.current = place;
-    setBusy(group.key);
+    setBusy([...working.current]);
     setFailure(null);
     try {
       await onRetry?.(group.records.map(({ id }) => id));
     } catch (error) {
       setFailure({ key: group.key, message: messageOf(error, say.failed) });
     } finally {
-      working.current = false;
-      setBusy(null);
+      working.current.delete(group.key);
+      setBusy([...working.current]);
     }
   }
 
@@ -266,10 +267,11 @@ export const BulkResult = forwardRef<HTMLElement, BulkResultProps>(function Bulk
     { label: say.columns.cause, value: (row) => row.cause },
   ];
 
-  const row = (record: BulkOutcome) => {
+  /** In the long list a row stands in a list item already. */
+  const row = (record: BulkOutcome, alone?: boolean) => {
     const Icon = record.status === "skipped" ? CircleSlashIcon : XCircleIcon;
     return (
-      <Item key={record.id} href={record.href}>
+      <Item key={record.id} href={record.href} render={alone ? <div /> : undefined}>
         <ItemMedia>
           <Icon aria-hidden="true" />
         </ItemMedia>
@@ -329,7 +331,7 @@ export const BulkResult = forwardRef<HTMLElement, BulkResultProps>(function Bulk
             <div data-slot="bulk-result-groups" className="flex min-w-0 flex-col gap-2">
               {groups.map((group, place) => {
                 const ids = group.records.map(({ id }) => id);
-                const waits = busy === group.key || ids.some((id) => retrying.includes(id));
+                const waits = busy.includes(group.key) || ids.some((id) => retrying.includes(id));
                 return (
                   <Collapsible
                     key={group.key}
@@ -381,10 +383,12 @@ export const BulkResult = forwardRef<HTMLElement, BulkResultProps>(function Bulk
                           estimate={48}
                           className="h-80"
                         >
-                          {(record) => <ItemList aria-label={group.cause}>{row(record)}</ItemList>}
+                          {(record) => row(record, true)}
                         </VirtualList>
                       ) : (
-                        <ItemList aria-label={group.cause}>{group.records.map(row)}</ItemList>
+                        <ItemList aria-label={group.cause}>
+                          {group.records.map((record) => row(record))}
+                        </ItemList>
                       )}
                     </CollapsibleContent>
                   </Collapsible>

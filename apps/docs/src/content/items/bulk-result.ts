@@ -102,7 +102,6 @@ export default {
   imports: ["BulkResult"],
   usage:
     'export function ImportResult() {\n  return (\n    <BulkResult\n      outcomes={[{ id: "1", title: "Nora Haddad", status: "done" }]}\n      verb={{ done: "imported", failed: "couldn’t be imported" }}\n    />\n  );\n}',
-  clientUsage: true,
   examples: ["bulk-result-basic", "bulk-result-all-well", "bulk-result-many-causes"],
   exampleTitles: {
     "bulk-result-basic": "Some failed",
