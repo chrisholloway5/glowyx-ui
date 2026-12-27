@@ -171,6 +171,7 @@ If that run is red, nothing new went online, and the site is the one from before
 | `npm view glowyx-ui …` | npm didn't answer. Choose **Re-run failed jobs** in a few minutes. |
 | `npm run docs:build` | The last lines of its log name the page and the link, title or file that is wrong. |
 | `node scripts/docs/limits.ts …` | A page has become too heavy. The table on the run's page says which. |
+| **Put the second address online** | The live templates, fonts and code stand at [an address of their own](addresses.md), and it didn't get the new files. Choose **Re-run failed jobs**. If it fails again, the last line of its log says why: a key that is gone, or a repository that doesn't serve its branch. As long as the whole site is under 850 MB, you can also do without it: delete the variable `LIVE_URL` and run the workflow again, and everything is at one address. |
 | **Check the live site** | GitHub Pages still shows the old site, or a part of it. Look at the site: if it is the new one, all is well. If not, choose **Re-run all jobs**. |
 
 A warning "no picture" on that page holds nothing back: the site shows an empty plate there, and the next run tries again.
