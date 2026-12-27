@@ -26,8 +26,8 @@ test("sends once and keeps the focus on its button", { tag: "@engines" }, async 
   const sent = page.getByRole("button", { name: "Sent" });
   await expect(sent).toBeFocused();
   await expect(page.locator("[data-slot=error-details-result]")).toHaveText("Sent, number 4F2A");
-  expect(await page.evaluate(() => window.sent)).toContain("Error number: 4F2A");
-  expect(await page.evaluate(() => window.sent)).not.toContain("ana@example.com");
+  expect(await page.evaluate(() => window.faultReport)).toContain("Error number: 4F2A");
+  expect(await page.evaluate(() => window.faultReport)).not.toContain("ana@example.com");
 });
 
 test("stays within 320 px with the report open", async ({ page }) => {

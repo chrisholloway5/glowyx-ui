@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 
 declare global {
   interface Window {
-    sent?: string;
+    faultReport?: string;
   }
 }
 
@@ -21,7 +21,7 @@ createRoot(document.getElementById("root") as HTMLElement).render(
     timeZone="UTC"
     onSend={async (report) => {
       await new Promise((done) => setTimeout(done, 50));
-      window.sent = report;
+      window.faultReport = report;
     }}
   />,
 );
