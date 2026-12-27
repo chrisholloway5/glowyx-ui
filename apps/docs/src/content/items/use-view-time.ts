@@ -57,7 +57,7 @@ export default {
     {
       id: "looking",
       title: "What counts as looking",
-      text: "Three things at once: `atLeast` of the element is on screen, the tab is in front, and there was a move, a scroll, a press or a key within `idleAfter`. A long text needs a longer `idleAfter`, for people read without a move. Nobody can tell from a page whether they truly read it.",
+      text: "Three things at once: `atLeast` of the element is on screen, the tab is in front, and there was a move, a scroll, a press or a key within `idleAfter`. A long text needs a longer `idleAfter`, for people read without a move, and for a video `Infinity` is right. A dialog that lies over the element isn't noticed, and nobody can tell from a page whether people truly read it.",
     },
     {
       id: "send",
@@ -67,7 +67,7 @@ export default {
     {
       id: "consent",
       title: "Ask before you count people",
-      text: "In many countries you need consent before you keep how long a person looked at something. Leave the hook out of the page until there is one.",
+      text: "In many countries you need consent before you keep how long a person looked at something. A hook can't be left out on its own, so call it in a small component that draws nothing, and put that on the page once there is one.",
     },
   ],
   signature: "useViewTime(ref: RefObject<Element | null>, options?: UseViewTimeOptions): number",
