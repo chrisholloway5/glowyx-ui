@@ -346,6 +346,21 @@ export interface ChangeSummaryDialogOwnProps extends ChangeSummaryOwnProps {
 export type ChangeSummaryDialogProps = ChangeSummaryDialogOwnProps &
   Omit<PartProps<"div">, keyof ChangeSummaryDialogOwnProps | "children">;
 
+/** Cancel goes with the last change, and Save takes the focus over. Inside the popup, to see it go. */
+function Footer({
+  isShort,
+  save,
+  children,
+}: {
+  isShort: boolean;
+  save: RefObject<HTMLElement | null>;
+  children: ReactNode;
+}) {
+  const root = useRef<HTMLElement>(null);
+  useFocusHandover(root, isShort, () => save.current);
+  return <DialogFooter ref={root}>{children}</DialogFooter>;
+}
+
 /** `ChangeSummary` in a dialog, with Save. */
 export const ChangeSummaryDialog = forwardRef<HTMLDivElement, ChangeSummaryDialogProps>(
   function ChangeSummaryDialog(
@@ -393,7 +408,8 @@ export const ChangeSummaryDialog = forwardRef<HTMLDivElement, ChangeSummaryDialo
           setSaved(null);
           busy.current = false;
         }
-        throw error;
+        // Who refuses without a word still refuses.
+        throw error ?? new Error();
       }
       if (signal.aborted) return;
       busy.current = false;
@@ -417,16 +433,13 @@ export const ChangeSummaryDialog = forwardRef<HTMLDivElement, ChangeSummaryDialo
     }
     const shown = saved ?? changes;
     const none = shown.length === 0;
-    // Cancel goes with the last change.
-    const footer = useRef<HTMLElement>(null);
-    useFocusHandover(footer, none, () => save.current);
 
     return (
       <Dialog
         open={open}
         actionsRef={actions}
         onOpenChange={(next, details) => {
-          if (!next && busy.current) {
+          if (busy.current) {
             details.cancel();
             return;
           }
@@ -464,7 +477,7 @@ export const ChangeSummaryDialog = forwardRef<HTMLDivElement, ChangeSummaryDialo
               </Alert>
             )}
           </DialogBody>
-          <DialogFooter ref={footer}>
+          <Footer isShort={none} save={save}>
             {!none && (
               <DialogClose
                 render={<Button variant="outline" disabled={run.pending} focusableWhenDisabled />}
@@ -483,7 +496,7 @@ export const ChangeSummaryDialog = forwardRef<HTMLDivElement, ChangeSummaryDialo
             >
               {none ? say.close : say.save}
             </Button>
-          </DialogFooter>
+          </Footer>
         </DialogContent>
       </Dialog>
     );

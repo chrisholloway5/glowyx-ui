@@ -1,5 +1,5 @@
 import { Button, ChangeSummaryDialog, type SummaryChange } from "glowyx-ui";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const long = "Pneumonoultramicroscopicsilicovolcanoconiosis";
 const start: SummaryChange[] = [
@@ -18,4 +18,15 @@ export function Review() {
       <Button>Review</Button>
     </ChangeSummaryDialog>
   );
+}
+
+/** Somebody else takes everything back. */
+export function Emptied() {
+  const [changes, setChanges] = useState(start);
+  useEffect(() => {
+    const empty = () => setChanges([]);
+    window.addEventListener("emptied", empty);
+    return () => window.removeEventListener("emptied", empty);
+  }, []);
+  return <ChangeSummaryDialog defaultOpen changes={changes} onSave={() => {}} />;
 }

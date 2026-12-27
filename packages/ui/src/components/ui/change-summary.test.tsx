@@ -59,10 +59,20 @@ describe("ChangeSummary", () => {
 
   it("reads one change with old and new in words", () => {
     render(<ChangeSummary changes={[three[1] as SummaryChange]} />);
-    expect(screen.getByRole("term")).toHaveTextContent("Name");
+    expect(screen.getByRole("term")).toHaveTextContent(/^Name$/);
     expect(screen.getByRole("definition")).toHaveTextContent("Before: emptyNow: Basic");
     expect(screen.queryByRole("button", { name: /Take back/ })).toBeNull();
+    expect(document.querySelector("[data-slot=change-summary-effect]")).toBeNull();
+    expect(document.querySelector("dl")).not.toHaveAttribute("aria-labelledby");
   });
+
+  it.each([null, undefined, false, ""])(
+    "says that %o is empty, and of 0 that it is 0",
+    (before) => {
+      render(<ChangeSummary changes={[{ name: "a", label: "A", before, after: 0 }]} />);
+      expect(screen.getByRole("definition")).toHaveTextContent("Before: emptyNow: 0");
+    },
+  );
 
   it.each([
     ["Price", "Name"],
@@ -113,6 +123,118 @@ describe("ChangeSummary", () => {
     expect(screen.getByRole("dialog")).toBeInTheDocument();
   });
 
+  it.each([undefined, "a text", new Error("")])(
+    "has its own words when %o refuses",
+    async (error) => {
+      render(
+        <ChangeSummaryDialog
+          defaultOpen
+          changes={three}
+          onSave={() => Promise.reject(error)}
+          labels={{ failed: "Nicht gespeichert" }}
+        />,
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Save" }));
+      expect(await screen.findByRole("alert")).toHaveTextContent("Nicht gespeichert");
+    },
+  );
+
+  it("opens by its button, reads its description and closes by Cancel", async () => {
+    const onOpenChange = vi.fn();
+    render(
+      <ChangeSummaryDialog
+        changes={three}
+        onSave={() => {}}
+        onOpenChange={onOpenChange}
+        title="Look again"
+        description="Three things change."
+      >
+        <button type="button">Review</button>
+      </ChangeSummaryDialog>,
+    );
+    expect(screen.queryByRole("dialog")).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Review" }));
+    const dialog = screen.getByRole("dialog", { name: "Look again" });
+    expect(dialog).toHaveAccessibleDescription("Three things change.");
+    expect(onOpenChange).toHaveBeenLastCalledWith(true, expect.anything());
+    await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(onOpenChange).toHaveBeenLastCalledWith(false, expect.anything());
+  });
+
+  it("can't be closed while it saves, and can again once that failed", async () => {
+    let fail = (_: Error) => {};
+    const onOpenChange = vi.fn();
+    render(
+      <ChangeSummaryDialog
+        defaultOpen
+        changes={three}
+        onOpenChange={onOpenChange}
+        onSave={() => new Promise((_, no) => (fail = no))}
+      />,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Save" }));
+    await userEvent.keyboard("{Escape}");
+    expect(onOpenChange).not.toHaveBeenCalled();
+    await act(async () => fail(new Error("x")));
+    await userEvent.keyboard("{Escape}");
+    expect(onOpenChange).toHaveBeenCalledWith(false, expect.anything());
+  });
+
+  it("shows what the page gives again after a refusal and in a new opening", async () => {
+    let answer: () => Promise<void> = () => Promise.reject(new Error("Too late."));
+    const at = (changes: SummaryChange[], open = true) => (
+      <ChangeSummaryDialog
+        open={open}
+        changes={changes}
+        onSave={() => answer()}
+        onOpenChange={() => {}}
+      />
+    );
+    const names = () => screen.getAllByRole("term").map((term) => term.textContent);
+    const { rerender } = render(at(three));
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    await screen.findByRole("alert");
+    rerender(at(three.slice(1)));
+    expect(names()).toEqual(["Name", "Tax"]);
+    expect(screen.queryByRole("button", { name: /Take back/ })).toBeNull();
+    // Closed with the refusal in it, and opened again.
+    rerender(at(three.slice(1), false));
+    rerender(at(three.slice(1)));
+    expect(screen.queryByRole("alert")).toBeNull();
+    answer = () => Promise.resolve();
+    await act(async () => fireEvent.click(screen.getByRole("button", { name: "Save" })));
+    rerender(at([], false));
+    rerender(at(three.slice(0, 1)));
+    expect(names()).toEqual(["Warning: Price"]);
+  });
+
+  it("takes nothing back while it fades", async () => {
+    const onTakeBack = vi.fn();
+    const at = (open: boolean) => (
+      <ChangeSummaryDialog open={open} changes={three} onSave={() => {}} onTakeBack={onTakeBack} />
+    );
+    const { rerender } = render(at(true));
+    const end = fadeForever();
+    rerender(at(false));
+    fireEvent.click(button("Tax"));
+    expect(onTakeBack).not.toHaveBeenCalled();
+    end();
+  });
+
+  it("stays open when the page says no to closing", async () => {
+    render(
+      <ChangeSummaryDialog
+        defaultOpen
+        changes={three}
+        onSave={() => {}}
+        onOpenChange={(_, details) => details.cancel()}
+      />,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+  });
+
   it("forgets the refusal once something of what was refused is taken back", async () => {
     const view = (changes: SummaryChange[]) => (
       <ChangeSummaryDialog
@@ -158,6 +280,7 @@ describe("ChangeSummary", () => {
       />,
     );
     expect(screen.getAllByRole("heading", { level: 4 })).toHaveLength(1);
+    expect(document.querySelector("dl")).toHaveAccessibleName("Address");
     expect(screen.getAllByRole("term").map((term) => term.textContent)).toEqual([
       "Street",
       "City",
@@ -227,8 +350,14 @@ describe("ChangeSummary", () => {
   it("can save in a new opening though the last answer never comes or is a late no", async () => {
     const fails: ((error: Error) => void)[] = [];
     const onSave = vi.fn(() => new Promise<void>((_, no) => fails.push(no)));
+    const onOpenChange = vi.fn();
     const at = (open: boolean) => (
-      <ChangeSummaryDialog open={open} changes={three} onSave={onSave} />
+      <ChangeSummaryDialog
+        open={open}
+        changes={three}
+        onSave={onSave}
+        onOpenChange={onOpenChange}
+      />
     );
     const { rerender } = render(at(true));
     await userEvent.click(await screen.findByRole("button", { name: "Save" }));
@@ -238,8 +367,9 @@ describe("ChangeSummary", () => {
     expect(onSave).toHaveBeenCalledTimes(2);
     await act(async () => fails[0]?.(new Error("Too late.")));
     expect(screen.queryByText("Too late.")).toBeNull();
+    // The second is still being saved, and holds the dialog.
     await userEvent.keyboard("{Escape}");
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(onOpenChange).not.toHaveBeenCalled();
   });
 
   it("lets a late save close nothing that was opened again", async () => {

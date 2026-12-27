@@ -18,6 +18,15 @@ test("the focus stays in the dialog as changes are taken back", { tag: "@engines
   ).toBeFocused();
 });
 
+test("the focus goes to Close when Cancel goes under it", { tag: "@engines" }, async ({ page }) => {
+  await open(page, "Emptied");
+  await page.getByRole("button", { name: "Cancel" }).focus();
+  await page.evaluate(() => window.dispatchEvent(new Event("emptied")));
+  await expect(
+    page.locator("[data-slot=dialog-footer]").getByRole("button", { name: "Close" }),
+  ).toBeFocused();
+});
+
 test.describe("on a phone", () => {
   test.use({ viewport: { width: 320, height: 640 } });
 
