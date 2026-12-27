@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->713 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->151 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->718 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->151 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -10,14 +10,14 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 <!-- sync:contents -->
 
-[Forms and inputs](#forms-and-inputs) (99) ·
+[Forms and inputs](#forms-and-inputs) (100) ·
 [Dates and times](#dates-and-times) (46) ·
-[Data display](#data-display) (79) ·
+[Data display](#data-display) (81) ·
 [Media](#media) (36) ·
 [Navigation](#navigation) (45) ·
 [Layout](#layout) (23) ·
-[Overlays](#overlays) (29) ·
-[Feedback](#feedback) (51) ·
+[Overlays](#overlays) (30) ·
+[Feedback](#feedback) (52) ·
 [Charts](#charts) (76) ·
 [Text effects](#text-effects) (16) ·
 [Background effects](#background-effects) (9) ·
@@ -69,6 +69,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Error Summary](https://glowyx-ui.com/docs/components/error-summary/) | Lists what is wrong with a form after a submit, with a link to each field. |
 | [Expanding Button](https://glowyx-ui.com/docs/components/expanding-button/) | An icon button that opens to show its words when it matters. |
 | [Field](https://glowyx-ui.com/docs/components/field/) | Wires a control to its label, description and error message, and groups controls in a fieldset. |
+| [Field in Use](https://glowyx-ui.com/docs/components/field-in-use/) | Keeps a field for the person who types in it, and shows the others who that is. |
 | [Field Trigger](https://glowyx-ui.com/docs/components/field-trigger/) | The closed look of a select for any popup: a table, a tree, a map or your own list. |
 | [File Upload](https://glowyx-ui.com/docs/components/file-upload/) | Chooses files by button, drop or paste, checks them and shows how each upload goes. |
 | [Filter Bar](https://glowyx-ui.com/docs/components/filter-bar/) | Conditions as chips above a list: add one, change its value, take it away. |
@@ -210,6 +211,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Badge](https://glowyx-ui.com/docs/components/badge/) | A short label for a status, a count or a category. It stays on one line. |
 | [Barcode](https://glowyx-ui.com/docs/components/barcode/) | Draws a barcode for a product, a parcel or a ticket, with its check digit. |
 | [Card](https://glowyx-ui.com/docs/components/card/) | A surface for grouping related content, with header, title, description, action, content and footer parts. |
+| [Changed Since Last Visit](https://glowyx-ui.com/docs/components/changed-since-visit/) | Marks what is new on a page since you last saw it, and leads from change to change. |
 | [Code Block](https://glowyx-ui.com/docs/components/code-block/) | Shows code with colours, line numbers, marked lines and a copy button. |
 | [Command Snippet](https://glowyx-ui.com/docs/components/command-snippet/) | One command to copy, with tabs for the ways to run it. |
 | [Comment](https://glowyx-ui.com/docs/components/comment/) | One comment or a thread of them, with replies, editing and a box to answer. |
@@ -260,6 +262,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Quote Parts](https://glowyx-ui.com/docs/components/quote-parts/) | A customer's words with who said them, where and when, and a mark on sample text. |
 | [Reactions](https://glowyx-ui.com/docs/components/reactions/) | Small reactions with counts below a message, a comment or a post. |
 | [Record Panel](https://glowyx-ui.com/docs/components/record-panel/) | Opens one row of a table beside the list, with the next and the previous one a press away. |
+| [Record Viewers](https://glowyx-ui.com/docs/components/record-viewers/) | Who has this record open now, in which part they are, and who is changing it. |
 | [Refresh Control](https://glowyx-ui.com/docs/components/refresh-control/) | Says how old the figures are, fetches new ones and sets how often that happens. |
 | [Show More](https://glowyx-ui.com/docs/components/show-more/) | Folds a long text or block after some lines and opens it with a button. |
 | [Sortable List](https://glowyx-ui.com/docs/components/sortable-list/) | A list people put in order by dragging, by a menu or with the keyboard. |
@@ -424,6 +427,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Reason for Change](https://glowyx-ui.com/docs/components/change-reason/) | Asks why a value is changed before the change counts, from a list or in words. |
 | [Responsive Dialog](https://glowyx-ui.com/docs/components/responsive-dialog/) | A dialog on wide screens that is a bottom sheet on phones. |
 | [Responsive Popover](https://glowyx-ui.com/docs/components/responsive-popover/) | A popover on wide screens that is a bottom sheet on phones. |
+| [Save Clash](https://glowyx-ui.com/docs/components/save-clash/) | Two people saved one record: take yours, theirs or the old value, field by field. |
 | [Session Timeout](https://glowyx-ui.com/docs/components/session-timeout/) | Warns before somebody is signed out and lets them stay with one press. |
 | [Speed Dial](https://glowyx-ui.com/docs/components/speed-dial/) | A floating button for the main action, or one that opens a few of them. |
 | [Tooltip](https://glowyx-ui.com/docs/components/tooltip/) | A short visual label that appears when a control is hovered or focused. |
@@ -448,6 +452,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Cookie Consent](https://glowyx-ui.com/docs/components/cookie-consent/) | Asks which cookies may be set, keeps the answer and lets people change it. |
 | [Dots Loader](https://glowyx-ui.com/docs/components/dots-loader/) | Three dots that move while something is on its way. |
 | [Double Entry Warning](https://glowyx-ui.com/docs/components/double-entry-warning/) | Shows entries that look like the one being typed, so nobody makes the same twice. |
+| [Draft Notice](https://glowyx-ui.com/docs/components/draft-notice/) | Says that a record has an unfinished draft: go on, compare, or throw it away. |
 | [Dry Run](https://glowyx-ui.com/docs/components/dry-run/) | What an action would add, change and remove, and a stop when that is too much. |
 | [Edit Notice](https://glowyx-ui.com/docs/components/edit-notice/) | Says that someone else is editing, or has changed what you are working on. |
 | [Empty State](https://glowyx-ui.com/docs/components/empty-state/) | What stands in a list, table or page with nothing in it yet, and what to do. |

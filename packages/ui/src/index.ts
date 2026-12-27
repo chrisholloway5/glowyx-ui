@@ -2322,6 +2322,18 @@ export {
   type SummaryChange,
 } from "./components/ui/change-summary.js";
 export {
+  ChangedBar,
+  type ChangedBarOwnProps,
+  type ChangedBarProps,
+  ChangedPart,
+  type ChangedPartOwnProps,
+  type ChangedPartProps,
+  ChangedSinceVisit,
+  type ChangedSinceVisitLabels,
+  type ChangedSinceVisitOwnProps,
+  type ChangedSinceVisitProps,
+} from "./components/ui/changed-since-visit.js";
+export {
   CharacterCount,
   type CharacterCountOwnProps,
   type CharacterCountProps,
@@ -3354,6 +3366,13 @@ export {
   type DoubleEntryWarningProps,
 } from "./components/ui/double-entry-warning.js";
 export {
+  DraftNotice,
+  type DraftNoticeDraft,
+  type DraftNoticeListDraft,
+  type DraftNoticeOwnProps,
+  type DraftNoticeProps,
+} from "./components/ui/draft-notice.js";
+export {
   Drawer,
   DrawerClose,
   type DrawerCloseProps,
@@ -3752,6 +3771,14 @@ export {
   type FieldsetLegendProps,
   type FieldsetProps,
 } from "./components/ui/field.js";
+export {
+  FieldInUse,
+  type FieldInUseLabels,
+  type FieldInUseOwnProps,
+  type FieldInUsePerson,
+  type FieldInUseProps,
+  type FieldInUseReason,
+} from "./components/ui/field-in-use.js";
 export {
   FieldTrigger,
   type FieldTriggerOwnProps,
@@ -6323,6 +6350,15 @@ export {
   type RecordPickerProps,
 } from "./components/ui/record-picker.js";
 export {
+  RecordViewers,
+  RecordViewersHere,
+  type RecordViewersHereProps,
+  type RecordViewersLabels,
+  type RecordViewersOwnProps,
+  type RecordViewersProps,
+  type Viewer,
+} from "./components/ui/record-viewers.js";
+export {
   RecoveryPhraseField,
   type RecoveryPhraseFieldDetails,
   type RecoveryPhraseFieldLabels,
@@ -6661,6 +6697,11 @@ export {
   type SaveBarOwnProps,
   type SaveBarProps,
 } from "./components/ui/save-bar.js";
+export {
+  SaveClash,
+  type SaveClashOwnProps,
+  type SaveClashProps,
+} from "./components/ui/save-clash.js";
 export {
   type AutosaveStatus,
   SaveStatus,
@@ -9421,6 +9462,7 @@ export {
 export { type DiffProseOptions, diffProse, type ProseChange } from "./lib/diff-prose.js";
 export { DirectionProvider, type DirectionProviderProps } from "./lib/direction-provider.js";
 export { type DownloadFileOptions, downloadFile } from "./lib/download-file.js";
+export type { DraftNoticeLabels } from "./lib/draft-notice-words.js";
 export {
   type DurationUnit,
   type FormatDurationOptions,
@@ -9897,6 +9939,14 @@ export {
   sandboxPolicy,
   sandboxTokens,
 } from "./lib/sandbox-page.js";
+export {
+  type ClashField,
+  type JoinedFields,
+  joinFields,
+  type SaveClashChoices,
+  type SaveClashLabels,
+  type SaveClashSide,
+} from "./lib/save-clash-fields.js";
 export {
   type FormFieldOption,
   type FormFieldSpec,

@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef, type Ref, StrictMode, useState } from "react";
+import { createRef, StrictMode, useState } from "react";
 import { createPortal } from "react-dom";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -18,7 +18,6 @@ const cleo = { id: "cleo", name: "Cleo" };
 type Props = Partial<FieldInUseProps> & {
   text?: string;
   area?: boolean;
-  ref?: Ref<HTMLDivElement>;
 };
 
 function App({ text, area, ...props }: Props) {
@@ -46,7 +45,11 @@ function Resets({ answer }: { answer: () => boolean }) {
       onClaim={async () => {
         await new Promise((done) => setTimeout(done, 5));
         const yes = answer();
-        if (!yes) setValue("40");
+        if (!yes) {
+          setValue("40");
+          // The field may be back before the answer is.
+          await new Promise((done) => setTimeout(done, 5));
+        }
         return yes;
       }}
     >
@@ -1011,7 +1014,11 @@ describe("FieldInUse", () => {
 
   it("merges className last and forwards ref", () => {
     const ref = createRef<HTMLDivElement>();
-    render(<App ref={ref} className="opacity-50" />);
+    render(
+      <FieldInUse ref={ref} className="opacity-50">
+        <Input aria-label="Title" />
+      </FieldInUse>,
+    );
     expect(ref.current).toBe(root());
     expect(root()).toHaveClass("opacity-50");
   });

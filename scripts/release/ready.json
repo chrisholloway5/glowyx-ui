@@ -1,7 +1,7 @@
 {
   "version": "0.3.1",
   "counts": {
-    "components": 869,
+    "components": 874,
     "templates": 10,
     "icons": 7085,
     "fonts": 532,
@@ -15,6 +15,7 @@
       "certificate-field": "Certificate Field | Takes a certificate or key and says whose it is, until when it holds, and if both fit.",
       "company-lookup": "Company Lookup | Finds a firm in a register and fills in its legal name, address and state.",
       "decision-box": "Decision Box | Approves, refuses or sends back, with a reason where needed, or hands it over.",
+      "field-in-use": "Field in Use | Keeps a field for the person who types in it, and shows the others who that is.",
       "inherited-setting": "Inherited Setting | A setting that comes from above, with an own value for those who want one.",
       "institution-picker": "Institution Picker | Finds a school, clinic or firm among thousands and goes on to its sign-in.",
       "people-picker": "People Picker | Finds colleagues by name, team or role, shows who is away, and adds you in one press.",
@@ -35,6 +36,7 @@
       "access-list-link": "Access List Link | Who gets in with a link, and the address to copy.",
       "approval-chain": "Approval Chain | Who has to agree, in which order, who did, and whose turn it is.",
       "audit-entry": "Audit Entry | One line of a log in full: who, when, from where, and the values before and after.",
+      "changed-since-visit": "Changed Since Last Visit | Marks what is new on a page since you last saw it, and leads from change to change.",
       "config-matrix": "Configuration Matrix | The same settings in several places side by side, with what differs and what is missing.",
       "object-diff": "Data Diff | What changed between two records or settings, path by path, with old and new value.",
       "domain-records": "Domain Records | The entries to set at a domain's provider, each to copy, with whether it was found.",
@@ -43,19 +45,22 @@
       "on-duty": "On Duty | Who is on duty now, until when, who comes next, and how to reach them.",
       "pending-value": "Pending Value | The value in force beside the one that waits for a yes, and who changed it.",
       "queue-status": "Queue Status | How many wait in each queue, for how long, and who is free, the worst first.",
+      "record-viewers": "Record Viewers | Who has this record open now, in which part they are, and who is changing it.",
       "refresh-control": "Refresh Control | Says how old the figures are, fetches new ones and sets how often that happens."
     },
     "overlays": {
       "change-summary": "Change Summary | Lists what will be different before one saves: each field with old and new value.",
       "deletion-check": "Deletion Check | Shows before deleting what hangs on a thing, what is in the way, and from when.",
       "mute-window": "Mute Window | Keep alarms quiet for a set time, with a reason, and say so while it lasts.",
-      "change-reason": "Reason for Change | Asks why a value is changed before the change counts, from a list or in words."
+      "change-reason": "Reason for Change | Asks why a value is changed before the change counts, from a list or in words.",
+      "save-clash": "Save Clash | Two people saved one record: take yours, theirs or the old value, field by field."
     },
     "feedback": {
       "access-gate": "Access Gate | Shows, greys out or replaces a part by what somebody may do, and says why.",
       "alarm-strip": "Alarm Strip | The alarms that are on, the gravest unseen one first, until somebody has seen them.",
       "bulk-result": "Bulk Result | What came of an action on many records, with another try for those that failed.",
       "double-entry-warning": "Double Entry Warning | Shows entries that look like the one being typed, so nobody makes the same twice.",
+      "draft-notice": "Draft Notice | Says that a record has an unfinished draft: go on, compare, or throw it away.",
       "dry-run": "Dry Run | What an action would add, change and remove, and a stop when that is too much.",
       "error-details": "Error Details | The technical side of a fault, folded away, to copy for support with a number.",
       "two-person-release": "Two Person Release | A change by one person waits until a second one releases it, in plain sight."

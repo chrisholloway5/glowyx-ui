@@ -206,6 +206,7 @@ import changeDetailsItem from "../content/items/change-details.ts";
 import changeReasonItem from "../content/items/change-reason.ts";
 import changeReviewItem from "../content/items/change-review.ts";
 import changeSummaryItem from "../content/items/change-summary.ts";
+import changedSinceVisitItem from "../content/items/changed-since-visit.ts";
 import changelogPageItem from "../content/items/changelog-page.ts";
 import characterCountItem from "../content/items/character-count.ts";
 import chartAnnotationsItem from "../content/items/chart-annotations.ts";
@@ -434,6 +435,8 @@ import dotMapMathItem from "../content/items/dot-map-math.ts";
 import dotsLoaderItem from "../content/items/dots-loader.ts";
 import doubleEntryWarningItem from "../content/items/double-entry-warning.ts";
 import downloadFileItem from "../content/items/download-file.ts";
+import draftNoticeItem from "../content/items/draft-notice.ts";
+import draftNoticeWordsItem from "../content/items/draft-notice-words.ts";
 import drawerItem from "../content/items/drawer.ts";
 import drawerLayoutItem from "../content/items/drawer-layout.ts";
 import drillBarChartItem from "../content/items/drill-bar-chart.ts";
@@ -517,6 +520,8 @@ import feedItem from "../content/items/feed.ts";
 import feedXmlItem from "../content/items/feed-xml.ts";
 import feedbackPromptItem from "../content/items/feedback-prompt.ts";
 import fieldItem from "../content/items/field.ts";
+import fieldInUseItem from "../content/items/field-in-use.ts";
+import fieldInUseHoldItem from "../content/items/field-in-use-hold.ts";
 import fieldStylesItem from "../content/items/field-styles.ts";
 import fieldTriggerItem from "../content/items/field-trigger.ts";
 import fieldTriggerStylesItem from "../content/items/field-trigger-styles.ts";
@@ -1594,6 +1599,8 @@ import recordPageItem from "../content/items/record-page.ts";
 import recordPanelItem from "../content/items/record-panel.ts";
 import recordPickerItem from "../content/items/record-picker.ts";
 import recordStepsItem from "../content/items/record-steps.ts";
+import recordViewersItem from "../content/items/record-viewers.ts";
+import recordViewersPeopleItem from "../content/items/record-viewers-people.ts";
 import recoveryPhraseFieldItem from "../content/items/recovery-phrase-field.ts";
 import recoveryPhraseFieldWordsItem from "../content/items/recovery-phrase-field-words.ts";
 import recurrenceItem from "../content/items/recurrence.ts";
@@ -1666,6 +1673,8 @@ import sandboxPageItem from "../content/items/sandbox-page.ts";
 import sandboxPreviewItem from "../content/items/sandbox-preview.ts";
 import sankeyLayoutItem from "../content/items/sankey-layout.ts";
 import saveBarItem from "../content/items/save-bar.ts";
+import saveClashItem from "../content/items/save-clash.ts";
+import saveClashFieldsItem from "../content/items/save-clash-fields.ts";
 import saveStatusItem from "../content/items/save-status.ts";
 import schemaFormItem from "../content/items/schema-form.ts";
 import schemaFormFieldsItem from "../content/items/schema-form-fields.ts";
@@ -1814,6 +1823,7 @@ import spotlightCardItem from "../content/items/spotlight-card.ts";
 import springItem from "../content/items/spring.ts";
 import stackItem from "../content/items/stack.ts";
 import stackedBarChartItem from "../content/items/stacked-bar-chart.ts";
+import stampTextItem from "../content/items/stamp-text.ts";
 import statItem from "../content/items/stat.ts";
 import statFigureItem from "../content/items/stat-figure.ts";
 import stateIconItem from "../content/items/state-icon.ts";
@@ -2247,6 +2257,7 @@ export const items = listOf(
   errorSummaryItem,
   expandingButtonItem,
   fieldItem,
+  fieldInUseItem,
   fieldTriggerItem,
   fileUploadItem,
   filterBarItem,
@@ -2378,6 +2389,7 @@ export const items = listOf(
   badgeItem,
   barcodeItem,
   cardItem,
+  changedSinceVisitItem,
   codeBlockItem,
   commandSnippetItem,
   commentItem,
@@ -2428,6 +2440,7 @@ export const items = listOf(
   quotePartsItem,
   reactionsItem,
   recordPanelItem,
+  recordViewersItem,
   refreshControlItem,
   showMoreItem,
   sortableListItem,
@@ -2572,6 +2585,7 @@ export const items = listOf(
   changeReasonItem,
   responsiveDialogItem,
   responsivePopoverItem,
+  saveClashItem,
   sessionTimeoutItem,
   speedDialItem,
   tooltipItem,
@@ -2591,6 +2605,7 @@ export const items = listOf(
   cookieConsentItem,
   dotsLoaderItem,
   doubleEntryWarningItem,
+  draftNoticeItem,
   dryRunItem,
   editNoticeItem,
   emptyStateItem,
@@ -4030,6 +4045,7 @@ export const items = listOf(
   dotMapDrawingItem,
   dotMapMathItem,
   downloadFileItem,
+  draftNoticeWordsItem,
   drillBarChartTreeItem,
   dryRunHoldItem,
   dryRunWordsItem,
@@ -4056,6 +4072,7 @@ export const items = listOf(
   exactTextItem,
   expandingCardFlightItem,
   feedXmlItem,
+  fieldInUseHoldItem,
   fieldStylesItem,
   fieldTriggerStylesItem,
   fieldVariantProviderItem,
@@ -4232,6 +4249,7 @@ export const items = listOf(
   recipientsFieldSuggestionsItem,
   recipientsFieldTextItem,
   recordStepsItem,
+  recordViewersPeopleItem,
   recoveryPhraseFieldWordsItem,
   recurrenceItem,
   recurrenceChoicesItem,
@@ -4275,6 +4293,7 @@ export const items = listOf(
   sampleTasksItem,
   sandboxPageItem,
   sankeyLayoutItem,
+  saveClashFieldsItem,
   schemaFormFieldsItem,
   scopePickerRulesItem,
   scopePickerWordsItem,
@@ -4316,6 +4335,7 @@ export const items = listOf(
   sphereItem,
   splitInputMathItem,
   springItem,
+  stampTextItem,
   statFigureItem,
   stateIconItem,
   stateMarksItem,

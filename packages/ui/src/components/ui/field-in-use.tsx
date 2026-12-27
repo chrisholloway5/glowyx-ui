@@ -149,6 +149,8 @@ export const FieldInUse = forwardRef<HTMLDivElement, FieldInUseProps>(function F
   const typed = useRef("");
   /** What stood there before the key. */
   const stood = useRef("");
+  /** What stood there before the claim: the app takes the field back to it before it has said no. */
+  const first = useRef("");
   const pause = useRef<ReturnType<typeof setTimeout>>(undefined);
   const acted = useRef(0);
 
@@ -219,6 +221,7 @@ export const FieldInUse = forwardRef<HTMLDivElement, FieldInUseProps>(function F
     const text = isText(control) ? control.value : "";
     // Begun anew, by the reader or by the app: what is kept of the last text stays as it is.
     if (!text || stood.current !== typed.current) live.current = null;
+    if (!claimed.current) first.current = stood.current;
     typed.current = text;
     stood.current = text;
     begin();
@@ -246,7 +249,9 @@ export const FieldInUse = forwardRef<HTMLDivElement, FieldInUseProps>(function F
   const onValue = useStableCallback(() => {
     const element = root.current;
     if (by || !(Date.now() - acted.current < DOING || element?.matches(":active"))) return;
-    type(controlIn(element));
+    const control = controlIn(element);
+    if (!answered.current && isText(control) && control.value === first.current) return;
+    type(control);
   });
   useIsomorphicLayoutEffect(() => {
     const holding = holdField(root.current as HTMLElement, onValue);

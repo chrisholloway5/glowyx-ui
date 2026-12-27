@@ -544,6 +544,10 @@
       "types": "./dist/components/ui/change-summary.d.ts",
       "default": "./dist/components/ui/change-summary.js"
     },
+    "./changed-since-visit": {
+      "types": "./dist/components/ui/changed-since-visit.d.ts",
+      "default": "./dist/components/ui/changed-since-visit.js"
+    },
     "./character-count": {
       "types": "./dist/components/ui/character-count.d.ts",
       "default": "./dist/components/ui/character-count.js"
@@ -1132,6 +1136,10 @@
       "types": "./dist/lib/download-file.d.ts",
       "default": "./dist/lib/download-file.js"
     },
+    "./draft-notice": {
+      "types": "./dist/components/ui/draft-notice.d.ts",
+      "default": "./dist/components/ui/draft-notice.js"
+    },
     "./drawer": {
       "types": "./dist/components/ui/drawer.d.ts",
       "default": "./dist/components/ui/drawer.js"
@@ -1327,6 +1335,10 @@
     "./field": {
       "types": "./dist/components/ui/field.d.ts",
       "default": "./dist/components/ui/field.js"
+    },
+    "./field-in-use": {
+      "types": "./dist/components/ui/field-in-use.d.ts",
+      "default": "./dist/components/ui/field-in-use.js"
     },
     "./field-trigger": {
       "types": "./dist/components/ui/field-trigger.d.ts",
@@ -2580,6 +2592,10 @@
       "types": "./dist/components/ui/record-picker.d.ts",
       "default": "./dist/components/ui/record-picker.js"
     },
+    "./record-viewers": {
+      "types": "./dist/components/ui/record-viewers.d.ts",
+      "default": "./dist/components/ui/record-viewers.js"
+    },
     "./recovery-phrase-field": {
       "types": "./dist/components/ui/recovery-phrase-field.d.ts",
       "default": "./dist/components/ui/recovery-phrase-field.js"
@@ -2763,6 +2779,14 @@
     "./save-bar": {
       "types": "./dist/components/ui/save-bar.d.ts",
       "default": "./dist/components/ui/save-bar.js"
+    },
+    "./save-clash": {
+      "types": "./dist/components/ui/save-clash.d.ts",
+      "default": "./dist/components/ui/save-clash.js"
+    },
+    "./save-clash-fields": {
+      "types": "./dist/lib/save-clash-fields.d.ts",
+      "default": "./dist/lib/save-clash-fields.js"
     },
     "./save-status": {
       "types": "./dist/components/ui/save-status.d.ts",

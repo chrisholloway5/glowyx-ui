@@ -328,6 +328,18 @@
       ]
     },
     {
+      "name": "field-in-use",
+      "type": "registry:ui",
+      "title": "Field in Use",
+      "description": "Keeps a field for the person who types in it, and shows the others who that is.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/field-in-use.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "field-trigger",
       "type": "registry:ui",
       "title": "Field Trigger",
@@ -1903,6 +1915,18 @@
       ]
     },
     {
+      "name": "changed-since-visit",
+      "type": "registry:ui",
+      "title": "Changed Since Last Visit",
+      "description": "Marks what is new on a page since you last saw it, and leads from change to change.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/changed-since-visit.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "code-block",
       "type": "registry:ui",
       "title": "Code Block",
@@ -2499,6 +2523,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/record-panel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "record-viewers",
+      "type": "registry:ui",
+      "title": "Record Viewers",
+      "description": "Who has this record open now, in which part they are, and who is changing it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/record-viewers.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4242,6 +4278,18 @@
       ]
     },
     {
+      "name": "save-clash",
+      "type": "registry:ui",
+      "title": "Save Clash",
+      "description": "Two people saved one record: take yours, theirs or the old value, field by field.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/save-clash.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "session-timeout",
       "type": "registry:ui",
       "title": "Session Timeout",
@@ -4465,6 +4513,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/double-entry-warning.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "draft-notice",
+      "type": "registry:ui",
+      "title": "Draft Notice",
+      "description": "Says that a record has an unfinished draft: go on, compare, or throw it away.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/draft-notice.tsx",
           "type": "registry:ui"
         }
       ]
@@ -26082,6 +26142,18 @@
       ]
     },
     {
+      "name": "draft-notice-words",
+      "type": "registry:lib",
+      "title": "Draft Notice Words",
+      "description": "The words of a draft notice, and how it writes the time of a draft.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/draft-notice-words.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "drill-bar-chart-tree",
       "type": "registry:lib",
       "title": "Drill-Down Bar Chart Tree",
@@ -26389,6 +26461,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/feed-xml.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "field-in-use-hold",
+      "type": "registry:lib",
+      "title": "Field in Use Hold",
+      "description": "Tells the controls of a field that they are somebody else's, and keeps presses out.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/field-in-use-hold.ts",
           "type": "registry:lib"
         }
       ]
@@ -28506,6 +28590,18 @@
       ]
     },
     {
+      "name": "record-viewers-people",
+      "type": "registry:lib",
+      "title": "Record Viewers People",
+      "description": "Each viewer of a record once, in the order they came, and who begins to write.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/record-viewers-people.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "recovery-phrase-field-words",
       "type": "registry:lib",
       "title": "Recovery Phrase Words",
@@ -29022,6 +29118,18 @@
       ]
     },
     {
+      "name": "save-clash-fields",
+      "type": "registry:lib",
+      "title": "Save Clash Fields",
+      "description": "Joins what two people saved of one record, and the words of a Save Clash.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/save-clash-fields.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "schema-form-fields",
       "type": "registry:lib",
       "title": "Schema Form Fields",
@@ -29509,6 +29617,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/spring.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "stamp-text",
+      "type": "registry:lib",
+      "title": "Stamp Text",
+      "description": "Reads a moment without falling over, and writes its day with the year if needed.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/stamp-text.ts",
           "type": "registry:lib"
         }
       ]
