@@ -6,12 +6,16 @@ import { ChevronDownIcon, XIcon } from "lucide-react";
 import {
   type ClipboardEvent,
   type ComponentPropsWithoutRef,
+  cloneElement,
   type FocusEvent,
   forwardRef,
+  type HTMLAttributes,
   type KeyboardEvent,
   type MouseEvent,
+  type ReactElement,
   type ReactNode,
   type Ref,
+  type RefAttributes,
   useContext,
   useEffect,
   useId,
@@ -38,6 +42,7 @@ import type { PlainTime } from "../../lib/date-utils.js";
 import { formatDuration } from "../../lib/duration-format.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
 import { type FieldVariant, fieldVariants } from "../../lib/field-variants.js";
+import { type LateParts, useLateParts } from "../../lib/late-parts.js";
 import {
   guessEnd,
   guessStart,
@@ -48,8 +53,7 @@ import {
   type WholeTimes,
 } from "../../lib/time-range-text.js";
 import { incompleteText } from "./date-field-parts.js";
-import { PopoverTrigger } from "./popover.js";
-import { TimePicker, TimePickerContent, TimePickerList } from "./time-picker.js";
+import type { TimePickerContentProps, TimePickerProps } from "./time-picker.js";
 
 /** Two times of day, such as `{ start: "09:00", end: "17:30" }`. */
 export interface TimeRange {
@@ -224,6 +228,41 @@ const buttonClasses = [
   "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) forced-colors:disabled:text-[GrayText]",
   "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
 ];
+
+type ListParts = typeof import("./time-picker.js") & typeof import("./popover.js");
+const lists: LateParts<ListParts> = {
+  load: async () => {
+    const [picker, popover] = await Promise.all([
+      import("./time-picker.js"),
+      import("./popover.js"),
+    ]);
+    return { ...picker, ...popover };
+  },
+};
+
+interface ListProps
+  extends Omit<TimePickerProps, "children">,
+    Pick<TimePickerContentProps, "anchor"> {
+  /** The button that opens it. */
+  trigger: ReactElement<HTMLAttributes<HTMLButtonElement> & RefAttributes<HTMLButtonElement>>;
+  /** Behind each time stands how long it is from here. */
+  durationFrom: PlainTime | undefined;
+}
+
+/** The button behind a time. Its list weighs more than the field, and comes after a page that has `withList`. */
+function List({ trigger, anchor, durationFrom, ...picker }: ListProps) {
+  const { parts, ref, standIn } = useLateParts(lists);
+  if (!parts) return cloneElement(trigger, { ...standIn, "aria-haspopup": "dialog" });
+  const { PopoverTrigger, TimePicker, TimePickerContent, TimePickerList } = parts;
+  return (
+    <TimePicker {...picker}>
+      <PopoverTrigger ref={ref} render={trigger} />
+      <TimePickerContent anchor={anchor}>
+        <TimePickerList durationFrom={durationFrom} />
+      </TimePickerContent>
+    </TimePicker>
+  );
+}
 
 interface Problem {
   reason: TimeRangeFieldProblem;
@@ -535,7 +574,7 @@ export const TimeRangeField = forwardRef<HTMLDivElement, TimeRangeFieldProps>(
     const list = (side: TimeRangeSide) => {
       const from = side === "end" ? start.value?.slice(0, 5) : undefined;
       return (
-        <TimePicker
+        <List
           value={fields[side].value}
           onValueChange={(time) => {
             anchor.current = rangeOf(live.current.both);
@@ -552,22 +591,20 @@ export const TimeRangeField = forwardRef<HTMLDivElement, TimeRangeFieldProps>(
           hourCycle={hourCycle}
           size={size}
           labels={{ choose: say("choose")(side) }}
-        >
-          <PopoverTrigger
-            type="button"
-            data-slot="time-range-field-opener"
-            aria-label={say("choose")(side)}
-            disabled={isOff}
-            className={cn(buttonClasses)}
-          >
-            <ChevronDownIcon aria-hidden="true" />
-          </PopoverTrigger>
-          <TimePickerContent
-            anchor={() => root.current?.querySelector(`[data-side=${side}]`) ?? null}
-          >
-            <TimePickerList durationFrom={from} />
-          </TimePickerContent>
-        </TimePicker>
+          anchor={() => root.current?.querySelector(`[data-side=${side}]`) ?? null}
+          durationFrom={from}
+          trigger={
+            <button
+              type="button"
+              data-slot="time-range-field-opener"
+              aria-label={say("choose")(side)}
+              disabled={isOff}
+              className={cn(buttonClasses)}
+            >
+              <ChevronDownIcon aria-hidden="true" />
+            </button>
+          }
+        />
       );
     };
 
