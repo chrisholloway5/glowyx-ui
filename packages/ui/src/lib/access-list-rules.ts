@@ -131,3 +131,19 @@ export function isStillAsked(
     !isLastOwner(entries, entry.id, owner)
   );
 }
+
+/**
+ * Where the focus goes after the row that had it: the select of a row near by, else the field that
+ * adds, else the list itself.
+ */
+export function focusAfter(list: HTMLElement, ids: readonly string[]): HTMLElement {
+  const rows = [...list.querySelectorAll<HTMLElement>("[data-entry]")];
+  const near = ids
+    .map((id) => rows.find((row) => row.dataset.entry === id))
+    .map((row) => row?.querySelector<HTMLElement>("[role=combobox]"))
+    .find(Boolean);
+  const add = list.parentElement?.querySelector<HTMLElement>(
+    "[data-slot=access-list-add] :is(input, [role=combobox])",
+  );
+  return near ?? add ?? list;
+}

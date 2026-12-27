@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, useState } from "react";
 import { hydrateRoot } from "react-dom/client";
@@ -442,5 +442,32 @@ describe("AccessList", () => {
     expect(container.firstElementChild).toHaveFocus();
     rerender(list({ onRightChange: undefined }));
     expect(screen.queryByText("Make somebody else an owner first")).not.toBeInTheDocument();
+  });
+
+  it("keeps the app's own handlers and label", () => {
+    const onFocus = vi.fn();
+    const onKeyDown = vi.fn();
+    const onKeyDownCapture = vi.fn();
+    const { container } = render(
+      list({ onFocus, onKeyDown, onKeyDownCapture, "aria-label": "Ours" }),
+    );
+    const part = container.querySelector("[data-slot=access-list]") as HTMLElement;
+    expect(part).toHaveAttribute("aria-label", "Ours");
+    fireEvent.focus(part);
+    fireEvent.keyDown(part, { key: "a" });
+    expect(onFocus).toHaveBeenCalled();
+    expect(onKeyDown).toHaveBeenCalled();
+    expect(onKeyDownCapture).toHaveBeenCalled();
+  });
+
+  it("removes one row for a double press or a held key", () => {
+    const onRemove = vi.fn();
+    render(list({ onRemove }));
+    const button = screen.getByRole("button", { name: "Remove Ben Okoro" });
+    fireEvent.click(button, { detail: 2 });
+    expect(fireEvent.keyDown(button, { key: "Enter", repeat: true })).toBe(false);
+    expect(onRemove).not.toHaveBeenCalled();
+    fireEvent.click(button, { detail: 1 });
+    expect(onRemove).toHaveBeenCalledWith("ben");
   });
 });

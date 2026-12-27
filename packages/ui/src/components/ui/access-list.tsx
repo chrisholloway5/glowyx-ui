@@ -26,6 +26,7 @@ import {
   accessDay,
   accessInitials,
   accessListLabels,
+  focusAfter,
   isLastOwner,
   isStillAsked,
 } from "../../lib/access-list-rules.js";
@@ -228,7 +229,9 @@ const Row = memo(function AccessListRow({
                 aria-describedby={isLast ? `${id}last` : undefined}
                 disabled={isLast}
                 focusableWhenDisabled
-                onClick={() => onPick(entry.id, null)}
+                // The second half of a double press, or a held key, is meant for the row before.
+                onClick={(event) => event.detail < 2 && onPick(entry.id, null)}
+                onKeyDown={(event) => event.repeat && event.preventDefault()}
               >
                 <XIcon data-slot="access-list-icon" aria-hidden="true" />
               </Button>
@@ -374,19 +377,7 @@ export const AccessList = forwardRef<HTMLDivElement, AccessListProps>(function A
     } else run(id, right);
   });
 
-  /** Where the focus goes after the row that had it: a row near by, else the field that adds. */
-  const nextAfter = (list: readonly string[]) => {
-    const box = root.current as HTMLDivElement;
-    const rows = [...box.querySelectorAll<HTMLElement>("[data-entry]")];
-    const next = list
-      .map((id) => rows.find((row) => row.dataset.entry === id))
-      .map((row) => row?.querySelector<HTMLElement>("[role=combobox]"))
-      .find(Boolean);
-    const add = box.parentElement?.querySelector<HTMLElement>(
-      "[data-slot=access-list-add] :is(input, [role=combobox])",
-    );
-    return next ?? add ?? box;
-  };
+  const nextAfter = (ids: readonly string[]) => focusAfter(root.current as HTMLDivElement, ids);
   useIsomorphicLayoutEffect(() => {
     const before = last.current.map((entry) => entry.id);
     last.current = entries;
