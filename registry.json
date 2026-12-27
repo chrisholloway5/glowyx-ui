@@ -10204,6 +10204,10 @@
           "type": "registry:component"
         },
         {
+          "path": "apps/docs/src/blocks/settings-notifications/settings-notifications-prompt.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "apps/docs/src/blocks/settings-notifications/settings-notifications-sample.ts",
           "type": "registry:component"
         },
@@ -27124,6 +27128,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/settings-forms.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "settings-leave",
+      "type": "registry:lib",
+      "title": "Settings Leave",
+      "description": "The question of a settings form before somebody leaves with changes.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/settings-leave.tsx",
           "type": "registry:lib"
         }
       ]

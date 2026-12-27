@@ -311,6 +311,10 @@ export const exceptions: Readonly<
     script: 352 * kB,
     why: "Cards, colours and switches, and below them three lists and a field for the time zone, with all zones of the world to search in.",
   },
+  "/docs/blocks/invite-accept/": {
+    gz: 24 * kB,
+    why: "Long advice on what a server has to check before it lets somebody in, with the code to begin with. Words that differ hardly shrink.",
+  },
   "/docs/components/resource-scheduler/": {
     script: 470 * kB,
     why: "Four calendars with rows for people and rooms. Events are moved in them, and changed in a panel with its form.",

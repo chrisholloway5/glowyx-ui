@@ -1596,6 +1596,7 @@ import settingsAccountItem from "../content/items/settings-account.ts";
 import settingsAppearanceItem from "../content/items/settings-appearance.ts";
 import settingsBillingItem from "../content/items/settings-billing.ts";
 import settingsFormsItem from "../content/items/settings-forms.ts";
+import settingsLeaveItem from "../content/items/settings-leave.ts";
 import settingsListItem from "../content/items/settings-list.ts";
 import settingsMembersItem from "../content/items/settings-members.ts";
 import settingsNotificationsItem from "../content/items/settings-notifications.ts";
@@ -3950,6 +3951,7 @@ export const items = listOf(
   sequenceDiagramLinesItem,
   sequenceDiagramRowsItem,
   settingsFormsItem,
+  settingsLeaveItem,
   settingsPartsItem,
   shareFrameItem,
   shareMenuItem,
