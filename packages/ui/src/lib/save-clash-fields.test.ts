@@ -29,7 +29,6 @@ describe("joinFields", () => {
     expect(x({ a: 1, b: [2] }, { b: [2], a: 1 }, { a: 1, b: [2] })).toEqual(nothing);
     expect(x({ a: 1 }, { a: 2 }, { a: 1 }).joined[0]?.from).toBe("mine");
     expect(x(new Set([1]), new Set([2]), new Set([1])).joined[0]?.from).toBe("mine");
-    expect(x(null, undefined, null).joined[0]?.from).toBe("mine");
   });
 
   it("keeps a map by what is in it, and a list apart from an object", () => {
@@ -42,5 +41,64 @@ describe("joinFields", () => {
     expect(
       joinFields([{ name: "f", label: "F", base: "a", mine: "A", theirs: "a", equal }]),
     ).toEqual(nothing);
+  });
+
+  it("takes no change for one that is only written otherwise", () => {
+    // A form makes "" of nothing, a text area "\n" of "\r\n", an input "40" of 40, and a Mac two signs of "é".
+    for (const [before, after] of [
+      [null, ""],
+      [undefined, null],
+      [[], null],
+      ["a\r\nb", "a\nb"],
+      ["Plan", "Plan "],
+      ["Caf\u00e9", "Cafe\u0301"],
+      [40, "40"],
+      [new Date("2026-05-12"), "2026-05-12T00:00:00.000Z"],
+      [new Set(["a", "b"]), new Set(["b", "a"])],
+      [{ a: 1, b: undefined }, { a: 1 }],
+    ]) {
+      expect(x(before, after, "theirs")).toEqual(joined("theirs", "theirs"));
+      expect(x(before, after, before)).toEqual(nothing);
+    }
+  });
+
+  it("tells apart what looks alike and isn't", () => {
+    class Money {
+      #amount;
+      constructor(amount: number) {
+        this.#amount = amount;
+      }
+      get amount() {
+        return this.#amount;
+      }
+    }
+    for (const [one, other] of [
+      [7, "007"],
+      [0, null],
+      [false, null],
+      [Number.NaN, 1],
+      [Number.POSITIVE_INFINITY, null],
+      [new Date("x"), null],
+      [
+        ["a", "b"],
+        ["b", "a"],
+      ],
+      ["a b", "a  b"],
+      [new File(["1"], "a.txt"), new File(["22"], "a.txt")],
+      [new Money(1), new Money(2)],
+      [Object.create(null), { a: 1 }],
+      [10n, 11n],
+      [Symbol.for("a"), Symbol.for("b")],
+      ["[1]", [1]],
+    ]) {
+      expect(x(one, other, one).joined[0]?.from).toBe("mine");
+    }
+  });
+
+  it("stands a value that holds itself", () => {
+    const ring: Record<string, unknown> = { a: 1 };
+    ring.self = ring;
+    expect(x(ring, ring, ring)).toEqual(nothing);
+    expect(x(ring, { a: 1 }, ring).joined[0]?.from).toBe("mine");
   });
 });

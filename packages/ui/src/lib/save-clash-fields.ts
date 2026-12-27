@@ -22,18 +22,47 @@ export interface ClashField {
 export type SaveClashSide = "mine" | "theirs" | "base" | "own";
 export type SaveClashChoices = Readonly<Record<string, { side: SaveClashSide; value: unknown }>>;
 
-/** The same text for the same content, whatever the order of keys. */
-export function written(value: unknown): string {
-  // A date becomes its time by itself.
-  return `${JSON.stringify(value, function (this: Record<string, unknown>, key, after) {
-    // Before toJSON has had its turn.
-    const raw = this[key];
-    if (raw instanceof Set || raw instanceof Map) return [...raw];
-    if (after && typeof after === "object" && !Array.isArray(after)) {
-      return Object.fromEntries(Object.entries(after).sort(([a], [b]) => (a < b ? -1 : 1)));
-    }
-    return after;
-  })}`;
+/** Whether there is nothing to show for a value. */
+export const isEmpty = (value: unknown): boolean =>
+  value === null ||
+  value === undefined ||
+  (Array.isArray(value) && value.length === 0) ||
+  ((value instanceof Set || value instanceof Map) && value.size === 0) ||
+  (typeof value === "string" && value.trim() === "");
+
+/** Files and the like say nothing of what is in them: each is only the same as itself. */
+const things = new WeakMap<object, number>();
+let count = 0;
+function thing(value: object): string {
+  if (!things.has(value)) things.set(value, ++count);
+  return `#${things.get(value)}`;
+}
+
+/**
+ * The same text for the same content. A form gives back "" for nothing, "40" for 40 and "\n" for
+ * "\r\n": nobody has changed anything by that. The order of keys doesn't count, that of a list does.
+ */
+export function written(value: unknown, above: readonly unknown[] = []): string {
+  if (isEmpty(value)) return "";
+  if (typeof value === "string") {
+    return JSON.stringify(value.normalize().replace(/\r\n?/g, "\n").trim());
+  }
+  if (typeof value === "number" || typeof value === "bigint") return `"${value}"`;
+  if (typeof value !== "object") return String(value);
+  if (above.includes(value)) return `^${above.indexOf(value)}`;
+  const inside = (one: unknown) => written(one, [...above, value]);
+  if (Array.isArray(value)) return `[${value.map(inside)}]`;
+  if (value instanceof Set) return `{${[...value].map(inside).sort()}}`;
+  if (value instanceof Date && Number.isNaN(value.getTime())) return "no date";
+  if ("toJSON" in value && typeof value.toJSON === "function") return inside(value.toJSON());
+  const entries = value instanceof Map ? [...value] : Object.entries(value);
+  const kind = Object.getPrototypeOf(value);
+  const isPlain = kind === null || Object.getPrototypeOf(kind) === null;
+  if (entries.length === 0 && !isPlain) return thing(value as object);
+  return `{${entries
+    .filter(([, one]) => !isEmpty(one))
+    .map(([key, one]) => `${inside(key)}:${inside(one)}`)
+    .sort()}}`;
 }
 
 export const same = (field: ClashField, a: unknown, b: unknown) =>
@@ -116,10 +145,3 @@ export const saveClashWords: SaveClashLabels = {
   drop: "Let my changes go",
   failed: "That didn’t work. Try again.",
 };
-
-/** Whether there is nothing to show for a value. */
-export const isEmpty = (value: unknown) =>
-  value === null ||
-  value === undefined ||
-  (Array.isArray(value) && value.length === 0) ||
-  (typeof value === "string" && value.trim() === "");
