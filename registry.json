@@ -832,6 +832,18 @@
       ]
     },
     {
+      "name": "rich-text-editor",
+      "type": "registry:ui",
+      "title": "Rich Text Editor",
+      "description": "Formatted text with headings, lists and links, for comments, articles and mails.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/rich-text-editor.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "save-status",
       "type": "registry:ui",
       "title": "Save Status",
@@ -28081,6 +28093,90 @@
       "files": [
         {
           "path": "packages/ui/src/lib/retry.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "rich-text-commands",
+      "type": "registry:lib",
+      "title": "Rich Text Commands",
+      "description": "What the commands and keys of the rich text editor do to its text: blocks, links, code, lists and plain text from a clipboard.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/rich-text-commands.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "rich-text-format",
+      "type": "registry:lib",
+      "title": "Rich Text Format",
+      "description": "What a rich text may hold: writes it as HTML or JSON, and keeps it to what is allowed.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/rich-text-format.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "rich-text-letters",
+      "type": "registry:lib",
+      "title": "Rich Text Letters",
+      "description": "The letters of a text in HTML or in Lexical's JSON, without a browser: what the rich text editor shows before its scripts have run.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/rich-text-letters.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "rich-text-paste",
+      "type": "registry:lib",
+      "title": "Rich Text Paste",
+      "description": "Puts what a clipboard or a drop brings into the text of the rich text editor.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/rich-text-paste.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "rich-text-place",
+      "type": "registry:lib",
+      "title": "Rich Text Place",
+      "description": "Keeps the caret and pictures on their way where they are when the text of the rich text editor changes from outside.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/rich-text-place.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "rich-text-read",
+      "type": "registry:lib",
+      "title": "Rich Text Read",
+      "description": "Reads HTML from a value or a clipboard for the rich text editor, and takes only what it knows.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/rich-text-read.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "rich-text-undo",
+      "type": "registry:lib",
+      "title": "Rich Text Undo",
+      "description": "The steps that the rich text editor takes back and forward again.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/rich-text-undo.ts",
           "type": "registry:lib"
         }
       ]

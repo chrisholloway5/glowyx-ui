@@ -1597,6 +1597,14 @@ import returnRequestItem from "../content/items/return-request.ts";
 import returnsPickerItem from "../content/items/returns-picker.ts";
 import reviewCardItem from "../content/items/review-card.ts";
 import reviewFormItem from "../content/items/review-form.ts";
+import richTextCommandsItem from "../content/items/rich-text-commands.ts";
+import richTextEditorItem from "../content/items/rich-text-editor.ts";
+import richTextFormatItem from "../content/items/rich-text-format.ts";
+import richTextLettersItem from "../content/items/rich-text-letters.ts";
+import richTextPasteItem from "../content/items/rich-text-paste.ts";
+import richTextPlaceItem from "../content/items/rich-text-place.ts";
+import richTextReadItem from "../content/items/rich-text-read.ts";
+import richTextUndoItem from "../content/items/rich-text-undo.ts";
 import ridgelineChartItem from "../content/items/ridgeline-chart.ts";
 import rotatingTextItem from "../content/items/rotating-text.ts";
 import routeAnnouncerItem from "../content/items/route-announcer.ts";
@@ -2232,6 +2240,7 @@ export const items = listOf(
   repeaterItem,
   requestBuilderItem,
   resizableTextareaItem,
+  richTextEditorItem,
   saveStatusItem,
   schemaFormItem,
   scopePickerItem,
@@ -4144,6 +4153,13 @@ export const items = listOf(
   resourceScheduleItem,
   resourceSchedulerMoveItem,
   retryItem,
+  richTextCommandsItem,
+  richTextFormatItem,
+  richTextLettersItem,
+  richTextPasteItem,
+  richTextPlaceItem,
+  richTextReadItem,
+  richTextUndoItem,
   rowFocusItem,
   runStatusItem,
   safeReturnPathItem,

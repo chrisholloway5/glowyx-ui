@@ -494,6 +494,7 @@ export const drawings = {
   "returns-picker": () => import("../variants/returns-picker.tsx"),
   "review-card": () => import("../variants/review-card.tsx"),
   "review-form": () => import("../variants/review-form.tsx"),
+  "rich-text-editor": () => import("../variants/rich-text-editor.tsx"),
   "ridgeline-chart": () => import("../variants/ridgeline-chart.tsx"),
   "sandbox-preview": () => import("../variants/sandbox-preview.tsx"),
   "save-bar": () => import("../variants/save-bar.tsx"),

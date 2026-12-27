@@ -2632,6 +2632,10 @@
       "types": "./dist/components/ui/review-form.d.ts",
       "default": "./dist/components/ui/review-form.js"
     },
+    "./rich-text-editor": {
+      "types": "./dist/components/ui/rich-text-editor.d.ts",
+      "default": "./dist/components/ui/rich-text-editor.js"
+    },
     "./ridgeline-chart": {
       "types": "./dist/components/charts/ridgeline-chart.d.ts",
       "default": "./dist/components/charts/ridgeline-chart.js"

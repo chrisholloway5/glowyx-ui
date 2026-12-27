@@ -20,8 +20,8 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.3.1: two more whole templates](#031-two-more-whole-templates) | planned | 75 finished, 1 to come |
-| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 1,023 to come |
+| [0.3.1: two more whole templates](#031-two-more-whole-templates) | planned | 76 finished, 1 to come |
+| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1,023 to come |
 | [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 769 to come |
 | [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 641 to come |
 | [0.3.0: from 416 components to 669](#030-from-416-components-to-669) | **out, the newest** |  |
@@ -34,7 +34,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | | Released | Finished for 0.3.1 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
-| **React components**, with sections and pages to copy | 817 | +34 | +1 | **852** | 6,000 or more | 0.6.0 | 14 % `■□□□□□□□□□` |
+| **React components**, with sections and pages to copy | 817 | +35 | 0 | **852** | 6,000 or more | 0.6.0 | 14 % `■□□□□□□□□□` |
 | **Whole templates**: a finished website or app to start from | 8 | +1 | 0 | **9** | 30 or more | 0.6.0 | 30 % `■■■□□□□□□□` |
 | **Icons**, each counted once, though every one comes in five styles | 7,085 | 0 | 0 | **7,085** | 30,000 or more | 0.6.0 | 23 % `■■□□□□□□□□` |
 | **Fonts**, without the pairings | 532 | 0 | 0 | **532** | 1,500 or more | 0.6.0 | 35 % `■■■□□□□□□□` |
@@ -59,7 +59,7 @@ The React components by group, each with a goal of its own for 0.6.0:
 
 | Group | Released | Finished for 0.3.1 | Planned by name | Still without a name | Goal | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|
-| Forms and inputs | 87 | +7 | 190 | 276 | 560 | 16 % `■□□□□□□□□□` |
+| Forms and inputs | 87 | +8 | 189 | 276 | 560 | 16 % `■□□□□□□□□□` |
 | Dates and times | 45 | +1 | 43 | 101 | 190 | 24 % `■■□□□□□□□□` |
 | Data display | 64 | +8 | 249 | 299 | 620 | 11 % `■□□□□□□□□□` |
 | Media | 36 | 0 | 89 | 115 | 240 | 15 % `■□□□□□□□□□` |
@@ -79,7 +79,7 @@ The React components by group, each with a goal of its own for 0.6.0:
 | Sections and pages for websites | 86 | 0 | 442 | 482 | 1,010 | 8 % `□□□□□□□□□□` |
 | Sections and pages for apps | 42 | +3 | 427 | 548 | 1,020 | 4 % `□□□□□□□□□□` |
 | Sections and pages for shops and bookings | 20 | 0 | 121 | 119 | 260 | 7 % `□□□□□□□□□□` |
-| **Together** | 817 | +34 | 2,311 | 3,198 | 6,360 | 13 % `■□□□□□□□□□` |
+| **Together** | 817 | +35 | 2,310 | 3,198 | 6,360 | 13 % `■□□□□□□□□□` |
 
 - **Released** is what the newest version has.
 - **Finished for 0.3.1** is new and checked, and waits for that version. You can't install it yet.
@@ -227,12 +227,12 @@ The components work in Safari's engine and on a screen as small as a phone's, an
 
 Checked, and brought together on [a branch of its own](https://github.com/chrisholloway5/glowyx-ui/tree/pieces). `npm install glowyx-ui` doesn't have it yet.
 
-**75 pieces wait for 0.3.1.** [The page on 0.3.1](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.1.md) says of each what it is.
+**76 pieces wait for 0.3.1.** [The page on 0.3.1](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.1.md) says of each what it is.
 
 <details>
-<summary>Components: 26</summary>
+<summary>Components: 27</summary>
 
-- **Forms and inputs:** Company Lookup, Decision Box, Institution Picker, People Picker, Recipients Field, Record Picker, Scope Picker
+- **Forms and inputs:** Company Lookup, Decision Box, Institution Picker, People Picker, Recipients Field, Record Picker, Rich Text Editor, Scope Picker
 - **Dates and times:** Live Time Window
 - **Data display:** Approval Chain, Audit Entry, Escalation Policy, Log Viewer, On Duty, Pending Value, Queue Status, Refresh Control
 - **Overlays:** Change Summary, Deletion Check, Mute Window, Reason for Change
@@ -458,11 +458,11 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 - [ ] **The sections and pages that 0.3.0 still lacks,** by name below.
 - [ ] **Repairs:** the [faults that we know](#faults-that-we-know) that 0.3.0 leaves.
 
-**By name:** 75 finished, 1 to come. [The page on 0.3.1](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.1.md) names all of them and says of each what it is. With all of these, there are 851 React components.
+**By name:** 76 finished, 1 to come. [The page on 0.3.1](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.1.md) names all of them and says of each what it is. With all of these, there are 852 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
-| Components | 26 | 0 | 0 |
+| Components | 27 | 0 | 0 |
 | Charts | 5 | 0 | 0 |
 | Sections and pages for apps | 3 | 0 | 0 |
 | Whole templates | 1 | 0 | 1 |
@@ -489,12 +489,12 @@ Online Shop
 - [ ] Each of the templates tried from its first command to a running website.
 - [ ] All of it through GitHub's checks in three browser engines, the changelog, and npm.
 
-**Ready so far, and not released yet: 34 more React components, 1 more whole template, 37 more hooks and 3 more themes.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
+**Ready so far, and not released yet: 35 more React components, 1 more whole template, 37 more hooks and 3 more themes.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
 
 | In 0.3.1 | In all | New | What they are |
 |:---|---:|---:|:---|
-| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 700 | 31 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 30,212 | 239 | Every combination that you can ask for with props |
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 701 | 32 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 30,281 | 308 | Every combination that you can ask for with props |
 | [Whole templates](https://glowyx-ui.com/docs/templates/) | 9 | 1 | A finished website or app to start from |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 142 | 37 | Among the new ones: useScript, useListKeys, useSelection, useFilePicker |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 151 | 3 | Parts of a page and whole pages, to copy |
@@ -505,7 +505,7 @@ Online Shop
 
 | Group | In all | New | Among the new ones |
 |:---|---:|---:|:---|
-| [Forms and inputs](https://glowyx-ui.com/docs/categories/forms/) | 94 | 7 | People Picker, Record Picker, Decision Box, Scope Picker, Company Lookup, Recipients Field |
+| [Forms and inputs](https://glowyx-ui.com/docs/categories/forms/) | 95 | 8 | Rich Text Editor, People Picker, Record Picker, Decision Box, Scope Picker, Company Lookup |
 | [Dates and times](https://glowyx-ui.com/docs/categories/dates/) | 46 | 1 | Live Time Window |
 | [Data display](https://glowyx-ui.com/docs/categories/data-display/) | 72 | 8 | Log Viewer, Approval Chain, On Duty, Audit Entry, Pending Value, Refresh Control |
 | [Overlays](https://glowyx-ui.com/docs/categories/overlays/) | 29 | 4 | Deletion Check, Mute Window, Change Summary, Reason for Change |
@@ -520,7 +520,7 @@ Online Shop
 
 - [ ] **Eight more whole templates:** Event, Course, Help Desk, Project Tool, Customer Management, Identity and Access, Staff Portal and System Monitoring.
 - [ ] **About 180 more sections and pages:** front pages for different trades, dashboards for money, sales, people and projects, mail and chat apps, and pages for tickets and bookings.
-- [ ] **About 90 components** for tables, boards, maps, files and texts, among them a data grid, a file tree, a street map and a rich text editor.
+- [ ] **About 90 components** for tables, boards, maps, files and texts, among them a data grid, a file tree and a street map.
 - [ ] **More charts,** among them a scatter chart, a treemap and a sankey chart.
 - [ ] **About 30 effects,** among them sparkles, parallax and a globe.
 - [ ] **About 40 themes,** the first eleven of them named below, and a small panel in which people choose one.
@@ -530,11 +530,11 @@ Online Shop
 - [ ] **About 270 more fonts,** first for scripts that have only a few so far. Only fonts that everybody may use for free in any work.
 - [ ] **About 145 more hooks,** each for a job that people otherwise solve by hand.
 
-**By name:** 1 being made, 1,023 to come. [The page on 0.4.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,830 React components.
+**By name:** 1,023 to come. [The page on 0.4.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,830 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
-| Components | 0 | 1 | 451 |
+| Components | 0 | 0 | 451 |
 | Charts | 0 | 0 | 31 |
 | Effects | 0 | 0 | 53 |
 | Animated icons | 0 | 0 | 19 |

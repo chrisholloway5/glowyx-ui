@@ -437,6 +437,8 @@ const unseen: Readonly<Record<string, string>> = {
   "components/ui/parameter-list.tsx link": "The words of a link to the page itself.",
   "components/ui/question-list.tsx copyLink": "The words of a button.",
   "components/ui/record-picker.tsx getHref": "Tried in record-picker.test.tsx.",
+  "components/ui/rich-text-editor.tsx link":
+    "What the editor tells, once lib/rich-text-format.ts has looked at it.",
   "components/ui/sample-people.tsx src": "A picture.",
   "components/ui/structured-data.tsx address": "Data for search engines, which nobody can press.",
   "components/ui/structured-data.tsx href": "Data for search engines, which nobody can press.",

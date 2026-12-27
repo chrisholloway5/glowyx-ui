@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->700 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->142 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->701 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->142 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -10,7 +10,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 <!-- sync:contents -->
 
-[Forms and inputs](#forms-and-inputs) (94) ·
+[Forms and inputs](#forms-and-inputs) (95) ·
 [Dates and times](#dates-and-times) (46) ·
 [Data display](#data-display) (72) ·
 [Media](#media) (36) ·
@@ -111,6 +111,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Repeater](https://glowyx-ui.com/docs/components/repeater/) | A group of fields people can add, remove and put in order, as often as needed. |
 | [Request Builder](https://glowyx-ui.com/docs/components/request-builder/) | Puts an API call together: method, address, parameters, headers and body, then sends it. |
 | [Resizable Textarea](https://glowyx-ui.com/docs/components/resizable-textarea/) | A text area with a handle that also works by finger and by keys, and row limits. |
+| [Rich Text Editor](https://glowyx-ui.com/docs/components/rich-text-editor/) | Formatted text with headings, lists and links, for comments, articles and mails. |
 | [Save Status](https://glowyx-ui.com/docs/components/save-status/) | Says that a field or page saves itself: saving, saved, or not saved with a retry. |
 | [Schema Form](https://glowyx-ui.com/docs/components/schema-form/) | Draws a whole form from a list of its fields, with your own controls where needed. |
 | [Scope Picker](https://glowyx-ui.com/docs/components/scope-picker/) | Choose parts of an organisation, with or without what is below, and except some. |
