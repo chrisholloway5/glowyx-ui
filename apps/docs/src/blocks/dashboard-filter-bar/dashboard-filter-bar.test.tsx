@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { type UseDashboardStateOptions, useDashboardState } from "glowyx-ui";
+import { useDashboardState } from "glowyx-ui";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { DashboardFilterBar, type DashboardFilterBarProps } from "./dashboard-filter-bar";
@@ -26,19 +26,13 @@ testSectionContract(DashboardFilterBar, {
   ],
 });
 
-const schema: UseDashboardStateOptions["schema"] = {
-  country: {
-    kind: "options",
-    label: "Country",
-    values: ["de", "it", "fr"],
-    names: { de: "Germany", it: "Italy", fr: "France" },
-  },
-  channel: { kind: "options", label: "Channel", values: ["shop", "web"] },
-  total: { kind: "number", label: "Order total" },
-};
-
 function App({ initial, ...props }: DashboardFilterBarProps & { initial?: string }) {
-  const state = useDashboardState({ schema, store: "memory", initial, locale: "en-US" });
+  const state = useDashboardState({
+    fields: data.fields,
+    store: "memory",
+    initial,
+    locale: "en-US",
+  });
   return (
     <>
       <DashboardFilterBar {...props} state={state} />

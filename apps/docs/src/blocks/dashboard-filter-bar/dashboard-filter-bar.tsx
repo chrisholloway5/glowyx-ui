@@ -8,7 +8,6 @@ import {
   Input,
   NativeSelect,
   NativeSelectOption,
-  type QueryCondition,
   type QueryField,
   Section,
   SectionHeader,
@@ -67,29 +66,14 @@ export function DashboardFilterBar({ state, ...props }: DashboardFilterBarProps)
   return state ? <Bar {...props} state={state} /> : <Own {...props} />;
 }
 
-const schemaOf = (fields: readonly QueryField[]) =>
-  Object.fromEntries(
-    fields.map(({ id, label, kind, options }) => [
-      id,
-      {
-        kind: kind === "choice" || kind === "boolean" ? ("options" as const) : kind,
-        label,
-        ...(options && {
-          values: options.map((one) => one.value),
-          names: Object.fromEntries(options.map((one) => [one.value, one.label])),
-        }),
-      },
-    ]),
-  );
-
 /** The section with a state of its own, which leaves the address alone. */
 function Own(props: Omit<DashboardFilterBarProps, "state">) {
   const { fields = ourFields, labels, locale = ourLocale } = props;
   const state = useDashboardState({
-    schema: schemaOf(fields),
+    fields,
     store: "memory",
     locale,
-    labels: { ...ourLabels.state, ...labels?.state },
+    labels: { ...ourLabels.state, conditions: labels?.words ?? ourLabels.words, ...labels?.state },
   });
   return <Bar {...props} state={state} />;
 }
@@ -117,10 +101,7 @@ function Bar({
   const number = new Intl.NumberFormat(locale);
   const pending = isPending ?? state.pending;
   const periodWords = (period: DashboardPeriod) =>
-    describeDashboardState(
-      { period, filters: [] },
-      { schema: {}, labels: { ...ourLabels.state, ...given?.state }, locale },
-    );
+    describeDashboardState({ period }, { labels: { ...ourLabels.state, ...given?.state }, locale });
 
   // ---- What the sample counts.
   const found = orders.filter((order) =>
@@ -142,12 +123,6 @@ function Bar({
     locale,
     size: "sm" as const,
   };
-  const change = (next: QueryCondition[], condition: QueryCondition | undefined) =>
-    state.set({
-      // One condition for each field: the newest wins.
-      filters: next.filter((one) => one === condition || one.field !== condition?.field),
-    });
-
   // ---- The period, on a wide section and in the sheet.
   const period = (value: DashboardPeriod, onValueChange: (value: DashboardPeriod) => void) => (
     <Period
@@ -222,7 +197,8 @@ function Bar({
               <FilterBar
                 {...bar}
                 value={state.filters}
-                onValueChange={(next, { condition }) => change(next, condition)}
+                // Of one field the newest condition counts.
+                onValueChange={(filters) => state.set({ filters })}
               />
             ) : (
               <Button variant="outline" size="sm" disabled focusableWhenDisabled>
@@ -247,7 +223,9 @@ function Bar({
           </p>
           {state.dropped.length > 0 && (
             <p className="min-w-0 rounded-md border border-border px-3 py-2 text-sm wrap-anywhere">
-              {labels.dropped(state.dropped.join("; "))}
+              {labels.dropped(
+                state.dropped.map(({ label, text }) => `${label}: ${text}`).join("; "),
+              )}
             </p>
           )}
         </div>

@@ -17,7 +17,7 @@ export default {
   makeItYours: [
     {
       text: "Give it your `useDashboardState`, so that the filters stand in the address, and your fields. The page below is your `children`; without it the sample orders are counted.",
-      code: 'const state = useDashboardState({ schema, initial });\n\n<DashboardFilterBar state={state} fields={fields} matches={data?.total} pending={isLoading}>\n  <SalesCards period={state.period} filters={state.filters} />\n</DashboardFilterBar>;',
+      code: 'const state = useDashboardState({ fields, initial });\n\n<DashboardFilterBar state={state} fields={fields} matches={data?.total} pending={isLoading}>\n  <SalesCards period={state.period} filters={state.filters} />\n</DashboardFilterBar>;',
     },
     {
       text: "`views` are queries with a name. With `onSaveView` people can update the one that they changed, or save the page as a new one. Keep them on your server.",
