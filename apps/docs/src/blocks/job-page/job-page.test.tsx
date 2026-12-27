@@ -300,6 +300,18 @@ it("knows on the next visit that somebody applied from here, and lets them apply
   await waitFor(() => expect(document.activeElement).toBe(field("Name")));
 });
 
+it("stays as it is for somebody who has begun, also when another tab has sent one", async () => {
+  drawForm(vi.fn(), "twice");
+  await userEvent.type(field("Name"), "Ama");
+  const note = JSON.stringify({ value: "2026-12-01", at: Date.now() });
+  localStorage.setItem("job-page-twice-applied", note);
+  act(() => void window.dispatchEvent(new StorageEvent("storage")));
+  expect(field("Name")).toHaveProperty("value", "Ama");
+  cleanup();
+  drawForm(vi.fn(), "twice");
+  await screen.findByText(/^You applied here on /);
+});
+
 it("doesn't vanish at midnight from under somebody who has begun", async () => {
   at("2030-01-31T22:59:00Z");
   drawForm(vi.fn(), "late");
