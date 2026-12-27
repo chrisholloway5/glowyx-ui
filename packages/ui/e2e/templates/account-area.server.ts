@@ -631,6 +631,9 @@ export function serverTests(): void {
       const [first, ...others] = await billsOf(odile);
       expect(others).toHaveLength(count);
       expect(first).toMatchObject({ amount: "3.67", status: "paid", date: "2027-01-21" });
+      // The key of one change says nothing of another.
+      const other = { ...paid, plan: "estate" };
+      expect((await odile.refused("changePlan", other)).message).toContain("another payment");
       // The same press on a page that was open before all that.
       expect((await odile.refused("changePlan", { ...paid, key: "three" })).ok).toBe(false);
       expect(await billsOf(odile)).toHaveLength(count + 1);

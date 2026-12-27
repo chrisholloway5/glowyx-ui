@@ -5,7 +5,7 @@ import type { Notifications } from "@/components/settings-notifications/settings
 import type { Profile } from "@/components/settings-profile/settings-profile-data";
 import type { SecurityEvent } from "@/components/settings-security/settings-security-data";
 import type { Session } from "@/components/settings-sessions/settings-sessions-data";
-import type { Key } from "@/lib/acts";
+import type { Key, PlanChoice } from "@/lib/acts";
 import type { Mail } from "@/mails/letters";
 import type { KeptPlan, Missing, Sum } from "./plan-sum";
 import { sampleDatabase } from "./sample";
@@ -113,7 +113,7 @@ export type Payment = {
   state: "paid" | "refused" | "open";
   /** Of an open one: when the bank answers. */
   settlesAt: number;
-} & ({ sum: Pick<Sum, "after" | "lines" | "dueNow"> } | { bill: string });
+} & ({ choice: PlanChoice; sum: Pick<Sum, "after" | "lines" | "dueNow"> } | { bill: string });
 
 export interface Place {
   id: string;

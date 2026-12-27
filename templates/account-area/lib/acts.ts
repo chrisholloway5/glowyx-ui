@@ -343,7 +343,7 @@ export interface BillingService {
   quotePlan(input: PlanChoice): Answer<PlanQuote>;
   /**
    * Pays `dueNow`, which has to be what the server would ask for now, and changes the plan. With a `key` that it
-   * knows it does nothing, and says what came of it the first time.
+   * knows it does nothing, and says what came of it the first time. Refuse a known key with another choice.
    */
   changePlan(input: PlanChoice & { dueNow: string; key: string }): Answer;
   /**

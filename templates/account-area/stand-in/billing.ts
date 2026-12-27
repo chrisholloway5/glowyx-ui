@@ -329,7 +329,11 @@ export const billingService = served<BillingService>({
     if (!key) throw new Refused({ message: "That can’t be done without a key." });
 
     // The same change once more: it says what came of it, and pays nothing.
+    const choice = choiceIn(input);
     const before = place.payments.find((payment) => payment.key === key);
+    if (before && !("sum" in before && isSameChoice(before.choice, choice))) {
+      throw new Refused({ message: "This key belongs to another payment. Load the page again." });
+    }
     if (before?.state === "paid") return undefined;
     if (before?.state === "open") throw new Refused({ underWay: true });
     if (before) throw new Refused({ message: refusal });
@@ -339,7 +343,6 @@ export const billingService = served<BillingService>({
       });
     }
 
-    const choice = choiceIn(input);
     const { plan, members } = place;
     const isNothing = isSameChoice(plan, choice) && !plan.coming && plan.status !== "ending";
     if (isNothing) throw new Refused({ message: "This is what you have already." });
@@ -356,7 +359,7 @@ export const billingService = served<BillingService>({
       });
     }
 
-    const payment = { key, by: person.id, sum, settlesAt: 0 };
+    const payment = { key, by: person.id, choice, sum, settlesAt: 0 };
     if (sum.dueNow > 0) {
       proven(here);
       if (!place.payment) {
