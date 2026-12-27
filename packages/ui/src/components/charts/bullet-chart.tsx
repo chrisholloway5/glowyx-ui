@@ -1,0 +1,409 @@
+"use client";
+
+import { cn } from "cn";
+import { type ForwardedRef, forwardRef, type ReactElement, type RefAttributes } from "react";
+import { useFormatLocale } from "../../hooks/use-format-locale.js";
+import type { PartProps } from "../../hooks/use-part.js";
+import {
+  exactFormat,
+  type LabelKey,
+  labelOf,
+  type NumericKey,
+  readValue,
+  round,
+} from "../../lib/chart-utils.js";
+import { measureScale } from "../../lib/measure-scale.js";
+import { ChartFigure, type ChartFigureProps } from "./chart-figure.js";
+
+export interface BulletChartLabels {
+  /** What stands for a range in the table's head. */
+  range: string;
+  /** The name of the second mark. */
+  compare: string;
+  /** Said after the name of a row where less is better. */
+  lower: string;
+  summary: (reached: number, total: number) => string;
+}
+
+export interface BulletChartOwnProps<T extends object = object>
+  extends Omit<ChartFigureProps, "animate"> {
+  data: readonly T[];
+  /** The field that names the rows. */
+  index: LabelKey<T>;
+  /** The field with the figure. */
+  valueKey: NumericKey<T>;
+  /** The field with its target. Default none. */
+  targetKey?: NumericKey<T> | undefined;
+  /** A field with the ends of the three ranges of a row, `[low, middle, high]`. Default none. */
+  bandsKey?: (keyof T & string) | undefined;
+  /** The same ends for every row. Default none. */
+  bands?: readonly number[] | undefined;
+  /** A field with a second figure, such as last year's, drawn thin. Default none. */
+  compareKey?: NumericKey<T> | undefined;
+  /** What the ranges mean, from the worst. Default "Poor", "Fair" and "Good". */
+  bandLabels?: readonly string[] | undefined;
+  /** Less is better: the good range comes first. Default false. */
+  lowerIsBetter?: boolean | undefined;
+  /** A field that says it for a row. Default none. */
+  lowerIsBetterKey?: (keyof T & string) | undefined;
+  /** Default "Actual". */
+  valueLabel?: string | undefined;
+  /** Default "Target". */
+  targetLabel?: string | undefined;
+  /** Each row on a scale of its own, or all on one. Default "own". */
+  scale?: "own" | "shared" | undefined;
+  /** Rows of bars, or columns. Default "horizontal". */
+  orientation?: "horizontal" | "vertical" | undefined;
+  /** A field with a second line under the name, such as the unit. Default none. */
+  detailKey?: (keyof T & string) | undefined;
+  /** A field with the `Intl.NumberFormatOptions` of a row. Default `format`. */
+  formatKey?: (keyof T & string) | undefined;
+  /** The other words. Default English. */
+  labels?: Partial<BulletChartLabels> | undefined;
+}
+
+export type BulletChartProps<T extends object = object> = BulletChartOwnProps<T> &
+  Omit<PartProps<"figure">, "children" | "defaultValue">;
+
+type ErasedProps = Omit<
+  BulletChartOwnProps<object>,
+  | "index"
+  | "valueKey"
+  | "targetKey"
+  | "compareKey"
+  | "bandsKey"
+  | "lowerIsBetterKey"
+  | "detailKey"
+  | "formatKey"
+> &
+  Omit<PartProps<"figure">, "children" | "defaultValue"> & {
+    index: string;
+    valueKey: string;
+    targetKey?: string | undefined;
+    compareKey?: string | undefined;
+    bandsKey?: string | undefined;
+    lowerIsBetterKey?: string | undefined;
+    detailKey?: string | undefined;
+    formatKey?: string | undefined;
+  };
+
+const slot = "bullet-chart";
+const words: BulletChartLabels = {
+  range: "Range",
+  compare: "Before",
+  lower: "lower is better",
+  summary: (reached, total) => `${reached} of ${total} reach their target.`,
+};
+/** How dark a range is, from the worst. */
+const shades = ["bg-muted-foreground/45", "bg-muted-foreground/28", "bg-muted-foreground/14"];
+const heights = { sm: "h-4", md: "h-6", lg: "h-8" } as const;
+const widths = { sm: "w-3", md: "w-5", lg: "w-7" } as const;
+const mark = "absolute [print-color-adjust:exact]";
+const inked = "forced-colors:bg-[CanvasText]";
+
+const field = (row: object, key: string | undefined) =>
+  key === undefined ? undefined : (row as Record<string, unknown>)[key];
+
+const Chart = forwardRef<HTMLElement, ErasedProps>(function BulletChart(
+  {
+    data,
+    index,
+    valueKey,
+    targetKey,
+    bandsKey,
+    bands,
+    compareKey,
+    bandLabels = ["Poor", "Fair", "Good"],
+    lowerIsBetter = false,
+    lowerIsBetterKey,
+    valueLabel = "Actual",
+    targetLabel = "Target",
+    scale = "own",
+    orientation = "horizontal",
+    detailKey,
+    formatKey,
+    labels: givenLabels,
+    size = "md",
+    format,
+    locale: given,
+    indexLabel,
+    noValueLabel = "No data",
+    ...props
+  },
+  ref: ForwardedRef<HTMLElement>,
+) {
+  const locale = useFormatLocale(given);
+  const labels = { ...words, ...givenLabels };
+  const upright = orientation === "vertical";
+
+  const read = data.map((row) => {
+    const given = field(row, bandsKey);
+    const ends = (Array.isArray(given) ? given : (bands ?? [])).filter(
+      (end): end is number => typeof end === "number" && Number.isFinite(end),
+    );
+    return {
+      row,
+      name: labelOf(row, index),
+      value: readValue(row, valueKey),
+      target: targetKey === undefined ? null : readValue(row, targetKey),
+      compare: compareKey === undefined ? null : readValue(row, compareKey),
+      ends: [...ends].sort((a, b) => a - b),
+      lower: lowerIsBetterKey === undefined ? lowerIsBetter : Boolean(field(row, lowerIsBetterKey)),
+    };
+  });
+  const reach = (rows: typeof read) => {
+    const numbers = rows.flatMap((r) =>
+      [r.value, r.target, r.compare, ...r.ends].filter((n): n is number => n !== null),
+    );
+    const max = Math.max(0, ...numbers);
+    const min = Math.min(0, ...numbers);
+    return { min, max: max > min ? max : min + 1 };
+  };
+  const shared = reach(read);
+
+  const rows = read.map((r) => {
+    const { min, max } = scale === "shared" ? shared : reach([r]);
+    const names = r.lower ? [...bandLabels].reverse() : bandLabels;
+    // The last range goes on to the end of the scale.
+    const zones = r.ends.map((to, i) => ({
+      to: i === r.ends.length - 1 ? max : to,
+      label: names[i] ?? "",
+      tone: "neutral" as const,
+    }));
+    const measure = measureScale({ min, max, value: r.value, target: r.target, bands: zones });
+    const own = field(r.row, formatKey) as Intl.NumberFormatOptions | undefined;
+    const number = exactFormat([r.value, r.target, r.compare], locale, own ?? format);
+    const write = (n: number | null) => (n === null ? noValueLabel : number.format(n));
+    const detail = field(r.row, detailKey);
+    return {
+      ...r,
+      measure,
+      detail: typeof detail === "string" ? detail : undefined,
+      valueText: write(r.value),
+      targetText: write(r.target),
+      compareText: write(r.compare),
+      rangeText: measure.band?.label ?? noValueLabel,
+      comparedAt: r.compare === null ? null : (r.compare - min) / (max - min),
+    };
+  });
+  const aimed = rows.filter((r) => r.value !== null && r.target !== null);
+  const met = aimed.filter((r) =>
+    r.lower
+      ? (r.value as number) <= (r.target as number)
+      : (r.value as number) >= (r.target as number),
+  );
+  const ranged = rows.some((r) => r.ends.length > 0);
+
+  const place = (from: number, to?: number) => ({
+    [upright ? "bottom" : "insetInlineStart"]: `${round(from * 100)}%`,
+    ...(to === undefined ? {} : { [upright ? "height" : "width"]: `${round((to - from) * 100)}%` }),
+  });
+
+  const drawing = (r: (typeof rows)[number]) => (
+    <div
+      data-slot={`${slot}-drawing`}
+      className={cn(
+        "relative",
+        upright ? cn("h-40", widths[size]) : cn("w-full min-w-16", heights[size]),
+      )}
+    >
+      {r.measure.bands.length === 0 ? (
+        <span
+          data-slot={`${slot}-band`}
+          className={cn(mark, "inset-0 bg-muted forced-colors:border")}
+        />
+      ) : (
+        r.measure.bands.map(({ start, end }, i) => (
+          <span
+            key={start}
+            data-slot={`${slot}-band`}
+            className={cn(
+              mark,
+              upright ? "inset-x-0" : "inset-y-0",
+              "forced-colors:border forced-colors:border-[CanvasText]",
+              shades[r.lower ? shades.length - 1 - i : i] ?? "bg-muted",
+            )}
+            style={place(start, end)}
+          />
+        ))
+      )}
+      {r.measure.fraction === null ? null : (
+        <span
+          data-slot={`${slot}-value`}
+          className={cn(mark, upright ? "inset-x-[30%]" : "inset-y-[30%]", "bg-primary", inked)}
+          style={place(
+            Math.min(r.measure.origin, r.measure.fraction),
+            Math.max(r.measure.origin, r.measure.fraction),
+          )}
+        />
+      )}
+      {r.comparedAt === null ? null : (
+        <span
+          data-slot={`${slot}-compare`}
+          className={cn(
+            mark,
+            "border-foreground border-dotted forced-colors:border-[CanvasText]",
+            upright ? "inset-x-[10%] border-t-2" : "inset-y-[10%] border-s-2",
+          )}
+          style={place(r.comparedAt)}
+        />
+      )}
+      {r.measure.target === null ? null : (
+        <span
+          data-slot={`${slot}-target`}
+          className={cn(
+            mark,
+            "bg-foreground",
+            inked,
+            upright ? "inset-x-[10%] h-[3px] translate-y-1/2" : "inset-y-[10%] -ms-px w-[3px]",
+          )}
+          style={place(r.measure.target)}
+        />
+      )}
+    </div>
+  );
+
+  const name = (r: (typeof rows)[number]) => (
+    <>
+      <bdi data-slot={`${slot}-name`} className="font-medium">
+        {r.name}
+      </bdi>
+      {r.detail || r.lower ? (
+        <span data-slot={`${slot}-detail`} className="block text-muted-foreground">
+          <bdi>{[r.detail, r.lower ? labels.lower : ""].filter(Boolean).join(", ")}</bdi>
+        </span>
+      ) : null}
+    </>
+  );
+  const head = "pb-1 font-normal text-muted-foreground";
+  const cell = "py-1.5 align-middle";
+  const number = cn(cell, "ps-3 text-end tabular-nums");
+  // In a narrow place the target and the range are heard and not seen.
+  const extra = "@max-md:sr-only";
+  const extras = [
+    { key: "target", head: targetLabel, shown: targetKey !== undefined },
+    { key: "range", head: labels.range, shown: ranged },
+    { key: "compare", head: labels.compare, shown: compareKey !== undefined },
+  ].filter((e) => e.shown);
+
+  const key = (sample: string, text: string) => (
+    <span data-slot={`${slot}-key-item`} className="flex min-w-0 items-center gap-1.5">
+      <span data-slot={`${slot}-key-sample`} className={cn("h-3 shrink-0", sample)} />
+      <span data-slot={`${slot}-key-text`} className="min-w-0 wrap-anywhere">
+        {text}
+      </span>
+    </span>
+  );
+
+  return (
+    <ChartFigure
+      {...props}
+      ref={ref}
+      slot={slot}
+      empty={rows.length === 0}
+      summaryText={aimed.length > 0 ? labels.summary(met.length, aimed.length) : undefined}
+    >
+      {upright ? (
+        <div
+          data-slot={`${slot}-columns`}
+          aria-hidden="true"
+          className="flex flex-wrap justify-center gap-4"
+        >
+          {rows.map((r) => (
+            <div
+              key={r.name}
+              data-slot={`${slot}-column`}
+              className="flex w-24 min-w-0 flex-col items-center gap-1 text-center wrap-anywhere"
+            >
+              <span data-slot={`${slot}-figure`} className="tabular-nums" suppressHydrationWarning>
+                {r.valueText}
+              </span>
+              {drawing(r)}
+              <span data-slot={`${slot}-caption-name`} className="min-w-0 max-w-full">
+                {name(r)}
+              </span>
+            </div>
+          ))}
+        </div>
+      ) : null}
+      <div data-slot={`${slot}-rows`} className={cn("min-w-0", upright && "sr-only")}>
+        <table data-slot={`${slot}-values`} className="w-full border-collapse text-start">
+          <caption data-slot={`${slot}-title`} className="sr-only">
+            {props.label}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col" className={cn(head, "pe-3 text-start")}>
+                {indexLabel ?? index}
+              </th>
+              {upright ? null : <td className="w-full" />}
+              <th scope="col" className={cn(head, "ps-3 text-end")}>
+                {valueLabel}
+              </th>
+              {extras.map((e) => (
+                <th key={e.key} scope="col" className={cn(head, "ps-3 text-end", "@max-md:p-0")}>
+                  <span data-slot={`${slot}-head`} className={extra}>
+                    {e.head}
+                  </span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.name} data-slot={`${slot}-row`}>
+                <th
+                  scope="row"
+                  className={cn(cell, "max-w-40 pe-3 text-start font-normal wrap-anywhere")}
+                >
+                  {name(r)}
+                </th>
+                {upright ? null : (
+                  <td aria-hidden="true" className={cell}>
+                    {drawing(r)}
+                  </td>
+                )}
+                <td className={number} suppressHydrationWarning>
+                  <bdi>{r.valueText}</bdi>
+                </td>
+                {extras.map((e) => (
+                  <td key={e.key} className={cn(number, "@max-md:p-0")} suppressHydrationWarning>
+                    <span data-slot={`${slot}-${e.key}-text`} className={extra}>
+                      <bdi>
+                        {e.key === "target"
+                          ? r.targetText
+                          : e.key === "range"
+                            ? r.rangeText
+                            : r.compareText}
+                      </bdi>
+                    </span>
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {targetKey !== undefined || compareKey !== undefined ? (
+        <div
+          data-slot={`${slot}-key`}
+          aria-hidden="true"
+          className="flex min-w-0 flex-wrap gap-x-4 gap-y-1 text-muted-foreground"
+        >
+          {targetKey === undefined ? null : key(cn("w-[3px] bg-foreground", inked), targetLabel)}
+          {compareKey === undefined
+            ? null
+            : key(
+                "border-foreground border-s-2 border-dotted forced-colors:border-[CanvasText]",
+                labels.compare,
+              )}
+        </div>
+      ) : null}
+    </ChartFigure>
+  );
+});
+
+/** Figures against their targets and ranges, one compact row each. */
+export const BulletChart = Chart as unknown as <T extends object>(
+  props: BulletChartProps<T> & RefAttributes<HTMLElement>,
+) => ReactElement;
