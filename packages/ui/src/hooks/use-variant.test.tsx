@@ -143,6 +143,12 @@ describe("useVariant", () => {
     expect(onVariantChange).toHaveBeenCalledWith(result.current);
   });
 
+  it("tells once of a forced one too, which is there from the start", () => {
+    const onVariantChange = vi.fn();
+    use(nextName(), ["a", "b"], { forced: "b", onVariantChange });
+    expect(onVariantChange.mock.calls).toEqual([["b"]]);
+  });
+
   it("takes another tab's choice", () => {
     vi.spyOn(Math, "random").mockReturnValue(0);
     const name = nextName();
@@ -220,7 +226,9 @@ describe("useVariant", () => {
   it("always finds one, also at the very end and with weights that are no numbers", () => {
     vi.spyOn(Math, "random").mockReturnValue(1 - 2 ** -53);
     expect(use(nextName(), ["a", "b", "c"], { weights: [0.1, 0.2, 0.7] }).result.current).toBe("c");
-    expect(use(nextName(), ["a", "b"], { weights: [1, 0] }).result.current).toBe("a");
+    // The last one here is never to be chosen, however the sums come out.
+    const weights = [0.1, 0.2, 0.7, 0];
+    expect(use(nextName(), ["a", "b", "c", "d"], { weights }).result.current).toBe("c");
     expect(use(nextName(), ["a", "b"], { weights: [Number.NaN, 1] }).result.current).toBe("b");
   });
 
@@ -242,5 +250,7 @@ describe("useVariant", () => {
     expect(use(nextName(), ["a", "b"], { weights: [9, 1] }).result.current).toBe("a");
     random.mockReturnValue(0.91);
     expect(use(nextName(), ["a", "b"], { weights: [9, 1] }).result.current).toBe("b");
+    // One without a weight counts 1.
+    expect(use(nextName(), ["a", "b"], { weights: [9] }).result.current).toBe("b");
   });
 });
