@@ -78,8 +78,8 @@ export const billTo: BillTo = { company: "", address: "", taxNumber: "", email: 
 export const usage: readonly Usage[] = [];
 export const bills: readonly Bill[] = [];
 
-/** Where one goes from here. */
-export const hrefs = {
+/** Where one goes from here. `null` leaves a link out, for whoever that page is closed to. */
+export const hrefs: Record<"plan" | "seats" | "cancel", string | null> & { bills: string } = {
   plan: inside.plan.href,
   seats: `${inside.plan.href}#seats`,
   bills: inside.bills.href,

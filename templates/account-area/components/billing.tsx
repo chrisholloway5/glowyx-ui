@@ -2,13 +2,15 @@
 
 import { InlineMessage } from "glowyx-ui";
 import { SettingsBilling } from "@/components/settings-billing/settings-billing";
+import { hrefs } from "@/components/settings-billing/settings-billing-data";
 import type { DataOf } from "@/lib/acts";
 import { useFormats } from "@/lib/formats";
-import { useChange } from "./session";
+import { useChange, useSession } from "./session";
 
 export function Billing({ data: { bills } }: { data: DataOf<"billing"> }) {
   const change = useChange();
   const { locale } = useFormats();
+  const { me } = useSession();
   // The frame round the page says whom to ask.
   if (!bills) return null;
   const { subscription, payment, billTo, usage, last, isUnderWay } = bills;
@@ -27,6 +29,9 @@ export function Billing({ data: { bills } }: { data: DataOf<"billing"> }) {
         billTo={billTo}
         usage={usage}
         bills={last}
+        {...(!me?.rights.includes("plan") && {
+          hrefs: { ...hrefs, plan: null, seats: null, cancel: null },
+        })}
         actions={{
           replaceCard: async () => {
             const said = await change("startCard", null, { action: "change the card" });
