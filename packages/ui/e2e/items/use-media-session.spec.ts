@@ -14,6 +14,7 @@ test.beforeEach(({ page }) =>
       given.set(action, handler);
     };
     Object.assign(window, {
+      knows: (action: MediaSessionAction) => given.has(action),
       press: (action: MediaSessionAction, seekTime?: number) =>
         given.get(action)?.({ action, ...(seekTime !== undefined && { seekTime }) }),
     });
@@ -28,6 +29,13 @@ const press = (page: Page, action: MediaSessionAction, seekTime?: number) =>
         seekTime,
       ),
     [action, seekTime] as const,
+  );
+
+/** Whether the browser took a button for it. WebKit on Linux has none that goes to a place. */
+const knows = (page: Page, action: MediaSessionAction) =>
+  page.evaluate(
+    (action) => (window as unknown as { knows: (action: string) => boolean }).knows(action),
+    action,
   );
 
 /** WebKit on Windows has none. */
@@ -51,9 +59,11 @@ test("gives the panel to who began to play last, and its buttons drive that one 
   await expect.poll(() => panel(page)).toBe("Low Tide, playing");
   await press(page, "seekto", 12);
   await press(page, "seekforward");
-  await expect(page.getByRole("button", { name: "Low Tide" })).toHaveText("Low Tide: plays at 22");
+  const place = (await knows(page, "seekto")) ? 22 : 10;
+  const tide = page.getByRole("button", { name: "Low Tide" });
+  await expect(tide).toHaveText(`Low Tide: plays at ${place}`);
   await press(page, "pause");
-  await expect(page.getByRole("button", { name: "Low Tide" })).toHaveText("Low Tide: rests at 22");
+  await expect(tide).toHaveText(`Low Tide: rests at ${place}`);
   await page.getByRole("button", { name: "Night Bus" }).click();
   await expect.poll(() => panel(page)).toBe("Night Bus, playing");
   await page.getByRole("button", { name: "Away" }).click();
