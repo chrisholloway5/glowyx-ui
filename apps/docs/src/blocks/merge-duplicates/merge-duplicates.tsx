@@ -9,6 +9,7 @@ import {
   EmptyStateTitle,
   InlineEdit,
   type InlineEditLabels,
+  isPlainDate,
   useAnnounce,
   useStableCallback,
 } from "glowyx-ui";
@@ -18,6 +19,7 @@ import {
   forwardRef,
   type MouseEvent,
   type ReactNode,
+  useEffect,
   useId,
   useLayoutEffect,
   useRef,
@@ -33,12 +35,15 @@ import {
   labels as ourLabels,
   locale as ourLocale,
   pairs as ourPairs,
+  timeZone as ourTimeZone,
   text,
 } from "./merge-duplicates-data";
 import { sampleActions } from "./merge-duplicates-sample";
 
 /** Buttons don't react for so long after another pair has taken the place of one. */
 const HOLD = 400;
+/** After so long without an answer the page says that nobody knows. */
+const PATIENCE = 30_000;
 
 export interface MergeDuplicatesProps extends Omit<ComponentPropsWithoutRef<"section">, "title"> {
   title?: ReactNode;
@@ -51,32 +56,79 @@ export interface MergeDuplicatesProps extends Omit<ComponentPropsWithoutRef<"sec
   headingLevel?: 1 | 2 | 3 | undefined;
   labels?: Partial<typeof ourLabels> | undefined;
   editLabels?: Partial<InlineEditLabels> | undefined;
+  timeZone?: string | undefined;
   locale?: string | undefined;
 }
 
 type Choice = { from?: string; mended?: string; items?: readonly string[] };
-type Reason = "only" | "same" | "fuller" | "newer" | "none";
+type Reason = "only" | "same" | "lookSame" | "fuller" | "newer" | "differ" | "none";
+
+/** What was chosen for a pair, as long as its records stay what they are. */
+interface Chosen {
+  fields: Readonly<Record<string, Choice>>;
+  /** Of three, the one that isn't the same. */
+  out?: string | undefined;
+}
 
 interface Done {
   pair: string;
   kind: "merge" | "apart";
+  /** The record that the others went into, and the names of all. */
   label: string;
+  name: string;
   seq: number;
   status: "sending" | "done" | "undoing" | "failed";
 }
 
 const isEmpty = (value: unknown) =>
-  value === undefined || value === null || value === "" || (Array.isArray(value) && !value.length);
-const textOf = (value: unknown) =>
-  Array.isArray(value) ? value.join(", ") : isEmpty(value) ? "" : String(value);
+  value === undefined ||
+  value === null ||
+  (typeof value === "string" && !value.trim()) ||
+  (Array.isArray(value) && !value.length);
+/** Another text for each value that isn't the same: 40 and "40", or two addresses. */
+function keyOf(value: unknown): string {
+  try {
+    const plain = (_: string, one: unknown) => (typeof one === "bigint" ? `${one}n` : one);
+    return JSON.stringify(value, plain) ?? "";
+  } catch {
+    // One that holds itself.
+    return String(value);
+  }
+}
+const isSame = (one: unknown, other: unknown) => keyOf(one) === keyOf(other);
+const textOf = (value: unknown) => {
+  if (isEmpty(value)) return "";
+  if (Array.isArray(value)) return value.join(", ");
+  return typeof value === "object" ? keyOf(value) : String(value);
+};
+/** What the eye makes of it: one blank for many, and nothing for a sign without a picture. */
+const looksOf = (value: unknown) =>
+  textOf(value)
+    .normalize("NFKC")
+    .replace(/\p{Cf}/gu, "")
+    .replace(/\s+/g, " ")
+    .trim();
 const itemsOf = (value: unknown): unknown[] =>
   isEmpty(value) ? [] : Array.isArray(value) ? value : [value];
-const keyOf = (value: unknown) => JSON.stringify(value) ?? "";
 
-/** The record that was made first. Where a day can't be read, it keeps the order given. */
-function oldestOf(records: readonly DoubleRecord[]) {
-  const at = (record: DoubleRecord) => Date.parse(record.createdAt) || Number.POSITIVE_INFINITY;
-  return [...records].sort((a, b) => at(a) - at(b))[0];
+/** The records from the oldest on, or undefined where nobody knows which of them is older. */
+function byAge(records: readonly DoubleRecord[]) {
+  const dated = records.map((record) => ({ record, at: Date.parse(record.createdAt) }));
+  const isKnown = new Set(dated.map(({ at }) => at)).size === records.length;
+  if (!isKnown || dated.some(({ at }) => Number.isNaN(at))) return undefined;
+  return dated.sort((a, b) => a.at - b.at).map(({ record }) => record);
+}
+
+/** Whether a text holds the other one as whole words: "Acme Ltd" holds "Acme", and "joann@" no "ann@". */
+function holds(whole: string, part: string) {
+  const [all, some] = [whole, part].map(
+    (text) =>
+      ` ${text
+        .toLowerCase()
+        .replace(/[\s,;()]+/g, " ")
+        .trim()} `,
+  );
+  return !!all && !!some && all.includes(some);
 }
 
 /** Which record's value is taken for a field, and why. */
@@ -85,23 +137,29 @@ function chosenFirst(records: readonly DoubleRecord[], field: string) {
   const [first, ...rest] = filled;
   if (!first) return { from: records[0]?.id ?? "", reason: "none" as Reason };
   if (rest.length === 0) return { from: first.id, reason: "only" as Reason };
-  const value = (record: DoubleRecord) => textOf(record.values[field]);
-  if (rest.every((record) => value(record) === value(first))) {
+  const value = (record: DoubleRecord) => record.values[field];
+  if (rest.every((record) => isSame(value(record), value(first)))) {
     return { from: first.id, reason: "same" as Reason };
   }
+  const newest = byAge(filled)?.at(-1);
+  if (rest.every((record) => looksOf(value(record)) === looksOf(value(first)))) {
+    return { from: (newest ?? first).id, reason: "lookSame" as Reason };
+  }
   const fuller = filled.find((record) =>
-    filled.every((other) => value(record).toLowerCase().includes(value(other).toLowerCase())),
+    filled.every((other) => holds(textOf(value(record)), textOf(value(other)))),
   );
   if (fuller) return { from: fuller.id, reason: "fuller" as Reason };
-  const newest = [...filled].sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))[0];
-  return { from: (newest ?? first).id, reason: "newer" as Reason };
+  return newest
+    ? { from: newest.id, reason: "newer" as Reason }
+    : { from: first.id, reason: "differ" as Reason };
 }
 
-/** Each value of a field with several, once. */
-function allOf(records: readonly DoubleRecord[], field: string) {
+/** Each value of a field, once. A list is one value where it is taken `whole`. */
+function allOf(records: readonly DoubleRecord[], field: string, whole = false) {
   const found = new Map<string, unknown>();
-  for (const record of records) {
-    for (const item of itemsOf(record.values[field])) found.set(keyOf(item), item);
+  for (const { values } of records) {
+    for (const item of whole ? [values[field]] : itemsOf(values[field]))
+      found.set(keyOf(item), item);
   }
   return found;
 }
@@ -144,6 +202,7 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
       headingLevel = 2,
       labels: ownLabels,
       editLabels = ourEditLabels,
+      timeZone = ourTimeZone,
       locale = ourLocale,
       className,
       onFocus,
@@ -158,27 +217,43 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
     const Below = `h${headingLevel + 1}` as "h3";
     const written = new Intl.NumberFormat(locale);
     const list = new Intl.ListFormat(locale, { type: "conjunction" });
-    const day = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" });
-    const madeOn = (record: DoubleRecord) => {
-      const time = new Date(record.createdAt);
-      return Number.isNaN(time.getTime()) ? record.createdAt : day.format(time);
+    const madeOn = ({ createdAt }: DoubleRecord) => {
+      const time = new Date(createdAt);
+      if (Number.isNaN(time.getTime())) return createdAt;
+      // A plain day is that day everywhere.
+      const zone = isPlainDate(createdAt) ? "UTC" : timeZone;
+      return time.toLocaleDateString(locale, { dateStyle: "medium", timeZone: zone });
     };
+    const nameOf = (pair: DoublePair) => list.format(pair.records.map((record) => record.label));
 
     // ---- Which pair is looked at.
 
-    const [gone, setGone] = useState<ReadonlySet<string>>(new Set());
+    /** The pairs that are settled here, each with the records that went into another one. */
+    const [gone, setGone] = useState<ReadonlyMap<string, readonly string[]>>(new Map());
     const goneNow = useRef(gone);
-    const change = (next: (ids: Set<string>) => void) => {
-      const ids = new Set(goneNow.current);
-      next(ids);
-      goneNow.current = ids;
-      setGone(ids);
-    };
+    const change = useStableCallback((next: (all: Map<string, readonly string[]>) => void) => {
+      const all = new Map(goneNow.current);
+      next(all);
+      goneNow.current = all;
+      setGone(all);
+    });
     const [done, setDone] = useState<Done | null>(null);
     const [refused, setRefused] = useState<Readonly<Record<string, string>>>({});
-    const [notice, setNotice] = useState("");
+    /** With `pair`, it is about one that came back, and stands there once that is open. */
+    const [notice, setNotice] = useState<{ text: string; pair?: string }>({ text: "" });
+    /** Sent long ago, and nobody has answered: the names of the pairs, by the number of the try. */
+    const [unanswered, setUnanswered] = useState<Readonly<Record<number, string>>>({});
     const [sampled, setSampled] = useState(false);
-    const queue = pairs.filter((pair) => !gone.has(pair.id));
+    const [putOff, setPutOff] = useState<readonly string[]>([]);
+    // One alone has no double any more.
+    const waiting = pairs.filter((pair) => !gone.has(pair.id) && pair.records.length > 1);
+    // While the list is the old one, a record that has just gone into another still stands in other pairs.
+    const merged = new Set(pairs.flatMap((pair) => gone.get(pair.id) ?? []));
+    const isHeld = (pair: DoublePair) => pair.records.some((record) => merged.has(record.id));
+    const held = waiting.filter(isHeld).length;
+    const queue = waiting
+      .filter((pair) => !isHeld(pair))
+      .sort((a, b) => putOff.indexOf(a.id) - putOff.indexOf(b.id));
     const [last, setLast] = useState({ id: "", at: 0 });
     const current =
       queue.find((pair) => pair.id === last.id) ?? queue[Math.min(last.at, queue.length - 1)];
@@ -188,17 +263,21 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
 
     // ---- What is chosen in it.
 
-    const [picked, setPicked] = useState<{ of: string; picks: Record<string, Choice> }>({
-      of: "",
-      picks: {},
-    });
+    // For each pair, so that one that comes back has what was chosen in it.
+    const [picked, setPicked] = useState<Readonly<Record<string, Chosen>>>({});
     const of = `${current?.id} ${signature}`;
-    const picks = picked.of === of ? picked.picks : {};
+    const chosen = picked[of] ?? { fields: {} };
+    const picks = chosen.fields;
     const pick = (field: string, value: Choice) =>
-      setPicked({ of, picks: { ...picks, [field]: value } });
+      setPicked((all) => ({
+        ...all,
+        [of]: { ...chosen, fields: { ...picks, [field]: value } },
+      }));
 
-    const records = current?.records ?? [];
-    const kept = current && oldestOf(current.records);
+    const everyone = current?.records ?? [];
+    const records = everyone.filter((record) => record.id !== chosen.out);
+    const aged = byAge(records);
+    const kept = aged?.[0] ?? records[0];
     const rows = fields.map((field) => {
       const own = picks[field.id];
       if (field.many) {
@@ -223,14 +302,21 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
     const failedMessage = (result: { ok: boolean; message?: string | undefined } | undefined) =>
       result && !result.ok ? (result.message ?? labels.failed) : "";
 
+    const root = useRef<HTMLElement | null>(null);
     const send = useStableCallback(async (pair: DoublePair, seq: number, job: () => unknown) => {
       let why: string;
+      const patience = setTimeout(() => {
+        setUnanswered((all) => ({ ...all, [seq]: nameOf(pair) }));
+        announce(labels.noAnswer(nameOf(pair)));
+      }, PATIENCE);
       try {
         why = failedMessage((await job()) as { ok: boolean; message?: string } | undefined);
         if (!why && !actions) setSampled(true);
       } catch {
         why = labels.failed;
       }
+      clearTimeout(patience);
+      setUnanswered(({ [seq]: _, ...rest }) => rest);
       // An answer to an older try takes back nothing.
       if (latest.current.get(pair.id) !== seq) return !why;
       if (!why) {
@@ -239,11 +325,11 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
         );
         return true;
       }
-      change((ids) => ids.delete(pair.id));
+      change((all) => all.delete(pair.id));
       setDone((now) => (now?.seq === seq ? null : now));
-      const label = pair.records.map((record) => record.label);
-      const message = labels.refused(list.format(label), why);
+      const message = labels.refused(nameOf(pair), why);
       setRefused((all) => ({ ...all, [pair.id]: message }));
+      setNotice({ text: message, pair: pair.id });
       announce(message);
       return false;
     });
@@ -256,23 +342,51 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
       const seq = ++count.current;
       latest.current.set(pair.id, seq);
       const server = actions ?? sampleActions;
+      // An emptied field is said too, or your server would keep what stands there.
       const values = Object.fromEntries(
-        rows.filter((row) => !isEmpty(row.value)).map((row) => [row.field.id, row.value]),
+        rows.map((row) => [row.field.id, isEmpty(row.value) ? (row.all ? [] : null) : row.value]),
       );
-      change((ids) => ids.add(pair.id));
-      setDone({ pair: pair.id, kind, label: kept.label, seq, status: "sending" });
+      const went = records.filter((record) => record !== kept).map((record) => record.id);
+      change((all) => all.set(pair.id, kind === "merge" ? went : []));
+      setDone({
+        pair: pair.id,
+        kind,
+        label: kept.label,
+        name: nameOf(pair),
+        seq,
+        status: "sending",
+      });
       setRefused((all) => Object.fromEntries(Object.entries(all).filter(([id]) => id !== pair.id)));
-      setNotice("");
+      setNotice({ text: "" });
       toNext.current = true;
       const left = written.format(queue.length - 1);
       announce((kind === "merge" ? labels.merged : labels.apart)(queue.length - 1, left));
       const job =
         kind === "merge"
-          ? () => server.merge({ pair: pair.id, keep: kept.id, values })
+          ? () => server.merge({ pair: pair.id, keep: kept.id, values, records })
           : () => server.notSame(pair.id);
       sending.current.set(pair.id, send(pair, seq, job));
     };
 
+    const later = () => {
+      const next = current && (queue[at + 1] ?? queue[0]);
+      if (!next || next === current) return;
+      setPutOff((all) => [...all.filter((one) => one !== current.id), current.id]);
+      setLast({ id: next.id, at });
+      toNext.current = true;
+    };
+
+    // One that was settled and has been away is a new question when it comes again.
+    const away = useRef(new Set<string>());
+    useEffect(() => {
+      const there = new Set(pairs.map((pair) => pair.id));
+      for (const pair of goneNow.current.keys()) {
+        if (!there.has(pair)) away.current.add(pair);
+        else if (away.current.delete(pair)) change((all) => all.delete(pair));
+      }
+    }, [pairs, change]);
+
+    const undoButton = useRef<HTMLButtonElement>(null);
     const undo = async () => {
       const last = done;
       if (!last || last.status === "undoing") return;
@@ -291,8 +405,18 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
         announce(labels.undoFailed);
         return;
       }
-      change((ids) => ids.delete(last.pair));
+      change((all) => all.delete(last.pair));
       setDone((now) => (now?.seq === last.seq ? null : now));
+      // Whoever has gone on to the next one meanwhile stays there.
+      const { activeElement } = document;
+      const isBusy =
+        activeElement !== undoButton.current && !!root.current?.contains(activeElement);
+      if (isBusy || count.current !== last.seq) {
+        const words = labels.undoneOne(last.name);
+        setNotice({ text: words });
+        announce(words);
+        return;
+      }
       setLast({ id: last.pair, at: 0 });
       toNext.current = true;
       announce(labels.undone);
@@ -300,10 +424,10 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
 
     // ---- What somebody else does, and the focus.
 
-    const root = useRef<HTMLElement | null>(null);
     const heading = useRef<HTMLHeadingElement>(null);
     const empty = useRef<HTMLDivElement>(null);
-    const inside = useRef(false);
+    /** What has the focus here. */
+    const focused = useRef<Element | null>(null);
     const shown = useRef<{ id: string; of: string } | null>(null);
 
     // eslint-disable-next-line react-hooks/exhaustive-deps -- it ends by itself: said once for each change
@@ -316,18 +440,22 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
         const same = was.id === current?.id;
         const isOurs = goneNow.current.has(was.id) || toNext.current;
         if (same) {
-          setNotice(labels.changed);
+          setNotice({ text: labels.changed });
           announce(labels.changed);
         } else if (!isOurs && !pairs.some((pair) => pair.id === was.id)) {
-          setNotice(labels.settled);
+          setNotice({ text: labels.settled });
           announce(labels.settled);
         }
       }
       const { activeElement, body } = document;
-      const isLost = !activeElement || activeElement === body;
-      const wanted = toNext.current && (!was || was.id !== current?.id);
-      if (wanted) toNext.current = false;
-      if (wanted || (inside.current && isLost)) (heading.current ?? empty.current)?.focus();
+      const isLost =
+        !!focused.current &&
+        !focused.current.isConnected &&
+        (!activeElement || activeElement === body);
+      const wanted = toNext.current && was?.id !== current?.id;
+      // It is for this one time, or a pair that somebody else settles later would count as ours.
+      toNext.current = false;
+      if (wanted || isLost) (heading.current ?? empty.current)?.focus();
     });
 
     const hold = (event: MouseEvent) => {
@@ -337,12 +465,16 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
     };
     const focusIn = (event: FocusEvent<HTMLElement>) => {
       onFocus?.(event);
-      inside.current = true;
+      focused.current = event.target;
     };
     const focusOut = (event: FocusEvent<HTMLElement>) => {
       onBlur?.(event);
-      const next = event.relatedTarget as Element | null;
-      if (next) inside.current = !!root.current?.contains(next);
+      const left = event.target;
+      // A press beside it lets the focus go. One that was taken away had no say.
+      queueMicrotask(() => {
+        if (focused.current !== left || document.activeElement === left) return;
+        if (left.isConnected) focused.current = null;
+      });
     };
 
     const show = (field: DoubleField, value: unknown, other?: unknown) => {
@@ -351,14 +483,28 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
       return <Difference value={textOf(value)} other={textOf(other)} word={labels.differs} />;
     };
     const dropped = rows.flatMap((row) => {
-      const lost = row.all
-        ? [...row.all].filter(([key]) => !row.items.includes(key)).map(([, value]) => value)
-        : records
-            .filter((record) => record.id !== row.from)
-            .map((record) => record.values[row.field.id])
-            .filter((value) => !isEmpty(value) && textOf(value) !== textOf(row.value));
-      return lost.map((value) => ({ field: row.field, value }));
+      // Each once, and the one that was mended too.
+      const lost = [...(row.all ?? allOf(records, row.field.id, true))].filter(([key, value]) =>
+        row.all ? !row.items.includes(key) : !isEmpty(value) && !isSame(value, row.value),
+      );
+      return lost.map(([key, value]) => ({
+        field: row.field,
+        key: `${row.field.id} ${key}`,
+        value,
+        // Beside what is kept, the mark shows what goes.
+        other: row.all ? undefined : row.value,
+      }));
     });
+    /** What nobody here asks about. */
+    const unseen = [
+      ...new Set(
+        records.flatMap((record) =>
+          Object.keys(record.values).filter(
+            (name) => !isEmpty(record.values[name]) && !fields.some((field) => field.id === name),
+          ),
+        ),
+      ),
+    ];
     const others = records.filter((record) => record.id !== kept?.id);
     const titleId = `${id}title`;
 
@@ -395,13 +541,16 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
                   ? labels.undoFailed
                   : done.status === "undoing"
                     ? labels.undoing
-                    : done.kind === "apart"
-                      ? labels.didApart
-                      : done.status === "sending"
-                        ? labels.merging
+                    : done.status === "sending"
+                      ? done.kind === "apart"
+                        ? labels.marking
+                        : labels.merging
+                      : done.kind === "apart"
+                        ? labels.didApart
                         : labels.didMerge(done.label)}
               </span>
               <Button
+                ref={undoButton}
                 size="sm"
                 variant="outline"
                 disabled={done.status === "undoing"}
@@ -412,13 +561,21 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
               </Button>
             </div>
           )}
-          {notice !== "" && (
+          {notice.text !== "" && !(notice.pair && notice.pair === current?.id) && (
             <div className="flex flex-wrap items-center gap-2">
-              <span>{notice}</span>
-              <Button size="sm" variant="ghost" onClick={() => setNotice("")}>
+              <span>{notice.text}</span>
+              <Button size="sm" variant="ghost" onClick={() => setNotice({ text: "" })}>
                 {labels.dismiss}
               </Button>
             </div>
+          )}
+          {Object.entries(unanswered).map(([seq, name]) => (
+            <p key={seq}>{labels.noAnswer(name)}</p>
+          ))}
+          {held > 0 && (
+            <p suppressHydrationWarning className="text-muted-foreground">
+              {labels.held(held, written.format(held))}
+            </p>
           )}
           {sampled && !actions && <p className="text-muted-foreground">{labels.sampleNote}</p>}
         </div>
@@ -434,14 +591,10 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
               tabIndex={-1}
               className="rounded-sm font-semibold text-lg focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
             >
-              <bdi suppressHydrationWarning>
-                {list.format(records.map((record) => record.label))}
-              </bdi>
+              <bdi suppressHydrationWarning>{nameOf(current)}</bdi>
             </Below>
             {refused[current.id] !== undefined && (
-              <p role="alert" className="text-destructive text-sm">
-                {refused[current.id]}
-              </p>
+              <p className="text-destructive text-sm">{refused[current.id]}</p>
             )}
             <ul aria-label={labels.alike} className="flex flex-wrap gap-2">
               {current.alike.map((reason) => (
@@ -453,15 +606,37 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
               ))}
             </ul>
             <ul className="grid grid-cols-[minmax(0,1fr)] gap-2 text-muted-foreground text-sm @xl:grid-cols-[repeat(auto-fit,minmax(10rem,1fr))]">
-              {records.map((record) => (
+              {everyone.map((record) => (
                 <li key={record.id} className="min-w-0">
                   <bdi className="font-medium text-foreground">{record.label}</bdi>
                   <span className="block" suppressHydrationWarning>
                     {labels.made(madeOn(record))}
                   </span>
                   <span className="block">
-                    {record.id === kept.id ? labels.keeps : labels.goes}
+                    {record.id === chosen.out
+                      ? labels.isOut
+                      : record.id === kept.id
+                        ? labels.keeps
+                        : labels.goes}
                   </span>
+                  {everyone.length > 2 && (chosen.out ?? record.id) === record.id && (
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="mt-1"
+                      aria-label={(chosen.out ? labels.takeInOne : labels.leaveOutOne)(
+                        record.label,
+                      )}
+                      onClick={() =>
+                        setPicked((all) => ({
+                          ...all,
+                          [of]: { ...chosen, out: chosen.out ? undefined : record.id },
+                        }))
+                      }
+                    >
+                      {chosen.out ? labels.takeIn : labels.leaveOut}
+                    </Button>
+                  )}
                 </li>
               ))}
             </ul>
@@ -525,8 +700,7 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
                                 .map((one) => one.values[row.field.id])
                                 .find(
                                   (one) =>
-                                    !isEmpty(one) &&
-                                    textOf(one) !== textOf(record.values[row.field.id]),
+                                    !isEmpty(one) && !isSame(one, record.values[row.field.id]),
                                 ),
                             )}
                           </span>
@@ -545,9 +719,11 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
                 )}
                 <p className="text-muted-foreground text-xs">
                   {row.all
-                    ? row.items.length === row.all.size
-                      ? labels.all
-                      : labels.chosen
+                    ? row.all.size === 0
+                      ? labels.empty
+                      : row.items.length === row.all.size
+                        ? labels.all
+                        : labels.chosen
                     : picks[row.field.id]
                       ? labels.chosen
                       : row.reason === "none"
@@ -562,26 +738,34 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
               {others.map((record) => (
                 <p key={record.id}>{labels.leads(record.label, kept.label)}</p>
               ))}
+              {everyone
+                .filter((record) => record.id === chosen.out)
+                .map((record) => (
+                  <p key={record.id}>{labels.staysOut(record.label)}</p>
+                ))}
               {others.flatMap((record) =>
-                record.linked.map((link) => (
-                  <p suppressHydrationWarning key={`${record.id} ${link.label}`}>
-                    {labels.moves(link.count, written.format(link.count), link.label)}
-                  </p>
-                )),
+                record.linked
+                  .filter((link) => link.count > 0)
+                  .map((link) => (
+                    <p suppressHydrationWarning key={`${record.id} ${link.label}`}>
+                      {labels.moves(link.label, written.format(link.count))}
+                    </p>
+                  )),
               )}
               {dropped.length > 0 && (
                 <>
                   <p className="mt-1 font-medium">{labels.dropped}</p>
                   <ul>
-                    {dropped.map(({ field, value }) => (
-                      <li key={`${field.id} ${keyOf(value)}`}>
-                        {field.label}: {show(field, value)}
+                    {dropped.map(({ field, key, value, other }) => (
+                      <li key={key}>
+                        {field.label}: {show(field, value, other)}
                       </li>
                     ))}
                   </ul>
                 </>
               )}
-              <p className="text-muted-foreground">{labels.oldest}</p>
+              {unseen.length > 0 && <p className="mt-1">{labels.unseen(list.format(unseen))}</p>}
+              <p className="text-muted-foreground">{aged ? labels.oldest : labels.first}</p>
             </div>
             <div
               className="flex flex-wrap gap-2"
@@ -593,6 +777,11 @@ export const MergeDuplicates = forwardRef<HTMLElement, MergeDuplicatesProps>(
               <Button variant="outline" onClick={() => settle("apart")}>
                 {labels.notSame}
               </Button>
+              {queue.length > 1 && (
+                <Button variant="ghost" onClick={later}>
+                  {labels.later}
+                </Button>
+              )}
             </div>
           </article>
         ) : (

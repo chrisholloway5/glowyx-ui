@@ -41,13 +41,18 @@ export interface MergeActions {
   merge: (merge: {
     pair: string;
     keep: string;
+    /** Each field, with `null` or `[]` where nothing is to be kept. */
     values: Record<string, unknown>;
+    /** Those that are merged, as they were read, so that your server can refuse one that has changed since. */
+    records: readonly DoubleRecord[];
   }) => Promise<MergeAnswer | undefined>;
   notSame: (pair: string) => Promise<MergeAnswer | undefined>;
   undo: (pair: string) => Promise<MergeAnswer | undefined>;
 }
 
 export const locale = "en-US";
+/** The clock by which the days of the records are written. */
+export const timeZone = "Europe/Stockholm";
 
 export const text: { title: ReactNode } = { title: "Merge doubles" };
 
@@ -124,7 +129,8 @@ export const editLabels: Partial<InlineEditLabels> = {
   save: "Save",
   cancel: "Cancel",
   saving: "Saving",
-  saved: "Saved",
+  // Nothing goes to your server before the merge.
+  saved: "Changed",
   canceled: "Change taken back",
   failed: "That couldn’t be saved. Try again.",
 };
@@ -136,8 +142,11 @@ export const labels = {
   goes: "Goes, and leads to it",
   made: (day: string) => `Made ${day}`,
   oldest: "The older number stays.",
+  first: "The first one stays, as nobody knows which is older.",
   only: "Only one record has it.",
-  same: "Both say the same.",
+  same: "They say the same.",
+  lookSame: "They look the same, but aren’t. One may hold a sign or a blank that nobody sees.",
+  differ: "They differ: look which one is right.",
   fuller: "The fuller one.",
   newer: "The newer one.",
   all: "All of them are kept.",
@@ -148,11 +157,18 @@ export const labels = {
   mended: (label: string) => `Mended ${label}`,
   stays: (label: string) => `${label} stays.`,
   leads: (label: string, to: string) => `${label} goes, and leads to ${to}.`,
-  moves: (count: number, written: string, what: string) =>
-    `${written} ${what} ${count === 1 ? "moves" : "move"} over.`,
+  moves: (what: string, written: string) => `Moves over: ${what} (${written})`,
+  unseen: (names: string) => `These records also hold ${names}, which this page doesn’t ask about.`,
+  leaveOut: "Leave out",
+  leaveOutOne: (label: string) => `Leave ${label} out`,
+  takeIn: "Take in",
+  takeInOne: (label: string) => `Take ${label} in`,
+  isOut: "Isn’t merged",
+  staysOut: (label: string) => `${label} isn’t merged and stays as it is.`,
   dropped: "Values that are dropped",
   merge: "Merge",
   notSame: "Not the same",
+  later: "Later",
   merged: (count: number, written: string) =>
     count === 1 ? "Merged. 1 pair left" : `Merged. ${written} pairs left`,
   apart: (count: number, written: string) =>
@@ -160,13 +176,20 @@ export const labels = {
   didMerge: (label: string) => `Merged into ${label}`,
   didApart: "Marked as not the same",
   merging: "Merging…",
+  marking: "Marking…",
   undo: "Undo",
   undoing: "Undoing…",
   undone: "Taken back",
+  undoneOne: (label: string) => `Taken back: ${label}`,
   undoFailed: "This couldn’t be undone.",
   refused: (label: string, why: string) => `${label} came back: ${why}`,
   changed: "These records were changed meanwhile. Check them again.",
   settled: "Somebody else has settled that pair.",
+  held: (count: number, written: string) =>
+    count === 1
+      ? "1 more pair holds a record that you have just merged. It waits for the new list."
+      : `${written} more pairs hold a record that you have just merged. They wait for the new list.`,
+  noAnswer: (label: string) => `No answer yet about ${label}: nobody knows whether it arrived.`,
   dismiss: "Dismiss",
   failed: "That didn’t work. Try again.",
   none: "No doubles left",
