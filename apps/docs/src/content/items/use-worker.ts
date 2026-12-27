@@ -7,13 +7,13 @@ const options: PropDocs<UseWorkerOptions> = {
     type: '"replace" | "queue"',
     default: '"replace"',
     description:
-      'What a second run does while the first is on its way. `"replace"` ends the first, as a search wants; `"queue"` waits its turn.',
+      'What a second run does while the first is on its way. `"replace"` ends the first with its worker, as a search wants; `"queue"` waits its turn on the same one.',
   },
   keepAlive: {
     type: "number",
     default: "30000",
     description:
-      "How long the worker stays without work, in milliseconds. What it holds in memory goes with it.",
+      "How long the worker stays without work, in milliseconds. What it holds in memory goes with it. `Infinity` keeps it as long as the component.",
   },
   onProgress: {
     type: "(value: number) => void",
@@ -114,7 +114,7 @@ answerCalls(async (file: File, { progress }) => {
     {
       id: "copies",
       title: "What is sent is copied",
-      text: "Plain data only: no functions, no elements. Let the worker load and keep the large part itself, and send it the question alone. An `ArrayBuffer` in the second argument of `run` is handed over instead of copied.",
+      text: 'Plain data only: no functions, no elements. Let the worker load and keep the large part itself, and send it the question alone. That needs `overlap: "queue"` and a long `keepAlive`: a run that is replaced or cancelled ends the worker, and with it all that it has kept. An `ArrayBuffer` in the second argument of `run` is handed over instead of copied.',
       code: "run(bytes, [bytes.buffer]);",
     },
     {
