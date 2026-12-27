@@ -27,6 +27,18 @@ function Files(options: Partial<UseBoxSelectOptions>) {
   );
 }
 
+/** Drawn in a card that is an item of something else. */
+function InCard() {
+  const { boxProps } = useBoxSelect({ onSelect });
+  return (
+    <div data-id="card">
+      <div {...boxProps} data-testid="area">
+        <div data-id="a" data-testid="a" />
+      </div>
+    </div>
+  );
+}
+
 let scroll = { left: 0, top: 0 };
 const area = () => screen.getByTestId("area");
 
@@ -101,6 +113,9 @@ describe("useBoxSelect", () => {
     pointer("pointermove", 45, 45);
     expect(rect).toEqual({ x: 45, y: 45, width: 15, height: 15 });
     expect(ids()).toEqual(["a"]);
+    // Beside it, though as high.
+    pointer("pointermove", 65, 20);
+    expect(ids()).toEqual(["a", ""]);
   });
 
   it("says whether a key was held at the start", () => {
@@ -112,6 +127,10 @@ describe("useBoxSelect", () => {
     pointer("pointerdown", 5, 5);
     pointer("pointermove", 20, 20, { shiftKey: true });
     expect(onSelect).toHaveBeenLastCalledWith(["a"], { additive: false });
+    pointer("pointerup", 20, 20);
+    pointer("pointerdown", 5, 5, { metaKey: true });
+    pointer("pointermove", 20, 20);
+    expect(onSelect).toHaveBeenLastCalledWith(["a"], { additive: true });
   });
 
   it("takes a click beside the items for a choice of none", () => {
@@ -123,6 +142,20 @@ describe("useBoxSelect", () => {
     expect(onSelect.mock.calls).toEqual([[[], { additive: false }]]);
     pointer("pointerdown", 60, 60, { ctrlKey: true });
     pointer("pointerup", 60, 60, { ctrlKey: true });
+    expect(onSelect).toHaveBeenCalledTimes(1);
+    // Somebody thinks better of it before the button is up.
+    pointer("pointerdown", 60, 60);
+    fireEvent.keyDown(document.body, { key: "Escape" });
+    expect(onSelect).toHaveBeenCalledTimes(1);
+  });
+
+  it("begins in an area that lies in an item of something else", () => {
+    render(<InCard />);
+    area().getBoundingClientRect = () => new DOMRect(0, 0, 500, 500);
+    Object.defineProperty(area(), "clientWidth", { value: 500 });
+    Object.defineProperty(area(), "clientHeight", { value: 500 });
+    pointer("pointerdown", 60, 60);
+    pointer("pointerup", 60, 60);
     expect(onSelect).toHaveBeenCalledTimes(1);
   });
 
@@ -137,6 +170,7 @@ describe("useBoxSelect", () => {
     tryFrom(200, {}, screen.getByRole("button"));
     tryFrom(200, {}, screen.getByText("Own"));
     tryFrom(290);
+    tryFrom(-1);
     tryFrom(200, { button: 2, buttons: 2 });
     tryFrom(200, { pointerType: "touch" });
     expect(onSelect).not.toHaveBeenCalled();
@@ -158,6 +192,13 @@ describe("useBoxSelect", () => {
     pointer("pointerup", 60, 330);
     vi.advanceTimersByTime(1000);
     expect(vi.getTimerCount()).toBe(0);
+
+    pointer("pointerdown", 60, 250);
+    pointer("pointermove", 60, 5);
+    vi.advanceTimersByTime(1000);
+    expect(scroll.top).toBe(0);
+    expect(rect).toEqual({ x: 60, y: 5, width: 0, height: 347 });
+    pointer("pointerup", 60, 5);
   });
 
   it("scrolls each way what scrolls that way, though only something around it does", () => {
