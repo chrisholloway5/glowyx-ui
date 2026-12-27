@@ -37,7 +37,7 @@ function styled(lang: string, name: string): string | undefined {
 }
 
 const tags = (
-  "en en-GB el ru de nl vi tr he he-IL yi ar ar-EG ar-MA arz ary fa prs ps ckb sd ug ur ur-PK ks pnb " +
+  "en en-GB el ru de nl tr he he-IL yi ar ar-EG ar-MA arz ary fa prs ps ckb sd ug ur ur-PK ks pnb " +
   "hi hi-IN mr ne sa mai bho kok bn as pa pa-IN gu or ta te kn ml si th lo km my bo dz " +
   "zh zh-Hans zh-Hant-TW yue ja ja-JP ko ko-KR " +
   "hi-Latn ja-Latn-hepburn ur-Latn zh-Latn-pinyin sd-Deva ks-Deva ks-Arab pa-Arab pa-Arab-PK az-Arab az-Cyrl " +
@@ -48,6 +48,14 @@ describe("language-styles.css", () => {
   it.each(tags)("%s: says the same as the functions", (lang) => {
     expect(Number(styled(lang, "--glowyx-text-leading-extra"))).toBe(needsLineRoom(lang));
     expect(styled(lang, "--glowyx-text-tracking")).toBe(joinsLetters(lang) ? "0" : "1");
+  });
+
+  it("leaves the room in a Vietnamese headline to the headline, and gives other texts none", () => {
+    for (const lang of ["vi", "vi-VN"]) {
+      expect(styled(lang, "--glowyx-text-leading-extra")).toBe("initial");
+      expect(needsLineRoom(lang)).toBe(0);
+      expect(styled(lang, "--glowyx-text-tracking")).toBe("1");
+    }
   });
 
   it("has no rule with a weight of its own, so that every class of the app wins", () => {

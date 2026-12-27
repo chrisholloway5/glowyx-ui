@@ -1,6 +1,6 @@
 import { forwardRef, type JSX } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
-import { textClasses } from "../../lib/type-classes.js";
+import { scriptRoom, textClasses } from "../../lib/type-classes.js";
 
 /**
  * The parts read the Hero's align, size and tone from its data attributes through `group/hero`, not
@@ -177,12 +177,13 @@ export const HeroTitle = forwardRef<HTMLElement, HeroTitleProps>(function HeroTi
     headings[headingLevel] ?? "h1",
     "hero-title",
     [
-      "wrap-break-word max-w-full text-balance font-[number:var(--glowyx-heading-weight,800)] tracking-[-0.02em] not-first:mt-3",
+      "wrap-break-word max-w-full text-balance font-[number:var(--glowyx-heading-weight,800)] tracking-[calc(-0.02em*var(--glowyx-text-tracking,1))] not-first:mt-3",
+      scriptRoom,
       // Only long words are cut, and only by browsers that can be told so: the others would cut any.
       "[hyphenate-limit-chars:14_6_6] supports-[hyphenate-limit-chars:14]:hyphens-auto",
-      "text-[length:calc(clamp(2.25rem,1.57rem_+_3.4cqi,var(--glowyx-hero-title-max,3.75rem))*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] leading-[1.08]",
-      "group-data-[size=sm]/hero:text-[length:calc(clamp(1.875rem,1.59rem_+_1.42cqi,2.5rem)*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] group-data-[size=sm]/hero:leading-[1.15]",
-      "group-data-[size=lg]/hero:text-[length:calc(clamp(2.5rem,1.44rem_+_5.3cqi,var(--glowyx-hero-title-max,5.25rem))*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] group-data-[size=lg]/hero:leading-[1.03]",
+      "text-[length:calc(clamp(2.25rem,1.57rem_+_3.4cqi,var(--glowyx-hero-title-max,3.75rem))*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] leading-[calc(1.08+var(--glowyx-text-leading-extra,var(--glowyx-script-room,0)))]",
+      "group-data-[size=sm]/hero:text-[length:calc(clamp(1.875rem,1.59rem_+_1.42cqi,2.5rem)*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] group-data-[size=sm]/hero:leading-[calc(1.15+var(--glowyx-text-leading-extra,var(--glowyx-script-room,0)))]",
+      "group-data-[size=lg]/hero:text-[length:calc(clamp(2.5rem,1.44rem_+_5.3cqi,var(--glowyx-hero-title-max,5.25rem))*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] group-data-[size=lg]/hero:leading-[calc(1.03+var(--glowyx-text-leading-extra,var(--glowyx-script-room,0)))]",
     ].join(" "),
     props,
     ref,
