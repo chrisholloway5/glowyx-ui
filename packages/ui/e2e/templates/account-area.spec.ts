@@ -738,6 +738,14 @@ test.describe("money", () => {
     expect(await counted(page)).toEqual([9, 0]);
   });
 
+  test("the page with all bills says so, whether its address ends in a slash or not", async ({
+    page,
+  }) => {
+    await open(page, "/settings/billing/bills", "owner");
+    await expect(page.locator("main")).toContainText("Paid");
+    await expect(title(page)).toHaveText(pages.bills.title);
+  });
+
   test("a bill is one sheet of paper", async ({ page, browserName }) => {
     await open(page, "/settings/billing/bills", "owner");
     await page.getByRole("link", { name: "SNK-0031" }).click();

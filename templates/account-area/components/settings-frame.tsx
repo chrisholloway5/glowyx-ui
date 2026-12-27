@@ -23,7 +23,8 @@ const groupsFor = (rights: readonly Right[]) =>
 export function SettingsFrame({ children }: { children: ReactNode }) {
   const push = useGo();
   const { me } = useSession();
-  const path = addressOf(usePathname());
+  // Some hosts put a slash at the end.
+  const path = addressOf(usePathname().replace(/\/$/, ""));
   return (
     <SettingsShell
       // As wide as the bar above it and the board with the keys, and on paper as wide as the panels.
