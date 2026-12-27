@@ -23,3 +23,17 @@ test("keeps its width in a row that doesn't stretch it", async ({ page }) => {
   const name = await page.locator("[data-slot=bullet-chart-row-name-text]").nth(1).boundingBox();
   expect(name?.height ?? 0).toBeLessThan(30);
 });
+
+test("shows the target and the range in a narrow place, and once in a wide one", async ({
+  page,
+}) => {
+  await open(page);
+  const note = page.locator("[data-slot=bullet-chart-note]").nth(1);
+  const column = page.locator("[data-slot=bullet-chart-target-text]").nth(1);
+  await expect(note).toBeHidden();
+  expect((await column.boundingBox())?.width).toBeGreaterThan(10);
+  await page.setViewportSize({ width: 320, height: 700 });
+  await expect(note).toBeVisible();
+  await expect(note).toHaveText("Target 4,000 · Poor");
+  expect((await column.boundingBox())?.width).toBeLessThan(2);
+});

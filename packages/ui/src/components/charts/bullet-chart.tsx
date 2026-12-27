@@ -12,6 +12,7 @@ import {
   readValue,
   round,
 } from "../../lib/chart-utils.js";
+import { limitText } from "../../lib/limit-text.js";
 import { measureScale } from "../../lib/measure-scale.js";
 import { ChartFigure, type ChartFigureProps } from "./chart-figure.js";
 
@@ -115,10 +116,10 @@ const mark = "absolute [print-color-adjust:exact]";
 const inked = "forced-colors:bg-[CanvasText]";
 
 const field = (row: object, key = "") => (row as Record<string, unknown>)[key];
-
 /** The one of a list that the range takes that is `rank` of `count` from the worst: the first, the last, and evenly between. */
 const spread = <T,>(list: readonly T[], rank: number, count: number) =>
   list[count > 1 ? Math.round((rank / (count - 1)) * (list.length - 1)) : list.length - 1];
+
 const Chart = forwardRef<HTMLElement, ErasedProps>(function BulletChart(
   {
     data,
@@ -158,6 +159,8 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BulletChart(
     );
     return {
       row,
+      // Two rows may have the same name.
+      id: `${i}`,
       name: labelOf(row, index),
       value: readValue(row, valueKey),
       target: readValue(row, targetKey ?? ""),
@@ -168,8 +171,6 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BulletChart(
   });
   const reach = (rows: typeof read) => {
     const numbers = rows.flatMap((r) =>
-      // Two rows may have the same name.
-      id: `${i}`,
       [r.value, r.target, r.compare, ...r.ends].filter((n): n is number => n !== null),
     );
     const max = Math.max(0, ...numbers);
@@ -195,17 +196,19 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BulletChart(
     const measure = measureScale({ min, max, value: r.value, target: r.target, bands: zones });
     const own = field(r.row, formatKey) as Intl.NumberFormatOptions | undefined;
     const number = exactFormat([r.value, r.target, r.compare], locale, own ?? format);
-    const write = (n: number | null) => (n === null ? noValueLabel : number.format(n));
+    const write = (n: number | null) =>
+      n === null ? null : limitText(n, [0, r.value, r.target, r.compare, ...r.ends], number);
     const detail = field(r.row, detailKey);
-    return {
-      ...r,
     // A figure on a border has reached it: where less is better that is the range below.
     const range = r.lower
       ? zones.find(({ to }) => r.value !== null && r.value <= to)
       : measure.band;
+    return {
+      ...r,
       measure,
+      zones,
       detail: typeof detail === "string" ? detail : undefined,
-      valueText: write(r.value),
+      valueText: write(r.value) ?? noValueLabel,
       targetText: write(r.target),
       compareText: write(r.compare),
       rangeText: range?.label,
@@ -302,10 +305,27 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BulletChart(
       ) : null}
     </>
   );
+  /** What the columns say, for the eye alone, where they have no room. */
+  const note = (r: (typeof rows)[number], className?: string) => {
+    const said = [
+      r.targetText && `${targetLabel} ${r.targetText}`,
+      r.rangeText,
+      r.compareText && `${labels.compare} ${r.compareText}`,
+    ].filter(Boolean);
+    return said.length === 0 ? null : (
+      <span
+        data-slot={`${slot}-note`}
+        className={cn("block wrap-anywhere text-muted-foreground tabular-nums", className)}
+        suppressHydrationWarning
+      >
+        <bdi suppressHydrationWarning>{said.join(" · ")}</bdi>
+      </span>
+    );
+  };
   const head = "pb-1 font-normal text-muted-foreground";
   const cell = "py-1.5 align-middle";
   const number = cn(cell, "ps-3 text-end tabular-nums");
-  // In a narrow place the target and the range are heard and not seen.
+  // In a narrow place these columns are for a screen reader, and the eye has the line below the bar.
   const extra = "@max-md:sr-only";
   const extras = [
     { key: "target", head: targetLabel, shown: targetKey !== undefined },
@@ -315,7 +335,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BulletChart(
 
   const key = (sample: string, text: string) => (
     <span data-slot={`${slot}-key-item`} className="flex min-w-0 items-center gap-1.5">
-      <span data-slot={`${slot}-key-sample`} className={cn("h-3 shrink-0", sample)} />
+      <span data-slot={`${slot}-key-sample`} className={cn("shrink-0", sample)} />
       <span data-slot={`${slot}-key-text`} className="min-w-0 wrap-anywhere">
         {text}
       </span>
@@ -354,6 +374,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BulletChart(
               {drawing(r)}
               <span data-slot={`${slot}-caption-name`} className="min-w-0 max-w-full">
                 {name(r)}
+                {note(r)}
               </span>
             </div>
           ))}
@@ -373,7 +394,9 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BulletChart(
               >
                 {indexLabel ?? index}
               </th>
-              {upright ? null : <td data-slot={`${slot}-head-drawing`} className="w-full" />}
+              {upright ? null : (
+                <td data-slot={`${slot}-head-drawing`} aria-hidden="true" className="w-full" />
+              )}
               <th
                 data-slot={`${slot}-head-value`}
                 scope="col"
@@ -414,6 +437,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BulletChart(
                 {upright ? null : (
                   <td data-slot={`${slot}-cell-drawing`} aria-hidden="true" className={cell}>
                     {drawing(r)}
+                    {note(r, "mt-1 @md:hidden")}
                   </td>
                 )}
                 <td data-slot={`${slot}-cell-value`} className={number} suppressHydrationWarning>
@@ -428,11 +452,11 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BulletChart(
                   >
                     <span data-slot={`${slot}-${e.key}-text`} className={extra}>
                       <bdi suppressHydrationWarning>
-                        {e.key === "target"
+                        {(e.key === "target"
                           ? r.targetText
                           : e.key === "range"
                             ? r.rangeText
-                            : r.compareText}
+                            : r.compareText) ?? noValueLabel}
                       </bdi>
                     </span>
                   </td>
@@ -446,13 +470,22 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BulletChart(
         <div
           data-slot={`${slot}-key`}
           aria-hidden="true"
-          className="flex min-w-0 flex-wrap gap-x-4 gap-y-1 text-muted-foreground"
+          className={cn(
+            "flex min-w-0 flex-wrap gap-x-4 gap-y-1 text-muted-foreground",
+            upright && "justify-center",
+          )}
         >
-          {targetKey === undefined ? null : key(cn("w-[3px] bg-foreground", inked), targetLabel)}
+          {/* The samples lie or stand as the marks do. */}
+          {targetKey === undefined
+            ? null
+            : key(cn(upright ? "h-[3px] w-3" : "h-3 w-[3px]", "bg-foreground", inked), targetLabel)}
           {compareKey === undefined
             ? null
             : key(
-                "border-foreground border-s-2 border-dotted forced-colors:border-[CanvasText]",
+                cn(
+                  upright ? "w-3 border-t-2" : "h-3 border-s-2",
+                  "border-foreground border-dotted forced-colors:border-[CanvasText]",
+                ),
                 labels.compare,
               )}
         </div>

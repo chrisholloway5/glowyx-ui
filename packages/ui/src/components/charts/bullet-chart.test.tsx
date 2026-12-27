@@ -40,6 +40,9 @@ const chart = (props: Partial<BulletChartProps<Row>> = {}) => (
   />
 );
 const row = (name: string) => screen.getByRole("row", { name: new RegExp(`^${name}`) });
+/** What a screen reader hears of a row. */
+const heard = (name: string) =>
+  Array.from(row(name).querySelectorAll(":scope > :not([aria-hidden])"), (c) => c.textContent);
 const parts = (name: string, part: string) =>
   Array.from(row(name).querySelectorAll<HTMLElement>(`[data-slot=bullet-chart-${part}]`));
 
@@ -52,12 +55,12 @@ describe("BulletChart", () => {
         .getAllByRole("columnheader")
         .map((h) => h.textContent),
     ).toEqual(["Measure", "Actual", "Target", "Range"]);
-    expect(row("Revenue")).toHaveTextContent("Revenue$270$250Good");
+    expect(heard("Revenue")).toEqual(["Revenue", "$270", "$250", "Good"]);
   });
 
   it("turns the ranges round where less is better, and says so", () => {
     render(chart());
-    expect(row("Complaints")).toHaveTextContent("lower is better1210Good");
+    expect(heard("Complaints")).toEqual(["Complaintslower is better", "12", "10", "Good"]);
     const shades = parts("Complaints", "band").map(
       (band) => /foreground\/(\d+)/.exec(band.className)?.[1],
     );
@@ -206,6 +209,91 @@ describe("BulletChart", () => {
     render(chart({ data, scale: "shared", bands: undefined }));
     expect(parts("A", "value")[0]?.style.width).toBe("8%");
     expect(screen.getByRole("figure")).toHaveAccessibleDescription("2 of 2 reach their target.");
+  });
+
+  const shade = (name: string) =>
+    parts(name, "band").map((band) => /foreground\/(\d+)/.exec(band.className)?.[1]);
+  const one = (now: number | null, goal: number | undefined, props = {}) =>
+    chart({ data: [{ name: "One", now, goal }], ...props });
+
+  it("tells two rows of the same name apart", () => {
+    const complaint = vi.spyOn(console, "error").mockImplementation(() => {});
+    const data = [
+      { name: "Sales", now: 1 },
+      { name: "Sales", now: 2 },
+    ];
+    render(chart({ data }));
+    render(chart({ data, orientation: "vertical" }));
+    expect(complaint).not.toHaveBeenCalled();
+    vi.restoreAllMocks();
+  });
+
+  it("says how many rows with a target have no figure", () => {
+    const data = [
+      { name: "A", now: 12, goal: 10 },
+      { name: "B", now: 8, goal: 10 },
+      { name: "C", now: null, goal: 10 },
+    ];
+    const { rerender } = render(chart({ data }));
+    const said = () => screen.getByRole("figure").getAttribute("aria-describedby");
+    const text = () => document.getElementById(said() ?? "")?.textContent;
+    expect(text()).toBe("1 of 2 reach their target. 1 has no figure.");
+    rerender(chart({ data: [data[0], data[2], data[2]] as Row[] }));
+    expect(text()).toBe("1 of 1 reaches its target. 2 have no figure.");
+    rerender(chart({ data: [data[2]] as Row[] }));
+    expect(text()).toBe("1 has no figure.");
+    const summary = (...counts: number[]) => counts.join("/");
+    rerender(chart({ data, labels: { summary } }));
+    expect(text()).toBe("1/2/1");
+  });
+
+  it("keeps the shade and the word of a range whatever ranges are beside it", () => {
+    const { rerender } = render(one(250, 1, { bands: [0, 200, 300] }));
+    // The worst is empty here: the others stay the middle one and the best.
+    expect(shade("One")).toEqual(["28", "14"]);
+    expect(heard("One")[3]).toBe("Good");
+    rerender(one(250, 1, { bands: [200, 300] }));
+    expect(shade("One")).toEqual(["45", "14"]);
+    expect(heard("One")[3]).toBe("Good");
+    rerender(one(1, 1, { bands: [200, 300], lowerIsBetter: true }));
+    expect(shade("One")).toEqual(["14", "45"]);
+    expect(heard("One")[3]).toBe("Good");
+    const bandLabels = ["Bad", "Poor", "Fair", "Good", "Best"];
+    rerender(one(450, 1, { bands: [100, 200, 300, 400, 500], bandLabels }));
+    expect(shade("One")).toEqual(["45", "36", "28", "21", "14"]);
+    expect(heard("One")[3]).toBe("Best");
+    rerender(one(5, 1, { bands: [10] }));
+    expect(shade("One")).toEqual(["14"]);
+  });
+
+  it("puts a figure right on a border into the better range", () => {
+    const { rerender } = render(one(20, 20, { bands: [20, 40, 60], lowerIsBetter: true }));
+    expect(heard("One").slice(1)).toEqual(["20", "20", "Good"]);
+    rerender(one(40, 20, { bands: [20, 40, 60] }));
+    expect(heard("One").slice(1)).toEqual(["40", "20", "Good"]);
+    rerender(one(null, 20, { bands: [20, 40, 60], lowerIsBetter: true }));
+    expect(heard("One").slice(1)).toEqual(["No data", "20", "No data"]);
+  });
+
+  it("never writes a figure as the target that it missed", () => {
+    const format = { style: "currency", currency: "USD", notation: "compact" } as const;
+    render(one(249_600, 250_000, { bands: undefined, format }));
+    expect(heard("One").slice(1)).toEqual(["$249.6K", "$250K"]);
+  });
+
+  it("shows the target and the range where their columns have no room", () => {
+    const { rerender } = render(chart({ compareKey: "last" }));
+    const note = () => Array.from(slot("note"), (n) => n.textContent);
+    const all = ["Target $250 · Good · Before $210", "Target 10 · Good"];
+    expect(note()).toEqual(all);
+    expect(slot("note")[0]?.closest("[aria-hidden=true]")).not.toBeNull();
+    rerender(chart({ compareKey: "last", orientation: "vertical" }));
+    expect(note()).toEqual(all);
+  });
+
+  it("has no empty column for a screen reader", () => {
+    render(chart());
+    expect(slot("head-drawing")[0]).toHaveAttribute("aria-hidden", "true");
   });
 
   it("has no axe violations", async () => {
