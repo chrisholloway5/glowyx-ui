@@ -48,9 +48,9 @@ export default function UseTweenBasic() {
         >
           Add a line
         </Button>
-        <p className="flex items-baseline gap-2">
+        <p role="status" className="flex items-baseline gap-2">
           <span className="text-muted-foreground text-sm">Total</span>
-          {/* A screen reader is told the final sum once, not every step of the way. */}
+          {/* A screen reader is told the new sum once, and nothing of the way to it. */}
           <span
             aria-hidden="true"
             className="text-2xl font-semibold tabular-nums"
