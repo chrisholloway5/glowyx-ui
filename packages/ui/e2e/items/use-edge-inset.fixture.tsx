@@ -474,6 +474,65 @@ export const SearchInBar = () => (
   </>
 );
 
+const pressable = (
+  <>
+    <button type="button">First</button>
+    {field}
+    <button type="button">Last</button>
+  </>
+);
+/** Bars that have left when somebody has scrolled down. */
+export const LeavesNavbar = () => (
+  <>
+    <Navbar hideOnScroll>{pressable}</Navbar>
+    {lines}
+  </>
+);
+export const LeavesFloating = () => (
+  <>
+    <Navbar variant="floating" hideOnScroll>
+      {pressable}
+    </Navbar>
+    {lines}
+  </>
+);
+export const LeavesShell = () => (
+  <AppShell>
+    <AppShellHeader hideOnScroll>{pressable}</AppShellHeader>
+    <AppShellBody>
+      <AppShellMain>{lines}</AppShellMain>
+    </AppShellBody>
+  </AppShell>
+);
+export const LeavesTop = () => (
+  <>
+    <StickyBar hideOnScroll>{pressable}</StickyBar>
+    {lines}
+  </>
+);
+export const LeavesBottom = () => (
+  <>
+    {lines}
+    <StickyBar edge="bottom" hideOnScroll>
+      {pressable}
+    </StickyBar>
+  </>
+);
+export const LeavesNav = () => (
+  <>
+    {lines}
+    <BottomNav aria-label="Main" hideFrom={null} hideOnScroll>
+      {["First", "Last"].map((name) => (
+        <BottomNavItem
+          key={name}
+          value={name}
+          label={name}
+          icon={<svg aria-hidden="true" viewBox="0 0 24 24" />}
+        />
+      ))}
+    </BottomNav>
+  </>
+);
 /** Bars that stick only once somebody has come to their section. */
 export const Further = () => (
   <>

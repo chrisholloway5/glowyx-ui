@@ -388,6 +388,58 @@ test("Tab from a field in a bar to one in the page shows that one below the bar"
   await expect.poll(async () => (await box(inPage)).y - (await bottom())).toBeGreaterThanOrEqual(0);
 });
 
+for (const [scene, edge] of [
+  ["LeavesNavbar", "top"],
+  ["LeavesFloating", "top"],
+  ["LeavesShell", "top"],
+  ["LeavesTop", "top"],
+  ["LeavesBottom", "bottom"],
+  ["LeavesNav", "bottom"],
+] as const) {
+  test(`Tab into a bar that has left brings the bar, and doesn't move the page, ${scene}`, {
+    tag: "@engines",
+  }, async ({ page }) => {
+    await page.setViewportSize({ width: 900, height: 640 });
+    await open(page, scene);
+    const bar = page.locator("[data-away]");
+    const at = () => page.evaluate(() => Math.round(document.documentElement.scrollTop));
+    const last = page.getByRole("button", { name: "Last" });
+    // From the page the keys lead to the end of a bar above it, and to the start of one below it.
+    const ways = [edge === "top" ? last : page.getByRole("button", { name: "First" })];
+    if (edge === "top") ways.push(page.getByRole("textbox"));
+    for (const [i, target] of ways.entries()) {
+      if (i > 0) await last.evaluate((el) => el.setAttribute("tabindex", "-1"));
+      await rest(page, 300);
+      await rest(page, 900);
+      await expect(bar).toHaveCount(1);
+      // Gone, and not on its way.
+      await expect
+        .poll(async () => {
+          const { y, bottom } = await box(target);
+          return bottom <= 0 || y >= 640;
+        })
+        .toBe(true);
+      const button = await bar.evaluateHandle((el, side) => {
+        const made = document.createElement("button");
+        made.style.cssText = "position: fixed; top: 300px; left: 0";
+        el.insertAdjacentElement(side === "top" ? "afterend" : "beforebegin", made);
+        made.focus({ preventScroll: true });
+        return made;
+      }, edge);
+      expect(await at()).toBe(900);
+      await page.keyboard.press(edge === "top" ? "Shift+Tab" : "Tab");
+      await expect(target).toBeFocused();
+      await page.waitForTimeout(300);
+      expect(await at()).toBe(900);
+      const { y, bottom } = await box(target);
+      expect(y).toBeGreaterThanOrEqual(0);
+      expect(bottom).toBeLessThanOrEqual(640);
+      await target.evaluate((el) => el.blur());
+      await button.evaluate((el) => el.remove());
+    }
+  });
+}
+
 for (const [key, name] of [
   ["Shift+Tab", "Above"],
   ["Tab", "Below"],
