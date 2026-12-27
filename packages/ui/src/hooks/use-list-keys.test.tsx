@@ -373,6 +373,10 @@ describe("useListKeys", () => {
     go("b");
     act(() => setIds([]));
     expect(at()).toBe(screen.getByRole("heading"));
+    // From there it is the reader's: rows that come back don't take it.
+    act(() => at().blur());
+    act(() => setIds(five));
+    expect(at()).toBe(document.body);
   });
 
   it("tells its owner of each other row that becomes current, once", () => {
@@ -384,6 +388,14 @@ describe("useListKeys", () => {
     act(() => setIds(["a", "b", "e"]));
     act(() => setIds([]));
     expect(change.mock.calls).toEqual([["b"], ["c"], ["e"]]);
+  });
+
+  it("begins with the first row when the one it was given isn't there, and says nothing of it", () => {
+    const change = vi.fn();
+    draw(<Mail defaultCurrent="z" onCurrentChange={change} />);
+    act(() => setIds(["b", "c"]));
+    expect(keys.current).toBe("b");
+    expect(change).not.toHaveBeenCalled();
   });
 
   it("goes to the first column when the current one is no more", () => {
