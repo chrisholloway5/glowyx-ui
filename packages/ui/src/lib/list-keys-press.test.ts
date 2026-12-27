@@ -15,6 +15,24 @@ describe("readListKey", () => {
     expect(readListKey({ ...none, altKey: true, key: "ArrowDown" }, at)).toBeNull();
   });
 
+  it.each([
+    ["Ctrl+Shift+Home", { ctrlKey: true, shiftKey: true, key: "Home" }],
+    ["Ctrl+B", { ctrlKey: true, key: "b" }],
+    ["Shift+Page Up", { shiftKey: true, key: "PageUp" }],
+    ["Shift+Home", { shiftKey: true, key: "Home" }],
+    ["Shift+Enter", { shiftKey: true, key: "Enter" }],
+    ["a letter", { key: "x" }],
+  ])("leaves %s to the browser and the app", (_, press) => {
+    expect(readListKey({ ...none, ...press }, at)).toBeNull();
+  });
+
+  it("names the ends by what they are", () => {
+    const ends = (columns: number) =>
+      listKeysHelp(columns, true, true, undefined).find(({ keys }) => keys[0] === "home")?.label;
+    expect(ends(0)).toBe("First or last row");
+    expect(ends(2)).toBe("First or last column");
+  });
+
   it("lists a key for the columns only where there are some", () => {
     expect(listKeysHelp(0, false, true, {}).map((line) => line.label)).not.toContain(
       "Along the row",
