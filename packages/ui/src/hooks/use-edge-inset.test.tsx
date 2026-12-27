@@ -128,7 +128,7 @@ describe("useEdgeInset", () => {
     const { rerender, unmount } = render(<Bar name="a" edge="top" />);
     rerender(<Bar name="a" edge="top" order={2} />);
     expect(html.style.getPropertyValue("scroll-padding-top")).toBe(
-      "calc(24px + var(--glowyx-inset-top, 0px) + 1.25rem)",
+      "calc(24px + var(--glowyx-inset-top, 0px) + 0.75rem)",
     );
     unmount();
     expect(html.style.getPropertyValue("scroll-padding-top")).toBe("24px");

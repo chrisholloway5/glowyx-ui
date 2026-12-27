@@ -36,9 +36,9 @@ const sides: Record<Edge, WeakMap<HTMLElement, Side>> = {
 
 /**
  * Between a bar and what has focus: its ring needs room. Of a field, Firefox and Safari only scroll to the line of
- * text, so what stands above and below it inside the field, up to 12 px, has to fit in here as well.
+ * text, so what stands above and below it inside the field, up to 12 px, has to fit in here.
  */
-const CLEAR = "1.25rem";
+const CLEAR = "0.75rem";
 
 const px = (value: string) => Number.parseFloat(value) || 0;
 

@@ -56,8 +56,8 @@ function insetRules(header: string, bar: string, page: string, whole: boolean): 
   const bottom = cssLength(bar, "barHeight");
   return [
     `${page}{--glowyx-inset-top:${top};--glowyx-inset-bottom:${bottom};--glowyx-site-page-bar:${bottom};--glowyx-kept-top:${whole ? "var(--glowyx-inset-top)" : "0px"};`,
-    "scroll-padding-top:calc(var(--glowyx-inset-top) + 1.25rem)!important;",
-    "scroll-padding-bottom:calc(var(--glowyx-inset-bottom) + 1.25rem)!important}",
+    "scroll-padding-top:calc(var(--glowyx-inset-top) + 0.75rem)!important;",
+    "scroll-padding-bottom:calc(var(--glowyx-inset-bottom) + 0.75rem)!important}",
     whole && `@media (prefers-reduced-motion:no-preference){${page}{scroll-behavior:smooth}}`,
   ]
     .filter(Boolean)

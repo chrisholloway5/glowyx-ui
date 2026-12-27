@@ -225,7 +225,7 @@ export function SiteHeaderOnePageBar({
       className={cn(
         "@container/foot sticky bottom-(--glowyx-inset-before,0px) z-40 border-border border-t bg-background pb-[env(safe-area-inset-bottom,0px)] text-foreground noscript:hidden print:hidden",
         // What is in it has the focus where it is: the page doesn't scroll to clear it of the bar itself.
-        "**:scroll-mb-[calc(-1.75rem-var(--glowyx-inset-bottom,0px))]",
+        "**:scroll-mb-[calc(-1.25rem-var(--glowyx-inset-bottom,0px))]",
         barGoes,
         className,
       )}
@@ -277,8 +277,8 @@ export function SiteHeaderOnePageBar({
           align="start"
           size="trigger"
           // A little above the bar, and below the header: what gets the focus nearer to them would move the page.
-          sideOffset={14}
-          className="max-h-[min(var(--available-height),100dvh-var(--glowyx-inset-top,0px)-var(--glowyx-inset-bottom,0px)-2.25rem)] max-w-[min(24rem,var(--available-width))]"
+          sideOffset={8}
+          className="max-h-[min(var(--available-height),100dvh-var(--glowyx-inset-top,0px)-var(--glowyx-inset-bottom,0px)-1.5rem)] max-w-[min(24rem,var(--available-width))]"
           padding="none"
           aria-label={labels.parts}
           // After a choice the focus belongs to the part, and to the button after Escape.
