@@ -128,11 +128,12 @@ it("says so when the sizes can't be fetched, and tries again with the next press
   const choose = screen.getByRole("button", { name: /^Choose for Flat bread with herbs/ });
   fireEvent.click(choose);
   // Beside the dish, and once more for who only hears the page.
-  await waitFor(() => expect(screen.getAllByText(labels.lost)).toHaveLength(2));
+  // It is said half a second later than it is shown.
+  await waitFor(() => expect(screen.getAllByText(labels.lost)).toHaveLength(2), { timeout: 4000 });
   expect(screen.queryByRole("dialog")).toBeNull();
   vi.doUnmock("./food-menu-windows");
   fireEvent.click(choose);
-  expect(await screen.findByRole("dialog")).toBeTruthy();
+  expect(await screen.findByRole("dialog", {}, { timeout: 4000 })).toBeTruthy();
   expect(choose.closest("li")?.textContent).not.toContain(labels.lost);
 });
 

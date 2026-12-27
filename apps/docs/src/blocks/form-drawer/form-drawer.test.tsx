@@ -40,7 +40,8 @@ describe("FormDrawer", () => {
   const press = async (name: string) => {
     await act(async () => void fireEvent.click(button(name)));
     // It is fetched with the first press.
-    if (name === labels.add) await screen.findByRole("dialog", { name: labels.formTitle });
+    if (name === labels.add)
+      await screen.findByRole("dialog", { name: labels.formTitle }, { timeout: 4000 });
   };
   const box = (name: string) => within(dialog()).getByRole("textbox", { name }) as HTMLInputElement;
   const type = (name: string, value: string) =>
@@ -229,7 +230,7 @@ describe("FormDrawer", () => {
     });
     render(<FormDrawer hash="new" />);
     await userEvent.click(button(labels.add));
-    await waitFor(() => expect(line()).toContain(labels.formLost));
+    await waitFor(() => expect(line()).toContain(labels.formLost), { timeout: 4000 });
     expect(screen.queryByRole("dialog")).toBeNull();
     await waitFor(() => expect(location.hash).toBe(""));
     vi.doUnmock("./form-drawer-form");

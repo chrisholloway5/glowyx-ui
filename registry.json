@@ -10796,11 +10796,19 @@
           "type": "registry:component"
         },
         {
+          "path": "apps/docs/src/blocks/food-menu/food-menu-late.ts",
+          "type": "registry:component"
+        },
+        {
           "path": "apps/docs/src/blocks/food-menu/food-menu-options.tsx",
           "type": "registry:component"
         },
         {
           "path": "apps/docs/src/blocks/food-menu/food-menu-order.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/food-menu/food-menu-windows.tsx",
           "type": "registry:component"
         }
       ]
