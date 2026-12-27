@@ -26,7 +26,7 @@ interface SharedProps {
   disabled: boolean;
   locale: Intl.LocalesArgument;
   timeZone: TimeZoneId;
-  dateLabels?: DateTextInputProps["labels"];
+  dateLabels?: DateTextInputProps["labels"] | undefined;
 }
 
 export interface ContactLogNextProps extends SharedProps {
@@ -39,7 +39,7 @@ export interface ContactLogNextProps extends SharedProps {
   people: readonly PickerPerson[];
   /** Whose names are known. */
   known: readonly PickerPerson[];
-  peopleLabels?: PeoplePickerProps["labels"];
+  peopleLabels?: PeoplePickerProps["labels"] | undefined;
   load: (request: AsyncOptionsRequest) => Promise<AsyncOptionsPage<PickerPerson>>;
   onPeople: (people: readonly PickerPerson[]) => void;
   whatRef: RefObject<HTMLInputElement | null>;

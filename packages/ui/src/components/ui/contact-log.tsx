@@ -142,9 +142,9 @@ export interface ContactLogOwnProps {
   /** The words. Default: English. */
   labels?: Partial<ContactLogLabels> | undefined;
   /** The words of the lists of people. Default: English. */
-  peopleLabels?: ContactLogNextProps["peopleLabels"];
+  peopleLabels?: ContactLogNextProps["peopleLabels"] | undefined;
   /** The words of the fields for a date. Default: English. */
-  dateLabels?: ContactLogNextProps["dateLabels"];
+  dateLabels?: ContactLogNextProps["dateLabels"] | undefined;
 }
 
 export type ContactLogProps = ContactLogOwnProps &

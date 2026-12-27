@@ -133,12 +133,12 @@ export type BuyingGroupProps = BuyingGroupOwnProps &
 type Field = "part" | "stance";
 /** Where the focus is: which control, of whom, and how far down. */
 interface Place {
-  row?: string;
-  person?: string;
+  row?: string | undefined;
+  person?: string | undefined;
   part: string;
   index: number;
   /** On the button to add somebody: for which part. */
-  added?: string;
+  added?: string | undefined;
 }
 /** What is on its way, by row and field. */
 type Waiting = Record<string, { value: string; turn: number }>;
