@@ -53,12 +53,12 @@ export default {
     {
       id: "after-a-press",
       title: "It never asks by itself",
-      text: "Nothing goes to the browser until `ask` is called, so the question the browser asks with never comes before the person has pressed anything. A question that comes before the component is on the page — during rendering, or on a server — gets a no and is not kept.",
+      text: "Nothing goes to the browser until `ask` is called, so the question the browser asks with never comes before the person has pressed anything. A call while rendering, or on a server, asks nothing and gives `null`.",
     },
     {
       id: "secure",
       title: "It needs https",
-      text: "A page that isn't secure is shown nothing by the browser, wherever it stands, so `ask` gives `unavailable` and `null` there. On localhost it works all the same.",
+      text: "The browser tells a place only to a page with https, so elsewhere `ask` gives `null` and the status is `unavailable`. On localhost it works all the same.",
     },
     {
       id: "watch",

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useStableCallback } from "./use-stable-callback.js";
 
 /**
- * `"idle"` before the first question and after `stop`, `"asking"` while the browser is asked,
+ * `"idle"` before the first question, and after `stop` when no place is known, `"asking"` while the browser is asked,
  * `"known"` with a position, and the three ways an answer can go wrong: `"refused"` (the person said
  * no), `"unavailable"` (no browser, no https, or the device has no place to give) and `"timeout"`.
  */
@@ -37,9 +37,9 @@ export interface UsePositionOptions {
 
 export interface UsePositionReturn {
   status: PositionStatus;
-  /** The last position the browser gave, and nothing else. */
+  /** The last position the browser gave. A fault keeps it. */
   position: Position | null;
-  /** Asks the browser now. `null` when the place isn't known, and while a watch runs. */
+  /** Asks the browser now, and gives the first answer: `null` when the place isn't known. */
   ask: () => Promise<Position | null>;
   /** Ends a watch or drops the answer still to come. The status becomes `"known"` or `"idle"`. */
   stop: () => void;
@@ -91,9 +91,9 @@ export function usePosition({
 
   const ask = useStableCallback((): Promise<Position | null> => {
     const geo = browser();
-    // A page without https is shown nothing by the browser, wherever it stands.
+    // The browser tells a place only to a page with https.
     if (gone.current || !geo || window.isSecureContext === false) {
-      if (!gone.current) setState({ status: "unavailable", position: null });
+      if (!gone.current) setState((now) => ({ status: "unavailable", position: now.position }));
       return Promise.resolve(null);
     }
 
@@ -124,7 +124,7 @@ export function usePosition({
         altitude: coords.altitude,
         heading: coords.heading,
         speed: coords.speed,
-        at: Date.now(),
+        at: answer.timestamp,
       };
       setState({ status: "known", position });
       if (!answered) {

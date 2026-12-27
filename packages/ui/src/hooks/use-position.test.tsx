@@ -112,7 +112,7 @@ describe("usePosition", () => {
       altitude: 30,
       heading: null,
       speed: null,
-      at: expect.any(Number),
+      at: 1_700_000_000_000,
     });
     expect(result.current.status).toBe("known");
     expect(result.current.position?.accuracy).toBe(12);
