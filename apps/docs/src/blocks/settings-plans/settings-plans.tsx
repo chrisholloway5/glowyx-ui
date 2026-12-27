@@ -2,14 +2,11 @@
 
 import { cn } from "cn";
 import {
-  BillingPeriodProvider,
-  BillingPeriodSwitch,
   Button,
   buttonVariants,
   type FormResult,
   formatMoney,
   InlineMessage,
-  MoneyProvider,
   PlanPicker,
   type PlanPickerOption,
   PlanPickerPlan,
@@ -88,12 +85,6 @@ export interface SettingsPlansProps extends Omit<SettingsPanelProps, "children" 
 }
 
 const breaks = "wrap-anywhere h-auto min-h-8 max-w-full whitespace-normal";
-/** A plan with one of its prices, or the picker would bring a second switch for them. */
-const pricedBy = (plan: PlanPickerOption, period: PlanChoice["period"]): PlanPickerOption =>
-  plan.prices?.[period] === undefined
-    ? plan
-    : { ...plan, price: undefined, prices: { [period]: plan.prices[period] } };
-
 /** Another plan, period or number of people, with the sum before anything happens. */
 export function SettingsPlans({
   title,
@@ -197,28 +188,13 @@ export function SettingsPlans({
           <InlineMessage size="md" tone={isSample ? "info" : "success"} live="polite">
             {said}
           </InlineMessage>
-          <MoneyProvider locale={locale}>
-            <BillingPeriodProvider
-              value={choice.period}
-              onValueChange={(period) => write({ period })}
-              changeLabel={labels.periodShown}
-            >
-              <BillingPeriodSwitch
-                plans={plans}
-                label={labels.period}
-                monthLabel={labels.monthly}
-                yearLabel={labels.yearly}
-                savingLabel={labels.saving}
-                size="sm"
-              />
-            </BillingPeriodProvider>
-          </MoneyProvider>
           <PlanPicker
-            plans={plans.map((one) => pricedBy(one, choice.period))}
+            plans={plans}
             value={choice.plan}
             onValueChange={(plan) => write({ plan })}
             disabled={pending}
             period={choice.period}
+            onPeriodChange={(period) => write({ period })}
             current={{ plan: current.plan, period: current.period }}
             quantity={choice.seats}
             size="sm"

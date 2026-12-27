@@ -87,6 +87,28 @@ describe("what one has", () => {
     expect(screen.getByText("$1,080 once a year")).toBeInTheDocument();
     expect(screen.getByText("$90")).toBeInTheDocument();
   });
+
+  it("has one switch for the period, in its own words, also when a plan has no price for a year", async () => {
+    const plans = data.plans.map((plan) =>
+      plan.id === "starter" ? { ...plan, prices: { month: plan.prices?.month } } : plan,
+    );
+    render(<SettingsPlans plans={plans} actions={actionsWith()} />);
+    await choose(/^By the year/);
+    expect(await screen.findByText(data.pickerLabels.periodShown("year"))).toBeInTheDocument();
+    expect(screen.getAllByRole("radiogroup")).toHaveLength(2);
+    expect(screen.getAllByText(/less by the year/)).toHaveLength(1);
+    expect(screen.queryByText(/Save|Monthly|Yearly/)).toBeNull();
+  });
+
+  it("can't be switched to another period while the change is on its way", async () => {
+    const { promise, resolve } = later();
+    render(<SettingsPlans actions={actionsWith({ change: vi.fn(() => promise) })} />);
+    await more();
+    await userEvent.click(await button("Pay $10.80 and change"));
+    const year = screen.getByRole("radio", { name: /^By the year/ });
+    expect(year).toHaveAttribute("aria-disabled", "true");
+    await act(async () => resolve());
+  });
 });
 
 describe("the sum", () => {

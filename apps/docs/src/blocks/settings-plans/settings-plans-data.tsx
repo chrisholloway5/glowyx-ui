@@ -101,12 +101,6 @@ export const labels = {
   nothingYet: "Nothing changes until you press the last button.",
   coming: (plan: string, seats: number, period: "month" | "year", day: string) =>
     `From ${day} you have ${plan} for ${persons(seats)}, paid by the ${period}.`,
-  period: "How often it is paid",
-  monthly: "By the month",
-  yearly: "By the year",
-  saving: (percent: string, upTo: boolean) =>
-    upTo ? `Up to ${percent} less by the year` : `${percent} less by the year`,
-  periodShown: (period: "month" | "year") => `Prices by the ${period} are shown`,
 
   /** Above what a plan has. */
   yours: "What you have",
@@ -165,9 +159,15 @@ export const labels = {
   sample: "This is a sample: nothing was paid or changed.",
 };
 
-/** The words of the plans themselves. */
+/** The words of the plans themselves, and of the switch above them. */
 export const pickerLabels = {
   name: "Plan",
+  period: "How often it is paid",
+  monthly: "By the month",
+  yearly: "By the year",
+  saving: (percent: string, upTo: boolean) =>
+    upTo ? `Up to ${percent} less by the year` : `${percent} less by the year`,
+  periodShown: (period: "month" | "year") => `Prices by the ${period} are shown`,
   current: (otherPeriod: "month" | "year" | "once" | null) =>
     otherPeriod === "month"
       ? "Yours, by the month"
