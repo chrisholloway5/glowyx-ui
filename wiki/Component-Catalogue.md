@@ -26,7 +26,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Chat and AI](#chat-and-ai) (45) ·
 [Commerce](#commerce) (62) ·
 [Templates](#templates) (6) ·
-[Website sections](#website-sections) (77) ·
+[Website sections](#website-sections) (82) ·
 [App sections](#app-sections) (32) ·
 [Shop sections](#shop-sections) (14) ·
 [Themes and styles](#themes-and-styles) (17) ·
@@ -777,6 +777,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Article: Read Next](https://glowyx-ui.com/docs/blocks/article-related/) | What to read after an article, chosen by subject and series, with the reason beside it. |
 | [Article: Whole Page](https://glowyx-ui.com/docs/blocks/article-page/) | A long read from its title to the next part, with contents, notes and corrections. |
 | [Author: Page](https://glowyx-ui.com/docs/blocks/blog-author/) | One writer with a picture, a few words, what they are on, and everything they wrote. |
+| [Bento: A Place at a Glance](https://glowyx-ui.com/docs/blocks/bento-local/) | Open or closed, the phone, the way, today's dish and pictures, in small cells. |
 | [Bento: Picture Mosaic](https://glowyx-ui.com/docs/blocks/bento-gallery/) | Pictures of mixed sizes with short captions, for places, projects and events. |
 | [Blog: By Year](https://glowyx-ui.com/docs/blocks/blog-archive/) | Every piece you ever published in one line each, by year and month, with a search. |
 | [Blog: Front Page](https://glowyx-ui.com/docs/blocks/blog-magazine/) | A front page with sections: a lead story, briefs, an opinion column and topics. |
@@ -790,6 +791,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Contact Form and Facts](https://glowyx-ui.com/docs/blocks/contact-split/) | The ways to reach you on one side, and a form on the other. |
 | [Contact: About a Project](https://glowyx-ui.com/docs/blocks/contact-project/) | An enquiry with services, dates, budget and files, for those who sell their work. |
 | [Contact: Book a Talk](https://glowyx-ui.com/docs/blocks/contact-booking/) | Books a first talk: a free time on the visitor's own clock, then a short form. |
+| [Contact: Where We Are](https://glowyx-ui.com/docs/blocks/contact-map/) | A map with your place on it, today's hours, and how to get there. |
 | [Customer Stories](https://glowyx-ui.com/docs/blocks/testimonials-cases/) | Stories of customers as cards: who, what was done, one result, and the way to read it. |
 | [CV Page](https://glowyx-ui.com/docs/blocks/cv-page/) | One person's working life on a page that reads in a minute and prints on two sheets. |
 | [Directory Footer](https://glowyx-ui.com/docs/blocks/site-footer-directory/) | A site map for a large site: many groups set like an index, and a field to find a page. |
@@ -807,6 +809,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Footer with Email Address](https://glowyx-ui.com/docs/blocks/site-footer-email/) | The end of a page as one address, as large as it fits, to write to or to copy. |
 | [Footer with Large Name](https://glowyx-ui.com/docs/blocks/site-footer-wordmark/) | The name as wide as the page at the very end, with a few links above it. |
 | [Footer with Newsletter](https://glowyx-ui.com/docs/blocks/site-footer-newsletter/) | Links beside a field for the newsletter, with what people get, how often, and a letter to look at first. |
+| [Footer with the Way and the Hours](https://glowyx-ui.com/docs/blocks/site-footer-contact/) | Hours, address, a small plan and a number to ring, for a business with a door. |
 | [Full Picture Hero](https://glowyx-ui.com/docs/blocks/hero-picture-full/) | A picture over the whole width, with words at its foot that can be read on any. |
 | [Full Screen Menu Header](https://glowyx-ui.com/docs/blocks/site-header-fullscreen/) | Only a logo and the word Menu; pressing it opens a stage with huge links. |
 | [Hero with a Screen Below](https://glowyx-ui.com/docs/blocks/hero-screen-below/) | Centred words with a wide product screen beneath, the top of it above the fold. |
@@ -847,6 +850,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Team: With Free Places](https://glowyx-ui.com/docs/blocks/team-hiring/) | The team's faces, and among them empty chairs that lead to the open jobs. |
 | [Testimonial: Portrait and Results](https://glowyx-ui.com/docs/blocks/testimonial-split/) | One customer's words beside a tall picture, and below them what was measured. |
 | [Testimonials in a Grid](https://glowyx-ui.com/docs/blocks/testimonials-grid/) | Three to nine customer quotes in cards of equal height, each with a name and a role. |
+| [Testimonials: Slides](https://glowyx-ui.com/docs/blocks/testimonials-carousel/) | Quotes to go through one after another, with arrows, a count and swiping. |
+| [What’s On](https://glowyx-ui.com/docs/blocks/events-page/) | All that is on in a place, day by day, with a calendar to jump and filters. |
 
 ## App sections
 

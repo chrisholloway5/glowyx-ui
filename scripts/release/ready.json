@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 789,
+    "components": 794,
     "templates": 6,
     "icons": 7085,
     "fonts": 532,
@@ -317,6 +317,7 @@
       "site-footer-email": "Footer with Email Address | The end of a page as one address, as large as it fits, to write to or to copy.",
       "site-footer-wordmark": "Footer with Large Name | The name as wide as the page at the very end, with a few links above it.",
       "site-footer-newsletter": "Footer with Newsletter | Links beside a field for the newsletter, with what people get, how often, and a letter to look at first.",
+      "site-footer-contact": "Footer with the Way and the Hours | Hours, address, a small plan and a number to ring, for a business with a door.",
       "site-header-fullscreen": "Full Screen Menu Header | Only a logo and the word Menu; pressing it opens a stage with huge links.",
       "site-header-one-page": "One-page Header | Links to the parts of a single page, with the current one marked, and an action that joins when it is needed.",
       "page-intro-plain": "Page Opening | The top of an inside page: where people are, its title and one sentence.",
@@ -332,6 +333,7 @@
       "site-header-menus": "Site Header with Menus | Links that open small panels of pages, each with an icon and a line of text."
     },
     "sections-features": {
+      "bento-local": "Bento: A Place at a Glance | Open or closed, the phone, the way, today's dish and pictures, in small cells.",
       "bento-gallery": "Bento: Picture Mosaic | Pictures of mixed sizes with short captions, for places, projects and events.",
       "features-split": "Feature Beside a Picture | One benefit told in full: the words and a checklist beside a large picture.",
       "features-grid": "Features in a Grid | Three to nine short features with an icon each, in a calm grid.",
@@ -355,7 +357,8 @@
       "numbers-split": "Numbers: With a Story | A few figures with a sentence each, beside the words that say why these are counted.",
       "testimonial-single": "Single Testimonial | One strong quote alone, large, with the person and their company.",
       "testimonial-split": "Testimonial: Portrait and Results | One customer's words beside a tall picture, and below them what was measured.",
-      "testimonials-grid": "Testimonials in a Grid | Three to nine customer quotes in cards of equal height, each with a name and a role."
+      "testimonials-grid": "Testimonials in a Grid | Three to nine customer quotes in cards of equal height, each with a name and a role.",
+      "testimonials-carousel": "Testimonials: Slides | Quotes to go through one after another, with arrows, a count and swiping."
     },
     "sections-contact": {
       "cta-bar": "Call to Action in One Row | A slim band with a sentence at one end and the button at the other.",
@@ -364,6 +367,7 @@
       "contact-split": "Contact Form and Facts | The ways to reach you on one side, and a form on the other.",
       "contact-project": "Contact: About a Project | An enquiry with services, dates, budget and files, for those who sell their work.",
       "contact-booking": "Contact: Book a Talk | Books a first talk: a free time on the visitor's own clock, then a short form.",
+      "contact-map": "Contact: Where We Are | A map with your place on it, today's hours, and how to get there.",
       "newsletter-topics": "Newsletter: Choose What Comes | Several letters to choose from, the month that they make, and one address for all.",
       "newsletter-inline": "Newsletter: One Line | What comes, how often and on which day, with the email field beside it.",
       "newsletter-preview": "Newsletter: See the Last One | The email field beside the last letter itself, with earlier ones to read below.",
@@ -393,7 +397,8 @@
       "search-results-page": "Site Search Results | Results of a website's search with the words marked, kinds to filter and a way on.",
       "team-grid": "Team Portraits | Everybody with a portrait, a name and what they do, in an even grid.",
       "team-leaders": "Team: Few and Large | Two to four people with tall pictures and a paragraph each, changing sides.",
-      "team-hiring": "Team: With Free Places | The team's faces, and among them empty chairs that lead to the open jobs."
+      "team-hiring": "Team: With Free Places | The team's faces, and among them empty chairs that lead to the open jobs.",
+      "events-page": "What’s On | All that is on in a place, day by day, with a calendar to jump and filters."
     },
     "sections-shop": {
       "cart-drawer": "Cart Drawer | The cart beside the page: what was just put in, the sum and the way to pay.",

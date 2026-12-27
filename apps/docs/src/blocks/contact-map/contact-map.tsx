@@ -116,7 +116,12 @@ export function ContactMap({
         )}
         <div className="flex min-w-0 flex-wrap gap-3 empty:hidden *:max-w-full *:grow @2xl/section:*:grow-0">
           {wayHref && (
-            <a href={wayHref} className={buttonVariants({ size: "lg" })}>
+            <a
+              href={wayHref}
+              // Your server may know the country in it by another name than the browser.
+              suppressHydrationWarning
+              className={buttonVariants({ size: "lg" })}
+            >
               <NavigationIcon />
               {labels.way}
             </a>

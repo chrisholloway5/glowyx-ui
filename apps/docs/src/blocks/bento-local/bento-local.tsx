@@ -4,6 +4,7 @@ import {
   BentoTileMedia,
   BentoTileText,
   type InstantLike,
+  LinkOverlay,
   type PlaceFacts,
   Section,
   SectionDescription,
@@ -136,17 +137,17 @@ export function BentoLocal({
         )}
         {wayHref && (
           <BentoTile
-            href={wayHref}
             columnSpan={{ base: phone ? 1 : "full", sm: hours ? 1 : 2, lg: 2 }}
             className={half}
           >
             <BentoTileText
               icon={<NavigationIcon />}
               title={
-                <>
+                // Your server may know the country in it by another name than the browser.
+                <LinkOverlay href={wayHref} suppressHydrationWarning>
                   <span aria-hidden="true">{labels.way}</span>
                   <span className="sr-only">{labels.wayNamed(street)}</span>
-                </>
+                </LinkOverlay>
               }
               description={
                 <bdi>

@@ -7890,6 +7890,30 @@
       ]
     },
     {
+      "name": "bento-local",
+      "type": "registry:block",
+      "title": "Bento: A Place at a Glance",
+      "description": "Open or closed, the phone, the way, today's dish and pictures, in small cells.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/bento-local/bento-local.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/bento-local/bento-local-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/bento-local/bento-local-links.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/bento-local/bento-local-parts.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "bento-gallery",
       "type": "registry:block",
       "title": "Bento: Picture Mosaic",
@@ -8141,6 +8165,34 @@
         },
         {
           "path": "apps/docs/src/blocks/contact-booking/contact-booking-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contact-map",
+      "type": "registry:block",
+      "title": "Contact: Where We Are",
+      "description": "A map with your place on it, today's hours, and how to get there.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/contact-map/contact-map.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/contact-map/contact-map-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/contact-map/contact-map-links.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/contact-map/contact-map-parts.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/contact-map/contact-map-plan.tsx",
           "type": "registry:component"
         }
       ]
@@ -8481,6 +8533,30 @@
         },
         {
           "path": "apps/docs/src/blocks/site-footer-newsletter/site-footer-newsletter-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "site-footer-contact",
+      "type": "registry:block",
+      "title": "Footer with the Way and the Hours",
+      "description": "Hours, address, a small plan and a number to ring, for a business with a door.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/site-footer-contact/site-footer-contact.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-footer-contact/site-footer-contact-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-footer-contact/site-footer-contact-links.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-footer-contact/site-footer-contact-parts.tsx",
           "type": "registry:component"
         }
       ]
@@ -9205,6 +9281,58 @@
         },
         {
           "path": "apps/docs/src/blocks/testimonials-grid/testimonials-grid-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "testimonials-carousel",
+      "type": "registry:block",
+      "title": "Testimonials: Slides",
+      "description": "Quotes to go through one after another, with arrows, a count and swiping.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/testimonials-carousel/testimonials-carousel.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/testimonials-carousel/testimonials-carousel-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/testimonials-carousel/testimonials-carousel-parts.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "events-page",
+      "type": "registry:block",
+      "title": "What’s On",
+      "description": "All that is on in a place, day by day, with a calendar to jump and filters.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/events-page/events-page.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/events-page/events-page-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/events-page/events-page-dates.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/events-page/events-page-finder.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/events-page/events-page-list.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/events-page/events-page-next.tsx",
           "type": "registry:component"
         }
       ]

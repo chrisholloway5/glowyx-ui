@@ -44,6 +44,8 @@ export const blocks = {
     import("../blocks/bento-gallery/bento-gallery.tsx").then((file) => ({
       default: file.BentoGallery,
     })),
+  "bento-local": () =>
+    import("../blocks/bento-local/bento-local.tsx").then((file) => ({ default: file.BentoLocal })),
   "blog-archive": () =>
     import("../blocks/blog-archive/blog-archive.tsx").then((file) => ({
       default: file.BlogArchive,
@@ -84,6 +86,8 @@ export const blocks = {
     import("../blocks/contact-booking/contact-booking.tsx").then((file) => ({
       default: file.ContactBooking,
     })),
+  "contact-map": () =>
+    import("../blocks/contact-map/contact-map.tsx").then((file) => ({ default: file.ContactMap })),
   "contact-project": () =>
     import("../blocks/contact-project/contact-project.tsx").then((file) => ({
       default: file.ContactProject,
@@ -124,6 +128,8 @@ export const blocks = {
     import("../blocks/email-digest/email-digest.tsx").then((file) => ({
       default: file.EmailDigest,
     })),
+  "events-page": () =>
+    import("../blocks/events-page/events-page.tsx").then((file) => ({ default: file.EventsPage })),
   "export-dialog": () =>
     import("../blocks/export-dialog/export-dialog.tsx").then((file) => ({
       default: file.ExportDialog,
@@ -328,6 +334,10 @@ export const blocks = {
     import("../blocks/site-footer-columns/site-footer-columns.tsx").then((file) => ({
       default: file.SiteFooterColumns,
     })),
+  "site-footer-contact": () =>
+    import("../blocks/site-footer-contact/site-footer-contact.tsx").then((file) => ({
+      default: file.SiteFooterContact,
+    })),
   "site-footer-directory": () =>
     import("../blocks/site-footer-directory/site-footer-directory.tsx").then((file) => ({
       default: file.SiteFooterDirectory,
@@ -417,6 +427,10 @@ export const blocks = {
   "testimonial-split": () =>
     import("../blocks/testimonial-split/testimonial-split.tsx").then((file) => ({
       default: file.TestimonialSplit,
+    })),
+  "testimonials-carousel": () =>
+    import("../blocks/testimonials-carousel/testimonials-carousel.tsx").then((file) => ({
+      default: file.TestimonialsCarousel,
     })),
   "testimonials-cases": () =>
     import("../blocks/testimonials-cases/testimonials-cases.tsx").then((file) => ({

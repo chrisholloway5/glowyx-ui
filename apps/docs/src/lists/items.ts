@@ -121,6 +121,7 @@ import beamsItem from "../content/items/beams.ts";
 import bentoGalleryItem from "../content/items/bento-gallery.ts";
 import bentoGridItem from "../content/items/bento-grid.ts";
 import bentoGridPlanItem from "../content/items/bento-grid-plan.ts";
+import bentoLocalItem from "../content/items/bento-local.ts";
 import blockquoteItem from "../content/items/blockquote.ts";
 import blogArchiveItem from "../content/items/blog-archive.ts";
 import blogAuthorItem from "../content/items/blog-author.ts";
@@ -273,6 +274,7 @@ import connectionNoticeItem from "../content/items/connection-notice.ts";
 import consentRecordItem from "../content/items/consent-record.ts";
 import contactBookingItem from "../content/items/contact-booking.ts";
 import contactDetailsItem from "../content/items/contact-details.ts";
+import contactMapItem from "../content/items/contact-map.ts";
 import contactProjectItem from "../content/items/contact-project.ts";
 import contactSplitItem from "../content/items/contact-split.ts";
 import containerItem from "../content/items/container.ts";
@@ -435,6 +437,7 @@ import eventLayoutItem from "../content/items/event-layout.ts";
 import eventTimeTextItem from "../content/items/event-time-text.ts";
 import eventTrayItem from "../content/items/event-tray.ts";
 import eventTrayTimeItem from "../content/items/event-tray-time.ts";
+import eventsPageItem from "../content/items/events-page.ts";
 import examNavigatorItem from "../content/items/exam-navigator.ts";
 import expandingButtonItem from "../content/items/expanding-button.ts";
 import expandingCardItem from "../content/items/expanding-card.ts";
@@ -1605,6 +1608,7 @@ import signupFormItem from "../content/items/signup-form.ts";
 import siteFooterItem from "../content/items/site-footer.ts";
 import siteFooterAppItem from "../content/items/site-footer-app.ts";
 import siteFooterColumnsItem from "../content/items/site-footer-columns.ts";
+import siteFooterContactItem from "../content/items/site-footer-contact.ts";
 import siteFooterDirectoryItem from "../content/items/site-footer-directory.ts";
 import siteFooterDocsItem from "../content/items/site-footer-docs.ts";
 import siteFooterEmailItem from "../content/items/site-footer-email.ts";
@@ -1714,6 +1718,7 @@ import teamHiringItem from "../content/items/team-hiring.ts";
 import teamLeadersItem from "../content/items/team-leaders.ts";
 import testimonialSingleItem from "../content/items/testimonial-single.ts";
 import testimonialSplitItem from "../content/items/testimonial-split.ts";
+import testimonialsCarouselItem from "../content/items/testimonials-carousel.ts";
 import testimonialsCasesItem from "../content/items/testimonials-cases.ts";
 import testimonialsGridItem from "../content/items/testimonials-grid.ts";
 import textItem from "../content/items/text.ts";
@@ -2660,6 +2665,7 @@ export const items = listOf(
   articleRelatedItem,
   articlePageItem,
   blogAuthorItem,
+  bentoLocalItem,
   bentoGalleryItem,
   blogArchiveItem,
   blogMagazineItem,
@@ -2673,6 +2679,7 @@ export const items = listOf(
   contactSplitItem,
   contactProjectItem,
   contactBookingItem,
+  contactMapItem,
   testimonialsCasesItem,
   cvPageItem,
   siteFooterDirectoryItem,
@@ -2690,6 +2697,7 @@ export const items = listOf(
   siteFooterEmailItem,
   siteFooterWordmarkItem,
   siteFooterNewsletterItem,
+  siteFooterContactItem,
   heroPictureFullItem,
   siteHeaderFullscreenItem,
   heroScreenBelowItem,
@@ -2730,6 +2738,8 @@ export const items = listOf(
   teamHiringItem,
   testimonialSplitItem,
   testimonialsGridItem,
+  testimonialsCarouselItem,
+  eventsPageItem,
   inviteAcceptItem,
   settingsAccountItem,
   aiDocumentsItem,

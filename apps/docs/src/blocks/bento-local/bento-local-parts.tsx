@@ -118,7 +118,11 @@ export function BentoLocalOffer({
     <BentoTileText
       title={
         <>
-          <span className="block font-normal text-muted-foreground text-sm/5">
+          <span
+            className="block font-normal text-muted-foreground text-sm/5"
+            // A browser writes a day or a price with words of its own, which may be newer than those of your server.
+            suppressHydrationWarning
+          >
             {next ? say(next) : labels.everyDay}
           </span>
           {offer?.title ?? labels.anyOffer}
@@ -127,7 +131,7 @@ export function BentoLocalOffer({
       description={offer?.text}
     >
       {offer?.price !== undefined && (
-        <p className="m-0 font-medium text-sm tabular-nums">
+        <p className="m-0 font-medium text-sm tabular-nums" suppressHydrationWarning>
           {formatMoney(offer.price, { currency, locale })}
         </p>
       )}
