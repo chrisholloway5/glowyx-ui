@@ -1062,10 +1062,12 @@ export function serverTests(): void {
       expect(await imke.get("payBill", await orderOf(imke))).toEqual({ before: false });
     });
 
-    test("whoever joins is paid for from the next payment on", async () => {
+    test("whoever joins is paid for from the next payment on, also after fewer were chosen", async () => {
       setClock(noon);
       const odile = await as("owner+proven");
       const count = (await billsOf(odile)).length;
+      const nine = { ...ten, seats: 9, dueNow: "0.00", key: "one" };
+      await odile.get("changePlan", nine);
       const addresses = ["one@people.example", "two@people.example"];
       await odile.get("invite", { addresses, role: "guest", note: "" });
       for (const [at, email] of addresses.entries()) {

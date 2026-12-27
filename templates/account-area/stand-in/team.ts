@@ -56,7 +56,10 @@ function moveIn(data: Database, place: Place, person: string, invited: Invited):
   place.members.push({ person, role, status: "active", lastActiveAt: Date.now() });
   place.invited = place.invited.filter((each) => each !== invited);
   // One more is paid for from the next payment on. Nothing is charged because somebody came.
-  place.plan.seats = Math.max(place.plan.seats, place.members.length);
+  const { plan } = place;
+  plan.seats = Math.max(plan.seats, place.members.length);
+  // Also when somebody had chosen fewer from then on.
+  if (plan.coming) plan.coming.seats = Math.max(plan.coming.seats, place.members.length);
 }
 
 const memberOf = (data: Database, { keys }: Place, belonging: Belonging): Member => {
