@@ -270,6 +270,10 @@ export const blocks = {
     })),
   "panel-trend": () =>
     import("../blocks/panel-trend/panel-trend.tsx").then((file) => ({ default: file.PanelTrend })),
+  "payment-failed": () =>
+    import("../blocks/payment-failed/payment-failed.tsx").then((file) => ({
+      default: file.PaymentFailed,
+    })),
   "pricing-cards": () =>
     import("../blocks/pricing-cards/pricing-cards.tsx").then((file) => ({
       default: file.PricingCards,
@@ -326,6 +330,10 @@ export const blocks = {
     import("../blocks/settings-appearance/settings-appearance.tsx").then((file) => ({
       default: file.SettingsAppearance,
     })),
+  "settings-assistant": () =>
+    import("../blocks/settings-assistant/settings-assistant.tsx").then((file) => ({
+      default: file.SettingsAssistant,
+    })),
   "settings-billing": () =>
     import("../blocks/settings-billing/settings-billing.tsx").then((file) => ({
       default: file.SettingsBilling,
@@ -365,6 +373,10 @@ export const blocks = {
   "settings-shell": () =>
     import("../blocks/settings-shell/settings-shell.tsx").then((file) => ({
       default: file.SettingsShell,
+    })),
+  "settings-usage": () =>
+    import("../blocks/settings-usage/settings-usage.tsx").then((file) => ({
+      default: file.SettingsUsage,
     })),
   "shell-sidebar": () =>
     import("../blocks/shell-sidebar/shell-sidebar.tsx").then((file) => ({

@@ -9766,6 +9766,42 @@
       ]
     },
     {
+      "name": "settings-assistant",
+      "type": "registry:block",
+      "title": "Assistant Settings",
+      "description": "How the app's assistant behaves: its manner, what it remembers, what it may touch.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/settings-assistant/settings-assistant.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-assistant/settings-assistant-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-assistant/settings-assistant-instructions.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-assistant/settings-assistant-memory.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-assistant/settings-assistant-sample.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-assistant/settings-assistant-save.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-assistant/settings-assistant-tools.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "settings-billing",
       "type": "registry:block",
       "title": "Billing Settings",
@@ -10237,6 +10273,30 @@
         },
         {
           "path": "apps/docs/src/blocks/settings-password/settings-password-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "payment-failed",
+      "type": "registry:block",
+      "title": "Payment Failed",
+      "description": "Why a bill wasn't paid, until when all goes on, and the shortest way to pay it.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/payment-failed/payment-failed.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/payment-failed/payment-failed-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/payment-failed/payment-failed-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/payment-failed/payment-failed-sample.ts",
           "type": "registry:component"
         }
       ]
@@ -10721,6 +10781,30 @@
         },
         {
           "path": "apps/docs/src/blocks/two-step-setup/two-step-setup-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-usage",
+      "type": "registry:block",
+      "title": "Usage and Limits",
+      "description": "What a workspace has used of its plan, by whom, and what it will cost at this pace.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/settings-usage/settings-usage.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-usage/settings-usage-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-usage/settings-usage-limits.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-usage/settings-usage-sample.ts",
           "type": "registry:component"
         }
       ]

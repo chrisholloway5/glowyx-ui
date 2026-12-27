@@ -27,7 +27,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Commerce](#commerce) (62) ·
 [Templates](#templates) (8) ·
 [Website sections](#website-sections) (86) ·
-[App sections](#app-sections) (42) ·
+[App sections](#app-sections) (45) ·
 [Shop sections](#shop-sections) (20) ·
 [Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (24) ·
@@ -874,6 +874,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [AI: start](https://glowyx-ui.com/docs/blocks/ai-start/) | The first screen of an assistant: a greeting, a box to ask in and ideas to begin. |
 | [Analytics dashboard](https://glowyx-ui.com/docs/blocks/analytics-dashboard/) | A sales dashboard you install and make your own: key numbers, charts, a target and recent orders, built from Glowyx's charts and components. |
 | [Appearance Settings](https://glowyx-ui.com/docs/blocks/settings-appearance/) | Light or dark, colour, text size, room, contrast and movement, shown as you choose. |
+| [Assistant Settings](https://glowyx-ui.com/docs/blocks/settings-assistant/) | How the app's assistant behaves: its manner, what it remembers, what it may touch. |
 | [Billing Settings](https://glowyx-ui.com/docs/blocks/settings-billing/) | The plan, the next payment to the cent, how it is paid and the last bills. |
 | [Bulk Change](https://glowyx-ui.com/docs/blocks/bulk-change/) | Changes some fields of many records at once, with a look at the result before. |
 | [Change Plan](https://glowyx-ui.com/docs/blocks/settings-plans/) | The plans from inside the app, with today's sum before anything changes. |
@@ -891,6 +892,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [New Password](https://glowyx-ui.com/docs/blocks/new-password/) | Sets a new password from the link in the mail, and says what happens to other devices. |
 | [Notification Settings](https://glowyx-ui.com/docs/blocks/settings-notifications/) | What to be told about and where, with a pause, quiet hours and a daily summary. |
 | [Password Settings](https://glowyx-ui.com/docs/blocks/settings-password/) | Changes the password, or adds a first one for people who came in through a provider. |
+| [Payment Failed](https://glowyx-ui.com/docs/blocks/payment-failed/) | Why a bill wasn't paid, until when all goes on, and the shortest way to pay it. |
 | [Profile Settings](https://glowyx-ui.com/docs/blocks/settings-profile/) | Picture, name, short name and a few lines about yourself, beside the card that others see. |
 | [Quick Create Drawer](https://glowyx-ui.com/docs/blocks/form-drawer/) | A short form that opens over the list, saves, and can begin the next one at once. |
 | [Record Page](https://glowyx-ui.com/docs/blocks/record-page/) | One record on a page of its own: its state, tabs for what belongs to it, its facts at the side, and what can be done with it. |
@@ -907,6 +909,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Trend with a Breakdown](https://glowyx-ui.com/docs/blocks/panel-trend/) | One figure over time, with its total and change, split by whatever explains it. |
 | [Two-step Challenge](https://glowyx-ui.com/docs/blocks/two-step-challenge/) | Asks for the second step after a password, with every other way when that one is lost. |
 | [Two-step Setup](https://glowyx-ui.com/docs/blocks/two-step-setup/) | Switches on the second step: an app, a passkey or messages, one try, and codes to save. |
+| [Usage and Limits](https://glowyx-ui.com/docs/blocks/settings-usage/) | What a workspace has used of its plan, by whom, and what it will cost at this pace. |
 | [Verify Code](https://glowyx-ui.com/docs/blocks/verify-code/) | Six digits from a mail or a text message, filled in by the phone, a paste or by hand. |
 
 ## Shop sections

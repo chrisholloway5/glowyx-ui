@@ -20,8 +20,8 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.3.1: two more whole templates](#031-two-more-whole-templates) | planned | 5 to come |
-| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 1,074 to come |
+| [0.3.1: two more whole templates](#031-two-more-whole-templates) | planned | 2 to come |
+| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 3 finished, 1 being made, 1,074 to come |
 | [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 777 to come |
 | [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 643 to come |
 | [0.3.0: from 416 components to 669](#030-from-416-components-to-669) | **out, the newest** |  |
@@ -38,7 +38,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | | Released | Finished for 0.4.0 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
-| **React components**, with sections and pages to copy | 817 | 0 | +1 | **818** | 6,000 or more | 0.6.0 | 13 % `■□□□□□□□□□` |
+| **React components**, with sections and pages to copy | 817 | +3 | +1 | **821** | 6,000 or more | 0.6.0 | 13 % `■□□□□□□□□□` |
 | **Whole templates**: a finished website or app to start from | 8 | 0 | 0 | **8** | 30 or more | 0.6.0 | 26 % `■■□□□□□□□□` |
 | **Icons**, each counted once, though every one comes in five styles | 7,085 | 0 | 0 | **7,085** | 30,000 or more | 0.6.0 | 23 % `■■□□□□□□□□` |
 | **Fonts**, without the pairings | 532 | 0 | 0 | **532** | 1,500 or more | 0.6.0 | 35 % `■■■□□□□□□□` |
@@ -89,9 +89,9 @@ The React components by group, each with a goal of its own for 0.6.0:
 | Interactive effects | 35 | 0 | 96 | 134 | 265 | 13 % `■□□□□□□□□□` |
 | Animated icons | 38 | 0 | 124 | 148 | 310 | 12 % `■□□□□□□□□□` |
 | Sections and pages for websites | 86 | 0 | 442 | 482 | 1,010 | 8 % `□□□□□□□□□□` |
-| Sections and pages for apps | 42 | 0 | 430 | 548 | 1,020 | 4 % `□□□□□□□□□□` |
+| Sections and pages for apps | 42 | +3 | 427 | 548 | 1,020 | 4 % `□□□□□□□□□□` |
 | Sections and pages for shops and bookings | 20 | 0 | 121 | 119 | 260 | 7 % `□□□□□□□□□□` |
-| **Together** | 817 | 0 | 2,345 | 3,198 | 6,360 | 12 % `■□□□□□□□□□` |
+| **Together** | 817 | +3 | 2,342 | 3,198 | 6,360 | 12 % `■□□□□□□□□□` |
 
 <!-- /sync:groups -->
 
@@ -242,6 +242,16 @@ The components work in Safari's engine and on a screen as small as a phone's, an
 Checked, and brought together on [a branch of its own](https://github.com/chrisholloway5/glowyx-ui/tree/pieces). `npm install glowyx-ui` doesn't have it yet.
 
 <!-- sync:finished -->
+
+**3 pieces wait for 0.4.0.** [The page on 0.4.0](docs/roadmap/0.4.0.md) says of each what it is.
+
+<details>
+<summary>Sections and pages for apps: 3</summary>
+
+- **Settings:** Assistant Settings, Payment Failed, Usage and Limits
+
+</details>
+
 <!-- /sync:finished -->
 
 Finished too, beside these pieces:
@@ -433,21 +443,13 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 <!-- sync:plan-0.3.1 -->
 
-**By name:** 5 to come. [The page on 0.3.1](docs/roadmap/0.3.1.md) names all of them and says of each what it is. With all of these, there are 820 React components.
+**By name:** 2 to come. [The page on 0.3.1](docs/roadmap/0.3.1.md) names all of them and says of each what it is. With all of these, there are 817 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
-| Sections and pages for apps | 0 | 0 | 3 |
 | Whole templates | 0 | 0 | 2 |
 
 Still to come in 0.3.1:
-
-<details>
-<summary>Sections and pages for apps: 3</summary>
-
-- **Settings:** Assistant Settings, Payment Failed, Usage and Limits
-
-</details>
 
 <details>
 <summary>Whole templates: 2</summary>
@@ -487,7 +489,7 @@ Accounts and Billing, Online Shop
 
 <!-- sync:plan-0.4.0 -->
 
-**By name:** 1 being made, 1,074 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,830 React components.
+**By name:** 3 finished, 1 being made, 1,074 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,830 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -496,7 +498,7 @@ Accounts and Billing, Online Shop
 | Effects | 0 | 0 | 53 |
 | Animated icons | 0 | 0 | 19 |
 | Sections and pages for websites | 0 | 0 | 216 |
-| Sections and pages for apps | 0 | 0 | 144 |
+| Sections and pages for apps | 3 | 0 | 144 |
 | Sections and pages for shops and bookings | 0 | 0 | 64 |
 | Whole templates | 0 | 0 | 8 |
 | For developers | 0 | 0 | 44 |
@@ -645,6 +647,13 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 - [ ] A last run of the Figma kit, the changelog, every check green, and npm.
 
 <!-- sync:next -->
+
+**Ready so far, and not released yet: 3 more React components.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
+
+| In 0.4.0 | In all | New | What they are |
+|:---|---:|---:|:---|
+| [Sections](https://glowyx-ui.com/docs/blocks/) | 151 | 3 | Parts of a page and whole pages, to copy |
+
 <!-- /sync:next -->
 
 ### 0.5.0: maps, networks and 4,000 React components

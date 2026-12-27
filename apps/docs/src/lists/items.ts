@@ -1380,6 +1380,7 @@ import pathPulseItem from "../content/items/path-pulse.ts";
 import pauseMotionItem from "../content/items/pause-motion.ts";
 import payButtonItem from "../content/items/pay-button.ts";
 import paymentCardItem from "../content/items/payment-card.ts";
+import paymentFailedItem from "../content/items/payment-failed.ts";
 import paymentFieldFrameItem from "../content/items/payment-field-frame.ts";
 import paymentMarkItem from "../content/items/payment-mark.ts";
 import paymentMethodPickerItem from "../content/items/payment-method-picker.ts";
@@ -1595,6 +1596,7 @@ import sequenceDiagramRowsItem from "../content/items/sequence-diagram-rows.ts";
 import sessionTimeoutItem from "../content/items/session-timeout.ts";
 import settingsAccountItem from "../content/items/settings-account.ts";
 import settingsAppearanceItem from "../content/items/settings-appearance.ts";
+import settingsAssistantItem from "../content/items/settings-assistant.ts";
 import settingsBillingItem from "../content/items/settings-billing.ts";
 import settingsFormsItem from "../content/items/settings-forms.ts";
 import settingsLeaveItem from "../content/items/settings-leave.ts";
@@ -1609,6 +1611,7 @@ import settingsProfileItem from "../content/items/settings-profile.ts";
 import settingsSecurityItem from "../content/items/settings-security.ts";
 import settingsSessionsItem from "../content/items/settings-sessions.ts";
 import settingsShellItem from "../content/items/settings-shell.ts";
+import settingsUsageItem from "../content/items/settings-usage.ts";
 import setupChecklistItem from "../content/items/setup-checklist.ts";
 import shareActionsItem from "../content/items/share-actions.ts";
 import shareBarItem from "../content/items/share-bar.ts";
@@ -2797,6 +2800,7 @@ export const items = listOf(
   aiStartItem,
   analyticsDashboardItem,
   settingsAppearanceItem,
+  settingsAssistantItem,
   settingsBillingItem,
   bulkChangeItem,
   settingsPlansItem,
@@ -2814,6 +2818,7 @@ export const items = listOf(
   newPasswordItem,
   settingsNotificationsItem,
   settingsPasswordItem,
+  paymentFailedItem,
   settingsProfileItem,
   formDrawerItem,
   recordPageItem,
@@ -2830,6 +2835,7 @@ export const items = listOf(
   panelTrendItem,
   twoStepChallengeItem,
   twoStepSetupItem,
+  settingsUsageItem,
   verifyCodeItem,
   cartDrawerItem,
   cartPageItem,
