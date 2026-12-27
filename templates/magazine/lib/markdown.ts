@@ -1,5 +1,5 @@
 import { headingId } from "glowyx-ui/heading-id";
-import { paper } from "@/content/paper";
+import { paper } from "../content/paper";
 import { hasPicture, sizeOfPicture } from "./files";
 
 /*
@@ -20,6 +20,7 @@ import { hasPicture, sizeOfPicture } from "./files";
  *   **strong**, *slanted* and `code`, the first two also with _
  *
  * Straight quotes, -- and ... become what a typesetter would have taken, in the signs of content/paper.ts.
+ * A sign with \ before it means itself.
  */
 
 export type Inline =
@@ -66,26 +67,40 @@ export class MarkdownError extends Error {
 }
 
 const FENCE = /^(`{3,}|~{3,})/;
-const HEADING = /^(#{1,6})\s+(.*?)(?:\s+#+)?\s*$/;
+const HEADING = /^(#{1,6})\s+(.*)$/;
 const POINT = /^( {0,3})([-*+]|\d{1,9}[.)])( +)(?=\S)/;
 const PICTURE = /^!\[((?:\\.|[^\]\\])*)\]\((\S+?)(?:\s+"((?:\\.|[^"\\])*)")?\)\s*$/;
 const BOX = /^\[!(\w+)\]\s*(.*)$/;
+const NOTES =
+  "a note leads from the text of an article, and not from news, a correction or another note";
 const NOTE = /^\[\^([\w-]+)\]:\s*(.*)$/;
 const SOURCE = /^(?:—|--)\s*(\S.*)$/;
 const ROW = /^\s*\|.*\|\s*$/;
 const RULE = /^\s*\|(?:\s*:?-+:?\s*\|)+\s*$/;
-const DAY = /^\d{4}-\d\d-\d\d$/;
-const MOMENT = /^\d{4}-\d\d-\d\dT\d\d:\d\d(?:Z|[+-]\d\d:\d\d)?$/;
+/** A line below others that would make a heading of them, or a rule. */
+const LINE = /^\s*(?:={2,}|-{2,}|\*{3,}|_{3,})\s*$/;
+const CLOCK = /^T(?:[01]\d|2[0-3]):[0-5]\d(?:Z|[+-]\d\d:\d\d)?$/;
+
+/** Whether a text is a day that there is: "2026-06-09". */
+export function isDay(text: string): boolean {
+  if (!/^\d{4}-\d\d-\d\d$/.test(text)) return false;
+  const day = new Date(`${text}T00:00Z`);
+  return !Number.isNaN(day.getTime()) && day.toISOString().startsWith(text);
+}
+
+/** Whether a text is a day and a time: "2026-06-09T14:20", on the paper's own clock or with a zone. */
+export const isMoment = (text: string) => isDay(text.slice(0, 10)) && CLOCK.test(text.slice(10));
+
 const TONES: readonly string[] = ["note", "tip", "warning"] satisfies NoteTone[];
 
 const INLINE = new RegExp(
   [
     /\\([!-/:-@[-`{-~])/, // 1: a sign that means itself
-    /(`+)([\s\S]*?[^`])\2(?!`)/, // 2, 3: code
-    /\*\*(?=\S)([\s\S]*?\S)\*\*/, // 4: strong
+    /(?<!`)(`+)(?!`)([\s\S]*?[^`])\2(?!`)/, // 2, 3: code
+    /\*\*(?!\*\*)(?=\S)([\s\S]*?\S)\*\*(?!\*)/, // 4: strong
     /\*(?=[^\s*])([\s\S]*?[^\s*])\*(?!\*)/, // 5: emphasis
     /\[\^([\w-]+)\]/, // 6: a note
-    /\[((?:\\.|`[^`]*`|[^\]\\`])+)\]\(([^()\s]+)\)/, // 7, 8: a link
+    /\[((?:\\.|`[^`]*`|[^\]\\`])+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/, // 7, 8: a link
     /<((?:https?:\/\/|mailto:)[^\s<>]+)>/, // 9: an address that is its own words
     // The same with _, but not inside a name such as two_words_here.
     /(?<![\p{L}\p{N}_])__(?=[^\s_])([\s\S]*?[^\s_])__(?![\p{L}\p{N}_])/u, // 10: strong
@@ -96,9 +111,31 @@ const INLINE = new RegExp(
   "gu",
 );
 
+/**
+ * What is left of a text once all that is known has been read, though whoever wrote it meant something by it.
+ * It would stand on the page with all its signs.
+ */
+const MEANT: readonly [RegExp, string][] = [
+  [
+    /!?\[[^[\]]*\]\([^)]*\)?/,
+    "can't be read: an address has no blank in it, and no title behind it",
+  ],
+  [/\[\^[^[\]]*\]/, "is no note: its name has letters from a to z, numbers, - and _"],
+  [
+    /<\/?[a-z][a-z\d-]*(?:\s[^<>]*)?\/?>|&(?:[a-z]{2,8}|#\d{2,6}|#x[\da-f]{2,6});/i,
+    "is HTML, which isn't read here",
+  ],
+  [/<[^\s<>@]+@[^\s<>@]+>/, "needs mailto: before the address"],
+  [/~~\S[^~]*~~/, "strikes words out, which isn't read here"],
+];
+
+/** Words that can't be read. Who reads a file adds its name and the line. */
+class Unread extends Error {}
+
 const [open, close, openInner, closeInner] = paper.quotes;
 /** What stays as it is, and between that the signs to set. */
-const SIGNS = /\\.|(`+)[\s\S]*?\1|\]\([^)]*\)|<(?:https?|mailto):[^>]*>|"|'|\.{3}|(?<=\s)--(?=\s)/g;
+const SIGNS =
+  /\\.|(?<!`)(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)|\]\([^)]*\)|<(?:https?|mailto):[^>]*>|"|'|\.{3}|(?<=\s)--(?=\s)/g;
 
 /** Sets the signs of a typesetter for those of a keyboard. */
 export function typeset(text: string): string {
@@ -106,9 +143,9 @@ export function typeset(text: string): string {
     if (found === "...") return "…";
     if (found === "--") return "–";
     if (found !== '"' && found !== "'") return found;
-    // The signs of Markdown between a word and its quote don't count.
-    const before = text.slice(0, at).replace(/[*_]+$/, "");
-    const after = text.slice(at + 1).replace(/^[*_]+/, "");
+    // The signs of Markdown between a word and its quote don't count, nor does another quote.
+    const before = text.slice(Math.max(0, at - 8), at).replace(/[*_"']+$/, "");
+    const after = text.slice(at + 1, at + 9).replace(/^[*_"']+/, "");
     const opens = /(?:^|[\s([{/\u2013\u2014-])$/.test(before) && /^[^\s)\]]/.test(after);
     if (found === '"') return opens ? open : close;
     return opens && !/^\d\ds?\b/.test(after) ? openInner : closeInner;
@@ -125,10 +162,16 @@ function readSet(text: string): Inline[] {
     else found.push({ kind: "text", text: words });
   };
   let from = 0;
+  let rest = "";
   for (const match of text.matchAll(INLINE)) {
     const [all, sign, , code, star, slant, note, words, href, address, line, low] = match;
     const [strong, em] = [star ?? line, slant ?? low];
-    add(text.slice(from, match.index));
+    const before = text.slice(from, match.index);
+    if (words && before.endsWith("!")) {
+      throw new Unread(`!${all} is a picture, which stands in a line of its own`);
+    }
+    add(before);
+    rest += `${before}\0`;
     from = match.index + all.length;
     if (sign) add(sign);
     else if (code) found.push({ kind: "code", text: code.replace(/^ (.*) $/, "$1") });
@@ -142,10 +185,15 @@ function readSet(text: string): Inline[] {
     }
   }
   add(text.slice(from));
+  rest += text.slice(from);
+  for (const [sign, why] of MEANT) {
+    const [meant] = sign.exec(rest) ?? [];
+    if (meant) throw new Unread(`${meant.replaceAll("\0", "…")} ${why}`);
+  }
   return found;
 }
 
-export const readInline = (text: string): Inline[] => readSet(typeset(text));
+const readInline = (text: string): Inline[] => readSet(typeset(text));
 
 /** The words alone, for a search and for the name of a heading. */
 export const wordsOf = (inside: readonly Inline[]): string =>
@@ -162,7 +210,7 @@ const cellsOf = (row: string) =>
     .trim()
     .slice(1, -1)
     .split(/(?<!\\)\|/)
-    .map((cell) => readInline(cell.trim().replaceAll("\\|", "|")));
+    .map((cell) => cell.trim().replaceAll("\\|", "|"));
 
 interface ReadOptions {
   /** Its name in what is said about a mistake. */
@@ -182,15 +230,34 @@ function readBlocks(lines: readonly string[], options: ReadOptions): Block[] {
     throw new MarkdownError(file, first + line, what);
   };
   const lineAt = (index: number) => lines[index] ?? "";
+  /** The words of a line, or of several that belong together. */
+  const words = (text: string, line = at): Inline[] => {
+    try {
+      return readInline(text);
+    } catch (thrown) {
+      if (thrown instanceof Unread) return stop(thrown.message, line);
+      throw thrown;
+    }
+  };
   const inner = (part: readonly string[], from: number) =>
     readBlocks(part, { ...options, line: first + from });
-  const begins = (text: string) =>
-    !text.trim() ||
-    FENCE.test(text) ||
-    HEADING.test(text) ||
-    NOTE.test(text) ||
-    /^>/.test(text) ||
-    POINT.test(text);
+  /** Whether something else begins with this line, so that it doesn't go on with the one above. */
+  const begins = (index: number) => {
+    const text = lineAt(index);
+    const [, , point = ""] = POINT.exec(text) ?? [];
+    return (
+      !text.trim() ||
+      FENCE.test(text) ||
+      HEADING.test(text) ||
+      NOTE.test(text) ||
+      /^>/.test(text) ||
+      PICTURE.test(text) ||
+      LINE.test(text) ||
+      (ROW.test(text) && RULE.test(lineAt(index + 1))) ||
+      // A line that happens to begin with a year is no list: only one that counts from 1 may follow so closely.
+      (point !== "" && (!/\d/.test(point) || Number.parseInt(point, 10) === 1))
+    );
+  };
 
   while (at < lines.length) {
     const line = lineAt(at);
@@ -212,11 +279,18 @@ function readBlocks(lines: readonly string[], options: ReadOptions): Block[] {
 
     const heading = HEADING.exec(line);
     if (heading) {
-      const [, marks = "", words = ""] = heading;
+      const [, marks = "", all = ""] = heading;
       const level = marks.length;
       if (level === 1) stop("the title stands at the top of the file, so begin with ##");
       if (level > 3) stop("an article has headings with ## and ###, and none below them");
-      const inside = readInline(words);
+      // Some close a heading with the same signs.
+      const inside = words(
+        all
+          .trimEnd()
+          .replace(/(?:^|(?<=\s))#+$/, "")
+          .trimEnd(),
+      );
+      if (!wordsOf(inside).trim()) stop("this heading has no words");
       const id = headingId(wordsOf(inside), ids);
       blocks.push({ kind: "heading", level: level === 2 ? 2 : 3, id, inside });
       at++;
@@ -225,13 +299,14 @@ function readBlocks(lines: readonly string[], options: ReadOptions): Block[] {
 
     const note = NOTE.exec(line);
     if (note) {
-      const [, id = "", words = ""] = note;
+      const [, id = "", first = ""] = note;
       if (extras.notes.has(id)) stop(`there are two notes with the name ${id}`);
       const from = at;
       do at++;
-      while (!begins(lineAt(at)));
-      const all = [words, ...lines.slice(from + 1, at).map((each) => each.trim())];
-      extras.notes.set(id, readInline(all.join(" ")));
+      while (!begins(at));
+      const all = [first, ...lines.slice(from + 1, at).map((each) => each.trim())].join(" ").trim();
+      if (!all) stop(`the note ${id} has no words`, from);
+      extras.notes.set(id, words(all, from));
       continue;
     }
 
@@ -239,27 +314,30 @@ function readBlocks(lines: readonly string[], options: ReadOptions): Block[] {
       const from = at;
       while (lineAt(at).startsWith(">")) at++;
       const inside = lines.slice(from, at).map((each) => each.replace(/^> ?/, ""));
-      const [box, name = "", title = ""] = BOX.exec(inside[0] ?? "") ?? [];
+      const [box, name = "", behind = ""] = BOX.exec(inside[0] ?? "") ?? [];
       if (box) {
+        const title = behind.trim();
         const kind = name.toLowerCase();
         const content = inner(inside.slice(1), from + 1);
+        if (content.length === 0) stop("nothing stands in this box", from);
         if (kind === "correction") {
-          if (!DAY.test(title)) stop("a correction has its day: > [!CORRECTION] 2026-05-28", from);
+          if (!isDay(title)) stop("a correction has its day: > [!CORRECTION] 2026-05-28", from);
           extras.corrections.push({ date: title, inside: content });
         } else if (kind === "update") {
-          if (!MOMENT.test(title)) stop("news has its moment: > [!UPDATE] 2026-06-09T14:20", from);
+          if (!isMoment(title)) stop("news has its moment: > [!UPDATE] 2026-06-09T14:20", from);
           extras.updates.push({ time: title, inside: content });
         } else if (TONES.includes(kind)) {
           const tone = kind as NoteTone;
-          blocks.push({ kind: "note", tone, title: readInline(title), inside: content });
+          blocks.push({ kind: "note", tone, title: words(title, from), inside: content });
         } else {
           stop(`a box is NOTE, TIP, WARNING, CORRECTION or UPDATE, and not ${name}`, from);
         }
         continue;
       }
       const [, source = ""] = SOURCE.exec(inside.at(-1) ?? "") ?? [];
-      const words = source ? inside.slice(0, -1) : inside;
-      blocks.push({ kind: "quote", inside: inner(words, from), source: readInline(source) });
+      const quoted = inner(source ? inside.slice(0, -1) : inside, from);
+      if (quoted.length === 0) stop("nothing stands in this quotation", from);
+      blocks.push({ kind: "quote", inside: quoted, source: words(source, at - 1) });
       continue;
     }
 
@@ -296,7 +374,7 @@ function readBlocks(lines: readonly string[], options: ReadOptions): Block[] {
     }
 
     if (ROW.test(line) && RULE.test(lineAt(at + 1))) {
-      const head = cellsOf(line);
+      const head = cellsOf(line).map((cell) => words(cell));
       const numeric = lineAt(at + 1)
         .trim()
         .slice(1, -1)
@@ -304,11 +382,12 @@ function readBlocks(lines: readonly string[], options: ReadOptions): Block[] {
         .map((cell) => cell.trim().endsWith(":"));
       const rows: Inline[][][] = [];
       for (at += 2; ROW.test(lineAt(at)); at++) {
-        const cells = cellsOf(lineAt(at));
+        const cells = cellsOf(lineAt(at)).map((cell) => words(cell));
         if (cells.length !== head.length)
           stop(`this row has ${cells.length} cells, and its table ${head.length}`);
         rows.push(cells);
       }
+      if (/^\s*\|/.test(lineAt(at))) stop("a row of a table begins and ends with |");
       blocks.push({ kind: "table", head, numeric, rows });
       continue;
     }
@@ -322,7 +401,7 @@ function readBlocks(lines: readonly string[], options: ReadOptions): Block[] {
         kind: "picture",
         src,
         alt: typeset(alt),
-        caption: readInline(caption),
+        caption: words(caption),
         ...sizeOfPicture(src),
       });
       at++;
@@ -330,17 +409,22 @@ function readBlocks(lines: readonly string[], options: ReadOptions): Block[] {
     }
 
     if (/^\s*<[a-z!/]/i.test(line)) stop("HTML isn't read here");
-    if (/^\s*(?:-{3,}|\*{3,}|_{3,})\s*$/.test(line))
-      stop("a heading parts an article, and no line does");
+    if (LINE.test(line)) stop("a heading with ## parts an article, and no line does");
+    if (/^#{2,}[^#\s]/.test(line)) stop("between ## and the words of a heading stands a blank");
+    if (/^\s*(?:[-*+]|\d{1,9}[.)])\s*$/.test(line)) stop("this point of a list has no words");
     if (/^\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)+$/.test(lineAt(at + 1)))
       stop("a row of a table begins and ends with |");
+    if (/^\s*\|/.test(line))
+      stop("a table begins with its head, and below that stands | --- | with as many parts");
     if (/^\[[^\]]+\]:\s/.test(line))
       stop("write the address of a link behind its words: [words](address)");
     const from = at;
     do at++;
-    while (!begins(lineAt(at)));
-    const words = lines.slice(from, at).map((each) => each.trim());
-    blocks.push({ kind: "paragraph", inside: readInline(words.join(" ")) });
+    while (!begins(at));
+    const all = lines.slice(from, at).map((each) => each.trim());
+    const broken = all.findIndex((each, i) => i < all.length - 1 && /(?<!\\)\\$/.test(each));
+    if (broken >= 0) stop("a line can't be broken with \\ here", from + broken);
+    blocks.push({ kind: "paragraph", inside: words(all.join(" "), from) });
   }
   return blocks;
 }
@@ -394,9 +478,21 @@ export interface MarkdownFile extends Extras {
 }
 
 /** Reads the lines below a head, and checks that each note is there and used. */
-export function readText(lines: readonly string[], file: string, line: number) {
+export function readText(
+  source: readonly string[],
+  file: string,
+  line: number,
+  /** The addresses that the page itself has given to its parts. No heading gets one of them. */
+  taken: readonly string[] = [],
+) {
+  // Some editors move the points of a list in with tabs.
+  const lines = source.map((each) =>
+    each
+      .replace(/^[ \t]+/, (blank) => blank.replaceAll("\t", "    "))
+      .replace(/^( *(?:[-*+]|\d{1,9}[.)]))\t/, "$1 "),
+  );
   const extras: Extras = { notes: new Map(), corrections: [], updates: [] };
-  const blocks = readBlocks(lines, { file, line, ids: new Set(), extras });
+  const blocks = readBlocks(lines, { file, line, ids: new Set(["main", ...taken]), extras });
   const used = new Set<string>();
   eachInline(blocks, (inline) => {
     if (inline.kind === "note") used.add(inline.id);
@@ -407,6 +503,22 @@ export function readText(lines: readonly string[], file: string, line: number) {
       0,
       lines.findIndex((each) => each.includes(sign)),
     );
+  const aside = [
+    ...[...extras.corrections, ...extras.updates].map(({ inside }) => inside),
+    ...[...extras.notes.values()].map((inside): Block[] => [{ kind: "paragraph", inside }]),
+  ];
+  for (const inside of aside) {
+    eachInline(inside, (inline) => {
+      if (inline.kind !== "note") return;
+      // Its last place: the first is the one in the text, where there is one.
+      const has = lines.map((each) => each.replace(NOTE, "$2").includes(`[^${inline.id}]`));
+      const at = has.lastIndexOf(true);
+      throw new MarkdownError(file, line + Math.max(0, at), NOTES);
+    });
+  }
+  // The newest stands first, however they were written.
+  extras.updates.sort((a, b) => b.time.localeCompare(a.time, "en"));
+  extras.corrections.sort((a, b) => b.date.localeCompare(a.date, "en"));
   for (const id of used) {
     if (!extras.notes.has(id)) {
       throw new MarkdownError(
@@ -428,12 +540,26 @@ export function readText(lines: readonly string[], file: string, line: number) {
   return { blocks, ...extras };
 }
 
-/** Reads a whole file, with its head. */
-export function readMarkdown(content: string, file: string): MarkdownFile {
-  const lines = content
+/** The lines of a file, whichever program wrote it. */
+export const linesOf = (content: string) =>
+  content
     .replace(/^\ufeff/, "")
     .replace(/\r\n?/g, "\n")
     .split("\n");
+
+/** Stops at what only an article has a place for, so that it doesn't get lost in a letter or a brief. */
+export function onlyText({ notes, corrections, updates }: Extras, file: string, line = 1): void {
+  if (notes.size + corrections.length + updates.length === 0) return;
+  throw new MarkdownError(file, line, "only an article has notes, corrections and updates");
+}
+
+/** Reads a whole file, with its head. */
+export function readMarkdown(
+  content: string,
+  file: string,
+  taken: readonly string[] = [],
+): MarkdownFile {
+  const lines = linesOf(content);
   const end = lines.indexOf("---", 1);
   if (lines[0] !== "---" || end < 0) {
     throw new MarkdownError(file, 1, "it begins with a line of ---, its title, and --- again");
@@ -441,10 +567,13 @@ export function readMarkdown(content: string, file: string): MarkdownFile {
   const head: Record<string, string> = {};
   const lineOf: Record<string, number> = {};
   for (const [i, line] of lines.slice(1, end).entries()) {
-    const [, name, value] = /^(\w+):\s*(.*?)\s*$/.exec(line) ?? [];
+    if (!line.trim()) continue;
+    const [, name, all = ""] = /^(\w+):(.*)$/.exec(line) ?? [];
+    const value = all.trim();
     if (!name || !value) throw new MarkdownError(file, i + 2, `"name: words" should stand here`);
+    if (head[name]) throw new MarkdownError(file, i + 2, `there are two lines with ${name}:`);
     head[name] = value.replace(/^(["'])(.*)\1$/, "$2");
     lineOf[name] = i + 2;
   }
-  return { head, lineOf, ...readText(lines.slice(end + 1), file, end + 2) };
+  return { head, lineOf, ...readText(lines.slice(end + 1), file, end + 2, taken) };
 }

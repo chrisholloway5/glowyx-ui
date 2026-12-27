@@ -54,8 +54,6 @@ export function htmlOf(blocks: readonly Block[], notes: Extras["notes"]): string
       })
       .join("");
   const body = all(blocks);
-  // A note may lead to another one, so the list grows while it is written.
-  let list = "";
-  for (let i = 0; i < used.length; i++) list += `<li>${line(notes.get(used[i] ?? "") ?? [])}</li>`;
+  const list = used.map((id) => `<li>${line(notes.get(id) ?? [])}</li>`).join("");
   return list ? `${body}<hr/><ol>${list}</ol>` : body;
 }

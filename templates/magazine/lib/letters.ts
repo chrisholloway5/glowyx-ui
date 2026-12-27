@@ -3,7 +3,15 @@ import { addressOf, now, paper } from "@/content/paper";
 import { type Writer, writerOf } from "@/content/writers";
 import { articles, follow } from "./articles";
 import { hasPicture, kept, markdownIn } from "./files";
-import { type Block, MarkdownError, readMarkdown, textOf, typeset } from "./markdown";
+import {
+  type Block,
+  isDay,
+  MarkdownError,
+  onlyText,
+  readMarkdown,
+  textOf,
+  typeset,
+} from "./markdown";
 
 /** A letter that went out, from content/letters/<number>.md. The page and the mail are made of the same file. */
 export interface SentLetter {
@@ -46,7 +54,8 @@ export const letters = kept((): SentLetter[] => {
   const today = articleDay(now, { timeZone: paper.timeZone });
   return markdownIn("content/letters")
     .map(({ name, file, source }): SentLetter => {
-      const { head, blocks, notes } = readMarkdown(source, file);
+      const { head, lineOf, blocks, ...extras } = readMarkdown(source, file);
+      onlyText(extras, file);
       const number = Number(name);
       if (!Number.isInteger(number) || number < 1) {
         throw new MarkdownError(
@@ -59,12 +68,22 @@ export const letters = kept((): SentLetter[] => {
       if (!subject || !sent || !from) {
         throw new MarkdownError(file, 2, "its head needs subject, sent and from");
       }
-      const writer = writerOf(from);
-      if (!writer) throw new MarkdownError(file, 2, `content/writers.ts has no ${from}`);
-      if (picture && !hasPicture(picture)) {
-        throw new MarkdownError(file, 2, `public/pictures/${picture} isn't there`);
+      const lineWith = (key: string) => lineOf[key] ?? 2;
+      if (!isDay(sent)) {
+        throw new MarkdownError(file, lineWith("sent"), "sent is a day, such as 2026-06-07");
       }
-      const wrong = notes.size > 0 ? "a note" : unfit(blocks);
+      const writer = writerOf(from);
+      if (!writer) {
+        throw new MarkdownError(file, lineWith("from"), `content/writers.ts has no ${from}`);
+      }
+      if (picture && !hasPicture(picture)) {
+        throw new MarkdownError(
+          file,
+          lineWith("picture"),
+          `public/pictures/${picture} isn't there`,
+        );
+      }
+      const wrong = unfit(blocks);
       if (wrong) {
         throw new MarkdownError(
           file,

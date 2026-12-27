@@ -5,6 +5,12 @@ import { expect, type Page, test } from "@playwright/test";
 import { repo } from "../../../../scripts/items/load.ts";
 import { pathOf, SITE } from "../../../../scripts/templates/build.ts";
 import { filesIn, folderOf } from "../../../../scripts/templates/files.ts";
+import {
+  type Block,
+  readMarkdown,
+  readText,
+  typeset,
+} from "../../../../templates/magazine/lib/markdown.ts";
 import { needsBuild, openTemplate, pagesOfTemplate } from "./page.ts";
 
 const id = "magazine";
@@ -63,6 +69,116 @@ test("writes no word of a reader smaller than they wrote it", () => {
   const found = filesWith("toLowerCase()").filter((path) => !path.includes("/not-found-page/"));
   // There it is the word for a box, "[!NOTE]", which nobody reads.
   expect(found).toEqual(["lib/markdown.ts"]);
+});
+
+test.describe("an article's file", () => {
+  const read = (text: string) => readText(text.split("\n"), "a.md", 1);
+  const kinds = (blocks: readonly Block[]) => blocks.map(({ kind }) => kind);
+
+  /** What a stranger writes, and what of it has to be said: before, all this stood on the page with its signs. */
+  const wrong: Record<string, [text: string, line: number, says: RegExp]> = {
+    "a link with a title": ['One\n\n[a](https://a.example "b")', 3, /no title behind it/],
+    "a photo with a blank in its name": ["![A quay](my photo.jpg)", 1, /no blank in it/],
+    "a picture within a line": ["Look: ![A quay](quay.svg)", 1, /a line of its own/],
+    "a row without its end": ["| a | b |\n|---|---|\n| 1 | 2", 3, /begins and ends with/],
+    "a table without a line below its head": ["| a | b |\n| 1 | 2 |", 1, /begins with its head/],
+    "a heading without a blank": ["One\n\n##Two", 3, /stands a blank/],
+    "a heading with a line below it": ["Two\n---\n\nOne", 2, /a heading with ##/],
+    "HTML in a line": ["One<br>two", 1, /<br> is HTML/],
+    "a sign written as HTML": ["One&nbsp;two", 1, /&nbsp; is HTML/],
+    "a day that there isn't": ["One\n\n> [!CORRECTION] 2026-02-30\n> Two", 3, /has its day/],
+    "an hour that there isn't": ["One\n\n> [!UPDATE] 2026-06-09T25:10\n> Two", 3, /its moment/],
+    "an empty box": ["One\n\n> [!CORRECTION] 2026-02-20", 3, /nothing stands in this box/],
+    "a note in a correction": [
+      "One[^a]\n\n[^a]: b\n\n> [!CORRECTION] 2026-02-20\n> Two[^a]",
+      6,
+      /leads from the text/,
+    ],
+    "a note in a note": ["One[^a]\n\n[^a]: see[^b]\n\n[^b]: c", 3, /leads from the text/],
+    "a note with a name that can't be": ["One[^möwe]", 1, /is no note/],
+  };
+  for (const [what, [text, line, says]] of Object.entries(wrong)) {
+    test(`stops the build at ${what}`, () => {
+      expect(() => read(text)).toThrow(new RegExp(`^a\\.md:${line}: .*${says.source}`));
+    });
+  }
+
+  test("goes on with a line that happens to begin with a year", () => {
+    const { blocks } = read("The slip was built in\n1986. It has been wet since.");
+    expect(blocks).toEqual([
+      {
+        kind: "paragraph",
+        inside: [{ kind: "text", text: "The slip was built in 1986. It has been wet since." }],
+      },
+    ]);
+    expect(kinds(read("We need\n1. a rope\n2. a boat").blocks)).toEqual(["paragraph", "list"]);
+  });
+
+  test("takes a table and a list moved in with tabs for what they are", () => {
+    const table = read("What we paid:\n| a | b |\n|---|--:|\n| 1 | 2 |").blocks;
+    expect(kinds(table)).toEqual(["paragraph", "table"]);
+    const [list] = read("- a\n\t- b\n-\tc").blocks;
+    expect(list?.kind === "list" && list.items.map(kinds)).toEqual([
+      ["paragraph", "list"],
+      ["paragraph"],
+    ]);
+  });
+
+  test("reads an address with parentheses, and both kinds of stars at once", () => {
+    const [text] = read("[a](https://a.example/b_(c)) ***d***").blocks;
+    expect(text?.kind === "paragraph" && text.inside).toEqual([
+      { kind: "link", href: "https://a.example/b_(c)", inside: [{ kind: "text", text: "a" }] },
+      { kind: "text", text: " " },
+      {
+        kind: "strong",
+        inside: [{ kind: "em", inside: [{ kind: "text", text: "d" }] }],
+      },
+    ]);
+  });
+
+  test("gives no heading the address of a part of the page", () => {
+    const { blocks } = readText(["## Main", "", "## Imprint"], "a.md", 1, ["imprint"]);
+    expect(blocks.map((block) => block.kind === "heading" && block.id)).toEqual([
+      "main-2",
+      "imprint-2",
+    ]);
+  });
+
+  test("has the newest news first, wherever somebody wrote it", () => {
+    const news = (time: string) => `> [!UPDATE] ${time}\n> At ${time}\n`;
+    const { updates } = read(`One\n\n${news("2026-06-08T09:00")}\n${news("2026-06-09T09:00")}`);
+    expect(updates.map(({ time }) => time)).toEqual(["2026-06-09T09:00", "2026-06-08T09:00"]);
+  });
+
+  test("sets a quote within a quote", () => {
+    expect(typeset("\"'Pull,' she said.\"")).toBe("“‘Pull,’ she said.”");
+    expect(typeset("the '70s, rock 'n' roll")).toBe("the ’70s, rock ‘n’ roll");
+  });
+
+  test("is read in a moment, however it is written", () => {
+    const many = 20_000;
+    const growing = Array.from({ length: 200 }, (_, i) => "`".repeat(i + 1)).join("a");
+    const texts = {
+      blanks: `## a${" ".repeat(many)}b`,
+      ticks: growing,
+      stars: "*".repeat(many),
+      quotes: 'x "'.repeat(many / 3),
+      rows: `${"|".repeat(many)}\n${"|".repeat(many)}`,
+      points: "- a\n".repeat(many / 4),
+    };
+    for (const [what, text] of Object.entries(texts)) {
+      const start = performance.now();
+      try {
+        read(text);
+      } catch (thrown) {
+        expect(String(thrown), what).toContain("a.md:");
+      }
+      expect(performance.now() - start, what).toBeLessThan(500);
+    }
+    const start = performance.now();
+    readMarkdown(`---\ntitle: a${" ".repeat(many)}b\n---\nOne`, "a.md");
+    expect(performance.now() - start, "head").toBeLessThan(500);
+  });
 });
 
 test.describe("the front page", () => {
@@ -498,6 +614,18 @@ test("a wrong address names the article that was probably meant", async ({ page 
   );
   await page.goto(new URL("read/two-new-plank", page.url()).href);
   await expect(page.getByRole("link", { name: /Two new planks/ }).first()).toBeVisible();
+});
+
+test("the search on the page of a wrong address looks in the archive", async ({ page }) => {
+  await open(page, "/404/");
+  const field = page.locator("main").getByRole("searchbox");
+  await field.fill("drainpipe");
+  await field.press("Enter");
+  await expect(page).toHaveURL(/\/archive\/?\?.*drainpipe/);
+  await expect(page.getByRole("searchbox", { name: "Find in all pieces" })).toHaveValue(
+    "drainpipe",
+  );
+  await expect(page.locator("main mark").first()).toHaveText(/drainpipe/i);
 });
 
 test("the water in the name moves with one number, and the words in it stay text", async ({

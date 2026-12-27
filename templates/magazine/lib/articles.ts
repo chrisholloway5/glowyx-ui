@@ -1,4 +1,4 @@
-import { type Article, articleDay, countText, isPlainDate, sortArticles } from "glowyx-ui";
+import { type Article, articleDay, countText, sortArticles } from "glowyx-ui";
 import { addressOf, now, paper } from "@/content/paper";
 import { topicOf } from "@/content/topics";
 import { writerOf } from "@/content/writers";
@@ -7,6 +7,8 @@ import {
   type Block,
   type Extras,
   eachInline,
+  isDay,
+  isMoment,
   MarkdownError,
   readMarkdown,
   textOf,
@@ -37,14 +39,15 @@ const KNOWN = [
   ...["title", "summary", "by", "topic", "published", "updated", "place"],
   ...["picture", "alt", "caption", "credit", "series", "part"],
 ];
-const isDate = (text: string) =>
-  isPlainDate(text.slice(0, 10)) && /^.{10}(?:T\d\d:\d\d(?:Z|[+-]\d\d:\d\d)?)?$/.test(text);
+const isDate = (text: string) => isDay(text) || isMoment(text);
 
 /** The words of a list such as "ines, marta". */
 const list = (text: string) => text.split(",").flatMap((word) => word.trim() || []);
 
 function readPiece(name: string, file: string, source: string): Piece {
-  const { head, lineOf, blocks, ...extras } = readMarkdown(source, file);
+  // Its page has three parts with an address of their own.
+  const taken = [name, `${name}-text`, `${name}-corrections`];
+  const { head, lineOf, blocks, ...extras } = readMarkdown(source, file, taken);
   const stop = (key: string, what: string): never => {
     throw new MarkdownError(file, lineOf[key] ?? 2, what);
   };
@@ -65,12 +68,16 @@ function readPiece(name: string, file: string, source: string): Piece {
     if (date && !isDate(date))
       stop(key, `${key} is a day or a moment: 2026-06-08 or 2026-06-08T07:30`);
   }
+  if (updated && updated.slice(0, 10) < published.slice(0, 10))
+    stop("updated", "nothing is changed before it has come out");
   if (place && !PLACES.includes(place))
     stop("place", `a place is ${PLACES.join(", ")}, and not ${place}`);
   if (picture && !hasPicture(picture)) stop("picture", `public/pictures/${picture} isn't there`);
   if (picture && !alt) stop("picture", "say with alt: what the picture shows");
   if (Boolean(series) !== Boolean(part))
     stop("series", "a series has its name and this part's number");
+  if (part && !/^[1-9]\d?$/.test(part))
+    stop("part", `a part is a number from 1 on, and not ${part}`);
 
   const words = countText(textOf(blocks), "words", paper.locale);
   return {
@@ -139,9 +146,16 @@ export const articles = kept((): Piece[] => {
   const dayOf = (moment: string) => articleDay(moment, { timeZone: paper.timeZone });
   const isOut = ({ published }: Piece) => dayOf(published) <= dayOf(now);
   const out = sortArticles([...all.values()].filter(isOut), "newest", { timeZone: paper.timeZone });
-  for (const piece of out) {
-    if (piece.series)
-      piece.series.parts = out.filter((each) => each.series?.id === piece.series?.id).length;
+  for (const { id, series } of out) {
+    if (!series) continue;
+    const others = out.flatMap((each) => (each.series?.id === series.id ? each : []));
+    const twin = others.find((each) => each.id !== id && each.series?.part === series.part);
+    if (twin) {
+      const what = `${twin.id}.md is part ${series.part} of this series too`;
+      throw new MarkdownError(`content/articles/${id}.md`, 2, what);
+    }
+    // One in the middle may wait for its day, or have none here.
+    series.parts = Math.max(others.length, ...others.map((each) => each.series?.part ?? 0));
   }
   return out;
 });
