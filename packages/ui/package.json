@@ -256,6 +256,10 @@
       "types": "./dist/components/ui/audio-recorder.d.ts",
       "default": "./dist/components/ui/audio-recorder.js"
     },
+    "./audit-entry": {
+      "types": "./dist/components/ui/audit-entry.d.ts",
+      "default": "./dist/components/ui/audit-entry.js"
+    },
     "./aurora": {
       "types": "./dist/components/effects/aurora.d.ts",
       "default": "./dist/components/effects/aurora.js"
@@ -1164,9 +1168,17 @@
       "types": "./dist/components/ui/error-boundary.d.ts",
       "default": "./dist/components/ui/error-boundary.js"
     },
+    "./error-details": {
+      "types": "./dist/components/ui/error-details.d.ts",
+      "default": "./dist/components/ui/error-details.js"
+    },
     "./error-illustrations": {
       "types": "./dist/components/ui/error-illustrations.d.ts",
       "default": "./dist/components/ui/error-illustrations.js"
+    },
+    "./error-report": {
+      "types": "./dist/lib/error-report.d.ts",
+      "default": "./dist/lib/error-report.js"
     },
     "./error-summary": {
       "types": "./dist/components/ui/error-summary.d.ts",
@@ -1724,6 +1736,10 @@
       "types": "./dist/components/charts/live-chart.d.ts",
       "default": "./dist/components/charts/live-chart.js"
     },
+    "./live-time-window": {
+      "types": "./dist/components/ui/live-time-window.d.ts",
+      "default": "./dist/components/ui/live-time-window.js"
+    },
     "./live-value": {
       "types": "./dist/components/ui/live-value.d.ts",
       "default": "./dist/components/ui/live-value.js"
@@ -1755,6 +1771,18 @@
     "./locked-content": {
       "types": "./dist/components/ui/locked-content.d.ts",
       "default": "./dist/components/ui/locked-content.js"
+    },
+    "./log-viewer": {
+      "types": "./dist/components/ui/log-viewer.d.ts",
+      "default": "./dist/components/ui/log-viewer.js"
+    },
+    "./log-viewer-data": {
+      "types": "./dist/lib/log-viewer-data.d.ts",
+      "default": "./dist/lib/log-viewer-data.js"
+    },
+    "./log-viewer-toolbar": {
+      "types": "./dist/components/ui/log-viewer-toolbar.d.ts",
+      "default": "./dist/components/ui/log-viewer-toolbar.js"
     },
     "./logo": {
       "types": "./dist/components/ui/logo.d.ts",
@@ -2467,6 +2495,10 @@
     "./recurrence-split": {
       "types": "./dist/lib/recurrence-split.d.ts",
       "default": "./dist/lib/recurrence-split.js"
+    },
+    "./refresh-control": {
+      "types": "./dist/components/ui/refresh-control.d.ts",
+      "default": "./dist/components/ui/refresh-control.js"
     },
     "./region-data": {
       "types": "./dist/lib/region-data.d.ts",

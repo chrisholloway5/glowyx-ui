@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->685 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->127 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->690 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->127 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -11,13 +11,13 @@ The npm package has all of this but the fonts and the templates. Copy a template
 <!-- sync:contents -->
 
 [Forms and inputs](#forms-and-inputs) (94) ·
-[Dates and times](#dates-and-times) (45) ·
-[Data display](#data-display) (69) ·
+[Dates and times](#dates-and-times) (46) ·
+[Data display](#data-display) (72) ·
 [Media](#media) (36) ·
 [Navigation](#navigation) (45) ·
 [Layout](#layout) (23) ·
 [Overlays](#overlays) (27) ·
-[Feedback](#feedback) (46) ·
+[Feedback](#feedback) (47) ·
 [Charts](#charts) (71) ·
 [Text effects](#text-effects) (16) ·
 [Background effects](#background-effects) (9) ·
@@ -166,6 +166,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Event Form](https://glowyx-ui.com/docs/components/event-form/) | Makes or changes a calendar event: title, times, all day, repeats and place. |
 | [Event Tray](https://glowyx-ui.com/docs/components/event-tray/) | What has no time yet, beside a calendar, to drag onto its day or place by keyboard. |
 | [Interval Timer](https://glowyx-ui.com/docs/components/interval-timer/) | Runs through rounds of work and rest, and shows and says what comes next. |
+| [Live Time Window](https://glowyx-ui.com/docs/components/live-time-window/) | Sets the stretch of time a live page shows: moving on, held, typed or enlarged. |
 | [Local Time](https://glowyx-ui.com/docs/components/local-time/) | A moment shown as date and time in the reader's own zone, or in several at once. |
 | [Month Picker](https://glowyx-ui.com/docs/components/month-picker/) | A month, a quarter or a year, or a span of them, from one small grid. |
 | [Opening Hours](https://glowyx-ui.com/docs/components/opening-hours/) | Whether a place is open now, when that changes, and its hours of the week. |
@@ -194,6 +195,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Activity Feed](https://glowyx-ui.com/docs/components/activity-feed/) | Who did what and when: a history of people's actions, grouped by day. |
 | [Approval Chain](https://glowyx-ui.com/docs/components/approval-chain/) | Who has to agree, in which order, who did, and whose turn it is. |
 | [Article Parts](https://glowyx-ui.com/docs/components/article-parts/) | The card, the byline and the topics that every blog list and article shares. |
+| [Audit Entry](https://glowyx-ui.com/docs/components/audit-entry/) | One line of a log in full: who, when, from where, and the values before and after. |
 | [Avatar](https://glowyx-ui.com/docs/components/avatar/) | A person's picture, with their initials when there is no picture, alone or in a group. |
 | [Avatar Group](https://glowyx-ui.com/docs/components/avatar-group/) | The first few avatars of a group, a number for the rest, and a list of everybody. |
 | [Badge](https://glowyx-ui.com/docs/components/badge/) | A short label for a status, a count or a category. It stays on one line. |
@@ -231,6 +233,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Kbd](https://glowyx-ui.com/docs/components/kbd/) | A key or a shortcut, drawn as a small key. |
 | [Link Preview](https://glowyx-ui.com/docs/components/link-preview/) | Shows what a web address leads to: site, title, a line of text and a picture. |
 | [Live Value](https://glowyx-ui.com/docs/components/live-value/) | Marks a value for a moment when it rises or falls, and shows when it is old. |
+| [Log Viewer](https://glowyx-ui.com/docs/components/log-viewer/) | Reads long and live logs: follows the end, filters by level and searches. |
 | [Meter](https://glowyx-ui.com/docs/components/meter/) | A thin bar for a level within known limits: disk space, a quota, a score. |
 | [On Duty](https://glowyx-ui.com/docs/components/on-duty/) | Who is on duty now, until when, who comes next, and how to reach them. |
 | [Org Chart](https://glowyx-ui.com/docs/components/org-chart/) | People and their teams as a tree of cards that opens level by level. |
@@ -245,6 +248,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Quote Parts](https://glowyx-ui.com/docs/components/quote-parts/) | A customer's words with who said them, where and when, and a mark on sample text. |
 | [Reactions](https://glowyx-ui.com/docs/components/reactions/) | Small reactions with counts below a message, a comment or a post. |
 | [Record Panel](https://glowyx-ui.com/docs/components/record-panel/) | Opens one row of a table beside the list, with the next and the previous one a press away. |
+| [Refresh Control](https://glowyx-ui.com/docs/components/refresh-control/) | Says how old the figures are, fetches new ones and sets how often that happens. |
 | [Show More](https://glowyx-ui.com/docs/components/show-more/) | Folds a long text or block after some lines and opens it with a button. |
 | [Sortable List](https://glowyx-ui.com/docs/components/sortable-list/) | A list people put in order by dragging, by a menu or with the keyboard. |
 | [Sortable Tree](https://glowyx-ui.com/docs/components/sortable-tree/) | A nested list people arrange by dragging, from a menu or with the keyboard. |
@@ -430,6 +434,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Edit Notice](https://glowyx-ui.com/docs/components/edit-notice/) | Says that someone else is editing, or has changed what you are working on. |
 | [Empty State](https://glowyx-ui.com/docs/components/empty-state/) | What stands in a list, table or page with nothing in it yet, and what to do. |
 | [Error Boundary](https://glowyx-ui.com/docs/components/error-boundary/) | Keeps a crash in one part of a page from taking the rest with it. |
+| [Error Details](https://glowyx-ui.com/docs/components/error-details/) | The technical side of a fault, folded away, to copy for support with a number. |
 | [Feedback Prompt](https://glowyx-ui.com/docs/components/feedback-prompt/) | Asks how something was: thumbs, faces or 0 to 10, and why, if one wants to say. |
 | [Floating Card](https://glowyx-ui.com/docs/components/floating-card/) | A small card in a corner for news or a question, that leaves the page in use. |
 | [Grid Loader](https://glowyx-ui.com/docs/components/grid-loader/) | Small squares that light up in a pattern while work goes on. |

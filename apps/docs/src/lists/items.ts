@@ -88,6 +88,9 @@ import attachmentItem from "../content/items/attachment.ts";
 import audioPeaksItem from "../content/items/audio-peaks.ts";
 import audioPlayerItem from "../content/items/audio-player.ts";
 import audioRecorderItem from "../content/items/audio-recorder.ts";
+import auditEntryItem from "../content/items/audit-entry.ts";
+import auditEntryRawItem from "../content/items/audit-entry-raw.ts";
+import auditEntryStepItem from "../content/items/audit-entry-step.ts";
 import auroraItem from "../content/items/aurora.ts";
 import authPartsItem from "../content/items/auth-parts.ts";
 import authProvidersItem from "../content/items/auth-providers.ts";
@@ -436,7 +439,9 @@ import emptyStateItem from "../content/items/empty-state.ts";
 import emptyStateAnnouncerItem from "../content/items/empty-state-announcer.ts";
 import enterExitItem from "../content/items/enter-exit.ts";
 import errorBoundaryItem from "../content/items/error-boundary.ts";
+import errorDetailsItem from "../content/items/error-details.ts";
 import errorIllustrationsItem from "../content/items/error-illustrations.ts";
+import errorReportItem from "../content/items/error-report.ts";
 import errorSummaryItem from "../content/items/error-summary.ts";
 import escalationPolicyItem from "../content/items/escalation-policy.ts";
 import eventCalendarItem from "../content/items/event-calendar.ts";
@@ -1241,6 +1246,8 @@ import listKeysPressItem from "../content/items/list-keys-press.ts";
 import listboxItem from "../content/items/listbox.ts";
 import liveChartItem from "../content/items/live-chart.ts";
 import liveChartMathItem from "../content/items/live-chart-math.ts";
+import liveTimeWindowItem from "../content/items/live-time-window.ts";
+import liveTimeWindowTextItem from "../content/items/live-time-window-text.ts";
 import liveValueItem from "../content/items/live-value.ts";
 import loadMoreItem from "../content/items/load-more.ts";
 import loadStateItem from "../content/items/load-state.ts";
@@ -1250,6 +1257,14 @@ import localTimeItem from "../content/items/local-time.ts";
 import locatorMapItem from "../content/items/locator-map.ts";
 import locatorMapPlacesItem from "../content/items/locator-map-places.ts";
 import lockedContentItem from "../content/items/locked-content.ts";
+import logViewerItem from "../content/items/log-viewer.ts";
+import logViewerContextItem from "../content/items/log-viewer-context.ts";
+import logViewerCopyItem from "../content/items/log-viewer-copy.ts";
+import logViewerDataItem from "../content/items/log-viewer-data.ts";
+import logViewerHitsItem from "../content/items/log-viewer-hits.ts";
+import logViewerHooksItem from "../content/items/log-viewer-hooks.ts";
+import logViewerLineItem from "../content/items/log-viewer-line.ts";
+import logViewerToolbarItem from "../content/items/log-viewer-toolbar.ts";
 import logoItem from "../content/items/logo.ts";
 import logosMarqueeItem from "../content/items/logos-marquee.ts";
 import logosRowItem from "../content/items/logos-row.ts";
@@ -1533,6 +1548,7 @@ import recurrenceItem from "../content/items/recurrence.ts";
 import recurrenceChoicesItem from "../content/items/recurrence-choices.ts";
 import recurrenceEditorItem from "../content/items/recurrence-editor.ts";
 import recurrenceSplitItem from "../content/items/recurrence-split.ts";
+import refreshControlItem from "../content/items/refresh-control.ts";
 import regionDataItem from "../content/items/region-data.ts";
 import regionListItem from "../content/items/region-list.ts";
 import regionPickerItem from "../content/items/region-picker.ts";
@@ -2231,6 +2247,7 @@ export const items = listOf(
   eventFormItem,
   eventTrayItem,
   intervalTimerItem,
+  liveTimeWindowItem,
   localTimeItem,
   monthPickerItem,
   openingHoursItem,
@@ -2254,6 +2271,7 @@ export const items = listOf(
   activityFeedItem,
   approvalChainItem,
   articlePartsItem,
+  auditEntryItem,
   avatarItem,
   avatarGroupItem,
   badgeItem,
@@ -2291,6 +2309,7 @@ export const items = listOf(
   kbdItem,
   linkPreviewItem,
   liveValueItem,
+  logViewerItem,
   meterItem,
   onDutyItem,
   orgChartItem,
@@ -2305,6 +2324,7 @@ export const items = listOf(
   quotePartsItem,
   reactionsItem,
   recordPanelItem,
+  refreshControlItem,
   showMoreItem,
   sortableListItem,
   sortableTreeItem,
@@ -2465,6 +2485,7 @@ export const items = listOf(
   editNoticeItem,
   emptyStateItem,
   errorBoundaryItem,
+  errorDetailsItem,
   feedbackPromptItem,
   floatingCardItem,
   gridLoaderItem,
@@ -3711,6 +3732,8 @@ export const items = listOf(
   arcPathItem,
   articleDataItem,
   audioPeaksItem,
+  auditEntryRawItem,
+  auditEntryStepItem,
   authPartsItem,
   authProvidersItem,
   authResendItem,
@@ -3853,6 +3876,7 @@ export const items = listOf(
   emailPartsItem,
   emojiEnItem,
   emptyStateAnnouncerItem,
+  errorReportItem,
   useEventCalendarDragItem,
   eventCalendarPartsItem,
   eventCalendarRowFieldItem,
@@ -3938,8 +3962,16 @@ export const items = listOf(
   listKeysFocusItem,
   listKeysPressItem,
   liveChartMathItem,
+  liveTimeWindowTextItem,
   loadWebFontItem,
   locatorMapPlacesItem,
+  logViewerContextItem,
+  logViewerCopyItem,
+  logViewerDataItem,
+  logViewerHitsItem,
+  logViewerHooksItem,
+  logViewerLineItem,
+  logViewerToolbarItem,
   looseDateItem,
   mapFrameItem,
   marimekkoLayoutItem,

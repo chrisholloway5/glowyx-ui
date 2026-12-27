@@ -51,7 +51,8 @@ const secrets: readonly [RegExp, string][] = [
   [named("(?:proxy-)?authorization|(?:set-)?cookie", "[:=]", ".+"), `$1$2${HIDDEN}`],
   [
     named(
-      String.raw`[\w-]*(?:token|secret|passw(?:or)?d|passphrase|(?:api|access|private)[_-]?key)|pwd`,
+      // "Unexpected token: punc" is a parser's, and says what is wrong.
+      String.raw`(?<!unexpected )[\w-]*(?:token|secret|passw(?:or)?d|passphrase|(?:api|access|private)[_-]?key)|pwd`,
       "[:=]",
       WORD,
     ),

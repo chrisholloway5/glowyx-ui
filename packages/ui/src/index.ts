@@ -1697,6 +1697,13 @@ export {
   type AudioRecorderProps,
 } from "./components/ui/audio-recorder.js";
 export {
+  AuditEntry,
+  type AuditEntryData,
+  type AuditEntryLabels,
+  type AuditEntryOwnProps,
+  type AuditEntryProps,
+} from "./components/ui/audit-entry.js";
+export {
   AuthAddress,
   type AuthAddressOwnProps,
   type AuthAddressProps,
@@ -3414,6 +3421,12 @@ export {
   useErrorBoundary,
 } from "./components/ui/error-boundary.js";
 export {
+  ErrorDetails,
+  type ErrorDetailsLabels,
+  type ErrorDetailsOwnProps,
+  type ErrorDetailsProps,
+} from "./components/ui/error-details.js";
+export {
   type ErrorIllustrationProps,
   ExpiredIllustration,
   ForbiddenIllustration,
@@ -4383,6 +4396,16 @@ export {
   type ListboxValue,
 } from "./components/ui/listbox.js";
 export {
+  LiveTimeWindow,
+  type LiveTimeWindowChangeDetails,
+  type LiveTimeWindowLabels,
+  type LiveTimeWindowOwnProps,
+  type LiveTimeWindowProps,
+  type TimeWindow,
+  type UseTimeWindowOptions,
+  useTimeWindow,
+} from "./components/ui/live-time-window.js";
+export {
   LiveValue,
   type LiveValueLabels,
   type LiveValueOwnProps,
@@ -4454,6 +4477,17 @@ export {
   type LockedContentTitleProps,
   type LockedContentVariant,
 } from "./components/ui/locked-content.js";
+export {
+  LogViewer,
+  type LogViewerLabels,
+  type LogViewerOwnProps,
+  type LogViewerProps,
+} from "./components/ui/log-viewer.js";
+export {
+  LogToolbar,
+  type LogToolbarLabels,
+  type LogToolbarProps,
+} from "./components/ui/log-viewer-toolbar.js";
 export { Logo, type LogoDrawing, type LogoOwnProps, type LogoProps } from "./components/ui/logo.js";
 export {
   MaskPainter,
@@ -6149,6 +6183,12 @@ export {
   type RecurrenceSelectProps,
   type RecurrenceValueProps,
 } from "./components/ui/recurrence-editor.js";
+export {
+  RefreshControl,
+  type RefreshControlLabels,
+  type RefreshControlOwnProps,
+  type RefreshControlProps,
+} from "./components/ui/refresh-control.js";
 export {
   RegionPicker,
   RegionPickerContent,
@@ -9082,6 +9122,12 @@ export {
 export { type Edge, edgeInsetStyle } from "./lib/edge-inset.js";
 export { suggestEmail } from "./lib/email-field-suggest.js";
 export {
+  type ErrorReportLabels,
+  type ErrorReportOptions,
+  errorReport,
+  hideSecrets,
+} from "./lib/error-report.js";
+export {
   type CalendarEvent,
   type DayEventBox,
   type EventSpan,
@@ -9259,6 +9305,14 @@ export {
   type WebFontRequest,
   type WebFontSource,
 } from "./lib/load-web-font.js";
+export {
+  type LogEntry,
+  type LogLevel,
+  parseLogLine,
+  type UseLogBufferOptions,
+  type UseLogBufferReturn,
+  useLogBuffer,
+} from "./lib/log-viewer-data.js";
 export {
   type LooseDateReading,
   type ParseLooseDateOptions,

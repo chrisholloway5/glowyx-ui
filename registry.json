@@ -1434,6 +1434,18 @@
       ]
     },
     {
+      "name": "live-time-window",
+      "type": "registry:ui",
+      "title": "Live Time Window",
+      "description": "Sets the stretch of time a live page shows: moving on, held, typed or enlarged.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/live-time-window.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "local-time",
       "type": "registry:ui",
       "title": "Local Time",
@@ -1706,6 +1718,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/article-parts.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "audit-entry",
+      "type": "registry:ui",
+      "title": "Audit Entry",
+      "description": "One line of a log in full: who, when, from where, and the values before and after.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/audit-entry.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2156,6 +2180,18 @@
       ]
     },
     {
+      "name": "log-viewer",
+      "type": "registry:ui",
+      "title": "Log Viewer",
+      "description": "Reads long and live logs: follows the end, filters by level and searches.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/log-viewer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "meter",
       "type": "registry:ui",
       "title": "Meter",
@@ -2319,6 +2355,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/record-panel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "refresh-control",
+      "type": "registry:ui",
+      "title": "Refresh Control",
+      "description": "Says how old the figures are, fetches new ones and sets how often that happens.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/refresh-control.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4249,6 +4297,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/error-boundary.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "error-details",
+      "type": "registry:ui",
+      "title": "Error Details",
+      "description": "The technical side of a fault, folded away, to copy for support with a number.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/error-details.tsx",
           "type": "registry:ui"
         }
       ]
@@ -23510,6 +23570,30 @@
       ]
     },
     {
+      "name": "audit-entry-raw",
+      "type": "registry:lib",
+      "title": "Audit Entry Raw",
+      "description": "The raw record of an Audit Entry, to open and copy, with the values of hidden changes covered.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/audit-entry-raw.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "audit-entry-step",
+      "type": "registry:lib",
+      "title": "Audit Entry Step",
+      "description": "The button or link of an Audit Entry to the entry before or after.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/audit-entry-step.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "auth-parts",
       "type": "registry:component",
       "title": "Auth Parts",
@@ -25202,6 +25286,18 @@
       ]
     },
     {
+      "name": "error-report",
+      "type": "registry:lib",
+      "title": "Error Report",
+      "description": "Writes what was thrown as plain text, without what is private.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/error-report.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "use-event-calendar-drag",
       "type": "registry:hook",
       "title": "Event Calendar Drag",
@@ -26222,6 +26318,18 @@
       ]
     },
     {
+      "name": "live-time-window-text",
+      "type": "registry:lib",
+      "title": "Live Time Window Text",
+      "description": "Reads a typed length of time, or two times of day, for a Live Time Window.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/live-time-window-text.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "load-web-font",
       "type": "registry:lib",
       "title": "Load Web Font",
@@ -26242,6 +26350,90 @@
         {
           "path": "packages/ui/src/lib/locator-map-places.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "log-viewer-context",
+      "type": "registry:lib",
+      "title": "Log Viewer Context",
+      "description": "What a Log Viewer tells its toolbar.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/log-viewer-context.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "log-viewer-copy",
+      "type": "registry:lib",
+      "title": "Log Viewer Copy",
+      "description": "Marks and copies the lines of a Log Viewer, also those that aren't drawn.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/log-viewer-copy.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "log-viewer-data",
+      "type": "registry:lib",
+      "title": "Log Viewer Data",
+      "description": "Reads one line of a log, and holds the lines of a live one.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/log-viewer-data.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "log-viewer-hits",
+      "type": "registry:lib",
+      "title": "Log Viewer Hits",
+      "description": "The hits of a Log Viewer's search, and going from one to the next.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/log-viewer-hits.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "log-viewer-hooks",
+      "type": "registry:lib",
+      "title": "Log Viewer Hooks",
+      "description": "The words of a Log Viewer, how it follows the end and how it says new errors.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/log-viewer-hooks.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "log-viewer-line",
+      "type": "registry:lib",
+      "title": "Log Viewer Line",
+      "description": "One line of a Log Viewer, with terminal colours and the hits of a search.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/log-viewer-line.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "log-viewer-toolbar",
+      "type": "registry:component",
+      "title": "Log Viewer Toolbar",
+      "description": "The search, levels, wrapping, pausing and download of a Log Viewer.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/log-viewer-toolbar.tsx",
+          "type": "registry:ui"
         }
       ]
     },

@@ -90,6 +90,7 @@ describe("ErrorDetails", () => {
     "Error code: ENOENT, no such file",
     "Unexpected key: total in cart.js:4:2",
     "The password is too short",
+    "SyntaxError: Unexpected token: punc",
     "at tokenize (https://example.com/token/index.js:12:345)",
     "10:30:05 in 1.204 ms, 3 of 12 (part 4)",
     "monkey=7&page=2",
