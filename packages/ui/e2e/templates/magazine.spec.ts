@@ -667,6 +667,15 @@ test("the search on the page of a wrong address looks in the archive", async ({ 
   await expect(page.locator("main mark").first()).toHaveText(/drainpipe/i);
 });
 
+test("the name stands there once, and whole, where the reader sets the colours", async ({
+  page,
+}) => {
+  await page.emulateMedia({ forcedColors: "active" });
+  await open(page, "/");
+  await expect(page.locator(".name-above")).toBeVisible();
+  await expect(page.locator(".name-below")).toBeHidden();
+});
+
 test("the water in the name moves with one number, and the words in it stay text", async ({
   page,
 }) => {
