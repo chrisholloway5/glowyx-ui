@@ -685,8 +685,8 @@ function $inline(parent: ElementNode, additions: Additions): string {
   visit(parent.getChildren(), []);
   stand([]);
   if (tail === "\n" || html === "") return `${html}<br>`;
-  // Nothing shows of a space at the end, nor of a mark that is only around that.
-  const bare = /<(strong|em|u|s|code)><\/\1>(?=(?:<\/[\w-]+>)*$)/;
+  // Nothing shows of a space at the end, nor of a mark or a link that is only around that.
+  const bare = /<(?:(strong|em|u|s|code)><\/\1|a href="[^<>]*><\/a)>(?=(?:<\/[\w-]+>)*$)/;
   html = html.replace(/ +(?=(?:<\/[\w-]+>)*$)/, "");
   while (bare.test(html)) html = html.replace(bare, "");
   return html;

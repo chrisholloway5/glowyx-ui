@@ -1,6 +1,13 @@
 import { registerList } from "@lexical/list";
 import { registerRichText } from "@lexical/rich-text";
-import { $create, $getRoot, createEditor, type LexicalEditor } from "lexical";
+import {
+  $create,
+  $getRoot,
+  $getSelection,
+  createEditor,
+  type LexicalEditor,
+  type RangeSelection,
+} from "lexical";
 import { describe, expect, it } from "vitest";
 import { richTextFeatures } from "../components/ui/rich-text-editor.js";
 import { $insertObject, $setLink } from "./rich-text-commands.js";
@@ -95,4 +102,14 @@ it("puts no empty link beside a selection without letters", () => {
     $setLink("https://example.com/b");
   });
   expect(out).toBe(text);
+});
+
+it("writes no link around a space at the end", () => {
+  const out = after("<p>a|</p>", () => {
+    const selection = $getSelection() as RangeSelection;
+    selection.insertText(" ");
+    selection.anchor.offset -= 1;
+    $setLink("https://example.com/b");
+  });
+  expect(out).toBe("<p>a</p>");
 });
