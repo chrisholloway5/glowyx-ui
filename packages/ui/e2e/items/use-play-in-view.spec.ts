@@ -8,7 +8,11 @@ const paused = (page: Page) =>
 const scroll = (page: Page, top: number) => page.evaluate((top) => scrollTo(0, top), top);
 const resting = (page: Page) => page.getByRole("status");
 
-test("plays in view, and stops out of it", async ({ page }) => {
+/** Playwright's WebKit plays nothing on Windows, and on Linux only with what the system has for that. */
+const isMute = (name: string) => name === "webkit" && process.platform !== "darwin";
+test.skip(({ browserName }) => isMute(browserName), "this browser plays no films here");
+
+test("plays in view, and stops out of it", { tag: "@engines" }, async ({ page }) => {
   await open(page);
   expect(await paused(page)).toBe(true);
   await scroll(page, 1400);
@@ -26,7 +30,9 @@ test("plays in view, and stops out of it", async ({ page }) => {
   await expect(resting(page)).toHaveText("none");
 });
 
-test("a pause of the browser's own controls holds, and so does a play", async ({ page }) => {
+test("a pause of the browser's own controls holds, and so does a play", {
+  tag: "@engines",
+}, async ({ page }) => {
   await open(page);
   await scroll(page, 1400);
   await expect.poll(() => paused(page)).toBe(false);
@@ -47,7 +53,7 @@ test("a pause of the browser's own controls holds, and so does a play", async ({
 
 test.describe("with reduced motion", () => {
   test.use({ contextOptions: { reducedMotion: "reduce" } });
-  test("waits for a press", async ({ page }) => {
+  test("waits for a press", { tag: "@engines" }, async ({ page }) => {
     await open(page);
     await scroll(page, 1400);
     await expect(resting(page)).toHaveText("motion");
