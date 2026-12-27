@@ -50,6 +50,17 @@ export interface SiteFooterShopProps extends Omit<SiteFooterProps, "children"> {
 const focusRing =
   "rounded-sm focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-ring focus-visible:outline-offset-2";
 
+/** A question without an answer is left out. */
+const isThere = (...parts: readonly unknown[]) =>
+  parts.some((part) => (Array.isArray(part) ? part.length > 0 : Boolean(part)));
+
+/** A number as people write it, as a link: "+44 (0)1632 960 172 ext. 5" calls +441632960172, and then 5. */
+function callHref(phone: string): string {
+  const [number = "", extension] = phone.split(/\s*(?:ext(?:ension)?\.?|x|#)\s*(?=\d+\s*$)/i);
+  const digits = number.replace("(0)", "").replace(/[^+\d]/g, "");
+  return `tel:${digits}${extension ? `;ext=${extension.trim()}` : ""}`;
+}
+
 /** The end of a shop: what people want to know before they buy, answered, and the links below. */
 export function SiteFooterShop({
   headingLevel = 2,
@@ -74,42 +85,43 @@ export function SiteFooterShop({
   const quiet = "text-muted-foreground";
 
   const answers = [
-    delivery && {
-      question: labels.delivery,
-      link: delivery.link,
-      // The prices need more room than the rest.
-      wide: true,
-      answer: (
-        <>
-          <ul className="m-0 list-none p-0">
-            {delivery.ways.map(({ label, time, price, freeFrom }) => (
-              <li
-                key={label}
-                className="flex flex-wrap justify-between gap-x-4 border-border border-b py-2 first:pt-0"
-              >
-                <span className="min-w-0">
-                  <span className="block font-medium">{label}</span>{" "}
-                  <span className={cn("block", quiet)}>{time}</span>
-                </span>{" "}
-                <span className="ms-auto text-end tabular-nums">
-                  <span className="block font-medium" suppressHydrationWarning>
-                    {money(price)}
+    delivery &&
+      isThere(delivery.ways, delivery.note, delivery.link) && {
+        question: labels.delivery,
+        link: delivery.link,
+        // The prices need more room than the rest.
+        wide: true,
+        answer: (
+          <>
+            <ul className="m-0 list-none p-0">
+              {delivery.ways.map(({ label, time, price, freeFrom }) => (
+                <li
+                  key={label}
+                  className="flex flex-wrap justify-between gap-x-4 border-border border-b py-2 first:pt-0"
+                >
+                  <span className="min-w-0">
+                    <span className="block font-medium">{label}</span>{" "}
+                    <span className={cn("block", quiet)}>{time}</span>
                   </span>{" "}
-                  {freeFrom !== undefined && (
-                    <span className={cn("block", quiet)} suppressHydrationWarning>
-                      {labels.freeFrom(
-                        formatMoney(freeFrom, { currency, locale, trimZeros: true }),
-                      )}
-                    </span>
-                  )}
-                </span>
-              </li>
-            ))}
-          </ul>
-          {delivery.note && <p className={quiet}>{delivery.note}</p>}
-        </>
-      ),
-    },
+                  <span className="ms-auto text-end tabular-nums">
+                    <span className="block font-medium" suppressHydrationWarning>
+                      {money(price)}
+                    </span>{" "}
+                    {freeFrom !== undefined && (
+                      <span className={cn("block", quiet)} suppressHydrationWarning>
+                        {labels.freeFrom(
+                          formatMoney(freeFrom, { currency, locale, trimZeros: true }),
+                        )}
+                      </span>
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            {delivery.note && <p className={quiet}>{delivery.note}</p>}
+          </>
+        ),
+      },
     returns && {
       question: labels.returns,
       link: returns.link,
@@ -122,63 +134,68 @@ export function SiteFooterShop({
         </>
       ),
     },
-    payment && {
-      question: labels.payment,
-      link: payment.link,
-      answer: (
-        <>
-          <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
-            {payment.ways.map((way) => (
-              <li
-                key={way}
-                className="max-w-full rounded-md border border-border bg-background px-2 py-1 font-medium text-xs/4"
-              >
-                {way}
-              </li>
-            ))}
-          </ul>
-          {payment.note && <p className={quiet}>{payment.note}</p>}
-        </>
-      ),
-    },
-    help && {
-      question: labels.help,
-      link: help.link,
-      answer: (
-        <>
-          {(help.phone || help.email) && (
-            <ul className="m-0 list-none p-0">
-              {help.phone && (
-                <li>
-                  <a
-                    href={`tel:${help.phone.replace(/[^+\d]/g, "")}`}
-                    className={cn(
-                      "inline-block max-w-full py-1 font-semibold text-foreground text-lg/6 no-underline hover:underline pointer-coarse:py-2.5",
-                      focusRing,
-                    )}
-                  >
-                    <bdi>{help.phone}</bdi>
-                  </a>
+    payment &&
+      isThere(payment.ways, payment.note, payment.link) && {
+        question: labels.payment,
+        link: payment.link,
+        answer: (
+          <>
+            <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
+              {payment.ways.map((way) => (
+                <li
+                  key={way}
+                  className="max-w-full rounded-md border border-border bg-background px-2 py-1 font-medium text-xs/4"
+                >
+                  {way}
                 </li>
-              )}
-              {help.email && (
-                <li>
-                  <Link
-                    href={`mailto:${help.email}`}
-                    tone="default"
-                    className="inline-block max-w-full py-1 pointer-coarse:py-2.5"
-                  >
-                    {help.email}
-                  </Link>
-                </li>
-              )}
+              ))}
             </ul>
-          )}
-          {help.hours && <HelpHours hours={help.hours} locale={locale} labels={ownLabels?.hours} />}
-        </>
-      ),
-    },
-  ].filter((one) => one !== null);
+            {payment.note && <p className={quiet}>{payment.note}</p>}
+          </>
+        ),
+      },
+    help &&
+      isThere(help.phone, help.email, help.hours, help.link) && {
+        question: labels.help,
+        link: help.link,
+        answer: (
+          <>
+            {(help.phone || help.email) && (
+              <ul className="m-0 list-none p-0">
+                {help.phone && (
+                  <li>
+                    <a
+                      href={callHref(help.phone)}
+                      className={cn(
+                        "inline-block max-w-full py-1 font-semibold text-foreground text-lg/6 no-underline hover:underline pointer-coarse:py-2.5",
+                        focusRing,
+                      )}
+                    >
+                      <bdi>{help.phone}</bdi>
+                    </a>
+                  </li>
+                )}
+                {help.email && (
+                  <li>
+                    <Link
+                      href={`mailto:${help.email}`}
+                      tone="default"
+                      className="inline-block max-w-full py-1 pointer-coarse:py-2.5"
+                    >
+                      {help.email}
+                    </Link>
+                  </li>
+                )}
+              </ul>
+            )}
+            {help.hours && (
+              <HelpHours hours={help.hours} locale={locale} labels={ownLabels?.hours} />
+            )}
+          </>
+        ),
+      },
+  ].filter((one) => typeof one === "object" && one !== null);
+  const filled = groups.filter(({ links }) => links.length > 0);
 
   const Heading = `h${headingLevel}` as "h2";
   const logo = brand && (
@@ -188,7 +205,7 @@ export function SiteFooterShop({
     </a>
   );
 
-  if (answers.length + groups.length + legal.length === 0 && !logo && !rights) return null;
+  if (answers.length + filled.length + legal.length === 0 && !logo && !rights) return null;
   return (
     <SiteFooter
       variant="line"
@@ -221,7 +238,7 @@ export function SiteFooterShop({
           ))}
         </div>
       )}
-      {groups.length > 0 ? (
+      {filled.length > 0 ? (
         <SiteFooterMain
           label={labels.links}
           headingLevel={headingLevel}
@@ -229,7 +246,7 @@ export function SiteFooterShop({
           brand={logo && <SiteFooterBrand>{logo}</SiteFooterBrand>}
           className={cn(answers.length > 0 && "border-border border-t pt-10")}
         >
-          {groups.map(({ heading, links }) => (
+          {filled.map(({ heading, links }) => (
             <SiteFooterGroup key={heading} heading={heading}>
               {links.map(({ label, href }) => (
                 <SiteFooterLink key={label} href={href}>

@@ -72,6 +72,27 @@ it("calls the number without its spaces", () => {
   expect(help.getAllByRole("link")).toHaveLength(1);
   expect(help.getByRole("link").getAttribute("href")).toBe("tel:+441632960014");
   expect(help.queryByRole("table")).toBeNull();
+  cleanup();
+  // The 0 in brackets is for people at home, and an extension comes after the call.
+  render(<SiteFooterShop help={{ phone: "+43 (0)1 234 56 ext. 7" }} />);
+  expect(answer("Who helps me?").getByRole("link").getAttribute("href")).toBe(
+    "tel:+43123456;ext=7",
+  );
+});
+
+it("asks no question that it has no answer to, and has no heading over nothing", () => {
+  render(
+    <SiteFooterShop
+      delivery={{ ways: [] }}
+      payment={{ ways: [], link: { label: "Paying", href: "/paying" } }}
+      help={{}}
+      groups={[{ heading: "Shop", links: [] }]}
+    />,
+  );
+  expect(screen.getAllByRole("heading").map((one) => one.textContent)).toEqual([
+    "Can I send it back?",
+    "How can I pay?",
+  ]);
 });
 
 it("sends the hours from the server, and says in the browser whether somebody is there", () => {
