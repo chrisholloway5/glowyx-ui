@@ -250,14 +250,14 @@ describe("judge", () => {
 
   it("holds the whole site against what GitHub Pages takes", () => {
     const files = new Map([
-      ["docs/a.html", 790_000_000],
+      ["docs/a.html", 830_000_000],
       ["fonts/a/a.woff2", 91_000_000],
       ["index.html", 20_000_000],
     ]);
     const { rows, problems } = judge(weights({ files }));
     expect(problems).toEqual([
       "Fonts to look at: 91 MB together, over 90 MB",
-      "The whole site: 901 MB altogether, over 900 MB",
+      "The whole site: 941 MB altogether, over 940 MB",
     ]);
     const all = rows.find(({ title }) => title === "Whole site, by folder");
     expect(all?.largest[0]).toEqual({ name: "/docs/", size: 790_000_000 });
@@ -299,7 +299,7 @@ describe("judge", () => {
       ["code/a.json", 700_000_000],
     ]);
     const { rows, problems } = judge(weights({ files, others: new Map([["live", live]]) }));
-    // Together they are over 1.5 GB, and neither is over its own 900 MB.
+    // Together they are over 1.5 GB, and neither is over its own 940 MB.
     expect(problems).toEqual([
       "Fonts to look at: 91 MB together, over 90 MB",
       "/templates/shop/: 9 MB beside its pages, over 8 MB",
@@ -313,9 +313,9 @@ describe("judge", () => {
       ['Address "live", by folder', 4],
       ['Address "live": files', 4],
     ]);
-    live.set("code/b.json", 110_000_000);
+    live.set("code/b.json", 150_000_000);
     expect(judge(weights({ files, others: new Map([["live", live]]) })).problems.at(-1)).toBe(
-      'The address "live": 910.2 MB altogether, over 900 MB',
+      'The address "live": 950.2 MB altogether, over 940 MB',
     );
   });
 
