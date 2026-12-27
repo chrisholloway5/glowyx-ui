@@ -21,7 +21,7 @@ export interface UseFilePickerOptions {
   capture?: "user" | "environment" | undefined;
   /** Called with the files that were chosen. */
   onFiles?: ((files: File[]) => void) | undefined;
-  /** Called when the dialog was closed without a choice. */
+  /** Called when the dialog was closed without a choice, or with an empty folder. */
   onCancel?: (() => void) | undefined;
 }
 
@@ -35,11 +35,8 @@ export interface UseFilePickerReturn {
 
 /** A pick under way. Only the last one is kept, and it can be ended from outside. */
 interface Pick {
-  end: (files: File[], cancelled: boolean, silent: boolean) => void;
+  end: (files: File[], silent: boolean) => void;
 }
-
-/** How long after the focus is back a dialog counts as closed, in a browser that doesn't say so. */
-const AFTER_FOCUS = 1000;
 
 /** Browsers open the dialog only as the answer to a press, and say nothing when it is not. */
 function warnOutsideAPress() {
@@ -60,27 +57,29 @@ function warnOutsideAPress() {
 export function useFilePicker(options: UseFilePickerOptions = {}): UseFilePickerReturn {
   /** The pick under way, if any. A second press drops it. */
   const going = useRef<Pick | undefined>(undefined);
+  const isGone = useRef(false);
 
   // Whatever is left when the component is gone is taken out of the page and its answer dropped.
-  useEffect(
-    () => () => {
-      going.current?.end([], true, true);
-    },
-    [],
-  );
+  useEffect(() => {
+    isGone.current = false;
+    return () => {
+      isGone.current = true;
+      going.current?.end([], true);
+    };
+  }, []);
 
   // The handlers of the newest render: people may look for a file for minutes.
-  const tell = useStableCallback((files: File[] | null, own?: Partial<UseFilePickerOptions>) => {
-    if (files) (own?.onFiles ?? options.onFiles)?.(files);
+  const tell = useStableCallback((files: File[], own?: Partial<UseFilePickerOptions>) => {
+    if (files.length > 0) (own?.onFiles ?? options.onFiles)?.(files);
     else (own?.onCancel ?? options.onCancel)?.();
   });
 
   const open = useStableCallback(async (overrides?: Partial<UseFilePickerOptions>) => {
-    if (typeof document === "undefined") return [];
+    if (isGone.current) return [];
     warnOutsideAPress();
     // The rules of a pick are read once, when it opens: new options do not change one under way.
     const rules = { ...options, ...overrides };
-    going.current?.end([], true, true);
+    going.current?.end([], true);
 
     const input = document.createElement("input");
     input.type = "file";
@@ -95,40 +94,23 @@ export function useFilePicker(options: UseFilePickerOptions = {}): UseFilePicker
       "position:fixed;inset-block-start:0;inset-inline-start:0;inline-size:1px;block-size:1px;opacity:0;pointer-events:none;";
 
     return new Promise<File[]>((resolve) => {
-      let answered = false;
-      let fallback: ReturnType<typeof setTimeout> | undefined;
-
-      const finish = (files: File[], cancelled: boolean, silent: boolean) => {
-        if (answered) return;
-        answered = true;
-        clearTimeout(fallback);
+      const finish = (files: File[], silent: boolean) => {
         input.removeEventListener("change", onChange);
         input.removeEventListener("cancel", onCancel);
-        window.removeEventListener("focus", onFocus);
         input.remove();
         if (going.current === pick) going.current = undefined;
-        if (!silent) tell(cancelled ? null : files, overrides);
+        // Before the handlers, so that one that throws leaves nobody waiting.
         resolve(files);
+        if (!silent) tell(files, overrides);
       };
-
-      const onChange = () => {
-        const chosen = input.files;
-        finish(chosen ? Array.from(chosen) : [], false, false);
-      };
-      const onCancel = () => finish([], true, false);
-      // Older browsers say nothing when the dialog is closed: there the focus coming back settles it. Not in
-      // the others, where a large folder may take longer to arrive than the focus.
-      const onFocus = () => {
-        clearTimeout(fallback);
-        fallback = setTimeout(() => finish([], true, false), AFTER_FOCUS);
-      };
+      const onChange = () => finish(Array.from(input.files ?? []), false);
+      const onCancel = () => finish([], false);
 
       const pick: Pick = { end: finish };
       going.current = pick;
 
       input.addEventListener("change", onChange);
       input.addEventListener("cancel", onCancel);
-      if (!("oncancel" in input)) window.addEventListener("focus", onFocus);
       document.body.append(input);
       input.click();
     });

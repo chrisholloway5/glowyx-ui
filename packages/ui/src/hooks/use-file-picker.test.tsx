@@ -102,7 +102,7 @@ describe("useFilePicker", () => {
     expect(onFiles).not.toHaveBeenCalled();
   });
 
-  it("doesn't take the focus coming back for an answer where the browser gives one", async () => {
+  it("doesn't take the focus coming back for an answer", async () => {
     const onCancel = vi.fn();
     const { result } = start({ onCancel });
     let answer: Promise<File[]> | undefined;
@@ -118,27 +118,6 @@ describe("useFilePicker", () => {
     const chosen = [file("a.txt")];
     choose(openInput(), chosen);
     await act(async () => expect(await answer).toEqual(chosen));
-  });
-
-  it("settles on the focus coming back in a browser that says nothing", async () => {
-    const said = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "oncancel");
-    if (!said) throw new Error("This browser doesn't know oncancel.");
-    Reflect.deleteProperty(HTMLElement.prototype, "oncancel");
-    const onCancel = vi.fn();
-    const { result } = start({ onCancel });
-    let answer: Promise<File[]> | undefined;
-    act(() => {
-      answer = result.current.open();
-    });
-    act(() => {
-      window.dispatchEvent(new Event("focus"));
-    });
-    vi.advanceTimersByTime(999);
-    expect(onCancel).not.toHaveBeenCalled();
-    vi.advanceTimersByTime(1);
-    await act(async () => expect(await answer).toEqual([]));
-    expect(onCancel).toHaveBeenCalledOnce();
-    Object.defineProperty(HTMLElement.prototype, "oncancel", said);
   });
 
   it("calls the handler of the newest render", () => {
@@ -253,6 +232,39 @@ describe("useFilePicker", () => {
     close(openInput());
     await act(async () => expect(await answer).toEqual([]));
     expect(document.activeElement).toBe(field);
+  });
+
+  it("still gives the files when onFiles throws", async () => {
+    const thrown = vi.fn((event: ErrorEvent) => event.preventDefault());
+    window.addEventListener("error", thrown);
+    const { result } = start({
+      onFiles: () => {
+        throw new Error("Full");
+      },
+    });
+    const answer = result.current.open();
+    const chosen = [file("a.txt")];
+    choose(openInput(), chosen);
+    await expect(answer).resolves.toEqual(chosen);
+    expect(thrown).toHaveBeenCalledOnce();
+    window.removeEventListener("error", thrown);
+  });
+
+  it("takes an answer without a file, as for an empty folder, for no choice", async () => {
+    const [onFiles, onCancel] = [vi.fn(), vi.fn()];
+    const { result } = start({ onFiles, onCancel });
+    const answer = result.current.open();
+    choose(openInput(), []);
+    await expect(answer).resolves.toEqual([]);
+    expect(onFiles).not.toHaveBeenCalled();
+    expect(onCancel).toHaveBeenCalledOnce();
+  });
+
+  it("opens nothing once the component is gone", async () => {
+    const { result, unmount } = start();
+    unmount();
+    await expect(result.current.open()).resolves.toEqual([]);
+    expect(inputs()).toHaveLength(0);
   });
 
   it("keeps open the same in every render", () => {

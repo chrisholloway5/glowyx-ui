@@ -29,7 +29,7 @@ const options: PropDocs<UseFilePickerOptions> = {
   },
   onCancel: {
     type: "() => void",
-    description: "Called when the dialog was closed without a choice.",
+    description: "Called when the dialog was closed without a choice, or with an empty folder.",
   },
 };
 
@@ -88,7 +88,7 @@ export default {
     {
       id: "several",
       title: "Several presses",
-      text: "A second press drops the first: its `open` resolves to an empty list and says nothing. What the dialog may show is read when it opens, so changing the options meanwhile does not change it. `onFiles` and `onCancel` are always those of the last render.",
+      text: "A second press drops the first: its `open` resolves to an empty list and says nothing. What the dialog may show is read when it opens, so changing the options meanwhile does not change it. `onFiles` and `onCancel` are always those of the last render. Chrome before 113 doesn't tell when the dialog is closed: there `open` waits until the next press.",
     },
     {
       id: "when-an-input-is-better",
