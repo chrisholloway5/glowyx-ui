@@ -98,6 +98,7 @@ describe("MuteWindow", () => {
     await passTime(60_000, 1000);
     await passTime(200);
     expect(screen.getByRole("status")).toHaveTextContent("Ends in 10 min");
+    expect(container.querySelector("[data-slot=mute-strip-soon]")).toHaveTextContent("10 min");
     await passTime(600_000, 1000);
     expect(container.querySelector("[data-slot=mute-strip]")).toBeNull();
   });
