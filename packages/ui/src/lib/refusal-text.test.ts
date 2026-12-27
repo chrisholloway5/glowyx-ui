@@ -32,4 +32,9 @@ describe("refusalText", () => {
     expect(began).toBe(true);
     expect(await run).toBe("went well");
   });
+
+  it("gives a refusal without a reason no reason of anybody else's", async () => {
+    // `useAsyncAction` writes "The action failed." for undefined, in English.
+    await expect(runOrRefuse(() => Promise.reject())).rejects.toBe("");
+  });
 });
