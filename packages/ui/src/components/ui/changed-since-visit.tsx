@@ -1,0 +1,368 @@
+"use client";
+
+import { cn } from "cn";
+import {
+  createContext,
+  type ForwardedRef,
+  forwardRef,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { useAnnounce } from "../../hooks/use-announce.js";
+import { useDateSettings } from "../../hooks/use-date-settings.js";
+import { useFocusHandover } from "../../hooks/use-focus-handover.js";
+import { useMergedRefs } from "../../hooks/use-merged-refs.js";
+import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { useRemembered } from "../../hooks/use-remembered.js";
+import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { formatDate } from "../../lib/date-format.js";
+import { epochOf, type InstantLike, type TimeZoneId, toWallTime } from "../../lib/time-zone.js";
+import { Button } from "./button.js";
+
+export interface ChangedSinceVisitLabels {
+  /** The bar's name. Default "Changes since 28 April". */
+  group: (since: string) => string;
+  /** Default "4 changes since 28 April". */
+  count: (count: number, since: string) => string;
+  /** Default "Nothing has changed since 28 April". */
+  none: (since: string) => string;
+  /** In a part. Default "Changed on 3 May by Ana", or without "by". */
+  changed: (date: string, by: string | undefined) => string;
+  /** After Next. Default "2 of 4, Address, changed on 3 May by Ana". */
+  place: (at: number, count: number, label: string, date: string, by: string | undefined) => string;
+  /** Default "Previous change". */
+  previous: string;
+  /** Default "Next change". */
+  next: string;
+  /** Default "Mark all as seen". */
+  markSeen: string;
+  /** The same button afterwards. Default "All seen". */
+  seen: string;
+}
+
+const by = (name: string | undefined) => (name ? ` by ${name}` : "");
+
+const english: ChangedSinceVisitLabels = {
+  group: (since) => `Changes since ${since}`,
+  count: (count, since) => `${count} ${count === 1 ? "change" : "changes"} since ${since}`,
+  none: (since) => `Nothing has changed since ${since}`,
+  changed: (date, who) => `Changed on ${date}${by(who)}`,
+  place: (at, count, label, date, who) =>
+    `${at} of ${count}, ${label}, changed on ${date}${by(who)}`,
+  previous: "Previous change",
+  next: "Next change",
+  markSeen: "Mark all as seen",
+  seen: "All seen",
+};
+
+interface Entry {
+  id: string;
+  label: string;
+  by: string | undefined;
+  at: number;
+  element: HTMLElement | null;
+}
+
+interface Around {
+  /** When the reader was last here: `null` on the first visit, and `undefined` until it is known. */
+  since: number | null | undefined;
+  /** Up to when everything has been seen. */
+  seenAt: number | null;
+  words: ChangedSinceVisitLabels;
+  day: (at: number) => string;
+  put: (key: object, entry: Entry | null) => void;
+  entries: () => Entry[];
+  version: number;
+  markSeen: () => void;
+}
+
+const Context = createContext<Around | null>(null);
+
+const stampOf = (value: InstantLike | null | undefined): number | null => {
+  if (value === null || value === undefined) return null;
+  const ms = Number(epochOf(value));
+  return Number.isFinite(ms) ? ms : null;
+};
+
+export interface ChangedSinceVisitOwnProps {
+  /** When the reader was last here, from your server. Default: what the device remembers. */
+  lastVisit?: string | number | Date | null | undefined;
+  /** The record, to keep its visit on the device under. Default: none. */
+  rememberKey?: string | undefined;
+  /** Called with the time when everything has counted as seen. Default: none. */
+  onSeen?: ((at: number) => void) | undefined;
+  /** `"press"` counts it as seen only after "Mark all as seen". Default `"visit"`. */
+  seenAfter?: "visit" | "press" | undefined;
+  /** Default: that of DateSettingsProvider, else the reader's. */
+  locale?: Intl.LocalesArgument | undefined;
+  /** Default: that of DateSettingsProvider, else the reader's. */
+  timeZone?: TimeZoneId | undefined;
+  /** The time now, for a page from a server and for tests. Default: the clock. */
+  now?: InstantLike | undefined;
+  /** Its words, for another language. Default: English. */
+  labels?: Partial<ChangedSinceVisitLabels> | undefined;
+}
+
+export type ChangedSinceVisitProps = ChangedSinceVisitOwnProps &
+  Omit<PartProps<"div">, keyof ChangedSinceVisitOwnProps>;
+
+/**
+ * Remembers when this reader last saw the page and marks the parts that have changed since. It
+ * compares no texts: each ChangedPart says when it changed.
+ */
+export const ChangedSinceVisit = forwardRef<HTMLDivElement, ChangedSinceVisitProps>(
+  function ChangedSinceVisit(
+    {
+      lastVisit,
+      rememberKey,
+      onSeen,
+      seenAfter = "visit",
+      locale: ownLocale,
+      timeZone: ownZone,
+      now,
+      labels,
+      children,
+      ...props
+    },
+    forwardedRef,
+  ) {
+    const words = { ...english, ...labels };
+    const { locale, timeZone } = useDateSettings({ locale: ownLocale, timeZone: ownZone });
+    const stored = useRemembered<number | null>(
+      rememberKey ? `glowyx-visit:${rememberKey}` : undefined,
+      { defaultValue: null },
+    );
+
+    // Read once for each record: what is stored next, here or in another tab, takes no mark away.
+    const found =
+      lastVisit !== undefined
+        ? stampOf(lastVisit)
+        : rememberKey && !stored.known
+          ? undefined
+          : stored.value;
+    const [kept, setKept] = useState({ key: rememberKey, since: found });
+    const [seenAt, setSeenAt] = useState<number | null>(null);
+    let { since } = kept;
+    if (kept.key !== rememberKey || since === undefined) {
+      since = found;
+      if (kept.key !== rememberKey || found !== undefined) {
+        setKept({ key: rememberKey, since });
+        if (kept.key !== rememberKey) setSeenAt(null);
+      }
+    }
+
+    const time = useStableCallback(() => stampOf(now) ?? Date.now());
+    const see = useStableCallback((at: number) => {
+      if (rememberKey) stored.setValue(at);
+      onSeen?.(at);
+    });
+    const ready = since !== undefined;
+    const visited = useRef<string | undefined | null>(null);
+    useEffect(() => {
+      if (!ready || seenAfter !== "visit" || visited.current === rememberKey) return;
+      visited.current = rememberKey;
+      see(time());
+    }, [ready, seenAfter, rememberKey, see, time]);
+
+    const [list] = useState(() => new Map<object, Entry>());
+    const [version, setVersion] = useState(0);
+    const put = useStableCallback((key: object, entry: Entry | null) => {
+      if (entry) list.set(key, entry);
+      else list.delete(key);
+      setVersion((last) => last + 1);
+    });
+
+    const root = useRef<HTMLElement>(null);
+    const ref = useMergedRefs(root, forwardedRef);
+    useFocusHandover(root, version, () =>
+      root.current?.querySelector<HTMLElement>("[data-slot=changed-bar]"),
+    );
+
+    const around: Around = {
+      since,
+      seenAt,
+      words,
+      day: (at) =>
+        formatDate(toWallTime(at, timeZone).slice(0, 10) as `${number}-${number}-${number}`, {
+          locale,
+          parts: { month: "long", day: "numeric" },
+        }),
+      put,
+      entries: () => [...list.values()],
+      version,
+      markSeen: () => {
+        const at = time();
+        setSeenAt(Math.max(at, ...[...list.values()].map((entry) => entry.at)));
+        see(at);
+      },
+    };
+
+    const element = usePart(
+      "div",
+      "changed-since-visit",
+      "flex min-w-0 flex-col gap-3",
+      { ...props, children },
+      ref as ForwardedRef<HTMLElement>,
+    );
+    return <Context.Provider value={around}>{element}</Context.Provider>;
+  },
+);
+
+export interface ChangedPartOwnProps {
+  /** Its name among the parts, once. */
+  id: string;
+  /** When it last changed. Default: never. */
+  changedAt?: string | number | Date | null | undefined;
+  /** Who changed it. Default: not said. */
+  by?: string | undefined;
+  /** What it is called in the bar. Default: its id. */
+  label?: string | undefined;
+}
+
+export type ChangedPartProps = ChangedPartOwnProps &
+  Omit<PartProps<"div">, keyof ChangedPartOwnProps>;
+
+/** A part of the page that says when it changed. */
+export const ChangedPart = forwardRef<HTMLDivElement, ChangedPartProps>(function ChangedPart(
+  { id, changedAt, by, label, children, ...props },
+  forwardedRef,
+) {
+  const around = useContext(Context);
+  const at = stampOf(changedAt);
+  const since = around?.since;
+  const changed = at !== null && typeof since === "number" && at > since;
+  const seen = changed && around?.seenAt !== null && at <= (around?.seenAt ?? 0);
+  const element = useRef<HTMLElement>(null);
+  const ref = useMergedRefs(element, forwardedRef);
+  const [key] = useState(() => ({}));
+  const put = around?.put;
+  useEffect(() => {
+    if (!put || !changed) return;
+    put(key, { id, label: label ?? id, by, at, element: element.current });
+    return () => put(key, null);
+  }, [put, key, changed, id, label, by, at]);
+
+  return usePart(
+    "div",
+    "changed-part",
+    cn(
+      "relative min-w-0 scroll-mt-20 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
+    ),
+    {
+      ...props,
+      children: (
+        <>
+          {changed && (
+            <>
+              {/* In the margin, so that nothing moves when it comes. A border stays in forced colours. */}
+              <span
+                data-slot="changed-mark"
+                aria-hidden="true"
+                className={cn(
+                  "absolute inset-y-0 -start-2 border-primary border-s-2 transition-opacity motion-reduce:transition-none",
+                  seen && "opacity-30",
+                )}
+              />
+              <span className="sr-only">{around?.words.changed(around.day(at), by)}</span>
+            </>
+          )}
+          {children}
+        </>
+      ),
+    },
+    ref as ForwardedRef<HTMLElement>,
+    {
+      tabIndex: changed ? -1 : undefined,
+      "data-part": id,
+      "data-changed": changed || undefined,
+      "data-seen": seen || undefined,
+    },
+  );
+});
+
+export interface ChangedBarOwnProps {
+  /** Stays at the top while the page scrolls. Default `false`. */
+  sticky?: boolean | undefined;
+}
+
+export type ChangedBarProps = ChangedBarOwnProps & Omit<PartProps<"div">, keyof ChangedBarOwnProps>;
+
+const byPlace = (a: Entry, b: Entry) =>
+  a.element && b.element && a.element.compareDocumentPosition(b.element) & 4 ? -1 : 1;
+
+/** How many changes there are, with Next, Previous and "Mark all as seen". */
+export const ChangedBar = forwardRef<HTMLDivElement, ChangedBarProps>(function ChangedBar(
+  { sticky = false, ...props },
+  ref,
+) {
+  const around = useContext(Context);
+  const { announce, region } = useAnnounce({ delay: 100 });
+  const [current, setCurrent] = useState<object | null>(null);
+  const entries = around?.entries().sort(byPlace) ?? [];
+  const since = around?.since;
+  const words = around?.words ?? english;
+  const day = around?.day(since ?? 0) ?? "";
+  const unseen = entries.some((entry) => entry.at > (around?.seenAt ?? Number.NEGATIVE_INFINITY));
+  const place = entries.findIndex((entry) => entry === current);
+  const line = (entry: Entry, at: number) =>
+    words.place(at + 1, entries.length, entry.label, around?.day(entry.at) ?? "", entry.by);
+
+  const go = (step: 1 | -1) => {
+    const count = entries.length;
+    const to = place < 0 ? (step > 0 ? 0 : count - 1) : (place + step + count) % count;
+    const entry = entries[to] as Entry;
+    setCurrent(entry);
+    entry.element?.focus();
+    announce(line(entry, to));
+  };
+
+  const element = usePart(
+    "div",
+    "changed-bar",
+    cn(
+      "flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border border-border bg-card px-3 py-2 text-card-foreground text-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
+      sticky && "sticky top-0 z-10",
+    ),
+    {
+      ...props,
+      children: (
+        <>
+          <span className="wrap-anywhere min-w-0 flex-1">
+            {entries.length > 0 ? words.count(entries.length, day) : words.none(day)}
+            {place >= 0 && (
+              <span data-slot="changed-bar-at" className="block text-muted-foreground">
+                {line(entries[place] as Entry, place)}
+              </span>
+            )}
+          </span>
+          {entries.length > 0 && (
+            <span className="flex flex-wrap items-center gap-1.5">
+              <Button size="sm" variant="outline" onClick={() => go(-1)}>
+                {words.previous}
+              </Button>
+              <Button size="sm" variant="outline" onClick={() => go(1)}>
+                {words.next}
+              </Button>
+              <Button
+                size="sm"
+                variant="ghost"
+                disabled={!unseen}
+                focusableWhenDisabled
+                onClick={around?.markSeen}
+              >
+                {unseen ? words.markSeen : words.seen}
+              </Button>
+            </span>
+          )}
+          {region}
+        </>
+      ),
+    },
+    ref as ForwardedRef<HTMLElement>,
+    { role: "group", "aria-label": words.group(day), tabIndex: -1 },
+  );
+  // Nothing on the first visit, nor while the device's memory is read.
+  return typeof since === "number" ? element : null;
+});
