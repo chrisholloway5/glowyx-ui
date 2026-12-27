@@ -328,7 +328,7 @@ export const Gauge = forwardRef<HTMLElement, GaugeProps>(function Gauge(
                 >
                   {text}
                 </bdi>
-                {band && known ? (
+                {band ? (
                   <span
                     data-slot={`${slot}-zone`}
                     className="wrap-anywhere text-muted-foreground text-xs"

@@ -4,6 +4,7 @@ import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { arcPath } from "../../lib/arc-path.js";
 import type { MeasureBand } from "../../lib/measure-scale.js";
 import { Gauge, type GaugeProps } from "./gauge.js";
 
@@ -259,6 +260,63 @@ describe("Gauge", () => {
     expect(part("label")).toBeNull();
     rerender(gauge({ showLabel: true }));
     expect(part("label")).toHaveTextContent("Score");
+  });
+
+  it("draws a whole track in the primary colour, and leaves a gap between zones", () => {
+    const { rerender } = render(gauge());
+    const arc = (start: number, end: number, gap: number) =>
+      arcPath({ start, end, inner: 80, outer: 100, gap });
+    expect(attr("fill", "class")).toContain("stroke-primary");
+    expect(attr("track", "d")).toBe(arc(-120, 120, 0));
+    expect(part("overflow")).toBeNull();
+    rerender(gauge({ bands }));
+    expect(attr("track", "d")).toBe(arc(-120, 0, 2.5));
+  });
+
+  it("turns the arc of the fill and the arrow the way they go", () => {
+    const { rerender } = render(gauge({ sweep: 180 }));
+    expect(attr("fill", "d")).toMatch(/A90 90 0 0 1 /);
+    rerender(gauge({ value: -5 }));
+    expect(attr("fill", "d")).toMatch(/A90 90 0 1 1 /);
+    expect(attr("overflow", "d")).toBe("M5 -98L-7 -90L5 -82Z");
+    expect(part("overflow")?.style.rotate).toBe("-128deg");
+  });
+
+  it("keeps the signs of a percentage and the digits of its own places round the arc", () => {
+    const ticks = () => Array.from(slots("tick"), (t) => t.textContent);
+    const { rerender } = render(gauge({ value: 0.5, max: 1, format: percent, ticks: 3 }));
+    expect(ticks()).toEqual(["0%", "50%", "100%"]);
+    rerender(gauge({ max: 2000, ticks: [0, 1500] }));
+    expect(ticks()).toEqual(["0", "1,500"]);
+    const size = () => slots("tick")[0]?.getAttribute("font-size");
+    expect(size()).toBe("13");
+    rerender(gauge({ ticks: [0, 50, 100], size: "sm" }));
+    expect(size()).toBe("16");
+    // Room above for the number at the top, and beside for the widest: "100" from 100.459 on.
+    expect(box()[0]).toBe(-129.259);
+    expect(box()[1]).toBe(-126);
+  });
+
+  it("lifts the number of a needle into the gap of 240 degrees alone", () => {
+    const lift = (sweep: 180 | 240 | 300) => {
+      const { unmount } = render(gauge({ sweep, indicator: "needle" }));
+      const margin = Number.parseFloat(part("reading")?.style.marginTop || "0");
+      unmount();
+      return Math.abs(margin);
+    };
+    expect([lift(180), lift(240), lift(300)]).toEqual([0, 8.772, 0]);
+  });
+
+  it("gives a meter its ends, and a group none of its numbers", () => {
+    const { rerender } = render(gauge({ min: 10, max: 90 }));
+    expect(screen.getByRole("meter")).toHaveAttribute("aria-valuemin", "10");
+    expect(screen.getByRole("meter")).toHaveAttribute("aria-valuemax", "90");
+    expect(part("plot")).toHaveAttribute("dir", "ltr");
+    expect(part("dial")).toHaveAttribute("aria-hidden", "true");
+    rerender(gauge({ value: null, showValue: false }));
+    const group = screen.getByRole("group");
+    expect(group).toHaveTextContent("No data");
+    expect(group.getAttributeNames().filter((name) => name.startsWith("aria-value"))).toEqual([]);
   });
 
   it("has no axe violations", async () => {
