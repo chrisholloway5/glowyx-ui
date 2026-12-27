@@ -356,7 +356,7 @@ export function ContactBookingForm({
         // The title says it already.
         statusLabel={null}
         focusOnMount
-        className="mx-0 max-w-none scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1rem)] items-start text-start"
+        className="mx-0 max-w-none scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+1rem)] items-start text-start"
       >
         <ResultIcon />
         {/* The note on the sample goes by itself once you pass a `book` of your own. */}
