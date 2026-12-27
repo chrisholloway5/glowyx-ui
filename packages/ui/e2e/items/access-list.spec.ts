@@ -37,3 +37,21 @@ test("removes one row for a double press", async ({ page }) => {
   await expect(page.getByText("Ben Okoro")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Remove Lea Novak" })).toBeVisible();
 });
+
+test("moves on when somebody else takes a person away whose rights are open", async ({ page }) => {
+  await open(page);
+  await page.getByRole("combobox", { name: "Right of Ben Okoro" }).press("Enter");
+  await expect(page.getByRole("option", { name: "Owner" })).toBeVisible();
+  await page.evaluate(() => window.takeAway("b"));
+  await expect(page.getByRole("listbox")).toHaveCount(0);
+  await expect(page.getByRole("combobox", { name: "Right of Lea Novak" })).toBeFocused();
+});
+
+test("takes the focus to the list when the last person goes", async ({ page }) => {
+  await open(page);
+  await page.getByRole("combobox", { name: "Right of Ben Okoro" }).focus();
+  await page.evaluate(() => {
+    for (const id of ["a", "c", "b"]) window.takeAway(id);
+  });
+  await expect(page.getByRole("list", { name: "Who has access" })).toBeFocused();
+});

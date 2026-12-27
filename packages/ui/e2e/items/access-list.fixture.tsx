@@ -12,8 +12,16 @@ const first: AccessEntry[] = [
   { id: "c", kind: "guest", name: "Lea Novak", right: "view", pending: true },
 ];
 
+declare global {
+  interface Window {
+    /** Somebody else takes an entry away. */
+    takeAway: (id: string) => void;
+  }
+}
+
 function Sharing() {
   const [entries, setEntries] = useState(first);
+  window.takeAway = (id) => setEntries((all) => all.filter((each) => each.id !== id));
   return (
     <div style={{ maxWidth: 640 }}>
       <AccessList

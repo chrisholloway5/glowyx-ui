@@ -38,6 +38,7 @@ import {
   shownRights,
 } from "../../lib/rights-table-rules.js";
 import { Button } from "./button.js";
+import { Field } from "./field.js";
 import { Input } from "./input.js";
 import { Menu, MenuContent, MenuRadioGroup, MenuRadioItem } from "./menu.js";
 import { NativeSelect } from "./native-select.js";
@@ -230,35 +231,40 @@ export const RightsTable = forwardRef<HTMLDivElement, RightsTableProps>(function
       children: (
         <>
           <div data-slot="rights-table-tools" className="flex flex-wrap items-center gap-2">
+            {/* Each in a field of its own: one round the table would give both its name and its id. */}
             {search && (
-              <Input
-                type="search"
-                size="sm"
-                className="min-w-0 max-w-64 flex-1"
-                aria-label={words.search}
-                placeholder={words.search}
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                // It searches as one types. In a form Enter would send all rights away.
-                onKeyDown={(event) => event.key === "Enter" && event.preventDefault()}
-              />
+              <Field render={<span />} className="contents">
+                <Input
+                  type="search"
+                  size="sm"
+                  className="min-w-0 max-w-64 flex-1"
+                  aria-label={words.search}
+                  placeholder={words.search}
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  // It searches as one types. In a form Enter would send all rights away.
+                  onKeyDown={(event) => event.key === "Enter" && event.preventDefault()}
+                />
+              </Field>
             )}
             {narrow && roles.length > 1 && (
-              <NativeSelect
-                size="sm"
-                aria-label={words.role}
-                value={shownRole?.id}
-                onValueChange={(role) => setAt({ ...at, role })}
-              >
-                {roles.map(({ id, label }) => {
-                  const changed = changes.roles.get(id);
-                  return (
-                    <option key={id} value={id}>
-                      {changed ? words.roleChanged(label, changed) : label}
-                    </option>
-                  );
-                })}
-              </NativeSelect>
+              <Field render={<span />} className="contents">
+                <NativeSelect
+                  size="sm"
+                  aria-label={words.role}
+                  value={shownRole?.id}
+                  onValueChange={(role) => setAt({ ...at, role })}
+                >
+                  {roles.map(({ id, label }) => {
+                    const changed = changes.roles.get(id);
+                    return (
+                      <option key={id} value={id}>
+                        {changed ? words.roleChanged(label, changed) : label}
+                      </option>
+                    );
+                  })}
+                </NativeSelect>
+              </Field>
             )}
             {saved !== undefined && (
               <>

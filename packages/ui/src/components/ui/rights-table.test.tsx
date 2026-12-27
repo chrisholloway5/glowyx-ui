@@ -7,6 +7,7 @@ import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { triggerResize } from "../../../test/observers.js";
 import type { RightsGroup, RightsRole, RightsValue } from "../../lib/right-source.js";
 import { cellClasses } from "../../lib/rights-table-rules.js";
+import { Field, FieldLabel } from "./field.js";
 import { RightsTable, type RightsTableProps } from "./rights-table.js";
 
 // How often a cell is drawn.
@@ -557,5 +558,21 @@ describe("RightsTable", () => {
     expect(at()).toMatch(/^Editor, Copy plans/);
     act(() => first?.focus());
     expect(first).toHaveFocus();
+  });
+
+  it("keeps the names of its tools, and posts nothing, inside a field of a form", () => {
+    const { container } = render(
+      <form>
+        <Field name="rights">
+          <FieldLabel>Rights</FieldLabel>
+          {chain()}
+        </Field>
+      </form>,
+    );
+    const part = container.querySelector("[data-slot=rights-table]") as HTMLElement;
+    act(() => triggerResize(part, 320));
+    expect(screen.getByRole("searchbox", { name: "Search rights" })).toBeInTheDocument();
+    expect(screen.getByRole("combobox", { name: "Role" })).toBeInTheDocument();
+    expect([...new FormData(container.querySelector("form") as HTMLFormElement)]).toEqual([]);
   });
 });

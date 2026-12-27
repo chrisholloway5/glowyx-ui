@@ -15,3 +15,21 @@ test("shows the address once the link gives something", async ({ page }) => {
     await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
   ).toBeLessThanOrEqual(0);
 });
+
+test("switches the password on by a press on its words, once, and closes again", async ({
+  page,
+}) => {
+  await open(page, { dir: "rtl" });
+  const right = page.getByRole("combobox", { name: "Anyone with the link" });
+  await right.press("Enter");
+  await page.getByRole("option", { name: "Can view" }).press("Enter");
+  const password = page.getByRole("switch", { name: "Ask for a password" });
+  await page.getByText("Ask for a password").click();
+  await expect(password).toBeChecked();
+  await page.getByText("Ask for a password").click();
+  await expect(password).not.toBeChecked();
+  await right.press("Enter");
+  await page.getByRole("option", { name: "Gets nothing" }).press("Enter");
+  await expect(password).toHaveCount(0);
+  await expect(right).toBeFocused();
+});
