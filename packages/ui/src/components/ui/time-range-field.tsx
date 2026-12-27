@@ -53,7 +53,7 @@ import {
   type WholeTimes,
 } from "../../lib/time-range-text.js";
 import { incompleteText } from "./date-field-parts.js";
-import type { TimePickerContentProps, TimePickerProps } from "./time-picker.js";
+import type { TimePickerProps } from "./time-picker.js";
 
 /** Two times of day, such as `{ start: "09:00", end: "17:30" }`. */
 export interface TimeRange {
@@ -240,9 +240,7 @@ const lists: LateParts<ListParts> = {
   },
 };
 
-interface ListProps
-  extends Omit<TimePickerProps, "children">,
-    Pick<TimePickerContentProps, "anchor"> {
+interface ListProps extends Omit<TimePickerProps, "children"> {
   /** The button that opens it. */
   trigger: ReactElement<HTMLAttributes<HTMLButtonElement> & RefAttributes<HTMLButtonElement>>;
   /** Behind each time stands how long it is from here. */
@@ -250,14 +248,15 @@ interface ListProps
 }
 
 /** The button behind a time. Its list weighs more than the field, and comes after a page that has `withList`. */
-function List({ trigger, anchor, durationFrom, ...picker }: ListProps) {
-  const { parts, ref, standIn } = useLateParts(lists);
+function List({ trigger, durationFrom, ...picker }: ListProps) {
+  const button = useRef<HTMLButtonElement>(null);
+  const { parts, ref, standIn } = useLateParts(lists, button);
   if (!parts) return cloneElement(trigger, { ...standIn, "aria-haspopup": "dialog" });
   const { PopoverTrigger, TimePicker, TimePickerContent, TimePickerList } = parts;
   return (
     <TimePicker {...picker}>
       <PopoverTrigger ref={ref} render={trigger} />
-      <TimePickerContent anchor={anchor}>
+      <TimePickerContent anchor={() => button.current?.closest("[data-side]") ?? null}>
         <TimePickerList durationFrom={durationFrom} />
       </TimePickerContent>
     </TimePicker>
@@ -591,7 +590,6 @@ export const TimeRangeField = forwardRef<HTMLDivElement, TimeRangeFieldProps>(
           hourCycle={hourCycle}
           size={size}
           labels={{ choose: say("choose")(side) }}
-          anchor={() => root.current?.querySelector(`[data-side=${side}]`) ?? null}
           durationFrom={from}
           trigger={
             <button
@@ -612,6 +610,7 @@ export const TimeRangeField = forwardRef<HTMLDivElement, TimeRangeFieldProps>(
       <div
         {...mergeProps<"div">(
           group.rootProps,
+          // eslint-disable-next-line -- only the events read them, and mergeProps hands these on
           {
             // One group of parts, so that the arrow keys go from one time to the other.
             ...start.groupProps,
