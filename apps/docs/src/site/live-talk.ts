@@ -19,6 +19,18 @@ export const originOf = (live: string) =>
   /^https?:/.test(live) ? new URL(live).origin : undefined;
 
 /**
+ * Whether the frame holds a page of another address. A frame that is still empty holds one of ours. Asked for its
+ * place and not for its `contentDocument`: Safari writes an error into the console for each such look.
+ */
+export function isForeign(frame: HTMLIFrameElement): boolean {
+  try {
+    return frame.contentWindow?.location.href === null;
+  } catch {
+    return true;
+  }
+}
+
+/**
  * A template at an address of its own can't be looked into, and has its own storage. So it and the page around
  * it send each other word: which page it shows, and the mode. The other side is scripts/docs/live-talk.ts. For
  * a template at this address it does nothing.
@@ -37,10 +49,8 @@ export function useLiveTalk(
   const heard = useRef<boolean>(undefined);
   const tell = useCallback(
     (word: Told) => {
-      const inside = frame.current;
-      // Until the template is there, the frame holds an empty page of this address, which can be looked into.
-      if (!origin || !inside || inside.contentDocument) return;
-      inside.contentWindow?.postMessage(word, origin);
+      const box = frame.current;
+      if (origin && box && isForeign(box)) box.contentWindow?.postMessage(word, origin);
     },
     [frame, origin],
   );

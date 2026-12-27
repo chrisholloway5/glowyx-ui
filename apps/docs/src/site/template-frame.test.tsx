@@ -90,9 +90,20 @@ it("offers the command only when there is one, and always the site itself", () =
 /** A template at an address of its own: this page can't look into it, so each tells the other. */
 function elsewhere() {
   const told = vi.fn();
-  const inside = { postMessage: told, location: { replace: vi.fn() } };
+  const place = vi.fn((): string => {
+    throw new DOMException("Blocked a frame", "SecurityError");
+  });
+  const inside = {
+    postMessage: told,
+    location: {
+      replace: vi.fn(),
+      get href() {
+        return place();
+      },
+    },
+  };
+  // Safari writes an error into the console for each look.
   const look = vi.spyOn(HTMLIFrameElement.prototype, "contentDocument", "get");
-  look.mockReturnValue(null);
   vi.spyOn(HTMLIFrameElement.prototype, "contentWindow", "get").mockReturnValue(
     inside as unknown as Window,
   );
@@ -102,13 +113,14 @@ function elsewhere() {
       () =>
         void dispatchEvent(new MessageEvent("message", { data, origin, source: source as Window })),
     );
-  return { told, inside, say, look, live, href: `${live}/templates/shop/` };
+  return { told, inside, say, place, look, live, href: `${live}/templates/shop/` };
 }
 
 it("shows a template at an address of its own as soon as it is there, and tells it the mode", () => {
   document.documentElement.className = "dark";
-  const { told, say, live, href } = elsewhere();
+  const { told, say, look, live, href } = elsewhere();
   frame({ href });
+  expect(look).not.toHaveBeenCalled();
   // It came before this page woke up, so it is asked which page it shows.
   expect(screen.getByTitle("Shop preview").className).not.toContain("opacity-0");
   expect(told).toHaveBeenCalledWith({ asks: true }, live);
@@ -150,8 +162,8 @@ it("knows that a silent page in the frame is somebody else's", () => {
 });
 
 it("says nothing to a frame that has no template in it yet", () => {
-  const { told, look, href } = elsewhere();
-  look.mockReturnValue(document.implementation.createHTMLDocument());
+  const { told, place, href } = elsewhere();
+  place.mockReturnValue("about:blank");
   frame({ href });
   fireEvent.click(screen.getByRole("button", { name: "Dark" }));
   expect(told).not.toHaveBeenCalled();
