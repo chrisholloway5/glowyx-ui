@@ -257,6 +257,7 @@ export const RefreshControl = forwardRef<HTMLElement, RefreshControlProps>(funct
                 >
                   {old && (
                     <TriangleAlertIcon
+                      data-slot="refresh-control-icon"
                       aria-hidden="true"
                       className="size-4 shrink-0 text-warning forced-colors:text-inherit"
                     />
@@ -277,6 +278,7 @@ export const RefreshControl = forwardRef<HTMLElement, RefreshControlProps>(funct
                   className="flex min-w-0 items-center gap-1 font-medium text-foreground"
                 >
                   <CircleAlertIcon
+                    data-slot="refresh-control-icon"
                     aria-hidden="true"
                     className="size-4 shrink-0 text-destructive forced-colors:text-inherit"
                   />
@@ -312,6 +314,7 @@ export const RefreshControl = forwardRef<HTMLElement, RefreshControlProps>(funct
             >
               <span data-slot="refresh-control-icon" className="relative inline-flex">
                 <RefreshCwIcon
+                  data-slot="refresh-control-icon"
                   aria-hidden="true"
                   className={cn("size-4", pending && "animate-spin motion-reduce:animate-none")}
                 />
@@ -339,7 +342,11 @@ export const RefreshControl = forwardRef<HTMLElement, RefreshControlProps>(funct
                 >
                   {choiceOf(every)}
                 </span>
-                <ChevronDownIcon aria-hidden="true" className="size-4 shrink-0" />
+                <ChevronDownIcon
+                  data-slot="refresh-control-icon"
+                  aria-hidden="true"
+                  className="size-4 shrink-0"
+                />
               </MenuTrigger>
               <MenuContent align="end">
                 <MenuRadioGroup value={every} onValueChange={(next) => setEvery(Number(next))}>

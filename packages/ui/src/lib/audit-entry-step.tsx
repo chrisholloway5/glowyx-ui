@@ -19,11 +19,23 @@ export function Step({
   const Arrow = back ? ChevronLeftIcon : ChevronRightIcon;
   const inside = (
     <>
-      {back && <Arrow aria-hidden="true" className="size-4 shrink-0 rtl:-scale-x-100" />}
+      {back && (
+        <Arrow
+          data-slot="audit-entry-icon"
+          aria-hidden="true"
+          className="size-4 shrink-0 rtl:-scale-x-100"
+        />
+      )}
       <span data-slot="audit-entry-arrow" className="min-w-0 wrap-anywhere">
         {label}
       </span>
-      {!back && <Arrow aria-hidden="true" className="size-4 shrink-0 rtl:-scale-x-100" />}
+      {!back && (
+        <Arrow
+          data-slot="audit-entry-icon"
+          aria-hidden="true"
+          className="size-4 shrink-0 rtl:-scale-x-100"
+        />
+      )}
     </>
   );
   const slot = back ? "audit-entry-previous" : "audit-entry-next";

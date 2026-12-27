@@ -64,7 +64,8 @@ export interface LogLineProps {
 const levelClasses: Record<LogLevel, string> = {
   debug: "text-muted-foreground",
   info: "text-info forced-colors:text-inherit",
-  warn: "text-warning forced-colors:text-inherit",
+  // The warning colour is one to fill with: as text it is too faint on a light page.
+  warn: "rounded-xs bg-warning/30 px-1",
   error: "text-destructive forced-colors:text-inherit",
 };
 

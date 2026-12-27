@@ -334,6 +334,7 @@ export const ErrorDetails = forwardRef<HTMLElement, ErrorDetailsProps>(function 
               render={<Button variant="ghost" size={size} className="-ms-3.5 max-w-full" />}
             >
               <ChevronRightIcon
+                data-slot="error-details-icon"
                 aria-hidden="true"
                 className="size-4 shrink-0 in-data-panel-open:rotate-90 rtl:-scale-x-100 rtl:in-data-panel-open:-rotate-90"
               />
@@ -396,9 +397,14 @@ export const ErrorDetails = forwardRef<HTMLElement, ErrorDetailsProps>(function 
               )}
             >
               {sent ? (
-                <CheckIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+                <CheckIcon
+                  data-slot="error-details-icon"
+                  aria-hidden="true"
+                  className="mt-0.5 size-4 shrink-0"
+                />
               ) : (
                 <CircleAlertIcon
+                  data-slot="error-details-icon"
                   aria-hidden="true"
                   className="mt-0.5 size-4 shrink-0 text-destructive forced-colors:text-inherit"
                 />

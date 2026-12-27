@@ -370,6 +370,7 @@ export const AuditEntry = forwardRef<HTMLElement, AuditEntryProps>(function Audi
                 )}
               >
                 <Outcome
+                  data-slot="audit-entry-icon"
                   aria-hidden="true"
                   className={cn(
                     "size-4 shrink-0 forced-colors:text-inherit",
@@ -481,6 +482,7 @@ export const AuditEntry = forwardRef<HTMLElement, AuditEntryProps>(function Audi
                   render={<Button variant="ghost" size="sm" className="-ms-3.5" />}
                 >
                   <ChevronRightIcon
+                    data-slot="audit-entry-icon"
                     aria-hidden="true"
                     className="size-4 shrink-0 in-data-panel-open:rotate-90 rtl:-scale-x-100 rtl:in-data-panel-open:-rotate-90"
                   />

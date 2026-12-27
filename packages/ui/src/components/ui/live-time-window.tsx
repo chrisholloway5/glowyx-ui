@@ -291,7 +291,11 @@ export const LiveTimeWindow = forwardRef<HTMLElement, LiveTimeWindowProps>(funct
             focusableWhenDisabled={!disabled}
             onClick={back}
           >
-            <ChevronLeftIcon aria-hidden="true" className="rtl:rotate-180" />
+            <ChevronLeftIcon
+              data-slot="live-time-window-icon"
+              aria-hidden="true"
+              className="rtl:rotate-180"
+            />
           </Button>
           <Popover
             open={open}
@@ -320,7 +324,11 @@ export const LiveTimeWindow = forwardRef<HTMLElement, LiveTimeWindowProps>(funct
               >
                 {shown}
               </span>
-              <ChevronDownIcon aria-hidden="true" className="size-4 shrink-0" />
+              <ChevronDownIcon
+                data-slot="live-time-window-icon"
+                aria-hidden="true"
+                className="size-4 shrink-0"
+              />
             </PopoverTrigger>
             <PopoverContent align="center" aria-label={labels.group}>
               <ul
@@ -456,7 +464,11 @@ export const LiveTimeWindow = forwardRef<HTMLElement, LiveTimeWindowProps>(funct
             focusableWhenDisabled={!disabled}
             onClick={on}
           >
-            <ChevronRightIcon aria-hidden="true" className="rtl:rotate-180" />
+            <ChevronRightIcon
+              data-slot="live-time-window-icon"
+              aria-hidden="true"
+              className="rtl:rotate-180"
+            />
           </Button>
         </>
       ),
