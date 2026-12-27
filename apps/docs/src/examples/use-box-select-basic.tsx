@@ -13,7 +13,7 @@ export default function UseBoxSelectBasic() {
     <div className="flex w-full max-w-xl flex-col gap-3">
       <div
         {...boxProps}
-        className="relative grid grid-cols-2 gap-6 rounded-xl border border-border bg-muted p-6 sm:grid-cols-3"
+        className="relative grid grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] gap-6 rounded-xl border border-border bg-muted p-6"
       >
         {files.map((file) => (
           // The checkbox is the way for the keyboard and for a finger.
