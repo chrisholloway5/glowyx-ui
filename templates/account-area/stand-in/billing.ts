@@ -253,10 +253,13 @@ function carryOut(
 function choiceIn(input: Partial<PlanChoice>): PlanChoice {
   const { plan, period, seats } = input;
   const isWhole = Number.isInteger(seats) && Number(seats) > 0 && Number(seats) <= mostPeople;
-  if (typeof plan !== "string" || !planOf(plan) || !isWhole) {
-    throw new Refused({ message: "There is no such plan." });
-  }
-  return { plan, period: period === "year" ? "year" : "month", seats: Number(seats) };
+  const known = typeof plan === "string" && planOf(plan);
+  if (!known || !isWhole) throw new Refused({ message: "There is no such plan." });
+  return {
+    plan: known.id as string,
+    period: period === "year" ? "year" : "month",
+    seats: Math.min(Number(seats), known.most),
+  };
 }
 
 export const amountIn = (bill: KeptBill) =>
@@ -372,9 +375,10 @@ export const billingService = served<BillingService>({
       });
     }
 
+    // Also when nothing is due today: a smaller plan takes something away, and a larger one costs more next time.
+    proven(here);
     const payment = { key, by: person.id, choice, sum, settlesAt: 0 };
     if (sum.dueNow > 0) {
-      proven(here);
       if (!place.payment) {
         throw new Refused({ message: "There is no card yet. Add one under Plan and bills first." });
       }

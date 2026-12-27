@@ -463,6 +463,7 @@ export function serverTests(): void {
   });
 
   test("asks who it is before something dangerous", async () => {
+    const terrace = { plan: "terrace", period: "month" } as const;
     const odile = await as("owner");
     const dangerous = [
       odile.ask("changeEmail", { address: "new@people.example" }),
@@ -476,6 +477,7 @@ export function serverTests(): void {
       odile.ask("removeMembers", { ids: ["nour"] }),
       odile.ask("invite", { addresses: ["a@people.example"], role: "admin", note: "" }),
       odile.ask("endPlan"),
+      odile.ask("changePlan", { ...terrace, seats: 9, dueNow: "0.00", key: "nine" }),
       odile.ask("startCard", { back: inside.billing.href }),
     ];
     for (const answer of await Promise.all(dangerous)) {
@@ -793,6 +795,12 @@ export function serverTests(): void {
         expect((await odile.refused("quotePlan", { ...ten, seats })).ok, String(seats)).toBe(false);
       }
       expect((await odile.refused("quotePlan", { ...ten, plan: "constructor" })).ok).toBe(false);
+      // A plan for five people is never kept for ten.
+      const nell = await as("new+proven", "203.0.113.76");
+      const small = { ...ten, plan: "cottage" };
+      await nell.get("changePlan", { ...small, seats: 4, dueNow: "0.00", key: "four" });
+      await nell.get("changePlan", { ...small, dueNow: "0.00", key: "ten" });
+      expect((await nell.get<Billing>("billing")).bills?.choice).toMatchObject({ seats: 5 });
     });
 
     test("a plan that is paid on the 31st comes back to it after a February", async () => {
