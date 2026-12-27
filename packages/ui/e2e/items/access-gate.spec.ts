@@ -44,7 +44,7 @@ test("leaves every kind of greyed field as it is, by key and by mouse", async ({
   const box = await slider.boundingBox();
   if (box) await page.mouse.click(box.x + box.width / 2 + 80, box.y + box.height / 2);
   await expect(slider).toHaveValue("40");
-  await page.getByText("Tick").click();
+  await page.getByText("Tick").click({ force: true });
   const tick = page.getByRole("checkbox");
   await expect(tick).not.toBeChecked();
   // What takes the focus says that it is off, and why.
