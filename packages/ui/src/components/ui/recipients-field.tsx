@@ -141,6 +141,9 @@ export const RecipientsField = forwardRef<HTMLDivElement, RecipientsFieldProps>(
     const { announce, region } = useAnnounce();
     const boxes = useRef<Partial<Record<RecipientsLine, RecipientsLineHandle | null>>>({});
     const canChange = !disabled && !readOnly;
+    // The lines with a button: hidden ones, unless the app says which show.
+    const given = { to: true, cc: showCc, bcc: showBcc };
+    const offered = lines.filter((line) => canChange && !shows[line] && given[line] === undefined);
 
     useEffect(() => {
       if (flashing.length === 0) return;
@@ -333,27 +336,23 @@ export const RecipientsField = forwardRef<HTMLDivElement, RecipientsFieldProps>(
               />
             ),
         )}
-        {canChange &&
-          ((!shows.cc && showCc === undefined) || (!shows.bcc && showBcc === undefined)) && (
-            <div data-slot="recipients-field-more-lines" className="flex flex-wrap gap-1">
-              {(["cc", "bcc"] as const).map(
-                (line) =>
-                  !shows[line] && (
-                    <Button
-                      key={line}
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => {
-                        (line === "cc" ? setOwnCc : setOwnBcc)(true);
-                        goTo.current = { line, address: undefined };
-                      }}
-                    >
-                      {words[line]}
-                    </Button>
-                  ),
-              )}
-            </div>
-          )}
+        {offered.length > 0 && (
+          <div data-slot="recipients-field-more-lines" className="flex flex-wrap gap-1">
+            {offered.map((line) => (
+              <Button
+                key={line}
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  (line === "cc" ? setOwnCc : setOwnBcc)(true);
+                  goTo.current = { line, address: undefined };
+                }}
+              >
+                {words[line]}
+              </Button>
+            ))}
+          </div>
+        )}
         {outsiders > 0 && (
           <p data-slot="recipients-field-outsiders" className="text-muted-foreground text-sm">
             <bdi>{words.outsiders(outsiders, domains?.join(", "))}</bdi>

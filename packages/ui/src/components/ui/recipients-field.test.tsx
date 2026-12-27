@@ -258,6 +258,41 @@ describe("RecipientsField", () => {
     await waitFor(() => expect(document.body).toHaveTextContent("Added 2 addresses"));
   });
 
+  it("lets your own function say who is outside", () => {
+    render(
+      <RecipientsField
+        inside={(one) => one.address === ben.address}
+        defaultValue={{ to: [ana, ben] }}
+      />,
+    );
+    expect(chip(/^Ana Silva.*outside/)).toBeInTheDocument();
+    expect(chip(/^Ben Okoro/)).not.toHaveAccessibleName(/outside/);
+  });
+
+  it("shows a button only for a line that is hidden and is yours to show", async () => {
+    const buttons = () =>
+      screen.queryAllByRole("button", { name: /^(Copy|Hidden copy)$/ }).map((b) => b.textContent);
+    const view = render(<RecipientsField />);
+    expect(buttons()).toEqual(["Copy", "Hidden copy"]);
+    await userEvent.click(screen.getByRole("button", { name: "Copy" }));
+    expect(box("Copy")).toHaveFocus();
+    expect(buttons()).toEqual(["Hidden copy"]);
+    view.unmount();
+    for (const [props, left] of [
+      [{ showCc: false }, ["Hidden copy"]],
+      [{ showBcc: false }, ["Copy"]],
+      [{ showCc: false, showBcc: false }, []],
+      [{ defaultShowCc: true, defaultShowBcc: true }, []],
+    ] as const) {
+      const shown = render(<RecipientsField {...props} />);
+      expect(buttons()).toEqual(left);
+      expect(document.querySelectorAll("[data-slot=recipients-field-more-lines]")).toHaveLength(
+        left.length > 0 ? 1 : 0,
+      );
+      shown.unmount();
+    }
+  });
+
   it("moves a chip that is dropped on another line", () => {
     render(<RecipientsField defaultValue={{ to: [ana] }} defaultShowCc />);
     const data = new Map<string, string>();
