@@ -308,6 +308,7 @@ import cropGeometryItem from "../content/items/crop-geometry.ts";
 import ctaBarItem from "../content/items/cta-bar.ts";
 import ctaCenteredItem from "../content/items/cta-centered.ts";
 import ctaLightItem from "../content/items/cta-light.ts";
+import currencyDigitsItem from "../content/items/currency-digits.ts";
 import currencyInputItem from "../content/items/currency-input.ts";
 import curtainRevealItem from "../content/items/curtain-reveal.ts";
 import cvPageItem from "../content/items/cv-page.ts";
@@ -1602,6 +1603,8 @@ import shippingOptionsItem from "../content/items/shipping-options.ts";
 import shopCampaignItem from "../content/items/shop-campaign.ts";
 import shopDataItem from "../content/items/shop-data.ts";
 import shopQueryItem from "../content/items/shop-query.ts";
+import shortcutKeysItem from "../content/items/shortcut-keys.ts";
+import shortcutWordsItem from "../content/items/shortcut-words.ts";
 import shortcutsHelpItem from "../content/items/shortcuts-help.ts";
 import showMoreItem from "../content/items/show-more.ts";
 import sidebarItem from "../content/items/sidebar.ts";
@@ -3649,6 +3652,7 @@ export const items = listOf(
   partContextItem,
   cronItem,
   cropGeometryItem,
+  currencyDigitsItem,
   dashboardMathItem,
   dashboardPartsItem,
   dataTableExportRowsItem,
@@ -3906,6 +3910,8 @@ export const items = listOf(
   sheetHeightsItem,
   shopDataItem,
   shopQueryItem,
+  shortcutKeysItem,
+  shortcutWordsItem,
   sidewaysScrollWayItem,
   signatureInkItem,
   signaturePictureItem,

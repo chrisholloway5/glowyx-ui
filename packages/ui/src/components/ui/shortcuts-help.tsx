@@ -20,6 +20,7 @@ import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { hotkeyAria, hotkeyParts, matchesHotkey } from "../../lib/hotkey.js";
 import { type MatchRange, MatchText, matchScore } from "../../lib/match-score.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
+import { listOf, stepsOf, wordsOf } from "../../lib/shortcut-words.js";
 import {
   Dialog,
   DialogContent,
@@ -32,13 +33,7 @@ import {
 } from "./dialog.js";
 import { DialogBody } from "./dialog-layout.js";
 import { SearchField } from "./search-field.js";
-import {
-  listOf,
-  ShortcutKeys,
-  type ShortcutKeysLabels,
-  stepsOf,
-  wordsOf,
-} from "./shortcut-keys.js";
+import { ShortcutKeys, type ShortcutKeysLabels } from "./shortcut-keys.js";
 
 /** What a bundler puts in: a copied file must compile without Node's types. */
 declare const process: { env: { NODE_ENV?: string } };
