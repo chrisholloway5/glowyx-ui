@@ -81,6 +81,7 @@ import {
   PASTE_TAG,
   type RangeSelection,
   REDO_COMMAND,
+  SKIP_DOM_SELECTION_TAG,
   UNDO_COMMAND,
 } from "lexical";
 import {
@@ -123,6 +124,7 @@ import {
   textMarks,
   typedAddress,
 } from "../../lib/rich-text-format.js";
+import { $keepPlace, $putPlace } from "../../lib/rich-text-place.js";
 import { FormValue, type FormValueField } from "./form-value.js";
 
 /** Everything a rich text can have, in the order of a toolbar. */
@@ -617,6 +619,10 @@ function isPictureOfText(files: readonly File[], data: DataTransfer): boolean {
 
 /* The editor */
 
+const onError = (error: Error) => {
+  throw error;
+};
+
 type Uploaded = { src: string; alt?: string } | null;
 
 interface Options {
@@ -626,8 +632,12 @@ interface Options {
   labels: RichTextLabels;
   onImagePaste: RichTextEditorOwnProps["onImagePaste"];
   onChange: (value: string, text: string) => void;
-  onNotice: (message: string | null) => void;
-  onKeyLink: () => void;
+  /** Shows what couldn't be done, or with `hint` what a key does now. */
+  onNotice: (message: string | null, hint?: boolean) => void;
+  /** Asks for the address of a link, if anybody can. */
+  askLink: (() => void) | undefined;
+  /** Called after each change of the text or the selection. Says whether `onChange` has to hear of the text in any case. */
+  onRest: () => boolean;
   say: (message: string) => void;
 }
 
@@ -646,14 +656,12 @@ function useLexical(options: Options) {
           underlineStrikethrough: "glowyx [text-decoration-line:underline_line-through]",
         },
       },
-      onError: (error) => {
-        throw error;
-      },
+      onError,
     }),
   );
   const latest = useStableCallback(() => options);
-  /** The value that the text on the page has. */
-  const written = useRef("");
+  /** The value that the text on the page has, or `null` before the first. */
+  const written = useRef<string | null>(null);
   /** While a value from outside goes into the text. */
   const loading = useRef(false);
   /** The format somebody has just asked for, to say whether it is on now. */
@@ -662,42 +670,54 @@ function useLexical(options: Options) {
   const free = useRef(false);
   const uploads = useRef({ count: 0, done: new Map<string, Uploaded>() });
 
-  const write = useStableCallback(() =>
-    editor.getEditorState().read(() => (format === "json" ? $writeJson() : $writeHtml()), {
-      editor,
+  const write = useStableCallback((from: LexicalEditor) =>
+    from.getEditorState().read(() => (format === "json" ? $writeJson() : $writeHtml()), {
+      editor: from,
     }),
   );
 
+  /**
+   * Puts a value into the text and gives it back as the editor writes it. It is read beside the text:
+   * where it says the same in other words, nothing is touched, neither the caret nor the way back.
+   */
   const load = useStableCallback((value: string): string => {
-    const before = editor.getEditorState();
+    const spare = createEditor({ nodes: richTextNodes, onError });
+    keepAllowed(spare, allowed);
+    registerList(spare);
+    const discrete = { discrete: true } as const;
+    spare.update(() => {
+      let nodes: LexicalNode[] = [];
+      if (value) {
+        nodes =
+          format === "json" ? $readJson(value) : $readHtml(value, { allowed, pictures: true });
+      }
+      const root = $getRoot();
+      root.append(...nodes.filter((node) => $isElementNode(node) || $isDecoratorNode(node)));
+    }, discrete);
+    spare.update(() => {
+      if ($getRoot().isEmpty()) $getRoot().append($createParagraphNode());
+    }, discrete);
+    const next = write(spare);
+    if (next === written.current) return next;
+
+    const place = editor.read($keepPlace);
     const focused = editor.getRootElement()?.contains(document.activeElement) === true;
-    const was = written.current;
+    const caret = place.caret;
+    spare.update(() => {
+      $putPlace(focused ? place : { ...place, caret: null });
+      if (focused && !caret) $getRoot().selectEnd();
+    }, discrete);
     loading.current = true;
-    editor.update(
-      () => {
-        const root = $getRoot();
-        let nodes: LexicalNode[] = [];
-        if (value) {
-          nodes =
-            format === "json" ? $readJson(value) : $readHtml(value, { allowed, pictures: true });
-        }
-        root.clear();
-        root.append(...nodes.filter((node) => $isElementNode(node) || $isDecoratorNode(node)));
-        if (root.isEmpty()) root.append($createParagraphNode());
-        if (focused) root.selectEnd();
-        else $setSelection(null);
-      },
-      { discrete: true, tag: HISTORY_MERGE_TAG },
-    );
-    written.current = write();
-    // The same text in other words, as from a server that writes it its own way: the caret stays.
-    if (focused && written.current === was) {
-      editor.setEditorState(before, { tag: HISTORY_MERGE_TAG });
-    } else {
-      editor.dispatchCommand(CLEAR_HISTORY_COMMAND, undefined);
+    editor.dispatchCommand(CLEAR_HISTORY_COMMAND, undefined);
+    editor.setEditorState(spare.getEditorState(), { tag: HISTORY_MERGE_TAG });
+    if (caret && !focused) {
+      // For a button that is pressed next. The page's own selection stays where somebody is now.
+      const tag = [HISTORY_MERGE_TAG, SKIP_DOM_SELECTION_TAG];
+      editor.update(() => $putPlace({ ...place, pictures: [] }), { ...discrete, tag });
     }
     loading.current = false;
-    return written.current;
+    written.current = next;
+    return next;
   });
 
   /** Puts the pictures that have arrived in the place of their previews. */
@@ -786,7 +806,7 @@ function useLexical(options: Options) {
   });
 
   const onUpdate = useStableCallback((tags: ReadonlySet<string>, changed: boolean) => {
-    const { labels, say, onChange, onNotice } = options;
+    const { labels, say, onChange, onNotice, onRest } = options;
     const was = store.get().active;
     // The state that has just been shown: another update may already wait behind it.
     const shown = editor.getEditorState();
@@ -810,9 +830,11 @@ function useLexical(options: Options) {
       if (begun) said(begun, true);
     }
 
-    if (!changed || loading.current) return;
-    const next = write();
-    if (next === written.current) return;
+    if (loading.current) return;
+    const insists = onRest();
+    if (!changed && !insists) return;
+    const next = write(editor);
+    if (next === written.current && !insists) return;
     written.current = next;
     if (!tags.has(HISTORY_MERGE_TAG)) onNotice(null);
     onChange(next, shown.read($writeText, { editor }));
@@ -1139,6 +1161,14 @@ export const RichTextEditor = forwardRef<HTMLElement, RichTextEditorProps>(funct
   const [sent, setSent] = useState(current);
   /** The value that is in the editor, as it came or as it went out. */
   const seen = useRef<string | null>(null);
+  /** Whether the owner has had the value that went out last. Another one is from elsewhere then. */
+  const taken = useRef(true);
+  /**
+   * A value that came while an input method was at a word, which it would have broken. What the owner
+   * makes of the text goes in afterwards. One from elsewhere doesn't know the word, and the text stays.
+   */
+  const late = useRef<"own" | "elsewhere" | null>(null);
+  const [, again] = useState(0);
   const [ready, setReady] = useState(false);
   const content = useRef<HTMLElement | null>(null);
 
@@ -1147,11 +1177,13 @@ export const RichTextEditor = forwardRef<HTMLElement, RichTextEditorProps>(funct
     if (message) announce(message);
   };
 
-  const askLink = async () => {
-    if (!onLinkRequest) return;
-    const answer = await onLinkRequest(store.get().link);
-    if (answer !== null && answer !== undefined) run("link", answer || null);
-    editor.focus();
+  const askLink = async (ask: NonNullable<typeof onLinkRequest>) => {
+    try {
+      const answer = await ask(store.get().link);
+      if (answer !== null && answer !== undefined) run("link", answer || null);
+    } finally {
+      editor.focus();
+    }
   };
 
   const { editor, load, run } = useLexical({
@@ -1162,9 +1194,17 @@ export const RichTextEditor = forwardRef<HTMLElement, RichTextEditorProps>(funct
     onImagePaste,
     say: announce,
     onNotice: notify,
-    onKeyLink: askLink,
+    askLink: onLinkRequest && (() => void askLink(onLinkRequest)),
+    onRest: () => {
+      if (!late.current || editor.isComposing()) return false;
+      const own = late.current === "own";
+      late.current = null;
+      if (own) again((count) => count + 1);
+      return !own;
+    },
     onChange: (next, text) => {
       seen.current = next;
+      taken.current = false;
       setSent(next);
       setCurrent(next);
       onValueChange?.(next, { text });
@@ -1173,7 +1213,15 @@ export const RichTextEditor = forwardRef<HTMLElement, RichTextEditorProps>(funct
 
   // In every render: an owner who keeps the old value takes the change back, as with an input.
   useIsomorphicLayoutEffect(() => {
-    if (seen.current === current) return;
+    late.current = null;
+    if (seen.current === current) {
+      taken.current = true;
+      return;
+    }
+    if (editor.isComposing()) {
+      late.current = taken.current ? "elsewhere" : "own";
+      return;
+    }
     seen.current = current;
     setSent(load(current));
     setReady(true);
