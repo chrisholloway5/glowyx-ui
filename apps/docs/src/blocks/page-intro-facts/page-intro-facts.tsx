@@ -78,7 +78,7 @@ export function PageIntroFacts({
           <HeroTitle
             id={titleId}
             headingLevel={headingLevel}
-            className="group-data-[size=sm]/hero:text-[length:calc(clamp(2rem,1.5rem_+_2.4cqi,3.25rem)*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] group-data-[size=sm]/hero:leading-[1.1]"
+            className="group-data-[size=sm]/hero:text-[length:calc(clamp(2rem,1.5rem_+_2.4cqi,3.25rem)*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] group-data-[size=sm]/hero:leading-[calc(1.1+var(--glowyx-text-leading-extra,var(--glowyx-script-room,0)))]"
           >
             {title}
           </HeroTitle>

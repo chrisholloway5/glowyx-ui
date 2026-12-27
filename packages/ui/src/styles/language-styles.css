@@ -137,6 +137,14 @@
     --glowyx-text-emphasis-weight: bolder;
   }
 
+  /*
+   * Vietnamese has two signs above a letter and one below. Only the close lines of a headline need room for
+   * them, and headlines give it by themselves where nothing is said here.
+   */
+  :where([lang|="vi"]) {
+    --glowyx-text-leading-extra: initial;
+  }
+
   /* Chinese, Japanese and Korean fill their square, so tight lines touch. A slanted sign is a bent upright. */
   :where([lang|="zh"], [lang|="yue"], [lang|="ja"], [lang|="ko"]) {
     --glowyx-text-leading-extra: 0.1;

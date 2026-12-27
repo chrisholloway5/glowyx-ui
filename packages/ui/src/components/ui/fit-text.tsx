@@ -12,7 +12,7 @@ import {
 } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { type UseTextFitOptions, useTextFit } from "../../hooks/use-text-fit.js";
-import { type TextLook, textClasses } from "../../lib/type-classes.js";
+import { scriptRoom, type TextLook, textClasses } from "../../lib/type-classes.js";
 import { unwrapElement } from "../../lib/unwrap-element.js";
 
 export interface FitTextOwnProps {
@@ -163,8 +163,9 @@ export const FitText = forwardRef<HTMLElement, FitTextProps>(function FitText(
       grow &&
         // Under a very large line the next one starts sooner than its own size makes room for.
         (eachLine
-          ? "leading-[calc(1.12+var(--glowyx-text-leading-extra,0))]"
-          : "leading-[calc(1.05+var(--glowyx-text-leading-extra,0))]"),
+          ? "leading-[calc(1.12+var(--glowyx-text-leading-extra,var(--glowyx-script-room,0)))]"
+          : "leading-[calc(1.05+var(--glowyx-text-leading-extra,var(--glowyx-script-room,0)))]"),
+      grow && scriptRoom,
       grow && !weight && "font-[number:var(--glowyx-heading-weight,650)]",
       inBox && "flex h-full min-h-0 flex-col justify-center",
       textClasses({ weight, tone, align }),

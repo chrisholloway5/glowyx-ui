@@ -28,7 +28,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Templates](#templates) (6) ·
 [Website sections](#website-sections) (82) ·
 [App sections](#app-sections) (32) ·
-[Shop sections](#shop-sections) (14) ·
+[Shop sections](#shop-sections) (16) ·
 [Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (24) ·
 [Fonts and pairings](#fonts-and-pairings) (586) ·
@@ -900,6 +900,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Checkout in Steps](https://glowyx-ui.com/docs/blocks/checkout-steps/) | A checkout that asks one thing at a time and folds each answer into a line. |
 | [Delivery and Returns](https://glowyx-ui.com/docs/blocks/delivery-returns/) | What sending costs and how long it takes, by country, and how to send something back. |
 | [Dish Options](https://glowyx-ui.com/docs/blocks/food-item/) | One dish with its sizes, extras and wishes, priced as you choose. |
+| [Food Checkout](https://glowyx-ui.com/docs/blocks/food-checkout/) | Where, when, a tip and how to pay, with a reason for every fee before ordering. |
+| [Order on Its Way](https://glowyx-ui.com/docs/blocks/food-order-tracking/) | A meal being cooked and brought: when it comes, how far it is, and whom to ask. |
 | [Product Details](https://glowyx-ui.com/docs/blocks/product-details/) | The story, facts, care and papers of a product, open enough to be found. |
 | [Product List](https://glowyx-ui.com/docs/blocks/product-list/) | A department of a shop: filters with the number behind each, an order, and more. |
 | [Product Page](https://glowyx-ui.com/docs/blocks/product-page/) | One product with its pictures, choices, delivery day and the way into the cart. |

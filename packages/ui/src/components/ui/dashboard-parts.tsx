@@ -28,6 +28,7 @@ import { formatDate } from "../../lib/date-format.js";
 import { formatRelativeTime, nextRelativeChange } from "../../lib/relative-format.js";
 import { sampleNow } from "../../lib/sample-series.js";
 import { epochOf, type InstantLike, type TimeZoneId, toWallTime } from "../../lib/time-zone.js";
+import { scriptRoom } from "../../lib/type-classes.js";
 import { typeOf } from "../../lib/unwrap-element.js";
 import {
   CardAction,
@@ -277,11 +278,12 @@ export const DashboardTitle = forwardRef<HTMLElement, DashboardTitleProps>(
       `h${headingLevel}` as "h1",
       "dashboard-title",
       cn(
-        "wrap-break-word min-w-0 text-balance font-extrabold font-stretch-expanded tracking-tight",
+        "wrap-break-word min-w-0 text-balance font-extrabold font-stretch-expanded tracking-[calc(-0.025em*var(--glowyx-text-tracking,1))]",
+        scriptRoom,
         // By the dashboard's width, so that large text can't push it off a phone.
         density === "compact"
-          ? "text-[min(1.5rem,10cqi)] leading-[1.1]"
-          : "text-[min(2.25rem,12cqi)] leading-[1.1]",
+          ? "text-[min(1.5rem,10cqi)] leading-[calc(1.1+var(--glowyx-text-leading-extra,var(--glowyx-script-room,0)))]"
+          : "text-[min(2.25rem,12cqi)] leading-[calc(1.1+var(--glowyx-text-leading-extra,var(--glowyx-script-room,0)))]",
       ),
       props,
       ref,

@@ -10390,6 +10390,78 @@
       ]
     },
     {
+      "name": "food-checkout",
+      "type": "registry:block",
+      "title": "Food Checkout",
+      "description": "Where, when, a tip and how to pay, with a reason for every fee before ordering.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/food-checkout/food-checkout.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/food-checkout/food-checkout-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/food-checkout/food-checkout-desk.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/food-checkout/food-checkout-order.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/food-checkout/food-checkout-parts.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/food-checkout/food-checkout-sample.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/food-checkout/food-checkout-sums.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "food-order-tracking",
+      "type": "registry:block",
+      "title": "Order on Its Way",
+      "description": "A meal being cooked and brought: when it comes, how far it is, and whom to ask.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/food-order-tracking/food-order-tracking.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/food-order-tracking/food-order-tracking-after.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/food-order-tracking/food-order-tracking-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/food-order-tracking/food-order-tracking-map.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/food-order-tracking/food-order-tracking-order.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/food-order-tracking/food-order-tracking-status.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/food-order-tracking/food-order-tracking-view.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "product-details",
       "type": "registry:block",
       "title": "Product Details",
