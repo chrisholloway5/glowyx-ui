@@ -1,6 +1,7 @@
 import { formatDate } from "./date-format.js";
+import { dayText, type StampTextOptions, stampOf } from "./stamp-text.js";
 import { tabbableIn } from "./tabbable.js";
-import { epochOf, type InstantLike, type TimeZoneId, toWallTime } from "./time-zone.js";
+import { type InstantLike, toWallTime } from "./time-zone.js";
 
 export interface DraftNoticeLabels {
   /** The region's name. Default "Unfinished draft". */
@@ -50,44 +51,18 @@ export const draftNoticeWords: DraftNoticeLabels = {
   failed: "That didn’t work. Try again.",
 };
 
-/** The moment in milliseconds, or `null` for what can't be read, which mustn't take the page down. */
-export function stampOf(value: InstantLike): number | null {
-  try {
-    const ms = Number(epochOf(value));
-    // Four digits of a year, as more can't be written.
-    return ms > -62e12 && ms < 253e12 ? ms : null;
-  } catch {
-    return null;
-  }
-}
-
 /** "Tuesday, 14:20" for the last six days, "2 Mar, 8:00" before, with the year of another one. */
-export function draftTime(
-  savedAt: InstantLike,
-  {
-    locale,
-    timeZone,
-    now,
-  }: {
-    locale?: Intl.LocalesArgument | undefined;
-    timeZone: TimeZoneId;
-    now?: InstantLike | undefined;
-  },
-): string {
+export function draftTime(savedAt: InstantLike, options: StampTextOptions): string {
   const then = stampOf(savedAt);
   if (then === null) return String(savedAt);
+  const { locale, timeZone, now } = options;
   const wall = toWallTime(then, timeZone);
-  const current = (now === undefined ? null : stampOf(now)) ?? Date.now();
   // The clock of a server may be ahead a little.
-  const near = Math.abs(current - then) < 6 * 86_400_000;
-  const isOtherYear = wall.slice(0, 4) !== toWallTime(current, timeZone).slice(0, 4);
+  const isNear = Math.abs((stampOf(now) ?? Date.now()) - then) < 6 * 86_400_000;
   // Written apart, as some languages put no comma between a day and a time.
-  const day = formatDate(wall, {
-    locale,
-    parts: near
-      ? { weekday: "long" }
-      : { day: "numeric", month: "short", ...(isOtherYear && { year: "numeric" }) },
-  });
+  const day = isNear
+    ? formatDate(wall, { locale, parts: { weekday: "long" } })
+    : dayText(then, options, "short");
   const time = formatDate(wall, { locale, parts: { hour: "numeric", minute: "2-digit" } });
   return `${day}, ${time}`;
 }

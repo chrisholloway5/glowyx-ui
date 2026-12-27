@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { draftNoticeWords, draftTime, stampOf } from "./draft-notice-words.js";
+import { draftNoticeWords, draftTime } from "./draft-notice-words.js";
 
 const at = { locale: "en-GB", timeZone: "UTC", now: "2026-05-07T10:00:00Z" };
 
@@ -24,7 +24,6 @@ describe("draft notice words", () => {
   });
 
   it("gives back a time that can't be read", () => {
-    expect(stampOf("soon")).toBeNull();
     expect(draftTime("soon", at)).toBe("soon");
     // Seconds taken for milliseconds twice over: no calendar goes that far.
     expect(draftTime(1e20, at)).toBe("100000000000000000000");
