@@ -92,6 +92,7 @@ describe("ShortcutsHelp", () => {
     await user.click(trigger());
     expect(dialog()).toBeInTheDocument();
     await user.keyboard("{Escape}");
+    await waitFor(() => expect(dialog()).not.toBeInTheDocument());
     await waitFor(() => expect(trigger()).toHaveFocus());
 
     rerender(<Help onOpenChange={(_, details) => details.cancel()} />);
