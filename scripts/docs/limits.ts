@@ -432,8 +432,8 @@ const later: readonly { title: string; files: RegExp; most: number; together?: t
 ];
 
 /**
- * For one address: GitHub Pages takes 1 GB. The fonts are more than 500 typefaces, each in all its scripts. What a page of a
- * live template may weigh on its way to a reader is held in the tests of all templates
+ * For one address: GitHub Pages takes 1 GB. The fonts are more than 500 typefaces, each in all its scripts.
+ * What a page of a live template may weigh on its way to a reader is held in the tests of all templates
  * (packages/ui/e2e/templates).
  */
 export const whole = { bytes: 850 * MB, files: 40_000, fonts: 90 * MB } as const;

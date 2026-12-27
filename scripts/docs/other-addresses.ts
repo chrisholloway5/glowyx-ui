@@ -91,7 +91,7 @@ const rootFiles = (url: string): Readonly<Record<string, string>> => ({
   "404.html": page("Nothing is here", "", `<h1>Nothing is here</h1>\n${what}`),
   // Without this one, GitHub leaves out every folder that begins with a low line, such as _next.
   ".nojekyll": "",
-  // A push without it would take the subdomain from the repository.
+  // GitHub writes the subdomain into this file, and each push replaces every file.
   ...(isLocal(url) ? {} : { CNAME: `${new URL(url).host}\n` }),
   "README.md": `# Built files of Glowyx UI
 
