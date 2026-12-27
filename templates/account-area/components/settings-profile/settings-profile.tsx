@@ -183,7 +183,7 @@ export function SettingsProfile({
   else if (handleState === "unknown") handleHint = labels.unchecked;
 
   const lines = (["name", "nickname", "handle", "job", "about"] as const).flatMap((field) =>
-    profile[field] === undefined ? [] : [[field, profile[field]] as const],
+    profile[field] === undefined ? [] : [[field, profile[field] ?? ""] as const],
   );
   /** In small letters, where there is one. */
   const small = handle !== undefined && { handle };
@@ -194,10 +194,10 @@ export function SettingsProfile({
       className={cn("wrap-break-word mx-auto max-w-3xl", className)}
       labels={{ ...labels, saved: onSave ? labels.saved : labels.sample }}
       values={{
-        ...Object.fromEntries(lines),
+        ...Object.fromEntries<string | never[]>(lines),
         // One that is no longer there sends nothing.
         ...(links &&
-          Object.fromEntries(
+          Object.fromEntries<string | never[]>(
             Array.from({ length: Math.max(maxLinks, links.length) }, (_, at) => [
               `links[${at}]`,
               links[at] ?? [],
