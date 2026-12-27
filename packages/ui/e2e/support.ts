@@ -6,6 +6,9 @@ import { checkReact, reactAlias } from "./react.ts";
 
 const here = import.meta.dirname;
 
+/** A file of React's own, whichever it is. */
+const isReact = /[\\/]node_modules[\\/]react(?:-dom)?(?:-18)?[\\/]/;
+
 /** Bundles fixture/<name>.tsx against the built package (npm run build). */
 async function bundle(name: string): Promise<string> {
   const result = await build({
@@ -22,8 +25,9 @@ async function bundle(name: string): Promise<string> {
     },
   });
   const [output] = (Array.isArray(result) ? result : [result]) as Rolldown.RolldownOutput[];
-  const script = output?.output[0].code ?? "";
-  checkReact(script);
+  const { code: script = "", modules = {} } = output?.output[0] ?? {};
+  // The page of a plain function, such as Tabbable's, has none.
+  if (Object.keys(modules).some((id) => isReact.test(id))) checkReact(script);
   return script;
 }
 
