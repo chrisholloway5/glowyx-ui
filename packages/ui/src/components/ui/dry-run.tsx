@@ -17,6 +17,7 @@ import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { holdOf, isNumberTyped, isSamePlan } from "../../lib/dry-run-hold.js";
 import { dryRunWords } from "../../lib/dry-run-words.js";
 import { Alert, AlertDescription, AlertTitle } from "./alert.js";
 import { Button } from "./button.js";
@@ -84,14 +85,14 @@ export interface DryRunLabels {
   more: string;
   /** Why it holds. Default "More than expected". */
   held: string;
-  /** Default "Removes 3 records, and 3 is the limit". */
-  overRemove: (count: string) => string;
+  /** Default "Removes 3 records, and 3 is the limit". `value` is the count as a number. */
+  overRemove: (count: string, limit: string, value: number) => string;
   /** Default "Changes 340 records, and 300 is the limit". */
-  overChange: (count: string, limit: string) => string;
+  overChange: (count: string, limit: string, value: number) => string;
   /** Default "Touches 355 of 400 records". */
-  overShare: (count: string, total: string) => string;
+  overShare: (count: string, total: string, value: number) => string;
   /** Default "Touches 355 records, and 350 were expected". */
-  overExpected: (count: string, expected: string) => string;
+  overExpected: (count: string, expected: string, value: number) => string;
   /** Names the field. Default "Type 3 to go on". */
   type: (count: string) => string;
   /** Said when it is missing. Default "Type 3 in the field to go on". */
@@ -139,42 +140,6 @@ const icons = { add: PlusIcon, change: PencilIcon, remove: Trash2Icon, skip: Ban
 
 const sizes = { sm: "gap-2 p-3 text-sm", md: "gap-3 p-4 text-sm", lg: "gap-4 p-6 text-base" };
 
-/** Why it holds, and the number to type. */
-function hold(
-  { counts }: DryRunPlan,
-  { stopAt = {}, total, expected }: Pick<DryRunOwnProps, "stopAt" | "total" | "expected">,
-  text: (n: number) => string,
-  say: DryRunLabels,
-) {
-  const touched = counts.add + counts.change + counts.remove;
-  const { remove, change, share } = stopAt;
-  if (remove !== undefined && counts.remove > 0 && counts.remove >= remove) {
-    return { number: counts.remove, reason: say.overRemove(text(counts.remove)) };
-  }
-  if (change !== undefined && counts.change > 0 && counts.change >= change) {
-    return { number: counts.change, reason: say.overChange(text(counts.change), text(change)) };
-  }
-  if (share !== undefined && total && touched > 0 && touched / total >= share) {
-    return { number: touched, reason: say.overShare(text(touched), text(total)) };
-  }
-  if (expected !== undefined && touched > expected) {
-    return { number: touched, reason: say.overExpected(text(touched), text(expected)) };
-  }
-  return null;
-}
-
-/** What may be typed for a number: with and without the separators of the reader's language. */
-function writings(number: number, locale: Intl.LocalesArgument): string[] {
-  return [
-    new Intl.NumberFormat(locale).format(number),
-    new Intl.NumberFormat(locale, { useGrouping: false }).format(number),
-    String(number),
-    new Intl.NumberFormat("en-US").format(number),
-  ].map(bare);
-}
-
-const bare = (text: string) => text.replace(/[\s‎‏؜]/g, "");
-
 /**
  * What an action would add, change and remove, before it runs. Past `stopAt` or `expected` the button
  * wants the number typed in. It reckons nothing itself: the plan comes from the server.
@@ -208,23 +173,28 @@ export const DryRun = forwardRef<HTMLElement, DryRunProps>(function DryRun(
   const input = useRef<HTMLInputElement>(null);
 
   // A new plan, not one that only brought more rows, empties the guard and forgets the run.
-  const signature = `${status} ${plan ? kinds.map((kind) => plan.counts[kind]).join() : ""}`;
-  const [kept, setKept] = useState({ signature, typed: "", wrong: false, ran: false });
-  if (kept.signature !== signature) {
-    setKept({ signature, typed: "", wrong: false, ran: false });
+  const [kept, setKept] = useState({ plan, status, at: 0, typed: "", wrong: false, ran: false });
+  if (kept.plan !== plan || kept.status !== status) {
+    const goesOn = kept.status === status && isSamePlan(kept.plan, plan);
+    setKept(
+      goesOn
+        ? { ...kept, plan }
+        : { plan, status, at: kept.at + 1, typed: "", wrong: false, ran: false },
+    );
   }
   const [filter, setFilter] = useState<string>("all");
 
-  const run = useAsyncAction(async () => {
+  const run = useAsyncAction(async (_, at: number) => {
     await onRun();
-    setKept((last) => ({ ...last, ran: true }));
+    // Of another plan, which came meanwhile, nothing has run.
+    setKept((last) => (last.at === at ? { ...last, ran: true } : last));
   });
   const again = useAsyncAction(async () => onPlanAgain?.());
   const more = useAsyncAction(async () => onLoadMore?.());
 
   const present = plan ? kinds.filter((kind) => plan.counts[kind] > 0) : [];
   const nothing = present.every((kind) => kind === "skip");
-  const held = plan ? hold(plan, { stopAt, total, expected }, text, say) : null;
+  const held = plan ? holdOf(plan, { stopAt, total, expected }, text, say) : null;
   const state =
     status !== "ready" ? status : !plan ? "planning" : nothing ? "empty" : held ? "over" : "ready";
   const summary = say.summary(
@@ -238,10 +208,10 @@ export const DryRun = forwardRef<HTMLElement, DryRunProps>(function DryRun(
   const items = plan?.items.filter((item) => shown === "all" || item.kind === shown) ?? [];
 
   const { announce, region } = useAnnounce({ delay: 100 });
-  const spoken = useRef(signature);
+  const spoken = useRef(kept.at);
   useEffect(() => {
-    if (spoken.current === signature) return;
-    spoken.current = signature;
+    if (spoken.current === kept.at) return;
+    spoken.current = kept.at;
     if (state === "planning") announce(say.planning);
     else if (state === "outdated") announce(say.outdated);
     else if (state === "error") announce(say.error);
@@ -257,12 +227,12 @@ export const DryRun = forwardRef<HTMLElement, DryRunProps>(function DryRun(
   function submit(event: FormEvent) {
     event.preventDefault();
     event.stopPropagation();
-    if (held && !writings(held.number, locale).includes(bare(kept.typed))) {
+    if (held && !isNumberTyped(kept.typed, held.number, text)) {
       setKept({ ...kept, wrong: true });
       input.current?.focus();
       return;
     }
-    run.run();
+    run.run(kept.at);
   }
 
   const failure = run.error ?? again.error ?? more.error;

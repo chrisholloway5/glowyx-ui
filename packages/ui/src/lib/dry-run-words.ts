@@ -1,6 +1,7 @@
 import type { DryRunLabels } from "../components/ui/dry-run.js";
 
 const verbs = { add: "adds", change: "changes", remove: "removes", skip: "leaves out" };
+const records = (count: string, value: number) => `${count} ${value === 1 ? "record" : "records"}`;
 const words = { add: "Add", change: "Change", remove: "Remove", skip: "Leave out" };
 /** The English words of Dry Run. */
 export const dryRunWords: DryRunLabels = {
@@ -20,10 +21,13 @@ export const dryRunWords: DryRunLabels = {
   planAgain: "Work it out again",
   more: "Show more",
   held: "More than expected",
-  overRemove: (count) => `Removes ${count} records, which is at or over the limit`,
-  overChange: (count, limit) => `Changes ${count} records, and ${limit} is the limit`,
+  overRemove: (count, limit, value) =>
+    `Removes ${records(count, value)}, and ${limit} is the limit`,
+  overChange: (count, limit, value) =>
+    `Changes ${records(count, value)}, and ${limit} is the limit`,
   overShare: (count, total) => `Touches ${count} of ${total} records`,
-  overExpected: (count, expected) => `Touches ${count} records, and ${expected} were expected`,
+  overExpected: (count, expected, value) =>
+    `Touches ${records(count, value)}, and ${expected} were expected`,
   type: (count) => `Type ${count} to go on`,
   missing: (count) => `Type ${count} in the field to go on`,
   ran: "Started",

@@ -115,6 +115,30 @@ describe("DryRun", () => {
     expect(screen.getByRole("textbox")).toHaveValue("");
   });
 
+  it("empties the guard for other records in the same number, not for more of the same", async () => {
+    const at = (...ids: string[]): DryRunPlan => ({
+      counts: { add: 0, change: 0, remove: 3, skip: 0 },
+      items: ids.map((id) => ({ id, kind: "remove", title: `Record ${id}` })),
+    });
+    const { rerender } = render(view({ plan: at("a"), stopAt: { remove: 1 } }));
+    await userEvent.type(screen.getByRole("textbox"), "3");
+    rerender(view({ plan: at("a", "b"), stopAt: { remove: 1 } }));
+    expect(screen.getByRole("textbox")).toHaveValue("3");
+    rerender(view({ plan: at("c"), stopAt: { remove: 1 } }));
+    expect(screen.getByRole("textbox")).toHaveValue("");
+  });
+
+  it("doesn't take the late answer of a run for one of the plan that came meanwhile", async () => {
+    let end = () => {};
+    const onRun = () => new Promise<void>((done) => (end = done));
+    const { rerender } = render(view({ onRun }));
+    fireEvent.click(screen.getByRole("button", { name: "Run it" }));
+    rerender(view({ onRun, plan: plan({ add: 5 }) }));
+    await act(async () => end());
+    expect(screen.queryByText("Started")).toBeNull();
+    expect(screen.getByRole("button", { name: "Run it" })).toBeEnabled();
+  });
+
   it("has no button when there is nothing to do", () => {
     render(view({ plan: plan({}, 0) }));
     expect(screen.getByText("Nothing to do: no record would change")).toBeInTheDocument();

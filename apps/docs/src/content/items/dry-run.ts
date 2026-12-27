@@ -95,22 +95,22 @@ const labelRows: PropDocs<DryRunLabels> = {
   more: { type: "string", default: "Show more", description: "Loads more records." },
   held: { type: "string", default: "More than expected", description: "Over the reason." },
   overRemove: {
-    type: "(count: string) => string",
-    default: "Removes 3 records, which is at or over the limit",
-    description: "Why it holds.",
+    type: "(count: string, limit: string, value: number) => string",
+    default: "Removes 3 records, and 3 is the limit",
+    description: "Why it holds. value is the count as a number.",
   },
   overChange: {
-    type: "(count: string, limit: string) => string",
+    type: "(count: string, limit: string, value: number) => string",
     default: "Changes 340 records, and 300 is the limit",
     description: "Why it holds.",
   },
   overShare: {
-    type: "(count: string, total: string) => string",
+    type: "(count: string, total: string, value: number) => string",
     default: "Touches 355 of 400 records",
     description: "Why it holds.",
   },
   overExpected: {
-    type: "(count: string, expected: string) => string",
+    type: "(count: string, expected: string, value: number) => string",
     default: "Touches 355 records, and 350 were expected",
     description: "Why it holds.",
   },
