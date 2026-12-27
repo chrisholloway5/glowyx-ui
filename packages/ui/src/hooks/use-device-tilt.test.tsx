@@ -74,11 +74,15 @@ function orientation(alpha: number | null, beta: number | null, gamma: number | 
   act(() => send("deviceorientation", { alpha, beta, gamma }));
 }
 
-function shake(z: number) {
+function push(z: number) {
   send("devicemotion", {
     acceleration: { x: 0, y: 0, z },
     accelerationIncludingGravity: null,
   });
+}
+/** There, back and there again. */
+function shake(z: number) {
+  for (const force of [z, -z, z]) push(force);
 }
 
 function setup(options: UseDeviceTiltOptions = {}) {
@@ -244,6 +248,19 @@ describe("useDeviceTilt", () => {
     expect(frames.size).toBe(0);
   });
 
+  it("asks nothing and hears nothing any more once the component is gone", async () => {
+    const ask = vi.fn(async () => "granted");
+    sensor(ask);
+    const onTilt = vi.fn();
+    const { now, unmount } = setup({ onTilt });
+    const { start } = now();
+    unmount();
+    expect(await start()).toBe(false);
+    expect(ask).not.toHaveBeenCalled();
+    orientation(1, 2, 3);
+    expect(onTilt).not.toHaveBeenCalled();
+  });
+
   it("changes nothing when it is asked to start twice", async () => {
     sensor();
     const { now } = setup();
@@ -302,7 +319,59 @@ describe("useDeviceTilt", () => {
     held(1, -14, 5);
     expect(onShake).not.toHaveBeenCalled();
     held(20, 20, 9);
+    held(-20, -20, 9);
+    held(20, 20, 9);
     expect(onShake).toHaveBeenCalledTimes(1);
+  });
+
+  it("takes a knock for no shake, nor one long push, nor a hand that swings slowly", () => {
+    const onShake = vi.fn();
+    listening({ onShake });
+    const later = (time: number) => act(() => void vi.advanceTimersByTime(time));
+    // Put down on a table.
+    push(40);
+    later(2000);
+    for (let i = 0; i < 10; i++) push(20);
+    later(2000);
+    for (const force of [20, -20, 20, -20]) {
+      push(force);
+      later(600);
+    }
+    expect(onShake).not.toHaveBeenCalled();
+    shake(20);
+    expect(onShake).toHaveBeenCalledTimes(1);
+  });
+
+  it("draws a component that doesn't read tilt for its status alone", () => {
+    const onTilt = vi.fn();
+    sensor();
+    let draws = 0;
+    const { result, rerender } = renderHook(
+      ({ reads }) => {
+        draws++;
+        const device = useDeviceTilt({ onTilt });
+        return { status: device.status, start: device.start, tilt: reads ? device.tilt : null };
+      },
+      { initialProps: { reads: false } },
+    );
+    act(() => void result.current.start());
+    orientation(0, 0, 0);
+    flushFrames();
+    expect(result.current.status).toBe("on");
+    const before = draws;
+    for (const front of [10, 20, 30]) {
+      orientation(0, front, 0);
+      flushFrames();
+    }
+    expect(onTilt).toHaveBeenCalledTimes(4);
+    expect(draws).toBe(before);
+
+    // Whoever begins to read it gets the newest, and is drawn from then on.
+    rerender({ reads: true });
+    expect(result.current.tilt).toEqual({ front: 30, side: 0, turn: 0 });
+    orientation(0, 40, 0);
+    flushFrames();
+    expect(result.current.tilt).toEqual({ front: 40, side: 0, turn: 0 });
   });
 
   it("speaks of the page, also when the phone is turned on its side", () => {

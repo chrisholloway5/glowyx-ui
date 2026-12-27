@@ -49,6 +49,9 @@ const onServer = () => IDLE;
 /** A computer without a sensor may say nothing at all, so this long is waited for the first word. */
 const PATIENCE = 1000;
 const BETWEEN_SHAKES = 1000;
+/** A shake goes there, back and there again within this time. One knock, such as on a table, is none. */
+const WAYS = 3;
+const SHAKE = 1000;
 const GRAVITY = 9.81;
 
 /** A tenth of a degree is enough, and a phone on a table draws nothing anew. Adding 0 turns -0 into 0. */
@@ -74,15 +77,20 @@ function tiltOf({ alpha, beta, gamma }: DeviceOrientationEvent): DeviceTilt | un
   };
 }
 
-const sizeOf = (force: DeviceMotionEventAcceleration | null) =>
-  typeof force?.x === "number" ? Math.hypot(force.x, force.y ?? 0, force.z ?? 0) : undefined;
+type Force = readonly [number, number, number];
 
-/** How hard the device is moved. One without a gyroscope can't take its weight off by itself. */
-function shakeOf({ acceleration, accelerationIncludingGravity }: DeviceMotionEvent): number {
-  return (
-    sizeOf(acceleration) ?? Math.abs((sizeOf(accelerationIncludingGravity) ?? GRAVITY) - GRAVITY)
-  );
+const forceOf = (force: DeviceMotionEventAcceleration | null): Force | undefined =>
+  typeof force?.x === "number" ? [force.x, force.y ?? 0, force.z ?? 0] : undefined;
+
+/** Which way the device is moved, and how hard. One without a gyroscope can't take its weight off by itself. */
+function moveOf({ acceleration, accelerationIncludingGravity }: DeviceMotionEvent) {
+  const own = forceOf(acceleration);
+  const force = own ?? forceOf(accelerationIncludingGravity);
+  if (!force) return undefined;
+  return { force, size: Math.abs(Math.hypot(...force) - (own ? 0 : GRAVITY)) };
 }
+
+const isOpposite = (a: Force, b: Force) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2] < 0;
 
 /** What an iPhone has beside the event: the question has to be asked in a press. */
 type Asks = { requestPermission?: () => Promise<string> };
@@ -95,6 +103,11 @@ function createTilt() {
   let frame = 0;
   let timer: ReturnType<typeof setTimeout> | undefined;
   let lastShake = Number.NEGATIVE_INFINITY;
+  /** The shake that has begun: since when, how many ways it went, and the last of them. */
+  let shake: { since: number; ways: number; force: Force } | undefined;
+  /** Whether the component reads `tilt`, and so has to be drawn for it. */
+  let isRead = false;
+  let isGone = false;
   let isHearing = false;
   let hearsShakes = false;
   let asked: { answer: Promise<boolean>; settle: (isOn: boolean) => void } | undefined;
@@ -113,14 +126,12 @@ function createTilt() {
 
   const show = () => {
     frame = 0;
+    if (now.status !== "on") return set("on", newest);
     const { tilt } = now;
-    if (
-      now.status !== "on" ||
-      newest?.front !== tilt?.front ||
-      newest?.side !== tilt?.side ||
-      newest?.turn !== tilt?.turn
-    )
-      set("on", newest);
+    if (newest?.front === tilt?.front && newest?.side === tilt?.side && newest?.turn === tilt?.turn)
+      return;
+    if (isRead) set("on", newest);
+    else now.tilt = newest;
   };
 
   const onOrientation = (event: DeviceOrientationEvent) => {
@@ -140,9 +151,15 @@ function createTilt() {
   };
 
   const onMotion = (event: DeviceMotionEvent) => {
-    if (event.timeStamp - lastShake < BETWEEN_SHAKES) return;
-    if (shakeOf(event) <= (options.shakeAt ?? 15)) return;
-    lastShake = event.timeStamp;
+    const at = event.timeStamp;
+    const move = moveOf(event);
+    if (!move || move.size <= (options.shakeAt ?? 15) || at - lastShake < BETWEEN_SHAKES) return;
+    const { force } = move;
+    if (!shake || at - shake.since > SHAKE) shake = { since: at, ways: 1, force };
+    else if (isOpposite(shake.force, force)) shake = { ...shake, ways: shake.ways + 1, force };
+    if (shake.ways < WAYS) return;
+    shake = undefined;
+    lastShake = at;
     options.onShake?.();
   };
 
@@ -173,6 +190,7 @@ function createTilt() {
   };
 
   const start = () => {
+    if (isGone) return Promise.resolve(false);
     if (isHearing && !asked) return Promise.resolve(true);
     if (asked) return asked.answer;
     const Sensor = window.DeviceOrientationEvent as Asks | undefined;
@@ -213,12 +231,24 @@ function createTilt() {
       };
     },
     read: () => now,
+    tilt() {
+      isRead = true;
+      return now.tilt;
+    },
     use(next: UseDeviceTiltOptions) {
       options = next;
       hearShakes();
     },
     start,
     stop: () => end("idle"),
+    /** Returns what ends it when the component goes. */
+    live() {
+      isGone = false;
+      return () => {
+        isGone = true;
+        end("idle");
+      };
+    },
   };
 }
 
@@ -228,10 +258,18 @@ function createTilt() {
  */
 export function useDeviceTilt(options: UseDeviceTiltOptions = {}): UseDeviceTiltReturn {
   const [device] = useState(createTilt);
-  const { status, tilt } = useStore(device.subscribe, () => device.read(), onServer);
+  const { status } = useStore(device.subscribe, () => device.read(), onServer);
 
   useInsertionEffect(() => device.use(options));
-  useEffect(() => device.stop, [device]);
+  useEffect(() => device.live(), [device]);
 
-  return { status, tilt, start: device.start, stop: device.stop };
+  return {
+    status,
+    // Only who reads it is drawn for it.
+    get tilt() {
+      return device.tilt();
+    },
+    start: device.start,
+    stop: device.stop,
+  };
 }
