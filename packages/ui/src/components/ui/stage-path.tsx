@@ -392,12 +392,16 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
   return usePart(
     "div",
     "stage-path",
-    cn("@container flex min-w-0 flex-col gap-2", small ? "text-xs" : "text-sm"),
+    cn("@container flex w-full min-w-0 flex-col gap-2", small ? "text-xs" : "text-sm"),
     {
       ...props,
       children: (
         <>
-          <ol aria-label={labels.stages} className="flex min-w-0 flex-wrap items-center gap-1">
+          <ol
+            data-slot="stage-path-list"
+            aria-label={labels.stages}
+            className="flex min-w-0 flex-wrap items-center gap-1"
+          >
             {stages.map((stage, at) => {
               const isHere = stage.id === shown && !ended;
               const passed = at < shownIndex || (ended !== undefined && at <= shownIndex);
@@ -410,14 +414,19 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
               const content = (
                 <>
                   {passed ? (
-                    <CheckIcon aria-hidden="true" className="size-3.5 shrink-0" />
+                    <CheckIcon
+                      data-slot="stage-path-icon"
+                      aria-hidden="true"
+                      className="size-3.5 shrink-0"
+                    />
                   ) : (
                     <CircleIcon
+                      data-slot="stage-path-icon"
                       aria-hidden="true"
                       className={cn("size-3 shrink-0", isHere && "fill-current")}
                     />
                   )}
-                  <span className="min-w-0">
+                  <span data-slot="stage-path-text" className="min-w-0">
                     <bdi>{stage.label}</bdi>
                   </span>
                 </>
@@ -435,12 +444,14 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
                 >
                   {at > 0 && (
                     <ChevronRightIcon
+                      data-slot="stage-path-icon"
                       aria-hidden="true"
                       className="size-3.5 shrink-0 text-muted-foreground rtl:-scale-x-100"
                     />
                   )}
                   {button ? (
                     <button
+                      data-slot="stage-path-button"
                       type="button"
                       className={cn(chip, ring, "hover:bg-muted", move.pending && "opacity-70")}
                       aria-label={labels.moveTo(stage.label)}
@@ -451,6 +462,7 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
                     </button>
                   ) : (
                     <span
+                      data-slot="stage-path-text"
                       ref={isHere ? here : undefined}
                       tabIndex={isHere ? -1 : undefined}
                       aria-current={isHere ? "step" : undefined}
@@ -458,7 +470,9 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
                       className={cn(chip, ring)}
                     >
                       {(passed || isHere) && (
-                        <span className="sr-only">{isHere ? labels.current : labels.passed}: </span>
+                        <span data-slot="stage-path-text" className="sr-only">
+                          {isHere ? labels.current : labels.passed}:{" "}
+                        </span>
                       )}
                       {content}
                     </span>
@@ -509,13 +523,18 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
               )}
             >
               {end?.kind === "lost" ? (
-                <XIcon aria-hidden="true" className="size-4 shrink-0" />
+                <XIcon data-slot="stage-path-icon" aria-hidden="true" className="size-4 shrink-0" />
               ) : (
-                <TrophyIcon aria-hidden="true" className="size-4 shrink-0" />
+                <TrophyIcon
+                  data-slot="stage-path-icon"
+                  aria-hidden="true"
+                  className="size-4 shrink-0"
+                />
               )}
               <span>{labels.ended(end?.label ?? ended.id)}</span>
               {endedAt !== undefined && (
                 <time
+                  data-slot="stage-path-time"
                   dateTime={new Date(endedAt).toISOString()}
                   className="font-normal text-muted-foreground"
                   suppressHydrationWarning
@@ -526,7 +545,7 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
                 </time>
               )}
               {ended.reason && (
-                <span className="font-normal">
+                <span data-slot="stage-path-text" className="font-normal">
                   <bdi>{ended.reason}</bdi>
                 </span>
               )}
@@ -543,7 +562,13 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
               )}
               suppressHydrationWarning
             >
-              {long && <TriangleAlertIcon aria-hidden="true" className="size-4 shrink-0" />}
+              {long && (
+                <TriangleAlertIcon
+                  data-slot="stage-path-icon"
+                  aria-hidden="true"
+                  className="size-4 shrink-0"
+                />
+              )}
               <span suppressHydrationWarning>
                 {long
                   ? labels.tooLong(days, numbers.format(days), numbers.format(usual))
@@ -569,25 +594,40 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
                 ring,
               )}
             >
-              <legend className="px-1 font-medium">{labels.before(nameOf(asking.to))}</legend>
-              <ul className="flex flex-col gap-1">
+              <legend data-slot="stage-path-legend" className="px-1 font-medium">
+                {labels.before(nameOf(asking.to))}
+              </legend>
+              <ul data-slot="stage-path-list" className="flex flex-col gap-1">
                 {needs.map((need) => {
                   const address = safeUrl(need.href)?.href;
                   return (
-                    <li key={need.id} className="flex min-h-6 flex-wrap items-center gap-2">
+                    <li
+                      data-slot="stage-path-item"
+                      key={need.id}
+                      className="flex min-h-6 flex-wrap items-center gap-2"
+                    >
                       {need.done ? (
-                        <CheckIcon aria-hidden="true" className="size-4 shrink-0" />
+                        <CheckIcon
+                          data-slot="stage-path-icon"
+                          aria-hidden="true"
+                          className="size-4 shrink-0"
+                        />
                       ) : (
-                        <CircleIcon aria-hidden="true" className="size-3 shrink-0" />
+                        <CircleIcon
+                          data-slot="stage-path-icon"
+                          aria-hidden="true"
+                          className="size-3 shrink-0"
+                        />
                       )}
-                      <span className="min-w-0 wrap-anywhere">
-                        <span className="sr-only">
+                      <span data-slot="stage-path-text" className="min-w-0 wrap-anywhere">
+                        <span data-slot="stage-path-text" className="sr-only">
                           {need.done ? labels.done : labels.missing}:{" "}
                         </span>
                         <bdi>{need.label}</bdi>
                       </span>
                       {address && !need.done && (
                         <a
+                          data-slot="stage-path-link"
                           href={address}
                           aria-label={labels.open(need.label)}
                           className={cn("underline underline-offset-4", ring)}
@@ -600,7 +640,7 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
                 })}
               </ul>
               {ready && <p>{labels.allDone}</p>}
-              <div className="flex flex-wrap gap-2">
+              <div data-slot="stage-path-line" className="flex flex-wrap gap-2">
                 <Button
                   size="sm"
                   // Kept in the Tab order, so that it is read with what is missing above it.
@@ -628,12 +668,23 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
                 ring,
               )}
             >
-              <legend className="px-1 font-medium">{labels.endAs(askingEnd.label)}</legend>
+              <legend data-slot="stage-path-legend" className="px-1 font-medium">
+                {labels.endAs(askingEnd.label)}
+              </legend>
               {askingEnd.kind === "lost" &&
                 (reasons ? (
-                  <div role="radiogroup" aria-label={labels.reason} className="flex flex-col">
+                  <div
+                    data-slot="stage-path-line"
+                    role="radiogroup"
+                    aria-label={labels.reason}
+                    className="flex flex-col"
+                  >
                     {reasons.map((reason) => (
-                      <label key={reason} className="flex min-h-6 items-center gap-2">
+                      <label
+                        data-slot="stage-path-choice"
+                        key={reason}
+                        className="flex min-h-6 items-center gap-2"
+                      >
                         <input
                           type="radio"
                           name={`${id}-reason`}
@@ -661,7 +712,7 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
                   />
                 ))}
               {lacking && <p>{labels.reasonNeeded}</p>}
-              <div className="flex flex-wrap gap-2">
+              <div data-slot="stage-path-line" className="flex flex-wrap gap-2">
                 <Button size="sm" onClick={(event) => event.detail < 2 && confirmEnd()}>
                   {labels.endAs(askingEnd.label)}
                 </Button>

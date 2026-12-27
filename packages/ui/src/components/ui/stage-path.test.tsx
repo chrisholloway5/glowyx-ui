@@ -284,6 +284,37 @@ describe("StagePath", () => {
     expect(screen.getByText("0 days in this stage")).toBeInTheDocument();
   });
 
+  it("starts again for another record: stage, question, end and what was said", async () => {
+    const props = { stages, ends, locale: "en-US" };
+    const view = render(<StagePath {...props} resetKey="a" />);
+    expect(current()).toHaveTextContent("New");
+    await userEvent.click(to("Signing"));
+    expect(screen.getByText("Move to Talks first", { selector: "p" })).toBeInTheDocument();
+    view.rerender(<StagePath {...props} resetKey="b" />);
+    expect(current()).toHaveTextContent("New");
+    expect(screen.queryByText("Move to Talks first", { selector: "p" })).toBeNull();
+    await userEvent.click(to("Talks"));
+    await userEvent.click(to("Offer"));
+    expect(screen.getByRole("group", { name: "Before Offer" })).toBeInTheDocument();
+    view.rerender(<StagePath {...props} resetKey="c" />);
+    expect(screen.queryByRole("group")).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: /Won/ }));
+    await userEvent.click(
+      within(screen.getByRole("group")).getByRole("button", { name: /Won|End/ }),
+    );
+    expect(screen.queryByRole("button", { name: /Move to/ })).toBeNull();
+    view.rerender(<StagePath {...props} resetKey="d" />);
+    expect(screen.getAllByRole("button", { name: /Move to/ })).toHaveLength(4);
+  });
+
+  it("writes one day too long in the singular", () => {
+    vi.useFakeTimers({ now: new Date("2026-05-02T12:00:00Z") });
+    onTestFinished(() => void vi.useRealTimers());
+    const one = [{ id: "a", label: "A", usualDays: 0 }];
+    render(path({ stages: one, value: "a", since: "2026-05-01T00:00:00Z" }));
+    expect(screen.getByText("1 day, usually 0")).toBeInTheDocument();
+  });
+
   it("shows the narrow form with all stages in a menu", async () => {
     const onMove = vi.fn();
     render(path({ onMove, value: "new" }));
