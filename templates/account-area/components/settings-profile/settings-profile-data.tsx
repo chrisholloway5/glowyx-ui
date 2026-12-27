@@ -6,12 +6,12 @@ export interface Profile {
   picture: string | null;
   name: string;
   /** What the app and its mails call them. */
-  nickname?: string;
+  nickname?: string | undefined;
   /** The last part of the address of their page. */
-  handle?: string;
-  job?: string;
-  about?: string;
-  links?: readonly string[];
+  handle?: string | undefined;
+  job?: string | undefined;
+  about?: string | undefined;
+  links?: readonly string[] | undefined;
 }
 
 export const text = {
