@@ -92,6 +92,25 @@ test("cuts no hours off, neither beside other cells nor in large letters", { tag
   }
 });
 
+test("keeps the hours off the edge of their cell in a font with wide letters", { tag }, async ({
+  page,
+}) => {
+  await open(page, 1280);
+  // As wide as the font that many a Linux has: a fifth wider than ours.
+  await page.addStyleTag({
+    content: 'body, body * { font-family: Verdana, "DejaVu Sans", sans-serif !important }',
+  });
+  for (const width of [320, 390, 640, 768, 1000, 1024, 1100, 1152, 1200, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await hoursOver(page), `${width}`).toBeLessThanOrEqual(-8);
+  }
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  for (const width of [360, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await hoursOver(page), `${width} at 200 %`).toBeLessThanOrEqual(-8);
+  }
+});
+
 test("breaks no word of a link where a phone has large letters", { tag }, async ({ page }) => {
   await open(page, 390);
   await page.addStyleTag({ content: "html { font-size: 200% }" });

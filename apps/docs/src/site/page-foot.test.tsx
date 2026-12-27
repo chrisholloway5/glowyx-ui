@@ -20,7 +20,7 @@ const GITHUB = "https://github.com/chrisholloway5/glowyx-ui";
 afterEach(() => vi.unstubAllEnvs());
 
 describe("the foot of a piece's page", () => {
-  it("leads to its Markdown, its source, the form for bugs and the changelog", () => {
+  it("leads to its Markdown, its source and the form for bugs", () => {
     vi.stubEnv("NEXT_PUBLIC_BASE_PATH", "/glowyx-ui");
     vi.stubEnv("NPM_VERSION", "0.2.0");
     vi.stubEnv("NPM_EXPORTS", ". ./dialog");
@@ -28,15 +28,14 @@ describe("the foot of a piece's page", () => {
       "This page as Markdown": "/glowyx-ui/docs/components/dialog/index.md",
       "Source on GitHub": `${GITHUB}/blob/main/packages/ui/src/components/ui/dialog.tsx`,
       "Report a problem": `${GITHUB}/issues/new?template=bug_report.yml&title=Dialog%3A%20`,
-      // A build of the site puts the slash at its end.
-      "On npm: 0.2.0": "/changelog",
     });
   });
 
   it("says when npm hasn't got the piece yet", () => {
     vi.stubEnv("NPM_VERSION", "0.2.0");
     vi.stubEnv("NPM_EXPORTS", ". ./dialog");
-    expect(Object.keys(linksOf("menu"))).toContain("Not on npm yet: newer than 0.2.0");
+    // A build of the site puts the slash at its end.
+    expect(linksOf("menu")).toMatchObject({ "Not on npm yet: newer than 0.2.0": "/changelog" });
     vi.stubEnv("NPM_VERSION", "0.0.0");
     expect(Object.keys(linksOf("menu"))).toContain("Not on npm yet");
   });

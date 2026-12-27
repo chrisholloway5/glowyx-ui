@@ -24,7 +24,8 @@ export function ChangelogPage() {
           <a href={withBasePath(FEED)} className="prose-link">
             the feed
           </a>{" "}
-          or <TextLink href={`${GITHUB_URL}/releases`}>the releases on GitHub</TextLink>.
+          or <TextLink href={`${GITHUB_URL}/releases`}>the releases on GitHub</TextLink>. The page
+          of a version leads to its code and its docs as they were then.
         </>
       }
       sections={releases().map(({ version, day, path, opening, parts }) => ({
