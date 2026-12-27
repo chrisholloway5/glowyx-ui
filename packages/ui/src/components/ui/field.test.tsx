@@ -48,6 +48,24 @@ describe("Field", () => {
     expect(input).toHaveAccessibleDescription(expect.stringContaining("Enter an email address."));
   });
 
+  it.each([undefined, null, false, ""])(
+    "shows what Form says beside a message that is %j",
+    (own) => {
+      render(
+        <Form errors={{ email: "This address is taken." }}>
+          <Field name="email" invalid={!!own}>
+            <FieldLabel>Email</FieldLabel>
+            <Input />
+            <FieldError>{own}</FieldError>
+          </Field>
+        </Form>,
+      );
+      expect(screen.getByRole("textbox", { name: "Email" })).toHaveAccessibleDescription(
+        "This address is taken.",
+      );
+    },
+  );
+
   it("an explicit match wins over the Field's invalid", () => {
     render(
       <Field invalid>
