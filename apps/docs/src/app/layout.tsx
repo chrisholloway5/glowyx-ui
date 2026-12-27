@@ -20,7 +20,7 @@ const archivo = localFont({
 
 /**
  * The pages draw it themselves. Named here, its code is in the root layout's file, which all of them
- * have. Every page also gets the code of not-found.tsx, which has a header too, and would bring it twice.
+ * have. Every page also gets not-found.tsx, which has a header too, and would bring the code twice.
  */
 void SiteHeader;
 
