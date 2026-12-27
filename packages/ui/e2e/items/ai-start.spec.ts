@@ -67,13 +67,15 @@ test("a limit counts down, holds questions back, and then lets them through", as
   await openPiece(page, show, {
     props: { trouble: { kind: "limit", title: "Too many questions", until } },
   });
-  await expect(page.getByText("Too many questions")).toBeVisible();
+  // Not by its words alone: they are read out from an element of their own as well.
+  const title = page.locator("[data-slot=chat-notice-title]", { hasText: "Too many questions" });
+  await expect(title).toBeVisible();
   await expect(page.getByText(/2 min left/)).toBeVisible();
   await box(page).fill("Is it?");
   await page.keyboard.press("Enter");
   await expect(box(page)).toHaveValue("Is it?");
   await page.clock.runFor(95_000);
-  await expect(page.getByText("Too many questions")).toBeHidden();
+  await expect(title).toBeHidden();
   await box(page).press("Enter");
   await page.clock.runFor(1000);
   await expect(page.getByRole("log")).toContainText("Is it?");
