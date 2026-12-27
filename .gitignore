@@ -1,6 +1,8 @@
 node_modules/
 dist/
 out/
+# What stands at another address (scripts/docs/other-addresses.ts)
+apps/docs/out-*/
 .next/
 coverage/
 *.tsbuildinfo
