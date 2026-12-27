@@ -30,6 +30,11 @@ export default function UseItemListLineItems() {
     announce(`${product} removed`);
   };
 
+  const move = (key: string, to: number, product: string) => {
+    lines.move(key, to);
+    announce(`${product} is number ${to + 1} of ${lines.items.length} now`);
+  };
+
   return (
     <div className="flex w-full max-w-md flex-col gap-3">
       <ol className="flex flex-col gap-2" aria-label="Order">
@@ -51,7 +56,7 @@ export default function UseItemListLineItems() {
               aria-label={`Move ${value.product} up`}
               disabled={at === 0}
               focusableWhenDisabled
-              onClick={() => lines.move(key, at - 1)}
+              onClick={() => move(key, at - 1, value.product)}
             >
               <ArrowUp aria-hidden="true" />
             </Button>
@@ -61,7 +66,7 @@ export default function UseItemListLineItems() {
               aria-label={`Move ${value.product} down`}
               disabled={at === lines.items.length - 1}
               focusableWhenDisabled
-              onClick={() => lines.move(key, at + 1)}
+              onClick={() => move(key, at + 1, value.product)}
             >
               <ArrowDown aria-hidden="true" />
             </Button>

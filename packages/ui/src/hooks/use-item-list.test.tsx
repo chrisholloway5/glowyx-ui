@@ -1,12 +1,21 @@
-import { act, renderHook } from "@testing-library/react";
-import { StrictMode } from "react";
-import { describe, expect, it } from "vitest";
-import { type UseItemListOptions, useItemList } from "./use-item-list.js";
+import { act, render, renderHook, screen } from "@testing-library/react";
+import { memo, StrictMode } from "react";
+import { describe, expect, it, vi } from "vitest";
+import { type UseItemListOptions, type UseItemListReturn, useItemList } from "./use-item-list.js";
 
 const list = <T,>(initial: readonly T[], options?: UseItemListOptions<T>) =>
   renderHook(() => useItemList(initial, options), { wrapper: StrictMode });
 
 const keys = (items: readonly { key: string }[]) => items.map((item) => item.key);
+
+const Topping = memo(function Topping({ has }: { has: (value: string) => boolean }) {
+  return <output>{has("Olives") ? "in" : "out"}</output>;
+});
+let toppings: UseItemListReturn<string>;
+function Pizza() {
+  toppings = useItemList(["Basil"]);
+  return <Topping has={toppings.has} />;
+}
 
 describe("useItemList", () => {
   it("adds up three calls of one event", () => {
@@ -58,6 +67,42 @@ describe("useItemList", () => {
     expect(result.current.values).toEqual(["b"]);
   });
 
+  it("gives a second value with the same id a key of its own", () => {
+    const twice = [
+      { id: "7", name: "Kim" },
+      { id: "7", name: "Kim again" },
+    ];
+    const { result } = list(twice, { getKey: (person) => person.id });
+    const [first, second] = keys(result.current.items);
+    expect(first).toBe("7");
+    expect(second).not.toBe("7");
+    // An entry keeps its key when its id changes, and the id is free for another one.
+    act(() => result.current.reset([{ id: "7", name: "Kim" }]));
+    act(() => result.current.update("7", { id: "8" }));
+    act(() => void result.current.add({ id: "7", name: "Ola" }));
+    expect(result.current.items.map(({ value }) => value.id)).toEqual(["8", "7"]);
+    expect(new Set(keys(result.current.items)).size).toBe(2);
+  });
+
+  it("asks for the first values once, and takes a new max", () => {
+    const first = vi.fn(() => ["a"]);
+    const { result, rerender } = renderHook(({ max }) => useItemList(first, { max }), {
+      initialProps: { max: 1 },
+    });
+    act(() => void result.current.add("b"));
+    expect(result.current.values).toEqual(["a"]);
+    rerender({ max: 2 });
+    act(() => void result.current.add("b"));
+    expect(result.current.values).toEqual(["a", "b"]);
+    expect(first).toHaveBeenCalledTimes(1);
+  });
+
+  it("tells a part that is drawn only for something new what is in the list now", () => {
+    render(<Pizza />);
+    act(() => toppings.toggle("Olives"));
+    expect(screen.getByRole("status").textContent).toBe("in");
+  });
+
   it("toggles and finds by the id", () => {
     const { result } = list([{ id: "7", name: "Kim" }], { getKey: (person) => person.id });
     expect(result.current.items[0]?.key).toBe("7");
@@ -103,16 +148,7 @@ describe("useItemList", () => {
     const { result } = list(["a"]);
     const before = result.current;
     act(() => void before.add("b"));
-    for (const name of [
-      "add",
-      "update",
-      "remove",
-      "move",
-      "toggle",
-      "has",
-      "clear",
-      "reset",
-    ] as const) {
+    for (const name of ["add", "update", "remove", "move", "toggle", "clear", "reset"] as const) {
       expect(result.current[name]).toBe(before[name]);
     }
   });

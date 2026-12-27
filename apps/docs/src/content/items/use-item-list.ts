@@ -56,7 +56,7 @@ export default {
     {
       id: "set",
       title: "As a set",
-      text: "`toggle` and `has` compare values as they are, or by `getKey`. With `getKey` no id is added twice.",
+      text: "`toggle` and `has` compare values as they are, or by `getKey`. With `getKey` no id is added twice. `has` answers for the list that is drawn, and is another function whenever the list changes, so a memoised part that gets it is drawn again.",
     },
     {
       id: "events",
@@ -66,7 +66,7 @@ export default {
     {
       id: "not",
       title: "What it doesn't do",
-      text: "Nothing is sent to a server, and there is no undo: for that there is `useUndo`.",
+      text: "Nothing is sent to a server: for rows that are saved there is `useRecords`. There is no undo either: for that there is `useUndo`.",
     },
   ],
   signature:
@@ -81,7 +81,7 @@ export default {
   },
   returns: {
     type: "UseItemListReturn<T>",
-    description: "The list and what changes it. The functions are the same in every draw.",
+    description: "The list and what changes it. All functions but has are the same in every draw.",
     rows: {
       items: { type: "readonly { key: string; value: T }[]", description: "The entries in order." },
       values: { type: "readonly T[]", description: "Their values alone." },
@@ -100,7 +100,10 @@ export default {
         description: "Moves an entry to a place counted from 0, at most to an end.",
       },
       toggle: { type: "(value: T) => void", description: "Removes the value, or adds it." },
-      has: { type: "(value: T) => boolean", description: "Whether the value is in the list." },
+      has: {
+        type: "(value: T) => boolean",
+        description: "Whether the value is in the list as it is drawn.",
+      },
       clear: { type: "() => void", description: "Empties the list." },
       reset: {
         type: "(values?: readonly T[]) => void",

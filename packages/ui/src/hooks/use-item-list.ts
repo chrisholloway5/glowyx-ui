@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 
 export interface UseItemListOptions<T> {
   /**
@@ -30,6 +30,7 @@ export interface UseItemListReturn<T> {
   move: (key: string, to: number) => void;
   /** Removes the value if it is there, else adds it. */
   toggle: (value: T) => void;
+  /** Whether the value is in the list of this draw. Another function whenever the list changes. */
   has: (value: T) => boolean;
   clear: () => void;
   /** Back to the first values with their keys, or to `values`. */
@@ -46,7 +47,8 @@ const isPlain = (value: unknown): value is object => {
 
 /**
  * A list or a set in state. Each entry has a key that stays, also a value without an id. A given array
- * is never changed, and several calls in one event add up. All functions stay the same in every draw.
+ * is never changed, and several calls in one event add up. All functions but `has` stay the same in
+ * every draw.
  */
 export function useItemList<T>(
   initial: readonly T[] | (() => readonly T[]),
@@ -107,11 +109,10 @@ export function useItemList<T>(
       set(next);
       return key;
     };
-    const has = (value: T) => now.current.some((entry) => same(entry.value, value));
 
     return {
+      same,
       add,
-      has,
       update(key: string, next: Partial<T> | ((old: T) => T)) {
         let changed = false;
         const after = now.current.map((entry) => {
@@ -141,8 +142,9 @@ export function useItemList<T>(
         set(after);
       },
       toggle(value: T) {
-        if (!has(value)) add(value);
-        else set(now.current.filter((entry) => !same(entry.value, value)));
+        const after = now.current.filter((entry) => !same(entry.value, value));
+        if (after.length === now.current.length) add(value);
+        else set(after);
       },
       clear() {
         if (now.current.length > 0) set([]);
@@ -153,8 +155,14 @@ export function useItemList<T>(
     };
   });
 
+  const { same, ...change } = actions;
   const values = useMemo(() => list.map((entry) => entry.value), [list]);
+  // Asked while drawing, so it answers for what is drawn, and tells a memoised part of a change.
+  const has = useCallback(
+    (value: T) => list.some((entry) => same(entry.value, value)),
+    [list, same],
+  );
   const full = list.length >= (options.max ?? Number.POSITIVE_INFINITY);
 
-  return { items: list, values, ...actions, full };
+  return { items: list, values, ...change, has, full };
 }
