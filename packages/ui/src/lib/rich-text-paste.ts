@@ -44,8 +44,6 @@ export function $selectPoint({ clientX, clientY }: DragEvent): void {
 
 /** Puts it in at the caret. `false` for a picture that may not come along, and nothing beside it. */
 export function $paste(html: string, text: string, options: ReadOptions): boolean {
-  // Firefox has none beside a divider that is alone.
-  if (!$getSelection()) $getRoot().selectEnd();
   $beginInside();
   const selection = $getSelection();
   if ($isRangeSelection(selection)) {
@@ -64,7 +62,7 @@ export function $paste(html: string, text: string, options: ReadOptions): boolea
       return true;
     }
   }
-  const nodes = html ? $readHtml(html, options) : [];
+  const nodes = $readHtml(html, options);
   const [only] = nodes;
   if (nodes.length === 1 && $isElementNode(only) && $isParagraphNode(only) && isInlineHtml(html)) {
     $insertNodes(only.getChildren());

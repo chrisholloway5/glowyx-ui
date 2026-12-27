@@ -26,8 +26,22 @@ describe("what is pasted", () => {
 
   it("is letters in code, also when only HTML comes", () => {
     const code = "<pre><code>dig(|)</code></pre>";
-    expect(pasted(code, "<b>1</b>", "1")).toBe("<pre><code>dig(1)</code></pre>");
+    expect(pasted(code, "<b>one</b>", "1")).toBe("<pre><code>dig(1)</code></pre>");
     expect(pasted(code, "<p>1,</p><p>2 &lt; 3</p>")).toContain("dig(1,\n2 &lt; 3)");
+  });
+
+  it("stays in the heading or the item when it is a few words", () => {
+    const bold = "<b>now</b>";
+    expect(pasted("<h2>|</h2>", bold)).toBe("<h2><strong>now</strong></h2>");
+    expect(pasted("<ul><li>a</li><li>|</li></ul>", bold)).toBe(
+      "<ul><li>a</li><li><strong>now</strong></li></ul>",
+    );
+    expect(pasted("<h2>|</h2>", "", "now")).toBe("<h2>now</h2>");
+    expect(pasted("<h2>|</h2>", "<p>now</p>")).toBe("<p>now</p>");
+  });
+
+  it("takes the place of what is selected", () => {
+    expect(pasted("<p>a |bench|</p>", "", "stool")).toBe("<p>a stool</p>");
   });
 
   it("keeps the words of a link, and links an address", () => {
@@ -39,6 +53,15 @@ describe("what is pasted", () => {
     expect(pasted("<p>|bench|</p>", link, "https://example.com/")).toBe(
       '<p><a href="https://example.com/">bench</a></p>',
     );
+  });
+
+  it("leaves an address as words where links aren't allowed", () => {
+    const allowed = new Set(["bold"] as const);
+    const out = after(
+      "<p>|</p>",
+      () => void $paste("", "https://example.com", { allowed, pictures: true }),
+    );
+    expect(out).toBe("<p>https://example.com</p>");
   });
 
   it("is refused when it is only a picture that may not come along", () => {

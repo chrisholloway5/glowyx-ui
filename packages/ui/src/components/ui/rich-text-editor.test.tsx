@@ -14,7 +14,7 @@ import {
 } from "lexical";
 import { StrictMode, useState } from "react";
 import { renderToString } from "react-dom/server";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Field, FieldError, FieldLabel } from "./field.js";
 import { Form } from "./form.js";
 import {
@@ -236,6 +236,46 @@ describe("pasting", () => {
     await selectAll();
     await paste({ "text/plain": "One\r\ntwo\r\n\r\nThree\r\n" });
     expect(last()).toBe("<p>One<br>two</p><p>Three</p>");
+  });
+});
+
+describe("a drop", () => {
+  const drop = (data: Record<string, string>) => {
+    const event = new Event("drop", { bubbles: true, cancelable: true });
+    const dataTransfer = { files: [], getData: (type: string) => data[type] ?? "" };
+    Object.assign(event, { clientX: 1, clientY: 1, dataTransfer });
+    return act(async () => void text().dispatchEvent(event));
+  };
+  /** Says which place is under the pointer: in the way of most browsers, or of Safari until version 26. */
+  const under = (find: () => Node | null | undefined, offset: number, isOld = false) => {
+    const range = document.createRange();
+    const node = find();
+    if (node) range.setStart(node, offset);
+    const at = node ? { offsetNode: node, offset } : null;
+    Object.assign(document, {
+      caretPositionFromPoint: isOld ? undefined : () => at,
+      caretRangeFromPoint: isOld ? () => node && range : undefined,
+    });
+  };
+  const words = { "text/html": "<b>now</b>", "text/plain": "now" };
+
+  afterEach(() => under(() => null, 0));
+
+  it.each([false, true])("lands where the pointer is (in an old Safari: %s)", async (isOld) => {
+    const { last } = draw({ defaultValue: "<p>Dig here</p><p>End</p>" });
+    under(() => screen.getByText("Dig here").firstChild, 4, isOld);
+    await drop(words);
+    expect(last()).toBe("<p>Dig <strong>now</strong>here</p><p>End</p>");
+  });
+
+  it("lands behind a divider, and at the end where there is no text", async () => {
+    const { last } = draw({ defaultValue: "<hr><p>One</p><p>End</p>" });
+    under(() => text().querySelector("hr"), 0);
+    await drop(words);
+    expect(last()).toBe("<hr><p><strong>now</strong>One</p><p>End</p>");
+    under(() => null, 0);
+    await drop(words);
+    expect(last()).toBe("<hr><p><strong>now</strong>One</p><p>End<strong>now</strong></p>");
   });
 });
 
