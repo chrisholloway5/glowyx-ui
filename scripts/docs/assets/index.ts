@@ -8,6 +8,7 @@ import { searchFiles } from "./search.ts";
 import { templateRows } from "./templates.ts";
 import { textFiles } from "./texts.ts";
 import { themeFiles } from "./themes.ts";
+import { wordFile } from "./words.ts";
 
 export const assetWriters = {
   code: codeFiles,
@@ -18,4 +19,5 @@ export const assetWriters = {
   fonts: fontFiles,
   texts: textFiles,
   changelog: changelogFeed,
+  words: wordFile,
 } as const satisfies Readonly<Record<string, AssetWriter>>;

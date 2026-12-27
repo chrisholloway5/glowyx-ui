@@ -16,6 +16,7 @@ import { themePages } from "./theme.ts";
 import { themeData } from "./theme-data.ts";
 import type { PageWriter } from "./types.ts";
 import { variablePages } from "./variables.ts";
+import { wordList } from "./words.ts";
 
 export const pageWriters = {
   drawn: drawnPages,
@@ -34,4 +35,5 @@ export const pageWriters = {
   guides: guidePages,
   changelog: changelogPages,
   pictures: pictureList,
+  words: wordList,
 } as const satisfies Readonly<Record<string, PageWriter>>;
