@@ -24,7 +24,10 @@ if (root)
         kinds={kinds}
         people={[{ id: "ana", name: "Ana Ruiz" }]}
         locale="en-US"
-        onSave={() => {}}
+        // Said in the title, for the spec.
+        onSave={(entry) => {
+          document.title = `Saved ${JSON.stringify(entry)}`;
+        }}
       />
     </Field>,
   );

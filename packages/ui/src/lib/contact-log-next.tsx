@@ -1,11 +1,16 @@
 import type { RefObject } from "react";
 import { Button } from "../components/ui/button.js";
-import { DateTextInput } from "../components/ui/date-text-input.js";
-import { Field, FieldLabel } from "../components/ui/field.js";
+import { DateTextInput, type DateTextInputProps } from "../components/ui/date-text-input.js";
+import { DurationField } from "../components/ui/duration-field.js";
+import { Field, FieldError, FieldLabel } from "../components/ui/field.js";
 import { Input } from "../components/ui/input.js";
-import { PeoplePicker, type PickerPerson } from "../components/ui/people-picker.js";
+import {
+  PeoplePicker,
+  type PeoplePickerProps,
+  type PickerPerson,
+} from "../components/ui/people-picker.js";
 import type { AsyncOptionsPage, AsyncOptionsRequest } from "../hooks/use-async-options.js";
-import type { TimeZoneId } from "./time-zone.js";
+import { type TimeZoneId, toInstant, toWallTime } from "./time-zone.js";
 
 export interface ContactNextStep {
   what: string;
@@ -15,7 +20,16 @@ export interface ContactNextStep {
   person?: string | undefined;
 }
 
-export interface ContactLogNextProps {
+/** What all the fields of a Contact Log are given. */
+interface SharedProps {
+  size: "sm" | "md" | "lg";
+  disabled: boolean;
+  locale: Intl.LocalesArgument;
+  timeZone: TimeZoneId;
+  dateLabels?: DateTextInputProps["labels"];
+}
+
+export interface ContactLogNextProps extends SharedProps {
   next: ContactNextStep;
   /** The outcome asks for it: it can't be taken away. */
   needed: boolean;
@@ -23,12 +37,11 @@ export interface ContactLogNextProps {
   lacking: boolean;
   labels: Record<"nextWhat" | "nextDay" | "nextPerson" | "removeNext", string>;
   people: readonly PickerPerson[];
+  /** Whose names are known. */
+  known: readonly PickerPerson[];
+  peopleLabels?: PeoplePickerProps["labels"];
   load: (request: AsyncOptionsRequest) => Promise<AsyncOptionsPage<PickerPerson>>;
   onPeople: (people: readonly PickerPerson[]) => void;
-  size: "sm" | "md" | "lg";
-  disabled: boolean;
-  locale: Intl.LocalesArgument;
-  timeZone: TimeZoneId;
   whatRef: RefObject<HTMLInputElement | null>;
   dayRef: RefObject<HTMLInputElement | null>;
   onChange: (next: ContactNextStep) => void;
@@ -42,12 +55,15 @@ export function ContactLogNext({
   lacking,
   labels,
   people,
+  known,
+  peopleLabels,
   load,
   onPeople,
   size,
   disabled,
   locale,
   timeZone,
+  dateLabels,
   whatRef,
   dayRef,
   onChange,
@@ -80,6 +96,7 @@ export function ContactLogNext({
           required={needed}
           locale={locale}
           timeZone={timeZone}
+          labels={dateLabels}
           disabled={disabled}
           invalid={lacking && !next.day}
           value={next.day || null}
@@ -91,7 +108,8 @@ export function ContactLogNext({
         <PeoplePicker
           load={load}
           recent={people}
-          knownPeople={people}
+          knownPeople={known}
+          labels={peopleLabels}
           size={size}
           disabled={disabled}
           value={next.person ?? null}
@@ -107,5 +125,66 @@ export function ContactLogNext({
         </Button>
       )}
     </fieldset>
+  );
+}
+
+export interface ContactLogWhenProps extends SharedProps {
+  /** In milliseconds. Nothing is the time of saving. */
+  at: number | undefined;
+  minutes: number | undefined;
+  labels: Record<"when" | "now" | "minutes", string>;
+  onChange: (patch: { at?: number | undefined; minutes?: number | undefined }) => void;
+}
+
+/** When the contact of a Contact Log was, and how long. */
+export function ContactLogWhen({
+  at,
+  minutes,
+  labels,
+  size,
+  disabled,
+  locale,
+  timeZone,
+  dateLabels,
+  onChange,
+}: ContactLogWhenProps) {
+  return (
+    <div data-slot="contact-log-line" className="flex flex-wrap gap-3">
+      <Field className="min-w-0 flex-auto" validationMode="onBlur">
+        <FieldLabel>{labels.when}</FieldLabel>
+        <DateTextInput
+          withTime
+          bias="past"
+          size={size}
+          placeholder={labels.now}
+          locale={locale}
+          timeZone={timeZone}
+          labels={dateLabels}
+          disabled={disabled}
+          value={at === undefined ? null : toWallTime(at, timeZone)}
+          onValueChange={(typed) =>
+            onChange({
+              at: typed
+                ? Date.parse(toInstant(typed.includes("T") ? typed : `${typed}T00:00`, timeZone))
+                : undefined,
+            })
+          }
+        />
+        <FieldError />
+      </Field>
+      <Field className="min-w-0 flex-auto" validationMode="onBlur">
+        <FieldLabel>{labels.minutes}</FieldLabel>
+        <DurationField
+          unit="minute"
+          units={["minute"]}
+          size={size}
+          locale={locale}
+          disabled={disabled}
+          value={minutes ?? null}
+          onValueChange={(length) => onChange({ minutes: length ?? undefined })}
+        />
+        <FieldError />
+      </Field>
+    </div>
   );
 }

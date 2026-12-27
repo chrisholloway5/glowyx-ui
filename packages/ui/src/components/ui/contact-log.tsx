@@ -10,6 +10,7 @@ import {
   useCallback,
   useEffect,
   useId,
+  useInsertionEffect,
   useRef,
   useState,
 } from "react";
@@ -17,16 +18,20 @@ import { useAnnounce } from "../../hooks/use-announce.js";
 import { useAsyncAction } from "../../hooks/use-async-action.js";
 import type { AsyncOptionsPage, AsyncOptionsRequest } from "../../hooks/use-async-options.js";
 import { useDateSettings } from "../../hooks/use-date-settings.js";
-import { useDraft } from "../../hooks/use-draft.js";
+import { clearDraft, useDraft } from "../../hooks/use-draft.js";
 import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
+import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { ContactLogKinds } from "../../lib/contact-log-kinds.js";
-import { ContactLogNext, type ContactNextStep } from "../../lib/contact-log-next.js";
-import { type TimeZoneId, toInstant, toWallTime } from "../../lib/time-zone.js";
+import {
+  ContactLogNext,
+  type ContactLogNextProps,
+  ContactLogWhen,
+  type ContactNextStep,
+} from "../../lib/contact-log-next.js";
+import type { TimeZoneId } from "../../lib/time-zone.js";
 import { Button } from "./button.js";
 import { ChoiceChip, ChoiceChips } from "./choice-chips.js";
-import { DateTextInput } from "./date-text-input.js";
-import { DurationField } from "./duration-field.js";
 import { Field, FieldLabel } from "./field.js";
 import { PeoplePicker, type PickerPerson } from "./people-picker.js";
 import { Textarea } from "./textarea.js";
@@ -136,6 +141,10 @@ export interface ContactLogOwnProps {
   timeZone?: TimeZoneId | undefined;
   /** The words. Default: English. */
   labels?: Partial<ContactLogLabels> | undefined;
+  /** The words of the lists of people. Default: English. */
+  peopleLabels?: ContactLogNextProps["peopleLabels"];
+  /** The words of the fields for a date. Default: English. */
+  dateLabels?: ContactLogNextProps["dateLabels"];
 }
 
 export type ContactLogProps = ContactLogOwnProps &
@@ -147,6 +156,14 @@ const clock = () => Date.now();
 const nobody: readonly PickerPerson[] = [];
 
 const blank = (kind: string): ContactLogValue => ({ kind, people: [], note: "" });
+
+/** What is written for one customer, for an answer that comes when another one may be open. */
+interface Sheet {
+  key: string | undefined;
+  text: string;
+  /** Since when it is open. 0 while it isn't. */
+  since: number;
+}
 
 /** Writes down a call, a visit or a mail: with whom, what came of it and what is next. */
 export const ContactLog = forwardRef<HTMLFormElement, ContactLogProps>(function ContactLog(
@@ -164,6 +181,8 @@ export const ContactLog = forwardRef<HTMLFormElement, ContactLogProps>(function 
     locale: ownLocale,
     timeZone: ownZone,
     labels: words,
+    peopleLabels,
+    dateLabels,
     className,
     onKeyDown,
     ...props
@@ -173,21 +192,31 @@ export const ContactLog = forwardRef<HTMLFormElement, ContactLogProps>(function 
   const labels = { ...english, ...words };
   const { locale, timeZone } = useDateSettings({ locale: ownLocale, timeZone: ownZone });
   const id = useId();
-  const first = kinds[0]?.id ?? "";
-  const [own, setOwn] = useState(() => defaultValue ?? blank(first));
+  const nothing = blank(kinds[0]?.id ?? "");
+  const start = defaultValue ?? nothing;
+  const [own, setOwn] = useState(start);
+  /** Whoever was chosen, for their names. */
+  const [met, setMet] = useState(nobody);
   const [nextOpen, setNextOpen] = useState(false);
   const [lacking, setLacking] = useState(false);
   const [restored, setRestored] = useState(false);
   const [refusal, setRefusal] = useState<string | null>(null);
-  // What was written for one customer isn't shown for the next.
-  const [key, setKey] = useState(draftKey);
-  if (key !== draftKey) {
-    setKey(draftKey);
-    setOwn(defaultValue ?? blank(first));
+  // How often it was emptied: the fields begin anew, with what is half typed in them.
+  const [round, setRound] = useState(0);
+  const begin = (value: ContactLogValue) => {
+    setOwn(value);
+    setMet(nobody);
     setNextOpen(false);
     setLacking(false);
     setRestored(false);
     setRefusal(null);
+    setRound(round + 1);
+  };
+  // What was written for one customer isn't shown for the next.
+  const [key, setKey] = useState(draftKey);
+  if (key !== draftKey) {
+    setKey(draftKey);
+    begin(start);
   }
   const current = value ?? own;
   const change = (patch: Partial<ContactLogValue>) => {
@@ -205,16 +234,29 @@ export const ContactLog = forwardRef<HTMLFormElement, ContactLogProps>(function 
   const showNext = needsNext || nextOpen || current.next !== undefined;
   const next = current.next ?? { what: "", day: "" };
 
-  const draft = useDraft<ContactLogValue>({ key: draftKey, values: current });
-  const { found, restore } = draft;
+  const text = JSON.stringify(current);
+  const sheet = useRef<Sheet>({ key: draftKey, text, since: 0 });
+  useInsertionEffect(() => {
+    if (sheet.current.key !== draftKey) sheet.current = { key: draftKey, text, since: 0 };
+    sheet.current.text = text;
+  });
+
+  // An empty form is no draft, whatever it began with.
+  const { found, restore } = useDraft({
+    key: draftKey,
+    values:
+      text === JSON.stringify(nothing) ? { entry: start, met: nobody } : { entry: current, met },
+  });
   const bring = useCallback(() => {
     const back = restore();
-    setOwn(back);
+    setOwn(back.entry);
+    setMet(back.met);
     setRestored(true);
-    onValueChange?.(back);
+    onValueChange?.(back.entry);
   }, [restore, onValueChange]);
   useEffect(() => {
-    if (found) bring();
+    // Not what another tab writes meanwhile: it would take the place of what is written here.
+    if (found && found.savedAt <= sheet.current.since) bring();
   }, [found, bring]);
 
   const form = useRef<HTMLFormElement>(null);
@@ -225,11 +267,8 @@ export const ContactLog = forwardRef<HTMLFormElement, ContactLogProps>(function 
   // Every draw: a kind, the next step or the offer to discard may have gone.
   useFocusHandover(form, {}, () => form.current?.querySelector<HTMLElement>("input:checked"));
 
-  // The names of whoever was chosen, for what is said.
-  const names = useRef(new Map<string, string>());
-  const known = (all: readonly PickerPerson[]) => {
-    for (const person of all) names.current.set(person.id, person.name);
-  };
+  const known = [...people, ...met];
+  const meet = (more: readonly PickerPerson[]) => setMet((all) => [...all, ...more]);
 
   const search =
     load ??
@@ -239,36 +278,31 @@ export const ContactLog = forwardRef<HTMLFormElement, ContactLogProps>(function 
       ),
     }));
 
-  // What is here now, for when the answer comes.
-  const latest = useRef({ text: "", key: draftKey });
-  latest.current = { text: JSON.stringify(current), key: draftKey };
+  const empty = useStableCallback(() => {
+    begin(nothing);
+    onValueChange?.(nothing);
+    const active = document.activeElement;
+    // Not away from where somebody has gone meanwhile.
+    if (!active || active === document.body || form.current?.contains(active)) {
+      firstKind.current?.focus();
+    }
+  });
 
   const save = useAsyncAction(
-    // eslint-disable-next-line -- the rest is only handed on to onSuccess and onError
-    async (_context, entry: ContactEntry, _sent: string, _of: string | undefined, _said: string) =>
-      onSave(entry),
+    async (_context, entry: ContactEntry, mine: Sheet, sent: string, said: string) => {
+      await onSave(entry);
+      const now = sheet.current;
+      // Still open, or open again. Another customer's form has nothing to do with it.
+      const isOpen = now.since > 0 && now.key === mine.key;
+      // What was written while it was on its way stays.
+      const isSame = (isOpen ? now : mine).text === sent;
+      if (isSame && mine.key) clearDraft(mine.key);
+      if (!isOpen) return;
+      announce(said);
+      if (isSame) empty();
+    },
     {
-      failedMessage: labels.failed,
-      onSuccess: (_, _entry, sent, of, said) => {
-        // Another customer's form is nothing to do with it.
-        if (latest.current.key !== of) return;
-        announce(said);
-        // What was typed while it was on its way stays.
-        if (latest.current.text !== sent) return;
-        draft.clear();
-        const empty = blank(first);
-        setOwn(empty);
-        setNextOpen(false);
-        setRestored(false);
-        onValueChange?.(empty);
-        const active = document.activeElement;
-        // Not away from where somebody has gone meanwhile.
-        if (!active || active === document.body || form.current?.contains(active)) {
-          firstKind.current?.focus();
-        }
-      },
-      onError: (error, _entry, _sent, of) => {
-        if (latest.current.key !== of) return;
+      onError: (error) => {
         const message =
           (error instanceof Error ? error.message : String(error ?? "")) || labels.failed;
         setRefusal(message);
@@ -278,7 +312,14 @@ export const ContactLog = forwardRef<HTMLFormElement, ContactLogProps>(function 
   );
   const cancel = save.cancel;
   // biome-ignore lint/correctness/useExhaustiveDependencies: it ends what was sent for this key
-  useEffect(() => cancel, [cancel, draftKey]);
+  useEffect(() => {
+    const mine = sheet.current;
+    mine.since = Date.now();
+    return () => {
+      mine.since = 0;
+      cancel();
+    };
+  }, [cancel, draftKey]);
 
   const send = () => {
     if (disabled || save.pending || !kind) return;
@@ -289,24 +330,30 @@ export const ContactLog = forwardRef<HTMLFormElement, ContactLogProps>(function 
       (step?.what.trim() ? dayField : whatField).current?.focus();
       return;
     }
-    const chosen = current.people;
+    // A time that can't be read isn't the time of now. The field says so itself.
+    const wrong = form.current?.querySelector<HTMLElement>("input:invalid");
+    if (wrong) {
+      wrong.focus();
+      return;
+    }
     const entry: ContactEntry = {
       kind: kind.id,
-      people: chosen,
+      people: current.people,
       at: current.at ?? clock(),
       note: current.note.trim(),
       ...(current.minutes !== undefined && { minutes: current.minutes }),
       ...(outcome && { outcome: outcome.id }),
       ...(showNext && step && { next: { ...step, what: step.what.trim(), person: step.person } }),
     };
-    known(people);
-    const named = chosen.map((one) => names.current.get(one)).filter((one) => one !== undefined);
+    const named = current.people
+      .map((one) => known.find((person) => person.id === one)?.name)
+      .filter((one) => one !== undefined);
     const list = named.length
       ? new Intl.ListFormat(locale, { type: "conjunction" }).format(named)
       : undefined;
     setRefusal(null);
     setLacking(false);
-    void save.run(entry, latest.current.text, draftKey, labels.saved(kind.label, list));
+    void save.run(entry, sheet.current, text, labels.saved(kind.label, list));
   };
 
   const keys = (event: KeyboardEvent<HTMLFormElement>) => {
@@ -319,8 +366,8 @@ export const ContactLog = forwardRef<HTMLFormElement, ContactLogProps>(function 
     send();
   };
 
-  const wall = current.at === undefined ? null : toWallTime(current.at, timeZone);
   const shortcutId = `${id}-shortcut`;
+  const shared = { size, disabled, locale, timeZone, dateLabels };
 
   return (
     <form
@@ -338,6 +385,7 @@ export const ContactLog = forwardRef<HTMLFormElement, ContactLogProps>(function 
       }}
     >
       <fieldset
+        key={round}
         data-slot="contact-log-group"
         disabled={disabled}
         className="flex min-w-0 flex-col gap-3"
@@ -357,12 +405,13 @@ export const ContactLog = forwardRef<HTMLFormElement, ContactLogProps>(function 
             multiple
             load={search}
             recent={people}
-            knownPeople={people}
+            knownPeople={known}
+            labels={peopleLabels}
             value={current.people}
             size={size}
             disabled={disabled}
             onValueChange={(chosen, details) => {
-              known(details.people);
+              meet(details.people);
               change({ people: chosen });
             }}
           />
@@ -401,41 +450,13 @@ export const ContactLog = forwardRef<HTMLFormElement, ContactLogProps>(function 
           />
         </Field>
 
-        <div data-slot="contact-log-line" className="flex flex-wrap gap-3">
-          <Field className="min-w-0 flex-auto">
-            <FieldLabel>{labels.when}</FieldLabel>
-            <DateTextInput
-              withTime
-              size={size}
-              placeholder={labels.now}
-              locale={locale}
-              timeZone={timeZone}
-              disabled={disabled}
-              value={wall}
-              onValueChange={(typed) =>
-                change({
-                  at: typed
-                    ? Date.parse(
-                        toInstant(typed.includes("T") ? typed : `${typed}T00:00`, timeZone),
-                      )
-                    : undefined,
-                })
-              }
-            />
-          </Field>
-          <Field className="min-w-0 flex-auto">
-            <FieldLabel>{labels.minutes}</FieldLabel>
-            <DurationField
-              unit="minute"
-              units={["minute"]}
-              size={size}
-              locale={locale}
-              disabled={disabled}
-              value={current.minutes ?? null}
-              onValueChange={(minutes) => change({ minutes: minutes ?? undefined })}
-            />
-          </Field>
-        </div>
+        <ContactLogWhen
+          at={current.at}
+          minutes={current.minutes}
+          labels={labels}
+          {...shared}
+          onChange={change}
+        />
 
         {showNext ? (
           <ContactLogNext
@@ -444,12 +465,11 @@ export const ContactLog = forwardRef<HTMLFormElement, ContactLogProps>(function 
             lacking={lacking}
             labels={labels}
             people={people}
+            known={known}
             load={search}
-            onPeople={known}
-            size={size}
-            disabled={disabled}
-            locale={locale}
-            timeZone={timeZone}
+            peopleLabels={peopleLabels}
+            onPeople={meet}
+            {...shared}
             whatRef={whatField}
             dayRef={dayField}
             onChange={(step) => change({ next: step })}
@@ -490,13 +510,8 @@ export const ContactLog = forwardRef<HTMLFormElement, ContactLogProps>(function 
               variant="link"
               size="sm"
               onClick={() => {
-                draft.clear();
-                const empty = blank(first);
-                setOwn(empty);
-                setRestored(false);
-                setNextOpen(false);
-                onValueChange?.(empty);
-                firstKind.current?.focus();
+                if (draftKey) clearDraft(draftKey);
+                empty();
               }}
             >
               {labels.discard}

@@ -40,6 +40,14 @@ const ownProps: PropDocs<ContactLogOwnProps> = {
   },
   timeZone: { type: "string", description: "The zone the time is typed in." },
   labels: { type: "Partial<ContactLogLabels>", description: "The words." },
+  peopleLabels: {
+    type: "Partial<PeoplePickerLabels>",
+    description: "The words of the lists of people.",
+  },
+  dateLabels: {
+    type: "Partial<DateTextInputLabels>",
+    description: "The words of the fields for a date.",
+  },
 };
 
 export default {
@@ -68,18 +76,21 @@ export default {
     {
       id: "time",
       title: "When",
-      text: "Left empty, the time is that of saving. A time that was typed is read in `timeZone`.",
+      text: "Left empty, the time is that of saving. A time that was typed is read in `timeZone`, and a day without a year is the last one that was. What can't be read is said at the field, and nothing is saved.",
     },
     {
       id: "draft",
       title: "Drafts are on this device",
-      text: "A draft holds names and notes about a customer. Give each customer a `draftKey` of their own, and clear drafts with `clearDraft` when somebody signs out.",
+      text: "A draft holds names and notes about a customer. It comes back when the form is opened, also after another customer was, and goes once it is saved. Give each customer a `draftKey` of their own, and clear drafts with `clearDraft` when somebody signs out.",
     },
   ],
   props: [{ component: "ContactLog", rows: ownProps }],
   variants: { axes: { size: ["sm", "md", "lg"] } },
   keyboard: [
-    { keys: "Ctrl or Cmd + Enter", action: "Saves, from any field." },
+    {
+      keys: "Ctrl or Cmd + Enter",
+      action: "Saves. In a date that is being typed, takes the date first.",
+    },
     { keys: "Enter in the note", action: "A new line." },
     { keys: "Arrow keys", action: "Changes the kind." },
   ],

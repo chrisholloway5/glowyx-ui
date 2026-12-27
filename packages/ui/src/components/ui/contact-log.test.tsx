@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef, type Ref } from "react";
+import { createRef, type ReactNode, type Ref, StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -368,5 +368,227 @@ describe("ContactLog", () => {
     await userEvent.click(screen.getByRole("checkbox", { name: "Call back" }));
     await expectNoA11yViolations(document.body);
     expect(within(screen.getByRole("form")).getByRole("group", { name: "Kind" })).toBeVisible();
+  });
+});
+
+describe("ContactLog, while something else happens", () => {
+  const back = () => screen.queryByText("What you had written is back.");
+  const strict = (node: ReactNode) => <StrictMode>{node}</StrictMode>;
+
+  it("forgets the draft of a customer who was left before the answer came", async () => {
+    const answer = later();
+    const onSave = () => answer.promise;
+    const view = render(strict(log({ onSave, draftKey: "a" })));
+    await userEvent.type(note(), "for A");
+    await userEvent.click(save());
+    view.rerender(strict(log({ onSave, draftKey: "b" })));
+    await userEvent.type(note(), "for B");
+    await act(async () => answer.yes());
+    expect(note()).toHaveValue("for B");
+    view.rerender(strict(log({ draftKey: "a" })));
+    expect(back()).toBeNull();
+    expect(note()).toHaveValue("");
+    view.rerender(strict(log({ draftKey: "b" })));
+    expect(note()).toHaveValue("for B");
+  });
+
+  it("forgets it too when each customer has a form of their own", async () => {
+    const answer = later();
+    const changed = vi.fn();
+    const form = (key: string) => (
+      <div key={key}>
+        {log({ onSave: () => answer.promise, draftKey: key, onValueChange: changed })}
+      </div>
+    );
+    const view = render(form("a"));
+    await userEvent.type(note(), "for A");
+    await userEvent.click(save());
+    view.rerender(form("b"));
+    changed.mockClear();
+    await act(async () => answer.yes());
+    // The app may hold what is written for B by now.
+    expect(changed).not.toHaveBeenCalled();
+    view.rerender(form("a"));
+    expect(note()).toHaveValue("");
+    expect(back()).toBeNull();
+  });
+
+  it("keeps the draft of a customer who was left when it is refused", async () => {
+    const answer = later();
+    const view = render(log({ onSave: () => answer.promise, draftKey: "a" }));
+    await userEvent.type(note(), "for A");
+    await userEvent.click(save());
+    view.rerender(log({ draftKey: "b" }));
+    await act(async () => answer.no(new Error("Away.")));
+    expect(screen.queryByText("Away.")).toBeNull();
+    view.rerender(log({ draftKey: "a" }));
+    expect(note()).toHaveValue("for A");
+  });
+
+  it("empties a form that is open again when its answer comes", async () => {
+    const answer = later();
+    const onSave = () => answer.promise;
+    const view = render(log({ onSave, draftKey: "a" }));
+    await userEvent.type(note(), "for A");
+    await userEvent.click(save());
+    view.rerender(log({ onSave, draftKey: "b" }));
+    view.rerender(log({ onSave, draftKey: "a" }));
+    expect(note()).toHaveValue("for A");
+    await act(async () => answer.yes());
+    expect(note()).toHaveValue("");
+    expect(back()).toBeNull();
+  });
+
+  it("keeps words that were added before the customer was left", async () => {
+    const answer = later();
+    const onSave = () => answer.promise;
+    const view = render(log({ onSave, draftKey: "a" }));
+    await userEvent.type(note(), "first");
+    await userEvent.click(save());
+    await userEvent.type(note(), " and more");
+    view.rerender(log({ onSave, draftKey: "b" }));
+    await act(async () => answer.yes());
+    view.rerender(log({ onSave, draftKey: "a" }));
+    expect(note()).toHaveValue("first and more");
+  });
+
+  it("doesn't put the words of another tab over what is being written", async () => {
+    render(log({ draftKey: "a" }));
+    await userEvent.type(note(), "mine");
+    const text = JSON.stringify({
+      value: { entry: { kind: "call", people: [], note: "theirs" }, kind: "call", note: "theirs" },
+      version: 1,
+      at: Date.now() + 50,
+    });
+    act(() => {
+      localStorage.setItem("glowyx-draft-a", text);
+      window.dispatchEvent(
+        new StorageEvent("storage", {
+          key: "glowyx-draft-a",
+          newValue: text,
+          storageArea: localStorage,
+        }),
+      );
+    });
+    expect(note()).toHaveValue("mine");
+  });
+
+  it("keeps no empty draft after saving a form that began with something", async () => {
+    const start = { kind: "visit", people: ["ana"], note: "" };
+    const view = render(log({ draftKey: "a", defaultValue: start }));
+    await userEvent.type(note(), "done");
+    await userEvent.click(save());
+    await waitFor(() => expect(note()).toHaveValue(""));
+    view.unmount();
+    expect(localStorage).toHaveLength(0);
+    render(log({ draftKey: "a", defaultValue: start }));
+    expect(back()).toBeNull();
+    expect(radio("Visit")).toBeChecked();
+  });
+
+  it("brings back an outcome that was taken off as taken off", async () => {
+    const start = { kind: "call", people: [], outcome: "reached", note: "" };
+    const view = render(log({ draftKey: "a", defaultValue: start }));
+    await userEvent.click(screen.getByRole("checkbox", { name: "Reached" }));
+    await userEvent.type(note(), "x");
+    view.unmount();
+    render(log({ draftKey: "a", defaultValue: start }));
+    expect(back()).toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: "Reached" })).not.toBeChecked();
+  });
+
+  it("doesn't save the time of now for a time it can't read", async () => {
+    const onSave = vi.fn();
+    render(log({ onSave }));
+    const when = screen.getByRole("combobox", { name: "When" });
+    await userEvent.type(when, "sometime early");
+    await userEvent.tab();
+    expect(await screen.findByText(/^Enter a date, such as/)).toBeInTheDocument();
+    await userEvent.click(save());
+    expect(onSave).not.toHaveBeenCalled();
+    expect(when).toHaveFocus();
+    await userEvent.clear(when);
+    await userEvent.click(save());
+    expect(onSave).toHaveBeenCalledTimes(1);
+  });
+
+  it("reads a day without a year as one that has been", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true, now: new Date("2026-05-10T12:00:00Z") });
+    onTestFinished(() => void vi.useRealTimers());
+    const onSave = vi.fn();
+    render(log({ onSave }));
+    await userEvent.type(
+      screen.getByRole("combobox", { name: "When" }),
+      "December 24 at 15:00{Enter}",
+    );
+    await userEvent.click(save());
+    expect(onSave).toHaveBeenCalledWith(
+      expect.objectContaining({ at: Date.parse("2025-12-24T14:00:00Z") }),
+    );
+  });
+
+  it("knows the name of somebody it found after the draft came back", async () => {
+    const load = async () => ({ items: [{ id: "x7", name: "Cleo Vane" }] });
+    const view = render(log({ load, draftKey: "a" }));
+    await userEvent.click(screen.getByRole("combobox", { name: "With" }));
+    await userEvent.keyboard("cl");
+    await userEvent.click(await screen.findByRole("option", { name: /Cleo Vane/ }));
+    view.unmount();
+    render(log({ load, draftKey: "a" }));
+    expect(back()).toBeInTheDocument();
+    expect(screen.getByText("Cleo Vane")).toBeInTheDocument();
+    await userEvent.click(save());
+    await waitFor(() => expect(said()).toContain("Call with Cleo Vane saved"));
+  });
+
+  it("takes the minutes with Ctrl+Enter from their own field", async () => {
+    const onSave = vi.fn();
+    render(log({ onSave }));
+    await userEvent.type(
+      screen.getByRole("spinbutton", { name: "minutes" }),
+      "12{Control>}{Enter}{/Control}",
+    );
+    expect(onSave).toHaveBeenCalledWith(expect.objectContaining({ minutes: 12 }));
+  });
+
+  it("leaves nothing half typed for the next customer, or after saving", async () => {
+    const view = render(log({ draftKey: "a" }));
+    const when = () => screen.getByRole("combobox", { name: "When" });
+    const who = () => screen.getByRole("combobox", { name: "With" });
+    await userEvent.type(who(), "An");
+    await userEvent.keyboard("{Escape}");
+    await userEvent.type(when(), "rubbish");
+    view.rerender(log({ draftKey: "b" }));
+    expect(when()).toHaveValue("");
+    expect(who()).toHaveValue("");
+    expect(radio("Call")).toHaveFocus();
+  });
+
+  it("lets every word be changed", async () => {
+    render(
+      log({
+        kinds: [{ id: "call", label: "Anruf" }],
+        locale: "de-DE",
+        labels: {
+          form: "Kontakt",
+          kind: "Art",
+          people: "Mit",
+          outcome: "Ergebnis",
+          note: "Notiz",
+          when: "Wann",
+          now: "Jetzt",
+          minutes: "Minuten",
+          addNext: "Weiter",
+          save: "Sichern",
+          shortcut: "Strg+Eingabe sichert.",
+        },
+        peopleLabels: { lately: "Zuletzt", everyone: "Alle" },
+        dateLabels: { example: (date, day) => `Etwa ${date} oder ${day}` },
+      }),
+    );
+    expect(screen.getByText(/^Etwa 24/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("combobox", { name: "Mit" }));
+    expect(await screen.findByText("Zuletzt")).toBeInTheDocument();
+    expect(screen.queryByText("Chosen lately")).toBeNull();
   });
 });
