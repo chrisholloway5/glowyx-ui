@@ -7,16 +7,20 @@ const textOf = (value: FormDataEntryValue) => {
   return value.name || value.size ? `${value.name}/${value.size}/${value.lastModified}` : "";
 };
 
-/** What `form` would send now. A field without a name, or out of use, isn't in it. */
-export function takeFormSnapshot(form: HTMLFormElement): FormSnapshot {
+/** What was sent, to be compared with what stands in the form now. */
+export function snapshotOf(data: FormData): FormSnapshot {
   const values = new Map<string, string[]>();
-  for (const [name, value] of new FormData(form)) {
+  for (const [name, value] of data) {
     const list = values.get(name);
     if (list) list.push(textOf(value));
     else values.set(name, [textOf(value)]);
   }
   return values;
 }
+
+/** What `form` would send now. A field without a name, or out of use, isn't in it. */
+export const takeFormSnapshot = (form: HTMLFormElement): FormSnapshot =>
+  snapshotOf(new FormData(form));
 
 /** The names whose values differ, in the order of the form. A box that lost its tick is one of them. */
 export function changedNames(before: FormSnapshot, now: FormSnapshot): string[] {
