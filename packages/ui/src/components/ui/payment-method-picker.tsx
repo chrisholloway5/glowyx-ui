@@ -521,6 +521,8 @@ export const PaymentMethod = forwardRef<HTMLElement, PaymentMethodProps>(functio
           {detail && (
             <div
               data-slot="payment-method-detail"
+              // Such as the month in which a card runs out, which a server may write in other words.
+              suppressHydrationWarning
               className="wrap-break-word text-muted-foreground tabular-nums"
             >
               {detail}

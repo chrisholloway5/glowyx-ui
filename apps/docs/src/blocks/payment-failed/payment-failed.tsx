@@ -401,7 +401,11 @@ function Course({ bill, level, labels, day }: CourseProps) {
         labels={labels.steps}
         items={steps
           .sort((one, other) => one.date.localeCompare(other.date))
-          .map(({ date, ...step }) => ({ ...step, dateTime: date, time: day(date) }))}
+          .map(({ date, ...step }) => ({
+            ...step,
+            dateTime: date,
+            time: <span suppressHydrationWarning>{day(date)}</span>,
+          }))}
       />
     </div>
   );
