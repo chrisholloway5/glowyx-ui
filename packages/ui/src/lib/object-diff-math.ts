@@ -11,9 +11,9 @@ export interface ObjectDiffEntry {
   /** `"same"` only when asked for. */
   kind: ObjectDiffKind | "same";
   /** The old value; for `"moved"` its old place, from 0. */
-  before?: unknown;
+  before?: unknown | undefined;
   /** The new value; for `"moved"` its new place, from 0. */
-  after?: unknown;
+  after?: unknown | undefined;
 }
 
 export interface ObjectDiffOptions {

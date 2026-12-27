@@ -12,7 +12,6 @@ import {
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useDateSettings } from "../../hooks/use-date-settings.js";
 import { useFocusHandover } from "../../hooks/use-focus-handover.js";
-import { useHydrated } from "../../hooks/use-hydrated.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { Entry, Note, Sent } from "../../lib/certificate-field-parts.js";
@@ -215,7 +214,9 @@ export const CertificateField = forwardRef<HTMLDivElement, CertificateFieldProps
     const root = useRef<HTMLDivElement>(null);
     const ref = useMergedRefs(root, forwardedRef);
     const reader = useReader();
-    const hydrated = useHydrated();
+    /** The reader's clock, read once the page is there. */
+    const [clock, setClock] = useState<number>();
+    useEffect(() => setClock(Date.now()), []);
     const { announce, region } = useAnnounce({ delay: 100 });
     const [own, setOwn] = useState<CertificateFieldValue>(defaultValue ?? {});
     const value = valueProp ?? own;
@@ -386,8 +387,7 @@ export const CertificateField = forwardRef<HTMLDivElement, CertificateFieldProps
       );
     };
 
-    const time =
-      nowProp !== undefined || now !== undefined ? now : hydrated ? Date.now() : undefined;
+    const time = now ?? clock;
     let state: string | undefined;
     if (facts && time !== undefined) {
       const at = epochOf(time);

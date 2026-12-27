@@ -1,5 +1,3 @@
-"use client";
-
 import { Field as BaseField } from "@base-ui/react/field";
 import { cn } from "cn";
 import { CircleAlertIcon, CircleCheckIcon, CircleHelpIcon, UploadIcon } from "lucide-react";

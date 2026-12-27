@@ -258,15 +258,14 @@ export const ObjectDiff = forwardRef<HTMLDivElement, ObjectDiffProps>(function O
   /** The line that gets the focus when the button for more goes. */
   const wanted = useRef<number>(undefined);
 
-  let circle = false;
+  const circles: Path[] = [];
   const entries = diffObjects(before, after, {
     listKey,
     ignore,
     same: !only.on,
-    onCircle: () => {
-      circle = true;
-    },
+    onCircle: (path) => circles.push(path),
   });
+  const circle = circles.length > 0;
   const shown = entries.slice(0, limit);
   const number = (count: number) => new Intl.NumberFormat(locale).format(count);
   const counts = (["changed", "added", "removed", "moved"] as const).flatMap((kind) => {

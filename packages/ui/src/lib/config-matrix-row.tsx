@@ -1,6 +1,4 @@
 // biome-ignore-all lint/a11y/noRedundantRoles: where the cells stand under each other, a browser may forget them
-"use client";
-
 import { cn } from "cn";
 import {
   CircleAlertIcon,

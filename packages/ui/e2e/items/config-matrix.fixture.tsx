@@ -1,4 +1,4 @@
-import { ConfigMatrix } from "glowyx-ui";
+import { ConfigMatrix, type ConfigSetting } from "glowyx-ui";
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 
@@ -7,7 +7,7 @@ const places = [
   { id: "staging", label: "Staging" },
   { id: "live", label: "Live", protected: true },
 ];
-const start = [
+const start: ConfigSetting[] = [
   { key: "TIMEOUT_SECONDS", values: { test: "30", staging: "30", live: "60" } },
   { key: "BANNER", values: { test: "", staging: null } },
 ];
