@@ -220,7 +220,7 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 
 <!-- /sync:groups -->
 
-Counted in every variant, size and state you can ask for with props, the library has <!-- sync:looks -->30,325 components and variants<!-- /sync:looks -->. The templates and the fonts aren't in this package: each has a page with the lines that add it.
+Counted in every variant, size and state you can ask for with props, the library has <!-- sync:looks -->30,285 components and variants<!-- /sync:looks -->. The templates and the fonts aren't in this package: each has a page with the lines that add it.
 
 To find a piece, press Ctrl+K in the [docs](https://glowyx-ui.com/), or ⌘K on a Mac. The search also knows what others call a thing: "modal" finds Dialog. Most components' pages open on a live preview with controls for the props, and all have the code and notes on accessibility.
 

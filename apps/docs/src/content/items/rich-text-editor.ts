@@ -278,6 +278,14 @@ export default {
         when: { features: ["full"], state: ["empty"] },
         why: "Without a text there are no formats to see.",
       },
+      {
+        when: { size: ["sm", "lg"], features: ["full"] },
+        why: "The size does the same to all the buttons, and the basic ones show it.",
+      },
+      {
+        when: { size: ["sm", "lg"], state: ["empty", "invalid", "disabled", "read-only"] },
+        why: "A state looks the same in every size.",
+      },
     ],
   },
   keyboard: [

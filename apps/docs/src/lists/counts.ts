@@ -5,7 +5,7 @@ export const counts = {
   /** Components, charts, effects and animated icons. */
   components: 713,
   /** Each of them in each combination of its variants. */
-  looks: 30325,
+  looks: 30285,
   /** Icons. Each counts once, however many styles it has. */
   drawings: 7085,
   /** CSS variables that an app may set. */
