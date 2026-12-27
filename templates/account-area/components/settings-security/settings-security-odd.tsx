@@ -50,6 +50,8 @@ interface OddProps {
   /** Called once it is settled. */
   onSettled: (said: string) => void;
   hrefs: Record<RowName, string>;
+  /** Whether other services can sign somebody in: the third step is about those. */
+  hasProviders: boolean;
   /** Whether each action reaches a server, and isn't the sample's. */
   remembers: boolean;
   signsOut: boolean;
@@ -59,7 +61,7 @@ interface OddProps {
   timeZone: string | undefined;
 }
 
-/** Asks whose it was. "No" leads through three steps, and the first one signs everybody else out. */
+/** Asks whose it was. "No" leads through the steps, and the first one signs everybody else out. */
 export function Odd({
   event,
   title,
@@ -71,6 +73,7 @@ export function Odd({
   onSignedOut,
   onSettled,
   hrefs,
+  hasProviders,
   remembers,
   signsOut,
   labels,
@@ -163,14 +166,16 @@ export function Odd({
                   {labels.newPassword}
                 </a>
               </Step>
-              <Step number={3} text={labels.checkProvidersText}>
-                <a
-                  href={hrefs.providers}
-                  className={`${buttonVariants({ variant: "outline", size: "sm" })} ${breaks}`}
-                >
-                  {labels.checkProviders}
-                </a>
-              </Step>
+              {hasProviders && (
+                <Step number={3} text={labels.checkProvidersText}>
+                  <a
+                    href={hrefs.providers}
+                    className={`${buttonVariants({ variant: "outline", size: "sm" })} ${breaks}`}
+                  >
+                    {labels.checkProviders}
+                  </a>
+                </Step>
+              )}
             </ol>
           </SettingsPanelBody>
           <SettingsPanelFooter>

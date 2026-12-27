@@ -7,7 +7,6 @@ import {
   isSame,
   personAt,
   placeOf,
-  post,
   present,
   proven,
   Refused,
@@ -18,6 +17,7 @@ import {
 } from "./common";
 import type { Database, Person } from "./database";
 import { served } from "./one-by-one";
+import { post } from "./post";
 import { DAY } from "./sample";
 import { appCodeOf, appUri, markOf, recoveryCodesOf } from "./secrets";
 import { checkNewPassword, sendConfirm } from "./sign-in";
@@ -227,11 +227,12 @@ export const accountService = served<AccountService>({
     return {
       protection: {
         password: changedAt === null ? {} : { changedAt: new Date(changedAt).toISOString() },
-        passkeys: 0,
+        // Neither is connected here, so the page has no row for them.
+        passkeys: null,
         secondStep: person.app === null ? null : "An app on your phone",
         recoveryCodes: person.codes ? 10 - person.codes.used.length : null,
         devices: visits.length,
-        providers: [],
+        providers: null,
       },
       events: person.events,
       sessions: visits.map(({ id, device, app, kind, place, address, lastActiveAt }) => ({

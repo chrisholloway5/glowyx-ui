@@ -2,6 +2,7 @@ import type { SecurityEvent } from "@/components/settings-security/settings-secu
 import { site } from "@/content/site";
 import type { Database, Person } from "./database";
 import { markOf } from "./secrets";
+import { VERSION } from "./version";
 
 /** Everybody in the sample has this one. It stands in the code for all to read, and so it is none. */
 export const samplePassword = "four keys on one ring";
@@ -80,7 +81,7 @@ export async function sampleDatabase(): Promise<Database> {
     remembers: true,
   };
   return {
-    version: 1,
+    version: VERSION,
     made: now,
     count: 100,
     people,
@@ -166,5 +167,6 @@ export async function sampleDatabase(): Promise<Database> {
     ],
     tries: {},
     post: [],
+    pretending: {},
   };
 }

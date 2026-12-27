@@ -5,6 +5,7 @@ import type { Session } from "@/components/settings-sessions/settings-sessions-d
 import type { Key } from "@/lib/acts";
 import type { Mail } from "@/mails/letters";
 import { sampleDatabase } from "./sample";
+import { VERSION } from "./version";
 
 export interface Person {
   id: string;
@@ -83,6 +84,22 @@ export interface Place {
   keys: (Key & { for?: string })[];
 }
 
+/** What the stand-in was told to do, so that every state of the pages can be looked at. */
+export interface Pretending {
+  /** How long each answer takes, in milliseconds. */
+  slow?: number;
+  /** The acts whose answer gets lost on the way: it was done, and nobody hears of it. `*` for all. */
+  lost?: string;
+  /** The acts that break off before anything is done. */
+  broken?: string;
+  /** The acts that are done twice, as when a request is sent once more on the way. */
+  twice?: string;
+  /** How long a session holds without a sign of life, in milliseconds. */
+  idle?: number;
+  /** What the bank says to the next payment. */
+  card?: "refused" | "late" | "lost";
+}
+
 export interface Database {
   /** Of the sample. An older one in somebody's browser is thrown away. */
   version: number;
@@ -96,9 +113,9 @@ export interface Database {
   tries: Record<string, { count: number; until: number }>;
   /** The newest first, each without its secret. */
   post: Mail[];
+  pretending: Pretending;
 }
 
-export const VERSION = 1;
 const SHELF = "sample-database";
 const DAY = 86_400_000;
 

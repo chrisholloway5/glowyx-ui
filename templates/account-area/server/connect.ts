@@ -1,6 +1,7 @@
 import type { AccountService, Acts, SignInService, TeamService } from "@/lib/acts";
 import { accountService, signInService, teamService } from "@/stand-in";
 import type { Service } from "./caller";
+import type { MailService } from "./mail";
 
 /*
  * THE ONE PLACE where your services are connected. All of it runs on your server alone, so a key that you read from
@@ -29,3 +30,17 @@ const account: Service<AccountService> = accountService;
 const team: Service<TeamService> = teamService;
 
 export const connected: Service<Acts> = { ...signIn, ...account, ...team };
+
+/**
+ * Sends a mail. mails/letters.ts has the words of each, and mails/render.tsx makes HTML and text of it. The sample
+ * does nothing here: it shows its mails at the top of each page. As soon as this sends them, they really arrive, so
+ * sign up with an address of your own to see it:
+ *
+ *   send: async (mail) => {
+ *     const { subject, html, text } = await renderMail(mail);
+ *     await provider.send({ from: site.email, to: mail.to, subject, html, text });
+ *   },
+ */
+export const mail: MailService = {
+  send: async () => {},
+};

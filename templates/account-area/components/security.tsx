@@ -23,8 +23,6 @@ function Forms({ protection, events, sessions, passwordChangedAt }: DataOf<"secu
       <SettingsSecurity
         protection={protection}
         events={events}
-        // Neither passkeys nor other services are connected yet: take these two out once they are.
-        managed={null}
         onThatWasMe={(id) => change("thatWasMe", { id }, { action: "say that it was you" })}
         onSignOutOthers={({ oddEvent }) => change("endOtherSessions", { oddEvent })}
       />

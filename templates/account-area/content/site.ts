@@ -11,6 +11,8 @@ export const site = {
   description: `${name} knows who has which key: for halls, workshops and houses that many people share.`,
   /** Where people write to when nothing here helps them. */
   email: "help@snecklow.example",
+  /** Who sends the mails and the bills, with the address that the law asks for in many countries. */
+  address: "Snecklow Ltd, 4 Latchford Row, Bristol BS1 9XX",
   /** Of the pictures that stand beside a shared link, and of the bar round the page on a phone. */
   colour: "#4338ca",
   /** How sums, days and times are written, and whose clock they go by. */

@@ -1,9 +1,8 @@
 import type { Refusal } from "@/lib/acts";
-import type { Mail } from "@/mails/letters";
 import type { Caller, CookieName } from "@/server/caller";
 import type { Belonging, Database, Errand, Person, Place, Visit } from "./database";
 import { DAY, HOUR, MINUTE } from "./sample";
-import { codeOf, sealOf, secretOf, tallyOf } from "./secrets";
+import { sealOf, tallyOf } from "./secrets";
 
 /** Thrown to say no. What was counted until then is kept. */
 export class Refused extends Error {
@@ -100,12 +99,12 @@ export async function present(data: Database, caller: Caller): Promise<Present> 
   const now = Date.now();
   visit.lastActiveAt = now;
   belonging.lastActiveAt = now;
-  if (!visit.remembers) visit.endsAt = Math.max(visit.endsAt, now + IDLE);
+  if (!visit.remembers) visit.endsAt = Math.max(visit.endsAt, now + idleOf(data));
   return found;
 }
 
 /** Without a tick at "Stay signed in", a session ends after so long in which nothing was asked for. */
-export const IDLE = 30 * MINUTE;
+export const idleOf = ({ pretending }: Database) => pretending.idle ?? 30 * MINUTE;
 /** For so long after a password or a code nobody is asked for it once more. */
 const TRUSTED = 10 * MINUTE;
 
@@ -158,18 +157,6 @@ export function begin(
   const begun = { ...errand, id: numberFor(data, "e"), tries: 0, until: now + lasts };
   data.errands.push(begun);
   return begun;
-}
-
-/** Puts a mail into the letterbox of the sample. A link's secret and a code are worked out when it is opened. */
-export function post(data: Database, mail: Omit<Mail, "id" | "at" | "secret">): void {
-  data.post.unshift({ ...mail, id: numberFor(data, "m"), at: Date.now() });
-  data.post.length = Math.min(data.post.length, 30);
-}
-
-/** What a mail has in it that isn't kept. */
-export async function secretFor({ errand, round }: Pick<Mail, "errand" | "round">) {
-  if (!errand) return undefined;
-  return round === undefined ? secretOf(errand) : codeOf(`${errand} ${round}`);
 }
 
 export function remember(person: Person, text: string, isOdd = false): void {

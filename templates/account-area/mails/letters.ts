@@ -1,4 +1,4 @@
-import { addressOf, inside, pages, site } from "@/content/site";
+import { inside, pages, site } from "@/content/site";
 
 export type MailKind =
   | "confirm-account"
@@ -273,7 +273,3 @@ export function letterOf({ kind, to, name, secret, facts = {} }: Mail, origin: s
       };
   }
 }
-
-/** Where the site stands on the web, for the links in mails that a server sends. */
-export const webOrigin = site.url;
-export const homeHref = addressOf("/");

@@ -9,14 +9,13 @@ import {
   deviceOf,
   errandIn,
   giveId,
-  IDLE,
   idIn,
+  idleOf,
   isSame,
   numberFor,
   personAt,
   personIn,
   placeOf,
-  post,
   present,
   presentIn,
   Refused,
@@ -27,6 +26,7 @@ import {
 } from "./common";
 import type { Database, Errand, Person, Visit } from "./database";
 import { served } from "./one-by-one";
+import { post } from "./post";
 import { DAY, MINUTE } from "./sample";
 import { appCodeOf, codeOf, markOf, recoveryCodesOf, secretOf } from "./secrets";
 
@@ -57,7 +57,7 @@ export async function letIn(
     address: caller.address,
     lastActiveAt: now,
     provenAt: now,
-    endsAt: now + (remembers ? 30 * DAY : IDLE),
+    endsAt: now + (remembers ? 30 * DAY : idleOf(data)),
     remembers,
   };
   data.visits.push(visit);
