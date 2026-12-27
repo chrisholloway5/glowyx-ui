@@ -5,8 +5,9 @@ import type { PropDocs } from "../types.ts";
 
 const ownProps: PropDocs<TwoPersonReleaseOwnProps> = {
   change: {
-    type: "{ id, title, maker: { id, name }, at, reason?, expiresAt?, fields: { name, label, before, after }[] }",
-    description: "The change that waits. An empty before or after is written as a word.",
+    type: "{ id, title, maker: { id, name, src? }, at, reason?, expiresAt?, fields: { name, label, before, after }[] }",
+    description:
+      "The change that waits. src is a picture of the maker. An empty before or after is written as a word.",
   },
   self: { type: "string", description: "Who looks at it: the id of a person." },
   canRelease: {
@@ -26,9 +27,12 @@ const ownProps: PropDocs<TwoPersonReleaseOwnProps> = {
   onRelease: {
     type: "(note: string) => unknown",
     description:
-      "Runs on Release. A promise keeps the buttons busy; if it rejects, its message shows.",
+      "Shows Release, and runs with the note. A promise keeps the buttons busy; if it rejects, its message shows.",
   },
-  onRefuse: { type: "(reason: string) => unknown", description: "Runs on Refuse, with a reason." },
+  onRefuse: {
+    type: "(reason: string) => unknown",
+    description: "Shows Refuse, and runs with the reason.",
+  },
   onWithdraw: { type: "() => unknown", description: "Shows Withdraw to the maker." },
   children: {
     type: "ReactNode",
@@ -44,7 +48,11 @@ const ownProps: PropDocs<TwoPersonReleaseOwnProps> = {
   labels: {
     type: "Partial<TwoPersonReleaseLabels>",
     description:
-      "The words, for another language: madeBy, runsOut, state, decidedBy, field, before, after, changes, empty, release, refuse, withdraw, own, notAllowed and failed.",
+      "The words, for another language: madeBy, runsOut, state, decidedBy, field, before, after, changes, empty, release, refuse, withdraw, own, notAllowed, reasonMissing and failed.",
+  },
+  decisionLabels: {
+    type: "Partial<DecisionBoxLabels>",
+    description: "The other words of the box with the buttons, such as addNote, reason and send.",
   },
 };
 
@@ -84,7 +92,7 @@ export default {
     {
       id: "state",
       title: "What happens next",
-      text: "Give the new state once your server has it. Until then the box says what was done. One change at a time: give another id and it begins anew.",
+      text: "Give the new state once your server has it. Until then it says what was done here. One change at a time: give another id and it begins anew.",
     },
   ],
   props: [
@@ -109,5 +117,5 @@ export default {
     { keys: "Escape", action: "In the reason that is open: closes it without sending." },
   ],
   accessibility:
-    "A section named by the title. The changes are a table with Before and After as column heads, and a list in a narrow place. The state is an icon and a word. The maker gets a sentence instead of a disabled button. When the time runs out while somebody is on the buttons, the focus goes to the state.",
+    "A section named by the title. The changes are a table with Before and After as column heads, and a list in a narrow place. The state is an icon and a word. The maker gets a sentence instead of a disabled button. When the buttons go while somebody is on them, the focus goes to the state, which is said to everybody else.",
 } as const satisfies Item;

@@ -10,7 +10,6 @@ import {
   XIcon,
 } from "lucide-react";
 import {
-  type FocusEvent,
   type ForwardedRef,
   forwardRef,
   type ReactNode,
@@ -23,12 +22,16 @@ import { useAnnounce } from "../../hooks/use-announce.js";
 import { useAsyncAction } from "../../hooks/use-async-action.js";
 import { useDateSettings } from "../../hooks/use-date-settings.js";
 import { useDeadline } from "../../hooks/use-deadline.js";
+import { useFocusHandover } from "../../hooks/use-focus-handover.js";
+import { useHydrated } from "../../hooks/use-hydrated.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { initialsOf } from "../../lib/avatar-initials.js";
 import { epochOf, type InstantLike, type TimeZoneId } from "../../lib/time-zone.js";
+import { Avatar, AvatarFallback, AvatarImage } from "./avatar.js";
 import { Button } from "./button.js";
 import { Callout } from "./callout.js";
-import { DecisionBox, type DecisionBoxLabels } from "./decision-box.js";
+import { type Decision, DecisionBox, type DecisionBoxLabels } from "./decision-box.js";
 import { RelativeTime } from "./relative-time.js";
 
 export type ReleaseState = "waiting" | "released" | "refused" | "withdrawn" | "expired";
@@ -83,6 +86,8 @@ export interface TwoPersonReleaseLabels {
   own: string;
   /** For somebody who may not. Default "Waiting for somebody who may release it." */
   notAllowed: string;
+  /** When a refusal has no reason. Default "Write a reason." */
+  reasonMissing: string;
   /** Default "That didn’t work. Try again." */
   failed: string;
 }
@@ -109,6 +114,7 @@ export const twoPersonReleaseLabels: TwoPersonReleaseLabels = {
   withdraw: "Withdraw",
   own: "You made this change, so somebody else has to release it.",
   notAllowed: "Waiting for somebody who may release it.",
+  reasonMissing: "Write a reason.",
   failed: "That didn’t work. Try again.",
 };
 
@@ -123,9 +129,9 @@ export interface TwoPersonReleaseOwnProps {
   state?: ReleaseState | undefined;
   /** Who ended the wait, when, and what they wrote. Default none. */
   decidedBy?: { name: string; at: InstantLike; note?: string | undefined } | undefined;
-  /** Runs on Release, with the note. A promise keeps the buttons busy. Default none. */
+  /** Shows Release, and runs with the note. A promise keeps the buttons busy. Default none. */
   onRelease?: ((note: string) => unknown) | undefined;
-  /** Runs on Refuse, with the reason. Default none. */
+  /** Shows Refuse, and runs with the reason. Default none. */
   onRefuse?: ((reason: string) => unknown) | undefined;
   /** Lets the maker take it back. Default none. */
   onWithdraw?: (() => unknown) | undefined;
@@ -141,6 +147,8 @@ export interface TwoPersonReleaseOwnProps {
   now?: InstantLike | undefined;
   /** The words, for another language. */
   labels?: Partial<TwoPersonReleaseLabels> | undefined;
+  /** The other words of the box with the buttons, such as "Add a note". */
+  decisionLabels?: Partial<DecisionBoxLabels> | undefined;
 }
 
 export type TwoPersonReleaseProps = Omit<PartProps<"section">, keyof TwoPersonReleaseOwnProps> &
@@ -153,6 +161,9 @@ const marks: Record<ReleaseState, [LucideIcon, string]> = {
   withdrawn: [Undo2Icon, "text-muted-foreground"],
   expired: [TimerOffIcon, "text-muted-foreground"],
 };
+
+const ring =
+  "rounded-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring";
 
 const sizes = { sm: "text-[0.8125rem]/5", md: "text-sm", lg: "text-base" };
 
@@ -168,307 +179,353 @@ const stampOf = (value: InstantLike | undefined) => {
 const isBlank = (value: ReactNode) =>
   value === null || value === undefined || value === "" || typeof value === "boolean";
 
+/** What the maker sees while it waits. */
+function Own({
+  size,
+  words,
+  name,
+  onWithdraw,
+}: {
+  size: "sm" | "md" | "lg";
+  words: TwoPersonReleaseLabels;
+  name: string;
+  onWithdraw: (() => Promise<void>) | undefined;
+}) {
+  const withdraw = useAsyncAction(async () => onWithdraw?.());
+  return (
+    <div data-slot="two-person-release-own" className="flex min-w-0 flex-col gap-2">
+      <Callout size="sm">{words.own}</Callout>
+      {onWithdraw && (
+        <Button
+          size={size}
+          variant="outline"
+          className="self-start"
+          loading={withdraw.pending}
+          aria-label={name}
+          onClick={() => void withdraw.run()}
+        >
+          {words.withdraw}
+        </Button>
+      )}
+      {withdraw.error !== null && (
+        <p data-slot="two-person-release-line" role="alert" className="text-destructive">
+          {(withdraw.error as Error).message || words.failed}
+        </p>
+      )}
+    </div>
+  );
+}
+
 /**
  * A change by one person waits until a second one releases it, with what will change in plain sight.
  * It shows the rule: your server has to enforce it.
  */
 export const TwoPersonRelease = forwardRef<HTMLElement, TwoPersonReleaseProps>(
-  function TwoPersonRelease(props, ref) {
-    // Another change begins anew, and a late answer about the last one is of no use.
-    return <Release key={props.change.id} ref={ref} {...props} />;
+  function TwoPersonRelease(
+    {
+      change,
+      self,
+      canRelease = true,
+      state = "waiting",
+      decidedBy,
+      onRelease,
+      onRefuse,
+      onWithdraw,
+      children,
+      size = "md",
+      locale: ownLocale,
+      timeZone: ownZone,
+      now: ownNow,
+      labels,
+      decisionLabels,
+      className,
+      ...props
+    },
+    forwardedRef,
+  ) {
+    const words = { ...twoPersonReleaseLabels, ...labels };
+    const id = useId();
+    const root = useRef<HTMLElement>(null);
+    const ref = useMergedRefs(root, forwardedRef);
+    const title = useRef<HTMLDivElement>(null);
+    const line = useRef<HTMLParagraphElement>(null);
+    const { locale, timeZone, now } = useDateSettings({
+      locale: ownLocale,
+      timeZone: ownZone,
+      now: ownNow,
+    });
+    const { announce, region } = useAnnounce();
+    /** What was pressed here: "waiting" while the answer is on its way, then what came of it. */
+    const [pressed, setPressed] = useState<{ id: string; state: ReleaseState } | null>(null);
+    // The app's word counts, and what was pressed about another change says nothing of this one.
+    if (pressed && (state !== "waiting" || pressed.id !== change.id)) setPressed(null);
+    const { expired } = useDeadline(state === "waiting" ? stampOf(change.expiresAt) : null);
+    // While an answer is on its way, the buttons don't go away with the time.
+    const shown: ReleaseState =
+      state === "waiting" ? (pressed?.state ?? (expired ? "expired" : state)) : state;
+    const isMaker = change.maker.id === self;
+
+    const act = async (next: ReleaseState, run: () => unknown) => {
+      const { id } = change;
+      const end = (to: typeof pressed) => setPressed((last) => (last?.id === id ? to : last));
+      setPressed({ id, state: "waiting" });
+      try {
+        await run();
+        end({ id, state: next });
+      } catch (error) {
+        end(null);
+        throw error;
+      }
+    };
+
+    const hydrated = useHydrated();
+    const last = useRef<{ id: string; shown: ReleaseState } | null>(null);
+    // What had the focus goes with the buttons, or with the last change.
+    useFocusHandover(root, `${change.id} ${shown}`, () =>
+      last.current?.id === change.id ? line.current : title.current,
+    );
+    useEffect(() => {
+      if (!hydrated) return;
+      const before = last.current;
+      last.current = { id: change.id, shown };
+      // Whoever has the focus there reads it anyway.
+      if (before?.id !== change.id || before.shown === shown) return;
+      if (root.current?.ownerDocument.activeElement !== line.current)
+        announce(`${words.state(shown)}: ${change.title}`);
+    });
+
+    const boxLabels: Partial<DecisionBoxLabels> = {
+      yes: words.release,
+      no: words.refuse,
+      reasonMissing: words.reasonMissing,
+      failed: words.failed,
+      ...decisionLabels,
+    };
+    const decisions: Decision[] = [];
+    if (onRelease) decisions.push("yes");
+    if (onRefuse) decisions.push("no");
+    const [Icon, tone] = marks[shown];
+    const empty = (value: ReactNode) =>
+      isBlank(value) ? (
+        <span data-slot="two-person-release-empty" className="text-muted-foreground italic">
+          {words.empty}
+        </span>
+      ) : (
+        <bdi>{value}</bdi>
+      );
+    const time = { locale, timeZone, now };
+
+    return usePart(
+      "section",
+      "two-person-release",
+      cn(
+        "@container/release flex w-full min-w-0 flex-col gap-3 rounded-lg border border-border bg-card p-4 text-card-foreground wrap-anywhere",
+        sizes[size],
+      ),
+      {
+        className,
+        ...props,
+        children: (
+          <>
+            <div data-slot="two-person-release-header" className="flex min-w-0 flex-col gap-0.5">
+              <div
+                ref={title}
+                id={`${id}title`}
+                tabIndex={-1}
+                data-slot="two-person-release-title"
+                className={cn("font-semibold", ring)}
+              >
+                <bdi>{change.title}</bdi>
+              </div>
+              <div
+                data-slot="two-person-release-maker"
+                className="flex min-w-0 items-center gap-2 text-muted-foreground"
+              >
+                {change.maker.src && (
+                  <Avatar size="sm" aria-hidden="true">
+                    <AvatarImage src={change.maker.src} alt="" />
+                    <AvatarFallback>{initialsOf(change.maker.name)}</AvatarFallback>
+                  </Avatar>
+                )}
+                <p data-slot="two-person-release-text" className="min-w-0">
+                  {words.madeBy(change.maker.name)}, <RelativeTime value={change.at} {...time} />
+                </p>
+              </div>
+              {change.reason && (
+                <p data-slot="two-person-release-reason">
+                  <bdi>{change.reason}</bdi>
+                </p>
+              )}
+            </div>
+            <p
+              ref={line}
+              tabIndex={-1}
+              data-slot="two-person-release-state"
+              className={cn("flex items-start gap-1.5 font-medium", ring, tone)}
+            >
+              <Icon
+                data-slot="two-person-release-icon"
+                aria-hidden="true"
+                className="mt-0.5 size-4 shrink-0"
+              />
+              <span data-slot="two-person-release-text" className="min-w-0">
+                {words.state(shown)}
+                {shown !== "waiting" && decidedBy && (
+                  <span
+                    data-slot="two-person-release-text"
+                    className="font-normal text-muted-foreground"
+                  >
+                    , {words.decidedBy(decidedBy.name)},{" "}
+                    <RelativeTime value={decidedBy.at} {...time} />
+                  </span>
+                )}
+                {shown === "waiting" && change.expiresAt !== undefined && (
+                  <span
+                    data-slot="two-person-release-text"
+                    className="font-normal text-muted-foreground"
+                  >
+                    . {words.runsOut} <RelativeTime value={change.expiresAt} {...time} />
+                  </span>
+                )}
+              </span>
+            </p>
+            {shown !== "waiting" && decidedBy?.note && (
+              <p data-slot="two-person-release-note" className="border-border border-s-2 ps-2">
+                <bdi>{decidedBy.note}</bdi>
+              </p>
+            )}
+            {change.fields.length > 0 && (
+              <>
+                <table
+                  data-slot="two-person-release-table"
+                  className="hidden w-full table-fixed border-collapse @md/release:table"
+                >
+                  <caption data-slot="two-person-release-caption" className="sr-only">
+                    {words.changes}
+                  </caption>
+                  <thead>
+                    <tr
+                      data-slot="two-person-release-row"
+                      className="border-border border-b text-muted-foreground"
+                    >
+                      <th
+                        data-slot="two-person-release-head"
+                        scope="col"
+                        className="w-1/4 py-1.5 pe-3 text-start font-medium"
+                      >
+                        {words.field}
+                      </th>
+                      <th
+                        data-slot="two-person-release-head"
+                        scope="col"
+                        className="py-1.5 pe-3 text-start font-medium"
+                      >
+                        {words.before}
+                      </th>
+                      <th
+                        data-slot="two-person-release-head"
+                        scope="col"
+                        className="py-1.5 text-start font-medium"
+                      >
+                        {words.after}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {change.fields.map((field) => (
+                      <tr
+                        data-slot="two-person-release-row"
+                        key={field.name}
+                        className="border-border border-b align-top"
+                      >
+                        <th
+                          data-slot="two-person-release-head"
+                          scope="row"
+                          className="py-1.5 pe-3 text-start font-medium"
+                        >
+                          {field.label}
+                        </th>
+                        <td data-slot="two-person-release-cell" className="py-1.5 pe-3">
+                          {empty(field.before)}
+                        </td>
+                        <td data-slot="two-person-release-cell" className="py-1.5 font-medium">
+                          {empty(field.after)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <ul
+                  data-slot="two-person-release-list"
+                  // Safari takes a list without the browser's own numbers for no list.
+                  // biome-ignore lint/a11y/noRedundantRoles: see above
+                  role="list"
+                  aria-label={words.changes}
+                  className="flex list-none flex-col gap-3 @md/release:hidden"
+                >
+                  {change.fields.map((field) => (
+                    <li data-slot="two-person-release-item" key={field.name} className="min-w-0">
+                      <p data-slot="two-person-release-line" className="font-medium">
+                        {field.label}
+                      </p>
+                      <p>
+                        <span data-slot="two-person-release-text" className="text-muted-foreground">
+                          {words.before}:{" "}
+                        </span>
+                        {empty(field.before)}
+                      </p>
+                      <p>
+                        <span data-slot="two-person-release-text" className="text-muted-foreground">
+                          {words.after}:{" "}
+                        </span>
+                        <span data-slot="two-person-release-text" className="font-medium">
+                          {empty(field.after)}
+                        </span>
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {children}
+            {shown === "waiting" &&
+              (isMaker ? (
+                <Own
+                  key={change.id}
+                  {...{ size, words }}
+                  name={`${words.withdraw} ${change.title}`}
+                  onWithdraw={onWithdraw && (() => act("withdrawn", onWithdraw))}
+                />
+              ) : !canRelease ? (
+                <p data-slot="two-person-release-not-allowed" className="text-muted-foreground">
+                  {words.notAllowed}
+                </p>
+              ) : decisions.length > 0 ? (
+                <DecisionBox
+                  key={change.id}
+                  size={size}
+                  subject={change.title}
+                  decisions={decisions}
+                  reasonNeeded={["no"]}
+                  labels={boxLabels}
+                  onDecide={(decision, { note }) =>
+                    decision === "yes"
+                      ? act("released", () => onRelease?.(note))
+                      : act("refused", () => onRefuse?.(note))
+                  }
+                />
+              ) : null)}
+            {region}
+          </>
+        ),
+      },
+      ref as ForwardedRef<HTMLElement>,
+      {
+        "aria-labelledby": `${id}title`,
+        "data-state": shown,
+        "data-size": size,
+        "data-maker": isMaker ? "" : undefined,
+      },
+    );
   },
 );
-
-const Release = forwardRef<HTMLElement, TwoPersonReleaseProps>(function Release(
-  {
-    change,
-    self,
-    canRelease = true,
-    state = "waiting",
-    decidedBy,
-    onRelease,
-    onRefuse,
-    onWithdraw,
-    children,
-    size = "md",
-    locale: ownLocale,
-    timeZone: ownZone,
-    now: ownNow,
-    labels,
-    className,
-    onFocus,
-    ...props
-  },
-  forwardedRef,
-) {
-  const words = { ...twoPersonReleaseLabels, ...labels };
-  const id = useId();
-  const root = useRef<HTMLElement>(null);
-  const ref = useMergedRefs(root, forwardedRef);
-  const line = useRef<HTMLParagraphElement>(null);
-  const focused = useRef<Element | null>(null);
-  const { locale, timeZone, now } = useDateSettings({
-    locale: ownLocale,
-    timeZone: ownZone,
-    now: ownNow,
-  });
-  const { announce, region } = useAnnounce();
-  // While an answer is on its way, or once it is in, the buttons don't go away with the time.
-  const [sent, setSent] = useState(false);
-  const { expired } = useDeadline(state === "waiting" ? stampOf(change.expiresAt) : null);
-  const shown: ReleaseState = state === "waiting" && expired && !sent ? "expired" : state;
-  const isMaker = change.maker.id === self;
-  const withdraw = useAsyncAction(async () => {
-    await onWithdraw?.();
-  });
-
-  const last = useRef(shown);
-  useEffect(() => {
-    if (last.current === shown) return;
-    last.current = shown;
-    announce(`${words.state(shown)}: ${change.title}`);
-    // What had the focus has gone, such as the buttons when the time ran out.
-    const element = focused.current;
-    const page = root.current?.ownerDocument;
-    if (element && !element.isConnected && page?.activeElement === page?.body)
-      line.current?.focus();
-  });
-
-  const guard = async (run: () => unknown) => {
-    setSent(true);
-    try {
-      await run();
-    } catch (error) {
-      setSent(false);
-      throw error;
-    }
-  };
-
-  const boxLabels: Partial<DecisionBoxLabels> = {
-    yes: words.release,
-    no: words.refuse,
-    reasonMissing: "Write a reason.",
-    decided: (decision) =>
-      `${words.state(decision === "no" ? "refused" : "released")}: ${change.title}`,
-  };
-  const [Icon, tone] = marks[shown];
-  const empty = (value: ReactNode) =>
-    isBlank(value) ? (
-      <span data-slot="two-person-release-empty" className="text-muted-foreground italic">
-        {words.empty}
-      </span>
-    ) : (
-      <bdi>{value}</bdi>
-    );
-  const time = { locale, timeZone, now };
-
-  return usePart(
-    "section",
-    "two-person-release",
-    cn(
-      "@container/release flex w-full min-w-0 flex-col gap-3 rounded-lg border border-border bg-card p-4 text-card-foreground wrap-anywhere",
-      sizes[size],
-    ),
-    {
-      className,
-      onFocus: (event: FocusEvent<HTMLElement>) => {
-        focused.current = event.target;
-        onFocus?.(event);
-      },
-      ...props,
-      children: (
-        <>
-          <div data-slot="two-person-release-header" className="flex min-w-0 flex-col gap-0.5">
-            <div id={`${id}title`} data-slot="two-person-release-title" className="font-semibold">
-              <bdi>{change.title}</bdi>
-            </div>
-            <p data-slot="two-person-release-maker" className="text-muted-foreground">
-              {words.madeBy(change.maker.name)}, <RelativeTime value={change.at} {...time} />
-            </p>
-            {change.reason && (
-              <p data-slot="two-person-release-reason">
-                <bdi>{change.reason}</bdi>
-              </p>
-            )}
-          </div>
-          <p
-            ref={line}
-            tabIndex={-1}
-            data-slot="two-person-release-state"
-            className={cn(
-              "flex items-start gap-1.5 rounded-sm font-medium focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
-              tone,
-            )}
-          >
-            <Icon
-              data-slot="two-person-release-icon"
-              aria-hidden="true"
-              className="mt-0.5 size-4 shrink-0"
-            />
-            <span data-slot="two-person-release-text" className="min-w-0">
-              {words.state(shown)}
-              {shown !== "waiting" && decidedBy && (
-                <span
-                  data-slot="two-person-release-text"
-                  className="font-normal text-muted-foreground"
-                >
-                  , {words.decidedBy(decidedBy.name)},{" "}
-                  <RelativeTime value={decidedBy.at} {...time} />
-                </span>
-              )}
-              {shown === "waiting" && change.expiresAt !== undefined && (
-                <span
-                  data-slot="two-person-release-text"
-                  className="font-normal text-muted-foreground"
-                >
-                  . {words.runsOut} <RelativeTime value={change.expiresAt} {...time} />
-                </span>
-              )}
-            </span>
-          </p>
-          {shown !== "waiting" && decidedBy?.note && (
-            <p data-slot="two-person-release-note" className="border-border border-s-2 ps-2">
-              <bdi>{decidedBy.note}</bdi>
-            </p>
-          )}
-          <table
-            data-slot="two-person-release-table"
-            className="hidden w-full table-fixed border-collapse @md/release:table"
-          >
-            <caption data-slot="two-person-release-caption" className="sr-only">
-              {words.changes}
-            </caption>
-            <thead>
-              <tr
-                data-slot="two-person-release-row"
-                className="border-border border-b text-muted-foreground"
-              >
-                <th
-                  data-slot="two-person-release-head"
-                  scope="col"
-                  className="w-1/4 py-1.5 pe-3 text-start font-medium"
-                >
-                  {words.field}
-                </th>
-                <th
-                  data-slot="two-person-release-head"
-                  scope="col"
-                  className="py-1.5 pe-3 text-start font-medium"
-                >
-                  {words.before}
-                </th>
-                <th
-                  data-slot="two-person-release-head"
-                  scope="col"
-                  className="py-1.5 text-start font-medium"
-                >
-                  {words.after}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {change.fields.map((field) => (
-                <tr
-                  data-slot="two-person-release-row"
-                  key={field.name}
-                  className="border-border border-b align-top"
-                >
-                  <th
-                    data-slot="two-person-release-head"
-                    scope="row"
-                    className="py-1.5 pe-3 text-start font-medium"
-                  >
-                    {field.label}
-                  </th>
-                  <td data-slot="two-person-release-cell" className="py-1.5 pe-3">
-                    {empty(field.before)}
-                  </td>
-                  <td data-slot="two-person-release-cell" className="py-1.5 font-medium">
-                    {empty(field.after)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <ul
-            data-slot="two-person-release-list"
-            // Safari takes a list without the browser's own numbers for no list.
-            // biome-ignore lint/a11y/noRedundantRoles: see above
-            role="list"
-            aria-label={words.changes}
-            className="flex list-none flex-col gap-3 @md/release:hidden"
-          >
-            {change.fields.map((field) => (
-              <li data-slot="two-person-release-item" key={field.name} className="min-w-0">
-                <p data-slot="two-person-release-line" className="font-medium">
-                  {field.label}
-                </p>
-                <p>
-                  <span data-slot="two-person-release-text" className="text-muted-foreground">
-                    {words.before}:{" "}
-                  </span>
-                  {empty(field.before)}
-                </p>
-                <p>
-                  <span data-slot="two-person-release-text" className="text-muted-foreground">
-                    {words.after}:{" "}
-                  </span>
-                  <span data-slot="two-person-release-text" className="font-medium">
-                    {empty(field.after)}
-                  </span>
-                </p>
-              </li>
-            ))}
-          </ul>
-          {children}
-          {shown === "waiting" &&
-            (isMaker ? (
-              <div data-slot="two-person-release-own" className="flex min-w-0 flex-col gap-2">
-                <Callout size="sm">{words.own}</Callout>
-                {onWithdraw && (
-                  <Button
-                    size={size}
-                    variant="outline"
-                    className="self-start"
-                    loading={withdraw.pending}
-                    aria-label={`${words.withdraw} ${change.title}`}
-                    onClick={() => void withdraw.run()}
-                  >
-                    {words.withdraw}
-                  </Button>
-                )}
-                {withdraw.error !== null && (
-                  <p data-slot="two-person-release-line" role="alert" className="text-destructive">
-                    {(withdraw.error as Error).message || words.failed}
-                  </p>
-                )}
-              </div>
-            ) : canRelease ? (
-              <DecisionBox
-                size={size}
-                subject={change.title}
-                decisions={["yes", "no"]}
-                reasonNeeded={["no"]}
-                labels={boxLabels}
-                onDecide={(decision, { note }) =>
-                  guard(() => (decision === "yes" ? onRelease?.(note) : onRefuse?.(note)))
-                }
-              />
-            ) : (
-              <p data-slot="two-person-release-not-allowed" className="text-muted-foreground">
-                {words.notAllowed}
-              </p>
-            ))}
-          {region}
-        </>
-      ),
-    },
-    ref as ForwardedRef<HTMLElement>,
-    {
-      "aria-labelledby": `${id}title`,
-      "data-state": shown,
-      "data-size": size,
-      "data-maker": isMaker ? "" : undefined,
-    },
-  );
-});

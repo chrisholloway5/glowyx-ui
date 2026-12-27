@@ -1,3 +1,5 @@
+"use client";
+
 import { TwoPersonRelease } from "glowyx-ui";
 import type { CombinationOf } from "../content/item.ts";
 import type entry from "../content/items/two-person-release.ts";
@@ -9,6 +11,8 @@ export default function TwoPersonReleaseVariant(props: CombinationOf<typeof entr
         {...props}
         locale="en-US"
         self="ben"
+        onRelease={() => {}}
+        onRefuse={() => {}}
         change={{
           id: "price",
           title: "Raise the price",
