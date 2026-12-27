@@ -2,7 +2,7 @@ import { useDashboardState } from "glowyx-ui";
 
 const schema = {
   country: { kind: "options", values: ["de", "it"], names: { de: "Germany", it: "Italy" } },
-  name: { kind: "text" },
+  name: { kind: "text", label: "Name" },
 } as const;
 
 /** Two filters in the address, one pressed and one typed, and the sentence for them. */
