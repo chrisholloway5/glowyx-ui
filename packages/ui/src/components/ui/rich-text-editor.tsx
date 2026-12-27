@@ -34,6 +34,7 @@ import {
   DRAGOVER_COMMAND,
   DRAGSTART_COMMAND,
   DROP_COMMAND,
+  FOCUS_COMMAND,
   FORMAT_TEXT_COMMAND,
   HISTORIC_TAG,
   HISTORY_MERGE_TAG,
@@ -152,6 +153,8 @@ export interface RichTextLabels {
   pictureFailed: string;
   pictureRefused: string;
   fileRefused: string;
+  /** Shown when the address from `onLinkRequest` isn't one, or not a safe one. */
+  linkRefused: string;
 }
 
 export interface RichTextChangeDetails {
@@ -239,6 +242,7 @@ const defaultLabels: RichTextLabels = {
   pictureFailed: "That picture couldn't be added. Try again.",
   pictureRefused: "Pictures can't be added here.",
   fileRefused: "Only pictures can be added here.",
+  linkRefused: "That isn't an address for a link.",
 };
 
 interface Snapshot extends AtCaret {
@@ -776,7 +780,30 @@ function listenForKeys(
     free.current = false;
     latest().onNotice(null, true);
   };
+  let pressed = false;
+  const press = ({ type }: Event) => {
+    pressed = type === "pointerdown";
+  };
   return [
+    editor.registerRootListener((root, before) => {
+      for (const type of ["pointerdown", "pointercancel"]) {
+        before?.removeEventListener(type, press);
+        root?.addEventListener(type, press);
+      }
+    }),
+    editor.registerCommand(
+      FOCUS_COMMAND,
+      () => {
+        // Whoever comes back with Tab or from a dialog finds the caret where it was: the browser puts it
+        // at the start. A press puts it where it is, and a search in the page has selected what it found.
+        const selection = $getSelection();
+        if (selection && !pressed && window.getSelection()?.isCollapsed !== false) {
+          $setSelection(selection.clone());
+        }
+        return false;
+      },
+      COMMAND_PRIORITY_LOW,
+    ),
     editor.registerCommand(INSERT_PARAGRAPH_COMMAND, $enterInCode, COMMAND_PRIORITY_LOW),
     editor.registerCommand(
       KEY_DOWN_COMMAND,
@@ -829,6 +856,7 @@ function listenForKeys(
       BLUR_COMMAND,
       () => {
         letGo();
+        pressed = false;
         return false;
       },
       COMMAND_PRIORITY_LOW,
@@ -944,7 +972,9 @@ export const RichTextEditor = forwardRef<HTMLElement, RichTextEditorProps>(funct
   const askLink = async (ask: NonNullable<typeof onLinkRequest>) => {
     try {
       const answer = await ask(store.get().link);
-      if (answer !== null && answer !== undefined) run("link", answer || null);
+      if (answer !== null && answer !== undefined && !run("link", answer.trim() || null)) {
+        notify(labels.linkRefused);
+      }
     } finally {
       editor.focus();
     }

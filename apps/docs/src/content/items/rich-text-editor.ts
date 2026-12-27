@@ -81,7 +81,7 @@ const ownProps: PropDocs<RichTextEditorOwnProps> = {
   labels: {
     type: "Partial<RichTextLabels>",
     description:
-      "The words it says itself: names of the formats, on and off, tabHint, tabFree, and pictureAdding, pictureAdded, pictureFailed, pictureRefused and fileRefused.",
+      "The words it says itself: names of the formats, on and off, tabHint, tabFree, and pictureAdding, pictureAdded, pictureFailed, pictureRefused, fileRefused and linkRefused.",
   },
 };
 

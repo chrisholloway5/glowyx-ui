@@ -432,6 +432,38 @@ test("a picture on its way stays when the owner changes the text", async ({ page
   await expect(value(page)).toHaveText(/^<p>AB<\/p><img [^>]*alt="A rose"><p>CD<\/p>$/);
 });
 
+test("a dialog for a link gives the caret back", everywhere, async ({ page }) => {
+  await open(page, "Asks");
+  await putCaret(page, "Dig out", 4);
+  for (let i = 0; i < 3; i += 1) await page.keyboard.press("Shift+ArrowRight");
+  await page.keyboard.press("ControlOrMeta+k");
+  await page.getByLabel("Address").fill("example.com/dig");
+  await page.keyboard.press("Enter");
+  await expect(value(page)).toHaveText(
+    '<p>Dig <a href="https://example.com/dig">out</a> the roots</p><p>End</p>',
+  );
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(textIn(page)).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.type("!");
+  await expect(value(page)).toContainText(/out(!<\/a>|<\/a>!) the roots/);
+
+  // Cancelled, nothing has changed. What isn't an address is said.
+  await page.keyboard.press("ControlOrMeta+k");
+  await page.getByLabel("Address").press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(textIn(page)).toBeFocused();
+  await page.keyboard.type("?");
+  await expect(value(page)).toContainText(/out.{0,4}!.{0,4}\?/);
+  await page.keyboard.press("ControlOrMeta+k");
+  await page.getByLabel("Address").fill("javascript:alert(1)");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("[data-slot=rich-text-notice]")).toHaveText(
+    "That isn't an address for a link.",
+  );
+  await expect(value(page)).not.toContainText("javascript");
+});
+
 test("one can write above and below a divider that is alone", everywhere, async ({ page }) => {
   await open(page, "Rule");
   const box = await textIn(page).boundingBox();

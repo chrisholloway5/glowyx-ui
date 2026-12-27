@@ -3,10 +3,12 @@ import {
   Button,
   Dialog,
   DialogContent,
+  DialogHost,
   DialogTitle,
   DialogTrigger,
   Field,
   FieldLabel,
+  promptText,
 } from "glowyx-ui";
 import {
   RichTextContent,
@@ -102,6 +104,18 @@ export const SlowPicture = () => (
       })
     }
   />
+);
+
+export const Asks = () => (
+  <>
+    <Editor
+      defaultValue="<p>Dig out the roots</p><p>End</p>"
+      onLinkRequest={(address) =>
+        promptText({ title: "Link", label: "Address", defaultValue: address ?? "" })
+      }
+    />
+    <DialogHost />
+  </>
 );
 
 export const InDialog = () => (
