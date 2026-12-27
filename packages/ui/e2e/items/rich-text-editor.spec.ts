@@ -666,3 +666,49 @@ test("a keyboard finds its way past a divider that is alone", everywhere, async 
   await page.keyboard.type("below");
   await expect(value(page)).toHaveText(/^(<hr><p>below<\/p>|<p>below<\/p><hr>)$/);
 });
+
+test("the names of fields hide no text", everywhere, async ({ page }) => {
+  await open(page, "Words");
+  for (const name of ["childNodes", "getAttribute", "style", "closest", "localName", "nodeType"]) {
+    await give(page, `<form><input name="${name}"><p>${name}</p></form><p>after</p>`);
+    await expect(textIn(page)).toHaveText(new RegExp(`^${name}\\s*after$`));
+  }
+});
+
+test(
+  "a field in a node of its owner has its keys and what is pasted",
+  everywhere,
+  async ({ page }) => {
+    await open(page, "Additions");
+    const text = await value(page).innerText();
+    const field = page.getByLabel("Place");
+    await textIn(page).getByText("now").click();
+    await field.click();
+    await page.keyboard.type("Abc");
+    const pasted = await field.evaluate((element) => {
+      const event = new ClipboardEvent("paste", { bubbles: true, cancelable: true });
+      Object.defineProperty(event, "clipboardData", { value: new DataTransfer() });
+      return element.dispatchEvent(event);
+    });
+    expect(pasted, "is left to the browser").toBe(true);
+    for (const key of ["Enter", "Backspace", "ControlOrMeta+b"]) await page.keyboard.press(key);
+    await expect(field).toHaveValue("Ab");
+    await expect(value(page)).toHaveText(text);
+  },
+);
+
+test("a node of its owner is copied with what it knows", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await open(page, "Additions");
+  await textIn(page).getByText("now").click();
+  await page.keyboard.press("ControlOrMeta+a");
+  await page.keyboard.press("ControlOrMeta+c");
+  const copied = await page.evaluate(async () => {
+    const [item] = await navigator.clipboard.read();
+    return (await item?.getType("text/html"))?.text();
+  });
+  expect(copied).toContain('<span data-person="7">@Ines</span>');
+  await page.keyboard.press("ControlOrMeta+v");
+  await expect(value(page)).toContainText('<span data-person="7">@Ines</span>');
+  await expect(value(page)).toContainText('<span data-place=""></span>');
+});
