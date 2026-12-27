@@ -21,7 +21,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
 | [0.3.1: two more whole templates](#031-two-more-whole-templates) | planned | 2 to come |
-| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 8 finished, 1 being made, 1,069 to come |
+| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 14 finished, 1 being made, 1,063 to come |
 | [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 777 to come |
 | [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 643 to come |
 | [0.3.0: from 416 components to 669](#030-from-416-components-to-669) | **out, the newest** |  |
@@ -45,7 +45,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 | **CSS variables**: settings for colours, sizes and corners | 1,269 | 0 | 0 | **1,269** | 6,000 or more | 0.6.0 | 21 % `■■□□□□□□□□` |
 | **A Figma kit** for designers | 0 | 0 | +1 | **1** | 1 | 0.3.1 | 0 % `▨▨▨▨▨▨▨▨▨▨` |
 | **Themes**: ready-made looks | 1 | 0 | 0 | **1** | 180 or more | 0.6.0 | 0 % `□□□□□□□□□□` |
-| **Hooks**: small helpers for developers | 105 | 0 | 0 | **105** | 600 or more | 0.6.0 | 17 % `■□□□□□□□□□` |
+| **Hooks**: small helpers for developers | 105 | +6 | 0 | **111** | 600 or more | 0.6.0 | 18 % `■□□□□□□□□□` |
 
 <!-- /sync:goals -->
 
@@ -243,7 +243,7 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 
 <!-- sync:finished -->
 
-**8 pieces wait for 0.4.0.** [The page on 0.4.0](docs/roadmap/0.4.0.md) says of each what it is.
+**14 pieces wait for 0.4.0.** [The page on 0.4.0](docs/roadmap/0.4.0.md) says of each what it is.
 
 <details>
 <summary>Components: 5</summary>
@@ -259,6 +259,13 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 <summary>Sections and pages for apps: 3</summary>
 
 - **Settings:** Assistant Settings, Payment Failed, Usage and Limits
+
+</details>
+
+<details>
+<summary>For developers: 6</summary>
+
+- **Hooks:** useComposing, useDoublePress, useHover, useItemList, useListKeys, useSteadyValue
 
 </details>
 
@@ -499,7 +506,7 @@ Accounts and Billing, Online Shop
 
 <!-- sync:plan-0.4.0 -->
 
-**By name:** 8 finished, 1 being made, 1,069 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,830 React components.
+**By name:** 14 finished, 1 being made, 1,063 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,830 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -511,7 +518,7 @@ Accounts and Billing, Online Shop
 | Sections and pages for apps | 3 | 0 | 144 |
 | Sections and pages for shops and bookings | 0 | 0 | 64 |
 | Whole templates | 0 | 0 | 8 |
-| For developers | 0 | 0 | 44 |
+| For developers | 6 | 0 | 38 |
 | Themes and styles | 0 | 0 | 13 |
 
 Still to come in 0.4.0:
@@ -602,9 +609,9 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 </details>
 
 <details>
-<summary>For developers: 44</summary>
+<summary>For developers: 38</summary>
 
-- **Hooks:** useCodeScanner, useComposing, useDashboardState, useDeviceTilt, useDoublePress, useDownload, useEffectBudget, useGamepad, useHover, useItemList, useListKeys, useLoad, useLoadPages, useLocalDatabase, useLocalFile, useMediaDevices, useOutbox, usePosition, usePreload, usePushMessages, useRevealInvalid with tabs, useScreenShare, useSearchList, useSendOnLeave, useServerClock, useServerEvents, useSpeech, useSteadyValue, useTabLeader, useTabTalk, useTaskQueue, useTogether, useTurnGesture, useTween, useTwoFingers, useUpload, useVariant, useViewTime
+- **Hooks:** useCodeScanner, useDashboardState, useDeviceTilt, useDownload, useEffectBudget, useGamepad, useLoad, useLoadPages, useLocalDatabase, useLocalFile, useMediaDevices, useOutbox, usePosition, usePreload, usePushMessages, useRevealInvalid with tabs, useScreenShare, useSearchList, useSendOnLeave, useServerClock, useServerEvents, useSpeech, useTabLeader, useTabTalk, useTaskQueue, useTogether, useTurnGesture, useTween, useTwoFingers, useUpload, useVariant, useViewTime
 - **Helpers without a page of their own:** Pattern Tiles, Shader Parts, Tile Math, useCanvasLayer, useShaderLayer, useThemeInks
 
 </details>
@@ -658,12 +665,13 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 
 <!-- sync:next -->
 
-**Ready so far, and not released yet: 8 more React components.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
+**Ready so far, and not released yet: 8 more React components and 6 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
 
 | In 0.4.0 | In all | New | What they are |
 |:---|---:|---:|:---|
 | [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 674 | 5 | Each with a live preview, its code, its props and accessibility notes |
 | The same in every variant, size and state | 30,007 | 34 | Every combination that you can ask for with props |
+| [Hooks](https://glowyx-ui.com/docs/hooks/) | 111 | 6 | Among the new ones: useListKeys, useHover, useItemList, useComposing |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 151 | 3 | Parts of a page and whole pages, to copy |
 
 <details>

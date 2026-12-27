@@ -21677,6 +21677,18 @@
       ]
     },
     {
+      "name": "use-composing",
+      "type": "registry:hook",
+      "title": "useComposing",
+      "description": "Tells while a Japanese, Chinese or Korean word is put together, so Enter waits.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-composing.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-confirm-press",
       "type": "registry:hook",
       "title": "useConfirmPress",
@@ -21828,6 +21840,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-document-title.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-double-press",
+      "type": "registry:hook",
+      "title": "useDoublePress",
+      "description": "Tells one press from two, by mouse and by finger, and waits only if you ask it to.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-double-press.ts",
           "type": "registry:hook"
         }
       ]
@@ -22085,6 +22109,18 @@
       ]
     },
     {
+      "name": "use-hover",
+      "type": "registry:hook",
+      "title": "useHover",
+      "description": "Tells whether a pointer rests on an element, with a short wait if you like.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-hover.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-hydrated",
       "type": "registry:hook",
       "title": "useHydrated",
@@ -22193,6 +22229,18 @@
       ]
     },
     {
+      "name": "use-item-list",
+      "type": "registry:hook",
+      "title": "useItemList",
+      "description": "A list or a set in state with add, move, change and remove, and keys that stay.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-item-list.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-keyboard-inset",
       "type": "registry:hook",
       "title": "useKeyboardInset",
@@ -22224,6 +22272,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-leave-guard.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-list-keys",
+      "type": "registry:hook",
+      "title": "useListKeys",
+      "description": "Keys like a mail program's for a list: move, open, choose, and one letter to act.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-list-keys.ts",
           "type": "registry:hook"
         }
       ]
@@ -22620,6 +22680,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-steady-pending.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-steady-value",
+      "type": "registry:hook",
+      "title": "useSteadyValue",
+      "description": "Hands out the same object while its content is the same, so nothing runs again.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-steady-value.ts",
           "type": "registry:hook"
         }
       ]
@@ -25764,6 +25836,30 @@
       "files": [
         {
           "path": "packages/ui/src/lib/link-preview-address.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "list-keys-focus",
+      "type": "registry:lib",
+      "title": "List Keys Focus",
+      "description": "Keeps one Tab stop in a list of rows and moves the focus between them.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/list-keys-focus.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "list-keys-press",
+      "type": "registry:lib",
+      "title": "List Keys Press",
+      "description": "Says what a press asks of a list of rows, and lists those keys.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/list-keys-press.ts",
           "type": "registry:lib"
         }
       ]

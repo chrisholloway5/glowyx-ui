@@ -1231,6 +1231,8 @@ import linkPreviewAddressItem from "../content/items/link-preview-address.ts";
 import liquidGaugeItem from "../content/items/liquid-gauge.ts";
 import listItem from "../content/items/list.ts";
 import listDetailItem from "../content/items/list-detail.ts";
+import listKeysFocusItem from "../content/items/list-keys-focus.ts";
+import listKeysPressItem from "../content/items/list-keys-press.ts";
 import listboxItem from "../content/items/listbox.ts";
 import liveChartItem from "../content/items/live-chart.ts";
 import liveChartMathItem from "../content/items/live-chart-math.ts";
@@ -1874,6 +1876,7 @@ import useChartMotionItem from "../content/items/use-chart-motion.ts";
 import useChartRangeItem from "../content/items/use-chart-range.ts";
 import useChartSizeItem from "../content/items/use-chart-size.ts";
 import useClickOutsideItem from "../content/items/use-click-outside.ts";
+import useComposingItem from "../content/items/use-composing.ts";
 import useConfirmPressItem from "../content/items/use-confirm-press.ts";
 import useConnectionItem from "../content/items/use-connection.ts";
 import useControllableStateItem from "../content/items/use-controllable-state.ts";
@@ -1890,6 +1893,7 @@ import useDialogBodyItem from "../content/items/use-dialog-body.ts";
 import useDismissedItem from "../content/items/use-dismissed.ts";
 import useDocumentOrderItem from "../content/items/use-document-order.ts";
 import useDocumentTitleItem from "../content/items/use-document-title.ts";
+import useDoublePressItem from "../content/items/use-double-press.ts";
 import useDraftItem from "../content/items/use-draft.ts";
 import useDragGestureItem from "../content/items/use-drag-gesture.ts";
 import useDragOrderItem from "../content/items/use-drag-order.ts";
@@ -1920,6 +1924,7 @@ import useHeatmapPlaceItem from "../content/items/use-heatmap-place.ts";
 import useHeldKeyItem from "../content/items/use-held-key.ts";
 import useHierarchyViewItem from "../content/items/use-hierarchy-view.ts";
 import useHotkeyItem from "../content/items/use-hotkey.ts";
+import useHoverItem from "../content/items/use-hover.ts";
 import useHydratedItem from "../content/items/use-hydrated.ts";
 import useIconMotionItem from "../content/items/use-icon-motion.ts";
 import useIdleItem from "../content/items/use-idle.ts";
@@ -1930,10 +1935,12 @@ import useInputKindItem from "../content/items/use-input-kind.ts";
 import useIntervalItem from "../content/items/use-interval.ts";
 import useIsCutItem from "../content/items/use-is-cut.ts";
 import useIsomorphicLayoutEffectItem from "../content/items/use-isomorphic-layout-effect.ts";
+import useItemListItem from "../content/items/use-item-list.ts";
 import useJourneyMapPaperItem from "../content/items/use-journey-map-paper.ts";
 import useKeyboardInsetItem from "../content/items/use-keyboard-inset.ts";
 import useLayoutMotionItem from "../content/items/use-layout-motion.ts";
 import useLeaveGuardItem from "../content/items/use-leave-guard.ts";
+import useListKeysItem from "../content/items/use-list-keys.ts";
 import useListPlaceItem from "../content/items/use-list-place.ts";
 import useLoaderItem from "../content/items/use-loader.ts";
 import useLongPressItem from "../content/items/use-long-press.ts";
@@ -1985,6 +1992,7 @@ import useSortableTreeDragItem from "../content/items/use-sortable-tree-drag.ts"
 import useSoundItem from "../content/items/use-sound.ts";
 import useStableCallbackItem from "../content/items/use-stable-callback.ts";
 import useSteadyPendingItem from "../content/items/use-steady-pending.ts";
+import useSteadyValueItem from "../content/items/use-steady-value.ts";
 import useStepUpItem from "../content/items/use-step-up.ts";
 import useStepsItem from "../content/items/use-steps.ts";
 import useStickToBottomItem from "../content/items/use-stick-to-bottom.ts";
@@ -3503,6 +3511,7 @@ export const items = listOf(
   useAutoAdvanceItem,
   useBreakpointItem,
   useClickOutsideItem,
+  useComposingItem,
   useConfirmPressItem,
   useConnectionItem,
   useControllableStateItem,
@@ -3516,6 +3525,7 @@ export const items = listOf(
   useDismissedItem,
   useDocumentOrderItem,
   useDocumentTitleItem,
+  useDoublePressItem,
   useDraftItem,
   useDragGestureItem,
   useDragOrderItem,
@@ -3537,6 +3547,7 @@ export const items = listOf(
   useHashItem,
   useHeldKeyItem,
   useHotkeyItem,
+  useHoverItem,
   useHydratedItem,
   useIdleItem,
   useImageColorsItem,
@@ -3546,9 +3557,11 @@ export const items = listOf(
   useInViewItem,
   useIsCutItem,
   useIsomorphicLayoutEffectItem,
+  useItemListItem,
   useKeyboardInsetItem,
   useLayoutMotionItem,
   useLeaveGuardItem,
+  useListKeysItem,
   useLongPressItem,
   useMediaQueryItem,
   useMediaStateItem,
@@ -3582,6 +3595,7 @@ export const items = listOf(
   useSoundItem,
   useStableCallbackItem,
   useSteadyPendingItem,
+  useSteadyValueItem,
   useStepsItem,
   useStepUpItem,
   useStickToBottomItem,
@@ -3845,6 +3859,8 @@ export const items = listOf(
   linearGaugeTextsItem,
   linkClickItem,
   linkPreviewAddressItem,
+  listKeysFocusItem,
+  listKeysPressItem,
   liveChartMathItem,
   loadWebFontItem,
   locatorMapPlacesItem,

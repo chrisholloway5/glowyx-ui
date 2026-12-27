@@ -152,6 +152,25 @@ function Opened() {
   );
 }
 
+/** A button that sorts stands in the list, above the rows. */
+function Sorted({ heading }: { heading?: boolean }) {
+  const [ids, set] = useState(["a", "b"]);
+  setIds = set;
+  const title = useRef<HTMLHeadingElement>(null);
+  keys = useListKeys({ ids, label: "Small", emptyFocus: heading ? title : undefined });
+  return (
+    <>
+      <h2 ref={title}>Small</h2>
+      <div {...keys.listProps}>
+        <button type="button">Sort</button>
+        {ids.map((id) => (
+          <div key={id} {...keys.rowProps(id)} />
+        ))}
+      </div>
+    </>
+  );
+}
+
 const draw = (ui: ReactNode = <Mail />) => render(ui, { wrapper: StrictMode });
 const at = () => document.activeElement as HTMLElement;
 /** Where the focus is, as "row column". */
@@ -690,6 +709,41 @@ describe("useListKeys", () => {
     expect(
       keys.help.map(({ label }) => label).filter((label) => /choose|choice/i.test(label)),
     ).toEqual([]);
+  });
+
+  it("acts on one row after the other", () => {
+    const run = vi.fn((gone: string[]) =>
+      setIds(five.filter((id) => id < (gone[0] as string) || id === "e")),
+    );
+    draw(<Mail actions={[{ key: "x", label: "Remove", run }]} />);
+    go("c");
+    press("x");
+    press("x");
+    expect(run.mock.calls).toEqual([[["c"]], [["e"]]]);
+  });
+
+  it("takes no focus when it begins without rows, or loses them unused", () => {
+    const view = draw(<Mail start={[]} />);
+    expect(at()).toBe(document.body);
+    view.unmount();
+    draw();
+    act(() => setIds([]));
+    expect(at()).toBe(document.body);
+  });
+
+  it("leaves the focus on what stands above the rows when they go", () => {
+    draw(<Sorted heading />);
+    const sort = screen.getByRole("button", { name: "Sort" });
+    act(() => sort.focus());
+    act(() => setIds([]));
+    expect(at()).toBe(sort);
+  });
+
+  it("lets the focus go with the last row when it has nowhere to go", () => {
+    draw(<Sorted />);
+    act(() => keys.focus());
+    act(() => setIds([]));
+    expect(at()).toBe(document.body);
   });
 
   it("leaves a focus outside alone when all rows go", () => {

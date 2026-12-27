@@ -6,7 +6,7 @@
     "icons": 7085,
     "fonts": 532,
     "variables": 1269,
-    "hooks": 105,
+    "hooks": 111,
     "themes": 1,
     "kits": 0
   },
@@ -23,6 +23,14 @@
     },
     "feedback": {
       "two-person-release": "Two Person Release | A change by one person waits until a second one releases it, in plain sight."
+    },
+    "hooks": {
+      "use-composing": "useComposing | Tells while a Japanese, Chinese or Korean word is put together, so Enter waits.",
+      "use-double-press": "useDoublePress | Tells one press from two, by mouse and by finger, and waits only if you ask it to.",
+      "use-hover": "useHover | Tells whether a pointer rests on an element, with a short wait if you like.",
+      "use-item-list": "useItemList | A list or a set in state with add, move, change and remove, and keys that stay.",
+      "use-list-keys": "useListKeys | Keys like a mail program's for a list: move, open, choose, and one letter to act.",
+      "use-steady-value": "useSteadyValue | Hands out the same object while its content is the same, so nothing runs again."
     },
     "sections-settings": {
       "settings-assistant": "Assistant Settings | How the app's assistant behaves: its manner, what it remembers, what it may touch.",

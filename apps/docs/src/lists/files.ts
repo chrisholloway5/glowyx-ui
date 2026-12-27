@@ -27549,6 +27549,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   ],
   "use-breakpoint": ["hooks/use-breakpoint", "lib/media-store", "lib/use-store"],
   "use-click-outside": ["hooks/use-click-outside", "hooks/use-attach", "hooks/use-stable-callback"],
+  "use-composing": ["hooks/use-composing", "hooks/use-attach"],
   "use-confirm-press": ["hooks/use-confirm-press", "hooks/use-stable-callback"],
   "use-connection": ["hooks/use-connection", "hooks/use-page-visible", "lib/use-store"],
   "use-controllable-state": ["hooks/use-controllable-state", "hooks/use-stable-callback"],
@@ -27596,6 +27597,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   ],
   "use-document-order": ["hooks/use-document-order", "hooks/use-isomorphic-layout-effect"],
   "use-document-title": ["hooks/use-document-title", "hooks/use-isomorphic-layout-effect"],
+  "use-double-press": ["hooks/use-double-press"],
   "use-draft": ["hooks/use-draft", "lib/remembered"],
   "use-drag-gesture": ["hooks/use-drag-gesture", "hooks/use-attach", "lib/hotkey"],
   "use-drag-order": [
@@ -27690,6 +27692,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   "use-hash": ["hooks/use-hash", "hooks/use-isomorphic-layout-effect", "lib/use-store"],
   "use-held-key": ["hooks/use-held-key", "hooks/use-stable-callback", "lib/hotkey"],
   "use-hotkey": ["hooks/use-hotkey", "hooks/use-attach", "hooks/use-stable-callback", "lib/hotkey"],
+  "use-hover": ["hooks/use-hover", "hooks/use-attach", "hooks/use-stable-callback"],
   "use-hydrated": ["hooks/use-hydrated", "lib/use-store"],
   "use-idle": ["hooks/use-idle", "hooks/use-stable-callback"],
   "use-image-colors": [
@@ -27704,6 +27707,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   "use-interval": ["hooks/use-interval", "hooks/use-stable-callback"],
   "use-is-cut": ["hooks/use-is-cut"],
   "use-isomorphic-layout-effect": ["hooks/use-isomorphic-layout-effect"],
+  "use-item-list": ["hooks/use-item-list"],
   "use-keyboard-inset": ["hooks/use-keyboard-inset", "lib/hotkey", "lib/use-store"],
   "use-layout-motion": [
     "hooks/use-layout-motion",
@@ -27713,6 +27717,18 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/use-store",
   ],
   "use-leave-guard": ["hooks/use-leave-guard", "hooks/use-stable-callback", "lib/link-click"],
+  "use-list-keys": [
+    "hooks/use-list-keys",
+    "hooks/use-attach",
+    "hooks/use-controllable-state",
+    "hooks/use-hotkey",
+    "hooks/use-isomorphic-layout-effect",
+    "hooks/use-stable-callback",
+    "lib/hotkey",
+    "lib/list-keys-focus",
+    "lib/list-keys-press",
+    "lib/tabbable",
+  ],
   "use-long-press": ["hooks/use-long-press"],
   "use-media-query": ["hooks/use-media-query", "lib/media-store", "lib/use-store"],
   "use-media-state": ["hooks/use-media-state"],
@@ -27791,6 +27807,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   "use-sound": ["hooks/use-sound", "hooks/use-stable-callback"],
   "use-stable-callback": ["hooks/use-stable-callback"],
   "use-steady-pending": ["hooks/use-steady-pending"],
+  "use-steady-value": ["hooks/use-steady-value", "hooks/use-isomorphic-layout-effect"],
   "use-step-up": ["hooks/use-step-up", "hooks/use-form-submit"],
   "use-steps": ["hooks/use-steps"],
   "use-stick-to-bottom": [

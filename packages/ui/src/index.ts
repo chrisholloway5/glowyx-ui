@@ -8067,6 +8067,7 @@ export type { ChartAnimate } from "./hooks/use-chart-motion.js";
 export type { ChartRange } from "./hooks/use-chart-range.js";
 export { type ChartSize, useChartSize } from "./hooks/use-chart-size.js";
 export { type UseClickOutsideOptions, useClickOutside } from "./hooks/use-click-outside.js";
+export { type UseComposingReturn, useComposing } from "./hooks/use-composing.js";
 export {
   type UseConfirmPressOptions,
   type UseConfirmPressReturn,
@@ -8140,6 +8141,12 @@ export {
   useOrderLookup,
 } from "./hooks/use-document-order.js";
 export { type UseDocumentTitleOptions, useDocumentTitle } from "./hooks/use-document-title.js";
+export {
+  type DoublePressEvent,
+  type UseDoublePressOptions,
+  type UseDoublePressReturn,
+  useDoublePress,
+} from "./hooks/use-double-press.js";
 export {
   clearDraft,
   type DraftInfo,
@@ -8237,6 +8244,7 @@ export {
 export { type UseHashOptions, useHash } from "./hooks/use-hash.js";
 export { type UseHeldKeyOptions, useHeldKey } from "./hooks/use-held-key.js";
 export { type UseHotkeyOptions, useHotkey } from "./hooks/use-hotkey.js";
+export { type UseHoverOptions, useHover } from "./hooks/use-hover.js";
 export { useHydrated } from "./hooks/use-hydrated.js";
 export {
   type IconMotionActions,
@@ -8262,6 +8270,12 @@ export { type UseIntervalOptions, useInterval } from "./hooks/use-interval.js";
 export { type UseIsCutOptions, type UseIsCutReturn, useIsCut } from "./hooks/use-is-cut.js";
 export { useIsomorphicLayoutEffect } from "./hooks/use-isomorphic-layout-effect.js";
 export {
+  type ItemListEntry,
+  type UseItemListOptions,
+  type UseItemListReturn,
+  useItemList,
+} from "./hooks/use-item-list.js";
+export {
   type KeyboardInset,
   type UseKeyboardInsetOptions,
   useKeyboardInset,
@@ -8273,6 +8287,16 @@ export {
   type UseLeaveGuardReturn,
   useLeaveGuard,
 } from "./hooks/use-leave-guard.js";
+export {
+  type UseListKeysAction,
+  type UseListKeysCellProps,
+  type UseListKeysLabels,
+  type UseListKeysListProps,
+  type UseListKeysOptions,
+  type UseListKeysReturn,
+  type UseListKeysRowProps,
+  useListKeys,
+} from "./hooks/use-list-keys.js";
 export {
   type UseListPlaceOptions,
   type UseListPlaceReturn,
@@ -8430,6 +8454,11 @@ export {
 export { type UseSoundOptions, type UseSoundReturn, useSound } from "./hooks/use-sound.js";
 export { useStableCallback } from "./hooks/use-stable-callback.js";
 export { type UseSteadyPendingOptions, useSteadyPending } from "./hooks/use-steady-pending.js";
+export {
+  sameContent,
+  type UseSteadyValueOptions,
+  useSteadyValue,
+} from "./hooks/use-steady-value.js";
 export {
   type ConfirmIdentityProps,
   type Protect,
