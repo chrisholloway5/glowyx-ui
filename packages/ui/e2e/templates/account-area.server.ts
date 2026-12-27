@@ -786,6 +786,13 @@ export function serverTests(): void {
       expect(await billsOf(odile)).toEqual([]);
     });
 
+    test("a bill that is paid by transfer is open until the money is there", async () => {
+      setClock(noon);
+      const odile = await as("owner+proven+bill");
+      await odile.get("changePlan", { ...ten, seats: 12, dueNow: "3.67", key: "one" });
+      expect((await billsOf(odile))[0]).toMatchObject({ amount: "3.67", status: "open" });
+    });
+
     const openBill = async (visitor: Visitor) => visitor.get<LateBill>("openBill");
     /** What the page sends when somebody presses "Pay". */
     const orderOf = async (visitor: Visitor) => {

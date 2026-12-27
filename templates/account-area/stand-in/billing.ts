@@ -59,16 +59,20 @@ const dayIn = (day: string) =>
 
 const isFree = (plan: KeptPlan) => priceOf(plan) === 0;
 
-/** What is less than nothing is paid back, and that has a bill as well. */
+/**
+ * What is less than nothing is paid back, and that has a bill as well. By transfer nobody has paid it yet: it stays
+ * open until the money is there.
+ */
 function writeBill(place: Place, lines: KeptBill["lines"]): void {
   const amount = lines.reduce((sum, line) => sum + line.amount, 0);
   if (amount === 0) return;
+  const isPaid = place.payment?.kind !== "bill";
   const last = Number(place.bills[0]?.number.split("-")[1] ?? 0);
   place.bills.unshift({
     number: `SNK-${String(last + 1).padStart(4, "0")}`,
     date: dayOf(Date.now()),
     lines,
-    status: amount > 0 ? "paid" : "refunded",
+    status: amount < 0 ? "refunded" : isPaid ? "paid" : "open",
   });
 }
 
