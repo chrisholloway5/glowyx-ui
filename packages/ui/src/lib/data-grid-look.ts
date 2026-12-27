@@ -19,11 +19,24 @@ export const cellFrame =
 export const numberCell =
   "sticky start-0 select-none bg-muted p-0 text-center font-normal text-muted-foreground tabular-nums";
 
+/**
+ * The line that the other columns go under. At the end it lies over that of the column before it, for as long as this
+ * one stands beside it.
+ */
+const pinLine = {
+  start: "border-border border-e-(length:--glowyx-line,1px)",
+  end: "border-border shadow-[calc(-1*var(--glowyx-line,1px))_0_var(--border)] rtl:shadow-[var(--glowyx-line,1px)_0_var(--border)] forced-colors:border-s-(length:--glowyx-line,1px)",
+};
+
 /** Where a column stays that the others scroll under. */
 export function pinOf({ starts, pins }: GridColumns, at: number) {
   const count = starts.length - 1;
-  if (at < pins.start) return { side: "start", style: { insetInlineStart: rem(starts[at] ?? 0) } };
+  if (at < pins.start) {
+    const line = at === pins.start - 1 && pinLine.start;
+    return { side: "start", line, style: { insetInlineStart: rem(starts[at] ?? 0) } };
+  }
   if (at < count - pins.end) return undefined;
+  const line = at === count - pins.end && pinLine.end;
   const after = (starts[count] ?? 0) - (starts[at + 1] ?? 0);
-  return { side: "end", style: { insetInlineEnd: rem(after) } };
+  return { side: "end", line, style: { insetInlineEnd: rem(after) } };
 }

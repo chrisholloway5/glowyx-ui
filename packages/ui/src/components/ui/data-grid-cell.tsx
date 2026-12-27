@@ -116,6 +116,7 @@ export const GridCell = memo(
         marked,
         toned,
         pin ? "sticky z-3 bg-card" : "relative",
+        pin?.line,
         // What hangs out of a cell that stays lies over the ones below it.
         pin && (has(sign.active) || isEdited ? "z-4" : "hover:z-4"),
         column.align === "end" && "text-end tabular-nums",

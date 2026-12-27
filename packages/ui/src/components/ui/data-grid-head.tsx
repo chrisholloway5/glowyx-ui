@@ -93,6 +93,7 @@ export const GridHead = memo(function GridHead({
       pin ? "z-5" : "z-4",
       cellHeights[size],
       cellLines[lines],
+      pin?.line,
       cellFrame,
     ),
   };
