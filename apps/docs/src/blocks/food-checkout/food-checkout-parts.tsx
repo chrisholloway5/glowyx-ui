@@ -1,19 +1,12 @@
 "use client";
 
 import {
-  BottomSheet,
-  BottomSheetBody,
-  BottomSheetContent,
-  BottomSheetFooter,
-  BottomSheetHeader,
-  BottomSheetTitle,
   Button,
   Checkbox,
   ChoiceCardDescription,
   ChoiceCardTitle,
   ChoiceChip,
   ChoiceChips,
-  CurrencyInput,
   Field,
   FieldDescription,
   FieldError,
@@ -30,6 +23,7 @@ import {
   PaymentMethodPicker,
   RadioCard,
   RadioGroup,
+  Spinner,
   Textarea,
   TimeSlots,
   toWallTime,
@@ -38,6 +32,8 @@ import { ChevronRightIcon, type LucideIcon } from "lucide-react";
 import { type ReactNode, useId, useRef, useState } from "react";
 import type { FoodMethod, collection as ourCollection } from "./food-checkout-data";
 import type { FoodCheckoutLabels } from "./food-checkout-desk";
+import type { FoodOwnTip } from "./food-checkout-own-tip";
+import type { FoodSheet } from "./food-checkout-sheet";
 import {
   type FoodPlace,
   type FoodTimes,
@@ -57,6 +53,10 @@ export function FoodPart({
   isMissing,
   isOpen,
   onOpenChange,
+  Sheet,
+  isSlow,
+  isLost,
+  onNear,
   level,
   labels,
   children,
@@ -69,6 +69,14 @@ export function FoodPart({
   isMissing: boolean;
   isOpen: boolean;
   onOpenChange: (isOpen: boolean) => void;
+  /** What it opens in on a phone, once that has been fetched. */
+  Sheet: typeof FoodSheet | undefined;
+  /** Whether that takes a while. */
+  isSlow: boolean;
+  /** Whether it couldn't be fetched. */
+  isLost: boolean;
+  /** Somebody comes near the row. */
+  onNear: () => void;
   level: 2 | 3 | 4 | 5 | 6;
   labels: FoodCheckoutLabels;
   children: ReactNode;
@@ -99,6 +107,8 @@ export function FoodPart({
           data-row=""
           aria-haspopup="dialog"
           onClick={() => onOpenChange(true)}
+          onPointerEnter={onNear}
+          onFocus={onNear}
           className="flex min-h-16 w-full min-w-0 cursor-(--glowyx-cursor-action,pointer) items-center gap-3 rounded-[inherit] px-4 py-3 text-start focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-ring focus-visible:-outline-offset-2 @2xl/section:hidden"
         >
           <Icon aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
@@ -114,27 +124,32 @@ export function FoodPart({
               {value}
             </span>
           </span>
-          <ChevronRightIcon
-            aria-hidden="true"
-            className="size-4 shrink-0 text-muted-foreground rtl:rotate-180"
-          />
+          {isSlow ? (
+            <Spinner decorative className="size-4 text-muted-foreground" />
+          ) : (
+            <ChevronRightIcon
+              aria-hidden="true"
+              className="size-4 shrink-0 text-muted-foreground rtl:rotate-180"
+            />
+          )}
         </button>
       </Heading>
+      {isLost && (
+        <InlineMessage
+          tone="error"
+          toneLabel={null}
+          size="md"
+          className="px-4 pb-3 @2xl/section:hidden"
+        >
+          {labels.lost}
+        </InlineMessage>
+      )}
       <div className="mt-4 hidden min-w-0 @2xl/section:block">{form(`${id}-card`, () => {})}</div>
-      <BottomSheet open={isOpen} onOpenChange={onOpenChange}>
-        {/* A press doesn't focus a button in Safari, so it wouldn't be found again by itself. */}
-        <BottomSheetContent finalFocus={row} handleLabels={{ close: labels.close }}>
-          <BottomSheetHeader>
-            <BottomSheetTitle>{title}</BottomSheetTitle>
-          </BottomSheetHeader>
-          <BottomSheetBody>{form(`${id}-sheet`, () => onOpenChange(false))}</BottomSheetBody>
-          <BottomSheetFooter>
-            <Button type="submit" form={`${id}-sheet`} className={wraps}>
-              {labels.done}
-            </Button>
-          </BottomSheetFooter>
-        </BottomSheetContent>
-      </BottomSheet>
+      {Sheet && (
+        <Sheet {...{ title, isOpen, onOpenChange, row, labels }} formId={`${id}-sheet`}>
+          {form(`${id}-sheet`, () => onOpenChange(false))}
+        </Sheet>
+      )}
     </section>
   );
 }
@@ -432,6 +447,9 @@ export function TipFields({
   tips,
   tip,
   onTip,
+  OwnTip,
+  isLost,
+  onNear,
   dishes,
   currency,
   locale,
@@ -440,6 +458,12 @@ export function TipFields({
   tips: readonly number[];
   tip: FoodTip;
   onTip: (tip: FoodTip) => void;
+  /** The field for a sum of one's own, once that has been fetched. */
+  OwnTip: typeof FoodOwnTip | undefined;
+  /** Whether it couldn't be fetched. */
+  isLost: boolean;
+  /** Somebody comes near the chip that shows it. */
+  onNear: () => void;
   /** What the dishes come to, of which the tip is a part. */
   dishes: string;
   currency: string;
@@ -469,20 +493,30 @@ export function TipFields({
             </span>
           </ChoiceChip>
         ))}
-        <ChoiceChip value="own">{labels.ownTip}</ChoiceChip>
+        <ChoiceChip value="own" onPointerEnter={onNear} onFocus={onNear}>
+          {labels.ownTip}
+        </ChoiceChip>
       </ChoiceChips>
       {isOwn && (
         <Field name="tip" className="max-w-48">
           <FieldLabel>{labels.ownTipSum}</FieldLabel>
-          <CurrencyInput
-            currency={currency}
-            locale={locale}
-            min="0"
-            value={tip.amount === "0" ? null : tip.amount}
-            onValueChange={(amount) => onTip({ amount: amount ?? "0" })}
-          />
+          {OwnTip ? (
+            <OwnTip
+              {...{ currency, locale }}
+              amount={tip.amount}
+              onAmount={(amount) => onTip({ amount })}
+            />
+          ) : (
+            // As high as the field that takes its place, so that nothing moves.
+            <Input disabled />
+          )}
           <FieldError />
         </Field>
+      )}
+      {isLost && (
+        <InlineMessage tone="error" toneLabel={null} size="md">
+          {labels.lost}
+        </InlineMessage>
       )}
       <p className="m-0 text-pretty text-muted-foreground text-sm">{labels.tipWhere}</p>
     </>

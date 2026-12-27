@@ -2,7 +2,7 @@
 import "../../../../../packages/ui/test/setup";
 import { act, cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { FoodCheckout, type FoodCheckoutProps } from "./food-checkout";
 import * as data from "./food-checkout-data";
@@ -27,6 +27,8 @@ testSectionContract(FoodCheckout, {
   ],
 });
 
+// Fetched with the first press. Here they are there already, so that no test waits for the disk.
+beforeAll(() => Promise.all([import("./food-checkout-sheet"), import("./food-checkout-own-tip")]));
 afterEach(cleanup);
 
 const user = userEvent.setup({ delay: null });
@@ -49,6 +51,13 @@ const sums = () => {
   return all[all.length - 1] as HTMLElement;
 };
 const button = () => screen.getByRole("button", { name: /^(Order|Ask once more)/ });
+/** The field comes with the chip that asks for it. */
+const ownTip = async () => {
+  const tip = part("Tip for the rider");
+  await user.click(tip.getByRole("radio", { name: "Another sum" }));
+  await waitFor(() => expect(tip.getByRole("textbox", { name: "Your tip" })).toBeEnabled());
+  return tip.getByRole("textbox", { name: "Your tip" });
+};
 /** The button takes no press that was meant for the sum before. */
 const later = () => act(() => new Promise((ready) => setTimeout(ready, 520)));
 
@@ -62,9 +71,9 @@ describe("FoodCheckout", () => {
     await user.click(tip.getByRole("radio", { name: "10%, €3.53" }));
     expect(sums()).toHaveTextContent("Tip for the rider€3.53");
     expect(button()).toHaveAccessibleName("Order, €41.73");
-    await user.click(tip.getByRole("radio", { name: "Another sum" }));
+    const field = await ownTip();
     expect(button()).toHaveAccessibleName("Order, €38.20");
-    await user.type(tip.getByRole("textbox", { name: "Your tip" }), "2");
+    await user.type(field, "2");
     await user.tab();
     expect(button()).toHaveAccessibleName("Order, €40.20");
   });
@@ -378,8 +387,7 @@ describe("FoodCheckout", () => {
     expect(within(change).getByRole("radio", { name: "I have it exactly" })).toBeChecked();
     await user.click(within(change).getByRole("radio", { name: "€40.00" }));
     await user.click(part("Tip for the rider").getByRole("radio", { name: /^15%/ }));
-    await user.click(part("Tip for the rider").getByRole("radio", { name: "Another sum" }));
-    await user.type(part("Tip for the rider").getByRole("textbox", { name: "Your tip" }), "6");
+    await user.type(await ownTip(), "6");
     await user.tab();
     expect(button()).toHaveAccessibleDescription("Choose the note you pay with");
     await user.click(within(change).getByRole("radio", { name: "€50.00" }));
@@ -423,6 +431,42 @@ describe("FoodCheckout", () => {
     await user.click(within(sheet).getByRole("button", { name: "Done" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(row).toHaveAccessibleName("Where it goes Rua da Palmeira 31");
+  });
+
+  it("says so when a part or a field can't be fetched, and tries again with the next press", async () => {
+    const offline = () => {
+      throw new Error("offline");
+    };
+    // It is said half a second later than it is shown, once more for who only hears the page.
+    const isTold = () =>
+      waitFor(() => expect(screen.getAllByText(data.labels.lost)).toHaveLength(2), {
+        timeout: 4000,
+      });
+    vi.doMock("./food-checkout-sheet", offline);
+    vi.doMock("./food-checkout-own-tip", offline);
+    start();
+    const row = part("When").getByRole("button", { name: /^When/ });
+    await user.click(row);
+    await isTold();
+    expect(part("When").getByText(data.labels.lost)).toBeVisible();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    vi.doUnmock("./food-checkout-sheet");
+    await user.click(row);
+    expect(await screen.findByRole("dialog", {}, { timeout: 4000 })).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Done" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull(), { timeout: 4000 });
+    expect(part("When").queryByText(data.labels.lost)).toBeNull();
+
+    const tip = part("Tip for the rider");
+    await user.click(tip.getByRole("radio", { name: "Another sum" }));
+    expect(await tip.findByText(data.labels.lost, {}, { timeout: 4000 })).toBeVisible();
+    // No tip is given by somebody who couldn't say how much.
+    expect(tip.getByRole("radio", { name: "No tip" })).toBeChecked();
+    vi.doUnmock("./food-checkout-own-tip");
+    await user.type(await ownTip(), "2");
+    await user.tab();
+    expect(button()).toHaveAccessibleName("Order, €40.20");
+    expect(tip.queryByText(data.labels.lost)).toBeNull();
   });
 });
 

@@ -142,6 +142,8 @@ export const labels = {
   payment: "How you pay",
   done: "Done",
   close: "Close",
+  /** A part or a field that is fetched with the press, such as without a network. */
+  lost: "This could not be loaded. Try again.",
   /** What stands in the row of a part that is still open, and below the last button. */
   noPlace: "Add your address",
   noPerson: "Add your name and number",

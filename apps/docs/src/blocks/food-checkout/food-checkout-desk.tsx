@@ -44,6 +44,7 @@ import {
   tips as ourTips,
   usual as ourUsual,
 } from "./food-checkout-data";
+import { useLate } from "./food-checkout-late";
 import { FoodDishes, FoodSummary } from "./food-checkout-order";
 import { FoodPart, PaymentFields, PlaceFields, TimeFields, TipFields } from "./food-checkout-parts";
 import { pretendToOrder } from "./food-checkout-sample";
@@ -140,6 +141,9 @@ export interface FoodCheckoutDeskProps {
 
 type PartName = "where" | "when" | "tip" | "payment";
 
+const loadSheet = () => import("./food-checkout-sheet");
+const loadOwnTip = () => import("./food-checkout-own-tip");
+
 /** `randomUUID` is missing on a page without https. */
 const newId = () =>
   globalThis.crypto?.randomUUID?.() ??
@@ -219,6 +223,20 @@ export function FoodCheckoutDesk({
   const [declined, setDeclined] = useState<string | null>(null);
 
   const [open, setOpen] = useState<PartName | null>(null);
+  /** The part that couldn't be opened, or whose field for a sum of one's own couldn't be fetched. */
+  const [lost, setLost] = useState<PartName | "ownTip" | null>(null);
+  const lose = (what: typeof lost) => {
+    setLost(what);
+    announce(labels.lost);
+  };
+  const sheet = useLate(loadSheet, open !== null, () => {
+    lose(open);
+    setOpen(null);
+  });
+  const ownTip = useLate(loadOwnTip, "amount" in tip, () => {
+    lose("ownTip");
+    setTip(noTip);
+  });
   const [gone, setGone] = useState<readonly { line: string; instead?: FoodInstead | undefined }[]>(
     [],
   );
@@ -294,6 +312,10 @@ export function FoodCheckoutDesk({
   if (gone[0]) missing = { part: "gone", text: labels.goneOpen(nameOf(gone[0].line)) };
   if (items.length === 0) missing = { part: null, text: labels.nothing };
 
+  const show = (part: PartName | null) => {
+    setLost(null);
+    setOpen(part);
+  };
   const goneTitle = useRef<HTMLHeadingElement>(null);
   const root = useRef<HTMLDivElement>(null);
   const lead = () => {
@@ -302,7 +324,7 @@ export function FoodCheckoutDesk({
     const part = root.current?.querySelector(`[data-part=${missing.part}]`);
     const row = part?.querySelector<HTMLElement>("[data-row]");
     // On a phone the part is a row that opens, and else its first field that is wrong takes the focus.
-    if (row?.checkVisibility?.()) setOpen(missing.part);
+    if (row?.checkVisibility?.()) show(missing.part);
     else if (missing.part === "where") part?.querySelector("form")?.requestSubmit();
     else part?.querySelector<HTMLElement>("[role=radio][tabindex='0'], [role=radio]")?.focus();
   };
@@ -471,8 +493,12 @@ export function FoodCheckoutDesk({
     isMissing: missing?.part === name,
     level,
     labels,
-    isOpen: open === name,
-    onOpenChange: (isOpen: boolean) => setOpen(isOpen ? name : null),
+    Sheet: sheet.part?.FoodSheet,
+    isOpen: open === name && sheet.isReady,
+    isSlow: open === name && sheet.isSlow,
+    isLost: lost === name,
+    onNear: sheet.fetch,
+    onOpenChange: (isOpen: boolean) => show(isOpen ? name : null),
   });
 
   return (
@@ -571,8 +597,14 @@ export function FoodCheckoutDesk({
               <FoodPart {...part("tip")} title={labels.tip} icon={HandCoinsIcon}>
                 <TipFields
                   {...{ tips, tip, currency, locale, labels }}
+                  OwnTip={ownTip.part?.FoodOwnTip}
+                  isLost={lost === "ownTip"}
+                  onNear={ownTip.fetch}
                   dishes={sums.dishes}
-                  onTip={setTip}
+                  onTip={(next) => {
+                    setLost(null);
+                    setTip(next);
+                  }}
                 />
               </FoodPart>
             )}
