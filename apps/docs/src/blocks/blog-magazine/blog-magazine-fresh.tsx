@@ -1,12 +1,15 @@
 "use client";
 
-import { Button, useInterval } from "glowyx-ui";
+import { cn } from "cn";
+import { Button, buttonVariants, useInterval } from "glowyx-ui";
 import { type ReactNode, useState } from "react";
 import { countSince } from "./blog-magazine-sample";
 import { labels as ourLabels } from "./blog-magazine-words";
 
 /** Every two minutes, and not while the tab is hidden. */
 const EVERY = 120_000;
+/** So many are likely when the first are offered: their words get this much room. */
+const FEW = 12;
 
 export interface BlogMagazineFreshProps {
   /** When the page was put together, and the same as people read it. */
@@ -45,26 +48,33 @@ export function BlogMagazineFresh({
     { whenHidden: "pause" },
   );
 
+  const row = "flex min-h-9 min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-sm/5 tabular-nums";
   return (
-    // As high as its button from the start, so that the page below stays where it is.
-    <div className="flex min-h-9 min-w-0 max-w-full flex-wrap items-center gap-x-3 gap-y-1">
-      <p
-        role="status"
-        className="min-w-0 text-muted-foreground text-sm/5 tabular-nums"
-        suppressHydrationWarning
-      >
-        {count > 0 ? labels.fresh(count, time) : children}
-      </p>
-      {count > 0 && (
-        <Button
-          size="sm"
-          variant="outline"
-          className="print:hidden"
-          onClick={() => window.location.reload()}
-        >
-          {labels.show}
-        </Button>
-      )}
+    // What isn't said now lies unseen in the same place: the page below stays where it is in any font and language.
+    <div className="grid min-w-0 max-w-full grid-cols-1 *:col-start-1 *:row-start-1">
+      <div aria-hidden="true" className={cn(row, "invisible print:hidden")}>
+        <span className="min-w-0" suppressHydrationWarning>
+          {count > 0 ? children : labels.fresh(FEW, time)}
+        </span>
+        {count === 0 && (
+          <span className={buttonVariants({ size: "sm", variant: "outline" })}>{labels.show}</span>
+        )}
+      </div>
+      <div className={row}>
+        <p role="status" className="min-w-0 text-muted-foreground" suppressHydrationWarning>
+          {count > 0 ? labels.fresh(count, time) : children}
+        </p>
+        {count > 0 && (
+          <Button
+            size="sm"
+            variant="outline"
+            className="print:hidden"
+            onClick={() => window.location.reload()}
+          >
+            {labels.show}
+          </Button>
+        )}
+      </div>
     </div>
   );
 }
