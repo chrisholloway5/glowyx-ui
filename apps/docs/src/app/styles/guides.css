@@ -1,1 +1,18 @@
 /* Styles of the site's own that Tailwind's classes can't say. One file for each part of the site. */
+
+/* The pieces that write words, with the names of the props (guides/word-list.tsx): hundreds of lines, so a line has no classes of its own. */
+@layer components {
+  .word-list {
+    @apply grid gap-x-6 gap-y-2 pt-2 pb-2 sm:grid-cols-2;
+
+    & li {
+      @apply min-w-0;
+    }
+    & a {
+      @apply rounded-sm underline decoration-border underline-offset-4 hover:decoration-current focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring;
+    }
+    & code {
+      @apply block w-fit wrap-anywhere font-mono text-code text-muted-foreground;
+    }
+  }
+}
