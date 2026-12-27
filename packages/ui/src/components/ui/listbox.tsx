@@ -32,6 +32,7 @@ import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { choiceClasses } from "../../lib/choice-styles.js";
 import { fieldClasses } from "../../lib/field-styles.js";
 import { findText } from "../../lib/find-text.js";
+import { letterOf } from "../../lib/key-letter.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 import { unwrapElement } from "../../lib/unwrap-element.js";
 import { FormValue } from "./form-value.js";
@@ -539,7 +540,7 @@ function ListboxRoot(
       return;
     }
     if (command) {
-      if (pressed.toLowerCase() !== "a" || !multiple || shiftKey) return;
+      if (letterOf(event) !== "a" || !multiple || shiftKey) return;
       event.preventDefault();
       const rest = usable.map(({ value }) => value).filter((value) => !has(selected, value));
       commit([...selected, ...rest], "keyboard", event);
