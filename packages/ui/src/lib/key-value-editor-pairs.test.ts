@@ -279,7 +279,7 @@ describe("mergePairs where names may repeat or are switched off", () => {
     const used = row("b", "HOST", "new");
     const merged = mergePairs([off, used], 2, [{ key: "HOST", value: "newer" }], {
       ...options,
-      isHeader: false,
+      newId: () => "new",
     });
     expect(merged.rows).toEqual([off, { ...used, value: "newer", locked: false }]);
     expect(merged.changed).toEqual([used]);
