@@ -69,7 +69,7 @@ A `<Flight>` between two parts of a page is an ornament. Without one, the parts 
 All of them lie in `public/pictures/`. They are drawn, and yours to use. Put your own there, and name the file and what it shows in the file of the project or the person: `picture: boat.webp | A red boat on dry sand`. Its size is read from the file, so nothing jumps while it loads.
 
 - WebP, JPEG or PNG, and 1680 pixels wide are enough. For phones, put smaller ones beside it, 960 and 480 pixels wide, as `boat-960.webp` and `boat-480.webp`. They are found by themselves.
-- A picture of somebody cut out is 2.5 pixels to the centimetre, so 425 pixels for 1.70 m. If you have none, leave `cut` away.
+- A picture of somebody cut out is 2.5 pixels to the centimetre, so 425 pixels for 1.70 m. If you have none, leave `cut` away. Those who stand on the steps between two parts are named in the pages themselves: take them out of `who` in each `<Flight>` in `app/`.
 - Our people are shown from head to foot. For portraits, take the class out of `components/face.tsx`.
 
 ## The two forms wait for your server

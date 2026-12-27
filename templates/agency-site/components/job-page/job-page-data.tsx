@@ -67,7 +67,10 @@ export const wishes: readonly string[] = [];
 
 /** What one gets, as facts that somebody could check. */
 export const offers: readonly { label: string; text?: string }[] = [
-  { label: "Fridays off", text: "At the pay above, which is for four days." },
+  {
+    label: "Fridays off",
+    text: "The workshop is shut, and the pay above is for a week without them.",
+  },
   {
     label: "30 days of holiday",
     text: "Three weeks of them in one go, while the schools are open.",
