@@ -670,7 +670,8 @@ export const CodeBlock = forwardRef<HTMLElement, CodeBlockProps>(function CodeBl
   return usePart(
     "figure",
     "code-block",
-    cn("m-0 min-w-0", surfaceClasses[surface]),
+    // The browser's own room goes, and that of a Prose around it stays.
+    cn("[:where(&)]:m-0 min-w-0", surfaceClasses[surface]),
     { ...props, children: content },
     ref as ForwardedRef<HTMLElement>,
     { "aria-label": label, "data-surface": surface, "data-size": size },

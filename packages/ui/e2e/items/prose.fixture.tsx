@@ -5,6 +5,7 @@ import {
   CardContent,
   CardHeader,
   CardTitle,
+  CodeBlock,
   Heading,
   Prose,
   ProseSkip,
@@ -174,6 +175,21 @@ export const Bare = () => (
         <input type="checkbox" aria-label="Boots" /> Boots
       </li>
     </ul>
+  </Prose>
+);
+
+/** Code in its own component: one as it comes, one with room that the app chose. */
+export const Code = () => (
+  <Prose data-glowyx-prose="">
+    <p>Ask for the tables.</p>
+    <CodeBlock code="wick 02:14" />
+    <p>Then for the next day.</p>
+    <CodeBlock code="wick 03:02" className="mt-1" />
+    <h2>By hand</h2>
+    <CodeBlock code="wick 03:55" />
+    <blockquote>
+      <CodeBlock code="wick 04:40" />
+    </blockquote>
   </Prose>
 );
 

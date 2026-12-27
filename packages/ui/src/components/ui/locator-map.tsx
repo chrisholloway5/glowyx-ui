@@ -451,7 +451,7 @@ export const LocatorMap = forwardRef<HTMLElement, LocatorMapProps>(function Loca
   return usePart(
     "figure",
     "locator-map",
-    "@container/locator-map m-0 flex w-full min-w-0 flex-col gap-6",
+    "@container/locator-map flex [:where(&)]:m-0 w-full min-w-0 flex-col gap-6",
     {
       ...props,
       children: (
