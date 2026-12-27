@@ -183,7 +183,7 @@ export function useListKeys<Id extends string = string>(
   /** The column to focus, or `null` in a list of whole rows. */
   const across = columns ? column : null;
   const settle = useStableCallback((isDrawn: boolean) => {
-    if (isDrawn) followChoice(held, chosen);
+    followChoice(held, chosen);
     const { emptyFocus } = options;
     const draw = { ids, current: held_, column: across, setCurrent, emptyFocus };
     settleList(held, root.current, draw, isDrawn);
@@ -220,7 +220,7 @@ export function useListKeys<Id extends string = string>(
   // A row or a cell may draw by itself, and its controls come and go.
   const [list, setList] = useState<HTMLElement | null>(null);
   useIsomorphicLayoutEffect(() => {
-    if (!list || typeof MutationObserver === "undefined") return;
+    if (!list) return;
     const observer = new MutationObserver(() => settle(false));
     observer.observe(list, { subtree: true, childList: true, attributeFilter: ["disabled"] });
     return () => observer.disconnect();
@@ -260,7 +260,7 @@ export function useListKeys<Id extends string = string>(
     const place = enterList(held, root.current, event.target, across !== null);
     if (!place) return;
     setCurrent(place.id as Id);
-    if (columns && place.cell) setColumn(nameOf(place.cell));
+    if (place.cell) setColumn(nameOf(place.cell));
   });
 
   const onBlur = useStableCallback((event: FocusEvent<HTMLElement>) => {

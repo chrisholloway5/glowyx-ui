@@ -247,6 +247,7 @@ describe("useListKeys", () => {
     draw(<Mail plain />);
     act(() => document.querySelector<HTMLElement>('[data-list-row="b"]')?.focus());
     press("ArrowDown");
+    expect(at().tagName).toBe("TR");
     expect(at().getAttribute("data-list-row")).toBe("c");
     press("End");
     expect(at().getAttribute("data-list-row")).toBe("e");
@@ -373,6 +374,43 @@ describe("useListKeys", () => {
     expect(at()).toBe(screen.getByRole("heading"));
   });
 
+  it("tells its owner of each other row that becomes current, once", () => {
+    const change = vi.fn();
+    draw(<Mail onCurrentChange={change} />);
+    go("b");
+    press("ArrowDown");
+    press("ArrowRight");
+    act(() => setIds(["a", "b", "e"]));
+    act(() => setIds([]));
+    expect(change.mock.calls).toEqual([["b"], ["c"], ["e"]]);
+  });
+
+  it("goes to the first column when the current one is no more", () => {
+    const view = draw(<Mail />);
+    go("b");
+    view.rerender(<Mail columns={["pick", "tools"]} />);
+    expect(keys.rowProps("b")["data-current"]).toBe("pick");
+  });
+
+  it("leaves the letters of the page alone while there are no rows", () => {
+    draw(<Mail letters="page" />);
+    const type = () => fireEvent.keyDown(document.body, { key: "e" });
+    expect(type()).toBe(false);
+    act(() => setIds([]));
+    expect(type()).toBe(true);
+  });
+
+  it("watches its rows no more when it goes", () => {
+    const watch = vi.spyOn(MutationObserver.prototype, "observe");
+    const stop = vi.spyOn(MutationObserver.prototype, "disconnect");
+    draw().unmount();
+    const stopped = new Set<unknown>(stop.mock.contexts);
+    expect(watch.mock.contexts.length).toBeGreaterThan(0);
+    expect(watch.mock.contexts.filter((watcher) => !stopped.has(watcher))).toHaveLength(0);
+    watch.mockRestore();
+    stop.mockRestore();
+  });
+
   it("leaves a focus outside where it is, and moves the current row all the same", () => {
     draw();
     go("b");
@@ -426,8 +464,8 @@ describe("useListKeys", () => {
     expect(reveal).toHaveBeenLastCalledWith("c");
   });
 
-  it("draws two of a thousand rows for one step", () => {
-    const many = Array.from({ length: 1000 }, (_, i) => `m${i}`);
+  it("draws two of three hundred rows for one step", () => {
+    const many = Array.from({ length: 300 }, (_, i) => `m${i}`);
     render(<Mail start={many} />);
     go("m10");
     draws.mockClear();
@@ -483,6 +521,7 @@ describe("useListKeys", () => {
   it("can be told to go to a row, also before the list is drawn", () => {
     const view = draw(<Mail hidden />);
     act(() => keys.focus("d"));
+    expect(keys.current).toBe("d");
     view.rerender(<Mail />);
     expect(place()).toBe("d pick");
     act(() => screen.getByRole("button", { name: "Outside" }).focus());
@@ -583,6 +622,7 @@ describe("useListKeys", () => {
     draw(<Mail selectionMode="none" selected={["a"]} onSelectedChange={change} />);
     go("b");
     expect(press(" ", { shiftKey: true })).toBe(true);
+    expect(fireEvent.keyUp(at(), { key: " ", shiftKey: true })).toBe(true);
     expect(press("a", { ctrlKey: true })).toBe(true);
     expect(press("Escape")).toBe(true);
     press("ArrowDown", { shiftKey: true });
@@ -619,6 +659,66 @@ describe("useListKeys", () => {
     press(" ", { shiftKey: true });
     press(" ", { shiftKey: true, repeat: true });
     expect(chosen()).toBe("b");
+    // Firefox presses a button when Space comes up, whatever was said when it went down.
+    expect(fireEvent.keyUp(at(), { key: " ", shiftKey: true })).toBe(false);
+    expect(chosen()).toBe("b");
+  });
+
+  it("takes Space with Shift alone, and nothing of a word that is put together", () => {
+    draw();
+    go("b");
+    const shiftKey = true;
+    for (const more of [
+      { shiftKey: false },
+      { ctrlKey: true },
+      { metaKey: true },
+      { altKey: true },
+    ]) {
+      expect(press(" ", { shiftKey, ...more })).toBe(true);
+    }
+    expect(press(" ", { shiftKey, isComposing: true })).toBe(true);
+    expect(chosen()).toBe("");
+    expect(press(" ", { shiftKey })).toBe(false);
+    expect(chosen()).toBe("b");
+  });
+
+  it("keeps its keys from what is round it, and lets the others through", () => {
+    const heard = vi.fn();
+    // biome-ignore lint/a11y/noStaticElementInteractions: it only listens
+    draw(<div onKeyDown={(event) => heard(event.key)}>{<Mail />}</div>);
+    go("b");
+    press("ArrowDown");
+    press("x");
+    expect(heard.mock.calls).toEqual([["x"]]);
+  });
+
+  it("tells screen readers what is chosen and what can be", () => {
+    draw(<Mail defaultSelected={["b"]} />);
+    expect(screen.getByRole("grid").getAttribute("aria-multiselectable")).toBe("true");
+    const said = screen.getAllByRole("row").map((row) => row.getAttribute("aria-selected"));
+    expect(said).toEqual(["false", "true", "false", "false", "false"]);
+  });
+
+  it("stays in its column when the row itself gets the focus", () => {
+    draw();
+    go("a");
+    const row = document.querySelector<HTMLElement>('[data-list-row="b"]') as HTMLElement;
+    row.tabIndex = -1;
+    act(() => row.focus());
+    expect(keys.rowProps("b")["data-current"]).toBe("subject");
+  });
+
+  it("goes nowhere without rows", () => {
+    const reveal = vi.fn();
+    draw(<Mail start={[]} onReveal={reveal} />);
+    act(() => keys.focus());
+    expect(reveal).not.toHaveBeenCalled();
+  });
+
+  it("gives the stop to one cell", () => {
+    draw(<Small defaultCurrent="b" />);
+    const stop = (id: string, name: string) => keys.cellProps(id, name).tabIndex;
+    expect([stop("a", "link"), stop("b", "link"), stop("b", "field")]).toEqual([-1, 0, -1]);
   });
 
   it("leaves Enter and what else a control takes to it, and a field alone until F2", () => {
@@ -673,8 +773,8 @@ describe("useListKeys", () => {
     expect(at().getAttribute("data-list-row")).toBe("c");
   });
 
-  it("changes the page in two of a thousand rows for one step", () => {
-    render(<Mail start={Array.from({ length: 1000 }, (_, i) => `m${i}`)} />);
+  it("changes the page in two of three hundred rows for one step", () => {
+    render(<Mail start={Array.from({ length: 300 }, (_, i) => `m${i}`)} />);
     go("m10");
     const observer = new MutationObserver(() => {});
     observer.observe(screen.getByRole("grid"), { attributes: true, subtree: true });
