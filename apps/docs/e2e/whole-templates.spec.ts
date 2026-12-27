@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { itemHref } from "../src/content/kinds";
+import { addressIn } from "../src/content/live-address";
 import { isOut, liveHref, zipHref } from "../src/content/templates";
 import { items } from "../src/lists/items";
 import { axeProblems } from "./axe-problems";
@@ -65,9 +66,9 @@ for (const item of templates) {
     await expect(page).toHaveURL(/\?size=phone$/);
 
     const choice = page.getByRole("group", { name: "Page in the preview" });
-    for (const { path, title } of item.pages) {
+    for (const { path, query, title } of item.pages) {
       await choice.getByRole("button", { name: title, exact: true }).click();
-      const live = path === "/" ? liveHref(item) : `${liveHref(item)}${path.slice(1)}/`;
+      const live = addressIn(liveHref(item), { path });
       await expect
         .poll(() =>
           box(page).evaluate((frame: HTMLIFrameElement) => frame.contentWindow?.location.pathname),
@@ -75,7 +76,10 @@ for (const item of templates) {
         .toBe(live);
       await expect(inside(page).locator("main h1")).toBeVisible();
       // What opens in full is what one looks at.
-      await expect(page.getByRole("link", { name: "Open the site" })).toHaveAttribute("href", live);
+      await expect(page.getByRole("link", { name: "Open the site" })).toHaveAttribute(
+        "href",
+        addressIn(liveHref(item), { path, query }),
+      );
     }
     expect(wrong).toEqual([]);
   });
