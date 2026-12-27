@@ -40,8 +40,9 @@ export default function UseScreenShareCall() {
           if (stream) {
             stop();
             setWord("The others see you again.");
-          } else if (await start()) {
-            setWord("The others see your screen.");
+          } else {
+            const isShared = await start();
+            setWord(isShared ? "The others see your screen." : "Your screen isn't shared.");
           }
         }}
       >

@@ -16,7 +16,7 @@ const rows: PropDocs<UseScreenShareReturn> = {
   start: {
     type: "() => Promise<MediaStream | null>",
     description:
-      "Asks for a screen, a window or a tab. Browsers say yes only while they handle a press. A second call while the dialog is open gives the promise that is there and opens no second dialog.",
+      "Asks for a screen, a window or a tab. Browsers say yes only while they handle a press. A second call while the dialog is open gives the promise that is there and opens no second dialog. Once the component has gone it gives `null` and asks nobody.",
   },
   stop: {
     type: "() => void",
@@ -55,7 +55,7 @@ export default {
     {
       id: "the-browsers-bar",
       title: "The browser's own stop button",
-      text: 'While a screen is shared the browser shows a bar with a stop button. After it `stream` is `null`, `status` is `"idle"` and `onEnd` is called. After `stop()` it is not.',
+      text: 'While a screen is shared the browser shows a bar with a stop button. After it `stream` is `null`, `status` is `"idle"` and `onEnd` is called. The same happens when the window or tab that is shared is closed, and not after `stop()`.',
       code: "const { start, stop } = useScreenShare({ onEnd: () => setEnded(true) });",
     },
     {
@@ -65,14 +65,19 @@ export default {
       code: "useScreenShare({ audio: true });",
     },
     {
+      id: "own-stop",
+      title: "End it with `stop()`",
+      text: "A browser tells nobody of a track that the page itself has stopped. If your library for calls stops the tracks that you give it, call `stop()` as well, or the status stays at `sharing`.",
+    },
+    {
       id: "in-a-frame",
       title: "In an iframe",
       text: 'The page around it has to allow it, with `allow="display-capture"` on the iframe. Otherwise the status is `"refused"` at once, without a dialog.',
     },
     {
       id: "phones",
-      title: "On a phone",
-      text: 'Browsers on phones cannot share a screen. `status` is then `"unavailable"` as soon as the page stands, so that you can leave the button out.',
+      title: "Where it can't be done",
+      text: 'Chrome and Firefox on Android can\'t share a screen, nor can Safari on an iPhone before iOS 27, or any browser on a page without HTTPS. `status` is `"unavailable"` as soon as the page stands, so that you can leave the button out.',
     },
   ],
   signature: "useScreenShare(options?: UseScreenShareOptions): UseScreenShareReturn",
@@ -85,7 +90,7 @@ export default {
     "options.onEnd": {
       type: "() => void",
       description:
-        "Called when the sharing ends in the browser's own bar, and not after `stop()`. A new function at every render is no reason to begin anew.",
+        "Called when the sharing ends without `stop()`: in the browser's own bar, or because the window or tab that is shared was closed.",
     },
   },
   returns: {
