@@ -95,7 +95,9 @@ export function serverTests(): void {
     expect(response.headers.get("cache-control")).toBe("no-store");
     expect(visitor.set.length).toBeGreaterThan(0);
     for (const line of visitor.set) {
-      expect(line).toMatch(/^__Secure-.*; HttpOnly; SameSite=Lax; Secure/);
+      // With this beginning no other host of the same name can put one of its own in the place of ours.
+      expect(line).toMatch(/^__Host-[^;]*; Path=\/; HttpOnly; SameSite=Lax; Secure/);
+      expect(line).not.toMatch(/domain/i);
     }
   });
 
@@ -116,7 +118,7 @@ export function serverTests(): void {
       else expect(answer, act).toMatchObject({ ok: false, signedOut: true });
     }
     // A cookie that somebody has made up is none.
-    visitor.cookies.set("__Secure-session", "s1.AAAAAAAA");
+    visitor.cookies.set("__Host-session", "s1.AAAAAAAA");
     expect(await visitor.ask("me")).toMatchObject({ signedOut: true });
   });
 
@@ -287,17 +289,17 @@ export function serverTests(): void {
 
   test("a sign-in gets a new session, and the old one is worth nothing", async () => {
     const nour = await as("holder", "203.0.113.42");
-    const before = nour.cookies.get("__Secure-session") ?? "";
+    const before = nour.cookies.get("__Host-session") ?? "";
     await nour.pretend("proven");
     await nour.get("signIn", signingIn(`nour@${at}`));
     const { secret } = await nour.mailTo(`nour@${at}`, "sign-in-code");
     await nour.get("checkCode", { way: "mail", code: secret, remember: false });
-    expect(nour.cookies.get("__Secure-session")).not.toBe(before);
+    expect(nour.cookies.get("__Host-session")).not.toBe(before);
     const old = new Visitor();
-    old.cookies.set("__Secure-session", before);
+    old.cookies.set("__Host-session", before);
     expect(await old.ask("me")).toMatchObject({ signedOut: true });
     // Neither does the cookie of somebody who has signed out let anybody in.
-    old.cookies.set("__Secure-session", nour.cookies.get("__Secure-session") ?? "");
+    old.cookies.set("__Host-session", nour.cookies.get("__Host-session") ?? "");
     expect((await old.ask("me")).ok).toBe(true);
     await nour.get("signOut");
     expect(await old.ask("me")).toMatchObject({ signedOut: true });

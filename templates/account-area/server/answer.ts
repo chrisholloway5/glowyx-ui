@@ -47,8 +47,10 @@ export async function serve(request: Request, acts: object): Promise<Response> {
       return [pair.slice(0, at), pair.slice(at + 1)] as const;
     }),
   );
-  // The beginning says to a browser that no other host of the same name may have written it.
-  const nameOf = (name: CookieName) => `${isSafe ? "__Secure-" : ""}${name}`;
+  // By "__Host-" a browser takes a cookie from this very host alone, and not from "blog." of the same name. It wants
+  // the path "/" for that. Below another path "__Secure-" says at least that it came by https.
+  const safe = path === "/" ? "__Host-" : "__Secure-";
+  const nameOf = (name: CookieName) => `${isSafe ? safe : ""}${name}`;
   const set = new Map<CookieName, string>();
   const caller: Caller = {
     cookie: (name) => brought.get(nameOf(name)) || undefined,
