@@ -205,7 +205,7 @@ export const DoubleEntryWarning = forwardRef<HTMLDivElement, DoubleEntryWarningP
             ref={ref}
             tone={sure ? "warning" : "info"}
             size={size}
-            className={cn("wrap-break-word min-w-0", className as string)}
+            className={cn("wrap-break-word w-full min-w-0", className as string)}
             role="region"
             aria-label={say.region}
             {...props}
@@ -234,7 +234,9 @@ export const DoubleEntryWarning = forwardRef<HTMLDivElement, DoubleEntryWarningP
                 ))}
               </ItemList>
               {entries.length > shown.length && (
-                <p className="m-0">{say.more(count.format(entries.length - shown.length))}</p>
+                <p data-slot="double-entry-warning-note" className="m-0">
+                  {say.more(count.format(entries.length - shown.length))}
+                </p>
               )}
               <Button variant="outline" size="sm" className="self-start" onClick={dismiss}>
                 {say.dismiss}

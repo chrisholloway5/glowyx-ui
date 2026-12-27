@@ -171,7 +171,7 @@ const List = forwardRef<HTMLElement, ListProps>(function ChangeSummaryList(
   return usePart(
     "div",
     "change-summary",
-    cn("wrap-break-word flex min-w-0 flex-col", sizes[size], className),
+    cn("wrap-break-word flex w-full min-w-0 flex-col", sizes[size], className),
     {
       ...props,
       children: (
@@ -193,7 +193,11 @@ const List = forwardRef<HTMLElement, ListProps>(function ChangeSummaryList(
               className="flex min-w-0 flex-col gap-2"
             >
               {section && (
-                <h3 id={`${headings}-${place}`} className="m-0 font-semibold">
+                <h3
+                  data-slot="change-summary-heading"
+                  id={`${headings}-${place}`}
+                  className="m-0 font-semibold"
+                >
                   {section}
                 </h3>
               )}
@@ -208,25 +212,34 @@ const List = forwardRef<HTMLElement, ListProps>(function ChangeSummaryList(
                       {change.tone === "warning" && (
                         <>
                           <TriangleAlertIcon
+                            data-slot="change-summary-icon"
                             aria-hidden="true"
                             className="size-4 shrink-0 text-warning"
                           />
-                          <span className="sr-only">{say.warning}: </span>
+                          <span data-slot="change-summary-text" className="sr-only">
+                            {say.warning}:{" "}
+                          </span>
                         </>
                       )}
-                      <span className="min-w-0 wrap-anywhere">{change.label}</span>
+                      <span data-slot="change-summary-text" className="min-w-0 wrap-anywhere">
+                        {change.label}
+                      </span>
                     </DescriptionTerm>
                     <DescriptionValue>
-                      <div className="flex min-w-0 flex-col gap-1">
+                      <div data-slot="change-summary-box" className="flex min-w-0 flex-col gap-1">
                         <div
                           data-slot="change-summary-before"
                           className="min-w-0 text-muted-foreground"
                         >
-                          <span className="font-medium">{say.before}: </span>
+                          <span data-slot="change-summary-text" className="font-medium">
+                            {say.before}:{" "}
+                          </span>
                           {value(change.before)}
                         </div>
                         <div data-slot="change-summary-after" className="min-w-0">
-                          <span className="font-medium">{say.now}: </span>
+                          <span data-slot="change-summary-text" className="font-medium">
+                            {say.now}:{" "}
+                          </span>
                           {value(change.after)}
                         </div>
                         {change.effect != null && (

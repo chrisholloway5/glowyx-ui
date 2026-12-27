@@ -140,7 +140,7 @@ export type DeletionCheckProps = DeletionCheckOwnProps &
 /** A link where there is somewhere to look. */
 const named = (href: string | undefined, content: ReactNode) =>
   href ? (
-    <a href={href} className="underline underline-offset-4">
+    <a data-slot="deletion-check-el" href={href} className="underline underline-offset-4">
       {content}
     </a>
   ) : (
@@ -266,7 +266,7 @@ function Body({
     <form
       ref={form}
       noValidate
-      data-slot="deletion-check-form"
+      data-slot="deletion-check-el"
       className="contents"
       onSubmit={submit}
     >
@@ -277,7 +277,7 @@ function Body({
         </AlertDialogTitle>
         <AlertDialogDescription render={<div />}>
           {!report && !failed && (
-            <span className="flex items-center gap-2">
+            <span data-slot="deletion-check-el" className="flex items-center gap-2">
               <Spinner label="" />
               {say.looking}
             </span>
@@ -303,14 +303,22 @@ function Body({
         </Alert>
       )}
       {report && !mayDelete && (
-        <ul data-slot="deletion-check-blockers" className="m-0 flex list-none flex-col gap-2 p-0">
+        <ul data-slot="deletion-check-el" className="m-0 flex list-none flex-col gap-2 p-0">
           {report.blockers.map((blocker) => (
-            <li key={blocker.id} className="flex min-w-0 items-start gap-2">
-              <BanIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-destructive" />
-              <span className="wrap-anywhere min-w-0">
+            <li
+              data-slot="deletion-check-el"
+              key={blocker.id}
+              className="flex min-w-0 items-start gap-2"
+            >
+              <BanIcon
+                data-slot="deletion-check-el"
+                aria-hidden="true"
+                className="mt-0.5 size-4 shrink-0 text-destructive"
+              />
+              <span data-slot="deletion-check-el" className="wrap-anywhere min-w-0">
                 {named(blocker.href, blocker.text)}
                 {blocker.until && (
-                  <span className="block text-muted-foreground">
+                  <span data-slot="deletion-check-el" className="block text-muted-foreground">
                     {say.until(date(blocker.until))}
                   </span>
                 )}
@@ -333,31 +341,43 @@ function Body({
           return (
             <div
               key={link.kind}
-              data-slot="deletion-check-link"
+              data-slot="deletion-check-el"
               data-at={index}
               className="flex min-w-0 flex-col gap-2 rounded-lg border border-border p-3"
             >
-              <span id={labelId} className="font-medium wrap-anywhere">
+              <span
+                data-slot="deletion-check-el"
+                id={labelId}
+                className="font-medium wrap-anywhere"
+              >
                 {say.count(format.format(link.count), link.label)}
               </span>
               {examples.length > 0 && (
                 <Collapsible>
                   <CollapsibleTrigger className="group/examples flex min-h-6 items-center gap-1 rounded-sm text-muted-foreground text-sm">
                     <ChevronRightIcon
+                      data-slot="deletion-check-el"
                       aria-hidden="true"
                       className="size-4 group-data-panel-open/examples:rotate-90 rtl:-scale-x-100"
                     />
                     {say.examples}
                   </CollapsibleTrigger>
                   <CollapsibleContent>
-                    <ul className="m-0 flex list-none flex-col gap-1 ps-5">
+                    <ul
+                      data-slot="deletion-check-el"
+                      className="m-0 flex list-none flex-col gap-1 ps-5"
+                    >
                       {examples.map((example) => (
-                        <li key={example.id} className="wrap-anywhere">
+                        <li
+                          data-slot="deletion-check-el"
+                          key={example.id}
+                          className="wrap-anywhere"
+                        >
                           {named(example.href, <bdi>{example.title}</bdi>)}
                         </li>
                       ))}
                       {link.count > examples.length && (
-                        <li className="text-muted-foreground">
+                        <li data-slot="deletion-check-el" className="text-muted-foreground">
                           {say.more(format.format(link.count - examples.length))}
                         </li>
                       )}
@@ -377,17 +397,27 @@ function Body({
                   className="flex flex-col gap-1"
                 >
                   {offered.map((option) => (
-                    <label key={option} className="flex min-h-6 items-center gap-2">
+                    <label
+                      data-slot="deletion-check-el"
+                      key={option}
+                      className="flex min-h-6 items-center gap-2"
+                    >
                       <RadioGroupItem value={option} />
-                      <span className="min-w-0">{say.way(option)}</span>
+                      <span data-slot="deletion-check-el" className="min-w-0">
+                        {say.way(option)}
+                      </span>
                     </label>
                   ))}
                 </RadioGroup>
               ) : (
-                way && <span className="text-muted-foreground text-sm">{say.way(way)}</span>
+                way && (
+                  <span data-slot="deletion-check-el" className="text-muted-foreground text-sm">
+                    {say.way(way)}
+                  </span>
+                )
               )}
               {way === "move" && movePicker && (
-                <div data-target="" className="min-w-0">
+                <div data-slot="deletion-check-el" data-target="" className="min-w-0">
                   {movePicker(link.kind, (to) => {
                     setTargets((last) => ({ ...last, [link.kind]: to }));
                     setWrong(null);
@@ -395,7 +425,11 @@ function Body({
                 </div>
               )}
               {wrong?.at === index && (
-                <p role="alert" className="m-0 text-destructive text-sm">
+                <p
+                  data-slot="deletion-check-el"
+                  role="alert"
+                  className="m-0 text-destructive text-sm"
+                >
                   {wrong.message}
                 </p>
               )}
@@ -406,7 +440,9 @@ function Body({
         <div data-at="-1">
           <Field invalid={wrong?.at === -1}>
             <FieldLabel>
-              <span className="wrap-anywhere min-w-0">{say.type(confirmText)}</span>
+              <span data-slot="deletion-check-el" className="wrap-anywhere min-w-0">
+                {say.type(confirmText)}
+              </span>
             </FieldLabel>
             <Input
               value={typed}

@@ -292,7 +292,7 @@ export const BulkResult = forwardRef<HTMLElement, BulkResultProps>(function Bulk
     "section",
     "bulk-result",
     cn(
-      "wrap-break-word relative flex min-w-0 flex-col rounded-xl border border-border bg-card text-card-foreground",
+      "wrap-break-word relative flex w-full min-w-0 flex-col rounded-xl border border-border bg-card text-card-foreground",
       sizes[size],
       className,
     ),
@@ -302,8 +302,9 @@ export const BulkResult = forwardRef<HTMLElement, BulkResultProps>(function Bulk
       children: (
         <>
           {region}
-          <div className="flex min-w-0 items-start gap-2">
+          <div data-slot="bulk-result-box" className="flex min-w-0 items-start gap-2">
             <Mark
+              data-slot="bulk-result-icon"
               aria-hidden="true"
               className={cn(
                 "mt-0.5 size-5 shrink-0",
@@ -319,7 +320,7 @@ export const BulkResult = forwardRef<HTMLElement, BulkResultProps>(function Bulk
               id={headingId}
               tabIndex={-1}
               data-slot="bulk-result-summary"
-              className="m-0 min-w-0 rounded-sm font-semibold text-base focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
+              className="m-0 min-w-0 wrap-anywhere rounded-sm font-semibold text-base focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
             >
               {summary}
             </h3>
@@ -335,13 +336,17 @@ export const BulkResult = forwardRef<HTMLElement, BulkResultProps>(function Bulk
                     data-slot="bulk-result-group"
                     className="rounded-lg border border-border p-2"
                   >
-                    <div className="flex min-w-0 flex-wrap items-center gap-2">
+                    <div
+                      data-slot="bulk-result-box"
+                      className="flex min-w-0 flex-wrap items-center gap-2"
+                    >
                       <CollapsibleTrigger className="group/head flex min-h-6 min-w-0 flex-1 basis-40 items-center gap-2 rounded-sm text-start font-medium">
                         <ChevronRightIcon
+                          data-slot="bulk-result-icon"
                           aria-hidden="true"
                           className="size-4 shrink-0 group-data-panel-open/head:rotate-90 rtl:-scale-x-100"
                         />
-                        <span className="min-w-0">
+                        <span data-slot="bulk-result-text" className="min-w-0 wrap-anywhere">
                           {say.group(group.cause, ids.length, text(ids.length))}
                         </span>
                       </CollapsibleTrigger>
@@ -358,7 +363,11 @@ export const BulkResult = forwardRef<HTMLElement, BulkResultProps>(function Bulk
                     </div>
                     {waits && <Progress value={null} aria-label={say.retrying} className="mt-2" />}
                     {failure?.key === group.key && (
-                      <p role="alert" className="m-0 mt-2 text-destructive">
+                      <p
+                        data-slot="bulk-result-note"
+                        role="alert"
+                        className="m-0 mt-2 text-destructive"
+                      >
                         {failure.message}
                       </p>
                     )}

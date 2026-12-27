@@ -297,7 +297,7 @@ export const DryRun = forwardRef<HTMLElement, DryRunProps>(function DryRun(
     "div",
     "dry-run",
     cn(
-      "wrap-break-word relative flex min-w-0 flex-col rounded-xl border border-border bg-card text-card-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
+      "wrap-break-word relative flex w-full min-w-0 flex-col rounded-xl border border-border bg-card text-card-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
       sizes[size],
       className,
     ),
@@ -376,7 +376,11 @@ export const DryRun = forwardRef<HTMLElement, DryRunProps>(function DryRun(
                   {say.more}
                 </Button>
               )}
-              {nothing && present.length > 0 && <p className="m-0">{say.nothing}</p>}
+              {nothing && present.length > 0 && (
+                <p data-slot="dry-run-note" className="m-0">
+                  {say.nothing}
+                </p>
+              )}
             </>
           )}
           <p data-slot="dry-run-untouched" className="m-0 text-muted-foreground">

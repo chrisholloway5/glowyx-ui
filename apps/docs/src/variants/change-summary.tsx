@@ -6,6 +6,7 @@ export default function ChangeSummaryVariant({ size }: CombinationOf<typeof entr
   return (
     <ChangeSummary
       size={size}
+      className="w-64"
       changes={[{ name: "price", label: "Price", before: "9 €", after: "11 €" }]}
     />
   );
