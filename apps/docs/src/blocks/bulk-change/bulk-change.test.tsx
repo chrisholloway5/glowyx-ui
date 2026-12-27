@@ -444,6 +444,19 @@ describe("BulkChange", () => {
     expect(screen.getByRole("combobox", { name: labels.field })).toBeTruthy();
   });
 
+  it("sends no value with a field that is emptied", async () => {
+    const onChange = vi.fn(async (ids: readonly string[]) => ({ done: ids, failed: [] }));
+    render(<BulkChange records={four} onChange={onChange} />);
+    await press(labels.open);
+    await pick(labels.field, "Tags");
+    await pick(labels.value, "Summer");
+    await userEvent.keyboard("{Escape}");
+    await pick(labels.how, labels.verbs.clear);
+    expect(screen.getByRole("group", { name: "Tags, empty it" })).toBeTruthy();
+    await press(labels.submit);
+    expect(onChange).toHaveBeenCalledWith(["1"], [change("tags", "clear")], expect.anything());
+  });
+
   it("changes nothing in a field that is gone", async () => {
     const page = (fields: data.BulkField[]) => <BulkChange records={four} fields={fields} />;
     const { rerender } = render(page([field("tax"), field("group")]));

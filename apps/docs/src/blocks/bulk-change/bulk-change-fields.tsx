@@ -97,7 +97,8 @@ export function ChangeRow(props: ChangeRowProps) {
   const { change, onChange, onRemove, fields, records, wrong, labels, locale } = props;
   const field = fields.find(({ id }) => id === change.field);
   const verbs = field ? verbsOf(field) : [];
-  const written = typeof change.value === "string" ? change.value : change.value?.join(", ");
+  const value = change.verb === "clear" ? null : change.value;
+  const written = typeof value === "string" ? value : value?.join(", ");
   const name = field
     ? labels.change(field.label, labels.verbs[change.verb], written ?? "")
     : labels.noChange;

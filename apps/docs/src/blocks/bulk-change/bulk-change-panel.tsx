@@ -137,7 +137,12 @@ export function ChangePanel({
   // On a second try only those are on their way that weren't changed by the first.
   const seen = phase.is === "running" && !isAll ? { ...plan, changed: [...phase.entries] } : plan;
   const ready = rows.filter(isReady);
-  const changes = ready.map(({ field, verb, value }) => ({ field, verb, value }));
+  // What was chosen before "Empty it" is no part of it.
+  const changes = ready.map(({ field, verb, value }) => ({
+    field,
+    verb,
+    value: verb === "clear" ? null : value,
+  }));
   const asked = JSON.stringify(changes);
   /** What your server has counted for these changes: nothing yet, or `null` when it could not. */
   const tally = tallied?.asked === asked ? tallied.tally : undefined;
