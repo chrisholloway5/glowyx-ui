@@ -225,7 +225,7 @@ export function fillBlock<Row>(
 }
 
 /** What becomes of a block that is pasted. */
-export interface PastePlan {
+export interface PastePlan<Row> {
   changes: BlockChange[];
   /** How many of them are for cells that can't be changed. */
   fixed: number;
@@ -237,43 +237,34 @@ export interface PastePlan {
   columnsOver: number;
   /** What the pasted cells cover. */
   area: BlockArea;
+  /** The columns they are in. */
+  columns: readonly DataColumn<Row>[];
 }
 
-/**
- * Where the cells of a block go. One cell fills all that is marked, and a block is repeated when what is marked is a
- * multiple of it. Else it begins at the first marked cell, however much is marked. `added` are rows at the end of the
- * sheet that take the lines past it.
- */
-export function planPaste<Row>(
+/** Reads a cell of a block for the one it goes to. */
+type ReadCell<Row> = (text: string, column: DataColumn<Row>, row: Row) => unknown;
+
+/** What the lines of a block, from `first` on, make of some rows. */
+export function pasteInto<Row>(
   grid: DataGridHandle<Row>,
   block: readonly (readonly string[])[],
-  marked: BlockArea,
-  parse?: ((text: string, column: DataColumn<Row>, row: Row) => unknown) | undefined,
-  added: readonly Row[] = [],
-): PastePlan {
-  const { rows: shown, columns } = grid.getState();
-  // In a sorted sheet a new row may stand anywhere. It takes its line all the same.
-  const isNew = new Set(added);
-  const rows = isNew.size > 0 ? [...shown.filter((row) => !isNew.has(row)), ...added] : shown;
-  const [high, wide] = [block.length, widthOf(block)];
-  const isMultiple = marked.high % high === 0 && marked.wide % wide === 0;
-  const area = { ...marked, ...(!isMultiple && { high, wide }) };
-  const plan: PastePlan = {
+  rows: readonly Row[],
+  columns: readonly DataColumn<Row>[],
+  parse?: ReadCell<Row> | undefined,
+  first = 0,
+): Pick<PastePlan<Row>, "changes" | "fixed" | "wrong" | "example"> {
+  const plan: ReturnType<typeof pasteInto<Row>> = {
     changes: [],
     fixed: 0,
     wrong: 0,
     example: undefined,
-    rowsOver: Math.max(0, area.top + area.high - rows.length),
-    columnsOver: Math.max(0, area.left + area.wide - columns.length),
-    area,
   };
-  for (let y = 0; y < area.high - plan.rowsOver; y++) {
-    const row = rows[area.top + y] as Row;
+  const [high, wide] = [block.length, widthOf(block)];
+  rows.forEach((row, y) => {
     const id = grid.getRowId(row);
-    for (let x = 0; x < area.wide - plan.columnsOver; x++) {
-      const column = columns[area.left + x] as DataColumn<Row>;
+    columns.forEach((column, x) => {
       // A line may be shorter than the others. Its cells beyond are empty in the sheet it came from.
-      const text = block[y % high]?.[x % wide] ?? "";
+      const text = block[(first + y) % high]?.[x % wide] ?? "";
       const value = parse ? parse(text, column, row) : grid.parse(text, column);
       plan.changes.push({ id, column: column.id, value });
       if (!grid.canEdit(row, column)) plan.fixed += 1;
@@ -281,7 +272,32 @@ export function planPaste<Row>(
         plan.wrong += 1;
         plan.example ??= text;
       }
-    }
-  }
+    });
+  });
   return plan;
+}
+
+/**
+ * Where the cells of a block go. One cell fills all that is marked, and a block is repeated when what is marked is a
+ * multiple of it. Else it begins at the first marked cell, however much is marked.
+ */
+export function planPaste<Row>(
+  grid: DataGridHandle<Row>,
+  block: readonly (readonly string[])[],
+  marked: BlockArea,
+  parse?: ReadCell<Row> | undefined,
+): PastePlan<Row> {
+  const { rows, columns } = grid.getState();
+  const [high, wide] = [block.length, widthOf(block)];
+  const isMultiple = marked.high % high === 0 && marked.wide % wide === 0;
+  const area = { ...marked, ...(!isMultiple && { high, wide }) };
+  const { top, left } = area;
+  const own = columns.slice(left, left + area.wide);
+  return {
+    ...pasteInto(grid, block, rows.slice(top, top + area.high), own, parse),
+    rowsOver: Math.max(0, top + area.high - rows.length),
+    columnsOver: area.wide - own.length,
+    area,
+    columns: own,
+  };
 }

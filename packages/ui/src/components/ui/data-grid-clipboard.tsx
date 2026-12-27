@@ -9,8 +9,8 @@ import {
   type BlockArea,
   markedArea,
   type PastePlan,
+  pasteInto,
   planPaste,
-  rangeOf,
   readBlock,
   writeBlock,
 } from "../../lib/grid-block.js";
@@ -43,7 +43,10 @@ export interface UseGridClipboardOptions<Row> {
    * be added with `onAddRows`. Default `"ask"`.
    */
   onPasteOverflow?: "ask" | "add-rows" | "cut" | undefined;
-  /** Add so many empty rows at the end of yours. A promise shows that they are being added. */
+  /**
+   * Add so many empty rows at the end of yours. A promise shows that they are being added. The paste waits for them
+   * until ten seconds after that.
+   */
   // biome-ignore lint/suspicious/noConfusingVoidType: a function that returns nothing fits as well
   onAddRows?: ((count: number) => void | Promise<unknown>) | undefined;
   /** Whether marked cells can be filled from their first ones, with keys and by dragging a corner. Default `true`. */
@@ -89,17 +92,18 @@ const defaultLabels: Omit<GridClipboardLabels, keyof PastePreviewLabels> = {
   notAdded: (reason) => `No rows could be added.${reason ? ` ${reason}` : ""}`,
 };
 
-/** A paste that waits: for an answer, or for new rows. */
-interface Waiting {
+/** A paste that waits: for an answer, or for new rows. It knows its cells by their ids, as rows come and go meanwhile. */
+interface Waiting<Row> {
   block: readonly (readonly string[])[];
-  marked: BlockArea;
-  plan: PastePlan;
+  plan: PastePlan<Row>;
   busy?: boolean | undefined;
   error?: string | undefined;
 }
 
 const FIELDS = "input:not([type=checkbox]),textarea,select,[contenteditable]";
 const KINDS = ["copy", "cut", "paste"] as const;
+/** How long new rows may take after the app's answer, in milliseconds. Later ones are somebody else's. */
+const LATE = 10_000;
 
 /**
  * Copy, cut, paste and fill for a Data Grid, to and from spreadsheets. It uses the browser's own events, so nobody is
@@ -114,7 +118,7 @@ export function useGridClipboard<Row>(
   const held = useRef<DataGridHandle<Row> | null>(null);
   /** Ends the wait for new rows. */
   const wait = useRef<(() => void) | null>(null);
-  const [waiting, setWaiting] = useState<Waiting | null>(null);
+  const [waiting, setWaiting] = useState<Waiting<Row> | null>(null);
 
   const count = (value: number) => new Intl.NumberFormat(locale).format(value);
   const orNone = (value: number) => (value > 0 ? count(value) : undefined);
@@ -130,12 +134,12 @@ export function useGridClipboard<Row>(
   const written = (grid: DataGridHandle<Row>, area: BlockArea) =>
     writeBlock(grid, area, { header: options.copyHeaders ?? false, format: options.format });
 
-  const put = (grid: DataGridHandle<Row>, plan: PastePlan, last?: string) => {
+  const put = (grid: DataGridHandle<Row>, plan: PastePlan<Row>) => {
     const { changes, skipped } = grid.change(plan.changes, "paste");
     const first = plan.changes[0];
     const end = plan.changes.at(-1);
     if (first && end) {
-      grid.select(last ? { from: first, to: end } : rangeOf(grid, plan.area));
+      grid.select({ from: first, to: end });
       grid.reveal(first);
     }
     const left = skipped + plan.rowsOver * plan.area.wide + plan.columnsOver * plan.area.high;
@@ -146,16 +150,33 @@ export function useGridClipboard<Row>(
   };
 
   /** Asks for rows, and pastes into them once the grid has them. */
-  const add = (grid: DataGridHandle<Row>, { block, marked, plan }: Waiting) => {
+  const add = (grid: DataGridHandle<Row>, { block, plan }: Waiting<Row>) => {
     const { onAddRows, parse } = options;
+    const { rowsOver, changes, wrong, columns } = plan;
     const before = new Set(grid.getState().rows.map(grid.getRowId));
     const arrive = () => {
+      if (wait.current !== stop) return;
       const added = grid.getState().rows.filter((row) => !before.has(grid.getRowId(row)));
-      if (added.length < plan.rowsOver) return;
-      wait.current?.();
-      put(grid, planPaste(grid, block, marked, parse, added), "new");
+      if (added.length < rowsOver) return;
+      stop();
+      // In a sorted sheet a new row may stand anywhere. It takes its line all the same.
+      const first = block.length - rowsOver;
+      const rest = pasteInto(grid, block, added.slice(0, rowsOver), columns, parse, first);
+      put(grid, {
+        ...plan,
+        changes: [...changes, ...rest.changes],
+        wrong: wrong + rest.wrong,
+        rowsOver: 0,
+      });
     };
-    wait.current?.();
+    const fail = (reason?: unknown) => {
+      // Somebody has left it, or has pasted something else.
+      if (wait.current !== stop) return;
+      stop();
+      const error = words.notAdded((reason instanceof Error && reason.message) || undefined);
+      setWaiting((last) => last && { ...last, busy: false, error });
+      tell(error);
+    };
     let seen = grid.getState().rows;
     const end = grid.subscribe(() => {
       const { rows } = grid.getState();
@@ -164,17 +185,17 @@ export function useGridClipboard<Row>(
       // The grid is still drawing.
       queueMicrotask(arrive);
     });
-    wait.current = () => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const stop = () => {
       end();
+      clearTimeout(timer);
       wait.current = null;
     };
+    wait.current = stop;
     setWaiting((last) => last && { ...last, busy: true, error: undefined });
-    Promise.resolve(onAddRows?.(plan.rowsOver)).catch((reason: unknown) => {
-      wait.current?.();
-      const error = words.notAdded((reason instanceof Error && reason.message) || undefined);
-      setWaiting((last) => last && { ...last, busy: false, error });
-      tell(error);
-    });
+    new Promise((done) => done(onAddRows?.(rowsOver))).then(() => {
+      if (wait.current === stop) timer = setTimeout(fail, LATE);
+    }, fail);
   };
 
   const paste = useStableCallback((text: string, html?: string) => {
@@ -183,11 +204,12 @@ export function useGridClipboard<Row>(
     if (!grid || !marked) return;
     const block = readBlock(text, html);
     if (block.length === 0) return;
+    wait.current?.();
     const plan = planPaste(grid, block, marked, options.parse);
     const isOver = plan.rowsOver > 0 && onPasteOverflow !== "cut";
     const mustAsk = plan.changes.length >= previewFrom || (isOver && onPasteOverflow === "ask");
-    if (mustAsk) setWaiting({ block, marked, plan });
-    else if (isOver && options.onAddRows) add(grid, { block, marked, plan });
+    if (mustAsk) setWaiting({ block, plan });
+    else if (isOver && options.onAddRows) add(grid, { block, plan });
     else put(grid, plan);
   });
 
@@ -262,7 +284,7 @@ export function useGridClipboard<Row>(
     const grid = held.current;
     if (!grid || !waiting) return;
     if (how === "add-rows") add(grid, waiting);
-    else put(grid, planPaste(grid, waiting.block, waiting.marked, options.parse));
+    else put(grid, waiting.plan);
   });
   const cancel = useStableCallback(() => {
     wait.current?.();

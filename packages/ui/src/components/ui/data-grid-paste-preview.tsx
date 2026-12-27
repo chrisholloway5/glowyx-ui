@@ -51,9 +51,10 @@ const defaultLabels: PastePreviewLabels = {
 
 export interface PastePreviewProps {
   /** What would become of the pasted cells. */
-  plan: Omit<PastePlan, "changes" | "area"> & { count: number };
+  plan: Omit<PastePlan<never>, "changes" | "area" | "columns"> & { count: number };
   /** Goes on: with what fits, or with new rows for the rest. */
   onPaste: (how: "cut" | "add-rows") => void;
+  /** Leaves it all, also while rows are being added. */
   onCancel: () => void;
   /** Whether rows can be added. Default `false`. */
   canAddRows?: boolean | undefined;
@@ -90,7 +91,7 @@ export function PastePreview({
     columnsOver > 0 && words.columnsOver(format(columnsOver)),
   ].filter((note) => note !== false);
   return (
-    <Dialog open onOpenChange={(open) => !open && !busy && onCancel()}>
+    <Dialog open onOpenChange={(open) => !open && onCancel()}>
       <DialogContent size="sm" showCloseButton={false} initialFocus={main}>
         <DialogHeader>
           <DialogTitle>{words.title(format(count))}</DialogTitle>
@@ -111,9 +112,7 @@ export function PastePreview({
           </p>
         )}
         <DialogFooter>
-          <DialogClose disabled={busy} render={<Button variant="outline" />}>
-            {words.cancel}
-          </DialogClose>
+          <DialogClose render={<Button variant="outline" />}>{words.cancel}</DialogClose>
           {(count > 0 || !adds) && (
             <Button
               ref={adds ? undefined : main}

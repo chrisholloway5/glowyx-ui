@@ -131,6 +131,7 @@ beforeEach(() => {
   asked.mockReset();
 });
 afterEach(() => {
+  vi.useRealTimers();
   vi.restoreAllMocks();
 });
 
@@ -385,6 +386,27 @@ describe("a large paste", () => {
     await waitFor(() => expect(cell(0, "name")).toHaveFocus());
   });
 
+  it("goes into the rows it was shown for, though others came or went meanwhile", async () => {
+    const user = userEvent.setup();
+    render(<Sheet options={{ previewFrom: 2 }} />);
+    mark(["b", "name"]);
+    pasteText("One\nTwo");
+    await screen.findByRole("dialog");
+    act(() => put(([a, ...rows]) => [row("new"), a as Row, ...rows.reverse()]));
+    await user.click(screen.getByRole("button", { name: "Paste" }));
+    const byId = () => Object.fromEntries(rowsNow.map(({ id, name }) => [id, name]));
+    expect(byId()).toEqual({ new: "", a: "Oak", b: "One", c: "Two", d: "Fir" });
+
+    act(() => put(() => start));
+    mark(["b", "name"]);
+    pasteText("Three\nFour");
+    await screen.findByRole("dialog");
+    act(() => put((rows) => rows.filter(({ id }) => id !== "b")));
+    await user.click(screen.getByRole("button", { name: "Paste" }));
+    expect(byId()).toEqual({ a: "Oak", c: "Four", d: "Fir" });
+    await waitFor(() => expect(said()).toBe("Pasted 1 cell, 1 skipped"));
+  });
+
   const addTo = (count: number) =>
     put((rows) => [
       ...rows,
@@ -412,6 +434,51 @@ describe("a large paste", () => {
       ["new 5", "Three", 3],
     ]);
     expect(asked).toHaveBeenCalledTimes(1);
+  });
+
+  it("can be left while rows are being added, and pastes nothing into what comes then", async () => {
+    const user = userEvent.setup();
+    let refuse: (reason: Error) => void = () => {};
+    const onAddRows = () => new Promise<void>((_, no) => (refuse = no));
+    render(<Sheet options={{ onAddRows }} />);
+    mark(["d", "name"]);
+    pasteText("One\nTwo");
+    await user.click(await screen.findByRole("button", { name: "Add 1 row and paste" }));
+    await user.click(screen.getByRole("button", { name: "Cancel" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await act(async () => addTo(1));
+    // Nor is a refusal news then.
+    await act(async () => refuse(new Error("Too late.")));
+    expect(asked).not.toHaveBeenCalled();
+    expect(said()).not.toContain("Too late.");
+  });
+
+  it("gives up when no rows come after your answer, so that it never lands in later ones", async () => {
+    vi.useFakeTimers();
+    const onMessage = vi.fn();
+    const options = { onPasteOverflow: "add-rows", onAddRows: vi.fn(), onMessage } as const;
+    render(<Sheet options={options} />);
+    mark(["d", "name"]);
+    pasteText("One\nTwo");
+    await act(() => vi.advanceTimersByTimeAsync(9000));
+    expect(onMessage).not.toHaveBeenCalled();
+    await act(() => vi.advanceTimersByTimeAsync(1000));
+    expect(onMessage).toHaveBeenLastCalledWith("No rows could be added.");
+    await act(async () => addTo(1));
+    expect(asked).not.toHaveBeenCalled();
+    // Another paste ends the wait of the one before it.
+    pasteText("Three\nFour\nFive");
+    mark(["a", "name"]);
+    pasteText("Six");
+    await act(async () => addTo(1));
+    expect(rowsNow.map(({ name }) => name)).toEqual(["Six", "Elm", "Ash", "Fir", "", ""]);
+    options.onAddRows.mockImplementationOnce(() => {
+      throw new Error("The list is closed.");
+    });
+    mark(["d", "name"]);
+    pasteText("1\n2\n3\n4");
+    await act(() => vi.advanceTimersByTimeAsync(0));
+    expect(onMessage).toHaveBeenLastCalledWith("No rows could be added. The list is closed.");
   });
 
   it("asks nothing when rows are to be added or left out anyway", async () => {
