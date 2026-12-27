@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
 import { hydrateRoot } from "react-dom/client";
@@ -25,6 +25,12 @@ const view = (props: Partial<DryRunOwnProps>) => (
     {...props}
   />
 );
+
+function Drawn({ say }: { say: () => void }) {
+  say();
+  return null;
+}
+const announced = () => document.querySelector("[data-slot=announcer]")?.textContent;
 
 describe("DryRun", () => {
   it("merges className last and forwards ref", () => {
@@ -137,6 +143,112 @@ describe("DryRun", () => {
     await act(async () => end());
     expect(screen.queryByText("Started")).toBeNull();
     expect(screen.getByRole("button", { name: "Run it" })).toBeEnabled();
+  });
+
+  it("doesn't say that nothing has changed while it runs, nor after a run that failed", async () => {
+    let fail = (_: Error) => {};
+    render(view({ onRun: () => new Promise((_, no) => (fail = no)) }));
+    expect(screen.getByText("Nothing has been changed yet")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Run it" }));
+    expect(screen.getByText("Under way")).toBeInTheDocument();
+    expect(screen.queryByText("Nothing has been changed yet")).toBeNull();
+    await act(async () => fail(new Error("Connection lost.")));
+    expect(screen.getByRole("alert")).toHaveTextContent("Connection lost.");
+    expect(screen.queryByText("Under way")).toBeNull();
+    expect(screen.queryByText("Nothing has been changed yet")).toBeNull();
+  });
+
+  it("shows the newest refusal, and none of the plan before", async () => {
+    const at = (add: number) =>
+      view({
+        plan: { ...plan({ add }), more: true },
+        onRun: () => Promise.reject(new Error("Run refused.")),
+        onLoadMore: () => Promise.reject(new Error("No more now.")),
+      });
+    const { rerender } = render(at(5));
+    fireEvent.click(screen.getByRole("button", { name: "Run it" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Run refused.");
+    fireEvent.click(screen.getByRole("button", { name: "Show more" }));
+    await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("No more now."));
+    rerender(at(6));
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(screen.getByText("Nothing has been changed yet")).toBeInTheDocument();
+  });
+
+  it("puts the focus on the word that it has started", async () => {
+    render(view({}));
+    await userEvent.click(screen.getByRole("button", { name: "Run it" }));
+    await waitFor(() => expect(screen.getByText("Started")).toHaveFocus());
+    expect(screen.queryByRole("button", { name: "Run it" })).toBeNull();
+  });
+
+  it("says that it has started to somebody whose focus is elsewhere", async () => {
+    render(view({}));
+    fireEvent.click(screen.getByRole("button", { name: "Run it" }));
+    await waitFor(() => expect(announced()).toBe("Started"));
+  });
+
+  it("never hands the focus to the button that runs it", () => {
+    const at = (more: boolean) =>
+      view({ plan: { ...plan({ add: 5 }), more }, onLoadMore: () => {} });
+    const { rerender } = render(at(true));
+    screen.getByRole("button", { name: "Show more" }).focus();
+    rerender(at(false));
+    expect(screen.getByText("Nothing has been changed yet")).toHaveFocus();
+  });
+
+  it("keeps the focus when a record goes, and when the plan is out of date", () => {
+    const at = (props: Partial<DryRunOwnProps>) => view({ onPlanAgain: () => {}, ...props });
+    const linked = plan({ add: 1, remove: 2 });
+    linked.items = linked.items.map((item) => ({ ...item, href: `#${item.id}` }));
+    const { rerender } = render(at({ plan: linked, stopAt: { remove: 1 } }));
+    screen.getByRole("link", { name: "Record 2" }).focus();
+    const fewer = { ...linked, items: linked.items.slice(0, 2) };
+    rerender(at({ plan: fewer, stopAt: { remove: 1 } }));
+    expect(screen.getByText("Nothing has been changed yet")).toHaveFocus();
+    screen.getByRole("textbox").focus();
+    rerender(at({ plan: fewer, status: "outdated" }));
+    expect(screen.getByRole("button", { name: "Work it out again" })).toHaveFocus();
+    rerender(at({ plan: null, status: "planning" }));
+    expect(screen.getByText("Nothing has been changed yet")).toHaveFocus();
+  });
+
+  it("says of a kind how much of it is listed", async () => {
+    render(view({ plan: { ...plan({ add: 1, remove: 340 }, 2), more: true } }));
+    expect(screen.getByText("Lists 2 of 341")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("radio", { name: "Remove 340" }));
+    expect(screen.getByText("Lists 1 of 340")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("radio", { name: "Add 1" }));
+    expect(screen.queryByText(/^Lists/)).toBeNull();
+  });
+
+  it("draws none of the records while one types", async () => {
+    const drawn = vi.fn();
+    const { items, counts } = plan({ remove: 3 });
+    const detailed = items.map((item) => ({ ...item, detail: <Drawn say={drawn} /> }));
+    render(view({ plan: { counts, items: detailed }, stopAt: { remove: 1 } }));
+    drawn.mockClear();
+    await userEvent.type(screen.getByRole("textbox"), "12");
+    expect(drawn).not.toHaveBeenCalled();
+  });
+
+  it("reads out what a new plan does, and that it is out of date", async () => {
+    const { rerender } = render(view({}));
+    rerender(view({ plan: plan({ add: 5 }) }));
+    await waitFor(() => expect(announced()).toBe("Adds 5"));
+    rerender(view({ plan: plan({ add: 5 }), status: "outdated" }));
+    await waitFor(() => expect(announced()).toBe("The data changed meanwhile"));
+    rerender(view({ plan: null, status: "error" }));
+    await waitFor(() => expect(announced()).toBe("What would happen couldn’t be worked out"));
+    rerender(view({ plan: null }));
+    await waitFor(() => expect(announced()).toBe("Working out what would happen"));
+    rerender(view({ plan: plan({ skip: 2 }) }));
+    await waitFor(() => expect(announced()).toBe("Nothing to do: no record would change"));
+  });
+
+  it("has a heading of the level it is given", () => {
+    render(view({ title: "Import", headingLevel: 2 }));
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Import");
   });
 
   it("has no button when there is nothing to do", () => {

@@ -36,6 +36,11 @@ const ownProps: PropDocs<DryRunOwnProps> = {
     description: 'The button that runs it, such as "Import 352 customers". Required.',
   },
   title: { type: "ReactNode", description: "A heading." },
+  headingLevel: {
+    type: "2 | 3 | 4 | 5 | 6",
+    default: "3",
+    description: "The level of the heading.",
+  },
   size: { type: '"sm" | "md" | "lg"', default: '"md"', description: "The space inside." },
   locale: {
     type: "Intl.LocalesArgument",
@@ -67,6 +72,7 @@ const labelRows: PropDocs<DryRunLabels> = {
     default: "Nothing has been changed yet",
     description: "Shown in every state before the run.",
   },
+  running: { type: "string", default: "Under way", description: "While it runs." },
   planning: {
     type: "string",
     default: "Working out what would happen",
@@ -93,6 +99,11 @@ const labelRows: PropDocs<DryRunLabels> = {
     description: "The button after that.",
   },
   more: { type: "string", default: "Show more", description: "Loads more records." },
+  listed: {
+    type: "(listed: string, count: string) => string",
+    default: "Lists 100 of 340",
+    description: "Under a list that doesn't hold all that the counts name.",
+  },
   held: { type: "string", default: "More than expected", description: "Over the reason." },
   overRemove: {
     type: "(count: string, limit: string, value: number) => string",
@@ -170,5 +181,5 @@ export default {
     { keys: "Enter", action: "In the field, does what the button does." },
   ],
   accessibility:
-    "The counts are one sentence, the chips are radio buttons, and each record says its kind in words. The button is never disabled: pressed without the number, it says what is missing and moves the focus to the field. A new result is read out once.",
+    "The counts are one sentence, the chips are radio buttons, and each record says its kind in words. The button is never disabled: pressed without the number, it says what is missing and moves the focus to the field. A new result is read out once. When what had the focus goes, the focus moves to the line that says how things stand, or to the button that works the plan out again, and never to the one that runs it.",
 } as const satisfies Item;

@@ -71,6 +71,8 @@ export interface DryRunLabels {
   list: string;
   /** Default "Nothing has been changed yet". */
   untouched: string;
+  /** While it runs. Default "Under way". */
+  running: string;
   /** Default "Working out what would happen". */
   planning: string;
   /** Default "Nothing to do: no record would change". */
@@ -83,6 +85,8 @@ export interface DryRunLabels {
   planAgain: string;
   /** Default "Show more". */
   more: string;
+  /** Under a list that isn't whole. Default "Lists 100 of 340". */
+  listed: (listed: string, count: string) => string;
   /** Why it holds. Default "More than expected". */
   held: string;
   /** Default "Removes 3 records, and 3 is the limit". `value` is the count as a number. */
@@ -124,6 +128,8 @@ export interface DryRunOwnProps {
   runLabel: string;
   /** A heading. Default none. */
   title?: ReactNode | undefined;
+  /** The level of the heading. Default `3`. */
+  headingLevel?: 2 | 3 | 4 | 5 | 6 | undefined;
   /** Default `"md"`. */
   size?: "sm" | "md" | "lg" | undefined;
   /** The language of the numbers. Default: the visitor's. */
@@ -139,6 +145,80 @@ const kinds: readonly PlannedChangeKind[] = ["add", "change", "remove", "skip"];
 const icons = { add: PlusIcon, change: PencilIcon, remove: Trash2Icon, skip: BanIcon };
 
 const sizes = { sm: "gap-2 p-3 text-sm", md: "gap-3 p-4 text-sm", lg: "gap-4 p-6 text-base" };
+
+interface RunFormProps extends Pick<DryRunOwnProps, "runLabel"> {
+  /** The number of the plan: with another one the field is empty again. */
+  at: number;
+  held: { number: number; reason: string } | null;
+  text: (n: number) => string;
+  say: DryRunLabels;
+  pending: boolean;
+  onRun: () => void;
+}
+
+/** The button, and the field that guards it. By itself, so that typing draws none of the records. */
+function RunForm({ at, held, text, say, pending, runLabel, onRun }: RunFormProps) {
+  const input = useRef<HTMLInputElement>(null);
+  const [guard, setGuard] = useState({ at, typed: "", wrong: false });
+  if (guard.at !== at) setGuard({ at, typed: "", wrong: false });
+
+  function submit(event: FormEvent) {
+    event.preventDefault();
+    event.stopPropagation();
+    if (held && !isNumberTyped(guard.typed, held.number, text)) {
+      setGuard({ ...guard, wrong: true });
+      input.current?.focus();
+      return;
+    }
+    onRun();
+  }
+
+  return (
+    <form
+      noValidate
+      data-slot="dry-run-form"
+      className="flex min-w-0 flex-col gap-3"
+      onSubmit={submit}
+    >
+      {held && (
+        <>
+          <Alert variant="warning" size="sm" role="none">
+            <AlertTitle>{say.held}</AlertTitle>
+            <AlertDescription suppressHydrationWarning>{held.reason}</AlertDescription>
+          </Alert>
+          <Field invalid={guard.wrong}>
+            <FieldLabel suppressHydrationWarning>{say.type(text(held.number))}</FieldLabel>
+            <Input
+              ref={input}
+              value={guard.typed}
+              inputMode="numeric"
+              autoComplete="off"
+              readOnly={pending}
+              onValueChange={(typed) => setGuard({ at, typed, wrong: false })}
+            />
+            {guard.wrong && (
+              <FieldError match role="alert" suppressHydrationWarning>
+                {say.missing(text(held.number))}
+              </FieldError>
+            )}
+          </Field>
+        </>
+      )}
+      <Button type="submit" className="self-start" loading={pending}>
+        {runLabel}
+      </Button>
+    </form>
+  );
+}
+
+interface Kept {
+  plan: DryRunPlan | null;
+  status: DryRunOwnProps["status"];
+  /** Counts the plans. */
+  at: number;
+  /** Whether this plan was run. Of one that was begun and failed nobody here knows how much was done. */
+  run: "no" | "begun" | "done";
+}
 
 /**
  * What an action would add, change and remove, before it runs. Past `stopAt` or `expected` the button
@@ -156,6 +236,7 @@ export const DryRun = forwardRef<HTMLElement, DryRunProps>(function DryRun(
     onLoadMore,
     runLabel,
     title,
+    headingLevel = 3,
     size = "md",
     locale: givenLocale,
     labels,
@@ -170,27 +251,31 @@ export const DryRun = forwardRef<HTMLElement, DryRunProps>(function DryRun(
   const text = (n: number) => format.format(n);
   const root = useRef<HTMLElement>(null);
   const ref = useMergedRefs(root, forwardedRef);
-  const input = useRef<HTMLInputElement>(null);
+  const line = useRef<HTMLParagraphElement>(null);
+  const planButton = useRef<HTMLElement>(null);
 
   // A new plan, not one that only brought more rows, empties the guard and forgets the run.
-  const [kept, setKept] = useState({ plan, status, at: 0, typed: "", wrong: false, ran: false });
+  const [kept, setKept] = useState<Kept>({ plan, status, at: 0, run: "no" });
   if (kept.plan !== plan || kept.status !== status) {
     const goesOn = kept.status === status && isSamePlan(kept.plan, plan);
-    setKept(
-      goesOn
-        ? { ...kept, plan }
-        : { plan, status, at: kept.at + 1, typed: "", wrong: false, ran: false },
-    );
+    setKept(goesOn ? { ...kept, plan } : { plan, status, at: kept.at + 1, run: "no" });
   }
   const [filter, setFilter] = useState<string>("all");
 
+  // One place for what went wrong: the newest, and only as long as it is about this plan.
+  const [failure, setFailure] = useState<{ at: number; error: unknown } | null>(null);
+  const options = { onError: (error: unknown, at: number) => setFailure({ at, error }) };
   const run = useAsyncAction(async (_, at: number) => {
     await onRun();
     // Of another plan, which came meanwhile, nothing has run.
-    setKept((last) => (last.at === at ? { ...last, ran: true } : last));
-  });
-  const again = useAsyncAction(async () => onPlanAgain?.());
-  const more = useAsyncAction(async () => onLoadMore?.());
+    setKept((last) => (last.at === at ? { ...last, run: "done" } : last));
+  }, options);
+  const again = useAsyncAction(async (_, _at: number) => onPlanAgain?.(), options);
+  const more = useAsyncAction(async (_, _at: number) => onLoadMore?.(), options);
+  const start = (action: { run: (at: number) => unknown }) => {
+    setFailure(null);
+    action.run(kept.at);
+  };
 
   const present = plan ? kinds.filter((kind) => plan.counts[kind] > 0) : [];
   const nothing = present.every((kind) => kind === "skip");
@@ -207,37 +292,40 @@ export const DryRun = forwardRef<HTMLElement, DryRunProps>(function DryRun(
   const shown = present.includes(filter as PlannedChangeKind) ? filter : "all";
   const items = plan?.items.filter((item) => shown === "all" || item.kind === shown) ?? [];
 
+  const count = plan
+    ? (shown === "all" ? present : [shown as PlannedChangeKind]).reduce(
+        (sum, kind) => sum + plan.counts[kind],
+        0,
+      )
+    : 0;
+
+  // Never to the button that runs it: whoever presses Enter again and again on "Show more" would run it.
+  useFocusHandover(root, kept, () => planButton.current ?? line.current ?? root.current);
+
   const { announce, region } = useAnnounce({ delay: 100 });
-  const spoken = useRef(kept.at);
+  const said = useRef(kept);
   useEffect(() => {
-    if (spoken.current === kept.at) return;
-    spoken.current = kept.at;
-    if (state === "planning") announce(say.planning);
-    else if (state === "outdated") announce(say.outdated);
-    else if (state === "error") announce(say.error);
-    else announce(state === "empty" ? say.nothing : summary);
+    const { at, run } = said.current;
+    said.current = kept;
+    if (at !== kept.at) {
+      if (state === "planning") announce(say.planning);
+      else if (state === "outdated") announce(say.outdated);
+      else if (state === "error") announce(say.error);
+      else announce(state === "empty" ? say.nothing : summary);
+    } else if (run !== kept.run && kept.run === "done") {
+      // Whoever pressed the button is on the line by now, and hears it there.
+      if (line.current?.ownerDocument.activeElement !== line.current) announce(say.ran);
+    }
   });
 
-  useFocusHandover(
-    root,
-    `${state} ${plan?.more} ${kept.ran}`,
-    () => root.current?.querySelector<HTMLElement>("button, a[href]") ?? root.current,
-  );
-
-  function submit(event: FormEvent) {
-    event.preventDefault();
-    event.stopPropagation();
-    if (held && !isNumberTyped(kept.typed, held.number, text)) {
-      setKept({ ...kept, wrong: true });
-      input.current?.focus();
-      return;
-    }
-    run.run(kept.at);
-  }
-
-  const failure = run.error ?? again.error ?? more.error;
   const planAgain = onPlanAgain && (
-    <Button variant="outline" size="sm" loading={again.pending} onClick={() => again.run()}>
+    <Button
+      ref={planButton}
+      variant="outline"
+      size="sm"
+      loading={again.pending}
+      onClick={() => start(again)}
+    >
       {say.planAgain}
     </Button>
   );
@@ -271,6 +359,10 @@ export const DryRun = forwardRef<HTMLElement, DryRunProps>(function DryRun(
     );
   };
 
+  const Heading = `h${headingLevel}` as const;
+  let lineText = kept.run === "no" ? say.untouched : "";
+  if (run.pending) lineText = say.running;
+  else if (kept.run === "done") lineText = say.ran;
   return usePart(
     "div",
     "dry-run",
@@ -285,9 +377,9 @@ export const DryRun = forwardRef<HTMLElement, DryRunProps>(function DryRun(
         <>
           {region}
           {title != null && (
-            <h3 data-slot="dry-run-title" className="m-0 font-semibold text-base">
+            <Heading data-slot="dry-run-title" className="m-0 font-semibold text-base">
               {title}
-            </h3>
+            </Heading>
           )}
           {state === "planning" && (
             <div data-slot="dry-run-planning" className="flex flex-col gap-2">
@@ -347,13 +439,22 @@ export const DryRun = forwardRef<HTMLElement, DryRunProps>(function DryRun(
                   <ItemList aria-label={say.list}>{items.map((item) => row(item))}</ItemList>
                 )
               )}
+              {items.length < count && (
+                <p
+                  data-slot="dry-run-listed"
+                  className="m-0 text-muted-foreground"
+                  suppressHydrationWarning
+                >
+                  {say.listed(text(items.length), text(count))}
+                </p>
+              )}
               {plan.more && onLoadMore && (
                 <Button
                   variant="outline"
                   size="sm"
                   className="self-start"
                   loading={more.pending}
-                  onClick={() => more.run()}
+                  onClick={() => start(more)}
                 >
                   {say.more}
                 </Button>
@@ -365,51 +466,35 @@ export const DryRun = forwardRef<HTMLElement, DryRunProps>(function DryRun(
               )}
             </>
           )}
-          <p data-slot="dry-run-untouched" className="m-0 text-muted-foreground">
-            {kept.ran ? say.ran : say.untouched}
-          </p>
-          {failure != null && (
+          {lineText && (
+            <p
+              ref={line}
+              tabIndex={-1}
+              data-slot="dry-run-line"
+              className="m-0 rounded-sm text-muted-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
+            >
+              {lineText}
+            </p>
+          )}
+          {failure?.at === kept.at && (
             <Alert variant="error" size="sm">
               <AlertDescription>
-                {failure instanceof Error && failure.message ? failure.message : say.failed}
+                {failure.error instanceof Error && failure.error.message
+                  ? failure.error.message
+                  : say.failed}
               </AlertDescription>
             </Alert>
           )}
-          {(state === "ready" || state === "over") && !kept.ran && (
-            <form
-              noValidate
-              data-slot="dry-run-form"
-              className="flex min-w-0 flex-col gap-3"
-              onSubmit={submit}
-            >
-              {held && (
-                <>
-                  <Alert variant="warning" size="sm" role="none">
-                    <AlertTitle>{say.held}</AlertTitle>
-                    <AlertDescription suppressHydrationWarning>{held.reason}</AlertDescription>
-                  </Alert>
-                  <Field invalid={kept.wrong}>
-                    <FieldLabel suppressHydrationWarning>{say.type(text(held.number))}</FieldLabel>
-                    <Input
-                      ref={input}
-                      value={kept.typed}
-                      inputMode="numeric"
-                      autoComplete="off"
-                      readOnly={run.pending}
-                      onValueChange={(typed) => setKept({ ...kept, typed, wrong: false })}
-                    />
-                    {kept.wrong && (
-                      <FieldError match role="alert" suppressHydrationWarning>
-                        {say.missing(text(held.number))}
-                      </FieldError>
-                    )}
-                  </Field>
-                </>
-              )}
-              <Button type="submit" className="self-start" loading={run.pending}>
-                {runLabel}
-              </Button>
-            </form>
+          {(state === "ready" || state === "over") && kept.run !== "done" && (
+            <RunForm
+              {...{ held, text, say, runLabel }}
+              at={kept.at}
+              pending={run.pending}
+              onRun={() => {
+                setKept({ ...kept, run: "begun" });
+                start(run);
+              }}
+            />
           )}
         </>
       ),
