@@ -45,7 +45,7 @@ All of them work as they stand, send nothing, and say so to whoever tries them. 
 
 - **Start a plan:** `startPlan` in `lib/start.ts` gets the address, the plan, and monthly or yearly. It says what to answer. Delete `isPretend` there once your server answers.
 - **Contact:** `components/contact-split/contact-split-form.tsx`, the function `send` at its top. Take `sentDetails` out below it.
-- **News by mail:** `subscribe` in `components/newsletter-inline/newsletter-inline-sample.ts`. Take `sample` out of the words in `newsletter-inline-data.tsx`.
+- **News by mail:** `subscribe` in `components/newsletter-inline/newsletter-inline-sample.ts`. Take `sample` out of the words in `newsletter-inline-data.tsx`, and TypeScript shows you the place that says it.
 
 Where a browser runs no scripts, your mail address stands in the place of each.
 
