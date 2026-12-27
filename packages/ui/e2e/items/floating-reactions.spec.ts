@@ -84,17 +84,26 @@ test("a count at the edge can be read whole", async ({ page }) => {
 test("lets presses through, never makes the page scroll, and leaves nothing behind", async ({
   page,
 }) => {
-  await open(page, "Short");
+  await open(page, "End");
+  const all = page.locator("[data-floating-reactions-one]");
   await page.getByRole("button", { name: "Send eight" }).click();
-  await expect(page.locator("[data-floating-reactions-one]")).toHaveCount(8);
-  await page.mouse.click(250, 380);
-  await expect(page.locator("output")).toHaveText("1");
-  const over = await page.evaluate(() => {
-    const { scrollWidth, scrollHeight } = document.documentElement;
-    return [scrollWidth <= innerWidth, scrollHeight <= innerHeight];
+  await expect(all).toHaveCount(8);
+  // Held on their way: a slow machine would find them gone.
+  for (const [times, share] of [0.1, 0.5, 0.95].entries()) {
+    await at(page, share);
+    await page.mouse.click(250, 380);
+    await expect(page.locator("output")).toHaveText(String(times + 1));
+    const over = await page.evaluate(() => {
+      const { scrollWidth, scrollHeight } = document.documentElement;
+      return [scrollWidth <= innerWidth, scrollHeight <= innerHeight];
+    });
+    expect(over).toEqual([true, true]);
+  }
+  await expect(all).toHaveCount(8);
+  await all.evaluateAll((ones) => {
+    for (const animation of ones.flatMap((one) => one.getAnimations())) animation.play();
   });
-  expect(over).toEqual([true, true]);
-  await expect(page.locator("[data-floating-reactions-one]")).toHaveCount(0);
+  await expect(all).toHaveCount(0);
 });
 
 test.describe("with reduced motion", () => {

@@ -54,4 +54,3 @@ function Stage(props: FloatingReactionsProps) {
 export const End = () => <Stage names duration={10} />;
 export const Start = () => <Stage names from="start" size="lg" duration={10} />;
 export const Same = () => <Stage duration={10} />;
-export const Short = () => <Stage duration={0.5} />;
