@@ -413,8 +413,8 @@ function Column<Value extends WheelPickerValue>(
   /** Where the next key starts: at the row it is going to, if it is on its way. */
   const fromPlace = () => roll.target ?? (roll.moving ? placeNow() : roll.rest);
 
-  /** Moves by the keys or by a press. */
-  const goTo = (place: number) => {
+  /** Moves by the keys or by a press, or by a key that is held down. */
+  const goTo = (place: number, isHeld = false) => {
     const last = copies * count - 1;
     const wanted = Math.min(Math.max(place, 0), last);
     const from = fromPlace();
@@ -429,6 +429,13 @@ function Column<Value extends WheelPickerValue>(
     if (!next || isOff(to)) return;
     if (to !== from) onValueChanging?.(next.value);
     roll.asked = true;
+    const element = box.current;
+    if (isHeld && element && to !== from) {
+      // Chrome begins a roll anew when it is sent on, and under a held key it would never get anywhere. So it stands
+      // on the row before at once. On a wheel that goes round that is one in the middle, or it would come to an end.
+      if (copies > 1) to = home + mod(to, count);
+      element.scrollTop = (to - by) * rowHeight();
+    }
     rollTo(to);
   };
 
@@ -583,7 +590,7 @@ function Column<Value extends WheelPickerValue>(
           }
           event.preventDefault();
           if (isStill || count === 0) return;
-          if (keys[key]) goTo(keys[key](fromPlace()));
+          if (keys[key]) goTo(keys[key](fromPlace()), event.repeat);
           else if (isChoice) goTo(fromPlace());
           else type(plain(key));
         }}

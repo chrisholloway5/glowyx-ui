@@ -88,6 +88,36 @@ test("goes round, and stands in the middle copy again at rest", { tag: "@engines
   await expect.poll(() => round.evaluate((box) => box.scrollTop)).toBe(start - 7 * 36);
 });
 
+test("a held key rolls it on for as long as it is held", { tag: "@engines" }, async ({ page }) => {
+  await open(page, "OnAPage");
+  const letters = column(page, "Letter");
+  const hold = (name: string, times: number) =>
+    column(page, name).evaluate(async (box, times) => {
+      const places: number[] = [];
+      for (let i = 0; i < times; i += 1) {
+        const press = { key: "ArrowDown", bubbles: true, cancelable: true, repeat: i > 0 };
+        box.dispatchEvent(new KeyboardEvent("keydown", press));
+        await new Promise((done) => setTimeout(done, 30));
+        places.push(box.scrollTop / 36);
+      }
+      return places;
+    }, times);
+  await letters.focus();
+  // The seventh press asks for the last letter, and the wheel is a row behind it at most.
+  expect((await hold("Letter", 7))[6]).toBeGreaterThanOrEqual(5.9);
+  await expect(told(page)).toHaveText("H");
+  expect(await inTheMiddle(page, "Letter")).toBe("H");
+  // Nothing comes after it, and the wheel stays.
+  for (const place of await hold("Letter", 4)) expect(place).toBeCloseTo(7, 1);
+
+  // One that goes round has no end: from H a hundred on is D.
+  await column(page, "Round").focus();
+  await hold("Round", 100);
+  // On a slow machine the presses come further apart than a row takes, and then it tells of some on its way.
+  await expect(told(page)).toHaveText(/^H .*\bD$/);
+  await expect.poll(() => inTheMiddle(page, "Round")).toBe("D");
+});
+
 test("the 31st rolls back to the 28th", async ({ page }) => {
   await open(page, "OnAPage");
   await column(page, "month").focus();
