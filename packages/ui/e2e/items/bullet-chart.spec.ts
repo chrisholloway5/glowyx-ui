@@ -11,3 +11,15 @@ test("fits 320px with forty rows, and its bars keep a width", async ({ page }) =
   const drawing = await page.locator("[data-slot=bullet-chart-drawing]").first().boundingBox();
   expect(drawing?.width ?? 0).toBeGreaterThanOrEqual(60);
 });
+
+test("keeps its width in a row that doesn't stretch it", async ({ page }) => {
+  await open(page);
+  await page.addStyleTag({
+    content: "#root { display: flex; flex-direction: column; align-items: center }",
+  });
+  const figure = await page.locator("[data-slot=bullet-chart]").boundingBox();
+  expect(figure?.width ?? 0).toBeGreaterThan(300);
+  // A short name stands on one line (the second row; the first has a long one).
+  const name = await page.locator("[data-slot=bullet-chart-row-name-text]").nth(1).boundingBox();
+  expect(name?.height ?? 0).toBeLessThan(30);
+});

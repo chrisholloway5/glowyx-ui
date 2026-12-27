@@ -44,6 +44,14 @@ export type ErrorBudgetProps = ErrorBudgetChartOwnProps &
   Omit<PartProps<"figure">, "children" | "defaultValue">;
 
 const slot = "error-budget";
+// The frame keeps its plot to the figure's height: here each gets the room it needs instead.
+const grows =
+  "[&_[data-slot=error-budget-stage]]:basis-auto! [&_[data-slot=error-budget-stage-grid]]:grid-rows-[auto_auto]";
+const plots = {
+  sm: "[&_[data-slot=error-budget-view]]:h-28",
+  md: "[&_[data-slot=error-budget-view]]:h-48",
+  lg: "[&_[data-slot=error-budget-view]]:h-72",
+} as const;
 const words: ErrorBudgetLabels = {
   left: "Budget left",
   even: "Even pace",
@@ -75,6 +83,7 @@ export const ErrorBudget = forwardRef<HTMLElement, ErrorBudgetProps>(function Er
     locale: given,
     indexLabel,
     summary = false,
+    size = "md",
     className,
     ...props
   },
@@ -138,7 +147,9 @@ export const ErrorBudget = forwardRef<HTMLElement, ErrorBudgetProps>(function Er
       {...props}
       ref={ref}
       slot={slot}
-      className={cn("w-full", className)}
+      // The words and the bar stand above the plot, so the figure grows and the plot has the height of the size.
+      size={size}
+      className={cn("h-auto w-full", grows, plots[size], className)}
       locale={locale}
       summary={summary}
       indexLabel={indexLabel ?? labels.time}

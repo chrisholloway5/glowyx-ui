@@ -299,6 +299,8 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BulletChart(
       {...props}
       ref={ref}
       slot={slot}
+      // A table has no width that its bars could ask for: in a row that doesn't stretch they would be 0 wide.
+      classes="w-full"
       empty={rows.length === 0}
       summaryText={aimed.length > 0 ? labels.summary(met.length, aimed.length) : undefined}
     >
@@ -367,9 +369,15 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BulletChart(
                 <th
                   data-slot={`${slot}-row-name`}
                   scope="row"
-                  className={cn(cell, "max-w-40 pe-3 text-start font-normal wrap-anywhere")}
+                  className={cn(cell, "pe-3 text-start font-normal")}
                 >
-                  {name(r)}
+                  {/* The bars ask for all the width: a name keeps its own, up to a share of the chart. */}
+                  <span
+                    data-slot={`${slot}-row-name-text`}
+                    className="block w-max max-w-[min(10rem,30cqi)] wrap-anywhere"
+                  >
+                    {name(r)}
+                  </span>
                 </th>
                 {upright ? null : (
                   <td data-slot={`${slot}-cell-drawing`} aria-hidden="true" className={cell}>
