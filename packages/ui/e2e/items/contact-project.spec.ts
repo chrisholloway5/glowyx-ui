@@ -108,6 +108,8 @@ test("prints the enquiry alone", async ({ page, browserName }) => {
   await openPiece(page, show);
   await fill(page);
   await button(page, "Send the enquiry").click();
+  // What is coloured below has to be there.
+  await expect(page.getByRole("heading", { name: "I have your enquiry", level: 3 })).toBeVisible();
   // The dialog of a browser without a window never comes, so the paper is taken while it would be open.
   await page.evaluate(() => {
     window.print = () => {};
