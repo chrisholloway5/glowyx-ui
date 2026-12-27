@@ -32,7 +32,7 @@ export default function UseCrossFilterRange() {
             <div
               key={step}
               data-inside={(step < to && step + 100 > from) || undefined}
-              className="flex-1 rounded-t-sm bg-muted data-inside:bg-primary"
+              className="flex-1 rounded-t-sm bg-muted data-inside:bg-primary forced-colors:border forced-colors:data-inside:bg-[CanvasText]"
               style={{ height: `${many * 25}%` }}
             />
           );
