@@ -98,6 +98,7 @@ A class such as `[&>svg]:size-4` styles what somebody puts into a component. Wri
 | `[:where(&>*)]:block` | `[:where(&)>*]:block` | The component in brackets of its own, or a browser tries the class on every element |
 | `[&>*+*]:mt-2` | `[&>:where(:not(:first-child))]:mt-2` | Nothing after a `+` or `~` that could be anything. After them, name a class or a tag that is rare on a page. A `div` isn't, and neither is a `data-slot` |
 | `[&>tr:last-child>*]:border-0` | `[&>tr:last-child>:where(td,th)]:border-0` | The same goes for what stands behind a place |
+| `divide-y`, `space-y-2` | `[&>:where(:not(:last-child))]:border-b`, `gap-2` | Tailwind writes these two so that a browser styles a page again as soon as a menu is put behind it |
 | `[&[style*=color]>p]:mt-0` | a class or a data attribute | An inline style can change in every frame |
 | `[:where(&)>*]:mt-2`, `space-y-2` | `[:where(&)>:not(br)]:mt-2`, `gap-2` | A margin, a padding or a line needs the weight of one element, which `:not(br)` gives. The reset wins over less, and any class of the app's still wins over this |
 
