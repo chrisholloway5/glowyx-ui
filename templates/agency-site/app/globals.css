@@ -439,14 +439,14 @@ body:has(.own-stair[data-smaller]) .one-to-one {
 .own-stair-body > svg {
   display: block;
   width: calc(var(--wide) * 1px);
-  max-width: calc(100cqi - 2 * var(--side));
+  max-width: min(100%, 100cqi - 2 * var(--side));
   height: auto;
   overflow: visible;
   fill: currentcolor;
 }
 @media (min-width: 64rem) {
   .own-stair > div {
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, auto) minmax(20rem, 1fr);
     gap: 4rem;
   }
   .own-stair-words {

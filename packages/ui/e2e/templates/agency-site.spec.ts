@@ -258,6 +258,15 @@ test.describe("the page of a project", () => {
   });
 });
 
+test("what one can work out from a stair stands beside it in whole lines", async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 800 });
+  for (const { id: own } of projects) {
+    await openTemplate(page, { id, show: `/work/${own}/` });
+    const words = await page.locator(".own-stair-words > dl").boundingBox();
+    expect(words?.width, own).toBeGreaterThan(280);
+  }
+});
+
 test("a pixel is a centimetre wherever the foot of the page says so", async ({ page }) => {
   const sentence = page.getByText("a pixel is a centimetre");
   const seen: string[] = [];
