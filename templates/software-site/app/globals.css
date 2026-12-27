@@ -6,6 +6,13 @@
 /* `dark:` follows the class that ThemeScript sets, and not the device: whoever chooses the day gets its pictures. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Copying needs a script. Where none runs, a button for it would do nothing. */
+@media (scripting: none) {
+  [data-slot="copy-button"] {
+    display: none;
+  }
+}
+
 /*
  * The narrow serif is for the title of a page and of a section. Every smaller one is in the letters of the
  * text, on whichever level it stands.

@@ -6,6 +6,7 @@ import { HeroScreenBelow } from "@/components/hero-screen-below/hero-screen-belo
 import { LogosRow } from "@/components/logos-row/logos-row";
 import { StartForm } from "@/components/start-form";
 import { TestimonialsGrid } from "@/components/testimonials-grid/testimonials-grid";
+import { WithoutScripts } from "@/components/without-scripts";
 import { pages, site } from "@/content/site";
 import { metadataOf } from "@/lib/metadata";
 
@@ -23,7 +24,9 @@ export default function Home() {
       <FeaturesRows id="how-it-works" look="connected" />
       <TestimonialsGrid />
       <CtaCentered id="start" note={null}>
-        <StartForm />
+        <WithoutScripts instead="and we begin your plan with you">
+          <StartForm />
+        </WithoutScripts>
       </CtaCentered>
     </>
   );
