@@ -45,14 +45,6 @@ export const paper = {
   },
   /** The year of the first issue. The last one comes from the newest piece. */
   since: 2016,
-  /** The issue that is out, and until when letters for the next one are read. */
-  issue: {
-    number: 56,
-    months: "May and June",
-    pages: 96,
-    next: "2026-07-01",
-    letters: "2026-06-19",
-  },
   /**
    * How high the water stands in the name on the front page, from 0 at the foot of its letters to 1 at their
    * top, and what that means. Here it is the tide. It may as well be how full your next issue is.

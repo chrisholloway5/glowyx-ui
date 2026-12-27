@@ -1,14 +1,19 @@
+import { articleDay } from "glowyx-ui";
 import type { Letter } from "@/components/newsletter-topics/newsletter-topics-data";
 import { articleOf } from "@/lib/articles";
 import { letters } from "@/lib/letters";
+import { now, paper } from "./paper";
 import { pages } from "./site";
 
 /** The same weekday in each of four weeks: 0 is Monday. */
 const every = (...weekdays: number[]) =>
   [0, 7, 14, 21].flatMap((week) => weekdays.map((day) => week + day));
 
-/** The day of the next Sunday letter. Change it when one has gone out. */
-export const nextLetter = { number: 42, day: "2026-07-05" } as const;
+/** The next Sunday letter. Change it when one has gone out: until then the pages say nothing of a day gone by. */
+const next = { number: 42, day: "2026-07-05" };
+
+export const nextLetter: { number: number; day: string } | null =
+  next.day >= articleDay(now, { timeZone: paper.timeZone }) ? next : null;
 
 /**
  * The letters to choose from. `days` are those on which one comes in a month of four weeks, 0 for the first

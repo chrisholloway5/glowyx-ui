@@ -71,7 +71,11 @@ export default async function LetterRoute(props: Props) {
       </article>
       <NewsletterInline
         look="panel"
-        rhythm={{ often: "Once a month", length: "Five minutes", next: nextLetter.day }}
+        rhythm={{
+          often: words.often,
+          length: words.length,
+          ...(nextLetter && { next: nextLetter.day }),
+        }}
         last={null}
         privacyHref={pages.privacy.href}
         locale={paper.locale}

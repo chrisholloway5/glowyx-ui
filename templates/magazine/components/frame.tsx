@@ -1,4 +1,4 @@
-import { articleDay } from "glowyx-ui";
+import { articleDay, formatDate } from "glowyx-ui";
 import type { ReactNode } from "react";
 import { SiteFooterPublication } from "@/components/site-footer-publication/site-footer-publication";
 import { SiteHeaderPublication } from "@/components/site-header-publication/site-header-publication";
@@ -7,11 +7,19 @@ import { nextLetter } from "@/content/newsletters";
 import { now, paper } from "@/content/paper";
 import { isSample, pages } from "@/content/site";
 import { topics } from "@/content/topics";
-import { front, rights, sampleNote } from "@/content/words";
+import { foot, front, rights, sampleNote } from "@/content/words";
+import { aboutParts } from "@/lib/about";
 import { articles, latestCorrection } from "@/lib/articles";
 import { textOf } from "@/lib/markdown";
 import { Lettering } from "./lettering";
 
+const { locale } = paper;
+const next =
+  nextLetter &&
+  foot.next(
+    nextLetter.number,
+    formatDate(nextLetter.day, { locale, parts: { day: "numeric", month: "long" } }),
+  );
 const sections = topics.map(({ name, href }) => ({ label: name, href }));
 const search = { label: front.search, href: pages.archive.href };
 const subscribe = { label: front.letters, href: pages.letters.href };
@@ -81,11 +89,12 @@ export function Frame({
           reading={article?.id}
           topics={topics.map(({ id, name, href }) => ({ id, name, href }))}
           paper={{
-            masthead: { label: "Who makes it", href: pages.about.href },
-            corrections: { label: "Corrections", href: `${pages.about.href}#corrections` },
+            masthead: { label: foot.masthead, href: pages.about.href },
+            corrections: { label: foot.corrections, href: `${pages.about.href}#corrections` },
             more: [
-              { label: "How we work", href: `${pages.about.href}#how-we-work` },
-              { label: "Tell us something", href: `${pages.about.href}#tell-us-something` },
+              ...aboutParts()
+                .slice(0, 3)
+                .map(({ id, label }) => ({ label, href: `${pages.about.href}#${id}` })),
               { label: pages.archive.title, href: pages.archive.href },
             ],
           }}
@@ -94,18 +103,18 @@ export function Frame({
               ? {
                   date: correction.date,
                   text: textOf(correction.inside),
-                  link: { label: "Read it as it is now", href: correction.piece.href },
+                  link: { label: foot.corrected, href: correction.piece.href },
                 }
               : null
           }
           letter={hasLetter}
-          letterText={`Three pieces and a photo, on the first Sunday of the month. Number ${nextLetter.number} goes out on ${new Intl.DateTimeFormat(paper.locale, { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(nextLetter.day))}.`}
+          letterText={next ? `${foot.letter} ${next}` : foot.letter}
           privacyHref={pages.privacy.href}
           rights={isSample ? `${rights}. ${sampleNote}` : rights}
           legal={[
             { label: pages.privacy.title, href: pages.privacy.href },
-            { label: "Imprint", href: `${pages.about.href}#imprint` },
-            { label: "Everything as a feed", href: feeds.all },
+            { label: foot.imprint, href: `${pages.about.href}#imprint` },
+            { label: foot.feed, href: feeds.all },
           ]}
           locale={paper.locale}
           timeZone={paper.timeZone}

@@ -65,7 +65,7 @@ function Updates({ updates }: Pick<Piece, "updates">) {
 const linkTo = ({ title, href, series }: Piece) => ({
   title,
   href,
-  label: `Part ${series?.part}`,
+  label: words.part(series?.part ?? 1),
 });
 
 export default async function ArticleRoute(props: Props) {
