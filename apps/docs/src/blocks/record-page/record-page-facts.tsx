@@ -56,10 +56,10 @@ export interface FactGroupProps extends Writing {
   labels: typeof ourLabels;
   headingLevel: 2 | 3 | 4;
   /**
-   * Saves what was changed. Answers with false when somebody else was faster, and `facts` are then theirs. Rejects
-   * with an error whose message says what is wrong. Left out, it can only be read.
+   * Saves what was changed. Answers with the facts as they are when somebody else was faster, and nothing is saved
+   * then. Rejects with an error whose message says what is wrong. Left out, it can only be read.
    */
-  onSave: ((change: Partial<Facts>) => Promise<boolean>) | undefined;
+  onSave: ((change: Partial<Facts>) => Promise<Facts | null>) | undefined;
   /** Whether there is something in it that isn't saved. */
   onWriting: (group: string, isWriting: boolean) => void;
 }
@@ -80,7 +80,8 @@ export function FactGroup({
   const [form, setForm] = useState<{ before: Facts; texts: Record<string, string> }>();
   const [isSaving, setIsSaving] = useState(false);
   const [problem, setProblem] = useState<string>();
-  const [isTaken, setIsTaken] = useState(false);
+  /** What stood there when somebody was told that another person has changed it too. */
+  const [told, setTold] = useState<Facts>();
   const [isSaved, setIsSaved] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const first = useRef<HTMLInputElement>(null);
@@ -112,25 +113,32 @@ export function FactGroup({
   function close() {
     setForm(undefined);
     setProblem(undefined);
-    setIsTaken(false);
+    setTold(undefined);
   }
   async function save() {
     if (!onSave || isSaving) return;
     if (changes.length === 0) return close();
     setProblem(undefined);
+    // It may have come while the form was open. Nobody writes over it without having been told.
+    const isNews = changes.some(
+      ([id, value]) => ![value, form?.before[id], told?.[id]].includes(facts[id]),
+    );
+    if (isNews) return setTold(facts);
     setIsSaving(true);
     const sent = Object.fromEntries(changes);
     try {
-      if (await onSave(sent)) {
+      const theirs = await onSave(sent);
+      if (theirs) setTold(theirs);
+      else {
         // What somebody has written on the way isn't saved: it stays open with that.
         setForm((last) =>
           last && group.facts.some(({ id }) => last.texts[id] !== form?.texts[id])
             ? { ...last, before: { ...last.before, ...sent } }
             : undefined,
         );
-        setIsTaken(false);
+        setTold(undefined);
         setIsSaved(true);
-      } else setIsTaken(true);
+      }
     } catch (error) {
       setProblem(error instanceof Error ? error.message : labels.notSaved);
     }
@@ -189,7 +197,7 @@ export function FactGroup({
     <Panel title={title} headingLevel={headingLevel}>
       <Form className="flex flex-col gap-4" onFormSubmit={() => void save()}>
         <div role="status" className="-mb-4 not-empty:mb-0">
-          {(problem ?? (isTaken && labels.taken)) && (
+          {(problem ?? (told && labels.taken)) && (
             <InlineMessage tone="error">{problem ?? labels.taken}</InlineMessage>
           )}
         </div>
@@ -218,7 +226,7 @@ export function FactGroup({
                   setForm((last) => last && { ...last, texts: { ...last.texts, [fact.id]: value } })
                 }
               />
-              {isTaken && theirs !== form.before[fact.id] && (
+              {theirs !== form.before[fact.id] && (
                 <FieldDescription suppressHydrationWarning>
                   {labels.takenNow(readable(fact, theirs, { locale, currency }) ?? labels.nothing)}
                 </FieldDescription>

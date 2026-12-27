@@ -192,9 +192,9 @@ function OneRecord({
   };
 
   const canChange = record !== undefined && record.state !== "archived";
-  async function saveFacts(before: Machine, change: Partial<Facts>): Promise<boolean> {
+  async function saveFacts(before: Machine, change: Partial<Facts>): Promise<Facts | null> {
     const { save } = server;
-    if (!save) return false;
+    if (!save) return null;
     try {
       const answer = heard(
         await inTurn(() =>
@@ -203,7 +203,7 @@ function OneRecord({
         labels.refused,
       );
       keep(answer.record);
-      return answer.isSaved;
+      return answer.isSaved ? null : answer.record.facts;
     } catch (error) {
       throw new Error(ownWords(error) ?? labels.notSaved, { cause: error });
     }

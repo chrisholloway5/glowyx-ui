@@ -311,6 +311,34 @@ describe("changing its facts", () => {
     expect(await screen.findByText("Somebody")).toBeTruthy();
   });
 
+  it("asks as well when what somebody else has written came while the form was open", async () => {
+    const own = server();
+    await draw({ server: own });
+    await press(labels.changeGroup("Service contract"));
+    await change("Contract", "NC-2292");
+    own.change({ contract: "NC-3000" });
+    fireEvent.blur(window);
+    const now = Date.now();
+    vi.spyOn(Date, "now").mockReturnValue(now + 60_000);
+    fireEvent.focus(window);
+    // It stands there at once, and what was written stays.
+    expect(await screen.findByText(labels.takenNow("NC-3000"))).toBeTruthy();
+    await press(labels.save);
+    expect(await screen.findByText(labels.taken)).toBeTruthy();
+    expect(own.save).not.toHaveBeenCalled();
+    expect((within(contract()).getByLabelText("Contract") as HTMLInputElement).value).toBe(
+      "NC-2292",
+    );
+    await press(labels.save);
+    await waitFor(() =>
+      expect(own.save).toHaveBeenLastCalledWith(
+        "C-14",
+        { contract: "NC-2292" },
+        sample.version + 5,
+      ),
+    );
+  });
+
   it("keeps what was written when it can’t be saved, and says a server’s own reason", async () => {
     const own = server();
     await draw({ server: own });
