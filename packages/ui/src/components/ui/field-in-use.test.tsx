@@ -1,12 +1,345 @@
-import { describe, it } from "vitest";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { createRef, StrictMode, useState } from "react";
+import { renderToString } from "react-dom/server";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { passTime } from "../../../test/pass-time.js";
+import { Field, FieldDescription, FieldLabel } from "./field.js";
+import { FieldInUse, type FieldInUseProps } from "./field-in-use.js";
+import { Input } from "./input.js";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./select.js";
+import { Textarea } from "./textarea.js";
 
-describe("field-in-use", () => {
-  it.todo("claims once for ten keys and releases after a pause");
-  it.todo("releases on leaving, on submit and on unmount, once");
-  it.todo("a late answer to an old claim refuses nothing");
-  it.todo("refused keeps the typed text and puts it back");
-  it.todo("theirs is read-only, described, and keeps the focus");
-  it.todo("becoming free hands the focus to the field and is said only there");
-  it.todo("the caret does not jump when their value comes");
-  it.todo("works with Input, Textarea and Select");
+const ben = { id: "ben", name: "Ben" };
+const cleo = { id: "cleo", name: "Cleo" };
+
+type Props = Partial<FieldInUseProps> & { text?: string; area?: boolean };
+
+function App({ text, area, ...props }: Props) {
+  const [own, setOwn] = useState("");
+  const Control = area ? Textarea : Input;
+  return (
+    <>
+      <FieldInUse {...props}>
+        <Field>
+          <FieldLabel>Title</FieldLabel>
+          <Control value={text ?? own} onChange={(event) => setOwn(event.target.value)} />
+          <FieldDescription>Shown in the list</FieldDescription>
+        </Field>
+      </FieldInUse>
+      <button type="button">Elsewhere</button>
+    </>
+  );
+}
+
+const box = () => screen.getByRole("textbox", { name: "Title" }) as HTMLInputElement;
+const root = () => document.querySelector("[data-slot=field-in-use]") as HTMLElement;
+const said = () => root().querySelector("[data-slot=announcer]")?.textContent;
+
+afterEach(() => vi.useRealTimers());
+
+describe("FieldInUse", () => {
+  it("claims once for ten keys and releases after a pause", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const onClaim = vi.fn();
+    const onRelease = vi.fn();
+    render(<App onClaim={onClaim} onRelease={onRelease} />);
+    await user.type(box(), "Summer plan");
+    expect(onClaim).toHaveBeenCalledTimes(1);
+    expect(root()).toHaveAttribute("data-state", "mine");
+    await passTime(19_000, 1000);
+    await user.type(box(), "s");
+    await passTime(19_000, 1000);
+    expect(onRelease).not.toHaveBeenCalled();
+    await passTime(2000, 500);
+    expect(onRelease.mock.calls).toEqual([["pause"]]);
+    expect(root()).toHaveAttribute("data-state", "free");
+    await user.type(box(), "x");
+    expect(onClaim).toHaveBeenCalledTimes(2);
+  });
+
+  it("takes its pause from releaseAfter", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const onRelease = vi.fn();
+    render(<App releaseAfter={500} onRelease={onRelease} />);
+    await user.type(box(), "a");
+    await passTime(600);
+    expect(onRelease).toHaveBeenCalledWith("pause");
+  });
+
+  it("releases on leaving, and not for a window that loses the focus", async () => {
+    const user = userEvent.setup();
+    const onRelease = vi.fn();
+    render(<App onRelease={onRelease} />);
+    await user.click(box());
+    await user.tab();
+    await act(() => new Promise((done) => setTimeout(done, 20)));
+    expect(onRelease).not.toHaveBeenCalled();
+    await user.click(box());
+    await user.keyboard("a");
+    // The window is left: the control is still the active element.
+    fireEvent.focusOut(box());
+    await act(() => new Promise((done) => setTimeout(done, 20)));
+    expect(onRelease).not.toHaveBeenCalled();
+    await user.click(screen.getByRole("button", { name: "Elsewhere" }));
+    await waitFor(() => expect(onRelease.mock.calls).toEqual([["blur"]]));
+  });
+
+  it("releases on submit", async () => {
+    const user = userEvent.setup();
+    const onRelease = vi.fn();
+    render(
+      <form onSubmit={(event) => event.preventDefault()}>
+        <App onRelease={onRelease} />
+      </form>,
+    );
+    await user.type(box(), "a{Enter}");
+    expect(onRelease.mock.calls[0]).toEqual(["submit"]);
+  });
+
+  it("releases on unmount once, also in strict mode, and not without a claim", async () => {
+    const user = userEvent.setup();
+    const onRelease = vi.fn();
+    const first = render(
+      <StrictMode>
+        <App onRelease={onRelease} />
+      </StrictMode>,
+    );
+    first.unmount();
+    expect(onRelease).not.toHaveBeenCalled();
+    const second = render(
+      <StrictMode>
+        <App onRelease={onRelease} />
+      </StrictMode>,
+    );
+    await user.type(box(), "a");
+    second.unmount();
+    expect(onRelease.mock.calls).toEqual([["unmount"]]);
+  });
+
+  it("refused keeps the typed text and puts it back", async () => {
+    const user = userEvent.setup();
+    let answer: (yes: boolean) => void = () => {};
+    const onClaim = vi.fn(() => new Promise<boolean>((done) => (answer = done)));
+    const { rerender } = render(<App onClaim={onClaim} />);
+    await user.type(box(), "Mine");
+    expect(root()).toHaveAttribute("data-state", "claiming");
+    await act(async () => answer(false));
+    rerender(<App onClaim={onClaim} by={ben} text="Theirs" />);
+    expect(box()).toHaveValue("Theirs");
+    expect(root()).toHaveTextContent("What you typed: Mine");
+    // Nothing to put it into while it is theirs.
+    expect(screen.queryByRole("button", { name: "Put it back in" })).toBeNull();
+    rerender(<App onClaim={onClaim} />);
+    await user.click(screen.getByRole("button", { name: "Put it back in" }));
+    expect(box()).toHaveValue("Mine");
+    expect(box()).toHaveFocus();
+    expect(onClaim).toHaveBeenCalledTimes(2);
+    expect(root()).not.toHaveTextContent("What you typed");
+  });
+
+  it("keeps the text when the field becomes theirs while one types", async () => {
+    const user = userEvent.setup();
+    const onRelease = vi.fn();
+    const { rerender } = render(<App onRelease={onRelease} />);
+    await user.type(box(), "Mine");
+    rerender(<App onRelease={onRelease} by={ben} text="Theirs" />);
+    expect(root()).toHaveTextContent("What you typed: Mine");
+    expect(onRelease).not.toHaveBeenCalled();
+    await user.click(screen.getByRole("button", { name: "Let it go" }));
+    expect(root()).not.toHaveTextContent("What you typed");
+    expect(box()).toHaveFocus();
+  });
+
+  it("a late answer to an old claim refuses nothing", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const answers: ((yes: boolean) => void)[] = [];
+    const onClaim = () => new Promise<boolean>((done) => answers.push(done));
+    render(<App onClaim={onClaim} releaseAfter={100} />);
+    await user.type(box(), "a");
+    await passTime(200);
+    await user.type(box(), "b");
+    await act(async () => answers[1]?.(true));
+    await act(async () => answers[0]?.(false));
+    expect(root()).not.toHaveTextContent("What you typed");
+    expect(root()).toHaveAttribute("data-state", "mine");
+  });
+
+  it("a claim that fails keeps the text", async () => {
+    const user = userEvent.setup();
+    render(<App onClaim={() => Promise.reject(new Error("offline"))} />);
+    await user.type(box(), "a");
+    await waitFor(() => expect(root()).toHaveTextContent("What you typed: a"));
+    expect(root()).toHaveAttribute("data-state", "refused");
+  });
+
+  it("theirs is read-only, described, and keeps the focus", async () => {
+    const user = userEvent.setup();
+    const onClaim = vi.fn();
+    const { rerender } = render(<App onClaim={onClaim} text="Plan" />);
+    act(() => box().focus());
+    rerender(<App onClaim={onClaim} text="Plan" by={ben} />);
+    expect(box()).toHaveFocus();
+    expect(box()).toHaveAttribute("aria-readonly", "true");
+    expect(box()).toHaveAttribute("readonly");
+    expect(box()).not.toBeDisabled();
+    expect(box()).toHaveAccessibleDescription("Shown in the list Ben is editing this");
+    await user.type(box(), "x");
+    expect(box()).toHaveValue("Plan");
+    expect(onClaim).not.toHaveBeenCalled();
+    rerender(<App onClaim={onClaim} text="Plan" />);
+    expect(box()).not.toHaveAttribute("aria-readonly");
+    expect(box()).not.toHaveAttribute("readonly");
+    expect(box()).toHaveAccessibleDescription("Shown in the list");
+  });
+
+  it("leaves a readOnly of the app as it was", () => {
+    const draw = (by?: typeof ben) => (
+      <FieldInUse by={by}>
+        <Field>
+          <FieldLabel>Title</FieldLabel>
+          <Input readOnly value="x" />
+        </Field>
+      </FieldInUse>
+    );
+    const { rerender } = render(draw(ben));
+    rerender(draw());
+    expect(box()).toHaveAttribute("readonly");
+  });
+
+  it("becoming free is said only when the focus is in the field", async () => {
+    vi.useFakeTimers();
+    const { rerender } = render(<App by={ben} />);
+    rerender(<App />);
+    await passTime(1000);
+    expect(said()).toBe("");
+    rerender(<App by={ben} />);
+    act(() => box().focus());
+    rerender(<App />);
+    await passTime(600);
+    expect(said()).toBe("Ben is done, you can type");
+    rerender(<App by={cleo} />);
+    await passTime(600);
+    expect(said()).toBe("Cleo is editing this");
+  });
+
+  it("asks for it once, and the focus goes to the field when the button goes", async () => {
+    const user = userEvent.setup();
+    const onAsk = vi.fn();
+    const { rerender } = render(<App by={ben} onAsk={onAsk} />);
+    await user.click(screen.getByRole("button", { name: "Ask for it" }));
+    const asked = screen.getByRole("button", { name: "Asked" });
+    expect(asked).toHaveFocus();
+    await user.click(asked);
+    expect(onAsk).toHaveBeenCalledTimes(1);
+    // Another person has it now: they have not been asked.
+    rerender(<App by={cleo} onAsk={onAsk} />);
+    screen.getByRole("button", { name: "Ask for it" }).focus();
+    rerender(<App onAsk={onAsk} />);
+    expect(box()).toHaveFocus();
+  });
+
+  it("has no button to ask without onAsk", () => {
+    render(<App by={ben} />);
+    expect(screen.queryByRole("button", { name: "Ask for it" })).toBeNull();
+  });
+
+  it("says when theirs has been silent for a minute, and typing of theirs starts it anew", async () => {
+    vi.useFakeTimers();
+    const { rerender } = render(<App by={ben} text="P" />);
+    await passTime(50_000, 1000);
+    rerender(<App by={ben} text="Pl" />);
+    await passTime(50_000, 1000);
+    expect(root()).toHaveTextContent("Ben is editing this");
+    await passTime(11_000, 1000);
+    expect(root()).toHaveTextContent("Ben has it but hasn’t typed for a minute");
+    rerender(<App by={cleo} text="Pl" />);
+    expect(root()).toHaveTextContent("Cleo is editing this");
+  });
+
+  it("the caret does not jump when their value comes", () => {
+    const { rerender } = render(<App by={ben} text="Summer" />);
+    act(() => box().focus());
+    box().setSelectionRange(2, 4);
+    fireEvent.keyUp(box(), { key: "ArrowRight" });
+    rerender(<App by={ben} text="Summer plan" />);
+    expect([box().selectionStart, box().selectionEnd]).toEqual([2, 4]);
+    rerender(<App by={ben} text="S" />);
+    expect([box().selectionStart, box().selectionEnd]).toEqual([1, 1]);
+  });
+
+  it("works with a Textarea", async () => {
+    const user = userEvent.setup();
+    const onClaim = vi.fn();
+    const { rerender } = render(<App area onClaim={onClaim} />);
+    await user.type(box(), "ab");
+    expect(onClaim).toHaveBeenCalledTimes(1);
+    rerender(<App area onClaim={onClaim} by={ben} />);
+    expect(box()).toHaveAttribute("readonly");
+  });
+
+  it("works with a Select: claims on a change, and theirs does not open", async () => {
+    const user = userEvent.setup();
+    const onClaim = vi.fn();
+    const onValueChange = vi.fn();
+    const draw = (by?: typeof ben) => (
+      <FieldInUse by={by} onClaim={onClaim}>
+        <Field>
+          <FieldLabel nativeLabel={false} render={<div />}>
+            Size
+          </FieldLabel>
+          <Select defaultValue="s" onValueChange={onValueChange}>
+            <SelectTrigger>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="s">Small</SelectItem>
+              <SelectItem value="l">Large</SelectItem>
+            </SelectContent>
+          </Select>
+        </Field>
+      </FieldInUse>
+    );
+    const { rerender } = render(draw(ben));
+    const trigger = screen.getByRole("combobox");
+    expect(trigger).toHaveAttribute("aria-readonly", "true");
+    await user.click(trigger);
+    expect(trigger).toHaveFocus();
+    await user.keyboard("{Enter}{ArrowDown} ");
+    expect(screen.queryByRole("listbox")).toBeNull();
+    await user.keyboard("l");
+    expect(onValueChange).not.toHaveBeenCalled();
+    expect(onClaim).not.toHaveBeenCalled();
+    await user.tab();
+    expect(trigger).not.toHaveFocus();
+    rerender(draw());
+    await user.click(screen.getByRole("combobox"));
+    await user.click(await screen.findByRole("option", { name: "Large" }));
+    expect(onClaim).toHaveBeenCalledTimes(1);
+  });
+
+  it("uses its words", () => {
+    render(<App by={ben} labels={{ editing: (name) => `${name} schreibt` }} />);
+    expect(root()).toHaveTextContent("Ben schreibt");
+  });
+
+  it("merges className last and forwards ref", () => {
+    const ref = createRef<HTMLDivElement>();
+    render(<App ref={ref} className="opacity-50" />);
+    expect(ref.current).toBe(root());
+    expect(root()).toHaveClass("opacity-50");
+  });
+
+  it("renders on a server", () => {
+    expect(renderToString(<App by={ben} />)).toContain("Ben is editing this");
+  });
+
+  it("has no axe violations", async () => {
+    render(<App by={ben} onAsk={() => {}} />);
+    await expectNoA11yViolations(document.body);
+  });
 });
