@@ -1,0 +1,297 @@
+"use client";
+
+import { useMemo, useRef, useState } from "react";
+import { useGridFill } from "../../hooks/use-grid-fill.js";
+import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { copyText } from "../../lib/copy-text.js";
+import type { DataGridHandle, GridFeature } from "../../lib/data-grid-store.js";
+import {
+  type BlockArea,
+  markedArea,
+  type PastePlan,
+  planPaste,
+  rangeOf,
+  readBlock,
+  writeBlock,
+} from "../../lib/grid-block.js";
+import type { DataColumn } from "../../lib/table-model.js";
+import { PastePreview, type PastePreviewLabels } from "./data-grid-paste-preview.js";
+
+/** The words of a grid's clipboard. Numbers come as text, written for the reader's language. */
+export interface GridClipboardLabels extends PastePreviewLabels {
+  /** Said aloud: "Copied 3 rows by 2 columns". */
+  copied: (rows: string, columns: string) => string;
+  /** Said aloud: "Cut 3 rows by 2 columns". */
+  cut: (rows: string, columns: string) => string;
+  /** Said aloud: "Pasted 24 cells, 2 skipped". `skipped` is missing when there are none. */
+  pasted: (count: string, skipped: string | undefined) => string;
+  /** Said aloud: "Filled 12 cells, 2 skipped". */
+  filled: (count: string, skipped: string | undefined) => string;
+  /** Said aloud when the browser doesn't let a button copy. Default "The browser didn't allow it to be copied". */
+  refused: string;
+  /** Said when no rows could be added, with the error's message: "No rows could be added. The list is closed.". */
+  notAdded: (reason: string | undefined) => string;
+}
+
+export interface UseGridClipboardOptions<Row> {
+  /** Puts the names of the columns above what is copied. Default `false`. */
+  copyHeaders?: boolean | undefined;
+  /**
+   * What to do when a block has more rows than there is room for: ask, add rows, or leave the rest out. Rows can only
+   * be added with `onAddRows`. Default `"ask"`.
+   */
+  onPasteOverflow?: "ask" | "add-rows" | "cut" | undefined;
+  /** Add so many empty rows at the end of yours. A promise shows that they are being added. */
+  // biome-ignore lint/suspicious/noConfusingVoidType: a function that returns nothing fits as well
+  onAddRows?: ((count: number) => void | Promise<unknown>) | undefined;
+  /** Whether marked cells can be filled from their first ones, with keys and by dragging a corner. Default `true`. */
+  fill?: boolean | undefined;
+  /** From how many cells on a paste is shown before it is done. `Infinity` for never. Default `200`. */
+  previewFrom?: number | undefined;
+  /** Makes a value of a pasted text. Default: as the column's editor reads it. */
+  parse?: ((text: string, column: DataColumn<Row>, row: Row) => unknown) | undefined;
+  /** Makes a text of a value that is copied. Default: as the column's editor writes it. */
+  format?: ((value: unknown, column: DataColumn<Row>, row: Row) => string) | undefined;
+  /** Gets each sentence that is said to screen readers, for a message that everybody sees. */
+  onMessage?: ((message: string) => void) | undefined;
+  /** The words, for another language. */
+  labels?: Partial<GridClipboardLabels> | undefined;
+  /** For the numbers in them. Default: the reader's own. */
+  locale?: Intl.LocalesArgument | undefined;
+}
+
+/** A feature for `DataGrid`, and what buttons need. */
+export interface GridClipboard<Row> extends GridFeature<Row> {
+  /** Copies what is marked. Call it in the press itself. */
+  copyRange: () => Promise<void>;
+  /** Pastes a text at the marked cells, as Ctrl and V do. */
+  paste: (text: string) => void;
+  /** Fills what is marked from its first row or column. */
+  fillRange: (direction: "down" | "end") => void;
+}
+
+const some = (count: string, one: string) => `${count} ${one}${count === "1" ? "" : "s"}`;
+const block = (word: string) => (rows: string, columns: string) =>
+  `${word} ${some(rows, "row")} by ${some(columns, "column")}`;
+const cells = (word: string) => (count: string, skipped: string | undefined) =>
+  `${word} ${some(count, "cell")}${skipped ? `, ${skipped} skipped` : ""}`;
+
+const defaultLabels = {
+  copied: block("Copied"),
+  cut: block("Cut"),
+  pasted: cells("Pasted"),
+  filled: cells("Filled"),
+  refused: "The browser didn't allow it to be copied",
+  notAdded: (reason: string | undefined) => `No rows could be added.${reason ? ` ${reason}` : ""}`,
+};
+
+/** A paste that waits: for an answer, or for new rows. */
+interface Waiting {
+  block: readonly (readonly string[])[];
+  marked: BlockArea;
+  plan: PastePlan;
+  busy?: boolean | undefined;
+  error?: string | undefined;
+}
+
+const FIELDS = "input:not([type=checkbox]),textarea,select,[contenteditable]";
+const KINDS = ["copy", "cut", "paste"] as const;
+
+/**
+ * Copy, cut, paste and fill for a Data Grid, to and from spreadsheets. It uses the browser's own events, so nobody is
+ * asked for a permission. Give what it returns to the grid's `features`.
+ */
+export function useGridClipboard<Row>(
+  options: UseGridClipboardOptions<Row> = {},
+): GridClipboard<Row> {
+  const { onPasteOverflow = "ask", previewFrom = 200, fill: canFill = true } = options;
+  const { labels, locale } = options;
+  const words = { ...defaultLabels, ...labels };
+  const held = useRef<DataGridHandle<Row> | null>(null);
+  /** Ends the wait for new rows. */
+  const wait = useRef<(() => void) | null>(null);
+  const [waiting, setWaiting] = useState<Waiting | null>(null);
+
+  const count = (value: number) => new Intl.NumberFormat(locale).format(value);
+  const tell = (message: string) => {
+    held.current?.announce(message);
+    options.onMessage?.(message);
+  };
+  const { fill, corner } = useGridFill<Row>({
+    grid: () => held.current,
+    tell: (filled, skipped) =>
+      tell(words.filled(count(filled), skipped ? count(skipped) : undefined)),
+  });
+
+  const written = (grid: DataGridHandle<Row>, area: BlockArea) =>
+    writeBlock(grid, area, { header: options.copyHeaders ?? false, format: options.format });
+
+  const put = (grid: DataGridHandle<Row>, plan: PastePlan, last?: string) => {
+    const { changes, skipped } = grid.change(plan.changes, "paste");
+    const first = plan.changes[0];
+    const end = plan.changes.at(-1);
+    if (first && end) {
+      grid.select(last ? { from: first, to: end } : rangeOf(grid, plan.area));
+      grid.reveal(first);
+    }
+    const left = skipped + plan.rowsOver * plan.area.wide + plan.columnsOver * plan.area.high;
+    // Where it held the same already it is pasted all the same.
+    const done = plan.changes.length - skipped;
+    tell(words.pasted(count(Math.max(done, changes.length)), left ? count(left) : undefined));
+    setWaiting(null);
+  };
+
+  /** Asks for rows, and pastes into them once the grid has them. */
+  const add = (grid: DataGridHandle<Row>, { block, marked, plan }: Waiting) => {
+    const { onAddRows, parse } = options;
+    const before = new Set(grid.getState().rows.map(grid.getRowId));
+    const arrive = () => {
+      const added = grid.getState().rows.filter((row) => !before.has(grid.getRowId(row)));
+      if (added.length < plan.rowsOver) return;
+      wait.current?.();
+      put(grid, planPaste(grid, block, marked, parse, added), "new");
+    };
+    wait.current?.();
+    let seen = grid.getState().rows;
+    const end = grid.subscribe(() => {
+      const { rows } = grid.getState();
+      if (rows === seen) return;
+      seen = rows;
+      // The grid is still drawing.
+      queueMicrotask(arrive);
+    });
+    wait.current = () => {
+      end();
+      wait.current = null;
+    };
+    setWaiting((last) => last && { ...last, busy: true, error: undefined });
+    Promise.resolve(onAddRows?.(plan.rowsOver)).catch((reason: unknown) => {
+      wait.current?.();
+      const error = words.notAdded((reason instanceof Error && reason.message) || undefined);
+      setWaiting((last) => last && { ...last, busy: false, error });
+      tell(error);
+    });
+  };
+
+  const paste = useStableCallback((text: string, html?: string) => {
+    const grid = held.current;
+    const marked = grid && markedArea(grid.getState());
+    if (!grid || !marked) return;
+    const block = readBlock(text, html);
+    if (block.length === 0) return;
+    const plan = planPaste(grid, block, marked, options.parse);
+    const isOver = plan.rowsOver > 0 && onPasteOverflow !== "cut";
+    const mustAsk = plan.changes.length >= previewFrom || (isOver && onPasteOverflow === "ask");
+    if (mustAsk) setWaiting({ block, marked, plan });
+    else if (isOver && options.onAddRows) add(grid, { block, marked, plan });
+    else put(grid, plan);
+  });
+
+  const copy = useStableCallback(async () => {
+    const grid = held.current;
+    const area = grid && markedArea(grid.getState());
+    if (!area) return;
+    const isDone = await copyText(written(grid, area));
+    tell(isDone ? words.copied(count(area.high), count(area.wide)) : words.refused);
+  });
+
+  /** The browser's own events. They come only for somebody who is on a cell, and not in a field. */
+  const listen = useStableCallback((event: ClipboardEvent) => {
+    const grid = held.current;
+    const target = event.target as Element | null;
+    if (!grid || event.defaultPrevented || grid.getState().edit) return;
+    if (!target?.closest?.("[data-grid-cell]") || target.matches(FIELDS)) return;
+    const area = markedArea(grid.getState());
+    if (!area) return;
+    const isPaste = event.type.endsWith("paste");
+    if (event.type.startsWith("before")) {
+      // Safari sends the event itself only when somebody wants it.
+      event.preventDefault();
+      return;
+    }
+    const { clipboardData } = event;
+    if (!clipboardData) return;
+    event.preventDefault();
+    if (isPaste) {
+      paste(clipboardData.getData("text/plain"), clipboardData.getData("text/html"));
+      return;
+    }
+    const { text, html } = written(grid, area);
+    clipboardData.setData("text/plain", text);
+    clipboardData.setData("text/html", html);
+    const size = [count(area.high), count(area.wide)] as const;
+    if (event.type === "copy") return tell(words.copied(...size));
+    const { rows, columns } = grid.getState();
+    grid.change(
+      rows.slice(area.top, area.top + area.high).flatMap((row) =>
+        columns.slice(area.left, area.left + area.wide).map((column) => ({
+          id: grid.getRowId(row),
+          column: column.id,
+          value: grid.parse("", column),
+        })),
+      ),
+      "cut",
+    );
+    tell(words.cut(...size));
+  });
+
+  const attach = useStableCallback((grid: DataGridHandle<Row>) => {
+    held.current = grid;
+    const element = grid.element();
+    const names = KINDS.flatMap((kind) => [kind, `before${kind}`]);
+    for (const name of names) element?.addEventListener(name, listen as (event: Event) => void);
+    return () => {
+      for (const name of names) {
+        element?.removeEventListener(name, listen as (event: Event) => void);
+      }
+      wait.current?.();
+      held.current = null;
+    };
+  });
+
+  const answer = useStableCallback((how: "cut" | "add-rows") => {
+    const grid = held.current;
+    if (!grid || !waiting) return;
+    if (how === "add-rows") add(grid, waiting);
+    else put(grid, planPaste(grid, waiting.block, waiting.marked, options.parse));
+  });
+  const cancel = useStableCallback(() => {
+    wait.current?.();
+    setWaiting(null);
+  });
+
+  const canAddRows = options.onAddRows !== undefined && onPasteOverflow !== "cut";
+  const aside = waiting && (
+    <PastePreview
+      plan={{ ...waiting.plan, count: waiting.plan.changes.length }}
+      onPaste={answer}
+      onCancel={cancel}
+      canAddRows={canAddRows}
+      busy={waiting.busy}
+      error={waiting.error}
+      labels={labels}
+      locale={locale}
+    />
+  );
+  const feature = useMemo(
+    (): GridClipboard<Row> => ({
+      id: "clipboard",
+      attach,
+      onKeyDown(event) {
+        const { key, ctrlKey, metaKey, altKey, shiftKey } = event;
+        if (!canFill || !(ctrlKey || metaKey) || altKey || shiftKey) return;
+        const letter = key.toLowerCase();
+        if (letter !== "d" && letter !== "r") return;
+        // In place of a bookmark, and of loading the page again.
+        event.preventDefault();
+        fill(letter === "d" ? "down" : "end");
+      },
+      corner: canFill ? corner : undefined,
+      copyRange: copy,
+      paste: (text) => paste(text),
+      fillRange: fill,
+    }),
+    [attach, canFill, corner, copy, fill, paste],
+  );
+  return useMemo(() => ({ ...feature, aside }), [feature, aside]);
+}
