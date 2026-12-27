@@ -26,11 +26,15 @@ export interface TillCode {
   error?: string | undefined;
 }
 
-export interface Arrived {
-  number: string;
-  /** It came to light when somebody was about to order once more. That second order wasn't placed. */
-  isEarlier?: boolean;
-}
+/** What became of an order whose answer came when its page was gone. */
+export type Late =
+  | {
+      number: string;
+      /** It came to light when somebody was about to order once more. That second order wasn't placed. */
+      isEarlier?: boolean;
+    }
+  /** Nothing is ordered, and why. */
+  | { error: string };
 
 export interface Till extends Pick<LiveGoods, "failed" | "ask"> {
   country: Country;
@@ -59,12 +63,8 @@ export interface Till extends Pick<LiveGoods, "failed" | "ask"> {
   setAdded: (id: string) => void;
   isOpen: boolean;
   setOpen: (isOpen: boolean) => void;
-  /** An order whose answer came late, when its page was gone. */
-  arrived: Arrived | undefined;
-  setArrived: (order: Arrived | undefined) => void;
-  /** The number of the last order since the site was opened. */
-  ordered: string | undefined;
-  setOrdered: (number: string) => void;
+  late: Late | undefined;
+  setLate: (order: Late | undefined) => void;
 }
 
 const TillContext = createContext<Till | null>(null);
@@ -124,8 +124,7 @@ export function TillProvider({ children }: { children: ReactNode }) {
   const { lines, later, codes, known } = basket;
   const [added, setAdded] = useState<string>();
   const [isOpen, setOpen] = useState(false);
-  const [arrived, setArrived] = useState<Arrived>();
-  const [ordered, setOrdered] = useState<string>();
+  const [late, setLate] = useState<Late>();
   const now = useNow();
 
   const ids = useMemo(() => [...lines, ...later].map(({ id }) => id), [lines, later]);
@@ -158,8 +157,7 @@ export function TillProvider({ children }: { children: ReactNode }) {
   const sums = usual ? sumsFor(usual) : sumsOf(goods, { parcel: null, savings, currency });
   const till: Till = {
     ...{ country, setCountry, known, basket, items, later: kept, wanted, failed, ask },
-    ...{ sums, sumsFor, arrivalFor, added, setAdded, isOpen, setOpen, arrived, setArrived },
-    ...{ ordered, setOrdered },
+    ...{ sums, sumsFor, arrivalFor, added, setAdded, isOpen, setOpen, late, setLate },
     arrival: usual ? arrivalFor(usual) : null,
     count: wanted.reduce((sum, { quantity }) => sum + quantity, 0),
     codes: answers.map(({ code, answer }) =>

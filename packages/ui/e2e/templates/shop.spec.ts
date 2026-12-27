@@ -627,6 +627,106 @@ test.describe("the till", () => {
     }
   });
 
+  test("places one order when two windows send the same in the same moment", async ({
+    context,
+  }) => {
+    await fill(context, { "SW-102": 1 });
+    const [one, other] = [await context.newPage(), await context.newPage()];
+    for (const page of [one, other]) {
+      await open(page, "/checkout/");
+      await toTheEnd(page);
+      await goOn(page);
+      await expect(placeOrder(page)).toBeVisible();
+    }
+    await placeOrder(one).evaluate((it: HTMLElement) => it.click());
+    // What one window stores takes a moment until the other sees it. This one has seen nothing yet.
+    await placeOrder(other).evaluate((it: HTMLElement) => {
+      localStorage.removeItem("shop-sent");
+      it.click();
+    });
+    for (const page of [one, other]) await expect(page).toHaveURL(/\/orders\/thanks/);
+    const orders = await ordersOf(one);
+    expect(orders).toHaveLength(1);
+    for (const page of [one, other]) {
+      await expect(page.locator("main")).toContainText(orders[0]?.number ?? "none");
+    }
+  });
+
+  test("says in a second window that the goods went with an order in the first", async ({
+    context,
+  }) => {
+    await fill(context, { "SW-102": 1 });
+    const [one, other] = [await context.newPage(), await context.newPage()];
+    for (const page of [one, other]) await open(page, "/checkout/");
+    await toTheEnd(one);
+    await goOn(one);
+    await placeOrder(one).click();
+    await expect(one).toHaveURL(/\/orders\/thanks/);
+    const [order] = await ordersOf(one);
+    const main = other.locator("main");
+    await expect(main.getByText(checkoutWords.arrived(order?.number ?? "none"))).toBeVisible();
+    await expect(main.getByText(checkoutWords.ordered)).toBeVisible();
+    // Something new is a new order, and nothing is said of the last one.
+    await openTemplate(other, { id, show: "/goods/dish-brush/" });
+    await intoBasket(other).click();
+    await expect.poll(() => linesOf(other)).toEqual(["WA-205 1"]);
+    await openTemplate(other, { id, show: "/checkout/" });
+    await expect(other.getByLabel("E-mail address", { exact: true })).toBeVisible();
+    await expect(main.getByText(checkoutWords.arrived(order?.number ?? "none"))).toHaveCount(0);
+  });
+
+  test("still knows after a reload that the goods went with an order", async ({ page }) => {
+    await fill(page, { "SW-102": 1 });
+    await open(page, "/checkout/");
+    await toTheEnd(page);
+    await goOn(page);
+    await placeOrder(page).click();
+    await expect(page).toHaveURL(/\/orders\/thanks/);
+    const [order] = await ordersOf(page);
+    await page.reload();
+    await expect(page.locator("main")).toContainText(order?.number ?? "none");
+    await page.goBack();
+    await expect(page).toHaveURL(/\/checkout/);
+    await expect(
+      page.locator("main").getByText(checkoutWords.arrived(order?.number ?? "none")),
+    ).toBeVisible();
+    // Whoever has the orders forgotten finds none here either.
+    await openTemplate(page, { id, show: "/orders/" });
+    await button(page, orderWords.forget).click();
+    await openTemplate(page, { id, show: "/checkout/" });
+    await expect(page.locator("main")).toContainText("Your basket is empty");
+    await expect(page.locator("main")).not.toContainText(order?.number ?? "none");
+  });
+
+  test("never says that nothing was ordered when what is sold out has stayed behind", async ({
+    page,
+  }) => {
+    // Three red brooms are there, and somebody wants five.
+    await fill(page, { "SW-101-RE": 5, "SW-102": 1 });
+    await open(page, "/checkout/");
+    await toTheEnd(page);
+    await goOn(page);
+    await page.evaluate(() =>
+      localStorage.setItem("shop-pretend", JSON.stringify({ orders: [], sold: { "SW-102": 99 } })),
+    );
+    await placeOrder(page).click();
+    await expect(
+      page.getByText(answers.short("Yard broom", 0)).locator("visible=true").first(),
+    ).toBeVisible();
+    // Three at 28.00, and the parcel is free.
+    await expect(placeOrder(page)).toContainText("£84.00");
+    await page.clock.runFor(1000);
+    await placeOrder(page).click();
+    await expect(page).toHaveURL(/\/orders\/thanks/);
+    const [order] = await ordersOf(page);
+    // The page has said that three are counted: two don't wait in the basket for a day that never comes.
+    await expect.poll(() => linesOf(page)).toEqual(["SW-102 1"]);
+    await page.goBack();
+    const main = page.locator("main");
+    await expect(main.getByText(checkoutWords.arrived(order?.number ?? "none"))).toBeVisible();
+    await expect(main.getByText(checkoutWords.allGone)).toHaveCount(0);
+  });
+
   test("lets somebody buy with the keyboard alone", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await open(page, "/goods/yard-broom/");
@@ -748,7 +848,73 @@ test.describe("the till", () => {
     const [order] = await ordersOf(page);
     await page.clock.runFor(70_000);
     await expect(page.getByText(checkoutWords.arrived(order?.number ?? "none"))).toBeVisible();
-    expect(await linesOf(page)).toEqual([]);
+    // The basket is written a moment after it is shown.
+    await expect.poll(() => linesOf(page)).toEqual([]);
+  });
+
+  test("opens for something new after an answer that came late", async ({ page }) => {
+    await fill(page, { "SW-102": 1 });
+    await open(page, "/checkout/");
+    await toTheEnd(page);
+    await bankSays(page, "lost");
+    await goOn(page);
+    await placeOrder(page).click();
+    await expect.poll(() => ordersOf(page)).toHaveLength(1);
+    const [order] = await ordersOf(page);
+    await openTemplate(page, { id, show: "/goods/dish-brush/" });
+    await page.clock.runFor(70_000);
+    await expect(page.getByText(checkoutWords.arrived(order?.number ?? "none"))).toBeVisible();
+    await intoBasket(page).click();
+    await expect.poll(() => linesOf(page)).toEqual(["WA-205 1"]);
+    await openTemplate(page, { id, show: "/checkout/" });
+    // The steps remember in this window that they had asked for an order. That was the other one.
+    const main = page.locator("main");
+    await expect(main.getByText(checkoutWords.another(order?.number ?? "none"))).toBeVisible();
+    await expect(button(page, "See whether it is placed")).toHaveCount(0);
+    await expect(page).toHaveURL(/\/checkout/);
+    await expect(main).toContainText("Dish brush");
+    await openTemplate(page, { id, show: `/orders/thanks/?number=${order?.number}` });
+    await expect(page.locator("main")).toContainText(who["E-mail address"]);
+  });
+
+  test("tells on another page that an order never came, and leads back to it", async ({ page }) => {
+    await fill(page, { "SW-102": 1 });
+    await open(page, "/checkout/");
+    await toTheEnd(page);
+    await goOn(page);
+    const server = (trouble: string) =>
+      page.evaluate(
+        (trouble) => localStorage.setItem("shop-pretend", JSON.stringify({ orders: [], trouble })),
+        trouble,
+      );
+    await server("offline");
+    await placeOrder(page).click();
+    await expect(button(page, "See whether it is placed").first()).toBeVisible();
+    await server("none");
+    await openTemplate(page, { id, show: "/delivery/" });
+    await page.clock.runFor(70_000);
+    await expect(page.getByText(answers.neverCame)).toBeVisible();
+    await page.getByRole("link", { name: checkoutWords.toTill }).click();
+    await expect(page).toHaveURL(/\/checkout/);
+    await expect(page.locator("main")).toContainText("Yard broom");
+    expect(await linesOf(page)).toEqual(["SW-102 1"]);
+  });
+
+  test("tells on another page that the bank has refused an order", async ({ page }) => {
+    await fill(page, { "SW-102": 1 });
+    await open(page, "/checkout/");
+    await toTheEnd(page);
+    await bankSays(page, "no");
+    await goOn(page);
+    // Whoever is in a hurry goes on before the bank has answered.
+    await placeOrder(page).evaluate((it: HTMLElement) => {
+      it.click();
+      document.querySelector<HTMLElement>("header a")?.click();
+    });
+    await expect(page).not.toHaveURL(/\/checkout/);
+    await expect(page.getByText(answers.refused)).toBeVisible();
+    expect(await ordersOf(page)).toEqual([]);
+    expect(await linesOf(page)).toEqual(["SW-102 1"]);
   });
 
   test("sends no second order while nobody knows how the first one ended", async ({

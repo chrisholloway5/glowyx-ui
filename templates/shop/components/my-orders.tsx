@@ -86,7 +86,15 @@ export function MyOrders() {
             <SectionDescription>{text}</SectionDescription>
           </SectionHeader>
           <FindOrder onFind={find} />
-          <Button variant="link" className="mt-10 h-auto whitespace-normal px-0" onClick={forget}>
+          <Button
+            variant="link"
+            className="mt-10 h-auto whitespace-normal px-0"
+            onClick={() => {
+              forget();
+              // The basket knows the number of the last one.
+              basket.forgetOrders();
+            }}
+          >
             {orderWords.forget}
           </Button>
         </div>

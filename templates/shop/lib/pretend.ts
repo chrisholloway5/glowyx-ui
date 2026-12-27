@@ -81,6 +81,22 @@ async function answer(signal?: AbortSignal, after = 350): Promise<void> {
   if (read().trouble === "offline") throw new Error("No server is there.");
 }
 
+/**
+ * One after the other, also from several windows, as on a server that takes the goods off its stock and places the
+ * order in one step. What one window has stored takes a moment until the next one sees it.
+ */
+async function inTurn<T>(work: () => T): Promise<T> {
+  // A page without https has no locks.
+  if (!navigator.locks) return work();
+  return navigator.locks.request(KEY, async () => {
+    try {
+      return work();
+    } finally {
+      await new Promise((seen) => setTimeout(seen, 60));
+    }
+  });
+}
+
 /** The dearer ones cost a tenth more, and of those that are gone none is left. */
 function liveOf(
   id: string,
@@ -303,9 +319,14 @@ function orderFrom(request: OrderRequest, number: string, now: number, trouble?:
 
 export async function placeOrder(request: OrderRequest): Promise<OrderAnswer> {
   await answer(undefined, 900);
+  return inTurn(() => place(request));
+}
+
+function place(request: OrderRequest): OrderAnswer {
   const { orders, sold, refused } = read();
-  // The same id again: the answer got lost, and the order is there.
-  if (orders.some(({ id }) => id === request.id)) return checkOrder(request.id);
+  // The same id again: the answer got lost, or two windows have sent the same basket. The order is there.
+  const there = orders.find(({ id }) => id === request.id);
+  if (there) return { number: there.number };
   if (refused.includes(request.id)) return { error: answers.neverCame, notCharged: true };
 
   const short = request.lines.find(
@@ -333,11 +354,13 @@ export async function placeOrder(request: OrderRequest): Promise<OrderAnswer> {
 
 export async function checkOrder(id: string): Promise<OrderAnswer> {
   await answer(undefined, 700);
-  const found = read().orders.find((each) => each.id === id);
-  if (found) return { number: found.number };
-  // Nobody has it: so nothing was taken, and the buyer can order again. Should it still come, it is refused.
-  write({ refused: [...read().refused, id].slice(-40) });
-  return { error: answers.neverCame, notCharged: true };
+  return inTurn((): OrderAnswer => {
+    const found = read().orders.find((each) => each.id === id);
+    if (found) return { number: found.number };
+    // Nobody has it: so nothing was taken, and the buyer can order again. Should it still come, it is refused.
+    write({ refused: [...read().refused, id].slice(-40) });
+    return { error: answers.neverCame, notCharged: true, step: "check" };
+  });
 }
 
 const at = (day: PlainDate, time: string) => toInstant(`${day}T${time}`, timeZone);
@@ -481,6 +504,10 @@ export async function findOrder(
   signal?: AbortSignal,
 ): Promise<PlacedOrder | null> {
   await answer(signal);
+  return orderOf(number, email);
+}
+
+function orderOf(number: string, email: string): PlacedOrder | null {
   const now = Date.now();
   const mine = read().orders.find((each) => same(each.number, number) && same(each.email, email));
   if (mine) return withExchanges(grown(mine, now));
@@ -494,10 +521,15 @@ export async function findOrder(
 }
 
 export async function changeEmail(
-  { number, email }: { number: string; email: string },
+  order: { number: string; email: string },
   next: string,
 ): Promise<{ error: string } | undefined> {
-  const found = await findOrder(number, email);
+  await answer();
+  return inTurn(() => writeTo(order, next));
+}
+
+function writeTo({ number, email }: { number: string; email: string }, next: string) {
+  const found = orderOf(number, email);
   if (!found) return { error: answers.unknownOrder };
   // The page may be open since before that.
   if (!found.changeUntil || Date.now() >= Date.parse(found.changeUntil)) {
@@ -512,7 +544,12 @@ export async function changeEmail(
 }
 
 export async function sendBack(request: BackRequest): Promise<BackAnswer> {
-  const found = await findOrder(request.number, request.email);
+  await answer();
+  return inTurn(() => takeBack(request));
+}
+
+function takeBack(request: BackRequest): BackAnswer {
+  const found = orderOf(request.number, request.email);
   if (!found) return { error: answers.unknownOrder };
   const sendBy = addDays(dayIn(Date.now()), 14);
   const { orders, returned: before } = read();

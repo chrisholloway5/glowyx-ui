@@ -61,14 +61,20 @@ export const checkoutWords = {
     title: "The till needs JavaScript",
     text: "It asks your bank and works out the parcel, and can't do that without. You can also order by letter or on the telephone: say what you want and where it goes.",
   },
-  /** At the till, when somebody comes back to it after an order. */
+  /** At the till, when somebody comes back to it after an order, or has ordered in another window. */
   ordered: "What was in your basket went with your order.",
   /** On top of any page, when the answer to an order comes after all, and at the till after one. */
   arrived: (number: string) => `Your order has reached us. Its number is ${number}.`,
   /** The same, when somebody was about to order again. */
   earlier: (number: string) =>
     `Your order from before had reached us after all. Its number is ${number}, and nothing was ordered a second time.`,
+  /** At the till, when the last order was settled on another page, and there is something new in the basket. */
+  another: (number: string) =>
+    `Your order ${number} has reached us. What is in your basket now is a new one.`,
+  fresh: "None of your orders is still open. What is in your basket now is a new one.",
   see: "Look at it",
+  /** Behind the reason why an order wasn't placed, when somebody has left the till meanwhile. */
+  toTill: "Back to the till",
   close: "Close",
 };
 

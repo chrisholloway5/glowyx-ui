@@ -11,7 +11,7 @@ import { checkoutWords } from "@/content/till-words";
 import { money } from "@/content/words";
 import type { BankSays } from "@/lib/pretend";
 import { countryOf } from "@/lib/prices";
-import { checkOrder, isPretend, type OrderAnswer } from "@/lib/server";
+import { isPretend, type OrderAnswer } from "@/lib/server";
 import type { Sums } from "@/lib/sums";
 import { useOrdering } from "@/lib/use-ordering";
 import { PretendCard } from "./pretend-card";
@@ -31,18 +31,25 @@ const amountsOf = ({ goods, savings, delivery, total, tax }: Sums): CheckoutAmou
 /** The till: who and where, how it comes, how it is paid, and a last look at everything. */
 export function TillSteps() {
   const till = useTill();
-  const { country, setCountry, known, items, wanted, codesInUse, sums, ask } = till;
-  const { sent, send, settle, thank } = useOrdering(till);
+  const { basket, country, setCountry, known, items, wanted, codesInUse, sums, ask } = till;
+  const { send, check, tell } = useOrdering(till);
   const [bank, setBank] = useState<BankSays>("yes");
   const [movedTo, setMovedTo] = useState<CountryCode>();
-  // As the page is opened: the order that is placed here leads on to its own page.
-  const [before] = useState(items.length === 0 ? till.ordered : undefined);
+  /** Until the answer is there. An order that is placed here leads on to its own page. */
+  const [isWaiting, setWaiting] = useState(false);
+  // Somebody has come back from the page of an order, or has placed it in another window.
+  const before = wanted.length === 0 && !isWaiting ? basket.last : null;
   // At Back the browser goes to where the button was, once the page is drawn. What the page says now stands at its top.
   useEffect(() => {
-    if (before === undefined) return;
+    if (before === null) return;
     const frame = requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "instant" }));
     return () => cancelAnimationFrame(frame);
   }, [before]);
+  const { nameOrder } = basket;
+  const isNameless = known && basket.lines.length > 0 && !basket.order;
+  useEffect(() => {
+    if (isNameless) nameOrder();
+  }, [isNameless, nameOrder]);
   const { currency, ways } = country;
 
   const options = ways.flatMap((way) => {
@@ -69,9 +76,8 @@ export function TillSteps() {
       ]
     : undefined;
 
-  const isAllGone = items.length > 0 && wanted.length === 0;
-  // Somebody has gone back from the page of an order.
-  const isAfter = before !== undefined && items.length === 0;
+  // What is sold out may have stayed behind after an order. That one was placed all the same.
+  const isAllGone = items.length > 0 && wanted.length === 0 && basket.last === null;
   const rates = [...new Set(items.map(({ taxRate }) => taxRate ?? 0))];
   const wayIn = (values: { shipping?: unknown; way?: unknown }) =>
     ways.find(({ id }) => id === (values.way === "pickup" ? "fetch" : values.shipping)) ?? ways[0];
@@ -88,11 +94,15 @@ export function TillSteps() {
   };
 
   /** What the steps make of an answer of the server. */
-  const told = (answer: OrderAnswer): Answer => {
-    if ("number" in answer) {
-      thank(answer.number);
-      return answer;
-    }
+  const told = async (asked: Promise<OrderAnswer>): Promise<Answer> => {
+    setWaiting(true);
+    const answer = await asked.catch((error) => {
+      setWaiting(false);
+      throw error;
+    });
+    tell(answer);
+    if ("number" in answer) return answer;
+    setWaiting(false);
     if ("status" in answer) return answer;
     // Prices or stock may be others by now.
     ask();
@@ -109,18 +119,16 @@ export function TillSteps() {
       setCountry(to.code);
       return { error: checkoutWords.otherCountry, notCharged: true, step: "delivery" };
     }
-    const answer = await send({
-      ...{ ...order, values, lines: wanted, codes: codesInUse, country: country.code },
-      way: wayIn(values)?.id ?? "parcel",
-      payment: order.method === "card" ? bank : "",
-    });
-    return told(answer);
+    return told(
+      send({
+        ...{ ...order, values, lines: wanted, codes: codesInUse, country: country.code },
+        way: wayIn(values)?.id ?? "parcel",
+        payment: order.method === "card" ? bank : "",
+      }),
+    );
   };
 
-  const onCheckOrder = async (id: string) => {
-    const order = sent ?? { id, at: Date.now(), what: "", email: "", lines: wanted };
-    return told(settle(await checkOrder(order.id), order));
-  };
+  const onCheckOrder = (id: string) => told(check(id));
 
   if (!known) {
     return (
@@ -142,7 +150,7 @@ export function TillSteps() {
         className="mx-auto max-w-6xl px-4 pt-4 empty:hidden lg:px-8"
       >
         {isAllGone && checkoutWords.allGone}
-        {isAfter && (
+        {before !== null && (
           <>
             {checkoutWords.arrived(before)}{" "}
             <Link href={orderLinks.thanks.replace("{number}", encodeURIComponent(before))}>
@@ -150,9 +158,8 @@ export function TillSteps() {
             </Link>
           </>
         )}
-        {!isAllGone &&
+        {wanted.length > 0 &&
           movedTo === country.code &&
-          items.length > 0 &&
           checkoutWords.moved(country.called ?? country.name, money(sums.goods, currency))}
       </InlineMessage>
       <CheckoutSteps
@@ -162,7 +169,7 @@ export function TillSteps() {
         ways={[{ options, ...(places && { places }) }]}
         known={{ "delivery.country": country.code }}
         payment={isPretend && <PretendCard value={bank} onValueChange={setBank} />}
-        {...(isAfter && { labels: { nothingNote: checkoutWords.ordered } })}
+        {...(before !== null && { labels: { nothingNote: checkoutWords.ordered } })}
         terms={
           <>
             {checkoutWords.agree} <Link href={pages.terms.href}>{pages.terms.title}</Link>

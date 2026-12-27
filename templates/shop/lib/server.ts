@@ -54,8 +54,9 @@ export const askCode = (
 
 export interface OrderRequest {
   /**
-   * One for each order, made by the browser. When it comes a second time, the answer to the first got lost: give back
-   * the order that you have, and take no money again. Refuse one of which `checkOrder` has said that it never came.
+   * One for each order, made by the browser. When it comes a second time, the answer to the first got lost, or two
+   * windows have sent the same basket, maybe in the same moment: give back the order that you have, and take no money
+   * again. Refuse one of which `checkOrder` has said that it never came.
    */
   id: string;
   lines: readonly Wanted[];
@@ -79,7 +80,7 @@ export type OrderAnswer =
   /** Nobody knows yet. `checkOrder` is asked next. */
   | { status: "unclear" }
   /** No. Nothing is ordered. */
-  | { error: string; notCharged?: true; step?: "contact" | "delivery" | "payment" }
+  | { error: string; notCharged?: true; step?: "contact" | "delivery" | "payment" | "check" }
   /** Prices, stock or a code have changed since the page was opened. Nothing is ordered, and nothing was taken. */
   | { changed: Sums; error: string };
 

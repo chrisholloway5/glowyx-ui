@@ -11,6 +11,8 @@ export interface SentOrder {
   lines: readonly Wanted[];
   /** Everything that makes it this order and no other: the same again gets the same id. */
   what: string;
+  /** The ids that the steps of the till have for it, one in each window that has sent it. They ask by these. */
+  asked: readonly string[];
 }
 
 const KEY = "shop-sent";
@@ -44,10 +46,12 @@ function write(order: SentOrder | null): void {
 
 function orderIn(text: string | null): SentOrder | null {
   try {
-    const { id, at, email, lines, what } = JSON.parse(text ?? "null") ?? {};
+    const { id, at, email, lines, what, asked } = JSON.parse(text ?? "null") ?? {};
     const isOrder = typeof id === "string" && typeof at === "number" && Array.isArray(lines);
     const isOld = Date.now() - at > keptDays.sent * 86_400_000;
-    return isOrder && !isOld ? { id, at, lines, email: String(email), what: String(what) } : null;
+    if (!isOrder || isOld) return null;
+    const known = Array.isArray(asked) ? asked.map(String) : [];
+    return { id, at, lines, email: String(email), what: String(what), asked: known };
   } catch {
     return null;
   }

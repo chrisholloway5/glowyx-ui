@@ -25,11 +25,33 @@ interface Kept {
   /** What somebody has put aside for later. */
   later: Line[];
   codes: string[];
+  /**
+   * The id that these goods will be ordered with. It lies beside them, so every window that shows them has the same
+   * one: two that order in the same moment send one order twice, and your server takes the second for what it is.
+   */
+  order: string;
   /** The orders whose goods were taken out already, so that two tabs don't take them out twice. */
-  done: string[];
+  done: Placed[];
+  /** The number of the order that the goods went with, until something is put in again. */
+  last: string | null;
 }
 
-const empty: Kept = { lines: [], later: [], codes: [], done: [] };
+/** An order that has arrived. */
+interface Placed {
+  /** The id it was sent with. */
+  order: string;
+  /** The number that the shop gave it. */
+  number: string;
+  /** The ids that the steps of the till have for it. */
+  asked: readonly string[];
+}
+
+const empty: Kept = { lines: [], later: [], codes: [], order: "", done: [], last: null };
+
+/** `randomUUID` is missing on a page without https. */
+const newId = () =>
+  globalThis.crypto?.randomUUID?.() ??
+  `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 
 const isText = (value: unknown): value is string => typeof value === "string";
 
@@ -63,7 +85,11 @@ function parse(raw: unknown): Kept | undefined {
     lines: kept.lines.flatMap(lineIn),
     later: list(kept.later).flatMap(lineIn),
     codes: list(kept.codes).filter(isText),
-    done: list(kept.done).filter(isText),
+    order: isText(kept.order) ? kept.order : "",
+    done: list(kept.done).flatMap((one) =>
+      isText(one?.order) && isText(one.number) ? [{ ...one, asked: list(one.asked) }] : [],
+    ),
+    last: isText(kept.last) ? kept.last : null,
   };
 }
 
@@ -86,7 +112,8 @@ export function useBasket() {
     parse,
   });
   const add = useCallback(
-    (line: Line) => setValue((last) => ({ ...last, lines: withMore(last.lines, line) })),
+    (line: Line) =>
+      setValue((last) => ({ ...last, lines: withMore(last.lines, line), last: null })),
     [setValue],
   );
   const setQuantity = useCallback(
@@ -117,7 +144,8 @@ export function useBasket() {
     (id: string, quantity: number, to: "lines" | "later" = "lines") =>
       setValue((last) => {
         const line = out.current.get(id);
-        return line ? { ...last, [to]: withMore(last[to], { ...line, quantity }) } : last;
+        if (!line) return last;
+        return { ...last, [to]: withMore(last[to], { ...line, quantity }), last: null };
       }),
     [setValue],
   );
@@ -128,7 +156,8 @@ export function useBasket() {
         const from = to === "lines" ? "later" : "lines";
         const line = last[from].find((each) => each.id === id);
         if (!line) return last;
-        return { ...last, [from]: without(last[from], id), [to]: withMore(last[to], line) };
+        const moved = { [from]: without(last[from], id), [to]: withMore(last[to], line) };
+        return { ...last, ...moved, last: null };
       }),
     [setValue],
   );
@@ -137,16 +166,24 @@ export function useBasket() {
       setValue((last) => ({ ...last, codes: [...change(last.codes)] })),
     [setValue],
   );
+  /** Gives the goods the id of their order. After one that was refused they need another: `over` is the old one. */
+  const nameOrder = useCallback(
+    (over = "") => setValue((last) => (last.order === over ? { ...last, order: newId() } : last)),
+    [setValue],
+  );
   /** After an order: what was bought goes, and what was put in meanwhile, in another tab, stays. */
   const takeOut = useCallback(
-    (order: string, bought: readonly { id: string; quantity: number }[]) =>
+    (placed: Placed, bought: readonly { id: string; quantity: number }[]) =>
       setValue((last) =>
-        last.done.includes(order)
+        last.done.some(({ order }) => order === placed.order)
           ? last
           : {
               ...last,
               codes: [],
-              done: [...last.done, order].slice(-10),
+              // Whatever is put in next is another order.
+              order: newId(),
+              done: [...last.done, placed].slice(-10),
+              last: placed.number,
               lines: last.lines.flatMap((line) => {
                 const gone = bought.find(({ id }) => id === line.id)?.quantity ?? 0;
                 const quantity = line.quantity - gone;
@@ -154,6 +191,11 @@ export function useBasket() {
               }),
             },
       ),
+    [setValue],
+  );
+  /** On a device that shall know of no order any more. */
+  const forgetOrders = useCallback(
+    () => setValue((last) => ({ ...last, done: [], last: null })),
     [setValue],
   );
   return useMemo(
@@ -167,8 +209,23 @@ export function useBasket() {
       dropLater,
       putBack,
       setCodes,
+      nameOrder,
       takeOut,
+      forgetOrders,
     }),
-    [value, known, add, setQuantity, remove, move, dropLater, putBack, setCodes, takeOut],
+    [
+      value,
+      known,
+      add,
+      setQuantity,
+      remove,
+      move,
+      dropLater,
+      putBack,
+      setCodes,
+      nameOrder,
+      takeOut,
+      forgetOrders,
+    ],
   );
 }

@@ -15,11 +15,11 @@ const WAIT = 60_000;
 
 /**
  * An order went off, and no answer came: the network was gone, or somebody has closed the page. This asks later, on
- * whichever page they are, and says so if it has arrived after all. On the page of the till, the till asks itself.
+ * whichever page they are, and says whether it has arrived. On the page of the till, the till asks itself.
  */
 export function LateAnswer() {
   const till = useTill();
-  const { arrived, setArrived } = till;
+  const { late, setLate } = till;
   const { sent, settle } = useOrdering(till);
   const path = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${usePathname()}`;
   const isAtTill = path.startsWith(pages.checkout.href);
@@ -30,7 +30,9 @@ export function LateAnswer() {
     const ask = async () => {
       try {
         const answer = settle(await checkOrder(sent.id), sent);
-        if ("number" in answer) setArrived({ number: answer.number });
+        if ("number" in answer) setLate({ number: answer.number });
+        // Whoever has left the till thinks that it is ordered.
+        else if ("error" in answer) setLate({ error: answer.error });
       } catch {
         // Nobody answers. The next page asks again.
       }
@@ -42,7 +44,7 @@ export function LateAnswer() {
   // The place is there from the start, so that a screen reader says what comes into it.
   return (
     <div role="status">
-      {arrived && !isAtTill && <LateNote order={arrived} onClose={() => setArrived(undefined)} />}
+      {late && !isAtTill && <LateNote order={late} onClose={() => setLate(undefined)} />}
     </div>
   );
 }
