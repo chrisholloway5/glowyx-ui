@@ -416,6 +416,7 @@ In components that came with 0.3.0:
 - [ ] **Date Text Input:** while its list is open, the keyboard can reach a hidden part.
 - [ ] **Event Calendar and Time Grid:** a title in Arabic can have its last sign on the wrong side, and a description doesn't reach the grid.
 - [ ] **Audio Recorder:** on a narrow screen it stands a little lower than it should.
+- [ ] **Event Form:** when its question about repeated events is opened again while it is still closing, the last answer is still chosen.
 - [ ] **Previous and Next:** a title of more than three lines is cut, and Chrome and Edge show no "…" for it on the side of the next page.
 - [ ] **Checkout Parts, and the template Restaurant:** the id that lets your server take a repeated try once is a new one after a reload. The sections to copy keep it, such as Change Plan, Table Booking and Checkout in Steps.
 - [ ] **Sections for orders:** at a width of 280 px, with text of twice the size, some long words are cut.
