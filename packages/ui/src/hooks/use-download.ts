@@ -57,7 +57,7 @@ interface Writable {
 /** Where the person chose. Only some browsers can take a file away again. */
 interface Handle {
   createWritable: () => Promise<Writable>;
-  remove?: () => Promise<void>;
+  remove?: (() => Promise<void>) | undefined;
 }
 
 type SavePicker = (options: { suggestedName: string }) => Promise<Handle>;

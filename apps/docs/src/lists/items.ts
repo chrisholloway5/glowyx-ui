@@ -565,6 +565,7 @@ import figureItem from "../content/items/figure.ts";
 import figuresRowItem from "../content/items/figures-row.ts";
 import fileItemItem from "../content/items/file-item.ts";
 import fileKindItem from "../content/items/file-kind.ts";
+import fileNameOfItem from "../content/items/file-name-of.ts";
 import filePreviewItem from "../content/items/file-preview.ts";
 import fileRulesItem from "../content/items/file-rules.ts";
 import fileSizeItem from "../content/items/file-size.ts";
@@ -1649,6 +1650,7 @@ import recurrenceChoicesItem from "../content/items/recurrence-choices.ts";
 import recurrenceEditorItem from "../content/items/recurrence-editor.ts";
 import recurrenceSplitItem from "../content/items/recurrence-split.ts";
 import refreshControlItem from "../content/items/refresh-control.ts";
+import refusalOfItem from "../content/items/refusal-of.ts";
 import refusalTextItem from "../content/items/refusal-text.ts";
 import regionDataItem from "../content/items/region-data.ts";
 import regionListItem from "../content/items/region-list.ts";
@@ -1753,6 +1755,7 @@ import selectionBarItem from "../content/items/selection-bar.ts";
 import selectionSumsItem from "../content/items/selection-sums.ts";
 import selectionSumsWorkItem from "../content/items/selection-sums-work.ts";
 import sendStopIconItem from "../content/items/send-stop-icon.ts";
+import sendWithProgressItem from "../content/items/send-with-progress.ts";
 import separatorItem from "../content/items/separator.ts";
 import sequenceDiagramItem from "../content/items/sequence-diagram.ts";
 import sequenceDiagramLinesItem from "../content/items/sequence-diagram-lines.ts";
@@ -2071,6 +2074,7 @@ import useDismissedItem from "../content/items/use-dismissed.ts";
 import useDocumentOrderItem from "../content/items/use-document-order.ts";
 import useDocumentTitleItem from "../content/items/use-document-title.ts";
 import useDoublePressItem from "../content/items/use-double-press.ts";
+import useDownloadItem from "../content/items/use-download.ts";
 import useDraftItem from "../content/items/use-draft.ts";
 import useDragGestureItem from "../content/items/use-drag-gesture.ts";
 import useDragOrderItem from "../content/items/use-drag-order.ts";
@@ -2134,6 +2138,8 @@ import useLeaveGuardItem from "../content/items/use-leave-guard.ts";
 import useLeftTextItem from "../content/items/use-left-text.ts";
 import useListKeysItem from "../content/items/use-list-keys.ts";
 import useListPlaceItem from "../content/items/use-list-place.ts";
+import useLoadItem from "../content/items/use-load.ts";
+import useLoadPagesItem from "../content/items/use-load-pages.ts";
 import useLoaderItem from "../content/items/use-loader.ts";
 import useLongPressItem from "../content/items/use-long-press.ts";
 import useMapFrameItem from "../content/items/use-map-frame.ts";
@@ -2195,6 +2201,7 @@ import useSearchListItem from "../content/items/use-search-list.ts";
 import useSectionPointerItem from "../content/items/use-section-pointer.ts";
 import useSeekSliderItem from "../content/items/use-seek-slider.ts";
 import useSelectionItem from "../content/items/use-selection.ts";
+import useSendOnLeaveItem from "../content/items/use-send-on-leave.ts";
 import useSharedStateItem from "../content/items/use-shared-state.ts";
 import useShrinkImagesItem from "../content/items/use-shrink-images.ts";
 import useSmoothTextItem from "../content/items/use-smooth-text.ts";
@@ -2214,6 +2221,7 @@ import useStickToBottomItem from "../content/items/use-stick-to-bottom.ts";
 import useStoreItem from "../content/items/use-store.ts";
 import useStuckItem from "../content/items/use-stuck.ts";
 import useTargetRectItem from "../content/items/use-target-rect.ts";
+import useTaskQueueItem from "../content/items/use-task-queue.ts";
 import useTextFinderItem from "../content/items/use-text-finder.ts";
 import useTextFitItem from "../content/items/use-text-fit.ts";
 import useTextFormatItem from "../content/items/use-text-format.ts";
@@ -2232,6 +2240,7 @@ import useTweenItem from "../content/items/use-tween.ts";
 import useTwoFingersItem from "../content/items/use-two-fingers.ts";
 import useUncaughtErrorsItem from "../content/items/use-uncaught-errors.ts";
 import useUndoItem from "../content/items/use-undo.ts";
+import useUploadItem from "../content/items/use-upload.ts";
 import useVariantItem from "../content/items/use-variant.ts";
 import useVideoStillsItem from "../content/items/use-video-stills.ts";
 import useViewTimeItem from "../content/items/use-view-time.ts";
@@ -3833,6 +3842,7 @@ export const items = listOf(
   useDocumentOrderItem,
   useDocumentTitleItem,
   useDoublePressItem,
+  useDownloadItem,
   useDraftItem,
   useDragGestureItem,
   useDragOrderItem,
@@ -3879,6 +3889,8 @@ export const items = listOf(
   useLayoutMotionItem,
   useLeaveGuardItem,
   useListKeysItem,
+  useLoadItem,
+  useLoadPagesItem,
   useLongPressItem,
   useMediaQueryItem,
   useMediaRecorderItem,
@@ -3924,6 +3936,7 @@ export const items = listOf(
   useScrollSyncItem,
   useSearchListItem,
   useSelectionItem,
+  useSendOnLeaveItem,
   useSharedStateItem,
   useShrinkImagesItem,
   useSmoothTextItem,
@@ -3941,6 +3954,7 @@ export const items = listOf(
   useStickToBottomItem,
   useStuckItem,
   useTargetRectItem,
+  useTaskQueueItem,
   useTextFinderItem,
   useTextFitItem,
   useTextFormatItem,
@@ -3956,6 +3970,7 @@ export const items = listOf(
   useTwoFingersItem,
   useUncaughtErrorsItem,
   useUndoItem,
+  useUploadItem,
   useVariantItem,
   useVideoStillsItem,
   useViewTimeItem,
@@ -4202,6 +4217,7 @@ export const items = listOf(
   fieldVariantProviderItem,
   fieldVariantsItem,
   fileKindItem,
+  fileNameOfItem,
   fileRulesItem,
   fileSizeItem,
   filterBarConditionsItem,
@@ -4383,6 +4399,7 @@ export const items = listOf(
   recurrenceItem,
   recurrenceChoicesItem,
   recurrenceSplitItem,
+  refusalOfItem,
   refusalTextItem,
   regionDataItem,
   regionListItem,
@@ -4437,6 +4454,7 @@ export const items = listOf(
   seededRandomItem,
   useSeekSliderItem,
   selectionSumsWorkItem,
+  sendWithProgressItem,
   sequenceDiagramLinesItem,
   sequenceDiagramRowsItem,
   seriesPickerColorsItem,

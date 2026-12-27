@@ -1408,6 +1408,10 @@
       "types": "./dist/lib/file-kind.d.ts",
       "default": "./dist/lib/file-kind.js"
     },
+    "./file-name-of": {
+      "types": "./dist/lib/file-name-of.d.ts",
+      "default": "./dist/lib/file-name-of.js"
+    },
     "./file-preview": {
       "types": "./dist/components/ui/file-preview.d.ts",
       "default": "./dist/components/ui/file-preview.js"
@@ -2956,6 +2960,10 @@
       "types": "./dist/components/icons/send-stop-icon.d.ts",
       "default": "./dist/components/icons/send-stop-icon.js"
     },
+    "./send-with-progress": {
+      "types": "./dist/lib/send-with-progress.d.ts",
+      "default": "./dist/lib/send-with-progress.js"
+    },
     "./separator": {
       "types": "./dist/components/ui/separator.d.ts",
       "default": "./dist/components/ui/separator.js"
@@ -3720,6 +3728,10 @@
       "types": "./dist/hooks/use-double-press.d.ts",
       "default": "./dist/hooks/use-double-press.js"
     },
+    "./use-download": {
+      "types": "./dist/hooks/use-download.d.ts",
+      "default": "./dist/hooks/use-download.js"
+    },
     "./use-draft": {
       "types": "./dist/hooks/use-draft.d.ts",
       "default": "./dist/hooks/use-draft.js"
@@ -3920,6 +3932,14 @@
       "types": "./dist/hooks/use-list-place.d.ts",
       "default": "./dist/hooks/use-list-place.js"
     },
+    "./use-load": {
+      "types": "./dist/hooks/use-load.d.ts",
+      "default": "./dist/hooks/use-load.js"
+    },
+    "./use-load-pages": {
+      "types": "./dist/hooks/use-load-pages.d.ts",
+      "default": "./dist/hooks/use-load-pages.js"
+    },
     "./use-loader": {
       "types": "./dist/hooks/use-loader.d.ts",
       "default": "./dist/hooks/use-loader.js"
@@ -4116,6 +4136,10 @@
       "types": "./dist/hooks/use-selection.d.ts",
       "default": "./dist/hooks/use-selection.js"
     },
+    "./use-send-on-leave": {
+      "types": "./dist/hooks/use-send-on-leave.d.ts",
+      "default": "./dist/hooks/use-send-on-leave.js"
+    },
     "./use-shared-state": {
       "types": "./dist/hooks/use-shared-state.d.ts",
       "default": "./dist/hooks/use-shared-state.js"
@@ -4184,6 +4208,10 @@
       "types": "./dist/hooks/use-target-rect.d.ts",
       "default": "./dist/hooks/use-target-rect.js"
     },
+    "./use-task-queue": {
+      "types": "./dist/hooks/use-task-queue.d.ts",
+      "default": "./dist/hooks/use-task-queue.js"
+    },
     "./use-text-finder": {
       "types": "./dist/hooks/use-text-finder.d.ts",
       "default": "./dist/hooks/use-text-finder.js"
@@ -4247,6 +4275,10 @@
     "./use-undo": {
       "types": "./dist/hooks/use-undo.d.ts",
       "default": "./dist/hooks/use-undo.js"
+    },
+    "./use-upload": {
+      "types": "./dist/hooks/use-upload.d.ts",
+      "default": "./dist/hooks/use-upload.js"
     },
     "./use-variant": {
       "types": "./dist/hooks/use-variant.d.ts",

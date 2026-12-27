@@ -8624,6 +8624,13 @@ export {
   useDoublePress,
 } from "./hooks/use-double-press.js";
 export {
+  type DownloadOptions,
+  type DownloadRequest,
+  type DownloadState,
+  type UseDownloadReturn,
+  useDownload,
+} from "./hooks/use-download.js";
+export {
   clearDraft,
   type DraftInfo,
   type UseDraftOptions,
@@ -8827,6 +8834,20 @@ export {
   type UseListPlaceReturn,
   useListPlace,
 } from "./hooks/use-list-place.js";
+export {
+  type LoadStatus,
+  type UseLoadOptions,
+  type UseLoadRequest,
+  type UseLoadReturn,
+  useLoad,
+} from "./hooks/use-load.js";
+export {
+  type LoadedPage,
+  type LoadPagesRequest,
+  type UseLoadPagesOptions,
+  type UseLoadPagesReturn,
+  useLoadPages,
+} from "./hooks/use-load-pages.js";
 export { type LoaderOwnProps, loaderFill, useLoader } from "./hooks/use-loader.js";
 export {
   type UseLongPressOptions,
@@ -9052,6 +9073,11 @@ export {
   type UseSelectionOptions,
   useSelection,
 } from "./hooks/use-selection.js";
+export {
+  type UseSendOnLeaveOptions,
+  type UseSendOnLeaveReturn,
+  useSendOnLeave,
+} from "./hooks/use-send-on-leave.js";
 export { createSharedState, type SharedState, useSharedState } from "./hooks/use-shared-state.js";
 export {
   type ShrunkImage,
@@ -9121,6 +9147,14 @@ export {
   type UseTargetRectOptions,
   useTargetRect,
 } from "./hooks/use-target-rect.js";
+export {
+  type QueuedTask,
+  type QueuedTaskStatus,
+  type TaskRunContext,
+  type UseTaskQueueOptions,
+  type UseTaskQueueReturn,
+  useTaskQueue,
+} from "./hooks/use-task-queue.js";
 export {
   type UseTextFinderOptions,
   type UseTextFinderReturn,
@@ -9195,6 +9229,12 @@ export {
   type UseUndoReturn,
   useUndo,
 } from "./hooks/use-undo.js";
+export {
+  type UploadedFile,
+  type UseUploadOptions,
+  type UseUploadReturn,
+  useUpload,
+} from "./hooks/use-upload.js";
 export { type UseVariantOptions, useVariant } from "./hooks/use-variant.js";
 export {
   type UseVideoStillsOptions,
@@ -9692,6 +9732,7 @@ export {
 } from "./lib/event-layout.js";
 export { type FieldVariant, fieldVariants } from "./lib/field-variants.js";
 export { type FileKind, fileKind } from "./lib/file-kind.js";
+export { fileNameOf } from "./lib/file-name-of.js";
 export {
   acceptsFile,
   checkFiles,
@@ -10157,6 +10198,7 @@ export {
 export { inScope, type Scope, type ScopeEntry, tidyScope } from "./lib/scope-picker-rules.js";
 export { findScroller, rangeProgress, type ScrollEdge } from "./lib/scroll-range.js";
 export { type ScrollToElementOptions, scrollToElement } from "./lib/scroll-to.js";
+export { type SendWithProgressOptions, sendWithProgress } from "./lib/send-with-progress.js";
 export type {
   SequenceActor,
   SequenceDiagramText,

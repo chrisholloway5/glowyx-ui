@@ -22864,6 +22864,18 @@
       ]
     },
     {
+      "name": "use-download",
+      "type": "registry:hook",
+      "title": "useDownload",
+      "description": "Fetches a large file with its progress, a stop and a proper name.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-download.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-draft",
       "type": "registry:hook",
       "title": "useDraft",
@@ -23416,6 +23428,30 @@
       ]
     },
     {
+      "name": "use-load",
+      "type": "registry:hook",
+      "title": "useLoad",
+      "description": "Loads something by a key: the old value meanwhile, a stop and another try.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-load.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-load-pages",
+      "type": "registry:hook",
+      "title": "useLoadPages",
+      "description": "Loads a long list page by page, without doubles, with an end and another try.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-load-pages.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-long-press",
       "type": "registry:hook",
       "title": "useLongPress",
@@ -23956,6 +23992,18 @@
       ]
     },
     {
+      "name": "use-send-on-leave",
+      "type": "registry:hook",
+      "title": "useSendOnLeave",
+      "description": "Sends the last words when somebody closes the page or changes the app.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-send-on-leave.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-shared-state",
       "type": "registry:hook",
       "title": "useSharedState",
@@ -24160,6 +24208,18 @@
       ]
     },
     {
+      "name": "use-task-queue",
+      "type": "registry:hook",
+      "title": "useTaskQueue",
+      "description": "Works through many jobs, a few at a time, with pause, order and another try.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-task-queue.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-text-finder",
       "type": "registry:hook",
       "title": "useTextFinder",
@@ -24335,6 +24395,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-undo.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-upload",
+      "type": "registry:hook",
+      "title": "useUpload",
+      "description": "Sends large files in pieces, with pause, progress and going on after a cut.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-upload.ts",
           "type": "registry:hook"
         }
       ]
@@ -27280,6 +27352,18 @@
       ]
     },
     {
+      "name": "file-name-of",
+      "type": "registry:lib",
+      "title": "File Name Of",
+      "description": "Reads the name of a file from an answer's Content-Disposition.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/file-name-of.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "file-rules",
       "type": "registry:lib",
       "title": "File Rules",
@@ -29452,6 +29536,18 @@
       ]
     },
     {
+      "name": "refusal-of",
+      "type": "registry:lib",
+      "title": "Refusal Of",
+      "description": "Makes an error of an answer that refuses, with the words that are meant for people.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/refusal-of.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "refusal-text",
       "type": "registry:lib",
       "title": "Refusal Text",
@@ -30096,6 +30192,18 @@
         {
           "path": "packages/ui/src/hooks/selection-sums-work.ts",
           "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "send-with-progress",
+      "type": "registry:lib",
+      "title": "Send With Progress",
+      "description": "Sends a body and tells how much of it has gone, which fetch can't.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/send-with-progress.ts",
+          "type": "registry:lib"
         }
       ]
     },

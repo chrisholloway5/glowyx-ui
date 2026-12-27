@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->727 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->167 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->727 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->173 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -32,7 +32,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Themes and styles](#themes-and-styles) (20) ·
 [Typography](#typography) (24) ·
 [Fonts and pairings](#fonts-and-pairings) (586) ·
-[Hooks](#hooks) (167)
+[Hooks](#hooks) (173)
 
 <!-- /sync:contents -->
 
@@ -1687,6 +1687,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [useDocumentOrder](https://glowyx-ui.com/docs/hooks/use-document-order/) | Numbers things that stand anywhere in a page by their order in it. |
 | [useDocumentTitle](https://glowyx-ui.com/docs/hooks/use-document-title/) | Sets the tab's title, for a number that changes or a call that comes in. |
 | [useDoublePress](https://glowyx-ui.com/docs/hooks/use-double-press/) | Tells one press from two, by mouse and by finger, and waits only if you ask it to. |
+| [useDownload](https://glowyx-ui.com/docs/hooks/use-download/) | Fetches a large file with its progress, a stop and a proper name. |
 | [useDraft](https://glowyx-ui.com/docs/hooks/use-draft/) | Keeps a half-filled form on the device and offers it back after a reload. |
 | [useDragGesture](https://glowyx-ui.com/docs/hooks/use-drag-gesture/) | Follows a drag by mouse, pen or finger without stealing the page's scrolling. |
 | [useDragOrder](https://glowyx-ui.com/docs/hooks/use-drag-order/) | Lets people put things in another order by pointer, by touch and from the keyboard. |
@@ -1733,6 +1734,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [useLayoutMotion](https://glowyx-ui.com/docs/hooks/use-layout-motion/) | Lets elements glide from where they were to where a render puts them. |
 | [useLeaveGuard](https://glowyx-ui.com/docs/hooks/use-leave-guard/) | Asks before unsaved work is lost by a link, the back button or a closed tab. |
 | [useListKeys](https://glowyx-ui.com/docs/hooks/use-list-keys/) | Keys like a mail program's for a list: move, open, choose, and one letter to act. |
+| [useLoad](https://glowyx-ui.com/docs/hooks/use-load/) | Loads something by a key: the old value meanwhile, a stop and another try. |
+| [useLoadPages](https://glowyx-ui.com/docs/hooks/use-load-pages/) | Loads a long list page by page, without doubles, with an end and another try. |
 | [useLongPress](https://glowyx-ui.com/docs/hooks/use-long-press/) | Notices when somebody holds an element down, without a stray click after it. |
 | [useMediaQuery](https://glowyx-ui.com/docs/hooks/use-media-query/) | Tells whether a CSS media query matches, and follows it while it changes. |
 | [useMediaRecorder](https://glowyx-ui.com/docs/hooks/use-media-recorder/) | Records a camera, a shared screen or a canvas of the page into a file. |
@@ -1778,6 +1781,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [useScrollSync](https://glowyx-ui.com/docs/hooks/use-scroll-sync/) | Keeps boxes that scroll in step, such as a text and its preview. |
 | [useSearchList](https://glowyx-ui.com/docs/hooks/use-search-list/) | Finds items in a list while somebody types, also with a slip of the pen. |
 | [useSelection](https://glowyx-ui.com/docs/hooks/use-selection/) | Which rows or cards are chosen: one, all, or a stretch with Shift. |
+| [useSendOnLeave](https://glowyx-ui.com/docs/hooks/use-send-on-leave/) | Sends the last words when somebody closes the page or changes the app. |
 | [useSharedState](https://glowyx-ui.com/docs/hooks/use-shared-state/) | State that several parts of an app share, without a provider or a package. |
 | [useShrinkImages](https://glowyx-ui.com/docs/hooks/use-shrink-images/) | Makes photos smaller in the browser before they are uploaded, one after the other. |
 | [useSmoothText](https://glowyx-ui.com/docs/hooks/use-smooth-text/) | Lets text that arrives in lumps appear at an even pace, without falling behind. |
@@ -1795,6 +1799,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [useStickToBottom](https://glowyx-ui.com/docs/hooks/use-stick-to-bottom/) | Keeps a scrolling area at its end while it grows, until the reader scrolls away. |
 | [useStuck](https://glowyx-ui.com/docs/hooks/use-stuck/) | Tells when a sticky header or column is stuck, such as to give it a shadow. |
 | [useTargetRect](https://glowyx-ui.com/docs/hooks/use-target-rect/) | Follows where an element is on screen, also when it mounts late or moves. |
+| [useTaskQueue](https://glowyx-ui.com/docs/hooks/use-task-queue/) | Works through many jobs, a few at a time, with pause, order and another try. |
 | [useTextFinder](https://glowyx-ui.com/docs/hooks/use-text-finder/) | Finds words in a part of the page and marks them, as Ctrl+F does. |
 | [useTextFit](https://glowyx-ui.com/docs/hooks/use-text-fit/) | Finds the largest font size at which a text still fits its box. |
 | [useTextFormat](https://glowyx-ui.com/docs/hooks/use-text-format/) | Formats a text while people type it, keeps the caret in its place, and gives you the plain value. |
@@ -1810,6 +1815,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [useTwoFingers](https://glowyx-ui.com/docs/hooks/use-two-fingers/) | Follows two fingers on an element: how far apart, how far turned, and where. |
 | [useUncaughtErrors](https://glowyx-ui.com/docs/hooks/use-uncaught-errors/) | Hears errors nobody caught, in a click or a promise, and tells them to your own service. |
 | [useUndo](https://glowyx-ui.com/docs/hooks/use-undo/) | State with undo and redo, in steps that a person would call one step. |
+| [useUpload](https://glowyx-ui.com/docs/hooks/use-upload/) | Sends large files in pieces, with pause, progress and going on after a cut. |
 | [useVariant](https://glowyx-ui.com/docs/hooks/use-variant/) | Gives each visitor one of several versions, and the same one at the next visit. |
 | [useVideoStills](https://glowyx-ui.com/docs/hooks/use-video-stills/) | Takes pictures out of a film in the browser, to choose a cover from. |
 | [useViewTime](https://glowyx-ui.com/docs/hooks/use-view-time/) | How long somebody has really looked at an element, in seconds. |

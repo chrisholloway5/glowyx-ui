@@ -30590,6 +30590,15 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   "use-document-order": ["hooks/use-document-order", "hooks/use-isomorphic-layout-effect"],
   "use-document-title": ["hooks/use-document-title", "hooks/use-isomorphic-layout-effect"],
   "use-double-press": ["hooks/use-double-press"],
+  "use-download": [
+    "hooks/use-download",
+    "hooks/use-load",
+    "lib/download-file",
+    "lib/file-name-of",
+    "lib/refusal-of",
+    "lib/retry",
+    "lib/use-store",
+  ],
   "use-draft": ["hooks/use-draft", "lib/remembered"],
   "use-drag-gesture": ["hooks/use-drag-gesture", "hooks/use-attach", "lib/hotkey"],
   "use-drag-order": [
@@ -30768,6 +30777,8 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/list-keys-press",
     "lib/tabbable",
   ],
+  "use-load": ["hooks/use-load", "lib/retry", "lib/use-store"],
+  "use-load-pages": ["hooks/use-load-pages", "hooks/use-load", "lib/retry", "lib/use-store"],
   "use-long-press": ["hooks/use-long-press"],
   "use-media-query": ["hooks/use-media-query", "lib/media-store", "lib/use-store"],
   "use-media-recorder": [
@@ -30883,6 +30894,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-controllable-state",
     "hooks/use-stable-callback",
   ],
+  "use-send-on-leave": ["hooks/use-send-on-leave"],
   "use-shared-state": ["hooks/use-shared-state", "lib/use-store"],
   "use-shrink-images": [
     "hooks/use-shrink-images",
@@ -30933,6 +30945,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   ],
   "use-stuck": ["hooks/use-stuck", "hooks/use-attach", "lib/observe-size"],
   "use-target-rect": ["hooks/use-target-rect"],
+  "use-task-queue": ["hooks/use-task-queue", "lib/retry"],
   "use-text-finder": [
     "hooks/use-text-finder",
     "hooks/use-attach",
@@ -30986,6 +30999,16 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   "use-two-fingers": ["hooks/use-two-fingers"],
   "use-uncaught-errors": ["hooks/use-uncaught-errors", "hooks/use-stable-callback"],
   "use-undo": ["hooks/use-undo"],
+  "use-upload": [
+    "hooks/use-upload",
+    "hooks/use-load",
+    "hooks/use-remembered",
+    "hooks/use-task-queue",
+    "lib/remembered",
+    "lib/retry",
+    "lib/send-with-progress",
+    "lib/use-store",
+  ],
   "use-variant": [
     "hooks/use-variant",
     "hooks/use-remembered",
