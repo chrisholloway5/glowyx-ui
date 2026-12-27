@@ -209,7 +209,8 @@ export function SettingsProfile({
       }}
       action={async (_, options) => {
         const is = { ...draft, handle };
-        const values: ProfileValues = { ...is, picture };
+        const values: ProfileValues = { ...is, picture: picture ?? null };
+        // It stays as it is, and `null` would take it away.
         if (picture === undefined) delete values.picture;
         const answer = await (onSave ?? pretendToSave)(values, options);
         if (answer && !answer.ok) return answer;
