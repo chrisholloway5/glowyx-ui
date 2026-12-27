@@ -36,7 +36,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 <!-- sync:goals -->
 
-| | Released | Finished for 0.4.0 | Being made | Together | Goal | Version | Finished in all |
+| | Released | Finished for 0.3.1 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
 | **React components**, with sections and pages to copy | 817 | +8 | +1 | **826** | 6,000 or more | 0.6.0 | 13 % `■□□□□□□□□□` |
 | **Whole templates**: a finished website or app to start from | 8 | 0 | 0 | **8** | 30 or more | 0.6.0 | 26 % `■■□□□□□□□□` |
@@ -69,7 +69,7 @@ The React components by group, each with a goal of its own for 0.6.0:
 
 <!-- sync:groups -->
 
-| Group | Released | Finished for 0.4.0 | Planned by name | Still without a name | Goal | Finished in all |
+| Group | Released | Finished for 0.3.1 | Planned by name | Still without a name | Goal | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|
 | Forms and inputs | 87 | +1 | 196 | 276 | 560 | 15 % `■□□□□□□□□□` |
 | Dates and times | 45 | 0 | 44 | 101 | 190 | 23 % `■■□□□□□□□□` |
@@ -96,7 +96,7 @@ The React components by group, each with a goal of its own for 0.6.0:
 <!-- /sync:groups -->
 
 - **Released** is what the newest version has.
-- **Finished for <!-- sync:next-version -->0.4.0<!-- /sync:next-version -->** is new and checked, and waits for that version. You can't install it yet.
+- **Finished for <!-- sync:next-version -->0.3.1<!-- /sync:next-version -->** is new and checked, and waits for that version. You can't install it yet.
 - **Being made** is begun, built or drawn, and not checked. Some of it won't pass, or will be made anew. [Which steps it lacks](#started-not-finished) stands below.
 - **Together** is all three.
 - **Finished in all** holds what is released or finished against the goal. Each full square is a tenth of it, and each striped one a tenth that is being made.
@@ -488,6 +488,9 @@ Accounts and Billing, Online Shop
 - [ ] Each of the templates tried from its first command to a running website.
 - [ ] All of it through GitHub's checks in three browser engines, the changelog, and npm.
 
+<!-- sync:next -->
+<!-- /sync:next -->
+
 ### 0.4.0: boards, data grids, effects and colour themes
 
 **Goal:** 2,000 or more React components, 18 whole templates, 14,000 or more icons, 800 or more fonts, 2,500 or more CSS variables, 40 or more themes and 250 or more hooks. The 2,000 React components were planned for 0.6.0 before.
@@ -662,31 +665,6 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 - [ ] The rich text editor doesn't make an app heavier that doesn't use it.
 - [ ] The docs weighed again: one website can hold 1 GB.
 - [ ] A last run of the Figma kit, the changelog, every check green, and npm.
-
-<!-- sync:next -->
-
-**Ready so far, and not released yet: 8 more React components and 6 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
-
-| In 0.4.0 | In all | New | What they are |
-|:---|---:|---:|:---|
-| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 674 | 5 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 30,007 | 34 | Every combination that you can ask for with props |
-| [Hooks](https://glowyx-ui.com/docs/hooks/) | 111 | 6 | Among the new ones: useListKeys, useHover, useItemList, useComposing |
-| [Sections](https://glowyx-ui.com/docs/blocks/) | 151 | 3 | Parts of a page and whole pages, to copy |
-
-<details>
-<summary>The groups with something new</summary>
-
-| Group | In all | New | Among the new ones |
-|:---|---:|---:|:---|
-| [Forms and inputs](https://glowyx-ui.com/docs/categories/forms/) | 88 | 1 | Decision Box |
-| [Data display](https://glowyx-ui.com/docs/categories/data-display/) | 66 | 2 | Approval Chain, Pending Value |
-| [Overlays](https://glowyx-ui.com/docs/categories/overlays/) | 26 | 1 | Reason for Change |
-| [Feedback](https://glowyx-ui.com/docs/categories/feedback/) | 45 | 1 | Two Person Release |
-
-</details>
-
-<!-- /sync:next -->
 
 ### 0.5.0: maps, networks and 4,000 React components
 

@@ -245,6 +245,27 @@ export interface Piece {
 /** By number: 0.10.0 comes after 0.9.0. */
 export const byVersion = (a: string, b: string) => a.localeCompare(b, "en", { numeric: true });
 
+const minorAfter = (version: string) => {
+  const [major, minor] = version.split(".");
+  return `${major}.${Number(minor) + 1}.0`;
+};
+
+/**
+ * The version that comes after this one: the first later one that the plan has something for, such as
+ * 0.3.1 after 0.3.0, and the next minor one where it has nothing.
+ */
+export function versionAfter(library: Files, version: string): string {
+  const { pieces, templates, variables } = readPlan(library);
+  const [planned] = [pieces, templates, variables]
+    .flatMap((lists) => Object.keys(lists))
+    .filter((one) => byVersion(one, version) > 0)
+    .sort(byVersion);
+  return planned ?? minorAfter(version);
+}
+
+/** A version between two minor ones, such as 0.3.1. */
+export const isSmall = (version: string) => !version.endsWith(".0");
+
 /** What there is of a list, with its place in it. */
 const listOf = (names: Names) =>
   Object.entries(names).flatMap(([group, own]) =>
@@ -260,8 +281,8 @@ const templateWords = (own: Readonly<Record<string, Template>>) =>
 /**
  * Every piece that isn't out, with where it stands. What waits for the next version comes in that one,
  * whatever the plan says: made early, it comes early. So does what is built and waits for a look. What a
- * version that is out didn't get goes on to the next. A small version between the last one and the next,
- * such as 0.3.1 between 0.3.0 and 0.4.0, keeps what is planned for it.
+ * version that is out didn't get goes on to the next. A small version, such as 0.3.1, takes what is ready
+ * too, but what is only being made stays with the version that it is planned for.
  */
 export function piecesOf(
   library: Library,
@@ -297,11 +318,12 @@ export function piecesOf(
   };
   const inNext = (names: Names) => listOf(names).map((piece) => ({ ...piece, version: next }));
   add(inNext(ready), "ready");
-  add(inNext(built), "built");
-  add(
-    listOf(begun).map((piece) => ({ ...piece, version: versions.get(piece.id) ?? next })),
-    "begun",
-  );
+  // Nothing that isn't ready is promised for a small version unless the plan does.
+  const unplanned = isSmall(next) ? minorAfter(next) : next;
+  const asPlanned = (names: Names) =>
+    listOf(names).map((piece) => ({ ...piece, version: versions.get(piece.id) ?? unplanned }));
+  add(isSmall(next) ? asPlanned(built) : inNext(built), "built");
+  add(asPlanned(begun), "begun");
   add(planned, "planned");
   return [...found.values()];
 }

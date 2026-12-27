@@ -32,7 +32,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 ## The goals
 
-| | Released | Finished for 0.4.0 | Being made | Together | Goal | Version | Finished in all |
+| | Released | Finished for 0.3.1 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
 | **React components**, with sections and pages to copy | 817 | +8 | +1 | **826** | 6,000 or more | 0.6.0 | 13 % `■□□□□□□□□□` |
 | **Whole templates**: a finished website or app to start from | 8 | 0 | 0 | **8** | 30 or more | 0.6.0 | 26 % `■■□□□□□□□□` |
@@ -57,7 +57,7 @@ On 26 December 2026 every goal was made three times as high as before. The earli
 
 The React components by group, each with a goal of its own for 0.6.0:
 
-| Group | Released | Finished for 0.4.0 | Planned by name | Still without a name | Goal | Finished in all |
+| Group | Released | Finished for 0.3.1 | Planned by name | Still without a name | Goal | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|
 | Forms and inputs | 87 | +1 | 196 | 276 | 560 | 15 % `■□□□□□□□□□` |
 | Dates and times | 45 | 0 | 44 | 101 | 190 | 23 % `■■□□□□□□□□` |
@@ -82,7 +82,7 @@ The React components by group, each with a goal of its own for 0.6.0:
 | **Together** | 817 | +8 | 2,337 | 3,198 | 6,360 | 12 % `■□□□□□□□□□` |
 
 - **Released** is what the newest version has.
-- **Finished for 0.4.0** is new and checked, and waits for that version. You can't install it yet.
+- **Finished for 0.3.1** is new and checked, and waits for that version. You can't install it yet.
 - **Being made** is begun, built or drawn, and not checked. Some of it won't pass, or will be made anew. [Which steps it lacks](#started-not-finished) stands below.
 - **Together** is all three.
 - **Finished in all** holds what is released or finished against the goal. Each full square is a tenth of it, and each striped one a tenth that is being made.
