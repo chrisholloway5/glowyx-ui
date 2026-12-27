@@ -72,8 +72,8 @@ export function AnnouncementLine({
       <BannerContent className="wrap-anywhere @max-[40rem]/banner:justify-start @max-[40rem]/banner:text-start">
         {short ? (
           <>
-            <span className="@min-[40rem]/banner:hidden">{short}</span>
-            <span className="@max-[40rem]/banner:hidden">{text}</span>
+            <span className="@min-[52rem]/banner:hidden">{short}</span>
+            <span className="@max-[52rem]/banner:hidden">{text}</span>
           </>
         ) : (
           text
