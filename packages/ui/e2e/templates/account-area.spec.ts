@@ -69,13 +69,18 @@ async function typeCode(page: Page, code: string) {
   await page.keyboard.type(code);
 }
 
-/** Its end comes without a word to this page, as when somebody signs out all others from another device. */
+/**
+ * Its end comes without a word to this page, as when somebody signs out all others from another device. The lock is
+ * the one of the sample: whatever the page is still asking for would write the old state over it.
+ */
 async function endAllVisits(page: Page) {
-  await page.evaluate(() => {
-    const data = JSON.parse(localStorage.getItem("sample-database") ?? "");
-    for (const visit of data.visits) visit.endsAt = 0;
-    localStorage.setItem("sample-database", JSON.stringify(data));
-  });
+  await page.evaluate(() =>
+    navigator.locks.request("sample-database", () => {
+      const data = JSON.parse(localStorage.getItem("sample-database") ?? "");
+      for (const visit of data.visits) visit.endsAt = 0;
+      localStorage.setItem("sample-database", JSON.stringify(data));
+    }),
+  );
 }
 
 /** Everything that a browser keeps of a page after somebody has left it. */
@@ -253,12 +258,16 @@ test.describe("getting in", () => {
   test("says who is signed in already, and lets them go on", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
     await open(page, "/sign-in", "owner");
-    await page.evaluate(() => {
-      const data = JSON.parse(localStorage.getItem("sample-database") ?? "");
-      for (const { profile } of data.people)
-        profile.name = "Friederike Schwalbensteig-Oberländerhausen";
-      localStorage.setItem("sample-database", JSON.stringify(data));
-    });
+    // The sample is there once its words are gone from the address.
+    await isAt(page, "/sign-in");
+    await page.evaluate(() =>
+      navigator.locks.request("sample-database", () => {
+        const data = JSON.parse(localStorage.getItem("sample-database") ?? "");
+        for (const { profile } of data.people)
+          profile.name = "Friederike Schwalbensteig-Oberländerhausen";
+        localStorage.setItem("sample-database", JSON.stringify(data));
+      }),
+    );
     await page.reload();
     const link = page.getByRole("link", { name: "Go on" });
     // A long name may not push the link out of sight.
@@ -788,11 +797,14 @@ test.describe("money", () => {
       /From \d+ \w+ \d{4} you have Terrace for 10 people, paid by the year\./,
     );
     await open(page, "/settings/billing", "owner");
-    await page.evaluate(() => {
-      const data = JSON.parse(localStorage.getItem("sample-database") ?? "");
-      for (const { plan } of data.places) if (plan.status === "active") plan.credit = 800;
-      localStorage.setItem("sample-database", JSON.stringify(data));
-    });
+    await isAt(page, "/settings/billing");
+    await page.evaluate(() =>
+      navigator.locks.request("sample-database", () => {
+        const data = JSON.parse(localStorage.getItem("sample-database") ?? "");
+        for (const { plan } of data.places) if (plan.status === "active") plan.credit = 800;
+        localStorage.setItem("sample-database", JSON.stringify(data));
+      }),
+    );
     await page.reload();
     await expect(page.locator("main")).toContainText("£22.00");
     await expect(page.locator("main")).toContainText("£8.00 is left over from before");
