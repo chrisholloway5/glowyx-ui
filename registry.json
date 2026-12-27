@@ -27698,18 +27698,6 @@
       ]
     },
     {
-      "name": "recipients-field-rest",
-      "type": "registry:lib",
-      "title": "Recipients Field Rest",
-      "description": "Takes the text that is left in a box of the Recipients Field, at the right moment.",
-      "files": [
-        {
-          "path": "packages/ui/src/lib/recipients-field-rest.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
       "name": "recipients-field-suggestions",
       "type": "registry:lib",
       "title": "Recipients Field Suggestions",
@@ -29350,6 +29338,18 @@
         {
           "path": "packages/ui/src/hooks/use-heatmap-place.ts",
           "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-left-text",
+      "type": "registry:lib",
+      "title": "Use Left Text",
+      "description": "Takes the text that is left in the box of a field with chips or tags, at the right moment.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/use-left-text.ts",
+          "type": "registry:lib"
         }
       ]
     },

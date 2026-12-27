@@ -13565,6 +13565,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-left-text",
     "lib/use-store",
   ],
   invoice: [
@@ -19572,6 +19573,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-left-text",
     "lib/use-store",
   ],
   "question-flow": [
@@ -20228,13 +20230,13 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/popup-styles",
     "lib/recipients-field-chips",
     "lib/recipients-field-line",
-    "lib/recipients-field-rest",
     "lib/recipients-field-suggestions",
     "lib/recipients-field-text",
     "lib/script-address",
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-left-text",
   ],
   "record-page": [
     "components/charts/bar-chart",
@@ -26692,6 +26694,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-left-text",
     "lib/use-store",
   ],
   "task-list": [

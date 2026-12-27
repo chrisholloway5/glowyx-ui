@@ -1556,7 +1556,6 @@ import reasoningItem from "../content/items/reasoning.ts";
 import recipientsFieldItem from "../content/items/recipients-field.ts";
 import recipientsFieldChipsItem from "../content/items/recipients-field-chips.ts";
 import recipientsFieldLineItem from "../content/items/recipients-field-line.ts";
-import recipientsFieldRestItem from "../content/items/recipients-field-rest.ts";
 import recipientsFieldSuggestionsItem from "../content/items/recipients-field-suggestions.ts";
 import recipientsFieldTextItem from "../content/items/recipients-field-text.ts";
 import recordPageItem from "../content/items/record-page.ts";
@@ -2007,6 +2006,7 @@ import useJourneyMapPaperItem from "../content/items/use-journey-map-paper.ts";
 import useKeyboardInsetItem from "../content/items/use-keyboard-inset.ts";
 import useLayoutMotionItem from "../content/items/use-layout-motion.ts";
 import useLeaveGuardItem from "../content/items/use-leave-guard.ts";
+import useLeftTextItem from "../content/items/use-left-text.ts";
 import useListKeysItem from "../content/items/use-list-keys.ts";
 import useListPlaceItem from "../content/items/use-list-place.ts";
 import useLoaderItem from "../content/items/use-loader.ts";
@@ -4097,7 +4097,6 @@ export const items = listOf(
   readSpamTrapItem,
   recipientsFieldChipsItem,
   recipientsFieldLineItem,
-  recipientsFieldRestItem,
   recipientsFieldSuggestionsItem,
   recipientsFieldTextItem,
   recordStepsItem,
@@ -4235,6 +4234,7 @@ export const items = listOf(
   unwrapElementItem,
   useActivePlaceItem,
   useHeatmapPlaceItem,
+  useLeftTextItem,
   useSortableTreeDragItem,
   useStoreItem,
   useAfterPressItem,
