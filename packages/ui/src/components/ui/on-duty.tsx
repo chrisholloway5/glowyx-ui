@@ -2,12 +2,15 @@
 
 import { cn } from "cn";
 import { PhoneIcon, SendIcon, TriangleAlertIcon } from "lucide-react";
-import { forwardRef, useEffect, useRef, useState } from "react";
+import { type FocusEvent, forwardRef, useEffect, useRef, useState } from "react";
 import { useDateSettings } from "../../hooks/use-date-settings.js";
+import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useNow } from "../../hooks/use-now.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { initialsOf } from "../../lib/avatar-initials.js";
+import { phoneHref } from "../../lib/place-facts.js";
+import { timeWithDay } from "../../lib/time-with-day.js";
 import { Avatar, AvatarFallback, AvatarImage } from "./avatar.js";
 import { Button } from "./button.js";
 import { ConfirmDialog } from "./confirm.js";
@@ -17,6 +20,7 @@ export interface DutyPerson {
   name: string;
   src?: string | undefined;
   role?: string | undefined;
+  /** As it is written: "+44 (0)20 7946 0000 ext. 12". Without a number in it there is no link. */
   phone?: string | undefined;
   /** Where to write to them. */
   href?: string | undefined;
@@ -39,8 +43,14 @@ export interface OnDutyLabels {
   you: (until: string | null, next: string | null) => string;
   /** Default "Nobody until 22:00". */
   nobody: (until: string | null) => string;
+  /** Who comes next, "nobody" for `null`, and when, if it isn't at once. Default "Ben from 23:00". */
+  next: (name: string | null, from: string | null) => string;
   /** At the change, before new data. Default "Ben should be on duty since 22:00". */
   due: (name: string, since: string) => string;
+  /** When that is the reader. Default "You should be on duty since 22:00". */
+  youDue: (since: string) => string;
+  /** After the end, when nobody is known to follow. Default "Ana Silva was on duty until 22:00". */
+  was: (name: string, until: string) => string;
   /** Within the last hour. Default "Changes in 20 min". */
   soon: (minutes: string) => string;
   /** Default "Stands in for Ana". */
@@ -93,7 +103,10 @@ const defaults: OnDutyLabels = {
   onDuty: (name, until, next) => `On duty: ${name}${tail(until, next)}`,
   you: (until, next) => `You are on duty${tail(until, next)}`,
   nobody: (until) => (until ? `Nobody until ${until}` : "Nobody is on duty"),
+  next: (name, from) => `${name ?? "nobody"}${from ? ` from ${from}` : ""}`,
   due: (name, since) => `${name} should be on duty since ${since}`,
+  youDue: (since) => `You should be on duty since ${since}`,
+  was: (name, until) => `${name} was on duty until ${until}`,
   soon: (minutes) => `Changes in ${minutes} min`,
   standsInFor: (name) => `Stands in for ${name}`,
   both: (there, here) => `${there} (${here} your time)`,
@@ -104,6 +117,16 @@ const defaults: OnDutyLabels = {
   stale: (minutes) => `No news for ${minutes} min`,
 };
 
+/** No link for what isn't a number: a wrong one would call a stranger. */
+function callHref(phone: string | undefined) {
+  try {
+    return phoneHref(phone);
+  } catch {
+    return undefined;
+  }
+}
+
+const HOUR = 3_600_000;
 const sizes = { sm: "gap-2 text-sm", md: "gap-3 text-sm", lg: "gap-4 text-base" };
 const link = "inline-flex min-h-6 items-center gap-1.5 underline underline-offset-4";
 
@@ -129,52 +152,61 @@ export const OnDuty = forwardRef<HTMLElement, OnDutyProps>(function OnDuty(
   const say = { ...defaults, ...labels };
   const { locale, timeZone } = useDateSettings({ locale: givenLocale, timeZone: givenZone });
   const clock = useNow({ every: "minute", now });
-  // Standing in can take the button away, and the dialog then has nowhere to give the focus back.
   const root = useRef<HTMLElement>(null);
   const merged = useMergedRefs(root, ref);
-  const asked = useRef(false);
-  useEffect(() => {
-    const element = root.current;
-    if (!asked.current || !element || element.querySelector("[data-stand-in]")) return;
-    const { activeElement, body } = element.ownerDocument;
-    if (activeElement !== body) return;
-    asked.current = false;
-    element.focus();
-  });
   // The reader's zone is only known in the browser.
   const [here, setHere] = useState<string | null>(null);
   useEffect(() => setHere(new Intl.DateTimeFormat().resolvedOptions().timeZone), []);
 
-  const time = (value: string | number | Date | undefined) => {
-    if (value === undefined) return null;
+  const time = (value: string | number | Date) => {
     const in_ = (zone: string | undefined) =>
-      new Intl.DateTimeFormat(locale, {
-        hour: "numeric",
-        minute: "2-digit",
-        timeZone: zone,
-      }).format(new Date(value));
+      timeWithDay(value, { now: clock, locale, timeZone: zone });
     const there = in_(timeZone);
     const own = timeZone && here ? in_(here) : there;
     return own === there ? there : say.both(there, own);
   };
 
-  const change = duty.next?.from ?? duty.until;
-  const left = clock === null || change === undefined ? null : new Date(change).getTime() - clock;
-  const due = left !== null && left <= 0 && duty.next?.person != null;
-  const person = duty.now;
+  const { next } = duty;
+  const passed = (value: string | number | Date | undefined) =>
+    value !== undefined && clock !== null && new Date(value).getTime() <= clock;
+  // Who is on duty now, as far as the plan says. What really is, only new data can tell.
+  const end = duty.now ? (duty.until ?? next?.from) : (next?.from ?? duty.until);
+  const isOver = passed(end);
+  const due = isOver && passed(next?.from) ? (next?.person ?? null) : null;
+  const isGap = isOver && next !== undefined && !passed(next.from);
+  const person = due ?? (isGap ? null : duty.now);
   const you = person !== null && person.id === self;
-  const next = duty.next?.person?.name ?? null;
+
+  const until = end === undefined || isOver ? null : time(end);
+  const later = next && new Date(next.from).getTime() > new Date(end ?? next.from).getTime();
+  const then = next ? say.next(next.person?.name ?? null, later ? time(next.from) : null) : null;
   const sentence = due
-    ? say.due(duty.next?.person?.name ?? "", time(duty.next?.from) ?? "")
+    ? (you ? say.youDue : (since: string) => say.due(due.name, since))(time(next?.from ?? 0))
     : !person
-      ? say.nobody(time(duty.next?.from ?? duty.until))
-      : you
-        ? say.you(time(duty.until), next)
-        : say.onDuty(person.name, time(duty.until), next);
+      ? say.nobody(isGap ? time(next.from) : until)
+      : isOver && end !== undefined
+        ? say.was(person.name, time(end))
+        : you
+          ? say.you(until, then)
+          : say.onDuty(person.name, until, then);
+  const left = end === undefined || clock === null ? 0 : new Date(end).getTime() - clock;
   const old = clock !== null && updatedAt !== undefined ? clock - new Date(updatedAt).getTime() : 0;
   const count = new Intl.NumberFormat(locale);
   const stale = old > staleAfter;
-  const bad = !person || due;
+  const bad = !person || isOver;
+  const phone = callHref(person?.phone);
+
+  useFocusHandover(root, `${person?.id} ${you} ${phone}`, () => root.current);
+  // The question before standing in stands elsewhere on the page. What it is confirmed for can take
+  // the button away, and then it has nowhere to give the focus back.
+  const asked = useRef(false);
+  useEffect(() => {
+    const element = root.current;
+    if (!asked.current || !element || element.querySelector("[data-stand-in]")) return;
+    asked.current = false;
+    const { activeElement, body } = element.ownerDocument;
+    if (activeElement === body) element.focus();
+  });
 
   return usePart(
     "div",
@@ -186,7 +218,6 @@ export const OnDuty = forwardRef<HTMLElement, OnDutyProps>(function OnDuty(
       className,
     ),
     {
-      tabIndex: -1,
       ...props,
       children: (
         <>
@@ -195,7 +226,7 @@ export const OnDuty = forwardRef<HTMLElement, OnDutyProps>(function OnDuty(
           </div>
           <div
             data-slot="on-duty-main"
-            className={cn("flex min-w-0 items-center gap-3", stale && "opacity-60")}
+            className={cn("flex min-w-0 items-center gap-3", stale && "text-muted-foreground")}
           >
             {person ? (
               <Avatar size={size === "lg" ? "lg" : "md"}>
@@ -225,7 +256,7 @@ export const OnDuty = forwardRef<HTMLElement, OnDutyProps>(function OnDuty(
               {person?.standsInFor && (
                 <span data-slot="on-duty-stands-in">{say.standsInFor(person.standsInFor)}</span>
               )}
-              {left !== null && left > 0 && left <= 3_600_000 && (
+              {left > 0 && left <= HOUR && (
                 <span data-slot="on-duty-soon" className="font-medium" suppressHydrationWarning>
                   {say.soon(count.format(Math.ceil(left / 60_000)))}
                 </span>
@@ -233,25 +264,17 @@ export const OnDuty = forwardRef<HTMLElement, OnDutyProps>(function OnDuty(
             </div>
           </div>
           {stale && (
-            <p
-              data-slot="on-duty-stale"
-              className="m-0 text-muted-foreground"
-              suppressHydrationWarning
-            >
+            <p data-slot="on-duty-stale" className="m-0 font-medium" suppressHydrationWarning>
               {say.stale(count.format(Math.floor(old / 60_000)))}
             </p>
           )}
-          {person && !you && (person.phone || person.href || onStandIn) && (
+          {person && !you && (phone || person.href || onStandIn) && (
             <div
               data-slot="on-duty-actions"
               className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2"
             >
-              {person.phone && (
-                <a
-                  data-slot="on-duty-call"
-                  className={link}
-                  href={`tel:${person.phone.replace(/[^\d+*#]/g, "")}`}
-                >
+              {phone && (
+                <a data-slot="on-duty-call" className={link} href={phone}>
                   <PhoneIcon
                     data-slot="on-duty-icon"
                     aria-hidden="true"
@@ -274,8 +297,8 @@ export const OnDuty = forwardRef<HTMLElement, OnDutyProps>(function OnDuty(
                 <ConfirmDialog
                   title={say.standInTitle(person.name)}
                   action={say.standIn(person.name)}
-                  onOpenChange={() => {
-                    asked.current = true;
+                  onOpenChange={(open) => {
+                    if (open) asked.current = true;
                   }}
                   onConfirm={onStandIn}
                 >
@@ -296,6 +319,11 @@ export const OnDuty = forwardRef<HTMLElement, OnDutyProps>(function OnDuty(
     },
     merged,
     {
+      tabIndex: -1,
+      // Back from the question, or gone on to something else.
+      onFocus: ({ currentTarget, target }: FocusEvent) => {
+        if (currentTarget.contains(target)) asked.current = false;
+      },
       "data-size": size,
       "data-variant": variant,
       "data-state": bad ? "nobody" : you ? "you" : "on",

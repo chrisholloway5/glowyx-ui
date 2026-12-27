@@ -1,7 +1,7 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, useState } from "react";
-import { hydrateRoot } from "react-dom/client";
+import { hydrateRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -27,7 +27,11 @@ const sentence = () => document.querySelector("[data-slot=on-duty-sentence]")?.t
 
 function Taken() {
   const [self, setSelf] = useState("x");
-  return view({ self, onStandIn: () => setSelf("a") });
+  return view({
+    duty: { label: "Night desk", now: ana },
+    self,
+    onStandIn: () => setSelf("a"),
+  });
 }
 
 describe("OnDuty", () => {
@@ -112,8 +116,11 @@ describe("OnDuty", () => {
     }
     vi.spyOn(Intl, "DateTimeFormat").mockImplementation(German);
     const onRecoverableError = vi.fn();
+    let root: Root | undefined;
+    // Else its clock would go on in the tests after this one.
+    onTestFinished(() => act(() => root?.unmount()));
     await act(async () => {
-      hydrateRoot(container, <OnDuty duty={duty} now="2026-05-04T12:00:00Z" />, {
+      root = hydrateRoot(container, <OnDuty duty={duty} now="2026-05-04T12:00:00Z" />, {
         onRecoverableError,
       });
     });
@@ -143,6 +150,79 @@ describe("OnDuty", () => {
 
   it("takes no focus that it was not asked to keep", () => {
     render(view({ self: "a", onStandIn: () => {} }));
+    expect(document.body).toHaveFocus();
+  });
+
+  const until = "2026-05-04T22:00:00Z";
+  const ben = { id: "b", name: "Ben", phone: "+351 21 000 0000" };
+  const isAt = (time: string) => void vi.setSystemTime(new Date(time));
+
+  it("says a gap before it comes and while it lasts, and calls whoever should be there", async () => {
+    isAt("2026-05-04T21:50:00Z");
+    render(view({ duty: { ...duty, until, next: { person: ben, from: "2026-05-04T23:00:00Z" } } }));
+    expect(sentence()).toMatch(/until \d\d:00, then Ben from \d?\d:00$/);
+    await passTime(20 * 60_000, 60_000);
+    expect(sentence()).toMatch(/^Nobody until \d?\d:00$/);
+    expect(screen.queryByRole("link")).toBeNull();
+    await passTime(60 * 60_000, 60_000);
+    expect(sentence()).toMatch(/^Ben should be on duty since \d?\d:00$/);
+    expect(screen.getByRole("link", { name: "Call Ben" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Call Ana Silva" })).toBeNull();
+  });
+
+  it("claims nobody whose time is over", async () => {
+    isAt("2026-05-04T22:10:00Z");
+    const { rerender } = render(view({ duty: { ...duty, until, next: undefined } }));
+    await act(async () => {});
+    expect(sentence()).toMatch(/^Ana Silva was on duty until \d\d:00$/);
+    rerender(view({ duty: { ...duty, until, next: { person: null, from: until } } }));
+    expect(sentence()).toMatch(/^Ana Silva was on duty until \d\d:00$/);
+    rerender(view({ self: "b" }));
+    expect(sentence()).toMatch(/^You should be on duty since \d\d:00$/);
+    expect(screen.queryByRole("link")).toBeNull();
+    rerender(view({ duty: { label: "Night desk", now: null, until } }));
+    expect(sentence()).toBe("Nobody is on duty");
+  });
+
+  it("says that nobody follows", () => {
+    render(view({ duty: { ...duty, next: { person: null, from: until } } }));
+    expect(sentence()).toMatch(/, then nobody$/);
+  });
+
+  it("names the day where the hour alone would be another one", async () => {
+    const { rerender } = render(view({ duty: { ...duty, until: "2026-05-07T12:00:00Z" } }));
+    await act(async () => {});
+    expect(sentence()).toContain("until Thu");
+    rerender(view({ duty: { ...duty, until: "2026-05-14T12:00:00Z" } }));
+    expect(sentence()).toContain("until 14 May");
+  });
+
+  it("calls a number as people write it, and nothing that isn't one", () => {
+    const now = { ...ana, phone: "+44 (0)20 7946 0000 ext. 12" };
+    const { rerender } = render(view({ duty: { ...duty, now } }));
+    expect(screen.getByRole("link")).toHaveAttribute("href", "tel:+442079460000;ext=12");
+    rerender(view({ duty: { ...duty, now: { ...ana, phone: "Ask at the desk" } } }));
+    expect(screen.queryByRole("link")).toBeNull();
+  });
+
+  it("keeps the focus when somebody without a telephone takes over", () => {
+    const { container, rerender } = render(view({}));
+    act(() => screen.getByRole("link", { name: "Call Ana Silva" }).focus());
+    rerender(view({ duty: { ...duty, now: { id: "c", name: "Cem" } } }));
+    expect(container.firstElementChild).toHaveFocus();
+  });
+
+  it("lets go of the focus after a question that was answered with no", async () => {
+    vi.useRealTimers();
+    const user = userEvent.setup();
+    const props = { duty: { label: "Night desk", now: ana }, onStandIn: () => {} };
+    const { rerender } = render(view(props));
+    const button = screen.getByRole("button", { name: /^Stand in for/ });
+    await user.click(button);
+    await user.click(await screen.findByRole("button", { name: "Cancel" }));
+    await waitFor(() => expect(button).toHaveFocus());
+    await act(async () => button.blur());
+    rerender(view({ ...props, self: "a" }));
     expect(document.body).toHaveFocus();
   });
 });

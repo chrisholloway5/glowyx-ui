@@ -58,6 +58,21 @@ const rows1: PropDocs<OnDutyLabels> = {
     default: "Nobody until 22:00",
     description: "When nobody is.",
   },
+  next: {
+    type: "(name, from) => string",
+    default: "Ben, Ben from 23:00, nobody",
+    description: "Who follows in that sentence: null for nobody, with a time only after a gap.",
+  },
+  youDue: {
+    type: "(since) => string",
+    default: "You should be on duty since 22:00",
+    description: "After the change, when the next one is the reader.",
+  },
+  was: {
+    type: "(name, until) => string",
+    default: "Ana Silva was on duty until 22:00",
+    description: "After the end, when nobody is known to follow.",
+  },
   due: {
     type: "(name, since) => string",
     default: "Ben should be on duty since 22:00",
@@ -113,7 +128,7 @@ export default {
     {
       id: "times",
       title: "Changes of shift",
-      text: "When the time of a change has passed, it says that the next person should be on duty. It does not say that they are: send the new data for that.",
+      text: "When the time of a change has passed, it says that the next person should be on duty. It does not say that they are: send the new data for that. The links then call the next person. Between an end and a later beginning it says until when nobody is on duty, and without a next person that the last one was.",
     },
   ],
   props: [
