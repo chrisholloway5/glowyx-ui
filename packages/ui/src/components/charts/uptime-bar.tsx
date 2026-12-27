@@ -215,16 +215,16 @@ export const UptimeBar = forwardRef<HTMLElement, UptimeBarProps>(function Uptime
     const n = bars.filter((item) => item.status === status).length;
     return n ? [`${count.format(n)} ${states[status]}`] : [];
   });
+  const startOf = (most: number) => {
+    const n = Math.min(most, bars.length);
+    return labels.start(n, count.format(n));
+  };
   const starts = startLabels ?? {
     sm: startOf(visible.sm),
     md: startOf(visible.md),
     lg: startOf(visible.lg),
   };
   const place = useHeatmapPlace(plotRef, `${slot}-active`, cursor.active);
-  const startOf = (most: number) => {
-    const n = Math.min(most, bars.length);
-    return labels.start(n, count.format(n));
-  };
 
   return (
     <ChartFigure
@@ -236,13 +236,13 @@ export const UptimeBar = forwardRef<HTMLElement, UptimeBarProps>(function Uptime
       empty={bars.length === 0}
       summaryText={labels.summary(
         bars.length,
+        count.format(bars.length),
         new Intl.ListFormat(locale, { type: "unit" }).format(found),
       )}
       table={{
         head: [indexLabel ?? labels.time, labels.status, labels.value, labels.note],
         rows: bars.map((item) => ({
           header: item.label,
-        count.format(bars.length),
           cells: [states[item.status], amount(item.value) ?? "", item.note ?? ""],
         })),
       }}
@@ -276,16 +276,16 @@ export const UptimeBar = forwardRef<HTMLElement, UptimeBarProps>(function Uptime
                       className="absolute inset-0 bg-foreground/15 ring-1 ring-foreground"
                     />
                   ) : null}
-                  ) : (
-                    shapes[item.status].map((shape) => (
-                      <span
-                        key={shape}
-                        data-slot={`${slot}-part`}
                   {item.status === "none" ? (
                     <span
                       data-slot={`${slot}-part`}
                       className="absolute inset-0 rounded-xs border border-muted-foreground/60 forced-colors:border-[CanvasText]"
                     />
+                  ) : (
+                    shapes[item.status].map((shape) => (
+                      <span
+                        key={shape}
+                        data-slot={`${slot}-part`}
                         className={cn(fill, shape, colours[variant][item.status as "up"])}
                       />
                     ))
@@ -302,46 +302,49 @@ export const UptimeBar = forwardRef<HTMLElement, UptimeBarProps>(function Uptime
               rows={[
                 { label: labels.status, value: states[active.status], note: amount(active.value) },
               ]}
+              note={active.note}
             />
           ) : null}
         </ChartFigurePlot>
       </div>
       <div
         data-slot={`${slot}-ends`}
-              note={active.note}
-        className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-3 text-muted-foreground"
+        className="flex min-w-0 flex-wrap items-baseline gap-x-3 text-muted-foreground"
       >
         <span
           data-slot={`${slot}-start`}
-          className="min-w-0 wrap-anywhere"
+          className="min-w-0 flex-1 wrap-anywhere"
           suppressHydrationWarning
         >
-          <span data-slot={`${slot}-start-sm`} className="@md:hidden">
+          {/* Each in a bdi, or a page from the right begins with "days ago" and ends with the number. */}
+          <bdi data-slot={`${slot}-start-sm`} className="@md:hidden">
             {starts.sm}
-          </span>
-          <span data-slot={`${slot}-start-md`} className="@max-md:hidden @2xl:hidden">
+          </bdi>
+          <bdi data-slot={`${slot}-start-md`} className="@max-md:hidden @2xl:hidden">
             {starts.md}
-          </span>
-          <span data-slot={`${slot}-start-lg`} className="@max-2xl:hidden">
+          </bdi>
+          <bdi data-slot={`${slot}-start-lg`} className="@max-2xl:hidden">
             {starts.lg}
-          </span>
+          </bdi>
         </span>
         {uptimeText ? (
           <bdi
             data-slot={`${slot}-uptime`}
-            className="min-w-0 wrap-anywhere font-medium text-foreground"
+            // In a narrow strip a line of its own, so that the two ends keep their sides.
+            className="min-w-0 wrap-anywhere text-center font-medium text-foreground @max-md:order-last @max-md:basis-full"
           >
             {uptimeText}
           </bdi>
         ) : null}
-        <span data-slot={`${slot}-end-label`} className="min-w-0 wrap-anywhere">
-          {endLabel}
+        <span data-slot={`${slot}-end-label`} className="min-w-0 flex-1 wrap-anywhere text-end">
+          <bdi>{endLabel}</bdi>
         </span>
       </div>
       {canPick ? (
         <MarkAction
           slot={`${slot}-action`}
-          text={last ? textOf(last) : labels.hint}
+          // Set apart, or a page from the right mixes the time with the length.
+          text={last ? `\u2068${textOf(last)}\u2069` : labels.hint}
           actionLabel={
             last ? (last.id === picked ? labels.deselect : labels.select)(last.label) : undefined
           }
