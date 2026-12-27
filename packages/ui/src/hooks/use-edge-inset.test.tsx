@@ -1,5 +1,5 @@
-import { act, render, screen } from "@testing-library/react";
-import { type CSSProperties, StrictMode, useRef } from "react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { type CSSProperties, type ReactNode, StrictMode, useRef } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -12,11 +12,16 @@ interface BarProps extends UseEdgeInsetOptions {
   height?: number;
   edge?: Edge;
   style?: CSSProperties;
+  children?: ReactNode;
 }
 
-function Bar({ name, height = 40, edge = "bottom", style, ...options }: BarProps) {
+function Bar({ name, height = 40, edge = "bottom", style, children, ...options }: BarProps) {
   const ref = useEdgeInset(edge, options);
-  return <div ref={ref} data-testid={name} data-height={height} style={style} />;
+  return (
+    <div ref={ref} data-testid={name} data-height={height} style={style}>
+      {children}
+    </div>
+  );
 }
 
 function Pane() {
@@ -150,5 +155,78 @@ describe("useEdgeInset", () => {
     expect(error).not.toHaveBeenCalled();
     act(() => root.unmount());
     box.remove();
+  });
+
+  describe("while somebody types in a bar", () => {
+    const padding = (edge: Edge = "top") => html.style.getPropertyValue(`scroll-padding-${edge}`);
+    const full = "calc(0px + var(--glowyx-inset-top, 0px) + 0.75rem)";
+    const frames = () =>
+      act(async () => {
+        for (let i = 0; i < 3; i += 1) await new Promise(requestAnimationFrame);
+      });
+    const page = (
+      <>
+        <Bar name="head" edge="top">
+          <input aria-label="Search" />
+          <textarea aria-label="Lines" />
+          <button type="button">Menu</button>
+        </Bar>
+        <Bar name="foot" />
+        <input aria-label="Name" />
+      </>
+    );
+
+    it("keeps no room for the bars at that edge, until the letter is there", async () => {
+      render(page);
+      fireEvent.keyDown(screen.getByLabelText("Search"), { key: "a" });
+      expect(padding()).toBe("0px");
+      expect(padding("bottom")).toContain("--glowyx-inset-bottom");
+      expect(inset("top")).toBe("40px");
+      await frames();
+      expect(padding()).toBe(full);
+      // Pasted, say.
+      fireEvent(screen.getByLabelText("Search"), new InputEvent("beforeinput", { bubbles: true }));
+      expect(padding()).toBe("0px");
+      await frames();
+      expect(padding()).toBe(full);
+    });
+
+    it("has the room back at once when Enter or the focus leads elsewhere", () => {
+      render(page);
+      const search = screen.getByLabelText("Search");
+      for (const leave of [
+        () => fireEvent.keyDown(search, { key: "Enter" }),
+        () => fireEvent.keyDown(search, { key: "Tab" }),
+        () => fireEvent.focusOut(search),
+      ]) {
+        fireEvent.keyDown(search, { key: "a" });
+        expect(padding()).toBe("0px");
+        leave();
+        expect(padding()).toBe(full);
+      }
+      // There it writes a new line.
+      fireEvent.keyDown(screen.getByLabelText("Lines"), { key: "Enter" });
+      expect(padding()).toBe("0px");
+    });
+
+    it("changes nothing for a button in the bar, or a field in the page", () => {
+      render(page);
+      fireEvent.keyDown(screen.getByRole("button"), { key: " " });
+      fireEvent.keyDown(screen.getByLabelText("Name"), { key: "a" });
+      expect(padding()).toBe(full);
+    });
+
+    it("stays so when the bar grows with the text, and leaves nothing behind when it goes", async () => {
+      const { unmount } = render(page);
+      fireEvent.keyDown(screen.getByLabelText("Lines"), { key: "a" });
+      triggerResize(screen.getByTestId("head"), 320, 60);
+      expect(inset("top")).toBe("60px");
+      expect(padding()).toBe("0px");
+      await frames();
+      expect(padding()).toBe(full);
+      fireEvent.keyDown(screen.getByLabelText("Lines"), { key: "a" });
+      unmount();
+      expect(html.style).toHaveLength(0);
+    });
   });
 });

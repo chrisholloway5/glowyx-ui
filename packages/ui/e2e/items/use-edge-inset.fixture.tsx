@@ -5,9 +5,11 @@ import {
   AppShellFooter,
   AppShellHeader,
   AppShellMain,
+  Banner,
   BottomNav,
   BottomNavItem,
   FloatingButton,
+  FloatingCard,
   FormActions,
   Navbar,
   Prose,
@@ -15,6 +17,7 @@ import {
   SelectionBar,
   SelectionBarCount,
   StickyBar,
+  StickyBuyBar,
   TableOfContents,
   Toaster,
   toast,
@@ -28,6 +31,7 @@ import {
   AppScreenHeader,
 } from "../../src/components/ui/app-screen.js";
 import { HoldNotice } from "../../src/components/ui/hold-notice.js";
+import { SitePage, SitePageMain } from "../../src/components/ui/site-page.js";
 
 const bar = (edge: "top" | "bottom"): CSSProperties => ({
   position: "fixed",
@@ -312,4 +316,160 @@ export const OwnBar = () => (
     </section>
     {places}
   </div>
+);
+
+const field = <input aria-label="Field" size={8} />;
+/** Each way to write text. */
+const fields = (
+  <>
+    {field}
+    <textarea aria-label="Lines" rows={1} cols={8} />
+    {/* biome-ignore lint/a11y/useSemanticElements: editable text is what this is about. */}
+    <span
+      role="textbox"
+      tabIndex={0}
+      aria-label="Note"
+      contentEditable
+      suppressContentEditableWarning
+      style={{ display: "inline-block", minWidth: 60 }}
+    />
+  </>
+);
+
+/** Bars with fields in them, over a page that is longer than the window. */
+export const TypeInNavbar = () => (
+  <>
+    <Navbar>{fields}</Navbar>
+    {lines}
+  </>
+);
+export const TypeInFloating = () => (
+  <>
+    <Navbar variant="floating" hideOnScroll>
+      {field}
+    </Navbar>
+    {lines}
+  </>
+);
+export const TypeInBars = () => (
+  <>
+    <Navbar>{field}</Navbar>
+    <StickyBar>{fields}</StickyBar>
+    <input aria-label="In the page" style={{ display: "block", marginBlock: 1100 }} />
+    {lines}
+    <StickyBar edge="bottom">{fields}</StickyBar>
+  </>
+);
+export const TypeInShell = () => (
+  <AppShell>
+    <AppShellHeader>{field}</AppShellHeader>
+    <AppShellBody>
+      <AppShellMain>{lines}</AppShellMain>
+    </AppShellBody>
+    <AppShellFooter sticky>{field}</AppShellFooter>
+  </AppShell>
+);
+export const TypeInBanner = () => (
+  <>
+    <Banner position="sticky">{field}</Banner>
+    {lines}
+  </>
+);
+export const TypeInSave = () => (
+  <>
+    {lines}
+    <SaveBar dirty strategy="fixed" guard={false} onSave={() => {}}>
+      {field}
+    </SaveBar>
+  </>
+);
+export const TypeInSelection = () => (
+  <>
+    {lines}
+    <SelectionBar count={2} strategy="fixed" onClear={() => {}} locale="en">
+      {field}
+    </SelectionBar>
+  </>
+);
+export const TypeInCard = () => (
+  <>
+    {lines}
+    <FloatingCard open aria-label="Question">
+      {field}
+    </FloatingCard>
+  </>
+);
+export const TypeInBuyBar = () => (
+  <>
+    {lines}
+    <StickyBuyBar
+      open
+      from="always"
+      product={{ name: "Desk lamp", price: "€129.00" }}
+      action={field}
+    />
+  </>
+);
+export const TypeInFixed = () => (
+  <>
+    <Bar name="Head" edge="top">
+      {fields}
+    </Bar>
+    {lines}
+    <Bar name="Foot" edge="bottom">
+      {fields}
+    </Bar>
+  </>
+);
+/** A bar of the app's own that stays in the flow of the page. */
+function Sticky({ edge, children }: { edge: "top" | "bottom"; children: ReactNode }) {
+  const ref = useEdgeInset(edge);
+  return (
+    <div ref={ref} style={{ ...bar(edge), position: "sticky", paddingBlock: 8 }}>
+      {children}
+    </div>
+  );
+}
+export const TypeInSticky = () => (
+  <>
+    <Sticky edge="top">{fields}</Sticky>
+    {lines}
+    <Sticky edge="bottom">{fields}</Sticky>
+  </>
+);
+/** A frame whose own rules say `!important`. */
+export const TypeInSitePage = () => (
+  <SitePage>
+    <Sticky edge="top">{fields}</Sticky>
+    <SitePageMain>{lines}</SitePageMain>
+  </SitePage>
+);
+export const TypeInScreen = () => (
+  <AppScreen height={400}>
+    <AppScreenBody aria-label="Chat">
+      <AppScreenHeader>{field}</AppScreenHeader>
+      {lines}
+      <AppScreenFooter>{fields}</AppScreenFooter>
+    </AppScreenBody>
+  </AppScreen>
+);
+/** A search that leads to a place in the page, below two bars of which one goes with its section. */
+export const SearchInBar = () => (
+  <>
+    <Navbar>Harbour</Navbar>
+    <section aria-label="Times" style={{ height: 900 }}>
+      <StickyBar>
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            location.hash = "line-30";
+          }}
+        >
+          {field}
+        </form>
+      </StickyBar>
+    </section>
+    <input aria-label="In the page" style={{ display: "block" }} />
+    {lines}
+  </>
 );

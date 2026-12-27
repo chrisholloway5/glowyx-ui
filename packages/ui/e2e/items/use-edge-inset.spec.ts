@@ -205,3 +205,112 @@ for (const scene of ["Jumps", "ShellJumps", "OwnBar"]) {
     }
   });
 }
+
+/** Goes there at once, and waits until the page has come to rest. */
+async function rest(page: Page, top: number, box = "html") {
+  const place = page.locator(box);
+  await place.evaluate((el, to) => el.scrollTo({ top: to, behavior: "instant" }), top);
+  await expect.poll(() => place.evaluate((el) => Math.round(el.scrollTop))).toBe(top);
+}
+/** As with a mouse: `click` would bring the field into view first, and may move the page for it. */
+async function press(page: Page, field: Locator) {
+  // A bar below another one glides to its place.
+  await expect
+    .poll(async () => {
+      const before = (await box(field)).y;
+      await page.waitForTimeout(60);
+      return (await box(field)).y - before;
+    })
+    .toBe(0);
+  const { x, y, height } = await box(field);
+  await page.mouse.click(x + 12, y + height / 2);
+  await expect(field).toBeFocused();
+}
+
+for (const scene of [
+  "TypeInNavbar",
+  "TypeInFloating",
+  "TypeInBars",
+  "TypeInShell",
+  "TypeInBanner",
+  "TypeInSticky",
+  "TypeInSitePage",
+  "TypeInScreen",
+  // Fixed to the window.
+  "TypeInFixed",
+  "TypeInSave",
+  "TypeInSelection",
+  "TypeInCard",
+  "TypeInBuyBar",
+]) {
+  test(`typing in a bar leaves the page where it is, ${scene}`, { tag: "@engines" }, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 900, height: 640 });
+    await open(page, scene);
+    const scroller = scene === "TypeInScreen" ? "[data-slot=app-screen-body]" : "html";
+    const place = page.locator(scroller);
+    const at = () => place.evaluate((el) => Math.round(el.scrollTop));
+    const padding = () => place.evaluate((el) => getComputedStyle(el).scrollPadding);
+    // From further down, or a bar that hides on the way would be away.
+    await rest(page, 700, scroller);
+    await rest(page, 600, scroller);
+    const before = await padding();
+    const fields = page.getByRole("textbox").and(page.locator(":not([aria-label='In the page'])"));
+    await expect(fields.first()).toBeVisible();
+    for (const field of await fields.all()) {
+      await rest(page, 600, scroller);
+      await press(page, field);
+      for (const key of ["l", "a", "m", "p", "ArrowLeft", "Backspace", "Home", "x"]) {
+        await page.keyboard.press(key);
+        // Until the padding is back, and a frame more: what it moves then would show.
+        await expect.poll(padding).toBe(before);
+        await page.waitForTimeout(50);
+        expect(await at(), `${key} in ${await field.getAttribute("aria-label")}`).toBe(600);
+      }
+      await expect(field).toHaveJSProperty("scrollTop", 0);
+    }
+  });
+}
+
+test("a search in a bar leads to a place below the bar", { tag: "@engines" }, async ({ page }) => {
+  await open(page, "SearchInBar");
+  await rest(page, 300);
+  await press(page, page.getByLabel("Field"));
+  // Enter comes right after the last letter, when the page may still be held.
+  await page.keyboard.type("li");
+  await page.keyboard.press("Enter");
+  const gap = async () =>
+    (await box(page.locator("#line-30"))).y - (await box(page.getByRole("banner"))).bottom;
+  await expect.poll(gap).toBeLessThan(40);
+  expect(await gap()).toBeGreaterThanOrEqual(8);
+});
+
+test("typing brings back a field that isn't in its place", { tag: "@engines" }, async ({
+  page,
+  browserName,
+}) => {
+  await page.setViewportSize({ width: 900, height: 640 });
+  await open(page, "SearchInBar");
+  const head = page.getByRole("banner");
+  /** How far a field is below the bar at the top. */
+  const gap = async (field: Locator) => (await box(field)).y - (await box(head)).bottom;
+  // Firefox brings a cursor into view and no further, whatever the page's scroll-padding says.
+  const least = browserName === "firefox" ? -61 : -1;
+  // In a bar that its section has taken along.
+  const field = page.getByLabel("Field");
+  await rest(page, 300);
+  await press(page, field);
+  await rest(page, 1000);
+  expect(await gap(field)).toBeLessThan(-57);
+  await page.keyboard.press("a");
+  await expect.poll(() => gap(field)).toBeGreaterThanOrEqual(least);
+  // In the page itself.
+  const inPage = page.getByLabel("In the page");
+  await rest(page, 600);
+  await press(page, inPage);
+  await rest(page, 1100);
+  expect(await gap(inPage)).toBeLessThan(-57);
+  await page.keyboard.press("a");
+  await expect.poll(() => gap(inPage)).toBeGreaterThanOrEqual(least);
+});
