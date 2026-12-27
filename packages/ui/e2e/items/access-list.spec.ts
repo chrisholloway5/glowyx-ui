@@ -55,3 +55,18 @@ test("takes the focus to the list when the last person goes", async ({ page }) =
   });
   await expect(page.getByRole("list", { name: "Who has access" })).toBeFocused();
 });
+
+test("shows which right somebody has with text of double the size on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 280, height: 900 });
+  await open(page);
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  const select = page.getByRole("combobox", { name: "Right of Ben Okoro" });
+  const words = await select.getByText("Can view").evaluate((element) => {
+    const all = document.createRange();
+    all.selectNodeContents(element);
+    return { seen: element.clientWidth, whole: all.getBoundingClientRect().width };
+  });
+  expect(words.seen).toBeGreaterThanOrEqual(Math.floor(words.whole));
+  const list = page.getByRole("list", { name: "Who has access" });
+  expect(await list.evaluate((all) => all.scrollWidth - all.clientWidth)).toBeLessThanOrEqual(0);
+});

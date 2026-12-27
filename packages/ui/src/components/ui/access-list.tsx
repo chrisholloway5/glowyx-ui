@@ -108,7 +108,7 @@ const Row = memo(function AccessListRow({
           )}
         </AvatarFallback>
       </Avatar>
-      <div data-slot="access-list-who" className="min-w-40 flex-1">
+      <div data-slot="access-list-who" className="min-w-[min(10rem,100%)] flex-1">
         <p data-slot="access-list-line" className="flex flex-wrap items-center gap-x-2">
           <bdi data-slot="access-list-name" className="font-medium">
             {entry.name}
@@ -143,7 +143,7 @@ const Row = memo(function AccessListRow({
       </div>
       <div
         data-slot="access-list-right"
-        className="ms-auto flex min-w-0 items-center justify-end gap-1"
+        className="ms-auto flex min-w-0 flex-wrap items-center justify-end gap-1"
       >
         {isBusy && <Spinner label={words.saving} className="me-1 text-muted-foreground" />}
         {canChange && !inherited ? (
