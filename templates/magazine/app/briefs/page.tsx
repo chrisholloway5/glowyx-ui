@@ -28,6 +28,7 @@ export default function Briefs() {
     <Frame path={pages.briefs.href}>
       <PageHead title={words.title}>{words.text}</PageHead>
       <Container className="grid gap-12 pt-12 pb-20">
+        {days.length === 0 && <p>{words.none}</p>}
         {days.map((day) => (
           <section
             key={day}

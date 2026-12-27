@@ -9,6 +9,11 @@ import { metadataOf } from "@/lib/metadata";
 
 export const metadata = metadataOf(pages.archive);
 
+/** Another paper than this one may have begun later. */
+const gaps = Object.fromEntries(
+  Object.entries(words.gaps).filter(([year]) => Number(year) > paper.since),
+);
+
 export default function Archive() {
   return (
     <Frame path={pages.archive.href}>
@@ -16,7 +21,7 @@ export default function Archive() {
         className="afloat"
         title={pages.archive.title}
         description={words.text}
-        gaps={words.gaps}
+        gaps={gaps}
         pieces={articles().map(({ id, href, title, published, topics }) => ({
           id,
           href,

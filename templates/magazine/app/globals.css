@@ -121,12 +121,21 @@ html {
   }
 }
 
-/* A word that is wider than a phone breaks, and doesn't push the page wider. */
+/* A word that is wider than a phone breaks, and doesn't push the page wider. Only long ones get a hyphen. */
 h1,
 h2,
 h3,
 h4 {
+  hyphenate-limit-chars: 14 6 6;
   overflow-wrap: anywhere;
+}
+@supports (hyphenate-limit-chars: 14) {
+  h1,
+  h2,
+  h3,
+  h4 {
+    hyphens: auto;
+  }
 }
 @layer base {
   h1,
@@ -225,6 +234,12 @@ h4 {
     )
     text;
 }
+/* What stands beside it keeps to the foot of the same row, and must not reach up into the water. */
+@container (min-width: 64rem) {
+  .afloat :has(> h1):not(:last-child) > :last-child {
+    min-height: 8rem;
+  }
+}
 /* What stands above it is in the sky. */
 .afloat :has(~ h1),
 .afloat :has(~ h1) * {
@@ -257,6 +272,11 @@ h4 {
   }
   .name-below {
     color: #37484a;
+  }
+  /* Nor where somebody asks for the grounds as well. */
+  .name::before,
+  .front .piece-below {
+    background: none;
   }
 }
 /* Whoever sets the colours has the name whole. A browser would lay a ground behind it, and over what is near. */

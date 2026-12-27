@@ -37,6 +37,7 @@ export const topic = {
 export const briefs = {
   title: "In brief",
   text: "News of a line or three. What becomes more than that gets a piece of its own.",
+  none: "Nothing yet.",
 };
 
 export const letters = {
