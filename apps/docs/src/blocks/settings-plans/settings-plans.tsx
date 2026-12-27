@@ -345,7 +345,11 @@ function Differences({ plan, plans, current, isOpen, labels }: DifferencesProps)
       <ul className="flex min-w-0 flex-col gap-1">
         {shown.map(({ text, value, included = true }) => (
           <li key={text} className="flex min-w-0 gap-2">
-            <Icon aria-hidden className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+            <Icon
+              aria-hidden
+              // With large text on a phone the words need its room.
+              className="mt-0.5 size-4 shrink-0 text-muted-foreground @max-[12rem]/plan-picker:hidden"
+            />
             <span className="wrap-anywhere min-w-0">
               {included ? labels.feature(text, value) : labels.without(text)}
             </span>
