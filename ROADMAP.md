@@ -47,9 +47,10 @@ A tick means finished and checked. There are no dates: a version comes out when 
 | **CSS variables**: settings for colours, sizes and corners | 1,269 | 0 | 0 | **1,269** | 6,000 or more | 1.3.0 | 21 % `■■□□□□□□□□` |
 | **A Figma kit** for designers | 0 | 0 | +1 | **1** | 1 | 1.1.0 | 0 % `▨▨▨▨▨▨▨▨▨▨` |
 | **Themes**: ready-made looks | 37 | 0 | 0 | **37** | 180 or more | 1.3.0 | 20 % `■■□□□□□□□□` |
-| **Hooks**: small helpers for developers | 173 | 0 | 0 | **173** | 600 or more | 1.3.0 | 28 % `■■□□□□□□□□` |
 
 <!-- /sync:goals -->
+
+**Hooks have no number to reach.** There are [plenty already](https://glowyx-ui.com/docs/hooks/), and a new one comes only when it does a job that many apps have and that the browser or a hook of ours doesn't do already.
 
 On 26 December 2026 every goal was made three times as high as before. The earlier ones, such as 2,000 React components, are now steps on the way:
 
@@ -63,7 +64,6 @@ On 26 December 2026 every goal was made three times as high as before. The earli
 | Fonts | 532 | 800 | 1,150 | 1,500 |
 | CSS variables | 1,269 | 2,500 | 4,200 | 6,000 |
 | Themes | 37 | 40 | 110 | 180 |
-| Hooks | 173 | 250 | 430 | 600 |
 
 <!-- /sync:steps -->
 
@@ -406,7 +406,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 ### 1.1.0: boards, data grids, effects and colour themes
 
-**Goal:** 2,000 or more React components, 18 whole templates, 14,000 or more icons, 800 or more fonts, 2,500 or more CSS variables, 40 or more themes and 250 or more hooks. The 2,000 React components were planned for 1.3.0 before.
+**Goal:** 2,000 or more React components, 18 whole templates, 14,000 or more icons, 800 or more fonts, 2,500 or more CSS variables and 40 or more themes. The 2,000 React components were planned for 1.3.0 before.
 
 - [ ] **Eight more whole templates:** Event, Course, Help Desk, Project Tool, Customer Management, Identity and Access, Staff Portal and System Monitoring.
 - [ ] **About 180 more sections and pages:** front pages for different trades, dashboards for money, sales, people and projects, mail and chat apps, and pages for tickets and bookings.
@@ -418,7 +418,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 - [ ] **About 170 more React components** that still need a name.
 - [ ] **About 7,000 more icons,** 3,000 of them from [the list](docs/roadmap/icons.md).
 - [ ] **About 270 more fonts,** first for scripts that have only a few so far. Only fonts that everybody may use for free in any work.
-- [ ] **More hooks, 250 or more in all,** each for a job that people otherwise solve by hand.
+- [ ] **A few more hooks,** each for a job that people otherwise solve by hand.
 - [ ] **Repairs:** the [faults that we know](#faults-that-we-know).
 
 <!-- sync:plan-1.1.0 -->
@@ -588,7 +588,7 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 
 ### 1.2.0: maps, networks and 4,000 React components
 
-**Goal:** 4,000 or more React components, 24 whole templates, 22,000 or more icons, 1,150 or more fonts, 4,200 or more CSS variables, 110 or more themes and 430 or more hooks.
+**Goal:** 4,000 or more React components, 24 whole templates, 22,000 or more icons, 1,150 or more fonts, 4,200 or more CSS variables and 110 or more themes.
 
 - [ ] **About 8,000 more icons.**
 - [ ] **Six more whole templates:** Purchasing, Warehouse, Insurance Claims, Public Services, Charity and Podcast.
@@ -599,7 +599,7 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 - [ ] **About 25 charts,** among them a network graph, a region map and a word cloud.
 - [ ] **About 60 effects** for text, scrolling and backgrounds, and about 30 sets of icons that move.
 - [ ] **About 70 more themes,** and a builder that makes one from a few choices.
-- [ ] **About 350 more fonts and 180 more hooks.**
+- [ ] **About 350 more fonts.**
 
 <!-- sync:plan-1.2.0 -->
 
@@ -736,7 +736,7 @@ Charity, Insurance Claims, Podcast, Public Services, Purchasing, Trip Companion,
 
 ### 1.3.0: 6,000 React components
 
-**Goal:** 6,000 or more React components, 30 whole templates, 30,000 or more icons, 1,500 or more fonts, 6,000 or more CSS variables, 180 or more themes and 600 or more hooks.
+**Goal:** 6,000 or more React components, 30 whole templates, 30,000 or more icons, 1,500 or more fonts, 6,000 or more CSS variables and 180 or more themes.
 
 - [ ] **About 275 sections and pages for apps and shops,** such as dashboards for single trades, tills, bookings and marketplaces.
 - [ ] **About 175 components** for media, games and single trades, among them an image editor, a video recorder, a crossword and a boarding pass.
@@ -744,7 +744,7 @@ Charity, Insurance Claims, Podcast, Public Services, Purchasing, Trip Companion,
 - [ ] **About 35 effects,** and about 30 sets of icons that move.
 - [ ] **About 1,400 more React components** that still need a name.
 - [ ] **Six more whole templates:** Health Care, Banking, Hotel, Marketplace, Community and Smart Home.
-- [ ] **About 8,000 more icons, 350 more fonts, 170 more hooks and 70 more themes.**
+- [ ] **About 8,000 more icons, 350 more fonts and 70 more themes.**
 
 <!-- sync:plan-1.3.0 -->
 
