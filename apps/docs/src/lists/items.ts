@@ -1978,6 +1978,7 @@ import useSteadyPendingItem from "../content/items/use-steady-pending.ts";
 import useStepUpItem from "../content/items/use-step-up.ts";
 import useStepsItem from "../content/items/use-steps.ts";
 import useStickToBottomItem from "../content/items/use-stick-to-bottom.ts";
+import useStoreItem from "../content/items/use-store.ts";
 import useTargetRectItem from "../content/items/use-target-rect.ts";
 import useTextFitItem from "../content/items/use-text-fit.ts";
 import useTextFormatItem from "../content/items/use-text-format.ts";
@@ -4038,6 +4039,7 @@ export const items = listOf(
   useActivePlaceItem,
   useHeatmapPlaceItem,
   useSortableTreeDragItem,
+  useStoreItem,
   useAfterPressItem,
   useAppointmentSlotsItem,
   useAppointmentViewItem,

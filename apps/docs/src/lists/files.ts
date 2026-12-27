@@ -48,6 +48,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "activity-feed": [
     "components/ui/activity-feed",
@@ -102,6 +103,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "add-on-picker": [
     "components/ui/add-on-picker",
@@ -138,6 +140,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "add-to-calendar": [
     "components/ui/add-to-calendar",
@@ -172,6 +175,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "add-to-cart-button": [
     "components/ui/add-to-cart-button",
@@ -196,6 +200,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "address-check": [
     "components/ui/address-check",
@@ -229,6 +234,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "address-display": [
     "components/ui/address-display",
@@ -273,6 +279,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "address-form": [
     "components/ui/address-form",
@@ -331,6 +338,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "adjacency-matrix": [
     "components/charts/adjacency-matrix",
@@ -383,6 +391,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "agent-plan": [
     "components/ui/agent-plan",
@@ -421,6 +430,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "agent-question": [
     "components/ui/agent-question",
@@ -496,6 +506,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "agent-screen": [
     "components/ui/agent-screen",
@@ -537,6 +548,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "ai-chat": [
     "components/effects/shimmer-text",
@@ -724,6 +736,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "ai-documents": [
     "components/effects/shimmer-text",
@@ -860,6 +873,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "ai-projects": [
     "components/icons/chevron-toggle-icon",
@@ -951,6 +965,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/toggle-style",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "ai-start": [
@@ -1043,6 +1058,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   alert: [
     "components/ui/alert",
@@ -1068,6 +1084,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "alert-dialog": [
     "components/ui/alert-dialog",
@@ -1130,6 +1147,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/tabbable",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "analytics-dashboard": [
     "components/charts/bar-chart",
@@ -1207,6 +1225,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/toggle-style",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "anchored-toast": [
     "components/ui/anchored-toast",
@@ -1225,6 +1244,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/arc-path",
     "lib/chart-utils",
     "lib/hotkey",
+    "lib/use-store",
   ],
   "animated-actions": [
     "components/icons/animated-actions",
@@ -1242,6 +1262,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/effect-numbers",
     "lib/icon-parts",
     "lib/state-icon",
+    "lib/use-store",
   ],
   "animated-alerts": [
     "components/icons/animated-alerts",
@@ -1259,6 +1280,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/effect-numbers",
     "lib/icon-parts",
     "lib/state-icon",
+    "lib/use-store",
   ],
   "animated-arrows": [
     "components/icons/animated-arrows",
@@ -1276,6 +1298,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/effect-numbers",
     "lib/icon-parts",
     "lib/state-icon",
+    "lib/use-store",
   ],
   "animated-communication": [
     "components/icons/animated-communication",
@@ -1293,6 +1316,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/effect-numbers",
     "lib/icon-parts",
     "lib/state-icon",
+    "lib/use-store",
   ],
   "animated-files": [
     "components/icons/animated-files",
@@ -1310,6 +1334,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/effect-numbers",
     "lib/icon-parts",
     "lib/state-icon",
+    "lib/use-store",
   ],
   "animated-health": [
     "components/icons/animated-health",
@@ -1327,6 +1352,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/effect-numbers",
     "lib/icon-parts",
     "lib/state-icon",
+    "lib/use-store",
   ],
   "animated-icon": [
     "components/icons/animated-icon",
@@ -1343,6 +1369,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/effect-numbers",
     "lib/icon-parts",
     "lib/state-icon",
+    "lib/use-store",
   ],
   "animated-list": [
     "components/effects/animated-list",
@@ -1354,6 +1381,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/glow",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "animated-navigation": [
     "components/icons/animated-navigation",
@@ -1371,6 +1399,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/effect-numbers",
     "lib/icon-parts",
     "lib/state-icon",
+    "lib/use-store",
   ],
   "animated-people": [
     "components/icons/animated-people",
@@ -1388,6 +1417,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/effect-numbers",
     "lib/icon-parts",
     "lib/state-icon",
+    "lib/use-store",
   ],
   "animated-transfers": [
     "components/icons/animated-transfers",
@@ -1405,6 +1435,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/effect-numbers",
     "lib/icon-parts",
     "lib/state-icon",
+    "lib/use-store",
   ],
   "animated-underline": [
     "components/effects/animated-underline",
@@ -1429,6 +1460,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/effect-numbers",
     "lib/icon-parts",
     "lib/state-icon",
+    "lib/use-store",
   ],
   "announcement-line": [
     "components/ui/banner",
@@ -1455,6 +1487,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/tabbable",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "answer-feedback": [
     "components/ui/answer-feedback",
@@ -1504,6 +1537,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "api-reference-page": [
     "components/icons/copy-check-icon",
@@ -1583,6 +1617,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "app-shell": [
@@ -1629,6 +1664,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "app-store-button": [
     "components/ui/app-store-button",
@@ -1651,6 +1687,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "appointment-picker": [
     "components/ui/appointment-picker",
@@ -1705,6 +1742,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone-select-data",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "arc-diagram": [
     "components/charts/arc-diagram",
@@ -1741,6 +1779,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/popup-styles",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "area-chart": [
     "components/charts/area-chart",
@@ -1781,6 +1820,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "article-author": [
     "components/ui/button",
@@ -1921,6 +1961,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "article-header": [
     "components/effects/seeded-art",
@@ -1972,6 +2013,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "article-page": [
     "components/effects/seeded-art",
@@ -2073,6 +2115,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "article-parts": [
     "components/ui/article-parts",
@@ -2118,6 +2161,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "article-related": [
     "components/effects/seeded-art",
@@ -2166,6 +2210,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   artifact: [
     "components/ui/artifact",
@@ -2216,6 +2261,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "ask-selection": [
     "components/ui/ask-selection",
@@ -2353,6 +2399,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "audio-player": [
     "components/ui/audio-player",
@@ -2406,6 +2453,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/webvtt",
   ],
   "audio-recorder": [
@@ -2479,6 +2527,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/webvtt",
   ],
   aurora: [
@@ -2496,6 +2545,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/effect-numbers",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   autocomplete: [
     "components/ui/autocomplete",
@@ -2613,6 +2663,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/toggle-style",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "back-link": [
@@ -2643,6 +2694,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/scroll-to-start",
     "lib/skip-link-target",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   backdrop: [
     "components/ui/backdrop",
@@ -2669,6 +2721,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   badge: [
     "components/ui/badge",
@@ -2728,6 +2781,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   banner: [
     "components/ui/banner",
@@ -2754,6 +2808,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/tabbable",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "bar-chart": [
     "components/charts/bar-chart",
@@ -2797,6 +2852,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "bar-list": [
     "components/charts/bar-list",
@@ -2821,6 +2877,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/goes-back",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "bar-race-chart": [
     "components/charts/bar-race-chart",
@@ -2875,6 +2932,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/state-icon",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   barcode: [
     "components/ui/barcode",
@@ -2916,6 +2974,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/path-pulse",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   beams: [
     "components/effects/beams",
@@ -2980,6 +3039,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "bento-grid": [
@@ -3073,6 +3133,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   blockquote: [
     "components/ui/blockquote",
@@ -3133,6 +3194,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "blog-author": [
     "components/effects/seeded-art",
@@ -3216,6 +3278,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "blog-list": [
     "components/ui/badge",
@@ -3287,6 +3350,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "blog-topic": [
     "components/effects/seeded-art",
@@ -3356,6 +3420,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "blur-text": [
     "components/effects/blur-text",
@@ -3368,6 +3433,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/text-pieces",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "border-beam": [
     "components/effects/border-beam",
@@ -3379,6 +3445,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-running",
     "lib/effect-numbers",
     "lib/glow",
+    "lib/use-store",
   ],
   "bottom-nav": [
     "components/ui/bottom-nav",
@@ -3403,6 +3470,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/scroll-to-start",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "bottom-sheet": [
     "components/ui/bottom-sheet",
@@ -3469,6 +3537,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   breadcrumbs: [
     "components/ui/breadcrumbs",
@@ -3500,6 +3569,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "browser-frame": [
     "components/ui/browser-frame",
@@ -3575,6 +3645,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "bump-chart": [
@@ -3618,6 +3689,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "bundle-picker": [
     "components/ui/bundle-picker",
@@ -3663,6 +3735,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   button: [
     "components/ui/button",
@@ -3754,6 +3827,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/variant-options",
   ],
   calendar: [
@@ -3786,6 +3860,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "calendar-heatmap": [
     "components/charts/calendar-heatmap",
@@ -3827,6 +3902,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/popup-styles",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "calendar-parts": [
     "components/ui/calendar-parts",
@@ -3855,6 +3931,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "call-grid": [
     "components/ui/call-grid",
@@ -3886,6 +3963,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   callout: [
     "components/ui/callout",
@@ -3971,6 +4049,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   card: [
     "components/ui/card",
@@ -4006,6 +4085,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/layout-props",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   cart: [
     "components/ui/cart",
@@ -4066,6 +4146,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "cart-button": [
@@ -4084,6 +4165,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/money",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "cart-drawer": [
     "components/ui/add-to-cart-button",
@@ -4174,6 +4256,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/variant-options",
     "lib/window-layout",
   ],
@@ -4181,6 +4264,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "components/icons/cart-fill-icon",
     "hooks/use-reduced-motion",
     "lib/state-icon",
+    "lib/use-store",
   ],
   "cart-line": [
     "components/ui/cart-line",
@@ -4215,6 +4299,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "cart-page": [
     "components/ui/badge",
@@ -4328,6 +4413,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/variant-options",
     "lib/window-layout",
   ],
@@ -4401,6 +4487,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "category-tiles": [
     "components/ui/badge",
@@ -4438,6 +4525,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/variant-options",
   ],
   "cause-diagram": [
@@ -4469,6 +4557,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "change-review": [
     "components/ui/change-review",
@@ -4508,6 +4597,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "changelog-page": [
     "components/ui/badge",
@@ -4563,6 +4653,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "character-count": [
     "components/ui/character-count",
@@ -4578,6 +4669,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/input-group-context",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "chart-annotations": [
     "components/charts/chart-annotations",
@@ -4600,6 +4692,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/chart-time",
     "lib/chart-utils",
     "lib/status-styles",
+    "lib/use-store",
   ],
   "chart-axis": [
     "components/charts/chart-axis",
@@ -4618,6 +4711,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/chart-sizes",
     "lib/chart-time",
     "lib/chart-utils",
+    "lib/use-store",
   ],
   "chart-export": [
     "components/charts/chart-export",
@@ -4663,6 +4757,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "chart-frame": [
     "components/charts/chart-frame",
@@ -4701,6 +4796,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "chart-group": [
     "components/charts/chart-group",
@@ -4722,6 +4818,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/chart-utils",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "chart-legend": [
     "components/charts/chart-legend",
@@ -4743,6 +4840,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/chart-utils",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "chart-panel": [
     "components/charts/chart-panel",
@@ -4796,6 +4894,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "chart-player": [
     "components/charts/chart-player",
@@ -4822,6 +4921,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/state-icon",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "chart-selection-box": [
     "components/charts/chart-selection-box",
@@ -4846,6 +4946,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/chart-utils",
     "lib/merge-class-name",
     "lib/toggle-style",
+    "lib/use-store",
   ],
   "chart-table": [
     "components/charts/chart-table",
@@ -4877,6 +4978,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "chart-tooltip": [
     "components/charts/chart-tooltip",
@@ -4901,6 +5003,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/popup-styles",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "chart-zoom": [
     "components/charts/chart-zoom",
@@ -4927,6 +5030,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/popup-styles",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "chat-notice": [
     "components/ui/chat-notice",
@@ -4977,6 +5081,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "check-inbox": [
     "components/ui/auth-parts",
@@ -5035,6 +5140,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   checkbox: [
     "components/ui/checkbox",
@@ -5077,6 +5183,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/rate-limit",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "checkbox-tree": [
     "components/ui/checkbox-tree",
@@ -5208,6 +5315,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "checkout-section": [
     "components/ui/checkout-section",
@@ -5386,6 +5494,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/variant-options",
     "lib/window-layout",
   ],
@@ -5424,6 +5533,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/tabbable",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "circular-progress": [
     "components/ui/circular-progress",
@@ -5436,6 +5546,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   citation: [
     "components/ui/citation",
@@ -5462,6 +5573,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "click-burst": [
     "components/effects/click-burst",
@@ -5471,6 +5583,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/glow",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "clip-feed": [
     "components/ui/clip-feed",
@@ -5521,6 +5634,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/webvtt",
   ],
   "cloud-state-icon": [
@@ -5573,6 +5687,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "code-field": [
     "components/ui/code-field",
@@ -5614,6 +5729,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   collapsible: [
     "components/ui/collapsible",
@@ -5656,6 +5772,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "color-swatch-picker": [
     "components/ui/color-swatch-picker",
@@ -5708,6 +5825,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   combobox: [
     "components/ui/combobox",
@@ -5765,6 +5883,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "command-snippet": [
@@ -5812,6 +5931,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   comment: [
     "components/ui/comment",
@@ -5857,6 +5977,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "commit-graph": [
     "components/charts/commit-graph",
@@ -5898,6 +6019,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "conditional-fields": [
     "components/ui/conditional-fields",
@@ -6012,6 +6134,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/toast-store",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "contact-booking": [
     "components/icons/copy-check-icon",
@@ -6155,6 +6278,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "contact-details": [
     "components/ui/contact-details",
@@ -6212,6 +6336,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "contact-map": [
     "components/icons/copy-check-icon",
@@ -6296,6 +6421,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/world-outline",
   ],
   "contact-project": [
@@ -6419,6 +6545,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "contact-split": [
     "components/icons/copy-check-icon",
@@ -6523,6 +6650,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   container: [
     "components/ui/container",
@@ -6586,6 +6714,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   conversation: [
     "components/ui/conversation",
@@ -6617,6 +6746,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/skip-link-target",
     "lib/tabbable",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "conversation-list": [
     "components/ui/conversation-list",
@@ -6670,6 +6800,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "conversation-marker": [
     "components/ui/conversation-marker",
@@ -6688,6 +6819,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "cookie-consent": [
     "components/ui/cookie-consent",
@@ -6740,6 +6872,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "copy-button": [
@@ -6837,6 +6970,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/popup-styles",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "count-up": [
     "components/effects/count-up",
@@ -6849,6 +6983,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/glow",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   countdown: [
     "components/ui/countdown",
@@ -6866,6 +7001,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "country-select": [
     "components/ui/country-select",
@@ -6892,6 +7028,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/tabbable",
     "lib/theme-scope-context",
     "lib/theme-settings",
+    "lib/use-store",
   ],
   "coupon-field": [
     "components/ui/coupon-field",
@@ -6926,6 +7063,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "course-outline": [
     "components/ui/course-outline",
@@ -6987,6 +7125,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "cta-bar": [
     "components/ui/container",
@@ -7052,6 +7191,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "currency-input": [
     "components/ui/currency-input",
@@ -7088,6 +7228,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "curtain-reveal": [
     "components/effects/curtain-reveal",
@@ -7103,6 +7244,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/scroll-range",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "cv-page": [
     "components/ui/button",
@@ -7193,6 +7335,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "data-table": [
     "components/ui/data-table",
@@ -7231,6 +7374,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "data-table-bulk-bar": [
     "components/ui/data-table-bulk-bar",
@@ -7266,6 +7410,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "data-table-cards": [
     "components/ui/data-table-cards",
@@ -7310,6 +7455,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "data-table-cells": [
     "components/ui/data-table-cells",
@@ -7374,6 +7520,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "data-table-columns": [
     "components/ui/data-table-columns",
@@ -7444,6 +7591,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "data-table-export": [
     "components/ui/data-table-export",
@@ -7482,6 +7630,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "data-table-filters": [
     "components/ui/data-table-filters",
@@ -7535,6 +7684,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "data-table-pagination": [
@@ -7576,6 +7726,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "data-table-toolbar": [
     "components/ui/data-table-toolbar",
@@ -7628,6 +7779,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "data-table-views": [
     "components/ui/data-table-views",
@@ -7677,6 +7829,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "date-field": [
     "components/ui/date-field",
@@ -7697,6 +7850,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/field-styles",
     "lib/field-variants",
     "lib/time-zone",
+    "lib/use-store",
   ],
   "date-filter": [
     "components/ui/date-filter",
@@ -7742,6 +7896,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "date-picker": [
     "components/ui/date-picker",
@@ -7795,6 +7950,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "date-presets": [
     "components/ui/date-presets",
@@ -7809,6 +7965,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/date-utils",
     "lib/merge-class-name",
     "lib/time-zone",
+    "lib/use-store",
   ],
   "date-range-field": [
     "components/ui/date-range-field",
@@ -7831,6 +7988,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/field-variants",
     "lib/media-time",
     "lib/time-zone",
+    "lib/use-store",
   ],
   "date-range-picker": [
     "components/ui/date-range-picker",
@@ -7893,6 +8051,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "date-strip": [
     "components/ui/date-strip",
@@ -7931,6 +8090,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "date-text-input": [
     "components/ui/date-text-input",
@@ -7958,6 +8118,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/time-zone",
+    "lib/use-store",
   ],
   "date-tile": [
     "components/ui/date-tile",
@@ -7975,6 +8136,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "date-time-picker": [
     "components/ui/date-time-picker",
@@ -8044,6 +8206,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone-select-data",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "day-heading": [
     "components/ui/day-heading",
@@ -8060,6 +8223,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "delivery-estimate": [
     "components/ui/delivery-estimate",
@@ -8112,6 +8276,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "delivery-returns": [
     "components/ui/badge",
@@ -8156,6 +8321,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/variant-options",
   ],
   "delivery-tracker": [
@@ -8198,6 +8364,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "density-chart": [
     "components/charts/density-chart",
@@ -8239,6 +8406,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "description-list": [
     "components/ui/description-list",
@@ -8353,6 +8521,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "difference-chart": [
     "components/charts/difference-chart",
@@ -8395,6 +8564,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   dock: [
     "components/effects/dock",
@@ -8407,6 +8577,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/glow",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "docs-home-page": [
     "components/ui/badge",
@@ -8449,6 +8620,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "docs-page": [
     "components/icons/copy-check-icon",
@@ -8536,6 +8708,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "document-state-icon": [
@@ -8602,6 +8775,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/chart-utils",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "dot-map": [
     "components/charts/dot-map",
@@ -8641,6 +8815,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "dots-loader": [
     "components/ui/dots-loader",
@@ -8747,6 +8922,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "drop-cap": [
     "components/ui/drop-cap",
@@ -8774,6 +8950,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "dumbbell-chart": [
     "components/charts/dumbbell-chart",
@@ -8813,6 +8990,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "duration-field": [
     "components/ui/duration-field",
@@ -8838,6 +9016,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/merge-class-name",
     "lib/time-zone",
     "lib/toggle-style",
+    "lib/use-store",
   ],
   "edit-notice": [
     "components/ui/edit-notice",
@@ -8904,6 +9083,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "editable-chart": [
@@ -8952,6 +9132,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "email-button": [
     "components/ui/email-button",
@@ -9114,6 +9295,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/tabbable",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "error-boundary": [
     "components/ui/error-boundary",
@@ -9215,6 +9397,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/toggle-style",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "event-calendar-agenda": [
     "components/ui/event-calendar-agenda",
@@ -9268,6 +9451,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/toggle-style",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "event-calendar-month": [
     "components/ui/event-calendar-month",
@@ -9325,6 +9509,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/toggle-style",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "event-calendar-week": [
     "components/ui/event-calendar-week",
@@ -9387,6 +9572,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/toggle-style",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "event-form": [
     "components/ui/event-form",
@@ -9503,6 +9689,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/toggle-style",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "event-tray": [
@@ -9589,6 +9776,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/toggle-style",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "events-page": [
     "components/ui/badge",
@@ -9675,6 +9863,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "exam-navigator": [
@@ -9692,6 +9881,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "expanding-button": [
     "components/ui/expanding-button",
@@ -9725,6 +9915,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "expanding-panels": [
     "components/effects/expanding-panels",
@@ -9807,6 +9998,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "favorite-icons": ["components/icons/favorite-icons", "lib/state-icon"],
@@ -9856,6 +10048,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "features-rows": [
     "components/ui/container",
@@ -9968,6 +10161,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   feed: [
     "components/ui/feed",
@@ -9990,6 +10184,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/scroll-range",
     "lib/tabbable",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "feedback-prompt": [
     "components/ui/feedback-prompt",
@@ -10042,6 +10237,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/submit-key",
     "lib/tabbable",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   field: [
     "components/ui/field",
@@ -10106,6 +10302,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "file-item": [
     "components/ui/file-item",
@@ -10146,6 +10343,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "file-preview": [
     "components/ui/file-preview",
@@ -10215,6 +10413,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/webvtt",
   ],
   "file-type-icon": ["components/ui/file-type-icon", "lib/file-kind"],
@@ -10268,6 +10467,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "filter-bar": [
     "components/ui/filter-bar",
@@ -10327,6 +10527,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "fit-text": [
     "components/ui/fit-text",
@@ -10359,6 +10560,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/merge-class-name",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "floating-card": [
     "components/ui/floating-card",
@@ -10385,6 +10587,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/tabbable",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "floating-label": [
     "components/ui/floating-label",
@@ -10408,6 +10611,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/seeded-random",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "floating-window": [
     "components/ui/floating-window",
@@ -10448,6 +10652,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-place",
   ],
   "font-pairing-picker": [
@@ -10473,6 +10678,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/merge-class-name",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "font-specimen": [
     "components/ui/font-specimen",
@@ -10519,6 +10725,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "food-checkout": [
     "components/ui/badge",
@@ -10623,6 +10830,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "food-item": [
     "components/icons/task-status-icon",
@@ -10723,6 +10931,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "food-menu": [
@@ -10839,6 +11048,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "food-order-tracking": [
@@ -10929,6 +11139,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   footnotes: [
     "components/ui/footnotes",
@@ -10952,6 +11163,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "forgot-password": [
     "components/ui/auth-parts",
@@ -11013,6 +11225,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   form: [
     "components/ui/form",
@@ -11166,6 +11379,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "form-drawer": [
@@ -11306,6 +11520,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "form-layout": [
@@ -11336,6 +11551,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/money",
     "lib/status-styles",
     "lib/tone-styles",
+    "lib/use-store",
   ],
   "funnel-chart": [
     "components/charts/funnel-chart",
@@ -11363,6 +11579,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/goes-back",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "generated-image": [
     "components/ui/generated-image",
@@ -11400,6 +11617,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "generated-label": [
     "components/ui/generated-label",
@@ -11437,6 +11655,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "gift-options": [
     "components/ui/gift-options",
@@ -11479,6 +11698,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "glow-border": [
     "components/effects/glow-border",
@@ -11492,6 +11712,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/effect-numbers",
     "lib/glow",
     "lib/observe-size",
+    "lib/use-store",
   ],
   "goods-shelf": [
     "components/ui/goods-shelf",
@@ -11630,6 +11851,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/popup-styles",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "help-panel": [
     "components/ui/help-panel",
@@ -11675,6 +11897,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "hero-picture-full": [
@@ -11747,6 +11970,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "hero-screen-below": [
     "components/effects/scroll-stage",
@@ -11774,6 +11998,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "hero-statement": [
     "components/ui/hero-parts",
@@ -11801,6 +12026,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   histogram: [
     "components/charts/histogram",
@@ -11843,6 +12069,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "horizon-chart": [
     "components/charts/horizon-chart",
@@ -11886,6 +12113,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "hover-card": [
     "components/ui/hover-card",
@@ -11918,6 +12146,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/offset-box",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "hover-reveal": [
     "components/effects/hover-reveal",
@@ -12054,6 +12283,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/slider-math",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "image-gallery": [
     "components/ui/image-gallery",
@@ -12113,6 +12343,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "image-magnifier": [
@@ -12169,6 +12400,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "image-placeholder": [
     "components/ui/image-placeholder",
@@ -12187,6 +12419,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/seeded-random",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   indicator: [
     "components/ui/indicator",
@@ -12204,6 +12437,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "info-tip": [
     "components/ui/info-tip",
@@ -12268,6 +12502,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "inline-code": [
     "components/ui/inline-code",
@@ -12321,6 +12556,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/tabbable",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "inline-message": [
     "components/ui/inline-message",
@@ -12381,6 +12617,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/tone-file",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "invite-accept": [
     "components/icons/slash-toggle-icons",
@@ -12443,6 +12680,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "invite-team": [
     "components/icons/copy-check-icon",
@@ -12521,6 +12759,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   invoice: [
     "components/ui/invoice",
@@ -12574,6 +12813,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/toggle-style",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "item-list": [
     "components/ui/item-list",
@@ -12713,6 +12953,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "journey-card": [
     "components/ui/journey-card",
@@ -12744,6 +12985,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "journey-map": [
     "components/charts/journey-map",
@@ -12772,6 +13014,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "json-viewer": [
     "components/ui/json-viewer",
@@ -12831,6 +13074,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/toggle-style",
     "lib/tree-data",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   kanban: [
     "components/ui/kanban",
@@ -12873,6 +13117,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   kbd: [
     "components/ui/kbd",
@@ -12963,6 +13208,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "layout-item": [
     "components/ui/layout-item",
@@ -13016,6 +13262,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "level-icons": ["components/icons/level-icons", "lib/state-icon", "lib/state-marks"],
   lightbox: [
@@ -13058,6 +13305,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "like-button": [
@@ -13070,6 +13318,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/glow",
     "lib/merge-class-name",
     "lib/state-icon",
+    "lib/use-store",
   ],
   "line-chart": [
     "components/charts/line-chart",
@@ -13114,6 +13363,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "linear-gauge": [
     "components/charts/linear-gauge",
@@ -13131,6 +13381,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/measure-scale",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   link: [
     "components/ui/link",
@@ -13248,6 +13499,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   list: [
     "components/ui/list",
@@ -13285,6 +13537,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   listbox: [
     "components/ui/listbox",
@@ -13320,6 +13573,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/rate-limit",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "live-chart": [
     "components/charts/live-chart",
@@ -13367,6 +13621,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "live-value": [
     "components/ui/live-value",
@@ -13388,6 +13643,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "load-more": [
     "components/ui/load-more",
@@ -13404,6 +13660,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/scroll-range",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "load-state": [
     "components/ui/load-state",
@@ -13429,6 +13686,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "loading-overlay": [
     "components/ui/loading-overlay",
@@ -13471,6 +13729,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "locator-map": [
     "components/ui/locator-map",
@@ -13510,6 +13769,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/world-outline",
   ],
   "locked-content": [
@@ -13570,6 +13830,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "logos-row": [
     "components/ui/badge",
@@ -13626,6 +13887,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   magnetic: [
     "components/effects/magnetic",
@@ -13637,6 +13899,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/glow",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "marimekko-chart": [
     "components/charts/marimekko-chart",
@@ -13680,6 +13943,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/popup-styles",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   marquee: [
     "components/effects/marquee",
@@ -13694,6 +13958,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/effect-numbers",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "mask-painter": [
     "components/ui/mask-painter",
@@ -13742,6 +14007,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "masked-input": [
     "components/ui/masked-input",
@@ -13792,6 +14058,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/glow",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "media-picker": [
     "components/ui/media-picker",
@@ -13875,6 +14142,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "media-player": [
@@ -13908,6 +14176,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/webvtt",
   ],
   "media-player-options": [
@@ -13946,6 +14215,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/webvtt",
   ],
   "media-text": [
@@ -13965,6 +14235,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/scroll-range",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "mega-menu": [
     "components/ui/mega-menu",
@@ -13992,6 +14263,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "mention-text": [
     "components/ui/mention-text",
@@ -14063,6 +14335,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   message: [
     "components/ui/message",
@@ -14078,6 +14351,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "message-actions": [
     "components/ui/message-actions",
@@ -14152,6 +14426,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "message-form": [
     "components/ui/message-form",
@@ -14213,6 +14488,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "message-state-icon": [
     "components/icons/message-state-icon",
@@ -14265,6 +14541,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/merge-class-name",
     "lib/status-styles",
     "lib/tone-styles",
+    "lib/use-store",
   ],
   "microphone-picker": [
     "components/ui/microphone-picker",
@@ -14326,6 +14603,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "mobile-nav": [
     "components/ui/mobile-nav",
@@ -14369,6 +14647,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "model-mark": [
@@ -14428,6 +14707,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "model-settings": [
     "components/ui/model-settings",
@@ -14473,6 +14753,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/toggle-style",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "month-picker": [
     "components/ui/month-picker",
@@ -14513,6 +14794,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "mood-face-icon": ["components/icons/mood-face-icon", "lib/state-icon"],
   "multi-select": [
@@ -14571,6 +14853,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/tabbable",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "nav-list": [
     "components/ui/nav-list",
@@ -14595,6 +14878,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "nav-rail": [
     "components/ui/nav-rail",
@@ -14647,6 +14931,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   navbar: [
     "components/ui/navbar",
@@ -14668,6 +14953,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/observe-size",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "navigation-menu": [
     "components/ui/navigation-menu",
@@ -14688,6 +14974,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "new-password": [
     "components/icons/slash-toggle-icons",
@@ -14747,6 +15034,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "newsletter-inline": [
     "components/icons/task-status-icon",
@@ -14793,6 +15081,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "newsletter-preview": [
     "components/icons/task-status-icon",
@@ -14844,6 +15133,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "newsletter-topics": [
     "components/icons/task-status-icon",
@@ -14895,6 +15185,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "not-found-page": [
     "components/ui/button",
@@ -14948,6 +15239,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "notification-center": [
     "components/ui/notification-center",
@@ -15024,6 +15316,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "notification-list": [
@@ -15065,6 +15358,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "number-field": [
     "components/ui/number-field",
@@ -15094,6 +15388,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/money",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "number-scrub": [
     "components/ui/number-scrub",
@@ -15117,6 +15412,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-render",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "numbered-clauses": [
     "components/ui/numbered-clauses",
@@ -15149,6 +15445,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "numbers-split": [
     "components/ui/container",
@@ -15174,6 +15471,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "open-close-icons": ["components/icons/open-close-icons", "lib/state-icon"],
   "opening-hours": [
@@ -15195,6 +15493,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "opinion-scale": [
     "components/ui/opinion-scale",
@@ -15218,6 +15517,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/glow",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "order-card": [
     "components/ui/order-card",
@@ -15258,6 +15558,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "order-confirmation": [
     "components/icons/copy-check-icon",
@@ -15373,6 +15674,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/variant-options",
   ],
   "order-list": [
@@ -15462,6 +15764,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/variant-options",
   ],
   "order-summary": [
@@ -15498,6 +15801,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "order-tracking": [
     "components/icons/copy-check-icon",
@@ -15581,6 +15885,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/variant-options",
   ],
   "org-chart": [
@@ -15608,6 +15913,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/tone-styles",
     "lib/tree-data",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "otp-field": [
     "components/ui/otp-field",
@@ -15636,6 +15942,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/scroll-range",
     "lib/text-pieces",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "overflow-list": [
     "components/ui/overflow-list",
@@ -15650,6 +15957,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "page-dots": [
     "components/ui/page-dots",
@@ -15712,6 +16020,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "page-intro-plain": [
     "components/effects/grid-pattern",
@@ -15753,6 +16062,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   pager: [
     "components/ui/pager",
@@ -15778,6 +16088,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   pagination: [
     "components/ui/pagination",
@@ -15814,6 +16125,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "panel-attention": [
     "components/ui/badge",
@@ -15867,6 +16179,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "panel-trend": [
     "components/charts/area-chart",
@@ -15960,6 +16273,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "parameter-list": [
     "components/ui/parameter-list",
@@ -16010,6 +16324,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   particles: [
     "components/effects/particles",
@@ -16023,6 +16338,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/effect-numbers",
     "lib/glow",
     "lib/particle-field",
+    "lib/use-store",
   ],
   "password-field": [
     "components/ui/password-field",
@@ -16065,6 +16381,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "pause-motion": [
     "components/effects/pause-motion",
@@ -16090,6 +16407,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "pay-button": [
     "components/ui/pay-button",
@@ -16112,6 +16430,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "payment-card": [
     "components/ui/payment-card",
@@ -16125,6 +16444,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "payment-field-frame": [
     "components/ui/payment-field-frame",
@@ -16186,6 +16506,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "payment-schedule": [
     "components/ui/payment-schedule",
@@ -16217,6 +16538,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "period-picker": [
     "components/ui/period-picker",
@@ -16282,6 +16604,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/toggle-style",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "period-stepper": [
     "components/ui/period-stepper",
@@ -16344,6 +16667,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/toggle-style",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "permission-prompt": [
     "components/ui/permission-prompt",
@@ -16373,6 +16697,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "person-parts": [
@@ -16456,6 +16781,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "photo-collage": [
     "components/ui/photo-collage",
@@ -16505,6 +16831,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "photo-grid": [
@@ -16554,6 +16881,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "pickup-picker": [
@@ -16634,6 +16962,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/toggle-style",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "pie-chart": [
     "components/charts/pie-chart",
@@ -16663,6 +16992,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/pie-chart-layout",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "pie-progress-icon": ["components/icons/pie-progress-icon", "lib/state-icon", "lib/state-marks"],
   "plan-picker": [
@@ -16708,6 +17038,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "play-pause-icon": ["components/icons/play-pause-icon", "lib/state-icon"],
   "plus-toggle-icon": ["components/icons/plus-toggle-icon", "lib/state-icon"],
@@ -16751,6 +17082,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   popover: [
     "components/ui/popover",
@@ -16810,6 +17142,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   presence: [
     "components/ui/presence",
@@ -16840,6 +17173,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "press-ripple": ["components/effects/press-ripple", "hooks/use-attach", "lib/effect-numbers"],
   "preview-card": [
@@ -16866,6 +17200,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/effect-numbers",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "previous-next": [
     "components/ui/previous-next",
@@ -16893,6 +17228,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "price-tiers": [
     "components/ui/price-tiers",
@@ -16916,6 +17252,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "pricing-cards": [
     "components/ui/badge",
@@ -16947,6 +17284,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "pricing-table": [
     "components/ui/badge",
@@ -17001,6 +17339,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "process-steps": [
     "components/ui/process-steps",
@@ -17029,6 +17368,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "product-card": [
     "components/ui/product-card",
@@ -17089,6 +17429,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "product-details": [
     "components/icons/chevron-toggle-icon",
@@ -17165,6 +17506,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/variant-options",
   ],
   "product-filters": [
@@ -17217,6 +17559,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/tabbable",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "product-grid": [
     "components/ui/product-grid",
@@ -17259,6 +17602,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "product-illustrations": ["components/ui/product-illustrations", "components/ui/illustration"],
   "product-list": [
@@ -17378,6 +17722,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/variant-options",
     "lib/window-layout",
   ],
@@ -17526,6 +17871,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/variant-options",
     "lib/window-layout",
   ],
@@ -17623,6 +17969,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/variant-options",
     "lib/window-layout",
   ],
@@ -17673,6 +18020,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/variant-options",
   ],
   progress: [
@@ -17706,6 +18054,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/goes-back",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "progress-sections": [
     "components/ui/progress-sections",
@@ -17716,6 +18065,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "prompt-commands": [
     "components/ui/prompt-commands",
@@ -17757,6 +18107,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "prompt-input": [
     "components/ui/prompt-input",
@@ -17792,6 +18143,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "prompt-queue": [
     "components/ui/prompt-queue",
@@ -17825,6 +18177,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "prompt-suggestions": [
     "components/ui/prompt-suggestions",
@@ -17914,6 +18267,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/scroll-range",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "pulse-loader": [
     "components/ui/pulse-loader",
@@ -17962,6 +18316,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/pyramid-layers",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "qr-code": [
     "components/ui/qr-code",
@@ -17992,6 +18347,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-stable-callback",
     "hooks/use-steady-pending",
     "lib/decimal-text",
+    "lib/use-store",
   ],
   "query-builder": [
     "components/ui/query-builder",
@@ -18031,6 +18387,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "question-flow": [
     "components/ui/question-flow",
@@ -18055,6 +18412,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/tabbable",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "question-list": [
     "components/ui/question-list",
@@ -18102,6 +18460,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "question-matrix": [
     "components/ui/question-matrix",
@@ -18172,6 +18531,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "questions-split": [
     "components/icons/copy-check-icon",
@@ -18223,6 +18583,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "quick-exit": [
     "components/ui/quick-exit",
@@ -18295,6 +18656,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "radar-chart": [
     "components/charts/radar-chart",
@@ -18326,6 +18688,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/radar-chart-layout",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "radial-bar-chart": [
     "components/charts/radial-bar-chart",
@@ -18356,6 +18719,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/radial-bar-rings",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "radio-group": [
     "components/ui/radio-group",
@@ -18404,6 +18768,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "range-bar-chart": [
     "components/charts/range-bar-chart",
@@ -18445,6 +18810,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "range-calendar": [
     "components/ui/range-calendar",
@@ -18479,6 +18845,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "range-filter": [
     "components/ui/range-filter",
@@ -18501,6 +18868,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/merge-class-name",
     "lib/number-scrub-target",
     "lib/slider-math",
+    "lib/use-store",
   ],
   "ranking-list": [
     "components/ui/ranking-list",
@@ -18526,6 +18894,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   rating: [
     "components/ui/rating",
@@ -18537,6 +18906,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/merge-class-name",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "rating-summary": [
     "components/ui/rating-summary",
@@ -18555,6 +18925,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   reactions: [
     "components/ui/reactions",
@@ -18580,6 +18951,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   reasoning: [
     "components/ui/reasoning",
@@ -18626,6 +18998,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/tabbable",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "record-page": [
     "components/charts/bar-chart",
@@ -18816,6 +19189,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "record-panel": [
     "components/ui/record-panel",
@@ -18867,6 +19241,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/toggle-style",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "recurrence-editor": [
@@ -18940,6 +19315,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "region-picker": [
@@ -19019,6 +19395,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "relative-time": [
@@ -19041,6 +19418,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "repeat-mode-icon": ["components/icons/repeat-mode-icon", "lib/state-icon"],
   repeater: [
@@ -19069,6 +19447,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "report-page": [
     "components/charts/bar-chart",
@@ -19171,6 +19550,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "request-builder": [
     "components/ui/request-builder",
@@ -19236,6 +19616,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/toggle-style",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "resizable-panels": [
     "components/ui/resizable-panels",
@@ -19254,6 +19635,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "resizable-textarea": [
     "components/ui/resizable-textarea",
@@ -19373,6 +19755,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/toggle-style",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "response-comparison": [
     "components/ui/response-comparison",
@@ -19404,6 +19787,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "responsive-dialog": [
     "components/ui/responsive-dialog",
@@ -19437,6 +19821,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "responsive-popover": [
@@ -19471,6 +19856,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   result: [
     "components/ui/result",
@@ -19605,6 +19991,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/variant-options",
   ],
   "returns-picker": [
@@ -19685,6 +20072,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "review-card": [
     "components/ui/review-card",
@@ -19731,6 +20119,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "review-form": [
     "components/ui/review-form",
@@ -19815,6 +20204,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "ridgeline-chart": [
     "components/charts/ridgeline-chart",
@@ -19857,6 +20247,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "rotating-text": [
     "components/effects/rotating-text",
@@ -19918,6 +20309,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "save-bar": [
     "components/ui/save-bar",
@@ -19976,6 +20368,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "schema-form": [
     "components/ui/schema-form",
@@ -20019,6 +20412,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/tabbable",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "scramble-text": [
     "components/effects/scramble-text",
@@ -20032,6 +20426,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/text-pieces",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "scroll-area": [
     "components/ui/scroll-area",
@@ -20073,6 +20468,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/scroll-range",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "scroll-row": [
     "components/ui/scroll-row",
@@ -20090,6 +20486,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/tabbable",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "scroll-scene": [
     "components/effects/scroll-scene",
@@ -20105,6 +20502,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/scroll-range",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "scroll-stage": [
     "components/effects/scroll-stage",
@@ -20121,6 +20519,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/scroll-range",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "scroll-story": [
     "components/effects/scroll-story",
@@ -20172,6 +20571,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/rate-limit",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "search-highlight": [
     "components/ui/search-highlight",
@@ -20240,6 +20640,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "searchable-select": [
     "components/ui/searchable-select",
@@ -20295,6 +20696,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/toggle-style",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "section-parts": [
     "components/ui/section-parts",
@@ -20314,6 +20716,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-form-reset",
     "hooks/use-reduced-motion",
     "lib/merge-class-name",
+    "lib/use-store",
   ],
   select: [
     "components/ui/select",
@@ -20356,6 +20759,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "send-stop-icon": ["components/icons/send-stop-icon", "lib/state-icon"],
   separator: ["components/ui/separator", "lib/merge-class-name"],
@@ -20389,6 +20793,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/sequence-diagram-rows",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "session-timeout": [
     "components/ui/session-timeout",
@@ -20424,6 +20829,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "settings-account": [
     "components/ui/alert-dialog",
@@ -20516,6 +20922,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "settings-appearance": [
     "components/ui/alert-dialog",
@@ -20596,6 +21003,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/time-zone-select-data",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "settings-billing": [
     "components/ui/alert-dialog",
@@ -20665,6 +21073,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "settings-list": [
     "components/ui/settings-list",
@@ -20824,6 +21233,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "settings-notifications": [
@@ -20933,6 +21343,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "settings-page": [
@@ -21014,6 +21425,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/toggle-style",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "settings-password": [
     "components/icons/slash-toggle-icons",
@@ -21083,6 +21495,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "settings-plans": [
     "components/ui/alert-dialog",
@@ -21156,6 +21569,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "settings-profile": [
     "components/ui/alert-dialog",
@@ -21250,6 +21664,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/toggle-style",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "settings-security": [
@@ -21305,6 +21720,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "settings-sessions": [
     "components/ui/alert-dialog",
@@ -21368,6 +21784,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "settings-shell": [
     "components/ui/alert-dialog",
@@ -21455,6 +21872,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "setup-checklist": [
     "components/ui/setup-checklist",
@@ -21493,6 +21911,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "share-actions": [
     "components/ui/share-actions",
@@ -21526,6 +21945,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "share-bar": [
     "components/charts/share-bar",
@@ -21554,6 +21974,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/pie-chart-layout",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "shell-sidebar": [
     "components/icons/theme-icon",
@@ -21701,6 +22122,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/toggle-style",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "shimmer-text": [
@@ -21727,6 +22149,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-stable-callback",
     "lib/effect-numbers",
     "lib/glow",
+    "lib/use-store",
   ],
   "shipping-options": [
     "components/ui/shipping-options",
@@ -21772,6 +22195,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "shop-campaign": [
     "components/ui/badge",
@@ -21821,6 +22245,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/variant-options",
   ],
   "shortcuts-help": [
@@ -21870,6 +22295,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "show-more": [
@@ -21889,6 +22315,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/state-icon",
     "lib/tabbable",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   sidebar: [
     "components/ui/sidebar",
@@ -21921,6 +22348,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   sidenote: [
     "components/ui/sidenote",
@@ -21950,6 +22378,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/scroll-range",
     "lib/sideways-scroll-way",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "sign-in-card": [
     "components/icons/slash-toggle-icons",
@@ -22000,6 +22429,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "sign-up-card": [
     "components/icons/slash-toggle-icons",
@@ -22062,6 +22492,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "signature-pad": [
     "components/ui/signature-pad",
@@ -22102,6 +22533,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "signup-form": [
     "components/ui/signup-form",
@@ -22140,6 +22572,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "site-footer": [
     "components/ui/site-footer",
@@ -22205,6 +22638,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "site-footer-columns": [
     "components/ui/badge",
@@ -22308,6 +22742,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/world-outline",
   ],
   "site-footer-directory": [
@@ -22353,6 +22788,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "site-footer-docs": [
     "components/ui/badge",
@@ -22416,6 +22852,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "site-footer-email": [
     "components/icons/copy-check-icon",
@@ -22466,6 +22903,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "site-footer-newsletter": [
     "components/icons/task-status-icon",
@@ -22514,6 +22952,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "site-footer-publication": [
     "components/icons/task-status-icon",
@@ -22564,6 +23003,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "site-footer-shop": [
     "components/ui/badge",
@@ -22607,6 +23047,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/variant-options",
   ],
   "site-footer-simple": [
@@ -22724,6 +23165,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "site-header-floating": [
@@ -22756,6 +23198,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/seeded-random",
     "lib/state-icon",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "site-header-focus": [
     "components/ui/container",
@@ -22780,6 +23223,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/seeded-random",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "site-header-fullscreen": [
     "components/icons/menu-close-icon",
@@ -22838,6 +23282,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "site-header-menus": [
@@ -22898,6 +23343,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "site-header-one-page": [
@@ -22932,6 +23378,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "site-header-over-hero": [
     "components/icons/menu-close-icon",
@@ -22984,6 +23431,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "site-header-publication": [
@@ -23052,6 +23500,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "site-header-shop": [
@@ -23134,6 +23583,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/variant-options",
     "lib/window-layout",
   ],
@@ -23189,6 +23639,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "size-guide": [
@@ -23226,6 +23677,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   skeleton: [
     "components/ui/skeleton",
@@ -23262,6 +23714,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/label-classes",
     "lib/merge-class-name",
     "lib/slider-math",
+    "lib/use-store",
   ],
   "slider-scale": [
     "components/ui/slider-scale",
@@ -23317,6 +23770,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/slope-chart-lines",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "small-multiples": [
     "components/charts/small-multiples",
@@ -23361,6 +23815,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/small-multiples-data",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "smooth-list": [
     "components/effects/smooth-list",
@@ -23375,6 +23830,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/tabbable",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "sort-icon": ["components/icons/sort-icon", "lib/state-icon"],
   "sortable-list": [
@@ -23398,6 +23854,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "sortable-tree": [
     "components/ui/sortable-tree",
@@ -23423,6 +23880,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/tree-data",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   sources: [
     "components/ui/sources",
@@ -23458,6 +23916,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/tabbable",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "spam-trap": ["components/ui/spam-trap", "lib/read-spam-trap"],
   sparkline: [
@@ -23541,6 +24000,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/split-input-math",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "split-layout": [
     "components/ui/split-layout",
@@ -23568,6 +24028,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/text-pieces",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "spoiler-text": [
     "components/effects/spoiler-text",
@@ -23578,6 +24039,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/change-details",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "spotlight-card": [
     "components/effects/spotlight-card",
@@ -23591,6 +24053,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/hold-hidden-inputs",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   stack: [
     "components/ui/stack",
@@ -23639,6 +24102,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   stat: [
     "components/ui/stat",
@@ -23659,6 +24123,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   status: [
     "components/ui/status",
@@ -23767,6 +24232,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/tabbable",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "sticky-cards": [
     "components/effects/sticky-cards",
@@ -23784,6 +24250,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/scroll-range",
     "lib/sticky-cards-layout",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "stock-status": [
     "components/ui/stock-status",
@@ -23854,6 +24321,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "streaming-text": [
     "components/ui/streaming-text",
@@ -23868,6 +24336,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/complete-markdown",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "subscription-options": [
     "components/ui/subscription-options",
@@ -23901,6 +24370,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "success-illustrations": ["components/ui/success-illustrations", "components/ui/illustration"],
   "sunburst-chart": [
@@ -23945,6 +24415,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/sunburst-layout",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "support-table": [
     "components/ui/support-table",
@@ -23990,6 +24461,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "swipe-actions": [
     "components/ui/swipe-actions",
@@ -24018,6 +24490,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   switch: ["components/ui/switch", "hooks/use-form-reset", "lib/merge-class-name"],
   "tab-nav": [
@@ -24043,6 +24516,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   table: [
     "components/ui/table",
@@ -24206,6 +24680,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "table-booking": [
@@ -24309,6 +24784,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   "table-of-contents": [
@@ -24336,6 +24812,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "table-screen": [
     "components/charts/sparkline",
@@ -24503,6 +24980,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/window-layout",
   ],
   tabs: [
@@ -24528,6 +25006,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "tabs-sync": [
     "components/ui/tabs-sync",
@@ -24556,6 +25035,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   tag: [
     "components/ui/tag",
@@ -24664,6 +25144,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "tax-id-field": [
     "components/ui/tax-id-field",
@@ -24692,6 +25173,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/tax-id",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "team-grid": [
     "components/ui/button",
@@ -24793,6 +25275,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "team-leaders": [
     "components/ui/button",
@@ -24911,6 +25394,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "testimonial-split": [
     "components/icons/chevron-toggle-icon",
@@ -24979,6 +25463,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "testimonials-carousel": [
     "components/icons/chevron-toggle-icon",
@@ -25058,6 +25543,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "testimonials-cases": [
     "components/icons/chevron-toggle-icon",
@@ -25126,6 +25612,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "testimonials-grid": [
     "components/icons/chevron-toggle-icon",
@@ -25193,6 +25680,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   text: [
     "components/ui/text",
@@ -25215,6 +25703,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/near-control",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "text-ring": [
     "components/effects/text-ring",
@@ -25238,6 +25727,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/scroll-range",
     "lib/text-pieces",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   textarea: [
     "components/ui/textarea",
@@ -25258,6 +25748,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/remembered",
     "lib/theme-script",
     "lib/theme-settings",
+    "lib/use-store",
   ],
   "theme-scope": [
     "components/ui/theme-scope",
@@ -25296,6 +25787,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "thinking-indicator": [
     "components/ui/thinking-indicator",
@@ -25337,6 +25829,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/tabbable",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "tile-map": [
     "components/charts/tile-map",
@@ -25375,6 +25868,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/tile-map-layouts",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "tilt-card": [
     "components/effects/tilt-card",
@@ -25388,6 +25882,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/hold-hidden-inputs",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "time-field": [
     "components/ui/time-field",
@@ -25408,6 +25903,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/field-styles",
     "lib/field-variants",
     "lib/time-zone",
+    "lib/use-store",
   ],
   "time-grid": [
     "components/ui/time-grid",
@@ -25428,6 +25924,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/tabbable",
     "lib/time-grid-rows",
     "lib/time-zone",
+    "lib/use-store",
   ],
   "time-picker": [
     "components/ui/time-picker",
@@ -25475,6 +25972,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "time-range-field": [
     "components/ui/time-range-field",
@@ -25527,6 +26025,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-range-text",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "time-slots": [
     "components/ui/time-slots",
@@ -25546,6 +26045,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "time-zone-select": [
     "components/ui/time-zone-select",
@@ -25570,6 +26070,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/time-zone",
     "lib/time-zone-select-data",
+    "lib/use-store",
   ],
   timeline: [
     "components/ui/timeline",
@@ -25626,6 +26127,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/timeline-spans",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   timer: [
     "components/ui/timer",
@@ -25643,6 +26145,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   toast: [
     "components/ui/toast",
@@ -25715,6 +26218,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/tool-approval-text",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "tool-call": [
     "components/ui/tool-call",
@@ -25759,6 +26263,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/tool-call-text",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "tool-picker": [
     "components/ui/tool-picker",
@@ -25898,6 +26403,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   tour: [
     "components/ui/tour",
@@ -25938,6 +26444,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "trace-chart": [
     "components/charts/trace-chart",
@@ -26005,6 +26512,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/trace-chart-rows",
     "lib/trace-tree",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "transaction-list": [
     "components/ui/transaction-list",
@@ -26042,6 +26550,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/transaction-list-days",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   transcript: [
     "components/ui/transcript",
@@ -26072,6 +26581,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/text-pieces",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/webvtt",
   ],
   "transfer-details": [
@@ -26117,6 +26627,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/toggle-style",
     "lib/transfer-code",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "transfer-list": [
     "components/ui/transfer-list",
@@ -26155,6 +26666,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/rate-limit",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "transfer-progress-icon": ["components/icons/transfer-progress-icon", "lib/state-icon"],
   "tree-select": [
@@ -26210,6 +26722,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/tree-data",
     "lib/tree-select-options",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "tree-view": [
     "components/ui/tree-view",
@@ -26302,6 +26815,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "two-step-setup": [
     "components/icons/copy-check-icon",
@@ -26409,6 +26923,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/toggle-style",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   typewriter: [
     "components/effects/typewriter",
@@ -26425,6 +26940,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/text-pieces",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "undo-toast": [
     "components/ui/undo-toast",
@@ -26471,8 +26987,9 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/unit-data",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
-  "use-address-state": ["hooks/use-address-state", "lib/date-utils"],
+  "use-address-state": ["hooks/use-address-state", "lib/date-utils", "lib/use-store"],
   "use-announce": ["hooks/use-announce"],
   "use-async-action": ["hooks/use-async-action"],
   "use-async-options": [
@@ -26490,11 +27007,12 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-page-visible",
     "hooks/use-reduced-motion",
     "hooks/use-stable-callback",
+    "lib/use-store",
   ],
-  "use-breakpoint": ["hooks/use-breakpoint", "lib/media-store"],
+  "use-breakpoint": ["hooks/use-breakpoint", "lib/media-store", "lib/use-store"],
   "use-click-outside": ["hooks/use-click-outside", "hooks/use-attach", "hooks/use-stable-callback"],
   "use-confirm-press": ["hooks/use-confirm-press", "hooks/use-stable-callback"],
-  "use-connection": ["hooks/use-connection", "hooks/use-page-visible"],
+  "use-connection": ["hooks/use-connection", "hooks/use-page-visible", "lib/use-store"],
   "use-controllable-state": ["hooks/use-controllable-state", "hooks/use-stable-callback"],
   "use-copy": ["hooks/use-copy", "hooks/use-stable-callback", "lib/copy-text"],
   "use-data-table": [
@@ -26502,6 +27020,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-hydrated",
     "lib/query-conditions",
     "lib/table-model",
+    "lib/use-store",
   ],
   "use-date-segments": [
     "hooks/use-date-segments",
@@ -26511,6 +27030,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/date-segments",
     "lib/date-utils",
     "lib/time-zone",
+    "lib/use-store",
   ],
   "use-date-settings": [
     "hooks/use-date-settings",
@@ -26519,8 +27039,9 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/date-format",
     "lib/date-utils",
     "lib/time-zone",
+    "lib/use-store",
   ],
-  "use-deadline": ["hooks/use-deadline"],
+  "use-deadline": ["hooks/use-deadline", "lib/use-store"],
   "use-debounced-callback": [
     "hooks/use-debounced-callback",
     "hooks/use-isomorphic-layout-effect",
@@ -26529,7 +27050,12 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/rate-limit",
   ],
   "use-debounced-value": ["hooks/use-debounced-value", "hooks/use-isomorphic-layout-effect"],
-  "use-dismissed": ["hooks/use-dismissed", "hooks/use-remembered", "lib/remembered"],
+  "use-dismissed": [
+    "hooks/use-dismissed",
+    "hooks/use-remembered",
+    "lib/remembered",
+    "lib/use-store",
+  ],
   "use-document-order": ["hooks/use-document-order", "hooks/use-isomorphic-layout-effect"],
   "use-document-title": ["hooks/use-document-title", "hooks/use-isomorphic-layout-effect"],
   "use-draft": ["hooks/use-draft", "lib/remembered"],
@@ -26541,6 +27067,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-reduced-motion",
     "hooks/use-stable-callback",
     "lib/hotkey",
+    "lib/use-store",
   ],
   "use-edge-inset": [
     "hooks/use-edge-inset",
@@ -26549,7 +27076,13 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/hotkey",
     "lib/observe-size",
   ],
-  "use-elapsed": ["hooks/use-elapsed", "hooks/use-now", "lib/date-utils", "lib/time-zone"],
+  "use-elapsed": [
+    "hooks/use-elapsed",
+    "hooks/use-now",
+    "lib/date-utils",
+    "lib/time-zone",
+    "lib/use-store",
+  ],
   "use-element-size": [
     "hooks/use-element-size",
     "hooks/use-isomorphic-layout-effect",
@@ -26563,6 +27096,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-isomorphic-layout-effect",
     "hooks/use-page-visible",
     "hooks/use-stable-callback",
+    "lib/use-store",
   ],
   "use-event-drag": [
     "hooks/use-event-drag",
@@ -26582,6 +27116,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/time-zone",
     "lib/tone-styles",
+    "lib/use-store",
   ],
   "use-event-listener": [
     "hooks/use-event-listener",
@@ -26614,10 +27149,10 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/hotkey",
     "lib/tabbable",
   ],
-  "use-hash": ["hooks/use-hash", "hooks/use-isomorphic-layout-effect"],
+  "use-hash": ["hooks/use-hash", "hooks/use-isomorphic-layout-effect", "lib/use-store"],
   "use-held-key": ["hooks/use-held-key", "hooks/use-stable-callback", "lib/hotkey"],
   "use-hotkey": ["hooks/use-hotkey", "hooks/use-attach", "hooks/use-stable-callback", "lib/hotkey"],
-  "use-hydrated": ["hooks/use-hydrated"],
+  "use-hydrated": ["hooks/use-hydrated", "lib/use-store"],
   "use-idle": ["hooks/use-idle", "hooks/use-stable-callback"],
   "use-image-colors": [
     "hooks/use-image-colors",
@@ -26627,20 +27162,21 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   ],
   "use-image-status": ["hooks/use-image-status"],
   "use-in-view": ["hooks/use-in-view"],
-  "use-input-kind": ["hooks/use-input-kind", "lib/hotkey"],
+  "use-input-kind": ["hooks/use-input-kind", "lib/hotkey", "lib/use-store"],
   "use-interval": ["hooks/use-interval", "hooks/use-stable-callback"],
   "use-is-cut": ["hooks/use-is-cut"],
   "use-isomorphic-layout-effect": ["hooks/use-isomorphic-layout-effect"],
-  "use-keyboard-inset": ["hooks/use-keyboard-inset", "lib/hotkey"],
+  "use-keyboard-inset": ["hooks/use-keyboard-inset", "lib/hotkey", "lib/use-store"],
   "use-layout-motion": [
     "hooks/use-layout-motion",
     "hooks/use-isomorphic-layout-effect",
     "hooks/use-reduced-motion",
     "hooks/use-stable-callback",
+    "lib/use-store",
   ],
   "use-leave-guard": ["hooks/use-leave-guard", "hooks/use-stable-callback", "lib/link-click"],
   "use-long-press": ["hooks/use-long-press"],
-  "use-media-query": ["hooks/use-media-query", "lib/media-store"],
+  "use-media-query": ["hooks/use-media-query", "lib/media-store", "lib/use-store"],
   "use-media-state": ["hooks/use-media-state"],
   "use-merged-refs": ["hooks/use-merged-refs", "hooks/use-isomorphic-layout-effect"],
   "use-money": [
@@ -26649,14 +27185,20 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/currency-digits",
     "lib/decimal-text",
     "lib/money",
+    "lib/use-store",
   ],
   "use-motion-scope": ["hooks/use-motion-scope"],
-  "use-now": ["hooks/use-now", "lib/date-utils", "lib/time-zone"],
+  "use-now": ["hooks/use-now", "lib/date-utils", "lib/time-zone", "lib/use-store"],
   "use-object-url": ["hooks/use-object-url"],
   "use-optimistic-value": ["hooks/use-optimistic-value"],
   "use-overflow-items": ["hooks/use-overflow-items"],
   "use-page-visible": ["hooks/use-page-visible"],
-  "use-pan-zoom": ["hooks/use-pan-zoom", "hooks/use-reduced-motion", "lib/observe-size"],
+  "use-pan-zoom": [
+    "hooks/use-pan-zoom",
+    "hooks/use-reduced-motion",
+    "lib/observe-size",
+    "lib/use-store",
+  ],
   "use-passkey": [
     "hooks/use-passkey",
     "hooks/use-form-submit",
@@ -26667,8 +27209,8 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   "use-previous": ["hooks/use-previous"],
   "use-print": ["hooks/use-print", "hooks/use-stable-callback"],
   "use-records": ["hooks/use-records"],
-  "use-reduced-motion": ["hooks/use-reduced-motion"],
-  "use-remembered": ["hooks/use-remembered", "lib/remembered"],
+  "use-reduced-motion": ["hooks/use-reduced-motion", "lib/use-store"],
+  "use-remembered": ["hooks/use-remembered", "lib/remembered", "lib/use-store"],
   "use-resend": [
     "hooks/use-resend",
     "hooks/use-deadline",
@@ -26676,6 +27218,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-remembered",
     "hooks/use-stable-callback",
     "lib/remembered",
+    "lib/use-store",
   ],
   "use-resize-handle": ["hooks/use-resize-handle"],
   "use-resize-observer": [
@@ -26699,12 +27242,13 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   ],
   "use-scroll-progress": ["hooks/use-scroll-progress", "hooks/use-attach", "lib/scroll-range"],
   "use-scroll-restore": ["hooks/use-scroll-restore"],
-  "use-scroll-spy": ["hooks/use-scroll-spy", "hooks/use-reduced-motion"],
+  "use-scroll-spy": ["hooks/use-scroll-spy", "hooks/use-reduced-motion", "lib/use-store"],
   "use-scroll-state": ["hooks/use-scroll-state"],
   "use-smooth-text": [
     "hooks/use-smooth-text",
     "hooks/use-page-visible",
     "hooks/use-reduced-motion",
+    "lib/use-store",
   ],
   "use-sound": ["hooks/use-sound", "hooks/use-stable-callback"],
   "use-stable-callback": ["hooks/use-stable-callback"],
@@ -26715,6 +27259,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-stick-to-bottom",
     "hooks/use-isomorphic-layout-effect",
     "hooks/use-reduced-motion",
+    "lib/use-store",
   ],
   "use-target-rect": ["hooks/use-target-rect"],
   "use-text-fit": [
@@ -26732,6 +27277,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-theme-reveal",
     "hooks/use-reduced-motion",
     "hooks/use-stable-callback",
+    "lib/use-store",
   ],
   "use-throttled-callback": [
     "hooks/use-throttled-callback",
@@ -26752,15 +27298,21 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   "use-undo": ["hooks/use-undo"],
   "use-virtual-rows": ["hooks/use-virtual-rows"],
   "use-voice-recorder": ["hooks/use-voice-recorder", "hooks/use-stable-callback"],
-  "use-wake-lock": ["hooks/use-wake-lock", "hooks/use-hydrated", "hooks/use-page-visible"],
+  "use-wake-lock": [
+    "hooks/use-wake-lock",
+    "hooks/use-hydrated",
+    "hooks/use-page-visible",
+    "lib/use-store",
+  ],
   "use-web-font": [
     "hooks/use-web-font",
     "hooks/use-isomorphic-layout-effect",
     "hooks/use-stable-callback",
     "lib/load-web-font",
+    "lib/use-store",
   ],
   "use-why-render": ["hooks/use-why-render"],
-  "use-window-size": ["hooks/use-window-size"],
+  "use-window-size": ["hooks/use-window-size", "lib/use-store"],
   "user-menu": [
     "components/ui/user-menu",
     "components/icons/theme-icon",
@@ -26804,6 +27356,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "variant-matrix": [
     "components/ui/variant-matrix",
@@ -26833,6 +27386,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/table-file",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/variant-options",
   ],
   "variant-picker": [
@@ -26864,6 +27418,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/variant-options",
   ],
   "venn-diagram": [
@@ -26903,6 +27458,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/popup-styles",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/venn-circles",
     "lib/venn-labels",
     "lib/venn-sets",
@@ -26953,6 +27509,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "video-embed": [
     "components/ui/video-embed",
@@ -26970,6 +27527,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/safe-url",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "video-player": [
     "components/ui/video-player",
@@ -27011,6 +27569,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/webvtt",
   ],
   "video-thumbnail": [
@@ -27028,6 +27587,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/media-time",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/webvtt",
   ],
   "view-swap": [
@@ -27042,6 +27602,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/effect-numbers",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "violin-chart": [
     "components/charts/violin-chart",
@@ -27082,6 +27643,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "virtual-list": [
     "components/ui/virtual-list",
@@ -27118,6 +27680,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/table-model",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "voice-input": [
     "components/ui/voice-input",
@@ -27168,6 +27731,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "voice-orb": [
     "components/ui/voice-orb",
@@ -27185,6 +27749,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/glow",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "voice-picker": [
     "components/ui/voice-picker",
@@ -27243,6 +27808,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "volume-icon": ["components/icons/volume-icon", "lib/state-icon"],
   vote: [
@@ -27270,6 +27836,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   voucher: [
     "components/ui/voucher",
@@ -27320,6 +27887,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "waffle-chart": [
     "components/charts/waffle-chart",
@@ -27351,6 +27919,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/popup-styles",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/waffle-cells",
   ],
   "waterfall-chart": [
@@ -27392,6 +27961,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/status-styles",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/waterfall-steps",
   ],
   watermark: [
@@ -27439,6 +28009,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/observe-size",
     "lib/script-address",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   waves: [
     "components/effects/waves",
@@ -27483,6 +28054,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "weekday-picker": [
     "components/ui/weekday-picker",
@@ -27503,6 +28075,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "weight-text": [
     "components/effects/weight-text",
@@ -27523,6 +28096,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/text-copies",
     "lib/text-pieces",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   "wheel-picker": [
     "components/ui/wheel-picker",
@@ -27541,6 +28115,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/date-utils",
     "lib/observe-size",
     "lib/time-zone",
+    "lib/use-store",
   ],
   "wishlist-button": [
     "components/ui/wishlist-button",
@@ -27588,6 +28163,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
   wizard: [
     "components/ui/wizard",
@@ -27669,6 +28245,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/time-zone",
     "lib/unwrap-element",
+    "lib/use-store",
     "lib/workflow-node-context",
   ],
   "workspace-switcher": [
@@ -27737,5 +28314,6 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/tone-styles",
     "lib/unwrap-element",
+    "lib/use-store",
   ],
 };

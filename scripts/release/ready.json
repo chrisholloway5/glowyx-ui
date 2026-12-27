@@ -499,7 +499,8 @@
       "ics": "ICS | Writes calendar files that every calendar app opens.",
       "parse-ansi": "Parse ANSI | Reads the colour codes in a program's output and gives pieces of text with their look.",
       "theme-derive": "Theme Derive | Makes a whole checked theme from three colours, a corner and a temperament.",
-      "theme-export": "Theme Export | Writes and reads a theme as our CSS, shadcn variables or a token file."
+      "theme-export": "Theme Export | Writes and reads a theme as our CSS, shadcn variables or a token file.",
+      "use-store": "Use Store | What only a browser knows, with the server's answer until its page stands, on React 18 too."
     },
     "fonts-sans": {
       "font-abeezee": "ABeeZee | A sans for children who learn to read, with an italic that leads to handwriting.",

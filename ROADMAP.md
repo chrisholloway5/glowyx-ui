@@ -20,9 +20,9 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 11 of 16 points finished | 418 finished, 6 to come, 436 fonts and pairings finished |
+| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 11 of 16 points finished | 419 finished, 6 to come, 436 fonts and pairings finished |
 | [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 1,083 to come |
-| [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 778 to come |
+| [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 777 to come |
 | [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 643 to come |
 | [0.2.2: fixes](#022-fixes) | **out, the newest** |  |
 | [0.2.1: fixes](#021-fixes) | out |  |
@@ -243,7 +243,7 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 
 <!-- sync:finished -->
 
-**854 pieces wait for 0.3.0.** [The page on 0.3.0](docs/roadmap/0.3.0.md) says of each what it is.
+**855 pieces wait for 0.3.0.** [The page on 0.3.0](docs/roadmap/0.3.0.md) says of each what it is.
 
 <details>
 <summary>Components: 198</summary>
@@ -328,10 +328,10 @@ Admin Panel, AI Chat, Documentation, Magazine, Portfolio, Restaurant, Software P
 </details>
 
 <details>
-<summary>For developers: 9</summary>
+<summary>For developers: 10</summary>
 
 - **Hooks:** useEventDrag, useRouterLinks, useWebFont
-- **Helpers without a page of their own:** Gantt Scale, Hierarchy Trail, ICS, Parse ANSI, Theme Derive, Theme Export
+- **Helpers without a page of their own:** Gantt Scale, Hierarchy Trail, ICS, Parse ANSI, Theme Derive, Theme Export, Use Store
 
 </details>
 
@@ -607,7 +607,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 <!-- sync:plan-0.3.0 -->
 
-**By name:** 418 finished, 6 to come, 436 fonts and pairings finished. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 820 React components.
+**By name:** 419 finished, 6 to come, 436 fonts and pairings finished. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 820 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -619,7 +619,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 | Sections and pages for apps | 41 | 0 | 3 |
 | Sections and pages for shops and bookings | 20 | 0 | 0 |
 | Whole templates | 7 | 0 | 3 |
-| For developers | 9 | 0 | 0 |
+| For developers | 10 | 0 | 0 |
 | Fonts | 436 | 0 | 0 |
 
 Still to come in 0.3.0:
@@ -948,7 +948,7 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 
 <!-- sync:plan-0.5.0 -->
 
-**By name:** 778 to come. [The page on 0.5.0](docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 2,553 React components.
+**By name:** 777 to come. [The page on 0.5.0](docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 2,553 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -960,7 +960,7 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 | Sections and pages for apps | 0 | 0 | 77 |
 | Sections and pages for shops and bookings | 0 | 0 | 1 |
 | Whole templates | 0 | 0 | 7 |
-| For developers | 0 | 0 | 9 |
+| For developers | 0 | 0 | 8 |
 | Themes and styles | 0 | 0 | 37 |
 
 Still to come in 0.5.0:
@@ -1048,9 +1048,9 @@ Charity, Insurance Claims, Podcast, Public Services, Purchasing, Trip Companion,
 </details>
 
 <details>
-<summary>For developers: 9</summary>
+<summary>For developers: 8</summary>
 
-- **Hooks:** useCrossFilter, useFilePicker, useScript, useSelection, useStore, useTextSelection, useTextStream, useWebSocket
+- **Hooks:** useCrossFilter, useFilePicker, useScript, useSelection, useTextSelection, useTextStream, useWebSocket
 - **Helpers without a page of their own:** runMany
 
 </details>

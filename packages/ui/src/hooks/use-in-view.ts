@@ -1,7 +1,6 @@
 "use client";
 
-import { type RefObject, useEffect, useRef, useState } from "react";
-import { useStore } from "../lib/use-store.js";
+import { type RefObject, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 export interface UseInViewOptions {
   /**
@@ -104,7 +103,11 @@ export function useInView(ref: RefObject<Element | null>, options: UseInViewOpti
   const { rootMargin, root, once = false, initial = false, onInViewChange } = options;
   const amount = Math.min(1, Math.max(0, options.amount || 0));
   const [inView, setInView] = useState(initial);
-  const unsupported = useStore(subscribeToNothing, lacksObserver, lacksObserverOnServer);
+  const unsupported = useSyncExternalStore(
+    subscribeToNothing,
+    lacksObserver,
+    lacksObserverOnServer,
+  );
   const answer = unsupported || inView;
   const watched = useRef<(Area & { stop: () => void }) | null>(null);
   /** What the last look said. `initial` is no look. */

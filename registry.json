@@ -28181,6 +28181,18 @@
       ]
     },
     {
+      "name": "use-store",
+      "type": "registry:lib",
+      "title": "Use Store",
+      "description": "What only a browser knows, with the server's answer until its page stands, on React 18 too.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/use-store.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "use-after-press",
       "type": "registry:hook",
       "title": "useAfterPress",

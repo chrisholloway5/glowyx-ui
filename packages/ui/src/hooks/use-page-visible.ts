@@ -1,6 +1,6 @@
 "use client";
 
-import { useStore } from "../lib/use-store.js";
+import { useSyncExternalStore } from "react";
 
 function subscribe(onChange: () => void): () => void {
   if (typeof document === "undefined") return () => {};
@@ -19,5 +19,5 @@ function getServerSnapshot(): boolean {
 /** `false` while the browser tab is hidden. Always `true` on the server. */
 export function usePageVisible(): boolean {
   // A new function each time, as in useReducedMotion.
-  return useStore(subscribe, () => getSnapshot(), getServerSnapshot);
+  return useSyncExternalStore(subscribe, () => getSnapshot(), getServerSnapshot);
 }
