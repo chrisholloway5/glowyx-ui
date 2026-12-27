@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { needs } from "./engines.js";
 import { openPiece } from "./page.js";
 
 const tag = "@engines";
@@ -115,7 +116,8 @@ test("stands wider rather than cutting many links, and inside the window", async
   }
 });
 
-test("has no glass for people who ask for less of it", async ({ page }) => {
+test("has no glass for people who ask for less of it", async ({ page, browserName }) => {
+  needs("less transparency", browserName);
   const client = await page.context().newCDPSession(page);
   await client.send("Emulation.setEmulatedMedia", {
     features: [{ name: "prefers-reduced-transparency", value: "reduce" }],

@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { settled } from "../support.js";
+import { needs } from "./engines.js";
 import { itemPage } from "./page.js";
 
 const { open } = itemPage("ask-selection");
@@ -146,8 +147,8 @@ test("keys mark, open it, run it and close it, and the words stay marked @engine
   expect(await selected(page)).toBe(words);
 });
 
-// Safari takes the selection away as the button gets the focus, and the bar with it.
-test("follows the area in the tab order", async ({ page }) => {
+test("follows the area in the tab order", async ({ page, browserName }) => {
+  needs("a selection that stays when a button gets the focus", browserName);
   await open(page, "Chat");
   await mark(page, ["answer", 3], ["answer", 17]);
   await expect(bar(page)).toBeVisible();

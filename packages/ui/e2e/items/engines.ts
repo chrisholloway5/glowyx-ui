@@ -22,11 +22,29 @@ const only = {
   ],
   "a dropped folder": [["chromium"], "Only Chromium lets a test drop a folder"],
   "a passkey": [["chromium"], "Only Chromium has a key for tests, which no hand has to touch"],
-  "a permission taken back": [["chromium"], "Only Chromium lets a test say no for somebody"],
+  "a permission taken back": [
+    ["chromium", "firefox"],
+    "Playwright's WebKit can't say no for somebody, and doesn't tell an open page",
+  ],
+  "less transparency": [
+    ["chromium"],
+    "Only Chromium asks the system for prefers-reduced-transparency",
+  ],
   "a device's font by its full name": [
     ["chromium", "firefox"],
     "WebKit on Linux only finds a font of the device by the name of its family",
   ],
+  "a format of its own in the clipboard": [
+    ["chromium", "webkit"],
+    "Firefox without a window keeps only text and HTML in the clipboard",
+  ],
+  "a selection that stays when a button gets the focus": [
+    ["chromium", "firefox"],
+    "Safari takes the selection away then",
+  ],
+  "a microphone": [["chromium", "firefox"], "Playwright's WebKit lets no page have a microphone"],
+  "a camera": [["chromium", "firefox"], "Playwright's WebKit lets no page have a camera"],
+  "two cameras": [["chromium"], "Only Chromium pretends to have two cameras"],
   "words read out": [["chromium"], "Only Chromium tells what it reads out"],
   "counts of layouts": [["chromium"], "Only Chromium counts its layouts for a test"],
 } as const satisfies Record<string, readonly [readonly string[], string]>;
