@@ -1,5 +1,6 @@
 import { act, render, renderHook, screen } from "@testing-library/react";
 import { memo, StrictMode } from "react";
+import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { type UseItemListOptions, type UseItemListReturn, useItemList } from "./use-item-list.js";
 
@@ -17,7 +18,25 @@ function Pizza() {
   return <Topping has={toppings.has} />;
 }
 
+/** Shows the key of each entry, as an app does that ties a label to a field. */
+function Keys() {
+  return useItemList(["Basil", "Basil"]).items.map(({ key }) => <i key={key} id={key} />);
+}
+
 describe("useItemList", () => {
+  it("gives the same keys on a server and in the browser", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const container = document.body.appendChild(document.createElement("div"));
+    container.innerHTML = renderToString(<Keys />);
+    const ids = () => [...container.querySelectorAll("i")].map((entry) => entry.id);
+    const before = ids();
+    render(<Keys />, { container, hydrate: true });
+    expect(before).toHaveLength(2);
+    expect(ids()).toEqual(before);
+    expect(error).not.toHaveBeenCalled();
+    error.mockRestore();
+  });
+
   it("adds up three calls of one event", () => {
     const { result } = list(["a"]);
     act(() => {
