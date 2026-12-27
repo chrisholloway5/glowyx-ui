@@ -391,6 +391,11 @@ export const guide: Guide = {
             <InlineCode>node16</InlineCode> or <InlineCode>nodenext</InlineCode>, not with the old{" "}
             <InlineCode>node</InlineCode>.
           </P>
+          <P>
+            One component isn't in <InlineCode>glowyx-ui</InlineCode> itself: the{" "}
+            <A href="/docs/components/rich-text-editor/">Rich Text Editor</A>. Import it from{" "}
+            <InlineCode>glowyx-ui/rich-text-editor</InlineCode>, with Lexical installed beside it.
+          </P>
         </>
       ),
     },

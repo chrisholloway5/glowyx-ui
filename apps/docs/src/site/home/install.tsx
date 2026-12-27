@@ -55,7 +55,7 @@ export function Install() {
         <Route title="Install the package">
           <p>
             {npm.released
-              ? `${inDigits(npm.published)} from one import, updated by npm. Today that is version ${npmVersion()}.`
+              ? `${inDigits(npm.published)} in one package, updated by npm. Today that is version ${npmVersion()}.`
               : firstRelease}{" "}
             With Tailwind CSS you add our theme to your stylesheet. Without it you import a
             ready-made one. <TextLink href="/docs/getting-started/">Getting started</TextLink> has

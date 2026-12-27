@@ -135,7 +135,7 @@ export const guide: Guide = {
               since links use it.
             </li>
             <li>
-              <InlineCode>--input</InlineCode>, <InlineCode>--ring</InlineCode> and the five chart
+              <InlineCode>--input</InlineCode>, <InlineCode>--ring</InlineCode> and the twelve chart
               colours are at 3:1 or more against the page, cards and popovers.
             </li>
           </List>
@@ -149,7 +149,8 @@ export const guide: Guide = {
         <>
           <P>
             A chart draws its series in <InlineCode>--chart-1</InlineCode> to{" "}
-            <InlineCode>--chart-5</InlineCode>. Our theme sets them, and adding a chart with the CLI
+            <InlineCode>--chart-5</InlineCode>, and many charts go on to{" "}
+            <InlineCode>--chart-8</InlineCode>. Our theme sets them, and adding a chart with the CLI
             brings them, unless your app has its own.
           </P>
           <P>
