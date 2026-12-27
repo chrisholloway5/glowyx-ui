@@ -82,9 +82,9 @@ export function useGridRights<Row>({
   );
   const problemOf = useCallback(
     (column: DataColumn<Row>, row: Row, value: unknown): string | undefined => {
-      const own = column.validate?.(value, row);
-      const kind = own ? undefined : editorOf(column)?.misread?.(value, column);
-      return own || (kind && misread(kind));
+      // First, so that a check for numbers never gets a text.
+      const kind = editorOf(column)?.misread?.(value, column);
+      return kind ? misread(kind) : column.validate?.(value, row) || undefined;
     },
     [editorOf, misread],
   );

@@ -383,6 +383,18 @@ describe("DataGrid's edits", () => {
     expect(asked).toHaveBeenCalledTimes(1);
   });
 
+  it("asks `validate` only of what could be read", () => {
+    const validate = vi.fn((value: unknown) => ((value as number).toFixed(0) ? "Too dear" : ""));
+    render(
+      <Sheet
+        start={[{ ...(products[0] as Product), price: "many" as never }, products[1] as Product]}
+        cols={columns.map((column) => (column.id === "price" ? { ...column, validate } : column))}
+      />,
+    );
+    expect(cell(0, 1)).toHaveAccessibleDescription("This is not a number");
+    expect(cell(1, 1)).toHaveAccessibleDescription("Too dear");
+  });
+
   it("says that a cell is fixed, and only once for a grid that is", async () => {
     const user = userEvent.setup();
     const { rerender } = render(<Sheet />);
