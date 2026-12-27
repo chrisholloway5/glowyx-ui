@@ -190,14 +190,14 @@ export interface RecentRecordsOwnProps {
   storageKey?: string | undefined;
   /** How many that aren't pinned are kept under `storageKey`. Default 20. */
   max?: number | undefined;
-  /** The `id` of the record that is open now, which isn't listed. */
-  current?: string | undefined;
+  /** The record that is open now, which isn't listed: its `id`, with its kind where two may share one. */
+  current?: string | { id: string; kind: string } | undefined;
   /** A label and an icon for each kind. */
   kinds?: Readonly<Record<string, { label: string; icon?: ReactNode }>> | undefined;
   /** Called when one is pinned or unpinned. With `records`, without it there is no pin. */
-  onPinnedChange?: ((id: string, pinned: boolean) => void) | undefined;
+  onPinnedChange?: ((id: string, pinned: boolean, record: RecentRecord) => void) | undefined;
   /** Called when one is removed. With `records`, without it there is no cross. */
-  onRemove?: ((id: string) => void) | undefined;
+  onRemove?: ((id: string, record: RecentRecord) => void) | undefined;
   /** A button that opens them, or a list in the page. Default "popover". */
   variant?: "popover" | "list" | undefined;
   /** The size of the rows and the button. Default "md". */
@@ -244,20 +244,23 @@ export const RecentRecords = forwardRef<HTMLElement, RecentRecordsProps>(functio
     own || onPinnedChange
       ? (record: RecentRecord, pinned: boolean) => {
           if (own) kept.pin(record.id, pinned, record.kind);
-          onPinnedChange?.(record.id, pinned);
+          onPinnedChange?.(record.id, pinned, record);
         }
       : undefined;
   const remove =
     own || onRemove
       ? (record: RecentRecord) => {
           if (own) kept.remove(record.id, record.kind);
-          onRemove?.(record.id);
+          onRemove?.(record.id, record);
         }
       : undefined;
 
+  const here = typeof current === "string" ? { id: current, kind: undefined } : current;
   const list = (inPopup: boolean) => (
     <RecordList
-      records={all.filter((record) => record.id !== current && safeUrl(record.href) !== null)}
+      records={all.filter(
+        (record) => !(here && is(record, here.id, here.kind)) && safeUrl(record.href) !== null,
+      )}
       known={given !== undefined || storageKey === undefined || kept.known}
       kinds={kinds}
       pin={pin}
@@ -382,9 +385,12 @@ function RecordList({
   const count = hits.length;
   const written = new Intl.NumberFormat(locale).format(count);
   const found = query.trim() === "" ? "" : count === 0 ? labels.none : labels.found(written, count);
+  const asked = useRef(query);
   useEffect(() => {
-    announce(found);
-  }, [found, announce]);
+    // Only for a search: that one was removed has been said already.
+    if (asked.current !== query) announce(found);
+    asked.current = query;
+  }, [query, found, announce]);
 
   const press = (event: MouseEvent, run: () => void, said: string) => {
     // The second half of a double press lands on what has moved under the pointer.

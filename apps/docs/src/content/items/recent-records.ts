@@ -19,19 +19,20 @@ const ownProps: PropDocs<RecentRecordsOwnProps> = {
     description: "How many that aren't pinned are kept under `storageKey`.",
   },
   current: {
-    type: "string",
-    description: "The `id` of the record that is open now, which is left out.",
+    type: "string | { id, kind }",
+    description:
+      "The record that is open now, which is left out: its `id`, with its kind where records of two kinds may share one.",
   },
   kinds: {
     type: "Record<string, { label: string; icon?: ReactNode }>",
     description: "The word and the icon of each kind.",
   },
   onPinnedChange: {
-    type: "(id: string, pinned: boolean) => void",
+    type: "(id: string, pinned: boolean, record: RecentRecord) => void",
     description: "Called when one is pinned. With `records`, without it there is no pin.",
   },
   onRemove: {
-    type: "(id: string) => void",
+    type: "(id: string, record: RecentRecord) => void",
     description: "Called when one is removed. With `records`, without it there is no cross.",
   },
   variant: {

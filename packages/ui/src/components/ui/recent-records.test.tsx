@@ -127,7 +127,7 @@ describe("RecentRecords", () => {
     fireEvent.click(cross("Harbour"), { detail: 2 });
     expect(removed).not.toHaveBeenCalled();
     fireEvent.click(cross("Harbour"), { detail: 1 });
-    expect(removed).toHaveBeenCalledWith("2");
+    expect(removed).toHaveBeenCalledWith("2", expect.objectContaining({ kind: "order" }));
   });
 
   it("goes to the search when no row is left for the words", async () => {
@@ -176,8 +176,8 @@ describe("RecentRecords", () => {
     expect(links()).toEqual(["Seven"]);
     await userEvent.click(button("Pin Seven"));
     await userEvent.click(cross("Seven"));
-    expect(pinned).toHaveBeenCalledWith("7", true);
-    expect(removed).toHaveBeenCalledWith("7");
+    expect(pinned).toHaveBeenCalledWith("7", true, expect.objectContaining({ kind: "order" }));
+    expect(removed).toHaveBeenCalledWith("7", expect.objectContaining({ kind: "order" }));
     expect(JSON.parse(localStorage.getItem("mine") ?? "{}").value).toEqual(three);
     expect(
       renderToString(<RecentRecords variant="list" storageKey="mine" records={given} />),
@@ -224,8 +224,8 @@ describe("RecentRecords", () => {
     );
     await userEvent.click(button("Pin Meadow"));
     await userEvent.click(cross("Harbour"));
-    expect(pinned).toHaveBeenCalledWith("3", true);
-    expect(removed).toHaveBeenCalledWith("2");
+    expect(pinned).toHaveBeenCalledWith("3", true, expect.objectContaining({ kind: "order" }));
+    expect(removed).toHaveBeenCalledWith("2", expect.objectContaining({ kind: "order" }));
   });
 
   it("opens from a button, and closes when a link is followed", async () => {
@@ -385,5 +385,41 @@ describe("useRecentRecords", () => {
   it("leaves out what another hand has written", () => {
     localStorage.setItem("odd", JSON.stringify({ at: Date.now(), value: { no: "list" } }));
     expect(renderHook(() => useRecentRecords("odd")).result.current.records).toEqual([]);
+  });
+});
+
+describe("RecentRecords, while it is searched and across kinds", () => {
+  it("says what was removed while one searches, and not only how many are left", async () => {
+    render(<App start={[...three, record("4", "Meadow Farm")]} />);
+    await userEvent.type(screen.getByRole("searchbox"), "Meadow");
+    await waitFor(() => expect(said()).toContain("2 records"));
+    await userEvent.click(cross("Meadow"));
+    await waitFor(() => expect(said()).toContain("Meadow removed"));
+  });
+
+  it("tells the app which kind it is, and hides the open one of its kind only", async () => {
+    const onRemove = vi.fn();
+    const onPinnedChange = vi.fn();
+    const invoice = record("1", "Invoice", { kind: "invoice" });
+    const view = render(
+      <RecentRecords
+        variant="list"
+        records={[...three, invoice]}
+        onRemove={onRemove}
+        onPinnedChange={onPinnedChange}
+      />,
+    );
+    await userEvent.click(cross("Invoice"));
+    expect(onRemove).toHaveBeenCalledWith("1", invoice);
+    await userEvent.click(button("Pin Invoice"));
+    expect(onPinnedChange).toHaveBeenCalledWith("1", true, invoice);
+    view.rerender(
+      <RecentRecords
+        variant="list"
+        records={[...three, invoice]}
+        current={{ id: "1", kind: "order" }}
+      />,
+    );
+    expect(links()).toEqual(["Invoice", "Harbour", "Meadow"]);
   });
 });
