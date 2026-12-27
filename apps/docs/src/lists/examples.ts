@@ -1112,6 +1112,7 @@ export const examples = {
   "field-basic": () => import("../examples/field-basic.tsx"),
   "field-error": () => import("../examples/field-error.tsx"),
   "field-fieldset": () => import("../examples/field-fieldset.tsx"),
+  "field-several": () => import("../examples/field-several.tsx"),
   "field-terms": () => import("../examples/field-terms.tsx"),
   "field-trigger-basic": () => import("../examples/field-trigger-basic.tsx"),
   "field-trigger-drawer": () => import("../examples/field-trigger-drawer.tsx"),

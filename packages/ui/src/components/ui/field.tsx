@@ -27,7 +27,7 @@ const seen = new WeakSet<Element>();
  */
 function warnOfSeveral(field: Element | null): void {
   try {
-    if (process.env.NODE_ENV !== "production" && field && !seen.has(field)) {
+    if (process.env.NODE_ENV !== "production" && field) {
       const own = <E extends Element>(selector: string) =>
         [...field.querySelectorAll<E>(selector)].filter(
           (element) => element.closest("[data-slot=field]") === field,
@@ -37,7 +37,7 @@ function warnOfSeveral(field: Element | null): void {
       for (const input of inputs) seen.add(input);
       const given = inputs.map(({ name }) => name);
       queueMicrotask(() => {
-        const lost = inputs.findIndex(({ name }, i) => given[i] && name && name !== given[i]);
+        const lost = inputs.findIndex(({ name }, i) => name && name !== given[i]);
         const labels = own<HTMLLabelElement>("[data-slot=field-label]").reverse();
         // The last one names every control, also one in another label or with the same made-up id.
         const last = labels.find(({ id, htmlFor }, i) =>
@@ -47,8 +47,7 @@ function warnOfSeveral(field: Element | null): void {
               ([...other.querySelectorAll("[aria-labelledby]")].some(
                 (control) => control.getAttribute("aria-labelledby") === id,
               ) ||
-                (htmlFor &&
-                  htmlFor === other.htmlFor &&
+                (htmlFor === other.htmlFor &&
                   own("[id]").filter((control) => control.id === htmlFor).length > 1)),
           ),
         );
@@ -58,7 +57,7 @@ function warnOfSeveral(field: Element | null): void {
           `Glowyx UI: a Field has one name and one label, for one control. In this one, ${
             lost < 0
               ? `the label "${last?.textContent.trim()}" names another control too`
-              : `"${given[lost]}" is sent under the name "${inputs[lost]?.name}"`
+              : `${given[lost] ? `"${given[lost]}"` : "a control without a name"} is sent under the name "${inputs[lost]?.name}"`
           }. Give each control a Field of its own, and put each option of a RadioGroup or CheckboxGroup in a FieldItem.`,
         );
       });

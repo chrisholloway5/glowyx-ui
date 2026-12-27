@@ -371,7 +371,7 @@ describe("Field with several controls", () => {
     "Give each control a Field of its own, and put each option of a RadioGroup or CheckboxGroup in a FieldItem.";
 
   it("says once in development that a control is sent under another's name", async () => {
-    const two = (
+    const draw = (more: boolean) => (
       <Field>
         <FieldItem>
           <FieldLabel>
@@ -383,13 +383,15 @@ describe("Field with several controls", () => {
             <Checkbox name="offers" /> Offers
           </FieldLabel>
         </FieldItem>
+        {more && <Checkbox name="events" aria-label="Events" />}
       </Field>
     );
-    const { said, rerender } = await says(two);
+    const { said, rerender } = await says(draw(false));
     expect(said).toEqual([
       `Glowyx UI: a Field has one name and one label, for one control. In this one, "news" is sent under the name "offers". ${advice}`,
     ]);
-    expect((await says(two, rerender)).said).toHaveLength(1);
+    expect((await says(draw(false), rerender)).said).toHaveLength(1);
+    expect((await says(draw(true), rerender)).said).toHaveLength(1);
   });
 
   it("says it of a control that comes later", async () => {
@@ -403,6 +405,18 @@ describe("Field with several controls", () => {
     expect(said).toEqual([]);
     const later = await says(draw(true), rerender);
     expect(later.said).toEqual([expect.stringContaining('"other" is sent under the name "what"')]);
+  });
+
+  it("says it of a control without a name before one that has one", async () => {
+    const { said } = await says(
+      <Field>
+        <Input aria-label="Find a topic" />
+        <Checkbox name="offers" aria-label="Offers" />
+      </Field>,
+    );
+    expect(said).toEqual([
+      expect.stringContaining('a control without a name is sent under the name "offers"'),
+    ]);
   });
 
   it.each<[string, ReactElement]>([
@@ -550,21 +564,29 @@ describe("Field with several controls", () => {
   });
 
   it("says nothing of a second control without a name or label, or of two labels for one", async () => {
-    const { said } = await says(
+    const draw = (more: boolean) => (
       <>
         <Field name="email">
+          <FieldLabel htmlFor="native">Note</FieldLabel>
+          <textarea id="native" />
           <FieldLabel>Email</FieldLabel>
           <Input />
           <Checkbox aria-label="Show it" />
+        </Field>
+        <Field>
+          <Input name="street" aria-label="Street" />
+          {more && <Checkbox aria-label="Show it" />}
         </Field>
         <Field name="city">
           <FieldLabel>City</FieldLabel>
           <Input />
           <FieldLabel>Where you live</FieldLabel>
         </Field>
-      </>,
+      </>
     );
+    const { said, rerender } = await says(draw(false));
     expect(said).toEqual([]);
+    expect((await says(draw(true), rerender)).said).toEqual([]);
   });
 
   it("says nothing in production", async () => {
