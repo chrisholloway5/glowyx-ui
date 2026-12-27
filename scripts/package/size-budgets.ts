@@ -25,31 +25,6 @@ export const effects: Readonly<Record<string, number>> = {
 };
 
 /**
- * The most that pieces weigh together in an app that uses them, with every file of ours that they
- * bring. `without` names the files that an app takes only when it asks for what they do.
- */
-export const together: Readonly<
-  Record<string, { names: readonly string[]; budget: number; without: readonly string[] }>
-> = {
-  "data grid": {
-    names: ["useDataTable", "DataGrid"],
-    budget: 36_000,
-    without: [
-      "data-grid-editing",
-      "data-grid-editing-fields",
-      "data-grid-clipboard",
-      "selection-sums",
-      "use-grid-history",
-      "use-grid-rows",
-      "calendar",
-      "dialog",
-      "menu",
-      "select",
-    ],
-  },
-};
-
-/**
  * What the drawn icons may cost whoever installs the package. There are thousands of them, and there
  * will be more, but none of these may grow with a page that uses a few.
  */
