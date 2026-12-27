@@ -367,7 +367,7 @@ export function ProductReviewsBrowse({
                     id={id}
                     {...{ title, author, date, rating, lang, verified }}
                     headingLevel={Math.min(headingLevel + 1, 6) as 3}
-                    className="scroll-mt-24"
+                    className="scroll-mt-[max(1rem,6rem-var(--glowyx-kept-top,0px))]"
                   >
                     <ReviewCardHeader />
                     <ReviewCardBody>{review.text}</ReviewCardBody>

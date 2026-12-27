@@ -26769,6 +26769,30 @@
       ]
     },
     {
+      "name": "shop-picture",
+      "type": "registry:component",
+      "title": "Shop Picture",
+      "description": "A photograph of a product, or the drawing that stands in for it, in the same box either way.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/shop-picture.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "shop-product",
+      "type": "registry:lib",
+      "title": "Shop Product",
+      "description": "Which pictures and which price of a product go with the options that are chosen.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/shop-product.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "shop-query",
       "type": "registry:lib",
       "title": "Shop Query",

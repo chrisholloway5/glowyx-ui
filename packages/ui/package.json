@@ -2688,6 +2688,14 @@
       "types": "./dist/lib/shop-data.d.ts",
       "default": "./dist/lib/shop-data.js"
     },
+    "./shop-picture": {
+      "types": "./dist/components/ui/shop-picture.d.ts",
+      "default": "./dist/components/ui/shop-picture.js"
+    },
+    "./shop-product": {
+      "types": "./dist/lib/shop-product.d.ts",
+      "default": "./dist/lib/shop-product.js"
+    },
     "./shortcut-keys": {
       "types": "./dist/components/ui/shortcut-keys.d.ts",
       "default": "./dist/components/ui/shortcut-keys.js"

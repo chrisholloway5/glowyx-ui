@@ -1604,6 +1604,8 @@ import shineSweepItem from "../content/items/shine-sweep.ts";
 import shippingOptionsItem from "../content/items/shipping-options.ts";
 import shopCampaignItem from "../content/items/shop-campaign.ts";
 import shopDataItem from "../content/items/shop-data.ts";
+import shopPictureItem from "../content/items/shop-picture.ts";
+import shopProductItem from "../content/items/shop-product.ts";
 import shopQueryItem from "../content/items/shop-query.ts";
 import shortcutKeysItem from "../content/items/shortcut-keys.ts";
 import shortcutWordsItem from "../content/items/shortcut-words.ts";
@@ -3917,6 +3919,8 @@ export const items = listOf(
   shareMenuItem,
   sheetHeightsItem,
   shopDataItem,
+  shopPictureItem,
+  shopProductItem,
   shopQueryItem,
   shortcutKeysItem,
   shortcutWordsItem,

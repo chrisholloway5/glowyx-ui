@@ -6203,9 +6203,6 @@ export {
   type SampleGoodOwnProps,
   type SampleGoodProps,
   type SampleGoodView,
-  ShopPicture,
-  type ShopPictureOwnProps,
-  type ShopPictureProps,
   sampleGoodNames,
 } from "./components/ui/sample-goods.js";
 export {
@@ -6562,6 +6559,11 @@ export {
   type ShippingOptionsOwnProps,
   type ShippingOptionsProps,
 } from "./components/ui/shipping-options.js";
+export {
+  ShopPicture,
+  type ShopPictureOwnProps,
+  type ShopPictureProps,
+} from "./components/ui/shop-picture.js";
 export {
   ShortcutKeys,
   type ShortcutKeysLabels,
@@ -9175,8 +9177,6 @@ export type {
   SequenceStep,
 } from "./lib/sequence-diagram-rows.js";
 export {
-  productPhotos,
-  productPrice,
   SHOP_NOW,
   type ShopAmounts,
   type ShopDepartment,
@@ -9200,6 +9200,7 @@ export {
   sampleReviews,
   sampleShop,
 } from "./lib/shop-data.js";
+export { productPhotos, productPrice } from "./lib/shop-product.js";
 export type { SliderScale } from "./lib/slider-math.js";
 export { type SlugifyOptions, slugify } from "./lib/slugify.js";
 export { splitEvenly } from "./lib/split-input-math.js";
