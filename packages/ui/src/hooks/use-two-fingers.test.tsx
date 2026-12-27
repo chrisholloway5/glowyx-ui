@@ -1,10 +1,17 @@
 import { act, fireEvent, render, renderHook, screen } from "@testing-library/react";
-import { type ReactNode, StrictMode } from "react";
+import * as React from "react";
+import { type ComponentType, type ReactNode, StrictMode } from "react";
+import { createPortal } from "react-dom";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { type UseTwoFingersOptions, useTwoFingers } from "./use-two-fingers.js";
 
 type Options = Partial<UseTwoFingersOptions>;
+
+/** From React 19 on. */
+const { Activity } = React as {
+  Activity?: ComponentType<{ mode: "visible" | "hidden"; children: ReactNode }>;
+};
 
 const onStart = vi.fn();
 const onMove = vi.fn();
@@ -218,6 +225,55 @@ describe("useTwoFingers", () => {
     expect(onMove).toHaveBeenCalledTimes(2);
   });
 
+  it("ends also when onMove throws at the last place, and begins anew after it", () => {
+    const thrown = vi.fn((event: ErrorEvent) => event.preventDefault());
+    window.addEventListener("error", thrown);
+    const wrong = vi.fn(() => {
+      throw new Error("The app is wrong.");
+    });
+    const { rerender } = render(<Pad onMove={wrong} />);
+    two();
+    pointer("move", 2, [300, 150]);
+    try {
+      pointer("up", 2, [300, 150]);
+    } catch {
+      // React 18 throws it on.
+    }
+    expect(wrong).toHaveBeenCalledOnce();
+    expect(onEnd).toHaveBeenCalledOnce();
+    expect(state()).toBe("none");
+    rerender(<Pad />);
+    // The one that was lifted has gone: with the one that stayed and a new one there are two.
+    pointer("down", 3, [250, 150]);
+    pointer("move", 3, [350, 150]);
+    frame();
+    expect(onMove).toHaveBeenLastCalledWith(expect.objectContaining({ scale: 2 }));
+    window.removeEventListener("error", thrown);
+  });
+
+  it("leaves no frame behind when it ends", () => {
+    render(<Pad />);
+    two();
+    pointer("move", 2, [300, 150]);
+    pointer("up", 2, [300, 150]);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("counts no finger in a dialog that belongs to it and stands elsewhere", () => {
+    render(<Pad>{createPortal(<p data-testid="dialog">Dialog</p>, document.body)}</Pad>);
+    const dialog = screen.getByTestId("dialog");
+    for (const pointerId of [1, 2]) {
+      fireEvent(
+        dialog,
+        new PointerEvent("pointerdown", {
+          ...{ bubbles: true, pointerId, isPrimary: pointerId === 1, pointerType: "touch" },
+          ...{ clientX: pointerId * 100, clientY: 100 },
+        }),
+      );
+    }
+    expect(onStart).not.toHaveBeenCalled();
+  });
+
   it("begins again at scale 1 when a finger joins the one that stayed", () => {
     render(<Pad />);
     two();
@@ -245,6 +301,21 @@ describe("useTwoFingers", () => {
     expect(onStart).not.toHaveBeenCalled();
     pointer("down", 8, [150, 150]);
     expect(onStart).toHaveBeenCalledOnce();
+  });
+
+  it("holds both fingers to the element, and takes one that has gone for none", () => {
+    render(<Pad />);
+    const hold = vi.fn((id: number) => {
+      if (id === 5) throw new DOMException("No such pointer", "NotFoundError");
+    });
+    Object.assign(pad(), { setPointerCapture: hold });
+    // The first finger of the hand is somewhere else on the page.
+    pointer("down", 5, [150, 150]);
+    pointer("down", 6, [250, 150]);
+    expect(onStart).not.toHaveBeenCalled();
+    pointer("down", 7, [150, 150]);
+    expect(onStart).toHaveBeenCalledOnce();
+    expect(hold.mock.calls.slice(-2)).toEqual([[6], [7]]);
   });
 
   it("begins with a new finger also when a third one was down", () => {
@@ -319,6 +390,21 @@ describe("useTwoFingers", () => {
     frame();
     expect(onMove).toHaveBeenCalledOnce();
     expect(onEnd).not.toHaveBeenCalled();
+  });
+
+  it.skipIf(!Activity)("isn't active when it comes back after it was hidden", () => {
+    if (!Activity) return;
+    const shown = (mode: "visible" | "hidden") => (
+      <Activity mode={mode}>
+        <Pad />
+      </Activity>
+    );
+    const { rerender } = render(shown("visible"));
+    two();
+    expect(state()).toBe("two");
+    rerender(shown("hidden"));
+    rerender(shown("visible"));
+    expect(state()).toBe("none");
   });
 
   it("touches nothing of the browser on a server", () => {
