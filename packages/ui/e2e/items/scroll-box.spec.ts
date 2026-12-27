@@ -60,6 +60,35 @@ test("finds each content where the reader left it", async ({ page }) => {
   await expect.poll(place).toEqual([120, 700]);
 });
 
+test("puts a content in its place that came while the box was hidden", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page);
+  const box = page.getByTestId("files");
+  const place = () => box.evaluate((el) => [el.scrollLeft, el.scrollTop]);
+  const press = (name: string) => page.getByRole("button", { name }).click();
+  const frame = () =>
+    page.evaluate(() => new Promise((done) => requestAnimationFrame(() => setTimeout(done))));
+  await box.evaluate((el) => el.scrollTo(120, 300));
+  await frame();
+  await press("Fold");
+  await expect(box).toBeHidden();
+  await press("two.ts");
+  await press("Fold");
+  await expect(box).toBeVisible();
+  await frame();
+  expect(await place()).toEqual([0, 0]);
+  await box.evaluate((el) => el.scrollTo(40, 200));
+  await frame();
+  await press("Fold");
+  await press("one.ts");
+  await press("Fold");
+  await expect.poll(place).toEqual([120, 300]);
+  // And each is still where it was left.
+  await press("two.ts");
+  await expect.poll(place).toEqual([40, 200]);
+});
+
 test("finds a content again that goes in the moment that it scrolls", { tag: "@engines" }, async ({
   page,
 }) => {

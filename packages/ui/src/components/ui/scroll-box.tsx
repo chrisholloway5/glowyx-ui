@@ -6,6 +6,7 @@ import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-eff
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useScrollState } from "../../hooks/use-scroll-state.js";
+import { observeSize } from "../../lib/observe-size.js";
 
 interface ScrollBoxBaseProps {
   /** Which way it scrolls. Default `"x"`. */
@@ -43,9 +44,11 @@ interface Place {
   top: number;
 }
 
+const isDrawn = (box: HTMLElement) => box.getClientRects().length > 0;
+
 /** Notes where the reader is. A box that isn't drawn, as in a closed tab panel, would say at the start. */
 function note(places: Map<string, Place>, key: string, box: HTMLElement) {
-  if (box.getClientRects().length > 0) {
+  if (isDrawn(box)) {
     places.set(key, { left: box.scrollLeft, top: box.scrollTop });
   }
 }
@@ -155,18 +158,32 @@ export const ScrollBox = forwardRef<HTMLElement, ScrollBoxProps>(function Scroll
     const element = box.current;
     if (!element) return;
     const place = restoreKey === undefined ? undefined : places.current.get(restoreKey);
-    if (place) scrollBoxTo(element, place);
-    else {
+    const put = () => {
+      if (place) return scrollBoxTo(element, place);
       // Other content than before still stands where that was left.
       if (element.scrollLeft || element.scrollTop) scrollBoxTo(element, { left: 0, top: 0 });
       const target = first.current && element.querySelector(first.current);
       if (target) bringIntoSight(element, target);
-    }
+    };
+    put();
     if (restoreKey === undefined) return;
     // Noted while it scrolls as well: when the key changes, the box may be hidden already.
     const onScroll = () => note(places.current, restoreKey, element);
     element.addEventListener("scroll", onScroll, { passive: true });
-    return () => element.removeEventListener("scroll", onScroll);
+    // One that isn't drawn can't be scrolled, and once it is, the browser puts it where the content before was left.
+    const stop = isDrawn(element)
+      ? undefined
+      : observeSize(element, () => {
+          if (!isDrawn(element)) return;
+          stop?.();
+          // Safari does nothing for a scroll to the start here, unless it comes from another place than it was put to.
+          scrollBoxTo(element, { left: 1, top: 1 });
+          put();
+        });
+    return () => {
+      stop?.();
+      element.removeEventListener("scroll", onScroll);
+    };
   }, [restoreKey]);
 
   useEffect(() => (box.current ? watchText(box.current) : undefined), []);
