@@ -60,6 +60,7 @@ describe("MuteWindow", () => {
     why("x");
     await press("Mute");
     expect(screen.getByRole("alert")).toHaveTextContent("At most 1 hour");
+    expect(screen.getByRole("textbox", { name: "Why" })).not.toHaveFocus();
     expect(onMute).not.toHaveBeenCalled();
   });
 
@@ -365,6 +366,15 @@ describe("MuteWindow", () => {
     render(view({ value }));
     expect(screen.getAllByRole("radio")).toHaveLength(4);
     expect(screen.getByRole("radio", { name: "1 h" })).toBeChecked();
+  });
+
+  it("offers the length it was given beside the usual ones", () => {
+    const value = { from: null, to: start + 90 * 60_000, reason: "x", exceptCritical: false };
+    render(view({ value }));
+    expect(screen.getAllByRole("radio")).toHaveLength(5);
+    expect(screen.getByRole("radio", { name: "1 h 30 min" })).toBeChecked();
+    expect(screen.getByRole("textbox", { name: "Why" })).toHaveValue("x");
+    expect(screen.getByRole("switch", { name: "Critical ones still ring" })).not.toBeChecked();
   });
 
   const strip = (to: number, props: object = {}) => (
