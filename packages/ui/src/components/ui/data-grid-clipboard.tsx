@@ -195,13 +195,17 @@ export function useGridClipboard<Row>(
     tell(isDone ? words.copied(count(area.high), count(area.wide)) : words.refused);
   });
 
-  /** The browser's own events. They come only for somebody who is on a cell, and not in a field. */
+  /**
+   * The browser's own events. They count only for somebody who is on a cell, and not in a field. Where the focus is
+   * says that: Firefox and Safari send them to what is selected as text, which is nothing here, or to the page.
+   */
   const listen = useStableCallback((event: ClipboardEvent) => {
     const grid = held.current;
-    const target = event.target as Element | null;
-    if (!grid || event.defaultPrevented || grid.getState().edit) return;
-    // One of the app's own in a cell, too.
-    if (target?.matches?.(FIELDS)) return;
+    const element = grid?.element();
+    if (!grid || !element || event.defaultPrevented || grid.getState().edit) return;
+    const focused = (element.getRootNode() as Document | ShadowRoot).activeElement;
+    // A field of the app's own in a cell, too.
+    if (!focused || !element.contains(focused) || focused.matches(FIELDS)) return;
     const area = markedArea(grid.getState());
     if (!area) return;
     const isPaste = event.type.endsWith("paste");
@@ -238,13 +242,11 @@ export function useGridClipboard<Row>(
 
   const attach = useStableCallback((grid: DataGridHandle<Row>) => {
     held.current = grid;
-    const element = grid.element();
+    const page = grid.element()?.ownerDocument;
     const names = KINDS.flatMap((kind) => [kind, `before${kind}`]);
-    for (const name of names) element?.addEventListener(name, listen as (event: Event) => void);
+    for (const name of names) page?.addEventListener(name, listen as (event: Event) => void);
     return () => {
-      for (const name of names) {
-        element?.removeEventListener(name, listen as (event: Event) => void);
-      }
+      for (const name of names) page?.removeEventListener(name, listen as (event: Event) => void);
       wait.current?.();
       held.current = null;
     };

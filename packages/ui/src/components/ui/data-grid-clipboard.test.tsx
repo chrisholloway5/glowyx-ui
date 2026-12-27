@@ -104,8 +104,11 @@ const mark = (from: [string, string], to: [string, string] = from) => {
 };
 const marked = () => [...document.querySelectorAll("[data-selected]")].length;
 /** What a browser sends to whoever has the focus. */
-function send(kind: "copy" | "cut" | "paste", data: Record<string, string> = {}) {
-  const target = document.activeElement as Element;
+function send(
+  kind: "copy" | "cut" | "paste",
+  data: Record<string, string> = {},
+  target = document.activeElement as Element,
+) {
   const event = createEvent(kind, target, { bubbles: true, cancelable: true });
   const held: Record<string, string> = { ...data };
   Object.defineProperty(event, "clipboardData", {
@@ -201,6 +204,23 @@ describe("useGridClipboard", () => {
     expect(send("copy").isTaken).toBe(false);
     act(() => (screen.getAllByLabelText("Tick")[0] as HTMLElement).focus());
     expect(send("copy")).toMatchObject({ isTaken: true, "text/plain": "Oak" });
+  });
+
+  it("hears them where the focus is, though Firefox sends them to the page", () => {
+    render(
+      <>
+        <Sheet />
+        <button type="button">Beside</button>
+      </>,
+    );
+    mark(["a", "name"]);
+    expect(send("copy", {}, document.body)).toMatchObject({ isTaken: true, "text/plain": "Oak" });
+    expect(send("paste", { "text/plain": "Yew" }, document.body).isTaken).toBe(true);
+    expect(values("name")[0]).toEqual(["Yew"]);
+    act(() => screen.getByRole("button", { name: "Beside" }).focus());
+    expect(send("copy", {}, document.body).isTaken).toBe(false);
+    // Nor in Safari, where a text of the grid may still be selected.
+    expect(send("copy", {}, cell(0, "name")).isTaken).toBe(false);
   });
 
   it("asks Safari for the events, which it sends only when somebody wants them", () => {
