@@ -43,7 +43,7 @@ export const questions: readonly Question[] = [
     id: "move-out",
     question: "Do we have to move out?",
     answer:
-      "For two nights. The old stair comes out on a Tuesday morning, and the new one can be walked on from Wednesday evening. Some people take a tent into the garden.",
+      "For two nights. The old stair comes out on a Tuesday, and the new one can be walked on from Thursday evening. Some people take a tent into the garden.",
   },
   {
     id: "permit",

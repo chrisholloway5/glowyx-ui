@@ -19,7 +19,7 @@ top: beach-wide.webp | The cliff from further away, with a small house at its up
 results:
 - 6 min | from the car park to the sand | Walked by nine people from 8 to 81 years old, in June 2026. By the road around the head it takes 40.
 - 2 mm | between the highest step and the lowest | We measured all 214 on the last day. Feet notice from about 5 mm on.
-- 38 | legs, and no wall | Each stands on a pad as large as a tea tray. The birds came back in the first spring.
+- 38 | legs, and no wall | Each stands on a pad as large as a tea tray. The birds were back before we were done.
 facts:
 - What | An outside stair of larch and galvanised steel
 - When | September 2024 to May 2026
@@ -49,4 +49,4 @@ Thirty-six metres of height can't be a ramp: it would be 720 metres long. So a q
 
 ## What we would do differently
 
-The rail is steel, and in the first February it was so cold that people held on to it with their sleeves. In October 2026 Mirela came back and put a strip of ash on the upper half. It should have been there from the beginning, and we paid for it.
+The rail is steel, and on the first cold morning in October people held on to it with their sleeves. In November 2026 Mirela came back and put a strip of ash on the upper half. It should have been there from the beginning, and we paid for it.

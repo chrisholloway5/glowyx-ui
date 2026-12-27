@@ -23,7 +23,7 @@ facts:
 - From us | Orla Kilbrannick, Adaeze Nwankiti
 - From them | Two families and a shared drill
 pictures:
-- roofs-near.webp | The stair from nearby. Somebody in yellow-green walks up to the higher roof | It rests on the higher roof and only leans on the lower one, since houses move.
+- roofs-near.webp | The stair from nearby. Somebody in yellow-green walks up to the higher roof | It hangs from the higher roof and only rests on the lower one, since houses move.
 ---
 The lower roof has the evening sun, the higher one has water. The neighbours had handed tomatoes across the gap for years.
 

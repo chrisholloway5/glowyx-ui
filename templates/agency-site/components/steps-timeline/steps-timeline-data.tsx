@@ -63,13 +63,13 @@ export const steps: readonly TimelineStep[] = [
     time: "Weeks 7 to 18",
     span: [6, 18],
     title: "We build it",
-    text: "In our workshop by the harbour. You hear nothing of it but a picture every Friday.",
+    text: "In our workshop by the harbour. You hear nothing of it but a picture every Thursday.",
   },
   {
     time: "Week 19",
     span: [18, 19],
     title: "In it goes",
-    text: "On Tuesday the old one comes out. On Wednesday evening you go to bed on the new one.",
+    text: "On Tuesday the old one comes out. On Thursday evening you go up to bed on the new one.",
     needs: ["Two nights somewhere else"],
     picture: (
       <Picture

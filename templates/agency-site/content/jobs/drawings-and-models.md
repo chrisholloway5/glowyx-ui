@@ -16,7 +16,7 @@ with: tomas, yuki
 work:
 - The first weeks | You measure three stairs with Orla and draw what is there. One of them is ours, and it isn't quite straight either.
 - After that | One project of your own, with somebody to ask at the next table.
-- Every Friday | Everybody walks on the paper stairs of the week. You say what your feet say.
+- Every Thursday | Everybody walks on the paper stairs of the week. You say what your feet say.
 needs:
 - You have finished a degree in architecture, or can show drawings that something was built from
 - You like to be told that a line is wrong, and to say it to others
