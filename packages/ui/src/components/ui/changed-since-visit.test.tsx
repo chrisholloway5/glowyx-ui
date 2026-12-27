@@ -28,7 +28,10 @@ const parts: Part[] = [
 ];
 
 const remember = (key: string, value: number) =>
-  localStorage.setItem(`glowyx-visit:${key}`, JSON.stringify({ value, at: Date.now() }));
+  localStorage.setItem(
+    `glowyx-visit:${key}`,
+    JSON.stringify({ value: [value, value], at: Date.now() }),
+  );
 
 function App({ list = parts, ...props }: Partial<ChangedSinceVisitProps> & { list?: Part[] }) {
   return (
@@ -181,6 +184,145 @@ describe("ChangedSinceVisit", () => {
     expect(part("name")).not.toHaveFocus();
     // Reversed: notes, prices, address, name. After address comes prices again.
     expect(part("prices")).toHaveFocus();
+  });
+
+  it("keeps its place when the part one is at changes again, or gets another name", async () => {
+    const user = userEvent.setup();
+    const three = [...parts.slice(0, 3), { id: "notes", changedAt: "2026-05-05T10:00:00Z" }];
+    const { rerender } = render(<App lastVisit={VISIT} list={three} />);
+    await user.click(next());
+    await user.click(next());
+    expect(part("prices")).toHaveFocus();
+    const again = three.map((one) => (one.id === "prices" ? { ...one, changedAt: NOW } : one));
+    rerender(<App lastVisit={VISIT} list={again} />);
+    expect(at()).toBe("2 of 3, prices, changed on May 10");
+    await user.click(next());
+    expect(part("notes")).toHaveFocus();
+  });
+
+  it("goes on from where a part has gone", async () => {
+    const user = userEvent.setup();
+    const three = [...parts.slice(0, 3), { id: "notes", changedAt: "2026-05-05T10:00:00Z" }];
+    const without = (id: string) => three.filter((one) => one.id !== id);
+    for (const [press, id] of [
+      [next, "notes"],
+      [previous, "address"],
+    ] as const) {
+      const { rerender, unmount } = render(<App lastVisit={VISIT} list={three} />);
+      await user.click(next());
+      await user.click(next());
+      rerender(<App lastVisit={VISIT} list={without("prices")} />);
+      await user.click(press());
+      expect(part(id)).toHaveFocus();
+      unmount();
+    }
+    const { rerender } = render(<App lastVisit={VISIT} list={three} />);
+    await user.click(previous());
+    rerender(<App lastVisit={VISIT} list={without("notes")} />);
+    await user.click(next());
+    expect(part("address")).toHaveFocus();
+  });
+
+  it("goes by the order as it is at the press", async () => {
+    const user = userEvent.setup();
+    const three = [...parts.slice(0, 3), { id: "notes", changedAt: "2026-05-05T10:00:00Z" }];
+    const [name, address, prices, notes] = three as [Part, Part, Part, Part];
+    const { rerender } = render(<App lastVisit={VISIT} list={three} />);
+    await user.click(next());
+    expect(part("address")).toHaveFocus();
+    rerender(<App lastVisit={VISIT} list={[name, prices, address, notes]} />);
+    await user.click(next());
+    expect(part("notes")).toHaveFocus();
+  });
+
+  describe("two clocks", () => {
+    // Another one for each test: a write may still be on its way.
+    let key = "";
+    beforeEach(({ task }) => {
+      key = task.id;
+    });
+    const visitAgain = async (list: Part[], now: string) => {
+      const view = render(<App rememberKey={key} list={list} now={now} />);
+      await waitFor(() => expect(localStorage.getItem(`glowyx-visit:${key}`)).not.toBeNull());
+      await passTimeReal(250);
+      return view;
+    };
+
+    it.each([
+      ["behind", "2026-05-10T11:50:00Z"],
+      ["ahead", "2026-05-10T12:10:00Z"],
+    ])("a browser %s neither marks again what was there nor loses what comes", async (_, now) => {
+      const seen = { id: "name", changedAt: NOW };
+      const first = await visitAgain([seen], now);
+      first.unmount();
+      const second = await visitAgain(
+        [seen, { id: "notes", changedAt: "2026-05-10T12:05:00Z" }],
+        now,
+      );
+      await waitFor(() => expect(marked()).toEqual(["notes"]));
+      second.unmount();
+    });
+
+    it("counts what is loaded a moment later as there too", async () => {
+      const first = await visitAgain([{ id: "name" }], "2026-05-10T12:10:00Z");
+      first.rerender(<App rememberKey={key} list={parts.slice(0, 2)} now="2026-05-10T12:10:00Z" />);
+      await passTimeReal(250);
+      first.unmount();
+      await visitAgain(parts.slice(0, 2), "2026-05-11T12:10:00Z");
+      expect(bar()).toHaveTextContent("Nothing has changed since May 10");
+    });
+
+    it("a date far ahead doesn't hide what changes until then", async () => {
+      const planned = { id: "name", changedAt: "2027-01-01T00:00:00Z" };
+      const first = await visitAgain([planned], NOW);
+      first.unmount();
+      await visitAgain([planned, { id: "notes", changedAt: "2026-05-12T00:00:00Z" }], NOW);
+      await waitFor(() => expect(marked()).toContain("notes"));
+    });
+
+    it("tells the server a time that covers what was seen", async () => {
+      const user = userEvent.setup();
+      const onSeen = vi.fn();
+      const late = [{ id: "name", changedAt: "2026-05-10T12:03:00Z" }];
+      render(<App lastVisit={VISIT} seenAfter="press" onSeen={onSeen} list={late} />);
+      await user.click(screen.getByRole("button", { name: "Mark all as seen" }));
+      expect(onSeen).toHaveBeenCalledExactlyOnceWith(Date.parse("2026-05-10T12:03:00Z"));
+    });
+
+    it("a change after the press is new, also when the browser is ahead", async () => {
+      const user = userEvent.setup();
+      const draw = (list: Part[]) => (
+        <App lastVisit={VISIT} now="2026-05-10T12:10:00Z" list={list} />
+      );
+      const { rerender } = render(draw(parts));
+      await user.click(screen.getByRole("button", { name: "Mark all as seen" }));
+      rerender(draw([...parts.slice(0, 3), { id: "notes", changedAt: "2026-05-10T12:05:00Z" }]));
+      expect(part("notes")).not.toHaveAttribute("data-seen");
+    });
+  });
+
+  it.each([["yesterday"], [1e15], [[1, "2"]], [[1, 1e15]], [[1]], [{ a: 1 }], [true]])(
+    "takes %j on the device for no visit",
+    async (value) => {
+      const key = `odd ${JSON.stringify(value)}`;
+      localStorage.setItem(`glowyx-visit:${key}`, JSON.stringify({ value, at: Date.now() }));
+      const onSeen = vi.fn();
+      render(<App rememberKey={key} onSeen={onSeen} />);
+      await waitFor(() => expect(onSeen).toHaveBeenCalledTimes(1));
+      expect(bar()).toBeNull();
+      expect(marked()).toEqual([]);
+    },
+  );
+
+  it("stays when a time is outside every calendar", () => {
+    render(<App lastVisit={VISIT} list={[{ id: "name", changedAt: 1e15 as never }]} />);
+    expect(marked()).toEqual([]);
+  });
+
+  it("writes the year of a day of another year", () => {
+    render(<App lastVisit="2025-04-28T09:00:00Z" list={[parts[1] as Part]} />);
+    expect(bar()).toHaveTextContent("1 change since April 28, 2025");
+    expect(part("address")).toHaveTextContent("Changed on May 3 by Ana");
   });
 
   it("a part that changes while one reads is marked too", () => {

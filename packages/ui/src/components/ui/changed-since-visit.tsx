@@ -17,8 +17,8 @@ import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useRemembered } from "../../hooks/use-remembered.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
-import { formatDate } from "../../lib/date-format.js";
-import { epochOf, type InstantLike, type TimeZoneId, toWallTime } from "../../lib/time-zone.js";
+import { dayText, stampOf } from "../../lib/stamp-text.js";
+import type { InstantLike, TimeZoneId } from "../../lib/time-zone.js";
 import { Button } from "./button.js";
 
 export interface ChangedSinceVisitLabels {
@@ -58,38 +58,45 @@ const english: ChangedSinceVisitLabels = {
 };
 
 interface Entry {
-  id: string;
+  key: object;
   label: string;
   by: string | undefined;
   at: number;
   element: HTMLElement | null;
 }
 
+/**
+ * When the reader was last here, by the clock of the device, and the newest change that was on the
+ * page then, by the clock of whoever wrote it. The two clocks may differ by minutes, so what has
+ * changed since goes by the second.
+ */
+type Visit = readonly [at: number, newest: number];
+
+const readVisit = (raw: unknown): Visit | undefined => {
+  if (!Array.isArray(raw) || raw.length !== 2) return undefined;
+  const isVisit = raw.every((ms) => typeof ms === "number" && stampOf(ms) !== null);
+  return isVisit ? (raw as unknown as Visit) : undefined;
+};
+
+const DAY = 86_400_000;
+
 interface Around {
-  /** When the reader was last here: `null` on the first visit, and `undefined` until it is known. */
-  since: number | null | undefined;
+  /** `null` on the first visit, and `undefined` until it is known. */
+  visit: Visit | null | undefined;
   /** Up to when everything has been seen. */
   seenAt: number | null;
   words: ChangedSinceVisitLabels;
   day: (at: number) => string;
   put: (key: object, entry: Entry | null) => void;
+  /** Those that have changed, in the order of the page as it is now. */
   entries: () => Entry[];
-  version: number;
   markSeen: () => void;
 }
 
 const Context = createContext<Around | null>(null);
 
-const stampOf = (value: InstantLike | null | undefined): number | null => {
-  if (value === null || value === undefined) return null;
-  try {
-    const ms = Number(epochOf(value));
-    return Number.isFinite(ms) ? ms : null;
-  } catch {
-    // What can't be read is no time: it marks nothing, and the page stays.
-    return null;
-  }
-};
+const byPlace = (a: Entry, b: Entry) =>
+  a.element && b.element && a.element.compareDocumentPosition(b.element) & 4 ? -1 : 1;
 
 export interface ChangedSinceVisitOwnProps {
   /** When the reader was last here, from your server. Default: what the device remembers. */
@@ -135,50 +142,60 @@ export const ChangedSinceVisit = forwardRef<HTMLDivElement, ChangedSinceVisitPro
   ) {
     const words = { ...english, ...labels };
     const { locale, timeZone } = useDateSettings({ locale: ownLocale, timeZone: ownZone });
-    const stored = useRemembered<number | null>(
+    const stored = useRemembered<Visit | null>(
       rememberKey ? `glowyx-visit:${rememberKey}` : undefined,
-      { defaultValue: null },
+      { defaultValue: null, parse: readVisit },
     );
 
     // Read once for each record: what is stored next, here or in another tab, takes no mark away.
     // Without a key and without a time it isn't known yet: it may still be on its way.
-    const found =
-      lastVisit !== undefined
-        ? stampOf(lastVisit)
-        : rememberKey && stored.known
-          ? stored.value
-          : undefined;
-    const [kept, setKept] = useState({ key: rememberKey, since: found });
+    const last = stampOf(lastVisit);
+    const given: Visit | null = last === null ? null : [last, last];
+    const known = rememberKey && stored.known ? stored.value : undefined;
+    const found = lastVisit !== undefined ? given : known;
+    const [kept, setKept] = useState({ key: rememberKey, visit: found });
     const [seenAt, setSeenAt] = useState<number | null>(null);
-    let { since } = kept;
-    if (kept.key !== rememberKey || since === undefined) {
-      since = found;
+    let { visit } = kept;
+    if (kept.key !== rememberKey || visit === undefined) {
+      visit = found;
       if (kept.key !== rememberKey || found !== undefined) {
-        setKept({ key: rememberKey, since });
+        setKept({ key: rememberKey, visit });
         if (kept.key !== rememberKey) setSeenAt(null);
       }
     }
-
-    const time = useStableCallback(() => stampOf(now) ?? Date.now());
-    const see = useStableCallback((at: number) => {
-      if (rememberKey) stored.setValue(at);
-      onSeen?.(at);
-    });
-    const ready = since !== undefined;
-    const visited = useRef<string | undefined | null>(null);
-    useEffect(() => {
-      if (!ready || seenAfter !== "visit" || visited.current === rememberKey) return;
-      visited.current = rememberKey;
-      see(time());
-    }, [ready, seenAfter, rememberKey, see, time]);
 
     const [list] = useState(() => new Map<object, Entry>());
     const [version, setVersion] = useState(0);
     const put = useStableCallback((key: object, entry: Entry | null) => {
       if (entry) list.set(key, entry);
       else list.delete(key);
-      setVersion((last) => last + 1);
+      setVersion((before) => before + 1);
     });
+
+    /** The newest change on the page up to a time. */
+    const newestUpTo = (limit: number) =>
+      Math.max(...[...list.values()].map(({ at }) => at).filter((at) => at <= limit));
+    const clock = () => stampOf(now) ?? Date.now();
+    const visited = useRef<{ key: string | undefined; at: number; newest: number } | null>(null);
+    const see = useStableCallback((isNow: boolean) => {
+      const here = visited.current;
+      const isFirst = isNow || here === null || here.key !== rememberKey;
+      const at = isFirst ? clock() : here.at;
+      // A clock may be behind, but not by a day: what is planned for later hides nothing until then.
+      const newest = isFirst ? newestUpTo(at + DAY) : Math.max(here.newest, newestUpTo(at));
+      if (!isFirst && newest === here.newest) return;
+      visited.current = { key: rememberKey, at, newest };
+      // Where nothing says when it changed, there is only the clock to go by.
+      const upTo = Number.isFinite(newest) ? newest : at;
+      if (rememberKey) stored.setValue([at, upTo]);
+      if (isFirst) onSeen?.(Math.max(at, upTo));
+    });
+    const isReady = visit !== undefined;
+    // Again for each part that comes: it may only have been loaded a moment later.
+    // biome-ignore lint/correctness/useExhaustiveDependencies: the same visit, with more on the page
+    useEffect(() => {
+      if (isReady && seenAfter === "visit") see(false);
+    }, [isReady, seenAfter, rememberKey, version, see]);
 
     const root = useRef<HTMLElement>(null);
     const ref = useMergedRefs(root, forwardedRef);
@@ -187,21 +204,16 @@ export const ChangedSinceVisit = forwardRef<HTMLDivElement, ChangedSinceVisitPro
     );
 
     const around: Around = {
-      since,
+      visit,
       seenAt,
       words,
-      day: (at) =>
-        formatDate(toWallTime(at, timeZone).slice(0, 10) as `${number}-${number}-${number}`, {
-          locale,
-          parts: { month: "long", day: "numeric" },
-        }),
+      day: (at) => dayText(at, { locale, timeZone, now }),
       put,
-      entries: () => [...list.values()],
-      version,
+      entries: () => [...list.values()].filter(({ at }) => visit && at > visit[1]).sort(byPlace),
       markSeen: () => {
-        const at = time();
-        setSeenAt(Math.max(at, ...[...list.values()].map((entry) => entry.at)));
-        see(at);
+        // By what is there, not by the clock: something new may be older than that.
+        setSeenAt(newestUpTo(Number.POSITIVE_INFINITY));
+        see(true);
       },
     };
 
@@ -237,18 +249,18 @@ export const ChangedPart = forwardRef<HTMLDivElement, ChangedPartProps>(function
 ) {
   const around = useContext(Context);
   const at = stampOf(changedAt);
-  const since = around?.since;
-  const changed = at !== null && typeof since === "number" && at > since;
+  const visit = around?.visit;
+  const changed = at !== null && Boolean(visit) && at > (visit as Visit)[1];
   const seen = changed && around?.seenAt !== null && at <= (around?.seenAt ?? 0);
   const element = useRef<HTMLElement>(null);
   const ref = useMergedRefs(element, forwardedRef);
   const [key] = useState(() => ({}));
   const put = around?.put;
   useEffect(() => {
-    if (!put || !changed) return;
-    put(key, { id, label: label ?? id, by, at, element: element.current });
+    if (!put || at === null) return;
+    put(key, { key, label: label ?? id, by, at, element: element.current });
     return () => put(key, null);
-  }, [put, key, changed, id, label, by, at]);
+  }, [put, key, id, label, by, at]);
 
   return usePart(
     "div",
@@ -297,9 +309,6 @@ export interface ChangedBarOwnProps {
 
 export type ChangedBarProps = ChangedBarOwnProps & Omit<PartProps<"div">, keyof ChangedBarOwnProps>;
 
-const byPlace = (a: Entry, b: Entry) =>
-  a.element && b.element && a.element.compareDocumentPosition(b.element) & 4 ? -1 : 1;
-
 /** How many changes there are, with Next, Previous and "Mark all as seen". */
 export const ChangedBar = forwardRef<HTMLDivElement, ChangedBarProps>(function ChangedBar(
   { sticky = false, ...props },
@@ -307,23 +316,31 @@ export const ChangedBar = forwardRef<HTMLDivElement, ChangedBarProps>(function C
 ) {
   const around = useContext(Context);
   const { announce, region } = useAnnounce({ delay: 100 });
-  const [current, setCurrent] = useState<object | null>(null);
-  const entries = around?.entries().sort(byPlace) ?? [];
-  const since = around?.since;
+  /** The part one is at, and where it was among the others, to go on from there without it. */
+  const [current, setCurrent] = useState<{ key: object; at: number } | null>(null);
+  const entries = around?.entries() ?? [];
   const words = around?.words ?? english;
-  const day = around?.day(since ?? 0) ?? "";
+  const day = around?.visit ? around.day(around.visit[0]) : "";
   const unseen = entries.some((entry) => entry.at > (around?.seenAt ?? Number.NEGATIVE_INFINITY));
-  const place = entries.indexOf(current as Entry);
-  const line = (entry: Entry, at: number) =>
-    words.place(at + 1, entries.length, entry.label, around?.day(entry.at) ?? "", entry.by);
+  const placeIn = (all: readonly Entry[]) => all.findIndex(({ key }) => key === current?.key);
+  const place = placeIn(entries);
+  const line = (all: readonly Entry[], at: number) => {
+    const { label, at: time, by: who } = all[at] as Entry;
+    return words.place(at + 1, all.length, label, around?.day(time) ?? "", who);
+  };
 
   const go = (step: 1 | -1) => {
-    const count = entries.length;
-    const to = place < 0 ? (step > 0 ? 0 : count - 1) : (place + step + count) % count;
-    const entry = entries[to] as Entry;
-    setCurrent(entry);
+    // Sorted again: the parts may have changed places since this was drawn.
+    const all = around?.entries() ?? [];
+    const found = placeIn(all);
+    const before = Math.min(current?.at ?? 0, all.length);
+    const to = found >= 0 ? found + step : step > 0 ? before : before - 1;
+    const at = (to + all.length) % all.length;
+    const entry = all[at];
+    if (!entry) return;
+    setCurrent({ key: entry.key, at });
     entry.element?.focus();
-    announce(line(entry, to));
+    announce(line(all, at));
   };
 
   const element = usePart(
@@ -345,7 +362,7 @@ export const ChangedBar = forwardRef<HTMLDivElement, ChangedBarProps>(function C
             {entries.length > 0 ? words.count(entries.length, day) : words.none(day)}
             {place >= 0 && (
               <span data-slot="changed-bar-at" className="block text-muted-foreground">
-                {line(entries[place] as Entry, place)}
+                {line(entries, place)}
               </span>
             )}
           </span>
@@ -377,5 +394,5 @@ export const ChangedBar = forwardRef<HTMLDivElement, ChangedBarProps>(function C
     { role: "group", "aria-label": words.group(day), tabIndex: -1, suppressHydrationWarning: true },
   );
   // Nothing on the first visit, nor while the device's memory is read.
-  return typeof since === "number" ? element : null;
+  return around?.visit ? element : null;
 });

@@ -14,7 +14,8 @@ const rootRows: PropDocs<ChangedSinceVisitOwnProps & { className?: string }> = {
   },
   onSeen: {
     type: "(at: number) => void",
-    description: "Called with the time when everything counts as seen: store it.",
+    description:
+      "Called when everything counts as seen, with the time on the device, or that of a newer change on the page.",
   },
   seenAfter: {
     type: '"visit" | "press"',
@@ -74,6 +75,16 @@ export default {
       id: "what-the-app-does",
       title: "What your app does",
       text: "It compares no texts: give each part `changedAt`. The time of the last visit comes from `lastVisit`, or is kept on the device under `rememberKey`. It is read once when the page opens, so the marks stay while the new visit is stored. The server knows nothing of the device, so its HTML has no marks then.",
+    },
+    {
+      id: "what-counts-as-a-visit",
+      title: "What counts as a visit",
+      text: 'Opening the page does, and so does loading it again: the marks are gone then. Where people must not miss a change, take `seenAfter="press"`, which waits for Mark all as seen. On a computer that several people use, put the account into `rememberKey`, as in `order-4211-ana`. When only `lastVisit` tells one record from the next, give the record\'s id as `key`.',
+    },
+    {
+      id: "two-clocks",
+      title: "Two clocks",
+      text: "The clock of a device may be minutes from your server's. On the device it therefore also keeps the newest change that was on the page, and goes by that. With `lastVisit`, store the time of your own server when `onSeen` is called, not the browser's.",
     },
   ],
   props: [
