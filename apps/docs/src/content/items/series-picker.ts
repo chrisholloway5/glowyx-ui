@@ -34,7 +34,7 @@ const ownProps: PropDocs<SeriesPickerOwnProps> = {
   },
   onHover: {
     type: "(id: string | null) => void",
-    description: "The line pointed at or walked to, so that your chart can light it.",
+    description: "The line pointed at or walked to, so that your chart can light it, or null.",
   },
   variant: {
     type: '"panel" | "popover"',
@@ -69,13 +69,13 @@ export default {
   usage:
     'export function Cities() {\n  const [chosen, setChosen] = useState(["oslo"]);\n\n  return (\n    <SeriesPicker\n      series={[\n        { id: "oslo", label: "Oslo" },\n        { id: "rome", label: "Rome" },\n      ]}\n      value={chosen}\n      onValueChange={setChosen}\n    />\n  );\n}',
   examples: ["series-picker-basic", "series-picker-groups", "series-picker-limit"],
-  props: [{ component: "SeriesPicker", rows: ownProps, inherits: renderNote("figure") }],
+  props: [{ component: "SeriesPicker", rows: ownProps, inherits: renderNote("div") }],
   variants: { axes: { variant: ["popover", "panel"], size: ["sm", "md"] } },
   notes: [
     {
       id: "chart",
       title: "With your chart",
-      text: "It draws nothing. Hand it your series, filter your chart by the choice, and give both the colours of useSeriesColors(chosen). A series keeps its colour while others come and go.",
+      text: "It draws nothing. Hand it your series, filter your chart by the choice, and give the chart the colours of `useSeriesColors(chosen)`, called where you keep the choice. A series keeps its colour while others come and go. Each call remembers for itself, so a chart that comes later than the picker may count anew: give your series a `color` then.",
     },
     layoutNote(
       "The panel is as wide as its place, at most 24rem, and its list at most 16rem high.",
@@ -91,5 +91,5 @@ export default {
     { keys: "Escape", action: "Empties the search, then closes." },
   ],
   accessibility:
-    "A search field with a list in which several can be chosen. Each chosen series says its place and the most there may be, one that can't be chosen says why, and the chosen ones stand in a list of their own with buttons to remove them.",
+    "A search field with a list in which several can be chosen. Each chosen series says its place and the most there may be, one that can't be chosen says why, and the chosen ones stand in a list of their own with buttons to remove them. How many are chosen is said once the choice has changed.",
 } as const satisfies Item;

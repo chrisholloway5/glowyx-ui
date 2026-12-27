@@ -1,6 +1,7 @@
 import { act, fireEvent, render, renderHook, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, type Ref } from "react";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -98,6 +99,76 @@ describe("SeriesPicker", () => {
     expect(change).not.toHaveBeenCalled();
     fireEvent.blur(search());
     expect(hover).toHaveBeenLastCalledWith(null);
+  });
+
+  it("marks an option once somebody is there, and not on a page at rest", () => {
+    render(picker());
+    const marked = () => document.querySelector("[data-active]")?.id;
+    expect(marked()).toBeUndefined();
+    act(() => search().focus());
+    expect(marked()).toBe(option(/Stockholm/).id);
+    act(() => search().blur());
+    expect(marked()).toBeUndefined();
+    fireEvent.pointerMove(option(/Oslo/), { pointerType: "touch" });
+    expect(marked()).toBeUndefined();
+    fireEvent.pointerMove(option(/Oslo/), { pointerType: "mouse" });
+    expect(marked()).toBe(option(/Oslo/).id);
+    expect(hover).toHaveBeenLastCalledWith("os");
+  });
+
+  it("puts a line out again when its chip goes, when somebody types, and when the pointer leaves", () => {
+    render(picker({ defaultValue: ["se", "os"] }));
+    const remove = screen.getByRole("button", { name: "Remove Oslo" });
+    fireEvent.pointerEnter(remove.closest("li") as Element);
+    expect(hover).toHaveBeenLastCalledWith("os");
+    act(() => remove.focus());
+    fireEvent.click(remove);
+    expect(hover).toHaveBeenLastCalledWith(null);
+    type("ArrowDown");
+    expect(hover).toHaveBeenLastCalledWith("go");
+    fireEvent.change(search(), { target: { value: "oslo" } });
+    expect(hover).toHaveBeenLastCalledWith(null);
+    type("ArrowDown");
+    type("Escape");
+    expect(hover).toHaveBeenLastCalledWith(null);
+    fireEvent.pointerMove(option(/Malmö/));
+    // The keys go on while the mouse rests, and the list moves away from under it.
+    type("ArrowDown");
+    fireEvent.pointerLeave(option(/Malmö/));
+    expect(hover).toHaveBeenLastCalledWith("os");
+    fireEvent.pointerLeave(option(/Oslo/));
+    expect(hover).toHaveBeenLastCalledWith(null);
+  });
+
+  it("says how many are chosen once it is so, whoever changed it, and nothing when the app refuses", () => {
+    vi.useFakeTimers();
+    const said = () => {
+      act(() => vi.advanceTimersByTime(1000));
+      const all = screen.getAllByRole("status").map((one) => one.textContent);
+      act(() => vi.advanceTimersByTime(6000));
+      return all.filter(Boolean);
+    };
+    const { rerender } = render(picker({ value: ["se", "go"] }));
+    expect(said()).toEqual([]);
+    fireEvent.click(screen.getByRole("button", { name: "Only this one: Stockholm" }));
+    expect(change).toHaveBeenLastCalledWith(["se"]);
+    expect(said()).toEqual([]);
+    rerender(picker({ value: ["se"] }));
+    expect(said()).toEqual(["Series: 1 chosen"]);
+    rerender(picker({ value: ["se"] }));
+    expect(said()).toEqual([]);
+    vi.useRealTimers();
+  });
+
+  it("keeps what was typed before a server's page woke up", async () => {
+    const box = document.body.appendChild(document.createElement("div"));
+    box.innerHTML = renderToString(picker());
+    (box.querySelector("input") as HTMLInputElement).value = "oslo";
+    const root = await act(async () => hydrateRoot(box, picker()));
+    expect(search()).toHaveValue("oslo");
+    expect(screen.getAllByRole("option")).toHaveLength(1);
+    act(() => root.unmount());
+    box.remove();
   });
 
   it("finds by name or group, without accents, and empties the search with Escape", async () => {
@@ -230,8 +301,15 @@ describe("SeriesPicker", () => {
     expect(screen.getAllByRole("option").length).toBeLessThan(40);
   });
 
-  it("can't be changed while disabled", () => {
-    render(picker({ disabled: true, value: ["se", "go"], onRestChange: vi.fn(), start: ["os"] }));
+  it("can't be changed while disabled, and keeps the focus in the search", () => {
+    const { rerender } = render(picker());
+    act(() => search().focus());
+    rerender(picker({ disabled: true }));
+    expect(document.activeElement).toBe(search());
+    expect(search()).toBeEnabled();
+    expect(search()).toHaveAttribute("aria-disabled", "true");
+    expect(search()).toHaveAttribute("readonly");
+    rerender(picker({ disabled: true, value: ["se", "go"], onRestChange: vi.fn(), start: ["os"] }));
     fireEvent.click(option(/Oslo/));
     type("Enter", { shiftKey: true });
     fireEvent.click(screen.getByRole("button", { name: "Only this one: Stockholm" }));

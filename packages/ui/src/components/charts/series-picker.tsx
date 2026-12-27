@@ -1,18 +1,19 @@
 "use client";
 
 import { cn } from "cn";
-import { Check, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import {
   type ForwardedRef,
-  Fragment,
   forwardRef,
   type KeyboardEvent as ReactKeyboardEvent,
+  useEffect,
   useId,
   useRef,
   useState,
 } from "react";
 import { useOwnState } from "../../hooks/chart-context.js";
 import { useAnnounce } from "../../hooks/use-announce.js";
+import { useEarlyText } from "../../hooks/use-early-text.js";
 import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
@@ -23,6 +24,7 @@ import { useSeriesColors } from "../../lib/series-picker-colors.js";
 import {
   SeriesPickerChosen,
   SeriesPickerFoot,
+  SeriesPickerOption,
   seriesRows,
   seriesRuns,
 } from "../../lib/series-picker-parts.js";
@@ -45,7 +47,7 @@ export interface SeriesPickerSeries {
 export interface SeriesPickerLabels {
   /** The name of the picker, and of its button. Default "Series". */
   name: string;
-  /** The button. Default "Series: 3 chosen". */
+  /** The button, and what is said once the choice has changed. Default "Series: 3 chosen". */
   button: (count: number, written: string) => string;
   /** Default "Find a series". */
   search: string;
@@ -55,7 +57,7 @@ export interface SeriesPickerLabels {
   limit: (max: number, written: string) => string;
   /** The button beside a chosen series. Default "Only this one". */
   onlyShort: string;
-  /** Its full name, and what is said. Default "Only this one: {name}". */
+  /** Its full name. Default "Only this one: {name}". */
   only: (name: string) => string;
   /** Default "Remove {name}". */
   remove: (name: string) => string;
@@ -153,6 +155,7 @@ function Panel({
   const number = new Intl.NumberFormat(locale);
   const [query, setQuery] = useState("");
   const [at, setAt] = useState<string | null>(null);
+  const [inside, setInside] = useState(false);
   const { announce, region } = useAnnounce();
   const root = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -174,8 +177,23 @@ function Panel({
     scroller: list,
     keep: activeRow < 0 ? [] : [activeRow],
   });
+  const ids = chosen.map((item) => item.id).join();
   // A chosen row that goes, by a press or with its data, hands the focus to the search.
-  useFocusHandover(root, chosen.map((item) => item.id).join(), () => input.current);
+  useFocusHandover(root, ids, () => input.current);
+  useEarlyText(input, (field) => setQuery(field.value));
+  // Once it is so: the app may have refused a press, or changed the choice itself.
+  const said = useRef(ids);
+  useEffect(() => {
+    if (said.current === ids) return;
+    said.current = ids;
+    announce(words.button(chosen.length, number.format(chosen.length)));
+  });
+
+  /** Goes to an option, or with null back to the first, and lights its line in the chart. */
+  const light = (key: string | null) => {
+    setAt(key);
+    onHover?.(key);
+  };
 
   const toggle = (item: SeriesPickerSeries) => {
     if (disabled) return;
@@ -184,9 +202,12 @@ function Panel({
     choose(has ? value.filter((key) => key !== item.id) : [...value, item.id]);
   };
   const only = (item: SeriesPickerSeries) => {
-    if (disabled) return;
-    choose([item.id]);
-    announce(words.only(item.label));
+    if (!disabled) choose([item.id]);
+  };
+
+  const find = (text: string) => {
+    setQuery(text);
+    light(null);
   };
 
   const onKeyDown = (event: ReactKeyboardEvent<HTMLInputElement>) => {
@@ -203,8 +224,7 @@ function Panel({
       event.preventDefault();
       const item = options[Math.min(options.length - 1, Math.max(0, next))];
       if (!item) return;
-      setAt(item.id);
-      onHover?.(item.id);
+      light(item.id);
       virtual.scrollToIndex(
         rows.findIndex((row) => row.item === item),
         { align: "nearest" },
@@ -218,67 +238,33 @@ function Panel({
       // Only the search is emptied, and not the popup closed.
       event.preventDefault();
       event.stopPropagation();
-      setQuery("");
+      find("");
     }
   };
 
   const listId = `${id}list`;
   const optionId = (key: string) => `${id}o${key}`;
-  const option = (item: SeriesPickerSeries, place: number) => {
+  const option = (item: SeriesPickerSeries) => {
     const rank = chosen.indexOf(item);
-    const off = disabled || (rank < 0 && full);
+    const isFull = rank < 0 && full;
     return (
-      // biome-ignore lint/a11y/useKeyWithClickEvents: the search field has the keys
-      <div
-        key={item.id}
+      <SeriesPickerOption
         id={optionId(item.id)}
-        role="option"
-        tabIndex={-1}
-        aria-selected={rank >= 0}
-        aria-disabled={off || undefined}
-        aria-describedby={off && !disabled ? `${id}limit` : undefined}
-        aria-setsize={options.length}
-        aria-posinset={place + 1}
-        data-slot="series-picker-option"
-        data-active={item === active || undefined}
-        className={cn(
-          "flex min-h-8 min-w-0 cursor-default items-center gap-2 rounded-sm px-2 py-1 data-active:bg-accent data-active:text-accent-foreground forced-colors:data-active:outline-2 forced-colors:data-active:outline-[Highlight] forced-colors:data-active:-outline-offset-2",
-          off && "text-muted-foreground",
-        )}
-        onPointerMove={(event) => {
-          if (event.pointerType === "touch" || item === active) return;
-          setAt(item.id);
-          onHover?.(item.id);
-        }}
-        onPointerLeave={() => onHover?.(null)}
-        // The focus stays in the search.
-        onPointerDown={(event) => event.preventDefault()}
-        onClick={() => {
+        label={item.label}
+        detail={item.detail}
+        chosen={rank < 0 ? undefined : words.chosen(number.format(rank + 1), number.format(max))}
+        isActive={item === active && (inside || at !== null)}
+        isOff={disabled || isFull}
+        reason={isFull && !disabled ? `${id}limit` : undefined}
+        place={options.indexOf(item) + 1}
+        count={options.length}
+        onPoint={() => light(item.id)}
+        onLeave={() => onHover?.(null)}
+        onPress={() => {
           setAt(item.id);
           toggle(item);
         }}
-      >
-        <span
-          data-slot="series-picker-check"
-          aria-hidden="true"
-          className="flex size-4 shrink-0 items-center justify-center rounded-xs border border-input"
-        >
-          {rank >= 0 ? <Check data-slot="series-picker-tick" className="size-3" /> : null}
-        </span>
-        <span data-slot="series-picker-text" className="min-w-0 flex-1 wrap-anywhere">
-          <bdi data-slot="series-picker-label">{item.label}</bdi>
-          {item.detail ? (
-            <bdi data-slot="series-picker-detail" className="block text-muted-foreground text-xs">
-              {item.detail}
-            </bdi>
-          ) : null}
-        </span>
-        {rank >= 0 ? (
-          <span data-slot="series-picker-rank" className="sr-only" suppressHydrationWarning>
-            {words.chosen(number.format(rank + 1), number.format(max))}
-          </span>
-        ) : null}
-      </div>
+      />
     );
   };
 
@@ -300,18 +286,24 @@ function Panel({
         placeholder={words.search}
         data-slot="series-picker-search"
         value={query}
-        disabled={disabled}
-        onChange={(event) => {
-          setQuery(event.target.value);
-          setAt(null);
-        }}
+        // Not `disabled`: what has the focus keeps it while the app loads a line.
+        readOnly={disabled}
+        aria-disabled={disabled || undefined}
+        data-disabled={disabled ? "" : undefined}
+        onChange={(event) => find(event.target.value)}
         onKeyDown={onKeyDown}
-        onBlur={() => onHover?.(null)}
+        onFocus={() => setInside(true)}
+        onBlur={() => {
+          setInside(false);
+          onHover?.(null);
+        }}
         className={cn(
           fieldClasses.box,
+          fieldClasses.height[size],
+          fieldClasses.padding[size],
+          fieldClasses.text[size],
+          fieldClasses.typing,
           fieldClasses.states,
-          "w-full min-w-0 px-3 py-1",
-          size === "sm" ? "h-8" : "h-9",
         )}
       />
       <SeriesPickerChosen
@@ -348,37 +340,37 @@ function Panel({
           style={{ height: virtual.before }}
         />
         {runs.map((run) => (
-          <Fragment key={`${run.name} ${run.rows[0]?.key}`}>
-            <div
-              {...(run.name ? { role: "group", "aria-label": run.name } : { role: "presentation" })}
-              data-slot="series-picker-group"
-            >
-              {run.rows.map((row) => {
-                const data = rows[row.index];
-                return (
-                  <div
-                    key={row.key}
-                    ref={row.measure}
-                    role="presentation"
-                    data-slot="series-picker-row"
-                    style={{ marginTop: row.gap || undefined }}
-                  >
-                    {data?.item ? (
-                      option(data.item, options.indexOf(data.item))
-                    ) : (
-                      <div
-                        data-slot="series-picker-header"
-                        aria-hidden="true"
-                        className="px-2 py-1 font-medium text-muted-foreground text-xs"
-                      >
-                        <bdi data-slot="series-picker-header-text">{data?.header}</bdi>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </Fragment>
+          <div
+            // By its name, so that the rows stay the same elements while the list scrolls.
+            key={run.name}
+            {...(run.name ? { role: "group", "aria-label": run.name } : { role: "presentation" })}
+            data-slot="series-picker-group"
+          >
+            {run.rows.map((row) => {
+              const data = rows[row.index];
+              return (
+                <div
+                  key={row.key}
+                  ref={row.measure}
+                  role="presentation"
+                  data-slot="series-picker-row"
+                  style={{ marginTop: row.gap || undefined }}
+                >
+                  {data?.item ? (
+                    option(data.item)
+                  ) : (
+                    <div
+                      data-slot="series-picker-header"
+                      aria-hidden="true"
+                      className="px-2 py-1 font-medium text-muted-foreground text-xs"
+                    >
+                      <bdi data-slot="series-picker-header-text">{data?.header}</bdi>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         ))}
         <div
           data-slot="series-picker-after"

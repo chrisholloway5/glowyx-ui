@@ -1,5 +1,6 @@
-/** The chosen lines of Series Picker, and the row under its list. */
-import { X } from "lucide-react";
+/** The options of Series Picker, its chosen lines, and the row under its list. */
+import { cn } from "cn";
+import { Check, X } from "lucide-react";
 import { ChartSwatch } from "../components/charts/chart-legend.js";
 import { Button } from "../components/ui/button.js";
 import { SegmentedControl, SegmentedControlItem } from "../components/ui/segmented-control.js";
@@ -35,6 +36,84 @@ export function seriesRuns<R extends { index: number }>(
     else runs.push({ name, rows: [row] });
   }
   return runs;
+}
+
+/** One series in the list. The search field has the focus and the keys. */
+export function SeriesPickerOption({
+  id,
+  label,
+  detail,
+  chosen,
+  isActive,
+  isOff,
+  reason,
+  place,
+  count,
+  onPoint,
+  onLeave,
+  onPress,
+}: {
+  id: string;
+  label: string;
+  detail: string | undefined;
+  /** "chosen, 3 of 8", or undefined for one that isn't. */
+  chosen: string | undefined;
+  isActive: boolean;
+  isOff: boolean;
+  /** The id of the sentence that says why it is off. */
+  reason: string | undefined;
+  place: number;
+  count: number;
+  onPoint: () => void;
+  onLeave: () => void;
+  onPress: () => void;
+}) {
+  return (
+    // biome-ignore lint/a11y/useKeyWithClickEvents: the search field has the keys
+    <div
+      id={id}
+      role="option"
+      tabIndex={-1}
+      aria-selected={chosen !== undefined}
+      aria-disabled={isOff || undefined}
+      aria-describedby={reason}
+      aria-setsize={count}
+      aria-posinset={place}
+      data-slot="series-picker-option"
+      data-active={isActive || undefined}
+      className={cn(
+        "flex min-h-8 min-w-0 cursor-default items-center gap-2 rounded-sm px-2 py-1 data-active:bg-accent data-active:text-accent-foreground forced-colors:data-active:outline-2 forced-colors:data-active:outline-[Highlight] forced-colors:data-active:-outline-offset-2",
+        isOff && "text-muted-foreground forced-colors:text-[GrayText]",
+      )}
+      onPointerMove={(event) => event.pointerType === "touch" || isActive || onPoint()}
+      // Not when the list moves on under a mouse that rests: the keys have lit another line by then.
+      onPointerLeave={() => isActive && onLeave()}
+      // The focus stays in the search.
+      onMouseDown={(event) => event.preventDefault()}
+      onClick={onPress}
+    >
+      <span
+        data-slot="series-picker-check"
+        aria-hidden="true"
+        className="flex size-4 shrink-0 items-center justify-center rounded-xs border border-input"
+      >
+        {chosen ? <Check data-slot="series-picker-tick" className="size-3" /> : null}
+      </span>
+      <span data-slot="series-picker-text" className="min-w-0 flex-1 wrap-anywhere">
+        <bdi data-slot="series-picker-label">{label}</bdi>
+        {detail ? (
+          <span data-slot="series-picker-detail" className="block text-muted-foreground text-xs">
+            <bdi data-slot="series-picker-detail-text">{detail}</bdi>
+          </span>
+        ) : null}
+      </span>
+      {chosen ? (
+        <span data-slot="series-picker-rank" className="sr-only" suppressHydrationWarning>
+          {chosen}
+        </span>
+      ) : null}
+    </div>
+  );
 }
 
 interface Chosen {
@@ -98,7 +177,11 @@ export function SeriesPickerChosen<T extends Chosen>({
             aria-label={words.remove(item.label)}
             disabled={disabled}
             focusableWhenDisabled
-            onClick={() => onRemove(item)}
+            onClick={() => {
+              // The row goes from under the pointer, and nothing says so.
+              onHover?.(null);
+              onRemove(item);
+            }}
           >
             <X aria-hidden="true" />
           </Button>
