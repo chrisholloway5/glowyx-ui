@@ -15,7 +15,7 @@ const rows: PropDocs<InstitutionPickerOwnProps> = {
   getHref: {
     type: "(institution) => string | undefined",
     description:
-      "Its own sign-in, which choosing goes to. An address that runs a script is left out.",
+      "Its own sign-in, which choosing goes to. An address that runs a script is left out. With load, a remembered one comes with its id and name alone.",
   },
   onValueChange: {
     type: "(institution) => void",
@@ -95,6 +95,6 @@ export default {
     { keys: "Tab", action: "Goes on to the remembered ones and their buttons." },
   ],
   accessibility:
-    "A combobox with a list. An option reads name, short name and town. The remembered ones are a list of links, each with a button that forgets it, and the focus moves on when one goes. That the page is changing is a status. Give the field a FieldLabel or an aria-label.",
+    "A combobox with a list. An option reads name, short name, town and country. The remembered ones are a list of links, each with a button that forgets it, and the focus moves on when one goes. That the page is changing is a status. Give the field a FieldLabel or an aria-label.",
   motion: "The list fades in as every popup does; with reduced motion it appears at once.",
 } as const satisfies Item;
