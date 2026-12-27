@@ -12,7 +12,6 @@ export default {
     "countryCurrency",
     "currencyCodes",
     "currencyName",
-    "currencyDigits",
     "sortByName",
     "CountryCode",
     "CurrencyCode",

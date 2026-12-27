@@ -16,6 +16,7 @@ import { useAnnounce } from "../../hooks/use-announce.js";
 import { useFormReset } from "../../hooks/use-form-reset.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useMoney } from "../../hooks/use-money.js";
+import { currencyDigits } from "../../lib/currency-digits.js";
 import {
   compareDecimals,
   decimalParts,
@@ -24,7 +25,7 @@ import {
 } from "../../lib/decimal-text.js";
 import type { FieldSize } from "../../lib/field-styles.js";
 import type { FieldVariant } from "../../lib/field-variants.js";
-import { type CurrencyCode, currencyDigits } from "../../lib/region-data.js";
+import type { CurrencyCode } from "../../lib/region-data.js";
 import { Combobox, ComboboxContent } from "./combobox.js";
 import { FormValue } from "./form-value.js";
 import {
