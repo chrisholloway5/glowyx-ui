@@ -351,7 +351,8 @@ describe("SplitInput in a form", () => {
     // The first empty line is where it can be mended.
     await vi.waitFor(() => expect(field("Test")).toHaveFocus());
     await type("Test", "15");
-    expect(screen.queryByText(/has to add up/)).toBeNull();
+    // It is right at once, and leaves the page a frame later.
+    await vi.waitFor(() => expect(screen.queryByText(/has to add up/)).toBeNull());
     await send();
     expect(onSend).toHaveBeenCalledWith([
       ["hours.design", "80"],
