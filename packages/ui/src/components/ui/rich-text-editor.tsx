@@ -1,44 +1,15 @@
 "use client";
 
-import { $createCodeNode, $isCodeNode, registerCodeIndentation } from "@lexical/code-core";
+import { $isCodeNode, registerCodeIndentation } from "@lexical/code-core";
 import { createEmptyHistoryState, registerHistory } from "@lexical/history";
-import { $createLinkNode, $isLinkNode, $toggleLink } from "@lexical/link";
-import {
-  $isListItemNode,
-  $isListNode,
-  INSERT_ORDERED_LIST_COMMAND,
-  INSERT_UNORDERED_LIST_COMMAND,
-  REMOVE_LIST_COMMAND,
-  registerList,
-} from "@lexical/list";
-import {
-  BOLD_ITALIC_STAR,
-  BOLD_STAR,
-  CODE,
-  HEADING,
-  INLINE_CODE,
-  ITALIC_STAR,
-  ITALIC_UNDERSCORE,
-  ORDERED_LIST,
-  QUOTE,
-  registerMarkdownShortcuts,
-  STRIKETHROUGH,
-  type Transformer,
-  UNORDERED_LIST,
-} from "@lexical/markdown";
-import {
-  $createHeadingNode,
-  $createQuoteNode,
-  $isHeadingNode,
-  $isQuoteNode,
-  DRAG_DROP_PASTE,
-  registerRichText,
-} from "@lexical/rich-text";
+import { $createLinkNode, $toggleLink } from "@lexical/link";
+import { registerList } from "@lexical/list";
+import { registerMarkdownShortcuts } from "@lexical/markdown";
+import { DRAG_DROP_PASTE, registerRichText } from "@lexical/rich-text";
 import { cn } from "cn";
 import {
   $addUpdateTag,
   $create,
-  $createLineBreakNode,
   $createNodeSelection,
   $createParagraphNode,
   $createTextNode,
@@ -49,11 +20,9 @@ import {
   $insertNodes,
   $isDecoratorNode,
   $isElementNode,
-  $isLineBreakNode,
   $isNodeSelection,
   $isParagraphNode,
   $isRangeSelection,
-  $isTextNode,
   $nodesOfType,
   $onUpdate,
   $setSelection,
@@ -71,12 +40,10 @@ import {
   DRAGOVER_COMMAND,
   DRAGSTART_COMMAND,
   DROP_COMMAND,
-  type ElementNode,
   FORMAT_TEXT_COMMAND,
   HISTORIC_TAG,
   HISTORY_MERGE_TAG,
   HISTORY_PUSH_TAG,
-  INDENT_CONTENT_COMMAND,
   INSERT_PARAGRAPH_COMMAND,
   KEY_DOWN_COMMAND,
   KEY_ESCAPE_COMMAND,
@@ -84,10 +51,8 @@ import {
   type LexicalEditor,
   type LexicalNode,
   mergeRegister,
-  OUTDENT_CONTENT_COMMAND,
   PASTE_COMMAND,
   PASTE_TAG,
-  type RangeSelection,
   REDO_COMMAND,
   SKIP_DOM_SELECTION_TAG,
   UNDO_COMMAND,
@@ -115,6 +80,22 @@ import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
 import { type FieldVariant, fieldVariants } from "../../lib/field-variants.js";
 import { isApple } from "../../lib/hotkey.js";
+import {
+  $atCaret,
+  $clickBeside,
+  $enterInCode,
+  $insertObject,
+  $isInCode,
+  $isTabTaken,
+  $moveItem,
+  $pasteText,
+  $setKind,
+  $setLink,
+  type AtCaret,
+  isPictureOfText,
+  type Kind,
+  shortcutsFor,
+} from "../../lib/rich-text-commands.js";
 import {
   $createPicture,
   $readHtml,
@@ -260,17 +241,6 @@ const defaultLabels: RichTextLabels = {
   fileRefused: "Only pictures can be added here.",
 };
 
-type Kind = "paragraph" | "h2" | "h3" | "bullets" | "numbers" | "quote" | "codeblock";
-type Active = Readonly<Partial<Record<RichTextCommand, boolean | "mixed">>>;
-
-/** What the caret stands in. */
-interface AtCaret {
-  active: Active;
-  link: string | null;
-  /** Whether there is nothing but one empty paragraph: only then the placeholder has room. */
-  bare: boolean;
-}
-
 interface Snapshot extends AtCaret {
   canUndo: boolean;
   canRedo: boolean;
@@ -376,7 +346,7 @@ export function useRichText(): UseRichTextReturn {
   );
   return {
     features,
-    isActive: (command) => active[command] ?? false,
+    isActive: (command) => active[command as Kind] ?? false,
     link,
     canUndo,
     canRedo,
@@ -387,276 +357,10 @@ export function useRichText(): UseRichTextReturn {
   };
 }
 
-/* What the caret stands in */
-
-const $isList = (node: LexicalNode) => $isListNode(node);
-
-function $kindOf(node: LexicalNode): Kind {
-  const list = $findMatchingParent(node, $isListNode);
-  if (list) return list.getListType() === "number" ? "numbers" : "bullets";
-  const block = $findMatchingParent(
-    node,
-    (each) => $isElementNode(each) && $getRoot().is(each.getParent()),
-  );
-  if ($isHeadingNode(block)) return block.getTag() === "h3" ? "h3" : "h2";
-  if ($isQuoteNode(block)) return "quote";
-  return $isCodeNode(block) ? "codeblock" : "paragraph";
-}
-
-/** The texts and the empty blocks in a selection, without those it only touches with an end. */
-function $selected(selection: RangeSelection): LexicalNode[] {
-  if (selection.isCollapsed()) return [selection.anchor.getNode()];
-  const { anchor, focus } = selection;
-  const [start, end] = selection.isBackward() ? [focus, anchor] : [anchor, focus];
-  return selection.getNodes().filter((node) => {
-    if ($isElementNode(node)) return node.isEmpty();
-    if (!$isTextNode(node)) return false;
-    if (start.key === node.getKey() && start.offset === node.getTextContentSize()) return false;
-    return !(end.key === node.getKey() && end.offset === 0);
-  });
-}
-
-/** Whether all, none or only some of them are. */
-const share = (some: boolean[]) =>
-  some.length > 0 && some.every(Boolean) ? true : some.includes(true) ? "mixed" : false;
-
-function $atCaret(): AtCaret {
-  const root = $getRoot();
-  const first = root.getFirstChild();
-  const bare =
-    root.getChildrenSize() < 2 && (first === null || ($isParagraphNode(first) && first.isEmpty()));
-  const selection = $getSelection();
-  if (!$isRangeSelection(selection)) return { active: {}, link: null, bare };
-
-  const nodes = $selected(selection);
-  const active: Partial<Record<RichTextCommand, boolean | "mixed">> = {};
-  const texts = nodes.filter($isTextNode);
-  for (const { mark, format, bit } of textMarks) {
-    active[mark] =
-      selection.isCollapsed() || texts.length === 0
-        ? selection.hasFormat(format)
-        : share(texts.map((node) => (node.getFormat() & bit) !== 0));
-  }
-  const kinds = nodes.map($kindOf);
-  for (const kind of new Set(kinds)) active[kind] = share(kinds.map((each) => each === kind));
-  const links = nodes.map((node) => $findMatchingParent(node, $isLinkNode));
-  active.link = share(links.map((link) => link !== null));
-  return { active, link: links.find((link) => link !== null)?.getURL() ?? null, bare };
-}
-
-/* Commands */
-
-/** The blocks that are selected: children of the root, or items of a list. */
-function $selectedBlocks(selection: RangeSelection): ElementNode[] {
-  const found = new Set<ElementNode>();
-  for (const node of [selection.anchor.getNode(), ...$selected(selection)]) {
-    const block = $findMatchingParent(
-      node,
-      (each) => $isElementNode(each) && ($isListItemNode(each) || $getRoot().is(each.getParent())),
-    );
-    if ($isElementNode(block) && !$isList(block)) found.add(block);
-  }
-  return [...found];
-}
-
-function $setKind(editor: LexicalEditor, kind: Kind): void {
-  const selection = $getSelection();
-  if (!$isRangeSelection(selection)) return;
-  const had = share([...new Set($selected(selection).map($kindOf))].map((each) => each === kind));
-  if (kind === "bullets" || kind === "numbers") {
-    editor.dispatchCommand(
-      had === true
-        ? REMOVE_LIST_COMMAND
-        : kind === "bullets"
-          ? INSERT_UNORDERED_LIST_COMMAND
-          : INSERT_ORDERED_LIST_COMMAND,
-      undefined,
-    );
-    return;
-  }
-  // Pressed again, it is plain text.
-  const next = had === true ? "paragraph" : kind;
-  editor.dispatchCommand(REMOVE_LIST_COMMAND, undefined);
-  const chosen = $getSelection();
-  if (!$isRangeSelection(chosen)) return;
-  const blocks = $selectedBlocks(chosen);
-  if (next === "codeblock") {
-    // One block of code for all lines, not one for each.
-    const [first, ...rest] = blocks;
-    if (!first) return;
-    for (const block of rest) {
-      first.append($createLineBreakNode(), ...block.getChildren());
-      block.remove();
-    }
-    first.replace($createCodeNode(), true);
-    return;
-  }
-  for (const block of blocks) {
-    block.replace(
-      next === "paragraph"
-        ? $createParagraphNode()
-        : next === "quote"
-          ? $createQuoteNode()
-          : $createHeadingNode(next),
-      true,
-    );
-  }
-}
-
-/** A divider or a picture, with a line after it to go on in. */
-function $insertObject(node: LexicalNode): void {
-  if (!$getSelection()) $getRoot().selectEnd();
-  $insertNodes([node]);
-  const next = node.getNextSibling();
-  if ($isElementNode(next)) next.selectStart();
-  else {
-    const line = $createParagraphNode();
-    node.insertAfter(line);
-    line.select();
-  }
-}
-
-/** What `- `, `## ` and the others do at the start of a line, and stars around a word. */
-function shortcutsFor(allowed: ReadonlySet<RichTextFeature>): Transformer[] {
-  const levels = [allowed.has("h2") && 2, allowed.has("h3") && 3].filter(Boolean);
-  const divider: Transformer = {
-    type: "element",
-    dependencies: [DividerNode],
-    export: () => null,
-    regExp: /^(?:---|\*\*\*|___)\s$/,
-    replace: (line) => {
-      line.insertBefore($create(DividerNode));
-      line.clear();
-      line.select();
-    },
-  };
-  const all: [boolean, Transformer][] = [
-    [
-      levels.length > 0,
-      { ...HEADING, regExp: new RegExp(`^(${levels.map((n) => `#{${n}}`).join("|")})\\s`) },
-    ],
-    [allowed.has("bullets"), UNORDERED_LIST],
-    [allowed.has("numbers"), ORDERED_LIST],
-    [allowed.has("quote"), QUOTE],
-    [allowed.has("codeblock"), CODE],
-    [allowed.has("divider"), divider],
-    [allowed.has("code"), INLINE_CODE],
-    [allowed.has("bold") && allowed.has("italic"), BOLD_ITALIC_STAR],
-    [allowed.has("bold"), BOLD_STAR],
-    [allowed.has("strike"), STRIKETHROUGH],
-    [allowed.has("italic"), ITALIC_STAR],
-    [allowed.has("italic"), ITALIC_UNDERSCORE],
-  ];
-  return all.flatMap(([on, transformer]) => (on ? transformer : []));
-}
-
-/** Enter in code: a line with the same indent, or out of it after two empty ones. */
-function $enterInCode(): boolean {
-  const selection = $getSelection();
-  if (!$isRangeSelection(selection)) return false;
-  const { anchor } = selection;
-  const code = $findMatchingParent(anchor.getNode(), $isCodeNode);
-  if (!code) return false;
-  const [before, last] = code.getChildren().slice(-2);
-  const atEnd =
-    selection.isCollapsed() &&
-    anchor.key === code.getKey() &&
-    anchor.offset === code.getChildrenSize();
-  if (atEnd && $isLineBreakNode(last) && $isLineBreakNode(before)) {
-    before.remove();
-    last.remove();
-    const line = $createParagraphNode();
-    code.insertAfter(line);
-    line.select();
-    return true;
-  }
-  let line =
-    anchor.type === "text" ? anchor.getNode().getTextContent().slice(0, anchor.offset) : "";
-  const at = anchor.type === "text" ? anchor.getNode() : code.getChildAtIndex(anchor.offset);
-  for (
-    let node = at ? at.getPreviousSibling() : code.getLastChild();
-    node && !$isLineBreakNode(node);
-    node = node.getPreviousSibling()
-  ) {
-    line = node.getTextContent() + line;
-  }
-  selection.insertRawText(`\n${/^[ \t]*/.exec(line)?.[0]}`);
-  return true;
-}
-
-/** Whether the caret is where Tab moves the text and not the focus. */
-function $isTabTaken(): boolean {
-  const selection = $getSelection();
-  if (!$isRangeSelection(selection)) return false;
-  const node = selection.anchor.getNode();
-  return $findMatchingParent(node, (each) => $isCodeNode(each) || $isListNode(each)) !== null;
-}
-
-/** Moves the items of a list in or out. The first one of a list has none to go under. */
-function $moveItem(editor: LexicalEditor, out: boolean): void {
-  const selection = $getSelection();
-  if (!$isRangeSelection(selection)) return;
-  const item = $findMatchingParent(selection.anchor.getNode(), $isListItemNode);
-  if (!item) return;
-  if (out ? item.getIndent() === 0 : !item.getPreviousSibling() || item.getIndent() > 4) return;
-  editor.dispatchCommand(out ? OUTDENT_CONTENT_COMMAND : INDENT_CONTENT_COMMAND, undefined);
-}
-
-function $pasteText(text: string): void {
-  const lines = text.replace(/\r\n?/g, "\n").replace(/(?<!\n)\n+$/, "");
-  const selection = $getSelection();
-  if (!/\n{2,}/.test(lines)) {
-    if ($isRangeSelection(selection)) selection.insertRawText(lines);
-    return;
-  }
-  // An empty line stands between two paragraphs.
-  $insertNodes(
-    lines.split(/\n{2,}/).map((part) => {
-      const block = $createParagraphNode();
-      for (const [i, line] of part.split("\n").entries()) {
-        if (i > 0) block.append($createLineBreakNode());
-        if (line) block.append($createTextNode(line));
-      }
-      return block;
-    }),
-  );
-}
-
-/**
- * Whether the files of a paste only picture its text, as with cells of a spreadsheet. A file that is
- * copied in a file manager brings its name as text, and then the file is meant.
- */
-function isPictureOfText(files: readonly File[], data: DataTransfer): boolean {
-  const text = data.getData("text/plain").trim();
-  if (!text) return false;
-  return !text.split(/[\r\n]+/).every((line) => files.some(({ name }) => line.endsWith(name)));
-}
-
 /** The addresses of pictures that were copied or cut in an editor of this page: those may come back. */
 const copied = new Set<string>();
 /** The editor that the last drag began in. */
 let dragged = "";
-
-/**
- * A click above a first or below a last divider or picture: a browser puts the caret on its wrong
- * side, for there is no text on the right one.
- */
-function $clickBeside(editor: LexicalEditor, event: globalThis.MouseEvent): boolean {
-  const selection = $getSelection();
-  // The end of a selection that was drawn with the mouse.
-  if ($isRangeSelection(selection) && !selection.isCollapsed()) return false;
-  const root = $getRoot();
-  for (const after of [true, false]) {
-    const node = after ? root.getLastChild() : root.getFirstChild();
-    if (!$isDecoratorNode(node)) continue;
-    const box = editor.getElementByKey(node.getKey())?.getBoundingClientRect();
-    if (!box || (after ? event.clientY <= box.bottom : event.clientY >= box.top)) continue;
-    const at = after ? root.getChildrenSize() : 0;
-    root.select(at, at);
-    return true;
-  }
-  return false;
-}
 
 /* The editor */
 
@@ -865,7 +569,7 @@ function useLexical(options: Options) {
         say(labels[on ? "on" : "off"](labels.names[name as RichTextFeature | "paragraph"]));
       }
     };
-    if (command) said(command, now.active[command] === true);
+    if (command) said(command, now.active[command as Kind] === true);
     else if (tags.has(HISTORY_PUSH_TAG) && !loading.current) {
       // "## " has made a heading.
       const kinds = ["h2", "h3", "bullets", "numbers", "quote", "codeblock"] as const;
@@ -1076,22 +780,6 @@ function useLexical(options: Options) {
   return { editor, load, run };
 }
 
-/** Links what is selected, changes the link at the caret, or writes the address where neither is. */
-function $setLink(address: string | null): void {
-  const selection = $getSelection();
-  if (!$isRangeSelection(selection)) return;
-  if (selection.isCollapsed() && address) {
-    const link = $findMatchingParent(selection.anchor.getNode(), $isLinkNode);
-    if (link) link.setURL(address);
-    else {
-      const words = address.replace(/^(mailto|tel):/, "");
-      $insertNodes([$createLinkNode(address, { rel: null }).append($createTextNode(words))]);
-    }
-    return;
-  }
-  $toggleLink(address, { rel: null });
-}
-
 /** Shows which divider or picture is selected. */
 function markSelected(editor: LexicalEditor): void {
   const root = editor.getRootElement();
@@ -1199,9 +887,6 @@ function listenForKeys(
     ),
   ];
 }
-
-const $isInCode = (selection: RangeSelection) =>
-  $findMatchingParent(selection.anchor.getNode(), $isCodeNode) !== null;
 
 const frameClasses = [
   "relative",
