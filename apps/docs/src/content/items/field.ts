@@ -15,7 +15,8 @@ const fieldProps = {
   },
   name: {
     type: "string",
-    description: "The name the control's value is submitted under in a form.",
+    description:
+      "The name the control's value is submitted under in a form. It goes before the control's own `name`.",
   },
   validationMode: {
     type: '"onSubmit" | "onBlur" | "onChange"',
@@ -53,7 +54,7 @@ export default {
   usage:
     'export function Receipts() {\n  return (\n    <Form onFormSubmit={(values) => console.log(values.email)}>\n      <Field name="email">\n        <FieldLabel>Email</FieldLabel>\n        <Input type="email" required />\n        <FieldDescription>We send receipts here.</FieldDescription>\n        <FieldError>Enter your email address.</FieldError>\n      </Field>\n      <Button type="submit">Save</Button>\n    </Form>\n  );\n}',
   picture: { example: "field-error", press: "Send receipts here" },
-  examples: ["field-basic", "field-error", "field-fieldset", "field-terms"],
+  examples: ["field-basic", "field-error", "field-fieldset", "field-terms", "field-several"],
   notes: [
     {
       id: "when-errors-show",
@@ -69,6 +70,11 @@ export default {
       id: "own-checks",
       title: "Your own checks",
       text: "Set `invalid` to show the FieldError yourself. A screen reader doesn't announce an error that appears this way: it is read only when the person comes back to the control. For what a server says after a submit, use the `errors` of Form, which a screen reader does read. Its page says how.",
+    },
+    {
+      id: "several-controls",
+      title: "Several controls",
+      text: "A Field has one name, one label and one check, so it is for one control. Give each a Field of its own, also each Checkbox and Switch. A Radio Group or Checkbox Group is one control: put each of its options in a FieldItem, with a FieldLabel around it. Two controls in one Field are sent under the same name, and only the last is checked. In development, the console says so.",
     },
     {
       id: "long-descriptions",
