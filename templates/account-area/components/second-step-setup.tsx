@@ -7,7 +7,7 @@ import { refresh } from "@/lib/answers";
 import { useGo } from "@/lib/use-go";
 import { usePart } from "@/lib/use-part";
 import { silent, wordsOf } from "@/lib/words";
-import { AtTheDoor, Waiting } from "./at-the-door";
+import { AtTheDoor, Waiting, wide } from "./at-the-door";
 import { useAnswer, useChange, useSession } from "./session";
 
 const setup = () =>
@@ -100,7 +100,7 @@ function TurnOff() {
               {problem}
             </InlineMessage>
           )}
-          <Button variant="outline" loading={isBusy} onClick={turnOff} className="w-full">
+          <Button variant="outline" loading={isBusy} onClick={turnOff} className={wide}>
             Turn it off
           </Button>
         </>

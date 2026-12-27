@@ -347,6 +347,30 @@ test.describe("while somebody is in", () => {
     await expect(nickname(other)).toHaveValue("Tobiah");
   });
 
+  test("the keys keep their words whole on a phone with large text", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await open(page, "/keys", "owner");
+    const keys = page.locator("main ul > li");
+    const inOneRow = () =>
+      keys.evaluateAll(([first, ...rest]) => {
+        const top = first?.getBoundingClientRect().top;
+        return 1 + rest.filter((each) => each.getBoundingClientRect().top === top).length;
+      });
+    await expect(keys).toHaveCount(8);
+    expect(await inOneRow()).toBe(2);
+    await page.addStyleTag({ content: "html { font-size: 200% }" });
+    expect(await inOneRow()).toBe(1);
+  });
+
+  test("a long word on a button at the door stays on it", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await open(page, "/settings/plan/end", "owner");
+    const end = button(page, /^End it on/);
+    await expect(end).toBeVisible();
+    await page.addStyleTag({ content: "html { font-size: 200% }" });
+    expect(await end.evaluate((it) => it.scrollWidth - it.clientWidth)).toBeLessThanOrEqual(0);
+  });
+
   test("the search in the settings leads to things that are there", async ({ page }) => {
     await open(page, "/settings", "owner");
     const found = new Set<string>();

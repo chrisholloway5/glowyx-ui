@@ -12,7 +12,8 @@ import {
 } from "glowyx-ui";
 import { type ReactNode, useEffect, useRef } from "react";
 
-const wide = "wrap-anywhere h-auto min-h-10 w-full whitespace-normal py-2 text-center";
+/** A button as wide as the door, whose words may be many: a name, a day, another language. */
+export const wide = "wrap-anywhere h-auto min-h-10 w-full whitespace-normal py-2 text-center";
 
 interface AtTheDoorProps {
   title: string;

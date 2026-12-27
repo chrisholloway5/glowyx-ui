@@ -76,7 +76,8 @@ export function KeyBoard() {
 function Board({ keys }: { keys: readonly Key[] }) {
   const { locale, timeZone } = useFormats();
   return (
-    <ul className="grid grid-cols-2 gap-x-3 gap-y-6 rounded-xs border-8 border-wood-edge bg-wood px-3 pt-5 pb-7 sm:grid-cols-3 sm:gap-x-6 sm:px-6 lg:grid-cols-4">
+    // Two in a row on a phone, four at most, and one where the text is so large that words would be cut into letters.
+    <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,max(7rem,22%)),1fr))] gap-x-3 gap-y-6 rounded-xs border-8 border-wood-edge bg-wood px-3 pt-5 pb-7 sm:gap-x-6 sm:px-6">
       {keys.map(({ id, name, holder, since }) => (
         <li key={id} className="flex min-w-0 flex-col items-center">
           <Hook isEmpty={holder !== null} />
@@ -128,7 +129,10 @@ function NoKeys() {
             : "Nobody has hung up a key for you yet."}
         </p>
         {isManager && (
-          <a href={inside.members.href} className={buttonVariants()}>
+          <a
+            href={inside.members.href}
+            className={buttonVariants({ className: "h-auto min-h-10 whitespace-normal" })}
+          >
             Invite people
           </a>
         )}

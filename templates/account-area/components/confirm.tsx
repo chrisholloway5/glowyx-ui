@@ -7,7 +7,7 @@ import type { ConfirmLink, Dead } from "@/lib/acts";
 import { ask } from "@/lib/ask";
 import { useMailLink } from "@/lib/mail-link";
 import { silent, wordsOf } from "@/lib/words";
-import { AtTheDoor, Waiting } from "./at-the-door";
+import { AtTheDoor, Waiting, wide } from "./at-the-door";
 import { ProofForm } from "./proof-form";
 
 const dead: Record<Dead, { title: string; text: string }> = {
@@ -92,7 +92,7 @@ function Ready({ link: { of, address, by, asksPassword } }: { link: ConfirmLink 
             ways={["password"]}
             onCheck={(_, value) => confirm(value)}
             actions={(submit) => (
-              <Button {...submit} className="w-full">
+              <Button {...submit} className={wide}>
                 {label}
               </Button>
             )}
@@ -109,7 +109,7 @@ function Ready({ link: { of, address, by, asksPassword } }: { link: ConfirmLink 
                 {problem}
               </InlineMessage>
             )}
-            <Button loading={isBusy} onClick={press} className="w-full">
+            <Button loading={isBusy} onClick={press} className={wide}>
               {label}
             </Button>
           </>
@@ -148,7 +148,7 @@ function SendAgain({ title, children }: { title: string; children: ReactNode }) 
               <InlineMessage tone={said.isSent ? "success" : "error"}>{said.text}</InlineMessage>
             )}
           </div>
-          <Button loading={isBusy} disabled={said?.isSent} onClick={send} className="w-full">
+          <Button loading={isBusy} disabled={said?.isSent} onClick={send} className={wide}>
             Send a new link
           </Button>
         </>

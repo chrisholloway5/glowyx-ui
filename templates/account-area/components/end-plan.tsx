@@ -6,7 +6,7 @@ import { freePlan } from "@/content/plans";
 import { inside } from "@/content/site";
 import { useFormats } from "@/lib/formats";
 import { silent, wordsOf } from "@/lib/words";
-import { AtTheDoor, Waiting } from "./at-the-door";
+import { AtTheDoor, Waiting, wide } from "./at-the-door";
 import { useAnswer, useChange, useSession } from "./session";
 
 const back = { label: `Back to ${inside.billing.title}`, href: inside.billing.href };
@@ -75,7 +75,7 @@ export function EndPlan() {
               {problem}
             </InlineMessage>
           )}
-          <Button variant="destructive" loading={isBusy} onClick={end} className="w-full">
+          <Button variant="destructive" loading={isBusy} onClick={end} className={wide}>
             End it on {last}
           </Button>
           <a href={back.href} className="self-center text-sm underline underline-offset-4">

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { front, inside, site } from "@/content/site";
 import { ask } from "@/lib/ask";
 import { silent, wordsOf } from "@/lib/words";
-import { AtTheDoor, Waiting } from "./at-the-door";
+import { AtTheDoor, Waiting, wide } from "./at-the-door";
 import { useAnswer, useChange, useSession } from "./session";
 
 /** The last page of an account. What can't be taken back is said before, and the server asks who it is. */
@@ -87,7 +87,7 @@ export function CloseAccount() {
               {problem}
             </InlineMessage>
           )}
-          <Button variant="destructive" loading={isBusy} onClick={close} className="w-full">
+          <Button variant="destructive" loading={isBusy} onClick={close} className={wide}>
             Close it for good
           </Button>
           <a href={back.href} className="self-center text-sm underline underline-offset-4">
