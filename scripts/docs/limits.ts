@@ -322,6 +322,32 @@ export const exceptions: Readonly<
     script: 348 * kB,
     why: "A list of projects and the page of each: menus, forms in dialogs, files to upload, chats to search and a notice with Undo.",
   },
+  "/blocks/table-screen/": {
+    script: 500 * kB,
+    html: 490 * kB,
+    gz: 27 * kB,
+    why: "A whole screen for a long list: views, search, filters, pages, a file to take along and a bar for many rows at once. Four fifths of its HTML are the class names of 25 rows. The list of the columns, with its handles, comes when somebody is about to open it.",
+  },
+  "/docs/blocks/table-screen/": {
+    html: 146 * kB,
+    gz: 24 * kB,
+    why: "It is made of 23 components and nine files, each with its link or its button to copy.",
+  },
+  "/blocks/table-beside/": {
+    script: 470 * kB,
+    html: 236 * kB,
+    why: "A table with search, filters and pages, and a panel beside it that becomes a drawer on a phone. Its 25 rows are three quarters of its HTML. What draws a record comes with the first one that is opened.",
+  },
+  "/blocks/record-page/": {
+    script: 395 * kB,
+    why: "A record with its head, its tabs, its actions and forms for its facts. The chart, the table, the files and the history come with what stands in them.",
+  },
+  "/blocks/report-page/": {
+    script: 390 * kB,
+    html: 247 * kB,
+    gz: 27 * kB,
+    why: "A whole report to read and to print: charts, 62 kB of its script, and a table of the same numbers with each, which make half of its HTML.",
+  },
   "/docs/components/checkout-parts/": {
     script: 450 * kB,
     why: "All steps of a checkout: contact, an address that is searched for, saved cards and the fields of a payment.",
