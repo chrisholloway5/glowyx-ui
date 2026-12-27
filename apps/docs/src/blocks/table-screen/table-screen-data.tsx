@@ -166,6 +166,7 @@ export const labels = {
   export: "Export",
   fileName: "deliveries",
   columnsButton: "Columns",
+  columnsLost: "The columns could not be loaded.",
   pages: "Pages of deliveries",
   // When something isn't there
   slow: "This takes longer than usual. You can wait, or load the list again.",

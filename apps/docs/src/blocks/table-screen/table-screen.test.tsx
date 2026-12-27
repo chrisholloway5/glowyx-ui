@@ -123,6 +123,20 @@ describe("what the address says", () => {
     expect(screen.queryByText("Worth")).toBeNull();
   });
 
+  it("says so when the choice of the columns can’t be fetched, and fetches it with the next press", async () => {
+    vi.doMock("./table-screen-column-list", () => {
+      throw new TypeError("Failed to fetch dynamically imported module");
+    });
+    draw({ server: { find: server().find } });
+    await settled();
+    await press(/^Columns/);
+    expect(await screen.findByText(data.labels.columnsLost)).toBeTruthy();
+    vi.doUnmock("./table-screen-column-list");
+    await press(data.labels.retry);
+    expect(await screen.findByRole("checkbox", { name: "Weight" })).toBeTruthy();
+    expect(screen.queryByText(data.labels.columnsLost)).toBeNull();
+  });
+
   it("adds an entry for a page and a view, and begins at page 1 with another filter", async () => {
     const { find } = server();
     draw({ server: { find } });

@@ -10,7 +10,6 @@ import {
   DataTableBulkBar,
   type DataTableBulkSelection,
   DataTableCards,
-  DataTableColumns,
   DataTableExport,
   DataTableFilters,
   DataTableLayout,
@@ -70,6 +69,7 @@ import {
 import { type ListAddressOptions, useListAddress } from "./table-screen-address";
 import { ChangeQuestion, ChangeStrip, useChange } from "./table-screen-change";
 import { cardColumns, columnsOf, hiddenAtFirst } from "./table-screen-columns";
+import { ColumnsButton } from "./table-screen-columns-button";
 import {
   type Delivery,
   type ListAnswer,
@@ -427,12 +427,10 @@ export function TableScreen({
                 locale={locale}
               />
             )}
-            <DataTableColumns
+            <ColumnsButton
               table={table}
-              label={labels.columnsButton}
               density={{ value: height.value, onValueChange: height.setValue }}
-              labels={labels.columns}
-              moveLabels={labels.move}
+              labels={labels}
               locale={locale}
             />
           </div>
