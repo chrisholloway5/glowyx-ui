@@ -92,6 +92,7 @@ function attach<E>(ref: Ref<E> | undefined, node: E | null): (() => void) | null
  *
  * A control without an element around all of it puts `ref` on an input after its parts, and says with
  * the selector `part` which of them takes the focus. Nothing else beside it is the hook's business.
+ * `element` is what `ref` is on.
  *
  * A reset passes by while the control matches the selector `busy`: starting again would take a
  * slider's thumb out of the hand that is dragging it.
@@ -99,7 +100,7 @@ function attach<E>(ref: Ref<E> | undefined, node: E | null): (() => void) | null
 export function useFormReset<E extends Element>(
   forwardedRef?: Ref<E>,
   { part, busy }: { part?: string | undefined; busy?: string | undefined } = {},
-): { key: number; ref: RefCallback<E> } {
+): { key: number; ref: RefCallback<E>; element: { readonly current: E | null } } {
   const [key, startAgain] = useReducer((count: number) => count + 1, 0);
   const element = useRef<E | null>(null);
   const cleanUp = useRef<(() => void) | null>(null);
@@ -178,7 +179,7 @@ export function useFormReset<E extends Element>(
     });
   }, [key, part]);
 
-  return { key, ref };
+  return { key, ref, element };
 }
 
 /**

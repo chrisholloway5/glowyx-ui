@@ -4,6 +4,7 @@ import { Field as BaseField } from "@base-ui/react/field";
 import { Fieldset as BaseFieldset } from "@base-ui/react/fieldset";
 import { createContext, forwardRef, useContext, useEffect, useState } from "react";
 import { useFormReset } from "../../hooks/use-form-reset.js";
+import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import { labelClasses } from "../../lib/label-classes.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
@@ -13,6 +14,60 @@ export type FieldProps = BaseField.Root.Props;
 // Private: lets FieldError follow its Field's `invalid` prop.
 const FieldInvalidContext = createContext(false);
 
+/** What a bundler puts in: a copied file must compile without Node's types. */
+declare const process: { env: { NODE_ENV?: string } };
+
+/** In development: the inputs that were looked at, and the Fields that have had their warning. */
+const seen = new WeakSet<Element>();
+
+/**
+ * In development, says once of a Field that it holds a second control with a name or a FieldLabel of
+ * its own. Base UI gives all that is in a Field one name, one label and one check: the last control's.
+ * Call it in a layout effect, when the controls have registered and are not yet drawn anew.
+ */
+function warnOfSeveral(field: Element | null): void {
+  try {
+    if (process.env.NODE_ENV !== "production" && field && !seen.has(field)) {
+      const own = <E extends Element>(selector: string) =>
+        [...field.querySelectorAll<E>(selector)].filter(
+          (element) => element.closest("[data-slot=field]") === field,
+        );
+      const inputs = own<HTMLInputElement>("input,select,textarea");
+      if (inputs.every((input) => seen.has(input))) return;
+      for (const input of inputs) seen.add(input);
+      const given = inputs.map(({ name }) => name);
+      queueMicrotask(() => {
+        const lost = inputs.findIndex(({ name }, i) => given[i] && name && name !== given[i]);
+        const labels = own<HTMLLabelElement>("[data-slot=field-label]").reverse();
+        // The last one names every control, also one in another label or with the same made-up id.
+        const last = labels.find(({ id, htmlFor }, i) =>
+          labels.some(
+            (other, at) =>
+              at !== i &&
+              ([...other.querySelectorAll("[aria-labelledby]")].some(
+                (control) => control.getAttribute("aria-labelledby") === id,
+              ) ||
+                (htmlFor &&
+                  htmlFor === other.htmlFor &&
+                  own("[id]").filter((control) => control.id === htmlFor).length > 1)),
+          ),
+        );
+        if (seen.has(field) || (lost < 0 && !last)) return;
+        seen.add(field);
+        console.warn(
+          `Glowyx UI: a Field has one name and one label, for one control. In this one, ${
+            lost < 0
+              ? `the label "${last?.textContent.trim()}" names another control too`
+              : `"${given[lost]}" is sent under the name "${inputs[lost]?.name}"`
+          }. Give each control a Field of its own, and put each option of a RadioGroup or CheckboxGroup in a FieldItem.`,
+        );
+      });
+    }
+  } catch {
+    // Without a bundler there is no `process`, and nobody is developing.
+  }
+}
+
 // A label that is only text lays it out in a column, where it takes the label's width. So a word
 // wider than the page breaks, and in a Field laid out in a row a short one stays whole beside its
 // control. `wrap-anywhere` would let the row squeeze "Width" onto two lines.
@@ -20,8 +75,9 @@ const labelText =
   "wrap-break-word not-has-[*]:flex-col not-has-[*]:items-stretch not-has-[*]:justify-center";
 
 /**
- * Wires the control inside it to its label, description and error message. Put it in a `Form`: a
- * plain form never checks a Field's constraints on submit.
+ * Wires the control inside it to its label, description and error message. It has one name, one label
+ * and one check, so give each control a Field of its own. Put it in a `Form`: a plain form never
+ * checks a Field's constraints on submit.
  */
 export const Field = forwardRef<HTMLDivElement, FieldProps>(function Field(
   { className, invalid, validationMode, ...props },
@@ -29,9 +85,11 @@ export const Field = forwardRef<HTMLDivElement, FieldProps>(function Field(
 ) {
   // After a submit Base UI checks a control again whenever its value changes. When a group goes back
   // to its default because its form reset, nobody has answered: the Field lets that change pass.
-  const { key: resets, ref } = useFormReset(forwardedRef);
+  const { key: resets, ref, element } = useFormReset(forwardedRef);
   const [settled, setSettled] = useState(resets);
   useEffect(() => setSettled(resets), [resets]);
+  // At every render: a control may have come.
+  useIsomorphicLayoutEffect(() => warnOfSeveral(element.current));
   return (
     <FieldInvalidContext.Provider value={invalid === true}>
       <BaseField.Root

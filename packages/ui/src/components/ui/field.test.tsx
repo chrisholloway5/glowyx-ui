@@ -1,9 +1,9 @@
 import { Form } from "@base-ui/react/form";
 import { act, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef, type ReactElement } from "react";
+import { createRef, type ReactElement, type ReactNode, StrictMode } from "react";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import { Checkbox, CheckboxGroup } from "./checkbox.js";
@@ -17,7 +17,9 @@ import {
   FieldsetLegend,
 } from "./field.js";
 import { Input } from "./input.js";
+import { NumberField } from "./number-field.js";
 import { RadioGroup, RadioGroupItem } from "./radio-group.js";
+import { Select, SelectTrigger, SelectValue } from "./select.js";
 import { Slider } from "./slider.js";
 import { Switch } from "./switch.js";
 
@@ -343,5 +345,236 @@ describe("Field", () => {
       </div>,
     );
     await expectNoA11yViolations(container);
+  });
+});
+
+describe("Field with several controls", () => {
+  const warn = vi.fn();
+  beforeEach(() => {
+    warn.mockReset();
+    vi.spyOn(console, "warn").mockImplementation(warn);
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllEnvs();
+  });
+
+  /** What it says in development, once the controls have told Base UI of themselves. */
+  const says = async (node: ReactNode, rerender?: (node: ReactNode) => void) => {
+    const tree = <StrictMode>{node}</StrictMode>;
+    if (rerender) rerender(tree);
+    else rerender = render(tree).rerender;
+    await act(async () => {});
+    return { said: warn.mock.calls.map(([message]) => String(message)), rerender };
+  };
+  const advice =
+    "Give each control a Field of its own, and put each option of a RadioGroup or CheckboxGroup in a FieldItem.";
+
+  it("says once in development that a control is sent under another's name", async () => {
+    const two = (
+      <Field>
+        <FieldItem>
+          <FieldLabel>
+            <Checkbox name="news" /> News
+          </FieldLabel>
+        </FieldItem>
+        <FieldItem>
+          <FieldLabel>
+            <Checkbox name="offers" /> Offers
+          </FieldLabel>
+        </FieldItem>
+      </Field>
+    );
+    const { said, rerender } = await says(two);
+    expect(said).toEqual([
+      `Glowyx UI: a Field has one name and one label, for one control. In this one, "news" is sent under the name "offers". ${advice}`,
+    ]);
+    expect((await says(two, rerender)).said).toHaveLength(1);
+  });
+
+  it("says it of a control that comes later", async () => {
+    const draw = (more: boolean) => (
+      <Field>
+        <Checkbox name="other" aria-label="Something else" />
+        {more && <Input name="what" aria-label="What else" />}
+      </Field>
+    );
+    const { said, rerender } = await says(draw(false));
+    expect(said).toEqual([]);
+    const later = await says(draw(true), rerender);
+    expect(later.said).toEqual([expect.stringContaining('"other" is sent under the name "what"')]);
+  });
+
+  it.each<[string, ReactElement]>([
+    [
+      "boxes without a name",
+      <Field key="1">
+        <FieldLabel>
+          <Checkbox /> News
+        </FieldLabel>
+        <FieldLabel>
+          <Checkbox /> Offers
+        </FieldLabel>
+      </Field>,
+    ],
+    [
+      "a box beside the control of a named Field",
+      <Field key="2" name="email">
+        <FieldLabel>Email</FieldLabel>
+        <Input />
+        <FieldLabel>
+          <Checkbox name="keep" /> Offers
+        </FieldLabel>
+      </Field>,
+    ],
+    [
+      "inputs after their labels",
+      <Field key="3">
+        <FieldLabel>First name</FieldLabel>
+        <Input />
+        <FieldLabel>Offers</FieldLabel>
+        <Input />
+      </Field>,
+    ],
+    [
+      "options without a FieldItem",
+      <Field key="4" name="topic">
+        <RadioGroup>
+          <FieldLabel>
+            <RadioGroupItem value="news" /> News
+          </FieldLabel>
+          <FieldLabel>
+            <RadioGroupItem value="offers" /> Offers
+          </FieldLabel>
+        </RadioGroup>
+      </Field>,
+    ],
+    [
+      "options of a CheckboxGroup without a FieldItem",
+      <Field key="5" name="topics">
+        <CheckboxGroup>
+          <FieldLabel>
+            <Checkbox value="news" /> News
+          </FieldLabel>
+          <FieldLabel>
+            <Checkbox value="offers" /> Offers
+          </FieldLabel>
+        </CheckboxGroup>
+      </Field>,
+    ],
+  ])("says that a label names another control too: %s", async (_, field) => {
+    const { said } = await says(field);
+    expect(said).toEqual([
+      `Glowyx UI: a Field has one name and one label, for one control. In this one, the label "Offers" names another control too. ${advice}`,
+    ]);
+  });
+
+  it("says it of each Field that is wrong, and not of the one around it", async () => {
+    const boxes = (first: string, second: string) => (
+      <Field>
+        <Checkbox name={first} aria-label={first} />
+        <Checkbox name={second} aria-label={second} />
+      </Field>
+    );
+    const { said } = await says(
+      <Field name="all">
+        <FieldLabel>All</FieldLabel>
+        <Input />
+        {boxes("a", "b")}
+        {boxes("c", "d")}
+      </Field>,
+    );
+    expect(said).toEqual([
+      expect.stringContaining('"a" is sent under the name "b"'),
+      expect.stringContaining('"c" is sent under the name "d"'),
+    ]);
+  });
+
+  it("says nothing of a Field for each control and a FieldItem for each option", async () => {
+    const options = (kind: "box" | "radio") =>
+      ["news", "offers"].map((value) => (
+        <FieldItem key={value}>
+          <FieldLabel>
+            {kind === "box" ? <Checkbox value={value} /> : <RadioGroupItem value={value} />} {value}
+          </FieldLabel>
+        </FieldItem>
+      ));
+    const draw = (name: string) => (
+      <>
+        <Field name="email">
+          <FieldLabel>Email</FieldLabel>
+          <Input name="own" />
+        </Field>
+        <Field>
+          <FieldLabel>
+            <Checkbox name={name} uncheckedValue="no" /> News
+          </FieldLabel>
+        </Field>
+        <Field>
+          <FieldLabel>
+            <Switch name="wifi" uncheckedValue="no" /> Wi-Fi
+          </FieldLabel>
+        </Field>
+        <Field>
+          <FieldLabel>Amount</FieldLabel>
+          <NumberField name="amount" />
+        </Field>
+        <Field>
+          <FieldLabel>Country</FieldLabel>
+          <Select name="country" items={{ nl: "Netherlands" }}>
+            <SelectTrigger>
+              <SelectValue />
+            </SelectTrigger>
+          </Select>
+        </Field>
+        <Field>
+          <FieldLabel>Price</FieldLabel>
+          <Slider name="price" defaultValue={[10, 20]} />
+        </Field>
+        <Field>
+          <FieldLabel>Topics</FieldLabel>
+          <CheckboxGroup>{options("box")}</CheckboxGroup>
+        </Field>
+        <Field>
+          <Fieldset render={<RadioGroup name={name} />}>
+            <FieldsetLegend>Topic</FieldsetLegend>
+            {options("radio")}
+          </Fieldset>
+        </Field>
+      </>
+    );
+    const { said, rerender } = await says(draw("news"));
+    expect(said).toEqual([]);
+    // One control that changes its name is still one.
+    expect((await says(draw("letters"), rerender)).said).toEqual([]);
+  });
+
+  it("says nothing of a second control without a name or label, or of two labels for one", async () => {
+    const { said } = await says(
+      <>
+        <Field name="email">
+          <FieldLabel>Email</FieldLabel>
+          <Input />
+          <Checkbox aria-label="Show it" />
+        </Field>
+        <Field name="city">
+          <FieldLabel>City</FieldLabel>
+          <Input />
+          <FieldLabel>Where you live</FieldLabel>
+        </Field>
+      </>,
+    );
+    expect(said).toEqual([]);
+  });
+
+  it("says nothing in production", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    const { said } = await says(
+      <Field>
+        <Checkbox name="news" aria-label="News" />
+        <Checkbox name="offers" aria-label="Offers" />
+      </Field>,
+    );
+    expect(said).toEqual([]);
   });
 });
