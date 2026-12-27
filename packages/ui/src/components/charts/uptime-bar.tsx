@@ -334,6 +334,8 @@ export const UptimeBar = forwardRef<HTMLElement, UptimeBarProps>(function Uptime
             data-slot={`${slot}-uptime`}
             // In a narrow strip a line of its own, so that the two ends keep their sides.
             className="min-w-0 wrap-anywhere text-center font-medium text-foreground @max-md:order-last @max-md:basis-full"
+            // A share is written the reader's way.
+            suppressHydrationWarning
           >
             {uptimeText}
           </bdi>
