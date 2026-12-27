@@ -25,6 +25,7 @@ import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-eff
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useOverflowItems } from "../../hooks/use-overflow-items.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { focusInBar } from "../../lib/focus-in-bar.js";
 import type { InstantLike } from "../../lib/time-zone.js";
 import { isLink, typeOf } from "../../lib/unwrap-element.js";
 import { Button, type ButtonProps } from "./button.js";
@@ -246,8 +247,8 @@ export const DataTableSearch = forwardRef<HTMLInputElement, DataTableSearchProps
     /** Where the focus goes once the one has made room for the other. */
     const next = useRef<"field" | "button" | null>(null);
     useIsomorphicLayoutEffect(() => {
-      if (next.current === "field") field.current?.focus();
-      if (next.current === "button") button.current?.focus();
+      if (next.current === "field") focusInBar(field.current);
+      if (next.current === "button") focusInBar(button.current);
       next.current = null;
     }, [open]);
     const unfold = () => {

@@ -20,6 +20,7 @@ import { FieldVariantContext } from "../../hooks/field-variant-provider.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
 import { type FieldVariant, fieldVariants } from "../../lib/field-variants.js";
+import { focusInBar } from "../../lib/focus-in-bar.js";
 import { InputGroupContext, type InputGroupValue } from "../../lib/input-group-context.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { Button } from "./button.js";
@@ -93,7 +94,7 @@ function pressReachesInput(event: MouseEvent<HTMLElement>) {
   event.preventDefault();
   // Somebody who is typing keeps their place.
   if ((group.getRootNode() as Document | ShadowRoot).activeElement === control) return;
-  control.focus();
+  focusInBar(control);
   const align = target.closest<HTMLElement>("[data-align]")?.dataset.align;
   const at = align === "start" || align === "top" ? 0 : control.value.length;
   try {
