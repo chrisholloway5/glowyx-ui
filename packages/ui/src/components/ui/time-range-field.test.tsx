@@ -251,6 +251,17 @@ it("chooses from a list, with lengths beside the ends", async () => {
   expect(onValueChange).toHaveBeenLastCalledWith({ start: "14:00", end: "15:30" });
 });
 
+it("opens the list with a press that comes before the list", async () => {
+  vi.resetModules();
+  const { TimeRangeField: Fresh } = await import("./time-range-field.js");
+  render(<Fresh withList locale="en-GB" aria-label="Open" defaultValue={work} />);
+  const early = screen.getByRole("button", { name: "Choose the end" });
+  expect(early).toHaveAttribute("aria-haspopup", "dialog");
+  early.click();
+  expect(await screen.findAllByRole("option")).not.toHaveLength(0);
+  expect(early.isConnected).toBe(false);
+});
+
 it("empties, can be read only, and passes refs and props", async () => {
   const user = userEvent.setup();
   const onValueChange = vi.fn();
