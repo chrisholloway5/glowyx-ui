@@ -130,6 +130,12 @@ describe("DomainRecords", () => {
     expect(part("verify", "hint")).toHaveTextContent(
       "The domain stands twice in the name. Enter only _verify.",
     );
+    view.rerender(
+      <Records records={[{ ...verify, status: "wrong", found: [`'${verify.value}'`] }]} />,
+    );
+    expect(part("verify", "hint")).toHaveTextContent("saved with quotes around it");
+    view.rerender(<Records records={[{ ...verify, foundAt: "_verify.example.org" }]} />);
+    expect(part("verify", "hint")).toBeNull();
     view.rerender(<Records records={[{ ...verify, status: "wrong", found: ["other"] }]} />);
     expect(part("verify", "hint")).toBeNull();
     view.rerender(
@@ -168,11 +174,34 @@ describe("DomainRecords", () => {
     await pass(6000);
     await next("found");
     expect(said()).toBe("");
+    view.rerender(<Records records={[{ ...verify, status: "wrong" }, web, mail]} />);
     await next("wrong");
     expect(said()).toBe("TXT entry has another value");
-    view.rerender(<Records domain="example.org" records={[{ ...verify, status: "found" }]} />);
     await pass(6000);
+    view.rerender(<Records domain="example.org" records={[{ ...verify, status: "found" }]} />);
+    await pass(600);
     expect(said()).toBe("");
+  });
+
+  it("doesn't double a name that is the domain itself", () => {
+    render(<Records records={[{ ...mail, name: "example.com." }]} />);
+    expect(part("mail", "name")).toHaveTextContent(/^@$/);
+  });
+
+  it("doesn't start its own check while a pressed one runs", async () => {
+    vi.useFakeTimers();
+    const { onCheck } = held();
+    render(<Records onCheck={onCheck} />);
+    fireEvent.click(check());
+    await pass(60_000);
+    expect(onCheck).toHaveBeenCalledTimes(1);
+  });
+
+  it("hides the headings that stand before cells from screen readers, which have the table's", () => {
+    render(<Records />);
+    for (const heading of document.querySelectorAll("[data-slot=domain-records-heading]")) {
+      expect(heading).toHaveAttribute("aria-hidden", "true");
+    }
   });
 
   it("looks again more and more slowly, and rests while the page is hidden", async () => {
@@ -221,6 +250,7 @@ describe("DomainRecords", () => {
     const view = render(<Records onCheck={onCheck} />);
     await act(async () => check().click());
     expect(slot("problem")).toHaveTextContent("The entries couldn't be checked. Try again.");
+    expect(screen.getByRole("alert")).toBe(slot("problem"));
     view.rerender(<Records onCheck={async () => {}} />);
     await act(async () => check().click());
     expect(slot("problem")).toBeNull();
@@ -262,6 +292,25 @@ describe("DomainRecords", () => {
     act(() => button.focus());
     view.rerender(<Records records={[mail, { ...verify, status: "found" }]} />);
     expect(button).toHaveFocus();
+  });
+
+  it("writes names and values left to right, and nothing for what an entry doesn't have", () => {
+    render(<Records records={[{ ...verify, status: "wrong", found: ["x"] }]} />);
+    for (const name of ["name", "value", "other"]) {
+      expect(part("verify", name)).toHaveAttribute("dir", "ltr");
+    }
+    expect(part("verify", "priority")).toBeNull();
+    expect(part("verify", "optional")).toBeNull();
+    expect(slot("summary")).toHaveTextContent("48 hours");
+  });
+
+  it("names the table's parts, which a browser may forget when the cells stand apart", () => {
+    render(<Records records={[mail]} />);
+    expect(row("mail")).toHaveAttribute("role", "row");
+    expect(row("mail").querySelectorAll("[role=cell]")).toHaveLength(3);
+    expect(document.querySelectorAll("th[role=columnheader]")).toHaveLength(4);
+    expect(screen.getByRole("table")).toHaveAttribute("role", "table");
+    expect(screen.getByRole("rowheader", { name: /MX/ })).toHaveAttribute("role", "rowheader");
   });
 
   it("takes the words of another language", () => {

@@ -365,6 +365,117 @@ describe("RecoveryPhraseField", () => {
     expect(field(2)).not.toHaveAttribute("aria-labelledby");
   });
 
+  it("opens the list again on typing, and starts at its first word", () => {
+    render(<Phrase />);
+    type(1, "ac");
+    key(1, "ArrowDown");
+    expect(screen.getAllByRole("option")[1]).toHaveAttribute("aria-selected", "true");
+    key(1, "Escape");
+    fireEvent.change(field(1), { target: { value: "a" } });
+    expect(screen.getAllByRole("option")[0]).toHaveAttribute("aria-selected", "true");
+    key(1, "ArrowDown");
+    act(() => field(2).focus());
+    act(() => field(1).focus());
+    expect(screen.getAllByRole("option")[0]).toHaveAttribute("aria-selected", "true");
+    expect(field(1)).toHaveAttribute("aria-autocomplete", "list");
+  });
+
+  it("closes the list once a word is taken", () => {
+    render(<Phrase />);
+    type(12, "des");
+    key(12, "Enter");
+    expect(options()).toEqual([]);
+    type(1, "ac");
+    paste(1, "act bread");
+    act(() => field(1).focus());
+    type(1, "ac");
+    expect(options()).toHaveLength(3);
+  });
+
+  it("keeps a key from the browser only where it has a use for it", () => {
+    render(<Phrase />);
+    type(2, "ac");
+    expect(fireEvent.keyDown(field(2), { key: "Backspace" })).toBe(true);
+    expect(field(2)).toHaveFocus();
+    for (const name of ["ArrowDown", "Escape", "Enter", " "]) {
+      expect(fireEvent.keyDown(field(2), { key: name }), name).toBe(false);
+      type(2, "ac");
+    }
+    fireEvent.change(field(2), { target: { value: "" } });
+    expect(fireEvent.keyDown(field(2), { key: "Escape" })).toBe(true);
+    key(2, "Enter");
+    expect(field(2)).toHaveFocus();
+    expect(fireEvent.keyDown(field(2), { key: "Backspace" })).toBe(false);
+  });
+
+  it("leaves a paste without words to the browser", () => {
+    render(<Phrase />);
+    act(() => field(1).focus());
+    expect(paste(1, "  12  ")).toBe(true);
+    expect(paste(1, "apple")).toBe(false);
+    expect(field(1)).toHaveFocus();
+  });
+
+  it("says once how a paste was too long, that a phrase is right, and nothing of a known word", async () => {
+    vi.useFakeTimers();
+    const view = render(<Phrase />);
+    type(1, "apple");
+    act(() => field(2).focus());
+    act(() => field(3).focus());
+    await pass(600);
+    expect(said()).toBe("");
+    paste(3, [...twelve, "apple"].join(" "));
+    await pass(600);
+    expect(said()).toBe("The text has 13 words, this phrase 12.");
+    view.unmount();
+    render(<Phrase value={twelve} check={() => true} />);
+    await pass(1);
+    await pass(600);
+    expect(said()).toBe("The phrase is right");
+    expect(field(1).validity.customError).toBe(false);
+  });
+
+  it("asks only about a whole phrase of known words, and marks a wrong one for the form", async () => {
+    const check = vi.fn(() => false);
+    const view = render(<Phrase value={twelve.slice(1)} check={check} />);
+    view.rerender(<Phrase value={[...twelve.slice(1), "zzz"]} check={check} />);
+    await act(async () => {});
+    expect(check).not.toHaveBeenCalled();
+    expect(field(1)).not.toHaveAttribute("aria-invalid");
+    view.rerender(<Phrase value={twelve} check={check} />);
+    await act(async () => {});
+    expect(field(1).validity.customError).toBe(true);
+  });
+
+  it("drops an answer about words that have been changed and changed back", async () => {
+    const { check, answers } = held();
+    const view = render(<Phrase value={twelve} check={check} />);
+    await act(async () => {});
+    view.rerender(<Phrase value={twelve.slice(1)} check={check} />);
+    view.rerender(<Phrase value={twelve} check={check} />);
+    await act(async () => {});
+    await answers[0]?.with(false);
+    expect(slot("state")).toHaveTextContent("Checking the phrase");
+    view.rerender(<Phrase value={twelve.slice(1)} check={check} />);
+    view.rerender(<Phrase value={twelve} check={check} />);
+    await answers[1]?.no();
+    expect(slot("state")).toHaveTextContent("Checking the phrase");
+  });
+
+  it("marks no empty field, and forgets a problem on reset", () => {
+    const { container } = render(
+      <form>
+        <Phrase />
+      </form>,
+    );
+    type(1, "");
+    act(() => field(2).focus());
+    expect(field(1)).not.toHaveAttribute("aria-invalid");
+    paste(2, [...twelve, "apple"].join(" "));
+    act(() => (container.querySelector("form") as HTMLFormElement).reset());
+    expect(slot("problem")).toBeNull();
+  });
+
   it("takes the words of another language", () => {
     render(<Phrase labels={{ word: (at, of) => `Wort ${at} von ${of}` }} />);
     expect(screen.getByLabelText("Wort 1 von 12")).toBeVisible();

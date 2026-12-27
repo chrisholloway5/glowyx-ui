@@ -1,3 +1,5 @@
+"use client";
+
 import { ConfigMatrix, type ConfigSetting } from "glowyx-ui";
 import { useState } from "react";
 

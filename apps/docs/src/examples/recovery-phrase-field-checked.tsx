@@ -1,3 +1,5 @@
+"use client";
+
 import { RecoveryPhraseField } from "glowyx-ui";
 
 // A few words for the example. A real list has 2,048.

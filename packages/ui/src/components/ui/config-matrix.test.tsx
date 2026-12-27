@@ -216,7 +216,7 @@ describe("ConfigMatrix", () => {
     expect(state("timeout", "staging")).toBe("Not saved");
   });
 
-  it("doesn't mark a newer save by a late refusal, and doesn't save twice at once", async () => {
+  it("doesn't save into a cell twice at once", async () => {
     const user = userEvent.setup();
     const { onChange, answers } = held();
     render(<Matrix onChange={onChange} />);
@@ -316,6 +316,54 @@ describe("ConfigMatrix", () => {
     expect(onFocus).toHaveBeenCalledOnce();
     expect(onBlur).toHaveBeenCalledOnce();
     expect(root()).toHaveAttribute("aria-label", "Ours");
+  });
+
+  it("says aloud that a value was not saved", async () => {
+    const user = userEvent.setup();
+    render(<Matrix onChange={() => Promise.reject(new Error("no"))} />);
+    await copy(user, "timeout", "live", "Staging");
+    await waitFor(() =>
+      expect(root().querySelector("[role=status]")).toHaveTextContent("Not saved"),
+    );
+  });
+
+  it("closes the question when it can't be answered any more", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    const view = render(<Matrix onChange={onChange} />);
+    for (const next of [
+      <Matrix key="m" />,
+      <Matrix key="m" onChange={onChange} settings={[{ ...timeout, secret: true }]} />,
+      <Matrix key="m" onChange={onChange} places={places.slice(0, 2)} />,
+    ]) {
+      view.rerender(<Matrix key="m" onChange={onChange} />);
+      await copy(user, "timeout", "test", "Live");
+      view.rerender(next);
+      await waitFor(() => expect(dialog()).toBeNull());
+      await waitFor(() =>
+        expect(cell("timeout", "test").contains(document.activeElement)).toBe(true),
+      );
+    }
+  });
+
+  it("doesn't take the focus back once it was given up", async () => {
+    const view = render(<Matrix onChange={() => {}} />);
+    act(() => copyButton("timeout", "test").focus());
+    await act(async () => copyButton("timeout", "test").blur());
+    view.rerender(<Matrix onChange={() => {}} settings={[region]} />);
+    expect(document.body).toHaveFocus();
+  });
+
+  it("writes a group's name once over its settings", () => {
+    render(
+      <Matrix
+        settings={[{ ...timeout, group: "Server" }, { ...region, group: "Server" }, banner]}
+      />,
+    );
+    expect(document.querySelectorAll("[data-slot=config-matrix-group]")).toHaveLength(1);
+    expect(document.querySelector("[data-slot=config-matrix-none]")).toBeNull();
+    fireEvent.click(only());
+    expect(document.querySelector("[data-slot=config-matrix-none]")).toBeNull();
   });
 
   it("takes the words of another language", () => {

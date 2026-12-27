@@ -183,6 +183,7 @@ describe("ObjectDiff", () => {
     const more = screen.getByRole("button", { name: "Show 1 more of 1" });
     act(() => more.focus());
     fireEvent.click(more);
+    expect(document.activeElement).toHaveAttribute("data-slot", "object-diff-line");
     expect(document.activeElement).toHaveTextContent("k100");
   });
 
@@ -195,6 +196,51 @@ describe("ObjectDiff", () => {
     act(() => toggle().focus());
     view.rerender(<Diff />);
     expect(toggle()).toHaveFocus();
+  });
+
+  it("tells the items of a list without a key by their place, and leaves ignored ones out", () => {
+    render(
+      <Diff
+        before={{}}
+        after={{ a: [{ password: "p-one" }, "skipped"] }}
+        hidden={(path) => path.join(".") === "a.0.password"}
+        ignore={(path) => path.join(".") === "a.1"}
+      />,
+    );
+    expect(rows()).toEqual(['+a: [{"password": •••}], added']);
+  });
+
+  it("writes a value that stands twice both times", () => {
+    const shared = { n: 1 };
+    render(<Diff before={{}} after={{ a: [shared, shared] }} />);
+    expect(rows()).toEqual(['+a: [{"n": 1}, {"n": 1}], added']);
+    expect(slot("circle")).toBeNull();
+  });
+
+  it("says on the button whether all of a value shows", () => {
+    render(<Diff before={{}} after={{ a: "x".repeat(300) }} />);
+    const button = screen.getByRole("button", { name: "Show all" });
+    expect(button).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(button);
+    expect(button).toHaveAttribute("aria-expanded", "true");
+  });
+
+  it("shows two values that are no records, also as a tree", () => {
+    render(<Diff before={1} after={2} view="tree" />);
+    expect(rows()).toEqual(["~: 2, before 1"]);
+    expect(document.querySelector("[data-slot=object-diff-level]:empty")).not.toBeNull();
+  });
+
+  it("keeps its own focus after more lines when a value goes later", () => {
+    const many = (n: number, last: string) => ({
+      ...Object.fromEntries(Array.from({ length: 101 }, (_, i) => [`k${i}`, n])),
+      long: last,
+    });
+    const view = render(<Diff before={many(1, "a")} after={many(2, "x".repeat(300))} />);
+    fireEvent.click(screen.getByRole("button", { name: "Show 2 more of 2" }));
+    act(() => screen.getByRole("button", { name: "Show all" }).focus());
+    view.rerender(<Diff before={many(1, "a")} after={many(2, "b")} />);
+    expect(document.querySelector("[data-slot=object-diff]")).toHaveFocus();
   });
 
   it("takes the words of another language and its numbers", () => {

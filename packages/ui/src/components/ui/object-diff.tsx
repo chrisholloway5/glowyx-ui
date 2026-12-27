@@ -5,6 +5,7 @@ import {
   type ComponentPropsWithoutRef,
   forwardRef,
   type ReactNode,
+  useEffect,
   useId,
   useRef,
   useState,
@@ -283,9 +284,13 @@ export const ObjectDiff = forwardRef<HTMLDivElement, ObjectDiffProps>(function O
   // Looked at after every draw that brings other entries: a button in a line may be gone with them.
   useFocusHandover(root, entries, () => {
     const at = wanted.current;
-    wanted.current = undefined;
     if (at === undefined) return root.current;
     return root.current?.querySelectorAll<HTMLElement>("[data-slot=object-diff-line]")[at];
+  });
+
+  // What the button for more asked for holds for the draw that it brought, and no longer.
+  useEffect(() => {
+    wanted.current = undefined;
   });
 
   const shownValue = (value: unknown, path: Path) => {
@@ -338,7 +343,7 @@ export const ObjectDiff = forwardRef<HTMLDivElement, ObjectDiffProps>(function O
         >
           {signs[kind]}
         </span>
-        <span data-slot="object-diff-change" className="min-w-0 break-words">
+        <span data-slot="object-diff-change" className="min-w-0">
           <bdi data-slot="object-diff-path" className="font-medium">
             {name}
           </bdi>
@@ -378,7 +383,11 @@ export const ObjectDiff = forwardRef<HTMLDivElement, ObjectDiffProps>(function O
       role="group"
       aria-labelledby={id}
       tabIndex={-1}
-      className={cn("grid min-w-0 focus-visible:outline-hidden", sizeClasses[size], className)}
+      className={cn(
+        "grid min-w-0 wrap-anywhere focus-visible:outline-hidden",
+        sizeClasses[size],
+        className,
+      )}
       {...props}
     >
       <div

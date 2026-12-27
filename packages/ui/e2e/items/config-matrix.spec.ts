@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test";
-import { openPiece } from "../pieces/page.js";
+import { fixture } from "../support.js";
 
-const show = { id: "config-matrix", show: "config-matrix-basic" };
+const open = fixture("../items/config-matrix.fixture");
 
 test("copies from a cell's menu with the keyboard, and asks for a protected place", {
   tag: "@engines",
 }, async ({ page }) => {
-  await openPiece(page, show);
+  await open(page);
   const button = page.getByRole("button", {
     name: "Copy TIMEOUT_SECONDS of live to another place",
   });
@@ -23,7 +23,7 @@ test("copies from a cell's menu with the keyboard, and asks for a protected plac
 
 test("needs no sideways scrolling at 320 px", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
-  await openPiece(page, show);
+  await open(page);
   await expect(page.getByRole("table")).toBeVisible();
   const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   expect(over).toBeLessThanOrEqual(0);

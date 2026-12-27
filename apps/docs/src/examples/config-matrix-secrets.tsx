@@ -1,3 +1,5 @@
+"use client";
+
 import { ConfigMatrix } from "glowyx-ui";
 
 const places = [

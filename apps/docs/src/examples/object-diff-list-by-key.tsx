@@ -1,3 +1,5 @@
+"use client";
+
 import { ObjectDiff } from "glowyx-ui";
 
 const lamp = { sku: "lamp", amount: 1 };

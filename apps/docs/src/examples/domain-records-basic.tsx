@@ -1,3 +1,5 @@
+"use client";
+
 import { type DomainRecord, DomainRecords } from "glowyx-ui";
 import { useState } from "react";
 

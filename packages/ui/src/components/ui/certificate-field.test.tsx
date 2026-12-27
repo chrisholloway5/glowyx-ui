@@ -7,6 +7,7 @@ import { expectNoA11yViolations } from "../../../test/a11y.js";
 import {
   ecCertificate,
   ecKey,
+  oldCertificate,
   rsaCertificate,
   rsaKey,
   rsaKeyOne,
@@ -341,6 +342,125 @@ describe("CertificateField", () => {
       </AppField>,
     );
     expect(box().id).not.toBe(box("Private key").id);
+  });
+
+  it("doesn't fill from a late file though the text is as it was again", async () => {
+    render(<Field />);
+    const { file, send } = lateFile();
+    await ready();
+    choose(file);
+    await paste("a");
+    await paste("");
+    await send(rsaCertificate);
+    expect(box().value).toBe("");
+  });
+
+  it("says nothing about a late file that can't be read once another was chosen", async () => {
+    render(<Field />);
+    let fail = () => {};
+    const first = new File(["x"], "a.pem");
+    Object.defineProperty(first, "text", {
+      value: () => new Promise((_, reject) => (fail = () => reject(new Error("gone")))),
+    });
+    choose(first);
+    choose(lateFile().file);
+    await act(async () => fail());
+    expect(slot("problem")).toBeNull();
+  });
+
+  it("shows no problem for an emptied or untouched field, and hides one while typing again", async () => {
+    render(<Field />);
+    fireEvent.blur(box());
+    expect(slot("problem")).toBeNull();
+    await paste(rsaCertificate);
+    fireEvent.click(screen.getByRole("button", { name: "Replace certificate" }));
+    expect(slot("problem")).toBeNull();
+    await paste("hel");
+    fireEvent.blur(box());
+    await paste("hell");
+    expect(slot("problem")).toBeNull();
+  });
+
+  it("puts the focus in the field of the part that is replaced", async () => {
+    const user = userEvent.setup();
+    render(<Field parts={["certificate", "key"]} />);
+    await paste(rsaCertificate);
+    await paste(rsaKey, "Private key");
+    expect(slot("key-added")).not.toHaveTextContent("password");
+    await user.click(screen.getByRole("button", { name: "Replace private key" }));
+    expect(box("Private key")).toHaveFocus();
+  });
+
+  it("writes the serial left to right with a copy button, and unknown where there is no name", async () => {
+    render(<Field value={{ certificate: oldCertificate }} />);
+    await ready();
+    const facts = slot("facts") as HTMLElement;
+    expect(facts).toHaveTextContent("NamesUnknown");
+    expect(facts.querySelectorAll("button")).toHaveLength(1);
+    expect(facts.querySelectorAll("bdi[dir=ltr]")).toHaveLength(1);
+    expect(slot("chain")).toBeNull();
+    expect(slot("fit")).toBeNull();
+  });
+
+  it("asks nothing about a key or a chain that it doesn't take or show", async () => {
+    render(<Field value={{ certificate: rsaCertificate, key: rsaKey }} />);
+    await ready();
+    expect(slot("fit")).toBeNull();
+    expect(document.querySelector("textarea[hidden]")).toBeNull();
+  });
+
+  it("shows nothing of the entered chain beside what the server has", async () => {
+    const value = { certificate: `${rsaCertificate}${ecCertificate}`, key: rsaKey };
+    render(<Field stored={server} value={value} parts={["certificate", "key"]} />);
+    await ready();
+    expect(slot("chain")).toBeNull();
+    expect(slot("fit")).toBeNull();
+  });
+
+  it("takes Replace and Keep out of use when disabled, and Keep away when read-only", () => {
+    const view = render(<Field stored={server} disabled />);
+    expect(screen.getByRole("button", { name: "Replace" })).toBeDisabled();
+    view.rerender(<Field stored={server} />);
+    fireEvent.click(screen.getByRole("button", { name: "Replace" }));
+    view.rerender(<Field stored={server} disabled />);
+    expect(screen.getByRole("button", { name: "Keep the current one" })).toBeDisabled();
+    view.rerender(<Field stored={server} readOnly />);
+    expect(screen.queryByRole("button", { name: "Keep the current one" })).toBeNull();
+  });
+
+  it("drops a late file when it became read-only, and forgets a refused text on reset", async () => {
+    const onValueChange = vi.fn();
+    const view = render(
+      <form>
+        <Field onValueChange={onValueChange} />
+      </form>,
+    );
+    const form = view.container.querySelector("form") as HTMLFormElement;
+    await paste(rsaKey);
+    expect(slot("problem")).not.toBeNull();
+    act(() => form.reset());
+    expect(slot("problem")).toBeNull();
+    onValueChange.mockClear();
+    const { file, send } = lateFile();
+    choose(file);
+    view.rerender(
+      <form>
+        <Field readOnly onValueChange={onValueChange} />
+      </form>,
+    );
+    await send(rsaCertificate);
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it("still sends the default after a reset", () => {
+    const { container } = render(
+      <form>
+        <Field name="c" defaultValue={{ certificate: rsaCertificate }} />
+      </form>,
+    );
+    const form = container.querySelector("form") as HTMLFormElement;
+    act(() => form.reset());
+    expect(new FormData(form).get("c")).toBe(rsaCertificate);
   });
 
   it("takes the words of another language", async () => {

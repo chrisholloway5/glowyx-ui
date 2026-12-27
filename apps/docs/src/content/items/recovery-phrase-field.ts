@@ -93,7 +93,7 @@ export default {
   ],
   props: [{ component: "RecoveryPhraseField", rows: ownProps, inherits: renderNote("div") }],
   variants: { axes: { size: ["sm", "md", "lg"] } },
-  keys: [
+  keyboard: [
     { keys: "Arrow down, Arrow up", action: "To the next or the previous offered word." },
     { keys: "Enter, Space", action: "Takes the word and goes to the next field." },
     { keys: "Backspace", action: "In an empty field: back to the one before." },

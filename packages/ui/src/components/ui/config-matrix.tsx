@@ -3,18 +3,10 @@
 
 import { cn } from "cn";
 import {
-  CircleAlertIcon,
-  CircleDashedIcon,
-  CopyIcon,
-  EqualNotIcon,
-  LoaderCircleIcon,
-} from "lucide-react";
-import {
   type ComponentPropsWithoutRef,
   type FocusEvent,
   Fragment,
   forwardRef,
-  memo,
   useMemo,
   useRef,
   useState,
@@ -23,9 +15,8 @@ import { useAnnounce } from "../../hooks/use-announce.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
-import { Button } from "./button.js";
+import { attention, compare, Row } from "../../lib/config-matrix-row.js";
 import { ConfirmDialog } from "./confirm.js";
-import { Menu, MenuContent, MenuItem, MenuTrigger } from "./menu.js";
 import { Switch } from "./switch.js";
 
 export interface ConfigPlace {
@@ -133,206 +124,13 @@ const defaultLabels: ConfigMatrixLabels = {
   none: "Nothing differs.",
 };
 
-const LONG = 120;
-
-/** For each place what is wrong with its value: missing, differing, or alike with another. */
-function compare(setting: ConfigSetting, places: readonly ConfigPlace[], different: boolean) {
-  const values = places.map((place) => setting.values[place.id]);
-  const mixed = new Set(values.filter((value) => value !== undefined)).size > 1;
-  return places.map((_, at) => {
-    const value = values[at];
-    if (value === undefined) return { missing: true, differs: false, sameAs: undefined };
-    const twin = different ? values.findIndex((other, i) => i !== at && other === value) : -1;
-    return { missing: false, differs: !different && mixed, sameAs: places[twin]?.label };
-  });
-}
-
-const attention = (found: ReturnType<typeof compare>) =>
-  found.some((cell) => cell.missing || cell.differs || cell.sameAs !== undefined);
-
 /** A save that runs, or one that was refused while the cell had this value. */
 interface Save {
-  turn: number;
   refused: boolean;
   was: string | null | undefined;
 }
 
 const cellName = (key: string, place: string) => JSON.stringify([key, place]);
-
-function Value({ text, words }: { text: string; words: ConfigMatrixLabels }) {
-  const [all, setAll] = useState(false);
-  const long = text.length > LONG;
-  return (
-    <>
-      <bdi dir="ltr" data-slot="config-matrix-value" className="break-all font-mono">
-        {long && !all ? `${text.slice(0, LONG)}…` : text}
-      </bdi>
-      {long && (
-        <Button
-          variant="link"
-          size="sm"
-          data-slot="config-matrix-all"
-          className="h-6 px-1"
-          aria-expanded={all}
-          onClick={() => setAll(!all)}
-        >
-          {all ? words.showLess : words.showAll}
-        </Button>
-      )}
-    </>
-  );
-}
-
-interface RowProps {
-  setting: ConfigSetting;
-  places: readonly ConfigPlace[];
-  different: boolean;
-  /** One word for each place, so that a row is drawn again only when its own saves change. */
-  saves: string;
-  copyable: boolean;
-  words: ConfigMatrixLabels;
-  onCopy: (setting: ConfigSetting, from: ConfigPlace, to: ConfigPlace) => void;
-}
-
-const cellClasses =
-  "border-border border-t p-2 text-start align-top @max-xl:block @max-xl:border-0 @max-xl:py-1";
-
-const Row = memo(function Row({
-  setting,
-  places,
-  different,
-  saves,
-  copyable,
-  words,
-  onCopy,
-}: RowProps) {
-  const found = compare(setting, places, different);
-  const phases = saves.split(",");
-  return (
-    <tr
-      role="row"
-      data-slot="config-matrix-row"
-      data-setting={setting.key}
-      className="@max-xl:mb-2 @max-xl:block @max-xl:rounded-lg @max-xl:border @max-xl:border-border @max-xl:py-1"
-    >
-      <th role="rowheader" scope="row" data-slot="config-matrix-key" className={cellClasses}>
-        <bdi dir="ltr" className="break-all font-mono font-medium">
-          {setting.key}
-        </bdi>
-        {setting.description && (
-          <span
-            data-slot="config-matrix-description"
-            className="block font-normal text-muted-foreground"
-          >
-            {setting.description}
-          </span>
-        )}
-      </th>
-      {places.map((place, at) => {
-        const value = setting.values[place.id];
-        const cell = found[at] as (typeof found)[number];
-        const phase = phases[at];
-        const state = phase
-          ? words[phase as "saving" | "refused"]
-          : cell.missing
-            ? words.missing
-            : cell.sameAs !== undefined
-              ? words.sameAs(cell.sameAs)
-              : cell.differs
-                ? words.differs
-                : undefined;
-        const Sign =
-          phase === "saving"
-            ? LoaderCircleIcon
-            : phase === "refused"
-              ? CircleAlertIcon
-              : cell.missing
-                ? CircleDashedIcon
-                : EqualNotIcon;
-        const others = places.filter((other) => other.id !== place.id);
-        return (
-          <td
-            key={place.id}
-            role="cell"
-            data-slot="config-matrix-cell"
-            data-place={place.id}
-            data-state={
-              phase ||
-              (cell.missing ? "missing" : cell.differs || cell.sameAs ? "differs" : undefined)
-            }
-            aria-busy={phase === "saving" || undefined}
-            tabIndex={-1}
-            className={cn(cellClasses, (cell.differs || cell.sameAs || cell.missing) && "bg-muted")}
-          >
-            <span
-              aria-hidden="true"
-              data-slot="config-matrix-place"
-              className="block text-muted-foreground text-xs @xl:hidden"
-            >
-              {place.label}
-            </span>
-            <span data-slot="config-matrix-line" className="flex items-start justify-between gap-1">
-              <span data-slot="config-matrix-shown" className="min-w-0">
-                {value === undefined ? null : value === null ? (
-                  <span className="text-muted-foreground italic">{words.notSet}</span>
-                ) : setting.secret ? (
-                  words.set
-                ) : value === "" ? (
-                  <span className="text-muted-foreground italic">{words.empty}</span>
-                ) : (
-                  <Value text={value} words={words} />
-                )}
-              </span>
-              {copyable && !setting.secret && value !== undefined && others.length > 0 && (
-                <Menu>
-                  <MenuTrigger
-                    render={
-                      <Button
-                        variant="ghost"
-                        size="icon-xs"
-                        data-slot="config-matrix-copy"
-                        aria-label={words.copy(setting.key, place.id)}
-                      />
-                    }
-                  >
-                    <CopyIcon aria-hidden="true" data-slot="config-matrix-copy-icon" />
-                  </MenuTrigger>
-                  <MenuContent align="end">
-                    {others.map((other) => (
-                      <MenuItem
-                        key={other.id}
-                        disabled={
-                          phases[places.indexOf(other)] === "saving" ||
-                          setting.values[other.id] === value
-                        }
-                        onClick={() => onCopy(setting, place, other)}
-                      >
-                        {words.copyTo(other.label)}
-                      </MenuItem>
-                    ))}
-                  </MenuContent>
-                </Menu>
-              )}
-            </span>
-            {state && (
-              <span data-slot="config-matrix-state" className="flex items-center gap-1 text-xs">
-                <Sign
-                  aria-hidden="true"
-                  data-slot="config-matrix-sign"
-                  className={cn(
-                    "size-3.5 shrink-0",
-                    phase === "saving" && "animate-spin motion-reduce:animate-none",
-                  )}
-                />
-                {state}
-              </span>
-            )}
-          </td>
-        );
-      })}
-    </tr>
-  );
-});
 
 interface Question {
   setting: ConfigSetting;
@@ -366,7 +164,6 @@ export const ConfigMatrix = forwardRef<HTMLDivElement, ConfigMatrixProps>(functi
   const ref = useMergedRefs(root, forwardedRef);
   const { announce, region } = useAnnounce({ delay: 100 });
   const [saves, setSaves] = useState<ReadonlyMap<string, Save>>(new Map());
-  const turns = useRef(new Map<string, number>());
   const [asked, setAsked] = useState<Question | null>(null);
   /** The rows that show while only what differs does; `null` shows all. */
   const [kept, setKept] = useState<ReadonlySet<string> | null>(null);
@@ -382,30 +179,28 @@ export const ConfigMatrix = forwardRef<HTMLDivElement, ConfigMatrixProps>(functi
   }
   const rows = kept ? settings.filter((setting) => kept.has(setting.key)) : settings;
 
-  const settle = (name: string, turn: number, save: Save | undefined) => {
-    if (turns.current.get(name) !== turn) return false;
+  const settle = (name: string, save: Save | undefined) =>
     setSaves((last) => {
       const next = new Map(last);
       if (save) next.set(name, save);
       else next.delete(name);
       return next;
     });
-    return true;
-  };
 
+  // A cell that is saving can't be copied into, so no two answers are ever about one cell.
   const save = useStableCallback((key: string, place: ConfigPlace, value: string | null) => {
     if (!onChange) return;
     const name = cellName(key, place.id);
     const was = settings.find((setting) => setting.key === key)?.values[place.id];
-    const turn = (turns.current.get(name) ?? 0) + 1;
-    turns.current.set(name, turn);
-    settle(name, turn, { turn, refused: false, was });
+    settle(name, { refused: false, was });
     new Promise((resolve) => resolve(onChange(key, place.id, value))).then(
       () => {
-        if (settle(name, turn, undefined)) announce(words.copied(key, place.label));
+        settle(name, undefined);
+        announce(words.copied(key, place.label));
       },
       () => {
-        if (settle(name, turn, { turn, refused: true, was })) announce(words.refused);
+        settle(name, { refused: true, was });
+        announce(words.refused);
       },
     );
   });
@@ -510,17 +305,8 @@ export const ConfigMatrix = forwardRef<HTMLDivElement, ConfigMatrixProps>(functi
       <label data-slot="config-matrix-only" className="flex min-h-6 items-center gap-2">
         <Switch
           checked={kept !== null}
-          onCheckedChange={(on: boolean) =>
-            setKept(
-              on
-                ? new Set(
-                    settings
-                      .filter((s) => attention(compare(s, places, differentOf(s))))
-                      .map((s) => s.key),
-                  )
-                : null,
-            )
-          }
+          // The rows that differ join at once.
+          onCheckedChange={(on: boolean) => setKept(on ? new Set() : null)}
         />
         {words.only}
       </label>
@@ -584,7 +370,7 @@ export const ConfigMatrix = forwardRef<HTMLDivElement, ConfigMatrixProps>(functi
       </table>
       {kept !== null && rows.length === 0 && <p data-slot="config-matrix-none">{words.none}</p>}
       <ConfirmDialog
-        open={asked !== null && !stale}
+        open={asked !== null}
         onOpenChange={(next) => {
           if (!next) setAsked(null);
         }}

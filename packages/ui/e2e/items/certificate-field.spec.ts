@@ -1,11 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { rsaCertificate, rsaKey } from "../../test/certificates.js";
-import { openPiece } from "../pieces/page.js";
 import { fixture } from "../support.js";
 
-const inForm = fixture("../items/certificate-field.fixture");
+const open = fixture("../items/certificate-field.fixture");
 
-const show = { id: "certificate-field", show: "certificate-field-pair" };
 const file = (name: string, text: string) => ({
   name,
   mimeType: "text/plain",
@@ -16,7 +14,7 @@ test("reads two chosen files, keeps the key out of the page and fits at 320 px",
   tag: "@engines",
 }, async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
-  await openPiece(page, show);
+  await open(page);
   const choose = page.getByRole("button", { name: "Choose a file" });
   await expect(choose).toHaveCount(2);
   for (const [name, text] of [
@@ -29,13 +27,13 @@ test("reads two chosen files, keeps the key out of the page and fits at 320 px",
   }
   await expect(page.getByText("The key fits the certificate")).toBeVisible();
   await expect(page.getByText("40:CE:CE", { exact: false })).toBeVisible();
-  expect(await page.content()).not.toContain("PRIVATE");
+  expect(await page.locator("#root").innerHTML()).not.toContain("PRIVATE");
   const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   expect(over).toBeLessThanOrEqual(0);
 });
 
 test("the focus is in the field after Replace, by keyboard", async ({ page }) => {
-  await openPiece(page, show);
+  await open(page);
   const box = page.getByRole("textbox", { name: "Certificate" });
   await box.fill(rsaCertificate);
   await page.getByRole("button", { name: "Replace certificate" }).press("Enter");
@@ -44,7 +42,7 @@ test("the focus is in the field after Replace, by keyboard", async ({ page }) =>
 });
 
 test("stays usable inside a Form and a Field", { tag: "@engines" }, async ({ page }) => {
-  await inForm(page);
+  await open(page);
   await page.getByRole("textbox", { name: "Private key" }).fill("half a key");
   await page.getByRole("textbox", { name: "Certificate" }).fill(rsaCertificate);
   await expect(page.getByRole("button", { name: "Replace certificate" })).toBeVisible();

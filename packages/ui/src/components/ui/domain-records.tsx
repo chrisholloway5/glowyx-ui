@@ -244,7 +244,7 @@ export const DomainRecords = forwardRef<HTMLDivElement, DomainRecordsProps>(func
   const running = useRef<string>(undefined);
 
   const check = () => {
-    if (!onCheck || running.current === domain) return;
+    if (running.current === domain) return;
     running.current = domain;
     latest.current += 1;
     const turn = latest.current;
@@ -257,7 +257,7 @@ export const DomainRecords = forwardRef<HTMLDivElement, DomainRecordsProps>(func
       setBusy(undefined);
       if (!ok) setFailed(domain);
     };
-    return new Promise((resolve) => resolve(onCheck())).then(
+    return new Promise((resolve) => resolve(onCheck?.())).then(
       () => done(true),
       () => done(false),
     );
@@ -444,7 +444,7 @@ export const DomainRecords = forwardRef<HTMLDivElement, DomainRecordsProps>(func
                     </span>
                   ) : null}
                   {hint && (
-                    <span data-slot="domain-records-hint" className="block break-words">
+                    <span data-slot="domain-records-hint" className="wrap-anywhere block">
                       {hint}
                     </span>
                   )}

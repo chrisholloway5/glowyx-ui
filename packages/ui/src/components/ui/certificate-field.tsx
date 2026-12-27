@@ -1,26 +1,30 @@
 "use client";
 
-import { Field as BaseField } from "@base-ui/react/field";
 import { cn } from "cn";
-import { CircleAlertIcon, CircleCheckIcon, CircleHelpIcon, UploadIcon } from "lucide-react";
 import {
   type ComponentPropsWithoutRef,
   forwardRef,
   type ReactNode,
   useEffect,
-  useId,
   useRef,
   useState,
 } from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useDateSettings } from "../../hooks/use-date-settings.js";
-import { useFileDrop } from "../../hooks/use-file-drop.js";
 import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useHydrated } from "../../hooks/use-hydrated.js";
-import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { Entry, Note, Sent } from "../../lib/certificate-field-parts.js";
 import type { CertificateInfo } from "../../lib/certificate-field-read.js";
+import {
+  BEGINS,
+  covers,
+  DAY,
+  defaultLabels,
+  KEYS,
+  WHOLE,
+} from "../../lib/certificate-field-words.js";
 import { epochOf, type InstantLike, type TimeZoneId } from "../../lib/time-zone.js";
 import { Button } from "./button.js";
 import { CopyButton } from "./copy-button.js";
@@ -30,7 +34,6 @@ import {
   DescriptionTerm,
   DescriptionValue,
 } from "./description-list.js";
-import { Textarea } from "./textarea.js";
 
 export type CertificateFieldPart = "certificate" | "key";
 
@@ -158,65 +161,6 @@ export interface CertificateFieldOwnProps {
 export type CertificateFieldProps = CertificateFieldOwnProps &
   Omit<ComponentPropsWithoutRef<"div">, keyof CertificateFieldOwnProps>;
 
-const defaultLabels: CertificateFieldLabels = {
-  certificate: "Certificate",
-  key: "Private key",
-  choose: "Choose a file",
-  replace: "Replace",
-  replaceCertificate: "Replace certificate",
-  replaceKey: "Replace private key",
-  keep: "Keep the current one",
-  keyAdded: "Private key added. It isn't shown again.",
-  keyLocked: "It is locked with a password.",
-  subject: "For",
-  issuer: "Issued by",
-  names: "Names",
-  from: "Valid from",
-  to: "Valid until",
-  serial: "Serial number",
-  fingerprint: "Fingerprint",
-  unknown: "Unknown",
-  copy: (term) => `Copy ${term.toLowerCase()}`,
-  copied: "Copied",
-  notCopied: "Not copied",
-  said: (subject, issuer, until) =>
-    `Certificate for ${subject} from ${issuer}, valid until ${until}`,
-  chain: (_, text) => `${text} certificates. The first one counts.`,
-  endsIn: (days, text) => `Ends in ${text} ${days === 1 ? "day" : "days"}`,
-  ended: (date) => `Ended on ${date}`,
-  early: (date) => `Not valid before ${date}`,
-  uncovered: (name) => <>It doesn't cover {name}</>,
-  fits: "The key fits the certificate",
-  differs: "The key doesn't fit the certificate",
-  unchecked: "Not checked whether the key fits",
-  notCertificate: "This isn't a certificate in PEM form",
-  keyInstead: "This is a key, not a certificate",
-  broken: "This certificate can't be read",
-  notKey: "This isn't a private key in PEM form",
-  certificateInstead: "This is a certificate, not a key",
-  unreadable: "This file couldn't be read",
-};
-
-/** A private key, from its first line to its last, or to the end of the text when that is missing. */
-const KEYS =
-  /-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z ]*PRIVATE KEY-----[^\S\n]*\n?|$)/g;
-const BEGINS = /-----BEGIN [A-Z ]*PRIVATE KEY-----/;
-const WHOLE = /-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*-----END [A-Z ]*PRIVATE KEY-----/;
-
-const DAY = 86_400_000;
-
-/** Whether one of the names holds for the host: `*.` stands for one label. */
-function covers(names: readonly string[], host: string): boolean {
-  const wanted = host.toLowerCase();
-  return names.some((entry) => {
-    const name = entry.toLowerCase();
-    return (
-      name === wanted ||
-      (name.startsWith("*.") && wanted.slice(wanted.indexOf(".")) === name.slice(1))
-    );
-  });
-}
-
 type Reader = typeof import("../../lib/certificate-field-read.js");
 
 /** The reader of certificates, which comes after the page. */
@@ -230,162 +174,6 @@ function useReader(): Reader | undefined {
     };
   }, []);
   return reader;
-}
-
-/** A field of the form that holds the text and writes it nowhere into the page. */
-function Sent({ name, value, disabled }: { name: string; value: string; disabled: boolean }) {
-  const field = useRef<HTMLTextAreaElement>(null);
-  useIsomorphicLayoutEffect(() => {
-    if (field.current) field.current.value = value;
-  });
-  return (
-    <textarea
-      ref={field}
-      name={name}
-      disabled={disabled}
-      hidden
-      readOnly
-      data-slot="certificate-field-sent"
-    />
-  );
-}
-
-const noteClasses = "flex items-start gap-1.5 [&_svg]:mt-0.5 [&_svg]:size-4 [&_svg]:shrink-0";
-
-/** One line that says how something stands, with a sign beside the words. */
-function Note({
-  slot,
-  good,
-  id,
-  children,
-}: {
-  slot: string;
-  good?: boolean | "unknown" | undefined;
-  id?: string | undefined;
-  children: ReactNode;
-}) {
-  const Icon = good === "unknown" ? CircleHelpIcon : good ? CircleCheckIcon : CircleAlertIcon;
-  return (
-    <p
-      id={id}
-      data-slot={`certificate-field-${slot}`}
-      className={cn(noteClasses, good === false && "text-destructive forced-colors:text-inherit")}
-    >
-      <Icon aria-hidden="true" data-slot="certificate-field-sign" />
-      <span data-slot="certificate-field-words" className="min-w-0 break-words">
-        {children}
-      </span>
-    </p>
-  );
-}
-
-/** A field for one text, with a button for a file and a place to drop one. */
-function Entry({
-  part,
-  text,
-  label,
-  problem,
-  size,
-  required,
-  disabled,
-  readOnly,
-  choose,
-  onText,
-  onFile,
-  onLeave,
-}: {
-  part: CertificateFieldPart;
-  text: string;
-  label: string;
-  problem: string | undefined;
-  size: "sm" | "md" | "lg";
-  required: boolean;
-  disabled: boolean;
-  readOnly: boolean;
-  choose: string;
-  onText: (text: string) => void;
-  onFile: (file: File) => void;
-  onLeave: () => void;
-}) {
-  const id = useId();
-  const zone = useRef<HTMLDivElement>(null);
-  const input = useRef<HTMLInputElement>(null);
-  const field = useRef<HTMLTextAreaElement>(null);
-  const usable = !disabled && !readOnly;
-  const { over } = useFileDrop(zone, {
-    onFiles: ([file]) => file && onFile(file),
-    multiple: false,
-    paste: true,
-    enabled: usable,
-  });
-  // The browser keeps a form from being sent while the text is wrong.
-  useEffect(() => field.current?.setCustomValidity(problem ?? ""), [problem]);
-  return (
-    <div
-      ref={zone}
-      data-slot="certificate-field-entry"
-      data-over={over ? "" : undefined}
-      className="grid gap-2 rounded-lg data-over:outline-2 data-over:outline-ring data-over:outline-dashed"
-    >
-      <label data-slot="certificate-field-label" htmlFor={id} className="font-medium">
-        {label}
-      </label>
-      {/* In a Field, Base UI would give both texts the Field's one label and id. */}
-      <BaseField.Root data-slot="certificate-field-box" className="grid">
-        <Textarea
-          ref={field}
-          id={id}
-          value={text}
-          onChange={(event) => onText(event.target.value)}
-          onBlur={onLeave}
-          required={required}
-          disabled={disabled}
-          readOnly={readOnly}
-          aria-invalid={problem ? true : undefined}
-          aria-describedby={problem ? `${id}-problem` : undefined}
-          autoComplete="off"
-          autoCapitalize="none"
-          autoCorrect="off"
-          spellCheck={false}
-          dir="ltr"
-          rows={size === "sm" ? 3 : 5}
-          className="break-all font-mono text-xs"
-        />
-      </BaseField.Root>
-      {!readOnly && (
-        <Button
-          variant="outline"
-          size="sm"
-          disabled={disabled}
-          aria-describedby={id}
-          data-slot="certificate-field-choose"
-          data-part={part}
-          className="justify-self-start"
-          onClick={() => input.current?.click()}
-        >
-          <UploadIcon aria-hidden="true" data-slot="certificate-field-choose-icon" />
-          {choose}
-        </Button>
-      )}
-      <input
-        ref={input}
-        type="file"
-        hidden
-        data-slot="certificate-field-file"
-        accept=".pem,.crt,.cer,.key,.txt"
-        onChange={({ target }) => {
-          const file = target.files?.[0];
-          target.value = "";
-          if (file) onFile(file);
-        }}
-      />
-      {problem && (
-        <Note slot="problem" id={`${id}-problem`} good={false}>
-          {problem}
-        </Note>
-      )}
-    </div>
-  );
 }
 
 const sizeClasses = { sm: "gap-3 text-xs", md: "gap-4 text-sm", lg: "gap-5 text-base" };
