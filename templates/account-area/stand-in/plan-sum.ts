@@ -1,0 +1,167 @@
+import { planOf, plans, tax } from "@/content/plans";
+import { inside, site } from "@/content/site";
+import type { PlanChoice, PlanQuote } from "@/lib/acts";
+
+/*
+ * What a change of plan costs today. It counts in pence, since 0.1 + 0.2 isn't 0.3 for a computer, and in days on
+ * the calendar of the site. A payment service does all of this for you: ask it, and show what it says.
+ */
+
+export interface KeptPlan extends PlanChoice {
+  status: "trial" | "active" | "failed" | "ending" | "free";
+  /** The days between which it is paid, or tried: "2026-06-15". The last one is the first of the next period. */
+  from: string;
+  to: string;
+  /** The day of the month on which it is paid. The 31st comes back after a February. */
+  anchor: number;
+  /** What is over from an earlier payment, in pence. */
+  credit: number;
+  /** `until`: how long everything goes on without it. */
+  missing: { amount: number; day: string; reason: string; until: string } | null;
+  coming: (PlanChoice & { date: string }) | null;
+}
+
+const DAY = 86_400_000;
+
+export const penceOf = (amount: string) => Math.round(Number(amount) * 100);
+export const amountOf = (pence: number) => (pence / 100).toFixed(2);
+
+const calendar = new Intl.DateTimeFormat("en-CA", { timeZone: site.timeZone, dateStyle: "short" });
+/** The day at a moment, on the clock of the site: "2026-06-18". */
+export const dayOf = (at: number) => calendar.format(at);
+
+const daysBetween = (from: string, to: string) =>
+  Math.round((Date.parse(to) - Date.parse(from)) / DAY);
+
+/** The same day a month or a year later, or the last one of a month that is too short for it. */
+export function periodAfter(day: string, period: PlanChoice["period"], anchor: number): string {
+  const [year = 0, month = 1] = day.split("-").map(Number);
+  const next = month - 1 + (period === "year" ? 12 : 1);
+  const last = new Date(Date.UTC(year, next + 1, 0)).getUTCDate();
+  return new Date(Date.UTC(year, next, Math.min(anchor, last))).toISOString().slice(0, 10);
+}
+
+/** The same day some months before, for the bills of the sample. */
+export function monthsBefore(day: string, count: number): string {
+  const [year = 0, month = 1, date = 1] = day.split("-").map(Number);
+  const last = new Date(Date.UTC(year, month - count, 0)).getUTCDate();
+  const at = Date.UTC(year, month - 1 - count, Math.min(date, last));
+  return new Date(at).toISOString().slice(0, 10);
+}
+
+export const priceOf = ({ plan, period, seats }: PlanChoice) =>
+  penceOf(planOf(plan)?.prices[period] ?? "0") * seats;
+
+export const isSameChoice = (one: PlanChoice, other: PlanChoice) =>
+  one.plan === other.plan &&
+  one.seats === other.seats &&
+  // What costs nothing is paid neither by the month nor by the year.
+  (one.period === other.period || priceOf(one) + priceOf(other) === 0);
+
+const people = (count: number) => (count === 1 ? "1 person" : `${count} people`);
+const nameOf = (choice: PlanChoice) => planOf(choice.plan)?.name ?? choice.plan;
+
+/** What the new plan has no more, or less of. */
+function lossesOf(from: string, to: string): string[] {
+  if (plans.findIndex(({ id }) => id === to) >= plans.findIndex(({ id }) => id === from)) return [];
+  const after = planOf(to)?.features ?? [];
+  return (planOf(from)?.features ?? [])
+    .filter(({ included = true }) => included)
+    .flatMap(({ text, value }) => {
+      const next = after.find((each) => each.text === text);
+      if (!next || next.included === false) return [text];
+      return next.value !== value ? [`${text}: ${next.value ?? ""} in place of ${value}`] : [];
+    });
+}
+
+export interface Sum {
+  quote: PlanQuote;
+  /** In pence. */
+  dueNow: number;
+  lines: { text: string; amount: number }[];
+  /** What there is once it is paid. */
+  after: KeptPlan;
+}
+
+/** `there`: how many people are in the place. */
+export function sumOf(now: KeptPlan, wanted: PlanChoice, there: number, today: string): Sum {
+  const choice = { plan: wanted.plan, period: wanted.period, seats: wanted.seats };
+  const before = now.status === "trial" ? 0 : priceOf(now);
+  const full = priceOf(choice);
+  const isTrial = now.status === "trial";
+  const isLonger = choice.period === "year" && now.period === "month";
+  const isShorter = choice.period === "month" && now.period === "year";
+  const isNow = before === 0 ? full > 0 : full > 0 && !isShorter && (isLonger || full >= before);
+  const { most = 0, name = "" } = planOf(choice.plan) ?? {};
+  const over =
+    there > most
+      ? [
+          {
+            text: `${people(there)} are in the place, and ${name} is for ${most} at most.`,
+            action: "See who is in it",
+            href: inside.members.href,
+          },
+        ]
+      : [];
+  const losses = lossesOf(now.plan, choice.plan);
+  const kept = { ...now, coming: null };
+
+  let lines: Sum["lines"] = [];
+  let after: KeptPlan;
+  let next: { amount: number; date: string } | null;
+  if (!isNow) {
+    // What was paid for is used up first.
+    after = {
+      ...kept,
+      status: isTrial ? "trial" : now.status,
+      coming: { ...choice, date: now.to },
+    };
+    if (now.status === "ending") after.status = "active";
+    next = full > 0 ? { amount: full, date: now.to } : null;
+  } else if (isTrial) {
+    after = { ...kept, ...choice };
+    next = { amount: full, date: now.to };
+  } else {
+    const length = daysBetween(now.from, now.to);
+    const left = Math.max(0, daysBetween(today, now.to));
+    const isNewPeriod = before === 0 || isLonger;
+    const unused = before === 0 ? 0 : Math.round((before * left) / length);
+    const price = isNewPeriod ? full : Math.round((full * left) / length);
+    const days = isNewPeriod ? `for a ${choice.period}` : `for ${left} of ${length} days`;
+    lines = [{ text: `${name} for ${people(choice.seats)}, ${days}`, amount: price }];
+    if (unused > 0) {
+      const old = `${nameOf(now)} for ${people(now.seats)}, ${left} unused days`;
+      lines.push({ text: old, amount: -unused });
+    }
+    if (now.missing) {
+      lines.push({ text: "The payment that is still missing", amount: now.missing.amount });
+    }
+    if (now.credit > 0) lines.push({ text: "Left over from before", amount: -now.credit });
+    const total = lines.reduce((sum, { amount }) => sum + amount, 0);
+    const from = isNewPeriod ? today : now.from;
+    const anchor = isNewPeriod ? Number(today.slice(8)) : now.anchor;
+    const to = isNewPeriod ? periodAfter(today, choice.period, anchor) : now.to;
+    const credit = Math.max(0, -total);
+    after = { ...kept, ...choice, status: "active", missing: null, from, to, anchor, credit };
+    next = { amount: Math.max(0, full - credit), date: to };
+  }
+
+  const dueNow = Math.max(
+    0,
+    lines.reduce((sum, { amount }) => sum + amount, 0),
+  );
+  return {
+    dueNow,
+    lines,
+    after,
+    quote: {
+      startsAt: isNow ? "now" : now.to,
+      lines: lines.map(({ text, amount }) => ({ text, amount: amountOf(amount) })),
+      dueNow: amountOf(dueNow),
+      next: next && { amount: amountOf(next.amount), date: next.date },
+      tax,
+      losses,
+      over,
+    },
+  };
+}

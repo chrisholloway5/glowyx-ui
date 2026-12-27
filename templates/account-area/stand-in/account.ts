@@ -6,7 +6,6 @@ import {
   counted,
   isSame,
   personAt,
-  placeOf,
   present,
   proven,
   Refused,
@@ -17,19 +16,11 @@ import {
 } from "./common";
 import type { Database, Person } from "./database";
 import { served } from "./one-by-one";
+import { isLastOwner } from "./places";
 import { post } from "./post";
 import { DAY } from "./sample";
 import { appCodeOf, appUri, markOf, recoveryCodesOf } from "./secrets";
 import { checkNewPassword, sendConfirm } from "./sign-in";
-
-/** Whoever leaves must not leave a place without anybody who looks after it. */
-export const isLastOwner = (data: Database, person: string): boolean => {
-  const at = placeOf(data, person);
-  if (at?.belonging.role !== "owner" || at.belonging.status !== "active") return false;
-  return !at.place.members.some(
-    (each) => each.person !== person && each.role === "owner" && each.status === "active",
-  );
-};
 
 function askToConfirm(data: Database, person: Person, address: string): void {
   for (const errand of data.errands) {
@@ -215,7 +206,10 @@ export const accountService = served<AccountService>({
     data.errands = data.errands.filter((errand) => errand.person !== person.id);
     for (const each of data.places) {
       each.members = each.members.filter((member) => member.person !== person.id);
+      for (const key of each.keys) if (key.holder === person.id) key.holder = null;
     }
+    // With the last one goes the place, and its plan with it, so nothing is charged any more.
+    data.places = data.places.filter(({ members }) => members.length > 0);
     caller.setCookie("session", null);
     return undefined;
   },
@@ -301,7 +295,7 @@ export const accountService = served<AccountService>({
     proven(now);
     const { person } = now;
     if (person.app !== null) throw new Refused({ message: "You have a second step already." });
-    return { uri: await appUri(person.id, 2, person.email, site.name) };
+    return { uri: await appUri(person.id, person.apps + 1, person.email, site.name) };
   },
 
   confirmSecondStep: async (data, input, caller) => {
@@ -313,14 +307,15 @@ export const accountService = served<AccountService>({
     const typed = wordsIn(input.code, 20).replace(/\s/g, "");
     const at = Date.now();
     const shown = await Promise.all(
-      [0, -30_000, 30_000].map((by) => appCodeOf(person.id, 2, at + by)),
+      [0, -30_000, 30_000].map((by) => appCodeOf(person.id, person.apps + 1, at + by)),
     );
     if (!shown.includes(typed)) {
       limit.wrong();
       throw new Refused({ message: "That code isn’t right. Take the one that the app shows now." });
     }
     limit.right();
-    person.app = 2;
+    person.apps += 1;
+    person.app = person.apps;
     person.codes = { batch: (person.codes?.batch ?? 0) + 1, used: [] };
     remember(person, "Second step turned on");
     tell(data, person, "second-step-on");

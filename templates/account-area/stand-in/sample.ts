@@ -1,11 +1,11 @@
+import { notifications as firstNotifications } from "@/components/settings-notifications/settings-notifications-data";
 import type { SecurityEvent } from "@/components/settings-security/settings-security-data";
 import { site } from "@/content/site";
-import type { Database, Person } from "./database";
+import type { Database, KeptBill, Person } from "./database";
+import { dayOf, monthsBefore, periodAfter } from "./plan-sum";
 import { markOf } from "./secrets";
 import { VERSION } from "./version";
-
-/** Everybody in the sample has this one. It stands in the code for all to read, and so it is none. */
-export const samplePassword = "four keys on one ring";
+import { samplePassword } from "./words";
 
 export const MINUTE = 60_000;
 export const HOUR = 60 * MINUTE;
@@ -26,6 +26,16 @@ const rows: readonly Row[] = [
   ["li", "Li Fenwright", "holder", "Prints with lead", null],
 ];
 
+const sampleBills = (now: number): KeptBill[] => {
+  const today = dayOf(now - 12 * DAY);
+  return Array.from({ length: 9 }, (_, at) => ({
+    number: `SNK-${String(31 - at).padStart(4, "0")}`,
+    date: monthsBefore(today, at),
+    lines: [{ text: `Terrace for ${at > 5 ? 8 : 10} people`, amount: at > 5 ? 2400 : 3000 }],
+    status: at === 4 ? "refunded" : "paid",
+  }));
+};
+
 const personOf = (mark: string, now: number, [id, name, , job]: Row): Person => ({
   id,
   profile: {
@@ -44,8 +54,11 @@ const personOf = (mark: string, now: number, [id, name, , job]: Row): Person => 
   mark,
   passwordChangedAt: now - 200 * DAY,
   app: id === "odile" ? 1 : null,
+  apps: id === "odile" ? 1 : 0,
   codes: id === "odile" ? { batch: 1, used: [0, 1] } : null,
   events: [],
+  appearance: null,
+  notifications: structuredClone(firstNotifications),
 });
 
 const eventsOf = (now: number): SecurityEvent[] =>
@@ -80,6 +93,9 @@ export async function sampleDatabase(): Promise<Database> {
     provenAt: now - DAY,
     remembers: true,
   };
+  // Paid twelve days ago, so that a change today has days to count.
+  const from = dayOf(now - 12 * DAY);
+  const anchor = Number(from.slice(8));
   return {
     version: VERSION,
     made: now,
@@ -132,6 +148,41 @@ export async function sampleDatabase(): Promise<Database> {
           { id: "i1", email: `anselm@${at}`, role: "holder", by: "odile", until: now + 5 * DAY },
           { id: "i2", email: `rosalba@${at}`, role: "guest", by: "bram", until: now - 2 * DAY },
         ],
+        asking: [
+          {
+            id: "a1",
+            name: "Rosalba Quennerstedt",
+            email: `rosalba@${at}`,
+            at: now - 5 * HOUR,
+            note: "The invitation had run out.",
+          },
+        ],
+        plan: {
+          plan: "terrace",
+          period: "month",
+          seats: 10,
+          status: "active",
+          from,
+          to: periodAfter(from, "month", anchor),
+          anchor,
+          credit: 0,
+          missing: null,
+          coming: null,
+        },
+        payment: {
+          kind: "card",
+          brand: "visa",
+          last4: "4242",
+          expires: `${new Date(now).getUTCFullYear() + 2}-08`,
+        },
+        billTo: {
+          company: "Quillet Yard Ltd",
+          address: "9 Quillet Lane\nBristol BS2 0XX\nUnited Kingdom",
+          taxNumber: "",
+          email: `bills@${at}`,
+        },
+        bills: sampleBills(now),
+        payments: [],
         keys: [
           { id: "gate", name: "Gate to the lane", holder: null, since: null, for: "tobiah" },
           {

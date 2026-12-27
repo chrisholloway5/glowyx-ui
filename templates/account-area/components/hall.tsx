@@ -17,6 +17,7 @@ import { KeySquareIcon, Settings2Icon, ShieldCheckIcon } from "lucide-react";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { addressOf, inside } from "@/content/site";
+import { SampleStrip } from "@/stand-in/strip";
 import { Brand } from "./brand";
 import { Bricks } from "./house";
 import { useSession } from "./session";
@@ -32,6 +33,8 @@ export function Hall({ children }: { children: ReactNode }) {
   return (
     <>
       <SkipLink />
+      {/* It says that nothing here is real, and goes with the folder stand-in. */}
+      <SampleStrip />
       <header className="border-stone-edge border-b bg-stone print:hidden">
         <div className="relative isolate h-2.5 overflow-hidden">
           <Bricks />

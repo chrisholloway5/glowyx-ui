@@ -1,9 +1,13 @@
 import type { OtherAddress } from "@/components/settings-account/settings-account-data";
+import type { Appearance } from "@/components/settings-appearance/settings-appearance-data";
+import type { BillTo, PaymentMethod } from "@/components/settings-billing/settings-billing-data";
+import type { Notifications } from "@/components/settings-notifications/settings-notifications-data";
 import type { Profile } from "@/components/settings-profile/settings-profile-data";
 import type { SecurityEvent } from "@/components/settings-security/settings-security-data";
 import type { Session } from "@/components/settings-sessions/settings-sessions-data";
 import type { Key } from "@/lib/acts";
 import type { Mail } from "@/mails/letters";
+import type { KeptPlan, Sum } from "./plan-sum";
 import { sampleDatabase } from "./sample";
 import { VERSION } from "./version";
 
@@ -19,9 +23,14 @@ export interface Person {
   passwordChangedAt: number | null;
   /** The number of the key in their app, or `null` without a second step. */
   app: number | null;
+  /** How many keys they have ever had, so that an old phone is worth nothing after a new one. */
+  apps: number;
   /** Another number with each new set of recovery codes, and which of the ten are used. */
   codes: { batch: number; used: number[] } | null;
   events: SecurityEvent[];
+  /** `null` for whoever keeps it in the browser. */
+  appearance: Appearance | null;
+  notifications: Notifications;
 }
 
 export interface Visit extends Omit<Session, "lastActiveAt" | "isCurrent"> {
@@ -66,6 +75,7 @@ export interface Belonging {
   lastActiveAt: number | null;
 }
 
+/** Somebody who was asked and hasn't come yet. */
 export interface Invited {
   id: string;
   email: string;
@@ -75,11 +85,45 @@ export interface Invited {
   isWithdrawn?: boolean;
 }
 
+/** Somebody whose link didn't let them in, and who has asked for another one. */
+export interface Asking {
+  id: string;
+  name: string;
+  email: string;
+  at: number;
+  note: string;
+}
+
+export interface KeptBill {
+  number: string;
+  date: string;
+  /** In pence. */
+  lines: { text: string; amount: number }[];
+  status: "paid" | "failed" | "open" | "refunded";
+}
+
+export interface Payment {
+  /** Made by the page, the same for each try at the same change. */
+  key: string;
+  by: string;
+  state: "paid" | "refused" | "open";
+  /** Of an open one: when the bank answers. */
+  settlesAt: number;
+  sum: Pick<Sum, "after" | "lines" | "dueNow">;
+}
+
 export interface Place {
   id: string;
   name: string;
   members: Belonging[];
   invited: Invited[];
+  asking: Asking[];
+  plan: KeptPlan;
+  payment: PaymentMethod | null;
+  billTo: BillTo;
+  /** The newest first. */
+  bills: KeptBill[];
+  payments: Payment[];
   /** `for`: the guest who may see it. */
   keys: (Key & { for?: string })[];
 }

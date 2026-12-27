@@ -1,6 +1,7 @@
+import { notifications as firstNotifications } from "@/components/settings-notifications/settings-notifications-data";
 import { goOnTo, inside, pages, passwordLength, site } from "@/content/site";
 import type { Dead, GoOn, Link, LinkKind, Me, SignInService } from "@/lib/acts";
-import { rightsOf, roleOf } from "@/lib/rights";
+import { type Right, rightsOf, roleOf } from "@/lib/rights";
 import type { Caller, CookieName } from "@/server/caller";
 import {
   addressIn,
@@ -24,8 +25,9 @@ import {
   visitsOf,
   wordsIn,
 } from "./common";
-import type { Database, Errand, Person, Visit } from "./database";
+import type { Database, Errand, Person, Place, Visit } from "./database";
 import { served } from "./one-by-one";
+import { isFull, newPlace } from "./places";
 import { post } from "./post";
 import { DAY, MINUTE } from "./sample";
 import { appCodeOf, codeOf, markOf, recoveryCodesOf, secretOf } from "./secrets";
@@ -194,13 +196,15 @@ export async function inviteOf(data: Database, caller: Caller, id: string) {
       ? "member"
       : invited.until <= Date.now()
         ? "expired"
-        : here && !isSame(here.person.email, invited.email)
-          ? "other"
-          : here
-            ? "ready"
-            : owner
-              ? "known"
-              : "new";
+        : isFull(place)
+          ? "full"
+          : here && !isSame(here.person.email, invited.email)
+            ? "other"
+            : here
+              ? "ready"
+              : owner
+                ? "known"
+                : "new";
   const role = roleOf(invited.role);
   return {
     kind: "invite" as const,
@@ -216,6 +220,17 @@ export async function inviteOf(data: Database, caller: Caller, id: string) {
       .slice(0, 4)
       .map(({ person }) => ({ name: personIn(data, person)?.profile.name ?? "" })),
     lastDay: new Date(invited.until).toISOString().slice(0, 10),
+  };
+}
+
+/** What waits for somebody on a page of the settings. */
+function marksOf({ events }: Person, { asking, plan }: Place, rights: readonly Right[]) {
+  const waits = asking.length === 1 ? "1 person asks" : `${asking.length} people ask`;
+  return {
+    ...(events.some(({ isOdd }) => isOdd) && { [inside.security.href]: "Look at a sign-in" }),
+    ...(rights.includes("manage") && asking.length > 0 && { [inside.members.href]: waits }),
+    ...(rights.includes("bills") &&
+      plan.status === "failed" && { [inside.billing.href]: "A payment is missing" }),
   };
 }
 
@@ -453,13 +468,8 @@ export const signInService = served<SignInService>({
     }
     errand.isUsed = true;
     const person = newPerson(data, errand.name ?? "", errand.email, errand.mark ?? "");
-    data.places.push({
-      id: numberFor(data, "p"),
-      name: `${person.profile.nickname}’s place`,
-      members: [{ person: person.id, role: "owner", status: "active", lastActiveAt: Date.now() }],
-      invited: [],
-      keys: [],
-    });
+    const { nickname } = person.profile;
+    data.places.push(newPlace(numberFor(data, "p"), `${nickname}’s place`, person.id));
     caller.setCookie("link-confirm", null);
     await letIn(data, caller, person, { knows: true });
     return { href: inside.keys.href };
@@ -483,9 +493,8 @@ export const signInService = served<SignInService>({
       keeper: { name: owner.profile.name, href: `mailto:${owner.email}` },
       endsAt: new Date(visit.endsAt).toISOString(),
       proofs: person.app === null ? ["password"] : ["password", "code"],
-      marks: person.events.some(({ isOdd }) => isOdd)
-        ? { [inside.security.href]: "Look at a sign-in" }
-        : {},
+      appearance: person.appearance,
+      marks: marksOf(person, place, rightsOf(belonging.role)),
     };
   },
 
@@ -573,8 +582,11 @@ export function newPerson(data: Database, name: string, email: string, mark: str
     mark,
     passwordChangedAt: null,
     app: null,
+    apps: 0,
     codes: null,
     events: [],
+    appearance: null,
+    notifications: structuredClone(firstNotifications),
   };
   data.people.push(person);
   return person;

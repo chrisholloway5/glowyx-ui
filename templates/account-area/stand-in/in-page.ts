@@ -1,6 +1,6 @@
 import type { Act, DataOf, InputOf, Refusal } from "@/lib/acts";
 import type { Caller, CookieName } from "@/server/caller";
-import { accountService, signInService, teamService } from ".";
+import { accountService, billingService, choiceService, signInService, teamService } from ".";
 
 /*
  * Answers in the page itself, for a demo that is made of plain files and has no server. Never use it for true
@@ -18,28 +18,35 @@ function jar(): Record<string, string> {
   }
 }
 
-const acts = { ...signInService, ...accountService, ...teamService };
+export const callerInPage = (as: string | null): Caller => ({
+  cookie: (name) => jar()[name],
+  setCookie: (name: CookieName, value) => {
+    const next = jar();
+    if (value === null) delete next[name];
+    else next[name] = value;
+    localStorage.setItem(JAR, JSON.stringify(next));
+  },
+  browser: navigator.userAgent,
+  address: "192.0.2.14",
+  as,
+});
+
+const acts = {
+  ...signInService,
+  ...accountService,
+  ...teamService,
+  ...choiceService,
+  ...billingService,
+};
 
 export function answerInPage<Name extends Act>(
   act: Name,
   input: InputOf<Name>,
   as: string | null,
 ): Promise<{ ok: true; data: DataOf<Name> } | Refusal> {
-  const caller: Caller = {
-    cookie: (name) => jar()[name],
-    setCookie: (name: CookieName, value) => {
-      const next = jar();
-      if (value === null) delete next[name];
-      else next[name] = value;
-      localStorage.setItem(JAR, JSON.stringify(next));
-    },
-    browser: navigator.userAgent,
-    address: "192.0.2.14",
-    as,
-  };
   // What goes over a line comes back as another object, and never with a function in it.
   const run = acts[act] as (input: unknown, caller: Caller) => Promise<unknown>;
-  return run(structuredClone(input), caller).then((answer) => structuredClone(answer)) as Promise<
-    { ok: true; data: DataOf<Name> } | Refusal
-  >;
+  return run(structuredClone(input), callerInPage(as)).then((answer) =>
+    structuredClone(answer),
+  ) as Promise<{ ok: true; data: DataOf<Name> } | Refusal>;
 }

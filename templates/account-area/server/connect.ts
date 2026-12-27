@@ -1,5 +1,18 @@
-import type { AccountService, Acts, SignInService, TeamService } from "@/lib/acts";
-import { accountService, signInService, teamService } from "@/stand-in";
+import type {
+  AccountService,
+  Acts,
+  BillingService,
+  ChoiceService,
+  SignInService,
+  TeamService,
+} from "@/lib/acts";
+import {
+  accountService,
+  billingService,
+  choiceService,
+  signInService,
+  teamService,
+} from "@/stand-in";
 import type { Service } from "./caller";
 import type { MailService } from "./mail";
 
@@ -29,7 +42,28 @@ const account: Service<AccountService> = accountService;
 /** Who belongs to a place, and with which role: your own database. */
 const team: Service<TeamService> = teamService;
 
-export const connected: Service<Acts> = { ...signIn, ...account, ...team };
+/** What they have chosen for themselves: your own database, too. */
+const choices: Service<ChoiceService> = choiceService;
+
+/**
+ * What is paid: your payment service. Four things to get right:
+ * - The sum. Work it out here from your own prices, or have it worked out there, and never take one from the page.
+ *   `changePlan` gets the sum that was shown only to refuse when it isn't right any more.
+ * - The key. Hand it on as the "idempotency key" of the payment. Then a second try after silence pays nothing twice.
+ * - The late answer. Banks ask people for a confirmation, and that takes minutes. Answer `underWay` until your
+ *   payment service has called you (a "webhook"), and change the plan there and not in `changePlan`. Check its
+ *   signature, and expect each call more than once.
+ * - The card. `startCard` leads to a page of the payment service, so that no number of a card comes through here.
+ */
+const billing: Service<BillingService> = billingService;
+
+export const connected: Service<Acts> = {
+  ...signIn,
+  ...account,
+  ...team,
+  ...choices,
+  ...billing,
+};
 
 /**
  * Sends a mail. mails/letters.ts has the words of each, and mails/render.tsx makes HTML and text of it. The sample

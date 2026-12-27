@@ -94,6 +94,12 @@ export const front = {
     "What to do when a password, a phone or a mail is missing, and who helps when nothing works.",
   ),
   terms: page("/terms", "Terms", `What ${name} promises, and what it asks of you, in plain words.`),
+  /** Every state of every page, for whoever builds with it. It goes with the folder stand-in. */
+  sample: page(
+    "/sample",
+    "All states",
+    "Every page in every state that it knows, all mails, and a way to begin the sample anew.",
+  ),
   privacy: page(
     "/privacy",
     "Privacy",
@@ -153,6 +159,16 @@ export const inside = {
     "/settings/plan",
     "Change the plan",
     "Another plan, another period or more people, with the sum for today before anything happens.",
+  ),
+  endPlan: page(
+    "/settings/plan/end",
+    "End the plan",
+    "When it ends, what goes on without it, and how to come back before then.",
+  ),
+  bills: page(
+    "/settings/billing/bills",
+    "All bills",
+    "Every bill of the place, to read, to print and to keep as a file.",
   ),
   billing: page(
     "/settings/billing",

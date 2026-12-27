@@ -1,6 +1,7 @@
 import { SkipLink } from "glowyx-ui";
 import type { ReactNode } from "react";
 import { pages } from "@/content/site";
+import { SampleStrip } from "@/stand-in/strip";
 import { SiteFooterApp } from "./site-footer-app/site-footer-app";
 import { SiteHeaderFocus } from "./site-header-focus/site-header-focus";
 
@@ -9,6 +10,8 @@ export function Front({ children }: { children: ReactNode }) {
   return (
     <>
       <SkipLink />
+      {/* It says that nothing here is real, and goes with the folder stand-in. */}
+      <SampleStrip />
       <SiteHeaderFocus
         home={pages.start.href}
         title={null}
