@@ -27,9 +27,9 @@ const steps = [
 const photos: readonly SampleScene[] = ["classroom", "facade"];
 
 const talk: readonly { who: Person; at: string; text: string }[] = [
-  { who: "Ada", at: "9:12", text: "The school has forty. They need them back by Sunday." },
-  { who: "Kwabena", at: "9:20", text: "I take it from here. Is the van free on Tuesday?" },
-  { who: "Hemi", at: "9:31", text: "From eleven. I drive." },
+  { who: "Ada", at: "9:12 AM", text: "The school has forty. They need them back by Sunday." },
+  { who: "Kwabena", at: "9:20 AM", text: "I take it from here. Is the van free on Tuesday?" },
+  { who: "Hemi", at: "9:31 AM", text: "From eleven. I drive." },
 ];
 
 /** Whose it was, and whose it is now. */
