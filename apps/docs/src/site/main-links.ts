@@ -6,7 +6,7 @@ const all: readonly MainLink[] = [
   {
     href: "/docs/components/",
     title: "Components",
-    under: ["/docs/components/", "/docs/categories/", "/docs/hooks/"],
+    under: ["/docs/components/", "/docs/categories/", "/docs/hooks/", "/docs/helpers/"],
   },
   // The sections too: at 1024 px the header has no room for a sixth link.
   {

@@ -7,6 +7,7 @@ import { iconGroups, variableGroups } from "../lists/groups.ts";
 import { categoryHeading, categoryWords, hasWords } from "./category-words.ts";
 import { CHANGELOG, inWords, releases } from "./changelog.ts";
 import { type GuideData, guideHref, guideList } from "./guides.ts";
+import { isHelper } from "./helpers.ts";
 import { iconsTitle, iconWord } from "./icon-word.ts";
 import type { DrawnItem, FontItem, Item, PageItem } from "./item.ts";
 import {
@@ -137,6 +138,15 @@ export const ownPages: readonly SitePage[] = [
     description:
       "The hooks that the components use themselves, for components of your own, each with an example and its types.",
     names: ["hooks", "react hooks", "utilities"],
+    group: "browse",
+  },
+  {
+    path: "/docs/helpers/",
+    title: "Helper functions",
+    searchTitle: "Helper functions for dates, numbers, files and more",
+    description:
+      "The functions that the components work with, for code of your own: dates, numbers, files, colours, barcodes and more.",
+    names: ["helpers", "helper functions", "utilities", "utils", "lib"],
     group: "browse",
   },
   {
@@ -335,8 +345,10 @@ export function allPages(items: readonly Item[]): readonly SitePage[] {
   const folders = new Set(pieces.map(({ kind }) => `/docs/${kinds[kind].page}/`));
   const galleries = new Set(Object.values(kinds).map(({ page }) => `/docs/${page}/`));
   return [
-    // A gallery without a piece has no route.
-    ...ownPages.filter(({ path }) => !galleries.has(path) || folders.has(path)),
+    // A gallery without a piece has no route, nor has the page of helper functions without one.
+    ...ownPages.filter(({ path }) =>
+      path === "/docs/helpers/" ? items.some(isHelper) : !galleries.has(path) || folders.has(path),
+    ),
     ...categoryPages(pieces),
     ...iconPages(),
     ...variablePages(),

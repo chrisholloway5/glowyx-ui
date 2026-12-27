@@ -4,6 +4,7 @@ import { changelogPages } from "./changelog.ts";
 import { drawnPages } from "./drawn.ts";
 import { fontPages } from "./font.ts";
 import { guidePages } from "./guides.ts";
+import { helperPages } from "./helpers.ts";
 import { hookPages } from "./hook.ts";
 import { iconPages } from "./icons.ts";
 import { navList } from "./nav.ts";
@@ -20,6 +21,7 @@ import { variablePages } from "./variables.ts";
 export const pageWriters = {
   drawn: drawnPages,
   hook: hookPages,
+  helpers: helperPages,
   panels,
   overview: overviewPages,
   nav: navList,
