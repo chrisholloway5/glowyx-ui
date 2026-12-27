@@ -1,3 +1,5 @@
+"use client";
+
 import { askReason, Button, DialogHost } from "glowyx-ui";
 import { useState } from "react";
 

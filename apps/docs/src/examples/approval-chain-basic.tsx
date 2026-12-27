@@ -1,3 +1,5 @@
+"use client";
+
 import { ApprovalChain, type ApprovalStep } from "glowyx-ui";
 import { useState } from "react";
 

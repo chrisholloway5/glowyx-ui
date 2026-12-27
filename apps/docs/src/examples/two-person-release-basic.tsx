@@ -1,3 +1,5 @@
+"use client";
+
 import { TwoPersonRelease } from "glowyx-ui";
 
 export default function TwoPersonReleaseBasic() {

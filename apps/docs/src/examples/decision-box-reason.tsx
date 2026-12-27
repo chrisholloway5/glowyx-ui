@@ -1,3 +1,5 @@
+"use client";
+
 import { DecisionBox } from "glowyx-ui";
 
 const reasons = [

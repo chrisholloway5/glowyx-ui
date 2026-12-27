@@ -1,3 +1,5 @@
+"use client";
+
 import { Button, ChangeReasonDialog } from "glowyx-ui";
 
 export default function ChangeReasonBasic() {
