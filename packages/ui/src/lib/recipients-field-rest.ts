@@ -38,7 +38,7 @@ export function useRecipientsRest(
     };
     // The click comes right after this, or never, if the mouse has moved on to something else.
     const onUp = () => {
-      setTimeout(() => isPressing.current && onClick(), 0);
+      setTimeout(onClick, 0);
     };
     page.addEventListener("mousedown", onDown, true);
     page.addEventListener("mouseup", onUp, true);
@@ -63,8 +63,8 @@ export function useRecipientsRest(
     },
     onBlur: ({ currentTarget, relatedTarget }: FocusEvent<HTMLElement>) => {
       const { activeElement } = currentTarget.getRootNode() as Document | ShadowRoot;
-      if (currentTarget.contains(relatedTarget)) return;
-      if (relatedTarget === null && currentTarget.contains(activeElement)) return;
+      // With another window in front the page still names the box as the one with the focus.
+      if ([relatedTarget, activeElement].some((one) => currentTarget.contains(one))) return;
       if (isPressing.current) isLeaving.current = true;
       else take(true);
     },

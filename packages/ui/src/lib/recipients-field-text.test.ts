@@ -48,6 +48,11 @@ describe("parseRecipients", () => {
       ],
     ],
     [
+      "a sign of the brackets in the quotes of the one before",
+      '"a < b", "c, d" <c@x.de>',
+      [{ address: '"a < b"' }, { name: "c, d", address: "c@x.de" }],
+    ],
+    [
       "a bracket that nothing closes",
       "Ana <a@x.de; b@x.de",
       [{ address: "Ana <a@x.de" }, { address: "b@x.de" }],
