@@ -22,7 +22,7 @@ const options: PropDocs<UseGridClipboardOptions<unknown>> = {
   onAddRows: {
     type: "(count: number) => void | Promise<unknown>",
     description:
-      "Add so many empty rows at the end of yours. The block is pasted once they are there. Without it no rows can be added.",
+      "Add so many empty rows at the end of yours. The block is pasted once they are there. If they still aren't ten seconds after your promise has ended, the paste is given up. Without it no rows can be added.",
   },
   fill: {
     type: "boolean",
@@ -87,7 +87,10 @@ const preview: PropDocs<PastePreviewProps> = {
     type: '(how: "cut" | "add-rows") => void',
     description: "Goes on: with what fits, or with new rows for the rest.",
   },
-  onCancel: { type: "() => void", description: "Called when somebody says no." },
+  onCancel: {
+    type: "() => void",
+    description: "Called when somebody says no, also while rows are being added.",
+  },
   canAddRows: { type: "boolean", default: "false", description: "Whether rows can be added." },
   busy: { type: "boolean", default: "false", description: "The rows are being added." },
   error: { type: "ReactNode", description: "What went wrong, in a sentence." },
@@ -144,7 +147,7 @@ export default {
     {
       id: "where",
       title: "Where a block goes",
-      text: "It begins at the first marked cell. One cell fills all that is marked, and a block is repeated when what is marked is a multiple of it. Rows and columns that are hidden are never touched. Cells that can't be changed stay and are counted: Pasted 24 cells, 2 skipped. Show that with `onMessage`, or only screen readers hear it. One paste is one list in `onCellsChange`, and one step for `useGridHistory`.",
+      text: "It begins at the first marked cell. One cell fills all that is marked, and a block is repeated when what is marked is a multiple of it. Rows and columns that are hidden are never touched. Cells that can't be changed stay and are counted, and so are values with a mistake: Pasted 24 cells, 2 skipped, 1 marked as wrong. Show that with `onMessage`, or only screen readers hear it. One paste is one list in `onCellsChange`, and one step for `useGridHistory`.",
     },
     {
       id: "runs",

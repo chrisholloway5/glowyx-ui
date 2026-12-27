@@ -152,12 +152,12 @@ export default {
     {
       id: "editors",
       title: "The editors",
-      text: 'Give `gridEditors` to the grid, and name one in each column\'s `edit`. `"text"` and `"number"` are always there. `"select"` takes its choices from the `options` in the column\'s `filter`. `"checkbox"` stands in the cell and is ticked with one press. `"date"` holds "2026-12-24" in your rows and reads what people type: "24/12", "24 Dec", "24122026". `"long-text"` has several lines. `"tags"` holds a list of texts. `"link"` shows an address to follow, and never one that would run a script. An app that needs only one of them can import that alone, such as `GridDateEditor`, and leave the others out of its bundle.',
+      text: 'Give `gridEditors` to the grid, and name one in each column\'s `edit`. `"text"` and `"number"` are always there. `"select"` takes its choices from the `options` in the column\'s `filter`. `"checkbox"` stands in the cell and is ticked with one press. `"date"` holds "2026-12-24" in your rows and reads what people type: "24/12", "24 Dec", "24122026". `"long-text"` has several lines. `"tags"` holds a list of texts. `"link"` shows an address to follow, and never one that would run a script. Emptied, a choice and a day are `null`, and tags an empty list. An app that needs only one of them can import that alone, such as `GridDateEditor`, and leave the others out of its bundle.',
     },
     {
       id: "own-editor",
       title: "An editor of your own",
-      text: "For one line of text, tell `GridFieldEditor` how a value is written and how it is read. For anything else, `useGridEditor` gives your field the keys that end an edit. `draw` says what the cell shows, `misread` what a wrong value should have been, and `write` and `parse` turn a value into a text and back, for copying and pasting.",
+      text: "For one line of text, tell `GridFieldEditor` how a value is written and how it is read. For anything else, `useGridEditor` gives your field the keys that end an edit, and `describedBy` is for its `aria-describedby`. `draw` says what the cell shows, `misread` what a wrong value should have been, and `write` and `parse` turn a value into a text and back, for copying and pasting.",
       code: 'function PercentEditor(props: GridEditorProps) {\n  return (\n    <GridFieldEditor\n      {...props}\n      inputMode="decimal"\n      write={(value) => String(Number(value) * 100)}\n      read={(text) => Number(text) / 100}\n    />\n  );\n}\nPercentEditor.draw = (value: unknown) => String(Number(value) * 100) + " %";',
     },
     {
@@ -168,7 +168,7 @@ export default {
     {
       id: "undo",
       title: "What undo covers",
-      text: "One deed is one step, also when it filled or emptied a thousand cells. It goes back to the cell it changed, wherever that has been sorted to. A cell that somebody else has changed since keeps their value, and what your promise refused is no step. Rows that were added or deleted aren't steps: before deleting, ask, or show a message with a button that brings them back.",
+      text: "One deed is one step, also when it filled or emptied a thousand cells. It goes back to the cell it changed, wherever that has been sorted to. A cell that somebody else has changed since keeps their value. What your server makes of a value, such as a rounded price, is no change of somebody else's when it is in `rows` as your promise ends. And what your promise refused is no step. Rows that were added or deleted aren't steps: before deleting, ask, or show a message with a button that brings them back.",
     },
   ],
   props: [
@@ -188,7 +188,8 @@ export default {
   keyboard: [
     {
       keys: "A letter",
-      action: "Begins a new value. In a cell with choices it picks the first that begins with it.",
+      action:
+        "Begins a new value. In a cell with choices it picks the first that begins with it, and more letters look for the whole word.",
     },
     {
       keys: "Enter or F2",

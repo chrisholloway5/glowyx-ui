@@ -101,7 +101,7 @@ const gridRows: PropDocs<DataGridOwnProps<unknown>> = {
   labels: {
     type: "Partial<DataGridLabels>",
     description:
-      "The words, for another language: sortBy, marked, fixed, emptied, misread, saving, refused, overwritten, sorted, unsorted, matching, empty, noMatches, clear, retry, loading, yes and no.",
+      "The words, for another language: sortBy, marked, fixed, gone, emptied, misread, saving, refused, overwritten, sorted, unsorted, matching, empty, noMatches, clear, retry, loading, yes and no.",
   },
   locale: {
     type: "Intl.LocalesArgument",
@@ -173,18 +173,18 @@ export default {
     {
       id: "changes",
       title: "Your rows are yours",
-      text: "The grid holds no copy of the data. `onCellsChange` gets one list for one deed: a typed value is a list of one, Delete over fifty cells a list of fifty. Give changed rows as new objects, as `applyGridChanges` does. A promise shows the new values at once, and gives the old ones back when it is refused, with the error's message at the cells. Set the rows before it ends.",
+      text: "The grid holds no copy of the data. `onCellsChange` gets one list for one deed: a typed value is a list of one, Delete over fifty cells a list of fifty. Give changed rows as new objects, as `applyGridChanges` does. A promise shows the new values at once, and gives the old ones back when it is refused, with the error's message at the cells. F2 there begins with what couldn't be saved, and Escape or the old value takes the message away. Set the rows before the promise ends. When somebody else has changed a cell meanwhile, the one who typed last wins, and what it said stands at the cell.",
       code: '<DataGrid\n  table={table}\n  label="Prices"\n  onCellsChange={async (changes) => {\n    await savePrices(changes);\n    setRows((last) => applyGridChanges(last, changes, getRowId));\n  }}\n/>',
     },
     {
       id: "order",
       title: "Rows stay where they are",
-      text: "In a sorted grid a row doesn't jump away when its value changes, and one that no longer meets the filter stays in sight. Both happen with the next sort, filter or search. A new row stands behind the one it follows in `rows`.",
+      text: "In a sorted grid a row doesn't jump away when its value changes, and one that no longer meets the filter stays in sight. Both happen with the next sort, filter or search. A new row stands behind the one it follows in `rows`. With `mode: \"server\"` the order is your server's, so leave it as it is after a change.",
     },
     {
       id: "speed",
       title: "Long and wide sheets",
-      text: "Only the rows in view are in the page, and from 30 columns on only the columns in view. A step with the arrow keys draws two cells. A cell without a `cell` function of yours is drawn again only when its value is another one, so leave it out where the value will do. Write the columns outside the component. The browser's own search finds only what is in view: give people `DataTableSearch`.",
+      text: "Only the rows in view are in the page, and from 30 columns on only the columns in view. A step with the arrow keys draws two cells. A cell without a `cell` function of yours is drawn again only when its value is another one, so leave it out where the value will do. Write the columns outside the component. The browser's own search and its printer find only what is in view: give people `DataTableSearch`, and a file from `toCsv` to print.",
     },
     {
       id: "parts",
@@ -262,6 +262,6 @@ export default {
     { keys: "Delete or Backspace", action: "Empties the marked cells." },
   ],
   accessibility:
-    "A real table with role=grid and one Tab stop. As rows and columns are missing from the page, aria-rowcount and aria-colcount say how many there are, and each row and cell says which one it is. The keys move the real focus, so a screen reader reads each cell with its headers; tell people to use the arrow keys in the grid, since a screen reader's own table keys only find what is in the page. Cells that can't be changed are aria-readonly, a value with a mistake is aria-invalid and described by the words that stand at it. How much is marked is said once it rests. The frame of a marked block, the corner of a cell with a remark and the frame of the active cell are lines, so forced colours show them. On a touch screen a tap goes to a cell, a second one writes, a drag scrolls, and round handles make the block larger.",
+    "A real table with role=grid and one Tab stop. As rows and columns are missing from the page, aria-rowcount and aria-colcount say how many there are, and each row and cell says which one it is. The keys move the real focus, so a screen reader reads each cell with its headers; tell people to use the arrow keys in the grid, since a screen reader's own table keys only find what is in the page. Cells that can't be changed are aria-readonly, a value with a mistake is aria-invalid and described by the words that stand at it, and so is its field. What is wrong with a new value, or wasn't saved, is said with the name of its cell, since people are in another one by then. How much is marked is said once it rests. The frame of a marked block, the corner of a cell with a remark and the frame of the active cell are lines, so forced colours show them. On a touch screen a tap goes to a cell, a second one writes, a drag scrolls, and round handles make the block larger.",
   motion: "The text of a cell that is being saved pulses, and stands still with reduced motion.",
 } as const satisfies Item;
