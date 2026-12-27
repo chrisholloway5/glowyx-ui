@@ -13,6 +13,8 @@ export const site = {
   email: "help@snecklow.example",
   /** Who sends the mails and the bills, with the address that the law asks for in many countries. */
   address: "Snecklow Ltd, 4 Latchford Row, Bristol BS1 9XX",
+  /** Your own VAT or tax number, such as "GB123456789". It stands on every bill, and the law often asks for it. */
+  taxNumber: "",
   /** Of the pictures that stand beside a shared link, and of the bar round the page on a phone. */
   colour: "#4338ca",
   /** How sums, days and times are written, and whose clock they go by. */

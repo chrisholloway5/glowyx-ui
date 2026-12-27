@@ -53,3 +53,10 @@
   --color-ink: oklch(0.24 0.02 60);
   --color-ink-soft: oklch(0.4 0.03 60);
 }
+
+/* A page with a sheet on it, such as a bill, prints the sheet alone. */
+@media print {
+  body:has([data-sheet]) :not(:has([data-sheet]), [data-sheet], [data-sheet] *) {
+    display: none;
+  }
+}

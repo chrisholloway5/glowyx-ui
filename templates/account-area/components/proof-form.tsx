@@ -1,7 +1,7 @@
 "use client";
 
-import { Button, Field, FieldError, FieldLabel, Form, Input, PasswordField } from "glowyx-ui";
-import { type ChangeEvent, type ReactNode, useState } from "react";
+import { Button, Field, FieldError, FieldLabel, Input, PasswordField } from "glowyx-ui";
+import { type ChangeEvent, type ReactNode, useEffect, useRef, useState } from "react";
 import { silent } from "@/lib/words";
 
 const names = { password: "Password", code: "Code from your app" } as const;
@@ -31,6 +31,11 @@ export function ProofForm({ email, ways, onCheck, children, actions }: ProofForm
   const [isBusy, setIsBusy] = useState(false);
   const other = ways.find((each) => each !== way);
 
+  const box = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (problem) box.current?.querySelector<HTMLInputElement>("input:not([hidden])")?.focus();
+  }, [problem]);
+
   const submit = async () => {
     const say = (text: string | undefined) => setProblem(text ? { way, text } : undefined);
     if (!value) {
@@ -46,10 +51,16 @@ export function ProofForm({ email, ways, onCheck, children, actions }: ProofForm
     name: way,
     value,
     autoFocus: true,
-    onChange: ({ target }: ChangeEvent<HTMLInputElement>) => setTyped({ way, value: target.value }),
+    onChange: ({ target }: ChangeEvent<HTMLInputElement>) => {
+      setTyped({ way, value: target.value });
+      setProblem(undefined);
+    },
   };
   return (
-    <Form
+    // A plain form: Form sends nothing as long as a field is marked, and after a silence the same word is right.
+    <form
+      ref={box}
+      noValidate
       onSubmit={(event) => {
         event.preventDefault();
         void submit();
@@ -78,6 +89,6 @@ export function ProofForm({ email, ways, onCheck, children, actions }: ProofForm
         </Button>
       )}
       {actions({ type: "submit", loading: isBusy })}
-    </Form>
+    </form>
   );
 }

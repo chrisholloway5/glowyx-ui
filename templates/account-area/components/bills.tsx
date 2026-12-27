@@ -108,12 +108,18 @@ function Sheet({ bill, billTo }: { bill: One; billTo: Of["billTo"] }) {
           <PrinterIcon /> Print or keep as a file
         </Button>
       </div>
-      <Invoice number={number} currency={currency} locale={site.locale} status={words[status]}>
+      <Invoice
+        data-sheet=""
+        number={number}
+        currency={currency}
+        locale={site.locale}
+        status={words[status]}
+      >
         <InvoiceHeader>
           <Brand />
         </InvoiceHeader>
         <InvoiceParties>
-          <InvoiceParty title="From">
+          <InvoiceParty title="From" taxId={site.taxNumber || undefined}>
             {site.address.split(", ").map((line) => (
               <div key={line}>{line}</div>
             ))}

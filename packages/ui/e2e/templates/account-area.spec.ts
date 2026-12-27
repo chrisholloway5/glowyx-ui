@@ -19,13 +19,14 @@ async function open(page: Page, path: string, state = "", options?: PieceOptions
   await wire(page);
 }
 
-/** A host sends "/keys" on to "/keys/", which the server of these tests doesn't. */
+/** A host knows "/keys" too, not only "/keys/", which the server of these tests doesn't. */
 async function wire(page: Page) {
   await page.route(/^https?:\/\/[^/]+(?:\/[^./?#]+)+(?:\?.*)?$/, async (route) => {
     const url = new URL(route.request().url());
     if (!route.request().isNavigationRequest()) return route.fallback();
     url.pathname += "/";
-    return route.fulfill({ status: 301, headers: { location: url.href } });
+    // No answer that sends the browser on: Playwright doesn't see where that leads.
+    return route.fallback({ url: url.href });
   });
 }
 
@@ -37,6 +38,7 @@ const isAt = (page: Page, path: string, rest = "") =>
   );
 const title = (page: Page) => page.locator("main h1");
 const button = (page: Page, name: string | RegExp) => page.getByRole("button", { name });
+const about = (page: Page) => page.locator("main").getByLabel(/about/i);
 
 async function signIn(page: Page, who: string, word = password) {
   await page.getByLabel("Email address").fill(`${who}@${at}`);
@@ -44,11 +46,12 @@ async function signIn(page: Page, who: string, word = password) {
   await button(page, "Sign in").click();
 }
 
-/** Opens the letterbox of the sample, whose first mail is open in it. */
+/** Opens the letterbox of the sample, and the newest mail in it. */
 async function post(page: Page): Promise<FrameLocator> {
   await button(page, /^Post/).click();
+  await page.getByRole("dialog").getByRole("listitem").getByRole("button").first().click();
   const letter = page.frameLocator("iframe");
-  await letter.locator("body").waitFor();
+  await expect(letter.locator("body")).toContainText(site.address);
   return letter;
 }
 
@@ -106,6 +109,7 @@ test.describe("getting in", () => {
     // Neither does the way back lead over it.
     for (let step = 0; step < 4; step += 1) {
       await page.goBack().catch(() => null);
+      if (page.url() === "about:blank") break;
       expect(page.url()).not.toContain(hidden);
       expect(await kept(page)).not.toContain(hidden);
     }
@@ -119,16 +123,21 @@ test.describe("getting in", () => {
     page,
   }) => {
     await open(page, "/settings/security", "out");
-    await isAt(page, "/sign-in", `?next=${encodeURIComponent(`${root}/settings/security/`)}`);
-    const alert = page.locator("main [role=alert]").filter({ hasText: /\w/ });
+    const next = `?next=${encodeURIComponent(`${root}/settings/security/`)}`;
+    await isAt(page, "/sign-in", next);
+    const field = page.getByLabel("Password", { exact: true });
     await signIn(page, "nobody", "wrong");
-    const unknown = await alert.first().innerText();
+    await expect(field).toHaveAccessibleDescription(/don’t match/);
+    const unknown = await page.locator("main").innerText();
     await signIn(page, "maren", "wrong");
-    await expect(alert.first()).toHaveText(unknown, { useInnerText: true });
+    await expect(button(page, "Sign in")).toBeEnabled();
+    await expect(field).toHaveAccessibleDescription(/don’t match/);
+    expect(await page.locator("main").innerText()).toBe(unknown);
     await signIn(page, "maren");
-    await isAt(page, "/sign-in/code");
+    await isAt(page, "/sign-in/code", next);
     const letter = await post(page);
     const [code = ""] = /\b\d{3}\s?\d{3}\b/.exec(await letter.locator("body").innerText()) ?? [];
+    expect(code).toMatch(/\d{3}/);
     await page.keyboard.press("Escape");
     // A reload in the middle of it asks for the same code.
     await page.reload();
@@ -152,12 +161,12 @@ test.describe("getting in", () => {
       .click();
     await isAt(page, "/new-password");
     const word = "three blue bicycles left";
-    await page.getByLabel("New password").fill(word);
+    await page.getByLabel("New password", { exact: true }).fill(word);
     // The page of another mail in the same window: only the end of the address changes.
     await page.evaluate(() => {
       window.location.hash = "e999.AAAAAAAAAAAAAAAAAAAAAAAAAA";
     });
-    await expect(page.getByLabel("New password")).toHaveCount(0);
+    await expect(page.getByLabel("New password", { exact: true })).toHaveCount(0);
     expect(page.url()).not.toContain("AAAA");
     await expect(page.getByRole("link", { name: /link|mail/i }).first()).toHaveAttribute(
       "href",
@@ -169,7 +178,7 @@ test.describe("getting in", () => {
     page,
   }) => {
     await open(page, "/invite", "out+invite:other");
-    await expect(page.locator("main")).toContainText("Nour");
+    await expect(page.locator("main")).toContainText("signed in as nour@");
     await expect(button(page, /^Join/)).toHaveCount(0);
   });
 
@@ -183,17 +192,16 @@ test.describe("getting in", () => {
 test.describe("while somebody is in", () => {
   test("a session that ends while somebody types keeps their words", async ({ page }) => {
     await open(page, "/settings/profile", "holder+short:4");
-    const about = page.getByLabel(/about/i);
-    await about.fill("I bind books, and mend the ones that");
+    await about(page).fill("I bind books, and mend the ones that");
     const again = page.getByRole("alertdialog", { name: /sign|end|out/i });
     await expect(button(page, "Sign in again")).toBeVisible();
-    await again.getByLabel("Password").fill("wrong");
+    await again.getByLabel("Password", { exact: true }).fill("wrong");
     await button(page, "Sign in again").click();
     await expect(again).toContainText("isn’t your password");
-    await again.getByLabel("Password").fill(password);
+    await again.getByLabel("Password", { exact: true }).fill(password);
     await button(page, "Sign in again").click();
     await expect(again).toHaveCount(0);
-    await expect(about).toHaveValue("I bind books, and mend the ones that");
+    await expect(about(page)).toHaveValue("I bind books, and mend the ones that");
     await isAt(page, "/settings/profile");
     expect(await kept(page)).not.toContain(password);
   });
@@ -203,7 +211,7 @@ test.describe("while somebody is in", () => {
     context,
   }) => {
     await open(page, "/settings/profile", "holder");
-    await page.getByLabel(/about/i).fill("Not lost");
+    await about(page).fill("Not lost");
     // Somebody ends the session from another device.
     const other = await context.newPage();
     await open(other, "/keys", "+holder");
@@ -216,11 +224,11 @@ test.describe("while somebody is in", () => {
     await other.close();
     await button(page, /^Save/).first().click();
     const again = page.getByRole("alertdialog");
-    await again.getByLabel("Password").fill(password);
+    await again.getByLabel("Password", { exact: true }).fill(password);
     await button(page, "Sign in again").click();
     await expect(again).toHaveCount(0);
     await page.reload();
-    await expect(page.getByLabel(/about/i)).toHaveValue("Not lost");
+    await expect(about(page)).toHaveValue("Not lost");
   });
 
   test("saves nothing for somebody who has signed in meanwhile in another tab", async ({
@@ -228,27 +236,29 @@ test.describe("while somebody is in", () => {
     context,
   }) => {
     await open(page, "/settings/profile", "holder");
-    await page.getByLabel(/about/i).fill("Written by Nour");
+    await about(page).fill("Written by Nour");
     const other = await context.newPage();
     await open(other, "/keys", "+guest");
     await expect(button(other, /Tobiah/)).toBeVisible();
     await button(page, /^Save/).first().click();
     await expect(page.getByRole("alertdialog")).toContainText("Somebody else has signed in");
     await button(page, "Back to the page").click();
-    await expect(page.getByLabel(/about/i)).toHaveValue("Written by Nour");
+    await expect(about(page)).toHaveValue("Written by Nour");
     await go(other, "/settings/profile");
-    await expect(other.getByLabel(/about/i)).toHaveValue("");
+    await expect(about(other)).toHaveValue("");
   });
 
   test("signing out empties the page, also behind the Back button", async ({ page }) => {
-    await open(page, "/keys", "owner");
+    await open(page, "/settings/profile", "owner");
+    await expect(page.locator("main").getByRole("textbox").first()).toHaveValue(/Odile/);
+    await go(page, "/keys");
     await expect(page.locator("main")).toContainText("Kiln room");
     await button(page, /Odile/).click();
     await page.getByRole("menuitem", { name: "Sign out" }).click();
     await isAt(page, "/sign-in");
     await page.goBack();
-    await expect(page).toHaveURL(/\/sign-in\//);
-    await expect(page.locator("main")).not.toContainText("Kiln room");
+    await isAt(page, "/sign-in", `?next=${encodeURIComponent(`${root}/settings/profile/`)}`);
+    await expect(page.locator("body")).not.toContainText("Odile Varnham");
   });
 
   test("asks who it is before the second step goes, and stops when nobody says it", async ({
@@ -261,7 +271,7 @@ test.describe("while somebody is in", () => {
     await page.keyboard.press("Escape");
     await expect(title(page)).toHaveText("You have a second step");
     await button(page, "Turn it off").click();
-    await asked.getByLabel("Password").fill(password);
+    await asked.getByLabel("Password", { exact: true }).fill(password);
     await asked.getByRole("button", { name: /go on|confirm|check/i }).click();
     await expect(title(page)).toHaveText("Your second step is off");
   });
@@ -365,8 +375,10 @@ test.describe("money", () => {
     await expect(page.locator("main")).toContainText("Quillet Yard Ltd");
     await expect(page.locator("main")).toContainText(site.address.split(", ")[1] ?? "");
     await page.emulateMedia({ media: "print" });
+    // Nothing else is on the sheet, on narrow paper or on wide paper.
     await expect(page.getByRole("navigation")).toHaveCount(0);
-    await expect(page.locator("header", { hasText: "Keys" })).toBeHidden();
+    await expect(page.getByRole("link")).toHaveCount(0);
+    await expect(title(page)).toBeHidden();
     const { pathname, search } = new URL(page.url());
     expect(pathname + search).toBe(`${root}/settings/billing/bills/?number=SNK-0031`);
     const sheets = (await page.pdf({ format: "A4" })).toString("latin1");
