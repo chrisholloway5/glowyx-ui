@@ -21,11 +21,11 @@ const rest = (page: Page) =>
 const top = (page: Page) =>
   box(page).evaluate((element) => {
     const from = element.getBoundingClientRect().top;
-    const row = [...element.querySelectorAll("[data-log-id]")].find(
+    const row = [...element.querySelectorAll("[data-slot=log-viewer-line]")].find(
       (one) => one.getBoundingClientRect().bottom > from + 2,
     );
     return {
-      id: row?.getAttribute("data-log-id"),
+      text: row?.querySelector("[data-slot=log-viewer-text]")?.textContent,
       at: Math.round((row?.getBoundingClientRect().top ?? 0) - from),
     };
   });
@@ -67,6 +67,14 @@ test("keeps the lines in view when older ones are dropped", everywhere, async ({
   await settled(page);
   await box(page).focus();
   for (let press = 0; press < 3; press += 1) await page.keyboard.press("PageUp");
+  // Some engines glide there, and the lines are compared only once they stand still.
+  await box(page).evaluate(async (element) => {
+    let last = -1;
+    for (let still = 0; still < 10; still = element.scrollTop === last ? still + 1 : 0) {
+      last = element.scrollTop;
+      await new Promise((done) => requestAnimationFrame(done));
+    }
+  });
   await settled(page);
   const before = await top(page);
   await page.getByRole("button", { name: "Drop and add" }).click();

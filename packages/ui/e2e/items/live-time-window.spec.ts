@@ -24,7 +24,8 @@ test("reads a typed length and gives the focus back", { tag: "@engines" }, async
   await trigger.click();
   await page.getByRole("textbox", { name: "Type a time" }).fill("last 90 min");
   await page.keyboard.press("Enter");
-  await expect(trigger).toHaveText("Last 1 hour, 30 minutes, live");
+  // Some engines put a comma between the two parts of a length, and some none.
+  await expect(trigger).toHaveText(/^Last 1 hour,? 30 minutes, live$/);
   await expect(trigger).toBeFocused();
 });
 

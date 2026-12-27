@@ -9,7 +9,10 @@ declare global {
 }
 
 const error = new Error("The order 123456789012 of ana@example.com couldn't be read");
-error.stack = `${error.name}: ${error.message}\n    at read (https://example.com/assets/a-very-long-folder-name-that-never-ends/orders.js:12:345)`;
+const at =
+  "at read (https://example.com/assets/a-very-long-folder-name-that-never-ends/orders.js:12:345)";
+// Long enough that the box with the report scrolls, and is a stop of the Tab key.
+error.stack = `${error.name}: ${error.message}\n${`    ${at}\n`.repeat(30)}`;
 
 createRoot(document.getElementById("root") as HTMLElement).render(
   <ErrorDetails
