@@ -5,7 +5,12 @@ import { renderToString } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { type UseDataTableOptions, useDataTable } from "../../hooks/use-data-table.js";
-import type { DataGridHandle, GridChange, GridFeature } from "../../lib/data-grid-store.js";
+import {
+  type DataGridHandle,
+  type GridChange,
+  type GridFeature,
+  isSameValue,
+} from "../../lib/data-grid-store.js";
 import type { DataColumn, DataTableState } from "../../lib/table-model.js";
 import { DataGrid, type DataGridProps } from "./data-grid.js";
 
@@ -1276,5 +1281,17 @@ describe("DataGrid's handle and features", () => {
     expect(cell(0, 1)).toHaveAccessibleDescription("Too dear. Seen.");
     expect(cell(0, 2)).toHaveAttribute("data-busy");
     expect(cell(0, 2)).toHaveAccessibleDescription("Too few. Low.");
+  });
+
+  it.each([
+    [["home"], ["home"], true],
+    [["home"], ["garden"], false],
+    [undefined, null, true],
+    [null, "", false],
+    [1, "1", false],
+    [["1"], "1", false],
+  ])("takes %j and %j for the same value: %s", (one, other, isSame) => {
+    expect(isSameValue(one, other)).toBe(isSame);
+    expect(isSameValue(other, one)).toBe(isSame);
   });
 });
