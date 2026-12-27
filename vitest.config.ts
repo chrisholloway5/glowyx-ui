@@ -76,8 +76,11 @@ export default defineConfig({
           root: "apps/docs",
           environment: "node",
           include: ["src/**/*.test.{ts,tsx}"],
-          // It does nothing in a test without a page.
-          setupFiles: ["../../packages/ui/test/jsdom-frames.ts"],
+          // They do nothing in a test without a page.
+          setupFiles: [
+            "../../packages/ui/test/jsdom-frames.ts",
+            "../../packages/ui/test/wait-longer.ts",
+          ],
           // Some of the site's files read lists that this writes.
           globalSetup: "../../scripts/docs/write-pages.ts",
         },
