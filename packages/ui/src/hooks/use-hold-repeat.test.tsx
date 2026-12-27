@@ -214,6 +214,34 @@ describe("useHoldRepeat", () => {
     expect(fireEvent.contextMenu(button)).toBe(true);
   });
 
+  it("ends for the menu of the right button, which swallows the letting go", () => {
+    const { button } = draw();
+    down(button, mouse);
+    wait(400);
+    expect(action).toHaveBeenCalledTimes(1);
+    expect(fireEvent.contextMenu(button)).toBe(true);
+    wait(5000);
+    expect(action).toHaveBeenCalledTimes(1);
+  });
+
+  it("ends when the pointer comes back without a button held, as after an alert", () => {
+    const { button } = draw();
+    down(button, mouse);
+    wait(400);
+    fireEvent.pointerMove(button, { ...mouse, button: -1 });
+    wait(120);
+    expect(action).toHaveBeenCalledTimes(2);
+    fireEvent.pointerMove(button, { ...mouse, button: -1, buttons: 0 });
+    wait(5000);
+    expect(action).toHaveBeenCalledTimes(2);
+    // Two buttons at once: the browser tells of the left one only with a move.
+    down(button, mouse);
+    wait(400);
+    fireEvent.pointerMove(button, { ...mouse, button: 0, buttons: 2 });
+    wait(5000);
+    expect(action).toHaveBeenCalledTimes(3);
+  });
+
   it("does nothing for a second finger", () => {
     const { button } = draw();
     down(button);

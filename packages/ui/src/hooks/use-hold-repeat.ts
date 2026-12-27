@@ -134,6 +134,8 @@ export function useHoldRepeat(
         if (event.pointerId !== pointerId) return;
         const box = element.getBoundingClientRect();
         const out =
+          // Let go where the page didn't hear of it, such as in an alert, or with another button held.
+          !(event.buttons & 1) ||
           event.clientX < box.left - ROOM ||
           event.clientX > box.right + ROOM ||
           event.clientY < box.top - ROOM ||
@@ -181,8 +183,10 @@ export function useHoldRepeat(
   );
 
   const onContextMenu = useCallback((event: ReactMouseEvent<HTMLElement>) => {
-    // A finger's menu is held back while a finger holds. The right button keeps its own.
+    // A finger's menu is held back while a finger holds. The right button keeps its own, and the page
+    // doesn't hear what is let go while that is open.
     if (isTouched.current) event.preventDefault();
+    else end.current?.();
   }, []);
 
   return { onPointerDown, onClick, onContextMenu, style: STYLE };
