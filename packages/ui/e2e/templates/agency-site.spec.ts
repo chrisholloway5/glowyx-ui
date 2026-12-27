@@ -300,7 +300,9 @@ test.describe("a talk", () => {
     await page.getByLabel("Name").fill("Robin");
     await page.getByLabel("Email address").fill("robin@example.com");
     await button(page, "Book this time").click();
-    await expect(page.getByRole("heading", { name: "This would be booked now" })).toBeFocused();
+    const booked = page.getByRole("heading", { name: "This would be booked now" });
+    await expect(booked).toBeFocused();
+    await expect(booked).toBeInViewport({ ratio: 1 });
     await expect(page.locator("main")).toContainText("no email goes to robin@example.com");
     await page.reload();
     await expect(slots(page).first()).toBeVisible();
@@ -494,6 +496,34 @@ test("nobody on a step covers a word, and the edge of the page cuts nobody", asy
           width,
         );
       expect(cut, `${show} at ${width}`).toBe(0);
+    }
+  }
+});
+
+test("read from right to left, no words run over the edge of the page", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const width of [320, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const show of ["/", "/services/", "/work/beach/", "/people/", "/jobs/site-lead/"]) {
+      await openTemplate(page, { id, show });
+      await page.evaluate(() => {
+        document.documentElement.dir = "rtl";
+      });
+      const cut = await page.evaluate((right) => {
+        const words = "main :is(h1, h2, h3, p, a, dd, dt, li, button), footer :is(h2, p, a)";
+        return [...document.querySelectorAll(words)]
+          .filter((each) => !each.closest("[aria-hidden=true], .sr-only, [data-slot^=marquee]"))
+          .filter((each) => each.checkVisibility())
+          .flatMap((each) => {
+            const range = document.createRange();
+            range.selectNodeContents(each);
+            const isCut = [...range.getClientRects()].some(
+              (box) => box.width > 1 && (box.left < -1 || box.right > right + 1),
+            );
+            return isCut ? [each.textContent?.trim().slice(0, 40)] : [];
+          });
+      }, width);
+      expect(cut, `${show} at ${width}`).toEqual([]);
     }
   }
 });
