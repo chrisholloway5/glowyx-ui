@@ -20,7 +20,8 @@ import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
-import { epochOf, type InstantLike, type TimeZoneId } from "../../lib/time-zone.js";
+import { isPlainDate } from "../../lib/date-utils.js";
+import { dayBounds, epochOf, type InstantLike, type TimeZoneId } from "../../lib/time-zone.js";
 import { Button } from "./button.js";
 import { IconButton } from "./icon-button.js";
 import { LoadMore, type LoadMoreLabels } from "./load-more.js";
@@ -43,7 +44,7 @@ export interface FieldHistoryEntry {
   value: ReactNode;
   /** Who set it. */
   by?: string | undefined;
-  /** When it was set. */
+  /** When it was set: a moment, or a day such as "2026-05-03". */
   at: InstantLike;
   /** Why. */
   reason?: string | undefined;
@@ -157,16 +158,14 @@ const empty = (key: Loaded["key"]): Loaded => ({
 const isEmpty = (value: ReactNode) =>
   value === null || value === undefined || value === "" || value === false;
 
-/** What can't be read is older than everything, and has no date. */
-const moment = (at: InstantLike): number | undefined => {
+/** A plain day is its first moment. What can't be read is older than everything, and has no date. */
+const moment = (at: InstantLike, zone: TimeZoneId): number | undefined => {
   try {
-    return epochOf(at);
+    return epochOf(isPlainDate(at) ? dayBounds(at, zone).start : at);
   } catch {
     return undefined;
   }
 };
-const timeOf = (at: InstantLike) => moment(at) ?? Number.NEGATIVE_INFINITY;
-
 interface Refusal {
   id: string;
   message: string;
@@ -304,7 +303,10 @@ export const FieldHistory = forwardRef<HTMLElement, FieldHistoryProps>(function 
   );
 
   const all = load ? loaded.entries : entries;
-  const sorted = useMemo(() => [...(all ?? [])].sort((a, b) => timeOf(b.at) - timeOf(a.at)), [all]);
+  const sorted = useMemo(() => {
+    const timeOf = ({ at }: FieldHistoryEntry) => moment(at, timeZone) ?? Number.NEGATIVE_INFINITY;
+    return [...(all ?? [])].sort((a, b) => timeOf(b) - timeOf(a));
+  }, [all, timeZone]);
   const numbers = useMemo(() => new Intl.NumberFormat(locale), [locale]);
   const textOf = (value: ReactNode) =>
     isEmpty(value)
@@ -315,7 +317,7 @@ export const FieldHistory = forwardRef<HTMLElement, FieldHistoryProps>(function 
           ? value
           : undefined;
   const dateOf = (at: InstantLike) => {
-    const time = moment(at);
+    const time = moment(at, timeZone);
     if (time === undefined) return "";
     const year = (of: number) =>
       new Intl.DateTimeFormat("en-US", { year: "numeric", timeZone }).format(of);

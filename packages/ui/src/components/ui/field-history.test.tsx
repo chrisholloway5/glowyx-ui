@@ -483,3 +483,26 @@ describe("FieldHistory", () => {
     await expectNoA11yViolations(within(screen.getByRole("dialog")).getByRole("list"));
   });
 });
+
+describe("FieldHistory, with days", () => {
+  it("puts plain days in their order, in the zone it writes in", async () => {
+    render(
+      <FieldHistory
+        {...settings}
+        timeZone="America/Los_Angeles"
+        onRestore={() => {}}
+        entries={[
+          { id: "a", value: "first", at: "2026-04-03" },
+          { id: "b", value: "now", at: "2026-05-05" },
+          // The evening before in Los Angeles.
+          { id: "c", value: "between", at: "2026-05-05T06:00:00Z" },
+        ]}
+      />,
+    );
+    await open();
+    expect(values()).toEqual(["now", "between", "first"]);
+    expect(back("Bring back first from April 3")).toBeInTheDocument();
+    expect(back("Bring back between from May 4")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Bring back now/ })).toBeNull();
+  });
+});
