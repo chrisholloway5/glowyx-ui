@@ -67,7 +67,8 @@ No password, code or link is kept in the browser. What stands after the `#` in t
 ## What it can't do yet
 
 - Passkeys, codes by text message, and signing in with another provider. The sections have places for them: `settings-security`, `two-step-challenge`, `sign-in-card`.
-- Notes in the browser. The page for notifications leaves them out while `hasBrowser` is `false`.
+- Telling people what they have ticked. The page for notifications keeps each choice, and only the sixteen mails are ever sent. Before your server sends anything else, it has to look at what `choices` holds.
+- Notes in the browser or on a phone. The page for notifications leaves the first out while `hasBrowser` is `false`, and another way is one more line in `ways`, in the same file.
 - One person belongs to one place. A list to change between several is yours to add.
 
 ## Before it goes live

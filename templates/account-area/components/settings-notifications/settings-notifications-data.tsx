@@ -5,7 +5,7 @@ import type {
   TimeRange,
   Weekday,
 } from "glowyx-ui";
-import { BellIcon, MailIcon, SmartphoneIcon } from "lucide-react";
+import { BellIcon, MailIcon } from "lucide-react";
 import { inside, site } from "@/content/site";
 
 /** When it is quiet, and when the daily summary goes out. The times stay while a switch is off. */
@@ -34,13 +34,13 @@ export interface Notifications {
 /** What is on for somebody who has never chosen. */
 export const notifications: Notifications = {
   on: {
-    waits: { app: true, mail: true, phone: true },
+    waits: { app: true, mail: true },
     back: { app: true },
     late: { app: true, mail: true },
-    lost: { app: true, mail: true, phone: true },
+    lost: { app: true, mail: true },
     joined: { app: true },
     asks: { app: true, mail: true },
-    "sign-in": { app: true, mail: true, phone: true },
+    "sign-in": { app: true, mail: true },
     bill: { mail: true },
     features: { app: true },
   },
@@ -59,7 +59,6 @@ export const notifications: Notifications = {
 export const ways: readonly PreferenceMatrixColumn[] = [
   { id: "app", label: "In the app", icon: <BellIcon aria-hidden="true" /> },
   { id: "mail", label: "Mail", icon: <MailIcon aria-hidden="true" /> },
-  { id: "phone", label: "Phone", icon: <SmartphoneIcon aria-hidden="true" /> },
 ];
 
 /**
@@ -94,14 +93,14 @@ export const groups: readonly PreferenceMatrixGroup[] = [
         id: "bill",
         label: "A bill, or a payment that failed",
         description: "For owners and bookkeeping",
-        without: ["app", "phone"],
+        without: ["app"],
       },
     ],
   },
   {
     id: "news",
     label: `News from ${site.name}`,
-    rows: [{ id: "features", label: "What is new", without: ["phone"] }],
+    rows: [{ id: "features", label: "What is new" }],
   },
 ];
 
@@ -179,7 +178,7 @@ export const labels = {
   times: "Quiet hours and summary",
   timesText: "What comes in quiet hours waits in the app, without a sound.",
   quiet: "Quiet hours",
-  quietText: "No mail, and nothing on your phone.",
+  quietText: "No mail in that time.",
   quietTimes: "Every day",
   quietFrom: "From",
   quietTo: "To",
