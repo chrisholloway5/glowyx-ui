@@ -100,8 +100,10 @@ export const ErrorBudget = forwardRef<HTMLElement, ErrorBudgetProps>(function Er
   const budget = errorBudget(options);
   const { start, end, until, within } = budgetPoints(options);
 
-  // Half a request is worth a word only where there are few.
-  const digits = { maximumFractionDigits: unit === "requests" && budget.allowed >= 10 ? 0 : 1 };
+  // 99.99 % of a month is 4.32 minutes. Half a request is worth a word only where there are few.
+  const digits = {
+    maximumFractionDigits: budget.allowed < 10 ? 2 : unit === "requests" ? 0 : 1,
+  };
   const count = new Intl.NumberFormat(locale, digits);
   const minutes = new Intl.NumberFormat(locale, { style: "unit", unit: "minute", ...digits });
   const hours = new Intl.NumberFormat(locale, { style: "unit", unit: "hour" });

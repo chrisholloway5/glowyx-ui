@@ -52,7 +52,7 @@ export interface UptimeBarOwnProps extends Omit<ChartFigureProps, "animate"> {
   startLabels?: { sm: string; md: string; lg: string } | undefined;
   /** Default "Today". */
   endLabel?: string | undefined;
-  /** A share that you worked out, such as "99.98 % uptime". Default none. */
+  /** A share that you worked out, such as "99.98% in 90 days". Default none. */
   uptimeText?: string | undefined;
   /** How strong the colours are. Default "soft". */
   variant?: "soft" | "solid" | undefined;

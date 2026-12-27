@@ -169,6 +169,11 @@ describe("ErrorBudget", () => {
     expect(sentence()).toBe("too early to tell how fast it goes");
   });
 
+  it("writes a small budget with the digits that it has", () => {
+    render(chart({ target: 0.9999, points: whole(11, 1.44) }));
+    expect(sentence()).toMatch(/^33% used: 1\.44 of 4\.32 min/);
+  });
+
   it("tells a window that is over from one that will last", () => {
     const { rerender } = render(chart({ points: whole(11, 1) }));
     expect(sentence()).toContain("lasts the window at the pace so far");
