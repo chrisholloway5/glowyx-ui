@@ -304,7 +304,7 @@ function Chapter({
     <div className="min-w-0">
       <SectionItemTitle
         id={id}
-        className="scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+2rem)] text-2xl/8 tracking-tight @5xl:text-3xl/9 print:break-after-avoid print:text-lg"
+        className="scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+2rem)] text-2xl/8 tracking-tight @5xl:text-3xl/9 print:break-after-avoid print:text-lg"
       >
         {title}
       </SectionItemTitle>

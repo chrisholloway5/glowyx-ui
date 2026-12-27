@@ -70,9 +70,15 @@ export function FoodMenuDish({
           </p>
         )}
         <p className="m-0 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
-          <span className="font-medium tabular-nums">{price}</span>
+          <span className="font-medium tabular-nums" suppressHydrationWarning>
+            {price}
+          </span>
           {suits && <Badge variant="outline">{suits}</Badge>}
-          {closed && <Badge variant="secondary">{closed}</Badge>}
+          {closed && (
+            <Badge variant="secondary" suppressHydrationWarning>
+              {closed}
+            </Badge>
+          )}
         </p>
         <p className="m-0 text-muted-foreground text-xs/5">
           {dish.contains ? inside && labels.contains(inside) : labels.notStated}
@@ -103,6 +109,7 @@ export function FoodMenuDish({
                 dish.picture && "absolute -end-2 -bottom-2",
               )}
               aria-label={name}
+              suppressHydrationWarning
               aria-haspopup={dish.groups?.length ? "dialog" : undefined}
               onClick={onAdd}
             >

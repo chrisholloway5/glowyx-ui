@@ -154,8 +154,8 @@ export const DayHeading = forwardRef<HTMLElement, DayHeadingProps>(function DayH
         "sticky z-10",
         top,
         // What takes the focus on the way up stops below the heading and not under it.
-        "[&~:is(a,button,input,select,textarea,[tabindex])]:scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))_+_3rem)]",
-        "[&~*_:is(a,button,input,select,textarea,[tabindex])]:scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))_+_3rem)]",
+        "[&~:is(a,button,input,select,textarea,[tabindex])]:scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))_+_3rem)]",
+        "[&~*_:is(a,button,input,select,textarea,[tabindex])]:scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))_+_3rem)]",
         // What passes under it must not show between the words. On another surface pass its colour.
         isPill
           ? "pointer-events-none py-2 [&_:is(a,button)]:pointer-events-auto"

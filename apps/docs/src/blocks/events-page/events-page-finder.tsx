@@ -348,7 +348,7 @@ export function EventsPageFinder({
           )}
           <div
             ref={list}
-            className="scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1rem)]"
+            className="scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+1rem)]"
           >
             {isEmpty ? (
               <EmptyState variant="dashed" live={isAsked}>

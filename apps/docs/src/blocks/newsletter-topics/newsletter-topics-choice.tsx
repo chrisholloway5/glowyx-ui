@@ -106,7 +106,7 @@ export function NewsletterTopicsChoice({
           aria-describedby={isMissing ? `${own}-missing` : undefined}
           className="flex flex-col gap-0 [--glowyx-choice-card-radius:0px]"
         >
-          <FieldsetLegend className="mb-3 scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1rem)] text-base">
+          <FieldsetLegend className="mb-3 scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+1rem)] text-base">
             {labels.legend}
           </FieldsetLegend>
           {isMissing && (

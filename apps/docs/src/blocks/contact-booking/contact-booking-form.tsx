@@ -464,7 +464,7 @@ export function ContactBookingForm({
               size="lg"
               data-chosen=""
               tabIndex={-1}
-              className="scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+5rem)] rounded-sm outline-none focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-ring focus-visible:outline-offset-4"
+              className="scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+5rem)] rounded-sm outline-none focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-ring focus-visible:outline-offset-4"
             >
               {write(time, whole)}
             </SectionItemTitle>

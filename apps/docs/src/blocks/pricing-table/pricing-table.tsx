@@ -309,7 +309,7 @@ export function PricingTable({
                                   variant="ghost"
                                   size="xs"
                                   // Going back with the keyboard, it stops below the heads and not under them.
-                                  className="scroll-mt-[calc(var(--glowyx-inset-top,0px)+10rem)] text-muted-foreground noscript:hidden @max-3xl:hidden"
+                                  className="scroll-mt-[calc(max(0px,var(--glowyx-inset-top,0px)-var(--glowyx-kept-top,0px))+10rem)] text-muted-foreground noscript:hidden @max-3xl:hidden"
                                 />
                               }
                             >

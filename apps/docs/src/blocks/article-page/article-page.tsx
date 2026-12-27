@@ -259,7 +259,7 @@ export function ArticlePage({
               {corrections.length > 0 && (
                 <div
                   id={`${id}-corrections`}
-                  className="mt-10 scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1rem)] rounded-lg bg-muted px-5 py-4 print:border print:border-border"
+                  className="mt-10 scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+1rem)] rounded-lg bg-muted px-5 py-4 print:border print:border-border"
                 >
                   <SectionItemTitle className="text-base/6">{labels.corrections}</SectionItemTitle>
                   <ul className="m-0 mt-1 grid list-none gap-3 p-0">

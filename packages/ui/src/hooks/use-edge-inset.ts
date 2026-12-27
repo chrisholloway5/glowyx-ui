@@ -60,10 +60,14 @@ function write(root: HTMLElement, edge: Edge, side: Side) {
   root.style.setProperty(padding, side.padding);
   if (side.bars.length === 0) {
     root.style.removeProperty(inset);
+    root.style.removeProperty(`--glowyx-kept-${edge}`);
     return;
   }
   const own = getComputedStyle(root).getPropertyValue(padding);
   root.style.setProperty(inset, `${sum}px`);
+  // The browser adds a heading's scroll margin to the padding below. So whatever keeps clear of the bars by
+  // its margin takes this off again, or a jump would end the height of the bars too low.
+  root.style.setProperty(`--glowyx-kept-${edge}`, `${sum}px`);
   // Keeps what gets focus, or is jumped to, from hiding behind a bar.
   root.style.setProperty(
     padding,

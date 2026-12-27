@@ -185,3 +185,23 @@ test("the same in a box that scrolls by itself", { tag: "@engines" }, async ({
     expect(await at(), name).toBe(500);
   }
 });
+
+for (const scene of ["Jumps", "ShellJumps", "OwnBar"]) {
+  test(`a jump ends right below the bar, and not a bar's height further down, ${scene}`, {
+    tag: "@engines",
+  }, async ({ page }) => {
+    await open(page, scene);
+    for (const [id, name] of [
+      ["prices", "Prices"],
+      ["hours", "Hours"],
+    ] as const) {
+      await page.evaluate((to) => {
+        location.hash = to;
+      }, id);
+      const heading = page.getByRole("heading", { name });
+      const gap = async () => (await box(heading)).y - (await box(region(page, "Head"))).bottom;
+      await expect.poll(gap, name).toBeLessThan(40);
+      expect(await gap(), name).toBeGreaterThanOrEqual(8);
+    }
+  });
+}

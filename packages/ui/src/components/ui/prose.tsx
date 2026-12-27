@@ -39,7 +39,7 @@ const rules = [
   "[:is(h1,h2,h3,h4,h5,h6):not(br):where(&_:not([data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:font-[number:var(--glowyx-heading-weight,600)]",
   "[:is(h1,h2,h3,h4,h5,h6):not(br):where(&_:not([data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:leading-[1.3]",
   "[:is(h1,h2,h3,h4,h5,h6):not(br):where(&_:not([data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:text-balance",
-  "[:is(h1,h2,h3,h4,h5,h6):not(br):where(&_:not([data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1rem)]",
+  "[:is(h1,h2,h3,h4,h5,h6):not(br):where(&_:not([data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+1rem)]",
   "[:is(h1,h2,h3,h4,h5,h6):not(br):where(&_:not([data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:[break-after:avoid]",
   "[h1:not(br):where(&_:not([data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:text-[1.75em]",
   "[h2:not(br):where(&_:not([data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:text-[1.35em]",

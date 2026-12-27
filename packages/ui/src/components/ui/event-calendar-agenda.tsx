@@ -333,7 +333,7 @@ function Row({ agenda, row, date }: { agenda: Agenda; row: AgendaRow; date: Plai
         "cursor-(--glowyx-cursor-action,pointer) after:absolute after:inset-0 after:rounded-md focus-visible:after:inset-ring-(length:--glowyx-ring-width,3px) focus-visible:after:inset-ring-ring forced-colors:focus-visible:after:outline-[3px] forced-colors:focus-visible:after:-outline-offset-3 forced-colors:focus-visible:after:outline-[Highlight]",
       // Below the heading that stays at the top, and not under it.
       isPressable &&
-        "scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))_+_5rem)]",
+        "scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))_+_5rem)]",
     ),
     {
       ...(isLink

@@ -79,7 +79,7 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(function Hero(
     "hero",
     // Clip, not hidden: a hidden overflow would hold what is sticky inside.
     // And all text in it takes this over: a word that is longer than its line breaks.
-    `group/hero wrap-break-word @container relative isolate flex w-full scroll-mt-[var(--glowyx-inset-top,0px)] flex-col overflow-clip ${
+    `group/hero wrap-break-word @container relative isolate flex w-full scroll-mt-[max(0px,var(--glowyx-inset-top,0px)-var(--glowyx-kept-top,0px))] flex-col overflow-clip ${
       height === "screen" ? "min-h-[calc(100svh-var(--glowyx-inset-top,0px))]" : ""
     } ${tones[tone]}`,
     {

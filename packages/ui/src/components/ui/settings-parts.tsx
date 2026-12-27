@@ -181,7 +181,7 @@ function useSection(
       // The panel is the container: whether its header stands beside the rest goes by its own width.
       // A container has none from its content: without this one it is 0 wide where a parent shrinks to fit.
       "group/settings-panel @container/settings-panel w-full min-w-0 text-foreground [contain-intrinsic-inline-size:min(18rem,80vw)]",
-      "scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1.5rem)]",
+      "scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+1.5rem)]",
       holdHiddenInputs,
       frames[layout].both,
       frames[layout][tone],

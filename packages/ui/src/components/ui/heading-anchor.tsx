@@ -178,7 +178,7 @@ export const AnchorHeading = forwardRef<HTMLElement, AnchorHeadingProps>(functio
       {...props}
       id={anchor}
       // In the line with the sign, which so stands behind the last word.
-      className="inline scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1rem)]"
+      className="inline scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+1rem)]"
     />
   );
   if (!isDrawn) return heading;

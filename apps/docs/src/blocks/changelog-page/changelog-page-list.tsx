@@ -79,7 +79,7 @@ const Entry = memo(function Entry({
       id={id}
       tabIndex={-1}
       className={cn(
-        "group/release relative scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+2rem)] rounded-sm pb-14 last:pb-0 focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-ring focus-visible:outline-offset-8 @5xl:grid @5xl:grid-cols-12 @5xl:gap-x-8 @5xl:pb-20",
+        "group/release relative scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+2rem)] rounded-sm pb-14 last:pb-0 focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-ring focus-visible:outline-offset-8 @5xl:grid @5xl:grid-cols-12 @5xl:gap-x-8 @5xl:pb-20",
         // In the page for a link and for a search engine, and out of sight until somebody asks for it. Without
         // scripts nobody can ask, so it is in sight.
         folded && "not-target:hidden noscript:block! noscript:@5xl:grid!",
