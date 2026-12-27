@@ -831,7 +831,7 @@ for (const [width, scale] of [
 test("the tails of a title are seen on the ground below it too", async ({ page }) => {
   for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 800 });
-    await openTemplate(page, { id, show: "/work/" }, { mode: "light" });
+    await openTemplate(page, { id, show: "/work/" });
     // "what we got wrong": two of its letters reach into the ink.
     const words = page.locator(".stair-line > span").last();
     const { x, y, w, tail } = await words.evaluate((each) => {
