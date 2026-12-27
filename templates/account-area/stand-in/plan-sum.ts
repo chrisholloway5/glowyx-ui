@@ -21,6 +21,8 @@ export interface Missing {
   nextTry: string | null;
   /** The last day on which everything goes on without it. */
   until: string;
+  /** Once the plan has stopped over it: how it was, so that it comes back as nothing else. */
+  stopped?: Pick<KeptPlan, "plan" | "period" | "seats" | "status" | "coming">;
 }
 
 export interface KeptPlan extends PlanChoice {

@@ -105,6 +105,8 @@ function tryAgain(data: Database, place: Place): void {
     tellOfMissing(data, place);
   }
   if (missing.until < today && !isFree(place.plan)) {
+    const { plan, period, seats, status, coming } = place.plan;
+    missing.stopped = { plan, period, seats, status, coming };
     place.plan = { ...place.plan, plan: "cottage", status: "free", coming: null };
   }
 }
@@ -165,11 +167,14 @@ function billIsPaid(place: Place): void {
   if (!missing) return;
   const bill = place.bills.find(({ number }) => number === missing.bill);
   if (bill) Object.assign(bill, { status: "paid", wasMissing: missing });
-  const comesBack = plan.status === "free" && plan.to > dayOf(Date.now());
+  // One that was ended before it stopped still ends, or it would be paid for once more.
+  const before = plan.to > dayOf(Date.now()) ? missing.stopped : undefined;
+  const status = before?.status ?? plan.status;
   place.plan = {
     ...plan,
-    ...(comesBack && { plan: missing.plan }),
-    status: plan.status === "failed" || comesBack ? "active" : plan.status,
+    ...before,
+    seats: Math.max(before?.seats ?? plan.seats, place.members.length),
+    status: status === "failed" ? "active" : status,
     missing: null,
   };
 }

@@ -955,6 +955,32 @@ export function serverTests(): void {
       expect((await openBill(late)).bill?.status).toBe("paid");
     });
 
+    test("a plan that has stopped comes back as it was, and not as one that goes on for ever", async () => {
+      setClock(noon);
+      const ended = await as("owner+proven+failed");
+      await ended.get("endPlan");
+      setClock("2027-02-05T12:00:00Z");
+      expect((await openBill(ended)).bill?.status).toBe("stopped");
+      await ended.get("payBill", await orderOf(ended));
+      expect((await ended.get<Billing>("billing")).bills?.subscription).toMatchObject({
+        status: "ending",
+        next: null,
+      });
+
+      // Somebody has chosen fewer people from the next payment on.
+      setClock(noon);
+      const odile = await as("owner+proven+failed");
+      const fewer = { ...ten, seats: 9 };
+      await odile.get("changePlan", { ...fewer, dueNow: "0.00", key: "one" });
+      setClock("2027-02-05T12:00:00Z");
+      await odile.get("payBill", await orderOf(odile));
+      expect((await odile.get<Billing>("billing")).bills).toMatchObject({
+        choice: ten,
+        coming: { ...fewer, date: "2027-02-19" },
+        subscription: { status: "active", next: { amount: "27.00" } },
+      });
+    });
+
     test("what is left over from a payment is taken off the next bills", async () => {
       setClock(noon);
       const odile = await as("owner+proven");
