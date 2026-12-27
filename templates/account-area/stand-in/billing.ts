@@ -124,15 +124,23 @@ export function tellOfMissing(data: Database, place: Place): void {
   }
 }
 
+const hasRunOut = ({ payment }: Place) =>
+  payment?.kind === "card" && payment.expires < dayOf(Date.now()).slice(0, 7);
+
+/** What the bank says to a payment, whatever it is for. Nobody asks it when a bill is paid by transfer. */
+function bankSays({ pretending: { card } }: Database, place: Place): Payment["state"] {
+  if (place.payment?.kind !== "card") return "paid";
+  if (card === "refused" || hasRunOut(place)) return "refused";
+  return card === "late" ? "open" : "paid";
+}
+
 /**
  * One payment for the bill that is missing, with the card that is there. Ask for it only while none is under way:
  * another one may contain the same bill.
  */
 function payMissing(data: Database, place: Place, missing: Missing, by: string): Payment["state"] {
   const today = dayOf(Date.now());
-  const { card } = data.pretending;
-  const isOld = place.payment?.kind === "card" && place.payment.expires < today.slice(0, 7);
-  const state = card === "refused" || isOld ? "refused" : card === "late" ? "open" : "paid";
+  const state = bankSays(data, place);
   const key = numberFor(data, "p");
   const settlesAt = state === "open" ? Date.now() + LATE : 0;
   place.payments = [
@@ -141,7 +149,7 @@ function payMissing(data: Database, place: Place, missing: Missing, by: string):
   ];
   if (state === "paid") billIsPaid(place);
   if (state === "refused") {
-    missing.reason = isOld ? "expired" : "declined";
+    missing.reason = hasRunOut(place) ? "expired" : "declined";
     if (missing.tries.at(-1) !== today) missing.tries.push(today);
   }
   return state;
@@ -365,13 +373,13 @@ export const billingService = served<BillingService>({
       if (!place.payment) {
         throw new Refused({ message: "There is no card yet. Add one under Plan and bills first." });
       }
-      const { card } = data.pretending;
-      if (card === "refused") {
-        place.payments.push({ ...payment, state: "refused" });
+      const state = bankSays(data, place);
+      if (state === "refused") {
+        place.payments.push({ ...payment, state });
         throw new Refused({ message: refusal });
       }
-      if (card === "late") {
-        place.payments.push({ ...payment, state: "open", settlesAt: Date.now() + LATE });
+      if (state === "open") {
+        place.payments.push({ ...payment, state, settlesAt: Date.now() + LATE });
         throw new Refused({ underWay: true });
       }
     }

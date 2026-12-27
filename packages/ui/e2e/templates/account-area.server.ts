@@ -854,6 +854,13 @@ export function serverTests(): void {
         card: { brand: "Visa", expires: "2026-12" },
       });
       expect((await odile.refused("payBill", await orderOf(odile))).message).toContain("refused");
+      // Neither is it for another plan, which would pay the bill along with it.
+      await odile.pretend("proven");
+      const wanted = { ...ten, seats: 12 };
+      const { dueNow } = await odile.get<Quote>("quotePlan", wanted);
+      const change = { ...wanted, dueNow, key: "one" };
+      expect((await odile.refused("changePlan", change)).message).toContain("refused");
+      expect((await openBill(odile)).bill?.status).toBe("open");
       await odile.giveCard("1881");
       expect((await openBill(odile)).bill?.status).toBe("paid");
     });
