@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { type Locator, type Page, test } from "@playwright/test";
 import { build, type Rolldown } from "vite";
+import { checkReact, reactAlias } from "./react.ts";
 
 const here = import.meta.dirname;
 
@@ -13,6 +14,7 @@ async function bundle(name: string): Promise<string> {
     root: join(here, "fixture"),
     define: { "process.env.NODE_ENV": JSON.stringify("production") },
     oxc: { jsx: { runtime: "automatic" } },
+    resolve: { alias: reactAlias },
     build: {
       write: false,
       minify: false,
@@ -20,7 +22,9 @@ async function bundle(name: string): Promise<string> {
     },
   });
   const [output] = (Array.isArray(result) ? result : [result]) as Rolldown.RolldownOutput[];
-  return output?.output[0].code ?? "";
+  const script = output?.output[0].code ?? "";
+  checkReact(script);
+  return script;
 }
 
 /**

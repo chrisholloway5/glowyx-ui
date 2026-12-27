@@ -2,7 +2,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import tailwindcss from "@tailwindcss/postcss";
-import { build, type InlineConfig, type Plugin } from "vite";
+import { type Alias, build, type InlineConfig, type Plugin } from "vite";
+import { reactAlias } from "../react.ts";
 
 const here = import.meta.dirname;
 export const repo = resolve(here, "..", "..", "..", "..");
@@ -57,6 +58,10 @@ export async function buildApp(outDir = appDir): Promise<void> {
   const base = shared();
   await build({
     ...base,
+    resolve: {
+      ...base.resolve,
+      alias: [...((base.resolve?.alias as Alias[]) ?? []), ...reactAlias],
+    },
     root: join(here, "app"),
     base: "./",
     css: { postcss: { plugins: [tailwindcss({ optimize: false })] } },
