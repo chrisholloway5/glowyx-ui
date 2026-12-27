@@ -52,6 +52,15 @@ function lastLine(range: Range): DOMRect {
   );
 }
 
+/** The element nearest to the words: what a popup watches is the boxes round it. */
+const boxOf = ({ startContainer: node }: Range) =>
+  node.nodeType === 1 ? (node as Element) : (node.parentElement as Element);
+
+const anchorOf = (range: Range): TextSelection["anchor"] => ({
+  getBoundingClientRect: () => lastLine(range),
+  contextElement: boxOf(range),
+});
+
 /**
  * The text selected inside an element, and where it stands, so that a small bar with "Quote" or
  * "Comment" can float beside the words.
@@ -93,7 +102,7 @@ export function useTextSelection(
         setSelection({
           text,
           range,
-          anchor: { getBoundingClientRect: () => lastLine(range), contextElement: element },
+          anchor: anchorOf(range),
           clear: () => {
             page.getSelection()?.removeAllRanges();
             known = null;
@@ -132,6 +141,12 @@ export function useTextSelection(
       });
       listen("selectionchange", () => {
         if (!isDown) later(REST);
+      });
+      // Words that stand in a box that scrolls itself, without a paragraph between: a popup doesn't watch that one.
+      listen("scroll", ({ target }) => {
+        setSelection((now) =>
+          now?.anchor.contextElement === target ? { ...now, anchor: anchorOf(now.range) } : now,
+        );
       });
       // Words that are replaced take their selection with them, and not every browser tells of it.
       const changes = new MutationObserver(() => {

@@ -49,6 +49,7 @@ export default function UseTextSelectionComment() {
             // Clear of the handles that a phone puts below the words.
             sideOffset={12}
             size="auto"
+            className="in-data-anchor-hidden:invisible"
             initialFocus={false}
             aria-label="Selected text"
           >

@@ -216,6 +216,25 @@ describe("useTextSelection", () => {
     expect(answer?.text).toBe("Hello");
   });
 
+  it("names the paragraph of the words, and has a new anchor when a box of bare words scrolls", () => {
+    draw(
+      <Words>
+        <p id="a">Hello</p>
+        <pre id="b">Bare words</pre>
+      </Words>,
+    );
+    drag("a", 0, 5);
+    expect(answer?.anchor.contextElement).toBe(document.getElementById("a"));
+    const [first, box] = [answer?.anchor, document.getElementById("b") as HTMLElement];
+    fireEvent.scroll(box);
+    expect(answer?.anchor).toBe(first);
+    drag("b", 0, 4);
+    const second = answer;
+    fireEvent.scroll(box);
+    expect(answer?.anchor).not.toBe(second?.anchor);
+    expect(answer?.text).toBe("Bare");
+  });
+
   it("keeps its object while the same words are selected", () => {
     draw();
     drag("a", 0, 5);

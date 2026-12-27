@@ -30,6 +30,8 @@ export default function UseTextSelectionBasic() {
             sideOffset={12}
             size="auto"
             padding="none"
+            // Not while the words have scrolled out of view.
+            className="in-data-anchor-hidden:invisible"
             initialFocus={false}
             aria-label="Selected text"
           >

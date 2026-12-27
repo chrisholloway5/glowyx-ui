@@ -47,6 +47,8 @@ export default {
             anchor={selection.anchor}
             side="bottom"
             size="auto"
+            sideOffset={12}
+            className="in-data-anchor-hidden:invisible"
             initialFocus={false}
             aria-label="Selected text"
           >
@@ -80,6 +82,11 @@ export default {
       id: "press",
       title: "A press on the bar",
       text: "In some browsers a press on a button takes the selection away before the click arrives. The hook looks again only after the click, so `selection` still has the words in your `onClick`. To keep them marked on the page too, call `event.preventDefault()` in the bar's `onMouseDown`.",
+    },
+    {
+      id: "scroll",
+      title: "Words that scroll out of view",
+      text: 'The bar goes along when the page or a box round the words scrolls. With `className="in-data-anchor-hidden:invisible"` on the PopoverContent it isn\'t seen while the words are out of view, and comes back with them.',
     },
     {
       id: "fields",
