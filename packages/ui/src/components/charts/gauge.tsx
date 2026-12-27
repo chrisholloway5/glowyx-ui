@@ -22,6 +22,8 @@ export interface GaugeOwnProps {
   value: number | null;
   /** Accessible name of the gauge. */
   label: string;
+  /** Writes `label` under the dial. Default false. */
+  showLabel?: boolean | undefined;
   /** Default 0. */
   min?: number | undefined;
   /** Default 100. */
@@ -79,6 +81,7 @@ export const Gauge = forwardRef<HTMLElement, GaugeProps>(function Gauge(
   {
     value,
     label,
+    showLabel = false,
     min = 0,
     max = 100,
     sweep = 240,
@@ -336,6 +339,14 @@ export const Gauge = forwardRef<HTMLElement, GaugeProps>(function Gauge(
         : {}),
       suppressHydrationWarning: true,
       "data-size": size,
+          {showLabel ? (
+            <span
+              data-slot={`${slot}-label`}
+              className="wrap-anywhere max-w-full text-center font-medium"
+            >
+              {label}
+            </span>
+          ) : null}
     },
   );
 });
