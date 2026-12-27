@@ -139,6 +139,19 @@ describe("each part by itself", () => {
     expect(own.services).not.toHaveBeenCalled();
   });
 
+  it("does the same when the chart itself can’t be fetched", async () => {
+    vi.doMock("./record-page-hours", () => {
+      throw new TypeError("Failed to fetch dynamically imported module");
+    });
+    await draw({ server: server() });
+    expect(await screen.findByText(labels.failed)).toBeTruthy();
+    expect(screen.getByRole("heading", { name: labels.hours })).toBeTruthy();
+    vi.doUnmock("./record-page-hours");
+    await press(labels.retry);
+    expect(await screen.findByRole("figure", { name: new RegExp(labels.hours) })).toBeTruthy();
+    expect(screen.queryByText(labels.failed)).toBeNull();
+  });
+
   it("says so when what draws a tab can’t be fetched, and fetches it with the next press", async () => {
     vi.doMock("./record-page-parts", () => {
       throw new TypeError("Failed to fetch dynamically imported module");

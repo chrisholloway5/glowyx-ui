@@ -1,21 +1,7 @@
-import {
-  BarChart,
-  ChartPanel,
-  ChartPanelContent,
-  ChartPanelDescription,
-  ChartPanelHeader,
-  ChartPanelTitle,
-  ChartTable,
-  formatDate,
-  Meter,
-  MeterLabel,
-  MeterValue,
-  Status,
-} from "glowyx-ui";
-import { useMemo } from "react";
-import type { Machine, Month, labels as ourLabels } from "./record-page-data";
+import { formatDate, Meter, MeterLabel, MeterValue, Status } from "glowyx-ui";
+import type { ReactNode } from "react";
+import type { Machine, labels as ourLabels } from "./record-page-data";
 import type { Writing } from "./record-page-facts";
-import type { Loaded } from "./record-page-load";
 import { Panel } from "./record-page-panel";
 
 export interface PartProps extends Writing {
@@ -27,34 +13,14 @@ export interface PartProps extends Writing {
 /** The first page: what is broken, when the next service is due and how much it has run. */
 export function Overview({
   record: { faults, service },
-  hours,
+  children,
   labels,
   headingLevel,
   locale,
-}: PartProps & { record: Machine; hours: Loaded<readonly Month[]> }) {
+}: PartProps & { record: Machine; children: ReactNode }) {
   const write = (value: number) => new Intl.NumberFormat(locale).format(value);
   const day = (value: string) => formatDate(value, { locale });
   const left = service.next - service.hours;
-  const months = useMemo(() => {
-    const name = new Intl.DateTimeFormat(locale, {
-      month: "short",
-      year: "numeric",
-      timeZone: "UTC",
-    });
-    return (hours.value ?? []).map(({ month, hours: run }) => ({
-      month: name.format(new Date(`${month}-01T00:00:00Z`)),
-      hours: run,
-    }));
-  }, [hours.value, locale]);
-  const chart = {
-    data: months,
-    index: "month",
-    series: [{ key: "hours", label: labels.hoursUnit }],
-    label: labels.hours,
-    indexLabel: labels.month,
-    locale,
-  } as const;
-  const known = hours.isLoading ? "loading" : hours.isFailed ? "error" : "ready";
 
   return (
     <div className="flex min-w-0 flex-col gap-4">
@@ -97,31 +63,7 @@ export function Overview({
           </Meter>
         </Panel>
       </div>
-      <ChartPanel
-        status={
-          hours.value === undefined
-            ? known
-            : hours.isLoading
-              ? "refreshing"
-              : months.length === 0
-                ? "empty"
-                : "ready"
-        }
-        onRetry={hours.reload}
-        labels={{
-          ...labels.chart,
-          announcement: (title, said) => `${title}: ${said}`,
-        }}
-        table={<ChartTable {...chart} total="sum" text={{ sum: labels.sum }} size="sm" />}
-      >
-        <ChartPanelHeader>
-          <ChartPanelTitle headingLevel={headingLevel}>{labels.hours}</ChartPanelTitle>
-          <ChartPanelDescription>{labels.hoursText}</ChartPanelDescription>
-        </ChartPanelHeader>
-        <ChartPanelContent skeleton="bar" emptyLabel={labels.noHours} errorLabel={labels.failed}>
-          <BarChart {...chart} />
-        </ChartPanelContent>
-      </ChartPanel>
+      {children}
     </div>
   );
 }

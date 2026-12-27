@@ -14,6 +14,17 @@ export function inTime<T>(answer: Promise<T>): Promise<T> {
   return Promise.race([answer, late]).finally(() => clearTimeout(timer));
 }
 
+/** Waits for what a part shows and for the file that draws it, and hands that on before the part is there. */
+export async function both<T, File>(
+  answer: Promise<T>,
+  file: Promise<File>,
+  onFile: (file: File) => void,
+): Promise<T> {
+  const [value, drawing] = await Promise.all([answer, file]);
+  onFile(drawing);
+  return value;
+}
+
 /** A no that a server returns is as good as one that it throws: to take it for a yes would be a lie. */
 export function heard<Answer>(answer: Answer | Refused, otherwise: string): Answer {
   if (typeof answer !== "object" || answer === null || !("ok" in answer)) return answer as Answer;

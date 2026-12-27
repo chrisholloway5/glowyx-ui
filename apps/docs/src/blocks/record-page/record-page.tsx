@@ -64,10 +64,10 @@ import {
   type State,
 } from "./record-page-data";
 import { FactGroup } from "./record-page-facts";
-import { heard, inTime, ownWords, useLoaded, useReturn } from "./record-page-load";
+import { both, heard, inTime, ownWords, useLoaded, useReturn } from "./record-page-load";
 import { Missing, missingTitle } from "./record-page-missing";
 import { Overview } from "./record-page-overview";
-import { PartState } from "./record-page-panel";
+import { Panel, PartState } from "./record-page-panel";
 import { sampleFound, sampleId, sampleNote, sampleServer } from "./record-page-sample";
 
 const tabs = ["overview", "services", "papers", "history"] as const;
@@ -152,24 +152,30 @@ function OneRecord({
 
   /** Counts what was done here, which stands in the history by then. */
   const [revision, setRevision] = useState(0);
-  const hours = useLoaded((signal) => server.hours(recordId, { signal }), {
-    isWanted: isThere && tab === "overview",
-  });
-  /** What draws the other tabs. A table with all its files comes with the first of them, and not with the page. */
+  // What draws a tab comes with what stands in it: charts and tables are a lot of script, and most visits end
+  // before all of them are seen. When it can't be fetched, the part says so like any other.
+  const [chart, setChart] = useState<typeof import("./record-page-hours")>();
   const [parts, setParts] = useState<typeof import("./record-page-parts")>();
-  async function withParts<T>(answer: Promise<T>): Promise<T> {
-    const [value, drawn] = await Promise.all([answer, import("./record-page-parts")]);
-    setParts(drawn);
-    return value;
-  }
-  const services = useLoaded((signal) => withParts(server.services(recordId, { signal })), {
-    isWanted: isThere && tab === "services",
-  });
-  const papers = useLoaded((signal) => withParts(server.papers(recordId, { signal })), {
-    isWanted: isThere && tab === "papers",
-  });
+  const hours = useLoaded(
+    (signal) => both(server.hours(recordId, { signal }), import("./record-page-hours"), setChart),
+    { isWanted: isThere && tab === "overview" },
+  );
+  const services = useLoaded(
+    (signal) =>
+      both(server.services(recordId, { signal }), import("./record-page-parts"), setParts),
+    { isWanted: isThere && tab === "services" },
+  );
+  const papers = useLoaded(
+    (signal) => both(server.papers(recordId, { signal }), import("./record-page-parts"), setParts),
+    { isWanted: isThere && tab === "papers" },
+  );
   const history = useLoaded(
-    (signal) => withParts(server.history(recordId, { signal, after: undefined })),
+    (signal) =>
+      both(
+        server.history(recordId, { signal, after: undefined }),
+        import("./record-page-parts"),
+        setParts,
+      ),
     { isWanted: isThere && tab === "history", revision },
   );
   const others = { overview: hours, services, papers, history };
@@ -467,7 +473,19 @@ function OneRecord({
 
       <div className="grid min-w-0 grid-cols-1 items-start gap-4 @4xl/record:grid-cols-[minmax(0,1fr)_20rem] @4xl/record:gap-6 print:block print:space-y-4">
         <div className="min-w-0">
-          {tab === "overview" && <Overview {...part} record={record} hours={hours} />}
+          {tab === "overview" && (
+            <Overview {...part} record={record}>
+              {chart ? (
+                <chart.Hours {...part} hours={hours} />
+              ) : (
+                <Panel title={labels.hours} headingLevel={level}>
+                  <div className="min-h-70.5">
+                    <PartState part={hours} labels={labels} lines={6} />
+                  </div>
+                </Panel>
+              )}
+            </Overview>
+          )}
           {tab !== "overview" && !parts && (
             <PartState part={others[tab]} labels={labels} lines={6} />
           )}
