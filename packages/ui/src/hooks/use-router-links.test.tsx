@@ -59,6 +59,30 @@ describe("a click on a plain link", () => {
     expect(browser).toEqual([]);
   });
 
+  it("shows the page from its top again if it is the one that is open", () => {
+    const scrollTo = vi.fn();
+    vi.stubGlobal("scrollTo", scrollTo);
+    window.history.replaceState(null, "", "/terms?lang=en#paying");
+    show(
+      <>
+        <a href="/terms?lang=en">Terms</a>
+        <a href="/terms">Terms in German</a>
+        <a href="/privacy#top">Privacy</a>
+      </>,
+    );
+    press("Terms in German");
+    press("Privacy");
+    expect(scrollTo).not.toHaveBeenCalled();
+    press("Terms");
+    expect(router.push).toHaveBeenLastCalledWith("/terms?lang=en");
+    expect(scrollTo.mock.calls).toEqual([[{ top: 0, left: 0, behavior: "instant" }]]);
+    // Some hosts end each address with a slash, and the links of the page don't.
+    window.history.replaceState(null, "", "/terms/?lang=en");
+    press("Terms");
+    expect(scrollTo).toHaveBeenCalledTimes(2);
+    window.history.replaceState(null, "", "/");
+  });
+
   it("goes there from an address that starts at the page people are on", () => {
     window.history.replaceState(null, "", "/shop/lamps");
     show(<a href="chairs">Chairs</a>);
