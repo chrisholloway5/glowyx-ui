@@ -569,6 +569,29 @@ test.describe("an application", () => {
     await expect(page.locator("#apply")).toContainText("No answer yet: What have you made");
   });
 
+  test("keeps what somebody wrote before the page woke up, and sends it", async ({ page }) => {
+    await open(page, "/contact/");
+    let wake = () => {};
+    const awake = new Promise<void>((done) => {
+      wake = done;
+    });
+    await page.route("**/*.js", async (route) => {
+      await awake;
+      await route.fallback();
+    });
+    await page.goto(new URL("../jobs/stair-joiner/", page.url()).href, { waitUntil: "commit" });
+    await fill(page);
+    wake();
+    await page.waitForFunction(() => {
+      const form = document.querySelector("#apply form");
+      return form && Object.keys(form).some((key) => key.startsWith("__reactFiber$"));
+    });
+    await expect(page.getByLabel("Name", { exact: true })).toHaveValue("Robin");
+    await expect(page.getByLabel(/^What have you made/)).toHaveValue(/gate/);
+    await send(page).click();
+    await expect(page.getByRole("heading", { name: "This would have arrived now" })).toBeVisible();
+  });
+
   test("refuses files that are too large, of another kind or too many", async ({ page }) => {
     await open(page, "/jobs/stair-joiner/");
     const file = (name: string, mimeType: string, size = 10) => ({

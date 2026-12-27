@@ -27,6 +27,7 @@ import {
   useConnection,
   useDraft,
   useHydrated,
+  useIsomorphicLayoutEffect,
   useMessageForm,
   useRemembered,
 } from "glowyx-ui";
@@ -278,8 +279,22 @@ function Application({
   const { status, message: problem } = form;
 
   const root = useRef<HTMLDivElement>(null);
-  const focusFirst = (name = "name") =>
-    root.current?.querySelector<HTMLElement>(`[name="${CSS.escape(name)}"]`)?.focus();
+  const fieldOf = (name: string) =>
+    root.current?.querySelector<HTMLInputElement>(`[name="${CSS.escape(name)}"]`);
+  const focusFirst = (name = "name") => fieldOf(name)?.focus();
+  // What somebody wrote before React was there stands in the fields, and React doesn't know of it.
+  useIsomorphicLayoutEffect(() => {
+    const early = (name: string) => fieldOf(name)?.value ?? "";
+    const written: Values = {
+      name: early("name"),
+      email: early("email"),
+      link: early("link"),
+      more: early("more"),
+      answers: Object.fromEntries(questions.map(({ id }) => [id, early(id)])),
+    };
+    const { answers, ...rest } = written;
+    if ([...Object.values(rest), ...Object.values(answers)].some(Boolean)) set(written);
+  }, []);
   useEffect(() => {
     if (isAgain) root.current?.querySelector<HTMLElement>("input")?.focus();
   }, [isAgain]);
