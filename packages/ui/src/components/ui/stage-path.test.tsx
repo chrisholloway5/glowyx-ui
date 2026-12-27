@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { createRef, type FormEvent } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -424,5 +424,84 @@ describe("StagePath", () => {
     render(path({ ends, since: "2026-01-01T00:00:00Z" }));
     await userEvent.click(to("Offer"));
     await expectNoA11yViolations(document.body);
+  });
+});
+
+describe("StagePath, while something else happens", () => {
+  const open = (name: string) =>
+    userEvent.click(screen.getByRole("button", { name: `End as ${name}` }));
+  const question = () => screen.getByRole("group", { name: /^End as/ });
+  const confirm = () => userEvent.click(within(question()).getByRole("button", { name: /^End/ }));
+  const reason = () => within(question()).getByRole("textbox", { name: "Reason" });
+
+  it("keeps the written reason when ending is refused", async () => {
+    const answer = later();
+    const onMove = vi.fn(() => answer.promise);
+    render(path({ onMove, ends }));
+    await open("Lost");
+    await userEvent.type(reason(), "Too dear for them");
+    await confirm();
+    await confirm();
+    expect(onMove).toHaveBeenCalledTimes(1);
+    await act(async () => answer.no(new Error("Locked.")));
+    expect(screen.getByText("Could not move to Lost. Locked.", { selector: "p" })).toBeVisible();
+    expect(reason()).toHaveValue("Too dear for them");
+    expect(question()).toContainElement(document.activeElement as HTMLElement);
+  });
+
+  it("closes the question once it has ended, with the focus on how", async () => {
+    const answer = later();
+    const view = render(path({ onMove: () => answer.promise, ends }));
+    await open("Won");
+    await confirm();
+    await act(async () => answer.yes());
+    expect(screen.queryByRole("group")).toBeNull();
+    expect(current()).toHaveFocus();
+    view.rerender(path({ ends, ended: { id: "won" } }));
+    expect(document.querySelector("[data-slot=stage-path-ended]")).toHaveFocus();
+  });
+
+  it("can't be cancelled while it ends", async () => {
+    const answer = later();
+    render(path({ onMove: () => answer.promise, ends }));
+    await open("Won");
+    await confirm();
+    await userEvent.click(within(question()).getByRole("button", { name: "Cancel" }));
+    await userEvent.keyboard("{Escape}");
+    expect(question()).toBeInTheDocument();
+    await act(async () => answer.yes());
+  });
+
+  it("keeps the written reason when somebody else moves the stage meanwhile", async () => {
+    const onMove = vi.fn();
+    const view = render(path({ onMove, ends }));
+    await open("Lost");
+    await userEvent.type(reason(), "Too dear");
+    view.rerender(path({ onMove, ends, value: "offer" }));
+    expect(reason()).toHaveValue("Too dear");
+    expect(reason()).toHaveFocus();
+    await confirm();
+    expect(onMove).toHaveBeenCalledWith("lost", { from: "offer", note: "Too dear" });
+  });
+
+  it("ends with Enter in the reason, and leaves a form around it alone", async () => {
+    const onMove = vi.fn();
+    const onSubmit = vi.fn((event: FormEvent) => event.preventDefault());
+    render(<form onSubmit={onSubmit}>{path({ onMove, ends })}</form>);
+    await open("Lost");
+    fireEvent.keyDown(reason(), { key: "Enter", isComposing: true });
+    await userEvent.type(reason(), "{Enter}");
+    expect(screen.getByText("Say why first.", { selector: "p" })).toBeInTheDocument();
+    await userEvent.type(reason(), "Too dear{Enter}");
+    expect(onMove).toHaveBeenCalledWith("lost", { from: "talk", note: "Too dear" });
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it("marks and holds a missing reason to its words", async () => {
+    render(path({ ends }));
+    await open("Lost");
+    await confirm();
+    expect(reason()).toHaveAccessibleDescription("Say why first.");
+    expect(reason()).toHaveFocus();
   });
 });

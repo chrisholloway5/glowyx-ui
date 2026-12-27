@@ -114,6 +114,8 @@ export function StagePathNeeds({
 export interface StagePathEndQuestionProps extends QuestionProps {
   /** A lost end asks why. */
   lost: boolean;
+  /** It is on its way. */
+  busy: boolean;
   reasons: readonly string[] | undefined;
   labels: { reason: string; reasonNeeded: string; cancel: string };
   onLacking: () => void;
@@ -125,6 +127,7 @@ export function StagePathEndQuestion({
   panelRef,
   title,
   lost,
+  busy,
   reasons,
   labels,
   onKeyDown,
@@ -135,12 +138,14 @@ export function StagePathEndQuestion({
   const id = useId();
   const [note, setNote] = useState("");
   const [lacking, setLacking] = useState(false);
+  const why = lacking ? `${id}-lacking` : undefined;
   const confirm = () => {
     if (!lost) return onEnd(undefined);
     const text = note.trim();
     if (!text || (reasons && !reasons.includes(text))) {
       setLacking(true);
       onLacking();
+      panelRef.current?.querySelector("input")?.focus();
       return;
     }
     onEnd(text);
@@ -150,7 +155,16 @@ export function StagePathEndQuestion({
       ref={panelRef as RefObject<HTMLFieldSetElement>}
       tabIndex={-1}
       data-slot="stage-path-end"
-      onKeyDown={onKeyDown}
+      onKeyDown={(event) => {
+        onKeyDown(event);
+        // Enter in the reason is the yes. A form around it isn't meant, nor is a word that an input
+        // method ends with it.
+        const { nativeEvent, target, key, keyCode, repeat } = event;
+        if (key !== "Enter" || !(target instanceof HTMLInputElement)) return;
+        if (nativeEvent.isComposing || keyCode === 229) return;
+        event.preventDefault();
+        if (!repeat) confirm();
+      }}
       className={cn("flex min-w-0 flex-col items-start gap-2 border border-border p-3", ring)}
     >
       <legend data-slot="stage-path-legend" className="px-1 font-medium">
@@ -162,6 +176,7 @@ export function StagePathEndQuestion({
             data-slot="stage-path-line"
             role="radiogroup"
             aria-label={labels.reason}
+            aria-describedby={why}
             className="flex flex-col"
           >
             {reasons.map((reason) => (
@@ -189,6 +204,7 @@ export function StagePathEndQuestion({
             aria-label={labels.reason}
             placeholder={labels.reason}
             aria-invalid={lacking || undefined}
+            aria-describedby={why}
             value={note}
             onChange={(event) => {
               setNote(event.target.value);
@@ -196,12 +212,12 @@ export function StagePathEndQuestion({
             }}
           />
         ))}
-      {lacking && <p>{labels.reasonNeeded}</p>}
+      {lacking && <p id={why}>{labels.reasonNeeded}</p>}
       <div data-slot="stage-path-line" className="flex flex-wrap gap-2">
-        <Button size="sm" onClick={(event) => event.detail < 2 && confirm()}>
+        <Button size="sm" loading={busy} onClick={(event) => event.detail < 2 && confirm()}>
           {title}
         </Button>
-        <Button size="sm" variant="ghost" onClick={onCancel}>
+        <Button size="sm" variant="ghost" disabled={busy} focusableWhenDisabled onClick={onCancel}>
           {labels.cancel}
         </Button>
       </div>

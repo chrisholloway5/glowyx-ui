@@ -22,9 +22,17 @@ import { useNow } from "../../hooks/use-now.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { StagePathMenu } from "../../lib/stage-path-menu.js";
 import { StagePathEndQuestion, StagePathNeeds } from "../../lib/stage-path-question.js";
-import { StagePathAge, StagePathOutcome, timeOf } from "../../lib/stage-path-status.js";
+import {
+  StagePathAge,
+  type StagePathLabels,
+  StagePathOutcome,
+  stagePathWords,
+  timeOf,
+} from "../../lib/stage-path-status.js";
 import type { InstantLike } from "../../lib/time-zone.js";
 import { Button } from "./button.js";
+
+export type { StagePathLabels };
 
 export interface StagePathNeed {
   id: string;
@@ -60,69 +68,6 @@ export interface StagePathMove {
   /** The reason of a lost one. */
   note: string | undefined;
 }
-
-export interface StagePathLabels {
-  /** The name of the list. Default "Stages". */
-  stages: string;
-  moveTo: (name: string) => string;
-  /** Before the name of a stage that lies behind, for a screen reader. Default "Passed". */
-  passed: string;
-  /** For the one it is in. Default "Current stage". */
-  current: string;
-  /** The heading of what is missing: "Before Offer". */
-  before: (name: string) => string;
-  /** Default "Done". */
-  done: string;
-  /** Default "Missing". */
-  missing: string;
-  /** Default "Do it". */
-  open: (name: string) => string;
-  allDone: string;
-  /** On the button that moves. Default "Move". */
-  move: string;
-  cancel: string;
-  /** Why a later stage can't be taken: "Move to Offer first". */
-  skip: (next: string) => string;
-  moved: (name: string) => string;
-  endAs: (name: string) => string;
-  ended: (name: string) => string;
-  reason: string;
-  reasonNeeded: string;
-  /** "3 days in this stage". */
-  inStage: (days: number, written: string) => string;
-  /** "21 days, usually 7". */
-  tooLong: (days: number, written: string, usual: string) => string;
-  /** The button of all stages where there is little room: "10 stages". */
-  all: (count: number, written: string) => string;
-  moveFailed: (name: string) => string;
-  /** When no reason came with the refusal. */
-  noReason: string;
-}
-
-const english: StagePathLabels = {
-  stages: "Stages",
-  moveTo: (name) => `Move to ${name}`,
-  passed: "Passed",
-  current: "Current stage",
-  before: (name) => `Before ${name}`,
-  done: "Done",
-  missing: "Missing",
-  open: (name) => `Open: ${name}`,
-  allDone: "Everything is done.",
-  move: "Move",
-  cancel: "Cancel",
-  skip: (next) => `Move to ${next} first`,
-  moved: (name) => `Moved to ${name}`,
-  endAs: (name) => `End as ${name}`,
-  ended: (name) => `Ended as ${name}`,
-  reason: "Reason",
-  reasonNeeded: "Say why first.",
-  inStage: (days, written) => `${written} ${days === 1 ? "day" : "days"} in this stage`,
-  tooLong: (days, written, usual) => `${written} ${days === 1 ? "day" : "days"}, usually ${usual}`,
-  all: (count, written) => `${written} ${count === 1 ? "stage" : "stages"}`,
-  moveFailed: (name) => `Could not move to ${name}.`,
-  noReason: "",
-};
 
 export interface StagePathOwnProps {
   /** The stages, in their order. */
@@ -199,7 +144,7 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
   },
   ref,
 ) {
-  const labels = { ...english, ...words };
+  const labels = { ...stagePathWords, ...words };
   const { timeZone, now: settingsNow } = useDateSettings({ now: ownNow });
   const locale = useFormatLocale(ownLocale);
   const [own, setOwn] = useState(defaultValue ?? stages[0]?.id ?? "");
@@ -231,8 +176,10 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
     setTold(null);
     setHeading(null);
   }
-  // Somebody else has moved it or ended it: the question was about what was.
-  if (asking && (asking.from !== current || ended)) setAsking(null);
+  const isEnd = (to: string) => ends.some((end) => end.id === to);
+  // Somebody else has moved it or ended it: the question was about what was. How it ends isn't about
+  // the stage, and a reason may be written already.
+  if (asking && (ended || (asking.from !== current && !isEnd(asking.to)))) setAsking(null);
   if (told && told.from !== current) setTold(null);
 
   const index = stages.findIndex((stage) => stage.id === current);
@@ -240,7 +187,6 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
     stages.find((stage) => stage.id === to)?.label ??
     ends.find((end) => end.id === to)?.label ??
     to;
-  const isEnd = (to: string) => ends.some((end) => end.id === to);
 
   const move = useAsyncAction(
     async (_context, to: string, from: string, text: string | undefined) =>
@@ -248,6 +194,7 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
     {
       onSuccess: (_, to, from, text) => {
         setHeading(null);
+        setAsking(null);
         // Where the app holds the stage it says how it ended, too.
         if (!isEnd(to)) setOwn(to);
         else if (value === undefined) setOwnEnded({ id: to, reason: text });
@@ -266,9 +213,12 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
 
   const go = (to: string, text?: string) => {
     if (move.pending) return;
-    setAsking(null);
     setTold(null);
-    if (!isEnd(to)) setHeading({ to, from: current });
+    // The question about an end stays until it has ended: a refusal keeps the reason.
+    if (!isEnd(to)) {
+      setAsking(null);
+      setHeading({ to, from: current });
+    }
     void move.run(to, current, text);
   };
 
@@ -316,6 +266,7 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
   const reachable = (to: number) => to !== index && (to > index || allowBack);
 
   const close = () => {
+    if (move.pending) return;
     setAsking(null);
     opener.current?.focus();
   };
@@ -421,6 +372,8 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
                     </button>
                   ) : (
                     <span
+                      // Another element, or the focus stays on what can't have it any longer.
+                      key={String(isHere)}
                       data-slot="stage-path-text"
                       ref={isHere ? here : undefined}
                       tabIndex={isHere ? -1 : undefined}
@@ -498,6 +451,7 @@ export const StagePath = forwardRef<HTMLElement, StagePathProps>(function StageP
               panelRef={panel}
               title={labels.endAs(askingEnd.label)}
               lost={askingEnd.kind === "lost"}
+              busy={move.pending}
               reasons={reasons}
               labels={labels}
               onKeyDown={onKeyDown}
