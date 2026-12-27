@@ -27,7 +27,25 @@ describe("list keys and the focus", () => {
     expect(two?.getAttribute("tabindex")).toBeNull();
     expect(focusRow(root, "a", "x")).toBe(true);
     expect(document.activeElement).toBe(one);
+    expect(one?.getAttribute("tabindex")).toBeNull();
+    arrange(root, "a", "x");
+    expect(one?.getAttribute("tabindex")).toBeNull();
+    expect(two?.getAttribute("tabindex")).toBe("-1");
+    const cells = [...root.querySelectorAll("[data-list-cell]")];
+    expect(cells.map((cell) => cell.getAttribute("tabindex"))).toEqual(["-1", "-1"]);
     expect(focusRow(root, "c", "x")).toBe(false);
+  });
+
+  it("makes the row the stop where there are no columns, whatever stands in it", () => {
+    const root = list();
+    const rows = () =>
+      [...root.querySelectorAll("[data-list-row]")].map((row) => row.getAttribute("tabindex"));
+    arrange(root, "b", null);
+    expect(rows()).toEqual(["-1", "0"]);
+    for (const button of root.querySelectorAll("button")) expect(button.tabIndex).toBe(-1);
+    expect(root.querySelector("[data-list-cell][tabindex]")).toBeNull();
+    expect(focusRow(root, "a", null)).toBe(true);
+    expect(document.activeElement).toBe(root.firstElementChild);
   });
 
   it("keeps out of a list that stands in a row", () => {
@@ -62,6 +80,11 @@ describe("list keys and the focus", () => {
     expect(enterCell(root, cell.parentElement as HTMLElement, cell)).toBe(true);
     expect(now()).toEqual(["0", null, "-1"]);
     expect(document.activeElement?.textContent).toBe("1");
+    // The app has changed one meanwhile, and somebody is in the cell.
+    cell.querySelector("button")?.setAttribute("tabindex", "3");
+    arrange(root, "a", "x");
+    expect(now()).toEqual(["3", null, "-1"]);
+    expect(cell.getAttribute("tabindex")).toBe("-1");
     // From inside to the cell: they are out again.
     expect(focusRow(root, "a", "x")).toBe(true);
     expect(document.activeElement).toBe(cell);

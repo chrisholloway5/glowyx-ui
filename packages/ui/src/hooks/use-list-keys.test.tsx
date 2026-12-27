@@ -260,7 +260,7 @@ describe("useListKeys", () => {
   it("opens with Enter", () => {
     draw();
     go("b");
-    press("Enter");
+    expect(press("Enter")).toBe(false);
     press("Enter", { repeat: true });
     expect(open.mock.calls).toEqual([["b"]]);
   });
@@ -467,6 +467,23 @@ describe("useListKeys", () => {
     expect(error).toHaveBeenCalledWith(expect.any(Error), "e", ["b"]);
     expect(place()).toBe("d subject");
     expect(keys.rowProps("b")["aria-busy"]).toBeUndefined();
+  });
+
+  it("runs a promise on the same row again when it is done", async () => {
+    const run = vi.fn(() => Promise.resolve());
+    draw(<Mail actions={[{ key: "e", label: "Star", run }]} />);
+    go("b");
+    await act(async () => void press("e"));
+    await act(async () => void press("e"));
+    expect(run.mock.calls).toEqual([[["b"]], [["b"]]]);
+  });
+
+  it("finds the row before one that joined later and goes again", () => {
+    draw();
+    act(() => setIds([...five, "f"]));
+    go("f");
+    act(() => setIds(five));
+    expect(place()).toBe("e subject");
   });
 
   it("brings a row in before the focus goes to it", () => {
@@ -700,6 +717,8 @@ describe("useListKeys", () => {
     go("b");
     at().setAttribute("contenteditable", "true");
     expect(press("Escape")).toBe(true);
+    expect(press("ArrowDown")).toBe(true);
+    expect(place()).toBe("b subject");
     const handle = document.createElement("button");
     document.querySelector('[data-list-row="b"]')?.append(handle);
     act(() => handle.focus());
@@ -771,6 +790,24 @@ describe("useListKeys", () => {
     expect(press(" ", { shiftKey: true })).toBe(true);
     expect(press("ArrowLeft")).toBe(true);
     expect(chosen()).toBe("a");
+  });
+
+  it("leaves the arrows to a button among several, such as those of a toolbar", () => {
+    draw();
+    go("a", "tools");
+    press("F2");
+    const more = screen.getByRole("button", { name: "More a" });
+    act(() => more.focus());
+    expect(press("ArrowDown")).toBe(true);
+    expect(press("Enter")).toBe(true);
+    expect(at()).toBe(more);
+  });
+
+  it("does nothing by Enter on a checkbox where nothing is opened", () => {
+    draw(<Mail onOpen={undefined} />);
+    go("b", "pick");
+    expect(press("Enter")).toBe(true);
+    expect(at()).toBe(screen.getByRole("checkbox", { name: "Pick b" }));
   });
 
   it("goes into the cell by Enter where nothing is opened", () => {

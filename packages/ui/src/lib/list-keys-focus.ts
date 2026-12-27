@@ -245,13 +245,13 @@ export function settleList<Id extends string>(
   const { ids, current, column } = draw;
   const before = held.ids;
   held.ids = ids;
-  const page = list?.ownerDocument ?? (typeof document === "undefined" ? null : document);
+  const page = list?.ownerDocument ?? document;
   // A row that was moved or taken away has dropped the focus on the page.
-  const focused = list?.isConnected ? focusedIn(list) : page?.activeElement;
+  const focused = list?.isConnected ? focusedIn(list) : page.activeElement;
   // From a button that is switched off a browser takes the focus too, but only a moment later.
   const isLost =
     !focused ||
-    focused === page?.body ||
+    focused === page.body ||
     (list?.contains(focused) === true && focused.matches(":disabled"));
 
   if (current !== null && !ids.includes(current) && before.includes(current)) {
