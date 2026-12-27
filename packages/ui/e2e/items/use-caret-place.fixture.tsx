@@ -1,5 +1,5 @@
 // Real letters in real lines, of which jsdom has none.
-import { StrictMode, useEffect, useRef } from "react";
+import { type ReactNode, StrictMode, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { type UseCaretPlaceReturn, useCaretPlace } from "../../src/hooks/use-caret-place.js";
 
@@ -18,7 +18,16 @@ const long =
 
 const text = { font: "15px/1.4 Arial, sans-serif", padding: "7px 13px", border: "3px solid" };
 
-function Field({ name, value, dir }: { name: string; value: string; dir?: string }) {
+function Field({
+  name,
+  value,
+  ...props
+}: {
+  name: string;
+  value: string;
+  dir?: string;
+  wrap?: string;
+}) {
   const ref = useRef<HTMLTextAreaElement>(null);
   const place = useCaretPlace(ref);
   useEffect(() => {
@@ -28,7 +37,7 @@ function Field({ name, value, dir }: { name: string; value: string; dir?: string
     <textarea
       ref={ref}
       aria-label={name}
-      dir={dir}
+      {...props}
       defaultValue={value}
       style={{ ...text, width: 210.4, height: 120, boxSizing: "border-box", display: "block" }}
     />
@@ -77,6 +86,34 @@ function Editor() {
   );
 }
 
+/** Names of people, which aren't text, and lines that are parted by a sign and not by an element. */
+function Mentions({ name, children }: { name: string; children?: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const place = useCaretPlace(ref);
+  useEffect(() => {
+    places[name] = place;
+  });
+  const person = (
+    <span contentEditable={false} style={{ padding: "0 9px", background: "#ddd" }}>
+      Ada
+    </span>
+  );
+  return (
+    // biome-ignore lint/a11y/useSemanticElements: an editor is what is tested.
+    <div
+      ref={ref}
+      role="textbox"
+      tabIndex={0}
+      aria-label={name}
+      contentEditable
+      suppressContentEditableWarning
+      style={{ ...text, width: 200, whiteSpace: "pre-wrap" }}
+    >
+      {children ?? <>For {person}</>}
+    </div>
+  );
+}
+
 const root = document.getElementById("root");
 if (root) {
   createRoot(root).render(
@@ -91,8 +128,17 @@ if (root) {
           dir="rtl"
           value={"שלום לכל האנשים בנמל, הספינות יוצאות היום.\nמחר יבוא גשם"}
         />
+        <Field name="code" wrap="off" value={"const all = [1, 2, 3, 4];\n\tnext();\n"} />
+        <Field name="auto" dir="auto" value={"One line first\nשלום לכל האנשים"} />
+        <Field name="mixed" dir="rtl" value={"Ready? שלום עולם"} />
         <Line name="line" />
         <Editor />
+        <Mentions name="people" />
+        <Mentions name="plain">{"a\n\nbc\n\n"}</Mentions>
+        <Mentions name="break">
+          {"a\n"}
+          <br />
+        </Mentions>
       </div>
     </StrictMode>,
   );

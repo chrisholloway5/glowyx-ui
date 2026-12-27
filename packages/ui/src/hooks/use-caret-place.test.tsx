@@ -24,7 +24,9 @@ function setup<K extends "input" | "textarea" | "div">(tag: K, value = "") {
   });
   const ref = { current: element as HTMLElement | null };
   const hook = renderHook(() => useCaretPlace(ref), { wrapper: StrictMode });
-  const before = () => mirrors.at(-1)?.firstChild?.textContent;
+  // The first mark stands where the caret is asked for, and parts the text there.
+  const starts = vi.spyOn(Range.prototype, "setStart");
+  const before = () => mirrors.at(-1)?.textContent?.slice(0, starts.mock.lastCall?.[1]);
   return { element: element as HTMLElementTagNameMap[K], ref, mirrors, before, ...hook };
 }
 
@@ -42,7 +44,7 @@ describe("useCaretPlace", () => {
     expect(result.current.getRect()).toBeInstanceOf(DOMRect);
     expect(before()).toBe("hello");
     expect(mirrors[0]?.textContent).toBe("hello world");
-    expect(mirrors[0]?.style).toMatchObject({ letterSpacing: "2px", whiteSpace: "pre-wrap" });
+    expect(mirrors[0]?.style.letterSpacing).toBe("2px");
     expect(mirrors[0]?.isConnected).toBe(false);
     result.current.getRect(7);
     expect(before()).toBe("hello w");
@@ -67,6 +69,24 @@ describe("useCaretPlace", () => {
     element.type = "password";
     expect(result.current.getRect(2)).toBeNull();
     expect(mirrors).toHaveLength(0);
+  });
+
+  it("tells no place in an input that nobody writes in", () => {
+    const { element, mirrors, result } = setup("input");
+    for (const type of ["date", "color", "range", "checkbox", "file"]) {
+      element.type = type;
+      expect(result.current.getRect()).toBeNull();
+    }
+    expect(mirrors).toHaveLength(0);
+  });
+
+  it("lays out no more than the line that the caret is in", () => {
+    const { mirrors, result } = setup("textarea", "one\ntwo\nthree");
+    result.current.getRect(5);
+    expect(mirrors.at(-1)?.textContent).toBe("one\ntwo");
+    // An empty line gets a letter without a width, and the caret stands before it.
+    result.current.getRect(3);
+    expect(mirrors.at(-1)?.textContent).toBe("one\u200b");
   });
 
   it("knows no caret in an editor that hasn't the selection", () => {

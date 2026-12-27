@@ -6,7 +6,7 @@ const rows: PropDocs<UseCaretPlaceReturn> = {
   getRect: {
     type: "(at?: number) => DOMRect | null",
     description:
-      "Where the caret stands in the window: a box without a width, as high as the letters. In an input or a textarea at asks for the place before that letter instead. null when there is no caret in it.",
+      "Where the caret stands in the window: a box without a width, as high as the letters. In an input or a textarea at asks for the place before that letter instead. null when there is no caret in it, in a password, and in an input that nobody writes in.",
   },
   anchor: {
     type: "{ getBoundingClientRect: () => DOMRect; contextElement: Element | undefined }",
@@ -73,7 +73,7 @@ export default {
     {
       id: "how-it-measures",
       title: "How it measures",
-      text: "A browser says where the caret of an editor is, and nothing about that of a field. So the text of the field is laid out once more, in a box that is as wide, and is gone again before anything is painted. A password isn't: there `getRect` gives `null`, and the anchor is the whole field. In a text of many thousand letters each call takes a few milliseconds.",
+      text: "A browser says where the caret of an editor is, and nothing about that of a field. So the text of the field is laid out once more, in a box that is as wide, and is gone again before anything is painted. A password isn't, and a date or a color has no caret: there `getRect` gives `null`, and the anchor is the whole field. In a text of many thousand letters each call takes a few milliseconds.",
     },
   ],
   signature: "useCaretPlace(ref: RefObject<HTMLElement | null>): UseCaretPlaceReturn",
