@@ -1102,15 +1102,18 @@ test.describe("the till", () => {
 test.describe("an order", () => {
   test("can be looked up on a device that has none, and the page rests until then", async ({
     page,
+    browserName,
   }) => {
     const errors: string[] = [];
     page.on("pageerror", ({ message }) => errors.push(message));
     await openTemplate(page, { id, show: "/orders/" });
     const field = page.getByLabel(orderWords.find.number);
     await expect(field).toBeVisible();
-    const client = await page.context().newCDPSession(page);
-    await client.send("Performance.enable");
+    // Only this one tells how long its scripts have worked.
+    const client = browserName === "chromium" && (await page.context().newCDPSession(page));
+    if (client) await client.send("Performance.enable");
     const worked = async () => {
+      if (!client) return 0;
       const { metrics } = await client.send("Performance.getMetrics");
       return metrics.find(({ name }) => name === "ScriptDuration")?.value ?? Number.NaN;
     };
