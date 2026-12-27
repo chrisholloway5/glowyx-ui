@@ -33,7 +33,7 @@ In a Select, the label of a group of options is `SelectGroupLabel`, which shadcn
 - Importing one component doesn't bundle the rest. (Next.js with webpack needs [one setting](FAQ#does-it-work-with-nextjs) for that.) The styles of all come in one file, unless you [take only what you use](FAQ#how-much-does-it-add-to-my-app).
 - A component's own code has a limit of a few kilobytes. One that needs more says why, too.
 - No 3D, WebGL, chart or animation libraries.
-- The runtime dependencies are Base UI, `class-variance-authority`, `cn` and `lucide-react`.
+- The runtime dependencies are Base UI, `class-variance-authority`, `cn` and `lucide-react`. The Rich Text Editor alone also needs Lexical, which you install yourself.
 
 ## 6. Works with server rendering
 Components never touch `window` or `document` when a module loads. Interactive components carry `"use client"`, so a Next.js App Router page can import them directly. The ones that are only markup, such as Card and Badge, render on the server. CI renders every example on a server and hydrates it, on React 18 and on 19.

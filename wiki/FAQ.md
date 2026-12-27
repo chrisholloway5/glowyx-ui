@@ -18,7 +18,7 @@ Glowyx UI adds animated effects, icons of its own, and components for special jo
 ### How is it different from MUI?
 MUI's Material UI is a package that follows Google's Material Design and is styled with Emotion by default. Its companion packages, MUI X, add a data grid, date pickers and charts.
 
-Glowyx UI has a design of its own, styled with CSS variables and Tailwind CSS classes. You can install it, or copy any component's source and change it. Date pickers and charts are in the same package. There is no data grid in one piece: you put one together from [Table](https://glowyx-ui.com/docs/components/table/), the hook [useDataTable](https://glowyx-ui.com/docs/hooks/use-data-table/), and a toolbar, filters and pages that go with them.
+Glowyx UI has a design of its own, styled with CSS variables and Tailwind CSS classes. You can install it, or copy any component's source and change it. Its [Data Grid](https://glowyx-ui.com/docs/components/data-grid/), date pickers and charts are in the same package.
 
 ### Do I need Tailwind CSS?
 Only to copy the source. The npm package comes with a prebuilt stylesheet, `glowyx-ui/styles.css`, for apps without it.
@@ -43,10 +43,10 @@ Yes. Import one from its own path, as in `import { CalendarIcon } from "glowyx-u
 We build to WCAG 2.2, level AA. The parts with hard keyboard and focus rules, such as Dialog, Menu, Select and Tabs, are built on Base UI, and every component, chart and effect is checked with axe. Effects hold still, or only fade, when the system asks for less motion. The docs list [what we test, what we don't, and the gaps we know of](https://glowyx-ui.com/docs/accessibility/).
 
 ### How stable is it?
-Until 1.0, names and props may change in a minor version, such as 0.3.0. The [changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) lists every change and what to do about it. Patch versions, such as 0.2.1, never break anything.
+From 1.0.1 on, names and props keep working within one first number: what breaks something waits for 2.0.0. The [changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) lists every change and what to do about it.
 
 ### How do I update?
-`npm update` takes new patch versions only. For a new minor version, such as from 0.1 to 0.2, read its part of the changelog and run `npm install glowyx-ui@latest`. Copied components stay as they are until you add them again. Add all of yours in one command, because they share files.
+`npm update` takes new versions with the same first number, such as 1.1.0 after 1.0.1. It doesn't go from 0.3.0 to 1.0.1, which has another licence: read its part of the changelog and run `npm install glowyx-ui@latest`. Copied components stay as they are until you add them again. Add all of yours in one command, because they share files.
 
 ### Can I request a component?
 Please do: [open a component request](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=component_request.yml). 👍 reactions on existing requests count as votes.

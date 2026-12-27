@@ -6,7 +6,7 @@ The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](h
 
 If a name isn't here, it may be under another. The search in the [docs](https://glowyx-ui.com/), Ctrl+K or ⌘K, knows what others call a thing: "modal" finds Dialog.
 
-The npm package has all of this but the fonts and the templates. Copy a template with the shadcn CLI, as in `npx shadcn@latest add https://glowyx-ui.com/r/analytics-dashboard.json`. The CLI brings our Card, Table and the rest with it, and asks before it replaces files of the same names from shadcn/ui: the dashboard needs ours.
+The npm package has all of this but the sections, the fonts and the templates. The page of each template has the command that copies it. Copy a section with the shadcn CLI, as in `npx shadcn@latest add https://glowyx-ui.com/r/analytics-dashboard.json`. The CLI brings our Card, Table and the rest with it, and asks before it replaces files of the same names from shadcn/ui: the dashboard needs ours.
 
 <!-- sync:contents -->
 

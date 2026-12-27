@@ -30,6 +30,8 @@ glowyx-ui/
 │  └─ e2e/                     the site's browser tests
 ├─ apps/figma/                 the plugin that draws the Figma kit
 ├─ scripts/                    builds and checks, written in TypeScript and run by Node
+├─ templates/                  whole templates, a Next.js project each
+├─ examples/vite/              the small starter app that opens in StackBlitz
 ├─ registry.json               copy-registry manifest, written by sync
 ├─ docs/                       guides for contributors and for releasing
 └─ wiki/                       this wiki's source (published by a GitHub Action)
@@ -68,7 +70,7 @@ The icon set is drawn as data. `scripts/icons/build.ts`, part of `npm run build`
 ## Route 1: the npm package
 
 - ESM with type declarations. Modules are kept separate so tree-shaking and `"use client"` work.
-- Each component also has a path of its own, such as `glowyx-ui/button`.
+- Each component also has a path of its own, such as `glowyx-ui/button`. The Rich Text Editor has only that, `glowyx-ui/rich-text-editor`, and needs Lexical, which you install yourself.
 - `glowyx-ui/styles.css` is a **prebuilt** stylesheet for apps without Tailwind.
 - `glowyx-ui/theme.css` is for Tailwind CSS v4 apps. It holds the theme tokens and tells Tailwind to scan the package for class names.
 - `glowyx-ui/theme-only.css` holds the tokens without that. The package's command, `glowyx-ui sources`, writes the lines that tell Tailwind which files an app uses. It is plain JavaScript in `packages/ui/bin`.
@@ -120,6 +122,7 @@ The [CI workflow](https://github.com/chrisholloway5/glowyx-ui/blob/main/.github/
 | Pieces | The same browser checks for every example, section and table of variants of the touched pieces: console, accessibility, narrow screens, large text, right to left, focus, reduced motion, forced colours and more |
 | Browser tests | The prebuilt stylesheet, and the touched pieces' own tests; some also in Firefox and WebKit |
 | Docs site, and in a browser | Builds the site as it goes online, weighs it and tests it |
+| Template | Builds each touched whole template, tries its download in an empty folder and tests its pages in a browser |
 | CI passed | One result for all of the above. It is red when a job that had to run failed or was left out (`scripts/repo/passed.ts`) |
 
 ## Other automation
@@ -133,5 +136,7 @@ The [CI workflow](https://github.com/chrisholloway5/glowyx-ui/blob/main/.github/
 | CodeQL | Security scanning of code and workflows |
 | Dependency review | Fails a pull request that adds a vulnerable dependency |
 | OpenSSF Scorecard | Supply-chain security score, weekly and on `main` |
+| Every browser | Weekly and before a release: runs the rest of the pieces' own browser tests in Firefox and WebKit, and all of them in Chromium with React 18 |
+| GitHub Packages | Once a day, copies the newest version on npm into GitHub's own list of packages |
 | Wiki | Publishes `wiki/` to this wiki |
 | Dependabot | Proposes updates of GitHub Actions and npm packages |

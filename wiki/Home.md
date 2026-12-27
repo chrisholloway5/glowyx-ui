@@ -21,7 +21,7 @@ Every component can be used **two ways**:
 
 The [README](https://github.com/chrisholloway5/glowyx-ui#get-started) has the steps for both, with an example to paste into a new app. The guides to [Next.js](https://glowyx-ui.com/docs/nextjs/) and [Vite](https://glowyx-ui.com/docs/vite/) start from an empty folder.
 
-Until 1.0, names and props may change between minor versions, such as 0.2 and 0.3. The [changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) says what to do about each change.
+From 1.0.1 on, names and props keep working within one first number: what breaks something waits for 2.0.0. The [changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) lists every change.
 
 ## Start here
 
