@@ -543,7 +543,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 - [ ] **Eight more whole templates:** Event, Course, Help Desk, Project Tool, Customer Management, Identity and Access, Staff Portal and System Monitoring.
 - [ ] **About 180 more sections and pages:** front pages for different trades, dashboards for money, sales, people and projects, mail and chat apps, and pages for tickets and bookings.
-- [ ] **About 90 components** for tables, boards, maps, files and texts, among them a data grid, a file tree and a street map.
+- [ ] **About 90 components** for tables, boards, maps, files and texts, among them a file tree and a street map.
 - [ ] **More charts,** among them a scatter chart, a treemap and a sankey chart.
 - [ ] **About 30 effects,** among them sparkles, parallax and a globe.
 - [ ] **About 40 themes,** the first eleven of them named below, and a small panel in which people choose one.
