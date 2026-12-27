@@ -16,7 +16,7 @@ const ownProps: PropDocs<DomainRecordsOwnProps> = {
   onCheck: {
     type: "() => unknown",
     description:
-      "Looks at the entries again; a promise shows as busy. Without it nothing is checked.",
+      "Looks at the entries again; a promise shows as busy, until the new entries are there. Without it nothing is checked.",
   },
   checkedAt: {
     type: "string | number | Date",
@@ -74,7 +74,7 @@ export default {
     {
       id: "checking",
       title: "Looking up is yours",
-      text: "The browser cannot look up DNS. onCheck asks your server, which looks and hands back new records. It runs on a press, and by itself after 15 and 30 seconds, then 1, 2, 5 and every 10 minutes, while something required is missing and the page can be seen.",
+      text: "The browser cannot look up DNS. onCheck asks your server, which looks and hands back new records. It runs on a press, and by itself after 15 and 30 seconds, then 1, 2, 5 and every 10 minutes, while something required is missing and the page can be seen. A press begins that anew, for whoever presses has just changed something.",
     },
     {
       id: "faults",
@@ -85,5 +85,5 @@ export default {
   props: [{ component: "DomainRecords", rows: ownProps, inherits: renderNote("div") }],
   variants: { axes: { size: ["sm", "md", "lg"] } },
   accessibility:
-    "A table with a heading for each column and a caption with the domain. Each copy button names what it copies. A change of state is said once, and every state has a sign and a word. On a narrow screen the cells stand under each other with their headings.",
+    "A table with a heading for each column and a caption with the domain. Each copy button names what it copies. A change of state is said once, a press also says when nothing has changed, and every state has a sign and a word. On a narrow screen the cells stand under each other with their headings.",
 } as const satisfies Item;

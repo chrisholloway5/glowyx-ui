@@ -15,94 +15,32 @@ import { useAnnounce } from "../../hooks/use-announce.js";
 import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useInterval } from "../../hooks/use-interval.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
+import {
+  type DomainRecord,
+  type DomainRecordStatus,
+  type DomainRecordsLabels,
+  defaultLabels,
+  entryOf,
+  hintOf,
+  namesOf,
+} from "../../lib/domain-records-words.js";
 import type { InstantLike } from "../../lib/time-zone.js";
 import { Button } from "./button.js";
 import { CopyButton } from "./copy-button.js";
 import { RelativeTime } from "./relative-time.js";
 import { Switch } from "./switch.js";
 
-export type DomainRecordStatus = "found" | "missing" | "wrong" | "checking";
-
-/** One entry to set at the domain's provider. */
-export interface DomainRecord {
-  id: string;
-  type: "TXT" | "CNAME" | "MX" | "A" | "AAAA";
-  /** The whole name, the part before the domain, or "@" for the domain itself. */
-  name: string;
-  value: string;
-  priority?: number | undefined;
-  status: DomainRecordStatus;
-  /** What was found at the name instead. */
-  found?: readonly string[] | undefined;
-  /** The name at which the value was found instead. */
-  foundAt?: string | undefined;
-  /** Not needed for the domain to work. */
-  optional?: boolean | undefined;
-}
-
-export interface DomainRecordsLabels {
-  /** The name of the table. Default "Entries for example.com". */
-  table: (domain: string) => string;
-  /** The column headings. Default "Type". */
-  type: string;
-  /** Default "Name". */
-  name: string;
-  /** Default "Value". */
-  value: string;
-  /** Default "State". */
-  state: string;
-  /** Default "Priority 10". */
-  priority: (priority: number) => string;
-  /** Default "Optional". */
-  optional: string;
-  /** Default "Found". */
-  found: string;
-  /** Default "Not found yet". */
-  missing: string;
-  /** Default "Another value". */
-  wrong: string;
-  /** Default "Checking". */
-  checking: string;
-  /** An entry in a sentence. `name` is given when two have the same kind. Default "TXT entry". */
-  entry: (type: string, name: string | undefined) => string;
-  /** Default "Copy the name of the TXT entry". */
-  copyName: (entry: string) => string;
-  /** Default "Copy the value of the TXT entry". */
-  copyValue: (entry: string) => string;
-  /** Default "Copied". */
-  copied: string;
-  /** Default "Not copied". */
-  notCopied: string;
-  /** Said when an entry changes. Default "TXT entry found". */
-  said: (entry: string, status: Exclude<DomainRecordStatus, "checking">) => string;
-  /** Before what was found. Default "Found instead:". */
-  instead: string;
-  /** Default "The value was saved with quotes around it. Save it without them." */
-  quoted: string;
-  /** Default "The domain was added to the end of the value. Put a dot after the last letter." */
-  dot: string;
-  /** Default "The domain stands twice in the name. Enter only _verify." */
-  doubled: (shortName: string) => string;
-  /** Default "Short names". */
-  shortNames: string;
-  /** Default "Check now". */
-  check: string;
-  /** Before the time of the last check. Default "Last checked". */
-  checked: string;
-  /** Default "All entries are found." */
-  all: string;
-  /** Default "A change can take a while. This can take up to 48 hours." */
-  wait: string;
-  /** Default "The entries couldn't be checked. Try again." */
-  failed: string;
-}
+export type { DomainRecord, DomainRecordStatus, DomainRecordsLabels };
 
 export interface DomainRecordsOwnProps {
   /** The domain the entries are for, such as `"example.com"`. */
   domain: string;
   /** The entries, and how each stands. */
   records: readonly DomainRecord[];
-  /** Looks at the entries again; a promise shows as busy. Without it nothing is checked. Default: none. */
+  /**
+   * Looks at the entries again; a promise shows as busy, until the new entries are there. Without it
+   * nothing is checked. Default: none.
+   */
   onCheck?: (() => unknown) | undefined;
   /** When they were last looked at. Default: none. */
   checkedAt?: InstantLike | undefined;
@@ -123,64 +61,8 @@ export interface DomainRecordsOwnProps {
 export type DomainRecordsProps = DomainRecordsOwnProps &
   Omit<ComponentPropsWithoutRef<"div">, keyof DomainRecordsOwnProps>;
 
-const defaultLabels: DomainRecordsLabels = {
-  table: (domain) => `Entries for ${domain}`,
-  type: "Type",
-  name: "Name",
-  value: "Value",
-  state: "State",
-  priority: (priority) => `Priority ${priority}`,
-  optional: "Optional",
-  found: "Found",
-  missing: "Not found yet",
-  wrong: "Another value",
-  checking: "Checking",
-  entry: (type, name) => (name === undefined ? `${type} entry` : `${type} entry ${name}`),
-  copyName: (entry) => `Copy the name of the ${entry}`,
-  copyValue: (entry) => `Copy the value of the ${entry}`,
-  copied: "Copied",
-  notCopied: "Not copied",
-  said: (entry, status) =>
-    `${entry} ${{ found: "found", missing: "not found yet", wrong: "has another value" }[status]}`,
-  instead: "Found instead:",
-  quoted: "The value was saved with quotes around it. Save it without them.",
-  dot: "The domain was added to the end of the value. Put a dot after the last letter.",
-  doubled: (shortName) => `The domain stands twice in the name. Enter only ${shortName}.`,
-  shortNames: "Short names",
-  check: "Check now",
-  checked: "Last checked",
-  all: "All entries are found.",
-  wait: "A change can take a while. This can take up to 48 hours.",
-  failed: "The entries couldn't be checked. Try again.",
-};
-
 /** How long it waits before it looks again, one step longer each time. */
 const PACE = [15_000, 30_000, 60_000, 120_000, 300_000, 600_000];
-
-const bare = (name: string) => name.replace(/\.$/, "");
-
-/** The whole name of an entry, and the part before the domain. */
-function namesOf(name: string, domain: string): { whole: string; short: string } {
-  const given = bare(name);
-  const end = `.${domain}`;
-  const whole =
-    given === "@" || given === domain ? domain : given.endsWith(end) ? given : `${given}${end}`;
-  return { whole, short: whole === domain ? "@" : whole.slice(0, -end.length) };
-}
-
-/** One of the faults that people make at their provider, in words. */
-function hintOf(record: DomainRecord, domain: string, words: DomainRecordsLabels) {
-  if (record.status === "found") return undefined;
-  const { whole, short } = namesOf(record.name, domain);
-  if (record.foundAt !== undefined && bare(record.foundAt) === `${whole}.${domain}`) {
-    return words.doubled(short);
-  }
-  for (const found of record.found ?? []) {
-    if (found === `"${record.value}"` || found === `'${record.value}'`) return words.quoted;
-    if (bare(found) === `${bare(record.value)}.${domain}`) return words.dot;
-  }
-  return undefined;
-}
 
 const icons = {
   found: CircleCheckIcon,
@@ -193,7 +75,7 @@ const sizeClasses = { sm: "text-xs", md: "text-sm", lg: "text-base" };
 const cellClasses =
   "border-border border-t p-2 text-start align-top @max-2xl:block @max-2xl:border-0 @max-2xl:py-1";
 const headClasses = "p-2 text-start font-medium text-muted-foreground";
-const textClasses = "min-w-0 break-all font-mono";
+const textClasses = "min-w-0 whitespace-pre-wrap break-all font-mono";
 
 /** The name of a column in front of its cell, where the columns stand one under the other. */
 function Heading({ children }: { children: ReactNode }) {
@@ -236,52 +118,63 @@ export const DomainRecords = forwardRef<HTMLDivElement, DomainRecordsProps>(func
   const [short, setShort] = useState({ given: shortProp, on: shortProp });
   if (short.given !== shortProp) setShort({ given: shortProp, on: shortProp });
 
-  /** The domain whose check runs, and the one whose last check failed. */
-  const [busy, setBusy] = useState<string>();
-  const [failed, setFailed] = useState<string>();
-  const [step, setStep] = useState(0);
-  const latest = useRef(0);
-  const running = useRef<string>(undefined);
+  const fresh = { domain, busy: false, failed: false, step: 0 };
+  const [last, setRun] = useState(fresh);
+  // Another domain begins anew: what came of the checks before is about something else.
+  const run = last.domain === domain ? last : fresh;
+  if (run !== last) setRun(run);
+  const change = (part: Partial<typeof fresh>) => setRun((before) => ({ ...before, ...part }));
 
-  const check = () => {
-    if (running.current === domain) return;
-    running.current = domain;
-    latest.current += 1;
-    const turn = latest.current;
-    setBusy(domain);
-    setFailed(undefined);
+  /** What was there last, leaving out that an entry was being checked. */
+  const seen = useRef({
+    domain,
+    states: new Map<string, DomainRecordStatus>(),
+    checkedAt: "",
+    failed: false,
+  });
+  /** The last check: whether it runs, and what somebody who pressed waits to hear. */
+  const turn = useRef({ runs: false, pressed: false, ended: false });
+
+  const check = (pressed = false) => {
+    if (turn.current.runs) return;
+    const mine = { runs: true, pressed, ended: false };
+    turn.current = mine;
+    // Whoever presses has just changed something, and wants to see it soon.
+    change(
+      pressed
+        ? { busy: true, failed: false, step: 0 }
+        : { busy: true, step: Math.min(run.step + 1, PACE.length - 1) },
+    );
+    if (pressed) announce(words.checking);
     const done = (ok: boolean) => {
-      // A newer check has begun: this answer is about something else.
-      if (turn !== latest.current) return;
-      running.current = undefined;
-      setBusy(undefined);
-      if (!ok) setFailed(domain);
+      // The domain has changed: this answer is about something else.
+      if (turn.current !== mine) return;
+      mine.runs = false;
+      mine.ended = ok;
+      change({ busy: false, failed: !ok });
     };
-    return new Promise((resolve) => resolve(onCheck?.())).then(
+    return new Promise((resolve) => {
+      const answer = onCheck?.();
+      // Without a promise nobody knows when the news are there.
+      if (!(answer instanceof Object && "then" in answer)) mine.pressed = false;
+      resolve(answer);
+    }).then(
       () => done(true),
       () => done(false),
     );
   };
 
   const waiting = records.some((record) => !record.optional && record.status !== "found");
-  useInterval(
-    () => {
-      setStep((last) => Math.min(last + 1, PACE.length - 1));
-      return check();
-    },
-    checkAgain && onCheck && waiting ? (PACE[step] as number) : null,
-    { whenHidden: "pause" },
-  );
+  useInterval(() => check(), checkAgain && onCheck && waiting ? (PACE[run.step] as number) : null, {
+    whenHidden: "pause",
+  });
 
-  const many = (type: DomainRecord["type"]) =>
-    records.filter((record) => record.type === type).length > 1;
-  const entryOf = (record: DomainRecord) =>
-    words.entry(record.type, many(record.type) ? namesOf(record.name, domain).short : undefined);
-
-  /** How each entry stood last, leaving out that it was being checked. */
-  const seen = useRef({ domain, states: new Map<string, DomainRecordStatus>() });
   useEffect(() => {
-    if (seen.current.domain !== domain) seen.current = { domain, states: new Map() };
+    if (seen.current.domain !== domain) {
+      seen.current = { domain, states: new Map(), checkedAt: "", failed: false };
+      turn.current = { runs: false, pressed: false, ended: false };
+      announce("");
+    }
     const { states } = seen.current;
     const news: string[] = [];
     for (const record of records) {
@@ -289,11 +182,22 @@ export const DomainRecords = forwardRef<HTMLDivElement, DomainRecordsProps>(func
       if (status === "checking") continue;
       const before = states.get(record.id);
       if (before !== undefined && before !== status) {
-        news.push(words.said(entryOf(record), status));
+        news.push(words.said(entryOf(record, records, domain, words), status));
       }
       states.set(record.id, status);
     }
+    const { current } = turn;
     if (news.length) announce(news.join(". "));
+    else if (current.pressed && current.ended) announce(words.unchanged);
+    if (news.length || current.ended) current.pressed = false;
+
+    // Newer facts than the check that failed.
+    const at = String(checkedAt);
+    if (run.failed && seen.current.failed && (news.length || at !== seen.current.checkedAt)) {
+      change({ failed: false });
+    }
+    seen.current.checkedAt = at;
+    seen.current.failed = run.failed;
   });
 
   useFocusHandover(
@@ -315,7 +219,9 @@ export const DomainRecords = forwardRef<HTMLDivElement, DomainRecordsProps>(func
   const summary = !records.length
     ? undefined
     : !waiting
-      ? words.all
+      ? records.every((record) => record.status === "found")
+        ? words.all
+        : words.needed
       : records.some((record) => record.status === "missing" || record.status === "wrong")
         ? words.wait
         : undefined;
@@ -351,15 +257,15 @@ export const DomainRecords = forwardRef<HTMLDivElement, DomainRecordsProps>(func
         </caption>
         <thead data-slot="domain-records-head" className="@max-2xl:sr-only">
           <tr role="row" data-slot="domain-records-head-row">
-            {[words.type, words.name, words.value, words.state].map((heading) => (
+            {(["type", "name", "value", "state"] as const).map((column) => (
               <th
-                key={heading}
+                key={column}
                 role="columnheader"
                 scope="col"
                 data-slot="domain-records-column"
                 className={headClasses}
               >
-                {heading}
+                {words[column]}
               </th>
             ))}
           </tr>
@@ -368,7 +274,7 @@ export const DomainRecords = forwardRef<HTMLDivElement, DomainRecordsProps>(func
           {records.map((record) => {
             const names = namesOf(record.name, domain);
             const name = short.on ? names.short : names.whole;
-            const entry = entryOf(record);
+            const entry = entryOf(record, records, domain, words);
             const hint = hintOf(record, domain, words);
             const Icon = icons[record.status];
             return (
@@ -455,7 +361,7 @@ export const DomainRecords = forwardRef<HTMLDivElement, DomainRecordsProps>(func
         </tbody>
       </table>
       {summary && <p data-slot="domain-records-summary">{summary}</p>}
-      {failed === domain && (
+      {run.failed && (
         <p role="alert" data-slot="domain-records-problem" className="text-destructive">
           {words.failed}
         </p>
@@ -465,9 +371,9 @@ export const DomainRecords = forwardRef<HTMLDivElement, DomainRecordsProps>(func
           <Button
             variant="outline"
             size="sm"
-            loading={busy === domain}
+            loading={run.busy}
             data-slot="domain-records-check"
-            onClick={() => void check()}
+            onClick={() => void check(true)}
           >
             {words.check}
           </Button>
