@@ -35,12 +35,19 @@ export default {
     "chromebook",
   ],
   imports: ["Button", "usePlatform"],
-  usage: `export function Download() {
+  usage: `const files = {
+  windows: { name: "Windows", href: "/app.exe" },
+  macos: { name: "Mac", href: "/app.dmg" },
+};
+
+export function Download() {
   const { system } = usePlatform();
+  // On a server, on a phone and on a rarer system: the page with all of them.
+  const file = system === "windows" || system === "macos" ? files[system] : null;
 
   return (
-    <Button render={<a href={system === "macos" ? "/app.dmg" : "/app.exe"} />}>
-      {system === "macos" ? "Download for Mac" : "Download for Windows"}
+    <Button nativeButton={false} render={<a href={file?.href ?? "/downloads"} />}>
+      {file ? "Download for " + file.name : "All downloads"}
     </Button>
   );
 }`,
