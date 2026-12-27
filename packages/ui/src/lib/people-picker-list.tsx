@@ -1,0 +1,493 @@
+"use client";
+
+import { cn } from "cn";
+import {
+  type ForwardedRef,
+  forwardRef,
+  type KeyboardEvent,
+  type ReactElement,
+  type ReactNode,
+  type RefObject,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxGroup,
+  ComboboxGroupLabel,
+  ComboboxInput,
+  type ComboboxInputProps,
+  ComboboxItem,
+  ComboboxList,
+} from "../components/ui/combobox.js";
+import {
+  MultiSelect,
+  MultiSelectChip,
+  MultiSelectContent,
+  MultiSelectField,
+  MultiSelectGroup,
+  MultiSelectGroupLabel,
+  MultiSelectItem,
+  MultiSelectList,
+} from "../components/ui/multi-select.js";
+import {
+  type AsyncOptionsPage,
+  type AsyncOptionsRequest,
+  useAsyncOptions,
+} from "../hooks/use-async-options.js";
+import { useMergedRefs } from "../hooks/use-merged-refs.js";
+import type { FieldSize } from "./field-styles.js";
+import { PickerAddText, type PickerListLabels, PickerStatus } from "./people-picker-status.js";
+
+export { type PickerListLabels, pickerListLabels } from "./people-picker-status.js";
+
+/** One option of the list. `id` is the value, and no two rows have the same. */
+export interface PickerRow<Item> {
+  id: string;
+  item: Item;
+  /** How far it stands in, such as a member below its team. Default `0`. */
+  level?: number | undefined;
+}
+
+export interface PickerGroup<Item> {
+  /** A heading above the rows. */
+  label?: string | undefined;
+  rows: readonly PickerRow<Item>[];
+}
+
+/** The last row, which makes a new record. */
+export interface PickerAdd {
+  label: string;
+  busy: boolean;
+  /** Why it failed, shown in the row. */
+  error?: string | undefined;
+  run: () => void;
+}
+
+export type PickerReason = "choose" | "remove" | "clear" | "create";
+
+type InputProps = Omit<
+  ComboboxInputProps,
+  | "children"
+  | "clearLabel"
+  | "defaultValue"
+  | "form"
+  | "name"
+  | "onChange"
+  | "size"
+  | "triggerLabel"
+  | "value"
+>;
+
+export interface PickerListProps<Item> extends InputProps {
+  load: (request: AsyncOptionsRequest) => Promise<AsyncOptionsPage<Item>>;
+  getId: (item: Item) => string;
+  /** The name of an item: what the field and the chip say. */
+  getText: (item: Item) => string;
+  /** Items the page has already, so that chosen ids have their names. */
+  knownItems?: readonly Item[] | undefined;
+  /** Puts what `load` gave into groups. `query` is empty before anybody types. */
+  arrange?: ((items: readonly Item[], query: string) => readonly PickerGroup<Item>[]) | undefined;
+  /** What a row shows. */
+  renderRow: (row: PickerRow<Item>) => ReactNode;
+  /** What a row is called, for a screen reader. */
+  rowName: (row: PickerRow<Item>) => string;
+  /** Why a row can't be chosen. It stays within reach of the keys. */
+  reasonOf?: ((item: Item) => string | undefined) | undefined;
+  /** A key on the highlighted row. `true` when it was taken. */
+  onRowKey?: ((key: string, row: PickerRow<Item>) => boolean) | undefined;
+  /** A row was taken. `true` when that did something else than choosing it. */
+  onRowPress?: ((row: PickerRow<Item>) => boolean) | undefined;
+  add?: ((query: string) => PickerAdd | undefined) | undefined;
+  /** A chip of its own: what stands before the name, and in place of it. */
+  chip?:
+    | ((id: string, item: Item | undefined) => { media?: ReactNode; text?: ReactNode })
+    | undefined;
+  multiple: boolean;
+  /** The chosen ids. The picker holds them. */
+  value: readonly string[];
+  onChange: (ids: string[], items: Item[], reason: PickerReason, cancel: () => void) => void;
+  max?: number | undefined;
+  labels: PickerListLabels;
+  size?: FieldSize | undefined;
+  delay?: number | undefined;
+  name?: string | undefined;
+  form?: string | undefined;
+  onError?: ((error: unknown) => void) | undefined;
+  open?: boolean | undefined;
+  defaultOpen?: boolean | undefined;
+  onOpenChange?: ((open: boolean) => void) | undefined;
+  container?:
+    | HTMLElement
+    | ShadowRoot
+    | null
+    | RefObject<HTMLElement | ShadowRoot | null>
+    | undefined;
+  /** Says what has to be said below the field. */
+  below?: ReactNode | undefined;
+}
+
+const ADD = "glowyx:add";
+type BaseKeyboardEvent = KeyboardEvent<HTMLInputElement> & { preventBaseUIHandler: () => void };
+
+function PickerListInner(
+  {
+    load,
+    getId,
+    getText,
+    knownItems,
+    arrange,
+    renderRow,
+    rowName,
+    reasonOf,
+    onRowKey,
+    onRowPress,
+    add,
+    chip,
+    multiple,
+    value,
+    onChange,
+    max,
+    labels: words,
+    size,
+    delay,
+    name,
+    form,
+    onError,
+    open: openProp,
+    defaultOpen = false,
+    onOpenChange,
+    container,
+    below,
+    placeholder,
+    required,
+    readOnly,
+    disabled,
+    onKeyDown,
+    ...props
+  }: PickerListProps<unknown>,
+  forwardedRef: ForwardedRef<HTMLInputElement>,
+): ReactElement {
+  const input = useRef<HTMLInputElement>(null);
+  const ref = useMergedRefs(forwardedRef, input);
+
+  // Whatever has come, so that a chosen one keeps its name.
+  const known = useRef(new Map<string, unknown>());
+  for (const item of knownItems ?? []) known.current.set(getId(item), item);
+
+  const {
+    items,
+    status,
+    hasMore,
+    loadMore,
+    retry,
+    query,
+    setQuery,
+    onOpenChange: tell,
+    statusText,
+  } = useAsyncOptions<unknown>({
+    load: async (request) => {
+      try {
+        const page = await load(request);
+        for (const item of page.items) known.current.set(getId(item), item);
+        return page;
+      } catch (error) {
+        if (!request.signal.aborted) (onError ?? console.error)(error);
+        throw error;
+      }
+    },
+    delay,
+    labels: { loading: words.loading, error: words.error },
+  });
+
+  const [ownOpen, setOwnOpen] = useState(defaultOpen);
+  const isOpen = openProp ?? ownOpen;
+  useEffect(() => tell(isOpen), [tell, isOpen]);
+
+  // ---- The rows. While the next answer is on its way, the old ones stay.
+
+  const isOutdated = status === "waiting" || status === "loading";
+  const answer = { items, query: query.trim() };
+  const [kept, setKept] = useState(answer);
+  if (!isOutdated && (kept.items !== items || kept.query !== answer.query)) setKept(answer);
+  const shown = isOutdated ? kept : answer;
+  // Before the first answer there is nothing to arrange.
+  const isUnasked = status === "idle" || (isOutdated && shown.items.length === 0);
+  const groups = isUnasked
+    ? []
+    : (arrange?.(shown.items, shown.query) ?? [
+        { rows: shown.items.map((item) => ({ id: getId(item), item })) },
+      ]);
+  const rows = new Map<string, PickerRow<unknown>>();
+  const listed: { label?: string | undefined; items: string[] }[] = [];
+  for (const group of groups) {
+    const ids: string[] = [];
+    for (const row of group.rows) {
+      // The first one counts, so that "Me" or "lately" isn't there again among the results.
+      if (rows.has(row.id)) continue;
+      rows.set(row.id, row);
+      known.current.set(getId(row.item), row.item);
+      ids.push(row.id);
+    }
+    if (ids.length > 0) listed.push({ label: group.label, items: ids });
+  }
+  const extra = add?.(query.trim());
+  if (extra) listed.push({ items: [ADD] });
+  const isGrouped = listed.some((group) => group.label !== undefined);
+  const entries: unknown[] = isGrouped ? listed : listed.flatMap((group) => group.items);
+
+  const textOf = (id: unknown) => {
+    const item = known.current.get(id as string);
+    return item === undefined ? String(id) : getText(item);
+  };
+
+  const isLoading = isOutdated || status === "loading-more";
+  const isBare = rows.size === 0 && !extra;
+
+  // ---- Further pages.
+
+  const [list, setList] = useState<HTMLDivElement | null>(null);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a further page has a new last row
+  useEffect(() => {
+    if (!isOpen || !hasMore) return;
+    const last = list?.lastElementChild;
+    if (!last || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (seen) => seen.some(({ isIntersecting }) => isIntersecting) && loadMore(),
+      { root: list, rootMargin: "96px" },
+    );
+    observer.observe(last);
+    return () => observer.disconnect();
+  }, [isOpen, hasMore, list, loadMore, rows.size]);
+
+  // ---- Keys and presses.
+
+  const highlighted = useRef<string>(undefined);
+  const keepsOpen = useRef(false);
+  const retryButton = useRef<HTMLButtonElement>(null);
+
+  const onInputKeyDown = (event: BaseKeyboardEvent) => {
+    onKeyDown?.(event);
+    if (event.defaultPrevented || event.nativeEvent.isComposing) return;
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || !isOpen) return;
+    const { key: pressed, currentTarget: field } = event;
+    const stop = () => {
+      event.preventDefault();
+      event.preventBaseUIHandler();
+    };
+    // The options are still those of the text before.
+    if (pressed === "Enter" && isOutdated) return stop();
+    if ((pressed === "Tab" || pressed === "ArrowDown") && retryButton.current) {
+      stop();
+      retryButton.current.focus();
+      return;
+    }
+    if (pressed !== "ArrowLeft" && pressed !== "ArrowRight") return;
+    const row = highlighted.current === undefined ? undefined : rows.get(highlighted.current);
+    if (!row || !onRowKey) return;
+    // Right to left, the arrow that opens points the other way.
+    const isRtl = getComputedStyle(field).direction === "rtl";
+    const forward = pressed === (isRtl ? "ArrowLeft" : "ArrowRight");
+    if (onRowKey(forward ? "open" : "close", row)) stop();
+  };
+
+  /** `false` when the press did something else, or was refused. */
+  const press = (next: readonly string[], cancel: () => void): void => {
+    const added = next.find((id) => !value.includes(id));
+    const refuse = () => {
+      cancel();
+      keepsOpen.current = true;
+    };
+    if (added === ADD) {
+      refuse();
+      if (!extra?.busy) extra?.run();
+      return;
+    }
+    const row = added === undefined ? undefined : rows.get(added);
+    if (row && (reasonOf?.(row.item) !== undefined || onRowPress?.(row))) {
+      refuse();
+      return;
+    }
+    const found = next.flatMap((id) => known.current.get(id) ?? []);
+    let reason: PickerReason = "choose";
+    if (next.length === 0) reason = "clear";
+    else if (added === undefined) reason = "remove";
+    onChange([...next], found, reason, cancel);
+  };
+
+  const changeOpen = (open: boolean, reason: string) => {
+    onOpenChange?.(open);
+    setOwnOpen(open);
+    if (open && reason !== "input-change") setQuery("", { reason: "none" });
+  };
+
+  const shared = {
+    filter: null,
+    itemToStringLabel: textOf,
+    itemToStringValue: String,
+    open: isOpen,
+    onInputValueChange: (text: string, details: { reason: string }) => {
+      if (details.reason === "input-change" || details.reason === "clear-press") {
+        setQuery(text, details);
+      }
+    },
+    onItemHighlighted: (id: unknown) => {
+      highlighted.current = id as string | undefined;
+    },
+    onOpenChangeComplete: (open: boolean) => {
+      if (!open) setQuery("", { reason: "none" });
+    },
+    name,
+    form,
+    required,
+    readOnly,
+    disabled,
+  };
+  const field = {
+    ...props,
+    ref,
+    size,
+    placeholder,
+    onKeyDown: onInputKeyDown,
+  };
+
+  const Item = multiple ? MultiSelectItem : ComboboxItem;
+  const Group = multiple ? MultiSelectGroup : ComboboxGroup;
+  const GroupLabel = multiple ? MultiSelectGroupLabel : ComboboxGroupLabel;
+
+  const drawRow = (id: string): ReactNode => {
+    if (id === ADD && extra) {
+      return (
+        <Item
+          key={ADD}
+          value={ADD}
+          data-slot="picker-add"
+          aria-busy={extra.busy || undefined}
+        >
+          <PickerAddText {...extra} />
+        </Item>
+      );
+    }
+    const row = rows.get(id);
+    if (!row) return null;
+    const reason = reasonOf?.(row.item);
+    return (
+      <Item
+        key={id}
+        value={id}
+        aria-label={reason ? `${rowName(row)}, ${reason}` : rowName(row)}
+        // Base UI says it of its own for one that is out of use.
+        {...(reason !== undefined && { "aria-disabled": true })}
+        data-level={row.level || undefined}
+        className={cn(row.level && "ps-7", reason !== undefined && "text-muted-foreground")}
+      >
+        <span className="min-w-0 flex-1">
+          {renderRow(row)}
+          {reason !== undefined && (
+            <span data-slot="picker-reason" className="block text-xs wrap-anywhere">
+              {reason}
+            </span>
+          )}
+        </span>
+      </Item>
+    );
+  };
+  const draw = (entry: unknown, index: number): ReactNode => {
+    if (typeof entry === "string") return drawRow(entry);
+    const group = entry as (typeof listed)[number];
+    return (
+      <Group key={group.label ?? `group:${index}`}>
+        {group.label !== undefined && <GroupLabel>{group.label}</GroupLabel>}
+        {group.items.map(drawRow)}
+      </Group>
+    );
+  };
+  const listProps = {
+    ref: setList,
+    "aria-busy": isLoading || undefined,
+    className: cn(isOutdated && "opacity-60"),
+    children: draw,
+  };
+
+  const rest = (
+    <>
+      {/* Never drawn. Without one, Base UI has the Escape that closes an empty list close the dialog around it too. */}
+      <ComboboxEmpty className="hidden" />
+      <PickerStatus
+        status={status}
+        isOutdated={isOutdated}
+        count={rows.size}
+        isBare={isBare}
+        hasMore={hasMore}
+        statusText={statusText}
+        labels={words}
+        input={input}
+        retryButton={retryButton}
+        onRetry={retry}
+      />
+    </>
+  );
+
+  return (
+    <>
+      {multiple ? (
+        <MultiSelect<string>
+          {...shared}
+          items={entries}
+          value={value}
+          max={max}
+          labels={words}
+          onValueChange={(next, details) => press(next, () => details.cancel())}
+          onOpenChange={(open, details) => changeOpen(open, details.reason)}
+        >
+          <MultiSelectField {...field}>
+            {(id: string) => {
+              const own = chip?.(id, known.current.get(id));
+              return <MultiSelectChip media={own?.media}>{own?.text}</MultiSelectChip>;
+            }}
+          </MultiSelectField>
+          <MultiSelectContent container={container}>
+            <MultiSelectList {...listProps} />
+            {rest}
+          </MultiSelectContent>
+        </MultiSelect>
+      ) : (
+        <Combobox<string>
+          {...shared}
+          items={entries as string[]}
+          value={value[0] ?? null}
+          onValueChange={(next, details) =>
+            press(next === null ? [] : [next], () => details.cancel())
+          }
+          onOpenChange={(open, details) => {
+            // A press that did something else leaves the list where it is.
+            if (!open && details.reason === "item-press" && keepsOpen.current) {
+              keepsOpen.current = false;
+              details.cancel();
+              return;
+            }
+            changeOpen(open, details.reason);
+          }}
+        >
+          <ComboboxInput {...field} clearLabel={words.clear} triggerLabel={words.open} />
+          <ComboboxContent container={container}>
+            <ComboboxList {...listProps} />
+            {rest}
+          </ComboboxContent>
+        </Combobox>
+      )}
+      {below}
+    </>
+  );
+}
+
+/**
+ * The field and the list that the pickers share: it loads, arranges rows into groups and holds the
+ * ids that are chosen.
+ */
+export const PickerList = forwardRef(PickerListInner) as <Item>(
+  props: PickerListProps<Item> & { ref?: ForwardedRef<HTMLInputElement> },
+) => ReactElement;

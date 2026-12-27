@@ -1,0 +1,153 @@
+"use client";
+
+import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
+import { cn } from "cn";
+import { CircleAlertIcon } from "lucide-react";
+import type { ReactElement, RefObject } from "react";
+import { Button } from "../components/ui/button.js";
+import type { MultiSelectLabels } from "../components/ui/multi-select.js";
+import { Spinner } from "../components/ui/spinner.js";
+import type { AsyncOptionsStatus } from "../hooks/use-async-options.js";
+
+export interface PickerListLabels
+  extends Pick<
+    MultiSelectLabels,
+    "open" | "clear" | "remove" | "chosen" | "added" | "removed" | "full"
+  > {
+  /** Read out while the list waits for an answer. Default `"Loading"`. */
+  loading: string;
+  /** Read out once an answer is there. Default `"8 results"`, or `"20 results, more below"`. */
+  results: (count: number, hasMore: boolean) => string;
+  /** Below the options while there are more of them. Default `"Showing 20"`. */
+  showing: (count: number) => string;
+  /** In that place while they are on their way. Default `"Loading more"`. */
+  loadingMore: string;
+  /** When nothing fits what was typed. Default `"Nobody found"` or `"Nothing found"`. */
+  empty: string;
+  /** When `load` has failed. Default `"Could not load"`. */
+  error: string;
+  /** The button beside that. Default `"Try again"`. */
+  retry: string;
+}
+
+export const pickerListLabels: PickerListLabels = {
+  open: "Show options",
+  clear: "Clear all",
+  remove: (name) => `Remove ${name}`,
+  chosen: (names) => `${names.length} chosen: ${names.join(", ")}`,
+  added: (names, count) => `${names.join(", ")} added, ${count} chosen`,
+  removed: (names, count) => `${names.join(", ")} removed, ${count} chosen`,
+  full: (max) => `You can choose ${max} at most.`,
+  loading: "Loading",
+  results: (count, hasMore) =>
+    `${count} ${count === 1 ? "result" : "results"}${hasMore ? ", more below" : ""}`,
+  showing: (count) => `Showing ${count}`,
+  loadingMore: "Loading more",
+  empty: "Nothing found",
+  error: "Could not load",
+  retry: "Try again",
+};
+
+export interface PickerStatusProps {
+  status: AsyncOptionsStatus;
+  /** Whether the rows are those of the text before. */
+  isOutdated: boolean;
+  /** How many rows there are. */
+  count: number;
+  /** Whether the list is empty. */
+  isBare: boolean;
+  hasMore: boolean;
+  statusText: string;
+  labels: PickerListLabels;
+  input: RefObject<HTMLInputElement | null>;
+  retryButton: RefObject<HTMLButtonElement | null>;
+  onRetry: () => void;
+}
+
+/** The line below the rows: what goes on, and a way to try again. */
+export function PickerStatus({
+  status,
+  isOutdated,
+  count,
+  isBare,
+  hasMore,
+  statusText,
+  labels: words,
+  input,
+  retryButton,
+  onRetry,
+}: PickerStatusProps): ReactElement {
+  const isLoading = isOutdated || status === "loading-more";
+  const hasFailed = status === "error";
+  let message = "";
+  if (hasFailed) message = words.error;
+  else if (status === "loading-more") message = words.loadingMore;
+  else if (hasMore && count > 0) message = words.showing(count);
+  else if (status === "ready" && count === 0) message = words.empty;
+  let said = message;
+  if (isLoading) said = statusText;
+  else if (status === "ready" && count > 0) said = words.results(count, hasMore);
+
+  return (
+    <div
+      data-slot="picker-footer"
+      className={cn(
+        "flex shrink-0 flex-wrap items-center gap-2 text-muted-foreground text-sm",
+        message && (isBare ? "px-2 py-1.5" : "-mx-1 mt-1 border-border border-t px-3 py-1.5"),
+      )}
+    >
+      <div className="flex min-w-0 flex-1 basis-28 items-center gap-2">
+        {hasFailed && (
+          <CircleAlertIcon aria-hidden="true" className="size-4 shrink-0 text-destructive" />
+        )}
+        {(status === "loading-more" || (isLoading && isBare)) && <Spinner decorative size="xs" />}
+        <BaseCombobox.Status data-slot="picker-status" className="min-w-0 flex-1">
+          <span aria-hidden={said === message ? undefined : "true"}>{message}</span>
+          {said !== message && <span className="sr-only">{said}</span>}
+        </BaseCombobox.Status>
+      </div>
+      {hasFailed && (
+        <Button
+          ref={retryButton as RefObject<HTMLButtonElement>}
+          data-slot="picker-retry"
+          variant="ghost"
+          size="sm"
+          className="ms-auto"
+          onMouseDown={(event) => event.preventDefault()}
+          onClick={() => {
+            input.current?.focus();
+            onRetry();
+          }}
+          onKeyDown={(event) => {
+            if (!["Tab", "Escape", "ArrowUp"].includes(event.key)) return;
+            input.current?.focus();
+            if (event.key === "ArrowUp" || event.shiftKey) event.preventDefault();
+          }}
+        >
+          {words.retry}
+        </Button>
+      )}
+    </div>
+  );
+}
+
+/** What the row says that makes a new record, with a failure below. */
+export function PickerAddText({
+  label,
+  busy,
+  error,
+}: {
+  label: string;
+  busy: boolean;
+  error?: string | undefined;
+}): ReactElement {
+  return (
+    <span className="flex min-w-0 flex-1 flex-col wrap-anywhere">
+      <span className="flex items-center gap-2">
+        {busy && <Spinner decorative size="xs" />}
+        <span className="min-w-0">{label}</span>
+      </span>
+      {error && <span className="text-destructive text-xs">{error}</span>}
+    </span>
+  );
+}
