@@ -28760,6 +28760,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   "use-date-segments": [
     "hooks/use-date-segments",
     "hooks/use-format-locale",
+    "hooks/use-hydrated",
     "hooks/use-isomorphic-layout-effect",
     "lib/date-format",
     "lib/date-segments",
