@@ -12,9 +12,12 @@ export default function UseTweenMeter() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-4">
       {/* The bar follows the number that runs, and is hidden: a bar that moves is read at every step. */}
-      <div aria-hidden="true" className="h-3 w-full overflow-hidden rounded-full bg-muted">
+      <div
+        aria-hidden="true"
+        className="h-3 w-full overflow-hidden rounded-full bg-muted forced-colors:border"
+      >
         <div
-          className="h-full rounded-full bg-primary"
+          className="h-full rounded-full bg-primary forced-colors:bg-[Highlight]"
           style={{ width: `${Math.max(0, Math.min(100, shown))}%` }}
         />
       </div>
