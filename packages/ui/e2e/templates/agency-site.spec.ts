@@ -115,7 +115,7 @@ test("each file has its page, and a draft would have none", () => {
 test.describe("the first page", () => {
   test("stops the marks that glide, and lets them go on", async ({ page }) => {
     await open(page, "/");
-    const row = page.locator("[data-slot=marquee]").first();
+    const row = page.getByRole("list", { name: "They go up and down on our work every day" });
     const running = () =>
       row.evaluate(
         (each) =>
@@ -174,7 +174,7 @@ test("the kinds of work stand in the address, and Back undoes them", async ({ pa
   await open(page, "/work/");
   const shown = page.locator("main h3");
   await expect(shown).toHaveText(projects.map(({ facts }) => facts.text("name")));
-  await button(page, "Homes").click();
+  await page.getByRole("radio", { name: "Homes" }).check();
   await expect(page).toHaveURL(/\?kind=Homes$/);
   await expect(shown).toHaveCount(2);
   await page.goBack();
@@ -422,7 +422,7 @@ test("search engines hear of the office, and of no job that doesn't exist", asyn
   });
   await openTemplate(page, { id, show: "/work/beach/" });
   expect(await schemas(page)).toMatchObject([
-    { "@type": "BreadcrumbList", itemListElement: [{ item: `${url}/templates/${id}/work/` }, {}] },
+    { "@type": "BreadcrumbList", itemListElement: [{ item: `${url}/templates/${id}/work` }, {}] },
   ]);
   await openTemplate(page, { id, show: "/jobs/stair-joiner/" });
   expect(await schemas(page)).toEqual([]);
@@ -450,7 +450,7 @@ test("without scripts one reads all of it, and learns how else to write", async 
   await context.close();
 });
 
-test("nobody on a step covers a word", async ({ page }) => {
+test("nobody on a step covers a word, and the edge of the page cuts nobody", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const width of [320, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 800 });
@@ -479,6 +479,16 @@ test("nobody on a step covers a word", async ({ page }) => {
           });
       });
       expect(covered, `${show} at ${width}`).toEqual([]);
+      const cut = await page
+        .locator(".somebody, .people-stair img")
+        .evaluateAll(
+          (all, right) =>
+            all
+              .map((each) => each.getBoundingClientRect())
+              .filter((box) => box.width && (box.left < 0 || box.right > right)).length,
+          width,
+        );
+      expect(cut, `${show} at ${width}`).toBe(0);
     }
   }
 });

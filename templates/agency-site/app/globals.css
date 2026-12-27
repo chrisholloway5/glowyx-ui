@@ -236,7 +236,7 @@ figcaption {
       animation: ball-over 0.36s linear calc(0.5s + (var(--line) - 2) * 0.36s);
     }
     [data-spread] .stair-ball > i {
-      animation: ball-down 0.36s calc(0.5s + (var(--line) - 2) * 0.36s) both;
+      animation: ball-down 0.36s calc(0.5s + (var(--line) - 2) * 0.36s);
     }
     [data-spread] .stair-stop {
       animation: ball-there 0.01s calc(0.5s + (var(--lines) - 1) * 0.36s) backwards;
@@ -435,6 +435,7 @@ body {
   flex: none;
   width: calc(100% / var(--count));
   display: grid;
+  grid-template-columns: 100%;
   justify-items: center;
   color: var(--ink);
 }
@@ -453,6 +454,12 @@ body {
 }
 .people-stair-steps > div:last-child::after {
   width: calc(100% + var(--side));
+}
+/* Wider than their step on a phone: the last one leans inwards, so that the edge of the page cuts nobody. */
+@media (max-width: 47.999rem) {
+  .people-stair-steps > div:last-child {
+    justify-items: end;
+  }
 }
 .people-stair-steps p {
   grid-row: 2;
