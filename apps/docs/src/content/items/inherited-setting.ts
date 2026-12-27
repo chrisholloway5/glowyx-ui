@@ -94,5 +94,5 @@ export default {
     },
   ],
   accessibility:
-    "The switch between inherited and own is a button. The control's description says that its value is an own one. Name the control yourself, such as with a Field or aria-label.",
+    "The switch between inherited and own is a button, described by the value from above. The control's description says that its value is an own one. Name the control yourself, and give the setting the same aria-label: it is a group of that name then, and says what the buttons are about.",
 } as const satisfies Item;

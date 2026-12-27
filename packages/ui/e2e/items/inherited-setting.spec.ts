@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
 import type {} from "./inherited-setting.fixture.js";
 
@@ -10,17 +10,20 @@ test("moves the focus between the button and the control from the keyboard", asy
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
   ).toBeLessThanOrEqual(0);
-  await page.getByRole("button", { name: "Set our own" }).press("Enter");
+  await page.getByRole("button", { name: "Set our own" }).first().press("Enter");
   const control = page.getByRole("switch", { name: "Mail" });
   await expect(control).toBeFocused();
   await expect(control).not.toBeChecked();
-  await page.getByRole("button", { name: /^Back to/ }).press("Enter");
-  await expect(page.getByRole("button", { name: "Set our own" })).toBeFocused();
+  await page
+    .getByRole("button", { name: /^Back to/ })
+    .first()
+    .press("Enter");
+  await expect(page.getByRole("button", { name: "Set our own" }).first()).toBeFocused();
 });
 
 test("does not go on into the control while the key is held", async ({ page }) => {
   await open(page);
-  await page.getByRole("button", { name: "Set our own" }).focus();
+  await page.getByRole("button", { name: "Set our own" }).first().focus();
   await page.keyboard.down("Enter");
   const control = page.getByRole("switch", { name: "Mail" });
   await expect(control).toBeFocused();
@@ -28,3 +31,29 @@ test("does not go on into the control while the key is held", async ({ page }) =
   await page.keyboard.up("Enter");
   await expect(control).not.toBeChecked();
 });
+
+const kinds = [
+  ["slider", (page: Page) => page.getByRole("slider"), "40"],
+  ["radio", (page: Page) => page.getByRole("radio", { name: "B" }), null],
+  ["checkbox", (page: Page) => page.getByRole("checkbox", { name: "Tick" }), null],
+  ["number", (page: Page) => page.getByRole("textbox", { name: "Days" }), "30"],
+  ["select", (page: Page) => page.getByRole("combobox", { name: "Language" }), null],
+] as const;
+
+for (const [kind, find, value] of kinds) {
+  test(`goes into a ${kind} in a form, and a double press doesn't change it`, async ({ page }) => {
+    await open(page);
+    const setting = page.getByTestId(kind);
+    const own = setting.getByRole("button", { name: "Set our own" });
+    await own.press("Enter");
+    await expect(find(page)).toBeFocused();
+    await setting.getByRole("button", { name: /^Back to/ }).press("Enter");
+    await expect(own).toBeFocused();
+    await own.dblclick();
+    await expect(find(page)).toBeVisible();
+    await expect(page.getByRole("listbox")).toHaveCount(0);
+    if (value !== null) await expect(find(page)).toHaveValue(value);
+    if (kind === "radio") await expect(find(page)).toBeChecked();
+    if (kind === "checkbox") await expect(find(page)).not.toBeChecked();
+  });
+}

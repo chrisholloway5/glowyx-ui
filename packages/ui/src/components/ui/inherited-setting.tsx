@@ -5,9 +5,12 @@ import {
   type ForwardedRef,
   forwardRef,
   type KeyboardEvent,
+  type MouseEvent,
+  type PointerEvent,
   type ReactElement,
   type ReactNode,
   type RefAttributes,
+  useEffect,
   useId,
   useRef,
 } from "react";
@@ -16,6 +19,8 @@ import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { tabbableIn } from "../../lib/tabbable.js";
 import { Badge } from "./badge.js";
 import { Button } from "./button.js";
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "./popover.js";
@@ -109,7 +114,11 @@ const sizes = { sm: "text-[0.8125rem]/5", md: "text-sm", lg: "text-base" };
 const asText = (value: unknown) =>
   typeof value === "object" ? JSON.stringify(value) : String(value);
 
-const CONTROL = "input:not([type=hidden], [aria-hidden]), button, select, textarea, [tabindex]";
+/** The two buttons, whose press puts something else in their place. */
+const BUTTONS = "[data-slot=inherited-setting-set], [data-slot=inherited-setting-back]";
+/** As long as the two halves of a double press may be apart, in ms, and as far, in px. */
+const DOUBLE = 500;
+const NEAR = 5;
 
 function Setting<T>(
   {
@@ -148,44 +157,81 @@ function Setting<T>(
 
   const root = useRef<HTMLDivElement>(null);
   const ref = useMergedRefs(root, reset.ref);
+  const box = useRef<HTMLDivElement>(null);
   /** Where the focus goes after a press of one of the two buttons. */
   const goTo = useRef<"control" | "button" | null>(null);
-  useIsomorphicLayoutEffect(() => {
-    const box = root.current;
-    const control = box
-      ?.querySelector("[data-slot=inherited-setting-control]")
-      ?.querySelector<HTMLElement>(CONTROL);
-    // The control is the app's, so what describes it is added from here.
-    if (control) {
-      const described = (control.getAttribute("aria-describedby") ?? "").split(" ");
-      if (!described.includes(`${id}from`)) {
-        control.setAttribute(
-          "aria-describedby",
-          [...described, `${id}from`].filter(Boolean).join(" "),
-        );
-      }
-    }
-    const to = goTo.current;
-    if (!to) return;
-    const target =
-      to === "control"
-        ? control
-        : box?.querySelector<HTMLElement>("[data-slot=inherited-setting-set]");
+  /** The press that has put something new below the pointer. */
+  const press = useRef<{ x: number; y: number; at: number } | null>(null);
+  /** Whether the Enter that is held began on one of the two buttons. */
+  const isHeld = useRef(false);
+
+  const controlNow = () => (box.current ? tabbableIn(box.current)[0] : undefined);
+  const buttonNow = () =>
+    root.current?.querySelector<HTMLElement>("[data-slot=inherited-setting-set]");
+
+  // The control is the app's, so what describes it is added from here, and again when it loses it.
+  const describe = useStableCallback(() => {
+    const control = controlNow();
+    const part = control?.closest("[role=radiogroup]") ?? control;
+    const described = (part?.getAttribute("aria-describedby") ?? "").split(" ").filter(Boolean);
+    if (!part || described.includes(`${id}from`)) return;
+    part.setAttribute("aria-describedby", [...described, `${id}from`].join(" "));
+  });
+  useEffect(() => {
+    if (!isOwn || !box.current) return;
+    describe();
+    const observer = new MutationObserver(describe);
+    const attributeFilter = ["aria-describedby"];
+    observer.observe(box.current, { subtree: true, childList: true, attributeFilter });
+    return () => observer.disconnect();
+  }, [isOwn, describe]);
+
+  const go = useStableCallback(() => {
+    if (!goTo.current || !root.current) return;
+    const { activeElement, body } = root.current.ownerDocument;
+    // Whoever has gone elsewhere since isn't fetched back.
+    const isAway = activeElement && activeElement !== body && !root.current.contains(activeElement);
+    const target = goTo.current === "control" ? controlNow() : buttonNow();
     // An owner of the value may answer later.
-    if (!target) return;
+    if (!target && !isAway) return;
     goTo.current = null;
-    target.focus();
+    if (!isAway) target?.focus();
+  });
+  useIsomorphicLayoutEffect(() => {
+    go();
+    // Some controls can be seen only once they have measured themselves.
+    const frame = goTo.current && requestAnimationFrame(go);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+    };
   });
 
   // A change from outside can take away what has the focus.
-  useFocusHandover(root, `${isOwn} ${isLocked}`, () => {
-    const box = root.current as HTMLDivElement;
+  useFocusHandover(root, {}, () => buttonNow() ?? controlNow() ?? root.current);
+
+  const swap = (event: MouseEvent, to: "control" | "button") => {
+    goTo.current = to;
+    press.current = { x: event.clientX, y: event.clientY, at: event.timeStamp };
+    setSetting({ own: to === "control", value: above.value });
+  };
+  /** The second half of a double press is meant for the button, not for what stands there now. */
+  const isSecond = (event: MouseEvent) => {
+    const { current } = press;
+    if (event.type !== "pointerdown") return event.detail > 1 && current !== null;
     return (
-      box.querySelector<HTMLElement>("[data-slot=inherited-setting-set]") ??
-      box.querySelector<HTMLElement>(`[data-slot=inherited-setting-control] :is(${CONTROL})`) ??
-      box
+      current !== null &&
+      // A test presses twice within no time, and means it.
+      event.nativeEvent.isTrusted &&
+      event.timeStamp - current.at < DOUBLE &&
+      Math.hypot(event.clientX - current.x, event.clientY - current.y) < NEAR
     );
-  });
+  };
+  const onPress = (event: MouseEvent) => {
+    if (isSecond(event)) {
+      event.preventDefault();
+      event.stopPropagation();
+    } else if (event.type !== "click") press.current = null;
+  };
 
   const aboveWritten = <bdi data-slot="inherited-setting-value">{format(above.value)}</bdi>;
   const from = above.href ? (
@@ -205,20 +251,21 @@ function Setting<T>(
     {
       className,
       tabIndex: -1,
+      role: props["aria-label"] || props["aria-labelledby"] ? "group" : undefined,
       ...props,
       children: (
         <>
           {isOwn ? (
             <>
               <Badge variant="secondary">{words.own}</Badge>
-              <div data-slot="inherited-setting-control" className="w-full min-w-0">
+              <div ref={box} data-slot="inherited-setting-control" className="w-full min-w-0">
                 {children({
                   value: setting.value,
                   onValueChange: (value) => setSetting({ own: true, value }),
                   disabled,
                 })}
               </div>
-              <span id={`${id}from`} data-slot="inherited-setting-description" className="sr-only">
+              <span id={`${id}from`} data-slot="inherited-setting-description" hidden>
                 {words.described(above.from)}
               </span>
               {serialize(setting.value) !== serialize(above.value) && (
@@ -232,17 +279,15 @@ function Setting<T>(
                 data-slot="inherited-setting-back"
                 className="h-auto min-h-6 whitespace-normal p-0 text-start"
                 disabled={disabled}
-                onClick={() => {
-                  goTo.current = "button";
-                  setSetting({ own: false, value: above.value });
-                }}
+                focusableWhenDisabled
+                onClick={(event) => swap(event, "button")}
               >
                 {words.back(above.from)}
               </Button>
             </>
           ) : (
             <>
-              <p data-slot="inherited-setting-same" className="min-w-0">
+              <p id={`${id}same`} data-slot="inherited-setting-same" className="min-w-0">
                 {words.same(above.from, aboveWritten)}
               </p>
               {isLocked ? (
@@ -254,11 +299,10 @@ function Setting<T>(
                   variant="outline"
                   size="sm"
                   data-slot="inherited-setting-set"
+                  aria-describedby={`${id}same`}
                   disabled={disabled}
-                  onClick={() => {
-                    goTo.current = "control";
-                    setSetting({ own: true, value: above.value });
-                  }}
+                  focusableWhenDisabled
+                  onClick={(event) => swap(event, "control")}
                 >
                   {words.setOwn}
                 </Button>
@@ -318,10 +362,16 @@ function Setting<T>(
       "data-size": size,
       // A held key would go on into what has just got the focus.
       onKeyDownCapture: (event: KeyboardEvent) => {
-        if (!event.repeat || event.key !== "Enter") return;
-        event.preventDefault();
-        event.stopPropagation();
+        if (event.key !== "Enter") return;
+        if (!event.repeat) isHeld.current = (event.target as Element).matches(BUTTONS);
+        else if (isHeld.current) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
       },
+      onPointerDownCapture: (event: PointerEvent) => onPress(event),
+      onMouseDownCapture: onPress,
+      onClickCapture: onPress,
     },
   );
 }

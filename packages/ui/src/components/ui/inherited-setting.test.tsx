@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { InheritedSetting, type InheritedSettingProps } from "./inherited-setting.js";
 import { NumberField } from "./number-field.js";
+import { RadioGroup, RadioGroupItem } from "./radio-group.js";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./select.js";
 import { Switch } from "./switch.js";
 
@@ -159,9 +160,11 @@ describe("InheritedSetting", () => {
     expect(posted(container)).toBe("9");
     rerender(setting({ name: "days", disabled: true }));
     expect(screen.getByRole("spinbutton")).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Back to Company's" })).toBeDisabled();
+    const isOff = (name: string) =>
+      expect(screen.getByRole("button", { name })).toHaveAttribute("aria-disabled", "true");
+    isOff("Back to Company's");
     rerender(setting({ name: "days", disabled: true, value: { own: false, value: 30 } }));
-    expect(screen.getByRole("button", { name: "Set our own" })).toBeDisabled();
+    isOff("Set our own");
   });
 
   it("takes a held Enter for one press", () => {
@@ -169,9 +172,10 @@ describe("InheritedSetting", () => {
     const button = screen.getByRole("button", { name: "Set our own" });
     const heard = vi.fn();
     document.body.addEventListener("keydown", heard);
-    expect(fireEvent.keyDown(button, { key: "Enter", repeat: true })).toBe(false);
-    expect(heard).not.toHaveBeenCalled();
     expect(fireEvent.keyDown(button, { key: "Enter" })).toBe(true);
+    expect(heard).toHaveBeenCalledTimes(1);
+    expect(fireEvent.keyDown(button, { key: "Enter", repeat: true })).toBe(false);
+    expect(heard).toHaveBeenCalledTimes(1);
     expect(fireEvent.keyDown(button, { key: "a", repeat: true })).toBe(true);
     expect(heard).toHaveBeenCalledTimes(2);
     document.body.removeEventListener("keydown", heard);
@@ -313,5 +317,137 @@ describe("InheritedSetting", () => {
     expect(onFocus).toHaveBeenCalled();
     expect(onKeyDown).toHaveBeenCalled();
     expect(onKeyDownCapture).toHaveBeenCalled();
+  });
+
+  it("doesn't fetch the focus later when the owner said nothing", () => {
+    const value = { own: false, value: 30 };
+    const { rerender } = render(
+      <>
+        {setting({ value })}
+        <input aria-label="Other" />
+      </>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Set our own" }));
+    act(() => screen.getByLabelText("Other").focus());
+    rerender(
+      <>
+        {setting({ value: { own: true, value: 30 } })}
+        <input aria-label="Other" />
+      </>,
+    );
+    expect(screen.getByLabelText("Other")).toHaveFocus();
+  });
+
+  it("lets a held Enter write lines in the control", () => {
+    render(
+      <InheritedSetting
+        above={{ value: "a", from: "Company" }}
+        format={String}
+        defaultValue={{ own: true, value: "a" }}
+      >
+        {() => <textarea aria-label="Text" />}
+      </InheritedSetting>,
+    );
+    expect(fireEvent.keyDown(screen.getByLabelText("Text"), { key: "Enter", repeat: true })).toBe(
+      true,
+    );
+  });
+
+  it("goes to the chosen one of a group, not to the first", async () => {
+    render(
+      <InheritedSetting above={{ value: "b", from: "Company" }} format={String}>
+        {({ value, onValueChange }) => (
+          <RadioGroup
+            value={value}
+            onValueChange={(next) => onValueChange(next as string)}
+            aria-label="Plan"
+          >
+            <RadioGroupItem value="a" aria-label="A" />
+            <RadioGroupItem value="b" aria-label="B" />
+          </RadioGroup>
+        )}
+      </InheritedSetting>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Set our own" }));
+    expect(screen.getByRole("radio", { name: "B" })).toHaveFocus();
+    expect(screen.getByRole("radio", { name: "B" })).toBeChecked();
+  });
+
+  it("its buttons say which setting they are about", () => {
+    render(setting({ "aria-label": "Days to keep drafts" } as never));
+    expect(screen.getByRole("group", { name: "Days to keep drafts" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Set our own" })).toHaveAccessibleDescription(
+      /30 days/,
+    );
+  });
+
+  it("keeps the focus on a button that goes out of use", () => {
+    const { rerender } = render(setting());
+    const button = screen.getByRole("button", { name: "Set our own" });
+    button.focus();
+    rerender(setting({ disabled: true }));
+    expect(button).not.toHaveAttribute("disabled");
+    expect(button).toHaveAttribute("aria-disabled", "true");
+  });
+
+  it("the second half of a double press doesn't reach the control", () => {
+    const changed = vi.fn();
+    render(
+      <InheritedSetting
+        above={{ value: false, from: "Company" }}
+        format={String}
+        onValueChange={changed}
+      >
+        {({ value, onValueChange }) => (
+          <button type="button" onClick={() => onValueChange(!value)}>
+            Toggle
+          </button>
+        )}
+      </InheritedSetting>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Set our own" }), { detail: 1 });
+    changed.mockClear();
+    fireEvent.click(screen.getByRole("button", { name: "Toggle" }), { detail: 2 });
+    expect(changed).not.toHaveBeenCalled();
+    fireEvent.mouseDown(screen.getByRole("button", { name: "Toggle" }), { detail: 1 });
+    fireEvent.click(screen.getByRole("button", { name: "Toggle" }), { detail: 1 });
+    expect(changed).toHaveBeenCalled();
+  });
+
+  it("has no group without a name, and describes a group of choices as a whole, once", async () => {
+    const { container, rerender } = render(setting());
+    expect(screen.queryByRole("group")).toBeNull();
+    rerender(
+      <InheritedSetting above={{ value: "b", from: "Company" }} format={String}>
+        {({ value, onValueChange }) => (
+          <RadioGroup value={value} onValueChange={(next) => onValueChange(next as string)}>
+            <RadioGroupItem value="a" aria-label="A" />
+            <RadioGroupItem value="b" aria-label="B" />
+          </RadioGroup>
+        )}
+      </InheritedSetting>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Set our own" }));
+    await userEvent.click(screen.getByRole("radio", { name: "A" }));
+    const id = container.querySelector("[data-slot=inherited-setting-description]")?.id;
+    const described = [...container.querySelectorAll(`[aria-describedby~="${id}"]`)];
+    expect(described).toEqual([screen.getByRole("radiogroup")]);
+  });
+
+  it("describes the control again when the control writes its own description anew", async () => {
+    render(setting({ defaultValue: { own: true, value: 5 } }));
+    const control = screen.getByRole("spinbutton");
+    control.setAttribute("aria-describedby", "error");
+    await act(async () => {});
+    expect(control.getAttribute("aria-describedby")).toMatch(/^error .+from$/);
+  });
+
+  it("waits for an owner who answers later, and for a control that shows itself later", async () => {
+    const value = { own: false, value: 30 };
+    const { rerender } = render(setting({ value }));
+    fireEvent.click(screen.getByRole("button", { name: "Set our own" }));
+    await act(() => new Promise((done) => setTimeout(done, 50)));
+    rerender(setting({ value: { own: true, value: 30 } }));
+    expect(screen.getByRole("spinbutton")).toHaveFocus();
   });
 });
