@@ -234,7 +234,8 @@ export function ReportPage({
             <PrinterIcon />
             {labels.print}
           </Button>
-          <div role="status" className="basis-full text-sm empty:hidden">
+          {/* Empty it takes no room, and is there all the same, or nobody would hear what comes. */}
+          <div role="status" className="basis-full text-sm empty:absolute">
             {copyStatus === "copied" && (
               <InlineMessage tone="success">{labels.copied}</InlineMessage>
             )}
