@@ -333,6 +333,21 @@ describe("changing a record", () => {
     ).toBeGreaterThan(0);
   });
 
+  it("takes back nothing at the second press of a double click", async () => {
+    const own = server();
+    draw({ server: own });
+    await choose(103);
+    await panelOf(103);
+    const [first] = data.states.free.actions;
+    await press(first?.label ?? "");
+    await waitFor(() => expect(own.save).toHaveBeenCalledTimes(1));
+    // In the page it can come to stand under the pointer.
+    const [next] = data.states[first?.to ?? "out"].actions;
+    fireEvent.click(await screen.findByRole("button", { name: next?.label ?? "" }), { detail: 2 });
+    await settled();
+    expect(own.save).toHaveBeenCalledTimes(1);
+  });
+
   it("takes a no that is returned for a no", async () => {
     const own = server();
     draw({ server: own });
