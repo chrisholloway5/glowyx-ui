@@ -346,7 +346,10 @@ export interface BillingService {
    * knows it does nothing, and says what came of it the first time.
    */
   changePlan(input: PlanChoice & { dueNow: string; key: string }): Answer;
-  /** At the end of what is paid. */
+  /**
+   * At the end of what is paid. While the bank still thinks about another plan, refuse it or keep it in mind: whoever
+   * was told that it ends mustn't be charged once more because that change came through afterwards.
+   */
   endPlan(input: null): Answer<{ until: string }>;
   keepPlan(input: null): Answer<Pick<Subscription, "next">>;
   /** The bill that a payment is missing for. Once that is paid it is still this one, and `null` when there was none. */

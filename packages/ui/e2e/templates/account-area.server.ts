@@ -664,6 +664,20 @@ export function serverTests(): void {
       expect((await odile.get<Billing>("billing")).bills?.choice.seats).toBe(12);
     });
 
+    test("nobody ends a plan, or keeps it, beside a change that would undo that", async () => {
+      setClock(noon);
+      const odile = await as("owner+proven+card-late");
+      const order = { ...ten, seats: 12, dueNow: "3.67", key: "one" };
+      expect(await odile.ask("changePlan", order)).toMatchObject({ underWay: true });
+      expect((await odile.refused("endPlan")).message).toContain("under way");
+      expect((await odile.refused("keepPlan")).message).toContain("under way");
+      later(10_000);
+      expect(await odile.get("endPlan")).toEqual({ until: "2027-02-09" });
+      later(10_000);
+      const { bills } = await odile.get<Billing>("billing");
+      expect(bills?.subscription).toMatchObject({ status: "ending", next: null });
+    });
+
     test("an answer that never comes back was paid once all the same", async () => {
       setClock(noon);
       const odile = await as("owner+proven+card-lost");

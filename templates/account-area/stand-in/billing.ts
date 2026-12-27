@@ -74,6 +74,13 @@ function writeBill(place: Place, lines: KeptBill["lines"]): void {
 
 const isUnderWay = ({ payments }: Place) => payments.some(({ state }) => state === "open");
 
+/** What is at the bank brings its own plan along, and would undo whatever is done to this one meanwhile. */
+function notMeanwhile({ payments }: Place): void {
+  if (payments.some((payment) => payment.state === "open" && "sum" in payment)) {
+    throw new Refused({ message: "Another change is still under way. Wait until it is through." });
+  }
+}
+
 /** What has happened since somebody looked last: the bank has answered, and days have gone by. */
 export function catchUp(data: Database, place: Place): void {
   settle(data, place);
@@ -378,6 +385,7 @@ export const billingService = served<BillingService>({
     may(here, "plan", data);
     proven(here);
     catchUp(data, here.place);
+    notMeanwhile(here.place);
     const { plan } = here.place;
     if (plan.status === "free") throw new Refused({ message: "There is no plan to end." });
     here.place.plan = { ...plan, status: "ending", coming: null };
@@ -389,6 +397,7 @@ export const billingService = served<BillingService>({
     may(here, "plan", data);
     const { place } = here;
     catchUp(data, place);
+    notMeanwhile(place);
     if (place.plan.status !== "ending") throw new Refused({ message: "The plan isn’t ending." });
     place.plan = { ...place.plan, status: goingOn(place.plan) };
     const { to, credit } = place.plan;
