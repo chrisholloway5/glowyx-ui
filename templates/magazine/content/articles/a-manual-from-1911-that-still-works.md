@@ -1,6 +1,6 @@
 ---
 title: A manual from 1911 that still works
-summary: '"The Amateur Mechanic" explains everything from a dripping tap to a steam yacht, and is wrong about one thing.'
+summary: '"The Patient Mechanic" explains everything from a dripping tap to a steam yacht, and is wrong about one thing.'
 by: eluned
 topic: books
 published: 2025-03-09
