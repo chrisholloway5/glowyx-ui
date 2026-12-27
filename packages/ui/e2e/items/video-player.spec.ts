@@ -38,7 +38,7 @@ test("a press on the large sign plays, and two presses fill the screen without a
   await expect(film(page)).toHaveAttribute("data-fullscreen", "");
   // The film fills the screen, whatever its ratio.
   const box = await film(page).locator("video").boundingBox();
-  expect(box?.height).toBe(page.viewportSize()?.height);
+  expect(box?.height).toBe(await page.evaluate(() => window.innerHeight));
   expect(await pauses(film(page))).toBe("0");
   await expect(film(page)).toHaveAttribute("data-playing", "");
 });

@@ -35,7 +35,12 @@ async function record(): Promise<string> {
   const ear = context.createMediaStreamDestination();
   hum.connect(ear);
   hum.start();
-  const recorder = new MediaRecorder(ear.stream);
+  // Left to itself Firefox writes Ogg, whose length it finds out alone.
+  const mimeType = "audio/webm";
+  const recorder = new MediaRecorder(
+    ear.stream,
+    MediaRecorder.isTypeSupported(mimeType) ? { mimeType } : {},
+  );
   const parts: Blob[] = [];
   recorder.ondataavailable = ({ data }) => parts.push(data);
   const done = new Promise<void>((resolve) => {
