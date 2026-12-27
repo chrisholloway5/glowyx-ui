@@ -56,9 +56,9 @@ function isNear(a: string, b: string): boolean {
   );
 }
 
-/** Whether a word is, or begins with, what was typed, with one slip from four letters on. */
+/** Whether a word is, or begins with, what was typed, with one slip from four letters on, but none in a number. */
 const begins = (word: string, typed: string) =>
-  typed.length < 4
+  typed.length < 4 || /\p{N}/u.test(typed)
     ? word.startsWith(typed)
     : [-1, 0, 1].some((more) => isNear(typed, word.slice(0, typed.length + more)));
 
@@ -66,7 +66,7 @@ const begins = (word: string, typed: string) =>
  * Finds items in a list while somebody types. Capitals, accents and the order of the words don't
  * count, the best hits come first, and those with a slip of the pen last.
  *
- * It is quick enough for some thousand items: typing never waits, for the hits follow it.
+ * It is quick enough for some thousand items. The field shows each letter first, and the hits follow.
  */
 export function useSearchList<T>(
   items: readonly T[],

@@ -152,6 +152,19 @@ describe("useSearchList", () => {
     expect(result.current.hits).toEqual([]);
   });
 
+  it("takes a number as it is, for another one is no slip", () => {
+    const items: readonly Town[] = [
+      { name: "Invoice 1042" },
+      { name: "Invoice 1043" },
+      { name: "Invoice 10421" },
+    ];
+    const { result, rerender } = watch({ items });
+    rerender({ query: "1042", items, text: byName });
+    expect(names(result.current.hits)).toEqual(["Invoice 1042", "Invoice 10421"]);
+    rerender({ query: "invocie 1043", items, text: byName });
+    expect(names(result.current.hits)).toEqual(["Invoice 1043"]);
+  });
+
   it("looks in a new list, and in its new texts", () => {
     const { result, rerender } = watch({ items: [{ name: "Lisbon" }] });
     rerender({ query: "porto", items: [{ name: "Lisbon" }], text: byName });
