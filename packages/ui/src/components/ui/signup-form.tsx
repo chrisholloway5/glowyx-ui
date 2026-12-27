@@ -290,7 +290,7 @@ export const SignupFormDone = forwardRef<HTMLElement, SignupFormDoneProps>(funct
               status === "done" ? "text-success" : "text-muted-foreground",
             )}
           />
-          <div data-slot="signup-form-answer" className="flex min-w-0 flex-col items-start gap-1">
+          <div data-slot="signup-form-answer" className="flex min-w-0 flex-col items-start gap-0.5">
             <p
               ref={sentence}
               data-slot="signup-form-sentence"
