@@ -9,7 +9,8 @@ test("writes real pictures smaller, and leaves what it can't @engines", async ({
 }) => {
   await open(page);
   await page.getByRole("button", { name: "Shrink" }).click();
-  await expect(page.locator("output")).not.toBeEmpty();
+  // Chromium writes a picture when it has nothing else to do, which can take a second for each.
+  await expect(page.locator("output")).not.toBeEmpty({ timeout: 20_000 });
   const [wide, tall, small, broken] = JSON.parse(await page.locator("output").innerText());
   expect(wide).toMatchObject({ name: "wide.jpg", size: "600x300", changed: true, smaller: true });
   // Still transparent, in the type that this browser can write.
