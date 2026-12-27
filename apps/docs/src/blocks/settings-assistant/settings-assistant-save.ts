@@ -26,8 +26,12 @@ export interface AssistantActions {
     words: Pick<AssistantSettings, "about" | "manner">,
     options: Options,
   ) => Promise<FormResult<{ answer: string }>>;
-  /** Another text for something that it remembers. */
+  /**
+   * Another text for something that it remembers. Refuse it for what is forgotten: it may arrive after
+   * `forget`, and would bring that back.
+   */
   change: (id: string, text: string, options: Options) => Answer;
+  /** For good. What is gone already counts as forgotten, as the answer to the first try may be lost. */
   forget: (id: string, options: Options) => Answer;
   forgetAll: (options: Options) => Answer;
 }
@@ -41,6 +45,29 @@ export const whyNot = (
   message ||
   Object.values(errors ?? {})[0] ||
   (secondsToWait(retryAfter) === undefined ? offline : labels.wait);
+
+/** After this long nobody waits for an answer any more, in milliseconds. */
+const LONGEST = 20_000;
+
+/** What your server says. No answer is one without words, and so is one that takes too long. */
+export async function inTime(ask: (options: Options) => Answer): ReturnType<typeof ask> {
+  const stop = new AbortController();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<{ ok: false }>((resolve) => {
+    timer = setTimeout(() => {
+      resolve({ ok: false });
+      stop.abort();
+    }, LONGEST);
+  });
+  try {
+    return await Promise.race([ask({ signal: stop.signal }), late]);
+  } catch (error) {
+    console.error(error);
+    return { ok: false };
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 /** Whether the focus is nowhere, since what was pressed has gone. Whoever is elsewhere stays there. */
 export const isFocusLost = () => {
@@ -63,7 +90,7 @@ interface Own {
  */
 export function useSaved<Values extends object>(
   given: Values,
-  save: (change: Partial<Values>) => Answer,
+  save: (change: Partial<Values>, options: Options) => Answer,
   labels: Labels,
   /** What is said once it has worked. */
   wordsFor: (key: keyof Values, value: unknown) => string,
@@ -77,6 +104,8 @@ export function useSaved<Values extends object>(
   const [said, setSaid] = useState<{ key: string; text: string; isWrong: boolean }>();
   /** Counts the changes of each: only the answer to the last one says what is chosen. */
   const turns = useRef<Record<string, number>>({});
+  /** The save of each that is under way, or has been. The next one begins after it. */
+  const lines = useRef<Record<string, Promise<unknown>>>({});
 
   const now = {
     ...given,
@@ -93,12 +122,22 @@ export function useSaved<Values extends object>(
       [key]: { is: value, sure: all[key] ? all[key].sure : given[key], of: given[key] },
     }));
     setSaid(undefined);
-    let answer: Awaited<Answer>;
-    try {
-      answer = await save({ [key]: value } as unknown as Partial<Values>);
-    } catch {
-      answer = { ok: false };
+    // Of two on the way at the same time the older one could arrive last, and would count then.
+    const before = lines.current[key];
+    let end = () => {};
+    lines.current[key] = new Promise<void>((resolve) => {
+      end = resolve;
+    });
+    await before;
+    // What was pressed in between needn't be sent any more.
+    if (turns.current[key] !== turn) {
+      end();
+      return;
     }
+    const answer = await inTime((options) =>
+      save({ [key]: value } as unknown as Partial<Values>, options),
+    );
+    end();
     const isLast = turns.current[key] === turn;
     if (!answer || answer.ok) {
       mend((last) => ({ ...last, sure: value }));

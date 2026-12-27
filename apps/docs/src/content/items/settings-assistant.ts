@@ -23,7 +23,7 @@ export default {
       code: '"use client";\n\n<SettingsAssistant\n  settings={saved}\n  memories={memories}\n  models={models}\n  tools={tools}\n  actions={{ save, tryIt, change, forget, forgetAll }}\n/>',
     },
     {
-      text: "`save` gets only what has changed, of the tools too. Keep the rest: another tab may have changed it.",
+      text: "`save` gets only what has changed, of the tools too. Keep the rest: another tab may have changed it. A second change of the same setting is sent once the first is answered, so that the last press counts. After 20 seconds without an answer the page says so.",
       code: '// { isOn: false }, or { tools: { calendar: "always" } }\nasync function save(change: Partial<AssistantSettings>) {\n  return await saveAssistant(change);\n}',
     },
     {

@@ -24,11 +24,10 @@ import {
   SettingsRowDescription,
   SettingsRowLabel,
   Switch,
-  useFormSubmit,
 } from "glowyx-ui";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import type { Memory, labels as ourLabels } from "./settings-assistant-data";
-import { type AssistantActions, isFocusLost, whyNot } from "./settings-assistant-save";
+import { type AssistantActions, inTime, isFocusLost, whyNot } from "./settings-assistant-save";
 
 type Labels = typeof ourLabels;
 
@@ -48,27 +47,27 @@ const found = (memories: readonly Memory[], query: string) => {
   });
 };
 
+/** What came of the wish to forget one thing. */
+interface Forgetting {
+  isPending: boolean;
+  /** Why it is still there. */
+  message: string | null;
+}
+
 interface RowProps {
   memory: Memory;
   day: string;
-  actions: Pick<AssistantActions, "forget" | "change">;
+  change: AssistantActions["change"];
   onChanged: (text: string) => void;
-  onForgotten: () => void;
+  onForget: () => void;
+  forgetting: Forgetting | undefined;
   labels: Labels;
 }
 
 /** One thing in full, with the chat it came from. Its text can be put right where it stands. */
-function MemoryRow({ memory, day, actions, onChanged, onForgotten, labels }: RowProps) {
+function MemoryRow({ memory, day, change, onChanged, onForget, forgetting, labels }: RowProps) {
   const { id, text, chat } = memory;
   const thing = labels.thing(short(text));
-  const { submit, pending, message } = useFormSubmit<null>(
-    async (_, options) => {
-      const answer = await actions.forget(id, options);
-      if (!answer || answer.ok || answer.canceled) return answer;
-      return { ok: false, message: whyNot(answer, labels) };
-    },
-    { offlineMessage: labels.offline, onDone: onForgotten },
-  );
   return (
     <li
       data-memory={id}
@@ -85,7 +84,7 @@ function MemoryRow({ memory, day, actions, onChanged, onForgotten, labels }: Row
         validate={(next) => (next.trim() ? null : labels.empty)}
         onSave={async (next) => {
           const { signal } = new AbortController();
-          const answer = await actions.change(id, next.trim(), { signal });
+          const answer = await change(id, next.trim(), { signal });
           if (answer && !answer.ok) throw new Error(whyNot(answer, labels));
           onChanged(next.trim());
         }}
@@ -103,9 +102,9 @@ function MemoryRow({ memory, day, actions, onChanged, onForgotten, labels }: Row
       <Button
         variant="outline"
         size="sm"
-        loading={pending}
+        loading={forgetting?.isPending ?? false}
         aria-label={labels.forgetIt(thing)}
-        onClick={() => submit(null)}
+        onClick={onForget}
         className={breaks}
       >
         {labels.forget}
@@ -130,7 +129,7 @@ function MemoryRow({ memory, day, actions, onChanged, onForgotten, labels }: Row
         live="polite"
         className="not-empty:basis-full"
       >
-        {message}
+        {forgetting?.message}
       </InlineMessage>
     </li>
   );
@@ -185,9 +184,17 @@ export function MemoryPanel({
   const hasSearch = memories.length > shown + 1;
   const isSearching = hasSearch && query.trim() !== "";
   const matching = isSearching ? found(all, query) : all;
+  const [forgets, setForgets] = useState<Readonly<Record<string, Forgetting>>>({});
   // One row less is no reason for a button.
-  const rows =
-    isWhole || isSearching || all.length <= shown + 1 ? matching : matching.slice(0, shown);
+  const isCut = !isWhole && !isSearching && all.length > shown + 1;
+  // One that is being forgotten stays in sight whatever is looked for, or nobody would hear that it wasn't.
+  const isAsked = ({ id }: Memory) => Boolean(forgets[id]?.isPending || forgets[id]?.message);
+  const inSight = new Set(isCut ? matching.slice(0, shown) : matching);
+  const rows = all.filter((one) => inSight.has(one) || isAsked(one));
+  const latest = useRef({ rows, gone });
+  useEffect(() => {
+    latest.current = { rows, gone };
+  });
 
   const [said, setSaid] = useState("");
   const title = useRef<HTMLHeadingElement>(null);
@@ -202,6 +209,24 @@ export function MemoryPanel({
     const buttons = row?.querySelectorAll("button");
     (buttons?.[buttons.length - 1] ?? title.current)?.focus();
   }, [next]);
+
+  const forget = async (id: string) => {
+    if (forgets[id]?.isPending) return;
+    const tell = (now: Forgetting) => setForgets((last) => ({ ...last, [id]: now }));
+    tell({ isPending: true, message: null });
+    const answer = await inTime((options) => actions.forget(id, options));
+    const isRefused = answer && !answer.ok;
+    tell({
+      isPending: false,
+      message: isRefused && !answer.canceled ? whyNot(answer, labels) : null,
+    });
+    if (isRefused) return;
+    const { rows: now } = latest.current;
+    const at = now.findIndex((one) => one.id === id);
+    setNext({ id: (now[at + 1] ?? now[at - 1])?.id });
+    setGone((last) => new Set([...last, id]));
+    setSaid(isSample ? labels.sample : labels.forgotten);
+  };
 
   const day = (at: string) =>
     new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone }).format(new Date(at));
@@ -263,36 +288,34 @@ export function MemoryPanel({
                 key={memory.id}
                 memory={memory}
                 day={day(memory.at)}
-                actions={actions}
+                change={actions.change}
+                forgetting={forgets[memory.id]}
                 labels={labels}
                 onChanged={(is) => {
+                  // The answer may come after that to "Forget".
+                  if (latest.current.gone.has(memory.id)) return;
                   const of = memories.find(({ id }) => id === memory.id)?.text ?? memory.text;
                   setChanged((last) => new Map([...last, [memory.id, { of, is }]]));
                   setSaid(isSample ? labels.sample : labels.changedIt);
                 }}
-                onForgotten={() => {
-                  const at = rows.indexOf(memory);
-                  setNext({ id: (rows[at + 1] ?? rows[at - 1])?.id });
-                  setGone((last) => new Set([...last, memory.id]));
-                  setSaid(isSample ? labels.sample : labels.forgotten);
-                }}
+                onForget={() => void forget(memory.id)}
               />
             ))}
           </ul>
         ) : (
           <p className="text-muted-foreground text-sm">{labels.nothing}</p>
         )}
-        {rows.length < matching.length && (
+        {isCut && rows.length < all.length && (
           <Button
             variant="outline"
             size="sm"
             className={`${breaks} self-start`}
             onClick={() => {
-              setNext({ id: matching[shown]?.id });
+              setNext({ id: all.find((one) => !rows.includes(one))?.id });
               setIsWhole(true);
             }}
           >
-            {labels.showAll(matching.length)}
+            {labels.showAll(all.length)}
           </Button>
         )}
         <InlineMessage size="md" tone={isSample ? "info" : "success"} live="polite">

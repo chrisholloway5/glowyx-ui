@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import "../../../../../packages/ui/test/setup";
-import { act, cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { type AssistantActions, SettingsAssistant } from "./settings-assistant";
 import * as data from "./settings-assistant-data";
@@ -108,19 +108,40 @@ describe("on or off", () => {
     expect(toggle(labels.remembers)).not.toBeChecked();
   });
 
-  it("goes by the last press when two answers cross", async () => {
+  it("sends the last press after the first is answered, so that none overtakes another", async () => {
     const answers: ((value: { ok: true } | { ok: false }) => void)[] = [];
-    const save = () => new Promise<{ ok: true } | { ok: false }>((done) => answers.push(done));
+    const save = vi.fn<AssistantActions["save"]>(() => new Promise((done) => answers.push(done)));
     render(<SettingsAssistant actions={actionsWith({ save })} />);
     const user = userEvent.setup();
     await user.click(toggle(labels.isOn));
     await user.click(toggle(labels.isOn));
     await user.click(toggle(labels.isOn));
-    await act(async () => answers[2]?.({ ok: true }));
-    await act(async () => answers[0]?.({ ok: false }));
-    await act(async () => answers[1]?.({ ok: false }));
+    await user.click(toggle(labels.isOn));
+    expect(toggle(labels.isOn)).toBeChecked();
+    // Another setting has nothing to wait for.
+    await user.click(toggle(labels.remembers));
+    const sent = () => save.mock.calls.map(([change]) => change);
+    expect(sent()).toEqual([{ isOn: false }, { remembers: false }]);
+    await act(async () => answers[0]?.({ ok: true }));
+    expect(sent()).toEqual([{ isOn: false }, { remembers: false }, { isOn: true }]);
+    // It is off on the server, so that is what it goes back to.
+    await act(async () => answers[2]?.({ ok: false }));
     expect(toggle(labels.isOn)).not.toBeChecked();
-    expect(screen.queryByText(labels.offline)).toBeNull();
+    expect(screen.getByText(labels.offline)).toBeInTheDocument();
+  });
+
+  it("doesn't wait for ever for an answer", async () => {
+    vi.useFakeTimers();
+    onTestFinished(() => void vi.useRealTimers());
+    const save = vi.fn<AssistantActions["save"]>(() => new Promise(() => {}));
+    render(<SettingsAssistant actions={actionsWith({ save })} />);
+    fireEvent.click(toggle(labels.isOn));
+    fireEvent.click(toggle(labels.isOn));
+    await act(() => vi.advanceTimersByTimeAsync(20_000));
+    expect(save.mock.calls[0]?.[1].signal.aborted).toBe(true);
+    expect(save).toHaveBeenLastCalledWith({ isOn: true }, expect.anything());
+    await act(() => vi.advanceTimersByTimeAsync(20_000));
+    expect(screen.getByText(labels.offline)).toBeInTheDocument();
   });
 
   it("follows another tab", async () => {
@@ -275,6 +296,43 @@ describe("the memory", () => {
       .click(screen.getAllByRole("button", { name: /^Forget “/ })[0] as Element);
     expect(await within(rows()[0] as HTMLElement).findByText("It is in use.")).toBeInTheDocument();
     expect(screen.queryByText(labels.forgotten)).toBeNull();
+  });
+
+  it("keeps one in sight that is being forgotten, also when it isn't looked for any more", async () => {
+    let answer = (_: { ok: false; message: string } | { ok: true }) => {};
+    const forget = vi.fn<AssistantActions["forget"]>(() => new Promise((done) => (answer = done)));
+    render(<SettingsAssistant memories={many} actions={actionsWith({ forget })} />);
+    const user = userEvent.setup();
+    const search = screen.getByRole("searchbox", { name: labels.search });
+    const [one] = many as [data.Memory];
+    const row = () => rows().find(({ dataset }) => dataset.memory === one.id);
+    await user.click(screen.getAllByRole("button", { name: /^Forget “/ })[0] as Element);
+    await user.type(search, "boats 2");
+    expect(await screen.findByText(labels.found(5))).toBeInTheDocument();
+    expect(row()).toBeInTheDocument();
+    expect(forget.mock.calls[0]?.[1].signal.aborted).toBe(false);
+    await act(async () => answer({ ok: false, message: "It is in use." }));
+    expect(row()).toHaveTextContent("It is in use.");
+    await user.click(within(row() as HTMLElement).getByRole("button", { name: /^Forget “/ }));
+    await act(async () => answer({ ok: true }));
+    await user.clear(search);
+    expect(row()).toBeUndefined();
+    expect(button(labels.forgetAll(29))).toBeInTheDocument();
+  });
+
+  it("doesn't speak of a change to something that was forgotten meanwhile", async () => {
+    let answer = () => {};
+    const change = () => new Promise<void>((done) => (answer = done));
+    render(<SettingsAssistant actions={actionsWith({ change })} />);
+    const user = userEvent.setup();
+    await user.click(screen.getAllByRole("button", { name: /^Change “/ })[0] as Element);
+    await user.type(within(rows()[0] as HTMLElement).getByRole("textbox"), " Ever.");
+    await user.click(within(rows()[0] as HTMLElement).getByRole("button", { name: labels.saveIt }));
+    await user.click(within(rows()[0] as HTMLElement).getByRole("button", { name: /^Forget “/ }));
+    expect(await screen.findByText(labels.forgotten)).toBeInTheDocument();
+    await act(async () => answer());
+    expect(screen.getByText(labels.forgotten)).toBeInTheDocument();
+    expect(screen.queryByText(labels.changedIt)).toBeNull();
   });
 
   it("can be put right where it stands", async () => {

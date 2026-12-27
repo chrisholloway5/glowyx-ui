@@ -119,24 +119,18 @@ export function SettingsAssistant({
   const server = actions ?? pretend;
 
   const { about, manner, tools: chosen, ...switches } = settings;
-  // Nobody waits for these once the page is left: what was pressed is saved all the same.
-  const { signal } = new AbortController();
-  const main = useSaved(
-    switches,
-    (change) => server.save(change, { signal }),
-    labels,
-    (key, value) =>
-      isSample
-        ? labels.sample
-        : key === "isOn"
-          ? value
-            ? labels.isOnAgain
-            : labels.isOff
-          : labels.counts,
+  const main = useSaved(switches, server.save, labels, (key, value) =>
+    isSample
+      ? labels.sample
+      : key === "isOn"
+        ? value
+          ? labels.isOnAgain
+          : labels.isOff
+        : labels.counts,
   );
   const touch = useSaved(
     chosen,
-    (change) => server.save({ tools: change as AssistantSettings["tools"] }, { signal }),
+    (change, options) => server.save({ tools: change as AssistantSettings["tools"] }, options),
     labels,
     () => (isSample ? labels.sample : labels.counts),
   );
