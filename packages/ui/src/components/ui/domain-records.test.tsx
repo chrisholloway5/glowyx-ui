@@ -495,6 +495,18 @@ describe("DomainRecords", () => {
     }
   });
 
+  it("shows what is wrong with a value that looks like the right one", () => {
+    const at = (found: string) => {
+      const view = render(<Records records={[{ ...verify, status: "wrong", found: [found] }]} />);
+      const text = part("verify", "other").textContent;
+      view.unmount();
+      return text;
+    };
+    expect(at(`${verify.value} `)).toBe(`"${verify.value} "`);
+    expect(at(`\u200b${verify.value}`)).toBe(`"\\u200b${verify.value}"`);
+    expect(at("another")).toBe("another");
+  });
+
   it("keeps the focus on the copy button when the value under it changes", async () => {
     const view = render(<Records />);
     const button = screen.getByRole("button", { name: "Copy the value of the TXT entry" });

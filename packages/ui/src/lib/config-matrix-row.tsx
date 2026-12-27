@@ -4,6 +4,7 @@ import {
   CircleAlertIcon,
   CircleDashedIcon,
   CopyIcon,
+  EqualIcon,
   EqualNotIcon,
   LoaderCircleIcon,
 } from "lucide-react";
@@ -15,6 +16,8 @@ import type {
   ConfigSetting,
 } from "../components/ui/config-matrix.js";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "../components/ui/menu.js";
+
+import { exactText, looksLike } from "./exact-text.js";
 
 const LONG = 120;
 
@@ -55,7 +58,11 @@ function Value({
   const long = text.length > LONG;
   return (
     <>
-      <bdi dir="ltr" data-slot="config-matrix-value" className="break-all font-mono">
+      <bdi
+        dir="ltr"
+        data-slot="config-matrix-value"
+        className="wrap-anywhere whitespace-pre-wrap font-mono"
+      >
         {long && !all ? `${text.slice(0, LONG)}…` : text}
       </bdi>
       {long && (
@@ -114,7 +121,7 @@ export const Row = memo(function Row({
           id={id}
           data-slot="config-matrix-name"
           dir="ltr"
-          className="break-all font-mono font-medium"
+          className="wrap-anywhere font-mono font-medium"
         >
           {setting.key}
         </bdi>
@@ -131,6 +138,16 @@ export const Row = memo(function Row({
         const value = valueAt(setting, place.id);
         const cell = found[at] as (typeof found)[number];
         const phase = phases[at];
+        // "30" and "30 " differ, and must not look the same.
+        const shown =
+          value &&
+          exactText(
+            value,
+            places.some(({ id: other }) => {
+              const text = valueAt(setting, other);
+              return typeof text === "string" && text !== value && looksLike(text, value);
+            }),
+          );
         const state = phase
           ? words[phase as "saving" | "refused"]
           : cell.missing
@@ -147,7 +164,9 @@ export const Row = memo(function Row({
               ? CircleAlertIcon
               : cell.missing
                 ? CircleDashedIcon
-                : EqualNotIcon;
+                : cell.sameAs !== undefined
+                  ? EqualIcon
+                  : EqualNotIcon;
         const others = places.filter((other) => other.id !== place.id);
         return (
           <td
@@ -184,7 +203,7 @@ export const Row = memo(function Row({
                 ) : setting.secret ? (
                   words.set
                 ) : (
-                  <Value text={value} describedBy={`${id} ${id}-${at}`} words={words} />
+                  <Value text={shown} describedBy={`${id} ${id}-${at}`} words={words} />
                 )}
               </span>
               {copyable && !setting.secret && value !== undefined && others.length > 0 && (

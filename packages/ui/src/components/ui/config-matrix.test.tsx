@@ -104,6 +104,8 @@ describe("ConfigMatrix", () => {
   it("wants another value where the settings should differ", () => {
     render(<Matrix settings={[timeout]} expected={() => "different"} />);
     expect(state("timeout", "test")).toBe("Same as Staging");
+    // Not the sign for "is not the same".
+    expect(cell("timeout", "test").querySelector(".lucide-equal")).not.toBeNull();
     expect(state("timeout", "staging")).toBe("Same as Test");
     expect(state("timeout", "live")).toBe("");
   });
@@ -400,6 +402,28 @@ describe("ConfigMatrix", () => {
     render(<Matrix places={odd} settings={[{ key: "a", values: { toString: "x" } }]} />);
     expect(state("a", "constructor")).toBe("Missing");
     expect(cell("a", "toString")).toHaveTextContent("x");
+  });
+
+  it("shows what differs in values that look alike", () => {
+    render(
+      <Matrix
+        settings={[
+          { key: "a", values: { test: "30", staging: "30 ", live: "30" } },
+          { key: "b", values: { test: "one\ntwo", staging: "one", live: "k\u200bey" } },
+          { key: "c", secret: true, values: { test: "30", staging: "30 " } },
+        ]}
+      />,
+    );
+    const shown = (key: string, place: string) =>
+      cell(key, place).querySelector("[data-slot=config-matrix-shown]")?.textContent;
+    expect(["test", "staging", "live"].map((place) => shown("a", place))).toEqual([
+      '"30"',
+      '"30 "',
+      '"30"',
+    ]);
+    expect(shown("b", "test")).toBe('"one\\ntwo"');
+    expect(shown("b", "staging")).toBe("one");
+    expect(shown("c", "staging")).toBe("Set");
   });
 
   it("says that a secret is empty, not that it is set", () => {

@@ -166,7 +166,7 @@ function Value({
     <span data-slot="object-diff-value" data-special={special ? "" : undefined}>
       <bdi
         className={cn(
-          "whitespace-pre-wrap break-all font-mono",
+          "whitespace-pre-wrap wrap-anywhere font-mono",
           special && "text-muted-foreground italic",
         )}
         data-slot="object-diff-text"

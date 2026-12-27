@@ -24,6 +24,7 @@ import {
   hintOf,
   namesOf,
 } from "../../lib/domain-records-words.js";
+import { exactText, looksLike } from "../../lib/exact-text.js";
 import type { InstantLike } from "../../lib/time-zone.js";
 import { Button } from "./button.js";
 import { CopyButton } from "./copy-button.js";
@@ -75,7 +76,7 @@ const sizeClasses = { sm: "text-xs", md: "text-sm", lg: "text-base" };
 const cellClasses =
   "border-border border-t p-2 text-start align-top @max-2xl:block @max-2xl:border-0 @max-2xl:py-1";
 const headClasses = "p-2 text-start font-medium text-muted-foreground";
-const textClasses = "min-w-0 whitespace-pre-wrap break-all font-mono";
+const textClasses = "min-w-0 whitespace-pre-wrap wrap-anywhere font-mono";
 
 /** The name of a column in front of its cell, where the columns stand one under the other. */
 function Heading({ children }: { children: ReactNode }) {
@@ -345,7 +346,9 @@ export const DomainRecords = forwardRef<HTMLDivElement, DomainRecordsProps>(func
                     <span data-slot="domain-records-found" className="block">
                       {words.instead}{" "}
                       <bdi dir="ltr" data-slot="domain-records-other" className={textClasses}>
-                        {record.found.join(", ")}
+                        {record.found
+                          .map((found) => exactText(found, looksLike(found, record.value)))
+                          .join(", ")}
                       </bdi>
                     </span>
                   ) : null}

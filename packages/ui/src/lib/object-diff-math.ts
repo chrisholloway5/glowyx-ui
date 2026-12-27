@@ -3,6 +3,8 @@
  * and dates are the same when their moments are.
  */
 
+import { exactText, looksLike, spelt } from "./exact-text.js";
+
 export type ObjectDiffKind = "added" | "removed" | "changed" | "moved";
 
 export interface ObjectDiffEntry {
@@ -286,20 +288,6 @@ function write(
   return text;
 }
 
-/** How a text looks to somebody who can't see blanks and marks. */
-const looks = (text: string) =>
-  text
-    .normalize("NFKC")
-    .replace(/\p{Cf}/gu, "")
-    .replace(/\s+/g, " ")
-    .trim();
-
-/** Signs that can't be seen, and accents that stand alone, by their numbers. */
-const spelt = (text: string) =>
-  text.replace(/[\p{Cf}\p{M}]|[^\S ]/gu, (sign) =>
-    sign.replace(/[\s\S]/g, (unit) => `\\u${unit.charCodeAt(0).toString(16).padStart(4, "0")}`),
-  );
-
 /**
  * The new and the old value of an entry as texts, without what is hidden or ignored in them. A text
  * stands in quotes where one would miss its blanks, or take it for the other value.
@@ -313,14 +301,11 @@ export function writeEntry(
     before: write(before, path, how, holdersOf(roots.before, path, how), false),
     after: write(after, path, how, holdersOf(roots.after, path, how), false),
   };
-  const alike = looks(texts.before) === looks(texts.after);
+  const alike = looksLike(texts.before, texts.after);
   const clear = (value: unknown, text: string) => {
-    if (typeof value === "bigint" && alike) return `${text}n`;
-    const quoted =
-      typeof plainValue(value) === "string" && (alike || /^\s|\s$|\s\s|[\n\r\t]/.test(text))
-        ? JSON.stringify(text)
-        : text;
-    return alike ? spelt(quoted) : quoted;
+    if (typeof plainValue(value) === "string") return exactText(text, alike);
+    if (!alike) return text;
+    return typeof value === "bigint" ? `${text}n` : spelt(text);
   };
   return { before: clear(before, texts.before), after: clear(after, texts.after) };
 }
