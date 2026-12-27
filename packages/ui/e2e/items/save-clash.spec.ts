@@ -41,3 +41,23 @@ test("they save again while one types: the words and the caret stay, and it is s
     await expect(body).toHaveAttribute("data-saved", "Our own Summer plan", { timeout: 200 });
   }).toPass();
 });
+
+test("the time stands under the heading from right to left too", async ({ page }) => {
+  await open(page, "Again");
+  await page.evaluate(() => {
+    document.documentElement.dir = "rtl";
+  });
+  const right = async (selector: string) => {
+    const box = await page.locator(selector).boundingBox();
+    return Math.round((box?.x ?? 0) + (box?.width ?? 0));
+  };
+  const time = page.locator("[data-slot=save-clash-head] time");
+  await expect(time).toBeVisible();
+  const { width } = (await time.boundingBox()) ?? { width: 0 };
+  const head = await page.locator("[data-slot=save-clash-head]").boundingBox();
+  // Only as wide as its words, and at the start of the line.
+  expect(width).toBeLessThan((head?.width ?? 0) / 1.5);
+  expect(await right("[data-slot=save-clash-head] time")).toBe(
+    await right("[data-slot=save-clash-head]"),
+  );
+});

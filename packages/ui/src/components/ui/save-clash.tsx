@@ -354,6 +354,8 @@ export const SaveClash = forwardRef<HTMLDivElement, SaveClashProps>(function Sav
                 locale={locale}
                 now={now as RelativeTimeProps["now"]}
                 tone="muted"
+                // By its own direction a line of its own would stand at the other side.
+                className="self-start"
               />
             )}
             {again && !deleted && (

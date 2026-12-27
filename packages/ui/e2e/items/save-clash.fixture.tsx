@@ -23,7 +23,7 @@ export function Again() {
   return (
     <div style={{ width: 320, padding: 24 }}>
       <SaveClash
-        their={{ name: "Ben" }}
+        their={{ name: "Ben", at: "2026-05-05T14:20:00Z" }}
         fields={[
           {
             name: "title",
