@@ -505,6 +505,22 @@ describe("changing its facts", () => {
     away.remove();
   });
 
+  it("asks as well before a link leads to another record at the same path", async () => {
+    at("?id=C-14&tab=services");
+    await draw({ server: server() });
+    await userEvent.click(tab("Overview"));
+    await press(labels.changeGroup("Service contract"));
+    await change("Contract", "NC-2292");
+    const away = document.createElement("a");
+    away.href = "?id=C-15&tab=services";
+    away.textContent = "The next one";
+    document.body.append(away);
+    await userEvent.click(away);
+    expect(await screen.findByRole("alertdialog", { name: labels.leave })).toBeTruthy();
+    await press(labels.stay);
+    away.remove();
+  });
+
   it("takes twelve thousand for no twelve", () => {
     const cost = { id: "cost", label: "", kind: "money" } as const;
     expect(written(cost, "12,000", "en-US")).toBeUndefined();

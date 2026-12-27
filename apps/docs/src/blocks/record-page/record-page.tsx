@@ -185,8 +185,13 @@ function OneRecord({
 
   const [writing, setWriting] = useState<readonly string[]>([]);
   // The facts stay where they are on every tab, so another tab takes nothing away.
+  const tabless = (address: string) => {
+    const { origin, pathname, searchParams } = new URL(address, window.location.href);
+    searchParams.delete(`${prefix ?? ""}tab`);
+    return `${origin}${pathname}?${searchParams}`;
+  };
   const guard = useLeaveGuard(writing.length > 0, {
-    allow: (to) => new URL(to, window.location.href).pathname === window.location.pathname,
+    allow: (to) => tabless(to) === tabless(window.location.href),
   });
   const [notice, setNotice] = useState<string>();
   const [isBusy, setIsBusy] = useState<State>();
