@@ -3,9 +3,18 @@
 import { Button, useNotification, usePermission } from "glowyx-ui";
 import { useState } from "react";
 
+const words = {
+  unknown: "Tell me when it is done",
+  prompt: "Tell me when it is done",
+  granted: "You will be told",
+  denied: "Messages are blocked in your browser",
+  unsupported: "Your browser has no messages",
+};
+
 export default function UseNotificationBasic() {
   const { notify } = useNotification();
-  const { state, request } = usePermission("notifications");
+  const { state, pending, request } = usePermission("notifications");
+  const canAsk = state === "prompt" || state === "unknown";
   const [job, setJob] = useState<"none" | "running" | "done">("none");
 
   const start = async () => {
@@ -22,14 +31,18 @@ export default function UseNotificationBasic() {
         <Button loading={job === "running"} onClick={start}>
           Export the orders
         </Button>
-        {state !== "granted" && (
-          <Button variant="outline" onClick={request}>
-            Tell me when it is done
-          </Button>
-        )}
+        <Button
+          variant="outline"
+          disabled={!canAsk}
+          focusableWhenDisabled
+          loading={pending}
+          onClick={request}
+        >
+          {words[state]}
+        </Button>
       </div>
       <p role="status" className="text-muted-foreground text-sm">
-        {job === "running" && "This takes five seconds. Go to another tab meanwhile."}
+        {job === "running" && "This takes five seconds. Go to another tab or program meanwhile."}
         {job === "done" && "Your export is ready."}
       </p>
     </div>
