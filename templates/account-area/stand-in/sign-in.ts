@@ -314,7 +314,10 @@ export const signInService = served<SignInService>({
     // Counted for the person as well: whoever knows the password could begin again after each five tries.
     const limit = await counted(data, `second ${person.id}`, 10);
     const typed = wordsIn(input.code, 40);
-    if (errand.by === "mail" && errand.until <= Date.now()) throw new Refused({ expired: true });
+    if (errand.until <= Date.now()) {
+      // A code can be sent again. For an app they begin once more, with the password.
+      throw new Refused(errand.by === "mail" ? { expired: true } : { triesLeft: 0, message: over });
+    }
     const isRight =
       errand.by === "mail"
         ? typed.replace(/\s/g, "") === (await codeOf(`${errand.id} ${errand.round}`))

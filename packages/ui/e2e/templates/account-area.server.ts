@@ -208,6 +208,16 @@ export function serverTests(): void {
     expect((await guess("222222")) as object).toMatchObject({ retryAfter: expect.any(Number) });
   });
 
+  test("a right password is worth ten minutes, and not a day", async () => {
+    const odile = await as("out", "203.0.113.41");
+    await odile.get("signIn", signingIn(`odile@${at}`));
+    later(11 * MINUTE);
+    const code = await odile.code();
+    const answer = await odile.refused("checkCode", { way: "app", code, remember: false });
+    expect(answer.triesLeft).toBe(0);
+    expect(await odile.ask("me")).toMatchObject({ signedOut: true });
+  });
+
   test("lets in with the code of the app, and with each recovery code once", async () => {
     const odile = await as("out", "203.0.113.41");
     await odile.get(
