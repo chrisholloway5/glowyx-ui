@@ -116,13 +116,12 @@ export function holdField(root: HTMLElement, onValue: () => void): FieldHold {
       const names = isText(control) ? ["readonly", look] : isTold ? [] : [look];
       for (const name of id ? names : []) {
         const has = control.getAttribute(name);
-        if (name === "readonly" ? has !== null : has === "true") continue;
+        if (has === "true") continue;
         ours.set(name, has);
         put(control, name, "true");
       }
       if (id) continue;
       for (const [name, value] of ours) put(control, name, value);
-      ours.clear();
     }
     observer.takeRecords();
 
