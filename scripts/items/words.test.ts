@@ -39,11 +39,20 @@ interface PanelOwnProps extends Omit<BaseProps, "loadingLabel"> {
   timeZone?: string | undefined;
   labels?: { [Name in keyof PanelLabels]?: PanelLabels[Name] | undefined } | undefined;
   names?: Partial<PanelLabels> | undefined;
+  /** Default \`labels.next\`. */
+  hint?: string | undefined;
+  /** Default "none". */
+  placeholder?: "none" | "Blur" | undefined;
+  children?: string | undefined;
 }
 export type PanelProps = PanelOwnProps & object;
 export function Panel({ title = "Details", side = "start" }: PanelProps) {
   return title + side + english.next;
-}`,
+}
+export interface PanelFootProps {
+  children?: string | undefined;
+}
+export const PanelFoot = ({ children = "Send" }: PanelFootProps) => children;`,
   [`${ui}/state-mark.tsx`]: `type State = "on" | "off";
 export type StateLabels = Record<State, string>;
 export const stateLabels: StateLabels = { on: "Running", off: "Stopped" };
@@ -85,9 +94,19 @@ describe("The words of a piece", () => {
 
   it("are no values that code reads, and none that were left out of a type", () => {
     expect(Object.keys(wordsOf("panel")?.PanelProps ?? {})).toEqual(
-      expect.not.arrayContaining(["side", "timeZone", "loadingLabel"]),
+      expect.not.arrayContaining(["side", "timeZone", "loadingLabel", "placeholder"]),
     );
     expect(wordsOf("plain")).toBeUndefined();
+  });
+
+  it("belong to the part that has them, and to a set only once", () => {
+    expect(wordsOf("panel")?.PanelFootProps).toEqual({ children: "Send" });
+    expect(Object.keys(wordsOf("panel")?.PanelProps ?? {}).sort()).toEqual([
+      "closeLabel",
+      "labels",
+      "names",
+      "title",
+    ]);
   });
 });
 

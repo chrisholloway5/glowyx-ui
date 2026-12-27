@@ -32,6 +32,8 @@ interface Held {
   /** What the constant or the component says of its type. */
   type: string;
   words: Map<string, string>;
+  /** They are the defaults of props, and no constant. */
+  areDefaults: boolean;
 }
 
 interface Source {
@@ -59,13 +61,17 @@ function readHeld(program: Node, text: (node: Node) => string): Held[] {
     const isMade = node && /^(?:ArrowFunctionExpression|TemplateLiteral)$/.test(node.type);
     return isMade ? text(node).replace(/\s+/g, " ") : undefined;
   };
-  const keep = (type: string, pairs: [Node | undefined, Node | undefined][]) => {
+  const keep = (
+    type: string,
+    pairs: [Node | undefined, Node | undefined][],
+    areDefaults = false,
+  ) => {
     const words = new Map<string, string>();
     for (const [key, value] of pairs) {
       const [name, word] = [nameIn(key), wordIn(value)];
       if (name && word) words.set(name, word);
     }
-    if (words.size > 0) held.push({ type, words });
+    if (words.size > 0) held.push({ type, words, areDefaults });
   };
   walk(program, (node, above) => {
     if (node.type === "VariableDeclarator") {
@@ -86,11 +92,18 @@ function readHeld(program: Node, text: (node: Node) => string): Held[] {
         return value?.type === "AssignmentPattern" ? [[field(each, "key"), value] as const] : [];
       });
       if (defaults.length === 0) return;
-      const call = [...above].reverse().find(({ type }) => type === "CallExpression");
-      const types = [field(node, "typeAnnotation"), field(call, "typeArguments")];
+      // `const { empty = "None" } = props` says no type: the function round it does, or its forwardRef.
+      const said = [node, ...[...above].reverse()].map(
+        (each) =>
+          field(each, "typeArguments") ??
+          field(list(each, "params")[0], "typeAnnotation") ??
+          (each === node ? field(node, "typeAnnotation") : undefined),
+      );
+      const type = said.find((each) => each && /\w(?:Props|Options)\b/.test(text(each)));
       keep(
-        types.map((type) => (type ? text(type) : "")).join(" "),
+        type ? text(type) : "",
         defaults.map(([key, value]) => [key, field(value, "right")]),
+        true,
       );
     }
   });
@@ -248,27 +261,33 @@ function defaultIn(comment: string): string | undefined {
 }
 
 /** Props that hold something else than words, though it is a text in quotes. */
-const NO_WORDS = /^(?:timeZone|serverZone|currency|locale|allow|target|name|id)$/;
+const NO_WORDS = /^(?:timeZone|serverZone|currency|country|locale|allow|target|name|id)$/;
 const NAMED_AS_WORDS = /(?:[lL]abel|[tT]ext|[mM]essage|[pP]laceholder|[tT]itle|[hH]int)$/;
 
 /** Whether a prop on its own holds words: its name says so, or its default reads like them. */
 function holdsWords({ name, type }: Member, english: string): boolean {
   if (NO_WORDS.test(name) || !/\bstring\b|\bReactNode\b/.test(type)) return false;
-  if (!/\p{L}{2}/u.test(english)) return false;
+  // One of the values that the type names, such as `"surface"`, is for the code.
+  if (!/\p{L}{2}/u.test(english) || type.includes(`"${english}"`)) return false;
+  // "Default `labels.title`": the word is in the set.
+  if (/^\w+\.\w+$/.test(english)) return false;
   return NAMED_AS_WORDS.test(name) || /^\p{Lu}|^\{\w+\} /u.test(english);
 }
 
 /**
  * What the code has for a member of a type: where the type that was asked for is named, else where the
- * one is that declares it, else anywhere in that file. Two that differ say nothing.
+ * one is that declares it. Else, for one of a set, anywhere in that file, and for a prop in a component
+ * there that names no type others know: a chart's, whose rows are of any type. Two that differ say nothing.
  */
-function heldBy(asked: string, near: Source, found: Found): string | undefined {
+function heldBy(asked: string, near: Source, found: Found, isSet: boolean): string | undefined {
   const { name } = found.member;
+  const isUnnamed = ({ type, areDefaults }: Held) =>
+    areDefaults && !type.split(/\W+/).some((word) => found.home.exported.has(word));
   const holding = ({ held }: Source) => held.filter(({ words }) => words.has(name));
   const places = [
     holding(near).filter(isAbout(asked)),
     holding(found.home).filter(isAbout(found.type)),
-    holding(found.home),
+    isSet ? holding(found.home) : holding(found.home).filter(isUnnamed),
   ];
   const said = new Set(
     places.find(({ length }) => length > 0)?.map(({ words }) => words.get(name)),
@@ -277,8 +296,8 @@ function heldBy(asked: string, near: Source, found: Found): string | undefined {
 }
 
 /** What a word is in English: as the code has it, or an example of what its function makes. */
-function englishOf(asked: string, near: Source, found: Found): string | undefined {
-  const held = heldBy(asked, near, found);
+function englishOf(asked: string, near: Source, found: Found, isSet: boolean) {
+  const held = heldBy(asked, near, found, isSet);
   const isMade = held === undefined || /=>|`/.test(held);
   return (isMade && defaultIn(found.member.comment)?.replace(/^["“](.*)["”]$/, "$1")) || held;
 }
@@ -292,7 +311,7 @@ function wordsOfType(name: string, near: Source, types: Types, isSet = false): W
       if (Object.keys(inner).length > 0) words[key] = inner;
       continue;
     }
-    const english = englishOf(name, near, found);
+    const english = englishOf(name, near, found, isSet);
     if (english && (isSet ? /\p{L}{2}/u.test(english) : holdsWords(found.member, english)))
       words[key] = english;
   }
