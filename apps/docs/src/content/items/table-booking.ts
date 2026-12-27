@@ -36,7 +36,7 @@ export default function Page() {
       code: "<TableBooking onBook={async (wish, before) => await reserve(wish, before)} onCancel={giveBack} />",
     },
     {
-      text: "Each request has an `id`. When no answer came and somebody sends the same table again, it is the same: answer as you did the first time. After a reload and in another tab it is a new one, so the `id` alone doesn't keep anybody from two tables, or two deposits. Look also whether the same telephone number has asked for that day already.",
+      text: "Each request has an `id`. When no answer came and somebody sends the same table again, it is the same: answer as you did the first time. It is the same after a reload too: the browser keeps it until the tab is closed, under a name that begins with `keepAs`, with the day, the time and the number of people, and nothing of who asks. In another tab it is a new one, so the `id` alone doesn't keep anybody from two tables, or two deposits. Look also whether the same telephone number has asked for that day already.",
       code: 'const known = await db.booking.findFirst({\n  where: { OR: [{ id: wish.id }, { phone: wish.phone, day: wish.day, state: { not: "cancelled" } }] },\n});\nif (known?.id === wish.id) return { state: known.state, code: known.code };\nif (known && known.code !== before?.code) return "You have a table on that day already. Ring us for another one.";',
     },
     {

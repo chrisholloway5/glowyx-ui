@@ -9,13 +9,9 @@ import type {
   PlanChoice,
   PlanQuote,
 } from "./settings-plans-data";
+import { useKeys } from "./settings-plans-keys";
 
 type Labels = typeof ourLabels;
-
-/** `randomUUID` is missing on a page without https. */
-const newId = () =>
-  globalThis.crypto?.randomUUID?.() ??
-  `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 
 /** After this long nobody waits for a sum any more. Asking for one again changes nothing. */
 const LONGEST = 20_000;
@@ -51,12 +47,14 @@ interface Order {
 interface Options extends Has {
   people: number;
   actions: PlanActions;
+  keepAs: string | null;
   labels: Labels;
   onDone: (now: Has, order: Order) => void;
 }
 
 /** What somebody has and wants, the sum for that, and the one press that pays it. */
-export function usePlanChange({ people, actions, labels, onDone, ...given }: Options) {
+export function usePlanChange(options: Options) {
+  const { people, actions, keepAs, labels, onDone, ...given } = options;
   // What was changed here counts until the page hands in something else, and is over then for good.
   const handed = JSON.stringify([given.current, given.coming]);
   const [kept, setKept] = useState({ of: handed, is: given as Has });
@@ -84,21 +82,19 @@ export function usePlanChange({ people, actions, labels, onDone, ...given }: Opt
 
   const [tries, setTries] = useState(0);
   const [asked, setAsked] = useState<{ of: string; tries: number; quote?: PlanQuote }>();
-  /** Each change has one, for all of its tries, until your server has said yes or no to that change. */
-  const keys = useRef(new Map<string, string>());
+  const keys = useKeys(keepAs, JSON.stringify([current, coming]));
   const [sent, setSent] = useState<Order>();
 
   const { submit, pending, message, reset } = useFormSubmit<Order, never>(
     async ({ choice, quote, change }, options) => {
-      const key = keys.current.get(change) ?? newId();
-      keys.current.set(change, key);
+      const key = keys.begin(change);
       const { plan, period, seats } = choice;
       const order = { plan, period, seats, dueNow: quote.dueNow, key };
       setUnsure((all) => (all.includes(change) ? all : [...all, change]));
       const answer = await actions.change(order, options);
       // That change is over, and no other one. The next try is a new one, and its sum may be another.
       setUnsure((all) => all.filter((one) => one !== change));
-      keys.current.delete(change);
+      keys.end(change);
       if (!answer || answer.ok || answer.canceled) return answer;
       return { ok: false, message: whyNot(answer, labels) };
     },
@@ -112,7 +108,7 @@ export function usePlanChange({ people, actions, labels, onDone, ...given }: Opt
             : { current, coming: { ...order.choice, date: startsAt } };
         setKept({ of: handed, is: now });
         setUnsure([]);
-        keys.current.clear();
+        keys.clear();
         setOwn({});
         onDone(now, order);
       },

@@ -45,6 +45,7 @@ import {
   usual as ourUsual,
 } from "./food-checkout-data";
 import { useLate } from "./food-checkout-late";
+import { openOrders } from "./food-checkout-open";
 import { FoodDishes, FoodSummary } from "./food-checkout-order";
 import { FoodPart, PaymentFields, PlaceFields, TimeFields, TipFields } from "./food-checkout-parts";
 import { pretendToOrder } from "./food-checkout-sample";
@@ -64,7 +65,10 @@ export type FoodCheckoutLabels = typeof ourLabels;
 
 /** What is ordered. There is nothing of a card in it. */
 export interface FoodOrder {
-  /** A second try after a lost answer has the same, so that your kitchen knows that it has the order. */
+  /**
+   * A second try after a lost answer has the same, so that your kitchen knows that it has the order. So has the
+   * same order after a reload, for an hour.
+   */
   id: string;
   way: FoodWay;
   lines: readonly FoodLine[];
@@ -132,6 +136,12 @@ export interface FoodCheckoutDeskProps {
   onOrder?:
     | ((order: FoodOrder, details: { signal: AbortSignal }) => Promise<FoodAnswer>)
     | undefined;
+  /**
+   * The start of the name under which the `id` of an order without an answer is kept until the tab is closed.
+   * Nothing that somebody has ordered or written is kept. `null` keeps nothing: after a reload the same order
+   * has a new `id` then.
+   */
+  keepAs?: string | null | undefined;
   currency?: string | undefined;
   locale?: string | undefined;
   labels?: { [Name in keyof FoodCheckoutLabels]?: FoodCheckoutLabels[Name] } | undefined;
@@ -143,11 +153,6 @@ type PartName = "where" | "when" | "tip" | "payment";
 
 const loadSheet = () => import("./food-checkout-sheet");
 const loadOwnTip = () => import("./food-checkout-own-tip");
-
-/** `randomUUID` is missing on a page without https. */
-const newId = () =>
-  globalThis.crypto?.randomUUID?.() ??
-  `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 
 const MINUTE = 60_000;
 /** After so long without an answer nobody knows whether the kitchen has the order, and it can be asked again. */
@@ -188,6 +193,7 @@ export function FoodCheckoutDesk({
   usual = ourUsual,
   phone = ourPhone,
   onOrder,
+  keepAs = "food-checkout",
   currency = ourCurrency,
   locale = ourLocale,
   labels: ownLabels,
@@ -329,11 +335,13 @@ export function FoodCheckoutDesk({
     else part?.querySelector<HTMLElement>("[role=radio][tabindex='0'], [role=radio]")?.focus();
   };
 
+  const orders = openOrders(keepAs);
   /** Asked again after a lost answer, with the same `id`, and with the time that the page said as it was sent. */
   const attempt = useRef<{ order: FoodOrder; there: string } | null>(null);
   const ask = async ({ order, there }: { order: FoodOrder; there: string }) => {
     const answer = await inTime((signal) => (onOrder ?? pretendToOrder)(order, { signal }));
     if (answer.ok) {
+      orders.end(order.id);
       const { number, href } = answer;
       setPlaced({
         ...(number !== undefined && { number }),
@@ -344,6 +352,7 @@ export function FoodCheckoutDesk({
     }
     // From here on the kitchen has said no. One that says neither is asked again.
     attempt.current = null;
+    orders.end(order.id);
     const lost = (answer.gone ?? []).filter(({ line }) =>
       order.lines.some(({ id }) => id === line),
     );
@@ -370,8 +379,7 @@ export function FoodCheckoutDesk({
     if (!method) return;
     const { street, town, floor, bell } = place ?? {};
     const full = (text: string | undefined) => text?.trim() || undefined;
-    const order: FoodOrder = {
-      id: newId(),
+    const wish: Omit<FoodOrder, "id"> = {
       way,
       lines: items,
       place:
@@ -393,6 +401,7 @@ export function FoodCheckoutDesk({
       ...(isCash && change !== null && { changeFor: change }),
       total: sums.total,
     };
+    const order = { id: orders.begin(wish), ...wish };
     attempt.current = { order, there: time === null ? soonText : timeText(time) };
     setProblem(undefined);
     setDeclined(null);

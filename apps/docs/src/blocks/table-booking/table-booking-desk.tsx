@@ -51,6 +51,7 @@ import {
   type BookingWish,
   TableBookingKept,
 } from "./table-booking-kept";
+import { useOpenRequests } from "./table-booking-open";
 import {
   type BookingTime,
   dayOf,
@@ -76,14 +77,11 @@ export type BookingAnswer =
 /** The request as it is sent. */
 export interface BookingRequest extends BookingWish {
   /**
-   * The same for each try of one request, as long as the page is open: answer the second one as you did the first.
-   * After a reload and in another tab it is a new one.
+   * The same for each try of one request, also after a reload: answer the second one as you did the first. In
+   * another tab it is a new one.
    */
   id: string;
 }
-
-/** `randomUUID` is missing on a page without https. */
-const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 
 export interface TableBookingDeskProps {
   /** The tables you know of. Your server can give them with the page. */
@@ -94,6 +92,11 @@ export interface TableBookingDeskProps {
   onBook?:
     | ((wish: BookingRequest, before: Booking | null) => BookingAnswer | Promise<BookingAnswer>)
     | undefined;
+  /**
+   * The start of the name under which the `id` of a request without an answer is kept until the tab is closed.
+   * Nothing of who asks is kept. `null` keeps nothing: after a reload the same request has a new `id` then.
+   */
+  keepAs?: string | null | undefined;
   /** Gives a table back. A sentence says why it doesn't work. Without it there is no button beside your own `onBook`. */
   onCancel?: ((booking: Booking) => string | undefined | Promise<string | undefined>) | undefined;
   /** A booking that is there already, such as that of the link in your message. */
@@ -139,6 +142,7 @@ export function TableBookingDesk({
   times = ourTimes,
   findTimes,
   onBook,
+  keepAs = "table-booking",
   onCancel,
   booking = null,
   people: firstPeople = 2,
@@ -191,8 +195,8 @@ export function TableBookingDesk({
   const [message, setMessage] = useState<string>();
   const [quicker, setQuicker] = useState<string>();
   const [isSending, setSending] = useState(false);
-  /** Each request has an id, for all of its tries, until your server has said something to that request. */
-  const ids = useRef(new Map<string, string>());
+  // The same day and time in another house is another table.
+  const open = useOpenRequests(keepAs && [keepAs, house].filter(Boolean).join("-"));
 
   // The new view begins where its title is, also for somebody who doesn't see that it is new.
   const wantsFocus = useRef(false);
@@ -340,14 +344,13 @@ export function TableBookingDesk({
       wishes: guest.wishes.trim(),
     };
     const what = JSON.stringify([kind, people, day, start, before && signOf(before)]);
-    const request = { ...wish, id: ids.current.get(what) ?? newId() };
-    ids.current.set(what, request.id);
+    const request = { ...wish, id: open.begin(what) };
     setSending(true);
     setMessage(undefined);
     const slow = setTimeout(() => setMessage(labels.slow), 10_000);
     try {
       const answer = await onBook?.(request, before);
-      ids.current.delete(what);
+      open.end(what);
       if (typeof answer === "string") setMessage(answer);
       else if (answer?.state === "gone") {
         if (start) setGone([...gone, start]);

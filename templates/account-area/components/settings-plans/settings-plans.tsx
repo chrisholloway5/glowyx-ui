@@ -49,9 +49,9 @@ export interface PlanActions {
   quote: (choice: PlanChoice, options: Options) => Promise<PlanQuote>;
   /**
    * Pays and changes, for the sum that was shown. Check that it is still right, and say so if it isn't.
-   * `key` is the same for each try of one change, as long as the page is open. After a reload and in another
-   * tab it is a new one: take one change at a time for each workspace, and refuse the next while nobody knows
-   * how the last one ended. When the bank asks for a confirmation, do that in here too.
+   * `key` is the same for each try of one change, as long as the page is open, and with `keepAs` also after a
+   * reload. In another tab it is a new one: take one change at a time for each workspace, and refuse the next
+   * while nobody knows how the last one ended. When the bank asks for a confirmation, do that in here too.
    */
   change: (
     order: PlanChoice & { dueNow: string; key: string },
@@ -74,6 +74,11 @@ export interface SettingsPlansProps extends Omit<SettingsPanelProps, "children" 
   maxSeats?: number;
   /** Without them the section says that it is a sample. */
   actions?: PlanActions;
+  /**
+   * The start of the name under which the `key` of a change without an answer is kept until the tab is closed.
+   * Put the id of the workspace into it, so that each one pays for itself. Default `null`, which keeps nothing.
+   */
+  keepAs?: string | null;
   /** Closes it, with the reason and whom to ask. */
   locked?: { reason: ReactNode; action?: ReactNode } | null;
   /** The level of the title. */
@@ -95,6 +100,7 @@ export function SettingsPlans({
   peopleHref = ourPeopleHref,
   maxSeats = 500,
   actions = pretend,
+  keepAs = null,
   locked = null,
   headingLevel = 2,
   labels: ownLabels,
@@ -131,6 +137,7 @@ export function SettingsPlans({
       coming: givenComing,
       people,
       actions,
+      keepAs,
       labels,
       onDone: (now) => {
         const done = now.coming

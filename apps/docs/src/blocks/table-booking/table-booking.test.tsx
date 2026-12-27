@@ -9,7 +9,10 @@ import type { BookingRequest } from "./table-booking-desk";
 import type { Booking } from "./table-booking-kept";
 import { firstDay, hoursOn, startsOn, timesNear, timesOn } from "./table-booking-times";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  sessionStorage.clear();
+});
 
 const { labels, times, phone } = data;
 const hours = { ...data.hours, overrides: data.holidays };
@@ -225,6 +228,61 @@ it("sends a request without an answer as the same one, also after another was re
   await send();
   expect(sent[4]?.start).toBe(first?.start);
   expect(sent[4]?.id).not.toBe(first?.id);
+});
+
+it("sends it as the same one also after a reload, and keeps nothing of who asks", async () => {
+  wide();
+  const sent: BookingRequest[] = [];
+  const answers = [undefined, undefined, "Asked.", "Asked.", undefined, undefined];
+  const onBook = vi.fn(async (request: BookingRequest) => {
+    sent.push(request);
+    const answer = answers[sent.length - 1];
+    if (!answer) throw new Error("no answer");
+    return answer;
+  });
+  const visit = async (time: RegExp, props: { keepAs?: string | null } = {}) => {
+    cleanup();
+    render(<TableBooking onBook={onBook} {...props} />);
+    press(time);
+    fill();
+    await send();
+  };
+  await visit(/^21:15/);
+  expect(JSON.stringify({ ...sessionStorage })).toContain(sent[0]?.id);
+  expect(JSON.stringify({ ...sessionStorage })).not.toMatch(/Ines|912/);
+  await visit(/^18:00/);
+  await visit(/^21:15/);
+  expect(sent[1]?.id).not.toBe(sent[0]?.id);
+  expect(sent[2]).toEqual(sent[0]);
+  // It has an answer by now, and the other one still has none.
+  await visit(/^21:15/);
+  expect(sent[3]?.id).not.toBe(sent[0]?.id);
+  expect(JSON.stringify({ ...sessionStorage })).toContain(sent[1]?.id);
+  sessionStorage.clear();
+  await visit(/^21:15/, { keepAs: null });
+  await visit(/^21:15/, { keepAs: null });
+  expect(sent[5]?.id).not.toBe(sent[4]?.id);
+  expect(sessionStorage).toHaveLength(0);
+});
+
+it("sends a request also where the browser keeps nothing", async () => {
+  wide();
+  vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+    throw new DOMException("no", "SecurityError");
+  });
+  vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+    throw new DOMException("no", "SecurityError");
+  });
+  const onBook = vi.fn(async (_: BookingRequest) => {
+    throw new Error("no answer");
+  });
+  render(<TableBooking onBook={onBook} />);
+  press(/^21:15/);
+  fill();
+  await send();
+  await send();
+  expect(onBook.mock.calls[1]?.[0]).toEqual(onBook.mock.calls[0]?.[0]);
+  vi.restoreAllMocks();
 });
 
 it("says that an answer takes long, and that nobody should send twice", async () => {

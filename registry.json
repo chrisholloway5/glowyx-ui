@@ -8670,6 +8670,10 @@
         {
           "path": "apps/docs/src/blocks/contact-booking/contact-booking-form.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/contact-booking/contact-booking-open.ts",
+          "type": "registry:component"
         }
       ]
     },
@@ -10332,6 +10336,10 @@
           "type": "registry:component"
         },
         {
+          "path": "apps/docs/src/blocks/settings-plans/settings-plans-keys.ts",
+          "type": "registry:component"
+        },
+        {
           "path": "apps/docs/src/blocks/settings-plans/settings-plans-order.ts",
           "type": "registry:component"
         },
@@ -11456,6 +11464,10 @@
           "type": "registry:component"
         },
         {
+          "path": "apps/docs/src/blocks/food-checkout/food-checkout-open.ts",
+          "type": "registry:component"
+        },
+        {
           "path": "apps/docs/src/blocks/food-checkout/food-checkout-order.tsx",
           "type": "registry:component"
         },
@@ -11845,6 +11857,10 @@
         },
         {
           "path": "apps/docs/src/blocks/table-booking/table-booking-kept.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/table-booking/table-booking-open.ts",
           "type": "registry:component"
         },
         {
