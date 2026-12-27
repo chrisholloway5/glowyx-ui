@@ -72,9 +72,9 @@ describe("Gauge", () => {
   it("shrinks a long number and holds still with reduced motion", () => {
     const { rerender } = render(gauge());
     const size = () => part("value")?.style.fontSize;
-    expect(size()).toBe("min(2rem, 15.5cqi)");
+    expect(size()).toBe("clamp(0.75rem, 21.491cqi, 2rem)");
     rerender(gauge({ value: 1234567, max: 2_000_000, indicator: "needle" }));
-    expect(size()).toBe("min(2rem, 6.889cqi)");
+    expect(size()).toBe("clamp(0.75rem, 9.556cqi, 2rem)");
     expect(part("needle")?.getAttribute("class")).toContain("motion-reduce:transition-none");
   });
 
@@ -170,7 +170,9 @@ describe("Gauge", () => {
     render(gauge({ ticks: [0, 50, 100] }));
     const ticks = Array.from(slots("tick"), (t) => t.getAttribute("text-anchor"));
     expect(ticks).toEqual(["end", "middle", "start"]);
-    expect(box()[0]).toBe(-134);
+    // Wide enough for the longest text, and as wide on the other side.
+    expect(box()[0]).toBe(-123.859);
+    expect(box()[2]).toBe(247.718);
   });
 
   it("places the number by the shape of the dial, and hides it from a second reading", () => {
@@ -188,6 +190,75 @@ describe("Gauge", () => {
     expect(part("reading")).not.toHaveAttribute("aria-hidden");
     expect(screen.getByRole("group")).not.toHaveAttribute("aria-describedby");
     expect(part("caption")).toBeNull();
+  });
+
+  const percent = { style: "percent" } as const;
+  const spoken = () => screen.getByRole("meter").getAttribute("aria-valuetext");
+
+  it("never writes a value as an end, a target or a border that it hasn't reached", () => {
+    const { rerender } = render(gauge({ value: 0.99995, max: 1, format: percent }));
+    expect(part("value")).toHaveTextContent(/^99\.995%$/);
+    expect(spoken()).toBe("99.995%");
+    rerender(gauge({ value: 89.7, target: 90, format: { maximumFractionDigits: 0 } }));
+    expect(part("value")).toHaveTextContent(/^89\.7$/);
+    rerender(gauge({ value: 49.996, bands }));
+    expect(spoken()).toBe("49.996 of 100, Poor");
+    rerender(gauge({ value: 100, target: 99.996 }));
+    expect(screen.getByRole("meter")).toHaveAccessibleDescription("Target 99.996");
+    rerender(gauge({ value: -0 }));
+    expect(part("value")).toHaveTextContent(/^0$/);
+  });
+
+  it("marks no target that lies past the ends of the arc, but still says it", () => {
+    const { rerender } = render(gauge({ target: 120 }));
+    expect(part("target")).toBeNull();
+    expect(screen.getByRole("meter")).toHaveAccessibleDescription("Target 120");
+    rerender(gauge({ target: -1 }));
+    expect(part("target")).toBeNull();
+    rerender(gauge({ target: 100 }));
+    expect(part("target")).not.toBeNull();
+  });
+
+  it("says what it is of only where the end is a whole", () => {
+    const celsius = { style: "unit", unit: "celsius" } as const;
+    const { rerender } = render(gauge({ value: 21, min: -20, max: 40, format: celsius }));
+    expect(spoken()).toBe("21°C");
+    rerender(gauge({ value: 0.72, max: 1, format: percent }));
+    expect(spoken()).toBe("72%");
+    const labels = { valueText: (v: string, m: string | null) => `${v}/${m}` };
+    rerender(gauge({ labels }));
+    expect(spoken()).toBe("72/100");
+    rerender(gauge({ labels, min: 1 }));
+    expect(spoken()).toBe("72/null");
+  });
+
+  it("writes the words for no reading at the size of words", () => {
+    render(gauge({ value: null, noValueLabel: "Sensor offline since Monday" }));
+    expect(part("value")?.style.fontSize).toBe("");
+    expect(part("value")?.getAttribute("class")).not.toContain("whitespace-nowrap");
+  });
+
+  it("marks about as many round numbers as it is told, in the short form of an axis", () => {
+    const ticks = () => Array.from(slots("tick"), (t) => t.textContent);
+    const { rerender } = render(gauge({ ticks: 3 }));
+    expect(ticks()).toEqual(["0", "50", "100"]);
+    rerender(gauge({ ticks: true, max: 2_000_000 }));
+    expect(ticks()).toEqual(["0", "500K", "1M", "1.5M", "2M"]);
+    rerender(gauge({ ticks: [1500], max: 2000 }));
+    expect(ticks()).toEqual(["1,500"]);
+    // The number in the dial has the unit: round the arc it would only take the room.
+    const format = { style: "unit", unit: "celsius" } as const;
+    rerender(gauge({ ticks: [0, 40], format }));
+    expect(ticks()).toEqual(["0", "40"]);
+    rerender(gauge({ ticks: [0, 40], format, showValue: false }));
+    expect(ticks()).toEqual(["0°C", "40°C"]);
+  });
+
+  it("writes its name under the dial when it is asked to", () => {
+    const { rerender } = render(gauge());
+    expect(part("label")).toBeNull();
+    rerender(gauge({ showLabel: true }));
+    expect(part("label")).toHaveTextContent("Score");
   });
 
   it("has no axe violations", async () => {

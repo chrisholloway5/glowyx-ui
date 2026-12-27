@@ -40,8 +40,8 @@ export interface GaugeOwnProps {
   target?: number | null | undefined;
   /** Default "Target". */
   targetLabel?: string | undefined;
-  /** Numbers at both ends and between, or at these places. Default false. */
-  ticks?: boolean | readonly number[] | undefined;
+  /** Round numbers along the arc: true for about five, or about how many, or at these places. Default false. */
+  ticks?: boolean | number | readonly number[] | undefined;
   /** 12, 16 or 20rem wide at most. Default "md". */
   size?: "sm" | "md" | "lg" | undefined;
   /** Whether the number stands in the dial. Default true. */
@@ -74,9 +74,9 @@ const tones = {
 const turns =
   "transition-[rotate,stroke-dasharray] duration-500 motion-reduce:transition-none [print-color-adjust:exact]";
 const ink = "fill-foreground forced-colors:fill-[CanvasText]";
+const say: GaugeLabels["valueText"] = (value, max) => (max === null ? value : `${value} of ${max}`);
 
 /** One reading on an arc, with zones that say whether it is good. */
-const say: GaugeLabels["valueText"] = (value, max) => (max === null ? value : `${value} of ${max}`);
 export const Gauge = forwardRef<HTMLElement, GaugeProps>(function Gauge(
   {
     value,
@@ -110,7 +110,7 @@ export const Gauge = forwardRef<HTMLElement, GaugeProps>(function Gauge(
     value,
     target,
     bands,
-    ticks: ticks === true ? 5 : ticks === false ? [] : ticks,
+    ticks: ticks === true ? 5 : ticks || [],
   });
   const number = exactFormat([min, max], locale, format);
   const known = scale.fraction !== null && typeof value === "number";
@@ -118,19 +118,39 @@ export const Gauge = forwardRef<HTMLElement, GaugeProps>(function Gauge(
     ? limitText(value, [0, min, max, target, ...bands.map((band) => band.to)], number)
     : noValueLabel;
   const half = sweep / 2;
-  const under = sweep === 180 && indicator === "needle" && showValue;
+
   const angle = (at: number) => round(at * sweep - half);
   const stretch = (from: number, to: number, gap = 0) =>
     arcPath({ start: angle(from), end: angle(to), inner: INNER, outer: OUTER, gap });
 
+  const tickSize = size === "sm" ? 16 : 13;
+  const marks = scale.ticks.map((tick) => tick.value);
+  // The number in the dial says the unit: at every mark it would only take the room.
+  const bare: Intl.NumberFormatOptions | undefined =
+    format?.style === "unit" && showValue ? { ...format, style: "decimal" } : format;
+  const written =
+    marks.length > 1 && !Array.isArray(ticks)
+      ? tickTexts(marks, locale, bare)
+      : marks.map(exactFormat([min, max], locale, bare).format);
+  const numbers = scale.ticks.map((tick, i) => {
+    const { x, y } = pointOnCircle(angle(tick.at), OUTER + 16);
+    const anchor = x < -20 ? "end" : x > 20 ? "start" : "middle";
+    const text = written[i] as string;
+    // As far from the middle as the text may reach: a digit is a little over half as wide as it is high.
+    const reach = Math.abs(x) + text.length * tickSize * (anchor === "middle" ? 0.3 : 0.6);
+    return { value: tick.value, x, y, anchor, text, reach } as const;
+  });
+
   // Only what is drawn: the arc ends below the middle by as much as it goes past a half turn.
-  const pad = scale.ticks.length > 0 ? 34 : 14;
-  const side = OUTER + pad;
-  const top = -OUTER - pad;
+  const side = round(Math.max(OUTER + 14, ...numbers.map((n) => n.reach)));
+  const top = -OUTER - (numbers.length > 0 ? 26 : 14);
   const below = Math.max(0, pointOnCircle(half, OUTER).y);
-  const bottom = round(below + 14);
+  const bottom = round(Math.max(below + 14, ...numbers.map((n) => n.y + 10)));
   const height = round(bottom - top);
   const place = (y: number) => `${round(((y - top) / height) * 100)}%`;
+  // Where a needle never comes: under the dial, and in the gap of a wide one as near to the hub as it leaves room.
+  const under = indicator === "needle";
+  const lift = sweep === 240 ? round(((bottom - 44) / side) * 50) : 0;
 
   const parts =
     track === "bands" && scale.bands.length > 0
@@ -170,12 +190,7 @@ export const Gauge = forwardRef<HTMLElement, GaugeProps>(function Gauge(
       ...props,
       children: (
         <>
-          <div
-            data-slot={`${slot}-plot`}
-            dir="ltr"
-            // A half circle has no room below its hub: the number of a needle stands under the dial.
-            className={cn("relative w-full", under && "pb-9")}
-          >
+          <div data-slot={`${slot}-plot`} dir="ltr" className="relative w-full">
             <svg
               data-slot={`${slot}-dial`}
               aria-hidden="true"
@@ -261,40 +276,54 @@ export const Gauge = forwardRef<HTMLElement, GaugeProps>(function Gauge(
                   style={radius(scale.overflow === "above" ? half + 8 : -half - 8)}
                 />
               ) : null}
-              {scale.ticks.map((tick) => {
-                const point = pointOnCircle(angle(tick.at), OUTER + 16);
-                return (
-                  <text
-                    key={tick.value}
-                    data-slot={`${slot}-tick`}
-                    x={point.x}
-                    y={point.y}
-                    textAnchor={point.x < -20 ? "end" : point.x > 20 ? "start" : "middle"}
-                    dominantBaseline="middle"
-                    className="fill-muted-foreground text-[13px]"
-                    suppressHydrationWarning
-                  >
-                    {number.format(tick.value)}
-                  </text>
-                );
-              })}
+              {numbers.map((tick) => (
+                <text
+                  key={tick.value}
+                  data-slot={`${slot}-tick`}
+                  x={tick.x}
+                  y={tick.y}
+                  fontSize={tickSize}
+                  textAnchor={tick.anchor}
+                  dominantBaseline="middle"
+                  className="fill-muted-foreground"
+                  suppressHydrationWarning
+                >
+                  {tick.text}
+                </text>
+              ))}
             </svg>
             {showValue || !known ? (
               <div
                 data-slot={`${slot}-reading`}
                 aria-hidden={known ? "true" : undefined}
-                className="pointer-events-none absolute inset-x-1/4 flex flex-col items-center text-center leading-tight"
-                // Below the hub of a needle, and on the base line of a half circle.
+                className={cn(
+                  "pointer-events-none flex flex-col items-center text-center leading-tight",
+                  // As high without a reading as with one.
+                  under ? (bands.length > 0 ? "min-h-14" : "min-h-10") : "absolute inset-x-1/4",
+                )}
                 style={
-                  sweep === 180
-                    ? { bottom: 0 }
-                    : { top: place(indicator === "needle" ? 34 : -4), translate: "0 -35%" }
+                  under
+                    ? { marginTop: `-${lift}%` }
+                    : sweep === 180
+                      ? { bottom: 0 }
+                      : { top: place(-4), translate: "0 -35%" }
                 }
               >
                 <bdi
                   data-slot={`${slot}-value`}
-                  className="max-w-[200%] whitespace-nowrap font-semibold tabular-nums"
-                  style={{ fontSize: `min(2rem, ${round(62 / Math.max(4, text.length))}cqi)` }}
+                  className={
+                    known
+                      ? "max-w-[200%] whitespace-nowrap font-semibold tabular-nums"
+                      : "wrap-anywhere max-w-full text-muted-foreground"
+                  }
+                  style={
+                    known
+                      ? {
+                          // Between the two sides of the arc, which numbers round it make narrower.
+                          fontSize: `clamp(0.75rem, ${round(9800 / side / Math.max(4, text.length))}cqi, 2rem)`,
+                        }
+                      : {}
+                  }
                   suppressHydrationWarning
                 >
                   {text}
@@ -310,6 +339,14 @@ export const Gauge = forwardRef<HTMLElement, GaugeProps>(function Gauge(
               </div>
             ) : null}
           </div>
+          {showLabel ? (
+            <span
+              data-slot={`${slot}-label`}
+              className="wrap-anywhere max-w-full text-center font-medium"
+            >
+              {label}
+            </span>
+          ) : null}
           {words ? (
             <p
               data-slot={`${slot}-caption`}
@@ -317,7 +354,7 @@ export const Gauge = forwardRef<HTMLElement, GaugeProps>(function Gauge(
               className="wrap-anywhere max-w-full text-center text-muted-foreground text-xs"
               suppressHydrationWarning
             >
-              {words}
+              <bdi>{words}</bdi>
             </p>
           ) : null}
         </>
@@ -339,14 +376,6 @@ export const Gauge = forwardRef<HTMLElement, GaugeProps>(function Gauge(
         : {}),
       suppressHydrationWarning: true,
       "data-size": size,
-          {showLabel ? (
-            <span
-              data-slot={`${slot}-label`}
-              className="wrap-anywhere max-w-full text-center font-medium"
-            >
-              {label}
-            </span>
-          ) : null}
     },
   );
 });
