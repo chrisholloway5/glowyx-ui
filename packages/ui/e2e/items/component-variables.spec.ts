@@ -254,9 +254,10 @@ const opens: Readonly<
     async (page) => {
       // It goes by itself after a moment, and a slow machine takes longer to look at it.
       await page.clock.install();
+      await page.clock.pauseAt(await page.evaluate(() => Date.now() + 5000));
       await page.getByRole("button").first().click();
+      await page.clock.runFor(300);
       await expect(page.locator("[data-slot=anchored-toast]")).toBeVisible();
-      await page.clock.pauseAt(await page.evaluate(() => Date.now() + 10));
     },
   ],
   "avatar-group": ["avatar-group-basic", press],
