@@ -153,6 +153,52 @@ describe("AuditEntry", () => {
     expect(screen.queryByRole("button", { name: "Copy the record" })).toBeNull();
   });
 
+  const base: AuditEntryData = {
+    id: "1",
+    at: "2026-12-24T10:40:12Z",
+    action: "Changed",
+    actor: { name: "Ana" },
+  };
+
+  it("writes a time that can't be read as it is", () => {
+    render(<AuditEntry entry={{ ...base, at: "yesterday" }} />);
+    expect(screen.getByText("yesterday")).toBeInTheDocument();
+  });
+
+  it("says who acted and how it went, and links the record", () => {
+    const { container, rerender } = render(<AuditEntry entry={base} />);
+    expect(screen.queryByRole("link")).toBeNull();
+    expect(container).not.toHaveTextContent("(");
+    expect(container.querySelector(".lucide-ban")).toBeNull();
+    rerender(
+      <AuditEntry
+        entry={{
+          ...base,
+          result: "refused",
+          actor: { name: "Sync", kind: "system", detail: "nightly" },
+        }}
+        href="/log/1"
+      />,
+    );
+    expect(container).toHaveTextContent("Sync (system)");
+    expect(container).toHaveTextContent("nightly");
+    expect(container.querySelector(".lucide-ban")).not.toBeNull();
+    expect(screen.getByRole("link")).toHaveAttribute("href", "/log/1");
+  });
+
+  it("steps to addresses by link and by Alt and an arrow", () => {
+    const { container } = render(<AuditEntry entry={base} previous="#before" next="#after" />);
+    const step = (way: string) =>
+      container.querySelector(`[data-slot=audit-entry-${way}]`) as HTMLElement;
+    expect(step("previous").tagName).toBe("A");
+    expect(step("previous").firstElementChild?.tagName).toBe("svg");
+    expect(step("next").lastElementChild?.tagName).toBe("svg");
+    expect(step("previous").querySelectorAll("svg")).toHaveLength(1);
+    expect(step("next").querySelectorAll("svg")).toHaveLength(1);
+    fireEvent.keyDown(screen.getByRole("article"), { key: "ArrowRight", altKey: true });
+    expect(window.location.hash).toBe("#after");
+  });
+
   it("merges className last and forwards ref", () => {
     const ref = createRef<never>();
     const { container } = render(<AuditEntry ref={ref} className="opacity-50" entry={entry} />);

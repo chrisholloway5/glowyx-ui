@@ -29,14 +29,20 @@ const said = () =>
 
 /** jsdom lays nothing out, so the box's sizes are given to it. */
 function sizes(element: HTMLElement, scrollTop: number) {
+  // Without a rectangle the list takes itself for one that isn't shown, and leaves the box alone.
+  vi.spyOn(Element.prototype, "getClientRects").mockReturnValue([{}] as unknown as DOMRectList);
   Object.defineProperties(element, {
     scrollHeight: { configurable: true, value: 1000 },
     clientHeight: { configurable: true, value: 200 },
     scrollTop: { configurable: true, writable: true, value: scrollTop },
+    scrollTo: { configurable: true, value: vi.fn() },
   });
 }
 
-afterEach(() => vi.useRealTimers());
+afterEach(() => {
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+});
 
 describe("parseLogLine", () => {
   const time = "2026-12-27T10:00:00.123Z";
@@ -60,6 +66,9 @@ describe("parseLogLine", () => {
     ["Dec 27 10:00:00 web app[12]: hello", { source: "app" }],
     [`${time} | DEBUG | tick`, { time, level: "debug", text: "tick" }],
     ["information is what it is", { text: "information is what it is" }],
+    ['{"level":40,"msg":"slow"}', { level: "warn" }],
+    ['{"level":30,"msg":"ok"}', { level: "info" }],
+    ['{"level":20,"msg":"detail"}', { level: "debug" }],
   ])("reads %s", (line, expected) => {
     expect(parseLogLine(line)).toMatchObject(expected);
   });
@@ -362,4 +371,264 @@ it("hydrates for a German reader without a difference", async () => {
   expect(container).toHaveTextContent("1.204");
   await act(async () => root.unmount());
   vi.restoreAllMocks();
+});
+
+describe("what the reader does", () => {
+  const scrolls = (element: HTMLElement) => vi.mocked(element.scrollTo);
+  const paused = () => !document.querySelector("[data-follow]");
+
+  it("tells the reader's scrolling from the box's own", () => {
+    const onFollowChange = vi.fn();
+    render(<LogViewer label="Server" lines={three} onFollowChange={onFollowChange} />);
+    const scroll = (top: number) => {
+      box().scrollTop = top;
+      fireEvent.scroll(box());
+    };
+    sizes(box(), 500);
+    fireEvent.scroll(box());
+    scroll(400);
+    expect(onFollowChange).toHaveBeenLastCalledWith(false);
+    scroll(800);
+    expect(onFollowChange).toHaveBeenLastCalledWith(true);
+    fireEvent.wheel(box(), { deltaY: -10 });
+    onFollowChange.mockClear();
+    // Near the end but on the way up: still not following.
+    scroll(797);
+    expect(onFollowChange).not.toHaveBeenCalled();
+    scroll(799);
+    expect(onFollowChange).toHaveBeenLastCalledWith(true);
+  });
+
+  it("lets go of the end by wheel and keys, and only then", () => {
+    const onFollowChange = vi.fn();
+    render(
+      <LogViewer
+        label="Server"
+        lines={three}
+        renderDetail={() => "more"}
+        onFollowChange={onFollowChange}
+      />,
+    );
+    const press = screen.getAllByRole("button", { name: "Details" })[0] as HTMLElement;
+    sizes(box(), 0);
+    fireEvent.wheel(box(), { deltaY: -10 });
+    fireEvent.keyDown(box(), { key: "ArrowUp" });
+    box().scrollTop = 300;
+    fireEvent.wheel(box(), { deltaY: 10 });
+    fireEvent.wheel(box(), { deltaY: -10, ctrlKey: true });
+    fireEvent.keyDown(box(), { key: "PageUp", ctrlKey: true });
+    fireEvent.keyDown(box(), { key: "PageUp", altKey: true });
+    fireEvent.keyDown(box(), { key: "Home", metaKey: true });
+    fireEvent.keyDown(press, { key: "ArrowUp" });
+    fireEvent.keyDown(box(), { key: "a" });
+    expect(onFollowChange).not.toHaveBeenCalled();
+    fireEvent.wheel(box(), { deltaY: -10 });
+    expect(onFollowChange).toHaveBeenLastCalledWith(false);
+    for (const key of ["ArrowUp", "PageUp", "Home"]) {
+      fireEvent.keyDown(box(), { key: "End" });
+      onFollowChange.mockClear();
+      fireEvent.keyDown(box(), { key });
+      expect(onFollowChange).toHaveBeenLastCalledWith(false);
+    }
+  });
+
+  it("goes to the end when it follows again, and not before", () => {
+    const many = Array.from({ length: 100 }, (_, i) => entry(i, `line ${i}`));
+    const { rerender } = render(<LogViewer label="Server" lines={many} follow={false} />);
+    sizes(box(), 0);
+    const to = scrolls(box());
+    rerender(<LogViewer label="Server" lines={[...many, entry(100, "new")]} follow={false} />);
+    expect(to).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "1 new line" }));
+    expect(box()).toHaveFocus();
+    rerender(<LogViewer label="Server" lines={[...many, entry(100, "new")]} follow />);
+    expect(to).toHaveBeenCalled();
+  });
+
+  it("counts anew after each pause, and all lines when the last one seen is gone", () => {
+    const view = (lines: LogEntry[], follow: boolean) => (
+      <LogViewer label="Server" lines={lines} follow={follow}>
+        <LogToolbar />
+      </LogViewer>
+    );
+    const four = [...three, entry(4, "four")];
+    const { rerender } = render(view(three, false));
+    rerender(view(four, false));
+    expect(screen.getByText("Paused, 1 line waits")).toBeInTheDocument();
+    rerender(view(four, true));
+    rerender(view(four, false));
+    rerender(view([...four, entry(5, "five"), entry(6, "six")], false));
+    expect(screen.getByText("Paused, 2 lines wait")).toBeInTheDocument();
+    rerender(view([entry(7, "seven")], false));
+    expect(screen.getByText("Paused, 1 line waits")).toBeInTheDocument();
+  });
+
+  it("says the hits once for each search, and nothing for an empty one", async () => {
+    vi.useFakeTimers();
+    const view = (lines: LogEntry[]) => (
+      <LogViewer label="Server" lines={lines}>
+        <LogToolbar />
+      </LogViewer>
+    );
+    const { rerender } = render(view(three));
+    const field = screen.getByRole("searchbox", { name: "Search the log" });
+    fireEvent.change(field, { target: { value: "disk" } });
+    await passTime(600);
+    expect(said()).toContain("Search the log: 2");
+    rerender(view([...three, entry(4, "disk again")]));
+    await passTime(600);
+    expect(said()).not.toContain("Search the log: 3");
+    fireEvent.change(field, { target: { value: "" } });
+    await passTime(600);
+    expect(said()).not.toContain("No hits");
+    fireEvent.change(field, { target: { value: "zebra" } });
+    await passTime(600);
+    expect(said()).toContain("No hits");
+    fireEvent.keyDown(field, { key: "Enter" });
+    expect(paused()).toBe(false);
+  });
+
+  it("steps by the buttons, and leaves other keys and a word being composed alone", () => {
+    const { container } = render(
+      <LogViewer label="Server" lines={three}>
+        <LogToolbar />
+      </LogViewer>,
+    );
+    const field = screen.getByRole("searchbox", { name: "Search the log" });
+    fireEvent.change(field, { target: { value: "disk" } });
+    const hits = () => container.querySelector("[data-slot=log-viewer-hits]");
+    fireEvent.keyDown(field, { key: "a" });
+    fireEvent.keyDown(field, { key: "Enter", isComposing: true });
+    expect(hits()).toHaveTextContent("0 of 2");
+    fireEvent.click(screen.getByRole("button", { name: "Next hit" }));
+    expect(hits()).toHaveTextContent("1 of 2");
+    fireEvent.click(screen.getByRole("button", { name: "Previous hit" }));
+    expect(hits()).toHaveTextContent("2 of 2");
+  });
+
+  it("downloads each line with its time, or without, and offers no button for none", async () => {
+    let saved: Blob | undefined;
+    const url = URL.createObjectURL;
+    URL.createObjectURL = (blob) => {
+      saved = blob as Blob;
+      return "blob:log";
+    };
+    URL.revokeObjectURL ??= () => {};
+    const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+    const lines = [...three.slice(0, 1), { id: "b", text: "no time" }];
+    const { rerender } = render(
+      <LogViewer label="Server" lines={lines}>
+        <LogToolbar />
+      </LogViewer>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Download" }));
+    expect(await saved?.text()).toContain("2026-12-24T10:00:00.005Z INFO server started\nno time");
+    URL.createObjectURL = url;
+    click.mockRestore();
+    rerender(
+      <LogViewer label="Server" lines={lines}>
+        <LogToolbar fileName={false} />
+      </LogViewer>,
+    );
+    expect(screen.queryByRole("button", { name: "Download" })).toBeNull();
+  });
+
+  it("steps back from nowhere to the last hit", () => {
+    render(
+      <LogViewer label="Server" lines={three}>
+        <LogToolbar />
+      </LogViewer>,
+    );
+    const field = screen.getByRole("searchbox", { name: "Search the log" });
+    fireEvent.change(field, { target: { value: "disk" } });
+    fireEvent.keyDown(field, { key: "Enter", shiftKey: true });
+    expect(document.querySelector("[data-slot=log-viewer-hits]")).toHaveTextContent("2 of 2");
+  });
+
+  it("follows the wrap prop and marks its states on the elements", () => {
+    const { container, rerender } = render(<LogViewer label="Server" lines={three} />);
+    expect(box()).not.toHaveAttribute("data-wrap");
+    rerender(<LogViewer label="Server" lines={three} wrap size="sm" surface="dark" />);
+    expect(box()).toHaveAttribute("data-wrap");
+    const root = container.firstElementChild;
+    expect(root).toHaveAttribute("data-size", "sm");
+    expect(root).toHaveAttribute("data-surface", "dark");
+    expect(root).toHaveAttribute("data-follow");
+    rerender(<LogViewer label="Server" lines={three} follow={false} />);
+    expect(root).not.toHaveAttribute("data-follow");
+  });
+
+  it("draws every line of a short log, and keeps the focused one of a long log", () => {
+    const many = (n: number) => Array.from({ length: n }, (_, i) => entry(i, `line ${i}`));
+    const lines = () => document.querySelectorAll("[data-slot=log-viewer-line]").length;
+    const view = render(<LogViewer label="Server" lines={many(500)} defaultFollow={false} />);
+    expect(lines()).toBe(500);
+    view.unmount();
+    render(
+      <LogViewer label="Server" lines={many(600)} defaultFollow={false} renderDetail={() => ""} />,
+    );
+    expect(lines()).toBeLessThan(100);
+
+    // Every row is 24 px high, and lies where the space above it says.
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (
+      this: Element,
+    ) {
+      if (this === box()) return new DOMRect(0, 0, 300, 240);
+      let top = Number.parseFloat((this.parentElement as HTMLElement).style.paddingTop || "0");
+      for (let each = this.previousElementSibling; each; each = each.previousElementSibling) {
+        top += 24 + Number.parseFloat((each as HTMLElement).style.marginTop || "0");
+      }
+      top += Number.parseFloat((this as HTMLElement).style.marginTop || "0");
+      return new DOMRect(0, top - box().scrollTop, 300, 24);
+    });
+    const press = screen.getAllByRole("button", { name: "Details" })[0] as HTMLElement;
+    const goTo = (top: number) => {
+      box().scrollTop = top;
+      fireEvent.scroll(box());
+    };
+    sizes(box(), 0);
+    Object.defineProperties(box(), {
+      clientHeight: { configurable: true, value: 240 },
+      offsetHeight: { configurable: true, value: 240 },
+      scrollHeight: { configurable: true, value: 14_400 },
+    });
+    goTo(0);
+    act(() => press.focus());
+    goTo(9000);
+    expect(press).toBeInTheDocument();
+    act(() => box().focus());
+    goTo(12_000);
+    expect(press).not.toBeInTheDocument();
+  });
+
+  it("writes one and several apart", () => {
+    const { rerender } = render(<LogViewer label="Server" lines={three} dropped={1} />);
+    expect(screen.getByText("1 older line was dropped")).toBeInTheDocument();
+    rerender(<LogViewer label="Server" lines={three} dropped={2} />);
+    expect(screen.getByText("2 older lines were dropped")).toBeInTheDocument();
+  });
+
+  it("keeps silent about new errors unless live", async () => {
+    vi.useFakeTimers();
+    const { rerender } = render(<LogViewer label="Server" lines={three} />);
+    rerender(<LogViewer label="Server" lines={[...three, entry(4, "boom", "error")]} />);
+    await passTime(1000);
+    expect(said()).not.toContain("boom");
+  });
+
+  it("shows where a line came from, and leaves links out with ansi off", () => {
+    const link = "\u001B]8;;https://example.com\u0007docs\u001B]8;;\u0007";
+    const lines = [{ id: "a", source: "api", text: `see ${link}` }];
+    const { rerender } = render(<LogViewer label="Server" lines={lines} />);
+    expect(screen.getByText("api")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "docs" })).toBeInTheDocument();
+    rerender(<LogViewer label="Server" lines={lines} ansi={false} />);
+    expect(screen.queryByRole("link")).toBeNull();
+  });
+
+  it("refuses a toolbar outside a viewer", () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    expect(() => render(<LogToolbar />)).toThrow("inside a LogViewer");
+    vi.restoreAllMocks();
+  });
 });

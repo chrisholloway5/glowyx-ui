@@ -157,20 +157,17 @@ const nothing: Kept = { lines: [], dropped: 0 };
 
 function createBuffer(publish: (change: (kept: Kept) => Kept) => void) {
   let waiting: LogEntry[] = [];
-  let lost = 0;
   let limit = 10_000;
   let cancel: (() => void) | undefined;
 
   const flush = () => {
     cancel = undefined;
     const added = waiting;
-    const already = lost;
     waiting = [];
-    lost = 0;
     publish((kept) => {
       const all = kept.lines.concat(added);
       const over = Math.max(0, all.length - limit);
-      return { lines: over ? all.slice(over) : all, dropped: kept.dropped + already + over };
+      return { lines: all.slice(over), dropped: kept.dropped + over };
     });
   };
   // A hidden tab has no frames.
@@ -195,17 +192,11 @@ function createBuffer(publish: (change: (kept: Kept) => Kept) => void) {
       for (const entry of Array.isArray(entries) ? entries : [entries as LogEntry | string]) {
         waiting.push(typeof entry === "string" ? parseLogLine(entry) : entry);
       }
-      // What no frame has taken yet doesn't grow without end.
-      if (waiting.length > limit * 2) {
-        lost += waiting.length - limit;
-        waiting = waiting.slice(-limit);
-      }
       cancel ??= soon();
     },
     clear() {
       stop();
       waiting = [];
-      lost = 0;
       publish(() => nothing);
     },
     stop,

@@ -185,7 +185,6 @@ export function useErrorSpeech(
   const say = useStableCallback(() => {
     timer.current = undefined;
     const state = errors.current;
-    if (!state.count) return;
     tell(state.count, state.text);
     state.count = 0;
     state.said = Date.now();

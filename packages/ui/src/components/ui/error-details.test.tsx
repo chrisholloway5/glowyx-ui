@@ -120,6 +120,42 @@ describe("ErrorDetails", () => {
     await waitFor(() => expect(screen.getAllByText("Copied").length).toBeGreaterThan(0));
   });
 
+  it("writes a time that can't be read as it is", () => {
+    expect(errorReport({ at: "soon" })).toBe("Time: soon");
+  });
+
+  it("marks the state of the sending and says it aloud", async () => {
+    const user = userEvent.setup();
+    let answer: (value: unknown) => void = () => {};
+    let refuse = false;
+    const onSend = () =>
+      new Promise((resolve, reject) => {
+        answer = refuse ? () => reject(new Error("no")) : resolve;
+      });
+    const { rerender } = render(<ErrorDetails code="1" onSend={onSend} />);
+    const button = () => screen.getByRole("button", { name: /report|Sent/ });
+    const said = () =>
+      [...document.querySelectorAll("[role=status]")].map((node) => node.textContent).join("");
+    expect(button()).toHaveAttribute("data-state", "idle");
+    refuse = true;
+    await user.click(button());
+    expect(button()).toHaveAttribute("data-state", "sending");
+    act(() => answer(undefined));
+    await waitFor(() => expect(button()).toHaveAttribute("data-state", "failed"));
+    const result = () => document.querySelector("[data-slot=error-details-result]");
+    expect(result()).toHaveAttribute("data-state", "failed");
+    await waitFor(() => expect(said()).toContain("Not sent"));
+    refuse = false;
+    await user.click(button());
+    act(() => answer(undefined));
+    await waitFor(() => expect(button()).toHaveAttribute("data-state", "sent"));
+    expect(result()).toHaveAttribute("data-state", "sent");
+    expect(button().querySelector("svg")).not.toBeNull();
+    await waitFor(() => expect(said()).toContain("Sent, number 1"));
+    rerender(<ErrorDetails code="2" onSend={onSend} />);
+    await waitFor(() => expect(button()).toHaveAttribute("data-state", "idle"));
+  });
+
   it("sends, says sent with the number, and says a refusal", async () => {
     const user = userEvent.setup();
     let fail = true;

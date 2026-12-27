@@ -78,7 +78,6 @@ function pieces({ spans }: LineText, props: LogLineProps, end: number) {
   let at = 0;
   let next = 0;
   for (const { text, ...look } of spans) {
-    if (at >= end) break;
     const stop = Math.min(at + text.length, end);
     const style = ansi && Object.keys(look).length > 0 ? ansiStyle(look) : undefined;
     for (let from = at; from < stop; ) {
@@ -132,9 +131,9 @@ export function LogLine(props: LogLineProps) {
   // The hit that is stood on is never out of sight.
   const shown = open || (hits[current]?.end ?? 0) > cut;
   const end = shown ? plain.length : cut;
-  const more = broken < 0 ? 0 : plain.split("\n").length - 1;
-  const date = entry.time === undefined ? undefined : new Date(entry.time);
-  const isTime = date !== undefined && !Number.isNaN(date.getTime());
+  const more = plain.split("\n").length - 1;
+  const date = new Date(entry.time ?? Number.NaN);
+  const isTime = !Number.isNaN(date.getTime());
 
   return (
     <div data-slot="log-viewer-line" data-level={entry.level} className="min-w-0">

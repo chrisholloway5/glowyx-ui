@@ -48,8 +48,8 @@ export interface LogToolbarProps extends HTMLAttributes<HTMLDivElement> {
 function asText(lines: readonly LogEntry[]): string {
   return lines
     .map((line) => {
-      const date = line.time === undefined ? undefined : new Date(line.time);
-      const time = date && !Number.isNaN(date.getTime()) ? date.toISOString() : "";
+      const date = new Date(line.time ?? Number.NaN);
+      const time = Number.isNaN(date.getTime()) ? "" : date.toISOString();
       return [
         time,
         line.level?.toUpperCase(),

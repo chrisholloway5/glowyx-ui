@@ -225,7 +225,6 @@ export const LiveTimeWindow = forwardRef<HTMLElement, LiveTimeWindowProps>(funct
   };
   const zoom = (factor: number) => {
     const length = fit(Math.round(span * factor));
-    if (length === span) return;
     if ("last" in value) return set({ last: length }, "zoom");
     // Around the middle, and never into what is still to come.
     const end = Math.min((value.from + value.to) / 2 + length * 500, clock());
@@ -260,7 +259,6 @@ export const LiveTimeWindow = forwardRef<HTMLElement, LiveTimeWindowProps>(funct
     hour: "2-digit",
     minute: "2-digit",
   });
-  const known = to !== 0;
   let shown = "last" in value ? labels.live(lengthOf(value.last)) : "";
   if (!("last" in value)) shown = clockText.formatRange(value.from, value.to);
 
@@ -406,21 +404,19 @@ export const LiveTimeWindow = forwardRef<HTMLElement, LiveTimeWindowProps>(funct
                   </p>
                 )}
               </form>
-              {known && (
-                <dl data-slot="live-time-window-ends" className="m-0 flex flex-col gap-1 text-sm">
-                  {[
-                    [labels.from, from],
-                    [labels.to, to],
-                  ].map(([name, moment]) => (
-                    <div key={name} className="flex flex-wrap gap-x-2">
-                      <dt className="text-muted-foreground">{name}</dt>
-                      <dd className="m-0 tabular-nums" suppressHydrationWarning>
-                        {clockText.format(moment as number)}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
+              <dl data-slot="live-time-window-ends" className="m-0 flex flex-col gap-1 text-sm">
+                {[
+                  [labels.from, from],
+                  [labels.to, to],
+                ].map(([name, moment]) => (
+                  <div key={name} className="flex flex-wrap gap-x-2">
+                    <dt className="text-muted-foreground">{name}</dt>
+                    <dd className="m-0 tabular-nums" suppressHydrationWarning>
+                      {clockText.format(moment as number)}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </PopoverContent>
           </Popover>
           <Button

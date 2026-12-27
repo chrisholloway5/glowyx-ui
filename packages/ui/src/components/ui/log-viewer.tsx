@@ -307,10 +307,7 @@ export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogVie
       onWrapChange?.(next);
     },
     follow,
-    setFollow: (next) => {
-      setFollow(next);
-      if (next) toEnd();
-    },
+    setFollow,
     levelName: labels.level,
     number,
     labels,

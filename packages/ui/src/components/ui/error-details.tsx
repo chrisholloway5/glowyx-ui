@@ -2,7 +2,7 @@
 
 import { cn } from "cn";
 import { CheckIcon, ChevronRightIcon, CircleAlertIcon } from "lucide-react";
-import { type ForwardedRef, forwardRef, useEffect, useId, useState } from "react";
+import { type ForwardedRef, forwardRef, useEffect, useId } from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useAsyncAction } from "../../hooks/use-async-action.js";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
@@ -133,7 +133,6 @@ function read(value: unknown, key: string): unknown {
 
 function textOf(value: unknown, unreadable: string): string {
   try {
-    if (typeof value === "string") return value;
     if (value !== null && typeof value === "object") {
       const message = read(value, "message");
       if (typeof message === "string") return message;
@@ -292,13 +291,12 @@ export const ErrorDetails = forwardRef<HTMLElement, ErrorDetailsProps>(function 
   const sent = data === true;
   // Another fault is another report, which hasn't been sent yet.
   const fault = `${code} ${textOf(error, "")}`;
-  const [last, setLast] = useState(fault);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: another fault is what forgets the sending
   useEffect(() => {
-    if (last === fault) return;
-    setLast(fault);
     cancel();
     reset();
-  }, [fault, last, cancel, reset]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- another fault is what forgets the sending
+  }, [fault, cancel, reset]);
 
   const sentWords = code ? labels.sentNumber(code) : labels.sent;
   const failed = failure !== null;

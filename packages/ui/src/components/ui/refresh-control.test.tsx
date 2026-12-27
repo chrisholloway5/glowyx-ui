@@ -153,6 +153,60 @@ describe("RefreshControl", () => {
     expect(screen.getByRole("button", { name: "How often: every minute" })).toBeInTheDocument();
   });
 
+  const state = () => document.querySelector("[data-slot=refresh-control]");
+  const age = () => document.querySelector("[data-slot=refresh-control-age]");
+
+  it("counts the age on by itself, without loading", async () => {
+    render(<RefreshControl onRefresh={() => {}} updatedAt={start} locale="en-US" />);
+    await passTime(0);
+    expect(state()).toHaveAttribute("data-state", "off");
+    await passTime(minutes(3), 1000);
+    expect(age()).toHaveTextContent("3 min");
+  });
+
+  it("turns old at its moment, not at the next full minute", async () => {
+    render(
+      <RefreshControl onRefresh={() => {}} updatedAt={start} staleAfter={90} locale="en-US" />,
+    );
+    await passTime(89_000, 1000);
+    expect(state()).not.toHaveAttribute("data-state", "old");
+    await passTime(2000, 1000);
+    expect(state()).toHaveAttribute("data-state", "old");
+    expect(age()?.querySelector("svg")).not.toBeNull();
+    expect(button()).toHaveAccessibleName(/, old$/);
+  });
+
+  it("names its state, and counts down to the next try", async () => {
+    let fail = false;
+    let end = () => {};
+    const onRefresh = () =>
+      new Promise<void>((resolve, reject) => {
+        end = () => (fail ? reject(new Error("no")) : resolve());
+      });
+    const view = (paused: boolean) => (
+      <RefreshControl onRefresh={onRefresh} defaultEvery={60} paused={paused} locale="en-US" />
+    );
+    const { rerender } = render(view(false));
+    await passTime(0);
+    expect(state()).toHaveAttribute("data-state", "fresh");
+    rerender(view(true));
+    expect(state()).toHaveAttribute("data-state", "resting");
+    rerender(view(false));
+    fail = true;
+    fireEvent.click(button());
+    await passTime(0);
+    expect(state()).toHaveAttribute("data-state", "fetching");
+    expect(document.querySelector("[data-slot=refresh-control-dot]")).not.toBeNull();
+    await act(async () => end());
+    await passTime(0);
+    expect(document.querySelector("[data-slot=refresh-control-dot]")).toBeNull();
+    expect(state()).toHaveAttribute("data-state", "refused");
+    const failure = () => document.querySelector("[data-slot=refresh-control-failure]");
+    const before = failure()?.textContent;
+    await passTime(70_000, 1000);
+    expect(failure()?.textContent).not.toBe(before);
+  });
+
   it("merges className last and forwards ref", () => {
     const ref = createRef<never>();
     const { container } = render(

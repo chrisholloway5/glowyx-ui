@@ -106,6 +106,40 @@ describe("LiveTimeWindow", () => {
     expect(onValueChange).toHaveBeenLastCalledWith(expected, { reason: "type" });
   });
 
+  it.each(["last", "hour", "last 0 min", "14:00 to 15:00 to 16:00", "soon to 14:00"])(
+    "can't read: %s",
+    async (text) => {
+      const onValueChange = vi.fn();
+      render(<Sample onValueChange={onValueChange} />);
+      await openIt();
+      fireEvent.change(screen.getByRole("textbox"), { target: { value: text } });
+      await press("Show");
+      expect(onValueChange).not.toHaveBeenCalled();
+    },
+  );
+
+  it("does nothing on a key that isn't an arrow, and at either end", async () => {
+    const onValueChange = vi.fn();
+    render(<Sample onValueChange={onValueChange} earliest={now - 900_000} />);
+    const group = screen.getByRole("group", { name: "Time shown" });
+    expect(fireEvent.keyDown(group, { key: "a", altKey: true })).toBe(true);
+    fireEvent.keyDown(group, { key: "ArrowRight", altKey: true });
+    fireEvent.keyDown(group, { key: "ArrowLeft", altKey: true });
+    onValueChange.mockClear();
+    fireEvent.keyDown(group, { key: "ArrowLeft", altKey: true });
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it("marks that it is live", async () => {
+    const { container } = render(<Sample />);
+    const dot = () => container.querySelector("[data-slot=live-time-window-dot]");
+    expect(container.firstElementChild).toHaveAttribute("data-live");
+    expect(dot()).not.toBeNull();
+    await press("Back");
+    expect(container.firstElementChild).not.toHaveAttribute("data-live");
+    expect(dot()).toBeNull();
+  });
+
   it("says what it understands when it can't read", async () => {
     const onValueChange = vi.fn();
     render(<Sample onValueChange={onValueChange} />);
