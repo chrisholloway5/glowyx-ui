@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { createRef, type Ref } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -27,7 +27,7 @@ const mo: BuyingPerson = {
   stance: "against",
   tie: { with: "Ben", strength: "some" },
 };
-const group = (more: Partial<BuyingGroupProps> = {}) => (
+const group = (more: Partial<BuyingGroupProps> & { ref?: Ref<never> } = {}) => (
   <BuyingGroup
     people={[lin, mo]}
     parts={parts}

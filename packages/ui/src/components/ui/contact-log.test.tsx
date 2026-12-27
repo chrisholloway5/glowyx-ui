@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { createRef, type Ref } from "react";
 import { renderToString } from "react-dom/server";
 import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -40,7 +40,7 @@ const later = () => {
   });
   return { promise, yes, no };
 };
-const log = (more: Partial<ContactLogProps> = {}) => (
+const log = (more: Partial<ContactLogProps> & { ref?: Ref<never> } = {}) => (
   <ContactLog
     kinds={kinds}
     people={people}
