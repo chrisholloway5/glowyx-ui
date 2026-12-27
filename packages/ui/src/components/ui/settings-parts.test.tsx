@@ -535,6 +535,37 @@ describe("SettingsForm", () => {
     expect(onLeave).toHaveBeenCalledTimes(1);
   });
 
+  it("lets the browser ask when its own question can't be fetched", async () => {
+    vi.resetModules();
+    vi.doMock("../../lib/settings-leave.js", () => {
+      throw new Error("no network");
+    });
+    const { SettingsForm: Fresh } = await import("./settings-parts.js");
+    const asked = vi.spyOn(window, "confirm").mockReturnValueOnce(false).mockReturnValueOnce(true);
+    const onLeave = vi.fn((event: Event) => event.preventDefault());
+    render(
+      <>
+        <Fresh values={{ name: "Ada" }} action={ok}>
+          <input name="name" aria-label="name" defaultValue="Ada" />
+        </Fresh>
+        <a href="/plans">Plans</a>
+      </>,
+    );
+    const link = screen.getByRole("link");
+    link.addEventListener("click", onLeave);
+    await userEvent.type(screen.getByRole("textbox"), "!");
+    await nextLook();
+    expect(asked).not.toHaveBeenCalled();
+    await userEvent.click(link);
+    await waitFor(() => expect(asked).toHaveBeenCalledTimes(1));
+    expect(asked.mock.lastCall?.[0]).toContain("Leave without saving?");
+    expect(onLeave).not.toHaveBeenCalled();
+    await userEvent.click(link);
+    await waitFor(() => expect(onLeave).toHaveBeenCalledTimes(1));
+    asked.mockRestore();
+    vi.doUnmock("../../lib/settings-leave.js");
+  });
+
   it("asks nobody about what a lock keeps from being saved", async () => {
     const drawn = (lock?: ReactNode) => (
       <>

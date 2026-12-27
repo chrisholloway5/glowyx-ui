@@ -48,17 +48,9 @@ import {
   textsIn,
   withTexts,
 } from "../../lib/settings-forms.js";
+import type { SettingsLeave } from "../../lib/settings-leave.js";
 import { type InstantLike, type TimeZoneId, toWallTime } from "../../lib/time-zone.js";
 import { typeOf } from "../../lib/unwrap-element.js";
-import {
-  AlertDialog,
-  AlertDialogClose,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "./alert-dialog.js";
 import { Button } from "./button.js";
 import { Form } from "./form.js";
 import { InlineMessage } from "./inline-message.js";
@@ -865,6 +857,22 @@ export const SettingsForm = forwardRef(function SettingsForm<Values extends obje
     () => false,
   );
   const { blocked, proceed, stay } = useLeaveGuard(isAsking, { router });
+  // Nobody is asked before something has changed, so the question comes then, and not with the page.
+  const [Question, setQuestion] = useState<typeof SettingsLeave | null>(null);
+  const mayAsk = guards && changes > 0;
+  const isHeld = blocked !== null;
+  const askPlainly = useStableCallback(() => {
+    if (window.confirm(`${say.leaveTitle}\n${say.leaveText}`)) proceed();
+    else stay();
+  });
+  useEffect(() => {
+    if (Question || !(mayAsk || isHeld)) return;
+    import("../../lib/settings-leave.js").then(
+      (loaded) => setQuestion(() => loaded.SettingsLeave),
+      // As without a network. Whoever wants to leave then is asked by the browser.
+      () => isHeld && element.current && askPlainly(),
+    );
+  }, [Question, mayAsk, isHeld, askPlainly]);
 
   let state = "clean";
   if (pending) state = "saving";
@@ -909,22 +917,7 @@ export const SettingsForm = forwardRef(function SettingsForm<Values extends obje
             {content}
           </Form>
           {region}
-          <AlertDialog open={blocked !== null} onOpenChange={(open) => !open && stay()}>
-            <AlertDialogContent>
-              <AlertDialogHeader>
-                <AlertDialogTitle>{say.leaveTitle}</AlertDialogTitle>
-                <AlertDialogDescription>{say.leaveText}</AlertDialogDescription>
-              </AlertDialogHeader>
-              <AlertDialogFooter>
-                <AlertDialogClose render={<Button variant="outline" />}>
-                  {say.stay}
-                </AlertDialogClose>
-                <Button variant="destructive" onClick={proceed}>
-                  {say.leave}
-                </Button>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
+          {Question && <Question open={isHeld} words={say} onStay={stay} onLeave={proceed} />}
         </FormPanelContext.Provider>
       ),
     },
