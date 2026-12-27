@@ -145,7 +145,7 @@ export function LimitsPanel({
           setDraft((now) => ({ ...shown, ...changedOf(now, draft) }));
           onSaved(kept);
           // The form compares with what your server keeps, and not with what was sent.
-          return { ok: true, data: shown };
+          return { ok: true, data: { ...shown } };
         }}
       >
         <SettingsPanelHeader>

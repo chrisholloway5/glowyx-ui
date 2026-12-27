@@ -119,14 +119,18 @@ export function SettingsAssistant({
   const server = actions ?? pretend;
 
   const { about, manner, tools: chosen, ...switches } = settings;
-  const main = useSaved(switches, server.save, labels, (key, value) =>
-    isSample
-      ? labels.sample
-      : key === "isOn"
-        ? value
-          ? labels.isOnAgain
-          : labels.isOff
-        : labels.counts,
+  const main = useSaved(
+    switches,
+    (change, options) => server.save(change, options),
+    labels,
+    (key, value) =>
+      isSample
+        ? labels.sample
+        : key === "isOn"
+          ? value
+            ? labels.isOnAgain
+            : labels.isOff
+          : labels.counts,
   );
   const touch = useSaved(
     chosen,

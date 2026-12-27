@@ -131,8 +131,7 @@ export function PaymentFailed({
       setRuns({ ...runs, [seen.number]: { ...left, status: "unclear", isOwn: false } });
     } else if (isSame && left?.status === "error" && bill?.status === "checking") {
       // Another payment has begun after the one that was refused here, in another window or by itself.
-      const { [bill.number]: _, ...others } = runs;
-      setRuns(others);
+      setRuns(Object.fromEntries(Object.entries(runs).filter(([one]) => one !== bill.number)));
     }
   }
   // Somebody has paid and opened the page again: they mustn't pay twice while it isn't known how it ended.
