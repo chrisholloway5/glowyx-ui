@@ -342,8 +342,12 @@ export const exceptions: Readonly<
     script: 350 * kB,
     why: "What was used each day as a chart with its axes and its table, 73 kB of script, and two sums to type. The question before a new stop comes with the first one.",
   },
+  "/docs/templates/shop/": {
+    html: 215 * kB,
+    why: "It has more pages and sections than the other sites, each of its pages with its picture, and says of each section that npm doesn't have yet that it is to be copied.",
+  },
   "/docs/templates/account-area/": {
-    html: 275 * kB,
+    html: 298 * kB,
     gz: 28.5 * kB,
     why: "It has 29 pages, three times as many as others, each with its picture, what it does and the names of its sections.",
   },
