@@ -40,7 +40,8 @@ const withApp = { dependencies: ["pieces-app"] };
  * npm run build).
  * items: what a piece proves by itself, in e2e/items/<id>.spec.ts (needs npm run build). The tests
  * tagged @engines run in Firefox and WebKit as well. With REST_OF_ENGINES=1 those two take all the others
- * instead (.github/workflows/every-engine.yml).
+ * instead (.github/workflows/every-engine.yml). With REACT_18=1 the pages of package, pieces and items are
+ * built with React 18 in place of the newest (packages/ui/e2e/react.ts).
  * templates: the whole templates, each page of each as a site (needs npm run build, and then
  * node scripts/templates/build.ts).
  * ONLY_PIECES="button dialog" leaves `pieces` and `items` with those two, and a template's id leaves

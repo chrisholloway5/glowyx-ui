@@ -3,6 +3,7 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { build, type Rolldown } from "vite";
+import { checkReact, reactAlias } from "../react.ts";
 
 /** For a spec that is content with one of the piece's examples: openPiece(page, { id, show }). */
 export { openPiece } from "../pieces/page.js";
@@ -31,6 +32,7 @@ async function bundle(slug: string, code: string, server: boolean): Promise<stri
     root: here,
     define: { "process.env.NODE_ENV": JSON.stringify("development") },
     oxc: { jsx: { runtime: "automatic" } },
+    resolve: { alias: reactAlias },
     plugins: [
       {
         name: "entry",
@@ -54,7 +56,9 @@ async function bundle(slug: string, code: string, server: boolean): Promise<stri
     },
   });
   const [output] = (Array.isArray(result) ? result : [result]) as Rolldown.RolldownOutput[];
-  return output?.output[0].code ?? "";
+  const script = output?.output[0].code ?? "";
+  checkReact(script);
+  return script;
 }
 
 async function buildScenes(slug: string): Promise<Built> {

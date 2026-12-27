@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { build, type Rolldown } from "vite";
+import { checkReact, reactAlias } from "./react.ts";
 
 /**
  * The first example of each README, bundled as printed, with the style imports and the stylesheet
@@ -52,6 +53,7 @@ createRoot(document.getElementById("root")!).render(<App />);`;
     root: here,
     define: { "process.env.NODE_ENV": JSON.stringify("production") },
     oxc: { jsx: { runtime: "automatic" } },
+    resolve: { alias: reactAlias },
     plugins: [
       {
         name: "readme-example",
@@ -71,6 +73,7 @@ createRoot(document.getElementById("root")!).render(<App />);`;
     },
   });
   const [bundled] = (Array.isArray(result) ? result : [result]) as Rolldown.RolldownOutput[];
+  checkReact(bundled?.output[0].code ?? "");
   const styles = bundled?.output.find((file) => file.fileName.endsWith(".css"));
   return {
     script: bundled?.output[0].code ?? "",

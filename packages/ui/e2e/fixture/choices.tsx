@@ -19,15 +19,9 @@ import {
   Slider,
   Switch,
 } from "glowyx-ui";
-import {
-  type ComponentProps,
-  useActionState,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
+import { type ComponentProps, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { formAction, useActionState } from "./form-action.ts";
 
 declare global {
   interface Window {
@@ -108,14 +102,14 @@ function Settings() {
     <form
       id="settings"
       data-testid="settings"
-      action={async (data) => {
+      {...formAction((data) => {
         save(data);
         setSaved({
           weekly: data.has("weekly"),
           topics: data.getAll("topic").map(String),
           plan: String(data.get("plan")),
         });
-      }}
+      })}
     >
       <Switch aria-label="Weekly" name="weekly" defaultChecked={saved.weekly} />
       <CheckboxGroup aria-label="Topics" defaultValue={saved.topics}>
@@ -178,7 +172,7 @@ function Rejected() {
     {},
   );
   return (
-    <Form data-testid="rejected" errors={errors} action={action}>
+    <Form data-testid="rejected" errors={errors} {...formAction(action)}>
       <Field name="plan">
         <RadioGroup aria-label="Plan">
           <RadioGroupItem aria-label="Pro" value="pro" />
@@ -212,7 +206,7 @@ function Next() {
     if (saves > 0) focusNext(form.current);
   }, [saves]);
   return (
-    <form ref={form} data-testid="next" data-saves={saves} action={action}>
+    <form ref={form} data-testid="next" data-saves={saves} {...formAction(action)}>
       <Field name="email">
         <Input aria-label="Email" />
       </Field>
@@ -245,7 +239,7 @@ function Next() {
 function Accepted() {
   const [saves, setSaves] = useState(0);
   return (
-    <Form data-testid="accepted" data-saves={saves} action={async () => setSaves((n) => n + 1)}>
+    <Form data-testid="accepted" data-saves={saves} {...formAction(() => setSaves((n) => n + 1))}>
       <Field name="plan" validate={(value) => (value ? null : "Choose a plan")}>
         <RadioGroup aria-label="Plan">
           <RadioGroupItem aria-label="Pro" value="pro" />
@@ -375,7 +369,7 @@ function App() {
         <Button type="reset">Reset</Button>
       </form>
 
-      <form {...formProps} id="action" data-testid="action" action={async (data) => save(data)}>
+      <form {...formProps} id="action" data-testid="action" {...formAction(save)}>
         <Controls />
         <Button type="submit">Save</Button>
       </form>

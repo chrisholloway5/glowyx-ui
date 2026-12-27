@@ -12,6 +12,7 @@ import {
 } from "glowyx-ui";
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
+import { formAction } from "./form-action.ts";
 
 const range = ["Minimum price", "Maximum price"];
 
@@ -65,7 +66,7 @@ function App() {
         <Slider name="price" defaultValue={[20, 80]} thumbLabels={["From", "To"]} />
         <button type="reset">Reset</button>
       </form>
-      <form data-testid="action" action={async () => {}}>
+      <form data-testid="action" {...formAction(() => {})}>
         <Slider name="tip" defaultValue={10} aria-label="Tip" />
         <button type="submit">Save</button>
       </form>
