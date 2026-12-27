@@ -1,0 +1,175 @@
+"use client";
+
+import { useMemo, useRef, useState } from "react";
+import type { DataGridHandle, GridChange, GridFeature } from "../lib/data-grid-store.js";
+import { useStableCallback } from "./use-stable-callback.js";
+
+/** The words of a grid's history. Numbers come as text, written for the reader's language. */
+export interface GridHistoryLabels {
+  /** Said aloud after a step back: "Undone, 12 cells". `skipped` have been changed by somebody else since. */
+  undone: (count: string, skipped: string | undefined) => string;
+  /** The same after a step forward. */
+  redone: (count: string, skipped: string | undefined) => string;
+  /** Said aloud when there is no step back. Default "Nothing to undo". */
+  nothingToUndo: string;
+  /** Default "Nothing to redo". */
+  nothingToRedo: string;
+}
+
+export interface UseGridHistoryOptions {
+  /** The most steps that are kept. The oldest go first. Default `100`. */
+  limit?: number | undefined;
+  /** The words, for another language. */
+  labels?: Partial<GridHistoryLabels> | undefined;
+  /** For the numbers in them. Default: the reader's own. */
+  locale?: Intl.LocalesArgument | undefined;
+}
+
+/** A feature for `DataGrid`, and what buttons need. */
+export interface GridHistory<Row> extends GridFeature<Row> {
+  /** Takes the last step back, and goes to its first cell. */
+  undo: () => void;
+  /** Takes it forward again. */
+  redo: () => void;
+  canUndo: boolean;
+  canRedo: boolean;
+  /** Forgets all steps, such as after loading other rows. */
+  clear: () => void;
+}
+
+const cells = (word: string) => (count: string, skipped: string | undefined) =>
+  `${word}, ${count} ${count === "1" ? "cell" : "cells"}${skipped ? `. ${skipped} changed since` : ""}`;
+
+const defaultLabels: GridHistoryLabels = {
+  undone: cells("Undone"),
+  redone: cells("Redone"),
+  nothingToUndo: "Nothing to undo",
+  nothingToRedo: "Nothing to redo",
+};
+
+type Step = readonly GridChange[];
+type Way = "undo" | "redo";
+/** A step that is being taken, and what it is on the other side when it is there. */
+interface Taken {
+  way: Way;
+  step: Step;
+  back?: Step | undefined;
+}
+
+/** The letter of a key, also on a keyboard with other letters. */
+const letterOf = ({ key, code }: { key: string; code: string }) =>
+  /^[a-z]$/i.test(key) ? key.toLowerCase() : code.replace("Key", "").toLowerCase();
+
+/**
+ * A way back for a Data Grid: each deed is one step, however many cells it changed. A cell that somebody else has
+ * changed since keeps their value. Give what it returns to the grid's `features`.
+ */
+export function useGridHistory<Row>({
+  limit = 100,
+  labels,
+  locale,
+}: UseGridHistoryOptions = {}): GridHistory<Row> {
+  const words = { ...defaultLabels, ...labels };
+  const steps = useRef<Record<Way, Step[]>>({ undo: [], redo: [] });
+  const grid = useRef<DataGridHandle<Row> | null>(null);
+  /** The step that is being taken, while the grid asks the app for its values. */
+  const taken = useRef<Taken | null>(null);
+  const [can, setCan] = useState({ undo: false, redo: false });
+  const show = () => {
+    const { undo, redo } = steps.current;
+    const next = { undo: undo.length > 0, redo: redo.length > 0 };
+    setCan((last) => (last.undo === next.undo && last.redo === next.redo ? last : next));
+  };
+
+  const onChange = useStableCallback(
+    (changes: Step, _by: string, saved: Promise<unknown> | undefined) => {
+      const { undo, redo } = steps.current;
+      const own = taken.current;
+      if (!own) {
+        undo.push(changes);
+        undo.splice(0, undo.length - limit);
+        redo.length = 0;
+        show();
+      }
+      saved?.catch(() => {
+        // Refused, so the old values are back: there is nothing to undo, or it can be tried again.
+        const { current } = steps;
+        const gone = own ? own.back : changes;
+        for (const way of ["undo", "redo"] as const) {
+          current[way] = current[way].filter((step) => step !== gone);
+        }
+        if (own) current[own.way].push(own.step);
+        show();
+      });
+    },
+  );
+
+  const go = useStableCallback((way: Way) => {
+    const { current } = grid;
+    if (!current) return;
+    const from = steps.current[way];
+    const to = steps.current[way === "undo" ? "redo" : "undo"];
+    const { format } = new Intl.NumberFormat(locale);
+    let step = from.pop();
+    // A step whose cells have all gone or been changed since would do nothing: the one before it is meant.
+    for (; step; step = from.pop()) {
+      const wanted = step.map(({ id, column, value, before }) =>
+        way === "undo"
+          ? { id, column, value: before, before: value }
+          : { id, column, value, before },
+      );
+      const own: Taken = { way, step };
+      taken.current = own;
+      const { changes, skipped } = current.change(wanted, way);
+      taken.current = null;
+      const [first] = changes;
+      if (!first) continue;
+      own.back =
+        way === "undo"
+          ? changes.map(({ value, before, ...cell }) => ({ ...cell, value: before, before: value }))
+          : changes;
+      to.push(own.back);
+      // A button for it keeps the focus.
+      if (current.element()?.matches(":focus-within")) current.focus(first);
+      else current.reveal(first);
+      current.announce(
+        words[way === "undo" ? "undone" : "redone"](
+          format(changes.length),
+          skipped ? format(skipped) : undefined,
+        ),
+      );
+      break;
+    }
+    if (!step) current.announce(way === "undo" ? words.nothingToUndo : words.nothingToRedo);
+    show();
+  });
+
+  return useMemo(
+    (): GridHistory<Row> => ({
+      id: "history",
+      attach(given) {
+        grid.current = given;
+        return () => {
+          grid.current = null;
+        };
+      },
+      onChange,
+      onKeyDown(event) {
+        if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
+        const letter = letterOf(event);
+        if (letter !== "z" && !(letter === "y" && !event.shiftKey)) return;
+        event.preventDefault();
+        go(letter === "y" || event.shiftKey ? "redo" : "undo");
+      },
+      undo: () => go("undo"),
+      redo: () => go("redo"),
+      canUndo: can.undo,
+      canRedo: can.redo,
+      clear() {
+        steps.current = { undo: [], redo: [] };
+        setCan({ undo: false, redo: false });
+      },
+    }),
+    [can, go, onChange],
+  );
+}

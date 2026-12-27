@@ -1,0 +1,588 @@
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
+import { createRef, type ReactNode, useState } from "react";
+import { renderToString } from "react-dom/server";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { useDataTable } from "../../hooks/use-data-table.js";
+import { type GridHistory, useGridHistory } from "../../hooks/use-grid-history.js";
+import { type GridRows, type UseGridRowsOptions, useGridRows } from "../../hooks/use-grid-rows.js";
+import {
+  applyGridChanges,
+  type DataGridHandle,
+  type GridChange,
+} from "../../lib/data-grid-store.js";
+import type { DataColumn } from "../../lib/table-model.js";
+import { DataGrid, type DataGridProps } from "./data-grid.js";
+import { DataGridNextError, DataGridRowButtons, gridEditors } from "./data-grid-editing.js";
+
+/** How often a cell was drawn. Each one asks for its classes once. */
+const draws = vi.hoisted(() => ({ cells: 0 }));
+vi.mock("cn", async (original) => {
+  const { cn } = await original<{ cn: (...names: unknown[]) => string }>();
+  return {
+    cn(...names: unknown[]) {
+      if (String(names[0]).startsWith("group/cell")) draws.cells += 1;
+      return cn(...names);
+    },
+  };
+});
+
+interface Task {
+  id: string;
+  name: string;
+  state: string;
+  done: boolean | string;
+  due: string | null;
+  note: string;
+  tags: string[];
+  site: string;
+}
+const task = (id: string, name: string, more: Partial<Task> = {}): Task => ({
+  id,
+  name,
+  state: "",
+  done: false,
+  due: null,
+  note: "",
+  tags: [],
+  site: "",
+  ...more,
+});
+const tasks = [
+  task("a", "Paint the door", {
+    state: "open",
+    due: "2026-12-24",
+    note: "Two coats",
+    tags: ["home", "outside"],
+    site: "https://paint.example",
+  }),
+  task("b", "Call the plumber", { state: "late", done: true, site: "javascript:alert(1)" }),
+  task("c", "Buy screws"),
+];
+const columns: DataColumn<Task>[] = [
+  { id: "name", header: "Task", rowHeader: true, edit: "text", sortable: true },
+  {
+    id: "state",
+    header: "State",
+    edit: "select",
+    filter: {
+      kind: "choice",
+      options: [
+        { value: "open", label: "Open" },
+        { value: "waiting", label: "Waiting" },
+        { value: "ready", label: "Ready" },
+      ],
+    },
+  },
+  { id: "done", header: "Done", edit: "checkbox" },
+  { id: "due", header: "Due", edit: "date" },
+  { id: "note", header: "Note", edit: "long-text" },
+  { id: "tags", header: "Tags", edit: "tags", value: (row) => row.tags as never },
+  { id: "site", header: "Site", edit: "link" },
+];
+const at = Object.fromEntries(columns.map(({ id }, place) => [id, place])) as Record<
+  keyof Task,
+  number
+>;
+const getRowId = ({ id }: Task) => id;
+
+type Asked = (changes: GridChange[]) => undefined | Promise<unknown>;
+const asked = vi.fn<Asked>();
+let rowsNow: readonly Task[] = [];
+let put: (change: (rows: Task[]) => Task[]) => void = () => {};
+let table: ReturnType<typeof useDataTable<Task>>;
+let history: GridHistory<Task>;
+let made: GridRows<Task>;
+const grid = createRef<DataGridHandle<Task>>();
+
+interface SheetProps extends Partial<Omit<DataGridProps<Task>, "table" | "children">> {
+  start?: Task[];
+  cols?: DataColumn<Task>[];
+  limit?: number;
+  rowOptions?: Partial<UseGridRowsOptions<Task>>;
+  children?: () => ReactNode;
+}
+
+function Sheet({
+  start = tasks,
+  cols = columns,
+  limit,
+  rowOptions,
+  children,
+  ...props
+}: SheetProps) {
+  const [rows, setRows] = useState(start);
+  put = setRows;
+  rowsNow = rows;
+  table = useDataTable({ rows, columns: cols, getRowId, defaultState: { pageSize: "all" } });
+  history = useGridHistory({ limit, locale: "en-US" });
+  made = useGridRows<Task>({ create: () => task("new", ""), locale: "en-US", ...rowOptions });
+  return (
+    <DataGrid
+      table={table}
+      label="Tasks"
+      locale="en-US"
+      editors={gridEditors}
+      features={[history, made]}
+      handleRef={grid}
+      onCellsChange={(changes) => {
+        const answer = asked(changes);
+        const apply = () => setRows((last) => applyGridChanges(last, changes, getRowId));
+        if (answer) return answer.then(apply);
+        apply();
+      }}
+      {...props}
+    >
+      {children?.()}
+    </DataGrid>
+  );
+}
+
+const cell = (row: number, column: keyof Task) =>
+  document.querySelector(`[data-grid-cell="${row}:${at[column]}"]`) as HTMLElement;
+const text = (row: number, column: keyof Task) => cell(row, column).textContent;
+const goTo = (row: number, column: keyof Task) => act(() => cell(row, column).focus());
+const field = () => document.querySelector("[data-slot=data-grid-editor]") as HTMLInputElement;
+const said = () =>
+  [...document.querySelectorAll("[data-slot=announcer]")].map((each) => each.textContent).join("");
+const names = () =>
+  [...document.querySelectorAll("tbody [data-column=name] [data-slot=data-grid-text]")].map(
+    ({ textContent }) => textContent,
+  );
+/** The new values of the last list that the app was asked for. */
+const wanted = () =>
+  asked.mock.lastCall?.[0].map(({ id, column, value }) => `${id} ${column} ${String(value)}`);
+
+beforeEach(() => {
+  asked.mockReset();
+  draws.cells = 0;
+});
+
+describe("gridEditors", () => {
+  it("renders on a server, and has no axe violations", async () => {
+    const buttons = () => (
+      <>
+        <DataGridRowButtons rows={made} />
+        <DataGridNextError />
+      </>
+    );
+    const options = { onInsert: () => {}, onDelete: () => {} };
+    expect(renderToString(<Sheet rowOptions={options}>{buttons}</Sheet>)).toContain("Paint");
+    render(<Sheet rowOptions={options}>{buttons}</Sheet>);
+    await expectNoA11yViolations(document.body);
+  });
+
+  it("chooses by the first letter, and keeps a value that nobody can choose", async () => {
+    const user = userEvent.setup();
+    render(<Sheet />);
+    expect(text(0, "state")).toBe("Open");
+    expect(cell(1, "state")).toHaveAttribute("aria-invalid", "true");
+    expect(cell(1, "state")).toHaveAccessibleDescription("This is not one of the choices");
+    goTo(0, "state");
+    await user.keyboard("w");
+    expect(field()).toHaveFocus();
+    expect(field()).toHaveAccessibleName("State, Paint the door");
+    expect(field()).toHaveDisplayValue("Waiting");
+    await user.keyboard("{Enter}");
+    expect(wanted()).toEqual(["a state waiting"]);
+    expect(cell(1, "state")).toHaveFocus();
+    asked.mockClear();
+    await user.keyboard("{F2}");
+    expect(field()).toHaveDisplayValue("late");
+    await user.keyboard("{Enter}");
+    expect(asked).not.toHaveBeenCalled();
+  });
+
+  it("ticks with Space in one press, and draws that cell alone", async () => {
+    const user = userEvent.setup();
+    render(<Sheet />);
+    goTo(0, "done");
+    const box = screen.getByRole("checkbox", { name: "Done, Paint the door" });
+    expect(box).toHaveFocus();
+    draws.cells = 0;
+    await user.keyboard(" ");
+    expect(wanted()).toEqual(["a done true"]);
+    expect(box).toBeChecked();
+    expect(box).toHaveFocus();
+    expect(draws.cells).toBe(1);
+    await user.click(screen.getByRole("checkbox", { name: "Done, Call the plumber" }));
+    expect(wanted()).toEqual(["b done false"]);
+  });
+
+  it("says what a tick should have been, and shows words where it can't be changed", () => {
+    render(<Sheet start={[task("a", "One", { done: "perhaps" })]} />);
+    expect(cell(0, "done")).toHaveAccessibleDescription("This is neither yes nor no");
+    act(() => put(() => [task("a", "One", { done: true })]));
+    expect(cell(0, "done")).not.toHaveAttribute("aria-invalid");
+  });
+
+  it("reads a day as people write it, and keeps and marks what is none", async () => {
+    const user = userEvent.setup();
+    render(<Sheet locale="de-DE" />);
+    expect(text(0, "due")).toBe("24.12.2026");
+    goTo(0, "due");
+    await user.keyboard("{F2}");
+    expect(field()).toHaveValue("24.12.2026");
+    await user.keyboard("{Enter}");
+    expect(asked).not.toHaveBeenCalled();
+    await user.keyboard("3.2.2027{Enter}");
+    expect(wanted()).toEqual(["b due 2027-02-03"]);
+    await user.keyboard("31.4.2027{Enter}");
+    expect(wanted()).toEqual(["c due 31.4.2027"]);
+    expect(text(2, "due")).toContain("31.4.2027");
+    expect(cell(2, "due")).toHaveAccessibleDescription("This is not a date");
+    await user.keyboard("{F2}{Control>}a{/Control}{Backspace}{Enter}");
+    expect(wanted()).toEqual(["c due null"]);
+  });
+
+  it("writes several lines, and draws no cell for a letter", async () => {
+    const user = userEvent.setup();
+    render(<Sheet />);
+    goTo(0, "note");
+    await user.keyboard("{Enter}");
+    draws.cells = 0;
+    await user.keyboard("{Shift>}{Enter}{/Shift}one{Alt>}{Enter}{/Alt}two");
+    expect(field()).toHaveValue("Two coats\none\ntwo");
+    expect(draws.cells).toBe(0);
+    expect(asked).not.toHaveBeenCalled();
+    await user.keyboard("{Enter}");
+    expect(wanted()).toEqual(["a note Two coats\none\ntwo"]);
+    expect(cell(1, "note")).toHaveFocus();
+    await user.keyboard("x{Escape}");
+    expect(asked).toHaveBeenCalledTimes(1);
+    expect(cell(1, "note")).toHaveFocus();
+  });
+
+  it("makes a list of words, each once, and asks for nothing when none has changed", async () => {
+    const user = userEvent.setup();
+    render(<Sheet />);
+    expect(cell(0, "tags").querySelectorAll("bdi")).toHaveLength(2);
+    goTo(0, "tags");
+    await user.keyboard("{F2}");
+    expect(field()).toHaveValue("home, outside");
+    await user.keyboard(" ,home{Enter}");
+    expect(asked).not.toHaveBeenCalled();
+    goTo(0, "tags");
+    await user.keyboard("{F2}, big{Enter}");
+    expect(asked.mock.lastCall?.[0][0]?.value).toEqual(["home", "outside", "big"]);
+  });
+
+  it("links to an address, but never to a script, and F2 changes it", async () => {
+    const user = userEvent.setup();
+    render(<Sheet />);
+    const link = screen.getByRole("link", { name: "https://paint.example" });
+    expect(link).toHaveAttribute("rel", "noreferrer");
+    expect(cell(1, "site").querySelector("a")).toBeNull();
+    expect(cell(1, "site")).toHaveAccessibleDescription("This is not a link");
+    goTo(0, "site");
+    expect(link).toHaveFocus();
+    await user.keyboard("{F2}");
+    expect(field()).toHaveValue("https://paint.example");
+    await user.keyboard("/red{Enter}");
+    expect(wanted()).toEqual(["a site https://paint.example/red"]);
+  });
+
+  it("writes and reads each kind as a text for other programs", () => {
+    render(<Sheet />);
+    const { write, parse } = grid.current as DataGridHandle<Task>;
+    const [first] = rowsNow as [Task];
+    const texts = columns.map((column) => write(first, column));
+    expect(texts).toEqual([
+      "Paint the door",
+      "Open",
+      "FALSE",
+      "12/24/2026",
+      "Two coats",
+      "home, outside",
+      "https://paint.example",
+    ]);
+    expect(columns.map((column, place) => parse(texts[place] ?? "", column))).toEqual(
+      columns.map(({ id }) => first[id as keyof Task]),
+    );
+  });
+});
+
+describe("useGridHistory", () => {
+  it("takes a deed back and forward again, whatever the order is by then, and goes there", async () => {
+    const user = userEvent.setup();
+    render(<Sheet />);
+    expect([history.canUndo, history.canRedo]).toEqual([false, false]);
+    goTo(0, "name");
+    await user.keyboard("Zinc roof{Enter}");
+    act(() => table.setSort([{ column: "name", direction: "ascending" }]));
+    expect(names()).toEqual(["Buy screws", "Call the plumber", "Zinc roof"]);
+    goTo(0, "due");
+    await user.keyboard("{Control>}z{/Control}");
+    expect(names()).toEqual(["Buy screws", "Call the plumber", "Paint the door"]);
+    expect(cell(2, "name")).toHaveFocus();
+    await waitFor(() => expect(said()).toMatch(/Undone, 1 cell$/));
+    expect([history.canUndo, history.canRedo]).toEqual([false, true]);
+    await user.keyboard("{Control>}y{/Control}");
+    expect(text(2, "name")).toBe("Zinc roof");
+    await waitFor(() => expect(said()).toMatch(/Redone, 1 cell$/));
+    await user.keyboard("{Meta>}z{/Meta}{Meta>}{Shift>}z{/Shift}{/Meta}");
+    expect(text(2, "name")).toBe("Zinc roof");
+    await user.keyboard("{Control>}zz{/Control}");
+    await waitFor(() => expect(said()).toMatch(/Nothing to undo$/));
+  });
+
+  it("takes many cells back in one go, but leaves what somebody else has changed since", async () => {
+    const user = userEvent.setup();
+    render(<Sheet />);
+    act(() =>
+      grid.current?.select({ from: { id: "a", column: "name" }, to: { id: "c", column: "name" } }),
+    );
+    goTo(2, "name");
+    act(() =>
+      grid.current?.select({ from: { id: "a", column: "name" }, to: { id: "c", column: "name" } }),
+    );
+    await user.keyboard("{Delete}");
+    expect(names()).toEqual(["", "", ""]);
+    act(() =>
+      put((rows) => rows.map((row) => (row.id === "b" ? { ...row, name: "Theirs" } : row))),
+    );
+    asked.mockClear();
+    await user.keyboard("{Control>}z{/Control}");
+    expect(asked).toHaveBeenCalledTimes(1);
+    expect(names()).toEqual(["Paint the door", "Theirs", "Buy screws"]);
+    await waitFor(() => expect(said()).toBe("Undone, 2 cells. 1 changed since"));
+    await user.keyboard("{Control>}y{/Control}");
+    expect(names()).toEqual(["", "Theirs", ""]);
+  });
+
+  it("passes over a step that would do nothing, and forgets the way forward after a new deed", async () => {
+    const user = userEvent.setup();
+    render(<Sheet />);
+    goTo(0, "name");
+    await user.keyboard("One{Enter}Two{Enter}");
+    act(() => put((rows) => rows.filter(({ id }) => id !== "b")));
+    await user.keyboard("{Control>}z{/Control}");
+    expect(names()).toEqual(["Paint the door", "Buy screws"]);
+    expect(history.canRedo).toBe(true);
+    goTo(1, "name");
+    await user.keyboard("Three{Enter}");
+    expect([history.canUndo, history.canRedo]).toEqual([true, false]);
+    act(() => history.clear());
+    expect(history.canUndo).toBe(false);
+  });
+
+  it("keeps no more steps than it may", async () => {
+    const user = userEvent.setup();
+    render(<Sheet limit={2} />);
+    goTo(0, "name");
+    await user.keyboard("One{Enter}Two{Enter}Three{Enter}");
+    await user.keyboard("{Control>}zzz{/Control}");
+    expect(names()).toEqual(["One", "Call the plumber", "Buy screws"]);
+  });
+
+  it("forgets a deed that was refused, and can try a refused step again", async () => {
+    const user = userEvent.setup();
+    render(<Sheet />);
+    const refuse = () => Promise.reject(new Error("No."));
+    goTo(0, "name");
+    asked.mockImplementationOnce(refuse);
+    await user.keyboard("One{Enter}");
+    await waitFor(() => expect(history.canUndo).toBe(false));
+    await user.keyboard("Two{Enter}");
+    asked.mockImplementationOnce(refuse);
+    await user.keyboard("{Control>}z{/Control}");
+    await waitFor(() => expect([history.canUndo, history.canRedo]).toEqual([true, false]));
+    expect(names()[1]).toBe("Two");
+    await user.keyboard("{Control>}z{/Control}");
+    expect(names()[1]).toBe("Call the plumber");
+  });
+
+  it("leaves the keys to a field, and the focus to a button", async () => {
+    const user = userEvent.setup();
+    render(
+      <Sheet>
+        {() => (
+          <button type="button" onClick={history.undo}>
+            Undo
+          </button>
+        )}
+      </Sheet>,
+    );
+    goTo(0, "name");
+    await user.keyboard("One{Enter}x{Control>}z{/Control}");
+    expect(field()).toHaveFocus();
+    expect(names()[0]).toBe("One");
+    await user.keyboard("{Escape}");
+    const button = screen.getByRole("button", { name: "Undo" });
+    await user.click(button);
+    expect(names()[0]).toBe("Paint the door");
+    expect(button).toHaveFocus();
+  });
+});
+
+describe("useGridRows", () => {
+  const insertAt = (rows: Task[], after: string | null) =>
+    put((last) => {
+      const place = last.findIndex(({ id }) => id === after) + 1;
+      return [...last.slice(0, place), ...rows, ...last.slice(place)];
+    });
+
+  it("adds a row below the marked one, and goes to its first cell that can be changed", async () => {
+    const user = userEvent.setup();
+    const onInsert = vi.fn(insertAt);
+    render(
+      <Sheet
+        rowOptions={{ onInsert }}
+        editable={(row, { id }) => row.id !== "new" || id !== "name"}
+      >
+        {() => <DataGridRowButtons rows={made} />}
+      </Sheet>,
+    );
+    goTo(0, "name");
+    await user.click(screen.getByRole("button", { name: "New row" }));
+    expect(onInsert.mock.lastCall?.[1]).toBe("a");
+    expect(names()).toEqual(["Paint the door", "", "Call the plumber", "Buy screws"]);
+    expect(cell(1, "state")).toHaveFocus();
+    await waitFor(() => expect(said()).toBe("1 row added"));
+    expect(screen.queryByRole("button", { name: /Copy|Delete/ })).toBeNull();
+    act(() => put((rows) => rows.filter(({ id }) => id !== "new")));
+    goTo(2, "due");
+    await user.keyboard("{Control>}{Enter}{/Control}");
+    expect(onInsert.mock.lastCall?.[1]).toBe("c");
+    expect(cell(3, "state")).toHaveFocus();
+  });
+
+  it("makes one row of two presses while the first is on its way", async () => {
+    const user = userEvent.setup();
+    let end = () => {};
+    const onInsert = vi.fn(
+      (rows: Task[], after: string | null) =>
+        new Promise<void>((done) => {
+          end = () => {
+            insertAt(rows, after);
+            done();
+          };
+        }),
+    );
+    render(<Sheet rowOptions={{ onInsert }}>{() => <DataGridRowButtons rows={made} />}</Sheet>);
+    goTo(0, "name");
+    const button = screen.getByRole("button", { name: "New row" });
+    await user.dblClick(button);
+    expect(onInsert).toHaveBeenCalledTimes(1);
+    expect(button).toHaveAttribute("aria-busy", "true");
+    await act(async () => end());
+    expect(names()).toHaveLength(4);
+    expect(cell(1, "name")).toHaveFocus();
+    expect(button).not.toHaveAttribute("aria-busy");
+  });
+
+  it("doesn't call somebody back who has gone on meanwhile", async () => {
+    const user = userEvent.setup();
+    let end = () => {};
+    const onInsert = (rows: Task[], after: string | null) =>
+      new Promise<void>((done) => {
+        end = () => {
+          insertAt(rows, after);
+          done();
+        };
+      });
+    render(<Sheet rowOptions={{ onInsert }} />);
+    goTo(0, "name");
+    await user.keyboard("{Control>}{Enter}{/Control}{ArrowRight}{F2}");
+    await act(async () => end());
+    expect(names()).toHaveLength(4);
+    expect(field()).toHaveFocus();
+  });
+
+  it("copies and deletes the marked rows, says how many, and keeps the focus in the grid", async () => {
+    const user = userEvent.setup();
+    const onDuplicate = vi.fn();
+    const onDelete = (ids: string[]) => put((rows) => rows.filter(({ id }) => !ids.includes(id)));
+    render(
+      <Sheet rowOptions={{ onDuplicate, onDelete }}>
+        {() => <DataGridRowButtons rows={made} locale="en-US" />}
+      </Sheet>,
+    );
+    goTo(0, "name");
+    expect(screen.getByRole("button", { name: "Delete row" })).toBeVisible();
+    await user.keyboard("{Shift>}{ArrowDown}{/Shift}");
+    await user.click(screen.getByRole("button", { name: "Copy 2 rows" }));
+    expect(onDuplicate).toHaveBeenCalledWith(["a", "b"]);
+    goTo(1, "name");
+    act(() => made.remove());
+    expect(names()).toEqual(["Buy screws"]);
+    await waitFor(() => expect(said()).toBe("2 rows deleted"));
+    expect(cell(0, "name")).toHaveFocus();
+    const button = screen.getByRole("button", { name: "Delete row" });
+    await user.click(button);
+    expect(names()).toEqual([]);
+    // Nothing is left to delete, and the focus doesn't fall to the page.
+    expect(button).toHaveAttribute("aria-disabled", "true");
+    expect(button).toHaveFocus();
+  });
+
+  it("says why it didn't work, until the next time", async () => {
+    const user = userEvent.setup();
+    const onDelete = vi.fn((): undefined | Promise<unknown> => undefined);
+    onDelete.mockImplementationOnce(() => Promise.reject(new Error("The list is closed.")));
+    render(<Sheet rowOptions={{ onDelete }}>{() => <DataGridRowButtons rows={made} />}</Sheet>);
+    await user.click(screen.getByRole("button", { name: "Delete row" }));
+    expect(
+      await screen.findByText("That didn't work. The list is closed.", {
+        selector: "[data-slot=data-grid-row-error]",
+      }),
+    ).toBeVisible();
+    await waitFor(() => expect(said()).toBe("That didn't work. The list is closed."));
+    await user.click(screen.getByRole("button", { name: "Delete row" }));
+    expect(document.querySelector("[data-slot=data-grid-row-error]")).toBeNull();
+  });
+});
+
+describe("DataGridNextError", () => {
+  it("goes from mistake to mistake and round again, and says when there is none", async () => {
+    const user = userEvent.setup();
+    const ref = createRef<HTMLElement>();
+    render(<Sheet>{() => <DataGridNextError ref={ref} className="opacity-50" />}</Sheet>);
+    const button = screen.getByRole("button", { name: "Go to next error" });
+    expect(ref.current).toBe(button);
+    expect(button).toHaveClass("opacity-50");
+    goTo(0, "name");
+    await user.click(button);
+    expect(cell(1, "state")).toHaveFocus();
+    await user.click(button);
+    expect(cell(1, "site")).toHaveFocus();
+    await user.click(button);
+    expect(cell(1, "state")).toHaveFocus();
+    act(() => put((rows) => rows.filter(({ id }) => id !== "b")));
+    await user.click(button);
+    expect(button).toHaveTextContent("No errors");
+    await waitFor(() => expect(said()).toBe("No errors"));
+    act(() => put((rows) => [...rows, task("d", "Late", { state: "late" })]));
+    expect(button).toHaveTextContent("Go to next error");
+    await user.click(button);
+    expect(cell(2, "state")).toHaveFocus();
+  });
+
+  it("goes to a cell that wasn't saved, too", async () => {
+    const user = userEvent.setup();
+    render(<Sheet start={tasks.slice(2)}>{() => <DataGridNextError />}</Sheet>);
+    asked.mockImplementationOnce(() => Promise.reject(new Error("No.")));
+    goTo(0, "note");
+    await user.keyboard("x{Enter}");
+    await waitFor(() => expect(cell(0, "note")).toHaveAttribute("aria-invalid", "true"));
+    goTo(0, "name");
+    await user.click(screen.getByRole("button", { name: "Go to next error" }));
+    expect(cell(0, "note")).toHaveFocus();
+  });
+});
+
+describe("a feature that is made anew by each draw", () => {
+  it("draws no cell when only the way back changes", async () => {
+    const user = userEvent.setup();
+    render(<Sheet />);
+    goTo(0, "name");
+    await user.keyboard("One{Enter}");
+    draws.cells = 0;
+    act(() => history.clear());
+    expect(history.canUndo).toBe(false);
+    expect(draws.cells).toBe(0);
+    fireEvent.keyDown(cell(1, "name"), { key: "z", ctrlKey: true });
+    expect(names()[0]).toBe("One");
+  });
+});
