@@ -20,7 +20,9 @@ export function readOklch(text: string | undefined): Oklch | undefined {
   if (l === undefined) return undefined;
   const lightness = Number(l) / (lShare ? 100 : 1);
   const chroma = Number(c) * (cShare ? 0.004 : 1);
-  return [lightness, chroma, ((Number(h) % 360) + 360) % 360];
+  const hue = Number(h);
+  // Only turned where it has to be, or 89.1 comes back as 89.10000000000002.
+  return [lightness, chroma, hue >= 0 && hue < 360 ? hue : ((hue % 360) + 360) % 360];
 }
 
 export const oklchCss = ([l, c, h]: Oklch) => `oklch(${l} ${c} ${h})`;

@@ -20,7 +20,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 11 of 16 points finished | 405 finished, 2 being made, 17 to come, 436 fonts and pairings finished |
+| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 11 of 16 points finished | 409 finished, 15 to come, 436 fonts and pairings finished |
 | [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 1,083 to come |
 | [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 778 to come |
 | [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 643 to come |
@@ -226,7 +226,7 @@ The components work in Safari's engine and on a screen as small as a phone's, an
 
 Checked, and brought together on [a branch of its own](https://github.com/chrisholloway5/glowyx-ui/tree/pieces). `npm install glowyx-ui` doesn't have it yet.
 
-**841 pieces wait for 0.3.0.** [The page on 0.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.0.md) says of each what it is.
+**845 pieces wait for 0.3.0.** [The page on 0.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.0.md) says of each what it is.
 
 <details>
 <summary>Components: 198</summary>
@@ -311,10 +311,10 @@ Admin Panel, AI Chat, Documentation, Portfolio, Restaurant, Software Product
 </details>
 
 <details>
-<summary>For developers: 5</summary>
+<summary>For developers: 9</summary>
 
 - **Hooks:** useEventDrag, useRouterLinks, useWebFont
-- **Helpers without a page of their own:** Hierarchy Trail, ICS
+- **Helpers without a page of their own:** Gantt Scale, Hierarchy Trail, ICS, Parse ANSI, Theme Derive, Theme Export
 
 </details>
 
@@ -368,11 +368,9 @@ For 0.3.0, but for a few that are planned for later. Most of them come to GitHub
 Counted on 26 December 2026.
 
 <details>
-<summary>Begun, and not finished: 3</summary>
+<summary>Begun, and not finished: 1</summary>
 
 - **Rich Text Editor** (forms and inputs): Formatted text with headings, lists and links, for comments, articles and mails.
-- **Gantt Scale** (helpers without a page of their own): The arithmetic of a plan: days to places, links, spans and what moves with what.
-- **Parse ANSI** (helpers without a page of their own): Reads the colour codes in a program's output and gives pieces of text with a look.
 
 </details>
 
@@ -582,7 +580,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 - [x] **Help inside an app:** a search for every page and command, a list of the keyboard shortcuts, a help panel, and a corner that shows what is still running.
 - [x] **Movement:** more icons that move, signs that something is loading, and a button that stops everything moving on a page.
 
-**By name:** 405 finished, 2 being made, 17 to come, 436 fonts and pairings finished. [The page on 0.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 820 React components.
+**By name:** 409 finished, 15 to come, 436 fonts and pairings finished. [The page on 0.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 820 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -594,7 +592,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 | Sections and pages for apps | 37 | 0 | 7 |
 | Sections and pages for shops and bookings | 16 | 0 | 4 |
 | Whole templates | 6 | 0 | 4 |
-| For developers | 5 | 2 | 2 |
+| For developers | 9 | 0 | 0 |
 | Fonts | 436 | 0 | 0 |
 
 Still to come in 0.3.0:
@@ -618,13 +616,6 @@ Still to come in 0.3.0:
 <summary>Whole templates: 4</summary>
 
 Accounts and Billing, Agency, Magazine, Online Shop
-
-</details>
-
-<details>
-<summary>For developers: 2</summary>
-
-- **Helpers without a page of their own:** Theme derive, Theme export
 
 </details>
 

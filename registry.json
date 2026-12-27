@@ -24693,6 +24693,18 @@
       ]
     },
     {
+      "name": "gantt-scale",
+      "type": "registry:lib",
+      "title": "Gantt Scale",
+      "description": "The arithmetic of a plan: days to places, links, spans and what moves with what.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/gantt-scale.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "geo-projection",
       "type": "registry:lib",
       "title": "Geo Projection",
@@ -25816,6 +25828,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/panel-sizes.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "parse-ansi",
+      "type": "registry:lib",
+      "title": "Parse ANSI",
+      "description": "Reads the colour codes in a program's output and gives pieces of text with their look.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/parse-ansi.ts",
           "type": "registry:lib"
         }
       ]
@@ -27388,6 +27412,30 @@
       "files": [
         {
           "path": "packages/ui/src/lib/texture-tiles.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "theme-derive",
+      "type": "registry:lib",
+      "title": "Theme Derive",
+      "description": "Makes a whole checked theme from three colours, a corner and a temperament.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/theme-derive.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "theme-export",
+      "type": "registry:lib",
+      "title": "Theme Export",
+      "description": "Writes and reads a theme as our CSS, shadcn variables or a token file.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/theme-export.ts",
           "type": "registry:lib"
         }
       ]

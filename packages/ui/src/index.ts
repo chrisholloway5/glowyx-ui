@@ -8906,6 +8906,21 @@ export {
   formatTokens,
 } from "./lib/format-usage.js";
 export {
+  type GanttChange,
+  type GanttDaysOff,
+  type GanttLink,
+  type GanttPlan,
+  type GanttScale,
+  type GanttScaleOptions,
+  type GanttShiftOptions,
+  type GanttSpan,
+  type GanttTaskData,
+  type GanttTick,
+  ganttScale,
+  planSpans,
+  shiftDependents,
+} from "./lib/gantt-scale.js";
+export {
   type GeoArea,
   type GeoCenter,
   type GeoCoordinates,
@@ -9075,6 +9090,18 @@ export {
   type PaginationRangeOptions,
   paginationRange,
 } from "./lib/pagination-range.js";
+export {
+  type AnsiColor,
+  type AnsiColorName,
+  type AnsiLook,
+  type AnsiSpan,
+  type AnsiState,
+  type AnsiStyle,
+  ansiClasses,
+  ansiStyle,
+  type ParsedAnsi,
+  parseAnsi,
+} from "./lib/parse-ansi.js";
 export { type PartialJson, type PartialJsonValue, parsePartialJson } from "./lib/partial-json.js";
 export {
   estimatePassword,
@@ -9364,6 +9391,22 @@ export {
   unmask,
 } from "./lib/text-mask.js";
 export { type TextRect, textRects } from "./lib/text-rects.js";
+export {
+  type DerivedTheme,
+  deriveTheme,
+  type ThemeMoves,
+  type ThemeSeed,
+  type ThemeValues,
+} from "./lib/theme-derive.js";
+export {
+  type ParsedTheme,
+  parseTheme,
+  type ThemeCssOptions,
+  themeToCss,
+  themeToHex,
+  themeToShadcn,
+  themeToTokens,
+} from "./lib/theme-export.js";
 export {
   settingsFromCookie,
   type ThemeMode,
