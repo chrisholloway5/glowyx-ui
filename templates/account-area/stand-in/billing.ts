@@ -16,6 +16,7 @@ import type { Database, KeptBill, Payment, Place } from "./database";
 import { served } from "./one-by-one";
 import {
   amountOf,
+  dayInWords,
   dayOf,
   goingOn,
   isSameChoice,
@@ -51,10 +52,6 @@ export function may({ belonging, place }: Present, right: Right, data: Database)
 const sumIn = (pence: number) =>
   new Intl.NumberFormat(site.locale, { style: "currency", currency: site.currency }).format(
     pence / 100,
-  );
-const dayIn = (day: string) =>
-  new Intl.DateTimeFormat(site.locale, { dateStyle: "long", timeZone: "UTC" }).format(
-    Date.parse(day),
   );
 
 const isFree = (plan: KeptPlan) => priceOf(plan) === 0;
@@ -118,8 +115,8 @@ export function tellOfMissing(data: Database, place: Place): void {
   const facts = {
     place: place.name,
     sum: sumIn(missing.amount),
-    day: dayIn(missing.until),
-    ...(missing.nextTry && { next: dayIn(missing.nextTry) }),
+    day: dayInWords(missing.until),
+    ...(missing.nextTry && { next: dayInWords(missing.nextTry) }),
   };
   for (const { person, role } of place.members) {
     const payer = rightsOf(role).includes("bills") && personIn(data, person);
@@ -241,7 +238,7 @@ function carryOut(
   if (lines.length > 0) writeBill(place, lines);
   const { coming } = sum.after;
   const plan = planOf(coming?.plan ?? sum.after.plan)?.name ?? "";
-  const day = coming ? dayIn(coming.date) : dayIn(dayOf(Date.now()));
+  const day = coming ? dayInWords(coming.date) : dayInWords(dayOf(Date.now()));
   const name = personIn(data, by)?.profile.name ?? "";
   const facts = { by: name, place: place.name, plan, sum: sumIn(sum.dueNow), day };
   for (const { person, role } of place.members) {

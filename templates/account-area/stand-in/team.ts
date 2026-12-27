@@ -29,6 +29,7 @@ import {
 import type { Belonging, Database, Invited, Place } from "./database";
 import { served } from "./one-by-one";
 import { isFull, isLastOwner, newPlace } from "./places";
+import { dayInWords, dayOf } from "./plan-sum";
 import { post } from "./post";
 import { DAY } from "./sample";
 import { markOf } from "./secrets";
@@ -131,16 +132,13 @@ function giveOwnPlace(data: Database, person: string, name: string): void {
   data.places.push(newPlace(numberFor(data, "p"), `${name}’s place`, person));
 }
 
-const dayIn = (at: number) =>
-  new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(at);
-
 function sendInvitation(data: Database, place: Place, invited: Invited, note = ""): void {
   invited.until = Date.now() + INVITATION;
   const facts = {
     by: personIn(data, invited.by)?.profile.name ?? "",
     place: place.name,
     role: roleOf(invited.role)?.name ?? "",
-    day: dayIn(invited.until),
+    day: dayInWords(dayOf(invited.until)),
     ...(note && { note }),
   };
   post(data, { kind: "invitation", to: invited.email, errand: invited.id, facts });

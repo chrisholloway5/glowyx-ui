@@ -50,6 +50,12 @@ const calendar = new Intl.DateTimeFormat("en-CA", { timeZone: site.timeZone, dat
 /** The day at a moment, on the clock of the site: "2026-06-18". */
 export const dayOf = (at: number) => calendar.format(at);
 
+/** The same day in words, as it stands in mails. */
+export const dayInWords = (day: string) =>
+  new Intl.DateTimeFormat(site.locale, { dateStyle: "long", timeZone: "UTC" }).format(
+    Date.parse(day),
+  );
+
 const daysBetween = (from: string, to: string) =>
   Math.round((Date.parse(to) - Date.parse(from)) / DAY);
 

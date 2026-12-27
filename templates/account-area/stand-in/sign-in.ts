@@ -29,6 +29,7 @@ import {
 import type { Database, Errand, Person, Place, Visit } from "./database";
 import { served } from "./one-by-one";
 import { isFull, newPlace } from "./places";
+import { dayOf } from "./plan-sum";
 import { post } from "./post";
 import { DAY, MINUTE } from "./sample";
 import { appStepOf, codeOf, markOf, recoveryCodesOf, secretOf } from "./secrets";
@@ -253,7 +254,7 @@ export async function inviteOf(data: Database, caller: Caller, id: string) {
     faces: place.members
       .slice(0, 4)
       .map(({ person }) => ({ name: personIn(data, person)?.profile.name ?? "" })),
-    lastDay: new Date(invited.until).toISOString().slice(0, 10),
+    lastDay: dayOf(invited.until),
   };
 }
 

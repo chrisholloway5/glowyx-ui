@@ -601,6 +601,19 @@ export function serverTests(): void {
     expect((await again.refused("leavePlace")).message).toContain("only owner");
   });
 
+  test("the last day of an invitation is one on the clock of the site", async () => {
+    // Half past midnight in London, and still the day before by the clock of most servers.
+    setClock("2027-06-20T23:30:00Z");
+    const odile = await as("owner+proven");
+    const email = "tilda@people.example";
+    await odile.get("invite", { addresses: [email], role: "holder", note: "" });
+    const { secret, facts } = await odile.mailTo(email, "invitation");
+    expect(facts?.day).toBe("28 June 2027");
+    expect(
+      await new Visitor("203.0.113.84").get("openLink", { kind: "invite", secret }),
+    ).toMatchObject({ lastDay: "2027-06-28" });
+  });
+
   test("an invitation to their own place takes nothing from its only owner", async () => {
     const odile = await as("owner+proven");
     const address = `yard@${at}`;
