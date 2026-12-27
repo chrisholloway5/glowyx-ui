@@ -261,6 +261,10 @@ const startTag = ({ tag, attributes = {} }: RichTextElement) =>
     .map(([name, value]) => ` ${name}="${quoted(value)}"`)
     .join("")}>`;
 
+/** Nothing stands in these, so they have no end. */
+const endTag = (tag: string) =>
+  /^(?:area|br|col|embed|hr|img|input|source|track|wbr)$/i.test(tag) ? "" : `</${tag}>`;
+
 /** The text in a block. Neighbours share the tags that both stand in. */
 function $inline(parent: ElementNode, additions: Additions): string {
   let html = "";
@@ -283,7 +287,7 @@ function $inline(parent: ElementNode, additions: Additions): string {
         visit(node.getChildren(), [...around, startTag(own)]);
       } else if (own) {
         stand([...around, ...($isTextNode(node) ? marksOf(node) : [])]);
-        html += `${startTag(own)}${escaped(own.text ?? "")}</${own.tag}>`;
+        html += `${startTag(own)}${escaped(own.text ?? "")}${endTag(own.tag)}`;
         tail = own.text?.slice(-1) || "\ufffc";
       } else if ($isLineBreakNode(node)) {
         breaks += "<br>";
@@ -341,7 +345,7 @@ function $block(node: LexicalNode, additions: Additions): string {
   const own = $own(node, additions);
   if (own) {
     const inner = own.text === undefined && $isElementNode(node) ? $inline(node, additions) : "";
-    return `${startTag(own)}${inner || escaped(own.text ?? "")}</${own.tag}>`;
+    return `${startTag(own)}${inner || escaped(own.text ?? "")}${endTag(own.tag)}`;
   }
   if (node instanceof DividerNode) return "<hr>";
   if (node instanceof PictureNode) {
@@ -364,7 +368,10 @@ function $block(node: LexicalNode, additions: Additions): string {
 /** Whether there is nothing in it that anybody would miss. */
 const $isEmptyText = (additions: Additions) =>
   $getRoot().getTextContent().trim() === "" &&
-  !additions.some(({ node }) => $nodesOfType(node).length > 0) &&
+  !additions.some(({ node }) =>
+    // One that stood around letters, as a comment does, is nothing without them.
+    $nodesOfType(node).some((each) => !($isElementNode(each) && each.isInline() && each.isEmpty())),
+  ) &&
   !$getRoot()
     .getChildren()
     .some((node) => $isDecoratorNode(node) && !$isOnItsWay(node));

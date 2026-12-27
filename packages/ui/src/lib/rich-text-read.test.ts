@@ -105,6 +105,8 @@ describe("a picture", () => {
       "data:text/html,<script>alert(1)</script>",
       "data:image/svg+xml,<svg onload='alert(1)'/>",
       "vbscript:x",
+      "da\nta:image/svg+xml,<svg/>",
+      "&#1;data:image/svg+xml,<svg/>",
     ]) {
       expect(image(src), src).toBe("");
     }
@@ -144,8 +146,6 @@ describe("Lexical's JSON", () => {
     expect(through(json(letters("one "), link, block), { json: true })).toBe(
       "<p>one two</p><p>three</p>",
     );
-      "da\nta:image/svg+xml,<svg/>",
-      "&#1;data:image/svg+xml,<svg/>",
   });
 
   it("can't bring class names along as the language of code", () => {

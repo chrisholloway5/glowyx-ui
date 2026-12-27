@@ -116,10 +116,9 @@ const isWordMarker = (element: Element) =>
   /mso-list:\s*ignore/i.test(element.getAttribute("style") ?? "");
 
 /** What a browser doesn't show, or what a program put there for itself. */
-const isLeftOut = (element: Element) =>
+const isHidden = (element: Element) =>
   // Those of a drawing or a formula, which may be named as those of a text are.
   !(element instanceof HTMLElement) ||
-  unread.has(element.localName) ||
   element.hidden ||
   element.style.display === "none" ||
   isWordMarker(element) ||
@@ -211,7 +210,7 @@ function $blocksIn(
 
   const readElement = (element: HTMLElement, outer: Run) => {
     const tag = element.localName;
-    if (isLeftOut(element)) return;
+    if (isHidden(element)) return;
     const run = runOf(element, outer, allowed);
     for (const { $read } of additions) {
       const made = $read(element);
@@ -223,14 +222,20 @@ function $blocksIn(
         else tail = made.getTextContent().slice(-1) || "\ufffc";
         return;
       }
-      if ($isElementNode(made)) {
-        for (const each of inside(element, run, $createParagraphNode)) {
-          if ($isElementNode(each)) made.append(...each.getChildren());
-        }
-      }
-      add([made]);
+      // It holds lines. A list in it has none of its own then, and a picture comes after it.
+      const lines = new Set(
+        [...allowed].filter((each) => !/^(?:h2|h3|bullets|numbers|quote|codeblock)$/.test(each)),
+      );
+      const others = $isElementNode(made)
+        ? $joinLines(
+            made,
+            $blocksIn(element, run, $createParagraphNode, lines, pictures, additions),
+          )
+        : [];
+      add([made, ...others]);
       return;
     }
+    if (unread.has(tag)) return;
     if (tag === "br") {
       inLine(run).append($createLineBreakNode());
       tail = "\n";
@@ -267,7 +272,9 @@ function $blocksIn(
     }
     if (tag === "pre" && allowed.has("codeblock")) {
       for (const br of element.querySelectorAll("br")) br.replaceWith("\n");
-      for (const each of element.querySelectorAll("*")) if (isLeftOut(each)) each.remove();
+      for (const each of element.querySelectorAll("*")) {
+        if (isHidden(each) || unread.has(each.localName)) each.remove();
+      }
       const named = element.querySelector("code[class*=language-]") ?? element;
       const code = $createCodeNode(/(?:^|\s)language-([\w+#.-]+)/.exec(named.className)?.[1]);
       const text = (element.textContent ?? "").replace(/\r\n?/g, "\n").replace(/\n$/, "");
