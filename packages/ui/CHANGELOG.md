@@ -2,7 +2,7 @@
 
 ## 1.0.1
 
-**The licence has changed.** From this version on, Glowyx UI is free for non-commercial use only, under the [PolyForm Noncommercial License 1.0.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/LICENSE). Any commercial use, also inside a company or for a client, needs [a paid licence](https://glowyx-ui.com/docs/pricing/). Versions up to 0.3.0 came out under the MIT licence and keep it. That is why this version is called 1.0.1: a project with `^0.3.0` stays where it is until you choose to update.
+**The licence has changed.** From this version on, Glowyx UI is free for non-commercial use only, under the [PolyForm Noncommercial License 1.0.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/LICENSE). Any commercial use, also inside a company or for a client, needs [a paid licence](https://glowyx-ui.com/docs/pricing/). That is why this version is called 1.0.1: a project with `^0.3.0` stays where it is until you choose to update.
 
 Glowyx UI is a React component library. 1.0.1 is for the apps of companies, where many people work on the same records and not everybody may do everything. It brings rights, approvals and logs, a data grid, a rich text editor, charts for watching systems, 68 more hooks, 36 colour themes, and the two whole templates that 0.3.0 lacked. There are 733 components, charts, effects and animated icons now, 64 more than in 0.3.0. Nothing was taken out or renamed.
 
@@ -1633,7 +1633,7 @@ Every name and path of 0.1.0 is still there, and React and the browsers are the 
 
 ## 0.1.0
 
-Glowyx UI is a free React component library under the MIT licence. This first release has 46 components, from buttons, form controls and dialogs to charts and animated effects.
+Glowyx UI is a React component library. This first release has 46 components, from buttons, form controls and dialogs to charts and animated effects.
 
 ```bash
 npm install glowyx-ui
