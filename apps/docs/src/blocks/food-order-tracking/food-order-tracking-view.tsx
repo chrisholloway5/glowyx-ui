@@ -329,9 +329,8 @@ export function FoodTrackingView({
           <Callout tone="warning" toneLabel={null}>
             <CalloutTitle>{labels.lateTitle}</CalloutTitle>
             <CalloutContent>
-              {late.reason}{" "}
               <span suppressHydrationWarning>
-                {labels.lateWas(timeText(steadyTime(null, Date.parse(late.was))))}
+                {late.reason} {labels.lateWas(timeText(steadyTime(null, Date.parse(late.was))))}
               </span>
             </CalloutContent>
           </Callout>
