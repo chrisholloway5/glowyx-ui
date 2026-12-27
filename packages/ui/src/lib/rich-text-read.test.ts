@@ -30,6 +30,25 @@ describe("what a word processor copies", () => {
     );
   });
 
+  it("puts points of one level beside each other, also where levels are left out", () => {
+    const list = (...items: [number, string][]) =>
+      through(items.map(([level, words]) => item(level, "·", words)).join(""));
+    expect(list([3, "a"], [3, "b"], [3, "c"])).toBe("<ul><li>a</li><li>b</li><li>c</li></ul>");
+    expect(list([1, "a"], [3, "b"], [3, "c"], [2, "d"], [3, "e"], [1, "f"])).toBe(
+      "<ul><li>a<ul><li>b</li><li>c</li><li>d<ul><li>e</li></ul></li></ul></li><li>f</li></ul>",
+    );
+    expect(list([2, "a"], [1, "b"])).toBe("<ul><li>a</li><li>b</li></ul>");
+    // There is none below the first.
+    expect(list([0, "a"])).toBe("<ul><li>a</li></ul>");
+  });
+
+  it("keeps a picture in a point, and the words around it apart", () => {
+    const image = '<img src="https://example.com/a.png" alt="A">';
+    expect(through(item(1, "·", `a${image}b`) + item(1, "·", "c"))).toBe(
+      `<ul><li>a<br>b</li></ul>${image}<ul><li>c</li></ul>`,
+    );
+  });
+
   it("leaves out what the program says about itself", () => {
     expect(through("<xml><w:Author>Ines</w:Author></xml><p>Dig<o:p></o:p></p>")).toBe("<p>Dig</p>");
   });

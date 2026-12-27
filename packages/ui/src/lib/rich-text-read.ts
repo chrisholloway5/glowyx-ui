@@ -43,7 +43,6 @@ import {
   headingFor,
   linkAddress,
   linkExtras,
-  PictureNode,
   pictureAddress,
 } from "./rich-text-format.js";
 
@@ -111,7 +110,7 @@ function wordItem(element: HTMLElement): { type: "bullet" | "number"; level: num
   if (!found) return null;
   const marker = [...element.querySelectorAll("span")].find(isWordMarker);
   const numbered = /^\s*\(?[\p{L}\d]+[.)]/u.test(marker?.textContent ?? "");
-  return { type: numbered ? "number" : "bullet", level: Number(found[1] ?? 1) };
+  return { type: numbered ? "number" : "bullet", level: Number(found[1]) || 1 };
 }
 const isWordMarker = (element: Element) =>
   /mso-list:\s*ignore/i.test(element.getAttribute("style") ?? "");
@@ -128,6 +127,15 @@ const isLeftOut = (element: Element) =>
 
 const $breakBetween = (into: ElementNode, from: ElementNode) =>
   into.append($createLineBreakNode(), ...from.getChildren());
+
+/** Makes lines of one block of several, and gives back what isn't a line. */
+const $joinLines = (into: ElementNode, made: readonly LexicalNode[]) =>
+  made.filter((each) => {
+    if (!$isElementNode(each)) return true;
+    if (into.isEmpty()) into.append(...each.getChildren());
+    else $breakBetween(into, each);
+    return false;
+  });
 
 /**
  * The blocks in `parent`. Loose text goes into blocks from `$new`: paragraphs, or what stands around
@@ -147,7 +155,7 @@ function $blocksIn(
   /** The last letter in it. */
   let tail = "";
   /** The lists of a word processor that are open, from the outside in. */
-  let wordLists: ListNode[] = [];
+  let wordLists: { list: ListNode; level: number }[] = [];
   const inside = (element: Node, run: Run, $make: () => ElementNode) =>
     $blocksIn(element, run, $make, allowed, pictures, additions);
 
@@ -276,24 +284,26 @@ function $blocksIn(
     const word = tag === "p" ? wordItem(element) : null;
     if (word && allowed.has(word.type === "bullet" ? "bullets" : "numbers")) {
       close();
+      const { type, level } = word;
       const item = $createListItemNode();
-      for (const made of inside(element, run, $createListItemNode)) {
-        if ($isElementNode(made)) item.append(...made.getChildren());
-      }
+      const others = $joinLines(item, inside(element, run, $createListItemNode));
       // Another block has come in between.
-      if (out.at(-1) !== wordLists[0]) wordLists = [];
-      wordLists.length = Math.min(wordLists.length, word.level);
-      if (wordLists.length === word.level && wordLists.at(-1)?.getListType() !== word.type) {
-        wordLists.pop();
-      }
-      if (wordLists.length < word.level) {
-        const list = $createListNode(word.type);
+      if (out.at(-1) !== wordLists[0]?.list) wordLists = [];
+      while ((wordLists.at(-2)?.level ?? 0) >= level) wordLists.pop();
+      // Levels may be left out: the third below the first is one step in, and a second then stands beside it.
+      let last = wordLists.at(-1);
+      if (last && last.level > level) last.level = level;
+      if (last?.level === level && last.list.getListType() !== type) last = void wordLists.pop();
+      if (last?.level !== level) {
+        const list = $createListNode(type);
         const around = wordLists.at(-1);
-        if (around) around.append($createListItemNode().append(list));
+        if (around) around.list.append($createListItemNode().append(list));
         else out.push(list);
-        wordLists.push(list);
+        last = { list, level };
+        wordLists.push(last);
       }
-      wordLists.at(-1)?.append(item);
+      last.list.append(item);
+      if (others.length > 0) add(others);
       return;
     }
     const cell = tag === "td" || tag === "th";
@@ -353,7 +363,7 @@ function $fillList(
         }
         item = $isListItemNode(each) ? each : $createListItemNode().append(...each.getChildren());
         list.append(item);
-      } else if (each instanceof PictureNode) pictures.push(each);
+      } else if (!(each instanceof DividerNode)) pictures.push(each);
     }
     if (made.length === 0 && !added.has(child)) list.append($createListItemNode());
   }
