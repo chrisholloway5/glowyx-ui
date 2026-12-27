@@ -29,6 +29,7 @@ import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { fieldClasses } from "../../lib/field-styles.js";
 import { acceptsFile } from "../../lib/file-rules.js";
 import { isApple } from "../../lib/hotkey.js";
+import { letterOf } from "../../lib/key-letter.js";
 import { observeSize } from "../../lib/observe-size.js";
 import type { ChatStatus } from "../../lib/run-status.js";
 import { isSubmitKey, type SubmitOn } from "../../lib/submit-key.js";
@@ -729,8 +730,8 @@ export const PromptInputTextarea = forwardRef<HTMLTextAreaElement, PromptInputTe
             // The box is empty by now, and would fill with lines.
             event.preventDefault();
           } else if (
-            event.key.toLowerCase() === "z" &&
             (event.ctrlKey || event.metaKey) &&
+            letterOf(event) === "z" &&
             !event.shiftKey &&
             !event.altKey &&
             !event.defaultPrevented &&
