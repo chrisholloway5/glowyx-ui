@@ -433,7 +433,8 @@ const later: readonly { title: string; files: RegExp; most: number; together?: t
     most: 100 * kB,
     together: true,
   },
-  { title: "Search: sentences", files: /^search\/texts\.json$/, most: 60 * kB },
+  // About 32 bytes for each piece and page: the one sentence that says what it is.
+  { title: "Search: sentences", files: /^search\/texts\.json$/, most: 70 * kB },
   // About 120 bytes for each piece.
   { title: "Search: props and headings", files: /^search\/parts\.json$/, most: 105 * kB },
   // Ten thousand icons have 90 kB of names and 235 kB of tags, which come after the names.
