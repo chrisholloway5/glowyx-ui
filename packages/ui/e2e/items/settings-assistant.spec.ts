@@ -70,7 +70,9 @@ test("in large text on a phone every choice is in view, and what it remembers ca
   const calendar = page.getByRole("radiogroup", { name: "Your calendar" });
   await expect(calendar.getByRole("radio")).toHaveCount(3);
   expect(await calendar.evaluate((group) => group.scrollWidth - group.clientWidth)).toBe(0);
-  const text = page.getByText("You want lengths in metres, never in feet.");
-  // Beside its button it had room for three letters.
-  expect(await text.evaluate((element) => element.clientWidth)).toBeGreaterThan(250);
+  // Beside its button the text had a fifth of the row, three letters on each line.
+  const share = await page
+    .getByText("You want lengths in metres, never in feet.")
+    .evaluate((text) => text.clientWidth / (text.closest("li")?.clientWidth ?? 0));
+  expect(share).toBeGreaterThan(0.6);
 });
