@@ -8,13 +8,17 @@ import { NavGroups, type NavLists } from "./nav-groups";
 export function Sidebar(lists: NavLists) {
   const pathname = usePathname();
   const navRef = useRef<HTMLElement>(null);
+  const isFirst = useRef(true);
 
   // Brings the current page's link into view. scrollIntoView could move the page as well.
   // biome-ignore lint/correctness/useExhaustiveDependencies: the current link changes with the path
   useEffect(() => {
     const nav = navRef.current;
     const link = nav?.querySelector("[aria-current]");
-    if (!nav || !link) return;
+    // Who scrolled the list before the script was there is about to press something in it.
+    const isTaken = isFirst.current && nav !== null && nav.scrollTop > 0;
+    isFirst.current = false;
+    if (!nav || !link || isTaken) return;
     const box = nav.getBoundingClientRect();
     const { top, bottom } = link.getBoundingClientRect();
     if (top < box.top || bottom > box.bottom)
