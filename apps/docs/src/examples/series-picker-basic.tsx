@@ -27,6 +27,7 @@ export default function SeriesPickerBasic() {
     <div className="flex w-full flex-col items-start gap-3">
       <SeriesPicker series={cities} value={chosen} onValueChange={setChosen} />
       <LineChart
+        className="w-full max-w-xl"
         data={rows}
         index="month"
         series={cities

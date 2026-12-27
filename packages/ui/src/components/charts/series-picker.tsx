@@ -240,7 +240,7 @@ function Panel({
         data-slot="series-picker-option"
         data-active={item === active || undefined}
         className={cn(
-          "flex min-h-8 min-w-0 cursor-default items-center gap-2 rounded-sm border border-transparent px-2 py-1 data-active:bg-accent data-active:text-accent-foreground forced-colors:data-active:border-[Highlight]",
+          "flex min-h-8 min-w-0 cursor-default items-center gap-2 rounded-sm px-2 py-1 data-active:bg-accent data-active:text-accent-foreground forced-colors:data-active:outline-2 forced-colors:data-active:outline-[Highlight] forced-colors:data-active:-outline-offset-2",
           off && "text-muted-foreground",
         )}
         onPointerMove={(event) => {
@@ -261,7 +261,7 @@ function Panel({
           aria-hidden="true"
           className="flex size-4 shrink-0 items-center justify-center rounded-xs border border-input"
         >
-          {rank >= 0 ? <Check className="size-3" /> : null}
+          {rank >= 0 ? <Check data-slot="series-picker-tick" className="size-3" /> : null}
         </span>
         <span data-slot="series-picker-text" className="min-w-0 flex-1 wrap-anywhere">
           <bdi data-slot="series-picker-label">{item.label}</bdi>
