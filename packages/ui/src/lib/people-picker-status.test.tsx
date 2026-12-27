@@ -62,6 +62,7 @@ describe("PickerStatus", () => {
       ["", "Loading"],
     ],
     ["an error", { status: "error", count: 0 }, ["Could not load", undefined]],
+    ["an error below the rows", { status: "error", hasMore: true }, ["Could not load", undefined]],
   ])("says %s", (_, props, expected) => {
     render(status(props));
     expect(texts()).toEqual(expected);
@@ -70,6 +71,9 @@ describe("PickerStatus", () => {
       expected[1] === undefined ? 0 : 1,
     );
     expect(screen.queryByRole("button") !== null).toBe(props.status === "error");
+    expect(document.querySelector("[data-slot=picker-error-icon]") !== null).toBe(
+      props.status === "error",
+    );
   });
 
   it("turns a wheel for a further page and in an empty list, and not over old rows", () => {
@@ -80,7 +84,7 @@ describe("PickerStatus", () => {
     expect(wheel()).not.toBeNull();
     rerender(status({ status: "loading", isOutdated: true, count: 2 }));
     expect(wheel()).toBeNull();
-    rerender(status({}));
+    rerender(status({ count: 0 }));
     expect(wheel()).toBeNull();
   });
 
@@ -130,7 +134,7 @@ describe("PickerRowText and PickerAddText", () => {
       </>,
     );
     expect(screen.getByText("Closed")).toBeInTheDocument();
-    expect(screen.getByText("Failed")).toBeInTheDocument();
+    expect(screen.getByText("Failed")).toHaveAttribute("data-slot", "picker-add-error");
     expect(document.querySelector("[data-slot=spinner]")).not.toBeNull();
   });
 });
@@ -152,6 +156,10 @@ describe("useLastAnswer", () => {
     rerender({ items: second, query: "abc", isOutdated: false });
     rerender({ items: second, query: "x", isOutdated: true });
     expect(result.current).toEqual({ items: second, query: "abc" });
+    // A further page of the same query.
+    rerender({ items: first, query: "abc", isOutdated: false });
+    rerender({ items: first, query: "x", isOutdated: true });
+    expect(result.current).toEqual({ items: first, query: "abc" });
   });
 });
 
@@ -198,5 +206,12 @@ describe("useFurtherPages", () => {
     const off = setUp({ count: 0, isOn: false });
     expect(off.loadMore).not.toHaveBeenCalled();
     expect(setUp({ options: 0 }).watched).toEqual([]);
+    vi.stubGlobal("IntersectionObserver", undefined);
+    const list = document.createElement("div");
+    list.innerHTML = "<i role=option></i>";
+    const loadMore = vi.fn();
+    const items: unknown[] = [];
+    renderHook(() => useFurtherPages({ list, isOn: true, items, count: 1, loadMore }));
+    expect(loadMore).not.toHaveBeenCalled();
   });
 });
