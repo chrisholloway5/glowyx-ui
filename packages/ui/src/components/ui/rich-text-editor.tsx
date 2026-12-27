@@ -1223,7 +1223,7 @@ export const RichTextContent = forwardRef<HTMLElement, RichTextContentProps>(
         sizes[size],
         contentClasses,
         !ready && "hidden",
-        disabled && "cursor-not-allowed",
+        disabled && "cursor-(--glowyx-cursor-disabled,not-allowed)",
       ),
       { ...props, style: { ...box, ...style } },
       ref as ForwardedRef<HTMLElement>,
