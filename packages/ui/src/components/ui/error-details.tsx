@@ -2,12 +2,15 @@
 
 import { cn } from "cn";
 import { CheckIcon, ChevronRightIcon, CircleAlertIcon } from "lucide-react";
-import { type ForwardedRef, forwardRef, useEffect, useId } from "react";
+import { type ForwardedRef, forwardRef, useEffect, useId, useRef } from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useAsyncAction } from "../../hooks/use-async-action.js";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
 import { useDateSettings } from "../../hooks/use-date-settings.js";
+import { useFocusHandover } from "../../hooks/use-focus-handover.js";
+import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { errorReport, reportWords, textOf } from "../../lib/error-report.js";
 import { Button } from "./button.js";
 import {
   Collapsible,
@@ -50,8 +53,8 @@ export interface ErrorDetailsLabels {
 }
 
 const words: ErrorDetailsLabels = {
+  ...reportWords,
   title: "Technical details",
-  code: "Error number",
   copy: "Copy for support",
   copied: "Copied",
   notCopied: "Not copied",
@@ -59,152 +62,7 @@ const words: ErrorDetailsLabels = {
   sent: "Sent",
   sentNumber: (number) => `Sent, number ${number}`,
   notSent: "Not sent. Try again, or copy it instead.",
-  time: "Time",
-  message: "Message",
-  trace: "Trace",
-  cause: "Caused by",
-  unreadable: "An error that can't be written as text.",
 };
-
-/** A text of a trace this long has said all it has to say. It also keeps the searches short. */
-const LONGEST = 20_000;
-/** How far the chain of causes is followed. */
-const CAUSES = 5;
-const HIDDEN = "[hidden]";
-
-/** What isn't for others: mail addresses, tokens, passwords and long numbers. */
-const secrets: readonly [RegExp, string][] = [
-  [
-    /(?<![\p{L}\p{N}._%+-])[\p{L}\p{N}._%+-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)*\.\p{L}{2,}/gu,
-    HIDDEN,
-  ],
-  [/\b(bearer|basic)\s+[\w.~+/=-]{8,}/gi, `$1 ${HIDDEN}`],
-  // A JSON Web Token.
-  [/\beyJ[\w-]+\.[\w-]+\.[\w-]*/g, HIDDEN],
-  [
-    /((?:access_|refresh_|id_)?token|api[_-]?key|client_secret|secret|password|passwd|pwd|authorization|session(?:_?id)?|signature|sig|code|key)(=)[^&\s"'<>)#]+/gi,
-    `$1$2${HIDDEN}`,
-  ],
-  [
-    /("(?:[a-z_]*token|api_?key|secret|client_secret|password|authorization)"\s*:\s*")(?:\\.|[^"\\])*"/gi,
-    `$1${HIDDEN}"`,
-  ],
-  [/\b(?:[spr]k_(?:live|test)_|gh[pousr]_|github_pat_|xox[abpr]-)[\w-]{8,}/g, HIDDEN],
-  // Anything long that is made of letters and digits.
-  [/(?<![\w-])(?=[A-Za-z_-]*\d)(?=[\d_-]*[A-Za-z])[\w-]{32,}/g, HIDDEN],
-  // Card, account and phone numbers: eight digits or more, but no date.
-  [/(?<![\d-])(?!\d{4}-\d\d-\d\d(?!\d))\+?\d(?:[ -]?\d){7,}/g, HIDDEN],
-];
-
-/** Covers mail addresses, tokens, passwords and long numbers. What `hide` does by default. */
-export function hideSecrets(text: string): string {
-  let clean = text;
-  for (const [pattern, by] of secrets) clean = clean.replace(pattern, by);
-  return clean;
-}
-
-export interface ErrorReportOptions {
-  /** What was thrown, which needn't be an Error. */
-  error?: unknown | undefined;
-  /** The number to name. */
-  code?: string | undefined;
-  /** When it happened. */
-  at?: string | number | Date | undefined;
-  /** More that helps, such as the page and the version. */
-  facts?: readonly { label: string; value: string }[] | undefined;
-  /** Leaves out what is private, from all but the number and the time. Default `hideSecrets`. */
-  hide?: ((text: string) => string) | undefined;
-  /** The language of the time. */
-  locale?: Intl.LocalesArgument | undefined;
-  /** The zone of the time, such as "UTC". Default: the reader's. */
-  timeZone?: string | undefined;
-  /** The words of the report. */
-  labels?: Partial<ErrorDetailsLabels> | undefined;
-}
-
-/** Whatever was thrown may fail when it is read, so each look is on its own. */
-function read(value: unknown, key: string): unknown {
-  try {
-    return (value as Record<string, unknown>)[key];
-  } catch {
-    return undefined;
-  }
-}
-
-function textOf(value: unknown, unreadable: string): string {
-  try {
-    if (value !== null && typeof value === "object") {
-      const message = read(value, "message");
-      if (typeof message === "string") return message;
-      return JSON.stringify(value) ?? unreadable;
-    }
-    return String(value);
-  } catch {
-    return unreadable;
-  }
-}
-
-/** One error in lines: its name and message, and its trace. */
-function describe(
-  value: unknown,
-  labels: ErrorDetailsLabels,
-  head: string,
-  hide: (text: string) => string,
-): string[] {
-  const object = value !== null && typeof value === "object";
-  const name = object ? read(value, "name") : undefined;
-  const stack = object ? read(value, "stack") : undefined;
-  const text = textOf(value, labels.unreadable).slice(0, LONGEST);
-  const message = typeof name === "string" && name ? `${name}: ${text}` : text;
-  const lines = [`${head}: ${hide(message)}`];
-  if (typeof stack === "string" && stack) {
-    // Some browsers begin the trace with the message, and it is there already.
-    const rest = stack.startsWith(message) ? stack.slice(message.length).replace(/^\n/, "") : stack;
-    if (rest) lines.push(`${labels.trace}:`, hide(rest.slice(0, LONGEST)));
-  }
-  return lines;
-}
-
-const clocks = new Map<string, Intl.DateTimeFormat>();
-
-function timeOf(at: string | number | Date, locale?: Intl.LocalesArgument, timeZone?: string) {
-  const date = new Date(at);
-  if (Number.isNaN(date.getTime())) return String(at);
-  const key = `${String(locale)} ${timeZone}`;
-  let clock = clocks.get(key);
-  if (!clock) {
-    clock = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "long", timeZone });
-    clocks.set(key, clock);
-  }
-  return clock.format(date);
-}
-
-/** The report as plain text, to copy or to send. It needs no React. */
-export function errorReport({
-  error,
-  code,
-  at,
-  facts = [],
-  hide = hideSecrets,
-  locale,
-  timeZone,
-  labels: own,
-}: ErrorReportOptions): string {
-  const labels = { ...words, ...own };
-  const lines: string[] = [];
-  if (code) lines.push(`${labels.code}: ${code}`);
-  if (at !== undefined) lines.push(`${labels.time}: ${timeOf(at, locale, timeZone)}`);
-  for (const fact of facts) lines.push(`${fact.label}: ${hide(fact.value)}`);
-  const seen = new Set<unknown>();
-  let next: unknown = error;
-  for (let depth = 0; next !== undefined && depth <= CAUSES; depth += 1) {
-    if (seen.has(next)) break;
-    seen.add(next);
-    lines.push(...describe(next, labels, depth ? labels.cause : labels.message, hide));
-    next = next !== null && typeof next === "object" ? read(next, "cause") : undefined;
-  }
-  return lines.join("\n");
-}
 
 /** Base UI's details: the event, and `cancel()`, which leaves everything as it was. */
 type CollapsibleOpenChangeDetails = Parameters<NonNullable<CollapsibleProps["onOpenChange"]>>[1];
@@ -289,8 +147,8 @@ export const ErrorDetails = forwardRef<HTMLElement, ErrorDetailsProps>(function 
   });
   const { announce, region } = useAnnounce({ delay: 100 });
   const sent = data === true;
-  // Another fault is another report, which hasn't been sent yet.
-  const fault = `${code} ${textOf(error, "")}`;
+  // Another fault is another report, which hasn't been sent yet. The same words at another time are one.
+  const fault = `${code} ${at} ${textOf(error, "")}`;
   // biome-ignore lint/correctness/useExhaustiveDependencies: another fault is what forgets the sending
   useEffect(() => {
     cancel();
@@ -299,6 +157,13 @@ export const ErrorDetails = forwardRef<HTMLElement, ErrorDetailsProps>(function 
 
   const sentWords = code ? labels.sentNumber(code) : labels.sent;
   const failed = failure !== null;
+
+  const root = useRef<HTMLElement>(null);
+  const rootRef = useMergedRefs(ref as ForwardedRef<HTMLElement>, root);
+  // Whoever takes the sending away may do it while its button has the focus.
+  useFocusHandover(root, onSend, () =>
+    root.current?.querySelector<HTMLElement>("[data-slot=copy-button]"),
+  );
 
   async function send() {
     const result = await run(report());
@@ -387,7 +252,8 @@ export const ErrorDetails = forwardRef<HTMLElement, ErrorDetailsProps>(function 
               </Button>
             )}
           </div>
-          {(sent || failed) && (
+          {/* Without a number the button has said it. */}
+          {((sent && code) || failed) && (
             <p
               data-slot="error-details-result"
               data-state={sent ? "sent" : "failed"}
@@ -416,7 +282,7 @@ export const ErrorDetails = forwardRef<HTMLElement, ErrorDetailsProps>(function 
         </>
       ),
     },
-    ref as ForwardedRef<HTMLElement>,
+    rootRef,
     { "data-size": size },
   );
 });

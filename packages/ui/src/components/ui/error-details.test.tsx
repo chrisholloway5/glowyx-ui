@@ -5,7 +5,8 @@ import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
-import { ErrorDetails, errorReport, hideSecrets } from "./error-details.js";
+import { errorReport, hideSecrets } from "../../lib/error-report.js";
+import { ErrorDetails } from "./error-details.js";
 
 const report = () => document.querySelector("[data-slot=error-details-report]")?.textContent ?? "";
 
@@ -57,6 +58,76 @@ describe("ErrorDetails", () => {
     const plain =
       "2026-12-27 lodash@4.17.21 at run (https://example.com/node_modules/@acme/pay/index.js:12:345)";
     expect(hideSecrets(plain)).toBe(plain);
+  });
+
+  it.each([
+    ["a line of settings", "password: hunter2pass", "hunter2pass"],
+    ["quotes with spaces", 'password="correct horse battery"', "horse"],
+    ["an object as JavaScript writes it", "{ user: 'ana', password: 'hunter 2' }", "hunter"],
+    ["JSON in a text of JSON", String.raw`{"body":"{\"password\":\"hunter2\"}"}`, "hunter2"],
+    ["a quote in a password", String.raw`{"password":"a\"hunter2","page":2}`, "hunter2"],
+    ["a number", '{"password":123456,"page":2}', "123456"],
+    ["a list of headers", "x-api-key: k99value\naccept: */*", "k99value"],
+    ["headers as JSON", '{"X-Api-Key":"k99value","Accept":"*"}', "k99value"],
+    ["a cookie", "Cookie: sid=k99value; theme=dark", "k99value"],
+    ["a scheme of its own", "Authorization: Digest username=ana, response=k99value", "k99value"],
+    ["the address of a database", "postgres://app:hunter2@localhost:5432/shop", "hunter2"],
+    ["the address of a page", "https://ana:hunter2@db.example.com/a", "hunter2"],
+    ["a cloud key", "denied for AKIAIOSFODNN7EXAMPLE", "AKIA"],
+    ["an address in an address", "GET /find?user=ana.silva%40example.com&page=2", "silva"],
+    ["a phone number with brackets", "call +1 (555) 123-4567 now", "4567"],
+    ["a text that is cut", `{"password":"${"hunter2 ".repeat(9)}`, "hunter2"],
+    [
+      "a private key",
+      "-----BEGIN RSA PRIVATE KEY-----\nMIIB+Og/Bxk99\n-----END RSA PRIVATE KEY-----",
+      "k99",
+    ],
+  ])("covers the secret in %s", (_, text, secret) => {
+    expect(hideSecrets(text)).not.toContain(secret);
+  });
+
+  it.each([
+    "Error code: ENOENT, no such file",
+    "Unexpected key: total in cart.js:4:2",
+    "The password is too short",
+    "at tokenize (https://example.com/token/index.js:12:345)",
+    "10:30:05 in 1.204 ms, 3 of 12 (part 4)",
+    "monkey=7&page=2",
+    "Basic validation failed for error_code=42",
+    "if (token === undefined) return token => 1",
+  ])("leaves readable: %s", (text) => {
+    expect(hideSecrets(text)).toBe(text);
+  });
+
+  it.each([
+    ["one word", "a".repeat(200_000)],
+    ["words with a line between", "a-".repeat(100_000)],
+    ["names without a value", "token".repeat(40_000)],
+    ["spaces after a name", `token${" ".repeat(200_000)}`],
+    ["quotes that don't end", `password="`.repeat(20_000)],
+    ["lines before quotes", `password=${"\\\\".repeat(100_000)}`],
+    ["slashes", "/".repeat(200_000)],
+    ["addresses that don't end", "//a:".repeat(50_000)],
+    ["percent signs", "%40".repeat(70_000)],
+    ["keys that don't end", "-----BEGIN PRIVATE KEY-----".repeat(8000)],
+    ["brackets", "(1) ".repeat(50_000)],
+    ["tokens in a row", "eyJ-".repeat(50_000)],
+  ])("goes through %s in a moment", (_, text) => {
+    const started = performance.now();
+    hideSecrets(text);
+    expect(performance.now() - started).toBeLessThan(1000);
+  });
+
+  it("cuts a very long fact, and takes one that is no text", () => {
+    const facts = [
+      { label: "Page", value: "a ".repeat(100_000) },
+      { label: "Count", value: 3 as unknown as string },
+      { label: "Password", value: "hunter2" },
+    ];
+    const text = errorReport({ facts });
+    expect(text.length).toBeLessThan(30_000);
+    expect(text).toContain("Count: 3");
+    expect(text).not.toContain("hunter2");
   });
 
   it("goes through a very long text in a moment", () => {
@@ -189,6 +260,36 @@ describe("ErrorDetails", () => {
     await screen.findByRole("button", { name: "Sent" });
     rerender(<ErrorDetails code="9C11" onSend={onSend} />);
     await screen.findByRole("button", { name: "Send the report" });
+  });
+
+  it("forgets it also for the same words at another time", async () => {
+    const user = userEvent.setup();
+    const view = (at: string) => (
+      <ErrorDetails error="offline" at={at} locale="en-US" onSend={() => {}} />
+    );
+    const { rerender } = render(view("2026-12-27T10:00:00Z"));
+    await user.click(screen.getByRole("button", { name: "Send the report" }));
+    await screen.findByRole("button", { name: "Sent" });
+    // The same fault, drawn again.
+    rerender(view("2026-12-27T10:00:00Z"));
+    expect(screen.getByRole("button", { name: "Sent" })).toBeInTheDocument();
+    rerender(view("2026-12-27T10:05:00Z"));
+    await screen.findByRole("button", { name: "Send the report" });
+  });
+
+  it("says Sent once when there is no number", async () => {
+    const user = userEvent.setup();
+    render(<ErrorDetails error="offline" onSend={() => {}} />);
+    await user.click(screen.getByRole("button", { name: "Send the report" }));
+    await screen.findByRole("button", { name: "Sent" });
+    expect(document.querySelector("[data-slot=error-details-result]")).toBeNull();
+  });
+
+  it("keeps the focus when the button to send is taken away", () => {
+    const { rerender } = render(<ErrorDetails error="offline" onSend={() => {}} />);
+    act(() => screen.getByRole("button", { name: "Send the report" }).focus());
+    rerender(<ErrorDetails error="offline" />);
+    expect(screen.getByRole("button", { name: "Copy for support" })).toHaveFocus();
   });
 
   it("offers only the number without an error", () => {

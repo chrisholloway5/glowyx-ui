@@ -76,13 +76,13 @@ export default {
     {
       id: "what-is-covered",
       title: "What is covered, and what isn't",
-      text: 'Mail addresses, bearer and basic tokens, JSON Web Tokens, values such as `?token=` and `"password":`, long opaque strings and numbers of eight digits or more become [hidden]. Names, folder names and words of your own aren\'t known to it: pass `hide`, and call `hideSecrets` in it to keep the rest.',
+      text: 'Mail addresses, passwords and tokens with their name before them, as in `?token=`, `password:` and `"password":`, cookies, private keys, JSON Web Tokens, the password in an address, long opaque strings and numbers of eight digits or more become [hidden]. Names, folder names and words of your own aren\'t known to it: pass `hide`, and call `hideSecrets` in it to keep the rest. Read a report of your own app once before you rely on it.',
       code: '<ErrorDetails\n  error={error}\n  hide={(text) => hideSecrets(text).replaceAll(user.name, "[name]")}\n/>',
     },
     {
       id: "no-catching",
       title: "It catches nothing",
-      text: "Take the error from an error boundary, a failed request or your framework's error page. The report is made when it is shown, copied or sent, and nothing is sent by itself.",
+      text: "Take the error from an error boundary, a failed request or your framework's error page. The report is made when it is shown, copied or sent, and nothing is sent by itself. `errorReport` writes the same text on a server, for your log.",
     },
   ],
   props: [
