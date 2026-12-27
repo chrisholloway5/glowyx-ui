@@ -177,6 +177,27 @@ describe("in a form", () => {
     await vi.waitFor(() => expect(chosen()).toEqual(["2026-12-24"]));
   });
 
+  it("keeps the menus for month and year out of its Field", async () => {
+    const onFormSubmit = vi.fn();
+    const { container } = render(
+      <Form onFormSubmit={onFormSubmit}>
+        <Field name="born">
+          <FieldLabel>Date of birth</FieldLabel>
+          <Calendar caption="menus" min="1920-01-01" max="2026-12-24" defaultValue="1990-06-04" />
+        </Field>
+        <button type="submit">Save</button>
+      </Form>,
+    );
+    const ids = [...container.querySelectorAll("[id]")].map(({ id }) => id);
+    expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
+    expect(screen.getByRole("combobox", { name: "Choose a month" })).toHaveTextContent("June");
+    expect(screen.getByRole("combobox", { name: "Choose a year" })).toHaveTextContent("1990");
+    await userEvent.click(screen.getByText("Date of birth"));
+    expect(screen.queryByRole("option")).toBeNull();
+    await userEvent.click(day("Save"));
+    expect(onFormSubmit.mock.lastCall?.[0]).toEqual({ born: "1990-06-04" });
+  });
+
   it("sends each of several days", async () => {
     render(
       <Sent>

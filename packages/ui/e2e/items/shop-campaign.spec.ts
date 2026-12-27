@@ -7,7 +7,15 @@ test.use({ contextOptions: { reducedMotion: "reduce" } });
 
 const region = (page: Page) => page.getByRole("region", { name: /^Three glazes/ });
 const boxOf = async (locator: Locator) => {
-  const box = await locator.boundingBox();
+  await expect(locator).toBeVisible();
+  // The drawing of the picture comes later and takes the place of its stand-in, maybe just now.
+  const found: { x: number; y: number; width: number; height: number }[] = [];
+  await expect(async () => {
+    const box = await locator.boundingBox();
+    if (!box) throw new Error("It isn't there.");
+    found.push(box);
+  }).toPass();
+  const [box] = found;
   if (!box) throw new Error("It isn't there.");
   return { ...box, right: box.x + box.width, bottom: box.y + box.height };
 };

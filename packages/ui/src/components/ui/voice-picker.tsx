@@ -898,47 +898,50 @@ export const VoicePickerItem = forwardRef<HTMLDivElement, VoicePickerItemProps>(
         )}
         {...props}
       >
-        <BaseRadio.Root
-          value={voice.id}
-          disabled={disabled}
-          aria-labelledby={`${id}-name`}
-          aria-describedby={describedBy.filter(Boolean).join(" ") || undefined}
-          data-slot="voice-picker-choice"
-          className={cn(
-            "min-w-0 cursor-(--glowyx-cursor-action,pointer) outline-none data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-readonly:cursor-default",
-            popup
-              ? [
-                  "flex flex-1 flex-wrap items-center gap-x-2 gap-y-0.5 self-stretch py-1.5 pe-2",
-                  !plays && "ps-1.5",
-                ]
-              : // The whole card chooses.
-                "flex w-full flex-1 flex-col gap-2.5 before:absolute before:inset-0 before:rounded-[inherit]",
-          )}
-          onClick={(event) => {
-            // With a pointer the choice is made. The arrow keys choose on their way, and click too.
-            if (popup && !off && !readOnly && event.detail > 0) close();
-          }}
-          onKeyDown={(event) => {
-            if (event.key !== "Enter" || !popup || off || readOnly) return;
-            choose(voice.id);
-            close();
-          }}
-        >
-          {text}
-          {popup ? (
-            language
-          ) : (
-            <span data-slot="voice-picker-tags" className="flex flex-wrap gap-1.5 empty:hidden">
-              {language}
-              {tags.map((tag) => (
-                <Badge key={tag} variant="secondary" className="font-normal">
-                  {tag}
-                </Badge>
-              ))}
-            </span>
-          )}
-          {tick}
-        </BaseRadio.Root>
+        {/* All voices stand in one Field, and each would take its id. */}
+        <BaseField.Item render={contentsOnly}>
+          <BaseRadio.Root
+            value={voice.id}
+            disabled={disabled}
+            aria-labelledby={`${id}-name`}
+            aria-describedby={describedBy.filter(Boolean).join(" ") || undefined}
+            data-slot="voice-picker-choice"
+            className={cn(
+              "min-w-0 cursor-(--glowyx-cursor-action,pointer) outline-none data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-readonly:cursor-default",
+              popup
+                ? [
+                    "flex flex-1 flex-wrap items-center gap-x-2 gap-y-0.5 self-stretch py-1.5 pe-2",
+                    !plays && "ps-1.5",
+                  ]
+                : // The whole card chooses.
+                  "flex w-full flex-1 flex-col gap-2.5 before:absolute before:inset-0 before:rounded-[inherit]",
+            )}
+            onClick={(event) => {
+              // With a pointer the choice is made. The arrow keys choose on their way, and click too.
+              if (popup && !off && !readOnly && event.detail > 0) close();
+            }}
+            onKeyDown={(event) => {
+              if (event.key !== "Enter" || !popup || off || readOnly) return;
+              choose(voice.id);
+              close();
+            }}
+          >
+            {text}
+            {popup ? (
+              language
+            ) : (
+              <span data-slot="voice-picker-tags" className="flex flex-wrap gap-1.5 empty:hidden">
+                {language}
+                {tags.map((tag) => (
+                  <Badge key={tag} variant="secondary" className="font-normal">
+                    {tag}
+                  </Badge>
+                ))}
+              </span>
+            )}
+            {tick}
+          </BaseRadio.Root>
+        </BaseField.Item>
         {/* After the choice, so that Tab goes from the chosen voice to its own sample. */}
         {plays && <PlayButton voice={voice} className={cn("order-first", !popup && "-ms-1")} />}
       </div>

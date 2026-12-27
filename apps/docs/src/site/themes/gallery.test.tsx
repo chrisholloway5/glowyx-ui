@@ -80,7 +80,8 @@ describe("ThemeGallery", () => {
   });
 
   it("finds a preset and a style by what one of its classes is called", async () => {
-    render(<ThemeGallery {...themeCards(items, readTheme)} />);
+    // Without the colour themes: some of them are purple too.
+    render(<ThemeGallery {...themeCards(items, readTheme)} themes={cards.themes} />);
     const field = screen.getByRole("searchbox");
     for (const [word, title] of [
       ["purple", "Brand colour presets"],

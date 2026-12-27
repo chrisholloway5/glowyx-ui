@@ -3,6 +3,7 @@ import { itemHref } from "../src/content/kinds";
 import { addressIn } from "../src/content/live-address";
 import { isOut, liveHref, zipHref } from "../src/content/templates";
 import { items } from "../src/lists/items";
+import { withBasePath } from "../src/site/base-path";
 import { axeProblems } from "./axe-problems";
 
 const templates = items.filter((item) => item.kind === "template");
@@ -54,8 +55,10 @@ for (const item of templates) {
       inside(page)
         .locator("html")
         .evaluate((html) => html.clientWidth);
-    // Magazine's front page has its h1 in the masthead, above main.
-    await expect(inside(page).locator("h1")).toBeVisible();
+    // Magazine's front page has its h1 in the masthead, above main. Online Shop's till has a second
+    // one in its code, for those without JavaScript: what counts is the one that is seen.
+    const heading = inside(page).locator("h1").filter({ visible: true });
+    await expect(heading).toHaveCount(1);
     await expect.poll(width).toBe(1280);
     for (const [name, wide] of [
       ["Tablet", 768],
@@ -70,16 +73,17 @@ for (const item of templates) {
     for (const { path, query, title } of item.pages) {
       await choice.getByRole("button", { name: title, exact: true }).click();
       const live = addressIn(liveHref(item), { path });
+      // Playwright knows it also of a frame that the page itself can't look into.
+      const shown = await box(page).elementHandle();
       await expect
-        .poll(() =>
-          box(page).evaluate((frame: HTMLIFrameElement) => frame.contentWindow?.location.pathname),
-        )
+        .poll(async () => new URL((await shown?.contentFrame())?.url() ?? "about:blank").pathname)
         .toBe(live);
-      await expect(inside(page).locator("h1")).toBeVisible();
+      await expect(heading).toHaveCount(1);
       // What opens in full is what one looks at.
-      await expect(page.getByRole("link", { name: "Open the site" })).toHaveAttribute(
+      const open = page.getByRole("link", { name: "Open the site" });
+      await expect(open).toHaveAttribute(
         "href",
-        addressIn(liveHref(item), { path, query }),
+        withBasePath(addressIn(liveHref(item), { path, query })),
       );
     }
     expect(wrong).toEqual([]);
@@ -130,7 +134,7 @@ test("Back leaves the page of a template, whatever was looked at in it", async (
   await choice.getByRole("button", { name: other.title, exact: true }).click();
   await expect(page.getByRole("link", { name: "Open the site" })).toHaveAttribute(
     "href",
-    otherLive,
+    withBasePath(otherLive),
   );
   await page.goBack();
   await expect(page).toHaveURL(/\/docs\/templates\/$/);

@@ -3,6 +3,7 @@ import type { Library } from "../items/library.ts";
 import {
   byVersion,
   groupTitle,
+  LATER,
   type Names,
   type Piece,
   readIcons,
@@ -18,6 +19,8 @@ export const PAGES = "docs/roadmap";
 export const ICON_PAGE = `${PAGES}/icons.md`;
 export const pageOf = (version: string) => `${PAGES}/${version}.md`;
 
+const REQUEST =
+  "https://github.com/chrisholloway5/glowyx-ui/issues/new?template=component_request.yml";
 const FIRST_LINE = "<!-- Written by `npm run sync` from scripts/roadmap. Don't edit it. -->";
 const number = (value: number) => value.toLocaleString("en-US");
 /** With a small first letter, for the middle of a line. */
@@ -171,37 +174,35 @@ export interface GroupGoal {
   title: string;
   released: number;
   ready: number;
-  /** With its name in the plan, begun or not. */
-  named: number;
-  goal: number;
+  /** With a version in the plan, begun or not. */
+  planned: number;
+  /** With a name, and without a version. */
+  ideas: number;
 }
 
-/** The React components by group: what there is, what has a name, and what the goal still wants a name for. */
+/** The React components by group: what there is, what the versions to come bring, and what is only an idea. */
 export function groupsTable(rows: readonly GroupGoal[], next: string): string {
   const all = rows.reduce(
     (sum, row) => ({
       title: "**Together**",
       released: sum.released + row.released,
       ready: sum.ready + row.ready,
-      named: sum.named + row.named,
-      goal: sum.goal + row.goal,
+      planned: sum.planned + row.planned,
+      ideas: sum.ideas + row.ideas,
     }),
-    { title: "", released: 0, ready: 0, named: 0, goal: 0 },
+    { title: "", released: 0, ready: 0, planned: 0, ideas: 0 },
   );
   return [
-    `| Group | Released | Finished for ${next} | Planned by name | Still without a name | Goal | Finished in all |`,
-    "|:---|---:|---:|---:|---:|---:|:---|",
-    ...[...rows, all].map((row) => {
-      const { title, released, ready, named, goal } = row;
-      const done = released + ready;
+    `| Group | Released | Finished for ${next} | Planned for a version | Together | Ideas without a version |`,
+    "|:---|---:|---:|---:|---:|---:|",
+    ...[...rows, all].map(({ title, released, ready, planned, ideas }) => {
       const cells = [
         title,
         number(released),
         ready > 0 ? `+${number(ready)}` : "0",
-        number(named),
-        number(Math.max(0, goal - done - named)),
-        number(goal),
-        `${Math.floor((done / goal) * 100)}\u00a0% \`${bar({ ...row, ready: done, made: done, version: "" })}\``,
+        planned > 0 ? `+${number(planned)}` : "0",
+        `**${number(released + ready + planned)}**`,
+        number(ideas),
       ];
       return `| ${cells.join(" | ")} |`;
     }),
@@ -373,28 +374,40 @@ export function versionPage(
     if (state === "planned") return "";
     return state === "built" || state === "begun" ? "made" : "there";
   };
-  const templates = Object.entries(plan.templates)
-    .filter(([planned]) => planned === version)
-    .flatMap(([, all]) => Object.entries(all));
+  // By the version that the piece comes in, which is an earlier one when it is made early.
+  const here = new Set(own.map(({ id }) => id));
+  const templates = Object.values(plan.templates)
+    .flatMap((all) => Object.entries(all))
+    .filter(([id]) => here.has(id));
   const variables = Object.entries(plan.variables)
     .filter(([planned]) => planned === version)
     .map(([, wanted]) => variablesText(library, wanted));
   const back = "[Back to the roadmap](../../ROADMAP.md)";
+  const isIdeas = version === LATER;
+  const [title, lead] = isIdeas
+    ? [
+        "# Ideas without a version",
+        `${number(own.length)} pieces that have a name, and that nobody has promised. One gets a version when enough people have a use for it: [ask for it](${REQUEST}), or 👍 the request if there is one. The others stay ideas. ${back}`,
+      ]
+    : isOut
+      ? [`# What came with ${version}`, `Every piece that was new in it. ${back}`]
+      : [
+          `# What comes in ${version}`,
+          `Every piece by name: ${standing(own)}. A tick means that it is finished and checked. The others may still change, get another name or move to another version. ${back}`,
+        ];
   return `${[
     FIRST_LINE,
-    isOut ? `# What came with ${version}` : `# What comes in ${version}`,
-    isOut
-      ? `Every piece that was new in it. ${back}`
-      : `Every piece by name: ${standing(own)}. A tick means that it is finished and checked. The others may still change, get another name or move to another version. ${back}`,
-    ...(isOut ? [] : [table(own)]),
+    title,
+    lead,
+    ...(isOut || isIdeas ? [] : [table(own)]),
     ...onShelves(own).flatMap(({ shelf, groups }) => [
       `## ${shelf}`,
       ...(shelf === groupTitle("templates") && !isOut
         ? templates.map(([id, one]) => templateText(one, states.get(id), stateOf))
         : groups.map((one) =>
             folded(
-              `${groupTitle(one.group)}: ${isOut ? one.own.length : standing(one.own)}`,
-              entries(one.own),
+              `${groupTitle(one.group)}: ${isOut || isIdeas ? one.own.length : standing(one.own)}`,
+              isIdeas ? entries(one.own).replaceAll("- [ ] ", "- ") : entries(one.own),
             ),
           )),
     ]),

@@ -139,3 +139,25 @@ test.describe("with a finger", () => {
     expect(await page.evaluate(() => scrollY)).toBe(0);
   });
 });
+
+test("a press on its border is a press on it", { tag: "@engines" }, async ({ page }) => {
+  await open(page);
+  const knob = page.getByTestId("knob");
+  await knob.scrollIntoViewIfNeeded();
+  const { x, y } = (await knob.boundingBox()) as { x: number; y: number };
+  // Each side of the border, and what is inside.
+  let drags = 0;
+  for (const [left, top] of [
+    [12, 12],
+    [3, 12],
+    [21, 12],
+    [12, 21],
+  ] as const) {
+    await page.mouse.move(x + left, y + top);
+    await page.mouse.down();
+    await page.mouse.move(x + left + 40, y + top, { steps: 4 });
+    await page.mouse.up();
+    drags += 1;
+    await expect(knob).toHaveText(String(drags));
+  }
+});

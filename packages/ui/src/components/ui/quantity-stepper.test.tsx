@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { createRef, StrictMode } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
@@ -394,6 +394,53 @@ it("hydrates without a mismatch", async () => {
     hydrateRoot(container, page);
   });
   expect(consoleError).not.toHaveBeenCalled();
+});
+
+describe("a number that was typed before React woke the page", () => {
+  async function wake(typed: string, props: QuantityStepperProps, isThere: boolean) {
+    const onValueChange = vi.fn();
+    const page = (
+      <StrictMode>
+        <QuantityStepper locale="en-US" onValueChange={onValueChange} {...props} />
+      </StrictMode>
+    );
+    const root = document.createElement("div");
+    root.innerHTML = renderToString(page);
+    document.body.append(root);
+    onTestFinished(() => root.remove());
+    if (isThere) input().focus();
+    input().value = typed;
+    await act(async () => void hydrateRoot(root, page));
+    return () => onValueChange.mock.calls.map(([value]) => value);
+  }
+
+  it("stays while somebody is at it, and counts once it is finished", async () => {
+    const values = await wake("13", { defaultValue: 1, max: 20 }, true);
+    expect(input()).toHaveValue("13");
+    expect(values()).toEqual([]);
+    await userEvent.tab();
+    expect(input()).toHaveValue("13");
+    expect(values()).toEqual([13]);
+  });
+
+  it("counts at once when they have left the field", async () => {
+    const values = await wake("13", { defaultValue: 1, max: 20 }, false);
+    expect(input()).toHaveValue("13");
+    expect(values()).toEqual([13]);
+  });
+
+  it("comes down to max, and says so", async () => {
+    const values = await wake("30", { defaultValue: 1, max: 20 }, false);
+    expect(input()).toHaveValue("20");
+    expect(notice()).toBe("Only 20 available");
+    expect(values()).toEqual([20]);
+  });
+
+  it("is forgotten when it can't be read", async () => {
+    const values = await wake("some", { defaultValue: 2 }, false);
+    expect(input()).toHaveValue("2");
+    expect(values()).toEqual([]);
+  });
 });
 
 it("has no accessibility violations", async () => {

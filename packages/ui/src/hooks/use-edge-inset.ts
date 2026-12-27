@@ -1,6 +1,13 @@
 "use client";
 
-import { type RefCallback, type RefObject, useEffect, useLayoutEffect, useState } from "react";
+import {
+  type RefCallback,
+  type RefObject,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { coverEdge } from "../lib/cover-edge.js";
 import type { Edge } from "../lib/edge-inset.js";
 import { isEditable } from "../lib/hotkey.js";
@@ -99,14 +106,57 @@ function turnOn(root: HTMLElement, edge: Edge, side: Side) {
   else write(root, edge, side);
 }
 
-/** Whether a bar is where it sticks. The end of the box around it may have pushed it out of view. */
+/** Whether a bar is where it sticks, or on its way there. The box around it may keep it out of view. */
 function isInPlace(root: HTMLElement, edge: Edge, element: HTMLElement): boolean {
   const bar = element.getBoundingClientRect();
   const view = root === document.documentElement ? undefined : root.getBoundingClientRect();
   const stop = px(getComputedStyle(element)[edge]);
-  return edge === "top"
-    ? bar.top >= (view?.top ?? 0) + stop - 1
-    : bar.bottom <= (view?.bottom ?? window.innerHeight) - stop + 1;
+  const top = (view?.top ?? 0) + (edge === "top" ? stop : 0);
+  const bottom = (view?.bottom ?? window.innerHeight) - (edge === "bottom" ? stop : 0);
+  return bar.top >= top - 1 && bar.bottom <= bottom + 1;
+}
+
+/** At once, which also ends a smooth way there. */
+function putBack(root: HTMLElement, top: number) {
+  // jsdom lacks it.
+  root.scrollTo?.({ top, behavior: "instant" });
+}
+
+/**
+ * Chrome moves the page for what gets the focus before it tells of it. So this says where the page was before:
+ * at the key, when Tab leads into the bar, and else as something lets go of the focus for it.
+ */
+function watchFocus(
+  root: HTMLElement,
+  element: HTMLElement,
+  tell: (place: number, event: FocusEvent) => void,
+  isWanted = () => true,
+): () => void {
+  let place: number | undefined;
+  function note() {
+    if (!isWanted()) return;
+    place = root.scrollTop;
+    requestAnimationFrame(() => {
+      place = undefined;
+    });
+  }
+  function press({ key }: KeyboardEvent) {
+    if (key === "Tab") note();
+  }
+  function leave({ relatedTarget }: FocusEvent) {
+    if (element.contains(relatedTarget as Node | null)) note();
+  }
+  function enter(event: FocusEvent) {
+    if (place !== undefined) tell(place, event);
+  }
+  document.addEventListener("keydown", press, true);
+  document.addEventListener("focusout", leave, true);
+  element.addEventListener("focusin", enter);
+  return () => {
+    document.removeEventListener("keydown", press, true);
+    document.removeEventListener("focusout", leave, true);
+    element.removeEventListener("focusin", enter);
+  };
 }
 
 /**
@@ -138,31 +188,25 @@ function keepStill(root: HTMLElement, edge: Edge, side: Side, element: HTMLEleme
       frame = requestAnimationFrame(end);
     });
   }
-  // Chrome moves the page for the cursor before it tells that a field has the focus: where was it at the key?
-  let place: number | undefined;
-  function leave({ key }: KeyboardEvent) {
-    if (key !== "Tab" || !isInPlace(root, edge, element)) return;
-    place = root.scrollTop;
-    requestAnimationFrame(() => {
-      place = undefined;
-    });
-  }
-  function enter(event: Event) {
-    if (place !== undefined && isEditable(event.target)) {
-      // At once, which also ends a smooth way there. jsdom lacks it.
-      root.scrollTo?.({ top: place, behavior: "instant" });
-    }
-    type(event);
-  }
-  document.addEventListener("keydown", leave, true);
-  element.addEventListener("focusin", enter);
+  const unwatch = watchFocus(
+    root,
+    element,
+    (place, event) => {
+      if (!isEditable(event.target)) return;
+      // On a smooth page it has only begun to move. Else a way that the app itself has begun goes on.
+      const isSmooth = getComputedStyle(root).scrollBehavior === "smooth";
+      if (isSmooth || root.scrollTop !== place) putBack(root, place);
+    },
+    () => isInPlace(root, edge, element),
+  );
+  element.addEventListener("focusin", type);
   // A key moves the cursor, too. What is pasted, dictated or comes from an input method has no key.
   element.addEventListener("keydown", type, true);
   element.addEventListener("beforeinput", type, true);
   element.addEventListener("focusout", end);
   return () => {
-    document.removeEventListener("keydown", leave, true);
-    element.removeEventListener("focusin", enter);
+    unwatch();
+    element.removeEventListener("focusin", type);
     element.removeEventListener("keydown", type, true);
     element.removeEventListener("beforeinput", type, true);
     element.removeEventListener("focusout", end);
@@ -204,6 +248,22 @@ function addBar(root: HTMLElement, edge: Edge, element: HTMLElement, order: numb
 }
 
 /**
+ * The browser goes after what gets the focus, to where the bar was waiting, or still is on its way. So the bar is
+ * there at once, and the page back where it was.
+ */
+function stay(root: HTMLElement, element: HTMLElement, top: number) {
+  const own = element.style.transition;
+  element.style.transition = "none";
+  let frames = 2;
+  function hold() {
+    putBack(root, top);
+    if (frames-- > 0) requestAnimationFrame(hold);
+    else element.style.transition = own;
+  }
+  hold();
+}
+
+/**
  * For a bar that is fixed to the top or the bottom of the screen: put the ref it returns on the bar,
  * and `bottom: var(--glowyx-inset-before, 0px)` in its styles. Bars at one edge then stand on each
  * other, `--glowyx-inset-bottom` on the page says how much room they take together, and what gets
@@ -216,12 +276,23 @@ export function useEdgeInset(
   const { active = true, order = 0, container } = options;
   // In state, so that a bar that comes later, or is replaced, is noticed.
   const [element, setElement] = useState<HTMLElement | null>(null);
+  const place = useRef<number>(undefined);
 
   // Before the first paint, or the bars would be seen to jump.
   useBrowserLayoutEffect(() => {
-    if (!element || !active) return;
+    if (!element) return;
     const page = document.documentElement;
     const root = container?.current ?? page;
+    if (!active) {
+      return watchFocus(root, element, (at) => {
+        // Only a bar that comes back for the focus reads it. One that scrolls with the page is left where it is.
+        place.current = at;
+        requestAnimationFrame(() => {
+          place.current = undefined;
+        });
+      });
+    }
+    if (place.current !== undefined) stay(root, element, place.current);
     const remove = addBar(root, edge, element, order);
     // Toasts are beside such a box, so they hear of its bars from the page.
     const uncover = edge === "bottom" && root !== page ? coverEdge(element) : undefined;

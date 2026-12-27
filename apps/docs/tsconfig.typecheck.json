@@ -4,7 +4,8 @@
   "compilerOptions": {
     "paths": {
       "@/*": ["./src/*"],
-      "glowyx-ui": ["../../packages/ui/src/index.ts"]
+      "glowyx-ui": ["../../packages/ui/src/index.ts"],
+      "glowyx-ui/*": ["../../packages/ui/src/components/ui/*.tsx"]
     }
   },
   "include": ["src", "e2e"]

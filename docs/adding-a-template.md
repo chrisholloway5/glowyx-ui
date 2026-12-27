@@ -1,5 +1,7 @@
 # Adding a whole template
 
+**This repository takes no new templates.** With 1.1.0, nine of the ten move to Pro, which every licence for commercial use includes. Software Product stays free for non-commercial use. This page says how the templates here are made.
+
 A **template** is a finished site to start from: its own look, its pages, its words, made of the library's sections and pieces. It is a project in `templates/<id>/`, and people get it with one command, as a download, or section by section. A part of a page is a [section](adding-a-piece.md), and that is what most templates still need first.
 
 ## In short

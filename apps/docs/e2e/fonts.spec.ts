@@ -1,6 +1,7 @@
 import { createRequire } from "node:module";
 import { expect, type Page, test } from "@playwright/test";
 import type { run } from "axe-core";
+import { withBasePath } from "../src/site/base-path";
 
 const axe = createRequire(import.meta.url).resolve("axe-core/axe.min.js");
 
@@ -34,7 +35,7 @@ const isLoaded = (page: Page, family: string, text: string) =>
 const sideways = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
-test("the gallery sets each line in its font as it comes near, from this site alone", async ({
+test("the gallery sets each line in its font as it comes near, from no host but ours", async ({
   page,
 }) => {
   const { files, hosts } = watchFonts(page);
@@ -46,7 +47,9 @@ test("the gallery sets each line in its font as it comes near, from this site al
   await page.evaluate(() => document.fonts.ready.then(() => {}));
   const bytes = [...files.values()].reduce((sum, size) => sum + size, 0);
   expect(bytes).toBeLessThan(400 * 1024);
-  expect([...hosts]).toEqual([new URL(page.url()).host]);
+  // The fonts may stand at an address of their own.
+  const ours = [page.url(), new URL(withBasePath("/fonts/"), page.url()).href];
+  expect([...hosts].sort()).toEqual([...new Set(ours.map((url) => new URL(url).host))].sort());
 
   expect(await isLoaded(page, "Noto Sans Thai Variable", "ม")).toBe(false);
   await line(page, "Noto Sans Thai").scrollIntoViewIfNeeded();

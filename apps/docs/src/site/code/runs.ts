@@ -33,6 +33,10 @@ export const pack = (runs: Runs): PackedRuns => [
   textOf(runs),
 ];
 
+/** Whether the inks are those of this text: together they are as long. */
+export const isWhole = ([inks, text]: PackedRuns): boolean =>
+  (inks.match(/\d+/g) ?? []).reduce((sum, length) => sum + Number(length), 0) === text.length;
+
 export function unpack([inks, text]: PackedRuns): Runs {
   let at = 0;
   return [...inks.matchAll(/([fkscpm])(\d+)/g)].map(([, ink, length]) => {

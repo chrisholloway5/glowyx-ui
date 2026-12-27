@@ -91,6 +91,7 @@ describe("slowSelectors", () => {
       "[data-slot=y]+.x>:where(.a)[data-slot=z]",
     ],
     ["sibling", `.x${ours}+[data-slot=y]`, `[data-slot=y]+.x${ours}`],
+    ["between", ":where(.x>:not(:last-child))", ".x>:where(:not(:last-child))"],
     [
       "sibling",
       ".x:is(:first-child,[data-slot=y]+*)",
@@ -103,6 +104,7 @@ describe("slowSelectors", () => {
 
   it("leaves the brackets that Tailwind writes for *: and group-*:", () => {
     expect(shapesOf(":is(.\\*\\:p-0>*)")).toEqual([]);
+    expect(shapesOf(":is(.\\*\\:last\\:p-0>*):last-child")).toEqual([]);
     expect(
       shapesOf(":is(:where(.group):hover .group-hover\\:\\[\\&\\>svg\\]\\:hidden)>svg"),
     ).toEqual([]);
@@ -118,6 +120,8 @@ describe("slowSelectors", () => {
 /** Rules that can't be written another way without another markup. */
 const left: Partial<Record<string, Shape>> = {
   "components/ui/sidenote.tsx": "counted",
+  // For the divide-x that an app without Tailwind gives a part of ours. styles.css has it written another way.
+  "styles/build.css": "between",
 };
 
 describe("the stylesheet", () => {

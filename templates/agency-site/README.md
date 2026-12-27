@@ -2,6 +2,8 @@
 
 A Next.js app with TypeScript and Tailwind CSS, made of the sections and components of [Glowyx UI](https://glowyx-ui.com). It is for studios and offices that show what they have done, say what they can do, and look for people: design, architecture, advice, law.
 
+This template is free for non-commercial use, under the terms in `LICENSE`. Commercial use needs a paid licence: [licence and prices](https://glowyx-ui.com/docs/pricing/).
+
 ```bash
 npm install
 npm run dev
@@ -46,7 +48,7 @@ The second one, with a [link](/services/repairs).
 Winder & Newel doesn't exist, and nor do its town, its stairs, its people and its customers. In this order you never see half of one office and half of another:
 
 1. **Name and address:** `content/office.ts` has the name, the web address, the mail, the phone, the street, the hours and your clock. The header, the foot, the imprint and what search engines are told follow it.
-2. **Pages:** `content/site.ts` has the title and the description of each, and the words in the menu. The first line on each page is in `content/home.ts` and `content/heads.ts`: a `|` begins a new step.
+2. **Pages:** `content/site.ts` has the title and the description of each, and the words in the menu. The first line on each page is in `content/home.ts` and `content/heads.ts`: a `|` begins a new step. A word that is wider than a phone breaks in two. Browsers put a hyphen there if they know the word in your `language` (5). For any other word, say where it may break with a soft hyphen: `\u00ad` in a `.ts` file, the sign itself in a `.md` file.
 3. **The four folders** above.
 4. **What stands in the sections:** each folder in `components/` that belongs to a section has a file that ends in `-data.tsx`, with its words. Begin with `numbers-split` (your figures), `logos-marquee` (your customers), `cta-light` (what you invite people to), `steps-timeline` and `questions-split`. In `job-page` stands what all jobs share: what you offer, how it goes on, and the two questions.
 5. **Small words:** `content/words.ts`, and `content/forms.ts` for those around the two forms. For a site in another language, change `language` and `locale` there first. The words inside the sections are `labels` in their `-data.tsx`.

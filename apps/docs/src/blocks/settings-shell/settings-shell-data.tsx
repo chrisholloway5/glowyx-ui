@@ -10,6 +10,7 @@ import {
   MailIcon,
   PaletteIcon,
   ShieldCheckIcon,
+  SparklesIcon,
   UsersRoundIcon,
 } from "lucide-react";
 import type { ReactNode } from "react";
@@ -104,6 +105,17 @@ export const groups: readonly SettingsPageGroup[] = [
         icon: <BellIcon />,
         text: "What we tell you, where, and when we keep quiet.",
         places: [{ label: "Quiet hours", id: "quiet", words: "do not disturb weekend night" }],
+      },
+      {
+        label: "Assistant",
+        href: "/settings/assistant",
+        icon: <SparklesIcon />,
+        text: "What it may do and touch, and what it remembers of you.",
+        places: [
+          { label: "Instructions", id: "instructions", words: "ai tone manner prompt" },
+          { label: "Memory", id: "memory", words: "ai forget remember privacy" },
+          { label: "What it may touch", id: "tools", words: "ai permissions calendar files" },
+        ],
       },
       {
         label: "Security",

@@ -33,7 +33,7 @@ import { customerHref, pages, site } from "@/content/site";
 import { type Grouping, getReport, type Report, type ReportRow } from "@/lib/server";
 import { useAnswer } from "@/lib/use-answer";
 import { useMe } from "@/lib/use-me";
-import { useSearchText } from "@/lib/use-search-text";
+import { type SetSearch, useSearchText } from "@/lib/use-search-text";
 import { Failure, NotOpen } from "./failure";
 import { Money, moneyText, numberText } from "./money";
 import { dayText } from "./order-parts";
@@ -61,7 +61,7 @@ const times = [
 
 export function ReportPage() {
   return (
-    <Suspense fallback={<ReportAt search={null} setSearch={() => {}} />}>
+    <Suspense fallback={<ReportAt search={null} setSearch={() => ""} />}>
       <ReportHere />
     </Suspense>
   );
@@ -83,13 +83,7 @@ const rowName = (row: ReportRow, grouping: Grouping) =>
             : { day: "numeric", month: "short", year: "numeric" },
       });
 
-function ReportAt({
-  search,
-  setSearch,
-}: {
-  search: string | null;
-  setSearch: ReturnType<typeof useSearchText>[1];
-}) {
+function ReportAt({ search, setSearch }: { search: string | null; setSearch: SetSearch }) {
   const me = useMe();
   const params = new URLSearchParams(search ?? "");
   const grouping = groupings.find(({ value }) => value === params.get("by")) ?? groupings[0];
@@ -355,7 +349,10 @@ function Rows({
         {data
           ? data.rows.map((row) => (
               <TableRow key={row.id}>
-                <TableHead scope="row" className={`${edges} font-normal text-foreground`}>
+                <TableHead
+                  scope="row"
+                  className={`${edges} font-normal text-foreground @max-lg/records:whitespace-normal`}
+                >
                   {nameOf(row)}
                 </TableHead>
                 {cells(row)}

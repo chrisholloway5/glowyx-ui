@@ -67,9 +67,12 @@ export function inserted(text: string, after: string, code: string): string {
   return `${text.slice(0, end)}\n${code}\n${text.slice(end)}`;
 }
 
-/** What a built app's CSS has to hold when Tailwind has seen our components and the theme is there. */
+/**
+ * What a built app's CSS has to hold when Tailwind has seen our components and the theme is there: the
+ * colour that only Button's classes ask for, and one of the theme's.
+ */
 export const missingStyles = (css: string): string[] =>
-  [".bg-primary", "--glow-1:"].filter((text) => !css.includes(text));
+  ["var(--button-pressed", "--glow-1:"].filter((text) => !css.includes(text));
 
 const cssIn = (folder: string) =>
   existsSync(folder)

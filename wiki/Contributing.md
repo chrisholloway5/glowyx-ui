@@ -9,6 +9,8 @@ The full guide is in [CONTRIBUTING.md](https://github.com/chrisholloway5/glowyx-
 5. 🛠️ **Pick up an issue** labelled [`good first issue`](https://github.com/chrisholloway5/glowyx-ui/labels/good%20first%20issue) or [`help wanted`](https://github.com/chrisholloway5/glowyx-ui/labels/help%20wanted), when there is one.
 6. ✏️ **Make something new.** Open an issue first, so that we can agree on it. Then [Adding a piece](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/adding-a-piece.md) goes through a component, chart, effect, hook, section or theme step by step, and [Drawing icons](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/icons.md) has the rules for an icon.
 
+By contributing, you let Progressive Robot Ltd, which owns the project, use your work and publish it under any licence, commercial ones included, without payment. You keep the copyright. The guide has [the exact words](https://github.com/chrisholloway5/glowyx-ui/blob/main/CONTRIBUTING.md#licence).
+
 Please read the [Design Principles](Design-Principles) before writing a component, and the [Code of Conduct](https://github.com/chrisholloway5/glowyx-ui/blob/main/CODE_OF_CONDUCT.md) before joining in.
 
 ## Editing this wiki

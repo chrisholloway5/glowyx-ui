@@ -228,7 +228,9 @@ export function parseAnsi(text: string, state?: AnsiState): ParsedAnsi {
   let rest = "";
 
   for (let at = 0; at < all.length; ) {
-    const code = all.codePointAt(at) ?? 0;
+    // The last one is read as half a sign at most: the engine of Node 24 (V8 13.6) may read past the end of a
+    // text that was cut out of a longer one, and would find the other half there.
+    const code = (at === all.length - 1 ? all.charCodeAt(at) : all.codePointAt(at)) ?? 0;
     if (code === ESC || isOldCode(code)) {
       const read = readCode(all, at);
       if (!read) {

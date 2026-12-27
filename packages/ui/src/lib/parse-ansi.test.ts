@@ -201,6 +201,15 @@ describe("parseAnsi", () => {
       `${E}]0;title\u0007last`,
     ].join("\r\n");
 
+    // The engine of Node 24 reads past the end of a cut text, but only once it has made the code fast.
+    it("reads half a sign at the end of a part as a half, also after thousands of parts", () => {
+      const half = text.indexOf("👍") + 1;
+      const wrong = Array.from({ length: 5000 }, () => parseAnsi(text.slice(0, half))).findIndex(
+        ({ state }) => state.rest !== "👍"[0],
+      );
+      expect(wrong).toBe(-1);
+    });
+
     it("gives the same, wherever the text is cut in two", () => {
       const whole = parseAnsi(text);
       for (let at = 0; at <= text.length; at++) {

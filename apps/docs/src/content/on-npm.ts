@@ -2,8 +2,8 @@ import { readRepo } from "./repo.ts";
 
 /**
  * The site goes online from `main`, so between two releases it shows pieces that npm doesn't have
- * yet. The deploy asks npm and leaves the answer in NPM_VERSION and NPM_EXPORTS ("./button ./dock").
- * Without them, on a contributor's machine, everything counts as published.
+ * yet. The deploy, and the check of a pull request, ask npm and leave the answer in NPM_VERSION and
+ * NPM_EXPORTS ("./button ./dock"). Without them, on a contributor's machine, everything counts as published.
  */
 export function onNpm(id: string): boolean {
   const paths = process.env.NPM_EXPORTS;

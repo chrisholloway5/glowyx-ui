@@ -30,6 +30,8 @@ import { tmpdir } from "node:os";
 import { basename, dirname, join, relative } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
+import { loadLibrary } from "../items/library.ts";
+import { apartExports } from "../sync/package-lists.ts";
 import {
   add,
   ask,
@@ -82,6 +84,7 @@ const read = (path: string) => readFileSync(join(repo, path), "utf8");
 const say = (text: string) => console.error(text);
 
 const manifest = JSON.parse(read("registry.json")) as { items: ManifestItem[] };
+const apart = apartExports(await loadLibrary());
 const tokens = parseTokens(read(`${SRC_ROOT}/styles/tokens.css`));
 const ours = Object.keys(tokens.light).filter((name) => name !== "radius");
 
@@ -144,7 +147,7 @@ function writeMain(app: string, names: readonly string[]): { drawn: number; left
   );
   const aliasOf = (path: string) => path.replace(/^src\//, "@/").replace(/\.tsx?$/, "");
   const there = new Set(files.map(aliasOf));
-  const barrel = parseBarrel(read(`${SRC_ROOT}/index.ts`), manifest.items);
+  const barrel = parseBarrel(`${read(`${SRC_ROOT}/index.ts`)}\n${apart}`, manifest.items);
   const examples = "apps/docs/src/examples";
   mkdirSync(join(app, "src/examples"), { recursive: true });
   const ours = readdirSync(join(repo, examples)).filter((file) => file.endsWith(".tsx"));
@@ -447,11 +450,11 @@ async function together(steps: readonly (() => Promise<void>)[], atOnce = 4): Pr
   expectNone(failures.flatMap((failure) => (failure as Problems).lines));
 }
 
-/** The packages of the fixture and all that our items may bring. */
+/** The packages of the fixture and all that our items may bring, also those that only one of them needs. */
 function allPackages(): object {
   const app = JSON.parse(readFileSync(join(fixture, "package.json"), "utf8"));
-  const { dependencies } = JSON.parse(read("packages/ui/package.json"));
-  return { ...app, dependencies: { ...app.dependencies, ...dependencies } };
+  const { peerDependencies, dependencies } = JSON.parse(read("packages/ui/package.json"));
+  return { ...app, dependencies: { ...peerDependencies, ...app.dependencies, ...dependencies } };
 }
 
 /** The items called for by name. */

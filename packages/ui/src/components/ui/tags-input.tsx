@@ -23,7 +23,6 @@ import {
   useRef,
   useState,
 } from "react";
-import { flushSync } from "react-dom";
 import { FieldVariantContext } from "../../hooks/field-variant-provider.js";
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
@@ -31,10 +30,10 @@ import { useIsCut } from "../../hooks/use-is-cut.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
-import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { type ChipTone, chipClasses } from "../../lib/chip-styles.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
 import { type FieldVariant, fieldVariants } from "../../lib/field-variants.js";
+import { useLeftText } from "../../lib/use-left-text.js";
 import {
   Autocomplete,
   AutocompleteContent,
@@ -611,55 +610,11 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
     );
   };
 
-  /**
-   * Whether a button of the mouse is down. A press on Save takes the focus away first: if the text
-   * became a tag at that moment, the field could grow by a row, Save would move away from under the
-   * mouse, and nothing would be pressed.
-   */
-  const isPressing = useRef(false);
-  const leftInPress = useRef(false);
-  const takeRest = useStableCallback((event: Event) => {
-    if (text && addOnBlur) flushSync(() => take(event));
+  // A Field may check the value as soon as the focus has gone. And before the form is sent, what was typed is taken
+  // in any case: with Enter in another way than ours, or by a script.
+  const left = useLeftText(input, (isLeft, event) => {
+    if (text && (addOnBlur || !isLeft)) take(event);
   });
-  useEffect(() => {
-    const page = input.current?.ownerDocument;
-    if (!page) return;
-    const onDown = () => {
-      isPressing.current = true;
-    };
-    // Before the click does anything: what it presses may read the tags.
-    const onClick = (event: Event) => {
-      isPressing.current = false;
-      if (!leftInPress.current) return;
-      leftInPress.current = false;
-      takeRest(event);
-    };
-    const onUp = (event: Event) => {
-      // The click comes right after this, or never, if the mouse has moved on to something else.
-      setTimeout(() => {
-        if (isPressing.current) onClick(event);
-      }, 0);
-    };
-    page.addEventListener("mousedown", onDown, true);
-    page.addEventListener("mouseup", onUp, true);
-    page.addEventListener("click", onClick, true);
-    return () => {
-      page.removeEventListener("mousedown", onDown, true);
-      page.removeEventListener("mouseup", onUp, true);
-      page.removeEventListener("click", onClick, true);
-    };
-  }, [takeRest]);
-
-  // Enter in another way than ours, or a script: what was typed is sent all the same.
-  const beforeSubmit = useStableCallback((event: Event) => {
-    if (event.target !== input.current?.form || !text) return;
-    flushSync(() => take(event));
-  });
-  useEffect(() => {
-    const root = input.current?.getRootNode();
-    root?.addEventListener("submit", beforeSubmit, true);
-    return () => root?.removeEventListener("submit", beforeSubmit, true);
-  }, [beforeSubmit]);
 
   const onTagKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     const all = stops();
@@ -800,21 +755,11 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
           className,
         )}
         onFocus={(event) => {
-          leftInPress.current = false;
+          left.onFocus();
           field.onFocus(event);
         }}
         onBlur={(event: FocusEvent<HTMLElement>) => {
-          const { currentTarget, relatedTarget, nativeEvent } = event;
-          const { activeElement } = currentTarget.getRootNode() as Document | ShadowRoot;
-          const stays =
-            currentTarget.contains(relatedTarget) ||
-            // Another window has come before this one: whoever comes back types on.
-            (relatedTarget === null && activeElement === input.current);
-          // At once, since a Field may check the value now.
-          if (!stays) {
-            if (isPressing.current) leftInPress.current = true;
-            else takeRest(nativeEvent);
-          }
+          left.onBlur(event);
           field.onBlur(event);
         }}
         onMouseDown={(event) => {

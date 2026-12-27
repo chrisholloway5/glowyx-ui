@@ -74,7 +74,7 @@ const props: PropDocs<PayButtonOwnProps> = {
   labels: {
     type: "Partial<PayButtonLabels>",
     description:
-      "The words. pay, order, subscribe, donate and paid take the written sum, or null for 0, and changed takes the new one. check, pending, slow, confirm, unclear, failed and notCharged are plain texts.",
+      "The words. pay, order, subscribe, donate and paid take the written sum, or null for 0, and changed takes the new one. check, pending, slow, confirm, unclear, failed and notCharged are plain texts, and so are warning and error, which a screen reader reads before a message.",
   },
   className: {
     type: "string",

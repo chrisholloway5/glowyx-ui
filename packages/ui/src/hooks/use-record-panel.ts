@@ -9,6 +9,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { addEntry, goBy, isOurs, letScroll, noteScroll } from "../lib/history-entry.js";
 import { recordPosition, recordStep, stepRows } from "../lib/record-steps.js";
 import { tabbableIn } from "../lib/tabbable.js";
 import type { TableFeature } from "../lib/table-model.js";
@@ -125,37 +126,6 @@ function isSamePage(address: string): boolean {
   return hash === "" && pathname + search === location.pathname + location.search;
 }
 
-/** What the page has set for going back to a place, while an entry of the list has something else. */
-let restoration: ScrollRestoration | undefined;
-/** Whether the list has its setting for a moment longer. */
-let isResting = false;
-/** After so long, in ms, a browser that goes back has scrolled, if it was to. */
-const SETTLED = 300;
-
-/**
- * Adds an entry for a record, and tells the browser not to scroll when it goes back to the one before. The
- * list has been there all the time, and would jump to where it was when the record was opened.
- */
-function addEntry(state: unknown, address: string) {
-  const own = (isResting && restoration) || history.scrollRestoration;
-  restoration = own;
-  history.scrollRestoration = "manual";
-  history.pushState(state, "", address);
-  // Put back in the middle of a way back, it has to wait as the list does: WebKit scrolls afterwards, to the
-  // place of the entry that is there by then, and a new one stands at the top.
-  if (!isResting) history.scrollRestoration = own;
-}
-
-/** Back at the list: from another page the browser is to find its place there as ever. */
-function letScroll() {
-  if (restoration === undefined) return;
-  isResting = true;
-  setTimeout(() => {
-    isResting = false;
-    history.scrollRestoration = restoration as ScrollRestoration;
-  }, SETTLED);
-}
-
 /**
  * Keeps the address in step with the open record. Opening one adds an entry to the browser's history, so
  * that Back closes it. Going on to the next one doesn't, or Back would walk through them all.
@@ -180,11 +150,14 @@ function useRecordAddress(
     said.current = { id: value, isOurs: Boolean(last && (last.isOurs || last.id === null)) };
     if (!last) {
       // It has come with this address, which is right as it is.
-      if (value !== null) history.replaceState(state, "");
+      if (value !== null) {
+        noteScroll();
+        history.replaceState(state, "");
+      }
     } else if (value !== null && last.id === null) {
       addEntry(state, addressOf(value));
     } else if (value === null && last.isOurs && markOf(history.state) !== null) {
-      history.back();
+      goBy(-1);
     } else history.replaceState(state, "", addressOf(value));
   }, [enabled, value, addressOf]);
 
@@ -199,8 +172,14 @@ function useRecordAddress(
     const onPop = (event: PopStateEvent) => {
       const id = markOf(event.state);
       const last = said.current;
+      const isOwn = isOurs(event);
       if (last && id === null) letScroll();
       if (!last || last.id === id) return;
+      if (isOwn && last.id === null) {
+        // Something in the record had an entry of its own, such as a question: the list is further back.
+        goBy(-1);
+        return;
+      }
       // A link to a place within the record: it is still open.
       if (id === null && last.id !== null && isSamePage(addressOf(last.id))) return;
       said.current = { id, isOurs: id !== null };

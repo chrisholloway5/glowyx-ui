@@ -45,8 +45,10 @@ describe("buttonVariants", () => {
   it.each(variants)(
     "%s reads its colours from the theme, not from the tokens behind it",
     (variant) => {
-      // The -hover ones are our own names, which no theme from elsewhere has, with that colour behind them.
-      const own = /var\(--(?!radius\)|glowyx-|tw-leading|destructive-hover,--theme\()/;
+      // The -hover ones are our own names, which no theme from elsewhere has, with that colour behind them, and
+      // so is the colour of a press, which counts only where a theme says one.
+      const own =
+        /var\(--(?!radius\)|glowyx-|tw-leading|destructive-hover,--theme\(|primary-hover,color-mix\(in_oklab,--theme\(|primary-active\))/;
       expect(buttonVariants({ variant })).not.toMatch(own);
     },
   );
@@ -61,6 +63,18 @@ describe("buttonVariants", () => {
       .filter((one) => /]:hover:bg-/.test(one));
     expect(hover).toHaveLength(1);
     expect(hover[0]).toContain(`${name},`);
+  });
+
+  it("takes the theme's colour for a press, if it has one, and lays the text over it as over any fill", async () => {
+    const source = '@import "tailwindcss"; @theme { --color-primary: var(--primary); }';
+    const { build } = await compile(source, { base: process.cwd(), onDependency: () => {} });
+    const css = build(buttonVariants().split(" ")).replace(/\s+/g, " ");
+    // Without a colour of the theme's the variable has no value, and what stands behind its comma counts.
+    expect(css).toMatch(/:active \{ --button-pressed: var\(--primary-active\); \}/);
+    const fills = Array.from(css.matchAll(/background-color: (var[^;]+);/g), ([, fill]) => fill);
+    expect(fills.length).toBeGreaterThan(1);
+    for (const fill of fills) expect(fill).toMatch(/^var\(--button-pressed, ?/);
+    expect(buttonVariants()).toContain(":active:inset-shadow-[0_0_0_999px_");
   });
 
   // The ring is about the colour of a filled button (1.2:1 on Default, the same colour on

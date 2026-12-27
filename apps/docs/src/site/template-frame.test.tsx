@@ -86,3 +86,85 @@ it("offers the command only when there is one, and always the site itself", () =
   frame({ command: "npx create-next-app@latest my-site" });
   expect(screen.getByRole("button", { name: "Copy command" }).title).toContain("my-site");
 });
+
+/** A template at an address of its own: this page can't look into it, so each tells the other. */
+function elsewhere() {
+  const told = vi.fn();
+  const place = vi.fn((): string => {
+    throw new DOMException("Blocked a frame", "SecurityError");
+  });
+  const inside = {
+    postMessage: told,
+    location: {
+      replace: vi.fn(),
+      get href() {
+        return place();
+      },
+    },
+  };
+  // Safari writes an error into the console for each look.
+  const look = vi.spyOn(HTMLIFrameElement.prototype, "contentDocument", "get");
+  vi.spyOn(HTMLIFrameElement.prototype, "contentWindow", "get").mockReturnValue(
+    inside as unknown as Window,
+  );
+  const live = "https://live.example.com";
+  const say = (data: object, { origin = live, source = inside as unknown } = {}) =>
+    act(
+      () =>
+        void dispatchEvent(new MessageEvent("message", { data, origin, source: source as Window })),
+    );
+  return { told, inside, say, place, look, live, href: `${live}/templates/shop/` };
+}
+
+it("shows a template at an address of its own as soon as it is there, and tells it the mode", () => {
+  document.documentElement.className = "dark";
+  const { told, say, look, live, href } = elsewhere();
+  frame({ href });
+  expect(look).not.toHaveBeenCalled();
+  // It came before this page woke up, so it is asked which page it shows.
+  expect(screen.getByTitle("Shop preview").className).not.toContain("opacity-0");
+  expect(told).toHaveBeenCalledWith({ asks: true }, live);
+  expect(told).toHaveBeenLastCalledWith({ mode: "dark" }, live);
+  expect(told).not.toHaveBeenCalledWith({ mode: "light" }, live);
+  say({ page: "/templates/shop/pricing/" });
+  expect(pressed()).toEqual(["Dark", "Prices"]);
+  expect(screen.getByRole("link", { name: "Open the site" }).getAttribute("href")).toBe(
+    `${href}pricing/`,
+  );
+  told.mockClear();
+  fireEvent.click(screen.getByRole("button", { name: "Light" }));
+  expect(told.mock.calls).toEqual([[{ mode: "light" }, live]]);
+});
+
+it("follows the switch and the links of a template at an address of its own, and nobody else's word", () => {
+  const { told, inside, say, live, href } = elsewhere();
+  frame({ href });
+  say({ mode: "dark" }, { origin: "https://example.org" });
+  say({ page: "/templates/shop/pricing/" }, { source: window });
+  expect(pressed()).toEqual(["Light", "Home"]);
+  say({ mode: "dark" });
+  say({ page: "/templates/shop/pricing/", awake: true });
+  expect(told).toHaveBeenLastCalledWith({ mode: "dark" }, live);
+  expect(pressed()).toEqual(["Dark", "Prices"]);
+  fireEvent.click(screen.getByRole("button", { name: "Home" }));
+  expect(inside.location.replace).toHaveBeenLastCalledWith(href);
+});
+
+it("knows that a silent page in the frame is somebody else's", () => {
+  const { say, href } = elsewhere();
+  frame({ href });
+  const box = screen.getByTitle("Shop preview");
+  say({ page: "/templates/shop/", awake: true });
+  fireEvent.load(box);
+  expect(pressed()).toEqual(["Light", "Home"]);
+  fireEvent.load(box);
+  expect(pressed()).toEqual(["Light"]);
+});
+
+it("says nothing to a frame that has no template in it yet", () => {
+  const { told, place, href } = elsewhere();
+  place.mockReturnValue("about:blank");
+  frame({ href });
+  fireEvent.click(screen.getByRole("button", { name: "Dark" }));
+  expect(told).not.toHaveBeenCalled();
+});

@@ -1,0 +1,359 @@
+/* Ink: Black on white and nothing else; colour is left to the content. */
+@layer theme {
+  :host(.theme-ink),
+  .theme-ink {
+    --glowyx-light-background: oklch(1 0 0);
+    --glowyx-dark-background: oklch(0.14 0 0);
+    --background: var(--glowyx-if-light, var(--glowyx-light-background))
+      var(--glowyx-if-dark, var(--glowyx-dark-background));
+    --glowyx-light-foreground: oklch(0.19 0 0);
+    --glowyx-dark-foreground: oklch(0.96 0 0);
+    --foreground: var(--glowyx-if-light, var(--glowyx-light-foreground))
+      var(--glowyx-if-dark, var(--glowyx-dark-foreground));
+    --glowyx-light-card: oklch(1 0 0);
+    --glowyx-dark-card: oklch(0.18 0 0);
+    --card: var(--glowyx-if-light, var(--glowyx-light-card))
+      var(--glowyx-if-dark, var(--glowyx-dark-card));
+    --glowyx-light-card-foreground: oklch(0.19 0 0);
+    --glowyx-dark-card-foreground: oklch(0.96 0 0);
+    --card-foreground: var(--glowyx-if-light, var(--glowyx-light-card-foreground))
+      var(--glowyx-if-dark, var(--glowyx-dark-card-foreground));
+    --glowyx-light-popover: oklch(1 0 0);
+    --glowyx-dark-popover: oklch(0.202 0 0);
+    --popover: var(--glowyx-if-light, var(--glowyx-light-popover))
+      var(--glowyx-if-dark, var(--glowyx-dark-popover));
+    --glowyx-light-popover-foreground: oklch(0.19 0 0);
+    --glowyx-dark-popover-foreground: oklch(0.96 0 0);
+    --popover-foreground: var(--glowyx-if-light, var(--glowyx-light-popover-foreground))
+      var(--glowyx-if-dark, var(--glowyx-dark-popover-foreground));
+    --glowyx-light-primary: oklch(0.2 0 0);
+    --glowyx-dark-primary: oklch(0.95 0 0);
+    --primary: var(--glowyx-if-light, var(--glowyx-light-primary))
+      var(--glowyx-if-dark, var(--glowyx-dark-primary));
+    --glowyx-light-primary-foreground: oklch(0.99 0 0);
+    --glowyx-dark-primary-foreground: oklch(0.17 0 0);
+    --primary-foreground: var(--glowyx-if-light, var(--glowyx-light-primary-foreground))
+      var(--glowyx-if-dark, var(--glowyx-dark-primary-foreground));
+    --glowyx-light-secondary: oklch(0.95 0 0);
+    --glowyx-dark-secondary: oklch(0.276 0 0);
+    --secondary: var(--glowyx-if-light, var(--glowyx-light-secondary))
+      var(--glowyx-if-dark, var(--glowyx-dark-secondary));
+    --glowyx-light-secondary-foreground: oklch(0.19 0 0);
+    --glowyx-dark-secondary-foreground: oklch(0.96 0 0);
+    --secondary-foreground: var(--glowyx-if-light, var(--glowyx-light-secondary-foreground))
+      var(--glowyx-if-dark, var(--glowyx-dark-secondary-foreground));
+    --glowyx-light-muted: oklch(0.965 0 0);
+    --glowyx-dark-muted: oklch(0.26 0 0);
+    --muted: var(--glowyx-if-light, var(--glowyx-light-muted))
+      var(--glowyx-if-dark, var(--glowyx-dark-muted));
+    --glowyx-light-muted-foreground: oklch(0.48 0 0);
+    --glowyx-dark-muted-foreground: oklch(0.776 0 0);
+    --muted-foreground: var(--glowyx-if-light, var(--glowyx-light-muted-foreground))
+      var(--glowyx-if-dark, var(--glowyx-dark-muted-foreground));
+    --glowyx-light-accent: oklch(0.95 0 0);
+    --glowyx-dark-accent: oklch(0.287 0 0);
+    --accent: var(--glowyx-if-light, var(--glowyx-light-accent))
+      var(--glowyx-if-dark, var(--glowyx-dark-accent));
+    --glowyx-light-accent-foreground: oklch(0.42 0 0);
+    --glowyx-dark-accent-foreground: oklch(0.9 0 0);
+    --accent-foreground: var(--glowyx-if-light, var(--glowyx-light-accent-foreground))
+      var(--glowyx-if-dark, var(--glowyx-dark-accent-foreground));
+    --glowyx-light-destructive: oklch(0.54 0.2 27);
+    --glowyx-dark-destructive: oklch(0.666 0.2 27);
+    --destructive: var(--glowyx-if-light, var(--glowyx-light-destructive))
+      var(--glowyx-if-dark, var(--glowyx-dark-destructive));
+    --glowyx-light-destructive-foreground: oklch(0.99 0.004 27);
+    --glowyx-dark-destructive-foreground: oklch(0.17 0.03 27);
+    --destructive-foreground: var(--glowyx-if-light, var(--glowyx-light-destructive-foreground))
+      var(--glowyx-if-dark, var(--glowyx-dark-destructive-foreground));
+    --glowyx-light-border: oklch(0.905 0 0);
+    --glowyx-dark-border: oklch(0.317 0 0);
+    --border: var(--glowyx-if-light, var(--glowyx-light-border))
+      var(--glowyx-if-dark, var(--glowyx-dark-border));
+    --glowyx-light-input: oklch(0.66 0 0);
+    --glowyx-dark-input: oklch(0.508 0 0);
+    --input: var(--glowyx-if-light, var(--glowyx-light-input))
+      var(--glowyx-if-dark, var(--glowyx-dark-input));
+    --glowyx-light-ring: oklch(0.25 0 0);
+    --glowyx-dark-ring: oklch(0.95 0 0);
+    --ring: var(--glowyx-if-light, var(--glowyx-light-ring))
+      var(--glowyx-if-dark, var(--glowyx-dark-ring));
+    --glowyx-light-success: oklch(0.52 0.14 150);
+    --glowyx-dark-success: oklch(0.75 0.14 150);
+    --success: var(--glowyx-if-light, var(--glowyx-light-success))
+      var(--glowyx-if-dark, var(--glowyx-dark-success));
+    --glowyx-light-success-foreground: oklch(0.99 0.006 150);
+    --glowyx-dark-success-foreground: oklch(0.17 0.03 150);
+    --success-foreground: var(--glowyx-if-light, var(--glowyx-light-success-foreground))
+      var(--glowyx-if-dark, var(--glowyx-dark-success-foreground));
+    --glowyx-light-warning: oklch(0.84 0.15 85);
+    --glowyx-dark-warning: oklch(0.85 0.15 85);
+    --warning: var(--glowyx-if-light, var(--glowyx-light-warning))
+      var(--glowyx-if-dark, var(--glowyx-dark-warning));
+    --glowyx-light-warning-foreground: oklch(0.26 0.05 73);
+    --glowyx-dark-warning-foreground: oklch(0.26 0.05 73);
+    --warning-foreground: var(--glowyx-if-light, var(--glowyx-light-warning-foreground))
+      var(--glowyx-if-dark, var(--glowyx-dark-warning-foreground));
+    --glowyx-light-info: oklch(0.5 0.099 230);
+    --glowyx-dark-info: oklch(0.74 0.13 230);
+    --info: var(--glowyx-if-light, var(--glowyx-light-info))
+      var(--glowyx-if-dark, var(--glowyx-dark-info));
+    --glowyx-light-info-foreground: oklch(0.99 0.005 230);
+    --glowyx-dark-info-foreground: oklch(0.17 0.03 230);
+    --info-foreground: var(--glowyx-if-light, var(--glowyx-light-info-foreground))
+      var(--glowyx-if-dark, var(--glowyx-dark-info-foreground));
+    --glowyx-light-glow-1: oklch(0.583 0 0);
+    --glowyx-dark-glow-1: oklch(0.66 0 0);
+    --glow-1: var(--glowyx-if-light, var(--glowyx-light-glow-1))
+      var(--glowyx-if-dark, var(--glowyx-dark-glow-1));
+    --glowyx-light-glow-2: oklch(0.692 0 0);
+    --glowyx-dark-glow-2: oklch(0.75 0 0);
+    --glow-2: var(--glowyx-if-light, var(--glowyx-light-glow-2))
+      var(--glowyx-if-dark, var(--glowyx-dark-glow-2));
+    --glowyx-light-glow-3: oklch(0.9 0 0);
+    --glowyx-dark-glow-3: oklch(0.9 0 0);
+    --glow-3: var(--glowyx-if-light, var(--glowyx-light-glow-3))
+      var(--glowyx-if-dark, var(--glowyx-dark-glow-3));
+    --glowyx-light-chart-1: oklch(0.5 0.12 265);
+    --glowyx-dark-chart-1: oklch(0.7 0.12 265);
+    --chart-1: var(--glowyx-if-light, var(--glowyx-light-chart-1))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-1));
+    --glowyx-light-chart-2: oklch(0.51 0.12 45);
+    --glowyx-dark-chart-2: oklch(0.705 0.12 45);
+    --chart-2: var(--glowyx-if-light, var(--glowyx-light-chart-2))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-2));
+    --glowyx-light-chart-3: oklch(0.56 0.12 160);
+    --glowyx-dark-chart-3: oklch(0.805 0.12 160);
+    --chart-3: var(--glowyx-if-light, var(--glowyx-light-chart-3))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-3));
+    --glowyx-light-chart-4: oklch(0.66 0.12 330);
+    --glowyx-dark-chart-4: oklch(0.905 0.08 330);
+    --chart-4: var(--glowyx-if-light, var(--glowyx-light-chart-4))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-4));
+    --glowyx-light-chart-5: oklch(0.61 0.12 95);
+    --glowyx-dark-chart-5: oklch(0.83 0.12 95);
+    --chart-5: var(--glowyx-if-light, var(--glowyx-light-chart-5))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-5));
+    --glowyx-light-overlay: oklch(0.25 0 0 / 0.22);
+    --glowyx-dark-overlay: oklch(0 0 0 / 0.6);
+    --overlay: var(--glowyx-if-light, var(--glowyx-light-overlay))
+      var(--glowyx-if-dark, var(--glowyx-dark-overlay));
+    --glowyx-light-popup-shadow: 0 12px 32px oklch(0.25 0 0 / 0.2);
+    --glowyx-dark-popup-shadow: 0 12px 32px oklch(0 0 0 / 0.5);
+    --popup-shadow: var(--glowyx-if-light, var(--glowyx-light-popup-shadow))
+      var(--glowyx-if-dark, var(--glowyx-dark-popup-shadow));
+    --glowyx-light-chart-6: oklch(0.36 0.12 0);
+    --glowyx-dark-chart-6: oklch(0.58 0.12 0);
+    --chart-6: var(--glowyx-if-light, var(--glowyx-light-chart-6))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-6));
+    --glowyx-light-chart-7: oklch(0.36 0.112 40);
+    --glowyx-dark-chart-7: oklch(0.58 0.12 80);
+    --chart-7: var(--glowyx-if-light, var(--glowyx-light-chart-7))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-7));
+    --glowyx-light-chart-8: oklch(0.36 0.12 280);
+    --glowyx-dark-chart-8: oklch(0.63 0.107 200);
+    --chart-8: var(--glowyx-if-light, var(--glowyx-light-chart-8))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-8));
+    --glowyx-light-chart-9: oklch(0.485 0.078 180);
+    --glowyx-dark-chart-9: oklch(0.58 0.078 40);
+    --chart-9: var(--glowyx-if-light, var(--glowyx-light-chart-9))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-9));
+    --glowyx-light-chart-10: oklch(0.635 0.078 0);
+    --glowyx-dark-chart-10: oklch(0.705 0.12 180);
+    --chart-10: var(--glowyx-if-light, var(--glowyx-light-chart-10))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-10));
+    --glowyx-light-chart-11: oklch(0.435 0.12 20);
+    --glowyx-dark-chart-11: oklch(0.78 0.078 340);
+    --chart-11: var(--glowyx-if-light, var(--glowyx-light-chart-11))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-11));
+    --glowyx-light-chart-12: oklch(0.66 0.078 100);
+    --glowyx-dark-chart-12: oklch(0.905 0.12 140);
+    --chart-12: var(--glowyx-if-light, var(--glowyx-light-chart-12))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-12));
+    --glowyx-light-chart-scale-1: oklch(0.94 0 0);
+    --glowyx-dark-chart-scale-1: oklch(0.292 0 0);
+    --chart-scale-1: var(--glowyx-if-light, var(--glowyx-light-chart-scale-1))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-scale-1));
+    --glowyx-light-chart-scale-2: oklch(0.838 0 0);
+    --glowyx-dark-chart-scale-2: oklch(0.393 0 0);
+    --chart-scale-2: var(--glowyx-if-light, var(--glowyx-light-chart-scale-2))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-scale-2));
+    --glowyx-light-chart-scale-3: oklch(0.737 0 0);
+    --glowyx-dark-chart-scale-3: oklch(0.495 0 0);
+    --chart-scale-3: var(--glowyx-if-light, var(--glowyx-light-chart-scale-3))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-scale-3));
+    --glowyx-light-chart-scale-4: oklch(0.635 0 0);
+    --glowyx-dark-chart-scale-4: oklch(0.596 0 0);
+    --chart-scale-4: var(--glowyx-if-light, var(--glowyx-light-chart-scale-4))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-scale-4));
+    --glowyx-light-chart-scale-5: oklch(0.533 0 0);
+    --glowyx-dark-chart-scale-5: oklch(0.697 0 0);
+    --chart-scale-5: var(--glowyx-if-light, var(--glowyx-light-chart-scale-5))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-scale-5));
+    --glowyx-light-chart-scale-6: oklch(0.432 0 0);
+    --glowyx-dark-chart-scale-6: oklch(0.799 0 0);
+    --chart-scale-6: var(--glowyx-if-light, var(--glowyx-light-chart-scale-6))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-scale-6));
+    --glowyx-light-chart-scale-7: oklch(0.33 0 0);
+    --glowyx-dark-chart-scale-7: oklch(0.9 0 0);
+    --chart-scale-7: var(--glowyx-if-light, var(--glowyx-light-chart-scale-7))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-scale-7));
+    --glowyx-light-chart-diverging-1: oklch(0.42 0.132 25);
+    --glowyx-dark-chart-diverging-1: oklch(0.82 0.1 25);
+    --chart-diverging-1: var(--glowyx-if-light, var(--glowyx-light-chart-diverging-1))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-diverging-1));
+    --glowyx-light-chart-diverging-2: oklch(0.597 0.092 25);
+    --glowyx-dark-chart-diverging-2: oklch(0.647 0.092 25);
+    --chart-diverging-2: var(--glowyx-if-light, var(--glowyx-light-chart-diverging-2))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-diverging-2));
+    --glowyx-light-chart-diverging-3: oklch(0.773 0.046 25);
+    --glowyx-dark-chart-diverging-3: oklch(0.475 0.046 25);
+    --chart-diverging-3: var(--glowyx-if-light, var(--glowyx-light-chart-diverging-3))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-diverging-3));
+    --glowyx-light-chart-diverging-4: oklch(0.95 0 0);
+    --glowyx-dark-chart-diverging-4: oklch(0.302 0 0);
+    --chart-diverging-4: var(--glowyx-if-light, var(--glowyx-light-chart-diverging-4))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-diverging-4));
+    --glowyx-light-chart-diverging-5: oklch(0.773 0.046 250);
+    --glowyx-dark-chart-diverging-5: oklch(0.475 0.046 250);
+    --chart-diverging-5: var(--glowyx-if-light, var(--glowyx-light-chart-diverging-5))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-diverging-5));
+    --glowyx-light-chart-diverging-6: oklch(0.597 0.092 250);
+    --glowyx-dark-chart-diverging-6: oklch(0.647 0.092 250);
+    --chart-diverging-6: var(--glowyx-if-light, var(--glowyx-light-chart-diverging-6))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-diverging-6));
+    --glowyx-light-chart-diverging-7: oklch(0.42 0.118 250);
+    --glowyx-dark-chart-diverging-7: oklch(0.82 0.093 250);
+    --chart-diverging-7: var(--glowyx-if-light, var(--glowyx-light-chart-diverging-7))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-diverging-7));
+    --glowyx-light-shadow-color: oklch(0.25 0 0);
+    --glowyx-dark-shadow-color: oklch(0 0 0);
+    --shadow-color: var(--glowyx-if-light, var(--glowyx-light-shadow-color))
+      var(--glowyx-if-dark, var(--glowyx-dark-shadow-color));
+    --glowyx-light-primary-hover: oklch(0.24 0 0);
+    --glowyx-dark-primary-hover: oklch(0.912 0 0);
+    --primary-hover: var(--glowyx-if-light, var(--glowyx-light-primary-hover))
+      var(--glowyx-if-dark, var(--glowyx-dark-primary-hover));
+    --glowyx-light-primary-active: oklch(0.312 0 0);
+    --glowyx-dark-primary-active: oklch(0.844 0 0);
+    --primary-active: var(--glowyx-if-light, var(--glowyx-light-primary-active))
+      var(--glowyx-if-dark, var(--glowyx-dark-primary-active));
+    --glowyx-light-destructive-hover: oklch(0.513 0.19 27);
+    --glowyx-dark-destructive-hover: oklch(0.691 0.186 27);
+    --destructive-hover: var(--glowyx-if-light, var(--glowyx-light-destructive-hover))
+      var(--glowyx-if-dark, var(--glowyx-dark-destructive-hover));
+    --glowyx-light-destructive-active: oklch(0.475 0.176 27);
+    --glowyx-dark-destructive-active: oklch(0.727 0.164 27);
+    --destructive-active: var(--glowyx-if-light, var(--glowyx-light-destructive-active))
+      var(--glowyx-if-dark, var(--glowyx-dark-destructive-active));
+    --glowyx-light-chart-on-1: oklch(1 0 0);
+    --glowyx-dark-chart-on-1: oklch(0 0 0);
+    --chart-on-1: var(--glowyx-if-light, var(--glowyx-light-chart-on-1))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-on-1));
+    --glowyx-light-chart-on-2: oklch(1 0 0);
+    --glowyx-dark-chart-on-2: oklch(0 0 0);
+    --chart-on-2: var(--glowyx-if-light, var(--glowyx-light-chart-on-2))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-on-2));
+    --glowyx-light-chart-on-3: oklch(0 0 0);
+    --glowyx-dark-chart-on-3: oklch(0 0 0);
+    --chart-on-3: var(--glowyx-if-light, var(--glowyx-light-chart-on-3))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-on-3));
+    --glowyx-light-chart-on-4: oklch(0 0 0);
+    --glowyx-dark-chart-on-4: oklch(0 0 0);
+    --chart-on-4: var(--glowyx-if-light, var(--glowyx-light-chart-on-4))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-on-4));
+    --glowyx-light-chart-on-5: oklch(0 0 0);
+    --glowyx-dark-chart-on-5: oklch(0 0 0);
+    --chart-on-5: var(--glowyx-if-light, var(--glowyx-light-chart-on-5))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-on-5));
+    --glowyx-light-chart-on-6: oklch(1 0 0);
+    --glowyx-dark-chart-on-6: oklch(0 0 0);
+    --chart-on-6: var(--glowyx-if-light, var(--glowyx-light-chart-on-6))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-on-6));
+    --glowyx-light-chart-on-7: oklch(1 0 0);
+    --glowyx-dark-chart-on-7: oklch(0 0 0);
+    --chart-on-7: var(--glowyx-if-light, var(--glowyx-light-chart-on-7))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-on-7));
+    --glowyx-light-chart-on-8: oklch(1 0 0);
+    --glowyx-dark-chart-on-8: oklch(0 0 0);
+    --chart-on-8: var(--glowyx-if-light, var(--glowyx-light-chart-on-8))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-on-8));
+    --glowyx-light-chart-on-9: oklch(1 0 0);
+    --glowyx-dark-chart-on-9: oklch(0 0 0);
+    --chart-on-9: var(--glowyx-if-light, var(--glowyx-light-chart-on-9))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-on-9));
+    --glowyx-light-chart-on-10: oklch(0 0 0);
+    --glowyx-dark-chart-on-10: oklch(0 0 0);
+    --chart-on-10: var(--glowyx-if-light, var(--glowyx-light-chart-on-10))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-on-10));
+    --glowyx-light-chart-on-11: oklch(1 0 0);
+    --glowyx-dark-chart-on-11: oklch(0 0 0);
+    --chart-on-11: var(--glowyx-if-light, var(--glowyx-light-chart-on-11))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-on-11));
+    --glowyx-light-chart-on-12: oklch(0 0 0);
+    --glowyx-dark-chart-on-12: oklch(0 0 0);
+    --chart-on-12: var(--glowyx-if-light, var(--glowyx-light-chart-on-12))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-on-12));
+    --glowyx-light-chart-scale-on-1: oklch(0 0 0);
+    --glowyx-dark-chart-scale-on-1: oklch(1 0 0);
+    --chart-scale-on-1: var(--glowyx-if-light, var(--glowyx-light-chart-scale-on-1))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-scale-on-1));
+    --glowyx-light-chart-scale-on-2: oklch(0 0 0);
+    --glowyx-dark-chart-scale-on-2: oklch(1 0 0);
+    --chart-scale-on-2: var(--glowyx-if-light, var(--glowyx-light-chart-scale-on-2))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-scale-on-2));
+    --glowyx-light-chart-scale-on-3: oklch(0 0 0);
+    --glowyx-dark-chart-scale-on-3: oklch(1 0 0);
+    --chart-scale-on-3: var(--glowyx-if-light, var(--glowyx-light-chart-scale-on-3))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-scale-on-3));
+    --glowyx-light-chart-scale-on-4: oklch(0 0 0);
+    --glowyx-dark-chart-scale-on-4: oklch(0 0 0);
+    --chart-scale-on-4: var(--glowyx-if-light, var(--glowyx-light-chart-scale-on-4))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-scale-on-4));
+    --glowyx-light-chart-scale-on-5: oklch(1 0 0);
+    --glowyx-dark-chart-scale-on-5: oklch(0 0 0);
+    --chart-scale-on-5: var(--glowyx-if-light, var(--glowyx-light-chart-scale-on-5))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-scale-on-5));
+    --glowyx-light-chart-scale-on-6: oklch(1 0 0);
+    --glowyx-dark-chart-scale-on-6: oklch(0 0 0);
+    --chart-scale-on-6: var(--glowyx-if-light, var(--glowyx-light-chart-scale-on-6))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-scale-on-6));
+    --glowyx-light-chart-scale-on-7: oklch(1 0 0);
+    --glowyx-dark-chart-scale-on-7: oklch(0 0 0);
+    --chart-scale-on-7: var(--glowyx-if-light, var(--glowyx-light-chart-scale-on-7))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-scale-on-7));
+    --glowyx-light-chart-diverging-on-1: oklch(1 0 0);
+    --glowyx-dark-chart-diverging-on-1: oklch(0 0 0);
+    --chart-diverging-on-1: var(--glowyx-if-light, var(--glowyx-light-chart-diverging-on-1))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-diverging-on-1));
+    --glowyx-light-chart-diverging-on-2: oklch(0 0 0);
+    --glowyx-dark-chart-diverging-on-2: oklch(0 0 0);
+    --chart-diverging-on-2: var(--glowyx-if-light, var(--glowyx-light-chart-diverging-on-2))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-diverging-on-2));
+    --glowyx-light-chart-diverging-on-3: oklch(0 0 0);
+    --glowyx-dark-chart-diverging-on-3: oklch(1 0 0);
+    --chart-diverging-on-3: var(--glowyx-if-light, var(--glowyx-light-chart-diverging-on-3))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-diverging-on-3));
+    --glowyx-light-chart-diverging-on-4: oklch(0 0 0);
+    --glowyx-dark-chart-diverging-on-4: oklch(1 0 0);
+    --chart-diverging-on-4: var(--glowyx-if-light, var(--glowyx-light-chart-diverging-on-4))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-diverging-on-4));
+    --glowyx-light-chart-diverging-on-5: oklch(0 0 0);
+    --glowyx-dark-chart-diverging-on-5: oklch(1 0 0);
+    --chart-diverging-on-5: var(--glowyx-if-light, var(--glowyx-light-chart-diverging-on-5))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-diverging-on-5));
+    --glowyx-light-chart-diverging-on-6: oklch(0 0 0);
+    --glowyx-dark-chart-diverging-on-6: oklch(0 0 0);
+    --chart-diverging-on-6: var(--glowyx-if-light, var(--glowyx-light-chart-diverging-on-6))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-diverging-on-6));
+    --glowyx-light-chart-diverging-on-7: oklch(1 0 0);
+    --glowyx-dark-chart-diverging-on-7: oklch(0 0 0);
+    --chart-diverging-on-7: var(--glowyx-if-light, var(--glowyx-light-chart-diverging-on-7))
+      var(--glowyx-if-dark, var(--glowyx-dark-chart-diverging-on-7));
+    --glowyx-base-primary: var(--glowyx-if-light, var(--glowyx-light-primary))
+      var(--glowyx-if-dark, var(--glowyx-dark-primary));
+    --glowyx-base-primary-foreground: var(--glowyx-if-light, var(--glowyx-light-primary-foreground))
+      var(--glowyx-if-dark, var(--glowyx-dark-primary-foreground));
+    --radius: 0.625rem;
+  }
+}

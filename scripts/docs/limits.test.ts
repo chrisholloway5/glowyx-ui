@@ -21,6 +21,7 @@ import {
   type Weights,
   weigh,
 } from "./limits.ts";
+import { foldersBeside } from "./other-addresses.ts";
 
 const items = [
   { kind: "component", id: "button", variants: null },
@@ -236,30 +237,30 @@ describe("judge", () => {
           ["search/components.json", 60_000],
           ["search/fonts.json", 41_000],
           ["search/texts.json", 60_000],
-          ["code/ours/a.tsx.json", 59_000],
-          ["code/ours/b.tsx.json", 61_000],
+          ["code/ours/a.json", 59_000],
+          ["code/ours/b.json", 61_000],
         ]),
       }),
     );
     expect(problems).toEqual([
       "Search: all names: 101 kB together, gzipped, over 100 kB",
-      "/code/ours/b.tsx.json: 61 kB gzipped, over 60 kB",
+      "/code/ours/b.json: 61 kB gzipped, over 60 kB",
     ]);
   });
 
   it("holds the whole site against what GitHub Pages takes", () => {
     const files = new Map([
-      ["docs/a.html", 740_000_000],
+      ["docs/a.html", 830_000_000],
       ["fonts/a/a.woff2", 91_000_000],
       ["index.html", 20_000_000],
     ]);
     const { rows, problems } = judge(weights({ files }));
     expect(problems).toEqual([
       "Fonts to look at: 91 MB together, over 90 MB",
-      "The whole site: 851 MB altogether, over 850 MB",
+      "The whole site: 941 MB altogether, over 940 MB",
     ]);
     const all = rows.find(({ title }) => title === "Whole site, by folder");
-    expect(all?.largest[0]).toEqual({ name: "/docs/", size: 740_000_000 });
+    expect(all?.largest[0]).toEqual({ name: "/docs/", size: 830_000_000 });
     expect(rows.at(-1)).toMatchObject({ unit: "files", count: 3 });
   });
 
@@ -284,6 +285,38 @@ describe("judge", () => {
       [2, "over"],
       [2, "over"],
     ]);
+  });
+
+  it("holds each address by itself, and fonts and live templates wherever they stand", () => {
+    const files = new Map([
+      ["docs/a.html", 700_000_000],
+      ["templates/shop/index.html", 400],
+    ]);
+    const live = new Map([
+      ["fonts/a/a.woff2", 91_000_000],
+      ["templates/shop/index.html", 200_000],
+      ["templates/shop/_next/static/a.js", 9_000_000],
+      ["code/a.json", 700_000_000],
+    ]);
+    const { rows, problems } = judge(weights({ files, others: new Map([["live", live]]) }));
+    // Together they are over 1.5 GB, and neither is over its own 940 MB.
+    expect(problems).toEqual([
+      "Fonts to look at: 91 MB together, over 90 MB",
+      "/templates/shop/: 9 MB beside its pages, over 8 MB",
+    ]);
+    // The page that leads on isn't a second page of the template.
+    expect(rows.find(({ title }) => title.startsWith("Live template"))?.count).toBe(1);
+    const whole = rows.filter(({ title }) => /by folder|: files/.test(title));
+    expect(whole.map(({ title, count }) => [title, count])).toEqual([
+      ["Site without its other addresses, by folder", 2],
+      ["Site without its other addresses: files", 2],
+      ['Address "live", by folder', 4],
+      ['Address "live": files', 4],
+    ]);
+    live.set("code/b.json", 150_000_000);
+    expect(judge(weights({ files, others: new Map([["live", live]]) })).problems.at(-1)).toBe(
+      'The address "live": 950.2 MB altogether, over 940 MB',
+    );
   });
 
   it("lets a live template have as many pages as it needs", () => {
@@ -346,6 +379,29 @@ it("reads an export", async () => {
   expect(weights.problems).toHaveLength(2);
   expect(weights.problems.join()).toMatch(/button.*gone\.js/);
   expect(weights.problems.join()).toContain("shop-home/index.html holds a file of the section");
+});
+
+it("reads what the build has put beside the export for another address", async () => {
+  const beside = `${out}-live`;
+  await put("templates/shop/index.html", '<meta http-equiv="refresh" content="0;url=/">');
+  await put("code/a/a.tsx.json", "[]");
+  await mkdir(join(beside, "code/b"), { recursive: true });
+  await writeFile(join(beside, "made.txt"), "1\n");
+  await writeFile(join(beside, "code/b/b.tsx.json"), JSON.stringify(heavy(3000)));
+  try {
+    const places = foldersBeside(out);
+    expect(places).toEqual([{ name: "live", out: beside }]);
+    const { files, others, late } = await weigh(out, items, undefined, places);
+    expect([...files.keys()].sort()).toEqual(["code/a/a.tsx.json", "templates/shop/index.html"]);
+    expect([...(others?.get("live")?.keys() ?? [])].sort()).toEqual([
+      "code/b/b.tsx.json",
+      "made.txt",
+    ]);
+    expect(late.get("code/b/b.tsx.json")).toBeGreaterThan(3000);
+    expect(late.has("code/a/a.tsx.json")).toBe(true);
+  } finally {
+    await rm(beside, { recursive: true, force: true });
+  }
 });
 
 it("writes sizes as people read them", () => {

@@ -218,13 +218,14 @@ describe("the numbers beside the goals", () => {
           components: { "0.10.0": 9000, "0.4.0": 1, "0.5.0": 1200 },
           hooks: { "0.5.0": 4 },
         },
-        groups: { forms: 8, "Sections and pages for apps": 4 },
+        groups: ["forms", "Sections and pages for apps"],
         pieces: {
           "0.5.0": { forms: { dial: "Dial | A knob.", knob: "Knob | Turns." } },
           "0.6.0": {
             "sections-work": { board: "Board | Tasks." },
             helpers: { angle: "Angle | 1." },
           },
+          later: { forms: { lever: "Lever | Tips." } },
         },
       }),
     );
@@ -236,17 +237,18 @@ describe("the numbers beside the goals", () => {
       "| Hooks | 0 | 4 |  |",
     ]);
     expect(textOf(groups).split("\n").slice(2)).toEqual([
-      "| Forms and inputs | 1 | +1 | 2 | 4 | 8 | 25\u00a0% `■■□□□□□□□□` |",
-      "| Sections and pages for apps | 1 | 0 | 1 | 2 | 4 | 25\u00a0% `■■□□□□□□□□` |",
-      "| **Together** | 2 | +1 | 3 | 6 | 12 | 25\u00a0% `■■□□□□□□□□` |",
+      "| Forms and inputs | 1 | +1 | +2 | **4** | 1 |",
+      "| Sections and pages for apps | 1 | 0 | +1 | **2** | 0 |",
+      "| **Together** | 2 | +1 | +3 | **6** | 1 |",
     ]);
+    expect(roadmapParts(library).ideas).toEqual({ words: "1" });
   });
 
   it("have every group of the plan in its list, and a step for each goal in its last version", () => {
     const own = JSON.parse(readFileSync(join(repo, PLAN), "utf8")) as Plan;
     const known = [...Object.keys(shelves), ...Object.values(shelves).flat()];
-    expect(Object.keys(own.groups).filter((name) => !known.includes(name))).toEqual([]);
-    const covered = Object.keys(own.groups).flatMap((name) => shelves[name] ?? [name]);
+    expect(own.groups.filter((name) => !known.includes(name))).toEqual([]);
+    const covered = own.groups.flatMap((name) => shelves[name] ?? [name]);
     expect(Object.values(shelves).flat().filter(isReact).sort()).toEqual(covered.sort());
     for (const [what, by] of Object.entries(own.steps)) {
       const [goal, version = ""] = own.goals[what] ?? [];
@@ -474,7 +476,7 @@ Bar Chart
     expect(textOf(parts["plan-0.6.0"] ?? {})).toContain("there are 7 React components.");
   });
 
-  it("leave a small version before the next what is planned for it, unless it is there already", async () => {
+  it("give a small version that is next what is ready, and what the last one didn't get", async () => {
     const own = plan({
       pieces: {
         "0.4.2": { forms: { late: "Late | It was forgotten." } },
@@ -483,9 +485,9 @@ Bar Chart
       },
     });
     const parts = roadmapParts(await made(...files.slice(0, 2), entry("component", "dial"), own));
-    expect(textOf(parts["plan-0.4.3"] ?? {})).toContain("**By name:** 1 to come.");
-    expect(textOf(parts["plan-0.4.3"] ?? {})).toContain("- **Forms and inputs:** Tree\n");
-    expect(textOf(parts["plan-0.5.0"] ?? {})).toContain("**By name:** 1 finished, 2 to come.");
+    expect(textOf(parts["plan-0.4.3"] ?? {})).toContain("**By name:** 1 finished, 2 to come.");
+    expect(textOf(parts["plan-0.4.3"] ?? {})).toContain("- **Forms and inputs:** Late, Tree\n");
+    expect(textOf(parts["plan-0.5.0"] ?? {})).toContain("**By name:** 1 to come.");
   });
 
   it("have a page for each version, with a tick at what is finished", async () => {
@@ -515,6 +517,32 @@ For: people who sell things.
 It is put together from 3 sections and components: 1 finished, 1 being made, 1 still to come.
 `);
     expect(pages["docs/roadmap/0.6.0.md"]).not.toContain("a hint");
+  });
+
+  it("have a page of their own while they are only ideas, and count for no version", async () => {
+    const library = await made(
+      ...files.slice(0, 2),
+      plan({
+        pieces: {
+          "0.5.0": { forms: { dial: "Dial | A knob." } },
+          later: { forms: { lever: "Lever | It tips." }, charts: { "pie-chart": "Pie | A cake." } },
+        },
+      }),
+    );
+    const page = roadmapPages(library)["docs/roadmap/later.md"] ?? "";
+    expect(page).toContain("# Ideas without a version\n\n2 pieces that have a name");
+    expect(page).toContain("- **Lever**: It tips.\n");
+    expect(page).not.toContain("- [ ]");
+    expect(page).not.toContain("to come");
+    const next = textOf(roadmapParts(library)["plan-0.5.0"] ?? {});
+    expect(next).toContain("**By name:** 1 to come.");
+    expect(next).toContain("there are 2 React components.");
+  });
+
+  it("don't make a version of the ideas once the plan has nothing else", async () => {
+    const own = plan({ pieces: { later: { forms: { lever: "Lever | It tips." } } } });
+    const { "next-version": next } = roadmapParts(await made(...files.slice(0, 2), own));
+    expect(next).toEqual({ words: "0.5.0" });
   });
 
   it("say which settings a component still lacks", async () => {
@@ -834,5 +862,158 @@ One component
       root,
     );
     expect(await outOfDate()).toEqual(["wiki/Roadmap.md"]);
+  });
+});
+
+describe("a small version that brings new things", () => {
+  const ROADMAP = "ROADMAP.md";
+  const PLAN_FILE = "scripts/roadmap/plan.json";
+  const MADE = "scripts/roadmap/making.json";
+  const EMPTY = "<!-- sync:next -->\n<!-- /sync:next -->";
+  const piece = (id: string, name: string) => ({
+    ...entry("component", id, { title: name }),
+    ...example(`${id}-basic`),
+    [`packages/ui/src/components/ui/${id}.tsx`]: `export const ${name} = 1;`,
+  });
+  const page = `# Roadmap
+
+Out now: <!-- sync:version -->0.1.0<!-- /sync:version -->
+
+<!-- sync:versions -->
+<!-- /sync:versions -->
+
+## What comes next
+
+### 0.1.1: two lamps
+
+- [x] A lamp
+
+${EMPTY}
+
+### 0.2.0: trees
+
+- [ ] A tree
+
+## What is out
+
+### 0.1.0: the first release
+
+The lamps come in [0.1.1](#011-two-lamps).
+`;
+  const bare = { pages: [], blocks: [] };
+  const template = (title: string) => ({ title, for: "All.", pages: {}, parts: "" });
+  const versions = {
+    pieces: {
+      "0.1.1": { forms: { dial: "Dial | A knob." } },
+      "0.2.0": {
+        forms: {
+          ...{ knob: "Knob | Turns.", tree: "Tree | It grows." },
+          ...{ bird: "Bird | It sings.", nest: "Nest | A home." },
+        },
+      },
+    },
+    templates: { "0.1.1": { shop: template("Shop") }, "0.2.0": { cafe: template("Cafe") } },
+  };
+  const base = {
+    ...shell,
+    ...released("0.1.0", { component: ["field"] }, { icons: 0, styles: 0 }),
+    ...piece("field", "Field"),
+    ...piece("dial", "Dial"),
+    // Planned for the version after, and made early.
+    ...piece("knob", "Knob"),
+    ...entry("template", "shop", { title: "Shop", ...bare }),
+    ...entry("template", "cafe", { title: "Cafe", ...bare }),
+    ...plan(versions),
+    ...making({
+      built: { forms: { nest: "Nest | A home." } },
+      begun: { forms: { bird: "Bird | It sings." } },
+    }),
+    [ROADMAP]: page,
+  };
+  const read = (root: string, path: string) => readFileSync(join(root, path), "utf8");
+  // What sync writes of the roadmap. The rest would ask for a whole template in every folder.
+  const sync = async (root: string) => {
+    const library = await loadLibrary(root);
+    const { text } = fill(read(root, ROADMAP), roadmapParts(library));
+    writeFiles([[ROADMAP, text], ...Object.entries(roadmapPages(library))], root);
+  };
+
+  it("is the next one while the plan has it, and says what rides with it", async () => {
+    const root = folderOf(base);
+    const { "next-version": next } = roadmapParts(await loadLibrary(root));
+    expect(next).toEqual({ words: "0.1.1" });
+    await sync(root);
+    const own = read(root, "docs/roadmap/0.1.1.md");
+    for (const name of ["**Dial**", "**Knob**", "### Shop (finished)", "### Cafe (finished)"])
+      expect(own).toContain(name);
+    // What is only being made for the version after stays there.
+    for (const name of ["Nest", "Bird", "Tree"]) expect(own).not.toContain(name);
+    const later = read(root, "docs/roadmap/0.2.0.md");
+    for (const name of ["**Nest**", "**Bird**", "**Tree**"]) expect(later).toContain(name);
+    expect(later).not.toContain("Cafe");
+  });
+
+  it("gets its page and leaves the plan, and what comes after stays", async () => {
+    const root = folderOf(base);
+    await sync(root);
+    const PAGE = "docs/roadmap/0.1.1.md";
+    const written = recordRelease(await loadLibrary(root), "0.1.1");
+    expect(written.map(([path]) => path)).toEqual([
+      ...[ROADMAP, PAGE, "scripts/release/released.json", PLAN_FILE, MADE],
+    ]);
+    writeFiles(written, root);
+    const after = JSON.parse(read(root, PLAN_FILE));
+    expect(after.pieces).toEqual({
+      "0.2.0": {
+        forms: { tree: "Tree | It grows.", bird: "Bird | It sings.", nest: "Nest | A home." },
+      },
+    });
+    expect(after.templates).toEqual({});
+    const own = read(root, PAGE);
+    expect(own).toContain("# What came with 0.1.1");
+    for (const name of ["**Dial**", "**Knob**", "**Shop**", "**Cafe**"])
+      expect(own).toContain(name);
+    expect(own).not.toContain("Tree");
+
+    await sync(root);
+    const out = read(root, ROADMAP);
+    expect(out).toContain("### 0.1.1: from 1 components to 3\n\n- A lamp\n\n| In 0.1.1 |");
+    expect(out).toContain("| [Whole templates](https://glowyx-ui.com/docs/templates/) | 2 | 2 |");
+    // A link to the section follows its new heading.
+    expect(out).toContain("come in [0.1.1](#011-from-1-components-to-3).");
+    expect(out).toContain("### 0.2.0: trees\n\n- [ ] A tree\n\n<!-- sync:next -->");
+    expect(roadmapParts(await loadLibrary(root))["next-version"]).toEqual({ words: "0.2.0" });
+  });
+
+  it("can bring whole templates alone", async () => {
+    const only = released("0.1.0", { component: ["field", "dial", "knob"] }, { icons: 0 });
+    const root = folderOf({ ...base, ...only });
+    await sync(root);
+    expect(read(root, ROADMAP)).toContain("not released yet: 2 more whole templates");
+    const written = recordRelease(await loadLibrary(root), "0.1.1");
+    expect(written.map(([path]) => path)).toContain("docs/roadmap/0.1.1.md");
+    writeFiles(written, root);
+    expect(read(root, ROADMAP)).toContain("### 0.1.1: more whole templates\n");
+    expect(JSON.parse(read(root, PLAN_FILE)).templates).toEqual({});
+  });
+
+  it("brings what was made early, though the plan has nothing for it", async () => {
+    const early = plan({ pieces: { "0.2.0": versions.pieces["0.2.0"] } });
+    const root = folderOf({ ...base, ...early });
+    await sync(root);
+    const written = recordRelease(await loadLibrary(root), "0.1.1");
+    expect(written.map(([path]) => path)).toContain("docs/roadmap/0.1.1.md");
+    writeFiles(written, root);
+    expect(read(root, "docs/roadmap/0.1.1.md")).toContain("**Knob**");
+    expect(JSON.parse(read(root, PLAN_FILE)).pieces["0.2.0"].forms.knob).toBeUndefined();
+  });
+
+  it("is where ROADMAP.md of the repository has the numbers of the next version", async () => {
+    const own = readFileSync(join(repo, ROADMAP), "utf8");
+    const { "next-version": next } = roadmapParts(await loadLibrary());
+    const [section = ""] = own
+      .split(/^(?=#{2,3} )/m)
+      .filter((block) => block.startsWith(`### ${(next as { words: string }).words}:`));
+    expect(section).toContain("<!-- sync:next -->");
   });
 });

@@ -15,6 +15,7 @@ import {
 } from "react";
 import { isScreen, screenNames, screens } from "./block-screens";
 import { chipClass } from "./chosen";
+import { isForeign } from "./live-talk";
 import { useWidth } from "./use-width";
 
 // Physical sides: left-0. The page in it shrinks towards its top left corner, whichever way this one reads.
@@ -166,10 +167,13 @@ export function SizedFrame({
 
   // It may have loaded before this page woke up. Without script nothing hides it.
   useLayoutEffect(() => {
-    const page = frame.current?.contentDocument;
-    const isThere = page?.readyState === "complete" && page.URL !== "about:blank";
+    const box = frame.current;
+    if (!box) return;
+    // One at another address doesn't say whether it has loaded, but it is on its way at least.
+    const page = isForeign(box) ? undefined : box.contentDocument;
+    const isThere = !page || (page.readyState === "complete" && page.URL !== "about:blank");
     setLoading(!isThere);
-    if (isThere && frame.current) there.current(frame.current);
+    if (isThere) there.current(box);
   }, [frame]);
 
   const choosing = columnWidth !== undefined && columnWidth >= CHOOSE_FROM;

@@ -28,7 +28,7 @@ const waffleChartProps = {
     type: "number",
     default: "the sum of the parts",
     description:
-      "The whole, when the parts don't fill it. The rest of the squares is muted. Parts that are more than it fill every square, and the text tells the true figure.",
+      "The whole, when the parts don't fill it. The rest of the squares are muted. Parts that are more than it fill every square, and the text tells the true figure.",
   },
   cells: {
     type: "number",

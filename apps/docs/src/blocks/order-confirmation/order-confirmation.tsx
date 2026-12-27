@@ -69,8 +69,11 @@ export interface OrderConfirmationProps extends Omit<SectionProps, "title" | "ch
   /** Where somebody who has only the link says who they are. */
   unlock?: Place | null;
   help?: (Place & { text: string }) | null;
-  /** Changes the email of the order and sends the confirmation again. Give back `{ error }` when it can't. */
-  onChangeEmail?: ((email: string) => OrderConfirmationAnswer) | undefined;
+  /**
+   * Changes the email of the order and sends the confirmation again. Give back `{ error }` when it can't. `null` when
+   * it is too late for that: the email then stands there without a button.
+   */
+  onChangeEmail?: ((email: string) => OrderConfirmationAnswer) | null | undefined;
   /** Makes an account of a guest's order. Without a guest nothing is offered. */
   onCreateAccount?: ((password: string) => OrderConfirmationAnswer) | undefined;
   /** Whether guests are offered an account. */

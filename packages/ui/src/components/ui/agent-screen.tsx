@@ -44,6 +44,7 @@ import { useStickToBottom } from "../../hooks/use-stick-to-bottom.js";
 import { formatDate, formatTimeOfDay } from "../../lib/date-format.js";
 import { formatDuration } from "../../lib/duration-format.js";
 import { cobalt } from "../../lib/glow.js";
+import { letterOf } from "../../lib/key-letter.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { isActive, type RunStatus, toRunStatus } from "../../lib/run-status.js";
 import { epochOf, type InstantLike, type TimeZoneId, toWallTime } from "../../lib/time-zone.js";
@@ -897,8 +898,7 @@ function RemoteScreen({ describedBy, typing }: { describedBy: string; typing: bo
     // These come as text. Safari marks the Enter that ends a word only by 229.
     if (event.nativeEvent.isComposing || event.keyCode === 229 || unknownKeys.has(event.key))
       return;
-    const isPaste =
-      (event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === "v";
+    const isPaste = (event.ctrlKey || event.metaKey) && !event.altKey && letterOf(event) === "v";
     if (isPaste) return;
     event.preventDefault();
     send(keyOf("keydown", event));

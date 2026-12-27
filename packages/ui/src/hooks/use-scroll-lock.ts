@@ -13,10 +13,11 @@ export interface UseScrollLockOptions {
 
 const LOCKED = "data-glowyx-scroll-locked";
 const GUTTER = "data-glowyx-scroll-gutter";
+const ROOM = "data-glowyx-scroll-room";
 
-// Attributes and rules, no inline styles: those hold one old value, and two locks that end in
-// another order than they began would put back the wrong one.
-const css = `[${LOCKED}=""],[${LOCKED}=body]>body{overflow:hidden!important}[${GUTTER}]{scrollbar-gutter:stable!important}`;
+// Attributes and rules, no inline styles but a variable of our own: the others hold one old value,
+// and two locks that end in another order than they began would put back the wrong one.
+const css = `[${LOCKED}=""],[${LOCKED}=body]>body{overflow:hidden!important}[${GUTTER}]{scrollbar-gutter:stable!important}[${ROOM}=left]{padding-left:var(--glowyx-scroll-room)!important}[${ROOM}=right]{padding-right:var(--glowyx-scroll-room)!important}`;
 
 const sheets = new WeakMap<Document, CSSStyleSheet>();
 
@@ -97,11 +98,40 @@ function holdTouches(): () => void {
   };
 }
 
+/** How wide it lays out what is in it. Html counts the gutter to its clientWidth, a box doesn't. */
+const widthOf = (element: HTMLElement) =>
+  element === document.documentElement ? element.offsetWidth : element.clientWidth;
+
+/**
+ * Safari before 18.2 knows no gutter, and WebKit keeps none for a scrollbar that the page draws
+ * itself. A padding then holds its place.
+ */
+function holdRoom(element: HTMLElement, width: number): void {
+  const room = widthOf(element) - width;
+  if (room < 1) return;
+  const style = getComputedStyle(element);
+  // From right to left a box has its scrollbar on the left. That of the page stays on the right.
+  const side = element !== document.documentElement && style.direction === "rtl" ? "left" : "right";
+  const own = style.getPropertyValue(`padding-${side}`);
+  const outside = element.offsetWidth;
+  element.style.setProperty("--glowyx-scroll-room", `${(Number.parseFloat(own) || 0) + room}px`);
+  element.setAttribute(ROOM, side);
+  // A box whose width is that of its content would grow by it.
+  if (element.offsetWidth !== outside) freeRoom(element);
+}
+
+function freeRoom(element: HTMLElement): void {
+  element.removeAttribute(ROOM);
+  element.style.removeProperty("--glowyx-scroll-room");
+}
+
 interface Locks {
   count: number;
   /** How many of them hold the scrollbar's place. */
   gutters: number;
   hadBar: boolean;
+  /** What it was before, with the scrollbar. */
+  width: number;
   free: () => void;
 }
 
@@ -126,6 +156,7 @@ function begin(element: HTMLElement): Locks {
   // The window scrolls by the overflow of html, or by that of body where html has none. On the wrong
   // one it would turn body into a scrolling box, and what sticks in it would let go.
   const onBody = isPage && !hasOverflow(element);
+  const width = widthOf(element);
   element.setAttribute(LOCKED, onBody ? "body" : "");
   const release =
     isPage && typeof CSS !== "undefined" && CSS.supports?.("-webkit-touch-callout", "none")
@@ -136,6 +167,7 @@ function begin(element: HTMLElement): Locks {
     gutters: 0,
     // Room on both sides is of the page's own making, and right as it is.
     hadBar: bar >= 1 && !/both-edges/.test(style.scrollbarGutter ?? ""),
+    width,
     free() {
       element.removeAttribute(LOCKED);
       release?.();
@@ -151,7 +183,13 @@ function hold(element: HTMLElement, keepGutter: boolean): () => void {
   locked.set(element, locks);
   locks.count += 1;
   if (keepGutter) locks.gutters += 1;
-  const update = () => element.toggleAttribute(GUTTER, locks.hadBar && locks.gutters > 0);
+  const update = () => {
+    const holds = locks.hadBar && locks.gutters > 0;
+    if (holds === element.hasAttribute(GUTTER)) return;
+    element.toggleAttribute(GUTTER, holds);
+    if (holds) holdRoom(element, locks.width);
+    else freeRoom(element);
+  };
   update();
   return () => {
     locks.count -= 1;

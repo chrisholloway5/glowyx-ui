@@ -90,6 +90,7 @@
  * className, and it keeps working there.
  */
 @source inline("cursor-grab cursor-not-allowed cursor-pointer max-w-lg max-w-sm py-6 stroke-2 -m-px inset-y-4 left-4 right-4");
+@source inline("divide-x divide-border");
 @source inline("sm:h-8 sm:h-10 sm:h-11 sm:size-10 sm:w-90 rounded-[calc(var(--radius)*4)]");
 
 /*
@@ -110,6 +111,13 @@
 
 /* The lines of divide-x between parts of ours, which the above takes away. */
 :where(.divide-x) > :not(br):where([data-slot]:not(:last-child)) {
+  border-inline-end-width: 1px;
+}
+
+/* And those between the columns of a TimePicker, whose own class is in a layer. An app's divide-x-0 goes first. */
+@source not inline("[@layer_glowyx-lines]:[&>:where(:not(:last-child))]:border-e");
+:where([data-slot="time-picker-columns"]:not([class*="divide-x"]))
+  > :not(br):where([data-slot]:not(:last-child)) {
   border-inline-end-width: 1px;
 }
 

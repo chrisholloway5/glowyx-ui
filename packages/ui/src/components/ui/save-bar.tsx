@@ -29,6 +29,7 @@ import {
   restoreFormSnapshot,
   takeFormSnapshot,
 } from "../../lib/form-changes.js";
+import { letterOf } from "../../lib/key-letter.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 import { isFocusable, tabbableIn } from "../../lib/tabbable.js";
 import {
@@ -625,7 +626,7 @@ export const SaveBar = forwardRef<HTMLElement, SaveBarProps>(function SaveBar(
     // Pressed once too often, it shouldn't save the page as a file.
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.shiftKey || event.altKey || event.ctrlKey === event.metaKey) return;
-      if (event.key.toLowerCase() === "s") event.preventDefault();
+      if (letterOf(event) === "s") event.preventDefault();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);

@@ -16,6 +16,7 @@ import { KeyboardTable } from "./props-table";
 import { SearchButton } from "./search/search-button";
 import { Tabs } from "./tabs";
 import { ThemeToggle } from "./theme-toggle";
+import { UseTheme } from "./themes/use-theme";
 import { VariantsTable } from "./variants-table";
 
 /** Set, the frame is drawn with all the classes that the library gives it, and says each look's name. */
@@ -34,7 +35,7 @@ afterEach(() => {
   isBare = false;
 });
 
-const file = codeFile("lib/one.ts", "ours");
+const file = codeFile("one", "lib/one.ts");
 
 const controls: readonly Control[] = [
   { part: "Button", prop: "children", kind: "text", start: "Save" },
@@ -64,6 +65,7 @@ function Frame() {
       />
       <CodeFiles files={[{ file, title: "lib/one.ts", source: "https://example.com", lines: 2 }]} />
       <CopyButton code="one" label="Copy one" />
+      <UseTheme id="theme-forest" title="Forest" />
       <Panel
         title="Button"
         stage="center"

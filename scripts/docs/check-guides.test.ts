@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { recipes, type Step } from "../../apps/docs/src/content/recipes.ts";
 import { REGISTRY_URL } from "../../apps/docs/src/content/site.ts";
@@ -35,7 +37,16 @@ describe("Following the guides", () => {
   });
 
   it("notices a build without our classes or the theme", () => {
-    expect(missingStyles(".bg-primary{} :root{--glow-1: red}")).toEqual([]);
-    expect(missingStyles("body{}")).toEqual([".bg-primary", "--glow-1:"]);
+    const button = ".a{background-color:var(--button-pressed,var(--primary))}";
+    expect(missingStyles(`${button} :root{--glow-1: red}`)).toEqual([]);
+    expect(missingStyles("body{}")).toEqual(["var(--button-pressed", "--glow-1:"]);
+  });
+
+  it("looks for a colour that Button still asks for", () => {
+    const source = readFileSync(
+      join(import.meta.dirname, "../../packages/ui/src/lib/button-variants.ts"),
+      "utf8",
+    );
+    expect(source).toContain("bg-(--button-pressed,");
   });
 });

@@ -2,14 +2,17 @@
 import "../../../../../packages/ui/test/setup";
 import { act, cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { sumMoney } from "glowyx-ui";
+import { type PlanPickerOption, sumMoney } from "glowyx-ui";
 import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { type PlanActions, SettingsPlans } from "./settings-plans";
 import * as data from "./settings-plans-data";
 import { pretend } from "./settings-plans-sample";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  sessionStorage.clear();
+});
 
 const { labels, current } = data;
 const { signal } = new AbortController();
@@ -86,6 +89,29 @@ describe("what one has", () => {
     await choose(/By the year/);
     expect(screen.getByText("$1,080 once a year")).toBeInTheDocument();
     expect(screen.getByText("$90")).toBeInTheDocument();
+  });
+
+  it("has one switch for the period, in its own words, also when a plan has no price for a year", async () => {
+    const plans = data.plans.map(
+      (plan): PlanPickerOption =>
+        plan.id === "starter" ? { ...plan, price: undefined, prices: { month: "5.00" } } : plan,
+    );
+    render(<SettingsPlans plans={plans} actions={actionsWith()} />);
+    await choose(/^By the year/);
+    expect(await screen.findByText(data.pickerLabels.shown("year"))).toBeInTheDocument();
+    expect(screen.getAllByRole("radiogroup")).toHaveLength(2);
+    expect(screen.getAllByText(/less by the year/)).toHaveLength(1);
+    expect(screen.queryByText(/Save|Monthly|Yearly/)).toBeNull();
+  });
+
+  it("can't be switched to another period while the change is on its way", async () => {
+    const { promise, resolve } = later();
+    render(<SettingsPlans actions={actionsWith({ change: vi.fn(() => promise) })} />);
+    await more();
+    await userEvent.click(await button("Pay $10.80 and change"));
+    const year = screen.getByRole("radio", { name: /^By the year/ });
+    expect(year).toHaveAttribute("aria-disabled", "true");
+    await act(async () => resolve());
   });
 });
 
@@ -273,6 +299,45 @@ describe("a change without an answer", () => {
     await waitFor(() => expect(change).toHaveBeenCalledTimes(2));
     expect(change.mock.calls[1]?.[0].key).toBe(change.mock.calls[0]?.[0].key);
   });
+
+  it("is the same one also after a reload, once it has a name to be kept as", async () => {
+    const quiet = vi.spyOn(console, "error").mockImplementation(() => {});
+    onTestFinished(() => quiet.mockRestore());
+    const keys: string[] = [];
+    const visit = async (keepAs: string | undefined, isLost: boolean) => {
+      cleanup();
+      const change = vi.fn(async ({ key }: { key: string }) => {
+        keys.push(key);
+        if (isLost) throw new Error("no answer");
+      });
+      render(<SettingsPlans actions={actionsWith({ change })} keepAs={keepAs} />);
+      await more();
+      await userEvent.click(await button("Pay $10.80 and change"));
+      await screen.findByText(isLost ? labels.offline : labels.done("Studio"));
+    };
+    await visit("plan-7", true);
+    expect(JSON.stringify({ ...sessionStorage })).toContain(keys[0]);
+    // Another workspace pays for itself.
+    await visit("plan-8", true);
+    expect(keys[1]).not.toBe(keys[0]);
+    await visit("plan-7", false);
+    expect(keys[2]).toBe(keys[0]);
+    // It has an answer by now.
+    await visit("plan-7", true);
+    expect(keys[3]).not.toBe(keys[0]);
+    // The page says that it went through, so the same change is a new one once somebody has gone back.
+    cleanup();
+    render(<SettingsPlans keepAs="plan-7" current={{ ...current, seats: 10 }} />);
+    expect(JSON.stringify({ ...sessionStorage })).not.toContain(keys[3]);
+    await visit("plan-7", true);
+    expect(keys[4]).not.toBe(keys[3]);
+    // Without a name nobody knows whose change it was.
+    sessionStorage.clear();
+    await visit(undefined, true);
+    await visit(undefined, true);
+    expect(keys[6]).not.toBe(keys[5]);
+    expect(sessionStorage).toHaveLength(0);
+  }, 30_000);
 
   it("is still spoken of once another change was refused", async () => {
     const change = vi

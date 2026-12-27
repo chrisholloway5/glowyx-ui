@@ -1,7 +1,7 @@
 /** Turns a scene into what the panel prints: coloured code, with a slot wherever a control writes. */
 import type { Run, Slot, Template } from "../../../apps/docs/src/site/panel/print.ts";
 import { inkTsx } from "./ink.ts";
-import type { Scene, Tag } from "./tags.ts";
+import { isOurs, type Scene, type Tag } from "./tags.ts";
 import { field, list } from "./tree.ts";
 
 /** A part of coloured code, by places in the text. */
@@ -104,8 +104,7 @@ export function moduleOf(
   for (const node of list(tree.program, "body")) {
     if (node.type !== "ImportDeclaration") continue;
     imports = node.end;
-    const source = field(node, "source");
-    if (source?.value !== "glowyx-ui") continue;
+    if (!isOurs(field(node, "source"))) continue;
     for (const each of list(node, "specifiers")) {
       const name = String(field(each, "imported")?.name);
       if (parts.has(name)) {

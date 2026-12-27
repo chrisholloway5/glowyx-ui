@@ -77,6 +77,18 @@ describe("exportImage", () => {
     expect(last()).toEqual({ width: 300, height: 400 });
   });
 
+  it("has no side longer than maxSide, and isn't made larger for it", async () => {
+    await exportImage(photo, { maxSide: 200 });
+    expect(last()).toEqual({ width: 200, height: 150 });
+    await exportImage(photo, { rotation: 90, maxSide: 200 });
+    expect(last()).toEqual({ width: 150, height: 200 });
+    // 400 times 201 / 400 is a hair less than 201.
+    await exportImage(photo, { maxSide: 201 });
+    expect(last()).toEqual({ width: 201, height: 150 });
+    await exportImage(photo, { maxSide: 5000 });
+    expect(last()).toEqual({ width: 400, height: 300 });
+  });
+
   it("never has more than maxPixels, and never a canvas that an iPhone leaves empty", async () => {
     await exportImage(photo, { maxPixels: 5000 });
     const { width = 0, height = 0 } = last() ?? {};

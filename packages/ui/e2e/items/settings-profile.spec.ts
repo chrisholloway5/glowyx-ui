@@ -104,3 +104,13 @@ test("saves a picture once, shows it on, and saves another of the same name", {
   await save.click();
   await expect(told).toContainText("This is a sample");
 });
+
+test("fits a phone with large text", { tag: "@engines" }, async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await openPiece(page, show);
+  // A page round it keeps some room at its sides.
+  await page.addStyleTag({ content: "html{font-size:200%}body{padding-inline:20px}" });
+  const choose = await page.getByRole("button", { name: "Choose a picture" }).boundingBox();
+  expect((choose?.x ?? 0) + (choose?.width ?? 999)).toBeLessThanOrEqual(300);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});

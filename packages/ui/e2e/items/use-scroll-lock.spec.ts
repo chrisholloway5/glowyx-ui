@@ -4,6 +4,11 @@ import { needs } from "./engines.js";
 import { fingersOn } from "./fingers.js";
 
 const open = fixture("../items/use-scroll-lock.fixture", "body{margin:0}");
+/** The page draws its scrollbar itself. WebKit gives that one its room, and takes the room away with it. */
+const openDrawn = fixture(
+  "../items/use-scroll-lock.fixture",
+  "body{margin:0}::-webkit-scrollbar{width:15px}",
+);
 
 // Scrollbars that take up room, which the tests' browser hides by itself.
 test.use({ launchOptions: { ignoreDefaultArgs: ["--hide-scrollbars"] }, hasTouch: true });
@@ -42,12 +47,47 @@ test("holds the page where it is, without a step to the side", async ({ page, br
   expect(await end(page)).toBe(before);
 });
 
-for (const [first, second] of [
-  ["first", "dialog"],
-  ["dialog", "first"],
+for (const [what, dir] of [
+  ["a scrollbar that the page draws", "ltr"],
+  ["one from right to left", "rtl"],
 ] as const) {
-  test(`${first} and then ${second}: free after both orders of closing`, async ({ page }) => {
-    await open(page);
+  test(`keeps the room of ${what}`, async ({ page, browserName }) => {
+    needs("scrollbars that take room", browserName);
+    await openDrawn(page);
+    await page.evaluate((dir) => {
+      document.documentElement.dir = dir;
+      document.documentElement.style.paddingRight = "10px";
+      scrollTo(0, 500);
+    }, dir);
+    const sides = () =>
+      page.getByTestId("header").evaluate((el) => {
+        const { left, right } = el.getBoundingClientRect();
+        return [left, right];
+      });
+    const before = await sides();
+    expect((before[1] ?? 0) - (before[0] ?? 0)).toBe((await page.evaluate(() => innerWidth)) - 25);
+    await set(page, { first: true });
+    await expect.poll(() => moves(page)).toBe(false);
+    expect(await sides()).toEqual(before);
+    expect(await place(page)).toBe(500);
+    await set(page, { first: false });
+    await expect.poll(() => moves(page)).toBe(true);
+    expect(await sides()).toEqual(before);
+    expect(await page.evaluate(() => document.documentElement.getAttribute("style"))).toBe(
+      "padding-right: 10px;",
+    );
+  });
+}
+
+for (const [first, second, drawn] of [
+  ["first", "dialog", false],
+  ["dialog", "first", false],
+  ["first", "dialog", true],
+  ["dialog", "first", true],
+] as const) {
+  const name = `${first} and then ${second}${drawn ? " with a drawn scrollbar" : ""}`;
+  test(`${name}: free after both orders of closing`, async ({ page }) => {
+    await (drawn ? openDrawn : open)(page);
     const before = await end(page);
     for (const leaves of [first, second]) {
       const stays = leaves === first ? second : first;
@@ -67,28 +107,61 @@ for (const [first, second] of [
   });
 }
 
-test("holds a body that scrolls by itself inside html", async ({ page }) => {
-  await open(page);
-  await page.addStyleTag({ content: "html,body{height:100%;overflow:auto}" });
-  const place = () => page.evaluate(() => document.body.scrollTop);
-  const wheel = async () => {
-    await page.mouse.move(20, 300);
-    await page.mouse.wheel(0, 120);
-    await page.waitForTimeout(150);
-  };
-  await wheel();
-  const before = await place();
-  expect(before).toBeGreaterThan(0);
-  const edge = await end(page);
-  await set(page, { first: true });
-  await expect(page.getByTestId("panel")).toBeVisible();
-  await wheel();
-  expect(await place()).toBe(before);
-  expect(await end(page)).toBe(edge);
-  await set(page, { first: false });
-  await wheel();
-  expect(await place()).toBeGreaterThan(before);
-});
+for (const dir of ["ltr", "rtl"] as const) {
+  test(`keeps the room in a box, ${dir}`, async ({ page, browserName }) => {
+    needs("scrollbars that take room", browserName);
+    await openDrawn(page, { dir });
+    const box = page.getByTestId("box");
+    const look = () =>
+      box.evaluate((el) => {
+        const inside = el.firstElementChild?.getBoundingClientRect();
+        return [el.getBoundingClientRect().width, inside?.left, inside?.right];
+      });
+    const before = await look();
+    expect((before[2] ?? 0) - (before[1] ?? 0)).toBe(200 - 2 * 6 - 15);
+    await set(page, { box: true });
+    await expect(box).toHaveCSS("overflow-y", "hidden");
+    expect(await look()).toEqual(before);
+    await set(page, { box: false });
+    await expect(box).toHaveCSS("overflow-y", "auto");
+    expect(await look()).toEqual(before);
+    // Where the width is that of the content, a padding would make the whole box wider.
+    await box.evaluate((el) => {
+      el.style.boxSizing = "content-box";
+    });
+    const [outside] = await look();
+    await set(page, { box: true });
+    await expect(box).toHaveCSS("overflow-y", "hidden");
+    expect((await look())[0]).toBe(outside);
+  });
+}
+
+for (const drawn of [false, true]) {
+  test(`holds a body that scrolls by itself inside html${drawn ? ", with a drawn scrollbar" : ""}`, async ({
+    page,
+  }) => {
+    await (drawn ? openDrawn : open)(page);
+    await page.addStyleTag({ content: "html,body{height:100%;overflow:auto}" });
+    const place = () => page.evaluate(() => document.body.scrollTop);
+    const wheel = async () => {
+      await page.mouse.move(20, 300);
+      await page.mouse.wheel(0, 120);
+      await page.waitForTimeout(150);
+    };
+    await wheel();
+    const before = await place();
+    expect(before).toBeGreaterThan(0);
+    const edge = await end(page);
+    await set(page, { first: true });
+    await expect(page.getByTestId("panel")).toBeVisible();
+    await wheel();
+    expect(await place()).toBe(before);
+    expect(await end(page)).toBe(edge);
+    await set(page, { first: false });
+    await wheel();
+    expect(await place()).toBeGreaterThan(before);
+  });
+}
 
 test("gives a short page no strip", async ({ page }) => {
   await open(page);

@@ -19,11 +19,19 @@ const modules = import.meta.glob<Record<string, unknown>>([
   "!**/*.test.tsx",
 ]);
 
-/** Comments may stand above it. */
+/** Comments may stand above it, and may name it themselves. */
+const isClientText = (text: string) =>
+  text.replace(/^(?:\s|\/\/[^\n]*\n|\/\*(?:[^*]|\*(?!\/))*\*\/)*/, "").startsWith('"use client"');
 const isClient = (path: string) =>
-  /^(?:\s|\/\/.*|\/\*[\s\S]*?\*\/)*"use client"/.test(
-    readFileSync(join(import.meta.dirname, path), "utf8"),
-  );
+  isClientText(readFileSync(join(import.meta.dirname, path), "utf8"));
+
+it("knows a client component by its first words, and not by a comment", () => {
+  expect(isClientText('"use client";\nimport')).toBe(true);
+  expect(isClientText('/* a * b */\n// c\n\n"use client";')).toBe(true);
+  expect(isClientText('// Kept free of "use client".\nimport')).toBe(false);
+  expect(isClientText('/* no "use client" */\nimport')).toBe(false);
+  expect(isClientText(`${"/* a */\n".repeat(200)}import`)).toBe(false);
+});
 
 /** The pieces, and which of them are client components. */
 const pieces = new Map<unknown, boolean>();

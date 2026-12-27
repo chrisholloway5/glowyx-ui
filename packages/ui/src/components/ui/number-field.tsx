@@ -3,9 +3,18 @@
 import { NumberField as BaseNumberField } from "@base-ui/react/number-field";
 import { cn } from "cn";
 import { MinusIcon, PlusIcon } from "lucide-react";
-import { type ComponentPropsWithoutRef, forwardRef, useContext, useEffect, useRef } from "react";
+import {
+  type ComponentPropsWithoutRef,
+  forwardRef,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { FieldVariantContext } from "../../hooks/field-variant-provider.js";
+import { useEarlyText } from "../../hooks/use-early-text.js";
 import { useFormReset, useOwnerValue, useResetValue } from "../../hooks/use-form-reset.js";
+import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
 import { type FieldVariant, fieldVariants } from "../../lib/field-variants.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
@@ -56,6 +65,16 @@ function holdPasteTo(maxLength: number): BaseNumberField.Input.Props["onPaste"] 
       event.preventBaseUIHandler();
     }
   };
+}
+
+/** Types the text that stands in the input once more, for React, which wasn't there the first time. */
+function typeAgain(input: HTMLInputElement) {
+  const { value } = input;
+  const { prototype } = (input.ownerDocument.defaultView ?? window).HTMLInputElement;
+  // React hears of a change only where the text isn't the one that it has seen last.
+  input.value = input.defaultValue;
+  Object.getOwnPropertyDescriptor(prototype, "value")?.set?.call(input, value);
+  input.dispatchEvent(new Event("input", { bubbles: true }));
 }
 
 export interface NumberFieldOwnProps {
@@ -138,6 +157,22 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
     // A reset of the form brings another input.
     if (input.current) numberScrubTargets.set(input.current, target);
   });
+  /** Where the caret was in a number that was typed before React was there, or that they had left it. */
+  const [early, setEarly] = useState<{ start: number | null; end: number | null } | "left">();
+  useEarlyText(input, (field) => {
+    const { selectionStart: start, selectionEnd: end } = field;
+    setEarly(field.matches(":focus") ? { start, end } : "left");
+    typeAgain(field);
+  });
+  // Once it has been drawn, which moves the caret to the end. Leaving the field brings a number to
+  // its limits, and that was missed too.
+  useIsomorphicLayoutEffect(() => {
+    if (early === "left") {
+      input.current?.dispatchEvent(new FocusEvent("focusout", { bubbles: true }));
+    } else if (early) {
+      input.current?.setSelectionRange(early.start, early.end);
+    }
+  }, [early]);
   const inherited = useContext(FieldVariantContext);
   // Only those that are given: Base UI's input has an autoComplete and an inputMode of its own,
   // which an undefined would take away.

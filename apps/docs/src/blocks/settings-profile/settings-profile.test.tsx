@@ -55,6 +55,37 @@ const save = () => screen.getByRole("button", { name: labels.save });
 /** Lets a pause in the typing pass, and whatever was answered meanwhile. */
 const wait = (time: number) => act(() => vi.advanceTimersByTimeAsync(time));
 
+describe("a field that isn't asked for", () => {
+  const { handle: _, job: _job, about: _about, links: _links, ...few } = profile;
+
+  it("isn't there, and neither is it on the card or in what is saved", async () => {
+    const onSave = vi.fn(async () => ({ ok: true as const }));
+    const check = vi.fn(async () => "free" as const);
+    render(<SettingsProfile profile={few} onSave={onSave} onCheckHandle={check} />);
+    for (const name of [labels.handle, labels.job, labels.about]) {
+      expect(screen.queryByLabelText(name)).toBeNull();
+    }
+    expect(screen.queryByRole("button", { name: labels.addLink })).toBeNull();
+    expect(card()).toHaveTextContent(profile.name);
+    expect(card()).not.toHaveTextContent("@");
+    await userEvent.type(field(labels.name), "son");
+    await userEvent.click(save());
+    await screen.findByText(labels.saved);
+    expect(onSave).toHaveBeenCalledWith(
+      { name: `${profile.name}son`, nickname: profile.nickname },
+      expect.anything(),
+    );
+    expect(check).not.toHaveBeenCalled();
+  });
+
+  it("may be any one of them, and the empty ones stay", () => {
+    render(<SettingsProfile profile={{ ...few, about: "", links: [] }} />);
+    expect(field(labels.about)).toHaveValue("");
+    expect(screen.getByRole("button", { name: labels.addLink })).toBeInTheDocument();
+    expect(screen.queryByLabelText(labels.job)).toBeNull();
+  });
+});
+
 describe("the short name", () => {
   it("drops an answer that comes late, for a text that is no longer there", async () => {
     vi.useFakeTimers();

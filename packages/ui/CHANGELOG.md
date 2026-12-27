@@ -1,5 +1,336 @@
 # glowyx-ui
 
+## 1.0.1
+
+**The licence has changed.** From this version on, Glowyx UI is free for non-commercial use only, under the [PolyForm Noncommercial License 1.0.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/LICENSE). Any commercial use, also inside a company or for a client, needs [a paid licence](https://glowyx-ui.com/docs/pricing/). Versions up to 0.3.0 came out under the MIT licence and keep it. That is why this version is called 1.0.1: a project with `^0.3.0` stays where it is until you choose to update.
+
+Glowyx UI is a React component library. 1.0.1 is for the apps of companies, where many people work on the same records and not everybody may do everything. It brings rights, approvals and logs, a data grid, a rich text editor, charts for watching systems, 68 more hooks, 36 colour themes, and the two whole templates that 0.3.0 lacked. There are 733 components, charts, effects and animated icons now, 64 more than in 0.3.0. Nothing was taken out or renamed.
+
+```bash
+npm install glowyx-ui@latest
+```
+
+New to it? [Getting started](https://glowyx-ui.com/docs/getting-started/) says which stylesheet to import. [Components](https://glowyx-ui.com/docs/components/) has a page for each one, with a live preview, its code and its props.
+
+### For apps in which many people work together
+
+What a component shows or hides is for the eye. Your server decides who may do what, and the page of each one says what it has to check.
+
+- **Rights.** Access List shows who may see or change something, and Rights Table which role may do what. Access Explainer says why somebody can't open a thing, and Access Gate stands in its place.
+- **Approvals.** Approval Chain shows who has to agree and whose turn it is, Decision Box takes the decision with its reason, and Two Person Release holds a change until a second person lets it go.
+- **What was changed.** Audit Entry is one line of a log in full, Data Diff puts two versions beside each other, Change Summary lists the changes before somebody saves, and Reason for Change asks why.
+- **Two people on one record.** Record Viewers shows who has it open, Field in Use keeps a field for whoever types in it, Changed Since Last Visit marks what is new, and Save Clash settles two saves field by field.
+- **Actions on many records.** Dry Run says what would happen, Bulk Result what did, and Deletion Check what hangs on the thing that is to go.
+- **Finding people and records.** People Picker, Record Picker, Scope Picker for parts of an organisation, and Company Lookup for a firm in a register.
+- **Knowing a customer.** Customer Card puts the main facts on one card, Contact Log keeps calls and visits, Stage Path shows how far a deal has come, Buying Group who takes part in it, and Field History who changed a value and when.
+- **Watching systems.** Gauge, Uptime Bar, Error Budget, Event Strip and Bullet Chart, Log Viewer for what a server writes, On Duty and Escalation Policy for who is called, and Alarm Strip and Mute Window for the alarms. Four sections put such pages together: Alert Inbox, Log Search, Status Page and Dashboard Filter Bar.
+
+### A data grid
+
+[Data Grid](https://glowyx-ui.com/docs/components/data-grid/) is a sheet of cells to read, mark and fill in with the keyboard, as in a spreadsheet. It draws only the rows and columns in view, so 100,000 rows by 200 columns stay quick. [Editing](https://glowyx-ui.com/docs/components/data-grid-editing/) adds fields for choices, days and long texts, a way to the next mistake, and undo. [Clipboard](https://glowyx-ui.com/docs/components/data-grid-clipboard/) copies and pastes, also from and to a spreadsheet, and shows a large paste before it is done. [Selection Sums](https://glowyx-ui.com/docs/components/selection-sums/) adds up what is marked. An app that imports none of it gets none of its script.
+
+### A rich text editor
+
+[Rich Text Editor](https://glowyx-ui.com/docs/components/rich-text-editor/) is a field for comments, articles and mails, with headings, lists, links and pictures. It has an address of its own, `glowyx-ui/rich-text-editor`, and an app that doesn't use it gets nothing of it.
+
+### Two more whole templates
+
+- **[Online Shop](https://glowyx-ui.com/docs/templates/shop/)** goes from the shelf to the thank-you page, and on to sending something back: search and filters, a basket with codes, delivery and tax by country, and a checkout in four steps.
+- **[Accounts and Billing](https://glowyx-ui.com/docs/templates/account-area/)** has what stands round an account: signing in and up, a second step, lost passwords, a team with roles and invitations, a plan and its bills.
+
+Both run without a key or a service, because a stand-in answers in place of your server. The readme of each says where your own goes, and what it has to check. As with all [our templates](https://glowyx-ui.com/docs/templates/), one command copies the project into a folder of yours. This one starts Online Shop:
+
+```bash
+npx create-next-app@latest my-shop --example "https://github.com/chrisholloway5/glowyx-ui/tree/v1.0.1/templates/shop"
+```
+
+**Nine of the ten templates move to Pro with 1.1.0,** which every [licence for commercial use](https://glowyx-ui.com/docs/pricing/) includes. Software Product stays free for non-commercial use. A copy that you made before then is yours to use as its LICENSE file says.
+
+### Also new
+
+- **Sections and pages.** [12 more to copy](https://glowyx-ui.com/docs/blocks/), 160 in all, among them Approval Queue, People Directory, Deals Board, Merge Duplicates, Payment Failed, and Usage and Limits.
+- **Hooks.** [173](https://glowyx-ui.com/docs/hooks/) in place of 105, for jobs such as choosing rows, picking files, searching a list, following an answer while a server writes it, or keeping a WebSocket alive. Those for loading and sending keep the old value while a new one comes, load long lists page by page, and send large files in pieces. Others close a dialog with the browser's Back, name the states that something can be in, or turn push messages on.
+- **Charts.** Chart Brush picks a stretch of a long chart, Series Picker the few lines to read out of many, and Chart Options holds the period and the comparison. Usual Range Chart draws this year over the years before, and Missing Data Chart shows where a table has holes.
+- **Themes.** [36 more](https://glowyx-ui.com/docs/themes/) beside the one that there was, each for light and dark. Some are quiet, such as Slate, Ink and Stone, some fit a trade, such as Clinic and Civic, and some are loud, such as Neon, Poster and Arcade. Each is one more stylesheet to import, and an app that takes none gets none of it.
+- **Less script.** A bundler now leaves out the parts of our files that you don't use. A whole page made of our components gets 3 to 23 kB lighter, gzipped, and Mobile Nav brings some 40 kB less to each page.
+- **Repairs.** What somebody types before a page from a server has woken up stays in more fields. A late error about an old value no longer holds a form back. With large text on a phone, more parts stay inside the page. In an app with Tailwind CSS, a menu opens without the browser styling the whole page again.
+
+### Before you update
+
+Every name and path of 0.3.0 is still there, and React, the browsers and the packages that it needs are the same as before. This is different:
+
+- **The Rich Text Editor needs Lexical, which you install yourself.** Nothing else does, so it isn't installed with `glowyx-ui`. [Its page](https://glowyx-ui.com/docs/components/rich-text-editor/) has the command.
+- **Two menus come a moment after the page:** the drawer of Mobile Nav and the menu of PaymentMethodActions. A press that is quicker opens them all the same. If your tests open one, let them wait for it.
+- **Field says something new in the console while you develop,** when it holds two controls with names or labels of their own. The second one was sent under the first one's name, and it still is. The message says what to write instead.
+- **A few things look different.** With large text on a phone, buttons, sums and names in Plan Picker, Pay Button, Avatar Upload, Address Form and Bar List take a second line. They were cut or ran out of the page. Autocomplete with `showClear` has one cross in a field of the type `search`, where it had two.
+- **The stylesheets are a little heavier.** `styles.css` is 245 kB gzipped and was 240 kB. With Tailwind CSS and `theme.css`, an app's stylesheet starts at 238 kB and started at 234 kB. With `glowyx-ui sources`, an app with only a Button has 7.2 kB, as before.
+- **The package** is 8.2 MB to download and 41 MB on disk, where 0.3.0 had 7.5 MB and 38 MB.
+- **In tests, import from a component's own path,** such as `glowyx-ui/button`. Whatever doesn't bundle loads 1,496 files behind an import from `glowyx-ui`, where it was 1,251, and 5 behind `glowyx-ui/button`, as before.
+- **Copied components stay as they are.** To update one, copy all of yours again together, because they share files that have changed.
+
+### Known faults
+
+- **Data Grid** doesn't know yet how to undo a row that was added or deleted: after a deletion, Ctrl+Z takes back the cell before it. Printed, it shows the part that is in view. Rows that a server sends part by part, and groups of rows, are for 1.1.0. We tried it with tables written as spreadsheets write them, and with no real spreadsheet program.
+- **Two controls in one Field:** a Field has one name, one label and one check. Two boxes `a` and `b` in one are sent as `b` twice, and a press on the label of the second ticks the first. It was the same in 0.2 and 0.3.0. Give each control a Field of its own, or a FieldItem in a Radio Group or Checkbox Group: [Field's page](https://glowyx-ui.com/docs/components/field/) shows how.
+- **An order, a booking or a payment that is sent again from a second tab:** a repeated try has the same id, so that your server can take it once, but a second tab has one of its own. In Checkout Parts and in the Restaurant template it is also a new one after a reload. Contact Booking, Table Booking, Food Checkout, Change Plan and Checkout in Steps keep it then. The page of each section, and the readme of the template, say what your server has to look at.
+- **Safari, while a dialog keeps the page from scrolling:** what is `fixed` to the right edge of the window moves by the width of the scrollbar. The page itself no longer does. [useScrollLock](https://glowyx-ui.com/docs/hooks/use-scroll-lock/) says more.
+- **A bar that sticks, in Chrome:** when your code moves the focus to a field in the bar while nothing else has it, the page moves once. `focus({ preventScroll: true })` keeps it still.
+- **Not tried by anybody yet:** the new parts on a real phone, in Safari itself and with a screen reader. Our tests run on a computer, in Firefox and in the engines of Chrome and Safari.
+- **Rich Text Editor:** a page that enforces Trusted Types stops it. The keyboards of Android and of Japanese or Chinese were only imitated, and so was a paste from Word.
+- **Online Shop:** in our tests with Safari's engine, the button that orders took no press twice in some forty orders. No order had gone out, and a second press ordered once. We think that it was still sliding into its place.
+- **Large text on a very narrow screen:** at a width of 280 px with text of twice the size, some long words are still cut, such as "confirmation" in the sections for orders.
+- **Previous and Next:** a title of more than three lines is cut there, and Chrome and Edge show no "…" for it on the side of the next page.
+- **Select in Safari's engine:** in our tests it shut right after it had opened, about once in a hundred times. We don't know yet why.
+- **`useImageColors`:** a `fallback` that is written straight into the call gives other `colors` in every render until the picture is read. An effect that depends on them and sets a state then never rests. Keep the `fallback` outside the component.
+
+### New
+
+#### Forms and inputs
+
+- **Certificate Field**: takes a certificate and its key by paste or file, says whose it is, who gave it out, until when it holds and whether both fit.
+- **Company Lookup**: find a firm in a register by name or number and show its legal name, address and state.
+- **Contact Log**: writes down a call, a visit or a mail: with whom, what came of it, a note, when and the next step, with a draft for each customer.
+- **Decision Box**: one person approves, refuses or sends back, with a reason where one is wanted, or hands the matter to somebody else.
+- **Field in Use**: keeps a field for the person who types in it, makes it read-only for the others with their name beside it, and lets it go when they stop.
+- **Inherited Setting**: shows that a setting comes from above, lets one set an own value and goes back to the common one.
+- **Institution Picker**: find a school, clinic or firm among thousands, remember it and go on to its sign-in.
+- **People Picker**: find colleagues and teams by name or role, see who is away, and add yourself in one press.
+- **Recipients Field**: To, Copy and Hidden copy with addresses as chips, groups, pasting of many and marked outsiders.
+- **Record Picker**: join records from another list, see them as linked chips, or create one at once.
+- **Recovery Phrase Field**: takes the twelve or twenty-four words that bring back a key, with help for each word and a check of the whole.
+- **Rich Text Editor**: a field for text with headings, lists, links and pictures, from `glowyx-ui/rich-text-editor`.
+- **Rights Table**: roles across and rights down, each cell allowed, denied, from the role above or only for one's own, with the changes that are not saved marked and counted.
+- **Scope Picker**: choose units of an organisation, with all below and exceptions.
+
+#### Dates and times
+
+- **Live Time Window**: sets the stretch of time a live page shows, moving on or held still, typed, stepped back or enlarged, with `useTimeWindow` for both ends.
+
+#### Data display
+
+- **Access Explainer**: says why a person can or can't open a thing, step by step, with the one that decides standing out and a way to ask for access.
+- **Access List**: people and groups with their rights, that say where they come from, keep the last owner and take back a change that the server refuses.
+- **Access List Add**: adds people to an Access List with a right and a note.
+- **Access List Link**: who gets in with a link, its address to copy and whether it asks for a password.
+- **Approval Chain**: who has to agree, in which order, who did and whose turn it is, with the buttons to decide in the open step.
+- **Audit Entry**: shows one line of a log in full: who, for whom, when in a named zone, from where, by which app, and the values before and after, with the raw record to copy.
+- **Buying Group**: the people at a customer who decide together, their part, whether they are for or against, who knows them and which part has nobody yet.
+- **Changed Since Last Visit**: marks the parts of a page that changed since the reader last saw it, with a bar that leads from one change to the next.
+- **Configuration Matrix**: the same settings in test, staging and live side by side, with what differs and what is missing.
+- **Customer Card**: who is writing or calling, with facts to copy, a warning on top and sections that load by themselves, beside the conversation.
+- **Data Diff**: what changed between two records or settings, path by path, with old and new value.
+- **Data Grid**: a sheet of cells to move through, mark and fill in with the keyboard, as in a spreadsheet. It draws only the rows and columns in view, so a hundred thousand rows by two hundred columns stay quick, and it asks your app for changes in one list. `DataGridStatus` is the line below it, and `useDataGrid` gives parts of your own what is marked.
+- **Data Grid Clipboard**: `useGridClipboard` copies, cuts and pastes cells of a `DataGrid`, to and from spreadsheets, without asking for a permission. One cell or a block fills what is marked, a dragged corner lets numbers, days and texts such as "Shelf 9" go on, and a large paste is shown before it is done, with rows to add for what is past the end.
+- **Data Grid Editing**: editors for choices, ticks, days, long texts, tags and links in a `DataGrid`, and a way to the next mistake with `DataGridNextError`. `useGridHistory` takes each deed back in one step, and `useGridRows` with `DataGridRowButtons` adds, copies and deletes rows.
+- **Domain Records**: the entries to set at a domain's provider, each to copy, with whether it was found.
+- **Escalation Policy**: the steps of an escalation as sentences, with the running one, and fields to change them.
+- **Field History**: a button at a field opens every value it has had, with who changed it, when and why, and brings an earlier one back.
+- **Log Viewer**: reads long and live logs: it follows the end until you scroll up, filters by level, searches, draws terminal colours and downloads, with `LogToolbar`, `useLogBuffer` and `parseLogLine`.
+- **On Duty**: who is on duty now and who comes next, with a telephone link and a way to stand in.
+- **Pending Value**: the value that counts beside the one that waits for a yes, with who changed it, since when and why.
+- **Queue Status**: how many wait in each queue, for how long and who is free, the worst first.
+- **Record Viewers**: shows who has a record open, in which part, and who is writing. `RecordViewersHere` stands beside one part.
+- **Refresh Control**: says how old the figures are, loads them again on a press or by a chosen rhythm, rests while the page is hidden and slows down after failures.
+- **Selection Sums**: sum, average, count, lowest and highest of the cells that are marked in a `DataGrid`, or of any values you give it, such as those of the ticked rows of a table. A press on a figure copies it, people choose which ones they see, and a hundred thousand cells are read in pieces while the page goes on answering.
+- **Stage Path**: the stages of a sale, case or application in one row, with what is needed before the next, how long it has been, and an end as won or lost.
+
+#### Navigation
+
+- **Recent Records**: the records that were open last, with pinned ones on top and a search, in a popover or a list; `useRecentRecords` keeps them in the browser.
+
+#### Overlays
+
+- **Change Summary**: lists each field with its old and new value before one saves, as a list or a dialog with Save, and lets each change be taken back.
+- **Deletion Check**: a delete dialog that shows what hangs on a thing, what stands in the way and from which day it may go.
+- **Mute Window**: a dialog that keeps alarms quiet for a set time with a reason, and a strip that says so.
+- **Reason for Change**: a dialog, or one call with `askReason`, that asks why a value is changed before the change counts.
+- **Save Clash**: when two people have saved the same record, what only one changed is joined and the rest is chosen field by field. `joinFields` does the joining alone.
+
+#### Feedback
+
+- **Access Gate**: shows, greys out or replaces a part of a page by the rights of whoever is signed in, with a word on why.
+- **Alarm Strip**: the alarms that are on in one strip, the gravest unseen first, each read out once.
+- **Bulk Result**: says what came of an action on many records, groups the failures by cause with another try for each, and copies or saves the list.
+- **Double Entry Warning**: shows the entries that look like the one being typed, with a way to open the old one or to say that it is a new one.
+- **Draft Notice**: says that a record has an unfinished draft, goes on with it, shows what differs or throws it away, with time to undo.
+- **Dry Run**: shows what an action would add, change and remove before it runs, and holds it until the number is typed when that is more than expected.
+- **Error Details**: folds the technical side of a fault away, with a number to name, to copy for support or to send. Mail addresses, tokens and long numbers are covered first.
+- **Two Person Release**: a change by one person waits until a second one releases or refuses it, with old and new value of each field in plain sight.
+
+#### Charts
+
+- **Bullet Chart**: figures against their targets and ranges, one row each, with a scale of its own or a shared one, and also where less is better.
+- **Chart Brush**: a small overview under a chart whose window picks the stretch the chart shows, by pointer, touch or keys, inside a chart or by itself for several. `ChartRangePresets` offers stretches such as "7 days" and "All".
+- **Chart Options**: the row above a chart for its period, step, comparison and kind of drawing, which folds into one button in a narrow place.
+- **Error Budget**: how much failure a promise allows in its window, how much is used, how fast it goes and when it will be gone. `errorBudget` gives the same figures.
+- **Event Strip**: every single event as a thin stroke on a time line, a row for each source, also lined up on a shared event.
+- **Gauge**: one reading on an arc of 180, 240 or 300 degrees, as a fill, a needle or a marker, with zones and a target.
+- **Missing Data Chart**: where a table has holes: a drawing of its rows and columns, the share of each column, and which gaps come together. `missingData` has the sums.
+- **Series Picker**: finds the few lines to read out of many, by search or by group, with a limit and a colour that each chosen line keeps. `useSeriesColors` hands the same colours to your chart.
+- **Uptime Bar**: a strip of days or checks that shows when a service was up, slow or down, with a shape for each state.
+- **Usual Range Chart**: this year's line over the usual range of the years before, with a sentence that says whether it is out of the ordinary. `usualRange` has the sums.
+
+#### Themes
+
+- **Arcade**: a theme in violet by day and coin yellow on violet by night, with square corners.
+- **Blossom**: a theme with a brown main colour among pale petals, which turns to pink by night.
+- **Blue**: a theme in a clear, friendly blue on white, for a product that has no colour of its own yet.
+- **Citrus**: a theme in lime green on a lemon page.
+- **Civic**: a theme for public services, square, plain and blue.
+- **Clinic**: a theme in white and aqua, clean and unalarming.
+- **Denim**: a theme in washed indigo, with the orange of its stitching by night.
+- **Desert**: a theme in baked earth on a page of sand.
+- **Dusk**: a theme in mauve by day and apricot by night.
+- **Emerald**: a theme in a deep green with a clean white page.
+- **Espresso**: a theme in roasted browns and crema.
+- **Flamingo**: a theme in hot pink and black, without a round corner.
+- **Forest**: a theme in fir green and bark, with a patch of low sun.
+- **Glacier**: a theme in ice blue and petrol, with sharp corners.
+- **Harbour**: a theme in navy by day, and in the white of sailcloth on navy by night.
+- **Ink**: a theme in black on white and nothing else. Colour is left to the content.
+- **Lavender**: a theme in greyed purple with sage beside it.
+- **Manuscript**: a theme in sepia ink and oxblood on cream paper, for long reading.
+- **Matcha**: a theme in the green of powdered tea on rice paper.
+- **Midnight**: a theme in indigo by day, with a moon-yellow button by night.
+- **Mint and Cocoa**: a theme in dark chocolate by day and cool mint by night.
+- **Neon**: a theme in magenta and cyan, at its brightest by night.
+- **Newsprint**: a theme in black ink on paper with one red, and square corners.
+- **Orange**: a theme in warm orange with near-black text.
+- **Polar Lights**: a theme in violet by day, and in green over a blue-black sky by night.
+- **Porcelain**: a theme in a single cobalt on white glaze.
+- **Poster**: a theme in flat primaries, blue by day and yellow on black by night, with square corners.
+- **Red**: a theme in a confident red with neutral greys. Its page shows how a button that deletes gets an outline, so that nobody takes it for the main one.
+- **Rose**: a theme in rose on a faint blush, with round corners.
+- **Slate**: a theme in cool grey and steel blue, for tools people keep open all day.
+- **Stone**: a theme in warm, undyed greys, for pages that belong to their photographs.
+- **Teal**: a theme in teal on frost, fresh, calm and a little technical.
+- **Terminal Green**: a theme in phosphor green on black glass.
+- **Two Inks**: a theme in pink and blue, as if printed with two inks.
+- **Velvet**: a theme in burgundy by day and gold on burgundy by night.
+- **Violet**: a theme in violet on a breath of lilac, with rose beside it.
+
+#### Hooks
+
+- **useAbortSignal**: hands out signals for requests that begin in an event. A newer one ends the one before, and so do a time limit and the end of the component.
+- **useAppUpdate**: tells when a new version of your app waits behind the open one, and changes to it when people say so. It watches the service worker that your app has registered, looks once an hour and when somebody asks, and never loads the page anew by itself.
+- **useBackToClose**: the browser's Back, and the back gesture of a phone, closes a dialog, a panel or a menu instead of leaving the page. Layers close one by one, the last one first, and an entry that isn't needed any more is taken out of the history again.
+- **useBoxSelect**: chooses many things by drawing a box around them with the mouse. The area scrolls along at its edge, Shift adds to what is chosen, and Escape takes the box back.
+- **useCaretPlace**: tells where the caret stands on the screen in an input, a textarea or an editor, and gives a popover its anchor there: for a list of commands or people right where somebody types.
+- **useChangeEffect**: runs an effect when a value changes and not when the component appears, and gives it the values from before.
+- **useComposing**: a new hook that tells whether a Japanese, Chinese or Korean word is still being put together, so that Enter doesn't send.
+- **useCrossFilter**: one set of rows for many charts, where a pick in one filters all the others. `rowsFor` gives each chart its rows without its own filter, so that its other bars stay.
+- **useDashboardState**: keeps a page's period, filters and chosen marks in the address, so that a link shows what its sender saw. `parseDashboardState` reads the same link on a server.
+- **useDeviceTilt**: tells how a phone is held and when it is shaken, and asks for its sensors where people have to allow it. The angles stay right when the phone is turned on its side.
+- **useDoublePress**: a new hook that tells one press from two, by mouse, pen and finger, with Shift+Enter from the keyboard.
+- **useDownload**: fetches a large file with its progress, a stop and a proper name.
+- **useDragScroll**: lets a mouse drag a row of cards, a board or a wide table along, as a finger does. It glides on when it is let go, ends at the stops of your CSS, and can move with an upright wheel too. **useDragGesture** has `touch="scroll"` for a drag that leaves fingers and the scrollbar to the browser.
+- **useEnterToNext**: lets Enter go to the next field and Shift+Enter to the one before, for people who enter numbers all day. In the last field it sends the form, begins again or does what you want.
+- **useEyeDropper**: picks a colour from anywhere on the screen with the browser's own dropper, and tells whether the browser has one.
+- **useFilePicker**: it opens the system's file dialog from any button, without an input of your own. `open()` gives the files that were chosen, or an empty list when the dialog was closed.
+- **useFormChanges**: tells which fields of a form differ from what is saved, without a library for forms, keeps what was typed while it saved as a change, and puts all fields back.
+- **useFrameMessages**: talks with the page in an iframe, or with the page around yours, and hears nobody else. What you send while the frame loads waits for it.
+- **useGamepad**: reads game controllers: which are there, which buttons are down and where the sticks are, with a call for each press and each release.
+- **useHoldRepeat**: repeats an action while a button is held, slowly at first and then faster, as the arrows of a number field do. A press for a moment runs it once, also with the keyboard.
+- **useHover**: a new hook that tells whether a mouse or pen rests on an element, with a wait to open and to close if you like.
+- **useInstallPrompt**: offers to install a web app at a moment of your choice instead of the browser's. It tells whether the browser has an offer, opens its question from a press, and says what the answer was.
+- **useItemList**: a new hook for a list or a set in state, whose entries keep their keys while they move and change.
+- **useKeyframes**: plays a short movement on an element when something happens, such as a shake after a wrong code or a flash of a row that changed, and tells how it ended. It keeps still with reduced motion and in a `MotionScope` that is paused.
+- **useListKeys**: a new hook with the keys of a mail program for a list of rows: arrows, Enter, Shift+Space and ranges, and one letter for an action, with one Tab stop.
+- **useLoad**: loads something for a page by a key, keeps the old value while the new one comes, and shares one request between parts.
+- **useLoadPages**: loads a long list page by page, without doubles, with an end and another try.
+- **useMediaRecorder**: records a stream that the page has, such as a camera, a shared screen or a canvas, into a file, with pauses, a longest time, and a reason for everything that can go wrong. `useVoiceRecorder` records with the same code, and no longer keeps old recordings alive on a stream that goes on.
+- **useMediaSession**: shows what plays on the lock screen, and lets its buttons and the keys of a headset drive your player.
+- **useMotionBudget**: says how much may move on the page now: everything, less while the battery runs low, data is saved or the page jerks, or nothing for people who asked for less motion.
+- **useMutationObserver**: runs your function when an element changes, whoever changed it: its children, its text or its attributes. For rich text editors, maps and widgets of others.
+- **useNotification**: tells people with a message of the system when they are in another tab or program, and takes it back when they return. It says when the system hasn't taken one, so that a Toast can.
+- **usePictureInPicture**: shows a video in the small window that stays above all others, and tells when it comes back, whether people closed that window or another video took it.
+- **usePlatform**: tells which system the visitor uses, to offer the right download first or to write ⌘ in place of Ctrl. `platformOf` tells it a server from the `User-Agent` header.
+- **usePlayInView**: plays a silent video while it is in view and pauses it when it isn't. A video that somebody has paused stays paused, and none begins by itself with reduced motion or while the browser saves data.
+- **usePosition**: it tells where the reader is on earth, how sure that is and why it isn't known. It never asks by itself: nothing goes to the browser until `ask` is called from a press, and the watch is cleared when the component goes.
+- **usePreload**: it loads pictures, sounds and fonts ahead of the moment they are needed, a few at a time, and says how far it has gone and when all of them are there. A file that does not come is named and never holds up the rest.
+- **usePushMessages**: turns push messages on and off for a device, those that come while your site is closed. It asks for the permission in the press, subscribes with your server's key and hands over the subscription, and ends it again when your server couldn't save it.
+- **useScreenShare**: shares a screen, a window or a tab, and tells when the sharing ends in the browser's own bar, so a call or a presentation can put its button back.
+- **useScript**: it loads somebody else's script once, when it is allowed, and says when it is ready. Two widgets that need the same script share one tag, and one that mounts later hears that it is ready though the load event has long passed.
+- **useScrollSync**: keeps two or more boxes that scroll in step, such as a text and its preview, or two versions side by side: by share for contents of different length, or by distance for rows of the same height.
+- **useSearchList**: finds items in a list while somebody types. Accents and the order of the words don't count, a slip of the pen is forgiven, and the letters that fit can be marked.
+- **useSelection**: which rows or cards are chosen, one by one, all at once, or a stretch with Shift. It goes by id, so sorting and filtering change nothing, and it gives the props for each `Checkbox` and for the one that stands for all.
+- **useSendOnLeave**: sends the last words when somebody closes the page or changes the app, once and without holding them up.
+- **useSharedState**: state that several parts of an app share without a provider or a package. `createSharedState` makes the store. A component reads only the part it chooses and renders again when that part changes, and the store can be written to from outside React, such as in a socket's handler.
+- **useShrinkImages**: makes photos smaller in the browser before they are uploaded, one after the other, says how many are ready, and leaves SVGs, pictures that move and files that wouldn't get smaller as they are. `exportImage` has the new option `maxSide`.
+- **useSmsCode**: takes the one-time code out of a text message, in Chrome with an Android phone, and hands it to your field. Anywhere else nothing happens, and people type the code or let their keyboard fill it.
+- **useSpatialFocus**: moves the focus with the four arrows to what stands next in that direction, for televisions, kiosks and boards.
+- **useSpeech**: reads a text aloud with a voice of the device, with pause and stop, and tells which word is spoken. Long texts don't break off, and it falls silent with the page.
+- **useSpring**: a number that goes to its target on a spring and keeps its speed when the target changes on the way. It renders, or writes into a style by hand.
+- **useStateMachine**: names the states something can be in and the events that lead from one to the next, so that the others can't happen. A state can begin something as it is entered, end it as it is left, and give up after a time, and TypeScript checks every name.
+- **useSteadyValue**: a new hook that keeps handing out the same object while its content is the same, and `sameContent`, which compares it.
+- **useStuck**: tells when an element with `position: sticky` is stuck to its edge, such as to give a header or the first column of a table a shadow. It renders only when that changes.
+- **useTaskQueue**: works through many jobs one after the other or a few at a time, with pause, order, stop and another try.
+- **useTextFinder**: finds words in a part of the page and marks them without touching its elements, as Ctrl+F does. It says how many places there are and which is the present one, goes from one to the next, and follows the content when that changes.
+- **useTextSelection**: the text somebody has selected inside an element, and where it stands, for a small bar of your own with "Quote" or "Comment" beside the words.
+- **useTextStream**: reads an answer while your server is still writing it, as plain text, as events or line by line, and lets people stop it or try again. No letter and no event breaks where the network cuts it, and an old answer never writes into a new one. `readTextStream` does the same without React.
+- **useTurnGesture**: follows a finger, pen or mouse round the middle of an element, for knobs, dials and wheels. It counts on over the top and beyond a full turn.
+- **useTween**: leads a number to its new value over time, for charts, meters and sums. It starts from what is shown, and goes there at once for people who asked for less motion.
+- **useTwoFingers**: follows two fingers on an element, how far apart they are, how far they have turned and where they are, to make something larger or turn it by hand.
+- **useUncaughtErrors**: hears of errors that nobody caught, in a click, a timer or a promise, to send them to your own service. One that comes again and again is reported once a minute, with its count.
+- **useUpload**: sends large files in pieces, with progress, pause, another try and going on after a cut or a new load.
+- **useVariant**: gives each visitor one of several versions by chance, and the same one at the next visit. Nobody sees one version turn into another, and a server can choose instead.
+- **useVideoStills**: takes pictures out of a film in the browser, a file or an address, one after the other: to choose a cover from, or for a strip above a timeline.
+- **useViewTime**: how long somebody has really looked at an element. The time runs while enough of it is on screen, the tab is in front and there is a move now and then, and is told when the looking ends.
+- **useViewTransition**: moves the page from its old look to a new one with the browser's own view transitions, and lets one element grow out of another. It waits until React has drawn the change, and takes the names away again.
+- **useWebSocket**: a WebSocket that comes back after a cut, with pauses that grow, and at once when the network does. It finds a dead connection, asks for a fresh address at each try and can keep messages until it is open.
+- **useWorker**: does heavy work in a worker, so that typing and scrolling stay smooth, with progress, a way to stop, and an answer for every run.
+
+#### Functions and helpers
+
+- **diffObjects**: says what differs between two records or settings, path by path.
+- **fileNameOf**: the name of a file from the `Content-Disposition` of an answer, without folders or hidden signs.
+- **readCertificate**: reads from a PEM text whom a certificate is for, who gave it out, its names and until when it holds.
+- **sendWithProgress**: sends a body like `fetch`, and tells how much of it has gone.
+
+### Changes and fixes
+
+- **A Button takes the colour of its press from `--primary-active`** if your theme, or one of our brand colours, has one: a button that is nearly black or nearly white shows that it is pressed too. A `className` with a fill of its own still wins, and without such a variable a Button looks as it did.
+- **Address Form**: with large text on a phone the words for a second line break, and the page is no wider than the window.
+- **Calendar**: with `caption="menus"` in a Field, a press on the label no longer opens the list of months, and screen readers hear "Choose a month" and "Choose a year" again. Both menus had the Field's label instead.
+- **decimal-text:** `formatDecimal` and `parseDecimal` keep their formatters, so a long column of numbers is written many times faster.
+- **Field** says in development when it holds a second control with a name or a label of its own. A Field has one name, one label and one check, so two ticked boxes `a` and `b` in one were sent as `b` twice, and a press on the label of the second ticked the first. The warning says what to do: a Field for each control, and a FieldItem for each option of a Radio Group or Checkbox Group. Its page shows how. In production nothing changes.
+- **Kanban**: with `sorted` the cards of a column keep an order of their own, such as by day. They only go to another column or lane, and the menu of a card has no Move up and Move down.
+- **Mobile Nav** brings some 40 kB less script to each page, gzipped: its drawer is fetched once the page stands, or with the first press. When it can't be fetched, `onOpenChange` gets the reason `load-error`, and the next press tries again. If your tests open the menu, let them wait for the dialog.
+- **Parse ANSI**: an emoji that is cut in two by the end of a part no longer leaves a "�" behind it in Node 24 and in browsers with the same engine.
+- **PaymentMethodActions fetches its menu after the page.** The button is there from the start, and a press that comes before the menu opens it all the same.
+- **Record Panel** and `useRecordPanel`: closing a question about unsaved changes and the record in one press no longer brings the record back, and after a reload with a record open the page goes back to its old place again.
+- **Shortcuts with a letter**: they work on Russian, Greek, Arabic and other keyboards too, by the place of the key. Ctrl or Cmd + A chooses all in Listbox, Tree View, Tree Select and `useTree`; Z and Y undo and redo in Image Markup and Mask Painter; Z takes back a paste in Key Value Editor and Prompt Input; C copies a line in JSON Viewer; V pastes into Agent Screen; and Save Bar's S no longer saves the page as a file when nothing has changed. A letter typed alone still finds the names that begin with it.
+- **useGridCells**: Ctrl or Cmd with an arrow key goes to the first or last cell that way, and marks up to there with Shift.
+- **useGridCells**: marks all cells with Ctrl + A also on keyboards with other letters, such as Greek, Russian or Arabic ones.
+- **useScrollLock**: in Safari the page no longer grows by the width of its scrollbar while it is locked, neither before 18.2 nor with a scrollbar that you draw with `::-webkit-scrollbar`. What is `fixed` to the right edge still moves there.
+- **Your app gets less script.** A bundler now leaves out the parts of our files that you don't use, with all that only they need. A whole page made of our components gets 3 to 23 kB lighter, gzipped, and a page with PaymentMethodPicker but without its PaymentMethodActions 61 kB.
+- Date Presets, Pickup Picker, Voice Picker, Returns Picker and Add-on Picker give each of their controls an id of its own. In a Field they all had the same one.
+- `Autocomplete` with `showClear` has one cross in a field with `type="search"`, and no longer the browser's beside its own.
+- With large text on a phone, the words of the buttons of an Avatar Upload take a second line. The buttons ran out of the page before.
+- In large text on a phone the numbers of a Bar List go below the names, which were cut inside a word before.
+- Date Field, Time Field and Date Range Field keep what somebody types before a server's page has woken up, also a whole date in the first part, and a part that had the focus by then takes the next digit.
+- Finding letters in text with accents takes about half the time, in Search Highlight, Listbox, Transfer List and wherever else found letters are marked.
+- Form, and all that sends with it: when somebody mends a field while the server still answers about its old value, the late error doesn't hold the form back any more.
+- With React 18, the offer of Language Switcher follows the browser's languages back as well.
+- The finder of a Size Guide and an address in Contact Details read a text with thousands of spaces at once. A few thousand in a field of the finder stopped the page for seconds.
+- With React 18, OTP Field no longer warns in the console of ids that differ, on a page from a server while you develop.
+- Pay Button takes `warning` and `error` in its `labels`: the word that a screen reader reads before an unclear payment or a refusal was always English.
+- A sum that is wider than Pay Button takes a second line. It ran out of the button at its end, with large text on a phone.
+- With large text on a phone, the words in the cards of a Plan Picker stand below the radio button and are no longer cut into letters. "Your plan now" ran out of its card there, and takes a second line now.
+- In a narrow box, or with large text on a phone, the number of a Quantity Stepper no longer lies over its plus button.
+- In an app with Tailwind CSS, let a menu, a dialog or a message open without the browser working out the styles of the whole page again. On a test page with a table of 100 rows it was 522 elements each time, and now it is 22, as with `glowyx-ui/styles.css`. It came from the lines between the columns of TimePicker, which look as before. Tailwind's own `space-x-*`, `space-y-*`, `divide-x` and `divide-y` do the same to a page, so a page that has one of them in its own code keeps that work.
+- useAsyncAction takes `failedMessage`: what its `error` says when the action failed without a reason. Agent Plan and Edit Conflict Dialog say it in the app's own words then. They said "The action failed.", in English on every page.
+- `useEdgeInset`, and all bars that use it: when your code moves the focus from something else to a field in the bar, the page stays where it is in Chrome too. While nothing has the focus, call `focus({ preventScroll: true })`.
+- Search Field, Data Table Search and Input Group in a bar that sticks, such as a Navbar: the shortcut, the cross that clears and a press on the icon no longer scroll the page in Chrome. It jumped by some 300 px.
+- A Settings Row Label can name a control that is a group, such as Segmented Control: pass `nativeLabel={false}` and `render={<span />}`.
+- With React 18, Shop Picture keeps the drawing that a server has sent while the browser fetches its own. It was taken away and drawn again where the part around it changed at once.
+- Navbar, Sticky Bar, Bottom Nav and AppShellHeader with `hideOnScroll`: when Tab leads into a bar that has left, the bar is there at once and the page stays where it is. It jumped by up to 600 px before.
+- `useEdgeInset`, and all bars that use it: Tab to a field in a bar whose section is still out of sight brings that field into view again in Chrome. The page stayed where it was, and the focus was nowhere to be seen.
+- The search of a Data Table keeps what somebody types before a server's page has woken up, and looks for it. It emptied the field.
+- After something was dragged on the page, Tags Input makes a tag of the text that is left in it, as at any other time. It stayed text until the next press.
+- Autocomplete, Number Field and Quantity Stepper: what somebody types into a server's page before its script has arrived stays, and the app is told of it.
+- Tour goes on when the target of a step is hidden in the moment before the light is on it. It stayed at that step before.
+
 ## 0.3.0
 
 Glowyx UI now has 669 components, charts, effects and animated icons. 0.2 had 416. New beside them are whole templates, and sections and pages to copy.

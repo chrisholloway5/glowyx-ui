@@ -67,7 +67,7 @@ Five minutes are enough:
    | Support contact | `https://github.com/chrisholloway5/glowyx-ui/issues` |
 
    ```text
-   The components of Glowyx UI, a free React library, as a Figma kit. It is made from the code, so names, variants, sizes and colours are the same in both.
+   The components of Glowyx UI, a React library, as a Figma kit. It is made from the code, so names, variants, sizes and colours are the same in both.
 
    • Components with their variants, and with hover, focus and pressed
    • Light and dark
@@ -80,10 +80,10 @@ Five minutes are enough:
    Components: https://glowyx-ui.com/docs/components/
    Code: https://github.com/chrisholloway5/glowyx-ui
 
-   The code is free under the MIT licence. Some of the small drawings inside the components are from Lucide (lucide.dev, ISC licence).
+   The code is free for non-commercial use. Some of the small drawings inside the components are from Lucide (lucide.dev, ISC licence).
    ```
 
-   Figma publishes every free file under the licence CC BY 4.0: anybody may use and change it, and names where it is from.
+   **Don't publish it as it is.** Figma puts every free file under the licence CC BY 4.0: anybody may then use it for anything, commercial work too. That goes against the [licence of Glowyx UI](../LICENSE) from 1.0.1 on. The owner decides first whether the kit may be an exception.
 
 3. Read it through and press **Publish**. Everybody can see the file from then on.
 4. If the icons have a file of their own, publish it the same way, as `Glowyx UI icons`. Put the address of each file into the description of the other.

@@ -78,6 +78,18 @@ function WithPopup() {
   );
 }
 
+/** One part with a class of its own and a prop that only an input can carry. */
+function Boxed() {
+  const { segments } = useDateSegments({
+    parts: dateFieldOrder("en-GB"),
+    locale: "en-GB",
+    timeZone: "UTC",
+  });
+  const [segment] = segments;
+  if (!segment || segment.type === "literal") return null;
+  return <DateSegment segment={segment} className="mine" aria-describedby="help" />;
+}
+
 const part = (name: string) => screen.getByRole("spinbutton", { name }) as HTMLInputElement;
 const texts = () =>
   screen.getAllByRole("spinbutton").map((input) => (input as HTMLInputElement).value || "-");
@@ -524,6 +536,16 @@ describe("what is heard", () => {
     expect(part("day")).not.toHaveAttribute("aria-valuenow");
     expect(part("day")).toHaveAttribute("aria-valuemax", "31");
   });
+});
+
+it("puts className on the box and every other prop on the input", () => {
+  render(<Boxed />);
+  const input = part("day");
+  const box = input.parentElement;
+  expect(box?.getAttribute("data-slot")).toBe("date-segment");
+  expect(box?.className).toContain("mine");
+  expect(input.getAttribute("aria-describedby")).toBe("help");
+  expect(input.className).not.toContain("mine");
 });
 
 it("focuses the first empty part from a press beside them", () => {

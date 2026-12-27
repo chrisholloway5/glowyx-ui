@@ -235,6 +235,32 @@ describe("when there is no record", () => {
     expect(document.activeElement).toBe(document.body);
   });
 
+  it.each([
+    [{ missing: "deleted" }, labels.deleted("C-14")],
+    [{ missing: "denied" }, labels.denied],
+  ] as [data.Found, string][])("keeps what was being written: %o", async (found, title) => {
+    const own = server();
+    await draw({ server: own });
+    await press(labels.changeGroup("Service contract"));
+    await change("Contract", "NC-2292");
+    own.open.mockResolvedValueOnce(found);
+    fireEvent(window, new Event("online"));
+    expect(await screen.findByRole("heading", { level: 1, name: title })).toBeTruthy();
+    const kept = screen.getByRole("region", { name: labels.unsaved });
+    expect(within(kept).getByRole("term").textContent).toBe("Contract");
+    expect(within(kept).getByRole("definition").textContent).toBe("NC-2292");
+  });
+
+  it("speaks of nothing that was written when nothing was", async () => {
+    const own = server();
+    await draw({ server: own });
+    await press(labels.changeGroup("Service contract"));
+    own.open.mockResolvedValueOnce({ missing: "deleted" });
+    fireEvent(window, new Event("online"));
+    await screen.findByRole("heading", { level: 1, name: labels.deleted("C-14") });
+    expect(screen.queryByText(labels.unsaved)).toBeNull();
+  });
+
   it("offers to try again when it can’t be loaded", async () => {
     const own = server();
     own.open.mockRejectedValueOnce(new TypeError("Failed to fetch"));

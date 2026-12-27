@@ -1,5 +1,6 @@
 import { converter } from "culori";
 import { describe, expect, it } from "vitest";
+import { loadItems } from "../../items/load.ts";
 import { resolveColor } from "../resolve.ts";
 import { brands, brandValues } from "./brand.ts";
 import { measured, ratioOf, themeLooks, type Values, weak } from "./colour-checks.ts";
@@ -24,6 +25,11 @@ const lifted = (values: Values, mode: Mode): Values => ({ ...values, ...contrast
 const besideCharts = (pairs: readonly string[]) =>
   pairs.filter((pair) => !/ chart-(?!grid|axis)/.test(pair));
 
+/** The files of the themes that say in their entry that their main colour has no hue. */
+const hueless = (await loadItems()).flatMap((item) =>
+  item.kind === "theme" && "hueless" in item && item.hueless ? [`${item.id}.css`] : [],
+);
+
 const cases = themeLooks.flatMap(({ name, mode, values: own }) =>
   [["its own grey", {}] as const, ...Object.entries(grays)].flatMap(([gray, each]) => {
     const quiet = "hue" in each ? grayValues(each, mode) : {};
@@ -31,6 +37,8 @@ const cases = themeLooks.flatMap(({ name, mode, values: own }) =>
     return darks.map(([night, given]) => ({
       name: `${name}, ${gray}, ${night}`,
       mode,
+      own,
+      isHueless: hueless.some((file) => name.startsWith(file)),
       /** With each brand, and with and without the clear signals. */
       looks: [undefined, ...Object.values(brands)].flatMap((brand) =>
         [false, true].map((clear): Values => {
@@ -89,14 +97,22 @@ describe("the mode for more contrast", () => {
     expect(label).toBeGreaterThanOrEqual(4.5);
   });
 
-  it.each(cases)("$name: the main colour keeps its hue", ({ looks, mode }) => {
+  it.each(cases)("$name: the main colour keeps its hue", ({ looks, mode, own, isHueless }) => {
     for (const look of looks) {
       const [before, after] = [look, lifted(look, mode)].map((values) =>
         oklch(resolveColor("var(--primary)", values)),
       );
+      // Black, white or a grey gets no hue either, until a brand colour is laid over the theme. This mode
+      // moves it towards the text, so with one of our tinted greys it may have as much of a tint as that.
+      if (isHueless && look.primary === own.primary) {
+        const text = oklch(resolveColor("var(--foreground)", lifted(look, mode)));
+        expect(before?.c ?? 0).toBeLessThan(0.01);
+        expect(after?.c ?? 0).toBeLessThan(Math.max(0.01, text?.c ?? 0));
+        continue;
+      }
       const turned = Math.abs((((before?.h ?? 0) - (after?.h ?? 0) + 540) % 360) - 180);
       expect(turned).toBeLessThan(15);
-      expect(after?.c ?? 0).toBeGreaterThan(0.03);
+      expect(after?.c ?? 0, "without a hue the theme's entry says hueless").toBeGreaterThan(0.03);
     }
   });
 

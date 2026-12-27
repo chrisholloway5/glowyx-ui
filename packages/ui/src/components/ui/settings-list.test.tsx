@@ -8,6 +8,7 @@ import { Button } from "./button.js";
 import { Field, FieldError, FieldLabel } from "./field.js";
 import { Form } from "./form.js";
 import { Input } from "./input.js";
+import { SegmentedControl, SegmentedControlItem } from "./segmented-control.js";
 import {
   SettingsGroup,
   SettingsList,
@@ -83,6 +84,25 @@ describe("SettingsRow", () => {
     rerender(<Row disabled />);
     expect(screen.getByRole("switch")).toHaveAttribute("aria-disabled", "true");
     expect(screen.getByTestId("row")).toHaveAttribute("data-disabled");
+  });
+
+  it("names a control that is a group, whose name is no label of HTML", async () => {
+    const { container } = render(
+      <SettingsRow>
+        <SettingsRowLabel nativeLabel={false} render={<span />}>
+          Calendar
+        </SettingsRowLabel>
+        <SettingsRowControl>
+          <SegmentedControl defaultValue="ask">
+            <SegmentedControlItem value="ask">Ask</SegmentedControlItem>
+            <SegmentedControlItem value="never">Never</SegmentedControlItem>
+          </SegmentedControl>
+        </SettingsRowControl>
+      </SettingsRow>,
+    );
+    expect(screen.getByRole("radiogroup", { name: "Calendar" })).toBeInTheDocument();
+    expect(container.querySelector("[for]")).toBeNull();
+    await expectNoA11yViolations(container);
   });
 
   it("takes a ref, a className and what else a div takes", () => {

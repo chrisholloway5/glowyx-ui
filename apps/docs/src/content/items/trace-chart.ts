@@ -289,7 +289,7 @@ const steps = spans.map((span) => ({
     {
       id: "running",
       title: "A trace that still runs",
-      text: "Leave `end` out and pass `now`, from a timer or with each message of the stream: the bars grow to it, and fade at their end. With `foldGaps` a run that waited for a person over night still shows its work on both sides.",
+      text: "Leave `end` out and pass `now`, from a timer or with each message of the stream: the bars grow to it, and fade at their end. With `foldGaps` a run that waited for a person overnight still shows its work on both sides.",
     },
     {
       id: "zoom",

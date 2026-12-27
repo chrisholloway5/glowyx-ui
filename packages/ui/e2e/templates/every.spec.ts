@@ -38,6 +38,9 @@ const attributes = (page: Page, selector: string, name: string) =>
     .locator(selector)
     .evaluateAll((all, name) => all.map((each) => each.getAttribute(name) ?? ""), name);
 
+/** A page without its scripts: what a search engine reads first, and whoever unpacks a shared link. */
+const withoutScripts = (html: string) => html.replace(/<script\b[\s\S]*?<\/script\b[^>]*>/gi, "");
+
 for (const { id, pages, size } of templates) {
   if (!isBuilt(id)) {
     // To throw here would stop the tests of all other projects too.
@@ -58,8 +61,7 @@ for (const { id, pages, size } of templates) {
       const titles = new Map<string, string>();
       for (const path of paths) {
         const html = await readFile(join(SITE, pathOf(id), path, "index.html"), "utf8");
-        // Without its scripts: what a search engine reads first, and whoever unpacks a shared link.
-        await page.setContent(html.replace(/<script\b[\s\S]*?<\/script>/g, ""));
+        await page.setContent(withoutScripts(html));
         const title = await page.title();
         expect(titles.get(title), `${path} has the title of another page`).toBeUndefined();
         titles.set(title, path);
@@ -91,7 +93,7 @@ for (const { id, pages, size } of templates) {
 
     test("has a page of its own for a wrong address, which leads back", async ({ page }) => {
       const html = await readFile(join(SITE, pathOf(id), "404.html"), "utf8");
-      await page.setContent(html.replace(/<script\b[\s\S]*?<\/script>/g, ""));
+      await page.setContent(withoutScripts(html));
       await expect(page.locator("h1")).toHaveCount(1);
       const links = await attributes(page, "main a[href]", "href");
       expect(links.some((href) => href.startsWith(`${pathOf(id)}/`))).toBe(true);
@@ -102,7 +104,7 @@ for (const { id, pages, size } of templates) {
       const links = new Map<string, string[]>();
       for (const path of paths) {
         const html = await readFile(join(SITE, pathOf(id), path, "index.html"), "utf8");
-        await page.setContent(html.replace(/<script\b[\s\S]*?<\/script>/g, ""));
+        await page.setContent(withoutScripts(html));
         const address = `${pathOf(id)}${path}`;
         places.set(address, new Set(await attributes(page, "[id]", "id")));
         links.set(address, await attributes(page, "a[href]", "href"));

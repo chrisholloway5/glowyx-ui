@@ -229,6 +229,9 @@ const badges = {
   "2xl": "end-0 bottom-0 size-8 [&_svg]:size-4",
 } as const;
 
+/** Their words take a second line where there is little room, or with large text. */
+const buttonClasses =
+  "h-auto min-h-(--glowyx-button-height-sm,var(--glowyx-control-sm,--spacing(8))) max-w-full whitespace-normal py-1";
 const contentsOnly = (props: { children?: ReactNode }) => <>{props.children}</>;
 
 /**
@@ -559,7 +562,13 @@ export const AvatarUpload = forwardRef<HTMLElement, AvatarUploadProps>(function 
           {hasButtons ? (
             <div data-slot="avatar-upload-actions" className="flex min-w-0 flex-wrap gap-2">
               {job ? (
-                <Button ref={main} variant="outline" size="sm" onClick={cancelUpload}>
+                <Button
+                  ref={main}
+                  variant="outline"
+                  size="sm"
+                  className={buttonClasses}
+                  onClick={cancelUpload}
+                >
                   {labels.cancelUpload}
                 </Button>
               ) : (
@@ -569,6 +578,7 @@ export const AvatarUpload = forwardRef<HTMLElement, AvatarUploadProps>(function 
                     ref={action === "choose" ? main : undefined}
                     variant={action === "choose" ? "outline" : "ghost"}
                     size="sm"
+                    className={buttonClasses}
                     disabled={field.disabled}
                     aria-describedby={action === "choose" ? describedBy : undefined}
                     onClick={() => act(action)}
@@ -596,6 +606,7 @@ export const AvatarUpload = forwardRef<HTMLElement, AvatarUploadProps>(function 
               <Button
                 variant="outline"
                 size="sm"
+                className={buttonClasses}
                 disabled={field.disabled}
                 onClick={() => problem.file && send(problem.file)}
               >

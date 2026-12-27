@@ -37,6 +37,8 @@ import {
   byVersion,
   groupOf,
   groupTitle,
+  isSmall,
+  LATER,
   MAKING,
   type Names,
   newNames,
@@ -46,6 +48,7 @@ import {
   readMaking,
   readPlan,
   shelves,
+  versionAfter,
 } from "../roadmap/plan.ts";
 import { countsOf, drawingFiles, iconsByCategory } from "./docs-lists.ts";
 import { formatted } from "./files.ts";
@@ -140,6 +143,17 @@ export function roadmapSection(
   const newHooks = newOf(of("hook"));
   const { kinds, pairings } = countsOf(library);
 
+  // A small version may bring templates and little else, so they have a row of their own there.
+  const templates: Row[] = isSmall(version)
+    ? [
+        {
+          title: "Whole templates",
+          to: `${docs}/templates/`,
+          ...counted(of("template")),
+          words: "A finished website or app to start from",
+        },
+      ]
+    : [];
   const components: Row = {
     title: "Components, charts, effects and animated icons",
     to: `${docs}/components/`,
@@ -212,7 +226,7 @@ export function roadmapSection(
     words: "Colours, sizes, corners, shadows and motion, for the whole theme or for one component",
   };
   // Variants and variables grow with every change, so they are no news by themselves.
-  const news = [components, ...others].filter(({ added }) => added);
+  const news = [components, ...templates, ...others].filter(({ added }) => added);
   if (news.length === 0) return undefined;
 
   const byGroup = groups(drawn).map(({ id, title, href, own }) => ({
@@ -231,7 +245,7 @@ export function roadmapSection(
       table(
         `In ${version}`,
         "What they are",
-        [components, looks, ...others, variables].filter(({ added }) => added !== 0),
+        [components, looks, ...templates, ...others, variables].filter(({ added }) => added !== 0),
       ),
       ...(newGroups.length > 0
         ? [
@@ -249,15 +263,6 @@ export function roadmapSection(
         : []),
     ].join("\n\n"),
   };
-}
-
-/**
- * What the version that is being built will be called: a new component brings a note for a minor step in
- * .changeset/. A release passes the real version.
- */
-function nextVersion(version: string): string {
-  const [major, minor] = version.split(".");
-  return `${major}.${Number(minor) + 1}.0`;
 }
 
 /** The numbers beside the goals: what a version holds of each, or the library as it is. */
@@ -342,7 +347,7 @@ function readyFor(library: Library, version: string, isHere: boolean): Ready | u
 
 /** The text of ready.json, which stays as it is on a branch where nothing is new. */
 export function readyList(library: Library): string {
-  const next = nextVersion(lastRelease(library).version);
+  const next = versionAfter(library, lastRelease(library).version);
   const isHere = roadmapSection(library, next) !== undefined;
   return isHere ? JSON.stringify(readyFor(library, next, true)) : library.read(READY);
 }
@@ -461,29 +466,30 @@ function goalsOf(
   });
 }
 
-/** The React components by group, each with its goal: a group that has one of its own, or its whole shelf. */
+/** The React components by group: what is out and ready, what a version is to bring, and what is an idea. */
 function groupGoals(
   library: Library,
   released: ReadonlySet<string>,
   pieces: readonly Piece[],
 ): GroupGoal[] {
   const out = library.items.filter(({ id }) => released.has(id)).map(groupOf);
-  return Object.entries(readPlan(library).groups).map(([name, goal]) => {
+  return readPlan(library).groups.map((name) => {
     const own = new Set(shelves[name] ?? [name]);
     const mine = pieces.filter((piece) => piece.isReact && own.has(piece.group));
     const ready = mine.filter(({ state }) => state === "ready").length;
+    const ideas = mine.filter(({ version }) => version === LATER).length;
     return {
-      ...{ title: shelves[name] ? name : groupTitle(name), goal, ready },
+      ...{ title: shelves[name] ? name : groupTitle(name), ready, ideas },
       released: out.filter((group) => own.has(group)).length,
-      named: mine.length - ready,
+      planned: mine.length - ready - ideas,
     };
   });
 }
 
-/** What the page and those of docs/roadmap are made from. */
-function standOf(library: Library) {
+/** What the page and those of docs/roadmap are made from. A release passes the version that it is. */
+function standOf(library: Library, coming?: string) {
   const last = lastRelease(library);
-  const next = nextVersion(last.version);
+  const next = coming ?? versionAfter(library, last.version);
   const section = roadmapSection(library, next, false);
   const ready = readyFor(library, next, section !== undefined);
   const pieces = piecesOf(library, {
@@ -519,6 +525,7 @@ export function roadmapParts(library: Library): Record<string, Part> {
       lines: steps.length > 0 ? stepsTable(steps, last.version) : "",
     },
     groups: { lines: groups.length > 0 ? groupsTable(groups, next) : "" },
+    ideas: { words: number(pieces.filter(({ version }) => version === LATER).length) },
     versions: { lines: versionsTable(page, pieces) },
     begun: { lines: begunTable(page) },
     counted: { words: counted ? day(counted) : "" },
@@ -573,7 +580,11 @@ export const wikiRoadmap = (page: string) =>
     .replaceAll(`](${github}/wiki/`, "](")}`;
 
 /** The page once this version is out: its section stands among those that are, and says what it brought. */
-function withRelease(page: string, version: string, news: string | undefined, body = ""): string {
+function withRelease(
+  page: string,
+  version: string,
+  { following, news, body = "" }: { following: string; news?: string; body?: string },
+): string {
   const wrong = (what: string) => new Problems(`${ROADMAP}: ${what}`);
   const blocks = blocksOf(page);
   const at = (heading: string) =>
@@ -597,9 +608,8 @@ function withRelease(page: string, version: string, news: string | undefined, bo
     );
   }
   if (news) {
-    const next = at(`### ${nextVersion(version)}`);
-    if (next < 0)
-      throw wrong(`has no section on ${nextVersion(version)}. Put one below "${PLAN}".`);
+    const next = at(`### ${following}`);
+    if (next < 0) throw wrong(`has no section on ${following}. Put one below "${PLAN}".`);
     blocks[next] += `\n\n${EMPTY_PART}`;
   }
   const [heading = "", ...lines] = own.split("\n");
@@ -615,9 +625,12 @@ function withRelease(page: string, version: string, news: string | undefined, bo
   const released = `${news ? `### ${version}: ${news}` : heading}\n${text}`;
   const out = at(OUT);
   const from = blocks.indexOf(own);
-  return `${blocks
+  const after = `${blocks
     .flatMap((block, i) => (i === out ? [block, released] : i === from ? [] : [block]))
     .join("\n\n")}\n`;
+  // Links to the section follow its new heading.
+  const linkOf = (block: string) => `](${anchor(block.replace(/^### |\n[\s\S]*/g, ""))})`;
+  return after.replaceAll(linkOf(own), linkOf(released));
 }
 
 /**
@@ -626,9 +639,9 @@ function withRelease(page: string, version: string, news: string | undefined, bo
  */
 function planAfter(library: Library, version: string): [string, string][] {
   const plan = readPlan(library);
-  const { ready } = standOf(library);
+  const { ready } = standOf(library, version);
   const has = new Set(Object.values(ready?.pieces ?? {}).flatMap((own) => Object.keys(own)));
-  const next = nextVersion(version);
+  const next = versionAfter(library, version);
   type Lists = Readonly<Record<string, Readonly<Record<string, unknown>>>>;
   const without = <T extends object>(own: T) =>
     Object.fromEntries(Object.entries(own).filter(([id]) => !has.has(id)));
@@ -682,10 +695,11 @@ export function recordRelease(library: Library, version: string): [string, strin
   const contents = JSON.stringify(contentsOf(library, version), null, 2);
   const section = roadmapSection(library, version);
   const page = library.read(ROADMAP);
-  const later = withRelease(page, version, section?.news, section?.body);
-  const { next, pieces } = standOf(library);
-  const isPlanned =
-    section !== undefined && version === next && existsSync(join(library.root, PLAN_LIST));
+  const following = versionAfter(library, version);
+  const later = withRelease(page, version, { following, ...section });
+  // What is ready comes with this version, whatever the plan says.
+  const { pieces } = standOf(library, version);
+  const isPlanned = section !== undefined && existsSync(join(library.root, PLAN_LIST));
   return [
     ...(later === page ? [] : [[ROADMAP, later] satisfies [string, string]]),
     ...(isPlanned

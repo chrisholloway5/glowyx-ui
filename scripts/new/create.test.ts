@@ -9,6 +9,8 @@ import { repo } from "../items/load.ts";
 import { entry, folderOf } from "../items/made-up.ts";
 import { serverSafeProblems } from "../package/server-safe.ts";
 import { parseTokens } from "../registry/lib.ts";
+import { lastRelease } from "../release/contents.ts";
+import { versionAfter } from "../roadmap/plan.ts";
 import { newPiece, titleOf, toDos } from "./create.ts";
 
 const library = await loadLibrary();
@@ -80,6 +82,13 @@ describe("newPiece", () => {
       "packages/ui/src/lib/sample-words.ts",
     ]);
     expect(paths["use-sample-words"]).toContain("packages/ui/src/hooks/use-sample-words.ts");
+  });
+
+  it("says that a template comes with the version that is being built", () => {
+    const next = versionAfter(library, lastRelease(library).version);
+    const site = written[pieces.findIndex(([, id]) => id === "sample-site")] ?? [];
+    const [, text] = site.find(([path]) => path.endsWith("items/sample-site.ts")) ?? [];
+    expect(text).toContain(`since: "${next}",`);
   });
 
   it("names what is left to write, with its line", () => {

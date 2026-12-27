@@ -63,6 +63,7 @@ import {
   type Place,
   resizeMark,
 } from "../../lib/image-markup-edit.js";
+import { letterOf } from "../../lib/key-letter.js";
 import { IconButton, IconToggle } from "./icon-button.js";
 import { Spinner } from "./spinner.js";
 import { ToggleGroup } from "./toggle-group.js";
@@ -577,7 +578,7 @@ export const ImageMarkup = forwardRef<HTMLElement, ImageMarkupProps>(function Im
       onKeyDown: (event: KeyboardEvent) => {
         const isTyping = (event.target as Element).matches("textarea, input, [contenteditable]");
         if (isTyping || event.altKey || !(event.ctrlKey || event.metaKey)) return;
-        const key = event.key.toLowerCase();
+        const key = letterOf(event);
         if (key === "z") step(event.shiftKey ? "redo" : "undo");
         else if (key === "y") step("redo");
         else return;

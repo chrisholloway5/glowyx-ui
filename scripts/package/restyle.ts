@@ -21,6 +21,10 @@ export const shapes = {
   // A browser goes by the names of what is added, and all that is ours has a data-slot.
   sibling:
     "~ or + behind no name, or behind only a data-slot or data-size: ask for :not(:first-child), or name what is styled",
+  // Tailwind's `:where(.x > :not(:last-child))`. When a menu or a dialog is put behind the page, all that is
+  // in the page is styled again: 522 elements in place of 22 on the page of restyle.spec.ts.
+  between:
+    "divide-* or space-*: use a gap, or write [&>:where(:not(:last-child))]:border-e and the like",
 } as const;
 
 export type Shape = keyof typeof shapes;
@@ -98,6 +102,18 @@ function isAnything(parts: Selector): boolean {
 
 const byPlace = /^((first|last|only|nth|nth-last)-(child|of-type)|nth(-last)?-col)$/;
 
+const asksForPlace = (part: SelectorComponent): boolean =>
+  (part.type === "pseudo-class" && byPlace.test(part.kind)) ||
+  nested(part).some((selector) => selector.some(asksForPlace));
+
+/** Whether it is what Tailwind writes for `divide-*` and `space-*`: an ancestor and a place in one `:where()`. */
+const isBetween = (selector: Selector) =>
+  unwrap(selector) !== selector &&
+  selector
+    .slice(0, 1)
+    .flatMap(nested)
+    .some((inner) => lastOf(inner).some(asksForPlace));
+
 /** The shapes in a selector. `styled` is what a rule styles behind it, if it stands in brackets. */
 function shapesIn(selector: Selector, styled?: Selector): Shape[] {
   return compounds(selector).flatMap(({ parts, before }) => {
@@ -138,9 +154,10 @@ export function slowSelectors(css: string): SlowSelector[] {
           for (const selector of selectors) {
             const [utility] = utilities(selector);
             const all = new Set(shapesIn(selector));
-            // Tailwind's own `*:` and `group-*` have such brackets too. scope-css.ts takes them away.
+            // Tailwind's own `*:` and `group-*` have such brackets too, and cost nothing that can be measured.
             const isOurs = /\[:(is|where)\(&/.test(utility ?? "");
             if (isOurs && unwrap(selector) !== selector) all.add("brackets");
+            if (isBetween(selector)) all.add("between");
             for (const shape of all) found.push({ selector: print(selector), utility, shape });
           }
         },

@@ -59,7 +59,7 @@ The last command works out the next version from the notes in `.changeset/`. Wit
 - its pieces in `scripts/release/released.json`, from which the next version counts what is new. Nobody edits that list by hand.
 - its day in `scripts/release/days.json`, for [the changelog on the site](https://glowyx-ui.com/changelog/) and its feed. If people get the version on another day, write that one.
 
-If the version isn't the one you expect, look at the notes: one `minor` makes 0.1.0 into 0.2.0, and `patch` alone makes it 0.1.1. Before 1.0 no note may say `major`, because that makes 1.0.0. To start again, run `git restore .`, correct the note and repeat the command.
+If the version isn't the one you expect, look at the notes: one `minor` makes 0.1.0 into 0.2.0, and `patch` alone makes it 0.1.1. A small version that the plan has new things for, such as 1.0.1, needs every note to say `patch`, those of its new pieces too. No note may say `major` unless 2.0.0 is meant. To start again, run `git restore .`, correct the note and repeat the command.
 
 If it stops with "0.2.0 has entries without a tick", the plan in `ROADMAP.md` doesn't fit what you release. Run `git restore .`, tick what is in the version, move the rest to a later one, commit that, and repeat the command.
 
@@ -129,10 +129,11 @@ npm view glowyx-ui version   # 0.2.0
 - The page of each component that is new in this version still says it isn't on npm yet. That goes by itself within a day. To have it gone now, open **Actions → Docs site → Run workflow** and run it on `main`.
 - The release has no Figma kit yet. [The Figma kit](figma-kit.md) says how to make it, how to add it to the release, and how to publish it in Figma.
 - **Packages**, on the right of [the repository's page](https://github.com/chrisholloway5/glowyx-ui), shows a copy named `@chrisholloway5/glowyx-ui`, because GitHub lists only what it stores itself. [GitHub Packages](../.github/workflows/github-packages.yml) copies each new version from npm within a day. To have it there now, open **Actions → GitHub Packages → Run workflow** and run it on `main`.
+- The starter app in [`examples/vite`](../examples/vite) still has the version before, and nothing updates it by itself. In a branch from `main`, run `npm install glowyx-ui@0.2.0` in that folder, and merge the two files that change.
 
 ## The roadmap between two releases
 
-People write the text of [ROADMAP.md](../ROADMAP.md), and `npm run sync` writes the numbers and the names between its marks, and the pages in [docs/roadmap](roadmap/0.3.0.md). They come from these files:
+People write the text of [ROADMAP.md](../ROADMAP.md), and `npm run sync` writes the numbers and the names between its marks, and the pages in [docs/roadmap](roadmap/1.1.0.md). They come from these files:
 
 | File | What it says | Who writes it |
 |---|---|---|
@@ -156,6 +157,8 @@ node scripts/roadmap/count.ts --built fonts-500 --built icons-10000 --begun figm
 npm run sync
 ```
 
+The next version is the first one above the last release that `plan.json` has something for, such as 1.0.1 after 0.3.0, and the next minor one where it has nothing. Its section ends with the two `sync:next` marks. When a small version is planned after the last release, move them there.
+
 The ticks are set by hand: a point gets one when all of it is finished. A release stops while its version has points without one. The steps under **Step by step** and **Before it can go out** don't stop it, and the page doesn't count them as points.
 
 A work under **Started, not finished** begins with the version it is for, such as "For 0.3.0". The table above them counts its steps. Take a work out when it is released, and put a new one in on the day it is begun.
@@ -171,6 +174,7 @@ If that run is red, nothing new went online, and the site is the one from before
 | `npm view glowyx-ui …` | npm didn't answer. Choose **Re-run failed jobs** in a few minutes. |
 | `npm run docs:build` | The last lines of its log name the page and the link, title or file that is wrong. |
 | `node scripts/docs/limits.ts …` | A page has become too heavy. The table on the run's page says which. |
+| **Put the second address online** | The live templates, fonts and code stand at [an address of their own](addresses.md), and it didn't get the new files. Choose **Re-run failed jobs**. If it fails again, the last line of its log says why: a key that is gone, or a repository that doesn't serve its branch. As long as the whole site is under 940 MB, you can also do without it: delete the variable `LIVE_URL` and run the workflow again, and everything is at one address. |
 | **Check the live site** | GitHub Pages still shows the old site, or a part of it. Look at the site: if it is the new one, all is well. If not, choose **Re-run all jobs**. |
 
 A warning "no picture" on that page holds nothing back: the site shows an empty plate there, and the next run tries again.

@@ -450,7 +450,7 @@ export function Cover() {
     {
       id: "server",
       title: "A library on a server",
-      text: 'With `mode="server"` the picker only asks: `onQueryChange` runs once people pause, and `assets` is what you have found. Chosen files are remembered from one search to the next. Those from before the page was loaded belong into `known`, or they are missing in `onValueChange` and Show chosen has only their ids.',
+      text: 'With `mode="server"` the picker only asks: `onQueryChange` runs once people pause, and `assets` is what you have found. Chosen files are remembered from one search to the next. Those from before the page was loaded belong in `known`, or they are missing in `onValueChange` and Show chosen has only their ids.',
     },
     {
       id: "pictures",

@@ -1,14 +1,14 @@
 # Welcome to the Glowyx UI wiki
 
-**Glowyx UI** is a free, open-source library of <!-- sync:components -->669 components<!-- /sync:components --> for React:
+**Glowyx UI** is a library, free for non-commercial use, of <!-- sync:components -->733 components<!-- /sync:components --> for React:
 
 - **Everyday components:** buttons, form controls, date pickers, dialogs, menus, tabs and tables, and pieces for chats and shops. They have light and dark mode, and take your own colours.
-- **Charts:** <!-- sync:charts -->71 charts<!-- /sync:charts -->, from lines, bars and donuts to heatmaps and funnels, without a chart library.
+- **Charts:** <!-- sync:charts -->81 charts<!-- /sync:charts -->, from lines, bars and donuts to heatmaps and funnels, without a chart library.
 - **Effects:** <!-- sync:effects -->60 effects<!-- /sync:effects --> for text, backgrounds and cards that respect reduced-motion settings, and <!-- sync:animated-icons -->38 animated icons<!-- /sync:animated-icons -->.
 
-Beside them are <!-- sync:icons -->7,085 icons<!-- /sync:icons --> in five styles, <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->, and <!-- sync:fonts -->532 fonts<!-- /sync:fonts --> with the lines that load them.
+Beside them are <!-- sync:icons -->7,085 icons<!-- /sync:icons --> in five styles, <!-- sync:hooks -->173 hooks<!-- /sync:hooks -->, and <!-- sync:fonts -->532 fonts<!-- /sync:fonts --> with the lines that load them.
 
-Counted in every variant, size and state you can ask for with props, the library has <!-- sync:looks -->29,973 components and variants<!-- /sync:looks -->.
+Counted in every variant, size and state you can ask for with props, the library has <!-- sync:looks -->30,396 components and variants<!-- /sync:looks -->.
 
 Every component can be used **two ways**:
 
@@ -21,7 +21,7 @@ Every component can be used **two ways**:
 
 The [README](https://github.com/chrisholloway5/glowyx-ui#get-started) has the steps for both, with an example to paste into a new app. The guides to [Next.js](https://glowyx-ui.com/docs/nextjs/) and [Vite](https://glowyx-ui.com/docs/vite/) start from an empty folder.
 
-Until 1.0, names and props may change between minor versions, such as 0.2 and 0.3. The [changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) says what to do about each change.
+From 1.0.1 on, names and props keep working within one first number: what breaks something waits for 2.0.0. The [changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) lists every change.
 
 ## Start here
 

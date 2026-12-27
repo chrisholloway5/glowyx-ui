@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   type DragOrderGroup,
   type DragOrderLabels,
@@ -129,6 +129,9 @@ beforeEach(() => {
   });
 });
 const heightOf = (li: Element) => tall[(li as HTMLElement).dataset.testid ?? ""] ?? 0;
+// The last drag waits 50 ms for its click, and by then the window has to be there still.
+afterAll(() => new Promise((done) => setTimeout(done, 80)));
+
 afterEach(() => {
   vi.restoreAllMocks();
   vi.useRealTimers();

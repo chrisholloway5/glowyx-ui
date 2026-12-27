@@ -8,18 +8,31 @@ import type { Exports } from "../package/entry-points.ts";
 import { startsWithUseClient } from "../registry/lib.ts";
 import { sheets as readyStyles } from "../theme/effects/sheets.ts";
 
-/** Each file that gives the barrel something, with its names. */
-function publicFiles(library: Library) {
+/** Each file that gives the barrel something, or with `withApart` has a path alone, with its names. */
+function publicFiles(library: Library, withApart = false) {
   const files = new Map<string, { name: string; type: boolean }[]>();
-  for (const { path, name, type } of publicNames(library)) {
+  for (const { path, name, type, apart } of publicNames(library)) {
+    if (apart && !withApart) continue;
     files.set(path, [...(files.get(path) ?? []), { name, type }]);
   }
   return files;
 }
 
 /** packages/ui/src/index.ts: it names every export, so one that comes or goes shows in its diff. */
-export function barrel(library: Library): string {
-  return Array.from(publicFiles(library), ([path, names]) => {
+export const barrel = (library: Library): string => exportLines(publicFiles(library));
+
+/**
+ * The same lines for the pieces that aren't in it, because they stand on packages of their own. No
+ * file has them: they are for the scripts that ask where a public name comes from.
+ */
+export function apartExports(library: Library): string {
+  const inBarrel = publicFiles(library);
+  const all = publicFiles(library, true);
+  return exportLines(new Map([...all].filter(([path]) => !inBarrel.has(path))));
+}
+
+function exportLines(files: ReturnType<typeof publicFiles>): string {
+  return Array.from(files, ([path, names]) => {
     const from = `from "./${moduleOf(path)}.js";`;
     if (names.every(({ type }) => type)) {
       return `export type { ${names.map(({ name }) => name).join(", ")} } ${from}`;
@@ -35,7 +48,7 @@ const styles = (name: string) => ({ types: `./dist/${name}.d.ts`, default: `./di
  * named like its file. One that gives types only has none: types add nothing to a page.
  */
 export function packageExports(library: Library): Exports {
-  const modules = Array.from(publicFiles(library), ([path, names]) =>
+  const modules = Array.from(publicFiles(library, true), ([path, names]) =>
     names.some(({ type }) => !type) ? moduleOf(path) : [],
   )
     .flat()

@@ -47,7 +47,17 @@ export interface RegistryItem {
   /** Rules the CLI merges into the project's stylesheet, by selector. */
   css?: Record<string, CssRule>;
   font?: CliFont;
+  /** What the CLI prints when it is done. */
+  docs?: string;
 }
+
+/**
+ * The licence, said to whoever copies a piece. The CLI prints this once for every piece that it copies, so
+ * the hooks and the small files that come along say nothing.
+ */
+const LICENCE =
+  "Glowyx UI is free for non-commercial use. For work: https://glowyx-ui.com/docs/pricing/";
+const SAYS_LICENCE = new Set(["registry:ui", "registry:block", "registry:theme"]);
 
 /** Which registry folder a source file belongs in: components (core and effects) go to `ui`. */
 function folderFor(srcRelPath: string): "ui" | "hooks" | "lib" {
@@ -273,8 +283,9 @@ function linesAt(source: string, start: number, end: number): string {
   return (source.slice(source.lastIndexOf("\n", start) + 1, end) + rest).trim();
 }
 
-/** The one form that can be split: one or more names in braces, type-only or not. */
-const BARREL_IMPORT = /^import\s*(type\s*)?\{([^}]*\w[^}]*)\}\s*from\s*(["'])glowyx-ui\3;?/;
+/** The one form that can be split: one or more names in braces, type-only or not, also from a piece's own path. */
+const BARREL_IMPORT =
+  /^import\s*(type\s*)?\{([^}]*\w[^}]*)\}\s*from\s*(["'])glowyx-ui(?:\/([\w-]+))?\3;?/;
 
 /**
  * Each `import … from "glowyx-ui"` becomes one import per source file, at that file's alias, so
@@ -298,11 +309,14 @@ export function splitBarrelImports(
     if (!starts.has(index) && /\s[a-z][\w-]*=$/i.test(code.slice(0, index))) continue;
     const start = starts.get(index) ?? index;
     const found = BARREL_IMPORT.exec(code.slice(start));
-    if (!found) {
+    const refused = () => {
       const lines = linesAt(source, start, index + string.length);
-      throw new Error(`${repoPath} imports glowyx-ui in a form the registry can't split: ${lines}`);
-    }
-    const [statement, type, braces = ""] = found;
+      return new Error(
+        `${repoPath} imports glowyx-ui in a form the registry can't split: ${lines}`,
+      );
+    };
+    if (!found) throw refused();
+    const [statement, type, braces = "", , piece] = found;
     const namesByModule = new Map<string, string[]>();
     for (const name of namesIn(braces)) {
       const exported = name.replace(/^type /, "").replace(/ as .+$/, "");
@@ -311,6 +325,7 @@ export function splitBarrelImports(
         throw new Error(
           `${repoPath} imports "${exported}" from glowyx-ui, which its barrel doesn't export`,
         );
+      if (piece && !(entry.item && entry.path.endsWith(`/${piece}.tsx`))) throw refused();
       if (entry.item) registryNames.add(entry.item);
       const from = entry.item !== undefined ? aliasFor(entry.path) : entry.from;
       namesByModule.set(from, [...(namesByModule.get(from) ?? []), name]);
@@ -466,6 +481,8 @@ interface BuildContext {
   baseUrl: string;
   /** The default theme's. */
   tokens: Tokens;
+  /** The names that only a theme states, for the default one works them out from another colour. */
+  painted?: readonly string[];
   /** What stands in for each colour that is declared nowhere, by its name. */
   roles?: TokenMap;
   wireframe?: Tokens;
@@ -531,19 +548,16 @@ function themeRules(name: string, ctx: BuildContext): Pick<RegistryItem, "cssVar
   // What a theme leaves out stays as the default has it, as in an app that installed the package.
   const own = name === "theme" ? ctx.tokens : parseTokens(ctx.read(file), file);
   const { wireframe } = ctx;
-  // What only a theme states goes back to its default, as in tokens.css, or the theme's colour would show.
-  const back = Object.fromEntries(
-    Object.keys(own.light)
-      .filter((token) => !(token in ctx.tokens.light))
-      .map((token) => [token, "initial"]),
-  );
+  // What only a theme states goes back to its default, as in tokens.css: in the greys of the wireframe mode, and
+  // in a project that takes the default theme after another. Or that one's colour would show.
+  const back = Object.fromEntries((ctx.painted ?? []).map((token) => [token, "initial"]));
   const grey = (tokens: TokenMap) => asRule({ ...back, ...withSidebar(tokens) });
   return {
     cssVars: {
       // shadcn's own steps give other corners from the same --radius.
       theme: parseCorners(ctx.read(`${SRC_ROOT}/styles/theme-only.css`)),
-      light: withSidebar({ ...ctx.tokens.light, ...own.light }),
-      dark: withSidebar({ ...ctx.tokens.dark, ...own.dark }),
+      light: withSidebar({ ...ctx.tokens.light, ...back, ...own.light }),
+      dark: withSidebar({ ...ctx.tokens.dark, ...back, ...own.dark }),
     },
     // Not a variable, so it can't go in cssVars. In a layer, as in tokens.css, so that the CLI
     // doesn't write it over a color-scheme in the project's own :root.
@@ -643,6 +657,7 @@ export function buildItem(item: ManifestItem, ctx: BuildContext): RegistryItem {
     registryDependencies: [...registryNames].sort().map((n) => `${ctx.baseUrl}/r/${n}.json`),
     files,
   };
+  if (SAYS_LICENCE.has(item.type)) built.docs = LICENCE;
   if (item.type === "registry:theme") {
     Object.assign(built, themeRules(item.name, ctx));
   } else if (item.font) {

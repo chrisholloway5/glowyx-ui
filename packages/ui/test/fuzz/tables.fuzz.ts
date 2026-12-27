@@ -8,6 +8,8 @@ import {
   type ImportField,
   matchColumns,
 } from "../../src/lib/column-match.js";
+import { dashboardStateToQuery, parseDashboardState } from "../../src/lib/dashboard-state.js";
+import { describeDashboardState } from "../../src/lib/dashboard-words.js";
 import { isPlainDate } from "../../src/lib/date-utils.js";
 import { findText } from "../../src/lib/find-text.js";
 import { matchScore } from "../../src/lib/match-score.js";
@@ -340,6 +342,64 @@ reads("tableFromSearch", address, (text) => {
   for (const list of [state.hidden, state.order, state.pinned.start, state.pinned.end])
     for (const id of list) expect(ids).toContain(id);
   for (const { column } of state.sort) expect(ids).toContain(column);
+});
+
+const period = fc.record({
+  period: fc.oneof(
+    fc.record({ preset: fc.constantFrom("today", "last-7-days", "year-to-date") }),
+    fc.tuple(day, day).map((days) => ({ start: days.sort()[0] ?? null, end: days[1] ?? null })),
+    day.map((start) => ({ start, end: null })),
+  ),
+  compare: fc.constantFrom({}, { compare: "same-weekdays" as const }),
+  bucket: fc.constantFrom({}, { bucket: "week" as const }),
+});
+const marks = fc.dictionary(wholeText(6).filter(Boolean), wholeText(6), { maxKeys: 3 });
+const usual = [{ id: "u", field: "status", operator: "is", value: ["a"] }];
+holds(
+  "parseDashboardState reads whatever dashboardStateToQuery writes",
+  [
+    fc.record({ period, filters: conditions, selection: marks }),
+    fc.constantFrom("", "sales-", "-"),
+    textOf(["other=1", "&", "=", "a", "%"], 5),
+    fc.constantFrom({}, { filters: usual, selection: { a: "b" } }),
+  ],
+  ({ period, filters, selection }, prefix, search, defaults) => {
+    const given = { fields, prefix, defaults };
+    const state = {
+      period: { ...period.period, ...period.compare, ...period.bucket },
+      // The newest for each field, in the order of the fields, and the options in theirs.
+      filters: fields.flatMap(({ id }) => {
+        const last = filters.filter(({ field }) => field === id).at(-1);
+        if (!last) return [];
+        const { value } = last;
+        const isChoice = id === "tags" || id === "status";
+        const inOrder = options.flatMap((each) =>
+          isChoice && Array.isArray(value) && value.includes(each.value) ? each.value : [],
+        );
+        return [{ ...last, id, ...(inOrder.length > 0 && { value: inOrder }) }];
+      }),
+      selection,
+    };
+    const address = dashboardStateToQuery(state, { ...given, search });
+    expect(parseDashboardState(address, given)).toEqual({ ...state, dropped: [] });
+    const other = (text: string) => new URLSearchParams(text).getAll("other");
+    expect(other(address)).toEqual(other(search));
+  },
+);
+const link = [
+  ...'&=-,:.%+"\\ a1',
+  ...["period=", "compare=", "bucket=", "mark=", "status=", "-tags=", "name=", "total=", "due="],
+  ...["today", "2026-01-31", "..", "week", "%2C", "%25", "a:b", "(last)", ">", "*", "__proto__:"],
+];
+reads("parseDashboardState", link, (text) => {
+  const state = parseDashboardState(text, { fields });
+  for (const { field } of state.filters) expect(fields.map(({ id }) => id)).toContain(field);
+  for (const lost of state.dropped) expect([...lost.text].length).toBeLessThanOrEqual(61);
+  describeDashboardState(state, { fields });
+  // What it takes is what it writes, and reads the same way again.
+  const query = dashboardStateToQuery(state, { fields });
+  const again = parseDashboardState(query, { fields });
+  expect(again).toEqual({ ...state, dropped: [] });
 });
 
 const known = {

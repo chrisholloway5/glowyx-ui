@@ -119,15 +119,27 @@ describe("siteProblems", () => {
   });
 
   it("finds code that a page fetches and nobody wrote", async () => {
-    await put("code/ours/apps/docs/src/examples/a-basic.tsx.json", "[]");
+    await put("code/ours/a.json", '{"a-basic.tsx":["f1","a"]}');
     const box = (name: string) =>
-      `{\\"file\\":\\"/code/ours/apps/docs/src/examples/${name}.tsx.json\\"}`;
+      `{\\"file\\":\\"/code/ours/${name.slice(0, 1)}.json#${name}.tsx\\"}`;
     await put(
       "docs/a/index.html",
       `<title>A</title><script>self.push("${box("a-basic")}${box("b-basic")}")</script>`,
     );
     expect(await problems()).toEqual([
-      "docs/a/index.html points to /code/ours/apps/docs/src/examples/b-basic.tsx.json, which isn't there",
+      "docs/a/index.html points to /code/ours/b.json#b-basic.tsx, which isn't there",
+    ]);
+  });
+
+  it("finds a file that the colours of its item don't have", async () => {
+    await put("code/copied/a.json", '{"components/ui/a.tsx":"f1"}');
+    const box = (name: string) => `{\\"file\\":\\"/code/copied/a.json#${name}\\"}`;
+    await put(
+      "docs/a/index.html",
+      `<title>A</title><script>self.push("${box("components/ui/a.tsx")}${box("lib/b.ts")}")</script>`,
+    );
+    expect(await problems()).toEqual([
+      "docs/a/index.html points to /code/copied/a.json#lib/b.ts, which isn't there",
     ]);
   });
 
@@ -189,5 +201,11 @@ describe("siteProblems", () => {
       "r/card.json points to localhost",
     ]);
     expect(await siteProblems(out, { basePath: "", local: true })).toEqual([]);
+  });
+
+  it("lets the code of a registry item speak of it", async () => {
+    await put("index.html", "<title>Home</title>");
+    await put("r/card.json", '{"files":[{"content":"// Not \\"localhost:3000\\"."}]}');
+    expect(await problems()).toEqual([]);
   });
 });

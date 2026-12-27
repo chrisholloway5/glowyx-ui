@@ -28,7 +28,7 @@ const props: PropDocs<ImageMagnifierOwnProps> = {
     type: '"lens" | "inside" | "beside"',
     default: '"lens"',
     description:
-      "lens: a round glass over the picture. inside: the detail fills the picture's own box. beside: a panel next to it, or the same as inside where there are less than 256px for it.",
+      "lens: a round glass over the picture. inside: the detail fills the picture's own box. beside: a panel next to it, or the same as inside where there is less than 256px for it.",
   },
   lensSize: {
     type: '"sm" | "md" | "lg"',

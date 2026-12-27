@@ -292,13 +292,59 @@ describe("docs.yml", () => {
 
   // The live site says what main has. Its check needs the deploy, so it is left out with it.
   it("puts nothing online but main, and keeps the pictures of a rehearsal to look at", () => {
-    expect(jobs.get("deploy")).toContain("    if: github.ref == 'refs/heads/main'\n");
+    expect(jobs.get("deploy")).toContain("!cancelled() && github.ref == 'refs/heads/main' &&");
+    expect(jobs.get("live-address")).toContain("    if: github.ref == 'refs/heads/main' &&");
     expect(jobs.get("live")).toContain("    needs: [build, deploy]\n");
+    expect(jobs.get("live")).toContain("needs.deploy.result == 'success'");
     expect(text).toContain(`  group: pages-${expression("github.ref")}\n`);
     const kept = stepsOf(build).find((step) => step.includes("name: pictures\n")) ?? "";
     expect(kept).toContain(
       `if: ${expression("!cancelled() && github.ref != 'refs/heads/main'")}\n`,
     );
+  });
+
+  // Until the owner has set the variable, there is one address, and its job is left out.
+  it("puts the second address online before the docs that lead to it, and only with it set", () => {
+    const [first, docs] = [jobs.get("live-address") ?? "", jobs.get("deploy") ?? ""];
+    expect(first).toContain("&& vars.LIVE_URL != ''\n");
+    expect(docs).toContain("    needs: [build, live-address]\n");
+    expect(docs).toContain("needs.build.result == 'success'");
+    expect(docs).toContain("needs.live-address.result == 'success'");
+    expect(docs).toContain("needs.live-address.result == 'skipped'");
+    // The key is kept where only runs of main get it.
+    expect(first).toContain("    environment: github-pages\n");
+    expect(text.split("secrets.")).toHaveLength(2);
+    const steps = stepsOf(first).map((step) => step.trim());
+    expect(steps.at(-2)).toBe("run: node scripts/docs/put-online.ts built clone");
+    expect(steps.at(-1)).toContain("run: node scripts/docs/put-online.ts --wait built");
+    // GitHub leaves out files that begin with a dot unless told otherwise.
+    expect(stepsOf(build).at(-1)).toContain("include-hidden-files: true\n");
+  });
+
+  // Otherwise a pull request would try a site that nobody gets, and be too heavy one day.
+  it("ci.yml builds the site in as many parts, and its browsers open both on their machine", () => {
+    const line = `NEXT_PUBLIC_LIVE_URL: ${expression("vars.LIVE_URL && 'http://127.0.0.1:4330'")}\n`;
+    for (const name of ["docs", "docs-browser"]) expect(jobsOf("ci.yml").get(name)).toContain(line);
+    expect(build).toContain(`NEXT_PUBLIC_LIVE_URL: ${expression("vars.LIVE_URL")}\n`);
+  });
+
+  // The page of a piece that npm doesn't have yet is longer. On 27 December 2026 a site passed its limits in the
+  // pull request and was over them after the merge.
+  it("ci.yml builds the site for what npm has, as the deploy does, and looks at it with the same in mind", () => {
+    const [docs = "", browsers = ""] = ["docs", "docs-browser"].map((id) =>
+      jobsOf("ci.yml").get(id),
+    );
+    const ask =
+      'npm view glowyx-ui version exports --json | node scripts/docs/ask-npm.ts | tee -a "$GITHUB_ENV" >> "$GITHUB_OUTPUT"\n';
+    expect(docs).toContain(`- id: npm\n        shell: bash\n        run: ${ask}`);
+    expect(docs.indexOf(ask)).toBeLessThan(docs.indexOf("npm run docs:build"));
+    // The archive of a template is made of the version that npm has.
+    for (const job of [build, docs]) expect(job).toContain("fetch-depth: 0\n");
+    for (const name of ["NPM_VERSION", "NPM_EXPORTS"]) {
+      const output = name.toLowerCase();
+      expect(docs).toContain(`${output}: ${expression(`steps.npm.outputs.${name}`)}\n`);
+      expect(browsers).toContain(`${name}: ${expression(`needs.docs.outputs.${output}`)}\n`);
+    }
   });
 
   it("deploys nothing that is over its limits", () => {

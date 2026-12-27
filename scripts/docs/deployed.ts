@@ -1,4 +1,4 @@
-/** What the docs site needs to work at the address it is deployed to, and not only on this machine. */
+/** What the docs site needs to work at the addresses it is deployed to, and not only on this machine. */
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { decoded, withoutScripts } from "./html.ts";
@@ -60,19 +60,25 @@ function safely(address: string): string {
   }
 }
 
-/** What one page holds, as its tags say it: code on show may hold `src="/sea.mp3"` as its text. */
-function readPage(html: string) {
+/**
+ * What one page holds, as its tags say it: code on show may hold `src="/sea.mp3"` as its text. `ours` are the
+ * other addresses of the site, whose files count as its own.
+ */
+function readPage(html: string, ours: readonly string[]) {
   const targets = new Set<string>();
   const others = new Set<string>();
   const ids = new Set<string>();
   // Code that is fetched when it first shows (site/code/late-code.tsx) stands in the router's copy.
-  const code = new Set(html.match(/\/code\/(?:ours|copied)\/[^"\\]+\.json(?=\\?")/g));
+  const code = new Set(html.match(/\/code\/(?:ours|copied)\/[^"\\]+\.json#[^"\\]+(?=\\?")/g));
   // The second copy of a page's content, for the router, holds nothing new and is half of its bytes.
   for (const [tag, name = ""] of withoutScripts(html).matchAll(/<([a-z][\w-]*)[^<>]*>/gi)) {
     for (const [, key, value = ""] of tag.matchAll(/\s(id|href|src)="([^"]*)"/g)) {
       if (key === "id") {
         ids.add(decoded(value));
-      } else if (/^(?:\/(?!\/)|#)/.test(value)) {
+      } else if (
+        /^(?:\/(?!\/)|#)/.test(value) ||
+        ours.some((url) => `${value}/`.startsWith(`${url}/`))
+      ) {
         targets.add(decoded(value));
       } else if (key === LOADS[name.toLowerCase()] && /^(?:https?:)?\/\//i.test(value)) {
         if (!SAYS_ONLY.test(tag)) others.add(decoded(value));
@@ -101,21 +107,31 @@ function answerTo(address: string, files: ReadonlySet<string>): string | undefin
   return [path, `${path}.html`, `${path}/index.html`].find((file) => files.has(file));
 }
 
+/** Everything in a folder, with forward strokes and in order. */
+const pathsIn = async (folder: string) =>
+  (await readdir(folder, { recursive: true })).map((path) => path.replaceAll("\\", "/")).sort();
+
 /**
  * One line for each address outside the base path, each page or part of a page that something points
  * to and that isn't there, each file of code that a page fetches and nobody wrote, each file from
  * another host, each title that two pages have, and each registry item that points to localhost.
- * `madeUp` gives the addresses that the examples on a page may hold (made-up-links.ts).
+ * `madeUp` gives the addresses that the examples on a page may hold (made-up-links.ts), and `others` the
+ * parts of the site that stand elsewhere (other-addresses.ts), whose pages are read like ours.
  */
 export async function siteProblems(
   out: string,
   { basePath, local }: Pick<SiteSettings, "basePath" | "local">,
   madeUp: (page: string) => readonly RegExp[] = () => [],
+  others: readonly { url: string; out: string }[] = [],
 ): Promise<string[]> {
-  const paths = (await readdir(out, { recursive: true }))
-    .map((path) => path.replaceAll("\\", "/"))
-    .sort();
-  const files = new Set(paths);
+  const paths = await pathsIn(out);
+  const home = { url: "", out, files: new Set(paths) };
+  const elsewhere = await Promise.all(
+    others.map(async (other) => ({ ...other, files: new Set(await pathsIn(other.out)) })),
+  );
+  const ours = others.map(({ url }) => url);
+  /** A file by its address: "docs/index.html", or "https://live.example.com/fonts/a.css". */
+  const nameOf = (url: string, path: string) => (url ? `${url}/${path}` : path);
   const problems: string[] = [];
   /** By what is wrong, the pages where it is: a mistake in the sidebar is one, on every page. */
   const wrong = new Map<string, string[]>();
@@ -126,35 +142,64 @@ export async function siteProblems(
   const parts: { path: string; target: string; page: string; part: string }[] = [];
 
   /** The file that a link leads to, or `undefined` with a note of what is wrong. */
-  const follow = (path: string, target: string, allowed: boolean): string | undefined => {
-    const [address = ""] = target.split(/[?#]/);
-    if (!address) return path;
-    const inside = `${address}/`.startsWith(`${basePath}/`);
-    const answer = inside ? answerTo(address.slice(basePath.length), files) : undefined;
+  const follow = (
+    from: typeof home,
+    path: string,
+    target: string,
+    allowed: boolean,
+  ): string | undefined => {
+    const [whole = ""] = target.split(/[?#]/);
+    if (!whole) return path;
+    const named = elsewhere.find(({ url }) => `${whole}/`.startsWith(`${url}/`));
+    const place = named ?? from;
+    // Only the docs can stand below a path.
+    const base = place.url ? "" : basePath;
+    const address = named ? whole.slice(named.url.length) || "/" : whole;
+    const inside = `${address}/`.startsWith(`${base}/`);
+    const answer = inside ? answerTo(address.slice(base.length), place.files) : undefined;
     if (!answer && !allowed) {
-      note(path, `${target}, ${inside ? "which isn't there" : `outside ${basePath}`}`);
+      note(path, `${target}, ${inside ? "which isn't there" : `outside ${base}`}`);
     }
-    return answer;
+    return answer && nameOf(place.url, answer);
   };
 
-  for (const path of paths.filter((path) => path.endsWith(".html"))) {
-    const page = readPage(await readFile(join(out, path), "utf8"));
+  /** The names in each file of code: "/code/ours/dialog.json#dialog-basic.tsx" is one. */
+  const named = new Map<string, ReadonlySet<string>>();
+  const hasCode = async (code: string) => {
+    const [address = "", part = ""] = code.slice(1).split("#");
+    const place = [home, ...elsewhere].find(({ files }) => files.has(address));
+    if (!place) return false;
+    let names = named.get(address);
+    if (!names) {
+      names = new Set(Object.keys(JSON.parse(await readFile(join(place.out, address), "utf8"))));
+      named.set(address, names);
+    }
+    return names.has(part);
+  };
+
+  const pages = [home, ...elsewhere].flatMap((place) =>
+    [...place.files]
+      .filter((file) => file.endsWith(".html"))
+      .map((file) => ({ place, file, path: nameOf(place.url, file) })),
+  );
+  for (const { place, file, path } of pages) {
+    const page = readPage(await readFile(join(place.out, file), "utf8"), ours);
     ids.set(path, page.ids);
     for (const other of page.others) problems.push(`${path} loads ${other} from another host`);
-    for (const file of page.code)
-      if (!files.has(file.slice(1))) note(path, `${file}, which isn't there`);
-    if (!page.leadsOn && !isMissing(path)) {
+    for (const code of page.code)
+      if (!(await hasCode(code))) note(path, `${code}, which isn't there`);
+    if (!page.leadsOn && !isMissing(file)) {
       const twin = titles.get(page.title);
       if (!page.title) problems.push(`${path} has no title`);
       else if (twin) problems.push(`${path} has the title of ${twin}: ${page.title}`);
       else titles.set(page.title, path);
     }
-    const patterns = madeUp(path);
+    const patterns = madeUp(file);
     for (const target of page.targets) {
       // The top of the page, wherever it is.
       if (target === "#" || target === "#top") continue;
       const allowed = patterns.some((address) => address.test(target));
-      const answer = follow(path, target, allowed);
+      const answer = follow(place, path, target, allowed);
       const [, part] = target.split("#");
       if (part && !allowed && answer?.endsWith(".html")) {
         parts.push({ path, target, page: answer, part });
@@ -174,7 +219,8 @@ export async function siteProblems(
   if (!local) {
     for (const path of paths.filter((path) => /^r\/.+\.json$/.test(path))) {
       const item = await readFile(join(out, path), "utf8");
-      if (item.includes("localhost")) problems.push(`${path} points to localhost`);
+      // Its code may speak of "localhost:3000". An address begins with a scheme.
+      if (item.includes("://localhost")) problems.push(`${path} points to localhost`);
     }
   }
   return problems;

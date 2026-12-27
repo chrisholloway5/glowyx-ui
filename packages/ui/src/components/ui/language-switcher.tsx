@@ -11,7 +11,6 @@ import {
   useMemo,
   useRef,
   useState,
-  useSyncExternalStore,
 } from "react";
 import { useDismissed } from "../../hooks/use-dismissed.js";
 import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
@@ -20,6 +19,7 @@ import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { rankItems } from "../../lib/match-score.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 import { runsScript } from "../../lib/script-address.js";
+import { useStore } from "../../lib/use-store.js";
 import { Button } from "./button.js";
 import {
   Combobox,
@@ -754,7 +754,8 @@ export const LanguageSwitcher = forwardRef<HTMLElement, LanguageSwitcherProps>(
     const refusal = useDismissed(suggest ? (saveAs ?? "glowyx-language") : undefined, {
       store: saveAs === undefined ? "session" : "local",
     });
-    const asked = useSyncExternalStore(onLanguages, ofBrowser, ofNobody);
+    // A new function each time: see useStore.
+    const asked = useStore(onLanguages, () => ofBrowser(), ofNobody);
     const preferred = suggest ? preferredOf(entries, current, asked) : undefined;
 
     const choose = (entry: Entry) => {

@@ -74,6 +74,26 @@ describe("useScrollLock", () => {
     expect(gutter()).toBe(false);
   });
 
+  it("holds the place with a padding where the browser keeps none, for as long as one asks for it", () => {
+    vi.spyOn(root, "offsetWidth", "get").mockImplementation(() =>
+      root.hasAttribute("data-glowyx-scroll-locked") ? 1024 : 1009,
+    );
+    root.style.paddingRight = "10px";
+    const padding = () => getComputedStyle(root).paddingRight;
+    const { rerender, unmount } = render([<Lock key="a" />, <Lock key="b" />]);
+    expect(root.style.getPropertyValue("--glowyx-scroll-room")).toBe("25px");
+    expect(root.getAttribute("data-glowyx-scroll-room")).toBe("right");
+    rerender([<Lock key="b" />]);
+    expect(root.getAttribute("data-glowyx-scroll-room")).toBe("right");
+    rerender([<Lock key="b" keepGutter={false} />]);
+    expect(isLocked()).toBe(true);
+    expect(root.getAttributeNames().join()).not.toContain("room");
+    expect(padding()).toBe("10px");
+    unmount();
+    expect(root.getAttribute("style")).toBe("padding-right: 10px;");
+    root.removeAttribute("style");
+  });
+
   it("locks html where the page gave that an overflow", () => {
     root.style.overflowY = "scroll";
     render(<Lock />);

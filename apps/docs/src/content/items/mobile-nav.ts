@@ -20,7 +20,7 @@ const navProps: PropDocs<Omit<MobileNavProps, "children">> = {
   onOpenChange: {
     type: "(open: boolean, details: MobileNavChangeDetails) => void",
     description:
-      'Called when it opens or closes. details.reason says why, such as "link-press", "escape-key", or "resize" when the button is no longer shown.',
+      'Called when it opens or closes. details.reason says why, such as "link-press", "escape-key", "resize" when the button is no longer shown, or "load-error" when the drawer could not be fetched.',
   },
   path: {
     type: "string | null",
@@ -188,6 +188,11 @@ export default {
       title: "The browser's Back",
       text: "On a phone many people press Back to leave a menu. `backCloses` lets them: it puts an entry into the history while the menu is open and takes it out again when it closes. Try it with your router first, because some keep a history of their own.",
     },
+    {
+      id: "late",
+      title: "The drawer comes after the page",
+      text: "Its script is a file of its own, some 40 kB gzipped. The page doesn't wait for it: it is fetched once the menu button stands there, and not at all where the button is hidden. A press that comes sooner turns the button into a cross and opens the drawer as soon as it is there. If it can't be fetched the menu closes again, `onOpenChange` gets the reason `load-error`, and the next press tries once more. With `from=\"top\"` there is no drawer to fetch. In your own tests wait for the dialog, such as with `findByRole`.",
+    },
   ],
   props: [
     { component: "MobileNav", rows: navProps },
@@ -198,8 +203,8 @@ export default {
     { component: "MobileNavLink", rows: linkProps },
   ],
   size: {
-    limit: 5_000,
-    why: "Seven parts, three ways to open and two to go deeper, and what a link, the browser's Back and a wider window do to it.",
+    limit: 5_300,
+    why: "Seven parts, three ways to open and two to go deeper, what a link, the browser's Back and a wider window do to it, and a drawer that comes after the page.",
   },
   variants: {
     axes: {

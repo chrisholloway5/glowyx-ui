@@ -216,6 +216,30 @@ describe("NavLevels", () => {
     expect(button("Hoofdmenu")).toBeInTheDocument();
   });
 
+  it("gives the back button an empty name when the level above has none", () => {
+    const backLabel = vi.fn((title: string) => (title ? `Back to ${title}` : "Back"));
+    render(
+      <NavLevels label="Shop" defaultValue={["b", "c"]} backLabel={backLabel}>
+        <NavLevelsPanel>
+          <NavLevelsList>
+            <NavLevelsTrigger value="b">B</NavLevelsTrigger>
+          </NavLevelsList>
+        </NavLevelsPanel>
+        <NavLevelsPanel value="b">
+          <NavLevelsList>
+            <NavLevelsTrigger value="c">C</NavLevelsTrigger>
+          </NavLevelsList>
+        </NavLevelsPanel>
+        <NavLevelsPanel value="c">
+          <NavLevelsBack />
+        </NavLevelsPanel>
+      </NavLevels>,
+    );
+    // The level above has no NavLevelsTitle, so the back button is told "" and says only "Back".
+    expect(backLabel).toHaveBeenCalledWith("");
+    expect(button("Back")).toBeInTheDocument();
+  });
+
   it("draws bare rows in list items of your own", () => {
     render(
       <NavLevels label="Shop">

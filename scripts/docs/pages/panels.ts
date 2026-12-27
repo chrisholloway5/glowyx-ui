@@ -1,4 +1,5 @@
 import { isDrawn } from "../../../apps/docs/src/content/kinds.ts";
+import { entryOf } from "../../../apps/docs/src/content/snippets.ts";
 import type { Control } from "../../../apps/docs/src/site/panel/control.ts";
 import { type FoundPanel, findPanel } from "../panel/scene.ts";
 import { moduleOf, templateOf } from "../panel/template.ts";
@@ -80,12 +81,25 @@ function valueType({ kind, options, start, presets }: Control): string {
  */
 function typesFile(panels: readonly FoundPanel[]): string {
   const controls = panels.flatMap((panel) => panel.controls);
-  const parts = [...new Set(controls.map(({ part }) => part))].sort();
+  const parts = new Map<string, Set<string>>();
+  for (const { item, controls } of panels) {
+    const from = entryOf(item);
+    const names = parts.get(from) ?? new Set();
+    for (const { part } of controls) names.add(part);
+    parts.set(from, names);
+  }
   return `${HEAD}
 import type { ComponentProps, ElementType } from "react";
-import type {
-${parts.map((part) => `  ${part},`).join("\n")}
-} from "glowyx-ui";
+${[...parts]
+  .sort(([a], [b]) => (a < b ? -1 : 1))
+  .map(
+    ([from, names]) =>
+      `import type {\n${[...names]
+        .sort()
+        .map((name) => `  ${name},`)
+        .join("\n")}\n} from "${from}";`,
+  )
+  .join("\n")}
 
 type Takes<C extends ElementType, P extends Partial<ComponentProps<C>>> = P;
 

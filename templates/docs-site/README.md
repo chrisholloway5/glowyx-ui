@@ -2,6 +2,8 @@
 
 A Next.js app with TypeScript and Tailwind CSS, made of the sections and components of [Glowyx UI](https://glowyx-ui.com). Every page of the handbook is a Markdown file.
 
+This template is free for non-commercial use, under the terms in `LICENSE`. Commercial use needs a paid licence: [licence and prices](https://glowyx-ui.com/docs/pricing/).
+
 ```bash
 npm install
 npm run dev

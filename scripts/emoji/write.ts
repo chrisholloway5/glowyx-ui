@@ -100,6 +100,13 @@ const filled = groups
     lines: chars.flatMap(lineOf),
   }));
 
+// The words are looked at above. These stand in the code too: in a comment, and between quotation marks.
+if (licence.includes("*/")) throw new Error("The licence has a sign in it that ends a comment.");
+if (!/^\d+(?:\.\d+)*$/.test(version ?? "")) throw new Error(`"${version}" is no version of Emoji.`);
+for (const { label } of filled) {
+  if (!/^[A-Za-z ]+$/.test(label)) throw new Error(`"${label}" is no name of a group.`);
+}
+
 const all = filled.reduce((sum, { lines }) => sum + lines.length, 0);
 const own = basename(target).replace(/\.\w+$/, "");
 const notice = licence

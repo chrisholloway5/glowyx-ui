@@ -12,6 +12,7 @@ import { useHydrated } from "../../hooks/use-hydrated.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import type { FieldSize } from "../../lib/field-styles.js";
 import type { FieldVariant } from "../../lib/field-variants.js";
+import { focusInBar } from "../../lib/focus-in-bar.js";
 import { hotkeyAria, hotkeyParts, isApple } from "../../lib/hotkey.js";
 import {
   InputGroup,
@@ -167,7 +168,7 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(functi
   const clear = (reason: "clear-press" | "escape-key", event: Event) => {
     change("", { reason, event });
     searchNow("");
-    input.current?.focus();
+    focusInBar(input.current);
   };
 
   useHotkey(
@@ -182,7 +183,7 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(functi
       const target = (same.length > 0 ? same : [input.current]).find(
         (each) => each && isReachable(each),
       );
-      target?.focus();
+      focusInBar(target);
       target?.select();
     },
     { inDialogs: true },

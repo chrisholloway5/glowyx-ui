@@ -1,13 +1,14 @@
 import { act, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef, useState } from "react";
+import { createRef, StrictMode, useState } from "react";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { defaultClasses } from "../../../test/default-classes.js";
 import { Field, FieldDescription, FieldError, FieldLabel } from "./field.js";
 import { Label } from "./label.js";
-import { NumberField } from "./number-field.js";
+import { NumberField, type NumberFieldProps } from "./number-field.js";
 
 /** Its owner keeps undefined for no number. */
 function Guests() {
@@ -345,6 +346,64 @@ describe("NumberField", () => {
     expect(() =>
       renderToString(<NumberField aria-label="Guests" defaultValue={2} locale="en-US" />),
     ).not.toThrow();
+  });
+
+  describe("with a number that was typed before React woke the page", () => {
+    async function wake(typed: string, props: NumberFieldProps, isThere: boolean) {
+      const onValueChange = vi.fn();
+      const page = (
+        <StrictMode>
+          <NumberField
+            aria-label="Guests"
+            locale="en-US"
+            onValueChange={(value) => onValueChange(value)}
+            {...props}
+          />
+        </StrictMode>
+      );
+      const root = document.createElement("div");
+      root.innerHTML = renderToString(page);
+      document.body.append(root);
+      onTestFinished(() => root.remove());
+      const input = screen.getByRole<HTMLInputElement>("textbox", { name: "Guests" });
+      if (isThere) input.focus();
+      input.value = typed;
+      await act(async () => void hydrateRoot(root, page));
+      return { input, values: () => onValueChange.mock.calls.map(([value]) => value) };
+    }
+
+    it("keeps it, and tells the app", async () => {
+      const { input, values } = await wake("13", { defaultValue: 1 }, true);
+      expect(input).toHaveValue("13");
+      expect(values()).toEqual([13]);
+      await userEvent.keyboard("4");
+      expect(input).toHaveValue("134");
+      expect(values()).toEqual([13, 134]);
+    });
+
+    it("reads it as the format writes it", async () => {
+      const { input, values } = await wake("35%", { format: { style: "percent" } }, true);
+      expect(input).toHaveValue("35%");
+      expect(values()).toEqual([0.35]);
+    });
+
+    it("brings it to the limits when they have left the field", async () => {
+      const { input, values } = await wake("1300", { defaultValue: 1, max: 1200 }, false);
+      expect(input).toHaveValue("1,200");
+      expect(values().at(-1)).toBe(1200);
+    });
+
+    it("forgets what is no number", async () => {
+      const { input, values } = await wake("some", { defaultValue: 2 }, true);
+      expect(input).toHaveValue("2");
+      expect(values()).toEqual([]);
+    });
+
+    it("says nothing when nobody has typed", async () => {
+      const { input, values } = await wake("2", { defaultValue: 2 }, false);
+      expect(input).toHaveValue("2");
+      expect(values()).toEqual([]);
+    });
   });
 
   it("has no axe violations", async () => {

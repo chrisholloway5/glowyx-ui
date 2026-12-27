@@ -472,6 +472,59 @@ test.describe("asking", () => {
     await expect(words(page)).toHaveText(text, { useInnerText: true });
   });
 
+  for (const dir of ["ltr", "rtl"] as const)
+    test(`shows no gap where a tab meets its card, ${dir}`, async ({ page }) => {
+      for (const width of [320, 393, 1280]) {
+        await page.setViewportSize({ width, height: 850 });
+        await open(page, "/", dir === "rtl" ? { dir } : {});
+        const buttons = page.getByRole("list", { name: "Questions to begin with" });
+        const gaps = await buttons.getByRole("button").evaluateAll((all) =>
+          all.flatMap((button, i) => {
+            const [tab, card] = [...button.children].map((part) => part.getBoundingClientRect());
+            if (!tab || !card) return ["a tab or a card is missing"];
+            if (card.top < 0 || card.top + 2 > innerHeight) return [];
+            // Just under both ends of the tab. No tab and no card is hit where a round corner leaves it open.
+            const points = [tab.left + 1, tab.right - 1].map((x) => [x, card.top + 2] as const);
+            // Under the round corners of a card stands the one before it.
+            const ends = i > 0 ? [card.left + 1, card.right - 1] : [];
+            for (let y = card.top + 1; y < Math.min(card.top + 24, innerHeight); y += 1)
+              points.push(...ends.map((x) => [x, y] as const));
+            return points
+              .filter(
+                ([x, y]) =>
+                  !document
+                    .elementsFromPoint(x, y)
+                    .some((part) => part.closest("li > button > span")),
+              )
+              .map(([x, y]) => `${button.textContent} at ${Math.round(x)}, ${Math.round(y)}`);
+          }),
+        );
+        expect(gaps, `${width} wide`).toEqual([]);
+      }
+    });
+
+  test("keeps what somebody wrote before the page woke up, and the cursor in it", async ({
+    page,
+  }) => {
+    await open(page, "/privacy/");
+    let wake = () => {};
+    const awake = new Promise<void>((done) => {
+      wake = done;
+    });
+    await page.route("**/*.js", async (route) => {
+      await awake;
+      await route.fallback();
+    });
+    await page.goto(new URL("../", page.url()).href, { waitUntil: "commit" });
+    await field(page).pressSequentially("How much juice");
+    wake();
+    await expect(page.getByRole("button", { name: "Ask", exact: true })).toBeEnabled();
+    await expect(field(page)).toBeFocused();
+    await page.keyboard.type(" is that?");
+    await page.keyboard.press("Enter");
+    await expect(cards(page).last()).toContainText("How much juice is that?");
+  });
+
   test("stopping keeps what is there, and it can go on from its last word", async ({ page }) => {
     await open(page);
     await ask(page, askOf("year"));
@@ -1222,6 +1275,47 @@ test.describe("for everybody", () => {
     await expect(field(page)).toHaveValue("One\nTwo");
     await field(page).press("Control+Enter");
     await expect(cards(page)).toHaveCount(1);
+  });
+
+  test("keeps what somebody wrote about themselves before the page woke up, below what was there", async ({
+    page,
+  }) => {
+    const about = page.getByRole("textbox", { name: "What it should know about you" });
+    await open(page, "/settings/");
+    const kept: string[] = [];
+    for (const line of ["I look after the plums.", "Short sentences, please."]) {
+      let wake = () => {};
+      const awake = new Promise<void>((done) => {
+        wake = done;
+      });
+      await page.route("**/*.js", async (route) => {
+        await awake;
+        await route.fallback();
+      });
+      await page.goto(page.url(), { waitUntil: "commit" });
+      await about.pressSequentially(line.slice(0, 9));
+      wake();
+      const text = [...kept, line.slice(0, 9)].join("\n");
+      await expect
+        .poll(() =>
+          page.evaluate(
+            () => JSON.parse(localStorage.getItem("tabbershaw-settings") ?? "{}").manner,
+          ),
+        )
+        .toBe(text);
+      await expect(about).toHaveValue(text);
+      await expect(about).toBeFocused();
+      await page.keyboard.type(line.slice(9));
+      kept.push(line);
+      await page.unroute("**/*.js");
+      await page.reload();
+      await expect(about).toHaveValue(kept.join("\n"));
+    }
+    // Nothing is added when the page comes without a server.
+    await page.getByRole("link", { name: "All conversations", exact: true }).click();
+    await expect(about).toHaveCount(0);
+    await page.getByRole("link", { name: "Settings", exact: true }).click();
+    await expect(about).toHaveValue(kept.join("\n"));
   });
 
   test("deletes all that the browser keeps, and brings the samples back", async ({ page }) => {

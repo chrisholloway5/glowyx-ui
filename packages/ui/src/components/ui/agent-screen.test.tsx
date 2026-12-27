@@ -305,6 +305,8 @@ describe("AgentScreen", () => {
     await user.paste("correct horse");
     const input = field() as HTMLTextAreaElement;
     fireEvent.keyDown(input, { key: "v", code: "KeyV", ctrlKey: true });
+    // The V of a Russian keyboard: the browser pastes only if nobody prevents it.
+    expect(fireEvent.keyDown(input, { key: "м", code: "KeyV", ctrlKey: true })).toBe(true);
     fireEvent.keyDown(input, { key: "Unidentified" });
     fireEvent.compositionStart(input);
     fireEvent.input(input, { target: { value: "に" }, isComposing: true });

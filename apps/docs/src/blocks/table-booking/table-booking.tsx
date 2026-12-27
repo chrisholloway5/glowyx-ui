@@ -32,6 +32,7 @@ export function TableBooking({
   times,
   findTimes,
   onBook,
+  keepAs,
   onCancel,
   booking,
   people,
@@ -72,7 +73,7 @@ export function TableBooking({
           <TableBookingDesk
             {...{ times, findTimes, onBook, onCancel, booking, people, most, largest, ahead }}
             {...{ groupAhead, stay, changeHours, withWaitingList, deposit, hours, at, phone }}
-            {...{ currency, locale, headingLevel }}
+            {...{ currency, locale, headingLevel, keepAs }}
             house={place?.name}
             labels={ownLabels}
           />

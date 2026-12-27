@@ -52,9 +52,9 @@ export const ownPages: readonly SitePage[] = [
   {
     path: "/",
     title: "Glowyx UI",
-    searchTitle: "Glowyx UI: free React component library",
+    searchTitle: "Glowyx UI: React component library",
     description:
-      "Free, accessible React components, charts and effects, with or without Tailwind CSS. Install the npm package or copy the source with the shadcn CLI.",
+      "Accessible React components, charts and effects, with or without Tailwind CSS. Install the npm package or copy the source with the shadcn CLI.",
     names: ["home", "start"],
     group: null,
   },
@@ -71,7 +71,7 @@ export const ownPages: readonly SitePage[] = [
   {
     path: "/docs/templates/",
     title: "Templates",
-    searchTitle: "Free Next.js templates made of React components",
+    searchTitle: "Next.js templates made of React components",
     description:
       "Whole websites and apps to begin with, each a Next.js project of its own, made of the sections and components here.",
     names: ["templates", "starter", "nextjs template", "website template", "whole site", "theme"],
@@ -89,7 +89,7 @@ export const ownPages: readonly SitePage[] = [
   {
     path: "/docs/icons/",
     title: "Icons",
-    searchTitle: "Free SVG icons for React in five styles",
+    searchTitle: "SVG icons for React in five styles",
     description:
       "Icons drawn on one grid, each in five styles. Find one by its name or its use, and copy it as a component, JSX or SVG.",
     names: ["icons", "svg", "icon set", "symbols", "glyphs"],
@@ -203,7 +203,7 @@ const rules = {
     searchTitle: drawnTitle(item),
     description: described(item.description, [
       "Try it live, then install it from npm or copy its source.",
-      "Accessible, typed and free to copy.",
+      "Accessible, typed and easy to copy.",
       "For React and Tailwind.",
     ]),
   }),
@@ -224,11 +224,11 @@ const rules = {
     ]),
   }),
   template: ({ title, description }: PageItem) => ({
-    searchTitle: fitting([`${title}: free Next.js template`, `${title}: Next.js template`, title]),
+    searchTitle: fitting([`${title}: Next.js template`, title]),
     description: described(description, [
-      "A whole Next.js app to start with one command or to download, free and yours to change.",
+      "A whole Next.js app to start with one command or to download, and yours to change.",
       "A Next.js app to start with one command.",
-      "A free Next.js template.",
+      "A Next.js template.",
     ]),
   }),
   theme: ({ id, title, description }: PageItem) => {
@@ -306,7 +306,7 @@ const iconPages = (): SitePage[] =>
     return {
       path: `/docs/icons/${id}/`,
       title: iconsTitle(title),
-      searchTitle: `Free ${name} SVG icons for React`,
+      searchTitle: `${name[0]?.toUpperCase()}${name.slice(1)} SVG icons for React`,
       description: `${count} ${name} icons, each in outline, thin, bold, solid and duotone, to copy as a React component, as JSX or as SVG.`,
       names: [`${name} icons`],
       group: null,

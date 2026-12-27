@@ -1,0 +1,34 @@
+/* Every value of the settings in content/look.ts. */
+@import "glowyx-ui/themes/preset-brand.css";
+@import "glowyx-ui/themes/preset-gray.css";
+@import "glowyx-ui/themes/preset-radius.css";
+@import "glowyx-ui/themes/preset-shadow.css";
+@import "glowyx-ui/themes/preset-density.css";
+@import "glowyx-ui/themes/preset-motion.css";
+@import "glowyx-ui/themes/preset-text.css";
+@import "glowyx-ui/themes/mode-contrast.css";
+
+/* The fonts, Clear Pairing. Others: https://glowyx-ui.com/docs/fonts/ */
+@import "./font-fallbacks.css";
+@import "@fontsource-variable/atkinson-hyperlegible-next";
+@import "@fontsource-variable/atkinson-hyperlegible-mono";
+
+:root {
+  --font-sans:
+    "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible Next Fallback", ui-sans-serif,
+    system-ui, sans-serif;
+  --font-mono:
+    "Atkinson Hyperlegible Mono Variable", "Atkinson Hyperlegible Mono Fallback", ui-monospace,
+    SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--font-mono);
+}

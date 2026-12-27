@@ -166,6 +166,12 @@ describe("generatedFiles", () => {
     expect(nav).not.toContain("Three plans");
   });
 
+  it("counts all that the page of the themes holds, and names it so", () => {
+    const nav = generatedFiles(all).get("generated/nav.ts") ?? "";
+    const themes = all.filter(({ kind }) => kind === "theme");
+    expect(nav).toContain(`["themes/","Themes and styles",${themes.length}]`);
+  });
+
   it("gives each category of drawn pieces a page, and the sidebar a group that begins with it", () => {
     const files = generatedFiles(all);
     const nav = files.get("generated/nav.ts") ?? "";

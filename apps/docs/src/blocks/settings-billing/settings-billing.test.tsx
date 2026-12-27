@@ -51,6 +51,16 @@ function later<Value = void>() {
 }
 const button = (name: string) => screen.getByRole("button", { name });
 
+it("leads nobody to a page that is closed to them", () => {
+  render(<SettingsBilling hrefs={{ ...data.hrefs, plan: null, seats: null, cancel: null }} />);
+  for (const name of [labels.changePlan, labels.changeSeats, labels.cancel]) {
+    expect(screen.queryByRole("link", { name })).toBeNull();
+  }
+  // A sentence that says one can cancel would be wrong for them too.
+  expect(screen.queryByText(new RegExp(labels.cancelText(undefined).slice(0, 20)))).toBeNull();
+  expect(screen.getByRole("link", { name: labels.allBills })).toBeInTheDocument();
+});
+
 describe("the next payment", () => {
   it("is what the seats cost in the sample, and what the bills say", () => {
     const { seatPrice, seats, currency, next } = subscription;
@@ -89,6 +99,18 @@ describe("a payment that didn't go through", () => {
       screen.getAllByRole("button", { name: labels.replace })[0] as HTMLElement,
     );
     expect(actions.replaceCard).toHaveBeenCalled();
+  });
+
+  it("leads to the page where it is paid, with the sum, and only where there is one", () => {
+    const { rerender } = render(<SettingsBilling subscription={failed} />);
+    const link = screen.getByRole("link", { name: labels.pay("$108.00") });
+    expect(link).toHaveAttribute("href", data.hrefs.pay);
+    const { pay, ...others } = data.hrefs;
+    rerender(<SettingsBilling subscription={failed} hrefs={others} />);
+    expect(screen.queryByRole("link", { name: labels.pay("$108.00") })).toBeNull();
+    // Nor is it there when nothing is missing.
+    rerender(<SettingsBilling />);
+    expect(screen.queryByRole("link", { name: /^Pay/ })).toBeNull();
   });
 
   it("opens the provider's fields once, whichever of the two buttons is pressed", async () => {

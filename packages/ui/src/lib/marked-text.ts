@@ -92,7 +92,7 @@ export function textOfRange(range: Range): string {
 }
 
 /** The part of a range that lies in an element. */
-function partIn(range: Range, element: Element): Range | null {
+export function partIn(range: Range, element: Element): Range | null {
   if (!range.intersectsNode(element)) return null;
   const all = element.ownerDocument.createRange();
   all.selectNodeContents(element);

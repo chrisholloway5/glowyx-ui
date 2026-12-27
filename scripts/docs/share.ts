@@ -155,8 +155,8 @@ export async function writeShares(
 const siteShare: Share = {
   name: "Glowyx UI",
   sentence:
-    "Free React components, charts, effects, templates and icons. Install the package or copy the source.",
-  foot: "MIT licensed",
+    "React components, charts, effects, templates and icons. Install the package or copy the source.",
+  foot: "Free for non-commercial use",
   picture: join(PICTURES, "analytics-dashboard-1280-light.webp"),
 };
 

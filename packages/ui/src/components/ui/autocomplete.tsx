@@ -19,10 +19,13 @@ import {
   useState,
 } from "react";
 import { FieldVariantContext } from "../../hooks/field-variant-provider.js";
+import { useEarlyText } from "../../hooks/use-early-text.js";
 import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
+import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { useThemeScope } from "../../hooks/use-theme-scope.js";
+import { changeDetails } from "../../lib/change-details.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
 import { type FieldVariant, fieldVariants } from "../../lib/field-variants.js";
 import { MatchText, matchScore } from "../../lib/match-score.js";
@@ -46,29 +49,6 @@ function textOf(item: unknown, itemToStringValue: BaseProps["itemToStringValue"]
   return String(label ?? value ?? "");
 }
 
-/** What `onValueChange` is told when a completion is taken: the same as for a press on the item. */
-function choiceDetails(event: Event): Details {
-  let canceled = false;
-  let allowed = false;
-  return {
-    reason: "item-press",
-    event: event as KeyboardEvent["nativeEvent"],
-    trigger: undefined,
-    cancel: () => {
-      canceled = true;
-    },
-    allowPropagation: () => {
-      allowed = true;
-    },
-    get isCanceled() {
-      return canceled;
-    },
-    get isPropagationAllowed() {
-      return allowed;
-    },
-  };
-}
-
 interface Completion {
   /** What was typed. The completion counts only while this is the value. */
   typed: string;
@@ -77,6 +57,7 @@ interface Completion {
 }
 
 interface AutocompleteContextValue {
+  input: MutableRefObject<HTMLInputElement | null>;
   /** What the list is filtered by. */
   search: string;
   open: boolean;
@@ -177,7 +158,7 @@ function AutocompleteRoot({
   const pressed = useRef<unknown>(undefined);
   const hasContent = useRef(false);
   const highlighted = useRef<{ item: unknown; byKey: boolean } | null>(null);
-  const typedIn = useRef<HTMLInputElement | null>(null);
+  const input = useRef<HTMLInputElement | null>(null);
   const ownActions = useRef<BaseAutocomplete.Root.Actions | null>(null);
   const actions = actionsRef ?? ownActions;
   const { contains } = BaseAutocomplete.useFilter({ locale });
@@ -186,12 +167,11 @@ function AutocompleteRoot({
   const completed = completion?.typed === value ? completion : null;
 
   function complete(typed: string, event: Event): Completion | null {
-    const input = event.target as HTMLInputElement;
     const { inputType, isComposing } = event as InputEvent;
     // Only what is typed at the end. After Backspace the completion that was taken away would be
     // back at once, and an input method writes into the field by itself.
     if (!completes || inputType !== "insertText" || isComposing || !typed.trim()) return null;
-    if (input.selectionEnd !== typed.length) return null;
+    if (input.current?.selectionEnd !== typed.length) return null;
     const { compare } = new Intl.Collator(locale, { usage: "search", sensitivity: "base" });
     let found: Completion | null = null;
     for (const item of withoutGroups(filteredItems ?? items ?? [])) {
@@ -201,7 +181,6 @@ function AutocompleteRoot({
       if (text.length === typed.length) return null;
       found ??= { typed, text, item };
     }
-    if (found) typedIn.current = input;
     return found;
   }
 
@@ -217,8 +196,7 @@ function AutocompleteRoot({
 
   // The rest of the word is selected, so typing on replaces it.
   useIsomorphicLayoutEffect(() => {
-    if (completed)
-      typedIn.current?.setSelectionRange(completed.typed.length, completed.text.length);
+    if (completed) input.current?.setSelectionRange(completed.typed.length, completed.text.length);
   }, [completed]);
 
   /** Makes the text that a completion or a highlight only shows the value. */
@@ -226,10 +204,13 @@ function AutocompleteRoot({
     // A mouse over an item writes nothing into the field, so there is nothing of it to keep.
     const shown = highlighted.current?.byKey ? highlighted.current : completed;
     if (!completes || !shown) return;
-    change(textOf(shown.item, itemToStringValue), choiceDetails(event), shown);
+    change(textOf(shown.item, itemToStringValue), changeDetails("item-press", event), shown);
     highlighted.current = null;
   }
 
+  useEarlyText(input, ({ value }) =>
+    change(value, changeDetails("input-change", new Event("input"))),
+  );
   const onInputBlur = useStableCallback((event: FocusEvent<HTMLInputElement>) =>
     keepShown(event.nativeEvent),
   );
@@ -238,7 +219,7 @@ function AutocompleteRoot({
     if (event.key === "Enter" && !highlighted.current) keepShown(event.nativeEvent);
     if (event.key !== "Escape" || open) return;
     // It clears the field, which is enough for one key: a dialog around it stays.
-    if (event.currentTarget.value !== "") event.stopPropagation();
+    if (event.currentTarget.value) event.stopPropagation();
     if (!completed) return;
     // Without a list, the first Escape takes back what we wrote and not what was typed.
     (event as typeof event & { preventBaseUIHandler: () => void }).preventBaseUIHandler();
@@ -250,9 +231,10 @@ function AutocompleteRoot({
 
   const context = useMemo(
     () => ({
+      input,
       search,
       open,
-      hasItems: items !== undefined || filteredItems !== undefined,
+      hasItems: (items ?? filteredItems) !== undefined,
       pressed,
       hasContent,
       hasEmpty,
@@ -427,7 +409,7 @@ export const AutocompleteInput = forwardRef<HTMLInputElement, AutocompleteInputP
           </span>
         ) : null}
         <BaseAutocomplete.Input
-          ref={ref}
+          ref={useMergedRefs(context.input, ref)}
           data-slot="autocomplete-input"
           className={cn(
             "h-full min-w-0 flex-1 text-ellipsis rounded-[inherit] border-0 bg-transparent py-1 text-foreground",
@@ -436,6 +418,8 @@ export const AutocompleteInput = forwardRef<HTMLInputElement, AutocompleteInputP
             fieldClasses.padding[size],
             icon && "ps-2",
             fieldClasses.text[size],
+            // In a field for a search the browser draws a cross of its own beside it.
+            showClear && "[&::-webkit-search-cancel-button]:hidden",
           )}
           aria-busy={loading || undefined}
           // An empty popup isn't shown, and so isn't there for a screen reader either.

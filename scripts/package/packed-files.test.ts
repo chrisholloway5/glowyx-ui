@@ -16,7 +16,7 @@ function pack(change: Record<string, string | null> = {}): PackageFiles {
   const files = new Map([
     ["package.json", "{}"],
     ["README.md", "# x"],
-    ["LICENSE", "MIT"],
+    ["LICENSE", "PolyForm"],
     ["CHANGELOG.md", "# x"],
     ["bin/x.js", ""],
     ["bin/other.js", ""],

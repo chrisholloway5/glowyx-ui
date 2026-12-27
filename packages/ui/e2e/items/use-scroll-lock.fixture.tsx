@@ -1,6 +1,7 @@
-// A long page with a header that sticks, two locks of its own and a Dialog that locks by itself.
+// A long page with a header that sticks, two locks of its own, one of a box in it, and a Dialog that
+// locks by itself.
 import { Dialog, DialogContent, DialogTitle, useScrollLock } from "glowyx-ui";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 
 declare global {
@@ -12,6 +13,7 @@ declare global {
 interface State {
   first: boolean;
   second: boolean;
+  box: boolean;
   dialog: boolean;
   long: boolean;
 }
@@ -20,12 +22,15 @@ function Page() {
   const [state, setState] = useState<State>({
     first: false,
     second: false,
+    box: false,
     dialog: false,
     long: true,
   });
   window.set = (what) => setState((now) => ({ ...now, ...what }));
   useScrollLock(state.first);
   useScrollLock(state.second);
+  const box = useRef<HTMLDivElement>(null);
+  useScrollLock(state.box, { target: box });
   return (
     <main style={{ height: state.long ? 3000 : 100 }}>
       <header data-testid="header" style={{ position: "sticky", top: 0, height: 40 }}>
@@ -33,6 +38,23 @@ function Page() {
           End
         </span>
       </header>
+      <div
+        ref={box}
+        data-testid="box"
+        style={{
+          position: "absolute",
+          top: 60,
+          left: 400,
+          width: 200,
+          height: 100,
+          boxSizing: "border-box",
+          border: "2px solid",
+          padding: 4,
+          overflowY: "auto",
+        }}
+      >
+        <div data-testid="inside" style={{ height: 400 }} />
+      </div>
       {state.first && (
         <div
           data-testid="panel"

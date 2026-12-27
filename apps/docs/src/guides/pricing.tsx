@@ -1,0 +1,136 @@
+import { Button } from "glowyx-ui";
+import { ASK_FOR_LICENCE, licencePlans, proTemplates } from "../content/licence.ts";
+import { sourceUrl } from "../content/site.ts";
+import { A, List } from "../site/guide-parts";
+import { P } from "../site/prose";
+import type { Guide } from "./types";
+
+const onSale = licencePlans.every(({ buy }) => buy);
+
+function Plans() {
+  return (
+    <ul className="grid max-w-3xl gap-4 sm:grid-cols-2">
+      {licencePlans.map(({ id, title, price, who, action, buy }) => (
+        <li
+          key={id}
+          className="flex min-w-0 flex-col gap-4 rounded-xl border border-border bg-card p-6 text-card-foreground"
+        >
+          <div className="flex flex-col gap-1">
+            <h3 className="font-semibold text-lg">{title}</h3>
+            <p className="text-pretty text-muted-foreground">{who}</p>
+          </div>
+          <p className="mt-auto flex flex-wrap items-baseline gap-x-2">
+            <span className="font-bold text-4xl tabular-nums tracking-tight">${price}</span>
+            <span className="text-muted-foreground">once, plus tax</span>
+          </p>
+          {buy && (
+            <Button
+              nativeButton={false}
+              render={<a href={buy} />}
+              // At twice the text size a phone has no room for the words on one line.
+              className="h-auto min-h-10 max-w-full whitespace-normal py-2 text-center"
+            >
+              {action}
+            </Button>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export const guide: Guide = {
+  lead: "Glowyx UI is free for everything that isn't commercial. For work you pay once, and use it in as many projects as you like.",
+  sections: [
+    {
+      id: "prices",
+      title: "For commercial use",
+      content: (
+        <>
+          <Plans />
+          {onSale && (
+            <P>
+              The seller is Progressive Robot Ltd. You pay on a page of Stripe, by card and in your
+              own currency if you like. The receipt comes by mail, and it is your licence: keep it.
+            </P>
+          )}
+          {!onSale && (
+            <P>
+              You can't pay here yet. Until you can,{" "}
+              <A href={ASK_FOR_LICENCE}>ask for a licence on GitHub</A>. Everybody can read what you
+              write there, so leave out what is private.
+            </P>
+          )}
+          <P>With each licence you get:</P>
+          <List>
+            <li>
+              All components, charts, effects, hooks, icons, sections and templates, also those that
+              move to Pro with version {proTemplates.since}.
+            </li>
+            <li>As many projects as you like, your own and those of your clients.</li>
+            <li>
+              Every new version for 12 months. The versions of that time stay yours to use for good.
+            </li>
+          </List>
+          <P>
+            More than 10 developers? <A href={ASK_FOR_LICENCE}>Ask for a price</A>. All terms are in{" "}
+            <A href={sourceUrl("COMMERCIAL-LICENSE.md")}>the commercial licence</A>.
+          </P>
+        </>
+      ),
+    },
+    {
+      id: "free",
+      title: "Free without asking",
+      content: (
+        <>
+          <List>
+            <li>
+              Learning, trying things out, and hobby projects that aren't meant to earn money.
+            </li>
+            <li>Schools, universities and public research.</li>
+            <li>Charities, public health and safety, environmental protection, and government.</li>
+          </List>
+          <P>
+            You may change it and pass it on, with its licence. The terms are the{" "}
+            <A href={sourceUrl("LICENSE")}>PolyForm Noncommercial License 1.0.0</A>.
+          </P>
+          <P>
+            From version {proTemplates.since} on, one <A href="/docs/templates/">whole template</A>{" "}
+            is free in this way, and the others are for those who have a licence for commercial use.
+          </P>
+        </>
+      ),
+    },
+    {
+      id: "commercial",
+      title: "What needs a licence",
+      content: (
+        <>
+          <List>
+            <li>
+              The website, the shop or the app of a business, also one that is just beginning.
+            </li>
+            <li>Tools that only the people inside a company use.</li>
+            <li>Work that a client pays you for.</li>
+          </List>
+          <P>
+            Count the people who write or change code with Glowyx UI in it. Designers, testers and
+            the people who use what you made need no licence.
+          </P>
+        </>
+      ),
+    },
+    {
+      id: "older-versions",
+      title: "Versions up to 0.3.0",
+      content: (
+        <P>
+          They came out under the MIT licence, and they keep it: what you built with one of them may
+          stay as it is. The licence here holds from version 1.0.1 on. Fonts, the drawings from
+          Lucide and other people's work keep the licences they came with.
+        </P>
+      ),
+    },
+  ],
+};

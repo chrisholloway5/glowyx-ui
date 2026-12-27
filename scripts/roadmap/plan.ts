@@ -21,6 +21,9 @@ export const PLAN = "scripts/roadmap/plan.json";
 export const MAKING = "scripts/roadmap/making.json";
 export const ICON_PLAN = "scripts/roadmap/icons.json";
 
+/** In place of a version: pieces that have a name, and that nobody has promised. */
+export const LATER = "later";
+
 /** Pieces by group, then by id: "Name | what it is, in a few words". */
 export type Names = Readonly<Record<string, Readonly<Record<string, string>>>>;
 
@@ -39,8 +42,9 @@ export interface Plan {
   goals: Readonly<Record<string, readonly [number, string]>>;
   /** What each version on the way to a goal shall have: the goal's name, then the versions. */
   steps: Readonly<Record<string, Readonly<Record<string, number>>>>;
-  /** How many React components a group shall have in the last of these versions, by the group or its shelf. */
-  groups: Readonly<Record<string, number>>;
+  /** The rows of the React components by group: a group, or a whole shelf. */
+  groups: readonly string[];
+  /** By version, and what has none under "later". */
   pieces: Readonly<Record<string, Names>>;
   /** Pieces that will be props or parts of one that is there: its id, and what its source has then. */
   additions: Readonly<Record<string, readonly [string, string]>>;
@@ -75,7 +79,7 @@ function json<T>({ root, read }: Pick<Library, "root" | "read">, path: string, e
 }
 
 const nothing = {
-  ...{ goals: {}, steps: {}, groups: {}, pieces: {} },
+  ...{ goals: {}, steps: {}, groups: [], pieces: {} },
   ...{ additions: {}, variables: {}, templates: {} },
 };
 type Files = Pick<Library, "root" | "read">;
@@ -242,8 +246,29 @@ export interface Piece {
   isReact: boolean;
 }
 
-/** By number: 0.10.0 comes after 0.9.0. */
+/** By number: 0.10.0 comes after 0.9.0, and "later" after all of them. */
 export const byVersion = (a: string, b: string) => a.localeCompare(b, "en", { numeric: true });
+
+const minorAfter = (version: string) => {
+  const [major, minor] = version.split(".");
+  return `${major}.${Number(minor) + 1}.0`;
+};
+
+/**
+ * The version that comes after this one: the first later one that the plan has something for, such as
+ * 1.0.1 after 0.3.0, and the next minor one where it has nothing.
+ */
+export function versionAfter(library: Files, version: string): string {
+  const { pieces, templates, variables } = readPlan(library);
+  const [planned] = [pieces, templates, variables]
+    .flatMap((lists) => Object.keys(lists))
+    .filter((one) => one !== LATER && byVersion(one, version) > 0)
+    .sort(byVersion);
+  return planned ?? minorAfter(version);
+}
+
+/** A version between two minor ones, such as 1.0.1. */
+export const isSmall = (version: string) => !version.endsWith(".0");
 
 /** What there is of a list, with its place in it. */
 const listOf = (names: Names) =>
@@ -260,8 +285,8 @@ const templateWords = (own: Readonly<Record<string, Template>>) =>
 /**
  * Every piece that isn't out, with where it stands. What waits for the next version comes in that one,
  * whatever the plan says: made early, it comes early. So does what is built and waits for a look. What a
- * version that is out didn't get goes on to the next. A small version between the last one and the next,
- * such as 0.3.1 between 0.3.0 and 0.4.0, keeps what is planned for it.
+ * version that is out didn't get goes on to the next. A small version, such as 1.0.1, takes what is ready
+ * too, but what is only being made stays with the version that it is planned for.
  */
 export function piecesOf(
   library: Library,
@@ -297,11 +322,12 @@ export function piecesOf(
   };
   const inNext = (names: Names) => listOf(names).map((piece) => ({ ...piece, version: next }));
   add(inNext(ready), "ready");
-  add(inNext(built), "built");
-  add(
-    listOf(begun).map((piece) => ({ ...piece, version: versions.get(piece.id) ?? next })),
-    "begun",
-  );
+  // Nothing that isn't ready is promised for a small version unless the plan does.
+  const unplanned = isSmall(next) ? minorAfter(next) : next;
+  const asPlanned = (names: Names) =>
+    listOf(names).map((piece) => ({ ...piece, version: versions.get(piece.id) ?? unplanned }));
+  add(isSmall(next) ? asPlanned(built) : inNext(built), "built");
+  add(asPlanned(begun), "begun");
   add(planned, "planned");
   return [...found.values()];
 }

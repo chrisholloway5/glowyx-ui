@@ -88,10 +88,14 @@ function wordsIn(element: Node): string | undefined {
   return words.trim() === "" ? undefined : words;
 }
 
+/** Whether an import is from the library: from its main entry, or a piece with a path of its own. */
+export const isOurs = (source: Node | undefined): boolean =>
+  /^glowyx-ui(?:\/|$)/.test(String(source?.value));
+
 /** The names a file takes from glowyx-ui. One that it calls otherwise has no controls. */
 function namesOf(program: Node): string[] {
   return list(program, "body").flatMap((node) =>
-    node.type === "ImportDeclaration" && field(node, "source")?.value === "glowyx-ui"
+    node.type === "ImportDeclaration" && isOurs(field(node, "source"))
       ? list(node, "specifiers").flatMap((each) => {
           const name = nameOf(field(each, "imported"));
           return name && name === nameOf(field(each, "local")) && node.importKind !== "type"

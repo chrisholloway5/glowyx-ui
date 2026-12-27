@@ -103,6 +103,10 @@ describe("usageSnippet", () => {
         // The package's source, so no build is needed first.
         paths: {
           "glowyx-ui": [join(root, "packages/ui/src/index.ts")],
+          "glowyx-ui/*": [join(root, "packages/ui/src/components/ui/*.tsx")],
+          // Paths don't read a package's exports, and its "types" are for old versions of TypeScript.
+          lexical: [join(root, "node_modules/lexical/dist/index.d.ts")],
+          "@lexical/*": [join(root, "node_modules/@lexical/*/dist/index.d.ts")],
           "*": [join(root, "node_modules/@types/*"), join(root, "node_modules/*")],
         },
       };

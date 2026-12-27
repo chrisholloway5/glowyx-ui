@@ -36,6 +36,7 @@ export function FoodCheckout({
   usual,
   phone,
   onOrder,
+  keepAs,
   currency,
   locale,
   labels,
@@ -54,7 +55,7 @@ export function FoodCheckout({
       </SectionHeader>
       <FoodCheckoutDesk
         {...{ lines, menuHref, delivery, collection, hours, at, fees, tips, methods, notes }}
-        {...{ places, usual, phone, onOrder, currency, locale, labels, headingLevel }}
+        {...{ places, usual, phone, onOrder, keepAs, currency, locale, labels, headingLevel }}
       />
     </Section>
   );

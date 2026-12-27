@@ -61,7 +61,7 @@ describe("the list of pages", () => {
   it("leaves out what isn't somebody's to open, and a group with nothing left", () => {
     render(<SettingsShell path="/settings/profile" rights={[]} />);
     expect(names(list())).toEqual([
-      ...["Profile", "Account", "Appearance", "Notifications", "Security"],
+      ...["Profile", "Account", "Appearance", "Notifications", "Assistant", "Security"],
       ...["Members", "Plan", "Billing"].map((name) => `${name}, ${labels.closed}`),
     ]);
     expect(screen.queryByText("Developers")).not.toBeInTheDocument();

@@ -100,7 +100,13 @@ export interface PublicName {
   name: string;
   type: boolean;
   path: string;
+  /** Whether it has only its piece's own path, `glowyx-ui/<id>`, and isn't in the barrel. */
+  apart: boolean;
 }
+
+/** Whether a piece stands on packages that not every app has. */
+export const standsApart = (item: Item | undefined): boolean =>
+  item?.kind === "component" && item.ownPackages !== undefined;
 
 /**
  * Every name that people can import. A piece's file gives all that it exports, but for a name that a
@@ -117,7 +123,7 @@ export function publicNames(library: Library): PublicName[] {
     return library
       .facts(path)
       .exports.filter(({ name }) => (own ? own.has(name) : !shared.has(name)))
-      .map((each) => ({ ...each, path }));
+      .map((each) => ({ ...each, path, apart: standsApart(item) }));
   });
 }
 
@@ -148,7 +154,7 @@ export function neededFiles(library: Library): (id: string) => string[] {
       if (path.startsWith(`${SOURCES}/`)) addPiece(stemOf(path));
       for (const { from, names } of library.facts(path).imports) {
         if (from.startsWith(".")) addFile(resolveImport(library, from, path));
-        if (from === "glowyx-ui") for (const name of names) addFile(homes.get(name));
+        if (/^glowyx-ui(\/|$)/.test(from)) for (const name of names) addFile(homes.get(name));
       }
     };
     if (!library.byId.has(id)) throw new Error(`no piece is called "${id}"`);

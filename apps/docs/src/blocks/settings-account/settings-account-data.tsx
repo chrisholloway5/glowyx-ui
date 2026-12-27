@@ -14,8 +14,8 @@ export interface Account {
   /** The one that takes its place as soon as its link was opened. */
   waiting: string | null;
   others: readonly OtherAddress[];
-  /** With a plus and the code of the country: "+441134960123". */
-  phone: string | null;
+  /** With a plus and the code of the country: "+441134960123". Left out where the app does nothing with it. */
+  phone?: string | null;
 }
 
 export const account: Account = {

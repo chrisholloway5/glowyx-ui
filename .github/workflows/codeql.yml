@@ -12,6 +12,19 @@ permissions:
   contents: read
 
 jobs:
+  # What gathers on `pieces` is scanned once a week too, not first when it is released. A schedule runs on
+  # the default branch only, so this starts the run there, and its findings are filed under `pieces`.
+  pieces:
+    name: Start on pieces
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run codeql.yml --ref pieces --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   languages:
     name: Detect languages
     runs-on: ubuntu-latest

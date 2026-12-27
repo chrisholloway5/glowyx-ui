@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
 import { renderToString } from "react-dom/server";
@@ -24,7 +24,40 @@ function Example({ keepMounted, ...props }: Partial<CollapsibleProps> & { keepMo
   );
 }
 
+/** A form with one field in a section. `noValidate` lets a test mark the field itself. */
+function FormExample({
+  keepMounted,
+  hiddenUntilFound,
+  invalid = false,
+  onSend,
+}: {
+  keepMounted?: boolean | undefined;
+  hiddenUntilFound?: boolean | undefined;
+  invalid?: boolean | undefined;
+  onSend?: ((data: FormData) => void) | undefined;
+}) {
+  return (
+    <form
+      aria-label="Order"
+      noValidate
+      onSubmit={(event) => {
+        event.preventDefault();
+        onSend?.(new FormData(event.currentTarget));
+      }}
+    >
+      <Collapsible>
+        <CollapsibleTrigger>Show items</CollapsibleTrigger>
+        <CollapsibleContent keepMounted={keepMounted} hiddenUntilFound={hiddenUntilFound}>
+          <input aria-label="Note" name="note" defaultValue="a note" aria-invalid={invalid} />
+        </CollapsibleContent>
+      </Collapsible>
+      <button type="submit">Send</button>
+    </form>
+  );
+}
+
 const trigger = () => screen.getByRole("button", { name: "Show items" });
+const send = () => screen.getByRole("button", { name: "Send" });
 
 describe("Collapsible", () => {
   it("opens and closes its content from the trigger", async () => {
@@ -116,5 +149,23 @@ describe("Collapsible", () => {
     await expectNoA11yViolations(document.body);
     await userEvent.click(trigger());
     await expectNoA11yViolations(document.body);
+  });
+
+  it("sends the fields of content kept in the page while closed", async () => {
+    const onSend = vi.fn();
+    render(<FormExample keepMounted onSend={onSend} />);
+    await userEvent.click(send());
+    expect(onSend.mock.calls[0]?.[0].get("note")).toBe("a note");
+    cleanup();
+    render(<FormExample hiddenUntilFound onSend={onSend} />);
+    await userEvent.click(send());
+    expect(onSend.mock.calls[1]?.[0].get("note")).toBe("a note");
+  });
+
+  it("opens its content and focuses the field when the form is sent with it invalid", async () => {
+    render(<FormExample keepMounted invalid />);
+    await userEvent.click(send());
+    await waitFor(() => expect(screen.getByLabelText("Note")).toHaveFocus());
+    expect(trigger()).toHaveAttribute("aria-expanded", "true");
   });
 });

@@ -273,26 +273,28 @@ export const DatePresets = forwardRef<HTMLDivElement, DatePresetsProps>(function
         onValueChange={(id) => choose(id as string)}
       >
         {items.map(({ id, label, disabled, description }) => (
-          <BaseRadio.Root
-            key={id}
-            value={id}
-            disabled={disabled}
-            aria-description={description}
-            data-slot="date-presets-item"
-            className={itemClasses}
-            suppressHydrationWarning
-          >
-            {orientation === "vertical" && (
-              <span
-                aria-hidden="true"
-                data-slot="date-presets-bar"
-                className="absolute inset-y-2 start-1 hidden w-0.5 rounded-full bg-(--glowyx-date-presets-fill,--theme(--color-primary)) [print-color-adjust:exact] forced-colors:hidden! [[data-checked]>&]:block"
-              />
-            )}
-            <span data-slot="date-presets-label" className="min-w-0">
-              {label}
-            </span>
-          </BaseRadio.Root>
+          // All of them stand in one Field, and each would take its id.
+          <BaseField.Item key={id} render={contentsOnly}>
+            <BaseRadio.Root
+              value={id}
+              disabled={disabled}
+              aria-description={description}
+              data-slot="date-presets-item"
+              className={itemClasses}
+              suppressHydrationWarning
+            >
+              {orientation === "vertical" && (
+                <span
+                  aria-hidden="true"
+                  data-slot="date-presets-bar"
+                  className="absolute inset-y-2 start-1 hidden w-0.5 rounded-full bg-(--glowyx-date-presets-fill,--theme(--color-primary)) [print-color-adjust:exact] forced-colors:hidden! [[data-checked]>&]:block"
+                />
+              )}
+              <span data-slot="date-presets-label" className="min-w-0">
+                {label}
+              </span>
+            </BaseRadio.Root>
+          </BaseField.Item>
         ))}
       </BaseRadioGroup>
     </BaseField.Root>

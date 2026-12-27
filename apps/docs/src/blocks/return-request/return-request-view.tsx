@@ -23,7 +23,6 @@ import {
   timeZone as ourTimeZone,
   type ReturnableOrder,
 } from "./return-request-data";
-import { findSample } from "./return-request-sample";
 import { ReturnRequestSteps, type ReturnRequestStepsProps } from "./return-request-steps";
 import { returnedBefore } from "./return-request-sums";
 
@@ -132,6 +131,10 @@ export function ReturnRequestView({
     </>
   );
 }
+
+/** Stands in until you hand in `onFind`. It is loaded when it is asked, so with yours the samples are never sent. */
+const findSample = async (question: { number: string; email: string }) =>
+  (await import("./return-request-sample")).findSample(question);
 
 const isEmail = (text: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text);
 const textOf = (value: unknown) => String(value ?? "").trim();

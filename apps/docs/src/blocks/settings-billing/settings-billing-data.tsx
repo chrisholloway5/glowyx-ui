@@ -102,12 +102,20 @@ export const bills: readonly Bill[] = [
   href: `#${bill.number}`,
 }));
 
-/** Where one goes from here. */
-export const hrefs = {
+/** Where one goes from here. `null` leaves a link out, for whoever that page is closed to. */
+export const hrefs: {
+  plan: string | null;
+  seats: string | null;
+  bills: string;
+  cancel: string | null;
+  /** Where a payment that failed is paid: the page of Payment Failed. Without it the notice only replaces the card. */
+  pay?: string | null;
+} = {
   plan: "#plans",
   seats: "#seats",
   bills: "#all-bills",
   cancel: "#cancel",
+  pay: "#pay",
 };
 
 /** The language of the dates and sums. */
@@ -138,6 +146,7 @@ export const labels = {
       ? `After that it costs ${sum} each time. Cancel before then, and nothing is charged.`
       : "After that it ends by itself, and nothing is charged.",
   failed: (sum: string, day: string) => `The payment of ${sum} on ${day} didn’t go through`,
+  pay: (sum: string) => `Pay ${sum}`,
   failedText: (reason: string, until: string | undefined) =>
     until
       ? `${reason} Everything goes on until ${until}. After that, plans can be read and not changed.`

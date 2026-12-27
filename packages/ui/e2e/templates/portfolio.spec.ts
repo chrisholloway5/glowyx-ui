@@ -290,6 +290,33 @@ test("the form says what is missing, and refuses a day that has passed", async (
   await expect(letter(page)).toContainText("or later.");
 });
 
+test("the form keeps what somebody types before the page wakes up, the day as well", async ({
+  page,
+}) => {
+  await open(page, "/contact/");
+  let wake = () => {};
+  const awake = new Promise<void>((done) => {
+    wake = done;
+  });
+  await page.route("**/*.js", async (route) => {
+    await awake;
+    await route.fallback();
+  });
+  await page.goto(page.url(), { waitUntil: "commit" });
+  await letter(page).getByLabel("Name").pressSequentially("Ines Moreau");
+  const parts = letter(page).getByRole("spinbutton");
+  await parts.first().click();
+  // Without its code the first part takes all of it, and nothing goes on to the next.
+  await page.keyboard.type("12/24/20");
+  wake();
+  await expect(parts.last()).toBeFocused();
+  await page.keyboard.type("90");
+  const values = () =>
+    parts.evaluateAll((all) => all.map((part) => (part as HTMLInputElement).value));
+  await expect.poll(values).toEqual(["12", "24", "2090"]);
+  await expect(letter(page).getByLabel("Name")).toHaveValue("Ines Moreau");
+});
+
 test("the form takes files up to its limits, and says which it can't take", async ({ page }) => {
   await open(page, "/contact/");
   const picker = letter(page).locator("input[type=file]");

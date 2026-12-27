@@ -1,0 +1,327 @@
+import { site } from "@/content/site";
+import type { AccountService } from "@/lib/acts";
+import {
+  addressIn,
+  begin,
+  counted,
+  isProven,
+  isSame,
+  personAt,
+  present,
+  proven,
+  Refused,
+  remember,
+  sparing,
+  visitsOf,
+  wordsIn,
+} from "./common";
+import type { Database, Person } from "./database";
+import { served } from "./one-by-one";
+import { isLastOwner, takeOut } from "./places";
+import { post } from "./post";
+import { DAY } from "./sample";
+import { appStepOf, appUri, markOf, recoveryCodesOf } from "./secrets";
+import { checkNewPassword, endBegun, sendConfirm } from "./sign-in";
+
+function askToConfirm(data: Database, person: Person, address: string): void {
+  for (const errand of data.errands) {
+    const isIt = errand.kind === "confirm" && errand.person === person.id;
+    if (isIt && isSame(errand.email, address)) errand.isReplaced = true;
+  }
+  const errand = begin(data, { kind: "confirm", person: person.id, email: address }, DAY);
+  sendConfirm(data, person, errand);
+}
+
+const tell = (
+  data: Database,
+  { email, profile }: Person,
+  kind: Parameters<typeof post>[1]["kind"],
+) => post(data, { kind, to: email, name: profile.nickname });
+
+/** Forgets the links that were sent to an address which isn't wanted any more. */
+function dropLinks(data: Database, person: Person, address: string): void {
+  data.errands = data.errands.filter(
+    ({ kind, person: whose, email, to }) =>
+      whose !== person.id ||
+      !(
+        (kind === "confirm" && isSame(email, address)) ||
+        (kind === "password" && isSame(to ?? email, address))
+      ),
+  );
+}
+
+/** Ten new ones. Those before are worth nothing any more, also when the second step was off in between. */
+function newCodes(person: Person): Promise<string[]> {
+  person.batches += 1;
+  person.codes = { batch: person.batches, used: [] };
+  return recoveryCodesOf(person.id, person.batches);
+}
+
+export const accountService = served<AccountService>({
+  profile: async (data, _, caller) => {
+    const { person, place } = await present(data, caller);
+    const { profile, email, waiting, others } = person;
+    return {
+      profile,
+      account: { email, isConfirmed: true, waiting, others },
+      closeBlocked:
+        isLastOwner(data, person.id) && place.members.length > 1
+          ? `You are the only owner of ${place.name}. Make somebody else an owner first, or nobody could look after it.`
+          : null,
+    };
+  },
+
+  saveProfile: async (data, input, caller) => {
+    const { person } = await present(data, caller);
+    const { profile } = person;
+    const name = input.name === undefined ? profile.name : wordsIn(input.name, 80);
+    if (!name) throw new Refused({ errors: { name: "Enter your name." } });
+    const { picture } = input;
+    if (
+      picture &&
+      !/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z\d+/=]{1,200000}$/.test(picture)
+    ) {
+      throw new Refused({ errors: { picture: "This picture can’t be used." } });
+    }
+    person.profile = {
+      picture: picture === undefined ? profile.picture : picture,
+      name,
+      nickname: input.nickname === undefined ? profile.nickname : wordsIn(input.nickname, 40),
+    };
+    return person.profile;
+  },
+
+  changeEmail: async (data, input, caller) => {
+    const now = await present(data, caller);
+    const { person } = now;
+    const address = addressIn(input.address);
+    if (isSame(address, person.email)) {
+      throw new Refused({ errors: { email: "This is the address that you have." } });
+    }
+    proven(now);
+    await sparing(data, `address ${person.id}`);
+    person.waiting = address;
+    askToConfirm(data, person, address);
+    tell(data, person, "address-changes");
+    return undefined;
+  },
+
+  cancelEmailChange: async (data, _, caller) => {
+    const { person } = await present(data, caller);
+    if (person.waiting) dropLinks(data, person, person.waiting);
+    person.waiting = null;
+    return undefined;
+  },
+
+  addEmail: async (data, input, caller) => {
+    const now = await present(data, caller);
+    const { person } = now;
+    const address = addressIn(input.address);
+    const has = [person.email, ...person.others.map((other) => other.address)];
+    if (has.some((each) => isSame(each, address))) {
+      throw new Refused({ errors: { email: "You have this one already." } });
+    }
+    if (person.others.length >= 5)
+      throw new Refused({ message: "Five more addresses are the most." });
+    proven(now);
+    await sparing(data, `address ${person.id}`);
+    // Whether somebody else has it isn't said. Its owner finds a mail, and nothing happens without them.
+    person.others = [...person.others, { address, isConfirmed: false }];
+    askToConfirm(data, person, address);
+    return undefined;
+  },
+
+  removeEmail: async (data, input, caller) => {
+    const now = await present(data, caller);
+    proven(now);
+    const address = wordsIn(input.address, 254);
+    dropLinks(data, now.person, address);
+    now.person.others = now.person.others.filter((other) => !isSame(other.address, address));
+    return undefined;
+  },
+
+  makeMainEmail: async (data, input, caller) => {
+    const now = await present(data, caller);
+    const { person } = now;
+    const other = person.others.find(({ address }) => isSame(address, wordsIn(input.address, 254)));
+    if (!other?.isConfirmed) throw new Refused({ message: "Confirm this address first." });
+    if (personAt(data, other.address))
+      throw new Refused({ message: "This address can’t be used." });
+    proven(now);
+    tell(data, person, "address-changed");
+    person.others = [
+      { address: person.email, isConfirmed: true },
+      ...person.others.filter((each) => each !== other),
+    ];
+    person.email = other.address;
+    person.waiting = null;
+    remember(person, `Address changed to ${other.address}`);
+    return undefined;
+  },
+
+  sendEmailLink: async (data, input, caller) => {
+    const { person } = await present(data, caller);
+    const address = wordsIn(input.address, 254);
+    const isTheirs =
+      (person.waiting && isSame(person.waiting, address)) ||
+      person.others.some((other) => !other.isConfirmed && isSame(other.address, address));
+    if (!isTheirs) throw new Refused({ message: "Nothing waits for this address." });
+    await sparing(data, `address ${person.id}`);
+    askToConfirm(data, person, address);
+    return undefined;
+  },
+
+  closeAccount: async (data, _, caller) => {
+    const now = await present(data, caller);
+    const { person, place } = now;
+    if (isLastOwner(data, person.id) && place.members.length > 1) {
+      throw new Refused({
+        message: `You are the only owner of ${place.name}. Make somebody else an owner first.`,
+      });
+    }
+    proven(now);
+    tell(data, person, "account-closed");
+    data.people = data.people.filter((other) => other !== person);
+    data.visits = data.visits.filter((visit) => visit.person !== person.id);
+    data.errands = data.errands.filter((errand) => errand.person !== person.id);
+    for (const each of data.places) takeOut(each, person.id);
+    // With the last one goes the place, and its plan with it, so nothing is charged any more.
+    data.places = data.places.filter(({ members }) => members.length > 0);
+    caller.setCookie("session", null);
+    return undefined;
+  },
+
+  security: async (data, _, caller) => {
+    const { person, visit } = await present(data, caller);
+    const visits = visitsOf(data, person.id);
+    const changedAt = person.passwordChangedAt;
+    return {
+      protection: {
+        password: changedAt === null ? {} : { changedAt: new Date(changedAt).toISOString() },
+        // Neither is connected here, so the page has no row for them.
+        passkeys: null,
+        secondStep: person.app === null ? null : "An app on your phone",
+        recoveryCodes: person.codes ? 10 - person.codes.used.length : null,
+        devices: visits.length,
+        providers: null,
+      },
+      events: person.events,
+      sessions: visits.map(({ id, device, app, kind, place, address, lastActiveAt }) => ({
+        id,
+        device,
+        app,
+        kind,
+        address,
+        ...(place && { place }),
+        lastActiveAt: new Date(lastActiveAt).toISOString(),
+        isCurrent: id === visit.id,
+      })),
+      passwordChangedAt: changedAt === null ? null : new Date(changedAt).toISOString(),
+    };
+  },
+
+  thatWasMe: async (data, input, caller) => {
+    const now = await present(data, caller);
+    // Whoever sits at a computer that was left open mustn't be able to quiet the warning about themselves.
+    proven(now);
+    const event = now.person.events.find(({ id }) => id === input.id);
+    if (event) event.isOdd = false;
+    return undefined;
+  },
+
+  endSession: async (data, input, caller) => {
+    const { person, visit } = await present(data, caller);
+    const other = data.visits.find(
+      ({ id, person: whose }) => id === input.id && whose === person.id,
+    );
+    if (other === visit)
+      throw new Refused({ message: "This is the device in front of you. Sign out here." });
+    if (other) other.isEnded = true;
+    return undefined;
+  },
+
+  endOtherSessions: async (data, input, caller) => {
+    const now = await present(data, caller);
+    const { person, visit } = now;
+    const others = visitsOf(data, person.id).filter((each) => each !== visit);
+    for (const other of others) other.isEnded = true;
+    // That goes without a password, as it may be urgent. The warning stays until somebody has given one: whoever sits
+    // at a computer that was left open could else throw its owner out and be asked about no more.
+    const event = person.events.find(({ id }) => id === input.oddEvent);
+    if (event && isProven(now)) event.isOdd = false;
+    return { signedOut: others.length };
+  },
+
+  changePassword: async (data, input, caller) => {
+    const { person, visit } = await present(data, caller);
+    const limit = await counted(data, `prove ${person.id}`);
+    if ((await markOf(String(input.current ?? "").slice(0, 1000))) !== person.mark) {
+      limit.wrong();
+      throw new Refused({ errors: { current: "That isn’t your password." } });
+    }
+    limit.right();
+    person.mark = await markOf(checkNewPassword(input.password));
+    endBegun(data, person);
+    person.passwordChangedAt = Date.now();
+    visit.provenAt = Date.now();
+    const others = visitsOf(data, person.id).filter((each) => each !== visit);
+    if (input.signOutOthers) for (const other of others) other.isEnded = true;
+    // Whoever it was knows only the old one.
+    if (input.signOutOthers) for (const event of person.events) event.isOdd = false;
+    remember(person, "Password changed");
+    tell(data, person, "password-changed");
+    return { signedOut: input.signOutOthers ? others.length : 0 };
+  },
+
+  startSecondStep: async (data, _, caller) => {
+    const now = await present(data, caller);
+    proven(now);
+    const { person } = now;
+    if (person.app !== null) throw new Refused({ message: "You have a second step already." });
+    return { uri: await appUri(person.id, person.apps + 1, person.email, site.name) };
+  },
+
+  confirmSecondStep: async (data, input, caller) => {
+    const now = await present(data, caller);
+    proven(now);
+    const { person } = now;
+    if (person.app !== null) throw new Refused({ message: "You have a second step already." });
+    const limit = await counted(data, `prove ${person.id}`);
+    const typed = wordsIn(input.code, 20).replace(/\s/g, "");
+    const step = await appStepOf(person.id, person.apps + 1, typed);
+    if (step === null) {
+      limit.wrong();
+      throw new Refused({ message: "That code isn’t right. Take the one that the app shows now." });
+    }
+    limit.right();
+    person.appStep = step;
+    person.apps += 1;
+    person.app = person.apps;
+    const codes = await newCodes(person);
+    remember(person, "Second step turned on");
+    tell(data, person, "second-step-on");
+    return { codes };
+  },
+
+  endSecondStep: async (data, _, caller) => {
+    const now = await present(data, caller);
+    proven(now);
+    const { person } = now;
+    person.app = null;
+    person.codes = null;
+    remember(person, "Second step turned off");
+    tell(data, person, "second-step-off");
+    return undefined;
+  },
+
+  makeRecoveryCodes: async (data, _, caller) => {
+    const now = await present(data, caller);
+    proven(now);
+    const { person } = now;
+    if (person.app === null) throw new Refused({ message: "Set up a second step first." });
+    const codes = await newCodes(person);
+    remember(person, "New recovery codes made");
+    tell(data, person, "recovery-codes");
+    return { codes };
+  },
+});

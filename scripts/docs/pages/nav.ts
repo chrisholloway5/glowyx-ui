@@ -5,13 +5,7 @@ import {
 } from "../../../apps/docs/src/content/category-words.ts";
 import { functionsOf, isHelper } from "../../../apps/docs/src/content/helpers.ts";
 import type { Item, PageItem } from "../../../apps/docs/src/content/item.ts";
-import {
-  categories,
-  hasPage,
-  isDrawn,
-  kinds,
-  themeSort,
-} from "../../../apps/docs/src/content/kinds.ts";
+import { categories, hasPage, isDrawn, kinds } from "../../../apps/docs/src/content/kinds.ts";
 import { ownPages } from "../../../apps/docs/src/content/pages.ts";
 import { counts } from "../../../apps/docs/src/lists/counts.ts";
 import { type PackedCategory, titleOfId } from "../../../apps/docs/src/site/nav.ts";
@@ -31,22 +25,23 @@ export const categoryPath = (id: ListedCategory) =>
 /** The pages that hold all of a kind, each with the number of what is on it. */
 function doorsOf(items: readonly PageItem[], helpers: number) {
   const many = (page: string) => items.filter(({ kind }) => kinds[kind].page === page).length;
-  // A pairing is made of fonts that are counted already, and a preset isn't what people call a theme.
+  // A pairing is made of fonts that are counted already.
   const fonts = items.filter((item) => item.kind === "font" && !item.pairing).length;
-  const themes = items.filter(({ kind, id }) => kind === "theme" && themeSort(id) === "theme");
   const numbers: Readonly<Record<string, number>> = {
     "/docs/components/": many("components"),
     "/docs/templates/": many("templates"),
     "/docs/blocks/": many("blocks"),
     "/docs/icons/": counts.drawings,
-    "/docs/themes/": themes.length,
+    "/docs/themes/": many("themes"),
     "/docs/fonts/": fonts,
     "/docs/variables/": counts.variables,
     "/docs/helpers/": helpers,
   };
+  // Most of what this page holds isn't what people call a theme: presets, modes and shadows.
+  const names: Readonly<Record<string, string>> = { "/docs/themes/": "Themes and styles" };
   return ownPages.flatMap(({ path, title, soon }) => {
     const number = numbers[path];
-    return number && !soon ? [[afterDocs(path), title, number] as const] : [];
+    return number && !soon ? [[afterDocs(path), names[path] ?? title, number] as const] : [];
   });
 }
 

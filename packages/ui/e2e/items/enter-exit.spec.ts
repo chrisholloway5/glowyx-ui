@@ -11,7 +11,8 @@ const press = (page: Page) => page.getByRole("button", { name: "Switch" }).click
 const pressAndHold = (page: Page, share: number) =>
   page.evaluate(async (share) => {
     (document.querySelector("button") as HTMLElement).click();
-    await new Promise(requestAnimationFrame);
+    // The boxes move from the press on. On a busy computer the next frame can come after they have arrived.
+    for (let turn = 0; turn < 50 && document.getAnimations().length === 0; turn++) await null;
     for (const each of document.getAnimations()) {
       each.pause();
       each.currentTime = Number(each.effect?.getComputedTiming().endTime) * share;

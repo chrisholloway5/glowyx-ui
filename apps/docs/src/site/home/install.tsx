@@ -55,7 +55,7 @@ export function Install() {
         <Route title="Install the package">
           <p>
             {npm.released
-              ? `${inDigits(npm.published)} from one import, updated by npm. Today that is version ${npmVersion()}.`
+              ? `${inDigits(npm.published)} in one package, updated by npm. Today that is version ${npmVersion()}.`
               : firstRelease}{" "}
             With Tailwind CSS you add our theme to your stylesheet. Without it you import a
             ready-made one. <TextLink href="/docs/getting-started/">Getting started</TextLink> has
@@ -98,18 +98,16 @@ const outside =
 export function Footer() {
   return (
     <footer className="home-footer">
-      <p>Glowyx UI is free and MIT licensed.</p>
+      <p>Glowyx UI is free for non-commercial use.</p>
       <nav aria-label="Footer">
         <To href="/docs/getting-started/">Guides</To>
         <To href="/docs/components/">All components</To>
         <MakerLink>Theme maker</MakerLink>
         <To href="/docs/accessibility/">Accessibility</To>
         <To href={CHANGELOG}>Changelog</To>
+        <To href="/docs/pricing/">Licence and prices</To>
         <a href={GITHUB_URL} className={outside}>
           GitHub
-        </a>
-        <a href={`${GITHUB_URL}/blob/main/LICENSE`} className={outside}>
-          Licence
         </a>
       </nav>
     </footer>

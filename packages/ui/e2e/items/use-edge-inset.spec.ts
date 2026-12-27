@@ -211,6 +211,10 @@ async function rest(page: Page, top: number, box = "html") {
   const place = page.locator(box);
   await place.evaluate((el, to) => el.scrollTo({ top: to, behavior: "instant" }), top);
   await expect.poll(() => place.evaluate((el) => Math.round(el.scrollTop))).toBe(top);
+  // The page looks once a frame: two moves in one frame are one for it, and a way back in it isn't seen.
+  await page.evaluate(
+    () => new Promise((heard) => requestAnimationFrame(() => requestAnimationFrame(heard))),
+  );
 }
 /** As with a mouse: `click` would bring the field into view first, and may move the page for it. */
 async function press(page: Page, field: Locator) {
@@ -366,6 +370,51 @@ for (const scene of [
   });
 }
 
+for (const scene of ["TypeInNavbar", "TypeInShell", "TypeInSticky", "TypeInScreen"]) {
+  test(`a script leads from a button to a field in a bar, and the page stays, ${scene}`, {
+    tag: "@engines",
+  }, async ({ page }) => {
+    await page.setViewportSize({ width: 900, height: 640 });
+    await open(page, scene);
+    const scroller = scene === "TypeInScreen" ? "[data-slot=app-screen-body]" : "html";
+    const at = () => page.locator(scroller).evaluate((el) => Math.round(el.scrollTop));
+    const field = page
+      .getByRole("textbox")
+      .and(page.locator(":not([aria-label='In the page'])"))
+      .first();
+    // As the cross of a search does. An app may move the page itself before, and that stands.
+    for (const own of [600, 400]) {
+      await rest(page, 600, scroller);
+      await field.evaluate(
+        (el, [scroller, own]) => {
+          const made = document.createElement("button");
+          el.insertAdjacentElement("afterend", made);
+          made.focus({ preventScroll: true });
+          document.querySelector(scroller)?.scrollTo({ top: own, behavior: "instant" });
+          el.focus();
+          made.remove();
+        },
+        [scroller, own] as const,
+      );
+      await expect(field).toBeFocused();
+      await page.waitForTimeout(250);
+      expect(await at()).toBe(own);
+      await field.evaluate((el) => el.blur());
+    }
+  });
+}
+
+test("a script shows a field in a bar whose section is out of sight", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 900, height: 640 });
+  await open(page, "Further");
+  await page.getByRole("button", { name: "Between" }).focus();
+  const field = page.getByLabel("Below");
+  await field.evaluate((el) => el.focus());
+  await expect(field).toBeInViewport({ ratio: 1 });
+});
+
 test("Tab from a field in a bar to one in the page shows that one below the bar", {
   tag: "@engines",
 }, async ({ page }) => {
@@ -387,3 +436,75 @@ test("Tab from a field in a bar to one in the page shows that one below the bar"
   const inPage = page.getByLabel("In the page");
   await expect.poll(async () => (await box(inPage)).y - (await bottom())).toBeGreaterThanOrEqual(0);
 });
+
+for (const [scene, edge] of [
+  ["LeavesNavbar", "top"],
+  ["LeavesFloating", "top"],
+  ["LeavesShell", "top"],
+  ["LeavesTop", "top"],
+  ["LeavesBottom", "bottom"],
+  ["LeavesNav", "bottom"],
+] as const) {
+  test(`Tab into a bar that has left brings the bar, and doesn't move the page, ${scene}`, {
+    tag: "@engines",
+  }, async ({ page }) => {
+    await page.setViewportSize({ width: 900, height: 640 });
+    await open(page, scene);
+    const bar = page.locator("[data-away]");
+    const at = () => page.evaluate(() => Math.round(document.documentElement.scrollTop));
+    const last = page.getByRole("button", { name: "Last" });
+    // From the page the keys lead to the end of a bar above it, and to the start of one below it.
+    const ways = [edge === "top" ? last : page.getByRole("button", { name: "First" })];
+    if (edge === "top") ways.push(page.getByRole("textbox"));
+    for (const [i, target] of ways.entries()) {
+      if (i > 0) await last.evaluate((el) => el.setAttribute("tabindex", "-1"));
+      await rest(page, 300);
+      await rest(page, 900);
+      await expect(bar).toHaveCount(1);
+      // Gone, and not on its way.
+      await expect
+        .poll(async () => {
+          const { y, bottom } = await box(target);
+          return bottom <= 0 || y >= 640;
+        })
+        .toBe(true);
+      const button = await bar.evaluateHandle((el, side) => {
+        const made = document.createElement("button");
+        made.style.cssText = "position: fixed; top: 300px; left: 0";
+        el.insertAdjacentElement(side === "top" ? "afterend" : "beforebegin", made);
+        made.focus({ preventScroll: true });
+        return made;
+      }, edge);
+      expect(await at()).toBe(900);
+      await page.keyboard.press(edge === "top" ? "Shift+Tab" : "Tab");
+      await expect(target).toBeFocused();
+      await page.waitForTimeout(300);
+      expect(await at()).toBe(900);
+      const { y, bottom } = await box(target);
+      expect(y).toBeGreaterThanOrEqual(0);
+      expect(bottom).toBeLessThanOrEqual(640);
+      await target.evaluate((el) => el.blur());
+      await button.evaluate((el) => el.remove());
+    }
+  });
+}
+
+for (const [key, name] of [
+  ["Shift+Tab", "Above"],
+  ["Tab", "Below"],
+] as const) {
+  test(`${key} shows a field in a bar whose section is out of sight`, { tag: "@engines" }, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 900, height: 640 });
+    await open(page, "Further");
+    await page.getByRole("button", { name: "Between" }).focus();
+    await page.keyboard.press(key);
+    const field = page.getByLabel(name);
+    await expect(field).toBeFocused();
+    await expect(field).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press("a");
+    await page.waitForTimeout(100);
+    await expect(field).toBeInViewport({ ratio: 1 });
+  });
+}

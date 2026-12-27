@@ -23,13 +23,35 @@ export type FormProps<FormValues extends BaseForm.Values = BaseForm.Values> =
 const focusedBeside = (node: Element) =>
   (node.getRootNode() as Document | ShadowRoot).activeElement ?? null;
 
+/** What a form sends under a name, as a text to compare. An empty file is made anew each time. */
+const sentAs = (data: FormData, name: string) =>
+  JSON.stringify(
+    data
+      .getAll(name)
+      .map((one) =>
+        typeof one === "string" ? one : [one.name, one.size, one.name && one.lastModified],
+      ),
+  );
+
 /**
  * A form that checks its Fields on submit. While one of them is wrong, it sends nothing, shows each
  * FieldError and moves the focus to the first wrong control. Pass a server's messages as `errors`,
  * by the `name` of their Field, and only when its reply comes.
  */
 export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
-  { className, children, errors, onSubmitCapture, onResetCapture, onFocusCapture, ...props },
+  {
+    className,
+    children,
+    errors,
+    onSubmit,
+    onSubmitCapture,
+    onResetCapture,
+    onFocusCapture,
+    onInputCapture,
+    onClickCapture,
+    onKeyDownCapture,
+    ...props
+  },
   ref,
 ) {
   // Moving the focus is what makes a screen reader read an error. After Enter in the first wrong
@@ -102,6 +124,42 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
     settledErrors.current = errors;
   }, [errors]);
 
+  // Somebody can mend a field while the server still answers about its old value. Such an error is
+  // shown, and lets the next submit pass: only the server can say whether the new value is right.
+  /** The values that wait for an answer. A second submit before it doesn't take their place. */
+  const asked = useRef<{ data: FormData; isAnswered: boolean } | null>(null);
+  /** Whether the errors came from outside, and not with a letter that was typed. */
+  const isAnswer = useRef(false);
+  const isActing = useRef(false);
+  const lastErrors = useRef(errors);
+  useIsomorphicLayoutEffect(() => {
+    if (lastErrors.current === errors) return;
+    const isNew = JSON.stringify(lastErrors.current) !== JSON.stringify(errors);
+    lastErrors.current = errors;
+    if (isNew) isAnswer.current = !isActing.current;
+    if (asked.current && !isActing.current) asked.current.isAnswered = true;
+  }, [errors]);
+  const act = () => {
+    isActing.current = true;
+    setTimeout(() => {
+      isActing.current = false;
+    });
+  };
+  /** The errors that may still hold the form back, or all of them if none is about an old value. */
+  const withoutOld = (form: HTMLFormElement) => {
+    const before = asked.current?.data;
+    if (!before || !isAnswer.current) return given.errors;
+    const now = new FormData(form);
+    const controls = Array.from(form.elements) as HTMLInputElement[];
+    // Base UI has dropped the errors of fields that changed after the answer: they stay away.
+    const wrong = Object.entries(given.errors ?? {}).filter(([name]) => {
+      const control = controls.find((one) => one.name === name);
+      return !control || control.closest("[data-invalid]");
+    });
+    const left = wrong.filter(([name]) => sentAs(before, name) === sentAs(now, name));
+    return left.length < wrong.length ? Object.fromEntries(left) : given.errors;
+  };
+
   return (
     <BaseForm
       ref={ref}
@@ -124,12 +182,33 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
         onFocusCapture?.(event);
         cameFrom.current = event.relatedTarget;
       }}
+      onInputCapture={(event) => {
+        onInputCapture?.(event);
+        act();
+      }}
+      onClickCapture={(event) => {
+        onClickCapture?.(event);
+        act();
+      }}
+      onKeyDownCapture={(event) => {
+        onKeyDownCapture?.(event);
+        act();
+      }}
+      onSubmit={(event) => {
+        // Only here if no field is wrong.
+        if (!asked.current || asked.current.isAnswered) {
+          asked.current = { data: new FormData(event.currentTarget), isAnswered: false };
+        }
+        onSubmit?.(event);
+      }}
       onSubmitCapture={(event) => {
         onSubmitCapture?.(event);
+        const left = withoutOld(event.currentTarget);
+        if (left !== given.errors) flushSync(() => setGiven({ of: errors, errors: left }));
         // While no field is wrong, what is left of the errors was for fields that have gone. It must
         // not meet one that takes over a name. At once, or Base UI would take it for the reply.
         if (!event.currentTarget.querySelector("[data-invalid]")) {
-          if (Object.keys(given.errors ?? {}).length > 0) {
+          if (Object.keys(left ?? {}).length > 0) {
             flushSync(() => setGiven({ of: errors, errors: undefined }));
           }
           for (const rename of names) rename();

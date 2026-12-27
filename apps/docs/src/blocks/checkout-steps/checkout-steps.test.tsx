@@ -610,7 +610,10 @@ describe("an order in doubt", () => {
     const onCheckOrder = vi.fn(async () => answers.shift());
     const user = show({ known, onPlaceOrder: lost, onCheckOrder });
     await user.click(await screen.findByRole("button", { name: labels.place.check }));
-    await waitFor(() => expect(screen.queryByText(labels.open)).toBeNull());
+    // Why, too: nobody has pressed the button here that says it else.
+    expect(await screen.findByText("It never came.")).toBeDefined();
+    expect(screen.queryByText(labels.open)).toBeNull();
+    expect(screen.queryByRole("button", { name: labels.place.check })).toBeNull();
     expect(onCheckOrder).toHaveBeenCalledTimes(2);
     expect(opened()).toBe(labels.payment);
     expect(sessionStorage).toHaveLength(0);

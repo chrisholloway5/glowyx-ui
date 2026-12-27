@@ -20,10 +20,10 @@ const brands = ["apple", "facebook", "github", "google", "instagram", "linkedin"
 
 export const notHere: readonly NotHere[] = [
   {
-    names: ["rich text editor", "text editor", "wysiwyg", "markdown editor"],
-    note: "There’s no editor for formatted text yet. A Textarea takes plain text, and grows with it.",
-    href: "/docs/components/textarea/",
-    title: "Textarea",
+    names: ["markdown editor"],
+    note: "Nothing here writes Markdown. Rich Text Editor takes its signs as they are typed, such as ## for a heading, and gives HTML.",
+    href: "/docs/components/rich-text-editor/",
+    title: "Rich Text Editor",
   },
   {
     names: ["yup", "formik", "valibot"],
@@ -40,12 +40,6 @@ export const notHere: readonly NotHere[] = [
     note: "Logos of brands aren’t among our icons. Simple Icons has them.",
     href: "https://simpleicons.org",
     title: "Simple Icons",
-  },
-  {
-    names: ["license", "mit"],
-    note: "Glowyx UI is free and MIT licensed, for paid work too.",
-    href: sourceUrl("LICENSE"),
-    title: "the licence",
   },
   {
     names: ["github", "repository"],

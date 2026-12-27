@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import "../../../../../packages/ui/test/setup";
-import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
-import { SettingsAppearance } from "./settings-appearance";
+import { SettingsAppearance, type SettingsAppearanceProps } from "./settings-appearance";
 import * as data from "./settings-appearance-data";
 import { lookOf, settingsOf } from "./settings-appearance-preview";
 
@@ -101,12 +101,16 @@ describe("saving", () => {
     await user.click(radio(/^Light/));
     expect(onChange).toHaveBeenLastCalledWith(
       { ...appearance, mode: "light" },
-      { isEverywhere: true, change: { mode: "light" } },
+      { isEverywhere: true, change: { mode: "light" }, earlier: expect.any(Promise) },
     );
     await user.click(screen.getByRole("switch", { name: labels.where }));
     // It moves to another place, so all of it is new there.
     const all = { ...appearance, mode: "light" };
-    expect(onChange).toHaveBeenLastCalledWith(all, { isEverywhere: false, change: all });
+    expect(onChange).toHaveBeenLastCalledWith(all, {
+      isEverywhere: false,
+      change: all,
+      earlier: expect.any(Promise),
+    });
     expect(screen.getByText(labels.whereOff)).toBeInTheDocument();
   });
 
@@ -141,7 +145,7 @@ describe("saving", () => {
     await waitFor(() => expect(screen.queryByText(labels.notSaved)).not.toBeInTheDocument());
     expect(onChange).toHaveBeenLastCalledWith(
       { ...appearance, mode: "dark" },
-      { isEverywhere: true, change: { mode: "dark" } },
+      { isEverywhere: true, change: { mode: "dark" }, earlier: expect.any(Promise) },
     );
   });
 
@@ -175,6 +179,44 @@ describe("saving", () => {
     render(<SettingsAppearance onChange={vi.fn().mockResolvedValue(answer)} />);
     await userEvent.setup().click(radio(/^Dark/));
     expect(await screen.findByText(why)).toBeInTheDocument();
+  });
+
+  it("shows a second choice at once, and says when it is its turn to be sent", async () => {
+    const applied: string[] = [];
+    const sent: string[] = [];
+    const answers: (() => void)[] = [];
+    const onChange: NonNullable<SettingsAppearanceProps["onChange"]> = async (next, where) => {
+      applied.push(next.mode);
+      await where.earlier;
+      sent.push(next.mode);
+      await new Promise<void>((resolve) => answers.push(resolve));
+    };
+    render(<SettingsAppearance onChange={onChange} />);
+    const user = userEvent.setup();
+    await user.click(radio(/^Dark/));
+    await user.click(radio(/^Light/));
+    expect(applied).toEqual(["dark", "light"]);
+    expect(sent).toEqual(["dark"]);
+    await act(async () => answers[0]?.());
+    expect(sent).toEqual(["dark", "light"]);
+  });
+
+  it("lets the next choice go out when no answer comes to the one before", async () => {
+    vi.useFakeTimers();
+    onTestFinished(() => void vi.useRealTimers());
+    const sent: string[] = [];
+    const onChange: NonNullable<SettingsAppearanceProps["onChange"]> = async (next, where) => {
+      await where.earlier;
+      sent.push(next.mode);
+      await new Promise(() => {});
+    };
+    render(<SettingsAppearance onChange={onChange} />);
+    fireEvent.click(radio(/^Dark/));
+    fireEvent.click(radio(/^Light/));
+    await act(() => vi.advanceTimersByTimeAsync(19_000));
+    expect(sent).toEqual(["dark"]);
+    await act(() => vi.advanceTimersByTimeAsync(1_000));
+    expect(sent).toEqual(["dark", "light"]);
   });
 
   it("goes by the last choice when an earlier answer comes late", async () => {
@@ -230,7 +272,7 @@ describe("a change that comes from elsewhere", () => {
     await user.click(radio("Teal"));
     expect(onChange).toHaveBeenLastCalledWith(
       { ...appearance, mode: "dark", brand: "teal" },
-      { isEverywhere: true, change: { brand: "teal" } },
+      { isEverywhere: true, change: { brand: "teal" }, earlier: expect.any(Promise) },
     );
   });
 

@@ -55,23 +55,27 @@ test("turns by the keyboard, takes the focus along, and hides the other side fro
 test("really turns, and each side is seen from the front only", { tag: "@engines" }, async ({
   page,
 }) => {
-  await open(page, "Plain");
-  await show(page).click();
-  const seen = await page.evaluate(async () => {
-    const names: string[] = [];
-    const side = document.querySelector("[data-slot=flip-card-front]") as HTMLElement;
-    const widths: number[] = [];
-    const start = performance.now();
-    while (performance.now() - start < 900) {
-      await new Promise(requestAnimationFrame);
-      if (!side.hasAttribute("data-turning")) continue;
-      widths.push(side.getBoundingClientRect().width / side.offsetWidth);
-      names.push(getComputedStyle(side).backfaceVisibility);
-    }
-    return { narrowest: Math.min(...widths), faces: [...new Set(names)] };
-  });
-  expect(seen.narrowest).toBeLessThan(0.6);
-  expect(seen.faces).toEqual(["hidden"]);
+  // A computer that is too busy to draw for half a second misses the turn: then it is done once more.
+  await expect(async () => {
+    await open(page, "Plain");
+    // Pressed in here: on a busy computer half of the turn is over before a second call arrives.
+    const seen = await show(page).evaluate(async (button: HTMLElement) => {
+      button.click();
+      const names: string[] = [];
+      const side = document.querySelector("[data-slot=flip-card-front]") as HTMLElement;
+      const widths: number[] = [];
+      const start = performance.now();
+      while (performance.now() - start < 900) {
+        await new Promise(requestAnimationFrame);
+        if (!side.hasAttribute("data-turning")) continue;
+        widths.push(side.getBoundingClientRect().width / side.offsetWidth);
+        names.push(getComputedStyle(side).backfaceVisibility);
+      }
+      return { narrowest: Math.min(...widths), faces: [...new Set(names)] };
+    });
+    expect(seen.narrowest).toBeLessThan(0.6);
+    expect(seen.faces).toEqual(["hidden"]);
+  }).toPass({ timeout: 25_000 });
   await lies(page, "back");
 });
 

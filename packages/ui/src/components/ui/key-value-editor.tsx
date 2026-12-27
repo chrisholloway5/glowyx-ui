@@ -31,6 +31,7 @@ import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { fieldClasses } from "../../lib/field-styles.js";
 import { type FieldLook, type FieldVariant, fieldVariants } from "../../lib/field-variants.js";
 import { fieldName } from "../../lib/form-data.js";
+import { letterOf } from "../../lib/key-letter.js";
 import {
   isEmptyPair,
   mergePairs,
@@ -1046,7 +1047,7 @@ export const KeyValueEditor = forwardRef<HTMLDivElement, KeyValueEditorProps>(
       group.rootProps.onKeyDown(event);
       // The browser knows nothing of a paste that was made into rows, or of a row that has gone.
       const isUndo = (event.ctrlKey || event.metaKey) && !event.shiftKey && !event.altKey;
-      if (!isUndo || event.key.toLowerCase() !== "z" || !isFresh.current) return;
+      if (!isUndo || letterOf(event) !== "z" || !isFresh.current) return;
       if (!isNoted || !canUndo) return;
       event.preventDefault();
       undo();

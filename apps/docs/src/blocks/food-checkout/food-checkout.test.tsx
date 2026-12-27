@@ -29,7 +29,10 @@ testSectionContract(FoodCheckout, {
 
 // Fetched with the first press. Here they are there already, so that no test waits for the disk.
 beforeAll(() => Promise.all([import("./food-checkout-sheet"), import("./food-checkout-own-tip")]));
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  sessionStorage.clear();
+});
 
 const user = userEvent.setup({ delay: null });
 const done = { ok: true, number: "72", href: "/orders/72" } as const;
@@ -222,6 +225,45 @@ describe("FoodCheckout", () => {
     await user.click(screen.getByRole("button", { name: "Ask once more" }));
     await screen.findByRole("heading", { name: "The kitchen has your order" });
     expect(onOrder.mock.calls[1]?.[0]).toBe(onOrder.mock.calls[0]?.[0]);
+    vi.mocked(console.error).mockRestore();
+  });
+
+  it("sends the same order as the same one also after a reload, for an hour", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const sent: FoodOrder[] = [];
+    const visit = async (answer: FoodAnswer | Error, props: FoodCheckoutProps = {}) => {
+      cleanup();
+      const onOrder = taking(answer);
+      start({ onOrder, ...props });
+      await user.click(button());
+      if (answer instanceof Error) await screen.findByRole("alert");
+      else await screen.findByRole("heading", { name: "The kitchen has your order" });
+      sent.push(onOrder.mock.calls[0]?.[0] as FoodOrder);
+    };
+    const lost = new Error("The line was cut.");
+    await visit(lost);
+    expect(JSON.stringify({ ...sessionStorage })).toContain(sent[0]?.id);
+    expect(JSON.stringify({ ...sessionStorage })).not.toMatch(/Ada|Berg|351|Rua/);
+    // Another order is cooked, too.
+    await visit(done, { lines: data.lines.slice(1) });
+    expect(sent[1]?.id).not.toBe(sent[0]?.id);
+    await visit(done);
+    expect(sent[2]).toEqual(sent[0]);
+    // It has an answer by now.
+    expect(sessionStorage).toHaveLength(0);
+    await visit(lost);
+    expect(sent[3]?.id).not.toBe(sent[0]?.id);
+    // Whoever orders the usual again another day is hungry again.
+    const now = Date.now();
+    vi.spyOn(Date, "now").mockReturnValue(now + 61 * 60_000);
+    await visit(lost);
+    expect(sent[4]?.id).not.toBe(sent[3]?.id);
+    vi.mocked(Date.now).mockRestore();
+    sessionStorage.clear();
+    await visit(lost, { keepAs: null });
+    await visit(lost, { keepAs: null });
+    expect(sent[6]?.id).not.toBe(sent[5]?.id);
+    expect(sessionStorage).toHaveLength(0);
     vi.mocked(console.error).mockRestore();
   });
 

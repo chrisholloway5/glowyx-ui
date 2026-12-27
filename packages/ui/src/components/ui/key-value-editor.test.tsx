@@ -126,6 +126,31 @@ describe("KeyValueEditor", () => {
     ]);
   });
 
+  it("keeps a pair that was emptied but isn't the last one among them", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <KeyValueEditor
+        aria-label="Variables"
+        defaultValue={[pair("a", "A", "1"), pair("b", "B", "2")]}
+        onValueChange={onValueChange}
+      />,
+    );
+    await userEvent.clear(valueIn("A"));
+    await userEvent.clear(nameOf(1));
+    // Only the row at the end becomes the empty row again; this one stays, with nothing in it.
+    expect(onValueChange).toHaveBeenLastCalledWith([pair("a", "", ""), pair("b", "B", "2")], {
+      reason: "edit",
+    });
+    expect(shown()).toEqual([
+      ["", ""],
+      ["B", "2"],
+      ["", ""],
+    ]);
+    // It is still a pair of its own, and not the empty row that waits for the next one.
+    expect(nameOf(1)).not.toHaveAttribute("placeholder");
+    expect(nameOf(3)).toHaveAttribute("placeholder", "Name");
+  });
+
   it("takes a whole .env file into any name, and one undo takes it back", async () => {
     const onValueChange = vi.fn();
     render(
@@ -171,6 +196,15 @@ describe("KeyValueEditor", () => {
     await userEvent.type(nameOf(3), "x");
     expect(fireEvent.keyDown(nameOf(3), { key: "z", metaKey: true })).toBe(true);
     expect(names()).toHaveLength(5);
+  });
+
+  it("takes a paste back with Ctrl and the Z of a Russian keyboard too", () => {
+    render(<KeyValueEditor aria-label="Variables" defaultValue={two} />);
+    pasteInto(nameOf(3), "A=1\nB=2");
+    const key = { key: "я", code: "KeyZ" };
+    expect(fireEvent.keyDown(nameOf(3), key)).toBe(true);
+    expect(fireEvent.keyDown(nameOf(3), { ...key, ctrlKey: true })).toBe(false);
+    expect(names()).toHaveLength(3);
   });
 
   it("fills a row with one pasted pair, and leaves a pasted word alone", () => {

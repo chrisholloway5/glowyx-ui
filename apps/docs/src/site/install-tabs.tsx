@@ -8,10 +8,10 @@ import { hasPage } from "../content/kinds.ts";
 import { notOnNpm, onNpm } from "../content/on-npm.ts";
 import { readRepo, repoRoot } from "../content/repo.ts";
 import { REGISTRY_URL, sourceUrl } from "../content/site.ts";
-import { importStatement, usageSnippet } from "../content/snippets.ts";
+import { entryOf, importStatement, usageSnippet } from "../content/snippets.ts";
 import { files as filesByPiece } from "../lists/files.ts";
 import { items } from "../lists/items.ts";
-import { codeFile } from "./code/code-file";
+import { copiedFile } from "./code/code-file";
 import { CodeFiles } from "./code/code-files";
 import { CodeBlock } from "./code-block";
 import { ComponentLinks } from "./component-links";
@@ -133,7 +133,8 @@ export function InstallTabs({ item }: { item: DrawnItem | HookItem }) {
   // The shared code among the files brings packages of its own.
   const toInstall = [...new Set([...manual.packages, ...used.packages])];
   const otherPackages = used.packages.filter((name) => !brought.includes(name));
-  const statement = importStatement(item.imports, "glowyx-ui");
+  const statement = importStatement(item.imports, entryOf(item));
+  const ownPackages = "ownPackages" in item ? (item.ownPackages ?? []) : [];
   // The one file somebody came for is open.
   const [own] = [...manual.files.keys()];
   return (
@@ -146,7 +147,9 @@ export function InstallTabs({ item }: { item: DrawnItem | HookItem }) {
             <div className="flex flex-col gap-3">
               {onNpm(item.id) ? null : <P>{notOnNpm(item.title)}</P>}
               <InstallCommand
-                command={["npm install glowyx-ui", ...used.packages].join(" ")}
+                command={[
+                  ...new Set(["npm install glowyx-ui", ...ownPackages, ...used.packages]),
+                ].join(" ")}
                 what="the npm command"
                 choice
               />
@@ -222,7 +225,7 @@ export function InstallTabs({ item }: { item: DrawnItem | HookItem }) {
               <CodeFiles
                 open={own}
                 files={[...manual.files].map(([path, content]) => ({
-                  file: codeFile(path, "copied"),
+                  file: copiedFile(manual.itemOf.get(path) ?? item.id, path),
                   title: path,
                   source: sourceUrl(repoPath(path)),
                   lines: content.trimEnd().split("\n").length,

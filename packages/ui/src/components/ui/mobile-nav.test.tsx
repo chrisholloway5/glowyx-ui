@@ -2,7 +2,7 @@ import { act, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, StrictMode } from "react";
 import { renderToString } from "react-dom/server";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { DrawerClose } from "./drawer.js";
 import {
@@ -377,5 +377,96 @@ describe("MobileNav", () => {
     expect(renderToString(<Site />)).toContain('aria-label="Menu"');
     vi.spyOn(console, "error").mockImplementation(() => {});
     expect(() => render(<MobileNavTrigger />)).toThrow(/inside a <MobileNav>/);
+  });
+});
+
+describe("MobileNav before its drawer is there", () => {
+  const file = "./drawer.js";
+  /** With modules of its own, as they keep the drawer once it is there. */
+  const site = async (props: MobileNavProps = {}) => {
+    const { MobileNav, MobileNavContent, MobileNavTrigger } = await import("./mobile-nav.js");
+    return (
+      <MobileNav {...props}>
+        <MobileNavTrigger />
+        <MobileNavContent>
+          <a href="/orders">Orders</a>
+        </MobileNavContent>
+      </MobileNav>
+    );
+  };
+  beforeEach(async () => {
+    vi.resetModules();
+    vi.doUnmock(file);
+    // Read once, or a busy computer would do so within a test's wait.
+    await import("./drawer.js");
+  });
+
+  it("opens with a press that came first, and can be closed again while it waits", async () => {
+    let arrive = () => {};
+    const line = new Promise<void>((done) => {
+      arrive = done;
+    });
+    vi.resetModules();
+    vi.doMock(file, async () => {
+      await line;
+      return vi.importActual(file);
+    });
+    const onOpenChange = vi.fn();
+    render(await site({ onOpenChange }));
+    await user.click(trigger());
+    expect(trigger()).toHaveAttribute("aria-expanded", "true");
+    expect(content()).toBeNull();
+    await user.click(trigger());
+    expect(trigger()).toHaveAttribute("aria-expanded", "false");
+    await user.click(trigger());
+    arrive();
+    const dialog = await screen.findByRole("dialog", { name: "Menu" });
+    expect(trigger()).toHaveAttribute("aria-controls", dialog.id);
+    await waitFor(() => expect(dialog).toContainElement(document.activeElement as HTMLElement));
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(content()).toBeNull());
+    expect(trigger()).toHaveFocus();
+    expect(onOpenChange.mock.calls.map(([open]) => open)).toEqual([true, false, true, false]);
+  });
+
+  it("closes when the drawer didn't come, and tries again with the next press", async () => {
+    const lost = vi.fn(() => {
+      throw new Error("no network");
+    });
+    vi.resetModules();
+    vi.doMock(file, lost);
+    const onOpenChange = vi.fn();
+    render(await site({ onOpenChange }));
+    await waitFor(() => expect(lost).toHaveBeenCalled());
+    // Nobody has asked for it yet, so nobody is told.
+    expect(onOpenChange).not.toHaveBeenCalled();
+    await user.click(trigger());
+    await waitFor(() => expect(trigger()).toHaveAttribute("aria-expanded", "false"));
+    expect(onOpenChange).toHaveBeenLastCalledWith(
+      false,
+      expect.objectContaining({ reason: "load-error" }),
+    );
+    expect(trigger()).toHaveFocus();
+    vi.doUnmock(file);
+    await user.click(trigger());
+    expect(await screen.findByRole("dialog", { name: "Menu" })).toBeInTheDocument();
+  });
+
+  it("isn't fetched for a button that the window's width hides, until it is pressed", async () => {
+    const asked = vi.fn(() => vi.importActual<object>(file));
+    vi.resetModules();
+    vi.doMock(file, asked);
+    const checkVisibility = vi.fn(() => false);
+    Object.assign(HTMLElement.prototype, { checkVisibility });
+    try {
+      render(await site());
+      await new Promise((done) => setTimeout(done, 50));
+      expect(checkVisibility).toHaveBeenCalled();
+      expect(asked).not.toHaveBeenCalled();
+      await user.click(trigger());
+      expect(await screen.findByRole("dialog", { name: "Menu" })).toBeInTheDocument();
+    } finally {
+      Reflect.deleteProperty(HTMLElement.prototype, "checkVisibility");
+    }
   });
 });

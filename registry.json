@@ -64,6 +64,18 @@
       ]
     },
     {
+      "name": "certificate-field",
+      "type": "registry:ui",
+      "title": "Certificate Field",
+      "description": "Takes a certificate or key and says whose it is, until when it holds, and if both fit.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/certificate-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "character-count",
       "type": "registry:ui",
       "title": "Character Count",
@@ -184,6 +196,18 @@
       ]
     },
     {
+      "name": "company-lookup",
+      "type": "registry:ui",
+      "title": "Company Lookup",
+      "description": "Finds a firm in a register and fills in its legal name, address and state.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/company-lookup.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "conditional-fields",
       "type": "registry:ui",
       "title": "Conditional Fields",
@@ -191,6 +215,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/conditional-fields.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "contact-log",
+      "type": "registry:ui",
+      "title": "Contact Log",
+      "description": "Writes down a call, visit or mail in seconds: with whom, the outcome, what is next.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/contact-log.tsx",
           "type": "registry:ui"
         }
       ]
@@ -244,6 +280,18 @@
       ]
     },
     {
+      "name": "decision-box",
+      "type": "registry:ui",
+      "title": "Decision Box",
+      "description": "Approves, refuses or sends back, with a reason where needed, or hands it over.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/decision-box.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "email-field",
       "type": "registry:ui",
       "title": "Email Field",
@@ -287,6 +335,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field-in-use",
+      "type": "registry:ui",
+      "title": "Field in Use",
+      "description": "Keeps a field for the person who types in it, and shows the others who that is.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/field-in-use.tsx",
           "type": "registry:ui"
         }
       ]
@@ -388,6 +448,18 @@
       ]
     },
     {
+      "name": "inherited-setting",
+      "type": "registry:ui",
+      "title": "Inherited Setting",
+      "description": "A setting that comes from above, with an own value for those who want one.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/inherited-setting.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "inline-edit",
       "type": "registry:ui",
       "title": "Inline Edit",
@@ -419,6 +491,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "institution-picker",
+      "type": "registry:ui",
+      "title": "Institution Picker",
+      "description": "Finds a school, clinic or firm among thousands and goes on to its sign-in.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/institution-picker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -616,6 +700,18 @@
       ]
     },
     {
+      "name": "people-picker",
+      "type": "registry:ui",
+      "title": "People Picker",
+      "description": "Finds colleagues by name, team or role, shows who is away, and adds you in one press.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/people-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "phone-input",
       "type": "registry:ui",
       "title": "Phone Input",
@@ -724,6 +820,42 @@
       ]
     },
     {
+      "name": "recipients-field",
+      "type": "registry:ui",
+      "title": "Recipients Field",
+      "description": "To, Copy and Hidden copy of a mail, with addresses as chips and outsiders marked.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/recipients-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "record-picker",
+      "type": "registry:ui",
+      "title": "Record Picker",
+      "description": "Joins records from another list: search, choose, see them as chips or make one.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/record-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "recovery-phrase-field",
+      "type": "registry:ui",
+      "title": "Recovery Phrase Field",
+      "description": "Takes the twelve or twenty-four words that bring back a key, and checks the whole.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/recovery-phrase-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "repeater",
       "type": "registry:ui",
       "title": "Repeater",
@@ -760,6 +892,30 @@
       ]
     },
     {
+      "name": "rich-text-editor",
+      "type": "registry:ui",
+      "title": "Rich Text Editor",
+      "description": "Formatted text with headings, lists and links, for comments, articles and mails.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/rich-text-editor.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rights-table",
+      "type": "registry:ui",
+      "title": "Rights Table",
+      "description": "Who may do what: roles across, rights down, and what changed before it is saved.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/rights-table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "save-status",
       "type": "registry:ui",
       "title": "Save Status",
@@ -779,6 +935,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/schema-form.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scope-picker",
+      "type": "registry:ui",
+      "title": "Scope Picker",
+      "description": "Choose parts of an organisation, with or without what is below, and except some.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/scope-picker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1350,6 +1518,18 @@
       ]
     },
     {
+      "name": "live-time-window",
+      "type": "registry:ui",
+      "title": "Live Time Window",
+      "description": "Sets the stretch of time a live page shows: moving on, held, typed or enlarged.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/live-time-window.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "local-time",
       "type": "registry:ui",
       "title": "Local Time",
@@ -1591,6 +1771,54 @@
       ]
     },
     {
+      "name": "access-explainer",
+      "type": "registry:ui",
+      "title": "Access Explainer",
+      "description": "Says why somebody can or can't open a thing, and what decides it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/access-explainer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "access-list",
+      "type": "registry:ui",
+      "title": "Access List",
+      "description": "Who may see or change something: people and groups, each with a right.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/access-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "access-list-add",
+      "type": "registry:ui",
+      "title": "Access List Add",
+      "description": "Adds people to who has access, with a right and a note.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/access-list-add.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "access-list-link",
+      "type": "registry:ui",
+      "title": "Access List Link",
+      "description": "Who gets in with a link, and the address to copy.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/access-list-link.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "activity-feed",
       "type": "registry:ui",
       "title": "Activity Feed",
@@ -1603,6 +1831,18 @@
       ]
     },
     {
+      "name": "approval-chain",
+      "type": "registry:ui",
+      "title": "Approval Chain",
+      "description": "Who has to agree, in which order, who did, and whose turn it is.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/approval-chain.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "article-parts",
       "type": "registry:ui",
       "title": "Article Parts",
@@ -1610,6 +1850,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/article-parts.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "audit-entry",
+      "type": "registry:ui",
+      "title": "Audit Entry",
+      "description": "One line of a log in full: who, when, from where, and the values before and after.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/audit-entry.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1663,6 +1915,18 @@
       ]
     },
     {
+      "name": "buying-group",
+      "type": "registry:ui",
+      "title": "Buying Group",
+      "description": "The people at a customer who decide together, for or against, and who is missing.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/buying-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
@@ -1670,6 +1934,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "changed-since-visit",
+      "type": "registry:ui",
+      "title": "Changed Since Last Visit",
+      "description": "Marks what is new on a page since you last saw it, and leads from change to change.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/changed-since-visit.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1711,6 +1987,18 @@
       ]
     },
     {
+      "name": "config-matrix",
+      "type": "registry:ui",
+      "title": "Configuration Matrix",
+      "description": "The same settings in several places side by side, with what differs and what is missing.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/config-matrix.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "contact-details",
       "type": "registry:ui",
       "title": "Contact Details",
@@ -1721,6 +2009,68 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "customer-card",
+      "type": "registry:ui",
+      "title": "Customer Card",
+      "description": "Who is writing or calling: plan, orders, open cases and notes, beside the chat.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/customer-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "object-diff",
+      "type": "registry:ui",
+      "title": "Data Diff",
+      "description": "What changed between two records or settings, path by path, with old and new value.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/object-diff.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-grid",
+      "type": "registry:ui",
+      "title": "Data Grid",
+      "description": "A sheet of cells to move through and fill in with the keyboard, as a spreadsheet.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-grid.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-clipboard",
+      "type": "registry:ui",
+      "title": "Data Grid Clipboard",
+      "description": "Copy, cut, paste and fill for a data grid, to and from spreadsheets.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-grid-clipboard.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["data-grid"]
+    },
+    {
+      "name": "data-grid-editing",
+      "type": "registry:ui",
+      "title": "Data Grid Editing",
+      "description": "Editors for a data grid, a way back, and rows to add, copy and delete.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-grid-editing.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["data-grid", "use-grid-history", "use-grid-rows"]
     },
     {
       "name": "data-table",
@@ -1867,6 +2217,18 @@
       ]
     },
     {
+      "name": "domain-records",
+      "type": "registry:ui",
+      "title": "Domain Records",
+      "description": "The entries to set at a domain's provider, each to copy, with whether it was found.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/domain-records.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "email-code",
       "type": "registry:ui",
       "title": "Email Code",
@@ -1904,6 +2266,18 @@
       ]
     },
     {
+      "name": "escalation-policy",
+      "type": "registry:ui",
+      "title": "Escalation Policy",
+      "description": "Who is told after how many minutes when nobody answers, and where it stands now.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/escalation-policy.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "feed",
       "type": "registry:ui",
       "title": "Feed",
@@ -1911,6 +2285,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/feed.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field-history",
+      "type": "registry:ui",
+      "title": "Field History",
+      "description": "Every value one field has had, with who changed it, when and why.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/field-history.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2048,6 +2434,18 @@
       ]
     },
     {
+      "name": "log-viewer",
+      "type": "registry:ui",
+      "title": "Log Viewer",
+      "description": "Reads long and live logs: follows the end, filters by level and searches.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/log-viewer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "meter",
       "type": "registry:ui",
       "title": "Meter",
@@ -2055,6 +2453,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/meter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "on-duty",
+      "type": "registry:ui",
+      "title": "On Duty",
+      "description": "Who is on duty now, until when, who comes next, and how to reach them.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/on-duty.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2079,6 +2489,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/parameter-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pending-value",
+      "type": "registry:ui",
+      "title": "Pending Value",
+      "description": "The value in force beside the one that waits for a yes, and who changed it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/pending-value.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2144,6 +2566,18 @@
       ]
     },
     {
+      "name": "queue-status",
+      "type": "registry:ui",
+      "title": "Queue Status",
+      "description": "How many wait in each queue, for how long, and who is free, the worst first.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/queue-status.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "quote-parts",
       "type": "registry:ui",
       "title": "Quote Parts",
@@ -2180,6 +2614,42 @@
       ]
     },
     {
+      "name": "record-viewers",
+      "type": "registry:ui",
+      "title": "Record Viewers",
+      "description": "Who has this record open now, in which part they are, and who is changing it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/record-viewers.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "refresh-control",
+      "type": "registry:ui",
+      "title": "Refresh Control",
+      "description": "Says how old the figures are, fetches new ones and sets how often that happens.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/refresh-control.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "selection-sums",
+      "type": "registry:ui",
+      "title": "Selection Sums",
+      "description": "Sum, average, count and more of the marked cells of a sheet, each to copy.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/selection-sums.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "show-more",
       "type": "registry:ui",
       "title": "Show More",
@@ -2211,6 +2681,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/sortable-tree.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stage-path",
+      "type": "registry:ui",
+      "title": "Stage Path",
+      "description": "The stages of a sale or case in one row, with what is needed before the next.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/stage-path.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3144,6 +3626,18 @@
       ]
     },
     {
+      "name": "recent-records",
+      "type": "registry:ui",
+      "title": "Recent Records",
+      "description": "The records one had open last, with the pinned ones on top and a search.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/recent-records.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "route-announcer",
       "type": "registry:ui",
       "title": "Route Announcer",
@@ -3653,6 +4147,18 @@
       ]
     },
     {
+      "name": "change-summary",
+      "type": "registry:ui",
+      "title": "Change Summary",
+      "description": "Lists what will be different before one saves: each field with old and new value.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/change-summary.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "confirm",
       "type": "registry:ui",
       "title": "Confirm",
@@ -3688,6 +4194,18 @@
         }
       ],
       "registryDependencies": ["menu"]
+    },
+    {
+      "name": "deletion-check",
+      "type": "registry:ui",
+      "title": "Deletion Check",
+      "description": "Shows before deleting what hangs on a thing, what is in the way, and from when.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/deletion-check.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "dialog",
@@ -3798,6 +4316,18 @@
       ]
     },
     {
+      "name": "mute-window",
+      "type": "registry:ui",
+      "title": "Mute Window",
+      "description": "Keep alarms quiet for a set time, with a reason, and say so while it lasts.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/mute-window.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
@@ -3834,6 +4364,18 @@
       ]
     },
     {
+      "name": "change-reason",
+      "type": "registry:ui",
+      "title": "Reason for Change",
+      "description": "Asks why a value is changed before the change counts, from a list or in words.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/change-reason.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "responsive-dialog",
       "type": "registry:ui",
       "title": "Responsive Dialog",
@@ -3853,6 +4395,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/responsive-popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "save-clash",
+      "type": "registry:ui",
+      "title": "Save Clash",
+      "description": "Two people saved one record: take yours, theirs or the old value, field by field.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/save-clash.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3918,6 +4472,30 @@
       ]
     },
     {
+      "name": "access-gate",
+      "type": "registry:ui",
+      "title": "Access Gate",
+      "description": "Shows, greys out or replaces a part by what somebody may do, and says why.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/access-gate.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alarm-strip",
+      "type": "registry:ui",
+      "title": "Alarm Strip",
+      "description": "The alarms that are on, the gravest unseen one first, until somebody has seen them.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/alarm-strip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
@@ -3973,6 +4551,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/bars-loader.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bulk-result",
+      "type": "registry:ui",
+      "title": "Bulk Result",
+      "description": "What came of an action on many records, with another try for those that failed.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/bulk-result.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4038,6 +4628,42 @@
       ]
     },
     {
+      "name": "double-entry-warning",
+      "type": "registry:ui",
+      "title": "Double Entry Warning",
+      "description": "Shows entries that look like the one being typed, so nobody makes the same twice.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/double-entry-warning.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "draft-notice",
+      "type": "registry:ui",
+      "title": "Draft Notice",
+      "description": "Says that a record has an unfinished draft: go on, compare, or throw it away.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/draft-notice.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dry-run",
+      "type": "registry:ui",
+      "title": "Dry Run",
+      "description": "What an action would add, change and remove, and a stop when that is too much.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/dry-run.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "edit-notice",
       "type": "registry:ui",
       "title": "Edit Notice",
@@ -4069,6 +4695,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/error-boundary.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "error-details",
+      "type": "registry:ui",
+      "title": "Error Details",
+      "description": "The technical side of a fault, folded away, to copy for support with a number.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/error-details.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4423,6 +5061,18 @@
       "registryDependencies": ["toast"]
     },
     {
+      "name": "two-person-release",
+      "type": "registry:ui",
+      "title": "Two Person Release",
+      "description": "A change by one person waits until a second one releases it, in plain sight.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/two-person-release.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "undo-toast",
       "type": "registry:ui",
       "title": "Undo Toast",
@@ -4532,6 +5182,18 @@
       ]
     },
     {
+      "name": "bullet-chart",
+      "type": "registry:ui",
+      "title": "Bullet Chart",
+      "description": "Figures against their targets and ranges, one compact row each.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/bullet-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "bump-chart",
       "type": "registry:ui",
       "title": "Bump Chart",
@@ -4604,6 +5266,18 @@
       ]
     },
     {
+      "name": "chart-brush",
+      "type": "registry:ui",
+      "title": "Chart Brush",
+      "description": "A small overview under a chart whose window picks the stretch the chart shows.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/chart-brush.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "chart-export",
       "type": "registry:ui",
       "title": "Chart Export",
@@ -4647,6 +5321,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/chart-legend.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chart-options",
+      "type": "registry:ui",
+      "title": "Chart Options",
+      "description": "The row above a chart: period, by day or week, compared with what, and drawn how.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/chart-options.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4868,6 +5554,30 @@
       ]
     },
     {
+      "name": "error-budget",
+      "type": "registry:ui",
+      "title": "Error Budget",
+      "description": "How much failure a month allows, how much is used, and when it will be gone.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/error-budget.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "event-strip",
+      "type": "registry:ui",
+      "title": "Event Strip",
+      "description": "Every single event as a thin stroke on a time line, a row for each source.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/event-strip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "funnel-chart",
       "type": "registry:ui",
       "title": "Funnel Chart",
@@ -4875,6 +5585,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/funnel-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "gauge",
+      "type": "registry:ui",
+      "title": "Gauge",
+      "description": "One reading on an arc, with zones that say whether it is good.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/gauge.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5012,6 +5734,18 @@
       ]
     },
     {
+      "name": "missing-data-chart",
+      "type": "registry:ui",
+      "title": "Missing Data Chart",
+      "description": "Where a table has holes: which columns, which rows, and which gaps come together.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/missing-data-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "pareto-chart",
       "type": "registry:ui",
       "title": "Pareto Chart",
@@ -5132,6 +5866,18 @@
       ]
     },
     {
+      "name": "series-picker",
+      "type": "registry:ui",
+      "title": "Series Picker",
+      "description": "Picks the few lines to read out of many, and keeps the colour of each.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/series-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "share-bar",
       "type": "registry:ui",
       "title": "Share Bar",
@@ -5247,6 +5993,30 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/trace-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "uptime-bar",
+      "type": "registry:ui",
+      "title": "Uptime Bar",
+      "description": "A thin strip of days or checks that shows when a service was up, slow or down.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/uptime-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "usual-range-chart",
+      "type": "registry:ui",
+      "title": "Usual Range Chart",
+      "description": "This year's line over the band of all years before, to see what is out of the ordinary.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/usual-range-chart.tsx",
           "type": "registry:ui"
         }
       ]
@@ -8226,6 +8996,10 @@
         {
           "path": "apps/docs/src/blocks/contact-booking/contact-booking-form.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/contact-booking/contact-booking-open.ts",
+          "type": "registry:component"
         }
       ]
     },
@@ -9314,6 +10088,30 @@
       ]
     },
     {
+      "name": "status-page",
+      "type": "registry:block",
+      "title": "Status Page",
+      "description": "Does it work right now? One line, then services, ninety days and incidents.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/status-page/status-page.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/status-page/status-page-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/status-page/status-page-rules.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/status-page/status-page-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "steps-row",
       "type": "registry:block",
       "title": "Steps in a Row",
@@ -9722,6 +10520,30 @@
       ]
     },
     {
+      "name": "alert-inbox",
+      "type": "registry:block",
+      "title": "Alert Inbox",
+      "description": "Alarms as they come in: gathered, taken over, put to sleep, closed with a cause.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/alert-inbox/alert-inbox.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/alert-inbox/alert-inbox-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/alert-inbox/alert-inbox-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/alert-inbox/alert-inbox-rules.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "analytics-dashboard",
       "type": "registry:block",
       "title": "Analytics dashboard",
@@ -9761,6 +10583,62 @@
         },
         {
           "path": "apps/docs/src/blocks/settings-appearance/settings-appearance-preview.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "approval-queue",
+      "type": "registry:block",
+      "title": "Approval Queue",
+      "description": "Things that wait for a decision, one after another: read, approve or send back.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/approval-queue/approval-queue.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/approval-queue/approval-queue-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/approval-queue/approval-queue-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-assistant",
+      "type": "registry:block",
+      "title": "Assistant Settings",
+      "description": "How the app's assistant behaves: its manner, what it remembers, what it may touch.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/settings-assistant/settings-assistant.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-assistant/settings-assistant-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-assistant/settings-assistant-instructions.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-assistant/settings-assistant-memory.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-assistant/settings-assistant-sample.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-assistant/settings-assistant-save.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-assistant/settings-assistant-tools.tsx",
           "type": "registry:component"
         }
       ]
@@ -9852,6 +10730,10 @@
           "type": "registry:component"
         },
         {
+          "path": "apps/docs/src/blocks/settings-plans/settings-plans-keys.ts",
+          "type": "registry:component"
+        },
+        {
           "path": "apps/docs/src/blocks/settings-plans/settings-plans-order.ts",
           "type": "registry:component"
         },
@@ -9929,6 +10811,58 @@
         },
         {
           "path": "apps/docs/src/blocks/form-create/form-create-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-filter-bar",
+      "type": "registry:block",
+      "title": "Dashboard filter bar",
+      "description": "Period, comparison and filters for a whole page, with what is chosen in sight.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/dashboard-filter-bar/dashboard-filter-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/dashboard-filter-bar/dashboard-filter-bar-chips.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/dashboard-filter-bar/dashboard-filter-bar-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/dashboard-filter-bar/dashboard-filter-bar-period.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/dashboard-filter-bar/dashboard-filter-bar-sheet.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/dashboard-filter-bar/dashboard-filter-bar-views.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "deals-board",
+      "type": "registry:block",
+      "title": "Deals Board",
+      "description": "Sales chances by stage with sums, what is expected and which have gone quiet.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/deals-board/deals-board.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/deals-board/deals-board-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/deals-board/deals-board-sample.ts",
           "type": "registry:component"
         }
       ]
@@ -10094,6 +11028,42 @@
       ]
     },
     {
+      "name": "log-search",
+      "type": "registry:block",
+      "title": "Log Search",
+      "description": "Searches millions of entries by time and words, with bars over time and live view.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/log-search/log-search.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/log-search/log-search-answer.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/log-search/log-search-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/log-search/log-search-parts.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/log-search/log-search-query.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/log-search/log-search-sample.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/log-search/log-search-window.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "settings-members",
       "type": "registry:block",
       "title": "Members",
@@ -10129,6 +11099,26 @@
         },
         {
           "path": "apps/docs/src/blocks/settings-members/settings-members-waiting.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "merge-duplicates",
+      "type": "registry:block",
+      "title": "Merge Duplicates",
+      "description": "Two records of the same person or thing side by side, to keep the best of both.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/merge-duplicates/merge-duplicates.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/merge-duplicates/merge-duplicates-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/merge-duplicates/merge-duplicates-sample.ts",
           "type": "registry:component"
         }
       ]
@@ -10222,6 +11212,30 @@
       ]
     },
     {
+      "name": "panel-alert-rule",
+      "type": "registry:block",
+      "title": "Panel Alert Rule",
+      "description": "A limit on a figure and who hears about it, with how often it would have rung.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/panel-alert-rule/panel-alert-rule.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/panel-alert-rule/panel-alert-rule-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/panel-alert-rule/panel-alert-rule-math.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/panel-alert-rule/panel-alert-rule-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "settings-password",
       "type": "registry:block",
       "title": "Password Settings",
@@ -10237,6 +11251,50 @@
         },
         {
           "path": "apps/docs/src/blocks/settings-password/settings-password-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "payment-failed",
+      "type": "registry:block",
+      "title": "Payment Failed",
+      "description": "Why a bill wasn't paid, until when all goes on, and the shortest way to pay it.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/payment-failed/payment-failed.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/payment-failed/payment-failed-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/payment-failed/payment-failed-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/payment-failed/payment-failed-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "people-directory",
+      "type": "registry:block",
+      "title": "People Directory",
+      "description": "Everybody by name, team or place, with who is in today and how to reach them.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/people-directory/people-directory.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/people-directory/people-directory-chart.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/people-directory/people-directory-data.tsx",
           "type": "registry:component"
         }
       ]
@@ -10726,6 +11784,34 @@
       ]
     },
     {
+      "name": "settings-usage",
+      "type": "registry:block",
+      "title": "Usage and Limits",
+      "description": "What a workspace has used of its plan, by whom, and what it will cost at this pace.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/settings-usage/settings-usage.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-usage/settings-usage-ask.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-usage/settings-usage-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-usage/settings-usage-limits.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-usage/settings-usage-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "verify-code",
       "type": "registry:block",
       "title": "Verify Code",
@@ -10921,6 +12007,10 @@
         },
         {
           "path": "apps/docs/src/blocks/food-checkout/food-checkout-late.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/food-checkout/food-checkout-open.ts",
           "type": "registry:component"
         },
         {
@@ -11316,10 +12406,35 @@
           "type": "registry:component"
         },
         {
+          "path": "apps/docs/src/blocks/table-booking/table-booking-open.ts",
+          "type": "registry:component"
+        },
+        {
           "path": "apps/docs/src/blocks/table-booking/table-booking-times.ts",
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "theme-arcade",
+      "type": "registry:theme",
+      "title": "Arcade",
+      "description": "Violet floor, yellow coins and not one round corner.",
+      "files": []
+    },
+    {
+      "name": "theme-blossom",
+      "type": "registry:theme",
+      "title": "Blossom",
+      "description": "Pale petals on a brown branch, light as April.",
+      "files": []
+    },
+    {
+      "name": "theme-blue",
+      "type": "registry:theme",
+      "title": "Blue",
+      "description": "A clear, friendly blue on white that suits nearly any product.",
+      "files": []
     },
     {
       "name": "preset-brand",
@@ -11334,6 +12449,20 @@
       ]
     },
     {
+      "name": "theme-citrus",
+      "type": "registry:theme",
+      "title": "Citrus",
+      "description": "Lemon page, lime button, grapefruit on the side.",
+      "files": []
+    },
+    {
+      "name": "theme-civic",
+      "type": "registry:theme",
+      "title": "Civic",
+      "description": "For public services: square, plain and blue, with nothing to puzzle over.",
+      "files": []
+    },
+    {
       "name": "mode-signals",
       "type": "registry:item",
       "title": "Clear signals mode",
@@ -11346,6 +12475,13 @@
       ]
     },
     {
+      "name": "theme-clinic",
+      "type": "registry:theme",
+      "title": "Clinic",
+      "description": "White, aqua and round edges: clean, legible and unalarming.",
+      "files": []
+    },
+    {
       "name": "preset-radius",
       "type": "registry:item",
       "title": "Corner presets",
@@ -11356,6 +12492,13 @@
           "type": "registry:file"
         }
       ]
+    },
+    {
+      "name": "theme-denim",
+      "type": "registry:theme",
+      "title": "Denim",
+      "description": "Washed indigo with orange stitching.",
+      "files": []
     },
     {
       "name": "preset-density",
@@ -11382,6 +12525,34 @@
       ]
     },
     {
+      "name": "theme-desert",
+      "type": "registry:theme",
+      "title": "Desert",
+      "description": "Sand underfoot, baked earth and one cool shadow.",
+      "files": []
+    },
+    {
+      "name": "theme-dusk",
+      "type": "registry:theme",
+      "title": "Dusk",
+      "description": "The half hour after sunset: mauve by day, apricot by night.",
+      "files": []
+    },
+    {
+      "name": "theme-emerald",
+      "type": "registry:theme",
+      "title": "Emerald",
+      "description": "A deep, trustworthy green with a clean white page.",
+      "files": []
+    },
+    {
+      "name": "theme-espresso",
+      "type": "registry:theme",
+      "title": "Espresso",
+      "description": "Roasted browns under a line of crema.",
+      "files": []
+    },
+    {
       "name": "preset-field",
       "type": "registry:item",
       "title": "Field presets",
@@ -11392,6 +12563,13 @@
           "type": "registry:file"
         }
       ]
+    },
+    {
+      "name": "theme-flamingo",
+      "type": "registry:theme",
+      "title": "Flamingo",
+      "description": "Hot pink, hard black and plenty of white: fashion, not sugar.",
+      "files": []
     },
     {
       "name": "preset-focus",
@@ -11406,6 +12584,13 @@
       ]
     },
     {
+      "name": "theme-forest",
+      "type": "registry:theme",
+      "title": "Forest",
+      "description": "Fir green, bark and a patch of low sun.",
+      "files": []
+    },
+    {
       "name": "effect-glass",
       "type": "registry:item",
       "title": "Frosted surfaces",
@@ -11416,6 +12601,13 @@
           "type": "registry:file"
         }
       ]
+    },
+    {
+      "name": "theme-glacier",
+      "type": "registry:theme",
+      "title": "Glacier",
+      "description": "Ice blue over petrol depths, with edges as sharp as cracks.",
+      "files": []
     },
     {
       "name": "theme",
@@ -11449,6 +12641,27 @@
       ]
     },
     {
+      "name": "theme-harbor",
+      "type": "registry:theme",
+      "title": "Harbour",
+      "description": "Navy by day, sailcloth on navy by night.",
+      "files": []
+    },
+    {
+      "name": "theme-ink",
+      "type": "registry:theme",
+      "title": "Ink",
+      "description": "Black on white and nothing else; colour is left to the content.",
+      "files": []
+    },
+    {
+      "name": "theme-lavender",
+      "type": "registry:theme",
+      "title": "Lavender",
+      "description": "Greyed purple fields and sage; soft, dry and unhurried.",
+      "files": []
+    },
+    {
       "name": "effect-lines",
       "type": "registry:item",
       "title": "Lines and edges",
@@ -11459,6 +12672,34 @@
           "type": "registry:file"
         }
       ]
+    },
+    {
+      "name": "theme-manuscript",
+      "type": "registry:theme",
+      "title": "Manuscript",
+      "description": "Cream paper, sepia ink and oxblood for long, slow reading.",
+      "files": []
+    },
+    {
+      "name": "theme-matcha",
+      "type": "registry:theme",
+      "title": "Matcha",
+      "description": "Powdered green tea, rice paper and a lot of calm.",
+      "files": []
+    },
+    {
+      "name": "theme-midnight",
+      "type": "registry:theme",
+      "title": "Midnight",
+      "description": "Indigo by day, and by night a moon-yellow button on a dark sky.",
+      "files": []
+    },
+    {
+      "name": "theme-mint",
+      "type": "registry:theme",
+      "title": "Mint and Cocoa",
+      "description": "Cool mint beside dark chocolate.",
+      "files": []
     },
     {
       "name": "mode-contrast",
@@ -11485,6 +12726,20 @@
       ]
     },
     {
+      "name": "theme-neon",
+      "type": "registry:theme",
+      "title": "Neon",
+      "description": "Magenta and cyan tubes, brightest on black.",
+      "files": []
+    },
+    {
+      "name": "theme-newsprint",
+      "type": "registry:theme",
+      "title": "Newsprint",
+      "description": "Paper, black ink and one red, set without a single round corner.",
+      "files": []
+    },
+    {
       "name": "preset-night",
       "type": "registry:item",
       "title": "Night presets",
@@ -11495,6 +12750,48 @@
           "type": "registry:file"
         }
       ]
+    },
+    {
+      "name": "theme-orange",
+      "type": "registry:theme",
+      "title": "Orange",
+      "description": "Warm orange with near-black text: lively, never shouting.",
+      "files": []
+    },
+    {
+      "name": "theme-polar-lights",
+      "type": "registry:theme",
+      "title": "Polar Lights",
+      "description": "Violet by day, and by night green curtains over a blue-black sky.",
+      "files": []
+    },
+    {
+      "name": "theme-porcelain",
+      "type": "registry:theme",
+      "title": "Porcelain",
+      "description": "White glaze painted in a single cobalt.",
+      "files": []
+    },
+    {
+      "name": "theme-poster",
+      "type": "registry:theme",
+      "title": "Poster",
+      "description": "Flat primaries without a round corner: blue by day, yellow on black by night.",
+      "files": []
+    },
+    {
+      "name": "theme-red",
+      "type": "registry:theme",
+      "title": "Red",
+      "description": "A confident red with neutral greys around it.",
+      "files": []
+    },
+    {
+      "name": "theme-rose",
+      "type": "registry:theme",
+      "title": "Rose",
+      "description": "Rose on a faint blush, with a soft shadow and round corners.",
+      "files": []
     },
     {
       "name": "effect-shadows",
@@ -11509,6 +12806,34 @@
       ]
     },
     {
+      "name": "theme-slate",
+      "type": "registry:theme",
+      "title": "Slate",
+      "description": "Cool grey and steel blue for tools people keep open all day.",
+      "files": []
+    },
+    {
+      "name": "theme-stone",
+      "type": "registry:theme",
+      "title": "Stone",
+      "description": "Undyed greys with a warm cast; quiet company for photographs.",
+      "files": []
+    },
+    {
+      "name": "theme-teal",
+      "type": "registry:theme",
+      "title": "Teal",
+      "description": "Teal on frost: fresh, calm and a little technical.",
+      "files": []
+    },
+    {
+      "name": "theme-terminal",
+      "type": "registry:theme",
+      "title": "Terminal Green",
+      "description": "Phosphor green on black glass; by day, the green of old listing paper.",
+      "files": []
+    },
+    {
       "name": "preset-text",
       "type": "registry:item",
       "title": "Text size presets",
@@ -11519,6 +12844,27 @@
           "type": "registry:file"
         }
       ]
+    },
+    {
+      "name": "theme-riso",
+      "type": "registry:theme",
+      "title": "Two Inks",
+      "description": "Pink and blue, as if a page were printed with two inks.",
+      "files": []
+    },
+    {
+      "name": "theme-velvet",
+      "type": "registry:theme",
+      "title": "Velvet",
+      "description": "Burgundy by day, and by night a thread of gold on it.",
+      "files": []
+    },
+    {
+      "name": "theme-violet",
+      "type": "registry:theme",
+      "title": "Violet",
+      "description": "Violet on a breath of lilac, with rose as its second light.",
+      "files": []
     },
     {
       "name": "font-abeezee",
@@ -21437,6 +22783,18 @@
       }
     },
     {
+      "name": "use-abort-signal",
+      "type": "registry:hook",
+      "title": "useAbortSignal",
+      "description": "Ends a request when a newer one begins, takes too long or nobody waits any more.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-abort-signal.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-address-state",
       "type": "registry:hook",
       "title": "useAddressState",
@@ -21456,6 +22814,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-announce.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-app-update",
+      "type": "registry:hook",
+      "title": "useAppUpdate",
+      "description": "Tells when a new version of your app waits behind the one that is open.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-app-update.ts",
           "type": "registry:hook"
         }
       ]
@@ -21509,6 +22879,30 @@
       ]
     },
     {
+      "name": "use-back-to-close",
+      "type": "registry:hook",
+      "title": "useBackToClose",
+      "description": "Lets Back, and a phone's back gesture, close a dialog instead of leaving the page.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-back-to-close.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-box-select",
+      "type": "registry:hook",
+      "title": "useBoxSelect",
+      "description": "Chooses many things by drawing a box around them with the mouse.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-box-select.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-breakpoint",
       "type": "registry:hook",
       "title": "useBreakpoint",
@@ -21521,6 +22915,30 @@
       ]
     },
     {
+      "name": "use-caret-place",
+      "type": "registry:hook",
+      "title": "useCaretPlace",
+      "description": "Tells where the caret stands on the screen, to open a list right there.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-caret-place.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-change-effect",
+      "type": "registry:hook",
+      "title": "useChangeEffect",
+      "description": "Runs an effect when a value changes, and not when the component appears.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-change-effect.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-click-outside",
       "type": "registry:hook",
       "title": "useClickOutside",
@@ -21528,6 +22946,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-click-outside.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-composing",
+      "type": "registry:hook",
+      "title": "useComposing",
+      "description": "Tells while a Japanese, Chinese or Korean word is put together, so Enter waits.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-composing.ts",
           "type": "registry:hook"
         }
       ]
@@ -21576,6 +23006,30 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-copy.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-cross-filter",
+      "type": "registry:hook",
+      "title": "useCrossFilter",
+      "description": "One set of rows, many charts: a pick in one filters all the others.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-cross-filter.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-dashboard-state",
+      "type": "registry:hook",
+      "title": "useDashboardState",
+      "description": "A page's period, filters and chosen marks, kept in the address for shared links.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-dashboard-state.ts",
           "type": "registry:hook"
         }
       ]
@@ -21653,6 +23107,18 @@
       ]
     },
     {
+      "name": "use-device-tilt",
+      "type": "registry:hook",
+      "title": "useDeviceTilt",
+      "description": "Tells how a phone is held and when it is shaken, once people have allowed it.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-device-tilt.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-dismissed",
       "type": "registry:hook",
       "title": "useDismissed",
@@ -21689,6 +23155,30 @@
       ]
     },
     {
+      "name": "use-double-press",
+      "type": "registry:hook",
+      "title": "useDoublePress",
+      "description": "Tells one press from two, by mouse and by finger, and waits only if you ask it to.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-double-press.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-download",
+      "type": "registry:hook",
+      "title": "useDownload",
+      "description": "Fetches a large file with its progress, a stop and a proper name.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-download.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-draft",
       "type": "registry:hook",
       "title": "useDraft",
@@ -21720,6 +23210,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-drag-order.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-drag-scroll",
+      "type": "registry:hook",
+      "title": "useDragScroll",
+      "description": "Lets a mouse drag a row, a board or a wide table along, as a finger does.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-drag-scroll.ts",
           "type": "registry:hook"
         }
       ]
@@ -21773,6 +23275,18 @@
       ]
     },
     {
+      "name": "use-enter-to-next",
+      "type": "registry:hook",
+      "title": "useEnterToNext",
+      "description": "Lets Enter go to the next field, for people who enter numbers all day.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-enter-to-next.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-event-drag",
       "type": "registry:hook",
       "title": "useEventDrag",
@@ -21792,6 +23306,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-event-listener.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-eye-dropper",
+      "type": "registry:hook",
+      "title": "useEyeDropper",
+      "description": "Picks a colour from anywhere on the screen with the browser's own dropper.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-eye-dropper.ts",
           "type": "registry:hook"
         }
       ]
@@ -21833,6 +23359,18 @@
       ]
     },
     {
+      "name": "use-file-picker",
+      "type": "registry:hook",
+      "title": "useFilePicker",
+      "description": "Opens the system's file dialog from a button, without an input of your own.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-file-picker.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-fit-scale",
       "type": "registry:hook",
       "title": "useFitScale",
@@ -21869,6 +23407,18 @@
       ]
     },
     {
+      "name": "use-form-changes",
+      "type": "registry:hook",
+      "title": "useFormChanges",
+      "description": "Tells which fields of a form differ from what is saved, without a form library.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-form-changes.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-form-submit",
       "type": "registry:hook",
       "title": "useFormSubmit",
@@ -21881,6 +23431,18 @@
       ]
     },
     {
+      "name": "use-frame-messages",
+      "type": "registry:hook",
+      "title": "useFrameMessages",
+      "description": "Talks with the page in an iframe, and hears no other page.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-frame-messages.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-fullscreen",
       "type": "registry:hook",
       "title": "useFullscreen",
@@ -21888,6 +23450,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-fullscreen.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-gamepad",
+      "type": "registry:hook",
+      "title": "useGamepad",
+      "description": "Reads game controllers: which are there, their buttons and their sticks.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-gamepad.ts",
           "type": "registry:hook"
         }
       ]
@@ -21929,6 +23503,18 @@
       ]
     },
     {
+      "name": "use-hold-repeat",
+      "type": "registry:hook",
+      "title": "useHoldRepeat",
+      "description": "Repeats an action while a button is held, slowly at first and then faster.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-hold-repeat.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-hotkey",
       "type": "registry:hook",
       "title": "useHotkey",
@@ -21936,6 +23522,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-hotkey.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-hover",
+      "type": "registry:hook",
+      "title": "useHover",
+      "description": "Tells whether a pointer rests on an element, with a short wait if you like.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-hover.ts",
           "type": "registry:hook"
         }
       ]
@@ -22001,6 +23599,18 @@
       ]
     },
     {
+      "name": "use-install-prompt",
+      "type": "registry:hook",
+      "title": "useInstallPrompt",
+      "description": "Offers to install a web app at a moment of your choice, not the browser's.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-install-prompt.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-interval",
       "type": "registry:hook",
       "title": "useInterval",
@@ -22049,6 +23659,18 @@
       ]
     },
     {
+      "name": "use-item-list",
+      "type": "registry:hook",
+      "title": "useItemList",
+      "description": "A list or a set in state with add, move, change and remove, and keys that stay.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-item-list.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-keyboard-inset",
       "type": "registry:hook",
       "title": "useKeyboardInset",
@@ -22056,6 +23678,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-keyboard-inset.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-keyframes",
+      "type": "registry:hook",
+      "title": "useKeyframes",
+      "description": "Plays a short movement when something happens, such as a shake or a flash.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-keyframes.ts",
           "type": "registry:hook"
         }
       ]
@@ -22085,6 +23719,42 @@
       ]
     },
     {
+      "name": "use-list-keys",
+      "type": "registry:hook",
+      "title": "useListKeys",
+      "description": "Keys like a mail program's for a list: move, open, choose, and one letter to act.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-list-keys.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-load",
+      "type": "registry:hook",
+      "title": "useLoad",
+      "description": "Loads something by a key: the old value meanwhile, a stop and another try.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-load.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-load-pages",
+      "type": "registry:hook",
+      "title": "useLoadPages",
+      "description": "Loads a long list page by page, without doubles, with an end and another try.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-load-pages.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-long-press",
       "type": "registry:hook",
       "title": "useLongPress",
@@ -22104,6 +23774,30 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-media-query.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-media-recorder",
+      "type": "registry:hook",
+      "title": "useMediaRecorder",
+      "description": "Records a camera, a shared screen or a canvas of the page into a file.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-media-recorder.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-media-session",
+      "type": "registry:hook",
+      "title": "useMediaSession",
+      "description": "Shows what plays on the lock screen, and lets its buttons drive your player.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-media-session.ts",
           "type": "registry:hook"
         }
       ]
@@ -22145,6 +23839,18 @@
       ]
     },
     {
+      "name": "use-motion-budget",
+      "type": "registry:hook",
+      "title": "useMotionBudget",
+      "description": "Says how much may move on the page now: everything, less, or nothing.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-motion-budget.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-motion-scope",
       "type": "registry:hook",
       "title": "useMotionScope",
@@ -22152,6 +23858,30 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-motion-scope.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-mutation-observer",
+      "type": "registry:hook",
+      "title": "useMutationObserver",
+      "description": "Runs your function when other code changes an element's children, text or attributes.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-mutation-observer.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-notification",
+      "type": "registry:hook",
+      "title": "useNotification",
+      "description": "Tells people with a message of the system when they are in another tab or program.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-notification.ts",
           "type": "registry:hook"
         }
       ]
@@ -22241,6 +23971,42 @@
       ]
     },
     {
+      "name": "use-picture-in-picture",
+      "type": "registry:hook",
+      "title": "usePictureInPicture",
+      "description": "Shows a video in the small window that stays above all others.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-picture-in-picture.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-platform",
+      "type": "registry:hook",
+      "title": "usePlatform",
+      "description": "Tells which system the visitor uses, to put the right download first.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-platform.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-play-in-view",
+      "type": "registry:hook",
+      "title": "usePlayInView",
+      "description": "Plays a silent video while it is in view, and lets people have the last word.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-play-in-view.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-pointer-drag",
       "type": "registry:hook",
       "title": "usePointerDrag",
@@ -22248,6 +24014,30 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-pointer-drag.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-position",
+      "type": "registry:hook",
+      "title": "usePosition",
+      "description": "Says where the reader is, how sure that is, and why it isn't known, after a press.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-position.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-preload",
+      "type": "registry:hook",
+      "title": "usePreload",
+      "description": "Loads pictures, sounds and fonts ahead, says how far it is, and when all are there.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-preload.ts",
           "type": "registry:hook"
         }
       ]
@@ -22272,6 +24062,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-print.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-push-messages",
+      "type": "registry:hook",
+      "title": "usePushMessages",
+      "description": "Turns push messages on and off, those that come while your site is closed.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-push-messages.ts",
           "type": "registry:hook"
         }
       ]
@@ -22373,6 +24175,30 @@
       ]
     },
     {
+      "name": "use-screen-share",
+      "type": "registry:hook",
+      "title": "useScreenShare",
+      "description": "Shares a screen, a window or a tab, and says when the browser's bar ends it.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-screen-share.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-script",
+      "type": "registry:hook",
+      "title": "useScript",
+      "description": "Loads somebody else's script once, when it is allowed, and says when it is ready.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-script.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-scroll-lock",
       "type": "registry:hook",
       "title": "useScrollLock",
@@ -22433,6 +24259,78 @@
       ]
     },
     {
+      "name": "use-scroll-sync",
+      "type": "registry:hook",
+      "title": "useScrollSync",
+      "description": "Keeps boxes that scroll in step, such as a text and its preview.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-scroll-sync.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-search-list",
+      "type": "registry:hook",
+      "title": "useSearchList",
+      "description": "Finds items in a list while somebody types, also with a slip of the pen.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-search-list.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-selection",
+      "type": "registry:hook",
+      "title": "useSelection",
+      "description": "Which rows or cards are chosen: one, all, or a stretch with Shift.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-selection.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-send-on-leave",
+      "type": "registry:hook",
+      "title": "useSendOnLeave",
+      "description": "Sends the last words when somebody closes the page or changes the app.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-send-on-leave.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-shared-state",
+      "type": "registry:hook",
+      "title": "useSharedState",
+      "description": "State that several parts of an app share, without a provider or a package.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-shared-state.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-shrink-images",
+      "type": "registry:hook",
+      "title": "useShrinkImages",
+      "description": "Makes photos smaller in the browser before they are uploaded, one after the other.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-shrink-images.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-smooth-text",
       "type": "registry:hook",
       "title": "useSmoothText",
@@ -22440,6 +24338,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-smooth-text.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-sms-code",
+      "type": "registry:hook",
+      "title": "useSmsCode",
+      "description": "Takes the one-time code out of a text message, in Chrome with an Android phone.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-sms-code.ts",
           "type": "registry:hook"
         }
       ]
@@ -22457,6 +24367,42 @@
       ]
     },
     {
+      "name": "use-spatial-focus",
+      "type": "registry:hook",
+      "title": "useSpatialFocus",
+      "description": "Moves the focus with the four arrows to whatever stands next in that direction.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-spatial-focus.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-speech",
+      "type": "registry:hook",
+      "title": "useSpeech",
+      "description": "Reads a text aloud with a voice of the device, and tells which word is spoken.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-speech.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-spring",
+      "type": "registry:hook",
+      "title": "useSpring",
+      "description": "A number that goes to its target on a spring, and keeps its speed on the way.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-spring.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-stable-callback",
       "type": "registry:hook",
       "title": "useStableCallback",
@@ -22469,6 +24415,18 @@
       ]
     },
     {
+      "name": "use-state-machine",
+      "type": "registry:hook",
+      "title": "useStateMachine",
+      "description": "Names the states something can be in and the events that lead from one to the next.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-state-machine.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-steady-pending",
       "type": "registry:hook",
       "title": "useSteadyPending",
@@ -22476,6 +24434,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-steady-pending.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-steady-value",
+      "type": "registry:hook",
+      "title": "useSteadyValue",
+      "description": "Hands out the same object while its content is the same, so nothing runs again.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-steady-value.ts",
           "type": "registry:hook"
         }
       ]
@@ -22517,6 +24487,18 @@
       ]
     },
     {
+      "name": "use-stuck",
+      "type": "registry:hook",
+      "title": "useStuck",
+      "description": "Tells when a sticky header or column is stuck, such as to give it a shadow.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-stuck.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-target-rect",
       "type": "registry:hook",
       "title": "useTargetRect",
@@ -22524,6 +24506,30 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-target-rect.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-task-queue",
+      "type": "registry:hook",
+      "title": "useTaskQueue",
+      "description": "Works through many jobs, a few at a time, with pause, order and another try.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-task-queue.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-text-finder",
+      "type": "registry:hook",
+      "title": "useTextFinder",
+      "description": "Finds words in a part of the page and marks them, as Ctrl+F does.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-text-finder.ts",
           "type": "registry:hook"
         }
       ]
@@ -22548,6 +24554,30 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-text-format.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-text-selection",
+      "type": "registry:hook",
+      "title": "useTextSelection",
+      "description": "The text somebody has selected inside an element, and where it stands.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-text-selection.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-text-stream",
+      "type": "registry:hook",
+      "title": "useTextStream",
+      "description": "Reads an answer as it arrives from your server, and lets people stop it.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-text-stream.ts",
           "type": "registry:hook"
         }
       ]
@@ -22613,6 +24643,54 @@
       ]
     },
     {
+      "name": "use-turn-gesture",
+      "type": "registry:hook",
+      "title": "useTurnGesture",
+      "description": "Follows a finger or a mouse round a middle, for knobs, dials and wheels.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-turn-gesture.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-tween",
+      "type": "registry:hook",
+      "title": "useTween",
+      "description": "Leads a number to its new value over time, for charts, meters and sums.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-tween.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-two-fingers",
+      "type": "registry:hook",
+      "title": "useTwoFingers",
+      "description": "Follows two fingers on an element: how far apart, how far turned, and where.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-two-fingers.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-uncaught-errors",
+      "type": "registry:hook",
+      "title": "useUncaughtErrors",
+      "description": "Hears errors nobody caught, in a click or a promise, and tells them to your own service.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-uncaught-errors.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-undo",
       "type": "registry:hook",
       "title": "useUndo",
@@ -22620,6 +24698,66 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-undo.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-upload",
+      "type": "registry:hook",
+      "title": "useUpload",
+      "description": "Sends large files in pieces, with pause, progress and going on after a cut.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-upload.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-variant",
+      "type": "registry:hook",
+      "title": "useVariant",
+      "description": "Gives each visitor one of several versions, and the same one at the next visit.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-variant.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-video-stills",
+      "type": "registry:hook",
+      "title": "useVideoStills",
+      "description": "Takes pictures out of a film in the browser, to choose a cover from.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-video-stills.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-view-time",
+      "type": "registry:hook",
+      "title": "useViewTime",
+      "description": "How long somebody has really looked at an element, in seconds.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-view-time.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-view-transition",
+      "type": "registry:hook",
+      "title": "useViewTransition",
+      "description": "Moves the page to its new look, and lets one element grow out of another.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-view-transition.ts",
           "type": "registry:hook"
         }
       ]
@@ -22673,6 +24811,18 @@
       ]
     },
     {
+      "name": "use-websocket",
+      "type": "registry:hook",
+      "title": "useWebSocket",
+      "description": "A WebSocket that comes back after a cut and tells how it is.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-websocket.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-why-render",
       "type": "registry:hook",
       "title": "useWhyRender",
@@ -22697,6 +24847,18 @@
       ]
     },
     {
+      "name": "use-worker",
+      "type": "registry:hook",
+      "title": "useWorker",
+      "description": "Does heavy work in a worker, so that typing and scrolling stay smooth.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-worker.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "above-keyboard",
       "type": "registry:lib",
       "title": "Above Keyboard",
@@ -22704,6 +24866,54 @@
       "files": [
         {
           "path": "packages/ui/src/lib/above-keyboard.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "access-day",
+      "type": "registry:lib",
+      "title": "Access Day",
+      "description": "Writes the last day of a right, and says when it is over.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/access-day.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "access-list-parts",
+      "type": "registry:lib",
+      "title": "Access List Parts",
+      "description": "A right as a select or as text, for Access List and the pieces that add to it.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/access-list-parts.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "access-list-rules",
+      "type": "registry:lib",
+      "title": "Access List Rules",
+      "description": "The types and words of Access List, and who is the last owner.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/access-list-rules.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "access-store",
+      "type": "registry:lib",
+      "title": "Access Store",
+      "description": "Keeps the answers of Access Gate, each asked once, and makes one of several.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/access-store.ts",
           "type": "registry:lib"
         }
       ]
@@ -22752,6 +24962,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/address-check-diff.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "address-conditions",
+      "type": "registry:lib",
+      "title": "Address Conditions",
+      "description": "Writes one filter as the text of a parameter in an address, and reads it back.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/address-conditions.ts",
           "type": "registry:lib"
         }
       ]
@@ -22865,6 +25087,18 @@
       ]
     },
     {
+      "name": "approval-steps",
+      "type": "registry:lib",
+      "title": "Approval steps",
+      "description": "The steps of an approval, their words, where each one is and its days.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/approval-steps.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "arc-diagram-layout",
       "type": "registry:lib",
       "title": "Arc Diagram Layout",
@@ -22932,6 +25166,30 @@
       "files": [
         {
           "path": "packages/ui/src/lib/audio-peaks.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "audit-entry-raw",
+      "type": "registry:lib",
+      "title": "Audit Entry Raw",
+      "description": "The raw record of an Audit Entry, to open and copy, with the values of hidden changes covered.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/audit-entry-raw.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "audit-entry-step",
+      "type": "registry:lib",
+      "title": "Audit Entry Step",
+      "description": "The button or link of an Audit Entry to the entry before or after.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/audit-entry-step.tsx",
           "type": "registry:lib"
         }
       ]
@@ -23153,6 +25411,30 @@
       ]
     },
     {
+      "name": "bulk-result-groups",
+      "type": "registry:lib",
+      "title": "Bulk Result Groups",
+      "description": "The records of Bulk Result by cause.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/bulk-result-groups.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "bulk-result-words",
+      "type": "registry:lib",
+      "title": "Bulk Result Words",
+      "description": "The English words of Bulk Result.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/bulk-result-words.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "bump-chart-paths",
       "type": "registry:lib",
       "title": "Bump Chart Paths",
@@ -23184,6 +25466,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/button-variants.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "buying-group-words",
+      "type": "registry:lib",
+      "title": "Buying Group Words",
+      "description": "The English words of Buying Group.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/buying-group-words.ts",
           "type": "registry:lib"
         }
       ]
@@ -23273,6 +25567,18 @@
       ]
     },
     {
+      "name": "caret-in-field",
+      "type": "registry:lib",
+      "title": "Caret In Field",
+      "description": "Measures where a letter of an input or a textarea stands on the screen.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/caret-in-field.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "use-carousel-scroll",
       "type": "registry:hook",
       "title": "Carousel Scroll",
@@ -23304,6 +25610,54 @@
       "files": [
         {
           "path": "packages/ui/src/lib/cart-lines.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "cell-range",
+      "type": "registry:lib",
+      "title": "Cell Range",
+      "description": "The rectangle between any two cells of a grid.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/cell-range.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "certificate-field-parts",
+      "type": "registry:lib",
+      "title": "Certificate Field Parts",
+      "description": "The field for one text, its notes and what a form sends.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/certificate-field-parts.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "certificate-field-words",
+      "type": "registry:lib",
+      "title": "Certificate Field Words",
+      "description": "The English words of Certificate Field and how it tells a key from a name.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/certificate-field-words.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "certificate-field-read",
+      "type": "registry:lib",
+      "title": "Certificate Reader",
+      "description": "Reads what a PEM certificate says, and whether a private key goes with it.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/certificate-field-read.ts",
           "type": "registry:lib"
         }
       ]
@@ -23353,6 +25707,54 @@
         {
           "path": "packages/ui/src/components/charts/chart-boxes.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chart-brush-drag",
+      "type": "registry:lib",
+      "title": "Chart Brush Drag",
+      "description": "What the pointer does with the window of Chart Brush.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/chart-brush-drag.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "chart-brush-math",
+      "type": "registry:lib",
+      "title": "Chart Brush Math",
+      "description": "Which rows a stretch of a chart holds, what a key means in it, and what a preset shows.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/chart-brush-math.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "chart-brush-preview",
+      "type": "registry:lib",
+      "title": "Chart Brush Preview",
+      "description": "The overview of Chart Brush: the lines or bars in small.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/chart-brush-preview.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "chart-brush-rows",
+      "type": "registry:lib",
+      "title": "Chart Brush Rows",
+      "description": "The rows of Chart Brush, its own or those of the chart around it.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/chart-brush-rows.ts",
+          "type": "registry:lib"
         }
       ]
     },
@@ -23897,6 +26299,18 @@
       ]
     },
     {
+      "name": "config-matrix-row",
+      "type": "registry:lib",
+      "title": "Configuration Matrix Row",
+      "description": "One setting of Configuration Matrix in every place.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/config-matrix-row.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "consent-record",
       "type": "registry:lib",
       "title": "Consent record",
@@ -23904,6 +26318,30 @@
       "files": [
         {
           "path": "packages/ui/src/lib/consent-record.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "contact-log-kinds",
+      "type": "registry:lib",
+      "title": "Contact Log Kinds",
+      "description": "The kind of a contact in a Contact Log, as radios.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/contact-log-kinds.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "contact-log-next",
+      "type": "registry:lib",
+      "title": "Contact Log Next",
+      "description": "The next step of a Contact Log: what, when and who.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/contact-log-next.tsx",
           "type": "registry:lib"
         }
       ]
@@ -24097,6 +26535,306 @@
         {
           "path": "packages/ui/src/components/ui/dashboard-parts.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-state",
+      "type": "registry:lib",
+      "title": "Dashboard State",
+      "description": "Writes a dashboard's period and filters into an address, and reads them on a server.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/dashboard-state.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-words",
+      "type": "registry:lib",
+      "title": "Dashboard Words",
+      "description": "Says a dashboard's period and filters in one sentence, on a server too.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/dashboard-words.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "object-diff-math",
+      "type": "registry:lib",
+      "title": "Data Diff Math",
+      "description": "What differs between two values, path by path, for a page or on a server.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/object-diff-math.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-box",
+      "type": "registry:hook",
+      "title": "Data Grid Box",
+      "description": "Measures the box that the rows of a Data Grid scroll in.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/data-grid-box.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-cell",
+      "type": "registry:component",
+      "title": "Data Grid Cell",
+      "description": "One cell of a Data Grid, which draws only when something of its own changes.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-grid-cell.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-changes",
+      "type": "registry:hook",
+      "title": "Data Grid Changes",
+      "description": "Asks for new values, and shows which are being saved or were refused.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/data-grid-changes.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-columns",
+      "type": "registry:lib",
+      "title": "Data Grid Columns",
+      "description": "Where the columns of a Data Grid stand, and which of them are in view.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/data-grid-columns.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-content",
+      "type": "registry:component",
+      "title": "Data Grid Content",
+      "description": "What stands in a cell of a Data Grid, apart from how the cell is marked.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-grid-content.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-context",
+      "type": "registry:hook",
+      "title": "Data Grid Context",
+      "description": "Lets a part inside a Data Grid read what is marked, and change cells.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/data-grid-context.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-edit",
+      "type": "registry:hook",
+      "title": "Data Grid Edit",
+      "description": "Writing in a cell of a Data Grid, from the first letter to the next cell.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/data-grid-edit.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-editing-fields",
+      "type": "registry:component",
+      "title": "Data Grid Editing Fields",
+      "description": "The editors of a Data Grid for choices, ticks, days, long texts, tags and links.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-grid-editing-fields.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-editor",
+      "type": "registry:component",
+      "title": "Data Grid Editor",
+      "description": "The fields for text and numbers in a Data Grid, and the keys of any other editor.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-grid-editor.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-handle",
+      "type": "registry:hook",
+      "title": "Data Grid Handle",
+      "description": "What can be done with a Data Grid from outside, as one object that never changes.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/data-grid-handle.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-head",
+      "type": "registry:component",
+      "title": "Data Grid Head",
+      "description": "A header of a Data Grid: a press marks the column, and a small button sorts.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-grid-head.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-labels",
+      "type": "registry:lib",
+      "title": "Data Grid Labels",
+      "description": "The words of a Data Grid, in English.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/data-grid-labels.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-look",
+      "type": "registry:lib",
+      "title": "Data Grid Look",
+      "description": "What the cells and the header of a Data Grid have in common.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/data-grid-look.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-news",
+      "type": "registry:hook",
+      "title": "Data Grid News",
+      "description": "Tells where somebody is in a Data Grid, and says how much is marked.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/data-grid-news.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-parent",
+      "type": "registry:lib",
+      "title": "Data Grid Parent",
+      "description": "Gives the parts inside a Data Grid the grid that is around them.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/data-grid-parent.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-paste-preview",
+      "type": "registry:component",
+      "title": "Data Grid Paste Preview",
+      "description": "Asks before a large block is pasted into a Data Grid, and says what won't work.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-grid-paste-preview.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-presses",
+      "type": "registry:hook",
+      "title": "Data Grid Presses",
+      "description": "What keys and presses do on a cell of a Data Grid beside moving and marking.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/data-grid-presses.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-rights",
+      "type": "registry:hook",
+      "title": "Data Grid Rights",
+      "description": "Which editor a column has, whether a cell can be changed and what is wrong with it.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/data-grid-rights.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-rows",
+      "type": "registry:hook",
+      "title": "Data Grid Rows",
+      "description": "Keeps the rows, the focus and the marks of a Data Grid still while its rows change.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/data-grid-rows.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-sheet",
+      "type": "registry:component",
+      "title": "Data Grid Sheet",
+      "description": "The header and the rows of a Data Grid, those that are in view.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-grid-sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-status",
+      "type": "registry:component",
+      "title": "Data Grid Status",
+      "description": "The line below a Data Grid: how many rows there are and how many cells are marked.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-grid-status.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-store",
+      "type": "registry:lib",
+      "title": "Data Grid Store",
+      "description": "What a Data Grid remembers beside its rows, and the types of its parts and features.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/data-grid-store.ts",
+          "type": "registry:lib"
         }
       ]
     },
@@ -24341,6 +27079,42 @@
       ]
     },
     {
+      "name": "deletion-check-look",
+      "type": "registry:lib",
+      "title": "Deletion Check Look",
+      "description": "The look of Deletion Check, asked and said aloud.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/deletion-check-look.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "deletion-check-verdict",
+      "type": "registry:lib",
+      "title": "Deletion Check Verdict",
+      "description": "Whether Deletion Check may offer to delete, and from which day.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/deletion-check-verdict.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "deletion-check-words",
+      "type": "registry:lib",
+      "title": "Deletion Check Words",
+      "description": "The English words of Deletion Check.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/deletion-check-words.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "delivery-estimate-time",
       "type": "registry:lib",
       "title": "Delivery Estimate Time",
@@ -24473,6 +27247,18 @@
       ]
     },
     {
+      "name": "domain-records-words",
+      "type": "registry:lib",
+      "title": "Domain Records Words",
+      "description": "Writes an entry's name with and without its domain, and names the usual faults.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/domain-records-words.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "dot-map-drawing",
       "type": "registry:component",
       "title": "Dot Map Drawing",
@@ -24509,6 +27295,18 @@
       ]
     },
     {
+      "name": "draft-notice-words",
+      "type": "registry:lib",
+      "title": "Draft Notice Words",
+      "description": "The words of a draft notice, and how it writes the time of a draft.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/draft-notice-words.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "drill-bar-chart-tree",
       "type": "registry:lib",
       "title": "Drill-Down Bar Chart Tree",
@@ -24516,6 +27314,30 @@
       "files": [
         {
           "path": "packages/ui/src/lib/drill-bar-chart-tree.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "dry-run-hold",
+      "type": "registry:lib",
+      "title": "Dry Run Hold",
+      "description": "When Dry Run holds, and whether its number was typed.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/dry-run-hold.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "dry-run-words",
+      "type": "registry:lib",
+      "title": "Dry Run Words",
+      "description": "The English words of Dry Run.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/dry-run-words.ts",
           "type": "registry:lib"
         }
       ]
@@ -24629,6 +27451,30 @@
       ]
     },
     {
+      "name": "error-budget-math",
+      "type": "registry:lib",
+      "title": "Error Budget Math",
+      "description": "How much failure a promise allows, how much is used and how fast it goes.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/error-budget-math.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "error-report",
+      "type": "registry:lib",
+      "title": "Error Report",
+      "description": "Writes what was thrown as plain text, without what is private.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/error-report.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "use-event-calendar-drag",
       "type": "registry:hook",
       "title": "Event Calendar Drag",
@@ -24701,6 +27547,18 @@
       ]
     },
     {
+      "name": "event-strip-math",
+      "type": "registry:lib",
+      "title": "Event Strip Math",
+      "description": "Where thousands of events stand on a time line, and how many fall on each stretch.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/event-strip-math.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "event-time-text",
       "type": "registry:lib",
       "title": "Event Time Text",
@@ -24725,6 +27583,18 @@
       ]
     },
     {
+      "name": "exact-text",
+      "type": "registry:lib",
+      "title": "Exact Text",
+      "description": "Writes a text so that its blanks and the signs that can't be seen are not missed.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/exact-text.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "expanding-card-flight",
       "type": "registry:lib",
       "title": "Expanding Card Flight",
@@ -24744,6 +27614,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/feed-xml.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "field-in-use-hold",
+      "type": "registry:lib",
+      "title": "Field in Use Hold",
+      "description": "Tells the controls of a field that they are somebody else's, and keeps presses out.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/field-in-use-hold.ts",
           "type": "registry:lib"
         }
       ]
@@ -24804,6 +27686,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/file-kind.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "file-name-of",
+      "type": "registry:lib",
+      "title": "File Name Of",
+      "description": "Reads the name of a file from an answer's Content-Disposition.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/file-name-of.ts",
           "type": "registry:lib"
         }
       ]
@@ -24876,6 +27770,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/focus-after-menu.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "focus-in-bar",
+      "type": "registry:lib",
+      "title": "Focus In Bar",
+      "description": "Gives the focus to a field in a bar that sticks, and leaves the page where it is.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/focus-in-bar.ts",
           "type": "registry:lib"
         }
       ]
@@ -25097,6 +28003,18 @@
       ]
     },
     {
+      "name": "grid-block",
+      "type": "registry:lib",
+      "title": "Grid Block",
+      "description": "Blocks of a Data Grid's cells as text for the clipboard, back from it, and run on.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/grid-block.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "halt-scroll",
       "type": "registry:lib",
       "title": "Halt Scroll",
@@ -25188,6 +28106,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/highlight-code.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "history-entry",
+      "type": "registry:lib",
+      "title": "History Entry",
+      "description": "Adds an entry to the browser's history, without a jump of the page on the way back.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/history-entry.ts",
           "type": "registry:lib"
         }
       ]
@@ -25433,6 +28363,18 @@
       ]
     },
     {
+      "name": "key-letter",
+      "type": "registry:lib",
+      "title": "Key Letter",
+      "description": "The letter of a key for a shortcut, by its place on a keyboard with other letters.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/key-letter.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "key-value-editor-pairs",
       "type": "registry:lib",
       "title": "Key Value Editor Pairs",
@@ -25541,6 +28483,18 @@
       ]
     },
     {
+      "name": "limit-text",
+      "type": "registry:lib",
+      "title": "Limit Text",
+      "description": "Writes a number so that it never reads as a limit that it hasn't reached.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/limit-text.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "line-chart-math",
       "type": "registry:lib",
       "title": "Line Chart math",
@@ -25613,6 +28567,30 @@
       ]
     },
     {
+      "name": "list-keys-focus",
+      "type": "registry:lib",
+      "title": "List Keys Focus",
+      "description": "Keeps one Tab stop in a list of rows and moves the focus between them.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/list-keys-focus.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "list-keys-press",
+      "type": "registry:lib",
+      "title": "List Keys Press",
+      "description": "Says what a press asks of a list of rows, and lists those keys.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/list-keys-press.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "live-chart-math",
       "type": "registry:lib",
       "title": "Live Chart Math",
@@ -25620,6 +28598,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/live-chart-math.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "live-time-window-text",
+      "type": "registry:lib",
+      "title": "Live Time Window Text",
+      "description": "Reads a typed length of time, or two times of day, for a Live Time Window.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/live-time-window-text.ts",
           "type": "registry:lib"
         }
       ]
@@ -25645,6 +28635,90 @@
         {
           "path": "packages/ui/src/lib/locator-map-places.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "log-viewer-context",
+      "type": "registry:lib",
+      "title": "Log Viewer Context",
+      "description": "What a Log Viewer tells its toolbar.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/log-viewer-context.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "log-viewer-copy",
+      "type": "registry:lib",
+      "title": "Log Viewer Copy",
+      "description": "Marks and copies the lines of a Log Viewer, also those that aren't drawn.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/log-viewer-copy.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "log-viewer-data",
+      "type": "registry:lib",
+      "title": "Log Viewer Data",
+      "description": "Reads one line of a log, and holds the lines of a live one.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/log-viewer-data.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "log-viewer-hits",
+      "type": "registry:lib",
+      "title": "Log Viewer Hits",
+      "description": "The hits of a Log Viewer's search, and going from one to the next.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/log-viewer-hits.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "log-viewer-hooks",
+      "type": "registry:lib",
+      "title": "Log Viewer Hooks",
+      "description": "The words of a Log Viewer, how it follows the end and how it says new errors.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/log-viewer-hooks.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "log-viewer-line",
+      "type": "registry:lib",
+      "title": "Log Viewer Line",
+      "description": "One line of a Log Viewer, with terminal colours and the hits of a search.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/log-viewer-line.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "log-viewer-toolbar",
+      "type": "registry:component",
+      "title": "Log Viewer Toolbar",
+      "description": "The search, levels, wrapping, pausing and download of a Log Viewer.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/log-viewer-toolbar.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -25829,6 +28903,18 @@
       ]
     },
     {
+      "name": "media-recording",
+      "type": "registry:lib",
+      "title": "Media Recording",
+      "description": "Records a stream of sound or picture, with pauses, a longest time and its end.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/media-recording.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "media-store",
       "type": "registry:lib",
       "title": "Media Store",
@@ -25925,6 +29011,18 @@
       ]
     },
     {
+      "name": "missing-data-math",
+      "type": "registry:lib",
+      "title": "Missing Data Math",
+      "description": "Which values of a table are missing, and which gaps come together.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/missing-data-math.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "money",
       "type": "registry:lib",
       "title": "Money",
@@ -25944,6 +29042,42 @@
       "files": [
         {
           "path": "packages/ui/src/lib/multi-select-items.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "mute-window-preview",
+      "type": "registry:lib",
+      "title": "Mute Window Preview",
+      "description": "Asks what Mute Window would have kept quiet, once its fields rest.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/mute-window-preview.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "mute-window-value",
+      "type": "registry:lib",
+      "title": "Mute Window Value",
+      "description": "What the fields of Mute Window hold, and the window that comes of them.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/mute-window-value.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "mute-window-words",
+      "type": "registry:lib",
+      "title": "Mute Window Words",
+      "description": "The English words of Mute Window.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/mute-window-words.ts",
           "type": "registry:lib"
         }
       ]
@@ -26261,6 +29395,30 @@
       ]
     },
     {
+      "name": "people-picker-list",
+      "type": "registry:lib",
+      "title": "People Picker List",
+      "description": "The field and list that pickers of people and records share, with their states.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/people-picker-list.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "people-picker-status",
+      "type": "registry:lib",
+      "title": "People Picker Status",
+      "description": "The line below a picker's rows that says what goes on, and offers another try.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/people-picker-status.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "period-stepper-picker",
       "type": "registry:component",
       "title": "Period Stepper Picker",
@@ -26365,6 +29523,18 @@
         {
           "path": "packages/ui/src/components/ui/plan-parts.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "platform",
+      "type": "registry:lib",
+      "title": "Platform",
+      "description": "Tells which system a browser's user agent names, on a server too.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/platform.ts",
+          "type": "registry:lib"
         }
       ]
     },
@@ -26585,6 +29755,54 @@
       ]
     },
     {
+      "name": "recipients-field-chips",
+      "type": "registry:lib",
+      "title": "Recipients Field Chips",
+      "description": "The addresses on a line of the Recipients Field, with their marks and keys.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/recipients-field-chips.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "recipients-field-line",
+      "type": "registry:lib",
+      "title": "Recipients Field Line",
+      "description": "One line of the Recipients Field: its box, its suggestions and the menu of a chip.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/recipients-field-line.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "recipients-field-suggestions",
+      "type": "registry:lib",
+      "title": "Recipients Field Suggestions",
+      "description": "The list of people and groups that a line of the Recipients Field suggests.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/recipients-field-suggestions.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "recipients-field-text",
+      "type": "registry:lib",
+      "title": "Recipients Field Text",
+      "description": "The words of the Recipients Field, and how typed and pasted addresses are read.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/recipients-field-text.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "record-steps",
       "type": "registry:lib",
       "title": "Record Steps",
@@ -26592,6 +29810,30 @@
       "files": [
         {
           "path": "packages/ui/src/lib/record-steps.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "record-viewers-people",
+      "type": "registry:lib",
+      "title": "Record Viewers People",
+      "description": "Each viewer of a record once, in the order they came, and who begins to write.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/record-viewers-people.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "recovery-phrase-field-words",
+      "type": "registry:lib",
+      "title": "Recovery Phrase Words",
+      "description": "Reads the words of a pasted text and finds those to offer.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/recovery-phrase-field-words.tsx",
           "type": "registry:lib"
         }
       ]
@@ -26628,6 +29870,30 @@
       "files": [
         {
           "path": "packages/ui/src/lib/recurrence-split.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "refusal-of",
+      "type": "registry:lib",
+      "title": "Refusal Of",
+      "description": "Makes an error of an answer that refuses, with the words that are meant for people.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/refusal-of.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "refusal-text",
+      "type": "registry:lib",
+      "title": "Refusal Text",
+      "description": "What a piece says when the app refuses: the app's words, else its own.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/refusal-text.ts",
           "type": "registry:lib"
         }
       ]
@@ -26760,6 +30026,126 @@
       "files": [
         {
           "path": "packages/ui/src/lib/retry.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "rich-text-commands",
+      "type": "registry:lib",
+      "title": "Rich Text Commands",
+      "description": "What the commands and keys of the rich text editor do to its text: blocks, links, code, lists and plain text from a clipboard.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/rich-text-commands.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "rich-text-format",
+      "type": "registry:lib",
+      "title": "Rich Text Format",
+      "description": "What a rich text may hold: writes it as HTML or JSON, and keeps it to what is allowed.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/rich-text-format.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "rich-text-letters",
+      "type": "registry:lib",
+      "title": "Rich Text Letters",
+      "description": "The letters of a text in HTML or in Lexical's JSON, without a browser: what the rich text editor shows before its scripts have run.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/rich-text-letters.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "rich-text-paste",
+      "type": "registry:lib",
+      "title": "Rich Text Paste",
+      "description": "Puts what a clipboard or a drop brings into the text of the rich text editor.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/rich-text-paste.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "rich-text-place",
+      "type": "registry:lib",
+      "title": "Rich Text Place",
+      "description": "Keeps the caret and pictures on their way where they are when the text of the rich text editor changes from outside.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/rich-text-place.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "rich-text-read",
+      "type": "registry:lib",
+      "title": "Rich Text Read",
+      "description": "Reads HTML from a value or a clipboard for the rich text editor, and takes only what it knows.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/rich-text-read.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "rich-text-undo",
+      "type": "registry:lib",
+      "title": "Rich Text Undo",
+      "description": "The steps that the rich text editor takes back and forward again.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/rich-text-undo.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "right-source",
+      "type": "registry:lib",
+      "title": "Right Source",
+      "description": "Where a right comes from, and what each role has of each, for the pieces on rights.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/right-source.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "rights-table-row",
+      "type": "registry:lib",
+      "title": "Rights Table Row",
+      "description": "One right of a Rights Table, drawn again only when what it shows has changed.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/rights-table-row.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "rights-table-rules",
+      "type": "registry:lib",
+      "title": "Rights Table Rules",
+      "description": "The words of Rights Table, what a choice switches on, and what has changed.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/rights-table-rules.ts",
           "type": "registry:lib"
         }
       ]
@@ -26969,6 +30355,18 @@
       ]
     },
     {
+      "name": "save-clash-fields",
+      "type": "registry:lib",
+      "title": "Save Clash Fields",
+      "description": "Joins what two people saved of one record, and the words of a Save Clash.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/save-clash-fields.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "schema-form-fields",
       "type": "registry:lib",
       "title": "Schema Form Fields",
@@ -26976,6 +30374,30 @@
       "files": [
         {
           "path": "packages/ui/src/lib/schema-form-fields.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "scope-picker-rules",
+      "type": "registry:lib",
+      "title": "Scope Picker Rules",
+      "description": "Whether a unit is in a scope of Scope Picker, for the page and the server.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/scope-picker-rules.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "scope-picker-words",
+      "type": "registry:lib",
+      "title": "Scope Picker Words",
+      "description": "The English words of Scope Picker.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/scope-picker-words.ts",
           "type": "registry:lib"
         }
       ]
@@ -27101,6 +30523,30 @@
       ]
     },
     {
+      "name": "selection-sums-work",
+      "type": "registry:hook",
+      "title": "Selection Sums Work",
+      "description": "Works out the figures of Selection Sums, for many values piece by piece.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/selection-sums-work.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "send-with-progress",
+      "type": "registry:lib",
+      "title": "Send With Progress",
+      "description": "Sends a body and tells how much of it has gone, which fetch can't.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/send-with-progress.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "sequence-diagram-lines",
       "type": "registry:component",
       "title": "Sequence Diagram Lines",
@@ -27120,6 +30566,30 @@
       "files": [
         {
           "path": "packages/ui/src/lib/sequence-diagram-rows.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "series-picker-colors",
+      "type": "registry:lib",
+      "title": "Series Picker Colours",
+      "description": "The colour that each chosen series keeps while others come and go.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/series-picker-colors.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "series-picker-parts",
+      "type": "registry:lib",
+      "title": "Series Picker Parts",
+      "description": "The options of Series Picker, its chosen lines, and the row under its list.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/series-picker-parts.tsx",
           "type": "registry:lib"
         }
       ]
@@ -27432,6 +30902,54 @@
       "files": [
         {
           "path": "packages/ui/src/lib/spring.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "stage-path-menu",
+      "type": "registry:lib",
+      "title": "Stage Path Menu",
+      "description": "All stages of a Stage Path in a menu, for where there is little room.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/stage-path-menu.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "stage-path-question",
+      "type": "registry:lib",
+      "title": "Stage Path Question",
+      "description": "What a Stage Path asks before it moves or ends.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/stage-path-question.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "stage-path-status",
+      "type": "registry:lib",
+      "title": "Stage Path Status",
+      "description": "How a Stage Path ended, and how long it has been in its stage.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/stage-path-status.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "stamp-text",
+      "type": "registry:lib",
+      "title": "Stamp Text",
+      "description": "Reads a moment without falling over, and writes its day with the year if needed.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/stamp-text.ts",
           "type": "registry:lib"
         }
       ]
@@ -27869,6 +31387,18 @@
       ]
     },
     {
+      "name": "time-with-day",
+      "type": "registry:lib",
+      "title": "Time with Day",
+      "description": "A time of day, with its day where the hour alone could be another day's.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/time-with-day.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "time-zone",
       "type": "registry:lib",
       "title": "Time Zone",
@@ -28157,6 +31687,42 @@
       ]
     },
     {
+      "name": "use-grid-fill",
+      "type": "registry:hook",
+      "title": "Use Grid Fill",
+      "description": "Fills cells of a Data Grid from those beside them, with keys or by dragging.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-grid-fill.tsx",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-grid-history",
+      "type": "registry:hook",
+      "title": "Use Grid History",
+      "description": "Undo and redo for a Data Grid, one step for each deed.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-grid-history.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-grid-rows",
+      "type": "registry:hook",
+      "title": "Use Grid Rows",
+      "description": "Rows to add, copy and delete in a Data Grid.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-grid-rows.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-heatmap-place",
       "type": "registry:hook",
       "title": "Use Heatmap Place",
@@ -28165,6 +31731,18 @@
         {
           "path": "packages/ui/src/hooks/use-heatmap-place.ts",
           "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-left-text",
+      "type": "registry:lib",
+      "title": "Use Left Text",
+      "description": "Takes the text that is left in the box of a field with chips or tags, at the right moment.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/use-left-text.ts",
+          "type": "registry:lib"
         }
       ]
     },
@@ -28332,6 +31910,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-demo-chat.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-early-text",
+      "type": "registry:hook",
+      "title": "useEarlyText",
+      "description": "Takes over what was typed into a field before React woke the page of a server.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-early-text.ts",
           "type": "registry:hook"
         }
       ]
@@ -28657,6 +32247,18 @@
         {
           "path": "packages/ui/src/hooks/use-window-order.ts",
           "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "usual-range-math",
+      "type": "registry:lib",
+      "title": "Usual Range Math",
+      "description": "Each day of a year beside the same day of the years before it.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/usual-range-math.ts",
+          "type": "registry:lib"
         }
       ]
     },

@@ -18,7 +18,7 @@ import {
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import type { MemberActions } from "./settings-members";
 import type { Invitation, JoinRequest, labels as ourLabels } from "./settings-members-data";
-import { Picture, usePeople } from "./settings-members-person";
+import { Email, Picture, usePeople } from "./settings-members-person";
 import { manages, rolesFor } from "./settings-members-rules";
 
 const breaks = "wrap-anywhere h-auto min-h-8 max-w-full whitespace-normal";
@@ -110,7 +110,9 @@ export function InvitedRow({ invitation, actions, onSent, onWithdrawn }: Invited
     <>
       <div className={line}>
         <div className="flex min-w-0 max-w-full flex-col gap-0.5 @md/rows:flex-1">
-          <p className="font-medium">{email}</p>
+          <p className="font-medium">
+            <Email>{email}</Email>
+          </p>
           <p className="text-muted-foreground">
             {roles.find((role) => role.id === invitation.role)?.name} · {labels.by(invitedBy)}
           </p>
@@ -214,7 +216,9 @@ export function RequestRow({ request, firstRole, answer, onAnswered }: RequestRo
         <Picture {...request} />
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <p className="font-medium">{name}</p>
-          <p className="text-muted-foreground">{email}</p>
+          <p className="text-muted-foreground">
+            <Email>{email}</Email>
+          </p>
           <p className="text-muted-foreground" suppressHydrationWarning>
             {labels.asked(formatRelativeTime(askedAt, { now, locale, timeZone }))}
           </p>

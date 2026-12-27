@@ -1,9 +1,9 @@
 "use client";
 
-import { cn } from "cn";
 import { Button } from "glowyx-ui";
 import { Check } from "lucide-react";
 import { type ComponentPropsWithoutRef, useState } from "react";
+import { wear as look } from "../looks";
 import { loadTheme, showTheme, useVisitTheme } from "../theme/apply";
 import { WAY_BACK } from "../your-theme";
 
@@ -30,7 +30,7 @@ export async function wear(
 }
 
 export interface UseThemeProps
-  extends Omit<ComponentPropsWithoutRef<typeof Button>, "onClick" | "children"> {
+  extends Omit<ComponentPropsWithoutRef<typeof Button>, "className" | "onClick" | "children"> {
   /** A colour theme's: "theme" is our own. */
   id: string;
   title: string;
@@ -39,7 +39,7 @@ export interface UseThemeProps
 }
 
 /** Dresses the whole site in a theme, and pressed again takes it off. */
-export function UseTheme({ id, title, onSay, className, ...props }: UseThemeProps) {
+export function UseTheme({ id, title, onSay, ...props }: UseThemeProps) {
   const worn = useVisitTheme();
   const ours = id === "theme";
   const on = ours ? worn === null : worn?.id === id;
@@ -56,12 +56,12 @@ export function UseTheme({ id, title, onSay, className, ...props }: UseThemeProp
   return (
     <>
       <Button
+        {...look("look-use-theme")}
         data-needs-script=""
         aria-pressed={on}
         aria-label={`Use on this site: ${title}`}
         {...props}
         onClick={press}
-        className={cn("gap-1.5", className)}
       >
         {on ? <Check aria-hidden="true" /> : null}
         Use on this site

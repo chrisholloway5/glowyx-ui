@@ -104,6 +104,12 @@ describe("Getting started", () => {
     expect(section?.textContent).toContain("src/app/glowyx-ui.css in both scripts");
   });
 
+  it("writes no weight of the theme's stylesheet by hand, which the next release would outdate", () => {
+    const section = guide.page.getElementById("only-what-you-use")?.closest("section");
+    expect(section?.textContent).toContain("nearly as much CSS as the prebuilt stylesheet has");
+    expect(section?.textContent).not.toContain("150 kB");
+  });
+
   it("says what the prebuilt stylesheet weighs, and nothing before there is one", () => {
     const folder = mkdtempSync(join(tmpdir(), "glowyx-size-"));
     const file = join(folder, "styles.css");
