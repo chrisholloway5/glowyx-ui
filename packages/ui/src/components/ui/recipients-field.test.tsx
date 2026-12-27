@@ -823,6 +823,22 @@ describe("RecipientsField", () => {
     expect(chips()).toEqual(["ana@x.de"]);
   });
 
+  it("folds a long line only once a press has ended", () => {
+    render(
+      <>
+        <RecipientsField defaultValue={{ to: many(30) }} />
+        <button type="button">Save</button>
+      </>,
+    );
+    const save = screen.getByRole("button", { name: "Save" });
+    act(() => box().focus());
+    fireEvent.mouseDown(save);
+    act(() => save.focus());
+    expect(chips()).toHaveLength(30);
+    fireEvent.click(save);
+    expect(chips()).toHaveLength(20);
+  });
+
   it("takes what was typed on leaving after a chip was dragged, which ends without a click", async () => {
     render(<RecipientsField defaultValue={{ to: [ana] }} defaultShowCc />);
     const dataTransfer = { setData: () => {}, getData: () => "" };

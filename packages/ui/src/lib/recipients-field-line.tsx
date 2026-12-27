@@ -133,7 +133,8 @@ export const RecipientsLineField = forwardRef<RecipientsLineHandle, RecipientsLi
       setOpen(false);
       write(onAdd(line, from, pasted));
     };
-    const rest = useRecipientsRest(input, () => {
+    const rest = useRecipientsRest(input, (isLeft) => {
+      if (isLeft) setFocused(false);
       if (text.trim()) add(text, false);
     });
 
@@ -226,10 +227,7 @@ export const RecipientsLineField = forwardRef<RecipientsLineHandle, RecipientsLi
             // The button that unfolds would go from under the focus.
             if ((event.target as Element) !== more.current) setFocused(true);
           }}
-          onBlur={(event) => {
-            rest.onBlur(event);
-            if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
-          }}
+          onBlur={rest.onBlur}
           onDragOver={(event) => {
             if (canDrop(event.currentTarget)) event.preventDefault();
           }}

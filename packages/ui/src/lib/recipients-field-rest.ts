@@ -10,17 +10,18 @@ export interface RecipientsRest {
 /**
  * When the text that is left in a box is taken: once the focus leaves what `onFocus` and `onBlur` are
  * on, and before the form is sent. Not while another window is in front, whose reader comes back, and
- * not before a press ends: a chip more could move Save away from under the mouse.
+ * not before a press ends: a chip more, or a line that folds, would move Save away from under the
+ * mouse. `isLeft` tells whether the focus has gone.
  */
 export function useRecipientsRest(
   input: RefObject<HTMLInputElement | null>,
-  take: () => void,
+  take: (isLeft: boolean) => void,
 ): RecipientsRest {
   const isPressing = useRef(false);
-  const isLeft = useRef(false);
-  const takeNow = useStableCallback(() => flushSync(take));
+  const isLeaving = useRef(false);
+  const takeNow = useStableCallback((isLeft: boolean) => flushSync(() => take(isLeft)));
   const beforeSubmit = useStableCallback((event: Event) => {
-    if (event.target === input.current?.form) takeNow();
+    if (event.target === input.current?.form) takeNow(false);
   });
 
   useEffect(() => {
@@ -32,8 +33,8 @@ export function useRecipientsRest(
     // Before the click does anything: what it presses may read the recipients.
     const onClick = () => {
       isPressing.current = false;
-      if (isLeft.current) takeNow();
-      isLeft.current = false;
+      if (isLeaving.current) takeNow(true);
+      isLeaving.current = false;
     };
     // The click comes right after this, or never, if the mouse has moved on to something else.
     const onUp = () => {
@@ -58,14 +59,14 @@ export function useRecipientsRest(
 
   return {
     onFocus: () => {
-      isLeft.current = false;
+      isLeaving.current = false;
     },
     onBlur: ({ currentTarget, relatedTarget }: FocusEvent<HTMLElement>) => {
       const { activeElement } = currentTarget.getRootNode() as Document | ShadowRoot;
       if (currentTarget.contains(relatedTarget)) return;
-      if (relatedTarget === null && activeElement === input.current) return;
-      if (isPressing.current) isLeft.current = true;
-      else take();
+      if (relatedTarget === null && currentTarget.contains(activeElement)) return;
+      if (isPressing.current) isLeaving.current = true;
+      else take(true);
     },
   };
 }
