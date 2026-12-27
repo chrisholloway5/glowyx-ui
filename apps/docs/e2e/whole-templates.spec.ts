@@ -54,7 +54,8 @@ for (const item of templates) {
       inside(page)
         .locator("html")
         .evaluate((html) => html.clientWidth);
-    await expect(inside(page).locator("main h1")).toBeVisible();
+    // Magazine's front page has its h1 in the masthead, above main.
+    await expect(inside(page).locator("h1")).toBeVisible();
     await expect.poll(width).toBe(1280);
     for (const [name, wide] of [
       ["Tablet", 768],
@@ -74,7 +75,7 @@ for (const item of templates) {
           box(page).evaluate((frame: HTMLIFrameElement) => frame.contentWindow?.location.pathname),
         )
         .toBe(live);
-      await expect(inside(page).locator("main h1")).toBeVisible();
+      await expect(inside(page).locator("h1")).toBeVisible();
       // What opens in full is what one looks at.
       await expect(page.getByRole("link", { name: "Open the site" })).toHaveAttribute(
         "href",
