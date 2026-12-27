@@ -96,7 +96,14 @@ export function CloseAccount() {
       <ul className="list-disc space-y-1.5 ps-5">
         <li>You are signed out everywhere at once.</li>
         <li>Your name, your picture and your addresses are deleted within 30 days.</li>
-        <li>Who had which key, and when, stays with {me.place}.</li>
+        {me.people > 1 ? (
+          <li>Who had which key, and when, stays with {me.place}, but without your name.</li>
+        ) : (
+          <li>
+            You are alone in {me.place}, so it goes with you, with its keys and its plan. Nothing is
+            charged any more.
+          </li>
+        )}
       </ul>
     </AtTheDoor>
   );

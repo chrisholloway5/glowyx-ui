@@ -2,7 +2,7 @@
 
 import { buttonVariants, Callout } from "glowyx-ui";
 import { inside } from "@/content/site";
-import type { Key } from "@/lib/acts";
+import type { Key, Me } from "@/lib/acts";
 import { useFormats } from "@/lib/formats";
 import { Panels } from "./panels";
 import { useAnswer, useSession } from "./session";
@@ -20,6 +20,12 @@ function sinceWhen(moment: string, locale: string, timeZone: string): string {
   return `since ${form.format(at)}`;
 }
 
+/** A guest gets less from the server, and reads so. */
+const leadFor = ({ role, place }: Me) =>
+  role === "guest"
+    ? `The keys of ${place} that somebody has given you.`
+    : `What hangs in ${place}, and who has the rest.`;
+
 /**
  * The first page behind the door. Your own product begins here: put it in place of the board. It shows how a page asks
  * for what it needs, and that a guest gets less from the server than an owner.
@@ -35,7 +41,7 @@ export function KeyBoard() {
           {inside.keys.title}
         </h1>
         <p className="min-h-6 text-pretty text-muted-foreground">
-          {me ? `What hangs in ${me.place}, and who has the rest.` : "Who has which key."}
+          {me ? leadFor(me) : "Who has which key."}
         </p>
       </header>
       {marks.map(([href, text]) => (
