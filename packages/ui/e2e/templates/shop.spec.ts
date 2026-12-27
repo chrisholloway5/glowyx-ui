@@ -21,7 +21,12 @@ import {
   pretendWords,
   tillWords,
 } from "../../../../templates/shop/content/till-words.ts";
-import { answers, codeWords, money } from "../../../../templates/shop/content/words.ts";
+import {
+  answers,
+  codeWords,
+  countryWords,
+  money,
+} from "../../../../templates/shop/content/words.ts";
 import { arrivalOf } from "../../../../templates/shop/lib/arrival.ts";
 import { findIn } from "../../../../templates/shop/lib/find.ts";
 import { entries } from "../../../../templates/shop/lib/lists.ts";
@@ -383,6 +388,20 @@ test.describe("a wall", () => {
     await openTemplate(page, { id, show: `/shelves/${address.search}` });
     await expect(names(page)).toHaveCount(blue.length);
     await expect(page.getByRole("checkbox", { name: /^Blue/ }).first()).toBeChecked();
+  });
+
+  test("keeps a filter by price in the money of another country", async ({ page }) => {
+    await open(page, "/shelves/?price=20-80");
+    const all = await names(page).allTextContents();
+    expect(all.length).toBeGreaterThan(5);
+    const [select] = await page.getByLabel(countryWords.label).filter({ visible: true }).all();
+    await select?.selectOption("JP");
+    await expect(page).toHaveURL(/price=4100-16400/);
+    await expect(names(page)).toHaveText(all);
+    // Read again, it is meant in yen already.
+    await page.reload();
+    await expect(names(page)).toHaveText(all);
+    await expect(page).toHaveURL(/price=4100-16400/);
   });
 
   test("shows prices of the country, without cents where there are none", async ({ page }) => {
