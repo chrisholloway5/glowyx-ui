@@ -7962,6 +7962,14 @@
         {
           "path": "apps/docs/src/blocks/bento-local/bento-local-parts.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/bento-local/bento-local-pictures.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/bento-local/bento-local-plan.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -9436,11 +9444,23 @@
           "type": "registry:component"
         },
         {
+          "path": "apps/docs/src/blocks/events-page/events-page-calendar.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "apps/docs/src/blocks/events-page/events-page-data.tsx",
           "type": "registry:component"
         },
         {
           "path": "apps/docs/src/blocks/events-page/events-page-dates.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/events-page/events-page-days.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/events-page/events-page-featured.tsx",
           "type": "registry:component"
         },
         {
@@ -9453,6 +9473,10 @@
         },
         {
           "path": "apps/docs/src/blocks/events-page/events-page-next.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/events-page/events-page-sheet.tsx",
           "type": "registry:component"
         }
       ]

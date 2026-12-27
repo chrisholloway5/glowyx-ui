@@ -37,6 +37,46 @@ test("a phone has the two large buttons first and the plan last", { tag }, async
   await expect(way(page)).toHaveCount(1);
 });
 
+for (const dir of [undefined, "rtl"] as const) {
+  test(`cuts no name on the plan in two${dir ? ", from right to left either" : ""}`, {
+    tag,
+  }, async ({ page }) => {
+    await openPiece(page, show, dir && { dir });
+    // As wide as the font that many a Linux has: a fifth wider than ours.
+    await page.addStyleTag({
+      content: 'body, body * { font-family: Verdana, "DejaVu Sans", sans-serif !important }',
+    });
+    for (const width of [320, 345, 390, 430, 540, 640, 700, 768, 900, 1024, 1280, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      const seen = await page.evaluate(() => {
+        const names = [...document.querySelectorAll("svg text")];
+        const frame = names[0]?.closest(".overflow-hidden")?.getBoundingClientRect();
+        if (!frame) throw new Error("no plan");
+        return names.flatMap((name) => {
+          const box = name.getBoundingClientRect();
+          const isOut =
+            Number.parseFloat(getComputedStyle(name).fontSize) === 0 ||
+            box.right < frame.left ||
+            box.left > frame.right ||
+            box.bottom < frame.top ||
+            box.top > frame.bottom;
+          const isWhole =
+            box.left >= frame.left - 1 &&
+            box.right <= frame.right + 1 &&
+            box.top >= frame.top - 1 &&
+            box.bottom <= frame.bottom + 1;
+          return isOut ? [] : [`${name.textContent}${isWhole ? "" : ", cut"}`];
+        });
+      });
+      expect(
+        seen.filter((name) => name.endsWith(", cut")),
+        `${width}`,
+      ).toEqual([]);
+      expect(seen, `${width}`).toContain("Mill Lane");
+    }
+  });
+}
+
 test("a wide window has the four side by side, and one link for the way", { tag }, async ({
   page,
 }) => {
