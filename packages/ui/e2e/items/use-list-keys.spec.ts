@@ -62,3 +62,32 @@ test("Left and Right follow the eye from right to left", { tag }, async ({ page 
   await page.keyboard.press("ArrowRight");
   await expect(page.getByRole("checkbox", { name: "Choose a" })).toBeFocused();
 });
+
+test("keeps the focus when a menu or a dialog takes its row away", { tag }, async ({ page }) => {
+  await open(page);
+  const more = (id: string) => page.getByRole("button", { name: `More ${id}` });
+  await more("2").click();
+  await page.getByRole("menuitem", { name: "Remove", exact: true }).click();
+  await expect(more("2")).toHaveCount(0);
+  await expect(more("3")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await page.getByRole("menuitem", { name: "Remove…" }).click();
+  await page.getByRole("button", { name: "Yes, remove it" }).click();
+  await expect(more("3")).toHaveCount(0);
+  await expect(more("4")).toBeFocused();
+});
+
+test("what is still typed when a row goes is no letter for the next", { tag }, async ({ page }) => {
+  await open(page);
+  await page.getByRole("textbox", { name: "Note 1" }).click();
+  await page.keyboard.type("Two weeks");
+  // Without a press, which would take the focus out of the field.
+  await page.getByRole("button", { name: "Somebody else" }).dispatchEvent("click");
+  await expect(page.getByRole("textbox", { name: "Note 1" })).toHaveCount(0);
+  await page.keyboard.type("there");
+  await expect(page.getByRole("textbox", { name: "Note 2" })).toBeVisible();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("e");
+  await expect(page.getByRole("textbox", { name: "Note 3" })).toHaveCount(0);
+  await expect(page.getByRole("textbox", { name: "Note 2" })).toBeVisible();
+});

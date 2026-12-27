@@ -11,15 +11,18 @@ import {
 import { matchesHotkey } from "../lib/hotkey.js";
 import {
   arrange,
+  askChoice,
   enterCell,
   enterList,
   extendChoice,
-  focusRow,
-  type ListKeysHeld,
+  followChoice,
+  goToRow,
+  holdList,
   leaveList,
   listCellProps,
   listRowProps,
   nameOf,
+  newChoice,
   placeOf,
   settleList,
   toggleChoice,
@@ -64,6 +67,8 @@ export interface UseListKeysOptions<Id extends string = string> {
   onCurrentChange?: ((id: Id) => void) | undefined;
   /** Called by Enter on the current row. */
   onOpen?: ((id: Id) => void) | undefined;
+  /** Whether rows can be chosen. Default `"multiple"`. */
+  selectionMode?: "none" | "multiple" | undefined;
   /** The chosen rows, when you hold them. */
   selected?: readonly Id[] | undefined;
   /** The rows chosen to begin with. Default none. */
@@ -72,7 +77,7 @@ export interface UseListKeysOptions<Id extends string = string> {
   onSelectedChange?: ((ids: Id[]) => void) | undefined;
   /** What one letter does. */
   actions?: readonly UseListKeysAction<Id>[] | undefined;
-  /** Called when the promise of an action is refused. Default: written to the console. */
+  /** Called when the promise of an action is refused. Default: it is written to the console. */
   onActionError?: ((error: unknown, key: string, ids: Id[]) => void) | undefined;
   /**
    * Where the letters of `actions` are heard: while the focus is in the list, anywhere on the page, or
@@ -94,7 +99,7 @@ export interface UseListKeysListProps {
   ref: RefCallback<HTMLElement>;
   role: "grid";
   "aria-label": string;
-  "aria-multiselectable": true;
+  "aria-multiselectable": true | undefined;
   "data-list-keys": "";
   onKeyDownCapture: (event: KeyboardEvent<HTMLElement>) => void;
   onKeyUpCapture: (event: KeyboardEvent<HTMLElement>) => void;
@@ -107,7 +112,7 @@ export interface UseListKeysListProps {
 export interface UseListKeysRowProps {
   role: "row";
   tabIndex: 0 | -1 | undefined;
-  "aria-selected": boolean;
+  "aria-selected": boolean | undefined;
   "aria-busy": true | undefined;
   "data-list-row": string;
   "data-selected": "" | undefined;
@@ -131,6 +136,11 @@ export interface UseListKeysReturn<Id extends string = string> {
   current: Id | null;
   /** The chosen rows among those loaded, in their order. */
   selected: Id[];
+  /**
+   * Puts the focus on a row, such as the current one when somebody comes back to the list. It waits
+   * until the row is drawn. Default the current row.
+   */
+  focus: (id?: Id) => void;
 }
 
 /**
@@ -142,6 +152,7 @@ export function useListKeys<Id extends string = string>(
   options: UseListKeysOptions<Id>,
 ): UseListKeysReturn<Id> {
   const { ids, columns, label, actions = [], letters = "focus", onOpen, labels } = options;
+  const chooses = options.selectionMode !== "none";
   const [held_, setCurrent] = useControllableState<Id | null>({
     value: options.current,
     defaultValue: options.defaultCurrent ?? null,
@@ -161,51 +172,42 @@ export function useListKeys<Id extends string = string>(
 
   const current = held_ !== null && ids.includes(held_) ? held_ : (ids[0] ?? null);
   const column = columns?.includes(ownColumn) ? ownColumn : (columns?.[0] ?? "");
-  const picked = new Set(chosen);
+  const picked = new Set(chooses ? chosen : []);
   const selected = ids.filter((id) => picked.has(id));
   const running = new Set(busy);
 
   const root = useRef<HTMLElement | null>(null);
-  const held = useRef<ListKeysHeld<Id>>({
-    ids,
-    isInside: false,
-    wanted: null,
-    wantedColumn: null,
-    anchor: null,
-    running: new Set(),
-  });
+  // Not a state to draw by: what is changed in it shows only in what the keys do next.
+  const [held] = useState(() => holdList(ids, chosen));
 
   /** The column to focus, or `null` in a list of whole rows. */
-  const across = (name: string) => (columns ? name : null);
-  const settle = useStableCallback(() => {
-    if (root.current) arrange(root.current, current, across(column));
+  const across = columns ? column : null;
+  const settle = useStableCallback((isDrawn: boolean) => {
+    if (isDrawn) followChoice(held, chosen);
+    const { emptyFocus } = options;
+    const draw = { ids, current: held_, column: across, setCurrent, emptyFocus };
+    settleList(held, root.current, draw, isDrawn);
   });
 
   const move = (id: Id, name = column) => {
     options.onReveal?.(id);
     setCurrent(id);
     setColumn(name);
-    held.current.wanted = null;
-    if (!focusRow(root.current, id, across(name))) {
-      held.current.wanted = id;
-      held.current.wantedColumn = across(name);
-    }
+    goToRow(held, root.current, id, columns ? name : null);
   };
 
   const choose = (next: readonly Id[]) => {
-    const same = next.length === chosen.length && next.every((id) => picked.has(id));
-    if (!same) setChosen(next);
+    if (chooses && askChoice(held, chosen, next)) setChosen(next);
   };
 
-  const extend = (from: Id, to: Id) => {
-    choose(extendChoice(held.current, ids, chosen, from, to));
-  };
+  const fail = useStableCallback((error: unknown, key: string, targets: Id[]) =>
+    (options.onActionError ?? console.error)(error, key, targets),
+  );
 
   const run = useStableCallback((event: globalThis.KeyboardEvent) => {
     const action = actions.find((each) => matchesHotkey(event, each.key));
-    if (!action || current === null || (event.repeat && !action.repeat)) return;
-    const targets = picked.has(current) ? selected : [current];
-    runOnce(action, targets, held.current.running, setBusy, options.onActionError);
+    if (!action || current === null || (event.repeat && !action.repeat) || held.isDeaf) return;
+    runOnce(action, picked.has(current) ? selected : [current], held.running, setBusy, fail);
   });
 
   useHotkey(letters && ids.length > 0 ? actions.map((action) => action.key) : null, run, {
@@ -213,40 +215,28 @@ export function useListKeys<Id extends string = string>(
     repeat: true,
   });
 
-  useIsomorphicLayoutEffect(() => {
-    settleList(held.current, root.current, {
-      ids,
-      current: held_,
-      column: across(column),
-      setCurrent,
-      emptyFocus: options.emptyFocus,
-      arrange: settle,
-    });
-  });
+  useIsomorphicLayoutEffect(() => settle(true));
 
-  // A row or a cell that draws by itself brings controls of its own.
+  // A row or a cell may draw by itself, and its controls come and go.
   const [list, setList] = useState<HTMLElement | null>(null);
   useIsomorphicLayoutEffect(() => {
     if (!list || typeof MutationObserver === "undefined") return;
-    const observer = new MutationObserver(() => {
-      settle();
-      observer.takeRecords();
-    });
-    observer.observe(list, { subtree: true, childList: true });
+    const observer = new MutationObserver(() => settle(false));
+    observer.observe(list, { subtree: true, childList: true, attributeFilter: ["disabled"] });
     return () => observer.disconnect();
   }, [list, settle]);
 
-  const stopOf = (target: EventTarget) => placeOf(root.current, target, Boolean(columns));
-
-  const toggle = (id: Id) => choose(toggleChoice(held.current, chosen, id));
+  const stopOf = (target: EventTarget) => placeOf(root.current, target, across !== null);
 
   // On the way down, or a checkbox in the row would take the Space for itself.
   const onKeyDownCapture = useStableCallback((event: KeyboardEvent<HTMLElement>) =>
-    holdShiftSpace(event, stopOf(event.target), toggle),
+    holdShiftSpace(event, chooses ? stopOf(event.target) : null, (id: Id) =>
+      choose(toggleChoice(held, chosen, id)),
+    ),
   );
   // A button is pressed when Space comes up, in Firefox whatever was said when it went down.
   const onKeyUpCapture = useStableCallback((event: KeyboardEvent<HTMLElement>) =>
-    holdShiftSpace(event, stopOf(event.target)),
+    holdShiftSpace(event, chooses ? stopOf(event.target) : null),
   );
 
   const onKeyDown = useStableCallback((event: KeyboardEvent<HTMLElement>) =>
@@ -255,29 +245,33 @@ export function useListKeys<Id extends string = string>(
       columns,
       column,
       move,
-      extend,
-      all: () => choose(ids),
-      clear() {
-        if (selected.length === 0) return false;
-        held.current.anchor = null;
-        choose([]);
+      extend: (from, to) => choose(extendChoice(held, ids, chosen, from, to)),
+      whole(next) {
+        if (!chooses || next.length + selected.length === 0) return false;
+        choose(newChoice(held, next));
         return true;
       },
-      enter: (row, cell) => root.current !== null && enterCell(root.current, row, cell),
-      open: onOpen,
+      enter: (row, cell) => enterCell(root.current, row, cell),
+      open: onOpen && ((id) => held.isDeaf || onOpen(id)),
     }),
   );
 
   const onFocus = useStableCallback((event: FocusEvent<HTMLElement>) => {
-    const place = enterList(held.current, root.current, event.target, Boolean(columns));
+    const place = enterList(held, root.current, event.target, across !== null);
     if (!place) return;
     setCurrent(place.id as Id);
     if (columns && place.cell) setColumn(nameOf(place.cell));
   });
 
-  const onBlur = useStableCallback((event: FocusEvent<HTMLElement>) =>
-    leaveList(held.current, root.current, event.target, event.relatedTarget),
-  );
+  const onBlur = useStableCallback((event: FocusEvent<HTMLElement>) => {
+    if (leaveList(held, root.current, event.target, event.relatedTarget)) {
+      arrange(root.current, current, across);
+    }
+  });
+
+  const focus = useStableCallback((id: Id | null = current) => {
+    if (id !== null) move(id);
+  });
 
   const [ref] = useState(() => (element: HTMLElement | null) => {
     root.current = element;
@@ -287,6 +281,7 @@ export function useListKeys<Id extends string = string>(
   const help = listKeysHelp(
     columns?.length ?? 0,
     onOpen !== undefined,
+    chooses,
     labels,
     letters ? actions : [],
   );
@@ -296,7 +291,7 @@ export function useListKeys<Id extends string = string>(
       ref,
       role: "grid",
       "aria-label": label,
-      "aria-multiselectable": true,
+      "aria-multiselectable": chooses || undefined,
       "data-list-keys": "",
       onKeyDownCapture,
       onKeyUpCapture,
@@ -305,10 +300,17 @@ export function useListKeys<Id extends string = string>(
       onBlur,
     },
     rowProps: (id) =>
-      listRowProps(id, id === current, across(column), picked.has(id), running.has(id)),
+      listRowProps(
+        id,
+        id === current,
+        across,
+        chooses ? picked.has(id) : undefined,
+        running.has(id),
+      ),
     cellProps: (id, name) => listCellProps(id === current && name === column, columns, name),
     help,
     current,
     selected,
+    focus,
   };
 }

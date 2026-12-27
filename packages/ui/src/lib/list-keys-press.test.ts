@@ -16,8 +16,10 @@ describe("readListKey", () => {
   });
 
   it("lists a key for the columns only where there are some", () => {
-    expect(listKeysHelp(0, false, {}).map((line) => line.label)).not.toContain("Along the row");
-    expect(listKeysHelp(2, false, { along: "Across" })).toContainEqual({
+    expect(listKeysHelp(0, false, true, {}).map((line) => line.label)).not.toContain(
+      "Along the row",
+    );
+    expect(listKeysHelp(2, false, true, { along: "Across" })).toContainEqual({
       keys: ["left", "right"],
       label: "Across",
     });

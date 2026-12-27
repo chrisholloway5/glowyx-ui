@@ -39,6 +39,11 @@ function takeOut(control: Element) {
   control.setAttribute("tabindex", "-1");
 }
 
+/** Only where it is another one: a browser looks at the element's styles again even for the same. */
+function setTabIndex(cell: Element, index: string) {
+  if (cell.getAttribute("tabindex") !== index) cell.setAttribute("tabindex", index);
+}
+
 /** The one control of a cell that leaves the arrow keys to the list: it takes the cell's focus. */
 function onlyControl(cell: Element): HTMLElement | undefined {
   const [first, second] = tabbableIn(cell);
@@ -61,6 +66,17 @@ const cellsOf = (row: Element) =>
 
 export const nameOf = (cell: Element): string => cell.getAttribute("data-list-cell") ?? "";
 
+/** The rows of this list that are drawn. */
+const rowsOf = (list: Element) =>
+  [...list.querySelectorAll<HTMLElement>(ROW)].filter((row) => rowOf(list, row) === row);
+
+/** What takes the focus for a row: itself, or its cell in `name`, or its first where it lacks that one. */
+function cellFor(row: HTMLElement, name: string | null): HTMLElement | undefined {
+  if (name === null) return row;
+  const cells = cellsOf(row);
+  return cells.find((cell) => nameOf(cell) === name) ?? cells[0];
+}
+
 const controlsOf = (list: Element, row: Element, cell: Element) =>
   [...cell.querySelectorAll(CONTROLS)].filter((control) => rowOf(list, control) === row);
 
@@ -77,7 +93,8 @@ export function placeOf(list: Element | null, target: EventTarget | null, hasCol
 }
 
 /** Lets the focus into a cell that holds a field or several controls. `false` if there is none. */
-export function enterCell(list: Element, row: Element, cell: Element): boolean {
+export function enterCell(list: Element | null, row: Element, cell: Element): boolean {
+  if (!list) return false;
   controlsOf(list, row, cell).forEach(putBack);
   const [first] = tabbableIn(cell);
   first?.focus();
@@ -91,11 +108,8 @@ export function focusRow(
   name: string | null,
   preventScroll = false,
 ): boolean {
-  const row = [...(list?.querySelectorAll<HTMLElement>(ROW) ?? [])].find(
-    (each) => idOf(each) === id && rowOf(list, each) === each,
-  );
-  if (!list || !row) return false;
-  const cell = name === null ? row : cellsOf(row).find((each) => nameOf(each) === name);
+  const row = list && rowsOf(list).find((each) => idOf(each) === id);
+  const cell = row && cellFor(row, name);
   if (!cell) return false;
   let control: HTMLElement | undefined;
   if (name !== null) {
@@ -110,17 +124,21 @@ export function focusRow(
 
 /**
  * Leaves one stop for Tab in the whole list: the current row, or its cell in `column`, or what is used
- * in it. `column` is `null` in a list without columns.
+ * in it. `column` is `null` in a list without columns. While the current row isn't drawn it is the first
+ * one that is, or Tab would pass the list by.
  */
-export function arrange(list: Element, current: string | null, column: string | null): void {
+export function arrange(list: Element | null, current: string | null, column: string | null): void {
+  if (!list) return;
   const focused = focusedIn(list);
-  for (const row of list.querySelectorAll<HTMLElement>(ROW)) {
-    if (rowOf(list, row) !== row) continue;
+  const rows = rowsOf(list);
+  const now = rows.find((row) => idOf(row) === current) ?? rows[0];
+  const stop = now && cellFor(now, column);
+  for (const row of rows) {
     for (const cell of column === null ? [row] : cellsOf(row)) {
       const controls = controlsOf(list, row, cell);
-      if (idOf(row) !== current || (column !== null && nameOf(cell) !== column)) {
+      if (cell !== stop) {
         controls.forEach(takeOut);
-        cell.tabIndex = -1;
+        setTabIndex(cell, "-1");
         continue;
       }
       // Back first: what was taken out isn't found.
@@ -128,7 +146,7 @@ export function arrange(list: Element, current: string | null, column: string | 
       const only = column === null ? undefined : onlyControl(cell);
       const isUsed = focused !== cell && cell.contains(focused);
       if (!only && !isUsed) controls.forEach(takeOut);
-      cell.tabIndex = only || isUsed ? -1 : 0;
+      setTabIndex(cell, only || isUsed ? "-1" : "0");
     }
   }
 }
@@ -158,20 +176,57 @@ export function focusInstead(target: HTMLElement): void {
 export interface ListKeysHeld<Id extends string = string> {
   /** The rows of the last draw, to find what follows one that has gone. */
   ids: readonly Id[];
-  /** Whether the focus is in the list. A row that goes with it says no goodbye. */
+  /**
+   * Whether the focus is in the list, or in something that was opened from a row, such as a menu. A row
+   * that goes with it says no goodbye.
+   */
   isInside: boolean;
+  /** Whether the focus is in a field, or in another control that needs the keys. */
+  isTyping: boolean;
+  /** A field has gone while somebody typed in it. What they still type isn't meant for the next row. */
+  isDeaf: boolean;
   /** A row that isn't drawn yet and gets the focus when it is. */
   wanted: Id | null;
   wantedColumn: string | null;
   /** Where Shift extends from, and what was chosen beside it. */
   anchor: { id: Id; base: readonly Id[] } | null;
+  /** The choice as it was last seen or asked for. */
+  chosen: readonly Id[];
   /** Actions that are running, by key and row. */
   running: Set<string>;
 }
 
+/** What a hook begins with. */
+export const holdList = <Id extends string>(
+  ids: readonly Id[],
+  chosen: readonly Id[],
+): ListKeysHeld<Id> => ({
+  ids,
+  isInside: false,
+  isTyping: false,
+  isDeaf: false,
+  wanted: null,
+  wantedColumn: null,
+  anchor: null,
+  chosen,
+  running: new Set(),
+});
+
+/** Brings the focus to a row, at once or as soon as it is drawn. */
+export function goToRow<Id extends string>(
+  held: ListKeysHeld<Id>,
+  list: HTMLElement | null,
+  id: Id,
+  name: string | null,
+): void {
+  held.isDeaf = false;
+  held.wanted = focusRow(list, id, name) ? null : id;
+  held.wantedColumn = name;
+}
+
 /**
- * After a draw: makes another row current when the current one has gone, leaves one Tab stop, and
- * brings back a focus that has dropped on the page.
+ * After a draw, or when a row has come or gone by itself: makes another row current when the current
+ * one has gone, leaves one Tab stop, and brings back a focus that has dropped on the page.
  */
 export function settleList<Id extends string>(
   held: ListKeysHeld<Id>,
@@ -181,10 +236,11 @@ export function settleList<Id extends string>(
     /** What was asked for, which may not be among the rows any more. */
     current: Id | null;
     column: string | null;
-    setCurrent: (id: Id | null) => void;
+    setCurrent: (id: Id) => void;
     emptyFocus: { readonly current: HTMLElement | null } | undefined;
-    arrange: () => void;
   },
+  /** Whether the hook has drawn, so that `current` is the newest. */
+  isDrawn: boolean,
 ): void {
   const { ids, current, column } = draw;
   const before = held.ids;
@@ -192,13 +248,19 @@ export function settleList<Id extends string>(
   const page = list?.ownerDocument ?? (typeof document === "undefined" ? null : document);
   // A row that was moved or taken away has dropped the focus on the page.
   const focused = list?.isConnected ? focusedIn(list) : page?.activeElement;
-  const isLost = !focused || focused === page?.body;
+  // From a button that is switched off a browser takes the focus too, but only a moment later.
+  const isLost =
+    !focused ||
+    focused === page?.body ||
+    (list?.contains(focused) === true && focused.matches(":disabled"));
 
   if (current !== null && !ids.includes(current) && before.includes(current)) {
     const next = successor(before, ids, current);
-    draw.setCurrent(next);
-    // The next draw brings the focus there.
-    if (next !== null) return;
+    // The next draw brings the focus there. Without any row it is kept, as they may come back.
+    if (next !== null) {
+      draw.setCurrent(next);
+      return;
+    }
   }
   if (ids.length === 0) {
     const target = draw.emptyFocus?.current;
@@ -208,11 +270,21 @@ export function settleList<Id extends string>(
     }
     return;
   }
-  draw.arrange();
+  if (!list) return;
   const stop = current !== null && ids.includes(current) ? current : (ids[0] as Id);
+  arrange(list, stop, column);
   if (held.wanted !== null) {
     if (focusRow(list, held.wanted, held.wantedColumn)) held.wanted = null;
-  } else if (held.isInside && isLost) focusRow(list, stop, column, true);
+    return;
+  }
+  if (!held.isInside) return;
+  const place = isDrawn && !isLost ? placeOf(list, focused, column !== null) : null;
+  // Its owner has made another row current. Somebody in a field stays there.
+  if (isLost || (place?.isStop && place.id !== stop)) {
+    const wasTyping = isLost && held.isTyping;
+    focusRow(list, stop, column, true);
+    held.isDeaf = wasTyping;
+  }
 }
 
 /** The focus has come to something. Says where, if that is in a row of this list. */
@@ -222,32 +294,39 @@ export function enterList(
   target: Element,
   hasColumns: boolean,
 ) {
+  held.isInside = true;
+  held.isTyping = target.matches(NEEDS_KEYS);
+  held.isDeaf = false;
   // What opens from a row, such as a menu, is React's child of it and stands elsewhere.
   if (!list?.contains(target)) return null;
-  held.isInside = true;
   const place = placeOf(list, target, hasColumns);
   if (place) held.wanted = null;
+  // A press beside the only control of a cell.
+  if (place?.cell === target) focusRow(list, place.id, hasColumns ? nameOf(target) : null, true);
   return place;
 }
 
+/** The focus goes from something in the list. `true` if it leaves the list. */
 export function leaveList(
   held: ListKeysHeld<string>,
   list: HTMLElement | null,
   target: Element,
   next: EventTarget | null,
-): void {
-  if (!list?.contains(target) || (next && list.contains(next as Node))) return;
+): boolean {
+  if (!list || (next && list.contains(next as Node))) return false;
   // A window that is left keeps its focus for later.
-  if (focusedIn(list) === target) return;
+  if (focusedIn(list) === target) return false;
   held.isInside = false;
   held.wanted = null;
+  return true;
 }
 
 export const listRowProps = <Id extends string>(
   id: Id,
   isCurrent: boolean,
   column: string | null,
-  isSelected: boolean,
+  /** `undefined` where nothing can be chosen. */
+  isSelected: boolean | undefined,
   isBusy: boolean,
 ) => ({
   role: "row" as const,
@@ -268,6 +347,44 @@ export const listCellProps = (
   tabIndex: columns ? ((isStop ? 0 : -1) as 0 | -1) : undefined,
   "data-list-cell": name,
 });
+
+/**
+ * Looks after each draw whether the choice was changed elsewhere, as by a checkbox in a row. Shift then
+ * extends from the row that was added, and doesn't bring back what was taken out.
+ */
+export function followChoice<Id extends string>(held: ListKeysHeld<Id>, chosen: readonly Id[]) {
+  if (held.chosen === chosen) return;
+  const [before, now] = [new Set(held.chosen), new Set(chosen)];
+  held.chosen = chosen;
+  const added = chosen.filter((id) => !before.has(id));
+  if (added.length === 0 && before.size === now.size) return;
+  const [id] = added;
+  if (id !== undefined) {
+    const base = chosen.filter((each) => each !== id);
+    held.anchor = added.length === 1 ? { id, base } : null;
+  } else if (held.anchor) {
+    const { id, base } = held.anchor;
+    held.anchor = now.has(id) ? { id, base: base.filter((each) => now.has(each)) } : null;
+  }
+}
+
+/** Notes the choice that is asked for. `false` if it is the one there is. */
+export function askChoice<Id extends string>(
+  held: ListKeysHeld<Id>,
+  chosen: readonly Id[],
+  next: readonly Id[],
+): boolean {
+  const has = new Set(chosen);
+  if (next.length === has.size && next.every((id) => has.has(id))) return false;
+  held.chosen = next;
+  return true;
+}
+
+/** All rows or none, so that Shift has no row to extend from. */
+export function newChoice<Id extends string>(held: ListKeysHeld<Id>, ids: readonly Id[]) {
+  held.anchor = null;
+  return ids;
+}
 
 /** The choice with the row in it, or without it. Shift extends from this row afterwards. */
 export function toggleChoice<Id extends string>(

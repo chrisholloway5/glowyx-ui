@@ -25,6 +25,8 @@ export interface ListKeysLabels {
   all: string;
   /** Default `"Clear the choice"`. */
   clear: string;
+  /** Default `"Into the cell"`. */
+  into: string;
 }
 
 export interface ListKeysHelp {
@@ -106,11 +108,13 @@ const words: Omit<ListKeysLabels, "ends"> = {
   extend: "Choose several rows",
   all: "Choose all rows",
   clear: "Clear the choice",
+  into: "Into the cell",
 };
 
 export function listKeysHelp(
   columns: number,
   opens: boolean,
+  chooses: boolean,
   labels: Partial<ListKeysLabels> | undefined,
   actions: readonly { key: string; label: string }[] = [],
 ): ListKeysHelp[] {
@@ -122,10 +126,15 @@ export function listKeysHelp(
     ...(columns ? [{ keys: ["mod+home", "mod+end"], label: say.firstLast }] : []),
     { keys: ["pageup", "pagedown"], label: say.page },
     ...(opens ? [{ keys: "enter", label: say.open }] : []),
-    { keys: "shift+space", label: say.choose },
-    { keys: ["shift+up", "shift+down"], label: say.extend },
-    { keys: "mod+a", label: say.all },
-    { keys: "escape", label: say.clear },
+    ...(columns ? [{ keys: "f2", label: say.into }] : []),
+    ...(chooses
+      ? [
+          { keys: "shift+space", label: say.choose },
+          { keys: ["shift+up", "shift+down"], label: say.extend },
+          { keys: "mod+a", label: say.all },
+          { keys: "escape", label: say.clear },
+        ]
+      : []),
     ...actions.map(({ key, label }) => ({ keys: key, label })),
   ];
 }
@@ -177,9 +186,8 @@ export interface ListKeysActs<Id extends string> {
   column: string;
   move: (id: Id, column: string) => void;
   extend: (from: Id, to: Id) => void;
-  all: () => void;
-  /** `false` if nothing was chosen, and the press goes on. */
-  clear: () => boolean;
+  /** Chooses these, all or none. `false` if that changes nothing, and the press goes on. */
+  whole: (ids: readonly Id[]) => boolean;
   /** `false` if the cell has nothing to go into. */
   enter: (row: HTMLElement, cell: HTMLElement) => boolean;
   open: ((id: Id) => void) | undefined;
@@ -219,12 +227,9 @@ export function pressList<Id extends string>(
     const found = ids[ask.at] as Id;
     if (ask.extend) acts.extend(id, found);
     acts.move(found, columns?.[ask.column] ?? acts.column);
-  } else if (ask.to === "all") {
-    done(event);
-    acts.all();
-  } else if (ask.to === "clear") {
-    if (acts.clear()) done(event);
-  } else if (ask.to === "enter") {
+  } else if (ask.to === "all" || ask.to === "clear") {
+    if (acts.whole(ask.to === "all" ? ids : [])) done(event);
+  } else if (ask.to === "enter" || (!acts.open && target === cell)) {
     if (cell && acts.enter(row, cell)) done(event);
   } else if (acts.open && !target.matches(PRESSED)) {
     done(event);
@@ -241,7 +246,7 @@ export function runOnce<Id extends string>(
   ids: readonly Id[],
   running: Set<string>,
   setBusy: (change: (before: readonly string[]) => readonly string[]) => void,
-  onError: ((error: unknown, key: string, ids: Id[]) => void) | undefined,
+  onError: (error: unknown, key: string, ids: Id[]) => void,
 ): void {
   const mark = (id: Id) => `${action.key}\n${id}`;
   const targets = ids.filter((id) => !running.has(mark(id)));
@@ -260,7 +265,6 @@ export function runOnce<Id extends string>(
   };
   result.then(finish, (error: unknown) => {
     finish();
-    if (onError) onError(error, action.key, targets);
-    else console.error(error);
+    onError(error, action.key, targets);
   });
 }

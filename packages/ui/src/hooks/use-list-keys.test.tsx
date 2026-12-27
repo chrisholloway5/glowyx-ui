@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { memo, type ReactNode, StrictMode, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { renderToString } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { type UseListKeysOptions, type UseListKeysRowProps, useListKeys } from "./use-list-keys.js";
@@ -15,10 +16,23 @@ beforeEach(() => {
 });
 
 const five = ["a", "b", "c", "d", "e"];
-type Options = Partial<UseListKeysOptions> & { start?: string[]; plain?: boolean };
+type Options = Partial<UseListKeysOptions> & {
+  start?: string[];
+  plain?: boolean;
+  /** Not drawn at all. */
+  hidden?: boolean;
+  /** Only these rows are drawn. */
+  drawn?: string[];
+  /** The row that has the first cell only. */
+  short?: string;
+  /** A row that draws by itself. */
+  extra?: ReactNode;
+};
 
-const Row = memo(function Row(props: UseListKeysRowProps & { plain?: boolean | undefined }) {
-  const { plain, ...row } = props;
+const Row = memo(function Row(
+  props: UseListKeysRowProps & { plain?: boolean | undefined; short?: boolean | undefined },
+) {
+  const { plain, short, ...row } = props;
   const id = row["data-list-row"];
   draws(id);
   const column = row["data-current"];
@@ -39,16 +53,18 @@ const Row = memo(function Row(props: UseListKeysRowProps & { plain?: boolean | u
       <td {...cell("pick")}>
         <input type="checkbox" aria-label={`Pick ${id}`} />
       </td>
-      <td {...cell("subject")}>Mail {id}</td>
-      <td {...cell("tools")}>
-        <input aria-label={`Note ${id}`} />
-        <button type="button">More {id}</button>
-      </td>
+      {!short && <td {...cell("subject")}>Mail {id}</td>}
+      {!short && (
+        <td {...cell("tools")}>
+          <input aria-label={`Note ${id}`} />
+          <button type="button">More {id}</button>
+        </td>
+      )}
     </tr>
   );
 });
 
-function Mail({ start = five, plain, ...options }: Options) {
+function Mail({ start = five, plain, hidden, drawn, short, extra, ...options }: Options) {
   const [ids, set] = useState(start);
   setIds = set;
   const heading = useRef<HTMLHeadingElement>(null);
@@ -68,16 +84,71 @@ function Mail({ start = five, plain, ...options }: Options) {
     <>
       <h2 ref={heading}>Inbox</h2>
       <button type="button">Outside</button>
-      {ids.length > 0 && (
+      {ids.length > 0 && !hidden && (
         <table {...keys.listProps}>
           <tbody>
-            {ids.map((id) => (
-              <Row key={id} plain={plain} {...keys.rowProps(id)} />
+            {(drawn ?? ids).map((id) => (
+              <Row key={id} plain={plain} short={id === short} {...keys.rowProps(id)} />
             ))}
+            {extra}
           </tbody>
         </table>
       )}
     </>
+  );
+}
+
+/** A link alone in one cell, and a field alone in the other. */
+function Small(options: Partial<UseListKeysOptions>) {
+  const ids = ["a", "b"];
+  keys = useListKeys({ ids, columns: ["link", "field"], label: "Small", onOpen: open, ...options });
+  return (
+    <table {...keys.listProps}>
+      <tbody>
+        {ids.map((id) => (
+          <tr key={id} {...keys.rowProps(id)}>
+            <td {...keys.cellProps(id, "link")}>
+              <a href="#mail">Read {id}</a>
+            </td>
+            <td {...keys.cellProps(id, "field")}>
+              <input aria-label={`Field ${id}`} />
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+let choose: (ids: string[]) => void;
+/** Its owner holds the choice. */
+function Chosen() {
+  const [selected, set] = useState<string[]>([]);
+  choose = set;
+  return <Mail selected={selected} onSelectedChange={set} />;
+}
+
+let show: (on: boolean) => void;
+/** A row that comes and goes by itself. */
+function Alone({ id, begin }: { id: string; begin: boolean }) {
+  const [on, set] = useState(begin);
+  show = set;
+  return on ? <Row {...keys.rowProps(id)} /> : null;
+}
+
+/** Each row has something that it has opened elsewhere on the page. */
+function Opened() {
+  const [ids, set] = useState(["a", "b", "c"]);
+  setIds = set;
+  keys = useListKeys({ ids, label: "Small" });
+  return (
+    <div {...keys.listProps}>
+      {ids.map((id) => (
+        <div key={id} {...keys.rowProps(id)}>
+          {createPortal(<button type="button">Remove {id}</button>, document.body)}
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -364,10 +435,264 @@ describe("useListKeys", () => {
     expect(draws.mock.calls.map(([id]) => id).sort()).toEqual(["m10", "m11"]);
   });
 
+  it("chooses from the row that a checkbox chose last, and keeps what checkboxes chose", () => {
+    draw(<Chosen />);
+    go("a");
+    press(" ", { shiftKey: true });
+    // By the checkbox of the row, which only the app hears of.
+    act(() => choose(["a", "d"]));
+    go("b");
+    press("ArrowDown", { shiftKey: true });
+    expect(chosen()).toBe("acd");
+    // One is taken back: it stays so.
+    act(() => choose(["c", "d"]));
+    press("ArrowDown", { shiftKey: true });
+    expect(chosen()).toBe("d");
+  });
+
+  it("keeps all chosen when Shift goes on after Ctrl+A", () => {
+    draw();
+    go("b");
+    press(" ", { shiftKey: true });
+    press("a", { ctrlKey: true });
+    press("ArrowDown", { shiftKey: true });
+    expect(chosen()).toBe("abcde");
+  });
+
+  it("finds the current row again when all rows go and come back", () => {
+    draw();
+    go("c");
+    act(() => setIds([]));
+    expect(keys.current).toBeNull();
+    act(() => setIds(five));
+    expect(keys.current).toBe("c");
+  });
+
+  it("follows the current row when its owner changes it, but leaves a field in use alone", () => {
+    const view = draw(<Mail current="b" />);
+    go("b");
+    view.rerender(<Mail current="d" />);
+    expect(place()).toBe("d subject");
+    expect(stops()).toBe(1);
+    const note = screen.getByRole("textbox", { name: "Note d" });
+    act(() => note.focus());
+    view.rerender(<Mail current="a" />);
+    expect(at()).toBe(note);
+  });
+
+  it("can be told to go to a row, also before the list is drawn", () => {
+    const view = draw(<Mail hidden />);
+    act(() => keys.focus("d"));
+    view.rerender(<Mail />);
+    expect(place()).toBe("d pick");
+    act(() => screen.getByRole("button", { name: "Outside" }).focus());
+    act(() => keys.focus());
+    expect(place()).toBe("d pick");
+  });
+
+  it("goes on through a row that lacks the column", () => {
+    draw(<Mail short="c" />);
+    go("b");
+    press("ArrowDown");
+    expect(place()).toBe("c pick");
+    expect(stops()).toBe(1);
+    press("ArrowDown");
+    expect(at().closest("tr")?.getAttribute("data-list-row")).toBe("d");
+  });
+
+  it("is still a Tab stop while the current row isn't drawn", () => {
+    draw(<Mail defaultCurrent="d" drawn={["a", "b"]} />);
+    expect(stops()).toBe(1);
+    const first = screen.getByRole("checkbox", { name: "Pick a" });
+    expect(first.getAttribute("tabindex")).not.toBe("-1");
+  });
+
+  it("goes to a row that is drawn later, and by itself", async () => {
+    draw(<Mail drawn={["a", "b"]} extra={<Alone id="c" begin={false} />} />);
+    go("b");
+    press("ArrowDown");
+    await act(async () => show(true));
+    expect(place()).toBe("c subject");
+  });
+
+  it("doesn't lose the focus with a row that takes itself away", async () => {
+    draw(<Mail drawn={["b", "c"]} extra={<Alone id="a" begin />} start={["b", "c", "a"]} />);
+    act(() => screen.getByRole("textbox", { name: "Note a" }).focus());
+    // Gone from the list, and still on the page for its last movement.
+    act(() => setIds(["b", "c"]));
+    expect(at()).toBe(screen.getByRole("textbox", { name: "Note a" }));
+    await act(async () => show(false));
+    expect(place()).toBe("c tools");
+  });
+
+  it("doesn't lose the focus with a button that is switched off", async () => {
+    draw();
+    go("b", "tools");
+    press("F2");
+    const button = screen.getByRole("button", { name: "More b" });
+    act(() => button.focus());
+    await act(async () => button.setAttribute("disabled", ""));
+    expect(place()).toBe("b tools");
+    expect(at()).not.toBe(button);
+  });
+
+  it("is one Tab stop again after somebody has been inside a cell", () => {
+    draw();
+    go("a", "tools");
+    press("F2");
+    act(() => screen.getByRole("button", { name: "Outside" }).focus());
+    expect(stops()).toBe(1);
+  });
+
+  it("hands the focus to the only control when the cell round it is pressed", () => {
+    draw();
+    const box = screen.getByRole("checkbox", { name: "Pick c" });
+    act(() => box.closest("td")?.focus());
+    expect(at()).toBe(box);
+  });
+
+  it("tells the handler of now when an action is refused", async () => {
+    let refuse: (reason: Error) => void = () => {};
+    const run = () =>
+      new Promise((_, reject) => {
+        refuse = reject;
+      });
+    const [then, now] = [vi.fn(), vi.fn()];
+    const actions = [{ key: "e", label: "Archive", run }];
+    const view = draw(<Mail actions={actions} onActionError={then} />);
+    go("b");
+    press("e");
+    view.rerender(<Mail actions={actions} onActionError={now} />);
+    await act(async () => refuse(new Error("no")));
+    expect(then).not.toHaveBeenCalled();
+    expect(now).toHaveBeenCalledTimes(1);
+  });
+
+  it("writes a refusal to the console when nobody asks for it", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const reason = new Error("no");
+    draw(<Mail actions={[{ key: "e", label: "Archive", run: () => Promise.reject(reason) }]} />);
+    go("b");
+    await act(async () => void press("e"));
+    expect(error).toHaveBeenCalledWith(reason, "e", ["b"]);
+    error.mockRestore();
+  });
+
+  it("chooses nothing with selectionMode none, and says nothing of it", () => {
+    const change = vi.fn();
+    draw(<Mail selectionMode="none" selected={["a"]} onSelectedChange={change} />);
+    go("b");
+    expect(press(" ", { shiftKey: true })).toBe(true);
+    expect(press("a", { ctrlKey: true })).toBe(true);
+    expect(press("Escape")).toBe(true);
+    press("ArrowDown", { shiftKey: true });
+    expect(place()).toBe("c subject");
+    expect(change).not.toHaveBeenCalled();
+    expect(keys.selected).toEqual([]);
+    expect(screen.getByRole("grid").getAttribute("aria-multiselectable")).toBeNull();
+    expect(document.querySelector("[aria-selected]")).toBeNull();
+    expect(
+      keys.help.map(({ label }) => label).filter((label) => /choose|choice/i.test(label)),
+    ).toEqual([]);
+  });
+
+  it("leaves a focus outside alone when all rows go", () => {
+    draw();
+    go("b");
+    const outside = screen.getByRole("button", { name: "Outside" });
+    act(() => outside.focus());
+    act(() => setIds([]));
+    expect(at()).toBe(outside);
+  });
+
+  it("doesn't take back a focus that somebody has let go", () => {
+    draw();
+    go("b");
+    act(() => at().blur());
+    act(() => setIds(["a", "c"]));
+    expect(at()).toBe(document.body);
+  });
+
+  it("chooses once while Shift+Space is held", () => {
+    draw();
+    go("b");
+    press(" ", { shiftKey: true });
+    press(" ", { shiftKey: true, repeat: true });
+    expect(chosen()).toBe("b");
+  });
+
+  it("leaves Enter and what else a control takes to it, and a field alone until F2", () => {
+    draw(<Small />);
+    act(() => screen.getByRole("link", { name: "Read a" }).focus());
+    expect(press("Enter")).toBe(true);
+    expect(open).not.toHaveBeenCalled();
+    at().addEventListener("keydown", (event) => event.preventDefault(), { once: true });
+    press("ArrowDown");
+    expect(at()).toBe(screen.getByRole("link", { name: "Read a" }));
+    press("ArrowRight");
+    expect(at().tagName).toBe("TD");
+    press(" ", { shiftKey: true });
+    expect(chosen()).toBe("a");
+    press("Enter");
+    expect(open).toHaveBeenLastCalledWith("a");
+    press("F2");
+    expect(at()).toBe(screen.getByRole("textbox", { name: "Field a" }));
+    // A capital letter needs Shift, and so may a space that follows it.
+    expect(press(" ", { shiftKey: true })).toBe(true);
+    expect(press("ArrowLeft")).toBe(true);
+    expect(chosen()).toBe("a");
+  });
+
+  it("goes into the cell by Enter where nothing is opened", () => {
+    draw(<Small onOpen={undefined} />);
+    act(() => screen.getByRole("link", { name: "Read a" }).focus());
+    press("ArrowRight");
+    expect(press("Enter")).toBe(false);
+    expect(at()).toBe(screen.getByRole("textbox", { name: "Field a" }));
+  });
+
+  it("does nothing with what is still typed when a row goes with its field", () => {
+    draw();
+    act(() => screen.getByRole("textbox", { name: "Note b" }).focus());
+    act(() => setIds(["a", "c", "d"]));
+    expect(place()).toBe("c tools");
+    press("e");
+    press("Enter");
+    expect(archive).not.toHaveBeenCalled();
+    expect(open).not.toHaveBeenCalled();
+    press("ArrowDown");
+    press("e");
+    expect(archive).toHaveBeenLastCalledWith(["d"]);
+  });
+
+  it("gets the focus back from a menu that goes with its row", () => {
+    draw(<Opened />);
+    act(() => document.querySelector<HTMLElement>('[data-list-row="b"]')?.focus());
+    act(() => screen.getByRole("button", { name: "Remove b" }).focus());
+    act(() => setIds(["a", "c"]));
+    expect(at().getAttribute("data-list-row")).toBe("c");
+  });
+
+  it("changes the page in two of a thousand rows for one step", () => {
+    render(<Mail start={Array.from({ length: 1000 }, (_, i) => `m${i}`)} />);
+    go("m10");
+    const observer = new MutationObserver(() => {});
+    observer.observe(screen.getByRole("grid"), { attributes: true, subtree: true });
+    act(() => {
+      fireEvent.keyDown(at(), { key: "ArrowDown" });
+    });
+    const rows = observer
+      .takeRecords()
+      .map(({ target }) => (target as Element).closest("tr")?.getAttribute("data-list-row"));
+    observer.disconnect();
+    expect([...new Set(rows)].sort()).toEqual(["m10", "m11"]);
+  });
+
   it("lists its keys for the help", () => {
     draw();
     expect(keys.help).toContainEqual({ keys: "e", label: "Archive" });
     expect(keys.help).toContainEqual({ keys: "enter", label: "Open" });
+    expect(keys.help).toContainEqual({ keys: "f2", label: "Into the cell" });
   });
 
   it("draws on a server with one stop", () => {
