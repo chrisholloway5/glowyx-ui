@@ -34,13 +34,20 @@ export const getOrder = (id: string, signal?: AbortSignal) =>
   );
 ```
 
-A `NotAllowed` is shown as "This isn't open to you". A `ServerError` is what the server itself refuses: its message is shown, and people read that nothing was changed. Let everything else through as it is, such as a lost connection. Nobody knows then whether a change arrived, and the panel says so and asks again.
+`addressOf` stands in `content/site.ts` and puts the path in front, if the panel stands below one. A `NotAllowed` is shown as "This isn't open to you". A `ServerError` is what the server itself refuses: its message is shown, and people read that nothing was changed. Let everything else through as it is, such as a lost connection. Nobody knows then whether a change arrived, and the panel says so and asks again.
 
 You can go function by function, since the others still answer from the sample. The bar at the side says "Sample data" until you take `SampleMenu` out of `components/shell.tsx`, so do that last.
 
-Who is signed in comes from the sample too. With `getMe` asking your server, this is all of `lib/use-me.ts`:
+Who is signed in comes from the sample too. With `getMe` asking your server, `lib/use-me.ts` becomes this. Leave `usePretending` in it until `SampleMenu` is gone:
 
 ```ts
+"use client";
+
+import { may, type Right } from "./rights";
+import { getMe } from "./server";
+import type { Person } from "./types";
+import { useAnswer } from "./use-answer";
+
 export function useMe(): Person & { may: (right: Right) => boolean } {
   const { data } = useAnswer("me", getMe);
   const me = data ?? { name: "", email: "", role: "reader" as const };
@@ -64,7 +71,7 @@ A list of orders is asked for with what is searched, filtered and sorted, and wi
 ### A field of your own
 
 1. Add it to `Order` in `lib/types.ts`. TypeScript then names the place in the sample that lacks it.
-2. A line in `orderColumns` in `lib/orders.ts` makes it a column, to sort, to filter and to take along in the file. The list writes its value as it is.
+2. A line in `orderColumns` in `lib/orders.ts` makes it a column, to sort, to filter and to take along in the file. The list writes its value as it is. A `filter` of the kind `"choice"` has its `options` there, as `state` has. Options that only the server knows, such as the names for `customer`, come from `loadOptions` in `components/orders.tsx`.
 3. To draw it otherwise, add a `case` to `cell` in `components/orders.tsx`. The page of one order is `components/order.tsx`, and what can be changed there is in `components/edit-order.tsx` and `saveOrder`.
 
 Products work the same way, with `lib/products.ts` and `components/products.tsx`.
