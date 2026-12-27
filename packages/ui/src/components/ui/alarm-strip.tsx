@@ -110,7 +110,7 @@ export interface AlarmStripOwnProps {
   locale?: Intl.LocalesArgument | undefined;
   /** The time zone of the times. Default: the visitor's. */
   timeZone?: string | undefined;
-  /** The time now. Default: the clock. */
+  /** The time on the server, for its HTML. After that the reader's clock counts. */
   now?: string | number | Date | undefined;
   /** Its words, for another language. */
   labels?: Partial<AlarmStripLabels> | undefined;
@@ -187,7 +187,7 @@ export const AlarmStrip = forwardRef<HTMLElement, AlarmStripProps>(function Alar
   const place = (id: string) => (held?.includes(id) ? held.indexOf(id) : ids.length);
   const ordered = holds ? [...natural].sort((a, b) => place(a.id) - place(b.id)) : natural;
   const top = ordered[0] ?? ended[0];
-  const waits = holds && gravest && gravest !== top ? gravest : null;
+  const waits = gravest && gravest !== top ? gravest : null;
   const hold = () => setHeld((last) => last ?? ids);
 
   const { announce, region } = useAnnounce({ delay: 100 });

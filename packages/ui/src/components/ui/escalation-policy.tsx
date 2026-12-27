@@ -122,7 +122,7 @@ export interface EscalationPolicyOwnProps {
   size?: "sm" | "md" | "lg" | undefined;
   /** The language of lists and numbers. Default: the visitor's. */
   locale?: Intl.LocalesArgument | undefined;
-  /** The time now. Default: the clock. */
+  /** The time on the server, for its HTML. After that the reader's clock counts. */
   now?: string | number | Date | undefined;
   /** Its words, for another language. */
   labels?: Partial<EscalationPolicyLabels> | undefined;

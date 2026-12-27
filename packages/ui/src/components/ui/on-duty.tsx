@@ -87,7 +87,7 @@ export interface OnDutyOwnProps {
   locale?: Intl.LocalesArgument | undefined;
   /** The zone of the duty. Another zone than the reader's is told as both. Default: the reader's. */
   timeZone?: string | undefined;
-  /** The time now. Default: the clock. */
+  /** The time on the server, for its HTML. After that the reader's clock counts. */
   now?: string | number | Date | undefined;
   /** Its words, for another language. */
   labels?: Partial<OnDutyLabels> | undefined;
