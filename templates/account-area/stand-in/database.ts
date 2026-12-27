@@ -100,6 +100,8 @@ export interface KeptBill {
   date: string;
   /** In pence. */
   lines: { text: string; amount: number }[];
+  /** As it was on that day. A bill that is out isn't written anew when somebody moves house. */
+  billTo: BillTo;
   status: "paid" | "failed" | "open" | "refunded";
   /** Of one that was refused first and is paid by now: how that was. */
   wasMissing?: Missing;

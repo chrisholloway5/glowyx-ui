@@ -72,6 +72,7 @@ function writeBill(place: Place, lines: KeptBill["lines"]): void {
     number: `SNK-${String(last + 1).padStart(4, "0")}`,
     date: dayOf(Date.now()),
     lines,
+    billTo: place.billTo,
     status: amount < 0 ? "refunded" : isPaid ? "paid" : "open",
   });
 }
@@ -314,11 +315,11 @@ export const billingService = served<BillingService>({
   bills: async (data, _, caller) => {
     const here = await present(data, caller);
     may(here, "bills", data);
-    const { billTo, bills } = here.place;
+    catchUp(data, here.place);
     return {
-      billTo,
-      bills: bills.map((bill) => ({
+      bills: here.place.bills.map((bill) => ({
         ...billOf(bill),
+        billTo: bill.billTo,
         lines: bill.lines.map(({ text, amount }) => ({ text, amount: amountOf(amount) })),
       })),
     };

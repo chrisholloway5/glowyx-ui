@@ -38,7 +38,7 @@ export function Bills({ data }: { data: Of }) {
 function Chosen(data: Of) {
   const number = useSearchParams().get("number");
   const bill = data.bills.find((each) => each.number === number);
-  if (bill) return <Sheet bill={bill} billTo={data.billTo} />;
+  if (bill) return <Sheet bill={bill} />;
   return (
     <>
       {number && (
@@ -97,8 +97,8 @@ function List({ bills }: Of) {
 
 const words = { failed: "overdue", open: "open", paid: "paid", refunded: "refunded" } as const;
 
-function Sheet({ bill, billTo }: { bill: One; billTo: Of["billTo"] }) {
-  const { number, date, lines, amount, currency, status } = bill;
+function Sheet({ bill }: { bill: One }) {
+  const { number, date, billTo, lines, amount, currency, status } = bill;
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">

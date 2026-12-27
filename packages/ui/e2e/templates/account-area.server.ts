@@ -62,6 +62,7 @@ interface LateBill {
 }
 interface Bill {
   number: string;
+  billTo: { company: string };
   status: string;
   amount: string;
 }
@@ -793,6 +794,24 @@ export function serverTests(): void {
       expect((await billsOf(odile))[0]).toMatchObject({ amount: "3.67", status: "open" });
     });
 
+    test("a bill that is out stays made out to whom it was, and the next one to the new name", async () => {
+      setClock(noon);
+      const odile = await as("owner+proven");
+      const before = await billsOf(odile);
+      const billTo = {
+        company: "Quillet & Sons",
+        address: "1 New Lane",
+        taxNumber: "",
+        email: `b@${at}`,
+      };
+      await odile.get("saveBillTo", billTo);
+      await odile.get("changePlan", { ...ten, seats: 12, dueNow: "3.67", key: "one" });
+      const [newest, ...others] = await billsOf(odile);
+      expect(newest?.billTo).toEqual(billTo);
+      expect(others).toEqual(before);
+      expect(others[0]?.billTo.company).toBe("Quillet Yard Ltd");
+    });
+
     const openBill = async (visitor: Visitor) => visitor.get<LateBill>("openBill");
     /** What the page sends when somebody presses "Pay". */
     const orderOf = async (visitor: Visitor) => {
@@ -887,6 +906,8 @@ export function serverTests(): void {
       expect((await odile.refused("changePlan", change)).message).toContain("under way");
       await odile.giveCard("1881");
       later(10_000);
+      // Also for whoever looks at the bills first.
+      expect((await billsOf(odile)).map(({ status }) => status)).not.toContain("failed");
       expect((await openBill(odile)).bill?.status).toBe("paid");
       expect(await billsOf(odile)).toHaveLength(before.length);
       // The sum with the missing payment in it isn't right any more.

@@ -26,12 +26,20 @@ const rows: readonly Row[] = [
   ["li", "Li Fenwright", "holder", null],
 ];
 
+const billTo = {
+  company: "Quillet Yard Ltd",
+  address: "9 Quillet Lane\nBristol BS2 0XX\nUnited Kingdom",
+  taxNumber: "",
+  email: `bills@${at}`,
+};
+
 const sampleBills = (now: number): KeptBill[] => {
   const today = dayOf(now - 12 * DAY);
   return Array.from({ length: 9 }, (_, at) => ({
     number: `SNK-${String(31 - at).padStart(4, "0")}`,
     date: monthsBefore(today, at),
     lines: [{ text: `Terrace for ${at > 5 ? 8 : 10} people`, amount: at > 5 ? 2400 : 3000 }],
+    billTo,
     status: at === 4 ? "refunded" : "paid",
   }));
 };
@@ -169,12 +177,7 @@ export async function sampleDatabase(): Promise<Database> {
           last4: "4242",
           expires: `${new Date(now).getUTCFullYear() + 2}-08`,
         },
-        billTo: {
-          company: "Quillet Yard Ltd",
-          address: "9 Quillet Lane\nBristol BS2 0XX\nUnited Kingdom",
-          taxNumber: "",
-          email: `bills@${at}`,
-        },
+        billTo,
         bills: sampleBills(now),
         payments: [],
         keys: [

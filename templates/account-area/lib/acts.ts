@@ -336,9 +336,9 @@ export interface LateBill {
 export interface BillingService {
   /** `bills` is `null` for somebody who may not see them. */
   billing(input: null): Answer<{ plan: string; bills: Bills | null }>;
+  /** `billTo` is whom each one was made out to on its day. One that is out never changes with `saveBillTo`. */
   bills(input: null): Answer<{
-    billTo: BillTo;
-    bills: (Bill & { lines: { text: string; amount: string }[] })[];
+    bills: (Bill & { billTo: BillTo; lines: { text: string; amount: string }[] })[];
   }>;
   quotePlan(input: PlanChoice): Answer<PlanQuote>;
   /**
