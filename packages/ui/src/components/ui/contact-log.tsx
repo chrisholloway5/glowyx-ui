@@ -347,11 +347,18 @@ export const ContactLog = forwardRef<HTMLFormElement, ContactLogProps>(function 
         send();
       }}
     >
-      <fieldset disabled={disabled} className="flex min-w-0 flex-col gap-3">
+      <fieldset
+        data-slot="contact-log-group"
+        disabled={disabled}
+        className="flex min-w-0 flex-col gap-3"
+      >
         <fieldset data-slot="contact-log-kinds" className="flex min-w-0 flex-wrap gap-2">
-          <legend className="mb-1 font-medium">{labels.kind}</legend>
+          <legend data-slot="contact-log-legend" className="mb-1 font-medium">
+            {labels.kind}
+          </legend>
           {kinds.map((one) => (
             <label
+              data-slot="contact-log-choice"
               key={one.id}
               className={cn(
                 "flex min-h-8 items-center gap-1.5 rounded-md border px-2.5 py-1",
@@ -359,6 +366,7 @@ export const ContactLog = forwardRef<HTMLFormElement, ContactLogProps>(function 
               )}
             >
               <input
+                data-slot="contact-log-radio"
                 ref={one.id === kind?.id ? firstKind : undefined}
                 type="radio"
                 name={`${id}-kind`}
@@ -368,11 +376,13 @@ export const ContactLog = forwardRef<HTMLFormElement, ContactLogProps>(function 
                 className={ring}
               />
               {one.icon && (
-                <span aria-hidden="true" className="[&>svg]:size-4">
+                <span data-slot="contact-log-text" aria-hidden="true" className="[&>svg]:size-4">
                   {one.icon}
                 </span>
               )}
-              <span className="min-w-0 wrap-anywhere">{one.label}</span>
+              <span data-slot="contact-log-text" className="min-w-0 wrap-anywhere">
+                {one.label}
+              </span>
             </label>
           ))}
         </fieldset>
@@ -396,7 +406,7 @@ export const ContactLog = forwardRef<HTMLFormElement, ContactLogProps>(function 
 
         {outcomes.length > 0 && (
           <div data-slot="contact-log-outcome" className="flex min-w-0 flex-col gap-1">
-            <span id={`${id}-outcome`} className="font-medium">
+            <span data-slot="contact-log-text" id={`${id}-outcome`} className="font-medium">
               {labels.outcome}
             </span>
             <ChoiceChips
@@ -427,7 +437,7 @@ export const ContactLog = forwardRef<HTMLFormElement, ContactLogProps>(function 
           />
         </Field>
 
-        <div className="flex flex-wrap gap-3">
+        <div data-slot="contact-log-line" className="flex flex-wrap gap-3">
           <Field className="min-w-0 flex-auto">
             <FieldLabel>{labels.when}</FieldLabel>
             <DateTextInput
@@ -468,7 +478,9 @@ export const ContactLog = forwardRef<HTMLFormElement, ContactLogProps>(function 
             data-slot="contact-log-next"
             className="flex min-w-0 flex-col gap-2 rounded-md border border-border p-3"
           >
-            <legend className="px-1 font-medium">{labels.nextWhat}</legend>
+            <legend data-slot="contact-log-legend" className="px-1 font-medium">
+              {labels.nextWhat}
+            </legend>
             <Field>
               <FieldLabel>{labels.nextWhat}</FieldLabel>
               <Input
@@ -570,11 +582,15 @@ export const ContactLog = forwardRef<HTMLFormElement, ContactLogProps>(function 
           </p>
         )}
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div data-slot="contact-log-line" className="flex flex-wrap items-center gap-3">
           <Button type="submit" size={size} loading={save.pending} aria-describedby={shortcutId}>
             {labels.save}
           </Button>
-          <span id={shortcutId} className="text-muted-foreground text-xs">
+          <span
+            data-slot="contact-log-text"
+            id={shortcutId}
+            className="text-muted-foreground text-xs"
+          >
             {labels.shortcut}
           </span>
         </div>

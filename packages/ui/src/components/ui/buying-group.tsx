@@ -301,14 +301,15 @@ export const BuyingGroup = forwardRef<HTMLElement, BuyingGroupProps>(function Bu
         data-stance={stance}
         className="flex min-w-0 flex-col gap-2 rounded-lg border border-border p-3"
       >
-        <div className="flex min-w-0 items-start gap-2">
+        <div data-slot="buying-group-line" className="flex min-w-0 items-start gap-2">
           <Avatar aria-hidden="true" className="size-8 shrink-0">
             {person.src ? <AvatarImage src={person.src} alt="" /> : null}
             <AvatarFallback>{initialsOf(person.name)}</AvatarFallback>
           </Avatar>
-          <div className="flex min-w-0 flex-auto flex-col">
+          <div data-slot="buying-group-line" className="flex min-w-0 flex-auto flex-col">
             {/* biome-ignore lint/a11y/noStaticElementInteractions: notes where the focus is */}
             <span
+              data-slot="buying-group-text"
               id={about}
               data-part="name"
               tabIndex={-1}
@@ -317,6 +318,7 @@ export const BuyingGroup = forwardRef<HTMLElement, BuyingGroupProps>(function Bu
             >
               {address ? (
                 <a
+                  data-slot="buying-group-link"
                   href={address}
                   className="underline underline-offset-4 hover:text-primary"
                   data-part="link"
@@ -329,7 +331,7 @@ export const BuyingGroup = forwardRef<HTMLElement, BuyingGroupProps>(function Bu
               )}
             </span>
             {person.title !== undefined && (
-              <span className="text-muted-foreground wrap-anywhere">
+              <span data-slot="buying-group-text" className="text-muted-foreground wrap-anywhere">
                 <bdi>{person.title}</bdi>
               </span>
             )}
@@ -361,7 +363,7 @@ export const BuyingGroup = forwardRef<HTMLElement, BuyingGroupProps>(function Bu
           </Badge>
         </div>
         {onChange && (
-          <div className="flex flex-wrap gap-2">
+          <div data-slot="buying-group-line" className="flex flex-wrap gap-2">
             <NativeSelect
               size="sm"
               aria-label={labels.stanceOf(person.name)}
@@ -416,8 +418,14 @@ export const BuyingGroup = forwardRef<HTMLElement, BuyingGroupProps>(function Bu
       data-slot="buying-group-missing"
       className="flex flex-wrap items-center gap-2 rounded-lg border-2 border-warning border-dashed p-3"
     >
-      <TriangleAlertIcon aria-hidden="true" className="size-4 shrink-0" />
-      <span className="min-w-0 flex-auto wrap-anywhere">{labels.nobody(part.label)}</span>
+      <TriangleAlertIcon
+        data-slot="buying-group-icon"
+        aria-hidden="true"
+        className="size-4 shrink-0"
+      />
+      <span data-slot="buying-group-text" className="min-w-0 flex-auto wrap-anywhere">
+        {labels.nobody(part.label)}
+      </span>
       {onAdd && (
         <Button size="sm" variant="outline" onClick={() => onAdd(part.id)}>
           <PlusIcon aria-hidden="true" />
@@ -438,25 +446,37 @@ export const BuyingGroup = forwardRef<HTMLElement, BuyingGroupProps>(function Bu
           {view === "list" ? (
             <>
               {missing.length > 0 && (
-                <div className="flex flex-col gap-2">
-                  <Heading className="font-medium">{labels.missing}</Heading>
+                <div data-slot="buying-group-line" className="flex flex-col gap-2">
+                  <Heading data-slot="buying-group-heading" className="font-medium">
+                    {labels.missing}
+                  </Heading>
                   {missing.map(missingNote)}
                 </div>
               )}
-              <ul className="flex flex-col gap-2">{inOrder.map(row)}</ul>
+              <ul data-slot="buying-group-list" className="flex flex-col gap-2">
+                {inOrder.map(row)}
+              </ul>
             </>
           ) : (
             groups
               .filter((group) => group.needed || group.people.length > 0)
               .map((group) => (
                 <div key={group.id} data-slot="buying-group-part" className="flex flex-col gap-2">
-                  <Heading id={`${id}-part-${group.id}`} className="font-medium wrap-anywhere">
+                  <Heading
+                    data-slot="buying-group-heading"
+                    id={`${id}-part-${group.id}`}
+                    className="font-medium wrap-anywhere"
+                  >
                     {group.label}
                   </Heading>
                   {group.people.length === 0 ? (
                     missingNote(group)
                   ) : (
-                    <ul aria-labelledby={`${id}-part-${group.id}`} className="flex flex-col gap-2">
+                    <ul
+                      data-slot="buying-group-list"
+                      aria-labelledby={`${id}-part-${group.id}`}
+                      className="flex flex-col gap-2"
+                    >
                       {group.people.map(row)}
                     </ul>
                   )}

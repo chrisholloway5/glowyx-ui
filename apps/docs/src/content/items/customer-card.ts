@@ -121,5 +121,5 @@ export default {
   ],
   variants: { axes: { size: ["sm", "md"], tone: ["warning", "info", "error"] } },
   accessibility:
-    "An article named by the customer. Each section is a heading with a button that folds it, and the heading says the number with the title, as in 3 open cases. The warning begins with the word for its tone. A section that fails, and one that is back, are said once. Where what had the focus goes, the focus moves to the section's heading or to the name.",
+    "An article named by the customer. Each section is a heading with a button that folds it, and the number stands before the title and is part of the heading, as in 3 Open cases. The warning begins with the word for its tone. A section that fails, and one that is back, are said once. Where what had the focus goes, the focus moves to the section's heading or to the name.",
 } as const satisfies Item;

@@ -450,7 +450,9 @@ function History({
       <ResponsivePopoverBody className="max-h-80 overflow-y-auto">
         {status === "idle" || status === "loading" ? (
           <div aria-busy="true">
-            <span className="sr-only">{labels.loading}</span>
+            <span data-slot="field-history-text" className="sr-only">
+              {labels.loading}
+            </span>
             <SkeletonText lines={3} size="sm" aria-hidden="true" />
           </div>
         ) : status === "failed" ? (
@@ -494,7 +496,11 @@ function History({
                           : entry.value}
                       </bdi>
                     </span>
-                    <span id={meta} className="text-muted-foreground wrap-anywhere">
+                    <span
+                      data-slot="field-history-text"
+                      id={meta}
+                      className="text-muted-foreground wrap-anywhere"
+                    >
                       {entry.by !== undefined && <bdi>{labels.by(entry.by)}</bdi>}
                       {entry.by !== undefined && date !== "" && " · "}
                       {date !== "" && (
@@ -507,7 +513,7 @@ function History({
                       )}
                     </span>
                     {entry.reason !== undefined && (
-                      <span className="max-w-full wrap-anywhere">
+                      <span data-slot="field-history-text" className="max-w-full wrap-anywhere">
                         <bdi>{entry.reason}</bdi>
                       </span>
                     )}
@@ -522,7 +528,11 @@ function History({
                         aria-describedby={meta}
                         onClick={() => onRestore(entry)}
                       >
-                        <RotateCcwIcon aria-hidden="true" className="rtl:-scale-x-100" />
+                        <RotateCcwIcon
+                          data-slot="field-history-icon"
+                          aria-hidden="true"
+                          className="rtl:-scale-x-100"
+                        />
                         {labels.bringBack}
                       </Button>
                     )}

@@ -422,10 +422,18 @@ function RecordList({
           )}
           {groups.map((group) => (
             <div key={group.name} data-slot="recent-records-group" className="flex flex-col gap-1">
-              <p id={`${id}-${group.name}`} className="font-medium text-muted-foreground text-xs">
+              <p
+                data-slot="recent-records-note"
+                id={`${id}-${group.name}`}
+                className="font-medium text-muted-foreground text-xs"
+              >
                 {group.title}
               </p>
-              <ul aria-labelledby={`${id}-${group.name}`} className="flex flex-col gap-0.5">
+              <ul
+                data-slot="recent-records-list"
+                aria-labelledby={`${id}-${group.name}`}
+                className="flex flex-col gap-0.5"
+              >
                 {group.rows.map((record) => {
                   const key = keyOf(record);
                   const kind = kinds?.[record.kind];
@@ -442,6 +450,7 @@ function RecordList({
                       className="flex min-w-0 items-start gap-1"
                     >
                       <a
+                        data-slot="recent-records-link"
                         href={safeUrl(record.href)?.href}
                         data-part="link"
                         onFocus={focus("link")}
@@ -457,18 +466,28 @@ function RecordList({
                         )}
                       >
                         {kind?.icon && (
-                          <span aria-hidden="true" className="mt-0.5 shrink-0 [&>svg]:size-4">
+                          <span
+                            data-slot="recent-records-text"
+                            aria-hidden="true"
+                            className="mt-0.5 shrink-0 [&>svg]:size-4"
+                          >
                             {kind.icon}
                           </span>
                         )}
-                        <span className="min-w-0 font-medium wrap-anywhere">
+                        <span
+                          data-slot="recent-records-text"
+                          className="min-w-0 font-medium wrap-anywhere"
+                        >
                           <bdi>{record.title}</bdi>
                         </span>
                       </a>
-                      <span id={about} className="sr-only">
+                      <span data-slot="recent-records-text" id={about} className="sr-only">
                         {[kind?.label, record.detail].filter(Boolean).join(", ")}
                       </span>
-                      <span className="flex shrink-0 flex-col items-end text-muted-foreground text-xs">
+                      <span
+                        data-slot="recent-records-text"
+                        className="flex shrink-0 flex-col items-end text-muted-foreground text-xs"
+                      >
                         <span aria-hidden="true">{kind?.label}</span>
                         <RelativeTime value={record.at} locale={locale} now={now} />
                       </span>
@@ -488,7 +507,10 @@ function RecordList({
                             )
                           }
                         >
-                          <PinIcon className={cn(record.pinned && "fill-current")} />
+                          <PinIcon
+                            data-slot="recent-records-icon"
+                            className={cn(record.pinned && "fill-current")}
+                          />
                         </IconButton>
                       )}
                       {remove && (

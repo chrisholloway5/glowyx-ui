@@ -158,7 +158,7 @@ describe("CustomerCard", () => {
   it("names a section's heading with its count, and folds it", async () => {
     const changed = vi.fn();
     render(<Card count={3} href="/cases" onOpenChange={changed} />);
-    const toggle = screen.getByRole("button", { name: "3 open cases" });
+    const toggle = screen.getByRole("button", { name: "3 Open cases" });
     expect(screen.getByRole("heading", { level: 3 })).toContainElement(toggle);
     expect(screen.getByRole("link", { name: "View all open cases" })).toHaveAttribute(
       "href",
@@ -191,7 +191,7 @@ describe("CustomerCard", () => {
         </CustomerCardSection>
       </CustomerCard>,
     );
-    expect(screen.getByRole("button", { name: "1.200 orders" })).toHaveTextContent("Orders1.200");
+    expect(screen.getByRole("button", { name: "1.200 Orders" })).toHaveTextContent("1.200 Orders");
   });
 
   it("shows loading, failed and empty parts, each by itself", () => {

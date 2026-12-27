@@ -41,8 +41,6 @@ export interface CustomerCardLabels {
   copied: string;
   /** Default "Not copied". */
   notCopied: string;
-  /** A section's heading with its number, for a screen reader: "3 open cases". */
-  counted: (title: string, written: string, count: number) => string;
   /** The link to all of a section. Default "View all". */
   viewAll: string;
   /** Its name for a screen reader. */
@@ -75,7 +73,6 @@ const english: CustomerCardLabels = {
   copy: (label) => `Copy ${inSentence(label)}`,
   copied: "Copied",
   notCopied: "Not copied",
-  counted: (title, written) => `${written} ${inSentence(title)}`,
   viewAll: "View all",
   viewAllOf: (title) => `View all ${inSentence(title)}`,
   loading: (title) => `Loading ${inSentence(title)}`,
@@ -179,7 +176,7 @@ export const CustomerCard = forwardRef<HTMLElement, CustomerCardProps>(function 
     "article",
     "customer-card",
     cn(
-      "@container flex min-w-0 flex-col gap-3 rounded-xl border border-border bg-card text-card-foreground text-sm",
+      "flex w-full min-w-0 flex-col gap-3 rounded-xl border border-border bg-card text-card-foreground text-sm",
       size === "sm" ? "p-3" : "p-4",
     ),
     {
@@ -199,9 +196,15 @@ export const CustomerCard = forwardRef<HTMLElement, CustomerCardProps>(function 
                       : statusClasses[tone as Status],
                   )}
                 >
-                  <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-                  <span className="min-w-0 wrap-anywhere">
-                    <span className="sr-only">{labels.notice(tone)} </span>
+                  <Icon
+                    data-slot="customer-card-icon"
+                    aria-hidden="true"
+                    className="mt-0.5 size-4 shrink-0"
+                  />
+                  <span data-slot="customer-card-text" className="min-w-0 wrap-anywhere">
+                    <span data-slot="customer-card-text" className="sr-only">
+                      {labels.notice(tone)}{" "}
+                    </span>
                     {notice}
                   </span>
                 </p>
@@ -211,7 +214,10 @@ export const CustomerCard = forwardRef<HTMLElement, CustomerCardProps>(function 
                   {src ? <AvatarImage src={src} alt="" /> : null}
                   <AvatarFallback>{initialsOf(name)}</AvatarFallback>
                 </Avatar>
-                <div className="flex min-w-0 flex-auto flex-col gap-0.5">
+                <div
+                  data-slot="customer-card-line"
+                  className="flex min-w-0 flex-auto flex-col gap-0.5"
+                >
                   <Heading
                     ref={heading}
                     id={headingId}
@@ -220,7 +226,7 @@ export const CustomerCard = forwardRef<HTMLElement, CustomerCardProps>(function 
                     className={cn("font-semibold text-base leading-snug wrap-anywhere", ring)}
                   >
                     {address ? (
-                      <a href={address} className={link}>
+                      <a data-slot="customer-card-link" href={address} className={link}>
                         <bdi>{name}</bdi>
                       </a>
                     ) : (
@@ -288,9 +294,11 @@ export const CustomerCardFacts = forwardRef<HTMLElement, CustomerCardFactsProps>
         ...props,
         children: items.map((item) => (
           <div key={item.label} data-slot="customer-card-fact" className="flex min-w-0 flex-col">
-            <dt className="text-muted-foreground text-xs">{item.label}</dt>
-            <dd className="flex items-start gap-1">
-              <span className="min-w-0 flex-auto wrap-anywhere">
+            <dt data-slot="customer-card-term" className="text-muted-foreground text-xs">
+              {item.label}
+            </dt>
+            <dd data-slot="customer-card-value" className="flex items-start gap-1">
+              <span data-slot="customer-card-text" className="min-w-0 flex-auto wrap-anywhere">
                 <bdi>{item.value}</bdi>
               </span>
               {item.copy !== undefined && (
@@ -404,14 +412,16 @@ export const CustomerCardSection = forwardRef<HTMLElement, CustomerCardSectionPr
         ...props,
         children: (
           <>
-            <div className="flex flex-wrap items-center justify-between gap-x-2">
-              <Heading className="min-w-0 flex-auto font-medium">
+            <div
+              data-slot="customer-card-line"
+              className="flex flex-wrap items-center justify-between gap-x-2"
+            >
+              <Heading data-slot="customer-card-heading" className="min-w-0 flex-auto font-medium">
                 <button
                   ref={toggle}
                   type="button"
                   aria-expanded={open}
                   aria-controls={bodyId}
-                  aria-label={shownCount ? labels.counted(title, written, count) : undefined}
                   data-slot="customer-card-toggle"
                   className={cn("flex min-h-6 w-full items-center gap-2 text-start", ring)}
                   onClick={() => {
@@ -420,19 +430,23 @@ export const CustomerCardSection = forwardRef<HTMLElement, CustomerCardSectionPr
                   }}
                 >
                   <ChevronDownIcon
+                    data-slot="customer-card-icon"
                     aria-hidden="true"
                     className={cn("size-4 shrink-0", !open && "-rotate-90 rtl:rotate-90")}
                   />
-                  <span className="min-w-0 wrap-anywhere">{title}</span>
                   {shownCount && (
                     <Badge variant="secondary" suppressHydrationWarning>
                       {written}
                     </Badge>
-                  )}
+                  )}{" "}
+                  <span data-slot="customer-card-title" className="min-w-0 wrap-anywhere">
+                    {title}
+                  </span>
                 </button>
               </Heading>
               {address && (
                 <a
+                  data-slot="customer-card-link"
                   href={address}
                   aria-label={labels.viewAllOf(title)}
                   className={cn("inline-flex min-h-6 items-center", link)}
@@ -450,13 +464,19 @@ export const CustomerCardSection = forwardRef<HTMLElement, CustomerCardSectionPr
             >
               {status === "loading" ? (
                 <>
-                  <span className="sr-only">{labels.loading(title)}</span>
+                  <span data-slot="customer-card-text" className="sr-only">
+                    {labels.loading(title)}
+                  </span>
                   <SkeletonText lines={2} size="sm" aria-hidden="true" />
                 </>
               ) : status === "error" ? (
                 <div data-slot="customer-card-failed" className="flex flex-col items-start gap-2">
                   <p>{labels.failed(title)}</p>
-                  {refused && <p className="text-muted-foreground">{refused}</p>}
+                  {refused && (
+                    <p data-slot="customer-card-note" className="text-muted-foreground">
+                      {refused}
+                    </p>
+                  )}
                   {onRetry && (
                     <Button
                       variant="outline"
