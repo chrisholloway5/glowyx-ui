@@ -22,6 +22,33 @@ test("each letter stands once, in every browser's own order", async ({ page }) =
   await expect(page.getByRole("heading", { level: 3 })).toHaveText(["#", "A", "D"]);
 });
 
+test("by team, the buttons that unfold cover no words", async ({ page }) => {
+  await openPiece(page, show);
+  await page.getByRole("radio", { name: "By team" }).click();
+  const chart = page.locator("[data-slot=org-chart]");
+  await expect(chart).toBeVisible();
+  const covered = await chart.evaluate((element) => {
+    const words = [...element.querySelectorAll("bdi")].flatMap((one) => {
+      const range = document.createRange();
+      range.selectNodeContents(one);
+      return [...range.getClientRects()].map((box) => ({ box, text: one.textContent }));
+    });
+    return [...element.querySelectorAll("button[aria-expanded]")].flatMap((button) => {
+      const own = button.getBoundingClientRect();
+      return words
+        .filter(
+          ({ box }) =>
+            box.top < own.bottom &&
+            own.top < box.bottom &&
+            box.left < own.right &&
+            own.left < box.right,
+        )
+        .map(({ text }) => text);
+    });
+  });
+  expect(covered).toEqual([]);
+});
+
 test("on a narrow screen with long words nothing goes sideways", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   const long = "Aktiengesellschaftsversammlungsprotokoll".repeat(2);

@@ -1,7 +1,7 @@
 "use client";
 
-import { OrgChart } from "glowyx-ui";
-import { type ReactNode, useMemo } from "react";
+import { OrgChart, OrgChartNode, safeUrl } from "glowyx-ui";
+import { type ReactElement, useMemo } from "react";
 import type { DirectoryGroup, DirectoryPerson, labels as ourLabels } from "./people-directory-data";
 
 export interface DirectoryChartProps {
@@ -10,8 +10,7 @@ export interface DirectoryChartProps {
   labels: typeof ourLabels;
   /** More people than this, and only the teams show at first. */
   large: number;
-  /** The name, a link if there is a page. */
-  children: (person: DirectoryPerson) => ReactNode;
+  renderLink?: ((link: { href: string }) => ReactElement) | undefined;
 }
 
 /** Whether somebody comes back to themselves on the way up. */
@@ -27,7 +26,7 @@ function isInCircle(person: DirectoryPerson, all: ReadonlyMap<string, DirectoryP
 }
 
 /** The teams, each with its people under those they report to. In a file of its own, since it weighs something. */
-export function DirectoryChart({ people, teams, labels, large, children }: DirectoryChartProps) {
+export function DirectoryChart({ people, teams, labels, large, renderLink }: DirectoryChartProps) {
   const nodes = useMemo(() => {
     const all = new Map(people.map((person) => [person.id, person]));
     // One that isn't among `teams` stands here by its id, or its people would be nowhere.
@@ -66,21 +65,23 @@ export function DirectoryChart({ people, teams, labels, large, children }: Direc
       layout="list"
       labels={{ team: labels.under, empty: labels.nobody }}
     >
-      {(node) =>
-        node.person ? (
-          <span className="flex min-w-0 flex-col text-start">
-            <span className="font-medium">{children(node.person)}</span>
-            <span className="text-muted-foreground text-xs">
-              <bdi>{node.person.role}</bdi>
-              {node.person.today && <> · {labels.today[node.person.today]}</>}
-            </span>
-          </span>
-        ) : (
-          <span className="font-semibold">
-            <bdi>{node.label}</bdi>
-          </span>
-        )
-      }
+      {({ person }) => {
+        if (!person) return <OrgChartNode media={null} />;
+        const to = safeUrl(person.href)?.href;
+        return (
+          <OrgChartNode
+            src={person.picture}
+            href={to}
+            linkRender={to ? renderLink?.({ href: to }) : undefined}
+            description={
+              <>
+                <bdi>{person.role}</bdi>
+                {person.today && <> · {labels.today[person.today]}</>}
+              </>
+            }
+          />
+        );
+      }}
     </OrgChart>
   );
 }

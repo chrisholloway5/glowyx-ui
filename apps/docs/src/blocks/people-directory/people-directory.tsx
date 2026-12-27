@@ -519,7 +519,7 @@ export const PeopleDirectory = forwardRef<HTMLElement, PeopleDirectoryProps>(
           </div>
           <PersonLinks
             show="text"
-            className={cn("text-sm", !isList && "mt-auto")}
+            className={cn("text-sm", isList ? "basis-56" : "mt-auto")}
             person={{ id: person.id, name: person.name }}
             links={[
               { kind: "email", href: person.email ?? "" },
@@ -666,9 +666,13 @@ export const PeopleDirectory = forwardRef<HTMLElement, PeopleDirectoryProps>(
             </EmptyState>
           )
         ) : isChart && Chart ? (
-          <Chart people={rows.map((row) => row.person)} teams={teams} labels={labels} large={PAGE}>
-            {nameView}
-          </Chart>
+          <Chart
+            people={rows.map((row) => row.person)}
+            teams={teams}
+            labels={labels}
+            large={PAGE}
+            renderLink={renderLink}
+          />
         ) : (
           <div className={cn("flex gap-4", look === "cards" ? "flex-wrap" : "flex-col")}>
             {groups.map((group) => (
