@@ -284,6 +284,7 @@ export const labels = {
   deletedText: "Somebody has deleted this machine, with its services and papers.",
   denied: "You can’t see this machine",
   deniedText: "It belongs to a building that you have no access to. Ask whoever looks after it.",
+  unsaved: "What you were writing wasn’t saved",
   chart: {
     chart: "Chart",
     table: "Table",

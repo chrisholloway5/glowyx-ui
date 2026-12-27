@@ -72,6 +72,15 @@ export interface FactGroupProps extends Writing {
   onSave: ((change: Partial<Facts>) => Promise<Facts | null>) | undefined;
   /** Whether there is something in it that isn't saved. */
   onWriting: (group: string, isWriting: boolean) => void;
+  /** Gets what was written and not saved when the group goes, such as with a record that somebody else deletes. */
+  onLost: (left: readonly Written[]) => void;
+}
+
+/** What somebody has written into a field, with the name of that. */
+export interface Written {
+  id: string;
+  label: string;
+  text: string;
 }
 
 /** Some facts that belong together. They are changed where they stand, and saved by themselves. */
@@ -82,6 +91,7 @@ export function FactGroup({
   headingLevel,
   onSave,
   onWriting,
+  onLost,
   locale,
   currency,
 }: FactGroupProps) {
@@ -113,6 +123,21 @@ export function FactGroup({
     tell(id, true);
     return () => tell(id, false);
   }, [id, isWriting, tell]);
+
+  const left = useRef<readonly Written[]>([]);
+  useEffect(() => {
+    left.current = changes.map(([id]) => {
+      const fact = group.facts.find((one) => one.id === id) as Fact;
+      return { id, label: factName(fact), text: form?.texts[id] ?? "" };
+    });
+  });
+  const lose = useStableCallback(onLost);
+  useEffect(
+    () => () => {
+      if (left.current.length > 0) lose(left.current);
+    },
+    [lose],
+  );
 
   // The focus goes along: into the first field, and back to the button.
   const wasOpen = useRef(false);

@@ -11,6 +11,7 @@ import {
   Button,
   buttonVariants,
   ConfirmDialog,
+  DescriptionList,
   formatDate,
   InlineMessage,
   Link,
@@ -63,7 +64,7 @@ import {
   type RecordServer,
   type State,
 } from "./record-page-data";
-import { FactGroup } from "./record-page-facts";
+import { FactGroup, type Written } from "./record-page-facts";
 import { both, heard, inTime, ownWords, useLoaded, useReturn } from "./record-page-load";
 import { Missing, missingTitle } from "./record-page-missing";
 import { Overview } from "./record-page-overview";
@@ -184,6 +185,8 @@ function OneRecord({
   // ---- Changing it.
 
   const [writing, setWriting] = useState<readonly string[]>([]);
+  /** What was being written when the record went. */
+  const [lost, setLost] = useState<readonly Written[]>([]);
   // The facts stay where they are on every tab, so another tab takes nothing away.
   const tabless = (address: string) => {
     const { origin, pathname, searchParams } = new URL(address, window.location.href);
@@ -291,6 +294,19 @@ function OneRecord({
             </Link>
           )}
         </Missing>
+        {/* Whoever has deleted it here wants nothing of it. */}
+        {lost.length > 0 && found !== changed && (
+          <Panel title={labels.unsaved} headingLevel={level}>
+            <DescriptionList
+              size="sm"
+              items={lost.map(({ id, label, text }) => ({
+                id,
+                term: label,
+                value: text || undefined,
+              }))}
+            />
+          </Panel>
+        )}
         {note}
       </section>
     );
@@ -540,6 +556,12 @@ function OneRecord({
                 setWriting((last) => [
                   ...last.filter((one) => one !== id),
                   ...(isWriting ? [id] : []),
+                ])
+              }
+              onLost={(left) =>
+                setLost((all) => [
+                  ...all.filter(({ id }) => !left.some((one) => one.id === id)),
+                  ...left,
                 ])
               }
               locale={locale}
