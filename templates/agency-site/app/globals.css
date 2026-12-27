@@ -420,7 +420,8 @@ body {
   }
   .own-stair-words {
     order: 2;
-    padding: 0 var(--side) 3rem 0;
+    padding: 0 0 3rem;
+    padding-inline-end: var(--side);
     max-width: calc(30rem + var(--side));
   }
 }
