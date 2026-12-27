@@ -258,6 +258,7 @@ export const SupportTable = forwardRef<HTMLElement, SupportTableProps>(function 
   });
   const chosen = ids.includes(wanted) ? wanted : ids[0];
   const listId = useId();
+  const notesId = useId();
   const root = useRef<HTMLElement>(null);
   const ref = useMergedRefs<HTMLElement>(root, forwardedRef as ForwardedRef<HTMLElement>);
   // Nothing has a width where nothing is laid out.
@@ -597,6 +598,7 @@ export const SupportTable = forwardRef<HTMLElement, SupportTableProps>(function 
       ) : (
         <Footnotes
           notes={items}
+          idPrefix={notesId}
           preview={place === "popover" ? "popover" : "none"}
           noteLabel={words.note}
         >
@@ -678,13 +680,17 @@ export const SupportTable = forwardRef<HTMLElement, SupportTableProps>(function 
             <FootnoteList title={words.notes} headingLevel={headingLevel} backLabel={words.back} />
           ) : (
             met.size > 0 && (
-              // Paper can't be pressed.
+              // Paper can't be pressed, and without scripts the numbers lead here.
               <ol
                 data-slot="support-table-printed"
-                className="m-0 hidden list-inside list-decimal p-0 text-sm print:block"
+                className="m-0 hidden list-inside list-decimal p-0 text-sm noscript:block print:block"
               >
                 {[...met].map((note) => (
-                  <li key={notes.get(note)} data-slot="support-table-printed-note">
+                  <li
+                    key={notes.get(note)}
+                    id={`${notesId}-${notes.get(note)}`}
+                    data-slot="support-table-printed-note"
+                  >
                     {note}
                   </li>
                 ))}

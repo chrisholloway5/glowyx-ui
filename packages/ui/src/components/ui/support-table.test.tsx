@@ -94,6 +94,11 @@ describe("SupportTable", () => {
     // On paper they stand below, in the same order.
     const printed = document.querySelectorAll("[data-slot=support-table-printed-note]");
     expect([...printed].map((note) => note.textContent)).toEqual(["One page at a time.", slow]);
+    // Without scripts the numbers lead there.
+    const goals = screen.getAllByRole("doc-noteref").map((link) => link.getAttribute("href"));
+    expect(new Set(goals)).toEqual(
+      new Set([...printed].map(({ id }) => `#${encodeURIComponent(id)}`)),
+    );
   });
 
   it("leaves only the differences, and says how many rows are the same", () => {
