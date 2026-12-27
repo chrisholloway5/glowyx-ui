@@ -206,7 +206,8 @@ export async function siteProblems(
   if (!local) {
     for (const path of paths.filter((path) => /^r\/.+\.json$/.test(path))) {
       const item = await readFile(join(out, path), "utf8");
-      if (item.includes("localhost")) problems.push(`${path} points to localhost`);
+      // Its code may speak of "localhost:3000". An address begins with a scheme.
+      if (item.includes("://localhost")) problems.push(`${path} points to localhost`);
     }
   }
   return problems;

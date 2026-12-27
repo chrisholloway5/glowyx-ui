@@ -190,4 +190,10 @@ describe("siteProblems", () => {
     ]);
     expect(await siteProblems(out, { basePath: "", local: true })).toEqual([]);
   });
+
+  it("lets the code of a registry item speak of it", async () => {
+    await put("index.html", "<title>Home</title>");
+    await put("r/card.json", '{"files":[{"content":"// Not \\"localhost:3000\\"."}]}');
+    expect(await problems()).toEqual([]);
+  });
 });
