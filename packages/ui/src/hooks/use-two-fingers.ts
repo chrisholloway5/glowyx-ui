@@ -26,7 +26,10 @@ export interface UseTwoFingersOptions {
   onStart?: (() => void) | undefined;
   /** Called at most once for each frame the screen draws. */
   onMove: (fingers: TwoFingers) => void;
-  /** Called once for every `onStart`, when one of the two goes. Not after unmounting. */
+  /**
+   * Called once for every `onStart`: when one of the two goes, when the browser scrolls instead, or when
+   * it is disabled. Not after unmounting.
+   */
   onEnd?: (() => void) | undefined;
   /** Leaves one finger to the page, which scrolls with it. Default `false`. */
   pan?: boolean | undefined;

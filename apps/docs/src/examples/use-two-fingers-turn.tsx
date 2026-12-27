@@ -1,9 +1,27 @@
 "use client";
 
 import { Button, useTwoFingers } from "glowyx-ui";
+import {
+  ArrowDownIcon,
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ArrowUpIcon,
+  RotateCcwIcon,
+  RotateCwIcon,
+} from "lucide-react";
 import { useRef, useState } from "react";
 
 const start = { x: 0, y: 0, angle: 0 };
+
+/** What two fingers do in one go, step by step. */
+const steps = [
+  { name: "Turn left", Icon: RotateCcwIcon, by: { angle: -15 } },
+  { name: "Turn right", Icon: RotateCwIcon, by: { angle: 15 } },
+  { name: "Move left", Icon: ArrowLeftIcon, by: { x: -20 } },
+  { name: "Move right", Icon: ArrowRightIcon, by: { x: 20 } },
+  { name: "Move up", Icon: ArrowUpIcon, by: { y: -20 } },
+  { name: "Move down", Icon: ArrowDownIcon, by: { y: 20 } },
+];
 
 export default function UseTwoFingersTurn() {
   const [card, setCard] = useState(start);
@@ -17,7 +35,6 @@ export default function UseTwoFingersTurn() {
       setCard({ x: x + dx, y: y + dy, angle: angle + turned });
     },
   });
-  const turn = (by: number) => setCard({ ...card, angle: card.angle + by });
 
   return (
     <div className="flex w-full max-w-sm flex-col gap-3">
@@ -34,12 +51,17 @@ export default function UseTwoFingersTurn() {
         </div>
       </div>
       <div className="flex flex-wrap gap-2">
-        <Button variant="outline" size="sm" onClick={() => turn(-15)}>
-          Turn left
-        </Button>
-        <Button variant="outline" size="sm" onClick={() => turn(15)}>
-          Turn right
-        </Button>
+        {steps.map(({ name, Icon, by: { x = 0, y = 0, angle = 0 } }) => (
+          <Button
+            key={name}
+            variant="outline"
+            size="icon-sm"
+            aria-label={name}
+            onClick={() => setCard({ x: card.x + x, y: card.y + y, angle: card.angle + angle })}
+          >
+            <Icon />
+          </Button>
+        ))}
         <Button variant="ghost" size="sm" onClick={() => setCard(start)}>
           Put it back
         </Button>

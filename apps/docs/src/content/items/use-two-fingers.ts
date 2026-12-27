@@ -12,7 +12,8 @@ const options: PropDocs<UseTwoFingersOptions> = {
   },
   onEnd: {
     type: "() => void",
-    description: "Called once for every `onStart`, when one of the two goes. Not after unmounting.",
+    description:
+      "Called once for every `onStart`: when one of the two goes, when the browser scrolls instead, or when it is disabled. Not after unmounting.",
   },
   pan: {
     type: "boolean",
@@ -45,22 +46,26 @@ export default {
     "two finger",
     "scale",
   ],
-  imports: ["useTwoFingers"],
+  imports: ["Button", "useTwoFingers"],
   usageImports: [{ from: "react", names: ["useRef", "useState"] }],
   usage: `export function Picture({ src }: { src: string }) {
   const [size, setSize] = useState(1);
   const from = useRef(1);
   const { fingerProps } = useTwoFingers({
+    pan: true,
     onStart: () => {
       from.current = size;
     },
-    onMove: ({ scale }) => setSize(from.current * scale),
+    onMove: ({ scale }) => setSize(Math.min(4, Math.max(1, from.current * scale))),
   });
 
   return (
-    <div {...fingerProps}>
-      <img src={src} alt="" style={{ scale: size }} />
-    </div>
+    <>
+      <div {...fingerProps} className="overflow-hidden">
+        <img src={src} alt="" style={{ scale: size }} />
+      </div>
+      <Button onClick={() => setSize(size === 1 ? 2 : 1)}>{size === 1 ? "Larger" : "Whole"}</Button>
+    </>
   );
 }`,
   clientUsage: true,
@@ -84,6 +89,11 @@ export default {
       id: "scroll",
       title: "Scrolling",
       text: "One finger doesn't scroll the page on the element, unless `pan` is on. Take it for whatever fills the width of a phone, or people are stuck there.",
+    },
+    {
+      id: "scroll-first",
+      title: "What the browser takes first",
+      text: "With `pan` both fingers have to be down before the page scrolls. What has begun as a scroll stays one, and some browsers also scroll with two fingers that go the same way. `onEnd` is called then.",
     },
   ],
   signature: "useTwoFingers(options: UseTwoFingersOptions): UseTwoFingersReturn",

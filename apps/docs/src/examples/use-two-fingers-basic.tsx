@@ -33,9 +33,9 @@ export default function UseTwoFingersBasic() {
         <Button variant="outline" size="sm" onClick={() => setSize(clamp(size * 1.25))}>
           Larger
         </Button>
-        <span className="text-muted-foreground text-sm tabular-nums">
+        <p role="status" className="text-muted-foreground text-sm tabular-nums">
           {Math.round(size * 100)}%
-        </span>
+        </p>
       </div>
     </div>
   );
