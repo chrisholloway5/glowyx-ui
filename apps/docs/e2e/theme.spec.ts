@@ -1,6 +1,7 @@
 import { createRequire } from "node:module";
 import { expect, type Page, test } from "@playwright/test";
 import type { run } from "axe-core";
+import { addresses } from "../src/content/addresses";
 
 const axe = createRequire(import.meta.url).resolve("axe-core/axe.min.js");
 
@@ -88,7 +89,10 @@ test.describe("the theme maker", () => {
     const away: string[] = [];
     page.on("request", (request) => {
       const url = request.url();
-      if (!url.startsWith(baseURL ?? "") && !/^(?:data|blob):/.test(url)) away.push(url);
+      // A second address of the site is ours too: the fonts may stand there.
+      const own = [baseURL ?? "", addresses.live].filter(Boolean);
+      if (!own.some((address) => url.startsWith(`${address}/`)) && !/^(?:data|blob):/.test(url))
+        away.push(url);
     });
     await open(page, "?c=e6ff00&r=0.5&f=font-onest");
     await expect(brand(page)).toHaveValue("#e6ff00");
