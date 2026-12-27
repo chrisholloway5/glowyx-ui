@@ -1,9 +1,15 @@
-import { act, renderHook } from "@testing-library/react";
-import { StrictMode } from "react";
+import { act, render, renderHook, screen } from "@testing-library/react";
+import * as React from "react";
+import { type ComponentType, type ReactNode, StrictMode, useEffect } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { WorkerReply } from "../lib/answer-calls.js";
-import { type UseWorkerOptions, useWorker } from "./use-worker.js";
+import { type UseWorkerOptions, type UseWorkerReturn, useWorker } from "./use-worker.js";
+
+// React 18 has no Activity.
+const { Activity } = React as {
+  Activity?: ComponentType<{ mode: "visible" | "hidden"; children: ReactNode }>;
+};
 
 /** Stands for the worker of a file: it takes what is sent and answers when a test says so. */
 class FakeWorker {
@@ -79,6 +85,34 @@ function setup(options: UseWorkerOptions = {}) {
 function Probe() {
   const { pending } = useWorker<string, number>(() => asWorker(new FakeWorker("blob:worker")));
   return <p>{pending ? "working" : "idle"}</p>;
+}
+
+const blob = () => asWorker(new FakeWorker("blob:a"));
+
+const answers: unknown[] = [];
+function Child({ run }: { run: (input: string) => Promise<unknown> }) {
+  useEffect(() => {
+    void run("a").then((answer) => answers.push(answer));
+  }, [run]);
+  return null;
+}
+function Parent() {
+  const { run, pending } = useWorker<string, number>(blob);
+  return (
+    <>
+      <Child run={run} />
+      <output>{pending ? "working" : "idle"}</output>
+    </>
+  );
+}
+
+const seen: { current?: UseWorkerReturn<string, number> } = {};
+function Piece() {
+  const worker = useWorker<string, number>(blob);
+  useEffect(() => {
+    seen.current = worker;
+  });
+  return null;
 }
 
 afterEach(() => {
@@ -290,6 +324,67 @@ describe("useWorker", () => {
     run("b");
     expect(workers()).toHaveLength(2);
     expect(result.current.pending).toBe(true);
+  });
+
+  it("keeps the worker for good with a keepAlive without an end", () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const { run, reply, workers } = setup({ keepAlive: Number.POSITIVE_INFINITY });
+    run("a");
+    reply({ glowyx: "answer", id: 0, output: 1 });
+    act(() => {
+      vi.advanceTimersByTime(3_600_000);
+    });
+    expect(workers()[0]?.terminated).toBe(false);
+  });
+
+  it("isn't put out by a message that nobody asked for", () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const { result, run, reply, workers } = setup({ keepAlive: 1000 });
+    run("a");
+    reply({ glowyx: "answer", id: 0, output: 1 });
+    act(() => workers()[0]?.onmessageerror?.({}));
+    expect(result.current.error).toBeNull();
+    // Only one time runs until its end, and the next run stops it.
+    run("b");
+    act(() => {
+      vi.advanceTimersByTime(5000);
+    });
+    expect(workers()[0]?.terminated).toBe(false);
+  });
+
+  it("runs for a child that asks as soon as it is there", async () => {
+    FakeWorker.made = [];
+    vi.stubGlobal("Worker", FakeWorker);
+    answers.length = 0;
+    render(<Parent />, { wrapper: StrictMode });
+    expect(screen.getByRole("status")).toHaveTextContent("working");
+    const worker = FakeWorker.made.at(-1) as FakeWorker;
+    // The one of StrictMode's first try has ended.
+    expect(worker.terminated).toBe(false);
+    act(() => worker.reply({ glowyx: "answer", id: 1, output: 7 }));
+    await act(async () => {});
+    expect(answers.at(-1)).toEqual({ ok: true, data: 7 });
+  });
+
+  it.runIf(Activity)("is idle again after it was hidden in the middle of a run", async () => {
+    if (!Activity) return;
+    FakeWorker.made = [];
+    vi.stubGlobal("Worker", FakeWorker);
+    const at = (mode: "visible" | "hidden") => (
+      <Activity mode={mode}>
+        <Piece />
+      </Activity>
+    );
+    const { rerender } = render(at("visible"));
+    let answer: unknown;
+    act(() => void seen.current?.run("a").then((result) => (answer = result)));
+    expect(seen.current?.pending).toBe(true);
+    rerender(at("hidden"));
+    await act(async () => {});
+    expect(answer).toMatchObject({ ok: false, reason: "cancelled" });
+    expect(FakeWorker.made[0]?.terminated).toBe(true);
+    rerender(at("visible"));
+    expect(seen.current?.pending).toBe(false);
   });
 
   it("ends the worker when the component goes, and tells whoever waits", async () => {

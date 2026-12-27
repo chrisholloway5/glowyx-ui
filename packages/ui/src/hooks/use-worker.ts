@@ -6,11 +6,11 @@ import type { AsyncActionResult } from "./use-async-action.js";
 
 export interface UseWorkerOptions {
   /**
-   * What a second run does while the first is on its way. `"replace"` ends the first, as a search
-   * wants; `"queue"` waits its turn. Default `"replace"`.
+   * What a second run does while the first is on its way. `"replace"` ends the first with its worker,
+   * as a search wants; `"queue"` waits its turn on the same one. Default `"replace"`.
    */
   overlap?: "replace" | "queue" | undefined;
-  /** How long the worker stays without work, in milliseconds. Default `30000`. */
+  /** How long the worker stays without work, in milliseconds, or `Infinity`. Default `30000`. */
   keepAlive?: number | undefined;
   /** Called with how far the run is, from 0 to 1, each time the worker says so. */
   onProgress?: ((value: number) => void) | undefined;
@@ -45,6 +45,9 @@ interface Job<Input, Output> {
   end: (result: AsyncActionResult<Output>) => void;
 }
 
+/** The longest a browser's timer waits. A longer one would run out at once. */
+const LONGEST = 2 ** 31 - 1;
+
 const isReply = <Output>(data: unknown): data is WorkerReply<Output> =>
   typeof data === "object" && data !== null && "glowyx" in data && data.glowyx !== "call";
 
@@ -71,7 +74,7 @@ function createRunner<Input, Output>(show: (change: Partial<State>) => void) {
   let worker: Worker | undefined;
   let current: Job<Input, Output> | undefined;
   let waiting: Job<Input, Output>[] = [];
-  let isHere = false;
+  let isGone = false;
   let count = 0;
   let rest: ReturnType<typeof setTimeout> | undefined;
 
@@ -102,7 +105,8 @@ function createRunner<Input, Output>(show: (change: Partial<State>) => void) {
     current = waiting.shift();
     if (current) return begin(current);
     show({ pending: false, progress: 0, error: result.ok ? null : result.error });
-    rest = setTimeout(stop, options.keepAlive ?? 30_000);
+    const { keepAlive = 30_000 } = options;
+    if (keepAlive < LONGEST) rest = setTimeout(stop, keepAlive);
   };
 
   const start = () => {
@@ -120,13 +124,11 @@ function createRunner<Input, Output>(show: (change: Partial<State>) => void) {
       show({ progress: data.value });
       options.onProgress?.(data.value);
     });
-    made.onmessageerror = heard(() =>
-      settle({
-        ok: false,
-        reason: "failed",
-        error: new Error("Glowyx UI: the worker's answer can't be read on the page."),
-      }),
-    );
+    made.onmessageerror = heard(() => {
+      if (!current) return;
+      const error = new Error("Glowyx UI: the worker's answer can't be read on the page.");
+      settle({ ok: false, reason: "failed", error });
+    });
     made.onerror = (event) => {
       if (made === worker) fail(event.error ?? { message: event.message });
     };
@@ -154,7 +156,7 @@ function createRunner<Input, Output>(show: (change: Partial<State>) => void) {
   return {
     run(input: Input, transfer?: Transferable[]) {
       return new Promise<AsyncActionResult<Output>>((end) => {
-        if (!isHere) return end(cancelled);
+        if (isGone) return end(cancelled);
         const job = { id: count++, input, transfer, end };
         if (current && options.overlap === "queue") return waiting.push(job);
         if (current) endAll(cancelled);
@@ -169,9 +171,9 @@ function createRunner<Input, Output>(show: (change: Partial<State>) => void) {
       options = nextOptions;
     },
     arrive() {
-      isHere = true;
+      isGone = false;
       return () => {
-        isHere = false;
+        isGone = true;
         endAll(cancelled);
       };
     },
@@ -194,6 +196,9 @@ export function useWorker<Input, Output>(
     createRunner<Input, Output>((change) => setState((last) => ({ ...last, ...change }))),
   );
   useInsertionEffect(() => runner.use(create, options));
-  useEffect(() => runner.arrive(), [runner]);
+  // Before the effects of the children, which may run something as soon as they are there.
+  useInsertionEffect(() => runner.arrive(), [runner]);
+  // Also when the component is only hidden.
+  useEffect(() => runner.cancel, [runner]);
   return { ...state, run: runner.run, cancel: runner.cancel };
 }
