@@ -7,6 +7,7 @@ import {
   type ReactElement,
   type ReactNode,
   type RefObject,
+  useCallback,
   useEffect,
   useId,
   useRef,
@@ -16,7 +17,6 @@ import { useAsyncAction } from "../../hooks/use-async-action.js";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
 import { useDateSettings } from "../../hooks/use-date-settings.js";
 import { useFocusHandover } from "../../hooks/use-focus-handover.js";
-import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { missingControl, useDeletionLook } from "../../lib/deletion-check-look.js";
 import { attempt, dayText, verdictOf, wayOf, waysOf } from "../../lib/deletion-check-verdict.js";
 import { deletionCheckWords } from "../../lib/deletion-check-words.js";
@@ -344,7 +344,6 @@ function Body({
       {mayDelete &&
         links.map((link, index) => {
           const way = wayOf(link, chosen);
-          const offered = link.ways;
           const labelId = id + index;
           const examples = link.examples ?? [];
           return (
@@ -397,7 +396,7 @@ function Body({
                   </CollapsibleContent>
                 </Collapsible>
               )}
-              {offered.length > 1 ? (
+              {link.ways.length > 1 ? (
                 <RadioGroup
                   aria-labelledby={labelId}
                   value={way ?? null}
@@ -410,7 +409,7 @@ function Body({
                   disabled={action.pending}
                   className="flex flex-col gap-1"
                 >
-                  {offered.map((option) => (
+                  {link.ways.map((option) => (
                     <label
                       data-slot="deletion-check-el"
                       key={option}
@@ -537,9 +536,9 @@ export const DeletionCheck = forwardRef<HTMLDivElement, DeletionCheckProps>(func
   });
   const actions = useRef<{ close: () => void; unmount: () => void } | null>(null);
   const busy = useRef(false);
-  const onBusy = useStableCallback((next: boolean) => {
+  const onBusy = useCallback((next: boolean) => {
     busy.current = next;
-  });
+  }, []);
   const cancelButton = useRef<HTMLElement>(null);
   // Each opening looks anew, also one that comes while the last is still fading.
   const [opening, setOpening] = useState({ open, count: 0 });
