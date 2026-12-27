@@ -27,7 +27,7 @@ describe("the jobs of a run", () => {
   it("are all of them for one piece, each in a part or two", () => {
     const button = plan({ only: ["button"] });
     expect([...button.jobs].sort()).toEqual(without());
-    expect(button).toMatchObject({ only: "button", shards: 1, browserShards: 2, testShards: 1 });
+    expect(button).toMatchObject({ only: "button", shards: 1, browserShards: 2, testShards: 2 });
   });
 
   it("are split by the pages of the pieces, not by how many pieces there are", () => {
