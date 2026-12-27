@@ -273,7 +273,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
 /** What the server says to a question, asked anew after each change and when somebody comes back. */
 export function useAnswer<Name extends Reading>(act: Name) {
-  const { send } = useSession();
+  const { me, send } = useSession();
   const answer = useSyncExternalStore(
     onAnswer,
     () => answerTo(act),
@@ -287,6 +287,8 @@ export function useAnswer<Name extends Reading>(act: Name) {
         try {
           const said = await send(name, null as never);
           if (said.ok) return { data: said.data as never };
+          // Nobody is signed in, and the page leads to the door. That is no fault, so it says nothing of one.
+          if (said.canceled && !me) return {};
           return { problem: said.message ?? silent };
         } catch {
           return { problem: silent };

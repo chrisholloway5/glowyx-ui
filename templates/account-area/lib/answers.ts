@@ -19,9 +19,10 @@ export interface Answered<Data> {
   at: number;
 }
 
+/** Neither data nor a problem: the page is being left, and waits until it is. */
 type Send = <Name extends Reading>(
   act: Name,
-) => Promise<{ data: DataOf<Name> } | { problem: string }>;
+) => Promise<{ data: DataOf<Name> } | { problem?: string }>;
 
 const empty: Answered<never> = { isAsking: true, at: 0 };
 const answers = new Map<Reading, Answered<unknown>>();

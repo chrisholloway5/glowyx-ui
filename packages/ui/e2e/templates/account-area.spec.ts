@@ -147,6 +147,27 @@ test.describe("getting in", () => {
     expect(await kept(page)).not.toContain(code.replace(/\s/, ""));
   });
 
+  test("says nothing of a fault to whoever is led to the door", async ({ page }) => {
+    // It would stand there for a tenth of a second, and a screen reader would read it out all the same.
+    await page.addInitScript(() => {
+      const seen = new Set<string>();
+      Object.assign(window, { seen });
+      new MutationObserver(() => {
+        const words = document.querySelector("main")?.textContent ?? "";
+        for (const fault of ["didn’t load", "No answer"])
+          if (words.includes(fault)) seen.add(fault);
+      }).observe(document, { childList: true, subtree: true, characterData: true });
+    });
+    for (const path of ["/keys", "/settings/security", "/settings/members", "/settings/billing"]) {
+      await open(page, path, "out");
+      await expect(title(page), path).toHaveText(`Sign in to ${site.name}`);
+      const seen = await page.evaluate(() => [
+        ...(window as unknown as { seen: Set<string> }).seen,
+      ]);
+      expect(seen, path).toEqual([]);
+    }
+  });
+
   test("a new password comes by mail, and a second link beside the first counts", async ({
     page,
   }) => {
@@ -385,7 +406,7 @@ test.describe("money", () => {
     await expect(page.locator("main")).not.toContainText("refused the card");
   });
 
-  test("a bill is one sheet of paper", async ({ page }) => {
+  test("a bill is one sheet of paper", async ({ page, browserName }) => {
     await open(page, "/settings/billing/bills", "owner");
     await page.getByRole("link", { name: "SNK-0031" }).click();
     await expect(page.locator("main")).toContainText("Quillet Yard Ltd");
@@ -397,6 +418,8 @@ test.describe("money", () => {
     await expect(title(page)).toBeHidden();
     const { pathname, search } = new URL(page.url());
     expect(pathname + search).toBe(`${root}/settings/billing/bills/?number=SNK-0031`);
+    // Only Chromium makes a file of the sheets for a test.
+    if (browserName !== "chromium") return;
     const sheets = (await page.pdf({ format: "A4" })).toString("latin1");
     expect(sheets.match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
   });
@@ -422,6 +445,9 @@ test.describe("states", () => {
         const [path = "", words = ""] = href.split("?pretend=");
         await page.goto(new URL(`${path}/?pretend=${words}+slow:1`, page.url()).href);
         await expect(page, href).toHaveURL((url) => !url.searchParams.has("pretend"));
+        // It has seen in another tab that the account is ready, and goes on to the keys. Nobody is signed in there.
+        if (words.endsWith("inbox:confirmed"))
+          await expect(page, href).toHaveURL(/\/sign-in\/?\?next=/);
         await expect(title(page), href).toHaveCount(1);
         await expect(title(page), href).toHaveText(/\w/);
         await expect(page.locator("main .animate-pulse"), href).toHaveCount(0);
