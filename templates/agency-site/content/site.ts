@@ -46,7 +46,7 @@ export const pages = {
   people: page(
     "/people",
     "People",
-    "Nine people and a dog: who measures, draws, reckons, saws and welds at our office, and which places are free.",
+    "Who measures, draws, reckons, saws and welds at our office, and which places are free. The dog is on the page as well.",
   ),
   contact: page(
     "/contact",
@@ -69,9 +69,25 @@ export const hasPage = (one: Page): boolean => {
   return true;
 };
 
+export interface MenuPage extends Page {
+  /** A few words beside it in the menu. */
+  note: string;
+  /** Of public/pictures/. Shows on a wide page, while the pointer or the focus is on the word. */
+  picture: string;
+}
+
 /** What stands in the menu. */
-export const menu = (): Page[] =>
-  [pages.work, pages.services, pages.people, pages.contact].filter(hasPage);
+export const menu = (): MenuPage[] =>
+  [
+    {
+      ...pages.work,
+      note: `${allProjects().length} stairs, with what they cost`,
+      picture: "beach.webp",
+    },
+    { ...pages.services, note: "From a creak to a cliff", picture: "house-near.webp" },
+    { ...pages.people, note: `${allPeople().length}, and a dog`, picture: "door.webp" },
+    { ...pages.contact, note: "Half an hour, free", picture: "lane.webp" },
+  ].filter(({ href }) => Object.values(pages).some((page) => page.href === href && hasPage(page)));
 
 export const pageOfProject = ({ id, title, description }: Project): Page =>
   page(`/work/${id}`, title, description);

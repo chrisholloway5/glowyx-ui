@@ -49,3 +49,10 @@ export const since = 2014;
  * false when all of it is yours.
  */
 export const isSample: boolean = true;
+
+/**
+ * Where bookings and applications go: the address of your server, such as "https://winder-newel.example/api". What it is
+ * asked, and what it may answer, stands in lib/server.ts. While this is `null`, a stand-in in the visitor's own browser
+ * answers, nobody hears of anything, and both forms say so.
+ */
+export const server: string | null = null;

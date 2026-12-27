@@ -28,28 +28,55 @@ export const words = {
   sampleMark: "Sample",
 
   /** The two numbers are counted by the page itself: the steps that were drawn on it, and how high they are. */
-  cameDown: ["You have come down ", " steps on this page, ", " cm in all. It is drawn at a pixel to the centimetre."],
+  cameDown: ["You have come down ", " steps on this page, ", " cm in all."],
+  /** Left out on a phone, where it isn't true. */
+  oneToOne: "Where people stand on them, a pixel is a centimetre.",
 
-  /** Numbers of a stair, in tables and beside drawings. */
+  /** The drawing of all stairs. */
+  scale: {
+    title: "All of them, at one scale",
+    description:
+      "The figure at the top is 1.70 m tall. The harbour is the oldest, and the longest is the one that made us known.",
+  },
+
+  /** The numbers of a stair, beside its drawing. */
   steps: (count: number) => (count === 1 ? "1 step" : `${count} steps`),
   stair: {
-    height: "Height",
     step: "One step",
-    length: "Length",
-    price: "Price",
-    /** Behind the price of a whole stair. */
-    each: (price: string) => `${price} a step`,
     /** "16.8 cm high, 29.4 cm deep" */
     size: (rise: string, going: string) => `${rise} high, ${going} deep`,
+    height: "Up and down",
+    length: "Along the ground",
+    each: "Price of a step",
+    figure: "The figure at the top is 1.70 m tall.",
   },
 
   allWork: "All our stairs",
   allServices: "All services",
+  /** Among the facts of a project. */
   finished: "Finished",
   where: "Where",
-  talkTo: (name: string) => `Talk to ${name}`,
-  shown: "Where we have done it",
-  includes: "What is in it",
-  price: "What it costs",
-  from: (price: string) => `From ${price}`,
+  price: "Price",
+  /** Above what a project's text begins with. */
+  first: "How it began",
+  /** The end of a project's page. `service` is one that has shown this project. */
+  call: {
+    title: "Is there a place like this where you are?",
+    text: (service: string) =>
+      `Then begin with half an hour. It costs nothing, and it is about this: ${service}.`,
+    label: "Choose a time",
+  },
+
+  /** On the page of a service. */
+  service: {
+    price: "What it costs",
+    from: (price: string) => `From ${price}`,
+    includes: "What is in it",
+    ask: "Who does it",
+    talk: "Talk about it for half an hour",
+    shown: "Where we have done it",
+  },
+
+  /** On the page of a job. */
+  allPeople: "The office and its people",
 };

@@ -41,6 +41,9 @@ export function profileOf(stair: Stair): string {
 const round = (value: number) => Math.round(value * 100) / 100;
 
 export interface Sketch extends Stair {
+  /** What it was drawn for: from floor to floor, and along the wall. */
+  height: number;
+  room: number;
   /** From the first edge to the last, in centimetres. The last step is the upper floor. */
   length: number;
   /** Whether it is as long as there is room, or has to turn. */
@@ -61,11 +64,29 @@ export function sketchOf(height: number, room: number): Sketch {
     const rise = height / steps;
     const going = STRIDE - 2 * rise;
     const length = (steps - 1) * going;
-    all.push({ steps, rise, going, length, fits: length <= room });
+    all.push({ height, room, steps, rise, going, length, fits: length <= room });
   }
   const best = (some: readonly Sketch[]) =>
-    some.toSorted((a, b) => Math.abs(a.rise - 17.5) - Math.abs(b.rise - 17.5))[0];
+    [...some].sort((a, b) => Math.abs(a.rise - 17.5) - Math.abs(b.rise - 17.5))[0];
   const sketch = best(all.filter(({ fits }) => fits)) ?? best(all);
   if (!sketch) throw new Error(`no stair for a height of ${height} cm`);
   return sketch;
+}
+
+/** How high a storey can be on the drawing board, and how much room there is, both in centimetres. */
+export const limits = { height: { min: 220, max: 400 }, room: { min: 200, max: 700 } };
+
+/** A sketch as it stands in an address, "273-420", and back. Nothing where somebody has changed it to nonsense. */
+export const addressOfSketch = ({ height, room }: Sketch) => `${height}-${room}`;
+export function sketchIn(address: string | null): Sketch | undefined {
+  const [height = 0, room = 0] =
+    /^(\d{3})-(\d{3})$/
+      .exec(address ?? "")
+      ?.slice(1)
+      .map(Number) ?? [];
+  const isIn = (value: number, { min, max }: { min: number; max: number }) =>
+    value >= min && value <= max;
+  return isIn(height, limits.height) && isIn(room, limits.room)
+    ? sketchOf(height, room)
+    : undefined;
 }

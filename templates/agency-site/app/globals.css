@@ -1,0 +1,469 @@
+@import "tailwindcss";
+@import "glowyx-ui/theme-only.css";
+@import "./glowyx-ui.css";
+@import "./look.css";
+
+/* `dark:` follows the class that ThemeScript sets, and not the device: whoever chooses the day gets it. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * The grounds of the page. The lime of `brand` is too light for words on white, so by day the buttons are ink, and
+ * the lime fills whole parts of a page. By night it is the colour of the buttons too.
+ */
+:root {
+  --lime: oklch(0.865 0.204 121);
+  --ink: oklch(0.2 0.016 116);
+  --glowyx-light-background: oklch(0.985 0.003 116);
+  --glowyx-light-foreground: var(--ink);
+  --glowyx-light-muted: oklch(0.942 0.006 116);
+  --glowyx-light-primary: var(--ink);
+  --glowyx-light-primary-hover: oklch(0.32 0.025 116);
+  --glowyx-light-primary-active: oklch(0.38 0.03 116);
+  --glowyx-light-primary-foreground: oklch(0.985 0.003 116);
+  --glowyx-light-ring: oklch(0.45 0.115 122);
+  --glowyx-dark-background: oklch(0.21 0.008 116);
+  --glowyx-dark-card: oklch(0.15 0.008 116);
+
+  /* The page is drawn at a pixel to the centimetre: people, and the steps between two parts. */
+  --cm: 1px;
+  /* The room beside the text, as the sections of the library have it. */
+  --gutter: 2rem;
+}
+@media (width < 64rem) {
+  :root {
+    --gutter: 1.5rem;
+  }
+}
+@media (width < 40rem) {
+  :root {
+    --cm: 0.8px;
+    --gutter: 1rem;
+  }
+}
+
+/* What is drawn from one edge of the page to the other, and how far the text is from that edge. */
+.flight,
+.own-stair,
+.people-stair {
+  container-type: inline-size;
+}
+.flight > *,
+.own-stair > *,
+.people-stair > * {
+  --side: max(var(--gutter), (100cqi - 72rem) / 2);
+}
+
+.on-paper {
+  --ground: var(--background);
+}
+.on-ink {
+  --background: oklch(0.15 0.008 116);
+  --card: oklch(0.15 0.008 116);
+  --ground: var(--background);
+  background: var(--ground);
+  color: var(--foreground);
+  print-color-adjust: exact;
+}
+.on-lime {
+  color-scheme: light;
+  --glow-dark: 0;
+  --ground: var(--lime);
+  --background: var(--lime);
+  --foreground: var(--ink);
+  --card: var(--lime);
+  --card-foreground: var(--ink);
+  --muted: color-mix(in oklab, var(--ink) 9%, var(--lime));
+  --muted-foreground: color-mix(in oklab, var(--ink) 82%, var(--lime));
+  --accent: color-mix(in oklab, var(--ink) 9%, var(--lime));
+  --accent-foreground: var(--ink);
+  --secondary: color-mix(in oklab, var(--ink) 9%, var(--lime));
+  --secondary-foreground: var(--ink);
+  --border: color-mix(in oklab, var(--ink) 28%, var(--lime));
+  --input: color-mix(in oklab, var(--ink) 65%, var(--lime));
+  --primary: var(--ink);
+  --primary-foreground: oklch(0.985 0.003 116);
+  --primary-hover: oklch(0.32 0.025 116);
+  --primary-active: oklch(0.38 0.03 116);
+  --ring: var(--ink);
+  background: var(--ground);
+  color: var(--foreground);
+}
+
+/* Words are read in Literata. What one presses, chooses or compares stands in Archivo, as the titles do. */
+body {
+  font-family: var(--font-heading);
+}
+p,
+dd,
+blockquote,
+figcaption,
+main li {
+  font-family: var(--font-sans);
+}
+nav li,
+li :is(h2, h3, h4) {
+  font-family: var(--font-heading);
+}
+:where(h1, h2, h3, h4) {
+  --font-weight-semibold: 760;
+  --font-weight-bold: 800;
+}
+
+/* In German and the like, a very long word breaks with a hyphen, in browsers that leave all others alone. */
+@supports (hyphenate-limit-chars: 14) {
+  :where(h1, h2, h3) {
+    hyphens: auto;
+    hyphenate-limit-chars: 14 6 6;
+  }
+}
+
+/*
+ * A title that goes down a stair: each line stands on a step of its own, and what is below the steps belongs to the
+ * next part of the page. Without scripts, and in any language.
+ */
+.stair-title {
+  display: grid;
+  grid-template-columns: repeat(calc(var(--lines) - 1), var(--tread)) minmax(0, 1fr);
+  --tread: clamp(1.25rem, 7cqi, 6rem);
+  font-weight: 820;
+  font-size: var(--size);
+  letter-spacing: -0.045em;
+}
+.stair-line {
+  position: relative;
+  grid-column: var(--line) / -1;
+  grid-row: var(--line);
+  min-width: 0;
+}
+.stair-line > span {
+  display: block;
+  /* The letters stand on the step, and only the tails of g and p reach into it. */
+  margin-bottom: -0.17em;
+  padding-top: 0.06em;
+  line-height: 1;
+}
+.stair-line::before {
+  position: absolute;
+  z-index: -1;
+  inset-inline: 0;
+  top: calc(100% - 0.5px);
+  width: calc(var(--tread) + 0.5px);
+  height: 200vmax;
+  background: var(--below);
+  content: "";
+  print-color-adjust: exact;
+}
+.stair-line:first-child::before {
+  margin-inline-start: -100vw;
+  width: calc(var(--tread) + 100vw + 0.5px);
+}
+.stair-line:last-child::before {
+  width: 200vw;
+}
+
+/* On a wide page the few words of the first one stand side by side, each on the whole of its step. */
+@container (min-width: 56rem) {
+  .stair-title[data-spread] {
+    grid-template-columns: repeat(calc(var(--lines) - 1), auto) minmax(0, 1fr);
+    column-gap: 0.2em;
+    font-size: calc(100cqi / var(--whole));
+  }
+  .stair-title[data-spread] .stair-line {
+    grid-column: var(--line);
+    white-space: nowrap;
+  }
+  .stair-title[data-spread] .stair-line::before {
+    width: calc(100% + 0.2em + 0.5px);
+  }
+  .stair-title[data-spread] .stair-line:first-child::before {
+    width: calc(100% + 100vw + 0.2em + 0.5px);
+  }
+  .stair-title[data-spread] .stair-line:last-child::before {
+    width: 200vw;
+  }
+}
+
+/* A picture below the steps, and on a wide page in the air above the last ones. */
+.in-the-air {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 1.75rem;
+}
+@container (min-width: 56rem) {
+  .in-the-air {
+    --letter: calc(100cqi / var(--whole));
+    position: absolute;
+    inset-inline-end: 0;
+    bottom: calc(var(--letter) * 1.02);
+    width: calc(var(--letter) * 2.95);
+    height: calc(var(--letter) * 2.6);
+    margin-top: 0;
+    object-fit: cover;
+  }
+}
+
+/* Around such a title, as wide as the page: what stands below the steps ends with it. */
+.stair-room {
+  overflow: clip;
+  padding-bottom: 0.75rem;
+}
+
+/* The full stop comes down the steps once, and stays behind the last word. */
+.stair-stop {
+  position: relative;
+  display: inline-block;
+  width: 0.19em;
+  height: 0.19em;
+  margin-inline-start: 0.05em;
+  border-radius: 50%;
+  background: currentcolor;
+  print-color-adjust: exact;
+}
+.stair-ball {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.stair-ball > i {
+  position: absolute;
+  inset-inline-end: -0.19em;
+  bottom: 0;
+  width: 0.19em;
+  height: 0.19em;
+  border-radius: 50%;
+  background: currentcolor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @container (min-width: 56rem) {
+    [data-spread] .stair-ball {
+      animation: ball-over 0.36s linear calc(0.5s + (var(--line) - 2) * 0.36s);
+    }
+    [data-spread] .stair-ball > i {
+      animation: ball-down 0.36s calc(0.5s + (var(--line) - 2) * 0.36s) both;
+    }
+    [data-spread] .stair-stop {
+      animation: ball-there 0.01s calc(0.5s + (var(--lines) - 1) * 0.36s) backwards;
+    }
+  }
+}
+@keyframes ball-over {
+  from {
+    visibility: visible;
+    transform: translateX(calc(-100% * var(--way, 1)));
+  }
+  to {
+    visibility: visible;
+    transform: none;
+  }
+}
+[dir="rtl"] .stair-ball {
+  --way: -1;
+}
+/* Up a little and then down, faster and faster, as things fall. */
+@keyframes ball-down {
+  from {
+    transform: translateY(-0.89em);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.5, 1);
+  }
+  30% {
+    transform: translateY(-1.12em);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes ball-there {
+  from {
+    visibility: hidden;
+  }
+  to {
+    visibility: visible;
+  }
+}
+
+/*
+ * Steps from the ground of one part down to the ground of the next, 17 cm high and 29 deep, with people on them.
+ * Each adds itself to two counters, which the foot of the page reads.
+ */
+.flight {
+  position: relative;
+  height: calc(var(--steps) * 17 * var(--cm));
+  counter-increment: steps var(--steps) cm calc(var(--steps) * 17);
+}
+.flight-body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: clip;
+  /* A hair over the next part, or a light line would show between them. */
+  margin-bottom: -0.5px;
+  color: var(--below);
+}
+.flight-body > i {
+  flex: 1 1 0;
+  background: currentcolor;
+  margin-inline-end: -0.5px;
+}
+.flight-body > svg {
+  flex: none;
+  width: calc(var(--steps) * 29 * var(--cm));
+  height: 100%;
+  fill: currentcolor;
+}
+.flight-body > b {
+  flex: none;
+  width: var(--side);
+}
+.flight[data-side="start"] .flight-body {
+  flex-direction: row-reverse;
+}
+.somebody {
+  position: absolute;
+  bottom: calc(var(--up) * var(--cm));
+  inset-inline-end: calc(var(--side) + var(--at) * var(--cm));
+  width: calc(var(--wide) * var(--cm));
+  max-width: none;
+  height: auto;
+  transform: translateX(calc(50% * var(--way, 1))) scaleX(var(--turned, 1));
+}
+[dir="rtl"] .somebody {
+  --way: -1;
+}
+.flight[data-side="start"] .somebody {
+  inset-inline: calc(var(--side) + var(--at) * var(--cm)) auto;
+  transform: translateX(calc(-50% * var(--way, 1))) scaleX(var(--turned, 1));
+}
+
+body {
+  counter-reset: steps cm;
+}
+.came-down::before {
+  content: counter(steps);
+}
+.came-down-cm::before {
+  content: counter(cm);
+}
+
+@media print {
+  .flight {
+    display: none;
+  }
+}
+
+/* The stair that a page is about, at the end of the page. */
+/* The stair itself is a container, so its two sides are laid out one level below. */
+.own-stair > div {
+  display: grid;
+  gap: 2.5rem;
+  align-items: end;
+}
+.own-stair-words {
+  min-width: 0;
+  padding-inline: var(--side);
+}
+.own-stair-body {
+  display: flex;
+  align-items: end;
+  min-width: 0;
+  color: var(--below, oklch(0.15 0.008 116));
+}
+.own-stair-body > i {
+  flex: none;
+  width: var(--side);
+  background: currentcolor;
+  margin-inline-end: -0.5px;
+}
+.own-stair-body > svg {
+  flex: 0 1 auto;
+  width: calc(var(--wide) * 1px);
+  min-width: 0;
+  max-width: calc(100% - 2 * var(--side));
+  height: auto;
+  fill: currentcolor;
+}
+@media (min-width: 64rem) {
+  .own-stair > div {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4rem;
+  }
+  .own-stair-words {
+    order: 2;
+    padding: 0 var(--side) 3rem 0;
+    max-width: calc(30rem + var(--side));
+  }
+}
+@media print {
+  .own-stair-body {
+    display: none;
+  }
+}
+
+/* Everybody on a step as wide as they are, and the title in the air above those who stand low. */
+.people-stair {
+  --rise: calc(17 * var(--cm));
+  position: relative;
+  overflow: clip;
+}
+.people-stair-title {
+  padding: clamp(1rem, 5vw, 4rem) var(--side) 1.5rem;
+}
+.people-stair-steps {
+  display: flex;
+  align-items: end;
+  padding-inline: var(--side);
+}
+.people-stair-steps > div {
+  position: relative;
+  flex: none;
+  width: calc(100% / var(--count));
+  display: grid;
+  justify-items: center;
+  color: var(--ink);
+}
+.people-stair-steps > div::after {
+  grid-row: 2;
+  grid-column: 1;
+  justify-self: stretch;
+  width: calc(100% + 0.5px);
+  height: calc(var(--at) * var(--rise) + 1rem);
+  background: var(--lime);
+  content: "";
+}
+.people-stair-steps > div:first-child::after {
+  margin-inline-start: calc(-1 * var(--side));
+  width: calc(100% + var(--side));
+}
+.people-stair-steps > div:last-child::after {
+  width: calc(100% + var(--side));
+}
+.people-stair-steps p {
+  grid-row: 2;
+  grid-column: 1;
+  z-index: 1;
+  align-self: start;
+  justify-self: stretch;
+  padding: 0.75rem 0.5rem 0 0;
+  font-family: var(--font-heading);
+}
+@media (min-width: 64rem) {
+  .people-stair {
+    --rise: calc(34 * var(--cm));
+  }
+  .people-stair-steps > div::after {
+    height: calc(var(--at) * var(--rise) + 7rem);
+  }
+  .people-stair-title {
+    position: absolute;
+    inset-inline: 0;
+    z-index: 1;
+    max-width: calc(var(--side) + 46rem);
+    padding-inline-end: 0;
+  }
+  .people-stair-steps {
+    padding-top: 6rem;
+  }
+}

@@ -35,6 +35,8 @@ export class ContentFile {
   readonly id: string;
   readonly name: string;
   readonly blocks: Block[];
+  /** The line on which the text begins. */
+  readonly #textAt: number;
   readonly #facts = new Map<string, Fact>();
   readonly #asked = new Set<string>();
 
@@ -62,11 +64,17 @@ export class ContentFile {
       last = { line: at + 2, text, rows: [] };
       this.#facts.set(key, last);
     }
+    this.#textAt = end + 2;
     this.blocks = readBlocks(lines.slice(end + 1), (at, what) => this.error(end + 2 + at, what));
   }
 
   error(line: number, what: string) {
     return new ContentError(this.name, line, what);
+  }
+
+  /** Something is wrong with a part of the text. */
+  wrongIn(block: Block, what: string) {
+    return this.error(this.#textAt + block.line, what);
   }
 
   /** Something is wrong with a fact, or it isn't there. */
