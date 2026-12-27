@@ -29,13 +29,13 @@ function read(body: Exclude<Body, null>) {
     const text = String(body);
     return { body, size: bytes(text), key: text as unknown };
   }
-  if (typeof Blob !== "undefined" && body instanceof Blob) {
+  if (body instanceof Blob) {
     return { body, size: body.size, key: body as unknown };
   }
   if (body instanceof ArrayBuffer || ArrayBuffer.isView(body)) {
     return { body: body as BodyInit, size: body.byteLength, key: body as unknown };
   }
-  if (typeof FormData !== "undefined" && body instanceof FormData) {
+  if (body instanceof FormData) {
     const parts = [...body].map(([name, value]) =>
       typeof value === "string"
         ? [name, value]
@@ -59,7 +59,7 @@ function createSender() {
 
   const send = (): boolean => {
     const { enabled = true, headers, onSent } = options;
-    if (!enabled || gone) return false;
+    if (!enabled) return false;
     try {
       const given = get();
       if (given === null) return false;
@@ -80,7 +80,7 @@ function createSender() {
         if (!ok && last === mine) last = undefined;
         if (!gone) onSent?.(ok);
       };
-      if (typeof Request === "function" && "keepalive" in Request.prototype) {
+      if ("keepalive" in Request.prototype) {
         fetch(url, { method: "POST", body, headers: all, keepalive: true }).then(
           (response) => ended(response.ok),
           () => ended(false),

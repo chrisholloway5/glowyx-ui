@@ -56,9 +56,8 @@ type SavePicker = (options: { suggestedName: string }) => Promise<{
 /** Where the person chose, or `undefined` where the browser can't ask. */
 async function chosen(name: string) {
   const pick = (window as unknown as { showSaveFilePicker?: SavePicker }).showSaveFilePicker;
-  if (!pick) return undefined;
   try {
-    return await pick.call(window, { suggestedName: name });
+    return await pick?.call(window, { suggestedName: name });
   } catch (error) {
     // Closed by the person. Anything else means that it can't be asked here.
     if ((error as Error).name === "AbortError") throw error;
@@ -79,6 +78,7 @@ const idle: DownloadState = { status: "idle", loaded: 0 };
 function createDownload(setState: (state: DownloadState) => void) {
   let current: { controller: AbortController; done: Promise<void> } | undefined;
   let gone = false;
+  let leaving = false;
 
   async function fetched(
     request: DownloadRequest,
@@ -166,7 +166,6 @@ function createDownload(setState: (state: DownloadState) => void) {
       }
       if (total !== undefined && loaded < total) throw new TypeError("The download was cut off");
       await sink.close();
-      signal.throwIfAborted();
       show({ ...state(), status: "success", speed: undefined });
     } catch (error) {
       await Promise.resolve(sink.drop()).catch(() => {});
@@ -212,12 +211,18 @@ function createDownload(setState: (state: DownloadState) => void) {
       setState(idle);
     },
     mount() {
-      gone = false;
+      gone = leaving = false;
     },
     leave() {
-      gone = true;
-      current?.controller.abort();
-      current = undefined;
+      leaving = true;
+      // Later: React's strict mode takes an effect away and brings it straight back, and a child's
+      // effect may start a download in between.
+      queueMicrotask(() => {
+        if (!leaving) return;
+        gone = true;
+        current?.controller.abort();
+        current = undefined;
+      });
     },
   };
 }

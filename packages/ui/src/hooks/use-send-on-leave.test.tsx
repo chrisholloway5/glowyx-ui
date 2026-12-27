@@ -1,5 +1,5 @@
 import { renderHook } from "@testing-library/react";
-import { createElement, StrictMode } from "react";
+import { createElement, StrictMode, useEffect } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { type UseSendOnLeaveOptions, useSendOnLeave } from "./use-send-on-leave.js";
@@ -59,16 +59,20 @@ describe("useSendOnLeave", () => {
     expect(type()).toBe("application/json");
   });
 
-  it("sends nothing for null, when switched off, or after it has gone", () => {
+  it("sends as soon as the page is hidden", () => {
+    hooked(() => "x");
+    hide();
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it("sends nothing for null or when switched off, and hears nothing once it has gone", () => {
     hooked(() => null);
     leave();
     hooked(() => "x", { enabled: false });
     leave();
     const hook = hooked(() => "y");
-    const { sendNow } = hook.result.current;
     hook.unmount();
     leave();
-    expect(sendNow()).toBe(false);
     expect(fetch).not.toHaveBeenCalled();
   });
 
@@ -108,8 +112,16 @@ describe("useSendOnLeave", () => {
       body = next;
       expect(sendNow()).toBe(true);
       expect(sendNow()).toBe(false);
+      expect(fetch.mock.lastCall?.[1].body).toBe(
+        Object.getPrototypeOf(next) === Object.prototype ? '{"a":1}' : next,
+      );
     }
     body = form("2");
+    expect(sendNow()).toBe(true);
+    // Another file alone is another body.
+    const other = form("2");
+    other.set("f", new File(["xy"], "x.txt", { lastModified: 1 }));
+    body = other;
     expect(sendNow()).toBe(true);
     expect(type(5)).toBe("text/own");
   });
@@ -124,6 +136,10 @@ describe("useSendOnLeave", () => {
     const data = new FormData();
     data.set("f", new File([new Uint8Array(70_000)], "big"));
     body = data;
+    expect(hook.result.current.sendNow()).toBe(false);
+    const long = new FormData();
+    long.set("a", "x".repeat(70_000));
+    body = long;
     expect(hook.result.current.sendNow()).toBe(false);
     expect(fetch).toHaveBeenCalledTimes(1);
     expect(warn.mock.calls[0]?.[0]).toContain("at most 65536 bytes");
@@ -181,6 +197,15 @@ describe("useSendOnLeave", () => {
     expect(hook.result.current.sendNow()).toBe(false);
     expect(beacon.mock.calls[1]?.[1]).toBe("words");
     expect(onSent.mock.calls).toEqual([[true], [false]]);
+  });
+
+  it("still sends by hand from a clean-up, which runs after its own", () => {
+    const hook = renderHook(() => {
+      const { sendNow } = useSendOnLeave("/last", () => "left");
+      useEffect(() => () => void sendNow(), [sendNow]);
+    });
+    hook.unmount();
+    expect(fetch).toHaveBeenCalledTimes(1);
   });
 
   it("reports what getBody throws", () => {

@@ -101,7 +101,6 @@ function createQueue<Job, Result>(setShown: (shown: Shown<Job, Result>) => void)
 
   const publish = () => {
     unschedule();
-    if (gone) return;
     let sum = 0;
     let counted = 0;
     let waiting = false;
@@ -235,7 +234,7 @@ function createQueue<Job, Result>(setShown: (shown: Shown<Job, Result>) => void)
         const id = options.getId ? options.getId(job) : String(count);
         const old = tasks.find((task) => task.id === id);
         if (old?.status === "waiting" || old?.status === "running") continue;
-        if (old) tasks = tasks.filter((task) => task !== old);
+        tasks = tasks.filter((task) => task !== old);
         tasks.push({ id, job, status: "waiting" });
       }
       go();

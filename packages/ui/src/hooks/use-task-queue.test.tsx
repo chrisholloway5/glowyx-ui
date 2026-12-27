@@ -1,5 +1,5 @@
 import { act, renderHook } from "@testing-library/react";
-import { StrictMode } from "react";
+import { StrictMode, useLayoutEffect } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { passTime } from "../../test/pass-time.js";
 import { type TaskRunContext, type UseTaskQueueOptions, useTaskQueue } from "./use-task-queue.js";
@@ -258,6 +258,7 @@ describe("useTaskQueue", () => {
       for (let i = 0; i <= 60; i += 1) call(0).onProgress(i);
     });
     await frame();
+    await frame();
     expect(draws - before).toBe(1);
   });
 
@@ -270,6 +271,102 @@ describe("useTaskQueue", () => {
     await frame();
     expect(hook.result.current.tasks[0]?.progress).toBe(20);
     vi.unstubAllGlobals();
+  });
+
+  it("counts only what isn't stopped, and runs while a job does or waits", async () => {
+    const { run, call } = jobs();
+    const hook = queue(run);
+    act(() => hook.result.current.add(["a", "b", "c"]));
+    act(() => hook.result.current.stop("2"));
+    await call(0).give();
+    await frame();
+    expect(hook.result.current.progress).toBe(50);
+    act(() => hook.result.current.pause());
+    // One runs still.
+    expect(hook.result.current).toMatchObject({ paused: true, running: true });
+    act(() => hook.result.current.stop());
+    act(() => hook.result.current.clear("1"));
+    expect(hook.result.current).toMatchObject({ progress: 0, running: false });
+  });
+
+  it("runs while the next one only waits out the pause, and calls done after the last", async () => {
+    vi.useFakeTimers();
+    const { run, call } = jobs();
+    const onDone = vi.fn();
+    const hook = queue(run, { pause: 1000, onDone });
+    act(() => hook.result.current.add(["a", "b"]));
+    await call(0).give();
+    await passTime(200);
+    expect(hook.result.current.running).toBe(true);
+    expect(onDone).not.toHaveBeenCalled();
+    await passTime(1000);
+    expect(states(hook)).toEqual(["done", "running"]);
+    await call(1).give();
+    expect(onDone).toHaveBeenCalledTimes(1);
+  });
+
+  it("tells each job's end once to onDone", async () => {
+    const { run, call } = jobs();
+    const onDone = vi.fn();
+    const hook = queue(run, { onDone, stopOnError: true });
+    act(() => hook.result.current.add("a"));
+    await call(0).give();
+    act(() => hook.result.current.add("b"));
+    await call(1).give();
+    expect(onDone.mock.calls[1]?.[0]).toHaveLength(1);
+    // A job that goes well pauses nothing.
+    expect(hook.result.current.paused).toBe(false);
+  });
+
+  it("takes no progress from a job that was stopped", async () => {
+    const { run, call } = jobs();
+    const hook = queue(run);
+    act(() => hook.result.current.add("a"));
+    act(() => hook.result.current.stop("1"));
+    act(() => call(0).onProgress(70));
+    await frame();
+    expect(hook.result.current.tasks[0]?.progress).toBeUndefined();
+  });
+
+  it("takes out one that runs and leaves the others at it", () => {
+    const { run, call } = jobs();
+    const hook = queue(run, { atOnce: 2 });
+    act(() => hook.result.current.add(["a", "b"]));
+    act(() => hook.result.current.clear("1"));
+    expect([call(0).signal.aborted, call(1).signal.aborted]).toEqual([true, false]);
+  });
+
+  it("adds no job twice that only waits", () => {
+    const { run } = jobs();
+    const hook = queue(run, { getId: (job) => job });
+    act(() => hook.result.current.add(["a", "b", "c"]));
+    act(() => hook.result.current.add("b"));
+    expect(order(hook)).toEqual(["a", "b", "c"]);
+  });
+
+  it("runs a job again that was added as the page came, under StrictMode", () => {
+    const { run } = jobs();
+    const hook = renderHook(
+      () => {
+        const tasks = useTaskQueue<string, string>(run, { getId: (job) => job });
+        const { add } = tasks;
+        useLayoutEffect(() => add("a"), [add]);
+        return tasks;
+      },
+      { wrapper: StrictMode },
+    );
+    expect(hook.result.current.tasks.map((task) => task.status)).toEqual(["running"]);
+    expect(run).toHaveBeenCalledTimes(2);
+  });
+
+  it("leaves no timer behind", async () => {
+    vi.useFakeTimers();
+    const { run, call } = jobs();
+    const hook = queue(run, { pause: 60_000 });
+    act(() => hook.result.current.add(["a", "b"]));
+    await call(0).give();
+    hook.unmount();
+    expect(vi.getTimerCount()).toBe(0);
   });
 
   it("aborts all on unmount and starts nothing after", async () => {

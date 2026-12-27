@@ -47,8 +47,8 @@ afterEach(() => {
 
 const serverLoad = vi.fn(async () => "no");
 
-function OnServer() {
-  const { status } = useLoad("server", serverLoad);
+function OnServer({ id = "server" }: { id?: string | null | undefined }) {
+  const { status } = useLoad(id, serverLoad);
   return createElement("p", null, status);
 }
 
@@ -263,7 +263,31 @@ describe("useLoad", () => {
     expect(load).toHaveBeenCalledTimes(4);
   });
 
+  it("loads nothing without a key, also when told to look again", async () => {
+    vi.useFakeTimers();
+    const load = vi.fn(async () => "no");
+    const hook = renderHook(() => useLoad(null, load, { again: { onFocus: true, every: 100 } }));
+    window.dispatchEvent(new Event("focus"));
+    await passTime(500);
+    await act(() => hook.result.current.reload());
+    act(() => hook.result.current.set("x"));
+    expect(load).not.toHaveBeenCalled();
+    expect(hook.result.current).toMatchObject({ status: "idle", data: undefined });
+  });
+
+  it("doesn't call a failed answer fresh", async () => {
+    const { load, call } = server();
+    const options = { freshFor: 60_000 };
+    const one = part("stale", load, options);
+    await call(0).give("good");
+    act(() => void one.result.current.reload());
+    await call(1).fail(new Error("no"));
+    part("stale", load, options);
+    expect(load).toHaveBeenCalledTimes(3);
+  });
+
   it("does nothing on a server", () => {
+    expect(renderToString(createElement(OnServer, { id: null }))).toBe("<p>idle</p>");
     expect(renderToString(createElement(OnServer))).toBe("<p>loading</p>");
     expect(serverLoad).not.toHaveBeenCalled();
   });

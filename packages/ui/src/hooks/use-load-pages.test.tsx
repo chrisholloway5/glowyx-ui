@@ -183,6 +183,14 @@ describe("useLoadPages", () => {
       void hook.result.current.reload();
     });
     expect(hook.result.current.items).toEqual([]);
+    expect(load).toHaveBeenCalledTimes(4);
+  });
+
+  it("is idle without a key from the start", () => {
+    const { load } = server();
+    const hook = list(load, {}, null);
+    expect(hook.result.current).toMatchObject({ status: "idle", hasMore: false, items: [] });
+    expect(load).not.toHaveBeenCalled();
   });
 
   it("adds on top, changes and removes, also with an answer on its way", async () => {

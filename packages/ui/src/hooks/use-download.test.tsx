@@ -1,5 +1,5 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
-import { createElement, StrictMode } from "react";
+import { createElement, StrictMode, useLayoutEffect } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fileNameOf } from "../lib/file-name-of.js";
@@ -65,6 +65,7 @@ describe("fileNameOf", () => {
     ['attachment; filename="C:\\\\temp\\\\x.exe"', "x.exe"],
     ["attachment; filename*=UTF-8''a%0d%0a%E2%80%AEgpj.exe", "agpj.exe"],
     ['attachment; filename=".."', null],
+    ['attachment; filename="."', null],
     ["attachment", null],
     ["", null],
   ])("reads %s", (header, name) => {
@@ -252,12 +253,161 @@ describe("useDownload", () => {
     await give(1);
     const { download } = hook.result.current;
     hook.unmount();
+    await act(async () => {});
     await waitFor(() => expect(cancel).toHaveBeenCalled());
     const fetch = vi.fn();
     vi.stubGlobal("fetch", fetch);
     await download("/x");
     expect(fetch).not.toHaveBeenCalled();
     expect(saved).toEqual([]);
+  });
+
+  it("shows the length before the first piece, and counts ten times a second at most", async () => {
+    let now = 1000;
+    vi.spyOn(Date, "now").mockImplementation(() => now);
+    const hook = hooked();
+    const { response, give, end } = answer({
+      "content-length": "30",
+      "content-encoding": "identity",
+    });
+    act(() => void hook.result.current.download(async () => response));
+    await waitFor(() => expect(hook.result.current.total).toBe(30));
+    await give(5);
+    expect(hook.result.current).toMatchObject({ loaded: 5, speed: undefined });
+    now += 50;
+    await give(5);
+    expect(hook.result.current.loaded).toBe(5);
+    now += 950;
+    await give(5);
+    expect(hook.result.current).toMatchObject({ loaded: 15, speed: 15, progress: 50 });
+    now += 50;
+    await give(1);
+    expect(hook.result.current.loaded).toBe(15);
+    await end();
+    // What came is kept with the fault.
+    await waitFor(() => expect(hook.result.current.status).toBe("error"));
+    expect(hook.result.current).toMatchObject({ loaded: 15, speed: undefined });
+  });
+
+  it("takes no length from a packed answer, or from none", async () => {
+    const hook = hooked();
+    for (const headers of [
+      { "content-length": "30", "content-encoding": "br" },
+      { "content-length": "0" },
+    ]) {
+      const { response, end } = answer(headers);
+      act(() => void hook.result.current.download(async () => response));
+      await act(async () => {});
+      expect(hook.result.current).toMatchObject({ status: "loading", total: undefined });
+      await end();
+    }
+  });
+
+  it("names a kind and a name where the answer has none", async () => {
+    const hook = hooked();
+    const { response, give, end } = answer();
+    Object.defineProperty(response, "url", { value: "http://localhost/r/data.bin" });
+    act(() => void hook.result.current.download(async () => response));
+    await give(1);
+    await end();
+    await waitFor(() => expect(hook.result.current.status).toBe("success"));
+    expect(saved).toEqual([{ name: "data.bin", size: 1, type: "application/octet-stream" }]);
+    await act(() => hook.result.current.download(async () => new Response(null, { status: 404 })));
+    expect(hook.result.current.error).toMatchObject({ message: "404" });
+    const picker = vi.fn(async () => {
+      throw new DOMException("closed", "AbortError");
+    });
+    vi.stubGlobal("showSaveFilePicker", picker);
+    await act(() => hook.result.current.download(async () => new Response("x"), { as: "ask" }));
+    expect(picker).toHaveBeenCalledWith({ suggestedName: "download" });
+  });
+
+  it("saves nothing that arrives after stop", async () => {
+    const hook = hooked();
+    let give!: (response: Response) => void;
+    act(
+      () =>
+        void hook.result.current.download(
+          () =>
+            new Promise<Response>((resolve) => {
+              give = resolve;
+            }),
+        ),
+    );
+    act(() => hook.result.current.stop());
+    await act(async () => give(new Response("late")));
+    await act(async () => {});
+    expect(saved).toEqual([]);
+  });
+
+  it("stops while the person chooses, while it writes and while it closes", async () => {
+    const hook = hooked();
+    const fetch = vi.fn(async () => new Response("hello"));
+    vi.stubGlobal("fetch", fetch);
+    let pick!: (handle: unknown) => void;
+    vi.stubGlobal(
+      "showSaveFilePicker",
+      () =>
+        new Promise((resolve) => {
+          pick = resolve;
+        }),
+    );
+    act(() => void hook.result.current.download("/a", { as: "ask" }));
+    act(() => hook.result.current.stop());
+    await act(async () => pick(undefined));
+    expect(fetch).not.toHaveBeenCalled();
+
+    let written!: () => void;
+    let closed!: () => void;
+    const file = {
+      write: vi.fn(
+        () =>
+          new Promise<void>((resolve) => {
+            written = resolve;
+          }),
+      ),
+      close: vi.fn(
+        () =>
+          new Promise<void>((resolve) => {
+            closed = resolve;
+          }),
+      ),
+      abort: vi.fn(async () => {}),
+    };
+    vi.stubGlobal("showSaveFilePicker", async () => ({ createWritable: async () => file }));
+    act(() => void hook.result.current.download("/a", { as: "ask" }));
+    await waitFor(() => expect(file.write).toHaveBeenCalled());
+    act(() => hook.result.current.stop());
+    await act(async () => written());
+    expect(file.close).not.toHaveBeenCalled();
+    expect(file.abort).toHaveBeenCalled();
+
+    file.write.mockImplementation(async () => {});
+    act(() => void hook.result.current.download("/a", { as: "ask" }));
+    await waitFor(() => expect(file.close).toHaveBeenCalled());
+    act(() => hook.result.current.stop());
+    // The next one has begun when the old one ends.
+    const next = answer();
+    vi.stubGlobal("showSaveFilePicker", undefined);
+    act(() => void hook.result.current.download(async () => next.response));
+    await act(async () => closed());
+    expect(hook.result.current.status).toBe("loading");
+    await next.end();
+    await waitFor(() => expect(hook.result.current.status).toBe("success"));
+  });
+
+  it("can be started as the page comes, under StrictMode", async () => {
+    const run = vi.fn(async () => new Response("x"));
+    const hook = renderHook(
+      () => {
+        const state = useDownload();
+        const { download } = state;
+        useLayoutEffect(() => void download(run), [download]);
+        return state;
+      },
+      { wrapper: StrictMode },
+    );
+    await waitFor(() => expect(hook.result.current.status).toBe("success"));
   });
 
   it("does nothing on a server", () => {

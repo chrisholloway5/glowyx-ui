@@ -49,7 +49,7 @@ export function sendWithProgress(
     };
     request.onabort = () => {
       end();
-      reject(signal?.reason ?? new DOMException("Aborted", "AbortError"));
+      reject(signal?.reason);
     };
     signal?.addEventListener("abort", stop, { once: true });
     request.send(body);

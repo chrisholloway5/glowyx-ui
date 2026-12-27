@@ -2,7 +2,7 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 import { StrictMode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { passTime } from "../../test/pass-time.js";
-import { sendWithProgress } from "../lib/send-with-progress.js";
+import { attempt, sendWithProgress } from "../lib/send-with-progress.js";
 import { type UseUploadOptions, useUpload } from "./use-upload.js";
 
 /** A server whose pieces the test answers by hand. */
@@ -284,11 +284,163 @@ describe("useUpload", () => {
     act(() => hook.result.current.pause());
     const same = file();
     act(() => hook.result.current.resume("film.mp4/10/5", same));
-    await waitFor(() => expect(begin).toHaveBeenLastCalledWith(same, expect.anything()));
+    await waitFor(() => expect(begin).toHaveBeenCalledTimes(2));
+    expect(begin.mock.lastCall?.[0]).toBe(same);
     act(() => hook.result.current.pause());
     act(() => hook.result.current.resume("film.mp4/10/5", file(11)));
     await waitFor(() => expect(begin).toHaveBeenCalledTimes(3));
-    expect(begin).toHaveBeenLastCalledWith(same, expect.anything());
+    expect(begin.mock.lastCall?.[0]).toBe(same);
+  });
+});
+
+describe("useUpload, the fine print", () => {
+  it("uses the functions and numbers of the last drawing", async () => {
+    const first = server();
+    const second = server();
+    const hook = renderHook((options: UseUploadOptions) => useUpload(options), {
+      initialProps: first as UseUploadOptions,
+    });
+    hook.rerender(second);
+    act(() => hook.result.current.upload(file()));
+    await waitFor(() => expect(second.pieces).toHaveLength(1));
+    expect(first.begin).not.toHaveBeenCalled();
+  });
+
+  it("forgets only what was cancelled, also while it was being opened", async () => {
+    let open!: (answer: { id: string }) => void;
+    const { send, finish, piece, pieces } = server();
+    const begin = vi.fn<UseUploadOptions["begin"]>(async (given) => ({ id: given.name }));
+    const hook = uploads({ begin, send, finish, pieceSize: 5, atOnce: 1, rememberKey: "two" });
+    act(() => hook.result.current.upload(file(10, "a")));
+    await waitFor(() => expect(pieces).toHaveLength(1));
+    await piece(0).give("t0");
+    act(() => hook.result.current.pause());
+    act(() => hook.result.current.upload(file(10, "b")));
+    await waitFor(() => expect(pieces).toHaveLength(3));
+    act(() => hook.result.current.cancel("b/10/5"));
+    await waitFor(() => expect(localStorage.getItem("two")).not.toContain('"b/10/5"'));
+    expect(localStorage.getItem("two")).toContain('"a/10/5"');
+
+    begin.mockReturnValueOnce(
+      new Promise((resolve) => {
+        open = resolve;
+      }),
+    );
+    act(() => hook.result.current.upload(file(10, "c")));
+    act(() => hook.result.current.cancel("c/10/5"));
+    await act(async () => open({ id: "never" }));
+    act(() => hook.result.current.upload(file(10, "c")));
+    await waitFor(() => expect(begin).toHaveBeenCalledTimes(4));
+    expect(begin.mock.lastCall?.[1].id).toBeUndefined();
+  });
+
+  it("stores the id before the first piece has arrived", async () => {
+    const { begin, send, finish } = server();
+    const hook = uploads({ begin, send, finish, rememberKey: "early" });
+    act(() => hook.result.current.upload(file()));
+    await waitFor(() => expect(localStorage.getItem("early")).toContain("u1"));
+  });
+
+  it("knows a piece without a tag after a new load", async () => {
+    const first = server();
+    const options = { pieceSize: 5, atOnce: 1, rememberKey: "bare" };
+    const one = uploads({ ...first, ...options });
+    act(() => one.result.current.upload(file()));
+    await waitFor(() => expect(first.pieces).toHaveLength(1));
+    await first.piece(0).give();
+    await waitFor(() => expect(localStorage.getItem("bare")).toContain('"0"'));
+    one.unmount();
+    const second = server();
+    const two = uploads({ ...second, ...options });
+    act(() => two.result.current.upload(file()));
+    await waitFor(() => expect(second.pieces).toHaveLength(1));
+    expect(second.piece(0).index).toBe(1);
+    expect(two.result.current.files[0]?.progress).toBe(50);
+    await second.piece(0).give();
+    await waitFor(() => expect(second.finish).toHaveBeenCalled());
+    expect(second.finish.mock.calls[0]?.[0].tags).toStrictEqual([undefined, undefined]);
+  });
+
+  it("counts each piece once, and hears nothing of one that has ended", async () => {
+    vi.useFakeTimers();
+    const { begin, send, finish, piece } = server();
+    const hook = uploads({ begin, send, finish, pieceSize: 100, atOnce: 1 });
+    act(() => hook.result.current.upload(file(400)));
+    await passTime(1000);
+    expect(hook.result.current.files[0]?.speed).toBeUndefined();
+    await piece(0).give();
+    await passTime(200);
+    expect(hook.result.current.files[0]?.progress).toBe(25);
+    act(() => piece(0).onProgress(100));
+    await passTime(200);
+    expect(hook.result.current.files[0]?.progress).toBe(25);
+    act(() => piece(1).onProgress(50));
+    act(() => hook.result.current.pause());
+    act(() => piece(1).onProgress(100));
+    await passTime(200);
+    expect(hook.result.current.files[0]?.progress).toBe(37.5);
+    act(() => hook.result.current.resume());
+    await passTime(200);
+    expect(hook.result.current.files[0]?.speed).toBeUndefined();
+  });
+
+  it("shows no time left for a file that has arrived, and no odd number for one of no bytes", async () => {
+    vi.useFakeTimers();
+    const { begin, send, finish, piece } = server();
+    let end!: () => void;
+    finish.mockReturnValueOnce(
+      new Promise<void>((resolve) => {
+        end = resolve;
+      }),
+    );
+    const hook = uploads({ begin, send, finish });
+    act(() => hook.result.current.upload(file(0)));
+    await passTime(200);
+    expect(hook.result.current.files[0]?.progress).toBe(0);
+    await act(async () => end());
+    await passTime(200);
+    act(() => hook.result.current.upload(file(100, "x")));
+    await passTime(1000);
+    act(() => piece(0).onProgress(50));
+    await passTime(200);
+    expect(hook.result.current.files[1]?.left).toBeGreaterThan(0);
+    await piece(0).give();
+    await passTime(200);
+    expect(hook.result.current.files[1]).toMatchObject({ status: "success", left: undefined });
+  });
+});
+
+describe("attempt", () => {
+  it("tries so many times more, with a pause before each", async () => {
+    vi.useFakeTimers();
+    const task = vi.fn(async () => {
+      throw new Error("no");
+    });
+    const done = expect(attempt(task, 2, new AbortController().signal)).rejects.toThrow("no");
+    await passTime(0);
+    expect(task).toHaveBeenCalledTimes(1);
+    await passTime(5000);
+    await done;
+    expect(task).toHaveBeenCalledTimes(3);
+  });
+
+  it("neither starts nor repeats once it is stopped, also while there is no network", async () => {
+    const controller = new AbortController();
+    const task = vi.fn(async () => {
+      controller.abort(new Error("enough"));
+      throw new Error("no");
+    });
+    await expect(attempt(task, 5, controller.signal)).rejects.toThrow("enough");
+    await expect(attempt(task, 5, controller.signal)).rejects.toThrow("enough");
+    expect(task).toHaveBeenCalledTimes(1);
+
+    online = false;
+    const waiting = new AbortController();
+    const removed = vi.spyOn(window, "removeEventListener");
+    const stopped = attempt(task, 5, waiting.signal);
+    waiting.abort(new Error("gone"));
+    await expect(stopped).rejects.toThrow("gone");
+    expect(removed).toHaveBeenCalledWith("online", expect.any(Function));
   });
 });
 
@@ -337,6 +489,26 @@ describe("sendWithProgress", () => {
     await expect(sent).resolves.toEqual({ status: 201, text: "ok" });
     expect(onProgress.mock.calls).toEqual([[25]]);
     expect(Request.last).toMatchObject({ method: "PUT", headers: ["x-a: 1"], body: "body" });
+  });
+
+  it("lets go of the signal however it ends, and ignores a total that says nothing", async () => {
+    const controller = new AbortController();
+    const removed = vi.spyOn(controller.signal, "removeEventListener");
+    const onProgress = vi.fn();
+    const one = sendWithProgress("/a", "x", { signal: controller.signal, onProgress });
+    Request.last.upload.onprogress?.({ lengthComputable: true, loaded: 1, total: 0 });
+    Request.last.upload.onprogress?.({ lengthComputable: false, loaded: 1, total: 4 });
+    Request.last.onload?.();
+    await one;
+    const two = sendWithProgress("/a", "x", { signal: controller.signal });
+    expect(Request.last.upload.onprogress).toBeUndefined();
+    Request.last.onerror?.();
+    await two.catch(() => {});
+    const three = sendWithProgress("/a", "x", { signal: controller.signal });
+    Request.last.abort();
+    await three.catch(() => {});
+    expect(removed).toHaveBeenCalledTimes(3);
+    expect(onProgress).not.toHaveBeenCalled();
   });
 
   it("rejects without an answer, and when stopped", async () => {

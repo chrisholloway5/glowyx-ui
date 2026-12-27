@@ -100,6 +100,7 @@ function start<T>(key: string, load: Load<T>, tries: number): Promise<void> {
   const settle = (state: State) => {
     // Something later has taken its place.
     if (entry.run !== run) return;
+    if (state.status === "success") entry.at = Date.now();
     entry.run = undefined;
     put(key, entry, state);
     done();
@@ -108,10 +109,7 @@ function start<T>(key: string, load: Load<T>, tries: number): Promise<void> {
     signal,
     attempts: tries + 1,
   }).then(
-    (data) => {
-      if (entry.run === run) entry.at = Date.now();
-      settle({ data, status: "success" });
-    },
+    (data) => settle({ data, status: "success" }),
     (error: unknown) => settle({ ...entry.state, status: "error", error }),
   );
   return run.done;
@@ -150,7 +148,7 @@ function hold(key: string, freshFor: number) {
 
 /** The entry of a key that some part still wants. */
 function wanted(key: string | null): Entry | undefined {
-  const entry = key === null ? undefined : entries.get(key);
+  const entry = entries.get(key as string);
   return entry && entry.users > 0 ? entry : undefined;
 }
 
@@ -182,7 +180,7 @@ export function useLoad<T>(
       set.add(listener);
       return () => {
         set.delete(listener);
-        if (set.size === 0 && listeners.get(key) === set) listeners.delete(key);
+        if (set.size === 0) listeners.delete(key);
       };
     },
     [key],

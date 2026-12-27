@@ -1,6 +1,6 @@
 "use client";
 
-import { useInsertionEffect, useRef, useState } from "react";
+import { useInsertionEffect, useRef } from "react";
 import { attempt } from "../lib/send-with-progress.js";
 import type { LoadStatus } from "./use-load.js";
 import { useRemembered } from "./use-remembered.js";
@@ -92,22 +92,19 @@ const fingerprint = (file: File) => `${file.name}/${file.size}/${file.lastModifi
  */
 export function useUpload(options: UseUploadOptions): UseUploadReturn {
   const stored = useRemembered<Record<string, Sent>>(options.rememberKey, { defaultValue: {} });
-  // What this visit knows. It counts before what is stored, which is drawn a moment later.
-  const [known] = useState(() => new Map<string, Sent>());
   const latest = useRef({ options, stored });
   useInsertionEffect(() => {
     latest.current = { options, stored };
   });
 
   const forget = (id: string) => {
-    known.delete(id);
     latest.current.stored.setValue(({ [id]: _, ...rest }) => rest);
   };
 
   const run = async (job: Job, { signal, onProgress }: TaskRunContext) => {
     const { begin, send, finish, atOnce = 3, tries = 4 } = latest.current.options;
     const { file, id } = job;
-    const before = known.get(id) ?? latest.current.stored.value[id];
+    const before = latest.current.stored.value[id];
     const begun = await attempt(() => begin(file, { signal, id: before?.id }), tries, signal);
     signal.throwIfAborted();
     const same = before?.id === begun.id ? before : undefined;
@@ -117,7 +114,6 @@ export function useUpload(options: UseUploadOptions): UseUploadReturn {
       tags: { ...same?.tags },
     };
     const keep = () => {
-      known.set(id, sent);
       latest.current.stored.setValue((all) => ({ ...all, [id]: { ...sent } }));
     };
     keep();
