@@ -137,6 +137,22 @@ describe("useSpring", () => {
     expect(onFrame).toHaveBeenLastCalledWith(100);
   });
 
+  it("reports an onFrame that throws, and leaves the page where it is", () => {
+    const report = vi.fn();
+    vi.stubGlobal("reportError", report);
+    const fault = new Error("No such element");
+    const { result } = renderHook(() =>
+      useSpring(3, {
+        onFrame: () => {
+          throw fault;
+        },
+      }),
+    );
+    vi.unstubAllGlobals();
+    expect(result.current).toBe(3);
+    expect(report).toHaveBeenCalledWith(fault);
+  });
+
   it("asks for no frame once it is still, nor after unmounting", () => {
     const onFrame = vi.fn<OnFrame>();
     const { rerender, unmount } = renderHook(

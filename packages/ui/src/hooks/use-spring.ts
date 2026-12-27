@@ -40,8 +40,13 @@ export function useSpring(
 
   const show = useStableCallback(() => {
     const { x } = spring.current;
-    if (onFrame) onFrame(x);
-    else setShown(x);
+    if (!onFrame) return setShown(x);
+    try {
+      onFrame(x);
+    } catch (error) {
+      // In an effect it would take the whole page away.
+      reportError(error);
+    }
   });
   /** Moves it on, and says whether it has arrived. */
   const step = useStableCallback((delta: number) => {
