@@ -15,7 +15,7 @@ export default function EventStripVariant({ rowHeight, state }: CombinationOf<ty
       loading={state === "loading"}
       rowHeight={rowHeight}
       locale="en-US"
-      className="w-80"
+      className="w-72"
     />
   );
 }

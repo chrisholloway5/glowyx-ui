@@ -225,6 +225,8 @@ export const UptimeBar = forwardRef<HTMLElement, UptimeBarProps>(function Uptime
       {...props}
       ref={useMergedRefs(ref, rootRef)}
       slot={slot}
+      // Nothing in it has a width of its own: in a row that doesn't stretch it would be 0 wide.
+      classes="w-full"
       empty={bars.length === 0}
       summaryText={labels.summary(
         bars.length,

@@ -332,15 +332,28 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BulletChart(
           </caption>
           <thead>
             <tr>
-              <th scope="col" className={cn(head, "pe-3 text-start")}>
+              <th
+                data-slot={`${slot}-head-name`}
+                scope="col"
+                className={cn(head, "pe-3 text-start")}
+              >
                 {indexLabel ?? index}
               </th>
-              {upright ? null : <td className="w-full" />}
-              <th scope="col" className={cn(head, "ps-3 text-end")}>
+              {upright ? null : <td data-slot={`${slot}-head-drawing`} className="w-full" />}
+              <th
+                data-slot={`${slot}-head-value`}
+                scope="col"
+                className={cn(head, "ps-3 text-end")}
+              >
                 {valueLabel}
               </th>
               {extras.map((e) => (
-                <th key={e.key} scope="col" className={cn(head, "ps-3 text-end", "@max-md:p-0")}>
+                <th
+                  data-slot={`${slot}-head-${e.key}`}
+                  key={e.key}
+                  scope="col"
+                  className={cn(head, "ps-3 text-end", "@max-md:p-0")}
+                >
                   <span data-slot={`${slot}-head`} className={extra}>
                     {e.head}
                   </span>
@@ -352,21 +365,27 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BulletChart(
             {rows.map((r) => (
               <tr key={r.name} data-slot={`${slot}-row`}>
                 <th
+                  data-slot={`${slot}-row-name`}
                   scope="row"
                   className={cn(cell, "max-w-40 pe-3 text-start font-normal wrap-anywhere")}
                 >
                   {name(r)}
                 </th>
                 {upright ? null : (
-                  <td aria-hidden="true" className={cell}>
+                  <td data-slot={`${slot}-cell-drawing`} aria-hidden="true" className={cell}>
                     {drawing(r)}
                   </td>
                 )}
-                <td className={number} suppressHydrationWarning>
+                <td data-slot={`${slot}-cell-value`} className={number} suppressHydrationWarning>
                   <bdi suppressHydrationWarning>{r.valueText}</bdi>
                 </td>
                 {extras.map((e) => (
-                  <td key={e.key} className={cn(number, "@max-md:p-0")} suppressHydrationWarning>
+                  <td
+                    data-slot={`${slot}-cell-${e.key}`}
+                    key={e.key}
+                    className={cn(number, "@max-md:p-0")}
+                    suppressHydrationWarning
+                  >
                     <span data-slot={`${slot}-${e.key}-text`} className={extra}>
                       <bdi suppressHydrationWarning>
                         {e.key === "target"

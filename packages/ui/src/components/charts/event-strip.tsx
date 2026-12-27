@@ -237,6 +237,8 @@ export const EventStrip = forwardRef<HTMLElement, EventStripProps>(function Even
       {...props}
       ref={useMergedRefs(ref, rootRef)}
       slot={slot}
+      // Nothing in it has a width of its own: in a row that doesn't stretch it would be 0 wide.
+      classes="w-full"
       empty={rows.length === 0 || (total === 0 && !places.rows.some((row) => row.unaligned))}
       summaryText={labels.summary(labels.events(total), rows.length)}
       table={{
@@ -292,9 +294,10 @@ export const EventStrip = forwardRef<HTMLElement, EventStripProps>(function Even
                   <svg
                     data-slot={`${slot}-strokes`}
                     aria-hidden="true"
-                    viewBox={`0 0 ${EVENT_SLOTS} 1`}
+                    // One place wider on each side, for the strokes at the very ends.
+                    viewBox={`-1 0 ${EVENT_SLOTS + 2} 1`}
                     preserveAspectRatio="none"
-                    className="absolute inset-y-1 h-[calc(100%-0.5rem)] w-full overflow-visible [print-color-adjust:exact]"
+                    className="absolute inset-y-1 h-[calc(100%-0.5rem)] w-full overflow-hidden [print-color-adjust:exact]"
                   >
                     {eventPaths(places.rows[i]?.slots ?? new Map()).map(({ strength, d }) => (
                       <path

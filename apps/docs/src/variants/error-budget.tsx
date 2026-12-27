@@ -18,7 +18,7 @@ export default function ErrorBudgetVariant({ size, state }: CombinationOf<typeof
       loading={state === "loading"}
       size={size}
       locale="en-US"
-      className="w-80"
+      className="w-72"
     />
   );
 }

@@ -75,6 +75,7 @@ export const ErrorBudget = forwardRef<HTMLElement, ErrorBudgetProps>(function Er
     locale: given,
     indexLabel,
     summary = false,
+    className,
     ...props
   },
   ref: ForwardedRef<HTMLElement>,
@@ -137,6 +138,7 @@ export const ErrorBudget = forwardRef<HTMLElement, ErrorBudgetProps>(function Er
       {...props}
       ref={ref}
       slot={slot}
+      className={cn("w-full", className)}
       locale={locale}
       summary={summary}
       indexLabel={indexLabel ?? labels.time}
