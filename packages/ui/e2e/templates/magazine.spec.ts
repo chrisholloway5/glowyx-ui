@@ -211,6 +211,23 @@ test.describe("the front page", () => {
     await expect(page).toHaveURL(/\/archive\/?$/);
   });
 
+  test("leaves room below its last pieces, before the ground turns yellow", async ({ page }) => {
+    await open(page, "/");
+    const letter = page.locator("main section.in-sky");
+    await expect(letter).toHaveCount(1);
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      const room = await letter.evaluate((below) => {
+        const above = below.previousElementSibling;
+        const ends = [...(above?.querySelectorAll("a, p, img, svg") ?? [])].map(
+          (each) => each.getBoundingClientRect().bottom,
+        );
+        return below.getBoundingClientRect().top - Math.max(...ends);
+      });
+      expect(room, String(width)).toBeGreaterThan(40);
+    }
+  });
+
   test("has the name as its only h1, and a small one once that has gone", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await open(page, "/");
@@ -382,6 +399,24 @@ test.describe("the archive", () => {
     await expect(rows(page)).toHaveCount(having.length);
   });
 
+  test("searches for what somebody typed before the page woke up", async ({ page }) => {
+    await open(page, "/about/");
+    let wake = () => {};
+    const awake = new Promise<void>((done) => {
+      wake = done;
+    });
+    await page.route("**/*.js", async (route) => {
+      await awake;
+      await route.fallback();
+    });
+    await page.goto(new URL("../archive/", page.url()).href, { waitUntil: "commit" });
+    await field(page).pressSequentially("planks");
+    wake();
+    await expect(page).toHaveURL(/[?&]find=planks/);
+    await expect(field(page)).toHaveValue("planks");
+    await expect(rows(page)).not.toHaveCount(articles.length);
+  });
+
   test("asks for the words of the pieces only when somebody searches", async ({ page }) => {
     const asked: string[] = [];
     page.on("request", (request) => {
@@ -428,7 +463,7 @@ test.describe("letters by mail", () => {
     expect(await kept(page)).toMatchObject({ email: "robin@example.com", isCertain: false });
 
     // To open the link of the mail does nothing yet.
-    await page.goto(new URL("confirm/", page.url().replace(/\?.*$/, "")).href);
+    await page.goto(new URL("confirm/#k7Qx", page.url().replace(/\?.*$/, "")).href);
     await expect(page.getByRole("heading", { name: "Shall these letters" })).toBeVisible();
     await expect(page.locator("main li")).toHaveText(["The Sunday letter", "Kitchen"]);
     expect(await kept(page)).toMatchObject({ isCertain: false });
@@ -437,6 +472,8 @@ test.describe("letters by mail", () => {
     expect(await kept(page)).toMatchObject({ isCertain: true });
 
     await page.getByRole("link", { name: "Change your letters" }).click();
+    // Whose letters they are, a server knows by this alone.
+    await expect(page).toHaveURL(/\/letters\/yours\/?#k7Qx$/);
     await expect(page.getByRole("heading", { name: "Your letters", level: 2 })).toBeVisible();
     await page.getByRole("checkbox", { name: /Kitchen/ }).uncheck();
     await button(page, "Save").click();
@@ -622,6 +659,8 @@ test("the search on the page of a wrong address looks in the archive", async ({ 
   await field.fill("drainpipe");
   await field.press("Enter");
   await expect(page).toHaveURL(/\/archive\/?\?.*drainpipe/);
+  // The host of the docs sends on from "/archive?…" to "/archive/?…", which the server of these checks doesn't.
+  await page.goto(page.url().replace(/\/archive\?/, "/archive/?"));
   await expect(page.getByRole("searchbox", { name: "Find in all pieces" })).toHaveValue(
     "drainpipe",
   );
