@@ -93,7 +93,6 @@ export default {
       sections: ["not-found-page"],
     },
   ],
-  libs: ["structured-data"],
   look: {
     pairing: "font-pairing-newsroom",
     settings: {

@@ -1,5 +1,5 @@
 import { cn } from "cn";
-import { Container } from "glowyx-ui";
+import { Container, StructuredData } from "glowyx-ui";
 import type { Metadata } from "next";
 import { AllStairs } from "@/components/all-stairs";
 import { CtaLight } from "@/components/cta-light/cta-light";
@@ -17,7 +17,6 @@ import { pages, site } from "@/content/site";
 import { metadataOf } from "@/lib/metadata";
 import { officeSchema } from "@/lib/office-schema";
 import { allProjects, projectsOnHome } from "@/lib/projects";
-import { StructuredData } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   ...metadataOf(pages.home),

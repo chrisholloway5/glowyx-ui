@@ -1,11 +1,13 @@
 import { cn } from "cn";
 import {
+  breadcrumbSchema,
   buttonVariants,
   Container,
   Section,
   SectionDescription,
   SectionHeader,
   SectionTitle,
+  StructuredData,
 } from "glowyx-ui";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -24,7 +26,6 @@ import { currency, locale, words } from "@/content/words";
 import { addressesOf } from "@/lib/addresses";
 import { metadataOf } from "@/lib/metadata";
 import { allServices, type Service } from "@/lib/services";
-import { breadcrumbSchema, StructuredData } from "@/lib/structured-data";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => addressesOf("service", allServices());

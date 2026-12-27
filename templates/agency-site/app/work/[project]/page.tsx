@@ -1,3 +1,4 @@
+import { breadcrumbSchema, StructuredData } from "glowyx-ui";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CaseStudy } from "@/components/case-study/case-study";
@@ -12,7 +13,6 @@ import { chaptersOf } from "@/lib/chapters";
 import { metadataOf } from "@/lib/metadata";
 import { allProjects, projectsAfter } from "@/lib/projects";
 import { allServices } from "@/lib/services";
-import { breadcrumbSchema, StructuredData } from "@/lib/structured-data";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => addressesOf("project", allProjects());

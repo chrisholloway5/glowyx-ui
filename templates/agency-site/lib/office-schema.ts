@@ -1,6 +1,6 @@
+import type { SchemaObject } from "glowyx-ui";
 import { address, email, name, phone, since, url } from "@/content/office";
 import { site } from "@/content/site";
-import type { SchemaObject } from "./structured-data";
 
 /** The office in the words of search engines. For a law firm write "LegalService", for others "ProfessionalService". */
 export const officeSchema = (): SchemaObject => ({

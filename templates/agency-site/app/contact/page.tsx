@@ -1,4 +1,4 @@
-import { Link, Section, SectionTitle } from "glowyx-ui";
+import { Link, Section, SectionTitle, StructuredData } from "glowyx-ui";
 import { ContactBooking } from "@/components/contact-booking/contact-booking";
 import { Face } from "@/components/face";
 import { Flight } from "@/components/flight";
@@ -12,7 +12,6 @@ import { metadataOf } from "@/lib/metadata";
 import { officeSchema } from "@/lib/office-schema";
 import { allPeople } from "@/lib/people";
 import { allServices } from "@/lib/services";
-import { StructuredData } from "@/lib/structured-data";
 
 export const metadata = metadataOf(pages.contact);
 
