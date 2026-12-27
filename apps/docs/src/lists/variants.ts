@@ -4,6 +4,11 @@ import type { ComponentType } from "react";
 
 /** What draws one combination of a piece's variants, for each piece that has some. */
 export const drawings = {
+  "access-explainer": () => import("../variants/access-explainer.tsx"),
+  "access-gate": () => import("../variants/access-gate.tsx"),
+  "access-list": () => import("../variants/access-list.tsx"),
+  "access-list-add": () => import("../variants/access-list-add.tsx"),
+  "access-list-link": () => import("../variants/access-list-link.tsx"),
   accordion: () => import("../variants/accordion.tsx"),
   "action-sheet": () => import("../variants/action-sheet.tsx"),
   "activity-feed": () => import("../variants/activity-feed.tsx"),
@@ -296,6 +301,7 @@ export const drawings = {
   "image-trail": () => import("../variants/image-trail.tsx"),
   indicator: () => import("../variants/indicator.tsx"),
   "info-tip": () => import("../variants/info-tip.tsx"),
+  "inherited-setting": () => import("../variants/inherited-setting.tsx"),
   "inline-assist": () => import("../variants/inline-assist.tsx"),
   "inline-code": () => import("../variants/inline-code.tsx"),
   "inline-edit": () => import("../variants/inline-edit.tsx"),
@@ -501,6 +507,7 @@ export const drawings = {
   "review-form": () => import("../variants/review-form.tsx"),
   "rich-text-editor": () => import("../variants/rich-text-editor.tsx"),
   "ridgeline-chart": () => import("../variants/ridgeline-chart.tsx"),
+  "rights-table": () => import("../variants/rights-table.tsx"),
   "sandbox-preview": () => import("../variants/sandbox-preview.tsx"),
   "save-bar": () => import("../variants/save-bar.tsx"),
   "save-status": () => import("../variants/save-status.tsx"),

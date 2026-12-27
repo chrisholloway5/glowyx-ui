@@ -28,6 +28,26 @@
       "types": "./dist/theme-only.css.d.ts",
       "default": "./dist/theme-only.css"
     },
+    "./access-explainer": {
+      "types": "./dist/components/ui/access-explainer.d.ts",
+      "default": "./dist/components/ui/access-explainer.js"
+    },
+    "./access-gate": {
+      "types": "./dist/components/ui/access-gate.d.ts",
+      "default": "./dist/components/ui/access-gate.js"
+    },
+    "./access-list": {
+      "types": "./dist/components/ui/access-list.d.ts",
+      "default": "./dist/components/ui/access-list.js"
+    },
+    "./access-list-add": {
+      "types": "./dist/components/ui/access-list-add.d.ts",
+      "default": "./dist/components/ui/access-list-add.js"
+    },
+    "./access-list-link": {
+      "types": "./dist/components/ui/access-list-link.d.ts",
+      "default": "./dist/components/ui/access-list-link.js"
+    },
     "./accordion": {
       "types": "./dist/components/ui/accordion.d.ts",
       "default": "./dist/components/ui/accordion.js"
@@ -1636,6 +1656,10 @@
       "types": "./dist/components/ui/info-tip.d.ts",
       "default": "./dist/components/ui/info-tip.js"
     },
+    "./inherited-setting": {
+      "types": "./dist/components/ui/inherited-setting.d.ts",
+      "default": "./dist/components/ui/inherited-setting.js"
+    },
     "./inline-assist": {
       "types": "./dist/components/ui/inline-assist.d.ts",
       "default": "./dist/components/ui/inline-assist.js"
@@ -2675,6 +2699,14 @@
     "./ridgeline-chart": {
       "types": "./dist/components/charts/ridgeline-chart.d.ts",
       "default": "./dist/components/charts/ridgeline-chart.js"
+    },
+    "./right-source": {
+      "types": "./dist/lib/right-source.d.ts",
+      "default": "./dist/lib/right-source.js"
+    },
+    "./rights-table": {
+      "types": "./dist/components/ui/rights-table.d.ts",
+      "default": "./dist/components/ui/rights-table.js"
     },
     "./rotating-text": {
       "types": "./dist/components/effects/rotating-text.d.ts",

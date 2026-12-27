@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->706 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->143 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->713 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->143 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -10,14 +10,14 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 <!-- sync:contents -->
 
-[Forms and inputs](#forms-and-inputs) (97) ·
+[Forms and inputs](#forms-and-inputs) (99) ·
 [Dates and times](#dates-and-times) (46) ·
-[Data display](#data-display) (75) ·
+[Data display](#data-display) (79) ·
 [Media](#media) (36) ·
 [Navigation](#navigation) (45) ·
 [Layout](#layout) (23) ·
 [Overlays](#overlays) (29) ·
-[Feedback](#feedback) (50) ·
+[Feedback](#feedback) (51) ·
 [Charts](#charts) (76) ·
 [Text effects](#text-effects) (16) ·
 [Background effects](#background-effects) (9) ·
@@ -77,6 +77,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Form Layout](https://glowyx-ui.com/docs/components/form-layout/) | Sections, columns and action rows that keep long forms easy to read. |
 | [Icon Button](https://glowyx-ui.com/docs/components/icon-button/) | A button with only an icon, that always has a name and shows it in a tooltip. |
 | [Info Tip](https://glowyx-ui.com/docs/components/info-tip/) | A small button beside a label that explains a term, by mouse, finger and keys. |
+| [Inherited Setting](https://glowyx-ui.com/docs/components/inherited-setting/) | A setting that comes from above, with an own value for those who want one. |
 | [Inline Edit](https://glowyx-ui.com/docs/components/inline-edit/) | Text that turns into a field where it stands, and saves or takes back the change. |
 | [Input](https://glowyx-ui.com/docs/components/input/) | A text field with a visible focus ring and an invalid state. |
 | [Input Group](https://glowyx-ui.com/docs/components/input-group/) | One frame around an input with icons, text, buttons or a select at its sides. |
@@ -114,6 +115,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Request Builder](https://glowyx-ui.com/docs/components/request-builder/) | Puts an API call together: method, address, parameters, headers and body, then sends it. |
 | [Resizable Textarea](https://glowyx-ui.com/docs/components/resizable-textarea/) | A text area with a handle that also works by finger and by keys, and row limits. |
 | [Rich Text Editor](https://glowyx-ui.com/docs/components/rich-text-editor/) | Formatted text with headings, lists and links, for comments, articles and mails. |
+| [Rights Table](https://glowyx-ui.com/docs/components/rights-table/) | Who may do what: roles across, rights down, and what changed before it is saved. |
 | [Save Status](https://glowyx-ui.com/docs/components/save-status/) | Says that a field or page saves itself: saving, saved, or not saved with a retry. |
 | [Schema Form](https://glowyx-ui.com/docs/components/schema-form/) | Draws a whole form from a list of its fields, with your own controls where needed. |
 | [Scope Picker](https://glowyx-ui.com/docs/components/scope-picker/) | Choose parts of an organisation, with or without what is below, and except some. |
@@ -195,6 +197,10 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 | Name | What it is |
 |---|---|
+| [Access Explainer](https://glowyx-ui.com/docs/components/access-explainer/) | Says why somebody can or can't open a thing, and what decides it. |
+| [Access List](https://glowyx-ui.com/docs/components/access-list/) | Who may see or change something: people and groups, each with a right. |
+| [Access List Add](https://glowyx-ui.com/docs/components/access-list-add/) | Adds people to who has access, with a right and a note. |
+| [Access List Link](https://glowyx-ui.com/docs/components/access-list-link/) | Who gets in with a link, and the address to copy. |
 | [Activity Feed](https://glowyx-ui.com/docs/components/activity-feed/) | Who did what and when: a history of people's actions, grouped by day. |
 | [Approval Chain](https://glowyx-ui.com/docs/components/approval-chain/) | Who has to agree, in which order, who did, and whose turn it is. |
 | [Article Parts](https://glowyx-ui.com/docs/components/article-parts/) | The card, the byline and the topics that every blog list and article shares. |
@@ -428,6 +434,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 | Name | What it is |
 |---|---|
+| [Access Gate](https://glowyx-ui.com/docs/components/access-gate/) | Shows, greys out or replaces a part by what somebody may do, and says why. |
 | [Alarm Strip](https://glowyx-ui.com/docs/components/alarm-strip/) | The alarms that are on, the gravest unseen one first, until somebody has seen them. |
 | [Alert](https://glowyx-ui.com/docs/components/alert/) | A message that stands out from the page, with an optional status. |
 | [Alert Actions](https://glowyx-ui.com/docs/components/alert-actions/) | Buttons, a close button and three looks for Alert. |

@@ -400,7 +400,8 @@ describe("InheritedSetting", () => {
       </InheritedSetting>,
     );
     await userEvent.click(screen.getByRole("button", { name: "Set our own" }));
-    expect(screen.getByRole("radio", { name: "B" })).toHaveFocus();
+    // A radio takes the focus once its group knows of it, on a busy computer a frame later.
+    await vi.waitFor(() => expect(screen.getByRole("radio", { name: "B" })).toHaveFocus());
     expect(screen.getByRole("radio", { name: "B" })).toBeChecked();
   });
 

@@ -424,6 +424,18 @@
       ]
     },
     {
+      "name": "inherited-setting",
+      "type": "registry:ui",
+      "title": "Inherited Setting",
+      "description": "A setting that comes from above, with an own value for those who want one.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/inherited-setting.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "inline-edit",
       "type": "registry:ui",
       "title": "Inline Edit",
@@ -863,6 +875,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/rich-text-editor.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rights-table",
+      "type": "registry:ui",
+      "title": "Rights Table",
+      "description": "Who may do what: roles across, rights down, and what changed before it is saved.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/rights-table.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1718,6 +1742,54 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/year-calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "access-explainer",
+      "type": "registry:ui",
+      "title": "Access Explainer",
+      "description": "Says why somebody can or can't open a thing, and what decides it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/access-explainer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "access-list",
+      "type": "registry:ui",
+      "title": "Access List",
+      "description": "Who may see or change something: people and groups, each with a right.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/access-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "access-list-add",
+      "type": "registry:ui",
+      "title": "Access List Add",
+      "description": "Adds people to who has access, with a right and a note.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/access-list-add.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "access-list-link",
+      "type": "registry:ui",
+      "title": "Access List Link",
+      "description": "Who gets in with a link, and the address to copy.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/access-list-link.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4225,6 +4297,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/tour.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "access-gate",
+      "type": "registry:ui",
+      "title": "Access Gate",
+      "description": "Shows, greys out or replaces a part by what somebody may do, and says why.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/access-gate.tsx",
           "type": "registry:ui"
         }
       ]
@@ -23734,6 +23818,54 @@
       ]
     },
     {
+      "name": "access-day",
+      "type": "registry:lib",
+      "title": "Access Day",
+      "description": "Writes the last day of a right, and says when it is over.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/access-day.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "access-list-parts",
+      "type": "registry:lib",
+      "title": "Access List Parts",
+      "description": "A right as a select or as text, for Access List and the pieces that add to it.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/access-list-parts.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "access-list-rules",
+      "type": "registry:lib",
+      "title": "Access List Rules",
+      "description": "The types and words of Access List, and who is the last owner.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/access-list-rules.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "access-store",
+      "type": "registry:lib",
+      "title": "Access Store",
+      "description": "Keeps the answers of Access Gate, each asked once, and makes one of several.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/access-store.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "account-data",
       "type": "registry:lib",
       "title": "Account Data",
@@ -28186,6 +28318,18 @@
       ]
     },
     {
+      "name": "refusal-text",
+      "type": "registry:lib",
+      "title": "Refusal Text",
+      "description": "What a piece says when the app refuses: the app's words, else its own.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/refusal-text.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "region-data",
       "type": "registry:lib",
       "title": "Region Data",
@@ -28397,6 +28541,42 @@
       "files": [
         {
           "path": "packages/ui/src/lib/rich-text-undo.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "right-source",
+      "type": "registry:lib",
+      "title": "Right Source",
+      "description": "Where a right comes from, and what each role has of each, for the pieces on rights.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/right-source.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "rights-table-row",
+      "type": "registry:lib",
+      "title": "Rights Table Row",
+      "description": "One right of a Rights Table, drawn again only when what it shows has changed.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/rights-table-row.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "rights-table-rules",
+      "type": "registry:lib",
+      "title": "Rights Table Rules",
+      "description": "The words of Rights Table, what a choice switches on, and what has changed.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/rights-table-rules.ts",
           "type": "registry:lib"
         }
       ]

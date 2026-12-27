@@ -1,7 +1,7 @@
 {
   "version": "0.3.1",
   "counts": {
-    "components": 857,
+    "components": 864,
     "templates": 10,
     "icons": 7085,
     "fonts": 532,
@@ -15,18 +15,24 @@
       "certificate-field": "Certificate Field | Takes a certificate or key and says whose it is, until when it holds, and if both fit.",
       "company-lookup": "Company Lookup | Finds a firm in a register and fills in its legal name, address and state.",
       "decision-box": "Decision Box | Approves, refuses or sends back, with a reason where needed, or hands it over.",
+      "inherited-setting": "Inherited Setting | A setting that comes from above, with an own value for those who want one.",
       "institution-picker": "Institution Picker | Finds a school, clinic or firm among thousands and goes on to its sign-in.",
       "people-picker": "People Picker | Finds colleagues by name, team or role, shows who is away, and adds you in one press.",
       "recipients-field": "Recipients Field | To, Copy and Hidden copy of a mail, with addresses as chips and outsiders marked.",
       "record-picker": "Record Picker | Joins records from another list: search, choose, see them as chips or make one.",
       "recovery-phrase-field": "Recovery Phrase Field | Takes the twelve or twenty-four words that bring back a key, and checks the whole.",
       "rich-text-editor": "Rich Text Editor | Formatted text with headings, lists and links, for comments, articles and mails.",
+      "rights-table": "Rights Table | Who may do what: roles across, rights down, and what changed before it is saved.",
       "scope-picker": "Scope Picker | Choose parts of an organisation, with or without what is below, and except some."
     },
     "dates": {
       "live-time-window": "Live Time Window | Sets the stretch of time a live page shows: moving on, held, typed or enlarged."
     },
     "data-display": {
+      "access-explainer": "Access Explainer | Says why somebody can or can't open a thing, and what decides it.",
+      "access-list": "Access List | Who may see or change something: people and groups, each with a right.",
+      "access-list-add": "Access List Add | Adds people to who has access, with a right and a note.",
+      "access-list-link": "Access List Link | Who gets in with a link, and the address to copy.",
       "approval-chain": "Approval Chain | Who has to agree, in which order, who did, and whose turn it is.",
       "audit-entry": "Audit Entry | One line of a log in full: who, when, from where, and the values before and after.",
       "config-matrix": "Configuration Matrix | The same settings in several places side by side, with what differs and what is missing.",
@@ -46,6 +52,7 @@
       "change-reason": "Reason for Change | Asks why a value is changed before the change counts, from a list or in words."
     },
     "feedback": {
+      "access-gate": "Access Gate | Shows, greys out or replaces a part by what somebody may do, and says why.",
       "alarm-strip": "Alarm Strip | The alarms that are on, the gravest unseen one first, until somebody has seen them.",
       "bulk-result": "Bulk Result | What came of an action on many records, with another try for those that failed.",
       "double-entry-warning": "Double Entry Warning | Shows entries that look like the one being typed, so nobody makes the same twice.",

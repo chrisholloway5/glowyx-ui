@@ -1282,6 +1282,39 @@ export {
   type VolumeIconProps,
 } from "./components/icons/volume-icon.js";
 export {
+  AccessExplainer,
+  type AccessExplainerLabels,
+  type AccessExplainerOwnProps,
+  type AccessExplainerProps,
+  type AccessResult,
+  type AccessStep,
+} from "./components/ui/access-explainer.js";
+export {
+  type Access,
+  AccessGate,
+  type AccessGateLabels,
+  type AccessGateOwnProps,
+  type AccessGateProps,
+  AccessProvider,
+  type AccessProviderProps,
+  useAccess,
+} from "./components/ui/access-gate.js";
+export {
+  AccessList,
+  type AccessListOwnProps,
+  type AccessListProps,
+} from "./components/ui/access-list.js";
+export {
+  AccessListAdd,
+  type AccessListAddOwnProps,
+  type AccessListAddProps,
+} from "./components/ui/access-list-add.js";
+export {
+  AccessListLink,
+  type AccessListLinkOwnProps,
+  type AccessListLinkProps,
+} from "./components/ui/access-list-link.js";
+export {
   Accordion,
   AccordionContent,
   type AccordionContentProps,
@@ -4184,6 +4217,14 @@ export {
   type InfoTipProps,
 } from "./components/ui/info-tip.js";
 export {
+  type InheritedAbove,
+  InheritedSetting,
+  type InheritedSettingLabels,
+  type InheritedSettingOwnProps,
+  type InheritedSettingProps,
+  type InheritedValue,
+} from "./components/ui/inherited-setting.js";
+export {
   InlineAssist,
   type InlineAssistAnswer,
   type InlineAssistCommand,
@@ -6536,6 +6577,11 @@ export {
   type ReviewFormTextProps,
   type ReviewFormValue,
 } from "./components/ui/review-form.js";
+export {
+  RightsTable,
+  type RightsTableOwnProps,
+  type RightsTableProps,
+} from "./components/ui/rights-table.js";
 export { RouteAnnouncer, type RouteAnnouncerProps } from "./components/ui/route-announcer.js";
 export {
   type GoodPicture,
@@ -8940,6 +8986,13 @@ export {
 } from "./hooks/use-why-render.js";
 export { useWindowSize } from "./hooks/use-window-size.js";
 export { type UseWorkerOptions, type UseWorkerReturn, useWorker } from "./hooks/use-worker.js";
+export type {
+  AccessEntry,
+  AccessLink,
+  AccessListLabels,
+  AccessRight,
+} from "./lib/access-list-rules.js";
+export type { AccessAnswer, AccessCheck } from "./lib/access-store.js";
 export {
   type ActivityActor,
   type ActivityDay,
@@ -9763,6 +9816,17 @@ export {
 } from "./lib/request-text.js";
 export { type IsResourceFreeOptions, isResourceFree } from "./lib/resource-schedule.js";
 export { backoffDelay, type RetryOptions, retry, wait } from "./lib/retry.js";
+export {
+  type EffectiveRight,
+  effectiveRights,
+  type RightSource,
+  type RightState,
+  type RightsGroup,
+  type RightsItem,
+  type RightsRole,
+  type RightsValue,
+} from "./lib/right-source.js";
+export type { RightsTableChange, RightsTableLabels } from "./lib/rights-table-rules.js";
 export {
   type ChatStatus,
   isActive,

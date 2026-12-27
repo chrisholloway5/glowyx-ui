@@ -2,6 +2,15 @@
 
 import type { Item } from "../content/item.ts";
 import aboveKeyboardItem from "../content/items/above-keyboard.ts";
+import accessDayItem from "../content/items/access-day.ts";
+import accessExplainerItem from "../content/items/access-explainer.ts";
+import accessGateItem from "../content/items/access-gate.ts";
+import accessListItem from "../content/items/access-list.ts";
+import accessListAddItem from "../content/items/access-list-add.ts";
+import accessListLinkItem from "../content/items/access-list-link.ts";
+import accessListPartsItem from "../content/items/access-list-parts.ts";
+import accessListRulesItem from "../content/items/access-list-rules.ts";
+import accessStoreItem from "../content/items/access-store.ts";
 import accordionItem from "../content/items/accordion.ts";
 import accountAreaItem from "../content/items/account-area.ts";
 import accountDataItem from "../content/items/account-data.ts";
@@ -1209,6 +1218,7 @@ import imagePlaceholderItem from "../content/items/image-placeholder.ts";
 import imageTrailItem from "../content/items/image-trail.ts";
 import indicatorItem from "../content/items/indicator.ts";
 import infoTipItem from "../content/items/info-tip.ts";
+import inheritedSettingItem from "../content/items/inherited-setting.ts";
 import inlineAssistItem from "../content/items/inline-assist.ts";
 import inlineAssistTextItem from "../content/items/inline-assist-text.ts";
 import inlineCodeItem from "../content/items/inline-code.ts";
@@ -1583,6 +1593,7 @@ import recurrenceChoicesItem from "../content/items/recurrence-choices.ts";
 import recurrenceEditorItem from "../content/items/recurrence-editor.ts";
 import recurrenceSplitItem from "../content/items/recurrence-split.ts";
 import refreshControlItem from "../content/items/refresh-control.ts";
+import refusalTextItem from "../content/items/refusal-text.ts";
 import regionDataItem from "../content/items/region-data.ts";
 import regionListItem from "../content/items/region-list.ts";
 import regionPickerItem from "../content/items/region-picker.ts";
@@ -1622,6 +1633,10 @@ import richTextPlaceItem from "../content/items/rich-text-place.ts";
 import richTextReadItem from "../content/items/rich-text-read.ts";
 import richTextUndoItem from "../content/items/rich-text-undo.ts";
 import ridgelineChartItem from "../content/items/ridgeline-chart.ts";
+import rightSourceItem from "../content/items/right-source.ts";
+import rightsTableItem from "../content/items/rights-table.ts";
+import rightsTableRowItem from "../content/items/rights-table-row.ts";
+import rightsTableRulesItem from "../content/items/rights-table-rules.ts";
 import rotatingTextItem from "../content/items/rotating-text.ts";
 import routeAnnouncerItem from "../content/items/route-announcer.ts";
 import rowFocusItem from "../content/items/row-focus.ts";
@@ -2224,6 +2239,7 @@ export const items = listOf(
   formLayoutItem,
   iconButtonItem,
   infoTipItem,
+  inheritedSettingItem,
   inlineEditItem,
   inputItem,
   inputGroupItem,
@@ -2261,6 +2277,7 @@ export const items = listOf(
   requestBuilderItem,
   resizableTextareaItem,
   richTextEditorItem,
+  rightsTableItem,
   saveStatusItem,
   schemaFormItem,
   scopePickerItem,
@@ -2332,6 +2349,10 @@ export const items = listOf(
   weekdayPickerItem,
   wheelPickerItem,
   yearCalendarItem,
+  accessExplainerItem,
+  accessListItem,
+  accessListAddItem,
+  accessListLinkItem,
   activityFeedItem,
   approvalChainItem,
   articlePartsItem,
@@ -2540,6 +2561,7 @@ export const items = listOf(
   tooltipItem,
   tooltipExtrasItem,
   tourItem,
+  accessGateItem,
   alarmStripItem,
   alertItem,
   alertActionsItem,
@@ -3806,6 +3828,10 @@ export const items = listOf(
   useWindowSizeItem,
   useWorkerItem,
   aboveKeyboardItem,
+  accessDayItem,
+  accessListPartsItem,
+  accessListRulesItem,
+  accessStoreItem,
   accountDataItem,
   activityGroupsItem,
   addOnRulesItem,
@@ -4178,6 +4204,7 @@ export const items = listOf(
   recurrenceItem,
   recurrenceChoicesItem,
   recurrenceSplitItem,
+  refusalTextItem,
   regionDataItem,
   regionListItem,
   regionPickerChoiceItem,
@@ -4196,6 +4223,9 @@ export const items = listOf(
   richTextPlaceItem,
   richTextReadItem,
   richTextUndoItem,
+  rightSourceItem,
+  rightsTableRowItem,
+  rightsTableRulesItem,
   rowFocusItem,
   runStatusItem,
   safeReturnPathItem,
