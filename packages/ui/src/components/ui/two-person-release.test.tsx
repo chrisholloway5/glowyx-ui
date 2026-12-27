@@ -1,13 +1,165 @@
-import { describe, it } from "vitest";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
+import { createRef } from "react";
+import { renderToString } from "react-dom/server";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { type ReleaseChange, TwoPersonRelease } from "./two-person-release.js";
+
+const change: ReleaseChange = {
+  id: "1",
+  title: "Raise the price",
+  maker: { id: "mara", name: "Mara" },
+  at: "2026-05-02T09:00:00Z",
+  fields: [
+    { name: "price", label: "Price", before: "12", after: "14" },
+    { name: "note", label: "Note", before: "", after: null },
+  ],
+};
+const props = { change, self: "ben", locale: "en-US", timeZone: "UTC" } as const;
+const button = (name: string) => screen.getByRole("button", { name });
+const release = () => button("Release Raise the price");
+const state = () => document.querySelector<HTMLElement>("[data-slot=two-person-release-state]");
+
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 describe("TwoPersonRelease", () => {
-  it.todo("is a section named by the title, with Before and After as heads");
-  it.todo("writes empty for an empty value");
-  it.todo("shows the maker no Release, and says why");
-  it.todo("releases once for two presses");
-  it.todo("asks a reason to refuse");
-  it.todo("lets the maker withdraw");
-  it.todo("says each state with a word");
-  it.todo("hands the focus to the state line when it runs out");
-  it.todo("drops the buttons when it expires during a press");
+  it("is a section named by the title, with Before and After as heads", () => {
+    render(<TwoPersonRelease {...props} />);
+    expect(screen.getByRole("region", { name: "Raise the price" })).toBeInTheDocument();
+    const table = screen.getByRole("table", { name: "What changes" });
+    expect(
+      within(table)
+        .getAllByRole("columnheader")
+        .map((head) => head.textContent),
+    ).toEqual(["Field", "Before", "After"]);
+    const [first] = within(screen.getByRole("list", { name: "What changes" })).getAllByRole(
+      "listitem",
+    );
+    expect(first).toHaveTextContent("PriceBefore: 12After: 14");
+  });
+
+  it("writes empty for an empty value, in the table and in the list", () => {
+    render(<TwoPersonRelease {...props} />);
+    expect(screen.getAllByText("empty")).toHaveLength(4);
+  });
+
+  it("shows the maker no Release, not even disabled, and says why", () => {
+    render(<TwoPersonRelease {...props} self="mara" onWithdraw={vi.fn()} />);
+    expect(screen.queryByRole("button", { name: /Release|Refuse/ })).not.toBeInTheDocument();
+    expect(
+      screen.getByText("You made this change, so somebody else has to release it."),
+    ).toBeVisible();
+    expect(button("Withdraw Raise the price")).toBeInTheDocument();
+  });
+
+  it("says that somebody who may has to release it, to one who may not", () => {
+    render(<TwoPersonRelease {...props} canRelease={false} />);
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    expect(screen.getByText("Waiting for somebody who may release it.")).toBeVisible();
+  });
+
+  it("releases once for two presses, with the note", async () => {
+    const onRelease = vi.fn(() => new Promise<void>(() => {}));
+    render(<TwoPersonRelease {...props} onRelease={onRelease} />);
+    await userEvent.click(release());
+    await userEvent.click(release());
+    expect(onRelease).toHaveBeenCalledTimes(1);
+    expect(onRelease).toHaveBeenCalledWith("");
+  });
+
+  it("asks a reason to refuse", async () => {
+    const onRefuse = vi.fn();
+    render(<TwoPersonRelease {...props} onRefuse={onRefuse} />);
+    await userEvent.click(button("Refuse Raise the price"));
+    await userEvent.click(button("Refuse Raise the price: Send"));
+    expect(onRefuse).not.toHaveBeenCalled();
+    expect(screen.getByText("Write a reason.")).toBeVisible();
+    await userEvent.type(screen.getByRole("textbox", { name: "Reason" }), "Too much");
+    await userEvent.click(button("Refuse Raise the price: Send"));
+    expect(onRefuse).toHaveBeenCalledWith("Too much");
+  });
+
+  it("lets the maker withdraw, and shows why it failed", async () => {
+    const onWithdraw = vi.fn(() => Promise.reject(new Error("Already released.")));
+    render(<TwoPersonRelease {...props} self="mara" onWithdraw={onWithdraw} />);
+    await userEvent.click(button("Withdraw Raise the price"));
+    expect(screen.getByRole("alert")).toHaveTextContent("Already released.");
+  });
+
+  it.each([
+    ["released", "Released"],
+    ["refused", "Refused"],
+    ["withdrawn", "Withdrawn"],
+    ["expired", "Ran out"],
+  ] as const)("says the state %s with a word, and has no buttons", (name, word) => {
+    render(
+      <TwoPersonRelease
+        {...props}
+        state={name}
+        decidedBy={{ name: "Cleo", at: "2026-05-03T09:00:00Z", note: "Fine." }}
+      />,
+    );
+    expect(state()).toHaveTextContent(`${word}, by Cleo`);
+    expect(screen.getByText("Fine.")).toBeVisible();
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it("drops the buttons when it runs out, and hands the focus to the state line", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime("2026-05-02T10:00:00Z");
+    render(
+      <TwoPersonRelease {...props} change={{ ...change, expiresAt: "2026-05-02T10:00:10Z" }} />,
+    );
+    release().focus();
+    fireEvent.focus(release());
+    act(() => vi.advanceTimersByTime(11_000));
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    expect(state()).toHaveTextContent("Ran out");
+    expect(state()).toHaveFocus();
+  });
+
+  it("keeps the buttons while a press is on its way when the time runs out", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime("2026-05-02T10:00:00Z");
+    let fail!: (error: Error) => void;
+    render(
+      <TwoPersonRelease
+        {...props}
+        change={{ ...change, expiresAt: "2026-05-02T10:00:10Z" }}
+        onRelease={() => new Promise<void>((_, reject) => (fail = reject))}
+      />,
+    );
+    fireEvent.click(release());
+    act(() => vi.advanceTimersByTime(11_000));
+    expect(release()).toHaveAttribute("aria-busy", "true");
+    await act(async () => fail(new Error("Too late.")));
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    expect(state()).toHaveTextContent("Ran out");
+  });
+
+  it("begins anew for another change", async () => {
+    const { rerender } = render(<TwoPersonRelease {...props} />);
+    await userEvent.click(button("Refuse Raise the price"));
+    rerender(<TwoPersonRelease {...props} change={{ ...change, id: "2" }} />);
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+  });
+
+  it("merges className last and forwards ref", () => {
+    const ref = createRef<HTMLElement>();
+    const { container } = render(<TwoPersonRelease ref={ref} {...props} className="opacity-50" />);
+    expect(ref.current).toBe(container.firstElementChild);
+    expect(container.firstElementChild).toHaveClass("opacity-50");
+  });
+
+  it("renders on a server", () => {
+    expect(renderToString(<TwoPersonRelease {...props} />)).toContain("Raise the price");
+  });
+
+  it("has no axe violations", async () => {
+    render(<TwoPersonRelease {...props} />);
+    await expectNoA11yViolations(document.body);
+  });
 });
