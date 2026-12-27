@@ -167,7 +167,9 @@ export function SizedFrame({
   // It may have loaded before this page woke up. Without script nothing hides it.
   useLayoutEffect(() => {
     const page = frame.current?.contentDocument;
-    const isThere = page?.readyState === "complete" && page.URL !== "about:blank";
+    // One at another address can't be looked into: then it is on its way at least.
+    const isThere =
+      page === null || (page?.readyState === "complete" && page.URL !== "about:blank");
     setLoading(!isThere);
     if (isThere && frame.current) there.current(frame.current);
   }, [frame]);
