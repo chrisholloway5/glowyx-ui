@@ -36,6 +36,7 @@ function Colour({ label, value, onValueChange }: ColourProps) {
             size="icon"
             aria-label={`Pick: ${label}`}
             disabled={picking}
+            focusableWhenDisabled
             onClick={choose}
           >
             <PipetteIcon />

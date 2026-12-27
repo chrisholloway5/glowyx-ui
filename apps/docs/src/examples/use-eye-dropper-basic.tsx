@@ -32,7 +32,7 @@ export default function UseEyeDropperBasic() {
         />
         {/* Many browsers have no dropper. The field is there for everybody. */}
         {supported && (
-          <Button variant="outline" disabled={picking} onClick={choose}>
+          <Button variant="outline" disabled={picking} focusableWhenDisabled onClick={choose}>
             <PipetteIcon />
             Pick
           </Button>
