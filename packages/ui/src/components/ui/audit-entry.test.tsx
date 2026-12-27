@@ -275,6 +275,48 @@ describe("from one entry to the next", () => {
     );
   });
 
+  it("says nothing while the next one is on its way, and says it once", async () => {
+    const said = () =>
+      screen
+        .getAllByRole("status")
+        .map((one) => one.textContent)
+        .join("");
+    const wait = () => act(() => new Promise((done) => setTimeout(done, 200)));
+    const view = (id: string, action: string) => (
+      <AuditEntry entry={{ ...entry, id, action }} locale="en-US" next={go} />
+    );
+    const { rerender } = render(view("1", "First"));
+    fireEvent.click(screen.getByRole("button", { name: "Next entry" }));
+    rerender(view("1", "First"));
+    await wait();
+    expect(said()).toBe("");
+    rerender(view("2", "Second"));
+    await wait();
+    expect(said()).toContain("Second");
+    // Somebody else brings this one.
+    rerender(view("3", "Third"));
+    await wait();
+    expect(said()).not.toContain("Third");
+  });
+
+  it("leaves other keys alone, and what somebody else has taken", () => {
+    const next = vi.fn();
+    render(<AuditEntry entry={first} previous={next} next={next} />);
+    const article = screen.getByRole("article");
+    const taken = { key: "ArrowRight", altKey: true };
+    for (const keys of [
+      { ...taken, ctrlKey: true },
+      { ...taken, metaKey: true },
+    ]) {
+      expect(fireEvent.keyDown(article, keys)).toBe(true);
+    }
+    expect(fireEvent.keyDown(article, { key: "a", altKey: true })).toBe(true);
+    const button = screen.getByRole("button", { name: "Next entry" });
+    button.addEventListener("keydown", (event) => event.preventDefault());
+    fireEvent.keyDown(button, taken);
+    expect(next).not.toHaveBeenCalled();
+  });
+
   it("stays on the page at the last entry, and leaves the keys alone without steps", () => {
     const { rerender } = render(<AuditEntry entry={first} next={go} />);
     const article = screen.getByRole("article");
