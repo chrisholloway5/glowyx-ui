@@ -8,6 +8,7 @@ const UNFIT = [
   "an iframe",
   "a turned box",
   "a turned picture",
+  "a picture that isn't there",
   "turned words",
   "a filter",
   "a mask",

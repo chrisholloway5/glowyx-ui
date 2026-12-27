@@ -294,9 +294,10 @@ const changed = (styles: Styles, changes: Changes): Styles =>
 export async function readPage(page: Page, selector: string, dyes: Dyes): Promise<Reading> {
   const tools = await page.context().newCDPSession(page);
   try {
-    await page.evaluate((selector) => {
+    await page.evaluate(async (selector) => {
       window.figmaRead.unfold();
       window.figmaRead.forget();
+      await window.figmaRead.noteMissing(selector);
       window.figmaRead.noteFaint(selector);
     }, selector);
     await setMode(page, "dark");

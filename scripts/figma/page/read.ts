@@ -42,6 +42,8 @@ export interface RawBox {
   image?: string;
   /** How large the image is by itself. */
   natural?: readonly [number, number];
+  /** Whether the browser couldn't show the image, and drew a mark of its own and the words for it instead. */
+  missing?: true;
   /** What of it the browser draws in a way that nothing here says. */
   odd?: string[];
   kids: RawKid[];
@@ -634,8 +636,9 @@ function readBox(element: Element, around: DOMMatrix): RawBox | undefined {
     ...(field && { field }),
     ...(odd.length > 0 && { odd }),
     ...(element instanceof HTMLImageElement && {
-      image: element.currentSrc || element.src,
+      image: sourceOf(element),
       natural: [element.naturalWidth, element.naturalHeight] as const,
+      ...(missing.has(element) && { missing: true as const }),
     }),
     kids,
   };
@@ -676,9 +679,38 @@ export function unfold(): void {
   }
 }
 
+const sourceOf = (image: HTMLImageElement) => image.currentSrc || image.src;
+
+/** The images that can't be shown. */
+let missing = new WeakSet<Element>();
+
+const canShow = async (source: string): Promise<boolean> => {
+  const image = new Image();
+  image.src = source;
+  return image.decode().then(
+    () => true,
+    () => false,
+  );
+};
+
+/** Notes which images can't be shown. The example of a mail whose pictures are blocked has one. */
+export async function noteMissing(selector: string): Promise<void> {
+  const images = Array.from(document.querySelectorAll(selector), (element) => [
+    ...(element instanceof HTMLImageElement ? [element] : []),
+    ...element.querySelectorAll("img"),
+  ]).flat();
+  const shown = new Map<string, boolean>();
+  for (const image of images) {
+    const source = sourceOf(image);
+    if (!shown.has(source)) shown.set(source, await canShow(source));
+    if (!shown.get(source)) missing.add(image);
+  }
+}
+
 /** Forgets the elements of an earlier page. */
 export function forget(): void {
   keys = new WeakMap();
+  missing = new WeakSet();
   known = [];
   scaled = {};
 }

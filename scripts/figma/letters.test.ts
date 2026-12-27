@@ -3,6 +3,7 @@ import type { KitFrame, KitNode } from "../../apps/figma/src/kit.ts";
 import { familyOf } from "./draft.ts";
 import type { RawBox } from "./page/read.ts";
 import { type Drawn, layersOf, SmallPage } from "./small-page.ts";
+import { unfit } from "./unfit.ts";
 
 const fill = { "background-color": "rgb(0, 0, 255)" };
 const textsOf = (node: KitNode): string[] =>
@@ -169,6 +170,19 @@ describe("a picture that is smaller than its place", () => {
       node.kind === "frame" ? [node, ...node.children.flatMap(flat)] : [node];
     expect(flat(kit).some(({ width, height }) => width === 20 && height === 30)).toBe(true);
   });
+});
+
+it("a picture that isn't there is no layer, and the look is left out for it", async () => {
+  const from = new SmallPage();
+  const image = { tag: "img", image: "data:image/png;base64,", natural: [0, 0] } as const;
+  const raw = from.box([0, 0, 40, 20], {}, [], { ...image, missing: true });
+  const words = from.text("New this week", [0, 21, 90]);
+  const { pictures, odd } = await layersOf(
+    from,
+    from.box([0, 0, 90, 40], { look: fill }, [raw, words]),
+  );
+  expect(pictures).toEqual([]);
+  expect(unfit(odd)).toEqual(["a picture that isn't there"]);
 });
 
 it("a space that a line ends at is still one between the words", async () => {

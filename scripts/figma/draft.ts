@@ -818,6 +818,10 @@ export class Drafter {
     if (raw.image) {
       const [, , width, height] = raw.box;
       if (width < 0.5 || height < 0.5) return [];
+      if (raw.missing) {
+        this.#odd("a picture that isn't there");
+        return [];
+      }
       const [filter = "", night] = look.tints.map((tint) =>
         tint.map(([change, amount]) => `${change}(${amount})`).join(" "),
       );
