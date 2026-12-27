@@ -19,7 +19,11 @@ const config: NextConfig = {
   output: "export",
   basePath,
   // Next.js adds the base path to links and scripts, but not to an iframe's address.
-  env: { NEXT_PUBLIC_BASE_PATH: basePath },
+  env: {
+    NEXT_PUBLIC_BASE_PATH: basePath,
+    // Where a part of the site stands elsewhere (src/content/addresses.ts).
+    NEXT_PUBLIC_LIVE_URL: process.env.NEXT_PUBLIC_LIVE_URL ?? "",
+  },
   trailingSlash: true,
   images: { unoptimized: true },
   turbopack: { root: rootOfAll() },

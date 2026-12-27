@@ -16,6 +16,7 @@ import {
   rulesSnippet,
 } from "../site/fonts/install.ts";
 import type { HelperRow } from "../site/helpers/rows.ts";
+import { elsewhere } from "./addresses.ts";
 import { CHANGELOG } from "./changelog.ts";
 import { copiedFrom } from "./copied.ts";
 import type {
@@ -310,7 +311,7 @@ const template = (item: TemplateItem): Parts => [
         COPY_NEEDS,
       ]),
   "## Its pages",
-  `Each of them live: ${SITE_URL}${liveHref(item)}`,
+  `Each of them live: ${elsewhere(liveHref(item)) || SITE_URL}${liveHref(item)}`,
   list(
     item.pages.map(
       ({ title, path, does, sections }) =>

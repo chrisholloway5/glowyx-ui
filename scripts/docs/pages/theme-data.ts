@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { elsewhere } from "../../../apps/docs/src/content/addresses.ts";
 import type { FontItem, Item, ThemeItem } from "../../../apps/docs/src/content/item.ts";
 import { themeSort } from "../../../apps/docs/src/content/kinds.ts";
 import { readThemeCss } from "../../../apps/docs/src/content/theme-css.ts";
@@ -28,7 +29,8 @@ const filesIn = (folder: string, wanted: (name: string) => boolean) =>
 
 /**
  * Another number whenever a theme that a visitor has kept would come out differently now: when a theme,
- * a variable or a rule of the maker has changed. The site then makes the kept one again.
+ * a variable or a rule of the maker has changed, or the fonts stand at another address. The site then makes the
+ * kept one again.
  */
 function version(): string {
   const files = [
@@ -38,6 +40,7 @@ function version(): string {
   ];
   const sum = createHash("sha256");
   for (const file of files) sum.update(file).update(read(file));
+  sum.update(elsewhere("/fonts/"));
   return sum.digest("hex").slice(0, 8);
 }
 
