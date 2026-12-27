@@ -397,6 +397,7 @@ export const EscalationPolicy = forwardRef<HTMLElement, EscalationPolicyProps>(
                             variant="outline"
                             size="sm"
                             data-edit={step.id}
+                            suppressHydrationWarning
                             aria-expanded={open}
                             onClick={() => {
                               setEditing(open ? null : step.id);
