@@ -5024,8 +5024,38 @@
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "peerDependencies": {
+    "@lexical/code-core": "^0.54.0",
+    "@lexical/history": "^0.54.0",
+    "@lexical/link": "^0.54.0",
+    "@lexical/list": "^0.54.0",
+    "@lexical/markdown": "^0.54.0",
+    "@lexical/rich-text": "^0.54.0",
+    "lexical": "^0.54.0",
     "react": "^18.2 || ^19",
     "react-dom": "^18.2 || ^19"
+  },
+  "peerDependenciesMeta": {
+    "@lexical/code-core": {
+      "optional": true
+    },
+    "@lexical/history": {
+      "optional": true
+    },
+    "@lexical/link": {
+      "optional": true
+    },
+    "@lexical/list": {
+      "optional": true
+    },
+    "@lexical/markdown": {
+      "optional": true
+    },
+    "@lexical/rich-text": {
+      "optional": true
+    },
+    "lexical": {
+      "optional": true
+    }
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
@@ -5034,6 +5064,13 @@
     "lucide-react": "^1.95.0"
   },
   "devDependencies": {
+    "@lexical/code-core": "^0.54.0",
+    "@lexical/history": "^0.54.0",
+    "@lexical/link": "^0.54.0",
+    "@lexical/list": "^0.54.0",
+    "@lexical/markdown": "^0.54.0",
+    "@lexical/rich-text": "^0.54.0",
+    "lexical": "^0.54.0",
     "@tailwindcss/cli": "^4.3.5",
     "tailwindcss": "^4.3.5"
   }
