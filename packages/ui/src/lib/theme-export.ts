@@ -461,7 +461,7 @@ function resolved(value: string, raw: Raw, mode: Mode): string {
   for (let round = 0; round < 8 && now.length <= LONGEST && now.includes("var("); round++)
     now = now
       // What a theme's own source goes before, in the stylesheet of this library.
-      .replace(/^var\(--glowyx-(?:light|dark)-[\w-]+, ?(.*)\)$/s, "$1")
+      .replace(/^var\(--glowyx-(?:light|dark)-[\w-]+,\s?([\s\S]*)\)$/, "$1")
       .replace(/var\( ?--([\w-]+) ?\)/g, (whole, name: string) => {
         return (mode === "dark" ? raw.dark.get(name) : undefined) ?? raw.light.get(name) ?? whole;
       });

@@ -239,6 +239,14 @@ describe("parseTheme", () => {
     ]);
   });
 
+  it("reads a value from behind its source, also where a formatter broke its line", () => {
+    const { theme } = parseTheme(`:root { --popup-shadow: var(--glowyx-light-popup-shadow,
+      0 12px 32px
+      rgb(0 0 0 / 0.2)); --ring: var(--glowyx-light-ring, oklch(0.5 0.1 20)) }`);
+    expect(theme.light["popup-shadow"]).toBe("0 12px 32px oklch(0 0 0 / 0.2)");
+    expect(theme.light.ring).toBe("oklch(0.5 0.1 20)");
+  });
+
   it("looks up a variable that stands for another, and stops at a circle", () => {
     const { theme, ignored } = parseTheme(`
       :root { --brand: 10 80% 40%; --primary: hsl(var(--brand)); --ring: var(--primary);
