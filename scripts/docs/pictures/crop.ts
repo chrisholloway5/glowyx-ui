@@ -1,4 +1,5 @@
 /** Which part of the window a picture shows. All numbers are CSS pixels. */
+import type { PictureNotes } from "../../../apps/docs/src/content/item.ts";
 import type { Box } from "../../../packages/ui/e2e/pieces/app/probes/motion.ts";
 
 /** Width to height, of the plate and so of every crop. */
@@ -15,13 +16,13 @@ export const widthFor = ({ width, height }: Pick<Box, "width" | "height">) =>
   Math.max(CLOSEST, width + 2 * ROOM, (height + 2 * ROOM) * SHAPE);
 
 /**
- * The crop that shows a piece as large as it can, its beginning or its end when it is long. It may be
- * larger than the window: the ground goes on round it.
+ * The crop that shows a piece as large as it can. When it is long, that is its beginning, its `end`, or the
+ * `whole` of it. The crop may be larger than the window: the ground goes on round it.
  */
-export function cropRound(box: Box, end = false): Box {
+export function cropRound(box: Box, { end, whole }: Pick<PictureNotes, "end" | "whole"> = {}): Box {
   const all = widthFor(box);
   const wide = Math.max(CLOSEST, box.width + 2 * ROOM);
-  const long = all > Math.max(wide, LONG.most);
+  const long = !whole && all > Math.max(wide, LONG.most);
   const width = long ? Math.max(wide, LONG.instead) : all;
   const height = width / SHAPE;
   const middle = box.y + (box.height - height) / 2;

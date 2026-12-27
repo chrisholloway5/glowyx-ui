@@ -161,14 +161,20 @@ export type PanelControl =
 /** What is done before a picture is taken. `press` and `hover` are accessible names, `after` is in milliseconds. */
 export interface PictureNotes {
   example?: string;
-  /** The button to press first, or `false` for none. */
+  /** The button to press first, or `false` for none. A checkbox, a link and the like will do as well. */
   press?: string | false;
+  /** What is typed into its first field, after `press` or `hover`. */
+  type?: string;
   hover?: string;
   after?: number;
   /** For what plays once as it appears, such as a text that arrives: the moment to show, in milliseconds. */
   during?: number;
   /** Shows the end of what is too long for a picture, and scrolls to the end of what scrolls. */
   end?: true;
+  /** Shows all of what is long, small as it is, or all of what else would fill the picture as a background. */
+  whole?: true;
+  /** The width of the window, in pixels, for what is another thing in a narrow one: a bar at the side, say. */
+  window?: number;
 }
 
 /** Its file: components/ui/<id>.tsx. */
