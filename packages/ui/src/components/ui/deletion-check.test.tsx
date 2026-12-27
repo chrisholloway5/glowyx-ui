@@ -1,8 +1,8 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef, useState } from "react";
+import { createRef, useEffect, useState } from "react";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, type Mock, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { DateSettingsProvider } from "../../hooks/use-date-settings.js";
 import {
@@ -54,6 +54,23 @@ function Picker({ choose }: { choose: (id: string) => void }) {
   );
 }
 
+function Telling({ choose, drawn }: { choose: (id: string) => void; drawn: () => void }) {
+  drawn();
+  useEffect(() => {
+    // So that a fault ends the test and not the browser.
+    if ((drawn as Mock).mock.calls.length < 50) choose("ben");
+  });
+  return null;
+}
+
+/** What closes stays in the page, as in the middle of its animation. */
+function fadeForever() {
+  const running = { finished: new Promise(() => {}), playState: "running" };
+  HTMLElement.prototype.getAnimations = () => [running as unknown as Animation];
+  return () => delete (HTMLElement.prototype as Partial<HTMLElement>).getAnimations;
+}
+const announced = () => document.querySelector("[data-slot=announcer]")?.textContent;
+
 describe("DeletionCheck", () => {
   it("merges className last and forwards ref", async () => {
     const ref = createRef<HTMLDivElement>();
@@ -61,6 +78,13 @@ describe("DeletionCheck", () => {
     const dialog = await screen.findByRole("alertdialog");
     expect(ref.current).toBe(dialog);
     expect(dialog).toHaveClass("opacity-50");
+  });
+
+  it("takes a className that goes by the state", async () => {
+    render(
+      view({ className: ({ open }: { open: boolean }) => (open ? "opacity-50" : "") } as never),
+    );
+    expect(await screen.findByRole("alertdialog")).toHaveClass("opacity-50");
   });
 
   it("renders on a server", () => {
@@ -250,24 +274,147 @@ describe("DeletionCheck", () => {
     expect(onDelete).not.toHaveBeenCalled();
   });
 
-  it("says what came of the look", async () => {
+  it("says what came of the look, and that it looks only when it looks again", async () => {
+    let answer: (found: DeletionReport | Error) => void = () => {};
+    const check = () =>
+      new Promise<DeletionReport>((done, no) => {
+        answer = (found) => (found instanceof Error ? no(found) : done(found));
+      });
+    const at = (thing: DeletionCheckOwnProps["thing"]) => view({ check, thing });
+    const { rerender } = render(at(thing));
+    const dialog = await screen.findByRole("alertdialog");
+    expect(dialog).toHaveAccessibleDescription("Looking for what belongs to it");
+    await act(async () => void (await new Promise((done) => setTimeout(done, 200))));
+    // Read out with the dialog already.
+    expect(announced()).toBe("");
+    await act(async () => answer(new Error("x")));
+    await waitFor(() => expect(announced()).toBe("Couldn’t look for what belongs to it"));
+    await userEvent.click(screen.getByRole("button", { name: "Try again" }));
+    await waitFor(() => expect(announced()).toBe("Looking for what belongs to it"));
+    await act(async () => answer(report));
+    await waitFor(() => expect(announced()).toBe("What belongs to it, 234 invoices"));
+    rerender(at({ name: "Harbour", kind: "ship" }));
+    await waitFor(() => expect(dialog).toHaveAccessibleDescription(/^Looking/));
+    await act(async () => answer(empty));
+    await waitFor(() => expect(announced()).toBe("Nothing else hangs on this ship."));
+    rerender(at({ name: "Nordwind", kind: "ship" }));
+    await waitFor(() => expect(dialog).toHaveAccessibleDescription(/^Looking/));
+    await act(async () => answer({ ...empty, blockers: [{ id: "a", text: "An open bill" }] }));
+    await waitFor(() => expect(announced()).toBe("It can’t be deleted yet"));
+  });
+
+  it("looks anew when another thing takes the place of the first, and keeps the focus", async () => {
+    const onDelete = vi.fn();
+    const { rerender } = render(view({ check: async () => empty, onDelete }));
+    (await del()).focus();
+    const other = { name: "Harbour", kind: "customer" };
+    const look = {
+      check: async () => report,
+      movePicker: (_: string, choose: (id: string | null) => void) => <Picker choose={choose} />,
+      onDelete,
+    };
+    rerender(view({ ...look, thing: other }));
+    // Nothing of the first look is left to delete the second thing by.
+    expect(screen.queryByRole("button", { name: "Delete" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Cancel" })).toHaveFocus();
+    expect(await screen.findByText("234 invoices")).toBeInTheDocument();
+    // The same thing in a new object is the same thing.
+    await userEvent.click(screen.getByRole("radio", { name: "Delete along" }));
+    rerender(view({ ...look, thing: { ...other } }));
+    expect(screen.getByRole("radio", { name: "Delete along" })).toBeChecked();
+  });
+
+  it("gives no Delete for an answer that is empty or a day it can't read", async () => {
+    const { rerender } = render(view({ check: async () => undefined as never }));
+    expect(await screen.findByRole("button", { name: "Try again" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Delete" })).toBeNull();
+    const check = async () => ({
+      blockers: [{ id: "a", text: "On hold", until: "later" }],
+      links: [],
+      allowedFrom: "soon",
+    });
+    rerender(view({ check, thing: { name: "Other", kind: "list" } }));
+    expect(await screen.findByText("It may be deleted from soon")).toBeInTheDocument();
+    expect(screen.getByText("Until later")).toBeInTheDocument();
+  });
+
+  it("writes a day as that day in every zone", async () => {
+    const check = async () => ({
+      blockers: [{ id: "a", text: "On hold", until: "2031-04-01" }],
+      links: [],
+      allowedFrom: "2031-05-03",
+    });
+    // Where the reader is, it is still the second.
+    render(view({ check, timeZone: "America/New_York", now: new Date("2031-05-03T02:00:00Z") }));
+    expect(await screen.findByText("It may be deleted from May 3, 2031")).toBeInTheDocument();
+    expect(screen.getByText("Until April 1, 2031")).toBeInTheDocument();
+  });
+
+  it("goes by the reader's clock, not by the time the page was made", async () => {
+    const check = async () => ({ ...empty, allowedFrom: "2024-01-01" });
     render(
-      <DeletionCheck
-        defaultOpen
-        thing={{ name: "N", kind: "customer" }}
-        check={async () => ({ blockers: [{ id: "a", text: "An open bill" }], links: [] })}
-        onDelete={() => {}}
-      />,
+      <DateSettingsProvider now={new Date("2020-01-01")}>{view({ check })}</DateSettingsProvider>,
     );
-    await screen.findByText("An open bill");
-    await waitFor(() =>
-      expect(
-        screen
-          .getAllByRole("status")
-          .map((el) => el.textContent)
-          .join(),
-      ).toContain("deleted yet"),
+    expect(await del()).toBeInTheDocument();
+  });
+
+  it("takes a kind with no way at all for something in the way", async () => {
+    const link = { ...report.links[0], ways: ["move"] } as DeletionReport["links"][number];
+    render(view({ check: async () => ({ ...empty, links: [link] }) }));
+    expect(await screen.findByText("234 invoices")).toBeInTheDocument();
+    expect(screen.getByRole("alertdialog")).toHaveAccessibleDescription("It can’t be deleted yet");
+    expect(screen.queryByRole("button", { name: "Delete" })).toBeNull();
+  });
+
+  it("deletes and archives nothing more while it fades", async () => {
+    const onDelete = vi.fn();
+    const onArchive = vi.fn();
+    const end = fadeForever();
+    const at = (open: boolean, found: DeletionReport) =>
+      view({ open, check: async () => found, onDelete, onArchive });
+    const first = render(at(true, empty));
+    const button = await del();
+    first.rerender(at(false, empty));
+    fireEvent.click(button);
+    first.unmount();
+    const blockers = [{ id: "a", text: "An open bill" }];
+    const second = render(at(true, { ...empty, blockers }));
+    const archive = await screen.findByRole("button", { name: "Archive instead" });
+    second.rerender(at(false, { ...empty, blockers }));
+    fireEvent.click(archive);
+    expect(onDelete).not.toHaveBeenCalled();
+    expect(onArchive).not.toHaveBeenCalled();
+    end();
+  });
+
+  it("isn't drawn again and again by a picker that tells its choice at each draw", async () => {
+    const drawn = vi.fn();
+    const movePicker: DeletionCheckOwnProps["movePicker"] = (_, choose) => (
+      <Telling choose={choose} drawn={drawn} />
     );
+    render(view({ movePicker }));
+    await userEvent.click(await screen.findByRole("radio", { name: "Move to another" }));
+    await act(async () => {});
+    expect(drawn.mock.calls.length).toBeLessThan(6);
+  });
+
+  it("names whose examples a button opens, and says how many more there are", async () => {
+    render(view({}));
+    const button = await screen.findByRole("button", { name: "Show examples" });
+    expect(button).toHaveAccessibleDescription("234 invoices");
+    await userEvent.click(button);
+    expect(screen.getAllByRole("listitem").map((item) => item.textContent)).toEqual([
+      "R-1",
+      "and 233 more",
+    ]);
+  });
+
+  it("can't be closed while it deletes, and not deleted twice", async () => {
+    const onDelete = vi.fn(() => new Promise(() => {}));
+    render(view({ check: async () => empty, onDelete, confirmText: "Nordwind" }));
+    await userEvent.type(await screen.findByRole("textbox"), "Nordwind{Enter}{Enter}{Escape}");
+    expect(onDelete).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("alertdialog")).toBeInTheDocument();
   });
 
   it("lets a late answer close nothing that was opened again", async () => {

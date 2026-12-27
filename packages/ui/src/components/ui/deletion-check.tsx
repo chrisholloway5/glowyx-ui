@@ -1,7 +1,6 @@
 "use client";
 
-import { cn } from "cn";
-import { BanIcon, ChevronRightIcon } from "lucide-react";
+import { BanIcon, CalendarClockIcon, ChevronRightIcon, type LucideIcon } from "lucide-react";
 import {
   type FormEvent,
   forwardRef,
@@ -17,7 +16,9 @@ import { useAsyncAction } from "../../hooks/use-async-action.js";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
 import { useDateSettings } from "../../hooks/use-date-settings.js";
 import { useFocusHandover } from "../../hooks/use-focus-handover.js";
-import { useDeletionLook } from "../../lib/deletion-check-look.js";
+import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { missingControl, useDeletionLook } from "../../lib/deletion-check-look.js";
+import { dayText, verdictOf, wayOf, waysOf } from "../../lib/deletion-check-verdict.js";
 import { deletionCheckWords } from "../../lib/deletion-check-words.js";
 import { Alert, AlertDescription, AlertTitle } from "./alert.js";
 import {
@@ -47,7 +48,8 @@ export interface DeletionReport {
     id: string;
     text: ReactNode;
     href?: string | undefined;
-    until?: string | undefined;
+    /** Until when, as a day such as "2031-05-03" or a moment with its zone. */
+    until?: string | null | undefined;
   }[];
   /** What hangs on the thing, by kind. */
   links: readonly {
@@ -55,10 +57,14 @@ export interface DeletionReport {
     label: string;
     count: number;
     examples?: readonly { id: string; title: string; href?: string | undefined }[] | undefined;
+    /** What may happen to them. A kind with no way at all stands in the way. */
     ways: readonly DeletionWay[];
   }[];
-  /** The first moment it may be deleted, as an ISO date. */
-  allowedFrom?: string | undefined;
+  /**
+   * From when it may be deleted: a day such as "2031-05-03", which begins where the reader is, or a
+   * moment with its zone. What can't be read as either holds it.
+   */
+  allowedFrom?: string | null | undefined;
 }
 
 /** What to do with each kind. */
@@ -134,7 +140,7 @@ export interface DeletionCheckOwnProps {
   locale?: Intl.LocalesArgument | undefined;
   /** The time zone of dates. Default: the visitor's. */
   timeZone?: string | undefined;
-  /** The time now. Default: the clock. */
+  /** The time now, which says whether `allowedFrom` has come. Default: the reader's clock. */
   now?: Date | number | undefined;
   /** Its words, for another language. */
   labels?: Partial<DeletionCheckLabels> | undefined;
@@ -153,6 +159,24 @@ const named = (href: string | undefined, content: ReactNode) =>
     content
   );
 
+type Link = DeletionReport["links"][number];
+
+/** One line of what stands in the way. */
+function Reason({ icon: Icon, children }: { icon: LucideIcon; children: ReactNode }) {
+  return (
+    <li data-slot="deletion-check-el" className="flex min-w-0 items-start gap-2">
+      <Icon
+        data-slot="deletion-check-el"
+        aria-hidden="true"
+        className="mt-0.5 size-4 shrink-0 text-destructive"
+      />
+      <span data-slot="deletion-check-el" className="wrap-anywhere min-w-0">
+        {children}
+      </span>
+    </li>
+  );
+}
+
 type BodyProps = Omit<
   DeletionCheckOwnProps,
   "children" | "open" | "defaultOpen" | "onOpenChange"
@@ -164,7 +188,20 @@ type BodyProps = Omit<
   close: () => void;
 };
 
-/** One look and what came of it. It is new for each opening. */
+/** Hands the focus on when another thing takes the place of the first in an open dialog. */
+function Opening(props: BodyProps) {
+  const { thing, cancelButton } = props;
+  const root = useRef<HTMLDivElement>(null);
+  const key = `${thing.kind} ${thing.name}`;
+  useFocusHandover(root, key, () => cancelButton.current);
+  return (
+    <div ref={root} data-slot="deletion-check-el" className="contents">
+      <Body key={key} {...props} />
+    </div>
+  );
+}
+
+/** One look and what came of it. It is new for each opening and for each thing. */
 function Body({
   check,
   thing,
@@ -188,85 +225,67 @@ function Body({
   const [typed, setTyped] = useState("");
   const form = useRef<HTMLFormElement>(null);
   const id = useId();
-  const { locale, timeZone, now } = useDateSettings({
-    locale: givenLocale,
-    timeZone: givenZone,
-    now: givenNow,
-  });
+  // Not the settings' `now`: that is the time on the server, for a page's first paint.
+  const { locale, timeZone } = useDateSettings({ locale: givenLocale, timeZone: givenZone });
   const [clock] = useState(() => Date.now());
-  const isLater = (found: DeletionReport) =>
-    found.allowedFrom !== undefined &&
-    Date.parse(found.allowedFrom) > new Date(now ?? clock).getTime();
+  const now = Number(givenNow ?? clock);
+  const format = new Intl.NumberFormat(locale);
+  const judge = (found: DeletionReport) =>
+    verdictOf(found, { now, timeZone, canMove: movePicker !== undefined });
+  const countOf = ({ count, label }: Link) => say.count(format.format(count), label);
   const { report, failed, again, region } = useDeletionLook(check, open, say, (found) => {
-    if (found.blockers.length || isLater(found)) return say.blocked;
-    return found.links.some(({ count }) => count > 0) ? say.links : say.clear(thing.kind);
+    const { mayDelete, links } = judge(found);
+    if (!mayDelete) return say.blocked;
+    return links.length > 0 ? [say.links, ...links.map(countOf)].join(", ") : say.clear(thing.kind);
   });
-  // A dialog that was closed meanwhile must neither close nor hold the next one.
-  const gone = useRef(false);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: only when it goes
-  useEffect(() => {
-    gone.current = false;
-    return () => {
-      gone.current = true;
-      onBusy(false);
-    };
-    // eslint-disable-next-line -- only when it goes
-  }, []);
   // "Try again" goes as it is pressed.
   useFocusHandover(form, `${report !== undefined} ${failed}`, () => cancelButton.current);
-  const action = useAsyncAction(async (_, what: "delete" | "archive", ways: DeletionWays) => {
-    onBusy(true);
-    try {
-      await (what === "delete" ? onDelete(ways) : onArchive?.());
-    } finally {
-      if (!gone.current) onBusy(false);
-    }
-    if (!gone.current) close();
-  });
-
-  const format = new Intl.NumberFormat(locale);
-  const date = (iso: string) =>
-    new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone }).format(new Date(iso));
-  const later = report !== undefined && isLater(report);
-  const blocked = Boolean(report && report.blockers.length > 0);
-  const mayDelete = Boolean(report) && !blocked && !later;
-  const links = report?.links.filter(({ count }) => count > 0) ?? [];
-  const waysOf = (link: DeletionReport["links"][number]) =>
-    link.ways.filter((way) => way !== "move" || movePicker);
-  const wayOf = (link: DeletionReport["links"][number]) => {
-    const offered = waysOf(link);
-    return (
-      chosen[link.kind] ??
-      (offered.includes("keep") ? "keep" : offered.length === 1 ? offered[0] : undefined)
-    );
+  const action = useAsyncAction(
+    async ({ signal }, what: "delete" | "archive", ways: DeletionWays) => {
+      onBusy(true);
+      try {
+        await (what === "delete" ? onDelete(ways) : onArchive?.());
+      } finally {
+        if (!signal.aborted) onBusy(false);
+      }
+      if (!signal.aborted) close();
+    },
+  );
+  const { cancel } = action;
+  // A dialog that was closed meanwhile must neither close nor hold the next one.
+  useEffect(
+    () => () => {
+      cancel();
+      onBusy(false);
+    },
+    [cancel, onBusy],
+  );
+  const send = (what: "delete" | "archive", ways: DeletionWays) => {
+    // It can still be pressed while it fades.
+    if (open) action.run(what, ways);
   };
+
+  const { links = [], stuck = [], isLater, mayDelete } = report ? judge(report) : {};
+  const date = (value: string) => dayText(value, { locale, timeZone });
 
   function refuse(at: number, message: string) {
     setWrong({ at, message });
-    const group = form.current?.querySelector<HTMLElement>(`[data-at="${at}"]`);
-    // Where the kind has a picker of its own, that is what is missing.
-    const target =
-      group?.querySelector<HTMLElement>("[data-target] :is(input,button,select,[tabindex])") ??
-      group?.querySelector<HTMLElement>("input:not([type=radio]),[role=radio]");
-    target?.focus();
+    missingControl(form.current, at)?.focus();
   }
 
   function submit(event: FormEvent) {
     event.preventDefault();
     event.stopPropagation();
-    if (!mayDelete || action.pending) return;
-    const ways: DeletionWays = {};
-    for (const [at, link] of links.entries()) {
-      const way = wayOf(link);
-      if (!way) return refuse(at, say.choose(link.label));
-      const to = targets[link.kind];
-      if (way === "move" && !to) return refuse(at, say.target(link.label));
-      ways[link.kind] = way === "move" ? { way, to: to as string } : { way };
+    if (!mayDelete) return;
+    const answer = waysOf(links, chosen, targets);
+    if ("missing" in answer) {
+      const { label } = links[answer.at] as Link;
+      return refuse(answer.at, answer.missing === "way" ? say.choose(label) : say.target(label));
     }
     if (confirmText && typed.normalize().trim() !== confirmText.normalize().trim()) {
       return refuse(-1, say.mismatch(confirmText));
     }
-    action.run("delete", ways);
+    send("delete", answer.ways);
   }
 
   return (
@@ -274,7 +293,7 @@ function Body({
       ref={form}
       noValidate
       data-slot="deletion-check-el"
-      className="contents"
+      className="wrap-break-word contents"
       onSubmit={submit}
     >
       {region}
@@ -289,9 +308,8 @@ function Body({
               {say.looking}
             </span>
           )}
-          {mayDelete && links.length === 0 && say.clear(thing.kind)}
-          {mayDelete && links.length > 0 && say.links}
-          {report && !mayDelete && say.blocked}
+          {report &&
+            (!mayDelete ? say.blocked : links.length > 0 ? say.links : say.clear(thing.kind))}
         </AlertDialogDescription>
       </AlertDialogHeader>
       {failed && (
@@ -305,35 +323,29 @@ function Body({
       {report && !mayDelete && (
         <ul data-slot="deletion-check-el" className="m-0 flex list-none flex-col gap-2 p-0">
           {report.blockers.map((blocker) => (
-            <li
-              data-slot="deletion-check-el"
-              key={blocker.id}
-              className="flex min-w-0 items-start gap-2"
-            >
-              <BanIcon
-                data-slot="deletion-check-el"
-                aria-hidden="true"
-                className="mt-0.5 size-4 shrink-0 text-destructive"
-              />
-              <span data-slot="deletion-check-el" className="wrap-anywhere min-w-0">
-                {named(blocker.href, blocker.text)}
-                {blocker.until && (
-                  <span data-slot="deletion-check-el" className="block text-muted-foreground">
-                    {say.until(date(blocker.until))}
-                  </span>
-                )}
-              </span>
-            </li>
+            <Reason key={blocker.id} icon={BanIcon}>
+              {named(blocker.href, blocker.text)}
+              {blocker.until && (
+                <span data-slot="deletion-check-el" className="block text-muted-foreground">
+                  {say.until(date(blocker.until))}
+                </span>
+              )}
+            </Reason>
           ))}
-          {later && report.allowedFrom && <li>{say.from(date(report.allowedFrom))}</li>}
+          {stuck.map((link) => (
+            <Reason key={link.kind} icon={BanIcon}>
+              {countOf(link)}
+            </Reason>
+          ))}
+          {isLater && report.allowedFrom && (
+            <Reason icon={CalendarClockIcon}>{say.from(date(report.allowedFrom))}</Reason>
+          )}
         </ul>
       )}
-      {report &&
-        !blocked &&
-        !later &&
+      {mayDelete &&
         links.map((link, index) => {
-          const way = wayOf(link);
-          const offered = waysOf(link);
+          const way = wayOf(link, chosen);
+          const offered = link.ways;
           const labelId = id + index;
           const examples = link.examples ?? [];
           return (
@@ -348,11 +360,14 @@ function Body({
                 id={labelId}
                 className="font-medium wrap-anywhere"
               >
-                {say.count(format.format(link.count), link.label)}
+                {countOf(link)}
               </span>
               {examples.length > 0 && (
                 <Collapsible>
-                  <CollapsibleTrigger className="group/examples flex min-h-6 items-center gap-1 rounded-sm text-muted-foreground text-sm">
+                  <CollapsibleTrigger
+                    aria-describedby={labelId}
+                    className="group/examples flex min-h-6 items-center gap-1 rounded-sm text-muted-foreground text-sm"
+                  >
                     <ChevronRightIcon
                       data-slot="deletion-check-el"
                       aria-hidden="true"
@@ -419,7 +434,10 @@ function Body({
               {way === "move" && movePicker && (
                 <div data-slot="deletion-check-el" data-target="" className="min-w-0">
                   {movePicker(link.kind, (to) => {
-                    setTargets((last) => ({ ...last, [link.kind]: to }));
+                    // A picker may tell it at each draw: the same again is no reason for another one.
+                    setTargets((last) =>
+                      last[link.kind] === to ? last : { ...last, [link.kind]: to },
+                    );
                     setWrong(null);
                   })}
                 </div>
@@ -477,7 +495,7 @@ function Body({
           {say.cancel}
         </AlertDialogClose>
         {report && !mayDelete && onArchive && (
-          <Button loading={action.pending} onClick={() => action.run("archive", {})}>
+          <Button loading={action.pending} onClick={() => send("archive", {})}>
             {say.archive}
           </Button>
         )}
@@ -511,7 +529,6 @@ export const DeletionCheck = forwardRef<HTMLDivElement, DeletionCheckProps>(func
     timeZone,
     now,
     labels,
-    className,
     ...props
   },
   ref,
@@ -523,6 +540,9 @@ export const DeletionCheck = forwardRef<HTMLDivElement, DeletionCheckProps>(func
   });
   const actions = useRef<{ close: () => void; unmount: () => void } | null>(null);
   const busy = useRef(false);
+  const onBusy = useStableCallback((next: boolean) => {
+    busy.current = next;
+  });
   const cancelButton = useRef<HTMLElement>(null);
   // Each opening looks anew, also one that comes while the last is still fading.
   const [opening, setOpening] = useState({ open, count: 0 });
@@ -546,16 +566,13 @@ export const DeletionCheck = forwardRef<HTMLDivElement, DeletionCheckProps>(func
         ref={ref}
         data-slot="deletion-check"
         initialFocus={cancelButton}
-        className={cn("wrap-break-word", className as string)}
         {...props}
       >
-        <Body
+        <Opening
           key={opening.count}
           {...{ check, thing, movePicker, onDelete, onArchive, confirmText, locale, timeZone, now }}
           {...{ labels, open, cancelButton }}
-          onBusy={(next) => {
-            busy.current = next;
-          }}
+          onBusy={onBusy}
           close={() => actions.current?.close()}
         />
       </AlertDialogContent>

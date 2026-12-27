@@ -2,8 +2,20 @@ import { useEffect, useState } from "react";
 import type { DeletionCheckLabels, DeletionReport } from "../components/ui/deletion-check.js";
 import { useAnnounce } from "../hooks/use-announce.js";
 import { useStableCallback } from "../hooks/use-stable-callback.js";
+import { tabbableIn } from "./tabbable.js";
 
-/** The look of Deletion Check: asked at each opening, said aloud, and what came of it too. */
+/** Where the focus goes for what is missing: into a kind's picker, if it has one by now, or to its choices. */
+export function missingControl(form: HTMLElement | null, at: number): HTMLElement | null {
+  const place = form?.querySelector(`[data-at="${at}"]`);
+  const picker = place?.querySelector("[data-target]");
+  const inPicker = picker ? tabbableIn(picker)[0] : undefined;
+  return inPicker ?? place?.querySelector<HTMLElement>("[role=radio], [data-slot=input]") ?? null;
+}
+
+/**
+ * The look of Deletion Check, asked at each opening, and what came of it said aloud. That it looks is
+ * the dialog's description, read as it opens, and is said only when it looks again.
+ */
 export function useDeletionLook(
   check: (signal: AbortSignal) => Promise<DeletionReport> | DeletionReport,
   open: boolean,
@@ -19,11 +31,10 @@ export function useDeletionLook(
     announce(report ? outcome(report) : say.lookFailed),
   );
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: each attempt looks anew
   useEffect(() => {
     if (!open) return;
     const controller = new AbortController();
-    sayLooking();
+    if (attempt > 0) sayLooking();
     const settle = (next: typeof look) => {
       if (controller.signal.aborted) return;
       setLook(next);
@@ -32,7 +43,8 @@ export function useDeletionLook(
     Promise.resolve()
       .then(() => (controller.signal.aborted ? undefined : run(controller.signal)))
       .then(
-        (report) => report && settle({ report }),
+        // No answer is no leave to delete.
+        (report) => settle(report ? { report } : { failed: true }),
         () => settle({ failed: true }),
       );
     return () => controller.abort();

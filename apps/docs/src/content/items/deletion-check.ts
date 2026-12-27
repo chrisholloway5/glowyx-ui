@@ -8,7 +8,7 @@ const ownProps: PropDocs<DeletionCheckOwnProps> = {
   check: {
     type: "(signal: AbortSignal) => Promise<DeletionReport>",
     description:
-      "Looks for blockers, links and allowedFrom, each time the dialog opens. Closing aborts the signal. Required.",
+      "Looks for blockers, links and allowedFrom, each time the dialog opens and for another thing in it. Closing aborts the signal. Required.",
   },
   thing: {
     type: "{ name: string; kind: string }",
@@ -41,7 +41,7 @@ const ownProps: PropDocs<DeletionCheckOwnProps> = {
   timeZone: { type: "string", default: "the visitor's", description: "The time zone of dates." },
   now: {
     type: "Date | number",
-    default: "the clock",
+    default: "the reader's clock",
     description: "The time now, which says whether allowedFrom has come.",
   },
   labels: {
@@ -122,6 +122,11 @@ export default {
       title: "What your app does",
       text: "`check` asks your server what hangs on the thing and what forbids deleting it. Check the same again when it deletes: things change meanwhile. For a plain question, use a Confirm.",
     },
+    {
+      id: "answer",
+      title: "What check answers",
+      text: '`until` and `allowedFrom` take a day, such as `"2031-05-03"`, or a moment. A day begins in the zone of `timeZone`; one that can’t be read holds the thing back. A kind of which no way is offered, such as one that can only be moved without a `movePicker`, stands in the way too.',
+    },
   ],
   picture: { press: "Delete customer" },
   props: [
@@ -146,5 +151,5 @@ export default {
     { keys: "Escape", action: "Closes it, as Cancel does. Not while it deletes." },
   ],
   accessibility:
-    "An alert dialog named after the thing. The focus starts on Cancel, and that it looks is said once. Each kind is a group of radio buttons. Pressed with a choice missing, Delete says what and moves the focus there. Blocked, there is no Delete button at all.",
+    "An alert dialog named after the thing. The focus starts on Cancel. That it looks is read with the dialog, and what it found is said once. Each kind is a group of radio buttons. Pressed with a choice missing, Delete says what and moves the focus there. Blocked, there is no Delete button at all.",
 } as const satisfies Item;
