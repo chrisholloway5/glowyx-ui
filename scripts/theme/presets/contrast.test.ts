@@ -102,10 +102,12 @@ describe("the mode for more contrast", () => {
       const [before, after] = [look, lifted(look, mode)].map((values) =>
         oklch(resolveColor("var(--primary)", values)),
       );
-      // Black, white or a grey gets no hue either, until a brand colour is laid over the theme.
+      // Black, white or a grey gets no hue either, until a brand colour is laid over the theme. This mode
+      // moves it towards the text, so with one of our tinted greys it may have as much of a tint as that.
       if (isHueless && look.primary === own.primary) {
+        const text = oklch(resolveColor("var(--foreground)", lifted(look, mode)));
         expect(before?.c ?? 0).toBeLessThan(0.01);
-        expect(after?.c ?? 0).toBeLessThan(0.01);
+        expect(after?.c ?? 0).toBeLessThan(Math.max(0.01, text?.c ?? 0));
         continue;
       }
       const turned = Math.abs((((before?.h ?? 0) - (after?.h ?? 0) + 540) % 360) - 180);
