@@ -3,7 +3,7 @@ import { userEvent } from "@testing-library/user-event";
 import { createRef, StrictMode } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import type { AsyncOptionsPage, AsyncOptionsRequest } from "../../hooks/use-async-options.js";
 import { PeoplePicker, type PeoplePickerDetails, type PickerPerson } from "./people-picker.js";
@@ -40,7 +40,30 @@ const open = async () => {
 };
 const chips = () =>
   [...document.querySelectorAll("[data-slot=multi-select-chip-label]")].map((c) => c.textContent);
+const highlighted = () =>
+  document.querySelector("[role=option][data-highlighted]")?.getAttribute("aria-label");
+const said = () =>
+  [...document.querySelectorAll("[data-slot=announcer]")].map((one) => one.textContent).join(" ");
 const dataOf = () => [...new FormData(screen.getByRole<HTMLFormElement>("form"))];
+
+/** An IntersectionObserver for which all it watches is in view. Gives what it has watched. */
+function seeAll(): Element[] {
+  const watched: Element[] = [];
+  class Observer {
+    constructor(private call: (entries: { isIntersecting: boolean }[]) => void) {}
+    observe(element: Element) {
+      watched.push(element);
+      queueMicrotask(() => this.call([{ isIntersecting: true }]));
+    }
+    disconnect() {}
+  }
+  vi.stubGlobal("IntersectionObserver", Observer);
+  return watched;
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 describe("PeoplePicker", () => {
   it("reads name, role, the day somebody is away and that they are a guest", async () => {
@@ -55,13 +78,27 @@ describe("PeoplePicker", () => {
     expect(within(option("Cleo Marin, guest")).getByText("Guest")).toBeInTheDocument();
   });
 
-  it("offers oneself first as Me, until that is chosen", async () => {
+  it("offers oneself first as Me, until the list is opened again", async () => {
     render(<PeoplePicker {...shared} multiple self={me} />);
     await open();
     expect(names()[0]).toBe("Me, Mo Haddad");
     await userEvent.click(option("Me, Mo Haddad"));
     expect(chips()).toEqual(["Mo Haddad"]);
+    expect(option("Me, Mo Haddad")).toHaveAttribute("aria-selected", "true");
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(names()).toEqual([]));
+    await open();
     expect(names()).not.toContain("Me, Mo Haddad");
+  });
+
+  it("takes nobody else with a second press where Me stood", async () => {
+    render(<PeoplePicker {...shared} multiple self={me} />);
+    await open();
+    await userEvent.click(option("Me, Mo Haddad"));
+    await userEvent.click(screen.getAllByRole("option")[0] as Element);
+    expect(chips()).toEqual([]);
+    await userEvent.keyboard("{Enter}{Enter}{Enter}");
+    expect(chips()).toEqual(["Mo Haddad"]);
   });
 
   it("shows those chosen lately first, and each person only once", async () => {
@@ -90,6 +127,62 @@ describe("PeoplePicker", () => {
     expect(names()).toHaveLength(2);
   });
 
+  it("shows the people of a team though they stand in the list or in another team too", async () => {
+    const both = { id: "web", name: "Web", members: [ana, cleo] };
+    render(
+      <PeoplePicker {...shared} multiple load={async () => ({ items: [ana, design, both] })} />,
+    );
+    await open();
+    await userEvent.hover(option("Web, 2 people, closed"));
+    await userEvent.keyboard("{ArrowRight}");
+    await userEvent.hover(option("Design, 1 person, closed"));
+    await userEvent.keyboard("{ArrowRight}");
+    expect(names()).toEqual([
+      "Ana Silva, Designer",
+      "Design, 1 person, open",
+      "Ana Silva, Designer",
+      "Web, 2 people, open",
+      "Ana Silva, Designer",
+      "Cleo Marin, guest",
+    ]);
+    // Three rows and one person.
+    await userEvent.click(screen.getAllByRole("option")[2] as Element);
+    expect(chips()).toEqual(["Ana Silva"]);
+    expect(screen.getAllByRole("option", { selected: true })).toHaveLength(3);
+    // Left closes the team that this row stands in, and the highlight goes to it.
+    await userEvent.keyboard("{ArrowLeft}");
+    expect(highlighted()).toBe("Design, 1 person, closed");
+    expect(names()).toContain("Web, 2 people, open");
+  });
+
+  it("opens a team that stands in a team", async () => {
+    const all = { id: "all", name: "Product", members: [design] };
+    render(<PeoplePicker {...shared} multiple load={async () => ({ items: [all] })} />);
+    await userEvent.click(input());
+    await userEvent.hover(await screen.findByRole("option"));
+    await userEvent.keyboard("{ArrowRight}{ArrowDown}{ArrowRight}{ArrowDown}");
+    expect(highlighted()).toBe("Ana Silva, Designer");
+    expect(option("Ana Silva, Designer")).toHaveClass("ps-12");
+    await userEvent.keyboard("{ArrowLeft}");
+    expect(names()).toEqual(["Product, 1 person, open", "Design, 1 person, closed"]);
+    expect(option("Design, 1 person, closed")).toHaveClass("ps-7");
+  });
+
+  it("puts a member who was chosen before first, and not as if in a team", async () => {
+    render(<PeoplePicker {...shared} multiple load={async () => ({ items: [ben, design] })} />);
+    await userEvent.click(input());
+    await userEvent.hover(await screen.findByRole("option", { name: /^Design/ }));
+    await userEvent.keyboard("{ArrowRight}");
+    await userEvent.click(option("Ana Silva, Designer"));
+    expect(option("Ana Silva, Designer")).toHaveClass("ps-7");
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(names()).toEqual([]));
+    await userEvent.keyboard("{ArrowDown}");
+    await waitFor(() => expect(names()[0]).toBe("Ana Silva, Designer"));
+    expect(names()).toHaveLength(3);
+    expect(option("Ana Silva, Designer")).not.toHaveClass("ps-7");
+  });
+
   it("swaps the arrows from right to left", async () => {
     render(
       <div dir="rtl" style={{ direction: "rtl" }}>
@@ -115,7 +208,7 @@ describe("PeoplePicker", () => {
     await open();
     await userEvent.click(option("Design, 1 person, closed"));
     expect(onValueChange).not.toHaveBeenCalled();
-    expect(option("Ana Silva, Designer")).toBeInTheDocument();
+    expect(names().at(-1)).toBe("Ana Silva, Designer");
   });
 
   it("says in which team a person is who is chosen with it, and counts them once", async () => {
@@ -124,11 +217,14 @@ describe("PeoplePicker", () => {
     await userEvent.click(option("Design, 1 person, closed"));
     await userEvent.click(option("Ana Silva, Designer"));
     expect(chips()).toEqual(["Design", "Ana Silva, in Design"]);
-    // Two chips, one count: there is room for another.
+    // Two chips, one count: there is room for another, and nobody hears that it is full.
+    await waitFor(() => expect(said()).toContain("Ana Silva added"));
+    expect(said()).not.toContain("at most");
     await userEvent.click(option("Ben Okoro, Engineer, away until 3 May"));
     expect(chips()).toHaveLength(3);
     expect(screen.getByText("You can choose 2 at most.")).toBeInTheDocument();
     expect(option("Cleo Marin, guest")).toHaveAttribute("aria-disabled", "true");
+    await waitFor(() => expect(said()).toContain("You can choose 2 at most."));
   });
 
   it("says once below the field that a guest is from outside", async () => {
@@ -137,6 +233,23 @@ describe("PeoplePicker", () => {
     expect(document.querySelector("[data-slot=people-picker-guest-note]")).toBeNull();
     await userEvent.click(option("Cleo Marin, guest"));
     expect(document.querySelectorAll("[data-slot=people-picker-guest-note]")).toHaveLength(1);
+    await waitFor(() => expect(said()).toContain("Guests are from outside"));
+  });
+
+  it("says it of a team with a guest in it too, and in the words that it is given", async () => {
+    const mixed = { id: "mixed", name: "Mixed", members: [ana, cleo] };
+    render(
+      <PeoplePicker
+        {...shared}
+        multiple
+        load={async () => ({ items: [cleo, mixed] })}
+        labels={{ guest: "Extern", guestNote: "Von außerhalb." }}
+      />,
+    );
+    await userEvent.click(input());
+    expect(await screen.findByRole("option", { name: "Cleo Marin, extern" })).toBeInTheDocument();
+    await userEvent.click(option("Mixed, 2 people, closed"));
+    expect(screen.getByText("Von außerhalb.")).toBeInTheDocument();
   });
 
   it("posts the ids of a form, and goes back at a reset", async () => {
@@ -191,6 +304,58 @@ describe("PeoplePicker", () => {
     expect(chips()).toEqual(["Ana Silva"]);
   });
 
+  it("shows the name in the field once knownPeople or load has brought it", async () => {
+    const tree = (known: PickerPerson[]) => (
+      <PeoplePicker {...shared} defaultValue="ana" knownPeople={known} />
+    );
+    const { rerender, unmount } = render(tree([]));
+    expect(input()).toHaveValue("ana");
+    rerender(tree([ana]));
+    await waitFor(() => expect(input()).toHaveValue("Ana Silva"));
+    unmount();
+    render(tree([]));
+    await open();
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(input()).toHaveValue("Ana Silva"));
+  });
+
+  it("loads page after page while the last option is in view, also after an empty one", async () => {
+    const watched = seeAll();
+    const pages: AsyncOptionsPage<PickerPerson>[] = [
+      { items: [], cursor: "1" },
+      { items: [ana, ben], cursor: "2" },
+      { items: [ana], cursor: "3" },
+      { items: [cleo] },
+    ];
+    const load = vi.fn(
+      async ({ cursor }: AsyncOptionsRequest) => pages[Number(cursor ?? 0)] ?? { items: [] },
+    );
+    render(<PeoplePicker {...shared} multiple recent={[me]} load={load} />);
+    await userEvent.click(input());
+    await waitFor(() => expect(names()).toHaveLength(4));
+    expect(load).toHaveBeenCalledTimes(4);
+    // A group is as long as all its options, and so always in view.
+    expect(watched.every((element) => element.matches("[role=option]"))).toBe(true);
+  });
+
+  it("goes through the options with Down after a page has failed, and then to Try again", async () => {
+    seeAll();
+    const load = async ({ cursor }: AsyncOptionsRequest) => {
+      if (cursor) throw new Error("offline");
+      return { items: [ana, ben], cursor: "1" };
+    };
+    render(<PeoplePicker {...shared} multiple load={load} onError={() => {}} />);
+    await userEvent.click(input());
+    const retry = await screen.findByRole("button", { name: "Try again" });
+    await userEvent.keyboard("{ArrowDown}{ArrowDown}");
+    expect(highlighted()).toBe("Ben Okoro, Engineer, away until 3 May");
+    expect(input()).toHaveFocus();
+    await userEvent.keyboard("{ArrowDown}");
+    expect(retry).toHaveFocus();
+    await userEvent.keyboard("{ArrowUp}");
+    expect(input()).toHaveFocus();
+  });
+
   it("drops an answer that comes after the next one", async () => {
     const answers: ((items: PickerPerson[]) => void)[] = [];
     render(
@@ -205,6 +370,22 @@ describe("PeoplePicker", () => {
     await act(async () => answers[1]?.([ana]));
     await act(async () => answers[0]?.([ben]));
     expect(names()).toEqual(["Ana Silva, Designer"]);
+  });
+
+  it("says nothing of an old question that fails after the next one", async () => {
+    const onError = vi.fn();
+    const fails: ((error: Error) => void)[] = [];
+    const load = ({ query }: AsyncOptionsRequest) =>
+      query === "a"
+        ? Promise.resolve({ items: [ana] })
+        : new Promise<never>((_, reject) => fails.push(reject));
+    render(<PeoplePicker {...shared} load={load} onError={onError} />);
+    await userEvent.click(input());
+    await userEvent.keyboard("a");
+    await waitFor(() => expect(names()).toHaveLength(1));
+    await act(async () => fails[0]?.(new Error("late")));
+    expect(onError).not.toHaveBeenCalled();
+    expect(names()).toHaveLength(1);
   });
 
   it("says when nobody is found, and offers to try again after a failure", async () => {

@@ -23,6 +23,7 @@ import {
   type PickerListProps,
   type PickerRow,
   pickerListLabels,
+  WITHIN,
 } from "../../lib/people-picker-list.js";
 import { Avatar, AvatarFallback, AvatarImage } from "./avatar.js";
 import { Badge } from "./badge.js";
@@ -54,7 +55,7 @@ export interface PeoplePickerLabels extends PickerListLabels {
   away: (day: string | undefined) => string;
   /** The badge of somebody from outside. Default `"Guest"`. */
   guest: string;
-  /** Below the field once a guest is chosen. Default `"Guests are from outside your organization."` */
+  /** Below the field once a guest is chosen, or a team with one. Default `"Guests are from outside your organization."` */
   guestNote: string;
   /** How many are in a team. Default `"4 people"`. */
   members: (count: number) => string;
@@ -69,7 +70,8 @@ export interface PeoplePickerLabels extends PickerListLabels {
     name: string;
     role: string | undefined;
     away: string | undefined;
-    guest: boolean;
+    /** The word on the badge. */
+    guest: string | undefined;
     members: string | undefined;
     /** `teamOpen` or `teamClosed`, for a team that opens. */
     state: string | undefined;
@@ -93,7 +95,9 @@ const english: PeoplePickerLabels = {
   teamOpen: "open",
   teamClosed: "closed",
   option: ({ name, role, away, guest, members, state }) =>
-    [name, role, members, away && lower(away), guest && "guest", state].filter(Boolean).join(", "),
+    [name, role, members, away && lower(away), guest && lower(guest), state]
+      .filter(Boolean)
+      .join(", "),
 };
 
 export interface PeoplePickerDetails {
@@ -183,12 +187,20 @@ interface LooseProps
   onValueChange?: ((value: Chosen, details: PeoplePickerDetails) => void) | undefined;
 }
 
+/** A row of the list. `team` is the id of the row that it stands in. */
+interface PersonRow extends PickerRow<PickerPerson> {
+  me?: boolean;
+  team?: string | undefined;
+}
+
 const none: readonly PickerPerson[] = [];
 const listOf = (value: Chosen): readonly string[] =>
   typeof value === "string" ? [value] : (value ?? []);
 const isSame = (a: Chosen, b: Chosen) => JSON.stringify(a) === JSON.stringify(b);
 const getId = ({ id }: PickerPerson) => id;
 const getText = ({ name }: PickerPerson) => name;
+const isFromOutside = ({ guest, members }: PickerPerson): boolean =>
+  guest === true || (members?.some(isFromOutside) ?? false);
 
 function dayOf(until: string | undefined, locale: Intl.LocalesArgument): string | undefined {
   const date = new Date(until ?? "");
@@ -247,10 +259,11 @@ const Root = forwardRef(function PeoplePicker(
   learn(recent);
   learn(extra);
 
+  // The ids of rows, since a team may stand in two others.
   const [opened, setOpened] = useState<ReadonlySet<string>>(new Set());
   const canOpen = (person: PickerPerson) => teams !== "whole" && person.members !== undefined;
   const toggle = (id: string, on: boolean) => {
-    const team = seen.get(id);
+    const team = seen.get(id.slice(id.lastIndexOf(WITHIN) + 1));
     announce(`${team?.name}, ${on ? words.teamOpen : words.teamClosed}`);
     setOpened((before) => {
       const next = new Set(before);
@@ -266,13 +279,17 @@ const Root = forwardRef(function PeoplePicker(
     return page;
   };
 
-  const rowsOf = (people: readonly PickerPerson[]): PickerRow<PickerPerson>[] =>
-    people.flatMap((person) => [
-      { id: person.id, item: person },
-      ...(canOpen(person) && opened.has(person.id)
-        ? (person.members ?? []).map((member) => ({ id: member.id, item: member, level: 1 }))
-        : []),
-    ]);
+  const rowsOf = (people: readonly PickerPerson[], team?: PersonRow): PersonRow[] =>
+    people.flatMap((person) => {
+      const row: PersonRow = {
+        id: team ? `${team.id}${WITHIN}${person.id}` : person.id,
+        item: person,
+        level: team ? (team.level ?? 0) + 1 : 0,
+        team: team?.id,
+      };
+      const isOpen = canOpen(person) && opened.has(row.id);
+      return [row, ...(isOpen ? rowsOf(person.members ?? none, row) : [])];
+    });
 
   // The member of a chosen team who is chosen too is one person, and counts once.
   const teamOf = new Map<string, string>();
@@ -283,50 +300,56 @@ const Root = forwardRef(function PeoplePicker(
     }
   }
 
-  const hasGuest = value.some((id) => seen.get(id)?.guest);
-  const hadGuest = useRef(hasGuest);
+  const hasGuest = value.some((id) => isFromOutside(seen.get(id) ?? { id, name: id }));
+  const isFull = multiple && max !== undefined && value.length - teamOf.size >= max;
+  const fullNote = words.full(max ?? 0);
+  const before = useRef({ hasGuest, isFull });
   useEffect(() => {
-    if (hasGuest && !hadGuest.current) announce(words.guestNote);
-    hadGuest.current = hasGuest;
-  }, [hasGuest, announce, words.guestNote]);
+    const was = before.current;
+    before.current = { hasGuest, isFull };
+    const notes = [hasGuest && !was.hasGuest && words.guestNote, isFull && !was.isFull && fullNote];
+    const note = notes.filter(Boolean).join(" ");
+    if (note) announce(note);
+  }, [hasGuest, isFull, announce, words.guestNote, fullNote]);
 
   const awayOf = ({ away }: PickerPerson) =>
     away
       ? words.away(dayOf(typeof away === "object" ? away.until : undefined, language))
       : undefined;
-  const arrange = (people: readonly PickerPerson[], query: string): PickerGroup<PickerPerson>[] => {
-    if (query !== "") return [{ rows: rowsOf(people) }];
+  const arrange = (
+    people: readonly PickerPerson[],
+    query: string,
+    atOpening: readonly string[],
+  ): PickerGroup<PickerPerson>[] => {
+    const all = rowsOf(people);
+    if (query !== "") return [{ rows: all }];
+    // Gone the next time only: a second press in the same place would take whoever comes after.
     const me =
-      self && !value.includes(self.id)
-        ? [{ rows: rowsOf([self]).map((row) => (row.level ? row : { ...row, me: true })) }]
+      self && !atOpening.includes(self.id)
+        ? [{ rows: rowsOf([self]).map((row) => ({ ...row, me: true })) }]
         : [];
-    if (recent.length === 0) return [...me, { rows: rowsOf(people) }];
+    if (recent.length === 0) return [...me, { rows: all }];
     return [
       ...me,
       { label: words.lately, rows: rowsOf(recent) },
-      { label: words.everyone, rows: rowsOf(people) },
+      { label: words.everyone, rows: all },
     ];
   };
-  const showsMe = (row: PickerRow<PickerPerson> & { me?: boolean }) => row.me === true;
 
-  const rowName = (row: PickerRow<PickerPerson>) => {
+  const rowName = (row: PersonRow) => {
     const person = row.item;
-    if (showsMe(row)) return words.meName(person.name);
+    if (row.me) return words.meName(person.name);
     return words.option({
       name: person.name,
       role: person.role,
       away: awayOf(person),
-      guest: person.guest === true,
+      guest: person.guest ? words.guest : undefined,
       members: person.members && words.members(person.members.length),
-      state: canOpen(person)
-        ? opened.has(person.id)
-          ? words.teamOpen
-          : words.teamClosed
-        : undefined,
+      state: canOpen(person) ? (opened.has(row.id) ? words.teamOpen : words.teamClosed) : undefined,
     });
   };
 
-  const renderRow = (row: PickerRow<PickerPerson>) => {
+  const renderRow = (row: PersonRow) => {
     const person = row.item;
     const notes = [
       person.role,
@@ -338,7 +361,7 @@ const Root = forwardRef(function PeoplePicker(
         <Face person={person} size="sm" />
         <span data-slot="people-picker-text" className="flex min-w-0 flex-1 flex-col wrap-anywhere">
           <span data-slot="people-picker-name">
-            {showsMe(row) && (
+            {row.me && (
               <span data-slot="people-picker-me" className="me-1 font-medium">
                 {words.me}
               </span>
@@ -366,7 +389,7 @@ const Root = forwardRef(function PeoplePicker(
             data-slot="people-picker-twist"
             className={cn(
               "shrink-0 text-muted-foreground rtl:-scale-x-100",
-              opened.has(person.id) && "rotate-90 rtl:-rotate-90",
+              opened.has(row.id) && "rotate-90 rtl:-rotate-90",
             )}
           >
             ›
@@ -381,23 +404,20 @@ const Root = forwardRef(function PeoplePicker(
       {...props}
       load={load}
       ref={ref}
-      labels={{ ...words, full: () => words.full(max ?? 0) }}
+      labels={{ ...words, full: () => fullNote }}
       getId={getId}
       getText={getText}
       knownItems={[...seen.values()]}
       arrange={arrange}
       renderRow={renderRow}
       rowName={rowName}
-      onRowKey={(key, row) => {
+      onRowKey={(key, row: PersonRow) => {
         if (key === "open") {
           if (!canOpen(row.item) || opened.has(row.id)) return false;
           toggle(row.id, true);
           return true;
         }
-        const team = [...opened].find(
-          (id) =>
-            id === row.id || (row.level && seen.get(id)?.members?.some(({ id }) => id === row.id)),
-        );
+        const team = opened.has(row.id) ? row.id : row.team;
         if (team === undefined) return false;
         toggle(team, false);
         return true;
@@ -418,7 +438,8 @@ const Root = forwardRef(function PeoplePicker(
       }}
       multiple={multiple}
       value={value}
-      max={max === undefined ? undefined : max + teamOf.size}
+      // Only once it is full, since somebody in a chosen team doesn't count.
+      max={isFull ? value.length : undefined}
       onChange={(ids, people, reason, cancel) => {
         const next: Chosen = multiple ? ids : (ids[0] ?? null);
         let isCancelled = false;

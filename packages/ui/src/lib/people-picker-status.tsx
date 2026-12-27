@@ -1,7 +1,7 @@
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import { cn } from "cn";
 import { CircleAlertIcon } from "lucide-react";
-import type { ReactElement, RefObject } from "react";
+import { type ReactElement, type ReactNode, type RefObject, useEffect, useState } from "react";
 import { Button } from "../components/ui/button.js";
 import type { MultiSelectLabels } from "../components/ui/multi-select.js";
 import { Spinner } from "../components/ui/spinner.js";
@@ -46,6 +46,55 @@ export const pickerListLabels: PickerListLabels = {
   retry: "Try again",
 };
 
+/** The newest answer with its query, and the one before while the next is on its way. */
+export function useLastAnswer(
+  items: readonly unknown[],
+  query: string,
+  isOutdated: boolean,
+): { items: readonly unknown[]; query: string } {
+  const answer = { items, query };
+  const [kept, setKept] = useState(answer);
+  if (isOutdated) return kept;
+  if (kept.items !== items || kept.query !== query) setKept(answer);
+  return answer;
+}
+
+/** Loads the next page when the last option comes near, and at once after a page with none. */
+export function useFurtherPages({
+  list,
+  isOn,
+  items,
+  count,
+  loadMore,
+}: {
+  list: HTMLElement | null;
+  isOn: boolean;
+  /** All that has come. A page may bring only what stands there already. */
+  items: readonly unknown[];
+  /** How many rows there are. */
+  count: number;
+  loadMore: () => void;
+}): void {
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a further page has a new last option
+  useEffect(() => {
+    if (!isOn) return;
+    if (count === 0) {
+      loadMore();
+      return;
+    }
+    // Not the last child, which may be a group as long as the list: that is always in view.
+    const last = [...(list?.querySelectorAll("[role=option]") ?? [])].at(-1);
+    if (!last || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (seen) => seen.some(({ isIntersecting }) => isIntersecting) && loadMore(),
+      { root: list, rootMargin: "96px" },
+    );
+    observer.observe(last);
+    return () => observer.disconnect();
+    // eslint-disable-next-line -- what it depends on is chosen on purpose
+  }, [isOn, items, count, list, loadMore]);
+}
+
 export interface PickerStatusProps {
   status: AsyncOptionsStatus;
   /** Whether the rows are those of the text before. */
@@ -81,7 +130,7 @@ export function PickerStatus({
   if (hasFailed) message = words.error;
   else if (status === "loading-more") message = words.loadingMore;
   else if (hasMore && count > 0) message = words.showing(count);
-  else if (status === "ready" && count === 0) message = words.empty;
+  else if (status === "ready" && !hasMore && count === 0) message = words.empty;
   let said = message;
   if (isLoading) said = statusText;
   else if (status === "ready" && count > 0) said = words.results(count, hasMore);
@@ -134,6 +183,26 @@ export function PickerStatus({
         </Button>
       )}
     </div>
+  );
+}
+
+/** What a row shows, with the reason below why it can't be chosen. */
+export function PickerRowText({
+  reason,
+  children,
+}: {
+  reason: string | undefined;
+  children: ReactNode;
+}): ReactElement {
+  return (
+    <span data-slot="picker-row" className="min-w-0 flex-1">
+      {children}
+      {reason !== undefined && (
+        <span data-slot="picker-reason" className="block text-xs wrap-anywhere">
+          {reason}
+        </span>
+      )}
+    </span>
   );
 }
 
