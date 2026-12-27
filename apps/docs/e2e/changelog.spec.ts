@@ -25,8 +25,8 @@ for (const path of new Set([CHANGELOG, newest.path, LONG])) {
 test("the sidebar leads to the changelog, and from there to a version and the one after it", async ({
   page,
 }) => {
-  // A press before the page's script is there is lost.
-  await page.goto("/docs/getting-started/", { waitUntil: "networkidle" });
+  // The link is far down the sidebar, which must stay there when the page's script arrives.
+  await page.goto("/docs/getting-started/");
   const docs = page.getByRole("navigation", { name: "Docs" });
   await docs.getByRole("link", { name: "Changelog" }).click();
   await expect(page).toHaveURL(new RegExp(`${CHANGELOG}$`));

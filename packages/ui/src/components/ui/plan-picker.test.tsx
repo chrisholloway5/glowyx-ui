@@ -3,7 +3,7 @@ import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import type { Plan } from "../../lib/pricing-math.js";
 import { Field, FieldDescription, FieldError, FieldLabel } from "./field.js";
@@ -399,6 +399,34 @@ describe("PlanPicker", () => {
     expect(slot("plan-picker-current")).toHaveTextContent("Dein Tarif");
     expect(priceOf("studio")?.replace("\u00a0", " ")).toBe("24 € im Monat");
     expect(chargeOf("studio")).toBe("Monatlich abgerechnet");
+  });
+
+  it("leaves no English beside your words: the saving, what is read out, and the word for an error", () => {
+    vi.useFakeTimers();
+    onTestFinished(() => void vi.useRealTimers());
+    const labels = {
+      saving: (percent: string, upTo: boolean) => `${upTo ? "Bis zu " : ""}${percent} sparen`,
+      shown: (period: string) => (period === "year" ? "Preise im Jahr" : "Preise im Monat"),
+      error: "Fehler:",
+      failed: "Der Preis lässt sich gerade nicht berechnen.",
+    };
+    render(
+      picker({
+        locale: "de-DE",
+        labels,
+        current: { plan: "starter" },
+        defaultValue: "studio",
+        children: <PlanPickerChange error />,
+      }),
+    );
+    expect(slot("billing-period-saving")?.textContent?.replace("\u00a0", " ")).toMatch(
+      /^(Bis zu )?\d+ % sparen$/,
+    );
+    expect(slot("plan-picker-failed")).toHaveTextContent(/^Fehler: ?Der Preis lässt/);
+    fireEvent.click(screen.getByRole("radio", { name: "Yearly" }));
+    act(() => vi.advanceTimersByTime(2000));
+    const heard = screen.getAllByRole("status").map((each) => each.textContent);
+    expect(heard).toContain("Preise im Jahr");
   });
 
   it("says which part stands outside", () => {
