@@ -66,7 +66,8 @@ import {
 import { FactGroup } from "./record-page-facts";
 import { heard, inTime, ownWords, useLoaded, useReturn } from "./record-page-load";
 import { Missing, missingTitle } from "./record-page-missing";
-import { History, Overview, Papers, Services } from "./record-page-parts";
+import { Overview } from "./record-page-overview";
+import { PartState } from "./record-page-panel";
 import { sampleFound, sampleId, sampleNote, sampleServer } from "./record-page-sample";
 
 const tabs = ["overview", "services", "papers", "history"] as const;
@@ -154,16 +155,24 @@ function OneRecord({
   const hours = useLoaded((signal) => server.hours(recordId, { signal }), {
     isWanted: isThere && tab === "overview",
   });
-  const services = useLoaded((signal) => server.services(recordId, { signal }), {
+  /** What draws the other tabs. A table with all its files comes with the first of them, and not with the page. */
+  const [parts, setParts] = useState<typeof import("./record-page-parts")>();
+  async function withParts<T>(answer: Promise<T>): Promise<T> {
+    const [value, drawn] = await Promise.all([answer, import("./record-page-parts")]);
+    setParts(drawn);
+    return value;
+  }
+  const services = useLoaded((signal) => withParts(server.services(recordId, { signal })), {
     isWanted: isThere && tab === "services",
   });
-  const papers = useLoaded((signal) => server.papers(recordId, { signal }), {
+  const papers = useLoaded((signal) => withParts(server.papers(recordId, { signal })), {
     isWanted: isThere && tab === "papers",
   });
-  const history = useLoaded((signal) => server.history(recordId, { signal, after: undefined }), {
-    isWanted: isThere && tab === "history",
-    revision,
-  });
+  const history = useLoaded(
+    (signal) => withParts(server.history(recordId, { signal, after: undefined })),
+    { isWanted: isThere && tab === "history", revision },
+  );
+  const others = { overview: hours, services, papers, history };
   useReturn(opened.reload);
 
   // ---- Changing it.
@@ -459,10 +468,15 @@ function OneRecord({
       <div className="grid min-w-0 grid-cols-1 items-start gap-4 @4xl/record:grid-cols-[minmax(0,1fr)_20rem] @4xl/record:gap-6 print:block print:space-y-4">
         <div className="min-w-0">
           {tab === "overview" && <Overview {...part} record={record} hours={hours} />}
-          {tab === "services" && <Services {...part} part={services} withheld={withheld} />}
-          {tab === "papers" && <Papers {...part} part={papers} />}
-          {tab === "history" && (
-            <History
+          {tab !== "overview" && !parts && (
+            <PartState part={others[tab]} labels={labels} lines={6} />
+          )}
+          {tab === "services" && parts && (
+            <parts.Services {...part} part={services} withheld={withheld} />
+          )}
+          {tab === "papers" && parts && <parts.Papers {...part} part={papers} />}
+          {tab === "history" && parts && (
+            <parts.History
               {...part}
               part={history}
               facts={seen.flatMap((group) => group.facts)}

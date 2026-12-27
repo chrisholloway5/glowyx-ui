@@ -139,6 +139,20 @@ describe("each part by itself", () => {
     expect(own.services).not.toHaveBeenCalled();
   });
 
+  it("says so when what draws a tab can’t be fetched, and fetches it with the next press", async () => {
+    vi.doMock("./record-page-parts", () => {
+      throw new TypeError("Failed to fetch dynamically imported module");
+    });
+    at("?tab=papers");
+    await draw({ server: server() });
+    expect(await screen.findByText(labels.failed)).toBeTruthy();
+    expect(screen.getByText("NC-2291")).toBeTruthy();
+    vi.doUnmock("./record-page-parts");
+    await press(labels.retry);
+    expect(await screen.findByText("Manual.pdf")).toBeTruthy();
+    expect(screen.queryByText(labels.failed)).toBeNull();
+  });
+
   it("says when there is nothing in a tab", async () => {
     at("?tab=papers");
     await draw({ server: { ...server(), papers: async () => [], services: async () => [] } });
