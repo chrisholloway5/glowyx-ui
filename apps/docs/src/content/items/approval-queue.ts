@@ -1,0 +1,50 @@
+import type { Item } from "../item.ts";
+
+export default {
+  kind: "block",
+  id: "approval-queue",
+  title: "Approval Queue",
+  description: "Things that wait for a decision, one after another: read, approve or send back.",
+  category: "app-templates",
+  family: "work-queues",
+  keywords: [
+    "approvals",
+    "inbox",
+    "expenses",
+    "review queue",
+    "bulk approve",
+    "undo",
+    "sign off",
+    "workflow",
+  ],
+  makeItYours: [
+    {
+      text: "Pass `items` and `actions`. `decide` gets the ids, `yes`, `no` or `back`, and the note. Answer `{ ok: false, message }` to refuse all of them, or `{ ok: true, data }` with a reason for each id that was refused. A refused one comes back to its place with the reason.",
+      code: `const actions = {
+  decide: ({ ids, decision, note }) =>
+    post("/api/approvals", { ids, decision, note }, { keepalive: true }),
+};`,
+    },
+    {
+      text: "A decision goes out after `undoFor`, at the next decision, or when the page is hidden or left, and only once. Undo takes it back before that. Send with `keepalive`, so that the request outlives the page, and check on your server that the thing still waits.",
+    },
+    {
+      text: "When somebody else decides, pass the thing with `decided`, or leave it out. A decision of yours that wasn't sent yet for it is dropped, and the page says so. A thing with another `at` counts as a new question.",
+    },
+    {
+      text: "Facts, rules and files may come later: pass `load`, and it is asked for the open one and the next. Until then nobody can decide. Give `broken`, the number of rules it breaks, so that the list knows which can be approved together.",
+    },
+    {
+      text: "Single keys are off by default, as they get in the way of screen readers and of dictation. Switch them on with `keys`, and say on your page what they do.",
+    },
+  ],
+  keyboard: [
+    { keys: "A", action: "With `keys`: approves the open one. Never while you write in a field." },
+    { keys: "R", action: "With `keys`: opens the reason for refusing it." },
+    { keys: "S", action: "With `keys`: skips it. It goes to the end of the list." },
+    { keys: "Escape", action: "In the reason field: closes it again." },
+  ],
+  accessibility:
+    "The list is a `nav`. After a decision the focus goes to the title of the next one, and how many are left is said. Nothing reacts for 400 ms after another thing has taken its place, so that a second press hits nothing unread. The Undo button holds the clock while it has the focus.",
+  motion: "None.",
+} as const satisfies Item;
