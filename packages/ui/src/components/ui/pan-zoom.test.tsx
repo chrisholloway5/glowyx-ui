@@ -266,6 +266,17 @@ describe("PanZoom", () => {
     expect(level()).toBe("113%");
   });
 
+  it("goes on enlarging in a frame that takes another size before the first step is drawn", () => {
+    setReducedMotion(false);
+    render(<Plan />);
+    resize();
+    slot("frame").focus();
+    fireEvent.keyDown(slot("frame"), { key: "+" });
+    resize(420, 210);
+    settle();
+    expect(level()).toBe("150%");
+  });
+
   it("goes on showing all of a diagram that grows, and leaves a part of it that is enlarged", () => {
     const props = { actualSize: true, minZoom: 0.1 };
     const { rerender } = setup(props);
