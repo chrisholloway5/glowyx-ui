@@ -7,6 +7,7 @@ import { useAnnounce } from "../../hooks/use-announce.js";
 import { useAsyncAction } from "../../hooks/use-async-action.js";
 import { useDateSettings } from "../../hooks/use-date-settings.js";
 import { useFocusHandover } from "../../hooks/use-focus-handover.js";
+import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import type { RightSource } from "../../lib/right-source.js";
@@ -185,8 +186,14 @@ export const AccessExplainer = forwardRef<HTMLDivElement, AccessExplainerProps>(
       await onAsk?.();
     });
 
-    // "Try again" and "Ask for access" go once they have done their work.
-    useFocusHandover(root, `${status} ${result}`, () => root.current);
+    // A late answer to a question about something else says nothing.
+    useIsomorphicLayoutEffect(
+      () => () => {
+        action.cancel();
+        action.reset();
+      },
+      [about],
+    );
 
     // What has arrived after a wait is said, since nothing else tells of it.
     const before = useRef(status);
@@ -201,6 +208,9 @@ export const AccessExplainer = forwardRef<HTMLDivElement, AccessExplainerProps>(
     const decisive = steps.find((step) => step.decides)?.id;
     const path = steps.filter((step) => step.effect !== "none" || step.id === decisive);
     const rest = steps.filter((step) => !path.includes(step));
+    // What had the focus may go: a button that has done its work, or a step that is no longer there.
+    const drawn = `${path.map((step) => step.id)} | ${rest.map((step) => step.id)}`;
+    useFocusHandover(root, `${status} ${result} ${drawn}`, () => root.current);
     const name = (
       <bdi data-slot="access-explainer-name" className="font-semibold">
         {person.name}

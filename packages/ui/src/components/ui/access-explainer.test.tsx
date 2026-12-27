@@ -92,7 +92,10 @@ describe("AccessExplainer", () => {
     document.body.append(host);
     host.innerHTML = renderToString(page);
     expect(host).toHaveTextContent("until May 3, 2027");
-    vi.spyOn(Intl, "DateTimeFormat").mockImplementation(function german(locale, options) {
+    vi.spyOn(Intl, "DateTimeFormat").mockImplementation(function german(
+      locale?: Intl.LocalesArgument,
+      options?: Intl.DateTimeFormatOptions,
+    ) {
       return new Real(locale ?? "de-DE", options);
     } as never);
     const onRecoverableError = vi.fn();
@@ -102,6 +105,96 @@ describe("AccessExplainer", () => {
     act(() => root.unmount());
     host.remove();
     vi.restoreAllMocks();
+  });
+
+  it("keeps a written day in every zone, moves a moment to the reader's, and leaves what is no day", () => {
+    const until = (value: string, timeZone: string) => {
+      const step = { ...(steps[0] as AccessStep), until: value };
+      const view = render(explainer({ steps: [step], timeZone }));
+      const text = view.container.querySelector("[data-slot=access-explainer-until]")?.textContent;
+      view.unmount();
+      return text;
+    };
+    expect(until("2027-05-03", "America/Anchorage")).toBe(", until May 3, 2027");
+    expect(until("2027-05-03T23:00:00Z", "Pacific/Auckland")).toBe(", until May 4, 2027");
+    expect(until("the audit", "UTC")).toBe(", until the audit");
+  });
+
+  it("draws the initials, and counts more than one", () => {
+    const none = steps.map((step) => ({ ...step, effect: "none" as const, decides: false }));
+    render(explainer({ steps: none }));
+    expect(screen.getByText("ML")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "4 more were looked at" })).toBeInTheDocument();
+    expect(screen.queryByRole("list")).not.toBeInTheDocument();
+  });
+
+  it("says the answer once it has arrived after a wait, and at no other time", async () => {
+    vi.useFakeTimers();
+    const { rerender, container } = render(explainer({ status: "loading" }));
+    const said = async () => {
+      await act(async () => vi.advanceTimersByTime(700));
+      return container.querySelector("[data-slot=announcer]")?.textContent;
+    };
+    rerender(explainer({ status: "loading" }));
+    expect(await said()).toBe("");
+    rerender(explainer());
+    expect(await said()).toBe("Mara Lund can't open Payroll");
+    await act(async () => vi.advanceTimersByTime(6000));
+    rerender(explainer({ result: "allowed" }));
+    expect(await said()).toBe("");
+    vi.useRealTimers();
+  });
+
+  it("says of each step what it does, links only what has an address, and marks the one", async () => {
+    render(explainer());
+    await userEvent.click(screen.getByRole("button", { name: "1 more was looked at" }));
+    const [group, rule, second, other] = screen.getAllByRole("listitem") as HTMLElement[];
+    expect(group).toHaveTextContent("Allows. Finance");
+    expect(rule).toHaveTextContent("Refuses. Network rule");
+    expect(other).toHaveTextContent("Changes nothing. Guests");
+    expect(rule).toHaveAttribute("data-decides", "");
+    expect(second).not.toHaveAttribute("data-decides");
+    expect(screen.getAllByRole("link")).toHaveLength(1);
+    expect(rule?.querySelector("[data-slot=access-explainer-until]")).toBeNull();
+    // A line leads from each step to the next of its list, and none from the last.
+    const lines = (step?: HTMLElement) =>
+      step?.querySelectorAll("[data-slot=access-explainer-line]").length;
+    expect([lines(group), lines(second), lines(other)]).toEqual([1, 0, 0]);
+  });
+
+  it("links the thing where it has an address, and offers only what there is to offer", () => {
+    const { rerender } = render(explainer({ thing: { name: "Payroll", href: "/payroll" } }));
+    expect(screen.getByRole("link", { name: "Payroll" })).toHaveAttribute("href", "/payroll");
+    expect(screen.queryByRole("button", { name: "Ask for access" })).not.toBeInTheDocument();
+    rerender(explainer({ result: "allowed", onAsk: () => {}, steps: [] }));
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    expect(screen.queryByRole("list")).not.toBeInTheDocument();
+    rerender(explainer({ status: "error" }));
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it("asks anew for another thing, and has words for a refusal without any", async () => {
+    let refuse = false;
+    const onAsk = async () => {
+      if (refuse) throw new Error("");
+    };
+    const { rerender, container } = render(explainer({ onAsk }));
+    const ask = () => screen.getByRole("button", { name: "Ask for access" });
+    await userEvent.click(ask());
+    await vi.waitFor(() =>
+      expect(container.querySelector("[data-slot=announcer]")).toHaveTextContent(
+        "Access was asked for",
+      ),
+    );
+    expect(ask()).toHaveAttribute("aria-disabled", "true");
+    rerender(explainer({ onAsk, thing: { name: "Budgets" } }));
+    expect(ask()).not.toHaveAttribute("aria-disabled", "true");
+    refuse = true;
+    await userEvent.click(ask());
+    expect(screen.getByRole("alert")).toHaveTextContent("That didn't work");
+    rerender(explainer({ onAsk, status: "loading" }));
+    expect(container.firstElementChild).not.toHaveAttribute("data-result");
   });
 
   it("asks for access once, and says a refusal", async () => {
@@ -154,5 +247,43 @@ describe("AccessExplainer", () => {
     expect(ref.current).toBe(container.firstElementChild);
     expect(container.firstElementChild).toHaveClass("opacity-90");
     await expectNoA11yViolations(document.body);
+  });
+
+  /** Questions that the test answers. */
+  function waiting() {
+    const answers: { yes: () => void; no: () => void }[] = [];
+    const ask = vi.fn(
+      () =>
+        new Promise<void>((yes, no) => {
+          answers.push({ yes, no: () => no(new Error("down")) });
+        }),
+    );
+    return { ask, answers };
+  }
+
+  it("says nothing of a late answer to a question about something else", async () => {
+    const { ask, answers } = waiting();
+    const { rerender } = render(explainer({ onAsk: ask }));
+    const press = () => userEvent.click(screen.getByRole("button", { name: "Ask for access" }));
+    await press();
+    rerender(explainer({ onAsk: ask, thing: { name: "Reports" } }));
+    await press();
+    expect(ask).toHaveBeenCalledTimes(2);
+    await act(async () => answers[0]?.no());
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    await act(async () => answers[1]?.no());
+    expect(screen.getByRole("alert")).toHaveTextContent("down");
+    rerender(explainer({ onAsk: ask, thing: { name: "Budgets" } }));
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("keeps the focus when somebody else allows it, or a step goes", () => {
+    const { rerender, container } = render(explainer({ onAsk: () => {} }));
+    screen.getByRole("button", { name: "Ask for access" }).focus();
+    rerender(explainer({ onAsk: () => {}, result: "allowed" }));
+    expect(container.firstElementChild).toHaveFocus();
+    screen.getByRole("link", { name: "Finance" }).focus();
+    rerender(explainer({ result: "allowed", steps: steps.slice(1) }));
+    expect(container.firstElementChild).toHaveFocus();
   });
 });
