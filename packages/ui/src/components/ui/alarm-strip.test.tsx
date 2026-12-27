@@ -177,7 +177,10 @@ describe("AlarmStrip", () => {
     expect(strip).toHaveClass("border-2");
     rerender(view([alarm("1")], { showCalm: true }));
     expect(strip).not.toHaveTextContent("No alarms");
+    rerender(view([alarm("1")]));
     expect(strip).toHaveClass("border-2");
+    // Without a source no dot stands before the time.
+    expect(strip).not.toHaveTextContent("·");
   });
 
   it("has a shape of its own for each gravity and for one that is over", () => {
@@ -392,7 +395,9 @@ describe("AlarmStrip", () => {
     act(() => button?.focus());
     rerender(view([alarm("1"), critical("2")], props));
     expect(top()).toHaveTextContent("Pump 1");
-    act(() => button?.blur());
+    act(() => title?.focus());
+    expect(top()).toHaveTextContent("Pump 1");
+    act(() => title?.blur());
     expect(top()).toHaveTextContent("Pump 2");
   });
 
