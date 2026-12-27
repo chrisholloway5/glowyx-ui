@@ -8,6 +8,7 @@ import {
   formatDate,
   formatMoney,
   InlineEdit,
+  type InlineEditEditingDetails,
   InlineEditInput,
   InlineEditPreview,
   InlineMessage,
@@ -15,7 +16,7 @@ import {
   RecordPanelFooter,
   StatusCell,
 } from "glowyx-ui";
-import { type ReactNode, useId, useState } from "react";
+import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import type {
   labels as ourLabels,
   states as ourStates,
@@ -30,8 +31,11 @@ export interface ToolRecordProps {
   withheld: readonly string[];
   /** Stands above the buttons. */
   note: string | undefined;
-  /** Saves a change. Rejects with an error whose message says what is wrong. Left out, it can only be read. */
-  onSave: ((tool: Tool, change: ToolChange) => Promise<void>) | undefined;
+  /**
+   * Saves a change. `seen` is the tool as it was when somebody began. Rejects with an error whose message says
+   * what is wrong. Left out, it can only be read.
+   */
+  onSave: ((tool: Tool, change: ToolChange, seen?: Tool) => Promise<void>) | undefined;
   /** Whether a field is open with something in it that isn't saved. */
   onWriting: (field: string, isWriting: boolean) => void;
   /** The level of the title of the panel. */
@@ -67,14 +71,32 @@ export function ToolRecord({
   const price = (value: number) => formatMoney(value, { currency, locale });
   const [problem, setProblem] = useState<string>();
   const [going, setGoing] = useState<string>();
+  /** The tool as it was when each field was opened. */
+  const seen = useRef<Record<string, Tool>>({});
+  // A field that is gone still hears that its change was refused. It holds nobody's words any more.
+  const isThere = useRef(false);
+  useEffect(() => {
+    isThere.current = true;
+    return () => {
+      isThere.current = false;
+    };
+  }, []);
 
   const field = (id: "name" | "rate" | "note", label: string, value: string) => ({
     label,
     value,
     readOnly: onSave === undefined,
     onSave: (text: string) =>
-      onSave?.(tool, id === "rate" ? { rate: readRate(text) ?? tool.rate } : { [id]: text.trim() }),
-    onEditingChange: (isOpen: boolean) => onWriting(id, isOpen),
+      onSave?.(
+        tool,
+        id === "rate" ? { rate: readRate(text) ?? tool.rate } : { [id]: text.trim() },
+        seen.current[id],
+      ),
+    onEditingChange: (isOpen: boolean, { reason }: InlineEditEditingDetails) => {
+      if (reason === "edit") seen.current[id] = tool;
+      else if (isThere.current) onWriting(id, isOpen);
+    },
+    onInput: () => onWriting(id, true),
     size: "md" as const,
     labels: labels.edit,
   });

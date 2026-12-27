@@ -28,6 +28,7 @@ import {
   type TableFeature,
   useDataTable,
   useElementSize,
+  useLeaveGuard,
   useRecordPanel,
   useStableCallback,
 } from "glowyx-ui";
@@ -180,11 +181,13 @@ export function TableBeside({
   // ---- The record beside it.
 
   const [value, setValue] = useState(place.open);
-  /** The fields that are open and hold something wrong or not saved. */
+  /** The fields that hold something wrong or not saved. */
   const [writing, setWriting] = useState<readonly string[]>([]);
   const [question, setQuestion] = useState<{ answer: (may: boolean) => void }>();
   /** Set while people go on to the next record: the page that may turn for it is no step of its own. */
   const isWalking = useRef(false);
+  /** Counts the records that were opened: what was written in one is gone from its field with the next. */
+  const visit = useRef(0);
   /** Something was saved that may change which rows match, and where they stand. */
   const isStale = useRef(false);
 
@@ -196,6 +199,7 @@ export function TableBeside({
     onValueChange(id) {
       setValue(id);
       setWriting([]);
+      visit.current += 1;
       isWalking.current = false;
       if (id !== place.open) place.setOpen(id);
       // The record stays in the list as long as somebody looks at it, whether it still matches or not.
@@ -222,9 +226,18 @@ export function TableBeside({
       });
     },
   });
+  // Another record at this address is asked about above.
+  const guard = useLeaveGuard(writing.length > 0, {
+    allow: (to) => {
+      const { origin, pathname } = new URL(to, window.location.href);
+      return origin === window.location.origin && pathname === window.location.pathname;
+    },
+  });
   const decide = (may: boolean) => {
     question?.answer(may);
     setQuestion(undefined);
+    if (may) guard.proceed();
+    else guard.stay();
   };
   // Back, a link to another record, or the address that only the browser knows.
   const follow = useStableCallback((id: string | null) => {
@@ -239,37 +252,68 @@ export function TableBeside({
 
   /** One after the other, each with the version that the one before it has made. */
   const line = useRef<Promise<unknown>>(Promise.resolve());
-  const versions = useRef(new Map<string, number>());
-  const [lost, setLost] = useState<{ id: string; name: string }>();
+  /** Each as the last answer to a change has it. */
+  const latest = useRef(new Map<string, Tool>());
+  /** What somebody was told that another person has written, by the record and the field. */
+  const told = useRef(new Map<string, ToolChange[keyof ToolChange]>());
+  /** How many changes are on their way. Closing the tab would end them. */
+  const [sending, setSending] = useState(0);
+  useLeaveGuard(sending > 0, { links: false });
+  /** What was not saved, and whose field isn't there any more to say so. */
+  const [lost, setLost] = useState<readonly Lost[]>([]);
+  const drop = (key: string) => setLost((last) => last.filter((one) => one.key !== key));
   const isShown = useStableCallback((id: string) => id === value);
 
-  async function save(tool: Tool, change: ToolChange) {
-    if (!server.save) return;
-    setLost(undefined);
+  async function save(tool: Tool, change: ToolChange, seen = tool) {
+    const { save: send } = server;
+    if (!send) return;
+    const field = Object.keys(change)[0] as keyof ToolChange;
+    const key = `${tool.id} ${field}`;
+    const from = visit.current;
+    const isMine = (one: Tool) => field !== "state" && writtenIn(one, field) === change[field];
+    function tell(now: Tool): never {
+      told.current.set(key, writtenIn(now, field));
+      throw new Error(takenBy(now, change));
+    }
+    drop(key);
+    setSending((last) => last + 1);
     const before = line.current;
     const own = (async () => {
       await before.catch(() => {});
-      const version = Math.max(tool.version, versions.current.get(tool.id) ?? 0);
+      const now = newer(tool, latest.current.get(tool.id));
+      // The answer to another change may have brought what somebody else has written here. Your server would take
+      // it for seen by its version, and nobody was told.
+      const isNews = ![writtenIn(seen, field), told.current.get(key)].includes(
+        writtenIn(now, field),
+      );
+      if (isNews && !isMine(now)) tell(now);
       const { record, isSaved } = heard(
-        await inTime(server.save?.(tool.id, change, version) ?? Promise.reject()),
+        await inTime(send(tool.id, change, now.version)),
         labels.refused,
       );
-      versions.current.set(record.id, record.version);
+      latest.current.set(record.id, record);
       setSaved((last) => ({ ...last, [record.id]: record }));
       isStale.current = true;
-      if (!isSaved) throw new Error(takenBy(record, change));
+      // It is there already when an earlier try has saved it and only the answer was lost.
+      if (!isSaved && !isMine(record)) tell(record);
     })();
     line.current = own;
     try {
       await own;
     } catch (error) {
-      if (!isShown(tool.id)) setLost({ id: tool.id, name: tool.name });
-      if (error instanceof Error && error.name === "Error" && error.message) {
-        // It may be gone, or be another one by now.
-        panel.reload();
-        throw error;
+      const isKnown = error instanceof Error && error.name === "Error" && error.message !== "";
+      const why = isKnown ? error.message : labels.notSaved;
+      if (visit.current !== from) {
+        const written = change.name ?? change.note ?? change.rate?.toFixed(2);
+        const text = labels.notSavedElsewhere(tool.name, why, written);
+        const mine: Lost = { key, id: tool.id, text, isWritten: written !== undefined };
+        setLost((last) => [...last.filter((one) => one.key !== key), mine]);
       }
-      throw new Error(labels.notSaved, { cause: error });
+      // It may be gone, or be another one by now.
+      if (isKnown) panel.reload();
+      throw new Error(why, { cause: error });
+    } finally {
+      setSending((last) => last - 1);
     }
   }
   function takenBy(now: Tool, change: ToolChange): string {
@@ -318,26 +362,27 @@ export function TableBeside({
           {labels.slow}
         </InlineMessage>
       )}
-      {lost && (
-        <Alert variant="error" size="sm">
-          <AlertDescription>{labels.notSavedElsewhere(lost.name)}</AlertDescription>
+      {lost.map(({ key, id, text, isWritten }) => (
+        <Alert key={key} variant="error" size="sm">
+          <AlertDescription className="wrap-anywhere whitespace-pre-line">{text}</AlertDescription>
           <AlertActions>
-            <Button size="sm" variant="ghost" onClick={() => setLost(undefined)}>
+            <Button size="sm" variant="ghost" onClick={() => drop(key)}>
               {labels.dismiss}
             </Button>
             <Button
               size="sm"
               variant="outline"
               onClick={() => {
-                setLost(undefined);
-                panel.open(lost.id);
+                // Words that have to be written once more stay in sight.
+                if (!isWritten) drop(key);
+                panel.open(id);
               }}
             >
               {labels.show}
             </Button>
           </AlertActions>
         </Alert>
-      )}
+      ))}
 
       <div className="flex min-w-0">
         <div
@@ -417,12 +462,14 @@ export function TableBeside({
                 withheld={withheld}
                 note={ownServer || !saved[tool.id] ? undefined : sampleNote}
                 onSave={server.save && save}
-                onWriting={(field, isWriting) =>
-                  setWriting((last) => [
-                    ...last.filter((one) => one !== field),
-                    ...(isWriting ? [field] : []),
-                  ])
-                }
+                onWriting={(field, isWriting) => {
+                  // The one before is still there while the next is on its way, and takes nobody's words any more.
+                  if (!isShown(tool.id)) return;
+                  setWriting((last) => {
+                    if (last.includes(field) === isWriting) return last;
+                    return isWriting ? [...last, field] : last.filter((one) => one !== field);
+                  });
+                }}
                 headingLevel={(headingLevel + 1) as 2 | 3 | 4}
                 currency={currency}
                 locale={locale}
@@ -433,7 +480,7 @@ export function TableBeside({
       </div>
 
       <ConfirmDialog
-        open={question !== undefined}
+        open={question !== undefined || guard.blocked !== null}
         onOpenChange={(open) => {
           if (!open) decide(false);
         }}
@@ -447,6 +494,17 @@ export function TableBeside({
     </section>
   );
 }
+
+interface Lost {
+  key: string;
+  id: string;
+  text: string;
+  /** Whether it holds words of theirs, and not only a press of a button. */
+  isWritten: boolean;
+}
+
+const writtenIn = (tool: Tool, field: keyof ToolChange) =>
+  field === "note" ? tool.more?.note : tool[field];
 
 const rem = () => Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
 

@@ -358,10 +358,123 @@ describe("changing a record", () => {
     await press("Next tool");
     await panelOf(104);
     slow.reject(new TypeError("Failed to fetch"));
-    expect(await screen.findByText(data.labels.notSavedElsewhere("Tool 103"))).toBeTruthy();
+    const text = data.labels.notSavedElsewhere("Tool 103", data.labels.notSaved, undefined);
+    expect(await screen.findByText(text)).toBeTruthy();
     await press(data.labels.show);
     await panelOf(103);
-    expect(screen.queryByText(data.labels.notSavedElsewhere("Tool 103"))).toBeNull();
+    expect(screen.queryByText(text)).toBeNull();
+  });
+
+  it("loses no words that were not saved, also of two records, until somebody has read them", async () => {
+    const own = server();
+    const answers = [later<never>(), later<never>()];
+    for (const { promise } of answers) own.save.mockImplementationOnce(() => promise);
+    draw({ server: own });
+    await choose(103);
+    await panelOf(103);
+    await write("name", "The good one{Enter}");
+    await press("Next tool");
+    await panelOf(104);
+    await write("price a day", "77{Enter}");
+    // Back at the first one, whose field knows nothing of it any more.
+    await press("Previous tool");
+    await panelOf(103);
+    await act(async () => answers[0]?.reject(new Error("It is locked for the stocktaking.")));
+    await act(async () => answers[1]?.reject(new TypeError("Failed to fetch")));
+    const { notSavedElsewhere, notSaved, show, dismiss } = data.labels;
+    const first = notSavedElsewhere(
+      "Tool 103",
+      "It is locked for the stocktaking.",
+      "The good one",
+    );
+    const second = notSavedElsewhere("Tool 104", notSaved, "77.00");
+    expect(await screen.findByText(first)).toBeTruthy();
+    expect(screen.getByText(second)).toBeTruthy();
+    await userEvent.click(screen.getAllByRole("button", { name: show })[1] as HTMLElement);
+    await panelOf(104);
+    // It is needed to write it once more.
+    expect(screen.getByText(second)).toBeTruthy();
+    await write("price a day", "77{Enter}");
+    await waitFor(() => expect(screen.queryByText(second)).toBeNull());
+    expect(own.all.get("T-104")?.rate).toBe(77);
+    await press(dismiss);
+    expect(screen.queryByText(first)).toBeNull();
+  });
+
+  it("tells people of a change that came with the answer to another field", async () => {
+    const own = server();
+    draw({ server: own });
+    await choose(103);
+    await panelOf(103);
+    await write("price a day", "12");
+    // Somebody else changes the price, and then the state is saved here, which takes nothing from anybody.
+    own.save.mockImplementationOnce(async (_id, change) => {
+      own.all.set("T-103", whole(tool(103, { ...change, rate: 30, version: 7 })));
+      return { record: own.all.get("T-103") as data.Tool, isSaved: true };
+    });
+    fireEvent.click(
+      await screen.findByRole("button", { name: data.states.free.actions[0]?.label ?? "" }),
+    );
+    await waitFor(() => expect(screen.getAllByText("€30.00").length).toBeGreaterThan(0));
+    await userEvent.type(screen.getByRole("textbox", { name: "price a day" }), "{Enter}");
+    expect((await screen.findAllByText(data.labels.taken("30.00"))).length).toBeGreaterThan(0);
+    expect(own.save).toHaveBeenCalledTimes(1);
+    await userEvent.type(screen.getByRole("textbox", { name: "price a day" }), "{Enter}");
+    await waitFor(() => expect(own.save).toHaveBeenLastCalledWith("T-103", { rate: 12 }, 7));
+  });
+
+  it("blames nobody else for a change of one’s own whose answer was lost", async () => {
+    const own = server();
+    draw({ server: own });
+    await choose(103);
+    await panelOf(103);
+    own.save.mockImplementationOnce(async (_id, change) => {
+      own.all.set("T-103", whole(tool(103, { ...change, version: 2 })));
+      throw new TypeError("Failed to fetch");
+    });
+    await write("name", "Mine{Enter}");
+    expect((await screen.findAllByText(data.labels.notSaved)).length).toBeGreaterThan(0);
+    await userEvent.type(screen.getByRole("textbox", { name: "name" }), "{Enter}");
+    await waitFor(() => expect(screen.queryByRole("textbox", { name: "name" })).toBeNull());
+    expect(own.save).toHaveBeenCalledTimes(2);
+    expect(screen.queryByText(data.labels.taken("Mine"))).toBeNull();
+  });
+
+  it("asks before a link or a closed tab takes away what isn’t saved", async () => {
+    const own = server();
+    const slow = later<{ record: data.Tool; isSaved: boolean }>();
+    draw({ server: own });
+    await choose(103);
+    await panelOf(103);
+    const closing = () => {
+      const event = new Event("beforeunload", { cancelable: true });
+      window.dispatchEvent(event);
+      return event.defaultPrevented;
+    };
+    await press(/^Change price a day/);
+    expect(closing()).toBe(false);
+    await userEvent.type(await screen.findByRole("textbox", { name: "price a day" }), "cheap");
+    expect(closing()).toBe(true);
+    const away = document.createElement("a");
+    away.href = "/elsewhere";
+    away.textContent = "Elsewhere";
+    document.body.append(away);
+    await userEvent.click(away);
+    const asked = await screen.findByRole("alertdialog", { name: data.labels.leave });
+    await userEvent.click(within(asked).getByRole("button", { name: data.labels.stay }));
+    away.remove();
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+    expect(open()).toBe("T-103");
+    // On its way it isn’t saved yet either.
+    own.save.mockImplementationOnce(() => slow.promise);
+    const box = screen.getByRole("textbox", { name: "price a day" });
+    await userEvent.clear(box);
+    await userEvent.type(box, "12{Enter}");
+    expect(closing()).toBe(true);
+    await act(async () =>
+      slow.resolve({ record: tool(103, { rate: 12, version: 2 }), isSaved: true }),
+    );
+    expect(closing()).toBe(false);
   });
 
   it("asks before it leaves a field that is open, whichever way people go", async () => {

@@ -161,7 +161,8 @@ export const labels = {
   notSaved: "No answer came back, so it isn’t clear whether this was saved. Try again.",
   /** When the panel shows another record by then. */
   refused: "This was refused. Nothing was changed.",
-  notSavedElsewhere: (name: string) => `A change to ${name} was not saved.`,
+  notSavedElsewhere: (name: string, why: string, written: string | undefined) =>
+    `Your change to ${name}: ${why}${written ? ` You wrote: ${written}` : ""}`,
   show: "Show it",
   dismiss: "Close this message",
   leave: "Go on without saving?",
