@@ -479,14 +479,24 @@ test.describe("asking", () => {
         await open(page, "/", { dir });
         const buttons = page.getByRole("list", { name: "Questions to begin with" });
         const gaps = await buttons.getByRole("button").evaluateAll((all) =>
-          all.flatMap((button) => {
+          all.flatMap((button, i) => {
             const [tab, card] = [...button.children].map((part) => part.getBoundingClientRect());
             if (!tab || !card) return ["a tab or a card is missing"];
             if (card.top < 0 || card.top + 2 > innerHeight) return [];
-            // Just under both ends of the tab. Where a round corner leaves it open, the button itself is hit.
-            return [tab.left + 1, tab.right - 1]
-              .filter((x) => document.elementFromPoint(x, card.top + 2) === button)
-              .map((x) => `${button.textContent} at ${Math.round(x)}`);
+            // Just under both ends of the tab. No tab and no card is hit where a round corner leaves it open.
+            const points = [tab.left + 1, tab.right - 1].map((x) => [x, card.top + 2] as const);
+            // Under the round corners of a card stands the one before it.
+            const ends = i > 0 ? [card.left + 1, card.right - 1] : [];
+            for (let y = card.top + 1; y < Math.min(card.top + 24, innerHeight); y += 1)
+              points.push(...ends.map((x) => [x, y] as const));
+            return points
+              .filter(
+                ([x, y]) =>
+                  !document
+                    .elementsFromPoint(x, y)
+                    .some((part) => part.closest("li > button > span")),
+              )
+              .map(([x, y]) => `${button.textContent} at ${Math.round(x)}, ${Math.round(y)}`);
           }),
         );
         expect(gaps, `${width} wide`).toEqual([]);

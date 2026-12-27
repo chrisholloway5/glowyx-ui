@@ -50,8 +50,9 @@ function Box() {
           What would you like to know?
         </Heading>
         <ul aria-label="Questions to begin with" className="flex list-none flex-col p-0">
+          {/* Each card goes on under the next one, further than its round corners reach. */}
           {starters.map(({ tab, question }, place) => (
-            <li key={tab} style={paint(place)} className="group/card isolate -mb-8 flex flex-col">
+            <li key={tab} style={paint(place)} className="group/card isolate -mb-12 flex flex-col">
               <button
                 type="button"
                 onClick={() => ask(question)}
@@ -66,7 +67,7 @@ function Box() {
                   {tab}
                 </span>
                 {/* The first and the last tab stand at the very edge: a round corner under them would leave a gap. */}
-                <span className="block rounded-t-lg bg-(--paint) px-4 pt-2.5 pb-12 font-semibold leading-snug group-first/card:rounded-ss-none group-last/card:rounded-se-none group-focus-visible:underline group-focus-visible:decoration-2 group-focus-visible:underline-offset-4">
+                <span className="block rounded-t-lg bg-(--paint) px-4 pt-2.5 pb-16 font-semibold leading-snug group-first/card:rounded-ss-none group-last/card:rounded-se-none group-focus-visible:underline group-focus-visible:decoration-2 group-focus-visible:underline-offset-4">
                   {question}
                 </span>
               </button>
