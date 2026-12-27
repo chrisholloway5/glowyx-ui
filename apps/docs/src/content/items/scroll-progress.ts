@@ -97,7 +97,7 @@ export default {
       inherits: renderNote("div"),
     },
   ],
-  picture: { example: "scroll-progress-article", end: true },
+  picture: { example: "scroll-progress-ring", end: true },
   variants: {
     axes: {
       variant: ["line", "ring", "steps"],
