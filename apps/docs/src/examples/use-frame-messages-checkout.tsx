@@ -48,7 +48,7 @@ export default function UseFrameMessagesCheckout() {
         title="Payment"
         srcDoc={page}
         sandbox="allow-scripts"
-        className="h-32 w-full rounded-lg border border-border"
+        className="h-48 w-full rounded-lg border border-border sm:h-32"
       />
       <p role="status" className="min-h-5 font-medium text-sm">
         {word}
