@@ -15,7 +15,6 @@ import {
   useSavedViews,
 } from "glowyx-ui";
 import { PackageSearch, Plus } from "lucide-react";
-import { Suspense } from "react";
 import { pages, site } from "@/content/site";
 import { act } from "@/lib/act";
 import {
@@ -30,8 +29,9 @@ import {
 import { findProducts, setStock } from "@/lib/server";
 import type { ProductRow } from "@/lib/types";
 import { useAnswer } from "@/lib/use-answer";
+import { useLateSearch } from "@/lib/use-late-search";
 import { useMe } from "@/lib/use-me";
-import { useSearchText } from "@/lib/use-search-text";
+import type { SetSearch } from "@/lib/use-search-text";
 import { useSettings } from "@/lib/use-settings";
 import { LateActiveFilters, LateExport, LateFilters } from "./late-tools";
 import { LinkButton } from "./link-button";
@@ -50,25 +50,16 @@ const classes = {
 };
 
 export function Products() {
+  const [search, setSearch, reader] = useLateSearch();
   return (
-    <Suspense fallback={<ProductsAt search={null} setSearch={() => {}} />}>
-      <ProductsHere />
-    </Suspense>
+    <>
+      {reader}
+      <ProductsAt search={search} setSearch={setSearch} />
+    </>
   );
 }
 
-function ProductsHere() {
-  const [search, setSearch] = useSearchText();
-  return <ProductsAt search={search} setSearch={setSearch} />;
-}
-
-function ProductsAt({
-  search,
-  setSearch,
-}: {
-  search: string | null;
-  setSearch: ReturnType<typeof useSearchText>[1];
-}) {
+function ProductsAt({ search, setSearch }: { search: string | null; setSearch: SetSearch }) {
   const me = useMe();
   const { letters } = useSettings();
   const mayChange = me.may("products:change");

@@ -19,7 +19,7 @@ import {
 } from "glowyx-ui";
 import { ListChecks, Play, SearchX } from "lucide-react";
 import dynamic from "next/dynamic";
-import { Suspense, useEffect } from "react";
+import { useEffect } from "react";
 import { orderHref, pages, site } from "@/content/site";
 import { act } from "@/lib/act";
 import { orderColumns, orderViews, pageSizes, whenOf } from "@/lib/orders";
@@ -35,8 +35,9 @@ import {
 import type { HoldReason, Order } from "@/lib/types";
 import { useAnswer } from "@/lib/use-answer";
 import { useGo } from "@/lib/use-go";
+import { useLateSearch } from "@/lib/use-late-search";
 import { useMe } from "@/lib/use-me";
-import { useSearchText } from "@/lib/use-search-text";
+import type { SetSearch } from "@/lib/use-search-text";
 import { useSettings } from "@/lib/use-settings";
 import { endWalks, FIRST, listOf, readOrders, writeOrders } from "@/lib/walk";
 import { LateActiveFilters, LateExport, LateFilters } from "./late-tools";
@@ -60,26 +61,17 @@ const classes = {
 };
 
 export function Orders() {
+  const [search, setSearch, reader] = useLateSearch();
   return (
-    <Suspense fallback={<OrdersAt search={null} setSearch={() => {}} />}>
-      <OrdersHere />
-    </Suspense>
+    <>
+      {reader}
+      <OrdersAt search={search} setSearch={setSearch} />
+    </>
   );
 }
 
-function OrdersHere() {
-  const [search, setSearch] = useSearchText();
-  return <OrdersAt search={search} setSearch={setSearch} />;
-}
-
 /** `search` is `null` while nobody knows the address. */
-function OrdersAt({
-  search,
-  setSearch,
-}: {
-  search: string | null;
-  setSearch: ReturnType<typeof useSearchText>[1];
-}) {
+function OrdersAt({ search, setSearch }: { search: string | null; setSearch: SetSearch }) {
   const go = useGo();
   const me = useMe();
   const { letters, rows } = useSettings();

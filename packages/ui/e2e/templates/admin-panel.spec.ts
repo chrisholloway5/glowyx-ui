@@ -763,6 +763,37 @@ test("prints an order without what stands round it", async ({ page }) => {
   await expect(page.getByRole("navigation", { name: "Pages" })).toBeHidden();
 });
 
+test.describe("what was typed before the page woke up", () => {
+  for (const [path, name, words, more] of [
+    ["/orders/", "Search orders", "Rad", "haus"],
+    ["/products/", "Search products", "be", "ll"],
+    ["/customers/", "Search customers", "ra", "d"],
+  ] as const) {
+    test(`stays in ${name}, with the cursor in it, and is looked for`, async ({ page }) => {
+      await open(page, "/changes/");
+      let wake = () => {};
+      const awake = new Promise<void>((done) => {
+        wake = done;
+      });
+      await page.route("**/*.js", async (route) => {
+        await awake;
+        await route.fallback();
+      });
+      await page.goto(new URL(`..${path}`, page.url()).href, { waitUntil: "commit" });
+      const field = page.getByRole("searchbox", { name });
+      await field.pressSequentially(words);
+      wake();
+      await expect.poll(() => paramsOf(page).get("q")).toBe(words);
+      await expect(field).toBeFocused();
+      await page.keyboard.type(more);
+      await expect.poll(() => paramsOf(page).get("q")).toBe(words + more);
+      await expect(field).toHaveValue(words + more);
+      await page.reload();
+      await expect(field).toHaveValue(words + more);
+    });
+  }
+});
+
 test.describe("the tools of a list", () => {
   for (const [path, width] of [
     ["/orders/", 1280],
