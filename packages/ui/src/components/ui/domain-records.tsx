@@ -39,8 +39,8 @@ export interface DomainRecordsOwnProps {
   /** The entries, and how each stands. */
   records: readonly DomainRecord[];
   /**
-   * Looks at the entries again; a promise shows as busy, until the new entries are there. Without it
-   * nothing is checked. Default: none.
+   * Looks at the entries again. After a press, a promise shows as busy until the new entries are
+   * there. Without it nothing is checked. Default: none.
    */
   onCheck?: (() => unknown) | undefined;
   /** When they were last looked at. Default: none. */
@@ -119,6 +119,7 @@ export const DomainRecords = forwardRef<HTMLDivElement, DomainRecordsProps>(func
   const [short, setShort] = useState({ given: shortProp, on: shortProp });
   if (short.given !== shortProp) setShort({ given: shortProp, on: shortProp });
 
+  // Busy with what somebody has pressed for. A check of its own shows nothing.
   const fresh = { domain, busy: false, failed: false, step: 0 };
   const [last, setRun] = useState(fresh);
   // Another domain begins anew: what came of the checks before is about something else.
@@ -137,16 +138,21 @@ export const DomainRecords = forwardRef<HTMLDivElement, DomainRecordsProps>(func
   const turn = useRef({ runs: false, pressed: false, ended: false });
 
   const check = (pressed = false) => {
-    if (turn.current.runs) return;
+    const { runs, pressed: isAsked } = turn.current;
+    if (runs && (!pressed || isAsked)) return;
+    if (pressed) {
+      // Whoever presses has just changed something, and wants to see it soon.
+      change({ busy: true, failed: false, step: 0 });
+      announce(words.checking);
+    }
+    if (runs) {
+      // It looks already, and from now on somebody waits for it.
+      turn.current.pressed = true;
+      return;
+    }
+    if (!pressed) change({ step: Math.min(run.step + 1, PACE.length - 1) });
     const mine = { runs: true, pressed, ended: false };
     turn.current = mine;
-    // Whoever presses has just changed something, and wants to see it soon.
-    change(
-      pressed
-        ? { busy: true, failed: false, step: 0 }
-        : { busy: true, step: Math.min(run.step + 1, PACE.length - 1) },
-    );
-    if (pressed) announce(words.checking);
     const done = (ok: boolean) => {
       // The domain has changed: this answer is about something else.
       if (turn.current !== mine) return;
@@ -166,9 +172,9 @@ export const DomainRecords = forwardRef<HTMLDivElement, DomainRecordsProps>(func
   };
 
   const waiting = records.some((record) => !record.optional && record.status !== "found");
-  useInterval(() => check(), checkAgain && onCheck && waiting ? (PACE[run.step] as number) : null, {
-    whenHidden: "pause",
-  });
+  // It rests while somebody waits for an answer, and begins anew after that.
+  const looks = checkAgain && onCheck && waiting && !run.busy;
+  useInterval(() => check(), looks ? (PACE[run.step] as number) : null, { whenHidden: "pause" });
 
   useEffect(() => {
     if (seen.current.domain !== domain) {

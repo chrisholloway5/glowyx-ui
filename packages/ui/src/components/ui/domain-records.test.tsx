@@ -200,6 +200,71 @@ describe("DomainRecords", () => {
     expect(onCheck).toHaveBeenCalledTimes(1);
   });
 
+  it("shows nothing of its own check, on the button neither", async () => {
+    vi.useFakeTimers();
+    const { onCheck, answers } = held();
+    render(<Records onCheck={onCheck} />);
+    const before = check().outerHTML;
+    await pass(15_600);
+    expect(onCheck).toHaveBeenCalledTimes(1);
+    expect(check().outerHTML).toBe(before);
+    await answers[0]?.ok();
+    await pass(600);
+    expect(check().outerHTML).toBe(before);
+    expect(said()).toBe("");
+  });
+
+  it("makes its own check a pressed one when somebody presses while it runs", async () => {
+    vi.useFakeTimers();
+    const { onCheck, answers } = held();
+    render(<Records onCheck={onCheck} />);
+    await pass(15_000);
+    fireEvent.click(check());
+    fireEvent.click(check());
+    expect(check()).toHaveAttribute("aria-busy", "true");
+    await pass(600);
+    expect(said()).toBe("Checking");
+    expect(onCheck).toHaveBeenCalledTimes(1);
+    await answers[0]?.ok();
+    expect(check()).not.toHaveAttribute("aria-busy");
+    await pass(600);
+    expect(said()).toBe("Nothing has changed");
+    // And 15 seconds later it looks again, not 30.
+    await pass(14_000);
+    expect(onCheck).toHaveBeenCalledTimes(1);
+    await pass(400);
+    expect(onCheck).toHaveBeenCalledTimes(2);
+  });
+
+  it("says that a check failed which somebody pressed for while it ran", async () => {
+    vi.useFakeTimers();
+    const { onCheck, answers } = held();
+    render(<Records onCheck={onCheck} />);
+    await pass(15_000);
+    await answers[0]?.no();
+    expect(slot("problem")).not.toBeNull();
+    await pass(30_000);
+    // Its own try takes the line away only when it went well.
+    expect(slot("problem")).not.toBeNull();
+    fireEvent.click(check());
+    expect(slot("problem")).toBeNull();
+    await answers[1]?.no();
+    expect(slot("problem")).not.toBeNull();
+    expect(check()).not.toHaveAttribute("aria-busy");
+  });
+
+  it("begins its rhythm anew after a press before its first check", async () => {
+    vi.useFakeTimers();
+    const onCheck = vi.fn(async () => {});
+    render(<Records onCheck={onCheck} />);
+    await pass(14_000);
+    await act(async () => check().click());
+    await pass(14_000);
+    expect(onCheck).toHaveBeenCalledTimes(1);
+    await pass(1000);
+    expect(onCheck).toHaveBeenCalledTimes(2);
+  });
+
   it("hides the headings that stand before cells from screen readers, which have the table's", () => {
     render(<Records />);
     for (const heading of document.querySelectorAll("[data-slot=domain-records-heading]")) {

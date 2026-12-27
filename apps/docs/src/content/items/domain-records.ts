@@ -16,7 +16,7 @@ const ownProps: PropDocs<DomainRecordsOwnProps> = {
   onCheck: {
     type: "() => unknown",
     description:
-      "Looks at the entries again; a promise shows as busy, until the new entries are there. Without it nothing is checked.",
+      "Looks at the entries again. After a press, a promise shows as busy until the new entries are there. Without it nothing is checked.",
   },
   checkedAt: {
     type: "string | number | Date",
@@ -74,7 +74,7 @@ export default {
     {
       id: "checking",
       title: "Looking up is yours",
-      text: "The browser cannot look up DNS. onCheck asks your server, which looks and hands back new records. It runs on a press, and by itself after 15 and 30 seconds, then 1, 2, 5 and every 10 minutes, while something required is missing and the page can be seen. A press begins that anew, for whoever presses has just changed something.",
+      text: "The browser cannot look up DNS. onCheck asks your server, which looks and hands back new records. It runs on a press, and by itself after 15 and 30 seconds, then 1, 2, 5 and every 10 minutes, while something required is missing and the page can be seen. A press begins that anew, for whoever presses has just changed something. The checks that it makes by itself show nothing until an entry changes or a check fails. A press while one runs waits for that one.",
     },
     {
       id: "faults",
