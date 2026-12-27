@@ -123,6 +123,7 @@ test("Back closes the form that has an address, and asks when something was type
   await openPiece(page, show, { props: { hash: "new" } });
   await button(page, "Add expense").click();
   await expect(page).toHaveURL(/#new$/);
+  await expect(form(page)).toBeVisible();
   await page.evaluate(() => history.back());
   await expect(form(page)).toBeHidden();
   await expect(page).not.toHaveURL(/#new$/);
@@ -134,6 +135,17 @@ test("Back closes the form that has an address, and asks when something was type
   await button(page, "Go on").click();
   await expect(page).toHaveURL(/#new$/);
   await expect(box(page, "What")).toHaveValue("Taxi");
+});
+
+test("Escape closes the form that has an address, also the first time", async ({ page }) => {
+  await openPiece(page, show, { props: { hash: "new" } });
+  await button(page, "Add expense").press("Enter");
+  await expect(form(page)).toBeVisible();
+  // By then nothing else draws the page again: the way back in the address has to do it.
+  await page.waitForTimeout(500);
+  await page.keyboard.press("Escape");
+  await expect(form(page)).toBeHidden();
+  await expect(page).not.toHaveURL(/#new$/);
 });
 
 test("on a small phone the form takes the whole width, and its buttons stay in sight", async ({
