@@ -6,7 +6,16 @@ import { effectPage } from "./page.js";
 const { open } = effectPage("use-send-on-leave");
 
 // The page comes from no real server, so Chromium would not let it reach one on this computer.
-test.use({ launchOptions: { args: ["--disable-features=LocalNetworkAccessChecks"] } });
+// The others don't know the switch, and WebKit on Linux doesn't start with it.
+test.use({
+  launchOptions: [
+    async ({ browserName }, use) => {
+      const args = ["--disable-features=LocalNetworkAccessChecks"];
+      await use(browserName === "chromium" ? { args } : {});
+    },
+    { scope: "worker" },
+  ],
+});
 
 /** A real server: what a page sends while it closes passes Playwright's own routes by. */
 async function listen() {

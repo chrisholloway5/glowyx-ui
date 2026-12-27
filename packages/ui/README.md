@@ -25,7 +25,7 @@
 
 Glowyx UI gives React <!-- sync:components -->733 components<!-- /sync:components -->: buttons, form controls, date pickers, dialogs, menus, tables, charts, animated effects, and pieces for chats and shops. The package also has <!-- sync:icons -->7,085 icons<!-- /sync:icons --> and <!-- sync:hooks -->173 hooks<!-- /sync:hooks -->.
 
-Everything has light and dark mode. We build to WCAG 2.2, level AA: the docs say [what we test and what we don't](https://glowyx-ui.com/docs/accessibility/). The parts with hard keyboard and focus rules, such as Dialog, Menu and Select, are built on [Base UI](https://base-ui.com). It is [free for non-commercial use](#licence).
+Everything has light and dark mode. We build to WCAG 2.2, level AA: the docs say [what we test and what we don't](https://glowyx-ui.com/docs/accessibility/). The parts with hard keyboard and focus rules, such as Dialog, Menu and Select, are built on [Base UI](https://base-ui.com). It is [free for non-commercial use](https://github.com/chrisholloway5/glowyx-ui#licence).
 
 Use it in one of two ways: install this package, with or without Tailwind CSS, or copy a component's source into your project with the shadcn CLI.
 
