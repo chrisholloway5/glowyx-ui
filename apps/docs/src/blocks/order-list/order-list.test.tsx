@@ -221,6 +221,39 @@ it("says by when an order has to be paid, and leads there first", () => {
   expect(first?.getAttribute("href")).toBe("/orders/5260/pay");
 });
 
+it("asks nobody to pay again while a payment is being confirmed", () => {
+  const waits = orderOf("5260");
+  const pays = (state: NonNullable<ListedOrder["payment"]["state"]>, now = data.now) => {
+    cleanup();
+    show({
+      now,
+      orders: [
+        {
+          ...waits,
+          status: "awaiting-payment",
+          payBy: "2026-01-19",
+          payment: { ...waits.payment, state },
+        },
+      ],
+    });
+    return {
+      words: card("5260").textContent,
+      link: screen.queryByRole("link", { name: "Pay now, order 5260" }),
+    };
+  };
+  for (const state of ["checking", "paid"] as const) {
+    const { words, link } = pays(state);
+    expect(link, state).toBeNull();
+    expect(words, state).not.toMatch(/[Pp]lease pay|Waiting for your payment/);
+  }
+  expect(pays("checking").words).toContain(labels.checking);
+  expect(pays("open").link).toBeTruthy();
+  // Too late to pay: no last day is said that has gone by.
+  const late = pays("open", "2026-01-20T09:00:00+01:00");
+  expect(late.link).toBeNull();
+  expect(late.words).not.toContain("Please pay by");
+});
+
 it("promises no day that has gone by", () => {
   const words = show({ orders: [orderOf("5306")], now: "2026-01-20T09:00:00+01:00" });
   expect(words).not.toContain("Arrives");

@@ -13,11 +13,20 @@ import {
 export type OrderLimit = PlainDate | InstantLike;
 
 /** An order of the list. Names and addresses aren't shown here, so your server needn't send them. */
-export interface ListedOrder extends Omit<ShopOrder, "lines" | "customer" | "addresses" | "shop"> {
+export interface ListedOrder
+  extends Omit<ShopOrder, "lines" | "customer" | "addresses" | "shop" | "payment"> {
   lines: readonly (ShopOrderLine & {
     /** Set for what isn't sold any more, so that nobody is promised it again. */
     gone?: boolean | undefined;
   })[];
+  payment: ShopOrder["payment"] & {
+    /**
+     * What your payment provider has told your server, for an order that waits for its payment. Only `"open"` and
+     * `"failed"` ask for money, and so does an order without it: while a bank is still confirming one,
+     * `"checking"`, nobody may be led to pay twice.
+     */
+    state?: "paid" | "later" | "checking" | "open" | "failed" | undefined;
+  };
   /** Until when it has to be paid, for one that waits for its payment. */
   payBy?: OrderLimit | undefined;
 }
@@ -107,6 +116,8 @@ export const labels = {
     `${count} of ${of} parcels ${{ sent: "sent", delivered: "delivered", "ready-for-pickup": "ready to collect", "delivery-failed": "couldn't be delivered" }[what] ?? ""}`,
   sentBack: (count: number, state: string) =>
     `${count === 1 ? "1 item" : `${count} items`} sent back: ${state}`,
+  /** In place of "Waiting for your payment", once somebody has paid. */
+  checking: "Your payment is being confirmed",
   states: {
     placed: "We have your order",
     "awaiting-payment": "Waiting for your payment",

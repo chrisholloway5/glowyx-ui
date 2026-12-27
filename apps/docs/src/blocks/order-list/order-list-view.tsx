@@ -335,6 +335,10 @@ function OrderListCard({
       },
     });
   };
+  const isOver = (until: OrderLimit) => {
+    const wall = toWallTime(now, timeZone);
+    return isPlainDate(until) ? wall.slice(0, 10) > until : wall >= toWallTime(until, timeZone);
+  };
   const names = (some: typeof lines) =>
     new Intl.ListFormat(locale, { type: "conjunction" }).format(some.map(({ name }) => name));
 
@@ -350,6 +354,15 @@ function OrderListCard({
     .sort()
     .at(-1);
   let label = status.label;
+  let { tone } = status;
+  const waits = order.status === "awaiting-payment";
+  // Whoever has paid already isn't asked to, whatever the order says until the money is there.
+  const { state = "open" } = order.payment;
+  const owes = state === "open" || state === "failed";
+  if (waits && !owes) {
+    label = state === "checking" ? labels.checking : labels.states.placed;
+    tone = "info";
+  }
   if (order.status === "shipped" || order.status === "partly-shipped") {
     if (next) label = labels.arrives(day(next));
   } else if ((order.status === "placed" || order.status === "preparing") && order.arrives) {
@@ -357,6 +370,18 @@ function OrderListCard({
   } else if (order.status === "ready-for-pickup" && pickup) {
     label = labels.collect(day(pickup.until));
   } else if (order.status === "delivered" && came) label = labels.delivered(limit(came));
+
+  const sold = lines.filter(({ gone }) => !gone);
+  const lost = lines.filter(({ gone }) => gone);
+  const possible = orderActions(order, now, {
+    timeZone,
+    locale,
+    returnDays,
+    labels: { actions: labels.actions },
+  }).filter(({ id, allowed }) => {
+    if (!allowed || (id === "pay" && !owes)) return false;
+    return id === "again" ? sold.length > 0 : links[id];
+  });
 
   const backFor = returns.map(({ lines, status }) =>
     labels.sentBack(
@@ -366,14 +391,12 @@ function OrderListCard({
   );
   const detail = [
     status.detail,
-    order.status === "awaiting-payment" && order.payBy && labels.payBy(limit(order.payBy)),
+    waits && owes && order.payBy && !isOver(order.payBy) && labels.payBy(limit(order.payBy)),
     ...backFor,
   ]
     .filter(Boolean)
     .join(". ");
 
-  const sold = lines.filter(({ gone }) => !gone);
-  const lost = lines.filter(({ gone }) => gone);
   const again = async () => {
     setSaid(undefined);
     if (!onAgain) return setSaid({ text: labels.sample, isWrong: true });
@@ -395,12 +418,6 @@ function OrderListCard({
     }
   };
 
-  const possible = orderActions(order, now, {
-    timeZone,
-    locale,
-    returnDays,
-    labels: { actions: labels.actions },
-  }).filter(({ id, allowed }) => allowed && (id === "again" ? sold.length > 0 : links[id]));
   // First what cannot wait. What has arrived is sent back or bought again, and nobody follows it any more.
   const first: readonly string[] = closed.has(order.status)
     ? ["return", "again", "invoice", "review", "help", "track"]
@@ -417,7 +434,7 @@ function OrderListCard({
   return (
     <OrderCard
       number={number}
-      status={{ label, tone: status.tone, detail: detail || undefined }}
+      status={{ label, tone, detail: detail || undefined }}
       placedAt={order.placedAt}
       timeZone={timeZone}
       total={order.amounts.total}

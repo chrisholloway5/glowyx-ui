@@ -33,6 +33,10 @@ export default {
       code: '<OrderList links={{ track: "/orders/{number}/parcels", return: "/orders/{number}/return" }} />',
     },
     {
+      text: "`payment.state` is what your payment provider has told your server about an order that waits for its payment. With `checking` the page says that the payment is being confirmed, and leaves Pay now out: people who come back from their bank's page must not be led to pay twice.",
+      code: 'payment: { kind: "bank", label: "Bank transfer", state: "checking" }',
+    },
+    {
       text: "`now` is the time on your server at which it looked. The page says so, for the list changes only when it is loaded again.",
       code: "<OrderList now={new Date().toISOString()} />",
     },
