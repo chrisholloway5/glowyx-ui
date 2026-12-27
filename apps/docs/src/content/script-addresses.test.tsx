@@ -433,6 +433,7 @@ const unseen: Readonly<Record<string, string>> = {
   "components/ui/image.tsx fallbackSrc": "A picture.",
   "components/ui/language-switcher.tsx hrefFor": byHand,
   "components/ui/link-preview.tsx site": "The name of a site.",
+  "components/ui/parameter-list.tsx link": "The words of a link to a place on the page itself.",
   "components/ui/question-list.tsx copyLink": "The words of a button.",
   "components/ui/sample-people.tsx src": "A picture.",
   "components/ui/structured-data.tsx address": "Data for search engines, which nobody can press.",
