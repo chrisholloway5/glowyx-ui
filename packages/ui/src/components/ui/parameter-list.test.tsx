@@ -237,6 +237,14 @@ describe("ParameterType", () => {
     expect(others).toHaveLength(0);
   });
 
+  it("reads a text without an end at once", () => {
+    const type = `"${'\\"'.repeat(50_000)}`;
+    const began = performance.now();
+    const html = renderToStaticMarkup(<ParameterType>{type}</ParameterType>);
+    expect(performance.now() - began).toBeLessThan(2000);
+    expect(html.replaceAll(/<[^>]+>/g, "")).toBe(type.replaceAll('"', "&quot;"));
+  });
+
   it("draws nothing strange for an empty type", () => {
     render(<ParameterType> </ParameterType>);
     expect(parts()).toEqual([]);

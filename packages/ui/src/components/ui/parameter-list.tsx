@@ -480,9 +480,12 @@ export interface ParameterTypeOwnProps {
 export type ParameterTypeProps = ParameterTypeOwnProps &
   Omit<PartProps<"div">, keyof ParameterTypeOwnProps>;
 
-/** Texts, arrows, names, numbers, spaces, and each other sign alone. */
+/**
+ * Texts, arrows, names, numbers, spaces, and each other sign alone. A quote behind a backslash begins no
+ * text: else each of them in a text without an end would be read to the end again.
+ */
 const sign =
-  /"(?:[^"\\]|\\[\s\S])*"|'(?:[^'\\]|\\[\s\S])*'|`(?:[^`\\]|\\[\s\S])*`|=>|[\p{L}_$][\p{L}\p{N}_$]*|\d[\d._]*|\s+|[\s\S]/gu;
+  /"(?:[^"\\]|\\[\s\S])*"|'(?:[^'\\]|\\[\s\S])*'|`(?:[^`\\]|\\[\s\S])*`|\\["'`]|=>|[\p{L}_$][\p{L}\p{N}_$]*|\d[\d._]*|\s+|[\s\S]/gu;
 const plainWords = new Set(["true", "false", "null", "undefined", "void", "never"]);
 
 const kindOf = (text: string): CodeTokenKind => {

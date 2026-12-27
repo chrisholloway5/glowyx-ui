@@ -384,7 +384,7 @@ function hrefOf({ kind, href }: PersonLink): string | undefined {
 function wordsOf({ kind, href, label }: PersonLink): string {
   const plain = href.trim().replace(/^(?:mailto:|tel:|https?:\/\/(?:www\.)?)/i, "");
   if (kind === "phone") return formatPhone(plain);
-  if (kind === "email") return plain.replace(/\?.*$/, "");
+  if (kind === "email") return plain.split("?", 1)[0] ?? "";
   return label ?? plain.replace(/\/$/, "");
 }
 

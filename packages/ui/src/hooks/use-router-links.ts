@@ -49,7 +49,7 @@ export function useRouterLinks(router: LinkRouter, options: UseRouterLinksOption
   const skip = useStableCallback(options.skip);
 
   useEffect(() => {
-    const root = base.replace(/\/+$/, "");
+    const root = base.replace(/(?<!\/)\/+$/, "");
     const routedPath = ({ pathname, search }: URL | Location) =>
       (pathname.slice(root.length) || "/") + search;
     /** The address as the router knows it, if the page is one of the app's. */

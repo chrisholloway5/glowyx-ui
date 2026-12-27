@@ -70,7 +70,8 @@ export interface QuestionHit {
 }
 
 /** What people type around a word and don't look for: "refunds?". */
-const signs = /^["'“”„‘’«»(¿¡]+|["'“”‘’«»).,;:!?…]+$/g;
+const signsBefore = /^["'“”„‘’«»(¿¡]+/;
+const signsBehind = /(?<!["'“”‘’«»).,;:!?…])["'“”‘’«»).,;:!?…]+$/;
 
 /**
  * The questions that have every word of the query, in any case and with or without accents. Those with the
@@ -83,7 +84,7 @@ export function matchQuestions(
 ): QuestionHit[] {
   const words = query
     .split(/\s+/)
-    .map((word) => word.replace(signs, ""))
+    .map((word) => word.replace(signsBefore, "").replace(signsBehind, ""))
     .filter(Boolean);
   const has = (text: string, word: string) =>
     findText(text, [word], { locale, limit: 1 }).length > 0;

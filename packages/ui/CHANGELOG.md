@@ -1,5 +1,513 @@
 # glowyx-ui
 
+## 0.3.0
+
+Glowyx UI now has 669 components, charts, effects and animated icons. 0.2 had 416. New beside them are whole templates, and sections and pages to copy.
+
+```bash
+npm install glowyx-ui@latest
+```
+
+- **Whole templates.** [Eight websites and apps](https://glowyx-ui.com/docs/templates/) to start from: Admin Panel, Agency, AI Chat, Documentation, Magazine, Portfolio, Restaurant and Software Product. Each is a Next.js project with 6 to 11 pages, which one command copies into a folder of yours. Two more come with 0.3.1: Online Shop, and Accounts and Billing.
+- **Sections and pages.** [148 to copy](https://glowyx-ui.com/docs/blocks/), where 0.2 had one: 86 for websites, 42 for apps, and 20 for shops and bookings, such as Pricing Table, Settings Shell and Checkout in Steps. In Change Plan, Checkout in Steps and Table Booking, a payment, an order or a booking keeps its id when somebody tries again after an answer got lost, so that your server can take it once.
+- **Dates and times.** [24 more](https://glowyx-ui.com/docs/categories/dates/), such as Event Calendar, Resource Scheduler and Appointment Picker.
+- **Forms.** [21 more](https://glowyx-ui.com/docs/categories/forms/), such as Filter Bar, Repeater and Signature Pad.
+- **Tables, boards and trees.** [31 more for showing data](https://glowyx-ui.com/docs/categories/data-display/), such as Data Table, Kanban and Tree View.
+- **Chats and assistants.** [23 more](https://glowyx-ui.com/docs/categories/ai/), such as Conversation, Tool Call and Model Picker.
+- **Shops.** [30 more](https://glowyx-ui.com/docs/categories/commerce/), such as Cart, Product Filters and Address Form.
+- **Charts.** [71](https://glowyx-ui.com/docs/categories/charts/) in place of 56, among them Radar Chart, Sunburst Chart and Histogram.
+- **E-mails.** Eight parts for mails in the look of your app, such as Email Frame, Email Columns and Email Button.
+- **Icons.** [7,085 drawings](https://glowyx-ui.com/docs/icons/) in place of 1,245, each as an outline, thin, bold, solid and in two tones.
+- **Fonts.** [532 fonts and 54 pairings](https://glowyx-ui.com/docs/fonts/) in place of 130 and 20, to copy into your project. They aren't in the package.
+- **CSS variables.** [1,269](https://glowyx-ui.com/docs/variables/) in place of 636. The new ones each change one component and no other.
+- **Hooks.** [105](https://glowyx-ui.com/docs/hooks/) in place of 102: `useEventDrag`, `useRouterLinks` and `useWebFont` are new.
+- **A smaller stylesheet.** With Tailwind CSS 4.1 or later, the new command [`glowyx-ui sources`](https://glowyx-ui.com/docs/getting-started/#only-what-you-use) finds the components that your app uses, and your stylesheet holds the classes of those alone. An app with only a Button has 7.2 kB of CSS, gzipped, and 234 without the command.
+- **A Figma kit.** [A plugin](https://glowyx-ui.com/docs/figma-kit/) draws the components with their variants, the icons and the colours into a file of yours. It is new, and hasn't run in Figma itself yet, only in a stand-in that we made for it. If something goes wrong there, please [tell us](https://github.com/chrisholloway5/glowyx-ui/issues).
+
+### Before you update
+
+Every name and path of 0.2 is still there, and React, the browsers and the packages that it needs are the same as before. This is different:
+
+- **The stylesheets are 51% heavier,** because they hold the classes of every component. `styles.css` is 240 kB gzipped and was 159. With Tailwind CSS and `theme.css`, an app's stylesheet starts at 234 kB and started at 155. There, `glowyx-ui sources` leaves out what you don't use. Without Tailwind there is no smaller file yet.
+- **If you wrote the lines for `theme-only.css` by hand, write them anew.** 22 of the 519 pieces that 0.2 had now take classes from a file that wasn't among their lines, and would miss some without it. `glowyx-ui sources` writes the lines for you.
+- **Some things look different:**
+  - In Bottom Nav, a name that has no room goes on in a second line, and the bar grows with it. It was cut before.
+  - The messages of Toaster, Speed Dial and other floating buttons stand above a bar at the lower edge of the window, and no longer over it.
+  - Large headlines have more room between their lines in languages with signs above and below the letters, such as Hindi, Arabic, Thai and Vietnamese.
+  - The dust of Particles is a little fainter behind text, and the small marks of some icons are clearer.
+  - In Safari, bars, notices and floating cards slide in as they do elsewhere. They only faded in.
+  - Until a font for code has arrived, Consolas stands in for it, and no longer Courier New.
+- **A jump to a heading ends right below the bar at the top,** and no longer the bar's height further down. If a box of yours scrolls by itself and sets `--glowyx-sticky-top` for a bar of its own, set `--glowyx-kept-top: 0px` on it too.
+- **A `format` of your own that writes a day in a chart has to name its `timeZone`** if the page comes from a server. Without it, readers see the day as it is where the server runs, because the server's words now stay.
+- **The package is larger:** 7.5 MB to download and 38 MB on disk, where 0.2 had 4.3 and 17. Your app gets only what you import: the scripts of a page with a Button, a Dialog, a Table or a Date Picker weigh what they did, to within 1 kB.
+- **Next.js with webpack needs [its setting](https://glowyx-ui.com/docs/nextjs/#with-webpack) more than before.** Without it, one import from `glowyx-ui` in a server component can send the whole library to the browser: 2.5 MB of JavaScript, gzipped, where 0.2 made it 1.5. Turbopack and Vite leave out what you don't import.
+- **In tests, import from a component's own path,** such as `glowyx-ui/button`. Vitest, Jest and servers that don't bundle load everything behind an import from `glowyx-ui`: 1,251 files now, and 799 in 0.2. Behind `glowyx-ui/button` there are 5, as before.
+- **Copied components stay as they are.** To update one, copy all of yours again together, because they share files that have changed.
+
+### Known faults
+
+- **A field that is corrected while the server still answers:** an error about the old value then stays on it, and the form is sent again only once that field is changed again. This concerns Form with `errors`, `useFormSubmit` and `useMessageForm`, with every version of React. The first two did the same in 0.2.
+- **An order, a booking or a payment that is sent again after a reload or from a second tab:** a repeated try has the same id, so that your server can take it once. In Change Plan, Table Booking, Food Checkout, Checkout Parts and the Restaurant template it is a new one after a reload. Checkout in Steps keeps it then. A second tab always has one of its own. The page of each section, and the readme of the template, say what your server has to look at.
+- **Safari, while a dialog keeps the page from scrolling:** the page grows by the width of its scrollbar in Safari before 18.2, and in later ones if you draw the scrollbar yourself with `::-webkit-scrollbar`. [useScrollLock](https://glowyx-ui.com/docs/hooks/use-scroll-lock/) says more.
+- **React 18, on a page from a server:** Shop Picture draws its sample pictures a second time, with a short blink and an error in the console. This concerns Product List, Product Page and Product Reviews. Your shop's own photographs aren't affected.
+- **React 18, while you develop:** on a page from a server, in StrictMode, the sections Two-step Challenge and Verify Code write a warning into the console. Their ids and labels are right afterwards.
+- **Large text on a very narrow screen:** at a width of 280 px with text of twice the size, some long words are still cut, such as "confirmation" in the sections for orders.
+- **Previous and Next:** a title of more than three lines is cut there, and Chrome and Edge show no "…" for it on the side of the next page.
+- **Select in Safari's engine:** in our tests it shut right after it had opened, about once in a hundred times. We don't know yet why.
+- **`useImageColors`:** a `fallback` that is written straight into the call gives other `colors` in every render until the picture is read. An effect that depends on them and sets a state then never rests. Keep the `fallback` outside the component. It was the same in 0.2.
+
+[The roadmap](https://github.com/chrisholloway5/glowyx-ui/blob/main/ROADMAP.md#faults-that-we-know) has smaller ones, and says when they are to be mended.
+
+### New
+
+#### Forms and inputs
+
+- **Angle Slider**: turns a dial to choose an angle, or a knob to choose an amount, by pointer, by keys or by typing.
+- **Async Combobox**: finds one or several options on a server while people type, page by page.
+- **Checkbox Tree**: nested checkboxes for rights and scopes, as a list or as a grid with a column for each right.
+- **Filter Bar**: people put conditions above a list as chips, change them and take them away.
+- **Floating Label**: a field whose label stands inside its frame, and moves up while there is something in it.
+- **Key Value Editor**: pairs of a name and a value, for variables, headers and labels, pasted as a whole, and switched off one by one where you want that.
+- **Mentions Input**: a text area that suggests people, topics or commands after a sign such as @, and stores who was meant.
+- **Message Form**: a contact form that keeps what was typed when sending fails, and says where the answer goes to.
+- **Query Builder**: rules with "all of these", "any of these" and groups in groups, and a sentence that says what was built.
+- **Question Matrix**: several statements answered on one scale, as a table, and as cards where there is no room for one.
+- **Repeater**: a group of fields people can add, remove and put in order, as often as needed.
+- **Request Builder**: puts an API call together and sends it, with variables, covered secrets, and copies as cURL or `fetch` that leave secrets out. `requestToText` writes the same text without it.
+- **Schema Form**: draw a whole form from a list of its fields, for forms that nobody knows while the app is written.
+- **Share Actions**: pass a page on by a copy of its address, the device's own share sheet, an email or on paper.
+- **Signature Pad**: sign by finger, pen or mouse, or by typing a name, and get a clean picture.
+- **Signup Form**: one email field and one button for newsletters, with an answer that says what to do next.
+- **Split Input**: shares 100 percent, or any total, between several lines, and says what is left.
+- **Theme Toggle**: a button for light and dark, and a menu with the system's theme as a third choice.
+- **Transfer List**: two lists side by side, to move entries from what is there to what is chosen, with a search, a limit and an order.
+- **Tree Select**: people choose one or several entries of a tree, such as folders or departments, from a popup with search.
+- **Unit Input**: a number with its unit, such as a weight, a length or a storage size, which people choose or type and which is converted when asked.
+
+#### Dates and times
+
+- **Add to Calendar**: a button that puts an event into the reader's own calendar, as a file or by the address of a calendar on the web.
+- **Appointment Picker**: pick a day, then a free time, in one's own time zone.
+- **Countdown**: the time left until a moment, as text, tiles, turning tiles or rings, which is still right after the computer slept.
+- **Date Filter**: the date condition of a table column, such as before, between, in the last 7 days or empty, as a button that says it.
+- **Date Text Input**: one text field that understands dates as people write them, such as “24 dec” or “next friday”, and says below what it read.
+- **Date Tile**: a day as a small tile with its month and number, for lists of events and tickets.
+- **Date Time Picker**: a day and a time in one field, typed or chosen from a panel, with a time zone when it matters.
+- **Day Heading**: Today, Yesterday or the date over a chat, a feed or a list that is grouped by day.
+- **Due Date**: a deadline that says how close it is, as words, as a date or as a badge.
+- **Duration Field**: a length of time typed as hours and minutes, or as a text such as 1h 30m.
+- **Event Calendar**: the frame of a full calendar, with its events, days, views, colours and loading in one place, for views of your own.
+- **Event Calendar Agenda**: events as a list under the day they are on, inside a calendar or alone, with later and earlier ones to load.
+- **Event Calendar Month**: the weeks of a month with long events running over their days, a count where there is no room, and a list of the day on a phone.
+- **Event Calendar Week**: the days of an event calendar against the hours, from one day to a week.
+- **Event Form**: makes or changes an event of a calendar, with its times, how it repeats and what a change is for.
+- **Event Tray**: a list beside an Event Calendar of what has no time yet, to drag onto its day, place by keyboard or give a time, and to take events back into.
+- **Interval Timer**: runs through rounds of work and rest, and shows and says what comes next.
+- **Period Stepper**: go to the previous or next day, week, month, quarter or year.
+- **Recurrence Editor**: says how something repeats, in a form with the whole rule as a sentence, or in a select.
+- **Resource Scheduler**: people, rooms or cars in rows against hours, days or weeks, with bars to plan by. Bars are moved with a pointer, with the keys, or in a panel with fields, and an Event Tray beside it asks for the row too.
+- **Time Grid**: columns of days or people against the hours, the ground for week views, planners and bookings.
+- **Time Range Field**: from and to in one field, with the length in between and nights that end next day.
+- **Time Slots**: the free times of one day as buttons, in groups for morning, afternoon and evening.
+- **Weekday Picker**: seven small buttons to choose days of the week, for alarms, shifts and repeats.
+
+#### Data display
+
+- **Activity Feed**: a history of who did what and when, by day, with repetitions merged and old values beside new ones.
+- **Article Parts**: the card, the byline and the topics that every blog list and article shares, and the functions that sort, group and relate articles.
+- **Avatar Group**: the first few avatars of a group, a number for the rest, and a list of everybody.
+- **Barcode**: a code for a product, a parcel or a ticket that a scanner can read, with no script.
+- **Contact Details**: phone, email, address and hours as facts people can press, copy and read.
+- **Data Table**: a table drawn from a list of columns, with sorting by several of them, rows to select, pinned columns, rows that are links, totals, and what to show while rows load, when there are none and when something went wrong.
+- **Data Table Cards**: the rows of a data table as cards, with the same order, filters, pages and ticks. `DataTableLayout` changes between the table and the cards by its width, or lets people choose.
+- **Data Table Cells**: fourteen cells for what tables mostly hold, among them money, dates, people, states, tags, ids to copy, small bars and trends, and the menu of a row. What is missing is a dash in all of them.
+- **Data Table Columns**: a panel where people choose which columns a table shows, their order, their pins and the height of the rows. `ColumnList` is the list alone.
+- **Data Table Export**: a menu to download or copy a table's rows, or to print them all, that says how many they are. `exportTable` gives the text alone.
+- **Diff Viewer**: shows what changed between two texts or in a patch, side by side or in one column.
+- **Email Code**: a code in a mail that looks spaced and is copied without spaces.
+- **Empty Illustrations**: thirteen pictures for lists, searches, inboxes and carts with nothing in them.
+- **Error Illustrations**: ten calm pictures for pages not found, broken, offline, closed or forbidden.
+- **Feed**: a stream of posts or news that grows as people read, with a notice of new ones.
+- **JSON Viewer**: browses JSON as a tree that folds, searches and copies values or their paths, and keeps every digit of a long number.
+- **Kanban**: a board of columns with cards that move from one to the next, by dragging, by a menu or with the keyboard.
+- **Link Preview**: what a web address leads to, with its site, its title, a line of text and a picture.
+- **Live Value**: marks a value for a moment when it rises or falls, keeps its width and shows when it is old.
+- **Org Chart**: people and their teams as a tree of cards that opens level by level, and as a list on a narrow screen.
+- **Parameter List**: documents props, settings or an API's fields with type, default and meaning.
+- **Person Parts**: a colleague's picture, name, role and links, for team pages of every shape.
+- **Question List**: questions that open to their answers, with an address for each one.
+- **Quote Parts**: a customer's words with who said them, where and when, and a mark on sample text.
+- **Record Panel**: opens a row of a Data Table beside the list, goes on to the next and the previous one over the ends of its pages, asks before changes are lost, and can give each record an address. A feature of a Data Table can now say where a row leads and what a press on it does.
+- **Sortable Tree**: a tree that people arrange by dragging, from a menu or with the keyboard.
+- **Support Table**: which features work in which browsers, versions or plans, since when and with what limits. Notes are numbered once each, a switch leaves only the differences, and on a phone one column shows at a time.
+- **Swipe Actions**: actions behind a row that a swipe brings out, with the same ones in a menu.
+- **Tree View**: things inside things, such as folders or categories, that people open, choose, tick and search.
+- **Virtual Table**: `useVirtualTable` lets a Data Table hold a hundred thousand rows, or load more as people scroll, by drawing only those in view.
+- **Vote**: votes up, or up and down, with their sum, for ideas, answers and comments.
+
+#### Media
+
+- **Audio Recorder**: records a voice note with the microphone, plays it back and hands over the file, also in a form.
+- **Carousel**: slides to swipe through, one or several at a time, with arrows, dots or thumbnails.
+- **Clip Feed**: short upright videos one under the other, of which the one in view plays, with one switch for the sound of all, captions, keys, and never more than three films in the page.
+- **Email Image**: pictures, a logo and a row of people for a mail, with words in their place while pictures are blocked.
+- **File Preview**: shows a picture, a video, a sound, a PDF or a text from a File or an address, and offers the download for everything else.
+- **Image Cover**: words on a picture that can be read whatever the picture shows.
+- **Image Gallery**: one large picture with thumbnails to switch it, as on a product's page, with a lens or a lightbox if you want one.
+- **Locator Map**: where your offices or shops are, on a map that is drawn with the page and asks nobody for tiles, with the same places as a list.
+- **Logo**: shows your own logo, whole or only its sign, in the version that suits a light or a dark ground.
+- **Media Picker**: chooses pictures and other files from a library in a window or on a page, with search, folders, uploads and the facts of each file.
+- **Pan Zoom**: a frame in which a plan, a diagram or a large picture can be moved and enlarged, with buttons and a minimap.
+- **Photo Grid**: many photos in even rows or squares, to open large, to follow or to select.
+
+#### Navigation
+
+- **Back Link**: a link to the page above that brings back the list as people left it, and never leads out of the site.
+- **Command Palette**: opens over an app at a key press to find a page or run a command, with pages behind commands and a trigger that looks like a search field.
+- **Course Outline**: the chapters and lessons of a course, how long they take and what is left.
+- **Email Foot**: the end of a mail, with who sent it, why, and the way out of the list.
+- **Exam Navigator**: all questions of a test as numbers, answered, open, or marked to look at again.
+- **Language Switcher**: lets people read the same page in another language, each named in itself.
+- **Mega Menu**: wide panels for a Navigation Menu, with columns of links, a picture and a last row.
+- **Navigation Menu**: the main menu of a website, a row of links, some of which open a panel with more links.
+- **Pull to Refresh**: a finger pulls a list down to fetch what is new, and a button does the same.
+- **Route Announcer**: tells screen readers that the page of an app has changed, and puts the focus where the new one begins.
+- **Scroll Progress**: a thin line, a ring or a row of short bars that shows how far one has read.
+- **Shortcuts Help**: a dialog that lists an app's keyboard shortcuts and opens with the question mark, and Shortcut Keys, which draws one of them anywhere.
+- **Synced Tabs**: tabs that change together all over a site and remember the choice, for a language or a system.
+- **Task List**: the parts of a long application, each a link with its state, that people do in any order.
+- **User Menu**: the signed-in person's picture and name, with the entries for their account, the theme and signing out.
+- **Wizard**: leads through a long form one step at a time, and checks each step before the next.
+- **Workspace Switcher**: shows the team or project one is in and switches to another, with a search when there are many.
+
+#### Layout
+
+- **Backdrop**: a part of a page with an effect or a picture behind its content.
+- **Bento Grid**: tiles of different sizes with pictures, words and links that close to a full rectangle at every width.
+- **Email Columns**: two or three columns in a mail that stand below each other on a phone, without a media query.
+- **Email Frame**: the outer page of a mail, and `renderEmail`, which writes the HTML and the text to send.
+- **Masonry**: cards of different heights in columns without holes, in the order in which they are read.
+- **Section Parts**: the width, space, ground and heading that every section of a website shares.
+
+#### Overlays
+
+- **Action Sheet**: a menu on wide screens that is a sheet of large buttons on phones.
+- **Floating Window**: a window over the page that can be moved, resized and folded with the pointer or the keyboard, and is a sheet on a phone.
+- **Help Panel**: shows help beside the work, at the topic of the label or heading somebody asks about.
+- **Responsive Popover**: a popover on wide screens that is a bottom sheet on phones, from one set of parts.
+- **Session Timeout**: warns before somebody is signed out, and lets them stay with one press.
+- **Tour**: leads people through a screen, step by step, with a light on each part.
+
+#### Feedback
+
+- **Anchored Toast**: a short word such as Copied, right at the button that was pressed.
+- **Bars Loader**: upright bars that rise and fall while something loads or plays.
+- **Dots Loader**: three dots that move while something is on its way, on their own, in a button or after a word.
+- **Edit Notice**: it says that someone else is editing or has changed what you are working on, with a dialog to choose field by field.
+- **Grid Loader**: small squares that light up in a pattern while work goes on.
+- **Locked Content**: it shows that something is there but needs a sign-in, a plan or a right to be used.
+- **Notification Center**: a bell with a count that opens the notifications, as a popover, a sheet on phones, or a drawer.
+- **Notification List**: rows of what happened, read or not, each a link with its own buttons and menu.
+- **Password Strength**: says how hard a new password is to guess, and what would make it better.
+- **Progress Sections**: progress in parts, such as storage by kind, votes, or a sum with a goal.
+- **Pulse Loader**: rings of light round a point, an icon or a picture, while something is found or connected.
+- **Quick Exit**: a button that leaves a sensitive page at once, for people who must not be seen reading it.
+- **Status Button**: a button that shows its action running, done or failed in its own place, at the same width.
+- **Task Tray**: shows uploads, exports and other work in a corner while people move about the app.
+- **Watermark**: repeats a word such as Draft or Confidential faintly over what it covers.
+
+#### Charts
+
+- **Adjacency Matrix**: a dense network as a table, with groups, a choice of orders and rings round pairs that need each other.
+- **Arc Diagram**: a row of names with arcs between those that belong together.
+- **Chart Export**: save a chart as PNG, SVG or CSV, copy it or print it, from a button of ours or your own.
+- **Combined Chart**: bars, lines, areas and points over the same rows, on one or two value axes.
+- **Correlation Matrix**: how strongly each pair of measures moves together, as numbers, shades or circles, with a function that works them out from rows.
+- **Drill-Down Bar Chart**: bars that open into the parts they are made of, with a way back to the top.
+- **Histogram**: how values are spread, with a bar for each range, as high as what falls into it.
+- **Marimekko Chart**: shares inside columns whose width shows how big each one is, or bars whose width means something.
+- **Pyramid Diagram**: layers that build on each other, of equal heights or with their true shares as areas.
+- **Radar Chart**: compares one to three profiles over the same five to eight qualities.
+- **Radial Bar Chart**: a few values as concentric arcs, each on a track of its own, with the names where they begin.
+- **Share Bar**: the parts of a whole on one line, with what is left of it, for storage, a budget or a vote.
+- **Slope Chart**: before and after for many things at once, with one straight line each.
+- **Sunburst Chart**: a tree as rings, whose slices open.
+- **Venn Diagram**: two or three groups and what they have in common, with true areas, and a word where circles can't be true.
+
+#### Text effects
+
+- **Animated Underline**: link underlines that draw, slide or fill on hover and keyboard focus.
+- **Media Text**: a picture, a video or moving light that shows through the shapes of large letters.
+- **Outline Text**: large outlined words that fill with ink on view, on hover, by scrolling or near the pointer.
+- **Spoiler Text**: a few words stay under grains, a blur or a bar until the reader asks to see them.
+- **Text Ring**: words that turn slowly round an icon, a picture or a button, as on a seal.
+- **Wave Text**: a soft wave runs through the letters of a line, which rise a little, light up, or both.
+- **Weight Text**: letters of a variable font that grow bolder and lighter without moving the line.
+
+#### Background effects
+
+- **Media Backdrop**: a picture or a silent film that fills a section, below a veil of the page's own colour that keeps the words on top readable.
+- **Pause Motion**: one button that stops everything moving on the page, and remembers it.
+- **Texture**: fine grain, paper or weave over a surface, so that flat colour feels like a material.
+
+#### Interactive effects
+
+- **Confetti**: paper and streamers over the page for a moment worth celebrating, from a value that changes or with `fireConfetti` from any handler.
+- **Curtain Reveal**: the page slides up off a footer of any height that was waiting below it, or over a title that stays.
+- **Enter and Exit**: lets something come in softly, and leave softly before it is taken out of the page.
+- **Floating Reactions**: emoji and icons that rise and drift away over a stream, a call or an article.
+- **Preview List**: a list of links that shows a picture of each one as you go through it.
+- **Scroll Stage**: a screen, picture or film that straightens, grows or rises into its place on scroll.
+- **Scroll Story**: steps of text scroll past a picture that stays and changes with the step that is read.
+- **Shine Sweep**: one band of light that passes over a button, a badge, a card or a picture.
+- **Sideways Scroll**: a row of panels that goes sideways while the page scrolls down, and that people swipe on a phone.
+- **Smooth List**: a list or grid whose items glide to their new places when it is sorted or filtered.
+- **Sticky Cards**: a list whose cards are held at the top of the window and pile up while people scroll, whatever their heights.
+- **View Swap**: changes one view for another with a sense of forward and back.
+
+#### Animated icons
+
+- **Animated Actions**: add, edit, delete, save, search and seven more icons that move when the button or menu item around them is hovered.
+- **Animated Alerts**: info, warning, done, failed and four more signs that move once when their message appears.
+- **Animated Arrows**: twelve arrows and chevrons that lean the way they point when their button or link is hovered.
+- **Animated Communication**: a bell, mail, messages, phones and more icons that move once when something new arrives.
+- **Animated Files**: ten icons for what people do with files and folders, from a new sheet to one that comes out of the printer.
+- **Animated Navigation**: twelve icons for sidebars, bars and menus, from a house to a door to log out by.
+- **Animated People**: twelve icons of people, faces, keys and shields, from somebody new in the team to a fingerprint.
+- **Animated Transfers**: download, upload, send, share, refresh, undo and six more icons that move the way they point.
+- **Assistant State Icon**: a spark that turns to bars, dots and waves as an assistant listens, thinks and speaks, and that shows when it needs you.
+- **Cart Fill Icon**: a cart that fills with boxes as things are put in, and shakes when one is refused.
+- **Cloud State Icon**: a cloud that shows whether changes are saved, still being saved, kept back while offline, in conflict or lost.
+- **Document State Icon**: a page that is a draft, in review, signed, published or put away.
+- **Level Icons**: a battery, a wireless and a mobile signal that show how much there is, or that nobody knows.
+- **Message State Icon**: a clock, ticks and a filled pill that tell whether a message was sent, delivered or read, without relying on colour.
+- **Mood Face Icon**: a face whose mouth and eyes follow a value from unhappy to happy, half steps included.
+- **Parcel State Icon**: one parcel that is packed, on its way, at the door, delivered, on its way back or held up.
+- **Pie Progress Icon**: a disc at the size of text that fills evenly or part by part with what is done, and ends in a tick.
+- **Sort Icon**: shows in a table's heading which way a column is sorted, and in which order several are.
+
+#### Chat and AI
+
+- **Agent Question**: lets the assistant ask back, with a few choices or your own words, and leaves a line with the answer.
+- **Agent Run List**: shows agents at work side by side, with what each does, how far it is, and who waits for you.
+- **Agent Screen**: shows the browser or computer an agent works on, with its pointer and what it did, and lets a person take over.
+- **Answer Feedback**: asks what was wrong, or right, with an answer, with a few reasons and an optional note.
+- **Artifact**: a panel beside the chat for what the assistant made, with preview, source, versions and download.
+- **Ask Selection**: a small bar beside the words that somebody has marked, to ask about them, quote or explain them.
+- **Attachment**: files in a prompt or a message, with their picture, their upload and a way to remove them.
+- **Change Review**: shows what is to change in a text, to accept or reject piece by piece.
+- **Chat Notice**: says in a chat that an answer failed, stopped or hit a limit, and what to do next.
+- **Citation**: a small mark in a sentence that shows which source backs it, with a card about the source.
+- **Conversation**: the area that holds the messages of a chat, follows the answer as it grows and keeps the reader's place.
+- **Generated Label**: a tag that marks what a machine wrote, explains how it came about, and can put it back once a person has changed it.
+- **Inline Assist**: has your model write or change a text right where it stands, for people to keep or not.
+- **Message Actions**: the small buttons under an answer, to copy it, ask for another one, rate it and more.
+- **Message Versions**: steps between the versions of an answer that was asked for again, or of a question.
+- **Model Picker**: chooses the model that answers, with what each is good at and how hard it should think.
+- **Prompt Suggestions**: questions that people can ask an assistant with one press, as chips, rows or cards.
+- **Reasoning**: the assistant's thinking, folded away under one line that says how long it took.
+- **Sandbox Preview**: runs a page that a model wrote in a closed frame, with reload, three widths and its console.
+- **Sources**: the pages and documents an answer stands on, as a short list that opens.
+- **Streaming Text**: shows an answer while it arrives, with the Markdown engine of your choice or none.
+- **Thinking Indicator**: one quiet line that says what the assistant is doing, and for how long, until the answer comes.
+- **Tool Call**: shows a tool the assistant used, with its state, what went in and what came out.
+
+#### Commerce
+
+- **Address Check**: shows a typed address beside the one the post knows, and lets the customer decide.
+- **Address Form**: address fields that follow the chosen country, with a search for an address if you have a service for it.
+- **Allergen Filter**: asks what somebody can't eat, marks what is in each dish, and never takes a dish without facts for one that fits.
+- **Balance Card**: an account with its balance and what can be spent of it, and a button that takes the figures out of the page.
+- **Bundle Picker**: offers things that go together, each to take or leave, with one price for all.
+- **Buy Box**: the price, options, stock, quantity and buy button of one product, which share one state in all places of a page.
+- **Cart**: the lines of a shopping cart with Undo, its total and the way to pay, on a page or in a drawer.
+- **Checkout Parts**: the page of a checkout, with its contact, address, delivery and payment, and a draft that outlives a reload.
+- **Delivery Estimate**: says when something would arrive, and until when to order for that.
+- **Email Button**: a button for a mail that is pressed anywhere on its face and needs no picture, and a row of two.
+- **Email Lines**: what was bought with picture, number and price, the sums beneath, and short facts such as the number of an order.
+- **Goods Shelf**: goods stand on boards that run from edge to edge, each as large beside the others as it is in life, with a paper tag for name and price below.
+- **Invoice**: a bill, quote, credit note or receipt that reads well on a screen, on a phone and on paper.
+- **Journey Card**: one connection by train, bus or plane, with the clocks of each place, its changes, its delays and its price.
+- **Nutrition Table**: what is in a food by 100 g and by portion, and Ingredient List, which names its allergens in bold and in words.
+- **Payment Method Picker**: how to pay, by a saved card, a new one, a bank, a wallet or later.
+- **Payment Schedule**: shows what is due when, for instalments, a deposit and the rest, or coming renewals, and says in one line on a product's page what paying in parts costs.
+- **Plan Picker**: chooses or changes a subscription inside an app, and shows what is due and what is lost.
+- **Product Compare**: sets products or plans side by side, row by row, and shows what differs.
+- **Product Filters**: groups of brands, sizes, colours and prices with counts, chips for what is chosen, and a draft for a drawer.
+- **Product Grid**: products in as many columns as fit, with loading, none found and a way to more.
+- **Region Picker**: the country to deliver to, the language and the currency, each for itself, in one place.
+- **Review Form**: asks a customer for stars, words and photos, and keeps a draft of what was begun.
+- **Shipping Options**: how and when an order arrives, by the day it comes and what it costs.
+- **Size Guide**: a table of sizes in centimetres and inches with several size systems, and a finder that names the size for some measures.
+- **Store Credit**: pays a part of an order with gift cards, credit and points, and says what is left to pay.
+- **Tax ID Field**: takes the VAT or tax number of a company, knows its shape in 38 countries, and has your server ask the register.
+- **Transaction List**: money in and out by day, with who it was, how much, and whether it has gone through.
+- **Transfer Details**: what to type for a bank transfer, each part to copy, with a code for the bank's app.
+- **Voucher**: a coupon or gift card as a thing, with its worth, code, terms and until when it holds.
+
+#### Typography
+
+- **Blockquote**: a quotation with its source, and the quotation marks of its language, from a few words to several paragraphs.
+- **Email Text**: headings, paragraphs, links and lists for a mail.
+- **Font Pairing Picker**: headings and text in matched fonts to choose from, each pair shown as a small page.
+- **Font Specimen**: a page about one font, with its weights, sizes, letters and a line to type in.
+- **Footnotes**: numbered notes in a text, which open where they are and stand in a list at the end, with ways back.
+- **Heading**: a heading whose level for the page's outline and whose size are chosen apart.
+- **Heading Anchor**: a heading with an address of its own and a button that copies the link to it, and `headingId`, which makes the same ids on a server.
+- **Heading Group**: the opening of a section, with a small line above its heading and an introduction below.
+- **Icon Text**: an icon beside words that sits right at any size, on any number of lines and inside a sentence.
+- **Inline Code**: a name, value or command inside a sentence, which breaks at sensible places and never pushes lines apart.
+- **Numbered Clauses**: terms and contracts with real numbers such as 2.1(a). They follow the text when a clause comes or goes, and so do the references to them, on a server too.
+- **Prose**: styles a whole text from Markdown or a CMS, and leaves the components in it alone.
+- **Text**: a paragraph, line or word in one of the theme's text styles and tones.
+
+#### Hooks
+
+- **`useRouterLinks`**: hands the plain links of a page to your router, so that sections, Markdown and server components need no link of their own for a page that opens at once.
+- **`useEventDrag`**: a hook that moves, stretches and draws the events of a calendar by mouse, touch and keyboard.
+- **`useWebFont`**: loads a font when it is first needed and says when it is there. `loadWebFont` does the same without React.
+
+#### Functions and helpers
+
+- **`diffProse`**: compares two versions of a text that people read, and gives the changes in pieces that somebody can judge.
+- **`sandboxPage`**: the document for a frame in which a page by a stranger runs, cut off from yours and from the network.
+- **`taxIdFormat`, `normalizeTaxId` and `taxIdCountry`**: the shape of a company's tax number by country, the number tidied, and the country that it names.
+- **`allergenFit` and `allergenCount`**: they tell whether a dish fits somebody who leaves out nuts, and never say so of a dish without facts.
+- **Auth Parts**: the frame, the notices, the buttons and the steps of pages for signing in, signing up and coming back.
+- **Barcode Encode**: the bars of six kinds of barcode as text, and the check digit of a product's number.
+- **`calendarLinks`**: addresses that open an event, filled in, in a calendar on the web.
+- **Dashboard Parts**: the frame, the head, the grid and the cards of a dashboard, which hand on its language, its time and its state, and a note that says how old the figures are.
+- **Date Conditions**: tests a date against a filter such as before, between or in the last 7 days, and gives a server the range for its query.
+- **Gantt Scale**: the arithmetic of a plan, with days to places, links, spans and what moves with what.
+- **ICS**: `toIcs` writes one event or a whole calendar as an .ics file, which every calendar app opens.
+- **Loose Date**: `parseLooseDate` reads a date as people write it, such as “tomorrow”, “in 3 weeks” or “next friday”, in the words of the reader's language.
+- **Parse ANSI**: it reads the colour codes in a program's output and gives pieces of text with their look.
+- **Partial JSON**: reads JSON that is still arriving, so that an answer can fill a card or a form piece by piece.
+- **Recurrence Split**: cuts the rule of something that repeats in two, for a change to one date and all that follow.
+- **Sample Portraits**: twelve drawn people who don't exist, for the places where a template needs portrait photographs.
+- **Settings Parts**: titled panels of a settings page that save themselves, say who changed them last and ask before anybody leaves with changes.
+- **Slugify**: `slugify` makes a readable part of a web address from a title, in any language.
+- **Table Totals**: `aggregates` and `pivotRows` work out sums, averages, medians and counts over rows, by group and across two directions, on a server too.
+- **Theme Derive**: it makes a whole checked theme from three colours, a corner and a temperament.
+- **Theme Export**: it writes and reads a theme as our CSS, shadcn variables or a token file.
+- **Transfer Code**: `transferCode` writes the text of the QR code that fills in a euro transfer in a banking app, on a server too, and says why when it can't.
+- **Unit Data**: `unitSets` has the units of mass, length, area, volume, storage, time and temperature, `convertUnit` converts between them, and `formatUnit` and `unitLabel` write them in any language.
+
+### Changes and fixes
+
+#### Additions
+
+- 633 more **CSS variables**, each of which changes one component and nothing else, such as `--glowyx-otp-field-size`, `--glowyx-kanban-card-pad` and `--glowyx-chart-frame-height`. 404 of them are for components that 0.2 had. [The list](https://glowyx-ui.com/docs/variables/) has them by component: 73 for forms, 59 for dates and times, 71 for showing data, 95 for media and AI, 70 for navigation and feedback, 11 for a page's layout, 18 for what opens over the page, 63 for charts, 55 for effects, 78 for shops and 40 for text. With reduced motion, a longer `duration` changes nothing.
+- Add a command, `glowyx-ui sources`: it reads what your code imports and tells Tailwind CSS which files' classes to take, so that your stylesheet holds those of the components you use and no others. [Getting started](https://glowyx-ui.com/docs/getting-started/#only-what-you-use) has the two scripts to put it in.
+- Add more than 5,800 icons. Most of them come in families: files, folders, people, calendars, messages, bells, carts and about three hundred more things, each with the marks that apps need, such as `folder-shield`, `users-check` and `calendar-lock`. There are also new ones for interfaces, layouts, text, charts, mathematics, science, music, electronics, machines, road signs, floor plans and diagrams. The small marks of the icons that were there are a little clearer too.
+- **Font List** has 532 fonts and 54 pairings instead of 130 and 20, and Font Fallbacks the measures of all of them. There are now fonts for ten more scripts, such as Tibetan, Cherokee and Adlam. A pairing with a font for another script than Arabic names it as `script`, and `licence` can also be `"UFL-1.0"`. An app that imports `fontList` loads 25 kB gzipped where it was 6.3, and one with `fontFallbacks` 12 kB where it was 3.1. The fonts themselves are still not in the package.
+- `searchRows`, `filterRows`, `facetCounts`, `testCondition`, `testQuery` and `pivotRows` take a `timeZone`: the day of a `Date` is then the same on a server and in the browser. Without one it is still the day where the code runs. A Data Table that begins with a search or a filter on a `Date` starts with the same rows on both, and a filter of the kind `choice` on a column of `Date`s finds the rows of the chosen day; it found none before.
+- Export **`StructuredData`** from `glowyx-ui`, with `jobSchema`, `articleSchema`, `productSchema` and four more: the facts of a page for search engines, in one `script` that nobody sees and no browser runs.
+- Add **`groupActivities`**, which sorts a history by day and merges what one person did again and again.
+- Add **`moveCard`**, which puts a card of a Kanban in its new place, on a server too.
+- Give **Progress** a `size`, a `tone`, `steps` for a count of them, and a `buffer` for what is ready ahead.
+- Add a limit to **AvatarGroup**, with a number for the rest and, by AvatarGroupMore, a list of everybody.
+- **Mobile Nav**: `MobileNavContent` takes a `header` of your own in place of the row with the title and the close button, and `initialFocus`, which says where the focus begins. A `MobileNavLink` can stand outside of a list, as a logo in that header does, and is marked as the current page on its own address alone.
+- Let **`ScrambleText`** play when the link or button around it is hovered or takes keyboard focus, with `trigger`.
+- Let the light of **`SplitText`** and the focus of `BlurText` begin in the middle, at the end, at both ends or in a scattered order, with `order`.
+- **Sample Pictures** has ten more scenes: `dish`, `dining-room`, `gym`, `treatment-room`, `classroom`, `facade`, `plan`, `site`, `instrument` and `machine`. With `seed`, `dish`, `facade` and `object` come in six arrangements each.
+- Add the parts of a hero, of a plan and of the drawn samples to the package, so that sections you copy can import them.
+
+#### Single components, hooks and functions
+
+- Give every option of an **Add-on Picker** an id of its own.
+- Bring a group of an **Add-on Picker** in which a choice is missing into the window in Safari too, when its Form is sent. The first choice got the focus there, but the page mostly stayed at the button.
+- A **`BillingPeriodProvider`** inside another one shares its period, so all pricing sections in one provider change together, and a screen reader hears it once. One with a `value` or a `defaultValue` keeps its own, as before.
+- A name under an icon of **Bottom Nav** that has no room on one line, as with text at 200%, goes on in a second line, and the bar grows with it. Before, it was cut with dots. Names that fit look as they did.
+- **Cart Line**, Checkout Section, Order Summary and Pay Button stay whole on a small phone with text of twice the size: the price goes below the quantity, the bar of the sum wraps, and the sum on the button isn't cut off. The notes of a Cart Line can be said in another language.
+- **Chart Frame** with two value axes: an axis goes while none of its series shows, instead of running from 0 to 1, and a title on it begins with the samples of its series.
+- Let **`completeMarkdown`** hold back a star that begins the words of a point (`- *`), as it does everywhere else. Until now it was seen for a moment while an answer was being written.
+- **Coupon Field**: a refused code is selected in Safari too when somebody clicks into it again.
+- Pages weigh less with **Data Table Filters** and with `formatMoney`: the drawer for narrow windows, about 12 kB, comes once its button is in sight or pressed, and an amount no longer brings the list of countries. `currencyDigits` can still be taken from `glowyx-ui/region-data`, too.
+- Fix the rows of **Description List**, Date Presets, Choice Card Group and Circular Progress with a label going apart when something higher stands beside them in a row.
+- In a **Dialog** or Drawer with `scroll="body"`, a high title and footer no longer take all of the height. With large text on a phone they left the body a few pixels; now it keeps up to 8rem, and the window scrolls to the rest.
+- **drawPoints** lays the looks of the points on one sheet, so that 10,000 points no longer take WebKit half a second.
+- **Email Field** asks whether another provider was meant also after a link or a picture was dragged on the page. Until now it waited for the next press of the mouse.
+- **Error Summary**: with React 18 it lists what your server says about a field and takes the focus, also when the field was filled in before.
+- **Feedback Prompt**: its faces are round in Safari, no longer higher than wide.
+- **FieldError**: with `undefined`, `null`, `false` or an empty text inside, it shows the message of the browser, of `validate` or of Form's `errors`, as when it has nothing inside. A form library's message no longer hides the server's.
+- **findText**, and with it Search Highlight, is about five times as fast in a text with curly quotes, dashes or accents, so a search in the browser can look through whole articles.
+- Give the stand-in of a font a size of its own for each weight whose letters are much wider or narrower than its regular or its bold, in **Font Fallbacks** and in the stylesheets under `fonts/`. A line in Syne at 600 was 9% too long until the font arrived, and one at 800 was 30% too short. Metrics of your own can name such weights in `widths`.
+- **`fontFallbackCss()`** and the ready stylesheets put Consolas in the place of a font for code that is still on its way, and no longer Courier New. Inline Code was a third too wide until the font came, so lines broke anew and tables moved.
+- Bring the first wrong field of a **Form** into the window in Safari too. It got the focus there, but in a form longer than the window nobody saw it, nor what was wrong.
+- **Form** says aloud what is wrong with a code in an OTP Field that its last digit has sent. The focus only moved from the last box to the first then, so a screen reader said nothing. It no longer says an error a second time to somebody who went elsewhere while the server was slow: the focus that comes back to the field has read it.
+- **Generated Image** doesn't download a picture whose address begins with `javascript:`. Until now the button for the download opened that address.
+- A **Gradient Text** stands still with the part of the page around it: a `PauseMotionButton` in the same `MotionScope` holds it, as it holds the other effects.
+- Print the ground of a **Hero** whose `tone` is `inverse` or `over-media`. A browser leaves grounds off the paper, and its pale words stood on white.
+- Fix a photo in **Image Cropper** that stood still after a zoom by two fingers when the first of them was lifted and the second went on, and the last movement of two fingers that `usePanZoom` lost when one was lifted.
+- With React 18, put the focus into an **Info Tip** that is too long to show all of its text and was opened with the keyboard, so that the arrow keys scroll it. With React 19 they did already.
+- **Lightbox**: where several triggers show the same picture, such as a row of all pictures and the few of one review, closing it now moves the focus to the one nearest to the trigger that was pressed. Before, the page jumped to the first of them.
+- **Link Guard** and Video Embed keep the name of a site in one piece when your words are in Hebrew, Arabic or another script that runs from right to left. "163.com" read "com.163" in them. The box with the whole address was right before too.
+- **Liquid Gauge** reads `--glowyx-liquid-gauge-size` from any element around it, too.
+- **Listbox**: Safari no longer stands still while a long list is added to the page.
+- **Load More**: one that loads by itself no longer asks for a page too many where the browser is late to say that the end is out of reach again.
+- **MediaPlayer** and VideoPlayer: captions marked with `default` show from the start in browsers with WebKit too, which leave them off by themselves. Whoever turned captions off keeps them off.
+- Films without the browser's own controls, in **MediaPlayer**, VideoPlayer, CallGrid and CameraCapture: in Firefox, Tab no longer stops at the film itself, where no key did anything.
+- **Order Card** fetches its menu after the page: a page with one starts with 43 kB of script less. The button is there from the start, and what is pressed early opens as soon as it can. Rollup and Vite now leave out Address Card where only Address Display is used.
+- **Order Card** and Returns Picker keep their words whole at large text on a small phone. The state of an order goes below its icon and the total below its number, its actions stand in the middle of their buttons, and the number to send back goes below the name of the thing. In Delivery Tracker what happened goes below its time. On a page from right to left the day of an Order Card in another language keeps its order. A day in the state of an Order Card no longer makes React draw a server's page anew where the reader's browser writes that day differently.
+- **Order Summary**: the explanation of a row is fetched after the page, so a page with a sum is 31 kB of script lighter. The button for it is there from the start, and what is pressed early opens as soon as it can.
+- **Order Summary**: print every row, also where the summary is folded to a bar.
+- **OTP Field**: the last character of a wrong code no longer counts as the first of the next try when an input method writes in Firefox, and typing it again there begins the next try.
+- The dust of **Particles** is a little fainter behind text, a quarter of its strength where it was 30%, so that words keep a contrast of 4.5:1 in every engine, also where two specks meet.
+- **Pay Button**: a price in the line below a closed button (`blocked`) may be written another way by the server than by the browser, as the one on the button already could. React no longer draws the page anew for it.
+- A thin **Progress** is seen in forced colours and on paper. A track of two pixels had no room for the fill between the two lines of its border.
+- Fix the names in **Reactions** that stayed open in Safari after a long press on a touch screen, when somebody tapped beside everything that can be pressed.
+- **Reactions**: with React 18, keep a reaction in its place under the pointer, with a count of 0, also when the click that takes it back comes at once after the pointer has got there. With React 19 it stayed already.
+- Bring a **Result** with `focusOnMount` into the window when nothing of it would be seen, as after a long form whose button is far below it. Its title had the focus, and people looked at an empty place. While a part of it is in sight the page still stays where it is.
+- **Returns Picker** gives each of its ticks an id of its own. All of them had the same one, so a label or a script that asks for an id found only the first.
+- **Sample Scenes** send about 40% less HTML: the classes that all words of a picture share stand on the picture once. They look as before.
+- In forced colours, **Scroll Area** shows its focus above what is in it. Content with a place and a ground of its own, such as a Backdrop, covered the line.
+- **Scroll Row**: in Safari, too, an item that is cut comes wholly into sight when it gets the focus from the keyboard.
+- Put what a **`ScrollBox`** with a `restoreKey` shows in its own place also when it came while the box was hidden, as behind a closed tab. It stood where the content before it had been left.
+- A wheel or a finger ends the glide of **`scrollToElement`**, and that of `BackToTop` and `BottomNav` to the start, also in Firefox. Until now Firefox went on to the place all the same.
+- **`scrollToElement`** arrives also on a slow page where what it passes gets higher again and again: after two glides it goes the rest at once. A jump to a message in Conversation no longer stops short of it.
+- **`scrollToElement`** with `focus` leaves the focus where it is when somebody has gone into a field on the way, so that nobody loses the rest of a word.
+- **Search Field**: what somebody types into a page that a server sent, before its scripts have come, stays there. It used to be wiped out as the page woke up. `onValueChange` now runs with it once, and `onSearch` after the usual pause if `delay` is set.
+- Fix the page scrolling away from an enlarged **Seat Picker**, or anything else with `usePanZoom`, when the Tab key reaches something in it that is out of view.
+- **Selection Bar** and Data Table Bulk Bar: right after "Select all", the first press on "More actions" opens the menu, and a finger on an action meets it in Chrome on a touch screen. The button that selects all used to go at that moment, and what stood beside it moved or went as well; it now stays, out of use, until the press is over and the menu is left.
+- **Selection Bar**: a row that gets the focus by keyboard in the gap between the bar and the edge of the window now scrolls out from under it too.
+- **Selection Bar**: no longer let the browser report "ResizeObserver loop completed with undelivered notifications" when it comes or gets wider. Tools that collect errors showed it at every tick.
+- Let a **Sidebar** with `peek` go again when a dialog that was opened from it has closed. It stayed over the page until the mouse went over it once more.
+- **Slider Scale**: a slider with one no longer makes a page from right to left scroll sideways in Firefox.
+- Close the gap in a group that an item only passes on its way to a third one, in `useDragOrder` and so in **Sortable List**. Until now it stayed open until the item was let go.
+- Keep an item in view that a key or the menu moves, in `useDragOrder` and so in **Sortable List**, also where the list scrolls. Until now it was looked for where it had been, and went out of view with the focus on it, unless the reader wants less motion.
+- A **Sticky Bar** with `stuckOnly` stays in sight while the keyboard is in it, also when the page scrolls back to its place. It used to hide at once, and the focus was lost.
+- **Table**: with `stickyHeader` and a header of two rows, the shadow goes along below the names that reach down over both rows, too.
+- The messages of **Toaster** stand above the bars at the lower edge of the window, and so do Speed Dial and other floating buttons: also above a Selection Bar, a Save Bar, the actions of a form or the bar of Change Review while these stick there. Before, they lay over the bar's buttons. A `bottom` of your own on the Toaster counts as before.
+- **useChartCursor** keeps Backspace from the browser when `step` answers it with the mark it came from. A chart that goes up a level with the key no longer lets a browser go back a page with it.
+- Number the side notes and figures of a long text, and whatever else counts with **`useDocumentOrder`**, in their order on a server too, when the text comes from a server component. Some got a number out of turn until the page's scripts had run.
+- Fix a swipe over a long list with **`useDragOrder`**, such as a Sortable List, that took an item instead of scrolling when the phone was slow to answer the finger.
+- Fix **`useFocusInSight`** leaving a focused control covered in Safari, which can scroll to it a few frames after the Tab key.
+- **`useMediaState`**, and with it MediaPlayer, VideoPlayer and AudioPlayer: browsers with WebKit on Linux show the length of a film or a recording, and let people seek in it. They took it for 0:00.
+- Fix a server's work in **`useOrderLookup`**, which grew with the square of the number of things: with 4,000 of them that all ask for their number it took 1.1 seconds, and now takes 0.02.
+- **useRemembered**: a list or an object written straight into `defaultValue` or `serverValue`, such as `defaultValue: []`, is the same `value` in every render for as long as it says the same. It used to be another one each time while nothing was stored, so an effect that depended on `value` and set state never came to rest.
+- The wait of **useResend** is never longer than it was meant to be after a reload, even if the clock was put back in between.
+- Let **Wheel Picker** follow an arrow key that is held down. In Chrome it stood still until the key was let go, and one that goes round came to an end after a few turns.
+- **`withReturnPath`** adds no `next` to a link that leads to that page itself. When your server answered a sign-in with the page somebody wanted, its address ended in `?next=` and the same address once more.
+
+#### Across the library
+
+- A page from a server is taken over as it is where the server and the browser write a date, a time, a number, a price or a list of names differently, such as "Thursday 1 January" and "Thursday, 1 January". Until now React reported an error and drew the page anew. The server's words stay until the value changes. This holds for calendars, date and time fields, Wheel Picker, Relative Time, Invoice, Data Table, Price, Number Text, Meter, Rating, Cart, all charts and whatever else writes such a text. In a chart, a `format` of your own that writes a day has to name its `timeZone`.
+- On React 18, a server's page is taken over as it is also by pieces that set a state while they first render. Live Chart was drawn anew for a reader who wants less motion, and `useNow`, `useToday`, `useHydrated`, `useMediaQuery` and the like gave such a component of yours the browser's answer too early.
+- A jump to a heading, a comment or a step ends right below the bar at the top, and no longer the bar's height further down, with App Shell, Navbar and useEdgeInset. If a box of yours scrolls by itself on such a page and sets `--glowyx-sticky-top` to the height of a bar of its own, set `--glowyx-kept-top: 0px` on it too.
+- Fix the page jumping, in Chrome and Safari, each time somebody goes with the Tab key into a bar that sticks to an edge of the window: Navbar, App Shell's header and footer, Sticky Bar, Bottom Nav, Table of Contents as a bar and Data Table Pagination. The page still moves once when Tab leads into a bar that has hidden itself while scrolling, and in Chrome when a script gives the focus to a field in a bar: call `focus({ preventScroll: true })` there.
+- Fix the page moving with each letter, in Chrome and Safari, while somebody types in a field inside a bar that sticks to an edge of the window: Navbar, Sticky Bar, Banner, App Shell's and App Screen's header and footer, and any bar of yours that calls `useEdgeInset`.
+- Fix fields that went a few pixels under a sticky bar in Firefox and Safari when the Tab key reached them. What a link leads to now stands 12 px clear of the bar, instead of 8.
+- In Safari, bars, notices, floating cards, new posts, questions and suggestions come from beside their place again. They only faded in.
+- The lines of a large headline stand further apart in languages with signs above and below their letters, such as Hindi, Arabic, Thai and Vietnamese, where the signs of one line ran into the next: in Hero Title, Fit Text, Dashboard Title and the display sizes of Heading and Section Title, by `lang`. Hero Title and Dashboard Title now follow `language-styles.css` too. In other languages nothing changes.
+- Backspace on the slider of a chart stays on the page. Safari went back a page with it, from every chart but those that go up a level with the key.
+- Charts no longer make browsers report "ResizeObserver loop completed with undelivered notifications" when they measure their labels while another part of the page is still being set up.
+- In forced colours, people see again what a colour alone said: the progress in a solid Toast, the filled marks of a neutral Slider, and what the pointer is on in Drawer, Comment, Table of Contents and Resizable Textarea.
+- In a narrow field with large text, the first of several chosen things leaves room for the number of the others beside it.
+- A paused `MotionScopeContext` stops every effect that loops: Aurora, Beams, Marquee, Particles, Waves and the others obeyed only their own `paused`.
+- With React 18, load the pictures of Lightbox, Review Card, Gift Options and Image Trail only when they come near, as with React 19. React 18 hands an `<img>` its attributes in the order they are written, and `src` came before `loading`. The same goes for your own pictures: with React 18, write `loading="lazy"` before `src`.
+- Icons whose names begin alike now share a file, so the package has 2,963 files where it had 4,301, with more than five times as many icons. Every import stays as it is, from `glowyx-ui/icons` and from paths such as `glowyx-ui/icons/calendar`, and a build still keeps only the icons it uses.
+
 ## 0.2.2
 
 Only fixes: no new components. Three things are worth a look when you update:
