@@ -342,7 +342,7 @@ export const ObjectDiff = forwardRef<HTMLDivElement, ObjectDiffProps>(function O
         >
           {signs[kind]}
         </span>
-        <span data-slot="object-diff-change" className="min-w-0">
+        <span data-slot="object-diff-change" suppressHydrationWarning className="min-w-0">
           <bdi data-slot="object-diff-path" className="font-medium">
             {name}
           </bdi>
@@ -393,7 +393,7 @@ export const ObjectDiff = forwardRef<HTMLDivElement, ObjectDiffProps>(function O
         data-slot="object-diff-head"
         className="flex flex-wrap items-center justify-between gap-2"
       >
-        <p id={id} data-slot="object-diff-counts" className="font-medium">
+        <p id={id} data-slot="object-diff-counts" suppressHydrationWarning className="font-medium">
           {heading}
         </p>
         <label data-slot="object-diff-only" className="flex min-h-6 items-center gap-2">
@@ -428,6 +428,7 @@ export const ObjectDiff = forwardRef<HTMLDivElement, ObjectDiffProps>(function O
           variant="outline"
           size="sm"
           data-slot="object-diff-more"
+          suppressHydrationWarning
           className="justify-self-start"
           onClick={() => {
             wanted.current = shown.length;

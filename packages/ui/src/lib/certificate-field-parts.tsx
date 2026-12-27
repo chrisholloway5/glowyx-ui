@@ -55,7 +55,11 @@ export function Note({
       className={cn(noteClasses, good === false && "text-destructive forced-colors:text-inherit")}
     >
       <Icon aria-hidden="true" data-slot="certificate-field-sign" />
-      <span data-slot="certificate-field-words" className="wrap-anywhere min-w-0">
+      <span
+        data-slot="certificate-field-words"
+        suppressHydrationWarning
+        className="wrap-anywhere min-w-0"
+      >
         {children}
       </span>
     </p>

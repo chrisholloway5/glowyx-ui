@@ -216,6 +216,7 @@ export const CertificateField = forwardRef<HTMLDivElement, CertificateFieldProps
     const reader = useReader();
     /** The reader's clock, read once the page is there. */
     const [clock, setClock] = useState<number>();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the server has no clock of the reader's
     useEffect(() => setClock(Date.now()), []);
     const { announce, region } = useAnnounce({ delay: 100 });
     const [own, setOwn] = useState<CertificateFieldValue>(defaultValue ?? {});
@@ -366,6 +367,7 @@ export const CertificateField = forwardRef<HTMLDivElement, CertificateFieldProps
               <DescriptionValue>
                 <bdi
                   data-slot="certificate-field-fact"
+                  suppressHydrationWarning
                   className={cn("whitespace-pre-line break-all", copy && "font-mono")}
                   dir={copy ? "ltr" : undefined}
                 >
