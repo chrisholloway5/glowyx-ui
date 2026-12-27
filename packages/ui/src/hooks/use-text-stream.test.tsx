@@ -130,6 +130,26 @@ describe("readTextStream", () => {
     await expect(answer).rejects.toThrow("Enough");
     expect(ended.cancel).toHaveBeenCalledTimes(1);
   });
+
+  it("gives nothing more of a piece in whose middle the signal came", async () => {
+    const controller = new AbortController();
+    const pieces: string[] = [];
+    const answer = (async () => {
+      const options = { format: "lines", signal: controller.signal } as const;
+      for await (const piece of readTextStream(streamOf(["1\n2\n3\n"]), options)) {
+        pieces.push(piece);
+        controller.abort(new Error("Enough"));
+      }
+    })();
+    await expect(answer).rejects.toThrow("Enough");
+    expect(pieces).toEqual(["1"]);
+  });
+
+  it("takes the sign off that begins each record of a JSON sequence", async () => {
+    const text = '\u001e{"a":1}\n\u001e{"a":2}\n';
+    const select = (data: string) => String(JSON.parse(data).a);
+    expect(await read(answerOf(text, "application/json-seq"), { select })).toEqual(["1", "2"]);
+  });
 });
 
 describe("useTextStream", () => {
@@ -266,6 +286,28 @@ describe("useTextStream", () => {
       error: new Error("Overloaded"),
     });
     expect(cancel).toHaveBeenCalled();
+  });
+
+  it("stays stopped when select stops it in the middle of a piece", async () => {
+    const { result } = renderHook(() =>
+      useTextStream({
+        format: "lines",
+        select(data) {
+          if (data !== "[DONE]") return data;
+          result.current.stop();
+          return null;
+        },
+      }),
+    );
+    const { body, write } = openStream();
+    act(() => void result.current.start(() => body));
+    write.enqueue("a\n");
+    await settle();
+    paint();
+    write.enqueue("[DONE]\nb\nc\n");
+    await settle();
+    paint();
+    expect(result.current).toMatchObject({ text: "a", status: "idle" });
   });
 
   it("ends when the component goes, and works in StrictMode", async () => {

@@ -133,7 +133,8 @@ export async function* readTextStream(
 
   /** What a whole line adds to the text. */
   const take = (line: string) => {
-    if (packed === "lines") return line.trim() ? select(line, type) : "";
+    // Each record of application/json-seq begins with a sign of its own.
+    if (packed === "lines") return line.trim() ? select(line.replace("\u001e", ""), type) : "";
     if (line) {
       const [, field, value = ""] = /^([^:]*):? ?([\s\S]*)$/.exec(line) ?? [];
       if (field === "data") data.push(value);
@@ -165,6 +166,8 @@ export async function* readTextStream(
       if (isDone && (packed === "lines" || rest.endsWith("\r")))
         whole.push(rest.replace(/\r$/, ""));
       for (const line of whole) {
+        // One piece may hold many lines, and the signal come between two of them.
+        signal?.throwIfAborted();
         const text = take(line);
         if (text) yield text;
       }
@@ -224,6 +227,8 @@ function createStream(publish: (answers: Answers) => void) {
         const run = async () => {
           const { signal } = controller;
           for await (const piece of read(await source(signal), signal)) {
+            // Stopped by the app's own select, which had this piece in its hands.
+            if (isOver) return;
             text += piece;
             // Once a frame, however many pieces come. A hidden tab has no frames, and shows it at the end.
             frame ||= requestAnimationFrame(show);
