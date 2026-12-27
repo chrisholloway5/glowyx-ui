@@ -55,8 +55,10 @@ for (const item of templates) {
       inside(page)
         .locator("html")
         .evaluate((html) => html.clientWidth);
-    // Magazine's front page has its h1 in the masthead, above main.
-    await expect(inside(page).locator("h1")).toBeVisible();
+    // Magazine's front page has its h1 in the masthead, above main. Online Shop's till has a second
+    // one in its code, for those without JavaScript: what counts is the one that is seen.
+    const heading = inside(page).locator("h1").filter({ visible: true });
+    await expect(heading).toHaveCount(1);
     await expect.poll(width).toBe(1280);
     for (const [name, wide] of [
       ["Tablet", 768],
@@ -76,7 +78,7 @@ for (const item of templates) {
       await expect
         .poll(async () => new URL((await shown?.contentFrame())?.url() ?? "about:blank").pathname)
         .toBe(live);
-      await expect(inside(page).locator("h1")).toBeVisible();
+      await expect(heading).toHaveCount(1);
       // What opens in full is what one looks at.
       const open = page.getByRole("link", { name: "Open the site" });
       await expect(open).toHaveAttribute(
