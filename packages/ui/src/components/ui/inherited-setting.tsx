@@ -20,6 +20,7 @@ import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-eff
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { runsScript } from "../../lib/script-address.js";
 import { tabbableIn } from "../../lib/tabbable.js";
 import { Badge } from "./badge.js";
 import { Button } from "./button.js";
@@ -234,15 +235,16 @@ function Setting<T>(
   };
 
   const aboveWritten = <bdi data-slot="inherited-setting-value">{format(above.value)}</bdi>;
-  const from = above.href ? (
-    <a
-      data-slot="inherited-setting-link"
-      href={above.href}
-      className="rounded-sm underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
-    >
-      <bdi>{above.from}</bdi>
-    </a>
-  ) : null;
+  const from =
+    above.href && !runsScript(above.href) ? (
+      <a
+        data-slot="inherited-setting-link"
+        href={above.href}
+        className="rounded-sm underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
+      >
+        <bdi>{above.from}</bdi>
+      </a>
+    ) : null;
 
   return usePart(
     "div",

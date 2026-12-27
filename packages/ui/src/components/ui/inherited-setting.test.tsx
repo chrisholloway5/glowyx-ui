@@ -203,6 +203,14 @@ describe("InheritedSetting", () => {
     expect(where({ value: 1, from: "A", href: "/a" })).toEqual([true, true, false]);
   });
 
+  it("draws no link to an address that runs a script, and still says where it comes from", () => {
+    const { container } = render(
+      setting({ above: { value: 30, from: "Region", href: " java\tscript:alert(1)" } }),
+    );
+    expect(container.querySelector("a, [data-slot=inherited-setting-where]")).toBeNull();
+    expect(container).toHaveTextContent("Same as Region: 30 days");
+  });
+
   it("has no button when locked, and posts nothing of its own", () => {
     const { container } = render(
       setting({
