@@ -7,11 +7,12 @@ const everywhere = { tag: "@engines" };
 const textIn = (page: Page) => page.getByRole("textbox", { name: "Article" });
 const value = (page: Page) => page.locator("output");
 type Data = Record<string, string>;
+type Sent = "paste" | "drop" | "beforeinput";
 /**
  * An event that brings something along: a paste, a drop, or what a browser sends before it puts something in,
  * as with a word of its spell checker. Not every browser takes that from a script, so it is laid into the event.
  */
-const send = (page: Page, type: string, data: Data, how: Data = {}, picture?: string) =>
+const send = (page: Page, type: Sent, data: Data, how: Data = {}, picture?: string) =>
   textIn(page).evaluate(
     (element, { type, data, how, picture }) => {
       const brought = new DataTransfer();
@@ -19,14 +20,9 @@ const send = (page: Page, type: string, data: Data, how: Data = {}, picture?: st
       if (picture) brought.items.add(new File(["x"], picture, { type: "image/gif" }));
       const { left, top } = element.getBoundingClientRect();
       const at = { clientX: left + 20, clientY: top + 20, bubbles: true, cancelable: true };
-      const [name, Kind] = (
-        {
-          paste: ["clipboardData", ClipboardEvent],
-          drop: ["dataTransfer", DragEvent],
-          beforeinput: ["dataTransfer", InputEvent],
-        } as const
-      )[type as "paste"] as [string, typeof Event];
+      const Kind = { paste: ClipboardEvent, drop: DragEvent, beforeinput: InputEvent }[type];
       const event = new Kind(type, { ...at, ...how });
+      const name = type === "paste" ? "clipboardData" : "dataTransfer";
       Object.defineProperty(event, name, { value: brought });
       element.dispatchEvent(event);
     },
