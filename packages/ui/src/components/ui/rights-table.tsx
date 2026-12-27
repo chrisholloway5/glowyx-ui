@@ -10,30 +10,31 @@ import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { observeSize } from "../../lib/observe-size.js";
-import {
-  effectiveRight,
-  type Right,
-  type RightState,
-  type RightsGroup,
-  type RightsRole,
-  type RightsValue,
+import type {
+  Right,
+  RightState,
+  RightsGroup,
+  RightsRole,
+  RightsValue,
 } from "../../lib/right-source.js";
 import {
+  backTo,
   type CellData,
+  canAsk,
   cellClasses,
   cellsOf,
   changesOf,
   choicesOf,
-  chooseRight,
   chosenIn,
   rightsTableLabels as defaultLabels,
   fromOf,
+  mapsOf,
   namesOf,
   nextState,
   onePress,
+  picked,
   type RightsTableChange,
   type RightsTableLabels,
-  said,
   shownRights,
 } from "../../lib/rights-table-rules.js";
 import { Button } from "./button.js";
@@ -262,8 +263,7 @@ export const RightsTable = forwardRef<HTMLDivElement, RightsTableProps>(function
     ),
   );
 
-  const byId = new Map(roles.map((role) => [role.id, role]));
-  const all = new Map(groups.flatMap((group) => group.rights).map((right) => [right.id, right]));
+  const [byId, all] = mapsOf(roles, groups);
   const changes = changesOf(roles, all, value, saved);
   const count = changes.count;
 
@@ -279,10 +279,10 @@ export const RightsTable = forwardRef<HTMLDivElement, RightsTableProps>(function
   });
 
   const choose = (role: RightsRole, right: Right, state: RightState) => {
-    const { next, also } = chooseRight(byId, all, value, role, right, state);
+    const [next, change, text] = picked(words, byId, all, value, role, right, state);
     setValue(next);
-    onValueChange?.(next, { role: role.id, right: right.id, state, also });
-    announce(said(words, all, role, right, effectiveRight(byId, role.id, right.id, next), also));
+    onValueChange?.(next, change);
+    announce(text);
   };
 
   const off = readOnly || disabled;
@@ -296,9 +296,8 @@ export const RightsTable = forwardRef<HTMLDivElement, RightsTableProps>(function
     anchor.current = button;
     setMenu({ role, right, open: true });
   });
-  const standOn = useStableCallback((right: string) => {
-    if (filtering) setStand(right);
-  });
+  // The menu goes when somebody else has taken away what it is about.
+  if (menu?.open && !canAsk(menu, columns, sections, off)) setMenu({ ...menu, open: false });
 
   let row = 0;
   return usePart(
@@ -446,7 +445,7 @@ export const RightsTable = forwardRef<HTMLDivElement, RightsTableProps>(function
                         cellProps={grid.cellProps}
                         onPress={press}
                         onAsk={ask}
-                        onStand={standOn}
+                        onStand={setStand}
                       />
                     );
                   })}
@@ -464,7 +463,11 @@ export const RightsTable = forwardRef<HTMLDivElement, RightsTableProps>(function
             onOpenChange={(open) => menu && setMenu({ ...menu, open })}
           >
             {menu && (
-              <MenuContent anchor={anchor} finalFocus={anchor} align="start">
+              <MenuContent
+                anchor={anchor}
+                finalFocus={() => backTo(anchor.current, root.current)}
+                align="start"
+              >
                 <MenuRadioGroup
                   aria-label={`${menu.role.label}, ${menu.right.label}`}
                   value={chosenIn(value, menu.role, menu.right.id)}

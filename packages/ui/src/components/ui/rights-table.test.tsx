@@ -144,4 +144,182 @@ describe("RightsTable", () => {
     expect(container.firstElementChild).toHaveClass("opacity-90");
     await expectNoA11yViolations(document.body);
   });
+
+  it.each([
+    [
+      "the right goes",
+      { groups: [{ id: "plans", label: "Plans", rights: [{ id: "see", label: "See plans" }] }] },
+    ],
+    ["the role goes", { roles: roles.filter((role) => role.id !== "editor") }],
+    ["the role becomes fixed", { roles: roles.map((role) => ({ ...role, fixed: "Set" })) }],
+    ["it is to be read only", { readOnly: true }],
+  ] as const)("closes the menu when %s, and keeps the focus", async (_, next) => {
+    const { rerender, container } = render(table());
+    fireEvent.contextMenu(cell(/^Editor, Delete plans/));
+    expect(await screen.findByRole("menu")).toBeInTheDocument();
+    rerender(table(next));
+    await vi.waitFor(() => expect(screen.queryByRole("menu")).not.toBeInTheDocument());
+    await vi.waitFor(() =>
+      expect(container).toContainElement(document.activeElement as HTMLElement),
+    );
+  });
+
+  const more = {
+    roles: [
+      { id: "member", label: "Member", detail: "3 people" },
+      { id: "editor", label: "Editor", above: "member" },
+      { id: "owner", label: "Owner", fixed: "The owner has everything" },
+    ],
+    groups: [
+      {
+        id: "plans",
+        label: "Plans",
+        rights: [
+          { id: "see", label: "See plans", hint: "Read only" },
+          { id: "delete", label: "Delete plans", needs: ["see"] },
+        ],
+      },
+    ],
+  };
+  const part = (within: Element, slot: string) =>
+    within.querySelector(`[data-slot=rights-table-${slot}]`);
+
+  it("shows hints, details and needs only where there are any", () => {
+    const { container } = render(table(more));
+    expect(container.querySelectorAll("[data-slot=rights-table-hint]")).toHaveLength(2);
+    expect(screen.getByRole("rowheader", { name: /^See plans/ })).toHaveTextContent("Read only");
+    expect(screen.getByRole("columnheader", { name: /^Member/ })).toHaveTextContent("3 people");
+    expect(container.querySelectorAll("[data-slot=rights-table-needs]")).toHaveLength(1);
+    expect(container.querySelectorAll("[data-slot=rights-table-fixed]")).toHaveLength(1);
+    expect(container.querySelector("[data-slot=rights-table-empty]")).toBeNull();
+    for (const icon of container.querySelectorAll("svg")) {
+      expect(icon).toHaveAttribute("aria-hidden", "true");
+    }
+  });
+
+  it("says in each cell what it is, with words only where there is room", () => {
+    const { rerender } = render(table(more));
+    const inherited = () => cell(/^Editor, See plans/);
+    const own = () => cell(/^Member, See plans/);
+    expect(part(inherited(), "from")).toHaveTextContent("from Member");
+    expect(part(own(), "from")).toBeNull();
+    expect(part(own(), "state")).toHaveTextContent("Allowed");
+    expect(own()).not.toHaveAttribute("data-inherited");
+    expect(own()).not.toHaveAttribute("data-changed");
+    expect(part(own(), "mark")).toBeNull();
+    expect(own()).not.toHaveAttribute("aria-disabled");
+    expect(own()).not.toHaveAttribute("aria-describedby");
+    expect(cell(/^Owner, See plans/)).toHaveAttribute("aria-disabled", "true");
+    rerender(table({ ...more, size: "sm" }));
+    expect(part(inherited(), "from")).toBeNull();
+    expect(part(own(), "state")).toHaveTextContent("");
+    rerender(table({ ...more, readOnly: true }));
+    expect(own()).toHaveAttribute("aria-disabled", "true");
+  });
+
+  it("marks a change, draws new words and says what a press did", async () => {
+    const { rerender } = render(table({ saved: {} }));
+    const member = cell(/^Member, See plans/);
+    expect(member).toHaveAttribute("data-changed", "");
+    expect(part(member, "mark")).not.toBeNull();
+    rerender(table({ labels: { allow: "Yes" } }));
+    expect(part(cell(/^Member, See plans/), "state")).toHaveTextContent("Yes");
+    await userEvent.click(cell(/^Member, Delete plans/));
+    await act(() => new Promise((done) => setTimeout(done, 700)));
+    expect(document.querySelector("[data-slot=announcer]")).toHaveTextContent(
+      "Member, Delete plans: allowed",
+    );
+    expect(fireEvent.contextMenu(cell(/^Member, See plans/))).toBe(false);
+  });
+
+  it("opens no menu for a fixed role, and does nothing for a held key", () => {
+    render(table());
+    fireEvent.contextMenu(cell(/^Owner, See plans/));
+    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    const member = cell(/^Member, See plans/);
+    expect(fireEvent.keyDown(member, { key: "Enter", repeat: true })).toBe(false);
+  });
+
+  it("closes the menu with Escape, goes back to its cell, and opens another", async () => {
+    render(table());
+    const member = cell(/^Member, See plans/);
+    act(() => member.focus());
+    fireEvent.contextMenu(member);
+    await screen.findByRole("menu");
+    await userEvent.keyboard("{Escape}");
+    await vi.waitFor(() => expect(screen.queryByRole("menu")).not.toBeInTheDocument());
+    await vi.waitFor(() => expect(member).toHaveFocus());
+  });
+
+  it("searches, and says when nothing is left", async () => {
+    const { container, rerender } = render(table({ saved: value }));
+    const empty = () => container.querySelector("[data-slot=rights-table-empty]");
+    await userEvent.type(screen.getByRole("searchbox", { name: "Search rights" }), "delete");
+    expect(screen.queryByRole("rowheader", { name: /^See plans/ })).toBeNull();
+    await userEvent.type(screen.getByRole("searchbox"), "zz");
+    const none = empty()?.textContent;
+    await userEvent.clear(screen.getByRole("searchbox"));
+    const only = screen.getByRole("button", { name: "Show only what changed" });
+    expect(only).toHaveAttribute("aria-pressed", "false");
+    expect(only.querySelector("svg")).toBeNull();
+    await userEvent.click(only);
+    expect(only).toHaveAttribute("aria-pressed", "true");
+    expect(only.querySelector("svg")).not.toBeNull();
+    const nothing = empty()?.textContent;
+    expect(nothing).not.toBe(none);
+    await userEvent.type(screen.getByRole("searchbox"), "zz");
+    expect(empty()?.textContent).toBe(nothing);
+    // Without anything stored there is nothing to filter by.
+    await userEvent.clear(screen.getByRole("searchbox"));
+    rerender(table());
+    expect(screen.getByRole("rowheader", { name: /^See plans/ })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Show only what changed" })).toBeNull();
+    rerender(table({ search: false }));
+    expect(screen.queryByRole("searchbox")).toBeNull();
+  });
+
+  it("forgets the row somebody stood on when the filter is put on anew", async () => {
+    render(table({ saved: value }));
+    const only = () => screen.getByRole("button", { name: "Show only what changed" });
+    await userEvent.click(cell(/^Editor, Delete plans/));
+    await userEvent.click(only());
+    act(() => cell(/^Editor, Delete plans/).focus());
+    await userEvent.click(cell(/^Editor, Delete plans/));
+    await userEvent.click(cell(/^Editor, Delete plans/));
+    await userEvent.click(only());
+    await userEvent.click(only());
+    expect(screen.queryByRole("rowheader")).toBeNull();
+  });
+
+  it("keeps all roles on a wide box and one without a chooser when there is one", () => {
+    const { container, rerender } = render(table());
+    const root = container.firstElementChild as Element;
+    const columns = () => screen.getAllByRole("columnheader").length;
+    act(() => triggerResize(root, 0));
+    expect(columns()).toBe(4);
+    act(() => triggerResize(root, 800));
+    expect(columns()).toBe(4);
+    act(() => triggerResize(root, 320));
+    expect(columns()).toBe(2);
+    rerender(table({ roles: roles.slice(0, 1) }));
+    expect(screen.queryByRole("combobox")).toBeNull();
+    rerender(table({ roles: [] }));
+    expect(columns()).toBe(1);
+  });
+
+  it("keeps the app's own handlers and label", () => {
+    const onFocus = vi.fn();
+    const onKeyDown = vi.fn();
+    const onKeyDownCapture = vi.fn();
+    const { container } = render(
+      table({ onFocus, onKeyDown, onKeyDownCapture, "aria-label": "Ours" }),
+    );
+    const part = container.querySelector("[data-slot=rights-table]") as HTMLElement;
+    expect(part).toHaveAttribute("aria-label", "Ours");
+    fireEvent.focus(part);
+    fireEvent.keyDown(part, { key: "a" });
+    expect(onFocus).toHaveBeenCalled();
+    expect(onKeyDown).toHaveBeenCalled();
+    expect(onKeyDownCapture).toHaveBeenCalled();
+  });
 });

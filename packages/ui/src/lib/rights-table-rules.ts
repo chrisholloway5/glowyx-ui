@@ -213,3 +213,46 @@ export const cellClasses = (inherited: boolean, changed: boolean, still: boolean
 export const onePress = (event: { repeat: boolean; preventDefault: () => void }) => {
   if (event.repeat) event.preventDefault();
 };
+
+/** Whether the menu of a cell still has something to choose for. */
+export function canAsk(
+  menu: { role: RightsRole; right: Right },
+  roles: readonly RightsRole[],
+  groups: readonly RightsGroup[],
+  off: boolean,
+): boolean {
+  const role = roles.find((each) => each.id === menu.role.id);
+  return (
+    !off &&
+    !!role &&
+    role.fixed === undefined &&
+    groups.some((group) => group.rights.some((right) => right.id === menu.right.id))
+  );
+}
+
+/** What a choice gives: the new value, what to tell the app, and what to say. */
+export function picked(
+  words: RightsTableLabels,
+  roles: ReadonlyMap<string, RightsRole>,
+  rights: ReadonlyMap<string, Right>,
+  value: RightsValue,
+  role: RightsRole,
+  right: Right,
+  state: RightState,
+): [RightsValue, RightsTableChange, string] {
+  const { next, also } = chooseRight(roles, rights, value, role, right, state);
+  const got = effectiveRight(roles, role.id, right.id, next);
+  const change = { role: role.id, right: right.id, state, also };
+  return [next, change, said(words, rights, role, right, got, also)];
+}
+
+/** The roles and the rights by their ids. */
+export const mapsOf = (roles: readonly RightsRole[], groups: readonly RightsGroup[]) =>
+  [
+    new Map(roles.map((role) => [role.id, role])),
+    new Map(groups.flatMap((group) => group.rights).map((right) => [right.id, right])),
+  ] as const;
+
+/** The cell that opened the menu, else the one that Tab reaches. */
+export const backTo = (cell: HTMLElement | null, root: HTMLElement | null) =>
+  cell?.isConnected ? cell : root?.querySelector<HTMLElement>("[data-active] button");
