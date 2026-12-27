@@ -57,6 +57,7 @@ export default function FrontPage() {
         <>
           <NewsletterPreview
             className="in-sky"
+            separate
             latest={{
               number: latest.number,
               subject: latest.subject,
