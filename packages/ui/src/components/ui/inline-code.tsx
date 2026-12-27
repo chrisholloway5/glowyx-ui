@@ -21,8 +21,11 @@ export type CodeProps = CodeOwnProps & PartProps<"code">;
 /** A word up to this long goes to the next line whole: `-g` and `--save-dev` mustn't break at their dashes. */
 const SHORT = 12;
 
-/** After slashes, and after a dot, underscore or dash between two longer parts. A file's ending stays with its name. */
-const breaks = /(?<=[^/\\][/\\]+)(?=[^/\\])|(?<=[^/\\._-][._-]+)(?=[^/\\._-]{2})(?![a-z]{2,4}$)/;
+/**
+ * After slashes, and after a dot, underscore or dash between two longer parts. A file's ending stays with its name.
+ * What follows is asked first: a look back from each sign of a long row of them takes seconds.
+ */
+const breaks = /(?=[^/\\])(?<=[^/\\][/\\]+)|(?=[^/\\._-]{2})(?![a-z]{2,4}$)(?<=[^/\\._-][._-]+)/;
 
 /** The text with the places where it may break. They are elements, so nobody copies them. */
 function withBreaks(text: string): ReactNode {

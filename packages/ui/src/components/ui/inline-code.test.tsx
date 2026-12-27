@@ -56,6 +56,15 @@ describe("where it breaks", () => {
   });
 });
 
+it.each(["/", "\\", "-", "."])("reads a long row of %s at once", (sign) => {
+  const text = `a${sign.repeat(100_000)}bc`;
+  const began = performance.now();
+  render(<Code>{text}</Code>);
+  expect(performance.now() - began).toBeLessThan(1000);
+  expect(code().textContent).toBe(text);
+  expect(code().querySelectorAll("wbr")).toHaveLength(sign === "/" || sign === "\\" ? 1 : 0);
+});
+
 it("can be a variable or a program's answer, with no words and with the caller's classes", () => {
   const ref = createRef<HTMLElement>();
   const { rerender } = render(
