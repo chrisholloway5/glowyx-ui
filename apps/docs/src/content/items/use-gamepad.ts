@@ -12,7 +12,8 @@ const options: PropDocs<UseGamepadOptions> = {
   },
   onPress: {
     type: "(button: number, pad: GamepadState) => void",
-    description: "Called once for each button that goes down.",
+    description:
+      "Called once for each button that goes down, not for one that is held since before the component came.",
   },
   onRelease: {
     type: "(button: number, pad: GamepadState) => void",
@@ -71,6 +72,11 @@ export default {
       text: "Browsers keep a controller to themselves until one of its buttons was pressed on the page. So ask for that press in words. `onPress` is called for it, too.",
     },
     {
+      id: "held",
+      title: "A button that opens something",
+      text: "If a press opens a menu that uses the hook as well, the menu doesn't take the button that is still down for a press of its own. It counts there once it has been let go.",
+    },
+    {
       id: "frames",
       title: "Why it looks in each frame",
       text: "Browsers send an event when a controller comes or goes, but none for a button. The hook looks in each frame while a controller is there and the page is shown, and draws only when something has changed.",
@@ -78,7 +84,12 @@ export default {
     {
       id: "buttons",
       title: "The numbers of the buttons",
-      text: "On most controllers 0 is the lower button on the right (A or the cross), 1 the one to its right, 6 and 7 are the triggers, 9 is Start, and 12 to 15 are up, down, left and right.",
+      text: "On most controllers 0 is the lower button on the right (A or the cross), 1 the one to its right, 6 and 7 are the triggers, 9 is Start, and 12 to 15 are up, down, left and right. For a controller that the browser doesn't know the numbers are others, so let people choose their buttons in a game.",
+    },
+    {
+      id: "allowed",
+      title: "Where browsers keep quiet",
+      text: 'Some browsers tell of controllers only on a page with HTTPS, and in an iframe only with `allow="gamepad"`. `pads` stays empty then.',
     },
     {
       id: "hidden",

@@ -13,9 +13,11 @@ export default function UseGamepadMenu() {
     onPress(button) {
       const buttons = Array.from(list.current?.querySelectorAll("button") ?? []);
       const at = buttons.indexOf(document.activeElement as HTMLButtonElement);
-      // Up and down move the real focus, and the lower button presses what has it.
-      if (button === 12) buttons.at(Math.max(0, at - 1))?.focus();
-      if (button === 13) buttons.at(Math.min(buttons.length - 1, at + 1))?.focus();
+      // Up and down move the real focus, and the lower button presses what has it. After a click
+      // with the mouse the browser wouldn't show where it is.
+      const visibly = { focusVisible: true } as FocusOptions;
+      if (button === 12) buttons.at(Math.max(0, at - 1))?.focus(visibly);
+      if (button === 13) buttons.at(Math.min(buttons.length - 1, at + 1))?.focus(visibly);
       if (button === 0) buttons[at]?.click();
     },
   });
