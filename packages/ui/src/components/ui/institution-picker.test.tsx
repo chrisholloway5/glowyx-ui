@@ -71,7 +71,7 @@ describe("InstitutionPicker", () => {
     expect(pressed).toHaveBeenCalledTimes(1);
     expect((pressed.mock.contexts[0] as HTMLAnchorElement).pathname).toBe("/sign-in/n");
     expect(screen.getByText("Going to Northfield College")).toBeInTheDocument();
-    expect(input()).toHaveValue("");
+    await waitFor(() => expect(input()).toHaveValue(""));
     act(() => void window.dispatchEvent(new Event("pageshow")));
     expect(screen.queryByText("Going to Northfield College")).toBeNull();
   });
