@@ -142,7 +142,7 @@ export const EventStrip = forwardRef<HTMLElement, EventStripProps>(function Even
   };
   const time = (at: number) => (alignOn ? after(at) : clock.format(at));
 
-  const marks: Mark[] = places.rows.flatMap((row, i) =>
+  const marks = places.rows.flatMap<Mark>((row, i) =>
     row.stretches.length === 0
       ? [{ row: i, at: null, count: 0 }]
       : row.stretches.map(({ at, count }) => ({ row: i, at, count })),
@@ -190,7 +190,7 @@ export const EventStrip = forwardRef<HTMLElement, EventStripProps>(function Even
       return marks[next]?.row === mark.row ? next : now;
     }
     if (key === "Home") return marks.findIndex((m) => m.row === mark.row);
-    if (key === "End") return marks.findLastIndex((m) => m.row === mark.row);
+    if (key === "End") return marks.map((m) => m.row).lastIndexOf(mark.row);
     return null;
   };
 
