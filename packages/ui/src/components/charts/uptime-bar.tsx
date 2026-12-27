@@ -11,7 +11,7 @@ import { useHeatmapPlace } from "../../hooks/use-heatmap-place.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import type { PartProps } from "../../hooks/use-part.js";
-import { round } from "../../lib/chart-utils.js";
+import { formatDuration } from "../../lib/duration-format.js";
 import { ChartFigure, ChartFigurePlot, type ChartFigureProps } from "./chart-figure.js";
 import { ChartTooltip } from "./chart-tooltip.js";
 import { MarkAction } from "./mark-action.js";
@@ -36,8 +36,9 @@ export interface UptimeBarLabels {
   hint: string;
   select: (name: string) => string;
   deselect: (name: string) => string;
-  start: (count: number) => string;
-  summary: (total: number, parts: string) => string;
+  /** The number, and as it is written in the reader's language. */
+  start: (count: number, written: string) => string;
+  summary: (count: number, written: string, parts: string) => string;
 }
 
 export interface UptimeBarOwnProps extends Omit<ChartFigureProps, "animate"> {
@@ -84,8 +85,8 @@ const words: UptimeBarLabels = {
   hint: "Point at a bar to select it",
   select: (name) => `Select ${name}`,
   deselect: (name) => `Deselect ${name}`,
-  start: (count) => `${count} days ago`,
-  summary: (total, parts) => `${total} in all: ${parts}.`,
+  start: (count, written) => (count === 1 ? "1 day ago" : `${written} days ago`),
+  summary: (_, written, parts) => `${written} in all: ${parts}.`,
 };
 
 const fill =
@@ -112,17 +113,6 @@ const shapes: Record<Exclude<UptimeStatus, "none">, readonly string[]> = {
   down: ["top-0 h-[38%]", "bottom-0 h-[38%]"],
   maintenance: ["top-0 h-[18%]", "top-[27%] h-[18%]", "top-[55%] h-[18%]", "bottom-0 h-[18%]"],
 };
-
-/** Hours and minutes in words, for a number of minutes. */
-function duration(minutes: number, locale: Intl.LocalesArgument) {
-  const unit = (n: number, unit: "hour" | "minute") =>
-    new Intl.NumberFormat(locale, { style: "unit", unit, unitDisplay: "long" }).format(n);
-  const hours = Math.floor(minutes / 60);
-  const rest = Math.round((minutes % 60) * 10) / 10;
-  return [hours ? unit(hours, "hour") : "", rest || !hours ? unit(rest, "minute") : ""]
-    .filter(Boolean)
-    .join(" ");
-}
 
 /** A thin strip of days or checks that shows when a service was up, slow or down. */
 export const UptimeBar = forwardRef<HTMLElement, UptimeBarProps>(function UptimeBar(
@@ -155,7 +145,11 @@ export const UptimeBar = forwardRef<HTMLElement, UptimeBarProps>(function Uptime
   );
   const labels = { ...words, ...givenLabels };
   const states = { ...statuses, none: noValueLabel, ...statusLabels };
-  const bars = items.slice(-visible.lg);
+  const count = new Intl.NumberFormat(locale);
+  // A state that a server has and this chart hasn't is one that nothing is known of.
+  const bars = items
+    .slice(-visible.lg)
+    .map((item) => (item.status in statuses ? item : { ...item, status: "none" as const }));
 
   const plotRef = useRef<HTMLDivElement>(null);
   const width = useElementSize(plotRef)?.width;
@@ -166,21 +160,21 @@ export const UptimeBar = forwardRef<HTMLElement, UptimeBarProps>(function Uptime
     setRem(Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16);
   }, [width]);
   // The same widths as the classes that hide the bars: 28rem and 42rem.
-  const count = !width
+  const most = !width
     ? visible.lg
     : width < 28 * rem
       ? visible.sm
       : width < 42 * rem
         ? visible.md
         : visible.lg;
-  const reach = bars.slice(-count);
+  const reach = bars.slice(-most);
 
   const amount = (n: number | null | undefined) =>
     typeof n !== "number" || !Number.isFinite(n)
       ? undefined
       : format
         ? new Intl.NumberFormat(locale, format).format(n)
-        : duration(n, locale);
+        : formatDuration(n, { unit: "minute", locale });
   const textOf = (item: UptimeBarItem) =>
     `${item.label}: ${[states[item.status], amount(item.value), item.note].filter(Boolean).join(", ")}`;
 
@@ -213,14 +207,18 @@ export const UptimeBar = forwardRef<HTMLElement, UptimeBarProps>(function Uptime
 
   const found = (Object.keys(statuses) as UptimeStatus[]).flatMap((status) => {
     const n = bars.filter((item) => item.status === status).length;
-    return n ? [`${n} ${states[status]}`] : [];
+    return n ? [`${count.format(n)} ${states[status]}`] : [];
   });
   const starts = startLabels ?? {
-    sm: labels.start(Math.min(visible.sm, bars.length)),
-    md: labels.start(Math.min(visible.md, bars.length)),
-    lg: labels.start(bars.length),
+    sm: startOf(visible.sm),
+    md: startOf(visible.md),
+    lg: startOf(visible.lg),
   };
   const place = useHeatmapPlace(plotRef, `${slot}-active`, cursor.active);
+  const startOf = (most: number) => {
+    const n = Math.min(most, bars.length);
+    return labels.start(n, count.format(n));
+  };
 
   return (
     <ChartFigure
@@ -238,6 +236,7 @@ export const UptimeBar = forwardRef<HTMLElement, UptimeBarProps>(function Uptime
         head: [indexLabel ?? labels.time, labels.status, labels.value, labels.note],
         rows: bars.map((item) => ({
           header: item.label,
+        count.format(bars.length),
           cells: [states[item.status], amount(item.value) ?? "", item.note ?? ""],
         })),
       }}
@@ -303,6 +302,7 @@ export const UptimeBar = forwardRef<HTMLElement, UptimeBarProps>(function Uptime
       </div>
       <div
         data-slot={`${slot}-ends`}
+              note={active.note}
         className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-3 text-muted-foreground"
       >
         <span

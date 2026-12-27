@@ -232,6 +232,66 @@ describe("UptimeBar", () => {
     expect(slider()).toHaveAttribute("aria-valuetext", expect.stringContaining("14 December"));
   });
 
+  const tooltip = () => document.querySelector("[data-slot=chart-tooltip]");
+  const on = (id: string) => {
+    fireEvent.focus(slider());
+    fireEvent.change(slider(), { target: { value: String(some.findIndex((s) => s.id === id)) } });
+  };
+
+  it("shows the note to the eye too", () => {
+    render(bar());
+    on("c");
+    expect(tooltip()).toHaveTextContent("slow uploads");
+  });
+
+  it("writes a length of time that a clock has, down to the seconds", () => {
+    const one = (value: number) => [{ id: "a", label: "Day", status: "down" as const, value }];
+    const { rerender } = render(bar({ items: one(119.97) }));
+    expect(slider()).toHaveAttribute("aria-valuetext", "Day: Down, 1 hour 59 minutes 58 seconds");
+    rerender(bar({ items: one(0.05) }));
+    expect(slider()).toHaveAttribute("aria-valuetext", "Day: Down, 3 seconds");
+  });
+
+  it("says one day for one bar", () => {
+    render(bar({ items: days(1) }));
+    expect(all("start-lg")[0]).toHaveTextContent(/^1 day ago$/);
+  });
+
+  it("counts in the reader's own digits", () => {
+    render(bar({ locale: "ar-EG" }));
+    expect(screen.getByRole("figure")).toHaveAccessibleDescription(/^٣ in all: ١ Up/);
+    expect(all("start-lg")[0]).toHaveTextContent("٣ days ago");
+  });
+
+  it("draws a state it doesn't know as one without data", () => {
+    const items = [{ id: "a", label: "Monday", status: "paused" }] as unknown as UptimeBarItem[];
+    render(bar({ items }));
+    expect(slider()).toHaveAttribute("aria-valuetext", "Monday: No data");
+    expect(all("part")[0]?.className).toContain("border");
+    expect(screen.getByRole("figure")).toHaveAccessibleDescription("1 in all: 1 No data.");
+  });
+
+  it("begins on the picked bar", () => {
+    render(bar({ value: "b", onValueChange: () => {} }));
+    fireEvent.focus(slider());
+    expect(slider()).toHaveAttribute("aria-valuetext", "13 December: Down, 5 minutes");
+  });
+
+  it("goes the way of the page as it is now, also when that has turned round", () => {
+    render(<div dir="ltr">{bar()}</div>);
+    const page = document.querySelector<HTMLElement>("[dir=ltr]");
+    if (page) page.dir = "rtl";
+    fireEvent.focus(slider());
+    fireEvent.keyDown(slider(), { key: "ArrowRight" });
+    expect(slider()).toHaveAttribute("aria-valuetext", "13 December: Down, 5 minutes");
+  });
+
+  it("keeps each text of the ends in one piece in a page from the right", () => {
+    render(bar());
+    for (const text of [...(all("start")[0]?.children ?? []), all("end-label")[0]?.firstChild])
+      expect(text?.nodeName).toBe("BDI");
+  });
+
   it("has no axe violations", async () => {
     render(bar({ onValueChange: () => {}, uptimeText: "99.9 % uptime" }));
     await expectNoA11yViolations(document.body);
