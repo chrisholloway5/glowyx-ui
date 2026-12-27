@@ -49,19 +49,30 @@ export interface Order {
   country: string;
   channel: string;
   total: number;
+  /** Sample orders move along with the calendar. */
+  daysAgo: number;
 }
 
-/** Sample orders of a made-up shop. The dashboard below counts those that the filters leave. */
+/** Sample orders of a made-up shop. The page below counts those that the period and the filters leave. */
 export const orders: readonly Order[] = [
-  { country: "de", channel: "web", total: 64 },
-  { country: "de", channel: "shop", total: 210 },
-  { country: "it", channel: "web", total: 38 },
-  { country: "it", channel: "shop", total: 145 },
-  { country: "de", channel: "web", total: 92 },
-  { country: "fr", channel: "shop", total: 180 },
-  { country: "fr", channel: "web", total: 120 },
+  { country: "de", channel: "web", total: 64, daysAgo: 0 },
+  { country: "de", channel: "shop", total: 210, daysAgo: 2 },
+  { country: "it", channel: "web", total: 38, daysAgo: 3 },
+  { country: "it", channel: "shop", total: 145, daysAgo: 5 },
+  { country: "de", channel: "web", total: 92, daysAgo: 11 },
+  { country: "fr", channel: "shop", total: 180, daysAgo: 17 },
+  { country: "fr", channel: "web", total: 120, daysAgo: 26 },
+  { country: "it", channel: "web", total: 75, daysAgo: 33 },
+  { country: "de", channel: "shop", total: 130, daysAgo: 38 },
+  { country: "fr", channel: "web", total: 56, daysAgo: 47 },
+  { country: "de", channel: "web", total: 88, daysAgo: 58 },
+  { country: "it", channel: "shop", total: 240, daysAgo: 81 },
+  { country: "fr", channel: "shop", total: 99, daysAgo: 160 },
+  { country: "de", channel: "web", total: 71, daysAgo: 368 },
+  { country: "it", channel: "web", total: 160, daysAgo: 379 },
 ];
 
+/** Where a word depends on a number, it gets the number and how that is written in `locale`. */
 export const labels = {
   search: "Filter this page",
   period: "Period",
@@ -69,27 +80,33 @@ export const labels = {
   view: "Saved view",
   noView: "No saved view",
   changed: "Changed",
+  undo: "Undo changes",
   update: "Update view",
   saveAs: "Save as new",
   name: "Name of the view",
   save: "Save",
   cancel: "Cancel",
   saveFailed: "The view could not be saved.",
+  saveLate: "No answer yet. Nobody knows whether the view was saved.",
+  taken: "There is a view with this name already.",
   add: "Filter",
+  addAgain: "Load the filters again",
+  partFailed: "This could not be loaded. Try again.",
   normal: "Back to normal",
   filters: "Filters",
   filtersChosen: (count: string) => `Filters, ${count} chosen`,
   apply: "Apply",
   close: "Close",
   updating: "Updating…",
-  results: (count: string) => `${count} results`,
-  oneResult: "1 result",
+  results: (count: number, written: string) => (count === 1 ? "1 result" : `${written} results`),
   noMatch: "Nothing matches. Try another period or fewer filters.",
-  dropped: (list: string) => `This link names things that are gone: ${list}.`,
+  dropped: (list: string) => `Left out, as it no longer exists: ${list}.`,
   notFiltered: (list: string) => `Not filtered by ${list}.`,
+  /** The figure of what the period is compared with. */
+  before: (figure: string) => `${figure} before`,
   orders: "Orders",
   revenue: "Revenue",
-  stock: "Items in stock",
+  stock: "Items in stock now",
   currency: "EUR",
   state: {
     presets: {

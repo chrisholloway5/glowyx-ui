@@ -1,14 +1,13 @@
 "use client";
 
-import { cn } from "cn";
 import {
+  addDays,
   Button,
   type DashboardPeriod,
+  type DateRange,
   describeDashboardState,
-  Input,
-  NativeSelect,
-  NativeSelectOption,
   type QueryField,
+  resolvePeriod,
   Section,
   SectionHeader,
   type SectionProps,
@@ -16,11 +15,20 @@ import {
   StickyBar,
   testQuery,
   type UseDashboardStateResult,
-  useAsyncAction,
+  useAnnounce,
   useDashboardState,
+  useDateSettings,
+  useStableCallback,
+  useToday,
 } from "glowyx-ui";
-import { lazy, type ReactNode, Suspense, useEffect, useId, useRef, useState } from "react";
-import type Chips from "./dashboard-filter-bar-chips";
+import {
+  type ComponentProps,
+  type ReactNode,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   type DashboardView,
   type Order,
@@ -32,9 +40,8 @@ import {
   views as ourViews,
   text,
 } from "./dashboard-filter-bar-data";
-
-const PeriodControl = lazy(() => import("./dashboard-filter-bar-period"));
-const FilterSheet = lazy(() => import("./dashboard-filter-bar-sheet"));
+import type PeriodControl from "./dashboard-filter-bar-period";
+import { type SaveView, Views } from "./dashboard-filter-bar-views";
 
 export interface DashboardFilterBarProps extends Omit<SectionProps, "title" | "children"> {
   title?: ReactNode;
@@ -44,8 +51,8 @@ export interface DashboardFilterBarProps extends Omit<SectionProps, "title" | "c
   /** The fields that always show a chip. */
   pinned?: readonly string[] | undefined;
   views?: readonly DashboardView[] | undefined;
-  /** Saves a query under a name; a promise makes the button busy, and a refusal is said. */
-  onSaveView?: ((name: string, query: string) => unknown) | undefined;
+  /** Saves a query under a name. Its third argument is the view to change, and is missing for a new one. */
+  onSaveView?: SaveView | undefined;
   /** How many records the filters leave. Default: how many sample orders, without `children`. */
   matches?: number | undefined;
   /** Stays in sight while the page scrolls. Default `true`. */
@@ -103,17 +110,42 @@ function Bar({
   const periodWords = (period: DashboardPeriod) =>
     describeDashboardState({ period }, { labels: { ...ourLabels.state, ...given?.state }, locale });
 
-  // ---- What the sample counts.
-  const found = orders.filter((order) =>
+  // ---- What the sample counts: the orders of the period, and those of what it is compared with.
+  const { weekStartsOn } = useDateSettings({ locale });
+  // Any day does for the server, as the orders move along with it.
+  const today = useToday({ now, timeZone }) ?? "2026-12-27";
+  const dates = resolvePeriod(state.period, today, { weekStartsOn });
+  const chosen = orders.filter((order) =>
     testQuery(state.filters, order as unknown as Record<string, unknown>, fields),
   );
+  const within = ({ start, end }: DateRange) =>
+    chosen.filter(({ daysAgo }) => {
+      const day = addDays(today, -daysAgo);
+      return (!start || day >= start) && (!end || day <= end);
+    });
+  const found = dates ? within(dates.current) : chosen;
+  const before = dates?.previous ? within(dates.previous) : undefined;
   const count = matches ?? (children === undefined ? found.length : undefined);
+  // While figures load, the old number would stand beside the new filters.
   const results =
-    count === undefined
-      ? undefined
-      : count === 1
-        ? labels.oneResult
-        : labels.results(number.format(count));
+    count === undefined || pending ? undefined : labels.results(count, number.format(count));
+
+  // ---- What is said: each change once, when its number is there.
+  const gone =
+    state.dropped.length > 0
+      ? labels.dropped(state.dropped.map(({ label, text }) => `${label}: ${text}`).join("; "))
+      : undefined;
+  const { announce, region } = useAnnounce();
+  const sentence = [state.describe(), results, gone].filter(Boolean).join(". ");
+  const said = useRef(sentence);
+  useEffect(() => {
+    // What was about to be said would have the old number.
+    if (pending) announce("");
+    else if (said.current !== sentence) {
+      said.current = sentence;
+      announce(sentence);
+    }
+  }, [pending, sentence, announce]);
 
   const bar = {
     fields,
@@ -131,6 +163,7 @@ function Bar({
       words={periodWords(value)}
       label={labels.period}
       name={labels.periodIs(periodWords(value))}
+      failed={labels.partFailed}
       locale={locale}
       timeZone={timeZone}
       now={now}
@@ -138,10 +171,24 @@ function Bar({
   );
 
   // ---- The chips, which come after the page.
-  const FilterBar = useLater(() => import("./dashboard-filter-bar-chips"));
+  const [FilterBar, bringChips, isChipless] = usePart(() => import("./dashboard-filter-bar-chips"));
+  useEffect(() => {
+    const timer = setTimeout(bringChips);
+    return () => clearTimeout(timer);
+  }, [bringChips]);
+  const chipsBox = useRef<HTMLDivElement>(null);
+  const isInChips = useRef(false);
+  useLayoutEffect(() => {
+    // The button that stood for them goes: its focus goes to them.
+    if (FilterBar && isInChips.current && document.activeElement === document.body)
+      chipsBox.current?.querySelector("button")?.focus();
+  }, [FilterBar]);
 
   // ---- The sheet of a phone.
-  const [sheet, setSheet] = useState<"never" | "open" | "closed">("never");
+  const [FilterSheet, bringSheet, isSheetless] = usePart(
+    () => import("./dashboard-filter-bar-sheet"),
+  );
+  const [sheet, setSheet] = useState(false);
   const opener = useRef<HTMLButtonElement>(null);
 
   const Bars = sticky ? StickyBar : "div";
@@ -166,12 +213,16 @@ function Bar({
               size="sm"
               className="@2xl:hidden"
               aria-haspopup="dialog"
+              loading={sheet && !FilterSheet && !isSheetless}
               aria-label={
                 state.filters.length > 0
                   ? labels.filtersChosen(number.format(state.filters.length))
                   : undefined
               }
-              onClick={() => setSheet("open")}
+              onClick={() => {
+                setSheet(true);
+                if (!FilterSheet) bringSheet();
+              }}
             >
               {labels.filters}
               {state.filters.length > 0 && (
@@ -180,6 +231,11 @@ function Bar({
                 </span>
               )}
             </Button>
+            {isSheetless && (
+              <p role="alert" className="text-destructive text-sm @2xl:hidden">
+                {labels.partFailed}
+              </p>
+            )}
             <div className="hidden min-w-0 max-w-full @2xl:block">
               {period(state.period, (next) => state.setPeriod(next))}
             </div>
@@ -194,10 +250,20 @@ function Bar({
               {labels.normal}
             </Button>
           </div>
-          <div data-slot="dashboard-filter-bar-chips" className="hidden min-w-0 @2xl:block">
+          {/* biome-ignore lint/a11y/noStaticElementInteractions: it only notes where the focus is. */}
+          <div
+            ref={chipsBox}
+            data-slot="dashboard-filter-bar-chips"
+            className="hidden min-w-0 @2xl:block"
+            onFocus={() => {
+              isInChips.current = true;
+            }}
+            onBlur={() => {
+              isInChips.current = false;
+            }}
+          >
             {/* It comes from a file of its own. */}
             {FilterBar ? (
-              // eslint-disable-next-line react-hooks/static-components -- loaded once, then the same
               <FilterBar
                 {...bar}
                 value={state.filters}
@@ -205,13 +271,19 @@ function Bar({
                 onValueChange={(filters) => state.set({ filters })}
               />
             ) : (
-              <Button variant="outline" size="sm" disabled focusableWhenDisabled>
-                {labels.add}
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={!isChipless}
+                focusableWhenDisabled
+                onClick={bringChips}
+              >
+                {isChipless ? labels.addAgain : labels.add}
               </Button>
             )}
           </div>
+          {region}
           <p
-            role="status"
             className="min-w-0 text-muted-foreground text-sm wrap-anywhere"
             data-slot="dashboard-filter-bar-summary"
             suppressHydrationWarning
@@ -225,11 +297,12 @@ function Bar({
             )}
             {pending && <> · {labels.updating}</>}
           </p>
-          {state.dropped.length > 0 && (
-            <p className="min-w-0 rounded-md border border-border px-3 py-2 text-sm wrap-anywhere">
-              {labels.dropped(
-                state.dropped.map(({ label, text }) => `${label}: ${text}`).join("; "),
-              )}
+          {gone && (
+            <p
+              className="min-w-0 rounded-md border border-border px-3 py-2 text-sm wrap-anywhere"
+              suppressHydrationWarning
+            >
+              {gone}
             </p>
           )}
         </div>
@@ -240,226 +313,100 @@ function Bar({
         aria-busy={pending}
         className="mt-4 min-w-0 data-pending:text-muted-foreground"
       >
-        {count === 0 && (
+        {count === 0 && !pending && (
           <p className="rounded-lg border border-border px-4 py-6 text-center text-sm">
             {labels.noMatch}
           </p>
         )}
         {children ??
-          (count !== 0 && (
-            <Figures found={found} state={state} fields={fields} locale={locale} labels={labels} />
-          ))}
+          (count !== 0 && <Figures {...{ found, before, state, fields, locale, labels }} />)}
       </div>
-      {sheet !== "never" && (
-        <Suspense>
-          <FilterSheet
-            open={sheet === "open"}
-            onOpenChange={(open) => setSheet(open ? "open" : "closed")}
-            opener={opener}
-            period={state.period}
-            filters={state.filters}
-            onApply={(next, filters) => state.set({ period: next, filters })}
-            title={labels.filters}
-            apply={labels.apply}
-            closeLabel={labels.close}
-            bar={bar}
-            renderPeriod={period}
-          />
-        </Suspense>
+      {FilterSheet && (
+        <FilterSheet
+          open={sheet}
+          onOpenChange={setSheet}
+          opener={opener}
+          period={state.period}
+          filters={state.filters}
+          onApply={(next, filters) => state.set({ period: next, filters })}
+          title={labels.filters}
+          apply={labels.apply}
+          closeLabel={labels.close}
+          bar={bar}
+          renderPeriod={period}
+        />
       )}
     </Section>
   );
 }
 
-/** What `load` brings, once the page is up; until then nothing. */
-function useLater(load: () => Promise<{ default: typeof Chips }>) {
-  const [part, setPart] = useState<{ Chips: typeof Chips }>();
-  const bring = useRef(load);
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      void bring.current().then((module) => setPart({ Chips: module.default }));
-    });
-    return () => clearTimeout(timer);
-  }, []);
-  return part?.Chips;
+/**
+ * A part in a file of its own, once `bring` has asked for it. Where it can't be loaded, `isBroken` says so
+ * and `bring` asks once more: the page stays as it is.
+ */
+function usePart<T>(load: () => Promise<{ default: T }>) {
+  const [part, setPart] = useState<{ it: T } | "broken">();
+  const bring = useStableCallback(() => {
+    if (part === "broken") setPart(undefined);
+    load().then(
+      (module) => setPart({ it: module.default }),
+      () => setPart("broken"),
+    );
+  });
+  return part === "broken"
+    ? ([undefined, bring, true] as const)
+    : ([part?.it, bring, false] as const);
 }
 
 /** A button that says the period, and brings the date picker with the first press. */
 function Period({
-  value,
-  onValueChange,
   words,
-  label,
   name,
-  locale,
-  timeZone,
-  now,
-}: {
-  value: DashboardPeriod;
-  onValueChange: (value: DashboardPeriod) => void;
+  failed,
+  ...props
+}: ComponentProps<typeof PeriodControl> & {
   words: string;
-  label: string;
   name: string;
-  locale: Intl.LocalesArgument;
-  timeZone: string | undefined;
-  now: Date | number | undefined;
+  /** What to say when the date picker can't be loaded. */
+  failed: string;
 }) {
-  const [wanted, setWanted] = useState(false);
-  const button = (
-    <Button
-      variant="outline"
-      size="sm"
-      className="max-w-full"
-      aria-haspopup="dialog"
-      aria-label={name}
-      onClick={() => setWanted(true)}
-    >
-      <bdi className="truncate" suppressHydrationWarning>
-        {words}
-      </bdi>
-    </Button>
-  );
-  if (!wanted) return button;
+  const [Control, bring, isBroken] = usePart(() => import("./dashboard-filter-bar-period"));
+  if (Control) return <Control {...props} />;
   return (
-    <Suspense fallback={button}>
-      <PeriodControl {...{ value, onValueChange, label, locale, timeZone, now }} />
-    </Suspense>
-  );
-}
-
-/** The saved views: choose one, and keep what was changed in it. */
-function Views({
-  views,
-  state,
-  onSaveView,
-  labels,
-}: {
-  views: readonly DashboardView[];
-  state: UseDashboardStateResult;
-  onSaveView: DashboardFilterBarProps["onSaveView"];
-  labels: typeof ourLabels;
-}) {
-  const [chosen, setChosen] = useState<string>();
-  const [naming, setNaming] = useState<string>();
-  const select = useRef<HTMLSelectElement>(null);
-  const saveAs = useRef<HTMLButtonElement>(null);
-  const field = useId();
-  const save = useAsyncAction(
-    async (_, name: string, query: string) => await onSaveView?.(name, query),
-  );
-  const shows = (view: DashboardView) => state.normalize(view.query) === state.query;
-  const picked = views.find((view) => view.id === chosen);
-  const current = picked ?? (state.isDefault ? undefined : views.find(shows));
-  const changed = current ? !shows(current) : !state.isDefault;
-
-  if (views.length === 0 && !onSaveView) return null;
-  return (
-    <div className="flex min-w-0 flex-wrap items-center gap-2">
-      <NativeSelect
-        ref={select}
+    <>
+      <Button
+        variant="outline"
         size="sm"
-        aria-label={labels.view}
-        value={current?.id ?? ""}
-        onChange={(event) => {
-          const view = views.find((one) => one.id === event.target.value);
-          setChosen(view?.id);
-          state.apply(view?.query ?? "");
-        }}
+        className="max-w-full"
+        aria-haspopup="dialog"
+        aria-label={name}
+        onClick={bring}
       >
-        <NativeSelectOption value="">{labels.noView}</NativeSelectOption>
-        {views.map((view) => (
-          <NativeSelectOption key={view.id} value={view.id}>
-            {view.label}
-          </NativeSelectOption>
-        ))}
-      </NativeSelect>
-      {current && changed && (
-        <span className="rounded-md border border-border px-2 py-0.5 text-xs">
-          {labels.changed}
-        </span>
-      )}
-      {onSaveView && current && changed && naming === undefined && (
-        <Button
-          variant="outline"
-          size="sm"
-          loading={save.pending}
-          onClick={async () => {
-            const done = await save.run(current.label, state.query);
-            // The button goes with the change: the focus must not fall with it.
-            if (done.ok) select.current?.focus();
-          }}
-        >
-          {labels.update}
-        </Button>
-      )}
-      {onSaveView && changed && naming === undefined && (
-        <Button ref={saveAs} variant="ghost" size="sm" onClick={() => setNaming("")}>
-          {labels.saveAs}
-        </Button>
-      )}
-      {onSaveView && naming !== undefined && (
-        <form
-          className="flex min-w-0 flex-wrap items-center gap-2"
-          onSubmit={async (event) => {
-            event.preventDefault();
-            const name = naming.trim();
-            if (!name) return;
-            const done = await save.run(name, state.query);
-            if (!done.ok) return;
-            setNaming(undefined);
-            select.current?.focus();
-          }}
-        >
-          <label htmlFor={field} className="sr-only">
-            {labels.name}
-          </label>
-          <Input
-            id={field}
-            size="sm"
-            className="w-40 max-w-full"
-            placeholder={labels.name}
-            value={naming}
-            autoFocus
-            onChange={(event) => setNaming(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key !== "Escape") return;
-              setNaming(undefined);
-              setTimeout(() => saveAs.current?.focus());
-            }}
-          />
-          <Button type="submit" size="sm" loading={save.pending}>
-            {labels.save}
-          </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => {
-              setNaming(undefined);
-              setTimeout(() => saveAs.current?.focus());
-            }}
-          >
-            {labels.cancel}
-          </Button>
-        </form>
-      )}
-      {save.error !== null && save.error !== undefined && (
+        <bdi className="truncate" suppressHydrationWarning>
+          {words}
+        </bdi>
+      </Button>
+      {isBroken && (
         <p role="alert" className="text-destructive text-sm">
-          {labels.saveFailed}
+          {failed}
         </p>
       )}
-    </div>
+    </>
   );
 }
 
 /** Figures of the sample. A card that can't follow a filter says so in its own head. */
 function Figures({
   found,
+  before,
   state,
   fields,
   locale,
   labels,
 }: {
   found: readonly Order[];
+  /** Those of what the period is compared with. */
+  before: readonly Order[] | undefined;
   state: UseDashboardStateResult;
   fields: readonly QueryField[];
   locale: Intl.LocalesArgument;
@@ -473,12 +420,23 @@ function Figures({
   const ignored = state.filters.map(
     ({ field }) => fields.find((one) => one.id === field)?.label ?? field,
   );
+  const number = new Intl.NumberFormat(locale);
+  const revenue = (list: readonly Order[]) =>
+    money.format(list.reduce((sum, one) => sum + one.total, 0));
   const cards = [
-    { name: labels.orders, figure: new Intl.NumberFormat(locale).format(found.length) },
-    { name: labels.revenue, figure: money.format(found.reduce((sum, one) => sum + one.total, 0)) },
+    {
+      name: labels.orders,
+      figure: number.format(found.length),
+      note: before && labels.before(number.format(before.length)),
+    },
+    {
+      name: labels.revenue,
+      figure: revenue(found),
+      note: before && labels.before(revenue(before)),
+    },
     {
       name: labels.stock,
-      figure: new Intl.NumberFormat(locale).format(1240),
+      figure: number.format(1240),
       note:
         ignored.length > 0
           ? labels.notFiltered(new Intl.ListFormat(locale).format(ignored))
@@ -486,7 +444,7 @@ function Figures({
     },
   ];
   return (
-    <dl className={cn("grid min-w-0 grid-cols-1 gap-3 @2xl:grid-cols-3")}>
+    <dl className="grid min-w-0 grid-cols-1 gap-3 @2xl:grid-cols-3">
       {cards.map(({ name, figure, note }) => (
         <div key={name} className="flex min-w-0 flex-col gap-1 rounded-xl border border-border p-4">
           <dt className="text-muted-foreground text-sm">{name}</dt>

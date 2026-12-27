@@ -20,7 +20,10 @@ export default {
       code: "const state = useDashboardState({ fields, initial });\n\n<DashboardFilterBar state={state} fields={fields} matches={data?.total} pending={isLoading}>\n  <SalesCards period={state.period} filters={state.filters} />\n</DashboardFilterBar>;",
     },
     {
-      text: "`views` are queries with a name. With `onSaveView` people can update the one that they changed, or save the page as a new one. Keep them on your server.",
+      text: "Pass `pending` while your figures load. Until then the bar leaves out the number of results, as the old one would stand beside the new filters.",
+    },
+    {
+      text: "`views` are queries with a name. With `onSaveView(name, query, view)` people can update the one that they changed, or save the page as a new one, for which `view` is missing. Answer `{ ok: false, message }` to refuse it with a reason. Keep them on your server.",
     },
     {
       text: "A card that can't follow a filter should say so in its own head, as Items in stock does in the sample. Otherwise its figure reads as filtered.",
@@ -30,5 +33,5 @@ export default {
     },
   ],
   accessibility:
-    "The controls are a search landmark called Filter this page. The sentence under them is a status: each change is said once, with the number of results. A chip that is removed hands the focus to the next one. On a narrow page the filters are in a sheet, which gives the focus back to its button. The chips and the date picker come after the page, so that it loads lighter.",
+    "The controls are a search landmark called Filter this page. Each change is said once, with the number of results when it is there. A chip that is removed hands the focus to the next one, and a button that goes with what it did hands it to the list of views. On a narrow page the filters are in a sheet, which gives the focus back to its button. The chips and the date picker come after the page, so that it loads lighter.",
 } as const satisfies Item;
