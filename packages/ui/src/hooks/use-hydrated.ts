@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useStore } from "../lib/use-store.js";
 
 const subscribeToNothing = () => () => {};
 const inBrowser = () => true;
@@ -14,5 +14,5 @@ const onServer = () => false;
  * round a whole app it would make the server send an empty page.
  */
 export function useHydrated(): boolean {
-  return useSyncExternalStore(subscribeToNothing, inBrowser, onServer);
+  return useStore(subscribeToNothing, inBrowser, onServer);
 }

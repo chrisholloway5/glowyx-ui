@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { useStore } from "../lib/use-store.js";
 
 /** The open windows from back to front. Another list at each change. */
 let order: readonly HTMLElement[] = [];
@@ -94,7 +95,7 @@ export interface WindowOrder {
  * elements never move in the page, which would load a video in them again: only `level` changes.
  */
 export function useWindowOrder(popup: HTMLElement | null, isOpen: boolean): WindowOrder {
-  const now = useSyncExternalStore(subscribe, read, readOnServer);
+  const now = useStore(subscribe, read, readOnServer);
 
   useEffect(() => {
     if (!popup || !isOpen) return;

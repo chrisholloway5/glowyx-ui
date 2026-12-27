@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  useCallback,
-  useEffect,
-  useInsertionEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { useCallback, useEffect, useInsertionEffect, useRef, useState } from "react";
 import {
   attributeText,
   cookieText,
@@ -16,6 +9,7 @@ import {
   type RememberedRules,
   rememberedAttribute,
 } from "../lib/remembered.js";
+import { useStore } from "../lib/use-store.js";
 
 type Text = string | null | undefined;
 
@@ -339,11 +333,7 @@ export function useRemembered<T>(
   const [own] = useState(memoryCell);
   const cell = useCallback(() => (key ? cellOf(used, key) : own), [key, used, own]);
   const subscribe = useCallback((listener: () => void) => cell().subscribe(listener), [cell]);
-  const text = useSyncExternalStore<Text>(
-    subscribe,
-    () => cell().read(),
-    key ? unknownYet : own.read,
-  );
+  const text = useStore<Text>(subscribe, () => cell().read(), key ? unknownYet : own.read);
 
   // Kept, so that an object is the same one until something else is stored.
   const [read, setRead] = useState(() => ({

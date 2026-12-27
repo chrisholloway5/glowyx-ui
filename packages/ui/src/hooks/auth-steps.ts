@@ -1,15 +1,8 @@
 "use client";
 
-import {
-  type RefObject,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { type RefObject, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { safeReturnPath, withReturnPath } from "../lib/safe-return-path.js";
+import { useStore } from "../lib/use-store.js";
 import { useDeadline } from "./use-deadline.js";
 import { useFormatLocale } from "./use-format-locale.js";
 import { useHydrated } from "./use-hydrated.js";
@@ -51,7 +44,7 @@ export function useReturnPath({
   next,
   home = "/",
 }: UseReturnPathOptions = {}): UseReturnPathReturn {
-  const inAddress = useSyncExternalStore(onPopState, nextInAddress, nobodyKnows);
+  const inAddress = useStore(onPopState, nextInAddress, nobodyKnows);
   const asked = safeReturnPath(next ?? inAddress, { fallback: "" });
   return useMemo(
     () => ({

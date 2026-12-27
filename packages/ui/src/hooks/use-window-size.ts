@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useStore } from "../lib/use-store.js";
 
 /** One answer for the whole page: a new object only when a number has changed. */
 let size: { width: number; height: number } | undefined;
@@ -51,5 +51,5 @@ const getServerSnapshot = () => undefined;
  * For a layout, CSS is better: a media query, or `100dvh` for the height of the screen.
  */
 export function useWindowSize(): { width: number; height: number } | undefined {
-  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  return useStore(subscribe, getSnapshot, getServerSnapshot);
 }

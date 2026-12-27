@@ -1,6 +1,5 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
 import {
   asFont,
   begin,
@@ -12,6 +11,7 @@ import {
   quoted,
   type WebFont,
 } from "../lib/load-web-font.js";
+import { useStore } from "../lib/use-store.js";
 import { useIsomorphicLayoutEffect } from "./use-isomorphic-layout-effect.js";
 import { useStableCallback } from "./use-stable-callback.js";
 
@@ -56,7 +56,7 @@ export function useWebFont(
   const first = when ? "loading" : "idle";
 
   // The status, and after it the font's name on the page.
-  const state = useSyncExternalStore(
+  const state = useStore(
     subscribe,
     () => {
       const all = faces.map(look);

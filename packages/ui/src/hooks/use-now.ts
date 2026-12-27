@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { PlainDate } from "../lib/date-utils.js";
 import {
   dayBounds,
@@ -10,6 +10,7 @@ import {
   type TimeZoneId,
   toWallTime,
 } from "../lib/time-zone.js";
+import { useStore } from "../lib/use-store.js";
 
 /**
  * How often the time is needed: at each full second, minute or hour, or at midnight where the reader
@@ -172,7 +173,7 @@ export function useNow(options: UseNowOptions = {}): number | null {
   const { every = "minute", now, paused = false } = options;
   const first = now == null ? null : epochOf(now);
   const ticker = useTicker(every, first, paused);
-  return useSyncExternalStore(ticker.subscribe, ticker.read, () => first);
+  return useStore(ticker.subscribe, ticker.read, () => first);
 }
 
 interface Day {
@@ -205,7 +206,7 @@ export function useToday(options: UseTodayOptions = {}): PlainDate | null {
   const zone = useMemo(() => timeZone ?? localTimeZone(), [timeZone]);
   const everyDay = useMemo(() => (time: number) => dayAt(time, zone).end - time, [zone]);
   const ticker = useTicker(everyDay, first, false);
-  return useSyncExternalStore(
+  return useStore(
     ticker.subscribe,
     () => dayAt(ticker.read(), zone).date,
     // The server's own zone and the reader's differ, so without a zone both take UTC.

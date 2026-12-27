@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useInsertionEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useInsertionEffect, useRef, useState } from "react";
 import { isPlainDate, type PlainDate } from "../lib/date-utils.js";
+import { useStore } from "../lib/use-store.js";
 
 // TypeScript has it by itself since 5.4. The type check of an app with an older one reads this file too.
 type NoInfer<T> = [T][T extends unknown ? 0 : never];
@@ -472,7 +473,7 @@ export function useAddressState<Fields extends AddressFields>(
     return JSON.stringify(names.map((name) => params.getAll(prefix + name)));
   };
   const texts: Texts[] = JSON.parse(
-    useSyncExternalStore(
+    useStore(
       subscribe,
       () => own(currentSearch()),
       () => own(initial),

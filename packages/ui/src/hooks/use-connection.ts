@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useStore } from "../lib/use-store.js";
 import { usePageVisible } from "./use-page-visible.js";
 
 export type ConnectionStatus = "online" | "offline" | "checking";
@@ -250,7 +251,7 @@ export function useConnection(options: UseConnectionOptions = {}): UseConnection
   const [watch] = useState(createWatch);
   const visible = usePageVisible();
   const isVisible = useRef(visible);
-  const answer = useSyncExternalStore(watch.subscribe, watch.answer, onServer);
+  const answer = useStore(watch.subscribe, watch.answer, onServer);
 
   // No dependencies on purpose: a ping written in the render is another function each time, and only
   // the last one counts.
