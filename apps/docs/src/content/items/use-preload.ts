@@ -83,7 +83,7 @@ export default {
     files: {
       type: "readonly PreloadFile[]",
       description:
-        'What to load, each `{ src, as: "image" | "audio" | "font", family? }`. The same address twice is loaded once. An empty list is done at once.',
+        'What to load, each `{ src, as: "image" | "audio" | "font", family? }`. The same file twice is loaded once. An empty list is done at once.',
       required: true,
     },
     "options.enabled": {
@@ -100,7 +100,7 @@ export default {
     "options.onDone": {
       type: "(failed: readonly string[]) => void",
       description:
-        "Called once, with the addresses that did not come, when the last file of the list has settled. Not called for an empty list.",
+        "Called once for a list, with the addresses that did not come, when its last file has settled. Not called for an empty list.",
     },
   },
   returns: {

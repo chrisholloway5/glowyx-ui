@@ -29,7 +29,7 @@ export default function UsePreloadGame() {
         {ready
           ? failed.length === 0
             ? "The game is ready."
-            : `${failed.length} of them did not come.`
+            : `${failed.length} of them didn’t come.`
           : `${loaded} of ${total} ready`}
       </p>
       <div className="flex flex-wrap gap-2">
@@ -47,7 +47,7 @@ export default function UsePreloadGame() {
         <div
           role="img"
           aria-label="A harbour at night"
-          style={{ backgroundImage: `url(${drawing("#1e1b4b")})` }}
+          style={{ backgroundImage: `url("${drawing("#1e1b4b")}")` }}
           className="aspect-4/3 w-full rounded-xl bg-muted bg-cover"
         />
       )}

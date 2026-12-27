@@ -23,18 +23,10 @@ class FakeImage {
 class FakeAudio {
   src = "";
   preload = "";
-  private handlers = new Map<string, (() => void)[]>();
-  addEventListener = (type: string, handler: () => void) => {
-    this.handlers.set(type, [...(this.handlers.get(type) ?? []), handler]);
-  };
-  removeEventListener = (type: string, handler: () => void) => {
-    this.handlers.set(
-      type,
-      (this.handlers.get(type) ?? []).filter((other) => other !== handler),
-    );
-  };
+  oncanplaythrough: (() => void) | null = null;
+  onerror: (() => void) | null = null;
   settle = (ok: boolean) => {
-    for (const handler of this.handlers.get(ok ? "canplaythrough" : "error") ?? []) handler();
+    (ok ? this.oncanplaythrough : this.onerror)?.();
   };
 }
 
@@ -69,6 +61,10 @@ function makeFontFace(family: string, source: string) {
   made.src = JSON.parse(source.slice(4, -1));
   fonts.push(made);
   return made;
+}
+
+function refuse() {
+  throw new SyntaxError("No such family");
 }
 
 const pictures: readonly PreloadFile[] = [
@@ -216,6 +212,27 @@ describe("usePreload", () => {
     const { result } = renderHook(() => usePreload([{ src: "/gull.ogg", as: "audio" }]));
     expect(sounds).toHaveLength(1);
     expect(sounds[0]?.preload).toBe("auto");
+    await settle(0, true);
+    expect(result.current).toEqual({ status: "done", loaded: 1, total: 1, failed: [] });
+  });
+
+  it("counts a font as failed whose name the browser refuses", async () => {
+    vi.stubGlobal("FontFace", refuse);
+    const { result } = renderHook(() =>
+      usePreload([{ src: "/a.woff2", as: "font", family: "1," }]),
+    );
+    await flush();
+    expect(result.current).toMatchObject({ status: "done", failed: ["/a.woff2"] });
+  });
+
+  it("asks again for an address that is now something else", async () => {
+    const { rerender, result } = renderHook(({ list }) => usePreload(list), {
+      initialProps: { list: [{ src: "/a.woff2", as: "font" }] as readonly PreloadFile[] },
+    });
+    await flush();
+    expect(result.current.failed).toEqual(["/a.woff2"]);
+    rerender({ list: [{ src: "/a.woff2", as: "font", family: "Harbour" }] });
+    expect(result.current.status).toBe("loading");
     await settle(0, true);
     expect(result.current).toEqual({ status: "done", loaded: 1, total: 1, failed: [] });
   });

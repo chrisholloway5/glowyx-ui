@@ -27,7 +27,7 @@ export default function UsePreloadBasic() {
         {ready
           ? failed.length === 0
             ? "All three are there."
-            : `${failed.length} of them did not come.`
+            : `${failed.length} of them didn’t come.`
           : `${loaded} of ${total} ready`}
       </p>
       <Button disabled={!ready} onClick={() => setOpen(true)}>
@@ -35,14 +35,15 @@ export default function UsePreloadBasic() {
       </Button>
       {open && (
         <ul className="grid grid-cols-3 gap-2">
-          {pictures.map((picture) => (
-            <li
-              key={picture.src}
-              role="img"
-              aria-label="A harbour at dusk"
-              style={{ backgroundImage: `url(${picture.src})` }}
-              className="aspect-4/3 w-full rounded-lg bg-muted bg-cover"
-            />
+          {pictures.map((picture, at) => (
+            <li key={picture.src}>
+              <div
+                role="img"
+                aria-label={`A harbour at dusk, ${at + 1} of ${pictures.length}`}
+                style={{ backgroundImage: `url("${picture.src}")` }}
+                className="aspect-4/3 w-full rounded-lg bg-muted bg-cover"
+              />
+            </li>
           ))}
         </ul>
       )}
