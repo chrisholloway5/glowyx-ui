@@ -6,6 +6,7 @@
  */
 import { deepStrictEqual } from "node:assert/strict";
 import { type ChildProcess, spawn } from "node:child_process";
+import { once } from "node:events";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
@@ -241,7 +242,8 @@ async function main() {
     server = running.server;
     failed = await visit(running.base);
   } finally {
-    server?.kill();
+    // Windows keeps the folder of a program that hasn't ended yet.
+    if (server?.kill()) await once(server, "exit");
     if (process.argv.includes("--keep")) console.log(`\nThe app is in ${app}`);
     else rmSync(work, { recursive: true, force: true, maxRetries: 5 });
   }
