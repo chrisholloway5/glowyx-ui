@@ -29,7 +29,10 @@ export default {
 };`,
     },
     {
-      text: "`save` gets the `version` that somebody has seen. When another person has changed the same field since, save nothing and answer `{ record, isSaved: false }` with the record as it is now: the field then opens again with what was written and says what stands there by now. The message of `{ ok: false, message }` or of an `Error` is shown word for word.",
+      text: "`save` gets the `version` that somebody has seen. When another person has changed the same field since, save nothing and answer `{ record, isSaved: false }` with the record as it is now: the field then opens again with what was written and says what stands there by now. The page can't see who was faster, so compare and save in one step on your server. The message of `{ ok: false, message }` or of an `Error` is shown word for word.",
+    },
+    {
+      text: "A field is saved when somebody leaves it. When that fails, what was written comes back into the field, or stands over the list once another record is open. After 30 seconds without an answer the page says that it isn't clear whether it was saved: your server may still do it. A link to another page and closing the tab ask while something isn't saved. Back out of the page doesn't, unless your router can hold it: then give it to `useLeaveGuard` in `table-beside.tsx`.",
     },
     {
       text: "The search, the filters, the sorting, the page and the open record stand in the address, so a link leads to the record beside its list. Pass the query your server has as `address`, and its rows as `first`.",
