@@ -85,7 +85,12 @@ export function EndPlan() {
       }
     >
       <ul className="list-disc space-y-1.5 ps-5">
-        <li>Until {last} everything goes on. After that nothing is charged.</li>
+        <li>
+          Until {last} everything goes on.{" "}
+          {me.missing
+            ? `After that nothing new is charged. Bill ${me.missing.number} still has to be paid.`
+            : "After that nothing is charged."}
+        </li>
         <li>
           From then on {me.place} has Cottage, which is free for {most} people and 10 keys.
           {people > most &&

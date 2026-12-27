@@ -1,6 +1,7 @@
 "use client";
 
 import { buttonVariants, Callout } from "glowyx-ui";
+import { PaymentFailedBar } from "@/components/payment-failed/payment-failed-bar";
 import { inside } from "@/content/site";
 import type { Key, Me } from "@/lib/acts";
 import { useFormats } from "@/lib/formats";
@@ -33,28 +34,42 @@ const leadFor = ({ role, place }: Me) =>
 export function KeyBoard() {
   const { me } = useSession();
   const answer = useAnswer("keys");
-  const marks = Object.entries(me?.marks ?? {});
+  const { locale } = useFormats();
+  // A payment that is missing has a line of its own.
+  const marks = Object.entries(me?.marks ?? {}).filter(
+    ([href]) => !me?.missing || href !== inside.billing.href,
+  );
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 py-6 sm:py-10">
-      <header className="flex flex-col gap-2">
-        <h1 className="wrap-anywhere font-extrabold text-3xl tracking-tight sm:text-4xl">
-          {inside.keys.title}
-        </h1>
-        <p className="min-h-6 text-pretty text-muted-foreground">
-          {me ? leadFor(me) : "Who has which key."}
-        </p>
-      </header>
-      {marks.map(([href, text]) => (
-        <Callout key={href} tone="warning" size="sm">
-          <a href={href} className="font-medium underline underline-offset-4">
-            {text}
-          </a>
-        </Callout>
-      ))}
-      <Panels answer={answer}>
-        {(keys) => (keys.length === 0 ? <NoKeys /> : <Board keys={keys} />)}
-      </Panels>
-    </div>
+    <>
+      {me?.missing && (
+        <PaymentFailedBar
+          bill={me.missing}
+          today={me.missing.today}
+          href={inside.payBill.href}
+          locale={locale}
+        />
+      )}
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 py-6 sm:py-10">
+        <header className="flex flex-col gap-2">
+          <h1 className="wrap-anywhere font-extrabold text-3xl tracking-tight sm:text-4xl">
+            {inside.keys.title}
+          </h1>
+          <p className="min-h-6 text-pretty text-muted-foreground">
+            {me ? leadFor(me) : "Who has which key."}
+          </p>
+        </header>
+        {marks.map(([href, text]) => (
+          <Callout key={href} tone="warning" size="sm">
+            <a href={href} className="font-medium underline underline-offset-4">
+              {text}
+            </a>
+          </Callout>
+        ))}
+        <Panels answer={answer}>
+          {(keys) => (keys.length === 0 ? <NoKeys /> : <Board keys={keys} />)}
+        </Panels>
+      </div>
+    </>
   );
 }
 

@@ -241,9 +241,9 @@ export function letterOf({ kind, to, name, secret, facts = {} }: Mail, origin: s
         title: "A payment didn’t go through",
         words: [
           hello,
-          `your bank has refused the payment of ${sum} for ${place}. Everything goes on until ${day}, and we try once more before then.`,
+          `your bank has refused the payment of ${sum} for ${place}. Everything goes on until ${day}.${facts.next ? ` We try once more on ${facts.next}.` : ""}`,
         ],
-        button: { label: "Look at the card", href: link(`${inside.billing.href}#card`) },
+        button: { label: "Pay the bill", href: link(inside.payBill.href) },
         note: `Sign in to ${site.name} by yourself if you aren’t sure of this mail. We never ask for the number of a card in one.`,
       };
     case "plan-changed":

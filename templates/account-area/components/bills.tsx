@@ -3,6 +3,7 @@
 import {
   Badge,
   Button,
+  buttonVariants,
   formatDate,
   formatMoney,
   Invoice,
@@ -104,9 +105,16 @@ function Sheet({ bill, billTo }: { bill: One; billTo: Of["billTo"] }) {
         <a href={inside.bills.href} className="underline underline-offset-4">
           Back to all bills
         </a>
-        <Button variant="outline" onClick={() => window.print()} className="noscript:hidden">
-          <PrinterIcon /> Print or keep as a file
-        </Button>
+        <div className="flex flex-wrap gap-3">
+          <Button variant="outline" onClick={() => window.print()} className="noscript:hidden">
+            <PrinterIcon /> Print or keep as a file
+          </Button>
+          {status === "failed" && (
+            <a href={inside.payBill.href} className={buttonVariants()}>
+              Pay it
+            </a>
+          )}
+        </div>
       </div>
       <Invoice
         data-sheet=""

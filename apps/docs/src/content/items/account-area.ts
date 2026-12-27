@@ -15,7 +15,7 @@ export default {
     "team members",
     "auth flow",
   ],
-  since: "0.3.0",
+  since: "0.3.1",
   pages: [
     {
       path: "/",
@@ -160,6 +160,12 @@ export default {
       title: "All bills",
       does: "Every bill, and each of them on a sheet to print.",
       sections: [],
+    },
+    {
+      path: "/settings/billing/pay",
+      title: "Pay a missing bill",
+      does: "Why a payment didn't go through, until when all goes on, and one button that pays it once, with the same card or another.",
+      sections: ["payment-failed"],
     },
     {
       path: "/settings/plan",
