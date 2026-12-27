@@ -1,0 +1,23 @@
+{
+  "id": "text-outline",
+  "title": "Text outline",
+  "category": "text",
+  "tags": ["stroke", "effect", "editor", "typography", "letter t", "t shape"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [
+        [3.75, 3.75],
+        [20.25, 3.75],
+        [20.25, 8.25],
+        [14.25, 8.25],
+        [14.25, 20.25],
+        [9.75, 20.25],
+        [9.75, 8.25],
+        [3.75, 8.25]
+      ],
+      "close": true,
+      "r": 0.75
+    }
+  ]
+}

@@ -60,12 +60,13 @@ const tones = {
 // words the last one went onto a second line.
 const looks = {
   marker:
-    "[--glowyx-text-highlight-height:66%] -ms-[0.1em] me-(--glowyx-text-highlight-end) [--glowyx-text-highlight-end:-0.1em] supports-[-moz-appearance:none]:[--glowyx-text-highlight-end:max(-0.1em,-100%)] rounded-[0.18em] px-[0.1em] text-foreground",
-  underline: "[--glowyx-text-highlight-height:0.18em] text-inherit",
+    "[--glowyx-text-highlight-height:66%] -ms-[0.1em] me-(--glowyx-text-highlight-end) [--glowyx-text-highlight-end:-0.1em] supports-[-moz-appearance:none]:[--glowyx-text-highlight-end:max(-0.1em,-100%)] rounded-(--glowyx-text-highlight-radius,0.18em) px-[0.1em] text-foreground",
+  underline:
+    "[--glowyx-text-highlight-height:var(--glowyx-text-highlight-line,0.18em)] text-inherit",
   // No higher than the line: in a tight heading the bands of two lines would add up too.
   block:
-    "[--glowyx-text-highlight-height:min(100%,1lh)] [--glowyx-text-highlight-y:50%] -ms-[0.12em] me-(--glowyx-text-highlight-end) [--glowyx-text-highlight-end:-0.12em] supports-[-moz-appearance:none]:[--glowyx-text-highlight-end:max(-0.12em,-100%)] rounded-[0.2em] px-[0.12em] py-[0.06em] text-foreground",
-  fade: "-ms-[0.1em] me-(--glowyx-text-highlight-end) [--glowyx-text-highlight-end:-0.1em] supports-[-moz-appearance:none]:[--glowyx-text-highlight-end:max(-0.1em,-100%)] rounded-[0.3em] px-[0.1em] text-foreground",
+    "[--glowyx-text-highlight-height:min(100%,1lh)] [--glowyx-text-highlight-y:50%] -ms-[0.12em] me-(--glowyx-text-highlight-end) [--glowyx-text-highlight-end:-0.12em] supports-[-moz-appearance:none]:[--glowyx-text-highlight-end:max(-0.12em,-100%)] rounded-(--glowyx-text-highlight-radius,0.2em) px-[0.12em] py-[0.06em] text-foreground",
+  fade: "-ms-[0.1em] me-(--glowyx-text-highlight-end) [--glowyx-text-highlight-end:-0.1em] supports-[-moz-appearance:none]:[--glowyx-text-highlight-end:max(-0.1em,-100%)] rounded-(--glowyx-text-highlight-radius,0.3em) px-[0.1em] text-foreground",
 };
 
 const sweep =

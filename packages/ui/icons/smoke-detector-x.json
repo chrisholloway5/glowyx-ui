@@ -1,0 +1,14 @@
+{
+  "id": "smoke-detector-x",
+  "title": "Smoke detector with cross",
+  "category": "security",
+  "tags": [
+    "delete smoke alarm",
+    "cancel smoke alarm",
+    "smoke alarm failed",
+    "close smoke alarm",
+    "delete fire alarm",
+    "cancel fire alarm"
+  ],
+  "shapes": [{ "part": "smoke-detector-beside" }, { "part": "badge-cross" }]
+}

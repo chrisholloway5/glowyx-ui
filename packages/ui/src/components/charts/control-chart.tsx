@@ -512,7 +512,10 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function ControlChart(
         <div data-slot="control-chart-findings" className="relative">
           <ul data-slot="control-chart-findings-list" className="sr-only">
             {marked.map((row) => (
-              <li key={row}>{`${rowNames[row]}: ${write(values[row])}, ${textAt(row)}`}</li>
+              <li
+                key={row}
+                suppressHydrationWarning
+              >{`${rowNames[row]}: ${write(values[row])}, ${textAt(row)}`}</li>
             ))}
           </ul>
         </div>

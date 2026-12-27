@@ -1,0 +1,14 @@
+{
+  "id": "chart-line-minus",
+  "title": "Line chart with minus",
+  "category": "charts",
+  "tags": [
+    "remove line chart",
+    "take away line chart",
+    "fewer line chart",
+    "less line chart",
+    "remove trend report",
+    "take away trend report"
+  ],
+  "shapes": [{ "part": "chart-line" }, { "part": "badge-minus" }]
+}

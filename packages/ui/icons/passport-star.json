@@ -1,0 +1,17 @@
+{
+  "id": "passport-star",
+  "title": "Passport with star",
+  "category": "travel",
+  "tags": [
+    "favorite passport",
+    "featured passport",
+    "best passport",
+    "rate passport",
+    "favorite travel document",
+    "featured travel document"
+  ],
+  "shapes": [{ "part": "passport" }, { "part": "badge-star" }],
+  "allow": {
+    "weight": "a passport is known by its globe, and the globe stays clear beside the badge at 16 px"
+  }
+}

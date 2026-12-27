@@ -1,0 +1,14 @@
+{
+  "id": "snowflake-check",
+  "title": "Snowflake with check",
+  "category": "weather",
+  "tags": [
+    "snow done",
+    "approved snow",
+    "confirmed snow",
+    "snow complete",
+    "freezing done",
+    "approved freezing"
+  ],
+  "shapes": [{ "part": "snowflake" }, { "part": "badge-check" }]
+}

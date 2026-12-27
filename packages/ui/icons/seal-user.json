@@ -1,0 +1,17 @@
+{
+  "id": "seal-user",
+  "title": "Quality seal with person",
+  "category": "shapes",
+  "tags": [
+    "my quality seal",
+    "assigned quality seal",
+    "quality seal owner",
+    "personal quality seal",
+    "my award badge",
+    "assigned award badge"
+  ],
+  "shapes": [
+    { "part": "seal" },
+    { "part": "badge-user", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

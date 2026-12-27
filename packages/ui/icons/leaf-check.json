@@ -1,0 +1,14 @@
+{
+  "id": "leaf-check",
+  "title": "Leaf with check",
+  "category": "plants",
+  "tags": [
+    "nature done",
+    "approved nature",
+    "confirmed nature",
+    "nature complete",
+    "organic done",
+    "approved organic"
+  ],
+  "shapes": [{ "part": "leaf" }, { "part": "badge-check" }]
+}

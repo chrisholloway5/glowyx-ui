@@ -1,0 +1,14 @@
+{
+  "id": "constellation-southern-cross",
+  "title": "Southern Cross",
+  "category": "space",
+  "tags": ["crux", "southern sky", "star map", "astronomy"],
+  "shapes": [
+    { "role": "line", "line": [12, 4, 12, 20] },
+    { "role": "line", "line": [4.5, 11.25, 19.5, 8.25] },
+    {
+      "role": "dot",
+      "path": "M9.5 4a2.5 2.5 0 1 1 5 0a2.5 2.5 0 1 1-5 0zM9.5 20a2.5 2.5 0 1 1 5 0a2.5 2.5 0 1 1-5 0zM2 11.25a2.5 2.5 0 1 1 5 0a2.5 2.5 0 1 1-5 0zM17 8.25a2.5 2.5 0 1 1 5 0a2.5 2.5 0 1 1-5 0z"
+    }
+  ]
+}

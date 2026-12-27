@@ -29,9 +29,9 @@ export type EmptyStateProps = EmptyStateOwnProps & PartProps<"div">;
  * class of the caller's replaces.
  */
 const sizes = {
-  sm: "p-4 [--glowyx-empty-state-media:2rem] [--glowyx-empty-state-icon:1rem] [--glowyx-empty-state-title:0.875rem] [--glowyx-empty-state-text:0.8125rem] [--glowyx-empty-state-gap:0.75rem]",
-  md: "p-6 [--glowyx-empty-state-media:3rem] [--glowyx-empty-state-icon:1.375rem] [--glowyx-empty-state-title:1rem] [--glowyx-empty-state-text:0.875rem] [--glowyx-empty-state-gap:1rem]",
-  lg: "p-8 [--glowyx-empty-state-media:4rem] [--glowyx-empty-state-icon:1.75rem] [--glowyx-empty-state-title:1.25rem] [--glowyx-empty-state-text:1rem] [--glowyx-empty-state-gap:1.25rem]",
+  sm: "p-(--glowyx-empty-state-pad,--spacing(4)) [--glowyx-empty-state-media:2rem] [--glowyx-empty-state-icon:1rem] [--glowyx-empty-state-title:0.875rem] [--glowyx-empty-state-text:0.8125rem] [--glowyx-empty-state-gap:0.75rem]",
+  md: "p-(--glowyx-empty-state-pad,--spacing(6)) [--glowyx-empty-state-media:3rem] [--glowyx-empty-state-icon:1.375rem] [--glowyx-empty-state-title:1rem] [--glowyx-empty-state-text:0.875rem] [--glowyx-empty-state-gap:1rem]",
+  lg: "p-(--glowyx-empty-state-pad,--spacing(8)) [--glowyx-empty-state-media:4rem] [--glowyx-empty-state-icon:1.75rem] [--glowyx-empty-state-title:1.25rem] [--glowyx-empty-state-text:1rem] [--glowyx-empty-state-gap:1.25rem]",
 };
 
 /** The least height when it isn't given one. In a menu it is as high as its text. */
@@ -40,7 +40,8 @@ const heights = { sm: "", md: "min-h-48", lg: "min-h-80" };
 const variants = {
   plain: "",
   card: "rounded-(--glowyx-radius-card,--theme(--radius-xl)) border-(length:--glowyx-line,1px) border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs",
-  dashed: "rounded-lg border border-input border-dashed",
+  dashed:
+    "rounded-(--glowyx-empty-state-radius,--theme(--radius-lg)) border border-input border-dashed",
 };
 
 const layouts = {

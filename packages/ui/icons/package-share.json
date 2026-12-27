@@ -1,0 +1,14 @@
+{
+  "id": "package-share",
+  "title": "Package with arrow out",
+  "category": "logistics",
+  "tags": [
+    "share parcel",
+    "open parcel",
+    "export parcel",
+    "external parcel",
+    "share box",
+    "open box"
+  ],
+  "shapes": [{ "part": "package" }, { "part": "badge-arrow-out" }]
+}

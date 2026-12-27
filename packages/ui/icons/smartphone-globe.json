@@ -1,0 +1,17 @@
+{
+  "id": "smartphone-globe",
+  "title": "Smartphone with globe",
+  "category": "devices",
+  "tags": [
+    "mobile phone online",
+    "public mobile phone",
+    "world mobile phone",
+    "mobile phone language",
+    "cell phone online",
+    "public cell phone"
+  ],
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-globe", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}

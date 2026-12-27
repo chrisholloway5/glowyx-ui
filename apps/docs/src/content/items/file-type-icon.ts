@@ -125,4 +125,11 @@ export default {
   },
   accessibility:
     "Hidden from screen readers, since the file's name beside it has the ending. Alone it needs a label. Each kind has a sign of its own, so the colour is never the only difference. The letters keep 4.5:1, light and dark. In forced colours the sheet is an outline.",
+  variables: [
+    {
+      name: "--glowyx-file-type-icon-size",
+      default: "2rem",
+      description: "How large it is.",
+    },
+  ],
 } as const satisfies Item;

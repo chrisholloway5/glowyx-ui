@@ -1,0 +1,11 @@
+{
+  "id": "math-product",
+  "title": "Product of a series",
+  "category": "math",
+  "tags": ["multiply all", "capital pi", "sequence", "calculus"],
+  "shapes": [
+    { "role": "line", "line": [3.75, 3.75, 20.25, 3.75] },
+    { "role": "line", "line": [6.75, 3.75, 6.75, 20.25] },
+    { "role": "line", "line": [17.25, 3.75, 17.25, 20.25] }
+  ]
+}

@@ -270,6 +270,7 @@ export const DatePickerField = forwardRef<HTMLDivElement, DatePickerFieldProps>(
                 ? words.changeDate(formatDate(day, { locale: settings.locale, dateStyle: "full" }))
                 : words.chooseDate
             }
+            suppressHydrationWarning
           />
         }
       />

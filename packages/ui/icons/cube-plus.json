@@ -1,0 +1,14 @@
+{
+  "id": "cube-plus",
+  "title": "Cube with plus",
+  "category": "design",
+  "tags": [
+    "add 3d model",
+    "new 3d model",
+    "create 3d model",
+    "extra 3d model",
+    "add object",
+    "new object"
+  ],
+  "shapes": [{ "part": "cube" }, { "part": "badge-plus" }]
+}

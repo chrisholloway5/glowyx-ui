@@ -1,0 +1,14 @@
+{
+  "id": "cloud-share",
+  "title": "Cloud with arrow out",
+  "category": "cloud",
+  "tags": [
+    "share hosting",
+    "open hosting",
+    "export hosting",
+    "external hosting",
+    "share online storage",
+    "open online storage"
+  ],
+  "shapes": [{ "part": "cloud" }, { "part": "badge-arrow-out" }]
+}

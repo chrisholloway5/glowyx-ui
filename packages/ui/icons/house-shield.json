@@ -1,0 +1,14 @@
+{
+  "id": "house-shield",
+  "title": "House with shield",
+  "category": "home",
+  "tags": [
+    "home protection",
+    "safe home",
+    "home security",
+    "insured home",
+    "property protection",
+    "safe property"
+  ],
+  "shapes": [{ "part": "home-beside" }, { "part": "badge-shield" }]
+}

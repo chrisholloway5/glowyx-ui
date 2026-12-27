@@ -1,0 +1,14 @@
+{
+  "id": "plane-plus",
+  "title": "Plane with plus",
+  "category": "aviation",
+  "tags": [
+    "add flight",
+    "new flight",
+    "create flight",
+    "extra flight",
+    "add airplane",
+    "new airplane"
+  ],
+  "shapes": [{ "part": "plane" }, { "part": "badge-plus" }]
+}

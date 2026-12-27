@@ -237,4 +237,25 @@ export default {
     limit: 6000,
     why: "A clock that stays right through sleep, reloads and a clock set back, and six parts with the ring and the table of laps.",
   },
+  variables: [
+    {
+      name: "--glowyx-timer-time-text",
+      default: "3rem",
+      description: "How large the time is written. It gets smaller where it would not fit.",
+      part: "timer-clock",
+    },
+    {
+      name: "--glowyx-timer-ring-width",
+      default: "11rem",
+      description: "How wide a ring is, from edge to edge.",
+      part: "timer-display",
+    },
+    {
+      name: "--glowyx-timer-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "What is left of a ring.",
+      part: "timer-ring-rest",
+    },
+  ],
 } as const satisfies Item;

@@ -1,0 +1,7 @@
+{
+  "id": "calendar-tuesday",
+  "title": "Tuesday",
+  "category": "time",
+  "tags": ["tue", "weekday", "every tuesday", "day of the week"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["TU", 12, 12.75] }]
+}

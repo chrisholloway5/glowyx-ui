@@ -1,0 +1,14 @@
+{
+  "id": "vending-machine-cog",
+  "title": "Vending machine settings",
+  "category": "commerce",
+  "tags": [
+    "vending machine settings",
+    "configure vending machine",
+    "manage vending machine",
+    "vending machine options",
+    "snacks settings",
+    "configure snacks"
+  ],
+  "shapes": [{ "part": "vending-machine" }, { "part": "badge-gear" }]
+}

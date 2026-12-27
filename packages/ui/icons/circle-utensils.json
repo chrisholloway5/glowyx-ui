@@ -1,0 +1,17 @@
+{
+  "id": "circle-utensils",
+  "title": "Circle with fork and knife",
+  "category": "shapes",
+  "tags": [
+    "round for lunch",
+    "restaurant round",
+    "round for dinner",
+    "food round",
+    "circle for lunch",
+    "restaurant circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-utensils", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

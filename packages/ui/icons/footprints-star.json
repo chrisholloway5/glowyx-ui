@@ -1,0 +1,14 @@
+{
+  "id": "footprints-star",
+  "title": "Footprints with star",
+  "category": "health",
+  "tags": [
+    "favorite steps",
+    "featured steps",
+    "best steps",
+    "rate steps",
+    "favorite walking",
+    "featured walking"
+  ],
+  "shapes": [{ "part": "footprints-beside" }, { "part": "badge-star" }]
+}

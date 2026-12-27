@@ -24,11 +24,11 @@ const asked = process.argv.flatMap((arg, at) => {
 const opensDocs = asked.length === 0 || asked.some((name) => name === "docs" || name.includes("*"));
 
 const only = onlyPieces();
-/** What the pieces prove by themselves: all of it, or the files of those that ONLY_PIECES names. */
-const items = {
-  testDir: "packages/ui/e2e/items",
-  ...(only && { testMatch: specsOf(only).map((name) => `**/e2e/items/${name}`) }),
-};
+/** What each one proves by itself: all of it, or the files of those that ONLY_PIECES names. */
+const own = (folder: "items" | "templates") => ({
+  testDir: `packages/ui/e2e/${folder}`,
+  ...(only && { testMatch: specsOf(only, folder).map((name) => `**/e2e/${folder}/${name}`) }),
+});
 
 /** These show the pieces' app, which is built once for each run. */
 const withApp = { dependencies: ["pieces-app"] };
@@ -39,8 +39,13 @@ const withApp = { dependencies: ["pieces-app"] };
  * pieces: the checks that hold for every piece, on every example, block and table of variants (needs
  * npm run build).
  * items: what a piece proves by itself, in e2e/items/<id>.spec.ts (needs npm run build). The tests
- * tagged @engines run in Firefox and WebKit as well.
- * ONLY_PIECES="button dialog" leaves `pieces` and `items` with those two (scripts/items/only.ts).
+ * tagged @engines run in Firefox and WebKit as well. With REST_OF_ENGINES=1 those two take all the others
+ * instead (.github/workflows/every-engine.yml). With REACT_18=1 the pages of package, pieces and items are
+ * built with React 18 in place of the newest (packages/ui/e2e/react.ts).
+ * templates: the whole templates, each page of each as a site (needs npm run build, and then
+ * node scripts/templates/build.ts).
+ * ONLY_PIECES="button dialog" leaves `pieces` and `items` with those two, and a template's id leaves
+ * `templates` with that one (scripts/items/only.ts).
  */
 export default defineConfig({
   // Every test opens its own page, so the tests of one file can run on several workers.
@@ -57,7 +62,7 @@ export default defineConfig({
     {
       name: "package",
       testDir: "packages/ui/e2e",
-      testIgnore: ["**/e2e/pieces/**", "**/e2e/items/**"],
+      testIgnore: ["**/e2e/pieces/**", "**/e2e/items/**", "**/e2e/templates/**"],
       use: chromium,
     },
     { name: "pieces-app", testDir: "packages/ui/e2e/pieces", testMatch: "app.setup.ts" },
@@ -67,11 +72,18 @@ export default defineConfig({
       ...withApp,
       use: engine("Desktop Chrome"),
     },
-    { name: "items", ...items, ...withApp, use: engine("Desktop Chrome") },
+    { name: "templates-app", testDir: "packages/ui/e2e/templates", testMatch: "app.setup.ts" },
+    {
+      name: "templates",
+      ...own("templates"),
+      dependencies: ["templates-app"],
+      use: engine("Desktop Chrome"),
+    },
+    { name: "items", ...own("items"), ...withApp, use: engine("Desktop Chrome") },
     ...(["firefox", "webkit"] as const).map((name) => ({
       name: `items-${name}`,
-      ...items,
-      grep: /@engines/,
+      ...own("items"),
+      ...(process.env.REST_OF_ENGINES ? { grepInvert: /@engines/ } : { grep: /@engines/ }),
       ...withApp,
       use: engine(name === "firefox" ? "Desktop Firefox" : "Desktop Safari"),
     })),

@@ -225,7 +225,8 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
         await expect(field, id).toBeFocused();
         await expect(form.getByText("Long"), id).toBeHidden();
         await page.waitForTimeout(100);
-        await expect(field, id).toBeInViewport({ ratio: 1 });
+        // Pages scroll by whole pixels, and a field above which text stands begins between two of them.
+        await expect(field, id).toBeInViewport({ ratio: 0.99 });
       }
     });
   });

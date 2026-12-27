@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import {
   countCanvasCalls,
@@ -30,6 +30,21 @@ describe("the test harness", () => {
 
   it("answers getAnimations with none after a test that set some", () => {
     expect(document.body.getAnimations()).toEqual([]);
+  });
+
+  it("gets frames again after a test whose fake timers went away while jsdom waited for one", async () => {
+    const { container } = render(<button type="button">Save</button>);
+    const button = container.firstElementChild as HTMLButtonElement;
+    // Not while one that the real timers bring is still on its way.
+    await new Promise((done) => requestAnimationFrame(done));
+    vi.useFakeTimers();
+    button.focus();
+    // jsdom takes the focus away with the next frame.
+    button.disabled = true;
+    vi.useRealTimers();
+    const drawn = vi.fn();
+    requestAnimationFrame(drawn);
+    await waitFor(() => expect(drawn).toHaveBeenCalledOnce());
   });
 
   it("tells a ResizeObserver about a new size, and only the one that watches", () => {

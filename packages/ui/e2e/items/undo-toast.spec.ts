@@ -45,7 +45,9 @@ test("Ctrl+Z takes back the last one, and leaves a text field its own", async ({
 
 test("leaving the page makes final what is still open", async ({ page }) => {
   const next = "http://127.0.0.1:4320/items-fixture/next";
-  await page.route(next, (route) => route.fulfill({ contentType: "text/html", body: "Next" }));
+  await page.route(next, (route) =>
+    route.fulfill({ contentType: "text/html", body: "<!doctype html>Next" }),
+  );
   await open(page, "Archive");
   await archive(page).click();
   await archive(page).click();

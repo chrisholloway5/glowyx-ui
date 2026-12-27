@@ -1,7 +1,8 @@
 import { act, cleanup, fireEvent, render, renderHook, screen } from "@testing-library/react";
 import { Profiler, StrictMode, useSyncExternalStore } from "react";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { setReducedMotion, triggerIntersection } from "../../../test/observers.js";
 import { LiveChart, type LiveChartProps, useLiveRows } from "./live-chart.js";
 
@@ -469,5 +470,25 @@ describe("LiveChart", () => {
     const html = renderToString(chart());
     expect(html).toContain("live-chart-path");
     expect(html).toContain("60s ago");
+  });
+
+  it("takes a server's page over as it is for a reader who wants less motion", async () => {
+    const container = document.createElement("div");
+    container.innerHTML = renderToString(chart());
+    document.body.append(container);
+    setReducedMotion(true);
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+    const onRecoverableError = vi.fn();
+    const root = await act(async () => hydrateRoot(container, chart(), { onRecoverableError }));
+    onTestFinished(() => {
+      act(() => root.unmount());
+      container.remove();
+    });
+    expect(consoleError).not.toHaveBeenCalled();
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    // It moves on once a second and not with every frame.
+    const before = shift();
+    await pass(500);
+    expect(shift()).toBe(before);
   });
 });

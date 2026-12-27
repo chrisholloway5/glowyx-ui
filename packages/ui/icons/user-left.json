@@ -1,0 +1,15 @@
+{
+  "id": "user-left",
+  "title": "User with arrow left",
+  "category": "people",
+  "tags": [
+    "previous person",
+    "person back",
+    "incoming person",
+    "receive person",
+    "previous account",
+    "account back"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "user" }, { "part": "badge-arrow-left" }]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "message-key",
+  "title": "Message with key",
+  "category": "communication",
+  "tags": [
+    "comment access",
+    "comment permission",
+    "unlock comment",
+    "comment credentials",
+    "chat access",
+    "chat permission"
+  ],
+  "shapes": [
+    { "part": "message" },
+    { "part": "badge-key", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
+}

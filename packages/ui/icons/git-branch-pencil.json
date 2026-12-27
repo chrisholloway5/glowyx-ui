@@ -1,0 +1,14 @@
+{
+  "id": "git-branch-pencil",
+  "title": "Git branch edit",
+  "category": "development",
+  "tags": [
+    "edit branch",
+    "change branch",
+    "rename branch",
+    "write branch",
+    "edit version control",
+    "change version control"
+  ],
+  "shapes": [{ "part": "git-branch" }, { "part": "badge-pencil" }]
+}

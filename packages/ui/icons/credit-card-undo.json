@@ -1,0 +1,15 @@
+{
+  "id": "credit-card-undo",
+  "title": "Credit card with arrow back",
+  "category": "payments",
+  "tags": [
+    "restore bank card",
+    "undo bank card",
+    "return bank card",
+    "revert bank card",
+    "restore payment card",
+    "undo payment card"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "card" }, { "part": "badge-undo" }]
+}

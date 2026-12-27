@@ -43,11 +43,11 @@ const numberColumn =
   "grid-cols-[minmax(1.5em,max-content)_minmax(0,1fr)] before:invisible before:col-start-1 before:row-start-1 before:h-0 before:overflow-hidden before:pe-[0.35em] before:tabular-nums after:invisible after:col-start-1 after:row-start-1 after:h-0 after:overflow-hidden after:pe-[0.35em] after:tabular-nums";
 
 const listClasses: Record<Marker, string> = {
-  disc: "list-none grid-cols-[auto_minmax(0,1fr)] gap-x-[0.625em]",
-  dash: "list-none grid-cols-[auto_minmax(0,1fr)] gap-x-[0.625em]",
-  check: "list-none grid-cols-[auto_minmax(0,1fr)] gap-x-[0.625em]",
-  cross: "list-none grid-cols-[auto_minmax(0,1fr)] gap-x-[0.625em]",
-  none: "list-none grid-cols-[auto_minmax(0,1fr)] gap-x-[0.625em]",
+  disc: "list-none grid-cols-[auto_minmax(0,1fr)] gap-x-(--glowyx-list-mark-gap,0.625em)",
+  dash: "list-none grid-cols-[auto_minmax(0,1fr)] gap-x-(--glowyx-list-mark-gap,0.625em)",
+  check: "list-none grid-cols-[auto_minmax(0,1fr)] gap-x-(--glowyx-list-mark-gap,0.625em)",
+  cross: "list-none grid-cols-[auto_minmax(0,1fr)] gap-x-(--glowyx-list-mark-gap,0.625em)",
+  none: "list-none grid-cols-[auto_minmax(0,1fr)] gap-x-(--glowyx-list-mark-gap,0.625em)",
   // The digits are those of the page's language where language-styles.css says which.
   number:
     "list-[var(--glowyx-text-digits,decimal)] before:content-[counter(list-item,var(--glowyx-text-digits,decimal))'.'] after:content-[counter(list-item,var(--glowyx-text-digits,decimal))'.']",
@@ -59,16 +59,16 @@ const listClasses: Record<Marker, string> = {
 };
 
 const spacings: Record<Spacing, string> = {
-  tight: "gap-y-[0.125em]",
-  normal: "gap-y-[0.5em]",
-  roomy: "gap-y-[1em]",
+  tight: "gap-y-(--glowyx-list-gap,0.125em)",
+  normal: "gap-y-(--glowyx-list-gap,0.5em)",
+  roomy: "gap-y-(--glowyx-list-gap,1em)",
 };
 
 /** The way to a list inside an item is that to the next item. */
 const nestedSpacings: Record<Spacing, string> = {
-  tight: "mt-[0.125em]",
-  normal: "mt-[0.5em]",
-  roomy: "mt-[1em]",
+  tight: "mt-(--glowyx-list-gap,0.125em)",
+  normal: "mt-(--glowyx-list-gap,0.5em)",
+  roomy: "mt-(--glowyx-list-gap,1em)",
 };
 
 const sizes = {
@@ -248,7 +248,7 @@ export const ListItem = forwardRef<HTMLElement, ListItemProps>(function ListItem
       counts
         ? [
             // The padding widens the gap that browsers leave after a number.
-            "relative col-start-2 ps-[0.25em]",
+            "relative col-start-2 ps-(--glowyx-list-mark-gap,0.25em)",
             isNumber
               ? ["[&::marker]:tabular-nums", toneNumber[tone]]
               : // It keeps its number, unseen, so that the next one is right.

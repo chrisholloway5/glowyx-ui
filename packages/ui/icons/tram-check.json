@@ -1,0 +1,14 @@
+{
+  "id": "tram-check",
+  "title": "Tram with check",
+  "category": "rail",
+  "tags": [
+    "tram done",
+    "approved tram",
+    "confirmed tram",
+    "tram complete",
+    "streetcar done",
+    "approved streetcar"
+  ],
+  "shapes": [{ "part": "tram" }, { "part": "badge-check" }]
+}

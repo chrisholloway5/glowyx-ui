@@ -8,9 +8,14 @@ import { hasPage, itemHref } from "../../apps/docs/src/content/kinds.ts";
 
 const literal = (text: string) => text.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&");
 
+/** What a component may add after the question mark. It is still the same page. */
+const more = (page: string) => (page.includes("\\?") ? "(?:&[^#]*)?" : "(?:\\?[^#]*)?");
+
 /**
  * The addresses in some code, as patterns: `/shop/${page}` is every address under /shop/, and
- * `${pages[sign]}/${id}` every one under an address that the code names elsewhere.
+ * `${pages[sign]}/${id}` every one under an address that the code names elsewhere. `${path}${slug}` has no
+ * slash of its own, so there it is every one under an address that ends in one, such as "/goods/".
+ * `"/orders/{number}/pay"` in a data file is such an address too: the section puts the number in.
  */
 export function addressesIn(code: string): RegExp[] {
   const plain = [...code.matchAll(/"((?:#|\/(?!\/))[^"\n]*)"/g)].map(([, address = ""]) => address);
@@ -22,9 +27,24 @@ export function addressesIn(code: string): RegExp[] {
       return plain.map((start) => [start + next, ...others]);
     },
   );
-  return [...plain.map((address) => [address]), ...made].map(
-    (parts) => new RegExp(`^${parts.map(literal).join(".+")}$`),
+  const isPut = /`\$\{[^}`]*\}\$\{/.test(code);
+  const under = isPut ? plain.filter((address) => /^\/[^?#]+\/$/.test(address)) : [];
+  return [
+    ...plain.map((address) => address.split(/\{\w+\}/)),
+    ...made,
+    ...under.map((address) => [address, ""]),
+  ].map((parts) => {
+    const [page = "", ...part] = parts.map(literal).join(".+").split("#");
+    return new RegExp(`^${[page && page + more(page), ...part].join("#")}$`);
+  });
+}
+
+/** The sections that a stage draws, by its code: a page may stand between its header and its footer there. */
+export function sectionsOn(stage: string): string[] {
+  const found = [...stage.matchAll(/from "(?:\.\.|@)\/blocks\/([^/"]+)\//g)].map(
+    ([, id = ""]) => id,
   );
+  return [...new Set(found)];
 }
 
 /**
@@ -44,6 +64,7 @@ export function madeUpLinks(
   }
   return (page) => {
     const item = pages.get(page);
-    return item ? sources(item).flatMap(addressesIn) : [];
+    // As one, since a section names its addresses in one file and puts them together in another.
+    return item ? addressesIn(sources(item).join("\n")) : [];
   };
 }

@@ -1,0 +1,13 @@
+{
+  "id": "molecule-water",
+  "title": "Water molecule",
+  "category": "science",
+  "tags": ["h2o", "chemistry", "atoms", "compound"],
+  "shapes": [
+    { "role": "body", "circle": [12, 8.25, 5.25] },
+    { "role": "line", "line": [8.75, 12.5, 7, 14.75] },
+    { "role": "body", "circle": [5.25, 17.25, 3] },
+    { "role": "line", "line": [15.25, 12.5, 17, 14.75] },
+    { "role": "body", "circle": [18.75, 17.25, 3] }
+  ]
+}

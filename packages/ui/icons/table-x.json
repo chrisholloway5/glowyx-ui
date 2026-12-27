@@ -1,0 +1,14 @@
+{
+  "id": "table-x",
+  "title": "Table with cross",
+  "category": "text",
+  "tags": [
+    "delete table",
+    "cancel table",
+    "table failed",
+    "close table",
+    "delete spreadsheet",
+    "cancel spreadsheet"
+  ],
+  "shapes": [{ "part": "table" }, { "part": "badge-cross" }]
+}

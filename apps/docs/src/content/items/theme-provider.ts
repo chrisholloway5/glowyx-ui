@@ -126,6 +126,7 @@ export default {
     "theme-provider-settings",
     "theme-provider-forced",
   ],
+  picture: { example: "theme-provider-presets" },
   exampleTitles: {
     "theme-provider-basic": "Light, dark or as the device",
     "theme-provider-presets": "A main colour, a grey and how dark the night is",

@@ -1,0 +1,14 @@
+{
+  "id": "book-open-clock",
+  "title": "Open book with clock",
+  "category": "education",
+  "tags": [
+    "reading history",
+    "recent reading",
+    "scheduled reading",
+    "reading time",
+    "story history",
+    "recent story"
+  ],
+  "shapes": [{ "part": "book-open" }, { "part": "badge-clock" }]
+}

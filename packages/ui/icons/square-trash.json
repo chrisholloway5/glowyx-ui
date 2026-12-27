@@ -1,0 +1,17 @@
+{
+  "id": "square-trash",
+  "title": "Square with bin",
+  "category": "shapes",
+  "tags": [
+    "delete box",
+    "throw away box",
+    "remove box",
+    "discard box",
+    "delete square",
+    "throw away square"
+  ],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-trash", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "eye-check",
+  "title": "Eye with check",
+  "category": "interface",
+  "tags": [
+    "view done",
+    "approved view",
+    "confirmed view",
+    "view complete",
+    "sight done",
+    "approved sight"
+  ],
+  "shapes": [{ "part": "eye-beside" }, { "part": "badge-check" }]
+}

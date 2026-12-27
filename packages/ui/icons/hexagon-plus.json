@@ -1,0 +1,17 @@
+{
+  "id": "hexagon-plus",
+  "title": "Hexagon with plus",
+  "category": "shapes",
+  "tags": [
+    "add hexagon",
+    "new hexagon",
+    "create hexagon",
+    "extra hexagon",
+    "add block",
+    "new block"
+  ],
+  "shapes": [
+    { "part": "hexagon" },
+    { "part": "badge-plus", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

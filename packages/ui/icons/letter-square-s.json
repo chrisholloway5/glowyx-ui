@@ -1,0 +1,10 @@
+{
+  "id": "letter-square-s",
+  "title": "Letter S in a square",
+  "category": "letters",
+  "tags": ["s", "letter s", "key s", "grade s"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 16.5, 3.75] },
+    { "role": "cut", "letters": ["S", 12, 8.25, 7.5] }
+  ]
+}

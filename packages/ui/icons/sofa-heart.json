@@ -1,0 +1,38 @@
+{
+  "id": "sofa-heart",
+  "title": "Sofa with heart",
+  "category": "furniture",
+  "tags": [
+    "loved couch",
+    "liked couch",
+    "couch wishlist",
+    "health couch",
+    "loved living room",
+    "liked living room"
+  ],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[3.75, 17], [3.75, 3.75, 3.75], [20.25, 3.75, 3.75], [20.25, 17]],
+      "close": true
+    },
+    { "role": "cut", "line": [12, 3.75, 12, 12.75] },
+    {
+      "role": "body",
+      "points": [
+        [2.25, 11.25],
+        [6, 11.25],
+        [6, 15.75, 0.75],
+        [18, 15.75, 0.75],
+        [18, 11.25],
+        [21.75, 11.25],
+        [21.75, 20.25],
+        [2.25, 20.25]
+      ],
+      "r": 1.75,
+      "close": true,
+      "clear": 1.5
+    },
+    { "part": "badge-heart" }
+  ]
+}

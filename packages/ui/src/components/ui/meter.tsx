@@ -55,9 +55,9 @@ interface Reading {
 const ReadingContext = createContext<Reading>({ text: "", value: null, band: null });
 
 const heights = {
-  sm: "h-1 [--meter-half:0.125rem]",
-  md: "h-2 [--meter-half:0.25rem]",
-  lg: "h-3 [--meter-half:0.375rem]",
+  sm: "h-(--glowyx-meter-height,--spacing(1)) [--meter-half:calc(var(--glowyx-meter-height,--spacing(1))/2)]",
+  md: "h-(--glowyx-meter-height,--spacing(2)) [--meter-half:calc(var(--glowyx-meter-height,--spacing(2))/2)]",
+  lg: "h-(--glowyx-meter-height,--spacing(3)) [--meter-half:calc(var(--glowyx-meter-height,--spacing(3))/2)]",
 } as const;
 
 const headerClasses = [
@@ -171,6 +171,7 @@ export const Meter = forwardRef<HTMLDivElement, MeterProps>(function Meter(
         data-slot="meter"
         data-size={size}
         data-tone={value === null ? undefined : tone}
+        suppressHydrationWarning
         value={clamped ?? min}
         min={min}
         max={max}
@@ -298,7 +299,7 @@ export const MeterValue = forwardRef<HTMLSpanElement, MeterValueProps>(function 
     >
       {/* Base UI hands on the value held between the limits, and ours is the true one. In a bdi, or "7 of 10" would begin
           with its "of" in a right-to-left page. */}
-      {() => <bdi>{children ? children(text, value, band) : text}</bdi>}
+      {() => <bdi suppressHydrationWarning>{children ? children(text, value, band) : text}</bdi>}
     </BaseMeter.Value>
   );
 });

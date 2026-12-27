@@ -1,0 +1,17 @@
+{
+  "id": "square-pin",
+  "title": "Square with map pin",
+  "category": "shapes",
+  "tags": [
+    "box location",
+    "box place",
+    "nearby box",
+    "track box",
+    "square location",
+    "square place"
+  ],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-pin", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

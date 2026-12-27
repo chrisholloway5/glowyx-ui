@@ -1,0 +1,14 @@
+{
+  "id": "timer-check",
+  "title": "Timer with check",
+  "category": "time",
+  "tags": [
+    "countdown done",
+    "approved countdown",
+    "confirmed countdown",
+    "countdown complete",
+    "timer done",
+    "approved timer"
+  ],
+  "shapes": [{ "part": "timer-beside" }, { "part": "badge-check" }]
+}

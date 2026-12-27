@@ -106,6 +106,7 @@ export default {
     "breadcrumbs-menu-siblings",
     "breadcrumbs-menu-from-data",
   ],
+  picture: { example: "breadcrumbs-menu-siblings", press: "Other projects" },
   exampleTitles: { "breadcrumbs-menu-from-data": "With a router's link" },
   notes: [
     {

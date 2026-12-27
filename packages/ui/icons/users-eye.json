@@ -1,0 +1,18 @@
+{
+  "id": "users-eye",
+  "title": "Users with eye",
+  "category": "people",
+  "tags": [
+    "view people",
+    "preview people",
+    "watch people",
+    "visible people",
+    "view team",
+    "preview team"
+  ],
+  "shapes": [
+    { "part": "user-beside", "move": [6, 0] },
+    { "part": "user-beside", "clear": 1.5 },
+    { "part": "badge-eye" }
+  ]
+}

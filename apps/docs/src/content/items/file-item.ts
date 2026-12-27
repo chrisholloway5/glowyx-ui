@@ -237,4 +237,22 @@ export default {
     'After the name a screen reader hears the kind and the size in full words: "Lease 2026.pdf, PDF, 248 kilobytes". The name is read whole, however short it is drawn, and a tooltip shows it. The buttons are named after the file. The progress is a progress bar. When a file has arrived or failed while it was watched, that is said once. After Try again the focus stays on the file, and not on Remove, which a second press would hit.',
   motion:
     "The bar grows in 150 milliseconds. Without a number it runs along the edge, and with reduced motion it stands there in stripes.",
+  variables: [
+    {
+      name: "--glowyx-file-item-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner.",
+    },
+    {
+      name: "--glowyx-file-item-height",
+      default: "3rem",
+      description: "The least height of a row.",
+    },
+    {
+      name: "--glowyx-file-item-tile-width",
+      default: "10rem",
+      description: "How wide a `tile` is.",
+    },
+  ],
 } as const satisfies Item;

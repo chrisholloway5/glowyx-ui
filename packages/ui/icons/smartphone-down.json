@@ -1,0 +1,17 @@
+{
+  "id": "smartphone-down",
+  "title": "Smartphone with arrow down",
+  "category": "devices",
+  "tags": [
+    "download mobile phone",
+    "mobile phone down",
+    "save mobile phone",
+    "lower mobile phone",
+    "download cell phone",
+    "cell phone down"
+  ],
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-arrow-down", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}

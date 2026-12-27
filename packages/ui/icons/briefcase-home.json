@@ -1,0 +1,14 @@
+{
+  "id": "briefcase-home",
+  "title": "Briefcase with house",
+  "category": "business",
+  "tags": [
+    "home job",
+    "job at home",
+    "household job",
+    "house job",
+    "home portfolio",
+    "portfolio at home"
+  ],
+  "shapes": [{ "part": "briefcase-beside" }, { "part": "badge-home" }]
+}

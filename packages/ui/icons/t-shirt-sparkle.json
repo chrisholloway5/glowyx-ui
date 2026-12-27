@@ -1,0 +1,17 @@
+{
+  "id": "t-shirt-sparkle",
+  "title": "T-shirt with spark",
+  "category": "fashion",
+  "tags": [
+    "clothes with ai",
+    "generate clothes",
+    "smart clothes",
+    "magic clothes",
+    "shirt with ai",
+    "generate shirt"
+  ],
+  "shapes": [
+    { "part": "t-shirt-blank" },
+    { "part": "badge-sparkle", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

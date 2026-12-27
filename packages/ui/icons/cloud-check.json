@@ -1,7 +1,7 @@
 {
   "id": "cloud-check",
   "title": "Cloud with check",
-  "category": "connectivity",
+  "category": "cloud",
   "tags": ["saved", "synced", "backed up", "online"],
   "shapes": [
     {

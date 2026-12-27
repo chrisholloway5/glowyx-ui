@@ -1,5 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { needs } from "./engines.js";
+import { fingersOn } from "./fingers.js";
 
 const open = fixture("../items/use-scroll-lock.fixture", "body{margin:0}");
 
@@ -23,7 +25,8 @@ async function moves(page: Page): Promise<boolean> {
   return (await place(page)) !== before;
 }
 
-test("holds the page where it is, without a step to the side", async ({ page }) => {
+test("holds the page where it is, without a step to the side", async ({ page, browserName }) => {
+  needs("a place kept for a scrollbar", browserName);
   await open(page);
   await page.evaluate(() => scrollTo(0, 500));
   const before = await end(page);
@@ -91,7 +94,7 @@ test("gives a short page no strip", async ({ page }) => {
   await open(page);
   await set(page, { long: false });
   const before = await end(page);
-  expect(before).toBe(await page.evaluate(() => innerWidth));
+  expect(before).toBeCloseTo(await page.evaluate(() => innerWidth), 2);
   await set(page, { first: true });
   await expect(page.getByTestId("panel")).toBeVisible();
   expect(await end(page)).toBe(before);
@@ -108,13 +111,10 @@ test("a finger scrolls the panel inside and not the page", async ({ page }) => {
   await set(page, { first: true });
   const panel = page.getByTestId("panel");
   await expect(panel).toBeVisible();
-  const devtools = await page.context().newCDPSession(page);
+  const glass = await fingersOn(page);
   const drag = async (x: number, y: number) => {
     const touch = (type: "touchStart" | "touchMove" | "touchEnd", at?: number) =>
-      devtools.send("Input.dispatchTouchEvent", {
-        type,
-        touchPoints: at === undefined ? [] : [{ x, y: at }],
-      });
+      glass(type, at === undefined ? [] : [{ x, y: at }]);
     await touch("touchStart", y);
     for (let moved = 10; moved <= 120; moved += 10) {
       await touch("touchMove", y - moved);

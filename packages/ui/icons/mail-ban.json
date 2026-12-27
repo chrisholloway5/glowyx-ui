@@ -1,0 +1,17 @@
+{
+  "id": "mail-ban",
+  "title": "Mail with stop sign",
+  "category": "mail",
+  "tags": [
+    "spam",
+    "blocked email",
+    "no email",
+    "forbidden email",
+    "not allowed email",
+    "blocked message",
+    "junk mail",
+    "unwanted",
+    "filter"
+  ],
+  "shapes": [{ "part": "mail" }, { "part": "badge-ban" }]
+}

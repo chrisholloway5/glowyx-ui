@@ -1,0 +1,18 @@
+{
+  "id": "bicycle-share",
+  "title": "Bicycle with arrow out",
+  "category": "transport",
+  "tags": [
+    "share bike",
+    "open bike",
+    "export bike",
+    "external bike",
+    "share cycling",
+    "open cycling"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "bicycle-beside" },
+    { "part": "badge-arrow-out", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

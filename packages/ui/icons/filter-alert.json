@@ -1,0 +1,14 @@
+{
+  "id": "filter-alert",
+  "title": "Filter with alert",
+  "category": "interface",
+  "tags": [
+    "funnel warning",
+    "funnel problem",
+    "funnel error",
+    "check funnel",
+    "filters warning",
+    "filters problem"
+  ],
+  "shapes": [{ "part": "filter" }, { "part": "badge-alert" }]
+}

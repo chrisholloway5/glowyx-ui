@@ -1,0 +1,17 @@
+{
+  "id": "sticky-note-message",
+  "title": "Sticky note with speech bubble",
+  "category": "work",
+  "tags": [
+    "note comment",
+    "note chat",
+    "note feedback",
+    "discuss note",
+    "memo comment",
+    "memo chat"
+  ],
+  "shapes": [
+    { "part": "sticky-note" },
+    { "part": "badge-message", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

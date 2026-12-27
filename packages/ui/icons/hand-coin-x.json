@@ -1,0 +1,17 @@
+{
+  "id": "hand-coin-x",
+  "title": "Hand with coin with cross",
+  "category": "payments",
+  "tags": [
+    "delete payout",
+    "cancel payout",
+    "payout failed",
+    "close payout",
+    "delete donation",
+    "cancel donation"
+  ],
+  "shapes": [
+    { "part": "hand-coin-beside" },
+    { "part": "badge-cross", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

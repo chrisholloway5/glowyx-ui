@@ -1,0 +1,14 @@
+{
+  "id": "lock-wifi",
+  "title": "Lock with wireless signal",
+  "category": "security",
+  "tags": [
+    "wireless password",
+    "connected password",
+    "smart password",
+    "password online",
+    "wireless access",
+    "connected access"
+  ],
+  "shapes": [{ "part": "lock" }, { "part": "badge-wifi" }]
+}

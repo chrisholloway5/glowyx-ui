@@ -1,0 +1,14 @@
+{
+  "id": "notebook-x",
+  "title": "Notebook with cross",
+  "category": "work",
+  "tags": [
+    "delete journal",
+    "cancel journal",
+    "journal failed",
+    "close journal",
+    "delete notes",
+    "cancel notes"
+  ],
+  "shapes": [{ "part": "notebook" }, { "part": "badge-cross" }]
+}

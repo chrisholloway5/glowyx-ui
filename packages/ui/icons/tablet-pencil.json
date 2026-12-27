@@ -1,0 +1,17 @@
+{
+  "id": "tablet-pencil",
+  "title": "Tablet edit",
+  "category": "devices",
+  "tags": [
+    "edit tablet",
+    "change tablet",
+    "rename tablet",
+    "write tablet",
+    "edit pad",
+    "change pad"
+  ],
+  "shapes": [
+    { "part": "tablet" },
+    { "part": "badge-pencil", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
+}

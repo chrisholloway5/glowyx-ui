@@ -1,0 +1,14 @@
+{
+  "id": "floor-lamp-x",
+  "title": "Floor lamp with cross",
+  "category": "furniture",
+  "tags": [
+    "delete lamp",
+    "cancel lamp",
+    "lamp failed",
+    "close lamp",
+    "delete reading light",
+    "cancel reading light"
+  ],
+  "shapes": [{ "part": "floor-lamp" }, { "part": "badge-cross" }]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "file-vcf",
+  "title": "VCF file",
+  "category": "files",
+  "tags": ["contact file", "address card", "phone book", "share contact"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["VCF", 12, 14.25] }]
+}

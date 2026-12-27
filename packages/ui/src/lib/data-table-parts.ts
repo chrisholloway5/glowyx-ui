@@ -60,8 +60,16 @@ export function nearestTo(element: Element, selector: string): HTMLElement | nul
   return null;
 }
 
-/** The box of the table that a part stands beside. It scrolls, and has the table's name. */
+/** The box of the table that a part stands beside, or of the cards. A table's scrolls, and has its name. */
 export function tableBeside(element: Element): HTMLElement | null {
-  const table = nearestTo(element, "table,[role=grid],[role=treegrid]");
-  return table?.closest<HTMLElement>("[data-slot=table-container]") ?? table;
+  const table = nearestTo(
+    element,
+    "table,[role=grid],[role=treegrid],[data-slot=data-table-cards]",
+  );
+  // A table may stand in a card, and is then none of the ones that are paged.
+  return (
+    table?.closest<HTMLElement>("[data-slot=data-table-cards]") ??
+    table?.closest<HTMLElement>("[data-slot=table-container]") ??
+    table
+  );
 }

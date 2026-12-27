@@ -1,0 +1,14 @@
+{
+  "id": "mail-dots",
+  "title": "Mail with three dots",
+  "category": "mail",
+  "tags": [
+    "more email",
+    "email menu",
+    "email pending",
+    "other email",
+    "more message",
+    "message menu"
+  ],
+  "shapes": [{ "part": "mail" }, { "part": "badge-dots" }]
+}

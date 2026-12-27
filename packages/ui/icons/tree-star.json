@@ -1,0 +1,14 @@
+{
+  "id": "tree-star",
+  "title": "Tree with star",
+  "category": "plants",
+  "tags": [
+    "favorite tree",
+    "featured tree",
+    "best tree",
+    "rate tree",
+    "favorite forest",
+    "featured forest"
+  ],
+  "shapes": [{ "part": "tree" }, { "part": "badge-star" }]
+}

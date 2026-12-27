@@ -1,0 +1,12 @@
+{
+  "id": "greek-epsilon",
+  "title": "Epsilon, a Greek letter",
+  "category": "math",
+  "tags": ["epsilon", "small amount", "error", "science"],
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M17.25 6c-1.5-1.5-3.25-2.25-5.25-2.25-3.25 0-5.25 1.5-5.25 3.75s2 3.75 4.75 3.75h2-2C8 11.25 6 13 6 15.75s2.5 4.5 6 4.5c2.25 0 4.25-.75 5.75-2.5"
+    }
+  ]
+}

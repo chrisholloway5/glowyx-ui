@@ -33,7 +33,7 @@ import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { hasFocusGoneOn } from "../../lib/focus-after-menu.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
-import { navItemClasses } from "../../lib/nav-item-classes.js";
+import { isCurrentPath, navItemClasses } from "../../lib/nav-item-classes.js";
 import { MenuCloseIcon } from "../icons/menu-close-icon.js";
 import { Button, type ButtonProps } from "./button.js";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./collapsible.js";
@@ -347,6 +347,13 @@ export interface MobileNavContentOwnProps {
   title?: ReactNode | undefined;
   /** The name of the close button. Default `"Close"`. */
   closeLabel?: string | undefined;
+  /**
+   * What stands in place of the row with the title and the close button, or `null` for nothing. The title
+   * is then for screen readers alone, and a way out is yours to give: a `DrawerClose`. Not for `from="top"`.
+   */
+  header?: ReactNode | undefined;
+  /** What has the focus once it is open. Default: the first thing in it. Not for `from="top"`. */
+  initialFocus?: RefObject<HTMLElement | null> | undefined;
   /** Where the drawer goes in the page. Default: the end of the body. */
   container?:
     | HTMLElement
@@ -377,7 +384,7 @@ type PanelProps = Omit<MobileNavContentProps, "from">;
 const drawerClasses = [
   "data-[swipe-direction=left]:h-dvh data-[swipe-direction=right]:h-dvh",
   // The strip beside it doesn't grow with large text, which needs the room.
-  "data-[swipe-direction=left]:w-[min(24rem,calc(100vw-min(3rem,15vw)))] data-[swipe-direction=right]:w-[min(24rem,calc(100vw-min(3rem,15vw)))]",
+  "data-[swipe-direction=left]:w-[min(var(--glowyx-mobile-nav-width,24rem),calc(100vw-min(3rem,15vw)))] data-[swipe-direction=right]:w-[min(var(--glowyx-mobile-nav-width,24rem),calc(100vw-min(3rem,15vw)))]",
   // A phone on its side has its camera at one of the ends.
   "pt-[env(safe-area-inset-top)] pe-[max(env(safe-area-inset-left),env(safe-area-inset-right))]",
   "*:data-[slot=drawer-inner]:gap-0 *:data-[slot=drawer-inner]:p-0",
@@ -391,7 +398,7 @@ const fullClasses = [
 ].join(" ");
 
 const DrawerPanel = forwardRef<HTMLDivElement, PanelProps & { full: boolean }>(function DrawerPanel(
-  { full, title = "Menu", closeLabel = "Close", container, className, children, ...props },
+  { full, title = "Menu", closeLabel = "Close", header, container, className, children, ...props },
   ref,
 ) {
   const { open, setOpen, onClosed, contentId, trigger, isJumping } = useNav("MobileNavContent");
@@ -421,19 +428,26 @@ const DrawerPanel = forwardRef<HTMLDivElement, PanelProps & { full: boolean }>(f
         }
         className={cn(drawerClasses, full && fullClasses, className)}
       >
-        <div
-          data-slot="mobile-nav-header"
-          className="flex shrink-0 items-center justify-between gap-2 border-border border-b py-2 ps-5 pe-3"
-        >
-          <DrawerTitle className="min-w-0 text-base">{title}</DrawerTitle>
-          <DrawerClose
-            render={<Button variant="ghost" size="icon-lg" />}
-            data-slot="mobile-nav-close"
-            aria-label={closeLabel}
+        {header === undefined ? (
+          <div
+            data-slot="mobile-nav-header"
+            className="flex shrink-0 items-center justify-between gap-2 border-border border-b py-2 ps-5 pe-3"
           >
-            <XIcon aria-hidden="true" data-slot="mobile-nav-close-icon" className="size-6" />
-          </DrawerClose>
-        </div>
+            <DrawerTitle className="min-w-0 text-base">{title}</DrawerTitle>
+            <DrawerClose
+              render={<Button variant="ghost" size="icon-lg" />}
+              data-slot="mobile-nav-close"
+              aria-label={closeLabel}
+            >
+              <XIcon aria-hidden="true" data-slot="mobile-nav-close-icon" className="size-6" />
+            </DrawerClose>
+          </div>
+        ) : (
+          <>
+            <DrawerTitle className="sr-only">{title}</DrawerTitle>
+            {header}
+          </>
+        )}
         {children}
       </DrawerContent>
     </Drawer>
@@ -441,10 +455,11 @@ const DrawerPanel = forwardRef<HTMLDivElement, PanelProps & { full: boolean }>(f
 });
 
 const TopContent = forwardRef<HTMLDivElement, PanelProps>(function TopContent(
-  // eslint-disable-next-line -- it is only kept out of the rest
-  { title: _title, closeLabel: _close, container: _container, className, children, ...props },
+  { className, children, ...rest },
   forwardedRef,
 ) {
+  // eslint-disable-next-line -- these are only kept out of the rest
+  const { title: _t, closeLabel: _l, container: _c, header: _h, initialFocus: _f, ...props } = rest;
   const { open, setOpen, onClosed, contentId, trigger } = useNav("MobileNavContent");
   const panel = useRef<HTMLDivElement>(null);
   const ref = useMergedRefs<HTMLDivElement>(panel, forwardedRef);
@@ -652,7 +667,7 @@ export interface MobileNavLinkOwnProps {
   current?: boolean | undefined;
   /**
    * Which pages it is current on: "prefix" takes those under its address too, "exact" only itself.
-   * Default `"prefix"`.
+   * Default `"prefix"`, and `"exact"` outside of a list.
    */
   match?: "exact" | "prefix" | undefined;
   /** Stands before the text, hidden from screen readers. */
@@ -660,19 +675,71 @@ export interface MobileNavLinkOwnProps {
 }
 export type MobileNavLinkProps = MobileNavLinkOwnProps & PartProps<"a">;
 
+/** The picture before a name. */
+const Mark = ({ children }: { children: ReactNode }) =>
+  children != null &&
+  children !== false && (
+    <span
+      aria-hidden="true"
+      data-slot="mobile-nav-icon"
+      className="inline-flex h-lh shrink-0 items-center"
+    >
+      {children}
+    </span>
+  );
+
+/** What a press on a link does, in a list or anywhere else. */
+function useFollow(onClick: MobileNavLinkProps["onClick"]) {
+  const { follow, isAgain } = useNav("MobileNavLink");
+  return (event: MouseEvent<HTMLAnchorElement>) => {
+    if (!isAgain()) onClick?.(event);
+    follow(event);
+  };
+}
+
 /**
  * A link. It closes the navigation when it is followed. Pass `render` to use your router's link, and
- * `href` beside it.
+ * `href` beside it. Outside of a `MobileNavList`, in a header or a foot, it has no look of its own.
  */
-export const MobileNavLink = forwardRef<HTMLElement, MobileNavLinkProps>(function MobileNavLink(
+export const MobileNavLink = forwardRef<HTMLElement, MobileNavLinkProps>(
+  function MobileNavLink(props, ref) {
+    const Kind = useContext(ListContext) ? ListLink : LooseLink;
+    return <Kind {...props} ref={ref} />;
+  },
+);
+
+const LooseLink = forwardRef<HTMLElement, MobileNavLinkProps>(function LooseLink(
+  // No other link can win over it here, so it doesn't stand for the pages under its address.
+  { match = "exact", current, icon, children, ...props },
+  ref,
+) {
+  const { path } = useNav("MobileNavLink");
+  const isCurrent = current ?? isCurrentPath(props.href ?? "", path, match);
+  return usePart(
+    "a",
+    "mobile-nav-link",
+    "",
+    {
+      ...props,
+      onClick: useFollow(props.onClick),
+      children: (
+        <>
+          <Mark>{icon}</Mark>
+          {children}
+        </>
+      ),
+    },
+    ref,
+    { "aria-current": isCurrent ? "page" : undefined },
+  );
+});
+
+const ListLink = forwardRef<HTMLElement, MobileNavLinkProps>(function ListLink(
   { current, match, icon, className, children, ...props },
   ref,
 ) {
-  const { levels, follow, isAgain } = useNav("MobileNavLink");
-  const onClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    if (!isAgain()) props.onClick?.(event);
-    follow(event);
-  };
+  const { levels } = useNav("MobileNavLink");
+  const onClick = useFollow(props.onClick);
   const { links, reveal } = useList("MobileNavLink");
   const trail = useContext(TrailContext);
   const { isCurrent } = useCurrentLink(links, { href: props.href, current, match });
@@ -681,35 +748,6 @@ export const MobileNavLink = forwardRef<HTMLElement, MobileNavLinkProps>(functio
   useIsomorphicLayoutEffect(
     () => (isChosen ? reveal(trail) : undefined),
     [isChosen, trail, reveal],
-  );
-  const mark = icon != null && icon !== false && (
-    <span
-      aria-hidden="true"
-      data-slot="mobile-nav-icon"
-      className="inline-flex h-lh shrink-0 items-center"
-    >
-      {icon}
-    </span>
-  );
-  const link = usePart(
-    "a",
-    "mobile-nav-link",
-    cn(rowClasses, trail.length > 0 && innerClasses),
-    {
-      ...props,
-      onClick,
-      className,
-      children: (
-        <>
-          {mark}
-          <span data-slot="mobile-nav-text" className="min-w-0 flex-1">
-            {children}
-          </span>
-        </>
-      ),
-    },
-    ref,
-    { "aria-current": isCurrent ? "page" : undefined },
   );
   if (levels === "drill") {
     return (
@@ -728,7 +766,17 @@ export const MobileNavLink = forwardRef<HTMLElement, MobileNavLinkProps>(functio
   }
   return (
     <li data-slot="mobile-nav-item" className={itemClasses(trail.length)}>
-      {link}
+      <LooseLink
+        {...props}
+        ref={ref}
+        icon={icon}
+        current={isCurrent}
+        className={cn(rowClasses, trail.length > 0 && innerClasses, className)}
+      >
+        <span data-slot="mobile-nav-text" className="min-w-0 flex-1">
+          {children}
+        </span>
+      </LooseLink>
     </li>
   );
 });
@@ -816,15 +864,7 @@ export const MobileNavGroup = forwardRef<HTMLButtonElement, MobileNavGroupProps>
             aria-current={holds && !open ? "true" : undefined}
             className={cn(rowClasses, depth > 0 && innerClasses, className)}
           >
-            {icon != null && icon !== false && (
-              <span
-                aria-hidden="true"
-                data-slot="mobile-nav-icon"
-                className="inline-flex h-lh shrink-0 items-center"
-              >
-                {icon}
-              </span>
-            )}
+            <Mark>{icon}</Mark>
             <span data-slot="mobile-nav-text" className="min-w-0 flex-1">
               {label}
             </span>

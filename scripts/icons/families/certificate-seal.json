@@ -1,0 +1,26 @@
+{
+  "id": "certificate-seal",
+  "title": "Seal",
+  "category": "law",
+  "names": ["award", "quality mark"],
+  "shapes": [{ "part": "rosette" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "dollar",
+    "star",
+    "percent",
+    "heart",
+    "user",
+    "clock",
+    "leaf",
+    "lock",
+    "crown",
+    "cog",
+    "medical",
+    "sparkle"
+  ],
+  "inside": [12, 9.75]
+}

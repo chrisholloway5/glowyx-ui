@@ -1,14 +1,36 @@
 import type { Item } from "../item.ts";
 
-// Without `exports`: the templates take the types and the goods from their own file, and they stay out
-// of glowyx-ui.
 export default {
   kind: "lib",
   id: "shop-data",
   title: "Shop Data",
-  description: "The types and invented goods, orders and people that all shop templates share.",
+  description: "The types and invented goods, orders and people that all sections of a shop share.",
+  exports: [
+    "SHOP_NOW",
+    "ShopAmounts",
+    "ShopDepartment",
+    "ShopMoment",
+    "ShopOrder",
+    "ShopOrderLine",
+    "ShopPhoto",
+    "ShopPrice",
+    "ShopProduct",
+    "ShopReturn",
+    "ShopReview",
+    "ShopSavedAddress",
+    "ShopSettings",
+    "ShopShipment",
+    "ShopShipmentEvent",
+    "ShopSize",
+    "ShopVariant",
+    "sampleAddresses",
+    "sampleOrders",
+    "sampleProducts",
+    "sampleReviews",
+    "sampleShop",
+  ],
   size: {
     limit: 11_500,
-    why: "It is the words of forty-eight products, fifteen orders and twelve reviews. A template that is copied brings what it shows in a file of its own, and takes only the types from here, which weigh nothing.",
+    why: "It is the words of forty-eight products, fifteen orders and twelve reviews. They leave an app with the samples of its sections, and the types weigh nothing.",
   },
 } as const satisfies Item;

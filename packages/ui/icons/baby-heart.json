@@ -1,0 +1,14 @@
+{
+  "id": "baby-heart",
+  "title": "Baby with heart",
+  "category": "people",
+  "tags": [
+    "loved baby",
+    "liked baby",
+    "baby wishlist",
+    "health baby",
+    "loved infant",
+    "liked infant"
+  ],
+  "shapes": [{ "part": "baby-beside" }, { "part": "badge-heart" }]
+}

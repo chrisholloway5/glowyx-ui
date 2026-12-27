@@ -1,0 +1,15 @@
+{
+  "id": "math-interval",
+  "title": "Interval",
+  "category": "math",
+  "tags": ["range", "from to", "closed", "bounds"],
+  "shapes": [
+    { "role": "line", "points": [[6, 5.25], [2.25, 5.25], [2.25, 18.75], [6, 18.75]] },
+    { "role": "line", "points": [[18, 5.25], [21.75, 5.25], [21.75, 18.75], [18, 18.75]] },
+    { "role": "line", "line": [7.5, 12, 16.5, 12] },
+    {
+      "role": "dot",
+      "path": "M5.5 12a2 2 0 1 1 4 0a2 2 0 1 1-4 0zM14.5 12a2 2 0 1 1 4 0a2 2 0 1 1-4 0z"
+    }
+  ]
+}

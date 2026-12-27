@@ -55,7 +55,8 @@ for (let i = 0; i < STILL; i++) {
 
 const percent = (share: number) => `${(share * 100).toFixed(1)}%`;
 
-const mask = "radial-gradient(32rem 15rem,#0000004d 70%,#000)";
+// A quarter is left behind the words: where two specks meet, some engines draw a pixel stronger than either.
+const mask = "radial-gradient(32rem 15rem,#00000040 70%,#000)";
 const falloff = FALLOFF.map(([at, opacity]) =>
   opacity === 0
     ? "transparent"
@@ -82,7 +83,7 @@ export interface ParticlesOwnProps {
    * 500, which a box of 1440 × 800 pixels reaches at `1`. Default `1`.
    */
   density?: number | undefined;
-  /** Fades the specks to 30% behind text in the middle of the section. Default `true`. */
+  /** Fades the specks to a quarter behind text in the middle of the section. Default `true`. */
   quiet?: boolean | undefined;
   /** The light follows a mouse or pen over the parent element. Default `false`. */
   interactive?: boolean | undefined;

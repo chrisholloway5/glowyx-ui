@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { computedColor, fixture } from "../support.js";
+import { needs } from "./engines.js";
 
 const open = fixture("../items/path-pulse.fixture", "body{margin:0;background:#fff}");
 test.use({ viewport: { width: 1300, height: 1200 } });
@@ -110,7 +111,8 @@ test("a light runs along its line, front first, and is outside at both ends", {
   }
 });
 
-test("runs without layout or styles worked out anew", async ({ page }) => {
+test("runs without layout or styles worked out anew", async ({ page, browserName }) => {
+  needs("counts of layouts", browserName);
   await open(page);
   const session = await page.context().newCDPSession(page);
   await session.send("Performance.enable");

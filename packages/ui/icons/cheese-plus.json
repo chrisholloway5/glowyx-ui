@@ -1,0 +1,7 @@
+{
+  "id": "cheese-plus",
+  "title": "Cheese with plus",
+  "category": "food",
+  "tags": ["add cheese", "new cheese", "create cheese", "extra cheese", "add dairy", "new dairy"],
+  "shapes": [{ "part": "cheese" }, { "part": "badge-plus" }]
+}

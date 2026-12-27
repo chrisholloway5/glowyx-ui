@@ -39,9 +39,9 @@ const tones = {
 };
 
 const sizes = {
-  sm: "w-24 [&_[data-detail]]:hidden",
-  md: "w-40",
-  lg: "w-60",
+  sm: "w-(--glowyx-illustration-width,--spacing(24)) [&_[data-detail]]:hidden",
+  md: "w-(--glowyx-illustration-width,--spacing(40))",
+  lg: "w-(--glowyx-illustration-width,--spacing(60))",
 };
 
 /**

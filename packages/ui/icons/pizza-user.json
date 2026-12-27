@@ -1,0 +1,14 @@
+{
+  "id": "pizza-user",
+  "title": "Pizza with person",
+  "category": "food",
+  "tags": [
+    "my pizza",
+    "assigned pizza",
+    "pizza owner",
+    "personal pizza",
+    "my slice",
+    "assigned slice"
+  ],
+  "shapes": [{ "part": "pizza" }, { "part": "badge-user" }]
+}

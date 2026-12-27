@@ -1,0 +1,7 @@
+{
+  "id": "trash-sync",
+  "title": "Trash with round arrow",
+  "category": "interface",
+  "tags": ["refresh trash", "sync trash", "update trash", "renew trash", "refresh bin", "sync bin"],
+  "shapes": [{ "part": "bin" }, { "part": "badge-sync", "inside": true, "move": [-6.75, -4.5] }]
+}

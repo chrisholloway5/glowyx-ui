@@ -1,0 +1,9 @@
+{
+  "id": "hand-coin",
+  "title": "Hand with coin",
+  "category": "payments",
+  "names": ["payout", "donation"],
+  "shapes": [{ "part": "hand-coin-beside" }],
+  "badges": ["plus", "check", "x", "alert", "minus", "star", "user", "search", "percent"],
+  "corner": "top"
+}

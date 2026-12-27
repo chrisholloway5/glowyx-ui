@@ -1,0 +1,14 @@
+{
+  "id": "mail-shield",
+  "title": "Mail with shield",
+  "category": "mail",
+  "tags": [
+    "email protection",
+    "safe email",
+    "email security",
+    "insured email",
+    "message protection",
+    "safe message"
+  ],
+  "shapes": [{ "part": "mail" }, { "part": "badge-shield" }]
+}

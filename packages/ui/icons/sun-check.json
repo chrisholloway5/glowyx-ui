@@ -1,0 +1,14 @@
+{
+  "id": "sun-check",
+  "title": "Sun with check",
+  "category": "weather",
+  "tags": [
+    "sun done",
+    "approved sun",
+    "confirmed sun",
+    "sun complete",
+    "daylight done",
+    "approved daylight"
+  ],
+  "shapes": [{ "part": "sun" }, { "part": "badge-check" }]
+}

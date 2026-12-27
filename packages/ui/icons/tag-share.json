@@ -1,0 +1,14 @@
+{
+  "id": "tag-share",
+  "title": "Tag with arrow out",
+  "category": "offers",
+  "tags": [
+    "share label",
+    "open label",
+    "export label",
+    "external label",
+    "share price tag",
+    "open price tag"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "badge-arrow-out" }]
+}

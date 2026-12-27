@@ -1,0 +1,14 @@
+{
+  "id": "drive-search",
+  "title": "Drive search",
+  "category": "hardware",
+  "tags": [
+    "find hard drive",
+    "look for hard drive",
+    "browse hard drive",
+    "hard drive lookup",
+    "find disk",
+    "look for disk"
+  ],
+  "shapes": [{ "part": "drive-beside" }, { "part": "badge-search" }]
+}

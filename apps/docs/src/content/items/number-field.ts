@@ -153,6 +153,7 @@ export default {
       name: "--glowyx-number-field-step-width",
       default: "revert-layer",
       description: "The width of the plus and the minus; by itself they are square.",
+      part: ["number-field-decrement", "number-field-increment"],
     },
   ],
 } as const satisfies Item;

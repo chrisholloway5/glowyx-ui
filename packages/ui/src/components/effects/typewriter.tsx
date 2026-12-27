@@ -26,7 +26,7 @@ const from =
   "calc(var(--glowyx-typewriter-delay) + var(--glowyx-typewriter-at) * var(--glowyx-typewriter-tick))";
 const half = "var(--glowyx-typewriter-tick) / 2";
 /** The caret's width. Its font size is .78em, which makes a box in the line about .92em tall. */
-const wide = "max(2px,.07em)";
+const wide = "var(--glowyx-typewriter-caret-width,max(2px,.07em))";
 
 // Each phase has a clock with a name of its own: CSS starts no animation again whose name stays.
 const styles = [

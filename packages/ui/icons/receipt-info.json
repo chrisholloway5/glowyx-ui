@@ -1,0 +1,14 @@
+{
+  "id": "receipt-info",
+  "title": "Receipt with info",
+  "category": "billing",
+  "tags": [
+    "about receipt",
+    "receipt details",
+    "receipt information",
+    "more about receipt",
+    "about proof of purchase",
+    "proof of purchase details"
+  ],
+  "shapes": [{ "part": "receipt" }, { "part": "badge-info" }]
+}

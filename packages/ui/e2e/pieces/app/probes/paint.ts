@@ -25,16 +25,29 @@ const overlap = (a: Graphic["box"], b: Graphic["box"]) =>
 /** Every element, in the order of the document. Two pages of the same piece number them alike. */
 const everything = () => Array.from(document.body.querySelectorAll<HTMLElement>("*"));
 
+/** Whether the styles write words into it, as `content: attr(data-line)` does for the number of a line. */
+const isWrittenIn = (el: Element) =>
+  [el, ...el.querySelectorAll("*")].some((part) =>
+    ["::before", "::after"].some(
+      (pseudo) => !/^(none|normal|"\s*")$/.test(getComputedStyle(part, pseudo).content),
+    ),
+  );
+
+/** An empty cell of a table, without a name for a screen reader either: it says nothing to anybody. */
+const emptyCell = "td:empty:not([aria-label], [aria-labelledby], [title])";
+
 /**
  * Whether an element is drawn for its own sake: words, whatever stands among them, a line or a picture
  * that holds nothing else, or the track that a thumb runs in. A box round words isn't: without its
  * colour the words are left.
  */
 function isGraphic(el: Element): boolean {
-  if (el.matches("script, style, br, title, desc, defs *") || decorative(el)) return false;
+  if (el.matches(`script, style, br, title, desc, defs *, ${emptyCell}`) || decorative(el)) {
+    return false;
+  }
   if (!shows(el) || !paints(el)) return false;
   if (!Array.from(el.children).some(shows) || hasWords(el)) return true;
-  if (el.textContent?.trim() || el instanceof SVGElement) return false;
+  if (el.textContent?.trim() || el instanceof SVGElement || isWrittenIn(el)) return false;
   return el.closest(control) !== null || !el.querySelector("svg, img, canvas, video");
 }
 

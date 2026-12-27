@@ -1,0 +1,14 @@
+{
+  "id": "id-card-x",
+  "title": "ID card with cross",
+  "category": "people",
+  "tags": [
+    "delete id card",
+    "cancel id card",
+    "id card failed",
+    "close id card",
+    "delete identification",
+    "cancel identification"
+  ],
+  "shapes": [{ "part": "id-card" }, { "part": "badge-cross" }]
+}

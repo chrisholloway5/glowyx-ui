@@ -1,0 +1,17 @@
+{
+  "id": "sunglasses-x",
+  "title": "Sunglasses with cross",
+  "category": "fashion",
+  "tags": [
+    "delete glasses",
+    "cancel glasses",
+    "glasses failed",
+    "close glasses",
+    "delete shades",
+    "cancel shades"
+  ],
+  "shapes": [
+    { "part": "sunglasses-beside" },
+    { "part": "badge-cross", "clear": 0, "move": [-6.75, -13.5] }
+  ]
+}

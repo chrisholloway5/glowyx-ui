@@ -1,0 +1,14 @@
+{
+  "id": "flag-search",
+  "title": "Flag search",
+  "category": "favorites",
+  "tags": [
+    "find flag",
+    "look for flag",
+    "browse flag",
+    "flag lookup",
+    "find goal",
+    "look for goal"
+  ],
+  "shapes": [{ "part": "flag" }, { "part": "badge-search" }]
+}

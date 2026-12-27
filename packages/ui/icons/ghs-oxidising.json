@@ -1,0 +1,16 @@
+{
+  "id": "ghs-oxidising",
+  "title": "Oxidising substance",
+  "category": "signs",
+  "tags": ["oxygen", "ghs", "chemical label", "hazard", "safety"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[12, 1.75], [22.25, 12], [12, 22.25], [1.75, 12]],
+      "close": true,
+      "r": 1.5
+    },
+    { "part": "badge-flame", "inside": true, "move": [-6.75, -10] },
+    { "role": "cut", "line": [10.5, 15.75, 13.5, 15.75] }
+  ]
+}

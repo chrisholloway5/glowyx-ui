@@ -1,0 +1,7 @@
+{
+  "id": "bug-question",
+  "title": "Bug with question mark",
+  "category": "development",
+  "tags": ["bug help", "unknown bug", "bug missing", "which bug", "defect help", "unknown defect"],
+  "shapes": [{ "part": "bug" }, { "part": "badge-question" }]
+}

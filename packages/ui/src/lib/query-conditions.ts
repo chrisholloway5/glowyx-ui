@@ -78,6 +78,14 @@ export interface QueryField<Row = unknown> {
   editor?: ComponentType<QueryEditorProps> | undefined;
 }
 
+export interface QueryTestOptions {
+  /**
+   * Whose day a `Date` in a record counts on, such as `"Europe/Rome"`. Default: where the code runs,
+   * which on a server is seldom the reader's. A text such as "2026-12-24" is the same day everywhere.
+   */
+  timeZone?: string | undefined;
+}
+
 /** Everything that is said, in English unless you give it. */
 export interface QueryWords {
   /** The labels of the operators, by their `value`. */
@@ -171,14 +179,35 @@ const fold = (text: string) =>
     .trim();
 
 const twoDigits = (number: number) => String(number).padStart(2, "0");
+const textOfDay = (year: number, month: number, day: number) =>
+  `${String(year).padStart(4, "0")}-${twoDigits(month)}-${twoDigits(day)}`;
 
-/** The day of a date, as "2026-12-24". A `Date` gives the day it is where the code runs. */
-function dayOf(value: unknown): string | undefined {
+const formats = new Map<string, Intl.DateTimeFormat>();
+
+/** The day of a moment in a zone, as "2026-12-24". Without a zone the day it is where the code runs. */
+export function dayInZone(date: Date, timeZone: string | undefined): string {
+  if (timeZone === undefined) {
+    return textOfDay(date.getFullYear(), date.getMonth() + 1, date.getDate());
+  }
+  let format = formats.get(timeZone);
+  if (!format) {
+    // Kept, as making one takes longer than all that is done with it for a row.
+    format = new Intl.DateTimeFormat("en-US", {
+      timeZone,
+      year: "numeric",
+      month: "numeric",
+      day: "numeric",
+    });
+    formats.set(timeZone, format);
+  }
+  const [month = 0, day = 0, year = 0] = format.format(date).split("/").map(Number);
+  return textOfDay(year, month, day);
+}
+
+/** The day of a date, as "2026-12-24". */
+function dayOf(value: unknown, timeZone: string | undefined): string | undefined {
   if (value instanceof Date) {
-    const year = String(value.getFullYear()).padStart(4, "0");
-    return Number.isNaN(value.getTime())
-      ? undefined
-      : `${year}-${twoDigits(value.getMonth() + 1)}-${twoDigits(value.getDate())}`;
+    return Number.isNaN(value.getTime()) ? undefined : dayInZone(value, timeZone);
   }
   const [day] = (typeof value === "string" && /^\d{4}-\d\d-\d\d(?!\d)/.exec(value)) || [];
   if (!day) return undefined;
@@ -193,8 +222,12 @@ function dayOf(value: unknown): string | undefined {
 function comparable(
   kind: QueryField["kind"],
   value: unknown,
+  timeZone?: string | undefined,
 ): string | number | boolean | undefined {
-  if (kind === "date") return dayOf(value);
+  // A choice of days is told by their names, as `facetCounts` does.
+  if (kind === "date" || (kind === "choice" && value instanceof Date)) {
+    return dayOf(value, timeZone);
+  }
   if (kind === "boolean") {
     return value === true || value === "true"
       ? true
@@ -250,6 +283,7 @@ function judge<Row>(
   condition: QueryCondition,
   record: Row,
   fields: readonly QueryField<Row>[],
+  { timeZone }: QueryTestOptions = {},
 ): boolean | undefined {
   const ready = whole(condition, fields);
   if (!ready) return undefined;
@@ -264,7 +298,7 @@ function judge<Row>(
   const has = listOf(value)
     // A record may hold a moment as its milliseconds.
     .map((one) => (field.kind === "date" && typeof one === "number" ? new Date(one) : one))
-    .map((one) => comparable(field.kind, one))
+    .map((one) => comparable(field.kind, one, timeZone))
     .filter((one) => one !== undefined);
   /** Whether any value of the record stands so to any value of the condition. */
   const any = (
@@ -323,8 +357,9 @@ export function testCondition<Row>(
   condition: QueryCondition,
   record: Row,
   fields: readonly QueryField<Row>[],
+  options?: QueryTestOptions,
 ): boolean {
-  return judge(condition, record, fields) ?? true;
+  return judge(condition, record, fields, options) ?? true;
 }
 
 const isList = (query: QueryInput): query is readonly QueryCondition[] => Array.isArray(query);
@@ -340,9 +375,10 @@ export function testQuery<Row>(
   query: QueryInput,
   record: Row,
   fields: readonly QueryField<Row>[],
+  options?: QueryTestOptions,
 ): boolean {
   const answer = (part: QueryCondition | QueryNode): boolean | undefined => {
-    if (!isGroup(part)) return judge(part, record, fields);
+    if (!isGroup(part)) return judge(part, record, fields, options);
     const answers = part.rules.map(answer).filter((one) => one !== undefined);
     if (answers.length === 0) return undefined;
     const met = part.combinator === "or" ? answers.includes(true) : !answers.includes(false);

@@ -1,5 +1,6 @@
 import { type Browser, expect, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { fingersOn } from "./fingers.js";
 
 const show = fixture("../items/use-pan-zoom.fixture");
 async function open(page: Page) {
@@ -141,16 +142,16 @@ test("two quick presses enlarge it, and two more show it whole", async ({ page }
   await expect.poll(() => view(page)).toEqual({ x: 0.5, y: 0.5, zoom: 1 });
 });
 
-/** Fingers, as the browser itself sends them on: only Chromium lets a test do that. */
+/** Fingers, as the browser itself sends them on. */
 async function touchPage(browser: Browser) {
   const page = await browser.newPage({ hasTouch: true });
   await open(page);
-  const session = await page.context().newCDPSession(page);
+  const glass = await fingersOn(page);
   const touch = (type: "touchStart" | "touchMove" | "touchEnd", ...points: [number, number][]) =>
-    session.send("Input.dispatchTouchEvent", {
+    glass(
       type,
-      touchPoints: points.map(([x, y], id) => ({ x, y, id })),
-    });
+      points.map(([x, y], id) => ({ x, y, id })),
+    );
   return { page, touch };
 }
 

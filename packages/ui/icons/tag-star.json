@@ -1,0 +1,17 @@
+{
+  "id": "tag-star",
+  "title": "Tag with star",
+  "category": "offers",
+  "tags": [
+    "price tag new",
+    "favorite label",
+    "featured label",
+    "best label",
+    "rate label",
+    "favorite price tag",
+    "new product",
+    "arrival",
+    "label"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "badge-star" }]
+}

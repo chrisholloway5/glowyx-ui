@@ -1,0 +1,14 @@
+{
+  "id": "heater-alert",
+  "title": "Heater with alert",
+  "category": "appliances",
+  "tags": [
+    "radiator warning",
+    "radiator problem",
+    "radiator error",
+    "check radiator",
+    "heating warning",
+    "heating problem"
+  ],
+  "shapes": [{ "part": "heater" }, { "part": "badge-alert" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "globe-cog",
+  "title": "Globe settings",
+  "category": "connectivity",
+  "tags": [
+    "website settings",
+    "configure website",
+    "manage website",
+    "website options",
+    "internet settings",
+    "configure internet"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-gear" }]
+}

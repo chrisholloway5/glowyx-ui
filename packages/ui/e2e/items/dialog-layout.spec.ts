@@ -86,3 +86,34 @@ test("one at the top holds its upper edge while it grows", async ({ page }) => {
   expect(after.y).toBe(before.y);
   expect(after.height).toBeGreaterThan(before.height);
 });
+
+test("a high head and foot leave the body a place to read in, and the window scrolls to them", {
+  tag: "@engines",
+}, async ({ page }) => {
+  const { dialog, body } = await show(page, "Tight 40", 320, 480);
+  // 8rem.
+  await expect.poll(async () => (await box(body)).height).toBeCloseTo(128, 0);
+  const done = dialog.getByRole("button", { name: "Done" });
+  await dialog.evaluate((el) => el.scrollTo(0, el.scrollHeight));
+  await expect.poll(async () => (await box(done)).bottom).toBeLessThanOrEqual(480);
+  await dialog.getByLabel("Note").focus();
+  await expect(dialog.getByLabel("Note")).toBeInViewport({ ratio: 0.9 });
+});
+
+test("a short body gets no more room than it needs, also when it gets shorter", {
+  tag: "@engines",
+}, async ({ page }) => {
+  const { body } = await show(page, "Tight 0", 320, 480);
+  const height = async () => (await box(body)).height;
+  const unseen = () => body.evaluate((el) => el.scrollHeight - el.clientHeight);
+  // One field and the padding.
+  await expect.poll(unseen).toBe(0);
+  const short = await height();
+  expect(short).toBeLessThan(60);
+  await body.evaluate((el) => {
+    el.insertAdjacentHTML("beforeend", '<div id="more" style="height:300px"></div>');
+  });
+  await expect.poll(height).toBeCloseTo(128, 0);
+  await body.evaluate((el) => el.querySelector("#more")?.remove());
+  await expect.poll(height).toBeCloseTo(short, 0);
+});

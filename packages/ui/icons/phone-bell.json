@@ -1,0 +1,17 @@
+{
+  "id": "phone-bell",
+  "title": "Phone with bell",
+  "category": "calls",
+  "tags": [
+    "call reminder",
+    "call notification",
+    "call alarm",
+    "notify about call",
+    "telephone reminder",
+    "telephone notification"
+  ],
+  "shapes": [
+    { "part": "phone" },
+    { "part": "badge-bell", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "memory-card-lock",
+  "title": "Memory card with lock",
+  "category": "hardware",
+  "tags": [
+    "private sd card",
+    "locked sd card",
+    "protected sd card",
+    "secure sd card",
+    "private memory",
+    "locked memory"
+  ],
+  "shapes": [
+    { "part": "memory-card" },
+    { "part": "badge-lock", "inside": true, "move": [-6.75, -3] }
+  ]
+}

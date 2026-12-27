@@ -1,0 +1,14 @@
+{
+  "id": "key-star",
+  "title": "Key with star",
+  "category": "security",
+  "tags": [
+    "favorite access key",
+    "featured access key",
+    "best access key",
+    "rate access key",
+    "favorite credential",
+    "featured credential"
+  ],
+  "shapes": [{ "part": "key-beside" }, { "part": "badge-star" }]
+}

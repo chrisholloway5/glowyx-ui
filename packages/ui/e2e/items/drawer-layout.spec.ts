@@ -65,7 +65,7 @@ for (const [side, outwards] of [
     await page.mouse.move(x, y);
     await page.mouse.down();
     await page.mouse.move(x + outwards * 50, y, { steps: 5 });
-    expect((await box(drawer)).width).toBeCloseTo(450, 0);
+    await expect.poll(async () => (await box(drawer)).width).toBeCloseTo(450, 0);
     await expect(drawer.getByRole("status").first()).toBeEmpty();
     await page.mouse.move(x + outwards * 400, y, { steps: 5 });
     await page.mouse.up();
@@ -120,4 +120,16 @@ test("in a bar with very large text nothing lies on anything else", async ({ pag
       expect(apart).toBe(true);
     }
   });
+});
+
+test("a high head and foot leave the body a place to read in", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 480 });
+  const drawer = await show(page, "Tight");
+  const body = drawer.locator("[data-slot=drawer-body]");
+  await expect.poll(async () => (await box(body)).height).toBeCloseTo(128, 0);
+  const done = drawer.getByRole("button", { name: "Done" });
+  await done.scrollIntoViewIfNeeded();
+  await expect.poll(async () => (await box(done)).bottom).toBeLessThanOrEqual(480);
 });

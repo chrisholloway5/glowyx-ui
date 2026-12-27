@@ -50,16 +50,38 @@ function App() {
     // Until the pixels are there, and not only the orders for them.
     context.getImageData(0, 0, 1, 1);
     const drawn = performance.now() - from;
+    // What the browser itself needs for as many pictures as large as a point, all copied from one place.
+    const dot = document.createElement("canvas");
+    dot.width = 24;
+    dot.height = 24;
+    dot.getContext("2d")?.fillRect(4, 4, 16, 16);
+    const bareFrom = performance.now();
+    context.setTransform(1, 0, 0, 1, 0, 0);
+    for (const { x, y } of many) {
+      context.drawImage(
+        dot,
+        0,
+        0,
+        24,
+        24,
+        Math.round(x * 12) - 12,
+        Math.round(y * 5.12) - 12,
+        24,
+        24,
+      );
+    }
+    context.getImageData(0, 0, 1, 1);
+    const bare = performance.now() - bareFrom;
     findPoint(many, { x: 1, y: 1, ...size });
     const start = performance.now();
     for (let i = 0; i < 100; i++) findPoint(many, { x: i * 6, y: 128, ...size });
-    out.textContent = `${drawn} ${(performance.now() - start) / 100}`;
+    out.textContent = `${drawn} ${(performance.now() - start) / 100} ${bare}`;
   };
 
   return (
     <main>
-      <div id="theme" style={{ transition: "color 5s" }}>
-        <canvas ref={ref} style={{ display: "block", width: 400, height: 100 }} />
+      <div id="theme" style={{ transition: "color 5s", width: 400, height: 100 }}>
+        <canvas ref={ref} style={{ display: "block", width: "100%", height: "100%" }} />
       </div>
       <button type="button" onClick={measure}>
         Measure

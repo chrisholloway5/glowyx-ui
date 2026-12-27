@@ -1,0 +1,14 @@
+{
+  "id": "playlist-search",
+  "title": "Playlist search",
+  "category": "audio",
+  "tags": [
+    "find playlist",
+    "look for playlist",
+    "browse playlist",
+    "playlist lookup",
+    "find queue",
+    "look for queue"
+  ],
+  "shapes": [{ "part": "playlist" }, { "part": "badge-search" }]
+}

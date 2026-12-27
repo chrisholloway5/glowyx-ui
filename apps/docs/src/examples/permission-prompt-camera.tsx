@@ -15,6 +15,7 @@ function Preview({ stream, onStop }: { stream: MediaStream; onStop: () => void }
     <div className="flex w-full max-w-md flex-col items-start gap-3">
       <video
         ref={video}
+        tabIndex={-1}
         autoPlay
         muted
         playsInline

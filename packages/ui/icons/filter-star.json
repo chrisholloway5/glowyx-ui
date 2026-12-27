@@ -1,0 +1,14 @@
+{
+  "id": "filter-star",
+  "title": "Filter with star",
+  "category": "interface",
+  "tags": [
+    "favorite funnel",
+    "featured funnel",
+    "best funnel",
+    "rate funnel",
+    "favorite filters",
+    "featured filters"
+  ],
+  "shapes": [{ "part": "filter" }, { "part": "badge-star" }]
+}

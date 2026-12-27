@@ -1,0 +1,14 @@
+{
+  "id": "globe-sync",
+  "title": "Globe with round arrow",
+  "category": "connectivity",
+  "tags": [
+    "refresh website",
+    "sync website",
+    "update website",
+    "renew website",
+    "refresh internet",
+    "sync internet"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-sync" }]
+}

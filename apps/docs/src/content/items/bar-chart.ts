@@ -201,4 +201,26 @@ export default {
   accessibility:
     "The chart is a figure named by label. Its plot is one stop in the Tab order: the arrow keys move from bar to bar, and screen readers read each bar's label and values as they would a slider. Pointer users hover. Touch users tap or slide sideways, and the page still scrolls. A table of every value follows the plot for screen readers. Use description to say what the chart shows. Series differ in colour, fill and legend order, never in colour alone. Without locale, numbers are in US English until the page hydrates, then in the visitor's language. Plain horizontal bars show every label and value as text, so nothing waits behind hover, and they add no tab stop. With goals or earlier values the slider says those too, with the change and whether a goal is reached; with a picked bar it ends with selected, and a button below the chart picks and lets go of a bar without a keyboard.",
   motion: `${chartMotionNote("Bars")} On a Chart Frame they glide in 200 ms, and with reduced motion not at all.`,
+  variables: [
+    {
+      name: "--glowyx-bar-chart-bar-width",
+      default: "3rem",
+      description:
+        "How wide a bar that stands gets at most, in every chart with bars that has the bar size `auto`.",
+      part: "bar-chart-bar",
+    },
+    {
+      name: "--glowyx-bar-chart-bar-height",
+      default: "1rem",
+      description:
+        "How high a bar that lies is, or gets at most, in every chart with bars that has the bar size `auto`.",
+      part: "bar-chart-bar",
+    },
+    {
+      name: "--glowyx-bar-chart-gap",
+      default: "0.125rem",
+      description: "The space between two bars side by side.",
+      part: ["bar-chart-group", "bar-chart-track-group"],
+    },
+  ],
 } as const satisfies Item;

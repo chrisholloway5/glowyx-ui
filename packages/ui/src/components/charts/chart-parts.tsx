@@ -11,7 +11,7 @@ import type {
   RefObject,
 } from "react";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { flushSync } from "react-dom";
+import { watchSizes } from "../../lib/chart-sizes.js";
 import {
   barFills,
   colorOf,
@@ -25,6 +25,7 @@ import {
   xPercent,
   yPercent,
 } from "../../lib/chart-utils.js";
+import { goesBack } from "../../lib/goes-back.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 
 /** `useLayoutEffect`, but on a server, where React 18 warns about it. */
@@ -318,6 +319,10 @@ function useChartCursor(
       onKeyDown: (event: KeyboardEvent<HTMLInputElement>) => {
         // From here on the keyboard has the tooltip, so it goes when the focus does.
         setTouch(false);
+        if (goesBack(event)) {
+          event.preventDefault();
+          return;
+        }
         if (IGNORED_KEYS.includes(event.key)) return;
         escaped.current = false;
         if (event.key === "PageUp" || event.key === "PageDown") {
@@ -397,7 +402,7 @@ function DrawnChart({
   // Before the browser paints, or new rows would show a frame with the server's labels first.
   useBrowserLayoutEffect(() => {
     const axis = axisRef.current;
-    if (!axis || typeof ResizeObserver === "undefined") return;
+    if (!axis) return;
     const measure = () => {
       const widths = Array.from(axis.children, (item) => item.scrollWidth);
       const next = fitStride(widths, axis.clientWidth, mode);
@@ -407,16 +412,8 @@ function DrawnChart({
         last?.key === labelsKey && last.stride === next ? last : { key: labelsKey, stride: next },
       );
     };
-    // A browser calls this once on observe, so the labels are measured without reading layout elsewhere.
-    const observer = new ResizeObserver((entries) => {
-      // A label alone waits for the next frame: in this one its size may change again, which browsers report as an error.
-      if (entries.some(({ target }) => target === axis)) flushSync(measure);
-      else measure();
-    });
-    observer.observe(axis);
     // Their text can get wider without the axis, by a font that comes late or a visitor's own letter spacing.
-    for (const label of axis.children) observer.observe(label);
-    return () => observer.disconnect();
+    return watchSizes([axis, ...axis.children], measure, axis);
   }, [mode, labelsKey]);
 
   // Both props stay the same while only the cursor moves, so a pointer's every move builds no number format.
@@ -453,7 +450,7 @@ function DrawnChart({
   const halfBand = mode === "band" ? `${50 / count}cqi` : "0px";
   const halfBars =
     mode === "band"
-      ? `min(${40 / count}cqi, ${series.length * 1.5}rem + ${series.length - 1}px)`
+      ? `min(${40 / count}cqi, ${series.length / 2} * var(--glowyx-bar-chart-bar-width,3rem) + ${(series.length - 1) / 2} * var(--glowyx-bar-chart-gap,0.125rem))`
       : "0px";
 
   return (
@@ -466,6 +463,7 @@ function DrawnChart({
         data-base-ui-swipe-ignore="x"
         className="@container relative mt-2 ml-(--chart-gutter) min-h-0 flex-1 touch-pan-y touch-pinch-zoom rounded-md has-[input:focus-visible]:outline-hidden has-[input:focus-visible]:ring-(length:--glowyx-ring-width,3px) has-[input:focus-visible]:ring-ring"
         style={{ "--chart-gutter": gutter } as CSSProperties}
+        suppressHydrationWarning
         {...cursor.plot}
       >
         <div
@@ -481,7 +479,7 @@ function DrawnChart({
               style={{ top: `${tick.y}%`, translate: "0 -50%" }}
             >
               {/* A right-to-left page would move a minus sign to the number's other end. */}
-              <bdi>{tickTexts[i]}</bdi>
+              <bdi suppressHydrationWarning>{tickTexts[i]}</bdi>
             </span>
           ))}
         </div>
@@ -499,6 +497,7 @@ function DrawnChart({
           max={count - 1}
           step={1}
           value={current}
+          suppressHydrationWarning
           {...cursor.input}
         />
         {cursor.active === null ? null : (
@@ -507,7 +506,7 @@ function DrawnChart({
             data-slot={`${chart}-tooltip`}
             data-side={tipSide}
             className={cn(
-              "pointer-events-none absolute top-0 z-10 w-max max-w-[min(16rem,100%)] rounded-lg border border-border bg-popover px-3 py-2 text-popover-foreground wrap-break-word",
+              "pointer-events-none absolute top-0 z-10 w-max max-w-[min(var(--glowyx-chart-tooltip-width,16rem),100%)] rounded-(--glowyx-chart-tooltip-radius,--theme(--radius-lg)) border border-border bg-popover px-(--glowyx-chart-tooltip-pad,--spacing(3)) py-[calc(var(--glowyx-chart-tooltip-pad,--spacing(3))*2/3)] text-popover-foreground wrap-break-word",
               popupClasses.shadow,
               "data-[side=right]:left-(--chart-near) data-[side=right]:translate-x-(--chart-clear)",
               "data-[side=left]:right-(--chart-near) data-[side=left]:translate-x-[calc(-1*var(--chart-clear))]",
@@ -568,6 +567,7 @@ function DrawnChart({
             "--chart-label-slot": labelSlot(count, currentStride, mode),
           } as CSSProperties
         }
+        suppressHydrationWarning
       >
         {rows.map((row, i) => {
           const at = x(i);
@@ -594,7 +594,12 @@ function DrawnChart({
         })}
       </div>
       {description ? (
-        <p data-slot={`${chart}-description`} id={descriptionId} className="sr-only">
+        <p
+          data-slot={`${chart}-description`}
+          id={descriptionId}
+          className="sr-only"
+          suppressHydrationWarning
+        >
           {description}
         </p>
       ) : null}
@@ -620,7 +625,9 @@ function DrawnChart({
                 {series.map((item, s) => {
                   const value = valueAt(s, i);
                   return (
-                    <td key={item.key}>{value === null ? noValueLabel : formatValue(value)}</td>
+                    <td key={item.key} suppressHydrationWarning>
+                      {value === null ? noValueLabel : formatValue(value)}
+                    </td>
                   );
                 })}
               </tr>

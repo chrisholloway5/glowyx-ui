@@ -1,0 +1,7 @@
+{
+  "id": "file-rb",
+  "title": "Ruby file",
+  "category": "files",
+  "tags": ["ruby", "script", "gem", "code"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["RB", 12, 14.25] }]
+}

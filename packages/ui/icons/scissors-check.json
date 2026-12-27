@@ -1,0 +1,14 @@
+{
+  "id": "scissors-check",
+  "title": "Scissors with check",
+  "category": "design",
+  "tags": [
+    "cut done",
+    "approved cut",
+    "confirmed cut",
+    "cut complete",
+    "haircut done",
+    "approved haircut"
+  ],
+  "shapes": [{ "part": "scissors-beside" }, { "part": "badge-check" }]
+}

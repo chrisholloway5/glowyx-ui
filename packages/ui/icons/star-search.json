@@ -1,0 +1,14 @@
+{
+  "id": "star-search",
+  "title": "Star search",
+  "category": "favorites",
+  "tags": [
+    "find favorite",
+    "look for favorite",
+    "browse favorite",
+    "favorite lookup",
+    "find rating",
+    "look for rating"
+  ],
+  "shapes": [{ "part": "star" }, { "part": "badge-search" }]
+}

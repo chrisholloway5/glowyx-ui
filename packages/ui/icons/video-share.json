@@ -1,0 +1,17 @@
+{
+  "id": "video-share",
+  "title": "Video with arrow out",
+  "category": "video",
+  "tags": [
+    "share video camera",
+    "open video camera",
+    "export video camera",
+    "external video camera",
+    "share film",
+    "open film"
+  ],
+  "shapes": [
+    { "part": "video" },
+    { "part": "badge-arrow-out", "inside": true, "scale": 1.25, "move": [-9.75, -6.75] }
+  ]
+}

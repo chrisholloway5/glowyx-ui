@@ -1,0 +1,29 @@
+{
+  "id": "tv",
+  "title": "Television",
+  "category": "video",
+  "names": ["television", "tv set"],
+  "shapes": [{ "part": "tv" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "wifi",
+    "star",
+    "play",
+    "heart",
+    "pause",
+    "search",
+    "music",
+    "clock",
+    "user",
+    "lock",
+    "moon",
+    "cog",
+    "dollar",
+    "off",
+    "sync"
+  ],
+  "inside": [9.75, 14.25]
+}

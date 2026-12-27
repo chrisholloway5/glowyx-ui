@@ -24,13 +24,16 @@ const wear = (page: Page, tailwind: string) =>
     apps.textContent = "";
   }, tailwind);
 
-/** The margins, paddings and lines of each part of ours, by its name and its place among those. */
+/**
+ * The margins, paddings and lines of each part of ours, by its name and its place among those, and of the
+ * plain elements in a Prose.
+ */
 const boxes = (page: Page) =>
   page.evaluate(() => {
     const count = new Map<string, number>();
     const found: Record<string, string> = {};
-    for (const el of document.querySelectorAll<HTMLElement>("[data-slot]")) {
-      const slot = el.dataset.slot ?? "";
+    for (const el of document.querySelectorAll<HTMLElement>("[data-slot],[data-prose]>*")) {
+      const slot = el.dataset.slot ?? el.localName;
       const at = count.get(slot) ?? 0;
       count.set(slot, at + 1);
       const style = getComputedStyle(el);
@@ -41,7 +44,9 @@ const boxes = (page: Page) =>
           `border-${side}-width`,
           `border-${side}-style`,
         ].map((name) => style.getPropertyValue(name));
-        return `${side} ${margin} ${padding} ${line} ${look}`;
+        // Without a reset a plain element has no style for the line that it hasn't got.
+        const kind = line === "0px" && !el.dataset.slot ? "" : look;
+        return `${side} ${margin} ${padding} ${line} ${kind}`;
       });
       found[`${slot} ${at + 1}`] = sides.join(", ");
     }
@@ -68,7 +73,7 @@ for (const { app, host, known } of [
   }) => {
     await open(page, { host });
     const prebuilt = await boxes(page);
-    expect(Object.keys(prebuilt).length).toBeGreaterThan(150);
+    expect(Object.keys(prebuilt).length).toBeGreaterThan(300);
     await wear(page, await withTailwind());
     expect(prebuilt).toEqual({ ...(await boxes(page)), ...known });
   });

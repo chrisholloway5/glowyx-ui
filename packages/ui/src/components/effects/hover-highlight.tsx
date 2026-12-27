@@ -26,16 +26,16 @@ import { type OffsetBox, offsetBox } from "../../lib/offset-box.js";
 
 /** What the pane looks like. Until a script has measured it, the current item draws the same by itself. */
 const looks = {
-  fill: "background-color:var(--muted,oklch(0.955 0.006 265));box-shadow:inset 0 0 0 1px var(--border,oklch(0.9 0.008 265))",
+  fill: "background-color:var(--glowyx-hover-highlight-fill,var(--muted,oklch(0.955 0.006 265)));box-shadow:inset 0 0 0 1px var(--border,oklch(0.9 0.008 265))",
   outline:
-    "box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--primary,oklch(0.5 0.2 265)) 40%,transparent)",
-  underline: `background-color:var(--primary,oklch(0.5 0.2 265));box-shadow:0 0 8px color-mix(in oklab,${cobalt} 45%,transparent)`,
+    "box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--glowyx-hover-highlight-fill,var(--primary,oklch(0.5 0.2 265))) 40%,transparent)",
+  underline: `background-color:var(--glowyx-hover-highlight-fill,var(--primary,oklch(0.5 0.2 265)));box-shadow:0 0 8px color-mix(in oklab,${cobalt} 45%,transparent)`,
 };
-const bar = "var(--primary,oklch(0.5 0.2 265))";
+const bar = "var(--glowyx-hover-highlight-fill,var(--primary,oklch(0.5 0.2 265)))";
 const pane = "[data-hover-highlight-pane]";
 const waiting = (variant: string) =>
   `[data-glowyx-hover-highlight][data-variant=${variant}]:not([data-ready]) [data-hover-highlight-current]:not(:focus-visible)`;
-const ease = "var(--glowyx-hover-highlight-duration) cubic-bezier(.22,1,.36,1)";
+const ease = "var(--glowyx-hover-highlight-time) cubic-bezier(.22,1,.36,1)";
 
 const styles = [
   `${pane}{position:absolute;top:0;left:0;pointer-events:none;opacity:0;transition:opacity .15s ease-out}`,
@@ -100,7 +100,7 @@ export const HoverHighlight = forwardRef<HTMLElement, HoverHighlightProps>(funct
     onHighlightChange,
     follow = "both",
     variant = "fill",
-    duration = 0.25,
+    duration,
     render,
     className,
     style,
@@ -287,7 +287,10 @@ export const HoverHighlight = forwardRef<HTMLElement, HoverHighlightProps>(funct
     "data-ready": ready ? "" : undefined,
     className: cn("glowyx relative isolate", className),
     style: {
-      "--glowyx-hover-highlight-duration": seconds(safeSeconds(duration)),
+      "--glowyx-hover-highlight-time":
+        duration === undefined
+          ? "var(--glowyx-hover-highlight-duration,0.25s)"
+          : seconds(safeSeconds(duration)),
       ...style,
     } as CSSProperties,
     children: (

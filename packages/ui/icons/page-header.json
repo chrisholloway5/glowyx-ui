@@ -1,0 +1,12 @@
+{
+  "id": "page-header",
+  "title": "Page header",
+  "category": "text",
+  "tags": ["top of page", "document", "print", "title"],
+  "shapes": [
+    { "part": "page" },
+    { "role": "dot", "rect": [8.25, 5.25, 7.5, 3, 0.75] },
+    { "role": "cut", "line": [9, 12.75, 15, 12.75] },
+    { "role": "cut", "line": [9, 17.25, 12.75, 17.25] }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "age-21",
+  "title": "From the age of 21",
+  "category": "signs",
+  "tags": ["21", "21+", "age rating", "adults only"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 16.5, 1.5] },
+    { "role": "cut", "letters": ["21", 12, 9] }
+  ]
+}

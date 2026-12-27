@@ -1,7 +1,7 @@
 {
   "id": "bell-plus",
   "title": "Bell with plus",
-  "category": "interface",
+  "category": "notifications",
   "tags": ["add reminder", "subscribe", "create alert", "notify me"],
   "shapes": [
     {

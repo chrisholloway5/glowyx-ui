@@ -1,0 +1,14 @@
+{
+  "id": "image-minus",
+  "title": "Image with minus",
+  "category": "photography",
+  "tags": [
+    "remove photo",
+    "take away photo",
+    "fewer photo",
+    "less photo",
+    "remove picture",
+    "take away picture"
+  ],
+  "shapes": [{ "part": "image" }, { "part": "badge-minus" }]
+}

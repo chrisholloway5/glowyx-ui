@@ -1,0 +1,17 @@
+{
+  "id": "gift-card-mail",
+  "title": "Gift card with envelope",
+  "category": "offers",
+  "tags": [
+    "gift card by mail",
+    "email gift card",
+    "gift card newsletter",
+    "send gift card by post",
+    "voucher by mail",
+    "email voucher"
+  ],
+  "shapes": [
+    { "part": "gift-card-blank" },
+    { "part": "badge-mail", "inside": true, "move": [-3.75, -4.5] }
+  ]
+}

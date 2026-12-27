@@ -1,0 +1,14 @@
+{
+  "id": "download-play",
+  "title": "Download with play",
+  "category": "interface",
+  "tags": [
+    "start download",
+    "run download",
+    "play download",
+    "resume download",
+    "start save file",
+    "run save file"
+  ],
+  "shapes": [{ "part": "download" }, { "part": "badge-play" }]
+}

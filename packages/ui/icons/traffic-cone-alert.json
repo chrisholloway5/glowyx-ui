@@ -1,0 +1,14 @@
+{
+  "id": "traffic-cone-alert",
+  "title": "Traffic cone with alert",
+  "category": "roads",
+  "tags": [
+    "roadworks warning",
+    "roadworks problem",
+    "roadworks error",
+    "check roadworks",
+    "under construction warning",
+    "under construction problem"
+  ],
+  "shapes": [{ "part": "traffic-cone" }, { "part": "badge-alert" }]
+}

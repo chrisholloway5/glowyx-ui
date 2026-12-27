@@ -1,0 +1,7 @@
+{
+  "id": "language-zh",
+  "title": "Chinese",
+  "category": "letters",
+  "tags": ["zh", "language", "china", "mandarin", "taiwan"],
+  "shapes": [{ "part": "bubble-word" }, { "role": "cut", "letters": ["ZH", 12, 7.5] }]
+}

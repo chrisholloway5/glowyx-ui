@@ -1,0 +1,14 @@
+{
+  "id": "chart-target-line",
+  "title": "Goal line",
+  "category": "charts",
+  "tags": ["limit", "reach", "report", "graph"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 12.75, 4.5, 9, 1.5] },
+    { "role": "body", "rect": [9.75, 8.25, 4.5, 13.5, 1.5] },
+    { "role": "body", "rect": [17.25, 15.75, 4.5, 6, 1.5] },
+    { "role": "line", "line": [2.25, 3.75, 5.25, 3.75] },
+    { "role": "line", "line": [10.5, 3.75, 13.5, 3.75] },
+    { "role": "line", "line": [18.75, 3.75, 21.75, 3.75] }
+  ]
+}

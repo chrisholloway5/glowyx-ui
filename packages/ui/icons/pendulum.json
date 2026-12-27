@@ -1,0 +1,15 @@
+{
+  "id": "pendulum",
+  "title": "Pendulum",
+  "category": "science",
+  "tags": ["swing", "physics", "oscillation", "clock"],
+  "shapes": [
+    { "role": "line", "line": [5.25, 2.25, 18.75, 2.25] },
+    { "role": "line", "line": [12, 2.25, 6.75, 14.75] },
+    { "role": "body", "circle": [5.5, 17.75, 3] },
+    {
+      "role": "dot",
+      "path": "M10.75 20.25a1.25 1.25 0 1 1 2.5 0a1.25 1.25 0 1 1-2.5 0zM15 18.75a1.25 1.25 0 1 1 2.5 0a1.25 1.25 0 1 1-2.5 0zM18 15.5a1.25 1.25 0 1 1 2.5 0a1.25 1.25 0 1 1-2.5 0z"
+    }
+  ]
+}

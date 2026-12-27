@@ -1,0 +1,14 @@
+{
+  "id": "mic-plus",
+  "title": "Microphone with plus",
+  "category": "audio",
+  "tags": [
+    "add microphone",
+    "new microphone",
+    "create microphone",
+    "extra microphone",
+    "add recording",
+    "new recording"
+  ],
+  "shapes": [{ "part": "mic" }, { "part": "badge-plus" }]
+}

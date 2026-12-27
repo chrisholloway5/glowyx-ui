@@ -1,0 +1,18 @@
+{
+  "id": "users-ban",
+  "title": "Users with stop sign",
+  "category": "people",
+  "tags": [
+    "blocked people",
+    "no people",
+    "forbidden people",
+    "not allowed people",
+    "blocked team",
+    "no team"
+  ],
+  "shapes": [
+    { "part": "user-beside", "move": [6, 0] },
+    { "part": "user-beside", "clear": 1.5 },
+    { "part": "badge-ban" }
+  ]
+}

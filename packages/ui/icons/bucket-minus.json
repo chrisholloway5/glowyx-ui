@@ -1,0 +1,14 @@
+{
+  "id": "bucket-minus",
+  "title": "Bucket with minus",
+  "category": "cleaning",
+  "tags": [
+    "remove bucket",
+    "take away bucket",
+    "fewer bucket",
+    "less bucket",
+    "remove cleaning",
+    "take away cleaning"
+  ],
+  "shapes": [{ "part": "bucket-beside" }, { "part": "badge-minus" }]
+}

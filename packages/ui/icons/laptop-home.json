@@ -1,0 +1,14 @@
+{
+  "id": "laptop-home",
+  "title": "Laptop with house",
+  "category": "devices",
+  "tags": [
+    "home notebook computer",
+    "notebook computer at home",
+    "household notebook computer",
+    "house notebook computer",
+    "home computer",
+    "computer at home"
+  ],
+  "shapes": [{ "part": "laptop" }, { "part": "badge-home", "inside": true, "move": [-6.75, -9] }]
+}

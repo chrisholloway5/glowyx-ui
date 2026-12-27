@@ -1,0 +1,12 @@
+{
+  "id": "select-box",
+  "title": "Select box",
+  "category": "interface",
+  "tags": ["dropdown", "choose", "form", "option"],
+  "mirror": true,
+  "shapes": [
+    { "part": "field" },
+    { "role": "cut", "line": [6.75, 12, 10.5, 12] },
+    { "role": "cut", "points": [[14.25, 10.75], [16.5, 13], [18.75, 10.75]] }
+  ]
+}

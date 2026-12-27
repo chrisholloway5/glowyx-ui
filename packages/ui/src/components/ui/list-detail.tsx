@@ -275,7 +275,10 @@ export const ListDetail = forwardRef<HTMLElement, ListDetailProps>(function List
             >
               <div
                 data-slot="list-detail-track"
-                className={cn("flex size-full", variant === "cards" && "gap-2")}
+                className={cn(
+                  "flex size-full",
+                  variant === "cards" && "gap-(--glowyx-list-detail-gap,--spacing(2))",
+                )}
               >
                 {children}
               </div>
@@ -288,9 +291,9 @@ export const ListDetail = forwardRef<HTMLElement, ListDetailProps>(function List
               label={labels?.aside ?? "Details"}
               data-slot="list-detail-aside"
               className={cn(
-                "hidden w-72 shrink-0 @min-[72rem]/list-detail:block",
+                "hidden w-(--glowyx-list-detail-aside-width,--spacing(72)) shrink-0 @min-[72rem]/list-detail:block",
                 variant === "cards"
-                  ? "ms-2 rounded-(--glowyx-radius-card,--theme(--radius-xl)) border-(length:--glowyx-line,1px) border-border bg-card text-card-foreground"
+                  ? "ms-(--glowyx-list-detail-gap,--spacing(2)) rounded-(--glowyx-list-detail-radius,var(--glowyx-radius-card,--theme(--radius-xl))) border-(length:--glowyx-line,1px) border-border bg-card text-card-foreground"
                   : "border-border border-s",
               )}
             >
@@ -319,9 +322,9 @@ export const ListDetail = forwardRef<HTMLElement, ListDetailProps>(function List
 const paneClasses: Record<Variant, { list: string; content: string }> = {
   line: { list: "bg-background", content: "bg-card text-card-foreground" },
   cards: {
-    list: "rounded-(--glowyx-radius-card,--theme(--radius-xl)) border-(length:--glowyx-line,1px) border-border bg-card text-card-foreground",
+    list: "rounded-(--glowyx-list-detail-radius,var(--glowyx-radius-card,--theme(--radius-xl))) border-(length:--glowyx-line,1px) border-border bg-card text-card-foreground",
     content:
-      "rounded-(--glowyx-radius-card,--theme(--radius-xl)) border-(length:--glowyx-line,1px) border-border bg-card text-card-foreground",
+      "rounded-(--glowyx-list-detail-radius,var(--glowyx-radius-card,--theme(--radius-xl))) border-(length:--glowyx-line,1px) border-border bg-card text-card-foreground",
   },
 };
 

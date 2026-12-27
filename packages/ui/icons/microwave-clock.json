@@ -1,0 +1,17 @@
+{
+  "id": "microwave-clock",
+  "title": "Microwave with clock",
+  "category": "appliances",
+  "tags": [
+    "microwave history",
+    "recent microwave",
+    "scheduled microwave",
+    "microwave time",
+    "reheat history",
+    "recent reheat"
+  ],
+  "shapes": [
+    { "part": "microwave-blank" },
+    { "part": "badge-clock", "inside": true, "move": [-9, -7.5] }
+  ]
+}

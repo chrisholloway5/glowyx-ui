@@ -517,7 +517,7 @@ const HoverCardPopup = forwardRef<
           popupClasses.surface,
           // `relative` holds what is absolute inside it, such as `sr-only` text, which would escape
           // the scrolling and make the page longer.
-          "relative flex max-h-(--available-height) w-80 scroll-py-4 flex-col gap-3 overflow-y-auto overscroll-contain p-4 text-sm",
+          "relative flex max-h-(--available-height) w-(--glowyx-hover-card-width,--spacing(80)) scroll-py-4 flex-col gap-(--glowyx-hover-card-gap,--spacing(3)) overflow-y-auto overscroll-contain p-4 text-sm",
           // In a column, the cover would otherwise be squashed before the card scrolls.
           "[:where(&)>*]:shrink-0",
           // Browsers draw a scrollbar's track square, over the round corners.

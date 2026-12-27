@@ -1,0 +1,14 @@
+{
+  "id": "leaf-heart",
+  "title": "Leaf with heart",
+  "category": "plants",
+  "tags": [
+    "loved nature",
+    "liked nature",
+    "nature wishlist",
+    "health nature",
+    "loved organic",
+    "liked organic"
+  ],
+  "shapes": [{ "part": "leaf" }, { "part": "badge-heart" }]
+}

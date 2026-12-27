@@ -1,0 +1,14 @@
+{
+  "id": "tent-plus",
+  "title": "Tent with plus",
+  "category": "outdoors",
+  "tags": [
+    "add camping",
+    "new camping",
+    "create camping",
+    "extra camping",
+    "add campsite",
+    "new campsite"
+  ],
+  "shapes": [{ "part": "tent" }, { "part": "badge-plus" }]
+}

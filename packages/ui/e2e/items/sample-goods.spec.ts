@@ -26,6 +26,8 @@ test("a photograph, a scene and a good take the same room", async ({ page }) => 
 test("a square crop keeps the whole good, and contain keeps it in any box", async ({ page }) => {
   await open(page);
   for (const name of ["good-cover-square", "good-contain-wide", "good-contain-tall"]) {
+    // The drawing comes after the page.
+    await expect(page.getByTestId(name).locator("path").first()).toBeAttached();
     const inside = await page.getByTestId(name).evaluate((box) => {
       const outer = box.getBoundingClientRect();
       const good = box.querySelector("[viewBox] > g:last-of-type")?.parentElement;

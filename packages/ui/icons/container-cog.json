@@ -1,0 +1,14 @@
+{
+  "id": "container-cog",
+  "title": "Container settings",
+  "category": "logistics",
+  "tags": [
+    "shipping container settings",
+    "configure shipping container",
+    "manage shipping container",
+    "shipping container options",
+    "freight settings",
+    "configure freight"
+  ],
+  "shapes": [{ "part": "container" }, { "part": "badge-gear" }]
+}

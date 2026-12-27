@@ -1,0 +1,12 @@
+{
+  "id": "math-therefore",
+  "title": "Therefore",
+  "category": "math",
+  "tags": ["logic", "sign", "conclusion", "three dots"],
+  "shapes": [
+    {
+      "role": "dot",
+      "path": "M8.75 6.75a3.25 3.25 0 1 1 6.5 0a3.25 3.25 0 1 1-6.5 0zM2 17.25a3.25 3.25 0 1 1 6.5 0a3.25 3.25 0 1 1-6.5 0zM15.5 17.25a3.25 3.25 0 1 1 6.5 0a3.25 3.25 0 1 1-6.5 0z"
+    }
+  ]
+}

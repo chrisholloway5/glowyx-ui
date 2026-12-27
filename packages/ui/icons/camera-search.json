@@ -1,0 +1,14 @@
+{
+  "id": "camera-search",
+  "title": "Camera search",
+  "category": "photography",
+  "tags": [
+    "find photo camera",
+    "look for photo camera",
+    "browse photo camera",
+    "photo camera lookup",
+    "find photos",
+    "look for photos"
+  ],
+  "shapes": [{ "part": "camera" }, { "part": "badge-search" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "tv-check",
+  "title": "Television with check",
+  "category": "video",
+  "tags": [
+    "television done",
+    "approved television",
+    "confirmed television",
+    "television complete",
+    "tv set done",
+    "approved tv set"
+  ],
+  "shapes": [{ "part": "tv" }, { "part": "badge-check", "inside": true, "move": [-9, -4.5] }]
+}

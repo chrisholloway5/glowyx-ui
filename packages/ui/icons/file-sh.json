@@ -1,0 +1,7 @@
+{
+  "id": "file-sh",
+  "title": "Shell file",
+  "category": "files",
+  "tags": ["shell script", "terminal", "command line", "automation"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["SH", 12, 14.25] }]
+}

@@ -47,7 +47,7 @@ const styles = [
   `${move("-1*(100% + .45em)")}}`,
   // At rest the words stand in the middle of the room that they share with the arrow.
   "[data-hover-swap-words]{transform:translateX(calc(var(--glowyx-hover-swap-side)*(1 - var(--glowyx-hover-swap-on))*.75em))}",
-  "[data-hover-swap-arrow]{margin-inline-start:.5em;opacity:var(--glowyx-hover-swap-on);",
+  "[data-hover-swap-arrow]{margin-inline-start:var(--glowyx-hover-swap-gap,.5em);opacity:var(--glowyx-hover-swap-on);",
   "transform:translateX(calc(var(--glowyx-hover-swap-side)*(var(--glowyx-hover-swap-on) - 1)*.75em))}",
   "@media screen and (prefers-reduced-motion:no-preference){",
   // A tap leaves no hover behind.
@@ -101,7 +101,7 @@ export const HoverSwap = forwardRef<HTMLElement, HoverSwapProps>(function HoverS
     direction = "up",
     by = "whole",
     arrow = false,
-    duration = 0.3,
+    duration,
     render,
     className,
     style,
@@ -203,7 +203,10 @@ export const HoverSwap = forwardRef<HTMLElement, HoverSwapProps>(function HoverS
       className,
     ),
     style: {
-      "--glowyx-hover-swap-time": seconds(within(duration, 0, 5, 0.3)),
+      "--glowyx-hover-swap-time":
+        duration === undefined
+          ? "var(--glowyx-hover-swap-duration,0.3s)"
+          : seconds(within(duration, 0, 5, 0.3)),
       "--glowyx-hover-swap-x": x === 0 ? 0 : `calc(${x} * var(--glowyx-hover-swap-side))`,
       "--glowyx-hover-swap-y": y,
       ...style,

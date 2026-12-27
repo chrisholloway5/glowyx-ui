@@ -1,0 +1,11 @@
+{
+  "id": "math-average",
+  "title": "Average",
+  "category": "math",
+  "tags": ["mean", "statistics", "middle", "sign"],
+  "shapes": [
+    { "role": "line", "line": [5.25, 3.75, 18.75, 3.75] },
+    { "role": "line", "line": [6, 8.25, 18, 20.25] },
+    { "role": "line", "line": [18, 8.25, 6, 20.25] }
+  ]
+}

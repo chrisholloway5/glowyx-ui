@@ -1,0 +1,7 @@
+{
+  "title": "Round seal with two ribbons, with room for a mark",
+  "shapes": [
+    { "role": "body", "path": "M8.25 16.25a7.5 7.5 0 1 1 7.5 0v5.5L12 19.75l-3.75 2z" },
+    { "role": "cut", "path": "M8.25 16.25a7.5 7.5 0 0 0 7.5 0", "only": "lines" }
+  ]
+}

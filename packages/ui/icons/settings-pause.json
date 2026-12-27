@@ -1,0 +1,14 @@
+{
+  "id": "settings-pause",
+  "title": "Settings with pause",
+  "category": "interface",
+  "tags": [
+    "pause preferences",
+    "preferences on hold",
+    "hold preferences",
+    "suspended preferences",
+    "pause options",
+    "options on hold"
+  ],
+  "shapes": [{ "part": "settings" }, { "part": "badge-pause" }]
+}

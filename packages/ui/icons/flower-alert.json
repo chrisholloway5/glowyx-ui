@@ -1,0 +1,14 @@
+{
+  "id": "flower-alert",
+  "title": "Flower with alert",
+  "category": "plants",
+  "tags": [
+    "flower warning",
+    "flower problem",
+    "flower error",
+    "check flower",
+    "blossom warning",
+    "blossom problem"
+  ],
+  "shapes": [{ "part": "flower" }, { "part": "badge-alert" }]
+}

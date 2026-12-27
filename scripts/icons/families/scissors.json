@@ -1,0 +1,8 @@
+{
+  "id": "scissors",
+  "title": "Scissors",
+  "category": "design",
+  "names": ["cut", "haircut"],
+  "shapes": [{ "part": "scissors-beside" }],
+  "badges": ["plus", "check", "x", "alert", "user", "star", "dollar", "percent"]
+}

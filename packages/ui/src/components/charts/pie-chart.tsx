@@ -263,7 +263,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function PieChart(
       <div
         data-slot={`${slot}-body`}
         className={cn(
-          "relative flex min-w-0 flex-col items-center justify-center gap-x-6 gap-y-3",
+          "relative flex min-w-0 flex-col items-center justify-center gap-x-(--glowyx-pie-chart-gap,--spacing(6)) gap-y-3",
           placed.length === 0 && always && classes.row,
         )}
       >
@@ -342,7 +342,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function PieChart(
                 }
               >
                 {parts.name === undefined ? null : <bdi>{parts.name}</bdi>}
-                {parts.text ? <bdi>{parts.text}</bdi> : null}
+                {parts.text ? <bdi suppressHydrationWarning>{parts.text}</bdi> : null}
               </span>
             ) : null,
           )}
@@ -390,7 +390,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function PieChart(
                   data-slot={`${slot}-share`}
                   className="block text-muted-foreground tabular-nums"
                 >
-                  <bdi>{parts.text}</bdi>
+                  <bdi suppressHydrationWarning>{parts.text}</bdi>
                 </span>
               ) : null}
             </Tag>

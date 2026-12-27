@@ -226,4 +226,18 @@ export default {
     limit: 3_200,
     why: "It draws the squares with their patterns and any icon, and a legend whose names can be picked.",
   },
+  variables: [
+    {
+      name: "--glowyx-waffle-chart-width",
+      default: "12rem",
+      description: "How wide the grid gets at most.",
+      part: ["waffle-chart-box", "waffle-chart"],
+    },
+    {
+      name: "--glowyx-waffle-chart-gap",
+      default: "1rem",
+      description: "The space between the grid and its names.",
+      part: "waffle-chart-body",
+    },
+  ],
 } as const satisfies Item;

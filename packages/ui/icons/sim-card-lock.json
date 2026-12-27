@@ -1,0 +1,14 @@
+{
+  "id": "sim-card-lock",
+  "title": "SIM card with lock",
+  "category": "calls",
+  "tags": [
+    "private sim",
+    "locked sim",
+    "protected sim",
+    "secure sim",
+    "private mobile plan",
+    "locked mobile plan"
+  ],
+  "shapes": [{ "part": "sim-card-beside" }, { "part": "badge-lock" }]
+}

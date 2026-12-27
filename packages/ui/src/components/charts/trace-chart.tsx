@@ -405,8 +405,10 @@ function Bar({
         data-slot={`${slot}-bar`}
         data-running={running ? "" : undefined}
         className={cn(
-          "pointer-events-none absolute top-1/2 min-w-0.5 -translate-y-1/2 overflow-hidden rounded-[3px] bg-[color-mix(in_oklab,var(--chart-color)_30%,transparent)] [print-color-adjust:exact] @max-md:h-2 forced-colors:border forced-colors:border-[CanvasText]",
-          size === "sm" ? "h-2.5" : "h-3.5",
+          "pointer-events-none absolute top-1/2 min-w-0.5 -translate-y-1/2 overflow-hidden rounded-(--glowyx-trace-chart-radius,3px) bg-[color-mix(in_oklab,var(--chart-color)_30%,transparent)] [print-color-adjust:exact] @max-md:h-2 forced-colors:border forced-colors:border-[CanvasText]",
+          size === "sm"
+            ? "h-(--glowyx-trace-chart-bar-height,--spacing(2.5))"
+            : "h-(--glowyx-trace-chart-bar-height,--spacing(3.5))",
           // Nobody knows its end: it reaches as far as the step it belongs to.
           guessed && "border border-(--chart-color) border-dashed",
           // It goes on. A gradient and no movement, since dozens may run at a time.
@@ -446,7 +448,7 @@ function Bar({
           style={{
             left: `${round(left)}%`,
             width: `${round(width)}%`,
-            top: `calc(50% + ${size === "sm" ? 0.375 : 0.5}rem)`,
+            top: `calc(50% + ${size === "sm" ? "var(--glowyx-trace-chart-bar-height,0.625rem)" : "var(--glowyx-trace-chart-bar-height,0.875rem)"} / 2 + 0.0625rem)`,
           }}
         />
       ) : null}
@@ -463,6 +465,7 @@ function Bar({
               ? { left: `calc(${round(left)}% - 6px)`, transform: "translate(-100%, -50%)" }
               : { left: `calc(${round(left + width)}% + 6px)` }
           }
+          suppressHydrationWarning
         >
           {text}
         </bdi>
@@ -895,7 +898,7 @@ export const TraceChart = forwardRef<HTMLElement, TraceChartProps>(function Trac
               data-slot={`${slot}-stage`}
               className={cn(
                 "relative grid min-h-0 min-w-0 flex-1 grid-cols-[minmax(0,1fr)] [grid-template-areas:'toolbar'_'above'_'plot'_'details'] [grid-template-rows:auto_auto_minmax(0,1fr)]",
-                "@3xl:has-[>[data-slot=trace-chart-details]]:grid-cols-[minmax(0,1fr)_17rem] @3xl:has-[>[data-slot=trace-chart-details]]:gap-x-4 @3xl:has-[>[data-slot=trace-chart-details]]:[grid-template-areas:'toolbar_toolbar'_'above_above'_'plot_details']",
+                "@3xl:has-[>[data-slot=trace-chart-details]]:grid-cols-[minmax(0,1fr)_var(--glowyx-trace-chart-details-width,17rem)] @3xl:has-[>[data-slot=trace-chart-details]]:gap-x-4 @3xl:has-[>[data-slot=trace-chart-details]]:[grid-template-areas:'toolbar_toolbar'_'above_above'_'plot_details']",
                 // The names go away where there is no room beside them: their row then has two lines.
                 "[--trace-names:max(0px,min(var(--trace-wide),45%,calc((100%-28rem)*999)))] [--trace-cols:max(0px,min(var(--trace-sum),calc((100%-28rem)*999)))]",
                 "[--trace-after:var(--trace-room)] [--trace-before:0px] rtl:[--trace-after:0px] rtl:[--trace-before:var(--trace-room)]",
@@ -912,6 +915,7 @@ export const TraceChart = forwardRef<HTMLElement, TraceChartProps>(function Trac
                   "--trace-sum": `calc(${widths.reduce((sum, wide) => sum + wide, 0)}ch + ${widths.length}rem)`,
                 } as CSSProperties
               }
+              suppressHydrationWarning
             >
               {parts.filter((part) => !isAfter(part))}
               <div
@@ -988,6 +992,7 @@ export const TraceChart = forwardRef<HTMLElement, TraceChartProps>(function Trac
                                 left: `${round(left)}%`,
                                 transform: `translateX(-${round(left)}%)`,
                               }}
+                              suppressHydrationWarning
                             >
                               {text}
                             </bdi>
@@ -1043,6 +1048,7 @@ export const TraceChart = forwardRef<HTMLElement, TraceChartProps>(function Trac
                               <span
                                 data-slot={`${slot}-fold-text`}
                                 className="max-h-full truncate rounded-sm bg-card @max-md:hidden px-0.5 py-1 text-muted-foreground [writing-mode:vertical-rl]"
+                                suppressHydrationWarning
                               >
                                 {labels.fold(write(gap.length))}
                               </span>
@@ -1109,6 +1115,7 @@ export const TraceChart = forwardRef<HTMLElement, TraceChartProps>(function Trac
                                 "@max-md:pt-0.5 @max-md:pb-2",
                               )}
                               style={item.gap ? { marginTop: item.gap } : undefined}
+                              suppressHydrationWarning
                             >
                               <div
                                 {...as.gridcell}
@@ -1255,6 +1262,7 @@ export const TraceChart = forwardRef<HTMLElement, TraceChartProps>(function Trac
                                     "whitespace-nowrap ps-4 text-muted-foreground tabular-nums @max-md:hidden",
                                     column !== "group" && "text-end",
                                   )}
+                                  suppressHydrationWarning
                                 >
                                   {texts[column](node)}
                                 </div>
@@ -1375,6 +1383,7 @@ export const TraceChartToolbar = forwardRef<HTMLElement, TraceChartToolbarProps>
             <span
               data-slot="trace-chart-range"
               className="ms-auto text-muted-foreground tabular-nums"
+              suppressHydrationWarning
             >
               {counted ?? shown ?? write(tree.end - tree.start)}
             </span>
@@ -1460,6 +1469,7 @@ export const TraceChartDetails = forwardRef<HTMLElement, TraceChartDetailsProps>
                   "wrap-anywhere tabular-nums",
                   code && "whitespace-pre-wrap font-mono",
                 )}
+                suppressHydrationWarning
               >
                 {value}
               </dd>

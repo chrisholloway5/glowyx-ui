@@ -1,0 +1,7 @@
+{
+  "id": "calendar-day-17",
+  "title": "17th of the month",
+  "category": "time",
+  "tags": ["17", "day 17", "date 17", "17th day"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["17", 12, 12.75] }]
+}

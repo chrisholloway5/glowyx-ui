@@ -1,0 +1,14 @@
+{
+  "id": "window-sync",
+  "title": "Window with round arrow",
+  "category": "interface",
+  "tags": [
+    "refresh browser window",
+    "sync browser window",
+    "update browser window",
+    "renew browser window",
+    "refresh program",
+    "sync program"
+  ],
+  "shapes": [{ "part": "window" }, { "part": "badge-sync", "inside": true, "move": [-6.75, -4.5] }]
+}

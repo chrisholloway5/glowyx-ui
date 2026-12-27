@@ -1,0 +1,14 @@
+{
+  "id": "brain-medical",
+  "title": "Brain with medical cross",
+  "category": "ai",
+  "tags": [
+    "medical brain",
+    "health brain",
+    "brain for patients",
+    "emergency brain",
+    "medical mind",
+    "health mind"
+  ],
+  "shapes": [{ "part": "brain" }, { "part": "badge-medical" }]
+}

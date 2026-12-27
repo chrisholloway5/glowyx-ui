@@ -1,0 +1,14 @@
+{
+  "id": "settings-star",
+  "title": "Settings with star",
+  "category": "interface",
+  "tags": [
+    "favorite preferences",
+    "featured preferences",
+    "best preferences",
+    "rate preferences",
+    "favorite options",
+    "featured options"
+  ],
+  "shapes": [{ "part": "settings" }, { "part": "badge-star" }]
+}

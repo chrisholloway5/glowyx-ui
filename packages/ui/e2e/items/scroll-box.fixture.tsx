@@ -31,6 +31,7 @@ const files = ["one.ts", "two.ts"];
 
 function Files() {
   const [file, setFile] = useState("one.ts");
+  const [hidden, setHidden] = useState(false);
   return (
     <div>
       {files.map((name) => (
@@ -38,8 +39,12 @@ function Files() {
           {name}
         </button>
       ))}
+      <button type="button" onClick={() => setHidden(!hidden)}>
+        Fold
+      </button>
       <ScrollBox
         axis="both"
+        hidden={hidden}
         label={file}
         restoreKey={file}
         data-testid="files"

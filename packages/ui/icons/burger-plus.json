@@ -1,0 +1,14 @@
+{
+  "id": "burger-plus",
+  "title": "Burger with plus",
+  "category": "food",
+  "tags": [
+    "add hamburger",
+    "new hamburger",
+    "create hamburger",
+    "extra hamburger",
+    "add fast food",
+    "new fast food"
+  ],
+  "shapes": [{ "part": "burger-beside" }, { "part": "badge-plus" }]
+}

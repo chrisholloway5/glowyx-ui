@@ -1,0 +1,7 @@
+{
+  "id": "tram-plus",
+  "title": "Tram with plus",
+  "category": "rail",
+  "tags": ["add tram", "new tram", "create tram", "extra tram", "add streetcar", "new streetcar"],
+  "shapes": [{ "part": "tram" }, { "part": "badge-plus" }]
+}

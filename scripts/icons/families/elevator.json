@@ -1,0 +1,24 @@
+{
+  "id": "elevator",
+  "title": "Elevator",
+  "category": "buildings",
+  "names": ["lift", "elevator"],
+  "shapes": [{ "part": "elevator" }],
+  "badges": ["plus", "check", "x", "alert", "up", "search", "down", "clock", "user"],
+  "own": {
+    "up": {
+      "shapes": [
+        { "part": "elevator-doors" },
+        { "role": "line", "line": [19.5, 17.25, 19.5, 6.75] },
+        { "role": "line", "points": [[17.25, 9], [19.5, 6.75], [21.75, 9]] }
+      ]
+    },
+    "down": {
+      "shapes": [
+        { "part": "elevator-doors" },
+        { "role": "line", "line": [19.5, 6.75, 19.5, 17.25] },
+        { "role": "line", "points": [[17.25, 15], [19.5, 17.25], [21.75, 15]] }
+      ]
+    }
+  }
+}

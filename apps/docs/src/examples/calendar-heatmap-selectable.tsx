@@ -28,7 +28,7 @@ export default function CalendarHeatmapSelectable() {
         locale="en-GB"
       />
       <section aria-live="polite" className="min-h-28 rounded-lg border border-border p-4 text-sm">
-        <h3 className="font-medium">
+        <h3 className="font-medium" suppressHydrationWarning>
           {day ? formatDate(day, { locale: "en-GB", dateStyle: "long" }) : "No day selected"}
         </h3>
         {day && count === 0 ? (

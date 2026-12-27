@@ -1,0 +1,14 @@
+{
+  "id": "door-closed-user",
+  "title": "Door with person",
+  "category": "buildings",
+  "tags": [
+    "my door",
+    "assigned door",
+    "door owner",
+    "personal door",
+    "my entrance",
+    "assigned entrance"
+  ],
+  "shapes": [{ "part": "door-beside" }, { "part": "badge-user" }]
+}

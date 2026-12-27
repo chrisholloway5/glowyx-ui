@@ -1,0 +1,14 @@
+{
+  "id": "contact-book-pencil",
+  "title": "Contact book edit",
+  "category": "people",
+  "tags": [
+    "edit contacts",
+    "change contacts",
+    "rename contacts",
+    "write contacts",
+    "edit address book",
+    "change address book"
+  ],
+  "shapes": [{ "part": "contact-book" }, { "part": "badge-pencil" }]
+}

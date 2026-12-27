@@ -1,0 +1,17 @@
+{
+  "id": "moon-plus",
+  "title": "Moon with plus",
+  "category": "weather",
+  "tags": [
+    "add night",
+    "new night",
+    "create night",
+    "extra night",
+    "add dark mode",
+    "new dark mode"
+  ],
+  "shapes": [
+    { "part": "moon" },
+    { "part": "badge-plus", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

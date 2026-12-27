@@ -1,0 +1,17 @@
+{
+  "id": "circle-euro",
+  "title": "Circle with euro sign",
+  "category": "shapes",
+  "tags": [
+    "round in euro",
+    "euro round",
+    "round price",
+    "round cost",
+    "circle in euro",
+    "euro circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-euro", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

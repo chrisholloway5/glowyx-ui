@@ -1,0 +1,17 @@
+{
+  "id": "phone-alert",
+  "title": "Phone with alert",
+  "category": "calls",
+  "tags": [
+    "call warning",
+    "call problem",
+    "call error",
+    "check call",
+    "telephone warning",
+    "telephone problem"
+  ],
+  "shapes": [
+    { "part": "phone" },
+    { "part": "badge-alert", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

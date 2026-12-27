@@ -1,0 +1,14 @@
+{
+  "id": "magnet-search",
+  "title": "Magnet search",
+  "category": "design",
+  "tags": [
+    "find snapping",
+    "look for snapping",
+    "browse snapping",
+    "snapping lookup",
+    "find attraction",
+    "look for attraction"
+  ],
+  "shapes": [{ "part": "magnet-beside" }, { "part": "badge-search" }]
+}

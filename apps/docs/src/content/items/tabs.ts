@@ -220,19 +220,27 @@ export default {
       default: "var(--glowyx-control-sm, 2rem)",
       description:
         "The height of a tab, whatever the list's size. Unset, it goes by variant and size.",
+      part: "tabs-trigger",
     },
-    { name: "--glowyx-tabs-gap", default: "0.25rem", description: "Between the tabs." },
+    {
+      name: "--glowyx-tabs-gap",
+      default: "0.25rem",
+      description: "Between the tabs.",
+      part: "tabs-list",
+    },
     {
       name: "--glowyx-tabs-radius",
       type: "radius",
       default: "var(--glowyx-radius-control, calc(var(--radius) * 4))",
       description:
         "The corner of the tray and of the tabs. Tabs with a line below them keep theirs.",
+      part: ["tabs-list", "tabs-trigger"],
     },
     {
       name: "--glowyx-tabs-line",
       default: "var(--glowyx-line-strong, 2px)",
       description: "How thick the line at the chosen tab is.",
+      part: "tabs-trigger",
     },
   ],
 } as const satisfies Item;

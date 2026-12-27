@@ -1,0 +1,14 @@
+{
+  "id": "tooth-star",
+  "title": "Tooth with star",
+  "category": "medicine",
+  "tags": [
+    "favorite dentist",
+    "featured dentist",
+    "best dentist",
+    "rate dentist",
+    "favorite teeth",
+    "featured teeth"
+  ],
+  "shapes": [{ "part": "tooth" }, { "part": "badge-star" }]
+}

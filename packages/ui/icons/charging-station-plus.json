@@ -1,0 +1,14 @@
+{
+  "id": "charging-station-plus",
+  "title": "Charging station with plus",
+  "category": "roads",
+  "tags": [
+    "add ev charger",
+    "new ev charger",
+    "create ev charger",
+    "extra ev charger",
+    "add charging point",
+    "new charging point"
+  ],
+  "shapes": [{ "part": "charging-station" }, { "part": "badge-plus" }]
+}

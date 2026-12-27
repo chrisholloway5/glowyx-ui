@@ -1,0 +1,7 @@
+{
+  "id": "month-september",
+  "title": "September",
+  "category": "time",
+  "tags": ["sep", "month 9", "calendar page", "autumn"],
+  "shapes": [{ "part": "calendar-top" }, { "role": "cut", "letters": ["SEP", 12, 14.25] }]
+}

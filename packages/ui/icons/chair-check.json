@@ -1,0 +1,17 @@
+{
+  "id": "chair-check",
+  "title": "Chair with check",
+  "category": "furniture",
+  "tags": [
+    "chair done",
+    "approved chair",
+    "confirmed chair",
+    "chair complete",
+    "seat done",
+    "approved seat"
+  ],
+  "shapes": [
+    { "part": "chair-beside" },
+    { "part": "badge-check", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

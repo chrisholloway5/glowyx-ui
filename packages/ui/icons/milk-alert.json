@@ -1,0 +1,14 @@
+{
+  "id": "milk-alert",
+  "title": "Milk with alert",
+  "category": "drinks",
+  "tags": [
+    "milk warning",
+    "milk problem",
+    "milk error",
+    "check milk",
+    "dairy warning",
+    "dairy problem"
+  ],
+  "shapes": [{ "part": "milk" }, { "part": "badge-alert" }]
+}

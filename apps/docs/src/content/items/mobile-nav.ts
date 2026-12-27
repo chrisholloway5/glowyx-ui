@@ -71,6 +71,16 @@ const contentProps: PropDocs<MobileNavContentOwnProps> = {
     default: '"Close"',
     description: "The name of the close button.",
   },
+  header: {
+    type: "ReactNode",
+    description:
+      "What stands in place of the row with the title and the close button, or null for nothing. The title is then for screen readers alone, and a way out is yours to give: a DrawerClose. Not for from top.",
+  },
+  initialFocus: {
+    type: "RefObject<HTMLElement | null>",
+    description:
+      "What has the focus once it is open. By default the first thing in it. Not for from top.",
+  },
   container: {
     type: "HTMLElement | ShadowRoot | RefObject | null",
     description: "Where the drawer goes in the page. By default the end of the body.",
@@ -113,7 +123,7 @@ const linkProps: PropDocs<MobileNavLinkOwnProps> = {
     type: '"exact" | "prefix"',
     default: '"prefix"',
     description:
-      "Which pages it is current on. prefix takes those under its address too: /team on /team/3, never on /teams. exact takes only itself.",
+      "Which pages it is current on. prefix takes those under its address too: /team on /team/3, never on /teams. exact takes only itself, and is the default outside of a list.",
   },
   icon: { type: "ReactNode", description: "Stands before the text, hidden from screen readers." },
 };
@@ -168,6 +178,12 @@ export default {
       text: 'With `from="top"` the panel unrolls under the nearest positioned element, so your header has to be `relative`, `sticky` or `fixed`. It isn\'t a dialog: the page behind can be used and scrolled, and a press or Tab outside closes it.',
     },
     {
+      id: "own-header",
+      title: "A header of your own",
+      text: "`header` takes the place of the row with the title and the close button, for a logo, say. Put a `DrawerClose` into it, or people without a keyboard find no way out. A `MobileNavLink` outside of a `MobileNavList` closes the menu as the others do and has no look of its own.",
+      code: '<MobileNavContent\n  from="full"\n  header={\n    <div className="flex items-center justify-between p-4">\n      <MobileNavLink href="/">Lamps & Sons</MobileNavLink>\n      <DrawerClose render={<Button variant="ghost" />}>Close</DrawerClose>\n    </div>\n  }\n>\n  …\n</MobileNavContent>',
+    },
+    {
       id: "back",
       title: "The browser's Back",
       text: "On a phone many people press Back to leave a menu. `backCloses` lets them: it puts an entry into the history while the menu is open and takes it out again when it closes. Try it with your router first, because some keep a history of their own.",
@@ -206,4 +222,12 @@ export default {
     'The trigger is a button with aria-expanded, and its name stays "Menu" while the picture changes to a cross. The drawer and the whole screen are modal dialogs with a title; the panel below a header is a disclosure. In it is a nav with a name and lists. The current page has aria-current="page", and a closed group that holds it is marked too. Rows are at least 48px high. The footer stays in view while the links scroll, with text at 200% as well.',
   motion:
     "The two lines of the button turn into a cross, the panel slides in or unrolls, and groups unfold or slide over 200 ms. The group with the current page is open at once. With reduced motion nothing slides.",
+  variables: [
+    {
+      name: "--glowyx-mobile-nav-width",
+      default: "24rem",
+      description: "How wide the panel gets at the side. A strip of the page always stays.",
+      part: "mobile-nav-content",
+    },
+  ],
 } as const satisfies Item;

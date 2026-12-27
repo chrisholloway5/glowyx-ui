@@ -1,0 +1,14 @@
+{
+  "id": "inbox-user",
+  "title": "Inbox with person",
+  "category": "mail",
+  "tags": [
+    "my inbox",
+    "assigned inbox",
+    "inbox owner",
+    "personal inbox",
+    "my incoming mail",
+    "assigned incoming mail"
+  ],
+  "shapes": [{ "part": "inbox" }, { "part": "badge-user" }]
+}

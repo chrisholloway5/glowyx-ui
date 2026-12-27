@@ -1,7 +1,7 @@
 {
   "id": "ambulance",
   "title": "Ambulance",
-  "category": "health",
+  "category": "medicine",
   "tags": ["emergency", "rescue", "paramedic", "hospital"],
   "mirror": true,
   "shapes": [

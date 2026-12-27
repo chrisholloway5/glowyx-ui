@@ -1,0 +1,14 @@
+{
+  "id": "vending-machine-wifi",
+  "title": "Vending machine with wireless signal",
+  "category": "commerce",
+  "tags": [
+    "wireless vending machine",
+    "connected vending machine",
+    "smart vending machine",
+    "vending machine online",
+    "wireless snacks",
+    "connected snacks"
+  ],
+  "shapes": [{ "part": "vending-machine" }, { "part": "badge-wifi" }]
+}

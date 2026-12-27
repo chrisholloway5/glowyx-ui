@@ -112,7 +112,7 @@ describe("Waveform", () => {
 
   it("has its height in the server's HTML, and takes another from a class", () => {
     const html = renderToString(<Waveform size="lg" peaks={[0.5]} />);
-    expect(html).toContain("basis-16");
+    expect(html).toContain("basis-(--glowyx-waveform-height,--spacing(16))");
     render(<Waveform className="h-24" id="mine" />);
     expect(slot("waveform")).toHaveClass("h-24");
     expect(slot("waveform-picture")).toHaveClass("grow", "min-h-0");

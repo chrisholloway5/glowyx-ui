@@ -1,0 +1,7 @@
+{
+  "id": "sun-plus",
+  "title": "Sun with plus",
+  "category": "weather",
+  "tags": ["add sun", "new sun", "create sun", "extra sun", "add daylight", "new daylight"],
+  "shapes": [{ "part": "sun" }, { "part": "badge-plus" }]
+}

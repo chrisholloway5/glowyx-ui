@@ -227,10 +227,14 @@ function Words({ seen, read }: { seen: ReactNode; read: string }) {
   if (seen === read) return <>{seen}</>;
   return (
     <>
-      <span data-slot="rating-summary-words" className="sr-only select-none">
+      <span
+        data-slot="rating-summary-words"
+        className="sr-only select-none"
+        suppressHydrationWarning
+      >
         {read}
       </span>
-      <span data-slot="rating-summary-seen" aria-hidden="true">
+      <span data-slot="rating-summary-seen" aria-hidden="true" suppressHydrationWarning>
         {seen}
       </span>
     </>
@@ -281,7 +285,11 @@ function Count() {
       </button>
     );
   }
-  return <span {...shared}>{text}</span>;
+  return (
+    <span suppressHydrationWarning {...shared}>
+      {text}
+    </span>
+  );
 }
 
 const scoreSizes = { sm: "text-4xl", md: "text-5xl", lg: "text-6xl" };
@@ -322,6 +330,7 @@ export const RatingSummaryScore = forwardRef<HTMLDivElement, RatingSummaryScoreP
                       "font-normal text-muted-foreground tracking-normal",
                       !inline && "text-[0.4em]",
                     )}
+                    suppressHydrationWarning
                   >
                     /{write(max)}
                   </span>
@@ -491,16 +500,20 @@ export const RatingSummaryBars = forwardRef<HTMLElement, RatingSummaryBarsProps>
   },
 );
 
-const trackSizes = { sm: "h-1.5", md: "h-2", lg: "h-2.5" };
+const trackSizes = {
+  sm: "h-(--glowyx-rating-summary-height,--spacing(1.5))",
+  md: "h-(--glowyx-rating-summary-height,--spacing(2))",
+  lg: "h-(--glowyx-rating-summary-height,--spacing(2.5))",
+};
 
 const trackClasses = [
-  "relative block w-full overflow-hidden rounded-(--glowyx-radius-control,calc(var(--radius)*4)) bg-muted",
+  "relative block w-full overflow-hidden rounded-(--glowyx-rating-summary-radius,var(--glowyx-radius-control,calc(var(--radius)*4))) bg-muted",
   "[print-color-adjust:exact] print:border print:border-input print:bg-transparent",
   "forced-colors:border forced-colors:border-[CanvasText]",
 ].join(" ");
 
 const fillClasses =
-  "block h-full rounded-(--glowyx-radius-control,calc(var(--radius)*4)) bg-(--glowyx-tone) shadow-[0_0_8px_color-mix(in_oklab,var(--glowyx-tone)_calc(var(--glow-dark,0)*60%),transparent)] forced-colors:bg-[Highlight]";
+  "block h-full rounded-(--glowyx-rating-summary-radius,var(--glowyx-radius-control,calc(var(--radius)*4))) bg-(--glowyx-tone) shadow-[0_0_8px_color-mix(in_oklab,var(--glowyx-tone)_calc(var(--glow-dark,0)*60%),transparent)] forced-colors:bg-[Highlight]";
 
 const growClasses = [
   "rtl:[--glowyx-rating-summary-dir:-1]",
@@ -553,7 +566,7 @@ export const RatingSummaryBar = forwardRef<HTMLElement, RatingSummaryBarProps>(
 
     const content = (
       <>
-        <span data-slot="rating-summary-words" className="sr-only">
+        <span data-slot="rating-summary-words" className="sr-only" suppressHydrationWarning>
           {words.bar(score, count, written)}
         </span>
         <span
@@ -567,6 +580,7 @@ export const RatingSummaryBar = forwardRef<HTMLElement, RatingSummaryBarProps>(
               <span
                 data-slot="rating-summary-bar-score"
                 className={cn("text-end", max > 9 && "min-w-[2ch]")}
+                suppressHydrationWarning
               >
                 {new Intl.NumberFormat(language).format(score)}
               </span>
@@ -597,6 +611,7 @@ export const RatingSummaryBar = forwardRef<HTMLElement, RatingSummaryBarProps>(
           data-slot="rating-summary-share"
           aria-hidden="true"
           className="text-end font-medium tabular-nums"
+          suppressHydrationWarning
         >
           {written.share}
         </span>
@@ -604,6 +619,7 @@ export const RatingSummaryBar = forwardRef<HTMLElement, RatingSummaryBarProps>(
           data-slot="rating-summary-number"
           aria-hidden="true"
           className="text-end text-muted-foreground tabular-nums"
+          suppressHydrationWarning
         >
           {written.count}
         </span>

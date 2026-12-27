@@ -1,0 +1,14 @@
+{
+  "id": "mail-alert",
+  "title": "Mail with alert",
+  "category": "mail",
+  "tags": [
+    "email warning",
+    "email problem",
+    "email error",
+    "check email",
+    "message warning",
+    "message problem"
+  ],
+  "shapes": [{ "part": "mail" }, { "part": "badge-alert" }]
+}

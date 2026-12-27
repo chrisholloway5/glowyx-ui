@@ -1,0 +1,17 @@
+{
+  "id": "pallet-alert",
+  "title": "Pallet with alert",
+  "category": "logistics",
+  "tags": [
+    "pallet warning",
+    "pallet problem",
+    "pallet error",
+    "check pallet",
+    "load warning",
+    "load problem"
+  ],
+  "shapes": [
+    { "part": "pallet-beside" },
+    { "part": "badge-alert", "clear": 0, "move": [-1.5, -10.5] }
+  ]
+}

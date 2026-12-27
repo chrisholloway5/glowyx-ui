@@ -213,6 +213,20 @@ describe("GeneratedImageActions", () => {
     await userEvent.click(within(group).getByRole("button", { name: "Download" }));
     expect(clicked[1]).toMatch(/^boat .*\/boat\.png$/);
   });
+
+  it("downloads nothing from an address that runs a script", async () => {
+    const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("blocked")));
+    const src = "java\nscript:alert(1)";
+    render(
+      <GeneratedImage src={src} alt={alt}>
+        <GeneratedImageActions fileName="boat" />
+      </GeneratedImage>,
+    );
+    await arrive(src);
+    await userEvent.click(screen.getByRole("button", { name: "Download" }));
+    expect(click).not.toHaveBeenCalled();
+  });
 });
 
 it("keeps the focus with the picture when another one is made in its place", async () => {

@@ -1,0 +1,15 @@
+{
+  "id": "wind-turbine-lock",
+  "title": "Wind turbine with lock",
+  "category": "energy",
+  "tags": [
+    "private wind power",
+    "locked wind power",
+    "protected wind power",
+    "secure wind power",
+    "private wind energy",
+    "locked wind energy"
+  ],
+  "shapes": [{ "part": "wind-turbine-beside" }, { "part": "badge-lock" }],
+  "allow": { "gap": "the blades and the tower meet at the hub" }
+}

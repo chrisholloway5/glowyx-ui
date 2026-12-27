@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useStore } from "../lib/use-store.js";
 
 export interface UseDeadlineOptions {
   /** Called once for each deadline when it is over: at once when the page wakes up late. */
@@ -159,11 +160,7 @@ export function useDeadline(
     latest.current = onExpire;
   }, [onExpire]);
 
-  const { remaining, expired, paused } = useSyncExternalStore(
-    clock.subscribe,
-    clock.answer,
-    onServer,
-  );
+  const { remaining, expired, paused } = useStore(clock.subscribe, clock.answer, onServer);
 
   useEffect(() => {
     const look = () => clock.look(expire);

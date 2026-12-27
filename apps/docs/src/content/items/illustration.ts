@@ -87,4 +87,11 @@ export default {
     "Hidden from screen readers, because the heading beside it says the same. With label it is an image with that name. In forced colours the lines and the accent have the text's colour, the surfaces that of the page, and the light goes.",
   motion:
     "Still unless you set animated. Then its marked parts move once in just over half a second, by CSS alone. With reduced motion the finished picture is there at once.",
+  variables: [
+    {
+      name: "--glowyx-illustration-width",
+      default: "10rem",
+      description: "How wide it is.",
+    },
+  ],
 } as const satisfies Item;

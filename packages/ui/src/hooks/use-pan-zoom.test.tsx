@@ -615,7 +615,7 @@ describe("usePanZoom", () => {
 
   describe("the focus on something inside", () => {
     /** Puts the button at this place of the window, and the focus on it as Tab does. */
-    const focus = (left: number, top: number, byKeyboard = true, role = "button") => {
+    const focus = (left: number, top: number, byKeyboard = true, role = "button", ms = 400) => {
       const button = screen.getByRole(role);
       button.getBoundingClientRect = () => new DOMRect(left, top, 80, 30);
       const matches = (selector: string) =>
@@ -624,7 +624,7 @@ describe("usePanZoom", () => {
           : Element.prototype.matches.call(button, selector);
       Object.assign(button, { matches });
       act(() => button.focus());
-      settle();
+      wait(ms);
     };
 
     it("moves what is out of view into it, and not further than that", () => {
@@ -653,6 +653,21 @@ describe("usePanZoom", () => {
       rerender(<Frame disabled />);
       focus(-300, 60);
       expect(api.view.x).toBeLessThan(0.5);
+    });
+
+    it("keeps the page at the frame when the browser scrolls it late to where that was", () => {
+      setup({ defaultView: { x: 0.5, y: 0.5, zoom: 4 } });
+      const stay = vi.fn();
+      Object.assign(frame(), { scrollIntoView: stay });
+      focus(500, 60, true, "button", 100);
+      stay.mockClear();
+      fireEvent.scroll(document);
+      expect(stay).toHaveBeenCalledExactlyOnceWith({ block: "nearest", inline: "nearest" });
+      settle();
+      stay.mockClear();
+      // From then on the page is scrolled by somebody.
+      fireEvent.scroll(document);
+      expect(stay).not.toHaveBeenCalled();
     });
 
     it("moves nothing under a mouse that presses a field", () => {

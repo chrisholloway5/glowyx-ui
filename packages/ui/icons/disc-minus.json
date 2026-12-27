@@ -1,0 +1,14 @@
+{
+  "id": "disc-minus",
+  "title": "Disc with minus",
+  "category": "audio",
+  "tags": [
+    "remove record",
+    "take away record",
+    "fewer record",
+    "less record",
+    "remove album",
+    "take away album"
+  ],
+  "shapes": [{ "part": "record" }, { "part": "badge-minus" }]
+}

@@ -63,6 +63,10 @@ const model: PropDocs<DataTableModel<unknown>> = {
     description:
       "sort, filters, search, page, pageSize, selected, allMatching, expanded, hidden, order, pinned, pinnedRows and widths. All of it is JSON.",
   },
+  defaultState: {
+    type: "DataTableState",
+    description: "What the table began with, and what reset goes back to.",
+  },
   pageRows: { type: "readonly Row[]", description: "The rows to draw." },
   visibleColumns: {
     type: "readonly DataColumn<Row>[]",

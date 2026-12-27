@@ -24,6 +24,7 @@ export function ownFiles(library: Library, item: Item): string[] {
     ...("examples" in item ? item.examples.map(examplePath) : []),
     `${DOCS}/variants/${id}.tsx`,
     `${DOCS}/playgrounds/${id}.tsx`,
+    `${DOCS}/stages/${id}.tsx`,
     `${SPECS}/${id}.spec.ts`,
     `${SPECS}/${id}.fixture.tsx`,
     `.changeset/${id}.md`,
@@ -99,6 +100,7 @@ export function ownerIn(library: Library): (path: string) => string | undefined 
     `${ENTRIES}/`,
     `${DOCS}/variants/`,
     `${DOCS}/playgrounds/`,
+    `${DOCS}/stages/`,
     `${SPECS}/`,
     ".changeset/",
   ];

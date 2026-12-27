@@ -4,11 +4,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { Item } from "../../apps/docs/src/content/item.ts";
+import { loadLibrary } from "../items/library.ts";
 import {
   asMarkdown,
   asText,
   byPage,
   chunkWith,
+  exceptions,
   judge,
   kindOf,
   limits,
@@ -25,6 +27,7 @@ const items = [
   { kind: "hook", id: "use-hover" },
   { kind: "theme", id: "theme-sea" },
   { kind: "block", id: "shop-home" },
+  { kind: "template", id: "shop" },
   { kind: "lib", id: "look" },
 ] as unknown as Item[];
 
@@ -50,11 +53,17 @@ it("knows a page's kind by its address", () => {
     "docs/themes/theme-sea/index.html",
     "docs/blocks/shop-home/index.html",
     "blocks/shop-home/index.html",
+    "docs/templates/shop/index.html",
+    "docs/templates/index.html",
+    // A site of its own, held by its own tests.
+    "templates/shop/index.html",
     "docs/components/index.html",
     "docs/categories/forms/index.html",
+    "docs/helpers/index.html",
     "docs/icons/arrows/index.html",
     "docs/dark-mode/index.html",
     "theme/index.html",
+    "changelog/0-2-0/index.html",
   ].map((path) => kindOf(path, known));
   expect(kinds).toEqual([
     "landing",
@@ -63,11 +72,16 @@ it("knows a page's kind by its address", () => {
     "plain",
     "template",
     "alone",
+    "whole",
+    "list",
+    undefined,
     "list",
     "list",
     "list",
+    "icons",
     "guide",
     "tool",
+    "changelog",
   ]);
 });
 
@@ -108,7 +122,7 @@ it("finds the one chunk that has these words", async () => {
   await expect(chunkWith("Type", out)).rejects.toThrow('2 chunks hold "Type"');
 });
 
-it("tells a template's file on its page from a few lines to change", () => {
+it("tells a section's file on its page from a few lines to change", () => {
   const file = [
     'import { Button } from "@/components/ui/button";',
     'export function ShopHome({ title = "All bikes" }: Props) {',
@@ -171,6 +185,25 @@ describe("judge", () => {
     expect(rows[0]?.largest[0]).toEqual({ name: "/docs/components/a/", size: script + 1 });
   });
 
+  it("holds a page that has a limit of its own to that, and no other page", () => {
+    const own = exceptions["/docs/components/event-form/"]?.script ?? 0;
+    const pages = (weight: number) => [
+      page("docs/components/event-form/index.html", { script: weight }),
+      page("docs/components/a/index.html", { script }),
+      ...lightest(),
+    ];
+    const { rows, problems } = judge(weights({ pages: pages(own) }));
+    expect(problems).toEqual([]);
+    const title = "Component: script, gzipped";
+    expect(rows.find((row) => row.title === title)).toMatchObject({ count: 11, limit: script });
+    expect(
+      rows.find((row) => row.title === `${title}, /docs/components/event-form/`),
+    ).toMatchObject({ count: 1, limit: own, state: "near" });
+    expect(judge(weights({ pages: pages(own + 1) })).problems).toEqual([
+      `/docs/components/event-form/: ${show(own)} of script, gzipped, over ${show(own)}`,
+    ]);
+  });
+
   it("finds what has grown on every page, however heavy the pieces are that come", () => {
     const heavy = Array.from({ length: 90 }, (_, i) =>
       page(`docs/components/${i}/index.html`, {
@@ -201,7 +234,7 @@ describe("judge", () => {
       weights({
         late: new Map([
           ["search/components.json", 60_000],
-          ["search/icons.json", 41_000],
+          ["search/fonts.json", 41_000],
           ["search/texts.json", 60_000],
           ["code/ours/a.tsx.json", 59_000],
           ["code/ours/b.tsx.json", 61_000],
@@ -216,18 +249,47 @@ describe("judge", () => {
 
   it("holds the whole site against what GitHub Pages takes", () => {
     const files = new Map([
-      ["docs/a.html", 800_000_000],
-      ["fonts/a/a.woff2", 31_000_000],
+      ["docs/a.html", 740_000_000],
+      ["fonts/a/a.woff2", 91_000_000],
       ["index.html", 20_000_000],
     ]);
     const { rows, problems } = judge(weights({ files }));
     expect(problems).toEqual([
-      "Fonts to look at: 31 MB together, over 30 MB",
+      "Fonts to look at: 91 MB together, over 90 MB",
       "The whole site: 851 MB altogether, over 850 MB",
     ]);
     const all = rows.find(({ title }) => title === "Whole site, by folder");
-    expect(all?.largest[0]).toEqual({ name: "/docs/", size: 800_000_000 });
+    expect(all?.largest[0]).toEqual({ name: "/docs/", size: 740_000_000 });
     expect(rows.at(-1)).toMatchObject({ unit: "files", count: 3 });
+  });
+
+  it("holds each live template by itself: what its pages share, and a page on average", () => {
+    const files = new Map([
+      ["templates/shop/index.html", 200_000],
+      ["templates/shop/_next/static/a.js", 9_000_000],
+      ["templates/cafe/index.html", 500_000],
+      ["templates/cafe/index.txt", 100_000],
+      ["templates/cafe/menu/index.html", 150_000],
+      ["templates/cafe/menu/index.txt", 50_000],
+      ["templates/shop.zip", 9_000_000],
+      ["templates/index.html", 9_000],
+    ]);
+    const { rows, problems } = judge(weights({ files }));
+    expect(problems).toEqual([
+      "/templates/shop/: 9 MB beside its pages, over 8 MB",
+      "/templates/cafe/: 400 kB for a page, on average, over 350 kB",
+    ]);
+    const live = rows.filter(({ title }) => title.startsWith("Live template"));
+    expect(live.map(({ count, state }) => [count, state])).toEqual([
+      [2, "over"],
+      [2, "over"],
+    ]);
+  });
+
+  it("lets a live template have as many pages as it needs", () => {
+    const pages = Array.from({ length: 200 }, (_, at) => `templates/news/${at}/index.html`);
+    const files = new Map(pages.map((path) => [path, 300_000]));
+    expect(judge(weights({ files })).problems).toEqual([]);
   });
 
   it("prints a table for the terminal and one for a run's summary", () => {
@@ -246,6 +308,20 @@ describe("judge", () => {
       `| **Component: script, gzipped (over)** | 1 | ${weight} | ${weight} |`,
     );
   });
+});
+
+it("gives a limit of its own only to a page there is, and only above its kind's", async () => {
+  const known = byPage((await loadLibrary()).items);
+  for (const [address, { why, ...own }] of Object.entries(exceptions)) {
+    const path = `${address.slice(1)}index.html`;
+    // A section's page alone is known by the one that the docs have about it.
+    expect(known.has(path.replace(/^blocks\//, "docs/blocks/")), address).toBe(true);
+    const usual = limits[kindOf(path, known) ?? "guide"];
+    for (const key of ["script", "html", "gz"] as const) {
+      if (own[key]) expect(own[key], `${address} ${key}`).toBeGreaterThan(usual[key]);
+    }
+    expect(why).not.toBe("");
+  }
 });
 
 it("reads an export", async () => {
@@ -269,7 +345,7 @@ it("reads an export", async () => {
   expect([...weights.late.keys()]).toEqual(["search/components.json"]);
   expect(weights.problems).toHaveLength(2);
   expect(weights.problems.join()).toMatch(/button.*gone\.js/);
-  expect(weights.problems.join()).toContain("shop-home/index.html holds a file of the template");
+  expect(weights.problems.join()).toContain("shop-home/index.html holds a file of the section");
 });
 
 it("writes sizes as people read them", () => {

@@ -5,10 +5,19 @@ const unicodeNames: Readonly<Record<string, readonly string[]>> = {
   Vietnamese: [],
   Maths: [],
   Odia: ["Oriya"],
+  "Canadian syllabics": ["Canadian_Aboriginal"],
+  "Meetei Mayek": ["Meetei_Mayek"],
   Japanese: ["Hiragana", "Katakana", "Han"],
   Korean: ["Hangul", "Han"],
   "Simplified Chinese": ["Han", "Bopomofo"],
   "Traditional Chinese": ["Han", "Bopomofo"],
+};
+
+/** What we call the scripts whose name in Unicode isn't what people say. */
+const titles: Readonly<Record<string, string>> = {
+  Oriya: "Odia",
+  Canadian_Aboriginal: "Canadian syllabics",
+  Meetei_Mayek: "Meetei Mayek",
 };
 
 export interface CharacterGroup {
@@ -26,7 +35,7 @@ export function charactersOf(signs: Signs, scripts: readonly string[]): Characte
   const names = [...new Set(scripts.flatMap((script) => unicodeNames[script] ?? [script]))];
   const groups: { title: string; test: RegExp; signs: string[] }[] = [
     ...names.map((name) => ({
-      title: name === "Oriya" ? "Odia" : name,
+      title: titles[name] ?? name,
       test: new RegExp(`\\p{Script=${name}}`, "u"),
       signs: [],
     })),

@@ -1,0 +1,14 @@
+{
+  "id": "parking-plus",
+  "title": "Parking with plus",
+  "category": "roads",
+  "tags": [
+    "add parking lot",
+    "new parking lot",
+    "create parking lot",
+    "extra parking lot",
+    "add car park",
+    "new car park"
+  ],
+  "shapes": [{ "part": "parking" }, { "part": "badge-plus" }]
+}

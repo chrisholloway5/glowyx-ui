@@ -1,0 +1,11 @@
+{
+  "id": "sign-helmet",
+  "title": "Wear a helmet",
+  "category": "signs",
+  "tags": ["must", "protect", "site", "head"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "dot", "path": "M7.5 13.5v-.75a4.5 4.5 0 0 1 9 0v.75z" },
+    { "role": "dot", "rect": [5.75, 14.5, 12.5, 1.75, 0.75] }
+  ]
+}

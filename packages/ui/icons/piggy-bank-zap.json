@@ -1,0 +1,15 @@
+{
+  "id": "piggy-bank-zap",
+  "title": "Piggy bank with bolt",
+  "category": "payments",
+  "tags": [
+    "fast savings",
+    "instant savings",
+    "savings power",
+    "savings automation",
+    "fast money box",
+    "instant money box"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "piggy-bank", "flip": "x" }, { "part": "badge-bolt" }]
+}

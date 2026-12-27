@@ -187,4 +187,20 @@ export default {
     'A nav with a name and a list of links, one of them with aria-current="page", or "location" with spy. It never has the roles of tabs, which would promise panels that aren\'t there and arrow keys that links don\'t have. The current link differs by its line as well as by its colour, in forced colours too. A row that scrolls brings the current link into view by itself and never moves the page. A count is part of the link\'s name: "Open, 12".',
   motion:
     "The mark slides to the new link over 200 ms when the row stays in the page; after a full load it is simply there. With reduced motion it never slides, and the row jumps instead of scrolling.",
+  variables: [
+    {
+      name: "--glowyx-tab-nav-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-control, calc(var(--radius) * 4))",
+      description: "The corner of a pill, and of the track round all of them.",
+      part: ["tab-nav-list", "tab-nav-link", "tab-nav-more"],
+    },
+    {
+      name: "--glowyx-tab-nav-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The line under the current link.",
+      part: "tab-nav-mark",
+    },
+  ],
 } as const satisfies Item;

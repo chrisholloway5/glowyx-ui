@@ -1,0 +1,18 @@
+{
+  "id": "bed-check",
+  "title": "Bed with check",
+  "category": "furniture",
+  "tags": [
+    "bed done",
+    "approved bed",
+    "confirmed bed",
+    "bed complete",
+    "bedroom done",
+    "approved bedroom"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "bed" },
+    { "part": "badge-check", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

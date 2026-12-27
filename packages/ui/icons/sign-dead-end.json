@@ -1,0 +1,12 @@
+{
+  "id": "sign-dead-end",
+  "title": "No through road",
+  "category": "roads",
+  "tags": ["cul-de-sac", "road sign", "traffic sign", "driving", "direction"],
+  "allow": { "weight": "a sign is a whole plate" },
+  "shapes": [
+    { "role": "body", "rect": [2.25, 2.25, 19.5, 19.5, 3] },
+    { "role": "cut", "line": [12, 8.25, 12, 18] },
+    { "role": "dot", "rect": [6.75, 5.25, 10.5, 3.75, 0.25] }
+  ]
+}

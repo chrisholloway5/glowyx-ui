@@ -471,10 +471,15 @@ const sizeClasses = {
   sm: {
     text: "text-[0.8125rem] leading-5",
     gap: "gap-3",
-    pad: "p-4",
+    pad: "p-(--glowyx-permission-prompt-pad,--spacing(4))",
     chip: "size-8 [&>svg]:size-4",
   },
-  md: { text: "text-sm leading-5", gap: "gap-4", pad: "p-5", chip: "size-10 [&>svg]:size-5" },
+  md: {
+    text: "text-sm leading-5",
+    gap: "gap-4",
+    pad: "p-(--glowyx-permission-prompt-pad,--spacing(5))",
+    chip: "size-10 [&>svg]:size-5",
+  },
 };
 
 /** The parts, which stand in a section or in a dialog. */

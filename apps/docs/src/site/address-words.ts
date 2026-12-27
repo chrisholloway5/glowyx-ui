@@ -3,6 +3,7 @@ const FOLDERS = new Set([
   "docs",
   "components",
   "blocks",
+  "templates",
   "hooks",
   "index",
   "examples",

@@ -56,6 +56,8 @@ const made = await loadLibrary(
     ...entry("lib", "bundled"),
     [`${SOURCES}/lib/bundled.ts`]: "export const bundled = 1;",
     [`${items}/bundled.spec.ts`]: 'const entry = join(lib, "shade.ts");',
+    [`${items}/chip.probe.ts`]: "export const probe = 1;",
+    [`${items}/chip.spec.ts`]: 'const entry = join(import.meta.dirname, "chip.probe.ts");',
     // Its entry says that it needs another, and none of its files does.
     ...entry("component", "beside", { needs: ["tested"] }),
     [`${ui}/beside.tsx`]: "export const Beside = 1;",
@@ -131,8 +133,9 @@ describe("the library", () => {
           .filter((file) => file !== path && known.has(file))
           .map((file) => ({ path, file })),
       );
-    // A theme's sheet, which many of them read, means every piece anyway (touched.ts).
-    const code = named.filter(({ file }) => /\.tsx?$/.test(file));
+    // A theme's sheet, which many of them read, means every piece anyway (touched.ts). The list of all
+    // exports is written by sync, and it changes only when a piece does.
+    const code = named.filter(({ file }) => /\.tsx?$/.test(file) && file !== `${SOURCES}/index.ts`);
     expect(code.length).toBeGreaterThan(10);
     const missed = code.filter(({ path, file }) => !users([file]).has(path));
     expect(missed).toEqual([]);

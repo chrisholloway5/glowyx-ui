@@ -1,0 +1,17 @@
+{
+  "id": "square-message",
+  "title": "Square with speech bubble",
+  "category": "shapes",
+  "tags": [
+    "box comment",
+    "box chat",
+    "box feedback",
+    "discuss box",
+    "square comment",
+    "square chat"
+  ],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-message", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

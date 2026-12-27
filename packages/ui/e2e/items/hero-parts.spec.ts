@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
 
@@ -34,6 +36,30 @@ test("the headline grows with the reader's text size, at every width", async ({ 
       });
     }
   }
+});
+
+test("a language with signs above and below its letters has room for them", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page);
+  const title = part(page, "basic", "hero-title");
+  /** The height of a line, as a part of the letters' size. */
+  const line = (lang: string) =>
+    title.evaluate((element, lang) => {
+      element.setAttribute("lang", lang);
+      const { lineHeight, fontSize } = getComputedStyle(element);
+      return Number.parseFloat(lineHeight) / Number.parseFloat(fontSize);
+    }, lang);
+  const latin = await line("en");
+  expect(latin).toBeLessThan(1.1);
+  const languages = ["hi", "ar-EG", "th", "vi"];
+  for (const lang of languages) expect(await line(lang), lang).toBeGreaterThan(1.22);
+  // The stylesheet that knows every language says it instead, and leaves Vietnamese to the headline.
+  const sheet = join(import.meta.dirname, "../../src/styles/language-styles.css");
+  await page.addStyleTag({ content: readFileSync(sheet, "utf8") });
+  for (const lang of languages) expect(await line(lang), lang).toBeGreaterThan(1.17);
+  expect(await line("ur")).toBeGreaterThan(1.7);
+  expect(await line("en")).toBeCloseTo(latin, 3);
 });
 
 test("a word of 40 letters stays inside 320 px", async ({ page }) => {

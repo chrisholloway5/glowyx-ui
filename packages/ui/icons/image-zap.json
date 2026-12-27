@@ -1,0 +1,14 @@
+{
+  "id": "image-zap",
+  "title": "Image with bolt",
+  "category": "photography",
+  "tags": [
+    "fast photo",
+    "instant photo",
+    "photo power",
+    "photo automation",
+    "fast picture",
+    "instant picture"
+  ],
+  "shapes": [{ "part": "image" }, { "part": "badge-bolt" }]
+}

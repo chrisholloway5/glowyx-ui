@@ -1,0 +1,14 @@
+{
+  "id": "charging-station-leaf",
+  "title": "Charging station with leaf",
+  "category": "roads",
+  "tags": [
+    "green ev charger",
+    "eco ev charger",
+    "sustainable ev charger",
+    "natural ev charger",
+    "green charging point",
+    "eco charging point"
+  ],
+  "shapes": [{ "part": "charging-station" }, { "part": "badge-leaf" }]
+}

@@ -71,7 +71,8 @@ interface Look {
 
 const muted = "text-muted-foreground";
 /** What comes into view, by the focus or because it is lit, stays clear of the heads at the top. */
-const clear = "scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+4.5rem)]";
+const clear =
+  "scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+4.5rem)]";
 
 function Message({ row, look }: { row: Extract<SequenceRow, { type: "message" }>; look: Look }) {
   const { step, from, to, gap, number, bars } = row;
@@ -191,7 +192,7 @@ function Note({ row, look }: { row: Extract<SequenceRow, { type: "note" }>; look
       <p
         data-slot="sequence-diagram-note-text"
         className={cn(
-          "wrap-anywhere relative min-w-0 rounded-md border border-info/35 bg-[color-mix(in_oklab,var(--info)_10%,var(--card))] px-2.5 py-1.5 text-[0.93em] text-card-foreground [print-color-adjust:exact] @[32rem]/steps:row-start-1 @[32rem]/steps:mt-2 @[32rem]/steps:ms-(--glowyx-sequence-diagram-out) @[32rem]/steps:w-(--glowyx-sequence-diagram-wide) @[32rem]/steps:text-center",
+          "wrap-anywhere relative min-w-0 rounded-(--glowyx-sequence-diagram-radius,--theme(--radius-md)) border border-info/35 bg-[color-mix(in_oklab,var(--info)_10%,var(--card))] px-2.5 py-1.5 text-[0.93em] text-card-foreground [print-color-adjust:exact] @[32rem]/steps:row-start-1 @[32rem]/steps:mt-2 @[32rem]/steps:ms-(--glowyx-sequence-diagram-out) @[32rem]/steps:w-(--glowyx-sequence-diagram-wide) @[32rem]/steps:text-center",
           placed,
           from !== to && "@[32rem]/steps:me-(--glowyx-sequence-diagram-out)",
         )}
@@ -227,9 +228,10 @@ function Group({ row, look }: { row: Extract<SequenceRow, { type: "group" }>; lo
       <p
         data-slot="sequence-diagram-group-label"
         className={cn(
-          "wrap-anywhere relative min-w-0 text-[0.93em] @[32rem]/steps:row-start-1 @[32rem]/steps:mt-2 @[32rem]/steps:mb-1 @[32rem]/steps:ms-(--glowyx-sequence-diagram-out) @[32rem]/steps:w-fit @[32rem]/steps:rounded-ee-md @[32rem]/steps:border @[32rem]/steps:border-border @[32rem]/steps:bg-muted @[32rem]/steps:px-2 @[32rem]/steps:py-0.5 [print-color-adjust:exact]",
+          "wrap-anywhere relative min-w-0 text-[0.93em] @[32rem]/steps:row-start-1 @[32rem]/steps:mt-2 @[32rem]/steps:mb-1 @[32rem]/steps:ms-(--glowyx-sequence-diagram-out) @[32rem]/steps:w-fit @[32rem]/steps:rounded-ee-(--glowyx-sequence-diagram-radius,--theme(--radius-md)) @[32rem]/steps:border @[32rem]/steps:border-border @[32rem]/steps:bg-muted @[32rem]/steps:px-2 @[32rem]/steps:py-0.5 [print-color-adjust:exact]",
           placed,
-          !divided && "@[32rem]/steps:rounded-ss-md",
+          !divided &&
+            "@[32rem]/steps:rounded-ss-(--glowyx-sequence-diagram-radius,--theme(--radius-md))",
         )}
         style={
           { ...placeOf(from, to), "--glowyx-sequence-diagram-out": `-${out}` } as CSSProperties
@@ -250,7 +252,7 @@ function Group({ row, look }: { row: Extract<SequenceRow, { type: "group" }>; lo
     <li
       data-slot="sequence-diagram-group"
       data-group={step.group}
-      className="relative flex min-w-0 flex-col gap-2 rounded-md border border-border p-3 @[32rem]/steps:block @[32rem]/steps:border-0 @[32rem]/steps:p-0"
+      className="relative flex min-w-0 flex-col gap-2 rounded-(--glowyx-sequence-diagram-radius,--theme(--radius-md)) border border-border p-3 @[32rem]/steps:block @[32rem]/steps:border-0 @[32rem]/steps:p-0"
     >
       <div
         data-slot="sequence-diagram-frame"
@@ -259,7 +261,10 @@ function Group({ row, look }: { row: Extract<SequenceRow, { type: "group" }>; lo
       >
         <span
           data-slot="sequence-diagram-frame-line"
-          className={cn("rounded-md border border-input", placed)}
+          className={cn(
+            "rounded-(--glowyx-sequence-diagram-radius,--theme(--radius-md)) border border-input",
+            placed,
+          )}
           style={edge}
         />
       </div>
@@ -299,7 +304,7 @@ function Rows({ rows, look }: { rows: readonly SequenceRow[]; look: Look }) {
       // biome-ignore lint/a11y/noRedundantRoles: Safari drops the role of a list without markers
       role="list"
       data-slot="sequence-diagram-steps"
-      className="flex min-w-0 list-none flex-col gap-3 @[32rem]/steps:gap-0"
+      className="flex min-w-0 list-none flex-col gap-(--glowyx-sequence-diagram-gap,--spacing(3)) @[32rem]/steps:gap-0"
     >
       {rows.map((row, i) => {
         const Part = { message: Message, note: Note, group: Group }[row.type] as (props: {
@@ -403,7 +408,7 @@ export const SequenceDiagram = forwardRef<HTMLElement, SequenceDiagramProps>(
                 <li
                   key={id}
                   data-slot="sequence-diagram-actor"
-                  className="wrap-anywhere row-start-1 flex min-h-9 items-center justify-center gap-1.5 rounded-md border border-border bg-card px-2 py-1.5 text-center font-medium text-card-foreground leading-tight shadow-xs [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-muted-foreground"
+                  className="wrap-anywhere row-start-1 flex min-h-9 items-center justify-center gap-1.5 rounded-(--glowyx-sequence-diagram-radius,--theme(--radius-md)) border border-border bg-card px-2 py-1.5 text-center font-medium text-card-foreground leading-tight shadow-xs [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-muted-foreground"
                   style={{
                     gridColumnStart: i + 2,
                     width: `${plan.head}rem`,

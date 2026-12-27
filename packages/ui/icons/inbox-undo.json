@@ -1,0 +1,15 @@
+{
+  "id": "inbox-undo",
+  "title": "Inbox with arrow back",
+  "category": "mail",
+  "tags": [
+    "restore inbox",
+    "undo inbox",
+    "return inbox",
+    "revert inbox",
+    "restore incoming mail",
+    "undo incoming mail"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "inbox" }, { "part": "badge-undo" }]
+}

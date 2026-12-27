@@ -1,0 +1,17 @@
+{
+  "id": "hexagon-cog",
+  "title": "Hexagon settings",
+  "category": "shapes",
+  "tags": [
+    "hexagon settings",
+    "configure hexagon",
+    "manage hexagon",
+    "hexagon options",
+    "block settings",
+    "configure block"
+  ],
+  "shapes": [
+    { "part": "hexagon" },
+    { "part": "badge-gear", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "sign-overhead-load",
+  "title": "Overhead load",
+  "category": "signs",
+  "tags": ["crane", "safety sign", "warning", "danger", "attention"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "role": "cut", "points": [[9.25, 13], [12, 9.75], [14.75, 13]] },
+    { "role": "cut", "line": [12, 7.5, 12, 9.75] },
+    { "role": "dot", "rect": [8.25, 13, 7.5, 4.25, 0.5] }
+  ]
+}

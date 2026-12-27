@@ -1,0 +1,7 @@
+{
+  "id": "calendar-day-1",
+  "title": "1st of the month",
+  "category": "time",
+  "tags": ["1", "day 1", "date 1", "1st day"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["1", 12, 12.75] }]
+}

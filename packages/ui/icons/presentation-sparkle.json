@@ -1,0 +1,14 @@
+{
+  "id": "presentation-sparkle",
+  "title": "Presentation with spark",
+  "category": "work",
+  "tags": [
+    "slides with ai",
+    "generate slides",
+    "smart slides",
+    "magic slides",
+    "pitch with ai",
+    "generate pitch"
+  ],
+  "shapes": [{ "part": "board" }, { "part": "badge-sparkle", "inside": true, "move": [-6.75, -9] }]
+}

@@ -171,16 +171,19 @@ export default {
       default:
         "var(--glowyx-fields-corner, var(--glowyx-radius-field, calc(var(--radius) * 0.875)))",
       description: "The corner of the field.",
+      part: "select-trigger",
     },
     {
       name: "--glowyx-select-item-height",
       default: "revert-layer",
       description: "The least height of a row; by itself a row is as high as its text.",
+      part: "select-item",
     },
     {
       name: "--glowyx-select-list-height",
       default: "100dvh",
       description: "The most height of the open list; it never gets higher than the room there is.",
+      part: "select-content",
     },
   ],
 } as const satisfies Item;

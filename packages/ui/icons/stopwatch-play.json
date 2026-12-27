@@ -1,0 +1,14 @@
+{
+  "id": "stopwatch-play",
+  "title": "Stopwatch with play",
+  "category": "time",
+  "tags": [
+    "start stopwatch",
+    "run stopwatch",
+    "play stopwatch",
+    "resume stopwatch",
+    "start lap time",
+    "run lap time"
+  ],
+  "shapes": [{ "part": "stopwatch-beside" }, { "part": "badge-play" }]
+}

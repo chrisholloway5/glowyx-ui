@@ -1,0 +1,14 @@
+{
+  "id": "calendar-bell",
+  "title": "Calendar with bell",
+  "category": "time",
+  "tags": [
+    "event reminder",
+    "event notification",
+    "event alarm",
+    "notify about event",
+    "date reminder",
+    "date notification"
+  ],
+  "shapes": [{ "part": "calendar" }, { "part": "badge-bell" }]
+}

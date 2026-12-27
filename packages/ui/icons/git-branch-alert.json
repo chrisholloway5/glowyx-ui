@@ -1,0 +1,14 @@
+{
+  "id": "git-branch-alert",
+  "title": "Git branch with alert",
+  "category": "development",
+  "tags": [
+    "branch warning",
+    "branch problem",
+    "branch error",
+    "check branch",
+    "version control warning",
+    "version control problem"
+  ],
+  "shapes": [{ "part": "git-branch" }, { "part": "badge-alert" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "umbrella-star",
+  "title": "Umbrella with star",
+  "category": "weather",
+  "tags": [
+    "favorite insurance",
+    "featured insurance",
+    "best insurance",
+    "rate insurance",
+    "favorite rain cover",
+    "featured rain cover"
+  ],
+  "shapes": [{ "part": "umbrella-beside" }, { "part": "badge-star" }]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "microwave-x",
+  "title": "Microwave with cross",
+  "category": "appliances",
+  "tags": [
+    "delete microwave",
+    "cancel microwave",
+    "microwave failed",
+    "close microwave",
+    "delete reheat",
+    "cancel reheat"
+  ],
+  "shapes": [
+    { "part": "microwave-blank" },
+    { "part": "badge-cross", "inside": true, "move": [-9, -7.5] }
+  ]
+}

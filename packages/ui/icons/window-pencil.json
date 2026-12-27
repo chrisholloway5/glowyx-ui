@@ -1,0 +1,17 @@
+{
+  "id": "window-pencil",
+  "title": "Window edit",
+  "category": "interface",
+  "tags": [
+    "edit browser window",
+    "change browser window",
+    "rename browser window",
+    "write browser window",
+    "edit program",
+    "change program"
+  ],
+  "shapes": [
+    { "part": "window" },
+    { "part": "badge-pencil", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

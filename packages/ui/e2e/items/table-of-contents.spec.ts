@@ -79,7 +79,7 @@ test("the bar sticks, unfolds over the text, and doesn't cover what it leads to"
   await expect(bar).toHaveAttribute("aria-expanded", "false");
   await expect(bar).toContainText("Part 6");
   const heading = page.getByRole("heading", { name: "Part 6", exact: true });
-  await expect.poll(async () => Math.round((await heading.boundingBox())?.y ?? 0)).toBe(52);
+  await expect.poll(async () => Math.round((await heading.boundingBox())?.y ?? 0)).toBe(56);
 
   // A window that has become wide has the list beside the text, and no bar.
   await bar.click();

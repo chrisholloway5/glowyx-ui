@@ -1,0 +1,7 @@
+{
+  "id": "file-bmp",
+  "title": "BMP file",
+  "category": "files",
+  "tags": ["picture", "bitmap", "pixels", "paint"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["BMP", 12, 14.25] }]
+}

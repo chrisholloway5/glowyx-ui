@@ -7,7 +7,11 @@ import { useState } from "react";
 function Visitors({ rows }: { rows: { day: string; count: number }[] | null }) {
   // With null this throws, as code does.
   const total = (rows as { count: number }[]).reduce((sum, { count }) => sum + count, 0);
-  return <p className="font-semibold text-3xl tabular-nums">{total.toLocaleString("en-GB")}</p>;
+  return (
+    <p className="font-semibold text-3xl tabular-nums" suppressHydrationWarning>
+      {total.toLocaleString("en-GB")}
+    </p>
+  );
 }
 
 const good = [

@@ -1,0 +1,15 @@
+{
+  "id": "hot-dog",
+  "title": "Hot dog",
+  "category": "food",
+  "tags": ["sausage", "fast food", "bbq", "mustard"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 4.5, 16.5, 15, 5.25], "turn": -45 },
+    { "role": "body", "rect": [1.5, 8.25, 21, 7.5, 3.75], "clear": 1.5, "turn": -45 },
+    {
+      "role": "cut",
+      "points": [[6.75, 12.75], [9.5, 11.25], [12, 12.75], [14.5, 11.25], [17.25, 12.75]],
+      "turn": -45
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "pill-bell",
+  "title": "Pill with bell",
+  "category": "medicine",
+  "tags": [
+    "medicine reminder",
+    "medicine notification",
+    "medicine alarm",
+    "notify about medicine",
+    "tablet reminder",
+    "tablet notification"
+  ],
+  "shapes": [{ "part": "pill" }, { "part": "badge-bell" }]
+}

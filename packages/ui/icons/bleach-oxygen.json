@@ -1,0 +1,16 @@
+{
+  "id": "bleach-oxygen",
+  "title": "Oxygen bleach only",
+  "category": "cleaning",
+  "tags": ["non-chlorine", "bleaching", "whites", "care symbol", "laundry label"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[12, 3], [21.75, 20.25], [2.25, 20.25]],
+      "r": 2.25,
+      "close": true
+    },
+    { "role": "cut", "line": [9.75, 17.25, 12.75, 11.25] },
+    { "role": "cut", "line": [13.5, 17.25, 15, 14.25] }
+  ]
+}

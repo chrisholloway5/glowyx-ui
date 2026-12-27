@@ -37,7 +37,7 @@ import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { choiceClasses } from "../../lib/choice-styles.js";
 import { cobalt, coral, sun } from "../../lib/glow.js";
 import { isActive, type RunStatus, toRunStatus } from "../../lib/run-status.js";
-import { linkTo } from "../../lib/script-address.js";
+import { linkTo, runsScript } from "../../lib/script-address.js";
 import { Button } from "./button.js";
 import { IconButton } from "./icon-button.js";
 import { RadioGroup } from "./radio-group.js";
@@ -228,7 +228,11 @@ function useShown(target: string | undefined) {
   return { shown, broken: target !== undefined && broken === target, fail };
 }
 
-const widths = { sm: "max-w-40", md: "max-w-80", lg: "max-w-lg" };
+const widths = {
+  sm: "max-w-(--glowyx-generated-image-width,--spacing(40))",
+  md: "max-w-(--glowyx-generated-image-width,--spacing(80))",
+  lg: "max-w-(--glowyx-generated-image-width,--theme(--container-lg))",
+};
 const surround =
   "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background";
 
@@ -404,7 +408,7 @@ export const GeneratedImage = forwardRef<HTMLDivElement, GeneratedImageProps>(
         data-size={size}
         data-paused={busy && !running ? "" : undefined}
         className={cn(
-          "relative isolate grid aspect-(--glowyx-generated-image-ratio) w-full min-w-0 rounded-xl bg-muted text-foreground forced-colors:border",
+          "relative isolate grid aspect-(--glowyx-generated-image-ratio) w-full min-w-0 rounded-(--glowyx-generated-image-radius,--theme(--radius-xl)) bg-muted text-foreground forced-colors:border",
           surround,
           group ? "" : widths[size],
           className,
@@ -492,7 +496,11 @@ export const GeneratedImage = forwardRef<HTMLDivElement, GeneratedImageProps>(
             >
               {word}
               {known && (
-                <span data-slot="generated-image-percent" className="ms-1.5 text-muted-foreground">
+                <span
+                  data-slot="generated-image-percent"
+                  className="ms-1.5 text-muted-foreground"
+                  suppressHydrationWarning
+                >
                   {new Intl.NumberFormat(format, { style: "percent" }).format(
                     Math.round(percent) / 100,
                   )}
@@ -730,6 +738,7 @@ const endings: Record<string, string> = {
 
 /** Saves a picture. By way of a blob: browsers don't save long data addresses, nor files of other sites. */
 async function save(src: string, name: string) {
+  if (runsScript(src)) return;
   const link = document.createElement("a");
   link.download = name;
   let made: string | undefined;

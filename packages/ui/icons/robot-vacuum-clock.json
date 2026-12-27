@@ -1,0 +1,14 @@
+{
+  "id": "robot-vacuum-clock",
+  "title": "Robot vacuum with clock",
+  "category": "cleaning",
+  "tags": [
+    "robot vacuum history",
+    "recent robot vacuum",
+    "scheduled robot vacuum",
+    "robot vacuum time",
+    "cleaner history",
+    "recent cleaner"
+  ],
+  "shapes": [{ "part": "robot-vacuum" }, { "part": "badge-clock" }]
+}

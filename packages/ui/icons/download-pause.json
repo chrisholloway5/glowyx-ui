@@ -1,0 +1,14 @@
+{
+  "id": "download-pause",
+  "title": "Download with pause",
+  "category": "interface",
+  "tags": [
+    "pause download",
+    "download on hold",
+    "hold download",
+    "suspended download",
+    "pause save file",
+    "save file on hold"
+  ],
+  "shapes": [{ "part": "download" }, { "part": "badge-pause" }]
+}

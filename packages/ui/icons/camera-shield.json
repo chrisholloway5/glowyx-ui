@@ -1,0 +1,14 @@
+{
+  "id": "camera-shield",
+  "title": "Camera with shield",
+  "category": "photography",
+  "tags": [
+    "photo camera protection",
+    "safe photo camera",
+    "photo camera security",
+    "insured photo camera",
+    "photos protection",
+    "safe photos"
+  ],
+  "shapes": [{ "part": "camera" }, { "part": "badge-shield" }]
+}

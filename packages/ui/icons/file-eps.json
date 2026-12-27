@@ -1,0 +1,7 @@
+{
+  "id": "file-eps",
+  "title": "EPS file",
+  "category": "files",
+  "tags": ["vector", "print", "logo file", "postscript"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["EPS", 12, 14.25] }]
+}

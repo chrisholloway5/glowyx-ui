@@ -1,0 +1,14 @@
+{
+  "id": "invoice-pencil",
+  "title": "Invoice edit",
+  "category": "billing",
+  "tags": [
+    "edit bill",
+    "change bill",
+    "rename bill",
+    "write bill",
+    "edit invoice",
+    "change invoice"
+  ],
+  "shapes": [{ "part": "invoice-beside" }, { "part": "badge-pencil" }]
+}

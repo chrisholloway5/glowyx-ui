@@ -212,9 +212,9 @@ export const Stepper = forwardRef<HTMLElement, StepperProps>(function Stepper(
 const boxSize = { sm: 0.85, md: 1, lg: 1.15 };
 
 const listSize = {
-  sm: "[--glowyx-stepper-circle:1.5rem] text-xs",
-  md: "[--glowyx-stepper-circle:2rem] text-sm",
-  lg: "[--glowyx-stepper-circle:2.5rem] text-base",
+  sm: "[--stepper-circle:var(--glowyx-stepper-mark-size,1.5rem)] text-xs",
+  md: "[--stepper-circle:var(--glowyx-stepper-mark-size,2rem)] text-sm",
+  lg: "[--stepper-circle:var(--glowyx-stepper-mark-size,2.5rem)] text-base",
 };
 const listLayout: Record<Layout, string> = {
   vertical: "flex flex-col",
@@ -279,7 +279,7 @@ const itemLayout: Record<Layout, { circle: string; bar: string }> = {
   compact: { circle: "hidden w-full data-current:block", bar: "hidden w-full data-current:block" },
   row: {
     circle:
-      "hidden items-center gap-2 data-current:flex data-current:flex-auto @min-[3.5em]/stepper:flex @min-[3.5em]/stepper:flex-1 @min-[3.5em]/stepper:min-w-[calc(var(--glowyx-stepper-circle)+1rem)] @min-[3.5em]/stepper:data-current:min-w-0 @min-[3.5em]/stepper:last:min-w-0 @min-[3.5em]/stepper:last:flex-none @min-[5em]/stepper:min-w-0 @min-[3.5em]/stepper:last:data-current:flex-initial @min-[5em]/stepper:last:flex-1 @min-[5em]/stepper:last:data-current:flex-1 @min-[5em]/stepper:data-current:flex-1 @min-[5em]/stepper:justify-center",
+      "hidden items-center gap-2 data-current:flex data-current:flex-auto @min-[3.5em]/stepper:flex @min-[3.5em]/stepper:flex-1 @min-[3.5em]/stepper:min-w-[calc(var(--stepper-circle)+1rem)] @min-[3.5em]/stepper:data-current:min-w-0 @min-[3.5em]/stepper:last:min-w-0 @min-[3.5em]/stepper:last:flex-none @min-[5em]/stepper:min-w-0 @min-[3.5em]/stepper:last:data-current:flex-initial @min-[5em]/stepper:last:flex-1 @min-[5em]/stepper:last:data-current:flex-1 @min-[5em]/stepper:data-current:flex-1 @min-[5em]/stepper:justify-center",
     bar: "hidden data-current:block data-current:w-full @min-[3.5em]/stepper:block @min-[3.5em]/stepper:flex-1 @min-[3.5em]/stepper:data-current:flex-[4] @min-[5em]/stepper:data-current:flex-1",
   },
   "row-or-vertical": {
@@ -292,11 +292,11 @@ const itemLayout: Record<Layout, { circle: string; bar: string }> = {
 /** From one circle to the next. In a row with one name it takes the room that is left. */
 const lineLayout: Record<Layout, string> = {
   vertical:
-    "absolute start-[calc(var(--glowyx-stepper-circle)/2-1px)] top-[calc(var(--glowyx-stepper-circle)+0.375rem)] bottom-1.5 w-0.5",
+    "absolute start-[calc(var(--stepper-circle)/2-1px)] top-[calc(var(--stepper-circle)+0.375rem)] bottom-1.5 w-0.5",
   compact: "hidden",
-  row: "hidden h-0.5 min-w-2 flex-1 @min-[3.5em]/stepper:block @min-[5em]/stepper:absolute @min-[5em]/stepper:start-[calc(50%+var(--glowyx-stepper-circle)/2+0.5rem)] @min-[5em]/stepper:top-[calc(var(--glowyx-stepper-circle)/2-1px)] @min-[5em]/stepper:w-[calc(100%-var(--glowyx-stepper-circle)-1rem)]",
+  row: "hidden h-0.5 min-w-2 flex-1 @min-[3.5em]/stepper:block @min-[5em]/stepper:absolute @min-[5em]/stepper:start-[calc(50%+var(--stepper-circle)/2+0.5rem)] @min-[5em]/stepper:top-[calc(var(--stepper-circle)/2-1px)] @min-[5em]/stepper:w-[calc(100%-var(--stepper-circle)-1rem)]",
   "row-or-vertical":
-    "absolute start-[calc(var(--glowyx-stepper-circle)/2-1px)] top-[calc(var(--glowyx-stepper-circle)+0.375rem)] bottom-1.5 w-0.5 @min-[5em]/stepper:start-[calc(50%+var(--glowyx-stepper-circle)/2+0.5rem)] @min-[5em]/stepper:top-[calc(var(--glowyx-stepper-circle)/2-1px)] @min-[5em]/stepper:bottom-auto @min-[5em]/stepper:h-0.5 @min-[5em]/stepper:w-[calc(100%-var(--glowyx-stepper-circle)-1rem)]",
+    "absolute start-[calc(var(--stepper-circle)/2-1px)] top-[calc(var(--stepper-circle)+0.375rem)] bottom-1.5 w-0.5 @min-[5em]/stepper:start-[calc(50%+var(--stepper-circle)/2+0.5rem)] @min-[5em]/stepper:top-[calc(var(--stepper-circle)/2-1px)] @min-[5em]/stepper:bottom-auto @min-[5em]/stepper:h-0.5 @min-[5em]/stepper:w-[calc(100%-var(--stepper-circle)-1rem)]",
 };
 const lineFill: Record<Layout, { done: string; open: string }> = {
   vertical: { done: "origin-top", open: "origin-top [scale:1_0]" },
@@ -475,12 +475,12 @@ const halo: Record<Look, string> = {
   upcoming: "",
 };
 const circleLayout: Record<Layout, string> = {
-  vertical: "size-(--glowyx-stepper-circle) border-(--glowyx-stepper-edge)",
+  vertical: "size-(--stepper-circle) border-(--glowyx-stepper-edge)",
   // The fill keeps clear of the ring round it, or an error would swallow how far one is.
   compact:
-    "size-[calc(var(--glowyx-stepper-circle)*1.25)] border-transparent bg-clip-content p-[3px] shadow-none",
-  row: "size-[calc(var(--glowyx-stepper-circle)*1.25)] border-transparent bg-clip-content p-[3px] @min-[3.5em]/stepper:bg-clip-border @min-[3.5em]/stepper:p-0 not-[@container_stepper_(width_>=_3.5em)]:shadow-none @min-[3.5em]/stepper:size-(--glowyx-stepper-circle) @min-[3.5em]/stepper:border-(--glowyx-stepper-edge)",
-  "row-or-vertical": "size-(--glowyx-stepper-circle) border-(--glowyx-stepper-edge)",
+    "size-[calc(var(--stepper-circle)*1.25)] border-transparent bg-clip-content p-[3px] shadow-none",
+  row: "size-[calc(var(--stepper-circle)*1.25)] border-transparent bg-clip-content p-[3px] @min-[3.5em]/stepper:bg-clip-border @min-[3.5em]/stepper:p-0 not-[@container_stepper_(width_>=_3.5em)]:shadow-none @min-[3.5em]/stepper:size-(--stepper-circle) @min-[3.5em]/stepper:border-(--glowyx-stepper-edge)",
+  "row-or-vertical": "size-(--stepper-circle) border-(--glowyx-stepper-edge)",
 };
 
 const barLook: Record<Look, string> = {
@@ -615,10 +615,10 @@ const titleLayout: Record<Layout, { here: string; there: string }> = {
   "row-or-vertical": { here: "", there: "" },
 };
 const circleTitle: Record<Layout, string> = {
-  vertical: "min-h-(--glowyx-stepper-circle)",
+  vertical: "min-h-(--stepper-circle)",
   compact: "",
   row: "",
-  "row-or-vertical": "min-h-(--glowyx-stepper-circle) @min-[5em]/stepper:min-h-0",
+  "row-or-vertical": "min-h-(--stepper-circle) @min-[5em]/stepper:min-h-0",
 };
 /** "Step 2 of 5" is there for everyone where one step stands for all of them. */
 const positionLayout: Record<Layout, string> = {
@@ -782,11 +782,7 @@ export const StepperContent = forwardRef<HTMLElement, StepperContentProps>(funct
   const part = usePart(
     "div",
     "stepper-content",
-    inside
-      ? bars
-        ? "ps-4 pt-1 pb-3"
-        : "ps-[calc(var(--glowyx-stepper-circle)+0.75rem)] pt-3"
-      : "pt-6",
+    inside ? (bars ? "ps-4 pt-1 pb-3" : "ps-[calc(var(--stepper-circle)+0.75rem)] pt-3") : "pt-6",
     props,
     ref,
     { hidden: !current, "data-current": current ? "" : undefined },

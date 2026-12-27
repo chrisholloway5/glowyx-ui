@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { fixture } from "../support.js";
+import { fixture, settled } from "../support.js";
 
 const open = fixture("../items/date-range-picker.fixture");
 
@@ -9,7 +9,7 @@ const day = (page: Page, name: string) =>
 
 async function box(of: Locator) {
   // Its place once the popup has grown in.
-  await of.evaluate((element) => Promise.all(element.getAnimations().map((it) => it.finished)));
+  await settled(of);
   const at = await of.boundingBox();
   if (!at) throw new Error("It has no box.");
   return { ...at, right: at.x + at.width, bottom: at.y + at.height };

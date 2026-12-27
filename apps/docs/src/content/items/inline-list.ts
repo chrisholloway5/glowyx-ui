@@ -126,4 +126,12 @@ export default {
   ],
   accessibility:
     "With and, or and comma it is read as the sentence it is. The other signs are for the eye: screen readers hear a comma instead, and it is what you get when you copy the row. A sign never begins or ends a line. The button in a line has room around it for a finger.",
+  variables: [
+    {
+      name: "--glowyx-inline-list-gap",
+      default: "1.375em",
+      description: "The space between two items. The sign stands in the middle of it.",
+      part: ["inline-list", "inline-list-sign"],
+    },
+  ],
 } as const satisfies Item;

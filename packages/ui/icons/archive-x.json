@@ -1,0 +1,18 @@
+{
+  "id": "archive-x",
+  "title": "Archive box with cross",
+  "category": "files",
+  "tags": [
+    "delete archive",
+    "cancel archive",
+    "archive failed",
+    "close archive",
+    "delete stored files",
+    "cancel stored files"
+  ],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 6.75, 16.5, 13.5, 3] },
+    { "role": "body", "rect": [2.25, 3.75, 19.5, 4.5, 1.5], "clear": 1.5 },
+    { "part": "badge-cross", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

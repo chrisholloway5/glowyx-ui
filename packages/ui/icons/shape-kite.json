@@ -1,0 +1,14 @@
+{
+  "id": "shape-kite",
+  "title": "Kite shape",
+  "category": "shapes",
+  "tags": ["geometry", "four sides", "form", "diamond"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[12, 2.25], [18.75, 9], [12, 21.75], [5.25, 9]],
+      "close": true,
+      "r": 1.5
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "users-clock",
+  "title": "Users with clock",
+  "category": "people",
+  "tags": [
+    "people history",
+    "recent people",
+    "scheduled people",
+    "people time",
+    "team history",
+    "recent team"
+  ],
+  "shapes": [
+    { "part": "user-beside", "move": [6, 0] },
+    { "part": "user-beside", "clear": 1.5 },
+    { "part": "badge-clock" }
+  ]
+}

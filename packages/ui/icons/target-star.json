@@ -1,0 +1,14 @@
+{
+  "id": "target-star",
+  "title": "Target with star",
+  "category": "charts",
+  "tags": [
+    "favorite goal",
+    "featured goal",
+    "best goal",
+    "rate goal",
+    "favorite objective",
+    "featured objective"
+  ],
+  "shapes": [{ "part": "target" }, { "part": "badge-star" }]
+}

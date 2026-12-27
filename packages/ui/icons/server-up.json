@@ -1,0 +1,7 @@
+{
+  "id": "server-up",
+  "title": "Server with arrow up",
+  "category": "cloud",
+  "tags": ["upload host", "host up", "send host", "raise host", "upload machine", "machine up"],
+  "shapes": [{ "part": "server" }, { "part": "badge-arrow-up" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "robot-clock",
+  "title": "Robot with clock",
+  "category": "ai",
+  "tags": [
+    "robot history",
+    "recent robot",
+    "scheduled robot",
+    "robot time",
+    "chatbot history",
+    "recent chatbot"
+  ],
+  "shapes": [{ "part": "robot-beside" }, { "part": "badge-clock" }]
+}

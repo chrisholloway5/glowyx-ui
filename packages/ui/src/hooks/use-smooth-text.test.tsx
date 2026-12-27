@@ -1,4 +1,4 @@
-import { act, renderHook } from "@testing-library/react";
+import { act, render, renderHook, waitFor } from "@testing-library/react";
 import { StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -50,6 +50,14 @@ afterEach(() => {
   vi.unstubAllGlobals();
   vi.useRealTimers();
 });
+
+/** Takes 25 ms to draw, and a frame has 17. */
+function Slow({ text, streaming }: { text: string; streaming: boolean }) {
+  const answer = useSmoothText(text, { streaming });
+  const until = performance.now() + 25;
+  while (performance.now() < until);
+  return <p data-done={answer.done}>{answer.text}</p>;
+}
 
 function Answer({ streaming }: { streaming: boolean }) {
   const { text, done } = useSmoothText(words, { streaming });
@@ -198,5 +206,20 @@ describe("useSmoothText", () => {
     expect(result.current.text.length).toBeLessThan(words.length);
     unmount();
     expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("keeps its time on a page that takes longer to draw than a frame", { retry: 2 }, async () => {
+    vi.useRealTimers();
+    const whole = words.repeat(8);
+    const { container, rerender } = render(<Slow text="The" streaming />);
+    const start = performance.now();
+    rerender(<Slow text={whole} streaming={false} />);
+    await waitFor(() => expect(container.querySelector("[data-done=true]")).not.toBeNull(), {
+      timeout: 5000,
+      interval: 5,
+    });
+    // 0.3 s. It took 1.8 while each late drawing began the wait anew.
+    expect(performance.now() - start).toBeLessThan(1000);
+    expect(container.textContent).toBe(whole);
   });
 });

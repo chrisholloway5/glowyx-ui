@@ -1,0 +1,14 @@
+{
+  "id": "message-round",
+  "title": "Round speech bubble",
+  "category": "communication",
+  "tags": ["talk", "comment", "messenger", "round"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M12 2.25a9.75 9.75 0 1 1 0 19.5H3.75a1.5 1.5 0 0 1-1.5-1.5V12A9.75 9.75 0 0 1 12 2.25z"
+    },
+    { "role": "cut", "line": [7.5, 9.75, 16.5, 9.75] },
+    { "role": "cut", "line": [7.5, 14.25, 13.5, 14.25] }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "passport-lock",
+  "title": "Passport with lock",
+  "category": "travel",
+  "tags": [
+    "private passport",
+    "locked passport",
+    "protected passport",
+    "secure passport",
+    "private travel document",
+    "locked travel document"
+  ],
+  "shapes": [{ "part": "passport" }, { "part": "badge-lock" }],
+  "allow": {
+    "weight": "a passport is known by its globe, and the globe stays clear beside the badge at 16 px"
+  }
+}

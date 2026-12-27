@@ -1,0 +1,15 @@
+{
+  "id": "medal-silver",
+  "title": "Second place medal",
+  "category": "sports",
+  "tags": ["two", "award", "ribbon", "podium"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[4.5, 2.25, 0.75], [19.5, 2.25, 0.75], [15.75, 9.75], [8.25, 9.75]],
+      "close": true
+    },
+    { "role": "body", "circle": [12, 15, 6.75], "clear": 1.5 },
+    { "role": "cut", "letters": ["2", 12, 12] }
+  ]
+}

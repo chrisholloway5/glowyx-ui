@@ -1,0 +1,31 @@
+{
+  "id": "toaster-leaf",
+  "title": "Toaster with leaf",
+  "category": "appliances",
+  "tags": [
+    "green toaster",
+    "eco toaster",
+    "sustainable toaster",
+    "natural toaster",
+    "green toast",
+    "eco toast"
+  ],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M5.25 12.75V6a2.25 2.25 0 0 1 2.25-2.25h.75A2.25 2.25 0 0 1 10.5 6v6.75z",
+      "flip": "x"
+    },
+    {
+      "role": "body",
+      "path": "M13.5 12.75V6a2.25 2.25 0 0 1 2.25-2.25h.75A2.25 2.25 0 0 1 18.75 6v6.75z",
+      "flip": "x"
+    },
+    { "role": "body", "rect": [2.25, 11.25, 19.5, 7.5, 2.25], "clear": 1.5, "flip": "x" },
+    { "role": "cut", "line": [6, 15, 12, 15], "flip": "x" },
+    { "role": "cut", "line": [17.25, 14.25, 17.25, 15.75], "flip": "x" },
+    { "role": "line", "line": [6.75, 18.75, 6.75, 20.25], "flip": "x" },
+    { "role": "line", "line": [17.25, 18.75, 17.25, 20.25], "flip": "x" },
+    { "part": "badge-leaf" }
+  ]
+}

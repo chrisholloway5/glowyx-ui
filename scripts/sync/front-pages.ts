@@ -7,6 +7,7 @@ import {
   itemHref,
   kinds,
 } from "../../apps/docs/src/content/kinds.ts";
+import { allPages } from "../../apps/docs/src/content/pages.ts";
 import type { Library } from "../items/library.ts";
 import { countsOf, drawingFiles } from "./docs-lists.ts";
 import { picks } from "./front-picks.ts";
@@ -36,14 +37,15 @@ const titles: Readonly<Record<string, string>> = {
 interface Group {
   id: string;
   title: string;
-  /** The page of the site that shows all of it. */
-  href: string;
+  /** The page of the site that shows all of it. Undefined until the site has it. */
+  href: string | undefined;
   own: readonly PageItem[];
 }
 
 /** Every group that has pieces, in order, with them. */
 export function groups(items: readonly Item[]): Group[] {
   const pieces = items.filter(hasPage);
+  const pages = new Set(allPages(items).flatMap(({ path, soon }) => (soon ? [] : [path])));
   return Object.entries(titles).flatMap(([id, title]) => {
     const own = pieces.filter(
       ({ kind, category }) => (kind === "font" ? "fonts" : category) === id,
@@ -51,9 +53,12 @@ export function groups(items: readonly Item[]): Group[] {
     const [first] = own;
     if (!first) return [];
     const page = isDrawn(first) ? `categories/${id}` : kinds[first.kind].page;
-    return [{ id, title, href: `${site}/docs/${page}/`, own }];
+    const path = `/docs/${page}/` as const;
+    return [{ id, title, href: pages.has(path) ? `${site}${path}` : undefined, own }];
   });
 }
+
+const linked = (words: string, href: string | undefined) => (href ? `[${words}](${href})` : words);
 
 export const link = (item: PageItem) => `[${item.title}](${site}${itemHref(item)})`;
 
@@ -118,12 +123,12 @@ export function pageParts({
     const { title, href, own } = group;
     // On one line, or it makes a row of one line higher.
     const heading = `${title} (${own.length})`.replaceAll(" ", "&nbsp;");
-    return `| [${heading}](${href}) | ${named(group).map(link).join(", ")} |`;
+    return `| ${linked(heading, href)} | ${named(group).map(link).join(", ")} |`;
   });
   const list = all.map((group) => {
     const { title, href, own } = group;
     const names = named(group).map((item) => item.title);
-    return `- [**${title}** (${own.length})](${href}): ${names.join(", ")}`;
+    return `- ${linked(`**${title}** (${own.length})`, href)}: ${names.join(", ")}`;
   });
   const contents = all.map(({ title, own }) => `[${title}](${anchor(title)}) (${own.length})`);
   const sections = all.map(({ title, own }) =>

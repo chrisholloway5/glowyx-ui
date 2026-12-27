@@ -85,7 +85,9 @@ export default function ChartSelectionBoxBasic() {
             <TableRow key={address}>
               <TableCell>{address}</TableCell>
               <TableCell numeric>{size}</TableCell>
-              <TableCell numeric>{money.format(rent)}</TableCell>
+              <TableCell numeric suppressHydrationWarning>
+                {money.format(rent)}
+              </TableCell>
             </TableRow>
           ))}
         </TableBody>

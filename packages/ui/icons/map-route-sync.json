@@ -1,0 +1,14 @@
+{
+  "id": "map-route-sync",
+  "title": "Route with round arrow",
+  "category": "maps",
+  "tags": [
+    "refresh route",
+    "sync route",
+    "update route",
+    "renew route",
+    "refresh directions",
+    "sync directions"
+  ],
+  "shapes": [{ "part": "route-beside" }, { "part": "badge-sync" }]
+}

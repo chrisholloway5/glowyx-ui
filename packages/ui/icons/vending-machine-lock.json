@@ -1,0 +1,17 @@
+{
+  "id": "vending-machine-lock",
+  "title": "Vending machine with lock",
+  "category": "commerce",
+  "tags": [
+    "private vending machine",
+    "locked vending machine",
+    "protected vending machine",
+    "secure vending machine",
+    "private snacks",
+    "locked snacks"
+  ],
+  "shapes": [{ "part": "vending-machine" }, { "part": "badge-lock" }],
+  "allow": {
+    "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+  }
+}

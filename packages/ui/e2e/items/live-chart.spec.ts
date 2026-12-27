@@ -14,8 +14,9 @@ test("the line glides at one pace, and its end stays on it", async ({ page }) =>
         const path = document.querySelector(pathSlot as string) as SVGPathElement;
         const head = document.querySelector(headSlot as string) as HTMLElement;
         const width = layer.getBoundingClientRect().width;
-        const from = performance.now();
-        const look = () => {
+        // Looked at as soon as it is drawn: a slow frame, and what is measured here, would count as a jump otherwise.
+        const looks = new MutationObserver(() => {
+          const at = performance.now();
           const { left } = layer.getBoundingClientRect();
           const points = [
             ...(path.getAttribute("d") ?? "").matchAll(/ (-?[\d.]+) ([\d.]+)(?=C|$)/g),
@@ -30,14 +31,15 @@ test("the line glides at one pace, and its end stays on it", async ({ page }) =>
             else high = middle;
           }
           found.push({
-            at: performance.now() - from,
+            at,
             x: left + (top.x / 100) * width,
             off: Math.abs(path.getPointAtLength(low).y - Number.parseFloat(head.style.top)),
           });
-          if (performance.now() - from < 2500) requestAnimationFrame(look);
-          else done(found);
-        };
-        requestAnimationFrame(look);
+          if (at - (found[0]?.at ?? at) < 2500) return;
+          looks.disconnect();
+          done(found);
+        });
+        looks.observe(layer, { attributeFilter: ["style"] });
       }),
     [slot("layer"), slot("path"), slot("head")],
   );
@@ -45,7 +47,7 @@ test("the line glides at one pace, and its end stays on it", async ({ page }) =>
   const first = frames[0] as (typeof frames)[number];
   // In every picture the peak is where a steady pace would have it, whether a row has just come or not.
   for (const { at, x, off } of frames) {
-    expect(Math.abs(first.x - x - (at / 15_000) * width)).toBeLessThan(width / 100);
+    expect(Math.abs(first.x - x - ((at - first.at) / 15_000) * width)).toBeLessThan(width / 100);
     expect(off).toBeLessThan(0.5);
   }
 });

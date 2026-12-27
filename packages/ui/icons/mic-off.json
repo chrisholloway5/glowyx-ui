@@ -1,7 +1,7 @@
 {
   "id": "mic-off",
   "title": "Microphone off",
-  "category": "media",
+  "category": "audio",
   "tags": ["mute", "muted", "no audio", "silence"],
   "shapes": [
     {

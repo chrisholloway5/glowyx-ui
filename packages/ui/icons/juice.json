@@ -1,0 +1,15 @@
+{
+  "id": "juice",
+  "title": "Juice",
+  "category": "drinks",
+  "tags": ["orange juice", "breakfast", "fruit drink", "vitamin"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[4.5, 6.75, 1], [19.5, 6.75, 1], [17.25, 21.75, 2.25], [6.75, 21.75, 2.25]],
+      "close": true
+    },
+    { "role": "cut", "line": [5.25, 12, 18.75, 12] },
+    { "role": "line", "points": [[12, 6.75], [13.5, 2.25, 0.75], [17.25, 2.25]] }
+  ]
+}

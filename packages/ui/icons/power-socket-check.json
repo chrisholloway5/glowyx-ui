@@ -1,0 +1,14 @@
+{
+  "id": "power-socket-check",
+  "title": "Power socket with check",
+  "category": "energy",
+  "tags": [
+    "outlet done",
+    "approved outlet",
+    "confirmed outlet",
+    "outlet complete",
+    "wall socket done",
+    "approved wall socket"
+  ],
+  "shapes": [{ "part": "power-socket" }, { "part": "badge-check" }]
+}

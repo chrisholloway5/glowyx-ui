@@ -8,9 +8,9 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { compile } from "tailwindcss";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { movedSections } from "../content/moved";
+import { readRepo } from "../content/repo";
 import { shadcnFiles } from "../content/shadcn-files";
-import { sourceLine } from "../content/source-line";
-import { files } from "../lists/files";
+import { OLDEST_TYPESCRIPT } from "../content/typescript";
 import { type DrawnGuide, drawnGuide, throughPostcss } from "../site/drawn-guide.test-util";
 import { EditProfile } from "../snippets/first-dialog";
 import { DialogStill } from "./dialog-still";
@@ -86,15 +86,22 @@ describe("Getting started", () => {
     expect(css).toMatch(/\.rounded-lg \{\s*border-radius: var\(--radius\)/);
   });
 
-  // light-way.test.ts compiles the same lines in an app: it gets what the pieces need and no more.
-  it("names Button's files, with the rest of the package left out above them", () => {
-    const lines = snippetWith("theme-only.css").split("\n");
-    expect(lines.filter((line) => line.startsWith("@"))).toEqual([
+  // light-way.test.ts compiles these lines in an app: it gets what its pieces need and no more.
+  it("has the command write the file that the stylesheet imports", () => {
+    const { scripts } = JSON.parse(`{${snippetWith("glowyx-ui sources")}}`);
+    const command = "glowyx-ui sources app/glowyx-ui.css";
+    expect(scripts).toEqual({
+      dev: `${command} --all && next dev`,
+      build: `${command} && next build`,
+    });
+    expect(snippetWith("theme-only.css").trim().split("\n")).toEqual([
       '@import "tailwindcss";',
       '@import "glowyx-ui/theme-only.css";',
-      '@source not "../node_modules/glowyx-ui";',
-      sourceLine(files.button ?? []),
+      '@import "./glowyx-ui.css";',
     ]);
+    // An app/ beside src/ would hide src/app from Next.js.
+    const section = guide.page.getElementById("only-what-you-use")?.closest("section");
+    expect(section?.textContent).toContain("src/app/glowyx-ui.css in both scripts");
   });
 
   it("says what the prebuilt stylesheet weighs, and nothing before there is one", () => {
@@ -196,6 +203,13 @@ describe("Getting started", () => {
 
   it("names what TypeScript needs to find a path", () => {
     for (const name of ["bundler", "node16", "nodenext"]) expect(guide.text).toContain(name);
+  });
+
+  it("names the oldest TypeScript, which the package's job tries", () => {
+    expect(guide.text).toContain(`TypeScript ${OLDEST_TYPESCRIPT} or later`);
+    expect(readRepo(".github/workflows/ci.yml")).toContain(
+      "- run: node scripts/package/check-typescript.ts\n",
+    );
   });
 });
 

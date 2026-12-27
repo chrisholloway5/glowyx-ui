@@ -270,13 +270,17 @@ for (const dark of [false, true]) {
   for (const width of [960, 320]) {
     test(`text over the dust stays readable, ${mode}, ${width} px`, { tag: "@engines" }, async ({
       page,
+      browserName,
     }) => {
       await page.setViewportSize({ width, height: 480 });
       await page.clock.install();
       await open(page, "Hero", { dark });
       const words = page.locator("h1, p");
       const found = await overTime(page, () => contrastNextToText(page, words, [0]));
-      expect(Math.min(...found)).toBeGreaterThanOrEqual(4.5);
+      // WebKit's build for Linux draws a pixel too strong now and then, where two specks meet. So that it
+      // keeps to 4.5 as well, the others have room to spare.
+      const isLinux = browserName === "webkit" && process.platform === "linux";
+      expect(Math.min(...found)).toBeGreaterThanOrEqual(isLinux ? 4.5 : 4.7);
     });
   }
 

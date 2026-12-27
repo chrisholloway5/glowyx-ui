@@ -58,6 +58,9 @@ const meant = new Set([
   // For the plain text that somebody writes in them: an app's own rule for a `p` or a `dd` wins.
   "components/ui/callout.tsx",
   "components/ui/result.tsx",
+  // No margin, as the reset has it too: only the browser's own of a `figure` goes, and that of a Prose stays.
+  "components/ui/code-block.tsx",
+  "components/ui/locator-map.tsx",
 ]);
 
 /** Tailwind's own, which build.css says once more behind the reset. */

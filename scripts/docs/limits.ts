@@ -66,13 +66,21 @@ export const limits = {
     frame: { script: 230 * kB, html: 90 * kB, data: 37 * kB },
   },
   // The dashboard's lists: its files, each with a button to copy it, and all the pieces in it.
-  template: { title: "Template", script: 240 * kB, html: 130 * kB, gz: 22 * kB },
-  alone: { title: "Template alone", script: 314 * kB, html: 166 * kB, gz: 23 * kB },
-  // The names of 1,245 icons, to find one as you type, and a select and a slider for their look. A list
-  // of 500 typefaces packs to a little more.
+  template: { title: "Section", script: 240 * kB, html: 130 * kB, gz: 22 * kB },
+  alone: { title: "Section alone", script: 314 * kB, html: 166 * kB, gz: 23 * kB },
+  // Its frame, each of its pages with a picture and its sections, and the names of all that it is made of. One
+  // with eight pages has 160 kB of HTML.
+  whole: { title: "Template", script: 240 * kB, html: 200 * kB, gz: 27 * kB },
+  // Interface has 268 icons, and a category may have 300. Each is drawn in the HTML, and once more in
+  // what React wakes up with: a kilobyte for one.
+  icons: { title: "Icons", script: 315 * kB, html: 465 * kB, gz: 64 * kB },
+  // Fonts has every typeface in its own letters. A list of 500 typefaces packs to a little more.
   list: { title: "List", script: 323 * kB, html: 420 * kB, gz: 46 * kB },
   // Getting Started has a dialog to try, and the steps for each way to begin.
   guide: { title: "Guide", script: 260 * kB, html: 240 * kB, gz: 35 * kB },
+  // 0.2.0 names 585 changes: 73 kB of words, which stand in the HTML and in React's data. Words that differ
+  // hardly shrink.
+  changelog: { title: "Changelog", script: 232 * kB, html: 290 * kB, gz: 74 * kB },
   // Its fields, sliders and selects, the sums of its colours, and the pieces that wear them at once.
   tool: { title: "Theme maker", script: 423 * kB, html: 252 * kB, gz: 30 * kB },
   // As it goes live, with all its pictures and with what npm has, it is heavier than in a pull request.
@@ -80,6 +88,323 @@ export const limits = {
 } as const satisfies Readonly<Record<string, Limit>>;
 
 export type PageKind = keyof typeof limits;
+
+/**
+ * Pages that need more than their kind has, by their address: what each may weigh, with a little room, and
+ * what for. Its kind's limit stays as it is, or every page could grow by what one of them needs.
+ */
+export const exceptions: Readonly<
+  Record<string, Partial<Pick<Limit, "script" | "html" | "gz">> & { why: string }>
+> = {
+  "/blocks/contact-project/": {
+    script: 355 * kB,
+    html: 230 * kB,
+    gz: 28 * kB,
+    why: "A whole enquiry: files to upload, chips, nine answers to choose from and what was left out. Half of its HTML is the class names of those controls.",
+  },
+  "/blocks/job-page/": {
+    script: 385 * kB,
+    html: 185 * kB,
+    gz: 28 * kB,
+    why: "A whole application under the job: files to upload, an address that is checked for slips, a list of what is missing and a draft that is kept. Its faces are drawn, 41 kB of HTML and React's data that photos don't need.",
+  },
+  "/blocks/case-study/": {
+    html: 200 * kB,
+    gz: 32 * kB,
+    why: "Its five pictures and a face are drawn, in the HTML and once more in React's data: 78 kB, 10 of them gzipped, that photos don't need. Without them it is as light as others.",
+  },
+  "/blocks/form-create/": {
+    script: 490 * kB,
+    html: 240 * kB,
+    why: "One long form with every kind of field in it: a calendar, times, prices, lists, pictures to upload, and rows that are added and moved. They all stand on the page from the start. Two thirds of its HTML is the class names of those fields.",
+  },
+  "/blocks/table-booking/": {
+    script: 420 * kB,
+    why: "A booking from the number of people to the entry in a calendar: days with a calendar to look further ahead, free times, and a form that is a sheet on a phone.",
+  },
+  "/blocks/food-menu/": {
+    html: 202 * kB,
+    why: "A whole menu of twenty dishes, all there without scripts, each with a button of its own. Gzipped it is as light as others.",
+  },
+  "/blocks/food-checkout/": {
+    script: 368 * kB,
+    html: 175 * kB,
+    why: "A whole order: where, when, a tip and how to pay, each with its fields, and what it comes to beside them. The sheet of a phone comes with the first press on a row, and the field for a tip of one's own with its chip.",
+  },
+  "/docs/blocks/food-order-tracking/": {
+    html: 137 * kB,
+    why: "It is made of 13 components and seven files, each with its link or its button to copy.",
+  },
+  "/docs/blocks/food-checkout/": {
+    html: 148 * kB,
+    gz: 24 * kB,
+    why: "It is made of 22 components and ten files, each with its link or its button to copy.",
+  },
+  "/blocks/hero-portfolio/": {
+    gz: 24 * kB,
+    why: "Four pictures and a portrait are drawn in place of photos, and React's data has them again: a fifth of what is sent.",
+  },
+  "/blocks/panel-trend/": {
+    script: 380 * kB,
+    why: "A chart as lines, areas or bars, with its axes, its marks and its table: 73 kB of script, and a list and buttons to choose what it shows.",
+  },
+  "/blocks/settings-page/": {
+    script: 330 * kB,
+    why: "Every kind of field that a setting may need: switches, choices, lists, numbers and, 15 kB of script by itself, times of the day.",
+  },
+  "/blocks/shell-sidebar/": {
+    script: 385 * kB,
+    why: "The whole frame of an app: a sidebar and its drawer, menus for workspaces and the account, and a search over all pages. The list of notices comes with the first press on the bell.",
+  },
+  "/blocks/site-header-shop/": {
+    script: 345 * kB,
+    html: 270 * kB,
+    gz: 27 * kB,
+    why: "A search that answers while people type, a panel for each of seven departments, and all of them again in a sheet for a phone. The panels' 35 links are in the HTML for search engines, and their class names are a third of it, which gzip makes small. The pictures in the sheet are drawn, and lighter as photos.",
+  },
+  "/blocks/product-list/": {
+    script: 455 * kB,
+    html: 285 * kB,
+    gz: 29.5 * kB,
+    why: "A whole page of a shop: a dozen products, and filters by colour, size and price, beside them or in a drawer.",
+  },
+  "/blocks/product-reviews/": {
+    script: 395 * kB,
+    html: 225 * kB,
+    gz: 26 * kB,
+    why: "Reviews with photos that open large, filters, an order and a form. The photos are drawn here, 22 kB of script that yours don't need.",
+  },
+  "/blocks/contact-booking/": {
+    script: 435 * kB,
+    why: "A booking from the day to the entry in a calendar: days, times, all time zones to search in, a form and a menu of calendars.",
+  },
+  "/blocks/blog-archive/": {
+    html: 265 * kB,
+    gz: 25 * kB,
+    why: "142 articles, each in a line of its own with its link, so that they are all there without scripts.",
+  },
+  "/blocks/blog-author/": {
+    script: 335 * kB,
+    gz: 26 * kB,
+    why: "Portraits and pictures are drawn in place of photos, 21 kB of script that yours don't need, and React's data has every article again.",
+  },
+  "/blocks/blog-topic/": {
+    script: 330 * kB,
+    html: 180 * kB,
+    gz: 26 * kB,
+    why: "Twenty articles, each with who wrote it and when, and React's data has them again. Its pictures are drawn, 17 kB of script that photos don't need.",
+  },
+  "/blocks/product-page/": {
+    script: 490 * kB,
+    html: 178 * kB,
+    why: "A whole product: pictures to swipe and to open large, colours and sizes, the day of delivery and a bar that stays. Its goods are drawn, 24 kB of script that photos don't need. The size guide comes with the first press.",
+  },
+  "/blocks/checkout-steps/": {
+    script: 440 * kB,
+    html: 193 * kB,
+    gz: 26 * kB,
+    why: "A whole checkout: who and where by the country's own fields, the ways of delivery and the order beside them. Its goods are drawn, 23 kB of script that photos don't need. The shops to collect from and the ways to pay come after the page.",
+  },
+  "/docs/blocks/checkout-steps/": {
+    html: 135 * kB,
+    why: "It is made of some twenty components and five files, each with its link or its button to copy.",
+  },
+  "/docs/blocks/bulk-change/": {
+    html: 137 * kB,
+    gz: 23.5 * kB,
+    why: "Nine files, each with its button to copy, and three samples of what goes to your server: the picked records in parts, and all that match, counted before.",
+  },
+  "/blocks/cart-page/": {
+    script: 345 * kB,
+    why: "A whole cart: quantities, goods saved for later, a gift, a discount code and the sum. Its goods are drawn, 23 kB of script that photos don't need.",
+  },
+  "/blocks/order-confirmation/": {
+    script: 390 * kB,
+    why: "All that somebody wants to know after paying: whether it is paid, how it comes, a way into their calendar, the address, the sums and an account to keep. Its goods are drawn, 23 kB of script that photos don't need.",
+  },
+  "/blocks/order-tracking/": {
+    script: 328 * kB,
+    why: "The way of each parcel with its news, an address, and the form that finds an order. The address brings the card that can be chosen along, 12 kB.",
+  },
+  "/blocks/order-list/": {
+    html: 202 * kB,
+    why: "A page of orders, each with its state, its buttons and up to four things in it. Those are drawn here, and a photo has a line where a drawing has fifty.",
+  },
+  "/blocks/return-request/": {
+    script: 415 * kB,
+    why: "A whole return in steps: things and pieces to choose, a reason with pictures of it for each, what people want instead, the way back and the sum. Its goods are drawn, 23 kB of script that photos don't need.",
+  },
+  "/docs/blocks/return-request/": {
+    html: 143 * kB,
+    gz: 23 * kB,
+    why: "It is made of seven files and the pieces of three steps, each with its link or its button to copy.",
+  },
+  "/blocks/two-step-setup/": {
+    script: 380 * kB,
+    why: "Three second steps in one: a QR code made in the page, a passkey, and a phone number with all countries to search in, then the recovery codes to copy, save and print.",
+  },
+  "/blocks/article-page/": {
+    html: 280 * kB,
+    gz: 44 * kB,
+    why: "A whole article with its contents, notes that open in the text, a table and a button to copy at each heading, and React's data has all of it again. Its two pictures and two portraits are drawn, 40 kB that photos don't need.",
+  },
+  "/blocks/blog-magazine/": {
+    html: 210 * kB,
+    gz: 30 * kB,
+    why: "The front page of a magazine. Its four pictures and two portraits are drawn, and React's data has them again, 60 kB in all that photos don't need.",
+  },
+  "/blocks/site-header-publication/": {
+    html: 185 * kB,
+    gz: 25 * kB,
+    why: "Two headers, the large one and the slim bar that follows, a menu for a phone, and an article to scroll through below them.",
+  },
+  "/blocks/team-grid/": {
+    html: 200 * kB,
+    why: "Eight portraits are drawn in place of photos, 7 kB each, and React's data has them again. Your photos weigh nothing here.",
+  },
+  "/blocks/docs-page/": {
+    script: 430 * kB,
+    html: 280 * kB,
+    gz: 32 * kB,
+    why: "A whole page of a documentation: the list of all pages, a text with code and tables, and around it the header with its search and the footer, 69 kB of script.",
+  },
+  "/docs/blocks/docs-page/": {
+    html: 140 * kB,
+    why: "It is made of 16 components and seven files, each with its link or its button to copy.",
+  },
+  "/blocks/docs-home-page/": {
+    script: 385 * kB,
+    why: "The page itself is light. Around it stand the header of a documentation, with its search and its menus, and the footer.",
+  },
+  "/blocks/api-reference-page/": {
+    script: 420 * kB,
+    html: 1_350 * kB,
+    gz: 85 * kB,
+    why: "Nine calls of an interface, all there without scripts: each with its code in several languages and its answers, 58 pieces of code in all, and a button to copy each. Three quarters of its HTML are class names.",
+  },
+  "/docs/blocks/api-reference-page/": {
+    html: 140 * kB,
+    gz: 23 * kB,
+    why: "It is made of 13 components and nine files, each with its link or its button to copy.",
+  },
+  "/blocks/site-header-docs/": {
+    script: 330 * kB,
+    why: "A search in a window of its own, a menu of versions, and the list of all pages for a phone.",
+  },
+  "/blocks/settings-shell/": {
+    script: 335 * kB,
+    why: "A whole settings area: its pages with a search, a form with a bar to save it, and the question before unsaved words are left.",
+  },
+  "/blocks/settings-account/": {
+    script: 355 * kB,
+    why: "Addresses with a menu each, a phone number with all countries to search in, and a question before what can't be taken back.",
+  },
+  "/blocks/settings-profile/": {
+    script: 355 * kB,
+    why: "A picture that is cut to size before it is sent, 36 kB of script, and links that can be put in another order.",
+  },
+  "/docs/blocks/settings-page/": {
+    html: 137 * kB,
+    why: "It is made of 21 components and seven files, each with its link or its button to copy.",
+  },
+  "/blocks/settings-members/": {
+    script: 465 * kB,
+    html: 236 * kB,
+    why: "Everybody in a workspace in a table with a search, filters and pages, a role to choose and a menu in each row, a sheet for one person and a question before a change. The table is there without scripts, and two thirds of its HTML are the class names of those controls: gzipped it is as light as others.",
+  },
+  "/docs/blocks/settings-members/": {
+    html: 143 * kB,
+    gz: 24 * kB,
+    why: "It is made of 20 components and eight files, each with its link or its button to copy.",
+  },
+  "/blocks/settings-notifications/": {
+    html: 286 * kB,
+    why: "A table of what can be told by which way, a box to tick in each cell, all there without scripts. Two thirds of it are class names, nearly 3 kB for each box: gzipped it is as light as others.",
+  },
+  "/blocks/settings-appearance/": {
+    script: 352 * kB,
+    why: "Cards, colours and switches, and below them three lists and a field for the time zone, with all zones of the world to search in.",
+  },
+  "/docs/blocks/invite-accept/": {
+    gz: 24 * kB,
+    why: "Long advice on what a server has to check before it lets somebody in, with the code to begin with. Words that differ hardly shrink.",
+  },
+  "/docs/components/resource-scheduler/": {
+    script: 470 * kB,
+    why: "Four calendars with rows for people and rooms. Events are moved in them, and changed in a panel with its form.",
+  },
+  "/blocks/ai-chat/": {
+    script: 460 * kB,
+    html: 230 * kB,
+    gz: 32 * kB,
+    why: "A whole app: the list of chats, a conversation with sources, files, steps and code, and the box with its files and menus. Coloured code, the steps of a tool, the choice of a model and the form for a verdict come after the page.",
+  },
+  "/docs/blocks/ai-chat/": {
+    html: 150 * kB,
+    gz: 24 * kB,
+    why: "It is made of 28 components and twelve files, each with its link or its button to copy. Four of the files are for what comes after the page.",
+  },
+  "/blocks/ai-documents/": {
+    script: 420 * kB,
+    html: 188 * kB,
+    why: "Three things beside each other: files with their state, a conversation, and a page that is read with its passage marked. Coloured code comes with the first answer that has some.",
+  },
+  "/docs/blocks/ai-documents/": {
+    html: 142 * kB,
+    gz: 23 * kB,
+    why: "It is made of 20 components and twelve files, each with its link or its button to copy.",
+  },
+  "/blocks/ai-projects/": {
+    script: 348 * kB,
+    why: "A list of projects and the page of each: menus, forms in dialogs, files to upload, chats to search and a notice with Undo.",
+  },
+  "/blocks/table-screen/": {
+    script: 500 * kB,
+    html: 490 * kB,
+    gz: 27 * kB,
+    why: "A whole screen for a long list: views, search, filters, pages, a file to take along and a bar for many rows at once. Four fifths of its HTML are the class names of 25 rows. The list of the columns, with its handles, comes when somebody is about to open it.",
+  },
+  "/docs/blocks/table-screen/": {
+    html: 146 * kB,
+    gz: 24 * kB,
+    why: "It is made of 23 components and nine files, each with its link or its button to copy.",
+  },
+  "/blocks/table-beside/": {
+    script: 470 * kB,
+    html: 236 * kB,
+    why: "A table with search, filters and pages, and a panel beside it that becomes a drawer on a phone. Its 25 rows are three quarters of its HTML. What draws a record comes with the first one that is opened.",
+  },
+  "/docs/blocks/record-page/": {
+    html: 135 * kB,
+    why: "It is made of many components and several files, each with its link or its button to copy, and its notes say what your server has to check.",
+  },
+  "/blocks/record-page/": {
+    script: 360 * kB,
+    why: "A record with its head, its tabs, its actions and forms for its facts. The chart, the table, the files and the history come with what stands in them.",
+  },
+  "/blocks/report-page/": {
+    script: 390 * kB,
+    html: 247 * kB,
+    gz: 27 * kB,
+    why: "A whole report to read and to print: charts, 62 kB of its script, and a table of the same numbers with each, which make half of its HTML.",
+  },
+  "/docs/components/checkout-parts/": {
+    script: 450 * kB,
+    why: "All steps of a checkout: contact, an address that is searched for, saved cards and the fields of a payment.",
+  },
+  "/docs/components/data-table/": {
+    script: 460 * kB,
+    why: "Its first example has all that goes with a table: search, filters, the order of the columns, actions and pages.",
+  },
+  "/docs/components/event-form/": {
+    script: 440 * kB,
+    why: "Two date pickers, the times of a day, all time zones, the editor of a repeat and a dialog.",
+  },
+  "/docs/components/locator-map/": {
+    gz: 104 * kB,
+    why: "Two of its examples draw the coasts of the whole earth, 30 kB each.",
+  },
+};
 
 /** What is fetched later, gzipped: each file, or all of them together. */
 const later: readonly { title: string; files: RegExp; most: number; together?: true }[] = [
@@ -92,21 +417,52 @@ const later: readonly { title: string; files: RegExp; most: number; together?: t
   { title: "Search: sentences", files: /^search\/texts\.json$/, most: 60 * kB },
   // About 120 bytes for each piece.
   { title: "Search: props and headings", files: /^search\/parts\.json$/, most: 105 * kB },
-  { title: "Icons in one style", files: /^icons\/[^/]+\.json$/, most: 250 * kB },
+  // Ten thousand icons have 90 kB of names and 235 kB of tags, which come after the names.
+  { title: "Icons: names, tags", files: /^icons\/[^/]+\.json$/, most: 250 * kB },
+  // A window shows some of one or two categories, and what a search finds may be of many.
+  {
+    title: "Icons of a category in one style",
+    files: /^icons\/[^/]+\/[^/]+\.json$/,
+    most: 40 * kB,
+  },
   { title: "Code file", files: /^code\/.+\/.+\.json$/, most: 60 * kB },
 ];
 
-/** GitHub Pages takes 1 GB. */
-export const whole = { bytes: 850 * MB, files: 40_000, fonts: 30 * MB } as const;
+/**
+ * GitHub Pages takes 1 GB. The fonts are more than 500 typefaces, each in all its scripts. What a page of a
+ * live template may weigh on its way to a reader is held in the tests of all templates
+ * (packages/ui/e2e/templates).
+ */
+export const whole = { bytes: 850 * MB, files: 40_000, fonts: 90 * MB } as const;
 
-/** A file's address says what kind of page it is. `undefined` for one that only leads on. */
+/**
+ * For one template as a site of its own. By the page, not for the site as a whole: a magazine of forty articles
+ * has 74 pages where an app has seven, and is 30 MB with pages hardly heavier than those of a documentation.
+ */
+export const live = {
+  /** What its pages share: scripts, styles, fonts and pictures. The heaviest has 6 MB. */
+  shared: 8 * MB,
+  /** A page on average, with the index.txt that a click on a link asks for. Most have 90 to 210 kB. */
+  page: 350 * kB,
+} as const;
+
+/** The live template that a file belongs to. */
+const liveOf = (path: string) => /^templates\/[^/]+(?=\/)/.exec(path)?.[0];
+
+/** A file's address says what kind of page it is. `undefined` for one that only leads on, or is no page of ours. */
 export function kindOf(path: string, items: ReadonlyMap<string, Item>): PageKind | undefined {
   if (path === "index.html") return "landing";
   if (/^blocks\/[^/]+\//.test(path)) return "alone";
   if (path.startsWith("theme/")) return "tool";
+  if (path.startsWith("changelog/")) return "changelog";
+  if (path.startsWith("docs/icons/")) return "icons";
+  if (liveOf(path)) return undefined;
   const item = items.get(path);
-  if (item) return isDrawn(item) ? "drawn" : item.kind === "block" ? "template" : "plain";
-  const list = /^docs\/(?:components|blocks|hooks|themes|fonts|icons|variables|categories)\//;
+  if (item?.kind === "block") return "template";
+  if (item?.kind === "template") return "whole";
+  if (item) return isDrawn(item) ? "drawn" : "plain";
+  const list =
+    /^docs\/(?:components|templates|blocks|hooks|helpers|themes|fonts|variables|categories)\//;
   return list.test(path) ? "list" : "guide";
 }
 
@@ -210,7 +566,7 @@ async function each<T>(all: readonly T[], run: (one: T) => Promise<void>): Promi
   );
 }
 
-/** Reads the whole export. `sourcesOf` gives the text of a template's files. */
+/** Reads the whole export. `sourcesOf` gives the text of a section's files. */
 export async function weigh(
   out: string,
   items: readonly Item[],
@@ -254,7 +610,7 @@ export async function weigh(
     const item = byPath.get(path);
     if (item?.kind === "block" && sourcesOf(item).some((source) => showsFile(html, source))) {
       problems.push(
-        `${path} holds a file of the template: its code has to come when it is asked for`,
+        `${path} holds a file of the section: its code has to come when it is asked for`,
       );
     }
   });
@@ -327,11 +683,22 @@ export function judge({ pages, files, late, problems: found }: Weights) {
     if (own.length === 0) continue;
     const by = (key: "html" | "data" | "gz" | "script") =>
       own.map((page) => [nameOf(page.path), page[key]] as const);
-    rows.push(
-      row(`${limit.title}: script, gzipped`, by("script"), limit.script),
-      row(`${limit.title}: HTML`, by("html"), limit.html),
-      row(`${limit.title}: HTML, gzipped`, by("gz"), limit.gz),
-    );
+    for (const [key, what, says] of [
+      ["script", "script, gzipped", "of script, gzipped"],
+      ["html", "HTML", "of HTML"],
+      ["gz", "HTML, gzipped", "of HTML, gzipped"],
+    ] as const) {
+      const title = `${limit.title}: ${what}`;
+      const usual = by(key).filter(([name]) => !exceptions[name]?.[key]);
+      rows.push(row(title, usual, limit[key]));
+      for (const [name, size] of usual) over(name, size, limit[key], says);
+      for (const [name, size] of by(key)) {
+        const most = exceptions[name]?.[key];
+        if (!most) continue;
+        rows.push(row(`${title}, ${name}`, [[name, size]], most));
+        over(name, size, most, says);
+      }
+    }
     for (const [key, what] of [
       ["script", "script, gzipped,"],
       ["html", "HTML"],
@@ -346,11 +713,6 @@ export function judge({ pages, files, late, problems: found }: Weights) {
       const title = `${limit.title}: ${what} of the ten lightest`;
       rows.push(row(title, light, most, average));
       over(title, average, most, "on average");
-    }
-    for (const { path, script, html, gz } of own) {
-      over(nameOf(path), script, limit.script, "of script, gzipped");
-      over(nameOf(path), html, limit.html, "of HTML");
-      over(nameOf(path), gz, limit.gz, "of HTML, gzipped");
     }
   }
   for (const { title, files: which, most, together } of later) {
@@ -372,6 +734,26 @@ export function judge({ pages, files, late, problems: found }: Weights) {
   const own = [...files].filter(([path]) => path.startsWith("fonts/"));
   if (fonts > 0) rows.push(row("Fonts to look at", own, whole.fonts, fonts));
   over("Fonts to look at", fonts, whole.fonts, "together");
+  const sites = new Map<string, { shared: number; written: number; pages: number }>();
+  for (const [path, size] of files) {
+    const folder = liveOf(path);
+    if (!folder) continue;
+    const site = sites.get(folder) ?? { shared: 0, written: 0, pages: 0 };
+    sites.set(folder, site);
+    const isPage = path.endsWith(".html");
+    if (isPage) site.pages += 1;
+    if (isPage || path.endsWith("/index.txt")) site.written += size;
+    else site.shared += size;
+  }
+  if (sites.size > 0) {
+    const all = [...sites].map(([folder, site]) => ({ name: `/${folder}/`, ...site }));
+    const shared = all.map((site) => [site.name, site.shared] as const);
+    const page = all.map((site) => [site.name, site.written / Math.max(site.pages, 1)] as const);
+    rows.push(row("Live template: what its pages share", shared, live.shared));
+    rows.push(row("Live template: a page, on average", page, live.page));
+    for (const [name, size] of shared) over(name, size, live.shared, "beside its pages");
+    for (const [name, size] of page) over(name, size, live.page, "for a page, on average");
+  }
   const bytes = total([...files.values()]);
   rows.push({
     ...row("Whole site, by folder", [...folders], whole.bytes, bytes),

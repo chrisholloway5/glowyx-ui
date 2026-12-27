@@ -1,0 +1,17 @@
+{
+  "id": "credit-card-crown",
+  "title": "Credit card with crown",
+  "category": "payments",
+  "tags": [
+    "premium card",
+    "premium bank card",
+    "vip bank card",
+    "bank card leader",
+    "top bank card",
+    "premium payment card",
+    "platinum",
+    "status",
+    "benefits"
+  ],
+  "shapes": [{ "part": "card" }, { "part": "badge-crown" }]
+}

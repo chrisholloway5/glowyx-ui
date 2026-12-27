@@ -1,0 +1,14 @@
+{
+  "id": "settings-down",
+  "title": "Settings with arrow down",
+  "category": "interface",
+  "tags": [
+    "download preferences",
+    "preferences down",
+    "save preferences",
+    "lower preferences",
+    "download options",
+    "options down"
+  ],
+  "shapes": [{ "part": "settings" }, { "part": "badge-arrow-down" }]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "message-gif",
+  "title": "GIF in a message",
+  "category": "communication",
+  "tags": ["animated reply", "funny", "reaction", "send"],
+  "shapes": [{ "part": "message" }, { "role": "cut", "letters": ["GIF", 12, 6.75] }]
+}

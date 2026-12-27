@@ -1,0 +1,17 @@
+{
+  "id": "cpu-key",
+  "title": "Processor with key",
+  "category": "hardware",
+  "tags": [
+    "processor access",
+    "processor permission",
+    "unlock processor",
+    "processor credentials",
+    "chip access",
+    "chip permission"
+  ],
+  "shapes": [
+    { "part": "chip" },
+    { "part": "badge-key", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

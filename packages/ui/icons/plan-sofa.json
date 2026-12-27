@@ -1,0 +1,11 @@
+{
+  "id": "plan-sofa",
+  "title": "Sofa on a plan",
+  "category": "construction",
+  "tags": ["floor plan", "architect", "living room", "couch"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 5.25, 19.5, 13.5, 2.25] },
+    { "role": "cut", "points": [[6.75, 18.75], [6.75, 9.75], [17.25, 9.75], [17.25, 18.75]] },
+    { "role": "cut", "line": [12, 9.75, 12, 18.75] }
+  ]
+}

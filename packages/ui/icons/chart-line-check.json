@@ -1,0 +1,14 @@
+{
+  "id": "chart-line-check",
+  "title": "Line chart with check",
+  "category": "charts",
+  "tags": [
+    "line chart done",
+    "approved line chart",
+    "confirmed line chart",
+    "line chart complete",
+    "trend report done",
+    "approved trend report"
+  ],
+  "shapes": [{ "part": "chart-line" }, { "part": "badge-check" }]
+}

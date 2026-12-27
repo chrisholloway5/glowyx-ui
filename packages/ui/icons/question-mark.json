@@ -1,0 +1,10 @@
+{
+  "id": "question-mark",
+  "title": "Question mark",
+  "category": "text",
+  "tags": ["ask", "punctuation", "typing", "writing", "character"],
+  "shapes": [
+    { "role": "line", "path": "M6.75 7.5a5.25 5.25 0 1 1 8.25 4.25c-2 1.5-3 2.25-3 4.75" },
+    { "role": "dot", "circle": [12, 20.5, 1.5] }
+  ]
+}

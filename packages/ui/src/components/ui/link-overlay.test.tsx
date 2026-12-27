@@ -111,6 +111,17 @@ describe("LinkArea and LinkOverlay", () => {
     expect(warn.mock.calls[0]?.[0]).toContain("200 by 40px and its LinkArea 300 by 180px");
   });
 
+  it("says nothing where the area hands on what is pressed beside the surface", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    layOut([200, 40], [300, 180]);
+    render(
+      <LinkArea data-hands-on="">
+        <LinkOverlay href="/a">A</LinkOverlay>
+      </LinkArea>,
+    );
+    expect(warn).not.toHaveBeenCalled();
+  });
+
   it("says it once for a page of such cards, whatever the size of each", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     for (const height of [40, 60, 80]) {

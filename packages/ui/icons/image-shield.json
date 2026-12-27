@@ -1,0 +1,14 @@
+{
+  "id": "image-shield",
+  "title": "Image with shield",
+  "category": "photography",
+  "tags": [
+    "photo protection",
+    "safe photo",
+    "photo security",
+    "insured photo",
+    "picture protection",
+    "safe picture"
+  ],
+  "shapes": [{ "part": "image" }, { "part": "badge-shield" }]
+}

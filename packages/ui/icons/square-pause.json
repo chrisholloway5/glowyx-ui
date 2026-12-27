@@ -1,0 +1,17 @@
+{
+  "id": "square-pause",
+  "title": "Square with pause",
+  "category": "shapes",
+  "tags": [
+    "pause box",
+    "box on hold",
+    "hold box",
+    "suspended box",
+    "pause square",
+    "square on hold"
+  ],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-pause", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

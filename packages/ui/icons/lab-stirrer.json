@@ -1,0 +1,12 @@
+{
+  "id": "lab-stirrer",
+  "title": "Magnetic stirrer",
+  "category": "science",
+  "tags": ["mix", "laboratory", "chemistry", "experiment", "glassware"],
+  "shapes": [
+    { "role": "body", "path": "M10.5 2.25h3v3l4.5 6H6l4.5-6z", "r": 0.5 },
+    { "role": "body", "rect": [2.25, 14.25, 19.5, 7.5, 1.5] },
+    { "role": "dot", "circle": [6.75, 18, 1.25] },
+    { "role": "cut", "line": [12.75, 18, 17.25, 18] }
+  ]
+}

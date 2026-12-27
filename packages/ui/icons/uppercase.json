@@ -1,0 +1,11 @@
+{
+  "id": "uppercase",
+  "title": "Uppercase",
+  "category": "text",
+  "tags": ["capital letters", "all caps", "change case", "typography"],
+  "shapes": [
+    { "role": "line", "points": [[2.25, 18.75], [6.75, 5.25], [11.25, 18.75]], "r": 0.75 },
+    { "role": "line", "line": [3.75, 14.25, 9.75, 14.25] },
+    { "role": "line", "path": "M14.25 5.25h3a3 3 0 0 1 0 6h-3h3.75a3.75 3.75 0 0 1 0 7.5h-3.75z" }
+  ]
+}

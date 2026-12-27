@@ -1,0 +1,14 @@
+{
+  "id": "brush-sync",
+  "title": "Brush with round arrow",
+  "category": "design",
+  "tags": [
+    "refresh brush",
+    "sync brush",
+    "update brush",
+    "renew brush",
+    "refresh painting",
+    "sync painting"
+  ],
+  "shapes": [{ "part": "brush" }, { "part": "badge-sync" }]
+}

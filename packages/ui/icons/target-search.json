@@ -1,0 +1,14 @@
+{
+  "id": "target-search",
+  "title": "Target search",
+  "category": "charts",
+  "tags": [
+    "find goal",
+    "look for goal",
+    "browse goal",
+    "goal lookup",
+    "find objective",
+    "look for objective"
+  ],
+  "shapes": [{ "part": "target" }, { "part": "badge-search" }]
+}

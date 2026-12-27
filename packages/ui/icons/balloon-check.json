@@ -1,0 +1,14 @@
+{
+  "id": "balloon-check",
+  "title": "Balloon with check",
+  "category": "events",
+  "tags": [
+    "balloon done",
+    "approved balloon",
+    "confirmed balloon",
+    "balloon complete",
+    "party done",
+    "approved party"
+  ],
+  "shapes": [{ "part": "balloon" }, { "part": "badge-check" }]
+}

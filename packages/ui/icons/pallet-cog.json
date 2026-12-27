@@ -1,0 +1,17 @@
+{
+  "id": "pallet-cog",
+  "title": "Pallet settings",
+  "category": "logistics",
+  "tags": [
+    "pallet settings",
+    "configure pallet",
+    "manage pallet",
+    "pallet options",
+    "load settings",
+    "configure load"
+  ],
+  "shapes": [
+    { "part": "pallet-beside" },
+    { "part": "badge-gear", "clear": 0, "move": [-1.5, -10.5] }
+  ]
+}

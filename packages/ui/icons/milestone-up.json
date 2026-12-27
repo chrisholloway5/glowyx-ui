@@ -1,0 +1,15 @@
+{
+  "id": "milestone-up",
+  "title": "Milestone with arrow up",
+  "category": "work",
+  "tags": [
+    "upload milestone",
+    "milestone up",
+    "send milestone",
+    "raise milestone",
+    "upload checkpoint",
+    "checkpoint up"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "milestone" }, { "part": "badge-arrow-up" }]
+}

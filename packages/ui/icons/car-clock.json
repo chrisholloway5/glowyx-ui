@@ -1,0 +1,33 @@
+{
+  "id": "car-clock",
+  "title": "Car with clock",
+  "category": "transport",
+  "tags": [
+    "car history",
+    "recent car",
+    "scheduled car",
+    "car time",
+    "vehicle history",
+    "recent vehicle"
+  ],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [2.25, 18.75, 1.5],
+        [2.25, 12.75, 1.5],
+        [4.5, 7.5, 2.25],
+        [10.5, 7.5, 2.25],
+        [14.25, 12.75, 1.5],
+        [21.75, 12.75, 2.25],
+        [21.75, 18.75, 1.5]
+      ],
+      "close": true
+    },
+    { "role": "cut", "line": [6.75, 12.75, 10.5, 12.75] },
+    { "role": "body", "circle": [6.75, 18.75, 2.25], "clear": 1.5 },
+    { "role": "body", "circle": [17.25, 18.75, 2.25], "clear": 1.5 },
+    { "part": "badge-clock", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

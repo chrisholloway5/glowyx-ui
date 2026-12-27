@@ -1,0 +1,14 @@
+{
+  "id": "bus-alert",
+  "title": "Bus with alert",
+  "category": "transport",
+  "tags": [
+    "bus warning",
+    "bus problem",
+    "bus error",
+    "check bus",
+    "coach warning",
+    "coach problem"
+  ],
+  "shapes": [{ "part": "bus" }, { "part": "badge-alert" }]
+}

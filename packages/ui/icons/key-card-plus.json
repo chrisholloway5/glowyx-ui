@@ -1,0 +1,14 @@
+{
+  "id": "key-card-plus",
+  "title": "Key card with plus",
+  "category": "travel",
+  "tags": [
+    "add key card",
+    "new key card",
+    "create key card",
+    "extra key card",
+    "add hotel key",
+    "new hotel key"
+  ],
+  "shapes": [{ "part": "key-card" }, { "part": "badge-plus" }]
+}

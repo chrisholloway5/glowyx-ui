@@ -1,0 +1,14 @@
+{
+  "id": "chart-ohlc",
+  "title": "Open and close chart",
+  "category": "charts",
+  "tags": ["ohlc", "stock price", "trading", "high and low"],
+  "shapes": [
+    { "role": "line", "line": [5.25, 5.25, 5.25, 20.25] },
+    { "role": "line", "line": [2.25, 15.75, 5.25, 15.75] },
+    { "role": "line", "line": [5.25, 9.75, 8.25, 9.75] },
+    { "role": "line", "line": [17.25, 3.75, 17.25, 18.75] },
+    { "role": "line", "line": [14.25, 8.25, 17.25, 8.25] },
+    { "role": "line", "line": [17.25, 14.25, 20.25, 14.25] }
+  ]
+}

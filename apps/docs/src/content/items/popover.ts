@@ -111,14 +111,26 @@ export default {
       type: "radius",
       default: "var(--glowyx-radius-popup, var(--radius))",
       description: "The corner.",
+      part: "popover-content",
     },
-    { name: "--glowyx-popover-width", default: "18rem", description: "The width." },
-    { name: "--glowyx-popover-pad", default: "1rem", description: "The space inside." },
+    {
+      name: "--glowyx-popover-width",
+      default: "18rem",
+      description: "The width.",
+      part: "popover-content",
+    },
+    {
+      name: "--glowyx-popover-pad",
+      default: "1rem",
+      description: "The space inside.",
+      part: "popover-content",
+    },
     {
       name: "--glowyx-popover-shadow",
       type: "shadow",
       default: "0 12px 32px oklch(0.18 0.02 265 / 0.2)",
       description: "The shadow.",
+      part: "popover-content",
     },
   ],
 } as const satisfies Item;

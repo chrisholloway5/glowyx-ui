@@ -1,0 +1,13 @@
+{
+  "id": "dynamics-forte",
+  "title": "Forte",
+  "category": "music",
+  "tags": ["loud", "dynamics", "notation", "f", "florin", "guilder", "function"],
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M18.75 4.75c-1.5-3-5-2.25-5.75 2l-2 10.5c-.75 4.5-4.5 5.25-5.75 2.25"
+    },
+    { "role": "line", "line": [6.75, 9.75, 16.5, 9.75] }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "title": "Passport",
+  "shapes": [
+    { "role": "body", "rect": [3.75, 2.25, 16.5, 19.5, 3] },
+    { "role": "cut", "circle": [12, 12, 5.25] },
+    { "role": "cut", "line": [6.75, 12, 17.25, 12] },
+    { "role": "cut", "ellipse": [12, 12, 2.25, 5.25] }
+  ]
+}

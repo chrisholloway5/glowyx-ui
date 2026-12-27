@@ -113,7 +113,7 @@ export const ItemList = forwardRef<HTMLElement, ItemListProps>(function ItemList
     cn(
       stackClasses(list),
       variant === "card" &&
-        "rounded-(--glowyx-radius-card,--theme(--radius-xl)) border-(length:--glowyx-line,1px) border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs",
+        "rounded-(--glowyx-item-list-radius,var(--glowyx-radius-card,--theme(--radius-xl))) border-(length:--glowyx-line,1px) border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs",
       // Groups that are all empty leave no frame behind.
       "not-has-[li:not([data-slot=item-list-group])]:hidden",
     ),
@@ -186,7 +186,7 @@ export const ItemListGroup = forwardRef<HTMLElement, ItemListGroupProps>(functio
               stackClasses(list),
               // What takes the focus on the way up stops below the heading and not under it.
               sticky &&
-                "[&_:is(a,button,input,select,textarea,[tabindex])]:scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))_+_3rem)]",
+                "[&_:is(a,button,input,select,textarea,[tabindex])]:scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))_+_3rem)]",
             )}
           >
             {children}
@@ -228,9 +228,9 @@ export interface ItemOwnProps {
 export type ItemProps = ItemOwnProps & Omit<PartProps<"li">, keyof ItemOwnProps>;
 
 const rowSizes: Record<Size, string> = {
-  sm: "min-h-11 py-1 [--glowyx-item-media:--spacing(7)]",
-  md: "min-h-14 py-2 [--glowyx-item-media:--spacing(9)]",
-  lg: "min-h-18 py-3 [--glowyx-item-media:--spacing(12)]",
+  sm: "min-h-(--glowyx-item-list-height,--spacing(11)) py-1 [--glowyx-item-media:var(--glowyx-item-list-picture-size,--spacing(7))]",
+  md: "min-h-(--glowyx-item-list-height,--spacing(14)) py-2 [--glowyx-item-media:var(--glowyx-item-list-picture-size,--spacing(9))]",
+  lg: "min-h-(--glowyx-item-list-height,--spacing(18)) py-3 [--glowyx-item-media:var(--glowyx-item-list-picture-size,--spacing(12))]",
 };
 
 const hairline =
@@ -241,8 +241,8 @@ const rowVariants: Record<Variant, string> = {
   lines: hairline,
   card: hairline,
   separated:
-    "rounded-lg border border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs",
-  plain: "rounded-md",
+    "rounded-(--glowyx-item-list-radius,--theme(--radius-lg)) border border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs",
+  plain: "rounded-(--glowyx-item-list-radius,--theme(--radius-md))",
 };
 
 /** Whether a click was made with a key that opens the link somewhere else. */

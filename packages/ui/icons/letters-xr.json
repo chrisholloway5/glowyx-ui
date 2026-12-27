@@ -1,0 +1,10 @@
+{
+  "id": "letters-xr",
+  "title": "Extended reality",
+  "category": "video",
+  "tags": ["xr", "mixed reality", "headset", "immersive"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 5.25, 19.5, 13.5, 3] },
+    { "role": "cut", "letters": ["XR", 12, 8.25, 7.5] }
+  ]
+}

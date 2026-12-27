@@ -1,0 +1,14 @@
+{
+  "id": "server-user",
+  "title": "Server with person",
+  "category": "cloud",
+  "tags": [
+    "my host",
+    "assigned host",
+    "host owner",
+    "personal host",
+    "my machine",
+    "assigned machine"
+  ],
+  "shapes": [{ "part": "server" }, { "part": "badge-user" }]
+}

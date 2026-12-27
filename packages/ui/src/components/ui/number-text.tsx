@@ -238,11 +238,15 @@ export const NumberText = forwardRef<HTMLSpanElement, NumberTextProps>(function 
       hidden = true;
       children = (
         <>
-          <span data-slot="number-text-value" aria-hidden="true">
+          <span data-slot="number-text-value" aria-hidden="true" suppressHydrationWarning>
             {children}
           </span>
           {/* Not selected, or both would be copied. */}
-          <span data-slot="number-text-label" className="sr-only select-none">
+          <span
+            data-slot="number-text-label"
+            className="sr-only select-none"
+            suppressHydrationWarning
+          >
             {read}
           </span>
         </>
@@ -255,6 +259,6 @@ export const NumberText = forwardRef<HTMLSpanElement, NumberTextProps>(function 
     cn("tabular-nums", number !== null && "whitespace-nowrap", hidden && "relative"),
     { ...props, children },
     ref as ForwardedRef<HTMLElement>,
-    { dir },
+    { dir, suppressHydrationWarning: true },
   );
 });

@@ -1,0 +1,14 @@
+{
+  "id": "perfume-leaf",
+  "title": "Perfume with leaf",
+  "category": "beauty",
+  "tags": [
+    "green fragrance",
+    "eco fragrance",
+    "sustainable fragrance",
+    "natural fragrance",
+    "green scent",
+    "eco scent"
+  ],
+  "shapes": [{ "part": "perfume" }, { "part": "badge-leaf" }]
+}

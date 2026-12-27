@@ -305,13 +305,13 @@ const tilesOf = (unit: MonthPickerUnit, year: string): PeriodValue[] =>
       : Array.from({ length: 12 }, (_, i) => `${year}-${String(i + 1).padStart(2, "0")}`);
 
 const sizeClasses: Record<FieldSize, string> = {
-  sm: "w-56 text-[0.8125rem] [--glowyx-month-tile:2rem]",
-  md: "w-64 text-sm [--glowyx-month-tile:2.5rem]",
-  lg: "w-76 text-base [--glowyx-month-tile:2.75rem]",
+  sm: "w-(--glowyx-month-picker-width,--spacing(56)) text-[0.8125rem] [--glowyx-month-tile:var(--glowyx-month-picker-month-height,2rem)]",
+  md: "w-(--glowyx-month-picker-width,--spacing(64)) text-sm [--glowyx-month-tile:var(--glowyx-month-picker-month-height,2.5rem)]",
+  lg: "w-(--glowyx-month-picker-width,--spacing(76)) text-base [--glowyx-month-tile:var(--glowyx-month-picker-month-height,2.75rem)]",
 };
 
 const tileClasses = [
-  "relative col-start-1 row-start-1 flex h-full min-h-(--glowyx-month-tile) w-full flex-col items-center justify-center gap-0.5 rounded-md px-1 py-1.5",
+  "relative col-start-1 row-start-1 flex h-full min-h-(--glowyx-month-tile) w-full flex-col items-center justify-center gap-0.5 rounded-(--glowyx-month-picker-month-radius,--theme(--radius-md)) px-1 py-1.5",
   "cursor-(--glowyx-cursor-action,pointer) select-none border-0 bg-transparent text-center text-inherit [font:inherit] leading-tight wrap-anywhere",
   "transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
   "focus-visible:z-10 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
@@ -321,16 +321,16 @@ const tileClasses = [
 ].join(" ");
 
 const chosenTile = [
-  "bg-primary text-primary-foreground [print-color-adjust:exact]",
-  "shadow-[0_0_14px_-2px_color-mix(in_oklab,--theme(--color-primary)_calc(var(--glow-dark,0)*75%),transparent)]",
+  "bg-(--glowyx-month-picker-fill,--theme(--color-primary)) text-primary-foreground [print-color-adjust:exact]",
+  "shadow-[0_0_14px_-2px_color-mix(in_oklab,var(--glowyx-month-picker-fill,--theme(--color-primary))_calc(var(--glow-dark,0)*75%),transparent)]",
   "forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none",
 ].join(" ");
 
 /** The band of a range, behind the tiles, from edge to edge of each row. */
 const bandClasses = [
-  "before:absolute before:inset-y-0.5 before:bg-primary/12 before:content-['']",
-  "first-of-type:before:rounded-s-md last-of-type:before:rounded-e-md",
-  "data-preview:before:border-primary/60 data-preview:before:border-y data-preview:before:border-dashed",
+  "before:absolute before:inset-y-0.5 before:bg-(--glowyx-month-picker-fill,--theme(--color-primary))/12 before:content-['']",
+  "first-of-type:before:rounded-s-(--glowyx-month-picker-month-radius,--theme(--radius-md)) last-of-type:before:rounded-e-(--glowyx-month-picker-month-radius,--theme(--radius-md))",
+  "data-preview:before:border-(color:--glowyx-month-picker-fill,--theme(--color-primary))/60 data-preview:before:border-y data-preview:before:border-dashed",
   "forced-colors:before:border-[Highlight] forced-colors:before:border-y",
 ].join(" ");
 
@@ -683,13 +683,13 @@ function MonthView({
               ? cn(
                   chosenTile,
                   // Not see-through: the band of a range is behind one half of it.
-                  "disabled:bg-[color-mix(in_oklab,var(--primary)_50%,var(--background))] disabled:opacity-100",
+                  "disabled:bg-[color-mix(in_oklab,var(--glowyx-month-picker-fill,var(--primary))_50%,var(--background))] disabled:opacity-100",
                 )
               : inRange
-                ? "hover:not-disabled:not-aria-disabled:bg-primary/12"
+                ? "hover:not-disabled:not-aria-disabled:bg-(--glowyx-month-picker-fill,--theme(--color-primary))/12"
                 : isBand
                   ? // Where the range would end. The band doesn't show through.
-                    "bg-[color-mix(in_oklab,var(--primary)_24%,var(--background))] forced-colors:outline"
+                    "bg-[color-mix(in_oklab,var(--glowyx-month-picker-fill,var(--primary))_24%,var(--background))] forced-colors:outline"
                   : "[:where(&:not(:disabled,[aria-disabled]))]:hover:bg-muted [:where(&:not(:disabled,[aria-disabled]))]:hover:forced-colors:outline",
             state.current && "font-semibold",
             state.current && !selected && "text-primary",
@@ -704,6 +704,7 @@ function MonthView({
           onPointerEnter={({ pointerType }) => {
             if (anchor && !unavailable && pointerType !== "touch") setHovered(tile);
           }}
+          suppressHydrationWarning
         >
           <span
             data-slot="month-grid-label"
@@ -712,6 +713,7 @@ function MonthView({
               // Ruled out by the app, unlike one beyond the limits.
               isOff(tile) && !isBeyond(tile) && "line-through",
             )}
+            suppressHydrationWarning
           >
             {text}
             {hasNotes && mark}
@@ -732,7 +734,12 @@ function MonthView({
             )}
           >
             {kind === "quarter" && (
-              <span aria-hidden="true" data-slot="month-grid-months" className="truncate">
+              <span
+                aria-hidden="true"
+                data-slot="month-grid-months"
+                className="truncate"
+                suppressHydrationWarning
+              >
                 {monthText(from, "short")}–{monthText(to, "short")}
               </span>
             )}
@@ -776,7 +783,7 @@ function MonthView({
       <div data-slot="month-grid-header" className="flex min-h-8 items-center justify-end gap-x-2">
         <div data-slot="month-grid-caption" className="me-auto min-w-0 flex-1 font-medium">
           {unit === "year" ? (
-            <span data-slot="month-grid-title" className="block ps-2">
+            <span data-slot="month-grid-title" className="block ps-2" suppressHydrationWarning>
               {heading}
             </span>
           ) : (
@@ -788,6 +795,7 @@ function MonthView({
               aria-label={`${heading}, ${words.chooseYear}`}
               className="max-w-full gap-1 px-2 text-[length:inherit] tabular-nums data-disabled:opacity-100"
               onClick={() => jump(!jumping)}
+              suppressHydrationWarning
             >
               {heading}
               <ChevronDownIcon
@@ -847,6 +855,7 @@ function MonthView({
             ? "min-h-[calc((var(--glowyx-month-tile)+1.5rem)*2)]"
             : "min-h-[calc((var(--glowyx-month-tile)+0.25rem)*4)]",
         )}
+        suppressHydrationWarning
       >
         {rows.map((row) => (
           // biome-ignore lint/a11y/useFocusableInteractive: a tile in it has the focus

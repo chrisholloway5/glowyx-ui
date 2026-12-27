@@ -1,0 +1,15 @@
+{
+  "id": "hourglass-alert",
+  "title": "Hourglass with alert",
+  "category": "time",
+  "tags": [
+    "waiting warning",
+    "waiting problem",
+    "waiting error",
+    "check waiting",
+    "time left warning",
+    "time left problem"
+  ],
+  "shapes": [{ "part": "hourglass-beside" }, { "part": "badge-alert" }],
+  "allow": { "line": "the caps reach past the glass on both sides, and that shows in solid" }
+}

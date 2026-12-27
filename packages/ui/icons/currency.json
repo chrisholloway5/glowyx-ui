@@ -1,0 +1,13 @@
+{
+  "id": "currency",
+  "title": "Any currency",
+  "category": "payments",
+  "tags": ["exchange", "unknown price", "money", "currency"],
+  "shapes": [
+    { "role": "line", "circle": [12, 12, 6] },
+    { "role": "line", "line": [3, 3, 7.75, 7.75] },
+    { "role": "line", "line": [21, 3, 16.25, 7.75] },
+    { "role": "line", "line": [3, 21, 7.75, 16.25] },
+    { "role": "line", "line": [21, 21, 16.25, 16.25] }
+  ]
+}

@@ -784,7 +784,7 @@ export const MediaSpeed = forwardRef<HTMLElement, MediaSpeedProps>(function Medi
       className={mergeClassName("w-auto min-w-[6ch] px-1 font-semibold tabular-nums", className)}
       onClick={pressFirst(props.onClick, () => store.actions.setRate(faster))}
     >
-      {props.children ?? <bdi>{text}</bdi>}
+      {props.children ?? <bdi suppressHydrationWarning>{text}</bdi>}
     </MediaButton>
   );
 });
@@ -938,7 +938,11 @@ const ChapterList = forwardRef<HTMLOListElement, MediaChaptersProps & { store: M
                     {before}
                   </span>
                   {chapter.text}
-                  <span className="sr-only" data-slot="media-chapters-after">
+                  <span
+                    className="sr-only"
+                    data-slot="media-chapters-after"
+                    suppressHydrationWarning
+                  >
                     {after}
                   </span>
                 </span>

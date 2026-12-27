@@ -1,0 +1,7 @@
+{
+  "id": "blood-drop-plus",
+  "title": "Blood drop with plus",
+  "category": "medicine",
+  "tags": ["add blood", "new blood", "create blood", "extra blood", "add donation", "new donation"],
+  "shapes": [{ "part": "blood-drop" }, { "part": "badge-plus" }]
+}

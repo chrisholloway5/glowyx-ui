@@ -1,0 +1,14 @@
+{
+  "id": "brain-alert",
+  "title": "Brain with alert",
+  "category": "ai",
+  "tags": [
+    "brain warning",
+    "brain problem",
+    "brain error",
+    "check brain",
+    "mind warning",
+    "mind problem"
+  ],
+  "shapes": [{ "part": "brain" }, { "part": "badge-alert" }]
+}

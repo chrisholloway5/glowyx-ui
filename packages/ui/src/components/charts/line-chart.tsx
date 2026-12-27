@@ -294,7 +294,7 @@ const PlainChart = forwardRef<HTMLElement, ErasedLineChartProps>(function LineCh
   return usePart(
     "figure",
     "line-chart",
-    "relative @container flex h-64 min-w-0 break-inside-avoid flex-col gap-3 text-(length:--glowyx-chart-axis-text,--theme(--text-xs))/[var(--tw-leading,--theme(--text-xs--line-height))]",
+    "relative @container flex h-(--glowyx-chart-frame-height,--spacing(64)) min-w-0 break-inside-avoid flex-col gap-3 text-(length:--glowyx-chart-axis-text,--theme(--text-xs))/[var(--tw-leading,--theme(--text-xs--line-height))]",
     {
       // Without a frame there is nothing of the frame's among them.
       ...(props as Omit<PartProps<"figure">, "children">),

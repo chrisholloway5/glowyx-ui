@@ -1,0 +1,13 @@
+{
+  "id": "blood-ab-negative",
+  "title": "Blood group AB negative",
+  "category": "medicine",
+  "tags": ["ab-", "blood type", "donor", "rhesus negative"],
+  "shapes": [
+    { "role": "body", "rect": [5.25, 2.25, 15, 18, 3.75] },
+    { "role": "line", "line": [9.75, 20.25, 9.75, 21.75] },
+    { "role": "line", "line": [15.75, 20.25, 15.75, 21.75] },
+    { "role": "cut", "letters": ["AB", 12.75, 5.25] },
+    { "role": "cut", "letters": ["-", 12.75, 11.25, 7.5] }
+  ]
+}

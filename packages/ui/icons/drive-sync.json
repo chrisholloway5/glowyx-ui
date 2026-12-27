@@ -1,0 +1,14 @@
+{
+  "id": "drive-sync",
+  "title": "Drive with round arrow",
+  "category": "hardware",
+  "tags": [
+    "refresh hard drive",
+    "sync hard drive",
+    "update hard drive",
+    "renew hard drive",
+    "refresh disk",
+    "sync disk"
+  ],
+  "shapes": [{ "part": "drive-beside" }, { "part": "badge-sync" }]
+}

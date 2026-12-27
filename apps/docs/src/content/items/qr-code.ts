@@ -212,4 +212,13 @@ export default {
     limit: 3500,
     why: "The page and the saved file share one drawing: outlines without seams in three shapes, the corner marks, and the room that a logo may take.",
   },
+  variables: [
+    {
+      name: "--glowyx-qr-code-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner of the ground.",
+      part: "qr-code-plate",
+    },
+  ],
 } as const satisfies Item;

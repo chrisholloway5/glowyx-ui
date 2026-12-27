@@ -1,0 +1,32 @@
+{
+  "id": "font-weight",
+  "title": "Font weight",
+  "category": "text",
+  "tags": ["bold to thin", "typography", "thickness", "style"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 5.25, 8.25, 5.25], "only": "lines" },
+    { "role": "line", "line": [5.25, 5.25, 5.25, 18.75], "only": "lines" },
+    {
+      "role": "dot",
+      "points": [[1.5, 4.5], [9, 4.5], [9, 6], [6, 6], [6, 19.5], [4.5, 19.5], [4.5, 6], [1.5, 6]],
+      "r": 0.5,
+      "only": "solid",
+      "close": true
+    },
+    {
+      "role": "dot",
+      "points": [
+        [12, 4.5],
+        [22.5, 4.5],
+        [22.5, 9],
+        [19.5, 9],
+        [19.5, 19.5],
+        [15, 19.5],
+        [15, 9],
+        [12, 9]
+      ],
+      "r": 0.75,
+      "close": true
+    }
+  ]
+}

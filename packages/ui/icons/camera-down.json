@@ -1,0 +1,14 @@
+{
+  "id": "camera-down",
+  "title": "Camera with arrow down",
+  "category": "photography",
+  "tags": [
+    "download photo camera",
+    "photo camera down",
+    "save photo camera",
+    "lower photo camera",
+    "download photos",
+    "photos down"
+  ],
+  "shapes": [{ "part": "camera" }, { "part": "badge-arrow-down" }]
+}

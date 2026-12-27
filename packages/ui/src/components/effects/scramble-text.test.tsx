@@ -1,8 +1,13 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { testEffectContract } from "../../../test/effect-contract.js";
-import { setAnimations, triggerIntersection } from "../../../test/observers.js";
+import {
+  MockIntersectionObserver,
+  setAnimations,
+  setReducedMotion,
+  triggerIntersection,
+} from "../../../test/observers.js";
 import { cobalt, coral, deepen } from "../../lib/glow.js";
 import { ScrambleText } from "./scramble-text.js";
 
@@ -270,5 +275,234 @@ describe("ScrambleText", () => {
     render(<ScrambleText />);
     expect(cells()).toHaveLength(0);
     expect(root().querySelector(".sr-only")?.textContent).toBe("");
+  });
+});
+
+describe("ScrambleText on hover", () => {
+  beforeEach(() => vi.useFakeTimers());
+  afterEach(() => vi.useRealTimers());
+
+  const enter = (control: Element, pointerType = "mouse") =>
+    act(() => control.dispatchEvent(new PointerEvent("pointerenter", { pointerType })));
+  const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms));
+  const plays = () => root().hasAttribute("data-scramble-text-hover");
+  /** jsdom's own :focus-visible is no guide. */
+  const focusShows = (control: Element, shows: boolean) =>
+    vi
+      .spyOn(control, "matches")
+      .mockImplementation((selector) =>
+        selector === ":focus-visible" ? shows : Element.prototype.matches.call(control, selector),
+      );
+  const link = <a href="#work">{<ScrambleText trigger="hover">Work</ScrambleText>}</a>;
+
+  it("plays as it is seen unless it is told otherwise", () => {
+    expect(renderToString(<ScrambleText trigger="view">Hi, il</ScrambleText>)).toBe(
+      renderToString(<ScrambleText>Hi, il</ScrambleText>),
+    );
+    render(
+      <a href="#work">
+        <ScrambleText>Work</ScrambleText>
+      </a>,
+    );
+    end(last());
+    enter(screen.getByRole("link"));
+    expect(plays()).toBe(false);
+  });
+
+  it("is plain text until then, on the server too, and watches no scrolling", () => {
+    expect(renderToString(link)).toContain('data-reveal="done"');
+    const { size } = MockIntersectionObserver.instances;
+    render(link);
+    expect(root()).toHaveAttribute("data-reveal", "done");
+    expect(MockIntersectionObserver.instances.size).toBe(size);
+  });
+
+  it("plays when the link around it is hovered, to its end, and keeps the link's name", () => {
+    render(link);
+    enter(screen.getByRole("link"));
+    expect(plays()).toBe(true);
+    expect(root()).toHaveAttribute("data-reveal", "playing");
+    fireEvent.pointerLeave(screen.getByRole("link"));
+    wait(500);
+    expect(plays()).toBe(true);
+    expect(screen.getByRole("link", { name: "Work" })).toBeInTheDocument();
+    wait(500);
+    expect(plays()).toBe(false);
+    expect(root()).toHaveAttribute("data-reveal", "done");
+  });
+
+  it("plays no more than once a second, however often it is entered", () => {
+    render(link);
+    const began: number[] = [];
+    for (let ms = 0; ms < 2500; ms += 100) {
+      const before = plays();
+      enter(screen.getByRole("link"));
+      if (!before && plays()) began.push(ms);
+      wait(100);
+    }
+    expect(began).toEqual([0, 1000, 2000]);
+  });
+
+  it("shows every letter of a label of ten within 0.3 seconds, and ends a long one in time", () => {
+    const { rerender } = render(<ScrambleText trigger="hover">Contact us</ScrambleText>);
+    enter(root());
+    const ends = () => Math.max(...starts().map(Number.parseFloat)) + 0.18;
+    expect(ends()).toBeLessThanOrEqual(0.3);
+    rerender(<ScrambleText trigger="hover">{"m".repeat(80)}</ScrambleText>);
+    expect(ends()).toBeLessThanOrEqual(0.55);
+  });
+
+  it("keeps to the pace that it is given", () => {
+    render(
+      <ScrambleText trigger="hover" stagger={0.1} delay={2}>
+        abcd
+      </ScrambleText>,
+    );
+    enter(root());
+    expect(read(root(), "stagger")).toBe("0.1s");
+    expect(Number.parseFloat(starts()[0] ?? "")).toBeGreaterThanOrEqual(2);
+    // 2.3 to the start of the last letter, 0.18 of flicker, and up to 0.6 to cool.
+    wait(3000);
+    expect(plays()).toBe(true);
+    wait(300);
+    expect(plays()).toBe(false);
+  });
+
+  it.each([
+    [
+      "a finger",
+      <button type="button" key="1">
+        {<ScrambleText trigger="hover">Go</ScrambleText>}
+      </button>,
+      "touch",
+    ],
+    [
+      "a disabled button",
+      <button type="button" disabled key="2">
+        {<ScrambleText trigger="hover">Go</ScrambleText>}
+      </button>,
+      "mouse",
+    ],
+    [
+      "a button that says it is disabled",
+      <button type="button" aria-disabled key="3">
+        {<ScrambleText trigger="hover">Go</ScrambleText>}
+      </button>,
+      "mouse",
+    ],
+  ])("isn't played by %s", (_, button, pointerType) => {
+    render(button);
+    enter(screen.getByRole("button"), pointerType);
+    expect(plays()).toBe(false);
+  });
+
+  it("plays when keyboard focus comes, not for the focus of a click", () => {
+    render(link);
+    const control = screen.getByRole("link");
+    const visible = focusShows(control, false);
+    act(() => control.focus());
+    expect(plays()).toBe(false);
+    act(() => control.blur());
+    visible.mockRestore();
+    focusShows(control, true);
+    act(() => control.focus());
+    expect(plays()).toBe(true);
+  });
+
+  it("doesn't play for the focus that a window gives back", () => {
+    render(link);
+    const control = screen.getByRole("link");
+    focusShows(control, true);
+    act(() => control.focus());
+    wait(1000);
+    expect(plays()).toBe(false);
+    // Another window comes to the front: the link stays the active element.
+    fireEvent.blur(control);
+    fireEvent.focus(control);
+    expect(plays()).toBe(false);
+    act(() => control.blur());
+    act(() => control.focus());
+    expect(plays()).toBe(true);
+  });
+
+  it("listens at the text itself when no link or button is around it", () => {
+    render(
+      <p>
+        <ScrambleText trigger="hover">Work</ScrambleText>
+      </p>,
+    );
+    enter(root().parentElement as HTMLElement);
+    expect(plays()).toBe(false);
+    enter(root());
+    expect(plays()).toBe(true);
+  });
+
+  it("listens at its new element, and no longer at the old one", () => {
+    const { rerender } = render(
+      <ScrambleText trigger="hover" render={<a href="#work" />}>
+        Work
+      </ScrambleText>,
+    );
+    const old = screen.getByRole("link");
+    rerender(
+      <ScrambleText trigger="hover" render={<button type="button" />}>
+        Work
+      </ScrambleText>,
+    );
+    enter(old);
+    expect(plays()).toBe(false);
+    enter(screen.getByRole("button"));
+    expect(plays()).toBe(true);
+  });
+
+  it("leaves nothing behind when it goes in mid-run", () => {
+    const { rerender } = render(
+      <button type="button">{<ScrambleText trigger="hover">Go</ScrambleText>}</button>,
+    );
+    const button = screen.getByRole("button");
+    const drop = vi.spyOn(button, "removeEventListener");
+    enter(button);
+    expect(vi.getTimerCount()).toBe(1);
+    rerender(<button type="button">Go</button>);
+    expect(vi.getTimerCount()).toBe(0);
+    expect(drop.mock.calls.map(([type]) => type).sort()).toEqual(["blur", "focus", "pointerenter"]);
+  });
+
+  it("plays both ways when it is asked to, one after the other", () => {
+    render(
+      <a href="#work">
+        <ScrambleText trigger="both">Work</ScrambleText>
+      </a>,
+    );
+    const control = screen.getByRole("link");
+    expect(root()).not.toHaveAttribute("data-reveal");
+    expect(read(root(), "stagger")).toBe("0.022s");
+    // The first run goes to its end.
+    enter(control);
+    expect(plays()).toBe(false);
+    end(last());
+    expect(root()).toHaveAttribute("data-reveal", "done");
+    enter(control);
+    expect(plays()).toBe(true);
+    expect(read(root(), "stagger")).toBe("0.008s");
+    wait(1000);
+    expect(root()).toHaveAttribute("data-reveal", "done");
+  });
+
+  it("scrambles new text at once only when it plays as it is seen", () => {
+    const { rerender } = render(<ScrambleText trigger="hover">Building</ScrambleText>);
+    rerender(<ScrambleText trigger="hover">Deployed</ScrambleText>);
+    expect(root()).toHaveAttribute("data-reveal", "done");
+    rerender(<ScrambleText trigger="both">Deployed</ScrambleText>);
+    end(last());
+    rerender(<ScrambleText trigger="both">Building</ScrambleText>);
+    expect(root()).not.toHaveAttribute("data-reveal");
+  });
+
+  it("does nothing with reduced motion", () => {
+    setReducedMotion(true);
+    render(link);
+    enter(screen.getByRole("link"));
+    expect(plays()).toBe(false);
   });
 });

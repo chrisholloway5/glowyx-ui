@@ -1,0 +1,14 @@
+{
+  "id": "heater-x",
+  "title": "Heater with cross",
+  "category": "appliances",
+  "tags": [
+    "delete radiator",
+    "cancel radiator",
+    "radiator failed",
+    "close radiator",
+    "delete heating",
+    "cancel heating"
+  ],
+  "shapes": [{ "part": "heater" }, { "part": "badge-cross" }]
+}

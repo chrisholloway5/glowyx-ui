@@ -1,0 +1,11 @@
+{
+  "id": "light-refraction",
+  "title": "Refraction of light",
+  "category": "science",
+  "tags": ["bent ray", "glass", "angle", "optics"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 12, 21.75, 12] },
+    { "role": "line", "points": [[4.5, 2.25], [12, 12], [15, 21.75]] },
+    { "role": "line", "points": [[11.25, 19.5], [15, 21.75], [17.5, 18.25]] }
+  ]
+}

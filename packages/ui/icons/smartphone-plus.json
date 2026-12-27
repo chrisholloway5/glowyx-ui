@@ -1,0 +1,17 @@
+{
+  "id": "smartphone-plus",
+  "title": "Smartphone with plus",
+  "category": "devices",
+  "tags": [
+    "add mobile phone",
+    "new mobile phone",
+    "create mobile phone",
+    "extra mobile phone",
+    "add cell phone",
+    "new cell phone"
+  ],
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-plus", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}

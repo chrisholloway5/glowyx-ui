@@ -1,0 +1,7 @@
+{
+  "id": "beer-heart",
+  "title": "Beer mug with heart",
+  "category": "drinks",
+  "tags": ["loved beer", "liked beer", "beer wishlist", "health beer", "loved pub", "liked pub"],
+  "shapes": [{ "part": "beer-beside" }, { "part": "badge-heart" }]
+}

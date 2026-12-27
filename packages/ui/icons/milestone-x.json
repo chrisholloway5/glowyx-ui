@@ -1,0 +1,15 @@
+{
+  "id": "milestone-x",
+  "title": "Milestone with cross",
+  "category": "work",
+  "tags": [
+    "delete milestone",
+    "cancel milestone",
+    "milestone failed",
+    "close milestone",
+    "delete checkpoint",
+    "cancel checkpoint"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "milestone" }, { "part": "badge-cross" }]
+}

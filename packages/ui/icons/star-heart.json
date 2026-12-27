@@ -1,0 +1,14 @@
+{
+  "id": "star-heart",
+  "title": "Star with heart",
+  "category": "favorites",
+  "tags": [
+    "loved favorite",
+    "liked favorite",
+    "favorite wishlist",
+    "health favorite",
+    "loved rating",
+    "liked rating"
+  ],
+  "shapes": [{ "part": "star" }, { "part": "badge-heart" }]
+}

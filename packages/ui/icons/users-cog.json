@@ -1,0 +1,21 @@
+{
+  "id": "users-cog",
+  "title": "Users settings",
+  "category": "people",
+  "tags": [
+    "crm",
+    "people settings",
+    "configure people",
+    "manage people",
+    "people options",
+    "team settings",
+    "customer relationship",
+    "contacts",
+    "sales"
+  ],
+  "shapes": [
+    { "part": "user-beside", "move": [6, 0] },
+    { "part": "user-beside", "clear": 1.5 },
+    { "part": "badge-gear" }
+  ]
+}

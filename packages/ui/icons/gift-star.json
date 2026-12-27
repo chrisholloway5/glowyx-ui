@@ -1,0 +1,17 @@
+{
+  "id": "gift-star",
+  "title": "Gift with star",
+  "category": "offers",
+  "tags": [
+    "giveaway",
+    "favorite present",
+    "featured present",
+    "best present",
+    "rate present",
+    "favorite gift",
+    "win",
+    "contest",
+    "prize"
+  ],
+  "shapes": [{ "part": "gift" }, { "part": "badge-star" }]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "gamepad-r1",
+  "title": "Button R1",
+  "category": "games",
+  "tags": ["r1", "right bumper", "shoulder button", "controller"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[2.25, 18.75, 3], [2.25, 3.75, 9], [21.75, 3.75, 3], [21.75, 18.75, 3]],
+      "close": true,
+      "flip": "x"
+    },
+    { "role": "cut", "letters": ["R1", 12, 8.25] }
+  ]
+}

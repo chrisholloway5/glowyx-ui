@@ -1,0 +1,82 @@
+{
+  "id": "speaker",
+  "title": "Speaker",
+  "category": "audio",
+  "names": ["loudspeaker", "sound box"],
+  "shapes": [{ "part": "speaker" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "wifi",
+    "star",
+    "music",
+    "heart",
+    "zap",
+    "search",
+    "minus",
+    "clock",
+    "play",
+    "lock",
+    "pause",
+    "cog",
+    "stop",
+    "off",
+    "moon"
+  ],
+  "own": {
+    "plus": {
+      "tags": [
+        "volume plus",
+        "add loudspeaker",
+        "new loudspeaker",
+        "create loudspeaker",
+        "extra loudspeaker",
+        "add sound box",
+        "louder",
+        "increase",
+        "sound"
+      ]
+    },
+    "wifi": {
+      "tags": [
+        "speaker bluetooth",
+        "wireless loudspeaker",
+        "connected loudspeaker",
+        "smart loudspeaker",
+        "loudspeaker online",
+        "wireless sound box",
+        "portable",
+        "wireless",
+        "party"
+      ]
+    },
+    "star": {
+      "tags": [
+        "sound effect",
+        "favorite loudspeaker",
+        "featured loudspeaker",
+        "best loudspeaker",
+        "rate loudspeaker",
+        "favorite sound box",
+        "noise",
+        "sample",
+        "game"
+      ]
+    },
+    "minus": {
+      "tags": [
+        "volume minus",
+        "remove loudspeaker",
+        "take away loudspeaker",
+        "fewer loudspeaker",
+        "less loudspeaker",
+        "remove sound box",
+        "quieter",
+        "decrease",
+        "sound"
+      ]
+    }
+  }
+}

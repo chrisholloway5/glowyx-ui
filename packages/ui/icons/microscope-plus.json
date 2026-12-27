@@ -1,0 +1,14 @@
+{
+  "id": "microscope-plus",
+  "title": "Microscope with plus",
+  "category": "science",
+  "tags": [
+    "add microscope",
+    "new microscope",
+    "create microscope",
+    "extra microscope",
+    "add research",
+    "new research"
+  ],
+  "shapes": [{ "part": "microscope-beside" }, { "part": "badge-plus" }]
+}

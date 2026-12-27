@@ -487,7 +487,7 @@ describe("MediaLive", () => {
         <MediaLive />
       </Film>,
     );
-    const live = { duration: Number.POSITIVE_INFINITY, seekable: ranges(0, 600) };
+    const live = { duration: Number.POSITIVE_INFINITY, readyState: 4, seekable: ranges(0, 600) };
     tell({ ...live, currentTime: 591 });
     expect(button("Live")).toBeInTheDocument();
     tell({ ...live, currentTime: 580 });

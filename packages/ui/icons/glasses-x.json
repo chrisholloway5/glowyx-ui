@@ -1,0 +1,17 @@
+{
+  "id": "glasses-x",
+  "title": "Glasses with cross",
+  "category": "medicine",
+  "tags": [
+    "delete spectacles",
+    "cancel spectacles",
+    "spectacles failed",
+    "close spectacles",
+    "delete reading glasses",
+    "cancel reading glasses"
+  ],
+  "shapes": [
+    { "part": "glasses-beside" },
+    { "part": "badge-cross", "clear": 0, "move": [-6.75, -13.5] }
+  ]
+}

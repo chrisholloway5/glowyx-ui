@@ -1,0 +1,17 @@
+{
+  "id": "ticket-alert",
+  "title": "Ticket with alert",
+  "category": "travel",
+  "tags": [
+    "ticket warning",
+    "ticket problem",
+    "ticket error",
+    "check ticket",
+    "admission warning",
+    "admission problem"
+  ],
+  "shapes": [
+    { "part": "ticket-stub" },
+    { "part": "badge-alert", "inside": true, "move": [-6, -6.75] }
+  ]
+}

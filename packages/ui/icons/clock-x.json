@@ -1,0 +1,14 @@
+{
+  "id": "clock-x",
+  "title": "Clock face with cross",
+  "category": "time",
+  "tags": [
+    "delete time",
+    "cancel time",
+    "time failed",
+    "close time",
+    "delete clock",
+    "cancel clock"
+  ],
+  "shapes": [{ "part": "dial" }, { "part": "badge-cross" }]
+}

@@ -20,7 +20,7 @@ const particlesProps: PropDocs<ParticlesOwnProps> = {
   quiet: {
     type: "boolean",
     default: "true",
-    description: "Fades the specks to 30% behind text in the middle of the section.",
+    description: "Fades the specks to a quarter behind text in the middle of the section.",
   },
   interactive: {
     type: "boolean",

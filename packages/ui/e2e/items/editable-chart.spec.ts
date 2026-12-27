@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { fingersOn } from "./fingers.js";
 
 const open = fixture("../items/editable-chart.fixture");
 const chart = (page: Page, name: string) => page.getByRole("group", { name });
@@ -28,7 +29,8 @@ test("a drag that strays sideways moves one handle, on an axis that stands still
   const { x, y } = await spot(page, "Line", "Apr");
   await page.mouse.move(x, y);
   await page.mouse.down();
-  await page.mouse.move(x - 200, y - 400, { steps: 6 });
+  // Up to the edge of the window. Playwright's Firefox ends a drag that leaves it.
+  await page.mouse.move(x - 200, 1, { steps: 6 });
   await expect(slider(page, "Line", "Apr")).toHaveAttribute(
     "aria-valuetext",
     before.at(-1) as string,
@@ -74,12 +76,9 @@ test("a click on a handle opens a field, which one Escape closes under the point
 test("a finger scrolls the page over the chart, and drags a handle", async ({ browser }) => {
   const page = await browser.newPage({ hasTouch: true, viewport: { width: 400, height: 700 } });
   await open(page);
-  const session = await page.context().newCDPSession(page);
+  const glass = await fingersOn(page);
   const touch = (type: "touchStart" | "touchMove" | "touchEnd", x = 0, y = 0) =>
-    session.send("Input.dispatchTouchEvent", {
-      type,
-      touchPoints: type === "touchEnd" ? [] : [{ x, y }],
-    });
+    glass(type, type === "touchEnd" ? [] : [{ x, y }]);
   const slide = async (x: number, y: number, by: number) => {
     for (let i = 1; i <= 8; i++) await touch("touchMove", x, y + (by * i) / 8);
   };

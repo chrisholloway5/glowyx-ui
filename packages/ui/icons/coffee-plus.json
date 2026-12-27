@@ -1,0 +1,14 @@
+{
+  "id": "coffee-plus",
+  "title": "Coffee cup with plus",
+  "category": "drinks",
+  "tags": [
+    "add coffee",
+    "new coffee",
+    "create coffee",
+    "extra coffee",
+    "add hot drink",
+    "new hot drink"
+  ],
+  "shapes": [{ "part": "coffee-beside" }, { "part": "badge-plus" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "bone-x",
+  "title": "Bone with cross",
+  "category": "medicine",
+  "tags": [
+    "delete bone",
+    "cancel bone",
+    "bone failed",
+    "close bone",
+    "delete skeleton",
+    "cancel skeleton"
+  ],
+  "shapes": [{ "part": "bone" }, { "part": "badge-cross" }]
+}

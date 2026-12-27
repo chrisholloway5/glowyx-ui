@@ -4,8 +4,10 @@ import { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import {
+  AuthAddress,
   AuthDescription,
   AuthDivider,
+  AuthErrand,
   AuthHeader,
   AuthIdentity,
   AuthLegal,
@@ -55,6 +57,22 @@ describe("AuthPage", () => {
     await expectNoA11yViolations(container);
   });
 
+  it("says on the first line what the way is for, and has its words at the start if asked", () => {
+    const { container } = render(
+      <AuthPage words="start">
+        <AuthPanel>
+          <AuthErrand>To join Harbour Studio</AuthErrand>
+          <AuthHeader>
+            <AuthTitle>Create your account</AuthTitle>
+          </AuthHeader>
+        </AuthPanel>
+      </AuthPage>,
+    );
+    expect(screen.getByText("To join Harbour Studio")).toHaveAttribute("data-slot", "auth-errand");
+    expect(container.firstChild).toHaveAttribute("data-align", "center");
+    expect(container.firstChild).toHaveAttribute("data-words", "start");
+  });
+
   it("takes another level and another element, and an action of your own", () => {
     render(
       <AuthPage render={<div />}>
@@ -71,6 +89,20 @@ describe("AuthPage", () => {
   });
 });
 
+describe("AuthAddress", () => {
+  it("is whole, and wraps after the @ first", () => {
+    render(
+      <p>
+        We wrote to <AuthAddress className="mine">ada@example.com</AuthAddress>.
+      </p>,
+    );
+    const address = document.querySelector("[data-slot=auth-address]");
+    expect(address).toHaveTextContent("ada@example.com");
+    expect(address).toHaveClass("mine");
+    expect(address?.querySelector("wbr")?.previousSibling).toHaveTextContent("ada@");
+  });
+});
+
 describe("AuthNotice", () => {
   it("is there before it has anything to say, and says each tone in its own way", () => {
     const { container, rerender } = render(<AuthNotice>{null}</AuthNotice>);
@@ -82,6 +114,8 @@ describe("AuthNotice", () => {
     expect(alert).toHaveTextContent("Error: The two don’t match.");
     expect(status).toBeEmptyDOMElement();
     expect(container.firstChild).not.toHaveClass("absolute");
+    rerender(<AuthNotice toneLabel="Fehler:">Das passt nicht.</AuthNotice>);
+    expect(alert).toHaveTextContent("Fehler: Das passt nicht.");
     rerender(<AuthNotice tone="info">You were signed out.</AuthNotice>);
     expect(alert).toBeEmptyDOMElement();
     expect(status).toHaveTextContent("You were signed out.");

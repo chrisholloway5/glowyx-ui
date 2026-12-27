@@ -1,0 +1,7 @@
+{
+  "id": "file-csv",
+  "title": "CSV file",
+  "category": "files",
+  "tags": ["spreadsheet", "comma separated", "export", "rows"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["CSV", 12, 14.25] }]
+}

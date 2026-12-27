@@ -286,6 +286,29 @@ describe("useDragOrder with a pointer", () => {
     pointer("pointerup", window, 10, 20, touch);
   });
 
+  it("doesn't take the time for a rest in which the page was too busy to hear of the finger", () => {
+    vi.useFakeTimers();
+    const clock = vi.spyOn(performance, "now").mockReturnValue(0);
+    render(<Lists grab="item" />);
+    const touch = { pointerType: "touch" };
+    const press = () => {
+      clock.mockReturnValue(0);
+      pointer("pointerdown", screen.getByTestId("a"), 10, 20, touch);
+      clock.mockReturnValue(600);
+      act(() => void vi.advanceTimersByTime(260));
+      expect(order.dragging).toBeNull();
+    };
+    press();
+    pointer("pointermove", window, 10, 45, touch);
+    act(() => void vi.advanceTimersByTime(400));
+    expect(order.dragging).toBeNull();
+    press();
+    act(() => void vi.advanceTimersByTime(60));
+    expect(order.dragging?.item).toBe("a");
+    pointer("pointerup", window, 10, 20, touch);
+    clock.mockRestore();
+  });
+
   it("goes to another group, also an empty one, but never to one that refuses", () => {
     const groups: DragOrderGroup[] = [
       { id: "one", items: ["a", "b"] },
@@ -306,6 +329,26 @@ describe("useDragOrder with a pointer", () => {
     expect(screen.getByTestId("y").style.transform).toBe("translate(0px, 40px)");
     pointer("pointerup", window, 210, 50);
     expect(names("two")).toBe("xay");
+  });
+
+  it("closes the gap in a group that the item only passes on its way to a third", () => {
+    const groups: DragOrderGroup[] = [
+      { id: "one", items: ["a", "b"] },
+      { id: "two", items: ["x", "y"] },
+      { id: "three", items: ["d"] },
+    ];
+    render(<Lists groups={groups} />);
+    const at = (item: string) => screen.getByTestId(item).style.transform;
+    grab("a");
+    pointer("pointermove", window, 210, 5);
+    expect([at("x"), at("y")]).toEqual(["translate(0px, 40px)", "translate(0px, 40px)"]);
+    pointer("pointermove", window, 410, 5);
+    expect([at("x"), at("y"), at("d")]).toEqual(["", "", "translate(0px, 40px)"]);
+    pointer("pointermove", window, 210, 50);
+    expect([at("x"), at("y"), at("d")]).toEqual(["", "translate(0px, 40px)", ""]);
+    pointer("pointerup", window, 210, 50);
+    expect(names("two")).toBe("xay");
+    expect([at("x"), at("y"), at("d")]).toEqual(["", "", ""]);
   });
 
   it("does nothing while it is disabled", () => {

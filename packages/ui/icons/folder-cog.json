@@ -1,0 +1,14 @@
+{
+  "id": "folder-cog",
+  "title": "Folder settings",
+  "category": "files",
+  "tags": [
+    "directory settings",
+    "configure directory",
+    "manage directory",
+    "directory options",
+    "files settings",
+    "configure files"
+  ],
+  "shapes": [{ "part": "folder" }, { "part": "badge-gear" }]
+}

@@ -3,15 +3,5 @@
   "title": "User with cross",
   "category": "people",
   "tags": ["block user", "delete account", "rejected", "declined"],
-  "shapes": [
-    {
-      "part": "user"
-    },
-    {
-      "part": "badge-cross"
-    }
-  ],
-  "allow": {
-    "gap": "the shared cross badge keeps its own gap, and its corner alone comes to 0.98"
-  }
+  "shapes": [{ "part": "user" }, { "part": "badge-cross" }]
 }

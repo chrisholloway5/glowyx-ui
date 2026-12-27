@@ -1,0 +1,12 @@
+{
+  "id": "multimeter",
+  "title": "Multimeter",
+  "category": "electronics",
+  "tags": ["voltage", "electrician", "test", "measure"],
+  "shapes": [
+    { "role": "body", "rect": [5.25, 2.25, 13.5, 19.5, 2.25] },
+    { "role": "cut", "rect": [8.25, 5.25, 7.5, 4.5, 0.75] },
+    { "role": "cut", "circle": [12, 15.75, 3] },
+    { "role": "cut", "line": [12, 15.75, 14, 13.75] }
+  ]
+}

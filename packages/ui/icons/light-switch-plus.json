@@ -1,0 +1,14 @@
+{
+  "id": "light-switch-plus",
+  "title": "Light switch with plus",
+  "category": "energy",
+  "tags": [
+    "add light switch",
+    "new light switch",
+    "create light switch",
+    "extra light switch",
+    "add lighting",
+    "new lighting"
+  ],
+  "shapes": [{ "part": "light-switch-beside" }, { "part": "badge-plus" }]
+}

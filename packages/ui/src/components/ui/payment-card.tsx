@@ -241,8 +241,16 @@ function monthOf(expires: PaymentCardOwnProps["expires"]) {
 }
 
 const widths = {
-  landscape: { sm: "w-50", md: "w-75", lg: "w-95" },
-  portrait: { sm: "w-[7.885rem]", md: "w-[11.83rem]", lg: "w-[14.98rem]" },
+  landscape: {
+    sm: "w-(--glowyx-payment-card-width,--spacing(50))",
+    md: "w-(--glowyx-payment-card-width,--spacing(75))",
+    lg: "w-(--glowyx-payment-card-width,--spacing(95))",
+  },
+  portrait: {
+    sm: "w-[calc(var(--glowyx-payment-card-width,7.885rem*1.5858)/1.5858)]",
+    md: "w-[calc(var(--glowyx-payment-card-width,11.83rem*1.5858)/1.5858)]",
+    lg: "w-[calc(var(--glowyx-payment-card-width,14.98rem*1.5858)/1.5858)]",
+  },
 };
 
 /** The colours of the words, and those of the ground below them. */
@@ -278,7 +286,7 @@ const looks = {
   },
 };
 
-const corners = "rounded-[min(var(--radius),6cqmax)]";
+const corners = "rounded-[min(var(--glowyx-payment-card-radius,var(--radius)),6cqmax)]";
 
 /** A side turns about its middle, by a perspective of its own, so that nothing around it has to be 3D. */
 const turning =

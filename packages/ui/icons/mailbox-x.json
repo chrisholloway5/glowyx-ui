@@ -1,0 +1,26 @@
+{
+  "id": "mailbox-x",
+  "title": "Mailbox with cross",
+  "category": "mail",
+  "tags": [
+    "delete letterbox",
+    "cancel letterbox",
+    "letterbox failed",
+    "close letterbox",
+    "delete post box",
+    "cancel post box"
+  ],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M6 3.75h12.75a3 3 0 0 1 3 3v9H2.25V7.5A3.75 3.75 0 0 1 6 3.75z",
+      "only": "lines"
+    },
+    { "role": "cut", "path": "M18.75 3.75a3 3 0 0 0-3 3v9", "only": "lines" },
+    { "role": "body", "path": "M6 3.75h12v12H2.25V7.5A3.75 3.75 0 0 1 6 3.75z", "only": "solid" },
+    { "role": "body", "path": "M15.75 15.75V6.75a3 3 0 0 1 6 0v9z", "clear": 1.5, "only": "solid" },
+    { "role": "line", "line": [12, 15.75, 12, 20.25], "only": "lines" },
+    { "role": "body", "rect": [11.5, 15.75, 0.5, 4.5, 0.25], "only": "solid" },
+    { "part": "badge-cross", "inside": true, "move": [-10.5, -9] }
+  ]
+}

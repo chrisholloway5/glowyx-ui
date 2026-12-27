@@ -1,0 +1,10 @@
+{
+  "id": "square-play",
+  "title": "Square with play",
+  "category": "shapes",
+  "tags": ["start box", "run box", "play box", "resume box", "start square", "run square"],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-play", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

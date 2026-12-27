@@ -1,0 +1,11 @@
+{
+  "id": "math-factorial",
+  "title": "Factorial",
+  "category": "math",
+  "tags": ["sign", "product", "calculate", "n"],
+  "shapes": [
+    { "role": "line", "path": "M3.75 20.25V9.75M3.75 14.25a4.5 4.5 0 0 1 9 0v6" },
+    { "role": "line", "line": [18.75, 3.75, 18.75, 14.25] },
+    { "role": "dot", "circle": [18.75, 19.25, 1.25] }
+  ]
+}

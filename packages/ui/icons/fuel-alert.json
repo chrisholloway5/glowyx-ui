@@ -1,0 +1,14 @@
+{
+  "id": "fuel-alert",
+  "title": "Fuel pump with alert",
+  "category": "roads",
+  "tags": [
+    "petrol warning",
+    "petrol problem",
+    "petrol error",
+    "check petrol",
+    "gas station warning",
+    "gas station problem"
+  ],
+  "shapes": [{ "part": "fuel" }, { "part": "badge-alert" }]
+}

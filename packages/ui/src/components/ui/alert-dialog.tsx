@@ -42,7 +42,10 @@ export interface AlertDialogContentProps
   size?: "sm" | "md" | undefined;
 }
 
-const sizeClasses = { sm: "max-w-[22rem]", md: "max-w-md" };
+const sizeClasses = {
+  sm: "max-w-(--glowyx-alert-dialog-width,22rem)",
+  md: "max-w-(--glowyx-alert-dialog-width,--theme(--container-md))",
+};
 
 /** The alert dialog itself, with its backdrop, centred in a scrollable viewport. It has no close button. */
 export const AlertDialogContent = forwardRef<HTMLDivElement, AlertDialogContentProps>(

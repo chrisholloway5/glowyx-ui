@@ -21,6 +21,7 @@ import {
   layerPaths,
   layerPolygons,
 } from "../../lib/chart-shapes.js";
+import { watchSizes } from "../../lib/chart-sizes.js";
 import { colorOf, type Point, round } from "../../lib/chart-utils.js";
 
 // Physical sides: left-full right-full left-0.5 right-0.5 pl-3 pr-3 text-left text-right ml-(--chart-gutter-end) mr-(--chart-gutter). A plot runs from left to right on every page, and the names stand at the ends of its lines.
@@ -599,10 +600,8 @@ export function ChartEndLabels({ keys, side = "end", labelText }: ChartEndLabels
   const [measured, setMeasured] = useState(0);
   useEffect(() => {
     const box = ref.current;
-    if (!box || typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(() => setMeasured(box.clientHeight));
-    observer.observe(box);
-    return () => observer.disconnect();
+    if (!box) return;
+    return watchSizes([box], () => setMeasured(box.clientHeight));
   }, []);
   const height = measured || nominal[size];
   const end = side === "end";
@@ -682,7 +681,7 @@ export function ChartEndLabels({ keys, side = "end", labelText }: ChartEndLabels
               data-place={round(place)}
               className={cn("min-w-0 truncate", meant === item.index && "font-medium")}
             >
-              <bdi>{text}</bdi>
+              <bdi suppressHydrationWarning>{text}</bdi>
             </span>
           </span>
         );

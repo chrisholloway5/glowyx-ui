@@ -1,0 +1,7 @@
+{
+  "id": "click-through",
+  "title": "Click through",
+  "category": "marketing",
+  "tags": ["ctr", "campaign", "link", "rate"],
+  "shapes": [{ "part": "cursor-beside" }, { "part": "badge-percent" }]
+}

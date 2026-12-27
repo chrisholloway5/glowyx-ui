@@ -1,0 +1,14 @@
+{
+  "id": "bag-down",
+  "title": "Shopping bag with arrow down",
+  "category": "commerce",
+  "tags": [
+    "download purchase",
+    "purchase down",
+    "save purchase",
+    "lower purchase",
+    "download order",
+    "order down"
+  ],
+  "shapes": [{ "part": "bag" }, { "part": "badge-arrow-down" }]
+}

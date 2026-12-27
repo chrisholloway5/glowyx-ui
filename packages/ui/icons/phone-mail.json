@@ -1,0 +1,17 @@
+{
+  "id": "phone-mail",
+  "title": "Phone with envelope",
+  "category": "calls",
+  "tags": [
+    "call by mail",
+    "email call",
+    "call newsletter",
+    "send call by post",
+    "telephone by mail",
+    "email telephone"
+  ],
+  "shapes": [
+    { "part": "phone" },
+    { "part": "badge-mail", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "bread-check",
+  "title": "Bread with check",
+  "category": "food",
+  "tags": [
+    "bread done",
+    "approved bread",
+    "confirmed bread",
+    "bread complete",
+    "bakery done",
+    "approved bakery"
+  ],
+  "shapes": [
+    { "part": "bread-blank" },
+    { "part": "badge-check", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

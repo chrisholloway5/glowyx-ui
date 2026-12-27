@@ -1,0 +1,10 @@
+{
+  "id": "speed-limit-50",
+  "title": "Speed limit 50",
+  "category": "signs",
+  "tags": ["50", "maximum speed", "road sign", "slow down"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "letters": ["50", 12, 9] }
+  ]
+}

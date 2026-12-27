@@ -1,0 +1,14 @@
+{
+  "id": "card-terminal-user",
+  "title": "Card terminal with person",
+  "category": "payments",
+  "tags": [
+    "my card reader",
+    "assigned card reader",
+    "card reader owner",
+    "personal card reader",
+    "my payment terminal",
+    "assigned payment terminal"
+  ],
+  "shapes": [{ "part": "card-terminal" }, { "part": "badge-user" }]
+}

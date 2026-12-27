@@ -28,6 +28,36 @@ function withoutUndefined(source: string): string[] {
   return found;
 }
 
+/** The regular expressions in a source with a flag that is younger than ES2017. */
+function youngFlags(source: string): string[] {
+  const literals =
+    /(?:^|[(,=:[!&|?{;]|return)\s*(\/(?![*/])(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\\n[])+\/([dgimsuvy]*)(?!\w))/gm;
+  return Array.from(source.matchAll(literals))
+    .filter(([, , flags = ""]) => /[dsv]/.test(flags))
+    .map(([, literal = ""]) => literal);
+}
+
+describe("regular expressions", () => {
+  it("are told from paths, comments and divisions, whatever stands in them", () => {
+    const source = [
+      "const [, all] = /<b>(.*)<\\/b>/s.exec(html) ?? [];",
+      "text.replace(/[/\\]]+/gd, half / s);",
+      "return /a.b/u.test(text) || /^\\p{L}/v.test(text);",
+      '// A path such as "src/lib/s", or 3 m/s, or https://example.com/s.',
+      'const path = "/a/s";',
+    ].join("\n");
+    expect(youngFlags(source)).toEqual(["/<b>(.*)<\\/b>/s", "/[/\\]]+/gd", "/^\\p{L}/v"]);
+  });
+
+  // It compiles for ES2017, and its type check refuses them: `[\s\S]` is what `.` is with the flag "s".
+  it("have no flag that a new Next.js app refuses in a copied file", () => {
+    const young = files.flatMap((file) =>
+      youngFlags(readFileSync(join(src, file), "utf8")).map((literal) => `${file}: ${literal}`),
+    );
+    expect(young).toEqual([]);
+  });
+});
+
 describe("optional props", () => {
   it("are told from parameters, whatever their type looks like", () => {
     const source = `

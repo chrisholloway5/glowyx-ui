@@ -1,0 +1,7 @@
+{
+  "id": "t-shirt-size-m",
+  "title": "Size M",
+  "category": "fashion",
+  "tags": ["medium", "m", "clothing size", "t-shirt size", "fit"],
+  "shapes": [{ "part": "t-shirt-blank" }, { "role": "cut", "letters": ["M", 12, 9.75, 7.5] }]
+}

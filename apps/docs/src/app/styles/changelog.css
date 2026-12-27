@@ -1,0 +1,27 @@
+/*
+ * The text of the changelog. A version may name six hundred changes, so what each is made of has no
+ * classes of its own.
+ */
+@layer components {
+  .fold > .changes {
+    @apply pt-2 pb-2;
+  }
+
+  .changes {
+    @apply flex max-w-[40rem] flex-col gap-4 text-pretty leading-7;
+
+    & ul {
+      @apply flex list-disc flex-col gap-2 ps-5 marker:text-muted-foreground;
+    }
+    /* A change with more than one paragraph. */
+    & li > * + * {
+      @apply mt-2;
+    }
+    & strong {
+      @apply font-semibold;
+    }
+    & :is(p, li, strong) > code {
+      @apply wrap-break-word rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[0.875em];
+    }
+  }
+}

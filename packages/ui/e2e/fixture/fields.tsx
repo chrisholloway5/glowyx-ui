@@ -11,6 +11,7 @@ import {
 } from "glowyx-ui";
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
+import { formAction } from "./form-action.ts";
 
 const sizes = ["sm", "md", "lg"] as const;
 
@@ -28,10 +29,10 @@ function Saved() {
   return (
     <form
       data-testid="form"
-      action={async (data: FormData) => {
+      {...formAction((data) => {
         const save = ["guests", "name", "note", "code"].map((key) => `${key}=${data.get(key)}`);
         setSaves((all) => [...all, save.join(" ")]);
-      }}
+      })}
     >
       <NumberField aria-label="Saved guests" name="guests" defaultValue={2} />
       <Input aria-label="Saved name" name="name" defaultValue="Ada" />

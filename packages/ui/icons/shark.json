@@ -1,0 +1,15 @@
+{
+  "id": "shark",
+  "title": "Shark",
+  "category": "animals",
+  "tags": ["predator", "danger", "ocean", "fin"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M2.25 15.75c3-6 8.25-8.25 12-9V2.25c3 1.5 4.5 3.75 5.25 6.75 1.5 1.5 2.25 3.75 2.25 6.75-3 0-4.5-.75-6-1.5-3.75 3-9 3.75-13.5 1.5z",
+      "move": [0, 2.25]
+    },
+    { "role": "dot", "circle": [9.5, 14.75, 1.25] }
+  ]
+}

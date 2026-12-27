@@ -1,0 +1,14 @@
+{
+  "id": "briefcase-share",
+  "title": "Briefcase with arrow out",
+  "category": "business",
+  "tags": [
+    "share job",
+    "open job",
+    "export job",
+    "external job",
+    "share portfolio",
+    "open portfolio"
+  ],
+  "shapes": [{ "part": "briefcase-beside" }, { "part": "badge-arrow-out" }]
+}

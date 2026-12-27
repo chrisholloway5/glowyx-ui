@@ -1,0 +1,18 @@
+{
+  "id": "smartphone-right",
+  "title": "Smartphone with arrow right",
+  "category": "devices",
+  "tags": [
+    "next mobile phone",
+    "forward mobile phone",
+    "outgoing mobile phone",
+    "move mobile phone",
+    "next cell phone",
+    "forward cell phone"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-arrow-right", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}

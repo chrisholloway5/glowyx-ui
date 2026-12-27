@@ -60,6 +60,7 @@ export default {
   usage:
     'export function DocumentMenus() {\n  return (\n    <Menubar label="Document">\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenuContent>\n          <MenuItem>\n            New <MenuShortcut>Ctrl+N</MenuShortcut>\n          </MenuItem>\n          <MenuItem>Open</MenuItem>\n        </MenuContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>Edit</MenubarTrigger>\n        <MenuContent>\n          <MenuItem>Undo</MenuItem>\n        </MenuContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}',
   examples: ["menubar-basic", "menubar-checks", "menubar-narrow"],
+  picture: { press: "File" },
   notes: [
     {
       id: "not-for-websites",
@@ -139,4 +140,18 @@ export default {
   accessibility:
     "The bar has the role menubar with your label and is one Tab stop. In an upright bar, Arrow Up and Arrow Down go along it and Arrow Right opens a menu. Where people read from right to left, Left and Right swap when the app says so with DirectionProvider. Menus that move under More become submenus with the same items, and a word that has the focus then hands it to More. A menu whose items are all out of use still opens, so that people can see what there is.",
   motion: "Menus fade in over 150 ms; at once with reduced motion.",
+  variables: [
+    {
+      name: "--glowyx-menubar-height",
+      default: "2.5rem",
+      description: "The height of a button of a bar that lies.",
+      part: "menubar-trigger",
+    },
+    {
+      name: "--glowyx-menubar-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.875)",
+      description: "The corner of a `framed` bar.",
+    },
+  ],
 } as const satisfies Item;

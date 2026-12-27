@@ -1,0 +1,14 @@
+{
+  "id": "thermostat-sync",
+  "title": "Thermostat with round arrow",
+  "category": "appliances",
+  "tags": [
+    "refresh thermostat",
+    "sync thermostat",
+    "update thermostat",
+    "renew thermostat",
+    "refresh room temperature",
+    "sync room temperature"
+  ],
+  "shapes": [{ "part": "thermostat" }, { "part": "badge-sync" }]
+}

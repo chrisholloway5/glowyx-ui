@@ -1,0 +1,14 @@
+{
+  "id": "tooth-plus",
+  "title": "Tooth with plus",
+  "category": "medicine",
+  "tags": [
+    "add dentist",
+    "new dentist",
+    "create dentist",
+    "extra dentist",
+    "add teeth",
+    "new teeth"
+  ],
+  "shapes": [{ "part": "tooth" }, { "part": "badge-plus" }]
+}

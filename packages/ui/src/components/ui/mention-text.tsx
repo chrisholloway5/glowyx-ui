@@ -81,9 +81,9 @@ const variants = {
   // goes on in the next line is tinted there too.
   tint: [
     "box-decoration-clone rounded-[0.25em] font-medium [print-color-adjust:exact]",
-    "bg-[color-mix(in_oklab,--theme(--color-primary)_calc(12%+8%*var(--glow-dark,0)),transparent)]",
+    "bg-[color-mix(in_oklab,var(--glowyx-mention-text-fill,--theme(--color-primary))_calc(12%+8%*var(--glow-dark,0)),transparent)]",
     // On its own tint the primary colour is a little weak in the dark, so it goes towards the text's.
-    "text-[color-mix(in_oklab,--theme(--color-foreground)_calc(12%+18%*var(--glow-dark,0)),--theme(--color-primary))]",
+    "text-[color-mix(in_oklab,--theme(--color-foreground)_calc(12%+18%*var(--glow-dark,0)),var(--glowyx-mention-text-fill,--theme(--color-primary)))]",
   ].join(" "),
   plain: "font-semibold",
 };

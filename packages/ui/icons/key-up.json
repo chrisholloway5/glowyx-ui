@@ -1,0 +1,14 @@
+{
+  "id": "key-up",
+  "title": "Key with arrow up",
+  "category": "security",
+  "tags": [
+    "upload access key",
+    "access key up",
+    "send access key",
+    "raise access key",
+    "upload credential",
+    "credential up"
+  ],
+  "shapes": [{ "part": "key-beside" }, { "part": "badge-arrow-up" }]
+}

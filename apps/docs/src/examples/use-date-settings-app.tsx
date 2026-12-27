@@ -16,7 +16,7 @@ function Departure({ at }: { at: string }) {
   return (
     <p>
       Your train leaves on{" "}
-      <time dateTime={at} className="font-medium">
+      <time dateTime={at} className="font-medium" suppressHydrationWarning>
         {formatDate(wall.slice(0, 10), { locale, dateStyle: "long" })} at{" "}
         {formatTimeOfDay(wall, { locale, hourCycle })}
       </time>
@@ -31,13 +31,19 @@ function Month({ month }: { month: string }) {
   const long = weekdayNames(locale, "long", weekStartsOn);
   return (
     <table className="w-full table-fixed text-center tabular-nums">
-      <caption className="pb-2 text-start font-medium">
+      <caption className="pb-2 text-start font-medium" suppressHydrationWarning>
         {formatDate(month, { locale, dateStyle: "long" })}
       </caption>
       <thead>
         <tr className="text-muted-foreground text-xs">
           {short.map((name, i) => (
-            <th key={name} scope="col" abbr={long[i]} className="py-1.5 font-normal">
+            <th
+              key={name}
+              scope="col"
+              abbr={long[i]}
+              className="py-1.5 font-normal"
+              suppressHydrationWarning
+            >
               {name}
             </th>
           ))}

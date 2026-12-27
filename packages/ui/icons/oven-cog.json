@@ -1,0 +1,17 @@
+{
+  "id": "oven-cog",
+  "title": "Oven settings",
+  "category": "appliances",
+  "tags": [
+    "oven settings",
+    "configure oven",
+    "manage oven",
+    "oven options",
+    "stove settings",
+    "configure stove"
+  ],
+  "shapes": [
+    { "part": "oven-blank" },
+    { "part": "badge-gear", "inside": true, "move": [-6.75, -3] }
+  ]
+}

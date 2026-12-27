@@ -1,0 +1,14 @@
+{
+  "id": "git-branch-zap",
+  "title": "Git branch with bolt",
+  "category": "development",
+  "tags": [
+    "fast branch",
+    "instant branch",
+    "branch power",
+    "branch automation",
+    "fast version control",
+    "instant version control"
+  ],
+  "shapes": [{ "part": "git-branch" }, { "part": "badge-bolt" }]
+}

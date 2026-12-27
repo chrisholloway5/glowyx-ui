@@ -1,0 +1,14 @@
+{
+  "id": "gem-check",
+  "title": "Gem with check",
+  "category": "games",
+  "tags": [
+    "gem done",
+    "approved gem",
+    "confirmed gem",
+    "gem complete",
+    "jewel done",
+    "approved jewel"
+  ],
+  "shapes": [{ "part": "gem" }, { "part": "badge-check" }]
+}

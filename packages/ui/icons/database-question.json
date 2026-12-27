@@ -1,0 +1,14 @@
+{
+  "id": "database-question",
+  "title": "Database with question mark",
+  "category": "data",
+  "tags": [
+    "records help",
+    "unknown records",
+    "records missing",
+    "which records",
+    "storage help",
+    "unknown storage"
+  ],
+  "shapes": [{ "part": "database" }, { "part": "badge-question" }]
+}

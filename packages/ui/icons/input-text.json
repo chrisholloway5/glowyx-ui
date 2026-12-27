@@ -1,0 +1,13 @@
+{
+  "id": "input-text",
+  "title": "Text field",
+  "category": "interface",
+  "tags": ["text field", "type", "form", "cursor"],
+  "mirror": true,
+  "shapes": [
+    { "part": "field" },
+    { "role": "cut", "line": [6.75, 9.75, 6.75, 14.25] },
+    { "role": "cut", "line": [5.25, 9.75, 8.25, 9.75] },
+    { "role": "cut", "line": [5.25, 14.25, 8.25, 14.25] }
+  ]
+}

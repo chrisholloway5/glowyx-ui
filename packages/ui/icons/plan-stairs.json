@@ -1,0 +1,14 @@
+{
+  "id": "plan-stairs",
+  "title": "Stairs on a plan",
+  "category": "construction",
+  "tags": ["floor plan", "architect", "steps", "staircase"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 2.25, 19.5, 9, 0.5] },
+    { "role": "cut", "line": [6.75, 2.25, 6.75, 11.25] },
+    { "role": "cut", "line": [12, 2.25, 12, 11.25] },
+    { "role": "cut", "line": [17.25, 2.25, 17.25, 11.25] },
+    { "role": "line", "line": [2.25, 17.25, 21.75, 17.25] },
+    { "role": "line", "points": [[18.75, 14.25], [21.75, 17.25], [18.75, 20.25]] }
+  ]
+}

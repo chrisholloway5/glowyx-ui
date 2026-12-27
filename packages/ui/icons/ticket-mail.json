@@ -1,0 +1,17 @@
+{
+  "id": "ticket-mail",
+  "title": "Ticket with envelope",
+  "category": "travel",
+  "tags": [
+    "ticket by mail",
+    "email ticket",
+    "ticket newsletter",
+    "send ticket by post",
+    "admission by mail",
+    "email admission"
+  ],
+  "shapes": [
+    { "part": "ticket-stub" },
+    { "part": "badge-mail", "inside": true, "move": [-6, -6.75] }
+  ]
+}

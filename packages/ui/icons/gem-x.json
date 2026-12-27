@@ -1,0 +1,7 @@
+{
+  "id": "gem-x",
+  "title": "Gem with cross",
+  "category": "games",
+  "tags": ["delete gem", "cancel gem", "gem failed", "close gem", "delete jewel", "cancel jewel"],
+  "shapes": [{ "part": "gem" }, { "part": "badge-cross" }]
+}

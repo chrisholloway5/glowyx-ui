@@ -318,7 +318,10 @@ export const StickyBuyBar = forwardRef<HTMLElement, StickyBuyBarProps>(function 
         className={cn(
           "@container pointer-events-auto border-border bg-popover/92 text-popover-foreground backdrop-blur-md",
           inset
-            ? ["rounded-xl border", popupClasses.shadow]
+            ? [
+                "rounded-(--glowyx-sticky-buy-bar-radius,--theme(--radius-xl)) border",
+                popupClasses.shadow,
+              ]
             : [
                 isFixed && !offset && safe[side],
                 side === "bottom"
@@ -330,7 +333,7 @@ export const StickyBuyBar = forwardRef<HTMLElement, StickyBuyBarProps>(function 
         <div
           data-slot="sticky-buy-bar-row"
           className={cn(
-            "mx-auto flex min-h-16 w-full max-w-7xl items-center gap-3 py-2.5",
+            "mx-auto flex min-h-(--glowyx-sticky-buy-bar-height,--spacing(16)) w-full max-w-(--glowyx-sticky-buy-bar-width,--theme(--container-7xl)) items-center gap-3 py-2.5",
             inset ? "px-3" : "px-4",
           )}
         >
@@ -364,7 +367,7 @@ function Product({ name, image, detail, price }: StickyBuyBarProduct) {
         <span
           aria-hidden="true"
           data-slot="sticky-buy-bar-picture"
-          className="block size-10 shrink-0 overflow-hidden rounded-md *:size-full @max-[22rem]:hidden"
+          className="block size-(--glowyx-sticky-buy-bar-picture-size,--spacing(10)) shrink-0 overflow-hidden rounded-md *:size-full @max-[22rem]:hidden"
         >
           {picture}
         </span>

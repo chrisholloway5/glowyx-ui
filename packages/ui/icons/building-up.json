@@ -1,0 +1,14 @@
+{
+  "id": "building-up",
+  "title": "Building with arrow up",
+  "category": "buildings",
+  "tags": [
+    "upload company",
+    "company up",
+    "send company",
+    "raise company",
+    "upload office",
+    "office up"
+  ],
+  "shapes": [{ "part": "building" }, { "part": "badge-arrow-up" }]
+}

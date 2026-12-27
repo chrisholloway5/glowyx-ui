@@ -1,0 +1,14 @@
+{
+  "id": "postcard-pencil",
+  "title": "Postcard edit",
+  "category": "mail",
+  "tags": [
+    "edit postcard",
+    "change postcard",
+    "rename postcard",
+    "write postcard",
+    "edit greeting",
+    "change greeting"
+  ],
+  "shapes": [{ "part": "postcard-beside" }, { "part": "badge-pencil" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "parking-star",
+  "title": "Parking with star",
+  "category": "roads",
+  "tags": [
+    "favorite parking lot",
+    "featured parking lot",
+    "best parking lot",
+    "rate parking lot",
+    "favorite car park",
+    "featured car park"
+  ],
+  "shapes": [{ "part": "parking" }, { "part": "badge-star" }]
+}

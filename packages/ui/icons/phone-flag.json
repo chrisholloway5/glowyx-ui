@@ -1,0 +1,17 @@
+{
+  "id": "phone-flag",
+  "title": "Phone with flag",
+  "category": "calls",
+  "tags": [
+    "report call",
+    "mark call",
+    "flagged call",
+    "important call",
+    "report telephone",
+    "mark telephone"
+  ],
+  "shapes": [
+    { "part": "phone" },
+    { "part": "badge-flag", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

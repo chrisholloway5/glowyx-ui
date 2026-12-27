@@ -1,0 +1,10 @@
+{
+  "id": "warning-globe",
+  "title": "Travel warning",
+  "category": "status",
+  "tags": ["unsafe region", "foreign office", "trip", "advice"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "part": "badge-globe", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

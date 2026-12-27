@@ -1,0 +1,10 @@
+{
+  "id": "shelves-plus",
+  "title": "Shelves with plus",
+  "category": "logistics",
+  "tags": ["add shelf", "new shelf", "create shelf", "extra shelf", "add stock", "new stock"],
+  "shapes": [
+    { "part": "shelves-beside" },
+    { "part": "badge-plus", "clear": 0, "move": [-1.5, -13.5] }
+  ]
+}

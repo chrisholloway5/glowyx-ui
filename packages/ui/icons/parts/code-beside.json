@@ -1,0 +1,8 @@
+{
+  "title": "Angle brackets higher up, for a badge",
+  "shapes": [
+    { "role": "line", "points": [[7.5, 3.75], [2.25, 9], [7.5, 14.25]] },
+    { "role": "line", "points": [[16.5, 3.75], [21.75, 9], [16.5, 14.25]] },
+    { "role": "line", "line": [13.5, 2.25, 10.5, 15.75], "soft": true }
+  ]
+}

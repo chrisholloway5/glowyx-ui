@@ -1,0 +1,12 @@
+{
+  "id": "logic-and",
+  "title": "AND gate",
+  "category": "electronics",
+  "tags": ["logic and", "boolean", "digital circuit", "schematic"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 8.25, 6.75, 8.25] },
+    { "role": "line", "line": [2.25, 15.75, 6.75, 15.75] },
+    { "role": "body", "path": "M6.75 5.25H11.25a6.75 6.75 0 0 1 0 13.5H6.75z" },
+    { "role": "line", "line": [18, 12, 21.75, 12] }
+  ]
+}

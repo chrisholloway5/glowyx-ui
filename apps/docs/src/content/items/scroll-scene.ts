@@ -101,6 +101,7 @@ export default {
     "scroll-scene-chart",
     "scroll-scene-phone",
   ],
+  picture: { end: true },
   exampleTitles: {
     "scroll-scene-title": "A headline that makes room for a picture",
     "scroll-scene-phases": "Three steps in turn",

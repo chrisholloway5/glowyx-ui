@@ -1,0 +1,14 @@
+{
+  "id": "power-socket-x",
+  "title": "Power socket with cross",
+  "category": "energy",
+  "tags": [
+    "delete outlet",
+    "cancel outlet",
+    "outlet failed",
+    "close outlet",
+    "delete wall socket",
+    "cancel wall socket"
+  ],
+  "shapes": [{ "part": "power-socket" }, { "part": "badge-cross" }]
+}

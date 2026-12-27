@@ -1,0 +1,8 @@
+{
+  "id": "umbrella",
+  "title": "Umbrella",
+  "category": "weather",
+  "names": ["insurance", "rain cover"],
+  "shapes": [{ "part": "umbrella-beside" }],
+  "badges": ["plus", "check", "x", "alert", "shield", "star", "user", "heart", "home"]
+}

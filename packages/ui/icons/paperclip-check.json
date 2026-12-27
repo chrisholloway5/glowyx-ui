@@ -1,0 +1,14 @@
+{
+  "id": "paperclip-check",
+  "title": "Paperclip with check",
+  "category": "files",
+  "tags": [
+    "attachment done",
+    "approved attachment",
+    "confirmed attachment",
+    "attachment complete",
+    "attached file done",
+    "approved attached file"
+  ],
+  "shapes": [{ "part": "paperclip" }, { "part": "badge-check" }]
+}

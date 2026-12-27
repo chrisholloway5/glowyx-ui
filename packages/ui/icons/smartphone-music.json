@@ -1,0 +1,17 @@
+{
+  "id": "smartphone-music",
+  "title": "Smartphone with note",
+  "category": "devices",
+  "tags": [
+    "mobile phone music",
+    "mobile phone song",
+    "mobile phone sound",
+    "mobile phone audio",
+    "cell phone music",
+    "cell phone song"
+  ],
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-music", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}

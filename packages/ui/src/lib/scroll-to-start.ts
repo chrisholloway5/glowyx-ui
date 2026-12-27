@@ -1,3 +1,5 @@
+import { haltScroll } from "./halt-scroll.js";
+
 /** The farthest that people see go by, in screens. */
 const SCREENS = 2;
 
@@ -10,7 +12,7 @@ function letStop(scroller: Element) {
   const stop = (event: Event) => {
     // On its way up a wheel may still be rolling from before the press.
     if (event instanceof WheelEvent && event.deltaY <= 0) return;
-    scroller.scrollTo({ top: scroller.scrollTop, behavior: "instant" });
+    haltScroll(scroller);
     ride.abort();
   };
   const options = { passive: true, signal: ride.signal };

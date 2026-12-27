@@ -1,0 +1,14 @@
+{
+  "id": "filter-eye",
+  "title": "Filter with eye",
+  "category": "interface",
+  "tags": [
+    "view funnel",
+    "preview funnel",
+    "watch funnel",
+    "visible funnel",
+    "view filters",
+    "preview filters"
+  ],
+  "shapes": [{ "part": "filter" }, { "part": "badge-eye" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "trash-question",
+  "title": "Trash with question mark",
+  "category": "interface",
+  "tags": [
+    "trash help",
+    "unknown trash",
+    "trash missing",
+    "which trash",
+    "bin help",
+    "unknown bin"
+  ],
+  "shapes": [{ "part": "bin" }, { "part": "badge-question", "inside": true, "move": [-6.75, -4.5] }]
+}

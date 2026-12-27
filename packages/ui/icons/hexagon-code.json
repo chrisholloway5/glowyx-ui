@@ -1,0 +1,17 @@
+{
+  "id": "hexagon-code",
+  "title": "Hexagon with angle brackets",
+  "category": "shapes",
+  "tags": [
+    "hexagon code",
+    "hexagon source",
+    "embed hexagon",
+    "developer hexagon",
+    "block code",
+    "block source"
+  ],
+  "shapes": [
+    { "part": "hexagon" },
+    { "part": "badge-code", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

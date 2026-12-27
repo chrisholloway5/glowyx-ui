@@ -2,7 +2,7 @@
   "id": "minus",
   "title": "Minus",
   "category": "interface",
-  "tags": ["remove", "subtract", "decrease", "less", "collapse"],
+  "tags": ["remove", "subtract", "minus sign", "decrease", "less", "collapse", "dash", "hyphen"],
   "shapes": [{ "role": "line", "line": [3.75, 12, 20.25, 12] }],
   "allow": { "weight": "one stroke, as long as the plus" }
 }

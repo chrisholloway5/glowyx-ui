@@ -1,0 +1,14 @@
+{
+  "title": "Basket with lines",
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[2.25, 8.25, 0.5], [10.5, 8.25, 0.5], [9.5, 13.5, 1.25], [3.25, 13.5, 1.25]],
+      "close": true
+    },
+    { "role": "line", "arc": [6.5, 8.25, 3.5, 180, 360] },
+    { "role": "line", "line": [14.25, 5.25, 21.75, 5.25], "soft": true },
+    { "role": "line", "line": [14.25, 11.25, 21.75, 11.25], "soft": true },
+    { "role": "line", "line": [2.25, 18.75, 21.75, 18.75], "soft": true }
+  ]
+}

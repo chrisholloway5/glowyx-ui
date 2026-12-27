@@ -170,11 +170,11 @@ function Branch() {
         setOpen(name);
         cursor.current?.goTo("Oven");
       }}
-      step={(_, key) => {
+      step={(from, key) => {
         if (key !== "Backspace") return null;
         setOpen("House");
         cursor.current?.goTo(open);
-        return null;
+        return from;
       }}
     />
   );
@@ -388,6 +388,33 @@ describe("useChartCursor", () => {
       press("Escape");
       expect(press("Backspace")).toBe(true);
       expect(tooltip()).toBeNull();
+    });
+  });
+
+  describe("with a Backspace that the chart has a use for", () => {
+    // There are browsers that go back a page with it.
+    it("keeps it from the browser when the answer is the same mark, and shows nothing for it", () => {
+      const onCursor = vi.fn();
+      render(<Plot step={(from) => from} onCursor={onCursor} />);
+      act(() => slider().focus());
+      press("Escape");
+      expect(press("Backspace")).toBe(false);
+      expect(tooltip()).toBeNull();
+      // Another key brings the tooltip back where it is.
+      expect(press("ArrowUp")).toBe(false);
+      expect(tooltip()).not.toBeNull();
+    });
+
+    it("goes to the mark that `goTo` has asked for before it", () => {
+      render(<Branch />);
+      act(() => slider().focus());
+      press("Enter");
+      expect(tooltip()).toHaveTextContent("Oven");
+      expect(press("Backspace")).toBe(false);
+      expect(tooltip()).toHaveTextContent("Kitchen");
+      // At the top it stays.
+      expect(press("Backspace")).toBe(false);
+      expect(tooltip()).toHaveTextContent("Kitchen");
     });
   });
 

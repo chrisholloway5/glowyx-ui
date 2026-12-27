@@ -111,4 +111,12 @@ export default {
     "The whole text is in the page once, wherever the dots are: a screen reader reads all of it, the browser's search finds it, and selecting and copying give it exactly. On a touch screen, a finger that rests on it for half a second opens the tooltip. A text that fits has no tooltip and no tab stop.",
   motion:
     "Only the tooltip fades. The shortening is CSS alone: it is right before any script runs, and in every frame while a panel is dragged.",
+  variables: [
+    {
+      name: "--glowyx-truncate-width",
+      default: "24rem",
+      description: "The most width of the popup with the whole text.",
+      part: "tooltip-content",
+    },
+  ],
 } as const satisfies Item;

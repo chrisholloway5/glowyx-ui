@@ -1,0 +1,14 @@
+{
+  "id": "battery-sync",
+  "title": "Battery with round arrow",
+  "category": "hardware",
+  "tags": [
+    "refresh battery",
+    "sync battery",
+    "update battery",
+    "renew battery",
+    "refresh charge",
+    "sync charge"
+  ],
+  "shapes": [{ "part": "battery" }, { "part": "badge-sync" }]
+}

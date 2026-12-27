@@ -1,0 +1,15 @@
+{
+  "id": "cart-search",
+  "title": "Cart search",
+  "category": "commerce",
+  "tags": [
+    "find basket",
+    "look for basket",
+    "browse basket",
+    "basket lookup",
+    "find shopping",
+    "look for shopping"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "cart" }, { "part": "badge-search" }]
+}

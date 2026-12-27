@@ -1,0 +1,14 @@
+{
+  "id": "router-question",
+  "title": "Router with question mark",
+  "category": "connectivity",
+  "tags": [
+    "router help",
+    "unknown router",
+    "router missing",
+    "which router",
+    "hotspot help",
+    "unknown hotspot"
+  ],
+  "shapes": [{ "part": "router" }, { "part": "badge-question" }]
+}

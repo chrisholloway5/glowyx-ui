@@ -1,0 +1,14 @@
+{
+  "id": "birthday-cake-x",
+  "title": "Birthday cake with cross",
+  "category": "events",
+  "tags": [
+    "delete birthday",
+    "cancel birthday",
+    "birthday failed",
+    "close birthday",
+    "delete celebration",
+    "cancel celebration"
+  ],
+  "shapes": [{ "part": "birthday-cake" }, { "part": "badge-cross" }]
+}

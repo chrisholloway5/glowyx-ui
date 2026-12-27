@@ -29,8 +29,9 @@ import {
   SelectValue,
   Switch,
 } from "glowyx-ui";
-import { type ReactNode, useActionState, useState } from "react";
+import { type ReactNode, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { formAction, useActionState } from "./form-action.ts";
 
 type Mode = FieldProps["validationMode"];
 
@@ -157,7 +158,12 @@ function Action() {
     { name: "", email: "", errors: {} },
   );
   return (
-    <Form data-testid="action" data-saved={saved.email} action={action} errors={saved.errors}>
+    <Form
+      data-testid="action"
+      data-saved={saved.email}
+      {...formAction(action)}
+      errors={saved.errors}
+    >
       <Field name="name">
         <FieldLabel>Name</FieldLabel>
         <Input defaultValue={saved.name} />

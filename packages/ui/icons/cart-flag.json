@@ -1,0 +1,15 @@
+{
+  "id": "cart-flag",
+  "title": "Cart with flag",
+  "category": "commerce",
+  "tags": [
+    "report basket",
+    "mark basket",
+    "flagged basket",
+    "important basket",
+    "report shopping",
+    "mark shopping"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "cart" }, { "part": "badge-flag" }]
+}

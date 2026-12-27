@@ -1,0 +1,14 @@
+{
+  "id": "terminal-lock",
+  "title": "Terminal with lock",
+  "category": "development",
+  "tags": [
+    "private command line",
+    "locked command line",
+    "protected command line",
+    "secure command line",
+    "private console",
+    "locked console"
+  ],
+  "shapes": [{ "part": "terminal-beside" }, { "part": "badge-lock" }]
+}

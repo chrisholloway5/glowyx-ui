@@ -16,13 +16,13 @@ import { gzipSync } from "node:zlib";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { sourceLine } from "../../apps/docs/src/content/source-line.ts";
+import { writeSources } from "../../packages/ui/bin/sources.js";
 import { LineChart } from "../../packages/ui/src/components/charts/line-chart.js";
 import { Aurora } from "../../packages/ui/src/components/effects/aurora.js";
 import { Button } from "../../packages/ui/src/components/ui/button.js";
 import { filesOf } from "../items/files.ts";
 
-/** The light way into the package's CSS: theme-only.css, and one line for each piece an app uses. */
+/** The light way into the package's CSS: theme-only.css, and a line for each file that an app uses. */
 
 const repo = join(import.meta.dirname, "..", "..");
 const src = join(repo, "packages", "ui", "src");
@@ -56,6 +56,13 @@ const homes = {
   kept: "vendor/glowyx-ui",
 };
 
+/** The page of an app that uses the three pieces. */
+const page = `
+import { Aurora, Button, type ButtonProps } from "glowyx-ui";
+import { LineChart } from "glowyx-ui/line-chart";
+<main className="p-8 bg-primary" />
+`;
+
 /** An app with glowyx-ui in it. */
 function install(how: keyof typeof homes): string {
   const app = mkdtempSync(join(folder, `${how}-`));
@@ -68,6 +75,7 @@ function install(how: keyof typeof homes): string {
       filter: (path) => !/\.test\.tsx?$/.test(path),
     });
   }
+  cpSync(join(src, "index.ts"), join(home, "dist", "index.ts"));
   for (const file of readdirSync(join(home, "dist"), { recursive: true, encoding: "utf8" })) {
     if (!/\.tsx?$/.test(file)) continue;
     renameSync(join(home, "dist", file), join(home, "dist", file.replace(/\.tsx?$/, ".js")));
@@ -75,10 +83,7 @@ function install(how: keyof typeof homes): string {
   for (const name of ["tokens.css", "theme-only.css", "theme.css"]) {
     cpSync(join(src, "styles", name), join(home, "dist", name));
   }
-  writeFileSync(
-    join(home, "package.json"),
-    JSON.stringify({ name: "glowyx-ui", exports: { "./*.css": "./dist/*.css" } }),
-  );
+  cpSync(join(src, "..", "package.json"), join(home, "package.json"));
   if (how !== "copied") {
     mkdirSync(join(app, "node_modules"), { recursive: true });
     symlinkSync(home, installed, "junction");
@@ -86,7 +91,7 @@ function install(how: keyof typeof homes): string {
   mkdirSync(join(app, ".git"));
   writeFileSync(join(app, ".gitignore"), "node_modules\n");
   mkdirSync(join(app, "src"));
-  writeFileSync(join(app, "src", "app.tsx"), '<main className="p-8 bg-primary" />');
+  writeFileSync(join(app, "src", "app.tsx"), page);
   return app;
 }
 
@@ -119,7 +124,9 @@ const themeAndClasses = '@import "glowyx-ui/theme.css";';
 const themeOnly = '@import "glowyx-ui/theme-only.css";';
 /** Needed where the package is linked, as pnpm and workspaces do, and no harm where it isn't. */
 const rest = '@source not "../node_modules/glowyx-ui";';
-const lines = () => pieces.map((id) => sourceLine(filesOf(id)));
+const linesOf = (id: string) =>
+  filesOf(id).map((file) => `@source "../node_modules/glowyx-ui/dist/${file}.js";`);
+const lines = () => pieces.flatMap(linesOf);
 
 beforeAll(() => {
   folder = mkdtempSync(join(tmpdir(), "glowyx-light-"));
@@ -160,7 +167,7 @@ describe("an app that uses three pieces", { timeout: 180_000 }, () => {
   // In these numbers: Getting started, "With Tailwind, only what you use".
   it("has under 10 kB with Button alone, and more than 150 kB with every piece's classes", () => {
     const kilobytes = (css: string) => gzipSync(css).length / 1000;
-    const button = compiled(copied, themeOnly, rest, sourceLine(filesOf("button")));
+    const button = compiled(copied, themeOnly, rest, ...linesOf("button"));
     expect(kilobytes(button)).toBeLessThan(10);
     expect(kilobytes(compiled(copied, themeAndClasses))).toBeGreaterThan(150);
   });
@@ -172,6 +179,29 @@ describe("an app that uses three pieces", { timeout: 180_000 }, () => {
     // Without it, it gets more than it needs, and nothing is missing.
     const more = utilities(compiled(linked, themeOnly, ...lines()));
     expect([...light].filter((name) => !more.has(name))).toEqual([]);
+  });
+});
+
+describe("an app that lets the command name its files", { timeout: 180_000 }, () => {
+  const written = '@import "./glowyx-ui.css";';
+  const all = { out: "src/glowyx-ui.css", all: true };
+
+  it("gets what it would with a line for each piece, linked or not", () => {
+    for (const app of [copied, install("linked")]) {
+      expect(writeSources({ app, out: "src/glowyx-ui.css" })).toMatch(
+        /^glowyx-ui sources: \d+ files,/,
+      );
+      expect(utilities(compiled(app, themeOnly, written))).toEqual(light);
+    }
+  });
+
+  it("gets every piece's while somebody works on it", () => {
+    expect(writeSources({ app: copied, ...all })).toBe(
+      "glowyx-ui sources: every component, in src/glowyx-ui.css",
+    );
+    expect(utilities(compiled(copied, themeOnly, written))).toEqual(
+      utilities(compiled(copied, themeAndClasses)),
+    );
   });
 });
 

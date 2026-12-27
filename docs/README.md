@@ -6,9 +6,11 @@ How to use Glowyx UI is at [glowyx-ui.com](https://glowyx-ui.com/), and how it i
 
 | Document | What it is for |
 |---|---|
-| [Adding a piece](adding-a-piece.md) | A new component, chart, effect, animated icon, hook, template, theme or font, from its first file to its checks |
+| [Adding a piece](adding-a-piece.md) | A new component, chart, effect, animated icon, hook, section, theme or font, from its first file to its checks |
+| [Adding a whole template](adding-a-template.md) | A finished site to start from: its files, its look and its checks |
 | [Drawing icons](icons.md) | The grid and the rules of the icon set, and how to add a drawing |
 | [Releasing](releasing.md) | How a version gets from `main` to npm |
+| [The Figma kit](figma-kit.md) | How the kit gets from the code into a Figma file and to Figma's Community |
 | [The pieces to come](roadmap/0.3.0.md) | A page for each version of the [Roadmap](../ROADMAP.md), with every planned piece by name. `npm run sync` writes them |
 | [Getting Glowyx UI seen](visibility-plan.md) | Where the library is listed, and where it could be |
 

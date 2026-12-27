@@ -1,0 +1,14 @@
+{
+  "id": "webcam-check",
+  "title": "Webcam with check",
+  "category": "video",
+  "tags": [
+    "webcam done",
+    "approved webcam",
+    "confirmed webcam",
+    "webcam complete",
+    "video call done",
+    "approved video call"
+  ],
+  "shapes": [{ "part": "webcam" }, { "part": "badge-check" }]
+}

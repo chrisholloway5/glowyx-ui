@@ -213,7 +213,7 @@ const Strip = forwardRef<HTMLElement, MarqueeProps>(function Strip(
   {
     orientation = "horizontal",
     speed,
-    gap = 48,
+    gap,
     fade = 64,
     reverse = false,
     paused = false,
@@ -510,7 +510,8 @@ const Strip = forwardRef<HTMLElement, MarqueeProps>(function Strip(
       className,
     ),
     style: {
-      "--glowyx-marquee-gap": `${within(gap, 0, 1000, 48)}px`,
+      "--glowyx-marquee-space":
+        gap === undefined ? "var(--glowyx-marquee-gap,48px)" : `${within(gap, 0, 1000, 48)}px`,
       "--glowyx-marquee-fade": `${within(fade, 0, 1000, 64)}px`,
       "--glowyx-marquee-direction": reverse ? "reverse" : "normal",
       "--glowyx-marquee-axis": vertical ? "to bottom" : "to right",
@@ -542,10 +543,10 @@ const Strip = forwardRef<HTMLElement, MarqueeProps>(function Strip(
                 ref={i ? undefined : first}
                 data-marquee-group=""
                 className={cn(
-                  "glowyx box-border flex shrink-0 gap-(--glowyx-marquee-gap)",
+                  "glowyx box-border flex shrink-0 gap-(--glowyx-marquee-space)",
                   vertical
-                    ? "flex-col py-[calc(var(--glowyx-marquee-gap)/2)] motion-reduce:grid motion-reduce:grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] motion-reduce:items-start"
-                    : "items-center px-[calc(var(--glowyx-marquee-gap)/2)] motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-y-[calc(var(--glowyx-marquee-gap)/2)]",
+                    ? "flex-col py-[calc(var(--glowyx-marquee-space)/2)] motion-reduce:grid motion-reduce:grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] motion-reduce:items-start"
+                    : "items-center px-[calc(var(--glowyx-marquee-space)/2)] motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-y-[calc(var(--glowyx-marquee-space)/2)]",
                   i > 0 && "select-none motion-reduce:hidden",
                 )}
                 {...(i > 0 && copy)}

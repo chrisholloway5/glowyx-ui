@@ -11,7 +11,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { BlockItem, FontItem, Item } from "../../apps/docs/src/content/item.ts";
 import { kinds } from "../../apps/docs/src/content/kinds.ts";
 import { loadItems, repo } from "../items/load.ts";
@@ -113,6 +113,38 @@ describe("generatedFiles", () => {
     );
   });
 
+  it("draws a section on its stage, where it has one", () => {
+    const files = generatedFiles([{ ...block, stage: true }]);
+    const alone = files.get("app/blocks/(pieces)/pricing-3/page.tsx");
+    expect(alone).toContain('import Stage from "@/stages/pricing-3.tsx";');
+    expect(alone).toContain("<Stage />");
+    expect(alone).not.toContain("@/blocks/");
+  });
+
+  it("gives a whole template its page and leads its live address above to the list", () => {
+    const [template] = all.filter((item) => item.kind === "template");
+    if (!template) throw new Error("no template is there");
+    const files = generatedFiles([template]);
+    expect(files.get(page(`templates/${template.id}`))).toContain("<TemplatePage item={item} />");
+    expect(files.get(page("templates"))).toContain("<TemplatesPage />");
+    expect(files.get("app/templates/(pieces)/page.tsx")).toContain(
+      '<Moved to="/docs/templates/" />',
+    );
+    expect(files.get("generated/nav.ts")).toContain('["templates/","Templates",1]');
+    expect(generatedFiles([block]).has(page("templates"))).toBe(false);
+  });
+
+  it("gives each version that npm has a page of the changelog", () => {
+    vi.stubEnv("NPM_VERSION", "0.2.0");
+    const files = generatedFiles([]);
+    const folder = "app/changelog/(pieces)/";
+    expect([...files.keys()].filter((path) => path.startsWith(folder))).toEqual(
+      ["", "0-2-0/", "0-1-0/"].map((version) => `${folder}${version}page.tsx`),
+    );
+    expect(files.get(`${folder}0-2-0/page.tsx`)).toContain('<ReleasePage version="0.2.0" />');
+    vi.unstubAllEnvs();
+  });
+
   it("gives a font a page that asks no other host for it", () => {
     const text = generatedFiles([font]).get(page("fonts/jetbrains-mono"));
     expect(text).toContain("<FontPage item={item} />");
@@ -126,7 +158,7 @@ describe("generatedFiles", () => {
     expect(files.has(page("hooks"))).toBe(false);
     expect(files.get(page("fonts"))).toContain('pageMetadata("/docs/fonts/")');
     const nav = files.get("generated/nav.ts") ?? "";
-    expect(nav).toContain('["blocks/","Templates",1]');
+    expect(nav).toContain('["blocks/","Sections",1]');
     expect(nav).toContain('["fonts/","Fonts",1]');
     // Nobody finds one of hundreds in a column.
     expect(nav).not.toContain("blocks/pricing-3/");

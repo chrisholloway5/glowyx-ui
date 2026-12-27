@@ -1,0 +1,15 @@
+{
+  "id": "wind-turbine-leaf",
+  "title": "Wind turbine with leaf",
+  "category": "energy",
+  "tags": [
+    "green wind power",
+    "eco wind power",
+    "sustainable wind power",
+    "natural wind power",
+    "green wind energy",
+    "eco wind energy"
+  ],
+  "shapes": [{ "part": "wind-turbine-beside" }, { "part": "badge-leaf" }],
+  "allow": { "gap": "the blades and the tower meet at the hub" }
+}

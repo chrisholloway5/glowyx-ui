@@ -2,12 +2,10 @@ import { cn } from "cn";
 import {
   type ComponentPropsWithoutRef,
   type CSSProperties,
-  type ForwardedRef,
   forwardRef,
   type ReactNode,
   useId,
 } from "react";
-import { type Picture, SamplePicture } from "./sample-pictures.js";
 
 /**
  * Sixteen goods drawn for this library, so that no shop template needs a product photograph from
@@ -1271,8 +1269,11 @@ export interface SampleGoodOwnProps {
    * close-up stands on the field or on nothing, and the other views bring their own. Default `plain`.
    */
   ground?: "plain" | "none" | "scene" | undefined;
-  /** Fills the box and is cut at the edges, or is shown whole on its ground. Default `cover`. */
-  fit?: "cover" | "contain" | undefined;
+  /**
+   * Fills the box and is cut at the edges, or is shown whole on its ground. `stand` is the thing alone,
+   * without a ground, as large as the box lets it be and standing at its foot. Default `cover`.
+   */
+  fit?: "cover" | "contain" | "stand" | undefined;
   /** What a screen reader says. Default: the good and the view, "Coat, from the back". `""` makes it decoration. */
   label?: string | undefined;
 }
@@ -1309,7 +1310,7 @@ function goodCalled(name: string): Good {
 export const SampleGood = forwardRef<SVGSVGElement, SampleGoodProps>(function SampleGood(
   {
     good: name,
-    view = "front",
+    view: asked = "front",
     color: chosen = "var(--chart-1)",
     ground: standsOn = "plain",
     fit = "cover",
@@ -1321,6 +1322,7 @@ export const SampleGood = forwardRef<SVGSVGElement, SampleGoodProps>(function Sa
   ref,
 ) {
   const good = goodCalled(name);
+  const view = fit === "stand" && asked !== "back" ? "front" : asked;
   const says = label ?? (seen[view] ?? seen.front)(good);
   // Fixed ids are why copied drawings lose their colours: the second takes the first one's gradients,
   // and none when that one is hidden. React's own ids hold signs that url() would need escaped.
@@ -1334,6 +1336,9 @@ export const SampleGood = forwardRef<SVGSVGElement, SampleGoodProps>(function Sa
   const [cropX, cropY, cropWidth] = good.crop;
   const [grain, material] = materials[good.material];
   const place = good.use[0];
+  // Alone it is seen from the front or the back: a room, a hand and a piece of it can't stand on a board.
+  const stands = fit === "stand";
+  const [left, top, right, foot] = good.box;
 
   return (
     // biome-ignore lint/a11y/noSvgWithoutTitle: named or hidden in the spread below; a title would show as a tooltip
@@ -1344,7 +1349,11 @@ export const SampleGood = forwardRef<SVGSVGElement, SampleGoodProps>(function Sa
       data-view={view}
       {...(says ? { role: "img", "aria-label": says } : { "aria-hidden": true })}
       {...props}
-      className={cn("block aspect-4/5 h-full w-full forced-color-adjust-none", className)}
+      className={cn(
+        "block aspect-4/5 h-full w-full forced-color-adjust-none",
+        stands && "overflow-visible",
+        className,
+      )}
       style={{ "--glowyx-good-color": chosen, ...style } as CSSProperties}
     >
       {/* Mirrored in here and not on the root, whose own corners, borders and transforms are the caller's. */}
@@ -1356,7 +1365,7 @@ export const SampleGood = forwardRef<SVGSVGElement, SampleGoodProps>(function Sa
             be lost on a page that is black, so there it always has its ground. */}
         <rect
           data-slot="sample-good-ground"
-          className={standsOn === "none" ? "hidden forced-colors:block" : undefined}
+          className={standsOn === "none" || stands ? "hidden forced-colors:block" : undefined}
           width="100%"
           height="100%"
           fill={ground}
@@ -1365,8 +1374,13 @@ export const SampleGood = forwardRef<SVGSVGElement, SampleGoodProps>(function Sa
           aria-hidden="true"
           width="100%"
           height="100%"
-          viewBox="0 0 800 1000"
-          preserveAspectRatio={fit === "contain" ? "xMidYMid meet" : "xMidYMid slice"}
+          viewBox={stands ? `${left} ${top} ${right - left} ${foot - top}` : "0 0 800 1000"}
+          preserveAspectRatio={
+            stands ? "xMidYMax meet" : fit === "contain" ? "xMidYMid meet" : "xMidYMid slice"
+          }
+          // Its shadow lies a little below its foot.
+          data-slot={stands ? "sample-good-alone" : undefined}
+          className={stands ? "overflow-visible" : undefined}
         >
           <defs>
             <linearGradient id={`${id}-body`} x1="0" y1="0" x2="1" y2="0.3">
@@ -1417,12 +1431,12 @@ export const SampleGood = forwardRef<SVGSVGElement, SampleGoodProps>(function Sa
             </svg>
           ) : (
             <>
-              {standsOn !== "none" && (
+              {standsOn !== "none" && !stands && (
                 <g style={softer}>
                   <circle fill={fills.halo} cx="250" cy="280" r="560" />
                 </g>
               )}
-              {standsOn === "scene" && stand(fills, good, place === "wall")}
+              {standsOn === "scene" && !stands && stand(fills, good, place === "wall")}
               {good.draw(fills, view === "back" ? "back" : "front")}
             </>
           )}
@@ -1446,7 +1460,8 @@ export const SampleGood = forwardRef<SVGSVGElement, SampleGoodProps>(function Sa
             {linesOf(says).map((text, i, lines) => (
               // biome-ignore lint/suspicious/noArrayIndexKey: two lines can be the same, and none has a state
               <tspan key={i} x="50%" dy={i ? "1.4em" : `${0.35 - (lines.length - 1) * 0.7}em`}>
-                {text}
+                {/* The space keeps the words of two lines apart where they are read as text. */}
+                {i < lines.length - 1 ? `${text} ` : text}
               </tspan>
             ))}
           </text>
@@ -1467,86 +1482,3 @@ function linesOf(text: string): string[] {
   }
   return lines;
 }
-
-export interface ShopPictureOwnProps {
-  /**
-   * A photograph, a scene of Sample Pictures or a view of a Sample Good. `picture.src`, `picture.scene`
-   * and `picture.good` tell them apart.
-   */
-  picture: (Picture & { good?: undefined }) | GoodPicture;
-  /**
-   * Fills the box and is cut at the edges, or is shown whole. A scene has no edge to lose and fills its
-   * box in both. Default `cover`.
-   */
-  fit?: "cover" | "contain" | undefined;
-  /** Default: the picture's own. `""` hides it, where the text beside it says the same. */
-  alt?: string | undefined;
-}
-
-export type ShopPictureProps = Omit<
-  ComponentPropsWithoutRef<"img">,
-  "src" | "width" | "height" | "children" | "color" | "alt"
-> &
-  ShopPictureOwnProps;
-
-/** What only a photograph has. */
-const ofImages = [
-  "crossOrigin",
-  "decoding",
-  "fetchPriority",
-  "loading",
-  "referrerPolicy",
-  "sizes",
-  "srcSet",
-  "useMap",
-];
-
-/**
- * Draws whichever picture the data has, in the same box: 4 by 5 where nothing gives it a height, and
- * all of a box that has one, so in a card with text it wants a box of its own. When your photographs
- * replace the drawings, only the data changes. `loading`, `sizes` and the like go to a photograph and
- * are left out of a drawing.
- */
-export const ShopPicture = forwardRef<HTMLImageElement | SVGSVGElement, ShopPictureProps>(
-  function ShopPicture({ picture, fit = "cover", alt = picture.alt, className, ...props }, ref) {
-    if (picture.src !== undefined) {
-      return (
-        <img
-          ref={ref as ForwardedRef<HTMLImageElement>}
-          data-slot="shop-picture"
-          {...props}
-          src={picture.src}
-          alt={alt}
-          width={picture.width}
-          height={picture.height}
-          className={cn(
-            "block aspect-4/5 h-full w-full",
-            fit === "contain" ? "object-contain" : "object-cover",
-            className,
-          )}
-        />
-      );
-    }
-    const shared: Record<string, unknown> = { ...props };
-    for (const name of ofImages) delete shared[name];
-    const drawn = {
-      ref: ref as ForwardedRef<SVGSVGElement>,
-      "data-slot": "shop-picture",
-      // The handlers and attributes that are left are those of any element.
-      ...(shared as Omit<ComponentPropsWithoutRef<"svg">, "color">),
-      label: alt,
-      className: cn("aspect-4/5", className),
-    };
-    return picture.scene !== undefined ? (
-      <SamplePicture {...drawn} scene={picture.scene} />
-    ) : (
-      <SampleGood
-        {...drawn}
-        good={picture.good}
-        view={picture.view}
-        color={picture.color}
-        fit={fit}
-      />
-    );
-  },
-);

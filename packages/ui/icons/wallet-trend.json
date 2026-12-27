@@ -1,0 +1,14 @@
+{
+  "id": "wallet-trend",
+  "title": "Wallet with line going up",
+  "category": "payments",
+  "tags": [
+    "purse growth",
+    "rising purse",
+    "purse trend",
+    "purse performance",
+    "balance growth",
+    "rising balance"
+  ],
+  "shapes": [{ "part": "wallet-beside" }, { "part": "badge-trend" }]
+}

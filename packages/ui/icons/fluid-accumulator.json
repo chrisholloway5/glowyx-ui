@@ -1,0 +1,11 @@
+{
+  "id": "fluid-accumulator",
+  "title": "Accumulator",
+  "category": "manufacturing",
+  "tags": ["store pressure", "hydraulics", "pneumatics", "circuit symbol", "fluid power"],
+  "shapes": [
+    { "role": "body", "rect": [6.75, 2.25, 10.5, 19.5, 5.25] },
+    { "role": "cut", "line": [6.75, 12.75, 17.25, 12.75] },
+    { "role": "dot", "points": [[9, 6], [15, 6], [12, 9.75]], "close": true }
+  ]
+}

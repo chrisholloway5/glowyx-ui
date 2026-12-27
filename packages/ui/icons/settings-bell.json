@@ -1,0 +1,14 @@
+{
+  "id": "settings-bell",
+  "title": "Settings with bell",
+  "category": "interface",
+  "tags": [
+    "preferences reminder",
+    "preferences notification",
+    "preferences alarm",
+    "notify about preferences",
+    "options reminder",
+    "options notification"
+  ],
+  "shapes": [{ "part": "settings" }, { "part": "badge-bell" }]
+}

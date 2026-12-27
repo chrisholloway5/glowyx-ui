@@ -1,0 +1,14 @@
+{
+  "id": "fuel-clock",
+  "title": "Fuel pump with clock",
+  "category": "roads",
+  "tags": [
+    "petrol history",
+    "recent petrol",
+    "scheduled petrol",
+    "petrol time",
+    "gas station history",
+    "recent gas station"
+  ],
+  "shapes": [{ "part": "fuel" }, { "part": "badge-clock" }]
+}

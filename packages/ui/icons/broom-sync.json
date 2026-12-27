@@ -1,0 +1,14 @@
+{
+  "id": "broom-sync",
+  "title": "Broom with round arrow",
+  "category": "cleaning",
+  "tags": [
+    "refresh sweep",
+    "sync sweep",
+    "update sweep",
+    "renew sweep",
+    "refresh clean up",
+    "sync clean up"
+  ],
+  "shapes": [{ "part": "broom" }, { "part": "badge-sync" }]
+}

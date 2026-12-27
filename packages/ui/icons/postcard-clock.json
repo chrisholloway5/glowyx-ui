@@ -1,0 +1,14 @@
+{
+  "id": "postcard-clock",
+  "title": "Postcard with clock",
+  "category": "mail",
+  "tags": [
+    "postcard history",
+    "recent postcard",
+    "scheduled postcard",
+    "postcard time",
+    "greeting history",
+    "recent greeting"
+  ],
+  "shapes": [{ "part": "postcard-beside" }, { "part": "badge-clock" }]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "atm-up",
+  "title": "Cash machine with arrow up",
+  "category": "payments",
+  "tags": [
+    "upload cash machine",
+    "cash machine up",
+    "send cash machine",
+    "raise cash machine",
+    "upload withdrawal",
+    "withdrawal up"
+  ],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 2.25, 19.5, 10.5, 2.25] },
+    {
+      "role": "body",
+      "points": [[8.25, 6.75, 0], [15.75, 6.75, 0], [15.75, 21.75, 1.5], [8.25, 21.75, 1.5]],
+      "close": true,
+      "clear": { "rect": [6, 6.75, 12, 18, 0] }
+    },
+    { "role": "dot", "circle": [12, 14.25, 1.5] },
+    { "role": "cut", "line": [6, 6.75, 18, 6.75] },
+    { "part": "badge-arrow-up" }
+  ]
+}

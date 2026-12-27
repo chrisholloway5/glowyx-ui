@@ -133,7 +133,7 @@ export const CouponFieldChip = forwardRef<HTMLDivElement, CouponFieldChipProps>(
             <span
               data-slot="coupon-field-chip-pill"
               className={cn(
-                "inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-2xl border border-input border-dashed ps-2.5 text-[0.8125rem] leading-5",
+                "inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-(--glowyx-coupon-field-radius,--theme(--radius-2xl)) border border-input border-dashed ps-2.5 text-[0.8125rem] leading-5",
                 size === "sm" ? "min-h-7 py-px" : "min-h-8 py-[3px]",
                 removable ? "pe-1" : "pe-3",
                 isRefused && "border-destructive",
@@ -170,6 +170,7 @@ export const CouponFieldChip = forwardRef<HTMLDivElement, CouponFieldChipProps>(
                   <bdi
                     data-slot="coupon-field-chip-saving"
                     className="whitespace-nowrap text-success tabular-nums"
+                    suppressHydrationWarning
                   >
                     {/* A shop may hand it over as what is taken off, with a minus already. */}
                     {format(less.startsWith("-") ? less : `-${less}`)}
@@ -440,7 +441,7 @@ export const CouponField = forwardRef<HTMLDivElement, CouponFieldProps>(function
               className={cn(
                 "relative flex w-full flex-col gap-1.5",
                 wasOpened.current &&
-                  "motion-safe:transition-[opacity,translate] motion-safe:duration-150 motion-safe:ease-out motion-safe:starting:-translate-y-1 motion-safe:starting:opacity-0",
+                  "motion-safe:transition-[opacity,translate] motion-safe:duration-150 motion-safe:ease-out motion-safe:starting:translate-x-0 motion-safe:starting:-translate-y-1 motion-safe:starting:opacity-0",
               )}
             >
               <Label htmlFor={`${id}-input`}>{label}</Label>
@@ -473,6 +474,12 @@ export const CouponField = forwardRef<HTMLDivElement, CouponFieldProps>(function
                   }}
                   onFocus={(event) => {
                     if (isRefused) event.currentTarget.select();
+                  }}
+                  onMouseUp={(event) => {
+                    const { selectionStart, selectionEnd } = event.currentTarget;
+                    // Safari still has it selected, and would take that away after the click.
+                    if (cameByMouse.current && isRefused && selectionStart !== selectionEnd)
+                      event.preventDefault();
                   }}
                   onClick={(event) => {
                     const field = event.currentTarget;

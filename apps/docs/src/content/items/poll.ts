@@ -276,4 +276,32 @@ export default {
     'The answers are a group of radio buttons or checkboxes named by the question. The results are a list, and a screen reader hears "Thursday, 41%, 34 votes, your vote"; the bars are hidden from it. After a vote the focus goes to that list and "Voted for Thursday" is said. A poll that closes while it is open says so once. When no more answers may be chosen, the reason stands above them. Votes of others move the bars without a word.',
   motion:
     "After a vote the bars grow in half a second, and the rows keep their height. With reduced motion the bars are there at once.",
+  variables: [
+    {
+      name: "--glowyx-poll-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner of an answer.",
+      part: "poll-option",
+    },
+    {
+      name: "--glowyx-poll-height",
+      default: "2.5rem",
+      description: "The least height of an answer.",
+      part: "poll-option",
+    },
+    {
+      name: "--glowyx-poll-gap",
+      default: "0.5rem",
+      description: "The space between two answers.",
+      part: ["radio-group", "poll-results"],
+    },
+    {
+      name: "--glowyx-poll-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The tint that shows an answer's share. The one in front has more of it.",
+      part: "poll-bar",
+    },
+  ],
 } as const satisfies Item;

@@ -1,0 +1,17 @@
+{
+  "id": "sticky-note-camera",
+  "title": "Sticky note with camera",
+  "category": "work",
+  "tags": [
+    "photo of note",
+    "note picture",
+    "scan note",
+    "note snapshot",
+    "photo of memo",
+    "memo picture"
+  ],
+  "shapes": [
+    { "part": "sticky-note" },
+    { "part": "badge-camera", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

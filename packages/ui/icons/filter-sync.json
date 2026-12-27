@@ -1,0 +1,14 @@
+{
+  "id": "filter-sync",
+  "title": "Filter with round arrow",
+  "category": "interface",
+  "tags": [
+    "refresh funnel",
+    "sync funnel",
+    "update funnel",
+    "renew funnel",
+    "refresh filters",
+    "sync filters"
+  ],
+  "shapes": [{ "part": "filter" }, { "part": "badge-sync" }]
+}

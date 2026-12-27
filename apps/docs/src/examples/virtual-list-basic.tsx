@@ -33,7 +33,7 @@ export default function VirtualListBasic() {
       {(member) => (
         <div className="flex h-11 items-center gap-3 border-border border-b px-4 text-sm">
           <span className="min-w-0 flex-1 truncate">{member.name}</span>
-          <span className="text-muted-foreground tabular-nums">
+          <span className="text-muted-foreground tabular-nums" suppressHydrationWarning>
             {member.number.toLocaleString("en-US")}
           </span>
         </div>

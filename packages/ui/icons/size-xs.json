@@ -1,0 +1,10 @@
+{
+  "id": "size-xs",
+  "title": "Size XS",
+  "category": "fashion",
+  "tags": ["extra small", "xs", "clothing size", "fit"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 5.25, 19.5, 13.5, 3] },
+    { "role": "cut", "letters": ["XS", 12, 9] }
+  ]
+}

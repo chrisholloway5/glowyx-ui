@@ -14,7 +14,6 @@ import {
 } from "react";
 import { useAttach } from "../../hooks/use-attach.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
-import { useMotionScope } from "../../hooks/use-motion-scope.js";
 import { useRender } from "../../hooks/use-render.js";
 import { pausedValue, useRunning, useSpeed } from "../../hooks/use-running.js";
 import { seconds, within } from "../../lib/effect-numbers.js";
@@ -38,15 +37,15 @@ const away = (share: number) => {
   return `x:calc(${by}*-1);y:calc(${by}*-1);width:${size};height:${size};rx:calc(var(--glowyx-pulse-ring-radius) + ${by});`;
 };
 /** The finished picture where nothing moves: one ring, half way. */
-const still = `:first-of-type{animation:none;opacity:0.6;stroke-width:1.5px;${away(0.5)}}`;
+const still = `:first-of-type{animation:none;opacity:0.6;stroke-width:calc(var(--glowyx-pulse-ring-line,2px)*0.75);${away(0.5)}}`;
 
 const styles = [
   `${line}{x:0;y:0;width:100%;height:100%;rx:var(--glowyx-pulse-ring-radius);`,
-  "fill:none;stroke:var(--glowyx-pulse-ring-color);stroke-width:2px;opacity:0}",
+  "fill:none;stroke:var(--glowyx-pulse-ring-color);stroke-width:var(--glowyx-pulse-ring-line,2px);opacity:0}",
   // In dark mode the light of the first one spreads a little.
   `${line}:first-of-type{filter:drop-shadow(0 0 3px `,
   "color-mix(in oklab,var(--glowyx-pulse-ring-color) calc(var(--glow-dark,0)*80%),transparent))}",
-  `@keyframes ${NAME}{12%{opacity:0.9}100%{opacity:0;stroke-width:0.5px;${away(1)}}}`,
+  `@keyframes ${NAME}{12%{opacity:0.9}100%{opacity:0;stroke-width:calc(var(--glowyx-pulse-ring-line,2px)/4);${away(1)}}}`,
   "@media (prefers-reduced-motion: no-preference) and (forced-colors: none){",
   `${line}{animation:${NAME} var(--glowyx-pulse-ring-period) cubic-bezier(0.2,0.6,0.4,1) `,
   "var(--glowyx-pulse-ring-delay) var(--glowyx-pulse-ring-repeat) both}",
@@ -113,8 +112,7 @@ export const PulseRing = forwardRef<HTMLElement, PulseRingProps>(function PulseR
   forwardedRef,
 ) {
   const ref = useRef<HTMLElement>(null);
-  const scope = useMotionScope();
-  const { rate, stopped } = useSpeed(speed, paused || scope?.paused === true);
+  const { rate, stopped } = useSpeed(speed, paused);
   const running = useRunning(ref, stopped);
   const count = Math.round(within(rings, 1, 4, 2));
   const pulses = repeat < Number.POSITIVE_INFINITY ? Math.max(1, Math.round(repeat)) : "infinite";

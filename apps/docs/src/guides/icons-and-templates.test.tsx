@@ -44,8 +44,8 @@ describe("Using icons", () => {
   });
 });
 
-describe("Using templates", () => {
-  it("copies a template that is there, and imports it from where the CLI puts it", async () => {
+describe("Using sections", () => {
+  it("copies a section that is there, and imports it from where the CLI puts it", async () => {
     const { page, snippetWith } = await drawnGuide("using-templates");
     const codes = [...page.querySelectorAll("code")].map((code) => code.textContent);
     const [, id = ""] = /@glowyx\/([\w-]+)/.exec(codes.join("\n")) ?? [];
@@ -58,7 +58,7 @@ describe("Using templates", () => {
       ?.files.map(({ path }) => outputPathFor(path).split("/components/")[1]);
     expect(files).toEqual([`${id}/${id}.tsx`, `${id}/${id}-data.ts`]);
     expect(snippetWith("<main")).toContain(`from "@/components/${id}/${id}"`);
-    // The class for a card that takes two places is the template's own, so it knows its widths.
+    // The class for a card that takes two places is the section's own, so it knows its widths.
     const wider = codes.find((code) => code?.includes("col-span")) ?? "";
     expect(readRepo(`apps/docs/src/blocks/${id}/${id}.tsx`)).toContain(`className="${wider}"`);
   });

@@ -1,0 +1,14 @@
+{
+  "id": "receipt-user",
+  "title": "Receipt with person",
+  "category": "billing",
+  "tags": [
+    "my receipt",
+    "assigned receipt",
+    "receipt owner",
+    "personal receipt",
+    "my proof of purchase",
+    "assigned proof of purchase"
+  ],
+  "shapes": [{ "part": "receipt" }, { "part": "badge-user" }]
+}

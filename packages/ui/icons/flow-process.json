@@ -1,0 +1,11 @@
+{
+  "id": "flow-process",
+  "title": "Process step",
+  "category": "diagrams",
+  "tags": ["flowchart", "action", "activity", "box"],
+  "shapes": [
+    { "role": "line", "line": [12, 2.25, 12, 6.75] },
+    { "role": "body", "rect": [2.25, 6.75, 19.5, 10.5, 1.5] },
+    { "role": "line", "line": [12, 17.25, 12, 21.75] }
+  ]
+}

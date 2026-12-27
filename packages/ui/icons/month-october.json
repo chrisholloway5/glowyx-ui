@@ -1,0 +1,7 @@
+{
+  "id": "month-october",
+  "title": "October",
+  "category": "time",
+  "tags": ["oct", "month 10", "calendar page", "autumn"],
+  "shapes": [{ "part": "calendar-top" }, { "role": "cut", "letters": ["OCT", 12, 14.25] }]
+}

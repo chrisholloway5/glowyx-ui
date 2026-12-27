@@ -25,8 +25,13 @@ const linkClasses =
   "rounded-xs font-medium text-foreground underline decoration-foreground/40 underline-offset-4 hover:decoration-current focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring";
 
 export interface AuthPageOwnProps {
-  /** Where the panel and its words stand. Default `"center"`. */
+  /** Where the panel stands. Default `"center"`. */
   align?: "center" | "start" | undefined;
+  /**
+   * Where the title and the lines around the form stand in it. At the start they line up with the labels
+   * of the fields. Default as `align`.
+   */
+  words?: "center" | "start" | undefined;
   /** What lies behind everything, such as an effect or a picture. Decoration only: it is hidden from screen readers. */
   background?: ReactNode | undefined;
 }
@@ -39,7 +44,7 @@ export type AuthPageProps = AuthPageOwnProps & PartProps<"main">;
  * view. In a page that has its `main` already, pass `render={<div />}`.
  */
 export const AuthPage = forwardRef<HTMLElement, AuthPageProps>(function AuthPage(
-  { align = "center", background, children, ...props },
+  { align = "center", words = align, background, children, ...props },
   ref,
 ) {
   const hasBackground = background != null && background !== false;
@@ -78,7 +83,11 @@ export const AuthPage = forwardRef<HTMLElement, AuthPageProps>(function AuthPage
       ),
     },
     ref,
-    { "data-align": align, "data-background": hasBackground ? "" : undefined },
+    {
+      "data-align": align,
+      "data-words": words,
+      "data-background": hasBackground ? "" : undefined,
+    },
   );
 });
 
@@ -125,16 +134,34 @@ export const AuthPanel = forwardRef<HTMLElement, AuthPanelProps>(function AuthPa
   );
 });
 
+export type AuthErrandProps = PartProps<"div">;
+
+/**
+ * What the way is for, on the first line of an AuthPanel: the invitation somebody follows, or the page
+ * they wanted to open. It stays there on every step, so that nobody loses sight of it. An icon in it is
+ * as high as its line. Without anything in it, leave it out.
+ */
+export const AuthErrand = forwardRef<HTMLElement, AuthErrandProps>(function AuthErrand(props, ref) {
+  return usePart(
+    "div",
+    "auth-errand",
+    // The line is cut like the edge of a ticket: what stands above it comes from an earlier page.
+    "wrap-anywhere flex min-w-0 items-start gap-2 border-border border-b border-dashed pb-4 font-medium text-muted-foreground text-sm leading-5 [&>svg]:size-4 [&>svg]:h-5 [&>svg]:shrink-0",
+    props,
+    ref,
+  );
+});
+
 export type AuthHeaderProps = PartProps<"div">;
 
-/** Holds a logo, the title and a line about it. In the middle in a centred AuthPage, else at the start. */
+/** Holds a logo, the title and a line about it. They stand where the page's `words` do. */
 export const AuthHeader = forwardRef<HTMLElement, AuthHeaderProps>(function AuthHeader(props, ref) {
   return usePart(
     "div",
     "auth-header",
     cn(
       "flex min-w-0 flex-col items-start gap-1.5 text-start",
-      "group-data-[align=center]/auth-page:items-center group-data-[align=center]/auth-page:text-center",
+      "group-data-[words=center]/auth-page:items-center group-data-[words=center]/auth-page:text-center",
       // The logo, or a picture, stands off the words.
       "[&>:not([data-slot=auth-title],[data-slot=auth-description])]:mb-3",
     ),
@@ -192,6 +219,11 @@ export const AuthDivider = forwardRef<HTMLDivElement, AuthDividerProps>(function
 export interface AuthNoticeOwnProps {
   /** An error is read at once, the others when it is quiet. Default `"error"`. */
   tone?: "error" | "info" | "success" | undefined;
+  /**
+   * The word that a screen reader reads first, since it can't see the colour. Default `"Error:"` for an
+   * error and none for the others. Null reads none.
+   */
+  toneLabel?: string | null | undefined;
   /** What to say. Nothing, `null` or `""` while there is nothing: it then takes no room. */
   children?: ReactNode | undefined;
 }
@@ -203,12 +235,12 @@ export type AuthNoticeProps = AuthNoticeOwnProps & Omit<PartProps<"div">, "child
  * doesn't read a message that comes together with the element around it. It never takes the focus.
  */
 export const AuthNotice = forwardRef<HTMLElement, AuthNoticeProps>(function AuthNotice(
-  { tone = "error", children, ...props },
+  { tone = "error", toneLabel, children, ...props },
   ref,
 ) {
   const isEmpty = Children.toArray(children).every((child) => child === "");
   const callout = !isEmpty && (
-    <Callout tone={tone} size="sm">
+    <Callout tone={tone} toneLabel={toneLabel} size="sm">
       {children}
     </Callout>
   );
@@ -232,6 +264,45 @@ export const AuthNotice = forwardRef<HTMLElement, AuthNoticeProps>(function Auth
     },
     ref,
     { "data-tone": tone },
+  );
+});
+
+/** It wraps after the @ first: the rest is the part that people have to look at. */
+const wrapping = (address: string) => {
+  const end = address.lastIndexOf("@") + 1;
+  return (
+    <>
+      {address.slice(0, end)}
+      {end > 0 && <wbr />}
+      {/* A block of its own, or it would break at the hyphen of a long domain before that. */}
+      <span data-slot="auth-address-domain" className="inline-block max-w-full">
+        {address.slice(end)}
+      </span>
+    </>
+  );
+};
+
+export interface AuthAddressOwnProps {
+  /** The address, whole. It is never cut short. */
+  children: string;
+}
+
+export type AuthAddressProps = AuthAddressOwnProps & Omit<PartProps<"bdi">, "children">;
+
+/**
+ * An email address in a sentence, such as "We wrote to ada@example.com", where people have to see a slip
+ * in it. It reads from left to right in every language.
+ */
+export const AuthAddress = forwardRef<HTMLElement, AuthAddressProps>(function AuthAddress(
+  { children, ...props },
+  ref,
+) {
+  return usePart(
+    "bdi",
+    "auth-address",
+    "wrap-anywhere font-medium text-foreground",
+    { ...props, children: wrapping(children) },
+    ref,
   );
 });
 
@@ -283,7 +354,7 @@ export const AuthIdentity = forwardRef<HTMLElement, AuthIdentityProps>(function 
     "aria-describedby": id,
     className: cn(
       linkClasses,
-      "inline-flex min-h-6 cursor-(--glowyx-cursor-action,pointer) items-center",
+      "wrap-anywhere inline-flex min-h-6 min-w-0 cursor-(--glowyx-cursor-action,pointer) items-center text-start",
     ),
   };
   return usePart(
@@ -303,7 +374,7 @@ export const AuthIdentity = forwardRef<HTMLElement, AuthIdentityProps>(function 
             <span data-slot="auth-identity-text" className="flex min-w-0 flex-[1_1_9rem] flex-col">
               {/* An address is written from left to right in every language. */}
               <bdi id={id} data-slot="auth-identity-value" className="wrap-anywhere font-medium">
-                {value}
+                {wrapping(value)}
               </bdi>
               {detail != null && detail !== false && (
                 <span
@@ -364,7 +435,7 @@ export const AuthSwitch = forwardRef<HTMLElement, AuthSwitchProps>(function Auth
   return usePart(
     "p",
     "auth-switch",
-    "wrap-anywhere max-w-full text-start text-muted-foreground text-sm leading-6 group-data-[align=center]/auth-page:text-center",
+    "wrap-anywhere max-w-full text-start text-muted-foreground text-sm leading-6 group-data-[words=center]/auth-page:text-center",
     {
       ...props,
       children: (
@@ -392,7 +463,7 @@ export const AuthLegal = forwardRef<HTMLElement, AuthLegalProps>(function AuthLe
     "p",
     "auth-legal",
     cn(
-      "wrap-anywhere max-w-88 text-pretty text-start text-muted-foreground text-xs leading-5 group-data-[align=center]/auth-page:text-balance group-data-[align=center]/auth-page:text-center",
+      "wrap-anywhere w-full max-w-88 text-pretty text-start text-muted-foreground text-xs leading-5 group-data-[words=center]/auth-page:text-balance group-data-[words=center]/auth-page:text-center",
       "[:where(&)_:where(a:not([data-slot],.glowyx))]:text-inherit [:where(&)_:where(a:not([data-slot],.glowyx))]:underline [:where(&)_:where(a:not([data-slot],.glowyx))]:underline-offset-4",
     ),
     props,

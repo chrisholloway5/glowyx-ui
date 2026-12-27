@@ -1,0 +1,14 @@
+{
+  "id": "mic-clock",
+  "title": "Microphone with clock",
+  "category": "audio",
+  "tags": [
+    "microphone history",
+    "recent microphone",
+    "scheduled microphone",
+    "microphone time",
+    "recording history",
+    "recent recording"
+  ],
+  "shapes": [{ "part": "mic" }, { "part": "badge-clock" }]
+}

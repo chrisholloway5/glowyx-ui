@@ -1,0 +1,14 @@
+{
+  "id": "smoke-detector-alert",
+  "title": "Smoke detector with alert",
+  "category": "security",
+  "tags": [
+    "smoke alarm warning",
+    "smoke alarm problem",
+    "smoke alarm error",
+    "check smoke alarm",
+    "fire alarm warning",
+    "fire alarm problem"
+  ],
+  "shapes": [{ "part": "smoke-detector-beside" }, { "part": "badge-alert" }]
+}

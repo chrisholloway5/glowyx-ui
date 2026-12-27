@@ -1,0 +1,7 @@
+{
+  "id": "egg-percent",
+  "title": "Egg with percent sign",
+  "category": "food",
+  "tags": ["egg discount", "egg rate", "egg offer", "egg sale", "protein discount", "protein rate"],
+  "shapes": [{ "part": "egg" }, { "part": "badge-percent" }]
+}

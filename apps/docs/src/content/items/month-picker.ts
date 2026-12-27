@@ -313,7 +313,36 @@ export default {
   motion:
     "The popup fades and scales in over 150 ms, and the tiles change colour in the same time. With reduced motion both happen at once.",
   size: {
-    limit: 6500,
+    limit: 6600,
     why: "It is a grid with ranges, fiscal years, limits and its own keyboard, and the field, the button and the popup around it.",
   },
+  variables: [
+    {
+      name: "--glowyx-month-picker-width",
+      default: "16rem",
+      description: "How wide the months of a year are.",
+      part: "month-grid",
+    },
+    {
+      name: "--glowyx-month-picker-month-height",
+      default: "2.5rem",
+      description: "The least height of a month.",
+      part: "month-grid-item",
+    },
+    {
+      name: "--glowyx-month-picker-month-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.875)",
+      description: "The corner of a month, and of both ends of a range.",
+      part: "month-grid-item",
+    },
+    {
+      name: "--glowyx-month-picker-fill",
+      type: "color",
+      default: "var(--primary)",
+      description:
+        "The month that is chosen, and the tint of a range. The word stays `--primary-foreground`.",
+      part: ["month-grid-item", "month-grid-cell"],
+    },
+  ],
 } as const satisfies Item;

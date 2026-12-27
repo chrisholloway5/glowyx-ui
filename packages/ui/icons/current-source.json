@@ -1,0 +1,13 @@
+{
+  "id": "current-source",
+  "title": "Current source",
+  "category": "electronics",
+  "tags": ["power supply", "circuit symbol", "ampere", "arrow"],
+  "shapes": [
+    { "role": "line", "line": [12, 2.25, 12, 5.25] },
+    { "role": "body", "circle": [12, 12, 6.75] },
+    { "role": "line", "line": [12, 18.75, 12, 21.75] },
+    { "role": "cut", "line": [12, 8.5, 12, 15.75] },
+    { "role": "cut", "points": [[9.75, 10.75], [12, 8.5], [14.25, 10.75]] }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "square-undo",
+  "title": "Square with arrow back",
+  "category": "shapes",
+  "tags": ["restore box", "undo box", "return box", "revert box", "restore square", "undo square"],
+  "mirror": true,
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-undo", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

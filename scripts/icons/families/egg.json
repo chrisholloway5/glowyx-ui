@@ -1,0 +1,8 @@
+{
+  "id": "egg",
+  "title": "Egg",
+  "category": "food",
+  "names": ["egg", "protein"],
+  "shapes": [{ "part": "egg" }],
+  "badges": ["plus", "check", "x", "alert", "leaf", "star", "ban", "heart", "percent"]
+}

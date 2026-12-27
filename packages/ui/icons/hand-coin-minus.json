@@ -1,0 +1,17 @@
+{
+  "id": "hand-coin-minus",
+  "title": "Hand with coin with minus",
+  "category": "payments",
+  "tags": [
+    "remove payout",
+    "take away payout",
+    "fewer payout",
+    "less payout",
+    "remove donation",
+    "take away donation"
+  ],
+  "shapes": [
+    { "part": "hand-coin-beside" },
+    { "part": "badge-minus", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

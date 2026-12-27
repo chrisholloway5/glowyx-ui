@@ -231,10 +231,13 @@ function nextOf(items: Item[], from?: string): string | null {
 }
 
 const variantClasses = {
-  card: "rounded-xl border border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs",
+  card: "rounded-(--glowyx-setup-checklist-radius,--theme(--radius-xl)) border border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs",
   plain: "",
 };
-const paddingClasses = { sm: "p-4", md: "p-5" };
+const paddingClasses = {
+  sm: "p-(--glowyx-setup-checklist-pad,--spacing(4))",
+  md: "p-(--glowyx-setup-checklist-pad,--spacing(5))",
+};
 
 const cornerClasses = {
   "bottom-end": "end-0",
@@ -495,7 +498,13 @@ export const SetupChecklist = forwardRef<HTMLElement, SetupChecklistProps>(funct
               sideOffset={8}
               collisionPadding={8}
               aria-label={title === undefined ? say.toggle : undefined}
-              className={cn(size === "sm" ? "w-80" : "w-96", "gap-0", paddingClasses[size])}
+              className={cn(
+                size === "sm"
+                  ? "w-(--glowyx-setup-checklist-list-width,--spacing(80))"
+                  : "w-(--glowyx-setup-checklist-list-width,--spacing(96))",
+                "gap-0",
+                paddingClasses[size],
+              )}
             >
               {above}
               {steps}

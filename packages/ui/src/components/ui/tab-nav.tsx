@@ -103,7 +103,7 @@ const PlaceContext = createContext<Place>({ as: "row" });
 const rowClasses = {
   // It lies on the line under the row, and the mark of the current link covers that.
   line: "-mb-px gap-1",
-  pill: "gap-1 rounded-(--glowyx-radius-control,calc(var(--radius)*4)) bg-muted p-1 forced-colors:border forced-colors:border-[CanvasText]",
+  pill: "gap-1 rounded-(--glowyx-tab-nav-radius,var(--glowyx-radius-control,calc(var(--radius)*4))) bg-muted p-1 forced-colors:border forced-colors:border-[CanvasText]",
   ghost: "gap-1",
 };
 
@@ -385,7 +385,9 @@ const linkClasses = ({ variant, size }: Nav) =>
     "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-inset focus-visible:ring-ring",
     "data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50 forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
     "[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
-    variant === "line" ? "rounded-t-sm" : "rounded-(--glowyx-radius-control,calc(var(--radius)*4))",
+    variant === "line"
+      ? "rounded-t-sm"
+      : "rounded-(--glowyx-tab-nav-radius,var(--glowyx-radius-control,calc(var(--radius)*4)))",
     variant === "ghost" &&
       "[:where(&:not([data-disabled],[aria-current]))]:hover:bg-muted data-popup-open:bg-muted",
     sizes[size],
@@ -393,10 +395,10 @@ const linkClasses = ({ variant, size }: Nav) =>
   );
 
 const shortLine =
-  "-z-1 inset-0 rounded-[inherit] after:absolute after:inset-x-3 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-primary [[data-size=sm]_&]:after:bottom-0 forced-colors:after:bg-[Highlight]";
+  "-z-1 inset-0 rounded-[inherit] after:absolute after:inset-x-3 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-(--glowyx-tab-nav-fill,--theme(--color-primary)) [[data-size=sm]_&]:after:bottom-0 forced-colors:after:bg-[Highlight]";
 
 const markClasses = {
-  line: "inset-x-0 bottom-0 h-0.5 bg-primary shadow-[0_0_8px_color-mix(in_oklab,var(--glow-1,transparent)_calc(var(--glow-dark,0)*80%),transparent)] forced-colors:bg-[Highlight]",
+  line: "inset-x-0 bottom-0 h-0.5 bg-(--glowyx-tab-nav-fill,--theme(--color-primary)) shadow-[0_0_8px_color-mix(in_oklab,var(--glow-1,transparent)_calc(var(--glow-dark,0)*80%),transparent)] forced-colors:bg-[Highlight]",
   pill: cn(shortLine, "bg-background shadow-foreground/6 shadow-xs"),
   ghost: cn(shortLine, "bg-primary/10"),
 };
@@ -594,10 +596,10 @@ export const TabNavCount = forwardRef<HTMLElement, TabNavCountProps>(function Ta
       )}
       {...props}
     >
-      <span aria-hidden="true">
+      <span aria-hidden="true" suppressHydrationWarning>
         {value > max ? `${format.format(max)}+` : format.format(value)}
       </span>
-      <span data-slot="tab-nav-count-name" className="sr-only">
+      <span data-slot="tab-nav-count-name" className="sr-only" suppressHydrationWarning>
         , {label ?? format.format(value)}
       </span>
     </Badge>

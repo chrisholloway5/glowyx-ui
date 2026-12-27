@@ -45,8 +45,21 @@ it("every cache is found again: one key, one list of folders", () => {
     const [, paths] = /^ +path: ((?:\|\n(?: {12}.+\n)+)|.+\n)/m.exec(step) ?? [];
     if (key) kept.set(key, new Set([...(kept.get(key) ?? []), paths ?? ""]));
   }
-  expect([...kept.keys()].sort()).toEqual(["glowyx-code", "glowyx-fonts", "glowyx-pictures"]);
+  expect([...kept.keys()].sort()).toEqual([
+    "glowyx-code",
+    "glowyx-fonts",
+    "glowyx-pictures",
+    "glowyx-templates",
+  ]);
   for (const [key, paths] of kept) expect([...paths], key).toHaveLength(1);
+});
+
+// Whoever is first to keep a key keeps it for good, so it has to be the job that needs all that is in it.
+it("ci.yml lets nobody keep the fonts but the docs site, which shows them all", () => {
+  const isKeeping = (step: string) =>
+    /uses: actions\/cache(?:\/save)?@/.test(step) && step.includes("key: glowyx-fonts-");
+  const jobs = [...jobsOf("ci.yml")].filter(([, job]) => stepsOf(job).some(isKeeping));
+  expect(jobs.map(([id]) => id)).toEqual(["docs"]);
 });
 
 describe("the docs site's address", () => {
@@ -115,7 +128,7 @@ describe("ci.yml", () => {
     const [, outputs = ""] = /^ {4}outputs:\n((?: {6}.+\n)+)/m.exec(choosing) ?? [];
     const names = ["shards", "parts"].flatMap((name) => [name, `browser_${name}`, `test_${name}`]);
     expect(outputs.trim().split(/\n */).sort()).toEqual(
-      ["jobs", "only", ...names]
+      ["jobs", "only", "templates", ...names]
         .map((name) => `${name}: ${expression(`steps.check.outputs.${name}`)}`)
         .sort(),
     );
@@ -137,7 +150,10 @@ describe("ci.yml", () => {
   });
 
   it("takes the pieces to check from the first job, in every job that checks them one by one", () => {
-    const having = [...jobs].filter(([, job]) => job.includes("ONLY_PIECES: "));
+    // A whole template has a job of its own.
+    const having = [...jobs].filter(
+      ([id, job]) => id !== "templates" && job.includes("ONLY_PIECES: "),
+    );
     expect(having.map(([id]) => id).sort()).toEqual(["browser", "pieces", "react18", "test"]);
     for (const [id, job] of having) {
       expect(job, id).toContain(
@@ -158,6 +174,21 @@ describe("ci.yml", () => {
     expect(jobs.get("react18")).toContain("- run: npx vitest run --project ui\n");
     const { scripts } = JSON.parse(readFileSync(join(repo, "package.json"), "utf8"));
     expect(scripts.test).toBe("vitest run");
+  });
+
+  it("builds and checks each whole template that the first job names, in a job of its own", () => {
+    const job = jobs.get("templates") ?? "";
+    expect(job).toContain(
+      `        id: ${expression("fromJSON(needs.detect.outputs.templates)")}\n`,
+    );
+    expect(job).toContain(`      ONLY_PIECES: ${expression("matrix.id")}\n`);
+    expect(job).toContain('- run: node scripts/templates/build.ts "$ONLY_PIECES"\n');
+  });
+
+  // Next looks at the types of what it builds, unless it is told not to. Nothing else does for a template.
+  it("lets no template through that has a type error", () => {
+    const build = readFileSync(join(repo, "scripts/templates/build.ts"), "utf8");
+    expect(build).not.toContain("ignoreBuildErrors");
   });
 
   it("runs the ui tests on the React 18 that the lock file holds, with its types", () => {
@@ -219,7 +250,8 @@ describe("ci.yml", () => {
     const asked = Array.from(runs.join("\n").matchAll(/--project=([\w-]+)/g), ([, name]) => name);
     const projects = config.projects
       ?.map(({ name }) => name)
-      .filter((name) => name !== "pieces-app");
+      // They get ready what the tests of the same name need.
+      .filter((name) => !name?.endsWith("-app"));
     expect(asked.sort()).toEqual(projects?.sort());
   });
 });
@@ -256,6 +288,17 @@ describe("docs.yml", () => {
     const [, itself] = /--minutes (\d+)/.exec(step) ?? [];
     expect(Number(itself)).toBeLessThan(minutesOf(step));
     expect(minutesOf(step)).toBeLessThan(minutesOf(build) - 20);
+  });
+
+  // The live site says what main has. Its check needs the deploy, so it is left out with it.
+  it("puts nothing online but main, and keeps the pictures of a rehearsal to look at", () => {
+    expect(jobs.get("deploy")).toContain("    if: github.ref == 'refs/heads/main'\n");
+    expect(jobs.get("live")).toContain("    needs: [build, deploy]\n");
+    expect(text).toContain(`  group: pages-${expression("github.ref")}\n`);
+    const kept = stepsOf(build).find((step) => step.includes("name: pictures\n")) ?? "";
+    expect(kept).toContain(
+      `if: ${expression("!cancelled() && github.ref != 'refs/heads/main'")}\n`,
+    );
   });
 
   it("deploys nothing that is over its limits", () => {
@@ -301,8 +344,14 @@ describe("guides.yml", () => {
     expect(asked.split(", ").sort()).toEqual(Object.keys(recipes).sort());
   });
 
-  it("runs when a file changes that its script is made of", () => {
-    const made = new Set(["scripts/docs/check-guides.ts"]);
+  it("fills in the forms of their guide, in a browser", () => {
+    const job = jobsOf("guides.yml").get("forms") ?? "";
+    expect(job.indexOf("browsers.sh chromium\n")).toBeGreaterThan(0);
+    expect(job).toMatch(/- run: node scripts\/docs\/check-forms\.ts\n$/);
+  });
+
+  it("runs when a file changes that its scripts are made of", () => {
+    const made = new Set(["scripts/docs/check-guides.ts", "scripts/docs/check-forms.ts"]);
     for (const file of made) {
       const source = readFileSync(join(repo, file), "utf8");
       for (const [, from = ""] of source.matchAll(/^import (?!type )[^;]+ from "(\.[^"]+)";$/gm))
@@ -345,6 +394,18 @@ describe("the workflows' npm scripts", () => {
 
   it.each(runs)("$name runs $script, which exists", ({ script }) => {
     expect(scripts).toHaveProperty([String(script)]);
+  });
+
+  it("verify builds the whole templates before it opens them in a browser", () => {
+    const steps: string[] = scripts.verify.split(" && ");
+    const [packing = -1, building = -1, opening = -1] = [
+      "npm run build",
+      "node scripts/templates/build.ts",
+      "npm run test:e2e",
+    ].map((step) => steps.indexOf(step));
+    expect(packing).toBeGreaterThan(-1);
+    expect(building).toBeGreaterThan(packing);
+    expect(opening).toBeGreaterThan(building);
   });
 
   // With it, npm says nothing and succeeds when the script is gone.

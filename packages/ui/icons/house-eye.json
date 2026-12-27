@@ -1,0 +1,14 @@
+{
+  "id": "house-eye",
+  "title": "House with eye",
+  "category": "home",
+  "tags": [
+    "view home",
+    "preview home",
+    "watch home",
+    "visible home",
+    "view property",
+    "preview property"
+  ],
+  "shapes": [{ "part": "home-beside" }, { "part": "badge-eye" }]
+}

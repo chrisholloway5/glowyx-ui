@@ -1,0 +1,14 @@
+{
+  "id": "briefcase-question",
+  "title": "Briefcase with question mark",
+  "category": "business",
+  "tags": [
+    "job help",
+    "unknown job",
+    "job missing",
+    "which job",
+    "portfolio help",
+    "unknown portfolio"
+  ],
+  "shapes": [{ "part": "briefcase-beside" }, { "part": "badge-question" }]
+}

@@ -150,7 +150,11 @@ describe("Sparkline", () => {
     rerender(<Sparkline data={[1, 4, 2, null]} />);
     onLatest(66.667, 66.667);
     // 6px, parted from the line by a ring in the card's colour.
-    expect(part("sparkline-dot")).toHaveClass("size-1.5", "ring-2", "ring-card");
+    expect(part("sparkline-dot")).toHaveClass(
+      "size-(--glowyx-sparkline-dot-size,--spacing(1.5))",
+      "ring-2",
+      "ring-card",
+    );
   });
 
   it("draws one value as a centred dot, and nothing for no data, keeping its size", () => {
@@ -162,7 +166,10 @@ describe("Sparkline", () => {
       rerender(<Sparkline data={data} area />);
       expect(document.querySelectorAll("path")).toHaveLength(0);
       expect(all("sparkline-dot")).toHaveLength(0);
-      expect(part("sparkline")).toHaveClass("h-8", "w-24");
+      expect(part("sparkline")).toHaveClass(
+        "h-(--glowyx-sparkline-height,--spacing(8))",
+        "w-(--glowyx-sparkline-width,--spacing(24))",
+      );
     }
   });
 
@@ -247,7 +254,7 @@ describe("Sparkline", () => {
     expect(sparkline.tagName).toBe("SPAN");
     expect(sparkline).toHaveClass("relative", "inline-block", "shrink-0", "align-middle");
     expect(sparkline).toHaveClass("h-6", "w-16");
-    expect(sparkline).not.toHaveClass("h-8");
+    expect(sparkline).not.toHaveClass("h-(--glowyx-sparkline-height,--spacing(8))");
     expect(sparkline).not.toHaveClass("w-24");
     expect(ref.current).toBe(sparkline);
   });
@@ -293,12 +300,12 @@ describe("Sparkline", () => {
     const html = (sparkline: ReactElement) =>
       renderToStaticMarkup(sparkline).replace(/(id="|#)[^")]+/g, "$1id");
     expect(html(<Sparkline data={[12, 18, 15]} />)).toMatchInlineSnapshot(
-      `"<span data-slot="sparkline" aria-hidden="true" class="relative inline-block h-8 w-24 shrink-0 align-middle"><span data-slot="sparkline-plot" class="absolute inset-0.75 [print-color-adjust:exact]"><svg data-slot="sparkline-svg" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 size-full overflow-visible"><path data-slot="sparkline-line" d="M0 100C16.667 50 33.333 0 50 0C66.667 0 83.333 25 100 50" class="fill-none stroke-[1.5] stroke-(--chart-color) [vector-effect:non-scaling-stroke] forced-colors:stroke-[CanvasText]" style="--chart-color:var(--chart-1, oklch(0.5 0.22 265))"></path></svg><span data-slot="sparkline-dot" class="absolute size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--chart-color) ring-2 ring-card forced-colors:bg-[CanvasText]" style="--chart-color:var(--chart-1, oklch(0.5 0.22 265));left:100%;top:50%"></span></span></span>"`,
+      `"<span data-slot="sparkline" aria-hidden="true" class="relative inline-block h-(--glowyx-sparkline-height,--spacing(8)) w-(--glowyx-sparkline-width,--spacing(24)) shrink-0 align-middle"><span data-slot="sparkline-plot" class="absolute inset-0.75 [print-color-adjust:exact]"><svg data-slot="sparkline-svg" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 size-full overflow-visible"><path data-slot="sparkline-line" d="M0 100C16.667 50 33.333 0 50 0C66.667 0 83.333 25 100 50" class="fill-none stroke-[1.5] stroke-(--chart-color) [vector-effect:non-scaling-stroke] forced-colors:stroke-[CanvasText]" style="--chart-color:var(--chart-1, oklch(0.5 0.22 265))"></path></svg><span data-slot="sparkline-dot" class="absolute size-(--glowyx-sparkline-dot-size,--spacing(1.5)) -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--chart-color) ring-2 ring-card forced-colors:bg-[CanvasText]" style="--chart-color:var(--chart-1, oklch(0.5 0.22 265));left:100%;top:50%"></span></span></span>"`,
     );
     expect(
       html(<Sparkline data={[1, null, 3, 4]} area color="tomato" label="Visits" />),
     ).toMatchInlineSnapshot(
-      `"<span data-slot="sparkline" role="img" aria-label="Visits" class="relative inline-block h-8 w-24 shrink-0 align-middle"><span data-slot="sparkline-plot" class="absolute inset-0.75 [print-color-adjust:exact]"><svg data-slot="sparkline-svg" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 size-full overflow-visible"><linearGradient id="id" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:tomato;stop-opacity:0.24"></stop><stop offset="1" style="stop-color:tomato;stop-opacity:0"></stop></linearGradient><path data-slot="sparkline-area" d="M66.667 33.333C77.778 22.222 88.889 11.111 100 0L100 100L66.667 100Z" fill="url(#id)"></path><path data-slot="sparkline-line" d="M66.667 33.333C77.778 22.222 88.889 11.111 100 0" class="fill-none stroke-[1.5] stroke-(--chart-color) [vector-effect:non-scaling-stroke] forced-colors:stroke-[CanvasText]" style="--chart-color:tomato"></path></svg><span data-slot="sparkline-point" class="absolute size-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--chart-color) forced-colors:bg-[CanvasText]" style="--chart-color:tomato;left:0%;top:100%"></span><span data-slot="sparkline-dot" class="absolute size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--chart-color) ring-2 ring-card forced-colors:bg-[CanvasText]" style="--chart-color:tomato;left:100%;top:0%"></span></span></span>"`,
+      `"<span data-slot="sparkline" role="img" aria-label="Visits" class="relative inline-block h-(--glowyx-sparkline-height,--spacing(8)) w-(--glowyx-sparkline-width,--spacing(24)) shrink-0 align-middle"><span data-slot="sparkline-plot" class="absolute inset-0.75 [print-color-adjust:exact]"><svg data-slot="sparkline-svg" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 size-full overflow-visible"><linearGradient id="id" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:tomato;stop-opacity:0.24"></stop><stop offset="1" style="stop-color:tomato;stop-opacity:0"></stop></linearGradient><path data-slot="sparkline-area" d="M66.667 33.333C77.778 22.222 88.889 11.111 100 0L100 100L66.667 100Z" fill="url(#id)"></path><path data-slot="sparkline-line" d="M66.667 33.333C77.778 22.222 88.889 11.111 100 0" class="fill-none stroke-[1.5] stroke-(--chart-color) [vector-effect:non-scaling-stroke] forced-colors:stroke-[CanvasText]" style="--chart-color:tomato"></path></svg><span data-slot="sparkline-point" class="absolute size-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--chart-color) forced-colors:bg-[CanvasText]" style="--chart-color:tomato;left:0%;top:100%"></span><span data-slot="sparkline-dot" class="absolute size-(--glowyx-sparkline-dot-size,--spacing(1.5)) -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--chart-color) ring-2 ring-card forced-colors:bg-[CanvasText]" style="--chart-color:tomato;left:100%;top:0%"></span></span></span>"`,
     );
   });
 

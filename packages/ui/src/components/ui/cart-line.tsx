@@ -52,6 +52,10 @@ export interface CartLineLabels {
   each: (price: string) => string;
   /** Below the price of what can't be bought any more. Default "Not counted". */
   notCounted: string;
+  /** What a screen reader reads before a note that warns, as it can't see the icon. Default "Warning:". */
+  warning: string;
+  /** The same before an error. Default "Error:". */
+  error: string;
 }
 
 const defaultLabels: CartLineLabels = {
@@ -64,6 +68,8 @@ const defaultLabels: CartLineLabels = {
   quantity: (quantity) => `Qty ${quantity}`,
   each: (price) => `${price} each`,
   notCounted: "Not counted",
+  warning: "Warning:",
+  error: "Error:",
 };
 
 interface CartLineContextValue {
@@ -195,7 +201,9 @@ export const CartLine = forwardRef<HTMLElement, CartLineProps>(function CartLine
     "cart-line",
     cn(
       "relative @container block w-full min-w-0 list-none border-border not-first:border-t text-sm",
-      compact ? "py-3" : "py-4",
+      compact
+        ? "py-(--glowyx-cart-line-pad,--spacing(3))"
+        : "py-(--glowyx-cart-line-pad,--spacing(4))",
     ),
     {
       ...props,
@@ -239,10 +247,10 @@ export const CartLine = forwardRef<HTMLElement, CartLineProps>(function CartLine
                 // empty box keeps its rows, or a list of a set would come before the quantity.
                 "grid min-w-0 grid-flow-row-dense grid-cols-[var(--glowyx-cart-line-start)_auto_minmax(0,1fr)_auto] grid-rows-[repeat(11,auto)_1fr] items-start [--glowyx-cart-line-start:0px]",
                 "before:col-start-1 before:row-span-12 before:row-start-1 before:content-['']",
-                "has-[>[data-slot=cart-line-image]]:[--glowyx-cart-line-start:calc(var(--glowyx-cart-line-picture)+0.75rem)]",
+                "has-[>[data-slot=cart-line-image]]:[--glowyx-cart-line-start:calc(var(--cart-line-picture)+0.75rem)]",
                 compact
-                  ? "[--glowyx-cart-line-picture:56px]"
-                  : "[--glowyx-cart-line-picture:72px] @sm:has-[>[data-slot=cart-line-image]]:[--glowyx-cart-line-start:calc(var(--glowyx-cart-line-picture)+1rem)] @sm:[--glowyx-cart-line-picture:88px]",
+                  ? "[--cart-line-picture:var(--glowyx-cart-line-picture-size,56px)]"
+                  : "[--cart-line-picture:var(--glowyx-cart-line-picture-size,72px)] @sm:has-[>[data-slot=cart-line-image]]:[--glowyx-cart-line-start:calc(var(--cart-line-picture)+1rem)] @sm:[--cart-line-picture:var(--glowyx-cart-line-picture-size,88px)]",
                 // What isn't a part of ours, such as the list of a set, has a row of its own.
                 "[&>:not([data-slot^=cart-line-])]:col-span-full",
                 compact
@@ -271,43 +279,58 @@ export interface CartLineImageOwnProps {
   alt?: string | undefined;
   /** Shows a number at its corner, where no other part says how many there are. */
   count?: number | undefined;
+  /** A picture of your own, such as an `<svg>`, in place of an address. */
+  children?: ReactNode | undefined;
 }
 
-export type CartLineImageProps = CartLineImageOwnProps & Omit<ImageProps, "alt" | "ratio">;
+export type CartLineImageProps = CartLineImageOwnProps &
+  Omit<ImageProps, "alt" | "ratio" | "children">;
 
 /** The picture. It has its room from the start, and a drawing takes its place when there is none. */
 export const CartLineImage = forwardRef<HTMLImageElement, CartLineImageProps>(
-  function CartLineImage({ alt = "", count, className, ...props }, ref) {
+  function CartLineImage({ alt = "", count, className, children, ...props }, ref) {
     const { status, words } = useContext(CartLineContext);
+    const isOff = status === "unavailable";
     const locale = useMoney().locale;
     const number = count === undefined ? "" : new Intl.NumberFormat(locale).format(count);
     return (
       <span
         data-slot="cart-line-image"
-        className="relative col-start-1 row-span-12 row-start-1 block w-(--glowyx-cart-line-picture)"
+        className="relative col-start-1 row-span-12 row-start-1 block w-(--cart-line-picture)"
       >
-        <Image
-          ref={ref}
-          alt={alt}
-          ratio="square"
-          frame="line"
-          fallback={
-            <ImagePlaceholder render={<span />} kind="product" size="sm" className="size-full" />
-          }
-          className={cn(
-            "rounded-md",
-            status === "unavailable" && "opacity-50 grayscale",
-            className,
-          )}
-          {...props}
-        />
+        {children != null ? (
+          <span
+            data-slot="cart-line-picture"
+            className={cn(
+              "block aspect-square overflow-hidden rounded-md border border-border [&>*]:size-full [&>*]:object-cover",
+              isOff && "opacity-50 grayscale",
+              className,
+            )}
+          >
+            {children}
+          </span>
+        ) : (
+          <Image
+            ref={ref}
+            alt={alt}
+            ratio="square"
+            frame="line"
+            fallback={
+              <ImagePlaceholder render={<span />} kind="product" size="sm" className="size-full" />
+            }
+            className={cn("rounded-md", isOff && "opacity-50 grayscale", className)}
+            {...props}
+          />
+        )}
         {number && (
           <span
             data-slot="cart-line-count"
             className="absolute -end-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-foreground px-1.5 font-semibold text-background text-xs leading-none tabular-nums ring-2 ring-(--glowyx-cart-line-surface,var(--background)) [print-color-adjust:exact] forced-colors:border forced-colors:bg-[Canvas]"
           >
-            <span aria-hidden="true">{number}</span>
-            <span data-slot="cart-line-count-text" className="sr-only">
+            <span aria-hidden="true" suppressHydrationWarning>
+              {number}
+            </span>
+            <span data-slot="cart-line-count-text" className="sr-only" suppressHydrationWarning>
               {words.quantity(number)}
             </span>
           </span>
@@ -434,7 +457,7 @@ export const CartLineNote = forwardRef<HTMLSpanElement, CartLineNoteProps>(funct
   { tone = "info", id: givenId, className, ...props },
   ref,
 ) {
-  const { addNote, density } = useContext(CartLineContext);
+  const { addNote, density, words } = useContext(CartLineContext);
   const ownId = useId();
   const id = givenId ?? ownId;
   useEffect(() => addNote(id), [addNote, id]);
@@ -443,6 +466,7 @@ export const CartLineNote = forwardRef<HTMLSpanElement, CartLineNoteProps>(funct
       ref={ref}
       id={id}
       tone={tone}
+      toneLabel={tone === "info" ? undefined : words[tone]}
       data-slot="cart-line-note"
       className={cn(textPlace[density], "mt-1 text-foreground", className)}
       {...props}
@@ -497,6 +521,7 @@ export const CartLineQuantity = forwardRef<HTMLDivElement, CartLineQuantityProps
           ref={ref}
           data-slot="cart-line-quantity"
           className={cn(classes, "text-[0.8125rem] text-muted-foreground leading-5 tabular-nums")}
+          suppressHydrationWarning
         >
           {line.words.quantity(writeQuantity(shown, props.unit, locale))}
         </div>
@@ -556,7 +581,8 @@ export const CartLinePrice = forwardRef<HTMLDivElement, CartLinePriceProps>(func
         // rows, so that a second line in it pushes nothing down.
         density === "compact"
           ? "col-start-4 row-span-3 row-start-1 ps-4"
-          : "col-span-2 col-start-3 row-start-13 mt-2 self-center ps-3 @sm:col-span-1 @sm:col-start-4 @sm:row-span-3 @sm:row-start-1 @sm:mt-0 @sm:self-start @sm:ps-4",
+          : // Beside the quantity, and below it where large text leaves no room for both.
+            "col-span-2 col-start-3 row-start-13 mt-2 self-center ps-3 @max-[13rem]:col-span-full @max-[13rem]:col-start-1 @max-[13rem]:row-start-14 @max-[13rem]:ps-0 @sm:col-span-1 @sm:col-start-4 @sm:row-span-3 @sm:row-start-1 @sm:mt-0 @sm:self-start @sm:ps-4",
         className,
       )}
     >
@@ -578,6 +604,7 @@ export const CartLinePrice = forwardRef<HTMLDivElement, CartLinePriceProps>(func
           data-slot="cart-line-each"
           dir="auto"
           className="text-muted-foreground text-xs leading-4 tabular-nums"
+          suppressHydrationWarning
         >
           {words.each(single)}
         </span>

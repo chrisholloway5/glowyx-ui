@@ -1,0 +1,14 @@
+{
+  "id": "folder-alert",
+  "title": "Folder with alert",
+  "category": "files",
+  "tags": [
+    "directory warning",
+    "directory problem",
+    "directory error",
+    "check directory",
+    "files warning",
+    "files problem"
+  ],
+  "shapes": [{ "part": "folder" }, { "part": "badge-alert" }]
+}

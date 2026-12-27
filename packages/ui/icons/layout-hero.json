@@ -1,0 +1,13 @@
+{
+  "id": "layout-hero",
+  "title": "Hero layout",
+  "category": "layout",
+  "tags": ["landing page", "banner", "website section", "template"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 3.75, 19.5, 9, 2.25] },
+    { "role": "cut", "line": [6.75, 8.25, 14.25, 8.25] },
+    { "role": "body", "rect": [2.25, 15.75, 4.5, 4.5, 1.5] },
+    { "role": "body", "rect": [9.75, 15.75, 4.5, 4.5, 1.5] },
+    { "role": "body", "rect": [17.25, 15.75, 4.5, 4.5, 1.5] }
+  ]
+}

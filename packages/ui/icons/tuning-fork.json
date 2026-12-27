@@ -1,0 +1,12 @@
+{
+  "id": "tuning-fork",
+  "title": "Tuning fork",
+  "category": "music",
+  "tags": ["pitch", "tone", "tune instrument", "sound"],
+  "shapes": [
+    { "role": "line", "path": "M8.25 2.25v8.25a3.75 3.75 0 0 0 7.5 0V2.25" },
+    { "role": "line", "line": [12, 14.25, 12, 21.75] },
+    { "role": "line", "path": "M4.75 3.75c-1.5 2.25-1.5 5.25 0 7.5" },
+    { "role": "line", "path": "M19.25 3.75c1.5 2.25 1.5 5.25 0 7.5" }
+  ]
+}

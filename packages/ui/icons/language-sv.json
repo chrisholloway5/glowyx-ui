@@ -1,0 +1,7 @@
+{
+  "id": "language-sv",
+  "title": "Swedish",
+  "category": "letters",
+  "tags": ["sv", "language", "sweden", "svenska", "finland"],
+  "shapes": [{ "part": "bubble-word" }, { "role": "cut", "letters": ["SV", 12, 7.5] }]
+}

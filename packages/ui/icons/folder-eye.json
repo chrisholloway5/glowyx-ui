@@ -1,0 +1,14 @@
+{
+  "id": "folder-eye",
+  "title": "Folder with eye",
+  "category": "files",
+  "tags": [
+    "view directory",
+    "preview directory",
+    "watch directory",
+    "visible directory",
+    "view files",
+    "preview files"
+  ],
+  "shapes": [{ "part": "folder" }, { "part": "badge-eye" }]
+}

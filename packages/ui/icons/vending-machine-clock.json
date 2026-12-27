@@ -1,0 +1,17 @@
+{
+  "id": "vending-machine-clock",
+  "title": "Vending machine with clock",
+  "category": "commerce",
+  "tags": [
+    "vending machine history",
+    "recent vending machine",
+    "scheduled vending machine",
+    "vending machine time",
+    "snacks history",
+    "recent snacks"
+  ],
+  "shapes": [{ "part": "vending-machine" }, { "part": "badge-clock" }],
+  "allow": {
+    "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "wallet-x",
+  "title": "Wallet with cross",
+  "category": "payments",
+  "tags": [
+    "delete purse",
+    "cancel purse",
+    "purse failed",
+    "close purse",
+    "delete balance",
+    "cancel balance"
+  ],
+  "shapes": [{ "part": "wallet-beside" }, { "part": "badge-cross" }]
+}

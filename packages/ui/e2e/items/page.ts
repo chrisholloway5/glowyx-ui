@@ -3,6 +3,7 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { build, type Rolldown } from "vite";
+import { checkReact, reactAlias } from "../react.ts";
 
 /** For a spec that is content with one of the piece's examples: openPiece(page, { id, show }). */
 export { openPiece } from "../pieces/page.js";
@@ -31,6 +32,7 @@ async function bundle(slug: string, code: string, server: boolean): Promise<stri
     root: here,
     define: { "process.env.NODE_ENV": JSON.stringify("development") },
     oxc: { jsx: { runtime: "automatic" } },
+    resolve: { alias: reactAlias },
     plugins: [
       {
         name: "entry",
@@ -54,7 +56,9 @@ async function bundle(slug: string, code: string, server: boolean): Promise<stri
     },
   });
   const [output] = (Array.isArray(result) ? result : [result]) as Rolldown.RolldownOutput[];
-  return output?.output[0].code ?? "";
+  const script = output?.output[0].code ?? "";
+  checkReact(script);
+  return script;
 }
 
 async function buildScenes(slug: string): Promise<Built> {
@@ -106,6 +110,13 @@ export interface PageChecks {
   settle?: number;
 }
 
+/** What Firefox says of a page that has nothing wrong. */
+export const isOfFirefox = (text: string) =>
+  // Of each that changes while it scrolls: where a menu goes along with its button, or rows are drawn on the way.
+  /scroll-linked positioning effect/.test(text) ||
+  // Of Playwright's own script, which looks at a page with touch before it has loaded.
+  text.includes("chrome://juggler/");
+
 /**
  * items/<slug>.fixture.tsx, whose exported components are its scenes: rendered to HTML in Node, and
  * hydrated in the page from the built package, with styles.css and no Tailwind. Call this once at the
@@ -124,6 +135,7 @@ export function itemPage(slug: string) {
     errors.length = 0;
     page.on("pageerror", (error) => errors.push(String(error)));
     page.on("console", (message) => {
+      if (isOfFirefox(message.text())) return;
       if (message.type() === "error" || message.type() === "warning") errors.push(message.text());
     });
   });
@@ -159,7 +171,7 @@ export function itemPage(slug: string) {
             `<!doctype html><html lang="en" dir="${dir}" class="${dark ? "dark" : ""}"><head>` +
             `<meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${scene}</title><link rel="icon" href="data:,">` +
             `<style>${styles}</style><style>body{margin:0;background:var(--background);` +
-            `color:var(--foreground);font-family:Georgia,serif}${host === "reset" ? reset : ""}</style>${head ? built.html(head) : ""}</head>` +
+            `color:var(--foreground);font-family:Georgia,'Liberation Serif',serif}${host === "reset" ? reset : ""}</style>${head ? built.html(head) : ""}</head>` +
             `<body><div id="root" data-scene="${scene}">${built.html(scene)}</div>${load}</body></html>`,
         }),
       );
@@ -199,6 +211,15 @@ export function animations(root: Locator) {
 export const states = async (root: Locator) =>
   (await animations(root)).map((animation) => animation.state);
 
+/** The room above and at the start of what stands in a box: a margin, and a padding for a list's marks. */
+export const gapsIn = (box: Locator): Promise<string[]> =>
+  box.evaluate((el) =>
+    [...el.querySelectorAll(":scope > *, li")].map((part) => {
+      const { marginTop, paddingLeft } = getComputedStyle(part);
+      return `${part.tagName.toLowerCase()} ${marginTop} ${paddingLeft}`;
+    }),
+  );
+
 /** On how many lines the words of each element stand. */
 export const linesOf = (elements: Locator): Promise<number[]> =>
   elements.evaluateAll((all) =>
@@ -206,6 +227,25 @@ export const linesOf = (elements: Locator): Promise<number[]> =>
       const words = document.createRange();
       words.selectNodeContents(el);
       return new Set([...words.getClientRects()].map(({ top }) => Math.round(top))).size;
+    }),
+  );
+
+/** The words of the elements that are cut in two at the end of a line, for want of room. */
+export const brokenWords = (elements: Locator): Promise<string[]> =>
+  elements.evaluateAll((all) =>
+    all.flatMap((element) => {
+      const broken: string[] = [];
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+      const range = document.createRange();
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        for (const { 0: word, index } of (node.nodeValue ?? "").matchAll(/[^\s-]+/g)) {
+          range.setStart(node, index);
+          range.setEnd(node, index + word.length);
+          const lines = new Set([...range.getClientRects()].map(({ top }) => Math.round(top)));
+          if (lines.size > 1) broken.push(word);
+        }
+      }
+      return broken;
     }),
   );
 

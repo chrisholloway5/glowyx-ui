@@ -39,7 +39,8 @@ test("the gallery sets each line in its font as it comes near, from this site al
 }) => {
   const { files, hosts } = watchFonts(page);
   await page.goto("/docs/fonts/");
-  await expect.poll(() => isLoaded(page, "Bodoni Moda Variable", "Quay")).toBe(true);
+  const first = await page.locator("main li a").first().textContent();
+  await expect.poll(() => isLoaded(page, first ?? "", "Quay")).toBe(true);
   await expect.poll(() => files.size).toBeGreaterThan(3);
   // The network can have been idle once already, before the first line asked for its font.
   await page.evaluate(() => document.fonts.ready.then(() => {}));
@@ -93,13 +94,13 @@ test("filters narrow the list, and the address brings them back", async ({ page 
   await page.goto("/docs/fonts/?script=Greek");
   await page.getByRole("button", { name: "Mono", exact: true }).click();
   const status = page.getByRole("status").filter({ hasText: "fonts" });
-  await expect(status).toHaveText(/^\d of \d+ fonts$/);
+  await expect(status).toHaveText(/^\d+ of \d+ fonts$/);
   await expect(line(page, "JetBrains Mono")).toBeVisible();
   await expect(line(page, "Inter")).toBeHidden();
   await expect(page.getByRole("heading", { name: "Pairings" })).toBeHidden();
   await expect(page).toHaveURL(/class=mono/);
   await page.reload();
-  await expect(status).toHaveText(/^\d of \d+ fonts$/);
+  await expect(status).toHaveText(/^\d+ of \d+ fonts$/);
   await page.getByLabel("Name or use").fill("no such font");
   await expect(page.getByText("No font here fits that.")).toBeVisible();
 });

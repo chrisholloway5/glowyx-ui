@@ -1,0 +1,7 @@
+{
+  "id": "calendar-day-30",
+  "title": "30th of the month",
+  "category": "time",
+  "tags": ["30", "day 30", "date 30", "30th day"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["30", 12, 12.75] }]
+}

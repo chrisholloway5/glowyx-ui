@@ -26,6 +26,7 @@
 @import "./styles/icons.css";
 @import "./styles/fonts.css";
 @import "./styles/guides.css";
+@import "./styles/changelog.css";
 
 /* The site's `dark:` classes follow the class that the theme switch sets. */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -60,7 +61,7 @@ body {
   color: var(--foreground);
 }
 
-/* In a frame a template stands alone (site/theme-script.tsx sets the class). */
-.framed body > :is(header, [href="#content"]) {
+/* In a frame a section stands alone (site/theme-script.tsx sets the class). */
+.framed body > :is(header, [data-site-header], [href="#content"]) {
   display: none;
 }

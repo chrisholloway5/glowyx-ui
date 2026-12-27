@@ -1,0 +1,10 @@
+{
+  "id": "letter-circle-v",
+  "title": "Letter V in a circle",
+  "category": "letters",
+  "tags": ["v", "capital v", "option v", "answer v"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "letters": ["V", 12, 8.25, 7.5] }
+  ]
+}

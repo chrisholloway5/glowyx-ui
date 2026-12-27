@@ -1,0 +1,14 @@
+{
+  "id": "ice-cream-check",
+  "title": "Ice cream with check",
+  "category": "food",
+  "tags": [
+    "ice cream done",
+    "approved ice cream",
+    "confirmed ice cream",
+    "ice cream complete",
+    "dessert done",
+    "approved dessert"
+  ],
+  "shapes": [{ "part": "ice-cream" }, { "part": "badge-check" }]
+}

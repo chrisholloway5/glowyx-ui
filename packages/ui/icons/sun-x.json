@@ -1,0 +1,14 @@
+{
+  "id": "sun-x",
+  "title": "Sun with cross",
+  "category": "weather",
+  "tags": [
+    "delete sun",
+    "cancel sun",
+    "sun failed",
+    "close sun",
+    "delete daylight",
+    "cancel daylight"
+  ],
+  "shapes": [{ "part": "sun" }, { "part": "badge-cross" }]
+}

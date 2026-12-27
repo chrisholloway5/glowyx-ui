@@ -1,0 +1,14 @@
+{
+  "id": "cat-alert",
+  "title": "Cat with alert",
+  "category": "animals",
+  "tags": [
+    "cat warning",
+    "cat problem",
+    "cat error",
+    "check cat",
+    "kitten warning",
+    "kitten problem"
+  ],
+  "shapes": [{ "part": "cat" }, { "part": "badge-alert" }]
+}

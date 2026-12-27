@@ -1,0 +1,7 @@
+{
+  "id": "calendar-quarter-4",
+  "title": "Fourth quarter",
+  "category": "time",
+  "tags": ["q4", "quarter 4", "report", "financial year"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["Q4", 12, 12.75] }]
+}

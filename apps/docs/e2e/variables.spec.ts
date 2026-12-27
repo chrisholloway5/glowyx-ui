@@ -8,7 +8,9 @@ import { axeProblems } from "./axe-problems";
 
 test("every group of variables has its page, with a row for each", async ({ page }) => {
   await page.goto("/docs/variables/");
-  await expect(page.getByRole("main")).toContainText(`${counts.variables} CSS variables`);
+  await expect(page.getByRole("main")).toContainText(
+    `${counts.variables.toLocaleString("en-US")} CSS variables`,
+  );
   for (const [id, { title, count }] of Object.entries(variableGroups)) {
     await page.goto(`/docs/variables/${id}/`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
@@ -21,6 +23,29 @@ test("a colour on the page of all leads to its row", async ({ page }) => {
   await page.getByRole("link", { name: "ring", exact: true }).click();
   await expect(page).toHaveURL(/\/docs\/variables\/colors\/#ring$/);
   await expect(page.locator("#ring")).toBeInViewport();
+});
+
+test("the list of components leads to the variables of each, and old addresses of theirs do too", async ({
+  page,
+}) => {
+  await page.goto("/docs/variables/components/");
+  const families = variables.filter(({ id }) => id.startsWith("components-"));
+  for (const { id, parts } of families) {
+    await expect(
+      page.locator(`section[aria-labelledby="${id}"]`).getByRole("listitem"),
+    ).toHaveCount(parts.length);
+  }
+  const [part] = families[0]?.parts ?? [];
+  await page.getByRole("main").getByRole("link", { name: part?.title, exact: true }).click();
+  await expect(page).toHaveURL(new RegExp(`/docs/variables/${families[0]?.id}/#${part?.id}$`));
+  await expect(page.locator(`[id="${part?.id}"]`)).toBeInViewport();
+
+  // Once they all stood on this page.
+  const last = families.at(-1);
+  const [name] = last?.parts.at(-1)?.rows.at(-1) ?? [];
+  await page.goto(`/docs/variables/components/#${name}`);
+  await expect(page).toHaveURL(new RegExp(`/docs/variables/${last?.id}/#${name}$`));
+  await expect(page.locator(`[id="${name}"]`)).toBeInViewport();
 });
 
 test("a word finds variables of every group, and stays in the address", async ({ page }) => {
@@ -55,7 +80,7 @@ withClipboard("a click on a name copies it", async ({ page, context }) => {
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("var(--muted)");
 });
 
-for (const path of ["", "colors/", "text/"]) {
+for (const path of ["", "colors/", "text/", "components/", "components-forms/"]) {
   test(`/docs/variables/${path} fits a phone, and has nothing in the way of anybody`, async ({
     page,
   }) => {

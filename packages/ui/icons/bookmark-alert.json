@@ -1,0 +1,14 @@
+{
+  "id": "bookmark-alert",
+  "title": "Bookmark with alert",
+  "category": "favorites",
+  "tags": [
+    "saved item warning",
+    "saved item problem",
+    "saved item error",
+    "check saved item",
+    "reading list warning",
+    "reading list problem"
+  ],
+  "shapes": [{ "part": "bookmark" }, { "part": "badge-alert", "inside": true, "move": [-6.75, -9] }]
+}

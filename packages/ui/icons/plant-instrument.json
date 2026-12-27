@@ -1,0 +1,12 @@
+{
+  "id": "plant-instrument",
+  "title": "Instrument bubble",
+  "category": "manufacturing",
+  "tags": ["gauge tag", "process plant", "piping diagram", "machine", "flow"],
+  "shapes": [
+    { "role": "body", "circle": [12, 9.75, 7.5] },
+    { "role": "cut", "letters": ["PI", 12, 6.75] },
+    { "role": "line", "line": [12, 17.25, 12, 20.25] },
+    { "role": "line", "line": [2.25, 20.25, 21.75, 20.25] }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "bus-down",
+  "title": "Bus with arrow down",
+  "category": "transport",
+  "tags": ["download bus", "bus down", "save bus", "lower bus", "download coach", "coach down"],
+  "shapes": [{ "part": "bus" }, { "part": "badge-arrow-down" }]
+}

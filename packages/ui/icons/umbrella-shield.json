@@ -1,0 +1,14 @@
+{
+  "id": "umbrella-shield",
+  "title": "Umbrella with shield",
+  "category": "weather",
+  "tags": [
+    "insurance protection",
+    "safe insurance",
+    "insurance security",
+    "insured insurance",
+    "rain cover protection",
+    "safe rain cover"
+  ],
+  "shapes": [{ "part": "umbrella-beside" }, { "part": "badge-shield" }]
+}

@@ -147,6 +147,7 @@ export default {
     "selection-bar-overflow",
     "selection-bar-select-all",
   ],
+  picture: { example: "selection-bar-select-all", press: false },
   exampleTitles: {
     "selection-bar-basic": "Under a list of files",
     "selection-bar-replace": "In the place of a list's head",
@@ -173,8 +174,8 @@ export default {
     },
   ],
   size: {
-    limit: 5000,
-    why: "Five parts: the bar with its focus, Escape and place, and a row whose actions are drawn a second time in a menu.",
+    limit: 5200,
+    why: "Five parts: the bar with its focus, Escape and place, and a row whose actions are drawn a second time in a menu. It also keeps the button for all in its place until a press beside it is over, and brings a row with the focus out from under itself and the gap at the edge.",
   },
   props: [
     {

@@ -1,0 +1,14 @@
+{
+  "id": "parking-search",
+  "title": "Parking search",
+  "category": "roads",
+  "tags": [
+    "find parking lot",
+    "look for parking lot",
+    "browse parking lot",
+    "parking lot lookup",
+    "find car park",
+    "look for car park"
+  ],
+  "shapes": [{ "part": "parking" }, { "part": "badge-search" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "credit-card-lock",
+  "title": "Credit card with lock",
+  "category": "payments",
+  "tags": [
+    "private bank card",
+    "locked bank card",
+    "protected bank card",
+    "secure bank card",
+    "private payment card",
+    "locked payment card"
+  ],
+  "shapes": [{ "part": "card" }, { "part": "badge-lock" }]
+}

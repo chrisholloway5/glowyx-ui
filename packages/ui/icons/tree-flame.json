@@ -1,0 +1,7 @@
+{
+  "id": "tree-flame",
+  "title": "Tree with flame",
+  "category": "plants",
+  "tags": ["hot tree", "tree heat", "popular tree", "trending tree", "hot forest", "forest heat"],
+  "shapes": [{ "part": "tree" }, { "part": "badge-flame" }]
+}

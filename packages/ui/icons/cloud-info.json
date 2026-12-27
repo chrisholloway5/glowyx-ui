@@ -1,0 +1,14 @@
+{
+  "id": "cloud-info",
+  "title": "Cloud with info",
+  "category": "cloud",
+  "tags": [
+    "about hosting",
+    "hosting details",
+    "hosting information",
+    "more about hosting",
+    "about online storage",
+    "online storage details"
+  ],
+  "shapes": [{ "part": "cloud" }, { "part": "badge-info" }]
+}

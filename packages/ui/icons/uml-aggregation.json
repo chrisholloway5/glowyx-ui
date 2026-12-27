@@ -1,0 +1,10 @@
+{
+  "id": "uml-aggregation",
+  "title": "Aggregation",
+  "category": "diagrams",
+  "tags": ["uml", "has a", "part of", "class relation"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 12, 8.25, 12] },
+    { "role": "line", "points": [[8.25, 12], [15, 6.75], [21.75, 12], [15, 17.25]], "close": true }
+  ]
+}

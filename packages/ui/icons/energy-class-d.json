@@ -1,0 +1,15 @@
+{
+  "id": "energy-class-d",
+  "title": "Energy class D",
+  "category": "energy",
+  "tags": ["d", "efficiency label", "appliance rating", "fair"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[2.25, 5.25], [15, 5.25], [21.75, 12], [15, 18.75], [2.25, 18.75]],
+      "close": true,
+      "r": 1.5
+    },
+    { "role": "cut", "letters": ["D", 9, 8.25, 7.5] }
+  ]
+}

@@ -729,8 +729,14 @@ export const PickupPickerItem = forwardRef<HTMLDivElement, PickupPickerItemProps
                       isSmall ? "text-xs/4" : "text-sm/5",
                     )}
                   >
-                    <bdi aria-hidden="true">{writeDistance(distance, units, locale, "short")}</bdi>
-                    <span data-slot="pickup-picker-distance-words" className="sr-only">
+                    <bdi aria-hidden="true" suppressHydrationWarning>
+                      {writeDistance(distance, units, locale, "short")}
+                    </bdi>
+                    <span
+                      data-slot="pickup-picker-distance-words"
+                      className="sr-only"
+                      suppressHydrationWarning
+                    >
                       {writeDistance(distance, units, locale, "long")},
                     </span>
                   </span>

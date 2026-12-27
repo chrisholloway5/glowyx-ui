@@ -1,0 +1,17 @@
+{
+  "id": "smartphone-medical",
+  "title": "Smartphone with medical cross",
+  "category": "devices",
+  "tags": [
+    "medical mobile phone",
+    "health mobile phone",
+    "mobile phone for patients",
+    "emergency mobile phone",
+    "medical cell phone",
+    "health cell phone"
+  ],
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-medical", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}

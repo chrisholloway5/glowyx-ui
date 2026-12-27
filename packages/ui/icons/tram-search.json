@@ -1,0 +1,14 @@
+{
+  "id": "tram-search",
+  "title": "Tram search",
+  "category": "rail",
+  "tags": [
+    "find tram",
+    "look for tram",
+    "browse tram",
+    "tram lookup",
+    "find streetcar",
+    "look for streetcar"
+  ],
+  "shapes": [{ "part": "tram" }, { "part": "badge-search" }]
+}

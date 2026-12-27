@@ -34,6 +34,14 @@ for (const driver of ["the browser", "the script"] as const) {
   });
 }
 
+test("goes by the whole window below a bar that has its room kept", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page, { host: `html{scroll-padding:200px 0 80px}${host}` });
+  await page.evaluate(() => scrollTo(0, 750));
+  await expect.poll(() => opacity(page, "page")).toBeCloseTo(0.5, 2);
+});
+
 test("is the finished thing on paper", async ({ page }) => {
   await open(page, { host });
   expect(await opacity(page, "page")).toBe(0);

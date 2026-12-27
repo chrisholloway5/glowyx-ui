@@ -1,0 +1,14 @@
+{
+  "id": "laptop-cog",
+  "title": "Laptop settings",
+  "category": "devices",
+  "tags": [
+    "notebook computer settings",
+    "configure notebook computer",
+    "manage notebook computer",
+    "notebook computer options",
+    "computer settings",
+    "configure computer"
+  ],
+  "shapes": [{ "part": "laptop" }, { "part": "badge-gear", "inside": true, "move": [-6.75, -9] }]
+}

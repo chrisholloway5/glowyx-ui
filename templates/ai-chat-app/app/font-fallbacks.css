@@ -1,0 +1,199 @@
+/*
+ * Fonts that the device has, stretched to the size of those that are on their way, so that no line breaks
+ * anew when they arrive. For another font, fontFallbackCss() from glowyx-ui gives you its rules.
+ */
+@font-face {
+  font-family: "Red Hat Display Fallback";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-weight: 100 500;
+  size-adjust: 99.37%;
+  ascent-override: 102.45%;
+  descent-override: 30.69%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Red Hat Display Fallback";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 600 900;
+  size-adjust: 102.62%;
+  ascent-override: 99.2%;
+  descent-override: 29.72%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Red Hat Display Fallback";
+  src: local("Helvetica Neue"), local("HelveticaNeue");
+  font-weight: 100 500;
+  size-adjust: 98.22%;
+  ascent-override: 103.64%;
+  descent-override: 31.05%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Red Hat Display Fallback";
+  src: local("Helvetica Neue Bold"), local("HelveticaNeue-Bold");
+  font-weight: 600 900;
+  size-adjust: 96.67%;
+  ascent-override: 105.31%;
+  descent-override: 31.55%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Red Hat Display Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
+  font-weight: 100 500;
+  size-adjust: 99.15%;
+  ascent-override: 102.68%;
+  descent-override: 30.76%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Red Hat Display Fallback";
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"),
+    local("LiberationSans-Bold");
+  font-weight: 600 900;
+  size-adjust: 96.67%;
+  ascent-override: 105.31%;
+  descent-override: 31.55%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Red Hat Text Fallback";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-weight: 100 500;
+  size-adjust: 100.49%;
+  ascent-override: 101.3%;
+  descent-override: 30.35%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Red Hat Text Fallback";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 600;
+  size-adjust: 103.73%;
+  ascent-override: 98.14%;
+  descent-override: 29.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Red Hat Text Fallback";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 700 900;
+  size-adjust: 109.48%;
+  ascent-override: 92.99%;
+  descent-override: 27.86%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Red Hat Text Fallback";
+  src: local("Helvetica Neue"), local("HelveticaNeue");
+  font-weight: 100 500;
+  size-adjust: 99.33%;
+  ascent-override: 102.48%;
+  descent-override: 30.7%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Red Hat Text Fallback";
+  src: local("Helvetica Neue Bold"), local("HelveticaNeue-Bold");
+  font-weight: 600;
+  size-adjust: 97.71%;
+  ascent-override: 104.19%;
+  descent-override: 31.22%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Red Hat Text Fallback";
+  src: local("Helvetica Neue Bold"), local("HelveticaNeue-Bold");
+  font-weight: 700 900;
+  size-adjust: 103.13%;
+  ascent-override: 98.72%;
+  descent-override: 29.58%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Red Hat Text Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
+  font-weight: 100 500;
+  size-adjust: 100.27%;
+  ascent-override: 101.53%;
+  descent-override: 30.42%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Red Hat Text Fallback";
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"),
+    local("LiberationSans-Bold");
+  font-weight: 600;
+  size-adjust: 97.71%;
+  ascent-override: 104.18%;
+  descent-override: 31.21%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Red Hat Text Fallback";
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"),
+    local("LiberationSans-Bold");
+  font-weight: 700 900;
+  size-adjust: 103.13%;
+  ascent-override: 98.71%;
+  descent-override: 29.57%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Red Hat Mono Fallback";
+  src: local("Roboto Mono"), local("Roboto Mono Regular"), local("RobotoMono-Regular");
+  font-weight: 100 500;
+  size-adjust: 99.98%;
+  ascent-override: 101.82%;
+  descent-override: 30.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Red Hat Mono Fallback";
+  src: local("Roboto Mono Bold"), local("RobotoMono-Bold");
+  font-weight: 600 900;
+  size-adjust: 99.98%;
+  ascent-override: 101.82%;
+  descent-override: 30.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Red Hat Mono Fallback";
+  src: local("Menlo Regular"), local("Menlo-Regular");
+  font-weight: 100 500;
+  size-adjust: 99.66%;
+  ascent-override: 102.15%;
+  descent-override: 30.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Red Hat Mono Fallback";
+  src: local("Menlo Bold"), local("Menlo-Bold");
+  font-weight: 600 900;
+  size-adjust: 99.66%;
+  ascent-override: 102.15%;
+  descent-override: 30.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Red Hat Mono Fallback";
+  src: local("Consolas");
+  font-weight: 100 500;
+  size-adjust: 109.13%;
+  ascent-override: 93.28%;
+  descent-override: 27.95%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Red Hat Mono Fallback";
+  src: local("Consolas Bold"), local("Consolas-Bold");
+  font-weight: 600 900;
+  size-adjust: 109.13%;
+  ascent-override: 93.28%;
+  descent-override: 27.95%;
+  line-gap-override: 0%;
+}

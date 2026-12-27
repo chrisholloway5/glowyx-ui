@@ -1,0 +1,14 @@
+{
+  "id": "sim-card-off",
+  "title": "SIM card off",
+  "category": "calls",
+  "tags": [
+    "no sim",
+    "sim disabled",
+    "turn off sim",
+    "without sim",
+    "no mobile plan",
+    "mobile plan disabled"
+  ],
+  "shapes": [{ "part": "sim-card-beside" }, { "part": "slash" }]
+}

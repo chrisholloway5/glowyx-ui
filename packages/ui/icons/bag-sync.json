@@ -1,0 +1,14 @@
+{
+  "id": "bag-sync",
+  "title": "Shopping bag with round arrow",
+  "category": "commerce",
+  "tags": [
+    "refresh purchase",
+    "sync purchase",
+    "update purchase",
+    "renew purchase",
+    "refresh order",
+    "sync order"
+  ],
+  "shapes": [{ "part": "bag" }, { "part": "badge-sync" }]
+}

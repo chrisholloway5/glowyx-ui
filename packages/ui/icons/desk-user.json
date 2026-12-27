@@ -1,0 +1,17 @@
+{
+  "id": "desk-user",
+  "title": "Desk with person",
+  "category": "furniture",
+  "tags": [
+    "my desk",
+    "assigned desk",
+    "desk owner",
+    "personal desk",
+    "my workplace",
+    "assigned workplace"
+  ],
+  "shapes": [
+    { "part": "desk" },
+    { "part": "badge-user", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

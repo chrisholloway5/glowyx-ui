@@ -1,0 +1,17 @@
+{
+  "id": "circle-image",
+  "title": "Circle with picture",
+  "category": "shapes",
+  "tags": [
+    "round picture",
+    "round photo",
+    "round thumbnail",
+    "round cover",
+    "circle picture",
+    "circle photo"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-image", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

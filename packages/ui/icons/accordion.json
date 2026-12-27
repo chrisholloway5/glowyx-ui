@@ -1,0 +1,12 @@
+{
+  "id": "accordion",
+  "title": "Accordion",
+  "category": "interface",
+  "tags": ["collapse", "sections", "faq", "expand"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 2.25, 19.5, 19.5, 3.75] },
+    { "role": "cut", "line": [2.25, 6.75, 21.75, 6.75] },
+    { "role": "cut", "line": [2.25, 17.25, 21.75, 17.25] },
+    { "role": "cut", "points": [[9, 10.5], [12, 13.5], [15, 10.5]] }
+  ]
+}

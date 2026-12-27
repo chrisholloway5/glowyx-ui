@@ -75,13 +75,19 @@ describe("What the guide names", () => {
 
   it("has every script element, and every frame", () => {
     // Slider's comes from Base UI, above. The others hold data: Breadcrumbs Menu's and StructuredData's.
-    const scripts = code.flatMap((text) => text.match(/<script\b[^>]*/gi) ?? []);
+    const all = code.flatMap((text) => text.match(/<script\b[^>]*/gi) ?? []);
+    // Those without a nonce are in the page that Sandbox Preview writes for its frame. The guide says what
+    // your policy does to them.
+    expect(all.filter((script) => script === "<script")).toHaveLength(2);
+    expect(frames()).toContain("sandbox-preview");
+    const scripts = all.filter((script) => script !== "<script");
     expect(scripts.filter((script) => !script.includes("application/ld+json"))).toEqual([
       expect.stringContaining("nonce={nonce}"),
     ]);
     expect(scripts).toHaveLength(3);
     expect(pageData()).toEqual(["breadcrumbs-menu"]);
-    expect(code.filter((text) => /<iframe\b/.test(text))).toHaveLength(frames().length);
+    // Sandbox Preview has two files with one, as its frame holds another.
+    expect(code.filter((text) => /<iframe\b/.test(text))).toHaveLength(frames().length + 1);
   });
 
   it("is right that nothing needs eval, or a site that the app hasn't named", () => {

@@ -1,0 +1,14 @@
+{
+  "id": "power-socket-alert",
+  "title": "Power socket with alert",
+  "category": "energy",
+  "tags": [
+    "outlet warning",
+    "outlet problem",
+    "outlet error",
+    "check outlet",
+    "wall socket warning",
+    "wall socket problem"
+  ],
+  "shapes": [{ "part": "power-socket" }, { "part": "badge-alert" }]
+}

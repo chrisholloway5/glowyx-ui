@@ -1,0 +1,59 @@
+@import "tailwindcss";
+@import "glowyx-ui/theme-only.css";
+@import "./glowyx-ui.css";
+@import "./look.css";
+@import "./drawing.css";
+
+/* `dark:` follows the class that ThemeScript sets, and not the device. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Drawing paper by day, a green board by night, and one kind of line for all that is ruled on them. */
+:root {
+  --glowyx-light-background: oklch(0.977 0.012 155);
+  --glowyx-light-muted: oklch(0.95 0.016 155);
+  --glowyx-dark-background: oklch(0.19 0.022 160);
+  --glowyx-dark-card: oklch(0.225 0.024 160);
+  --glowyx-dark-popover: oklch(0.24 0.024 160);
+  --glowyx-dark-muted: oklch(0.27 0.024 160);
+  /* The tall letters of a technical drawing look small for their size, so headings are larger than elsewhere. */
+  --glowyx-heading-weight: 500;
+  --glowyx-text-title-sm-size: 1.5rem;
+  --glowyx-text-title-md-size: 1.625rem;
+  --glowyx-text-title-lg-size: 2.125rem;
+  --glowyx-text-title-xl-size: 2.5rem;
+  --glowyx-text-title-sm-line: 1.1;
+  --glowyx-text-title-md-line: 1.1;
+  --glowyx-text-title-lg-line: 1.05;
+  --glowyx-text-title-xl-line: 1;
+}
+
+/*
+ * How high the strip at the top is, and on a narrow screen the list of headings below it. It stands here, and
+ * not only in the script that measures them, so that a link to a heading stops below both from the start.
+ */
+html {
+  --glowyx-inset-top: 3.5rem;
+  /* The padding below keeps it clear, so what has a margin for it leaves that out. */
+  --glowyx-kept-top: var(--glowyx-inset-top);
+  /* biome-ignore lint/complexity/noImportantStyles: over the style attribute, where the script adds its own measure to this one */
+  scroll-padding-top: calc(var(--glowyx-inset-top) + 0.5rem) !important;
+}
+@media (width < 80rem) {
+  html:has([data-slot="table-of-contents"]) {
+    --glowyx-inset-top: 6.25rem;
+  }
+}
+
+@layer base {
+  * {
+    border-color: color-mix(in oklab, var(--border), var(--foreground) var(--glowyx-depth-ink, 0%));
+  }
+}
+
+.lettering {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  /* A word that is wider than a phone breaks, and doesn't push the page wider. */
+  overflow-wrap: anywhere;
+}

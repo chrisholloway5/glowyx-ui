@@ -1,0 +1,17 @@
+{
+  "id": "hand-coin-search",
+  "title": "Hand with coin search",
+  "category": "payments",
+  "tags": [
+    "find payout",
+    "look for payout",
+    "browse payout",
+    "payout lookup",
+    "find donation",
+    "look for donation"
+  ],
+  "shapes": [
+    { "part": "hand-coin-beside" },
+    { "part": "badge-search", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

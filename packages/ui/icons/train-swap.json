@@ -1,0 +1,14 @@
+{
+  "id": "train-swap",
+  "title": "Train with two arrows",
+  "category": "rail",
+  "tags": [
+    "transfer train",
+    "exchange train",
+    "swap train",
+    "replace train",
+    "transfer railway",
+    "exchange railway"
+  ],
+  "shapes": [{ "part": "train" }, { "part": "badge-swap" }]
+}

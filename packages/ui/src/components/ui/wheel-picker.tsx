@@ -83,9 +83,9 @@ const LookContext = createContext<Look>({
 });
 
 const sizeClasses = {
-  sm: "text-[0.8125rem] [--glowyx-wheel-picker-row:2rem]",
-  md: "text-sm [--glowyx-wheel-picker-row:2.25rem]",
-  lg: "text-base [--glowyx-wheel-picker-row:2.75rem]",
+  sm: "text-[0.8125rem] [--glowyx-wheel-picker-row:var(--glowyx-wheel-picker-row-height,2rem)]",
+  md: "text-sm [--glowyx-wheel-picker-row:var(--glowyx-wheel-picker-row-height,2.25rem)]",
+  lg: "text-base [--glowyx-wheel-picker-row:var(--glowyx-wheel-picker-row-height,2.75rem)]",
 };
 
 /**
@@ -132,7 +132,7 @@ export const WheelPicker = forwardRef<HTMLDivElement, WheelPickerProps>(function
           aria-hidden="true"
           data-slot="wheel-picker-band"
           className={cn(
-            "absolute inset-x-0 top-1/2 -z-10 h-(--glowyx-wheel-picker-row) -translate-y-1/2 rounded-md",
+            "absolute inset-x-0 top-1/2 -z-10 h-(--glowyx-wheel-picker-row) -translate-y-1/2 rounded-(--glowyx-wheel-picker-radius,--theme(--radius-md))",
             // The clear line is what forced colours draw when they take the fill away.
             "border border-transparent bg-muted",
             invalid &&
@@ -212,8 +212,11 @@ const Row = memo(function Row({ id, place, label, selected, marked, disabled, co
       aria-disabled={disabled || undefined}
       aria-hidden={copy || undefined}
       className={cn(rowClasses)}
+      // A server and a browser can know a language's AM, or a month, by two names.
+      suppressHydrationWarning
     >
       <span
+        suppressHydrationWarning
         // "8 in" keeps its order on a page that runs from right to left.
         dir="auto"
         data-slot="wheel-picker-item-text"
@@ -369,9 +372,14 @@ function Column<Value extends WheelPickerValue>(
     if (roll.asked && open >= 0 && items[at]) setValue(items[at].value);
   });
 
-  /** Browsers say it a moment later. By then the next key may have sent it on to another row. */
+  /**
+   * Browsers say it a moment later. By then the next key may have sent it on to another row. Under a held
+   * key Safari says it of the roll before when the next one is more than halfway, so near isn't there yet.
+   */
   const onScrollEnd = useStableCallback(() => {
-    if (roll.target === null || roll.target === placeNow()) settle();
+    const { target } = roll;
+    const top = box.current?.scrollTop ?? 0;
+    if (target === null || Math.abs(top - target * rowHeight()) < 1) settle();
   });
 
   /**
@@ -410,8 +418,8 @@ function Column<Value extends WheelPickerValue>(
   /** Where the next key starts: at the row it is going to, if it is on its way. */
   const fromPlace = () => roll.target ?? (roll.moving ? placeNow() : roll.rest);
 
-  /** Moves by the keys or by a press. */
-  const goTo = (place: number) => {
+  /** Moves by the keys or by a press, or by a key that is held down. */
+  const goTo = (place: number, isHeld = false) => {
     const last = copies * count - 1;
     const wanted = Math.min(Math.max(place, 0), last);
     const from = fromPlace();
@@ -426,6 +434,13 @@ function Column<Value extends WheelPickerValue>(
     if (!next || isOff(to)) return;
     if (to !== from) onValueChanging?.(next.value);
     roll.asked = true;
+    const element = box.current;
+    if (isHeld && element && to !== from) {
+      // Chrome begins a roll anew when it is sent on, and under a held key it would never get anywhere. So it stands
+      // on the row before at once. On a wheel that goes round that is one in the middle, or it would come to an end.
+      if (copies > 1) to = home + mod(to, count);
+      element.scrollTop = (to - by) * rowHeight();
+    }
     rollTo(to);
   };
 
@@ -499,7 +514,7 @@ function Column<Value extends WheelPickerValue>(
       className={cn(
         "relative min-w-0 flex-auto",
         // The row that a key moves, and not the whole column, whose faded ends would fade a ring too.
-        "before:pointer-events-none before:absolute before:inset-x-0 before:top-1/2 before:z-10 before:h-(--glowyx-wheel-picker-row) before:-translate-y-1/2 before:rounded-md before:content-['']",
+        "before:pointer-events-none before:absolute before:inset-x-0 before:top-1/2 before:z-10 before:h-(--glowyx-wheel-picker-row) before:-translate-y-1/2 before:rounded-(--glowyx-wheel-picker-radius,--theme(--radius-md)) before:content-['']",
         "has-focus-visible:before:ring-(length:--glowyx-ring-width,3px) has-focus-visible:before:ring-ring",
         invalid && "has-focus-visible:before:ring-destructive",
         className,
@@ -580,7 +595,7 @@ function Column<Value extends WheelPickerValue>(
           }
           event.preventDefault();
           if (isStill || count === 0) return;
-          if (keys[key]) goTo(keys[key](fromPlace()));
+          if (keys[key]) goTo(keys[key](fromPlace()), event.repeat);
           else if (isChoice) goTo(fromPlace());
           else type(plain(key));
         }}
@@ -656,6 +671,8 @@ const columnProps = ({ partProps }: Pick<UseFieldGroupReturn, "partProps">, name
   "aria-label": name,
   "aria-required": partProps["aria-required"],
   "data-field-group-part": "",
+  // The name of the column for AM and PM has both words in it.
+  suppressHydrationWarning: true,
 });
 
 /** The wheel and the form's side of it. */

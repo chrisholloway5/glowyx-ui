@@ -94,9 +94,10 @@ function mark(icon: ReactNode) {
 }
 
 const variantClasses = {
-  underline: "underline decoration-current/75 hover:decoration-2 hover:decoration-current",
+  underline:
+    "underline decoration-current/75 hover:decoration-[length:calc(var(--glowyx-link-line,1px)+1px)] hover:decoration-current",
   quiet:
-    "no-underline decoration-current hover:underline focus-visible:underline hover:decoration-1",
+    "no-underline decoration-current hover:underline focus-visible:underline hover:decoration-(length:--glowyx-link-line,1px)",
   plain: "no-underline",
 } as const;
 
@@ -144,13 +145,13 @@ export const Link = forwardRef<HTMLElement, LinkProps>(function Link(
     "link",
     cn(
       // The first class holds hidden text, which would otherwise escape a scrolling container.
-      "[:where(&:has(.sr-only))]:relative wrap-break-word rounded-sm underline-offset-[0.2em]",
+      "[:where(&:has(.sr-only))]:relative wrap-break-word rounded-sm underline-offset-(--glowyx-link-offset,0.2em)",
       // An outline and not a ring: it goes round both parts of a link that breaks over two lines, leaves
       // the lines above and below in sight, and is drawn in forced colours too.
       "outline-ring focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-offset-2",
       leads
         ? [
-            "cursor-(--glowyx-cursor-action,pointer) decoration-1 transition-[text-decoration-color] duration-150 motion-reduce:transition-none",
+            "cursor-(--glowyx-cursor-action,pointer) decoration-(length:--glowyx-link-line,1px) transition-[text-decoration-color] duration-150 motion-reduce:transition-none",
             variantClasses[variant],
             textClasses({ tone }),
             visited &&

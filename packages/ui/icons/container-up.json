@@ -1,0 +1,14 @@
+{
+  "id": "container-up",
+  "title": "Container with arrow up",
+  "category": "logistics",
+  "tags": [
+    "upload shipping container",
+    "shipping container up",
+    "send shipping container",
+    "raise shipping container",
+    "upload freight",
+    "freight up"
+  ],
+  "shapes": [{ "part": "container" }, { "part": "badge-arrow-up" }]
+}

@@ -97,7 +97,11 @@ const Y = "var(--glowyx-image-magnifier-y, 50%)";
 
 const radii = { sm: "3rem", md: "4.5rem", lg: "6.5rem" } as const;
 
-const corners = { rounded: "rounded-xl", square: "rounded-none", circle: "rounded-full" } as const;
+const corners = {
+  rounded: "rounded-(--glowyx-image-radius,var(--glowyx-radius-media,--theme(--radius-xl)))",
+  square: "rounded-none",
+  circle: "rounded-full",
+} as const;
 
 /** How long, in ms, and how still a mouse has to be, in px, before it is more than passing by. */
 const REST = 80;
@@ -439,7 +443,7 @@ export const ImageMagnifier = forwardRef<HTMLElement, ImageMagnifierProps>(funct
                 className={cn(
                   layerClasses,
                   popupClasses.shadow,
-                  "top-0 z-10 overflow-hidden rounded-xl border border-border bg-popover",
+                  "top-0 z-10 overflow-hidden rounded-(--glowyx-image-magnifier-radius,--theme(--radius-xl)) border border-border bg-popover",
                   side === "end" ? "start-full ms-4" : "end-full me-4",
                 )}
                 style={

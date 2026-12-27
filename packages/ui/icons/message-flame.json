@@ -1,0 +1,17 @@
+{
+  "id": "message-flame",
+  "title": "Message with flame",
+  "category": "communication",
+  "tags": [
+    "hot comment",
+    "comment heat",
+    "popular comment",
+    "trending comment",
+    "hot chat",
+    "chat heat"
+  ],
+  "shapes": [
+    { "part": "message" },
+    { "part": "badge-flame", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
+}

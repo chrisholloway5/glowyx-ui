@@ -1,0 +1,14 @@
+{
+  "id": "database-cog",
+  "title": "Database settings",
+  "category": "data",
+  "tags": [
+    "records settings",
+    "configure records",
+    "manage records",
+    "records options",
+    "storage settings",
+    "configure storage"
+  ],
+  "shapes": [{ "part": "database" }, { "part": "badge-gear" }]
+}

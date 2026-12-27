@@ -1,0 +1,15 @@
+{
+  "id": "molecule-ammonia",
+  "title": "Ammonia molecule",
+  "category": "science",
+  "tags": ["nitrogen and hydrogen", "molecule", "chemistry", "structure", "atoms"],
+  "shapes": [
+    { "role": "body", "circle": [12, 6.75, 4.5] },
+    { "role": "body", "circle": [4.5, 18, 2.25] },
+    { "role": "body", "circle": [12, 19.5, 2.25] },
+    { "role": "body", "circle": [19.5, 18, 2.25] },
+    { "role": "line", "line": [9, 10.25, 6, 16.25] },
+    { "role": "line", "line": [12, 11.25, 12, 17.25] },
+    { "role": "line", "line": [15, 10.25, 18, 16.25] }
+  ]
+}

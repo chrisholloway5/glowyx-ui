@@ -1,0 +1,7 @@
+{
+  "id": "gem-dollar",
+  "title": "Gem with dollar sign",
+  "category": "games",
+  "tags": ["gem price", "gem cost", "paid gem", "gem payment", "jewel price", "jewel cost"],
+  "shapes": [{ "part": "gem" }, { "part": "badge-dollar" }]
+}

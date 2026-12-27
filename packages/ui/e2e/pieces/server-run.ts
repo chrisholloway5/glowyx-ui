@@ -1,6 +1,7 @@
 /**
- * One half of server.ts, in a process of its own: `render` without a browser's globals, or `hydrate`
- * with jsdom's. Reads its job from the file it is given, and writes what it found back to it.
+ * One part of server.ts, in a process of its own: `render` without a browser's globals, `hydrate` with
+ * jsdom's, or `compare`, which renders once more where and when the browser is. Reads its job from the file
+ * it is given, and writes what it found back to it.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
@@ -8,6 +9,7 @@ import { format } from "node:util";
 import type * as hydrating from "./app/hydrate.ts";
 import type * as rendering from "./app/render.ts";
 import type { Shown } from "./list.ts";
+import { writeInOtherWords } from "./other-words.ts";
 
 export interface Page extends Shown {
   html?: string;
@@ -15,7 +17,7 @@ export interface Page extends Shown {
 }
 
 export interface Job {
-  phase: "render" | "hydrate";
+  phase: "render" | "hydrate" | "compare";
   /** The module to run. */
   module: string;
   pages: Page[];
@@ -29,6 +31,19 @@ class Observer {
   takeRecords() {
     return [];
   }
+}
+
+/** Makes it a day later for this process, as when somebody reads a page that was made yesterday. */
+function comeLater(): void {
+  const day = 26 * 60 * 60 * 1000;
+  const now = Date.now;
+  const Clock = Date;
+  globalThis.Date = new Proxy(Clock, {
+    construct: (target, args) =>
+      args.length === 0 ? new target(now() + day) : Reflect.construct(target, args),
+    apply: () => new Clock(now() + day).toString(),
+  });
+  Clock.now = () => now() + day;
 }
 
 /** Makes this process a browser of somebody in another country, a day after the server sent the page. */
@@ -70,7 +85,17 @@ async function becomeBrowser(say: (text: string) => void): Promise<void> {
   URL.createObjectURL = () => `blob:http://localhost/${++blobs}`;
   URL.revokeObjectURL = () => {};
   window.Element.prototype.getAnimations ??= () => [];
+  // Every browser has these, and jsdom, which lays nothing out, has none.
+  for (const name of ["scroll", "scrollTo", "scrollBy", "scrollIntoView"] as const) {
+    window.Element.prototype[name] ??= () => {};
+  }
   window.HTMLCanvasElement.prototype.getContext = () => null;
+  // It plays nothing, and says so each time. Here a film is one that hasn't come yet.
+  Object.assign(window.HTMLMediaElement.prototype, {
+    play: () => new Promise<void>(() => {}),
+    pause: () => {},
+    load: () => {},
+  });
   // In a browser a video that comes with `muted` in its HTML is muted. React compares the two.
   const muted = Object.getOwnPropertyDescriptor(window.HTMLMediaElement.prototype, "muted");
   Object.defineProperty(window.HTMLMediaElement.prototype, "muted", {
@@ -81,15 +106,8 @@ async function becomeBrowser(say: (text: string) => void): Promise<void> {
   });
   window.addEventListener("error", (event) => say(String(event.error ?? event.message)));
 
-  const day = 26 * 60 * 60 * 1000;
-  const now = Date.now;
-  const Clock = Date;
-  global.Date = new Proxy(Clock, {
-    construct: (target, args) =>
-      args.length === 0 ? new target(now() + day) : Reflect.construct(target, args),
-    apply: () => new Clock(now() + day).toString(),
-  });
-  Clock.now = () => now() + day;
+  comeLater();
+  writeInOtherWords();
   // Whoever names no locale gets the visitor's.
   const elsewhere = <T extends object>(target: T) =>
     new Proxy(target, {
@@ -110,7 +128,7 @@ async function becomeBrowser(say: (text: string) => void): Promise<void> {
   }
   Number.prototype.toLocaleString = elsewhere(Number.prototype.toLocaleString);
   for (const name of ["toLocaleString", "toLocaleDateString", "toLocaleTimeString"] as const) {
-    Clock.prototype[name] = elsewhere(Clock.prototype[name]);
+    Date.prototype[name] = elsewhere(Date.prototype[name]);
   }
 }
 
@@ -130,12 +148,24 @@ for (const method of ["error", "warn", "log", "info", "debug"] as const) {
 process.on("uncaughtException", (error) => say(String(error)));
 process.on("unhandledRejection", (error) => say(String(error)));
 
+/** Where two texts part, with a little of what stands before it. */
+function differenceOf(one: string, other: string): string {
+  let at = 0;
+  while (one[at] === other[at]) at++;
+  const near = (text: string) => JSON.stringify(text.slice(Math.max(0, at - 60), at + 60));
+  return `${near(one)} is ${near(other)}`;
+}
+
 if (job.phase === "hydrate") await becomeBrowser(say);
+if (job.phase === "compare") comeLater();
 const module = await import(pathToFileURL(job.module).href);
 for (page of job.pages) {
   try {
     if (job.phase === "render") {
       page.html = await (module as typeof rendering).render(page.id, page.show);
+    } else if (job.phase === "compare") {
+      const html = await (module as typeof rendering).render(page.id, page.show);
+      if (page.html !== undefined && html !== page.html) say(differenceOf(page.html, html));
     } else if (page.html !== undefined) {
       await (module as typeof hydrating).hydrate(page.id, page.show, page.html, (error) =>
         say(String(error)),

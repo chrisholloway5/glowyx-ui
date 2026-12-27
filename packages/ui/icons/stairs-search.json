@@ -1,0 +1,18 @@
+{
+  "id": "stairs-search",
+  "title": "Stairs search",
+  "category": "buildings",
+  "tags": [
+    "find stairs",
+    "look for stairs",
+    "browse stairs",
+    "stairs lookup",
+    "find steps",
+    "look for steps"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "stairs-beside" },
+    { "part": "badge-search", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

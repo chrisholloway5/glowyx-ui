@@ -89,4 +89,24 @@ export default {
   },
   accessibility:
     "With repeats, the default, it is aria-hidden and inert: nothing in it is read, focused or found by the browser's search, which finds the sentence in the text. With repeats={false} it is a complementary landmark named by label. The large quotation mark is decorative. The text has the colour of the page's text in every look and size.",
+  variables: [
+    {
+      name: "--glowyx-pull-quote-line",
+      default: "2px",
+      description: "How thick the line is.",
+    },
+    {
+      name: "--glowyx-pull-quote-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The line, or the large mark behind the words, which is much paler.",
+      part: ["pull-quote", "pull-quote-mark"],
+    },
+    {
+      name: "--glowyx-pull-quote-width",
+      default: "44%",
+      description:
+        "The least width at a side of a wide column. In a narrow one it takes the whole.",
+    },
+  ],
 } as const satisfies Item;

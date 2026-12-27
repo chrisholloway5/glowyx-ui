@@ -25,6 +25,10 @@ if (root) {
           ]}
         />
       </div>
+      <div style={{ display: "flex", gap: 16 }}>
+        <DatePresets label="Beside something higher" />
+        <div style={{ width: 20, height: 900 }} />
+      </div>
     </main>,
   );
 }

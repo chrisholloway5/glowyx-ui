@@ -1,0 +1,14 @@
+{
+  "id": "laptop-minus",
+  "title": "Laptop with minus",
+  "category": "devices",
+  "tags": [
+    "remove notebook computer",
+    "take away notebook computer",
+    "fewer notebook computer",
+    "less notebook computer",
+    "remove computer",
+    "take away computer"
+  ],
+  "shapes": [{ "part": "laptop" }, { "part": "badge-minus", "inside": true, "move": [-6.75, -9] }]
+}

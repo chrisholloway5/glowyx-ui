@@ -1,0 +1,10 @@
+{
+  "id": "letter-circle-x",
+  "title": "Letter X in a circle",
+  "category": "letters",
+  "tags": ["x", "capital x", "option x", "answer x"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "letters": ["X", 12, 8.25, 7.5] }
+  ]
+}

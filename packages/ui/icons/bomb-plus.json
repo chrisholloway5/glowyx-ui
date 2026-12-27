@@ -1,0 +1,7 @@
+{
+  "id": "bomb-plus",
+  "title": "Bomb with plus",
+  "category": "games",
+  "tags": ["add bomb", "new bomb", "create bomb", "extra bomb", "add explosion", "new explosion"],
+  "shapes": [{ "part": "bomb" }, { "part": "badge-plus" }]
+}

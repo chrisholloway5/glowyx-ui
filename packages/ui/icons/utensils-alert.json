@@ -1,0 +1,14 @@
+{
+  "id": "utensils-alert",
+  "title": "Fork and knife with alert",
+  "category": "food",
+  "tags": [
+    "restaurant warning",
+    "restaurant problem",
+    "restaurant error",
+    "check restaurant",
+    "meal warning",
+    "meal problem"
+  ],
+  "shapes": [{ "part": "utensils" }, { "part": "badge-alert" }]
+}

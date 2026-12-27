@@ -1,0 +1,14 @@
+{
+  "id": "birthday-cake-plus",
+  "title": "Birthday cake with plus",
+  "category": "events",
+  "tags": [
+    "add birthday",
+    "new birthday",
+    "create birthday",
+    "extra birthday",
+    "add celebration",
+    "new celebration"
+  ],
+  "shapes": [{ "part": "birthday-cake" }, { "part": "badge-plus" }]
+}

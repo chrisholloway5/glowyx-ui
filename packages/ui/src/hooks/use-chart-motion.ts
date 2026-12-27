@@ -1,7 +1,8 @@
 "use client";
 
-import { type RefObject, useEffect, useState, useSyncExternalStore } from "react";
+import { type RefObject, useEffect, useState } from "react";
 import { flushSync } from "react-dom";
+import { useStore } from "../lib/use-store.js";
 import { useInView } from "./use-in-view.js";
 import { usePageVisible } from "./use-page-visible.js";
 import { useReducedMotion } from "./use-reduced-motion.js";
@@ -215,7 +216,7 @@ export function useChartMotion(
 type Phase = "look" | "wait" | "play" | "done";
 
 function useEntrance(ref: RefObject<Element | null>, wanted: boolean, still: boolean): number {
-  const fromServer = useSyncExternalStore(
+  const fromServer = useStore(
     subscribeToNothing,
     () => false,
     () => true,

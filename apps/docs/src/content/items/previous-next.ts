@@ -109,4 +109,19 @@ export default {
   accessibility:
     'A nav with a name of its own, and in it one or two links. Each reads "Next: Your first page", and the arrow is hidden. The whole card is the link, at least 44px high. In a narrow box the links stand below each other in the order in which Tab reaches them. With shortcuts each link tells screen readers its key.',
   motion: "The arrow moves by 2px under the pointer. With reduced motion it stays.",
+  variables: [
+    {
+      name: "--glowyx-previous-next-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner of a card.",
+      part: ["previous-link", "next-link"],
+    },
+    {
+      name: "--glowyx-previous-next-pad",
+      default: "1rem",
+      description: "The space inside a card.",
+      part: ["previous-link", "next-link"],
+    },
+  ],
 } as const satisfies Item;

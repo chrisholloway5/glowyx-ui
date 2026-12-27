@@ -1,0 +1,17 @@
+{
+  "id": "cpu-lock",
+  "title": "Processor with lock",
+  "category": "hardware",
+  "tags": [
+    "private processor",
+    "locked processor",
+    "protected processor",
+    "secure processor",
+    "private chip",
+    "locked chip"
+  ],
+  "shapes": [
+    { "part": "chip" },
+    { "part": "badge-lock", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

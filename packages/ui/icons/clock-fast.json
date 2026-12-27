@@ -1,0 +1,13 @@
+{
+  "id": "clock-fast",
+  "title": "Save time",
+  "category": "time",
+  "tags": ["quick", "speed", "hurry", "rapid"],
+  "shapes": [
+    { "role": "body", "circle": [14.25, 12, 7.5] },
+    { "role": "cut", "points": [[14.25, 7.75], [14.25, 12], [16.75, 13.5]] },
+    { "role": "line", "line": [2.25, 8.25, 4.5, 8.25] },
+    { "role": "line", "line": [2.25, 12, 3.75, 12] },
+    { "role": "line", "line": [2.25, 15.75, 4.5, 15.75] }
+  ]
+}

@@ -2,7 +2,7 @@
   "id": "prism",
   "title": "Prism",
   "category": "education",
-  "tags": ["optics", "light", "physics", "spectrum", "refraction"],
+  "tags": ["optics", "light", "physics", "spectrum", "refraction", "dispersion"],
   "shapes": [
     {
       "role": "body",

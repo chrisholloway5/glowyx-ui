@@ -1,0 +1,12 @@
+{
+  "id": "resize-handle",
+  "title": "Resize handle",
+  "category": "interface",
+  "tags": ["drag corner", "change size", "grip", "window"],
+  "mirror": true,
+  "shapes": [
+    { "role": "line", "line": [20.25, 3.75, 3.75, 20.25] },
+    { "role": "line", "line": [20.25, 10.5, 10.5, 20.25] },
+    { "role": "line", "line": [20.25, 17.25, 17.25, 20.25] }
+  ]
+}

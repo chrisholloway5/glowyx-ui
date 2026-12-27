@@ -1,7 +1,7 @@
 {
   "id": "cloud-sync",
   "title": "Cloud sync",
-  "category": "connectivity",
+  "category": "cloud",
   "tags": ["synchronize", "synchronise", "update", "saving"],
   "shapes": [
     {

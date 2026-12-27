@@ -1,0 +1,15 @@
+{
+  "id": "globe-lock",
+  "title": "Globe with lock",
+  "category": "connectivity",
+  "tags": [
+    "private website",
+    "locked website",
+    "protected website",
+    "secure website",
+    "private internet",
+    "locked internet"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-lock" }],
+  "allow": { "weight": "a globe is full of lines, and this badge is full too" }
+}

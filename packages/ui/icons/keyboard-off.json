@@ -1,0 +1,14 @@
+{
+  "id": "keyboard-off",
+  "title": "Keyboard off",
+  "category": "devices",
+  "tags": [
+    "no keyboard",
+    "keyboard disabled",
+    "turn off keyboard",
+    "without keyboard",
+    "no typing",
+    "typing disabled"
+  ],
+  "shapes": [{ "part": "keyboard" }, { "part": "slash" }]
+}

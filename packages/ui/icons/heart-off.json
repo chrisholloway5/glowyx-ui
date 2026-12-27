@@ -1,7 +1,7 @@
 {
   "id": "heart-off",
   "title": "Heart off",
-  "category": "interface",
+  "category": "favorites",
   "tags": ["unlike", "remove favorite", "dislike", "remove favourite"],
   "shapes": [{ "part": "heart" }, { "part": "slash" }]
 }

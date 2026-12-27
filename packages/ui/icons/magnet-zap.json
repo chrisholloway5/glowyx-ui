@@ -1,0 +1,14 @@
+{
+  "id": "magnet-zap",
+  "title": "Magnet with bolt",
+  "category": "design",
+  "tags": [
+    "fast snapping",
+    "instant snapping",
+    "snapping power",
+    "snapping automation",
+    "fast attraction",
+    "instant attraction"
+  ],
+  "shapes": [{ "part": "magnet-beside" }, { "part": "badge-bolt" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "metro-lock",
+  "title": "Metro with lock",
+  "category": "rail",
+  "tags": [
+    "private subway",
+    "locked subway",
+    "protected subway",
+    "secure subway",
+    "private underground",
+    "locked underground"
+  ],
+  "shapes": [{ "part": "metro" }, { "part": "badge-lock" }]
+}

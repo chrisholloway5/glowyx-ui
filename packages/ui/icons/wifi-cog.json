@@ -1,0 +1,14 @@
+{
+  "id": "wifi-cog",
+  "title": "Wi-Fi settings",
+  "category": "connectivity",
+  "tags": [
+    "wireless settings",
+    "configure wireless",
+    "manage wireless",
+    "wireless options",
+    "network settings",
+    "configure network"
+  ],
+  "shapes": [{ "part": "wifi" }, { "part": "badge-gear" }]
+}

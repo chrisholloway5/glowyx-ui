@@ -1,0 +1,17 @@
+{
+  "id": "phone-question",
+  "title": "Phone with question mark",
+  "category": "calls",
+  "tags": [
+    "call help",
+    "unknown call",
+    "call missing",
+    "which call",
+    "telephone help",
+    "unknown telephone"
+  ],
+  "shapes": [
+    { "part": "phone" },
+    { "part": "badge-question", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "number-circle-zero",
+  "title": "Zero in a circle",
+  "category": "letters",
+  "tags": ["0", "digit", "count", "badge"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "letters": ["0", 12, 8.25, 7.5] }
+  ]
+}

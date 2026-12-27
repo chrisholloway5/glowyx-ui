@@ -1,0 +1,11 @@
+{
+  "id": "arrow-bend-right-down",
+  "title": "Arrow bend right down",
+  "category": "arrows",
+  "tags": ["arrow bend right down", "turn", "corner", "direction", "path"],
+  "mirror": true,
+  "shapes": [
+    { "role": "line", "points": [[3, 20.25], [15.75, 20.25, 1.5], [15.75, 3.75]], "flip": "y" },
+    { "role": "line", "points": [[10.5, 9], [15.75, 3.75], [21, 9]], "flip": "y" }
+  ]
+}

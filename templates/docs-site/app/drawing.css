@@ -1,0 +1,63 @@
+/* The lines of a drawing keep their width, whatever the size of the drawing is. */
+.drawing path {
+  fill: none;
+  stroke: var(--muted-foreground);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.drawing .ink {
+  stroke: var(--primary);
+  stroke-width: 1.5;
+}
+.drawing .ink-second {
+  stroke: var(--foreground);
+  stroke-width: 1.25;
+}
+.drawing .air {
+  stroke-dasharray: 3 4;
+}
+
+/*
+ * The first page's drawing, from its first point to its last, with a pen of half a millimetre. Its tip is a dash
+ * without a length. Both are measured in the drawing's own units, since a dash of a fixed width comes round again.
+ */
+.drawing .plotted,
+.drawing .plotted-tip {
+  stroke-width: 0.5;
+  vector-effect: none;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .drawing .plotted {
+    stroke-dasharray: 1;
+    animation: plot 4.6s cubic-bezier(0.3, 0, 0.5, 1) both;
+  }
+  .drawing .plotted-tip {
+    stroke: var(--foreground);
+    stroke-width: 2.2;
+    stroke-dasharray: 0 1;
+    animation:
+      plot-tip 4.6s cubic-bezier(0.3, 0, 0.5, 1) both,
+      lift 0.3s 4.6s both;
+  }
+}
+@media print, (prefers-reduced-motion: reduce) {
+  .plotted-tip {
+    display: none;
+  }
+}
+@keyframes plot {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes plot-tip {
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+@keyframes lift {
+  to {
+    opacity: 0;
+  }
+}

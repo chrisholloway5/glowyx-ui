@@ -1,7 +1,7 @@
 {
   "id": "house-user",
   "title": "House with person",
-  "category": "buildings",
+  "category": "home",
   "tags": ["tenant", "resident", "stay home", "home office"],
   "allow": {
     "cut": "the shoulders run out through the floor of the house"

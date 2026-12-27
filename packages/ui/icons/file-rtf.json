@@ -1,0 +1,7 @@
+{
+  "id": "file-rtf",
+  "title": "Rich text file",
+  "category": "files",
+  "tags": ["rtf", "formatted", "letters", "document"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["RTF", 12, 14.25] }]
+}

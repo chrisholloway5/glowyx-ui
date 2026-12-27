@@ -10,6 +10,9 @@ function padding(value: string, view: number): number {
   return value.endsWith("%") ? (size / 100) * view : size;
 }
 
+/** For so many frames after the Tab key the browser may still scroll by itself, as Safari does. */
+const LATE = 10;
+
 /** Scrolls to `place`, and on by what a bar at the edge of the view still covers of `target`. */
 function show(target: HTMLElement, scroller: Element | null, place: number): void {
   const box = scroller ?? pageOf(target);
@@ -68,17 +71,24 @@ export function useFocusInSight(
     let frame = 0;
     /** `:focus-visible` holds for a text field that was clicked, too. */
     let pointed = false;
+    /** The Tab key moves the focus, and not a script, which may scroll next. */
+    let tabbed = false;
     /** What had the focus when the window lost it. It gets it back with the window. */
     let left: EventTarget | null = null;
 
     const focused = (target: HTMLElement) =>
       (target.getRootNode() as Document | ShadowRoot).activeElement === target;
+    // Whatever somebody does next has the last word.
     const onPointer = () => {
       pointed = true;
+      stop();
     };
-    const onKey = () => {
+    const onKey = ({ key }: KeyboardEvent) => {
       pointed = false;
+      tabbed = key === "Tab";
+      stop();
     };
+    const stop = () => cancelAnimationFrame(frame);
     const onLeave = ({ target }: FocusEvent) => {
       left = focused(target as HTMLElement) ? target : null;
     };
@@ -86,23 +96,34 @@ export function useFocusInSight(
       const target = event.target as HTMLElement;
       cancelAnimationFrame(frame);
       if (target === left || pointed || !target.matches(":focus-visible")) return;
-      // The browser scrolls first, and then there is one of us.
-      frame = requestAnimationFrame(() => {
+      let turns = tabbed ? LATE : 1;
+      tabbed = false;
+      let last = Number.NaN;
+      // The browser scrolls first, and then there is one of us. What it scrolls later, it does over our heads.
+      const look = () => {
         if (!focused(target)) return;
-        const to = callback.current(target);
-        if (to === null || Number.isNaN(to)) return;
-        show(target, findScroller(element, "y"), to);
-      });
+        const scroller = findScroller(element, "y");
+        const box = scroller ?? pageOf(target);
+        if (box.scrollTop !== last) {
+          const to = callback.current(target);
+          if (to !== null && !Number.isNaN(to)) show(target, scroller, to);
+          last = box.scrollTop;
+        }
+        if (--turns > 0) frame = requestAnimationFrame(look);
+      };
+      frame = requestAnimationFrame(look);
     };
 
     page.addEventListener("pointerdown", onPointer, true);
     page.addEventListener("keydown", onKey, true);
+    page.addEventListener("wheel", stop, { capture: true, passive: true });
     element.addEventListener("focusout", onLeave);
     element.addEventListener("focusin", onFocus);
     return () => {
       cancelAnimationFrame(frame);
       page.removeEventListener("pointerdown", onPointer, true);
       page.removeEventListener("keydown", onKey, true);
+      page.removeEventListener("wheel", stop, true);
       element.removeEventListener("focusout", onLeave);
       element.removeEventListener("focusin", onFocus);
     };

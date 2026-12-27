@@ -1,0 +1,11 @@
+{
+  "id": "geology-layers",
+  "title": "Rock layers",
+  "category": "science",
+  "tags": ["strata", "physics", "school", "experiment", "principle"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 3.75, 19.5, 16.5, 2.25] },
+    { "role": "cut", "path": "M2.25 9c3.25-2.5 6.5-2.5 9.75 0s6.5 2.5 9.75 0" },
+    { "role": "cut", "path": "M2.25 15c3.25-2.5 6.5-2.5 9.75 0s6.5 2.5 9.75 0" }
+  ]
+}

@@ -257,7 +257,11 @@ export const CommandSnippet = forwardRef<HTMLElement, CommandSnippetProps>(funct
   return usePart(
     "div",
     "command-snippet",
-    cn("w-full min-w-0 rounded-lg border", surfaces[surface], look.text),
+    cn(
+      "w-full min-w-0 rounded-(--glowyx-command-snippet-radius,--theme(--radius-lg)) border",
+      surfaces[surface],
+      look.text,
+    ),
     {
       ...props,
       style: { "--glowyx-command-snippet-lines": most, ...props.style } as CSSProperties,

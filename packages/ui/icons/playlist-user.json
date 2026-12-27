@@ -1,0 +1,14 @@
+{
+  "id": "playlist-user",
+  "title": "Playlist with person",
+  "category": "audio",
+  "tags": [
+    "my playlist",
+    "assigned playlist",
+    "playlist owner",
+    "personal playlist",
+    "my queue",
+    "assigned queue"
+  ],
+  "shapes": [{ "part": "playlist" }, { "part": "badge-user" }]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "file-php",
+  "title": "PHP file",
+  "category": "files",
+  "tags": ["script", "server", "website", "backend"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["PHP", 12, 14.25] }]
+}

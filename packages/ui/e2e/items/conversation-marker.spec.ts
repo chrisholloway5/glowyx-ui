@@ -55,6 +55,8 @@ test("words that wrap fill the room, so that the lines don't stand far away from
 }) => {
   const root = await open(page, "Handoff");
   const free = await root.evaluate((el) => {
+    // For a fair last row WebKit takes one word more out of the first, which has the room all the same.
+    for (const part of el.querySelectorAll<HTMLElement>("*")) part.style.textWrapStyle = "auto";
     const [before, after] = [...el.querySelectorAll("[data-slot=conversation-marker-line]")].map(
       (line) => line.getBoundingClientRect(),
     );

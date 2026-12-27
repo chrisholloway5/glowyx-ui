@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { seenFromLeft } from "./page.js";
 
 const open = fixture("../items/order-card.fixture");
 
@@ -41,4 +42,29 @@ test("a long number wraps, nothing leaves the card, and a narrow row is a card",
     expect(over, `${width}`).toEqual([]);
     expect(stacked, `${width}`).toBe(width < 480);
   }
+});
+
+test("the state stays readable at 320 px with text of twice the size, above the total", async ({
+  page,
+}) => {
+  await open(page);
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = "200%";
+  });
+  const card = page.locator("#w320 [data-slot=order-card]");
+  const state = await card.locator("[data-slot=order-card-main]").boundingBox();
+  const total = await card.locator("[data-slot=order-card-total]").boundingBox();
+  if (!state || !total) throw new Error("Both are in the card.");
+  expect(state.width).toBeGreaterThan(200);
+  expect(total.y).toBeGreaterThanOrEqual(state.y + state.height);
+});
+
+test("the day keeps its order on a page from right to left in another language", async ({
+  page,
+}) => {
+  await open(page);
+  await page.evaluate(() => {
+    document.documentElement.dir = "rtl";
+  });
+  expect(await seenFromLeft(page.locator("#w900 [data-slot=order-card-date]"))).toBe("18 Dec 2026");
 });

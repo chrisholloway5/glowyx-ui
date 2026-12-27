@@ -1,0 +1,4 @@
+{
+  "title": "Pip of diamonds, for a card",
+  "shapes": [{ "role": "dot", "path": "M14.25 10.75l4 4.5-4 4.5-4-4.5z" }]
+}

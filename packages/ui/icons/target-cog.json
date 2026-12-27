@@ -1,0 +1,14 @@
+{
+  "id": "target-cog",
+  "title": "Target settings",
+  "category": "charts",
+  "tags": [
+    "goal settings",
+    "configure goal",
+    "manage goal",
+    "goal options",
+    "objective settings",
+    "configure objective"
+  ],
+  "shapes": [{ "part": "target" }, { "part": "badge-gear" }]
+}

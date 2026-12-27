@@ -1,4 +1,3 @@
-import { inflateRawSync } from "node:zlib";
 import { parseSync } from "vite";
 import { describe, expect, it } from "vitest";
 import { iconGroups } from "../../apps/docs/src/lists/groups.ts";
@@ -20,6 +19,7 @@ import { art, styles, svg } from "../icons/styles.ts";
 import { iconFilesOf } from "./assets/icons.ts";
 import { artOf, iconFacts } from "./icons.ts";
 import { iconPages } from "./pages/icons.ts";
+import { unzip } from "./unzip.ts";
 
 /** Ten that differ: lines alone, a dot, a hole, soft lines, a slash, a mirror, a turned part. */
 const TEN = [
@@ -121,48 +121,29 @@ export const b = ${jsxCode(given, look)}`;
   });
 });
 
-/** The files of a zip archive, read from the list at its end as every program does. */
-function unzip(bytes: Buffer): Map<string, string> {
-  const end = bytes.lastIndexOf("PK\x05\x06");
-  const files = new Map<string, string>();
-  let at = bytes.readUInt32LE(end + 16);
-  for (let left = bytes.readUInt16LE(end + 10); left > 0; left -= 1) {
-    expect(bytes.toString("latin1", at, at + 4)).toBe("PK\x01\x02");
-    const packed = bytes.readUInt32LE(at + 20);
-    const length = bytes.readUInt16LE(at + 28);
-    const start = bytes.readUInt32LE(at + 42);
-    const name = bytes.toString("utf8", at + 46, at + 46 + length);
-    expect(bytes.toString("utf8", start + 30, start + 30 + length)).toBe(name);
-    const data = bytes.subarray(start + 30 + length, start + 30 + length + packed);
-    const text = inflateRawSync(data).toString("utf8");
-    expect(text.length > 0).toBe(true);
-    files.set(name, text);
-    at += 46 + length;
-  }
-  expect(at).toBe(end);
-  return files;
-}
-
 describe("the files to fetch and to download", () => {
   const facts = iconFacts().filter(({ id }) => TEN.includes(id));
   const files = iconFilesOf(facts, drawn, "MIT License");
 
-  it("are one of shapes for each style and each category, and the tags", () => {
-    expect(JSON.parse(files.get("icons/solid.json") as string).cup).toEqual(
-      drawn.get("cup")?.solid,
-    );
-    expect(JSON.parse(files.get("icons/categories/time.json") as string)).toEqual({
-      calendar: drawn.get("calendar"),
-    });
-    expect(JSON.parse(files.get("icons/tags.json") as string).calendar).toContain("schedule");
+  it("are the shapes of each category in each style, the names and the tags", () => {
+    const read = (name: string) => JSON.parse(files.get(`icons/${name}.json`) as string);
+    expect(read("solid/time")).toEqual({ calendar: drawn.get("calendar")?.solid });
+    expect(read("names")).toContainEqual(["time", [["calendar", "Calendar"]]]);
+    expect(read("names").flat(2)).toContainEqual(["arrow-right", "Arrow right", 1]);
+    expect(read("tags").calendar).toContain("schedule");
+    // Each shape stands once.
+    const shapes = [...files.keys()].filter((name) => /^icons\/.+\/.+\.json$/.test(name));
+    expect(shapes).toHaveLength(read("names").length * iconStyles.length);
   });
 
-  it("are an archive of all icons and one of each style, with the licence", () => {
-    const all = unzip(files.get("icons/glowyx-icons.zip") as Buffer);
-    expect(all.size).toBe(TEN.length * iconStyles.length + 2);
-    expect(all.get("glowyx-icons/solid/cup.svg")).toBe(svg(drawn.get("cup")?.solid as Art));
+  it("are an archive of each style, with the licence", () => {
+    const archives = [...files.keys()].filter((name) => name.endsWith(".zip"));
+    expect(archives).toHaveLength(iconStyles.length);
     const solid = unzip(files.get("icons/glowyx-icons-solid.zip") as Buffer);
     expect(solid.size).toBe(TEN.length + 2);
-    expect(solid.get("glowyx-icons/LICENSE.txt")).toBe("MIT License");
+    expect(solid.get("glowyx-icons/solid/cup.svg")?.toString()).toBe(
+      svg(drawn.get("cup")?.solid as Art),
+    );
+    expect(solid.get("glowyx-icons/LICENSE.txt")?.toString()).toBe("MIT License");
   });
 });

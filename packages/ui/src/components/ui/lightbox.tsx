@@ -326,8 +326,13 @@ export function Lightbox({
   const triggerOf = useStableCallback((at: number) => {
     const pressed = opener.current.trigger;
     if (pressed && triggers.get(pressed) === at) return pressed;
-    for (const [trigger, index] of triggers) if (index === at) return trigger;
-    return undefined;
+    const those = [...triggers.keys()].filter((trigger) => triggers.get(trigger) === at);
+    // One picture may stand in a row of all and in a review of its own: people go back to where they were.
+    for (let box = pressed?.parentElement; box && those.length > 1; box = box.parentElement) {
+      const near = those.find((trigger) => box?.contains(trigger));
+      if (near) return near;
+    }
+    return those[0];
   });
   const openFrom = useStableCallback((at: number, trigger: HTMLElement, event: MouseEvent) => {
     if (items.length === 0) return;
@@ -1669,7 +1674,7 @@ export const LightboxThumbnails = forwardRef<HTMLDivElement, LightboxThumbnailsP
                 onClick={() => goTo(i)}
                 data-slot="lightbox-thumbnail"
                 className={cn(
-                  "relative grid size-14 shrink-0 cursor-(--glowyx-cursor-action,pointer) place-items-center overflow-hidden rounded-md bg-muted p-0 text-foreground",
+                  "relative grid size-(--glowyx-lightbox-thumb-size,--spacing(14)) shrink-0 cursor-(--glowyx-cursor-action,pointer) place-items-center overflow-hidden rounded-(--glowyx-lightbox-thumb-radius,--theme(--radius-md)) bg-muted p-0 text-foreground",
                   "outline-ring focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-offset-2",
                   "opacity-65 transition-opacity duration-150 hover:opacity-100 focus-visible:opacity-100 motion-reduce:transition-none forced-colors:border",
                   // A line inside it is dark, so that the bright one shows on a bright picture too.
@@ -1678,9 +1683,9 @@ export const LightboxThumbnails = forwardRef<HTMLDivElement, LightboxThumbnailsP
               >
                 {small && (
                   <img
+                    loading="lazy"
                     src={small}
                     alt=""
-                    loading="lazy"
                     draggable={false}
                     data-slot="lightbox-thumbnail-image"
                     className="absolute inset-0 size-full object-cover"

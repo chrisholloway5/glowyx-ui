@@ -1,0 +1,14 @@
+{
+  "id": "gift-x",
+  "title": "Gift with cross",
+  "category": "offers",
+  "tags": [
+    "delete present",
+    "cancel present",
+    "present failed",
+    "close present",
+    "delete gift",
+    "cancel gift"
+  ],
+  "shapes": [{ "part": "gift" }, { "part": "badge-cross" }]
+}

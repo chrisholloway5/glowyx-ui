@@ -1,0 +1,7 @@
+{
+  "id": "task-play",
+  "title": "Task with play",
+  "category": "work",
+  "tags": ["start task", "run task", "play task", "resume task", "start to-do", "run to-do"],
+  "shapes": [{ "part": "task" }, { "part": "badge-play" }]
+}

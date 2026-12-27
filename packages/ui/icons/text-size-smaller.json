@@ -1,0 +1,12 @@
+{
+  "id": "text-size-smaller",
+  "title": "Decrease text",
+  "category": "text",
+  "tags": ["smaller font", "shrink", "accessibility", "reduce"],
+  "shapes": [
+    { "role": "line", "points": [[2.25, 20.25], [8.25, 5.25], [14.25, 20.25]], "r": 0.75 },
+    { "role": "line", "line": [4, 15.75, 12.5, 15.75] },
+    { "role": "line", "line": [18.75, 3.75, 18.75, 12.75] },
+    { "role": "line", "points": [[15.75, 9.75], [18.75, 12.75], [21.75, 9.75]] }
+  ]
+}

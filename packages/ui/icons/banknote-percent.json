@@ -1,0 +1,7 @@
+{
+  "id": "banknote-percent",
+  "title": "Banknote with percent sign",
+  "category": "payments",
+  "tags": ["cash discount", "cash rate", "cash offer", "cash sale", "bill discount", "bill rate"],
+  "shapes": [{ "part": "banknote" }, { "part": "badge-percent" }]
+}

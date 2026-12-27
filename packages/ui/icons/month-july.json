@@ -1,0 +1,7 @@
+{
+  "id": "month-july",
+  "title": "July",
+  "category": "time",
+  "tags": ["jul", "month 7", "calendar page", "summer"],
+  "shapes": [{ "part": "calendar-top" }, { "role": "cut", "letters": ["JUL", 12, 14.25] }]
+}

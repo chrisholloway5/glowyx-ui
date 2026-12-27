@@ -1,0 +1,10 @@
+{
+  "id": "square-percent",
+  "title": "Square with percent sign",
+  "category": "shapes",
+  "tags": ["box discount", "box rate", "box offer", "box sale", "square discount", "square rate"],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-percent", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

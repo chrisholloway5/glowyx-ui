@@ -1,0 +1,14 @@
+{
+  "id": "mouse-zap",
+  "title": "Mouse with bolt",
+  "category": "devices",
+  "tags": [
+    "fast computer mouse",
+    "instant computer mouse",
+    "computer mouse power",
+    "computer mouse automation",
+    "fast pointer",
+    "instant pointer"
+  ],
+  "shapes": [{ "part": "mouse" }, { "part": "badge-bolt" }]
+}

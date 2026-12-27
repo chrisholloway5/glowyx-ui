@@ -1,0 +1,15 @@
+{
+  "id": "cart-lock",
+  "title": "Cart with lock",
+  "category": "commerce",
+  "tags": [
+    "private basket",
+    "locked basket",
+    "protected basket",
+    "secure basket",
+    "private shopping",
+    "locked shopping"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "cart" }, { "part": "badge-lock" }]
+}

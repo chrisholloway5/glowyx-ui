@@ -1,0 +1,7 @@
+{
+  "id": "file-py",
+  "title": "Python file",
+  "category": "files",
+  "tags": ["python", "script", "notebook", "code"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["PY", 12, 14.25] }]
+}

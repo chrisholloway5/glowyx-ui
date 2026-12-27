@@ -1,0 +1,12 @@
+{
+  "id": "reorder",
+  "title": "Reorder",
+  "category": "interface",
+  "tags": ["sort", "move up", "arrange list", "priority"],
+  "mirror": true,
+  "shapes": [
+    { "role": "body", "rect": [2.25, 2.25, 14.25, 4.5, 1.5] },
+    { "role": "dot", "rect": [6, 9.75, 16.5, 4.5, 1.5] },
+    { "role": "body", "rect": [2.25, 17.25, 14.25, 4.5, 1.5] }
+  ]
+}

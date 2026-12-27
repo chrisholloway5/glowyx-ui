@@ -1,0 +1,14 @@
+{
+  "id": "kanban-filter",
+  "title": "Kanban board with funnel",
+  "category": "work",
+  "tags": [
+    "filter board",
+    "sort board",
+    "narrow board",
+    "board criteria",
+    "filter sprint",
+    "sort sprint"
+  ],
+  "shapes": [{ "part": "kanban" }, { "part": "badge-filter" }]
+}

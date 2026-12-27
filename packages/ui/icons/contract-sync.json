@@ -1,0 +1,14 @@
+{
+  "id": "contract-sync",
+  "title": "Contract with round arrow",
+  "category": "business",
+  "tags": [
+    "refresh agreement",
+    "sync agreement",
+    "update agreement",
+    "renew agreement",
+    "refresh contract",
+    "sync contract"
+  ],
+  "shapes": [{ "part": "contract" }, { "part": "badge-sync" }]
+}

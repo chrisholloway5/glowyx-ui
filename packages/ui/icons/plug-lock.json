@@ -1,0 +1,14 @@
+{
+  "id": "plug-lock",
+  "title": "Plug with lock",
+  "category": "energy",
+  "tags": [
+    "private plug",
+    "locked plug",
+    "protected plug",
+    "secure plug",
+    "private power connection",
+    "locked power connection"
+  ],
+  "shapes": [{ "part": "plug" }, { "part": "badge-lock" }]
+}

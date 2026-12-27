@@ -1,0 +1,14 @@
+{
+  "id": "radiation",
+  "title": "Radiation",
+  "category": "science",
+  "tags": ["radioactive", "trefoil", "danger", "nuclear"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M14 15.5L16.75 20.5a9.75 9.75 0 0 1-9.5 0L10 15.5a4 4 0 0 0 4 0z",
+      "repeat": [3, 12, 12]
+    },
+    { "role": "dot", "circle": [12, 12, 1.75] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "contact-book-x",
+  "title": "Contact book with cross",
+  "category": "people",
+  "tags": [
+    "delete contacts",
+    "cancel contacts",
+    "contacts failed",
+    "close contacts",
+    "delete address book",
+    "cancel address book"
+  ],
+  "shapes": [{ "part": "contact-book" }, { "part": "badge-cross" }]
+}

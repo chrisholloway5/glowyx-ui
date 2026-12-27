@@ -1,0 +1,14 @@
+{
+  "id": "boarding-pass-star",
+  "title": "Boarding pass with star",
+  "category": "aviation",
+  "tags": [
+    "favorite boarding pass",
+    "featured boarding pass",
+    "best boarding pass",
+    "rate boarding pass",
+    "favorite flight ticket",
+    "featured flight ticket"
+  ],
+  "shapes": [{ "part": "boarding-pass" }, { "part": "badge-star" }]
+}

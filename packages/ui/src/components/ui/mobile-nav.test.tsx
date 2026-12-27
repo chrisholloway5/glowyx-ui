@@ -1,9 +1,10 @@
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { StrictMode } from "react";
+import { createRef, StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { DrawerClose } from "./drawer.js";
 import {
   MobileNav,
   MobileNavContent,
@@ -270,6 +271,95 @@ describe("MobileNav", () => {
     document.removeEventListener("click", go);
     expect(pages).toEqual([null]);
     expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it("takes a header of one's own, keeps its name, and begins where it is told", async () => {
+    const first = createRef<HTMLElement>();
+    const onOpenChange = vi.fn();
+    render(
+      <MobileNav onOpenChange={onOpenChange} path="/shop">
+        <MobileNavTrigger />
+        <MobileNavContent
+          from="full"
+          initialFocus={first}
+          header={
+            <>
+              <DrawerClose>Shut</DrawerClose>
+              <MobileNavLink href="#top" className="logo" icon="*">
+                Logo
+              </MobileNavLink>
+            </>
+          }
+        >
+          <MobileNavList>
+            <MobileNavLink ref={first} href="/shop">
+              Shop
+            </MobileNavLink>
+          </MobileNavList>
+        </MobileNavContent>
+      </MobileNav>,
+    );
+    await user.click(trigger());
+    const dialog = await screen.findByRole("dialog", { name: "Menu" });
+    await waitFor(() => expect(within(dialog).getByRole("link", { name: "Shop" })).toHaveFocus());
+    expect(within(dialog).queryByRole("button", { name: "Close" })).toBeNull();
+    expect(dialog.querySelector("[data-slot=mobile-nav-header]")).toBeNull();
+    await expectNoA11yViolations(dialog);
+    // Outside of a list it is a link with the looks it is given, in no list.
+    const logo = within(dialog).getByRole("link", { name: "Logo" });
+    expect(logo.closest("li")).toBeNull();
+    expect(logo).toHaveClass("logo", { exact: true });
+    await user.click(logo);
+    await waitFor(() => expect(content()).toBeNull());
+    expect(onOpenChange).toHaveBeenLastCalledWith(
+      false,
+      expect.objectContaining({ reason: "link-press" }),
+    );
+    await user.click(trigger());
+    await user.click(await screen.findByRole("button", { name: "Shut" }));
+    await waitFor(() => expect(content()).toBeNull());
+  });
+
+  it("marks the current page outside of a list too, but not the pages above it", async () => {
+    const nowhere = createRef<HTMLElement>();
+    const at = (path: string) => (
+      <MobileNav defaultOpen path={path}>
+        <MobileNavTrigger />
+        {/* Nothing has this ref: the focus then goes to the first thing in it. */}
+        <MobileNavContent initialFocus={nowhere} header={null}>
+          <MobileNavLink href="/">Logo</MobileNavLink>
+          <MobileNavList>
+            <MobileNavLink href="/shop">Shop</MobileNavLink>
+          </MobileNavList>
+          <MobileNavFooter>
+            <MobileNavLink href="/contact">Contact</MobileNavLink>
+            <MobileNavLink href="/help" match="prefix">
+              Help
+            </MobileNavLink>
+            <MobileNavLink href="/visit" current={false}>
+              Visit
+            </MobileNavLink>
+          </MobileNavFooter>
+        </MobileNavContent>
+      </MobileNav>
+    );
+    const { rerender } = render(at("/contact"));
+    const current = () =>
+      screen
+        .getAllByRole("link")
+        .filter((link) => link.getAttribute("aria-current") === "page")
+        .map((link) => link.textContent);
+    await waitFor(() => expect(screen.getByRole("link", { name: "Logo" })).toHaveFocus());
+    expect(current()).toEqual(["Contact"]);
+    for (const [path, names] of [
+      ["/", ["Logo"]],
+      ["/contact/map", []],
+      ["/help/returns", ["Help"]],
+      ["/visit", []],
+    ] as const) {
+      rerender(at(path));
+      expect(current(), path).toEqual(names);
+    }
   });
 
   it("stays as its owner says", async () => {

@@ -1,0 +1,14 @@
+{
+  "id": "skull-alert",
+  "title": "Skull with alert",
+  "category": "games",
+  "tags": [
+    "danger warning",
+    "danger problem",
+    "danger error",
+    "check danger",
+    "death warning",
+    "death problem"
+  ],
+  "shapes": [{ "part": "skull-beside" }, { "part": "badge-alert" }]
+}

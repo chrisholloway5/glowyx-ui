@@ -1,0 +1,14 @@
+{
+  "id": "burger-alert",
+  "title": "Burger with alert",
+  "category": "food",
+  "tags": [
+    "hamburger warning",
+    "hamburger problem",
+    "hamburger error",
+    "check hamburger",
+    "fast food warning",
+    "fast food problem"
+  ],
+  "shapes": [{ "part": "burger-beside" }, { "part": "badge-alert" }]
+}

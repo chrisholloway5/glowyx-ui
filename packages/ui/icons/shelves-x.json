@@ -1,0 +1,17 @@
+{
+  "id": "shelves-x",
+  "title": "Shelves with cross",
+  "category": "logistics",
+  "tags": [
+    "delete shelf",
+    "cancel shelf",
+    "shelf failed",
+    "close shelf",
+    "delete stock",
+    "cancel stock"
+  ],
+  "shapes": [
+    { "part": "shelves-beside" },
+    { "part": "badge-cross", "clear": 0, "move": [-1.5, -13.5] }
+  ]
+}

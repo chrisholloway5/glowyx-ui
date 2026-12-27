@@ -1,0 +1,14 @@
+{
+  "id": "power-socket-plus",
+  "title": "Power socket with plus",
+  "category": "energy",
+  "tags": [
+    "add outlet",
+    "new outlet",
+    "create outlet",
+    "extra outlet",
+    "add wall socket",
+    "new wall socket"
+  ],
+  "shapes": [{ "part": "power-socket" }, { "part": "badge-plus" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "window-check",
+  "title": "Window with check",
+  "category": "interface",
+  "tags": [
+    "browser window done",
+    "approved browser window",
+    "confirmed browser window",
+    "browser window complete",
+    "program done",
+    "approved program"
+  ],
+  "shapes": [{ "part": "window" }, { "part": "badge-check", "inside": true, "move": [-6.75, -4.5] }]
+}

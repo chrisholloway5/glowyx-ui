@@ -1,0 +1,14 @@
+{
+  "id": "package-down",
+  "title": "Package with arrow down",
+  "category": "logistics",
+  "tags": [
+    "download parcel",
+    "parcel down",
+    "save parcel",
+    "lower parcel",
+    "download box",
+    "box down"
+  ],
+  "shapes": [{ "part": "package" }, { "part": "badge-arrow-down" }]
+}

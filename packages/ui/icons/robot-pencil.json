@@ -1,0 +1,14 @@
+{
+  "id": "robot-pencil",
+  "title": "Robot edit",
+  "category": "ai",
+  "tags": [
+    "edit robot",
+    "change robot",
+    "rename robot",
+    "write robot",
+    "edit chatbot",
+    "change chatbot"
+  ],
+  "shapes": [{ "part": "robot-beside" }, { "part": "badge-pencil" }]
+}

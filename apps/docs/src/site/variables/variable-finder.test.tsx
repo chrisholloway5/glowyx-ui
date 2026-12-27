@@ -80,6 +80,17 @@ describe("the page of a group of variables", () => {
     expect(screen.getByRole("link", { name: /Colours/ }).getAttribute("aria-current")).toBe("page");
   });
 
+  it("marks the group that it is a part of, and no page", () => {
+    const groups = [{ id: "components", title: "Components", count: 2 }];
+    render(
+      <VariableFinder within="components" groups={groups}>
+        {null}
+      </VariableFinder>,
+    );
+    const link = screen.getByRole("link", { name: /Components/ });
+    expect(link.getAttribute("aria-current")).toBe("true");
+  });
+
   it("looks through all groups, and says how many it found", async () => {
     draw();
     const field = screen.getByRole("searchbox", { name: "Find a variable" });

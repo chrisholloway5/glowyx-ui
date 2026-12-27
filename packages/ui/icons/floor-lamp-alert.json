@@ -1,0 +1,14 @@
+{
+  "id": "floor-lamp-alert",
+  "title": "Floor lamp with alert",
+  "category": "furniture",
+  "tags": [
+    "lamp warning",
+    "lamp problem",
+    "lamp error",
+    "check lamp",
+    "reading light warning",
+    "reading light problem"
+  ],
+  "shapes": [{ "part": "floor-lamp" }, { "part": "badge-alert" }]
+}

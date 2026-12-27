@@ -1,0 +1,14 @@
+{
+  "id": "book-x",
+  "title": "Book with cross",
+  "category": "education",
+  "tags": [
+    "delete book",
+    "cancel book",
+    "book failed",
+    "close book",
+    "delete manual",
+    "cancel manual"
+  ],
+  "shapes": [{ "part": "book" }, { "part": "badge-cross" }]
+}

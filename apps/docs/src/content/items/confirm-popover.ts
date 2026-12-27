@@ -217,4 +217,12 @@ export default {
     "Read as a dialog, named by its question and described by its text. The focus starts on Cancel when it is destructive, else on the action, and stays inside until there is an answer. The Enter key that opened it doesn't answer while it is held down. An error takes the place of the text and is read out at once. On closing, the focus goes back to the trigger, or to the next row when that has gone. The two buttons are 44px high where people point with a finger.",
   motion:
     "It fades and scales in over 150 ms with its arrow. With reduced motion it is there and gone at once.",
+  variables: [
+    {
+      name: "--glowyx-confirm-popover-pad",
+      default: "0.75rem",
+      description: "The space inside it.",
+      part: "confirm-popover-content",
+    },
+  ],
 } as const satisfies Item;

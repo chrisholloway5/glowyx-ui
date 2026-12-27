@@ -1,0 +1,14 @@
+{
+  "id": "book-open-plus",
+  "title": "Open book with plus",
+  "category": "education",
+  "tags": [
+    "add reading",
+    "new reading",
+    "create reading",
+    "extra reading",
+    "add story",
+    "new story"
+  ],
+  "shapes": [{ "part": "book-open" }, { "part": "badge-plus" }]
+}

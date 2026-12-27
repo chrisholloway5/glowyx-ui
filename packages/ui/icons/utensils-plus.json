@@ -1,0 +1,14 @@
+{
+  "id": "utensils-plus",
+  "title": "Fork and knife with plus",
+  "category": "food",
+  "tags": [
+    "add restaurant",
+    "new restaurant",
+    "create restaurant",
+    "extra restaurant",
+    "add meal",
+    "new meal"
+  ],
+  "shapes": [{ "part": "utensils" }, { "part": "badge-plus" }]
+}

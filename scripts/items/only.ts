@@ -8,7 +8,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ENTRIES, repo } from "./load.ts";
 
-const SPECS = "packages/ui/e2e/items";
+const E2E = "packages/ui/e2e";
 
 const hasEntry = (id: string) => existsSync(join(repo, ENTRIES, `${id}.ts`));
 
@@ -23,9 +23,15 @@ export function onlyPieces(asked = process.env.ONLY_PIECES): ReadonlySet<string>
   return new Set(ids);
 }
 
-/** The browser tests of these pieces, from e2e/items, and those of no piece, which hold what all of them share. */
-export const specsOf = (ids: ReadonlySet<string>): string[] =>
-  readdirSync(join(repo, SPECS))
+/**
+ * The browser tests of these pieces, from e2e/items, or of these whole templates, from e2e/templates, and
+ * those of none, which hold what all of them share.
+ */
+export const specsOf = (
+  ids: ReadonlySet<string>,
+  folder: "items" | "templates" = "items",
+): string[] =>
+  readdirSync(join(repo, E2E, folder))
     .filter((name) => name.endsWith(".spec.ts"))
     .filter((name) => {
       const id = name.slice(0, -".spec.ts".length);

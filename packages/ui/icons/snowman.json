@@ -1,0 +1,17 @@
+{
+  "id": "snowman",
+  "title": "Snowman",
+  "category": "events",
+  "tags": ["winter", "snow", "carrot", "kids"],
+  "shapes": [
+    { "role": "body", "circle": [12, 16.5, 5.25] },
+    { "role": "body", "circle": [12, 7.5, 3.75] },
+    { "role": "dot", "rect": [9, 1.5, 6, 2.25, 0.5] },
+    {
+      "role": "dot",
+      "path": "M11 15a1 1 0 1 1 2 0a1 1 0 1 1-2 0zM11 18.25a1 1 0 1 1 2 0a1 1 0 1 1-2 0z"
+    },
+    { "role": "line", "line": [2.25, 11.25, 7.5, 14] },
+    { "role": "line", "line": [21.75, 11.25, 16.5, 14] }
+  ]
+}

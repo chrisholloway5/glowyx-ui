@@ -1,0 +1,14 @@
+{
+  "id": "package-cog",
+  "title": "Package settings",
+  "category": "logistics",
+  "tags": [
+    "parcel settings",
+    "configure parcel",
+    "manage parcel",
+    "parcel options",
+    "box settings",
+    "configure box"
+  ],
+  "shapes": [{ "part": "package" }, { "part": "badge-gear" }]
+}

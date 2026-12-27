@@ -1,0 +1,14 @@
+{
+  "id": "bag-ban",
+  "title": "Shopping bag with stop sign",
+  "category": "commerce",
+  "tags": [
+    "blocked purchase",
+    "no purchase",
+    "forbidden purchase",
+    "not allowed purchase",
+    "blocked order",
+    "no order"
+  ],
+  "shapes": [{ "part": "bag" }, { "part": "badge-ban" }]
+}

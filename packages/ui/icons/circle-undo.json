@@ -1,0 +1,18 @@
+{
+  "id": "circle-undo",
+  "title": "Circle with arrow back",
+  "category": "shapes",
+  "tags": [
+    "restore round",
+    "undo round",
+    "return round",
+    "revert round",
+    "restore circle",
+    "undo circle"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-undo", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

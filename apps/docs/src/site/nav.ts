@@ -1,4 +1,4 @@
-/** A page of the docs: its address after /docs/, and its title. */
+/** A page of the docs: its address after /docs/, or a whole one that begins with a slash, and its title. */
 export type NavPage = readonly [path: string, title: string];
 
 /** A page that holds all pieces of a kind, with their number. */
@@ -40,8 +40,11 @@ export const unpack = (packed: readonly PackedCategory[]): readonly NavCategory[
     }),
   }));
 
-/** The address of a page of the docs. */
-export const docsHref = (path: string) => `/docs/${path}`;
+/** Pages beside the docs that the sidebar and the menu lead to. */
+export const beside: readonly NavPage[] = [["/changelog/", "Changelog"]];
+
+/** The address of a page of the docs, or of one beside them. */
+export const docsHref = (path: string) => (path.startsWith("/") ? path : `/docs/${path}`);
 
 // The host answers without the slash too.
 const ended = (pathname: string) => (pathname.endsWith("/") ? pathname : `${pathname}/`);
@@ -55,9 +58,11 @@ const isAt = (pathname: string) => {
 export const isCurrent = (page: NavPage | NavDoor, pathname: string): boolean =>
   isAt(pathname)(page);
 
-/** Whether the page at `pathname` is one of those behind this door, such as a font's behind Fonts. Components have links of their own. */
+/** Whether the page at `pathname` is one of those behind this door, such as a font's behind Fonts or a version's behind Changelog. Components have links of their own. */
 export const isInside = ([path, , count]: NavPage | NavDoor, pathname: string): boolean =>
-  count !== undefined && path !== "components/" && ended(pathname).startsWith(docsHref(path));
+  (count !== undefined || path.startsWith("/")) &&
+  path !== "components/" &&
+  ended(pathname).startsWith(docsHref(path));
 
 /** The category that has the page at `pathname`: a piece's, or the one with all its pieces. */
 export function categoryAt(nav: readonly NavCategory[], pathname: string): string | undefined {

@@ -1,0 +1,17 @@
+{
+  "id": "memory-card-down",
+  "title": "Memory card with arrow down",
+  "category": "hardware",
+  "tags": [
+    "download sd card",
+    "sd card down",
+    "save sd card",
+    "lower sd card",
+    "download memory",
+    "memory down"
+  ],
+  "shapes": [
+    { "part": "memory-card" },
+    { "part": "badge-arrow-down", "inside": true, "move": [-6.75, -3] }
+  ]
+}

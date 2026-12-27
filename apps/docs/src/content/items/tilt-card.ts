@@ -64,4 +64,13 @@ export default {
     "Tilt Card is a Card, and screen readers and the keyboard use it as one. The light stays behind the words: on the card's own background, the default colours leave muted, link and error text at 4.5:1 or more, in light and dark mode. Touch leaves it flat.",
   motion:
     "One transform turns the card and one gradient slides the light, only while the pointer is over it. With reduced motion the card stays flat and the light fades in.",
+  variables: [
+    {
+      name: "--glowyx-tilt-card-shadow",
+      type: "shadow",
+      default: "0 18px 36px -18px oklch(0 0 0 / calc(0.3 + 0.7 * var(--glow-dark, 0)))",
+      description: "The shadow below the card while it tilts.",
+      part: "card>span",
+    },
+  ],
 } as const satisfies Item;

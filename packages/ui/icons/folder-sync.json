@@ -1,0 +1,14 @@
+{
+  "id": "folder-sync",
+  "title": "Folder with round arrow",
+  "category": "files",
+  "tags": [
+    "refresh directory",
+    "sync directory",
+    "update directory",
+    "renew directory",
+    "refresh files",
+    "sync files"
+  ],
+  "shapes": [{ "part": "folder" }, { "part": "badge-sync" }]
+}

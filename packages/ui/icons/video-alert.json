@@ -1,0 +1,17 @@
+{
+  "id": "video-alert",
+  "title": "Video with alert",
+  "category": "video",
+  "tags": [
+    "video camera warning",
+    "video camera problem",
+    "video camera error",
+    "check video camera",
+    "film warning",
+    "film problem"
+  ],
+  "shapes": [
+    { "part": "video" },
+    { "part": "badge-alert", "inside": true, "scale": 1.25, "move": [-9.75, -6.75] }
+  ]
+}

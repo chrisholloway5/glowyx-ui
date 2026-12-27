@@ -1,0 +1,10 @@
+{
+  "id": "square-flame",
+  "title": "Square with flame",
+  "category": "shapes",
+  "tags": ["hot box", "box heat", "popular box", "trending box", "hot square", "square heat"],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-flame", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

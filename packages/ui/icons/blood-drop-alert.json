@@ -1,0 +1,14 @@
+{
+  "id": "blood-drop-alert",
+  "title": "Blood drop with alert",
+  "category": "medicine",
+  "tags": [
+    "blood warning",
+    "blood problem",
+    "blood error",
+    "check blood",
+    "donation warning",
+    "donation problem"
+  ],
+  "shapes": [{ "part": "blood-drop" }, { "part": "badge-alert" }]
+}

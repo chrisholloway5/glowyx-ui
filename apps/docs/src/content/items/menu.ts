@@ -231,23 +231,32 @@ export default {
       type: "radius",
       default: "var(--glowyx-radius-popup, var(--radius))",
       description: "The corner.",
+      part: "menu-content",
     },
-    { name: "--glowyx-menu-width", default: "8rem", description: "The least width." },
+    {
+      name: "--glowyx-menu-width",
+      default: "8rem",
+      description: "The least width.",
+      part: "menu-content",
+    },
     {
       name: "--glowyx-menu-item-height",
       default: "revert-layer",
       description: "The least height of a row; by itself a row is as high as its text.",
+      part: "menu-item",
     },
     {
       name: "--glowyx-menu-item-pad",
       default: "0.5rem",
       description: "The space at the sides of a row.",
+      part: "menu-item",
     },
     {
       name: "--glowyx-menu-item-radius",
       type: "radius",
       default: "var(--glowyx-radius-item, calc(var(--radius) * 0.75))",
       description: "The corner of a row.",
+      part: "menu-item",
     },
   ],
 } as const satisfies Item;

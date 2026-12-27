@@ -1,0 +1,7 @@
+{
+  "id": "flag-plus",
+  "title": "Flag with plus",
+  "category": "favorites",
+  "tags": ["add flag", "new flag", "create flag", "extra flag", "add goal", "new goal"],
+  "shapes": [{ "part": "flag" }, { "part": "badge-plus" }]
+}

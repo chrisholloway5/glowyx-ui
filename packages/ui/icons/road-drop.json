@@ -1,0 +1,7 @@
+{
+  "id": "road-drop",
+  "title": "Road with drop",
+  "category": "roads",
+  "tags": ["road water", "wet road", "road moisture", "road liquid", "street water", "wet street"],
+  "shapes": [{ "part": "road" }, { "part": "badge-drop" }]
+}

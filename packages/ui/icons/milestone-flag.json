@@ -1,0 +1,15 @@
+{
+  "id": "milestone-flag",
+  "title": "Milestone with flag",
+  "category": "work",
+  "tags": [
+    "report milestone",
+    "mark milestone",
+    "flagged milestone",
+    "important milestone",
+    "report checkpoint",
+    "mark checkpoint"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "milestone" }, { "part": "badge-flag" }]
+}

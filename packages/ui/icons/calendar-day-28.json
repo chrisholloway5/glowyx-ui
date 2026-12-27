@@ -1,0 +1,7 @@
+{
+  "id": "calendar-day-28",
+  "title": "28th of the month",
+  "category": "time",
+  "tags": ["28", "day 28", "date 28", "28th day"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["28", 12, 12.75] }]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "ghs-gas",
+  "title": "Gas under pressure",
+  "category": "signs",
+  "tags": ["cylinder", "ghs", "chemical label", "hazard", "safety"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[12, 1.75], [22.25, 12], [12, 22.25], [1.75, 12]],
+      "close": true,
+      "r": 1.5
+    },
+    {
+      "role": "dot",
+      "path": "M5.75 11h2c.75-1 1.75-1.5 3-1.5h5a2.5 2.5 0 0 1 0 5h-5c-1.25 0-2.25-.5-3-1.5h-2z"
+    }
+  ]
+}

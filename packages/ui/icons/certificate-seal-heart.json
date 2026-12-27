@@ -1,0 +1,14 @@
+{
+  "id": "certificate-seal-heart",
+  "title": "Seal with heart",
+  "category": "law",
+  "tags": [
+    "loved award",
+    "liked award",
+    "award wishlist",
+    "health award",
+    "loved quality mark",
+    "liked quality mark"
+  ],
+  "shapes": [{ "part": "rosette" }, { "part": "badge-heart", "inside": true, "move": [-6.75, -9] }]
+}

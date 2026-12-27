@@ -1,0 +1,10 @@
+{
+  "id": "letter-square-u",
+  "title": "Letter U in a square",
+  "category": "letters",
+  "tags": ["u", "letter u", "key u", "grade u"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 16.5, 3.75] },
+    { "role": "cut", "letters": ["U", 12, 8.25, 7.5] }
+  ]
+}

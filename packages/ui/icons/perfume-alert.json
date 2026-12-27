@@ -1,0 +1,14 @@
+{
+  "id": "perfume-alert",
+  "title": "Perfume with alert",
+  "category": "beauty",
+  "tags": [
+    "fragrance warning",
+    "fragrance problem",
+    "fragrance error",
+    "check fragrance",
+    "scent warning",
+    "scent problem"
+  ],
+  "shapes": [{ "part": "perfume" }, { "part": "badge-alert" }]
+}

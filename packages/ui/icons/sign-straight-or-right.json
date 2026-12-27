@@ -1,0 +1,13 @@
+{
+  "id": "sign-straight-or-right",
+  "title": "Straight or right",
+  "category": "roads",
+  "tags": ["choice", "road sign", "traffic sign", "driving", "direction"],
+  "shapes": [
+    { "part": "disc" },
+    { "role": "cut", "line": [8.25, 6.75, 8.25, 17.25] },
+    { "role": "cut", "points": [[6, 9], [8.25, 6.75], [10.5, 9]] },
+    { "role": "cut", "line": [8.25, 14.25, 16.5, 14.25] },
+    { "role": "cut", "points": [[14.25, 12], [16.5, 14.25], [14.25, 16.5]] }
+  ]
+}

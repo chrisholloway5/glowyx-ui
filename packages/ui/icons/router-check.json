@@ -1,0 +1,14 @@
+{
+  "id": "router-check",
+  "title": "Router with check",
+  "category": "connectivity",
+  "tags": [
+    "router done",
+    "approved router",
+    "confirmed router",
+    "router complete",
+    "hotspot done",
+    "approved hotspot"
+  ],
+  "shapes": [{ "part": "router" }, { "part": "badge-check" }]
+}

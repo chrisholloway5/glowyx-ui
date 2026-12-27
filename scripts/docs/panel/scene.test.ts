@@ -12,7 +12,8 @@ it("draws the usage where that has more to change than the first example", () =>
 it("draws no scene with a file that the site hasn't got", async () => {
   const asking = (await loadItems()).flatMap((item) => {
     // What a comment says about the reader's own files is no request.
-    const code = findPanel(item)?.read.code.replaceAll(/^\s*(?:\/\*\*|\/\/|\*) .*$/gm, "") ?? "";
+    const code =
+      findPanel(item)?.read.code.replaceAll(/^\s*(?:\{?\/\*\*?|\/\/|\*) .*$/gm, "") ?? "";
     const files = code.match(OWN_FILE);
     return files ? [`${item.id}: ${files.join(" ")}`] : [];
   });

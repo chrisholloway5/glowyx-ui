@@ -1,0 +1,14 @@
+{
+  "id": "target-eye",
+  "title": "Target with eye",
+  "category": "charts",
+  "tags": [
+    "view goal",
+    "preview goal",
+    "watch goal",
+    "visible goal",
+    "view objective",
+    "preview objective"
+  ],
+  "shapes": [{ "part": "target" }, { "part": "badge-eye" }]
+}

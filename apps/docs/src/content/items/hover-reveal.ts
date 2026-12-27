@@ -103,6 +103,7 @@ export default {
     "hover-reveal-pointer",
     "hover-reveal-link",
   ],
+  picture: { example: "hover-reveal-team", hover: "Tomasz Wolny" },
   props: [
     { component: "HoverReveal", rows: hoverRevealProps, inherits: renderNote("div") },
     { component: "HoverRevealContent", rows: contentProps, inherits: renderNote("div") },
@@ -137,4 +138,26 @@ export default {
     "The content is there for screen readers all the time, also while it is out of sight. It stays while the focus is inside, also when the pointer goes elsewhere, and one can move onto it. A text that has to scroll is a group with a name, which the arrow keys scroll. The button of touch says whether it is open. The content lies on a scrim that keeps 4.5:1 for text and muted text over any picture. In forced colours it lies on the page's colour with a border.",
   motion:
     "The content slides in within a quarter of a second, and a quick way across turns it round where it is. The picture grows a little with a transform. With an aside the pane unfolds, which lays out the pane and nothing around it. With reduced motion the content only fades in, and the picture doesn't grow.",
+  variables: [
+    {
+      name: "--glowyx-hover-reveal-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner of the picture and of what comes over it.",
+      part: ">div",
+    },
+    {
+      name: "--glowyx-hover-reveal-pad",
+      default: "1rem",
+      description: "The space round the words.",
+      part: "hover-reveal-content>div",
+    },
+    {
+      name: "--glowyx-hover-reveal-duration",
+      type: "time",
+      default: ".25s",
+      description: "How long the content takes to come and to go.",
+      part: "hover-reveal-content>div",
+    },
+  ],
 } as const satisfies Item;

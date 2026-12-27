@@ -1,0 +1,14 @@
+{
+  "id": "server-info",
+  "title": "Server with info",
+  "category": "cloud",
+  "tags": [
+    "about host",
+    "host details",
+    "host information",
+    "more about host",
+    "about machine",
+    "machine details"
+  ],
+  "shapes": [{ "part": "server" }, { "part": "badge-info" }]
+}

@@ -1,15 +1,14 @@
-import { iconGroups } from "../../../apps/docs/src/lists/groups.ts";
-import { iconFacts } from "../icons.ts";
+import { iconFacts, listOf } from "../icons.ts";
 import { HEAD } from "./route.ts";
 import type { PageWriter } from "./types.ts";
 
-/** The names of all drawn icons. Their tags and shapes are fetched, and app/docs/icons has the routes. */
+/**
+ * The names of all drawn icons, for the files that make the pages. A browser gets those of its page,
+ * and fetches the others with their tags and shapes. app/docs/icons has the routes.
+ */
 export const iconPages: PageWriter = () => {
-  const facts = iconFacts();
-  const groups = Object.keys(iconGroups).map((category) => {
-    const rows = facts
-      .filter((one) => one.category === category)
-      .map(({ id, title, mirror }) => JSON.stringify([id, title, ...(mirror ? [1] : [])]));
+  const groups = listOf(iconFacts()).map(([category, names]) => {
+    const rows = names.map((name) => JSON.stringify(name));
     return `  [${JSON.stringify(category)}, [\n    ${rows.join(",\n    ")},\n  ]],\n`;
   });
   return new Map([

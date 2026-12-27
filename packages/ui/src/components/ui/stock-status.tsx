@@ -85,16 +85,16 @@ const looks: Record<
  * Each is a border or a fill in one colour, which forced colours draw in the text's.
  */
 const dotForms: Record<string, string> = {
-  full: "size-(--glowyx-stock-status-dot) rounded-full border-(length:--glowyx-stock-status-half)",
+  full: "size-(--stock-status-dot) rounded-full border-[length:calc(var(--stock-status-dot)/2)]",
   // Its fill is a picture, which forced colours would keep in the state's own colour.
-  half: "size-(--glowyx-stock-status-dot) rounded-full border-[1.5px] bg-[linear-gradient(to_top,var(--glowyx-tone)_50%,transparent_50%)] forced-colors:bg-[linear-gradient(to_top,CanvasText_50%,transparent_50%)] forced-color-adjust-none",
-  ring: "size-(--glowyx-stock-status-dot) rounded-full border-[1.5px]",
-  bar: "w-(--glowyx-stock-status-dot) rounded-full border-t-2",
+  half: "size-(--stock-status-dot) rounded-full border-[1.5px] bg-[linear-gradient(to_top,var(--glowyx-tone)_50%,transparent_50%)] forced-colors:bg-[linear-gradient(to_top,CanvasText_50%,transparent_50%)] forced-color-adjust-none",
+  ring: "size-(--stock-status-dot) rounded-full border-[1.5px]",
+  bar: "w-(--stock-status-dot) rounded-full border-t-2",
 };
 
 const dotSizes = {
-  sm: "[--glowyx-stock-status-dot:0.375rem] [--glowyx-stock-status-half:0.1875rem]",
-  md: "[--glowyx-stock-status-dot:0.5rem] [--glowyx-stock-status-half:0.25rem]",
+  sm: "[--stock-status-dot:var(--glowyx-stock-status-dot-size,0.375rem)]",
+  md: "[--stock-status-dot:var(--glowyx-stock-status-dot-size,0.5rem)]",
 };
 
 function stateOf(
@@ -140,7 +140,11 @@ export const StockStatus = forwardRef<HTMLSpanElement, StockStatusProps>(functio
 
   const wordsAndDetail = (
     <>
-      <span data-slot="stock-status-label" className="font-medium text-foreground">
+      <span
+        data-slot="stock-status-label"
+        className="font-medium text-foreground"
+        suppressHydrationWarning
+      >
         {words}
       </span>{" "}
       {hasDetail && (
@@ -166,6 +170,7 @@ export const StockStatus = forwardRef<HTMLSpanElement, StockStatusProps>(functio
     {
       ...(isDot && {
         title: typeof detail === "string" && hasDetail ? `${words}, ${detail}` : words,
+        suppressHydrationWarning: true,
       }),
       ...props,
       children: isDot ? (
@@ -184,7 +189,7 @@ export const StockStatus = forwardRef<HTMLSpanElement, StockStatusProps>(functio
             )}
           />
           <span data-slot="stock-status-words" className="sr-only">
-            <span>{words}</span>
+            <span suppressHydrationWarning>{words}</span>
             {hasDetail && (
               <span>
                 , <span>{detail}</span>

@@ -1,0 +1,10 @@
+{
+  "id": "ceiling-lamp-up",
+  "title": "Ceiling lamp with arrow up",
+  "category": "furniture",
+  "tags": ["upload light", "light up", "send light", "raise light", "upload lamp", "lamp up"],
+  "shapes": [
+    { "part": "ceiling-lamp-beside" },
+    { "part": "badge-arrow-up", "clear": 0, "move": [-6.75, 0] }
+  ]
+}

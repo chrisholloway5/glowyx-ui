@@ -1,0 +1,13 @@
+{
+  "id": "form",
+  "title": "Form",
+  "category": "interface",
+  "tags": ["input fields", "survey", "fill in", "contact"],
+  "mirror": true,
+  "shapes": [
+    { "role": "line", "line": [2.25, 2.25, 9.75, 2.25] },
+    { "role": "body", "rect": [2.25, 5.25, 19.5, 4.5, 1.5] },
+    { "role": "line", "line": [2.25, 14.25, 12.75, 14.25] },
+    { "role": "body", "rect": [2.25, 17.25, 19.5, 4.5, 1.5] }
+  ]
+}

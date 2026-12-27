@@ -1,0 +1,73 @@
+{
+  "id": "user",
+  "title": "User",
+  "category": "people",
+  "names": ["person", "account"],
+  "shapes": [{ "part": "user" }],
+  "badges": [
+    "alert",
+    "down",
+    "up",
+    "left",
+    "question",
+    "info",
+    "heart",
+    "key",
+    "sync",
+    "share",
+    "ban",
+    "zap",
+    "dollar",
+    "mail",
+    "message",
+    "bell",
+    "eye",
+    "crown",
+    "flag",
+    "sparkle",
+    "moon",
+    "medical",
+    "trend"
+  ],
+  "own": {
+    "dollar": {
+      "tags": [
+        "investor",
+        "person price",
+        "person cost",
+        "paid person",
+        "person payment",
+        "account price",
+        "money",
+        "shares",
+        "finance"
+      ]
+    },
+    "flag": {
+      "tags": [
+        "report person",
+        "mark person",
+        "flagged person",
+        "important person",
+        "report account",
+        "flag user",
+        "abuse",
+        "complain",
+        "moderate"
+      ]
+    },
+    "moon": {
+      "tags": [
+        "shift night",
+        "person at night",
+        "night person",
+        "sleeping person",
+        "person do not disturb",
+        "account at night",
+        "late shift",
+        "schedule",
+        "dark"
+      ]
+    }
+  }
+}

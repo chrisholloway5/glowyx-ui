@@ -1,0 +1,17 @@
+{
+  "id": "circle-at",
+  "title": "Circle with at sign",
+  "category": "shapes",
+  "tags": [
+    "round mention",
+    "round address",
+    "round handle",
+    "tag in round",
+    "circle mention",
+    "circle address"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-at", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { itemPage } from "./page.js";
+import { brokenWords, itemPage } from "./page.js";
 
 const { open } = itemPage("delivery-tracker");
 const engines = { tag: "@engines" };
@@ -56,4 +56,22 @@ test("moves nothing for people who asked for less motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page, "Steps");
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+});
+
+test("what happened stands below its time before large text cuts a word in two", async ({
+  page,
+}) => {
+  await open(page, "Events");
+  const first = page.locator("[data-slot=delivery-tracker-event]").first();
+  const isBelow = () =>
+    first.evaluate((row) => {
+      const [when, what] = [...row.children].map((part) => part.getBoundingClientRect());
+      return (what?.top ?? 0) >= (when?.bottom ?? 0);
+    });
+  expect(await isBelow()).toBe(false);
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = "200%";
+  });
+  expect(await isBelow()).toBe(true);
+  expect(await brokenWords(page.locator("[data-slot=delivery-tracker-what]"))).toEqual([]);
 });

@@ -1,0 +1,7 @@
+{
+  "id": "scissors-dollar",
+  "title": "Scissors with dollar sign",
+  "category": "design",
+  "tags": ["cut price", "cut cost", "paid cut", "cut payment", "haircut price", "haircut cost"],
+  "shapes": [{ "part": "scissors-beside" }, { "part": "badge-dollar" }]
+}

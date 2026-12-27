@@ -1,0 +1,14 @@
+{
+  "id": "credit-card-info",
+  "title": "Credit card with info",
+  "category": "payments",
+  "tags": [
+    "about bank card",
+    "bank card details",
+    "bank card information",
+    "more about bank card",
+    "about payment card",
+    "payment card details"
+  ],
+  "shapes": [{ "part": "card" }, { "part": "badge-info" }]
+}

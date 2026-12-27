@@ -58,11 +58,13 @@ export default {
       type: "number",
       default: "0.35",
       description: "How strong the light is, from 0 to 1.",
+      part: ">div",
     },
     {
       name: "--glowyx-aurora-blur",
       default: "80px",
       description: "How soft the light is; the blur prop comes before it.",
+      part: ">div",
     },
   ],
 } as const satisfies Item;

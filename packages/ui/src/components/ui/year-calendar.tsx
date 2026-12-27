@@ -220,16 +220,16 @@ const sizes = {
   sm: {
     root: "max-w-[60rem] text-[0.6875rem]",
     months: [
-      "gap-x-5 gap-y-4 [--glowyx-year-calendar-day:2rem]",
-      "@min-[23rem]:grid-cols-2 @min-[23rem]:[--glowyx-year-calendar-day:1.5rem]",
+      "gap-x-5 gap-y-4 [--glowyx-year-calendar-day:var(--glowyx-year-calendar-day-height,2rem)]",
+      "@min-[23rem]:grid-cols-2 @min-[23rem]:[--glowyx-year-calendar-day:var(--glowyx-year-calendar-day-height,1.5rem)]",
       "@min-[35rem]:grid-cols-3 @min-[47rem]:grid-cols-4",
     ],
   },
   md: {
     root: "max-w-[72rem] text-xs print:text-[0.6875rem]",
     months: [
-      "gap-x-6 gap-y-5 [--glowyx-year-calendar-day:2.25rem]",
-      "@min-[27rem]:grid-cols-2 @min-[27rem]:[--glowyx-year-calendar-day:1.75rem]",
+      "gap-x-6 gap-y-5 [--glowyx-year-calendar-day:var(--glowyx-year-calendar-day-height,2.25rem)]",
+      "@min-[27rem]:grid-cols-2 @min-[27rem]:[--glowyx-year-calendar-day:var(--glowyx-year-calendar-day-height,1.75rem)]",
       "@min-[41rem]:grid-cols-3 @min-[54rem]:grid-cols-4",
     ],
   },
@@ -260,10 +260,10 @@ function Fills({ kinds }: { kinds: readonly Kind[] }) {
           isLower ? "bottom-px forced-colors:border-b" : "bottom-1/2",
           first ? "start-px" : "start-0",
           last ? "end-px" : "end-0",
-          first && isUpper && "rounded-ss-md",
-          first && isLower && "rounded-es-md",
-          last && isUpper && "rounded-se-md",
-          last && isLower && "rounded-ee-md",
+          first && isUpper && "rounded-ss-(--glowyx-year-calendar-corner)",
+          first && isLower && "rounded-es-(--glowyx-year-calendar-corner)",
+          last && isUpper && "rounded-se-(--glowyx-year-calendar-corner)",
+          last && isLower && "rounded-ee-(--glowyx-year-calendar-corner)",
         )}
       />
     );
@@ -271,8 +271,8 @@ function Fills({ kinds }: { kinds: readonly Kind[] }) {
 }
 
 const chosenClasses = [
-  "bg-primary text-primary-foreground [print-color-adjust:exact]",
-  "shadow-[0_0_14px_-2px_color-mix(in_oklab,--theme(--color-primary)_calc(var(--glow-dark,0)*75%),transparent)]",
+  "bg-(--glowyx-year-calendar-fill,--theme(--color-primary)) text-primary-foreground [print-color-adjust:exact]",
+  "shadow-[0_0_14px_-2px_color-mix(in_oklab,var(--glowyx-year-calendar-fill,--theme(--color-primary))_calc(var(--glow-dark,0)*75%),transparent)]",
   "forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none",
 ].join(" ");
 
@@ -312,20 +312,21 @@ function DayCell({ day, interactive, selectable }: DayCellProps) {
       className={cn(
         "relative isolate h-(--glowyx-year-calendar-day) p-0 text-center tabular-nums",
         // A day that gets the focus must not lie under the heading, which stays at the top.
-        "scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+3.5rem)]",
+        "scroll-mt-(--glowyx-year-calendar-clear)",
         interactive &&
-          "cursor-(--glowyx-cursor-action,pointer) rounded-md focus-visible:z-10 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
+          "cursor-(--glowyx-cursor-action,pointer) rounded-(--glowyx-year-calendar-corner) focus-visible:z-10 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
         interactive &&
           !isFilled &&
           "hover:not-aria-disabled:ring-1 hover:not-aria-disabled:ring-input",
         "aria-disabled:cursor-(--glowyx-cursor-disabled,not-allowed)",
       )}
+      suppressHydrationWarning
     >
       {chosen && chosen !== "selected" && (
         <span
           data-slot="year-calendar-range"
           className={cn(
-            "absolute inset-y-0 -z-20 border-primary/60 border-y bg-primary/12 forced-colors:border-[Highlight]",
+            "absolute inset-y-0 -z-20 border-(color:--glowyx-year-calendar-fill,--theme(--color-primary))/60 border-y bg-(--glowyx-year-calendar-fill,--theme(--color-primary))/12 forced-colors:border-[Highlight]",
             preview && "border-dashed",
             range[chosen],
           )}
@@ -336,7 +337,7 @@ function DayCell({ day, interactive, selectable }: DayCellProps) {
         data-slot="year-calendar-number"
         title={hint}
         className={cn(
-          "flex size-full items-center justify-center rounded-md",
+          "flex size-full items-center justify-center rounded-(--glowyx-year-calendar-corner)",
           day.weekend && kinds.length === 0 && "text-muted-foreground",
           day.today &&
             "font-semibold text-primary ring-1 ring-primary ring-inset forced-colors:border",
@@ -345,6 +346,7 @@ function DayCell({ day, interactive, selectable }: DayCellProps) {
           day.unavailable && !day.beyond && "line-through",
           isFilled && chosenClasses,
         )}
+        suppressHydrationWarning
       >
         {text}
       </span>
@@ -408,7 +410,7 @@ const Month = memo(
     return (
       <div
         data-slot="year-calendar-month"
-        className="relative isolate min-w-0 scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+2.5rem)] break-inside-avoid"
+        className="relative isolate min-w-0 scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+2.5rem)] break-inside-avoid"
       >
         {busy && (
           <span
@@ -430,7 +432,11 @@ const Month = memo(
               {title}
             </button>
           ) : (
-            <span data-slot="year-calendar-month-name" className="inline-block min-h-6 px-1">
+            <span
+              data-slot="year-calendar-month-name"
+              className="inline-block min-h-6 px-1"
+              suppressHydrationWarning
+            >
               {title}
             </span>
           )}
@@ -445,6 +451,7 @@ const Month = memo(
             "aria-multiselectable": selection === "range" || undefined,
           })}
           className="w-full table-fixed border-collapse"
+          suppressHydrationWarning
         >
           <thead data-slot="year-calendar-weekdays">
             <tr data-slot="year-calendar-weekdays-row">
@@ -456,6 +463,7 @@ const Month = memo(
                   aria-label={long}
                   data-slot="year-calendar-weekday"
                   className="h-6 p-0 text-center font-normal text-muted-foreground"
+                  suppressHydrationWarning
                 >
                   {short}
                 </th>
@@ -839,6 +847,9 @@ export const YearCalendar = forwardRef<HTMLDivElement, YearCalendarProps>(functi
       data-disabled={disabled ? "" : undefined}
       className={cn(
         "@container relative min-w-0 text-foreground",
+        // Both once here, as three years have 1,095 days, and each would carry all of it.
+        "[--glowyx-year-calendar-clear:calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+3.5rem)]",
+        "[--glowyx-year-calendar-corner:var(--glowyx-year-calendar-radius,--theme(--radius-md))]",
         "data-disabled:opacity-50 forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
         sizes[size].root,
         className,
@@ -869,7 +880,11 @@ export const YearCalendar = forwardRef<HTMLDivElement, YearCalendarProps>(functi
           "sticky top-[var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))] z-20 @min-[41rem]:static",
         )}
       >
-        <span data-slot="year-calendar-year" className="px-1 font-semibold text-base tabular-nums">
+        <span
+          data-slot="year-calendar-year"
+          className="px-1 font-semibold text-base tabular-nums"
+          suppressHydrationWarning
+        >
           {yearLabel}
         </span>
         <span data-slot="year-calendar-steps" className="flex shrink-0 print:hidden">

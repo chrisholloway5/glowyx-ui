@@ -1,0 +1,17 @@
+{
+  "id": "smartphone-heart",
+  "title": "Smartphone with heart",
+  "category": "devices",
+  "tags": [
+    "loved mobile phone",
+    "liked mobile phone",
+    "mobile phone wishlist",
+    "health mobile phone",
+    "loved cell phone",
+    "liked cell phone"
+  ],
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-heart", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}

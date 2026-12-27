@@ -1,0 +1,14 @@
+{
+  "id": "brain-minus",
+  "title": "Brain with minus",
+  "category": "ai",
+  "tags": [
+    "remove brain",
+    "take away brain",
+    "fewer brain",
+    "less brain",
+    "remove mind",
+    "take away mind"
+  ],
+  "shapes": [{ "part": "brain" }, { "part": "badge-minus" }]
+}

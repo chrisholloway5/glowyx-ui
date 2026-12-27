@@ -1,0 +1,17 @@
+{
+  "id": "bread-x",
+  "title": "Bread with cross",
+  "category": "food",
+  "tags": [
+    "delete bread",
+    "cancel bread",
+    "bread failed",
+    "close bread",
+    "delete bakery",
+    "cancel bakery"
+  ],
+  "shapes": [
+    { "part": "bread-blank" },
+    { "part": "badge-cross", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

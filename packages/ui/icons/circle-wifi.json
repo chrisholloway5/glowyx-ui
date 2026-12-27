@@ -1,0 +1,17 @@
+{
+  "id": "circle-wifi",
+  "title": "Circle with wireless signal",
+  "category": "shapes",
+  "tags": [
+    "wireless round",
+    "connected round",
+    "smart round",
+    "round online",
+    "wireless circle",
+    "connected circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-wifi", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

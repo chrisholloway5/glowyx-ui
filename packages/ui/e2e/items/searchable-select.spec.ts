@@ -1,5 +1,5 @@
 import { expect, type Locator, test } from "@playwright/test";
-import { fixture } from "../support.js";
+import { fixture, settled } from "../support.js";
 
 const open = fixture("../items/searchable-select.fixture");
 
@@ -10,11 +10,8 @@ const box = async (locator: Locator) => {
 };
 
 /** Its box once it has stopped growing. */
-async function settled(locator: Locator) {
-  await expect(locator).toBeVisible();
-  await locator.evaluate((element) =>
-    Promise.all(element.getAnimations().map((animation) => animation.finished)),
-  );
+async function boxAtRest(locator: Locator) {
+  await settled(locator);
   return box(locator);
 }
 
@@ -39,7 +36,7 @@ test("letters typed on the closed trigger all reach the search, and the popup ke
   await expect(search).toHaveValue("long");
   await expect(page.getByRole("option")).toHaveText(["The long room below the roof"]);
   const popup = page.getByRole("dialog");
-  const { width } = await settled(popup);
+  const { width } = await boxAtRest(popup);
   // Wider than the trigger, as the longest entry is.
   expect(width).toBeGreaterThan(205);
   await search.fill("room 1");
@@ -79,7 +76,7 @@ test("above its trigger, the search stays where it is while the list gets shorte
   await page.getByRole("combobox", { name: "Low" }).click();
   const popup = page.getByRole("dialog");
   await expect(popup).toHaveAttribute("data-side", "top");
-  const before = await settled(popup);
+  const before = await boxAtRest(popup);
   await page.keyboard.type("roof");
   await expect(page.getByRole("option")).toHaveCount(1);
   expect(await box(popup)).toEqual(before);

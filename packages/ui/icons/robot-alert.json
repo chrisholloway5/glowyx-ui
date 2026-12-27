@@ -1,0 +1,14 @@
+{
+  "id": "robot-alert",
+  "title": "Robot with alert",
+  "category": "ai",
+  "tags": [
+    "robot warning",
+    "robot problem",
+    "robot error",
+    "check robot",
+    "chatbot warning",
+    "chatbot problem"
+  ],
+  "shapes": [{ "part": "robot-beside" }, { "part": "badge-alert" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "upload-x",
+  "title": "Upload with cross",
+  "category": "interface",
+  "tags": [
+    "delete upload",
+    "cancel upload",
+    "upload failed",
+    "close upload",
+    "delete send file",
+    "cancel send file"
+  ],
+  "shapes": [{ "part": "upload" }, { "part": "badge-cross" }]
+}

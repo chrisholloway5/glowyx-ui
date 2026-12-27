@@ -220,6 +220,24 @@ describe("SelectionBar", () => {
     expect(screen.queryByRole("button", { name: "Select all 9" })).toBeNull();
   });
 
+  it("keeps that button until a press on another is over, or that would miss", () => {
+    const onClear = vi.fn();
+    render(<SelectAll onClear={onClear} />);
+    act(() => button("Select all 9").focus());
+    fireEvent.click(button("Select all 9"));
+    const clear = button("Clear selection");
+    fireEvent.pointerDown(clear);
+    act(() => clear.focus());
+    expect(button("Select all 9")).toBeInTheDocument();
+    fireEvent.pointerUp(clear);
+    fireEvent.click(clear);
+    expect(onClear).toHaveBeenCalledTimes(1);
+    act(() => {
+      vi.runAllTimers();
+    });
+    expect(screen.queryByRole("button", { name: "Select all 9" })).toBeNull();
+  });
+
   it("knows a running action also when others come and go beside it", async () => {
     let finish = () => {};
     const actions = (first: boolean) => [

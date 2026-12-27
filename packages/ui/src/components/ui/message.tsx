@@ -75,6 +75,10 @@ const authors: Record<From, string> = { user: "You", assistant: "Assistant", sys
 /** The states that a reader has to see. Of the others a screen reader alone is told. */
 const shown: readonly RunStatus[] = ["waiting", "error", "stopped"];
 
+/** A ChatNotice in the message says more of it, unless it is about something else. */
+const besideNotice =
+  "group-has-[>[data-slot=chat-notice]:not([data-kind=info],[data-kind=cut-off])]/message:sr-only";
+
 const defaultHeading = (author: string) => `${author} said`;
 
 /**
@@ -149,7 +153,10 @@ export const Message = forwardRef<HTMLElement, MessageProps>(function Message(
               data-slot="message-status"
               className={
                 isShown
-                  ? "order-1 flex max-w-full items-start gap-1.5 text-[0.8125rem] text-muted-foreground leading-5"
+                  ? cn(
+                      "order-1 flex max-w-full items-start gap-1.5 text-[0.8125rem] text-muted-foreground leading-5",
+                      status !== "waiting" && besideNotice,
+                    )
                   : "sr-only"
               }
             >
@@ -312,6 +319,7 @@ export const MessageTime = forwardRef<HTMLElement, MessageTimeProps>(function Me
     ref,
     {
       dateTime: moment === null ? undefined : new Date(moment).toISOString(),
+      suppressHydrationWarning: true,
       title: wall && formatDate(wall, { locale, hourCycle, dateStyle: "full", timeStyle: "short" }),
     },
   );
@@ -349,16 +357,16 @@ export const MessageContent = forwardRef<HTMLElement, MessageContentProps>(funct
       hasText(props.children) && "whitespace-pre-wrap [unicode-bidi:plaintext]",
       variant === "plain"
         ? [
-            atEnd ? "w-fit max-w-[80%]" : "w-full",
+            atEnd ? "w-fit max-w-(--glowyx-message-width,80%)" : "w-full",
             from === "system" ? "text-muted-foreground" : "text-foreground",
           ]
         : [
-            "rounded-lg forced-colors:border",
+            "rounded-(--glowyx-message-radius,--theme(--radius-lg)) forced-colors:border",
             size === "sm" ? "px-3 py-2" : "px-4 py-2.5",
             variant === "soft"
               ? "w-full bg-muted text-foreground"
               : [
-                  "w-fit max-w-[80%] bg-secondary text-secondary-foreground",
+                  "w-fit max-w-(--glowyx-message-width,80%) bg-secondary text-secondary-foreground",
                   // The corner next to its author.
                   !grouped &&
                     (atEnd

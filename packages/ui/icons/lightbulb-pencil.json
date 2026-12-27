@@ -1,0 +1,14 @@
+{
+  "id": "lightbulb-pencil",
+  "title": "Light bulb edit",
+  "category": "business",
+  "tags": [
+    "edit idea",
+    "change idea",
+    "rename idea",
+    "write idea",
+    "edit suggestion",
+    "change suggestion"
+  ],
+  "shapes": [{ "part": "lightbulb" }, { "part": "badge-pencil" }]
+}

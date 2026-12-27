@@ -1,0 +1,17 @@
+{
+  "id": "cpu-snow",
+  "title": "Processor with snowflake",
+  "category": "hardware",
+  "tags": [
+    "cold processor",
+    "frozen processor",
+    "winter processor",
+    "processor cooling",
+    "cold chip",
+    "frozen chip"
+  ],
+  "shapes": [
+    { "part": "chip" },
+    { "part": "badge-snow", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

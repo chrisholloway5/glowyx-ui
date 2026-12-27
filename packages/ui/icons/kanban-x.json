@@ -1,0 +1,14 @@
+{
+  "id": "kanban-x",
+  "title": "Kanban board with cross",
+  "category": "work",
+  "tags": [
+    "delete board",
+    "cancel board",
+    "board failed",
+    "close board",
+    "delete sprint",
+    "cancel sprint"
+  ],
+  "shapes": [{ "part": "kanban" }, { "part": "badge-cross" }]
+}

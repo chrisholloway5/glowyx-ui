@@ -1,7 +1,7 @@
 {
   "id": "flag-off",
   "title": "Flag off",
-  "category": "interface",
+  "category": "favorites",
   "tags": ["unflag", "clear report", "remove mark", "remove report"],
   "shapes": [
     {

@@ -86,6 +86,7 @@ export default {
     "pulse-ring-live-dot",
     "pulse-ring-map-points",
   ],
+  picture: { example: "pulse-ring-call-button", after: 500 },
   exampleTitles: {
     "pulse-ring-new-feature": "Three pulses round something new",
     "pulse-ring-call-button": "An incoming call",
@@ -99,4 +100,12 @@ export default {
     "The rings are hidden from assistive tech, and a pulse says nothing in words. So the thing inside needs a name that does, such as “Incoming call” or “2 new messages”. What pulses for longer than five seconds needs a way to stop it: a button that sets `paused`. In forced colours one still ring is drawn.",
   motion:
     "The rings grow in their own small drawing, so nothing on the page is laid out again, and what is inside never moves. They wait while they are off-screen or the tab is hidden. When the visitor has asked their system for reduced motion, one ring stands still half way.",
+  variables: [
+    {
+      name: "--glowyx-pulse-ring-line",
+      default: "2px",
+      description: "How thick a ring is when it sets out. It gets thinner on its way.",
+      part: ">rect",
+    },
+  ],
 } as const satisfies Item;

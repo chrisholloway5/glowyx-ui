@@ -1,0 +1,15 @@
+{
+  "id": "settings-undo",
+  "title": "Settings with arrow back",
+  "category": "interface",
+  "tags": [
+    "restore preferences",
+    "undo preferences",
+    "return preferences",
+    "revert preferences",
+    "restore options",
+    "undo options"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "settings" }, { "part": "badge-undo" }]
+}

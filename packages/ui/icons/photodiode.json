@@ -1,0 +1,16 @@
+{
+  "id": "photodiode",
+  "title": "Photodiode",
+  "category": "electronics",
+  "tags": ["light sensor", "circuit symbol", "schematic", "solar"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 15, 5.25, 15] },
+    { "role": "line", "line": [14.25, 15, 21.75, 15] },
+    { "role": "body", "points": [[5.25, 9.75], [14.25, 15], [5.25, 20.25]], "close": true },
+    { "role": "line", "line": [14.25, 9.75, 14.25, 20.25] },
+    { "role": "line", "line": [12, 2.5, 8.25, 6.25] },
+    { "role": "line", "points": [[8.25, 3.25], [8.25, 6.25], [11.25, 6.25]] },
+    { "role": "line", "line": [20.25, 3, 16.5, 6.75] },
+    { "role": "line", "points": [[16.5, 3.75], [16.5, 6.75], [19.5, 6.75]] }
+  ]
+}

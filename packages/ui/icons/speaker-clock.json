@@ -1,0 +1,14 @@
+{
+  "id": "speaker-clock",
+  "title": "Speaker with clock",
+  "category": "audio",
+  "tags": [
+    "loudspeaker history",
+    "recent loudspeaker",
+    "scheduled loudspeaker",
+    "loudspeaker time",
+    "sound box history",
+    "recent sound box"
+  ],
+  "shapes": [{ "part": "speaker" }, { "part": "badge-clock" }]
+}

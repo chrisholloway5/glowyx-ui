@@ -1,0 +1,17 @@
+{
+  "id": "smartphone-camera",
+  "title": "Smartphone with camera",
+  "category": "devices",
+  "tags": [
+    "photo of mobile phone",
+    "mobile phone picture",
+    "scan mobile phone",
+    "mobile phone snapshot",
+    "photo of cell phone",
+    "cell phone picture"
+  ],
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-camera", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}

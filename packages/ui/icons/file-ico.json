@@ -1,0 +1,7 @@
+{
+  "id": "file-ico",
+  "title": "ICO file",
+  "category": "files",
+  "tags": ["favicon", "icon file", "website", "shortcut"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["ICO", 12, 14.25] }]
+}

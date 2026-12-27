@@ -1,0 +1,7 @@
+{
+  "id": "bug-pencil",
+  "title": "Bug edit",
+  "category": "development",
+  "tags": ["edit bug", "change bug", "rename bug", "write bug", "edit defect", "change defect"],
+  "shapes": [{ "part": "bug" }, { "part": "badge-pencil" }]
+}

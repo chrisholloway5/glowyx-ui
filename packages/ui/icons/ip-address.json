@@ -1,0 +1,10 @@
+{
+  "id": "ip-address",
+  "title": "IP address",
+  "category": "connectivity",
+  "tags": ["network address", "location", "internet protocol", "host"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 5.25, 19.5, 13.5, 3] },
+    { "role": "cut", "letters": ["IP", 12, 8.25, 7.5] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "heater-cog",
+  "title": "Heater settings",
+  "category": "appliances",
+  "tags": [
+    "radiator settings",
+    "configure radiator",
+    "manage radiator",
+    "radiator options",
+    "heating settings",
+    "configure heating"
+  ],
+  "shapes": [{ "part": "heater" }, { "part": "badge-gear" }]
+}

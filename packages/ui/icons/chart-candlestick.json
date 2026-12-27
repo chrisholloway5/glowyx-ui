@@ -2,7 +2,7 @@
   "id": "chart-candlestick",
   "title": "Candlestick chart",
   "category": "charts",
-  "tags": ["stocks", "trading", "forex", "price history"],
+  "tags": ["stocks", "trading", "forex", "price history", "stock market"],
   "allow": {
     "pixels": "a wick stands in the middle of its candle, and the candles have their sides on the pixels"
   },

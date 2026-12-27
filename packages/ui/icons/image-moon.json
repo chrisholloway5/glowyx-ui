@@ -1,0 +1,14 @@
+{
+  "id": "image-moon",
+  "title": "Image with moon",
+  "category": "photography",
+  "tags": [
+    "photo at night",
+    "night photo",
+    "sleeping photo",
+    "photo do not disturb",
+    "picture at night",
+    "night picture"
+  ],
+  "shapes": [{ "part": "image" }, { "part": "badge-moon" }]
+}

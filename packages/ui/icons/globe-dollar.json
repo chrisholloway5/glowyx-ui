@@ -1,0 +1,14 @@
+{
+  "id": "globe-dollar",
+  "title": "Globe with dollar sign",
+  "category": "connectivity",
+  "tags": [
+    "website price",
+    "website cost",
+    "paid website",
+    "website payment",
+    "internet price",
+    "internet cost"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-dollar" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "party-popper-check",
+  "title": "Party popper with check",
+  "category": "events",
+  "tags": [
+    "celebration done",
+    "approved celebration",
+    "confirmed celebration",
+    "celebration complete",
+    "confetti done",
+    "approved confetti"
+  ],
+  "shapes": [{ "part": "party-popper" }, { "part": "badge-check" }]
+}

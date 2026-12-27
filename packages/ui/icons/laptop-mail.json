@@ -1,0 +1,14 @@
+{
+  "id": "laptop-mail",
+  "title": "Laptop with envelope",
+  "category": "devices",
+  "tags": [
+    "notebook computer by mail",
+    "email notebook computer",
+    "notebook computer newsletter",
+    "send notebook computer by post",
+    "computer by mail",
+    "email computer"
+  ],
+  "shapes": [{ "part": "laptop" }, { "part": "badge-mail", "inside": true, "move": [-6.75, -9] }]
+}

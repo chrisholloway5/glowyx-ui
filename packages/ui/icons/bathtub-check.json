@@ -1,0 +1,17 @@
+{
+  "id": "bathtub-check",
+  "title": "Bathtub with check",
+  "category": "bathroom",
+  "tags": [
+    "bath done",
+    "approved bath",
+    "confirmed bath",
+    "bath complete",
+    "tub done",
+    "approved tub"
+  ],
+  "shapes": [
+    { "part": "bathtub" },
+    { "part": "badge-check", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

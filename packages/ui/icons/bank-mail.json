@@ -1,0 +1,14 @@
+{
+  "id": "bank-mail",
+  "title": "Bank with envelope",
+  "category": "payments",
+  "tags": [
+    "bank by mail",
+    "email bank",
+    "bank newsletter",
+    "send bank by post",
+    "financial institution by mail",
+    "email financial institution"
+  ],
+  "shapes": [{ "part": "bank" }, { "part": "badge-mail" }]
+}

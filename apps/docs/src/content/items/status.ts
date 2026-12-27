@@ -107,4 +107,12 @@ export default {
     "Plain text to a screen reader: the dot and the icon are hidden, and the word says it all. Where colour may be lost, as in print, take the icon variant, in which each tone has a shape of its own. live makes it a polite status region: keep it on the page and change its word. StatusDot has role img and its label as its name: say near it in words what its colour means, for those who see it but can't tell the colours apart.",
   motion:
     "The pulse is one CSS animation of size and opacity that lays nothing out again, so a table can hold hundreds. With reduced motion it is a ring that stands still. Let few things pulse at a time.",
+  variables: [
+    {
+      name: "--glowyx-status-radius",
+      type: "radius",
+      default: "min(calc(var(--radius) * 4), 0.875rem)",
+      description: "The corner of a status that has a ground or an edge.",
+    },
+  ],
 } as const satisfies Item;

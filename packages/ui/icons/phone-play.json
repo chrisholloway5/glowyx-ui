@@ -1,0 +1,17 @@
+{
+  "id": "phone-play",
+  "title": "Phone with play",
+  "category": "calls",
+  "tags": [
+    "start call",
+    "run call",
+    "play call",
+    "resume call",
+    "start telephone",
+    "run telephone"
+  ],
+  "shapes": [
+    { "part": "phone" },
+    { "part": "badge-play", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

@@ -60,3 +60,10 @@ test("a pair with two values is as high as they are", async ({ page }) => {
     expect(item.y + item.height - last.y - last.height, id).toBeLessThan(2);
   }
 });
+
+test("its pairs stay together beside something higher", async ({ page }) => {
+  await open(page);
+  const [first, second] = [await box(pair(page, "beside", 0)), await box(pair(page, "beside", 1))];
+  expect(second.y - first.y - first.height).toBeLessThan(30);
+  expect(first.height).toBeLessThan(80);
+});

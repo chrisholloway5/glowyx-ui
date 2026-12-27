@@ -1,0 +1,14 @@
+{
+  "id": "globe-plus",
+  "title": "Globe with plus",
+  "category": "connectivity",
+  "tags": [
+    "add website",
+    "new website",
+    "create website",
+    "extra website",
+    "add internet",
+    "new internet"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-plus" }]
+}

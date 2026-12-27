@@ -1,0 +1,18 @@
+{
+  "id": "mail-left",
+  "title": "Mail with arrow left",
+  "category": "mail",
+  "tags": [
+    "mail reply",
+    "previous email",
+    "email back",
+    "incoming email",
+    "receive email",
+    "previous message",
+    "answer",
+    "respond",
+    "back"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "mail" }, { "part": "badge-arrow-left" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "chart-polar",
+  "title": "Polar chart",
+  "category": "charts",
+  "tags": ["rose", "direction", "compare", "graph"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M12 2.25a9.75 9.75 0 0 1 9.75 9.75h-4.5a5.25 5.25 0 0 1-5.25 5.25v4.5a9.75 9.75 0 0 1-9.75-9.75h3a6.75 6.75 0 0 1 6.75-6.75z"
+    },
+    { "role": "cut", "line": [12, 5.25, 12, 17.25] },
+    { "role": "cut", "line": [5.25, 12, 17.25, 12] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "laptop-plus",
+  "title": "Laptop with plus",
+  "category": "devices",
+  "tags": [
+    "add notebook computer",
+    "new notebook computer",
+    "create notebook computer",
+    "extra notebook computer",
+    "add computer",
+    "new computer"
+  ],
+  "shapes": [{ "part": "laptop" }, { "part": "badge-plus", "inside": true, "move": [-6.75, -9] }]
+}

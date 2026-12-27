@@ -1,0 +1,22 @@
+{
+  "id": "basket",
+  "title": "Basket",
+  "category": "commerce",
+  "names": ["shopping basket", "groceries"],
+  "shapes": [{ "part": "basket" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "leaf",
+    "minus",
+    "search",
+    "clock",
+    "star",
+    "heart",
+    "user",
+    "lock",
+    "dollar"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "comma",
+  "title": "Comma",
+  "category": "text",
+  "tags": ["pause", "punctuation", "typing", "writing", "character"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M11.25 2.25a5.25 5.25 0 1 0 1.25 10.25c-.25 2.75-1.75 5-4.5 6.5l1.5 2.75c5.5-2.5 8.5-7.5 7.5-14.5a5.75 5.75 0 0 0-5.75-5z"
+    }
+  ]
+}

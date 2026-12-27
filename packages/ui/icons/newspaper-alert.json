@@ -1,0 +1,14 @@
+{
+  "id": "newspaper-alert",
+  "title": "Newspaper with alert",
+  "category": "education",
+  "tags": [
+    "news warning",
+    "news problem",
+    "news error",
+    "check news",
+    "press warning",
+    "press problem"
+  ],
+  "shapes": [{ "part": "newspaper" }, { "part": "badge-alert" }]
+}

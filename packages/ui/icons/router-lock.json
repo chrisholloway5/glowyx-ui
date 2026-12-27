@@ -1,0 +1,14 @@
+{
+  "id": "router-lock",
+  "title": "Router with lock",
+  "category": "connectivity",
+  "tags": [
+    "private router",
+    "locked router",
+    "protected router",
+    "secure router",
+    "private hotspot",
+    "locked hotspot"
+  ],
+  "shapes": [{ "part": "router" }, { "part": "badge-lock" }]
+}

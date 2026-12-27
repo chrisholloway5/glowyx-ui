@@ -1,0 +1,14 @@
+{
+  "id": "webcam-x",
+  "title": "Webcam with cross",
+  "category": "video",
+  "tags": [
+    "delete webcam",
+    "cancel webcam",
+    "webcam failed",
+    "close webcam",
+    "delete video call",
+    "cancel video call"
+  ],
+  "shapes": [{ "part": "webcam" }, { "part": "badge-cross" }]
+}

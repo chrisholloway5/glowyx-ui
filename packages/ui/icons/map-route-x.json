@@ -1,0 +1,14 @@
+{
+  "id": "map-route-x",
+  "title": "Route with cross",
+  "category": "maps",
+  "tags": [
+    "delete route",
+    "cancel route",
+    "route failed",
+    "close route",
+    "delete directions",
+    "cancel directions"
+  ],
+  "shapes": [{ "part": "route-beside" }, { "part": "badge-cross" }]
+}

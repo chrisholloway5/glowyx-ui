@@ -1,0 +1,7 @@
+{
+  "id": "seo",
+  "title": "SEO",
+  "category": "marketing",
+  "tags": ["search engine", "ranking", "website", "keywords"],
+  "shapes": [{ "part": "window-top" }, { "role": "cut", "letters": ["SEO", 12, 14.25] }]
+}

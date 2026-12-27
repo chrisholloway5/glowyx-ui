@@ -1,0 +1,14 @@
+{
+  "id": "task-home",
+  "title": "Task with house",
+  "category": "work",
+  "tags": [
+    "home task",
+    "task at home",
+    "household task",
+    "house task",
+    "home to-do",
+    "to-do at home"
+  ],
+  "shapes": [{ "part": "task" }, { "part": "badge-home" }]
+}

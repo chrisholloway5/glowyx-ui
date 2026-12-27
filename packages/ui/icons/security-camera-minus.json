@@ -1,0 +1,14 @@
+{
+  "id": "security-camera-minus",
+  "title": "Security camera with minus",
+  "category": "security",
+  "tags": [
+    "remove surveillance camera",
+    "take away surveillance camera",
+    "fewer surveillance camera",
+    "less surveillance camera",
+    "remove cctv",
+    "take away cctv"
+  ],
+  "shapes": [{ "part": "security-camera" }, { "part": "badge-minus" }]
+}

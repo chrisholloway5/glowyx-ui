@@ -1,0 +1,7 @@
+{
+  "id": "calendar-day-22",
+  "title": "22nd of the month",
+  "category": "time",
+  "tags": ["22", "day 22", "date 22", "22nd day"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["22", 12, 12.75] }]
+}

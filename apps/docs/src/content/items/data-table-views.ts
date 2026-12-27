@@ -271,4 +271,13 @@ export default {
     limit: 5400,
     why: "It draws the views in two ways, asks for names and before deleting, tells changes from no changes, and has the two hooks that keep views and tables in the browser.",
   },
+  variables: [
+    {
+      name: "--glowyx-data-table-views-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The line under the view that is shown.",
+      part: "data-table-views-tab",
+    },
+  ],
 } as const satisfies Item;

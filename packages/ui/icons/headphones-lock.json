@@ -1,0 +1,17 @@
+{
+  "id": "headphones-lock",
+  "title": "Headphones with lock",
+  "category": "audio",
+  "tags": [
+    "private headphones",
+    "locked headphones",
+    "protected headphones",
+    "secure headphones",
+    "private headset",
+    "locked headset"
+  ],
+  "shapes": [
+    { "part": "headphones-around" },
+    { "part": "badge-lock", "clear": 0, "move": [-6.75, -3] }
+  ]
+}

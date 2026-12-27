@@ -1,0 +1,7 @@
+{
+  "id": "error-page",
+  "title": "Error page",
+  "category": "interface",
+  "tags": ["404", "not found", "missing", "broken link"],
+  "shapes": [{ "part": "window-top" }, { "role": "cut", "letters": ["404", 12, 14.25] }]
+}

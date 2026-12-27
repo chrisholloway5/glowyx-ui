@@ -1,0 +1,14 @@
+{
+  "id": "folder-share",
+  "title": "Folder with arrow out",
+  "category": "files",
+  "tags": [
+    "share directory",
+    "open directory",
+    "export directory",
+    "external directory",
+    "share files",
+    "open files"
+  ],
+  "shapes": [{ "part": "folder" }, { "part": "badge-arrow-out" }]
+}

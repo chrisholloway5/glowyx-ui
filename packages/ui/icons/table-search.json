@@ -1,0 +1,14 @@
+{
+  "id": "table-search",
+  "title": "Table search",
+  "category": "text",
+  "tags": [
+    "find table",
+    "look for table",
+    "browse table",
+    "table lookup",
+    "find spreadsheet",
+    "look for spreadsheet"
+  ],
+  "shapes": [{ "part": "table" }, { "part": "badge-search" }]
+}

@@ -35,14 +35,14 @@ export function Row() {
 export function InACard() {
   return (
     <figure
-      className="rounded-xl border border-border bg-card"
+      className="glowyx rounded-xl border border-border bg-card"
       style={{ maxWidth: 420, padding: 24, margin: 0 }}
     >
       <SampleLogo mark={7} name="Ardenquay" typeface="wide" tone="color" />
       <blockquote style={{ margin: "16px 0" }}>
         We moved three depots over in a week, and nobody had to stay late for it.
       </blockquote>
-      <figcaption className="text-muted-foreground text-sm">
+      <figcaption className="glowyx text-muted-foreground text-sm">
         Head of transport, Ardenquay
       </figcaption>
     </figure>

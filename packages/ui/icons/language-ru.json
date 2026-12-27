@@ -1,0 +1,7 @@
+{
+  "id": "language-ru",
+  "title": "Russian",
+  "category": "letters",
+  "tags": ["ru", "language", "russia", "cyrillic", "slavic"],
+  "shapes": [{ "part": "bubble-word" }, { "role": "cut", "letters": ["RU", 12, 7.5] }]
+}

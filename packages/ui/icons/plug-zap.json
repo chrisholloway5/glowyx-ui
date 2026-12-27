@@ -1,0 +1,14 @@
+{
+  "id": "plug-zap",
+  "title": "Plug with bolt",
+  "category": "energy",
+  "tags": [
+    "fast plug",
+    "instant plug",
+    "plug power",
+    "plug automation",
+    "fast power connection",
+    "instant power connection"
+  ],
+  "shapes": [{ "part": "plug" }, { "part": "badge-bolt" }]
+}

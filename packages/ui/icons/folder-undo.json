@@ -1,0 +1,15 @@
+{
+  "id": "folder-undo",
+  "title": "Folder with arrow back",
+  "category": "files",
+  "tags": [
+    "restore directory",
+    "undo directory",
+    "return directory",
+    "revert directory",
+    "restore files",
+    "undo files"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "folder" }, { "part": "badge-undo" }]
+}

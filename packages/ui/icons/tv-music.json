@@ -1,0 +1,14 @@
+{
+  "id": "tv-music",
+  "title": "Television with note",
+  "category": "video",
+  "tags": [
+    "television music",
+    "television song",
+    "television sound",
+    "television audio",
+    "tv set music",
+    "tv set song"
+  ],
+  "shapes": [{ "part": "tv" }, { "part": "badge-music", "inside": true, "move": [-9, -4.5] }]
+}

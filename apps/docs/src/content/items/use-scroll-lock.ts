@@ -63,7 +63,7 @@ export default {
     {
       id: "gutter",
       title: "The place of the scrollbar",
-      text: "Where the page has a scrollbar that takes up room, its place is kept, so nothing moves sideways. It then shows the background of the page, also beside something with `fixed inset-0`. Pass `keepGutter: false` if what opens hides everything and should fill that strip too. Safari before 18.2 can't keep the place, and there the page grows by the bar's width.",
+      text: "Where the page has a scrollbar that takes up room, its place is kept, so nothing moves sideways. It then shows the background of the page, also beside something with `fixed inset-0`. Pass `keepGutter: false` if what opens hides everything and should fill that strip too. Safari before 18.2 can't keep the place, and WebKit keeps none for a scrollbar that the page draws itself with `::-webkit-scrollbar`. There the page grows by the bar's width.",
     },
     {
       id: "phones",

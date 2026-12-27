@@ -1,0 +1,8 @@
+{
+  "id": "gem",
+  "title": "Gem",
+  "category": "games",
+  "names": ["gem", "jewel"],
+  "shapes": [{ "part": "gem" }],
+  "badges": ["plus", "check", "x", "alert", "minus", "star", "user", "heart", "dollar"]
+}

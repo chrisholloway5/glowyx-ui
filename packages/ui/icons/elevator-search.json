@@ -1,0 +1,14 @@
+{
+  "id": "elevator-search",
+  "title": "Elevator search",
+  "category": "buildings",
+  "tags": [
+    "find lift",
+    "look for lift",
+    "browse lift",
+    "lift lookup",
+    "find elevator",
+    "look for elevator"
+  ],
+  "shapes": [{ "part": "elevator" }, { "part": "badge-search" }]
+}

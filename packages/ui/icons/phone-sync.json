@@ -1,0 +1,20 @@
+{
+  "id": "phone-sync",
+  "title": "Phone with round arrow",
+  "category": "calls",
+  "tags": [
+    "call back",
+    "phone rotate",
+    "refresh call",
+    "sync call",
+    "update call",
+    "renew call",
+    "return call",
+    "ring again",
+    "later"
+  ],
+  "shapes": [
+    { "part": "phone" },
+    { "part": "badge-sync", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

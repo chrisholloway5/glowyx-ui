@@ -1,0 +1,15 @@
+{
+  "id": "weight-scale-down",
+  "title": "Weighing scale with arrow down",
+  "category": "health",
+  "tags": [
+    "download weight",
+    "weight down",
+    "save weight",
+    "lower weight",
+    "download scale",
+    "scale down"
+  ],
+  "shapes": [{ "part": "weight-scale" }, { "part": "badge-arrow-down" }],
+  "allow": { "line": "the needle stands in the dial's hole, where the solid style shows it" }
+}

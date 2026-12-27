@@ -1,0 +1,15 @@
+{
+  "id": "wind-turbine-x",
+  "title": "Wind turbine with cross",
+  "category": "energy",
+  "tags": [
+    "delete wind power",
+    "cancel wind power",
+    "wind power failed",
+    "close wind power",
+    "delete wind energy",
+    "cancel wind energy"
+  ],
+  "shapes": [{ "part": "wind-turbine-beside" }, { "part": "badge-cross" }],
+  "allow": { "gap": "the blades and the tower meet at the hub" }
+}

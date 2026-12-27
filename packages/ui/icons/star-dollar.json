@@ -1,0 +1,14 @@
+{
+  "id": "star-dollar",
+  "title": "Star with dollar sign",
+  "category": "favorites",
+  "tags": [
+    "favorite price",
+    "favorite cost",
+    "paid favorite",
+    "favorite payment",
+    "rating price",
+    "rating cost"
+  ],
+  "shapes": [{ "part": "star" }, { "part": "badge-dollar" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "compass-user",
+  "title": "Compass with person",
+  "category": "maps",
+  "tags": [
+    "my compass",
+    "assigned compass",
+    "compass owner",
+    "personal compass",
+    "my direction",
+    "assigned direction"
+  ],
+  "shapes": [{ "part": "compass-beside" }, { "part": "badge-user" }]
+}

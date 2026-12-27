@@ -1,0 +1,18 @@
+{
+  "id": "users-globe",
+  "title": "Public group",
+  "category": "people",
+  "tags": [
+    "people online",
+    "public people",
+    "world people",
+    "people language",
+    "team online",
+    "public team"
+  ],
+  "shapes": [
+    { "part": "user-beside", "move": [6, 0] },
+    { "part": "user-beside", "clear": 1.5 },
+    { "part": "badge-globe" }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "lightbulb-clock",
+  "title": "Light bulb with clock",
+  "category": "business",
+  "tags": [
+    "idea history",
+    "recent idea",
+    "scheduled idea",
+    "idea time",
+    "suggestion history",
+    "recent suggestion"
+  ],
+  "shapes": [{ "part": "lightbulb" }, { "part": "badge-clock" }]
+}

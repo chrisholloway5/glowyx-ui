@@ -1,0 +1,14 @@
+{
+  "id": "hryvnia",
+  "title": "Hryvnia",
+  "category": "payments",
+  "tags": ["uah", "ukraine", "money", "currency"],
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M7.5 6.75c1-2 2.5-3 4.5-3 2.75 0 4.5 1.5 4.5 3.75 0 5-9 4-9 9 0 2.25 1.75 3.75 4.5 3.75 2 0 3.5-1 4.5-3"
+    },
+    { "role": "line", "line": [4.5, 9.75, 19.5, 9.75] },
+    { "role": "line", "line": [4.5, 14.25, 19.5, 14.25] }
+  ]
+}

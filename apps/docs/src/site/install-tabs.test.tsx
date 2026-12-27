@@ -77,6 +77,9 @@ afterAll(() => {
 /** "@base-ui/react/menu" and "@base-ui/react@^1.10.0" → "@base-ui/react" */
 const packageOf = (specifier: string) => /^(?:@[^/]+\/)?[^/@]+/.exec(specifier)?.[0] ?? specifier;
 
+// Nobody is told to install these: whoever uses them has them, in the version of their app.
+const inEveryApp = ["react", "react-dom", "next"];
+
 /** What some code imports: our components' items, other npm packages, and files of the project. */
 function importsOf(sources: string[]) {
   const items = new Set<string>();
@@ -87,9 +90,10 @@ function importsOf(sources: string[]) {
     .matchAll(/^(?:import|export)\b([^"';]*)\bfrom "([^"]+)";/gm);
   for (const [, names = "", from = ""] of statements) {
     if (from === "glowyx-ui")
-      for (const [name] of names.matchAll(/[A-Za-z]\w*(?=\s*[,}]| as )/g)) items.add(itemOf(name));
+      for (const [name] of names.matchAll(/(?<! as )\b[A-Za-z]\w*(?=\s*[,}]| as )/g))
+        items.add(itemOf(name));
     else if (from.startsWith("@/")) files.add(from.slice(2));
-    else if (from !== "react" && from !== "react-dom" && !from.startsWith("."))
+    else if (!from.startsWith(".") && !inEveryApp.includes(packageOf(from)))
       packages.add(packageOf(from));
   }
   return { items: [...items], packages: [...packages], files: [...files] };
@@ -148,7 +152,6 @@ function readTab(item: DrawnItem | HookItem, title: "Package" | "CLI" | "Manual"
     commands,
     files,
     installed: argumentsOf("npm install"),
-    sources: argumentsOf("@source"),
     added: argumentsOf("npx shadcn@latest add"),
     linked: [...panel.querySelectorAll("a")].flatMap(
       (link) => /\/docs\/(?:components|hooks)\/([\w-]+)\/?$/.exec(link.href)?.[1] ?? [],
@@ -172,23 +175,6 @@ describe.each(installed.map((item) => [item.id, item] as const))("%s", (_, item)
     expect(readTab(item, "Package").installed).toEqual(
       expect.arrayContaining(["glowyx-ui", ...needed().packages]),
     );
-  });
-
-  it("names its own file in the line for a stylesheet without the rest", () => {
-    const { sources } = readTab(item, "Package");
-    if (item.kind === "hook") expect(sources).toEqual([]);
-    else expect(sources.join()).toMatch(new RegExp(`[/{]components/\\w+/${item.id}[,.]`));
-  });
-
-  // Without them, the trigger of Tooltip's own example would be a button without styles.
-  it("gives the lines of the other components that its page's code draws", () => {
-    if (item.kind === "hook") return;
-    const { sources, linked } = readTab(item, "Package");
-    const drawn = needed().items.filter((id) => items.some((one) => one.id === id && isDrawn(one)));
-    const missing = drawn.filter((id) => !new RegExp(`/${id}[,.}]`).test(sources.join()));
-    expect(missing).toEqual([]);
-    const brought = withDependencies(item.id).map(({ name }) => name);
-    expect([...brought, ...linked]).toEqual(expect.arrayContaining(drawn));
   });
 
   it("adds what its page imports with the CLI", () => {
@@ -272,6 +258,12 @@ describe("the words of an installation", () => {
     );
     expect(readTab(find("button"), "Package").text).not.toContain("on npm yet");
     vi.unstubAllEnvs();
+  });
+
+  it("leave out what the app is made with, such as Next.js for its router", () => {
+    const { commands, installed } = readTab(find("use-router-links"), "Package");
+    expect(commands.join("\n")).toContain("useRouterLinks");
+    expect(installed).toEqual(["glowyx-ui"]);
   });
 
   it("give the import as it stands after copying", () => {

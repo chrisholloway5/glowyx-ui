@@ -127,7 +127,11 @@ type ErasedProps = Omit<SmallMultiplesOwnProps<object>, "index" | "groupKey" | "
   };
 
 const slot = "small-multiples";
-const plotHeights = { sm: "h-16", md: "h-24", lg: "h-36" } as const;
+const plotHeights = {
+  sm: "h-(--glowyx-small-multiples-height,--spacing(16))",
+  md: "h-(--glowyx-small-multiples-height,--spacing(24))",
+  lg: "h-(--glowyx-small-multiples-height,--spacing(36))",
+} as const;
 const tickCounts = { sm: 2, md: 3, lg: 4 } as const;
 const grey = "color-mix(in oklab, var(--foreground, currentColor) 26%, transparent)";
 /** The two keys can't meet in another way: no field's name begins with a number and a space. */
@@ -195,6 +199,7 @@ function PanelValue({
               data-slot={`${slot}-value-text`}
               className="text-end text-muted-foreground tabular-nums"
               style={{ minWidth: `${widths[s] ?? 0}ch` }}
+              suppressHydrationWarning
             >
               {write(group.values[s]?.[at] ?? null)}
             </bdi>
@@ -318,6 +323,7 @@ function Stage({
         className="peer pointer-events-none absolute inset-x-0 top-0 m-0 h-6 w-full opacity-0 outline-none"
         aria-label={label}
         aria-describedby={descriptionId}
+        suppressHydrationWarning
         {...cursor.input}
       />
       {children}
@@ -553,7 +559,12 @@ function Panels({
                     </div>
                   </ChartContext.Provider>
                 </div>
-                <p id={wordsId} data-slot={`${slot}-summary`} className="sr-only">
+                <p
+                  id={wordsId}
+                  data-slot={`${slot}-summary`}
+                  className="sr-only"
+                  suppressHydrationWarning
+                >
                   {words}
                 </p>
               </figure>

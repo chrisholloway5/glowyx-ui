@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
+import { useState } from "react";
 import { hydrateRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -13,6 +14,15 @@ function Hash(options: UseHashOptions) {
   setHash = set;
   seen.push(hash);
   return <output>{hash}</output>;
+}
+
+/** Sets state in the render that sees another address, as one that waits for something does. */
+function Panel() {
+  const [hash, set] = useHash();
+  setHash = set;
+  const [before, setBefore] = useState(hash);
+  if (before !== hash) setBefore(hash);
+  return <output>{hash || "closed"}</output>;
 }
 
 const shown = () => screen.getAllByRole("status").map((each) => each.textContent);
@@ -48,6 +58,15 @@ describe("useHash", () => {
     expect(errors).not.toHaveBeenCalled();
     act(() => app?.unmount());
     root.remove();
+  });
+
+  it("sees that the address is what it was before, also where a render sets state", () => {
+    history.replaceState(null, "", "/faq");
+    render(<Panel />);
+    set("new");
+    expect(shown()).toEqual(["new"]);
+    set(null);
+    expect(shown()).toEqual(["closed"]);
   });
 
   it("writes in place, keeps the search part and the state of the entry, and tells every hook", () => {

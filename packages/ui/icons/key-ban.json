@@ -1,0 +1,14 @@
+{
+  "id": "key-ban",
+  "title": "Key with stop sign",
+  "category": "security",
+  "tags": [
+    "blocked access key",
+    "no access key",
+    "forbidden access key",
+    "not allowed access key",
+    "blocked credential",
+    "no credential"
+  ],
+  "shapes": [{ "part": "key-beside" }, { "part": "badge-ban" }]
+}

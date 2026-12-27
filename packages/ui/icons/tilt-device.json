@@ -1,0 +1,11 @@
+{
+  "id": "tilt-device",
+  "title": "Tilt device",
+  "category": "interface",
+  "tags": ["motion control", "gyroscope", "balance", "game"],
+  "shapes": [
+    { "role": "body", "rect": [7.5, 3.75, 9, 16.5, 2.25], "turn": 45 },
+    { "role": "line", "arc": [12, 12, 9, 200, 250], "repeat": [2, 12, 12] },
+    { "role": "line", "points": [[6.75, 2.5], [9, 3.5], [8, 5.75]], "repeat": [2, 12, 12] }
+  ]
+}

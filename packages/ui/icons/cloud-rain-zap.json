@@ -1,0 +1,14 @@
+{
+  "id": "cloud-rain-zap",
+  "title": "Rain cloud with bolt",
+  "category": "weather",
+  "tags": [
+    "fast rain",
+    "instant rain",
+    "rain power",
+    "rain automation",
+    "fast shower",
+    "instant shower"
+  ],
+  "shapes": [{ "part": "cloud-rain" }, { "part": "badge-bolt" }]
+}

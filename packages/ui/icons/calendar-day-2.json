@@ -1,0 +1,7 @@
+{
+  "id": "calendar-day-2",
+  "title": "2nd of the month",
+  "category": "time",
+  "tags": ["2", "day 2", "date 2", "2nd day"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["2", 12, 12.75] }]
+}

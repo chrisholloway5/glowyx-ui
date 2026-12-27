@@ -1,0 +1,14 @@
+{
+  "id": "gem-alert",
+  "title": "Gem with alert",
+  "category": "games",
+  "tags": [
+    "gem warning",
+    "gem problem",
+    "gem error",
+    "check gem",
+    "jewel warning",
+    "jewel problem"
+  ],
+  "shapes": [{ "part": "gem" }, { "part": "badge-alert" }]
+}

@@ -10,10 +10,10 @@ describe("ChartSkeleton", () => {
   it("is as high as a chart of its size, and hidden from screen readers", () => {
     const ref = createRef<HTMLElement>();
     const { rerender } = render(<ChartSkeleton ref={ref} className="mt-2" />);
-    expect(ref.current).toHaveClass("h-64", "mt-2");
+    expect(ref.current).toHaveClass("h-(--glowyx-chart-frame-height,--spacing(64))", "mt-2");
     expect(ref.current).toHaveAttribute("aria-hidden", "true");
     rerender(<ChartSkeleton ref={ref} size="sm" />);
-    expect(ref.current).toHaveClass("h-40");
+    expect(ref.current).toHaveClass("h-(--glowyx-chart-frame-height,--spacing(40))");
   });
 
   it("draws the shape it is asked for", () => {

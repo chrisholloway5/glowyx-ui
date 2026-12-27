@@ -1,0 +1,17 @@
+{
+  "id": "headphones-cog",
+  "title": "Headphones settings",
+  "category": "audio",
+  "tags": [
+    "headphones settings",
+    "configure headphones",
+    "manage headphones",
+    "headphones options",
+    "headset settings",
+    "configure headset"
+  ],
+  "shapes": [
+    { "part": "headphones-around" },
+    { "part": "badge-gear", "clear": 0, "move": [-6.75, -3] }
+  ]
+}

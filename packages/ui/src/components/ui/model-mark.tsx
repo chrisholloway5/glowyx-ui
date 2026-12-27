@@ -97,7 +97,7 @@ const surface = [
 ].join(" ");
 
 const shapeClasses = {
-  rounded: `rounded-[33%] ${surface}`,
+  rounded: `rounded-(--glowyx-model-mark-radius,33%) ${surface}`,
   circle: `rounded-full ${surface}`,
   // A picture is cut to the shape. The shape itself is drawn, or forced colours would have no line.
   hexagon:

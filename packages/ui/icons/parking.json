@@ -1,15 +1,7 @@
 {
   "id": "parking",
   "title": "Parking",
-  "category": "transport",
+  "category": "roads",
   "tags": ["car park", "parking lot", "garage", "park"],
-  "shapes": [
-    {
-      "part": "square"
-    },
-    {
-      "role": "cut",
-      "path": "M9.75 17.25V6.75h3a3 3 0 0 1 0 6h-3"
-    }
-  ]
+  "shapes": [{ "part": "parking" }]
 }

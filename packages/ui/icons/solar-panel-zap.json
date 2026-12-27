@@ -1,0 +1,14 @@
+{
+  "id": "solar-panel-zap",
+  "title": "Solar panel with bolt",
+  "category": "energy",
+  "tags": [
+    "fast solar power",
+    "instant solar power",
+    "solar power power",
+    "solar power automation",
+    "fast photovoltaic",
+    "instant photovoltaic"
+  ],
+  "shapes": [{ "part": "solar-panel" }, { "part": "badge-bolt" }]
+}

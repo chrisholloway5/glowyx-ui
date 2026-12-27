@@ -2,7 +2,7 @@
 
 # The way to 30,000 icons
 
-An icon counts once, however many styles it has. **7,085** are drawn, and 1,245 of them are in the library. The others wait for a second look. Counted on 26 December 2026. The list has 3,915 more names. Some of them fall away when they are drawn: they look like another one, or can't be read when they are small. The other icons up to the goal still need a name. [Back to the roadmap](../../ROADMAP.md)
+An icon counts once, however many styles it has. **7,085** are in the library. The list has 3,915 more names. Some of them fall away when they are drawn: they look like another one, or can't be read when they are small. The other icons up to the goal still need a name. [Back to the roadmap](../../ROADMAP.md)
 
 ## By category
 

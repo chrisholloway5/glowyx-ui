@@ -1,0 +1,14 @@
+{
+  "id": "router-sync",
+  "title": "Router with round arrow",
+  "category": "connectivity",
+  "tags": [
+    "refresh router",
+    "sync router",
+    "update router",
+    "renew router",
+    "refresh hotspot",
+    "sync hotspot"
+  ],
+  "shapes": [{ "part": "router" }, { "part": "badge-sync" }]
+}

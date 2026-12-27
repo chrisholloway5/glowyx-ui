@@ -1,0 +1,14 @@
+{
+  "id": "drone-zap",
+  "title": "Drone with bolt",
+  "category": "aviation",
+  "tags": [
+    "fast drone",
+    "instant drone",
+    "drone power",
+    "drone automation",
+    "fast quadcopter",
+    "instant quadcopter"
+  ],
+  "shapes": [{ "part": "drone-beside" }, { "part": "badge-bolt" }]
+}

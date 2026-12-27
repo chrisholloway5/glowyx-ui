@@ -184,7 +184,9 @@ function EndLabel({
       className="absolute whitespace-nowrap rounded-xs bg-card/85 px-0.5 text-foreground tabular-nums leading-4 [print-color-adjust:exact]"
       style={{ top: at, left: percent(to), translate: `${shift} -50%` }}
     >
-      <bdi data-slot={`${slot}-end-label-text`}>{children}</bdi>
+      <bdi data-slot={`${slot}-end-label-text`} suppressHydrationWarning>
+        {children}
+      </bdi>
     </span>
   );
 }

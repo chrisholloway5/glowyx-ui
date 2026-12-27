@@ -1,0 +1,7 @@
+{
+  "id": "disc-plus",
+  "title": "Disc with plus",
+  "category": "audio",
+  "tags": ["add record", "new record", "create record", "extra record", "add album", "new album"],
+  "shapes": [{ "part": "record" }, { "part": "badge-plus" }]
+}

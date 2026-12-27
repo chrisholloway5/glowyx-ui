@@ -1,0 +1,14 @@
+{
+  "id": "invoice-question",
+  "title": "Invoice with question mark",
+  "category": "billing",
+  "tags": [
+    "bill help",
+    "unknown bill",
+    "bill missing",
+    "which bill",
+    "invoice help",
+    "unknown invoice"
+  ],
+  "shapes": [{ "part": "invoice-beside" }, { "part": "badge-question" }]
+}

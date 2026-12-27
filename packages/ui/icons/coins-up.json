@@ -1,0 +1,12 @@
+{
+  "id": "coins-up",
+  "title": "Coins with arrow up",
+  "category": "payments",
+  "tags": ["upload money", "money up", "send money", "raise money", "upload change", "change up"],
+  "shapes": [
+    { "role": "body", "circle": [15.75, 8.25, 6] },
+    { "role": "body", "circle": [8.25, 15.75, 6], "clear": 1.5 },
+    { "role": "cut", "line": [8.25, 13.5, 8.25, 18] },
+    { "part": "badge-arrow-up" }
+  ]
+}

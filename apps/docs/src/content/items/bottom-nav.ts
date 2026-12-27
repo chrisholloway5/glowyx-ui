@@ -167,8 +167,8 @@ export default {
     { component: "BottomNavAction", rows: actionProps },
   ],
   size: {
-    limit: 3_400,
-    why: "Links and buttons, badges, the raised button, and the scrolling and the keyboard that it gives way to.",
+    limit: 3_500,
+    why: "Links and buttons, badges, the raised button, the scrolling and the keyboard that it gives way to, and a page that stays still when the keys go into it.",
   },
   picture: { end: true },
   variants: {
@@ -179,7 +179,33 @@ export default {
     { keys: "Enter", action: "Follows a link, or chooses an item without an address." },
   ],
   accessibility:
-    'A nav with a name and a list of links, the current one with aria-current="page". Items without an address are buttons with aria-current="true", never tabs. A badge is part of the name: "Inbox, 4 new". Every item is at least 48px high, and five of them fit a screen 320px wide. The current one differs by the shape behind its icon and by its weight, not only by its colour. Labels stay on one line and are cut only when large text leaves no room.',
+    'A nav with a name and a list of links, the current one with aria-current="page". Items without an address are buttons with aria-current="true", never tabs. A badge is part of the name: "Inbox, 4 new". Every item is at least 48px high, and five of them fit a screen 320px wide. The current one differs by the shape behind its icon and by its weight, not only by its colour. A label that has no room on one line, with large text above all, goes on in the next, and the bar grows with it: keep them short.',
   motion:
     "The shape behind the icon glides to the new item over 200 ms, and the bar leaves and comes back in the same time. With reduced motion both happen at once, and the page jumps to its start.",
+  variables: [
+    {
+      name: "--glowyx-bottom-nav-height",
+      default: "3.5rem",
+      description: "The least height of a tab. On a phone that lies it's less.",
+      part: "bottom-nav-item",
+    },
+    {
+      name: "--glowyx-bottom-nav-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.5)",
+      description: "The corner of a bar that floats.",
+    },
+    {
+      name: "--glowyx-bottom-nav-width",
+      default: "--theme(--container-md)",
+      description: "How wide a bar that floats gets.",
+    },
+    {
+      name: "--glowyx-bottom-nav-action-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The round button in the middle.",
+      part: "bottom-nav-action",
+    },
+  ],
 } as const satisfies Item;

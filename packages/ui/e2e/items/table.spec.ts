@@ -148,6 +148,18 @@ test("the header stays in the box, with a shadow while rows lie under it", async
   expect((await rect(head)).top).toBeCloseTo(top, 0);
 });
 
+test("the shadow goes along below all of a header of two rows", everywhere, async ({ page }) => {
+  await open(page, "TwoRows");
+  const box = boxOf(page, "two-rows");
+  await scrollBox(box, 0, 100);
+  // A name that reaches down beside the shared one ends where the header does, as those below it do.
+  for (const name of ["Station", "May", "June", "Sum"]) {
+    const cell = box.getByRole("columnheader", { name, exact: true });
+    await expect.poll(() => shadow(cell, "::before"), name).toBe("1");
+    expect(await cell.evaluate((cell) => getComputedStyle(cell, "::before").height)).toBe("8px");
+  }
+});
+
 test("a header on the page stays below the page's bar", everywhere, async ({ page }) => {
   await open(page, "OnThePage");
   const box = page.locator("[data-slot=table-container]");

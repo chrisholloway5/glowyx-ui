@@ -1,0 +1,11 @@
+{
+  "id": "sign-max-width",
+  "title": "Width limit",
+  "category": "roads",
+  "tags": ["narrow", "road sign", "traffic sign", "driving", "prohibited"],
+  "shapes": [
+    { "part": "disc" },
+    { "role": "dot", "points": [[5.75, 8.25], [5.75, 15.75], [9.75, 12]], "close": true },
+    { "role": "dot", "points": [[18.25, 8.25], [18.25, 15.75], [14.25, 12]], "close": true }
+  ]
+}

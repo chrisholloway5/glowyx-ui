@@ -1,0 +1,11 @@
+{
+  "id": "arrows-in",
+  "title": "Collapse arrows",
+  "category": "arrows",
+  "tags": ["shrink", "inwards", "meet", "centre"],
+  "shapes": [
+    { "role": "body", "rect": [9.75, 9.75, 4.5, 4.5, 1.5] },
+    { "role": "line", "line": [2.25, 12, 6, 12], "repeat": [4, 12, 12] },
+    { "role": "line", "points": [[3.75, 9.75], [6, 12], [3.75, 14.25]], "repeat": [4, 12, 12] }
+  ]
+}

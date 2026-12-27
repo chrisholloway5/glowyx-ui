@@ -118,7 +118,10 @@ test("doesn't stretch over the paper", async ({ page }) => {
   expect(await heightOf(page, "scene")).toBeLessThan(200);
 });
 
-test("prints what stands there at rest, and goes on where it was", async ({ page }) => {
+test("prints what stands there at rest, and goes on where it was", async ({
+  page,
+  browserName,
+}) => {
   await open(page, { host });
   await jump(page, 850);
   await expect.poll(() => at(page)).toBe(0.5);
@@ -131,7 +134,12 @@ test("prints what stands there at rest, and goes on where it was", async ({ page
       el.setAttribute("title", found.join(" "));
     });
   });
-  await page.pdf();
+  if (browserName === "chromium") await page.pdf();
+  else {
+    // The others make no file of a print, but they lay the page out for it.
+    await page.emulateMedia({ media: "print" });
+    await page.emulateMedia({ media: "screen" });
+  }
   await expect(page.getByTestId("stage")).toHaveAttribute("title", "1 3 true");
   await expect(page.getByTestId("scene")).not.toHaveAttribute("data-flat");
   await expect.poll(() => at(page)).toBe(0.5);

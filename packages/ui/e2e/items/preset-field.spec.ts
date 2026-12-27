@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { needs } from "./engines.js";
 import { inPart, lineContrast, shapePage, styles } from "./shape-page.js";
 
 const { open, wear } = shapePage("preset-field");
@@ -133,7 +134,8 @@ test("a plain field shows its whole edge under the pointer", async ({ page }) =>
   await expect.poll(async () => (await styles(input, ...edges)).every(seen)).toBe(true);
 });
 
-test("forced colours draw the whole edge in each", async ({ page }) => {
+test("forced colours draw the whole edge in each", async ({ page, browserName }) => {
+  needs("forced colours", browserName);
   await page.emulateMedia({ forcedColors: "active" });
   await open(page, "Nested");
   for (const look of looks) {

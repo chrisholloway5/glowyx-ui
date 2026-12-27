@@ -1,5 +1,6 @@
 import {
   AvatarFallback,
+  ChatNotice,
   Message,
   MessageAvatar,
   MessageContent,
@@ -57,6 +58,16 @@ if (root) {
         </Message>
         <Message from="user" align="start" data-testid="column">
           <MessageContent>Short</MessageContent>
+        </Message>
+      </section>
+      <section>
+        <Message from="assistant" status="error" data-testid="explained">
+          <MessageContent>Take the</MessageContent>
+          <ChatNotice kind="error" />
+        </Message>
+        <Message from="assistant" status="error" data-testid="unexplained">
+          <MessageContent>Take the</MessageContent>
+          <ChatNotice kind="info">Written by the small model</ChatNotice>
         </Message>
       </section>
     </main>,

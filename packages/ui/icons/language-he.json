@@ -1,0 +1,7 @@
+{
+  "id": "language-he",
+  "title": "Hebrew",
+  "category": "letters",
+  "tags": ["he", "language", "israel", "right to left", "ivrit"],
+  "shapes": [{ "part": "bubble-word" }, { "role": "cut", "letters": ["HE", 12, 7.5] }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "chart-line-pencil",
+  "title": "Line chart edit",
+  "category": "charts",
+  "tags": [
+    "edit line chart",
+    "change line chart",
+    "rename line chart",
+    "write line chart",
+    "edit trend report",
+    "change trend report"
+  ],
+  "shapes": [{ "part": "chart-line" }, { "part": "badge-pencil" }]
+}

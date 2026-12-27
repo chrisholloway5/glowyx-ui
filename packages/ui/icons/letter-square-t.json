@@ -1,0 +1,10 @@
+{
+  "id": "letter-square-t",
+  "title": "Letter T in a square",
+  "category": "letters",
+  "tags": ["t", "letter t", "key t", "grade t"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 16.5, 3.75] },
+    { "role": "cut", "letters": ["T", 12, 8.25, 7.5] }
+  ]
+}

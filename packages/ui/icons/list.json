@@ -4,33 +4,5 @@
   "category": "text",
   "tags": ["bullets", "items", "unordered", "list view"],
   "mirror": true,
-  "shapes": [
-    {
-      "role": "dot",
-      "circle": [4.5, 5.25, 1.5]
-    },
-    {
-      "role": "line",
-      "line": [9.75, 5.25, 20.25, 5.25],
-      "soft": true
-    },
-    {
-      "role": "dot",
-      "circle": [4.5, 12, 1.5]
-    },
-    {
-      "role": "line",
-      "line": [9.75, 12, 20.25, 12],
-      "soft": true
-    },
-    {
-      "role": "dot",
-      "circle": [4.5, 18.75, 1.5]
-    },
-    {
-      "role": "line",
-      "line": [9.75, 18.75, 20.25, 18.75],
-      "soft": true
-    }
-  ]
+  "shapes": [{ "part": "list" }]
 }

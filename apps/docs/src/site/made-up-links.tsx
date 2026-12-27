@@ -22,7 +22,7 @@ function holdBack(event: MouseEvent) {
 }
 
 /**
- * The box of an example or a template. A menu needs links to be shown, and theirs lead to pages that
+ * The box of an example or a section. A menu needs links to be shown, and theirs lead to pages that
  * nobody has made, so a click on one does nothing. A link with a whole address works, and so does one
  * to a place on the page. scripts/docs/made-up-links.ts lets the build pass their addresses.
  */

@@ -1,0 +1,17 @@
+{
+  "id": "circle-wrench",
+  "title": "Circle with wrench",
+  "category": "shapes",
+  "tags": [
+    "repair round",
+    "fix round",
+    "round maintenance",
+    "service round",
+    "repair circle",
+    "fix circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-wrench", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

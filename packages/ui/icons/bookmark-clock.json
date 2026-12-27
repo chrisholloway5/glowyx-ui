@@ -1,0 +1,14 @@
+{
+  "id": "bookmark-clock",
+  "title": "Bookmark with clock",
+  "category": "favorites",
+  "tags": [
+    "saved item history",
+    "recent saved item",
+    "scheduled saved item",
+    "saved item time",
+    "reading list history",
+    "recent reading list"
+  ],
+  "shapes": [{ "part": "bookmark" }, { "part": "badge-clock", "inside": true, "move": [-6.75, -9] }]
+}

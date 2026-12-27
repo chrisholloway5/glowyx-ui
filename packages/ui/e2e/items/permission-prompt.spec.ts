@@ -1,5 +1,6 @@
 import { type BrowserContext, expect, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { needs } from "./engines.js";
 
 const open = fixture("../items/permission-prompt.fixture");
 const origin = "https://shops.test";
@@ -13,6 +14,12 @@ async function openSecurely(page: Page) {
 
 /** What somebody sets in the browser's own window. */
 async function answer(context: BrowserContext, page: Page, setting: "denied" | "prompt") {
+  if (context.browser()?.browserType().name() !== "chromium") {
+    await context.clearPermissions();
+    // With a list that leaves it out Firefox answers with no, unless it has said yes before.
+    if (setting === "denied") await context.grantPermissions([], { origin });
+    return;
+  }
   const browser = await context.newCDPSession(page);
   const { targetInfo } = await browser.send("Target.getTargetInfo");
   await browser.send("Browser.setPermission", {
@@ -35,7 +42,12 @@ test("a page without a secure address says so", async ({ page }) => {
   await expect(prompt(page)).toContainText("https");
 });
 
-test("follows the browser's settings while the page is open", async ({ page, context }) => {
+test("follows the browser's settings while the page is open", async ({
+  page,
+  context,
+  browserName,
+}) => {
+  needs("a permission taken back", browserName);
   await context.grantPermissions(["geolocation"], { origin });
   await openSecurely(page);
   await expect(page.getByText("Your location is known")).toBeVisible();

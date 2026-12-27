@@ -1,0 +1,14 @@
+{
+  "id": "party-popper-user",
+  "title": "Party popper with person",
+  "category": "events",
+  "tags": [
+    "my celebration",
+    "assigned celebration",
+    "celebration owner",
+    "personal celebration",
+    "my confetti",
+    "assigned confetti"
+  ],
+  "shapes": [{ "part": "party-popper" }, { "part": "badge-user" }]
+}

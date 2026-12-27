@@ -1,0 +1,7 @@
+{
+  "id": "file-raw",
+  "title": "RAW file",
+  "category": "files",
+  "tags": ["photo", "camera", "unedited", "negative"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["RAW", 12, 14.25] }]
+}

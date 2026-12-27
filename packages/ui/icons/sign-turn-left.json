@@ -1,0 +1,11 @@
+{
+  "id": "sign-turn-left",
+  "title": "Turn left",
+  "category": "roads",
+  "tags": ["must turn left", "road sign", "traffic sign", "driving", "direction"],
+  "shapes": [
+    { "part": "disc" },
+    { "role": "cut", "points": [[15.75, 16.5], [15.75, 11.25, 1.5], [8.25, 11.25]] },
+    { "role": "cut", "points": [[10.5, 9], [8.25, 11.25], [10.5, 13.5]] }
+  ]
+}

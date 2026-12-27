@@ -1,0 +1,17 @@
+{
+  "id": "flag-x",
+  "title": "Flag with cross",
+  "category": "favorites",
+  "tags": [
+    "signal flag",
+    "delete flag",
+    "cancel flag",
+    "flag failed",
+    "close flag",
+    "delete goal",
+    "ship",
+    "message",
+    "code"
+  ],
+  "shapes": [{ "part": "flag" }, { "part": "badge-cross" }]
+}

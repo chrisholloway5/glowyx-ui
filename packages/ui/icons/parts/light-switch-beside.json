@@ -1,0 +1,10 @@
+{
+  "title": "Light switch with its rocker high, for a badge",
+  "shapes": [
+    { "role": "body", "rect": [5.25, 2.25, 13.5, 19.5, 3] },
+    { "role": "hole", "rect": [8.25, 5.25, 7.5, 7.5, 1.5], "only": "lines" },
+    { "role": "cut", "line": [8.25, 9, 15.75, 9], "only": "lines" },
+    { "role": "hole", "rect": [8.25, 5.25, 7.5, 8.25, 1.5], "only": "solid" },
+    { "role": "body", "rect": [9.75, 6.75, 4.5, 2.25, 0.5], "only": "solid" }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "basket-minus",
+  "title": "Basket with minus",
+  "category": "commerce",
+  "tags": [
+    "remove shopping basket",
+    "take away shopping basket",
+    "fewer shopping basket",
+    "less shopping basket",
+    "remove groceries",
+    "take away groceries"
+  ],
+  "shapes": [{ "part": "basket" }, { "part": "badge-minus" }]
+}

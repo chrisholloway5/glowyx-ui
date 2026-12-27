@@ -1,0 +1,24 @@
+export interface CallLink {
+  label: string;
+  href: string;
+}
+
+/**
+ * The title says what happens next, not "Ready to get started?". Three patterns that work:
+ * a result and its time ("Plan your next evening before lunch."), the first step ("Bring last year's list."),
+ * or the end of a nuisance ("Never copy a rota by hand again.").
+ */
+export const text: {
+  title: string;
+  description: string;
+  action: CallLink;
+  secondAction: CallLink;
+  /** Takes a worry away: the price, the card, the way out. */
+  note: string;
+} = {
+  title: "Plan your next evening before lunch.",
+  description: "Bring last year's list. You only change what is different this time.",
+  action: { label: "Start a plan", href: "#start" },
+  secondAction: { label: "See a finished one", href: "#example" },
+  note: "Free for two events a year. No card.",
+};

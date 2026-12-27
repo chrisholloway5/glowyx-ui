@@ -11,15 +11,15 @@ export type Exports = Record<string, string | Record<string, string>>;
  * none: types add nothing to a page. Each stylesheet that is for an app to import has a path too, with
  * types beside it, because TypeScript 7 rejects an import it knows nothing about: the first two always,
  * the theme without the scan, the other themes, the colour scales and the sheets for type, fonts and
- * languages when they were built. The icons have an index of
- * their own and a path for each drawing, so that none of them is in the barrel. The two files of tokens
- * are for design tools. `files` holds the
- * package's files, each starting with "./".
+ * languages when they were built. The icons have an index of their own and paths of their own, so that
+ * none of them is in the barrel: `icons` has those paths, as scripts/icons/files.ts gives them. The two
+ * files of tokens are for design tools. `files` holds the package's files, each starting with "./".
  */
 export function entryPointProblems(
   exports: Exports,
   index: string,
   files: ReadonlySet<string>,
+  icons: Exports,
 ): string[] {
   const problems: string[] = [];
   const expected = new Map([
@@ -41,10 +41,9 @@ export function entryPointProblems(
     const entry = { types: `./dist/${name}.d.ts`, default: `./dist/${name}` };
     expected.set(`./${name}`, JSON.stringify(entry));
   }
-  for (const name of ["icons", "icons/*"]) {
-    const module = name === "icons" ? "icons/index" : name;
-    const entry = { types: `./dist/${module}.d.ts`, default: `./dist/${module}.js` };
-    expected.set(`./${name}`, JSON.stringify(entry));
+  const iconIndex = { types: "./dist/icons/index.d.ts", default: "./dist/icons/index.js" };
+  for (const [path, entry] of Object.entries({ "./icons": iconIndex, ...icons })) {
+    expected.set(path, JSON.stringify(entry));
   }
   for (const [, module = ""] of index.matchAll(/\bfrom\s*["']\.\/([^"']+)\.js["']/g)) {
     const name = posix.basename(module);
@@ -66,7 +65,7 @@ export function entryPointProblems(
       problems.push(`package.json exports "${path}", which dist/index.js doesn't`);
     }
     for (const file of typeof entry === "string" ? [entry] : Object.values(entry)) {
-      if (path === "./icons/*" ? !holds(files, file) : !files.has(file)) {
+      if (!files.has(file)) {
         problems.push(`package.json exports ${file}, which the build didn't write`);
       }
     }

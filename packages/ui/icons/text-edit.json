@@ -1,0 +1,7 @@
+{
+  "id": "text-edit",
+  "title": "Edit text",
+  "category": "text",
+  "tags": ["write", "modify", "copy", "rename"],
+  "shapes": [{ "part": "letter-beside" }, { "part": "badge-pencil" }]
+}

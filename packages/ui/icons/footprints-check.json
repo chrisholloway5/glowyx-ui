@@ -1,0 +1,14 @@
+{
+  "id": "footprints-check",
+  "title": "Footprints with check",
+  "category": "health",
+  "tags": [
+    "steps done",
+    "approved steps",
+    "confirmed steps",
+    "steps complete",
+    "walking done",
+    "approved walking"
+  ],
+  "shapes": [{ "part": "footprints-beside" }, { "part": "badge-check" }]
+}

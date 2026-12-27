@@ -57,6 +57,8 @@ export interface UseResendReturn {
 /** What is kept: a moment, never a number that is counted down. */
 interface Wait {
   until: number;
+  /** When that was decided. Missing in what an older version has left. */
+  from?: number | undefined;
   /** How many mails have gone out, which finds the next of the `waits`. */
   mails: number;
 }
@@ -66,9 +68,19 @@ const OFFLINE = "That didn't work. Check your connection and try again.";
 const isSeconds = (value: unknown): value is number =>
   typeof value === "number" && Number.isFinite(value) && value >= 0;
 
+/** A wait that begins now. */
+const waitOf = (seconds: number, mails: number): Wait => {
+  const from = Date.now();
+  return { until: from + seconds * 1000, from, mails };
+};
+
 function parseWait(raw: unknown): Wait | undefined {
-  const { until, mails } = (raw ?? {}) as Partial<Wait>;
-  return isSeconds(until) && isSeconds(mails) ? { until, mails } : undefined;
+  const { until, from, mails } = (raw ?? {}) as Partial<Wait>;
+  if (!isSeconds(until) || !isSeconds(mails)) return undefined;
+  if (!isSeconds(from)) return { until, mails };
+  // The clock was put back since, perhaps by a day: then the wait begins again, and is no longer than it was.
+  const back = Math.max(0, from - Date.now());
+  return { until: until - back, from: from - back, mails };
 }
 
 /**
@@ -98,7 +110,7 @@ export function useResend(options: UseResendOptions): UseResendReturn {
   const waiting = value ? !expired : first > 0;
 
   const begin = useStableCallback(() => {
-    setValue((last) => last ?? { until: Date.now() + first * 1000, mails: 1 });
+    setValue((last) => last ?? waitOf(first, 1));
   });
   const none = known && value === null;
   // biome-ignore lint/correctness/useExhaustiveDependencies: another id has a wait of its own
@@ -117,7 +129,7 @@ export function useResend(options: UseResendOptions): UseResendReturn {
         setValue((last) => {
           const mails = (last?.mails ?? 0) + (reply.ok ? 1 : 0);
           const seconds = isSeconds(retryAfter) ? retryAfter : waitAfter(mails);
-          return { until: Date.now() + seconds * 1000, mails };
+          return waitOf(seconds, mails);
         });
       }
       if (reply.ok) return reply;

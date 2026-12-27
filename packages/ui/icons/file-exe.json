@@ -1,0 +1,7 @@
+{
+  "id": "file-exe",
+  "title": "Program file",
+  "category": "files",
+  "tags": ["exe", "install", "run", "software"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["EXE", 12, 14.25] }]
+}

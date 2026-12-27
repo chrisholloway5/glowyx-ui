@@ -1,0 +1,17 @@
+{
+  "id": "sunglasses-heart",
+  "title": "Sunglasses with heart",
+  "category": "fashion",
+  "tags": [
+    "loved glasses",
+    "liked glasses",
+    "glasses wishlist",
+    "health glasses",
+    "loved shades",
+    "liked shades"
+  ],
+  "shapes": [
+    { "part": "sunglasses-beside" },
+    { "part": "badge-heart", "clear": 0, "move": [-6.75, -13.5] }
+  ]
+}

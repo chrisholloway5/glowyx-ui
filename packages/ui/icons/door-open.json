@@ -2,7 +2,7 @@
   "id": "door-open",
   "title": "Open door",
   "category": "buildings",
-  "tags": ["enter", "exit", "room", "welcome", "way out"],
+  "tags": ["enter", "exit", "room", "welcome", "way out", "emergency exit"],
   "shapes": [
     {
       "role": "line",
@@ -13,13 +13,7 @@
       "points": [[5.25, 4.5, 0], [12.75, 7.5, 1.5], [12.75, 18.75, 1.5], [5.25, 21.75, 0]],
       "close": true
     },
-    {
-      "role": "line",
-      "line": [2.25, 21.75, 21.75, 21.75]
-    },
-    {
-      "role": "dot",
-      "circle": [9.75, 13.5, 1]
-    }
+    { "role": "line", "line": [2.25, 21.75, 21.75, 21.75] },
+    { "role": "dot", "circle": [9.75, 13.5, 1] }
   ]
 }

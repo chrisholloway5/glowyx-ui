@@ -1,0 +1,7 @@
+{
+  "id": "file-mkv",
+  "title": "MKV file",
+  "category": "files",
+  "tags": ["video", "movie", "subtitles", "container"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["MKV", 12, 14.25] }]
+}

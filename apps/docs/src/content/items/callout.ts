@@ -84,4 +84,17 @@ export default {
   },
   accessibility:
     'Has role note, and is never announced by itself. For a landmark that people can jump to, pass role="region" and aria-labelledby with the id of the CalloutTitle. The icon is decorative, and toneLabel puts its meaning into words. A code block that scrolls needs a name and a Tab stop of its own: give the pre tabIndex={0}, role="region" and an aria-label.',
+  variables: [
+    {
+      name: "--glowyx-callout-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner of the box.",
+    },
+    {
+      name: "--glowyx-callout-pad",
+      default: "1rem",
+      description: "The space between the edge and the words, but for `plain`.",
+    },
+  ],
 } as const satisfies Item;

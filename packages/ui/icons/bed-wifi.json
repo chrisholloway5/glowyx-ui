@@ -1,0 +1,18 @@
+{
+  "id": "bed-wifi",
+  "title": "Bed with wireless signal",
+  "category": "furniture",
+  "tags": [
+    "wireless bed",
+    "connected bed",
+    "smart bed",
+    "bed online",
+    "wireless bedroom",
+    "connected bedroom"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "bed" },
+    { "part": "badge-wifi", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

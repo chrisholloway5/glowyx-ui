@@ -98,9 +98,27 @@ function Growing() {
   );
 }
 
+/** With large text on a phone: a head and a foot that leave hardly any height between them. */
+const Tight = () => (
+  <Drawer>
+    <DrawerTrigger>Tight</DrawerTrigger>
+    <DrawerContent scroll="body">
+      <DrawerHeader>
+        <DrawerTitle>Tight</DrawerTitle>
+        <div style={{ height: 220 }}>Several lines of words</div>
+      </DrawerHeader>
+      <DrawerBody>{lines}</DrawerBody>
+      <DrawerFooter>
+        <DrawerClose render={<Button style={{ height: 130 }} />}>Done</DrawerClose>
+      </DrawerFooter>
+    </DrawerContent>
+  </Drawer>
+);
+
 function App() {
   return (
     <>
+      <Tight />
       <Records />
       <Sized side="right" />
       <Sized side="left" />

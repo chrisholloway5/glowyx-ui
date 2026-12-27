@@ -1,0 +1,7 @@
+{
+  "id": "banknote-plus",
+  "title": "Banknote with plus",
+  "category": "payments",
+  "tags": ["add cash", "new cash", "create cash", "extra cash", "add bill", "new bill"],
+  "shapes": [{ "part": "banknote" }, { "part": "badge-plus" }]
+}

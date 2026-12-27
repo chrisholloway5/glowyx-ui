@@ -37,9 +37,17 @@ const toneLabels: Partial<Record<Tone, string>> = { warning: "Warning:", error: 
 
 /** The icon is as high as a line of text, so it is level with the first one, however large text is. */
 const sizeClasses = {
-  sm: { box: "gap-2.5 text-[0.8125rem] leading-5", pad: "p-3", chip: "size-5 [&>svg]:size-3" },
-  md: { box: "gap-3 text-sm leading-6", pad: "p-4", chip: "" },
-  lg: { box: "gap-3.5 text-base leading-7", pad: "p-5", chip: "size-7 [&>svg]:size-4" },
+  sm: {
+    box: "gap-2.5 text-[0.8125rem] leading-5",
+    pad: "p-(--glowyx-callout-pad,--spacing(3))",
+    chip: "size-5 [&>svg]:size-3",
+  },
+  md: { box: "gap-3 text-sm leading-6", pad: "p-(--glowyx-callout-pad,--spacing(4))", chip: "" },
+  lg: {
+    box: "gap-3.5 text-base leading-7",
+    pad: "p-(--glowyx-callout-pad,--spacing(5))",
+    chip: "size-7 [&>svg]:size-4",
+  },
 } as const;
 
 /** Only the rule at its start: the padding is what keeps the text off it. */
@@ -113,7 +121,9 @@ export const Callout = forwardRef<HTMLDivElement, CalloutProps>(function Callout
       // relative holds the hidden word, or it would escape a scrolling container.
       "[:where(&:has(>.sr-only))]:relative wrap-break-word flex min-w-0 items-start",
       box,
-      variant === "plain" ? plainPad[size] : cn("rounded-lg", pad),
+      variant === "plain"
+        ? plainPad[size]
+        : cn("rounded-(--glowyx-callout-radius,--theme(--radius-lg))", pad),
       toneSurfaces[variant][tone],
       // The primary colour on a tint can be hard to read, so a link has the text's colour and a line.
       "[:where(&)_:where(a:not([data-slot],.glowyx))]:text-inherit [:where(&)_:where(a:not([data-slot],.glowyx))]:underline [:where(&)_:where(a:not([data-slot],.glowyx))]:underline-offset-4",

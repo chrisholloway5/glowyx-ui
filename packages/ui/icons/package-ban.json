@@ -1,0 +1,14 @@
+{
+  "id": "package-ban",
+  "title": "Package with stop sign",
+  "category": "logistics",
+  "tags": [
+    "blocked parcel",
+    "no parcel",
+    "forbidden parcel",
+    "not allowed parcel",
+    "blocked box",
+    "no box"
+  ],
+  "shapes": [{ "part": "package" }, { "part": "badge-ban" }]
+}

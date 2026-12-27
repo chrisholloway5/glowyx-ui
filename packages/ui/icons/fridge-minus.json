@@ -1,0 +1,17 @@
+{
+  "id": "fridge-minus",
+  "title": "Fridge with minus",
+  "category": "appliances",
+  "tags": [
+    "remove refrigerator",
+    "take away refrigerator",
+    "fewer refrigerator",
+    "less refrigerator",
+    "remove fridge",
+    "take away fridge"
+  ],
+  "shapes": [
+    { "part": "fridge-blank" },
+    { "part": "badge-minus", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

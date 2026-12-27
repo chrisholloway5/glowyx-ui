@@ -1,0 +1,12 @@
+{
+  "id": "arrow-loop",
+  "title": "Looped arrow",
+  "category": "arrows",
+  "tags": ["round", "playful", "direction", "sketch"],
+  "mirror": true,
+  "shapes": [
+    { "role": "line", "line": [2.25, 15.75, 21.75, 15.75] },
+    { "role": "line", "circle": [8.25, 10.5, 5.25] },
+    { "role": "line", "points": [[17.25, 11.25], [21.75, 15.75], [17.25, 20.25]] }
+  ]
+}

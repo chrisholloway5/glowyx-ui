@@ -1,0 +1,10 @@
+{
+  "id": "rest-half",
+  "title": "Half rest",
+  "category": "music",
+  "tags": ["pause", "silence", "notation", "two beats"],
+  "shapes": [
+    { "role": "line", "line": [3.75, 15.75, 20.25, 15.75] },
+    { "role": "dot", "rect": [7.5, 9, 9, 6.75, 0.5] }
+  ]
+}

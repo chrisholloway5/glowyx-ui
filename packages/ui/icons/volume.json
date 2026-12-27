@@ -2,7 +2,7 @@
   "id": "volume",
   "title": "Volume high",
   "category": "media",
-  "tags": ["sound", "audio", "speaker", "loud"],
+  "tags": ["sound", "audio", "speaker", "loud", "volume up", "unmute"],
   "shapes": [
     {
       "role": "body",
@@ -16,13 +16,7 @@
       ],
       "close": true
     },
-    {
-      "role": "line",
-      "arc": [9.75, 12, 6, 320, 400]
-    },
-    {
-      "role": "line",
-      "arc": [9.75, 12, 11.25, 318, 402]
-    }
+    { "role": "line", "arc": [9.75, 12, 6, 320, 400] },
+    { "role": "line", "arc": [9.75, 12, 11.25, 318, 402] }
   ]
 }

@@ -207,8 +207,12 @@ export const InfoTip = forwardRef<HTMLButtonElement, InfoTipProps>(function Info
     const box = body.current;
     if (!box || !openedBy) return false;
     if (openedBy === "keyboard") {
-      // It scrolls, and the arrow keys do that from here.
-      if (box.tabIndex === 0) return box;
+      // It scrolls, and the arrow keys do that from here. ScrollBox makes it a stop as well, but with React 18
+      // only after this has been asked.
+      if (box.scrollHeight - box.clientHeight > 1) {
+        box.tabIndex = 0;
+        return box;
+      }
       if (box.querySelector("a[href], button")) return popup.current;
     }
     // Unlike `textContent` it has a space where a line ends. jsdom doesn't know it.

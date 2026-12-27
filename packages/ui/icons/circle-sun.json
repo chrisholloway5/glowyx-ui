@@ -1,0 +1,17 @@
+{
+  "id": "circle-sun",
+  "title": "Circle with sun",
+  "category": "shapes",
+  "tags": [
+    "round by day",
+    "sunny round",
+    "summer round",
+    "daylight round",
+    "circle by day",
+    "sunny circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-sun", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

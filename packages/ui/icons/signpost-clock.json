@@ -1,0 +1,14 @@
+{
+  "id": "signpost-clock",
+  "title": "Signpost with clock",
+  "category": "maps",
+  "tags": [
+    "signpost history",
+    "recent signpost",
+    "scheduled signpost",
+    "signpost time",
+    "directions history",
+    "recent directions"
+  ],
+  "shapes": [{ "part": "signpost" }, { "part": "badge-clock" }]
+}

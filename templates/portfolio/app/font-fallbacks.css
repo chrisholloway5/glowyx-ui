@@ -1,0 +1,282 @@
+/*
+ * Fonts that the device has, stretched to the size of those that are on their way, so that no line breaks
+ * anew when they arrive. For another font, fontFallbackCss() from glowyx-ui gives you its rules.
+ */
+@font-face {
+  font-family: "Syne Fallback";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-weight: 100 400;
+  size-adjust: 98.69%;
+  ascent-override: 93.73%;
+  descent-override: 27.86%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Syne Fallback";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-weight: 500;
+  size-adjust: 106.33%;
+  ascent-override: 86.99%;
+  descent-override: 25.86%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Syne Fallback";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 600;
+  size-adjust: 112.35%;
+  ascent-override: 82.33%;
+  descent-override: 24.48%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Syne Fallback";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 700;
+  size-adjust: 121.2%;
+  ascent-override: 76.32%;
+  descent-override: 22.69%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Syne Fallback";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 800 900;
+  size-adjust: 174.5%;
+  ascent-override: 53.01%;
+  descent-override: 15.76%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Syne Fallback";
+  src: local("Helvetica Neue"), local("HelveticaNeue");
+  font-weight: 100 400;
+  size-adjust: 97.56%;
+  ascent-override: 94.82%;
+  descent-override: 28.19%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Syne Fallback";
+  src: local("Helvetica Neue"), local("HelveticaNeue");
+  font-weight: 500;
+  size-adjust: 105.11%;
+  ascent-override: 88%;
+  descent-override: 26.16%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Syne Fallback";
+  src: local("Helvetica Neue Bold"), local("HelveticaNeue-Bold");
+  font-weight: 600;
+  size-adjust: 105.83%;
+  ascent-override: 87.4%;
+  descent-override: 25.98%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Syne Fallback";
+  src: local("Helvetica Neue Bold"), local("HelveticaNeue-Bold");
+  font-weight: 700;
+  size-adjust: 114.17%;
+  ascent-override: 81.02%;
+  descent-override: 24.09%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Syne Fallback";
+  src: local("Helvetica Neue Bold"), local("HelveticaNeue-Bold");
+  font-weight: 800 900;
+  size-adjust: 164.38%;
+  ascent-override: 56.27%;
+  descent-override: 16.73%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Syne Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
+  font-weight: 100 400;
+  size-adjust: 98.47%;
+  ascent-override: 93.93%;
+  descent-override: 27.93%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Syne Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
+  font-weight: 500;
+  size-adjust: 106.1%;
+  ascent-override: 87.18%;
+  descent-override: 25.92%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Syne Fallback";
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"),
+    local("LiberationSans-Bold");
+  font-weight: 600;
+  size-adjust: 105.84%;
+  ascent-override: 87.4%;
+  descent-override: 25.98%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Syne Fallback";
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"),
+    local("LiberationSans-Bold");
+  font-weight: 700;
+  size-adjust: 114.17%;
+  ascent-override: 81.02%;
+  descent-override: 24.09%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Syne Fallback";
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"),
+    local("LiberationSans-Bold");
+  font-weight: 800 900;
+  size-adjust: 164.38%;
+  ascent-override: 56.27%;
+  descent-override: 16.73%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Work Sans Fallback";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-weight: 100 300;
+  size-adjust: 106.56%;
+  ascent-override: 87.28%;
+  descent-override: 22.8%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Work Sans Fallback";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-weight: 400 500;
+  size-adjust: 112.18%;
+  ascent-override: 82.9%;
+  descent-override: 21.66%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Work Sans Fallback";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 600 900;
+  size-adjust: 111.03%;
+  ascent-override: 83.76%;
+  descent-override: 21.89%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Work Sans Fallback";
+  src: local("Helvetica Neue"), local("HelveticaNeue");
+  font-weight: 100 300;
+  size-adjust: 105.33%;
+  ascent-override: 88.29%;
+  descent-override: 23.07%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Work Sans Fallback";
+  src: local("Helvetica Neue"), local("HelveticaNeue");
+  font-weight: 400 500;
+  size-adjust: 110.89%;
+  ascent-override: 83.87%;
+  descent-override: 21.91%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Work Sans Fallback";
+  src: local("Helvetica Neue Bold"), local("HelveticaNeue-Bold");
+  font-weight: 600 900;
+  size-adjust: 104.58%;
+  ascent-override: 88.92%;
+  descent-override: 23.24%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Work Sans Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
+  font-weight: 100 300;
+  size-adjust: 106.33%;
+  ascent-override: 87.47%;
+  descent-override: 22.85%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Work Sans Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
+  font-weight: 400 500;
+  size-adjust: 111.93%;
+  ascent-override: 83.09%;
+  descent-override: 21.71%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Work Sans Fallback";
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"),
+    local("LiberationSans-Bold");
+  font-weight: 600 900;
+  size-adjust: 104.59%;
+  ascent-override: 88.92%;
+  descent-override: 23.23%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Space Mono Fallback";
+  src: local("Roboto Mono"), local("Roboto Mono Regular"), local("RobotoMono-Regular");
+  font-weight: 100 500;
+  size-adjust: 101.98%;
+  ascent-override: 109.82%;
+  descent-override: 35.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Space Mono Fallback";
+  src: local("Roboto Mono Bold"), local("RobotoMono-Bold");
+  font-weight: 600 900;
+  size-adjust: 101.98%;
+  ascent-override: 109.82%;
+  descent-override: 35.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Space Mono Fallback";
+  src: local("Menlo Regular"), local("Menlo-Regular");
+  font-weight: 100 500;
+  size-adjust: 101.65%;
+  ascent-override: 110.18%;
+  descent-override: 35.51%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Space Mono Fallback";
+  src: local("Menlo Bold"), local("Menlo-Bold");
+  font-weight: 600 900;
+  size-adjust: 101.65%;
+  ascent-override: 110.18%;
+  descent-override: 35.51%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Space Mono Fallback";
+  src: local("Consolas");
+  font-weight: 100 500;
+  size-adjust: 111.31%;
+  ascent-override: 100.62%;
+  descent-override: 32.43%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Space Mono Fallback";
+  src: local("Consolas Bold"), local("Consolas-Bold");
+  font-weight: 600 900;
+  size-adjust: 111.31%;
+  ascent-override: 100.62%;
+  descent-override: 32.43%;
+  line-gap-override: 0%;
+}

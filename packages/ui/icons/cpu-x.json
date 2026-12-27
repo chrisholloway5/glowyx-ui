@@ -1,0 +1,17 @@
+{
+  "id": "cpu-x",
+  "title": "Processor with cross",
+  "category": "hardware",
+  "tags": [
+    "delete processor",
+    "cancel processor",
+    "processor failed",
+    "close processor",
+    "delete chip",
+    "cancel chip"
+  ],
+  "shapes": [
+    { "part": "chip" },
+    { "part": "badge-cross", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

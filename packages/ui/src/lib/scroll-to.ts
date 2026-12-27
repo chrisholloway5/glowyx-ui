@@ -2,6 +2,7 @@
  * Scrolls to an element and tells when it is there. Kept free of "use client" so any module can import
  * it, but it needs a page: call it in an event or an effect.
  */
+import { haltScroll } from "./halt-scroll.js";
 import { findScroller, pageOf, placeInView } from "./scroll-range.js";
 import { focusTarget } from "./skip-link-target.js";
 
@@ -45,6 +46,13 @@ const KEYS = /^(Arrow.+|Page.+|Home|End|Tab|Escape| )$/;
 /** So long has a box to stand still, in frames and in ms, until it counts as stopped short. */
 const STILL_FRAMES = 6;
 const STILL_TIME = 100;
+
+/**
+ * So often it glides, and then goes the rest at once: on a slow page every glide passes something that gets
+ * its true height only then. After so many goes it stays where it is, as what it looks for never stands still.
+ */
+const GLIDES = 2;
+const GOES = 6;
 
 const px = (length: string, whole: number) => {
   // "auto" is 0.
@@ -124,8 +132,6 @@ function plan(
   return moves;
 }
 
-const halt = (box: Element) => box.scrollTo({ top: box.scrollTop, behavior: "instant" });
-
 /** Scrolls, and calls `then` when every box is there or has stopped. Returns what gives up waiting. */
 function go(moves: readonly Move[], smooth: boolean, then: () => void): () => void {
   for (const { box, top } of moves) box.scrollTo({ top, behavior: smooth ? "smooth" : "instant" });
@@ -185,6 +191,13 @@ export function scrollToElement(
     ride.end(boxes);
   }
 
+  const before = document.activeElement;
+  /** Whether somebody has gone into a field on the way: the focus would be taken from them in the middle of a word. */
+  const isWriting = () => {
+    const now = document.activeElement;
+    return now !== before && now?.matches("input, textarea, select, [contenteditable]") === true;
+  };
+
   return new Promise((resolve) => {
     const isStill = () =>
       !smooth ||
@@ -198,26 +211,26 @@ export function scrollToElement(
       giveUp();
       listening.abort();
       rides.delete(ride);
-      if (arrived && focus) focusTarget(element as HTMLElement);
+      if (arrived && focus && !isWriting()) focusTarget(element as HTMLElement);
       resolve(arrived);
     };
     const ride: Ride = {
       boxes,
       end: (others = []) => {
-        for (const box of boxes) if (!others.includes(box)) halt(box);
+        for (const box of boxes) if (!others.includes(box)) haltScroll(box);
         finish(false);
       },
     };
-    /** Goes there, and once more if pictures that came on the way have pushed it off. */
+    /** Goes there, and again for as long as something that came on the way has pushed it off. */
     const move = () => {
       const moves = element.isConnected ? plan(element, boxes, block, offset) : null;
       // One that gets a new place goes there without a stop. The others would glide on to the old one.
-      for (const box of gliding) if (!moves?.some((each) => each.box === box)) halt(box);
+      for (const box of gliding) if (!moves?.some((each) => each.box === box)) haltScroll(box);
       gliding.clear();
       if (!moves) return finish(false);
-      if (moves.length === 0 || turns === 2) return finish(true);
+      if (moves.length === 0 || turns === GOES) return finish(true);
       turns++;
-      giveUp = go(moves, !isStill(), move);
+      giveUp = go(moves, turns <= GLIDES && !isStill(), move);
     };
 
     const listen = { capture: true, passive: true, signal: listening.signal };

@@ -341,6 +341,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function
                       ? words.country(list.nameOf(entry.country), plusCode(entry.country))
                       : words.country(null, null)
                   }
+                  suppressHydrationWarning
                   render={<InputGroupButton />}
                 >
                   {!entry.country && <GlobeIcon aria-hidden="true" />}

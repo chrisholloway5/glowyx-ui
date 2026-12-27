@@ -1,0 +1,14 @@
+{
+  "id": "coupon-clock",
+  "title": "Coupon with clock",
+  "category": "offers",
+  "tags": [
+    "voucher history",
+    "recent voucher",
+    "scheduled voucher",
+    "voucher time",
+    "promo code history",
+    "recent promo code"
+  ],
+  "shapes": [{ "part": "coupon-beside" }, { "part": "badge-clock" }]
+}

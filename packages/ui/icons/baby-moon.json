@@ -1,0 +1,14 @@
+{
+  "id": "baby-moon",
+  "title": "Baby with moon",
+  "category": "people",
+  "tags": [
+    "baby at night",
+    "night baby",
+    "sleeping baby",
+    "baby do not disturb",
+    "infant at night",
+    "night infant"
+  ],
+  "shapes": [{ "part": "baby-beside" }, { "part": "badge-moon" }]
+}

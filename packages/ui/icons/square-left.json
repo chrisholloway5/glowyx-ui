@@ -1,0 +1,18 @@
+{
+  "id": "square-left",
+  "title": "Square with arrow left",
+  "category": "shapes",
+  "tags": [
+    "previous box",
+    "box back",
+    "incoming box",
+    "receive box",
+    "previous square",
+    "square back"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-arrow-left", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

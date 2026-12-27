@@ -1,0 +1,14 @@
+{
+  "id": "broom-x",
+  "title": "Broom with cross",
+  "category": "cleaning",
+  "tags": [
+    "delete sweep",
+    "cancel sweep",
+    "sweep failed",
+    "close sweep",
+    "delete clean up",
+    "cancel clean up"
+  ],
+  "shapes": [{ "part": "broom" }, { "part": "badge-cross" }]
+}

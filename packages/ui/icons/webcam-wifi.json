@@ -1,0 +1,14 @@
+{
+  "id": "webcam-wifi",
+  "title": "Webcam with wireless signal",
+  "category": "video",
+  "tags": [
+    "wireless webcam",
+    "connected webcam",
+    "smart webcam",
+    "webcam online",
+    "wireless video call",
+    "connected video call"
+  ],
+  "shapes": [{ "part": "webcam" }, { "part": "badge-wifi" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "washbasin-check",
+  "title": "Washbasin with check",
+  "category": "bathroom",
+  "tags": [
+    "sink done",
+    "approved sink",
+    "confirmed sink",
+    "sink complete",
+    "basin done",
+    "approved basin"
+  ],
+  "shapes": [{ "part": "washbasin" }, { "part": "badge-check" }]
+}

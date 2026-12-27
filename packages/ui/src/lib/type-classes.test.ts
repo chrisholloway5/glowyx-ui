@@ -109,7 +109,8 @@ describe("textClasses", () => {
     const found = scanner.scanFiles([
       { content: readFileSync(join(lib, "type-classes.ts"), "utf8"), extension: "ts" },
     ]);
-    for (const name of looks.flatMap((look) => textClasses(look).split(" "))) {
+    // Each once: the build keeps the rules it has made.
+    for (const name of new Set(looks.flatMap((look) => textClasses(look).split(" ")))) {
       expect(found).toContain(name);
       const before = build([]);
       expect(build([name]), `${name} makes a rule`).not.toBe(before);

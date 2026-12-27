@@ -1,0 +1,17 @@
+{
+  "id": "mail-zap",
+  "title": "Mail with bolt",
+  "category": "mail",
+  "tags": [
+    "mail express",
+    "fast email",
+    "instant email",
+    "email power",
+    "email automation",
+    "fast message",
+    "fast delivery",
+    "urgent",
+    "priority"
+  ],
+  "shapes": [{ "part": "mail" }, { "part": "badge-bolt" }]
+}

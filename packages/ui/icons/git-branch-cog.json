@@ -1,0 +1,14 @@
+{
+  "id": "git-branch-cog",
+  "title": "Git branch settings",
+  "category": "development",
+  "tags": [
+    "branch settings",
+    "configure branch",
+    "manage branch",
+    "branch options",
+    "version control settings",
+    "configure version control"
+  ],
+  "shapes": [{ "part": "git-branch" }, { "part": "badge-gear" }]
+}

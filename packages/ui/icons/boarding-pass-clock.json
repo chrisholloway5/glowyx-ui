@@ -1,0 +1,14 @@
+{
+  "id": "boarding-pass-clock",
+  "title": "Boarding pass with clock",
+  "category": "aviation",
+  "tags": [
+    "boarding pass history",
+    "recent boarding pass",
+    "scheduled boarding pass",
+    "boarding pass time",
+    "flight ticket history",
+    "recent flight ticket"
+  ],
+  "shapes": [{ "part": "boarding-pass" }, { "part": "badge-clock" }]
+}

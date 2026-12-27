@@ -1,0 +1,14 @@
+{
+  "id": "skull-x",
+  "title": "Skull with cross",
+  "category": "games",
+  "tags": [
+    "delete danger",
+    "cancel danger",
+    "danger failed",
+    "close danger",
+    "delete death",
+    "cancel death"
+  ],
+  "shapes": [{ "part": "skull-beside" }, { "part": "badge-cross" }]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "square-moon",
+  "title": "Square with moon",
+  "category": "shapes",
+  "tags": [
+    "box at night",
+    "night box",
+    "sleeping box",
+    "box do not disturb",
+    "square at night",
+    "night square"
+  ],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-moon", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

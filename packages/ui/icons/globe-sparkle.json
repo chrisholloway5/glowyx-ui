@@ -1,0 +1,14 @@
+{
+  "id": "globe-sparkle",
+  "title": "Globe with spark",
+  "category": "connectivity",
+  "tags": [
+    "website with ai",
+    "generate website",
+    "smart website",
+    "magic website",
+    "internet with ai",
+    "generate internet"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-sparkle" }]
+}

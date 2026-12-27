@@ -1,0 +1,13 @@
+{
+  "id": "backslash",
+  "title": "Backslash",
+  "category": "text",
+  "tags": ["path", "punctuation", "typing", "writing", "character"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[5.25, 2.25, 0.5], [9.75, 2.25, 0.5], [18.75, 21.75, 0.5], [14.25, 21.75, 0.5]],
+      "close": true
+    }
+  ]
+}

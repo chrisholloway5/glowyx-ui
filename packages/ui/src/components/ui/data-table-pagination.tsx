@@ -17,6 +17,7 @@ import { useEdgeInset } from "../../hooks/use-edge-inset.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
+import { barFocusBottom } from "../../lib/bar-focus.js";
 import { countSelected, tableBeside } from "../../lib/data-table-parts.js";
 import { findScroller, pageOf } from "../../lib/scroll-range.js";
 import { Pager, PagerJump, type PagerLabels, type PagerProps } from "./pager.js";
@@ -265,6 +266,7 @@ const Pagination = forwardRef(function DataTablePagination<Row>(
         "print:hidden",
         sticky &&
           "sticky z-20 border-border border-t bg-background/95 py-2 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] backdrop-blur-sm forced-colors:bg-[Canvas]",
+        sticky && barFocusBottom,
         sticky &&
           (isHeld
             ? "bottom-[var(--glowyx-inset-before,0px)]"
@@ -277,11 +279,21 @@ const Pagination = forwardRef(function DataTablePagination<Row>(
         data-slot="data-table-pagination-info"
         className="flex flex-wrap items-baseline gap-x-4 gap-y-0.5"
       >
-        <span dir="auto" data-slot="data-table-pagination-range" className="tabular-nums">
+        <span
+          dir="auto"
+          data-slot="data-table-pagination-range"
+          className="tabular-nums"
+          suppressHydrationWarning
+        >
           {range}
         </span>
         {parts.length > 0 && (
-          <span dir="auto" data-slot="data-table-pagination-selected" className="tabular-nums">
+          <span
+            dir="auto"
+            data-slot="data-table-pagination-selected"
+            className="tabular-nums"
+            suppressHydrationWarning
+          >
             {parts.join(", ")}
           </span>
         )}
@@ -305,7 +317,7 @@ const Pagination = forwardRef(function DataTablePagination<Row>(
                   {words.pageSize}
                 </SelectFieldLabel>
                 <SelectTrigger size={size} className="w-auto tabular-nums">
-                  <SelectValue />
+                  <SelectValue suppressHydrationWarning />
                 </SelectTrigger>
                 <SelectContent>
                   {items.map((item) => (

@@ -1,0 +1,17 @@
+{
+  "id": "smartphone-zap",
+  "title": "Smartphone with bolt",
+  "category": "devices",
+  "tags": [
+    "fast mobile phone",
+    "instant mobile phone",
+    "mobile phone power",
+    "mobile phone automation",
+    "fast cell phone",
+    "instant cell phone"
+  ],
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-bolt", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}

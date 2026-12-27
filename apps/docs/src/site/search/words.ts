@@ -4,7 +4,8 @@ import type { Folder } from "./rows";
 export const nouns: Readonly<Record<Folder, readonly [one: string, several: string]>> = {
   components: ["component", "components"],
   hooks: ["hook", "hooks"],
-  blocks: ["template", "templates"],
+  templates: ["template", "templates"],
+  blocks: ["section", "sections"],
   icons: ["icon", "icons"],
   themes: ["theme", "themes"],
   fonts: ["font", "fonts"],

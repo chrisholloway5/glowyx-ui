@@ -1,0 +1,13 @@
+{
+  "id": "slash",
+  "title": "Slash",
+  "category": "text",
+  "tags": ["or", "punctuation", "typing", "writing", "character"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[14.25, 2.25, 0.5], [18.75, 2.25, 0.5], [9.75, 21.75, 0.5], [5.25, 21.75, 0.5]],
+      "close": true
+    }
+  ]
+}

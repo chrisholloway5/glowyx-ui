@@ -99,6 +99,7 @@ describe("useResend", () => {
     unmount();
     expect(JSON.parse(sessionStorage.getItem(`glowyx-resend-${id}`) ?? "").value).toEqual({
       until: Date.now() + 59_000,
+      from: Date.now() - 1000,
       mails: 2,
     });
   });
@@ -113,6 +114,26 @@ describe("useResend", () => {
     await press();
     expect(result.current.seconds).toBe(300);
     expect(use({ id: over }).result.current).toMatchObject({ waiting: false, seconds: 0 });
+  });
+
+  it("never waits longer than it set out to, though the clock was put back before a reload", async () => {
+    const id = newId();
+    const page = use({ id, waits: [60] });
+    await pass(20);
+    page.unmount();
+    // Yesterday at the same time: the stored moment is a day away.
+    vi.setSystemTime(Date.now() - 86_400_000);
+    // Another page of this tab, which hasn't read it yet.
+    const copy = newId();
+    sessionStorage.setItem(
+      `glowyx-resend-${copy}`,
+      sessionStorage.getItem(`glowyx-resend-${id}`) as string,
+    );
+    const { result, press, send } = use({ id: copy, waits: [60] });
+    expect(result.current).toMatchObject({ waiting: true, seconds: 60 });
+    await pass(60);
+    await press();
+    expect(send).toHaveBeenCalledTimes(1);
   });
 
   it("takes the server's word for the wait, after a success and a refusal", async () => {

@@ -1,0 +1,17 @@
+{
+  "id": "pallet-clock",
+  "title": "Pallet with clock",
+  "category": "logistics",
+  "tags": [
+    "pallet history",
+    "recent pallet",
+    "scheduled pallet",
+    "pallet time",
+    "load history",
+    "recent load"
+  ],
+  "shapes": [
+    { "part": "pallet-beside" },
+    { "part": "badge-clock", "clear": 0, "move": [-1.5, -10.5] }
+  ]
+}

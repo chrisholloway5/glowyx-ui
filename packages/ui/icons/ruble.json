@@ -1,0 +1,10 @@
+{
+  "id": "ruble",
+  "title": "Ruble",
+  "category": "payments",
+  "tags": ["rub", "russia", "money", "currency"],
+  "shapes": [
+    { "role": "line", "path": "M8.25 20.25V3.75h5.25a4.5 4.5 0 0 1 0 9H5.25" },
+    { "role": "line", "line": [5.25, 17.25, 14.25, 17.25] }
+  ]
+}

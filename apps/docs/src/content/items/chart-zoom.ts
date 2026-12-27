@@ -106,4 +106,13 @@ export default {
     limit: 4_300,
     why: "It answers a wheel, a trackpad, two fingers, a mouse and the keys, and has its buttons with it. A page loads it once for all charts.",
   },
+  variables: [
+    {
+      name: "--glowyx-chart-zoom-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The part that is drawn to zoom in: its edge, and a tenth of it for the ground.",
+      part: "chart-zoom-box",
+    },
+  ],
 } as const satisfies Item;

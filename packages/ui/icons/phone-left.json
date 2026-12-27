@@ -1,0 +1,22 @@
+{
+  "id": "phone-left",
+  "title": "Phone with arrow left",
+  "category": "calls",
+  "tags": [
+    "previous call",
+    "call back",
+    "incoming call",
+    "receive call",
+    "previous telephone",
+    "telephone back"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "phone" },
+    {
+      "part": "badge-arrow-left",
+      "move": [0, -13.5],
+      "clear": { "rect": [13.5, 12, 12, 12, 3.75] }
+    }
+  ]
+}

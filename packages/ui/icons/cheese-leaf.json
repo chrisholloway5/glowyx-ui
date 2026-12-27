@@ -1,0 +1,14 @@
+{
+  "id": "cheese-leaf",
+  "title": "Cheese with leaf",
+  "category": "food",
+  "tags": [
+    "green cheese",
+    "eco cheese",
+    "sustainable cheese",
+    "natural cheese",
+    "green dairy",
+    "eco dairy"
+  ],
+  "shapes": [{ "part": "cheese" }, { "part": "badge-leaf" }]
+}

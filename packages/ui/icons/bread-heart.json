@@ -1,0 +1,17 @@
+{
+  "id": "bread-heart",
+  "title": "Bread with heart",
+  "category": "food",
+  "tags": [
+    "loved bread",
+    "liked bread",
+    "bread wishlist",
+    "health bread",
+    "loved bakery",
+    "liked bakery"
+  ],
+  "shapes": [
+    { "part": "bread-blank" },
+    { "part": "badge-heart", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

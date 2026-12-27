@@ -1,7 +1,7 @@
 {
   "id": "image-pencil",
   "title": "Image edit",
-  "category": "media",
+  "category": "photography",
   "tags": ["edit photo", "annotate", "retouch", "change picture"],
   "shapes": [
     {

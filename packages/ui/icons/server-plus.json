@@ -1,0 +1,7 @@
+{
+  "id": "server-plus",
+  "title": "Server with plus",
+  "category": "cloud",
+  "tags": ["add host", "new host", "create host", "extra host", "add machine", "new machine"],
+  "shapes": [{ "part": "server" }, { "part": "badge-plus" }]
+}

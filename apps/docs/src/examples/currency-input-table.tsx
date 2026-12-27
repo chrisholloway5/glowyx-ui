@@ -64,7 +64,9 @@ export default function CurrencyInputTable() {
       <TableFooter>
         <TableRow>
           <TableCell>Total</TableCell>
-          <TableCell numeric>{money.format(total)}</TableCell>
+          <TableCell numeric suppressHydrationWarning>
+            {money.format(total)}
+          </TableCell>
         </TableRow>
       </TableFooter>
     </Table>

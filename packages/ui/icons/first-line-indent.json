@@ -1,0 +1,13 @@
+{
+  "id": "first-line-indent",
+  "title": "First line indent",
+  "category": "text",
+  "tags": ["paragraph", "editor", "start", "layout"],
+  "mirror": true,
+  "shapes": [
+    { "role": "line", "line": [8.25, 3.75, 21.75, 3.75] },
+    { "role": "line", "line": [2.25, 9.75, 21.75, 9.75], "soft": true },
+    { "role": "line", "line": [2.25, 14.25, 21.75, 14.25], "soft": true },
+    { "role": "line", "line": [2.25, 18.75, 14.25, 18.75], "soft": true }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "tag-user",
+  "title": "Tag with person",
+  "category": "offers",
+  "tags": [
+    "my label",
+    "assigned label",
+    "label owner",
+    "personal label",
+    "my price tag",
+    "assigned price tag"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "badge-user" }]
+}

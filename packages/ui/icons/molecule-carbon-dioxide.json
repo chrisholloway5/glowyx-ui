@@ -1,0 +1,11 @@
+{
+  "id": "molecule-carbon-dioxide",
+  "title": "Carbon dioxide molecule",
+  "category": "science",
+  "tags": ["co2 gas", "molecule", "chemistry", "structure", "atoms"],
+  "shapes": [
+    { "role": "body", "circle": [5.25, 12, 3] },
+    { "role": "body", "circle": [18.75, 12, 3] },
+    { "role": "body", "circle": [12, 12, 4.5], "clear": 1.5 }
+  ]
+}

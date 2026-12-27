@@ -1,0 +1,33 @@
+@import "tailwindcss";
+@import "glowyx-ui/theme-only.css";
+@import "./glowyx-ui.css";
+@import "./look.css";
+
+/* `dark:` follows the class that ThemeScript sets, and not the device. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* The desk that the sheet lies on, and the five colours of the cards, by day and by night. */
+:root {
+  --desk: oklch(0.905 0.043 8);
+  --tab-ink: oklch(0.24 0.05 5);
+  --tab-1: oklch(0.87 0.145 88);
+  --tab-2: oklch(0.86 0.095 162);
+  --tab-3: oklch(0.85 0.08 235);
+  --tab-4: oklch(0.8 0.115 38);
+  --tab-5: oklch(0.84 0.08 305);
+}
+
+.dark {
+  --desk: oklch(0.29 0.055 2);
+  --tab-ink: oklch(0.98 0.01 60);
+  --tab-1: oklch(0.47 0.092 80);
+  --tab-2: oklch(0.44 0.075 165);
+  --tab-3: oklch(0.45 0.085 245);
+  --tab-4: oklch(0.48 0.12 35);
+  --tab-5: oklch(0.45 0.1 305);
+}
+
+@theme inline {
+  --color-desk: var(--desk);
+  --color-ink: var(--tab-ink);
+}

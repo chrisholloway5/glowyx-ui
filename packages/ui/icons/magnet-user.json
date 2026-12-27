@@ -1,0 +1,17 @@
+{
+  "id": "magnet-user",
+  "title": "Magnet with person",
+  "category": "design",
+  "tags": [
+    "lead",
+    "my snapping",
+    "assigned snapping",
+    "snapping owner",
+    "personal snapping",
+    "my attraction",
+    "prospect",
+    "potential customer",
+    "contact"
+  ],
+  "shapes": [{ "part": "magnet-beside" }, { "part": "badge-user" }]
+}

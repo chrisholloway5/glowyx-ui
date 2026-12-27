@@ -1,0 +1,7 @@
+{
+  "id": "calendar-day-8",
+  "title": "8th of the month",
+  "category": "time",
+  "tags": ["8", "day 8", "date 8", "8th day"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["8", 12, 12.75] }]
+}

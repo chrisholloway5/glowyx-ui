@@ -25,7 +25,8 @@ export async function searchProblems(
     // All drawings are on one page.
     if (folder === "icons") continue;
     for (const [id, title] of (await file(folder)) as readonly NameRow[]) {
-      const address = hrefOf(folder, id);
+      // A file of helper functions is a place on their page.
+      const [address = "", place] = hrefOf(folder, id).split("#");
       let page: string;
       try {
         page = await read(`${address.slice(1)}index.html`);
@@ -33,6 +34,8 @@ export async function searchProblems(
         problems.push(`search: "${title}" leads to ${address}, which isn't there`);
         continue;
       }
+      if (place && !page.includes(` id="${place}"`))
+        problems.push(`search: ${address} has no #${place}`);
       const inside = folder === "components" || folder === "hooks" ? parts[id] : undefined;
       if (!inside) continue;
       const [letters, , , headings] = inside;

@@ -1,0 +1,12 @@
+{
+  "id": "inductor",
+  "title": "Inductor",
+  "category": "electronics",
+  "tags": ["coil", "circuit symbol", "henry", "schematic"],
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M2.25 14.25H3.75a2.75 4.5 0 0 1 5.5 0a2.75 4.5 0 0 1 5.5 0a2.75 4.5 0 0 1 5.5 0H21.75"
+    }
+  ]
+}

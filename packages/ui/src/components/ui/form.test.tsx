@@ -1,15 +1,49 @@
 import type { Form as BaseForm } from "@base-ui/react/form";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef, useState } from "react";
+import { createRef, type ReactNode, useContext, useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import { renderToString } from "react-dom/server";
 import { describe, expect, expectTypeOf, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { FormNamesContext } from "../../hooks/form-names-context.js";
 import { Button } from "./button.js";
 import { Checkbox } from "./checkbox.js";
 import { Field, FieldError, FieldLabel } from "./field.js";
 import { Form, type FormProps } from "./form.js";
 import { Input } from "./input.js";
+import { OTPField } from "./otp-field.js";
+
+function Code() {
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  return (
+    <Form errors={errors} onFormSubmit={() => setErrors({ code: "That isn't the code." })}>
+      <Field name="code">
+        <FieldLabel>Code</FieldLabel>
+        <OTPField length={2} autoSubmit />
+        <FieldError />
+      </Field>
+    </Form>
+  );
+}
+
+/** A server that answers when somebody presses "Answer", which doesn't take the focus. */
+function Slow({ children }: { children: ReactNode }) {
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  return (
+    <Form errors={errors} onFormSubmit={() => {}}>
+      <Field name="it">
+        <FieldLabel>It</FieldLabel>
+        {children}
+        <FieldError />
+      </Field>
+      <a href="/help">Help</a>
+      <button type="button" onClick={() => setErrors({ it: "That isn't right." })}>
+        Answer
+      </button>
+    </Form>
+  );
+}
 
 function Fields() {
   return (
@@ -87,34 +121,35 @@ function Picky() {
   );
 }
 
-const forTheGuest = { guest: "Not a guest of ours." };
+const forTheSecond = { "guests[1]": "Not a guest of ours." };
 
-/** A field that goes, and another that takes over its name later. */
-function Guest({ onSubmit }: { onSubmit: () => void }) {
-  const [guest, setGuest] = useState<string | null>("Bo");
+/** Fields that get their numbers anew with a submit, as those of a Repeater do. */
+function Guests() {
+  const names = useContext(FormNamesContext);
+  const [guests, setGuests] = useState([
+    { id: "Ada", number: 0 },
+    { id: "Bo", number: 1 },
+    { id: "Cy", number: 2 },
+  ]);
+  useEffect(() => {
+    const count = () =>
+      flushSync(() => setGuests((all) => all.map((guest, number) => ({ ...guest, number }))));
+    names?.add(count);
+    return () => void names?.delete(count);
+  }, [names]);
   return (
-    <Form
-      errors={forTheGuest}
-      onSubmit={(event) => {
-        event.preventDefault();
-        onSubmit();
-      }}
-    >
-      {guest && (
-        <Field key={guest} name="guest">
-          <FieldLabel>{guest}</FieldLabel>
-          <Input defaultValue={guest} />
+    <>
+      {guests.map(({ id, number }) => (
+        <Field key={id} name={`guests[${number}]`}>
+          <FieldLabel>{id}</FieldLabel>
+          <Input defaultValue={id} />
           <FieldError />
         </Field>
-      )}
-      <button type="button" onClick={() => setGuest(null)}>
-        Remove
+      ))}
+      <button type="button" onClick={() => setGuests((all) => all.filter(({ id }) => id !== "Bo"))}>
+        Remove Bo
       </button>
-      <button type="button" onClick={() => setGuest("Cy")}>
-        Add
-      </button>
-      <Button type="submit">Send</Button>
-    </Form>
+    </>
   );
 }
 
@@ -231,6 +266,36 @@ describe("Form", () => {
     recorder.disconnect();
   });
 
+  it("says the error of a code, whose last digit has sent it from within the boxes", async () => {
+    const { container } = render(<Code />);
+    const [first] = screen.getAllByRole("textbox");
+    await userEvent.click(first as HTMLElement);
+    await userEvent.keyboard("12");
+    await waitFor(() => expect(first).toHaveFocus());
+    // Only the group has the description, and the focus was in the group all the time.
+    const spoken = container.querySelector("[aria-live=polite]");
+    await waitFor(() => expect(spoken).toHaveTextContent("That isn't the code."));
+  });
+
+  it("doesn't say again what is read as the focus comes back from elsewhere", async () => {
+    for (const [control, keys] of [
+      [<OTPField key="code" length={2} autoSubmit />, "12"],
+      [<Input key="text" />, "12{Enter}"],
+    ] as const) {
+      const { container, unmount } = render(<Slow>{control}</Slow>);
+      const [first] = screen.getAllByRole("textbox");
+      await userEvent.click(first as HTMLElement);
+      await userEvent.keyboard(keys);
+      // The server is slow, and meanwhile somebody looks for help.
+      act(() => screen.getByRole("link").focus());
+      fireEvent.click(screen.getByText("Answer"));
+      await waitFor(() => expect(first).toHaveFocus());
+      await new Promise((resolve) => setTimeout(resolve, 200));
+      expect(container.querySelector("[aria-live=polite]")).toBeEmptyDOMElement();
+      unmount();
+    }
+  });
+
   it("says nothing when the focus moves to the first wrong field", async () => {
     const { container } = render(
       <Form>
@@ -279,14 +344,27 @@ describe("Form", () => {
   it("keeps an error for a field that has gone from the one that takes over its name", async () => {
     const user = userEvent.setup();
     const sent = vi.fn();
-    render(<Guest onSubmit={sent} />);
-    expect(field("Bo")).toBeInvalid();
-    await user.click(screen.getByRole("button", { name: "Remove" }));
+    render(
+      <Form
+        errors={forTheSecond}
+        onSubmit={(event) => {
+          event.preventDefault();
+          sent([...new FormData(event.currentTarget)]);
+        }}
+      >
+        <Guests />
+        <Button type="submit">Send</Button>
+      </Form>,
+    );
+    expect(screen.getByRole("textbox", { name: "Bo" })).toBeInvalid();
+    await user.click(screen.getByRole("button", { name: "Remove Bo" }));
     await user.click(screen.getByRole("button", { name: "Send" }));
-    expect(sent).toHaveBeenCalledTimes(1);
-    await user.click(screen.getByRole("button", { name: "Add" }));
-    expect(field("Cy")).toBeValid();
-    expect(field("Cy")).not.toHaveAccessibleDescription();
+    // Cy is the second now, and that before the form is read.
+    expect(sent).toHaveBeenLastCalledWith([
+      ["guests[0]", "Ada"],
+      ["guests[1]", "Cy"],
+    ]);
+    expect(screen.getByRole("textbox", { name: "Cy" })).toBeValid();
     await user.click(screen.getByRole("button", { name: "Send" }));
     expect(sent).toHaveBeenCalledTimes(2);
   });

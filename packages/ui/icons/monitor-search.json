@@ -1,0 +1,14 @@
+{
+  "id": "monitor-search",
+  "title": "Monitor search",
+  "category": "devices",
+  "tags": [
+    "find screen",
+    "look for screen",
+    "browse screen",
+    "screen lookup",
+    "find desktop",
+    "look for desktop"
+  ],
+  "shapes": [{ "part": "monitor" }, { "part": "badge-search", "inside": true, "move": [-6.75, -9] }]
+}

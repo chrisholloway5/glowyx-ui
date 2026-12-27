@@ -1,0 +1,15 @@
+{
+  "id": "list-minus",
+  "title": "List with minus",
+  "category": "text",
+  "tags": [
+    "remove list",
+    "take away list",
+    "fewer list",
+    "less list",
+    "remove items",
+    "take away items"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "list" }, { "part": "badge-minus" }]
+}

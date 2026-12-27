@@ -94,10 +94,10 @@ const smallToggle = "size-6 min-w-6 [&_svg:not([class*='size-'])]:size-3.5";
 
 /** A full --radius would make a circle of the smallest. */
 const squareCorners = {
-  xs: "rounded-[calc(var(--radius)*0.375)]",
-  sm: "rounded-[calc(var(--radius)*0.5)]",
-  md: "rounded-[calc(var(--radius)*0.625)]",
-  lg: "rounded-[calc(var(--radius)*0.75)]",
+  xs: "rounded-(--glowyx-icon-button-radius,calc(var(--radius)*0.375))",
+  sm: "rounded-(--glowyx-icon-button-radius,calc(var(--radius)*0.5))",
+  md: "rounded-(--glowyx-icon-button-radius,calc(var(--radius)*0.625))",
+  lg: "rounded-(--glowyx-icon-button-radius,calc(var(--radius)*0.75))",
 };
 
 /**

@@ -1,0 +1,14 @@
+{
+  "id": "memory-card-off",
+  "title": "Memory card off",
+  "category": "hardware",
+  "tags": [
+    "no sd card",
+    "sd card disabled",
+    "turn off sd card",
+    "without sd card",
+    "no memory",
+    "memory disabled"
+  ],
+  "shapes": [{ "part": "memory-card" }, { "part": "slash" }]
+}

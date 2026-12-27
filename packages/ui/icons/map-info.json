@@ -1,0 +1,14 @@
+{
+  "id": "map-info",
+  "title": "Map with info",
+  "category": "maps",
+  "tags": [
+    "about map",
+    "map details",
+    "map information",
+    "more about map",
+    "about area",
+    "area details"
+  ],
+  "shapes": [{ "part": "map" }, { "part": "badge-info" }]
+}

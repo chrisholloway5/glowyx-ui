@@ -208,6 +208,7 @@ function Mark({
                     maxWidth: `clamp(0px, (${round(band)}cqi - ${text.length}ch - 12px) * 9999, 20rem)`,
                   }
             }
+            suppressHydrationWarning
           >
             {text}
           </bdi>
@@ -250,8 +251,9 @@ function EndLabel({
           : `-50% ${back ? `${clear}px` : `calc(-100% - ${clear}px)`}`,
         maxWidth: level && !back ? undefined : `clamp(0px, (${room} - ${wide}) * 9999, 20rem)`,
       }}
+      suppressHydrationWarning
     >
-      <bdi>{text}</bdi>
+      <bdi suppressHydrationWarning>{text}</bdi>
     </span>
   );
 }

@@ -1,0 +1,17 @@
+{
+  "id": "shelves-down",
+  "title": "Shelves with arrow down",
+  "category": "logistics",
+  "tags": [
+    "download shelf",
+    "shelf down",
+    "save shelf",
+    "lower shelf",
+    "download stock",
+    "stock down"
+  ],
+  "shapes": [
+    { "part": "shelves-beside" },
+    { "part": "badge-arrow-down", "clear": 0, "move": [-1.5, -13.5] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "key-card-check",
+  "title": "Key card with check",
+  "category": "travel",
+  "tags": [
+    "key card done",
+    "approved key card",
+    "confirmed key card",
+    "key card complete",
+    "hotel key done",
+    "approved hotel key"
+  ],
+  "shapes": [{ "part": "key-card" }, { "part": "badge-check" }]
+}

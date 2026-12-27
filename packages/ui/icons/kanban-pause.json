@@ -1,0 +1,14 @@
+{
+  "id": "kanban-pause",
+  "title": "Kanban board with pause",
+  "category": "work",
+  "tags": [
+    "pause board",
+    "board on hold",
+    "hold board",
+    "suspended board",
+    "pause sprint",
+    "sprint on hold"
+  ],
+  "shapes": [{ "part": "kanban" }, { "part": "badge-pause" }]
+}

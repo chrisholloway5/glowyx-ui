@@ -1,0 +1,15 @@
+{
+  "id": "ghs-flammable",
+  "title": "Flammable substance",
+  "category": "signs",
+  "tags": ["fire", "ghs", "chemical label", "hazard", "safety"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[12, 1.75], [22.25, 12], [12, 22.25], [1.75, 12]],
+      "close": true,
+      "r": 1.5
+    },
+    { "part": "badge-flame", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

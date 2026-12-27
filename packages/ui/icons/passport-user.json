@@ -1,0 +1,17 @@
+{
+  "id": "passport-user",
+  "title": "Passport with person",
+  "category": "travel",
+  "tags": [
+    "my passport",
+    "assigned passport",
+    "passport owner",
+    "personal passport",
+    "my travel document",
+    "assigned travel document"
+  ],
+  "shapes": [{ "part": "passport" }, { "part": "badge-user" }],
+  "allow": {
+    "weight": "a passport is known by its globe, and the globe stays clear beside the badge at 16 px"
+  }
+}

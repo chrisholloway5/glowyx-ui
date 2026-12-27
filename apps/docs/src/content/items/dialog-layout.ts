@@ -74,6 +74,7 @@ export default {
     "dialog-layout-full",
     "dialog-layout-top",
   ],
+  picture: { example: "dialog-layout-form" },
   notes: [
     {
       id: "form",

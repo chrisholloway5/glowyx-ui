@@ -102,4 +102,20 @@ export default {
     "The pane is hidden from screen readers and adds no role: the list, the navigation or the tabs inside stay yours. The focus of the keyboard moves it as the pointer does, and never in place of a focus ring. It goes past items that are disabled. In forced colours it is a line in the colour of a selection.",
   motion:
     "One pane glides from item to item and slows down towards the end. Where nothing was lit it fades in in place, so it never flies in from a corner. It moves by transform; its width, height and corners change on the way, which redraws the pane and lays out nothing else. With reduced motion it doesn't travel: it fades in at the new item.",
+  variables: [
+    {
+      name: "--glowyx-hover-highlight-fill",
+      type: "color",
+      default: "var(--muted, oklch(0.955 0.006 265))",
+      description: "The pane behind an item, or the line round it or under it.",
+      part: ">span",
+    },
+    {
+      name: "--glowyx-hover-highlight-duration",
+      type: "time",
+      default: "0.25s",
+      description: "How long the way to another item takes; the duration prop comes before it.",
+      part: ">span",
+    },
+  ],
 } as const satisfies Item;

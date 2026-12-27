@@ -194,6 +194,7 @@ function BaseName({ base, text }: { base: number; text: string }) {
         dir="auto"
         className="pointer-events-none absolute top-0 max-w-full truncate rounded-sm bg-foreground px-1.5 font-medium text-background tabular-nums leading-5 [print-color-adjust:exact] forced-colors:border"
         style={{ left: `${round(at)}%`, translate: `${centredInside(at)} 0` }}
+        suppressHydrationWarning
       >
         {text}
       </span>

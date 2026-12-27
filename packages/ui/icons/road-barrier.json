@@ -1,0 +1,14 @@
+{
+  "id": "road-barrier",
+  "title": "Road barrier",
+  "category": "roads",
+  "tags": ["closed", "gate", "parking", "stop"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 5.25, 19.5, 7.5, 1] },
+    { "role": "cut", "line": [5.25, 12.75, 9, 5.25] },
+    { "role": "cut", "line": [10.5, 12.75, 14.25, 5.25] },
+    { "role": "cut", "line": [15.75, 12.75, 19.5, 5.25] },
+    { "role": "line", "line": [5.25, 12.75, 5.25, 20.25] },
+    { "role": "line", "line": [18.75, 12.75, 18.75, 20.25] }
+  ]
+}

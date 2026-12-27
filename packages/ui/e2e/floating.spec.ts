@@ -1,19 +1,11 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { fixture, srOnly } from "./support.js";
+import { fixture, settled, srOnly } from "./support.js";
 
 const open = fixture("floating", srOnly);
 
 const popoverOf = (page: Page) => page.locator("[data-slot=popover-content]");
 const previewOf = (page: Page) => page.locator("[data-slot=preview-card-content]");
 const tooltipOf = (page: Page) => page.locator("[data-slot=tooltip-content]");
-
-/** Waits for the popup to be drawn at its full size: it scales in from 95%. */
-async function settled(popup: Locator) {
-  await expect(popup).toBeVisible();
-  await popup.evaluate((el) =>
-    Promise.all(el.getAnimations().map((animation) => animation.finished)),
-  );
-}
 
 /** Where the popup is on the screen, and whether its content is wider than it. */
 function placeOf(popup: Locator) {

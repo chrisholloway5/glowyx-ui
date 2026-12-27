@@ -1,0 +1,8 @@
+{
+  "id": "chart-pie",
+  "title": "Pie chart",
+  "category": "charts",
+  "names": ["pie chart", "share of total"],
+  "shapes": [{ "part": "chart-pie" }],
+  "badges": ["plus", "check", "x", "alert", "pencil", "minus", "sparkle", "search", "filter"]
+}

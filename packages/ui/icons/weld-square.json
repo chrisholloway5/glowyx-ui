@@ -1,0 +1,12 @@
+{
+  "id": "weld-square",
+  "title": "Square butt weld",
+  "category": "manufacturing",
+  "tags": ["two bars", "welding", "joint", "technical drawing", "seam sign"],
+  "shapes": [
+    { "role": "line", "points": [[2.25, 20.25], [9.75, 12.75], [21.75, 12.75]] },
+    { "role": "line", "points": [[2.25, 15.75], [2.25, 20.25], [6.75, 20.25]] },
+    { "role": "line", "line": [14.25, 5.25, 14.25, 12.75] },
+    { "role": "line", "line": [18.75, 5.25, 18.75, 12.75] }
+  ]
+}

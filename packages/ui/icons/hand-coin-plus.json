@@ -1,0 +1,17 @@
+{
+  "id": "hand-coin-plus",
+  "title": "Hand with coin with plus",
+  "category": "payments",
+  "tags": [
+    "add payout",
+    "new payout",
+    "create payout",
+    "extra payout",
+    "add donation",
+    "new donation"
+  ],
+  "shapes": [
+    { "part": "hand-coin-beside" },
+    { "part": "badge-plus", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

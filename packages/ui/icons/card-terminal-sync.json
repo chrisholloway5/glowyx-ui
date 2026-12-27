@@ -1,0 +1,14 @@
+{
+  "id": "card-terminal-sync",
+  "title": "Card terminal with round arrow",
+  "category": "payments",
+  "tags": [
+    "refresh card reader",
+    "sync card reader",
+    "update card reader",
+    "renew card reader",
+    "refresh payment terminal",
+    "sync payment terminal"
+  ],
+  "shapes": [{ "part": "card-terminal" }, { "part": "badge-sync" }]
+}

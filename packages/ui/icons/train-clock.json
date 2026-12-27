@@ -1,0 +1,17 @@
+{
+  "id": "train-clock",
+  "title": "Train with clock",
+  "category": "rail",
+  "tags": [
+    "train delay",
+    "train history",
+    "recent train",
+    "scheduled train",
+    "train time",
+    "railway history",
+    "late",
+    "wait",
+    "platform"
+  ],
+  "shapes": [{ "part": "train" }, { "part": "badge-clock" }]
+}

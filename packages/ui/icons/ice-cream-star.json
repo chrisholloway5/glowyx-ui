@@ -1,0 +1,14 @@
+{
+  "id": "ice-cream-star",
+  "title": "Ice cream with star",
+  "category": "food",
+  "tags": [
+    "favorite ice cream",
+    "featured ice cream",
+    "best ice cream",
+    "rate ice cream",
+    "favorite dessert",
+    "featured dessert"
+  ],
+  "shapes": [{ "part": "ice-cream" }, { "part": "badge-star" }]
+}

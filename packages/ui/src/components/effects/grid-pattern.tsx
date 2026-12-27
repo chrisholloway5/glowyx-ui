@@ -27,12 +27,12 @@ const mixed = (i: number) =>
 
 const styles = [
   "[data-glowyx-grid-pattern][data-variant=dots]{--glowyx-grid-pattern-offset:0px;",
-  "--glowyx-grid-pattern-rest:radial-gradient(circle,#000 .75px,transparent 1.25px);",
+  "--glowyx-grid-pattern-rest:radial-gradient(circle,#000 calc(var(--glowyx-grid-pattern-dot-size,2px)*.375),transparent calc(var(--glowyx-grid-pattern-dot-size,2px)*.625));",
   // Larger than a dot at rest, with a halo: dots swell as the light arrives.
-  "--glowyx-grid-pattern-lit:radial-gradient(circle,#000 1.4px,#0000002e 2px,transparent 6px)}",
+  "--glowyx-grid-pattern-lit:radial-gradient(circle,#000 calc(var(--glowyx-grid-pattern-dot-size,2px)*.7),#0000002e var(--glowyx-grid-pattern-dot-size,2px),transparent calc(var(--glowyx-grid-pattern-dot-size,2px)*3))}",
   // A pixel up and to the left, the first lines lie under the edge of the container.
   "[data-glowyx-grid-pattern][data-variant=lines]{--glowyx-grid-pattern-offset:-1px;",
-  "--glowyx-grid-pattern-rest:linear-gradient(#000 1px,transparent 1px),linear-gradient(90deg,#000 1px,transparent 1px);",
+  "--glowyx-grid-pattern-rest:linear-gradient(#000 var(--glowyx-grid-pattern-line,1px),transparent var(--glowyx-grid-pattern-line,1px)),linear-gradient(90deg,#000 var(--glowyx-grid-pattern-line,1px),transparent var(--glowyx-grid-pattern-line,1px));",
   "--glowyx-grid-pattern-lit:var(--glowyx-grid-pattern-rest)}",
   "[data-glowyx-grid-pattern] [data-grid-pattern-rest],[data-glowyx-grid-pattern] [data-grid-pattern-lit]{position:absolute;inset:0;",
   "-webkit-mask-size:var(--glowyx-grid-pattern-gap) var(--glowyx-grid-pattern-gap);mask-size:var(--glowyx-grid-pattern-gap) var(--glowyx-grid-pattern-gap);",
@@ -135,7 +135,7 @@ export const GridPattern = forwardRef<HTMLElement, GridPatternProps>(function Gr
       <>
         <div
           data-grid-pattern-rest=""
-          className="glowyx bg-[var(--foreground,oklch(0.18_0.02_265))] opacity-22"
+          className="glowyx bg-[var(--foreground,oklch(0.18_0.02_265))] opacity-[var(--glowyx-grid-pattern-strength,0.22)]"
         />
         <div data-grid-pattern-lit="">
           {lights.map(({ from, delay }) => (

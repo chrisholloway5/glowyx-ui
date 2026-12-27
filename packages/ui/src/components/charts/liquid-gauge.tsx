@@ -136,9 +136,9 @@ const tones = {
 } as const;
 
 const sizes = {
-  sm: "[--glowyx-liquid-gauge-size:6rem]",
-  md: "[--glowyx-liquid-gauge-size:10rem]",
-  lg: "[--glowyx-liquid-gauge-size:14rem]",
+  sm: "[--liquid-gauge-size:var(--glowyx-liquid-gauge-size,6rem)]",
+  md: "[--liquid-gauge-size:var(--glowyx-liquid-gauge-size,10rem)]",
+  lg: "[--liquid-gauge-size:var(--glowyx-liquid-gauge-size,14rem)]",
 } as const;
 
 /** A vessel that is filled to its level: a tank, a battery, a glass of water. */
@@ -233,6 +233,7 @@ export const LiquidGauge = forwardRef<HTMLElement, LiquidGaugeProps>(function Li
       textAnchor="middle"
       fontSize={fontSize}
       className={cn("font-semibold tabular-nums [unicode-bidi:plaintext]", color)}
+      suppressHydrationWarning
     >
       {text}
     </text>
@@ -257,7 +258,7 @@ export const LiquidGauge = forwardRef<HTMLElement, LiquidGaugeProps>(function Li
               viewBox={`0 0 ${width} 100`}
               // In a narrow place it shrinks, and keeps its shape.
               className="block h-auto min-w-0 self-start overflow-visible"
-              style={{ width: `calc(var(--glowyx-liquid-gauge-size)*${width / 100})` }}
+              style={{ width: `calc(var(--liquid-gauge-size)*${width / 100})` }}
             >
               <clipPath id={`${id}-in`}>
                 <path d={inside} />
@@ -348,6 +349,7 @@ export const LiquidGauge = forwardRef<HTMLElement, LiquidGaugeProps>(function Li
                   <bdi
                     data-slot="liquid-gauge-target-value"
                     className="block whitespace-nowrap font-medium text-foreground tabular-nums"
+                    suppressHydrationWarning
                   >
                     {targetText}
                   </bdi>
@@ -389,6 +391,7 @@ export const LiquidGauge = forwardRef<HTMLElement, LiquidGaugeProps>(function Li
       "data-shape": shape,
       "data-size": size,
       "aria-label": label,
+      suppressHydrationWarning: true,
       // The role has to have a number between its ends, so without one it is a group with a text in it.
       ...(known
         ? {

@@ -1,0 +1,17 @@
+{
+  "id": "dishwasher-stop",
+  "title": "Dishwasher with stop",
+  "category": "appliances",
+  "tags": [
+    "stop dishwasher",
+    "end dishwasher",
+    "halt dishwasher",
+    "dishwasher ended",
+    "stop dishes",
+    "end dishes"
+  ],
+  "shapes": [
+    { "part": "dishwasher-beside" },
+    { "part": "badge-stop", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "presentation-play",
+  "title": "Presentation with play",
+  "category": "work",
+  "tags": [
+    "start slides",
+    "run slides",
+    "play slides",
+    "resume slides",
+    "start pitch",
+    "run pitch"
+  ],
+  "shapes": [{ "part": "board" }, { "part": "badge-play", "inside": true, "move": [-6.75, -9] }]
+}

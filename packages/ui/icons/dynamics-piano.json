@@ -1,0 +1,11 @@
+{
+  "id": "dynamics-piano",
+  "title": "Piano sign",
+  "category": "music",
+  "tags": ["soft", "quiet", "dynamics", "notation"],
+  "shapes": [
+    { "role": "line", "path": "M11.25 3.75L7.5 20.25" },
+    { "role": "line", "path": "M10.5 7.25c3-4.75 9-4 8.25 1.5s-6.75 8-9.75 4.75" },
+    { "role": "line", "line": [5.25, 20.25, 10.25, 20.25] }
+  ]
+}

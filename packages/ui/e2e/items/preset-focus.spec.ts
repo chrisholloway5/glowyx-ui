@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { needs } from "./engines.js";
 import { inPart, seen, shapePage, styles } from "./shape-page.js";
 
 const { open, wear } = shapePage("preset-focus");
@@ -186,7 +187,8 @@ test("the block fills a button and a link, and leaves what tells a state", async
   }
 });
 
-test("forced colours have the system's outline in each", async ({ page }) => {
+test("forced colours have the system's outline in each", async ({ page, browserName }) => {
+  needs("forced colours", browserName);
   await page.emulateMedia({ forcedColors: "active" });
   await open(page, "Nested");
   for (const look of looks) {

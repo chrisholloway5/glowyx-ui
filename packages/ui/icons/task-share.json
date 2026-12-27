@@ -1,0 +1,7 @@
+{
+  "id": "task-share",
+  "title": "Task with arrow out",
+  "category": "work",
+  "tags": ["share task", "open task", "export task", "external task", "share to-do", "open to-do"],
+  "shapes": [{ "part": "task" }, { "part": "badge-arrow-out" }]
+}

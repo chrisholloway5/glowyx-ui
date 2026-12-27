@@ -1,0 +1,14 @@
+{
+  "id": "plug-cog",
+  "title": "Plug settings",
+  "category": "energy",
+  "tags": [
+    "plug settings",
+    "configure plug",
+    "manage plug",
+    "plug options",
+    "power connection settings",
+    "configure power connection"
+  ],
+  "shapes": [{ "part": "plug" }, { "part": "badge-gear" }]
+}

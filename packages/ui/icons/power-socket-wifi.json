@@ -1,0 +1,14 @@
+{
+  "id": "power-socket-wifi",
+  "title": "Power socket with wireless signal",
+  "category": "energy",
+  "tags": [
+    "wireless outlet",
+    "connected outlet",
+    "smart outlet",
+    "outlet online",
+    "wireless wall socket",
+    "connected wall socket"
+  ],
+  "shapes": [{ "part": "power-socket" }, { "part": "badge-wifi" }]
+}

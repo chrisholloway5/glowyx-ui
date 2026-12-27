@@ -1,0 +1,19 @@
+{
+  "id": "coins-alert",
+  "title": "Coins with alert",
+  "category": "payments",
+  "tags": [
+    "money warning",
+    "money problem",
+    "money error",
+    "check money",
+    "change warning",
+    "change problem"
+  ],
+  "shapes": [
+    { "role": "body", "circle": [15.75, 8.25, 6] },
+    { "role": "body", "circle": [8.25, 15.75, 6], "clear": 1.5 },
+    { "role": "cut", "line": [8.25, 13.5, 8.25, 18] },
+    { "part": "badge-alert" }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "id": "hand-point-right",
   "title": "Hand pointing right",
-  "category": "people",
+  "category": "gestures",
   "tags": ["look here", "next", "direction", "attention"],
   "mirror": true,
   "shapes": [

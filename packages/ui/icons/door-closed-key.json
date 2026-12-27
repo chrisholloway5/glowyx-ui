@@ -1,0 +1,14 @@
+{
+  "id": "door-closed-key",
+  "title": "Door with key",
+  "category": "buildings",
+  "tags": [
+    "door access",
+    "door permission",
+    "unlock door",
+    "door credentials",
+    "entrance access",
+    "entrance permission"
+  ],
+  "shapes": [{ "part": "door-beside" }, { "part": "badge-key" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "baby-x",
+  "title": "Baby with cross",
+  "category": "people",
+  "tags": [
+    "delete baby",
+    "cancel baby",
+    "baby failed",
+    "close baby",
+    "delete infant",
+    "cancel infant"
+  ],
+  "shapes": [{ "part": "baby-beside" }, { "part": "badge-cross" }]
+}

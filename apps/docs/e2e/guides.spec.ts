@@ -25,13 +25,20 @@ async function axeProblems(page: Page) {
 /** What scrolls takes the focus as soon as the page has measured it, so ask until then. */
 const passesAxe = (page: Page) => expect.poll(() => axeProblems(page)).toEqual([]);
 
-/** What moves in the page's own content now. */
+/**
+ * What moves by itself in the page's own content now. What follows the scrolling is always "running",
+ * and moves only with it.
+ */
 const running = (page: Page) =>
   page.evaluate(
     () =>
       document.getAnimations().filter((animation) => {
         const { target } = animation.effect as KeyframeEffect;
-        return animation.playState === "running" && target?.closest("main") != null;
+        return (
+          animation.playState === "running" &&
+          animation.timeline === document.timeline &&
+          target?.closest("main") != null
+        );
       }).length,
   );
 

@@ -1,0 +1,14 @@
+{
+  "id": "database-code",
+  "title": "Database with angle brackets",
+  "category": "data",
+  "tags": [
+    "records code",
+    "records source",
+    "embed records",
+    "developer records",
+    "storage code",
+    "storage source"
+  ],
+  "shapes": [{ "part": "database" }, { "part": "badge-code" }]
+}

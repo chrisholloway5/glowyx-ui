@@ -1,0 +1,7 @@
+{
+  "id": "language-id",
+  "title": "Indonesian",
+  "category": "letters",
+  "tags": ["id", "language", "indonesia", "bahasa", "jakarta"],
+  "shapes": [{ "part": "bubble-word" }, { "role": "cut", "letters": ["ID", 12, 7.5] }]
+}

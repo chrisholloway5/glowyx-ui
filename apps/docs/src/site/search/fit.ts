@@ -93,13 +93,17 @@ export function askOf(query: string): Ask | undefined {
   return { ...askFrom(text), ...(bare && bare !== text && { bare: askFrom(bare) }) };
 }
 
+/** In the plural, where one was typed, or the other way round. */
+const OTHER_FORM = 0.98;
+
 /**
  * How well it fits, from 0 to 1. A whole name is best, then a whole word of it, its beginning, the
  * beginning of a later word, and every word somewhere in it.
  */
 export function fit({ text, squashed, one }: Name, ask: Ask): number {
   if (squashed === ask.squashed) return 1;
-  if (one === ask.one) return 0.99;
+  // Less than what a name loses by its place, so that the same name further on comes first.
+  if (one === ask.one) return OTHER_FORM;
   const spaced = ` ${text} `;
   if (spaced.startsWith(` ${ask.text} `)) return 0.935;
   if (spaced.includes(` ${ask.text} `)) return 0.93;
@@ -163,26 +167,33 @@ export const beginsIn = (all: string, { stems, squashed, one }: Ask): boolean =>
  * each with the numbers of its texts. A keystroke then looks at a few texts and not at thousands.
  */
 export class WordIndex {
-  readonly #words: readonly string[];
-  readonly #texts: ReadonlyMap<string, readonly number[]>;
+  /** In order, once somebody has asked for one. */
+  #words: readonly string[] | undefined;
+  readonly #texts = new Map<string, number[]>();
+  #size = 0;
 
   /** Each text as `Names.all` is: normalised, with a space on either side of a word. */
-  constructor(texts: readonly string[]) {
-    const found = new Map<string, number[]>();
-    texts.forEach((text, at) => {
+  constructor(texts: readonly string[] = []) {
+    this.add(texts);
+  }
+
+  /** More texts, which are numbered from the last one on. */
+  add(texts: readonly string[]): void {
+    for (const text of texts) {
       for (const word of new Set(text.split(" "))) {
         if (!word) continue;
-        const known = found.get(word);
-        if (known) known.push(at);
-        else found.set(word, [at]);
+        const known = this.#texts.get(word);
+        if (known) known.push(this.#size);
+        else this.#texts.set(word, [this.#size]);
       }
-    });
-    this.#texts = found;
-    this.#words = [...found.keys()].sort();
+      this.#size += 1;
+    }
+    this.#words = undefined;
   }
 
   /** The texts with a word that starts like this. */
   begins(start: string): Set<number> {
+    this.#words ??= [...this.#texts.keys()].sort();
     const words = this.#words;
     let from = 0;
     for (let to = words.length; from < to; ) {
@@ -219,6 +230,8 @@ const TITLE = 100;
 const OTHER = 95;
 const OTHER_PART = 75;
 const SEVERAL = 40;
+/** A name that fits only without the small words is worth less: "sign in" is Log in before Signature. */
+const WITHOUT_FILLERS = 2;
 /** So many names are worth less, one after the other. */
 const PLACES = 10;
 
@@ -230,7 +243,8 @@ function best(names: Names, ask: Ask, bare: boolean, by: typeof fit): NameScore 
     if (how === 0) continue;
     const place = Math.min(name.at, PLACES);
     let score = TITLE * how;
-    if (name.at > 0) score = how >= 0.99 ? OTHER * how - place + 1 : OTHER_PART * how - place / 2;
+    if (name.at > 0)
+      score = how >= OTHER_FORM ? OTHER * how - place + 1 : OTHER_PART * how - place / 2;
     if (!found || score > found.score) found = { score, at: name.at };
   }
   return found;
@@ -241,12 +255,16 @@ const better = (a: NameScore | undefined, b: NameScore | undefined) =>
 
 /** A list of names, ready to be searched. */
 export class NameList {
-  readonly #names: readonly Names[];
-  readonly words: WordIndex;
+  readonly #names: Names[] = [];
+  readonly words = new WordIndex();
 
-  constructor(names: readonly Names[]) {
-    this.#names = names;
-    this.words = new WordIndex(names.map(({ all }) => all));
+  constructor(names: readonly Names[] = []) {
+    this.add(names);
+  }
+
+  add(names: readonly Names[]): void {
+    for (const one of names) this.#names.push(one);
+    this.words.add(names.map(({ all }) => all));
   }
 
   /** Every word of all names of one page, with a space on either side. */
@@ -259,6 +277,7 @@ export class NameList {
       if (!asked) continue;
       for (const at of this.words.find(asked)) {
         const own = best(this.#names[at] as Names, asked, bare, fit);
+        if (own && bare) own.score -= WITHOUT_FILLERS;
         const score = better(own, { score: SEVERAL, at: undefined }) as NameScore;
         found.set(at, better(found.get(at), score) as NameScore);
       }

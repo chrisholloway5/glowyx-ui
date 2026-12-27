@@ -1,0 +1,14 @@
+{
+  "id": "image-alert",
+  "title": "Image with alert",
+  "category": "photography",
+  "tags": [
+    "photo warning",
+    "photo problem",
+    "photo error",
+    "check photo",
+    "picture warning",
+    "picture problem"
+  ],
+  "shapes": [{ "part": "image" }, { "part": "badge-alert" }]
+}

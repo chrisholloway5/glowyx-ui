@@ -1,0 +1,14 @@
+{
+  "id": "gamepad-search",
+  "title": "Game controller search",
+  "category": "games",
+  "tags": [
+    "find game controller",
+    "look for game controller",
+    "browse game controller",
+    "game controller lookup",
+    "find games",
+    "look for games"
+  ],
+  "shapes": [{ "part": "gamepad" }, { "part": "badge-search" }]
+}

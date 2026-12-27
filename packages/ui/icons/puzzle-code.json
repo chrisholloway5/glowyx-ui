@@ -1,0 +1,14 @@
+{
+  "id": "puzzle-code",
+  "title": "Puzzle piece with angle brackets",
+  "category": "development",
+  "tags": [
+    "extension code",
+    "extension source",
+    "embed extension",
+    "developer extension",
+    "plugin code",
+    "plugin source"
+  ],
+  "shapes": [{ "part": "puzzle" }, { "part": "badge-code" }]
+}

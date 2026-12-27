@@ -1,0 +1,17 @@
+{
+  "id": "smartphone-dollar",
+  "title": "Smartphone with dollar sign",
+  "category": "devices",
+  "tags": [
+    "mobile phone price",
+    "mobile phone cost",
+    "paid mobile phone",
+    "mobile phone payment",
+    "cell phone price",
+    "cell phone cost"
+  ],
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-dollar", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}

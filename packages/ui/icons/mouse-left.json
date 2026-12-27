@@ -1,0 +1,15 @@
+{
+  "id": "mouse-left",
+  "title": "Mouse with arrow left",
+  "category": "devices",
+  "tags": [
+    "previous computer mouse",
+    "computer mouse back",
+    "incoming computer mouse",
+    "receive computer mouse",
+    "previous pointer",
+    "pointer back"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "mouse" }, { "part": "badge-arrow-left" }]
+}

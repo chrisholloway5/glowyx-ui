@@ -1,0 +1,14 @@
+{
+  "id": "battery-cog",
+  "title": "Battery settings",
+  "category": "hardware",
+  "tags": [
+    "battery settings",
+    "configure battery",
+    "manage battery",
+    "battery options",
+    "charge settings",
+    "configure charge"
+  ],
+  "shapes": [{ "part": "battery" }, { "part": "badge-gear" }]
+}

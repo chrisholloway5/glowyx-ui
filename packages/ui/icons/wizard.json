@@ -1,0 +1,17 @@
+{
+  "id": "wizard",
+  "title": "Wizard",
+  "category": "interface",
+  "tags": ["step by step", "setup", "assistant", "guide"],
+  "mirror": true,
+  "shapes": [
+    { "role": "body", "rect": [2.25, 3.75, 19.5, 16.5, 3.75] },
+    { "role": "cut", "line": [8.25, 3.75, 8.25, 20.25] },
+    {
+      "role": "dot",
+      "path": "M4.75 8.25a0.75 0.75 0 1 1 1.5 0a0.75 0.75 0 1 1-1.5 0zM4.75 12a0.75 0.75 0 1 1 1.5 0a0.75 0.75 0 1 1-1.5 0zM4.75 15.75a0.75 0.75 0 1 1 1.5 0a0.75 0.75 0 1 1-1.5 0z"
+    },
+    { "role": "cut", "line": [12, 9.75, 17.25, 9.75] },
+    { "role": "cut", "line": [12, 14.25, 15, 14.25] }
+  ]
+}

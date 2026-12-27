@@ -1,0 +1,14 @@
+{
+  "id": "burger-star",
+  "title": "Burger with star",
+  "category": "food",
+  "tags": [
+    "favorite hamburger",
+    "featured hamburger",
+    "best hamburger",
+    "rate hamburger",
+    "favorite fast food",
+    "featured fast food"
+  ],
+  "shapes": [{ "part": "burger-beside" }, { "part": "badge-star" }]
+}

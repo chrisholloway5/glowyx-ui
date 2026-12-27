@@ -143,4 +143,12 @@ export default {
   accessibility:
     'A meter, named by a MeterLabel, aria-label or aria-labelledby: the types ask for one of them. A screen reader reads the value as it is written, then the label of its band, such as "97%, Nearly full". Older ones know the role only as a group or a progress bar, so keep a MeterValue in it for everybody to see, and write the band there too where the colour matters. Without a value it is a group that says "No data", since the role must have a number. Marks below the bar are hidden, so say a limit in words as well. In forced colours the level has the system\'s highlight colour.',
   motion: "The bar moves to a new value over 150 ms, and at once with reduced motion.",
+  variables: [
+    {
+      name: "--glowyx-meter-height",
+      default: "0.5rem",
+      description: "How thick the bar is.",
+      part: "meter-track",
+    },
+  ],
 } as const satisfies Item;

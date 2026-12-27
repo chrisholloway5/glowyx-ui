@@ -1,0 +1,17 @@
+{
+  "id": "seal-sparkle",
+  "title": "Quality seal with spark",
+  "category": "shapes",
+  "tags": [
+    "quality seal with ai",
+    "generate quality seal",
+    "smart quality seal",
+    "magic quality seal",
+    "award badge with ai",
+    "generate award badge"
+  ],
+  "shapes": [
+    { "part": "seal" },
+    { "part": "badge-sparkle", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

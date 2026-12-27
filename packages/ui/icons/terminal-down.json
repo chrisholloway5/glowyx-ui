@@ -1,0 +1,14 @@
+{
+  "id": "terminal-down",
+  "title": "Terminal with arrow down",
+  "category": "development",
+  "tags": [
+    "download command line",
+    "command line down",
+    "save command line",
+    "lower command line",
+    "download console",
+    "console down"
+  ],
+  "shapes": [{ "part": "terminal-beside" }, { "part": "badge-arrow-down" }]
+}

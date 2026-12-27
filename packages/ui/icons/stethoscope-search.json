@@ -1,0 +1,14 @@
+{
+  "id": "stethoscope-search",
+  "title": "Stethoscope search",
+  "category": "medicine",
+  "tags": [
+    "find doctor",
+    "look for doctor",
+    "browse doctor",
+    "doctor lookup",
+    "find check-up",
+    "look for check-up"
+  ],
+  "shapes": [{ "part": "stethoscope-beside" }, { "part": "badge-search" }]
+}

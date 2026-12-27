@@ -1,0 +1,17 @@
+{
+  "id": "cpu-check",
+  "title": "Processor with check",
+  "category": "hardware",
+  "tags": [
+    "processor done",
+    "approved processor",
+    "confirmed processor",
+    "processor complete",
+    "chip done",
+    "approved chip"
+  ],
+  "shapes": [
+    { "part": "chip" },
+    { "part": "badge-check", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

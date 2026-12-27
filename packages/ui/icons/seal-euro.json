@@ -1,0 +1,17 @@
+{
+  "id": "seal-euro",
+  "title": "Quality seal with euro sign",
+  "category": "shapes",
+  "tags": [
+    "quality seal in euro",
+    "euro quality seal",
+    "quality seal price",
+    "quality seal cost",
+    "award badge in euro",
+    "euro award badge"
+  ],
+  "shapes": [
+    { "part": "seal" },
+    { "part": "badge-euro", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

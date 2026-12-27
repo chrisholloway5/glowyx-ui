@@ -1,0 +1,10 @@
+{
+  "id": "square-leaf",
+  "title": "Square with leaf",
+  "category": "shapes",
+  "tags": ["green box", "eco box", "sustainable box", "natural box", "green square", "eco square"],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-leaf", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

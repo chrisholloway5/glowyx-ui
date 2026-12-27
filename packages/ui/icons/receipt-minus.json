@@ -1,0 +1,14 @@
+{
+  "id": "receipt-minus",
+  "title": "Receipt with minus",
+  "category": "billing",
+  "tags": [
+    "remove receipt",
+    "take away receipt",
+    "fewer receipt",
+    "less receipt",
+    "remove proof of purchase",
+    "take away proof of purchase"
+  ],
+  "shapes": [{ "part": "receipt" }, { "part": "badge-minus" }]
+}

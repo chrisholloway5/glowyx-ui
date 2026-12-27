@@ -1,0 +1,10 @@
+{
+  "id": "circle-bus",
+  "title": "Circle with bus",
+  "category": "shapes",
+  "tags": ["round by bus", "bus round", "round stop", "round coach", "circle by bus", "bus circle"],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-bus", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

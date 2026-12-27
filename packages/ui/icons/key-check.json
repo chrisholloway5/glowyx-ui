@@ -1,0 +1,14 @@
+{
+  "id": "key-check",
+  "title": "Key with check",
+  "category": "security",
+  "tags": [
+    "access key done",
+    "approved access key",
+    "confirmed access key",
+    "access key complete",
+    "credential done",
+    "approved credential"
+  ],
+  "shapes": [{ "part": "key-beside" }, { "part": "badge-check" }]
+}

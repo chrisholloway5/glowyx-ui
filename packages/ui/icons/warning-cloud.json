@@ -1,0 +1,10 @@
+{
+  "id": "warning-cloud",
+  "title": "Weather warning",
+  "category": "status",
+  "tags": ["storm", "severe weather", "forecast", "alert"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "part": "badge-cloud", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

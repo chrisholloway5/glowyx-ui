@@ -1,0 +1,14 @@
+{
+  "id": "safe-alert",
+  "title": "Safe with alert",
+  "category": "security",
+  "tags": [
+    "strongbox warning",
+    "strongbox problem",
+    "strongbox error",
+    "check strongbox",
+    "vault warning",
+    "vault problem"
+  ],
+  "shapes": [{ "part": "safe" }, { "part": "badge-alert" }]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "force",
+  "title": "Force",
+  "category": "science",
+  "tags": ["push", "vector", "physics", "newton"],
+  "shapes": [
+    { "role": "body", "rect": [11.25, 5.25, 10.5, 10.5, 1.5] },
+    { "role": "line", "line": [2.25, 10.5, 7.5, 10.5] },
+    { "role": "line", "points": [[4.75, 7.75], [7.5, 10.5], [4.75, 13.25]] },
+    { "role": "line", "line": [2.25, 20.25, 21.75, 20.25] }
+  ]
+}

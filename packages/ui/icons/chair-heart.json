@@ -1,0 +1,17 @@
+{
+  "id": "chair-heart",
+  "title": "Chair with heart",
+  "category": "furniture",
+  "tags": [
+    "loved chair",
+    "liked chair",
+    "chair wishlist",
+    "health chair",
+    "loved seat",
+    "liked seat"
+  ],
+  "shapes": [
+    { "part": "chair-beside" },
+    { "part": "badge-heart", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

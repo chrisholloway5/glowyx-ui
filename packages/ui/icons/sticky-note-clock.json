@@ -1,0 +1,17 @@
+{
+  "id": "sticky-note-clock",
+  "title": "Sticky note with clock",
+  "category": "work",
+  "tags": [
+    "note history",
+    "recent note",
+    "scheduled note",
+    "note time",
+    "memo history",
+    "recent memo"
+  ],
+  "shapes": [
+    { "part": "sticky-note" },
+    { "part": "badge-clock", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

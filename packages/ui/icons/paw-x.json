@@ -1,0 +1,7 @@
+{
+  "id": "paw-x",
+  "title": "Paw with cross",
+  "category": "animals",
+  "tags": ["delete pet", "cancel pet", "pet failed", "close pet", "delete animal", "cancel animal"],
+  "shapes": [{ "part": "paw" }, { "part": "badge-cross" }]
+}

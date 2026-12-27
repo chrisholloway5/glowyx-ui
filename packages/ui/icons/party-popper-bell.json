@@ -1,0 +1,14 @@
+{
+  "id": "party-popper-bell",
+  "title": "Party popper with bell",
+  "category": "events",
+  "tags": [
+    "celebration reminder",
+    "celebration notification",
+    "celebration alarm",
+    "notify about celebration",
+    "confetti reminder",
+    "confetti notification"
+  ],
+  "shapes": [{ "part": "party-popper" }, { "part": "badge-bell" }]
+}

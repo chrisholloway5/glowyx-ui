@@ -1,0 +1,14 @@
+{
+  "id": "heater-clock",
+  "title": "Heater with clock",
+  "category": "appliances",
+  "tags": [
+    "radiator history",
+    "recent radiator",
+    "scheduled radiator",
+    "radiator time",
+    "heating history",
+    "recent heating"
+  ],
+  "shapes": [{ "part": "heater" }, { "part": "badge-clock" }]
+}

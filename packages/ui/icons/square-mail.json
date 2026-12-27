@@ -1,0 +1,17 @@
+{
+  "id": "square-mail",
+  "title": "Square with envelope",
+  "category": "shapes",
+  "tags": [
+    "box by mail",
+    "email box",
+    "box newsletter",
+    "send box by post",
+    "square by mail",
+    "email square"
+  ],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-mail", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

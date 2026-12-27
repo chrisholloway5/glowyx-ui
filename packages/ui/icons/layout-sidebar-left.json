@@ -1,0 +1,10 @@
+{
+  "id": "layout-sidebar-left",
+  "title": "Layout with left sidebar",
+  "category": "layout",
+  "tags": ["navigation left", "app shell", "page", "template"],
+  "shapes": [
+    { "role": "dot", "rect": [1.5, 3, 4.5, 18, 1.5] },
+    { "role": "body", "rect": [8.25, 3.75, 13.5, 16.5, 2.25] }
+  ]
+}

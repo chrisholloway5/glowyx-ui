@@ -1,0 +1,14 @@
+{
+  "id": "perfume-check",
+  "title": "Perfume with check",
+  "category": "beauty",
+  "tags": [
+    "fragrance done",
+    "approved fragrance",
+    "confirmed fragrance",
+    "fragrance complete",
+    "scent done",
+    "approved scent"
+  ],
+  "shapes": [{ "part": "perfume" }, { "part": "badge-check" }]
+}

@@ -111,4 +111,12 @@ export default {
   },
   accessibility:
     "With a label a mark is an image with that name. Without one it is decoration, hidden from screen readers, so write the name beside it. In PaymentMarks every mark needs its label: the row is a list, and the number at its end names those that aren't drawn.",
+  variables: [
+    {
+      name: "--glowyx-payment-mark-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.25)",
+      description: "The corner of a mark.",
+    },
+  ],
 } as const satisfies Item;

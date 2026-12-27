@@ -1,7 +1,7 @@
 {
   "id": "search-x",
   "title": "Search with cross",
-  "category": "text",
+  "category": "interface",
   "tags": ["no results", "nothing found", "clear search", "empty state"],
   "shapes": [
     {

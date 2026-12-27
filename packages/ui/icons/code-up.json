@@ -1,0 +1,7 @@
+{
+  "id": "code-up",
+  "title": "Code with arrow up",
+  "category": "development",
+  "tags": ["upload code", "code up", "send code", "raise code", "upload source", "source up"],
+  "shapes": [{ "part": "code-beside" }, { "part": "badge-arrow-up" }]
+}

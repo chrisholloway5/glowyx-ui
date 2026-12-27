@@ -1,0 +1,7 @@
+{
+  "id": "file-jpg",
+  "title": "JPG file",
+  "category": "files",
+  "tags": ["jpeg", "photo", "picture", "compressed"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["JPG", 12, 14.25] }]
+}

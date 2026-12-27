@@ -681,8 +681,8 @@ export const TimeZoneSelect = forwardRef<HTMLInputElement, TimeZoneSelectProps>(
           // The height cuts a row through its text, which says that the list goes on.
           className={
             rows === "one-line"
-              ? "w-[max(var(--anchor-width),22.5rem)]"
-              : "max-h-[min(var(--available-height),21rem)] w-[max(var(--anchor-width),22.5rem)]"
+              ? "w-[max(var(--anchor-width),var(--glowyx-time-zone-select-popup-width,22.5rem))]"
+              : "max-h-[min(var(--available-height),var(--glowyx-time-zone-select-list-height,21rem))] w-[max(var(--anchor-width),var(--glowyx-time-zone-select-popup-width,22.5rem))]"
           }
         >
           <ComboboxEmpty>{words.empty}</ComboboxEmpty>

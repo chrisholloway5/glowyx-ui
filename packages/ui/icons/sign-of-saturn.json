@@ -1,0 +1,14 @@
+{
+  "id": "sign-of-saturn",
+  "title": "Sign of Saturn",
+  "category": "space",
+  "tags": ["saturn", "planet", "astronomy", "astrology"],
+  "shapes": [
+    { "role": "line", "line": [9.75, 2.25, 9.75, 17.25] },
+    { "role": "line", "line": [6, 5.25, 14.25, 5.25] },
+    {
+      "role": "line",
+      "path": "M9.75 12c1-2.5 8.25-3 8.25 1.25 0 3.5-3.75 4-2.5 7 .5 1.5 2.5 1.5 3.5.25"
+    }
+  ]
+}

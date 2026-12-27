@@ -4,6 +4,8 @@ import type {
   ImageCropperProps,
 } from "../../src/components/ui/image-cropper.js";
 import { fixture } from "../support.js";
+import { needs } from "./engines.js";
+import { fingersOn } from "./fingers.js";
 
 const load = fixture("../items/image-cropper.fixture");
 
@@ -242,35 +244,37 @@ test("the file has the pixels under the frame, of a photo taken on its side too"
   expect((await colors()).at).toEqual([lime, red, yellow, blue]);
 });
 
-test("two fingers zoom, and the one that is left moves on", async ({ browser }) => {
-  const page = await browser.newPage({ hasTouch: true });
-  await open(page);
-  const session = await page.context().newCDPSession(page);
-  const touch = (
-    type: "touchStart" | "touchMove" | "touchEnd",
-    ...points: [number, number, number?][]
-  ) =>
-    session.send("Input.dispatchTouchEvent", {
-      type,
-      touchPoints: points.map(([x, y, id], at) => ({ x, y, id: id ?? at })),
-    });
-  const { midX: x, midY: y } = await boxOf(page, "box");
-  await touch("touchStart", [x - 40, y]);
-  await touch("touchStart", [x - 40, y], [x + 40, y]);
-  for (let by = 50; by <= 80; by += 10) await touch("touchMove", [x - by, y], [x + by, y]);
-  await expect.poll(async () => (await state(page)).zoom).toBeCloseTo(2, 1);
-  // The middle between the fingers stayed where it was.
-  const { crop } = await state(page);
-  expect(crop.x + crop.width / 2).toBeCloseTo(600, -1);
-  // The one that is named is lifted: the second.
-  await touch("touchEnd", [x + 80, y, 1]);
-  for (let by = 70; by >= 14; by -= 14) await touch("touchMove", [x - by, y]);
-  await touch("touchEnd");
-  await expect.poll(async () => (await state(page)).crop.x).toBeLessThan(crop.x - 50);
-  expect((await state(page)).zoom).toBeCloseTo(2, 1);
-  expect(await page.evaluate(() => [scrollY, visualViewport?.scale])).toEqual([0, 1]);
-  await page.close();
-});
+for (const lifted of ["first", "second"]) {
+  test(`two fingers zoom, and when the ${lifted} is lifted, the other moves on`, async ({
+    browser,
+    browserName,
+  }) => {
+    if (lifted === "second") needs("the second finger lifted first", browserName);
+    const page = await browser.newPage({ hasTouch: true });
+    await open(page);
+    const touch = await fingersOn(page);
+    const { midX: x, midY: y } = await boxOf(page, "box");
+    const left = (by: number) => ({ x: x - by, y, id: 0 });
+    const right = (by: number) => ({ x: x + by, y, id: 1 });
+    await touch("touchStart", [left(40)]);
+    await touch("touchStart", [left(40), right(40)]);
+    for (let by = 50; by <= 80; by += 10) await touch("touchMove", [left(by), right(by)]);
+    await expect.poll(async () => (await state(page)).zoom).toBeCloseTo(2, 1);
+    // The middle between the fingers stayed where it was.
+    const { crop } = await state(page);
+    expect(crop.x + crop.width / 2).toBeCloseTo(600, -1);
+    const [gone, stays] = lifted === "first" ? [left, right] : [right, left];
+    await touch("touchEnd", [gone(80)]);
+    for (let by = 70; by >= 14; by -= 14) await touch("touchMove", [stays(by)]);
+    await touch("touchEnd", []);
+    // The picture goes along with it.
+    const moved = async () => ((await state(page)).crop.x - crop.x) * (lifted === "first" ? 1 : -1);
+    await expect.poll(moved).toBeGreaterThan(50);
+    expect((await state(page)).zoom).toBeCloseTo(2, 1);
+    expect(await page.evaluate(() => [scrollY, visualViewport?.scale])).toEqual([0, 1]);
+    await page.close();
+  });
+}
 
 test("the area is named, and Tab goes from one way to the other", async ({ page }) => {
   await open(page);

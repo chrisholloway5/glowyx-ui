@@ -1,0 +1,14 @@
+{
+  "id": "paw-medical",
+  "title": "Paw with medical cross",
+  "category": "animals",
+  "tags": [
+    "medical pet",
+    "health pet",
+    "pet for patients",
+    "emergency pet",
+    "medical animal",
+    "health animal"
+  ],
+  "shapes": [{ "part": "paw" }, { "part": "badge-medical" }]
+}

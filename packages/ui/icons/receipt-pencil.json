@@ -1,0 +1,14 @@
+{
+  "id": "receipt-pencil",
+  "title": "Receipt edit",
+  "category": "billing",
+  "tags": [
+    "edit receipt",
+    "change receipt",
+    "rename receipt",
+    "write receipt",
+    "edit proof of purchase",
+    "change proof of purchase"
+  ],
+  "shapes": [{ "part": "receipt" }, { "part": "badge-pencil" }]
+}

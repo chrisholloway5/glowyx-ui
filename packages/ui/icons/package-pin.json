@@ -1,0 +1,17 @@
+{
+  "id": "package-pin",
+  "title": "Package with map pin",
+  "category": "logistics",
+  "tags": [
+    "geocaching",
+    "parcel location",
+    "parcel place",
+    "nearby parcel",
+    "track parcel",
+    "box location",
+    "treasure",
+    "gps",
+    "hide"
+  ],
+  "shapes": [{ "part": "package" }, { "part": "badge-pin" }]
+}

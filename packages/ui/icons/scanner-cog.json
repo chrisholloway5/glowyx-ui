@@ -1,0 +1,14 @@
+{
+  "id": "scanner-cog",
+  "title": "Scanner settings",
+  "category": "hardware",
+  "tags": [
+    "scanner settings",
+    "configure scanner",
+    "manage scanner",
+    "scanner options",
+    "scan settings",
+    "configure scan"
+  ],
+  "shapes": [{ "part": "scanner" }, { "part": "badge-gear" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "brain-search",
+  "title": "Brain search",
+  "category": "ai",
+  "tags": [
+    "find brain",
+    "look for brain",
+    "browse brain",
+    "brain lookup",
+    "find mind",
+    "look for mind"
+  ],
+  "shapes": [{ "part": "brain" }, { "part": "badge-search" }]
+}

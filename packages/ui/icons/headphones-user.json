@@ -1,0 +1,17 @@
+{
+  "id": "headphones-user",
+  "title": "Headphones with person",
+  "category": "audio",
+  "tags": [
+    "my headphones",
+    "assigned headphones",
+    "headphones owner",
+    "personal headphones",
+    "my headset",
+    "assigned headset"
+  ],
+  "shapes": [
+    { "part": "headphones-around" },
+    { "part": "badge-user", "clear": 0, "move": [-6.75, -3] }
+  ]
+}

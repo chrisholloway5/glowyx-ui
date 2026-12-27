@@ -1,0 +1,14 @@
+{
+  "id": "contract-share",
+  "title": "Contract with arrow out",
+  "category": "business",
+  "tags": [
+    "share agreement",
+    "open agreement",
+    "export agreement",
+    "external agreement",
+    "share contract",
+    "open contract"
+  ],
+  "shapes": [{ "part": "contract" }, { "part": "badge-arrow-out" }]
+}

@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -222,12 +222,16 @@ describe("ScrollRow", () => {
     );
   });
 
-  it("brings an item that is cut wholly into sight when the keyboard gets to it", () => {
+  it("brings an item that is cut wholly into sight when the keyboard gets to it", async () => {
     layOut();
     render(days(8));
     row().scrollLeft = 50;
     act(() => screen.getByRole("link", { name: "Day 3" }).focus());
-    expect(scrollTo).toHaveBeenLastCalledWith({ left: 100, behavior: "smooth" });
+    // Not in the same moment: the browser's own scrolling to the focus comes after it.
+    expect(scrollTo).not.toHaveBeenCalled();
+    await waitFor(() =>
+      expect(scrollTo).toHaveBeenLastCalledWith({ left: 100, behavior: "smooth" }),
+    );
   });
 
   it("keeps the place when items come in before it, and not when some come after", async () => {

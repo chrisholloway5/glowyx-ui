@@ -1,0 +1,17 @@
+{
+  "id": "database-sparkle",
+  "title": "Database with spark",
+  "category": "data",
+  "tags": [
+    "data quality",
+    "records with ai",
+    "generate records",
+    "smart records",
+    "magic records",
+    "storage with ai",
+    "clean data",
+    "validation",
+    "accuracy"
+  ],
+  "shapes": [{ "part": "database" }, { "part": "badge-sparkle" }]
+}

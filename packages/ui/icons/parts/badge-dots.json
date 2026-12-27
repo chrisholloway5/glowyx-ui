@@ -1,0 +1,20 @@
+{
+  "title": "Badge: three dots",
+  "shapes": [
+    {
+      "role": "dot",
+      "circle": [16, 18.75, 1],
+      "clear": {
+        "rect": [13.5, 13.5, 12, 12, 5.25]
+      }
+    },
+    {
+      "role": "dot",
+      "circle": [18.75, 18.75, 1]
+    },
+    {
+      "role": "dot",
+      "circle": [21.5, 18.75, 1]
+    }
+  ]
+}

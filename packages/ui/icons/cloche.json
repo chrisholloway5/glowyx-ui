@@ -1,7 +1,7 @@
 {
   "id": "cloche",
   "title": "Serving dome",
-  "category": "food",
+  "category": "kitchen",
   "tags": ["dish", "meal", "served", "room service", "menu"],
   "shapes": [
     {

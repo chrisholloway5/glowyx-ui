@@ -1,0 +1,13 @@
+{
+  "id": "pineapple",
+  "title": "Pineapple",
+  "category": "produce",
+  "tags": ["tropical fruit", "hospitality", "pizza topping", "summer"],
+  "shapes": [
+    { "role": "body", "rect": [5.25, 9.75, 13.5, 12, 6] },
+    { "role": "cut", "line": [9.75, 13.5, 14.25, 18] },
+    { "role": "cut", "line": [14.25, 13.5, 9.75, 18] },
+    { "role": "line", "points": [[7.5, 3.75], [12, 9.75], [16.5, 3.75]] },
+    { "role": "line", "line": [12, 2.25, 12, 9.75] }
+  ]
+}

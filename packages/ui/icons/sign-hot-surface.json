@@ -1,0 +1,12 @@
+{
+  "id": "sign-hot-surface",
+  "title": "Hot surface",
+  "category": "signs",
+  "tags": ["danger", "burn", "heat", "triangle"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "role": "cut", "line": [8.25, 17.25, 15.75, 17.25] },
+    { "role": "cut", "path": "M10.25 10c-.75.75-.75 1.25 0 2s.75 1.25 0 2" },
+    { "role": "cut", "path": "M13.75 10c-.75.75-.75 1.25 0 2s.75 1.25 0 2" }
+  ]
+}

@@ -92,7 +92,7 @@ export interface OTPFieldOwnProps {
 
 type SlotEvents = Pick<
   BaseOTPField.Input.Props,
-  "onChange" | "onInput" | "onKeyDown" | "onMouseDown" | "onPaste"
+  "onChange" | "onCompositionStart" | "onInput" | "onKeyDown" | "onMouseDown" | "onPaste"
 >;
 
 type SlotContext = Pick<OTPFieldOwnProps, "slotLabel"> &
@@ -188,6 +188,17 @@ export const OTPField = forwardRef<HTMLDivElement, OTPFieldProps>(function OTPFi
       setHeld(null);
     };
 
+    /** Whether what an input method writes now is another try over a full field. */
+    let overFull = false;
+    /**
+     * Firefox sends one more event after an input method is done. Base UI has put the text in by then, so it would
+     * count as the first character of the next try.
+     */
+    const isEcho = (event: Event) => {
+      const { inputType, isComposing } = event as InputEvent;
+      return inputType === "insertCompositionText" && !isComposing && !overFull;
+    };
+
     /** Whether a character typed into a full field is the start, or the end, of another try. */
     const retry = (box: HTMLInputElement, character: string) => {
       const all = slots();
@@ -223,6 +234,15 @@ export const OTPField = forwardRef<HTMLDivElement, OTPFieldProps>(function OTPFi
           event.preventBaseUIHandler();
         }
       },
+      onCompositionStart(event) {
+        const box = event.currentTarget;
+        const all = slots();
+        const isRefused = box.getAttribute("aria-invalid") === "true" && !chosen.current;
+        const isFull = Array.from(drawn()).length >= all.length;
+        overFull = isFull && (isRefused || box === all[all.length - 1]);
+        // Base UI would write over the last character, and tell of no other try.
+        if (overFull) event.preventBaseUIHandler();
+      },
       onChange(event) {
         const box = event.currentTarget;
         const text = validationType === "alpha" ? box.value : latinDigits(box.value);
@@ -231,16 +251,14 @@ export const OTPField = forwardRef<HTMLDivElement, OTPFieldProps>(function OTPFi
         const code = before && codeIn(text, slots().length, validationType);
         if (code) retype("", code);
         // A phone's keyboard doesn't say which key it was, so its typing is seen here first.
-        else if (!before || !retry(box, text)) return;
+        else if (!before || isEcho(event.nativeEvent) || !retry(box, text)) return;
         event.preventBaseUIHandler();
       },
       onInput(event) {
         const box = event.currentTarget;
         // A phone's keyboard typed the character that the box holds. React calls that no change, so
         // onChange stays silent and the key would be lost.
-        const { inputType, isComposing } = event.nativeEvent as InputEvent;
-        // Firefox sends one more event after an input method is done, whose text is in the box by then.
-        if (inputType === "insertCompositionText" && !isComposing) return;
+        if (isEcho(event.nativeEvent)) return;
         if (!box.value || box.value !== box.defaultValue || retry(box, box.value)) return;
         const all = slots();
         all[all.indexOf(box) + 1]?.focus();
@@ -349,7 +367,7 @@ export const OTPFieldGroup = forwardRef<HTMLDivElement, OTPFieldGroupProps>(
       "div",
       "otp-field-group",
       // As narrow as its boxes can be before it goes to a line of its own, and never wider than they are.
-      `flex max-w-max [flex:1_1_min-content] ${variant === "joined" ? "" : "gap-2"}`,
+      `flex max-w-max [flex:1_1_min-content] ${variant === "joined" ? "" : "gap-(--glowyx-otp-field-gap,--spacing(2))"}`,
       props,
       ref as ForwardedRef<HTMLElement>,
     );
@@ -359,14 +377,15 @@ export const OTPFieldGroup = forwardRef<HTMLDivElement, OTPFieldGroupProps>(
 const slotClasses = {
   // The width gives way before the row breaks. The text is never under 16px, or iOS would zoom in.
   size: {
-    sm: "h-9 max-w-9 text-base",
-    md: "h-10 max-w-10 text-lg",
-    lg: "h-12 max-w-12 text-xl",
+    sm: "h-(--glowyx-otp-field-size,--spacing(9)) max-w-(--glowyx-otp-field-size,--spacing(9)) text-base",
+    md: "h-(--glowyx-otp-field-size,--spacing(10)) max-w-(--glowyx-otp-field-size,--spacing(10)) text-lg",
+    lg: "h-(--glowyx-otp-field-size,--spacing(12)) max-w-(--glowyx-otp-field-size,--spacing(12)) text-xl",
   },
   variant: {
-    separate: "min-w-8",
+    separate:
+      "min-w-8 rounded-(--glowyx-otp-field-radius,var(--glowyx-fields-corner,var(--glowyx-radius-field,--theme(--radius-md))))",
     joined:
-      "min-w-7 rounded-none not-first:-ms-px first:rounded-s-md last:rounded-e-md focus-visible:z-10",
+      "min-w-7 rounded-none not-first:-ms-px first:rounded-s-(--glowyx-otp-field-radius,--theme(--radius-md)) last:rounded-e-(--glowyx-otp-field-radius,--theme(--radius-md)) focus-visible:z-10",
     line: "min-w-8 rounded-none border-x-0 border-t-0 border-b-2 [--field-bg:transparent] shadow-none focus-visible:rounded-sm",
   },
 };
@@ -376,7 +395,7 @@ export type OTPFieldSlotProps = Omit<BaseOTPField.Input.Props, "render" | "child
 
 /** One box, for one character. */
 export const OTPFieldSlot = forwardRef<HTMLInputElement, OTPFieldSlotProps>(function OTPFieldSlot(
-  { className, onChange, onInput, onKeyDown, onMouseDown, onPaste, ...props },
+  { className, onChange, onCompositionStart, onInput, onKeyDown, onMouseDown, onPaste, ...props },
   forwardedRef,
 ) {
   const { size, variant, slotLabel, autoFocus, events, ...aria } = useContext(OTPFieldContext);
@@ -397,7 +416,14 @@ export const OTPFieldSlot = forwardRef<HTMLInputElement, OTPFieldSlotProps>(func
         className,
       )}
       {...props}
-      {...mergeProps<"input">(events, { onChange, onInput, onKeyDown, onMouseDown, onPaste })}
+      {...mergeProps<"input">(events, {
+        onChange,
+        onCompositionStart,
+        onInput,
+        onKeyDown,
+        onMouseDown,
+        onPaste,
+      })}
       // Base UI knows a box's place, and gives the first the name of the field.
       render={({ ref, ...slot }, { index, length }) => {
         const own = index === 0 ? aria : props;

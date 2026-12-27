@@ -1,0 +1,20 @@
+{
+  "id": "bacteria",
+  "title": "Bacteria",
+  "category": "science",
+  "tags": ["germ", "microbe", "infection", "culture"],
+  "shapes": [
+    { "role": "body", "rect": [1.5, 8.25, 21, 7.5, 3.75], "turn": -45 },
+    { "role": "line", "line": [6.75, 4.5, 6.75, 8.25], "turn": -45 },
+    { "role": "line", "line": [12, 4.5, 12, 8.25], "turn": -45 },
+    { "role": "line", "line": [17.25, 4.5, 17.25, 8.25], "turn": -45 },
+    { "role": "line", "line": [6.75, 15.75, 6.75, 19.5], "turn": -45 },
+    { "role": "line", "line": [12, 15.75, 12, 19.5], "turn": -45 },
+    { "role": "line", "line": [17.25, 15.75, 17.25, 19.5], "turn": -45 },
+    {
+      "role": "dot",
+      "path": "M6.25 12a1.25 1.25 0 1 1 2.5 0a1.25 1.25 0 1 1-2.5 0zM12.25 12a1.25 1.25 0 1 1 2.5 0a1.25 1.25 0 1 1-2.5 0z",
+      "turn": -45
+    }
+  ]
+}

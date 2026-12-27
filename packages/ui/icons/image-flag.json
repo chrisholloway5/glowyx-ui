@@ -1,0 +1,14 @@
+{
+  "id": "image-flag",
+  "title": "Image with flag",
+  "category": "photography",
+  "tags": [
+    "report photo",
+    "mark photo",
+    "flagged photo",
+    "important photo",
+    "report picture",
+    "mark picture"
+  ],
+  "shapes": [{ "part": "image" }, { "part": "badge-flag" }]
+}

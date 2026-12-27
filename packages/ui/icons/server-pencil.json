@@ -1,0 +1,14 @@
+{
+  "id": "server-pencil",
+  "title": "Server edit",
+  "category": "cloud",
+  "tags": [
+    "edit host",
+    "change host",
+    "rename host",
+    "write host",
+    "edit machine",
+    "change machine"
+  ],
+  "shapes": [{ "part": "server" }, { "part": "badge-pencil" }]
+}

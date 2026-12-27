@@ -1,0 +1,14 @@
+{
+  "id": "footprints-search",
+  "title": "Footprints search",
+  "category": "health",
+  "tags": [
+    "find steps",
+    "look for steps",
+    "browse steps",
+    "steps lookup",
+    "find walking",
+    "look for walking"
+  ],
+  "shapes": [{ "part": "footprints-beside" }, { "part": "badge-search" }]
+}

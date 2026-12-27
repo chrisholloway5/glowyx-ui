@@ -1,0 +1,14 @@
+{
+  "id": "telescope-alert",
+  "title": "Telescope with alert",
+  "category": "space",
+  "tags": [
+    "telescope warning",
+    "telescope problem",
+    "telescope error",
+    "check telescope",
+    "observation warning",
+    "observation problem"
+  ],
+  "shapes": [{ "part": "telescope" }, { "part": "badge-alert" }]
+}

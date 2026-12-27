@@ -679,10 +679,12 @@ describe("DonutChart's shapes and picking", () => {
     expect(
       screen.getByRole("table", { name: "Traffic sources" }).closest(".sr-only"),
     ).not.toBeNull();
-    expect(screen.getByRole("figure")).toHaveClass("w-32");
+    expect(screen.getByRole("figure")).toHaveClass("w-(--glowyx-donut-chart-width,--spacing(32))");
     rerender(<Sources legend="bottom" />);
     expect(screen.getByRole("table").closest(".sr-only")).toBeNull();
-    expect(screen.getByRole("figure")).not.toHaveClass("w-48");
+    expect(screen.getByRole("figure")).not.toHaveClass(
+      "w-(--glowyx-donut-chart-width,--spacing(48))",
+    );
   });
 
   it("shows the largest, nothing, or your own content in the middle", () => {

@@ -1,0 +1,14 @@
+{
+  "id": "horse-star",
+  "title": "Horse with star",
+  "category": "animals",
+  "tags": [
+    "favorite horse",
+    "featured horse",
+    "best horse",
+    "rate horse",
+    "favorite riding",
+    "featured riding"
+  ],
+  "shapes": [{ "part": "horse" }, { "part": "badge-star" }]
+}

@@ -38,15 +38,15 @@ type Table<Key extends keyof TextLook> = Readonly<
  */
 const sizes: Readonly<Record<TextStyle, readonly [text: string, weight: string]>> = {
   "display-lg": [
-    "text-[length:max(0.75rem,var(--glowyx-text-display-lg-size,clamp(2.3125rem,2.3125rem_+_4.8cqi_-_15.36px,var(--glowyx-size-7xl,3.75rem)))*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] leading-[calc(var(--glowyx-text-display-lg-line,1.05)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-display-lg-spacing,-0.025em)*var(--glowyx-text-tracking,1))]",
+    "text-[length:max(0.75rem,var(--glowyx-text-display-lg-size,clamp(2.3125rem,2.3125rem_+_4.8cqi_-_15.36px,var(--glowyx-size-7xl,3.75rem)))*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] leading-[calc(var(--glowyx-text-display-lg-line,1.05)+var(--glowyx-text-leading-extra,var(--glowyx-script-room,0)))] tracking-[calc(var(--glowyx-text-display-lg-spacing,-0.025em)*var(--glowyx-text-tracking,1))]",
     "font-[number:var(--glowyx-heading-weight,var(--glowyx-text-display-lg-weight,650))]",
   ],
   "display-md": [
-    "text-[length:max(0.75rem,var(--glowyx-text-display-md-size,clamp(2rem,2rem_+_3.34cqi_-_10.688px,var(--glowyx-size-6xl,3rem)))*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] leading-[calc(var(--glowyx-text-display-md-line,1.08)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-display-md-spacing,-0.022em)*var(--glowyx-text-tracking,1))]",
+    "text-[length:max(0.75rem,var(--glowyx-text-display-md-size,clamp(2rem,2rem_+_3.34cqi_-_10.688px,var(--glowyx-size-6xl,3rem)))*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] leading-[calc(var(--glowyx-text-display-md-line,1.08)+var(--glowyx-text-leading-extra,var(--glowyx-script-room,0)))] tracking-[calc(var(--glowyx-text-display-md-spacing,-0.022em)*var(--glowyx-text-tracking,1))]",
     "font-[number:var(--glowyx-heading-weight,var(--glowyx-text-display-md-weight,650))]",
   ],
   "display-sm": [
-    "text-[length:max(0.75rem,var(--glowyx-text-display-sm-size,clamp(1.75rem,1.75rem_+_1.67cqi_-_5.344px,var(--glowyx-size-5xl,2.25rem)))*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] leading-[calc(var(--glowyx-text-display-sm-line,1.12)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-display-sm-spacing,-0.02em)*var(--glowyx-text-tracking,1))]",
+    "text-[length:max(0.75rem,var(--glowyx-text-display-sm-size,clamp(1.75rem,1.75rem_+_1.67cqi_-_5.344px,var(--glowyx-size-5xl,2.25rem)))*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] leading-[calc(var(--glowyx-text-display-sm-line,1.12)+var(--glowyx-text-leading-extra,var(--glowyx-script-room,0)))] tracking-[calc(var(--glowyx-text-display-sm-spacing,-0.02em)*var(--glowyx-text-tracking,1))]",
     "font-[number:var(--glowyx-heading-weight,var(--glowyx-text-display-sm-weight,650))]",
   ],
   "title-xl": [
@@ -98,6 +98,16 @@ const sizes: Readonly<Record<TextStyle, readonly [text: string, weight: string]>
     "font-[number:var(--glowyx-text-code-weight,400)]",
   ],
 };
+
+/**
+ * More room between the lines of a headline in a language with signs above and below its letters: Arabic
+ * and what is written like it, the languages of India and South East Asia, and Vietnamese. Without it the
+ * signs of one line run into the next. By `lang`, and only where language-styles.css, which knows each
+ * language better, isn't there. For whoever writes a headline's line height by hand:
+ * `leading-[calc(1.08+var(--glowyx-text-leading-extra,var(--glowyx-script-room,0)))]`.
+ */
+export const scriptRoom =
+  "[&:is(:lang(ar),:lang(fa),:lang(ps),:lang(ckb),:lang(sd),:lang(ug),:lang(ur),:lang(hi),:lang(mr),:lang(ne),:lang(sa),:lang(mai),:lang(bho),:lang(kok),:lang(bn),:lang(as),:lang(pa),:lang(gu),:lang(or),:lang(ta),:lang(te),:lang(kn),:lang(ml),:lang(si),:lang(th),:lang(lo),:lang(km),:lang(my),:lang(bo),:lang(dz),:lang(vi))]:[--glowyx-script-room:0.2]";
 
 const weights: Table<"weight"> = {
   normal: "font-normal",
@@ -162,6 +172,7 @@ export function textClasses({
   const count = wholeLines(lines);
   return [
     text,
+    size?.startsWith("display") && scriptRoom,
     weight ? weights[weight] : ownWeight,
     tone && tones[tone],
     align && aligns[align],

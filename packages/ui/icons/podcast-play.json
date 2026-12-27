@@ -1,0 +1,14 @@
+{
+  "id": "podcast-play",
+  "title": "Podcast with play",
+  "category": "audio",
+  "tags": [
+    "start podcast",
+    "run podcast",
+    "play podcast",
+    "resume podcast",
+    "start episode",
+    "run episode"
+  ],
+  "shapes": [{ "part": "podcast-beside" }, { "part": "badge-play" }]
+}

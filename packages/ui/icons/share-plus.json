@@ -1,0 +1,8 @@
+{
+  "id": "share-plus",
+  "title": "Share nodes with plus",
+  "category": "interface",
+  "tags": ["add share", "new share", "create share", "extra share", "add social", "new social"],
+  "mirror": true,
+  "shapes": [{ "part": "share-beside" }, { "part": "badge-plus" }]
+}

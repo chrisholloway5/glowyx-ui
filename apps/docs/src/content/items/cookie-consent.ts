@@ -282,4 +282,17 @@ export default {
     limit: 5500,
     why: "The provider, the question in three forms, the preferences and the gate, which share one state.",
   },
+  variables: [
+    {
+      name: "--glowyx-cookie-consent-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner of a card in a corner of the page.",
+    },
+    {
+      name: "--glowyx-cookie-consent-width",
+      default: "24rem",
+      description: "How wide a card in a corner of the page gets.",
+    },
+  ],
 } as const satisfies Item;

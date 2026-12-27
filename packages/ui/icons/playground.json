@@ -1,0 +1,14 @@
+{
+  "id": "playground",
+  "title": "Playground",
+  "category": "education",
+  "tags": ["slide", "kids", "swing", "break"],
+  "shapes": [
+    { "role": "line", "line": [3.75, 3.75, 3.75, 20.25] },
+    { "role": "line", "line": [8.25, 3.75, 8.25, 20.25] },
+    { "role": "line", "line": [3.75, 8.25, 8.25, 8.25] },
+    { "role": "line", "line": [3.75, 12.75, 8.25, 12.75] },
+    { "role": "line", "line": [3.75, 17.25, 8.25, 17.25] },
+    { "role": "line", "path": "M8.25 8.25c4.5 0 5.5 3 7 6s2.5 6 6.5 6" }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "alarm-zap",
+  "title": "Alarm clock with bolt",
+  "category": "time",
+  "tags": [
+    "fast alarm",
+    "instant alarm",
+    "alarm power",
+    "alarm automation",
+    "fast wake-up call",
+    "instant wake-up call"
+  ],
+  "shapes": [{ "part": "alarm" }, { "part": "badge-bolt" }]
+}

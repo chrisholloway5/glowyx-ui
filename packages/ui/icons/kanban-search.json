@@ -1,0 +1,14 @@
+{
+  "id": "kanban-search",
+  "title": "Kanban board search",
+  "category": "work",
+  "tags": [
+    "find board",
+    "look for board",
+    "browse board",
+    "board lookup",
+    "find sprint",
+    "look for sprint"
+  ],
+  "shapes": [{ "part": "kanban" }, { "part": "badge-search" }]
+}

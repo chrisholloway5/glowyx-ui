@@ -1,0 +1,17 @@
+{
+  "id": "moon-heart",
+  "title": "Moon with heart",
+  "category": "weather",
+  "tags": [
+    "loved night",
+    "liked night",
+    "night wishlist",
+    "health night",
+    "loved dark mode",
+    "liked dark mode"
+  ],
+  "shapes": [
+    { "part": "moon" },
+    { "part": "badge-heart", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

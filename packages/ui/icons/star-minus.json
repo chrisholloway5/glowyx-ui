@@ -1,0 +1,14 @@
+{
+  "id": "star-minus",
+  "title": "Star with minus",
+  "category": "favorites",
+  "tags": [
+    "remove favorite",
+    "take away favorite",
+    "fewer favorite",
+    "less favorite",
+    "remove rating",
+    "take away rating"
+  ],
+  "shapes": [{ "part": "star" }, { "part": "badge-minus" }]
+}

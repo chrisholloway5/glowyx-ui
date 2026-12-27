@@ -1,0 +1,14 @@
+{
+  "id": "cube-minus",
+  "title": "Cube with minus",
+  "category": "design",
+  "tags": [
+    "remove 3d model",
+    "take away 3d model",
+    "fewer 3d model",
+    "less 3d model",
+    "remove object",
+    "take away object"
+  ],
+  "shapes": [{ "part": "cube" }, { "part": "badge-minus" }]
+}

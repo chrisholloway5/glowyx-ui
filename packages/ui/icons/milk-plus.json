@@ -1,0 +1,7 @@
+{
+  "id": "milk-plus",
+  "title": "Milk with plus",
+  "category": "drinks",
+  "tags": ["add milk", "new milk", "create milk", "extra milk", "add dairy", "new dairy"],
+  "shapes": [{ "part": "milk" }, { "part": "badge-plus" }]
+}

@@ -93,7 +93,11 @@ const paint = [
 /** In units of 32, so that a line icon's lines are 1.5, 2 and 2.4px: they grow slower than the icon. */
 const lineWidths = { sm: 2.4, md: 2, lg: 1.6 };
 
-const sizeClasses = { sm: "size-5", md: "size-8", lg: "size-12" };
+const sizeClasses = {
+  sm: "size-(--glowyx-file-type-icon-size,--spacing(5))",
+  md: "size-(--glowyx-file-type-icon-size,--spacing(8))",
+  lg: "size-(--glowyx-file-type-icon-size,--spacing(12))",
+};
 
 const sheet = "M8 2h11l8 8v17a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Z";
 const fold = "M19 2v5a3 3 0 0 0 3 3h5";

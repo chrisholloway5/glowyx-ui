@@ -1,0 +1,17 @@
+{
+  "id": "moon-x",
+  "title": "Moon with cross",
+  "category": "weather",
+  "tags": [
+    "delete night",
+    "cancel night",
+    "night failed",
+    "close night",
+    "delete dark mode",
+    "cancel dark mode"
+  ],
+  "shapes": [
+    { "part": "moon" },
+    { "part": "badge-cross", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

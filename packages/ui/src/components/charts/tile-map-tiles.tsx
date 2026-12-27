@@ -19,7 +19,7 @@ const rooms = [
 
 const hexagon = "[clip-path:polygon(50%_0,100%_25%,100%_75%,50%_100%,0_75%,0_25%)]";
 /** The corners of a square tile, and of its sample in the legend. */
-export const tileCorner = "rounded-[calc(var(--radius)*0.4)]";
+export const tileCorner = "rounded-(--glowyx-tile-map-radius,calc(var(--radius)*0.4))";
 
 const placed = ({ left, top, width, height }: TileBox): CSSProperties => ({
   left: `${left}%`,
@@ -146,6 +146,7 @@ export function TileMapTiles({ cells, grid, showValues, active, picked }: TileMa
                   !showValues && "not-forced-colors:hidden",
                 )}
                 style={{ fontSize: `min(28cqi, ${round(150 / letters)}cqi, 0.75rem)` }}
+                suppressHydrationWarning
               >
                 {mark}
               </bdi>

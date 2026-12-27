@@ -1,0 +1,17 @@
+{
+  "id": "moon-check",
+  "title": "Moon with check",
+  "category": "weather",
+  "tags": [
+    "night done",
+    "approved night",
+    "confirmed night",
+    "night complete",
+    "dark mode done",
+    "approved dark mode"
+  ],
+  "shapes": [
+    { "part": "moon" },
+    { "part": "badge-check", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

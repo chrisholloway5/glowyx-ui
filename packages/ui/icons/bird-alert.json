@@ -1,0 +1,15 @@
+{
+  "id": "bird-alert",
+  "title": "Bird with alert",
+  "category": "animals",
+  "tags": [
+    "bird warning",
+    "bird problem",
+    "bird error",
+    "check bird",
+    "wildlife warning",
+    "wildlife problem"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "bird-beside" }, { "part": "badge-alert" }]
+}

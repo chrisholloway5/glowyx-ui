@@ -211,6 +211,20 @@ it("speaks another language", () => {
   );
 });
 
+it("says before a note that warns, or that something went wrong, what it is", () => {
+  draw(
+    <CartLine name="Leinenhemd" labels={{ warning: "Achtung:" }}>
+      <CartLineNote tone="warning">Nur noch 2</CartLineNote>
+      <CartLineNote tone="error">Nicht gespeichert</CartLineNote>
+      <CartLineNote>Ab Lager</CartLineNote>
+    </CartLine>,
+  );
+  const said = [...document.querySelectorAll("[data-slot=cart-line-note]")].map((one) =>
+    one.textContent?.replace(/\s+/g, " ").trim(),
+  );
+  expect(said).toEqual(["Achtung: Nur noch 2", "Error: Nicht gespeichert", "Ab Lager"]);
+});
+
 it("renders on a server, with its live region", () => {
   const html = renderToString(
     <Shop>

@@ -1,0 +1,17 @@
+{
+  "id": "ship-user",
+  "title": "Ship with person",
+  "category": "marine",
+  "tags": [
+    "my ship",
+    "assigned ship",
+    "ship owner",
+    "personal ship",
+    "my cruise",
+    "assigned cruise"
+  ],
+  "shapes": [
+    { "part": "ship-beside" },
+    { "part": "badge-user", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

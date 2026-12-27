@@ -1,0 +1,14 @@
+{
+  "id": "book-home",
+  "title": "Book with house",
+  "category": "education",
+  "tags": [
+    "home book",
+    "book at home",
+    "household book",
+    "house book",
+    "home manual",
+    "manual at home"
+  ],
+  "shapes": [{ "part": "book" }, { "part": "badge-home" }]
+}

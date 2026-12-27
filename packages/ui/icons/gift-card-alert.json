@@ -1,0 +1,17 @@
+{
+  "id": "gift-card-alert",
+  "title": "Gift card with alert",
+  "category": "offers",
+  "tags": [
+    "gift card warning",
+    "gift card problem",
+    "gift card error",
+    "check gift card",
+    "voucher warning",
+    "voucher problem"
+  ],
+  "shapes": [
+    { "part": "gift-card-blank" },
+    { "part": "badge-alert", "inside": true, "move": [-3.75, -4.5] }
+  ]
+}

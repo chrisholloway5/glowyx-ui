@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { fingersOn } from "./fingers.js";
 
 const open = fixture("../items/ranking-list.fixture");
 const everywhere = { tag: "@engines" };
@@ -104,13 +105,10 @@ test.describe("with a finger", () => {
 
   test("the page scrolls beside the handle, and the handle drags", async ({ page }) => {
     await open(page);
-    const client = await page.context().newCDPSession(page);
+    const glass = await fingersOn(page);
     const slide = async (x: number, y: number, by: number) => {
       const touch = (type: "touchStart" | "touchMove" | "touchEnd", at?: number) =>
-        client.send("Input.dispatchTouchEvent", {
-          type,
-          touchPoints: at === undefined ? [] : [{ x, y: at }],
-        });
+        glass(type, at === undefined ? [] : [{ x, y: at }]);
       await touch("touchStart", y);
       for (let step = 1; step <= 8; step += 1) await touch("touchMove", y + (by * step) / 8);
       await touch("touchEnd");

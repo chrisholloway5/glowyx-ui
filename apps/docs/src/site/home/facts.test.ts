@@ -14,7 +14,9 @@ describe("the front page's numbers", () => {
     expect(said).toMatchObject({
       charts: of("chart").length,
       effects: of("effect").length,
-      templates: of("block").length,
+      sections: of("block").length,
+      templates: of("template").length,
+      hooks: of("hook").length,
       themes: of("theme").filter(({ id }) => themeSort(id) === "theme").length,
       fonts: of("font").filter((item) => !("pairing" in item)).length,
     });

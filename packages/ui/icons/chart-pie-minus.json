@@ -1,0 +1,14 @@
+{
+  "id": "chart-pie-minus",
+  "title": "Pie chart with minus",
+  "category": "charts",
+  "tags": [
+    "remove pie chart",
+    "take away pie chart",
+    "fewer pie chart",
+    "less pie chart",
+    "remove share of total",
+    "take away share of total"
+  ],
+  "shapes": [{ "part": "chart-pie" }, { "part": "badge-minus" }]
+}

@@ -169,18 +169,21 @@ export default {
       name: "--glowyx-toast-width",
       default: "22.5rem",
       description: "The width; a phone shows it as wide as the screen allows.",
+      part: "toast-viewport",
     },
     { name: "--glowyx-toast-pad", default: "1rem", description: "The space inside." },
     {
       name: "--glowyx-toast-gap",
       default: "0.5rem",
       description: "Between two toasts; a pile keeps 0.5rem.",
+      part: "toast-viewport",
     },
     {
       name: "--glowyx-toast-edge",
       default: "1.5rem",
       description:
         "Between the toasts and the edge of the screen; 1rem on a phone while it isn't set.",
+      part: "toast-viewport",
     },
     {
       name: "--glowyx-toast-shadow",

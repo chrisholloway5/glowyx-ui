@@ -1,0 +1,14 @@
+{
+  "id": "notification-stack",
+  "title": "Notification stack",
+  "category": "interface",
+  "tags": ["several alerts", "messages", "inbox", "group"],
+  "mirror": true,
+  "shapes": [
+    { "role": "body", "rect": [2.25, 3.75, 19.5, 10.5, 2.25] },
+    { "role": "dot", "circle": [6.75, 9, 1.5] },
+    { "role": "cut", "line": [11.25, 8.25, 17.25, 8.25] },
+    { "role": "line", "line": [5.25, 17.25, 18.75, 17.25] },
+    { "role": "line", "line": [8.25, 20.25, 15.75, 20.25] }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "monkey",
+  "title": "Monkey",
+  "category": "animals",
+  "tags": ["ape", "banana", "jungle", "chimp"],
+  "allow": { "gap": "The ears grow out of the head, and the face fills it." },
+  "shapes": [
+    { "role": "body", "circle": [4.5, 11.25, 2.25] },
+    { "role": "body", "circle": [19.5, 11.25, 2.25] },
+    { "role": "body", "circle": [12, 11.25, 7.5], "clear": 0 },
+    {
+      "role": "hole",
+      "path": "M12 8c-1-1.5-4.75-1.25-4.75 1.75 0 1.5.75 2.25.75 3.5a4 3.75 0 0 0 8 0c0-1.25.75-2 .75-3.5 0-3-3.75-3.25-4.75-1.75z"
+    },
+    {
+      "role": "dot",
+      "path": "M9 11a1 1 0 1 1 2 0a1 1 0 1 1-2 0zM13 11a1 1 0 1 1 2 0a1 1 0 1 1-2 0z"
+    }
+  ]
+}

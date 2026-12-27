@@ -140,6 +140,12 @@ beforeEach(() => {
 afterEach(() => vi.restoreAllMocks());
 
 describe("ReturnsPicker", () => {
+  it("gives each tick an id of its own", () => {
+    draw();
+    const ids = Array.from(document.querySelectorAll("[id]"), ({ id }) => id);
+    expect(ids.filter((id, at) => ids.indexOf(id) !== at)).toEqual([]);
+  });
+
   it("never offers more than can go back", async () => {
     const { last } = draw();
     expect(box("Wool socks")).toHaveAccessibleName("Wool socks 3 bought");

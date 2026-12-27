@@ -1,0 +1,17 @@
+{
+  "id": "cube-sync",
+  "title": "Cube with round arrow",
+  "category": "design",
+  "tags": [
+    "model training",
+    "refresh 3d model",
+    "sync 3d model",
+    "update 3d model",
+    "renew 3d model",
+    "refresh object",
+    "epochs",
+    "fine tune",
+    "learn"
+  ],
+  "shapes": [{ "part": "cube" }, { "part": "badge-sync" }]
+}

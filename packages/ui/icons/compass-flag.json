@@ -1,0 +1,14 @@
+{
+  "id": "compass-flag",
+  "title": "Compass with flag",
+  "category": "maps",
+  "tags": [
+    "report compass",
+    "mark compass",
+    "flagged compass",
+    "important compass",
+    "report direction",
+    "mark direction"
+  ],
+  "shapes": [{ "part": "compass-beside" }, { "part": "badge-flag" }]
+}

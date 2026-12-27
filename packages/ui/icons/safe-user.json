@@ -1,0 +1,14 @@
+{
+  "id": "safe-user",
+  "title": "Safe with person",
+  "category": "security",
+  "tags": [
+    "my strongbox",
+    "assigned strongbox",
+    "strongbox owner",
+    "personal strongbox",
+    "my vault",
+    "assigned vault"
+  ],
+  "shapes": [{ "part": "safe" }, { "part": "badge-user" }]
+}

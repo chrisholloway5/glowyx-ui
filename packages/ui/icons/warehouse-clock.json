@@ -1,0 +1,14 @@
+{
+  "id": "warehouse-clock",
+  "title": "Warehouse with clock",
+  "category": "logistics",
+  "tags": [
+    "warehouse history",
+    "recent warehouse",
+    "scheduled warehouse",
+    "warehouse time",
+    "stock history",
+    "recent stock"
+  ],
+  "shapes": [{ "part": "warehouse" }, { "part": "badge-clock" }]
+}

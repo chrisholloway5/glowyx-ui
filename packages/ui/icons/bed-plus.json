@@ -1,0 +1,11 @@
+{
+  "id": "bed-plus",
+  "title": "Bed with plus",
+  "category": "furniture",
+  "tags": ["add bed", "new bed", "create bed", "extra bed", "add bedroom", "new bedroom"],
+  "mirror": true,
+  "shapes": [
+    { "part": "bed" },
+    { "part": "badge-plus", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

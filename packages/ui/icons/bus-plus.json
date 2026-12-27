@@ -1,0 +1,7 @@
+{
+  "id": "bus-plus",
+  "title": "Bus with plus",
+  "category": "transport",
+  "tags": ["add bus", "new bus", "create bus", "extra bus", "add coach", "new coach"],
+  "shapes": [{ "part": "bus" }, { "part": "badge-plus" }]
+}

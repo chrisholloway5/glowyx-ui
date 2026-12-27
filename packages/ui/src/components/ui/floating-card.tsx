@@ -156,7 +156,7 @@ function useKeyboard(active: boolean): number {
 }
 
 const baseClasses = cn(
-  "z-40 grid grid-cols-1 content-start overflow-y-auto overscroll-contain rounded-lg border border-border bg-popover p-4 text-popover-foreground text-sm wrap-break-word",
+  "z-40 grid grid-cols-1 content-start overflow-y-auto overscroll-contain rounded-(--glowyx-floating-card-radius,--theme(--radius-lg)) border border-border bg-popover p-(--glowyx-floating-card-pad,--spacing(4)) text-popover-foreground text-sm wrap-break-word",
   popupClasses.shadow,
   // A hairline of light along the top, in dark mode only.
   "inset-shadow-[0_1px_0_color-mix(in_oklab,var(--foreground)_calc(var(--glow-dark,0)*16%),transparent)]",
@@ -171,8 +171,8 @@ const baseClasses = cn(
 );
 
 const sideClasses = {
-  top: "starting:-translate-y-2 data-ending-style:-translate-y-2",
-  bottom: "starting:translate-y-2 data-ending-style:translate-y-2",
+  top: "starting:translate-x-0 starting:-translate-y-2 data-ending-style:-translate-y-2",
+  bottom: "starting:translate-x-0 starting:translate-y-2 data-ending-style:translate-y-2",
 };
 
 const strategyClasses = {
@@ -191,7 +191,10 @@ const alignClasses = {
   center: "sm:inset-x-0 sm:mx-auto",
 };
 
-const sizeClasses = { sm: "sm:w-72", md: "sm:w-88" };
+const sizeClasses = {
+  sm: "sm:w-(--glowyx-floating-card-width,--spacing(72))",
+  md: "sm:w-(--glowyx-floating-card-width,--spacing(88))",
+};
 
 /** The text goes beside a picture. The cross is left out: a place in the grid would hold it there. */
 const besidePicture = {

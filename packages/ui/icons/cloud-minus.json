@@ -1,0 +1,14 @@
+{
+  "id": "cloud-minus",
+  "title": "Cloud with minus",
+  "category": "cloud",
+  "tags": [
+    "remove hosting",
+    "take away hosting",
+    "fewer hosting",
+    "less hosting",
+    "remove online storage",
+    "take away online storage"
+  ],
+  "shapes": [{ "part": "cloud" }, { "part": "badge-minus" }]
+}

@@ -25,6 +25,8 @@ const film = (page: Page) =>
       const popup = document.querySelector("[data-slot=expanding-card-content]");
       const surface = popup?.firstElementChild;
       if (popup && surface) {
+        // From its very beginning: on a slow computer the first picture comes when most of the way is done.
+        if (frames.length === 0) for (const each of document.getAnimations()) each.currentTime = 0;
         const { x, y, width, height } = surface.getBoundingClientRect();
         const all = [popup, ...popup.querySelectorAll("*")].map((el) => getComputedStyle(el));
         const room = popup.parentElement as HTMLElement;

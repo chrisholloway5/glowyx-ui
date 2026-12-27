@@ -1,0 +1,24 @@
+{
+  "id": "graduation-cap-alert",
+  "title": "Graduation cap with alert",
+  "category": "education",
+  "tags": [
+    "graduation warning",
+    "graduation problem",
+    "graduation error",
+    "check graduation",
+    "course warning",
+    "course problem"
+  ],
+  "shapes": [
+    { "role": "body", "path": "M6 9.75V16.5C6 18.5 9 20.25 12 20.25S18 18.5 18 16.5V9.75Z" },
+    {
+      "role": "body",
+      "points": [[12, 3.75, 1.5], [22, 8.75, 0.25], [12, 13.75, 1.5], [2, 8.75, 0.25]],
+      "close": true,
+      "clear": 1.5
+    },
+    { "role": "line", "line": [21.75, 8.75, 21.75, 15.75] },
+    { "part": "badge-alert" }
+  ]
+}

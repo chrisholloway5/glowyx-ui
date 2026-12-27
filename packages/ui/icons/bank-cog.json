@@ -1,0 +1,14 @@
+{
+  "id": "bank-cog",
+  "title": "Bank settings",
+  "category": "payments",
+  "tags": [
+    "bank settings",
+    "configure bank",
+    "manage bank",
+    "bank options",
+    "financial institution settings",
+    "configure financial institution"
+  ],
+  "shapes": [{ "part": "bank" }, { "part": "badge-gear" }]
+}

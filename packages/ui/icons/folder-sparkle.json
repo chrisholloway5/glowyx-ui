@@ -1,0 +1,14 @@
+{
+  "id": "folder-sparkle",
+  "title": "Folder with spark",
+  "category": "files",
+  "tags": [
+    "directory with ai",
+    "generate directory",
+    "smart directory",
+    "magic directory",
+    "files with ai",
+    "generate files"
+  ],
+  "shapes": [{ "part": "folder" }, { "part": "badge-sparkle" }]
+}

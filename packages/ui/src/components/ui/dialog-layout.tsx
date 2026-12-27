@@ -1,16 +1,17 @@
 "use client";
 
+import { cn } from "cn";
 import { forwardRef, useContext } from "react";
 import { useDialogBody } from "../../hooks/use-dialog-body.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
-import { overlayFrameClasses } from "../../lib/overlay-frame.js";
+import { overlayFrameClasses as frame } from "../../lib/overlay-frame.js";
 import { WindowLayoutContext } from "../../lib/window-layout.js";
 
 export type DialogBodyProps = PartProps<"div">;
 
 const ScrollingBody = forwardRef<HTMLElement, DialogBodyProps>(function ScrollingBody(props, ref) {
-  const body = useDialogBody(ref);
-  return usePart("div", "dialog-body", overlayFrameClasses.body, props, body.ref, {
+  const body = useDialogBody(ref, { measured: true });
+  return usePart("div", "dialog-body", cn(frame.body, frame.leastBody), props, body.ref, {
     ...body.bodyProps,
   });
 });

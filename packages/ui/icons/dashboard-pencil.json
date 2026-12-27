@@ -1,0 +1,14 @@
+{
+  "id": "dashboard-pencil",
+  "title": "Dashboard edit",
+  "category": "layout",
+  "tags": [
+    "edit overview",
+    "change overview",
+    "rename overview",
+    "write overview",
+    "edit widgets",
+    "change widgets"
+  ],
+  "shapes": [{ "part": "dashboard" }, { "part": "badge-pencil" }]
+}

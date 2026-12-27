@@ -1,5 +1,12 @@
-import type { ComponentType, HTMLAttributes, ReactNode, TableHTMLAttributes } from "react";
+import type {
+  ComponentType,
+  HTMLAttributes,
+  MouseEvent,
+  ReactNode,
+  TableHTMLAttributes,
+} from "react";
 import {
+  dayInZone,
   isConditionComplete,
   type QueryCondition,
   type QueryField,
@@ -133,6 +140,14 @@ export interface TableEntry<Row> {
   depth?: number | undefined;
 }
 
+/** What a feature's `body` tells of an entry that it draws while others aren't in the page. */
+export interface TablePlace {
+  /** The entry's place among all of them, from 0. A screen reader hears of it. */
+  index: number;
+  /** Gets the entry's element. */
+  ref?: ((element: Element | null) => void) | undefined;
+}
+
 /**
  * An addition to a table, such as groups or panels below the rows. A plain object: the table calls
  * what is in it at fixed places, for each feature in turn.
@@ -156,19 +171,33 @@ export interface TableFeature<Row, Table extends TableSnapshot<Row> = TableSnaps
     row: Row,
     context: TableCellContext<Row>,
   ): HTMLAttributes<HTMLTableCellElement> | undefined;
+  /** Where a row leads. DataTable's own `rowHref` comes before it. */
+  rowHref?(row: Row): string | undefined;
+  /** Called when a row is pressed, unless DataTable has an `onRowAction` of its own, or rows that are links. */
+  rowAction?(row: Row, event: MouseEvent<HTMLElement>): void;
   /** Puts something round the content of a cell. */
   cell?(row: Row, context: TableCellContext<Row>, content: ReactNode): ReactNode;
   /** Draws the body in another way, such as a `tbody` for each group. `draw` draws one entry. */
   body?(
     entries: readonly TableEntry<Row>[],
-    draw: (entry: TableEntry<Row>) => ReactNode,
+    draw: (entry: TableEntry<Row>, place?: TablePlace) => ReactNode,
+    table: Table,
   ): ReactNode;
-  tableProps?(table: Table): TableHTMLAttributes<HTMLTableElement> | undefined;
+  /** Attributes of the `table`. An `aria-rowcount` counts the entries: those of the header are added to it. */
+  tableProps?(
+    table: Table,
+    entries: readonly TableEntry<Row>[],
+  ): TableHTMLAttributes<HTMLTableElement> | undefined;
 }
 
 export interface TableTextOptions {
   /** The language of the texts, for their order and for how numbers and days are written. Default `"en"`. */
   locale?: Intl.LocalesArgument | undefined;
+  /**
+   * Whose day a `Date` counts on, such as `"Europe/Rome"`. Default: where the code runs. Name it on a
+   * server: that is seldom where the reader is, and in the evening its day may be another one.
+   */
+  timeZone?: string | undefined;
 }
 
 /** The state of a table that nobody has touched. */
@@ -190,9 +219,46 @@ export const defaultTableState: DataTableState = {
 
 // ---- Columns.
 
+/** What stands above each column that is drawn: the columns it belongs to, the outermost first. */
+export function columnGroups<Row>(
+  columns: readonly DataColumn<Row>[],
+  above: readonly DataColumn<Row>[] = [],
+): Map<string, readonly DataColumn<Row>[]> {
+  return new Map(
+    columns.flatMap((column) =>
+      column.columns
+        ? [...columnGroups(column.columns, [...above, column])]
+        : [[column.id, above] as const],
+    ),
+  );
+}
+
 /** The columns that have cells, in order: of those with columns below them, only these. */
 export function leafColumns<Row>(columns: readonly DataColumn<Row>[]): DataColumn<Row>[] {
   return columns.flatMap((column) => (column.columns ? leafColumns(column.columns) : [column]));
+}
+
+/**
+ * All columns in the order they stand in, hidden ones too: those pinned to the start, the others as
+ * people have arranged them, and those pinned to the end.
+ */
+export function arrangeColumns<Row>(
+  columns: readonly DataColumn<Row>[],
+  { order, pinned }: Pick<DataTableState, "order" | "pinned">,
+): Record<"start" | "middle" | "end", DataColumn<Row>[]> {
+  const leaves = leafColumns(columns);
+  const find = (id: string) => leaves.filter((column) => column.id === id).slice(0, 1);
+  const arranged = [...new Set(order)].flatMap(find);
+  leaves.forEach((column, i) => {
+    if (arranged.includes(column)) return;
+    // A column that came later stands behind the one that it follows by itself.
+    const before = leaves[i - 1];
+    arranged.splice(before ? arranged.indexOf(before) + 1 : 0, 0, column);
+  });
+  const start = [...new Set(pinned.start)].flatMap(find);
+  const end = [...new Set(pinned.end)].flatMap(find).filter((column) => !start.includes(column));
+  const middle = arranged.filter((column) => !start.includes(column) && !end.includes(column));
+  return { start, middle, end };
 }
 
 /** The plain name of a column, for a button, a menu or a message. */
@@ -337,10 +403,13 @@ export function filterRows<Row>(
   rows: readonly Row[],
   columns: readonly DataColumn<Row>[],
   filters: DataTableState["filters"],
+  options?: Pick<TableTextOptions, "timeZone">,
 ): Row[] {
   const fields = leafColumns(columns).flatMap((column) => columnField(column) ?? []);
   const active = filters.filter((condition) => isConditionComplete(condition, fields));
-  return rows.filter((row) => active.every((condition) => testCondition(condition, row, fields)));
+  return rows.filter((row) =>
+    active.every((condition) => testCondition(condition, row, fields, options)),
+  );
 }
 
 /** Without case and accents. */
@@ -351,13 +420,6 @@ function fold(text: string): string {
   return plain.toLowerCase();
 }
 
-/** A day as people see it and as it is stored: "2026-12-24". */
-function dayTexts(date: Date, format: Intl.DateTimeFormat): string {
-  const two = (number: number) => String(number).padStart(2, "0");
-  const day = `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}`;
-  return `${day}\n${format.format(date)}`;
-}
-
 /**
  * The rows that have every word of `search` in one of their columns, whatever its case and accents. A
  * number is found as it is stored and as it is written, "1200" and "1,200", and so is a day.
@@ -366,7 +428,7 @@ export function searchRows<Row>(
   rows: readonly Row[],
   columns: readonly DataColumn<Row>[],
   search: string,
-  { locale = "en" }: TableTextOptions = {},
+  { locale = "en", timeZone }: TableTextOptions = {},
 ): Row[] {
   const words = fold(search).split(/\s+/).filter(Boolean);
   if (words.length === 0) return [...rows];
@@ -374,16 +436,18 @@ export function searchRows<Row>(
     .filter(({ searchable = true }) => searchable)
     .map((column) => ({ column, holdsDays: columnField(column)?.kind === "date" }));
   const numbers = new Intl.NumberFormat(locale);
-  const days = new Intl.DateTimeFormat(locale, { dateStyle: "medium" });
+  const moments = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone });
+  // One that is stored as "2026-12-24" is that day everywhere.
+  const days = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" });
 
   const textOf = (value: ReturnType<typeof columnValue>, holdsDays: boolean): string => {
     if (typeof value === "number") return `${value}\n${numbers.format(value)}`;
-    if (value instanceof Date) return dayTexts(value, days);
+    if (value instanceof Date) return `${dayInZone(value, timeZone)}\n${moments.format(value)}`;
     // Nobody looks for "true": the cell shows a tick or a word of its own.
     if (typeof value !== "string") return "";
     const [, year, month, day] = (holdsDays && /^(\d{4})-(\d\d)-(\d\d)/.exec(value)) || [];
     if (!year) return value;
-    return `${value}\n${days.format(new Date(Number(year), Number(month) - 1, Number(day)))}`;
+    return `${value}\n${days.format(Date.UTC(Number(year), Number(month) - 1, Number(day)))}`;
   };
   return rows.filter((row) => {
     // Line by line, so that no word is found across two cells.
@@ -420,9 +484,9 @@ export function pageRows<Row>(
 // ---- Counting.
 
 /** What a choice is called in a condition: "true" for `true`, and the day of a date. */
-function choiceOf(value: unknown): string {
+function choiceOf(value: unknown, timeZone: string | undefined): string {
   if (value instanceof Date) {
-    return Number.isNaN(value.getTime()) ? "" : value.toLocaleDateString("sv");
+    return Number.isNaN(value.getTime()) ? "" : dayInZone(value, timeZone);
   }
   if (value === null || value === undefined || typeof value === "object") return "";
   return Number.isNaN(value) ? "" : String(value).trim();
@@ -448,12 +512,14 @@ export function facetCounts<Row>(
   const field = columnField(column);
   const choicesOf = (row: Row): Set<string> => {
     const value = field?.value ? field.value(row) : columnValue(column, row);
-    const all = (Array.isArray(value) ? value : [value]).map(choiceOf).filter(Boolean);
+    const all = (Array.isArray(value) ? value : [value])
+      .map((one) => choiceOf(one, options.timeZone))
+      .filter(Boolean);
     return new Set(all.length > 0 ? all : [""]);
   };
   const others = (state.filters ?? []).filter((condition) => condition.field !== columnId);
   const matching = new Set(
-    searchRows(filterRows(rows, columns, others), columns, state.search ?? "", options),
+    searchRows(filterRows(rows, columns, others, options), columns, state.search ?? "", options),
   );
 
   for (const { value } of field?.options ?? []) counts.set(value, 0);

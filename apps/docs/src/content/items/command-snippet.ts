@@ -142,4 +142,12 @@ export default {
   ],
   accessibility:
     "The button is named after what it copies, Copy command: npm install glowyx-ui, and says Copied or Not copied. The prompt sign is hidden from screen readers. A command that is too long for its box can be reached by Tab and scrolled with the arrow keys, under the name in label.",
+  variables: [
+    {
+      name: "--glowyx-command-snippet-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner.",
+    },
+  ],
 } as const satisfies Item;

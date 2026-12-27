@@ -1,0 +1,12 @@
+{
+  "id": "arrow-from-line-left",
+  "title": "Arrow from line left",
+  "category": "arrows",
+  "tags": ["start", "leave", "push", "move away"],
+  "mirror": true,
+  "shapes": [
+    { "role": "line", "line": [2.25, 5.25, 2.25, 18.75], "flip": "x" },
+    { "role": "line", "line": [6.75, 12, 21.75, 12], "flip": "x" },
+    { "role": "line", "points": [[16.5, 6.75], [21.75, 12], [16.5, 17.25]], "flip": "x" }
+  ]
+}

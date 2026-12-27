@@ -1,0 +1,14 @@
+{
+  "id": "calendar-pin",
+  "title": "Calendar with map pin",
+  "category": "time",
+  "tags": [
+    "event location",
+    "event place",
+    "nearby event",
+    "track event",
+    "date location",
+    "date place"
+  ],
+  "shapes": [{ "part": "calendar" }, { "part": "badge-pin" }]
+}

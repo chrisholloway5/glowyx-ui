@@ -1,0 +1,14 @@
+{
+  "id": "boarding-pass-user",
+  "title": "Boarding pass with person",
+  "category": "aviation",
+  "tags": [
+    "my boarding pass",
+    "assigned boarding pass",
+    "boarding pass owner",
+    "personal boarding pass",
+    "my flight ticket",
+    "assigned flight ticket"
+  ],
+  "shapes": [{ "part": "boarding-pass" }, { "part": "badge-user" }]
+}

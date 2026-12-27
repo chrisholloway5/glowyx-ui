@@ -453,6 +453,20 @@ function usePeek(
     };
   }, [enabled, aside, leave]);
   const now = enabled && peeking;
+  // To React a dialog that was opened from the sidebar is a part of it. When it closes under the pointer, there
+  // is nothing left that the pointer could leave, so whatever it comes to next is asked whether it belongs here.
+  const inside = useRef<Event | undefined>(undefined);
+  useEffect(() => {
+    if (!now) return;
+    let isOut = false;
+    const look = (event: Event) => {
+      const out = event !== inside.current;
+      if (out && !isOut) leave();
+      isOut = out;
+    };
+    document.addEventListener("pointerover", look);
+    return () => document.removeEventListener("pointerover", look);
+  }, [now, leave]);
   // What a pointer brings up has to go without moving it.
   useHotkey("escape", () => setPeeking(false), { enabled: now });
   return {
@@ -463,6 +477,9 @@ function usePeek(
       },
       onPointerLeave: () => {
         if (enabled) later(false);
+      },
+      onPointerOver: (event: PointerEvent) => {
+        inside.current = event.nativeEvent;
       },
     },
   };

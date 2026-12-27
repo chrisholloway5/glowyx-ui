@@ -1,0 +1,14 @@
+{
+  "id": "kanban-zap",
+  "title": "Kanban board with bolt",
+  "category": "work",
+  "tags": [
+    "fast board",
+    "instant board",
+    "board power",
+    "board automation",
+    "fast sprint",
+    "instant sprint"
+  ],
+  "shapes": [{ "part": "kanban" }, { "part": "badge-bolt" }]
+}

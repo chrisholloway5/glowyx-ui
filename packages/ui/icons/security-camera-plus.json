@@ -1,0 +1,14 @@
+{
+  "id": "security-camera-plus",
+  "title": "Security camera with plus",
+  "category": "security",
+  "tags": [
+    "add surveillance camera",
+    "new surveillance camera",
+    "create surveillance camera",
+    "extra surveillance camera",
+    "add cctv",
+    "new cctv"
+  ],
+  "shapes": [{ "part": "security-camera" }, { "part": "badge-plus" }]
+}

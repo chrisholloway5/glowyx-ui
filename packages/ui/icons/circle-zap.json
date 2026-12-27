@@ -1,0 +1,17 @@
+{
+  "id": "circle-zap",
+  "title": "Circle with bolt",
+  "category": "shapes",
+  "tags": [
+    "fast round",
+    "instant round",
+    "round power",
+    "round automation",
+    "fast circle",
+    "instant circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-bolt", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

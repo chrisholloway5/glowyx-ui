@@ -1,0 +1,10 @@
+{
+  "id": "letters-ar",
+  "title": "Augmented reality",
+  "category": "video",
+  "tags": ["ar", "overlay", "camera", "immersive"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 5.25, 19.5, 13.5, 3] },
+    { "role": "cut", "letters": ["AR", 12, 8.25, 7.5] }
+  ]
+}

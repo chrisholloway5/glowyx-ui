@@ -1,0 +1,14 @@
+{
+  "id": "star-share",
+  "title": "Star with arrow out",
+  "category": "favorites",
+  "tags": [
+    "share favorite",
+    "open favorite",
+    "export favorite",
+    "external favorite",
+    "share rating",
+    "open rating"
+  ],
+  "shapes": [{ "part": "star" }, { "part": "badge-arrow-out" }]
+}

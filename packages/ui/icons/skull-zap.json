@@ -1,0 +1,14 @@
+{
+  "id": "skull-zap",
+  "title": "Skull with bolt",
+  "category": "games",
+  "tags": [
+    "fast danger",
+    "instant danger",
+    "danger power",
+    "danger automation",
+    "fast death",
+    "instant death"
+  ],
+  "shapes": [{ "part": "skull-beside" }, { "part": "badge-bolt" }]
+}

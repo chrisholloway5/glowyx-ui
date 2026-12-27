@@ -284,6 +284,7 @@ export function PolarGrid({
                     left: `calc(${round(50 + x * 50)}% + 0.125rem)`,
                     top: `${round(50 + y * 50)}%`,
                   }}
+                  suppressHydrationWarning
                 >
                   {text}
                 </bdi>

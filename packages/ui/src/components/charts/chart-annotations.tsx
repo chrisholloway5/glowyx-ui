@@ -5,6 +5,7 @@ import { type CSSProperties, type ReactNode, useEffect, useId, useState } from "
 import { type ChartFrameView, useChartFrame } from "../../hooks/chart-context.js";
 import { centredInside } from "../../lib/chart-axis-math.js";
 import { spreadLabels } from "../../lib/chart-layout.js";
+import { watchSizes } from "../../lib/chart-sizes.js";
 import { linearTrend, percentile } from "../../lib/chart-stats.js";
 import { fillTemplate } from "../../lib/chart-summary.js";
 import { round } from "../../lib/chart-utils.js";
@@ -315,7 +316,7 @@ const nominal = { sm: 112, md: 200, lg: 320 } as const;
 const LINE = 20;
 
 const pill =
-  "pointer-events-none absolute max-w-[45cqi] truncate rounded-sm border border-border bg-card px-1 text-foreground leading-4 [print-color-adjust:exact]";
+  "pointer-events-none absolute max-w-(--glowyx-chart-annotations-width,45cqi) truncate rounded-(--glowyx-chart-annotations-radius,--theme(--radius-sm)) border border-border bg-card px-1 text-foreground leading-4 [print-color-adjust:exact]";
 
 // All of it is hidden from screen readers, who have the list, where each name comes with its place.
 
@@ -395,6 +396,7 @@ function Labels({ placed }: { placed: readonly PlacedAnnotation[] }) {
           dir="auto"
           className={cn(pill, band ? "left-1" : "right-1")}
           style={{ top: `calc(${round(at)}% + ${round(shift)}px)` }}
+          suppressHydrationWarning
         >
           {item.label}
         </span>
@@ -458,12 +460,10 @@ function Events({ placed }: { placed: readonly PlacedAnnotation[] }) {
   const upright = orientation === "vertical";
   useEffect(() => {
     const plot = plotRef.current;
-    if (!plot || typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(() => {
-      setLength((upright ? plot.clientWidth : plot.clientHeight) || 600);
-    });
-    observer.observe(plot);
-    return () => observer.disconnect();
+    if (!plot) return;
+    return watchSizes([plot], () =>
+      setLength((upright ? plot.clientWidth : plot.clientHeight) || 600),
+    );
   }, [plotRef, upright]);
 
   const events = placed
@@ -638,7 +638,9 @@ export function AnnotationList({
   return (
     <ul data-slot={`${slot}-annotations`} className="sr-only">
       {placed.map(({ key, words }) => (
-        <li key={key}>{words}</li>
+        <li key={key} suppressHydrationWarning>
+          {words}
+        </li>
       ))}
     </ul>
   );

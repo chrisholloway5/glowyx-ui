@@ -1,0 +1,18 @@
+{
+  "id": "helicopter-lock",
+  "title": "Helicopter with lock",
+  "category": "aviation",
+  "tags": [
+    "private helicopter",
+    "locked helicopter",
+    "protected helicopter",
+    "secure helicopter",
+    "private chopper",
+    "locked chopper"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "helicopter-beside" }, { "part": "badge-lock" }],
+  "allow": {
+    "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+  }
+}

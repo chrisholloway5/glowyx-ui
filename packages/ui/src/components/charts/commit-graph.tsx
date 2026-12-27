@@ -446,7 +446,11 @@ export const CommitGraph = forwardRef<HTMLElement, CommitGraphProps>(function Co
               </span>
             )}
             {words ? (
-              <span data-slot={`${slot}-words`} className="sr-only">{`, ${words}`}</span>
+              <span
+                data-slot={`${slot}-words`}
+                className="sr-only"
+                suppressHydrationWarning
+              >{`, ${words}`}</span>
             ) : null}
             {hasRefs && refs.length > 0 ? (
               <Refs refs={refs} whole={isPicked} row={look.row} text={text} />

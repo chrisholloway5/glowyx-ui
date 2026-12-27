@@ -61,18 +61,18 @@ const variantClasses = {
 };
 
 const sizeClasses = {
-  sm: "size-8 text-xs [&_svg:not([class*='size-'])]:size-4",
-  md: "size-10 text-sm [&_svg:not([class*='size-'])]:size-5",
-  lg: "size-12 text-base [&_svg:not([class*='size-'])]:size-6",
-  xl: "size-16 text-xl [&_svg:not([class*='size-'])]:size-8",
+  sm: "size-(--glowyx-icon-tile-size,--spacing(8)) text-xs [&_svg:not([class*='size-'])]:size-[calc(var(--glowyx-icon-tile-size,--spacing(8))/2)]",
+  md: "size-(--glowyx-icon-tile-size,--spacing(10)) text-sm [&_svg:not([class*='size-'])]:size-[calc(var(--glowyx-icon-tile-size,--spacing(10))/2)]",
+  lg: "size-(--glowyx-icon-tile-size,--spacing(12)) text-base [&_svg:not([class*='size-'])]:size-[calc(var(--glowyx-icon-tile-size,--spacing(12))/2)]",
+  xl: "size-(--glowyx-icon-tile-size,--spacing(16)) text-xl [&_svg:not([class*='size-'])]:size-[calc(var(--glowyx-icon-tile-size,--spacing(16))/2)]",
 };
 
 /** A full --radius would make a circle of the smallest. */
 const cornerClasses = {
-  sm: "rounded-[calc(var(--radius)*0.5)]",
-  md: "rounded-[calc(var(--radius)*0.625)]",
-  lg: "rounded-[calc(var(--radius)*0.75)]",
-  xl: "rounded-lg",
+  sm: "rounded-(--glowyx-icon-tile-radius,calc(var(--radius)*0.5))",
+  md: "rounded-(--glowyx-icon-tile-radius,calc(var(--radius)*0.625))",
+  lg: "rounded-(--glowyx-icon-tile-radius,calc(var(--radius)*0.75))",
+  xl: "rounded-(--glowyx-icon-tile-radius,--theme(--radius-lg))",
 };
 
 /** An icon, two letters or an emoji on a tinted shape that keeps its size beside any text. */

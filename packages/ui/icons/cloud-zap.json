@@ -1,0 +1,14 @@
+{
+  "id": "cloud-zap",
+  "title": "Cloud with bolt",
+  "category": "cloud",
+  "tags": [
+    "fast hosting",
+    "instant hosting",
+    "hosting power",
+    "hosting automation",
+    "fast online storage",
+    "instant online storage"
+  ],
+  "shapes": [{ "part": "cloud" }, { "part": "badge-bolt" }]
+}

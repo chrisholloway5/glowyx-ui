@@ -3,10 +3,13 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
+import { functionsOf, isHelper } from "../../../apps/docs/src/content/helpers.ts";
 import type { Item } from "../../../apps/docs/src/content/item.ts";
 import { hasPage, isDrawn, itemHref } from "../../../apps/docs/src/content/kinds.ts";
 import { allPages } from "../../../apps/docs/src/content/pages.ts";
 import { INDEX_NOW_KEY, SITE_URL } from "../../../apps/docs/src/content/site.ts";
+import { counts } from "../../../apps/docs/src/lists/counts.ts";
+import { iconGroups } from "../../../apps/docs/src/lists/groups.ts";
 import { loadItems } from "../../items/load.ts";
 import { lastChanges } from "../last-changes.ts";
 import { robotsTxt, textFiles } from "./texts.ts";
@@ -53,6 +56,33 @@ describe("the texts of the site", () => {
     const path = "docs/categories/typography/index.md";
     expect(text("llms.txt")).toContain(`/${path}) (${drawn.length})`);
     expect(text(path).match(/^- \[/gm)).toHaveLength(drawn.length);
+  });
+
+  it("name every helper function with the file that has it, and count them all", () => {
+    const helpers = items.filter(isHelper);
+    const twin = text("docs/helpers/index.md");
+    const lost = helpers.flatMap((item) => {
+      const line = twin.split("\n").find((each) => each.includes(`(\`${item.id}\`): `)) ?? "";
+      return functionsOf(item).filter((name) => !line.includes(`\`${name}\``));
+    });
+    expect(lost).toEqual([]);
+    const all = helpers.flatMap(functionsOf).length;
+    expect(text("llms.txt")).toContain(`/docs/helpers/index.md) (${all})`);
+  });
+
+  it("name each icon once, in the twin of its category, which that of all icons leads to", () => {
+    const all = text("docs/icons/index.md");
+    const twins = [...all.matchAll(/\((https:[^)]+)\): (\d+) icons/g)];
+    expect(twins).toHaveLength(Object.keys(iconGroups).length);
+    const named = twins.flatMap(([, url = "", count]) => {
+      const names = text(url.slice(SITE_URL.length + 1)).match(/^- \w+Icon: /gm) ?? [];
+      expect(names, url).toHaveLength(Number(count));
+      return names;
+    });
+    expect(new Set(named).size).toBe(counts.drawings);
+    // A file that a chat reads whole.
+    expect(all.length).toBeLessThan(15_000);
+    expect(text("llms.txt")).not.toContain("/docs/icons/time/");
   });
 
   it("are those of the asked pieces alone in development", async () => {

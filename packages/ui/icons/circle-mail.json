@@ -1,0 +1,17 @@
+{
+  "id": "circle-mail",
+  "title": "Circle with envelope",
+  "category": "shapes",
+  "tags": [
+    "round by mail",
+    "email round",
+    "round newsletter",
+    "send round by post",
+    "circle by mail",
+    "email circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-mail", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

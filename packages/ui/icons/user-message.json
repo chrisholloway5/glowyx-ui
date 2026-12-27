@@ -1,0 +1,14 @@
+{
+  "id": "user-message",
+  "title": "User with speech bubble",
+  "category": "people",
+  "tags": [
+    "person comment",
+    "person chat",
+    "person feedback",
+    "discuss person",
+    "account comment",
+    "account chat"
+  ],
+  "shapes": [{ "part": "user" }, { "part": "badge-message" }]
+}

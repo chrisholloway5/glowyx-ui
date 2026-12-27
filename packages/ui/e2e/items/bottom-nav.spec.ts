@@ -28,6 +28,47 @@ test("five places fit a narrow phone, each big enough for a finger", {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
+// The same width in letters: a phone's, and twice of both.
+for (const [width, text] of [
+  [320, 100],
+  [640, 200],
+] as const) {
+  test(`a long name goes on in a second line at ${width}px and ${text}% text`, {
+    tag: "@engines",
+  }, async ({ page }) => {
+    await open(page);
+    await page.setViewportSize({ width, height: 640 });
+    await page.addStyleTag({ content: `html{font-size:${text}%}` });
+    const scale = text / 100;
+    const icons = async () =>
+      Promise.all(
+        (await page.locator("[data-slot=bottom-nav-icon]").all()).map(
+          async (icon) => (await icon.boundingBox())?.y ?? Number.NaN,
+        ),
+      );
+    const barHeight = async () => (await nav(page).boundingBox())?.height ?? Number.NaN;
+    await expect.poll(barHeight).toBeCloseTo(57 * scale - (scale - 1), 0);
+    await page.getByRole("button", { name: "Long names" }).click();
+    const label = page.locator("[data-slot=bottom-nav-label]", { hasText: "Notifications" });
+    const cut = await label.evaluate(
+      (el) => el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight,
+    );
+    expect(cut).toBe(false);
+    expect((await label.boundingBox())?.height).toBeCloseTo(32 * scale, 0);
+    const tops = await icons();
+    expect(Math.max(...tops) - Math.min(...tops)).toBeLessThanOrEqual(1.5 * scale);
+    // The page hears of the higher bar.
+    await expect
+      .poll(async () => {
+        const inset = await page.evaluate(() =>
+          document.documentElement.style.getPropertyValue("--glowyx-inset-bottom"),
+        );
+        return Math.abs(Number.parseFloat(inset) - (await barHeight()));
+      })
+      .toBeLessThan(0.1);
+  });
+}
+
 test("the last line and Back to Top are clear of it", { tag: "@engines" }, async ({ page }) => {
   await open(page);
   await toEnd(page);

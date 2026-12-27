@@ -1,0 +1,14 @@
+{
+  "id": "faucet-alert",
+  "title": "Faucet with alert",
+  "category": "bathroom",
+  "tags": [
+    "tap warning",
+    "tap problem",
+    "tap error",
+    "check tap",
+    "water tap warning",
+    "water tap problem"
+  ],
+  "shapes": [{ "part": "faucet-beside" }, { "part": "badge-alert" }]
+}

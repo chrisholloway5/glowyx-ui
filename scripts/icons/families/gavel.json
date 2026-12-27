@@ -1,0 +1,27 @@
+{
+  "id": "gavel",
+  "title": "Gavel",
+  "category": "law",
+  "names": ["auction", "verdict"],
+  "shapes": [{ "part": "gavel" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "dollar",
+    "star",
+    "user",
+    "heart",
+    "question",
+    "search",
+    "info",
+    "clock",
+    "bell",
+    "lock",
+    "percent",
+    "cog",
+    "pin"
+  ],
+  "corner": "top"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "scissors-percent",
+  "title": "Scissors with percent sign",
+  "category": "design",
+  "tags": ["cut discount", "cut rate", "cut offer", "cut sale", "haircut discount", "haircut rate"],
+  "shapes": [{ "part": "scissors-beside" }, { "part": "badge-percent" }]
+}

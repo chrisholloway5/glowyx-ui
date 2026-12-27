@@ -1,0 +1,14 @@
+{
+  "id": "scales-question",
+  "title": "Scales with question mark",
+  "category": "law",
+  "tags": [
+    "law help",
+    "unknown law",
+    "law missing",
+    "which law",
+    "justice help",
+    "unknown justice"
+  ],
+  "shapes": [{ "part": "scales-beside" }, { "part": "badge-question" }]
+}

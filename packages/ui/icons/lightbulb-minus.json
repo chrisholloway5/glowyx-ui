@@ -1,0 +1,14 @@
+{
+  "id": "lightbulb-minus",
+  "title": "Light bulb with minus",
+  "category": "business",
+  "tags": [
+    "remove idea",
+    "take away idea",
+    "fewer idea",
+    "less idea",
+    "remove suggestion",
+    "take away suggestion"
+  ],
+  "shapes": [{ "part": "lightbulb" }, { "part": "badge-minus" }]
+}

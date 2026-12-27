@@ -1,0 +1,14 @@
+{
+  "id": "glass-water-snow",
+  "title": "Glass of water with snowflake",
+  "category": "drinks",
+  "tags": [
+    "cold water",
+    "frozen water",
+    "winter water",
+    "water cooling",
+    "cold glass",
+    "frozen glass"
+  ],
+  "shapes": [{ "part": "glass-water" }, { "part": "badge-snow" }]
+}

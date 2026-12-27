@@ -1,0 +1,8 @@
+{
+  "id": "download",
+  "title": "Download",
+  "category": "interface",
+  "names": ["download", "save file"],
+  "shapes": [{ "part": "download" }],
+  "badges": ["plus", "check", "x", "alert", "minus", "search", "pause", "clock", "play"]
+}

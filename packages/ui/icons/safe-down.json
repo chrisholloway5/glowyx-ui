@@ -1,0 +1,14 @@
+{
+  "id": "safe-down",
+  "title": "Safe with arrow down",
+  "category": "security",
+  "tags": [
+    "download strongbox",
+    "strongbox down",
+    "save strongbox",
+    "lower strongbox",
+    "download vault",
+    "vault down"
+  ],
+  "shapes": [{ "part": "safe" }, { "part": "badge-arrow-down" }]
+}

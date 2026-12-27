@@ -148,7 +148,8 @@ export const Menubar = forwardRef<HTMLDivElement, MenubarProps>(function Menubar
             // Until it is known what fits, or the page would scroll sideways. Then the focus ring needs
             // the room.
             folds && !hydrated && "overflow-hidden",
-            variant === "framed" && "rounded-md border border-border bg-background",
+            variant === "framed" &&
+              "rounded-(--glowyx-menubar-radius,--theme(--radius-md)) border border-border bg-background",
           ),
           className,
         )}
@@ -236,7 +237,10 @@ const triggerClasses = [
 ];
 
 const triggerSizes = { sm: "text-[0.8125rem]", md: "text-sm" };
-const across = { sm: "h-9 px-2", md: "h-10 px-2.5" };
+const across = {
+  sm: "h-(--glowyx-menubar-height,--spacing(9)) px-2",
+  md: "h-(--glowyx-menubar-height,--spacing(10)) px-2.5",
+};
 const upright = { sm: "h-7 px-3", md: "h-8 px-3.5" };
 
 /** The word in the bar that opens a menu. */

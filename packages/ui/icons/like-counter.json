@@ -1,0 +1,28 @@
+{
+  "id": "like-counter",
+  "title": "Like counter",
+  "category": "communication",
+  "tags": ["heart count", "reactions", "popular", "number"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [2.25, 3.75],
+        [21.75, 3.75],
+        [21.75, 17.25],
+        [15, 17.25, 0.5],
+        [12, 20.25, 0.75],
+        [9, 17.25, 0.5],
+        [2.25, 17.25]
+      ],
+      "r": 3,
+      "close": true
+    },
+    {
+      "role": "dot",
+      "path": "M18.75 16.5a2 2 0 0 1 3.75 1c0 1.75-1.5 3-3.25 4.5a.75.75 0 0 1-1 0c-1.75-1.5-3.25-2.75-3.25-4.5a2 2 0 0 1 3.75-1z",
+      "move": [-10.5, -8.25]
+    },
+    { "role": "cut", "letters": ["1", 15.75, 7.5] }
+  ]
+}

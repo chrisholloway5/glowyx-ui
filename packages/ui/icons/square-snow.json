@@ -1,0 +1,10 @@
+{
+  "id": "square-snow",
+  "title": "Square with snowflake",
+  "category": "shapes",
+  "tags": ["cold box", "frozen box", "winter box", "box cooling", "cold square", "frozen square"],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-snow", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

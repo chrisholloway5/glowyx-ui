@@ -1,7 +1,8 @@
 "use client";
 
-import { type RefCallback, useCallback, useRef, useSyncExternalStore } from "react";
+import { type RefCallback, useCallback, useRef } from "react";
 import { isEditable } from "../lib/hotkey.js";
+import { useStore } from "../lib/use-store.js";
 
 export interface UseKeyboardInsetOptions {
   /** `false` stops looking, and takes the variable off the element. Default `true`. */
@@ -115,7 +116,7 @@ const none = () => 0;
 export function useKeyboardInset(options: UseKeyboardInsetOptions = {}): KeyboardInset {
   const { enabled = true } = options;
   // From a store, so that React draws it in the same frame as the variable.
-  const open = useSyncExternalStore(enabled ? follow : followNothing, enabled ? readOpen : no, no);
+  const open = useStore(enabled ? follow : followNothing, enabled ? readOpen : no, no);
 
   const release = useRef<(() => void) | null>(null);
   const ref = useCallback(

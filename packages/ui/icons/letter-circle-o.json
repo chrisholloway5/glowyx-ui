@@ -1,0 +1,10 @@
+{
+  "id": "letter-circle-o",
+  "title": "Letter O in a circle",
+  "category": "letters",
+  "tags": ["o", "capital o", "option o", "answer o"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "letters": ["O", 12, 8.25, 7.5] }
+  ]
+}

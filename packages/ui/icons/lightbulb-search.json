@@ -1,0 +1,14 @@
+{
+  "id": "lightbulb-search",
+  "title": "Light bulb search",
+  "category": "business",
+  "tags": [
+    "find idea",
+    "look for idea",
+    "browse idea",
+    "idea lookup",
+    "find suggestion",
+    "look for suggestion"
+  ],
+  "shapes": [{ "part": "lightbulb" }, { "part": "badge-search" }]
+}

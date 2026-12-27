@@ -101,13 +101,20 @@ export default {
       default: "var(--glowyx-control-md, 2.5rem)",
       description:
         "The height and least width of a page's number; 2.25rem on a phone while it isn't set.",
+      part: "pagination-link",
     },
-    { name: "--glowyx-pagination-gap", default: "0.25rem", description: "Between the numbers." },
+    {
+      name: "--glowyx-pagination-gap",
+      default: "0.25rem",
+      description: "Between the numbers.",
+      part: "pagination-list",
+    },
     {
       name: "--glowyx-pagination-radius",
       type: "radius",
       default: "var(--glowyx-button-radius, var(--glowyx-radius-control, calc(var(--radius) * 4)))",
       description: "The corner.",
+      part: ["pagination-previous", "pagination-link", "pagination-next"],
     },
   ],
 } as const satisfies Item;

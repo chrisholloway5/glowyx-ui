@@ -1,0 +1,22 @@
+{
+  "id": "backspace",
+  "title": "Backspace",
+  "category": "text",
+  "tags": ["delete", "erase", "delete back", "correct", "keyboard", "clear"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [21.75, 5.25, 3],
+        [21.75, 18.75, 3],
+        [8.25, 18.75, 2.25],
+        [2.25, 12, 0.75],
+        [8.25, 5.25, 2.25]
+      ],
+      "close": true
+    },
+    { "role": "cut", "line": [12, 9, 18, 15] },
+    { "role": "cut", "line": [18, 9, 12, 15] }
+  ]
+}

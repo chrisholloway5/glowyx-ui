@@ -1,0 +1,17 @@
+{
+  "id": "phone-key",
+  "title": "Phone with key",
+  "category": "calls",
+  "tags": [
+    "call access",
+    "call permission",
+    "unlock call",
+    "call credentials",
+    "telephone access",
+    "telephone permission"
+  ],
+  "shapes": [
+    { "part": "phone" },
+    { "part": "badge-key", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

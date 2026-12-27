@@ -1,0 +1,14 @@
+{
+  "id": "egg-ban",
+  "title": "Egg with stop sign",
+  "category": "food",
+  "tags": [
+    "blocked egg",
+    "no egg",
+    "forbidden egg",
+    "not allowed egg",
+    "blocked protein",
+    "no protein"
+  ],
+  "shapes": [{ "part": "egg" }, { "part": "badge-ban" }]
+}

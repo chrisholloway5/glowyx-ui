@@ -1,0 +1,8 @@
+{
+  "id": "contact-book",
+  "title": "Contact book",
+  "category": "people",
+  "names": ["contacts", "address book"],
+  "shapes": [{ "part": "contact-book" }],
+  "badges": ["plus", "check", "x", "alert", "pencil", "minus", "sync", "search", "phone", "clock"]
+}

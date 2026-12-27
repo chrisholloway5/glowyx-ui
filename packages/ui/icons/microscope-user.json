@@ -1,0 +1,14 @@
+{
+  "id": "microscope-user",
+  "title": "Microscope with person",
+  "category": "science",
+  "tags": [
+    "my microscope",
+    "assigned microscope",
+    "microscope owner",
+    "personal microscope",
+    "my research",
+    "assigned research"
+  ],
+  "shapes": [{ "part": "microscope-beside" }, { "part": "badge-user" }]
+}

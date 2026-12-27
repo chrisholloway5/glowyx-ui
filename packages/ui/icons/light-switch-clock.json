@@ -1,0 +1,14 @@
+{
+  "id": "light-switch-clock",
+  "title": "Light switch with clock",
+  "category": "energy",
+  "tags": [
+    "light switch history",
+    "recent light switch",
+    "scheduled light switch",
+    "light switch time",
+    "lighting history",
+    "recent lighting"
+  ],
+  "shapes": [{ "part": "light-switch-beside" }, { "part": "badge-clock" }]
+}

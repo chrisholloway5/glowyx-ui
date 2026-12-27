@@ -77,7 +77,8 @@ test("the time of useAutoAdvance fills the current one, waits for the focus and 
   await open(page);
   const row = page.getByTestId("timed");
   const fill = row.locator("[data-slot=page-dots-fill]");
-  const width = async () => (await boxOf(fill)).width;
+  // Not by boxOf: at the start it is 0 px wide, which Safari's engine has no box for.
+  const width = () => fill.evaluate((element) => element.getBoundingClientRect().width);
   await expect.poll(width).toBeGreaterThan(2);
   await row.getByRole("tab", { selected: true }).focus();
   await expect(fill).toHaveCSS("animation-play-state", "paused");

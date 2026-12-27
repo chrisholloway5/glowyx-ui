@@ -1,0 +1,14 @@
+{
+  "id": "house-ban",
+  "title": "House with stop sign",
+  "category": "home",
+  "tags": [
+    "blocked home",
+    "no home",
+    "forbidden home",
+    "not allowed home",
+    "blocked property",
+    "no property"
+  ],
+  "shapes": [{ "part": "home-beside" }, { "part": "badge-ban" }]
+}

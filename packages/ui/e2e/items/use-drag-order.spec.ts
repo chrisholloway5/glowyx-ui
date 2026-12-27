@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { type Finger, fingersOn } from "./fingers.js";
 import type {} from "./use-drag-order.fixture.js";
 
 const open = fixture("../items/use-drag-order.fixture");
@@ -164,6 +165,26 @@ test("scrolls the list near its edge", async ({ page }) => {
   await expect(page.getByTestId("l0")).toBeInViewport();
 });
 
+test("keeps an item that a key moves in view", everywhere, async ({ page }) => {
+  await open(page);
+  const list = page.getByTestId("left");
+  await handleOf(page, "l0").focus();
+  const isInside = () =>
+    page.getByTestId("l0").evaluate((item) => {
+      const [inner, outer] = [item, item.parentElement as Element].map((one) =>
+        one.getBoundingClientRect(),
+      ) as [DOMRect, DOMRect];
+      const isStill = item.getAnimations().length === 0;
+      return isStill && inner.top >= outer.top - 1 && inner.bottom <= outer.bottom + 1;
+    });
+  for (let press = 1; press <= 6; press += 1) {
+    await page.keyboard.press("Alt+ArrowDown");
+    // Once it has arrived, and not where it came from.
+    await expect.poll(isInside).toBe(true);
+  }
+  expect(await list.evaluate(({ scrollTop }) => scrollTop)).toBeGreaterThan(100);
+});
+
 test("goes with the page when that is scrolled during a drag", async ({ page }) => {
   await open(page);
   const { x, y } = await take(page, handleOf(page, "a0"));
@@ -231,12 +252,9 @@ test.describe("with a finger", () => {
   test.use({ hasTouch: true });
 
   const touch = async (page: Page) => {
-    const client = await page.context().newCDPSession(page);
-    return (type: "touchStart" | "touchMove" | "touchEnd", x = 0, y = 0) =>
-      client.send("Input.dispatchTouchEvent", {
-        type,
-        touchPoints: type === "touchEnd" ? [] : [{ x, y }],
-      });
+    const glass = await fingersOn(page);
+    return (type: "touchStart" | "touchMove" | "touchEnd", x = 0, y = 0, next?: Finger) =>
+      glass(type, type === "touchEnd" ? [] : [{ x, y }], next && [next]);
   };
 
   test("scrolls over tiles, and drags one after a rest", async ({ page }) => {
@@ -245,8 +263,9 @@ test.describe("with a finger", () => {
     await page.getByTestId("tiles").scrollIntoViewIfNeeded();
     let { x, y } = await middleOf(page.getByTestId("t4"));
     const before = await page.evaluate(() => window.scrollY);
-    await finger("touchStart", x + 30, y + 20);
-    for (let by = 10; by <= 100; by += 10) await finger("touchMove", x + 30, y + 20 - by);
+    // Over 10 px at once: a finger may wander that far and still rest.
+    await finger("touchStart", x + 30, y + 20, { x: x + 30, y: y });
+    for (let by = 30; by <= 100; by += 10) await finger("touchMove", x + 30, y + 20 - by);
     await finger("touchEnd");
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before + 40);
     expect(await moves(page)).toEqual([]);

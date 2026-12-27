@@ -1,0 +1,10 @@
+{
+  "id": "square-dollar",
+  "title": "Square with dollar sign",
+  "category": "shapes",
+  "tags": ["box price", "box cost", "paid box", "box payment", "square price", "square cost"],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-dollar", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

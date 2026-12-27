@@ -1,0 +1,7 @@
+{
+  "id": "beer-leaf",
+  "title": "Beer mug with leaf",
+  "category": "drinks",
+  "tags": ["green beer", "eco beer", "sustainable beer", "natural beer", "green pub", "eco pub"],
+  "shapes": [{ "part": "beer-beside" }, { "part": "badge-leaf" }]
+}

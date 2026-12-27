@@ -1,0 +1,14 @@
+{
+  "id": "cat-pin",
+  "title": "Cat with map pin",
+  "category": "animals",
+  "tags": [
+    "cat location",
+    "cat place",
+    "nearby cat",
+    "track cat",
+    "kitten location",
+    "kitten place"
+  ],
+  "shapes": [{ "part": "cat" }, { "part": "badge-pin" }]
+}

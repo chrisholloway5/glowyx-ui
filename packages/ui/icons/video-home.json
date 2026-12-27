@@ -1,0 +1,17 @@
+{
+  "id": "video-home",
+  "title": "Video with house",
+  "category": "video",
+  "tags": [
+    "home video camera",
+    "video camera at home",
+    "household video camera",
+    "house video camera",
+    "home film",
+    "film at home"
+  ],
+  "shapes": [
+    { "part": "video" },
+    { "part": "badge-home", "inside": true, "scale": 1.25, "move": [-9.75, -6.75] }
+  ]
+}

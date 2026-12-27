@@ -1,0 +1,15 @@
+{
+  "id": "shopping-list-clock",
+  "title": "Shopping list with clock",
+  "category": "commerce",
+  "tags": [
+    "shopping list history",
+    "recent shopping list",
+    "scheduled shopping list",
+    "shopping list time",
+    "groceries history",
+    "recent groceries"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "shopping-list" }, { "part": "badge-clock" }]
+}

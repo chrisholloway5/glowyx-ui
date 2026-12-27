@@ -1,0 +1,18 @@
+{
+  "id": "seat-alert",
+  "title": "Seat with alert",
+  "category": "travel",
+  "tags": [
+    "seat warning",
+    "seat problem",
+    "seat error",
+    "check seat",
+    "place to sit warning",
+    "place to sit problem"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "seat" },
+    { "part": "badge-alert", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

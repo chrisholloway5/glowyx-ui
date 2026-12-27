@@ -1,0 +1,10 @@
+{
+  "id": "letter-square-z",
+  "title": "Letter Z in a square",
+  "category": "letters",
+  "tags": ["z", "letter z", "key z", "grade z"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 16.5, 3.75] },
+    { "role": "cut", "letters": ["Z", 12, 8.25, 7.5] }
+  ]
+}

@@ -2,7 +2,7 @@
   "id": "mountain",
   "title": "Mountain",
   "category": "nature",
-  "tags": ["hills", "landscape", "summit", "outdoor", "altitude"],
+  "tags": ["hills", "landscape", "summit", "outdoor", "altitude", "hiking"],
   "shapes": [
     {
       "role": "body",

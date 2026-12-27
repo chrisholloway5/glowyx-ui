@@ -184,4 +184,20 @@ export default {
   accessibility:
     'An article named by its author, with a visually hidden heading such as "You said", so that people can jump from turn to turn. A state is always a word and never only a colour: it is read right after the heading and seen below the message. While it runs the article has `aria-busy`. The actions are always in the tab order, also while they can\'t be seen, and they show when the focus comes. The avatar is hidden from screen readers unless it has `render`.',
   motion: "The actions fade in over 150 ms, and at once with reduced motion. Nothing else moves.",
+  variables: [
+    {
+      name: "--glowyx-message-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner of a bubble.",
+      part: "message-content",
+    },
+    {
+      name: "--glowyx-message-width",
+      default: "80%",
+      description:
+        "How wide a bubble gets at most, or a message without one that stands at the end.",
+      part: "message-content",
+    },
+  ],
 } as const satisfies Item;

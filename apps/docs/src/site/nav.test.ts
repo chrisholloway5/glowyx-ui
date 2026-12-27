@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { functionsOf, isHelper } from "../content/helpers.ts";
 import { hasPage, isDrawn, itemHref } from "../content/kinds.ts";
 import { doors, guides, nav } from "../generated/nav";
 import { items } from "../lists/items.ts";
@@ -46,7 +47,9 @@ describe("where a page belongs", () => {
     expect(at("/docs/fonts/inter/")).toBe("/docs/themes/");
     expect(at("/docs/getting-started")).toBe("/docs/getting-started/");
     expect(at("/docs/registry/")).toBe("/docs/getting-started/");
-    expect(at("/blocks/")).toBe("/docs/blocks/");
+    expect(at("/changelog/0-2-0/")).toBe("/docs/getting-started/");
+    expect(at("/blocks/")).toBe("/docs/templates/");
+    expect(at("/docs/templates/software-site/")).toBe("/docs/templates/");
     expect(at("/docs-of-others/")).toBeUndefined();
   });
 });
@@ -69,5 +72,8 @@ describe("the list that the sidebar gets", () => {
     expect(paths.filter((path, i) => paths.indexOf(path) !== i)).toEqual([]);
     expect(nav.filter(({ pages }) => pages.length === 0)).toEqual([]);
     for (const [path, , count] of doors) expect(count, path).toBeGreaterThan(0);
+    // As many as their page says: functions, and not the files that they stand in.
+    const functions = items.filter(isHelper).flatMap(functionsOf).length;
+    expect(doors.find(([path]) => path === "helpers/")?.[2]).toBe(functions);
   });
 });

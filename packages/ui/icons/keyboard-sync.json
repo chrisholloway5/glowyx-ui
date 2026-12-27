@@ -1,0 +1,14 @@
+{
+  "id": "keyboard-sync",
+  "title": "Keyboard with round arrow",
+  "category": "devices",
+  "tags": [
+    "refresh keyboard",
+    "sync keyboard",
+    "update keyboard",
+    "renew keyboard",
+    "refresh typing",
+    "sync typing"
+  ],
+  "shapes": [{ "part": "keyboard" }, { "part": "badge-sync" }]
+}

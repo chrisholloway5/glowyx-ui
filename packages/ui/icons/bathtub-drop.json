@@ -1,0 +1,10 @@
+{
+  "id": "bathtub-drop",
+  "title": "Bathtub with drop",
+  "category": "bathroom",
+  "tags": ["bath water", "wet bath", "bath moisture", "bath liquid", "tub water", "wet tub"],
+  "shapes": [
+    { "part": "bathtub" },
+    { "part": "badge-drop", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

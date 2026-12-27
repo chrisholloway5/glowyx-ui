@@ -1,0 +1,13 @@
+{
+  "id": "biohazard",
+  "title": "Biohazard",
+  "category": "science",
+  "tags": ["infectious", "danger", "lab", "medical waste"],
+  "shapes": [
+    { "role": "line", "arc": [12, 6.75, 4.5, 320, 580], "repeat": [3, 12, 12] },
+    { "role": "line", "circle": [12, 12, 3] }
+  ],
+  "allow": {
+    "opening": "The small openings around its core may close: the three horns say what it is."
+  }
+}

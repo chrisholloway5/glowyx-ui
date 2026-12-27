@@ -140,4 +140,18 @@ export default {
     limit: 3_300,
     why: "It draws a box by mouse, touch and keyboard, and words what is in it.",
   },
+  variables: [
+    {
+      name: "--glowyx-chart-selection-box-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The box: its edge, its grips, its light, and a tenth of it for the ground.",
+      part: [
+        "chart-frame-selection-box",
+        "chart-frame-selection-grip",
+        "area-chart-selection-box",
+        "area-chart-selection-grip",
+      ],
+    },
+  ],
 } as const satisfies Item;

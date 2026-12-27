@@ -1,0 +1,17 @@
+{
+  "id": "oven-x",
+  "title": "Oven with cross",
+  "category": "appliances",
+  "tags": [
+    "delete oven",
+    "cancel oven",
+    "oven failed",
+    "close oven",
+    "delete stove",
+    "cancel stove"
+  ],
+  "shapes": [
+    { "part": "oven-blank" },
+    { "part": "badge-cross", "inside": true, "move": [-6.75, -3] }
+  ]
+}

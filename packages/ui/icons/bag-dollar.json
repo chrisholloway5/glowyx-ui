@@ -1,0 +1,14 @@
+{
+  "id": "bag-dollar",
+  "title": "Shopping bag with dollar sign",
+  "category": "commerce",
+  "tags": [
+    "purchase price",
+    "purchase cost",
+    "paid purchase",
+    "purchase payment",
+    "order price",
+    "order cost"
+  ],
+  "shapes": [{ "part": "bag" }, { "part": "badge-dollar" }]
+}

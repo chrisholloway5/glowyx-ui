@@ -239,7 +239,10 @@ const variants = {
   plain: "",
 };
 
-const sizes = { sm: "gap-2.5 p-3", md: "gap-3 p-4" };
+const sizes = {
+  sm: "gap-2.5 p-(--glowyx-error-summary-pad,--spacing(3))",
+  md: "gap-3 p-(--glowyx-error-summary-pad,--spacing(4))",
+};
 
 function joined({ label, message }: ErrorSummaryEntry): string | undefined {
   if (!label || !message) return message || label;
@@ -444,10 +447,12 @@ export const ErrorSummary = forwardRef<HTMLElement, ErrorSummaryProps>(function 
     const observer = new MutationObserver((records) => {
       const others = records.filter(({ target }) => !ref.current?.contains(target));
       let isAnswer = false;
-      for (const { attributeName, target } of others) {
-        if (attributeName !== "value") continue;
+      for (const { attributeName, oldValue, target } of others) {
+        const input = target as Element;
+        // React 18 writes the value of a text field again whenever it draws it.
+        if (attributeName !== "value" || input.getAttribute("value") === oldValue) continue;
         // A Select, a Slider or the buttons of a Number Field change their input without an event.
-        dropped.current.add((target as Element).closest(fieldSelector) ?? (target as Element));
+        dropped.current.add(input.closest(fieldSelector) ?? input);
         isAnswer = true;
       }
       if (since.current.sent ? others.length > 0 : isAnswer && latest.current.errors?.length) {
@@ -459,6 +464,7 @@ export const ErrorSummary = forwardRef<HTMLElement, ErrorSummaryProps>(function 
       subtree: true,
       childList: true,
       characterData: true,
+      attributeOldValue: true,
       attributeFilter: ["data-invalid", "value"],
     });
     form.addEventListener("submit", onSubmit);
@@ -558,7 +564,7 @@ export const ErrorSummary = forwardRef<HTMLElement, ErrorSummaryProps>(function 
     // Always in the page, because from here it finds its form.
     isShown
       ? cn(
-          "flex min-w-0 scroll-my-24 items-start rounded-lg text-foreground text-sm leading-6",
+          "flex min-w-0 scroll-my-24 items-start rounded-(--glowyx-error-summary-radius,--theme(--radius-lg)) text-foreground text-sm leading-6",
           "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
           sizes[size],
           variants[variant],

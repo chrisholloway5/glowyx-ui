@@ -28,3 +28,13 @@ export function Unknown() {
     </>
   );
 }
+
+export const Beside = () => (
+  <div style={{ display: "flex", gap: 16 }}>
+    <CircularProgress value={40} size="lg" locale="en-US">
+      <CircularProgressValue />
+      <CircularProgressLabel>Uploaded</CircularProgressLabel>
+    </CircularProgress>
+    <div style={{ width: 20, height: 600 }} />
+  </div>
+);

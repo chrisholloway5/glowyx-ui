@@ -177,10 +177,11 @@ export const guide: Guide = {
       id: "icons-that-move",
       title: "Icons that move",
       content: (
-        <P>
+        // Not a P, which can't hold a list that opens.
+        <div className="max-w-[36rem] text-pretty leading-7">
           Some icons show a change, such as a menu that becomes a cross. They are components with
           props of their own: <Names ids={moving} />.
-        </P>
+        </div>
       ),
     },
   ],

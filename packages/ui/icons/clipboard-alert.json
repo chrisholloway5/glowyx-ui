@@ -1,0 +1,18 @@
+{
+  "id": "clipboard-alert",
+  "title": "Clipboard with alert",
+  "category": "files",
+  "tags": [
+    "form warning",
+    "form problem",
+    "form error",
+    "check form",
+    "checklist warning",
+    "checklist problem"
+  ],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 18, 3.75] },
+    { "role": "body", "rect": [8.25, 2.25, 7.5, 3, 1.5], "clear": 1.5 },
+    { "part": "badge-alert", "inside": true, "scale": 1.25, "move": [-6.75, -5.25] }
+  ]
+}

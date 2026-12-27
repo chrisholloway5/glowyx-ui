@@ -1,0 +1,14 @@
+{
+  "id": "warehouse-alert",
+  "title": "Warehouse with alert",
+  "category": "logistics",
+  "tags": [
+    "warehouse warning",
+    "warehouse problem",
+    "warehouse error",
+    "check warehouse",
+    "stock warning",
+    "stock problem"
+  ],
+  "shapes": [{ "part": "warehouse" }, { "part": "badge-alert" }]
+}

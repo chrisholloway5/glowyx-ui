@@ -1,0 +1,10 @@
+{
+  "id": "trash-down",
+  "title": "Trash with arrow down",
+  "category": "interface",
+  "tags": ["download trash", "trash down", "save trash", "lower trash", "download bin", "bin down"],
+  "shapes": [
+    { "part": "bin" },
+    { "part": "badge-arrow-down", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

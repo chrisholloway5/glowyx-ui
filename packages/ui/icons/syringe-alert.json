@@ -1,0 +1,14 @@
+{
+  "id": "syringe-alert",
+  "title": "Syringe with alert",
+  "category": "medicine",
+  "tags": [
+    "vaccine warning",
+    "vaccine problem",
+    "vaccine error",
+    "check vaccine",
+    "injection warning",
+    "injection problem"
+  ],
+  "shapes": [{ "part": "syringe-beside" }, { "part": "badge-alert" }]
+}

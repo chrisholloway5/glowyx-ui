@@ -57,6 +57,7 @@ The last command works out the next version from the notes in `.changeset/`. Wit
 - the version's section in `ROADMAP.md` moved from **What comes next** to **What is out**, with its numbers as plain text, so that they stay as they are when the library grows. `wiki/Roadmap.md` is a copy of that file, which `npm run sync` writes. The parts **Step by step** and **Before it can go out** go, because they have done their work.
 - after a version with new pieces, its page in `docs/roadmap/` with what came, and `scripts/roadmap/plan.json` without it. What was planned for this version and isn't there moves on to the next one.
 - its pieces in `scripts/release/released.json`, from which the next version counts what is new. Nobody edits that list by hand.
+- its day in `scripts/release/days.json`, for [the changelog on the site](https://glowyx-ui.com/changelog/) and its feed. If people get the version on another day, write that one.
 
 If the version isn't the one you expect, look at the notes: one `minor` makes 0.1.0 into 0.2.0, and `patch` alone makes it 0.1.1. Before 1.0 no note may say `major`, because that makes 1.0.0. To start again, run `git restore .`, correct the note and repeat the command.
 
@@ -77,6 +78,8 @@ gh pr create --base main --title "Release 0.2.0" --body "Sets the version and pu
 ```
 
 Merge it when CI is green. It sets the version, so CI checks every piece, which takes about half an hour. If something else with a changeset is merged before it, close it and start this step again from the new `main`, with another branch name such as `release-0.2.0-2`.
+
+**Try every browser before you merge it.** CI runs most browser tests in Chromium alone. The [Every browser workflow](../.github/workflows/every-engine.yml) runs those in Firefox and WebKit too, and all of Chromium's once more on React 18: `gh workflow run every-engine.yml --ref release-0.2.0`. It also starts by itself once a week.
 
 **One pull request is enough** if the whole version is still in an open one: run the commands on its branch, and make "Release 0.2.0" its last commit. If something with a changeset has to follow after all, undo that commit with `git revert`, add the rest, and run the commands again.
 
@@ -124,6 +127,7 @@ npm view glowyx-ui version   # 0.2.0
 - In an empty folder, run `npm init -y && npm install glowyx-ui react react-dom`. It should end without errors.
 - [The roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap) in the wiki has this version. If it doesn't, open **Actions → Wiki → Run workflow** and run it on `main`: after a merge of more than 3,000 files GitHub may not start it by itself.
 - The page of each component that is new in this version still says it isn't on npm yet. That goes by itself within a day. To have it gone now, open **Actions → Docs site → Run workflow** and run it on `main`.
+- The release has no Figma kit yet. [The Figma kit](figma-kit.md) says how to make it, how to add it to the release, and how to publish it in Figma.
 - **Packages**, on the right of [the repository's page](https://github.com/chrisholloway5/glowyx-ui), shows a copy named `@chrisholloway5/glowyx-ui`, because GitHub lists only what it stores itself. [GitHub Packages](../.github/workflows/github-packages.yml) copies each new version from npm within a day. To have it there now, open **Actions → GitHub Packages → Run workflow** and run it on `main`.
 
 ## The roadmap between two releases

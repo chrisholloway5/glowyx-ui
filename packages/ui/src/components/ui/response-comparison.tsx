@@ -243,10 +243,12 @@ export const ResponseComparisonItem = forwardRef<HTMLElement, ResponseComparison
           isChosen && [
             "after:pointer-events-none after:absolute after:inset-0 after:z-1 after:border-2 after:border-primary forced-colors:after:border-[Highlight]",
             // Where the corners of the whole are round, so is the line in them.
-            !tabbed && (only || index === 0) && "after:rounded-ss-[calc(var(--radius)-1px)]",
+            !tabbed &&
+              (only || index === 0) &&
+              "after:rounded-ss-[calc(var(--glowyx-response-comparison-radius,var(--radius))-1px)]",
             !tabbed &&
               (only || index === answers.length - 1) &&
-              "after:rounded-se-[calc(var(--radius)-1px)]",
+              "after:rounded-se-[calc(var(--glowyx-response-comparison-radius,var(--radius))-1px)]",
           ],
           className,
         )}
@@ -652,7 +654,7 @@ export const ResponseComparison = forwardRef<HTMLElement, ResponseComparisonProp
       "response-comparison",
       cn(
         // Its own scrolling is only for a window so low that even the question doesn't fit.
-        "relative flex max-h-[min(40rem,85dvh)] w-full min-w-0 flex-col overflow-y-auto rounded-lg border border-border bg-background text-foreground",
+        "relative flex max-h-[min(40rem,85dvh)] w-full min-w-0 flex-col overflow-y-auto rounded-(--glowyx-response-comparison-radius,--theme(--radius-lg)) border border-border bg-background text-foreground",
         "print:max-h-none",
       ),
       {

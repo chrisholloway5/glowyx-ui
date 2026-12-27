@@ -1,0 +1,14 @@
+{
+  "id": "tram-zap",
+  "title": "Tram with bolt",
+  "category": "rail",
+  "tags": [
+    "fast tram",
+    "instant tram",
+    "tram power",
+    "tram automation",
+    "fast streetcar",
+    "instant streetcar"
+  ],
+  "shapes": [{ "part": "tram" }, { "part": "badge-bolt" }]
+}

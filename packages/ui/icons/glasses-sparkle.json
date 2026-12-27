@@ -1,0 +1,17 @@
+{
+  "id": "glasses-sparkle",
+  "title": "Glasses with spark",
+  "category": "medicine",
+  "tags": [
+    "spectacles with ai",
+    "generate spectacles",
+    "smart spectacles",
+    "magic spectacles",
+    "reading glasses with ai",
+    "generate reading glasses"
+  ],
+  "shapes": [
+    { "part": "glasses-beside" },
+    { "part": "badge-sparkle", "clear": 0, "move": [-6.75, -13.5] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "flask-flame",
+  "title": "Flask with flame",
+  "category": "science",
+  "tags": [
+    "hot experiment",
+    "experiment heat",
+    "popular experiment",
+    "trending experiment",
+    "hot laboratory",
+    "laboratory heat"
+  ],
+  "shapes": [{ "part": "flask-beside" }, { "part": "badge-flame" }]
+}

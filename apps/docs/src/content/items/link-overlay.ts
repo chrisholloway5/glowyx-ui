@@ -97,4 +97,22 @@ export default {
   accessibility:
     "One real link, named by its own words and not by all that the card says. Its focus is drawn round the whole area, with a line under its words, and a button inside has a focus of its own. A middle click, Ctrl and a click, dragging and the context menu are the browser's, since the surface belongs to the link. In forced colours the focus is an outline too.",
   motion: "With lift, the border and the glow fade in. With reduced motion they change at once.",
+  variables: [
+    {
+      name: "--glowyx-link-overlay-fill",
+      type: "color",
+      default: "var(--primary)",
+      description:
+        "The edge of a card that lifts, under the pointer. Half of it lets the card's own through.",
+      part: "link-area",
+    },
+    {
+      name: "--glowyx-link-overlay-shadow",
+      type: "shadow",
+      default:
+        "0 0.5rem 2rem -0.5rem color-mix(in oklab, var(--glow-1, var(--primary)) calc(30% + 25% * var(--glow-dark, 0)), transparent)",
+      description: "The light round a card that lifts, under the pointer.",
+      part: "link-area",
+    },
+  ],
 } as const satisfies Item;

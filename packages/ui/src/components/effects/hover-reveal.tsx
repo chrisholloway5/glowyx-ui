@@ -38,7 +38,7 @@ const away = `var(${v("away")})`;
 const styles = [
   `${content}{${v("away")}:1;${v("x")}:0%;${v("y")}:0%;pointer-events:none;`,
   `translate:calc(var(${v("x")}) * ${away}) calc(var(${v("y")}) * ${away});`,
-  "transition:translate .25s cubic-bezier(.2,.7,.2,1),opacity .25s ease-out,min-height .25s cubic-bezier(.2,.7,.2,1)}",
+  "transition:translate var(--glowyx-hover-reveal-duration,.25s) cubic-bezier(.2,.7,.2,1),opacity var(--glowyx-hover-reveal-duration,.25s) ease-out,min-height var(--glowyx-hover-reveal-duration,.25s) cubic-bezier(.2,.7,.2,1)}",
   `${content}[data-open]{${v("away")}:0;pointer-events:auto}`,
   // A device that can't hover, and paper: everything is there, and nobody has to find out how.
   `@media (hover:none),print{${content}[data-touch=shown]{${v("away")}:0;pointer-events:auto}}`,
@@ -57,10 +57,10 @@ const styles = [
   // With a line that is always there, the pane is too. It unfolds, and the rest joins the line.
   `${content}[data-aside]{translate:none;opacity:1;pointer-events:auto}`,
   `${content}[data-aside][data-cover=full]{min-height:calc(100% * (1 - ${away}))}`,
-  "[data-hover-reveal-room]{display:grid;grid-template-rows:1fr;transition:grid-template-rows .25s cubic-bezier(.2,.7,.2,1)}",
+  "[data-hover-reveal-room]{display:grid;grid-template-rows:1fr;transition:grid-template-rows var(--glowyx-hover-reveal-duration,.25s) cubic-bezier(.2,.7,.2,1)}",
   `${content}[data-aside]:not([data-open]) [data-hover-reveal-room]{grid-template-rows:0fr}`,
   `${content}[data-aside] [data-hover-reveal-more]{opacity:calc(1 - ${away});translate:calc(var(${v("x")}) * ${away}) 0;`,
-  "transition:translate .25s cubic-bezier(.2,.7,.2,1),opacity .25s ease-out}",
+  "transition:translate var(--glowyx-hover-reveal-duration,.25s) cubic-bezier(.2,.7,.2,1),opacity var(--glowyx-hover-reveal-duration,.25s) ease-out}",
   // Closed, it would be a stop for the Tab key that nobody sees.
   `${content}:not([data-open]) [data-hover-reveal-more]{overflow-y:hidden}`,
   `@media (hover:none),print{${content}[data-touch=shown][data-aside]:not([data-open]) [data-hover-reveal-room]{grid-template-rows:1fr}`,
@@ -255,7 +255,7 @@ export const HoverReveal = forwardRef<HTMLElement, HoverRevealProps>(function Ho
     "data-open": open ? "" : undefined,
     className: cn(
       // Not overflow-hidden: the browser would scroll the frame to a link that has the focus.
-      "glowyx group/hover-reveal relative isolate block aspect-4/3 w-full min-w-0 overflow-clip rounded-xl bg-muted",
+      "glowyx group/hover-reveal relative isolate block aspect-4/3 w-full min-w-0 overflow-clip rounded-(--glowyx-hover-reveal-radius,--theme(--radius-xl)) bg-muted",
       "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
       // Room for the line that stays, the fade over it and two lines more, however small the frame is.
       "min-h-[var(--glowyx-hover-reveal-least,0px)]",
@@ -429,7 +429,7 @@ export const HoverRevealContent = forwardRef<HTMLElement, HoverRevealContentProp
                 id={id}
                 data-hover-reveal-aside=""
                 className={cn(
-                  "glowyx box-border shrink-0 px-4 pt-4 font-medium text-base",
+                  "glowyx box-border shrink-0 px-(--glowyx-hover-reveal-pad,--spacing(4)) pt-(--glowyx-hover-reveal-pad,--spacing(4)) font-medium text-base",
                   !shown && "pe-14",
                 )}
               >
@@ -442,10 +442,10 @@ export const HoverRevealContent = forwardRef<HTMLElement, HoverRevealContentProp
                 data-hover-reveal-more=""
                 {...(link ? { tabIndex: -1 } : role && { tabIndex, role: "group", ...name })}
                 className={cn(
-                  "glowyx box-border min-h-0 overflow-y-auto px-4 pb-4",
+                  "glowyx box-border min-h-0 overflow-y-auto px-(--glowyx-hover-reveal-pad,--spacing(4)) pb-(--glowyx-hover-reveal-pad,--spacing(4))",
                   "focus-visible:outline-hidden focus-visible:inset-ring-(length:--glowyx-ring-width,3px) focus-visible:inset-ring-ring",
                   // Clear of the button.
-                  !held && ["pt-4", !shown && "pe-14"],
+                  !held && ["pt-(--glowyx-hover-reveal-pad,--spacing(4))", !shown && "pe-14"],
                 )}
               >
                 {children}

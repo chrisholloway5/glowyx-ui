@@ -1,0 +1,28 @@
+{
+  "id": "mic",
+  "title": "Microphone",
+  "category": "audio",
+  "names": ["microphone", "recording"],
+  "shapes": [{ "part": "mic" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "zap",
+    "minus",
+    "play",
+    "search",
+    "pause",
+    "clock",
+    "stop",
+    "user",
+    "question",
+    "star",
+    "music",
+    "lock",
+    "code",
+    "share",
+    "wifi"
+  ]
+}

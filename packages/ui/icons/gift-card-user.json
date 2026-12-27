@@ -1,0 +1,17 @@
+{
+  "id": "gift-card-user",
+  "title": "Gift card with person",
+  "category": "offers",
+  "tags": [
+    "my gift card",
+    "assigned gift card",
+    "gift card owner",
+    "personal gift card",
+    "my voucher",
+    "assigned voucher"
+  ],
+  "shapes": [
+    { "part": "gift-card-blank" },
+    { "part": "badge-user", "inside": true, "move": [-3.75, -4.5] }
+  ]
+}

@@ -1,8 +1,8 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 809,
-    "templates": 6,
+    "components": 817,
+    "templates": 8,
     "icons": 7085,
     "fonts": 532,
     "variables": 1269,
@@ -415,13 +415,17 @@
       "delivery-returns": "Delivery and Returns | What sending costs and how long it takes, by country, and how to send something back.",
       "food-item": "Dish Options | One dish with its sizes, extras and wishes, priced as you choose.",
       "food-checkout": "Food Checkout | Where, when, a tip and how to pay, with a reason for every fee before ordering.",
+      "order-confirmation": "Order Confirmation | Thank you, what happens next, when it comes, and everything that was ordered.",
+      "order-list": "Order List | A customer's past orders with their state, what was in them and what can be done.",
       "food-order-tracking": "Order on Its Way | A meal being cooked and brought: when it comes, how far it is, and whom to ask.",
+      "order-tracking": "Parcel Tracking | Where a parcel is, looked up without an account, and what to do when it is late.",
       "product-details": "Product Details | The story, facts, care and papers of a product, open enough to be found.",
       "product-list": "Product List | A department of a shop: filters with the number behind each, an order, and more.",
       "product-page": "Product Page | One product with its pictures, choices, delivery day and the way into the cart.",
       "product-reviews": "Product Reviews | What buyers say: the spread of stars, their pictures, filters and the reviews.",
       "product-shelf": "Product Shelf | A handful of products and why they stand there: seen last, new, goes well with.",
       "food-menu": "Restaurant Menu to Order | A kitchen's menu with sections that follow the scroll and the order beside it.",
+      "return-request": "Send Something Back | Pick goods, give a reason, choose money or exchange and get the label.",
       "shop-campaign": "Shop Campaign | A season or a sale: a picture, a sentence, its terms, and goods that it is about."
     },
     "sections-bookings": {
@@ -464,7 +468,11 @@
       "form-create": "Create Form | A form page in sections, each with its explanation beside the fields, then Create.",
       "export-dialog": "Export Dialog | Which rows, which columns and in what form: a file that arrives as expected.",
       "form-drawer": "Quick Create Drawer | A short form that opens over the list, saves, and can begin the next one at once.",
-      "shell-sidebar": "Sidebar Shell | An app's frame with a sidebar: workspace, grouped pages, search, account and content."
+      "record-page": "Record Page | One record on a page of its own: its state, tabs for what belongs to it, its facts at the side, and what can be done with it.",
+      "report-page": "Report Page | The report on a quarter: key figures, charts, tables and the words between them, to read on the page, to print and to send on.",
+      "shell-sidebar": "Sidebar Shell | An app's frame with a sidebar: workspace, grouped pages, search, account and content.",
+      "table-screen": "Table Screen | A page for a long list from your server: search, filters, saved views, columns, and a change to many at once.",
+      "table-beside": "Table with Detail Panel | A list whose chosen record opens beside it, to read and change one after another. On a phone it lies over the list."
     },
     "sections-assistants": {
       "ai-documents": "AI: ask your documents | Questions about your own files, with answers that point to the exact passage.",
@@ -478,15 +486,21 @@
     },
     "templates": {
       "admin-panel": "Admin Panel | The inside of a shop or a product: lists to work through, records and figures.",
+      "agency-site": "Agency | A website for a studio or an office that sells projects, and hires people for them.",
       "ai-chat-app": "AI Chat | An app to talk with an assistant of your own, which keeps long talks easy to find.",
       "docs-site": "Documentation | A handbook for a product: guides and reference from Markdown files, with a search.",
+      "magazine": "Magazine | A magazine for several writers, with articles as files, letters by mail and a feed.",
       "portfolio": "Portfolio | A website for one person who shows their work and wants to be asked for more.",
       "restaurant": "Restaurant | A website for a restaurant, with a menu, tables to book and dishes to take home.",
       "software-site": "Software Product | A website for a product that teams buy on the web, with prices and a page per feature."
     },
     "helpers": {
+      "gantt-scale": "Gantt Scale | The arithmetic of a plan: days to places, links, spans and what moves with what.",
       "hierarchy-trail": "Hierarchy Trail | The way back up above a chart whose parts open.",
-      "ics": "ICS | Writes calendar files that every calendar app opens."
+      "ics": "ICS | Writes calendar files that every calendar app opens.",
+      "parse-ansi": "Parse ANSI | Reads the colour codes in a program's output and gives pieces of text with their look.",
+      "theme-derive": "Theme Derive | Makes a whole checked theme from three colours, a corner and a temperament.",
+      "theme-export": "Theme Export | Writes and reads a theme as our CSS, shadcn variables or a token file."
     },
     "fonts-sans": {
       "font-abeezee": "ABeeZee | A sans for children who learn to read, with an italic that leads to handwriting.",

@@ -1,0 +1,14 @@
+{
+  "id": "lock-sync",
+  "title": "Lock with round arrow",
+  "category": "security",
+  "tags": [
+    "refresh password",
+    "sync password",
+    "update password",
+    "renew password",
+    "refresh access",
+    "sync access"
+  ],
+  "shapes": [{ "part": "lock" }, { "part": "badge-sync" }]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "newspaper-ad",
+  "title": "Advert",
+  "category": "marketing",
+  "names": ["advertisement", "sponsored post"],
+  "shapes": [{ "part": "ad-beside" }],
+  "badges": ["plus", "check", "x", "alert", "dollar", "star", "pencil", "heart", "play"],
+  "own": {
+    "alert": {
+      "allow": {
+        "opening": "the eye of the A may close: the letters are read all the same",
+        "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+      }
+    },
+    "check": {
+      "allow": { "opening": "the eye of the A may close: the letters are read all the same" }
+    },
+    "dollar": {
+      "allow": { "opening": "the eye of the A may close: the letters are read all the same" }
+    },
+    "heart": {
+      "allow": { "opening": "the eye of the A may close: the letters are read all the same" }
+    },
+    "pencil": {
+      "allow": { "opening": "the eye of the A may close: the letters are read all the same" }
+    },
+    "play": {
+      "allow": { "opening": "the eye of the A may close: the letters are read all the same" }
+    },
+    "plus": {
+      "allow": { "opening": "the eye of the A may close: the letters are read all the same" }
+    },
+    "star": {
+      "allow": { "opening": "the eye of the A may close: the letters are read all the same" }
+    },
+    "x": { "allow": { "opening": "the eye of the A may close: the letters are read all the same" } }
+  }
+}

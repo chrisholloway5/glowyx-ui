@@ -1,0 +1,15 @@
+{
+  "id": "hourglass-minus",
+  "title": "Hourglass with minus",
+  "category": "time",
+  "tags": [
+    "remove waiting",
+    "take away waiting",
+    "fewer waiting",
+    "less waiting",
+    "remove time left",
+    "take away time left"
+  ],
+  "shapes": [{ "part": "hourglass-beside" }, { "part": "badge-minus" }],
+  "allow": { "line": "the caps reach past the glass on both sides, and that shows in solid" }
+}

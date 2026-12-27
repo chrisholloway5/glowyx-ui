@@ -1,0 +1,14 @@
+{
+  "id": "parking-check",
+  "title": "Parking with check",
+  "category": "roads",
+  "tags": [
+    "parking lot done",
+    "approved parking lot",
+    "confirmed parking lot",
+    "parking lot complete",
+    "car park done",
+    "approved car park"
+  ],
+  "shapes": [{ "part": "parking" }, { "part": "badge-check" }]
+}

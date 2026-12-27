@@ -73,6 +73,16 @@ test("the actions show under the pointer, with the focus, and at the last messag
   await expect(footer("first")).toHaveCSS("opacity", "1");
 });
 
+test("Failed is only heard beside a notice that says more", async ({ page }) => {
+  await open(page);
+  const status = (id: string) => page.getByTestId(id).locator("[data-slot=message-status]");
+  const widthOf = async (id: string) => (await status(id).boundingBox())?.width;
+  await expect(status("explained")).toHaveText("Failed");
+  expect(await widthOf("explained")).toBe(1);
+  // This notice is about something else.
+  expect(await widthOf("unexplained")).toBeGreaterThan(30);
+});
+
 test("a follow-up keeps in line and has no avatar", async ({ page }) => {
   await open(page);
   expect((await boxOf(page, "second")).x).toBe((await boxOf(page, "first")).x);

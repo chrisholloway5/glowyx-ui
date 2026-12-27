@@ -1,3 +1,4 @@
+import { iconTitle } from "../../content/icon-word.ts";
 import { findPieces, type NameRow } from "../find-pieces.ts";
 
 /** 1: it points in reading direction, and turns round where text runs from right to left. */
@@ -7,12 +8,39 @@ export type IconList = readonly (readonly [category: string, icons: readonly Ico
 
 export type Tags = Readonly<Record<string, readonly string[]>>;
 
+/** An icon, and the category whose files have its shapes. */
+export interface IconEntry {
+  icon: IconName;
+  category: string;
+}
+
+export const entriesOf = (list: IconList): readonly IconEntry[] =>
+  list.flatMap(([category, icons]) => icons.map((icon) => ({ icon, category })));
+
 /** An icon as `findPieces` takes it. "file-check" finds "File with tick", and "weather" all of its category. */
 export const iconRow = (
   [id, title]: IconName,
   category: string,
   tags: readonly string[] = [],
 ): NameRow => [id, title, [id.replaceAll("-", " "), ...tags, category].join(", "), category, ""];
+
+/** A list with its tags is made into rows once: the site's search and the page of icons share them. */
+const made = new WeakMap<Tags, { list: IconList; rows: readonly NameRow[] }>();
+
+/**
+ * Every icon as `findPieces` takes it, with the title of its category beside it. Of icons that fit
+ * equally well the plain thing comes first: Trash before File with minus.
+ */
+export function iconRows(list: IconList, tags?: Tags): readonly NameRow[] {
+  const known = tags && made.get(tags);
+  if (known?.list === list) return known.rows;
+  const rows = entriesOf(list)
+    .map((one) => ({ ...one, parts: one.icon[0].split("-").length }))
+    .sort((a, b) => a.parts - b.parts)
+    .map(({ icon, category }) => iconRow(icon, iconTitle(category), tags?.[icon[0]]));
+  if (tags) made.set(tags, { list, rows });
+  return rows;
+}
 
 const wordsOf = (text: string) =>
   text
@@ -57,6 +85,16 @@ function nearest(word: string, known: Iterable<string>): string | undefined {
   return best?.word;
 }
 
+/** The words of a list, gathered once: among ten thousand icons that takes a moment. */
+const known = new WeakMap<readonly NameRow[], ReadonlySet<string>>();
+
+function wordsIn(rows: readonly NameRow[]): ReadonlySet<string> {
+  const words =
+    known.get(rows) ?? new Set(rows.flatMap(([, title, others]) => wordsOf(`${title} ${others}`)));
+  known.set(rows, words);
+  return words;
+}
+
 /**
  * What to try when nothing fits: the same words with each unknown one put right, or else its words
  * one by one. Each of them finds something.
@@ -64,11 +102,11 @@ function nearest(word: string, known: Iterable<string>): string | undefined {
 export function suggestions(rows: readonly NameRow[], query: string): readonly string[] {
   const asked = wordsOf(query);
   const finds = (text: string) => findPieces(rows, text).length > 0;
-  const known = new Set(rows.flatMap(([, title, words]) => wordsOf(`${title} ${words}`)));
+  const words = wordsIn(rows);
   const good = asked.flatMap((word) => {
     // The search itself forgives a slip, but not one among several words.
-    if ([...known].some((other) => other.startsWith(word))) return [word];
-    return nearest(word, known) ?? [];
+    if ([...words].some((other) => other.startsWith(word))) return [word];
+    return nearest(word, words) ?? [];
   });
   const together = good.join(" ");
   if (together && finds(together)) return [together];

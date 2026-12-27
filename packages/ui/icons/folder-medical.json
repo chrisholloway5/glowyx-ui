@@ -1,0 +1,14 @@
+{
+  "id": "folder-medical",
+  "title": "Folder with medical cross",
+  "category": "files",
+  "tags": [
+    "medical directory",
+    "health directory",
+    "directory for patients",
+    "emergency directory",
+    "medical files",
+    "health files"
+  ],
+  "shapes": [{ "part": "folder" }, { "part": "badge-medical" }]
+}

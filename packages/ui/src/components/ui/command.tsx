@@ -914,7 +914,11 @@ export const CommandStatus = forwardRef<HTMLElement, CommandStatusProps>(
       "span",
       "command-status",
       "text-muted-foreground text-xs tabular-nums",
-      { ...props, children: busy ? labels.loading : labels.results(shown, matched) },
+      {
+        suppressHydrationWarning: true,
+        ...props,
+        children: busy ? labels.loading : labels.results(shown, matched),
+      },
       ref,
     );
     // After an error nobody knows whether there are results.

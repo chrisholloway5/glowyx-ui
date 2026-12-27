@@ -94,7 +94,9 @@ export default function DataTableViewsTabs() {
                 {customer}
               </TableHead>
               <TableCell>{status}</TableCell>
-              <TableCell numeric>{euros.format(amount)}</TableCell>
+              <TableCell numeric suppressHydrationWarning>
+                {euros.format(amount)}
+              </TableCell>
             </TableRow>
           ))}
         </TableBody>

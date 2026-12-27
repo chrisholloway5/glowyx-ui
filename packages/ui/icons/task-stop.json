@@ -1,0 +1,7 @@
+{
+  "id": "task-stop",
+  "title": "Task with stop",
+  "category": "work",
+  "tags": ["stop task", "end task", "halt task", "task ended", "stop to-do", "end to-do"],
+  "shapes": [{ "part": "task" }, { "part": "badge-stop" }]
+}

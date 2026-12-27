@@ -1,0 +1,7 @@
+{
+  "id": "eye-plus",
+  "title": "Eye with plus",
+  "category": "interface",
+  "tags": ["add view", "new view", "create view", "extra view", "add sight", "new sight"],
+  "shapes": [{ "part": "eye-beside" }, { "part": "badge-plus" }]
+}

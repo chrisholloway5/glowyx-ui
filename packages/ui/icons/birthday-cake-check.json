@@ -1,0 +1,14 @@
+{
+  "id": "birthday-cake-check",
+  "title": "Birthday cake with check",
+  "category": "events",
+  "tags": [
+    "birthday done",
+    "approved birthday",
+    "confirmed birthday",
+    "birthday complete",
+    "celebration done",
+    "approved celebration"
+  ],
+  "shapes": [{ "part": "birthday-cake" }, { "part": "badge-check" }]
+}

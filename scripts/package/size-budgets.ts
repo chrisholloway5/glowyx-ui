@@ -19,6 +19,24 @@ export const limits = {
  */
 export const effects: Readonly<Record<string, number>> = {
   aurora: 1_900,
-  // 1,700 until it looked at the address of a link in `render`, which is 380 bytes.
-  "gradient-text": 2_100,
+  // 1,600 until a Pause Motion button could hold it and its words stayed on one line in Firefox, which
+  // are 90 bytes together, and until it looked at the address of a link in `render`, which is 380.
+  "gradient-text": 2_200,
 };
+
+/**
+ * What the drawn icons may cost whoever installs the package. There are thousands of them, and there
+ * will be more, but none of these may grow with a page that uses a few.
+ */
+export const drawnIcons = {
+  /** One in one style, minified and gzipped, with the lines that all icons share. */
+  alone: 800,
+  /** Their files in the package. An install takes time for each, above all on Windows. */
+  files: 300,
+  /** All of these files together. */
+  bytes: 24_000_000,
+  /** What TypeScript reads more for a page that takes an icon from `glowyx-ui/icons`, in symbols. */
+  symbols: 110_000,
+  /** The same for one that takes it from `glowyx-ui/icons/calendar`. */
+  symbolsByPath: 2_500,
+} as const;

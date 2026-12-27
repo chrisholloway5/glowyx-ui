@@ -1,0 +1,17 @@
+{
+  "id": "video-user",
+  "title": "Video with person",
+  "category": "video",
+  "tags": [
+    "my video camera",
+    "assigned video camera",
+    "video camera owner",
+    "personal video camera",
+    "my film",
+    "assigned film"
+  ],
+  "shapes": [
+    { "part": "video" },
+    { "part": "badge-user", "inside": true, "scale": 1.25, "move": [-9.75, -6.75] }
+  ]
+}

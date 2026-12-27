@@ -1,0 +1,17 @@
+{
+  "id": "gavel-search",
+  "title": "Gavel search",
+  "category": "law",
+  "tags": [
+    "find auction",
+    "look for auction",
+    "browse auction",
+    "auction lookup",
+    "find verdict",
+    "look for verdict"
+  ],
+  "shapes": [
+    { "part": "gavel" },
+    { "part": "badge-search", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

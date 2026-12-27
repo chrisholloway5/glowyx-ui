@@ -1,0 +1,14 @@
+{
+  "id": "trophy-dollar",
+  "title": "Trophy with dollar sign",
+  "category": "sports",
+  "tags": [
+    "trophy price",
+    "trophy cost",
+    "paid trophy",
+    "trophy payment",
+    "winner price",
+    "winner cost"
+  ],
+  "shapes": [{ "part": "trophy" }, { "part": "badge-dollar" }]
+}

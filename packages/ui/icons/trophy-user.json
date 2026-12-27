@@ -1,0 +1,14 @@
+{
+  "id": "trophy-user",
+  "title": "Trophy with person",
+  "category": "sports",
+  "tags": [
+    "my trophy",
+    "assigned trophy",
+    "trophy owner",
+    "personal trophy",
+    "my winner",
+    "assigned winner"
+  ],
+  "shapes": [{ "part": "trophy" }, { "part": "badge-user" }]
+}

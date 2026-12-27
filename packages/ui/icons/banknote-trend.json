@@ -1,0 +1,14 @@
+{
+  "id": "banknote-trend",
+  "title": "Banknote with line going up",
+  "category": "payments",
+  "tags": [
+    "cash growth",
+    "rising cash",
+    "cash trend",
+    "cash performance",
+    "bill growth",
+    "rising bill"
+  ],
+  "shapes": [{ "part": "banknote" }, { "part": "badge-trend" }]
+}

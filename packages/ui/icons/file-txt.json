@@ -1,0 +1,7 @@
+{
+  "id": "file-txt",
+  "title": "Plain text file",
+  "category": "files",
+  "tags": ["txt", "notes", "simple", "read"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["TXT", 12, 14.25] }]
+}

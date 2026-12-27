@@ -1,0 +1,14 @@
+{
+  "id": "monitor-trend",
+  "title": "Monitor with line going up",
+  "category": "devices",
+  "tags": [
+    "screen growth",
+    "rising screen",
+    "screen trend",
+    "screen performance",
+    "desktop growth",
+    "rising desktop"
+  ],
+  "shapes": [{ "part": "monitor" }, { "part": "badge-trend", "inside": true, "move": [-6.75, -9] }]
+}

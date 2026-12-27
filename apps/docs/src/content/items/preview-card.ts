@@ -93,8 +93,19 @@ export default {
       type: "radius",
       default: "var(--glowyx-radius-popup, var(--radius))",
       description: "The corner.",
+      part: "preview-card-content",
     },
-    { name: "--glowyx-preview-card-width", default: "20rem", description: "The width." },
-    { name: "--glowyx-preview-card-pad", default: "1rem", description: "The space inside." },
+    {
+      name: "--glowyx-preview-card-width",
+      default: "20rem",
+      description: "The width.",
+      part: "preview-card-content",
+    },
+    {
+      name: "--glowyx-preview-card-pad",
+      default: "1rem",
+      description: "The space inside.",
+      part: "preview-card-content",
+    },
   ],
 } as const satisfies Item;

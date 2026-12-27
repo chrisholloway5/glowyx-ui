@@ -1,0 +1,17 @@
+{
+  "id": "circle-clock",
+  "title": "Circle with clock",
+  "category": "shapes",
+  "tags": [
+    "round history",
+    "recent round",
+    "scheduled round",
+    "round time",
+    "circle history",
+    "recent circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-clock", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

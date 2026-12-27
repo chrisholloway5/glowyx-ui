@@ -89,12 +89,12 @@ const defaultLabels: ReactionsLabels = {
 // ---- The drawings.
 
 const inks = {
-  face: "[--glowyx-reactions-fill:--theme(--color-warning)] [--glowyx-reactions-ink:--theme(--color-warning-foreground)]",
-  blue: "[--glowyx-reactions-fill:--theme(--color-primary)]",
-  red: "[--glowyx-reactions-fill:--theme(--color-destructive)]",
+  face: "[--reactions-fill:--theme(--color-warning)] [--reactions-ink:--theme(--color-warning-foreground)]",
+  blue: "[--reactions-fill:--theme(--color-primary)]",
+  red: "[--reactions-fill:--theme(--color-destructive)]",
 };
-const fill = "var(--glowyx-reactions-fill)";
-const ink = "var(--glowyx-reactions-ink)";
+const fill = "var(--reactions-fill)";
+const ink = "var(--reactions-ink)";
 const line = { fill: "none", stroke: ink, strokeWidth: 1.8, strokeLinecap: "round" } as const;
 
 function Drawing({ look, children }: { look: keyof typeof inks; children: ReactNode }) {
@@ -208,11 +208,14 @@ const pillClasses = {
   variant: { pill: "bg-muted", plain: "bg-transparent" },
   hover: "not-data-disabled:hover:border-input not-data-disabled:hover:text-foreground",
   // A line as well, since the tint alone is too faint.
-  mine: "border-primary bg-primary/12 not-data-disabled:hover:border-primary",
+  mine: "border-(color:--glowyx-reactions-fill,--theme(--color-primary)) bg-(--glowyx-reactions-fill,--theme(--color-primary))/12 not-data-disabled:hover:border-(color:--glowyx-reactions-fill,--theme(--color-primary))",
   // A fill of the system's, since the tint is gone there.
   mineForced:
     "forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none",
-  size: { sm: "h-6 min-w-8 gap-1 px-2 text-xs", md: "h-7 min-w-9 gap-1.5 px-2.5 text-[0.8125rem]" },
+  size: {
+    sm: "h-(--glowyx-reactions-height,--spacing(6)) min-w-8 gap-1 px-2 text-xs",
+    md: "h-(--glowyx-reactions-height,--spacing(7)) min-w-9 gap-1.5 px-2.5 text-[0.8125rem]",
+  },
   symbol: { sm: "text-sm", md: "text-base" },
 };
 
@@ -311,6 +314,18 @@ export const ReactionButton = forwardRef<HTMLButtonElement, ReactionButtonProps>
     const rest = useRef<ReturnType<typeof setTimeout>>(undefined);
     const rested = useRef(false);
     useEffect(() => () => clearTimeout(rest.current), []);
+    // The names that a finger has called up stay when it is lifted, until it touches something else. An iPhone tells
+    // the tooltip nothing of a tap beside everything that can be pressed.
+    useEffect(() => {
+      if (!open) return;
+      const button = drawn.current?.closest("button");
+      const page = drawn.current?.ownerDocument ?? document;
+      const close = ({ pointerType, target }: PointerEvent) => {
+        if (pointerType !== "mouse" && !button?.contains(target as Node)) setOpen(false);
+      };
+      page.addEventListener("pointerdown", close, true);
+      return () => page.removeEventListener("pointerdown", close, true);
+    }, [open]);
 
     // As it is written, since whoever speaks to the computer says what they see.
     const label = words.reaction({ name, count: counts.short(count) });
@@ -336,7 +351,9 @@ export const ReactionButton = forwardRef<HTMLButtonElement, ReactionButtonProps>
         >
           {symbol}
         </span>
-        <span aria-hidden="true">{counts.short(count)}</span>
+        <span aria-hidden="true" suppressHydrationWarning>
+          {counts.short(count)}
+        </span>
       </>
     );
 
@@ -353,7 +370,7 @@ export const ReactionButton = forwardRef<HTMLButtonElement, ReactionButtonProps>
             {...(props as object)}
           >
             {content}
-            <span data-slot="reaction-text" className="sr-only">
+            <span data-slot="reaction-text" className="sr-only" suppressHydrationWarning>
               {who ? `${label}, ${who}` : label}
             </span>
           </TooltipTrigger>
@@ -418,12 +435,13 @@ export const ReactionButton = forwardRef<HTMLButtonElement, ReactionButtonProps>
           data-variant={variant}
           data-size={size}
           aria-label={label}
+          suppressHydrationWarning
           aria-describedby={who && `${id}-people`}
           className={classes}
         >
           {content}
           {who && (
-            <span id={`${id}-people`} hidden>
+            <span id={`${id}-people`} hidden suppressHydrationWarning>
               {who}
             </span>
           )}
@@ -723,7 +741,7 @@ export const Reactions = forwardRef<HTMLDivElement, ReactionsProps>(
     const element = usePart(
       "div",
       "reactions",
-      "relative flex min-w-0 flex-wrap items-center gap-1.5",
+      "relative flex min-w-0 flex-wrap items-center gap-(--glowyx-reactions-gap,--spacing(1.5))",
       mergeProps<"div">(
         // eslint-disable-next-line -- it wants what an earlier render or an event left there
         {
@@ -731,6 +749,8 @@ export const Reactions = forwardRef<HTMLDivElement, ReactionsProps>(
             clearTimeout(timer.current);
             setPointed(true);
           },
+          // Once more, because React 18 draws what comes of entering only after a click that follows at once.
+          onPointerDown: () => setPointed(true),
           onPointerLeave: (event) => {
             clearTimeout(timer.current);
             if (event.pointerType === "mouse") setPointed(false);
@@ -859,6 +879,7 @@ function Summary({ label, words, size, locale, items }: SummaryProps) {
           pillClasses.size[size],
           "-mx-1 px-1 text-muted-foreground hover:text-foreground",
         )}
+        suppressHydrationWarning
       >
         <span data-slot="reactions-symbols" aria-hidden="true" className="flex items-center">
           {most.slice(0, 3).map(({ id, symbol }, index) => (
@@ -875,7 +896,9 @@ function Summary({ label, words, size, locale, items }: SummaryProps) {
             </span>
           ))}
         </span>
-        <span aria-hidden="true">{counts.short(total)}</span>
+        <span aria-hidden="true" suppressHydrationWarning>
+          {counts.short(total)}
+        </span>
       </PopoverTrigger>
       <PopoverContent className="w-64" align="start">
         <PopoverTitle>{label}</PopoverTitle>

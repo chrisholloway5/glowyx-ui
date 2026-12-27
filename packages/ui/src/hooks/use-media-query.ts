@@ -1,7 +1,7 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
 import { mediaStore } from "../lib/media-store.js";
+import { useStore } from "../lib/use-store.js";
 
 export interface UseMediaQueryOptions {
   /** The answer on a server and while a server-rendered page wakes up. Default `false`. */
@@ -20,5 +20,5 @@ export function useMediaQuery(
   { server = false }: UseMediaQueryOptions = {},
 ): boolean {
   const { subscribe, matches } = mediaStore(query);
-  return useSyncExternalStore(subscribe, matches, () => server);
+  return useStore(subscribe, matches, () => server);
 }

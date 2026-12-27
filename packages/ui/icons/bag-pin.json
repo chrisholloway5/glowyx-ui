@@ -1,0 +1,14 @@
+{
+  "id": "bag-pin",
+  "title": "Shopping bag with map pin",
+  "category": "commerce",
+  "tags": [
+    "purchase location",
+    "purchase place",
+    "nearby purchase",
+    "track purchase",
+    "order location",
+    "order place"
+  ],
+  "shapes": [{ "part": "bag" }, { "part": "badge-pin" }]
+}

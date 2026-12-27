@@ -1,0 +1,17 @@
+{
+  "id": "memory-card-clock",
+  "title": "Memory card with clock",
+  "category": "hardware",
+  "tags": [
+    "sd card history",
+    "recent sd card",
+    "scheduled sd card",
+    "sd card time",
+    "memory history",
+    "recent memory"
+  ],
+  "shapes": [
+    { "part": "memory-card" },
+    { "part": "badge-clock", "inside": true, "move": [-6.75, -3] }
+  ]
+}

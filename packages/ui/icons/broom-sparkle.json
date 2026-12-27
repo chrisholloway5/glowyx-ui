@@ -1,0 +1,14 @@
+{
+  "id": "broom-sparkle",
+  "title": "Broom with spark",
+  "category": "cleaning",
+  "tags": [
+    "sweep with ai",
+    "generate sweep",
+    "smart sweep",
+    "magic sweep",
+    "clean up with ai",
+    "generate clean up"
+  ],
+  "shapes": [{ "part": "broom" }, { "part": "badge-sparkle" }]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "chart-timeline-dots",
+  "title": "Milestones",
+  "category": "charts",
+  "tags": ["project", "history", "steps", "plan"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 20.25, 21.75, 20.25] },
+    { "role": "line", "line": [5.25, 12.75, 5.25, 20.25] },
+    { "role": "dot", "circle": [5.25, 11.25, 2.25] },
+    { "role": "line", "line": [12, 6.75, 12, 20.25] },
+    { "role": "dot", "circle": [12, 5.25, 2.25] },
+    { "role": "line", "line": [18.75, 15, 18.75, 20.25] },
+    { "role": "dot", "circle": [18.75, 13.5, 2.25] }
+  ]
+}

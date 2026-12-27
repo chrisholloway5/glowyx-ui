@@ -28,7 +28,7 @@ export default function WeekPickerVariant({
     <WeekCalendar aria-label={label} {...weeks} />
   ) : (
     <WeekPicker {...weeks} className="w-72">
-      <WeekPickerTrigger aria-label={label} />
+      <WeekPickerTrigger aria-label={label} suppressHydrationWarning />
       <WeekPickerContent />
     </WeekPicker>
   );

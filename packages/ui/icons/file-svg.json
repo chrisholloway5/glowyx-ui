@@ -1,0 +1,7 @@
+{
+  "id": "file-svg",
+  "title": "SVG file",
+  "category": "files",
+  "tags": ["vector", "graphic", "scalable", "web"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["SVG", 12, 14.25] }]
+}

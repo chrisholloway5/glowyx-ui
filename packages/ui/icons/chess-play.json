@@ -1,0 +1,14 @@
+{
+  "id": "chess-play",
+  "title": "Chess piece with play",
+  "category": "games",
+  "tags": [
+    "start chess",
+    "run chess",
+    "play chess",
+    "resume chess",
+    "start strategy",
+    "run strategy"
+  ],
+  "shapes": [{ "part": "chess" }, { "part": "badge-play" }]
+}

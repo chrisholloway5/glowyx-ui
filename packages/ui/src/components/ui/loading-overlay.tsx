@@ -243,7 +243,10 @@ export const LoadingOverlay = forwardRef<HTMLElement, LoadingOverlayProps>(funct
       data-slot="loading-overlay-slow"
       // It is said once, when it comes.
       aria-hidden="true"
-      className={cn(surface, "rounded-[calc(var(--radius)*1.25)] px-3 py-1.5 text-center")}
+      className={cn(
+        surface,
+        "rounded-(--glowyx-loading-overlay-radius,calc(var(--radius)*1.25)) px-3 py-1.5 text-center",
+      )}
     >
       {slowLabel}
     </span>
@@ -260,7 +263,7 @@ export const LoadingOverlay = forwardRef<HTMLElement, LoadingOverlayProps>(funct
           aria-hidden="true"
           className={cn(
             surface,
-            "flex max-w-full items-center rounded-[calc(var(--radius)*1.75)]",
+            "flex max-w-full items-center rounded-(--glowyx-loading-overlay-radius,calc(var(--radius)*1.75))",
             showLabel ? "gap-2.5 py-2.5 ps-3 pe-4 font-medium" : "p-2.5",
           )}
         >

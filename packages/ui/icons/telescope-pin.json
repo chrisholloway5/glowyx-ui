@@ -1,0 +1,14 @@
+{
+  "id": "telescope-pin",
+  "title": "Telescope with map pin",
+  "category": "space",
+  "tags": [
+    "telescope location",
+    "telescope place",
+    "nearby telescope",
+    "track telescope",
+    "observation location",
+    "observation place"
+  ],
+  "shapes": [{ "part": "telescope" }, { "part": "badge-pin" }]
+}

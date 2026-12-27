@@ -1,0 +1,15 @@
+{
+  "id": "constellation-cygnus",
+  "title": "Cygnus",
+  "category": "space",
+  "tags": ["swan", "northern cross", "night sky", "star map"],
+  "shapes": [
+    { "role": "line", "line": [4, 20, 14.25, 9.75] },
+    { "role": "line", "line": [14.25, 9.75, 19.5, 4.5] },
+    { "role": "line", "points": [[6.75, 6], [14.25, 9.75], [20, 17.25]] },
+    {
+      "role": "dot",
+      "path": "M1.5 20a2.5 2.5 0 1 1 5 0a2.5 2.5 0 1 1-5 0zM11.75 9.75a2.5 2.5 0 1 1 5 0a2.5 2.5 0 1 1-5 0zM17 4.5a2.5 2.5 0 1 1 5 0a2.5 2.5 0 1 1-5 0zM4.25 6a2.5 2.5 0 1 1 5 0a2.5 2.5 0 1 1-5 0zM17.5 17.25a2.5 2.5 0 1 1 5 0a2.5 2.5 0 1 1-5 0z"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "bell-play",
+  "title": "Bell with play",
+  "category": "notifications",
+  "tags": [
+    "start notification",
+    "run notification",
+    "play notification",
+    "resume notification",
+    "start reminder",
+    "run reminder"
+  ],
+  "shapes": [{ "part": "bell" }, { "part": "badge-play" }]
+}

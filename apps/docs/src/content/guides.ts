@@ -68,6 +68,22 @@ export const guideList = [
     ],
   },
   {
+    slug: "forms",
+    title: "Forms",
+    searchTitle: "Forms with React Hook Form and Zod",
+    description:
+      "Check a form with Zod, alone or with React Hook Form, and send it to a server action or with fetch.",
+    keywords: [
+      "zod",
+      "react hook form",
+      "form validation",
+      "server action",
+      "send a form",
+      "tanstack form",
+      "fetch",
+    ],
+  },
+  {
     slug: "theming",
     title: "Theming by hand",
     searchTitle: "Theming with CSS variables",
@@ -106,6 +122,28 @@ export const guideList = [
     keywords: ["a11y", "wcag", "screen reader", "keyboard", "contrast", "axe", "aria-label"],
   },
   {
+    slug: "other-languages",
+    title: "Other languages",
+    searchTitle: "Using the components in other languages",
+    description:
+      "Give the components your words, keep them in one file, and write dates, numbers and prices in the language of the page.",
+    keywords: [
+      "i18n",
+      "translate",
+      "translation",
+      "language",
+      "locale",
+      "internationalization",
+      "localization",
+      "l10n",
+      "labels",
+      "german",
+      "french",
+      "spanish",
+      "plural",
+    ],
+  },
+  {
     slug: "right-to-left",
     title: "Right to left",
     searchTitle: "Right-to-left pages",
@@ -130,11 +168,19 @@ export const guideList = [
   },
   {
     slug: "using-templates",
-    title: "Using templates",
-    searchTitle: "Using a template in your app",
+    title: "Using sections",
+    searchTitle: "Using a section in your app",
     description:
-      "Copy a template, put your own words and data in it, and keep it accessible while you do.",
-    keywords: ["copy a template", "starter page", "change the text", "blocks"],
+      "Copy a section, put your own words and data in it, and keep it accessible while you do.",
+    keywords: ["copy a section", "starter page", "change the text", "blocks", "using templates"],
+  },
+  {
+    slug: "figma-kit",
+    title: "Figma kit",
+    searchTitle: "Figma kit: components, icons and variables",
+    description:
+      "Put the components, icons and colours of the library into a Figma file, with the same names as in the code.",
+    keywords: ["figma", "design file", "ui kit", "figma plugin", "figma variables", "designer"],
   },
 ] as const satisfies readonly GuideData[];
 

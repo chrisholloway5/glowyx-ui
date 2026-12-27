@@ -159,6 +159,7 @@ export default {
     "error-boundary-reset-keys",
     "error-boundary-handlers",
   ],
+  picture: { press: "Break the first card" },
   exampleTitles: {
     "error-boundary-section": "One card of several",
     "error-boundary-inline": "One cell of a table",
@@ -215,4 +216,19 @@ export default {
   },
   accessibility:
     "The fallback of a section or a line is an alert, and is read out once. That of a page moves the focus to its title. If the focus was in the part that crashed, it goes to the fallback, and after another try to the part that is back. A focus elsewhere is left alone.",
+  variables: [
+    {
+      name: "--glowyx-error-boundary-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner of the note in place of what broke.",
+      part: "error-fallback",
+    },
+    {
+      name: "--glowyx-error-boundary-pad",
+      default: "1rem",
+      description: "The space inside that note.",
+      part: "error-fallback",
+    },
+  ],
 } as const satisfies Item;

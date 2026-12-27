@@ -1,0 +1,10 @@
+{
+  "id": "shape-hemisphere",
+  "title": "Hemisphere",
+  "category": "shapes",
+  "tags": ["half ball", "dome", "solid", "geometry"],
+  "shapes": [
+    { "role": "body", "path": "M2.25 8.25a9.75 3.75 0 0 1 19.5 0a9.75 10.5 0 0 1-19.5 0z" },
+    { "role": "cut", "path": "M2.25 8.25a9.75 3.75 0 0 0 19.5 0" }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "tablet-plus",
+  "title": "Tablet with plus",
+  "category": "devices",
+  "tags": ["add tablet", "new tablet", "create tablet", "extra tablet", "add pad", "new pad"],
+  "shapes": [
+    { "part": "tablet" },
+    { "part": "badge-plus", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "warehouse-sync",
+  "title": "Warehouse with round arrow",
+  "category": "logistics",
+  "tags": [
+    "refresh warehouse",
+    "sync warehouse",
+    "update warehouse",
+    "renew warehouse",
+    "refresh stock",
+    "sync stock"
+  ],
+  "shapes": [{ "part": "warehouse" }, { "part": "badge-sync" }]
+}

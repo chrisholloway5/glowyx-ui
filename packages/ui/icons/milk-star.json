@@ -1,0 +1,14 @@
+{
+  "id": "milk-star",
+  "title": "Milk with star",
+  "category": "drinks",
+  "tags": [
+    "favorite milk",
+    "featured milk",
+    "best milk",
+    "rate milk",
+    "favorite dairy",
+    "featured dairy"
+  ],
+  "shapes": [{ "part": "milk" }, { "part": "badge-star" }]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "valve-butterfly",
+  "title": "Butterfly valve",
+  "category": "manufacturing",
+  "tags": ["disc", "process plant", "piping diagram", "valve", "pipe"],
+  "shapes": [
+    { "role": "line", "line": [3.75, 3.75, 3.75, 20.25] },
+    { "role": "line", "line": [20.25, 3.75, 20.25, 20.25] },
+    { "role": "line", "line": [3.75, 20.25, 20.25, 3.75] },
+    { "role": "dot", "circle": [12, 12, 3] }
+  ]
+}

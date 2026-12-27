@@ -1,0 +1,14 @@
+{
+  "id": "container-lock",
+  "title": "Container with lock",
+  "category": "logistics",
+  "tags": [
+    "private shipping container",
+    "locked shipping container",
+    "protected shipping container",
+    "secure shipping container",
+    "private freight",
+    "locked freight"
+  ],
+  "shapes": [{ "part": "container" }, { "part": "badge-lock" }]
+}

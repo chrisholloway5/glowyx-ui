@@ -158,6 +158,11 @@ html[data-dressing]::view-transition-new(root) {
   container-name: short;
 }
 
+/* A name that needs all the room would break the value in the middle of "1.75rem". */
+.values-short td {
+  min-width: 7rem;
+}
+
 .values tr {
   scroll-margin-top: 6rem;
 }
@@ -175,6 +180,11 @@ html[data-dressing]::view-transition-new(root) {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 28rem), 1fr));
   gap: 2.5rem 1.5rem;
+  align-items: start;
+}
+
+/* Text styles have headings as high as their letters: there the tables stand in one line. */
+.var-parts[data-styles="true"] {
   align-items: end;
 }
 

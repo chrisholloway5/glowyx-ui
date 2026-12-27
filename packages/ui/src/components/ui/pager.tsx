@@ -321,7 +321,7 @@ export const Pager = forwardRef<HTMLElement, PagerProps>(function Pager(
     const isOff = target === undefined || disabled;
     return {
       ...(href === undefined
-        ? { render: <button type="button" /> }
+        ? { render: <button type="button" suppressHydrationWarning /> }
         : renderLink
           ? { render: renderLink({ href, page: target ?? page }) }
           : isOff
@@ -415,6 +415,7 @@ export const Pager = forwardRef<HTMLElement, PagerProps>(function Pager(
                 current={item === page}
                 aria-label={words.page(write(item))}
                 className={cn(cells[size], finger, item === page && loading && busyMark)}
+                suppressHydrationWarning
                 {...goTo(item)}
               >
                 {write(item)}
@@ -434,10 +435,10 @@ export const Pager = forwardRef<HTMLElement, PagerProps>(function Pager(
             )}
           >
             {/* "3 of 12" begins with a number, which in a right-to-left page would go to its end. */}
-            <span aria-hidden="true" dir="auto">
+            <span aria-hidden="true" dir="auto" suppressHydrationWarning>
               {position}
             </span>
-            <span data-slot="pager-position-label" className="sr-only">
+            <span data-slot="pager-position-label" className="sr-only" suppressHydrationWarning>
               {sentence}
             </span>
           </span>
@@ -498,6 +499,7 @@ export const PagerRange = forwardRef<HTMLElement, PagerRangeProps>(function Page
     "pager-range",
     "tabular-nums",
     {
+      suppressHydrationWarning: true,
       ...props,
       children:
         total === 0
@@ -555,7 +557,7 @@ export const PagerSize = forwardRef<HTMLElement, PagerSizeProps>(function PagerS
             {words.pageSize}
           </SelectFieldLabel>
           <SelectTrigger size={size} className="w-auto tabular-nums">
-            <SelectValue />
+            <SelectValue suppressHydrationWarning />
           </SelectTrigger>
           <SelectContent>
             {items.map((item) => (

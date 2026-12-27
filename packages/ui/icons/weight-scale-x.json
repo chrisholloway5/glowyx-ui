@@ -1,0 +1,15 @@
+{
+  "id": "weight-scale-x",
+  "title": "Weighing scale with cross",
+  "category": "health",
+  "tags": [
+    "delete weight",
+    "cancel weight",
+    "weight failed",
+    "close weight",
+    "delete scale",
+    "cancel scale"
+  ],
+  "shapes": [{ "part": "weight-scale" }, { "part": "badge-cross" }],
+  "allow": { "line": "the needle stands in the dial's hole, where the solid style shows it" }
+}

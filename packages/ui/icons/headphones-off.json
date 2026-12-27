@@ -1,0 +1,14 @@
+{
+  "id": "headphones-off",
+  "title": "Headphones off",
+  "category": "audio",
+  "tags": [
+    "no headphones",
+    "headphones disabled",
+    "turn off headphones",
+    "without headphones",
+    "no headset",
+    "headset disabled"
+  ],
+  "shapes": [{ "part": "headphones-around" }, { "part": "slash" }]
+}

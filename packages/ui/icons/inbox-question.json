@@ -1,0 +1,14 @@
+{
+  "id": "inbox-question",
+  "title": "Inbox with question mark",
+  "category": "mail",
+  "tags": [
+    "inbox help",
+    "unknown inbox",
+    "inbox missing",
+    "which inbox",
+    "incoming mail help",
+    "unknown incoming mail"
+  ],
+  "shapes": [{ "part": "inbox" }, { "part": "badge-question" }]
+}

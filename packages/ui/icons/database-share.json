@@ -1,0 +1,14 @@
+{
+  "id": "database-share",
+  "title": "Database with arrow out",
+  "category": "data",
+  "tags": [
+    "share records",
+    "open records",
+    "export records",
+    "external records",
+    "share storage",
+    "open storage"
+  ],
+  "shapes": [{ "part": "database" }, { "part": "badge-arrow-out" }]
+}

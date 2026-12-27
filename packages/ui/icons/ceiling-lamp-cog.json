@@ -1,0 +1,17 @@
+{
+  "id": "ceiling-lamp-cog",
+  "title": "Ceiling lamp settings",
+  "category": "furniture",
+  "tags": [
+    "light settings",
+    "configure light",
+    "manage light",
+    "light options",
+    "lamp settings",
+    "configure lamp"
+  ],
+  "shapes": [
+    { "part": "ceiling-lamp-beside" },
+    { "part": "badge-gear", "clear": 0, "move": [-6.75, 0] }
+  ]
+}

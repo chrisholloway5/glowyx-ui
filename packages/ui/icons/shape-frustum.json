@@ -1,0 +1,13 @@
+{
+  "id": "shape-frustum",
+  "title": "Frustum",
+  "category": "shapes",
+  "tags": ["cut cone", "geometry", "figure", "polygon", "form"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M7.5 4.5 3.75 18c0 2 3.75 3.75 8.25 3.75s8.25-1.75 8.25-3.75L16.5 4.5c0-1.25-2-2.25-4.5-2.25S7.5 3.25 7.5 4.5z"
+    },
+    { "role": "cut", "path": "M7.5 4.5c0 1.25 2 2.25 4.5 2.25s4.5-1 4.5-2.25" }
+  ]
+}

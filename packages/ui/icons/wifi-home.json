@@ -1,0 +1,14 @@
+{
+  "id": "wifi-home",
+  "title": "Wi-Fi with house",
+  "category": "connectivity",
+  "tags": [
+    "home wireless",
+    "wireless at home",
+    "household wireless",
+    "house wireless",
+    "home network",
+    "network at home"
+  ],
+  "shapes": [{ "part": "wifi" }, { "part": "badge-home" }]
+}

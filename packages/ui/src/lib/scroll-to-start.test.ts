@@ -33,13 +33,15 @@ describe("scrollToStart", () => {
     element.dispatchEvent(new WheelEvent("wheel", { deltaY: -40 }));
     expect(scrollTo).toHaveBeenCalledTimes(1);
     element.dispatchEvent(new WheelEvent("wheel", { deltaY: 40 }));
-    expect(scrollTo).toHaveBeenLastCalledWith({ top: 700, behavior: "instant" });
+    // A pixel aside and back: Firefox takes a call to where it already is for nothing.
+    const stop = [[{ top: 699, behavior: "instant" }], [{ top: 700, behavior: "instant" }]];
+    expect(scrollTo.mock.calls.slice(1)).toEqual(stop);
     element.dispatchEvent(new Event("touchstart"));
-    expect(scrollTo).toHaveBeenCalledTimes(2);
+    expect(scrollTo).toHaveBeenCalledTimes(3);
 
     scrollToStart(element, true);
     element.dispatchEvent(new Event("touchstart"));
-    expect(scrollTo).toHaveBeenCalledTimes(4);
+    expect(scrollTo.mock.calls.slice(4)).toEqual(stop);
   });
 
   it("jumps at once when nothing should move", () => {

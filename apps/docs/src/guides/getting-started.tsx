@@ -4,8 +4,7 @@ import { npmVersion } from "../content/on-npm.ts";
 import { nameRegistry } from "../content/recipes.ts";
 import { shadcnFiles } from "../content/shadcn-files.ts";
 import { REGISTRY_URL } from "../content/site.ts";
-import { sourceLine } from "../content/source-line.ts";
-import { files } from "../lists/files.ts";
+import { OLDEST_TYPESCRIPT } from "../content/typescript.ts";
 import { items } from "../lists/items.ts";
 import { CodeBlock } from "../site/code-block";
 import { A, GuideLink, List, Names, Snippet } from "../site/guide-parts";
@@ -104,8 +103,9 @@ export const guide: Guide = {
       content: (
         <>
           <P>
-            Glowyx UI needs React 18.2 or later. The oldest browsers it supports are Chrome and Edge
-            111, Safari 16.4 and Firefox 128, the same as Tailwind CSS v4.
+            Glowyx UI needs React 18.2 or later, and TypeScript {OLDEST_TYPESCRIPT} or later if you
+            use TypeScript. The oldest browsers it supports are Chrome and Edge 111, Safari 16.4 and
+            Firefox 128, the same as Tailwind CSS v4.
           </P>
           <InstallCommand command="npm install glowyx-ui" what="the npm command" />
           <P>
@@ -151,24 +151,37 @@ export const guide: Guide = {
           <P>
             <InlineCode>theme.css</InlineCode> brings the classes of every component, those you
             never use too: more than 150 kB of CSS, gzipped. <InlineCode>theme-only.css</InlineCode>{" "}
-            has the same theme and leaves the classes to you. It needs Tailwind 4.1. With Button
-            alone, the whole stylesheet is then under 10 kB. Add one line for each component:
+            has the same theme without them, and a command of the package names the ones your app
+            needs. With Button alone, the whole stylesheet is then under 10 kB. It takes Tailwind
+            4.1. Put the command in front of your scripts, in <InlineCode>package.json</InlineCode>:
           </P>
+          <CodeBlock
+            lang="json"
+            code={`"scripts": {
+  "dev": "glowyx-ui sources app/glowyx-ui.css --all && next dev",
+  "build": "glowyx-ui sources app/glowyx-ui.css && next build"
+}`}
+          />
+          <P>
+            The file goes next to your main stylesheet. If your app is in{" "}
+            <InlineCode>src/app</InlineCode>, write <InlineCode>src/app/glowyx-ui.css</InlineCode>{" "}
+            in both scripts: with a second <InlineCode>app</InlineCode> folder beside{" "}
+            <InlineCode>src</InlineCode>, Next.js no longer finds your pages.
+          </P>
+          <P>Then import the file that it writes, below the theme:</P>
           <CodeBlock
             lang="css"
             code={`@import "tailwindcss";
 @import "glowyx-ui/theme-only.css";
-@source not "../node_modules/glowyx-ui";
-
-/* Button */
-${sourceLine(files.button ?? [])}`}
+@import "./glowyx-ui.css";`}
           />
           <P>
-            The last line names the files that Button needs, itself first. Leave the others as they
-            are. Each component's page has its line, under Installation, in “For a smaller
-            stylesheet”. The paths suit a stylesheet in a folder beside{" "}
-            <InlineCode>node_modules</InlineCode>, such as <InlineCode>src</InlineCode> or{" "}
-            <InlineCode>app</InlineCode>.
+            For a build, the command reads what your code imports from{" "}
+            <InlineCode>glowyx-ui</InlineCode>. While you develop, <InlineCode>--all</InlineCode>{" "}
+            names every component, so one that you add looks right at once. Both scripts write the
+            file anew, so leave it to <InlineCode>.gitignore</InlineCode>. Is some of your code in
+            another folder, as in a monorepo? Name each one:{" "}
+            <InlineCode>--from . --from ../shared</InlineCode>.
           </P>
           <SubHeading id="without-tailwind">Without Tailwind</SubHeading>
           <P>
@@ -434,11 +447,13 @@ ${sourceLine(files.button ?? [])}`}
           <SubHeading id="versions">Versions</SubHeading>
           <P>
             Until 1.0, names and props may change in a minor version, such as {next.minor}. A patch,
-            such as {next.patch}, never breaks anything. The{" "}
-            <A href="https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md">
-              changelog
-            </A>{" "}
+            such as {next.patch}, never breaks anything. The <A href="/changelog/">changelog</A>{" "}
             lists every change and what to do about it.
+          </P>
+          <P>
+            These docs follow the newest version. If you stay on an older one, open it in the
+            changelog: its page leads to the code and the docs of that time on GitHub. The comments
+            in your editor are always those of the version that you have.
           </P>
           <P>
             To update the package, run <CommandWords command="npm install glowyx-ui@latest" />.
@@ -452,8 +467,8 @@ ${sourceLine(files.button ?? [])}`}
               say when it needs a name.
             </li>
             <li>
-              <GuideLink to="using-templates">Using templates</GuideLink>: copy a whole section or
-              page and put your own words in.
+              <GuideLink to="using-templates">Using sections</GuideLink>: copy a part of a page, or
+              a whole one, and put your own words in.
             </li>
             <Moved id="dark-mode" to="Dark mode">
               : put the class <InlineCode>dark</InlineCode> on the <InlineCode>html</InlineCode>{" "}

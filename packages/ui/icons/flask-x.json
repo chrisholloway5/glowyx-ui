@@ -1,0 +1,17 @@
+{
+  "id": "flask-x",
+  "title": "Flask with cross",
+  "category": "science",
+  "tags": [
+    "test failed",
+    "delete experiment",
+    "cancel experiment",
+    "experiment failed",
+    "close experiment",
+    "delete laboratory",
+    "red build",
+    "failure",
+    "ci"
+  ],
+  "shapes": [{ "part": "flask-beside" }, { "part": "badge-cross" }]
+}

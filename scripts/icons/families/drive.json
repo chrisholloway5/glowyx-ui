@@ -1,0 +1,28 @@
+{
+  "id": "drive",
+  "title": "Drive",
+  "category": "hardware",
+  "names": ["hard drive", "disk"],
+  "shapes": [{ "part": "drive-beside" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "heart",
+    "minus",
+    "search",
+    "lock",
+    "cog",
+    "sync",
+    "down",
+    "up",
+    "zap",
+    "user",
+    "clock",
+    "shield",
+    "code",
+    "question",
+    "key"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "kettle-check",
+  "title": "Kettle with check",
+  "category": "appliances",
+  "tags": [
+    "kettle done",
+    "approved kettle",
+    "confirmed kettle",
+    "kettle complete",
+    "boiling water done",
+    "approved boiling water"
+  ],
+  "shapes": [{ "part": "kettle-beside" }, { "part": "badge-check" }]
+}

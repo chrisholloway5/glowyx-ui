@@ -1,0 +1,14 @@
+{
+  "id": "code-question",
+  "title": "Code with question mark",
+  "category": "development",
+  "tags": [
+    "code help",
+    "unknown code",
+    "code missing",
+    "which code",
+    "source help",
+    "unknown source"
+  ],
+  "shapes": [{ "part": "code-beside" }, { "part": "badge-question" }]
+}

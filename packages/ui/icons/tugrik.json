@@ -1,0 +1,12 @@
+{
+  "id": "tugrik",
+  "title": "Tugrik",
+  "category": "payments",
+  "tags": ["mnt", "mongolia", "money", "currency"],
+  "shapes": [
+    { "role": "line", "line": [5.25, 3.75, 18.75, 3.75] },
+    { "role": "line", "line": [12, 3.75, 12, 20.25] },
+    { "role": "line", "line": [7.5, 13.5, 16.5, 9.75] },
+    { "role": "line", "line": [7.5, 17.25, 16.5, 13.5] }
+  ]
+}

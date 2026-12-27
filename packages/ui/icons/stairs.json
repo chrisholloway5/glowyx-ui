@@ -1,7 +1,7 @@
 {
   "id": "stairs",
   "title": "Stairs",
-  "category": "travel",
+  "category": "buildings",
   "tags": ["staircase", "steps", "floor", "levels", "climb"],
   "mirror": true,
   "shapes": [

@@ -1,0 +1,14 @@
+{
+  "id": "brush-star",
+  "title": "Brush with star",
+  "category": "design",
+  "tags": [
+    "favorite brush",
+    "featured brush",
+    "best brush",
+    "rate brush",
+    "favorite painting",
+    "featured painting"
+  ],
+  "shapes": [{ "part": "brush" }, { "part": "badge-star" }]
+}

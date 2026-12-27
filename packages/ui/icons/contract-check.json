@@ -1,0 +1,14 @@
+{
+  "id": "contract-check",
+  "title": "Contract with check",
+  "category": "business",
+  "tags": [
+    "agreement done",
+    "approved agreement",
+    "confirmed agreement",
+    "agreement complete",
+    "contract done",
+    "approved contract"
+  ],
+  "shapes": [{ "part": "contract" }, { "part": "badge-check" }]
+}

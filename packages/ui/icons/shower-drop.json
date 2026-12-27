@@ -1,0 +1,14 @@
+{
+  "id": "shower-drop",
+  "title": "Shower with drop",
+  "category": "bathroom",
+  "tags": [
+    "shower water",
+    "wet shower",
+    "shower moisture",
+    "shower liquid",
+    "bathroom water",
+    "wet bathroom"
+  ],
+  "shapes": [{ "part": "shower-beside" }, { "part": "badge-drop", "clear": 0, "move": [-4.5, 0] }]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "house",
+  "title": "House",
+  "category": "home",
+  "names": ["home", "property"],
+  "shapes": [{ "part": "home-beside" }],
+  "badges": [
+    "x",
+    "alert",
+    "sync",
+    "pencil",
+    "search",
+    "down",
+    "clock",
+    "up",
+    "star",
+    "share",
+    "swap",
+    "dollar",
+    "snow",
+    "flame",
+    "lock",
+    "drop",
+    "camera",
+    "cog",
+    "music",
+    "info",
+    "question",
+    "trend",
+    "shield",
+    "percent",
+    "flag",
+    "eye",
+    "minus",
+    "ban",
+    "zap",
+    "leaf",
+    "sparkle"
+  ],
+  "own": {
+    "dollar": {
+      "tags": [
+        "mortgage",
+        "household budget",
+        "home price",
+        "home cost",
+        "paid home",
+        "home payment",
+        "home loan",
+        "house",
+        "bank"
+      ]
+    },
+    "info": {
+      "tags": [
+        "tourist info",
+        "about home",
+        "home details",
+        "home information",
+        "more about home",
+        "about property",
+        "help",
+        "city",
+        "map"
+      ]
+    },
+    "trend": {
+      "tags": [
+        "house value",
+        "home growth",
+        "rising home",
+        "home trend",
+        "home performance",
+        "property growth",
+        "appraisal",
+        "price estimate",
+        "mortgage"
+      ]
+    }
+  }
+}

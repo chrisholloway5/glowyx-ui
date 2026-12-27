@@ -100,6 +100,7 @@ export default {
       default: "revert-layer",
       description:
         "How thick the line is, in units of 24 to its width; comet keeps its own. By itself it goes by the size.",
+      part: ["spinner-icon", "spinner-arc"],
     },
   ],
 } as const satisfies Item;

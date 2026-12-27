@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useStore } from "../lib/use-store.js";
 
 const QUERY = "(prefers-reduced-motion: reduce)";
 
@@ -23,5 +23,5 @@ function getServerSnapshot(): boolean {
 export function useReducedMotion(): boolean {
   // A new function each time: React 18 forgets a change that is seen in a render that sets state, and
   // then takes the way back for no change.
-  return useSyncExternalStore(subscribe, () => getSnapshot(), getServerSnapshot);
+  return useStore(subscribe, () => getSnapshot(), getServerSnapshot);
 }

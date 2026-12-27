@@ -1,0 +1,12 @@
+{
+  "id": "gravity",
+  "title": "Gravity",
+  "category": "science",
+  "tags": ["fall", "force", "apple", "physics"],
+  "shapes": [
+    { "role": "body", "circle": [12, 6, 3.75] },
+    { "role": "line", "line": [12, 12.75, 12, 17.25] },
+    { "role": "line", "points": [[9, 14.25], [12, 17.25], [15, 14.25]] },
+    { "role": "line", "line": [3.75, 21.75, 20.25, 21.75] }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "id": "link-off",
   "title": "Link off",
-  "category": "text",
+  "category": "interface",
   "tags": ["unlink", "broken link", "remove link", "detach", "disconnect"],
   "shapes": [
     {

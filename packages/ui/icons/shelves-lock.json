@@ -1,0 +1,20 @@
+{
+  "id": "shelves-lock",
+  "title": "Shelves with lock",
+  "category": "logistics",
+  "tags": [
+    "private shelf",
+    "locked shelf",
+    "protected shelf",
+    "secure shelf",
+    "private stock",
+    "locked stock"
+  ],
+  "shapes": [
+    { "part": "shelves-beside" },
+    { "part": "badge-lock", "clear": 0, "move": [-1.5, -13.5] }
+  ],
+  "allow": {
+    "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+  }
+}

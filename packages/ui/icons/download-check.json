@@ -1,0 +1,14 @@
+{
+  "id": "download-check",
+  "title": "Download with check",
+  "category": "interface",
+  "tags": [
+    "download done",
+    "approved download",
+    "confirmed download",
+    "download complete",
+    "save file done",
+    "approved save file"
+  ],
+  "shapes": [{ "part": "download" }, { "part": "badge-check" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "contract-home",
+  "title": "Contract with house",
+  "category": "business",
+  "tags": [
+    "home agreement",
+    "agreement at home",
+    "household agreement",
+    "house agreement",
+    "home contract",
+    "contract at home"
+  ],
+  "shapes": [{ "part": "contract" }, { "part": "badge-home" }]
+}

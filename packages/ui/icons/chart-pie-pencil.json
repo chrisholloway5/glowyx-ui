@@ -1,0 +1,14 @@
+{
+  "id": "chart-pie-pencil",
+  "title": "Pie chart edit",
+  "category": "charts",
+  "tags": [
+    "edit pie chart",
+    "change pie chart",
+    "rename pie chart",
+    "write pie chart",
+    "edit share of total",
+    "change share of total"
+  ],
+  "shapes": [{ "part": "chart-pie" }, { "part": "badge-pencil" }]
+}

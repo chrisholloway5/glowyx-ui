@@ -1,0 +1,14 @@
+{
+  "id": "postcard-check",
+  "title": "Postcard with check",
+  "category": "mail",
+  "tags": [
+    "postcard done",
+    "approved postcard",
+    "confirmed postcard",
+    "postcard complete",
+    "greeting done",
+    "approved greeting"
+  ],
+  "shapes": [{ "part": "postcard-beside" }, { "part": "badge-check" }]
+}

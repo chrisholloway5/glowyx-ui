@@ -1,0 +1,14 @@
+{
+  "id": "cube-x",
+  "title": "Cube with cross",
+  "category": "design",
+  "tags": [
+    "delete 3d model",
+    "cancel 3d model",
+    "3d model failed",
+    "close 3d model",
+    "delete object",
+    "cancel object"
+  ],
+  "shapes": [{ "part": "cube" }, { "part": "badge-cross" }]
+}

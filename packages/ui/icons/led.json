@@ -1,0 +1,16 @@
+{
+  "id": "led",
+  "title": "LED",
+  "category": "electronics",
+  "tags": ["light emitting diode", "circuit symbol", "indicator", "schematic"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 15, 5.25, 15] },
+    { "role": "line", "line": [14.25, 15, 21.75, 15] },
+    { "role": "body", "points": [[5.25, 9.75], [14.25, 15], [5.25, 20.25]], "close": true },
+    { "role": "line", "line": [14.25, 9.75, 14.25, 20.25] },
+    { "role": "line", "line": [9, 7.25, 12.75, 3.5] },
+    { "role": "line", "points": [[9.75, 3.5], [12.75, 3.5], [12.75, 6.5]] },
+    { "role": "line", "line": [17, 7.75, 20.25, 4.5] },
+    { "role": "line", "points": [[17.25, 4.5], [20.25, 4.5], [20.25, 7.5]] }
+  ]
+}

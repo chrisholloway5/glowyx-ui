@@ -19,9 +19,11 @@ const icon = <svg viewBox="0 0 24 24" aria-hidden="true" />;
 interface ListProps extends Partial<SelectionBarProps> {
   id: string;
   rows: number;
+  /** Other actions, in words alone. */
+  actions?: string[] | undefined;
 }
 
-function List({ id, rows, ...props }: ListProps) {
+function List({ id, rows, actions, ...props }: ListProps) {
   const [ids, setIds] = useState(() => Array.from({ length: rows }, (_, at) => at));
   const [selected, setSelected] = useState<number[]>([]);
   const [asks, setAsks] = useState(false);
@@ -51,8 +53,8 @@ function List({ id, rows, ...props }: ListProps) {
       >
         <SelectionBarCount />
         <SelectionBarActions>
-          {names.map((name) => (
-            <SelectionBarAction key={name} icon={icon}>
+          {(actions ?? names).map((name) => (
+            <SelectionBarAction key={name} icon={actions ? undefined : icon}>
               {name}
             </SelectionBarAction>
           ))}
@@ -80,6 +82,24 @@ function List({ id, rows, ...props }: ListProps) {
   );
 }
 
+/** An action whose words get longer as it is pressed. */
+function Words() {
+  const [isOn, setIsOn] = useState(false);
+  return (
+    <section data-testid="words">
+      <SelectionBar locale="en" count={2} total={12}>
+        <SelectionBarCount />
+        <SelectionBarActions>
+          <SelectionBarAction>Share</SelectionBarAction>
+          <SelectionBarAction onClick={() => setIsOn(!isOn)}>
+            {isOn ? "Tell nobody about these any more" : "Follow"}
+          </SelectionBarAction>
+        </SelectionBarActions>
+      </SelectionBar>
+    </section>
+  );
+}
+
 function App() {
   const [width, setWidth] = useState(300);
   return (
@@ -101,6 +121,8 @@ function App() {
           </div>
         }
       />
+      <Words />
+      <List id="few" rows={3} total={3} actions={["Approve", "Reject"]} />
       <List id="long" rows={60} />
     </main>
   );

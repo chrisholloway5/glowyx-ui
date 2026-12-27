@@ -55,6 +55,22 @@ export function setReducedMotion(on: boolean): void {
   }
 }
 
+/** What a test last said of an element, for observers that come to it later. */
+const inViewport = new WeakMap<Element, boolean>();
+
+const intersection = (target: Element, isIntersecting: boolean): IntersectionObserverEntry => {
+  const rect = target.getBoundingClientRect();
+  return {
+    target,
+    isIntersecting,
+    intersectionRatio: isIntersecting ? 1 : 0,
+    boundingClientRect: rect,
+    intersectionRect: rect,
+    rootBounds: null,
+    time: performance.now(),
+  };
+};
+
 export class MockIntersectionObserver implements IntersectionObserver {
   static readonly instances = new Set<MockIntersectionObserver>();
 
@@ -74,8 +90,14 @@ export class MockIntersectionObserver implements IntersectionObserver {
     MockIntersectionObserver.instances.add(this);
   }
 
+  /** Like a browser's it speaks once by itself, though only of what `triggerIntersection` has told. */
   observe(target: Element): void {
     this.elements.add(target);
+    if (!inViewport.has(target)) return;
+    setTimeout(() => {
+      if (!this.elements.has(target)) return;
+      this.callback([intersection(target, inViewport.get(target) === true)], this);
+    });
   }
 
   unobserve(target: Element): void {
@@ -94,19 +116,9 @@ export class MockIntersectionObserver implements IntersectionObserver {
 
 /** Tell every mocked IntersectionObserver watching `el` that it entered or left the viewport. */
 export function triggerIntersection(el: Element, isIntersecting: boolean): void {
-  for (const observer of MockIntersectionObserver.instances) {
-    if (!observer.elements.has(el)) continue;
-    const rect = el.getBoundingClientRect();
-    const entry: IntersectionObserverEntry = {
-      target: el,
-      isIntersecting,
-      intersectionRatio: isIntersecting ? 1 : 0,
-      boundingClientRect: rect,
-      intersectionRect: rect,
-      rootBounds: null,
-      time: performance.now(),
-    };
-    observer.callback([entry], observer);
+  inViewport.set(el, isIntersecting);
+  for (const observer of [...MockIntersectionObserver.instances]) {
+    if (observer.elements.has(el)) observer.callback([intersection(el, isIntersecting)], observer);
   }
 }
 

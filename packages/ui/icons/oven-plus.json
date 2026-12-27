@@ -1,0 +1,10 @@
+{
+  "id": "oven-plus",
+  "title": "Oven with plus",
+  "category": "appliances",
+  "tags": ["add oven", "new oven", "create oven", "extra oven", "add stove", "new stove"],
+  "shapes": [
+    { "part": "oven-blank" },
+    { "part": "badge-plus", "inside": true, "move": [-6.75, -3] }
+  ]
+}

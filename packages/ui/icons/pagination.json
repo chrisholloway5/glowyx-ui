@@ -1,0 +1,11 @@
+{
+  "id": "pagination",
+  "title": "Pagination",
+  "category": "interface",
+  "tags": ["pages", "next page", "numbers", "list"],
+  "shapes": [
+    { "role": "line", "points": [[6.75, 7.5], [2.25, 12], [6.75, 16.5]] },
+    { "role": "body", "rect": [9.75, 9.75, 4.5, 4.5, 1.25] },
+    { "role": "line", "points": [[17.25, 7.5], [21.75, 12], [17.25, 16.5]] }
+  ]
+}

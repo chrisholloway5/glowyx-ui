@@ -117,6 +117,7 @@ export default {
   usage:
     'export function Answer({ html }: { html: string }) {\n  return (\n    <LinkGuard trusted={["docs.example.com"]}>\n      <div dangerouslySetInnerHTML={{ __html: html }} />\n    </LinkGuard>\n  );\n}',
   examples: ["link-guard-basic", "link-guard-mismatch", "link-guard-trusted"],
+  picture: { press: "the timetable" },
   exampleTitles: {
     "link-guard-basic": "An answer with two links",
     "link-guard-mismatch": "Words that name another site",

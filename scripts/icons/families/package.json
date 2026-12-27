@@ -1,0 +1,103 @@
+{
+  "id": "package",
+  "title": "Package",
+  "category": "logistics",
+  "names": [
+    "parcel",
+    "box"
+  ],
+  "shapes": [
+    {
+      "part": "package"
+    }
+  ],
+  "badges": [
+    "alert",
+    "pencil",
+    "minus",
+    "medical",
+    "snow",
+    "clock",
+    "flame",
+    "star",
+    "leaf",
+    "zap",
+    "user",
+    "swap",
+    "lock",
+    "list",
+    "dollar",
+    "drop",
+    "percent",
+    "share",
+    "down",
+    "up",
+    "sync",
+    "undo",
+    "right",
+    "left",
+    "question",
+    "cog",
+    "pin",
+    "home",
+    "shield",
+    "bell",
+    "ban",
+    "sparkle",
+    "flag"
+  ],
+  "own": {
+    "sync": {
+      "tags": [
+        "subscription box",
+        "refresh parcel",
+        "sync parcel",
+        "update parcel",
+        "renew parcel",
+        "refresh box",
+        "monthly",
+        "surprise",
+        "delivery"
+      ]
+    },
+    "undo": {
+      "tags": [
+        "return policy",
+        "restore parcel",
+        "undo parcel",
+        "return parcel",
+        "revert parcel",
+        "restore box",
+        "send back",
+        "refund",
+        "30 days"
+      ]
+    },
+    "question": {
+      "tags": [
+        "box lost",
+        "parcel help",
+        "unknown parcel",
+        "parcel missing",
+        "which parcel",
+        "box help",
+        "missing parcel",
+        "question",
+        "search"
+      ]
+    },
+    "pin": {
+      "tags": [
+        "geocaching",
+        "parcel location",
+        "parcel place",
+        "nearby parcel",
+        "track parcel",
+        "box location",
+        "treasure",
+        "gps",
+        "hide"
+      ]
+    }
+  }
+}

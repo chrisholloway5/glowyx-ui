@@ -1,0 +1,7 @@
+{
+  "id": "heart-down",
+  "title": "Heart with arrow down",
+  "category": "favorites",
+  "tags": ["download like", "like down", "save like", "lower like", "download love", "love down"],
+  "shapes": [{ "part": "heart" }, { "part": "badge-arrow-down" }]
+}

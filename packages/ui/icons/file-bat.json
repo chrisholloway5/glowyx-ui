@@ -1,0 +1,7 @@
+{
+  "id": "file-bat",
+  "title": "BAT file",
+  "category": "files",
+  "tags": ["batch", "commands", "windows script", "automation"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["BAT", 12, 14.25] }]
+}

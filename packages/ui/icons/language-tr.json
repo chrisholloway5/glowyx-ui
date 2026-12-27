@@ -1,0 +1,7 @@
+{
+  "id": "language-tr",
+  "title": "Turkish",
+  "category": "letters",
+  "tags": ["tr", "language", "turkey", "turkce", "istanbul"],
+  "shapes": [{ "part": "bubble-word" }, { "role": "cut", "letters": ["TR", 12, 7.5] }]
+}

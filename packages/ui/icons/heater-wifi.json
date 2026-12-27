@@ -1,0 +1,14 @@
+{
+  "id": "heater-wifi",
+  "title": "Heater with wireless signal",
+  "category": "appliances",
+  "tags": [
+    "wireless radiator",
+    "connected radiator",
+    "smart radiator",
+    "radiator online",
+    "wireless heating",
+    "connected heating"
+  ],
+  "shapes": [{ "part": "heater" }, { "part": "badge-wifi" }]
+}

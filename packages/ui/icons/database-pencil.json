@@ -1,0 +1,14 @@
+{
+  "id": "database-pencil",
+  "title": "Database edit",
+  "category": "data",
+  "tags": [
+    "edit records",
+    "change records",
+    "rename records",
+    "write records",
+    "edit storage",
+    "change storage"
+  ],
+  "shapes": [{ "part": "database" }, { "part": "badge-pencil" }]
+}

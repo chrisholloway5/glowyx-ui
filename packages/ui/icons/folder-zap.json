@@ -1,0 +1,14 @@
+{
+  "id": "folder-zap",
+  "title": "Folder with bolt",
+  "category": "files",
+  "tags": [
+    "fast directory",
+    "instant directory",
+    "directory power",
+    "directory automation",
+    "fast files",
+    "instant files"
+  ],
+  "shapes": [{ "part": "folder" }, { "part": "badge-bolt" }]
+}

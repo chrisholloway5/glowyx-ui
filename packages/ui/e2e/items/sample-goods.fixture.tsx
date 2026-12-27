@@ -4,9 +4,9 @@ import { createRoot } from "react-dom/client";
 import {
   SampleGood,
   type SampleGoodView,
-  ShopPicture,
   sampleGoodNames,
 } from "../../src/components/ui/sample-goods.js";
+import { ShopPicture } from "../../src/components/ui/shop-picture.js";
 
 const views: readonly SampleGoodView[] = ["front", "back", "detail", "in-use", "in-scale"];
 const colors = [

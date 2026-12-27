@@ -1,0 +1,14 @@
+{
+  "id": "pizza-x",
+  "title": "Pizza with cross",
+  "category": "food",
+  "tags": [
+    "delete pizza",
+    "cancel pizza",
+    "pizza failed",
+    "close pizza",
+    "delete slice",
+    "cancel slice"
+  ],
+  "shapes": [{ "part": "pizza" }, { "part": "badge-cross" }]
+}

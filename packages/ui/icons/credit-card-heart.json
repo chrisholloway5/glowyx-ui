@@ -1,0 +1,14 @@
+{
+  "id": "credit-card-heart",
+  "title": "Credit card with heart",
+  "category": "payments",
+  "tags": [
+    "loved bank card",
+    "liked bank card",
+    "bank card wishlist",
+    "health bank card",
+    "loved payment card",
+    "liked payment card"
+  ],
+  "shapes": [{ "part": "card" }, { "part": "badge-heart" }]
+}

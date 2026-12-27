@@ -1,0 +1,8 @@
+{
+  "id": "ad-click",
+  "title": "Ad click",
+  "category": "marketing",
+  "tags": ["cost per click", "banner", "conversion", "paid"],
+  "shapes": [{ "part": "ad-beside" }, { "part": "cursor-mini" }],
+  "allow": { "opening": "the eye of the A may close: the letters are read all the same" }
+}

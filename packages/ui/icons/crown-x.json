@@ -1,0 +1,14 @@
+{
+  "id": "crown-x",
+  "title": "Crown with cross",
+  "category": "favorites",
+  "tags": [
+    "delete crown",
+    "cancel crown",
+    "crown failed",
+    "close crown",
+    "delete premium",
+    "cancel premium"
+  ],
+  "shapes": [{ "part": "crown" }, { "part": "badge-cross" }]
+}

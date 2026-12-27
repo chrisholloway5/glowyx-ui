@@ -1,0 +1,14 @@
+{
+  "id": "container-check",
+  "title": "Container with check",
+  "category": "logistics",
+  "tags": [
+    "shipping container done",
+    "approved shipping container",
+    "confirmed shipping container",
+    "shipping container complete",
+    "freight done",
+    "approved freight"
+  ],
+  "shapes": [{ "part": "container" }, { "part": "badge-check" }]
+}

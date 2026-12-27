@@ -1,0 +1,14 @@
+{
+  "id": "glass-water-heart",
+  "title": "Glass of water with heart",
+  "category": "drinks",
+  "tags": [
+    "loved water",
+    "liked water",
+    "water wishlist",
+    "health water",
+    "loved glass",
+    "liked glass"
+  ],
+  "shapes": [{ "part": "glass-water" }, { "part": "badge-heart" }]
+}

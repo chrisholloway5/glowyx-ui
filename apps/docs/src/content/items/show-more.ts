@@ -94,6 +94,7 @@ export default {
   </p>
 </ShowMore>`,
   examples: ["show-more-text", "show-more-block", "show-more-reviews", "show-more-own-button"],
+  picture: { example: "show-more-reviews", press: false },
   exampleTitles: {
     "show-more-text": "A text of several paragraphs",
     "show-more-block": "A block cut at a height",

@@ -1,0 +1,33 @@
+{
+  "id": "wind-turbine",
+  "title": "Wind turbine",
+  "category": "energy",
+  "names": ["wind power", "wind energy"],
+  "shapes": [{ "part": "wind-turbine-beside" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "zap",
+    "search",
+    "leaf",
+    "clock",
+    "pin",
+    "lock",
+    "dollar"
+  ],
+  "own": {
+    "alert": { "allow": { "gap": "the blades and the tower meet at the hub" } },
+    "check": { "allow": { "gap": "the blades and the tower meet at the hub" } },
+    "clock": { "allow": { "gap": "the blades and the tower meet at the hub" } },
+    "dollar": { "allow": { "gap": "the blades and the tower meet at the hub" } },
+    "leaf": { "allow": { "gap": "the blades and the tower meet at the hub" } },
+    "lock": { "allow": { "gap": "the blades and the tower meet at the hub" } },
+    "pin": { "allow": { "gap": "the blades and the tower meet at the hub" } },
+    "plus": { "allow": { "gap": "the blades and the tower meet at the hub" } },
+    "search": { "allow": { "gap": "the blades and the tower meet at the hub" } },
+    "x": { "allow": { "gap": "the blades and the tower meet at the hub" } },
+    "zap": { "allow": { "gap": "the blades and the tower meet at the hub" } }
+  }
+}

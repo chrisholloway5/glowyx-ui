@@ -1,0 +1,17 @@
+{
+  "id": "moon-music",
+  "title": "Moon with note",
+  "category": "weather",
+  "tags": [
+    "night music",
+    "night song",
+    "night sound",
+    "night audio",
+    "dark mode music",
+    "dark mode song"
+  ],
+  "shapes": [
+    { "part": "moon" },
+    { "part": "badge-music", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

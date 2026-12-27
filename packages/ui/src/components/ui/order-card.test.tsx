@@ -12,6 +12,8 @@ import {
   type OrderCardProps,
   OrderCardStatus,
 } from "./order-card.js";
+// The card fetches it after the page. Here it is ready, or a busy computer would load it within the test's wait.
+import "./menu.js";
 
 const order: OrderCardProps = {
   number: 10482,

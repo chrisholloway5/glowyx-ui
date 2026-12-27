@@ -1,0 +1,7 @@
+{
+  "id": "math-intersection",
+  "title": "Set intersection",
+  "category": "math",
+  "tags": ["common", "set theory", "sign", "both"],
+  "shapes": [{ "role": "line", "path": "M5.25 20.25v-9.75a6.75 6.75 0 0 1 13.5 0v9.75" }]
+}

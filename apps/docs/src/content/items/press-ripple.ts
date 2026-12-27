@@ -65,6 +65,7 @@ export default {
     "press-ripple-icon-button",
     "press-ripple-card-link",
   ],
+  picture: { example: "press-ripple-card-link", press: "Round the reservoir", after: 60 },
   exampleTitles: {
     "press-ripple-list-row": "Rows on a phone",
     "press-ripple-icon-button": "From the middle",

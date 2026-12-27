@@ -13,6 +13,8 @@ import {
   OrderSummaryRows,
   OrderSummaryTotal,
 } from "./order-summary.js";
+// The summary fetches it after the page. Here it is ready, or a busy computer would load it within the test's wait.
+import "./popover.js";
 
 const delivery: OrderSummaryRowOwnProps = { label: "Delivery", value: "4.90" };
 

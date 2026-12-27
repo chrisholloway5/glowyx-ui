@@ -1,0 +1,7 @@
+{
+  "id": "egg-plus",
+  "title": "Egg with plus",
+  "category": "food",
+  "tags": ["add egg", "new egg", "create egg", "extra egg", "add protein", "new protein"],
+  "shapes": [{ "part": "egg" }, { "part": "badge-plus" }]
+}

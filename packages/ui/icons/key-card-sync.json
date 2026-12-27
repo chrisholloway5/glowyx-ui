@@ -1,0 +1,14 @@
+{
+  "id": "key-card-sync",
+  "title": "Key card with round arrow",
+  "category": "travel",
+  "tags": [
+    "refresh key card",
+    "sync key card",
+    "update key card",
+    "renew key card",
+    "refresh hotel key",
+    "sync hotel key"
+  ],
+  "shapes": [{ "part": "key-card" }, { "part": "badge-sync" }]
+}

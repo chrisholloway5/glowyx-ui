@@ -1,0 +1,17 @@
+{
+  "id": "oven-clock",
+  "title": "Oven with clock",
+  "category": "appliances",
+  "tags": [
+    "oven history",
+    "recent oven",
+    "scheduled oven",
+    "oven time",
+    "stove history",
+    "recent stove"
+  ],
+  "shapes": [
+    { "part": "oven-blank" },
+    { "part": "badge-clock", "inside": true, "move": [-6.75, -3] }
+  ]
+}

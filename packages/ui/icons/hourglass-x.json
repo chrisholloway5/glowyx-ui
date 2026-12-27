@@ -1,0 +1,15 @@
+{
+  "id": "hourglass-x",
+  "title": "Hourglass with cross",
+  "category": "time",
+  "tags": [
+    "delete waiting",
+    "cancel waiting",
+    "waiting failed",
+    "close waiting",
+    "delete time left",
+    "cancel time left"
+  ],
+  "shapes": [{ "part": "hourglass-beside" }, { "part": "badge-cross" }],
+  "allow": { "line": "the caps reach past the glass on both sides, and that shows in solid" }
+}

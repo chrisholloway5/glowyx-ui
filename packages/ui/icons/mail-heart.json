@@ -1,0 +1,14 @@
+{
+  "id": "mail-heart",
+  "title": "Mail with heart",
+  "category": "mail",
+  "tags": [
+    "loved email",
+    "liked email",
+    "email wishlist",
+    "health email",
+    "loved message",
+    "liked message"
+  ],
+  "shapes": [{ "part": "mail" }, { "part": "badge-heart" }]
+}

@@ -188,4 +188,12 @@ export default {
   ],
   accessibility:
     "A TagGroup is a group with a name and a list in it, so a screen reader says how many tags there are. Each cross is a button of its own, named after its tag, and takes a press on 24px in every size. When a tag has gone, the focus goes to the next one, else to the one before, else to the group, and a screen reader hears that it has gone. A text that is too long for its place is cut, with all of it in the title.",
+  variables: [
+    {
+      name: "--glowyx-tag-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.75)",
+      description: "The corner.",
+    },
+  ],
 } as const satisfies Item;

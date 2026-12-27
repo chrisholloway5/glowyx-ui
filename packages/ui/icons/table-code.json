@@ -1,0 +1,14 @@
+{
+  "id": "table-code",
+  "title": "Table with angle brackets",
+  "category": "text",
+  "tags": [
+    "table code",
+    "table source",
+    "embed table",
+    "developer table",
+    "spreadsheet code",
+    "spreadsheet source"
+  ],
+  "shapes": [{ "part": "table" }, { "part": "badge-code" }]
+}

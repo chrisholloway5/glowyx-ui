@@ -103,10 +103,10 @@ function widthOf(text: string): number {
 }
 
 const lineClasses = {
-  2: "[--glowyx-drop-cap-lines:2]",
-  3: "[--glowyx-drop-cap-lines:3]",
-  4: "[--glowyx-drop-cap-lines:4]",
-  5: "[--glowyx-drop-cap-lines:5]",
+  2: "[--drop-cap-lines:var(--glowyx-drop-cap-lines,2)]",
+  3: "[--drop-cap-lines:var(--glowyx-drop-cap-lines,3)]",
+  4: "[--drop-cap-lines:var(--glowyx-drop-cap-lines,4)]",
+  5: "[--drop-cap-lines:var(--glowyx-drop-cap-lines,5)]",
 } as const;
 
 /*
@@ -116,16 +116,16 @@ const lineClasses = {
  */
 const metrics = cn(
   "[--glowyx-drop-cap-body:1cap] [--glowyx-drop-cap-ratio:0.7]",
-  "[&:is(:lang(ja),:lang(zh),:lang(ko))]:[--glowyx-drop-cap-body:0.88em] [&:is(:lang(ja),:lang(zh),:lang(ko))]:[--glowyx-drop-cap-lines:2] [&:is(:lang(ja),:lang(zh),:lang(ko))]:[--glowyx-drop-cap-ratio:0.88]",
+  "[&:is(:lang(ja),:lang(zh),:lang(ko))]:[--glowyx-drop-cap-body:0.88em] [&:is(:lang(ja),:lang(zh),:lang(ko))]:[--drop-cap-lines:var(--glowyx-drop-cap-lines,2)] [&:is(:lang(ja),:lang(zh),:lang(ko))]:[--glowyx-drop-cap-ratio:0.88]",
 );
 const letterSize =
-  "first-letter:text-[length:calc(((var(--glowyx-drop-cap-lines)-1)*1lh+var(--glowyx-drop-cap-body))/var(--glowyx-drop-cap-ratio))] first-letter:[font-size-adjust:cap-height_var(--glowyx-drop-cap-ratio)]";
+  "first-letter:text-[length:calc(((var(--drop-cap-lines)-1)*1lh+var(--glowyx-drop-cap-body))/var(--glowyx-drop-cap-ratio))] first-letter:[font-size-adjust:cap-height_var(--glowyx-drop-cap-ratio)]";
 
 /** A float as tall as its lines, with the capital in its middle. */
 const float = cn(
   letterSize,
   // A little less room below than above, or a fraction of a pixel takes one line more.
-  "first-letter:float-start first-letter:me-[0.1em] first-letter:-mb-[0.05em] first-letter:leading-[calc(var(--glowyx-drop-cap-lines)*1lh)]",
+  "first-letter:float-start first-letter:me-[0.1em] first-letter:-mb-[0.05em] first-letter:leading-[calc(var(--drop-cap-lines)*1lh)]",
 );
 /** Firefox makes such a float as tall as the letter that is drawn, so the rest is a margin there. */
 const firefoxMargin =
@@ -135,8 +135,8 @@ const firefoxMargin =
  * off the middle. They also leave room for the tail of a Q. What the float needs is taken back.
  */
 const initial = cn(
-  "supports-[(initial-letter:2)_or_(-webkit-initial-letter:2)]:first-letter:float-none supports-[(initial-letter:2)_or_(-webkit-initial-letter:2)]:first-letter:[-webkit-initial-letter:var(--glowyx-drop-cap-lines)] supports-[(initial-letter:2)_or_(-webkit-initial-letter:2)]:first-letter:[initial-letter:var(--glowyx-drop-cap-lines)]",
-  "supports-[(initial-letter:2)_or_(-webkit-initial-letter:2)]:first-letter:me-[calc(var(--glowyx-drop-cap-lines)*0.07lh)] supports-[(initial-letter:2)_or_(-webkit-initial-letter:2)]:first-letter:mb-0",
+  "supports-[(initial-letter:2)_or_(-webkit-initial-letter:2)]:first-letter:float-none supports-[(initial-letter:2)_or_(-webkit-initial-letter:2)]:first-letter:[-webkit-initial-letter:var(--drop-cap-lines)] supports-[(initial-letter:2)_or_(-webkit-initial-letter:2)]:first-letter:[initial-letter:var(--drop-cap-lines)]",
+  "supports-[(initial-letter:2)_or_(-webkit-initial-letter:2)]:first-letter:me-[calc(var(--drop-cap-lines)*0.07lh)] supports-[(initial-letter:2)_or_(-webkit-initial-letter:2)]:first-letter:mb-0",
   "supports-[(initial-letter:2)_or_(-webkit-initial-letter:2)]:first-letter:text-[length:1em] supports-[(initial-letter:2)_or_(-webkit-initial-letter:2)]:first-letter:leading-[inherit] supports-[(initial-letter:2)_or_(-webkit-initial-letter:2)]:first-letter:[font-size-adjust:none]",
 );
 
@@ -157,7 +157,7 @@ const variants = {
   box: cn(
     float,
     initial,
-    "first-letter:rounded-md first-letter:[padding:calc((1lh-var(--glowyx-drop-cap-ratio)*1em)/2)_0.14em] first-letter:[print-color-adjust:exact]",
+    "first-letter:rounded-(--glowyx-drop-cap-radius,--theme(--radius-md)) first-letter:[padding:calc((1lh-var(--glowyx-drop-cap-ratio)*1em)/2)_0.14em] first-letter:[print-color-adjust:exact]",
     "supports-[(initial-letter:2)_or_(-webkit-initial-letter:2)]:first-letter:[padding:calc((1lh-1cap)/2-1px)_0.5em] supports-[(initial-letter:2)_or_(-webkit-initial-letter:2)]:first-letter:-mb-[0.15em]",
   ),
 } as const;
@@ -168,7 +168,7 @@ const glow =
 
 const tones = {
   default: "first-letter:text-foreground",
-  primary: "first-letter:text-primary",
+  primary: "first-letter:text-(color:--glowyx-drop-cap-fill,--theme(--color-primary))",
   glow: cn(
     glow,
     "first-letter:bg-clip-text first-letter:text-transparent forced-colors:first-letter:bg-none forced-colors:first-letter:text-[CanvasText] print:first-letter:[print-color-adjust:exact]",
@@ -177,7 +177,8 @@ const tones = {
 
 const boxTones = {
   default: "first-letter:bg-foreground first-letter:text-background",
-  primary: "first-letter:bg-primary first-letter:text-primary-foreground",
+  primary:
+    "first-letter:bg-(--glowyx-drop-cap-fill,--theme(--color-primary)) first-letter:text-primary-foreground",
   glow: cn(glow, "first-letter:text-background"),
 } as const;
 

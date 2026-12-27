@@ -120,6 +120,17 @@ describe("createMediaStore", () => {
     expect(store.getState()).toMatchObject({ duration: null, live: true });
   });
 
+  it("doesn't ask where it can go before anything is known: WebKit on Linux would keep a length of 0", () => {
+    const { store, element } = attached({ duration: Number.NaN, readyState: 0 });
+    const asked = vi.fn(() => ranges([0, 60]));
+    Object.defineProperty(element, "seekable", { get: asked, configurable: true });
+    tell(element, "loadstart");
+    expect(asked).not.toHaveBeenCalled();
+    expect(store.getState().seekable).toBeNull();
+    tell(element, "loadedmetadata", { duration: 60, readyState: 1 });
+    expect(store.getState().seekable).toEqual({ start: 0, end: 60 });
+  });
+
   it("says that the browser refused to start, until it plays", async () => {
     const { store, element, actions } = attached({ play: refusal("NotAllowedError") });
     actions.play();

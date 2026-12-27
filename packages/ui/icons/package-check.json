@@ -1,7 +1,7 @@
 {
   "id": "package-check",
   "title": "Package with check",
-  "category": "commerce",
+  "category": "logistics",
   "tags": ["delivered", "received", "in stock", "shipped"],
   "shapes": [
     {

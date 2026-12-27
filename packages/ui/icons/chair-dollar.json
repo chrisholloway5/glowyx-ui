@@ -1,0 +1,10 @@
+{
+  "id": "chair-dollar",
+  "title": "Chair with dollar sign",
+  "category": "furniture",
+  "tags": ["chair price", "chair cost", "paid chair", "chair payment", "seat price", "seat cost"],
+  "shapes": [
+    { "part": "chair-beside" },
+    { "part": "badge-dollar", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

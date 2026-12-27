@@ -1,0 +1,14 @@
+{
+  "id": "terminal-user",
+  "title": "Terminal with person",
+  "category": "development",
+  "tags": [
+    "my command line",
+    "assigned command line",
+    "command line owner",
+    "personal command line",
+    "my console",
+    "assigned console"
+  ],
+  "shapes": [{ "part": "terminal-beside" }, { "part": "badge-user" }]
+}

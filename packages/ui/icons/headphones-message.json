@@ -1,0 +1,17 @@
+{
+  "id": "headphones-message",
+  "title": "Headphones with speech bubble",
+  "category": "audio",
+  "tags": [
+    "headphones comment",
+    "headphones chat",
+    "headphones feedback",
+    "discuss headphones",
+    "headset comment",
+    "headset chat"
+  ],
+  "shapes": [
+    { "part": "headphones-around" },
+    { "part": "badge-message", "clear": 0, "move": [-6.75, -3] }
+  ]
+}

@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { fingersOn } from "./fingers.js";
 import type {} from "./reactions.fixture.js";
 
 const open = fixture("../items/reactions.fixture");
@@ -59,12 +60,12 @@ test.describe("with a finger", () => {
     await open(page);
     const box = await reaction(page, "Love").boundingBox();
     if (!box) throw new Error("It has no box");
-    const client = await page.context().newCDPSession(page);
+    const glass = await fingersOn(page);
     const touchPoints = [{ x: box.x + 10, y: box.y + 10 }];
-    await client.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints });
+    await glass("touchStart", touchPoints);
     const names = page.locator("[data-slot=tooltip-content]");
     await expect(names).toHaveText("Ana Silva and 3 others");
-    await client.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await glass("touchEnd", []);
     await page.waitForTimeout(100);
     await expect(names).toBeVisible();
     expect(await sent(page)).toEqual([]);

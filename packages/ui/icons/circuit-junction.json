@@ -1,0 +1,11 @@
+{
+  "id": "circuit-junction",
+  "title": "Joined wires",
+  "category": "electronics",
+  "tags": ["junction", "node", "connection", "schematic"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 12, 21.75, 12] },
+    { "role": "line", "line": [12, 2.25, 12, 21.75] },
+    { "role": "dot", "circle": [12, 12, 3] }
+  ]
+}

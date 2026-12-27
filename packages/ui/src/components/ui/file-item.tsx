@@ -178,14 +178,19 @@ export type FileItemProps = FileItemOwnProps & Omit<PartProps<"div">, "children"
 
 const layouts = {
   row: {
-    base: "flex items-center gap-3 rounded-lg",
-    sm: "min-h-10 px-2 py-0.5",
-    md: "min-h-12 px-2.5 py-1",
-    lg: "min-h-14 px-3 py-1",
+    base: "flex items-center gap-3 rounded-(--glowyx-file-item-radius,--theme(--radius-lg))",
+    sm: "min-h-(--glowyx-file-item-height,--spacing(10)) px-2 py-0.5",
+    md: "min-h-(--glowyx-file-item-height,--spacing(12)) px-2.5 py-1",
+    lg: "min-h-(--glowyx-file-item-height,--spacing(14)) px-3 py-1",
   },
-  tile: { base: "flex max-w-full flex-col rounded-lg", sm: "w-32", md: "w-40", lg: "w-48" },
+  tile: {
+    base: "flex max-w-full flex-col rounded-(--glowyx-file-item-radius,--theme(--radius-lg))",
+    sm: "w-(--glowyx-file-item-tile-width,--spacing(32))",
+    md: "w-(--glowyx-file-item-tile-width,--spacing(40))",
+    lg: "w-(--glowyx-file-item-tile-width,--spacing(48))",
+  },
   chip: {
-    base: "inline-flex max-w-full items-center rounded-md align-middle",
+    base: "inline-flex max-w-full items-center rounded-(--glowyx-file-item-radius,--theme(--radius-md)) align-middle",
     sm: "min-h-7 gap-1 ps-1 pe-2",
     md: "min-h-8 gap-1.5 ps-1.5 pe-2.5",
     lg: "min-h-10 gap-2 ps-2 pe-3",
@@ -301,7 +306,12 @@ export const FileItem = forwardRef<HTMLDivElement, FileItemProps>(function FileI
 
   const note = uploading ? (
     // The progress bar says it to screen readers.
-    <span data-slot="file-item-size" aria-hidden="true" className="tabular-nums">
+    <span
+      data-slot="file-item-size"
+      aria-hidden="true"
+      className="tabular-nums"
+      suppressHydrationWarning
+    >
       {chip ? percent : labels.uploading(percent)}
     </span>
   ) : state === "error" || missing ? (
@@ -350,7 +360,7 @@ export const FileItem = forwardRef<HTMLDivElement, FileItemProps>(function FileI
       {/* Its long form is read after the name. Something always stands here, so the height stays. */}
       {(known || !hasDetail) && (known || !chip) && (
         <span data-slot="file-item-size" aria-hidden="true" className="tabular-nums">
-          <bdi>{known || kind}</bdi>
+          <bdi suppressHydrationWarning>{known || kind}</bdi>
         </span>
       )}
       {known && hasDetail && <span aria-hidden="true">{"\u00a0· "}</span>}
@@ -410,7 +420,7 @@ export const FileItem = forwardRef<HTMLDivElement, FileItemProps>(function FileI
         className={cn(
           chip && "size-5 rounded-xs",
           layout === "tile" &&
-            "rounded-t-[calc(var(--radius)-1px)] border-border border-b bg-muted/60",
+            "rounded-t-[calc(var(--glowyx-file-item-radius,var(--radius))-1px)] border-border border-b bg-muted/60",
           missing && "opacity-50",
         )}
       />
@@ -445,6 +455,7 @@ export const FileItem = forwardRef<HTMLDivElement, FileItemProps>(function FileI
           <span
             data-slot="file-item-words"
             className="sr-only"
+            suppressHydrationWarning
           >{`, ${facts.filter(Boolean).join(", ")}`}</span>
         </span>
         <span

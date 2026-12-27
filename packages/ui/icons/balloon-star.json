@@ -1,0 +1,14 @@
+{
+  "id": "balloon-star",
+  "title": "Balloon with star",
+  "category": "events",
+  "tags": [
+    "favorite balloon",
+    "featured balloon",
+    "best balloon",
+    "rate balloon",
+    "favorite party",
+    "featured party"
+  ],
+  "shapes": [{ "part": "balloon" }, { "part": "badge-star" }]
+}

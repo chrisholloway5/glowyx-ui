@@ -1,0 +1,12 @@
+{
+  "id": "note-rest",
+  "title": "Quarter rest",
+  "category": "music",
+  "tags": ["pause", "silence", "notation", "music"],
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M8.25 2.25l6.75 7.5c-4.75 3-4 5.75.75 9.25c-5.5-2.25-8.5 1.25-4.25 2.75"
+    }
+  ]
+}

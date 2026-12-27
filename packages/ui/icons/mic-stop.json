@@ -1,0 +1,14 @@
+{
+  "id": "mic-stop",
+  "title": "Microphone with stop",
+  "category": "audio",
+  "tags": [
+    "stop microphone",
+    "end microphone",
+    "halt microphone",
+    "microphone ended",
+    "stop recording",
+    "end recording"
+  ],
+  "shapes": [{ "part": "mic" }, { "part": "badge-stop" }]
+}

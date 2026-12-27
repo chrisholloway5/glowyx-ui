@@ -216,4 +216,12 @@ export default {
     limit: 5_500,
     why: "It draws the plot of a chart many times over, where others hand one to ChartPlot: a view of the scales for each panel, axes only at the edges, a cursor that walks rows and panels, the lines of the others and a reference.",
   },
+  variables: [
+    {
+      name: "--glowyx-small-multiples-height",
+      default: "6rem",
+      description: "How high each small chart is.",
+      part: "small-multiples-plot",
+    },
+  ],
 } as const satisfies Item;

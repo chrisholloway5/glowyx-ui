@@ -1,0 +1,12 @@
+{
+  "id": "card-clubs-nine",
+  "title": "Nine of clubs",
+  "category": "games",
+  "tags": ["9 of clubs", "playing card", "nine card", "clubs", "poker"],
+  "allow": { "double": "The sign of the suit tells them apart." },
+  "shapes": [
+    { "role": "body", "rect": [3.75, 2.25, 16.5, 19.5, 3] },
+    { "role": "cut", "letters": ["9", 8.25, 5.25] },
+    { "part": "pip-club" }
+  ]
+}

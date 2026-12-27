@@ -130,6 +130,7 @@ export default {
   usage:
     '<Field>\n  <FieldLabel>Time zone</FieldLabel>\n  <TimeZoneSelect name="timeZone" defaultValue="Europe/London" />\n</Field>',
   examples: ["time-zone-select-basic", "time-zone-select-meeting", "time-zone-select-few"],
+  picture: { press: "Time zone" },
   exampleTitles: {
     "time-zone-select-meeting": "On the day of a meeting",
     "time-zone-select-few": "Only your own regions",
@@ -195,4 +196,18 @@ export default {
     limit: 4300,
     why: "The rules of the search, which finds a zone by its city, country, short name and offset, and the groups that are also exported for lists of your own.",
   },
+  variables: [
+    {
+      name: "--glowyx-time-zone-select-popup-width",
+      default: "22.5rem",
+      description: "The least width of the popup.",
+      part: "combobox-content",
+    },
+    {
+      name: "--glowyx-time-zone-select-list-height",
+      default: "21rem",
+      description: "The most height of the popup before its zones scroll.",
+      part: "combobox-content",
+    },
+  ],
 } as const satisfies Item;

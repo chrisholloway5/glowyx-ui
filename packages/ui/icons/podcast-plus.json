@@ -1,0 +1,14 @@
+{
+  "id": "podcast-plus",
+  "title": "Podcast with plus",
+  "category": "audio",
+  "tags": [
+    "add podcast",
+    "new podcast",
+    "create podcast",
+    "extra podcast",
+    "add episode",
+    "new episode"
+  ],
+  "shapes": [{ "part": "podcast-beside" }, { "part": "badge-plus" }]
+}

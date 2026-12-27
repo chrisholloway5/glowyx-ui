@@ -1,0 +1,14 @@
+{
+  "id": "image-info",
+  "title": "Image with info",
+  "category": "photography",
+  "tags": [
+    "about photo",
+    "photo details",
+    "photo information",
+    "more about photo",
+    "about picture",
+    "picture details"
+  ],
+  "shapes": [{ "part": "image" }, { "part": "badge-info" }]
+}

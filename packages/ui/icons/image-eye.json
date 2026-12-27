@@ -1,0 +1,14 @@
+{
+  "id": "image-eye",
+  "title": "Image with eye",
+  "category": "photography",
+  "tags": [
+    "view photo",
+    "preview photo",
+    "watch photo",
+    "visible photo",
+    "view picture",
+    "preview picture"
+  ],
+  "shapes": [{ "part": "image" }, { "part": "badge-eye" }]
+}

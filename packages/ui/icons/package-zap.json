@@ -1,0 +1,14 @@
+{
+  "id": "package-zap",
+  "title": "Package with bolt",
+  "category": "logistics",
+  "tags": [
+    "fast parcel",
+    "instant parcel",
+    "parcel power",
+    "parcel automation",
+    "fast box",
+    "instant box"
+  ],
+  "shapes": [{ "part": "package" }, { "part": "badge-bolt" }]
+}

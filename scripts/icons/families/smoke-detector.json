@@ -1,0 +1,20 @@
+{
+  "id": "smoke-detector",
+  "title": "Smoke detector",
+  "category": "security",
+  "names": ["smoke alarm", "fire alarm"],
+  "shapes": [{ "part": "smoke-detector-beside" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "wifi",
+    "search",
+    "flame",
+    "clock",
+    "zap",
+    "lock",
+    "bell"
+  ]
+}

@@ -74,7 +74,7 @@ describe("the lists", () => {
     // Four of Switch and one of Bar Chart.
     expect(first.looks).toBe(5);
     // Without a plan there are no pages of what is to come.
-    const expected = written.filter((path) => !isRoadmapPage(path));
+    const expected = written(root).filter((path) => !isRoadmapPage(path));
     expect([...first.outOfDate.keys()].sort()).toEqual(expected.sort());
     expect([...(await lists(root)).outOfDate.keys()]).toEqual([]);
 
@@ -88,7 +88,7 @@ describe("the lists", () => {
   });
 
   it("start with a line that says who writes them", () => {
-    for (const path of written.filter((path) => path.endsWith(".ts"))) {
+    for (const path of written(root).filter((path) => path.endsWith(".ts"))) {
       expect(read(path), path).toMatch(
         /^\/\/ Written by `npm run sync` from the pieces' own files\. Don't edit it\.\n\n\S/,
       );
@@ -229,7 +229,7 @@ export type { Side } from "./lib/types.js";
     );
     expect(text(`${src}/styles/theme-only.css`)).toContain("--radius-sm: 0.5rem;");
     expect(text("apps/docs/src/lists/groups.ts")).toContain(
-      'colors: { title: "Colours", count: 2 }, more: { title: "Sizes", count: 1 }, components: { title: "Components", count: 1 },',
+      'colors: { title: "Colours", count: 2 }, more: { title: "Sizes", count: 1 }, "components-forms": { title: "Components: Forms and inputs", count: 1 },',
     );
     expect(text("apps/docs/src/lists/counts.ts")).toContain("variables: 4,");
 
@@ -315,7 +315,9 @@ export type { Side } from "./lib/types.js";
     expect(groups).toContain(
       '  ai: { title: "AI", count: 1 },\n  arrows: { title: "Arrows", count: 1 },',
     );
-    expect(groups).toContain('  components: { title: "Components", count: 1 },');
+    expect(groups).toContain(
+      '  "components-forms": { title: "Components: Forms and inputs", count: 1 },',
+    );
   });
 
   it("aren't made at all while a piece is wrong", async () => {
@@ -344,7 +346,7 @@ export type { Side } from "./lib/types.js";
       cwd: repo,
       encoding: "utf8",
     });
-    expect(stdout.trim().split("\n")).toEqual(written);
+    expect(stdout.trim().split("\n")).toEqual(written());
   });
 });
 
@@ -373,14 +375,15 @@ describe("what people wrote in a file", () => {
   });
 
   it("is less than all of it in every file that sync writes", () => {
-    for (const path of written) {
+    for (const path of written()) {
       const text = readFileSync(join(repo, path), "utf8");
       expect(byHand(path, text).length, path).toBeLessThan(text.length);
     }
   });
 });
 
+// It reads every piece, so it gets slower with each one that comes.
 // The same as `npm run sync -- --check`. To make it pass, run `npm run sync`.
-it("the lists of this repository are up to date", async () => {
+it("the lists of this repository are up to date", { timeout: 180_000 }, async () => {
   expect([...(await lists()).outOfDate.keys()]).toEqual([]);
 });

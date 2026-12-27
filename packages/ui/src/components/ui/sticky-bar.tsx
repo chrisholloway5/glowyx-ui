@@ -18,6 +18,7 @@ import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useScrollState } from "../../hooks/use-scroll-state.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { barFocusBottom, barFocusTop } from "../../lib/bar-focus.js";
 import { type Space, spaceSteps } from "../../lib/layout-props.js";
 import { observeSize } from "../../lib/observe-size.js";
 import { popupClasses } from "../../lib/popup-styles.js";
@@ -173,7 +174,7 @@ const variants = {
   surface:
     "before:pointer-events-none before:absolute before:inset-x-0 before:-z-1 before:border-border before:bg-background/92 before:opacity-0 before:backdrop-blur-md before:transition-opacity before:duration-150 data-stuck:before:opacity-100 motion-reduce:before:transition-none forced-colors:before:bg-[Canvas]",
   floating: cn(
-    "rounded-[calc(var(--radius)*1.5)] border border-border bg-popover text-popover-foreground [--glowyx-sticky-bar-clear:0.75rem]",
+    "rounded-(--glowyx-sticky-bar-radius,calc(var(--radius)*1.5)) border border-border bg-popover text-popover-foreground [--glowyx-sticky-bar-clear:0.75rem]",
     popupClasses.shadow,
   ),
 };
@@ -334,12 +335,18 @@ export const StickyBar = forwardRef<HTMLElement, StickyBarProps>(function Sticky
       "group/sticky-bar box-border w-full min-w-0 wrap-break-word",
       at.gap,
       at.bar,
+      holds && (edge === "top" ? barFocusTop : barFocusBottom),
       stuckOnly
         ? cn(
             at.inPlace,
             "transition-[opacity,visibility,translate] duration-150 motion-reduce:transition-none",
-            // Hidden, it is out of the Tab order too.
-            stuck ? "visible opacity-100" : cn("invisible opacity-0", at.hidden),
+            // Hidden, it is out of the Tab order too. With the focus in it, it waits: that would be nowhere.
+            stuck
+              ? "visible opacity-100"
+              : cn(
+                  "invisible opacity-0 has-focus-visible:visible has-focus-visible:translate-y-0 has-focus-visible:opacity-100",
+                  at.hidden,
+                ),
           )
         : cn(sticks, holds && (away ? at.away : at.held)),
       variants[variant],

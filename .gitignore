@@ -22,3 +22,6 @@ apps/docs/src/generated/*
 !apps/docs/src/generated/*.d.ts
 # Written before a build: the registry, code, search, themes, icons, fonts and pictures
 apps/docs/public/*
+
+# Whole templates, copied there and built by scripts/templates/build.ts
+.templates/

@@ -1,0 +1,12 @@
+{
+  "id": "timer-10",
+  "title": "Timer for 10",
+  "category": "time",
+  "tags": ["10", "10 seconds", "10 minutes", "countdown 10", "camera delay"],
+  "shapes": [
+    { "role": "body", "circle": [12, 13.5, 8.25] },
+    { "role": "line", "line": [12, 2.25, 12, 5.25] },
+    { "role": "line", "line": [9.75, 2.25, 14.25, 2.25] },
+    { "role": "cut", "letters": ["10", 12, 10.5] }
+  ]
+}

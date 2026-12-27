@@ -1,0 +1,7 @@
+{
+  "id": "file-gpx",
+  "title": "GPX file",
+  "category": "files",
+  "tags": ["route", "track", "hiking", "navigation"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["GPX", 12, 14.25] }]
+}

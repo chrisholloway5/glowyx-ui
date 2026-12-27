@@ -1,0 +1,14 @@
+{
+  "id": "house-camera",
+  "title": "House with camera",
+  "category": "home",
+  "tags": [
+    "photo of home",
+    "home picture",
+    "scan home",
+    "home snapshot",
+    "photo of property",
+    "property picture"
+  ],
+  "shapes": [{ "part": "home-beside" }, { "part": "badge-camera" }]
+}

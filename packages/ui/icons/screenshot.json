@@ -1,0 +1,14 @@
+{
+  "id": "screenshot",
+  "title": "Screenshot",
+  "category": "photography",
+  "tags": ["screen capture", "print screen", "capture screen", "snip", "screen recording"],
+  "shapes": [
+    { "role": "line", "points": [[2.25, 7.5], [2.25, 2.25, 3.75], [7.5, 2.25]] },
+    { "role": "line", "points": [[16.5, 2.25], [21.75, 2.25, 3.75], [21.75, 7.5]] },
+    { "role": "line", "points": [[21.75, 16.5], [21.75, 21.75, 3.75], [16.5, 21.75]] },
+    { "role": "line", "points": [[7.5, 21.75], [2.25, 21.75, 3.75], [2.25, 16.5]] },
+    { "role": "body", "rect": [6.75, 8.25, 10.5, 8.25, 2.25] },
+    { "role": "dot", "circle": [12, 12.25, 1.5] }
+  ]
+}

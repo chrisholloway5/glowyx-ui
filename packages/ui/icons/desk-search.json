@@ -1,0 +1,17 @@
+{
+  "id": "desk-search",
+  "title": "Desk search",
+  "category": "furniture",
+  "tags": [
+    "find desk",
+    "look for desk",
+    "browse desk",
+    "desk lookup",
+    "find workplace",
+    "look for workplace"
+  ],
+  "shapes": [
+    { "part": "desk" },
+    { "part": "badge-search", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

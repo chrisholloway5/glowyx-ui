@@ -90,6 +90,7 @@ export default {
     "email-field-company",
     "email-field-form",
   ],
+  picture: { example: "email-field-complete", type: "ada@" },
   exampleTitles: {
     "email-field-complete": "Domains behind the @",
     "email-field-company": "Only one company",

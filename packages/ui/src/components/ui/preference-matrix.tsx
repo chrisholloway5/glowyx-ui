@@ -14,6 +14,7 @@ import {
 } from "react";
 import { useAttach } from "../../hooks/use-attach.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { type LateParts, useLateParts } from "../../lib/late-parts.js";
 import { observeSize } from "../../lib/observe-size.js";
 import { Checkbox } from "./checkbox.js";
 import { Switch } from "./switch.js";
@@ -26,7 +27,6 @@ import {
   TableHeader,
   TableRow,
 } from "./table.js";
-import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip.js";
 
 export interface PreferenceMatrixColumn {
   id: string;
@@ -229,7 +229,13 @@ function Sign({ on }: { on: boolean }) {
   );
 }
 
-/** A cell nobody can change. It takes the focus all the same, so that the reason can be found. */
+type TooltipParts = typeof import("./tooltip.js");
+const tooltip: LateParts<TooltipParts> = { load: () => import("./tooltip.js") };
+
+/**
+ * A cell nobody can change. It takes the focus all the same, so that the reason can be found. The tooltip that
+ * shows it weighs as much as the matrix, and comes after the page.
+ */
 function LockedCell({
   control,
   on,
@@ -250,34 +256,44 @@ function LockedCell({
   className: string;
 }) {
   const [open, setOpen] = useState(false);
-  return (
-    // The list has room for the reason itself.
-    <Tooltip open={open && !asList} onOpenChange={setOpen}>
-      <TooltipTrigger
-        closeOnClick={false}
-        // A finger can't hover.
-        onClick={() => setOpen(true)}
-        onBlur={() => setOpen(false)}
-        render={<span />}
-        role={control}
-        aria-checked={on}
-        aria-disabled="true"
-        aria-label={name}
-        aria-describedby={describedBy}
-        tabIndex={0}
-        data-slot="preference-matrix-lock"
-        className={cn(
-          "inline-flex h-8 min-w-8 shrink-0 cursor-default items-center justify-center gap-1 rounded-md px-1.5 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
-          className,
-        )}
-      >
+  const { parts, ref, standIn } = useLateParts<TooltipParts, HTMLElement>(tooltip);
+  const cell = {
+    ref,
+    role: control,
+    "aria-checked": on,
+    "aria-disabled": true,
+    "aria-label": name,
+    "aria-describedby": describedBy,
+    tabIndex: 0,
+    // A finger can't hover.
+    onClick: parts ? () => setOpen(true) : standIn.onClick,
+    "data-slot": "preference-matrix-lock",
+    className: cn(
+      "inline-flex h-8 min-w-8 shrink-0 cursor-default items-center justify-center gap-1 rounded-md px-1.5 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
+      className,
+    ),
+    children: (
+      <>
         <Sign on={on} />
         <LockIcon
           aria-hidden="true"
           data-slot="preference-matrix-lock-icon"
           className="size-3 shrink-0 text-muted-foreground"
         />
-      </TooltipTrigger>
+      </>
+    ),
+  };
+  if (!parts) return <span {...cell} />;
+  const { Tooltip, TooltipContent, TooltipTrigger } = parts;
+  return (
+    // The list has room for the reason itself.
+    <Tooltip open={open && !asList} onOpenChange={setOpen}>
+      <TooltipTrigger
+        {...cell}
+        closeOnClick={false}
+        onBlur={() => setOpen(false)}
+        render={<span />}
+      />
       <TooltipContent id={`${reasonId}-tip`}>{reason}</TooltipContent>
     </Tooltip>
   );

@@ -1,0 +1,14 @@
+{
+  "id": "traffic-light-x",
+  "title": "Traffic light with cross",
+  "category": "roads",
+  "tags": [
+    "delete traffic light",
+    "cancel traffic light",
+    "traffic light failed",
+    "close traffic light",
+    "delete signal",
+    "cancel signal"
+  ],
+  "shapes": [{ "part": "traffic-light-beside" }, { "part": "badge-cross" }]
+}

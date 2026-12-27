@@ -302,7 +302,7 @@ function Kinds({
   noValueLabel: string | null;
 }) {
   const swatch =
-    "flex h-5 min-w-5 shrink-0 items-center justify-center rounded-[calc(var(--radius)*0.3)] px-1 leading-none [print-color-adjust:exact] forced-colors:border forced-colors:border-[CanvasText]";
+    "flex h-5 min-w-5 shrink-0 items-center justify-center rounded-(--glowyx-heatmap-cell-radius,calc(var(--radius)*0.3)) px-1 leading-none [print-color-adjust:exact] forced-colors:border forced-colors:border-[CanvasText]";
   return (
     <ul
       // biome-ignore lint/a11y/noRedundantRoles: Safari drops the role of a list without markers

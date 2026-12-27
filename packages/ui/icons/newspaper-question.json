@@ -1,0 +1,14 @@
+{
+  "id": "newspaper-question",
+  "title": "Newspaper with question mark",
+  "category": "education",
+  "tags": [
+    "news help",
+    "unknown news",
+    "news missing",
+    "which news",
+    "press help",
+    "unknown press"
+  ],
+  "shapes": [{ "part": "newspaper" }, { "part": "badge-question" }]
+}

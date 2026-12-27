@@ -1,0 +1,14 @@
+{
+  "id": "postcard-search",
+  "title": "Postcard search",
+  "category": "mail",
+  "tags": [
+    "find postcard",
+    "look for postcard",
+    "browse postcard",
+    "postcard lookup",
+    "find greeting",
+    "look for greeting"
+  ],
+  "shapes": [{ "part": "postcard-beside" }, { "part": "badge-search" }]
+}

@@ -1,7 +1,7 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
 import { isEditable } from "../lib/hotkey.js";
+import { useStore } from "../lib/use-store.js";
 
 export type InputKind = "keyboard" | "mouse" | "pen" | "touch";
 
@@ -115,7 +115,7 @@ export function getInputKind(): InputKind | undefined {
  * `focus-visible:`.
  */
 export function useInputKind(): InputKind | undefined {
-  return useSyncExternalStore(
+  return useStore(
     subscribe,
     () => kind,
     () => undefined,

@@ -1,0 +1,17 @@
+{
+  "id": "smartphone-sync",
+  "title": "Smartphone with round arrow",
+  "category": "devices",
+  "tags": [
+    "refresh mobile phone",
+    "sync mobile phone",
+    "update mobile phone",
+    "renew mobile phone",
+    "refresh cell phone",
+    "sync cell phone"
+  ],
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-sync", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}

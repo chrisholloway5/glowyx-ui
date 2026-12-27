@@ -451,7 +451,10 @@ const Picker = forwardRef<HTMLDivElement, Omit<AddOnPickerProps, "currency" | "l
         data-layout={layout}
         data-size={size}
         data-disabled={disabled ? "" : undefined}
-        className={cn("relative flex w-full min-w-0 flex-col gap-6 text-foreground", className)}
+        className={cn(
+          "relative flex w-full min-w-0 flex-col gap-(--glowyx-add-on-picker-gap,--spacing(6)) text-foreground",
+          className,
+        )}
         {...props}
       >
         <PickerContext.Provider value={context}>{children}</PickerContext.Provider>
@@ -496,7 +499,7 @@ export type AddOnGroupProps = AddOnGroupOwnProps &
   Omit<HTMLAttributes<HTMLElement>, keyof AddOnGroupOwnProps>;
 
 const listClasses: Record<Layout, string> = {
-  rows: "flex min-w-0 flex-col rounded-lg border border-border bg-card in-data-[slot=add-on-children]:rounded-none in-data-[slot=add-on-children]:border-0 in-data-[slot=add-on-children]:bg-transparent",
+  rows: "flex min-w-0 flex-col rounded-(--glowyx-add-on-picker-radius,--theme(--radius-lg)) border border-border bg-card in-data-[slot=add-on-children]:rounded-none in-data-[slot=add-on-children]:border-0 in-data-[slot=add-on-children]:bg-transparent",
   chips: "flex min-w-0 flex-wrap gap-2",
   // Dense, so that the group below a card leaves no hole in the row of that card.
   cards:
@@ -731,9 +734,9 @@ const Refusal = ({ children }: { children: ReactNode }) => (
 const rowClasses = {
   base: [
     "relative flex min-w-0 cursor-(--glowyx-cursor-action,pointer) items-start gap-x-3 text-start not-first:border-t border-border transition-colors duration-150 motion-reduce:transition-none",
-    "first:rounded-t-[calc(var(--radius)-1px)] last:rounded-b-[calc(var(--radius)-1px)]",
+    "first:rounded-t-[calc(var(--glowyx-add-on-picker-radius,var(--radius))-1px)] last:rounded-b-[calc(var(--glowyx-add-on-picker-radius,var(--radius))-1px)]",
     // The last one, with a closed group after it.
-    "has-[+[hidden]:last-child]:rounded-b-[calc(var(--radius)-1px)]",
+    "has-[+[hidden]:last-child]:rounded-b-[calc(var(--glowyx-add-on-picker-radius,var(--radius))-1px)]",
     "[@media(hover:hover)]:[&:where(:hover:not([data-disabled]))]:bg-[--theme(--color-foreground/4%)]",
     "data-selected:bg-[--theme(--color-primary/7%)]",
   ].join(" "),
@@ -759,7 +762,7 @@ const chipLook = {
 };
 
 const cardLook = {
-  base: "flex-col",
+  base: "flex-col rounded-(--glowyx-add-on-picker-radius,--theme(--radius-lg))",
   size: { sm: "text-[0.8125rem] leading-5", md: "text-sm leading-5" },
 };
 
@@ -934,9 +937,14 @@ export const AddOnOption = forwardRef<HTMLElement, AddOnOptionProps>(function Ad
           data-slot="add-on-price-text"
           dir="auto"
           className="whitespace-nowrap"
+          suppressHydrationWarning
         >
           {isFree ? (
-            <s data-slot="add-on-price-was" className="text-muted-foreground">
+            <s
+              data-slot="add-on-price-was"
+              className="text-muted-foreground"
+              suppressHydrationWarning
+            >
               {shownPrice}
             </s>
           ) : (
@@ -971,7 +979,7 @@ export const AddOnOption = forwardRef<HTMLElement, AddOnOptionProps>(function Ad
       >
         {label}
         {readAfter && (
-          <span data-slot="add-on-price-read" className="sr-only">
+          <span data-slot="add-on-price-read" className="sr-only" suppressHydrationWarning>
             {readAfter}
           </span>
         )}
@@ -1073,7 +1081,8 @@ export const AddOnOption = forwardRef<HTMLElement, AddOnOptionProps>(function Ad
         )}
         {...props}
       >
-        {choice}
+        {/* All of a group stand in one Field, and each control would take its id. */}
+        {choice && <BaseField.Item render={contentsOnly}>{choice}</BaseField.Item>}
         {layout === "cards" && image != null && image !== false && (
           <CardPicture image={image} faded={disabled} />
         )}
@@ -1120,7 +1129,7 @@ function CardPicture({ image, faded }: { image: ReactNode; faded: boolean }) {
     <span
       data-slot="add-on-picture"
       className={cn(
-        "block aspect-4/3 w-full overflow-hidden rounded-t-[calc(var(--radius)-1px)] bg-muted [&>*]:block [&>*]:size-full",
+        "block aspect-4/3 w-full overflow-hidden rounded-t-[calc(var(--glowyx-add-on-picker-radius,var(--radius))-1px)] bg-muted [&>*]:block [&>*]:size-full",
         faded && "opacity-50 grayscale",
       )}
     >

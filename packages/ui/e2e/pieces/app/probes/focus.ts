@@ -96,6 +96,8 @@ const blur = () => (document.activeElement as HTMLElement | null)?.blur();
 
 /** Focuses it, as a keyboard would. False when it is hidden or disabled and doesn't take it after all. */
 function focus(el: HTMLElement): boolean {
+  // Script can give Chrome's focus to a film with controls in an inert part. No key and no pointer can.
+  if (el.closest("[inert]")) return false;
   el.focus({ preventScroll: true });
   if (document.activeElement !== el) return false;
   if (!el.matches(":focus-visible")) throw new Error("The page takes this for a mouse");
