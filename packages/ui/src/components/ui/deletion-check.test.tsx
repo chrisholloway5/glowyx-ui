@@ -101,7 +101,9 @@ describe("DeletionCheck", () => {
 
   it("starts on Cancel and deletes a thing on which nothing hangs", async () => {
     const onDelete = vi.fn();
-    render(view({ check: async () => empty, onDelete }));
+    const { container } = render(view({ check: async () => empty, onDelete }));
+    // Without a button of the page's own there is none.
+    expect(container.querySelector("button")).toBeNull();
     expect(await screen.findByText("Nothing else hangs on this customer.")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Cancel" })).toHaveFocus();
     await userEvent.click(await del());
@@ -122,6 +124,13 @@ describe("DeletionCheck", () => {
     expect(signal?.aborted).toBe(true);
     answer(empty);
     await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+  });
+
+  it("stays open when the page says no to closing", async () => {
+    render(view({ onOpenChange: (_, details) => details.cancel() }));
+    await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(await del()).toBeVisible();
+    expect(screen.getByRole("alertdialog")).not.toHaveAttribute("data-closed");
   });
 
   it("looks again when reopened", async () => {

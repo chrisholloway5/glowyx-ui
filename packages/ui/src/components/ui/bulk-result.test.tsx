@@ -72,13 +72,20 @@ describe("BulkResult", () => {
     [{ done: 3, skipped: 0, failed: 0 }, "well", "text-success"],
     [{ done: 3, skipped: 1, failed: 0 }, "well", "text-muted-foreground"],
     [{ done: 3, skipped: 1, failed: 1 }, "some", "text-destructive"],
+    [{ done: 3, skipped: 0, failed: 1 }, "some", "text-destructive"],
     [{ done: 0, skipped: 0, failed: 1 }, "none", "text-destructive"],
     [{ done: 0, skipped: 2, failed: 0 }, "none", "text-muted-foreground"],
     [{ done: 0, skipped: 0, failed: 0 }, "none", "text-muted-foreground"],
   ])("says of %j that it went %s", (counts, state, colour) => {
     const { container } = render(view({ outcomes: [], counts }));
     expect(container.firstElementChild).toHaveAttribute("data-state", state);
-    expect(container.querySelector("[data-slot=bulk-result-icon]")).toHaveClass(colour);
+    const icons = {
+      "text-success": "lucide-circle-check",
+      "text-destructive": "lucide-circle-x",
+      "text-muted-foreground": "lucide-circle-slash",
+    };
+    const mark = container.querySelector("[data-slot=bulk-result-icon]");
+    expect(mark).toHaveClass(colour, icons[colour as keyof typeof icons]);
   });
 
   it.each([undefined, "a text", new Error("")])(
@@ -227,6 +234,7 @@ describe("BulkResult", () => {
       "R3Already thereSee R4",
       "R4Look twice",
     ]);
+    expect(document.querySelector("[data-slot=virtual-list-item]")).toBeNull();
     const has = (selector: string) => rows.map((row) => row.querySelector(selector) !== null);
     expect(has("[data-slot=item-description]")).toEqual([false, true, true, true]);
     expect(has(".lucide-circle-x")).toEqual([true, true, false, false]);

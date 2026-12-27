@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->690 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->127 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->695 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->127 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -16,8 +16,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Media](#media) (36) ·
 [Navigation](#navigation) (45) ·
 [Layout](#layout) (23) ·
-[Overlays](#overlays) (27) ·
-[Feedback](#feedback) (47) ·
+[Overlays](#overlays) (29) ·
+[Feedback](#feedback) (50) ·
 [Charts](#charts) (71) ·
 [Text effects](#text-effects) (16) ·
 [Background effects](#background-effects) (9) ·
@@ -391,9 +391,11 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Action Sheet](https://glowyx-ui.com/docs/components/action-sheet/) | A menu on wide screens that is a sheet of large buttons on phones. |
 | [Alert Dialog](https://glowyx-ui.com/docs/components/alert-dialog/) | Asks the user to confirm before an action happens. |
 | [Bottom Sheet](https://glowyx-ui.com/docs/components/bottom-sheet/) | A panel from the bottom that rests at several heights and follows the finger. |
+| [Change Summary](https://glowyx-ui.com/docs/components/change-summary/) | Lists what will be different before one saves: each field with old and new value. |
 | [Confirm](https://glowyx-ui.com/docs/components/confirm/) | Asks before something happens, in one line of code or as a ready dialog. |
 | [Confirm Popover](https://glowyx-ui.com/docs/components/confirm-popover/) | A small question right beside the button that was pressed. |
 | [Context Menu](https://glowyx-ui.com/docs/components/context-menu/) | A menu of actions that opens at the pointer on right-click or long press. |
+| [Deletion Check](https://glowyx-ui.com/docs/components/deletion-check/) | Shows before deleting what hangs on a thing, what is in the way, and from when. |
 | [Dialog](https://glowyx-ui.com/docs/components/dialog/) | A window over the page that traps focus and returns it when it closes. |
 | [Dialog Host](https://glowyx-ui.com/docs/components/dialog-host/) | Opens any dialog from code and waits for its answer. |
 | [Dialog Layout](https://glowyx-ui.com/docs/components/dialog-layout/) | Sizes for Dialog, and a body that scrolls between a fixed head and foot. |
@@ -426,11 +428,14 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Anchored Toast](https://glowyx-ui.com/docs/components/anchored-toast/) | A short word such as Copied, right at the button that was pressed. |
 | [Banner](https://glowyx-ui.com/docs/components/banner/) | A message for the whole app or page, across its full width. |
 | [Bars Loader](https://glowyx-ui.com/docs/components/bars-loader/) | Upright bars that rise and fall while something loads or plays. |
+| [Bulk Result](https://glowyx-ui.com/docs/components/bulk-result/) | What came of an action on many records, with another try for those that failed. |
 | [Callout](https://glowyx-ui.com/docs/components/callout/) | A note, tip or warning set apart from the text around it, part of the page. |
 | [Circular Progress](https://glowyx-ui.com/docs/components/circular-progress/) | How far something has got, as a ring, with the number or an icon in it. |
 | [Connection Notice](https://glowyx-ui.com/docs/components/connection-notice/) | Says that the connection is gone, when it tries again, and that it is back. |
 | [Cookie Consent](https://glowyx-ui.com/docs/components/cookie-consent/) | Asks which cookies may be set, keeps the answer and lets people change it. |
 | [Dots Loader](https://glowyx-ui.com/docs/components/dots-loader/) | Three dots that move while something is on its way. |
+| [Double Entry Warning](https://glowyx-ui.com/docs/components/double-entry-warning/) | Shows entries that look like the one being typed, so nobody makes the same twice. |
+| [Dry Run](https://glowyx-ui.com/docs/components/dry-run/) | What an action would add, change and remove, and a stop when that is too much. |
 | [Edit Notice](https://glowyx-ui.com/docs/components/edit-notice/) | Says that someone else is editing, or has changed what you are working on. |
 | [Empty State](https://glowyx-ui.com/docs/components/empty-state/) | What stands in a list, table or page with nothing in it yet, and what to do. |
 | [Error Boundary](https://glowyx-ui.com/docs/components/error-boundary/) | Keeps a crash in one part of a page from taking the rest with it. |

@@ -176,6 +176,7 @@ describe("ChangeSummary", () => {
     await userEvent.click(screen.getByRole("button", { name: "Save" }));
     await userEvent.keyboard("{Escape}");
     expect(onOpenChange).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: "Cancel" })).toHaveAttribute("aria-disabled", "true");
     await act(async () => fail(new Error("x")));
     await userEvent.keyboard("{Escape}");
     expect(onOpenChange).toHaveBeenCalledWith(false, expect.anything());
@@ -207,6 +208,19 @@ describe("ChangeSummary", () => {
     rerender(at([], false));
     rerender(at(three.slice(0, 1)));
     expect(names()).toEqual(["Warning: Price"]);
+  });
+
+  it("keeps what was saved in view while it fades, although the page has emptied changes", async () => {
+    const end = fadeForever();
+    const { container } = render(<Held onSave={() => {}} />);
+    // Without a button of the page's own there is none.
+    expect(container.querySelector("button")).toBeNull();
+    const dialog = screen.getByRole("dialog", { name: "Check your changes" });
+    expect(dialog).not.toHaveAttribute("aria-describedby");
+    await act(async () => fireEvent.click(screen.getByRole("button", { name: "Save" })));
+    expect(dialog).toHaveAttribute("data-closed");
+    expect(dialog).toHaveTextContent("Price");
+    end();
   });
 
   it("takes nothing back while it fades", async () => {

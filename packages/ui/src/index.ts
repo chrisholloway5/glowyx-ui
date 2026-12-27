@@ -1961,6 +1961,15 @@ export {
   type BrowserFrameTab,
 } from "./components/ui/browser-frame.js";
 export {
+  type BulkCounts,
+  type BulkOutcome,
+  BulkResult,
+  type BulkResultLabels,
+  type BulkResultOwnProps,
+  type BulkResultProps,
+  type BulkVerb,
+} from "./components/ui/bulk-result.js";
+export {
   BundlePicker,
   BundlePickerItem,
   type BundlePickerItemOwnProps,
@@ -2227,6 +2236,16 @@ export {
   type ChangeReviewTextProps,
   type ChangeReviewView,
 } from "./components/ui/change-review.js";
+export {
+  ChangeSummary,
+  ChangeSummaryDialog,
+  type ChangeSummaryDialogOwnProps,
+  type ChangeSummaryDialogProps,
+  type ChangeSummaryLabels,
+  type ChangeSummaryOwnProps,
+  type ChangeSummaryProps,
+  type SummaryChange,
+} from "./components/ui/change-summary.js";
 export {
   CharacterCount,
   type CharacterCountOwnProps,
@@ -3101,6 +3120,15 @@ export {
   decisionBoxLabels,
 } from "./components/ui/decision-box.js";
 export {
+  DeletionCheck,
+  type DeletionCheckLabels,
+  type DeletionCheckOwnProps,
+  type DeletionCheckProps,
+  type DeletionReport,
+  type DeletionWay,
+  type DeletionWays,
+} from "./components/ui/deletion-check.js";
+export {
   type DeliveryDay,
   DeliveryEstimate,
   DeliveryEstimateForm,
@@ -3228,6 +3256,13 @@ export {
   type DotsLoaderProps,
 } from "./components/ui/dots-loader.js";
 export {
+  type DoubleEntry,
+  DoubleEntryWarning,
+  type DoubleEntryWarningLabels,
+  type DoubleEntryWarningOwnProps,
+  type DoubleEntryWarningProps,
+} from "./components/ui/double-entry-warning.js";
+export {
   Drawer,
   DrawerClose,
   type DrawerCloseProps,
@@ -3255,6 +3290,15 @@ export {
   type DrawerBodyProps,
 } from "./components/ui/drawer-layout.js";
 export { DropCap, type DropCapOwnProps, type DropCapProps } from "./components/ui/drop-cap.js";
+export {
+  DryRun,
+  type DryRunLabels,
+  type DryRunOwnProps,
+  type DryRunPlan,
+  type DryRunProps,
+  type PlannedChange,
+  type PlannedChangeKind,
+} from "./components/ui/dry-run.js";
 export {
   DueDate,
   type DueDateDetails,

@@ -397,7 +397,7 @@ export const DryRun = forwardRef<HTMLElement, DryRunProps>(function DryRun(
           {state !== "planning" && state !== "error" && plan && (
             <>
               <p data-slot="dry-run-summary" className="m-0 font-medium" suppressHydrationWarning>
-                {nothing && present.length === 0 ? say.nothing : summary}
+                {present.length === 0 ? say.nothing : summary}
               </p>
               {present.length > 1 && (
                 <ChoiceChips

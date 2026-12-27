@@ -412,6 +412,10 @@
       "types": "./dist/components/ui/browser-frame.d.ts",
       "default": "./dist/components/ui/browser-frame.js"
     },
+    "./bulk-result": {
+      "types": "./dist/components/ui/bulk-result.d.ts",
+      "default": "./dist/components/ui/bulk-result.js"
+    },
     "./bump-chart": {
       "types": "./dist/components/charts/bump-chart.d.ts",
       "default": "./dist/components/charts/bump-chart.js"
@@ -503,6 +507,10 @@
     "./change-review": {
       "types": "./dist/components/ui/change-review.d.ts",
       "default": "./dist/components/ui/change-review.js"
+    },
+    "./change-summary": {
+      "types": "./dist/components/ui/change-summary.d.ts",
+      "default": "./dist/components/ui/change-summary.js"
     },
     "./character-count": {
       "types": "./dist/components/ui/character-count.d.ts",
@@ -988,6 +996,10 @@
       "types": "./dist/components/ui/decision-box.d.ts",
       "default": "./dist/components/ui/decision-box.js"
     },
+    "./deletion-check": {
+      "types": "./dist/components/ui/deletion-check.d.ts",
+      "default": "./dist/components/ui/deletion-check.js"
+    },
     "./delivery-estimate": {
       "types": "./dist/components/ui/delivery-estimate.d.ts",
       "default": "./dist/components/ui/delivery-estimate.js"
@@ -1064,6 +1076,10 @@
       "types": "./dist/components/ui/dots-loader.d.ts",
       "default": "./dist/components/ui/dots-loader.js"
     },
+    "./double-entry-warning": {
+      "types": "./dist/components/ui/double-entry-warning.d.ts",
+      "default": "./dist/components/ui/double-entry-warning.js"
+    },
     "./download-file": {
       "types": "./dist/lib/download-file.d.ts",
       "default": "./dist/lib/download-file.js"
@@ -1083,6 +1099,10 @@
     "./drop-cap": {
       "types": "./dist/components/ui/drop-cap.d.ts",
       "default": "./dist/components/ui/drop-cap.js"
+    },
+    "./dry-run": {
+      "types": "./dist/components/ui/dry-run.d.ts",
+      "default": "./dist/components/ui/dry-run.js"
     },
     "./due-date": {
       "types": "./dist/components/ui/due-date.d.ts",

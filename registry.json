@@ -3845,6 +3845,18 @@
       ]
     },
     {
+      "name": "change-summary",
+      "type": "registry:ui",
+      "title": "Change Summary",
+      "description": "Lists what will be different before one saves: each field with old and new value.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/change-summary.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "confirm",
       "type": "registry:ui",
       "title": "Confirm",
@@ -3880,6 +3892,18 @@
         }
       ],
       "registryDependencies": ["menu"]
+    },
+    {
+      "name": "deletion-check",
+      "type": "registry:ui",
+      "title": "Deletion Check",
+      "description": "Shows before deleting what hangs on a thing, what is in the way, and from when.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/deletion-check.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "dialog",
@@ -4206,6 +4230,18 @@
       ]
     },
     {
+      "name": "bulk-result",
+      "type": "registry:ui",
+      "title": "Bulk Result",
+      "description": "What came of an action on many records, with another try for those that failed.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/bulk-result.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "callout",
       "type": "registry:ui",
       "title": "Callout",
@@ -4261,6 +4297,30 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/dots-loader.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "double-entry-warning",
+      "type": "registry:ui",
+      "title": "Double Entry Warning",
+      "description": "Shows entries that look like the one being typed, so nobody makes the same twice.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/double-entry-warning.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dry-run",
+      "type": "registry:ui",
+      "title": "Dry Run",
+      "description": "What an action would add, change and remove, and a stop when that is too much.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/dry-run.tsx",
           "type": "registry:ui"
         }
       ]
@@ -23810,6 +23870,30 @@
       ]
     },
     {
+      "name": "bulk-result-groups",
+      "type": "registry:lib",
+      "title": "Bulk Result Groups",
+      "description": "The records of Bulk Result by cause.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/bulk-result-groups.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "bulk-result-words",
+      "type": "registry:lib",
+      "title": "Bulk Result Words",
+      "description": "The English words of Bulk Result.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/bulk-result-words.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "bump-chart-paths",
       "type": "registry:lib",
       "title": "Bump Chart Paths",
@@ -24998,6 +25082,42 @@
       ]
     },
     {
+      "name": "deletion-check-look",
+      "type": "registry:lib",
+      "title": "Deletion Check Look",
+      "description": "The look of Deletion Check, asked and said aloud.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/deletion-check-look.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "deletion-check-verdict",
+      "type": "registry:lib",
+      "title": "Deletion Check Verdict",
+      "description": "Whether Deletion Check may offer to delete, and from which day.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/deletion-check-verdict.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "deletion-check-words",
+      "type": "registry:lib",
+      "title": "Deletion Check Words",
+      "description": "The English words of Deletion Check.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/deletion-check-words.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "delivery-estimate-time",
       "type": "registry:lib",
       "title": "Delivery Estimate Time",
@@ -25173,6 +25293,30 @@
       "files": [
         {
           "path": "packages/ui/src/lib/drill-bar-chart-tree.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "dry-run-hold",
+      "type": "registry:lib",
+      "title": "Dry Run Hold",
+      "description": "When Dry Run holds, and whether its number was typed.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/dry-run-hold.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "dry-run-words",
+      "type": "registry:lib",
+      "title": "Dry Run Words",
+      "description": "The English words of Dry Run.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/dry-run-words.ts",
           "type": "registry:lib"
         }
       ]

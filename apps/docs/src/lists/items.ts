@@ -147,6 +147,9 @@ import breadcrumbsItem from "../content/items/breadcrumbs.ts";
 import breadcrumbsMenuItem from "../content/items/breadcrumbs-menu.ts";
 import browserFrameItem from "../content/items/browser-frame.ts";
 import bulkChangeItem from "../content/items/bulk-change.ts";
+import bulkResultItem from "../content/items/bulk-result.ts";
+import bulkResultGroupsItem from "../content/items/bulk-result-groups.ts";
+import bulkResultWordsItem from "../content/items/bulk-result-words.ts";
 import bumpChartItem from "../content/items/bump-chart.ts";
 import bumpChartPathsItem from "../content/items/bump-chart-paths.ts";
 import bumpChartRanksItem from "../content/items/bump-chart-ranks.ts";
@@ -185,6 +188,7 @@ import causeDiagramItem from "../content/items/cause-diagram.ts";
 import changeDetailsItem from "../content/items/change-details.ts";
 import changeReasonItem from "../content/items/change-reason.ts";
 import changeReviewItem from "../content/items/change-review.ts";
+import changeSummaryItem from "../content/items/change-summary.ts";
 import changelogPageItem from "../content/items/changelog-page.ts";
 import characterCountItem from "../content/items/character-count.ts";
 import chartAnnotationsItem from "../content/items/chart-annotations.ts";
@@ -367,6 +371,10 @@ import dateUtilsItem from "../content/items/date-utils.ts";
 import dayHeadingItem from "../content/items/day-heading.ts";
 import decimalTextItem from "../content/items/decimal-text.ts";
 import decisionBoxItem from "../content/items/decision-box.ts";
+import deletionCheckItem from "../content/items/deletion-check.ts";
+import deletionCheckLookItem from "../content/items/deletion-check-look.ts";
+import deletionCheckVerdictItem from "../content/items/deletion-check-verdict.ts";
+import deletionCheckWordsItem from "../content/items/deletion-check-words.ts";
 import deliveryEstimateItem from "../content/items/delivery-estimate.ts";
 import deliveryEstimateTimeItem from "../content/items/delivery-estimate-time.ts";
 import deliveryReturnsItem from "../content/items/delivery-returns.ts";
@@ -400,12 +408,16 @@ import dotMapItem from "../content/items/dot-map.ts";
 import dotMapDrawingItem from "../content/items/dot-map-drawing.ts";
 import dotMapMathItem from "../content/items/dot-map-math.ts";
 import dotsLoaderItem from "../content/items/dots-loader.ts";
+import doubleEntryWarningItem from "../content/items/double-entry-warning.ts";
 import downloadFileItem from "../content/items/download-file.ts";
 import drawerItem from "../content/items/drawer.ts";
 import drawerLayoutItem from "../content/items/drawer-layout.ts";
 import drillBarChartItem from "../content/items/drill-bar-chart.ts";
 import drillBarChartTreeItem from "../content/items/drill-bar-chart-tree.ts";
 import dropCapItem from "../content/items/drop-cap.ts";
+import dryRunItem from "../content/items/dry-run.ts";
+import dryRunHoldItem from "../content/items/dry-run-hold.ts";
+import dryRunWordsItem from "../content/items/dry-run-words.ts";
 import dueDateItem from "../content/items/due-date.ts";
 import dumbbellChartItem from "../content/items/dumbbell-chart.ts";
 import durationFieldItem from "../content/items/duration-field.ts";
@@ -2447,9 +2459,11 @@ export const items = listOf(
   actionSheetItem,
   alertDialogItem,
   bottomSheetItem,
+  changeSummaryItem,
   confirmItem,
   confirmPopoverItem,
   contextMenuItem,
+  deletionCheckItem,
   dialogItem,
   dialogHostItem,
   dialogLayoutItem,
@@ -2477,11 +2491,14 @@ export const items = listOf(
   anchoredToastItem,
   bannerItem,
   barsLoaderItem,
+  bulkResultItem,
   calloutItem,
   circularProgressItem,
   connectionNoticeItem,
   cookieConsentItem,
   dotsLoaderItem,
+  doubleEntryWarningItem,
+  dryRunItem,
   editNoticeItem,
   emptyStateItem,
   errorBoundaryItem,
@@ -3752,6 +3769,8 @@ export const items = listOf(
   beamConnectorPathItem,
   bentoGridPlanItem,
   boxGeometryItem,
+  bulkResultGroupsItem,
+  bulkResultWordsItem,
   bumpChartPathsItem,
   bumpChartRanksItem,
   buttonVariantsItem,
@@ -3851,6 +3870,9 @@ export const items = listOf(
   dateUtilsItem,
   rateLimitItem,
   decimalTextItem,
+  deletionCheckLookItem,
+  deletionCheckVerdictItem,
+  deletionCheckWordsItem,
   deliveryEstimateTimeItem,
   demoChatItem,
   densityChartGroupsItem,
@@ -3867,6 +3889,8 @@ export const items = listOf(
   dotMapMathItem,
   downloadFileItem,
   drillBarChartTreeItem,
+  dryRunHoldItem,
+  dryRunWordsItem,
   durationFormatItem,
   durationPartsItem,
   edgeInsetItem,

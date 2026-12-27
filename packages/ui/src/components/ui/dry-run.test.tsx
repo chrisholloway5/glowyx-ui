@@ -367,13 +367,28 @@ describe("DryRun", () => {
     expect(screen.getAllByText("Nothing to do: no record would change")).toHaveLength(1);
     rerender(view({}));
     expect(screen.queryByText("Nothing to do: no record would change")).toBeNull();
+    const planning = () => container.querySelector("[data-slot=dry-run-planning]");
+    expect(planning()).toBeNull();
     for (const status of ["planning", "error"] as const) {
       rerender(view({ status }));
+      const error = screen.queryByText("What would happen couldn’t be worked out");
+      expect([planning() !== null, error !== null]).toEqual([
+        status === "planning",
+        status === "error",
+      ]);
+      // It is read out by the region that is there from the start, and not twice.
+      expect(screen.queryByRole("alert")).toBeNull();
       expect(screen.queryByRole("list")).toBeNull();
       expect(container.querySelector("[data-slot=dry-run-summary]")).toBeNull();
     }
     rerender(view({ status: "outdated" }));
+    expect(screen.getByText("The data changed meanwhile")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).toBeNull();
     expect(screen.getByRole("list")).toBeInTheDocument();
+    expect(container.querySelector("[data-slot=virtual-list-item]")).toBeNull();
+    // Out of date before there was any.
+    rerender(view({ status: "outdated", plan: null }));
+    expect(screen.queryByRole("list")).toBeNull();
     rerender(view({ plan: plan({ add: 1 }, 0) }));
     expect(screen.queryByRole("list")).toBeNull();
   });
