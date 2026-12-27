@@ -7,6 +7,7 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { circle, ellipse, type Point, parsePath, rect, type Subpath, sample } from "./geometry.ts";
+import { asideOf } from "./kept.ts";
 
 /** Points along an icon's lines, half a unit apart. */
 export type Trace = Point[];
@@ -85,7 +86,7 @@ export async function lucideTraces(): Promise<Map<string, Trace>> {
   traces = new Map(JSON.parse(text) as [string, Trace][]);
   // Written aside and renamed, because others may be starting at the same moment.
   mkdirSync(dirname(cache), { recursive: true });
-  const aside = `${cache}.${process.pid}`;
+  const aside = asideOf(cache);
   writeFileSync(aside, text);
   renameSync(aside, cache);
   return traces;

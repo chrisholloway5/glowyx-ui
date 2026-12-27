@@ -16,6 +16,7 @@ import {
 import { createRequire } from "node:module";
 import { basename, dirname, join } from "node:path";
 import { deserialize, serialize } from "node:v8";
+import { threadId } from "node:worker_threads";
 
 const pathkit = createRequire(import.meta.url).resolve("pathkit-wasm/package.json");
 /** Beside the installed packages, so that checkouts which share those share this too. */
@@ -113,9 +114,12 @@ export function hashesOf(
   return hashes;
 }
 
+/** Where a file is written before it gets its name. The threads of a run share its number, so each has a place of its own. */
+export const asideOf = (file: string): string => `${file}.${process.pid}.${threadId}`;
+
 /** Another run may read or write the file at this moment, so it changes in one step. Whether it did. */
 function replace(file: string, content: Uint8Array): boolean {
-  const own = `${file}.${process.pid}`;
+  const own = asideOf(file);
   try {
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(own, content);
