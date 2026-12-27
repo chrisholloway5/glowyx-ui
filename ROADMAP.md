@@ -476,7 +476,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 - [x] **More sections and pages for apps,** for settings that 0.3.0 lacked and for daily work, such as a queue of approvals, a directory of people and a board of deals.
 - [x] **More hooks,** each for a job that people otherwise solve by hand.
 - [x] **Two more whole templates:** Online Shop, and Accounts and Billing. With them there are ten.
-- [x] **Three more themes:** Forest, Ink and Teal.
+- [x] **36 more themes,** each with its contrast checked by day and by night. Among them are Blue, Emerald, Red and Stone, Civic for public services, Manuscript for long reading, and Midnight and Terminal Green, which are at their best in the dark.
 - [x] **Less script, and less work for the browser:** a bundler leaves out the parts of our files that an app doesn't use, Mobile Nav fetches its drawer later, and a menu opens without the whole page being styled again, in apps with Tailwind CSS too.
 - [x] **Repairs:** among them words that were lost when somebody typed before a page from a server had woken up, forms that an old error held back, and parts that ran out of a phone with large text. The changelog names each. What is still open stands under [Faults that we know](#faults-that-we-know).
 
@@ -546,7 +546,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 - [ ] **About 90 components** for tables, boards, maps, files and texts, among them a file tree and a street map.
 - [ ] **More charts,** among them a scatter chart, a treemap and a sankey chart.
 - [ ] **About 30 effects,** among them sparkles, parallax and a globe.
-- [ ] **About 36 more themes,** the first nine of them named below, and a small panel in which people choose one.
+- [ ] **Three more themes,** one of them for phones, and a small panel in which people choose one. The other 33 that were planned here are ready in 0.3.1.
 - [ ] **What is left of the pieces that got their name on 26 December,** among them an editor made of blocks, panels that people dock where they like, and more of what [large companies need](#what-large-companies-need).
 - [ ] **About 170 more React components** that still need a name.
 - [ ] **About 7,000 more icons,** 3,000 of them from [the list](docs/roadmap/icons.md).
@@ -689,7 +689,8 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 **The themes:**
 
 - [x] The theme maker, which makes one from a colour.
-- [ ] The first nine, each with its contrast checked by day and by night.
+- [x] Eight of the first nine, each with its contrast checked by day and by night. They come earlier, in 0.3.1, and 25 others with them.
+- [ ] The ninth, Pocket, for phones.
 - [ ] The others, in families: calm, strong, warm, cold, for reading, and for screens in the dark.
 - [ ] The panel in which people choose one.
 
