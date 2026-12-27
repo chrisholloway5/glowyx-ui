@@ -81,6 +81,8 @@ export const labels = {
   /** The subject of that email without a topic. */
   subject: "Message",
   cut: "[The rest had no room here. Copy it from the form.]",
+  /** In place of the form where no script runs, before your mail address. */
+  noScript: "This form needs JavaScript. An email does as well:",
   sent: "We have your message",
   answer: (email: ReactNode): ReactNode => <>The answer goes to {email}.</>,
   again: "Send another",
