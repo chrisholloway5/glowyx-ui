@@ -72,6 +72,11 @@ export default {
       text: "A message to a page that isn't there yet would be lost. The last 50 are kept until the frame has loaded or has said something. If the page in it needs longer to listen, let it say when it is ready.",
     },
     {
+      id: "awake",
+      title: "What the frame says too early",
+      text: "On a page that your server draws, a frame may load and speak before React is awake, and nobody hears it. Send a question from an effect, and let the page in the frame answer it.",
+    },
+    {
       id: "inside",
       title: "In the page inside",
       text: "Leave `frame` out, and the hook talks with the page around it. On a page that stands alone the function that sends returns `false`.",

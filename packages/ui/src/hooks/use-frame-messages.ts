@@ -1,6 +1,6 @@
 "use client";
 
-import { type RefObject, useCallback, useEffect, useRef } from "react";
+import { type RefObject, useCallback, useEffect, useInsertionEffect, useRef } from "react";
 import { useAttach } from "./use-attach.js";
 import { useStableCallback } from "./use-stable-callback.js";
 
@@ -85,7 +85,8 @@ export function useFrameMessages<Outgoing = unknown, Incoming = unknown>({
         'Glowyx UI: an iframe with the origin "null" can only be heard, for browsers send nothing to it. Give it allow-same-origin, or an address of its own.',
       );
     if (!frame || line.current.isReady) target.postMessage(message, origin);
-    else line.current.waiting = [...line.current.waiting, message].slice(-KEPT);
+    // A copy, as the browser makes one: what can't be copied throws here, and not when nobody waits.
+    else line.current.waiting = [...line.current.waiting, structuredClone(message)].slice(-KEPT);
     return true;
   });
 
@@ -97,25 +98,31 @@ export function useFrameMessages<Outgoing = unknown, Incoming = unknown>({
     if (!accepts || accepts(data)) onMessage(data as Incoming, event);
   });
 
-  useEffect(() => {
+  // Before all other effects: a child may send in one of its own.
+  useInsertionEffect(() => {
     const { current } = line;
     current.isOpen = true;
-    window.addEventListener("message", hear);
     return () => {
       current.isOpen = false;
-      window.removeEventListener("message", hear);
     };
+  }, []);
+  useEffect(() => {
+    window.addEventListener("message", hear);
+    return () => window.removeEventListener("message", hear);
   }, [hear]);
 
   const attach = useCallback(
     (element: HTMLIFrameElement) => {
-      if (hasLoaded(element)) ready();
+      const look = () => {
+        if (hasLoaded(element)) ready();
+      };
+      look();
       element.addEventListener("load", ready);
       // The frame may have loaded before this heard of it, while the page around it had not.
-      window.addEventListener("load", ready);
+      window.addEventListener("load", look);
       return () => {
         element.removeEventListener("load", ready);
-        window.removeEventListener("load", ready);
+        window.removeEventListener("load", look);
         line.current.isReady = false;
       };
     },

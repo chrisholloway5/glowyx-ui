@@ -21,6 +21,26 @@ function Page({
   return <iframe key={id} ref={frame} title="Payment" />;
 }
 
+interface SaidProps {
+  said: (isSent: boolean) => void;
+}
+
+function Child({ post, said }: SaidProps & { post: (message: string) => boolean }) {
+  useEffect(() => said(post("from a child")), [post, said]);
+  return null;
+}
+
+function Around({ said }: SaidProps) {
+  const frame = useRef<HTMLIFrameElement>(null);
+  const post = useFrameMessages<string>({ frame, origin: pay, onMessage: () => {} });
+  return (
+    <>
+      <iframe ref={frame} title="Payment" />
+      <Child post={post} said={said} />
+    </>
+  );
+}
+
 function Inside({ origin = pay, onMessage = () => {} }: Partial<UseFrameMessagesOptions>) {
   send = useFrameMessages({ origin, onMessage });
   return null;
@@ -86,6 +106,36 @@ describe("useFrameMessages", () => {
       ["two", pay],
       ["three", pay],
     ]);
+  });
+
+  it("keeps what a child sends in an effect of its own, which runs first", () => {
+    const said = vi.fn();
+    render(<Around said={said} />);
+    const { element, post } = frame();
+    fireEvent.load(element);
+    expect(said.mock.calls).toEqual([[true]]);
+    expect(post.mock.calls).toEqual([["from a child", pay]]);
+  });
+
+  it("keeps a copy, and says at once what can't be copied", () => {
+    render(<Page origin={pay} onMessage={() => {}} />);
+    const { element, post } = frame();
+    const message = { amount: 5 };
+    send(message);
+    message.amount = 500;
+    expect(() => send(() => {})).toThrow("could not be cloned");
+    fireEvent.load(element);
+    expect(post.mock.calls).toEqual([[{ amount: 5 }, pay]]);
+  });
+
+  it("goes on waiting for a frame that loads late, when the page around it has loaded", () => {
+    render(<Page origin={pay} onMessage={() => {}} first="one" />);
+    const { element, post } = frame();
+    // As with loading="lazy": the frame still holds the empty page that each one begins with.
+    act(() => void window.dispatchEvent(new Event("load")));
+    expect(post).not.toHaveBeenCalled();
+    fireEvent.load(element);
+    expect(post).toHaveBeenCalledTimes(1);
   });
 
   it("sends once the frame has spoken, though it still loads", () => {
