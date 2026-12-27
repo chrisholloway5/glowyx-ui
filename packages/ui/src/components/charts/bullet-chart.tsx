@@ -22,7 +22,8 @@ export interface BulletChartLabels {
   compare: string;
   /** Said after the name of a row where less is better. */
   lower: string;
-  summary: (reached: number, total: number) => string;
+  /** How many reach their target, of how many with a figure, and how many have a target and no figure. */
+  summary: (reached: number, total: number, missing: number) => string;
 }
 
 export interface BulletChartOwnProps<T extends object = object>
@@ -92,7 +93,13 @@ const words: BulletChartLabels = {
   range: "Range",
   compare: "Before",
   lower: "lower is better",
-  summary: (reached, total) => `${reached} of ${total} reach their target.`,
+  summary: (reached, total, missing) =>
+    [
+      total && `${reached} of ${total} ${total === 1 ? "reaches its" : "reach their"} target.`,
+      missing && `${missing} ${missing === 1 ? "has" : "have"} no figure.`,
+    ]
+      .filter(Boolean)
+      .join(" "),
 };
 /** How dark a range is, from the worst. */
 const shades = ["bg-muted-foreground/45", "bg-muted-foreground/28", "bg-muted-foreground/14"];
@@ -135,7 +142,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BulletChart(
   const labels = { ...words, ...givenLabels };
   const upright = orientation === "vertical";
 
-  const read = data.map((row) => {
+  const read = data.map((row, i) => {
     const given = field(row, bandsKey);
     const ends = (Array.isArray(given) ? given : (bands ?? [])).filter(
       (end): end is number => typeof end === "number" && Number.isFinite(end),
@@ -152,6 +159,8 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BulletChart(
   });
   const reach = (rows: typeof read) => {
     const numbers = rows.flatMap((r) =>
+      // Two rows may have the same name.
+      id: `${i}`,
       [r.value, r.target, r.compare, ...r.ends].filter((n): n is number => n !== null),
     );
     const max = Math.max(0, ...numbers);
@@ -185,7 +194,8 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BulletChart(
       comparedAt: r.compare === null ? null : (r.compare - min) / (max - min),
     };
   });
-  const aimed = rows.filter((r) => r.value !== null && r.target !== null);
+  const goals = rows.filter((r) => r.target !== null);
+  const aimed = goals.filter((r) => r.value !== null);
   const met = aimed.filter((r) =>
     r.lower
       ? (r.value as number) <= (r.target as number)
@@ -302,7 +312,11 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BulletChart(
       // A table has no width that its bars could ask for: in a row that doesn't stretch they would be 0 wide.
       classes="w-full"
       empty={rows.length === 0}
-      summaryText={aimed.length > 0 ? labels.summary(met.length, aimed.length) : undefined}
+      summaryText={
+        goals.length > 0
+          ? labels.summary(met.length, aimed.length, goals.length - aimed.length)
+          : undefined
+      }
     >
       {upright ? (
         <div
@@ -312,7 +326,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BulletChart(
         >
           {rows.map((r) => (
             <div
-              key={r.name}
+              key={r.id}
               data-slot={`${slot}-column`}
               className="flex w-24 min-w-0 flex-col items-center gap-1 text-center wrap-anywhere"
             >
@@ -365,7 +379,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BulletChart(
           </thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={r.name} data-slot={`${slot}-row`}>
+              <tr key={r.id} data-slot={`${slot}-row`}>
                 <th
                   data-slot={`${slot}-row-name`}
                   scope="row"
