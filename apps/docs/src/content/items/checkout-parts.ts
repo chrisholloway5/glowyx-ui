@@ -333,7 +333,7 @@ export default {
     {
       id: "order",
       title: "An order is placed once",
-      text: "While `onPlaceOrder` waits, a second press does nothing. Each attempt has an `id`. After a lost answer the next one has the same `id`, so your server can tell that it has this order already. After a refusal it is a new one, and after a reload too: there your server has to see by the cart that it has the order. When the sum isn't the one of the first attempt, the cart was changed in between, so don't answer with the first order.",
+      text: "While `onPlaceOrder` waits, a second press does nothing. Each attempt has an `id`. After a lost answer the next one has the same `id`, so your server can tell that it has this order already. After a refusal it is a new one, and after a reload and in another tab too, so the `id` alone doesn't keep anybody from paying twice: there your server has to see by the cart that it has the order. When the sum isn't the one of the first attempt, the cart was changed in between: undo the first order before you take the second. Refuse only once nothing stands under this `id`.",
     },
     {
       id: "draft",

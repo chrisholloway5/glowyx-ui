@@ -19,7 +19,7 @@ export default {
   ],
   makeItYours: [
     {
-      text: "The section orders nothing by itself. Pass `onOrder` from a file that begins with “use client”, and delete `food-checkout-sample.ts`. What it throws counts as no answer: the page then asks again with the same `id`, so let your server cook each `id` once. Until the answer is there the browser asks before the page is left. Whoever leaves all the same comes back with a new `id`: let your server look for the same order of the last minutes.",
+      text: "The section orders nothing by itself. Pass `onOrder` from a file that begins with “use client”, and delete `food-checkout-sample.ts`. What it throws counts as no answer: the page then asks again with the same `id`, so let your server cook each `id` once. Until the answer is there the browser asks before the page is left. Whoever leaves all the same comes back with a new `id`, and another tab has one of its own: let your server look for the same order of the last minutes, and ask before it takes a second one.",
       code: '<FoodCheckout\n  lines={lines}\n  onOrder={async (order, { signal }) => {\n    const reply = await fetch("/api/orders", {\n      method: "POST",\n      headers: { "content-type": "application/json", "idempotency-key": order.id },\n      body: JSON.stringify(order),\n      signal,\n    });\n    if (reply.status === 402) return { ok: false, declined: true };\n    if (reply.status === 409) return { ok: false, gone: (await reply.json()).gone };\n    if (!reply.ok) throw new Error("Nobody knows whether the kitchen has it");\n    const { number } = await reply.json();\n    return { ok: true, number, href: "/orders/" + number };\n  }}\n/>',
     },
     {

@@ -128,7 +128,7 @@ export default {
     {
       id: "server",
       title: "Once on the server too",
-      text: "The button stops a second press, but not a second tab or a page that is loaded again. Send your provider an idempotency key that belongs to the order, so that the same order is never paid twice.",
+      text: "The button stops a second press, but not a second tab or a page that is loaded again. Send your provider an idempotency key that belongs to the order. A provider forgets such a key after a while, so look first whether the order is paid already, and let one payment at a time begin for it.",
     },
     {
       id: "form",
