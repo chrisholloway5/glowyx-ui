@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "cn";
 import {
   Button,
   buttonVariants,
@@ -484,7 +485,11 @@ export function FoodCheckoutDesk({
         className="grid min-w-0 grid-cols-1 gap-6 noscript:hidden @5xl/section:grid-cols-[minmax(0,1fr)_22rem] @5xl/section:items-start @5xl/section:gap-x-10"
       >
         <div
-          className="grid min-w-0 grid-cols-1 content-start gap-4"
+          className={cn(
+            "grid min-w-0 grid-cols-1 content-start gap-4",
+            // It takes no press now, and shows it.
+            status === "unclear" && "opacity-60",
+          )}
           {...(isLocked ? inert : undefined)}
         >
           <FoodSummary {...summary} isFolded className="@5xl/section:hidden">
