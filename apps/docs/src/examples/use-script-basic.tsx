@@ -6,26 +6,29 @@ import { useState } from "react";
 // A script in the page's own code, so that nothing has to be fetched here. Yours is an address.
 const calendar = `data:text/javascript,window.bookingCalendar = { ready: true };`;
 
+const words = {
+  idle: "",
+  loading: "Loading the calendar…",
+  ready: "The calendar is ready to book from.",
+  error: "The calendar didn’t load. Call us to book.",
+};
+
 export default function UseScriptBasic() {
   const [src, setSrc] = useState<string | null>(null);
   const status = useScript(src, { isReady: () => "bookingCalendar" in window });
 
   return (
-    <div className="w-full max-w-sm">
-      {src === null ? (
-        <Button onClick={() => setSrc(calendar)}>Load the booking calendar</Button>
-      ) : (
-        // Room for the widget, so that nothing jumps when it arrives.
-        <div className="min-h-64 rounded-xl bg-muted p-4" aria-busy={status === "loading"}>
-          {status === "ready" ? (
-            <p role="status">The calendar is ready to book from.</p>
-          ) : status === "error" ? (
-            <p role="status">The calendar didn’t load.</p>
-          ) : (
-            <Skeleton className="h-56 w-full" />
-          )}
-        </div>
-      )}
+    <div className="flex w-full max-w-sm flex-col items-start gap-3">
+      <Button disabled={src !== null} focusableWhenDisabled onClick={() => setSrc(calendar)}>
+        Show the booking calendar
+      </Button>
+      {/* Room for the widget, so that nothing jumps when it arrives. */}
+      <div className="min-h-40 w-full rounded-xl bg-muted p-4" aria-busy={status === "loading"}>
+        <p role="status" className="text-sm">
+          {words[status]}
+        </p>
+        {status === "loading" && <Skeleton className="mt-3 h-24 w-full" />}
+      </div>
     </div>
   );
 }

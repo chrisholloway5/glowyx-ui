@@ -31,7 +31,7 @@ const optionRows: PropDocs<Required<UseScriptOptions>> = {
   isReady: {
     type: "() => boolean",
     description:
-      "Asked after the script has loaded, for one that finishes later, such as a map that calls you back. It is asked every 50 ms, ten seconds long; if it never says yes, the status is `error`. Without it the script is ready when it has loaded.",
+      "Asked after the script has loaded, for one that finishes later, such as a map that calls you back. It is asked every 50 ms, ten seconds long, and an error in it counts as not yet; if it never says yes, the status is `error`. Without it the script is ready when it has loaded.",
   },
 };
 

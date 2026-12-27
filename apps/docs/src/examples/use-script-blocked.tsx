@@ -9,23 +9,20 @@ const blocked = "/glowyx-blocked.js";
 function PaymentField({ src }: { src: string }) {
   const status = useScript(src);
 
-  if (status === "error") {
-    return (
-      <div className="rounded-xl border border-dashed p-4 text-center">
-        <p className="font-medium">The payment field can’t be shown.</p>
-        <p className="text-muted-foreground text-sm">
-          An ad blocker may have stopped it. You can also pay by bank transfer.
-        </p>
-      </div>
-    );
-  }
-
   return (
-    <div className="min-h-24 rounded-xl bg-muted" aria-busy={status === "loading"}>
-      {status === "ready" && (
-        <p role="status" className="p-4">
-          The payment field is ready.
-        </p>
+    <div
+      role="status"
+      aria-busy={status === "loading"}
+      className="min-h-24 rounded-xl bg-muted p-4 text-sm"
+    >
+      {status === "ready" && "The payment field is ready."}
+      {status === "error" && (
+        <>
+          <p className="font-medium">The payment field can’t be shown.</p>
+          <p className="text-muted-foreground">
+            An ad blocker may have stopped it. You can also pay by bank transfer.
+          </p>
+        </>
       )}
     </div>
   );

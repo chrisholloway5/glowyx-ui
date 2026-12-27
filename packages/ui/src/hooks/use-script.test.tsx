@@ -1,5 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { StrictMode } from "react";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { type UseScriptOptions, useScript } from "./use-script.js";
@@ -133,6 +134,58 @@ describe("useScript", () => {
       vi.advanceTimersByTime(50);
     });
     expect(result.current).toBe("ready");
+  });
+
+  it("takes an isReady that throws for not yet", () => {
+    vi.useFakeTimers();
+    const src = nextSrc();
+    const shop: { maps?: { ready: boolean } } = {};
+    const { result } = renderHook(() =>
+      // As people write it, before `maps` is there.
+      useScript(src, { isReady: () => (shop.maps as { ready: boolean }).ready }),
+    );
+    fire(src, "load");
+    expect(result.current).toBe("loading");
+    shop.maps = { ready: true };
+    act(() => {
+      vi.advanceTimersByTime(50);
+    });
+    expect(result.current).toBe("ready");
+  });
+
+  it("agrees with the server's page though the script is there already", async () => {
+    const src = nextSrc();
+    renderHook(() => useScript(src));
+    fire(src, "load");
+    const page = document.createElement("div");
+    // A server knows of no script.
+    page.innerHTML = "<output>loading</output>";
+    const onRecoverableError = vi.fn();
+    const root = await act(async () =>
+      hydrateRoot(page, <Widget src={src} />, { onRecoverableError }),
+    );
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    expect(page).toHaveTextContent("ready");
+    act(() => root.unmount());
+  });
+
+  it("tells everybody when a failed script is tried again", () => {
+    const src = nextSrc();
+    const first = renderHook(() => useScript(src));
+    fire(src, "error");
+    renderHook(() => useScript(src));
+    expect(first.result.current).toBe("loading");
+    fire(src, "load");
+    expect(first.result.current).toBe("ready");
+  });
+
+  it("knows a tag of the page by its whole address", () => {
+    const src = nextSrc();
+    const tag = document.createElement("script");
+    tag.src = new URL(src, location.href).href;
+    document.head.append(tag);
+    renderHook(() => useScript(src));
+    expect(document.scripts).toHaveLength(1);
   });
 
   it("ends in error when isReady never says yes", () => {
