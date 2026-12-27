@@ -84,6 +84,8 @@ async function kept(page: Page): Promise<string> {
   // Some pages go on by themselves, such as the one that waits for a mail, and then it has to be read once more.
   await expect(async () => {
     all = await page.evaluate(async () => {
+      // The empty page from before the first one keeps nothing, and WebKit refuses to look.
+      if (location.href === "about:blank") return "";
       const databases = (await indexedDB.databases?.()) ?? [];
       return JSON.stringify([
         { ...localStorage },
