@@ -379,8 +379,8 @@ export const signInService = served<SignInService>({
     // By the address alone, whoever it belongs to: else the wait would tell that it has an account.
     await sparing(data, `password ${email}`);
     await sparing(data, `password from ${caller.address}`);
-    const person = personAt(data, email);
-    if (person) sendPasswordLink(data, person);
+    const person = personAt(data, email) ?? personWithOther(data, email);
+    if (person) sendPasswordLink(data, person, email);
     return undefined;
   },
 
@@ -407,7 +407,7 @@ export const signInService = served<SignInService>({
     if (!errand) return nothing();
     await sparing(data, `again ${errand.email}`);
     const person = personIn(data, errand.person);
-    if (errand.kind === "password" && person) sendPasswordLink(data, person);
+    if (errand.kind === "password" && person) sendPasswordLink(data, person, errand.to);
     else if (errand.kind === "sign-up" && !errand.isUsed) {
       errand.until = Date.now() + DAY;
       sendSignUp(data, errand);
@@ -616,13 +616,20 @@ function sendSignUp(data: Database, { id, email, name }: Errand): void {
     post(data, { kind: "confirm-account", to: email, name: name?.split(" ")[0] ?? "", errand: id });
 }
 
-export function sendPasswordLink(data: Database, person: Person): void {
+/** Another address counts once its owner has opened the link that was sent there. */
+const personWithOther = (data: Database, email: string) =>
+  data.people.find(({ others }) =>
+    others.some(({ address, isConfirmed }) => isConfirmed && isSame(address, email)),
+  );
+
+/** `to` is the address that it was asked for with: the main one may be the one that was lost. */
+export function sendPasswordLink(data: Database, person: Person, to = person.email): void {
   for (const errand of data.errands) {
     if (errand.kind === "password" && errand.person === person.id) errand.isReplaced = true;
   }
   const { email, profile } = person;
-  const errand = begin(data, { kind: "password", person: person.id, email }, PASSWORD_LINK);
-  post(data, { kind: "new-password", to: email, name: profile.nickname, errand: errand.id });
+  const errand = begin(data, { kind: "password", person: person.id, email, to }, PASSWORD_LINK);
+  post(data, { kind: "new-password", to, name: profile.nickname, errand: errand.id });
 }
 
 export function sendConfirm(data: Database, person: Person, errand: Errand): void {

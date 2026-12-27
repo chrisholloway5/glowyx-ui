@@ -283,6 +283,26 @@ export function serverTests(): void {
     });
   });
 
+  test("another address gets its owner back in once it was confirmed, and not before", async () => {
+    const odile = await as("owner+proven", "203.0.113.55");
+    await odile.get("addEmail", { address: "new@people.example" });
+    const visitor = new Visitor("203.0.113.56");
+    await visitor.get("askNewPassword", { email: "new@people.example" });
+    await expect(visitor.mailTo("new@people.example", "new-password")).rejects.toThrow();
+
+    const email = `yard@${at}`;
+    await visitor.get("askNewPassword", { email });
+    const { secret } = await visitor.mailTo(email, "new-password");
+    expect(await visitor.get("openLink", { kind: "password", secret })).toMatchObject({
+      kind: "password",
+      account: `odile@${at}`,
+    });
+    // Whoever has lost the main address gets nothing out of a link that goes there.
+    await visitor.get("sendLinkAgain", { kind: "password" });
+    expect((await visitor.mailTo(email, "new-password")).secret).not.toBe(secret);
+    await expect(visitor.mailTo(`odile@${at}`, "new-password")).rejects.toThrow();
+  });
+
   test("a new password doesn't get past the second step, and ends what the old one had begun", async () => {
     const thief = await as("out", "203.0.113.55");
     await thief.get("signIn", signingIn(`odile@${at}`));
