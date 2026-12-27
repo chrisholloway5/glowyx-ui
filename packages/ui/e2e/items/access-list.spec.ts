@@ -30,3 +30,10 @@ test("puts the rights at the far side in right-to-left text", async ({ page }) =
   const select = await page.getByRole("combobox", { name: "Right of Ben Okoro" }).boundingBox();
   expect(select?.x).toBeLessThan(name?.x ?? 0);
 });
+
+test("removes one row for a double press", async ({ page }) => {
+  await open(page);
+  await page.getByRole("button", { name: "Remove Ben Okoro" }).dblclick();
+  await expect(page.getByText("Ben Okoro")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Remove Lea Novak" })).toBeVisible();
+});

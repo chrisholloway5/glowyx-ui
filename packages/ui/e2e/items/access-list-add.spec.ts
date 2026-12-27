@@ -12,7 +12,10 @@ test("adds from the keyboard on a narrow screen", async ({ page }) => {
   ).toBeLessThanOrEqual(0);
   await page.getByRole("button", { name: "Add" }).press("Enter");
   await expect(page.getByRole("alert")).toHaveText("Choose somebody first");
-  await page.getByRole("button", { name: "Choose Ana" }).press("Enter");
+  // A picker inside a Field.
+  await page.getByRole("combobox", { name: "People to add" }).click();
+  await page.getByRole("option", { name: "Ana" }).click();
+  await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Add" }).press("Enter");
   await expect(page.getByText("1 added")).toBeAttached();
 });

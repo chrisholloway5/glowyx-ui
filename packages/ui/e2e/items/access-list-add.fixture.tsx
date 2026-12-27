@@ -1,4 +1,11 @@
-import { AccessListAdd } from "glowyx-ui";
+import {
+  AccessListAdd,
+  Field,
+  FieldLabel,
+  MultiSelect,
+  MultiSelectContent,
+  MultiSelectField,
+} from "glowyx-ui";
 import { createRoot } from "react-dom/client";
 
 const root = document.getElementById("root");
@@ -7,10 +14,14 @@ if (root)
     <div style={{ maxWidth: 640 }}>
       <AccessListAdd
         rights={[{ id: "view", label: "Can view and comment on everything in the folder" }]}
-        picker={({ onValueChange }) => (
-          <button type="button" onClick={() => onValueChange(["a"])}>
-            Choose Ana
-          </button>
+        picker={({ value, onValueChange }) => (
+          <Field>
+            <FieldLabel>People to add</FieldLabel>
+            <MultiSelect items={["Ana", "Ben"]} value={value} onValueChange={onValueChange}>
+              <MultiSelectField />
+              <MultiSelectContent />
+            </MultiSelect>
+          </Field>
         )}
         onAdd={() => {}}
       />
