@@ -37,10 +37,16 @@ const over = "That was wrong too often, or took too long. Go back and sign in on
 const CODE = 10 * MINUTE;
 const PASSWORD_LINK = 30 * MINUTE;
 
-/** Which people have shown their second step with this browser, for thirty days. */
+/** Which people have shown their second step with this browser, for thirty days: "nour-0", and with which key. */
 async function knownIn(caller: Caller): Promise<string[]> {
   return (await idIn(caller, "known"))?.split("+") ?? [];
 }
+
+/**
+ * How this browser would know somebody. The number is that of the key in their app, or 0 for a code by mail: whoever
+ * sets up a second step wants to be asked for that one, also where a mail was enough before.
+ */
+const markFor = ({ id, app }: Person) => `${id}-${app ?? 0}`;
 
 /** Lets somebody in: with a new number each time, so that one from before the sign-in is worth nothing. */
 export async function letIn(
@@ -66,14 +72,16 @@ export async function letIn(
   data.visits.push(visit);
   await giveId(caller, "session", visit.id, remembers ? 30 : undefined);
   const known = await knownIn(caller);
-  if (!known.includes(person.id)) {
+  // With another key it is still a device that they had before.
+  if (!known.some((each) => each.startsWith(`${person.id}-`))) {
     const words = `${visit.device}, ${visit.app}`;
     remember(person, `Signed in on ${words}`);
     const facts = { device: words, place: visit.place ?? "" };
     post(data, { kind: "new-sign-in", to: person.email, name: person.profile.nickname, facts });
   }
-  if (knows && !known.includes(person.id)) {
-    await giveId(caller, "known", [...known, person.id].slice(-5).join("+"), 30);
+  const mark = markFor(person);
+  if (knows && !known.includes(mark)) {
+    await giveId(caller, "known", [...known, mark].slice(-5).join("+"), 30);
   }
   return visit;
 }
@@ -87,7 +95,7 @@ async function goOn(
   remembers: boolean,
   next: string,
 ): Promise<GoOn> {
-  const isKnown = (await knownIn(caller)).includes(person.id);
+  const isKnown = (await knownIn(caller)).includes(markFor(person));
   if (isKnown) {
     await letIn(data, caller, person, { remembers });
     return { href: next };
@@ -565,7 +573,7 @@ export const signInService = served<SignInService>({
       }
       limit.right();
       checkWayIn(data, person);
-      if (person.app !== null && !(await knownIn(caller)).includes(person.id)) {
+      if (person.app !== null && !(await knownIn(caller)).includes(markFor(person))) {
         visit.isHalfway = true;
         return { asksCode: true as const };
       }

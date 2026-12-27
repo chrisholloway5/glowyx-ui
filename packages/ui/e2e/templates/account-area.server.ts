@@ -268,6 +268,23 @@ export function serverTests(): void {
     expect(codes.filter((code) => old.includes(code))).toEqual([]);
   });
 
+  test("a new second step is asked for in each browser, also in one that was known before", async () => {
+    // Somebody has the password, and has read one mail.
+    const email = `nour@${at}`;
+    const thief = await as("out", "203.0.113.45");
+    const begin = () => thief.get("signIn", signingIn(email));
+    expect(await begin()).toEqual({ href: pages.secondStep.href });
+    const { secret } = await thief.mailTo(email, "sign-in-code");
+    await thief.get("checkCode", { way: "mail", code: secret, remember: false });
+    await thief.get("signOut");
+    expect(await begin()).toEqual({ href: inside.keys.href });
+    await thief.get("signOut");
+
+    await setUp(await new Visitor("203.0.113.46").pretend("holder+proven"));
+    expect(await begin()).toEqual({ href: pages.secondStep.href });
+    expect(await thief.get("secondStep")).toMatchObject({ by: "app" });
+  });
+
   test("a sign-in gets a new session, and the old one is worth nothing", async () => {
     const nour = await as("holder", "203.0.113.42");
     const before = nour.cookies.get("__Secure-session") ?? "";
