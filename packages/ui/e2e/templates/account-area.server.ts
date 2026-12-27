@@ -754,6 +754,21 @@ export function serverTests(): void {
       expect((await odile.get<Billing>("billing")).bills?.subscription.status).toBe("failed");
     });
 
+    test("a trial that somebody ends and keeps after all is still one, and nothing was paid", async () => {
+      setClock(noon);
+      const odile = await as("owner+trial+proven");
+      const year = { ...ten, period: "year" };
+      await odile.get("endPlan");
+      expect(await odile.get("quotePlan", year)).toMatchObject({ dueNow: "0.00", lines: [] });
+      await odile.get("keepPlan");
+      expect((await odile.get<Billing>("billing")).bills?.subscription.status).toBe("trial");
+      expect(await odile.get("quotePlan", year)).toMatchObject({ dueNow: "0.00", lines: [] });
+      // Without a card it ends by itself, and there is no bill for it.
+      later(10 * DAY);
+      expect((await odile.get<Billing>("billing")).bills?.subscription.status).toBe("free");
+      expect(await billsOf(odile)).toEqual([]);
+    });
+
     const openBill = async (visitor: Visitor) => visitor.get<LateBill>("openBill");
     /** What the page sends when somebody presses "Pay". */
     const orderOf = async (visitor: Visitor) => {

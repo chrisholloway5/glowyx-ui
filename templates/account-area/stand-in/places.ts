@@ -23,6 +23,7 @@ export function newPlace(id: string, name: string, owner: string): Place {
       period: "month",
       seats: 1,
       status: "free",
+      isTrial: false,
       from: today,
       to: periodAfter(today, "month", anchor),
       anchor,

@@ -25,6 +25,8 @@ export interface Missing {
 
 export interface KeptPlan extends PlanChoice {
   status: "trial" | "active" | "failed" | "ending" | "free";
+  /** Nothing was paid for these days. It stays so while a trial that somebody has ended runs out. */
+  isTrial: boolean;
   /** The days between which it is paid, or tried: "2026-06-15". The last one is the first of the next period. */
   from: string;
   to: string;
@@ -68,8 +70,9 @@ export function monthsBefore(day: string, count: number): string {
 export const priceOf = ({ plan, period, seats }: PlanChoice) =>
   penceOf(planOf(plan)?.prices[period] ?? "0") * seats;
 
-/** How a plan stands that goes on: a payment may still be missing for it. */
-export const goingOn = ({ missing }: Pick<KeptPlan, "missing">) => (missing ? "failed" : "active");
+/** How a plan stands that goes on: it may be a trial still, or a payment may be missing for it. */
+export const goingOn = ({ isTrial, missing }: Pick<KeptPlan, "isTrial" | "missing">) =>
+  isTrial ? "trial" : missing ? "failed" : "active";
 
 /** The last day of what is there: a missing payment may end it sooner. */
 export const lastDayOf = ({ missing, to }: Pick<KeptPlan, "missing" | "to">) =>
@@ -110,9 +113,9 @@ export interface Sum {
 /** `there`: how many people are in the place. */
 export function sumOf(now: KeptPlan, wanted: PlanChoice, there: number, today: string): Sum {
   const choice = { plan: wanted.plan, period: wanted.period, seats: wanted.seats };
-  const before = now.status === "trial" ? 0 : priceOf(now);
+  const { isTrial } = now;
+  const before = isTrial ? 0 : priceOf(now);
   const full = priceOf(choice);
-  const isTrial = now.status === "trial";
   const isLonger = choice.period === "year" && now.period === "month";
   const isShorter = choice.period === "month" && now.period === "year";
   const isNow = before === 0 ? full > 0 : full > 0 && !isShorter && (isLonger || full >= before);
@@ -137,13 +140,12 @@ export function sumOf(now: KeptPlan, wanted: PlanChoice, there: number, today: s
     // What was paid for is used up first.
     after = {
       ...kept,
-      status: isTrial ? "trial" : now.status,
+      status: now.status === "ending" ? goingOn(now) : now.status,
       coming: { ...choice, date: now.to },
     };
-    if (now.status === "ending") after.status = goingOn(now);
     next = full > 0 ? { amount: full, date: now.to } : null;
   } else if (isTrial) {
-    after = { ...kept, ...choice };
+    after = { ...kept, ...choice, status: goingOn(now) };
     next = { amount: full, date: now.to };
   } else {
     const length = daysBetween(now.from, now.to);

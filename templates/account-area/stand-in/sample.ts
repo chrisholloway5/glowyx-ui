@@ -155,6 +155,7 @@ export async function sampleDatabase(): Promise<Database> {
           period: "month",
           seats: 10,
           status: "active",
+          isTrial: false,
           from,
           to: periodAfter(from, "month", anchor),
           anchor,

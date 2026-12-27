@@ -160,7 +160,13 @@ function rollOver(place: Place): void {
   const today = dayOf(Date.now());
   while (place.plan.to <= today && !isFree(place.plan)) {
     const { plan } = place;
-    const next: KeptPlan = { ...plan, ...plan.coming, coming: null, from: plan.to };
+    const next: KeptPlan = {
+      ...plan,
+      ...plan.coming,
+      isTrial: false,
+      coming: null,
+      from: plan.to,
+    };
     const isOver =
       plan.status === "failed" ||
       plan.status === "ending" ||
