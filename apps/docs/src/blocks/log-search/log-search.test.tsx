@@ -256,7 +256,14 @@ function open(props: LogSearchProps = {}) {
   const made = server();
   searches = made.searches;
   return render(
-    <LogSearch search={made.search} counts={async () => []} timeZone="UTC" {...props} />,
+    <LogSearch
+      search={made.search}
+      counts={async () => []}
+      fields={data.fields}
+      saved={data.saved}
+      timeZone="UTC"
+      {...props}
+    />,
   );
 }
 const status = () => document.querySelector("[data-slot=log-search-status]")?.textContent;
@@ -676,6 +683,15 @@ describe("live", () => {
     fireEvent.click(toggle());
     expect(time.textContent).toBe("Last hour, live");
   });
+});
+
+it("lends nothing of the sample to a page with a search of its own", async () => {
+  const { search } = server();
+  render(<LogSearch search={search} />);
+  await act(async () => {});
+  expect(screen.queryByRole("list", { name: "Entries over time" })).toBeNull();
+  expect(screen.queryByRole("button", { name: "checkout" })).toBeNull();
+  expect(screen.queryByRole("list", { name: "Saved searches" })).toBeNull();
 });
 
 describe("a server that doesn't keep its word", () => {

@@ -73,7 +73,7 @@ export interface LogSearchProps extends Omit<SectionProps, "title" | "children">
   description?: ReactNode;
   /** Asks your server. Default: sample entries. */
   search?: ((request: LogSearchRequest) => Promise<LogSearchResult>) | undefined;
-  /** How many entries, and errors among them, each stretch of the time has. */
+  /** How many entries, and errors among them, each stretch of the time has. Without it there are no bars. */
   counts?:
     | ((request: Omit<LogSearchRequest, "cursor">) => Promise<readonly LogCount[]>)
     | undefined;
@@ -94,6 +94,7 @@ export interface LogSearchProps extends Omit<SectionProps, "title" | "children">
   timeZone?: string | undefined;
 }
 
+const none: readonly LogSearchField[] = [];
 const HOUR = 3600;
 const DAY = 86_400_000;
 /** A hundred years, in seconds. */
@@ -171,11 +172,11 @@ const failureOf = (error: unknown) => (error instanceof LateError ? "late" : "fa
 export function LogSearch({
   title = text.title,
   description = text.description,
-  search = searchSample,
-  counts = countSample,
-  fields = ourFields,
+  search: ownSearch,
+  counts: ownCounts,
+  fields: ownFields,
   subscribe,
-  saved = ourSaved,
+  saved: ownSaved,
   prefix = "log-",
   address: givenAddress,
   navigate,
@@ -186,6 +187,11 @@ export function LogSearch({
   headingLevel,
   ...props
 }: LogSearchProps) {
+  // A page with a search of its own gets no sample beside it: neither its bars nor its values.
+  const search = ownSearch ?? searchSample;
+  const counts = ownCounts ?? (ownSearch ? undefined : countSample);
+  const fields: readonly LogSearchField[] = ownFields ?? (ownSearch ? none : ourFields);
+  const saved = ownSaved ?? (ownSearch ? [] : ourSaved);
   const labels = useMemo<Labels>(() => ({ ...ourLabels, ...given }), [given]);
   const [{ q, last, from, to }, setAddress] = useAddressState(address, {
     prefix,
@@ -329,7 +335,7 @@ export function LogSearch({
   // ---- The search and the bars. A newer question ends the one before.
 
   const find = useStableCallback((request: LogSearchRequest) => search(request));
-  const tally = useStableCallback((request: LogSearchRequest) => counts(request));
+  const tally = useStableCallback((request: LogSearchRequest) => counts?.(request));
   const of = JSON.stringify([q, window]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: `of` says when the words or the time change.
   useEffect(() => {
@@ -376,8 +382,10 @@ export function LogSearch({
     list: readonly LogCount[] | "failed";
   }>();
   const [beat, setBeat] = useState(0);
+  const isCounted = counts !== undefined;
   // biome-ignore lint/correctness/useExhaustiveDependencies: `of` says when the words or the time change.
   useEffect(() => {
+    if (!isCounted) return;
     const controller = new AbortController();
     const { signal } = controller;
     const moments = momentsOf(window);
@@ -390,7 +398,7 @@ export function LogSearch({
     );
     return () => controller.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `of` says when the words or the time change
-  }, [of, again, beat]);
+  }, [of, again, beat, isCounted]);
   useEffect(() => {
     if (!isLive || !bars) return;
     const timer = setTimeout(() => setBeat((old) => old + 1), COUNT_EVERY);
@@ -657,7 +665,7 @@ export function LogSearch({
         </div>
 
         {/* It keeps its height, so that the entries stay where they are. */}
-        <div data-slot="log-search-bars" className="min-h-31 min-w-0">
+        <div data-slot="log-search-bars" className={cn("min-w-0", isCounted && "min-h-31")}>
           {counted?.list === "failed" ? (
             <p className="flex flex-wrap items-center gap-2 text-sm">
               {labels.countsFailed}

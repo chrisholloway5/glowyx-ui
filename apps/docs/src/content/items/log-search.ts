@@ -10,7 +10,7 @@ export default {
   keywords: ["log explorer", "live tail", "log viewer", "search logs", "observability", "errors"],
   makeItYours: [
     {
-      text: "Give it `search` and `counts` of your server, and `fields` with the values that are common. Without them it searches sample entries of `log-search-sample.ts`.",
+      text: "Give it `search` and `counts` of your server, and `fields` with the values that are common. Without `search` it searches sample entries of `log-search-sample.ts`, and without `counts` your search has no bars.",
       code: "<LogSearch\n  search={({ query, window, cursor, signal }) => api.logs({ query, window, cursor, signal })}\n  counts={({ query, window, signal }) => api.histogram({ query, window, signal })}\n  fields={facets}\n  subscribe={(onEntry) => stream.listen(onEntry)}\n/>",
     },
     {
