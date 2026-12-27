@@ -301,8 +301,90 @@ describe("AccessGate", () => {
   it("tells useAccess the answer and the reason", () => {
     render(page(() => "Only owners", <Asks />));
     expect(screen.getByText(/Only owners/)).toHaveTextContent(
-      '{"allowed":false,"pending":false,"reason":"Only owners"}',
+      '{"allowed":false,"pending":false,"failed":false,"reason":"Only owners"}',
     );
+  });
+
+  it("asks by what the app says tells one thing from another", () => {
+    const check = vi.fn(() => true);
+    const on = [
+      { id: 7, shop: "a" },
+      { id: 7, shop: "b" },
+    ];
+    render(
+      <AccessProvider check={check} getKey={(each) => JSON.stringify(each)}>
+        {on.map((each) => (
+          <AccessGate key={each.shop} can="see" on={each}>
+            {each.shop}
+          </AccessGate>
+        ))}
+        <AccessGate can="see">none</AccessGate>
+      </AccessProvider>,
+    );
+    expect(check).toHaveBeenCalledTimes(3);
+  });
+
+  it("leaves the way out of a greyed field, and marking and copying", () => {
+    const heard = vi.fn();
+    render(
+      page(
+        () => false,
+        <AccessGate can="x" refused="disable">
+          <input aria-label="Name" onKeyDown={heard} />
+        </AccessGate>,
+      ),
+    );
+    const field = screen.getByLabelText("Name");
+    const sends = (init: KeyboardEventInit) => fireEvent.keyDown(field, init);
+    for (const key of ["Tab", "Escape", "Shift", "F6"]) expect(sends({ key })).toBe(true);
+    expect(sends({ key: "c", ctrlKey: true })).toBe(true);
+    expect(sends({ key: "a", metaKey: true })).toBe(true);
+    expect(sends({ key: "v", ctrlKey: true })).toBe(false);
+    expect(sends({ key: "c" })).toBe(false);
+    expect(heard).toHaveBeenCalledTimes(6);
+  });
+
+  it("gives the focus to the part once the answer is there, also with a sign of waiting of one's own", async () => {
+    const { check, answers } = held();
+    const content = (version: number) =>
+      page(
+        check,
+        <>
+          {gate({ pending: "Wait" })}
+          <button type="button">After</button>
+        </>,
+        version,
+      );
+    const { rerender } = render(content(1));
+    await act(async () => answers[0]?.yes(true));
+    act(() => button()?.focus());
+    rerender(content(2));
+    await act(async () => answers[1]?.yes(true));
+    expect(button()).toHaveFocus();
+    rerender(content(3));
+    act(() => screen.getByRole("button", { name: "After" }).focus());
+    await act(async () => answers[2]?.yes(true));
+    expect(screen.getByRole("button", { name: "After" })).toHaveFocus();
+  });
+
+  it("waits at the place of the part, and goes on when the answer is no", async () => {
+    const { check, answers } = held();
+    const content = (version: number) =>
+      page(
+        check,
+        <>
+          {gate()}
+          <button type="button">After</button>
+        </>,
+        version,
+      );
+    const { rerender } = render(content(1));
+    await act(async () => answers[0]?.yes(true));
+    act(() => button()?.focus());
+    rerender(content(2));
+    expect(document.activeElement).toHaveTextContent("Checking your rights");
+    await act(async () => answers[1]?.yes(false));
+    expect(screen.getByRole("button", { name: "After" })).toHaveFocus();
   });
 
   it("needs a provider", () => {
@@ -378,5 +460,245 @@ describe("AccessGate", () => {
     expect(onFocus).toHaveBeenCalled();
     expect(onKeyDown).toHaveBeenCalled();
     expect(onKeyDownCapture).toHaveBeenCalled();
+  });
+
+  const no = () => false;
+
+  it("has words when the reason is empty", () => {
+    render(
+      page(
+        () => "",
+        <AccessGate can="x" refused="replace">
+          a
+        </AccessGate>,
+      ),
+    );
+    expect(screen.getByText("You can't do this")).toBeInTheDocument();
+  });
+
+  it("stands an empty list of rights, with one of none as no", () => {
+    render(
+      page(
+        no,
+        <>
+          <AccessGate can={[]} need="one" refused="replace">
+            a
+          </AccessGate>
+          <AccessGate can={[]}>open</AccessGate>
+        </>,
+      ),
+    );
+    expect(screen.getByText("You can't do this")).toBeInTheDocument();
+    expect(screen.getByText("open")).toBeInTheDocument();
+  });
+
+  it("takes a BigInt for an id", () => {
+    render(
+      page(
+        (_, on) => (on as { id: bigint }).id === 1n,
+        <AccessGate can="x" on={{ id: 1n }}>
+          yes
+        </AccessGate>,
+      ),
+    );
+    expect(screen.getByText("yes")).toBeInTheDocument();
+  });
+
+  it("can tell two kinds of things with one id apart", () => {
+    const check: AccessCheck = (_, on) => (on as { kind: string }).kind === "invoice";
+    render(
+      <AccessProvider check={check}>
+        <AccessGate can="delete" on={{ kind: "invoice", id: 7 }}>
+          invoice
+        </AccessGate>
+        <AccessGate can="delete" on={{ kind: "order", id: 7 }}>
+          order
+        </AccessGate>
+      </AccessProvider>,
+    );
+    expect(screen.queryByText("order")).toBeNull();
+  });
+
+  it("keeps the child's own description", () => {
+    render(
+      page(
+        no,
+        <>
+          <span id="own">Own words</span>
+          <AccessGate can="x" refused="disable">
+            <button type="button" aria-describedby="own">
+              Delete
+            </button>
+          </AccessGate>
+        </>,
+      ),
+    );
+    expect(screen.getByRole("button")).toHaveAccessibleDescription(/Own words/);
+  });
+
+  it("stops the middle button of a mouse on a link", () => {
+    render(
+      page(
+        no,
+        <AccessGate can="x" refused="disable">
+          <a href="/x">Open</a>
+        </AccessGate>,
+      ),
+    );
+    const event = new MouseEvent("auxclick", { bubbles: true, cancelable: true, button: 1 });
+    screen.getByRole("link").dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(true);
+  });
+
+  it("lets nobody type into a greyed field", async () => {
+    render(
+      page(
+        no,
+        <>
+          <AccessGate can="x" refused="disable">
+            <input aria-label="Name" defaultValue="Ana" />
+          </AccessGate>
+          <AccessGate can="x" refused="disable">
+            <textarea aria-label="Text" defaultValue="Ana" />
+          </AccessGate>
+        </>,
+      ),
+    );
+    for (const field of [screen.getByLabelText("Name"), screen.getByLabelText("Text")]) {
+      act(() => field.focus());
+      await userEvent.keyboard("x{Backspace}{Delete}");
+      await userEvent.paste("more");
+      expect(field).toHaveValue("Ana");
+    }
+  });
+
+  it("lets no arrow move a greyed slider", () => {
+    const heard = vi.fn();
+    render(
+      page(
+        no,
+        <AccessGate can="x" refused="disable">
+          <input type="range" aria-label="V" onKeyDown={heard} />
+        </AccessGate>,
+      ),
+    );
+    for (const key of ["ArrowRight", "ArrowLeft", "Home", "End", "PageUp", "PageDown"])
+      fireEvent.keyDown(screen.getByRole("slider"), { key });
+    expect(heard).not.toHaveBeenCalled();
+  });
+
+  it("says why where it can't grey the part out", () => {
+    render(
+      page(
+        () => "Only owners",
+        <AccessGate can="x" refused="disable">
+          a text<b>and more</b>
+        </AccessGate>,
+      ),
+    );
+    expect(screen.getByText("Only owners")).toBeInTheDocument();
+  });
+
+  it("says why also where the part is a fragment", () => {
+    const two = (
+      <>
+        <button type="button">A</button>
+        <button type="button">B</button>
+      </>
+    );
+    const { container } = render(
+      page(
+        () => "Only owners",
+        <AccessGate can="x" refused="disable">
+          {two}
+        </AccessGate>,
+      ),
+    );
+    expect(container).toHaveTextContent(/^Only owners$/);
+  });
+
+  it("brings the focus to the part after trying again", async () => {
+    let answer: (yes: boolean) => void = () => {};
+    let up = false;
+    const check = () =>
+      up
+        ? new Promise<boolean>((done) => {
+            answer = done;
+          })
+        : Promise.reject(new Error("down"));
+    render(
+      page(
+        check,
+        <>
+          <AccessGate can="x" refused="replace">
+            <button type="button">Delete</button>
+          </AccessGate>
+          <button type="button">After</button>
+        </>,
+      ),
+    );
+    await act(async () => {});
+    up = true;
+    await userEvent.click(screen.getByRole("button", { name: "Try again" }));
+    await act(async () => answer(true));
+    expect(screen.getByRole("button", { name: "Delete" })).toHaveFocus();
+  });
+
+  it("tells useAccess that the check has failed", () => {
+    const { container } = render(
+      page(
+        () => {
+          throw new Error("down");
+        },
+        <Asks />,
+      ),
+    );
+    const failed = container.textContent;
+    const other = render(page(no, <Asks />));
+    expect(failed).not.toBe(other.container.textContent);
+  });
+
+  it.each([[undefined], ["Nobody there"]])("has words for a refusal of asking: %s", async (why) => {
+    render(
+      page(
+        no,
+        <AccessGate can="x" refused="replace" onAsk={() => Promise.reject(why)}>
+          a
+        </AccessGate>,
+      ),
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Ask for access" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(why ?? "That didn't work");
+  });
+
+  it("sets nothing off for two quick presses", () => {
+    const onClick = vi.fn();
+    render(
+      page(
+        no,
+        <AccessGate can="x" refused="disable">
+          <button type="button" onClick={onClick}>
+            Delete
+          </button>
+        </AccessGate>,
+      ),
+    );
+    fireEvent.doubleClick(screen.getByRole("button"));
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it("asked for one version isn't asked for the next", async () => {
+    const gate = (
+      <AccessGate can="x" refused="replace" onAsk={() => {}}>
+        a
+      </AccessGate>
+    );
+    const { rerender } = render(page(no, gate, 1));
+    await userEvent.click(screen.getByRole("button", { name: "Ask for access" }));
+    rerender(page(no, gate, 2));
+    expect(screen.getByRole("button", { name: "Ask for access" })).not.toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
   });
 });

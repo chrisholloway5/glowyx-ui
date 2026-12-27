@@ -21,3 +21,29 @@ test("shows the reason to whoever comes to it with the keyboard", async ({ page 
   await expect(page.getByRole("button", { name: "Save" })).toBeFocused();
   await expect(page.locator("[data-slot=tooltip-content]")).toHaveText("Only owners can do this");
 });
+
+test("leaves every kind of greyed field as it is, by key and by mouse", async ({ page }) => {
+  await open(page);
+  const text = page.getByLabel("Text");
+  await text.focus();
+  await page.keyboard.type("xyz");
+  await page.keyboard.press("Backspace");
+  await expect(text).toHaveValue("Ana");
+  const days = page.getByLabel("Days");
+  await days.focus();
+  await page.keyboard.type("5");
+  await page.keyboard.press("ArrowUp");
+  await expect(days).toHaveValue("3");
+  const pick = page.getByLabel("Pick");
+  await pick.focus();
+  for (const key of ["c", "ArrowUp", "ArrowLeft", "Home"]) await page.keyboard.press(key);
+  await expect(pick).toHaveValue("b");
+  const slider = page.getByRole("slider", { name: "Level" });
+  await slider.focus();
+  for (const key of ["ArrowRight", "Home", "PageUp"]) await page.keyboard.press(key);
+  const box = await slider.boundingBox();
+  if (box) await page.mouse.click(box.x + box.width / 2 + 80, box.y + box.height / 2);
+  await expect(slider).toHaveValue("40");
+  await page.getByText("Tick").click();
+  await expect(page.getByRole("checkbox")).not.toBeChecked();
+});
