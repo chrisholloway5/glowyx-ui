@@ -1,3 +1,4 @@
+import { inDigits } from "../../content/category-words.ts";
 import { variables } from "../../generated/variables";
 import { CodeBlock } from "../code-block";
 import { InlineCode, P, PageHeader, TextLink } from "../prose";
@@ -43,7 +44,7 @@ export function VariablesPage() {
   return (
     <div data-full-width="" className="flex flex-col gap-8">
       <PageHeader title="Variables">
-        {total} CSS variables hold every colour, corner and text style. Set one, and everything that
+        {inDigits(total)} CSS variables hold every colour, corner and text style. Set one, and everything that
         uses it follows, in light, dark and wireframe mode.
       </PageHeader>
       <VariableFinder groups={groups}>

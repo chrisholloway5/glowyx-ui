@@ -32,7 +32,8 @@ export function factsOf(item: TemplateItem): string {
   const sections = sectionIdsOf(item).length;
   return [
     `${item.pages.length} ${item.pages.length === 1 ? "page" : "pages"}`,
-    `${sections} ${sections === 1 ? "section" : "sections"}`,
+    // One that is made of single pieces only has none, which is nothing to count.
+    ...(sections > 0 ? [`${sections} ${sections === 1 ? "section" : "sections"}`] : []),
     ...(item.trades ?? []).map((trade) => tradeTitle(trade)),
   ].join(" · ");
 }

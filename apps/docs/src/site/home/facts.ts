@@ -64,6 +64,7 @@ export const facts: readonly Fact[] = [
   },
   { count: counts.themes.theme, one: "theme", several: "themes", href: "/docs/themes/" },
   { count: fontCount, one: "font", several: "fonts", href: "/docs/fonts/" },
+  { count: counts.kinds.hook, one: "hook", several: "hooks", href: "/docs/hooks/" },
   { count: counts.variables, one: "variable", several: "variables", href: "/docs/variables/" },
 ];
 

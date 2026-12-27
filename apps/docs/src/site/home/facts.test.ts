@@ -16,6 +16,7 @@ describe("the front page's numbers", () => {
       effects: of("effect").length,
       sections: of("block").length,
       templates: of("template").length,
+      hooks: of("hook").length,
       themes: of("theme").filter(({ id }) => themeSort(id) === "theme").length,
       fonts: of("font").filter((item) => !("pairing" in item)).length,
     });
