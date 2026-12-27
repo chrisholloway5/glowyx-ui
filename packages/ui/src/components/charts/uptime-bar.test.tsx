@@ -212,6 +212,19 @@ describe("UptimeBar", () => {
     expect(screen.getByText("No data")).toHaveFocus();
   });
 
+  it("swaps Left and Right where the page runs from the right", () => {
+    const computed = window.getComputedStyle.bind(window);
+    vi.spyOn(window, "getComputedStyle").mockImplementation((element) =>
+      Object.assign(computed(element), { direction: "rtl" }),
+    );
+    render(bar());
+    fireEvent.focus(slider());
+    fireEvent.keyDown(slider(), { key: "ArrowRight" });
+    expect(slider()).toHaveAttribute("aria-valuetext", "13 December: Down, 5 minutes");
+    fireEvent.keyDown(slider(), { key: "ArrowLeft" });
+    expect(slider()).toHaveAttribute("aria-valuetext", expect.stringContaining("14 December"));
+  });
+
   it("has no axe violations", async () => {
     render(bar({ onValueChange: () => {}, uptimeText: "99.9 % uptime" }));
     await expectNoA11yViolations(document.body);

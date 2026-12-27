@@ -201,6 +201,10 @@ export const UptimeBar = forwardRef<HTMLElement, UptimeBarProps>(function Uptime
       return item ? textOf(item) : "";
     },
     onPick: canPick ? (i) => pick(reach[i]?.id ?? "") : undefined,
+    // The newest is at the end of the page, so Left and Right swap where it runs from the right. Browsers
+    // don't agree on a slider with a direction of its own.
+    step: (from, key) =>
+      rtl && key === "ArrowLeft" ? from + 1 : rtl && key === "ArrowRight" ? from - 1 : null,
   });
   const active = cursor.active === null ? undefined : reach[cursor.active];
   const last = cursor.index === null ? undefined : reach[cursor.index];
@@ -235,16 +239,7 @@ export const UptimeBar = forwardRef<HTMLElement, UptimeBarProps>(function Uptime
       }}
     >
       <div data-slot={`${slot}-strip`} className={cn("flex shrink-0 flex-col", heights[size])}>
-        <ChartFigurePlot
-          slot={slot}
-          label={props.label}
-          // The newest is at the end, so the arrows go the way of the page.
-          cursor={{
-            plot: cursor.plot,
-            input: { ...cursor.input, dir: rtl ? ("rtl" as "ltr") : "ltr" },
-          }}
-          plotRef={plotRef}
-        >
+        <ChartFigurePlot slot={slot} label={props.label} cursor={cursor} plotRef={plotRef}>
           <div
             data-slot={`${slot}-bars`}
             aria-hidden="true"

@@ -117,7 +117,7 @@ export const Gauge = forwardRef<HTMLElement, GaugeProps>(function Gauge(
   const side = OUTER + pad;
   const top = -OUTER - pad;
   const below = Math.max(0, pointOnCircle(half, OUTER).y);
-  const bottom = round(below + pad);
+  const bottom = round(below + 14);
   const height = round(bottom - top);
   const place = (y: number) => `${round(((y - top) / height) * 100)}%`;
 
