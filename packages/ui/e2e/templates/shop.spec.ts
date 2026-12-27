@@ -16,6 +16,7 @@ import {
   departments,
 } from "../../../../templates/shop/content/shop.ts";
 import {
+  basketWords,
   checkoutWords,
   pretendWords,
   tillWords,
@@ -25,7 +26,7 @@ import { arrivalOf } from "../../../../templates/shop/lib/arrival.ts";
 import { findIn } from "../../../../templates/shop/lib/find.ts";
 import { entries } from "../../../../templates/shop/lib/lists.ts";
 import { priceIn, pricesOf } from "../../../../templates/shop/lib/prices.ts";
-import { sumsOf } from "../../../../templates/shop/lib/sums.ts";
+import { countingOf, sumsOf } from "../../../../templates/shop/lib/sums.ts";
 import { fromMinor, toMinor } from "../../src/lib/money.ts";
 import { openTemplate } from "./page.ts";
 
@@ -168,6 +169,16 @@ test.describe("the sums", () => {
     expect(sumsOf([line("10.00")], { parcel: null, savings: all, currency: "GBP" }).total).toBe(
       "0.00",
     );
+  });
+
+  test("count one code for the goods and one for the parcel, the first of each", () => {
+    const [linen, spring] = [
+      { code: "LINEN20", percent: 20 },
+      { code: "SPRING10", percent: 10 },
+    ];
+    const post = { code: "FREEPOST", freeDelivery: true as const };
+    expect(countingOf([linen, spring, post])).toEqual([linen, post]);
+    expect(countingOf([post, spring, { ...post, code: "PORTO" }, linen])).toEqual([post, spring]);
   });
 
   test("split the tax by rate, and the parts come to the whole, in each currency", () => {
@@ -516,6 +527,31 @@ test.describe("the basket", () => {
     await expect(page.getByText(codeWords.unknown)).toBeVisible();
     await openTemplate(page, { id, show: "/cart/" });
     await expect(total(page)).toContainText("£44.10");
+  });
+
+  test("counts one code for the goods, also when an older one has waited for a larger sum", async ({
+    page,
+  }) => {
+    // LINEN20 counts from 100.00 on. While there was less, somebody has put in the other one.
+    await fill(page, { "SW-102": 5 }, { codes: ["LINEN20", "SPRING10"] });
+    await open(page, "/cart/");
+    // Five at 24.50, a fifth less, and the parcel is free.
+    await expect(total(page)).toContainText("£98.00");
+    await expect(page.locator("main")).toContainText(basketWords.oneCode);
+    await openTemplate(page, { id, show: "/checkout/" });
+    await toTheEnd(page);
+    await goOn(page);
+    await expect(placeOrder(page)).toContainText("£98.00");
+    await placeOrder(page).click();
+    await expect(page).toHaveURL(/\/orders\/thanks/);
+    await expect(page.locator("main")).toContainText("£98.00");
+  });
+
+  test("asks for no more goods when a code sends the parcel for nothing", async ({ page }) => {
+    await fill(page, { "SW-102": 1 }, { codes: ["FREEPOST"] });
+    await open(page, "/cart/");
+    await expect(total(page)).toContainText("£24.50");
+    await expect(page.locator("main")).not.toContainText("£35.50");
   });
 
   test("says on its slip what it comes to, and keeps the focus while it is unfolded", async ({

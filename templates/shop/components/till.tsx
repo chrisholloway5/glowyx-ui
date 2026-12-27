@@ -5,12 +5,12 @@ import { createContext, type ReactNode, useContext, useMemo, useState } from "re
 import type { CartPageItem } from "@/components/cart-page/cart-page-data";
 import { goodsPath } from "@/content/pages";
 import { type Country, type CountryCode, type DeliveryWay, mostOfOne } from "@/content/shop";
-import { tillWords } from "@/content/till-words";
+import { basketWords, tillWords } from "@/content/till-words";
 import { colourIn } from "@/content/words";
 import { type Arrival, arrivalOf } from "@/lib/arrival";
 import { type Live, pricesOf } from "@/lib/prices";
 import type { Wanted } from "@/lib/server";
-import { type Sums, sumsOf } from "@/lib/sums";
+import { countingOf, type Sums, sumsOf } from "@/lib/sums";
 import { type Line, useBasket } from "@/lib/use-basket";
 import { useCodes } from "@/lib/use-codes";
 import { useCountry } from "@/lib/use-country";
@@ -148,8 +148,8 @@ export function TillProvider({ children }: { children: ReactNode }) {
   const goods = items
     .filter(({ unavailable }) => !unavailable)
     .map(({ price, quantity, taxRate = 0 }) => ({ price: String(price), quantity, taxRate }));
-  const savings = answers.flatMap(({ answer }) =>
-    answer && "saving" in answer ? [answer.saving] : [],
+  const savings = countingOf(
+    answers.flatMap(({ answer }) => (answer && "saving" in answer ? [answer.saving] : [])),
   );
   const sumsFor = (parcel: DeliveryWay) => sumsOf(goods, { parcel, savings, currency });
   const arrivalFor = ({ days }: DeliveryWay) => (now ? arrivalOf(days, now) : null);
@@ -160,15 +160,12 @@ export function TillProvider({ children }: { children: ReactNode }) {
     ...{ sums, sumsFor, arrivalFor, added, setAdded, isOpen, setOpen, late, setLate },
     arrival: usual ? arrivalFor(usual) : null,
     count: wanted.reduce((sum, { quantity }) => sum + quantity, 0),
-    codes: answers.map(({ code, answer }) =>
-      answer && "saving" in answer
-        ? {
-            code,
-            label: answer.label,
-            saving: sums.savings.find((each) => each.code === code)?.saving,
-          }
-        : { code, error: answer?.error },
-    ),
+    codes: answers.map(({ code, answer }) => {
+      if (!answer || "error" in answer) return { code, error: answer?.error };
+      const inUse = sums.savings.find((each) => each.code === code);
+      if (!inUse) return { code, error: basketWords.oneCode };
+      return { code, label: answer.label, saving: inUse.saving };
+    }),
     codesInUse: savings.map(({ code }) => code),
   };
   return <TillContext value={till}>{children}</TillContext>;

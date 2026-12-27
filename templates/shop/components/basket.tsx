@@ -12,6 +12,8 @@ export function Basket() {
   const till = useTill();
   const { basket, items, later, known, failed, ask, country, sums, codes, wanted } = till;
   const [way] = country.ways;
+  // Whoever has a code for the parcel needn't buy more to have it for nothing.
+  const isFree = codes.some(({ saving }) => saving !== undefined && Number(saving) === 0);
 
   const onApplyCode = async (typed: string) => {
     const code = typed.trim().toUpperCase();
@@ -60,7 +62,7 @@ export function Basket() {
             ? {
                 label: basketWords.parcelTo(country.called ?? country.name),
                 price: way.price,
-                freeFrom: way.freeFrom,
+                freeFrom: isFree ? undefined : way.freeFrom,
               }
             : null
         }

@@ -25,7 +25,7 @@ import type {
   PlacedOrder,
   Wanted,
 } from "./server";
-import { type Saving, sumsOf } from "./sums";
+import { countingOf, type Saving, sumsOf } from "./sums";
 import type { Line } from "./use-basket";
 
 /**
@@ -252,12 +252,8 @@ function orderFrom(request: OrderRequest, number: string, now: number, trouble?:
   const way = country.ways.find(({ id }) => id === request.way) ?? country.ways[0];
   const lines = request.lines.flatMap((line, at) => lineOf(line, request.country, at, trouble));
   const found = request.codes.map((code) => lookUp(code, request.lines, request.country));
-  const savings = found.flatMap((each) => ("saving" in each ? [each] : []));
-  const sums = sumsOf(lines, {
-    parcel: way ?? null,
-    savings: savings.map(({ saving }) => saving),
-    currency,
-  });
+  const savings = countingOf(found.flatMap((each) => ("saving" in each ? [each.saving] : [])));
+  const sums = sumsOf(lines, { parcel: way ?? null, savings, currency });
   const off = sums.savings.reduce((sum, { saving }) => sum + toMinor(saving, currency), 0);
   const { first, last, leaves } = arrivalOf(way?.days ?? [1, 2], now);
   const isLater = request.method !== "card";
@@ -279,7 +275,7 @@ function orderFrom(request: OrderRequest, number: string, now: number, trouble?:
       goods: sums.goods,
       ...(off > 0 && {
         discount: {
-          label: savings.map(({ saving }) => saving.code).join(", "),
+          label: savings.map(({ code }) => code).join(", "),
           amount: fromMinor(off, currency),
         },
       }),

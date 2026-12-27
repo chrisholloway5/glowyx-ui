@@ -22,6 +22,18 @@ export type Saving =
   | { code: string; amount: string }
   | { code: string; freeDelivery: true };
 
+/**
+ * Which of several codes count together: one for the goods and one for the parcel, the first of each. Ask it on your
+ * server too. A page that lets nobody type a second one isn't enough, for one that has waited for a larger sum counts
+ * by itself as soon as there is one.
+ */
+export const countingOf = <T extends Saving>(savings: readonly T[]): T[] => {
+  const isForParcel = (saving: Saving) => "freeDelivery" in saving;
+  return savings.filter(
+    (one, at) => savings.findIndex((other) => isForParcel(other) === isForParcel(one)) === at,
+  );
+};
+
 export interface Sums {
   /** All goods, before any code. */
   goods: string;

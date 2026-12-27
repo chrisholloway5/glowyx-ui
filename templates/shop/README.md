@@ -48,7 +48,7 @@ A function that throws means that nobody answered, and the page offers to ask ag
 Whoever sits before a browser can change what it sends. The pages work all of this out to show it. What counts is what your server says:
 
 - **Prices.** An order names the numbers of the goods and how many, and never what they cost. Look up each price yourself. `amount` is what stood on the button: if your sum is another one, take nothing and answer with `changed`, and the buyer sees the new sum first. `lib/sums.ts` runs on a server too, so both count alike.
-- **Codes.** Whether there is such a code, whether it still counts and what it takes off. The browser has no list of them.
+- **Codes.** Whether there is such a code, whether it still counts and what it takes off. The browser has no list of them. One for the goods and one for the parcel count together, and no more: `countingOf` in `lib/sums.ts` picks them, on your server too.
 - **Stock.** Take the goods off the stock and place the order in one step, or two people buy the last one.
 - **Tax and delivery**, by the address in the order and not by the country that was chosen in the header.
 - **Once and not twice.** Each order has an `id`. It lies in the basket, so all windows of a browser send the same one. When it comes again, the first answer was lost, or somebody has pressed in two windows: give back the order that you have, and take no money again. Look for it and place the order in one step, since both can come in the same moment. When you have said in `checkOrder` that an order never came, refuse its `id` from then on.
