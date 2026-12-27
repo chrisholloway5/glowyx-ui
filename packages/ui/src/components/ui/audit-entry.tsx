@@ -164,28 +164,21 @@ export interface AuditEntryOwnProps {
 export type AuditEntryProps = AuditEntryOwnProps &
   Omit<PartProps<"article">, keyof AuditEntryOwnProps | "children">;
 
-const clocks = new Map<string, Intl.DateTimeFormat>();
-
 /** The time to the second, with the name of its zone. */
 function timeOf(at: AuditEntryData["at"], locale: Intl.LocalesArgument, timeZone: string) {
   const date = new Date(at);
   if (Number.isNaN(date.getTime())) return { iso: undefined, text: String(at) };
-  const key = `${String(locale)} ${timeZone}`;
-  let clock = clocks.get(key);
-  if (!clock) {
-    clock = new Intl.DateTimeFormat(locale, {
-      timeZone,
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      timeZoneName: "short",
-    });
-    clocks.set(key, clock);
-  }
-  return { iso: date.toISOString(), text: clock.format(date) };
+  const text = date.toLocaleString(locale as string | undefined, {
+    timeZone,
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    timeZoneName: "short",
+  });
+  return { iso: date.toISOString(), text };
 }
 
 /** The record as text. A circle or a huge number must not stop the copy. */
@@ -256,11 +249,12 @@ function Step({
       {!back && <Arrow aria-hidden="true" className="size-4 shrink-0 rtl:-scale-x-100" />}
     </>
   );
+  const slot = back ? "audit-entry-previous" : "audit-entry-next";
   const address = typeof to === "string" ? safeUrl(to)?.href : undefined;
   if (address !== undefined) {
     return (
       <a
-        data-slot={back ? "audit-entry-previous" : "audit-entry-next"}
+        data-slot={slot}
         href={address}
         className={cn(buttonVariants({ variant: "outline", size: "sm" }), "max-w-full")}
       >
@@ -273,7 +267,7 @@ function Step({
       variant="outline"
       size="sm"
       className="max-w-full"
-      data-slot={back ? "audit-entry-previous" : "audit-entry-next"}
+      data-slot={slot}
       // Kept in place when there is nowhere to go, so that the focus stays where it was.
       disabled={typeof to !== "function"}
       focusableWhenDisabled
@@ -311,8 +305,8 @@ export const AuditEntry = forwardRef<HTMLElement, AuditEntryProps>(function Audi
   const { actor, subject, place, client, changes = [], result = "done", raw } = entry;
   const time = timeOf(entry.at, locale, timeZone);
   const full = variant === "full";
-  const subjectLink = subject?.href === undefined ? null : safeUrl(subject.href);
-  const self = href === undefined ? null : safeUrl(href);
+  const subjectLink = safeUrl(subject?.href);
+  const self = safeUrl(href);
   const hasSteps = previous !== undefined || next !== undefined;
 
   // The next one is said once it is here, since the page doesn't change for a screen reader by itself.
@@ -342,7 +336,7 @@ export const AuditEntry = forwardRef<HTMLElement, AuditEntryProps>(function Audi
     if (address !== undefined) window.location.assign(address);
   };
 
-  const kind = actor.kind === "app" ? labels.app : actor.kind === "system" ? labels.system : null;
+  const kind = actor.kind && actor.kind !== "person" && labels[actor.kind];
   const Outcome = result === "refused" ? BanIcon : CheckIcon;
 
   return usePart(

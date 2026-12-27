@@ -15,10 +15,9 @@ import {
 import { useControllableState } from "../../hooks/use-controllable-state.js";
 import { useNow } from "../../hooks/use-now.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
-import { parseTypedTime } from "../../lib/date-format.js";
-import { addDays } from "../../lib/date-utils.js";
-import { formatDuration, parseDuration } from "../../lib/duration-format.js";
-import { epochOf, type InstantLike, toInstant, toWallTime } from "../../lib/time-zone.js";
+import { formatDuration } from "../../lib/duration-format.js";
+import { readLength, readTimes } from "../../lib/live-time-window-text.js";
+import { epochOf, type InstantLike } from "../../lib/time-zone.js";
 import { Button } from "./button.js";
 import { Input } from "./input.js";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover.js";
@@ -146,41 +145,6 @@ export type LiveTimeWindowProps = LiveTimeWindowOwnProps &
   Omit<PartProps<"div">, keyof LiveTimeWindowOwnProps | "children" | "defaultValue">;
 
 const iconSizes = { sm: "icon-sm", md: "icon", lg: "icon-lg" } as const;
-
-/** "90 min" or "Stunde", with the word "last" before it or without. In seconds, or nothing. */
-function readLength(text: string, labels: LiveTimeWindowLabels, locale?: Intl.LocalesArgument) {
-  const [first = "", ...rest] = text.split(/\s+/);
-  const length = labels.lastWords.includes(first) ? rest.join(" ") : text;
-  if (!length) return undefined;
-  const read = (typed: string) => parseDuration(typed, { units: ["hour", "minute"], locale }).value;
-  // "last hour" is one hour.
-  const seconds = read(length) ?? (length === text ? undefined : read(`1 ${length}`));
-  return seconds === undefined || seconds <= 0 ? undefined : Math.round(seconds);
-}
-
-/** "14:00 to 14:30": today in the zone, or yesterday where that would lie ahead. */
-function readTimes(
-  text: string,
-  labels: LiveTimeWindowLabels,
-  now: number,
-  zone: string,
-  locale?: Intl.LocalesArgument,
-) {
-  const between = new RegExp(`\\s*[-–—]\\s*|\\s+(?:${labels.toWords.join("|")})\\s+`);
-  const [first = "", ...rest] = text.split(/\s+/);
-  const times = (labels.fromWords.includes(first) ? rest.join(" ") : text).split(between);
-  if (times.length !== 2) return undefined;
-  const [start, end] = times.map(
-    (time) => parseTypedTime(time, { locale: locale as string | undefined }).value,
-  );
-  if (start === undefined || end === undefined) return undefined;
-  let day = toWallTime(now, zone).slice(0, 10);
-  const at = (date: string, time: string) => Date.parse(toInstant(`${date}T${time}`, zone));
-  // Over midnight, the end is on the next day.
-  const after = () => (end <= start ? addDays(day, 1) : day);
-  if (at(day, start) > now) day = addDays(day, -1);
-  return { from: at(day, start), to: at(after(), end) };
-}
 
 /**
  * The stretch of time that a live page shows: the last minutes or days, moving on, or two moments held
