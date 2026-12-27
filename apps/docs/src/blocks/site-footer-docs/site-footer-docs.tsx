@@ -40,6 +40,9 @@ export interface SiteFooterDocsProps extends Omit<SiteFooterProps, "children"> {
   labels?: Partial<typeof ourLabels>;
 }
 
+/** Titles of pages are short enough to be shown to their last word, also on a phone with large letters. */
+const wholeTitle = "[&_[data-slot=page-link-title]]:line-clamp-none";
+
 /** The end of a page of a documentation: where to read on, whether it helped, who can mend it, and how old it is. */
 export function SiteFooterDocs({
   previous = ourPrevious,
@@ -69,10 +72,13 @@ export function SiteFooterDocs({
               {...previous}
               label={labels.previous}
               // On a phone the way on is the large one, and the way back a line above it.
-              className="@max-md:min-h-11 @max-md:border-transparent @max-md:bg-transparent @max-md:px-0 @max-md:py-1"
+              className={cn(
+                wholeTitle,
+                "@max-md:min-h-11 @max-md:border-transparent @max-md:bg-transparent @max-md:px-0 @max-md:py-1",
+              )}
             />
           )}
-          {next && <NextLink {...next} label={labels.next} />}
+          {next && <NextLink {...next} label={labels.next} className={wholeTitle} />}
         </PreviousNext>
       )}
       {hasMiddle && (
