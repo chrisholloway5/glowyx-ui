@@ -50,7 +50,7 @@ A page can hide a button. Whoever wants to can still send what the button would 
 - **Every sum.** From your own prices, never from the page. `changePlan` gets the sum that was shown only to refuse when it isn't right any more.
 - **Whether it was paid.** Hand the `key` on to your payment service, and nothing is paid twice. Banks answer late: say `underWay`, and change the plan when your payment service calls you.
 
-`server/answer.ts` stands in front of all of them. It takes requests from your own pages alone, sets cookies that no script can read, and never writes down what was sent. It reads the network address out of the last part of `x-forwarded-for`, which is only right if your host writes it there. Look that up, since the counting stands on it.
+`server/answer.ts` stands in front of all of them. It takes requests from your own pages alone, sets cookies that no script can read, and never writes down what was sent. It reads the network address out of the last part of `x-forwarded-for`, which is only right if your host writes it there. Look that up, since the counting stands on it. `next.config.ts` lets no other site show a page of yours in a frame, where it could catch the clicks.
 
 No password, code or link is kept in the browser. What stands after the `#` in the link of a mail never reaches a server's log. The page takes it out of the address at once, shows it to your server once, and goes on with a cookie.
 
