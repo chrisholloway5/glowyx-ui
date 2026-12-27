@@ -1,4 +1,4 @@
-import { isApple, Kbd, useCopy } from "glowyx-ui";
+import { isApple, Kbd, matchesHotkey, useCopy } from "glowyx-ui";
 import { Check, Copy } from "lucide-react";
 import { type KeyboardEvent, useEffect } from "react";
 import { REGISTRY_URL } from "../../content/site";
@@ -42,10 +42,8 @@ export function useInstall(entry: Entry | undefined): Install {
     status,
     copy: take,
     onKeyDown(event) {
-      const { altKey, shiftKey, ctrlKey, metaKey, key, currentTarget } = event;
-      const pressed = isApple() ? metaKey && !ctrlKey : ctrlKey && !metaKey;
-      if (key.toLowerCase() !== "c" || !pressed || altKey || shiftKey) return;
-      if (!command || hasMarked(currentTarget)) return;
+      if (!matchesHotkey(event, "mod+c")) return;
+      if (!command || hasMarked(event.currentTarget)) return;
       event.preventDefault();
       take();
     },
