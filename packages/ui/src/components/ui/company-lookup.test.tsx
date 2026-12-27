@@ -177,6 +177,17 @@ describe("CompanyLookup", () => {
     vi.restoreAllMocks();
   });
 
+  it("keeps the focus when somebody else chooses or takes the company away", async () => {
+    const { rerender } = render(<CompanyLookup {...shared} value={bremen} />);
+    screen.getByRole("button", { name: "Change" }).focus();
+    rerender(<CompanyLookup {...shared} value={hamburg} />);
+    expect(screen.getByRole("button", { name: "Change" })).toHaveFocus();
+    rerender(<CompanyLookup {...shared} value={null} />);
+    await waitFor(() => expect(input()).toHaveFocus());
+    rerender(<CompanyLookup {...shared} value={bremen} />);
+    await waitFor(() => expect(screen.getByRole("button", { name: "Change" })).toHaveFocus());
+  });
+
   it("has no axe violations, open and chosen", async () => {
     render(<CompanyLookup {...shared} byHand={<input aria-label="Name" />} />);
     await search();

@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, StrictMode } from "react";
 import { hydrateRoot } from "react-dom/client";
@@ -83,6 +83,63 @@ describe("RecordPicker", () => {
     act(() => elsewhere.focus());
     await act(async () => done({ id: "9", name: "Dune", town: "Oslo" }));
     expect(elsewhere).toHaveFocus();
+  });
+
+  it("lets a late record overwrite nothing that was decided meanwhile", async () => {
+    let done: (value: Customer) => void = () => {};
+    const onCreate = () => new Promise<Customer>((resolve) => (done = resolve));
+    const onValueChange = vi.fn();
+    const tree = (value: string | null) => (
+      <RecordPicker<Customer>
+        {...shared}
+        value={value}
+        onCreate={onCreate}
+        onValueChange={onValueChange}
+      />
+    );
+    const { rerender } = render(tree(null));
+    await type("Dune");
+    await userEvent.click(await createRow());
+    rerender(tree("1"));
+    await act(async () => done({ id: "9", name: "Dune", town: "Oslo" }));
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it("says nothing of a late record to a form that was reset", async () => {
+    let done: (value: Customer) => void = () => {};
+    const onCreate = () => new Promise<Customer>((resolve) => (done = resolve));
+    const onValueChange = vi.fn();
+    render(
+      <form>
+        <RecordPicker<Customer, true>
+          {...shared}
+          multiple
+          onCreate={onCreate}
+          onValueChange={onValueChange}
+        />
+        <button type="reset">Reset</button>
+      </form>,
+    );
+    await type("Dune");
+    await userEvent.click(await createRow());
+    fireEvent.click(screen.getByText("Reset"));
+    await act(() => new Promise((resolve) => setTimeout(resolve, 10)));
+    await act(async () => done({ id: "9", name: "Dune", town: "Oslo" }));
+    expect(onValueChange).not.toHaveBeenCalled();
+    expect(chips()).toEqual([]);
+  });
+
+  it("leaves a list open that was opened again before the record came", async () => {
+    let done: (value: Customer) => void = () => {};
+    const onCreate = () => new Promise<Customer>((resolve) => (done = resolve));
+    render(<RecordPicker<Customer> {...shared} onCreate={onCreate} />);
+    await type("Dune");
+    await userEvent.click(await createRow());
+    await userEvent.keyboard("{Escape}");
+    await userEvent.keyboard("{ArrowDown}");
+    await screen.findByRole("listbox");
+    await act(async () => done({ id: "9", name: "Dune", town: "Oslo" }));
+    expect(screen.getByRole("listbox")).toBeInTheDocument();
   });
 
   it("joins a new one as a chip, and leaves the list open", async () => {

@@ -217,13 +217,17 @@ const Root = forwardRef(function RecordPicker(
   };
 
   // The newest ones, for a record that takes its time to be made.
-  const latest = useRef({ value, change });
+  const latest = useRef({ value, change, key, chosen });
   useIsomorphicLayoutEffect(() => {
-    latest.current = { value, change };
+    latest.current = { value, change, key, chosen };
   });
+
+  // How often the list was closed: an answer closes only the one it was asked from.
+  const openings = useRef(0);
 
   const create = (text: string) => {
     if (busy.current || !onCreate) return;
+    const asked = { opening: openings.current, key, chosen: JSON.stringify(chosen) };
     busy.current = true;
     setCreating(text);
     setFailed(undefined);
@@ -238,13 +242,17 @@ const Root = forwardRef(function RecordPicker(
         known.set(id, item);
         setMade((before) => [...before, item]);
         const now = latest.current;
+        // The form was reset, or another one was chosen in the meantime: that stands.
+        if (asked.key !== now.key) return;
+        if (!multiple && asked.chosen !== JSON.stringify(now.chosen)) return;
         const ids = multiple ? [...new Set([...now.value, id])] : [id];
         if (max !== undefined && ids.length > max) {
           announce(words.full(max));
           return;
         }
         const records = ids.flatMap((one) => known.get(one) ?? []);
-        if (now.change(ids, records, "create") && !multiple) {
+        const chose = now.change(ids, records, "create");
+        if (chose && !multiple && asked.opening === openings.current) {
           setOwnOpen(false);
           onOpenChange?.(false);
         }
@@ -357,6 +365,7 @@ const Root = forwardRef(function RecordPicker(
       max={max}
       open={openProp ?? ownOpen}
       onOpenChange={(open) => {
+        if (!open) openings.current += 1;
         setOwnOpen(open);
         onOpenChange?.(open);
       }}

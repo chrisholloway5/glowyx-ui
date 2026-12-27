@@ -87,7 +87,7 @@ export const RecipientsLineField = forwardRef<RecipientsLineHandle, RecipientsLi
     const input = useRef<HTMLInputElement>(null);
     const [text, setText] = useState("");
     const [focused, setFocused] = useState(false);
-    const [menu, setMenu] = useState<{ at: number; anchor: HTMLElement }>();
+    const [menu, setMenu] = useState<{ address: string; anchor: HTMLElement }>();
     const canChange = !disabled && !readOnly;
     const highlighted = useRef<Recipient>(undefined);
     const [open, setOpen] = useState(false);
@@ -135,12 +135,13 @@ export const RecipientsLineField = forwardRef<RecipientsLineHandle, RecipientsLi
       else if (key === "Delete" || key === "Backspace") onRemove(line, at);
       else if (key === "Enter") onEdit(line, at);
       else if (key === "F2" || key === "ContextMenu") {
-        setMenu({ at, anchor: event.currentTarget.parentElement as HTMLElement });
+        const anchor = event.currentTarget.parentElement as HTMLElement;
+        setMenu({ address: list[at]?.address ?? "", anchor });
       } else return;
       event.preventDefault();
     });
     const openMenu = useStableCallback((at: number, anchor: HTMLElement) =>
-      setMenu({ at, anchor }),
+      setMenu({ address: list[at]?.address ?? "", anchor }),
     );
     const edit = useStableCallback((at: number) => onEdit(line, at));
     const remove = useStableCallback((at: number) => onRemove(line, at));
@@ -153,7 +154,15 @@ export const RecipientsLineField = forwardRef<RecipientsLineHandle, RecipientsLi
     };
 
     const shown = focused || menu ? list.length : Math.min(list.length, FOLD);
-    const chosen = menu === undefined || !canChange ? undefined : list[menu.at];
+    const at = list.findIndex((one) => one.address === menu?.address);
+    const chosen = canChange ? list[at] : undefined;
+    // Somebody else took the chip, or the right to change it, while its menu was open.
+    const isStranded = menu !== undefined && chosen === undefined;
+    useEffect(() => {
+      if (!isStranded) return;
+      setMenu(undefined);
+      input.current?.focus();
+    }, [isStranded]);
 
     return (
       <div
@@ -344,7 +353,7 @@ export const RecipientsLineField = forwardRef<RecipientsLineHandle, RecipientsLi
                 false
               }
             >
-              <MenuItem onClick={() => onEdit(line, menu.at)}>{labels.edit}</MenuItem>
+              <MenuItem onClick={() => onEdit(line, at)}>{labels.edit}</MenuItem>
               {(["to", "cc", "bcc"] as const)
                 .filter((other) => other !== line)
                 .map((other) => (
@@ -353,9 +362,9 @@ export const RecipientsLineField = forwardRef<RecipientsLineHandle, RecipientsLi
                   </MenuItem>
                 ))}
               {chosen.members && (
-                <MenuItem onClick={() => onExpand(line, menu.at)}>{labels.expand}</MenuItem>
+                <MenuItem onClick={() => onExpand(line, at)}>{labels.expand}</MenuItem>
               )}
-              <MenuItem onClick={() => onRemove(line, menu.at, true)}>{labels.removeItem}</MenuItem>
+              <MenuItem onClick={() => onRemove(line, at, true)}>{labels.removeItem}</MenuItem>
             </MenuContent>
           )}
         </Menu>

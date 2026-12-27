@@ -349,6 +349,39 @@ describe("RecipientsField", () => {
     await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
   });
 
+  it("acts on the chip its menu was opened for, though the list was sorted again", async () => {
+    const onValueChange = vi.fn();
+    const tree = (to: Recipient[]) => (
+      <RecipientsField value={{ to }} onValueChange={onValueChange} />
+    );
+    const { rerender } = render(tree([ana, ben]));
+    chip(/^Ana Silva/).focus();
+    await userEvent.keyboard("{F2}");
+    await screen.findByRole("menu");
+    rerender(tree([ben, ana]));
+    await userEvent.click(screen.getByRole("menuitem", { name: "Remove" }));
+    expect(onValueChange.mock.calls[0]?.[0].to).toEqual([ben]);
+  });
+
+  it("closes the menu and goes to the box when somebody else takes its chip", async () => {
+    const { rerender } = render(<RecipientsField value={{ to: [ana, ben] }} />);
+    chip(/^Ana Silva/).focus();
+    await userEvent.keyboard("{F2}");
+    await screen.findByRole("menu");
+    rerender(<RecipientsField value={{ to: [ben] }} />);
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+    await waitFor(() => expect(box()).toHaveFocus());
+  });
+
+  it("keeps the focus when new props take or sort the chips", async () => {
+    const { rerender } = render(<RecipientsField value={{ to: [ana, ben] }} />);
+    chip(/^Ana Silva/).focus();
+    rerender(<RecipientsField value={{ to: [ben, ana] }} />);
+    expect(chip(/^Ana Silva/)).toHaveFocus();
+    rerender(<RecipientsField value={{ to: [ben] }} />);
+    await waitFor(() => expect(box()).toHaveFocus());
+  });
+
   it("moves a chip that is dropped on another line", () => {
     render(<RecipientsField defaultValue={{ to: [ana] }} defaultShowCc />);
     const data = new Map<string, string>();
