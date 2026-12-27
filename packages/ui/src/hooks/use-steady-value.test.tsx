@@ -21,6 +21,8 @@ const circle = () => {
   return value;
 };
 
+const bare = (page: number) => Object.assign(Object.create(null), { page });
+
 describe("sameContent", () => {
   it.each([
     ["numbers", 1, 1, true],
@@ -28,6 +30,8 @@ describe("sameContent", () => {
     ["the two zeros", 0, -0, false],
     ["number and text", 1, "1", false],
     ["null and an object", null, {}, false],
+    ["an object and null", {}, null, false],
+    ["objects without a prototype", bare(1), bare(1), true],
     ["empty objects", {}, {}, true],
     ["an object and a list", {}, [], false],
     ["keys in another order", { a: 1, b: 2 }, { b: 2, a: 1 }, true],
@@ -40,6 +44,12 @@ describe("sameContent", () => {
     ["dates", new Date(5), new Date(5), true],
     ["two bad dates", new Date("x"), new Date("y"), true],
     ["maps", new Map([["a", [1]]]), new Map([["a", [1]]]), true],
+    [
+      "maps with undefined under other keys",
+      new Map([["a", undefined]]),
+      new Map([["b", undefined]]),
+      false,
+    ],
     ["maps with other values", new Map([["a", 1]]), new Map([["a", 2]]), false],
     ["a map that goes on", new Map([["a", 1]]), new Map([...pair, ["b", 1]]), false],
     ["sets", new Set([1, 2]), new Set([2, 1]), true],
@@ -71,18 +81,21 @@ function Page({ page }: { page: number }) {
 
 const never = new Promise(() => {});
 function Slow({ page }: { page: number }) {
-  if (page === 2) throw never;
+  if (page > 2) throw never;
   return null;
 }
-let turn: () => void;
+let turn: (page: number) => void;
 let drawAgain: () => void;
-/** The second page never comes, so a change to it waits. */
+/** What each draw got, also one that is never shown. */
+let drawnWith: { page: number }[] = [];
+/** The pages after the second one never come, so a change to them waits. */
 function Pages() {
   const [page, setPage] = useState(1);
   const [, setCount] = useState(0);
-  turn = () => startTransition(() => setPage(2));
+  turn = setPage;
   drawAgain = () => setCount((count) => count + 1);
   const query = useSteadyValue({ page });
+  drawnWith.push(query);
   useEffect(() => run(query), [query]);
   return (
     <Suspense>
@@ -105,10 +118,34 @@ describe("useSteadyValue", () => {
   it("stays the same while a change to another value waits to be shown", () => {
     run.mockReset();
     render(<Pages />);
-    drawn(() => turn());
+    drawn(() => turn(2));
+    drawn(() => startTransition(() => turn(3)));
     drawn(() => drawAgain());
     drawn(() => drawAgain());
-    expect(run.mock.calls).toEqual([[{ page: 1 }]]);
+    expect(run.mock.calls).toEqual([[{ page: 1 }], [{ page: 2 }]]);
+  });
+
+  it("gives a change that waits one object too, and the next one its own", () => {
+    drawnWith = [];
+    render(<Pages />);
+    drawn(() => startTransition(() => turn(3)));
+    drawn(() => startTransition(() => drawAgain()));
+    drawn(() => startTransition(() => turn(4)));
+    const of = (page: number) => new Set(drawnWith.filter((query) => query.page === page));
+    expect(drawnWith.filter((query) => query.page === 3).length).toBeGreaterThan(1);
+    expect(of(3).size).toBe(1);
+    expect(of(4).size).toBe(1);
+  });
+
+  it("doesn't warn of a change that is meant", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const { rerender } = renderHook(({ page }) => useSteadyValue({ page, act }), {
+      initialProps: { page: 1 as unknown },
+    });
+    rerender({ page: 2 });
+    rerender({ page: act });
+    rerender({ page: 3 });
+    expect(warn).not.toHaveBeenCalled();
   });
 
   it("takes your own equal", () => {

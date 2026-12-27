@@ -46,10 +46,9 @@ function compare(
   const kind = Object.getPrototypeOf(a);
   if (kind !== Object.getPrototypeOf(b) || depth <= 0) return false;
   // Met before on the way here: a circle, which is the same if the rest is.
-  const met = seen.get(a);
-  if (met?.has(b)) return true;
-  if (met) met.add(b);
-  else seen.set(a, new Set([b]));
+  const met = seen.get(a) ?? new Set();
+  if (met.has(b)) return true;
+  seen.set(a, met.add(b));
   const same = (x: unknown, y: unknown) => compare(x, y, depth - 1, seen, found);
 
   if (Array.isArray(a)) {
@@ -119,7 +118,7 @@ function box<T>(first: T) {
         const before = performance.now();
         const same = equal ? equal(kept, value) : compare(kept, value, depth, new Map(), found);
         slow = performance.now() - before > 1 ? slow + 1 : 0;
-        if (!same && found.isNew) {
+        if (found.isNew) {
           warn(
             "found a new function or element inside, so it is never the same. Keep a function with useStableCallback, an element with useMemo.",
           );
