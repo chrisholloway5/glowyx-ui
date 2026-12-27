@@ -145,7 +145,7 @@ export default {
       text: "A missing value breaks the line of the overview, and a value between two gaps is a dot. With thousands of rows the overview keeps each stretch's highest and lowest.",
     },
     layoutNote(
-      "The overview is 32 or 48 px high and as wide as its place.",
+      'The overview is 32 or 48 px high and as wide as its place. Inside a chart the plot gives it that height: a small chart takes `size="sm"` or a height in its `className`.',
       "The time runs from left to right on every page, in the overview as in the plot.",
     ),
     chartColoursNote,

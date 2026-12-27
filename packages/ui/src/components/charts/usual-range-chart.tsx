@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "cn";
 import { type ForwardedRef, forwardRef } from "react";
 import { useChartFrame } from "../../hooks/chart-context.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
@@ -112,6 +113,21 @@ function Band({ rows }: { rows: readonly UsualRangeDay[] }) {
   );
 }
 
+/** As high as other charts, or more: what the sentence needs is never taken from the plot. */
+const heights = {
+  sm: "min-h-(--glowyx-chart-frame-height,--spacing(40))",
+  md: "min-h-(--glowyx-chart-frame-height,--spacing(64))",
+  lg: "min-h-(--glowyx-chart-frame-height,--spacing(96))",
+} as const;
+/** The least height of the plot, with its axis. */
+const plots = {
+  sm: "[&_[data-slot=usual-range-chart-stage-grid]]:grid-rows-[auto_minmax(calc(5rem+var(--chart-foot)),1fr)]",
+  md: "[&_[data-slot=usual-range-chart-stage-grid]]:grid-rows-[auto_minmax(calc(6.5rem+var(--chart-foot)),1fr)]",
+  lg: "[&_[data-slot=usual-range-chart-stage-grid]]:grid-rows-[auto_minmax(calc(8.5rem+var(--chart-foot)),1fr)]",
+} as const;
+const grows =
+  "min-h-min in-data-[slot=chart-panel-stage]:grow [&>[data-slot=usual-range-chart-stage]]:basis-auto! [&>[data-slot=usual-range-chart-body]]:basis-auto! @max-sm:[&>[data-slot=usual-range-chart-body]>[data-slot=usual-range-chart-stage]]:basis-auto!";
+
 const Chart = forwardRef<HTMLElement, UsualRangeChartProps>(function UsualRangeChart(
   {
     data,
@@ -126,6 +142,8 @@ const Chart = forwardRef<HTMLElement, UsualRangeChartProps>(function UsualRangeC
     labels: own,
     format,
     noValueLabel = "No data",
+    size = "md",
+    className,
     children,
     ...props
   },
@@ -138,6 +156,7 @@ const Chart = forwardRef<HTMLElement, UsualRangeChartProps>(function UsualRangeC
   const known = today === undefined ? data : data.filter(({ date }) => date <= today);
   const rows = usualRange(known, { year, history, band, smooth, yearStart });
 
+  const placed = cn("h-auto", className);
   const empty = rows.every((row) => row.now === null && row.max === null);
   const values = rows.flatMap((row) => [row.now, row.min, row.max]);
   const number = exactFormat(values, locale, format);
@@ -223,6 +242,9 @@ const Chart = forwardRef<HTMLElement, UsualRangeChartProps>(function UsualRangeC
     <ChartFrame
       {...props}
       ref={ref}
+      size={size}
+      // A height of the caller's own takes the place of h-auto, and is kept.
+      className={cn(grows, plots[size], placed.startsWith("h-auto") && heights[size], placed)}
       slot="usual-range-chart"
       locale={props.locale}
       format={format}

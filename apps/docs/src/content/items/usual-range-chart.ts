@@ -84,7 +84,7 @@ export default {
       text: "`smooth` averages each day with those before it, in this year and in the others alike, so that a weekday doesn't look like news, and a jump shows on its day and never before it. What the chart says are these averages, and the sentence under it names them. A day without a value stays a gap in the line.",
     },
     layoutNote(
-      "It is 16rem high; a height in `className` wins.",
+      "It is 10, 16 or 24rem high, and higher where its sentence needs the room, so that the plot keeps its own. A height in `className` wins.",
       "The plot runs from left to right on every page.",
     ),
     chartColoursNote,
