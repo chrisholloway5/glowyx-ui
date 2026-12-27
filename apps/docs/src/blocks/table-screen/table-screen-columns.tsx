@@ -18,12 +18,17 @@ export interface ColumnOptions {
 export function columnsOf(options: ColumnOptions): DataColumn<Delivery>[] {
   const { labels: words, states, depots, withheld, locale, currency } = options;
   const stateIds = Object.keys(states) as State[];
+  const atEdge = (at: number) => {
+    const state = stateIds.at(at);
+    return state ? words.stateFirst(states[state].label) : "";
+  };
   const columns: DataColumn<Delivery>[] = [
     {
       id: "id",
       header: words.id,
       rowHeader: true,
       sortable: true,
+      sortLabels: { ascending: words.lowest, descending: words.highest },
       hideable: false,
       minWidth: 112,
       cell: ({ id }) => <span className="font-mono text-[0.9375em] tabular-nums">{id}</span>,
@@ -42,6 +47,7 @@ export function columnsOf(options: ColumnOptions): DataColumn<Delivery>[] {
       header: words.state,
       // As the work goes on, and not by the alphabet.
       sortable: (a, b) => stateIds.indexOf(a.state) - stateIds.indexOf(b.state),
+      sortLabels: { ascending: atEdge(0), descending: atEdge(-1) },
       searchable: false,
       filter: {
         kind: "choice",
@@ -99,6 +105,7 @@ export function columnsOf(options: ColumnOptions): DataColumn<Delivery>[] {
       align: "end",
       sortable: true,
       searchable: false,
+      sortLabels: { ascending: words.lowest, descending: words.highest },
       minWidth: 112,
       cell: ({ worth }) => (
         <NumberCell value={worth} format={{ style: "currency", currency }} locale={locale} />

@@ -121,6 +121,24 @@ test("on a small phone each row is a card, and nothing is wider than the screen"
   await expect.poll(wider).toBe(0);
 });
 
+test("names each order of the cards by what it does, and only names by the alphabet", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openPiece(page, show);
+  const orders = page.getByRole("combobox", { name: "Sort by" }).locator("option");
+  await expect(orders.filter({ hasText: "Day: Newest first" })).toHaveCount(1);
+  await expect(orders.filter({ hasText: /^State/ })).toHaveText([
+    "State: Planned first",
+    "State: Failed first",
+  ]);
+  await expect(orders.filter({ hasText: "A to Z" })).toHaveText([
+    "Customer: A to Z",
+    "Place: A to Z",
+    "Driver: A to Z",
+  ]);
+});
+
 test("no button above the list lies over another, however wide the page is", async ({ page }) => {
   await openPiece(page, show);
   for (const width of [320, 390, 600, 800, 1280]) {

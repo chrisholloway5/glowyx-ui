@@ -38,6 +38,7 @@ export function Services({
         id: "day",
         header: labels.day,
         sortable: true,
+        sortLabels: { ascending: labels.oldest, descending: labels.newest },
         minWidth: 112,
         cell: ({ day }) => <DateCell value={day} locale={locale} />,
       },
@@ -48,6 +49,7 @@ export function Services({
         header: labels.counter,
         align: "end",
         sortable: true,
+        sortLabels: { ascending: labels.lowest, descending: labels.highest },
         cell: ({ hours }) => <NumberCell value={hours} locale={locale} />,
       },
       {
@@ -55,6 +57,7 @@ export function Services({
         header: labels.cost,
         align: "end",
         sortable: true,
+        sortLabels: { ascending: labels.lowest, descending: labels.highest },
         cell: ({ cost }) => (
           <NumberCell value={cost} format={{ style: "currency", currency }} locale={locale} />
         ),

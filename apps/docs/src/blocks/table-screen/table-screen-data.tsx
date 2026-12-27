@@ -151,6 +151,9 @@ export const labels = {
   newest: "Newest first",
   lightest: "Lightest first",
   heaviest: "Heaviest first",
+  lowest: "Lowest first",
+  highest: "Highest first",
+  stateFirst: (state: string) => `${state} first`,
   noDriver: "No driver yet",
   noWeight: "Not weighed yet",
   // The tools

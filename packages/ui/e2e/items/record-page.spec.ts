@@ -97,6 +97,19 @@ test("on a small phone nothing is wider than the screen, on any tab", async ({ p
     // Its facts stand below the first page only.
     await expect(page.getByRole("region", { name: "Service contract" })).toBeHidden();
   }
+  // A day and a sum have no alphabet.
+  await tab(page, "Services").click();
+  await expect(page.getByRole("combobox", { name: "Sort by" }).locator("option")).toHaveText([
+    "Not sorted",
+    "Day: Oldest first",
+    "Day: Newest first",
+    "By: A to Z",
+    "By: Z to A",
+    "Counter: Lowest first",
+    "Counter: Highest first",
+    "Cost: Lowest first",
+    "Cost: Highest first",
+  ]);
 });
 
 test("on paper stand the open tab and all facts, without the buttons", async ({ page }) => {
