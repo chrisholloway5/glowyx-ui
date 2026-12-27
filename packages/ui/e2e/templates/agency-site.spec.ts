@@ -500,7 +500,7 @@ test("nobody on a step covers a word, and the edge of the page cuts nobody", asy
   }
 });
 
-test("read from right to left, no words run over the edge of the page", async ({ page }) => {
+test("read from right to left, all words keep off the edge of the page", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const width of [320, 1440]) {
     await page.setViewportSize({ width, height: 800 });
@@ -510,18 +510,20 @@ test("read from right to left, no words run over the edge of the page", async ({
         document.documentElement.dir = "rtl";
       });
       const cut = await page.evaluate((right) => {
-        const words = "main :is(h1, h2, h3, p, a, dd, dt, li, button), footer :is(h2, p, a)";
-        return [...document.querySelectorAll(words)]
-          .filter((each) => !each.closest("[aria-hidden=true], .sr-only, [data-slot^=marquee]"))
-          .filter((each) => each.checkVisibility())
-          .flatMap((each) => {
-            const range = document.createRange();
-            range.selectNodeContents(each);
-            const isCut = [...range.getClientRects()].some(
-              (box) => box.width > 1 && (box.left < -1 || box.right > right + 1),
-            );
-            return isCut ? [each.textContent?.trim().slice(0, 40)] : [];
-          });
+        const cut: string[] = [];
+        const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        while (texts.nextNode()) {
+          const { currentNode: text } = texts;
+          const around = text.parentElement;
+          if (!text.textContent?.trim() || !around?.checkVisibility()) continue;
+          if (around.closest("[aria-hidden=true], .sr-only, [data-slot^=marquee]")) continue;
+          const range = document.createRange();
+          range.selectNodeContents(text);
+          for (const box of range.getClientRects())
+            if (box.width > 1 && (box.left < 8 || box.right > right - 8))
+              cut.push(text.textContent.trim().slice(0, 40));
+        }
+        return cut;
       }, width);
       expect(cut, `${show} at ${width}`).toEqual([]);
     }
