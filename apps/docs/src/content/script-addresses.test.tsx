@@ -514,6 +514,7 @@ const known: Readonly<Record<string, string>> = {
   "components/ui/footnotes.tsx": "A place on the page itself.",
   "components/ui/heading-anchor.tsx": "A place on the page itself.",
   "components/ui/message-form.tsx": "It begins with mailto:.",
+  "components/ui/rich-text-editor.tsx": "lib/rich-text-format.ts looks at every link in the text.",
   "hooks/use-favicon.ts": "An icon.",
   "hooks/use-hash.ts": "The page itself, with another hash.",
   "hooks/use-leave-guard.ts": "Where a pressed link led, and only http: and https: are held.",
