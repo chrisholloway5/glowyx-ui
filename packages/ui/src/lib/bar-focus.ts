@@ -7,8 +7,8 @@
 
 /** For a bar at the top. */
 export const barFocusTop =
-  "**:scroll-mt-[calc(-1.25rem-var(--glowyx-inset-top,0px))] [&_[class*=overflow-y-]_*]:scroll-mt-0";
+  "**:scroll-mt-[calc(-1rem-var(--glowyx-inset-top,0px))] [&_[class*=overflow-y-]_*]:scroll-mt-0";
 
 /** For a bar at the bottom. */
 export const barFocusBottom =
-  "**:scroll-mb-[calc(-1.25rem-var(--glowyx-inset-bottom,0px))] [&_[class*=overflow-y-]_*]:scroll-mb-0";
+  "**:scroll-mb-[calc(-1rem-var(--glowyx-inset-bottom,0px))] [&_[class*=overflow-y-]_*]:scroll-mb-0";

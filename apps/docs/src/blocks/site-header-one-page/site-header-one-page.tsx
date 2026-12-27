@@ -225,7 +225,7 @@ export function SiteHeaderOnePageBar({
       className={cn(
         "@container/foot sticky bottom-(--glowyx-inset-before,0px) z-40 border-border border-t bg-background pb-[env(safe-area-inset-bottom,0px)] text-foreground noscript:hidden print:hidden",
         // What is in it has the focus where it is: the page doesn't scroll to clear it of the bar itself.
-        "**:scroll-mb-[calc(-1.25rem-var(--glowyx-inset-bottom,0px))]",
+        "**:scroll-mb-[calc(-1rem-var(--glowyx-inset-bottom,0px))]",
         barGoes,
         className,
       )}

@@ -113,7 +113,7 @@ interface Sheet {
   width: number;
   height: number;
   looks: Look[];
-  picture?: HTMLCanvasElement;
+  picture?: HTMLCanvasElement | undefined;
 }
 
 /** In dots, each way. A phone shows nothing of a canvas that is much larger. */
