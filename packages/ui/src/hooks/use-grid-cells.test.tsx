@@ -176,8 +176,11 @@ describe("useGridCells", () => {
       ["{PageDown}{ArrowDown}", "112"],
       ["{Control>}{Home}{/Control}", "00"],
       ["{Meta>}{End}{/Meta}", "112"],
-      // These belong to the browser.
-      ["{Alt>}{ArrowLeft}{/Alt}{Control>}{ArrowLeft}{/Control}", "112"],
+      ["{Control>}{ArrowLeft}{ArrowUp}{/Control}", "00"],
+      ["{ArrowDown}{Control>}{ArrowRight}{/Control}", "12"],
+      ["{Meta>}{ArrowDown}{/Meta}", "112"],
+      // This belongs to the browser.
+      ["{Alt>}{ArrowLeft}{/Alt}", "112"],
     ] as const) {
       await user.keyboard(keys);
       expect(cell(name), keys).toHaveFocus();
@@ -190,6 +193,10 @@ describe("useGridCells", () => {
     act(() => cell("00").focus());
     await user.keyboard("{ArrowLeft}{ArrowLeft}{ArrowRight}");
     expect(cell("01")).toHaveFocus();
+    await user.keyboard("{Control>}{ArrowLeft}{/Control}");
+    expect(cell("02")).toHaveFocus();
+    await user.keyboard("{Control>}{ArrowRight}{/Control}");
+    expect(cell("00")).toHaveFocus();
   });
 
   it("reaches the header with Up from the first row alone", async () => {
@@ -204,7 +211,11 @@ describe("useGridCells", () => {
     // It isn't marked, and doesn't say that it could be.
     expect(grid.range).toBeNull();
     expect(screen.getByRole("columnheader", { name: "h1" })).not.toHaveAttribute("aria-selected");
-    await user.keyboard("{ArrowUp}{ArrowDown}");
+    await user.keyboard("{Control>}{ArrowUp}{/Control}");
+    expect(grid.active).toEqual({ row: -1, column: 1 });
+    await user.keyboard("{ArrowDown}");
+    expect(cell("01")).toHaveFocus();
+    await user.keyboard("{Control>}{ArrowDown}{ArrowUp}{/Control}");
     expect(cell("01")).toHaveFocus();
   });
 
@@ -325,6 +336,9 @@ describe("marking", () => {
     expect(marked()).toEqual(["01", "11", "21"]);
     await user.keyboard("{Control>}a{/Control}");
     expect(marked()).toHaveLength(9);
+    // From where somebody is to the end.
+    await user.keyboard("{ArrowUp}{Control>}{Shift>}{ArrowRight}{ArrowDown}{/Shift}{/Control}");
+    expect(marked()).toEqual(["11", "12", "21", "22"]);
     act(() => grid.clear());
     expect(marked()).toEqual([]);
   });

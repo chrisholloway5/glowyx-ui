@@ -452,13 +452,18 @@ export function useGridCells(options: UseGridCellsOptions): UseGridCellsReturn {
 
     const isRtl = getComputedStyle(cell).direction === "rtl";
     const last = { row: rowCount - 1, column: columnCount - 1 };
+    // With Ctrl as far as there are cells: a number past the end is the end.
+    const far = control ? rowCount + columnCount : 1;
+    const arrows = {
+      ArrowUp: { row: control ? Math.min(row, 0) : row - 1, column },
+      ArrowDown: { row: row + far, column },
+      ArrowLeft: { row, column: column + (isRtl ? far : -far) },
+      ArrowRight: { row, column: column + (isRtl ? -far : far) },
+    };
     const moves: Record<string, CellPosition | undefined> = control
-      ? { Home: { row: 0, column: 0 }, End: last }
+      ? { ...arrows, Home: { row: 0, column: 0 }, End: last }
       : {
-          ArrowUp: { row: row - 1, column },
-          ArrowDown: { row: row + 1, column },
-          ArrowLeft: { row, column: column + (isRtl ? 1 : -1) },
-          ArrowRight: { row, column: column + (isRtl ? -1 : 1) },
+          ...arrows,
           Home: { row, column: 0 },
           End: { row, column: last.column },
           // They go through the rows. Only Up reaches the header.

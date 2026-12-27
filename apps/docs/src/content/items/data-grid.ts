@@ -228,11 +228,19 @@ export default {
     ],
   },
   keyboard: [
-    { keys: "Tab", action: "Goes into the grid, to the cell where one was last, and out of it." },
+    {
+      keys: "Tab",
+      action:
+        "Goes into the grid, to the cell where one was last, and out of it. After an edit that ended with Tab it goes on to the next cell that can be changed, until Escape or an arrow key.",
+    },
     { keys: "Arrow keys", action: "Go from cell to cell, and up into the header." },
     {
       keys: "Home, End",
       action: "Go to the first and the last cell of the row, with Ctrl of the whole grid.",
+    },
+    {
+      keys: "Ctrl + an arrow key",
+      action: "Goes to the first or the last cell that way. On a Mac with Cmd too.",
     },
     { keys: "Page Up, Page Down", action: "Go up and down by as many rows as are in view." },
     { keys: "Shift + a key that moves", action: "Marks up to there." },
