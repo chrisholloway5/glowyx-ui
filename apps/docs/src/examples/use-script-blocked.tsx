@@ -13,7 +13,7 @@ function PaymentField({ src }: { src: string | null }) {
     <div
       role="status"
       aria-busy={status === "loading"}
-      className="min-h-24 rounded-xl bg-muted p-4 text-sm"
+      className="min-h-24 rounded-xl bg-muted p-4 text-sm forced-colors:border"
     >
       {status === "idle" && "The payment field loads when you choose to pay by card."}
       {status === "loading" && "Loading the payment field"}

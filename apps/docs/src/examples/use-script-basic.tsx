@@ -23,7 +23,10 @@ export default function UseScriptBasic() {
         Show the booking calendar
       </Button>
       {/* Room for the widget, so that nothing jumps when it arrives. */}
-      <div className="min-h-40 w-full rounded-xl bg-muted p-4" aria-busy={status === "loading"}>
+      <div
+        className="min-h-40 w-full rounded-xl bg-muted p-4 forced-colors:border"
+        aria-busy={status === "loading"}
+      >
         <p role="status" className="text-sm">
           {words[status]}
         </p>
