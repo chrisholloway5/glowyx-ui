@@ -667,6 +667,17 @@ test("the search on the page of a wrong address looks in the archive", async ({ 
   await expect(page.locator("main mark").first()).toHaveText(/drainpipe/i);
 });
 
+test("the page of a wrong address offers no search that can't find anything", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await openTemplate(page, { id, show: "/404/" }, { scripts: false });
+  await expect(page.locator("main").getByRole("link", { name: "The archive" })).toBeVisible();
+  await expect(page.locator("main").getByRole("searchbox")).toHaveCount(0);
+  await context.close();
+});
+
 test("the name stands there once, and whole, where the reader sets the colours", async ({
   page,
 }) => {

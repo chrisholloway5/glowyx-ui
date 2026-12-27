@@ -107,8 +107,12 @@ html {
   }
 }
 
-/* A form can't send without scripts, and WithoutScripts says beside it how else to reach us. Nor can it on paper. */
+/*
+ * A form can't send without scripts, and WithoutScripts says beside it how else to reach us. Nor can it on paper. The
+ * archive doesn't search without them either, so the page for a wrong address has its list alone.
+ */
 @media (scripting: none) {
+  main search > form,
   footer form[data-slot="signup-form"],
   form[data-slot="signup-form"]
     :is([data-slot="field-label"], [data-slot="input-group"], [data-slot="status-button"]) {
