@@ -297,16 +297,19 @@ export const SaveClash = forwardRef<HTMLDivElement, SaveClashProps>(function Sav
                     {isShown && ":"}
                   </span>
                   {isShown && " "}
-                  {isShown &&
-                    (texts[at] === null ? (
-                      <span data-slot="save-clash-empty" className="text-muted-foreground italic">
-                        {words.empty}
-                      </span>
-                    ) : (
-                      <bdi suppressHydrationWarning>
-                        {field.render ? field.render(values[at]) : texts[at]}
-                      </bdi>
-                    ))}
+                  {isShown && (
+                    <bdi suppressHydrationWarning>
+                      {texts[at] === null ? (
+                        <span data-slot="save-clash-empty" className="text-muted-foreground italic">
+                          {words.empty}
+                        </span>
+                      ) : field.render ? (
+                        field.render(values[at])
+                      ) : (
+                        texts[at]
+                      )}
+                    </bdi>
+                  )}
                 </span>
               </label>
             );
