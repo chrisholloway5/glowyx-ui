@@ -62,6 +62,7 @@ export default {
   category: "data-display",
   keywords: ["dns records", "custom domain", "txt record", "cname", "domain verification"],
   imports: ["DomainRecords"],
+  clientUsage: true,
   usage:
     'export function Domain() {\n  return (\n    <DomainRecords\n      domain="example.com"\n      records={[{ id: "verify", type: "TXT", name: "_verify", value: "8f2c91aa", status: "missing" }]}\n      onCheck={() => fetch("/api/domain/check", { method: "POST" })}\n    />\n  );\n}',
   examples: ["domain-records-basic", "domain-records-wrong-value"],
