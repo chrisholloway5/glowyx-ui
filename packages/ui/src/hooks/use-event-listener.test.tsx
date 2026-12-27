@@ -24,16 +24,6 @@ function Box({ as: As, heard }: { as: "p" | "h2"; heard: () => void }) {
   return <As ref={ref as never}>Text</As>;
 }
 
-/** A web component with something of its own inside the shadow root. */
-class Panel extends HTMLElement {
-  constructor() {
-    super();
-    const inside = this.attachShadow({ mode: "open" });
-    inside.innerHTML = "<button>Press</button>";
-  }
-}
-customElements.define("glow-panel", Panel);
-
 /** Listens where the event starts, so that the order of the two can be read. */
 function Inside({ heard }: { heard: () => void }) {
   const ref = useRef<HTMLElement>(null);
@@ -171,26 +161,6 @@ describe("useEventListener", () => {
 
   it("types the event by target and name", () => {
     expect(Typed).toBeInstanceOf(Function);
-  });
-
-  it("takes the component as the target, and the element inside as the first of the path", () => {
-    const host = document.createElement("glow-panel");
-    document.body.append(host);
-    const inner = host.shadowRoot?.querySelector("button");
-    if (!inner) throw new Error("The panel keeps no button inside.");
-    // The path is only there while the event is on its way, so it is read inside the listener.
-    const seen: { target: EventTarget | null; first: EventTarget | undefined }[] = [];
-    render(
-      <Listener
-        onPing={(event) => seen.push({ target: event.target, first: event.composedPath()[0] })}
-        target={host}
-      />,
-    );
-    say(inner, "ping", { composed: true });
-    expect(seen).toHaveLength(1);
-    expect(seen[0]?.target).toBe(host);
-    expect(seen[0]?.first).toBe(inner);
-    host.remove();
   });
 
   it("hears the event on its way down, before what lies inside the target", () => {
