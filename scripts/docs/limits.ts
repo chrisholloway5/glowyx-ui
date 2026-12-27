@@ -156,6 +156,10 @@ export const exceptions: Readonly<
     script: 330 * kB,
     why: "Every kind of field that a setting may need: switches, choices, lists, numbers and, 15 kB of script by itself, times of the day.",
   },
+  "/blocks/status-page/": {
+    html: 235 * kB,
+    why: "The last 90 days of three services, each day as a bar and as a row of the table for screen readers: 270 of both, all there without scripts. Most of it is the same class names again and again, so gzipped it is as light as others.",
+  },
   "/blocks/shell-sidebar/": {
     script: 385 * kB,
     why: "The whole frame of an app: a sidebar and its drawer, menus for workspaces and the account, and a search over all pages. The list of notices comes with the first press on the bell.",

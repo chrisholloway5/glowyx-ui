@@ -10016,6 +10016,30 @@
       ]
     },
     {
+      "name": "status-page",
+      "type": "registry:block",
+      "title": "Status Page",
+      "description": "Does it work right now? One line, then services, ninety days and incidents.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/status-page/status-page.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/status-page/status-page-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/status-page/status-page-rules.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/status-page/status-page-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "steps-row",
       "type": "registry:block",
       "title": "Steps in a Row",
@@ -10424,6 +10448,30 @@
       ]
     },
     {
+      "name": "alert-inbox",
+      "type": "registry:block",
+      "title": "Alert Inbox",
+      "description": "Alarms as they come in: gathered, taken over, put to sleep, closed with a cause.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/alert-inbox/alert-inbox.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/alert-inbox/alert-inbox-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/alert-inbox/alert-inbox-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/alert-inbox/alert-inbox-rules.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "analytics-dashboard",
       "type": "registry:block",
       "title": "Analytics dashboard",
@@ -10696,6 +10744,38 @@
       ]
     },
     {
+      "name": "dashboard-filter-bar",
+      "type": "registry:block",
+      "title": "Dashboard filter bar",
+      "description": "Period, comparison and filters for a whole page, with what is chosen in sight.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/dashboard-filter-bar/dashboard-filter-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/dashboard-filter-bar/dashboard-filter-bar-chips.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/dashboard-filter-bar/dashboard-filter-bar-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/dashboard-filter-bar/dashboard-filter-bar-period.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/dashboard-filter-bar/dashboard-filter-bar-sheet.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/dashboard-filter-bar/dashboard-filter-bar-views.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "deals-board",
       "type": "registry:block",
       "title": "Deals Board",
@@ -10871,6 +10951,42 @@
         },
         {
           "path": "apps/docs/src/blocks/invite-team/invite-team-state.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "log-search",
+      "type": "registry:block",
+      "title": "Log Search",
+      "description": "Searches millions of entries by time and words, with bars over time and live view.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/log-search/log-search.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/log-search/log-search-answer.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/log-search/log-search-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/log-search/log-search-parts.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/log-search/log-search-query.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/log-search/log-search-sample.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/log-search/log-search-window.tsx",
           "type": "registry:component"
         }
       ]

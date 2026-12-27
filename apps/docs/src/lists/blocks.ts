@@ -14,6 +14,8 @@ export const blocks = {
     import("../blocks/ai-projects/ai-projects.tsx").then((file) => ({ default: file.AiProjects })),
   "ai-start": () =>
     import("../blocks/ai-start/ai-start.tsx").then((file) => ({ default: file.AiStart })),
+  "alert-inbox": () =>
+    import("../blocks/alert-inbox/alert-inbox.tsx").then((file) => ({ default: file.AlertInbox })),
   "analytics-dashboard": () =>
     import("../blocks/analytics-dashboard/analytics-dashboard.tsx").then((file) => ({
       default: file.AnalyticsDashboard,
@@ -114,6 +116,10 @@ export const blocks = {
     import("../blocks/cta-light/cta-light.tsx").then((file) => ({ default: file.CtaLight })),
   "cv-page": () =>
     import("../blocks/cv-page/cv-page.tsx").then((file) => ({ default: file.CvPage })),
+  "dashboard-filter-bar": () =>
+    import("../blocks/dashboard-filter-bar/dashboard-filter-bar.tsx").then((file) => ({
+      default: file.DashboardFilterBar,
+    })),
   "dashboard-start": () =>
     import("../blocks/dashboard-start/dashboard-start.tsx").then((file) => ({
       default: file.DashboardStart,
@@ -220,6 +226,8 @@ export const blocks = {
     import("../blocks/job-page/job-page.tsx").then((file) => ({ default: file.JobPage })),
   "legal-page": () =>
     import("../blocks/legal-page/legal-page.tsx").then((file) => ({ default: file.LegalPage })),
+  "log-search": () =>
+    import("../blocks/log-search/log-search.tsx").then((file) => ({ default: file.LogSearch })),
   "logos-marquee": () =>
     import("../blocks/logos-marquee/logos-marquee.tsx").then((file) => ({
       default: file.LogosMarquee,
@@ -496,6 +504,8 @@ export const blocks = {
     import("../blocks/site-header-simple/site-header-simple.tsx").then((file) => ({
       default: file.SiteHeaderSimple,
     })),
+  "status-page": () =>
+    import("../blocks/status-page/status-page.tsx").then((file) => ({ default: file.StatusPage })),
   "steps-row": () =>
     import("../blocks/steps-row/steps-row.tsx").then((file) => ({ default: file.StepsRow })),
   "steps-timeline": () =>

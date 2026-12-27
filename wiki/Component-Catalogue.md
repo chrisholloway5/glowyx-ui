@@ -26,8 +26,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Chat and AI](#chat-and-ai) (45) ·
 [Commerce](#commerce) (62) ·
 [Templates](#templates) (10) ·
-[Website sections](#website-sections) (86) ·
-[App sections](#app-sections) (50) ·
+[Website sections](#website-sections) (87) ·
+[App sections](#app-sections) (53) ·
 [Shop sections](#shop-sections) (20) ·
 [Themes and styles](#themes-and-styles) (20) ·
 [Typography](#typography) (24) ·
@@ -913,6 +913,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Site Header with Menus](https://glowyx-ui.com/docs/blocks/site-header-menus/) | Links that open small panels of pages, each with an icon and a line of text. |
 | [Site Search Results](https://glowyx-ui.com/docs/blocks/search-results-page/) | Results of a website's search with the words marked, kinds to filter and a way on. |
 | [Statement Hero](https://glowyx-ui.com/docs/blocks/hero-statement/) | One sentence as large as the page, with small pictures between its words. |
+| [Status Page](https://glowyx-ui.com/docs/blocks/status-page/) | Does it work right now? One line, then services, ninety days and incidents. |
 | [Steps in a Row](https://glowyx-ui.com/docs/blocks/steps-row/) | Three to five numbered steps on one line, each with the time that it takes. |
 | [Team Portraits](https://glowyx-ui.com/docs/blocks/team-grid/) | Everybody with a portrait, a name and what they do, in an even grid. |
 | [Team: Few and Large](https://glowyx-ui.com/docs/blocks/team-leaders/) | Two to four people with tall pictures and a paragraph each, changing sides. |
@@ -932,6 +933,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [AI: chat](https://glowyx-ui.com/docs/blocks/ai-chat/) | A complete assistant: earlier chats, the conversation, sources and a box to ask in. |
 | [AI: project space](https://glowyx-ui.com/docs/blocks/ai-projects/) | Chats, files and standing instructions for one piece of work, kept together. |
 | [AI: start](https://glowyx-ui.com/docs/blocks/ai-start/) | The first screen of an assistant: a greeting, a box to ask in and ideas to begin. |
+| [Alert Inbox](https://glowyx-ui.com/docs/blocks/alert-inbox/) | Alarms as they come in: gathered, taken over, put to sleep, closed with a cause. |
 | [Analytics dashboard](https://glowyx-ui.com/docs/blocks/analytics-dashboard/) | A sales dashboard you install and make your own: key numbers, charts, a target and recent orders, built from Glowyx's charts and components. |
 | [Appearance Settings](https://glowyx-ui.com/docs/blocks/settings-appearance/) | Light or dark, colour, text size, room, contrast and movement, shown as you choose. |
 | [Approval Queue](https://glowyx-ui.com/docs/blocks/approval-queue/) | Things that wait for a decision, one after another: read, approve or send back. |
@@ -942,6 +944,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Check Your Inbox](https://glowyx-ui.com/docs/blocks/check-inbox/) | Says which mail to look for, sends it again and lets people mend a wrong address. |
 | [Confirm Address Email](https://glowyx-ui.com/docs/blocks/email-confirm/) | Asks to confirm an address by button or code, and says what to do if it wasn't you. |
 | [Create Form](https://glowyx-ui.com/docs/blocks/form-create/) | A form page in sections, each with its explanation beside the fields, then Create. |
+| [Dashboard filter bar](https://glowyx-ui.com/docs/blocks/dashboard-filter-bar/) | Period, comparison and filters for a whole page, with what is chosen in sight. |
 | [Deals Board](https://glowyx-ui.com/docs/blocks/deals-board/) | Sales chances by stage with sums, what is expected and which have gone quiet. |
 | [Devices and Sessions](https://glowyx-ui.com/docs/blocks/settings-sessions/) | Every device and program that is signed in, and one press to end any of it. |
 | [Digest Email](https://glowyx-ui.com/docs/blocks/email-digest/) | What happened in a week, the most needed first, short enough to read in a minute. |
@@ -949,6 +952,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Figures in a Row](https://glowyx-ui.com/docs/blocks/figures-row/) | Three to six key figures side by side, each with its change and a small line. |
 | [Forgot Password](https://glowyx-ui.com/docs/blocks/forgot-password/) | Asks for the address and sends a link, without telling who has an account. |
 | [Invite People](https://glowyx-ui.com/docs/blocks/invite-team/) | Many addresses at once with a role, or a link to share, on a page or in a dialog. |
+| [Log Search](https://glowyx-ui.com/docs/blocks/log-search/) | Searches millions of entries by time and words, with bars over time and live view. |
 | [Members](https://glowyx-ui.com/docs/blocks/settings-members/) | Who is in the workspace, with roles, open invitations and requests to join. |
 | [Merge Duplicates](https://glowyx-ui.com/docs/blocks/merge-duplicates/) | Two records of the same person or thing side by side, to keep the best of both. |
 | [Needs You Now](https://glowyx-ui.com/docs/blocks/panel-attention/) | What has to be dealt with today, worst first, each with its next step and an Undo. |

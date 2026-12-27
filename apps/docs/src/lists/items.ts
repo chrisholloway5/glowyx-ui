@@ -47,6 +47,7 @@ import alarmStripItem from "../content/items/alarm-strip.ts";
 import alertItem from "../content/items/alert.ts";
 import alertActionsItem from "../content/items/alert-actions.ts";
 import alertDialogItem from "../content/items/alert-dialog.ts";
+import alertInboxItem from "../content/items/alert-inbox.ts";
 import allergenFactsItem from "../content/items/allergen-facts.ts";
 import allergenFilterItem from "../content/items/allergen-filter.ts";
 import analyticsDashboardItem from "../content/items/analytics-dashboard.ts";
@@ -354,6 +355,7 @@ import currencyDigitsItem from "../content/items/currency-digits.ts";
 import currencyInputItem from "../content/items/currency-input.ts";
 import curtainRevealItem from "../content/items/curtain-reveal.ts";
 import cvPageItem from "../content/items/cv-page.ts";
+import dashboardFilterBarItem from "../content/items/dashboard-filter-bar.ts";
 import dashboardMathItem from "../content/items/dashboard-math.ts";
 import dashboardPartsItem from "../content/items/dashboard-parts.ts";
 import dashboardStartItem from "../content/items/dashboard-start.ts";
@@ -1342,6 +1344,7 @@ import localTimeItem from "../content/items/local-time.ts";
 import locatorMapItem from "../content/items/locator-map.ts";
 import locatorMapPlacesItem from "../content/items/locator-map-places.ts";
 import lockedContentItem from "../content/items/locked-content.ts";
+import logSearchItem from "../content/items/log-search.ts";
 import logViewerItem from "../content/items/log-viewer.ts";
 import logViewerContextItem from "../content/items/log-viewer-context.ts";
 import logViewerCopyItem from "../content/items/log-viewer-copy.ts";
@@ -1873,6 +1876,7 @@ import stateIconItem from "../content/items/state-icon.ts";
 import stateMarksItem from "../content/items/state-marks.ts";
 import statusItem from "../content/items/status.ts";
 import statusButtonItem from "../content/items/status-button.ts";
+import statusPageItem from "../content/items/status-page.ts";
 import statusStylesItem from "../content/items/status-styles.ts";
 import stepperItem from "../content/items/stepper.ts";
 import stepsRowItem from "../content/items/steps-row.ts";
@@ -3085,6 +3089,7 @@ export const items = listOf(
   siteHeaderMenusItem,
   searchResultsPageItem,
   heroStatementItem,
+  statusPageItem,
   stepsRowItem,
   teamGridItem,
   teamLeadersItem,
@@ -3099,6 +3104,7 @@ export const items = listOf(
   aiChatItem,
   aiProjectsItem,
   aiStartItem,
+  alertInboxItem,
   analyticsDashboardItem,
   settingsAppearanceItem,
   approvalQueueItem,
@@ -3109,6 +3115,7 @@ export const items = listOf(
   checkInboxItem,
   emailConfirmItem,
   formCreateItem,
+  dashboardFilterBarItem,
   dealsBoardItem,
   settingsSessionsItem,
   emailDigestItem,
@@ -3116,6 +3123,7 @@ export const items = listOf(
   figuresRowItem,
   forgotPasswordItem,
   inviteTeamItem,
+  logSearchItem,
   settingsMembersItem,
   mergeDuplicatesItem,
   panelAttentionItem,
