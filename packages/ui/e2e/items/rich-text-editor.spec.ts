@@ -271,6 +271,15 @@ test("the caret stays where it is when the value comes changed", everywhere, asy
   await page.keyboard.press("ControlOrMeta+z");
   await expect(value(page)).toContainText("<p>Second line!</p>");
 
+  // The space that was just typed is still there for the next word.
+  await putCaret(page, "First line", 10);
+  await page.keyboard.type(" of");
+  await page.keyboard.type(" ");
+  await give(page, "<p>Newer</p><p>First line of</p>");
+  await expect(textIn(page).locator("p")).toHaveCount(2);
+  await page.keyboard.type("it");
+  await expect(value(page)).toHaveText("<p>Newer</p><p>First line of it</p>");
+
   // And who is elsewhere stays there.
   await page.getByLabel("After").focus();
   await give(page, "<p>Other</p>");

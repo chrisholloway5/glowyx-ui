@@ -108,6 +108,11 @@ export function $keepPlace(): Place {
   return { letters, caret, pictures };
 }
 
+/** How many letters on each side of a place are looked for: first on both, then before it alone. */
+const nearby = [24, 12, 6, 3]
+  .flatMap((near) => [[near, near] as const])
+  .concat([24, 12, 6].map((near) => [near, 0] as const));
+
 /** Where a place among the letters of `before` is in `after`. */
 function moved(at: number, before: string, after: string): number {
   const most = Math.min(before.length, after.length);
@@ -118,9 +123,9 @@ function moved(at: number, before: string, after: string): number {
   if (at <= start) return at;
   if (before.length - at <= end) return after.length - (before.length - at);
   // More than one thing has changed, on both sides of it: it stays between the letters next to it.
-  for (const near of [24, 12, 6, 3]) {
-    const from = Math.max(at - near, 0);
-    const found = after.indexOf(before.slice(from, at + near), start);
+  for (const [left, right] of nearby) {
+    const from = Math.max(at - left, 0);
+    const found = after.indexOf(before.slice(from, at + right), start);
     if (found >= 0) return found + at - from;
   }
   return Math.min(at, after.length - end);
@@ -139,8 +144,16 @@ export function $putPlace({ letters, caret, pictures }: Place): void {
   if (!caret) return;
   const selection = $createRangeSelection();
   const { spots } = pictures.length > 0 ? $spots() : now;
-  $setPoint(selection.anchor, moved(caret.anchor, letters, now.letters), spots);
-  $setPoint(selection.focus, moved(caret.focus, letters, now.letters), spots);
+  const { anchor, focus } = caret;
+  // The value has no space at the end of a line, but the next word needs the one that was just typed.
+  const isAfterSpace =
+    anchor === focus && letters[focus - 1] === " " && /^\s?$/.test(letters[focus] ?? "");
+  const to = moved(isAfterSpace ? focus - 1 : focus, letters, now.letters);
+  const misses = isAfterSpace && !/[^\S\n]/.test(now.letters[to] ?? "");
+  const end = isAfterSpace && !misses ? to + 1 : to;
+  $setPoint(selection.anchor, anchor === focus ? end : moved(anchor, letters, now.letters), spots);
+  $setPoint(selection.focus, end, spots);
   selection.format = caret.format;
   $setSelection(selection);
+  if (misses) selection.insertText(" ");
 }
