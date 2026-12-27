@@ -113,6 +113,8 @@ for (const dir of ["ltr", "rtl"] as const) {
           .or(page.getByRole("menuitem", { name }))
           .click();
       }
+      // The one before fades out beside it for a moment.
+      await expect(page.getByRole("tabpanel")).toHaveCount(1);
       await expect(page.getByRole("tabpanel")).toBeVisible();
       expect(await isWider(page), String(name)).toBe(false);
     }

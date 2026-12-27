@@ -1,4 +1,4 @@
-import { act, render, screen, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -210,8 +210,11 @@ describe("DataTableCards", () => {
       // Without room beside the cards it is a dialog, which hides them from a query by role.
       expect(document.querySelector("[data-row='1042']")).toHaveAttribute("aria-current", "true");
       await user.keyboard("{Escape}");
-      expect(screen.queryByRole("heading", { name: "Record 1042" })).toBeNull();
-      expect(name()).toHaveFocus();
+      // The dialog goes with its last frame, and gives the focus back then.
+      await waitFor(() =>
+        expect(screen.queryByRole("heading", { name: "Record 1042" })).toBeNull(),
+      );
+      await waitFor(() => expect(name()).toHaveFocus());
     },
   );
 

@@ -2822,6 +2822,62 @@ export {
   type DataTableBulkSelection,
 } from "./components/ui/data-table-bulk-bar.js";
 export {
+  type DataTableCardParts,
+  DataTableCards,
+  type DataTableCardsColumns,
+  type DataTableCardsLabels,
+  type DataTableCardsOwnProps,
+  type DataTableCardsProps,
+  DataTableLayout,
+  type DataTableLayoutLabels,
+  type DataTableLayoutOwnProps,
+  type DataTableLayoutProps,
+} from "./components/ui/data-table-cards.js";
+export {
+  ActionsCell,
+  type ActionsCellOwnProps,
+  type ActionsCellProps,
+  BarCell,
+  type BarCellOwnProps,
+  type BarCellProps,
+  BooleanCell,
+  type BooleanCellOwnProps,
+  type BooleanCellProps,
+  CopyCell,
+  type CopyCellOwnProps,
+  type CopyCellProps,
+  DateCell,
+  type DateCellOwnProps,
+  type DateCellProps,
+  EmptyCell,
+  type EmptyCellOwnProps,
+  type EmptyCellProps,
+  LinkCell,
+  type LinkCellOwnProps,
+  type LinkCellProps,
+  NumberCell,
+  type NumberCellOwnProps,
+  type NumberCellProps,
+  PersonCell,
+  type PersonCellOwnProps,
+  type PersonCellProps,
+  ProgressCell,
+  type ProgressCellOwnProps,
+  type ProgressCellProps,
+  StatusCell,
+  type StatusCellOwnProps,
+  type StatusCellProps,
+  TagsCell,
+  type TagsCellOwnProps,
+  type TagsCellProps,
+  TextCell,
+  type TextCellOwnProps,
+  type TextCellProps,
+  TrendCell,
+  type TrendCellOwnProps,
+  type TrendCellProps,
+} from "./components/ui/data-table-cells.js";
+export {
   ColumnList,
   type ColumnListOwnProps,
   type ColumnListProps,
@@ -6009,6 +6065,12 @@ export {
   type RepeaterTools,
 } from "./components/ui/repeater.js";
 export {
+  RequestBuilder,
+  type RequestBuilderLabels,
+  type RequestBuilderOwnProps,
+  type RequestBuilderProps,
+} from "./components/ui/request-builder.js";
+export {
   type PanelSize,
   type PanelSizes,
   ResizableHandle,
@@ -8640,6 +8702,7 @@ export {
   exportTable,
   type TableExportScope,
 } from "./lib/data-table-export-rows.js";
+export type { TableViewLabels } from "./lib/data-table-view.js";
 export {
   type DateFilterCell,
   type DateFilterContext,
@@ -9130,6 +9193,19 @@ export {
   rememberedScript,
 } from "./lib/remembered.js";
 export { type RenderedEmail, renderEmail } from "./lib/render-email.js";
+export {
+  type ReadyRequest,
+  type RequestAuth,
+  type RequestBody,
+  type RequestPair,
+  type RequestToTextOptions,
+  type RequestValue,
+  type RequestVariable,
+  type RequestVariables,
+  readyRequest,
+  requestToText,
+  secretsOf,
+} from "./lib/request-text.js";
 export { type IsResourceFreeOptions, isResourceFree } from "./lib/resource-schedule.js";
 export { backoffDelay, type RetryOptions, retry, wait } from "./lib/retry.js";
 export {

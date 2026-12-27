@@ -736,6 +736,18 @@
       ]
     },
     {
+      "name": "request-builder",
+      "type": "registry:ui",
+      "title": "Request Builder",
+      "description": "Puts an API call together: method, address, parameters, headers and body, then sends it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/request-builder.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "resizable-textarea",
       "type": "registry:ui",
       "title": "Resizable Textarea",
@@ -1730,6 +1742,30 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/data-table-bulk-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-table-cards",
+      "type": "registry:ui",
+      "title": "Data Table Cards",
+      "description": "Draws the rows of a data table as cards, for phones or as a second view.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-table-cards.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-table-cells",
+      "type": "registry:ui",
+      "title": "Data Table Cells",
+      "description": "Cells for what tables mostly hold: money, dates, people, states, tags, ids and small charts.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-table-cells.tsx",
           "type": "registry:ui"
         }
       ]
@@ -23769,6 +23805,18 @@
       ]
     },
     {
+      "name": "data-table-view",
+      "type": "registry:lib",
+      "title": "Data Table View",
+      "description": "What Data Table and Data Table Cards share: values as text, presses, ticks and notices.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/data-table-view.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "date-conditions",
       "type": "registry:lib",
       "title": "Date Conditions",
@@ -26296,6 +26344,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/render-email.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "request-text",
+      "type": "registry:lib",
+      "title": "Request Text",
+      "description": "Fills variables into an API request, finds its secrets, and writes it as cURL or as code.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/request-text.ts",
           "type": "registry:lib"
         }
       ]
