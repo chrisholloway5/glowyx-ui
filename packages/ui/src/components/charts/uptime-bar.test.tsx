@@ -17,6 +17,9 @@ const some: UptimeBarItem[] = [
 const bar = (props: Partial<UptimeBarProps> = {}) => (
   <UptimeBar label="Uploads" items={some} locale="en-US" {...props} />
 );
+/** With a share that the page writes, on the server and once more in the browser. */
+const Shared = () =>
+  bar({ uptimeText: `${new Intl.NumberFormat("en-US").format(99.98)}% in 90 days` });
 const all = (slot: string) =>
   Array.from(document.querySelectorAll<HTMLElement>(`[data-slot=uptime-bar-${slot}]`));
 const slider = () => screen.getByRole("slider", { name: "Uploads" });
@@ -160,7 +163,7 @@ describe("UptimeBar", () => {
   it("says nothing of a browser that writes numbers in other words than the server", async () => {
     const container = document.body.appendChild(document.createElement("div"));
     onTestFinished(() => container.remove());
-    const chart = <UptimeBar label="Uploads" items={some} locale="en-US" />;
+    const chart = <Shared />;
     container.innerHTML = renderToString(chart);
     const Numbers = Intl.NumberFormat;
     // As if its language data were of another version: other words for the same locale.
