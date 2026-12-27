@@ -4,9 +4,11 @@ import { UsualRangeChart } from "glowyx-ui";
 const water = Array.from({ length: 8 * 365 + 150 }, (_, i) => {
   const date = new Date(Date.UTC(2018, 0, 1 + i));
   const leak = date >= new Date(Date.UTC(2026, 4, 12)) ? 900 : 0;
+  // No two years are alike.
+  const year = ((date.getUTCFullYear() * 5) % 7) * 90;
   return {
     date: date.toISOString().slice(0, 10),
-    value: 2400 + ((i * 137) % 330) + leak,
+    value: 2100 + year + ((i * 137) % 330) + leak,
   };
 });
 

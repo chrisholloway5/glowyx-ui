@@ -12,7 +12,9 @@ import {
   type UsualRangeDay,
   type UsualRangeOptions,
   type UsualRangePoint,
+  type UsualStanding,
   usualRange,
+  usualSide,
   usualStanding,
 } from "../../lib/usual-range-math.js";
 import { type ChartBaseProps, ChartFrame, ChartPlot } from "./chart-frame.js";
@@ -33,6 +35,8 @@ export interface UsualRangeChartLabels {
   /** Default "lower than in 9 of 10 years" and "higher than in 9 of 10 years". */
   lower: (count: number, total: number, countText: string, totalText: string) => string;
   higher: (count: number, total: number, countText: string, totalText: string) => string;
+  /** When no year before differs. Default "as in 10 of 10 years". */
+  same: (total: number, totalText: string) => string;
   /** The summary, with a sentence from `lower` or `higher`. Default "Out of the ordinary since 3 May, …". */
   outside: (since: string, at: string, compared: string) => string;
   /** When only the latest day is outside. */
@@ -41,6 +45,8 @@ export interface UsualRangeChartLabels {
   inside: (at: string) => string;
   /** Default "Too few earlier years for a usual range: 3, and 5 are needed." */
   few: (years: number, yearsText: string, needed: string) => string;
+  /** When only the latest day has too few. Default "Too few earlier years with a value on 12 May: 3, and 5 are needed." */
+  fewOn: (at: string, years: number, yearsText: string, needed: string) => string;
   /** Says how many days an average takes. Default "7-day average". */
   average: (days: number, daysText: string) => string;
 }
@@ -64,6 +70,8 @@ export interface UsualRangeChartOwnProps
 export type UsualRangeChartProps = UsualRangeChartOwnProps &
   Omit<PartProps<"figure">, "children" | "defaultValue">;
 
+const yearsWord = (years: number) => (years === 1 ? "year" : "years");
+
 const english: UsualRangeChartLabels = {
   day: "Day",
   usual: "Usual range",
@@ -72,15 +80,16 @@ const english: UsualRangeChartLabels = {
   highest: "Highest before",
   compared: "Compared",
   usualText: (low, high) => `usual ${low} to ${high}`,
-  lower: (_, total, count, all) =>
-    `lower than in ${count} of ${all} ${total === 1 ? "year" : "years"}`,
-  higher: (_, total, count, all) =>
-    `higher than in ${count} of ${all} ${total === 1 ? "year" : "years"}`,
+  lower: (_, total, count, all) => `lower than in ${count} of ${all} ${yearsWord(total)}`,
+  higher: (_, total, count, all) => `higher than in ${count} of ${all} ${yearsWord(total)}`,
+  same: (total, all) => `as in ${all} of ${all} ${yearsWord(total)}`,
   outside: (since, at, compared) => `Out of the ordinary since ${since}, ${compared} on ${at}.`,
   outsideDay: (at, compared) => `Out of the ordinary on ${at}, ${compared}.`,
   inside: (at) => `Within the usual range on ${at}.`,
   few: (_, years, needed) =>
     `Too few earlier years for a usual range: ${years}, and ${needed} are needed.`,
+  fewOn: (at, _, years, needed) =>
+    `Too few earlier years with a value on ${at}: ${years}, and ${needed} are needed.`,
   average: (_, days) => `${days}-day average`,
 };
 
@@ -141,44 +150,62 @@ const Chart = forwardRef<HTMLElement, UsualRangeChartProps>(function UsualRangeC
     row.now === null
       ? noValueLabel
       : limitText(row.now, [row.low, row.high, row.min, row.max], number);
-  const comparedOf = (row: { years: number; rank: number | null; above: number | null }) => {
-    const { years, rank, above } = row;
+  const comparedOf = (
+    { years, rank, above }: { years: number; rank: number | null; above: number | null },
+    side: UsualStanding["side"],
+  ) => {
     if (rank === null || above === null || years === 0) return "";
-    const [say, count] = above >= rank ? [words.lower, above] : [words.higher, rank];
-    return say(count, years, whole.format(count), whole.format(years));
+    const all = whole.format(years);
+    if (rank + above === 0) return words.same(years, all);
+    // On the side that it is said to be, also where a narrow range has more years beyond it than below.
+    const lower = side === "above" ? false : side === "below" || above >= rank;
+    const count = lower ? above : rank;
+    return (lower ? words.lower : words.higher)(count, years, whole.format(count), all);
   };
   const most = Math.max(0, ...rows.map((row) => row.years));
   const length = Math.max(1, Math.floor(smooth) || 1);
   const average = length > 1 ? words.average(length, whole.format(length)) : "";
   const standing = usualStanding(rows);
+  const needed = whole.format(USUAL_YEARS);
+  const say = ({ at, side, since, years, ...counts }: UsualStanding) => {
+    if (side === null) return words.fewOn(dayOf(at), years, whole.format(years), needed);
+    if (side === "inside") return words.inside(dayOf(at));
+    const compared = comparedOf({ years, ...counts }, side);
+    return since === at
+      ? words.outsideDay(dayOf(at), compared)
+      : words.outside(dayOf(since), dayOf(at), compared);
+  };
   const sentence =
     most < USUAL_YEARS
-      ? words.few(most, whole.format(most), whole.format(USUAL_YEARS))
-      : !standing?.side
-        ? ""
-        : standing.side === "inside"
-          ? words.inside(dayOf(standing.at))
-          : standing.since === standing.at
-            ? words.outsideDay(dayOf(standing.at), comparedOf(standing))
-            : words.outside(dayOf(standing.since), dayOf(standing.at), comparedOf(standing));
+      ? words.few(most, whole.format(most), needed)
+      : standing
+        ? say(standing)
+        : "";
+  const summary = [`${valueLabel}${average ? `, ${average}` : ""}.`, sentence]
+    .filter(Boolean)
+    .join(" ");
 
-  const thisYear = rows[0]?.day.slice(0, 4) ?? "";
+  // A year that begins in July belongs to two.
+  const thisYear = [...new Set([rows[0], rows.at(-1)].map((row) => row?.day.slice(0, 4)))].join(
+    "–",
+  );
   const withBand = show.includes("band") && rows.some((row) => row.low !== null);
   const middle = show.includes("middle") && rows.some((row) => row.middle !== null);
   const extremes = show.includes("extremes") && rows.some((row) => row.max !== null);
-  // The last is drawn in front.
+  // This year first: that line is whole, and the others are dashed.
+  const grey = "var(--muted-foreground)";
   const series = [
+    { key: "now", label: thisYear, color: "var(--chart-1)" },
     ...(withBand
       ? [{ key: "band", label: words.usual, color: "var(--chart-2)", swatch: "area" as const }]
       : []),
+    ...(middle ? [{ key: "middle", label: words.middle, color: grey }] : []),
     ...(extremes
       ? [
-          { key: "min", label: words.lowest, muted: true },
-          { key: "max", label: words.highest, muted: true },
+          { key: "min", label: words.lowest, color: grey, muted: true },
+          { key: "max", label: words.highest, color: grey, muted: true },
         ]
       : []),
-    ...(middle ? [{ key: "middle", label: words.middle, color: "var(--muted-foreground)" }] : []),
-    { key: "now", label: thisYear, color: "var(--chart-1)" },
   ];
   const fields = series.map((item) =>
     rows.map((row) =>
@@ -188,7 +215,7 @@ const Chart = forwardRef<HTMLElement, UsualRangeChartProps>(function UsualRangeC
   const parts = (row: UsualRangeDay) => [
     nowOf(row),
     row.low === null ? "" : words.usualText(write(row.low), write(row.high)),
-    comparedOf(row),
+    comparedOf(row, usualSide(row)),
   ];
   const columns = [words.usual, words.middle, words.lowest, words.highest] as const;
 
@@ -218,13 +245,14 @@ const Chart = forwardRef<HTMLElement, UsualRangeChartProps>(function UsualRangeC
       baseline="data"
       details={(i) => {
         const row = rows[i] as UsualRangeDay;
+        const compared = comparedOf(row, usualSide(row));
         return [
           {
             key: "now",
             label: valueLabel,
             value: row.now,
             text: nowOf(row),
-            series: series.length - 1,
+            series: 0,
           },
           ...(row.low === null
             ? []
@@ -236,8 +264,8 @@ const Chart = forwardRef<HTMLElement, UsualRangeChartProps>(function UsualRangeC
                   text: words.usualText(write(row.low), write(row.high)),
                 },
               ]),
-          ...(comparedOf(row)
-            ? [{ key: "compared", label: words.compared, value: null, text: comparedOf(row) }]
+          ...(compared
+            ? [{ key: "compared", label: words.compared, value: null, text: compared }]
             : []),
         ];
       }}
@@ -247,9 +275,7 @@ const Chart = forwardRef<HTMLElement, UsualRangeChartProps>(function UsualRangeC
             .filter(Boolean)
             .join(", ")}`,
       }}
-      summaryText={[`${valueLabel}${average ? `, ${average}` : ""}.`, sentence]
-        .filter(Boolean)
-        .join(" ")}
+      summaryText={summary}
       table={{
         head: [
           words.day,
@@ -265,16 +291,20 @@ const Chart = forwardRef<HTMLElement, UsualRangeChartProps>(function UsualRangeC
             write(row.middle),
             write(row.min),
             write(row.max),
-            comparedOf(row) || noValueLabel,
+            comparedOf(row, usualSide(row)) || noValueLabel,
           ],
         })),
       }}
     >
       <ChartPlot>
         {withBand ? <Band rows={rows} /> : null}
-        <ChartLines keys={series.flatMap((item) => (item.key === "band" ? [] : [item.key]))} />
+        <ChartLines
+          keys={["min", "max", "middle", "now"].filter((key) =>
+            series.some((item) => item.key === key),
+          )}
+        />
       </ChartPlot>
-      {sentence ? (
+      {sentence || average ? (
         <p
           data-slot="usual-range-chart-standing"
           suppressHydrationWarning
@@ -282,7 +312,7 @@ const Chart = forwardRef<HTMLElement, UsualRangeChartProps>(function UsualRangeC
           aria-hidden={(props.description === undefined && props.summary !== false) || undefined}
           className="mt-2 text-sm"
         >
-          {sentence}
+          {summary}
         </p>
       ) : null}
       {children}

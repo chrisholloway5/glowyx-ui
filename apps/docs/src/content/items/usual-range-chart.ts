@@ -28,7 +28,8 @@ const ownProps: PropDocs<UsualRangeChartOwnProps> = {
   smooth: {
     type: "number",
     default: "7",
-    description: "How many days an average takes, centred on the day, for every year. 1 is none.",
+    description:
+      "How many days an average takes, the day and those before it, for every year. 1 is none.",
   },
   yearStart: {
     type: "string",
@@ -75,12 +76,12 @@ export default {
     {
       id: "usual",
       title: "What is usual",
-      text: "For each day, the values of that day in the years before: the usual range runs from the 10th to the 90th of every 100 of them, the middle is the median, and the thin lines are the lowest and highest. With fewer than five earlier years there is no range, and the chart says so. 29 February counts with the 28th. The chart foretells nothing.",
+      text: "For each day, the values of that day in the years before: the usual range runs from the 10th to the 90th of every 100 of them, the middle is the median, and the thin lines are the lowest and highest. With fewer than five earlier years on a day it has no range, and the chart says so. 29 February counts with the 28th. The chart foretells nothing.",
     },
     {
       id: "average",
       title: "Averages",
-      text: "`smooth` averages the days round each day, in this year and in the others alike, so that a weekday doesn't look like news. What the chart says are these averages, and it names them. A day without a value stays a gap in the line.",
+      text: "`smooth` averages each day with those before it, in this year and in the others alike, so that a weekday doesn't look like news, and a jump shows on its day and never before it. What the chart says are these averages, and the sentence under it names them. A day without a value stays a gap in the line.",
     },
     layoutNote(
       "It is 16rem high; a height in `className` wins.",

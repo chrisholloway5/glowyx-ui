@@ -3,7 +3,7 @@
  * such as "2026-05-03", so no time zone moves them.
  */
 import { percentile } from "./chart-stats.js";
-import { addDays, isPlainDate } from "./date-utils.js";
+import { isPlainDate } from "./date-utils.js";
 
 export interface UsualRangePoint {
   /** A day, such as "2026-05-03". */
@@ -18,7 +18,7 @@ export interface UsualRangeOptions {
   history?: readonly number[] | undefined;
   /** The shares of the years below the lower and the upper edge of the usual range. Default [0.1, 0.9]. */
   band?: readonly [number, number] | undefined;
-  /** How many days an average takes, centred on the day. 1 is none. Default 7. */
+  /** How many days an average takes: the day and those before it. 1 is none. Default 7. */
   smooth?: number | undefined;
   /** The month and day that a year begins, such as "07-01". Default "01-01". */
   yearStart?: string | undefined;
@@ -46,53 +46,54 @@ export interface UsualRangeDay {
 export const USUAL_YEARS = 5;
 
 const DAY_OF = /^\d\d-\d\d$/;
+/** On which day of a year of 365 days each month begins. */
+const MONTHS = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
 
-/** The year that a day belongs to, when years begin on `start`. */
-const seasonOf = (date: string, start: string) =>
-  Number(date.slice(0, 4)) - (date.slice(5) < start ? 1 : 0);
+/** The number of a day when every year has 365 of them: 29 February has that of the 28th. */
+function numberOf(date: string): number {
+  const [year, month, day] = date.split("-").map(Number) as [number, number, number];
+  return year * 365 + (MONTHS[month - 1] as number) + (month === 2 ? Math.min(day, 28) : day) - 1;
+}
 
-/** The mean of what is there, or null. */
+/** The day with this number, as text. */
+function dateOf(number: number): string {
+  const year = Math.floor(number / 365);
+  const rest = number - year * 365;
+  const month = MONTHS.filter((first) => first <= rest).length;
+  const day = rest - (MONTHS[month - 1] as number) + 1;
+  return [
+    String(year).padStart(4, "0"),
+    ...[month, day].map((n) => String(n).padStart(2, "0")),
+  ].join("-");
+}
+
+/** Without the dust of binary fractions, which would tell seven times 0.1 from four times 0.1. */
+const tidy = (value: number) => Number(value.toPrecision(12));
 const mean = (values: readonly number[]) =>
-  values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
+  tidy(values.reduce((sum, value) => sum + value, 0) / values.length);
 
-/** Each day of the years that have values: the mean of its rows, 29 February with the 28th. */
-function byDay(data: readonly UsualRangePoint[]): Map<string, number> {
-  const rows = new Map<string, number[]>();
+/** Each day that has values, by its number: the mean of its rows. */
+function byDay(data: readonly UsualRangePoint[]): Map<number, number> {
+  const rows = new Map<number, number[]>();
   for (const { date, value } of data) {
     if (!isPlainDate(date) || typeof value !== "number" || !Number.isFinite(value)) continue;
-    const day = date.endsWith("-02-29") ? addDays(date, -1) : date;
-    rows.set(day, [...(rows.get(day) ?? []), value]);
+    const day = numberOf(date);
+    const own = rows.get(day);
+    if (own) own.push(value);
+    else rows.set(day, [value]);
   }
-  return new Map([...rows].map(([day, values]) => [day, mean(values) as number]));
+  return new Map([...rows].map(([day, values]) => [day, mean(values)]));
 }
 
-/** The average round a day. A day without a value stays without one. */
-function smoothed(days: Map<string, number>, day: string, smooth: number): number | null {
+/** The average of a day and of those before it, `length` in all. A day without a value stays without one. */
+function averaged(days: Map<number, number>, day: number, length: number): number | null {
   if (!days.has(day)) return null;
-  const length = Math.max(1, Math.floor(smooth) || 1);
-  const before = Math.floor((length - 1) / 2);
   const values: number[] = [];
-  let at = addDays(day, -before);
-  for (let i = 0; i < length; i++) {
-    // 29 February is in the 28th already, and takes no place of its own.
-    if (at.endsWith("-02-29")) at = addDays(at, 1);
+  for (let at = day; at > day - length; at--) {
     const value = days.get(at);
     if (value !== undefined) values.push(value);
-    at = addDays(at, 1);
   }
   return mean(values);
-}
-
-/** The days of a year from `start` on, without 29 February. */
-function daysOfYear(year: number, start: string): string[] {
-  const pad = String(year).padStart(4, "0");
-  const days: string[] = [];
-  let day = `${pad}-${start}`;
-  for (let i = 0; i < 366 && days.length < 365; i++) {
-    if (!day.endsWith("-02-29")) days.push(day);
-    day = addDays(day, 1);
-  }
-  return days;
 }
 
 /** Each day of a year with the usual range of the years before it. Empty without a value. */
@@ -101,30 +102,30 @@ export function usualRange(
   { year, history, band = [0.1, 0.9], smooth = 7, yearStart = "01-01" }: UsualRangeOptions = {},
 ): UsualRangeDay[] {
   const days = byDay(data);
-  const start = DAY_OF.test(yearStart) && isPlainDate(`2001-${yearStart}`) ? yearStart : "01-01";
-  const seasons = [...new Set([...days.keys()].map((day) => seasonOf(day, start)))].sort(
-    (a, b) => a - b,
-  );
-  const latest = year ?? seasons[seasons.length - 1];
-  if (latest === undefined) return [];
+  const known = DAY_OF.test(yearStart) && isPlainDate(`2001-${yearStart}`);
+  // From New Year to the first day of a year.
+  const start = numberOf(`0000-${known ? yearStart : "01-01"}`);
+  const seasons = new Set([...days.keys()].map((day) => Math.floor((day - start) / 365)));
+  if (year === undefined && !seasons.size) return [];
+  const latest = year ?? Math.max(...seasons);
   const before = [...new Set(history ?? seasons)].filter(
     (one) => one !== latest && (history || one < latest),
   );
   const [under, over] = [Math.min(...band), Math.max(...band)];
-  return daysOfYear(latest, start).map((day) => {
-    const part = day.slice(5);
-    const same = (season: number) =>
-      `${String(season + (part < start ? 1 : 0)).padStart(4, "0")}-${part}`;
-    const values = before.flatMap((season) => smoothed(days, same(season), smooth) ?? []);
-    const now = smoothed(days, same(latest), smooth);
+  const length = Math.max(1, Math.floor(smooth) || 1);
+  return Array.from({ length: 365 }, (_, i) => {
+    const on = (season: number) => season * 365 + start + i;
+    const values = before.flatMap((season) => averaged(days, on(season), length) ?? []);
+    const now = averaged(days, on(latest), length);
     const years = values.length;
-    const enough = years >= USUAL_YEARS;
+    const at = (share: number) =>
+      years < USUAL_YEARS ? null : tidy(percentile(values, share * 100) as number);
     return {
-      day: same(latest),
+      day: dateOf(on(latest)),
       now,
-      low: enough ? percentile(values, under * 100) : null,
-      middle: enough ? percentile(values, 50) : null,
-      high: enough ? percentile(values, over * 100) : null,
+      low: at(under),
+      middle: at(0.5),
+      high: at(over),
       min: years ? Math.min(...values) : null,
       max: years ? Math.max(...values) : null,
       years,
@@ -134,13 +135,19 @@ export function usualRange(
   });
 }
 
+/** On which side of the usual range a day of this year is. Null without a value or without a range. */
+export function usualSide({ now, low, high }: UsualRangeDay): UsualStanding["side"] {
+  if (now === null || low === null || high === null) return null;
+  return now < low ? "below" : now > high ? "above" : "inside";
+}
+
 /** Where this year stands at its latest day with a value. */
 export interface UsualStanding {
   /** The latest day with a value. */
   at: string;
   /** Outside the usual range: below it, above it, or inside. Null without a usual range on that day. */
   side: "below" | "above" | "inside" | null;
-  /** The first day of the stretch outside that lasts until `at`, without a gap. */
+  /** The first day of the stretch on that side that lasts until `at`, without a gap. */
   since: string;
   years: number;
   rank: number;
@@ -151,14 +158,10 @@ export function usualStanding(rows: readonly UsualRangeDay[]): UsualStanding | n
   let last = rows.length - 1;
   while (last >= 0 && rows[last]?.now === null) last--;
   const row = rows[last];
-  if (!row || row.now === null) return null;
-  const sideOf = (one: UsualRangeDay | undefined) => {
-    if (!one || one.now === null || one.low === null || one.high === null) return null;
-    return one.now < one.low ? "below" : one.now > one.high ? "above" : "inside";
-  };
-  const side = sideOf(row);
+  if (!row) return null;
+  const side = usualSide(row);
   let since = last;
-  while ((side === "below" || side === "above") && sideOf(rows[since - 1]) === side) since--;
+  while (since > 0 && usualSide(rows[since - 1] as UsualRangeDay) === side) since--;
   return {
     at: row.day,
     side,

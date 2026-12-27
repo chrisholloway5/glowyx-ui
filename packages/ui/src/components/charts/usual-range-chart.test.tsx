@@ -120,23 +120,45 @@ describe("usualRange", () => {
     }
   });
 
-  it("averages the days round a day, over the new year and February, and keeps gaps", () => {
+  it("averages a day with those before it, over the new year and February, and keeps gaps", () => {
     const around = [
       { date: "2023-12-31", value: 3 },
       { date: "2024-01-01", value: 6 },
-      { date: "2024-01-02", value: 9 },
-      { date: "2024-02-28", value: 1 },
-      { date: "2024-03-01", value: 5 },
+      { date: "2024-01-02", value: 12 },
+      { date: "2024-02-27", value: 1 },
+      { date: "2024-02-28", value: 3 },
+      { date: "2024-02-29", value: 5 },
+      { date: "2024-03-01", value: 10 },
       { date: "2024-01-04", value: 100 },
       { date: "2024-01-05", value: null },
     ];
     const rows = usualRange(around, { smooth: 3, year: 2024 });
-    expect(rows[0]?.now).toBe(6);
-    expect(rows[1]?.now).toBe(7.5);
+    expect(rows[0]?.now).toBe(4.5);
+    expect(rows[1]?.now).toBe(7);
     expect(on(rows, "-01-03")?.now).toBeNull();
+    // The 3rd isn't there, and the average is of the two that are.
+    expect(on(rows, "-01-04")?.now).toBe(56);
     expect(on(rows, "-01-05")?.now).toBeNull();
-    expect(on(rows, "-02-28")?.now).toBe(3);
+    // 29 February is in the 28th, and takes no place among the three.
+    expect(on(rows, "-02-28")?.now).toBe(2.5);
+    expect(on(rows, "-03-01")?.now).toBe(5);
     expect(usualRange(around, { smooth: 0, year: 2024 })[0]?.now).toBe(6);
+  });
+
+  it("knows of a jump on its day, and not before it", () => {
+    const data = years(2014, 2024, (year, day) =>
+      year < 2024 ? year - 2000 : day < 6 ? 18 : 1000,
+    );
+    const rows = usualRange(data, { smooth: 7 });
+    expect(usualStanding(rows)).toMatchObject({ side: "above", since: "2024-05-06" });
+  });
+
+  it("takes seven times 0.1 for as much as four times 0.1", () => {
+    // Four days this year, and seven in the years before: their sums differ in the 17th digit.
+    const data = years(2014, 2024, (year, day) => (year === 2024 && day < 7 ? null : 0.1));
+    const rows = usualRange(data, { smooth: 7 });
+    expect(on(rows, "-05-10")).toMatchObject({ now: 0.1, low: 0.1, high: 0.1, rank: 0, above: 0 });
+    expect(usualStanding(rows)?.side).toBe("inside");
   });
 
   it("leaves out what is no day or no number, and takes the mean of two rows of a day", () => {
@@ -195,10 +217,11 @@ const cells = (day: string) =>
 describe("UsualRangeChart", () => {
   it("says out of the ordinary with the day in words, once, and writes the table", () => {
     render(chart());
-    const sentence = "Out of the ordinary since May 1, higher than in 10 of 10 years on May 10.";
-    expect(standing()).toHaveTextContent(sentence);
+    const sentence =
+      "Orders. Out of the ordinary since May 1, higher than in 10 of 10 years on May 10.";
+    expect(standing()?.textContent).toBe(sentence);
     expect(standing()).toHaveAttribute("aria-hidden", "true");
-    expect(summary()).toHaveTextContent(`Orders. ${sentence}`);
+    expect(summary()?.textContent).toBe(sentence);
     expect(cells("May 3")).toEqual([
       "24",
       "usual 14.9 to 22.1",
@@ -250,6 +273,55 @@ describe("UsualRangeChart", () => {
     expect(document.querySelector('[data-series="band"]')).toBeNull();
   });
 
+  it("says that the latest day has too few years, where the others have enough", () => {
+    render(
+      chart({
+        data: years(2014, 2024, (year, day) =>
+          day === 10 && year > 2016 && year < 2024 ? null : 1,
+        ),
+      }),
+    );
+    expect(standing()).toHaveTextContent(
+      "Orders. Too few earlier years with a value on May 10: 3, and 5 are needed.",
+    );
+  });
+
+  it("says as in all years where none differs, and never lower than in 0 of 10", () => {
+    render(chart({ data: years(2014, 2024, () => 0) }));
+    expect(cells("May 3").at(-1)).toBe("as in 10 of 10 years");
+  });
+
+  it("compares on the side it is out of, also with a narrow range", () => {
+    // Above the range, though lower than in more years than not.
+    render(
+      chart({
+        data: years(2014, 2024, (year) => (year < 2024 ? year : 2017.5)),
+        band: [0.2, 0.3],
+      }),
+    );
+    expect(standing()).toHaveTextContent("Out of the ordinary since May 1, higher than in 4 of 10");
+    expect(cells("May 3").at(-1)).toBe("higher than in 4 of 10 years");
+  });
+
+  it("names a season after both its years", () => {
+    render(chart({ yearStart: "03-01" }));
+    expect(document.querySelector('[data-slot="chart-legend"]')).toHaveTextContent("2024–2025");
+  });
+
+  it("draws this year's line whole and in front of the others", () => {
+    render(chart());
+    const drawn = [...document.querySelectorAll('[data-slot="usual-range-chart-line"]')];
+    expect(drawn.map((one) => one.getAttribute("data-series"))).toEqual([
+      "min",
+      "max",
+      "middle",
+      "now",
+    ]);
+    expect(drawn.at(-1)).not.toHaveAttribute("stroke-dasharray");
+    // The thin grey lines are grey in the legend as well.
+    expect(drawn.at(0)?.getAttribute("style")).toContain("--muted-foreground");
+  });
+
   it("draws what it is asked for, and breaks the line at gaps", () => {
     const gaps = years(2014, 2024, (year, day) =>
       year === 2024 && day === 5 ? null : year - 2000,
@@ -269,6 +341,8 @@ describe("UsualRangeChart", () => {
   it("names the average, and writes numbers in the reader's digits and words", () => {
     const { rerender } = render(chart({ smooth: 7 }));
     expect(summary()).toHaveTextContent("Orders, 7-day average.");
+    // Whoever sees the chart reads it too: the numbers are not those of the day.
+    expect(standing()).toHaveTextContent("Orders, 7-day average.");
     expect(
       screen.getByRole("columnheader", { name: "Orders (7-day average)" }),
     ).toBeInTheDocument();
