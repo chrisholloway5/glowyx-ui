@@ -1173,13 +1173,8 @@
         "use-item-list": "useItemList | A list or a set in state with add, move, change and remove, each entry with a key that stays."
       },
       "helpers": {
-        "component-variables": "Component variables | Names for the sizes, corners and lines of each component, to change one kind at once.",
-        "layer-tokens": "Layer tokens | One ladder for everything that lies over something else.",
-        "layout-tokens": "Layout tokens | Space, control sizes, radius and lines as variables that a density or theme can move.",
-        "motion-tokens": "Motion tokens | Times, easings and distances that make movement one family, and can calm it.",
         "pattern-tiles": "Pattern Tiles | The seamless tiles that still and moving patterns are drawn with.",
         "shader-parts": "Shader Parts | The noise, colour and dither functions our shaders are put together from.",
-        "theme-file": "Theme file | The form of a theme: what it states, where it lies and what it has to pass.",
         "tile-math": "Tile Math | Turns places into tiles and pixels, and measures distance, bearing and area on the globe.",
         "use-canvas-layer": "useCanvasLayer | A 2D canvas that fills its box: sharp, themed, paused and still when asked.",
         "use-shader-layer": "useShaderLayer | Draws one shader over a CSS still, and leaves the still when it can't.",
