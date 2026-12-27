@@ -1,0 +1,29 @@
+import type { GridColumns } from "./data-grid-columns.js";
+
+/** What the cells of a data grid and its header look like in the same way. */
+
+const rem = (px: number) => `${px / 16}rem`;
+
+/** In px at the usual size of text. */
+export const rowHeights = { sm: 28, md: 36, lg: 44 };
+export const cellHeights = { sm: "h-7 text-xs", md: "h-9 text-sm", lg: "h-11 text-sm" };
+export const cellRoom = { sm: "px-1.5", md: "px-2", lg: "px-3" };
+export const cellLines = {
+  grid: "border-border border-b-(length:--glowyx-line,1px) border-e-(length:--glowyx-line,1px)",
+  rows: "border-border border-b-(length:--glowyx-line,1px)",
+};
+/** The frame of the cell somebody is on: strong while the focus is there, and a thin trace of it after. */
+export const cellFrame =
+  "outline-ring -outline-offset-1 data-active:outline-1 focus:-outline-offset-2 focus:outline-2 forced-colors:outline-[Highlight]";
+/** The numbers of the rows. */
+export const numberCell =
+  "sticky start-0 select-none bg-muted p-0 text-center font-normal text-muted-foreground tabular-nums";
+
+/** Where a column stays that the others scroll under. */
+export function pinOf({ starts, pins }: GridColumns, at: number) {
+  const count = starts.length - 1;
+  if (at < pins.start) return { side: "start", style: { insetInlineStart: rem(starts[at] ?? 0) } };
+  if (at < count - pins.end) return undefined;
+  const after = (starts[count] ?? 0) - (starts[at + 1] ?? 0);
+  return { side: "end", style: { insetInlineEnd: rem(after) } };
+}
