@@ -92,6 +92,7 @@ const GridRow = memo(function GridRow({
           aria-hidden="true"
           data-slot="data-grid-number"
           data-marked={isMarked ? "" : undefined}
+          suppressHydrationWarning
           onClick={(event) => onMark(at, null, event.shiftKey)}
           className={cn(
             numberCell,

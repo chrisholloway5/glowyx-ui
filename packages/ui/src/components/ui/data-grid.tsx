@@ -33,6 +33,7 @@ import {
   useSteadyRows,
 } from "../../hooks/data-grid-rows.js";
 import type { DataTableModel } from "../../hooks/use-data-table.js";
+import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { type CellPosition, type CellRange, useGridCells } from "../../hooks/use-grid-cells.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import type { PartProps } from "../../hooks/use-part.js";
@@ -161,12 +162,13 @@ function DataGridRender<Row>(props: DataGridProps<Row>, ref: ForwardedRef<HTMLEl
     empty,
     noMatches,
     labels,
-    locale,
+    locale: ownLocale,
     children,
     className,
     ...rest
   } = props;
   const words = { ...dataGridLabels, ...labels };
+  const locale = useFormatLocale(ownLocale);
   const id = useId();
   const drawn = useDrawnFeatures(features);
   const { visibleColumns, state, getRowId } = table;
