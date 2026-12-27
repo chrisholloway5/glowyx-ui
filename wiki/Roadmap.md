@@ -506,9 +506,9 @@ In components that are out:
 - [ ] **Checkbox, Radio Group, Switch and Slider:** a plain `<fieldset disabled>` around them doesn't switch them off. Their pages say how to get round it.
 - [ ] **Price, Reactions and Waterfall Chart:** on a page from a server, Safari's engine draws them twice and writes an error into the console. They work afterwards.
 - [ ] **Cookie Consent, Connection Notice, Floating Card, Save Bar, Selection Bar and Question Flow:** in Safari's engine they fade in without the movement they have elsewhere.
-- [ ] **Sidebar:** one that opens under the mouse stays over the page after a dialog that was opened from it has closed.
+- [ ] **Sidebar:** one that opens under the mouse stays over the page after a dialog that was opened from it has closed. It is mended for 0.3.0.
 - [ ] **Chart Zoom:** when names repeat, such as the days of several weeks, the tooltip can land in another week after a zoom.
-- [ ] **Wheel Picker:** it stands still in Chrome while an arrow key is held down.
+- [ ] **Wheel Picker:** it stands still in Chrome while an arrow key is held down. It is mended for 0.3.0.
 - [ ] **Multi Select and Combobox:** with more than 1,000 options, each letter takes a moment. In Multi Select the prop `virtualized` helps.
 - [ ] **Table:** one with a pinned column can be scrolled by a single pixel.
 - [ ] **Date Strip:** a thin line shows at the edge when the chosen day is the first of the next page.
@@ -532,10 +532,8 @@ Reported, and not tried again yet:
 
 In components that come with 0.3.0:
 
-- [ ] **Responsive Popover:** it doesn't open on a phone when its button has a click handler of your own.
 - [ ] **Split Input, Angle Slider, Bundle Picker and Sortable Tree:** on the smallest phones they can be wider than the page.
 - [ ] **Date Text Input:** while its list is open, the keyboard can reach a hidden part.
-- [ ] **Article Parts:** with React 18, a picture that should load first writes a warning into the console.
 - [ ] **Event Calendar and Time Grid:** a title in Arabic can have its last sign on the wrong side, and a description doesn't reach the grid.
 - [ ] **Audio Recorder:** on a narrow screen it stands a little lower than it should.
 
