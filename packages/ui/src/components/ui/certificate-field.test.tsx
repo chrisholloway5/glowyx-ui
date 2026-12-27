@@ -13,6 +13,7 @@ import {
 } from "../../../test/certificates.js";
 import { type CertificateInfo, readCertificate } from "../../lib/certificate-field-read.js";
 import { CertificateField, type CertificateFieldProps } from "./certificate-field.js";
+import { Field as AppField, FieldLabel } from "./field.js";
 
 const now = "2027-03-01T12:00:00Z";
 const server = readCertificate(ecCertificate) as CertificateInfo;
@@ -330,6 +331,16 @@ describe("CertificateField", () => {
     view.rerender(<Field readOnly />);
     expect(box()).toHaveAttribute("readonly");
     expect(screen.queryByRole("button", { name: "Choose a file" })).toBeNull();
+  });
+
+  it("keeps its own names inside a Field", () => {
+    render(
+      <AppField>
+        <FieldLabel>Server</FieldLabel>
+        <Field parts={["certificate", "key"]} />
+      </AppField>,
+    );
+    expect(box().id).not.toBe(box("Private key").id);
   });
 
   it("takes the words of another language", async () => {

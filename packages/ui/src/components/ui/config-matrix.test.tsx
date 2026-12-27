@@ -307,6 +307,17 @@ describe("ConfigMatrix", () => {
     expect(copyName).toHaveBeenCalledTimes(3);
   }, 60_000);
 
+  it("runs the app's own onFocus and onBlur beside its own", () => {
+    const onFocus = vi.fn();
+    const onBlur = vi.fn();
+    render(<Matrix onChange={() => {}} onFocus={onFocus} onBlur={onBlur} aria-label="Ours" />);
+    act(() => copyButton("timeout", "test").focus());
+    act(() => copyButton("timeout", "test").blur());
+    expect(onFocus).toHaveBeenCalledOnce();
+    expect(onBlur).toHaveBeenCalledOnce();
+    expect(root()).toHaveAttribute("aria-label", "Ours");
+  });
+
   it("takes the words of another language", () => {
     render(<Matrix labels={{ missing: "Fehlt" }} />);
     expect(state("banner", "live")).toBe("Fehlt");

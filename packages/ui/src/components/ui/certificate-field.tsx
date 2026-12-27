@@ -1,5 +1,6 @@
 "use client";
 
+import { Field as BaseField } from "@base-ui/react/field";
 import { cn } from "cn";
 import { CircleAlertIcon, CircleCheckIcon, CircleHelpIcon, UploadIcon } from "lucide-react";
 import {
@@ -329,25 +330,28 @@ function Entry({
       <label data-slot="certificate-field-label" htmlFor={id} className="font-medium">
         {label}
       </label>
-      <Textarea
-        ref={field}
-        id={id}
-        value={text}
-        onChange={(event) => onText(event.target.value)}
-        onBlur={onLeave}
-        required={required}
-        disabled={disabled}
-        readOnly={readOnly}
-        aria-invalid={problem ? true : undefined}
-        aria-describedby={problem ? `${id}-problem` : undefined}
-        autoComplete="off"
-        autoCapitalize="none"
-        autoCorrect="off"
-        spellCheck={false}
-        dir="ltr"
-        rows={size === "sm" ? 3 : 5}
-        className="break-all font-mono text-xs"
-      />
+      {/* In a Field, Base UI would give both texts the Field's one label and id. */}
+      <BaseField.Root data-slot="certificate-field-box" className="grid">
+        <Textarea
+          ref={field}
+          id={id}
+          value={text}
+          onChange={(event) => onText(event.target.value)}
+          onBlur={onLeave}
+          required={required}
+          disabled={disabled}
+          readOnly={readOnly}
+          aria-invalid={problem ? true : undefined}
+          aria-describedby={problem ? `${id}-problem` : undefined}
+          autoComplete="off"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          dir="ltr"
+          rows={size === "sm" ? 3 : 5}
+          className="break-all font-mono text-xs"
+        />
+      </BaseField.Root>
       {!readOnly && (
         <Button
           variant="outline"

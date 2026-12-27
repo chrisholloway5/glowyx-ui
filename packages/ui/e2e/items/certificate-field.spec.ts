@@ -1,6 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { rsaCertificate, rsaKey } from "../../test/certificates.js";
 import { openPiece } from "../pieces/page.js";
+import { fixture } from "../support.js";
+
+const inForm = fixture("../items/certificate-field.fixture");
 
 const show = { id: "certificate-field", show: "certificate-field-pair" };
 const file = (name: string, text: string) => ({
@@ -38,4 +41,11 @@ test("the focus is in the field after Replace, by keyboard", async ({ page }) =>
   await page.getByRole("button", { name: "Replace certificate" }).press("Enter");
   await expect(box).toBeFocused();
   await expect(box).toHaveValue("");
+});
+
+test("stays usable inside a Form and a Field", { tag: "@engines" }, async ({ page }) => {
+  await inForm(page);
+  await page.getByRole("textbox", { name: "Private key" }).fill("half a key");
+  await page.getByRole("textbox", { name: "Certificate" }).fill(rsaCertificate);
+  await expect(page.getByRole("button", { name: "Replace certificate" })).toBeVisible();
 });

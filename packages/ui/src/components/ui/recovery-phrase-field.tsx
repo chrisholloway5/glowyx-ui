@@ -1,5 +1,6 @@
 "use client";
 
+import { Field as BaseField } from "@base-ui/react/field";
 import { cn } from "cn";
 import { CircleAlertIcon, CircleCheckIcon, LoaderCircleIcon } from "lucide-react";
 import {
@@ -365,38 +366,41 @@ export const RecoveryPhraseField = forwardRef<HTMLDivElement, RecoveryPhraseFiel
                 >
                   {at + 1}
                 </span>
-                <Input
-                  size={size}
-                  className="min-w-0 flex-1 font-mono"
-                  dir="ltr"
-                  type={covered && !here ? "password" : "text"}
-                  role={here && list ? "combobox" : undefined}
-                  aria-expanded={here && list ? open : undefined}
-                  aria-autocomplete={here && list ? "list" : undefined}
-                  aria-controls={open ? listId : undefined}
-                  aria-activedescendant={open ? `${listId}-${current}` : undefined}
-                  aria-label={words.word(at + 1, length)}
-                  aria-invalid={wrong || state === "wrong" ? true : undefined}
-                  name={name}
-                  value={word}
-                  disabled={disabled}
-                  readOnly={readOnly}
-                  autoComplete="off"
-                  autoCapitalize="none"
-                  autoCorrect="off"
-                  spellCheck={false}
-                  data-1p-ignore=""
-                  data-lpignore="true"
-                  onFocus={() => {
-                    setFocus(at);
-                    setActive(-1);
-                    setClosed(false);
-                  }}
-                  onBlur={() => leave(at)}
-                  onChange={(event) => onChange(at, event.target.value)}
-                  onPaste={onPaste(at)}
-                  onKeyDown={onKeyDown(at)}
-                />
+                {/* In a Field, Base UI would give every input the Field's one label and id. */}
+                <BaseField.Root data-slot="recovery-phrase-field-box" className="min-w-0 flex-1">
+                  <Input
+                    size={size}
+                    className="font-mono"
+                    dir="ltr"
+                    type={covered && !here ? "password" : "text"}
+                    role={here && list ? "combobox" : undefined}
+                    aria-expanded={here && list ? open : undefined}
+                    aria-autocomplete={here && list ? "list" : undefined}
+                    aria-controls={open ? listId : undefined}
+                    aria-activedescendant={open ? `${listId}-${current}` : undefined}
+                    aria-label={words.word(at + 1, length)}
+                    aria-invalid={wrong || state === "wrong" ? true : undefined}
+                    name={name}
+                    value={word}
+                    disabled={disabled}
+                    readOnly={readOnly}
+                    autoComplete="off"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
+                    data-1p-ignore=""
+                    data-lpignore="true"
+                    onFocus={() => {
+                      setFocus(at);
+                      setActive(-1);
+                      setClosed(false);
+                    }}
+                    onBlur={() => leave(at)}
+                    onChange={(event) => onChange(at, event.target.value)}
+                    onPaste={onPaste(at)}
+                    onKeyDown={onKeyDown(at)}
+                  />
+                </BaseField.Root>
                 {wrong && (
                   <CircleAlertIcon
                     aria-hidden="true"

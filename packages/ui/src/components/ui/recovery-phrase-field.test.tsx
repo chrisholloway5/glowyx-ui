@@ -4,6 +4,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { Field, FieldLabel } from "./field.js";
 import { RecoveryPhraseField, type RecoveryPhraseFieldProps } from "./recovery-phrase-field.js";
 
 const list = [
@@ -350,6 +351,18 @@ describe("RecoveryPhraseField", () => {
     expect(new FormData(form).getAll("phrase")).toEqual(twelve);
     act(() => form.reset());
     expect(values().join("")).toBe("");
+  });
+
+  it("keeps its own names inside a Field", () => {
+    render(
+      <Field>
+        <FieldLabel>Backup</FieldLabel>
+        <Phrase />
+      </Field>,
+    );
+    const ids = Array.from(document.querySelectorAll("input"), (input) => input.id);
+    expect(new Set(ids).size).toBe(12);
+    expect(field(2)).not.toHaveAttribute("aria-labelledby");
   });
 
   it("takes the words of another language", () => {
