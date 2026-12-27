@@ -121,6 +121,8 @@ async function toTheEnd(page: Page, { pay = "Card" }: { pay?: string } = {}) {
   await page.getByRole("radio", { name: new RegExp(`^${pay}\\b`) }).check();
 }
 const placeOrder = (page: Page) => button(page, /^Place order/);
+/** The button takes no press in the half second after its sum has changed: that was meant for the old one. */
+const lookAtSum = (page: Page) => page.clock.runFor(500);
 /** Presses it once it lies still: a step slides open, and a mouse let go beside a button has pressed nothing. */
 const pressOrder = async (page: Page) => {
   let before: number | undefined;
@@ -131,6 +133,7 @@ const pressOrder = async (page: Page) => {
       return before !== undefined && before === last;
     })
     .toBe(true);
+  await lookAtSum(page);
   await placeOrder(page).click();
 };
 const bankSays = async (page: Page, says: keyof typeof pretendWords.card.answers) => {
@@ -624,7 +627,8 @@ test.describe("the till", () => {
     const [order, ...more] = await ordersOf(page);
     expect(more).toEqual([]);
     await expect(page.locator("main")).toContainText(order?.number ?? "none");
-    expect(await linesOf(page)).toEqual([]);
+    // The basket is written a moment after it is shown.
+    await expect.poll(() => linesOf(page)).toEqual([]);
     expect(await read(page, "shop-sent")).toBeNull();
 
     // It stands there from now on, also after a reload.
@@ -682,6 +686,7 @@ test.describe("the till", () => {
       await toTheEnd(page);
       await goOn(page);
       await expect(placeOrder(page)).toBeVisible();
+      await lookAtSum(page);
     }
     const press = (page: Page) => placeOrder(page).evaluate((it: HTMLElement) => it.click());
     await press(one);
@@ -704,6 +709,7 @@ test.describe("the till", () => {
       await toTheEnd(page);
       await goOn(page);
       await expect(placeOrder(page)).toBeVisible();
+      await lookAtSum(page);
     }
     await placeOrder(one).evaluate((it: HTMLElement) => it.click());
     // What one window stores takes a moment until the other sees it. This one has seen nothing yet.
@@ -782,7 +788,6 @@ test.describe("the till", () => {
     ).toBeVisible();
     // Three at 28.00, and the parcel is free.
     await expect(placeOrder(page)).toContainText("£84.00");
-    await page.clock.runFor(1000);
     await pressOrder(page);
     await expect(page).toHaveURL(/\/orders\/thanks/);
     const [order] = await ordersOf(page);
@@ -834,6 +839,8 @@ test.describe("the till", () => {
     await tabTo(button(page, "Continue"));
     await keyboard.press("Enter");
     await tabTo(placeOrder(page));
+    // Choosing the parcel has changed the sum, and the keys here are quicker than any hand.
+    await lookAtSum(page);
     await keyboard.press("Enter");
     await expect(page).toHaveURL(/\/orders\/thanks/);
     expect(await ordersOf(page)).toHaveLength(1);
@@ -903,7 +910,8 @@ test.describe("the till", () => {
     await button(page, "See whether it is placed").first().click();
     await expect(page).toHaveURL(/\/orders\/thanks/);
     expect(await ordersOf(page)).toHaveLength(1);
-    expect(await linesOf(page)).toEqual([]);
+    // The basket is written a moment after it is shown.
+    await expect.poll(() => linesOf(page)).toEqual([]);
   });
 
   test("tells on another page that an order has arrived after all", async ({ page }) => {
@@ -1025,8 +1033,6 @@ test.describe("the till", () => {
     expect(await ordersOf(page)).toEqual([]);
     // 24.50 and a tenth more, and the parcel.
     await expect(placeOrder(page)).toContainText("£31.45");
-    // The button takes no press in the half second after its sum has changed: that was meant for the old one.
-    await page.clock.runFor(1000);
     await pressOrder(page);
     await expect(page).toHaveURL(/\/orders\/thanks/);
     expect(await ordersOf(page)).toHaveLength(1);
