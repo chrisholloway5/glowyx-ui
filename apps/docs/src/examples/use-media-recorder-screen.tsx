@@ -9,30 +9,29 @@ const messages = {
   failed: "The recording broke off.",
 };
 
+function endSharing(stream: MediaStream | null) {
+  for (const track of stream?.getTracks() ?? []) track.stop();
+}
+
 export default function UseMediaRecorderScreen() {
   const [message, setMessage] = useState("");
   const screen = useRef<MediaStream | null>(null);
-  const endSharing = () => {
-    for (const track of screen.current?.getTracks() ?? []) track.stop();
-  };
-  const { state, error, startedAt, pausedAt, start, pause, resume, stop } = useMediaRecorder({
-    type: "video/mp4",
-    onComplete: (film, { duration, type }) => {
-      endSharing();
-      const seconds = Math.round(duration / 1000);
-      const kind = type.startsWith("video/mp4") ? "MP4" : "WebM";
-      setMessage(`${kind}, ${seconds} s, ${formatBytes(film.size, { locale: "en" })}.`);
-    },
-  });
+  const { state, error, stream, startedAt, pausedAt, start, pause, resume, stop } =
+    useMediaRecorder({
+      type: "video/mp4",
+      onComplete: (film, { duration, type }) => {
+        const seconds = Math.round(duration / 1000);
+        const kind = type.startsWith("video/mp4") ? "MP4" : "WebM";
+        setMessage(`${kind}, ${seconds} s, ${formatBytes(film.size, { locale: "en" })}.`);
+      },
+    });
   const isOn = state === "recording" || state === "paused";
   const elapsed = useElapsed(startedAt, { endedAt: pausedAt });
 
+  // However the recording ends: also with an error, or without a single picture.
+  useEffect(() => () => endSharing(stream), [stream]);
   // The sharing would go on after the page has moved on.
-  useEffect(() => {
-    return () => {
-      for (const track of screen.current?.getTracks() ?? []) track.stop();
-    };
-  }, []);
+  useEffect(() => () => endSharing(screen.current), []);
 
   const share = async () => {
     setMessage("");
@@ -42,7 +41,7 @@ export default function UseMediaRecorderScreen() {
       setMessage("Nothing was shared, so nothing is recorded.");
       return;
     }
-    if (!start(screen.current)) endSharing();
+    if (!start(screen.current)) endSharing(screen.current);
   };
 
   return (

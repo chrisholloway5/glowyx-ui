@@ -22,7 +22,10 @@ export default function UseVideoStillsBasic() {
   const [film, setFilm] = useState<Blob>();
   const [cover, setCover] = useState<number>();
   const { stills, status } = useVideoStills(film, { count: 6, width: 192 });
-  const { state, error, start } = useMediaRecorder({ maxDuration: 3000, onComplete: setFilm });
+  const { state, error, stream, start } = useMediaRecorder({
+    maxDuration: 3000,
+    onComplete: setFilm,
+  });
 
   useEffect(() => {
     const element = canvas.current;
@@ -36,6 +39,13 @@ export default function UseVideoStillsBasic() {
     draw(began);
     return () => cancelAnimationFrame(frame);
   }, [state]);
+
+  // Without an end the canvas would go on being filmed.
+  useEffect(() => {
+    return () => {
+      for (const track of stream?.getTracks() ?? []) track.stop();
+    };
+  }, [stream]);
 
   const record = () => {
     if (!canvas.current) return;

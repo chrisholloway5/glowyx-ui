@@ -23,7 +23,7 @@ class FakeTrack extends EventTarget {
 
 class FakeStream {
   constructor(readonly tracks: FakeTrack[]) {}
-  getTracks = () => this.tracks;
+  getTracks = () => [...this.tracks];
 }
 
 const stream = (...kinds: ("video" | "audio")[]) =>
@@ -159,6 +159,33 @@ describe("useMediaRecorder", () => {
     await run("cancel");
     begin(stream("video", "audio"));
     expect(recorders[1]?.mimeType).toBe("video/webm;codecs=vp8,opus");
+  });
+
+  it("counts no track that has ended when it picks the type", async () => {
+    const { begin, run } = setup();
+    supported = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp9", "audio/webm;codecs=opus"];
+    // The microphone was pulled out of a shared screen, and the camera switched off in a call.
+    const screen = stream("video", "audio");
+    screen.tracks[1]?.stop();
+    begin(screen);
+    expect(recorders[0]?.mimeType).toBe("video/webm;codecs=vp9");
+    await run("cancel");
+    const call = stream("video", "audio");
+    call.tracks[0]?.stop();
+    begin(call);
+    expect(recorders[1]?.mimeType).toBe("audio/webm;codecs=opus");
+  });
+
+  it("lets go of a track too that was taken out of the stream meanwhile", async () => {
+    const { begin, run } = setup();
+    const source = stream("video", "audio");
+    const [, sound] = source.tracks;
+    const remove = vi.spyOn(sound as FakeTrack, "removeEventListener");
+    begin(source);
+    await settle();
+    source.tracks.pop();
+    await run("stop");
+    expect(remove).toHaveBeenCalledWith("ended", expect.any(Function));
   });
 
   it("records the type you want when the browser can", async () => {

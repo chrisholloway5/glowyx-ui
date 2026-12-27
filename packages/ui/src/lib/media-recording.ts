@@ -132,7 +132,9 @@ export function createRecording<Reason extends string>(
 
   const record = (own: Session, stream: MediaStream, isOurs: boolean) => {
     const { live, timeslice, videoBitsPerSecond, audioBitsPerSecond } = options;
-    const has = (kind: string) => stream.getTracks().some((track) => track.kind === kind);
+    const tracks = stream.getTracks();
+    const has = (kind: string) =>
+      tracks.some((track) => track.kind === kind && track.readyState !== "ended");
     // Firefox waits for ever for the sound that a type names and the stream hasn't.
     const isMute = !has("audio");
     const type = [options.type, ...(has("video") ? videoTypes : audioTypes)].find(
@@ -158,7 +160,7 @@ export function createRecording<Reason extends string>(
       duration = halt();
       if (recorder.state !== "inactive") recorder.stop();
       // Or a stream that goes on would keep every recording ever made of it.
-      for (const track of stream.getTracks()) track.removeEventListener("ended", onEnded);
+      for (const track of tracks) track.removeEventListener("ended", onEnded);
       if (isOurs) turnOff(stream);
     };
     recorder.onstart = () => {
@@ -192,7 +194,7 @@ export function createRecording<Reason extends string>(
       const made = recorder.mimeType || type || chunks[0]?.type || "";
       options.onComplete(new Blob(chunks, { type: made }), { duration, type: made });
     };
-    for (const track of stream.getTracks()) track.addEventListener("ended", onEnded);
+    for (const track of tracks) track.addEventListener("ended", onEnded);
     recorder.start(live ? timeslice : undefined);
   };
 

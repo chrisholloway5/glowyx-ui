@@ -8,7 +8,7 @@ export default function UseMediaRecorderBasic() {
   const [film, setFilm] = useState<Blob>();
   const [length, setLength] = useState(0);
   const url = useObjectUrl(film);
-  const { state, error, start, stop } = useMediaRecorder({
+  const { state, error, stream, start, stop } = useMediaRecorder({
     maxDuration: 10_000,
     onComplete: (recording, { duration }) => {
       setFilm(recording);
@@ -37,6 +37,13 @@ export default function UseMediaRecorderBasic() {
     draw(began);
     return () => cancelAnimationFrame(frame);
   }, [isRecording]);
+
+  // The stream is this page's own: without an end the canvas would go on being filmed.
+  useEffect(() => {
+    return () => {
+      for (const track of stream?.getTracks() ?? []) track.stop();
+    };
+  }, [stream]);
 
   const press = () => {
     if (isRecording) stop();
