@@ -1462,7 +1462,8 @@ export const SampleGood = forwardRef<SVGSVGElement, SampleGoodProps>(function Sa
             {linesOf(says).map((text, i, lines) => (
               // biome-ignore lint/suspicious/noArrayIndexKey: two lines can be the same, and none has a state
               <tspan key={i} x="50%" dy={i ? "1.4em" : `${0.35 - (lines.length - 1) * 0.7}em`}>
-                {text}
+                {/* The space keeps the words of two lines apart where they are read as text. */}
+                {i < lines.length - 1 ? `${text} ` : text}
               </tspan>
             ))}
           </text>
