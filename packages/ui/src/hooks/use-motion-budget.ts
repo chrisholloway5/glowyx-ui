@@ -33,7 +33,7 @@ interface Battery extends EventTarget {
 }
 
 interface Connection extends EventTarget {
-  saveData?: boolean;
+  saveData?: boolean | undefined;
 }
 
 /** One answer for the whole page. It is looked for while somebody listens, and forgotten after that. */
@@ -63,8 +63,8 @@ function share(look: (set: (answer: boolean) => void) => () => void) {
 
 const saving = share((set) => {
   const { connection, getBattery } = navigator as Navigator & {
-    connection?: Connection;
-    getBattery?: () => Promise<Battery>;
+    connection?: Connection | undefined;
+    getBattery?: (() => Promise<Battery>) | undefined;
   };
   let battery: Battery | undefined;
   let isOver = false;

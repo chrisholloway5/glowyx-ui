@@ -19,7 +19,7 @@ export default function UseDeviceTiltShake() {
           .map((name) => (
             <li
               key={name}
-              className="flex items-center justify-between rounded-lg border border-border bg-card py-1 pr-1 pl-3 text-sm"
+              className="flex items-center justify-between rounded-lg border border-border bg-card py-1 ps-3 pe-1 text-sm"
             >
               {name}
               <Button
