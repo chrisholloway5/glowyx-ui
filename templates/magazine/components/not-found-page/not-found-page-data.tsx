@@ -67,7 +67,7 @@ export interface SearchAction {
   name: string;
 }
 
-export const search: SearchAction = { action: addressOf("/archive"), name: "q" };
+export const search: SearchAction = { action: addressOf("/archive"), name: "find" };
 
 export interface Action {
   label: string;
