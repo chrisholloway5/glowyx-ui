@@ -596,7 +596,8 @@ export const QuantityStepper = forwardRef<HTMLDivElement, QuantityStepperProps>(
                   <span
                     data-slot="quantity-stepper-rest"
                     className={cn(
-                      vertical ? "contents" : "grid h-full grid-cols-[1fr]",
+                      // In a narrow box it would shrink below its number, which then lies over the plus.
+                      vertical ? "contents" : "grid h-full shrink-0 grid-cols-[1fr]",
                       !vertical &&
                         opens &&
                         "starting:grid-cols-[0fr] transition-[grid-template-columns] duration-150 ease-out motion-reduce:transition-none",

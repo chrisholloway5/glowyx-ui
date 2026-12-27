@@ -67,3 +67,16 @@ test("Add opens beside itself and keeps the focus, and the bin gives it back", a
   await page.keyboard.press("Enter");
   await expect(add).toBeFocused();
 });
+
+test("in a narrow box its number never lies over the plus", async ({ page }) => {
+  await openPage(page);
+  await control(page, "Cup").evaluate((group) => {
+    const narrow = document.createElement("div");
+    narrow.style.cssText = "width:80px";
+    group.replaceWith(narrow);
+    narrow.append(group);
+  });
+  const number = await boxOf(field(page, "Cup"));
+  const plus = await boxOf(button(page, "Increase quantity of Cup"));
+  expect(number.x + number.width).toBeLessThanOrEqual(plus.x + 0.5);
+});
