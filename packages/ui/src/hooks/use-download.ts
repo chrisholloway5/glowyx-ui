@@ -94,7 +94,11 @@ function createDownload(setState: (state: DownloadState) => void) {
     signal.throwIfAborted();
     const response =
       typeof request === "function" ? await request() : await fetch(request, { signal });
-    signal.throwIfAborted();
+    if (signal.aborted) {
+      // A function of the app has no signal: what it brings is let go.
+      void response.body?.cancel().catch(() => {});
+      signal.throwIfAborted();
+    }
     if (!response.ok) throw await refused(response);
 
     const length = Number(response.headers.get("content-length") ?? "");

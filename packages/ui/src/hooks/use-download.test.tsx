@@ -170,7 +170,9 @@ describe("useDownload", () => {
     act(() => void hook.result.current.download(slow));
     act(() => hook.result.current.stop());
     act(() => void hook.result.current.download(slow));
-    await act(async () => gives[0]?.(new Response("old", { status: 500 })));
+    const old = answer({}, 500);
+    await act(async () => gives[0]?.(old.response));
+    expect(old.cancel).toHaveBeenCalled();
     expect(hook.result.current.status).toBe("loading");
     await act(async () => gives[1]?.(new Response("new")));
     await waitFor(() => expect(hook.result.current.status).toBe("success"));
