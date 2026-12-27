@@ -177,7 +177,8 @@ async function linkOf(
     return { kind, account: errand.email, devices };
   }
   if (errand.kind === "confirm") {
-    return { kind: "confirm", of: "address", address: errand.email, asksPassword: false };
+    const by = personIn(data, errand.person)?.profile.name;
+    return { kind: "confirm", of: "address", address: errand.email, by, asksPassword: false };
   }
   const isHere = (await idIn(caller, "sign-up")) === errand.id;
   return { kind: "confirm", of: "account", address: errand.email, asksPassword: !isHere };

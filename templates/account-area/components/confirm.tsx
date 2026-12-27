@@ -60,7 +60,7 @@ export function Confirm() {
   return <Ready key={link.address} link={link} />;
 }
 
-function Ready({ link: { of, address, asksPassword } }: { link: ConfirmLink }) {
+function Ready({ link: { of, address, by, asksPassword } }: { link: ConfirmLink }) {
   const [problem, setProblem] = useState<string>();
   const [isBusy, setIsBusy] = useState(false);
   const confirm = async (password: string | null) => {
@@ -78,7 +78,7 @@ function Ready({ link: { of, address, asksPassword } }: { link: ConfirmLink }) {
   const words = (
     <>
       <strong className="wrap-anywhere font-semibold text-foreground">{address}</strong>{" "}
-      {isNew ? "gets an account with it." : "is added to your account with it."}
+      {isNew ? "gets an account with it." : `is added to the account of ${by} with it.`}
     </>
   );
   const label = isNew ? "Yes, open my account" : "Yes, it is mine";

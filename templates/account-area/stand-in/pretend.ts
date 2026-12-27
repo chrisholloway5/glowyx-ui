@@ -4,7 +4,7 @@ import { begin, giveId, numberFor, personIn } from "./common";
 import type { Database, Errand, Person, Place, Visit } from "./database";
 import { newPlace } from "./places";
 import { dayOf, periodAfter } from "./plan-sum";
-import { DAY, HOUR, MINUTE } from "./sample";
+import { DAY, HOUR, MINUTE, sampleDatabase } from "./sample";
 import { markOf } from "./secrets";
 import { newPerson } from "./sign-in";
 import { samplePassword } from "./words";
@@ -67,10 +67,10 @@ const newcomer = async (data: Database) => ({
 });
 
 const settings: Record<string, Setting> = {
-  /** Everything as it was at first, but for whoever is signed in. */
-  normal: (data) => {
-    data.pretending = {};
-    data.tries = {};
+  /** Everything as it was at first. The numbers go on, so that an old one never names something new. */
+  normal: async (data) => {
+    const { count } = data;
+    Object.assign(data, await sampleDatabase(), { count });
   },
 
   owner: as("odile"),
@@ -194,11 +194,7 @@ const settings: Record<string, Setting> = {
     await giveId(caller, "link-invite", state === "unknown" ? "none" : invited.id, 1);
   },
 
-  /** What the yard has: a trial, a plan that ends, nothing to pay, a payment that is missing. */
-  active: (data) => {
-    const { plan } = yardOf(data);
-    Object.assign(plan, { plan: "terrace", seats: 10, status: "active", missing: null });
-  },
+  /** What the yard has: a trial, a payment that is missing, a plan that ends, nothing to pay. */
   trial: (data) => {
     const yard = yardOf(data);
     const today = Date.now();

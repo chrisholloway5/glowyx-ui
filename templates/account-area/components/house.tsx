@@ -84,16 +84,19 @@ const Steps = () => (
 interface DoorwayProps {
   /** What hangs or stands beside the door: one thing of things.tsx. */
   beside?: ReactNode;
+  /** What hangs on the wall above it. */
+  above?: ReactNode;
   /** For what needs more room than a form. */
   isWide?: boolean;
   children: ReactNode;
 }
 
 /** An open door, with what somebody has to do in it. The section inside loses its own card: the door is one. */
-export function Doorway({ beside, isWide, children }: DoorwayProps) {
+export function Doorway({ beside, above, isWide, children }: DoorwayProps) {
   return (
     <div className="relative isolate flex flex-1 flex-col justify-end pt-6 sm:pt-10">
       <Bricks />
+      {above}
       <div
         className={cn(
           "relative mx-auto flex w-full min-w-0 flex-col",

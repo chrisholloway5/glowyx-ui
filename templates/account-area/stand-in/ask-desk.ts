@@ -41,12 +41,17 @@ export function onAsked(listener: () => void) {
 }
 
 /** Sets the stage that `?pretend=` in the address names, before the page asks for anything. */
-export async function onStage<Answer>(run: () => Promise<Answer>): Promise<Answer> {
+export function staged(): Promise<void> {
   if (!stage) {
     const words = new URLSearchParams(window.location.search).get(WORDS);
     stage = words ? set(words) : Promise.resolve();
   }
-  await stage;
+  return stage;
+}
+
+/** Runs what asks the server, and tells the strip on top of the page that something may have come of it. */
+export async function onStage<Answer>(run: () => Promise<Answer>): Promise<Answer> {
+  await staged();
   try {
     return await run();
   } finally {

@@ -193,7 +193,3 @@ export function keep(data: Database): void {
     // It then lasts until the page is loaded anew.
   }
 }
-
-export async function startAnew(): Promise<void> {
-  keep(await sampleDatabase());
-}

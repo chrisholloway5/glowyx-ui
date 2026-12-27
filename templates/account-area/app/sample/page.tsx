@@ -30,7 +30,7 @@ export default function SamplePage() {
           <ul>
             {people.map(([name, word, text]) => (
               <li key={word}>
-                <a rel="external" href={`${pages.keys.href}?pretend=${word}`}>
+                <a rel="external" href={`${pages.keys.href}?pretend=normal+${word}`}>
                   {name}
                 </a>{" "}
                 {text}.

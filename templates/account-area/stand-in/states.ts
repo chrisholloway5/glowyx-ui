@@ -7,7 +7,7 @@ export interface State {
 }
 
 const to = ({ href }: { href: string }, words: string, hash = "") =>
-  `${href}?pretend=${words}${hash}`;
+  `${href}?pretend=normal+${words}${hash}`;
 
 /** Every page with each of its states. The words are those of pretend.ts. */
 export const states: readonly { title: string; states: readonly State[] }[] = [
@@ -82,17 +82,17 @@ export const states: readonly { title: string; states: readonly State[] }[] = [
   {
     title: inside.keys.title,
     states: [
-      { label: "For an owner", href: to(inside.keys, "normal+owner") },
+      { label: "For an owner", href: to(inside.keys, "owner") },
       { label: "For a guest, who sees their own", href: to(inside.keys, "guest") },
       { label: "In a new place, which has none", href: to(inside.keys, "new") },
       { label: "The server doesn’t answer", href: to(inside.keys, "owner+broken:keys") },
-      { label: "The session ends in a moment", href: to(inside.keys, "short") },
+      { label: "The session ends in a moment", href: to(inside.keys, "owner+short") },
     ],
   },
   {
     title: inside.profile.title,
     states: [
-      { label: "As it is", href: to(inside.profile, "normal+owner") },
+      { label: "As it is", href: to(inside.profile, "owner") },
       {
         label: "Another address isn’t confirmed yet",
         href: to(inside.profile, "owner+address", "#email"),
@@ -105,7 +105,7 @@ export const states: readonly { title: string; states: readonly State[] }[] = [
   {
     title: inside.security.title,
     states: [
-      { label: "With an odd sign-in", href: to(inside.security, "normal+owner") },
+      { label: "With an odd sign-in", href: to(inside.security, "owner") },
       { label: "Without a second step", href: to(inside.security, "holder") },
       { label: "Set one up", href: to(inside.secondStepSetup, "holder") },
       { label: "New recovery codes", href: to(inside.recoveryCodes, "owner") },
@@ -114,7 +114,7 @@ export const states: readonly { title: string; states: readonly State[] }[] = [
   {
     title: inside.members.title,
     states: [
-      { label: "For an owner", href: to(inside.members, "normal+owner") },
+      { label: "For an owner", href: to(inside.members, "owner") },
       { label: "For an admin", href: to(inside.members, "admin") },
       { label: "For somebody who can’t change it", href: to(inside.members, "holder") },
       { label: "Alone in a new place", href: to(inside.members, "new") },
@@ -124,7 +124,7 @@ export const states: readonly { title: string; states: readonly State[] }[] = [
   {
     title: inside.billing.title,
     states: [
-      { label: "All is paid", href: to(inside.billing, "normal+owner+active") },
+      { label: "All is paid", href: to(inside.billing, "owner") },
       { label: "A trial", href: to(inside.billing, "owner+trial") },
       { label: "A payment was refused", href: to(inside.billing, "owner+failed", "#card") },
       { label: "The plan ends", href: to(inside.billing, "owner+ending") },
@@ -139,13 +139,13 @@ export const states: readonly { title: string; states: readonly State[] }[] = [
   {
     title: inside.plan.title,
     states: [
-      { label: "As it is", href: to(inside.plan, "normal+owner+active") },
+      { label: "As it is", href: to(inside.plan, "owner") },
       { label: "The bank refuses", href: to(inside.plan, "owner+card-refused") },
       { label: "The bank answers late", href: to(inside.plan, "owner+card-late") },
       { label: "The answer gets lost, and it is paid", href: to(inside.plan, "owner+card-lost") },
       { label: "The sum can’t be worked out", href: to(inside.plan, "owner+broken:quotePlan") },
       { label: "For somebody who may not change it", href: to(inside.plan, "bookkeeping") },
-      { label: "End the plan", href: to(inside.endPlan, "owner+active") },
+      { label: "End the plan", href: to(inside.endPlan, "owner") },
     ],
   },
 ];

@@ -5,7 +5,7 @@ import { MailIcon } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { front } from "@/content/site";
-import { askDesk, onAsked } from "./ask-desk";
+import { askDesk, onAsked, staged } from "./ask-desk";
 
 const PostBox = dynamic(() => import("./post-box").then((all) => all.PostBox));
 
@@ -21,6 +21,7 @@ export function SampleStrip() {
   const newest = useRef<string>(undefined);
 
   const look = useStableCallback(async () => {
+    await staged();
     const { mails } = await askDesk("look", null);
     const [first] = mails;
     if (newest.current !== undefined && first && first.id !== newest.current) {
@@ -48,7 +49,7 @@ export function SampleStrip() {
       className="flex flex-wrap items-center gap-x-4 gap-y-1 bg-ink px-4 py-1 text-paper text-sm print:hidden"
     >
       <p className="me-auto min-w-0 py-1">
-        A sample: nobody here is real.{" "}
+        A sample<span className="max-sm:sr-only">: nobody here is real</span>.{" "}
         <a
           href={front.sample.href}
           className="font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-paper focus-visible:outline-offset-2"

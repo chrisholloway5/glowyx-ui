@@ -113,6 +113,8 @@ export interface ConfirmLink {
   /** A new account, or one more address of an old one. */
   of: "account" | "address";
   address: string;
+  /** Of one more address: whose account it is. */
+  by?: string;
   /** Whoever signed up did it in another browser, so the password they chose is asked for. */
   asksPassword: boolean;
 }
