@@ -59,7 +59,7 @@ const rows1: PropDocs<EscalationPolicyLabels> = {
   now: { type: "string", default: "Now", description: "On the running step." },
   next: { type: "(text) => string", default: "Next in 6 min", description: "Until the next step." },
   repeats: {
-    type: "(text) => string",
+    type: "(times, text) => string",
     default: "Then again from the start, up to 3 times",
     description: "Under the list.",
   },

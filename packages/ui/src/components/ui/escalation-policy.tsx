@@ -67,7 +67,7 @@ export interface EscalationPolicyLabels {
   /** Default "Next in 6 min". */
   next: (text: string) => string;
   /** Default "Then again from the start, up to 3 times". */
-  repeats: (text: string) => string;
+  repeats: (times: number, text: string) => string;
   /** Default "Ben answered". */
   answered: (name: string) => string;
   /** Default "Edit step 2". */
@@ -145,7 +145,10 @@ const defaults: EscalationPolicyLabels = {
   fault: (fault) => faults[fault],
   now: "Now",
   next: (text) => `Next in ${text} min`,
-  repeats: (text) => `Then again from the start, up to ${text} times`,
+  repeats: (times, text) =>
+    times === 1
+      ? "Then once more from the start"
+      : `Then again from the start, up to ${text} times`,
   answered: (name) => `${name} answered`,
   edit: (number) => `Edit step ${number}`,
   done: "Done",
@@ -454,7 +457,7 @@ export const EscalationPolicy = forwardRef<HTMLElement, EscalationPolicyProps>(
             </ol>
             {repeat > 0 && (
               <p data-slot="escalation-policy-repeat" className="m-0" suppressHydrationWarning>
-                {say.repeats(count.format(repeat))}
+                {say.repeats(repeat, count.format(repeat))}
               </p>
             )}
             {edits && (
