@@ -163,6 +163,21 @@ describe("Meter", () => {
     );
   });
 
+  it("hands on no value and no band, and the noValueLabel as the text, when there is none", () => {
+    let reading: [string, number | null, MeasureBand | null] | undefined;
+    render(
+      <Meter value={null} noValueLabel="Not measured" locale="en-US" aria-label="Storage">
+        <MeterValue>
+          {(text, value, band) => {
+            reading = [text, value, band];
+            return text;
+          }}
+        </MeterValue>
+      </Meter>,
+    );
+    expect(reading).toEqual(["Not measured", null, null]);
+  });
+
   it("asks for a name in its types", () => {
     render(<Meter value={3} aria-label="Named" />);
     // @ts-expect-error: a meter with neither a label nor a name
