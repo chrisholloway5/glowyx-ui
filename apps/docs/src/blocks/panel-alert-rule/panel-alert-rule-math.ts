@@ -99,13 +99,11 @@ export function wouldRing(points: readonly FigurePoint[], rule: RingRule): Ring[
     if (value === null) continue;
     miss(known ?? sorted[0]?.at ?? at, at);
     known = at;
-    if (since === null) {
-      if (breaks(value)) since = at;
-    } else if (isRinging ? rests(value) : !breaks(value)) {
-      end(at);
-      // What has not rung yet ends on the limit; the next breach begins anew.
-    }
+    // The last value has held until now, so it may have begun to ring between the two points.
     if (since !== null && at - since >= wait) isRinging = true;
+    // What has not rung yet ends on the limit; the next breach begins anew.
+    if (since === null) since = breaks(value) ? at : null;
+    else if (isRinging ? rests(value) : !breaks(value)) end(at);
   }
   if (known !== null) {
     miss(known, sorted.at(-1)?.at ?? known);

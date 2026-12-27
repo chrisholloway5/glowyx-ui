@@ -50,6 +50,12 @@ describe("wouldRing", () => {
         [60, 70],
       ],
     ],
+    [
+      "rings on when it began between two points, and the next is short of the way back",
+      [30, 30, 45, 30, 30, 45, 60],
+      { minutes: 15, back: 50 },
+      [[15, 60]],
+    ],
     ["a way back on the wrong side is the limit", [30, 30, 30, 40], { back: 10 }, [[20, 30]]],
     ["above", [50, 70, 70, 70, 50], { direction: "above" as const, limit: 60 }, [[30, 40]]],
     [
