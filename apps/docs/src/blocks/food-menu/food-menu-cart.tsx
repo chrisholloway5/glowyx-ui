@@ -105,7 +105,7 @@ export function FoodMenuCart({
                     </p>
                   )}
                 </div>
-                <p className="m-0 text-end tabular-nums">
+                <p className="m-0 text-end tabular-nums" suppressHydrationWarning>
                   {!obstacle && (place?.dish.byWeight ? labels.about(price) : price)}
                 </p>
                 {obstacle && (
@@ -169,24 +169,32 @@ export function FoodMenuCart({
             {way === "delivery" && (
               <>
                 <dt>{labels.dishes}</dt>
-                <dd className="text-end">{money(sums.dishes)}</dd>
+                <dd className="text-end" suppressHydrationWarning>
+                  {money(sums.dishes)}
+                </dd>
                 <dt>{labels.delivery}</dt>
-                <dd className="text-end">
+                <dd className="text-end" suppressHydrationWarning>
                   {Number(sums.fee) > 0 || sums.count === 0 ? money(sums.fee) : labels.free}
                 </dd>
               </>
             )}
             <dt className="font-semibold text-base">{labels.sum}</dt>
-            <dd className="text-end font-semibold text-base">
+            <dd className="text-end font-semibold text-base" suppressHydrationWarning>
               {sums.isAbout ? labels.about(money(sums.total)) : money(sums.total)}
             </dd>
           </dl>
           {(sums.short || sums.untilFree || sums.isAbout) && (
             <div className="grid gap-1 text-pretty text-muted-foreground text-sm">
               {sums.short ? (
-                <p className="m-0 font-medium text-foreground">{labels.short(money(sums.short))}</p>
+                <p className="m-0 font-medium text-foreground" suppressHydrationWarning>
+                  {labels.short(money(sums.short))}
+                </p>
               ) : (
-                sums.untilFree && <p className="m-0">{labels.freeSoon(money(sums.untilFree))}</p>
+                sums.untilFree && (
+                  <p className="m-0" suppressHydrationWarning>
+                    {labels.freeSoon(money(sums.untilFree))}
+                  </p>
+                )
               )}
               {sums.isAbout && <p className="m-0">{labels.weighed}</p>}
             </div>

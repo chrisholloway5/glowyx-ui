@@ -374,9 +374,13 @@ export function FoodMenuBoard({
           </SegmentedControl>
         )}
         <ul className="m-0 flex min-w-0 list-none flex-wrap gap-x-4 gap-y-1 p-0 text-sm">
-          {status && <li className="font-medium">{status}</li>}
+          {status && (
+            <li className="font-medium" suppressHydrationWarning>
+              {status}
+            </li>
+          )}
           {facts.map((fact) => (
-            <li key={fact} className="text-muted-foreground tabular-nums">
+            <li key={fact} className="text-muted-foreground tabular-nums" suppressHydrationWarning>
               {fact}
             </li>
           ))}
@@ -530,7 +534,10 @@ export function FoodMenuBoard({
                       {course.name}
                     </Heading>
                     {course.served && (
-                      <p className={cn("m-0 text-sm tabular-nums", !isNow && "font-medium")}>
+                      <p
+                        className={cn("m-0 text-sm tabular-nums", !isNow && "font-medium")}
+                        suppressHydrationWarning
+                      >
                         {servedText(course, isNow ? labels.served : labels.notNow)}
                       </p>
                     )}
@@ -601,7 +608,11 @@ export function FoodMenuBoard({
           <Drawer side="bottom" open={isOrderOpen} onOpenChange={setOrderOpen}>
             <DrawerTrigger
               render={
-                <Button size="lg" className="h-auto min-h-11 w-full whitespace-normal py-2" />
+                <Button
+                  size="lg"
+                  className="h-auto min-h-11 w-full whitespace-normal py-2"
+                  suppressHydrationWarning
+                />
               }
             >
               <ShoppingBasketIcon aria-hidden="true" />
