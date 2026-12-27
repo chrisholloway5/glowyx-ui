@@ -117,8 +117,8 @@ export default {
     },
     {
       id: "order",
-      title: "What stands first",
-      text: "With `multiple`, those chosen already stand first when the list opens, each by itself, also those from a team. In their team they stand once more. Somebody who is chosen beside a team they are in counts once for `max`.",
+      title: "Teams, and what stands first",
+      text: "A press on a team takes all of it, and a press on its arrow opens it. With `multiple`, those chosen already stand first when the list opens, each by itself, also those from a team. In their team they stand once more. Somebody who is chosen beside a team they are in counts once for `max`.",
     },
     {
       id: "rights",

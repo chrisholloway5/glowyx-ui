@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "cn";
+import { ChevronRightIcon } from "lucide-react";
 import {
   type ForwardedRef,
   forwardRef,
@@ -212,7 +213,8 @@ function dayOf(until: string | undefined, locale: Intl.LocalesArgument): string 
 
 function Face({ person, size }: { person: PickerPerson; size: "xs" | "sm" }) {
   return (
-    <Avatar size={size} shape={person.members ? "square" : "circle"}>
+    // The name stands beside it, and says more than two letters of it.
+    <Avatar aria-hidden="true" size={size} shape={person.members ? "square" : "circle"}>
       {person.src !== undefined && <AvatarImage src={person.src} alt="" />}
       <AvatarFallback>{initialsOf(person.name)}</AvatarFallback>
     </Avatar>
@@ -371,28 +373,31 @@ const Root = forwardRef(function PeoplePicker(
           {notes.length > 0 && (
             <span data-slot="people-picker-note" className="text-muted-foreground text-xs">
               {notes.map((note, at) => (
-                <bdi
-                  data-slot="people-picker-fact"
-                  key={note}
-                  className={cn(at > 0 && "before:content-['_·_']")}
-                >
-                  {note}
-                </bdi>
+                <span data-slot="people-picker-fact" key={note}>
+                  {/* Outside of the `bdi`, or it stands at the wrong end from right to left. */}
+                  {at > 0 ? " · " : <span className="glowyx sr-only">, </span>}
+                  <bdi>{note}</bdi>
+                </span>
               ))}
             </span>
           )}
         </span>
         {person.guest && <Badge variant="outline">{words.guest}</Badge>}
         {canOpen(person) && (
+          // For a mouse and a finger: Right and Left do the same.
           <span
             aria-hidden="true"
             data-slot="people-picker-twist"
-            className={cn(
-              "shrink-0 text-muted-foreground rtl:-scale-x-100",
-              opened.has(row.id) && "rotate-90 rtl:-rotate-90",
-            )}
+            className="grid size-6 shrink-0 place-items-center text-muted-foreground"
+            onClick={(event) => {
+              // The rest of the row takes the whole team.
+              event.stopPropagation();
+              toggle(row.id, !opened.has(row.id));
+            }}
           >
-            ›
+            <ChevronRightIcon
+              className={cn("glowyx size-4", opened.has(row.id) ? "rotate-90" : "rtl:rotate-180")}
+            />
           </span>
         )}
       </span>

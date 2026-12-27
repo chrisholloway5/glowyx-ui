@@ -127,6 +127,22 @@ describe("PeoplePicker", () => {
     expect(names()).toHaveLength(2);
   });
 
+  it("opens a team at a press on its arrow too, and takes nobody with it", async () => {
+    const onValueChange = vi.fn();
+    render(<PeoplePicker {...shared} multiple onValueChange={onValueChange} />);
+    await open();
+    const twist = () =>
+      option(names().find((name) => name?.startsWith("Design")) as string).querySelector(
+        "[data-slot=people-picker-twist]",
+      ) as Element;
+    await userEvent.click(twist());
+    expect(names()).toContain("Design, 1 person, open");
+    expect(input()).toHaveFocus();
+    await userEvent.click(twist());
+    expect(names()).toContain("Design, 1 person, closed");
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
   it("shows the people of a team though they stand in the list or in another team too", async () => {
     const both = { id: "web", name: "Web", members: [ana, cleo] };
     render(
