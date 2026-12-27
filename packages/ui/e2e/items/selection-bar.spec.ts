@@ -153,6 +153,29 @@ test("it sticks in view, and a focused row scrolls out from under it", async ({ 
   expect((await box(bar)).bottom).toBeLessThanOrEqual(600);
 });
 
+test("a row that gets the focus in the gap under the bar comes out above it", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 600 });
+  await open(page);
+  const { boxes, bar } = parts(page, "long");
+  await boxes.first().focus();
+  await page.keyboard.press("Space");
+  await expect(bar).toBeVisible();
+  await settled(bar);
+  await boxes.nth(9).focus();
+  await page.waitForTimeout(100);
+  // The next one stands between the bar and the edge of the window, where the browser needn't scroll.
+  const { bottom } = await box(boxes.nth(10));
+  await page.evaluate((by) => window.scrollBy(0, by), Math.round(bottom) - 599);
+  expect((await box(boxes.nth(10))).y).toBeGreaterThanOrEqual((await box(bar)).bottom);
+  await page.keyboard.press("Tab");
+  await expect(boxes.nth(10)).toBeFocused();
+  await expect
+    .poll(async () => (await box(boxes.nth(10))).bottom - (await box(bar)).y)
+    .toBeLessThanOrEqual(0);
+});
+
 test("after a question that empties the selection the focus is in the list", async ({ page }) => {
   await open(page);
   const { boxes, bar, more } = parts(page, "panel");

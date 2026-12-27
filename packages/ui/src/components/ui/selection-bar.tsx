@@ -195,16 +195,23 @@ const OPENER = "[aria-expanded=true]:not([role=treeitem],[role=row],[role=gridce
 const activeIn = (element: Element) =>
   (element.getRootNode() as Document | ShadowRoot).activeElement;
 
+/** Room beside the bar, in pixels: the gap between it and the edge that it sticks to, and as much again. */
+const BESIDE = 32;
+
 /** Scrolls what has got the focus by keyboard out from under the bar. */
-function uncover(element: Element | null, bar: Element | null) {
+function uncover(element: Element | null, bar: HTMLElement | null) {
   if (!(element instanceof HTMLElement) || !bar || bar.contains(element)) return;
   if (!element.matches(":focus-visible")) return;
   const over = bar.getBoundingClientRect();
   const at = element.getBoundingClientRect();
   // Beside the bar counts too: the box at the start of a row has the focus, and its text is covered.
-  if (at.bottom <= over.top || at.top >= over.bottom) return;
+  // So does the gap between the bar and its edge: only a strip of the row shows there.
+  const { side } = bar.dataset;
+  const top = over.top - (side === "top" ? BESIDE : 0);
+  const bottom = over.bottom + (side === "bottom" ? BESIDE : 0);
+  if (at.bottom <= top || at.top >= bottom) return;
   const before = element.style.scrollMarginBlock;
-  element.style.scrollMarginBlock = `${over.height + 32}px`;
+  element.style.scrollMarginBlock = `${over.height + BESIDE}px`;
   element.scrollIntoView({ block: "nearest" });
   element.style.scrollMarginBlock = before;
 }
