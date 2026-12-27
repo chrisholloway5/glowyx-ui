@@ -218,13 +218,14 @@ describe("the numbers beside the goals", () => {
           components: { "0.10.0": 9000, "0.4.0": 1, "0.5.0": 1200 },
           hooks: { "0.5.0": 4 },
         },
-        groups: { forms: 8, "Sections and pages for apps": 4 },
+        groups: ["forms", "Sections and pages for apps"],
         pieces: {
           "0.5.0": { forms: { dial: "Dial | A knob.", knob: "Knob | Turns." } },
           "0.6.0": {
             "sections-work": { board: "Board | Tasks." },
             helpers: { angle: "Angle | 1." },
           },
+          later: { forms: { lever: "Lever | Tips." } },
         },
       }),
     );
@@ -236,17 +237,18 @@ describe("the numbers beside the goals", () => {
       "| Hooks | 0 | 4 |  |",
     ]);
     expect(textOf(groups).split("\n").slice(2)).toEqual([
-      "| Forms and inputs | 1 | +1 | 2 | 4 | 8 | 25\u00a0% `■■□□□□□□□□` |",
-      "| Sections and pages for apps | 1 | 0 | 1 | 2 | 4 | 25\u00a0% `■■□□□□□□□□` |",
-      "| **Together** | 2 | +1 | 3 | 6 | 12 | 25\u00a0% `■■□□□□□□□□` |",
+      "| Forms and inputs | 1 | +1 | +2 | **4** | 1 |",
+      "| Sections and pages for apps | 1 | 0 | +1 | **2** | 0 |",
+      "| **Together** | 2 | +1 | +3 | **6** | 1 |",
     ]);
+    expect(roadmapParts(library).ideas).toEqual({ words: "1" });
   });
 
   it("have every group of the plan in its list, and a step for each goal in its last version", () => {
     const own = JSON.parse(readFileSync(join(repo, PLAN), "utf8")) as Plan;
     const known = [...Object.keys(shelves), ...Object.values(shelves).flat()];
-    expect(Object.keys(own.groups).filter((name) => !known.includes(name))).toEqual([]);
-    const covered = Object.keys(own.groups).flatMap((name) => shelves[name] ?? [name]);
+    expect(own.groups.filter((name) => !known.includes(name))).toEqual([]);
+    const covered = own.groups.flatMap((name) => shelves[name] ?? [name]);
     expect(Object.values(shelves).flat().filter(isReact).sort()).toEqual(covered.sort());
     for (const [what, by] of Object.entries(own.steps)) {
       const [goal, version = ""] = own.goals[what] ?? [];
@@ -515,6 +517,32 @@ For: people who sell things.
 It is put together from 3 sections and components: 1 finished, 1 being made, 1 still to come.
 `);
     expect(pages["docs/roadmap/0.6.0.md"]).not.toContain("a hint");
+  });
+
+  it("have a page of their own while they are only ideas, and count for no version", async () => {
+    const library = await made(
+      ...files.slice(0, 2),
+      plan({
+        pieces: {
+          "0.5.0": { forms: { dial: "Dial | A knob." } },
+          later: { forms: { lever: "Lever | It tips." }, charts: { "pie-chart": "Pie | A cake." } },
+        },
+      }),
+    );
+    const page = roadmapPages(library)["docs/roadmap/later.md"] ?? "";
+    expect(page).toContain("# Ideas without a version\n\n2 pieces that have a name");
+    expect(page).toContain("- **Lever**: It tips.\n");
+    expect(page).not.toContain("- [ ]");
+    expect(page).not.toContain("to come");
+    const next = textOf(roadmapParts(library)["plan-0.5.0"] ?? {});
+    expect(next).toContain("**By name:** 1 to come.");
+    expect(next).toContain("there are 2 React components.");
+  });
+
+  it("don't make a version of the ideas once the plan has nothing else", async () => {
+    const own = plan({ pieces: { later: { forms: { lever: "Lever | It tips." } } } });
+    const { "next-version": next } = roadmapParts(await made(...files.slice(0, 2), own));
+    expect(next).toEqual({ words: "0.5.0" });
   });
 
   it("say which settings a component still lacks", async () => {

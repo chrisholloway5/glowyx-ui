@@ -22,9 +22,9 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [1.1.0: boards, data grids, effects and colour themes](#110-boards-data-grids-effects-and-colour-themes) | planned | 968 to come |
-| [1.2.0: maps, networks and 4,000 React components](#120-maps-networks-and-4000-react-components) | planned | 752 to come |
-| [1.3.0: 6,000 React components](#130-6000-react-components) | planned | 632 to come |
+| [1.1.0: tables, plans over time, maps and settings for the whole app](#110-tables-plans-over-time-maps-and-settings-for-the-whole-app) | planned | 130 to come |
+| [1.2.0: documents, forms, networks and phones](#120-documents-forms-networks-and-phones) | planned | 119 to come |
+| [1.3.0: media, shops, workflows and dashboards](#130-media-shops-workflows-and-dashboards) | planned | 120 to come |
 | [1.0.1: from 669 components to 733](#101-from-669-components-to-733) | **out, the newest** |  |
 | [0.3.0: from 416 components to 669](#030-from-416-components-to-669) | out |  |
 | [0.2.2: fixes](#022-fixes) | out |  |
@@ -36,78 +36,79 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | | Released | Finished for 1.1.0 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
-| **React components**, with sections and pages to copy | 893 | 0 | 0 | **893** | 6,000 or more | 1.3.0 | 14 % `■□□□□□□□□□` |
-| **Whole templates**: a finished website or app to start from | 10 | 0 | 0 | **10** | 30 or more | 1.3.0 | 33 % `■■■□□□□□□□` |
-| **Icons**, each counted once, though every one comes in five styles | 7,085 | 0 | 0 | **7,085** | 30,000 or more | 1.3.0 | 23 % `■■□□□□□□□□` |
-| **Fonts**, without the pairings | 532 | 0 | 0 | **532** | 1,500 or more | 1.3.0 | 35 % `■■■□□□□□□□` |
-| **CSS variables**: settings for colours, sizes and corners | 1,269 | 0 | 0 | **1,269** | 6,000 or more | 1.3.0 | 21 % `■■□□□□□□□□` |
+| **React components**, with sections and pages to copy | 893 | 0 | 0 | **893** | 1,200 or more | 1.3.0 | 74 % `■■■■■■■□□□` |
+| **Whole templates**: a finished website or app to start from | 10 | 0 | 0 | **10** | 20 or more | 1.3.0 | 50 % `■■■■■□□□□□` |
+| **Icons**, each counted once, though every one comes in five styles | 7,085 | 0 | 0 | **7,085** | 10,000 or more | 1.3.0 | 70 % `■■■■■■■□□□` |
+| **Fonts**, without the pairings | 532 | 0 | 0 | **532** | 600 or more | 1.3.0 | 88 % `■■■■■■■■□□` |
+| **CSS variables**: settings for colours, sizes and corners | 1,269 | 0 | 0 | **1,269** | 1,600 or more | 1.3.0 | 79 % `■■■■■■■□□□` |
 | **A Figma kit** for designers | 0 | 0 | +1 | **1** | 1 | 1.1.0 | 0 % `▨▨▨▨▨▨▨▨▨▨` |
-| **Themes**: ready-made looks | 37 | 0 | 0 | **37** | 180 or more | 1.3.0 | 20 % `■■□□□□□□□□` |
+| **Themes**: ready-made looks | 37 | 0 | 0 | **37** | 48 or more | 1.3.0 | 77 % `■■■■■■■□□□` |
 
 **Hooks have no number to reach.** There are [plenty already](https://glowyx-ui.com/docs/hooks/), and a new one comes only when it does a job that many apps have and that the browser or a hook of ours doesn't do already.
 
-On 26 December 2026 every goal was made three times as high as before. The earlier ones, such as 2,000 React components, are now steps on the way:
+**The goals are smaller since 27 December 2026.** They were 6,000 React components, 30 templates, 30,000 icons, 1,500 fonts, 6,000 CSS variables and 180 themes. Nobody needs that many, and we couldn't have built, tested and looked at them twice. Now each version is to bring about a hundred React components, a few more than the 76 of 1.0.1, and only ones that we expect people to use:
 
 | | 1.0.1, out | 1.1.0 | 1.2.0 | 1.3.0 |
 |:---|---:|---:|---:|---:|
-| React components | 893 | 2,000 | 4,000 | 6,000 |
-| Whole templates | 10 | 18 | 24 | 30 |
-| Icons | 7,085 | 14,000 | 22,000 | 30,000 |
-| Fonts | 532 | 800 | 1,150 | 1,500 |
-| CSS variables | 1,269 | 2,500 | 4,200 | 6,000 |
-| Themes | 37 | 40 | 110 | 180 |
+| React components | 893 | 1,000 | 1,100 | 1,200 |
+| Whole templates | 10 | 13 | 16 | 20 |
+| Icons | 7,085 | 8,000 | 9,000 | 10,000 |
+| Fonts | 532 | 550 | 575 | 600 |
+| CSS variables | 1,269 | 1,400 | 1,500 | 1,600 |
+| Themes | 37 | 38 | 43 | 48 |
 
-The React components by group, each with a goal of its own for 1.3.0:
+The React components by group:
 
-| Group | Released | Finished for 1.1.0 | Planned by name | Still without a name | Goal | Finished in all |
-|:---|---:|---:|---:|---:|---:|:---|
-| Forms and inputs | 101 | 0 | 183 | 276 | 560 | 18 % `■□□□□□□□□□` |
-| Dates and times | 46 | 0 | 43 | 101 | 190 | 24 % `■■□□□□□□□□` |
-| Data display | 89 | 0 | 234 | 297 | 620 | 14 % `■□□□□□□□□□` |
-| Media | 36 | 0 | 89 | 115 | 240 | 15 % `■□□□□□□□□□` |
-| Navigation | 46 | 0 | 35 | 94 | 175 | 26 % `■■□□□□□□□□` |
-| Layout | 23 | 0 | 21 | 61 | 105 | 21 % `■■□□□□□□□□` |
-| Overlays | 30 | 0 | 39 | 61 | 130 | 23 % `■■□□□□□□□□` |
-| Feedback | 52 | 0 | 55 | 103 | 210 | 24 % `■■□□□□□□□□` |
-| Chat and AI | 45 | 0 | 49 | 106 | 200 | 22 % `■■□□□□□□□□` |
-| Commerce | 62 | 0 | 49 | 139 | 250 | 24 % `■■□□□□□□□□` |
-| Typography | 24 | 0 | 32 | 84 | 140 | 17 % `■□□□□□□□□□` |
-| Tools for themes | 0 | 0 | 17 | 3 | 20 | 0 % `□□□□□□□□□□` |
-| Charts | 81 | 0 | 126 | 183 | 390 | 20 % `■■□□□□□□□□` |
-| Text effects | 16 | 0 | 35 | 54 | 105 | 15 % `■□□□□□□□□□` |
-| Background effects | 9 | 0 | 63 | 88 | 160 | 5 % `□□□□□□□□□□` |
-| Interactive effects | 35 | 0 | 96 | 134 | 265 | 13 % `■□□□□□□□□□` |
-| Animated icons | 38 | 0 | 124 | 148 | 310 | 12 % `■□□□□□□□□□` |
-| Sections and pages for websites | 87 | 0 | 441 | 482 | 1,010 | 8 % `□□□□□□□□□□` |
-| Sections and pages for apps | 53 | 0 | 419 | 548 | 1,020 | 5 % `□□□□□□□□□□` |
-| Sections and pages for shops and bookings | 20 | 0 | 121 | 119 | 260 | 7 % `□□□□□□□□□□` |
-| **Together** | 893 | 0 | 2,271 | 3,196 | 6,360 | 14 % `■□□□□□□□□□` |
+| Group | Released | Finished for 1.1.0 | Planned for a version | Together | Ideas without a version |
+|:---|---:|---:|---:|---:|---:|
+| Forms and inputs | 101 | 0 | +31 | **132** | 152 |
+| Dates and times | 46 | 0 | +16 | **62** | 27 |
+| Data display | 89 | 0 | +45 | **134** | 189 |
+| Media | 36 | 0 | +21 | **57** | 68 |
+| Navigation | 46 | 0 | +7 | **53** | 28 |
+| Layout | 23 | 0 | +10 | **33** | 11 |
+| Overlays | 30 | 0 | +14 | **44** | 25 |
+| Feedback | 52 | 0 | +19 | **71** | 36 |
+| Chat and AI | 45 | 0 | +25 | **70** | 24 |
+| Commerce | 62 | 0 | +6 | **68** | 43 |
+| Typography | 24 | 0 | +6 | **30** | 26 |
+| Tools for themes | 0 | 0 | +6 | **6** | 11 |
+| Charts | 81 | 0 | +25 | **106** | 101 |
+| Text effects | 16 | 0 | +5 | **21** | 30 |
+| Background effects | 9 | 0 | +8 | **17** | 55 |
+| Interactive effects | 35 | 0 | +9 | **44** | 87 |
+| Animated icons | 38 | 0 | +4 | **42** | 120 |
+| Sections and pages for websites | 87 | 0 | +15 | **102** | 426 |
+| Sections and pages for apps | 53 | 0 | +43 | **96** | 376 |
+| Sections and pages for shops and bookings | 20 | 0 | +11 | **31** | 110 |
+| **Together** | 893 | 0 | +326 | **1,219** | 1,945 |
 
 - **Released** is what the newest version has.
 - **Finished for 1.1.0** is new and checked, and waits for that version. You can't install it yet.
 - **Being made** is begun, built or drawn, and not checked. Some of it won't pass, or will be made anew. [Which steps it lacks](#started-not-finished) stands below.
-- **Together** is all three.
+- **Together** in the goals is all three.
 - **Finished in all** holds what is released or finished against the goal. Each full square is a tenth of it, and each striped one a tenth that is being made.
+- **Planned for a version** has a name and a place in [1.1.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/1.1.0.md), [1.2.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/1.2.0.md) or [1.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/1.3.0.md).
+- **Ideas without a version** have a name only. [The page on the ideas](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/later.md) says of all 1,983 what they are. Nobody has promised them: one gets a version when enough people have a use for it.
 - A component counts once: the same one in another size or colour isn't a new one, and neither is a helper that only other components use. The first row is a little higher than the number in the readme, which leaves out the sections and pages.
-- **Still without a name** is what a group's goal wants beyond the pieces that are planned. A piece gets its name once we know whom it helps, and that nothing here does the same already. [How the names are found](#from-2000-to-6000-react-components) stands below. Together the groups want a few more than the goal, because some planned pieces end as a part of another one.
 - An icon counts once too, not once for each of its five styles. Pairings, which are fonts that go well together, don't count as fonts.
 - A script counts all of this from the files, each time something is finished, and this page is brought up to date with it. What is being made was last counted on 26 December 2026.
 
 ### More than components
 
-A library gets better by other things too. If a group above runs out of good ideas, its goal gets smaller, and the time goes into this list. We never fill a number with near copies.
+A library gets better by other things too, and these help more people than another hundred components. We never fill a number with near copies.
 
 | | Out now | 1.1.0 | 1.2.0 | 1.3.0 |
 |:---|---:|---:|---:|---:|
-| **Which one do I take?** A page for each job, such as "choose one of many", with the components for it side by side | 0 | 40 | 80 | 120 |
-| **Recipes** that join several components to something real, such as an upload that can pause | 0 | 30 | 75 | 150 |
-| **Illustrations** for empty pages, errors and first steps, in the colours of your theme | 19 | 80 | 160 | 300 |
-| **Patterns and backdrops** to use without JavaScript | 0 | 40 | 100 | 200 |
-| **Whole e-mails,** such as a receipt, an invitation and a new password | 0 | 10 | 25 | 40 |
-| **Languages** for all words of the components, each read by somebody who speaks it | 1 | 3 | 8 | 15 |
-| **Helpers for your own tests,** such as one that picks a date in our calendar | 0 | 20 | 40 | 60 |
-| **Sets of example data:** people, goods, orders, messages and figures | 0 | 10 | 20 | 30 |
-| **Starter apps,** each for another framework | 1 | 3 | 5 | 8 |
+| **Which one do I take?** A page for each job, such as "choose one of many", with the components for it side by side | 0 | 10 | 20 | 30 |
+| **Recipes** that join several components to something real, such as an upload that can pause | 0 | 10 | 20 | 30 |
+| **Illustrations** for empty pages, errors and first steps, in the colours of your theme | 19 | 25 | 35 | 50 |
+| **Patterns and backdrops** to use without JavaScript | 0 | 10 | 20 | 30 |
+| **Whole e-mails,** such as a receipt, an invitation and a new password | 0 | 0 | 3 | 6 |
+| **Languages** for all words of the components, each read by somebody who speaks it | 1 | 1 | 2 | 3 |
+| **Helpers for your own tests,** such as one that picks a date in our calendar | 0 | 5 | 10 | 15 |
+| **Sets of example data:** people, goods, orders, messages and figures | 0 | 3 | 6 | 10 |
+| **Starter apps,** each for another framework | 1 | 1 | 2 | 3 |
 
 And these, which are there once:
 
@@ -126,21 +127,22 @@ Glowyx UI should be good enough for the most demanding teams: a bank, a hospital
 
 - [x] A data grid for 100,000 rows and more, with fixed columns, ranges of cells, editing, and copying to and from a spreadsheet: Data Grid, in 1.0.1.
 - [ ] For 1.1.0: rows in it that the server sends part by part, groups of rows, and undo for rows that were added or deleted.
-- [ ] For 1.1.0: plans over time, with Gantt, Resource Scheduler and boards, by mouse, touch and keyboard.
+- [ ] For 1.1.0: plans over time, with Gantt beside the Resource Scheduler and the boards, by mouse, touch and keyboard.
 - [x] A trial run before a change to many records, and afterwards a list of what went through and what didn't: Dry Run and Bulk Result, in 1.0.1.
-- [ ] For 1.2.0: a sheet with formulas, a pivot table, a form builder, a viewer for documents, and an import that finds the mistakes in ten thousand rows before anything is saved.
+- [ ] For 1.2.0: a pivot table, a form builder, and panels for the document viewer.
 - [ ] For 1.3.0: a canvas for workflows, and dashboards that people arrange themselves.
+- [ ] Without a version: a sheet with formulas, and an import that finds the mistakes in ten thousand rows before anything is saved.
 - [ ] With each version from 1.1.0 on: how fast it is, measured the same way every time and written down in the docs. What got slower is mended before the version goes out.
 
 **Many companies, roles and rules in one app:**
 
-- [ ] For 1.1.0: screens for sign-in through the company, people and groups from its directory, roles with a table of rights, and somebody who acts for somebody else, with a clear sign of it.
+- [ ] For 1.1.0: screens for sign-in through the company, roles with a table of rights, and somebody who acts for somebody else, with a clear sign of it.
 - [x] A log of who did what, and approvals by two people: Log Viewer, Audit Entry, Approval Chain and Two Person Release, in 1.0.1.
-- [ ] For 1.1.0: reviews of who still needs access, and how long data is kept.
+- [ ] Without a version: people and groups from the company's directory, reviews of who still needs access, and how long data is kept.
 - [x] What happens when two people change the same thing: who is on this record, what the other one changed, and which of the two stays. Record Viewers, Field in Use, Changed Since Last Visit and Save Clash, in 1.0.1.
 - [x] Names for all of these pieces, and for what else such apps need: 210 pieces, found by going through twenty kinds of them screen by screen.
 
-**Whole templates for companies:** Customer Management, Identity and Access, Staff Portal and System Monitoring [for 1.1.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/1.1.0.md#whole-templates). Purchasing, Warehouse, Insurance Claims and Public Services [for 1.2.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/1.2.0.md#whole-templates). Health Care and Banking [for 1.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/1.3.0.md#whole-templates). Each has sample data and shows where your server comes in.
+**Whole templates for companies,** all of them in Pro: Customer Management, Help Desk, and Identity and Access [for 1.1.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/1.1.0.md#whole-templates). Staff Portal, System Monitoring and Project Tool [for 1.2.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/1.2.0.md#whole-templates). Warehouse [for 1.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/1.3.0.md#whole-templates). Each has sample data and shows where your server comes in.
 
 **Proof that a buyer can check:**
 
@@ -212,13 +214,12 @@ The components work in Safari's engine and on a screen as small as a phone's, an
 
 **On the web, in Safari and from the home screen:**
 
-- [ ] For 1.1.0: a theme for phones, with large titles, rounded groups and see-through bars. The look is our own, with the font of the device.
-- [ ] For 1.1.0: seven more components, such as a title that moves into the bar while one scrolls, a lock with a code, a strip of tools over the keyboard, and a pill that shows what runs now. Action sheets, wheels to turn, swipes on rows, tabs at the foot and sheets that stop at several heights are there already.
+- [ ] For 1.1.0: Pocket, a theme for phones, with large titles, rounded groups and see-through bars. The look is our own, with the font of the device.
+- [ ] For 1.2.0: eleven more components, such as a title that moves into the bar while one scrolls, a lock with a code, a strip of tools over the keyboard, and a pill that shows what runs now. Action sheets, wheels to turn, swipes on rows, tabs at the foot and sheets that stop at several heights are there already.
 - [ ] For 1.1.0: a trial on a real iPhone and a real iPad: with VoiceOver, with the largest text, with the keyboard over a field, and with a swipe from the edge.
 - [ ] For 1.1.0: a guide to an app on the home screen: its icon, the first picture, the bar at the top, the room around the notch, and work without a network.
-- [ ] For 1.2.0: 24 more whole screens for phones, such as a player, a calendar, tickets and cards, a journey as it happens, and a visit to a customer.
-- [ ] For 1.2.0: a layout for phones that fold, with buttons and words kept clear of the crease.
-- [ ] For 1.2.0: a whole template of an app for phones, Trip Companion: a journey with friends in fourteen pages, with the plan, a map, tickets and shared costs, also without a network.
+- [ ] Without a version: more whole screens for phones, such as a player, a calendar, tickets and cards, and a layout for phones that fold.
+- [ ] Without a version: a whole template of an app for phones, Trip Companion: a journey with friends in fourteen pages, with the plan, a map, tickets and shared costs, also without a network.
 
 **In apps from the App Store:**
 
@@ -235,39 +236,35 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 
 | What | For | Steps done |
 |:---|:---|:---|
-| [From 2,000 to 6,000 React components](#from-2000-to-6000-react-components) | 1.1.0 | 5 of 12 |
-| [Icons: from 1,245 to 30,000](#icons-from-1245-to-30000) | 1.1.0 | 8 of 11 |
+| [Room for more than 1,000 React components](#room-for-more-than-1000-react-components) | 1.1.0 | 3 of 8 |
+| [Icons: from 1,245 to 10,000](#icons-from-1245-to-10000) | 1.1.0 | 8 of 10 |
 | [The Figma kit](#the-figma-kit) | 1.1.0 | 8 of 10 |
 
 A tick in this part means that the step is done. The whole is checked when it has all of its ticks. A step that turns up later is added here, and the branches change every day, so what they hold may not work yet.
 
-### From 2,000 to 6,000 React components
+### Room for more than 1,000 React components
 
-For 1.1.0. The goals have grown threefold, and these steps make room for them. Until they are done, the numbers for 1.2.0 and 1.3.0 are what we aim at, and no promise.
+For 1.1.0. The website, the stylesheet and the package have to stay quick as the library grows.
 
 **The names:**
 
-- [x] A goal for every group, counted by a script.
 - [x] A look at what people build in twenty kinds of apps, and at which of those jobs other kits help with. We take over jobs, never a design, a name or code.
-- [x] Names for 574 more pieces and for the sixteen templates that had none, each with one sentence, and each held against the whole list, so that nothing comes twice.
-- [x] The same for 488 charts, effects, animated icons, hooks and sections for websites, shops and bookings.
-- [x] A look through about fifty more kits for the web and for phones: 23 names, a template for a phone app, and [ideas that are worth more than single components](#more-ways-to-use-it).
-- [ ] Names for what 1.2.0 still lacks, and then 1.3.0.
-- [ ] A look at the goals that may be too high for honest pieces. In nine groups the good ideas ran out before the goal did, layout, navigation, text effects and background effects among them. The same thing in another size or colour doesn't count as a new one. Where the names run out, the goal gets smaller on this page, and the time goes into [other things](#more-than-components).
+- [x] Names for some 2,300 pieces, each with one sentence, and each held against the whole list, so that nothing comes twice.
+- [x] Goals that we can reach with honest pieces: about a hundred React components for each version, chosen from those names by what people need most. The rest are [ideas without a version](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/later.md).
 
 **The room:**
 
-- [ ] The docs at more than one address. One website of ours can hold 1 GB, and 6,000 pages need more, however light they get. The old links go on working.
+- [ ] The docs at more than one address, or on another host. One website of ours can hold 1 GB, and it has 913 MB. The old links go on working.
 - [ ] Lighter pages in the docs: examples that are drawn when somebody comes near them, and shorter class names in the frame around them.
-- [ ] A stylesheet with only what an app uses. With every component in it, the whole one would become several times as heavy as today.
-- [ ] A package that installs and opens in an editor as fast as now, measured with 2,000 components before more come.
+- [ ] A stylesheet with only what an app uses.
+- [ ] A package that installs and opens in an editor as fast as now, measured with 1,000 components.
 - [ ] Checks on GitHub that look only at the pieces that a change touches, and at all of them before a release.
 
 **The rule for every piece,** however many there are: a page of its own, tests in three browser engines, light and dark, a phone, the keyboard, a screen reader's view, right to left, and a second look by somebody who didn't build it.
 
-### Icons: from 1,245 to 30,000
+### Icons: from 1,245 to 10,000
 
-For 1.1.0 come 14,000 or more, and all of them for 1.3.0. 0.3.0 brought 7,085. [The page on the icons](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/icons.md) has the numbers of each category, and the names of those that are still to be drawn and have one. The list was made for 10,000, so most of the other 20,000 still need a name.
+For 1.1.0. 0.3.0 brought 7,085. About a thousand more come with each version, so that there are 8,000 with 1.1.0 and 10,000 with 1.3.0. [The page on the icons](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/icons.md) has the numbers of each category, and the names of those that are still to be drawn and have one.
 
 - [x] More than 7,000 icons are drawn, in the same five styles. Many belong to one of 311 families: a file, a calendar or a person with all the marks that apps need.
 - [x] A check that finds two that look alike, and parts that can't be seen.
@@ -277,9 +274,8 @@ For 1.1.0 come 14,000 or more, and all of them for 1.3.0. 0.3.0 brought 7,085. [
 - [x] Search words for all of them, so that people find an icon by what they call it.
 - [x] Measuring the package with all of them: its size, how fast an editor stays, and an app that updates.
 - [x] Trying the docs page in a browser with the whole set: the first view, search, copy, keys and a phone.
-- [ ] The rest up to 10,000, from the list that is there.
-- [ ] A list for the next 20,000: first whole families with the marks that apps need, then trades, places, food, plants, animals, sports, machines and signs.
-- [ ] A way to install a part of the icons, so that an app doesn't download 30,000 for the ten that it shows.
+- [ ] The next thousand, from the list that is there.
+- [ ] A way to install a part of the icons, so that an app doesn't download all of them for the ten that it shows.
 
 ### The Figma kit
 
@@ -384,140 +380,103 @@ The tests run on a computer, in Firefox and in the engines of Chrome and Safari.
 
 Nothing in this part is released yet. A tick means that it is finished and waits for its version. The rest is still to do.
 
-### 1.1.0: boards, data grids, effects and colour themes
+### 1.1.0: tables, plans over time, maps and settings for the whole app
 
-**Goal:** 2,000 or more React components, 18 whole templates, 14,000 or more icons, 800 or more fonts, 2,500 or more CSS variables and 40 or more themes. The 2,000 React components were planned for 1.3.0 before.
+**Goal:** 1,000 or more React components, 13 whole templates, 8,000 or more icons, 550 or more fonts, 1,400 or more CSS variables and 38 themes.
 
-- [ ] **Eight more whole templates:** Event, Course, Help Desk, Project Tool, Customer Management, Identity and Access, Staff Portal and System Monitoring.
+- [ ] **Three more whole templates:** Customer Management, Help Desk, and Identity and Access.
 - [ ] **Pro:** nine of the ten whole templates move there, and so do the new ones. Every [licence for commercial use](https://glowyx-ui.com/docs/pricing/) includes it. Software Product stays free for non-commercial use.
-- [ ] **About 180 more sections and pages:** front pages for different trades, dashboards for money, sales, people and projects, mail and chat apps, and pages for tickets and bookings.
-- [ ] **About 90 components** for tables, boards, maps, files and texts, among them a file tree and a street map.
-- [ ] **More charts,** among them a scatter chart, a treemap and a sankey chart.
-- [ ] **About 30 effects,** among them sparkles, parallax and a globe.
-- [ ] **Three more themes,** one of them for phones, and a small panel in which people choose one. The other 33 that were planned here are ready in 1.0.1.
-- [ ] **What is left of the pieces that got their name on 26 December,** among them an editor made of blocks, panels that people dock where they like, and more of what [large companies need](#what-large-companies-need).
-- [ ] **About 170 more React components** that still need a name.
-- [ ] **About 7,000 more icons,** 3,000 of them from [the list](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/icons.md).
-- [ ] **About 270 more fonts,** first for scripts that have only a few so far. Only fonts that everybody may use for free in any work.
+- [ ] **About a hundred React components,** each with its name below: more from tables and the data grid, a Gantt chart, hours and days off, answers to customers, chats, maps, work without a network, and what an assistant did.
+- [ ] **More charts,** among them a scatter chart, a treemap, a Sankey chart and diagrams that lay themselves out.
+- [ ] **Settings for the whole app,** such as the size and the words of all components, and a small panel in which people choose a theme.
+- [ ] **One more theme,** Pocket, for phones.
+- [ ] **About 900 more icons,** from [the list](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/icons.md).
+- [ ] **About 20 more fonts,** for scripts that have only a few so far. Only fonts that everybody may use for free in any work.
 - [ ] **A few more hooks,** each for a job that people otherwise solve by hand.
 - [ ] **Repairs:** the [faults that we know](#faults-that-we-know).
 
-**By name:** 968 to come. [The page on 1.1.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/1.1.0.md) names all of them and says of each what it is. With all of these, there are 1,832 React components.
+**By name:** 130 to come. [The page on 1.1.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/1.1.0.md) names all of them and says of each what it is. With all of these, there are 1,002 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
-| Components | 0 | 0 | 426 |
-| Charts | 0 | 0 | 26 |
-| Effects | 0 | 0 | 53 |
-| Animated icons | 0 | 0 | 19 |
-| Sections and pages for websites | 0 | 0 | 215 |
-| Sections and pages for apps | 0 | 0 | 136 |
-| Sections and pages for shops and bookings | 0 | 0 | 64 |
-| Whole templates | 0 | 0 | 8 |
-| For developers | 0 | 0 | 18 |
-| Themes and styles | 0 | 0 | 3 |
+| Components | 0 | 0 | 84 |
+| Charts | 0 | 0 | 7 |
+| Effects | 0 | 0 | 4 |
+| Sections and pages for websites | 0 | 0 | 9 |
+| Sections and pages for apps | 0 | 0 | 5 |
+| Whole templates | 0 | 0 | 3 |
+| For developers | 0 | 0 | 16 |
+| Themes and styles | 0 | 0 | 2 |
 
 Still to come in 1.1.0:
 
 <details>
-<summary>Components: 426</summary>
+<summary>Components: 84</summary>
 
-- **Forms and inputs:** Account Number Field, Alt Text Field, Amount or Percent, Audience Picker, Avatar Maker, Band Editor, Bar over the Keyboard, Best and Worst, Block Editor, Blood Pressure Field, Campaign Link Builder, Cash Count, Character Picker, Checklist Editor, Code Playground, Consent Choices, Contact Preference, Count List, Decision Matrix, Declaration, Dot Voting, Emergency Stop, Fan Control, Field Remarks, Fill in the Blanks, Filling In for Somebody, Follow Button, Fraction Field, Glasses Prescription, Group Maker, Guest Picker, Hand-in, Household Members, ID Card Scan, Ingredient Lines, IP Range Field, Join Builder, Leave Request, Letter Tracing, Link Editor, Linked Numbers, List Field, Listen and Type, Match Pairs, Meter Reading, Name Fields, Net or Gross Field, Opposites Scale, Option Editor, Outline Editor, Page Range Field, PIN Setup, Pivot Fields, Pixel Editor, Place Search, Poll Maker, Position Picker, Post Composer, Prefilled Answer, Quiz Question, Random Draw, Reply Composer, Rotary Knob, Route Field, Rubric, Saved Searches, Scan Field, Search by Picture, Search Listing Editor, Second Signer, Self-test, Send from Phone, Sensitive Question, Skill Level Editor, Sort Builder, Sort into Groups, Sort Menu, Table Select, Tally Counter, Text with Placeholders, This or That, Three-point Estimate, Time Clock, Time Correction, Trip Search, Two-way Pad, Typing Test, Verified Contact Field, Watch Level, Week Programme
-- **Dates and times:** Alarm List, Birthday List, Clock Picker, Date Format Picker, Date Series Editor, Days Between, Flexible Dates, Flexitime Balance, Focus Timer, Leave Balance, Office Days, Prayer Times, Public Holidays, Relative Date Field, Reminder Editor, School Timetable, Season Calendar, Season Editor, Session Planner, Shift Pattern, Suggested Times, Time Clash, Time Log, Time Slider, Time Zone Switch, Working Calendar
-- **Data display:** Advert Slot, Age Rating, Allergy List, Amenity List, Appointment Card, Batch List, Book Card, Cap Table, Career Ladder, Certificate, Charging Station, Check Answers, Check Log, Code Walkthrough, Confidentiality Mark, Contract Card, Cookie Table, Corner Ribbon, Course Card, Cover Summary, Data Check List, Data Grid Notes, Data Grid Server Rows, Data Table Cell Menu, Data Table Details, Data Table Filter Row, Data Table Folding Columns, Data Table Groups, Data Table Resize, Dated Versions, Decision Record, Device Tile, Dictionary Entry, Download Choices, Editable Details, Event Card, Exercise Guide, Exhibit Label, Fact Check, File Grid, File Tree, Financial Statement, Fixture List, Flash Cards, Gantt, Gantt Baseline, Gantt Critical Path, Gantt Editing, Glance Tile, Gradebook, Guest List, Hazard Label, Health Problem List, Hidden Value, Home Card, How Busy It Is, Info Box, Job Card, Lap Table, Leaderboard, List Edit Mode, Loan List, Milestone Track, Nearby List, Notice Board, Package Card, Person Banner, Picture Puzzle, Place Card, Player Card, Pros and Cons, Publish Check, Quiz Review, Quota Table, Read and Confirmed, Recipe Card, Recipe Ingredients, Record Link, Recovery Codes, Release Notes, Requirement Check, Right and Wrong, Rights Compare, Room Sign, Salary Range, School Report, Score Reasons, Scoreboard, Server Rack, Shift Card, Shift Handover, Similarity Report, Sticky Note, Study Plan, Supporter Wall, Survey Answers, Table Diff, Task Links, Taste Profile, Tide Table, Tile List, Trail Card, Tree Table, Trip Log, Vital Signs, Weather Forecast, Wi-Fi Card, Word Forms, Word Search, Work Instruction, Written Steps
-- **Media:** Angle Switch, Animation File Player, Breakout Rooms, Call Background, Call Participants, Call Quality, Chapter Editor, Chord Sheet, Comic Reader, Country Flags, Cover Picker, Crop Set, Image Stack, Listen Links, Map Measure, Map Picture, Media Playlist, Music Staff, Now Playing, Photo Details, Programme Guide, Progress Photos, Questions in a Video, Recording Notice, Route Map, Scene Frame, Shared Screen, Sound Clip, Sound Mixer, Sound Pads, Storyboard, Street Map, Subtitle Editor, Text in a Picture, Timed Comments, Usage Rights, Where to Watch
-- **Navigation:** App Launcher, Call Guide, Contact Bar, Continue Reading, Date Scrubber, Folding Tabs, Form Contents, History Buttons, Jump Letters, Large Title Bar, Mini Map, Page Stack, Path Field, Pinned Pages, Pull-Down Search, Recent Switcher, Record Stepper, Ribbon, Site Map, Status Bar, Title Bar, Undo History, Version Picker
-- **Layout:** Aligned Cards, Area Select, Article Layout, Dock Layout, First That Fits, Layers, Panel Trail, Safe Area, Scroll Together, Sticky Side, Transform Box, Whiteboard
-- **Overlays:** Adjust Mode, Display Settings, Drop Choice, Emergency Access, Explain Mode, Find and Replace, Hold to Preview, Key to Symbols, Kiosk Rest Screen, Look-up Window, Network Picker, Paste Options, Plan Proposal, Pop-Out Window, Ring Menu, Role Preview, Rows Behind a Figure, Run Parameters, Saved Replies, Scratchpad, View Options, What Is New, Window Tray
-- **Feedback:** Acting For Bar, Centre Display, Check Out, Class Pulse, Content Warning, Crisis Help, Duty Conflict, Grid Errors, Hint Ladder, Keep Offline, Keep Your Work, Last Sign-in Line, Long Wait Notice, New Rows Notice, New Version Switch, Noise Meter, Offline Changes, Passcode Screen, Pause Notice, Plan Conflicts, Ready Check, Reply Deadline, Sample Data Notice, Status Pill, Streak, Try Again Timer, Unsaved Rows, Unusual Value, Waiting For, Waiting Tips
-- **Chat and AI:** Agent Actions, Agent Card, Agent Steps, Channel List, Disappearing Messages, Evaluation Grid, Fill from Text, Filter by Words, Forward a Message, Handover to a Person, How Sure It Is, Knowledge Sources, Message Request, Picture Options, Picture Variants, Quoted Message, Reference Pictures, Repeating Task, Run Budget, Search in a Chat, Seen By, Share a Conversation, Shared in This Chat, Short Summary, Suggested Value, Translated Message, Typing Notice, Usage Breakdown, What It Can See
-- **Commerce:** Amount Choices, Baggage Allowance, Care Symbols, Change to Give, Delivery Wishes, Dish Builder, Group Order, Kept for You, Margin Check, Payee Picker, Payment Request, Payout Summary, Pickup Pass, Price Offer, Product Passport, Promotion Builder, Rate Board, Sales Channels, Seller Card, Shelf Label, Stock Adjustment, Substitute Choice, Variant Editor, Warranty Card, Which Bin
-- **Typography:** Amount in Words, Bilingual Label, Correction Note, Easy Read, Interview Text, Reference List, Say It, Sentence Parts, Switchable Units
-- **Tools for themes:** Announcement Log, App Defaults, Colour Scale Maker, Layout Guides, Modes Side by Side, Shadow Editor, Stress Check, Style Inspector, Theme Import, Theme Picker, Variant Board
+- **Forms and inputs:** Filling In for Somebody, ID Card Scan, IP Range Field, Leave Request, PIN Setup, Reply Composer, Saved Searches, Scan Field, Sort Builder, Sort Menu, Time Clock, Time Correction, Verified Contact Field
+- **Dates and times:** Days Between, Flexitime Balance, Leave Balance, Public Holidays, Relative Date Field, Reminder Editor, Working Calendar
+- **Data display:** Confidentiality Mark, Data Grid Notes, Data Grid Server Rows, Data Table Cell Menu, Data Table Details, Data Table Filter Row, Data Table Folding Columns, Data Table Groups, Data Table Resize, File Grid, File Tree, Gantt, Gantt Baseline, Gantt Critical Path, Gantt Editing, Hidden Value, Quota Table, Recovery Codes, Shift Card, Table Diff, Tree Table
+- **Media:** Map Measure, Map Picture, Route Map, Street Map
+- **Layout:** Aligned Cards, Area Select, First That Fits, Layers, Scroll Together, Sticky Side
+- **Overlays:** Display Settings, Emergency Access, Role Preview, Rows Behind a Figure, Saved Replies, View Options
+- **Feedback:** Acting For Bar, Duty Conflict, Grid Errors, Keep Offline, Last Sign-in Line, Offline Changes, Reply Deadline, Unsaved Rows
+- **Chat and AI:** Agent Actions, Agent Steps, Channel List, Filter by Words, Forward a Message, Handover to a Person, How Sure It Is, Quoted Message, Run Budget, Search in a Chat, Seen By, Short Summary, Typing Notice, Usage Breakdown, What It Can See
+- **Tools for themes:** Announcement Log, App Defaults, Modes Side by Side, Theme Picker
 
 </details>
 
 <details>
-<summary>Charts: 26</summary>
+<summary>Charts: 7</summary>
 
-Break Even Chart, Burndown Chart, Chart from Cells, Data Lineage, Decision Tree, Density Map, Finish Forecast, Flow Diagram, History Timeline, Path Explorer, Picture Heatmap, Place Among Others, Plant Diagram, Price History, Process Lanes, Resource Load, Sankey Chart, Scatter Chart, Scroll Depth, Service Map, Size Comparison, Task Network, Track Replay, Treemap, Typical Day Chart, Work in Progress Chart
-
-</details>
-
-<details>
-<summary>Effects: 53</summary>
-
-- **Text effects:** Line Reveal, Overflow Text, Rolling Number, Running Total, Scroll Text, Speech Bubble, Stretch Text, Struck Out Word, Text Around a Shape, Text Morph, Text That Adapts, Typed Examples
-- **Background effects:** Cell Grid, Contrast Veil, Corner Glow, Dither, Evening Tint, Light Paths, Light Rays, Map Ground, Mesh Gradient, Meteors, Pattern, Perspective Grid, Radiating Rings, Ruled Paper, Slow Pan, Sparkles, Star Field, State Ground
-- **Interactive effects:** Corner Video, Deep Zoom, Depth Photo, Fly to Target, Gliding Focus, Globe, Layer Fader, Live Pill, Mix and Match, Model Viewer, Off-screen Arrow, Page Sound Switch, Parallax, Photo Booth, Picture to Share, Picture Tour, Scroll Reveal, Session Replay, Snap Sections, Start Countdown, Timed Reveal, Try a Colour, Zoom for the Room
+Data Lineage, Flow Diagram, Plant Diagram, Sankey Chart, Scatter Chart, Service Map, Treemap
 
 </details>
 
 <details>
-<summary>Animated icons: 19</summary>
+<summary>Effects: 4</summary>
 
-Allergen Icons, Animated Clinic Icons, Animated Data Icons, Animated Home Device Icons, Animated Money Icons, Animated Parking Icons, Damage Icons, Deal State Icon, Flight State Icon, Open Sign Icon, Pairing State Icon, Printer State Icon, Priority Icon, Property Icons, Reaction Icons, Sharing Level Icon, Table State Icon, Trend Arrow Icon, Window State Icon
-
-</details>
-
-<details>
-<summary>Sections and pages for websites: 215</summary>
-
-- **Heroes:** Bento Hero, Booking Hero, Centred Hero, Editorial Hero, Event Hero, Hero for a Phone App, Hero over an Effect, Hero with Code, Hero with Email Form, Hero with Film, Hero with Picture Band, Hero with Request Form, Hero: From Here to There, Hero: On Air Now, Hero: Today Here, Local Business Hero, Prompt Hero, Search Hero, Split Hero with Picture, Split Hero with Screen
-- **Landing pages:** Landing: AI Product, Landing: Bakery, Landing: Car Workshop, Landing: Care Home, Landing: Charity, Landing: Cleaning Service, Landing: Clinic, Landing: Course, Landing: Developer Product, Landing: Driving School, Landing: Gym, Landing: Hotel, Landing: Insurance, Landing: Mobile App, Landing: Pharmacy, Landing: Portfolio, Landing: Restaurant, Landing: Shared Office, Landing: Software, Landing: Solar Roof, Landing: Staffing Agency, Landing: Studio, Landing: Tax Adviser, Landing: Trades, Landing: University, Programme Page, Service Page
-- **Headers and footers:** Appeal Above the Page, Countdown Bar, Footer with a Last Call, Funded by Line, Header for Two Audiences, Header With Emergency Line, Help Centre Opening, Organisation Footer, Service Notice, Site Header with Mega Menu
-- **Features:** A Day With Us, A Look at It Now, Accepted Insurers, Bento: Product Features, Bento: Product in the Middle, Bin Collection Days, Building Diary, Does It Work With Mine, Features: Accordion, Features: Long List, Features: One Large Screen, Features: Picture Cards, Features: Security, Flats in the New House, From Gift to Change, How It Works: Step by Step, How We Hire, In Season Now, Integrations: Grid, Made With It, Materials to Choose From, Next Free Dates, Our Places Near By, Plan of the Grounds, Roadworks and Closures, Rooms and Their Seating, Routes We Serve, This Week's Meals, Training Groups, What Is in It, What to Bring, What We Need Right Now, What You Get Here, Where We Stand This Week, Who Plays Tonight, Who We Buy From, Your First Visit
-- **Pricing:** Comparison: Before and After, Comparison: Side by Side, Fees Explained, Money From the State, Price Change Notice, Pricing: Build Your Own, Pricing: By Team Size, Pricing: For Large Customers, Pricing: Free and Paid, Pricing: Give an Amount, Pricing: List of Services, Pricing: One Price, Pricing: Rate Card, Sponsor Packages, What It Cost Others, What You Pay Yourself, Who Pays Less, Yearly Service Contract, Yourself or With Us
-- **Customers and proof:** Before and After Cases, List of Works, Logos: Wall by Field, Numbers: With Sources, Sponsors by Level, Still Standing Today, Tested by Others, Testimonials: Wall, What Became of Them
-- **Contact and calls to action:** Anonymous Report, Away and Who Stands In, Call to Action: Talk to a Person, Call to Action: With a Picture, Cancel a Contract Here, Contact: Ask First and Then Show, Contact: Channels, Contact: Just a Form, Contact: Several Places, Help Right Now, Lost and Found, My Child Is Ill Today, Price From a Photo, Questions: All Open, Refer a Patient, Repeat a Prescription, Send Us a Tip Safely, Tell Us What Changed, Use One of Our Pictures, What Is My House Worth, Who Is in Charge Here, Write to Your Representative
-- **Articles and docs:** Blog: Cards, Blog: One Large and Some Small, Blog: Overview Page, Books to Read, Error Codes Explained, For and Against, Go On Reading, Guide for Moving Up, Letters From Readers, Match Report, Press Release Page, Test With Several Things, What Changes in January, What Happened So Far
-- **Company and small pages:** About Page, About: Our Story, About: What We Hold To, Access to the Building, After the Event, Agendas and Minutes, Artist Page, Award Page, Board and Committees, Book Page, Calls for Bids, Careers, Climate and Nature Page, Collection Search, Coming Soon Page, Contact Page, Crisis Page, Degree Page, Donation Page, Event Called Off, Event Page, Exhibition Page, Film Page, Find a Place Nearby, Getting There, House Rules Page, How Long We Support What, How to Get a Place, How to Help the Project, Investors Page, Join the Club, Link Page, Maintenance Page, New Patients Page, No Longer There Page, Object Page, Official Notices, Open Call Page, Partner Programme, Petition Page, Plan Your Visit, Play Page, Policies Page, Pricing Page, Recall Page, Results Page, Server Error Page, Session Page, Speaker Page, Sponsor a Child or Animal, Statistics Release, Team: One Person, Team: Rows, Treatment Page, Volunteer Page, We Are Closing, What Is Open Today
+- **Background effects:** Mesh Gradient, Sparkles
+- **Interactive effects:** Parallax, Scroll Reveal
 
 </details>
 
 <details>
-<summary>Sections and pages for apps: 136</summary>
+<summary>Sections and pages for websites: 9</summary>
 
-- **Dashboards:** Dashboard: campaigns, Dashboard: company money, Dashboard: first run, Dashboard: help desk, Dashboard: my courses, Dashboard: pages under one filter, Dashboard: people, Dashboard: project portfolio, Dashboard: sales pipeline, Dashboard: service health, Dashboard: shop today, Dashboard: subscriptions, Dashboard: the whole company, Dashboard: website visitors, Expiry Watch, Figures: tabs over a chart, Panel: busy hours, Panel: latest records, Panel: parts of a whole, Panel: ranked lists, Panel: scorecard, Panel: targets and pace, Staff Portal Home
-- **Sign-in and first steps:** Access Request, Account Administration, Elevated Access, First Steps, Getting Started List, Link Landing, Organisation Sign-in, Passwordless Sign-in, Sign-in in Steps, Split Sign-in
-- **Settings:** Access Review Rounds, API Keys, Approval Rules, Assistant Rules, Audit Log, Backups and Restore, Confirm Identity, Custom Fields, Deputy Setup, Directory Sync, Domains, Duty Rules, Field Rights, Group Mapping, Key Rotation, Leave or Delete, Licence Status, Machine Accounts, Notice Planner, Number Series, Roles and Rights, Seat Use, Security Policy, Setting by Unit, Settings Transfer, Sign-in Log, Sign-in Rules, Single Sign-on and Directory, State Editor, Workspace Settings
-- **Work screens:** Access Review, Attendance List, Benefits Choice, Calendar Screen, Card List, Corrective Action, Customer Tenants, Dispatch Board, Edit Form, Failed Messages, File Browser, Focus Shell, Forecast by Team, Import Report, Import Wizard, Incident Room, Interface Monitor, Joiner and Leaver Plan, Legal Hold, Maintenance Window, Managed Devices, On-Call Rota, Organisation Editor, Pay Review, Payroll Run, Position Plan, Project List, Project Overview, Project Plan, Rail Shell, Request Catalogue, Rule Editor, Saved Views Screen, Search Results, Stacked List, Step Wizard, Task Board, Task List Screen, Task Page, Timetable Builder, Top Bar Shell, Training Matrix, Update Rollout, Workload
-- **AI:** AI: agent console, AI: chat with a canvas
-- **Messages and media:** Call: meeting room, Chat: groups, Chat: messages, Chat: team channels, Comments: under an article, Feed: home, Feed: one post, Mail: three panes, Music: library and player, Notifications: page, Profile: social, Support: help pages, Support: help window, Support: my requests, Support: ticket desk, Video: course, Video: watch
-- **Phone screens:** Phone: detail, Phone: home, Phone: messenger, Phone: search
-- **E-mails:** Event Email, Mail: Approval, Password Reset Email, Receipt Email, Shipping Email, Welcome Email
+- **Heroes:** Centred Hero, Hero with Film
+- **Pricing:** Comparison: Side by Side, Pricing: One Price
+- **Company and small pages:** About Page, Coming Soon Page, Contact Page, Maintenance Page, Server Error Page
 
 </details>
 
 <details>
-<summary>Sections and pages for shops and bookings: 64</summary>
+<summary>Sections and pages for apps: 5</summary>
 
-- **Shop:** Artwork to Buy, Buy for Somebody Else, Buy It Again, Catering Request, Checkout Start, Delivery Page, Find a Tariff, Gift Guide, Hire a Thing, Hire for These Dates, I Am Here to Collect, Invoice Page, Last Pieces in Your Size, Made to Your Measures, One Maker's Page, One-Page Checkout, Open a Business Account, Order Ahead for Pick-up, Order Page, Order Samples, Order With a Prescription, Parts From a Drawing, Pay a Bill by Link, Pictures From Buyers, Product Quick View, Put Your Name on It, Register Your Product, Return Rules, Sale at a Set Hour, Send In for Repair, Shop Account Home, Shop Home, Shop Search Results, Tell Me When It's Back, This Week's Box, Trade In Your Old One, Try at Home First, Used but Checked, Wine and Drinks List
-- **Bookings and tickets:** Appointment Booking, Book a Home Visit, Book a Parking Space, Book a Ride, Booking for a Group, Bring the Car In, Check In From Home, Choose Your Season, Class Timetable, Course Catalogue, Court by the Hour, Extras for Your Stay, Find a Person to See, Join the Waiting List, Names for the Tickets, Passes by Day and Age, Place to Stay, Sell Back a Ticket, Showtimes by Film, Ticket Choice, Ticket Pass, Tickets by Time of Entry, Tour and Tasting Page, Use a Voucher, Your Trip Has Changed
-
-</details>
-
-<details>
-<summary>Whole templates: 8</summary>
-
-Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool, Staff Portal, System Monitoring
+- **Sign-in and first steps:** Organisation Sign-in
+- **Settings:** Audit Log, Domains, Roles and Rights, Single Sign-on and Directory
 
 </details>
 
 <details>
-<summary>For developers: 18</summary>
+<summary>Whole templates: 3</summary>
 
-- **Hooks:** useCodeScanner, useEffectBudget, useLocalDatabase, useLocalFile, useMediaDevices, useOutbox, useRevealInvalid with tabs, useServerClock, useServerEvents, useTabLeader, useTabTalk, useTogether
+Customer Management, Help Desk, Identity and Access
+
+</details>
+
+<details>
+<summary>For developers: 16</summary>
+
+- **Hooks:** useCodeScanner, useLocalDatabase, useLocalFile, useMediaDevices, useOutbox, useServerClock, useServerEvents, useTabLeader, useTabTalk, useTogether
 - **Helpers without a page of their own:** Pattern Tiles, Shader Parts, Tile Math, useCanvasLayer, useShaderLayer, useThemeInks
 
 </details>
 
 <details>
-<summary>Themes and styles: 3</summary>
+<summary>Themes and styles: 2</summary>
 
 - **Colour themes:** Pocket
 - **Modes:** System mode
-- **Ready-made styles:** Glows
 
 </details>
 
@@ -528,14 +487,13 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 - [x] The ground: a hook for trees, and one for tables with filters, pages and saved views.
 - [ ] Tree View and File Tree.
 - [x] The data grid: first to read, then to write in its cells, then to copy and paste.
-- [ ] The data grid goes on: rows that come part by part, groups, widths that people drag, and undo for whole rows.
+- [ ] The data grid goes on: rows that come part by part, groups, widths that people drag, and undo for whole rows. Each is a part of its own, so that the grid gets no heavier for an app that doesn't take it: today it is 35 kB of script with everything it needs, and 36 kB is its limit.
 
 **The themes:**
 
 - [x] The theme maker, which makes one from a colour.
-- [x] Eight of the first nine, each with its contrast checked by day and by night. They come earlier, in 1.0.1, and 25 others with them.
+- [x] Eight of the first nine, each with its contrast checked by day and by night. They come earlier, in 1.0.1, and 28 others with them.
 - [ ] The ninth, Pocket, for phones.
-- [ ] The others, in families: calm, strong, warm, cold, for reading, and for screens in the dark.
 - [ ] The panel in which people choose one.
 
 **The stylesheet, for apps without Tailwind CSS:** today it holds every component, about 250 kB when it is compressed.
@@ -549,269 +507,223 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 
 **The docs:**
 
-- [ ] A second address for a part of the docs, because 2,000 pages no longer fit into one website of 1 GB. The old links go on working.
+- [ ] A second address for a part of the docs, or another host for all of them, because 1.1.0 no longer fits into one website of 1 GB. The old links go on working.
 - [ ] Examples that are drawn when somebody comes near them, without anything that jumps.
 - [ ] Lists with a second level, such as maps, health and money, so that 1,000 components are easy to look through.
 
 #### Before it can go out
 
 - [ ] The points above are done or moved, and all pieces have had their second look.
-- [ ] Each of the eight templates tried from its first command to a running website.
+- [ ] Each of the three new templates tried from its first command to a running website.
+- [ ] Whoever has a licence gets the templates of Pro with a command of their own, tried from the purchase to a running website.
 - [ ] The docs weighed again: one website can hold 1 GB.
 - [ ] A last run of the Figma kit, the changelog, every check green, and npm.
 
-### 1.2.0: maps, networks and 4,000 React components
+### 1.2.0: documents, forms, networks and phones
 
-**Goal:** 4,000 or more React components, 24 whole templates, 22,000 or more icons, 1,150 or more fonts, 4,200 or more CSS variables and 110 or more themes.
+**Goal:** 1,100 or more React components, 16 whole templates, 9,000 or more icons, 575 or more fonts, 1,500 or more CSS variables and 43 themes.
 
-- [ ] **About 8,000 more icons.**
-- [ ] **Six more whole templates:** Purchasing, Warehouse, Insurance Claims, Public Services, Charity and Podcast.
-- [ ] **About 80 pieces for buying, stock, claims, offices and documents,** and with them a pivot table and a form builder.
-- [ ] **About 1,250 more React components** that still need a name.
-- [ ] **About 150 more sections for websites,** for many trades and in more shapes.
-- [ ] **About 200 components** for work, travel, health and money, among them a terminal, an emoji picker, a seating plan and a drawing pad.
-- [ ] **About 25 charts,** among them a network graph, a region map and a word cloud.
-- [ ] **About 60 effects** for text, scrolling and backgrounds, and about 30 sets of icons that move.
-- [ ] **About 70 more themes,** and a builder that makes one from a few choices.
-- [ ] **About 350 more fonts.**
+- [ ] **Three more whole templates,** in Pro: Staff Portal, System Monitoring and Project Tool.
+- [ ] **About a hundred React components,** each with its name below: a form builder, a pivot table, an editor made of blocks, more around documents and calls, parts for the frame of a phone app, news for the staff, and learning and testing.
+- [ ] **More charts,** among them a network graph, a region map, a tree diagram and a word cloud.
+- [ ] **A few effects,** for text, cards and backgrounds.
+- [ ] **Whole e-mails,** first a welcome, a receipt and a new password.
+- [ ] **Five more themes,** and a builder that makes one from a few choices.
+- [ ] **About a thousand more icons and 25 more fonts.**
 
-**By name:** 752 to come. [The page on 1.2.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/1.2.0.md) names all of them and says of each what it is. With all of these, there are 2,554 React components.
+**By name:** 119 to come. [The page on 1.2.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/1.2.0.md) names all of them and says of each what it is. With all of these, there are 1,111 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
-| Components | 0 | 0 | 230 |
-| Charts | 0 | 0 | 46 |
-| Effects | 0 | 0 | 91 |
-| Animated icons | 0 | 0 | 69 |
-| Sections and pages for websites | 0 | 0 | 211 |
-| Sections and pages for apps | 0 | 0 | 77 |
-| Sections and pages for shops and bookings | 0 | 0 | 1 |
-| Whole templates | 0 | 0 | 7 |
-| For developers | 0 | 0 | 1 |
-| Themes and styles | 0 | 0 | 19 |
+| Components | 0 | 0 | 79 |
+| Charts | 0 | 0 | 9 |
+| Effects | 0 | 0 | 10 |
+| Sections and pages for websites | 0 | 0 | 4 |
+| Sections and pages for apps | 0 | 0 | 7 |
+| Whole templates | 0 | 0 | 3 |
+| Themes and styles | 0 | 0 | 7 |
 
 Still to come in 1.2.0:
 
 <details>
-<summary>Components: 230</summary>
+<summary>Components: 79</summary>
 
-- **Forms and inputs:** Allocation Editor, Amount per Period, Calculated Field, Calculator, Cascader, Coordinate Field, Daily Allowance, Downtime Log, Drawing Pad, Emoji Picker, Evidence List, Expense Lines, Field Mapper, Filter Input, Formula Bar, Guest Pass, Icon Picker, Interest Picker, Interview Scorecard, Light Control, Lock Control, Parcel Size, Password Maker, Paste Table, Personal Number Field, Posting Code Field, Priority Matrix, Proof of Delivery, Props Panel, Quick Entry, Radius Picker, Redactor, Rich Text Toolbar, Rollout Control, RSVP Card, Score Sheet, Screen Keyboard, Set Logger, Slug Field, Text Checker, Thermostat
-- **Dates and times:** Availability Editor, Availability Grid, Clock, Cycle Calendar, Date Parts Field, Deadline Calculator, Elapsed Time, Event Calendar Resources, Event Details, Period Lock, Schedule Menu
-- **Data display:** Achievement List, Aging Table, Air Quality, Assessed Lines, Audience Questions, Budget List, Business Letter, Calc Sheet, Call Board, Candidate Card, Case Parties, Claim Reserves, Column Summary, Conflict Resolver, Consent List, Controlled Document Head, Cooking Steps, Custom Icon, Data Table Column Menu, Data Table Edit, Data Table Reorder, Departure Board, Deployment Card, Dice Roller, Driving Time, Error Group, Experience Timeline, Habit Grid, Holdings, Icon Corner, Idea Matrix, Lab Results, Layer List, League Table, Medication Plan, Meeting Agenda, Mind Map, Money Illustrations, Name Badge, Objective Tree, Packing List, Permission Illustrations, Permission List, Pick List, Pipeline View, Pivot Table, Queue Ticket, Recurring Payments, Response Viewer, Roadmap, Route Options, Route Steps, Savings Goal, Seating Plan, Share Preview, Shopping List, Signature Proof, Stock Level, Stop List, Swimlane Board, Terminal, Thread Summary, Transit Line, Trip Itinerary, Variance Table, Work Illustrations, Worked Sum, Workload Grid
-- **Media:** Area Editor, Audio Visualizer, Call Bar, Camera Tile, Document Compare, Document Markup, Document Stamp, Document Viewer Panels, Email Viewer, Episode List, Focal Point Picker, Image Hotspots, Image Regions, Live Captions, Map Layers, Marker Cluster, Output Picker, Panorama Viewer, Pen Notebook, Photo Field, Plot Picker, Sign Video, Sleep Timer, Video Dialog, Voice Message, Voicemail List
-- **Navigation:** Column Browser, Easy Language Switch, Environment Switch, Follow Bar, Learning Path, Letter Index, Navbar Search, Scroll Marks
-- **Layout:** Colour Vision Preview, Fold Layout, Margin Comments, Paged Document, Whiteboard Links, Whiteboard Shapes
-- **Overlays:** Chat Launcher, Comment Pins, Dialog Views, Drop Overlay, Figure Definition, Folder Picker, Guided Task, Long Description, Menu Options, Name Clash, Page Outline Check, Print Setup, Report Content, Screen Pen
-- **Feedback:** Answer Suggestions, Data Request, Eligibility Result, Fill Loader, Hint Spot, Install Prompt, Live Cursors, Message Stack, Page Progress, Path Loader, Public Warning, Save and Return, Sender Notice, Trial Status, Upload Queue
-- **Chat and AI:** Assistant Panel, Claim Check, Completion Textarea, Context Usage, Copy Page, Face-to-Face Talk, File Changes, Generated View, Model on the Device, Smart Fill, Source Viewer, Tool Form, Voice Session
-- **Commerce:** Auction Bid, Bill Split, Card Controls, Credit Check, Energy Label, Exchange Quote, Fare Picker, Loan Calculator, Membership Card, Shared Ledger, Stamp Card, Stay Price, Till Receipt
-- **Typography:** Font Picker, Glossary Term, Linked Text, Paged Reader, Prose Components, Reader Settings, Reading Level, Reading View, Rich Message
-- **Tools for themes:** Contrast Report, Theme Builder, Theme Comparison, Theme Panel, Theme Preview, Token Table
-
-</details>
-
-<details>
-<summary>Charts: 46</summary>
-
-Beeswarm Chart, Bubble Map, Cause Loop Diagram, Chart Limit, Chart Maker, Chart Measure, Chord Diagram, Circle Packing, Coalition Builder, Concept Map, Daylight Map, Draw Your Guess, Elevation Chart, Energy Flow, Error Bars, Experiment Result, Function Graph, Icicle Chart, Interval Chart, Meteogram, Network Graph, Pictogram Chart, Polar Area Chart, Price Hours, Quantile Chart, Rain Radar, Reach Map, Region Map, Request Waterfall, Risk in People, Risk Matrix, Season Split Chart, Sharing Curve, Similarity Map, Sleep Chart, Spectrogram, Status Grid, Survival Chart, Test Size Chart, Threshold Chart, Transit Map, Tree Diagram, Two Measure Map, Value Stream, Wind Rose, Word Cloud
+- **Forms and inputs:** Bar over the Keyboard, Block Editor, Cascader, Code Playground, Declaration, Drawing Pad, Emoji Picker, Fill in the Blanks, Icon Picker, Match Pairs, Quiz Question, Rich Text Toolbar, Slug Field
+- **Dates and times:** Availability Editor, Availability Grid, Birthday List, Event Calendar Resources, Event Details, Office Days
+- **Data display:** Data Table Column Menu, Data Table Edit, Data Table Reorder, Error Group, Glance Tile, Gradebook, List Edit Mode, Mind Map, Notice Board, Permission List, Pivot Table, Quiz Review, Read and Confirmed, Roadmap, Terminal, Thread Summary
+- **Media:** Document Compare, Document Markup, Document Viewer Panels, Image Hotspots, Live Captions, Map Layers, Marker Cluster, Video Dialog, Voice Message
+- **Navigation:** App Launcher, Column Browser, Large Title Bar, Navbar Search, Page Stack, Pull-Down Search
+- **Layout:** Margin Comments, Paged Document, Safe Area
+- **Overlays:** Chat Launcher, Comment Pins, Find and Replace, Folder Picker, Hold to Preview, Report Content
+- **Feedback:** Centre Display, Hint Ladder, Install Prompt, Live Cursors, Passcode Screen, Status Pill, Streak, Upload Queue
+- **Chat and AI:** Assistant Panel, Context Usage, File Changes, Tool Form, Voice Session
+- **Commerce:** Loan Calculator, Membership Card
+- **Typography:** Font Picker, Glossary Term, Reader Settings
+- **Tools for themes:** Contrast Report, Theme Builder
 
 </details>
 
 <details>
-<summary>Effects: 91</summary>
+<summary>Charts: 9</summary>
 
-- **Text effects:** Curved Text, Familiar Measure, Glitch Text, Gradient Text: patterns, Handwritten Text, Inline Media, Paced Reader, Proximity Text, Scroll Marquee, Scroll Words, Shadow Text, Split Flap, Text Annotation, Text Behind a Person, Text in a Shape, Text Lens, Title Sequence, Word Links, Writing Demo
-- **Background effects:** Ambient Glow, Blob Shape, Burn-in Guard, Data Ground, Dot Field, Dot Landscape, Filling Ground, Floating Items, Glyph Field, Guide Lines, Horizon, Image Filter, Lamp, Light Blinds, Light Column, Light Curtain, Line Waves, Mist, Moving Pattern, Ornament Frame, Point Network, Product Floor, Scan Beam, Section Divider, Security Pattern, Shader Canvas, Shape Mask, Silk, Skyline, Topography, Weather Effect, Window Shadow
-- **Interactive effects:** Advent Calendar, Assembly Steps, Branching Story, Card Fan, Card Stack, Demo Cursor, Dim Siblings, Dwell Press, Edge Blur, Finds Trail, Glass Panel, Growing Popover, Hold Button, Logo Cycle, Marching Border, Nudge, Page Corner, Page Transition, Peek Through, Pointer Badge, Pointer Parallax, Press Display, Reward Moment, Scroll Compare, Scroll Draw, Scroll Path, Scroll Trace, Shelf of Spines, Slide to Confirm, Sound Along the Page, Stamp Mark, Swipe Deck, Tear-off, Tilt Card layers, Tilted Wall, True Scale Scroll, Try-on Mirror, View in Your Room, Virtual Walk, Zoom Levels
+Bubble Map, Chart Limit, Error Bars, Network Graph, Region Map, Request Waterfall, Status Grid, Tree Diagram, Word Cloud
 
 </details>
 
 <details>
-<summary>Animated icons: 69</summary>
+<summary>Effects: 10</summary>
 
-Alarm State Icon, Animated Access Icons, Animated AI Icons, Animated Baby Icons, Animated Beach Icons, Animated Body Icons, Animated Building Site Icons, Animated Chart Icons, Animated Cleaning Icons, Animated Clothing Icons, Animated Commerce, Animated Cycling Icons, Animated Drink Icons, Animated Emergency Icons, Animated Energy Icons, Animated Factory Icons, Animated Farm Icons, Animated Food Icons, Animated Game Icons, Animated Garden Icons, Animated Giving Icons, Animated Heating Icons, Animated Hotel Icons, Animated Hygiene Icons, Animated Instrument Icons, Animated Kitchen Icons, Animated Laundry Icons, Animated Law Icons, Animated Media Icons, Animated Pet Icons, Animated Public Office Icons, Animated Rescue Icons, Animated Reward Icons, Animated Road Icons, Animated School Icons, Animated Science Icons, Animated Sport Icons, Animated Time Icons, Animated Transit Icons, Animated Warehouse Icons, Animated Water Icons, Animated Winter Sport Icons, Bin Level Icon, Calendar Day Icon, Call State Icon, Car Control Icons, Car Warning Icons, Card Tap Icon, Charging State Icon, Clock Time Icon, Contrast Icon, Dice Icon, Event Answer Icon, Flag Raise Icon, Flame Icon, Gauge Level Icon, Heart Rate Icon, Medal Rank Icon, Passkey State Icon, People Count Icon, Raised Hand Icon, Record State Icon, Rotate Device Icon, Seat State Icon, Shield State Icon, Text Size Icon, Thermometer Level Icon, Traffic Light Icon, Turn Sign Icons
-
-</details>
-
-<details>
-<summary>Sections and pages for websites: 211</summary>
-
-- **Heroes:** Before and After Hero, Calculator Hero, Campaign Hero, Collage Hero, Customer Quote Hero, Download Hero, Flow Hero, Hero over a Silent Film, Hero with Area Check, Hero with Audience Switch, Hero with Floating Cards, Hero with Live Chart, Hero with Player, Hero with Proof, Hero with Questions, Hero with Tabs, Offer Hero, Slides Hero, Two Ways In, Upload Hero
-- **Landing pages:** Landing: Animal Shelter, Landing: Architects, Landing: Author, Landing: Band, Landing: Builder, Landing: Campsite, Landing: Cinema and Stage, Landing: Club and Congregation, Landing: Conference, Landing: Consultancy, Landing: Corner Shop, Landing: Council, Landing: Crowdfunding, Landing: Election Candidate, Landing: Estate Agent, Landing: Farm Shop, Landing: Festival, Landing: Food Truck, Landing: Funeral Home, Landing: Guided Journey, Landing: Holiday Camp, Landing: Holiday Place, Landing: House for Sale, Landing: Housing Association, Landing: Internet Provider, Landing: Language School, Landing: Law Firm, Landing: Library, Landing: Manufacturer, Landing: Money App, Landing: Museum, Landing: Music School, Landing: Newsletter, Landing: Nursery and School, Landing: Open Source, Landing: Photographer, Landing: Podcast, Landing: Product Launch, Landing: Race, Landing: Radio Station, Landing: Removals, Landing: Repair Shop, Landing: Research Group, Landing: Salon, Landing: Self-storage, Landing: Sports Team, Landing: Swimming Pool, Landing: Taxi and Rides, Landing: Therapist, Landing: Trade Association, Landing: Translator, Landing: Venue for Hire, Landing: Vet, Landing: Video Game, Landing: Wedding, Landing: Winery and Brewery, Landing: Zoo and Park, Service Start Page
-- **Headers and footers:** Centred Logo Header, Discount Code Bar, Floating Announcement, Footer with Region Choice, New Service Notice, Official Site Notice, Open in the App Bar, Page Opening with Cover, Page Opening with Sections, Page Opening with Subpages, Preview Bar, Region Suggestion, Rotating Announcements, Section Bar, Ticker Bar, Two-row Site Header
-- **Features:** Bento: Company at a Glance, Bento: Personal Page, Bento: Working Pieces, Features: Annotated Picture, Features: By Role, Features: Cards That Open, Features: Every Device, Features: For Developers, Features: For You or Not, Features: Guided Click-Through, Features: Opening Panels, Features: Pinned Picture, Features: Questions to an Assistant, Features: Searchable List, Features: Sliding Cards, Features: Technical Data, Features: Try It Here, Features: Video with Chapters, Features: What Is Inside, Features: Words Over a Picture, How It Works: First Steps in Code, How It Works: Flow Diagram, How It Works: Stacking Cards, How It Works: Who Does What, Integrations: Directory, Integrations: Hub, Integrations: One Connection, Integrations: Ready-Made Recipes
-- **Pricing:** Comparison: Moving Over, Comparison: One in Place of Many, Comparison: Us and One Other, Comparison: Which One Is Yours, Pricing: By Who and When, Pricing: Choose a Row, Pricing: Credit Packs, Pricing: Fee or Share, Pricing: Usage Calculator
-- **Customers and proof:** Logos: Awards and Memberships, Logos: Marks with a Result, Numbers: Measured Against Others, Numbers: On the Way to a Goal, Numbers: One Claim and One Chart, Press: What Others Wrote, Testimonials: Choose a Person, Testimonials: Gliding Rows, Testimonials: On Film, Testimonials: Ratings with Source
-- **Contact and calls to action:** Appeal Form, Call to Action: Follows Along, Call to Action: Get the App, Call to Action: Inside an Article, Call to Action: Two Ways, Call to Action: What Happens Next, Contact: Report a Problem, Contact: We Call You, Loss Report, Newsletter: Small Window, Questions: Ask Your Own, Questions: By Topic, Questions: Find the Fault, Questions: With Search
-- **Articles and docs:** Article: Part of a Series, Article: Recipe or Instructions, Article: Sources and Changes, Article: Verdict, Blog: Glossary, Download Page, Release Page, Resources: Library, Resources: One Guide, Roadmap Page
-- **Company and small pages:** About: A Letter, About: In Chapters, About: In Pictures, About: Over the Years, Accessibility Statement, After the Treatment, Age Check Page, Animal to Adopt, Audio Tour, Branches Page, Brand Page, Bring a Group, Consultation Page, Exhibitions: Now and Next, Facts by Letter, Feature Page, Funded Project Page, Fundraiser Page, Hall of Fame, Incident Page, Kit for Promoters, Learn a Trade Here, Leave a Legacy, Life Event Guide, Looking for a Home, Missing Notice, No Access Page, Obituary Page, Offline Page, Open Data Page, Press Page, Privacy Page, Publications, Race Results, Representative Page, Security and Trust Page, Take Part in a Study, Team: Cards with a Life Story, Team: Directory, Thank-you Page, The Town's Budget, Trail Page, Visiting Somebody Page, What Is Learnt When, Where the Money Goes, Who We Are, Openly
+- **Text effects:** Curved Text, Glitch Text, Scroll Words
+- **Background effects:** Ambient Glow, Dot Field, Line Waves
+- **Interactive effects:** Card Stack, Page Transition, Slide to Confirm, Swipe Deck
 
 </details>
 
 <details>
-<summary>Sections and pages for apps: 77</summary>
+<summary>Sections and pages for websites: 4</summary>
 
-- **Dashboards:** Dashboard: warehouse
-- **Sign-in and first steps:** ID Card Sign-in
-- **Settings:** Data Source Setup
-- **Work screens:** Application Status, Batch Trace, Bid Comparison, Bills to Pay, Budget Entry, Business Trip Request, Case Page, Change Request, Clause Library, Committee Vote, Contract Page, Data Breach Record, Data Catalogue, Decision Notice, Document Check, Form Builder, Form with Lines, Freight Tracker, Goods Receipt, Invoice Match, Maintenance Plan, Month-End Close, Operator Terminal, Order Waves, Overdue Accounts, Packing Station, Paper Inbox, Payment Run, Performance Review, Price List Editor, Privacy Request Desk, Purchase Order, Purchase Request, Question Pages, Register Search, Reorder Proposals, Returns Desk, Risk Register, Sample Inspection, Serial Letter, Settlement Offer, Stock Count, Supplier Page, Supplier Questionnaire, Territory Planner, Text Template Editor, Visitor Check-in, Work Order, Work Permit
-- **Messages and media:** Your Year with Us
-- **Phone screens:** Phone: a child's screen time, Phone: calendar, Phone: call for help, Phone: charging on the road, Phone: data and minutes, Phone: diary, Phone: first start, Phone: health, Phone: my car, Phone: my work, Phone: on a journey, Phone: on its way, Phone: parking, Phone: photos, Phone: places on a map, Phone: player, Phone: recordings, Phone: scan while shopping, Phone: settings, Phone: shared costs, Phone: tickets and cards, Phone: visit to a customer, Phone: what is new, Put Away
+- **Articles and docs:** Download Page, Release Page
+- **Company and small pages:** Privacy Page, Security and Trust Page
 
 </details>
 
 <details>
-<summary>Sections and pages for shops and bookings: 1</summary>
+<summary>Sections and pages for apps: 7</summary>
 
-- **Shop:** Premium Calculator
-
-</details>
-
-<details>
-<summary>Whole templates: 7</summary>
-
-Charity, Insurance Claims, Podcast, Public Services, Purchasing, Trip Companion, Warehouse
+- **Work screens:** Form Builder, Invoice Match, Purchase Order, Purchase Request
+- **E-mails:** Password Reset Email, Receipt Email, Welcome Email
 
 </details>
 
 <details>
-<summary>For developers: 1</summary>
+<summary>Whole templates: 3</summary>
 
-- **Helpers without a page of their own:** runMany
+Project Tool, Staff Portal, System Monitoring
 
 </details>
 
 <details>
-<summary>Themes and styles: 19</summary>
+<summary>Themes and styles: 7</summary>
 
-- **Colour themes:** Blueprint, Candlelight, Candy, Clay, Concrete, Eclipse, Glasshouse, Graphite, Lagoon, Sketchbook, Sky, Volcano, Volt
-- **Modes:** Brand section, Print mode
-- **Ready-made styles:** Chart palettes, Entrances and exits, Moulded surfaces, Theme gradients
+- **Colour themes:** Blueprint, Candlelight, Clay, Graphite, Sky
+- **Modes:** Print mode
+- **Ready-made styles:** Chart palettes
 
 </details>
 
 #### Step by step
 
-- [ ] One more address for the docs, or another host for all of them, as 4,000 pages don't fit into two websites of 1 GB either.
-- [ ] The components, charts, effects and moving icons. Nearly all of them stand on what is there by then.
-- [ ] The sections for websites.
+- [ ] The components, charts and effects. Nearly all of them stand on what is there by then.
 - [ ] The theme builder with its report on contrast, and the themes.
-- [ ] The rest of the icons, one category after the other. Some have none yet, such as crafts, landmarks, places and professions.
+- [ ] The icons, first for the categories that have none yet, such as crafts, landmarks, places and professions.
 
 #### Before it can go out
 
-- [ ] The docs work at both addresses, and are weighed again.
-- [ ] Each new drawing has had its look, and the package with 22,000 icons is measured in an app.
+- [ ] The points above are done or moved, and all pieces have had their second look.
+- [ ] The docs are weighed again.
+- [ ] Each new drawing has had its look, and the package with 9,000 icons is measured in an app.
 - [ ] A last run of the Figma kit, the changelog, every check green, and npm.
 
-### 1.3.0: 6,000 React components
+### 1.3.0: media, shops, workflows and dashboards
 
-**Goal:** 6,000 or more React components, 30 whole templates, 30,000 or more icons, 1,500 or more fonts, 6,000 or more CSS variables and 180 or more themes.
+**Goal:** 1,200 or more React components, 20 whole templates, 10,000 or more icons, 600 or more fonts, 1,600 or more CSS variables and 48 themes.
 
-- [ ] **About 275 sections and pages for apps and shops,** such as dashboards for single trades, tills, bookings and marketplaces.
-- [ ] **About 175 components** for media, games and single trades, among them an image editor, a video recorder, a crossword and a boarding pass.
-- [ ] **About 25 charts,** among them a stock chart, a family tree, a tournament bracket and a flame graph.
-- [ ] **About 35 effects,** and about 30 sets of icons that move.
-- [ ] **About 1,400 more React components** that still need a name.
-- [ ] **Six more whole templates:** Health Care, Banking, Hotel, Marketplace, Community and Smart Home.
-- [ ] **About 8,000 more icons, 350 more fonts and 70 more themes.**
+- [ ] **Four more whole templates,** in Pro: Event, Course, Warehouse and Hotel.
+- [ ] **About a hundred React components,** each with its name below: an image editor, a video recorder, slides, a canvas for workflows, a sheet for signatures, and dashboards that people arrange themselves.
+- [ ] **More sections and pages for apps and shops,** such as dashboards for single trades, a list of wishes, an order at the table and a plan of shifts.
+- [ ] **More charts,** among them a stock chart, a family tree, a tournament bracket and a flame graph.
+- [ ] **Five more themes, about a thousand more icons and 25 more fonts.**
 
-**By name:** 632 to come. [The page on 1.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/1.3.0.md) names all of them and says of each what it is. With all of these, there are 3,164 React components.
+**By name:** 120 to come. [The page on 1.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/1.3.0.md) names all of them and says of each what it is. With all of these, there are 1,219 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
-| Components | 0 | 0 | 193 |
-| Charts | 0 | 0 | 54 |
-| Effects | 0 | 0 | 53 |
-| Animated icons | 0 | 0 | 36 |
-| Sections and pages for websites | 0 | 0 | 15 |
-| Sections and pages for apps | 0 | 0 | 206 |
-| Sections and pages for shops and bookings | 0 | 0 | 56 |
-| Whole templates | 0 | 0 | 6 |
+| Components | 0 | 0 | 44 |
+| Charts | 0 | 0 | 9 |
+| Effects | 0 | 0 | 8 |
+| Animated icons | 0 | 0 | 4 |
+| Sections and pages for websites | 0 | 0 | 2 |
+| Sections and pages for apps | 0 | 0 | 31 |
+| Sections and pages for shops and bookings | 0 | 0 | 11 |
+| Whole templates | 0 | 0 | 4 |
 | For developers | 0 | 0 | 2 |
-| Themes and styles | 0 | 0 | 11 |
+| Themes and styles | 0 | 0 | 5 |
 
 Still to come in 1.3.0:
 
 <details>
-<summary>Components: 193</summary>
+<summary>Components: 44</summary>
 
-- **Forms and inputs:** Address History, Alarm Panel, Ballot, Blind Control, Body Map, Bulk Rename, Cell Rules, Channel Composer, Charge Planner, Code Finder, Color Wheel, Condition Report, Crossword, Customs Lines, Dental Chart, Dialer, Door Pin, Easing Editor, Estimate Cards, Experience Editor, Feelings Wheel, Gradient Picker, Intake Counter, Journal Entry, Letter Guess, Markdown Field, Math Field, Matrix Field, Mood Log, Number Format Picker, Number Line, Number Puzzle, Paper Form, Pattern Tester, Picture Question, Plate Field, Prescription Form, Price Alert, Pronunciation Check, Reference Builder, Remote Pad, Retention Rule, Scene Picker, Sentence Builder, Shortcut Editor, Shortcut Recorder, Text Labeler, Touch Joystick, Transaction Sorter, Translated Field, Triage Form, Vehicle Picker, Version Bump
-- **Dates and times:** Cron Field, Date Poll, Event Calendar Year, Period Progress, Time Zone Planner, Turn Clock
-- **Data display:** Appliance Status, Blame View, Business Card, Chess Board, Community Illustrations, Compass, Data Table Merged Cells, Data Table Pinned Rows, Dependency Updates, Emergency Card, Endpoint, Fluid Balance, Food Illustrations, Health Illustrations, Helper Slots, Hex Viewer, Home Illustrations, Inventory Grid, Job Timetable, Learning Illustrations, Live Location, Load Plan, Match Timeline, Meal Log, Meal Plan, Memory Cards, Picture Board, Playing Cards, Privacy Facts, Rack Map, Raised Hands, Responsibility Matrix, Room Layout, Rotating Code, Safety Code, Scenario Table, Signing Powers, Skill Matrix, Skill Tree, Stack Trace, Story Map, Tactics Board, Team Line-up, Token Inspector, Training Week, Travel Documents, Travel Illustrations, Vaccination Record, Vehicle Card, Vocabulary List, Waitlist Place, Watch List Match, Watchlist, Webhook Deliveries, Well Plate
-- **Media:** Animated Image, Audio Room, Beat Maker, Call Setup, Document Scanner, Equalizer, Fretboard, Image Adjust, Image Editor, Image Measure, Image Scrub, Image Turntable, Indoor Map, Map Story, Media Trimmer, Metronome, Page Organizer, Piano Keys, Presenter View, Show Notes, Signage Player, Signing Fields, Slide Deck, Stories, Tuner, Video Recorder
-- **Navigation:** Document Tabs, Pinned Bar, Scan Navigation, Swipe Tabs, TV Rail
-- **Layout:** Align Tools, Canvas Rulers, Widget Grid
-- **Overlays:** Device Pairing, Reading Ruler, Sticker Picker
-- **Feedback:** Breathing Guide, Focus Hints, Gesture Hint, Interaction Warning, Issue Report, Level Bar, Loading Screen, Presence Menu, Profile Strength, Shape Loader
-- **Chat and AI:** Assistant Memory, Conversation Map, Prompt Builder, Read Aloud, Test Results, Token Text, Workflow Canvas
-- **Commerce:** Account Statement, Boarding Pass, Growth Calculator, Material Calculator, Offer Summary, Payee Check, Payslip, Personalization Field, Ring Sizer, Shipping Label, Trade Ticket
-- **Typography:** Cross References, Font Axes, Formula, Leader List, Page Search, Parallel Text, Passage Marks, Passage Share, Ruby Text, Superscript, Text Columns, Type Scale Builder, Verse, Vertical Text
-
-</details>
-
-<details>
-<summary>Charts: 54</summary>
-
-Agreement Chart, Arrow Field Chart, Bit Field Diagram, Bracket Chart, Calibration Chart, Chance Limits Chart, Chart Margins, Chart Notes, Chart Sound, Circuit Diagram, Clustered Heatmap, Comfort Chart, Concentric Diagram, Contour Chart, Cost Curve, Cycle Diagram, Family Tree, Flame Graph, Flow Map, Geometry Sketch, Ground Layers, Growth Chart, Hearing Chart, Heart Trace, Hexbin Chart, Histogram Heatmap, Likeness Tree, Molecule Drawing, Order Book, Ownership Chart, Parallel Coordinates, Parliament Chart, Payoff Chart, Peak Chart, Periodic Table, Pitch Chart, Polar Line Chart, Query Plan, Run Splits, Scatter Matrix, Schema Diagram, Sequence Alignment, Set Intersections, Sky Chart, Stock Chart, Storyline Chart, Stream Chart, Sun Arc, Sun Path Chart, Support Map, Syntax Diagram, Ternary Chart, Timing Diagram, Tournament Bracket
+- **Forms and inputs:** Filter Input, Gradient Picker, Markdown Field, Matrix Field, Shortcut Recorder
+- **Dates and times:** Cron Field, Date Poll, Time Zone Planner
+- **Data display:** Business Card, Endpoint, Privacy Facts, Responsibility Matrix, Skill Matrix, Stack Trace, Watchlist, Webhook Deliveries
+- **Media:** Document Scanner, Image Adjust, Image Editor, Media Trimmer, Signing Fields, Slide Deck, Stories, Video Recorder
+- **Navigation:** Document Tabs, Swipe Tabs
+- **Layout:** Widget Grid
+- **Overlays:** Device Pairing, Sticker Picker
+- **Feedback:** Issue Report, Loading Screen, Presence Menu
+- **Chat and AI:** Assistant Memory, Prompt Builder, Read Aloud, Test Results, Workflow Canvas
+- **Commerce:** Account Statement, Boarding Pass, Offer Summary, Shipping Label
+- **Typography:** Formula, Type Scale Builder, Vertical Text
 
 </details>
 
 <details>
-<summary>Effects: 53</summary>
+<summary>Charts: 9</summary>
 
-- **Text effects:** Dot Matrix Text, Drawn Text, Neon Text, Particle Text, Rolling Credits
-- **Background effects:** Bokeh, Crowd Scene, Day Sky, Flag Cloth, Flow Field, Garland, Living Still, Metaballs, Needle Field, Photo Mosaic, Radar Sweep, Vortex, Water Light
-- **Interactive effects:** Balance Beam, Book Cover, Card Ring, Colouring Page, Combination Lock, Counter Scroll, Diorama, Drag Wall, Envelope, Exploded Layers, Foil Card, Folder Card, Greeting Card, Guess the Number, Isometric Stage, Keyboard Map, Leaflet Fold, Loose Cards, Memorial Candle, Package Box, Page Mascot, Pointer Trail, Prize Wheel, Quiz Buzzer, Scale Journey, Scratch Card, Screen Ruler, Scroll Sequence, Section Tone, Spirit Level, Spot the Difference, Tag Sphere, Vertical Dock, Wallet Cards, Zoom Through
+Family Tree, Flame Graph, Histogram Heatmap, Order Book, Parallel Coordinates, Schema Diagram, Stock Chart, Stream Chart, Tournament Bracket
 
 </details>
 
 <details>
-<summary>Animated icons: 36</summary>
+<summary>Effects: 8</summary>
 
-Activity Icon, Align Objects Icon, Animated Development Icons, Animated Device Icons, Animated Editor Icons, Animated Faith Icons, Animated Feast Icons, Animated Stage Icons, Animated Travel Icons, Animated Work Icons, Balance Scale Icon, Ballot Box Icon, Door State Icon, Fan Speed Icon, Gift State Icon, Hourglass Progress Icon, Key Press Icon, Lamp Level Icon, Lift Icon, Mailbox Icon, Moon Phase Icon, Picture In Picture Icon, Plant Growth Icon, Playback Speed Icon, Pointer Mode Icon, Position Accuracy Icon, Puzzle Fit Icon, Room State Icon, Server State Icon, Snap Icon, Stack Order Icon, Storage Level Icon, Tank Level Icon, Ticket State Icon, Umbrella Icon, Wind Direction Icon
-
-</details>
-
-<details>
-<summary>Sections and pages for websites: 15</summary>
-
-- **Heroes:** Hero with Live Activity, Places Hero
-- **Headers and footers:** Side Site Header
-- **Features:** Features: What It Is Made Of, Where It Has Been
-- **Customers and proof:** Numbers: Where We Are
-- **Contact and calls to action:** Call to Action: Bring a Friend, Guest Book
-- **Articles and docs:** Article: In Pictures, Article: Live, Article: The Short Version
-- **Company and small pages:** Old Browser Page, Team: Around the World, Team: Credits, Yearly Report Page
+- **Text effects:** Neon Text, Particle Text
+- **Background effects:** Bokeh, Flow Field, Vortex
+- **Interactive effects:** Pointer Trail, Scratch Card, Scroll Sequence
 
 </details>
 
 <details>
-<summary>Sections and pages for apps: 206</summary>
+<summary>Animated icons: 4</summary>
 
-- **Dashboards:** Dashboard: AI assistants at work, Dashboard: arrange it yourself, Dashboard: billable hours, Dashboard: building site, Dashboard: charity, Dashboard: cloud and AI costs, Dashboard: customer care, Dashboard: event organiser, Dashboard: experiment result, Dashboard: factory line, Dashboard: farm, Dashboard: fleet and deliveries, Dashboard: found by search, Dashboard: gym or studio, Dashboard: health and habits, Dashboard: hiring, Dashboard: home energy, Dashboard: hospital beds, Dashboard: hotel, Dashboard: household money, Dashboard: investments, Dashboard: machines and load, Dashboard: mailings, Dashboard: medical practice, Dashboard: payments, Dashboard: phone queue, Dashboard: posts and channels, Dashboard: product use, Dashboard: rented homes, Dashboard: restaurant, Dashboard: school, Dashboard: security watch, Dashboard: software delivery, Dashboard: stock and orders, Dashboard: use of an API, Dashboard: wall screen, Dashboard: what customers say, Figures: each with its parts, Panel: ask your figures, Panel: chart with what happened, Panel: comparison table, Panel: figure detail, Panel: forecast with assumptions, Panel: how values are spread, Panel: live readings, Panel: map with a list, Panel: objectives and key results, Panel: room left, Panel: status board, Panel: what moved the figure, Report: one sheet to print, Report: send it regularly, Report: the week in words
-- **Sign-in and first steps:** Account Notices, App Consent, Choose a Starting Point, Choose a Workspace, Choose an Account, Create a Workspace, Find your Workspace, Finish your Account, Identity Check, New Terms, Passkey Offer, PIN Sign-in, Sign in on another Device, Sign in or Join, Sign-in Dialog, Sign-in on a Scene, Sign-up in Steps, Sign-up with a Plan, Sign-up with Reasons, Welcome Questions
-- **Settings:** Branding, Cancel a Plan, Connected Apps, Credits and Top-up, Developer Apps, Invite Friends, Invoices, Language and Region, Limit Reached, Mail Preferences, Passkeys and Keys, Payment Method, Payouts, Privacy and Data, Recently Deleted, Retention Schedule, Settings in a Dialog, Support Access, Teams, Theme gallery, Webhooks
-- **Work screens:** Application in Parts, Article Editor, Asset Library, Backlog Planner, Bank Transfer Form, Bed Board, Care Plan, Customer Background Check, Day Route, Dialog in Steps, Disposal Review, Document Signing, Feature Switches, Fill-in Sheet, Floor Plan, Form Answers, Grouped Table, Idea Board, Inspection Form, Job Runs, Leave Planner, Look-up Screen, Matching Screen, Medication Compare, Meeting Page, Nested Table, Order Set, Pages and Notes, Payment Dispute, Places with Map, Print Labels, Query Console, Quick Notes, Record Hub, Record on One Page, Report Builder, Report Library, Results Inbox, Roadmap Screen, Room Planner, Scoring Screen, Share Dialog, Shift Planner, Side Panel Shell, Signing Round, Structure Editor, Survey Pages, Table under a Chart, Template Gallery, Test with Time, Time Sheet, Translation Editor, Version History, Visit Note, Weekly Update, Workbench Shell
-- **AI:** AI: ask your data, AI: beside your app, AI: coding workspace, AI: long research, AI: meeting notes, AI: one run, AI: picture studio, AI: playground, AI: search with an answer, AI: set up an agent, AI: talk, AI: translate, AI: voice studio, AI: workflow editor, Answer Audit
-- **Messages and media:** Call: before you join, Call: calls and people, Call: ringing, Chat: about an order, Chat: what waits for you, Comments: beside a document, Community: forum, Community: group, Community: question, Community: reports, Feed: discover, Feed: photo wall, Feed: plan posts, Feed: reader, Feed: short clips, Mail: full-width list, Mail: letter to many, Mail: write, Music: album or playlist, Music: artist, Photos: your library, Podcast: episode, Profile: colleague, Profile: people you know, Video: browse, Video: live, Video: publish
-- **Phone screens:** Medication Round, Phone: habits, Phone: home controls, Phone: lesson, Phone: membership offer, Phone: notes, Phone: scan, Phone: send money, Phone: training, Phone: weather, Phone: write a post
+Animated Device Icons, Animated Travel Icons, Animated Work Icons, Ticket State Icon
+
+</details>
+
+<details>
+<summary>Sections and pages for websites: 2</summary>
+
+- **Articles and docs:** Article: Live
+- **Company and small pages:** Yearly Report Page
+
+</details>
+
+<details>
+<summary>Sections and pages for apps: 31</summary>
+
+- **Dashboards:** Dashboard: customer care, Dashboard: hiring, Dashboard: hotel, Dashboard: machines and load, Dashboard: restaurant, Dashboard: stock and orders
+- **Sign-in and first steps:** Create a Workspace, Identity Check, Sign in or Join, Welcome Questions
+- **Settings:** Branding, Connected Apps, Invoices, Passkeys and Keys, Webhooks
+- **Work screens:** Asset Library, Document Signing, Report Builder, Shift Planner, Time Sheet, Version History
+- **AI:** AI: coding workspace, AI: long research, AI: workflow editor
+- **Messages and media:** Call: before you join, Community: forum, Mail: write, Photos: your library
 - **E-mails:** Invitation Email, News Email, Payment Failed Email
 
 </details>
 
 <details>
-<summary>Sections and pages for shops and bookings: 56</summary>
+<summary>Sections and pages for shops and bookings: 11</summary>
 
-- **Shop:** Address Book, Ask for a Price, Auction Catalogue, Auction Lot Page, Build a Box, Delivery to Several Places, Delivery Windows, Department Page, Digital Product Page, Gift Card, Gift Cards and Credit, Gift List for an Occasion, Grocery Shop, Help Me Choose, Home to Let, Invoice Editor, Kitchen Screen, Made to Order, Makers from A to Z, Marketplace Home, Offer to Accept, Offers of One Product, Order at the Table, Payment Not Finished, Places to Order From, Points and Rewards, Product Page as a Story, Product Page for Trade, Product Page with Stacked Pictures, Product Questions, Regular Deliveries, Return Page, Review an Order, Saved Things, Second-hand Listing, Sell Something, Seller Page, Shop Search Panel, Shop the Look, Something Is Wrong, Till, Trade Account Home, Trade Order List, Used Vehicle, Wide Product List, Withdraw from a Purchase, Your Downloads
-- **Bookings and tickets:** Book a Stand, Choose Your Pitch, Places to Stay List, Rooms and Rates, Seat Choice, Trips and Fares, Waiting Room, Your Booking, Your Bookings
+- **Shop:** Address Book, Department Page, Gift Card, Invoice Editor, Order at the Table, Points and Rewards, Return Page, Saved Things
+- **Bookings and tickets:** Seat Choice, Trips and Fares, Your Booking
 
 </details>
 
 <details>
-<summary>Whole templates: 6</summary>
+<summary>Whole templates: 4</summary>
 
-Banking, Community, Health Care, Hotel, Marketplace, Smart Home
+Course, Event, Hotel, Warehouse
 
 </details>
 
@@ -823,24 +735,23 @@ Banking, Community, Health Care, Hotel, Marketplace, Smart Home
 </details>
 
 <details>
-<summary>Themes and styles: 11</summary>
+<summary>Themes and styles: 5</summary>
 
-- **Colour themes:** Butter, Chalkboard, Chrome, Copper, Ledger, Storm, Toybox, Tundra, Vinyl
-- **Ready-made styles:** Cut-out shapes, Text lights
+- **Colour themes:** Chalkboard, Copper, Ledger, Storm, Tundra
 
 </details>
 
 #### Step by step
 
-- [ ] The sections and pages for apps and shops that are left.
-- [ ] The components, charts and effects for single trades, media and games.
-- [ ] A count of all goals from the files. Some planned pieces will end as a part of another one, so the plan has more names than the goal needs.
+- [ ] The sections and pages for apps and shops.
+- [ ] The components, charts and effects.
+- [ ] A look at the [ideas without a version](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/later.md), with what people have asked for: which of them come next?
 
 #### Before it can go out
 
-- [ ] 6,000 React components, each with its page, its tests and its second look, and every group at its goal.
-- [ ] 6,000 CSS variables, and 180 themes with their contrast checked.
-- [ ] 30 whole templates, each tried from its first command to a running website.
+- [ ] The points above are done or moved, and all pieces have had their second look.
+- [ ] Every new theme with its contrast checked.
+- [ ] Each of the 20 whole templates tried from its first command to a running website.
 - [ ] A last run of the Figma kit, the changelog, every check green, and npm.
 
 ### Without a version yet

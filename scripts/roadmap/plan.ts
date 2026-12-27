@@ -21,6 +21,9 @@ export const PLAN = "scripts/roadmap/plan.json";
 export const MAKING = "scripts/roadmap/making.json";
 export const ICON_PLAN = "scripts/roadmap/icons.json";
 
+/** In place of a version: pieces that have a name, and that nobody has promised. */
+export const LATER = "later";
+
 /** Pieces by group, then by id: "Name | what it is, in a few words". */
 export type Names = Readonly<Record<string, Readonly<Record<string, string>>>>;
 
@@ -39,8 +42,9 @@ export interface Plan {
   goals: Readonly<Record<string, readonly [number, string]>>;
   /** What each version on the way to a goal shall have: the goal's name, then the versions. */
   steps: Readonly<Record<string, Readonly<Record<string, number>>>>;
-  /** How many React components a group shall have in the last of these versions, by the group or its shelf. */
-  groups: Readonly<Record<string, number>>;
+  /** The rows of the React components by group: a group, or a whole shelf. */
+  groups: readonly string[];
+  /** By version, and what has none under "later". */
   pieces: Readonly<Record<string, Names>>;
   /** Pieces that will be props or parts of one that is there: its id, and what its source has then. */
   additions: Readonly<Record<string, readonly [string, string]>>;
@@ -75,7 +79,7 @@ function json<T>({ root, read }: Pick<Library, "root" | "read">, path: string, e
 }
 
 const nothing = {
-  ...{ goals: {}, steps: {}, groups: {}, pieces: {} },
+  ...{ goals: {}, steps: {}, groups: [], pieces: {} },
   ...{ additions: {}, variables: {}, templates: {} },
 };
 type Files = Pick<Library, "root" | "read">;
@@ -242,7 +246,7 @@ export interface Piece {
   isReact: boolean;
 }
 
-/** By number: 0.10.0 comes after 0.9.0. */
+/** By number: 0.10.0 comes after 0.9.0, and "later" after all of them. */
 export const byVersion = (a: string, b: string) => a.localeCompare(b, "en", { numeric: true });
 
 const minorAfter = (version: string) => {
@@ -258,7 +262,7 @@ export function versionAfter(library: Files, version: string): string {
   const { pieces, templates, variables } = readPlan(library);
   const [planned] = [pieces, templates, variables]
     .flatMap((lists) => Object.keys(lists))
-    .filter((one) => byVersion(one, version) > 0)
+    .filter((one) => one !== LATER && byVersion(one, version) > 0)
     .sort(byVersion);
   return planned ?? minorAfter(version);
 }

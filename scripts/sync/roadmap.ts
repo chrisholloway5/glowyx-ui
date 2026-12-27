@@ -38,6 +38,7 @@ import {
   groupOf,
   groupTitle,
   isSmall,
+  LATER,
   MAKING,
   type Names,
   newNames,
@@ -465,21 +466,22 @@ function goalsOf(
   });
 }
 
-/** The React components by group, each with its goal: a group that has one of its own, or its whole shelf. */
+/** The React components by group: what is out and ready, what a version is to bring, and what is an idea. */
 function groupGoals(
   library: Library,
   released: ReadonlySet<string>,
   pieces: readonly Piece[],
 ): GroupGoal[] {
   const out = library.items.filter(({ id }) => released.has(id)).map(groupOf);
-  return Object.entries(readPlan(library).groups).map(([name, goal]) => {
+  return readPlan(library).groups.map((name) => {
     const own = new Set(shelves[name] ?? [name]);
     const mine = pieces.filter((piece) => piece.isReact && own.has(piece.group));
     const ready = mine.filter(({ state }) => state === "ready").length;
+    const ideas = mine.filter(({ version }) => version === LATER).length;
     return {
-      ...{ title: shelves[name] ? name : groupTitle(name), goal, ready },
+      ...{ title: shelves[name] ? name : groupTitle(name), ready, ideas },
       released: out.filter((group) => own.has(group)).length,
-      named: mine.length - ready,
+      planned: mine.length - ready - ideas,
     };
   });
 }
@@ -523,6 +525,7 @@ export function roadmapParts(library: Library): Record<string, Part> {
       lines: steps.length > 0 ? stepsTable(steps, last.version) : "",
     },
     groups: { lines: groups.length > 0 ? groupsTable(groups, next) : "" },
+    ideas: { words: number(pieces.filter(({ version }) => version === LATER).length) },
     versions: { lines: versionsTable(page, pieces) },
     begun: { lines: begunTable(page) },
     counted: { words: counted ? day(counted) : "" },
