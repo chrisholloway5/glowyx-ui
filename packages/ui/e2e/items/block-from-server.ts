@@ -134,7 +134,9 @@ export function blockFromServer(id: string) {
           `<body><div id="root" data-props="${attribute(props)}">${built.html(props)}</div>${after}${load}</body></html>`,
       }),
     );
-    await page.goto(`${origin}/from-server`, { waitUntil: "domcontentloaded" });
+    // A script waits for the stylesheets above it, and so does the event. Without one nothing would.
+    const waitUntil = hydrate === "never" ? "load" : "domcontentloaded";
+    await page.goto(`${origin}/from-server`, { waitUntil });
     if (hydrate === "now") {
       await page.locator("html[data-hydrated]").waitFor({ state: "attached" });
     }
