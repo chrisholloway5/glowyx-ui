@@ -122,6 +122,8 @@ export const looks = {
     variant: "outline",
     className: "h-auto min-h-10 max-w-full self-start whitespace-normal py-2",
   },
+  /** Puts a theme on the site: one on the card of each theme, in that theme's colours. */
+  "look-use-theme": { part: "Button", className: "gap-1.5" },
 } as const satisfies Readonly<Record<string, Look>>;
 
 export type LookName = keyof typeof looks;
