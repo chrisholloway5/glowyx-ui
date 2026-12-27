@@ -30,6 +30,7 @@ import {
   choicesOf,
   chosenIn,
   rightsTableLabels as defaultLabels,
+  isNarrow,
   mapsOf,
   namesOf,
   nextState,
@@ -71,9 +72,6 @@ export interface RightsTableOwnProps {
 
 export type RightsTableProps = Omit<PartProps<"div">, keyof RightsTableOwnProps | "children"> &
   RightsTableOwnProps;
-
-/** What a rem is now, in pixels. */
-const rootSize = () => Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
 
 /**
  * Roles across, rights down: allowed, denied, from above or only for one's own, with what changed
@@ -127,8 +125,7 @@ export const RightsTable = forwardRef<HTMLDivElement, RightsTableProps>(function
   const corner = useRef<HTMLTableCellElement>(null);
   const ref = useMergedRefs(root, forwardedRef);
   const wide = useRef(0);
-  // By the size of the words: large ones need as much room on a desk as others on a phone.
-  const fit = useCallback(() => setNarrow(wide.current > 0 && wide.current < 36 * rootSize()), []);
+  const fit = useCallback(() => setNarrow(isNarrow(wide.current)), []);
   useAttach(
     root,
     useCallback(
@@ -286,6 +283,7 @@ export const RightsTable = forwardRef<HTMLDivElement, RightsTableProps>(function
                   size="sm"
                   variant={onlyChanged ? "secondary" : "outline"}
                   aria-pressed={onlyChanged}
+                  className="h-auto min-h-8 max-w-full whitespace-normal"
                   onClick={() => {
                     setAt({ ...at, stays: false });
                     setOnlyChanged(!onlyChanged);

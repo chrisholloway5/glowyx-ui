@@ -292,3 +292,11 @@ export const mapsOf = (roles: readonly RightsRole[], groups: readonly RightsGrou
 /** The cell that opened the menu, else the one that Tab reaches. */
 export const backTo = (cell: HTMLElement | null, root: HTMLElement | null) =>
   cell?.isConnected ? cell : root?.querySelector<HTMLElement>("[data-active] button");
+
+/**
+ * Whether there is room for one role alone. By the size of the words: large ones need as much on a
+ * desk as others on a phone.
+ */
+export const isNarrow = (width: number) =>
+  width > 0 &&
+  width < 36 * (Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16);

@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
-import type { RightState, RightsItem, RightsRole } from "./right-source.js";
+import type { RightState, RightsItem, RightsRole, RightsValue } from "./right-source.js";
 import {
+  cellsOf,
   changesOf,
   chooseRight,
+  menuKey,
   nextState,
+  picked,
   rightsTableLabels,
   shownRights,
 } from "./rights-table-rules.js";
@@ -74,5 +77,30 @@ describe("rights table rules", () => {
     // What is there already stays as it is.
     const has = { a: { read: "own" } } as const;
     expect(chooseRight(roles, all, has, role, needy, "allow").next.a?.read).toBe("own");
+  });
+
+  it("marks what isn't saved, and nothing else", () => {
+    const value = { a: { see: "allow", change: "allow" } } as const;
+    const marks = (saved: RightsValue | undefined) =>
+      ["see", "change"].map((id) => {
+        const right = rights.get(id) as RightsItem;
+        return cellsOf(rightsTableLabels, roles, [role], right, value, saved)[0]?.changed;
+      });
+    expect(marks({ a: { see: "allow" } })).toEqual([false, true]);
+    expect(marks(undefined)).toEqual([false, false]);
+  });
+
+  it("says what a choice switched on besides", () => {
+    const say = (right: string, state: RightState) =>
+      picked(rightsTableLabels, roles, rights, {}, role, rights.get(right) as RightsItem, state)[2];
+    expect(say("delete", "allow")).toBe("A, Delete: allowed. Also on: Change, See");
+    expect(say("see", "allow")).toBe("A, See: allowed");
+  });
+
+  it("asks for the menu with its key and with Shift and F10, and not with Shift alone", () => {
+    const asks = (key: string, shiftKey: boolean) =>
+      menuKey({ key, shiftKey, repeat: false, preventDefault: () => {} });
+    expect([asks("ContextMenu", false), asks("F10", true)]).toEqual([true, true]);
+    expect([asks("F10", false), asks("Tab", true)]).toEqual([false, false]);
   });
 });
