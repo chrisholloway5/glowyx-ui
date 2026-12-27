@@ -131,6 +131,39 @@ test("goes from the news to the page of one of them, and on to the next", async 
   await expect(page).toHaveURL(/\/changelog\/?$/);
 });
 
+test("opens an address with a place in it below the header, with scripts and without", async ({
+  page,
+  browser,
+}) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const quiet = await context.newPage();
+  /** How far the place stands below the header. */
+  const below = (on: Page, place: string) =>
+    on.evaluate((of) => {
+      const top = (what: string) => document.querySelector(what)?.getBoundingClientRect();
+      return (top(of)?.top ?? 0) - (top("[data-slot=navbar]")?.bottom ?? 0);
+    }, place);
+  for (const [path, place] of [
+    ["/changelog/", "#print"],
+    ["/changelog/", "#by-mail"],
+    ["/terms/", "#paying"],
+    ["/", "#start"],
+  ] as const) {
+    for (const width of [1280, 390]) {
+      const where = `${path}${place} at ${width}`;
+      await page.setViewportSize({ width, height: 800 });
+      await open(page, `${path}${place}`);
+      await expect.poll(() => below(page, place), where).toBeGreaterThanOrEqual(0);
+      await expect(page.locator(place)).toBeInViewport();
+      await quiet.setViewportSize({ width, height: 800 });
+      await openTemplate(quiet, { id, show: `${path}${place}` }, { scripts: false });
+      expect(await below(quiet, place), `${where}, without scripts`).toBeGreaterThanOrEqual(0);
+      await expect(quiet.locator(place)).toBeInViewport();
+    }
+  }
+  await context.close();
+});
+
 test("asks for an address for the news by mail, and says that the sample sends nothing", async ({
   page,
 }) => {

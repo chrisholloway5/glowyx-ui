@@ -6,6 +6,22 @@
 /* `dark:` follows the class that ThemeScript sets, and not the device: whoever chooses the day gets its pictures. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * How high the header is. It stands here, and not only in the script that measures it, so that an address with a
+ * place in it, such as /changelog#print, opens below the header.
+ */
+html {
+  --glowyx-inset-top: 4.0625rem;
+  /* biome-ignore lint/complexity/noImportantStyles: over the style attribute, where the script adds its own measure to this one */
+  scroll-padding-top: calc(var(--glowyx-inset-top) + 0.5rem) !important;
+}
+@media (scripting: none) and (width < 48rem) {
+  /* The links stand below the logo. */
+  html {
+    --glowyx-inset-top: 5rem;
+  }
+}
+
 /* Copying needs a script. Where none runs, a button for it would do nothing. */
 @media (scripting: none) {
   [data-slot="copy-button"] {
