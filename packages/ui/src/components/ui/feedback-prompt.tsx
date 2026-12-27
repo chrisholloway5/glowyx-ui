@@ -696,9 +696,10 @@ const IconScale = forwardRef<HTMLDivElement, IconScaleProps>(function IconScale(
             className={cn(
               stepClasses,
               size === "sm" ? "w-8 after:absolute after:-inset-1.25 after:content-['']" : "w-10",
-              // A face fills its circle, a thumb stands in it.
+              // A face fills its circle, a thumb stands in it. By its width alone: with a height in percent as well Safari
+              // makes the circle 2px higher than wide.
               scale === "faces"
-                ? "[&_svg]:size-full"
+                ? "[&_svg]:h-auto [&_svg]:w-full"
                 : size === "sm"
                   ? "[&_svg]:size-4"
                   : "[&_svg]:size-4.5",

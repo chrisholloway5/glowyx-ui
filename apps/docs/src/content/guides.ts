@@ -122,6 +122,28 @@ export const guideList = [
     keywords: ["a11y", "wcag", "screen reader", "keyboard", "contrast", "axe", "aria-label"],
   },
   {
+    slug: "other-languages",
+    title: "Other languages",
+    searchTitle: "Using the components in other languages",
+    description:
+      "Give the components your words, keep them in one file, and write dates, numbers and prices in the language of the page.",
+    keywords: [
+      "i18n",
+      "translate",
+      "translation",
+      "language",
+      "locale",
+      "internationalization",
+      "localization",
+      "l10n",
+      "labels",
+      "german",
+      "french",
+      "spanish",
+      "plural",
+    ],
+  },
+  {
     slug: "right-to-left",
     title: "Right to left",
     searchTitle: "Right-to-left pages",

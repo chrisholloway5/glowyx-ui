@@ -9,22 +9,13 @@ const time = (page: Page) =>
     .locator("video")
     .evaluate((video: HTMLVideoElement) => video.currentTime);
 const ready = (page: Page) => expect(film(page)).toContainText("0:00 / 0:20");
-const noFilm = (browserName: string) =>
-  test.skip(
-    browserName === "webkit" && process.platform === "linux",
-    "it plays films only with what the system has for that",
-  );
 const barOf = async (page: Page) => {
   const box = await film(page).locator("[data-slot=media-seek-control]").boundingBox();
   if (!box) throw new Error("There is no seek bar.");
   return box;
 };
 
-test("plays, and the keys of the page work only inside", { tag: "@engines" }, async ({
-  page,
-  browserName,
-}) => {
-  noFilm(browserName);
+test("plays, and the keys of the page work only inside", { tag: "@engines" }, async ({ page }) => {
   await open(page);
   await ready(page);
   await page.getByRole("button", { name: "Outside" }).focus();
@@ -40,11 +31,7 @@ test("plays, and the keys of the page work only inside", { tag: "@engines" }, as
   await expect.poll(() => time(page)).toBeGreaterThan(10);
 });
 
-test("a drag goes to the place under the pointer", { tag: "@engines" }, async ({
-  page,
-  browserName,
-}) => {
-  noFilm(browserName);
+test("a drag goes to the place under the pointer", { tag: "@engines" }, async ({ page }) => {
   await open(page);
   await ready(page);
   const bar = await barOf(page);

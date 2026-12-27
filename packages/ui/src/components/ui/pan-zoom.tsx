@@ -295,7 +295,9 @@ export const PanZoom = forwardRef<HTMLElement, PanZoomProps>(function PanZoom(
   // What shows all of it goes on doing so in a frame of another size, such as the whole screen, and when it grows itself.
   const wasWhole = useRef(false);
   useIsomorphicLayoutEffect(() => {
-    if (wasWhole.current) fit();
+    // Not while it is on its way to another view, of which nothing may be drawn yet.
+    const isMoving = moving.current?.style.willChange === "transform";
+    if (wasWhole.current && !isMoving) fit();
   }, [room.width, room.height, content.width, content.height]);
   useIsomorphicLayoutEffect(() => {
     wasWhole.current = isMeasured && isWhole;

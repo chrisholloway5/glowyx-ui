@@ -1,22 +1,17 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
+import { needs } from "./engines.js";
+import { type Drag, filesDragged } from "./file-drag.js";
 import { itemPage } from "./page.js";
 
 const { open } = itemPage("use-file-drop");
 
-type Step = "dragEnter" | "dragOver" | "drop" | "dragCancel";
-
-/** Drags files of this computer, as from its desktop. Only Chromium can be asked to. */
+/** The same with the ids of the page. */
 async function dragger(page: Page, files: string[]) {
-  const client = await page.context().newCDPSession(page);
-  const data = { items: [], files, dragOperationsMask: 1 };
-  return async (type: Step, testId: string, y = 0.5) => {
-    const box = await page.getByTestId(testId).boundingBox();
-    if (!box) throw new Error(`${testId} isn't drawn`);
-    const at = { x: box.x + box.width / 2, y: box.y + box.height * y };
-    await client.send("Input.dispatchDragEvent", { type, ...at, data });
-  };
+  const drag = await filesDragged(page, files);
+  return (type: Parameters<Drag>[0], testId: string, y?: number) =>
+    drag(type, page.getByTestId(testId), y);
 }
 
 function write(folder: string, name: string): string {
@@ -66,7 +61,9 @@ test("keeps the page when a file is dropped beside the area", async ({ page }, i
 
 test("reads a dropped folder, more than a hundred files and the folders in it", async ({
   page,
+  browserName,
 }, info) => {
+  needs("a dropped folder", browserName);
   await open(page, "Page");
   const book = join(info.outputDir, "Book");
   for (let n = 1; n <= 120; n++) write(book, `page ${n}.txt`);

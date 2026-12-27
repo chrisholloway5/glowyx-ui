@@ -29,7 +29,17 @@ async function serve(page: Page) {
   const asked = { film: 0, broken: 0 };
   await page.route("**/film.wav", (route) => {
     asked.film++;
-    return route.fulfill({ contentType: "audio/wav", body: silence() });
+    const film = silence();
+    // From where the browser asks, as every server of films does: else WebKit can't begin again at the end.
+    const from = Number(/^bytes=(\d+)-/.exec(route.request().headers().range ?? "")?.[1] ?? -1);
+    const headers = { "accept-ranges": "bytes", "content-type": "audio/wav" };
+    if (from < 0) return route.fulfill({ headers, body: film });
+    const range = `bytes ${from}-${film.length - 1}/${film.length}`;
+    return route.fulfill({
+      status: 206,
+      headers: { ...headers, "content-range": range },
+      body: film.subarray(from),
+    });
   });
   await page.route("**/broken.*", (route) => {
     asked.broken++;

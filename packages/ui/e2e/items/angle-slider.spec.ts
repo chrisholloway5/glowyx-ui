@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { fingersOn } from "./fingers.js";
 import { itemPage } from "./page.js";
 
 const { open } = itemPage("angle-slider");
@@ -100,12 +101,9 @@ test.describe("with a finger", () => {
 
   /** Playwright has a tap only; this is what the browser itself gets from the glass. */
   async function swipe(page: Page, from: { x: number; y: number }, by: number) {
-    const glass = await page.context().newCDPSession(page);
+    const glass = await fingersOn(page);
     const touch = (type: "touchStart" | "touchMove" | "touchEnd", y?: number) =>
-      glass.send("Input.dispatchTouchEvent", {
-        type,
-        touchPoints: y === undefined ? [] : [{ x: from.x, y }],
-      });
+      glass(type, y === undefined ? [] : [{ x: from.x, y }]);
     await touch("touchStart", from.y);
     for (let step = 1; step <= 8; step++) await touch("touchMove", from.y + (by * step) / 8);
     await touch("touchEnd");

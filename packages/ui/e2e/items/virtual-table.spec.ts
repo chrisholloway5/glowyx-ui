@@ -15,17 +15,20 @@ const scrollBy = (box: Locator, by: number) =>
 /** The drawn rows: their number, colour and place in the box. */
 const seen = (page: Page, name: string) =>
   rows(page, name).evaluateAll((all) =>
-    all.map((row) => {
-      const box = row.closest("table")?.parentElement?.getBoundingClientRect() as DOMRect;
-      const { top, bottom } = row.getBoundingClientRect();
-      return {
-        at: Number(row.getAttribute("aria-rowindex")),
-        id: Number(row.querySelector("th")?.textContent),
-        fill: getComputedStyle(row).backgroundColor,
-        top: top - box.top,
-        bottom: bottom - box.top,
-      };
-    }),
+    // Some may have gone since they were looked for.
+    all
+      .filter(({ isConnected }) => isConnected)
+      .map((row) => {
+        const box = row.closest("table")?.parentElement?.getBoundingClientRect() as DOMRect;
+        const { top, bottom } = row.getBoundingClientRect();
+        return {
+          at: Number(row.getAttribute("aria-rowindex")),
+          id: Number(row.querySelector("th")?.textContent),
+          fill: getComputedStyle(row).backgroundColor,
+          top: top - box.top,
+          bottom: bottom - box.top,
+        };
+      }),
   );
 const widths = (page: Page, name: string) =>
   table(page, name)

@@ -151,6 +151,7 @@ for (const [width, size, props] of [
   }) => {
     await page.setViewportSize({ width, height: 700 });
     await openPiece(page, show, { props });
+    await page.addStyleTag({ content: "body{font-family:Arial!important}" });
     await page.evaluate((size) => {
       document.documentElement.style.fontSize = `${size}%`;
       window.scrollTo(0, 1400);

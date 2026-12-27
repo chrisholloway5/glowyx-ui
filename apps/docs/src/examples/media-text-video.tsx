@@ -50,8 +50,8 @@ export default function MediaTextVideo() {
   return (
     <div className="flex flex-col items-center gap-6 text-center">
       <MediaText
-        // Yours is a file: <video src="/tide.mp4" poster="/tide.jpg" autoPlay muted loop playsInline />.
-        media={<video ref={video} poster={poster} autoPlay muted loop playsInline />}
+        // Yours is a file: src="/tide.mp4". The tabIndex is for Firefox, which stops at every video with Tab.
+        media={<video ref={video} poster={poster} autoPlay muted loop playsInline tabIndex={-1} />}
         paused={paused}
         render={<p />}
         className="font-black text-6xl leading-none tracking-tight sm:text-8xl"

@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { type Finger, fingersOn } from "./fingers.js";
 
 const open = fixture("../items/pull-to-refresh.fixture", "body { margin: 0 }");
 
@@ -51,12 +52,12 @@ test("whoever is at the top sees what is new", { tag: "@engines" }, async ({ pag
 test.describe("with a finger", () => {
   test.use({ hasTouch: true, viewport: { width: 390, height: 700 } });
 
-  /** Real touches, which the browser may take to scroll. Chromium only. */
+  /** Real touches, which the browser may take to scroll. */
   async function finger(page: Page) {
-    const session = await page.context().newCDPSession(page);
+    const glass = await fingersOn(page);
     let at = { x: 0, y: 0 };
-    const send = (type: "touchStart" | "touchMove" | "touchEnd", touchPoints: object[]) =>
-      session.send("Input.dispatchTouchEvent", { type, touchPoints: touchPoints as never });
+    const send = (type: "touchStart" | "touchMove" | "touchEnd", touchPoints: Finger[]) =>
+      glass(type, touchPoints);
     return {
       async down(x: number, y: number) {
         at = { x, y };

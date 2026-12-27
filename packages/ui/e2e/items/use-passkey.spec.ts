@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { needs } from "./engines.js";
 import { itemPage } from "./page.js";
 
 const { open } = itemPage("use-passkey");
@@ -41,7 +42,11 @@ async function addDevice(page: Page) {
     session.send("WebAuthn.setAutomaticPresenceSimulation", { authenticatorId, enabled: true });
 }
 
-test("a passkey is made and signs in, past a quiet request that waits", async ({ page }) => {
+test("a passkey is made and signs in, past a quiet request that waits", async ({
+  page,
+  browserName,
+}) => {
+  needs("a passkey", browserName);
   // First the device: without one, a browser without a window turns the quiet request down.
   const answerFromNowOn = await addDevice(page);
   await openAtLocalhost(page);
@@ -61,9 +66,11 @@ test("a passkey is made and signs in, past a quiet request that waits", async ({
   await expect(page.getByRole("button", { name: "Sign in" })).toBeFocused();
 });
 
-test("at an address without a domain nothing is offered", async ({ page }) => {
+test("at an address without a domain nothing is offered", async ({ page, browserName }) => {
   await open(page, "Account");
   await expect(page.getByTestId("support")).toHaveText("none");
   await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page.getByRole("status")).toContainText("insecure");
+  // Playwright's WebKit has no passkeys at any address, unlike Safari.
+  const reason = browserName === "webkit" ? "unsupported" : "insecure";
+  await expect(page.getByRole("status")).toContainText(reason);
 });

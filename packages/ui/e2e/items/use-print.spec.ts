@@ -2,6 +2,7 @@ import { expect, type Page, test } from "@playwright/test";
 import type { UsePrintOptions } from "../../src/hooks/use-print.js";
 import { pagesWith } from "../../test/pdf.js";
 import { fixture } from "../support.js";
+import { needs } from "./engines.js";
 
 const open = fixture("../items/use-print.fixture");
 const tag = "@engines";
@@ -40,7 +41,8 @@ test("only the element is on paper, at the top of the sheet", { tag }, async ({ 
   expect(await page.locator("[data-glowyx-print]").count()).toBe(0);
 });
 
-test("a long list in boxes that scroll runs over several sheets", async ({ page }) => {
+test("a long list in boxes that scroll runs over several sheets", async ({ page, browserName }) => {
+  needs("sheets of paper", browserName);
   await open(page);
   await print(page, "list");
   const pdf = await page.pdf({ format: "A4" });
@@ -88,7 +90,9 @@ const sheetsOf = async (page: Page) => {
 
 test("an auto sheet is as long as the element, and the page stays where it was", async ({
   page,
+  browserName,
 }) => {
+  needs("sheets of paper", browserName);
   await open(page);
   const scroller = page.locator("#scroller");
   await scroller.evaluate((element) => element.scrollTo(0, 150));
@@ -102,7 +106,8 @@ test("an auto sheet is as long as the element, and the page stays where it was",
   expect(sheets[0]?.[1]).toBeLessThan(340);
 });
 
-test("an auto sheet fits what is hidden on the screen", async ({ page }) => {
+test("an auto sheet fits what is hidden on the screen", async ({ page, browserName }) => {
+  needs("sheets of paper", browserName);
   await open(page);
   await print(page, "paper", { page: "80mm auto" });
   await expect(page.getByTestId("paper")).toBeHidden();

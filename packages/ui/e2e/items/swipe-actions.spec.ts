@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { fingersOn } from "./fingers.js";
 import { itemPage } from "./page.js";
 
 const { open } = itemPage("swipe-actions");
@@ -234,13 +235,9 @@ test.describe("with a finger", () => {
 
   /** Slides a finger from one place to another, and lifts it after a rest. */
   async function slide(page: Page, from: { x: number; y: number }, dx: number, dy: number) {
-    const glass = await page.context().newCDPSession(page);
+    const glass = await fingersOn(page);
     const finger = (type: "touchStart" | "touchMove" | "touchEnd", share?: number) =>
-      glass.send("Input.dispatchTouchEvent", {
-        type,
-        touchPoints:
-          share === undefined ? [] : [{ x: from.x + dx * share, y: from.y + dy * share }],
-      });
+      glass(type, share === undefined ? [] : [{ x: from.x + dx * share, y: from.y + dy * share }]);
     await finger("touchStart", 0);
     for (let step = 1; step <= 10; step++) await finger("touchMove", step / 10);
     await page.waitForTimeout(150);
@@ -291,15 +288,19 @@ test.describe("with a finger", () => {
     await open(page, "Mail");
     const more = page.getByRole("button", { name: "Actions for Ben" });
     expect((await more.boundingBox())?.width).toBe(1);
-    const glass = await page.context().newCDPSession(page);
+    const glass = await fingersOn(page);
     const at = await middle(page, "Ben");
-    await glass.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [at] });
+    await glass("touchStart", [at]);
     await expect(page.getByRole("menuitem")).toHaveCount(3);
-    await glass.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await glass("touchEnd", []);
     await page.getByRole("menuitem", { name: "Flag" }).tap();
     expect(await done(page)).toBe("flag Ben;");
-    await page.keyboard.press("Tab");
+    // With the keys, as somebody does it: Firefox tells a focus that a script gives by what was used last.
+    await expect(page.getByRole("menu")).toHaveCount(0);
     await more.focus();
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Shift+Tab");
+    await expect(more).toBeFocused();
     await expect.poll(async () => (await more.boundingBox())?.width).toBeGreaterThan(24);
   });
 });

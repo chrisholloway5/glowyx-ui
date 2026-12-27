@@ -75,7 +75,11 @@ test("Tab passes over the trigger, and closes a card at its end", async ({ page 
 test("the focus comes back from a hovered card that goes after a press in it", async ({ page }) => {
   await open(page);
   await trigger(page, "Mara").hover();
-  await card(page, "About Mara").getByRole("button", { name: "Follow" }).click();
+  const about = card(page, "About Mara");
+  await expect(about).toBeVisible();
+  // At rest: Playwright scrolls the page for a button that moves, which closes a hovered card.
+  await expect.poll(() => about.evaluate((el) => el.getAnimations().length)).toBe(0);
+  await about.getByRole("button", { name: "Follow" }).click();
   await page.mouse.move(600, 700, { steps: 5 });
   await expect(page.getByRole("dialog")).toBeHidden();
   await expect(trigger(page, "Mara")).toBeFocused();

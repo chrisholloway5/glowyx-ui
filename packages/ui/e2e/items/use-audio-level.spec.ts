@@ -16,7 +16,7 @@ test("two meters hear one player, once it plays @engines", async ({ page, browse
   const said: string[] = [];
   page.on("console", (message) => said.push(message.text()));
   await open(page);
-  expect(await level(page, "player")).toBe(0);
+  await expect.poll(() => level(page, "player")).toBe(0);
   // A press first, as somebody makes who starts a player.
   await page.locator("body").click();
   await page.locator("audio").evaluate((audio: HTMLAudioElement) => audio.play());

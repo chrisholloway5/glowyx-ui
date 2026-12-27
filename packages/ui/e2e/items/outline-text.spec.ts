@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { needs } from "./engines.js";
 import { expectNothingMoves, itemPage, picture, pieces } from "./page.js";
 
 const { open } = itemPage("outline-text");
@@ -298,7 +299,8 @@ test("prints the outline without its ink, black on white in dark mode too", asyn
 test.describe("in forced colours", () => {
   test.use({ contextOptions: { forcedColors: "active" } });
   // In the dark theme the letters' own colour is nearly that of the page here, which is white.
-  test("the letters are normal ones, in the dark theme too", async ({ page }) => {
+  test("the letters are normal ones, in the dark theme too", async ({ page, browserName }) => {
+    needs("forced colours", browserName);
     const root = await open(page, "View", { dark: true });
     await expect(ink(root)).toBeHidden();
     const found = await darkness(page, root);

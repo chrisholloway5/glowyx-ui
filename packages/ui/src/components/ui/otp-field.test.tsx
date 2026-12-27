@@ -206,6 +206,31 @@ describe("OTPField", () => {
     expect(tries).toEqual(["111111"]);
   });
 
+  it("knows the end of a code from the next try, both written by an input method in Firefox", async () => {
+    const tries: string[] = [];
+    render(<Checked tries={tries} />);
+    const write = (at: number, character: string) => {
+      fireEvent.compositionStart(box(at));
+      // As the browser does, past React.
+      const { set } = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value") ?? {};
+      set?.call(box(at), character);
+      fireEvent.compositionEnd(box(at), { data: character });
+      fireEvent(
+        box(at),
+        new InputEvent("input", { bubbles: true, inputType: "insertCompositionText" }),
+      );
+    };
+    await userEvent.click(box(0));
+    for (const [at, character] of [..."234561"].entries()) write(at, character);
+    expect(tries).toEqual(["234561"]);
+    expect(code()).toBe("234561");
+    // The same one again begins the next.
+    write(5, "1");
+    expect(code()).toBe("1_____");
+    for (const [at, character] of [..."23456"].entries()) write(at + 1, character);
+    expect(tries).toEqual(["234561", "123456"]);
+  });
+
   it("goes on to the next box when a phone types the character that is there already", async () => {
     render(<OTPField aria-label="Code" defaultValue="123456" />);
     await userEvent.click(box(1));

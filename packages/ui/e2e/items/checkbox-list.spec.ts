@@ -10,7 +10,9 @@ const places = (page: Page) =>
     .locator("[data-slot=checkbox-list-item]")
     .evaluateAll((all) =>
       all.map((row) => {
-        const { x, y } = row.getBoundingClientRect();
+        // Of rows in columns WebKit counts empty boxes in at the start of the list, which nobody sees.
+        const seen = [...row.getClientRects()].find(({ width }) => width > 0);
+        const { x, y } = seen ?? row.getBoundingClientRect();
         return [Math.round(x), Math.round(y)] as const;
       }),
     );

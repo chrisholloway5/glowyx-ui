@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { needs } from "./engines.js";
 import { contrastNextToText, itemPage } from "./page.js";
 
 const { open } = itemPage("model-mark");
@@ -20,7 +21,9 @@ for (const dark of [false, true]) {
 
 test("letters don't blot out the outline of a small hexagon in forced colours", async ({
   page,
+  browserName,
 }) => {
+  needs("forced colours", browserName);
   await page.emulateMedia({ forcedColors: "active" });
   const root = await open(page, "Letters");
   // The browser puts a plate behind all text that it colours itself.

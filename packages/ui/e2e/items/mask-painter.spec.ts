@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { fingersOn } from "./fingers.js";
 
 const open = fixture("../items/mask-painter.fixture");
 
@@ -248,12 +249,12 @@ test.describe("by fingers", () => {
   test("one paints, two move and zoom and leave no mark", async ({ page }) => {
     await open(page);
     const at = await placeOf(page);
-    const cdp = await page.context().newCDPSession(page);
-    const touch = (type: string, ...places: Places) =>
-      cdp.send("Input.dispatchTouchEvent", {
-        type: type as "touchStart",
-        touchPoints: places.map(([x, y], id) => ({ x: at(x, y)[0], y: at(x, y)[1], id })),
-      });
+    const glass = await fingersOn(page);
+    const touch = (type: "touchStart" | "touchMove" | "touchEnd", ...places: Places) =>
+      glass(
+        type,
+        places.map(([x, y], id) => ({ x: at(x, y)[0], y: at(x, y)[1], id })),
+      );
     await touch("touchStart", [500, 400]);
     await touch("touchStart", [500, 400], [700, 400]);
     await touch("touchMove", [400, 400], [800, 400]);

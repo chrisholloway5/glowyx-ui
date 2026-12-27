@@ -4,6 +4,7 @@ import { npmVersion } from "../content/on-npm.ts";
 import { nameRegistry } from "../content/recipes.ts";
 import { shadcnFiles } from "../content/shadcn-files.ts";
 import { REGISTRY_URL } from "../content/site.ts";
+import { OLDEST_TYPESCRIPT } from "../content/typescript.ts";
 import { items } from "../lists/items.ts";
 import { CodeBlock } from "../site/code-block";
 import { A, GuideLink, List, Names, Snippet } from "../site/guide-parts";
@@ -102,8 +103,9 @@ export const guide: Guide = {
       content: (
         <>
           <P>
-            Glowyx UI needs React 18.2 or later. The oldest browsers it supports are Chrome and Edge
-            111, Safari 16.4 and Firefox 128, the same as Tailwind CSS v4.
+            Glowyx UI needs React 18.2 or later, and TypeScript {OLDEST_TYPESCRIPT} or later if you
+            use TypeScript. The oldest browsers it supports are Chrome and Edge 111, Safari 16.4 and
+            Firefox 128, the same as Tailwind CSS v4.
           </P>
           <InstallCommand command="npm install glowyx-ui" what="the npm command" />
           <P>

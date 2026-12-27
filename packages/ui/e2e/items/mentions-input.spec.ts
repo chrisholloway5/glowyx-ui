@@ -1,6 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import { test as withClipboard } from "../clipboard.js";
 import { settled } from "../support.js";
+import { needs } from "./engines.js";
 import { itemPage } from "./page.js";
 
 const { open } = itemPage("mentions-input");
@@ -31,8 +32,8 @@ test("Undo and Redo know what was chosen, with its id", { tag: "@engines" }, asy
   await expect(stored(page)).toHaveText("Hi @[Adam Keller](user:13)");
 });
 
-withClipboard("a mention goes from one field to the other", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => {});
+withClipboard("a mention goes from one field to the other", async ({ page, browserName }) => {
+  needs("a format of its own in the clipboard", browserName);
   await open(page, "Two");
   await box(page).click();
   await page.keyboard.press("ControlOrMeta+a");
@@ -49,8 +50,11 @@ withClipboard("a mention goes from one field to the other", async ({ page, conte
   await expect(page.getByTestId("shown").locator("[data-trigger='@']")).toHaveText("@Ada Moreau");
 });
 
-// Only Chromium lets a test compose, as the keyboards of most phones do with every word.
-test("a row that is pressed takes the place of a word that is still composed", async ({ page }) => {
+test("a row that is pressed takes the place of a word that is still composed", async ({
+  page,
+  browserName,
+}) => {
+  needs("a word being composed", browserName);
   await open(page, "Plain");
   await box(page).click();
   await page.keyboard.type("Hi @");

@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { computedColor, fixture } from "../support.js";
+import { needs } from "./engines.js";
 
 const open = fixture("../items/overlay-frame.fixture");
 
@@ -107,7 +108,8 @@ test("all of the window scrolls when little height is left", async ({ page }) =>
 
 test.describe("in forced colours", () => {
   test.use({ forcedColors: "active" });
-  test("the lines are always there", async ({ page }) => {
+  test("the lines are always there", async ({ page, browserName }) => {
+    needs("forced colours", browserName);
     await open(page);
     const [above, below] = await linesOf(parts(page, "short").body);
     expect(above).toBe(below);

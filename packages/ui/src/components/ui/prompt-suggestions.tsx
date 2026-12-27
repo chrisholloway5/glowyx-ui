@@ -286,7 +286,7 @@ export const PromptSuggestion = forwardRef<HTMLElement, PromptSuggestionProps>(
           "flex min-w-0",
           itemClasses[layout],
           // One after the other. Nothing hides them where this isn't known.
-          "transition-[opacity,translate] duration-150 nth-2:delay-40 nth-3:delay-80 nth-[n+4]:delay-120 starting:translate-y-1 starting:opacity-0 motion-reduce:transition-none",
+          "transition-[opacity,translate] duration-150 nth-2:delay-40 nth-3:delay-80 nth-[n+4]:delay-120 starting:translate-x-0 starting:translate-y-1 starting:opacity-0 motion-reduce:transition-none",
         )}
       >
         <BaseButton

@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { pagesWith } from "../../test/pdf.js";
+import { needs } from "./engines.js";
 import { openPiece } from "./page.js";
 
 const tag = "@engines";
@@ -90,7 +91,7 @@ test("offers after a reload what was begun, and fills in nothing by itself", {
   await expect(box(page, "Name")).toHaveValue("");
 });
 
-test("shows the answer where the form began, and prints the enquiry alone", async ({ page }) => {
+test("shows the answer where the form began", { tag }, async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 700 });
   await openPiece(page, show);
   await fill(page);
@@ -99,7 +100,14 @@ test("shows the answer where the form began, and prints the enquiry alone", asyn
   await expect(title).toBeFocused();
   await expect(title).toBeInViewport();
   await expect(page.getByText("nothing was sent")).toBeVisible();
+});
 
+test("prints the enquiry alone", async ({ page, browserName }) => {
+  needs("sheets of paper", browserName);
+  await page.setViewportSize({ width: 1280, height: 700 });
+  await openPiece(page, show);
+  await fill(page);
+  await button(page, "Send the enquiry").click();
   // The dialog of a browser without a window never comes, so the paper is taken while it would be open.
   await page.evaluate(() => {
     window.print = () => {};

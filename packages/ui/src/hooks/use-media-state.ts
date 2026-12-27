@@ -154,7 +154,8 @@ export function createMediaStore(): MediaStore {
         refresh();
       }, WAIT);
     }
-    const seekable = rangesOf(media.seekable);
+    // Before the length is known there is nowhere to go, and WebKit on Linux, once asked, takes the length for 0.
+    const seekable = readyState > 0 ? rangesOf(media.seekable) : [];
     const [first] = seekable;
     const last = seekable[seekable.length - 1];
     return {

@@ -54,6 +54,8 @@ test("a press jumps, a selection doesn't", async ({ page }) => {
   await goTo(page, 1);
   await line(page, 2).getByText("This is what").click();
   await expect(line(page, 2).locator("[aria-current]")).toBeVisible();
+  // Firefox marks nothing where the mouse is outside the window.
+  await line(page, 4).scrollIntoViewIfNeeded();
   const words = await line(page, 4).locator("[data-slot=transcript-words]").boundingBox();
   if (!words) throw new Error("The line isn't there.");
   await page.mouse.move(words.x + 4, words.y + 8);

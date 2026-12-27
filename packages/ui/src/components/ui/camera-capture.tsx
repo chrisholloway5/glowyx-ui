@@ -885,6 +885,8 @@ export const CameraCapture = forwardRef<HTMLElement, CameraCaptureProps>(functio
             data-slot="camera-capture-video"
             aria-label={labels.preview}
             aria-hidden={view === "review" || undefined}
+            // Firefox stops at every video with Tab.
+            tabIndex={-1}
             muted
             autoPlay
             playsInline

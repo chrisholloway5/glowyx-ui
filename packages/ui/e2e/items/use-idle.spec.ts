@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { placesOnScreen } from "./engines.js";
 import { itemPage } from "./page.js";
 
 const { open } = itemPage("use-idle");
@@ -9,6 +10,7 @@ test("hears a mouse, but not a script that scrolls, and tells the other tab", as
 }) => {
   await open(page, "Page");
   const other = await context.newPage();
+  await placesOnScreen(other);
   await open(other, "Page");
   const here = expect(page.locator("output").first());
   const there = expect(other.locator("output").first());

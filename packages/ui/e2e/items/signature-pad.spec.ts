@@ -1,6 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import type { Signature, SignaturePadHandle } from "glowyx-ui";
 import { fixture } from "../support.js";
+import { fingersOn } from "./fingers.js";
 
 declare global {
   interface Window {
@@ -95,19 +96,12 @@ test("ink is all there after the phone was turned, and back at its size after th
 test.describe("with a finger", () => {
   test.use({ hasTouch: true });
 
-  test("the page stands still while one signs, and scrolls beside the pad", async ({
-    page,
-    browserName,
-  }) => {
-    test.skip(browserName !== "chromium", "Only Chromium lets a test swipe.");
+  test("the page stands still while one signs, and scrolls beside the pad", async ({ page }) => {
     await open(page);
-    const client = await page.context().newCDPSession(page);
+    const glass = await fingersOn(page);
     const swipe = async (x: number, y: number) => {
       const send = (type: "touchStart" | "touchMove" | "touchEnd", at?: number) =>
-        client.send("Input.dispatchTouchEvent", {
-          type,
-          touchPoints: at === undefined ? [] : [{ x, y: at }],
-        });
+        glass(type, at === undefined ? [] : [{ x, y: at }]);
       await send("touchStart", y);
       for (let i = 1; i <= 8; i++) await send("touchMove", y - i * 12);
       await send("touchEnd");

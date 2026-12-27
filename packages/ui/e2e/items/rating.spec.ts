@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { fingersOn } from "./fingers.js";
 
 const open = fixture("../items/rating.fixture");
 
@@ -77,12 +78,9 @@ test.describe("with a finger", () => {
     const from = await middle(whole.getByRole("radio", { name: "1 star" }));
     const to = await middle(whole.getByRole("radio", { name: "4 stars" }));
     // Playwright has a tap only; this is what the browser itself gets from the glass.
-    const glass = await page.context().newCDPSession(page);
+    const glass = await fingersOn(page);
     const touch = (type: "touchStart" | "touchMove" | "touchEnd", x?: number) =>
-      glass.send("Input.dispatchTouchEvent", {
-        type,
-        touchPoints: x === undefined ? [] : [{ x, y: from.y }],
-      });
+      glass(type, x === undefined ? [] : [{ x, y: from.y }]);
     await touch("touchStart", from.x);
     for (let step = 1; step <= 6; step++)
       await touch("touchMove", from.x + ((to.x - from.x) * step) / 6);

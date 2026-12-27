@@ -10,17 +10,22 @@ async function open(page: Page, address: string): Promise<void> {
   await render(page);
 }
 
-// Only Chromium has a permission for it that a test can give.
-test("holds a real lock, and says so when the browser refuses", async ({ page, context }) => {
+test("holds a real lock, and says so when the browser refuses", async ({
+  page,
+  context,
+  browserName,
+}) => {
   await open(page, "https://glowyx.test/");
   const keep = page.getByRole("button");
   const says = expect(page.getByRole("status"));
   await says.toHaveText("supported true, active false, no error");
-  await keep.click();
-  await says.toHaveText("supported true, active false, NotAllowedError");
-
-  await keep.click();
-  await context.grantPermissions(["screen-wake-lock"]);
+  // Only Chromium has a permission for it. The others hold the lock at the first press.
+  if (browserName === "chromium") {
+    await keep.click();
+    await says.toHaveText("supported true, active false, NotAllowedError");
+    await keep.click();
+    await context.grantPermissions(["screen-wake-lock"]);
+  }
   await keep.click();
   await says.toHaveText("supported true, active true, no error");
   await keep.click();

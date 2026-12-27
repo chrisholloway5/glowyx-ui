@@ -96,6 +96,8 @@ function createCaptions(): CaptionsStore {
   let last: TextTrack | null = null;
   let settles = 0;
   let state = initial;
+  /** The tracks that have been on. Off again, that is somebody's will. */
+  const known = new WeakSet<TextTrack>();
 
   const listTracks = () =>
     Array.from(element?.textTracks ?? []).filter(
@@ -130,7 +132,10 @@ function createCaptions(): CaptionsStore {
       const mode = track === current ? on : off ? "disabled" : track.mode;
       if (track.mode !== mode) track.mode = mode;
     }
-    if (current) last = current;
+    if (current) {
+      last = current;
+      known.add(current);
+    }
     const given = looks[looks.length - 1];
     const look = given
       ? { size: choice.size ?? given.size, backdrop: choice.backdrop ?? given.backdrop }
@@ -176,6 +181,15 @@ function createCaptions(): CaptionsStore {
     for (const track of tracks) if (track.mode !== "disabled") track.mode = "disabled";
   }
 
+  /** WebKit reads the mark `default` and leaves the track off: whoever made the page wants it seen. */
+  function onLoaded(): void {
+    onNews();
+    if (state.current || choice.language !== undefined) return;
+    const marked = Array.from(element?.querySelectorAll("track") ?? []).find((t) => t.default);
+    const track = state.tracks.find((t) => t === marked?.track);
+    if (track && !known.has(track)) apply(state.tracks, track);
+  }
+
   function onNews(): void {
     settles = Date.now() + SETTLES;
     refresh();
@@ -188,7 +202,7 @@ function createCaptions(): CaptionsStore {
     list?.[how]?.("addtrack", onNews);
     list?.[how]?.("removetrack", refresh);
     media[how]("loadstart", onNews);
-    media[how]("loadedmetadata", onNews);
+    media[how]("loadedmetadata", onLoaded);
     for (const type of windowEvents) media[how](type, refresh);
   }
 

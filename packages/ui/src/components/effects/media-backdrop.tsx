@@ -153,6 +153,8 @@ function Film({ films, running, onError }: FilmProps) {
     <video
       ref={ref as RefObject<HTMLVideoElement>}
       data-media-backdrop-film={state === "shown" ? "shown" : ""}
+      // Firefox stops at every video with Tab.
+      tabIndex={-1}
       muted
       loop
       playsInline

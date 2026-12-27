@@ -600,7 +600,7 @@ export const FeedNew = forwardRef<HTMLElement, FeedNewProps>(function FeedNew(
       data-slot="feed-new"
       className={cn(
         "rounded-full shadow-[0_0.5rem_1.5rem_-0.375rem_color-mix(in_oklab,var(--glow-1,--theme(--color-primary))_60%,transparent)]",
-        "transition-[opacity,translate,background-color] duration-200 starting:opacity-0 motion-safe:starting:-translate-y-full",
+        "transition-[opacity,translate,background-color] duration-200 starting:opacity-0 motion-safe:starting:translate-x-0 motion-safe:starting:-translate-y-full",
         className,
       )}
       {...props}

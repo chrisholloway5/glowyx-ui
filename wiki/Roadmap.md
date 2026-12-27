@@ -110,6 +110,7 @@ And these, which are there once:
 
 - [ ] For 0.4.0: a command that says whether a component you copied has been mended since, and shows what changed.
 - [ ] For 0.4.0: the whole catalogue as data, with the props, variables and examples of every component in one file, for editors and other tools.
+- [ ] For 0.4.0: one provider that gives all components their words, so that a language is set in a single place.
 - [ ] For 0.5.0: themes from and into the common file format for design tokens.
 - [ ] For 0.5.0: the docs of a version as one file to take along.
 - [ ] For 0.6.0: pictures of every component before and after a change, so that we see when a look moves by mistake.
@@ -704,8 +705,8 @@ Each of them goes through the same steps:
 - [x] A page with the changes of each version, and a feed of them.
 - [x] Every page says which version it describes.
 - [x] A guide to forms with React Hook Form and Zod, and to sending them to a server.
-- [ ] A guide to other languages: which words the components bring, and how to keep yours in one file.
-- [ ] The oldest TypeScript that works, tried and written down.
+- [x] A guide to other languages: which words the components bring, and how to keep yours in one file.
+- [x] The oldest TypeScript that works, tried and written down.
 - [ ] React 18 tried in a browser, with the keyboard and in forms.
 
 #### Before it can go out

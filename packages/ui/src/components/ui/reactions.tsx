@@ -314,6 +314,18 @@ export const ReactionButton = forwardRef<HTMLButtonElement, ReactionButtonProps>
     const rest = useRef<ReturnType<typeof setTimeout>>(undefined);
     const rested = useRef(false);
     useEffect(() => () => clearTimeout(rest.current), []);
+    // The names that a finger has called up stay when it is lifted, until it touches something else. An iPhone tells
+    // the tooltip nothing of a tap beside everything that can be pressed.
+    useEffect(() => {
+      if (!open) return;
+      const button = drawn.current?.closest("button");
+      const page = drawn.current?.ownerDocument ?? document;
+      const close = ({ pointerType, target }: PointerEvent) => {
+        if (pointerType !== "mouse" && !button?.contains(target as Node)) setOpen(false);
+      };
+      page.addEventListener("pointerdown", close, true);
+      return () => page.removeEventListener("pointerdown", close, true);
+    }, [open]);
 
     // As it is written, since whoever speaks to the computer says what they see.
     const label = words.reaction({ name, count: counts.short(count) });

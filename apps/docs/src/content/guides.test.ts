@@ -9,6 +9,7 @@ import { guideHref, guideList } from "./guides";
 import { allPages } from "./pages";
 import { readSnippet, recipes } from "./recipes";
 import { readRepo, repoRoot } from "./repo";
+import { WORDS } from "./words";
 
 const drawn = new Map<string, DrawnGuide>();
 beforeAll(async () => {
@@ -72,7 +73,7 @@ describe("Every guide", () => {
         [...page.querySelectorAll("a[href]")]
           .map((link) => link.getAttribute("href") ?? "")
           .filter((href) => {
-            if (href.startsWith("https://")) return false;
+            if (href.startsWith("https://") || href === WORDS) return false;
             const [address = "", hash] = href.split("#");
             const path = address === "" ? own : address.replace(/\/?$/, "/");
             if (!there.has(path)) return true;
@@ -88,7 +89,7 @@ describe("Every guide", () => {
       [...text.matchAll(/import \{([^}]*)\} from "glowyx-ui"/g)].flatMap(([, list = ""]) =>
         list
           .split(",")
-          .map((name) => name.trim())
+          .map((name) => name.trim().replace(/ as \w+$/, ""))
           .filter(Boolean),
       ),
     );

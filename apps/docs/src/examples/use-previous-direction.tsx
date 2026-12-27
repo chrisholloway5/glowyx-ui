@@ -20,8 +20,8 @@ export default function UsePreviousDirection() {
           key={index}
           className={`transition duration-300 starting:opacity-0 motion-reduce:transition-none ${
             forward
-              ? "starting:translate-x-8 rtl:starting:-translate-x-8"
-              : "starting:-translate-x-8 rtl:starting:translate-x-8"
+              ? "starting:translate-x-8 starting:translate-y-0 rtl:starting:-translate-x-8"
+              : "starting:-translate-x-8 starting:translate-y-0 rtl:starting:translate-x-8"
           }`}
         >
           <p className="text-muted-foreground text-sm">

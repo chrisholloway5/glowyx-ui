@@ -50,16 +50,22 @@ async function compare(page: Page) {
 
 test("read and written again, 48 gradients give the picture that the browser gave", async ({
   page,
+  browserName,
 }) => {
   await open(page);
   const all = await compare(page);
   expect(all).toHaveLength(48);
   expect(all.filter(({ copy }) => copy > 1)).toEqual([]);
-  expect(all.filter(({ fallback }) => fallback > 12)).toEqual([]);
-  expect(all.filter(({ colorAt }) => colorAt > 12)).toEqual([]);
+  // Safari's gradients cut off what sRGB doesn't have before they mix, and its `color-mix` after it. The
+  // test below holds ours against that.
+  const asMixed = all.filter(({ css }) => browserName !== "webkit" || !css.includes("0.7 0.25"));
+  expect(asMixed.filter(({ fallback }) => fallback > 12)).toEqual([]);
+  expect(asMixed.filter(({ colorAt }) => colorAt > 12)).toEqual([]);
 });
 
-test("a white or a clear end takes the other's hue, as color-mix has it", async ({ page }) => {
+test("a white or a clear end takes the other's hue, and colours beyond sRGB mix, as color-mix has it", async ({
+  page,
+}) => {
   await open(page);
   const far = await page.evaluate(() => {
     const { mixes } = window as unknown as { mixes: { css: string; ours: string }[] };
@@ -76,6 +82,6 @@ test("a white or a clear end takes the other's hue, as color-mix has it", async 
       return Math.max(...seen(ours).map((channel, i) => Math.abs(channel - (theirs[i] ?? 0))));
     });
   });
-  expect(far).toHaveLength(20);
+  expect(far).toHaveLength(25);
   expect(Math.max(...far)).toBeLessThan(8);
 });

@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { fingersOn } from "./fingers.js";
 
 const open = fixture("../items/chart-selection-box.fixture");
 
@@ -72,22 +73,19 @@ test.describe("by touch", () => {
   test.use({ hasTouch: true, viewport: { width: 390, height: 700 } });
 
   async function slide(page: Page, from: [number, number], to: [number, number]) {
-    const client = await page.context().newCDPSession(page);
+    const glass = await fingersOn(page);
     const start = await placeOf(page, ...from);
     const end = await placeOf(page, ...to);
-    await client.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [start] });
+    await glass("touchStart", [start]);
     for (let step = 1; step <= 6; step++) {
-      await client.send("Input.dispatchTouchEvent", {
-        type: "touchMove",
-        touchPoints: [
-          {
-            x: start.x + ((end.x - start.x) * step) / 6,
-            y: start.y + ((end.y - start.y) * step) / 6,
-          },
-        ],
-      });
+      await glass("touchMove", [
+        {
+          x: start.x + ((end.x - start.x) * step) / 6,
+          y: start.y + ((end.y - start.y) * step) / 6,
+        },
+      ]);
     }
-    await client.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await glass("touchEnd", []);
   }
 
   test("a finger scrolls until Select is pressed, and then draws", async ({ page }) => {

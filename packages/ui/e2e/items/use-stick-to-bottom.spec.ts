@@ -61,7 +61,9 @@ test("the keyboard lets go, and scrollToEnd follows again", async ({ page }) => 
 test("holds still while text is selected", async ({ page }) => {
   const log = await open(page, "Log");
   await expect.poll(() => left(log)).toBe(0);
-  await log.getByText("Line 39").dblclick();
+  // On the word: beside it, Safari marks nothing.
+  await log.getByText("Line 39").dblclick({ position: { x: 8, y: 8 } });
+  expect(await page.evaluate(() => String(getSelection()).trim())).not.toBe("");
   const before = await top(log);
   // Not with the mouse, which would take the selection away.
   await page.getByRole("button", { name: "Grow" }).evaluate((el: HTMLElement) => el.click());

@@ -60,6 +60,8 @@ const greys = [
   ["#222", "gold"],
   ["oklch(1 0 none)", "oklch(0.5 0.15 250)"],
   ["blue", "transparent"],
+  // And colours that a usual screen doesn't have, which Safari mixes otherwise in a gradient.
+  ["oklch(0.7 0.25 150)", "oklch(0.7 0.3 330)"],
 ] as const;
 
 function App() {

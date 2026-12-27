@@ -106,6 +106,13 @@ export interface PageChecks {
   settle?: number;
 }
 
+/** What Firefox says of a page that has nothing wrong. */
+export const isOfFirefox = (text: string) =>
+  // Of each that changes while it scrolls: where a menu goes along with its button, or rows are drawn on the way.
+  /scroll-linked positioning effect/.test(text) ||
+  // Of Playwright's own script, which looks at a page with touch before it has loaded.
+  text.includes("chrome://juggler/");
+
 /**
  * items/<slug>.fixture.tsx, whose exported components are its scenes: rendered to HTML in Node, and
  * hydrated in the page from the built package, with styles.css and no Tailwind. Call this once at the
@@ -124,8 +131,7 @@ export function itemPage(slug: string) {
     errors.length = 0;
     page.on("pageerror", (error) => errors.push(String(error)));
     page.on("console", (message) => {
-      // Firefox's advice on every page where a menu goes along with its button while a box scrolls.
-      if (/scroll-linked positioning effect/.test(message.text())) return;
+      if (isOfFirefox(message.text())) return;
       if (message.type() === "error" || message.type() === "warning") errors.push(message.text());
     });
   });
@@ -161,7 +167,7 @@ export function itemPage(slug: string) {
             `<!doctype html><html lang="en" dir="${dir}" class="${dark ? "dark" : ""}"><head>` +
             `<meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${scene}</title><link rel="icon" href="data:,">` +
             `<style>${styles}</style><style>body{margin:0;background:var(--background);` +
-            `color:var(--foreground);font-family:Georgia,serif}${host === "reset" ? reset : ""}</style>${head ? built.html(head) : ""}</head>` +
+            `color:var(--foreground);font-family:Georgia,'Liberation Serif',serif}${host === "reset" ? reset : ""}</style>${head ? built.html(head) : ""}</head>` +
             `<body><div id="root" data-scene="${scene}">${built.html(scene)}</div>${load}</body></html>`,
         }),
       );

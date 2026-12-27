@@ -171,8 +171,8 @@ const baseClasses = cn(
 );
 
 const sideClasses = {
-  top: "starting:-translate-y-2 data-ending-style:-translate-y-2",
-  bottom: "starting:translate-y-2 data-ending-style:translate-y-2",
+  top: "starting:translate-x-0 starting:-translate-y-2 data-ending-style:-translate-y-2",
+  bottom: "starting:translate-x-0 starting:translate-y-2 data-ending-style:translate-y-2",
 };
 
 const strategyClasses = {

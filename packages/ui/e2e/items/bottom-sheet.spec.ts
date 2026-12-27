@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { fingersOn } from "./fingers.js";
 
 const load = fixture("../items/bottom-sheet.fixture");
 
@@ -42,12 +43,9 @@ async function show(page: Page, name: string) {
 async function slide(page: Page, element: Locator, at: number, distance: number) {
   const box = await element.boundingBox();
   if (!box) throw new Error("It isn't drawn");
-  const cdp = await page.context().newCDPSession(page);
+  const glass = await fingersOn(page);
   const finger = (type: "touchStart" | "touchMove" | "touchEnd", y?: number) =>
-    cdp.send("Input.dispatchTouchEvent", {
-      type,
-      touchPoints: y === undefined ? [] : [{ x: 200, y }],
-    });
+    glass(type, y === undefined ? [] : [{ x: 200, y }]);
   const from = box.y + at;
   await finger("touchStart", from);
   const step = Math.sign(distance) * 10;
@@ -100,23 +98,28 @@ test("a finger takes it to the nearest height, and off the screen", async ({ pag
   await expect(sheet).toBeHidden();
 });
 
-test("a mouse drags it by the handle, and a press on that goes up", async ({ page }) => {
-  const { handle, height } = await show(page, "Heights");
-  await expect.poll(height).toBe(200);
-  const middle = async () => {
-    const box = await handle.boundingBox();
-    if (!box) throw new Error("It isn't drawn");
-    return [box.x + box.width / 2, box.y + box.height / 2] as const;
-  };
-  const [x, y] = await middle();
-  await page.mouse.move(x, y);
-  await page.mouse.down();
-  await page.mouse.move(x, y - 190, { steps: 10 });
-  await page.waitForTimeout(150);
-  await page.mouse.up();
-  await expect.poll(height).toBe(400);
-  await page.mouse.click(...(await middle()));
-  await expect.poll(height).toBe(776);
+test.describe("without a touch screen", () => {
+  // On one, Playwright's Firefox sends no pointer events for a mouse.
+  test.use({ hasTouch: false, isMobile: false });
+
+  test("a mouse drags it by the handle, and a press on that goes up", async ({ page }) => {
+    const { handle, height } = await show(page, "Heights");
+    await expect.poll(height).toBe(200);
+    const middle = async () => {
+      const box = await handle.boundingBox();
+      if (!box) throw new Error("It isn't drawn");
+      return [box.x + box.width / 2, box.y + box.height / 2] as const;
+    };
+    const [x, y] = await middle();
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x, y - 190, { steps: 10 });
+    await page.waitForTimeout(150);
+    await page.mouse.up();
+    await expect.poll(height).toBe(400);
+    await page.mouse.click(...(await middle()));
+    await expect.poll(height).toBe(776);
+  });
 });
 
 test("a scrolled body scrolls back before the sheet moves", async ({ page }) => {

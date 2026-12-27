@@ -185,6 +185,7 @@ jobs:
       - run: npm run sync
       - run: npm run build
       - run: npm run package:check
+      - run: node scripts/package/check-typescript.ts
 
   registry:
     name: Copy registry

@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { needs } from "./engines.js";
 import { itemPage } from "./page.js";
 
 const { open } = itemPage("generated-label");
@@ -123,7 +124,9 @@ test("the surface has no light in a wireframe @engines", async ({ page }) => {
 
 test("in forced colours the tag has a line around it, and the surface no light", async ({
   page,
+  browserName,
 }) => {
+  needs("forced colours", browserName);
   await page.emulateMedia({ forcedColors: "active" });
   await open(page, "InAField");
   const line = await part(page, "tag").evaluate((element) => {

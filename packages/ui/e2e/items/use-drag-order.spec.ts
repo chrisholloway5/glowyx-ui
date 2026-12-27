@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { type Finger, fingersOn } from "./fingers.js";
 import type {} from "./use-drag-order.fixture.js";
 
 const open = fixture("../items/use-drag-order.fixture");
@@ -251,12 +252,9 @@ test.describe("with a finger", () => {
   test.use({ hasTouch: true });
 
   const touch = async (page: Page) => {
-    const client = await page.context().newCDPSession(page);
-    return (type: "touchStart" | "touchMove" | "touchEnd", x = 0, y = 0) =>
-      client.send("Input.dispatchTouchEvent", {
-        type,
-        touchPoints: type === "touchEnd" ? [] : [{ x, y }],
-      });
+    const glass = await fingersOn(page);
+    return (type: "touchStart" | "touchMove" | "touchEnd", x = 0, y = 0, next?: Finger) =>
+      glass(type, type === "touchEnd" ? [] : [{ x, y }], next && [next]);
   };
 
   test("scrolls over tiles, and drags one after a rest", async ({ page }) => {
@@ -265,8 +263,8 @@ test.describe("with a finger", () => {
     await page.getByTestId("tiles").scrollIntoViewIfNeeded();
     let { x, y } = await middleOf(page.getByTestId("t4"));
     const before = await page.evaluate(() => window.scrollY);
-    await finger("touchStart", x + 30, y + 20);
-    for (let by = 10; by <= 100; by += 10) await finger("touchMove", x + 30, y + 20 - by);
+    await finger("touchStart", x + 30, y + 20, { x: x + 30, y: y + 10 });
+    for (let by = 20; by <= 100; by += 10) await finger("touchMove", x + 30, y + 20 - by);
     await finger("touchEnd");
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before + 40);
     expect(await moves(page)).toEqual([]);

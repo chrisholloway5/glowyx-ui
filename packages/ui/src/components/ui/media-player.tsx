@@ -591,6 +591,8 @@ export const MediaElement = forwardRef<HTMLMediaElement, MediaElementProps>(func
       preload: "metadata",
       controls: native,
       "aria-label": native ? label : undefined,
+      // Else Firefox stops at the bare picture with Tab, where nothing says what it is.
+      tabIndex: native ? undefined : -1,
       // Without it an iPhone plays every video over the whole screen.
       ...(video && { playsInline: true }),
     },

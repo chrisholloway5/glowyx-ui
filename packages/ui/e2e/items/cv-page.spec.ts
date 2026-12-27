@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { pagesWith } from "../../test/pdf.js";
+import { needs } from "./engines.js";
 import { openPiece } from "./page.js";
 
 const tag = "@engines";
@@ -8,7 +9,11 @@ const open = (page: Page, mode?: "dark") =>
 
 const margin = { top: "15mm", right: "15mm", bottom: "15mm", left: "15mm" };
 
-test("prints on two sheets, and no heading stands alone at the end of one", async ({ page }) => {
+test("prints on two sheets, and no heading stands alone at the end of one", async ({
+  page,
+  browserName,
+}) => {
+  needs("sheets of paper", browserName);
   await open(page);
   // Each heading in a colour of its own, and the first words after it in another.
   const count = await page.locator("section").evaluate((section) => {

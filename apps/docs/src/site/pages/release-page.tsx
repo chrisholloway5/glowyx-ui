@@ -3,6 +3,7 @@ import { GITHUB_URL } from "../../content/site.ts";
 import { withBasePath } from "../base-path";
 import { Changes } from "../changes";
 import { DocsPage } from "../docs-page";
+import { Fold } from "../fold";
 import type { NavPage } from "../nav";
 import { PageNavLinks } from "../page-nav";
 import { SubHeading, TextLink } from "../prose";
@@ -20,13 +21,14 @@ function PartOf({ part }: { part: Part }) {
       {blocks.length > 0 ? <Changes blocks={blocks} /> : null}
       {groups.map((group) =>
         folds ? (
-          <details key={group.id} className="changes-group">
-            <summary>
-              <h3 id={group.id}>{group.title}</h3>
-              <span>{changesIn({ ...group, groups: [] })}</span>
-            </summary>
+          <Fold
+            key={group.id}
+            id={group.id}
+            title={group.title}
+            note={changesIn({ ...group, groups: [] })}
+          >
             <Changes blocks={group.blocks} />
-          </details>
+          </Fold>
         ) : (
           <div key={group.id} className="flex flex-col gap-3">
             <SubHeading id={group.id}>{group.title}</SubHeading>

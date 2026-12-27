@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { fingersOn } from "./fingers.js";
 
 const open = fixture("../items/use-event-drag.fixture");
 const everywhere = { tag: "@engines" };
@@ -140,9 +141,7 @@ test.describe("with a finger", () => {
 
   /** Real touches, which scroll as those of a phone do. */
   const finger = async (page: Page) => {
-    const session = await page.context().newCDPSession(page);
-    const touch = (type: "touchStart" | "touchMove" | "touchEnd", points: object[]) =>
-      session.send("Input.dispatchTouchEvent", { type, touchPoints: points as never });
+    const touch = await fingersOn(page);
     return {
       down: (x: number, y: number) => touch("touchStart", [{ x, y }]),
       move: async (from: number, x: number, to: number) => {
@@ -154,8 +153,7 @@ test.describe("with a finger", () => {
     };
   };
 
-  test("scrolls when it moves at once, and drags after a rest", async ({ page, browserName }) => {
-    test.skip(browserName !== "chromium", "only Chromium takes real touches from a test");
+  test("scrolls when it moves at once, and drags after a rest", async ({ page }) => {
     await open(page);
     const scroller = page.getByTestId("scroller");
     const scrolled = () => scroller.evaluate((el) => el.scrollTop);

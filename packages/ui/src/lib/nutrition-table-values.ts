@@ -28,7 +28,7 @@ export type NutritionValues = {
 };
 
 /** The order of the rows, and what each is a part of. */
-export const nutrients: readonly (readonly [Nutrient, partOf?: Nutrient])[] = [
+export const nutrients: readonly (readonly [nutrient: Nutrient, partOf?: Nutrient])[] = [
   ["energy"],
   ["fat"],
   ["saturates", "fat"],

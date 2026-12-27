@@ -444,6 +444,8 @@ function createMover(first: PanZoomView) {
     return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, apart: Math.hypot(a.x - b.x, a.y - b.y) };
   };
   const take = (kind: "drag" | "pinch") => {
+    // The last movement may still wait for its frame, and the fingers stand where it leads.
+    if (goal && !glide) show(goal);
     stop();
     begin();
     moved = true;

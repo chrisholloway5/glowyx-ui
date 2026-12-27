@@ -276,7 +276,8 @@ export function SiteHeaderOnePageBar({
           side="top"
           align="start"
           size="trigger"
-          // Below the header too: what gets the focus under that would move the page.
+          // A little above the bar, and below the header: what gets the focus nearer to them would move the page.
+          sideOffset={8}
           className="max-h-[min(var(--available-height),100dvh-var(--glowyx-inset-top,0px)-var(--glowyx-inset-bottom,0px)-1.5rem)] max-w-[min(24rem,var(--available-width))]"
           padding="none"
           aria-label={labels.parts}

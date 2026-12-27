@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import { Badge, Button, Card, CardDescription, Input, Link } from "glowyx-ui";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -6,6 +6,7 @@ import { brands, brandValues } from "../../../../scripts/theme/presets/brand.ts"
 import { contrastValues } from "../../../../scripts/theme/presets/contrast.ts";
 import { defaultValues, loadGroups } from "../../../../scripts/theme/tokens.ts";
 import { openWith, paintedIn, sheetOf, styles, theme } from "./colour-classes.js";
+import { needs } from "./engines.js";
 import { openStyled } from "./styled-page.js";
 
 const everywhere = { tag: "@engines" };
@@ -139,33 +140,33 @@ const scene = renderToStaticMarkup(
   ),
 );
 
-test("components get frames and full words, and forced colours stay as they are", async ({
-  page,
-}) => {
-  const look = () =>
-    page.evaluate(() => {
-      const brush = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
-      if (!brush) throw new Error("no canvas");
-      const pixel = (colour: string) => {
-        brush.clearRect(0, 0, 1, 1);
-        brush.fillStyle = colour;
-        brush.fillRect(0, 0, 1, 1);
-        return brush.getImageData(0, 0, 1, 1).data.join(" ");
-      };
-      const of = (selector: string, pseudo?: string) =>
-        getComputedStyle(document.querySelector(selector) as Element, pseudo);
-      return {
-        words: pixel(of("[data-slot=card]").color),
-        quiet: pixel(of("[data-slot=card-description]").color),
-        placeholder: pixel(of("[data-slot=input]", "::placeholder").color),
-        disabled: of("button").opacity,
-        link: of("a").textDecorationLine,
-        glass: pixel(of("[data-testid=glass]").backgroundColor),
-        card: pixel(of("[data-slot=card]").backgroundColor),
-      };
-    });
+/** How the parts of the scene look. */
+const look = (page: Page) =>
+  page.evaluate(() => {
+    const brush = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+    if (!brush) throw new Error("no canvas");
+    const pixel = (colour: string) => {
+      brush.clearRect(0, 0, 1, 1);
+      brush.fillStyle = colour;
+      brush.fillRect(0, 0, 1, 1);
+      return brush.getImageData(0, 0, 1, 1).data.join(" ");
+    };
+    const of = (selector: string, pseudo?: string) =>
+      getComputedStyle(document.querySelector(selector) as Element, pseudo);
+    return {
+      words: pixel(of("[data-slot=card]").color),
+      quiet: pixel(of("[data-slot=card-description]").color),
+      placeholder: pixel(of("[data-slot=input]", "::placeholder").color),
+      disabled: of("button").opacity,
+      link: of("a").textDecorationLine,
+      glass: pixel(of("[data-testid=glass]").backgroundColor),
+      card: pixel(of("[data-slot=card]").backgroundColor),
+    };
+  });
+
+test("components get frames and full words", async ({ page }) => {
   await openStyled(page, scene, { root: "contrast-more", host: contrastCss });
-  const more = await look();
+  const more = await look(page);
   expect(more.quiet).toBe(more.words);
   expect(more.placeholder).toBe(more.words);
   expect(more.glass).toBe(more.card);
@@ -175,17 +176,20 @@ test("components get frames and full words, and forced colours stay as they are"
     root: "contrast-more",
     host: contrastCss,
   });
-  const back = await look();
+  const back = await look(page);
   await openStyled(page, scene, { host: contrastCss });
-  const without = await look();
+  const without = await look(page);
   expect(back).toEqual(without);
   expect(without).toMatchObject({ disabled: "0.5", link: "none" });
+});
 
+test("forced colours stay as they are", async ({ page, browserName }) => {
+  needs("forced colours", browserName);
   await page.emulateMedia({ forcedColors: "active" });
   const forced: unknown[] = [];
   for (const host of ["", contrastCss]) {
     await openStyled(page, scene, { root: "contrast-more", host });
-    const { quiet, disabled, link } = await look();
+    const { quiet, disabled, link } = await look(page);
     forced.push({ quiet, disabled, link });
   }
   expect(forced[1]).toEqual(forced[0]);

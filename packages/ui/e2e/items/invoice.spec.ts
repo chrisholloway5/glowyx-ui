@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { pagesWith } from "../../test/pdf.js";
+import { needs } from "./engines.js";
 import { itemPage } from "./page.js";
 
 const { open } = itemPage("invoice");
@@ -119,7 +120,11 @@ test("a dark page prints it black on white, without a frame", { tag }, async ({ 
   );
 });
 
-test("three hundred lines have the heads and the word for void on every page", async ({ page }) => {
+test("three hundred lines have the heads and the word for void on every page", async ({
+  page,
+  browserName,
+}) => {
+  needs("sheets of paper", browserName);
   await open(page, "Many", { host: "reset" });
   await page.addStyleTag({
     content:
@@ -137,7 +142,8 @@ test("three hundred lines have the heads and the word for void on every page", a
   expect(pagesWith(lower, "#10a010")).toEqual(pagesWith(lower, "#a01010"));
 });
 
-test("the totals never stand on a page without a line", async ({ page }) => {
+test("the totals never stand on a page without a line", async ({ page, browserName }) => {
+  needs("sheets of paper", browserName);
   await open(page, "Growing", { host: "reset" });
   await page.addStyleTag({
     content:

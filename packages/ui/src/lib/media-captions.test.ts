@@ -77,6 +77,57 @@ describe("captionsOf", () => {
     expect(current()).toBe("en");
   });
 
+  describe("the track that is marked as the default", () => {
+    /** As WebKit has it: the mark is there, and the browser does nothing about it. */
+    function marked(...tracks: Track[]) {
+      const all = film(...tracks);
+      const element = document.createElement("track");
+      element.default = true;
+      Object.defineProperty(element, "track", { value: tracks[1] });
+      all.element.append(element);
+      const loaded = () => all.element.dispatchEvent(new Event("loadedmetadata"));
+      return { ...all, loaded };
+    }
+    const both = () => [new Track("en"), new Track("de")] as const;
+
+    it("is turned on when the browser left all of them off", () => {
+      const { store, element, modes, loaded } = marked(...both());
+      store.watch(element);
+      store.draw(look);
+      expect(modes()).toEqual(["disabled", "disabled"]);
+      loaded();
+      expect(modes()).toEqual(["disabled", "hidden"]);
+      expect(store.getState().chosen).toBeNull();
+    });
+
+    it("stays off when another is on, and when somebody chose none", () => {
+      const [english, german] = both();
+      const other = marked(english, german);
+      english.mode = "showing";
+      other.store.watch(other.element);
+      other.loaded();
+      expect(other.modes()).toEqual(["showing", "disabled"]);
+
+      const none = marked(...both());
+      none.store.watch(none.element);
+      none.store.restore({ language: null });
+      none.loaded();
+      expect(none.modes()).toEqual(["disabled", "disabled"]);
+    });
+
+    it("isn't turned on again after a script turned it off", () => {
+      const [english, german] = both();
+      const { store, element, modes, loaded, tell } = marked(english, german);
+      store.watch(element);
+      loaded();
+      expect(modes()).toEqual(["disabled", "showing"]);
+      german.mode = "disabled";
+      tell();
+      loaded();
+      expect(modes()).toEqual(["disabled", "disabled"]);
+    });
+  });
+
   it("gives the words to the system in the video's own full screen", () => {
     const { store, element, modes } = film(new Track("en"));
     store.watch(element);
