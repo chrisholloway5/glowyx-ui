@@ -395,6 +395,23 @@ describe("useNotification", () => {
     expect(remove.mock.calls.filter(([type]) => type === "focus")).toHaveLength(1);
   });
 
+  it("forgets one that somebody has closed in the system, and leaves its follower alone", async () => {
+    setFocus(false);
+    const { result } = start();
+    await act(async () => void (await result.current.notify("One", { tag: "job" })));
+    await act(async () => void (await result.current.notify("Two", { tag: "job" })));
+    const [one, two] = shown;
+    const removed = vi.spyOn(document, "removeEventListener");
+    // The system tells late that the first one has gone.
+    one?.onclose?.();
+    expect(removed).not.toHaveBeenCalledWith("visibilitychange", expect.anything());
+    two?.onclose?.();
+    expect(removed).toHaveBeenCalledWith("visibilitychange", expect.anything());
+    const close = vi.spyOn(two as FakeNotification, "close");
+    act(() => result.current.clear());
+    expect(close).not.toHaveBeenCalled();
+  });
+
   it("takes back what the worker is still about to show, and leaves the others", async () => {
     broken = true;
     const worker = makeWorker();
