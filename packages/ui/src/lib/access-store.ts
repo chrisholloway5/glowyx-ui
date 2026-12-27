@@ -8,13 +8,14 @@ export interface Known {
   reason?: string | undefined;
 }
 
-type GetKey = ((on: unknown) => string) | undefined;
+export type AccessKey = ((on: unknown) => string) | undefined;
 
 /**
- * What tells one thing from another: its id where it has one, and what it is, for an order and an
- * invoice may both be number 7.
+ * What tells one thing from another: what the app says, else its id where it has one, and what it
+ * is, for an order and an invoice may both be number 7.
  */
-function nameOf(on: unknown): string {
+export function nameOf(on: unknown, getKey: AccessKey): string {
+  if (getKey && on !== undefined) return getKey(on);
   const { id, kind, type } = (on ?? {}) as { id?: unknown; kind?: unknown; type?: unknown };
   return JSON.stringify([id ?? on, kind, type], (_, part) =>
     typeof part === "bigint" ? `${part}n` : part,
@@ -22,19 +23,16 @@ function nameOf(on: unknown): string {
 }
 
 /** The answers that are known, each asked once. */
-export function createStore(first: AccessCheck, firstKey: GetKey) {
+export function createStore(first: AccessCheck) {
   const known = new Map<string, Known>();
   const listeners = new Set<() => void>();
   let stamp = 0;
   let check = first;
-  let getKey = firstKey;
   const store = {
     /** The check of this render. */
-    use(next: AccessCheck, nextKey: GetKey) {
+    use(next: AccessCheck) {
       check = next;
-      getKey = nextKey;
     },
-    nameOf: (on: unknown) => (getKey && on !== undefined ? getKey(on) : nameOf(on)),
     subscribe(listener: () => void) {
       listeners.add(listener);
       return () => {

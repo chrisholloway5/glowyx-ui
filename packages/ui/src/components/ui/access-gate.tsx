@@ -25,7 +25,14 @@ import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
-import { type AccessCheck, combine, createStore, type Known } from "../../lib/access-store.js";
+import {
+  type AccessCheck,
+  type AccessKey,
+  combine,
+  createStore,
+  type Known,
+  nameOf,
+} from "../../lib/access-store.js";
 import { refusalText, runOrRefuse } from "../../lib/refusal-text.js";
 import { tabbableIn } from "../../lib/tabbable.js";
 import { unwrapElement } from "../../lib/unwrap-element.js";
@@ -33,7 +40,10 @@ import { Button } from "./button.js";
 import { Skeleton } from "./skeleton.js";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip.js";
 
-const StoreContext = createContext<ReturnType<typeof createStore> | null>(null);
+const StoreContext = createContext<{
+  store: ReturnType<typeof createStore>;
+  getKey: AccessKey;
+} | null>(null);
 
 export interface AccessProviderProps {
   /** Answers whether somebody may. Its answers are kept: change `version` to ask again. */
@@ -48,9 +58,10 @@ export interface AccessProviderProps {
 /** Gives the gates below it the way to ask. */
 export function AccessProvider({ check, version, getKey, children }: AccessProviderProps) {
   // biome-ignore lint/correctness/useExhaustiveDependencies: the check of now is given below
-  const store = useMemo(() => createStore(check, getKey), [version]); // eslint-disable-line -- as above
-  useIsomorphicLayoutEffect(() => store.use(check, getKey));
-  return <StoreContext.Provider value={store}>{children}</StoreContext.Provider>;
+  const store = useMemo(() => createStore(check), [version]); // eslint-disable-line -- as above
+  useIsomorphicLayoutEffect(() => store.use(check));
+  const value = useMemo(() => ({ store, getKey }), [store, getKey]);
+  return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }
 
 export interface Access {
@@ -62,10 +73,11 @@ export interface Access {
 }
 
 function useAnswers(can: readonly string[], on: unknown) {
-  const store = useContext(StoreContext);
-  if (!store) throw new Error("Glowyx UI: a gate on rights must stand inside an AccessProvider.");
+  const given = useContext(StoreContext);
+  if (!given) throw new Error("Glowyx UI: a gate on rights must stand inside an AccessProvider.");
+  const { store, getKey } = given;
   useSyncExternalStore(store.subscribe, store.stamp, store.stamp);
-  const about = store.nameOf(on);
+  const about = nameOf(on, getKey);
   const keys = can.map((each) => `${each} ${about}`);
   const answers = can.map((each, at) => store.read(keys[at] as string, each, on));
   return { answers, store, about: keys.join("\n"), retry: () => store.forget(keys) };

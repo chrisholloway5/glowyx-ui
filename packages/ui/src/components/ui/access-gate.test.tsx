@@ -326,6 +326,22 @@ describe("AccessGate", () => {
     expect(check).toHaveBeenCalledTimes(3);
   });
 
+  it("asks by the newest way to tell things apart, and never tells nothing apart", () => {
+    const check = vi.fn(() => true);
+    const invoice = { id: 7, shop: "a" };
+    const shown = (key: "id" | "shop", on?: object) => (
+      <AccessProvider check={check} getKey={(each) => String((each as typeof invoice)[key])}>
+        <AccessGate can="see" on={on}>
+          Seen
+        </AccessGate>
+      </AccessProvider>
+    );
+    const { rerender } = render(shown("id"));
+    rerender(shown("shop", invoice));
+    rerender(shown("shop", { ...invoice, id: 8 }));
+    expect(check).toHaveBeenCalledTimes(2);
+  });
+
   it("leaves the way out of a greyed field, and marking and copying", () => {
     const heard = vi.fn();
     render(
