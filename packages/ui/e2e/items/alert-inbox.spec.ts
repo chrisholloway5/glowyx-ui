@@ -50,7 +50,8 @@ test("choosing two brings the actions", async ({ page }) => {
   await expect(bar).toBeVisible();
   // What is wanted most stands in the bar itself, and the menu keeps the rest.
   await expect(bar.getByRole("button", { name: /^Take/ })).toBeVisible();
-  await bar.getByRole("button", { name: "Close", exact: true }).click();
+  await bar.getByRole("button", { name: "More actions" }).click();
+  await page.getByRole("menuitem", { name: "Close" }).click();
   await expect(page.getByLabel("Cause")).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(page.getByLabel("Cause")).toHaveCount(0);

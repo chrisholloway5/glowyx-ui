@@ -253,6 +253,11 @@ export function AlertInbox({
     openedAt.current = Date.now();
   };
   const back = () => setAddress({ alarm: "" }, { history: "replace" });
+  const holdBack = (event: MouseEvent) => {
+    if (event.detail < 2 || Date.now() - openedAt.current > HOLD) return;
+    event.preventDefault();
+    event.stopPropagation();
+  };
 
   // ---- What is done.
 
@@ -690,12 +695,10 @@ export function AlertInbox({
                 onKeyDown={(event: KeyboardEvent) => {
                   if (event.key === "Escape" && !event.defaultPrevented && alarm) back();
                 }}
-                onClickCapture={(event: MouseEvent) => {
-                  // The second half of a double press on the row that was here.
-                  if (event.detail < 2 || Date.now() - openedAt.current > HOLD) return;
-                  event.preventDefault();
-                  event.stopPropagation();
-                }}
+                // The second half of a double press on the row that was here. Beside a button it would
+                // take the focus off the title.
+                onMouseDownCapture={holdBack}
+                onClickCapture={holdBack}
               >
                 {alarm && (
                   <Button variant="ghost" size="sm" className="m-2 mb-0 @2xl:hidden" onClick={back}>
