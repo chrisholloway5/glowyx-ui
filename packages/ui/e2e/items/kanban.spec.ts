@@ -298,8 +298,9 @@ test.describe("with a finger", () => {
     const list = column(page, "todo").locator("[data-slot=kanban-cards]");
     const from = await boxOf(item(page, "t3"));
     const [x, y] = [from.x + 30, from.y + 40];
-    await glass("touchStart", [{ x, y }], [{ x, y: y - 10 }]);
-    for (let by = 20; by <= 100; by += 10) {
+    // Over 10 px at once: a finger may wander that far and still rest.
+    await glass("touchStart", [{ x, y }], [{ x, y: y - 20 }]);
+    for (let by = 30; by <= 100; by += 10) {
       await finger("touchMove", from.x + 30, from.y + 40 - by);
     }
     await finger("touchEnd");

@@ -263,8 +263,9 @@ test.describe("with a finger", () => {
     await page.getByTestId("tiles").scrollIntoViewIfNeeded();
     let { x, y } = await middleOf(page.getByTestId("t4"));
     const before = await page.evaluate(() => window.scrollY);
-    await finger("touchStart", x + 30, y + 20, { x: x + 30, y: y + 10 });
-    for (let by = 20; by <= 100; by += 10) await finger("touchMove", x + 30, y + 20 - by);
+    // Over 10 px at once: a finger may wander that far and still rest.
+    await finger("touchStart", x + 30, y + 20, { x: x + 30, y: y });
+    for (let by = 30; by <= 100; by += 10) await finger("touchMove", x + 30, y + 20 - by);
     await finger("touchEnd");
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before + 40);
     expect(await moves(page)).toEqual([]);
