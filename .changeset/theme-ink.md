@@ -2,4 +2,4 @@
 "glowyx-ui": minor
 ---
 
-Add the theme Ink. Black on white and nothing else; colour is left to the content.
+**Ink:** a theme in black on white and nothing else. Colour is left to the content.

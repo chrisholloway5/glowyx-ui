@@ -2,4 +2,4 @@
 "glowyx-ui": minor
 ---
 
-Add the theme Forest. Fir green, bark and a patch of low sun.
+**Forest:** a theme in fir green and bark, with a patch of low sun.
