@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import { createRef } from "react";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import type { Article } from "../../lib/article-data.js";
 import {
@@ -14,6 +14,10 @@ import {
   ArticleTopics,
 } from "./article-parts.js";
 import { Section, SectionTitle } from "./section-parts.js";
+
+// React says a thing once only, whichever test it is in, so all of them look.
+const errors = vi.spyOn(console, "error");
+afterEach(() => expect(errors).not.toHaveBeenCalled());
 
 const person = (name: string, href?: string) => ({ id: name.toLowerCase(), name, href });
 
@@ -113,7 +117,9 @@ describe("ArticleCard", () => {
     render(
       <ArticleMedia article={{ ...article, picture: "/a.jpg", pictureAlt: "First" }} priority />,
     );
-    expect(screen.getByRole("img").getAttribute("loading")).toBe("eager");
+    const picture = screen.getByRole("img");
+    expect(picture.getAttribute("loading")).toBe("eager");
+    expect(picture.getAttribute("fetchpriority")).toBe("high");
   });
 
   it("says in a word that it is a film or a sound", () => {

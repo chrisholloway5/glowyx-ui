@@ -11,6 +11,7 @@ import {
   type ReactNode,
   useContext,
   useMemo,
+  version,
 } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import {
@@ -82,6 +83,12 @@ export interface ArticleMediaOwnProps {
 
 export type ArticleMediaProps = ArticleMediaOwnProps & PartProps<"div">;
 
+/** React 18 knows this attribute only as HTML writes it, and React 19 only in its own way. */
+const loadFirst =
+  Number.parseInt(version, 10) < 19
+    ? { fetchpriority: "high" }
+    : { fetchPriority: "high" as const };
+
 const ratios = { "16/9": "aspect-video", "3/2": "aspect-3/2", "1/1": "aspect-square" } as const;
 
 /**
@@ -110,11 +117,11 @@ export const ArticleMedia = forwardRef<HTMLElement, ArticleMediaProps>(function 
         children ??
         (article?.picture ? (
           <img
+            loading={priority ? "eager" : "lazy"}
+            {...(priority && loadFirst)}
             src={article.picture}
             alt={article.pictureAlt ?? ""}
             decoding="async"
-            loading={priority ? "eager" : "lazy"}
-            fetchPriority={priority ? "high" : undefined}
           />
         ) : (
           article && (
