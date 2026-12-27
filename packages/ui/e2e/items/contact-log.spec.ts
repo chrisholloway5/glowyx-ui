@@ -10,7 +10,7 @@ test("in a Field each field keeps its name, and Ctrl+Enter saves", async ({ page
   expect(await form.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0);
   await expect(page.getByRole("combobox", { name: "With" })).toBeVisible();
   await expect(page.getByRole("textbox", { name: "Note" })).toBeVisible();
-  await page.getByText("Reached").click();
+  await page.getByRole("checkbox", { name: "Reached" }).click();
   await expect(page.getByRole("checkbox", { name: "Reached" })).toBeChecked();
   await page.getByRole("textbox", { name: "Note" }).fill("Asked about flour");
   await page.keyboard.press("ControlOrMeta+Enter");

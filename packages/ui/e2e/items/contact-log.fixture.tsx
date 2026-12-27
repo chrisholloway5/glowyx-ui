@@ -14,7 +14,8 @@ const kinds = [
   { id: "visit", label: "Visit" },
 ];
 
-export function render(root: HTMLElement) {
+const root = document.getElementById("root");
+if (root)
   createRoot(root).render(
     // Inside another form's field, the piece keeps its own names.
     <Field>
@@ -27,4 +28,3 @@ export function render(root: HTMLElement) {
       />
     </Field>,
   );
-}

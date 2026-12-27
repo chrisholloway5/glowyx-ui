@@ -9,6 +9,5 @@ const stages = ["New", "Qualified", "Talks", "Offer", "Signing", "Delivery", "Li
   }),
 );
 
-export function render(root: HTMLElement) {
-  createRoot(root).render(<StagePath stages={stages} defaultValue="2" locale="en-US" />);
-}
+const root = document.getElementById("root");
+if (root) createRoot(root).render(<StagePath stages={stages} defaultValue="2" locale="en-US" />);

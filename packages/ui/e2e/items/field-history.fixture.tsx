@@ -5,7 +5,8 @@ const long = "Waiting for the second signature of the other office, without any 
   3,
 );
 
-export function render(root: HTMLElement) {
+const root = document.getElementById("root");
+if (root)
   createRoot(root).render(
     <FieldHistory
       label="Status"
@@ -18,4 +19,3 @@ export function render(root: HTMLElement) {
       ]}
     />,
   );
-}

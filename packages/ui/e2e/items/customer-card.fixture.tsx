@@ -5,7 +5,8 @@ import {
   CustomerCardSection,
 } from "../../src/components/ui/customer-card.js";
 
-export function render(root: HTMLElement) {
+const root = document.getElementById("root");
+if (root)
   createRoot(root).render(
     <div style={{ width: "16rem" }}>
       <CustomerCard
@@ -30,4 +31,3 @@ export function render(root: HTMLElement) {
       </CustomerCard>
     </div>,
   );
-}

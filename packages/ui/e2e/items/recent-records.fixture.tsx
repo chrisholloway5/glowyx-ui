@@ -27,6 +27,5 @@ function App() {
   );
 }
 
-export function render(root: HTMLElement) {
-  createRoot(root).render(<App />);
-}
+const root = document.getElementById("root");
+if (root) createRoot(root).render(<App />);
