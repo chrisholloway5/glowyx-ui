@@ -140,18 +140,17 @@ export const labels = {
     same: "The bill goes there too",
     billing: "Where the bill goes",
   },
-  /** The names of the parts can be given by country: `parts: (country) => ({ city: "Town" })`. */
+  /** What isn't named here has the name that its country gives it, such as an Eircode or a prefecture. */
   addressFields: {
-    parts: {
+    parts: (country: string) => ({
       name: "Full name",
       company: "Company",
       line1: "Street and number",
       line2: "Flat, floor or building",
-      city: "Town",
-      region: "Region",
-      postalCode: "Postcode",
+      // In Japan a town is a part of a city, and has a field of its own.
+      ...(country !== "JP" && { city: "Town" }),
       country: "Country",
-    },
+    }),
     optional: "(optional)",
     addLine: "Add flat, floor or building",
     chooseCountry: "Choose a country",

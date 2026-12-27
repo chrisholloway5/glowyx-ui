@@ -1068,6 +1068,21 @@ test.describe("the till", () => {
     await expect(ways).not.toContainText("Before noon");
   });
 
+  test("calls the parts of an address what its country calls them", async ({ page }) => {
+    await fill(page, { "SW-102": 1 }, { country: "JP" });
+    await open(page, "/checkout/");
+    // The part of a city that is called a town there needn't be filled in, the city has to.
+    await expect(page.getByLabel("City or ward")).toHaveAttribute("required");
+    await expect(page.getByLabel("Prefecture")).toBeVisible();
+    await expect(page.getByLabel("Town", { exact: true })).toHaveCount(0);
+    const country = page.getByRole("combobox", { name: /Country/ }).first();
+    await country.click();
+    // Often chosen, so it stands on top as well.
+    await page.getByRole("option", { name: "Ireland" }).first().click();
+    await expect(page.getByLabel(/^Eircode/)).toBeVisible();
+    await expect(page.getByLabel("Town", { exact: true })).toHaveAttribute("required");
+  });
+
   test("can wait for a transfer, and says where the money goes", async ({ page }) => {
     await fill(page, { "SW-102": 1 });
     await open(page, "/checkout/");
