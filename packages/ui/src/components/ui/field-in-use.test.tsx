@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, type Ref, StrictMode, useState } from "react";
+import { createPortal } from "react-dom";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -34,6 +35,23 @@ function App({ text, area, ...props }: Props) {
       </FieldInUse>
       <button type="button">Elsewhere</button>
     </>
+  );
+}
+
+/** What was refused, the app takes out of the field again. */
+function Resets({ answer }: { answer: () => boolean }) {
+  const [value, setValue] = useState("40");
+  return (
+    <FieldInUse
+      onClaim={async () => {
+        await new Promise((done) => setTimeout(done, 5));
+        const yes = answer();
+        if (!yes) setValue("40");
+        return yes;
+      }}
+    >
+      <Input aria-label="Title" value={value} onChange={(event) => setValue(event.target.value)} />
+    </FieldInUse>
   );
 }
 
@@ -551,6 +569,38 @@ describe("FieldInUse", () => {
     await user.type(box(), "Mine and more");
     await waitFor(() => expect(root()).toHaveTextContent("What you typed: Mine and more"));
     expect(screen.getAllByRole("button", { name: "Let it go" })).toHaveLength(1);
+  });
+
+  it("an accepted text doesn't take away one that was refused before it", async () => {
+    const user = userEvent.setup();
+    const answers = [false, true];
+    render(<Resets answer={() => answers.shift() ?? true} />);
+    await user.type(box(), "7");
+    await waitFor(() => expect(root()).toHaveTextContent("What you typed: 407"));
+    expect(box()).toHaveValue("40");
+    await user.type(box(), "9");
+    await waitFor(() => expect(root()).toHaveAttribute("data-state", "refused"));
+    expect(box()).toHaveValue("409");
+    expect(root()).toHaveTextContent("What you typed: 407");
+  });
+
+  it("what is written into the search of a popup is not a text of the field", () => {
+    const onClaim = vi.fn();
+    const draw = (by?: typeof ben) => (
+      <FieldInUse by={by} onClaim={onClaim}>
+        <div>
+          <Input aria-label="Title" defaultValue="Plan" />
+          {createPortal(<input aria-label="Search" />, document.body)}
+        </div>
+      </FieldInUse>
+    );
+    const { rerender } = render(draw());
+    const search = screen.getByRole("textbox", { name: "Search" });
+    fireEvent.input(search, { target: { value: "ap" } });
+    expect(onClaim).not.toHaveBeenCalled();
+    rerender(draw(ben));
+    fireEvent.input(search, { target: { value: "app" } });
+    expect(root()).not.toHaveTextContent("What you typed");
   });
 
   it("says that the text is kept, to somebody who can't see it", async () => {

@@ -147,6 +147,8 @@ export const FieldInUse = forwardRef<HTMLDivElement, FieldInUseProps>(function F
   const answered = useRef(true);
   const claim = useRef(0);
   const typed = useRef("");
+  /** What stood there before the key. */
+  const stood = useRef("");
   const pause = useRef<ReturnType<typeof setTimeout>>(undefined);
   const acted = useRef(0);
 
@@ -217,8 +219,11 @@ export const FieldInUse = forwardRef<HTMLDivElement, FieldInUseProps>(function F
   };
 
   const type = (control: Element | null) => {
-    typed.current = isText(control) ? control.value : "";
-    if (!typed.current) live.current = null;
+    const text = isText(control) ? control.value : "";
+    // Begun anew, by the reader or by the app: what is kept of the last text stays as it is.
+    if (!text || stood.current !== typed.current) live.current = null;
+    typed.current = text;
+    stood.current = text;
     begin();
   };
 
@@ -258,7 +263,9 @@ export const FieldInUse = forwardRef<HTMLDivElement, FieldInUseProps>(function F
   const caret = useRef<readonly [number, number] | null>(null);
   const keep = () => {
     const found = controlIn(root.current);
-    if (isText(found) && found.selectionStart !== null) {
+    if (!isText(found)) return;
+    stood.current = found.value;
+    if (found.selectionStart !== null) {
       caret.current = [found.selectionStart, found.selectionEnd as number];
     }
   };
@@ -318,6 +325,8 @@ export const FieldInUse = forwardRef<HTMLDivElement, FieldInUseProps>(function F
     const target = event.target as Element;
     if (!by || (isTold && !isText(target))) return;
     event.stopPropagation();
+    // Not the search in a popup.
+    if (!root.current?.contains(target)) return;
     const text = hold.current?.undo(target) ?? "";
     const last = kept.find((one) => one.key === live.current)?.text ?? "";
     if (text && !text.startsWith(last)) live.current = null;
@@ -380,11 +389,11 @@ export const FieldInUse = forwardRef<HTMLDivElement, FieldInUseProps>(function F
               onClick={() => {
                 const found = controlIn(root.current);
                 if (!isText(found)) return;
-                const stood = found.value;
+                const last = found.value;
                 live.current = null;
                 // What one has typed there meanwhile is not lost for it either.
-                if (stood === typed.current && kept.every((one) => one.text !== stood)) {
-                  keepText(stood);
+                if (last === typed.current && kept.every((one) => one.text !== last)) {
+                  keepText(last);
                 }
                 letGo(key);
                 live.current = null;
