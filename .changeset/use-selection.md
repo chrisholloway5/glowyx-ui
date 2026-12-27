@@ -2,4 +2,4 @@
 "glowyx-ui": minor
 ---
 
-**useSelection:** Adds `useSelection`, which keeps track of which rows or cards are chosen: one, all, or a stretch with Shift. Selection goes by id, so it survives sorting and filtering, and it gives props for checkboxes with a header box that says none, some or every.
+Add `useSelection`: which rows or cards are chosen, one by one, all at once, or a stretch with Shift. It goes by id, so sorting and filtering change nothing, and it gives the props for each `Checkbox` and for the one that stands for all.

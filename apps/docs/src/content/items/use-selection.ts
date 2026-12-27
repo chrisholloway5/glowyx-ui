@@ -4,7 +4,7 @@ export default {
   kind: "hook",
   id: "use-selection",
   title: "useSelection",
-  description: "Which rows or cards are chosen: one, all, or a stretch with Shift, kept by id.",
+  description: "Which rows or cards are chosen: one, all, or a stretch with Shift.",
   category: "hooks",
   keywords: [
     "row selection",
@@ -16,12 +16,25 @@ export default {
     "file grid",
     "mail list",
   ],
-  imports: ["Button", "Checkbox", "useSelection"],
-  usage: `export function Choose() {
-  const selection = useSelection({ ids: ["ada", "grace"] });
+  imports: ["Checkbox", "Label", "useSelection"],
+  usage: `const people = ["Ada", "Grace", "Alan"];
+
+export function People() {
+  const selection = useSelection({ ids: people });
 
   return (
-    <Checkbox aria-label="Choose Ada" {...selection.itemProps("ada")} />
+    <div className="grid gap-2">
+      <Label>
+        <Checkbox {...selection.allProps} />
+        Everybody
+      </Label>
+      {people.map((name) => (
+        <Label key={name}>
+          <Checkbox {...selection.itemProps(name)} />
+          {name}
+        </Label>
+      ))}
+    </div>
   );
 }`,
   clientUsage: true,
@@ -34,23 +47,23 @@ export default {
   notes: [
     {
       id: "by-id",
-      title: "Selection goes by id, not by place",
-      text: "Sorting or filtering changes the order on screen, and a stretch with Shift follows the order now on screen. An id that a filter hides stays chosen, because a filter hides rows and doesn't unchoose them. `count` tells the whole, so the page can show the line \"12 chosen, 3 not shown\".",
+      title: "It goes by id, not by place",
+      text: 'Sorting changes nothing, and a range follows the order that is on screen now. What a filter hides stays chosen: `all` speaks of the ids in view, and `count` of everything, so tell people about the rest, such as "12 chosen, 3 not shown".',
     },
     {
-      id: "prune",
-      title: "Dropping what was deleted",
-      text: "Ids that leave the list stay chosen on purpose. When rows are really deleted, prune them yourself: `useSelection({ ids, value: selection.value.filter((id) => alive.has(id)) })`, or call `clear` and choose again.",
+      id: "deleted",
+      title: "Take deleted ids out yourself",
+      text: "The hook can't tell a deleted row from a hidden one. Hold `value` yourself and take the ids out of it when you delete them, or call `clear()` after the action, as the third example does.",
+    },
+    {
+      id: "cards",
+      title: "Cards without a checkbox",
+      text: "Call `toggle(id, { range: event.shiftKey })` in the `onClick` of a button with `aria-pressed`, as the second example does.",
     },
     {
       id: "data-table",
-      title: "Data Table brings its own",
-      text: "This hook is for galleries, mail lists and file grids of your making. The Data Table already handles selection inside itself, and needs no help here.",
-    },
-    {
-      id: "max",
-      title: "A limit in the middle of a stretch",
-      text: "With `max`, a range stops when it is full and the rest is refused, and `selectAll` adds only up to the limit. Disabled ids are skipped by ranges and by all, and are never chosen.",
+      title: "Data Table has its own",
+      text: "It chooses rows by itself, also with Shift. This hook is for galleries, mail lists and grids of files that you build.",
     },
   ],
   signature:
@@ -59,79 +72,55 @@ export default {
     ids: {
       type: "readonly Id[]",
       required: true,
-      description:
-        "The ids in view, in their order. Ranges and the header go by this order. The array may be written in the render and may change.",
+      description: "The ids in view, in their order. Ranges and the box for all go by them.",
     },
-    value: {
-      type: "Id[]",
-      description:
-        "The chosen ids, when the owner holds them. `undefined` leaves the selection to the hook.",
-    },
-    defaultValue: {
-      type: "Id[]",
-      default: "[]",
-      description: "What the selection begins with when the hook holds it. Later changes do nothing.",
-    },
+    value: { type: "readonly Id[]", description: "The chosen ids, when you hold them." },
+    defaultValue: { type: "readonly Id[]", default: "[]", description: "What is chosen at first." },
     onValueChange: {
-      type: "(value: Id[]) => void",
-      description: "Called after the selection changes, with the new list of chosen ids.",
+      type: "(value: readonly Id[]) => void",
+      description: "Called with all chosen ids when they change.",
     },
     isDisabled: {
       type: "(id: Id) => boolean",
-      description:
-        "Says which ids can't be chosen. Disabled ids are skipped by ranges and by all, and their checkbox is disabled.",
+      description: "Which ids stay as they are, whatever is pressed.",
     },
     max: {
       type: "number",
-      description:
-        "The most that may be chosen at once. A range stops when it is full, and the rest is refused.",
+      description: "The most that can be chosen. A range stops when that is reached.",
     },
   },
   returns: {
     type: "SelectionModel<Id>",
-    description: "The chosen ids and the ways to change them. Every function keeps its identity.",
+    description: "What is chosen, what changes it, and props for each Checkbox.",
     rows: {
       value: {
-        type: "Id[]",
-        description: "The chosen ids, in the order they were chosen. Ids that left `ids` stay here.",
+        type: "readonly Id[]",
+        description:
+          "The chosen ids, in the order in which they were chosen, also those not in view.",
       },
-      count: {
-        type: "number",
-        description: "How many are chosen, the ones out of view too.",
-      },
+      count: { type: "number", description: "How many are chosen, also those not in view." },
       all: {
         type: '"none" | "some" | "every"',
-        description: "What the header box says about the ids in view. An empty list gives none.",
+        description: "How many of the ids in view are chosen, without the disabled ones.",
       },
-      has: {
-        type: "(id: Id) => boolean",
-        description: "Whether one id is chosen, quickly, however long the list is.",
-      },
+      has: { type: "(id: Id) => boolean", description: "Whether an id is chosen." },
       toggle: {
         type: "(id: Id, options?: { range?: boolean }) => void",
         description:
-          "Chooses or unchooses one id. With `range`, it gives every id from the last one pressed to this one the state this one gets, in the order now on screen.",
+          "Chooses an id, or no longer. With range, all from the last one pressed get the same state.",
       },
       selectAll: {
         type: "() => void",
-        description: "Adds every id in view that can be chosen; pressing it again takes those away.",
+        description: "Chooses all in view, or none of them where all are chosen.",
       },
-      clear: {
-        type: "() => void",
-        description: "Unchooses everything, the ids out of view too.",
-      },
+      clear: { type: "() => void", description: "Chooses nothing any more, in view or not." },
       itemProps: {
-        type: "(id: Id) => SelectionItemProps",
-        description:
-          "The props for the `Checkbox` of one row or card: checked, disabled and onCheckedChange, with Shift read from the event.",
+        type: "(id: Id) => object",
+        description: "For the Checkbox of an id. A press with Shift chooses a range.",
       },
-      allProps: {
-        type: "SelectionAllProps",
-        description:
-          "The props for the `Checkbox` in the header: checked, indeterminate and onCheckedChange, which chooses or unchooses what is in view.",
-      },
+      allProps: { type: "object", description: "For the Checkbox that stands for all in view." },
     },
   },
   accessibility:
-    "Give each checkbox the name of its row, and let the header box say what it chooses, such as \"Choose every file\". Say the number of chosen things politely after a range, in a live region such as `role=\"status\"`. A range works with Shift and Space, which reach the checkbox event.",
+    'Name each checkbox after its row, and the one for all after what it chooses, such as "Choose every file". A range changes boxes that nobody pressed, so say the number of chosen things in an element with `role="status"`. Shift and Space choose a range as well.',
 } as const satisfies Item;

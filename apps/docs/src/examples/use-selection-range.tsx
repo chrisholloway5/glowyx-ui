@@ -25,18 +25,14 @@ export default function UseSelectionRange() {
               type="button"
               aria-pressed={selection.has(photo.id)}
               onClick={(event) => selection.toggle(photo.id, { range: event.shiftKey })}
-              className={`flex aspect-square w-full items-end rounded-md border p-2 text-left text-xs ${
-                selection.has(photo.id)
-                  ? "border-primary bg-primary/10 text-foreground"
-                  : "border-border bg-card text-card-foreground"
-              }`}
+              className="flex aspect-square w-full select-none items-end rounded-md border border-border p-2 text-start text-xs aria-pressed:border-primary aria-pressed:bg-primary/10"
             >
               {photo.title}
             </button>
           </li>
         ))}
       </ul>
-      <p role="status" aria-live="polite" className="text-sm">
+      <p role="status" className="text-sm">
         {selection.count === 0 ? "No photo chosen" : `${selection.count} chosen`}
       </p>
     </div>

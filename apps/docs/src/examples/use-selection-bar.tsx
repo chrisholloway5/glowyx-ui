@@ -1,41 +1,53 @@
 "use client";
 
-import { Button, Checkbox, useSelection } from "glowyx-ui";
-import { Trash2 } from "lucide-react";
+import { Button, Checkbox, Label, useSelection } from "glowyx-ui";
+import { Trash2Icon } from "lucide-react";
+import { useState } from "react";
 
-const files = [
-  { id: "report", name: "Quarterly report.pdf" },
-  { id: "budget", name: "Budget 2025.xlsx" },
-  { id: "notes", name: "Meeting notes.md" },
-];
+const all = ["Quarterly report.pdf", "Budget.xlsx", "Meeting notes.md", "Floor plan.png"];
 
 export default function UseSelectionBar() {
-  const selection = useSelection({ ids: files.map((file) => file.id) });
+  const [files, setFiles] = useState(all);
+  const selection = useSelection({ ids: files });
+  const none = selection.count === 0;
+
   return (
-    <div className="flex w-full max-w-sm flex-col gap-3 rounded-lg border border-border bg-card p-4 text-card-foreground">
-      <div className="flex items-center gap-2 border-b border-border pb-2">
-        <Checkbox aria-label="Choose every file" {...selection.allProps} />
-        <span role="status" aria-live="polite" className="text-sm">
-          {selection.count === 0 ? "No file chosen" : `${selection.count} chosen`}
-        </span>
+    <div className="flex w-full max-w-sm flex-col gap-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <Label className="me-auto">
+          <Checkbox {...selection.allProps} disabled={files.length === 0} />
+          Every file
+        </Label>
+        <Button
+          size="sm"
+          variant="outline"
+          disabled={none}
+          focusableWhenDisabled
+          onClick={() => {
+            setFiles(files.filter((file) => !selection.has(file)));
+            selection.clear();
+          }}
+        >
+          <Trash2Icon aria-hidden="true" />
+          Delete
+        </Button>
+        <Button size="sm" variant="ghost" onClick={() => setFiles(all)}>
+          Bring back
+        </Button>
       </div>
       <ul className="flex flex-col gap-2">
         {files.map((file) => (
-          <li key={file.id} className="flex items-center gap-2">
-            <Checkbox aria-label={`Choose ${file.name}`} {...selection.itemProps(file.id)} />
-            <span className="text-sm">{file.name}</span>
+          <li key={file}>
+            <Label>
+              <Checkbox {...selection.itemProps(file)} />
+              {file}
+            </Label>
           </li>
         ))}
       </ul>
-      <div className="flex gap-2">
-        <Button size="sm" variant="outline" disabled={selection.count === 0} onClick={selection.clear}>
-          Clear
-        </Button>
-        <Button size="sm" variant="outline" disabled={selection.count === 0}>
-          <Trash2 aria-hidden="true" />
-          Delete {selection.count}
-        </Button>
-      </div>
+      <p role="status" className="text-muted-foreground text-sm">
+        {none ? "Nothing chosen" : `${selection.count} of ${files.length} chosen`}
+      </p>
     </div>
   );
 }

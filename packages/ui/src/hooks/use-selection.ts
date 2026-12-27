@@ -1,198 +1,129 @@
 "use client";
 
-import { useCallback, useMemo, useRef } from "react";
+import { useMemo, useRef } from "react";
 import { useControllableState } from "./use-controllable-state.js";
+import { useStableCallback } from "./use-stable-callback.js";
 
-/** What the event of a checkbox carries that the hook reads: whether Shift was held. */
-export interface SelectionEvent {
-  shiftKey: boolean;
-}
-
-/** The props `itemProps` gives, to spread on a `Checkbox` of one row or card. */
-export interface SelectionItemProps {
-  checked: boolean;
-  disabled: boolean;
-  onCheckedChange: (checked: boolean | "indeterminate", event: SelectionEvent) => void;
-}
-
-/** The props `allProps` gives, to spread on the `Checkbox` in the header of the list. */
-export interface SelectionAllProps {
-  checked: boolean;
-  indeterminate: boolean;
-  onCheckedChange: (checked: boolean | "indeterminate", event: SelectionEvent) => void;
-}
-
-/** What `useSelection` returns: the chosen ids and the ways to change them. */
-export interface SelectionModel<Id extends string | number> {
-  /** The chosen ids, in the order they were chosen. Ids that left `ids` stay here. */
-  value: Id[];
-  /** How many are chosen, the ones out of view too. */
-  count: number;
-  /** What the header box says about the ids in view: none, some or every one of them. */
-  all: "none" | "some" | "every";
-  /** Whether one id is chosen, quickly, however long the list is. */
-  has: (id: Id) => boolean;
-  /**
-   * Chooses or unchooses one id. With `range`, and after a press on another id, it gives every id
-   * from there to this one the state this one gets, in the order of `ids` now on screen.
-   */
-  toggle: (id: Id, options?: { range?: boolean | undefined }) => void;
-  /** Adds every id in view that can be chosen; pressing it again takes those away. */
-  selectAll: () => void;
-  /** Unchooses everything, the ids out of view too. */
-  clear: () => void;
-  /** The props for the `Checkbox` of one row or card. Shift is read from the event. */
-  itemProps: (id: Id) => SelectionItemProps;
-  /** The props for the `Checkbox` in the header: it chooses or unchooses what is in view. */
-  allProps: SelectionAllProps;
-}
-
-/** The options of `useSelection`. */
 export interface UseSelectionOptions<Id extends string | number> {
-  /** The ids in view, in their order. Ranges and the header go by this order. */
+  /** The ids in view, in their order. Ranges and the box for all go by them. */
   ids: readonly Id[];
-  /** The chosen ids, when the owner holds them. `undefined` leaves it to the hook. */
-  value?: Id[] | undefined;
-  /** What the selection begins with when the hook holds it. Default `[]`. */
-  defaultValue?: Id[] | undefined;
-  /** Called after the selection changes, with the new list of chosen ids. */
-  onValueChange?: ((value: Id[]) => void) | undefined;
-  /** Says which ids can't be chosen. Disabled ids are skipped by ranges and by all. */
+  /** The chosen ids, when you hold them. */
+  value?: readonly Id[] | undefined;
+  /** What is chosen at first. Default `[]`. */
+  defaultValue?: readonly Id[] | undefined;
+  /** Called with all chosen ids when they change. */
+  onValueChange?: ((value: readonly Id[]) => void) | undefined;
+  /** Which ids stay as they are, whatever is pressed. */
   isDisabled?: ((id: Id) => boolean) | undefined;
-  /** The most that may be chosen at once. A range stops when it is full, and the rest is refused. */
+  /** The most that can be chosen. A range stops when that is reached. */
   max?: number | undefined;
 }
 
+/** What a `Checkbox` tells with a change. */
+type Press = (checked: boolean, details: { event: Event }) => void;
+
+export interface SelectionModel<Id extends string | number> {
+  /** The chosen ids, in the order in which they were chosen, with those that aren't in view. */
+  value: readonly Id[];
+  /** How many are chosen, with those that aren't in view. */
+  count: number;
+  /** How many of the ids in view are chosen, without the disabled ones. */
+  all: "none" | "some" | "every";
+  /** Whether an id is chosen. */
+  has: (id: Id) => boolean;
+  /**
+   * Chooses an id, or no longer. With `range`, all from the last one pressed to this one get the
+   * state that this one gets.
+   */
+  toggle: (id: Id, options?: { range?: boolean | undefined }) => void;
+  /** Chooses all in view, or none of them where all are chosen. */
+  selectAll: () => void;
+  /** Chooses nothing any more, in view or not. */
+  clear: () => void;
+  /** For the `Checkbox` of an id. A press with Shift chooses a range. */
+  itemProps: (id: Id) => { checked: boolean; disabled: boolean; onCheckedChange: Press };
+  /** For the `Checkbox` that stands for all in view. */
+  allProps: { checked: boolean; indeterminate: boolean; onCheckedChange: () => void };
+}
+
 /**
- * Which rows or cards are chosen: one, all, or a stretch with Shift. Selection goes by id, so it
- * survives sorting and filtering: an id that a filter hides stays chosen, and `count` tells the
- * whole while `all` speaks of the ids in view only.
- *
- * `itemProps` and `allProps` go on checkboxes; for cards, call `toggle` yourself. Every function
- * keeps its identity, and the hook touches nothing of the browser, so it works on a server too.
+ * Which rows or cards are chosen: one, all, or a stretch with Shift. It goes by id, so sorting doesn't
+ * change what is chosen, and what a filter hides stays chosen.
  */
-export function useSelection<Id extends string | number>(
-  options: UseSelectionOptions<Id>,
-): SelectionModel<Id> {
-  const { ids, value, defaultValue, onValueChange, isDisabled, max } = options;
-  const [chosen, setChosen] = useControllableState<Id[]>({
+export function useSelection<Id extends string | number>({
+  ids,
+  value,
+  defaultValue = [],
+  onValueChange,
+  isDisabled = () => false,
+  max = Number.POSITIVE_INFINITY,
+}: UseSelectionOptions<Id>): SelectionModel<Id> {
+  const [chosen, setChosen] = useControllableState<readonly Id[]>({
     value,
-    defaultValue: defaultValue ?? [],
+    defaultValue,
     onValueChange,
-    name: "value",
+  });
+  const known = useMemo(() => new Set(chosen), [chosen]);
+  /** The last one pressed, where a range begins. */
+  const start = useRef<Id | null>(null);
+
+  /** Leaves `last` as it is where nothing changes, so that nobody is told. */
+  const change = (last: readonly Id[], some: readonly Id[], isOn: boolean): readonly Id[] => {
+    const next = new Set(last);
+    for (const id of some) {
+      if (isDisabled(id)) continue;
+      if (!isOn) next.delete(id);
+      else if (next.size < max) next.add(id);
+    }
+    return next.size === last.length ? last : [...next];
+  };
+
+  const toggle = useStableCallback(
+    (id: Id, { range = false }: { range?: boolean | undefined } = {}) => {
+      const from = range && start.current !== null ? ids.indexOf(start.current) : -1;
+      const to = ids.indexOf(id);
+      start.current = id;
+      let some: readonly Id[] = [id];
+      // From where it began, so that it is the far end that `max` leaves out.
+      if (from !== -1 && to !== -1) {
+        some = from <= to ? ids.slice(from, to + 1) : ids.slice(to, from + 1).reverse();
+      }
+      setChosen((last) => change(last, some, !last.includes(id)));
+    },
+  );
+
+  const isEvery = (some: { has: (id: Id) => boolean }) => {
+    const open = ids.filter((id) => !isDisabled(id));
+    return open.length > 0 && open.every((id) => some.has(id));
+  };
+  const selectAll = useStableCallback(() => {
+    setChosen((last) => change(last, ids, !isEvery(new Set(last))));
   });
 
-  // The newest ids and options, so that the functions below keep their identity and still read
-  // what is on screen now. Written while rendering, and read in events.
-  const latest = useRef({ ids, isDisabled, max });
-  latest.current = { ids, isDisabled, max };
-
-  // One set of the chosen ids, so that looking one up is quick with ten thousand ids.
-  const chosenSet = useMemo(() => new Set(chosen), [chosen]);
-  const chosenNow = useRef(chosenSet);
-  chosenNow.current = chosenSet;
-
-  // The last id pressed, for a range with Shift. It is forgotten when it leaves the ids in view.
-  const anchor = useRef<Id | null>(null);
-
-  const has = useCallback((id: Id) => chosenNow.current.has(id), []);
-
-  const toggle = useCallback(
-    (id: Id, toggleOptions?: { range?: boolean | undefined }) => {
-      const from = anchor.current;
-      anchor.current = id;
-      setChosen((last) => {
-        const set = new Set(last);
-        const on = !set.has(id);
-        const { ids: list, isDisabled: off, max: top } = latest.current;
-        // A disabled id is never chosen, not even by a direct call.
-        if (on && off?.(id)) return last;
-        let targets: readonly Id[] = [id];
-        if (toggleOptions?.range && from !== null && from !== id) {
-          const start = list.indexOf(from);
-          const end = list.indexOf(id);
-          // A start that left the list is forgotten: the range is then this id alone.
-          if (start !== -1 && end !== -1) {
-            targets = start <= end ? list.slice(start, end + 1) : list.slice(end, start + 1);
-          }
-        }
-        if (on) {
-          const room = top === undefined ? Number.POSITIVE_INFINITY : top - set.size;
-          let added = 0;
-          for (const target of targets) {
-            if (off?.(target)) continue;
-            if (added >= room) break;
-            if (!set.has(target)) {
-              set.add(target);
-              added += 1;
-            }
-          }
-        } else {
-          for (const target of targets) set.delete(target);
-        }
-        return [...set];
-      });
-    },
-    [setChosen],
-  );
-
-  const selectAll = useCallback(() => {
-    setChosen((last) => {
-      const set = new Set(last);
-      const { ids: list, isDisabled: off, max: top } = latest.current;
-      const pickable = list.filter((id) => !off?.(id));
-      if (pickable.length > 0 && pickable.every((id) => set.has(id))) {
-        for (const id of pickable) set.delete(id);
-        return [...set];
-      }
-      const room = top === undefined ? Number.POSITIVE_INFINITY : top - set.size;
-      let added = 0;
-      for (const id of pickable) {
-        if (added >= room) break;
-        if (!set.has(id)) {
-          set.add(id);
-          added += 1;
-        }
-      }
-      return [...set];
-    });
-  }, [setChosen]);
-
-  const clear = useCallback(() => {
-    anchor.current = null;
+  const clear = useStableCallback(() => {
+    start.current = null;
     setChosen((last) => (last.length === 0 ? last : []));
-  }, [setChosen]);
+  });
 
-  const itemProps = useCallback(
-    (id: Id): SelectionItemProps => ({
-      checked: chosenNow.current.has(id),
-      disabled: latest.current.isDisabled?.(id) ?? false,
-      onCheckedChange: (_checked, event) => {
-        toggle(id, { range: event.shiftKey });
-      },
+  const all = isEvery(known) ? "every" : ids.some((id) => known.has(id)) ? "some" : "none";
+  return {
+    value: chosen,
+    count: chosen.length,
+    all,
+    has: (id) => known.has(id),
+    toggle,
+    selectAll,
+    clear,
+    itemProps: (id) => ({
+      checked: known.has(id),
+      disabled: isDisabled(id),
+      onCheckedChange: (_, { event }) =>
+        toggle(id, { range: "shiftKey" in event && event.shiftKey === true }),
     }),
-    [toggle],
-  );
-
-  const visible = useMemo(() => {
-    let seen = 0;
-    for (const id of ids) if (chosenSet.has(id)) seen += 1;
-    return seen;
-  }, [ids, chosenSet]);
-
-  const all: SelectionModel<Id>["all"] =
-    ids.length === 0 || visible === 0 ? "none" : visible === ids.length ? "every" : "some";
-
-  const allProps = useMemo<SelectionAllProps>(
-    () => ({
+    allProps: {
       checked: all === "every",
       indeterminate: all === "some",
-      onCheckedChange: () => {
-        selectAll();
-      },
-    }),
-    [all, selectAll],
-  );
-
-  return { value: chosen, count: chosen.length, all, has, toggle, selectAll, clear, itemProps, allProps };
+      onCheckedChange: selectAll,
+    },
+  };
 }
