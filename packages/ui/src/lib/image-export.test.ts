@@ -82,6 +82,9 @@ describe("exportImage", () => {
     expect(last()).toEqual({ width: 200, height: 150 });
     await exportImage(photo, { rotation: 90, maxSide: 200 });
     expect(last()).toEqual({ width: 150, height: 200 });
+    // 400 times 201 / 400 is a hair less than 201.
+    await exportImage(photo, { maxSide: 201 });
+    expect(last()).toEqual({ width: 201, height: 150 });
     await exportImage(photo, { maxSide: 5000 });
     expect(last()).toEqual({ width: 400, height: 300 });
   });
