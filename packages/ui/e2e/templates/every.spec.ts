@@ -247,13 +247,17 @@ for (const { id, pages, size } of templates) {
             return (
               all
                 .filter((each) => !each.closest("[hidden], details, .sr-only, [aria-hidden=true]"))
+                // Words for paper alone, such as the address of the page.
+                .filter((each) => !each.closest('[class~="hidden"][class~="print:block"]'))
                 // A form that needs a script may be put away, if something is seen in its place.
                 .filter((each) => {
                   const away = each.closest('[class~="noscript:hidden"]');
                   const others = [...(away?.parentElement?.children ?? [])];
                   return !others.some(
                     (other) =>
-                      other.matches('[class~="noscript:block"]') && other.checkVisibility(),
+                      other.matches('[class~="noscript:block"], noscript') &&
+                      other.checkVisibility() &&
+                      words(other.textContent),
                   );
                 })
                 .filter((each) =>
