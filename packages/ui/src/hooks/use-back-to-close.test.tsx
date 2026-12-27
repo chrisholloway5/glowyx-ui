@@ -5,7 +5,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useBackToClose } from "./use-back-to-close.js";
 
 /** How many layers the entry stands for that the browser is at. */
-const depth = () => (history.state as { glowyxLayers?: number } | null)?.glowyxLayers ?? 0;
+const depth = () =>
+  (history.state as { glowyxLayers?: string[] } | null)?.glowyxLayers?.length ?? 0;
 
 /** Long enough for our own way back, which jsdom goes in timers as a browser does. */
 const settled = () => act(() => new Promise((done) => setTimeout(done, 40)));
@@ -62,6 +63,15 @@ function Layers({ asks = false, enabled = true }: { asks?: boolean; enabled?: bo
       >
         Both
       </button>
+      <a
+        href="/basket"
+        onClick={(event) => {
+          event.preventDefault();
+          setFirst(false);
+        }}
+      >
+        Basket
+      </a>
       <output>{`${first ? "outer" : ""} ${second ? "inner" : ""}`.trim() || "none"}</output>
     </>
   );
@@ -81,7 +91,7 @@ describe("useBackToClose", () => {
   it("closes with Back, and stays on the page", async () => {
     render(<Layers />);
     press("Outer");
-    expect(history.state).toEqual({ idx: 4, glowyxLayers: 1 });
+    expect(history.state).toEqual({ idx: 4, glowyxLayers: [location.href] });
     await go(-1);
     expect(open()).toBe("none");
     expect(outer).toHaveBeenCalledTimes(1);
@@ -201,10 +211,58 @@ describe("useBackToClose", () => {
   });
 
   it("cleans up after a reload with an open layer", async () => {
-    history.pushState({ idx: 4, glowyxLayers: 1 }, "");
+    history.pushState({ idx: 4, glowyxLayers: [location.href] }, "");
     render(<Layers />);
     await reach(0);
     expect(history.state).toEqual({ idx: 4 });
+  });
+
+  it("keeps an address that changed while it was open, when it is closed in another way", async () => {
+    render(<Layers />);
+    press("Outer");
+    // Filters in a drawer, which keep the address in step.
+    history.replaceState(history.state, "", "/shop?colour=moss");
+    press("Outer");
+    await settled();
+    expect(location.search).toBe("?colour=moss");
+    expect(depth()).toBe(0);
+    // Back undoes the filters then, as of any page.
+    await go(-1);
+    expect([location.search, depth()]).toEqual(["", 0]);
+  });
+
+  it("leaves the entry to a link that closes it, until somebody comes back", async () => {
+    render(<Layers />);
+    press("Outer");
+    // Its page is still being fetched, and to go back would call that off.
+    const link = screen.getByRole<HTMLAnchorElement>("link");
+    fireEvent.click(link);
+    await settled();
+    expect([open(), depth()]).toEqual(["none", 1]);
+    act(() => void window.dispatchEvent(new Event("pageshow")));
+    await reach(0);
+
+    // Not where the link leads nowhere, or somebody opens it beside the page.
+    for (const [href, init] of [
+      ["#sizes", {}],
+      ["/basket", { ctrlKey: true }],
+    ] as const) {
+      press("Outer");
+      link.href = href;
+      fireEvent.click(link, init);
+      await reach(0);
+    }
+  });
+
+  it("leaves the address of a record alone that was opened as it closed", async () => {
+    render(<Layers />);
+    press("Outer");
+    press("Outer");
+    // Whoever adds an entry takes along what stands in the state.
+    history.pushState({ ...history.state, record: 5 }, "", "/shop/5");
+    await settled();
+    expect(location.pathname).toBe("/shop/5");
+    expect(history.state).toEqual({ idx: 4, record: 5, glowyxLayers: [] });
   });
 
   it("adds one entry in StrictMode", async () => {

@@ -60,7 +60,12 @@ export default {
     {
       id: "history",
       title: "What it does to the history",
-      text: "While something is open there is one entry more in the browser's history, with the same address and with whatever your router keeps in its state. Back takes the entry away. Closed with a button or Escape, the entry is taken away for you, and the page stays where it is scrolled to. Your router hears of both, as of any Back, and finds the address it is at already.",
+      text: "While something is open there is one entry more in the browser's history, with the same address and with whatever your router keeps in its state. Back takes the entry away. Closed with a button or Escape, the entry is taken away for you, and the page stays where it is scrolled to.",
+    },
+    {
+      id: "router",
+      title: "What your router hears",
+      text: "Of each way back, as of any Back, and it finds the address it is at already. TanStack Router scrolls to the top then, unless you give it `scrollRestoration`. A guard that stops every step, such as `useBlocker(true)` in React Router, stops this one too: give it a function that compares the two addresses.",
     },
     {
       id: "layers",
@@ -68,14 +73,19 @@ export default {
       text: "All users of the hook share one list. Each Back closes what was opened last, so a list of colours goes before the filters it was opened from. Close one and open another in the same press, and the entry is handed on.",
     },
     {
+      id: "address",
+      title: "Filters that change the address",
+      text: "Closed with a button, a drawer whose filters stand in the address leaves its entry there, and the filters stay. The next Back undoes them. Back while the drawer is open does both at once.",
+    },
+    {
       id: "links",
       title: "A link inside",
-      text: "Let a link in the dialog lead to its page, and let the dialog go with the page it stands on. Don't close it first: going back and moving on at the same time get in each other's way. When somebody comes back later, the entry that was left behind is passed by.",
+      text: "A link may close the dialog in the press that leads away. The entry stays behind, and is passed by when somebody comes back. Code that moves on, such as `router.push()`, must not close it at the same moment, as going back would call the new page off: let the dialog go with its page, or close it once the address is another one.",
     },
     {
       id: "chrome",
       title: "Opened by nobody",
-      text: "Browsers let Back pass by entries that a page added before anybody pressed or typed anything. For a dialog that opens by itself, Back may leave the page all the same.",
+      text: "Browsers let Back pass by entries that a page added before anybody pressed or typed anything. For a dialog that opens by itself, or a question that a Back has brought up, the next Back may leave the page all the same.",
     },
   ],
   signature:
