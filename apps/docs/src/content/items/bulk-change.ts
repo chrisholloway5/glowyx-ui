@@ -34,25 +34,28 @@ export default {
       text: "A record with `locked` is listed with its reason and left as it is.",
     },
     {
-      text: "`onChange` gets the ids and the changes. Send them in parts, tell `onProgress` how many are done, and begin no further part once `signal` is aborted. Answer with those that are changed and those that were refused. These can be tried again alone, as can those that you name in neither list. When nothing went through, reject with an Error or answer `{ ok: false, message }`.",
+      text: "`onChange` gets the ids and the changes. Send them in parts, tell `onProgress` how many are done, and begin no further part once `signal` is aborted. Answer with those that are changed and those that were refused, such as deleted ones. These can be tried again alone, as can those that you name in neither list. When nothing went through, reject with an Error or answer `{ ok: false, message }`. The dialog waits as long as you do, so let each request end after a time. To keep what a colleague has changed since, send your versions along and refuse a newer one.",
       code: `async function change(ids, changes, { signal, onProgress }) {
   const done = [];
   const failed = [];
   for (let at = 0; at < ids.length && !signal.aborted; at += 50) {
-    const body = JSON.stringify({ ids: ids.slice(at, at + 50), changes });
-    const answer = await fetch("/api/articles/change", { method: "POST", body }).catch(() => null);
-    // What is done so far is changed, whatever becomes of the rest.
-    if (!answer?.ok) break;
-    const part = await answer.json();
-    done.push(...part.done);
-    failed.push(...part.failed);
+    const part = ids.slice(at, at + 50);
+    const answer = await post("/api/articles/change", { ids: part, changes }).catch(() => null);
+    if (!answer) {
+      // Perhaps changed. In both lists they are tried again, and undone as well.
+      done.push(...part);
+      failed.push(...part.map((id) => ({ id, reason: "No answer: perhaps changed." })));
+      break;
+    }
+    done.push(...answer.done);
+    failed.push(...answer.failed);
     onProgress(done.length + failed.length);
   }
   return { done, failed };
 }`,
     },
     {
-      text: "For all that match a search pass `matching` with their number. `records` are then a few to look at, such as those on the page. Your server counts what the choices would do, and again after the press: when more would change by then, somebody has to press once more. `count` is the number they agreed to: refuse the change when it is more as you begin.",
+      text: "For all that match a search pass `matching` with their number. `records` are then a few to look at, such as those on the page. Your server counts what the choices would do, and again after the press: when more would change by then, somebody has to press once more. `count` is the number they agreed to: refuse the change when it is more as you begin. Only the numbers are compared: one record may have gone and another have come. If it has to be the very same ones, let `onCount` keep their list. To stop, tell your server: a request that is cut off may go on there, and its way back is lost.",
       code: `<BulkChange
   open={open}
   onOpenChange={setOpen}
@@ -62,17 +65,21 @@ export default {
     count: 9140,
     onCount: (changes, { signal }) => post("/api/articles/count", { query, changes }, signal),
     onChange: async (changes, { count, signal }) => {
-      const { done, failed, token } = await post("/api/articles/change", { query, changes, count }, signal);
-      return { done, failed, undo: () => post("/api/articles/undo", { token }) };
+      const { job } = await post("/api/articles/change", { query, changes, count });
+      const stop = () => post("/api/jobs/stop", { job });
+      if (signal.aborted) stop();
+      signal.addEventListener("abort", stop);
+      const { done, failed } = await post("/api/jobs/wait", { job });
+      return { done, failed, undo: () => post("/api/jobs/undo", { job }) };
     },
   }}
 />`,
     },
     {
-      text: "For the picked records `onCount` does the same: without it the number is that of the values your page has. With `open` the page has a button of its own, and only the dialog is drawn. So it stands behind Change… in Table Screen.",
+      text: "For the picked records `onCount` does the same: without it the number is that of the values your page has, and only those are sent that would change by them. With `open` the page has a button of its own, and only the dialog is drawn. So it stands behind Change… in Table Screen.",
     },
     {
-      text: "`onUndo` gets the values before and after. `undoTo` in `bulk-change-apply.ts` runs on your server too: it puts the old value back only where the new one still stands, so a colleague's later change stays. The old values are those the dialog was opened with: if your server keeps what it overwrites, let it put that back. Without `onUndo` there is no Undo.",
+      text: "`onUndo` gets the values before and after. `undoTo` in `bulk-change-apply.ts` runs on your server too: it puts the old value back only where the new one still stands, so a colleague's later change stays. The old values are those the dialog was opened with: if your server keeps what it overwrites, let it put that back. For all that match it has to, as the page never had them. Answer with all that have their old values again, also when asked twice. Without `onUndo` there is no Undo, and none once the dialog is closed.",
     },
   ],
   keyboard: [
