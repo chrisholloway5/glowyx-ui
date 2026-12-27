@@ -223,6 +223,17 @@ export function ContactBookingForm({
     next.current = null;
     goal.focus();
   });
+  /** What stands in the place of the form once a time is booked. */
+  const done = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (step !== "done") return;
+    // Result leaves the page where it is while any of it is seen. Below a long form that would be its end alone.
+    const frame = requestAnimationFrame(() => {
+      const result = done.current;
+      if (result && result.getBoundingClientRect().top < 0) result.scrollIntoView?.();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [step]);
   // A time that is gone may still be in the list that your server gave.
   useEffect(() => {
     if (gone.length > 0) picker.current?.refresh();
@@ -339,12 +350,13 @@ export function ContactBookingForm({
     const isSample = book === sampleBook;
     return (
       <Result
+        ref={done}
         size="md"
         status={isSample ? "info" : "success"}
         // The title says it already.
         statusLabel={null}
         focusOnMount
-        className="mx-0 max-w-none items-start text-start"
+        className="mx-0 max-w-none scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1rem)] items-start text-start"
       >
         <ResultIcon />
         {/* The note on the sample goes by itself once you pass a `book` of your own. */}

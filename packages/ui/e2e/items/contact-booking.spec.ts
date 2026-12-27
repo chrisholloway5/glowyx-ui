@@ -64,6 +64,25 @@ test("a time, then who comes, and the sample says that nothing is booked", { tag
   }
 });
 
+test("a booked time says so in the window, also below a long form", { tag }, async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await open(page);
+  await page.addStyleTag({ content: "body { padding-block: 900px }" });
+  await page.locator(slot).last().click();
+  await button(page, "Next").click();
+  await page.getByLabel("Name").fill("Pim Aldercott");
+  await page.getByLabel("Email address").fill("pim@home.example");
+  // What is said about the booking takes the place of the form. Its end would be seen here, and not its title.
+  await page.locator("[data-chosen]").evaluate((each) => {
+    window.scrollBy(0, each.getBoundingClientRect().top + 200);
+  });
+  await button(page, "Book this time").evaluate((each) => each.focus({ preventScroll: true }));
+  await page.keyboard.press("Enter");
+  const title = page.getByRole("heading", { name: "Nothing is booked. This is a sample" });
+  await expect(title).toBeFocused();
+  await expect(title).toBeInViewport({ ratio: 1 });
+});
+
 test("the keys alone mark a time and open the form", { tag }, async ({ page }) => {
   await open(page, { times: ["2027-01-12T15:00:00Z", "2027-01-12T15:30:00Z"] });
   await page.getByRole("radio").first().focus();
