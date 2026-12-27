@@ -68,6 +68,19 @@ describe("wouldRing", () => {
     ],
     ["a short gap doesn't", [50, 50, "-", "-", 50] as const, { noNews: true, minutes: 60 }, []],
     ["at once", [50, 30, 50], { minutes: 0 }, [[10, 20]]],
+    [
+      "no news up to the end rings",
+      [50, 50, 50, null, null, null, null],
+      { noNews: true },
+      [[40, 60]],
+    ],
+    [
+      "no news from the start on rings",
+      [null, null, null, null, 50, 50],
+      { noNews: true },
+      [[20, 40]],
+    ],
+    ["and neither does without it", [null, null, null, null, 50, null, null, null, null], {}, []],
   ])("%s", (_, values, more, expected) => {
     expect(spans([...values], more)).toEqual(expected);
   });
@@ -121,11 +134,11 @@ describe("PanelAlertRule", () => {
         name: "When Orders falls below 40 for 60 minutes, tell Ana Ruiz and Bo Ek by e-mail.",
       }),
     ).toBeTruthy();
-    expect(screen.getByText("It would have rung once in 1 week")).toBeTruthy();
+    expect(screen.getByText("It would have rung once in 7 hours")).toBeTruthy();
     expect(said()).toBeFalsy();
     fireEvent.keyDown(slider(), { key: "Home" });
     await passTime(700);
-    expect(said()).toBe("It would never have rung.");
+    expect(said()).toBe("It would never have rung in 7 hours.");
   });
 
   it("moves the line by keys, and the field with it", () => {
@@ -156,7 +169,7 @@ describe("PanelAlertRule", () => {
 
   it("says never, too often and no figures", () => {
     draw({ defaultValue: rule({ limit: 1 }) });
-    expect(screen.getByText("It would never have rung.")).toBeTruthy();
+    expect(screen.getByText("It would never have rung in 7 hours.")).toBeTruthy();
     cleanup();
     const swinging = figure(Array.from({ length: 40 }, (_, at) => (at % 2 ? 60 : 30)));
     draw({ figure: swinging, defaultValue: rule({ minutes: 0 }) });
@@ -184,9 +197,173 @@ describe("PanelAlertRule", () => {
     expect(document.querySelector("[data-slot=panel-alert-rule-usual]")).toBeTruthy();
     expect(screen.getByText("Dashed: the usual")).toBeTruthy();
     expect(screen.getByText("Made by Bo Ek on March 2.")).toBeTruthy();
-    expect(document.querySelectorAll("[data-slot=panel-alert-rule-ring]")).toHaveLength(1);
+    expect(document.querySelector("[data-slot=panel-alert-rule-rings]")?.getAttribute("d")).toMatch(
+      /^M[^M]+z$/,
+    );
     view.again({ madeBy: { name: "Cy Gone", at: "2026-03-02T10:00:00Z" } });
     expect(screen.getByText(/who is no longer in the list/)).toBeTruthy();
+  });
+
+  // ---- A figure of any size, and a line that stays under the hand.
+
+  const now = () => Number(slider().getAttribute("aria-valuenow"));
+  const chart = () => screen.getByRole("figure").firstElementChild as HTMLElement;
+  /** A chart of 200 px in height. */
+  const lay = () => {
+    vi.spyOn(chart(), "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 400, 200));
+  };
+  const point = (type: string, target: Element | Window, y: number, pointerType = "mouse") => {
+    const event = new MouseEvent(type, {
+      ...{ bubbles: true, cancelable: true, clientX: 200, clientY: y, buttons: 1, button: 0 },
+    });
+    Object.defineProperties(event, {
+      pointerId: { value: 1 },
+      isPrimary: { value: true },
+      pointerType: { value: pointerType },
+    });
+    act(() => void target.dispatchEvent(event));
+  };
+
+  it("sets a limit on a share between 0 and 1, and writes all its digits", () => {
+    const share = figure([0.02, 0.05, 0.03, 0.08, 0.04]);
+    draw({ figure: share, defaultValue: rule({ limit: 0.05 }) });
+    fireEvent.keyDown(slider(), { key: "ArrowUp" });
+    expect(now()).toBeCloseTo(0.0505, 6);
+    expect(limit().value).toBe("0.0505");
+    fireEvent.keyDown(slider(), { key: "Home" });
+    expect(now()).toBeGreaterThanOrEqual(0);
+    expect(now()).toBeLessThan(0.02);
+    cleanup();
+    draw({
+      figure: figure([0.0002, 0.0009, 0.0004]),
+      defaultValue: rule({ limit: 0.0005 }),
+    });
+    expect(slider().getAttribute("aria-valuetext")).toBe("0.0005");
+    expect(limit().value).toBe("0.0005");
+  });
+
+  it("keeps the scale while a limit from far outside is dragged, also under new figures", () => {
+    const { again } = draw({ defaultValue: rule({ limit: 1_000 }) });
+    lay();
+    point("pointerdown", chart(), 100);
+    const half = now();
+    expect(half).toBeGreaterThan(400);
+    point("pointermove", window, 100);
+    expect(now()).toBe(half);
+    again({ figure: figure([50, 5_000, 20]) });
+    point("pointermove", window, 100);
+    expect(now()).toBe(half);
+    point("pointerup", window, 100);
+    expect(now()).toBe(half);
+  });
+
+  it("puts the limit back with Escape, and nothing waits to be saved", () => {
+    draw();
+    lay();
+    point("pointerdown", chart(), 20);
+    expect(now()).not.toBe(40);
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(now()).toBe(40);
+    expect(screen.queryByText("Not saved yet")).toBeNull();
+  });
+
+  it("takes the line where it is held, without a jump", () => {
+    draw();
+    lay();
+    const line = (Number.parseFloat(slider().style.top) / 100) * 200;
+    point("pointerdown", slider(), line + 8);
+    expect(now()).toBe(40);
+    point("pointerup", window, line + 8);
+    expect(now()).toBe(40);
+  });
+
+  it("lets a finger scroll the page over the chart, and takes it at the handle", () => {
+    draw();
+    lay();
+    point("pointerdown", chart(), 20, "touch");
+    point("pointerup", window, 20, "touch");
+    expect(now()).toBe(40);
+    const handle = document.querySelector("[data-slot=panel-alert-rule-handle]") as HTMLElement;
+    point("pointerdown", handle, 100, "touch");
+    point("pointermove", window, 40, "touch");
+    expect(now()).toBeGreaterThan(40);
+    point("pointerup", window, 40, "touch");
+  });
+
+  it("leaves Alt and an arrow key to the browser", () => {
+    draw();
+    expect(fireEvent.keyDown(slider(), { key: "ArrowLeft", altKey: true })).toBe(true);
+    expect(now()).toBe(40);
+  });
+
+  it("breaks the line where points are missing, draws one that is alone, and says how long", () => {
+    const at = (hour: number, value: number) => ({ at: Date.UTC(2026, 3, 1) + hour * HOUR, value });
+    const points = [at(0, 50), at(1, 60), at(2, 50), at(9, 55), at(16, 50), at(17, 52), at(18, 50)];
+    draw({ figure: { label: "Orders", points } });
+    const drawn = [...document.querySelectorAll("[data-slot=panel-alert-rule-line]")].map(
+      (line) => (line.getAttribute("points") ?? "").split(" ").length,
+    );
+    expect(drawn).toEqual([3, 2, 3]);
+    expect(screen.getByText("Nobody knows the figure for 14 hours of it.")).toBeTruthy();
+  });
+
+  it("shows and saves the way back that counts", async () => {
+    const { server } = draw({ defaultValue: rule({ limit: 40, back: 10 }) });
+    const back = screen.getByRole<HTMLInputElement>("textbox", { name: "Quiet again from" });
+    expect(back.value).toBe("40");
+    press("Save");
+    await passTime(0);
+    expect(server.save.mock.calls[0]?.[0].back).toBe(40);
+  });
+
+  it("says the unit with the limit", () => {
+    draw({ figure: { ...flat, unit: "an hour" }, defaultValue: rule({ minutes: 1 }) });
+    expect(slider().getAttribute("aria-valuetext")).toBe("40 an hour");
+    expect(
+      screen.getByText(/^When Orders falls below 40 an hour for 1 minute, tell Ana Ruiz/),
+    ).toBeTruthy();
+  });
+
+  it("draws nothing outside the chart for a usual figure that isn't one", () => {
+    draw({ usual: (at) => (at % 2 ? 45 : Number.NaN) });
+    expect(document.querySelector("section")?.innerHTML).not.toContain("NaN");
+  });
+
+  it("takes a plain day for that day everywhere, and writes the ends of the scale", () => {
+    draw({ madeBy: { name: "Bo Ek", at: "2026-03-02" }, timeZone: "America/New_York" });
+    expect(screen.getByText("Made by Bo Ek on March 2.")).toBeTruthy();
+    expect(screen.getByText("63")).toBeTruthy();
+    expect(screen.getByText("27")).toBeTruthy();
+  });
+
+  it("asks for a way that is there", async () => {
+    const { server } = draw({ defaultValue: rule({ way: "pager" }) });
+    expect(screen.getByRole<HTMLSelectElement>("combobox", { name: "How" }).value).toBe("");
+    press("Save");
+    expect(screen.getByRole("alert").textContent).toBe("Choose how to tell.");
+    expect(server.save).not.toHaveBeenCalled();
+  });
+
+  it("says when no answer comes, and lets people try again", async () => {
+    const { server } = draw();
+    server.save.mockReturnValueOnce(new Promise(() => {}));
+    press("Save");
+    await passTime(31_000);
+    expect(screen.getByRole("alert").textContent).toBe(
+      "No answer yet: nobody knows whether it arrived. Try again.",
+    );
+    press("Save");
+    await passTime(0);
+    expect(server.save).toHaveBeenCalledTimes(2);
+    expect(screen.getByText("Saved")).toBeTruthy();
+  });
+
+  it("takes no focus from somebody who has pressed beside it", async () => {
+    const { again } = draw();
+    act(() => screen.getByRole("checkbox", { name: "Bo Ek" }).focus());
+    await act(async () => screen.getByRole("checkbox", { name: "Bo Ek" }).blur());
+    again({ people: data.people.slice(0, 2) });
+    expect(document.activeElement).toBe(document.body);
   });
 
   it("saves once, says so only for what was sent, and stands two presses", async () => {

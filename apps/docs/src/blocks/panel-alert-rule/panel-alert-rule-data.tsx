@@ -74,7 +74,8 @@ export const labels = {
   limit: "Limit",
   for: "for",
   minutes: "Minutes",
-  minutesUnit: "minutes",
+  // With the comma that your language has there, or without one.
+  minutesUnit: "minutes,",
   back: "Quiet again from",
   tell: "tell",
   people: "Who hears about it",
@@ -85,25 +86,27 @@ export const labels = {
   off: "Switched off: it tells nobody.",
   decrease: "Decrease",
   increase: "Increase",
+  amount: (written: string, unit: string) => `${written} ${unit}`,
   summary: (rule: {
     figure: string;
     falls: string;
+    /** With its unit. */
     limit: string;
-    minutes: string;
+    /** "60 minutes" */
+    time: string;
     people: string;
     way: string;
   }) =>
-    `When ${rule.figure} ${rule.falls} ${rule.limit} for ${rule.minutes} minutes, tell ${rule.people} by ${rule.way}.`,
+    `When ${rule.figure} ${rule.falls} ${rule.limit} for ${rule.time}, tell ${rule.people} by ${rule.way}.`,
   nobody: "nobody",
   chart: (figure: string) => `${figure} in the last weeks, with the limit`,
   usual: "Dashed: the usual",
-  slider: (limit: string) => `Limit: ${limit}`,
-  rang: (times: number, written: string, weeks: number, writtenWeeks: string) =>
-    `It would have rung ${times === 1 ? "once" : `${written} times`} in ${
-      weeks === 1 ? "1 week" : `${writtenWeeks} weeks`
-    }`,
-  never: "It would never have rung.",
+  // `time` is what the figures go over: "4 weeks".
+  rang: (times: number, written: string, time: string) =>
+    `It would have rung ${times === 1 ? "once" : `${written} times`} in ${time}`,
+  never: (time: string) => `It would never have rung in ${time}.`,
   often: (written: string) => `${written} times: too many?`,
+  unknown: (time: string) => `Nobody knows the figure for ${time} of it.`,
   noData: "No figures yet, so nobody can say how often it would ring.",
   save: "Save",
   saved: "Saved",
@@ -115,9 +118,12 @@ export const labels = {
   removed: "The rule is removed.",
   missingLimit: "Give a limit and a time before saving.",
   missingPeople: "Choose somebody to tell.",
+  chooseWay: "Choose",
+  missingWay: "Choose how to tell.",
   madeBy: (name: string, day: string) => `Made by ${name} on ${day}.`,
   left: (name: string, day: string) =>
     `Made by ${name} on ${day}, who is no longer in the list. Check who hears about it.`,
   failed: "That didn’t work. Try again.",
+  noAnswer: "No answer yet: nobody knows whether it arrived. Try again.",
   sampleNote: "This is a sample: nothing was sent. Pass actions.",
 };
