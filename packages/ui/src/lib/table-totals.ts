@@ -248,7 +248,7 @@ export function pivotRows<Row>(
   rows: readonly Row[],
   fields: readonly PivotField<Row>[],
   value: PivotValue,
-  { locale, noValueLabel = "None" }: PivotOptions = {},
+  { locale, timeZone, noValueLabel = "None" }: PivotOptions = {},
 ): PivotResult {
   const find = (id: string) => fields.filter((field) => field.id === id).slice(0, 1);
   const down = [...new Set(value.down)].flatMap(find);
@@ -312,7 +312,7 @@ export function pivotRows<Row>(
   }
 
   // Each value is written and put in order once, however many groups it is in.
-  const days = new Intl.DateTimeFormat(locale ?? "en", { dateStyle: "medium" });
+  const days = new Intl.DateTimeFormat(locale ?? "en", { dateStyle: "medium", timeZone });
   const orderOf = (field: PivotField<Row>) => {
     const values = [...(seen.get(field)?.values() ?? [])];
     const names = values.filter((value) => typeof value === "string");

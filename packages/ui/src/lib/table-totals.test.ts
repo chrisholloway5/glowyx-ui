@@ -137,6 +137,18 @@ describe("pivotRows", () => {
     expect(new Set(rows.map(({ key }) => key)).size).toBe(rows.length);
   });
 
+  it("writes a day in the zone that it is given", () => {
+    const fields = [
+      { id: "sent", label: "Sent", kind: "group" as const, value: (row: Date) => row },
+    ];
+    const value = { down: ["sent"], across: [], measures: [] };
+    const heading = (timeZone: string) =>
+      pivotRows([new Date("2026-12-24T18:00:00Z")], fields, value, { timeZone }).rows[0]?.path[0]
+        ?.text;
+    expect(heading("Pacific/Auckland")).toBe("Dec 25, 2026");
+    expect(heading("Pacific/Honolulu")).toBe("Dec 24, 2026");
+  });
+
   it("orders headings as what they are", () => {
     const headings = (values: (string | number | Date | null)[], locale?: string) =>
       pivotRows(

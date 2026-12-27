@@ -9024,6 +9024,7 @@ export {
   type QueryNode,
   type QueryOperator,
   type QueryOption,
+  type QueryTestOptions,
   type QueryTextOptions,
   type QueryWords,
   queryToText,

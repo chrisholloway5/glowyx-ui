@@ -13,6 +13,7 @@ export default {
     "QueryNode",
     "QueryOperator",
     "QueryOption",
+    "QueryTestOptions",
     "QueryTextOptions",
     "QueryWords",
     "conditionsToSearch",

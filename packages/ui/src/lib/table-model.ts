@@ -6,6 +6,7 @@ import type {
   TableHTMLAttributes,
 } from "react";
 import {
+  dayInZone,
   isConditionComplete,
   type QueryCondition,
   type QueryField,
@@ -192,6 +193,11 @@ export interface TableFeature<Row, Table extends TableSnapshot<Row> = TableSnaps
 export interface TableTextOptions {
   /** The language of the texts, for their order and for how numbers and days are written. Default `"en"`. */
   locale?: Intl.LocalesArgument | undefined;
+  /**
+   * Whose day a `Date` counts on, such as `"Europe/Rome"`. Default: where the code runs. Name it on a
+   * server: that is seldom where the reader is, and in the evening its day may be another one.
+   */
+  timeZone?: string | undefined;
 }
 
 /** The state of a table that nobody has touched. */
@@ -397,10 +403,13 @@ export function filterRows<Row>(
   rows: readonly Row[],
   columns: readonly DataColumn<Row>[],
   filters: DataTableState["filters"],
+  options?: Pick<TableTextOptions, "timeZone">,
 ): Row[] {
   const fields = leafColumns(columns).flatMap((column) => columnField(column) ?? []);
   const active = filters.filter((condition) => isConditionComplete(condition, fields));
-  return rows.filter((row) => active.every((condition) => testCondition(condition, row, fields)));
+  return rows.filter((row) =>
+    active.every((condition) => testCondition(condition, row, fields, options)),
+  );
 }
 
 /** Without case and accents. */
@@ -411,13 +420,6 @@ function fold(text: string): string {
   return plain.toLowerCase();
 }
 
-/** A day as people see it and as it is stored: "2026-12-24". */
-function dayTexts(date: Date, format: Intl.DateTimeFormat): string {
-  const two = (number: number) => String(number).padStart(2, "0");
-  const day = `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}`;
-  return `${day}\n${format.format(date)}`;
-}
-
 /**
  * The rows that have every word of `search` in one of their columns, whatever its case and accents. A
  * number is found as it is stored and as it is written, "1200" and "1,200", and so is a day.
@@ -426,7 +428,7 @@ export function searchRows<Row>(
   rows: readonly Row[],
   columns: readonly DataColumn<Row>[],
   search: string,
-  { locale = "en" }: TableTextOptions = {},
+  { locale = "en", timeZone }: TableTextOptions = {},
 ): Row[] {
   const words = fold(search).split(/\s+/).filter(Boolean);
   if (words.length === 0) return [...rows];
@@ -434,16 +436,18 @@ export function searchRows<Row>(
     .filter(({ searchable = true }) => searchable)
     .map((column) => ({ column, holdsDays: columnField(column)?.kind === "date" }));
   const numbers = new Intl.NumberFormat(locale);
-  const days = new Intl.DateTimeFormat(locale, { dateStyle: "medium" });
+  const moments = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone });
+  // One that is stored as "2026-12-24" is that day everywhere.
+  const days = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" });
 
   const textOf = (value: ReturnType<typeof columnValue>, holdsDays: boolean): string => {
     if (typeof value === "number") return `${value}\n${numbers.format(value)}`;
-    if (value instanceof Date) return dayTexts(value, days);
+    if (value instanceof Date) return `${dayInZone(value, timeZone)}\n${moments.format(value)}`;
     // Nobody looks for "true": the cell shows a tick or a word of its own.
     if (typeof value !== "string") return "";
     const [, year, month, day] = (holdsDays && /^(\d{4})-(\d\d)-(\d\d)/.exec(value)) || [];
     if (!year) return value;
-    return `${value}\n${days.format(new Date(Number(year), Number(month) - 1, Number(day)))}`;
+    return `${value}\n${days.format(Date.UTC(Number(year), Number(month) - 1, Number(day)))}`;
   };
   return rows.filter((row) => {
     // Line by line, so that no word is found across two cells.
@@ -480,9 +484,9 @@ export function pageRows<Row>(
 // ---- Counting.
 
 /** What a choice is called in a condition: "true" for `true`, and the day of a date. */
-function choiceOf(value: unknown): string {
+function choiceOf(value: unknown, timeZone: string | undefined): string {
   if (value instanceof Date) {
-    return Number.isNaN(value.getTime()) ? "" : value.toLocaleDateString("sv");
+    return Number.isNaN(value.getTime()) ? "" : dayInZone(value, timeZone);
   }
   if (value === null || value === undefined || typeof value === "object") return "";
   return Number.isNaN(value) ? "" : String(value).trim();
@@ -508,12 +512,14 @@ export function facetCounts<Row>(
   const field = columnField(column);
   const choicesOf = (row: Row): Set<string> => {
     const value = field?.value ? field.value(row) : columnValue(column, row);
-    const all = (Array.isArray(value) ? value : [value]).map(choiceOf).filter(Boolean);
+    const all = (Array.isArray(value) ? value : [value])
+      .map((one) => choiceOf(one, options.timeZone))
+      .filter(Boolean);
     return new Set(all.length > 0 ? all : [""]);
   };
   const others = (state.filters ?? []).filter((condition) => condition.field !== columnId);
   const matching = new Set(
-    searchRows(filterRows(rows, columns, others), columns, state.search ?? "", options),
+    searchRows(filterRows(rows, columns, others, options), columns, state.search ?? "", options),
   );
 
   for (const { value } of field?.options ?? []) counts.set(value, 0);

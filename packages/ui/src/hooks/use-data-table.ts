@@ -14,6 +14,7 @@ import {
   sortRows,
   type TableSnapshot,
 } from "../lib/table-model.js";
+import { useHydrated } from "./use-hydrated.js";
 
 /** What a bundler puts in: a copied file must compile without Node's types. */
 declare const process: { env: { NODE_ENV?: string } };
@@ -539,11 +540,13 @@ export function useDataTable<Row>(options: UseDataTableOptions<Row>): DataTableM
   const locale = useKept(options.locale, (last, next) =>
     String(last) === String(next) ? last : next,
   );
-  const found = useMemo(
-    () =>
-      onServer ? rows : searchRows(filterRows(rows, columns, filters), columns, search, { locale }),
-    [onServer, rows, columns, filters, search, locale],
-  );
+  // A server doesn't know the reader's time zone, so both begin with the same one, as the cells do.
+  const timeZone = useHydrated() ? undefined : "UTC";
+  const found = useMemo(() => {
+    if (onServer) return rows;
+    const met = filterRows(rows, columns, filters, { timeZone });
+    return searchRows(met, columns, search, { locale, timeZone });
+  }, [onServer, rows, columns, filters, search, locale, timeZone]);
   const matchingRows = useMemo(
     () => (onServer ? found : sortRows(found, columns, sort, { locale })),
     [onServer, found, columns, sort, locale],

@@ -1,5 +1,5 @@
 import { createElement } from "react";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import {
   arrangeColumns,
   columnField,
@@ -347,4 +347,43 @@ it("lets a feature take a richer table than it asks for", () => {
   };
   const entries = feature.entries?.([{ key: "a", kind: "row", id: "a" }], table);
   expect(entries?.map(({ key }) => key)).toEqual(["a", "details:a"]);
+});
+
+describe("whose day a Date counts on", () => {
+  /** Already the 25th in Auckland, and still the 24th in Rome. */
+  const rows = [{ sent: new Date("2026-12-24T18:00:00Z") }];
+  const sent = (kind: "date" | "choice") => [{ id: "sent", header: "Sent", filter: kind }];
+  const zones = ["Pacific/Auckland", "Europe/Rome", "Pacific/Honolulu"];
+  const zone = process.env.TZ;
+  afterEach(() => {
+    if (zone === undefined) delete process.env.TZ;
+    else process.env.TZ = zone;
+  });
+
+  it.each(zones)("is the zone's that it is given, also on a computer in %s", (machine) => {
+    process.env.TZ = machine;
+    const found = (search: string, timeZone: string) =>
+      searchRows(rows, sent("date"), search, { timeZone }).length;
+    expect([found("dec 25", zones[0] ?? ""), found("2026-12-25", zones[0] ?? "")]).toEqual([1, 1]);
+    expect([found("dec 24", "Europe/Rome"), found("dec 25", "Europe/Rome")]).toEqual([1, 0]);
+    const on = where("sent", "is", "2026-12-25");
+    expect(filterRows(rows, sent("date"), on, { timeZone: "Pacific/Auckland" })).toHaveLength(1);
+    expect(filterRows(rows, sent("date"), on, { timeZone: "Europe/Rome" })).toEqual([]);
+    const choices = (timeZone: string) => [
+      ...facetCounts(rows, sent("choice"), {}, "sent", { timeZone }).keys(),
+    ];
+    expect(zones.map(choices)).toEqual([["2026-12-25"], ["2026-12-24"], ["2026-12-24"]]);
+  });
+
+  it("is where the code runs without one", () => {
+    process.env.TZ = "Pacific/Auckland";
+    expect(searchRows(rows, sent("date"), "dec 25")).toHaveLength(1);
+    expect(filterRows(rows, sent("date"), where("sent", "is", "2026-12-25"))).toHaveLength(1);
+  });
+
+  it("is a choice that finds its rows again", () => {
+    const [day = ""] = facetCounts(rows, sent("choice"), {}, "sent").keys();
+    expect(filterRows(rows, sent("choice"), where("sent", "is", [day]))).toEqual(rows);
+    expect(filterRows(rows, sent("choice"), where("sent", "is", ["2020-01-01"]))).toEqual([]);
+  });
 });

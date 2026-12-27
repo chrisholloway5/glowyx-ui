@@ -154,7 +154,7 @@ export default {
     {
       id: "counts",
       title: "What the numbers count",
-      text: "Each number is how many rows match all other filters, so that Late doesn't fall to 0 as soon as Paid is ticked. In a table with `mode: \"server\"` nothing is counted, since one page knows nothing of the others: pass your server's numbers as `counts`. On a server, `facetCounts` counts in the same way.",
+      text: "Each number is how many rows match all other filters, so that Late doesn't fall to 0 as soon as Paid is ticked. In a table with `mode: \"server\"` nothing is counted, since one page knows nothing of the others: pass your server's numbers as `counts`. On a server, `facetCounts` counts in the same way. Where a column holds a `Date`, give it, `filterRows` and `searchRows` the reader's `timeZone`: without one the server's day counts, and that may be another.",
     },
     {
       id: "active",
