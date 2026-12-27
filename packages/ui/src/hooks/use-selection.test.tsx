@@ -187,13 +187,21 @@ describe("useSelection", () => {
     expect(result.current.value).toEqual(["d", "c"]);
   });
 
+  it("takes away what the box for all could choose, where max leaves some out", () => {
+    const { result } = renderHook(() => useSelection({ ids: abc, max: 2 }));
+    act(() => result.current.selectAll());
+    expect(result.current.value).toEqual(["a", "b"]);
+    act(() => result.current.selectAll());
+    expect(result.current.value).toEqual([]);
+  });
+
   it("tells nobody when nothing changes", () => {
     const onValueChange = vi.fn();
     const { result } = renderHook(() =>
       useSelection({ ids: ["a", "b"], defaultValue: ["a"], max: 1, onValueChange }),
     );
     act(() => result.current.toggle("b"));
-    act(() => result.current.selectAll());
+    act(() => result.current.toggle("b", { range: true }));
     expect(onValueChange).not.toHaveBeenCalled();
   });
 

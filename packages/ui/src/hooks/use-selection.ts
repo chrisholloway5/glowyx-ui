@@ -36,7 +36,7 @@ export interface SelectionModel<Id extends string | number> {
    * state that this one gets.
    */
   toggle: (id: Id, options?: { range?: boolean | undefined }) => void;
-  /** Chooses all in view, or none of them where all are chosen. */
+  /** Chooses all in view, up to `max`, or none of them where no more can be chosen. */
   selectAll: () => void;
   /** Chooses nothing any more, in view or not. */
   clear: () => void;
@@ -92,12 +92,12 @@ export function useSelection<Id extends string | number>({
     },
   );
 
-  const isEvery = (some: { has: (id: Id) => boolean }) => {
-    const open = ids.filter((id) => !isDisabled(id));
-    return open.length > 0 && open.every((id) => some.has(id));
-  };
   const selectAll = useStableCallback(() => {
-    setChosen((last) => change(last, ids, !isEvery(new Set(last))));
+    setChosen((last) => {
+      const more = change(last, ids, true);
+      // Nothing more can be chosen: all are, or `max` is reached.
+      return more === last ? change(last, ids, false) : more;
+    });
   });
 
   const clear = useStableCallback(() => {
@@ -105,7 +105,9 @@ export function useSelection<Id extends string | number>({
     setChosen((last) => (last.length === 0 ? last : []));
   });
 
-  const all = isEvery(known) ? "every" : ids.some((id) => known.has(id)) ? "some" : "none";
+  const open = ids.filter((id) => !isDisabled(id));
+  const isEvery = open.length > 0 && open.every((id) => known.has(id));
+  const all = isEvery ? "every" : ids.some((id) => known.has(id)) ? "some" : "none";
   return {
     value: chosen,
     count: chosen.length,

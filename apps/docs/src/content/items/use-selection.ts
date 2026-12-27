@@ -111,7 +111,7 @@ export function People() {
       },
       selectAll: {
         type: "() => void",
-        description: "Chooses all in view, or none of them where all are chosen.",
+        description: "Chooses all in view, up to max, or none of them where no more can be chosen.",
       },
       clear: { type: "() => void", description: "Chooses nothing any more, in view or not." },
       itemProps: {
