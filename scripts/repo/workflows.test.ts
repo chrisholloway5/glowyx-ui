@@ -305,6 +305,16 @@ describe("docs.yml", () => {
     );
   });
 
+  // An address that isn't there yet would be taken for a page that is gone.
+  it("tells search engines of new pages once they are online, and stays green when they don't answer", () => {
+    const steps = stepsOf(jobs.get("live") ?? "");
+    const telling = steps.findIndex((step) => step.includes("scripts/docs/index-now.ts"));
+    expect(telling).toBeGreaterThan(
+      steps.findIndex((step) => step.includes("run: node scripts/docs/check-live.ts")),
+    );
+    expect(steps[telling]).toContain("continue-on-error: true\n");
+  });
+
   it("restores what is kept in node_modules after npm ci, which empties it", () => {
     for (const name of ["docs.yml", "ci.yml"]) {
       for (const job of workflow(name).split(/^ {2}(?=[\w-]+:$)/m)) {
