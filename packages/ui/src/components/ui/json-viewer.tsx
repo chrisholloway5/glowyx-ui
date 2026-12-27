@@ -45,6 +45,7 @@ import {
   WHOLE,
   writtenValue,
 } from "../../lib/json-nodes.js";
+import { letterOf } from "../../lib/key-letter.js";
 import { ContextMenu, ContextMenuContent, ContextMenuTrigger } from "./context-menu.js";
 import { CopyButton } from "./copy-button.js";
 import { IconButton } from "./icon-button.js";
@@ -659,7 +660,7 @@ export const JsonViewer = forwardRef<HTMLDivElement, JsonViewerProps>(function J
     ...tree.treeProps,
     "aria-label": label,
     onKeyDown(event: ReactKeyboardEvent<HTMLElement>) {
-      const isCopy = (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "c";
+      const isCopy = (event.ctrlKey || event.metaKey) && letterOf(event) === "c";
       const isRow = (event.target as HTMLElement).dataset?.treeRow !== undefined;
       const node = isRow ? nodeAt(event.target) : undefined;
       if (!isCopy || !node || !canCopy(node) || event.shiftKey || event.altKey) {
