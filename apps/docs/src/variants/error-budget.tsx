@@ -9,7 +9,7 @@ export default function ErrorBudgetVariant({ size, state }: CombinationOf<typeof
     <ErrorBudget
       label="May"
       target={0.999}
-      window={{ from: "2026-05-01", to: "2026-05-31" }}
+      window={{ from: "2026-05-01", to: "2026-06-01" }}
       points={
         state === "empty" || state === "loading"
           ? []

@@ -14,7 +14,7 @@ export default function ErrorBudgetUsedUp() {
       showLabel
       size="sm"
       target={0.999}
-      window={{ from: "2026-05-01", to: "2026-05-31" }}
+      window={{ from: "2026-05-01", to: "2026-06-01" }}
       points={points}
       locale="en-US"
     />
