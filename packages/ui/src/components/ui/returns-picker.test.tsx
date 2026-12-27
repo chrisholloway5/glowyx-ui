@@ -331,6 +331,21 @@ describe("ReturnsPicker", () => {
     expect(ref.current).toHaveAttribute("data-slot", "returns-picker");
     await expectNoA11yViolations(container);
   });
+
+  it("gives each control an id of its own", () => {
+    draw({
+      outcomes: [
+        { value: "money", label: "Money back" },
+        { value: "credit", label: "A voucher" },
+      ],
+      defaultValue: [
+        { id: "socks", quantity: 2, reason: "broken" },
+        { id: "shirt", quantity: 1 },
+      ],
+    });
+    const ids = [...document.querySelectorAll("[id]")].map(({ id }) => id);
+    expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
+  });
 });
 
 describe("ReturnsPicker in a form", () => {

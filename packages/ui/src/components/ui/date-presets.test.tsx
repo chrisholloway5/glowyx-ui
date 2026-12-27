@@ -240,6 +240,13 @@ describe("DatePresets", () => {
     expect(spy).not.toHaveBeenCalled();
   });
 
+  it("gives each choice an id of its own", () => {
+    const { container } = render(<Presets />);
+    const ids = [...container.querySelectorAll("input")].map(({ id }) => id);
+    expect(ids.length).toBeGreaterThan(3);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
   it("leaves the Field and the form around it alone", async () => {
     setTime();
     render(

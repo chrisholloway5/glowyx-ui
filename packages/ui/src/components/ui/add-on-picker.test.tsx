@@ -218,6 +218,21 @@ describe("amounts", () => {
   });
 });
 
+it("gives each control an id of its own", () => {
+  const { container } = render(
+    <AddOnPicker currency="EUR" defaultValue={{ sauces: { garlic: 1, chilli: 1 } }}>
+      <AddOnGroup name="sauces" label="Sauces" type="amounts">
+        <AddOnOption value="garlic" label="Garlic" />
+        <AddOnOption value="chilli" label="Chilli" />
+      </AddOnGroup>
+      <Drink />
+      {Extras({})}
+    </AddOnPicker>,
+  );
+  const ids = [...container.querySelectorAll("[id]")].map(({ id }) => id);
+  expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
+});
+
 describe("a group in an option", () => {
   it("opens with it, leaves the value with it, and comes back as it was", async () => {
     const onValueChange = vi.fn();
