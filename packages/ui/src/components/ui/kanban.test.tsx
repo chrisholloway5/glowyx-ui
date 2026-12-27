@@ -374,6 +374,20 @@ describe("Kanban by keys and menus", () => {
     expect(titles("Review")).toEqual(["Buy the paint"]);
   });
 
+  it("moves no card up or down in its column where that has an order of its own", async () => {
+    const user = userEvent.setup();
+    const onMove = vi.fn();
+    render(<Board sorted onMove={onMove} />);
+    expect(await menuOf(user, "Buy the paint")).toEqual(["Move to In progress", "Move to Review"]);
+    await user.keyboard("{Escape}");
+    act(() => handle("Buy the paint").focus());
+    await user.keyboard("{Alt>}{ArrowUp}{/Alt}");
+    expect(onMove).not.toHaveBeenCalled();
+    await user.keyboard("{Alt>}{ArrowRight}{/Alt}");
+    expect(onMove).toHaveBeenCalledTimes(1);
+    expect(titles("In progress")).toContain("Buy the paint");
+  });
+
   it("leaves a card where an owner keeps it, and says nothing", async () => {
     const user = userEvent.setup();
     const onMove = vi.fn();

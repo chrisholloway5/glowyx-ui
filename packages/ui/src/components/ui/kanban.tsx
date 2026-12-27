@@ -166,6 +166,11 @@ export interface KanbanOwnProps<
   canMove?:
     | ((card: Card, to: { column: string; lane?: string | undefined }) => boolean)
     | undefined;
+  /**
+   * The cards of a column stand in an order of their own, such as by day: they only go to another column or lane, and none
+   * up or down. Default `false`.
+   */
+  sorted?: boolean | undefined;
   /** Lets people put the columns in another order. Give `columns` back in that order. */
   onColumnMove?: ((move: KanbanColumnMove) => void) | undefined;
   /** Makes the title of a card, and the card around it, a button that calls this. A card with an `href` is a link instead. */
@@ -574,6 +579,7 @@ export const Kanban = forwardRef<HTMLElement, KanbanProps>(function Kanban(
     children,
     onMove,
     canMove,
+    sorted = false,
     onColumnMove,
     onCardOpen,
     lanes,
@@ -684,7 +690,7 @@ export const Kanban = forwardRef<HTMLElement, KanbanProps>(function Kanban(
       after: ids[at - 1] ?? null,
     });
     const from = placeOf(source, source.ids, source.ids.indexOf(item));
-    if (source === target && from.index === index) return;
+    if (source === target && (sorted || from.index === index)) return;
     setMoved(item);
     if (held) {
       scrolled.current = [source, target].flatMap(({ key }) => {
@@ -815,6 +821,7 @@ export const Kanban = forwardRef<HTMLElement, KanbanProps>(function Kanban(
     const own = cells.find(({ ids }) => ids.includes(id));
     return order.moves(id).flatMap((move) => {
       const cell = cells.find(({ key }) => move.key === `group:${key}`);
+      if (!cell && sorted) return [];
       if (!cell?.lane || !own) return [move];
       if (cell.lane === own.lane) return [{ ...move, label: words.toGroup(cell.column.label) }];
       if (cell.column === own.column) return [{ ...move, label: words.toGroup(cell.lane.label) }];
