@@ -24697,6 +24697,18 @@
       ]
     },
     {
+      "name": "focus-left",
+      "type": "registry:lib",
+      "title": "Focus Left",
+      "description": "Says when the focus has left a box for good, and not in the middle of a press.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/focus-left.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "font-fallbacks",
       "type": "registry:lib",
       "title": "Font Fallbacks",

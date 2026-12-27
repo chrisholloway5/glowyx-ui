@@ -27,6 +27,7 @@ import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useOverflowItems } from "../../hooks/use-overflow-items.js";
 import { buttonVariants } from "../../lib/button-variants.js";
 import { coverEdge } from "../../lib/cover-edge.js";
+import { onFocusLeft } from "../../lib/focus-left.js";
 import { isEditable } from "../../lib/hotkey.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
@@ -502,33 +503,28 @@ export const SelectionBarCount = forwardRef<HTMLSpanElement, SelectionBarCountPr
   function SelectionBarCount({ children, className, ...props }, ref) {
     const { count, total, onSelectAll, format, words, size } = useBar("SelectionBarCount");
     const isRest = total !== undefined && count < total;
-    /** While it has the focus the button stays, out of use, or its own press would lose the focus. */
+    /**
+     * While it has the focus the button stays, out of use, or its own press would lose the focus. So it
+     * does while the menu of actions is in use: without it all actions may fit, and the menu would go
+     * from under the pointer.
+     */
     const [isFocused, setIsFocused] = useState(false);
     const selectAll = useRef<HTMLButtonElement>(null);
-    /** Somebody presses something. */
-    const isPress = useRef(false);
     // A press on an action takes the focus from the button. If the button went at once, the action would
     // move from under the pointer and miss its click, so the button stays until the press is over.
     useEffect(() => {
-      if (!isFocused) return;
-      const begin = () => {
-        isPress.current = true;
-      };
-      const end = () =>
-        setTimeout(() => {
-          isPress.current = false;
-          const button = selectAll.current;
-          if (button && !button.matches(":focus")) setIsFocused(false);
-        });
-      window.addEventListener("pointerdown", begin, true);
-      window.addEventListener("pointerup", end, true);
-      window.addEventListener("pointercancel", end, true);
-      return () => {
-        isPress.current = false;
-        window.removeEventListener("pointerdown", begin, true);
-        window.removeEventListener("pointerup", end, true);
-        window.removeEventListener("pointercancel", end, true);
-      };
+      const button = selectAll.current;
+      const bar = button?.closest<HTMLElement>("[role=toolbar]");
+      if (!isFocused || !bar) return;
+      return onFocusLeft(
+        bar,
+        (to) => {
+          const more = bar.querySelector("[data-slot=selection-bar-more]");
+          if (more?.matches(OPENER)) return true;
+          return to !== null && (to === button || to === more || popupAround(to, bar) !== null);
+        },
+        () => setIsFocused(false),
+      );
     }, [isFocused]);
     return (
       <>
@@ -561,9 +557,6 @@ export const SelectionBarCount = forwardRef<HTMLSpanElement, SelectionBarCountPr
               )}
               disabled={!isRest}
               onFocus={() => setIsFocused(true)}
-              onBlur={() => {
-                if (!isPress.current) setIsFocused(false);
-              }}
               onClick={onSelectAll}
               suppressHydrationWarning
             >

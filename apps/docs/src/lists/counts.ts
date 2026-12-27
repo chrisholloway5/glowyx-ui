@@ -26,7 +26,7 @@ export const counts = {
     template: 6,
     theme: 17,
     font: 586,
-    lib: 510,
+    lib: 511,
   },
   categories: {
     forms: 87,

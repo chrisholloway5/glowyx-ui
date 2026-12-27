@@ -133,6 +133,74 @@ test("an action goes into the menu and comes back as its words change, without a
   expect(errors).toEqual([]);
 });
 
+for (const way of ["mouse", "finger", "keyboard"] as const) {
+  test(`the menu opens at the first press right after "Select all", by ${way}`, async ({
+    browser,
+    baseURL,
+  }) => {
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 800 },
+      hasTouch: way === "finger",
+      ...(baseURL && { baseURL }),
+    });
+    const page = await context.newPage();
+    await open(page);
+    const { boxes, bar, more, list, shown } = parts(page, "few");
+    const press = async (locator: Locator) => {
+      if (way === "finger") await locator.tap();
+      else if (way === "mouse") await locator.click();
+      else {
+        await locator.focus();
+        await page.keyboard.press("Enter");
+      }
+    };
+    await boxes.first().check();
+    await settled(bar);
+    await expect(more).toBeVisible();
+    await press(list.getByRole("button", { name: "Select all 3" }));
+    await expect(list.locator("[data-slot=selection-bar-count]")).toHaveText("3 selected");
+    // In Safari a press doesn't focus a button: "Select all" is gone at once, and all actions fit.
+    if (await more.isVisible()) {
+      await press(more);
+      const items = page.getByRole("menuitem");
+      await expect(items.last()).toHaveText("Delete");
+      // Long enough for a button that goes when the press is over.
+      await page.waitForTimeout(300);
+      await expect(items.last()).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(items).toHaveCount(0);
+      // Nothing moves as long as somebody is there.
+      await expect(more).toBeFocused();
+      await list.getByRole("button", { name: "Clear selection" }).focus();
+    }
+    await expect(more).toHaveCount(0);
+    expect(await shown()).toEqual(["Approve", "Reject", "Delete"]);
+    await expect(list.getByRole("button", { name: "Select all 3" })).toHaveCount(0);
+    await context.close();
+  });
+}
+
+test('a finger on an action right after "Select all" meets it', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 800 },
+    hasTouch: true,
+    ...(baseURL && { baseURL }),
+  });
+  const page = await context.newPage();
+  await open(page);
+  const { boxes, bar, list } = parts(page, "few");
+  await boxes.first().check();
+  await settled(bar);
+  await list.getByRole("button", { name: "Select all 3" }).tap();
+  const approve = list.getByRole("button", { name: "Approve" });
+  await approve.evaluate((button) => {
+    button.addEventListener("click", () => button.setAttribute("data-met", ""));
+  });
+  await approve.tap();
+  await expect(approve).toHaveAttribute("data-met");
+  await context.close();
+});
+
 test("nothing sticks out of it on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await open(page);
