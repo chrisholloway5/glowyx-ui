@@ -1,3 +1,4 @@
+import { StructuredData } from "glowyx-ui";
 import { Band } from "@/components/band";
 import { BlogAuthor } from "@/components/blog-author/blog-author";
 import { Frame } from "@/components/frame";
@@ -9,7 +10,6 @@ import { writerOf, writers } from "@/content/writers";
 import { inShort, writtenBy } from "@/lib/articles";
 import { profileOf } from "@/lib/facts";
 import { metadataOf } from "@/lib/metadata";
-import { StructuredData } from "@/lib/structured-data";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => writers.map(({ id }) => ({ id }));

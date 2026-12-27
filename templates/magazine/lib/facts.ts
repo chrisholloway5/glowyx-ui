@@ -1,3 +1,4 @@
+import { articleSchema, breadcrumbSchema } from "glowyx-ui";
 import type { Metadata } from "next";
 import { addressOf, paper } from "@/content/paper";
 import { pageAt, pages } from "@/content/site";
@@ -5,7 +6,6 @@ import type { Writer } from "@/content/writers";
 import type { Piece } from "./articles";
 import { metadataOf, pictureOf } from "./metadata";
 import { momentOf } from "./moments";
-import { articleSchema, breadcrumbSchema } from "./structured-data";
 
 const whole = (href: string) => new URL(href, paper.url).href;
 

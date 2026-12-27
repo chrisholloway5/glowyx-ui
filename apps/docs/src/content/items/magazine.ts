@@ -91,7 +91,7 @@ export default {
       sections: ["not-found-page"],
     },
   ],
-  libs: ["feed-xml", "structured-data"],
+  libs: ["feed-xml"],
   look: {
     pairing: "font-pairing-literary",
     settings: {

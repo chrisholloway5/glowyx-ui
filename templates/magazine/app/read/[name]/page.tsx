@@ -1,5 +1,5 @@
 import { cn } from "cn";
-import { Avatar, AvatarGroup, formatDate, formatTimeOfDay } from "glowyx-ui";
+import { Avatar, AvatarGroup, formatDate, formatTimeOfDay, StructuredData } from "glowyx-ui";
 import { ArticleAuthor } from "@/components/article-author/article-author";
 import { ArticlePage } from "@/components/article-page/article-page";
 import { ArticleRelated } from "@/components/article-related/article-related";
@@ -20,7 +20,6 @@ import {
   writtenBy,
 } from "@/lib/articles";
 import { dataOf, metadataOfArticle } from "@/lib/facts";
-import { StructuredData } from "@/lib/structured-data";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => articles().map(({ id }) => ({ name: id }));

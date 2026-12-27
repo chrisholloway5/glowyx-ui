@@ -1,4 +1,4 @@
-import { articleDay } from "glowyx-ui";
+import { articleDay, StructuredData } from "glowyx-ui";
 import { BlogMagazine } from "@/components/blog-magazine/blog-magazine";
 import { Cover } from "@/components/cover";
 import { Frame } from "@/components/frame";
@@ -16,7 +16,6 @@ import { publisher } from "@/lib/facts";
 import { letters } from "@/lib/letters";
 import { textOf } from "@/lib/markdown";
 import { metadataOf } from "@/lib/metadata";
-import { StructuredData } from "@/lib/structured-data";
 
 export const metadata = { ...metadataOf(pages.home), title: { absolute: pages.home.title } };
 
