@@ -343,6 +343,14 @@ test.describe("letters by mail", () => {
     expect(await kept(page)).toBeNull();
   });
 
+  test("leads from below the field to what is kept", async ({ page }) => {
+    for (const from of ["/letters/", "/about/"]) {
+      await open(page, from);
+      await page.locator("form").getByRole("link", { name: "Privacy" }).click();
+      await expect(page.getByRole("heading", { level: 1, name: "Privacy" })).toBeVisible();
+    }
+  });
+
   test("lets somebody press again when no server answers, without a mouse too", async ({
     page,
   }) => {
