@@ -125,7 +125,6 @@ export function InstructionsPanel({
             <CharacterCount
               max={maxLength}
               unit="code-units"
-              threshold={0.8}
               format={({ left }) => labels.left(left)}
               limitLabel={labels.limit(maxLength)}
             />

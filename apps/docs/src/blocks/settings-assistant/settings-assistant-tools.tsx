@@ -65,7 +65,7 @@ export function ToolsPanel({
               : (["always", "ask", "never"] as const);
             return (
               <SettingsRow key={tool.id} name={`tool-${tool.id}`}>
-                <SettingsRowIcon>
+                <SettingsRowIcon className="@max-[15rem]/settings-row:hidden">
                   <tool.icon />
                 </SettingsRowIcon>
                 <SettingsRowLabel nativeLabel={false} render={<span />}>
@@ -78,6 +78,8 @@ export function ToolsPanel({
                 <SettingsRowControl>
                   <SegmentedControl
                     size="sm"
+                    // All of them have to be in view: one that is off the edge can't be chosen by anybody who doesn't know of it.
+                    className="@max-[24rem]/settings-row:flex @max-[24rem]/settings-row:flex-wrap @max-[24rem]/settings-row:rounded-xl"
                     value={permissionOf(tool, chosen)}
                     onValueChange={(permission) => onChoose(tool.id, permission)}
                   >

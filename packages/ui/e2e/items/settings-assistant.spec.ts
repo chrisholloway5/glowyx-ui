@@ -60,3 +60,17 @@ test("tries the words as they are typed, and chooses for a tool with the arrow k
   const wide = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
   expect(wide).toBe(false);
 });
+
+test("in large text on a phone every choice is in view, and what it remembers can be read", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openPiece(page, show);
+  await page.addStyleTag({ content: "html{font-size:200%}" });
+  const calendar = page.getByRole("radiogroup", { name: "Your calendar" });
+  await expect(calendar.getByRole("radio")).toHaveCount(3);
+  expect(await calendar.evaluate((group) => group.scrollWidth - group.clientWidth)).toBe(0);
+  const text = page.getByText("You want lengths in metres, never in feet.");
+  // Beside its button it had room for three letters.
+  expect(await text.evaluate((element) => element.clientWidth)).toBeGreaterThan(250);
+});

@@ -72,9 +72,11 @@ function MemoryRow({ memory, day, actions, onChanged, onForgotten, labels }: Row
   return (
     <li
       data-memory={id}
-      className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1 py-3"
+      className="flex min-w-0 flex-wrap items-start justify-between gap-x-4 gap-y-1 py-3"
     >
       <InlineEdit
+        // In large text on a phone the button goes below it, or a few letters would stand on each line.
+        className="min-w-0 flex-1 basis-44"
         label={thing}
         value={text}
         multiline
@@ -109,7 +111,7 @@ function MemoryRow({ memory, day, actions, onChanged, onForgotten, labels }: Row
         {labels.forget}
       </Button>
       <p
-        className="wrap-anywhere col-span-full min-w-0 text-muted-foreground text-xs/5"
+        className="wrap-anywhere min-w-0 basis-full text-muted-foreground text-xs/5"
         suppressHydrationWarning
       >
         {chat ? (
@@ -126,7 +128,7 @@ function MemoryRow({ memory, day, actions, onChanged, onForgotten, labels }: Row
         tone="error"
         toneLabel={labels.error}
         live="polite"
-        className="col-span-full"
+        className="not-empty:basis-full"
       >
         {message}
       </InlineMessage>
