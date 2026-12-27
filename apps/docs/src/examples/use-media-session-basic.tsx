@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, useMediaSession, useObjectUrl } from "glowyx-ui";
+import { Button, useMediaSession } from "glowyx-ui";
 import { PauseIcon, PlayIcon, SkipBackIcon, SkipForwardIcon } from "lucide-react";
 import { useRef, useState } from "react";
 
@@ -20,18 +20,22 @@ function makeSound() {
   });
 }
 
+let address: string | undefined;
+
 export default function UseMediaSessionBasic() {
   const audio = useRef<HTMLAudioElement>(null);
-  const [sound, setSound] = useState<Blob | null>(null);
-  const src = useObjectUrl(sound);
+
   const [at, setAt] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [position, setPosition] = useState(0);
   const title = songs[at] ?? songs[0];
 
   const play = () => {
-    if (sound) audio.current?.play();
-    else setSound(makeSound());
+    if (!audio.current) return;
+    address ??= URL.createObjectURL(makeSound());
+    if (audio.current.src !== address) audio.current.src = address;
+    // In the press itself, or Safari refuses. It says no as well when somebody pauses at once.
+    audio.current.play().catch(() => {});
   };
   const pause = () => audio.current?.pause();
   const seek = (seconds: number) => {
@@ -59,14 +63,13 @@ export default function UseMediaSessionBasic() {
       {/* biome-ignore lint/a11y/useMediaCaption: the sea says nothing */}
       <audio
         ref={audio}
-        src={src ?? undefined}
-        autoPlay
         loop
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onTimeUpdate={(event) => setPosition(Math.floor(event.currentTarget.currentTime))}
       />
-      <div className="text-center">
+      {/* Next and Previous leave the focus where it is, so the new title is said. */}
+      <div role="status" className="text-center">
         <p className="font-medium">{title}</p>
         <p className="text-muted-foreground text-sm">Mara Lindqvist</p>
       </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, useMediaSession, useObjectUrl } from "glowyx-ui";
+import { Button, useMediaSession } from "glowyx-ui";
 import { PauseIcon, RadioIcon } from "lucide-react";
 import { useRef, useState } from "react";
 
@@ -15,15 +15,19 @@ function makeSound() {
   });
 }
 
+let address: string | undefined;
+
 export default function UseMediaSessionLive() {
   const audio = useRef<HTMLAudioElement>(null);
-  const [sound, setSound] = useState<Blob | null>(null);
-  const src = useObjectUrl(sound);
+
   const [playing, setPlaying] = useState(false);
 
   const play = () => {
-    if (sound) audio.current?.play();
-    else setSound(makeSound());
+    if (!audio.current) return;
+    address ??= URL.createObjectURL(makeSound());
+    if (audio.current.src !== address) audio.current.src = address;
+    // In the press itself, or Safari refuses. It says no as well when somebody pauses at once.
+    audio.current.play().catch(() => {});
   };
   const pause = () => audio.current?.pause();
 
@@ -38,14 +42,7 @@ export default function UseMediaSessionLive() {
   return (
     <div className="flex w-full max-w-sm items-center justify-between gap-4 rounded-lg border border-border bg-card p-4">
       {/* biome-ignore lint/a11y/useMediaCaption: the sea says nothing */}
-      <audio
-        ref={audio}
-        src={src ?? undefined}
-        autoPlay
-        loop
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-      />
+      <audio ref={audio} loop onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
       <div>
         <p className="font-medium text-sm">Harbour Radio</p>
         <p className="text-muted-foreground text-sm">Live from the pier</p>
