@@ -85,6 +85,47 @@ test("the focus stays in the stage, and Escape and Back give it back to the butt
   expect(page.url()).toBe(address);
 });
 
+test("the ring of the focus lies around the words of a link and not over them", {
+  tag: "@engines",
+}, async ({ page }) => {
+  for (const [width, height] of [
+    [320, 700],
+    [390, 844],
+    [1280, 800],
+  ] as const)
+    for (const dir of [undefined, "rtl"] as const) {
+      await page.setViewportSize({ width, height });
+      await openPiece(page, piece, dir && { dir });
+      await menuButton(page).focus();
+      await page.keyboard.press("Enter");
+      await expect(stage(page).getByRole("link").nth(1)).toBeFocused();
+      // Of all links in the lists, also those at the foot. The keys came last, so a focus shows its ring.
+      const links = stage(page).getByRole("listitem").getByRole("link");
+      expect(await links.count()).toBeGreaterThan(4);
+      for (const link of await links.all()) {
+        await link.focus();
+        const room = await link.evaluate((it) => {
+          const style = getComputedStyle(it);
+          const [ring, offset] = [parseFloat(style.outlineWidth), parseFloat(style.outlineOffset)];
+          const box = it.getBoundingClientRect();
+          const range = document.createRange();
+          range.selectNodeContents(it);
+          const words = range.getBoundingClientRect();
+          return {
+            ring,
+            // From the ring's inner edge to the words, and from its outer edge to the edge of the window.
+            words: Math.min(words.left - box.left, box.right - words.right) + offset,
+            window: Math.min(box.left, innerWidth - box.right) - offset - ring,
+          };
+        });
+        const about = `${await link.textContent()} ${dir ?? "ltr"} ${width}`;
+        expect(room.ring, about).toBeGreaterThan(1);
+        expect(room.words, about).toBeGreaterThanOrEqual(2);
+        expect(room.window, about).toBeGreaterThan(0);
+      }
+    }
+});
+
 test("the whole menu fits a common window without scrolling, also below a bar that stands far down", {
   tag: "@engines",
 }, async ({ page }) => {

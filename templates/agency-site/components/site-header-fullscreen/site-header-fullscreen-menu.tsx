@@ -68,6 +68,10 @@ const widthOf = (word: string) =>
     0,
   );
 
+/** The words of a link begin at its very edge here, so the ring of the focus lies around it and not in it. */
+const ringAround =
+  "focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-ring focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:ring-0";
+
 /** The button with the word Menu, and what it opens: a dialog as large as the window. */
 export function FullscreenMenu({
   brand,
@@ -199,6 +203,7 @@ export function FullscreenMenu({
                   style={{ "--index": index } as CSSProperties}
                   className={cn(
                     "rounded-none px-0 py-[0.16em] font-[family-name:var(--font-heading,inherit)] font-[number:var(--glowyx-heading-weight,650)] tracking-[-0.03em]",
+                    ringAround,
                     // The others step back, as no ground marks the one under the pointer.
                     "transition-colors duration-200 hover:bg-transparent! group-has-[a:hover]/list:not-hover:not-focus-visible:text-muted-foreground motion-reduce:transition-none",
                     "text-[length:clamp(2rem,min((100dvh-17rem-var(--above))/var(--rows)/1.45,90cqi/var(--widest)),var(--most))] [--most:3.25rem] @2xl/stage:[--most:4.5rem] @5xl/stage:[--most:6rem]",
@@ -265,7 +270,10 @@ function Foot({
             <MobileNavLink
               key={link.label}
               href={link.href}
-              className="min-h-0 rounded-sm px-0 py-1 text-sm/5 underline underline-offset-4 pointer-coarse:min-h-0 pointer-coarse:py-2.5"
+              className={cn(
+                "min-h-0 rounded-sm px-0 py-1 text-sm/5 underline underline-offset-4 pointer-coarse:min-h-0 pointer-coarse:py-2.5",
+                ringAround,
+              )}
               {...(link.external && { target: "_blank", rel: "noreferrer" })}
             >
               {link.label}
