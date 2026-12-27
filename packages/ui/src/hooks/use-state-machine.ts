@@ -90,11 +90,14 @@ export function useStateMachine<State extends string, Event extends string>(
     const end = new AbortController();
     /** The state may be over already, and React only about to say so. */
     const isHere = () => latest.current === entry && !end.signal.aborted;
-    const timers = Object.entries(after).map(([time, next]) =>
-      setTimeout(() => {
-        if (isHere()) go(next as State, null);
-      }, Number(time)),
-    );
+    const timers = Object.entries(after)
+      // A browser can't wait longer than 24 days, and would go on at once.
+      .filter(([time]) => Number(time) < 2 ** 31)
+      .map(([time, next]) =>
+        setTimeout(() => {
+          if (isHere()) go(next as State, null);
+        }, Number(time)),
+      );
     const leave = enter?.({
       send: (event) => {
         if (isHere()) send(event);

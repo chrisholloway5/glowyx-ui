@@ -212,6 +212,40 @@ describe("useStateMachine", () => {
     expect(vi.getTimerCount()).toBe(0);
   });
 
+  it("waits without an end for a time that no timer can wait", () => {
+    vi.useFakeTimers();
+    const { result } = renderHook(() =>
+      useStateMachine({
+        initial: "open",
+        states: { open: { after: { 2592000000: "late", [Infinity]: "never" } }, late: {}, never: {} },
+      }),
+    );
+    expect(vi.getTimerCount()).toBe(0);
+    expect(result.current.state).toBe("open");
+  });
+
+  it("enters no state that is left again before it is drawn", () => {
+    const entries: string[] = [];
+    const enter = (name: string) => () => {
+      entries.push(name);
+    };
+    const { result } = renderHook(() =>
+      useStateMachine({
+        initial: "idle",
+        states: {
+          idle: { on: { SUBMIT: "sending" } },
+          sending: { on: { DONE: "sent" }, enter: enter("sending") },
+          sent: { enter: enter("sent") },
+        },
+      }),
+    );
+    act(() => {
+      result.current.send("SUBMIT");
+      result.current.send("DONE");
+    });
+    expect(entries).toEqual(["sent"]);
+  });
+
   it("begins the same state anew when an event names it", () => {
     vi.useFakeTimers();
     const entries: number[] = [];

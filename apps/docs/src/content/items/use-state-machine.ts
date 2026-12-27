@@ -77,7 +77,7 @@ export default {
     {
       id: "states",
       title: "What a state holds",
-      text: "`on` names the state that each event leads to, and `after` the one that follows by itself, by milliseconds. `enter` runs once the state is entered, as an effect does, and what it returns runs when the state is left. Its `send` counts only as long as this state lasts, and its `signal` is aborted then: an answer that comes late changes nothing. A state that an event leads to itself is left and entered again.",
+      text: "`on` names the state that each event leads to, and `after` the one that follows by itself, by milliseconds. `enter` runs once the state is entered, as an effect does, and what it returns runs when the state is left. Its `send` counts only as long as this state lasts, and its `signal` is aborted then: an answer that comes late changes nothing. A state that an event leads to itself is left and entered again. One that is left before React has drawn it, as with two events in one go, isn't entered at all.",
     },
     {
       id: "types",
