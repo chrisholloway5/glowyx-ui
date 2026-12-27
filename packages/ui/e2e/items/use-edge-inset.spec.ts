@@ -211,6 +211,10 @@ async function rest(page: Page, top: number, box = "html") {
   const place = page.locator(box);
   await place.evaluate((el, to) => el.scrollTo({ top: to, behavior: "instant" }), top);
   await expect.poll(() => place.evaluate((el) => Math.round(el.scrollTop))).toBe(top);
+  // The page looks once a frame: two moves in one frame are one for it, and a way back in it isn't seen.
+  await page.evaluate(
+    () => new Promise((heard) => requestAnimationFrame(() => requestAnimationFrame(heard))),
+  );
 }
 /** As with a mouse: `click` would bring the field into view first, and may move the page for it. */
 async function press(page: Page, field: Locator) {
