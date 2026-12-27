@@ -122,7 +122,7 @@ type FormProps = Omit<
 > & {
   open: boolean;
   /** The send that is on its way, which keeps the dialog open. */
-  busy: MutableRefObject<object | null>;
+  busyRef: MutableRefObject<object | null>;
   close: () => void;
 };
 
@@ -138,7 +138,7 @@ function Form({
   timeZone,
   labels,
   open,
-  busy,
+  busyRef,
   close,
 }: FormProps) {
   const say = { ...muteWindowWords, ...labels };
@@ -166,19 +166,19 @@ function Form({
   // biome-ignore lint/correctness/useExhaustiveDependencies: each opening begins anew
   useEffect(
     () => () => {
-      busy.current = null;
+      busyRef.current = null;
     },
-    [open, busy],
+    [open, busyRef],
   );
   const action = useAsyncAction(async (_, next: MuteValue) => {
     const own = {};
-    busy.current = own;
-    let isOwn = false;
+    busyRef.current = own;
+    let isOwn: boolean;
     try {
       await onMute(next);
     } finally {
-      isOwn = busy.current === own;
-      if (isOwn) busy.current = null;
+      isOwn = busyRef.current === own;
+      if (isOwn) busyRef.current = null;
     }
     if (isOwn) close();
   });
@@ -315,14 +315,14 @@ export const MuteWindowDialog = forwardRef<HTMLDivElement, MuteWindowDialogProps
       name: "open",
     });
     const actions = useRef<{ close: () => void; unmount: () => void } | null>(null);
-    const busy = useRef<object | null>(null);
+    const busyRef = useRef<object | null>(null);
     const form = useRef<HTMLDivElement>(null);
     return (
       <Dialog
         open={open}
         actionsRef={actions}
         onOpenChange={(next, details) => {
-          if (!next && busy.current) {
+          if (!next && busyRef.current) {
             details.cancel();
             return;
           }
@@ -357,7 +357,7 @@ export const MuteWindowDialog = forwardRef<HTMLDivElement, MuteWindowDialogProps
                 labels,
               }}
               open={open}
-              busy={busy}
+              busyRef={busyRef}
               close={() => actions.current?.close()}
             />
           </div>
