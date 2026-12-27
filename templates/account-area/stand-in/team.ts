@@ -244,15 +244,17 @@ export const teamService = served<TeamService>({
     const { plan, period, seats } = place.plan;
     return {
       name: place.name,
-      seats: Math.max(seats, plan === "cottage" ? (planOf(plan)?.most ?? 0) : 0),
+      seats: isGuest ? null : Math.max(seats, plan === "cottage" ? (planOf(plan)?.most ?? 0) : 0),
       seatPrice: planOf(plan)?.prices[period] ?? "0.00",
       // A guest sees who looks after the place, and nobody else.
       members: place.members
         .filter(({ person, role }) => !isGuest || role === "owner" || person === here.person.id)
         .map((each) => {
           const member = memberOf(data, place, each);
+          if (manages) return member;
           // Who has no second step is a hint for thieves, so only those hear it who can do something about it.
-          return manages ? member : { ...member, twoFactor: true };
+          const { twoFactor: _, ...told } = member;
+          return told;
         }),
       invitations: manages
         ? place.invited
@@ -264,7 +266,7 @@ export const teamService = served<TeamService>({
               invitedBy: personIn(data, by)?.profile.name ?? "",
               expiresAt: new Date(until).toISOString(),
             }))
-        : [],
+        : null,
       requests: manages
         ? place.asking.map(({ id, name, email, at, note }) => ({
             id,

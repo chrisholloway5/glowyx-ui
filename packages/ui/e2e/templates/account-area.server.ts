@@ -36,8 +36,9 @@ interface Me {
   role: string;
 }
 interface Team {
-  members: { id: string; twoFactor: boolean }[];
-  invitations: { id: string; email: string }[];
+  seats: number | null;
+  members: { id: string; twoFactor?: boolean }[];
+  invitations: { id: string; email: string }[] | null;
   requests: unknown[];
 }
 interface Quote {
@@ -409,11 +410,12 @@ export function serverTests(): void {
       "gate",
       "bench",
     ]);
-    const { members, invitations, requests } = await guest.get<Team>("team");
+    const { seats, members, invitations, requests } = await guest.get<Team>("team");
+    expect(seats).toBeNull();
     expect(members.map(({ id }) => id)).toEqual(["odile", "tobiah"]);
-    expect([invitations, requests]).toEqual([[], []]);
+    expect([invitations, requests]).toEqual([null, []]);
     // Nobody hears of whoever they can't help that a second step is missing.
-    expect(members.every(({ twoFactor }) => twoFactor)).toBe(true);
+    expect(members.some((member) => "twoFactor" in member)).toBe(false);
     expect((await guest.get<Billing>("billing")).bills).toBeNull();
 
     const admin = await as("admin+proven");
@@ -492,7 +494,7 @@ export function serverTests(): void {
     await odile.get("invite", { addresses: [other], role: "holder", note: "" });
     const mail = await odile.mailTo(other, "invitation");
     const { invitations } = await odile.get<Team>("team");
-    const id = invitations.find((each) => each.email === other)?.id ?? "";
+    const id = invitations?.find((each) => each.email === other)?.id ?? "";
     const bertram = new Visitor("203.0.113.83");
     await bertram.get("openLink", { kind: "invite", secret: mail.secret });
     await odile.get("withdrawInvitation", { id });

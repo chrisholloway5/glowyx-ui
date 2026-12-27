@@ -264,12 +264,13 @@ export interface TeamService {
 
   team(input: null): Answer<{
     name: string;
-    /** For how many it is paid. */
-    seats: number;
+    /** For how many it is paid. `null` for a guest, who doesn't see everybody and would count wrong. */
+    seats: number | null;
     seatPrice: string;
+    /** Without `twoFactor` for whoever may not manage them. */
     members: Member[];
-    /** Empty for whoever may not manage them. */
-    invitations: Invitation[];
+    /** `null` for whoever may not manage them, and no requests. */
+    invitations: Invitation[] | null;
     requests: JoinRequest[];
   }>;
   setRole(input: { ids: readonly string[]; role: string }): Answer<Refused>;

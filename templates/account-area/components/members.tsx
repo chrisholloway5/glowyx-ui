@@ -17,7 +17,7 @@ export function Members({ data }: { data: DataOf<"team"> }) {
   const who = members.find(({ id }) => id === me?.id);
   // Nobody makes somebody an owner before they have come: that is done here, once they are in.
   const given = rolesFor({ me: who, roles }).filter(({ id }) => id !== "owner");
-  const open = invitations.filter(({ expiresAt }) => Date.parse(expiresAt) > Date.now());
+  const open = (invitations ?? []).filter(({ expiresAt }) => Date.parse(expiresAt) > Date.now());
   const nameOf = (id: string) => members.find((member) => member.id === id)?.name ?? "somebody";
   const whom = (ids: readonly string[]) =>
     ids.length === 1 ? nameOf(ids[0] ?? "") : `${ids.length} people`;
@@ -32,6 +32,9 @@ export function Members({ data }: { data: DataOf<"team"> }) {
         invitations={invitations}
         requests={requests}
         roles={roles}
+        {...(seats === null && {
+          labels: { count: () => "As a guest you see the owners of the place and yourself." },
+        })}
         seatsHref={me?.rights.includes("plan") ? `${inside.plan.href}#seats` : null}
         inviteHref="#invite"
         actions={{
@@ -60,7 +63,7 @@ export function Members({ data }: { data: DataOf<"team"> }) {
         <InviteTeam
           team={{
             name,
-            seats: { total: seats, used: members.length },
+            seats: { total: seats ?? 0, used: members.length },
             seatPrice: { amount: seatPrice, currency: site.currency },
             members: members.map(({ email }) => email),
             invited: open.map(({ email }) => email),

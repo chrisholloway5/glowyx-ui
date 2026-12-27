@@ -147,6 +147,26 @@ test.describe("getting in", () => {
     expect(await kept(page)).not.toContain(code.replace(/\s/, ""));
   });
 
+  test("puts no password into the address when somebody is faster than the scripts", async ({
+    page,
+  }) => {
+    await open(page, "/sign-in", "out");
+    // They never come.
+    await page.route(/\.js(?:\?.*)?$/, (route) => route.abort());
+    for (const path of ["/sign-in", "/sign-up"]) {
+      await go(page, path);
+      await page.getByLabel("Email address").fill(`nour@${at}`);
+      const word = page.getByLabel("Password", { exact: true });
+      await word.fill(password);
+      const [sent] = await Promise.all([
+        page.waitForRequest((request) => request.isNavigationRequest()),
+        word.press("Enter"),
+      ]);
+      expect([sent.method(), new URL(sent.url()).search], path).toEqual(["POST", ""]);
+      await expect.poll(() => new URL(page.url()).search).toBe("");
+    }
+  });
+
   test("says nothing of a fault to whoever is led to the door", async ({ page }) => {
     // It would stand there for a tenth of a second, and a screen reader would read it out all the same.
     await page.addInitScript(() => {
@@ -332,6 +352,15 @@ test.describe("while somebody is in", () => {
     );
     await go(page, "/settings/members");
     await expect(page.locator("main")).toContainText("Bram Kettlestone");
+    // What the server keeps to itself isn't guessed: no second step that somebody hasn't, no "0" for two invited.
+    await expect(page.getByRole("columnheader", { name: "Second step" })).toHaveCount(0);
+    await expect(page.getByRole("tab", { name: /^Invited/ })).toHaveCount(0);
+    await open(page, "/settings/members", "guest");
+    await expect(page.locator("main")).toContainText(
+      "you see the owners of the place and yourself",
+    );
+    await expect(page.locator("main")).not.toContainText("seats are taken");
+    await expect(page.locator("main")).not.toContainText("Bram Kettlestone");
     await expect(page.locator("#invite")).toHaveCount(0);
   });
 });
