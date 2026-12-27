@@ -40,6 +40,33 @@ export function Whole() {
   );
 }
 
+/** Sends with the browser's own fetch, which refuses both of them and says why in words of its own. */
+export function Refused() {
+  const variables = { password: { value: "hush-4", secret: true } };
+  const send = async ({ method, url, headers }: ReadyRequest) => {
+    await fetch(url, { method, headers });
+  };
+  return (
+    <>
+      <RequestBuilder
+        aria-label="Password"
+        variables={variables}
+        defaultValue={{ method: "GET", url: "https://ada:{{password}}@api.example.com/a" }}
+        onSend={send}
+      />
+      <RequestBuilder
+        aria-label="Token"
+        defaultValue={{
+          method: "GET",
+          url: "https://api.example.com/b",
+          auth: { type: "bearer", token: "hush-5\u2013" },
+        }}
+        onSend={send}
+      />
+    </>
+  );
+}
+
 const long = "a-name-that-is-much-longer-than-a-phone-is-wide-and-has-no-place-to-break";
 
 /** All that can stand below the address, and long words in all of it. */

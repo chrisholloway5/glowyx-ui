@@ -147,6 +147,22 @@ withClipboard(
   },
 );
 
+test("says why a browser refuses a request without its secrets", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page, "Refused");
+  for (const path of ["/a", "/b"]) {
+    await button(page, `Send GET ${path}`).click();
+  }
+  const alerts = page.getByRole("alert");
+  await expect(alerts).toHaveCount(2);
+  for (const alert of await alerts.all()) {
+    await expect(alert).toHaveText(/\w{3}/);
+    await expect(alert).not.toContainText("hush");
+  }
+  expect(await page.evaluate(() => document.body.textContent)).not.toContain("hush");
+});
+
 test("shows no secret in the page", async ({ page }) => {
   await open(page, "Whole", { hydrate: "never" });
   const text = await page.evaluate(() => document.body.textContent);
