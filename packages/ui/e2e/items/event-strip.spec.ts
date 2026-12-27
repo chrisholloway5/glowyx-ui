@@ -6,8 +6,9 @@ const open = fixture("../items/event-strip.fixture");
 test("stands each name beside its row, and a pointer finds that row", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 600 });
   await open(page);
-  const names = page.locator("[data-slot=event-strip-name]");
-  const rows = page.locator("[data-slot=event-strip-row]");
+  const strip = page.locator("[data-slot=event-strip]").first();
+  const names = strip.locator("[data-slot=event-strip-name]");
+  const rows = strip.locator("[data-slot=event-strip-row]");
   for (const i of [0, 1, 2]) {
     const name = await names.nth(i).boundingBox();
     const row = await rows.nth(i).boundingBox();
@@ -17,4 +18,23 @@ test("stands each name beside its row, and a pointer finds that row", async ({ p
   await page.mouse.move((second?.x ?? 0) + 40, (second?.y ?? 0) + (second?.height ?? 0) / 2);
   await expect(rows.nth(1)).toHaveAttribute("data-active", "");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test("keeps the middle of its line in the middle, and the times apart, at 320px", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 600 });
+  await open(page);
+  const strip = page.getByTestId("days");
+  const lines = await strip.locator("[data-slot=event-strip-lines]").boundingBox();
+  const texts = await strip.locator("[data-slot=event-strip-tick] > bdi:first-child").all();
+  const boxes = await Promise.all(texts.map((text) => text.boundingBox()));
+  expect(boxes).toHaveLength(3);
+  const middle = (box: typeof lines) => (box?.x ?? 0) + (box?.width ?? 0) / 2;
+  expect(Math.abs(middle(boxes[1] ?? null) - middle(lines))).toBeLessThan(2);
+  for (const i of [1, 2]) {
+    const before = boxes[i - 1];
+    expect((before?.x ?? 0) + (before?.width ?? 0)).toBeLessThan(boxes[i]?.x ?? 0);
+    expect(Math.abs((before?.y ?? 0) - (boxes[i]?.y ?? 99))).toBeLessThan(1);
+  }
 });

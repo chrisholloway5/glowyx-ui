@@ -10,7 +10,13 @@ import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import type { PartProps } from "../../hooks/use-part.js";
 import { readTime, type TimeValue } from "../../lib/chart-time.js";
 import { seriesColor } from "../../lib/chart-utils.js";
-import { EVENT_SLOTS, eventPaths, eventPlaces } from "../../lib/event-strip-math.js";
+import {
+  EVENT_SLOTS,
+  type EventStretch,
+  eventPaths,
+  eventPlaces,
+  eventTexts,
+} from "../../lib/event-strip-math.js";
 import { ChartFigure, ChartFigurePlot, type ChartFigureProps } from "./chart-figure.js";
 import { ChartTooltip } from "./chart-tooltip.js";
 import { MarkAction } from "./mark-action.js";
@@ -26,14 +32,17 @@ export interface EventStripRow {
 
 export interface EventStripLabels {
   time: string;
-  events: (count: number) => string;
+  /** The number, and as it is written in the reader's language. */
+  events: (count: number, written: string) => string;
   stretch: (name: string, events: string, from: string, to: string) => string;
   none: (name: string) => string;
   unaligned: (name: string) => string;
+  /** What the rows are lined up on, named below them beside the markers. */
+  shared: string;
   select: (name: string) => string;
   deselect: (name: string) => string;
   hint: string;
-  summary: (events: string, rows: number) => string;
+  summary: (events: string, rows: number, written: string) => string;
 }
 
 export interface EventStripOwnProps
@@ -66,24 +75,25 @@ export type EventStripProps = EventStripOwnProps &
 const slot = "event-strip";
 const words: EventStripLabels = {
   time: "Time",
-  events: (count) => (count === 1 ? "1 event" : `${count} events`),
+  events: (count, written) => (count === 1 ? "1 event" : `${written} events`),
   stretch: (name, events, from, to) => `${name}, ${events} between ${from} and ${to}`,
   none: (name) => `${name}, no events`,
   unaligned: (name) => `${name}, nothing to line it up on`,
+  shared: "Shared event",
   select: (name) => `Select ${name}`,
   deselect: (name) => `Deselect ${name}`,
   hint: "Point at a row to select it",
-  summary: (events, rows) => `${events} in ${rows} rows.`,
+  summary: (events, rows, written) => `${events} in ${rows === 1 ? "1 row" : `${written} rows`}.`,
 };
 const heights = { sm: "h-6", md: "h-8" } as const;
-const strengths = { 1: 0.55, 2: 0.8, 3: 1 } as const;
 
 interface Mark {
   row: number;
-  /** Where its stretch begins, or null for a row without events. */
-  at: number | null;
-  count: number;
+  /** Null for a row without events. */
+  stretch: EventStretch | null;
 }
+
+const middle = ({ from, to }: EventStretch) => (from + to) / 2;
 
 /** Every single event as a thin stroke on a time line, a row for each source. */
 export const EventStrip = forwardRef<HTMLElement, EventStripProps>(function EventStrip(
@@ -116,54 +126,29 @@ export const EventStrip = forwardRef<HTMLElement, EventStripProps>(function Even
     () => eventPlaces(rows, { from, to, alignOn, timeZone }),
     [rows, from, to, alignOn, timeZone],
   );
+  const strokes = useMemo(() => places.rows.map((row) => eventPaths(row.slots)), [places]);
   const span = places.to - places.from;
   const share = (at: number) => (at - places.from) / span;
+  const number = new Intl.NumberFormat(locale);
 
-  const fine = places.stretch < 60_000;
-  const long = span >= 86_400_000;
-  const clock = new Intl.DateTimeFormat(locale, {
+  const { time, between, axis } = eventTexts(places, {
+    isLinedUp: alignOn !== undefined,
+    locale,
     timeZone,
-    ...(long ? { day: "numeric", month: "short" } : {}),
-    hour: "2-digit",
-    minute: "2-digit",
-    ...(fine ? { second: "2-digit" } : {}),
-    hourCycle: "h23",
   });
-  // Lined up, a time is how long after the shared event.
-  const after = (at: number) => {
-    const [size, unit] =
-      span >= 172_800_000
-        ? ([86_400_000, "day"] as const)
-        : span >= 7_200_000
-          ? ([3_600_000, "hour"] as const)
-          : span >= 120_000
-            ? ([60_000, "minute"] as const)
-            : ([1000, "second"] as const);
-    return new Intl.NumberFormat(locale, {
-      style: "unit",
-      unit,
-      signDisplay: "exceptZero",
-      maximumFractionDigits: 1,
-    }).format(at / size);
-  };
-  const time = (at: number) => (alignOn ? after(at) : clock.format(at));
 
   const marks = places.rows.flatMap<Mark>((row, i) =>
     row.stretches.length === 0
-      ? [{ row: i, at: null, count: 0 }]
-      : row.stretches.map(({ at, count }) => ({ row: i, at, count })),
+      ? [{ row: i, stretch: null }]
+      : row.stretches.map((stretch) => ({ row: i, stretch })),
   );
+  const eventsOf = (count: number) => labels.events(count, number.format(count));
   const textOf = (mark: Mark | undefined) => {
     const name = rows[mark?.row ?? 0]?.label ?? "";
     if (!mark) return "";
-    if (mark.at === null)
+    if (!mark.stretch)
       return places.rows[mark.row]?.unaligned ? labels.unaligned(name) : labels.none(name);
-    return labels.stretch(
-      name,
-      labels.events(mark.count),
-      time(mark.at),
-      time(mark.at + places.stretch),
-    );
+    return labels.stretch(name, eventsOf(mark.stretch.count), ...between(mark.stretch));
   };
 
   const [picked, setPicked] = useOwnState(value, defaultValue, onValueChange);
@@ -176,7 +161,8 @@ export const EventStrip = forwardRef<HTMLElement, EventStripProps>(function Even
     let best: number | null = null;
     let least = Number.POSITIVE_INFINITY;
     marks.forEach((mark, i) => {
-      const off = Math.abs((mark.at ?? at) + places.stretch / 2 - at);
+      const { from, to } = mark.stretch ?? { from: at, to: at };
+      const off = Math.max(from - at, at - to, 0);
       if (mark.row === row && off < least) {
         best = i;
         least = off;
@@ -189,7 +175,7 @@ export const EventStrip = forwardRef<HTMLElement, EventStripProps>(function Even
     if (!mark || key === "Backspace" || key === "PageUp" || key === "PageDown") return null;
     if (key === "ArrowUp" || key === "ArrowDown") {
       const next = mark.row + (key === "ArrowUp" ? -1 : 1);
-      return nearest(next, (mark.at ?? places.from) + places.stretch / 2) ?? now;
+      return nearest(next, mark.stretch ? middle(mark.stretch) : places.from) ?? now;
     }
     if (key === "ArrowLeft" || key === "ArrowRight") {
       const next = now + (key === "ArrowLeft" ? -1 : 1);
@@ -202,9 +188,12 @@ export const EventStrip = forwardRef<HTMLElement, EventStripProps>(function Even
 
   const plotRef = useRef<HTMLDivElement>(null);
   const cursor = useChartCursor({
-    items: marks.map((mark) => `${rowId(mark)} ${mark.at}`),
+    items: marks.map((mark) => `${rowId(mark)} ${mark.stretch?.from}`),
     plotRef,
-    start: 0,
+    start: Math.max(
+      0,
+      marks.findIndex((mark) => rowId(mark) === picked),
+    ),
     step,
     locate: ({ x, y, width, height }) =>
       nearest(
@@ -222,15 +211,23 @@ export const EventStrip = forwardRef<HTMLElement, EventStripProps>(function Even
     (all, row) => all + row.stretches.reduce((sum, s) => sum + s.count, 0),
     0,
   );
-  const stretches = [...new Set(places.rows.flatMap((row) => row.stretches.map((s) => s.at)))].sort(
-    (a, b) => a - b,
+  const stretches = [
+    ...new Set(places.rows.flatMap((row) => row.stretches.map((s) => s.from))),
+  ].sort((a, b) => a - b);
+  // A row that nothing lines up has no count at these times, not even none.
+  const counts = places.rows.flatMap((row, i) =>
+    row.unaligned
+      ? []
+      : [{ label: rows[i]?.label ?? "", at: new Map(row.stretches.map((s) => [s.from, s.count])) }],
   );
-  const counts = places.rows.map((row) => new Map(row.stretches.map((s) => [s.at, s.count])));
-  const lines = markers.flatMap(({ at, label }) => {
-    const read = readTime(at, timeZone);
-    return read === null || read < places.from || read > places.to ? [] : [{ at: read, label }];
-  });
-  const zero = alignOn && places.from <= 0 && places.to >= 0;
+  const shared = alignOn && places.rows.some((row) => !row.unaligned);
+  const lines = [...(shared ? [{ at: 0, label: labels.shared }] : []), ...markers].flatMap(
+    ({ at, label }) => {
+      const read = readTime(at, timeZone);
+      return read === null || read < places.from || read > places.to ? [] : [{ at: read, label }];
+    },
+  );
+  const isUnaligned = places.rows.some((row) => row.unaligned);
 
   return (
     <ChartFigure
@@ -239,13 +236,17 @@ export const EventStrip = forwardRef<HTMLElement, EventStripProps>(function Even
       slot={slot}
       // Nothing in it has a width of its own: in a row that doesn't stretch it would be 0 wide.
       classes="w-full"
-      empty={rows.length === 0 || (total === 0 && !places.rows.some((row) => row.unaligned))}
-      summaryText={labels.summary(labels.events(total), rows.length)}
+      // Without events a line from here to there says that there were none. Without ends there is no line.
+      empty={
+        rows.length === 0 ||
+        (total === 0 && !isUnaligned && (from === undefined || to === undefined))
+      }
+      summaryText={labels.summary(eventsOf(total), rows.length, number.format(rows.length))}
       table={{
-        head: [indexLabel ?? labels.time, ...rows.map((row) => row.label)],
-        rows: stretches.map((at) => ({
-          header: time(at),
-          cells: counts.map((count) => String(count.get(at) ?? 0)),
+        head: [indexLabel ?? labels.time, ...counts.map((row) => row.label)],
+        rows: stretches.map((from) => ({
+          header: time(from),
+          cells: counts.map((row) => number.format(row.at.get(from) ?? 0)),
         })),
       }}
     >
@@ -299,7 +300,7 @@ export const EventStrip = forwardRef<HTMLElement, EventStripProps>(function Even
                     preserveAspectRatio="none"
                     className="absolute inset-y-1 h-[calc(100%-0.5rem)] w-full overflow-hidden [print-color-adjust:exact]"
                   >
-                    {eventPaths(places.rows[i]?.slots ?? new Map()).map(({ strength, d }) => (
+                    {strokes[i]?.map(({ strength, d }) => (
                       <path
                         key={strength}
                         data-slot={`${slot}-stroke`}
@@ -307,7 +308,6 @@ export const EventStrip = forwardRef<HTMLElement, EventStripProps>(function Even
                         d={d}
                         fill="none"
                         stroke={row.tone ?? seriesColor(undefined, i)}
-                        strokeOpacity={strengths[strength]}
                         strokeWidth={strength === 3 ? 2 : 1.5}
                         vectorEffect="non-scaling-stroke"
                         className="forced-colors:stroke-[CanvasText]"
@@ -316,7 +316,7 @@ export const EventStrip = forwardRef<HTMLElement, EventStripProps>(function Even
                   </svg>
                 </div>
               ))}
-              {[...(zero ? [{ at: 0, label: "0" }] : []), ...lines].map(({ at, label }) => (
+              {lines.map(({ at, label }) => (
                 <span
                   key={`${at} ${label}`}
                   data-slot={`${slot}-marker`}
@@ -327,35 +327,46 @@ export const EventStrip = forwardRef<HTMLElement, EventStripProps>(function Even
             </div>
             {active ? (
               <ChartTooltip
-                x={
-                  share(
-                    (active.at ?? places.from) + (active.at === null ? 0 : places.stretch / 2),
-                  ) * 100
-                }
+                x={active.stretch ? share(middle(active.stretch)) * 100 : 0}
                 y={(active.row / rows.length) * 100}
-                title={rows[active.row]?.label ?? ""}
-                rows={[
-                  {
-                    label: active.at === null ? "" : time(active.at),
-                    value: labels.events(active.count),
-                  },
-                ]}
+                title={active.stretch ? (rows[active.row]?.label ?? "") : textOf(active)}
+                rows={
+                  active.stretch
+                    ? [
+                        {
+                          label: between(active.stretch).join(" – "),
+                          value: eventsOf(active.stretch.count),
+                        },
+                      ]
+                    : []
+                }
               />
             ) : null}
           </ChartFigurePlot>
           <div
             data-slot={`${slot}-axis`}
-            className="flex min-w-0 flex-wrap justify-between gap-x-2 pt-1 text-muted-foreground tabular-nums"
+            // The slider and the table say the times.
+            aria-hidden="true"
+            className="flex min-w-0 gap-x-2 pt-1 text-muted-foreground tabular-nums"
           >
-            {[places.from, places.from + span / 2, places.to].map((at) => (
-              <span key={at} data-slot={`${slot}-tick`} suppressHydrationWarning>
-                {time(at)}
+            {axis.map(({ at, text, major }) => (
+              <span
+                key={at}
+                data-slot={`${slot}-tick`}
+                className="wrap-anywhere min-w-0 flex-1 text-center first:text-start last:text-end"
+              >
+                <bdi suppressHydrationWarning>{text}</bdi>
+                {major ? (
+                  <bdi className="block" data-slot={`${slot}-tick-major`} suppressHydrationWarning>
+                    {major}
+                  </bdi>
+                ) : null}
               </span>
             ))}
           </div>
         </div>
       </div>
-      {lines.length > 0 || places.rows.some((row) => row.unaligned) ? (
+      {lines.length > 0 || isUnaligned ? (
         <ul
           data-slot={`${slot}-notes`}
           className="flex min-w-0 flex-wrap gap-x-4 gap-y-1 text-muted-foreground"
@@ -377,7 +388,8 @@ export const EventStrip = forwardRef<HTMLElement, EventStripProps>(function Even
       {canPick ? (
         <MarkAction
           slot={`${slot}-action`}
-          text={lastRow ? textOf(last) : labels.hint}
+          // Set apart, or a page from the right mixes the name with the times.
+          text={lastRow ? `\u2068${textOf(last)}\u2069` : labels.hint}
           actionLabel={
             lastRow
               ? (lastRow.id === picked ? labels.deselect : labels.select)(lastRow.label)

@@ -28,20 +28,21 @@ const slider = () => screen.getByRole("slider", { name: "Restarts" });
 const says = () => slider().getAttribute("aria-valuetext");
 const key = (name: string) => fireEvent.keyDown(slider(), { key: name });
 const all = (slot: string) => document.querySelectorAll(`[data-slot=event-strip-${slot}]`);
+const tooltip = () => document.querySelector("[data-slot=chart-tooltip]");
 
 describe("EventStrip", () => {
   it("says row, count and stretch, and moves along a row and between rows", () => {
     render(strip());
     fireEvent.focus(slider());
-    expect(says()).toBe("Server 1, 3 events between 10:00 and 10:05");
+    expect(says()).toBe("Server 1, 3 events between 10:00 AM and 10:05 AM");
     key("ArrowRight");
-    expect(says()).toBe("Server 1, 1 event between 10:40 and 10:45");
+    expect(says()).toBe("Server 1, 1 event between 10:40 AM and 10:45 AM");
     key("ArrowRight");
-    expect(says()).toBe("Server 1, 1 event between 10:40 and 10:45");
+    expect(says()).toBe("Server 1, 1 event between 10:40 AM and 10:45 AM");
     key("ArrowDown");
-    expect(says()).toBe("Server 2, 1 event between 10:55 and 11:00");
+    expect(says()).toBe("Server 2, 1 event between 10:55 AM and 11:00 AM");
     key("Home");
-    expect(says()).toBe("Server 2, 1 event between 10:00 and 10:05");
+    expect(says()).toBe("Server 2, 1 event between 10:00 AM and 10:05 AM");
     key("ArrowDown");
     expect(says()).toBe("Server 3, no events");
     key("ArrowUp");
@@ -52,7 +53,7 @@ describe("EventStrip", () => {
     render(strip());
     const table = screen.getByRole("table");
     expect(table).toHaveTextContent("TimeServer 1Server 2Server 3");
-    expect(table).toHaveTextContent("10:00310");
+    expect(table).toHaveTextContent("10:00 AM310");
     expect(screen.getByRole("figure")).toHaveAccessibleDescription("6 events in 3 rows.");
   });
 
@@ -60,9 +61,13 @@ describe("EventStrip", () => {
     render(strip({ from: undefined, to: undefined, alignOn: { a: at("10:01"), b: at("10:03") } }));
     expect(screen.getByRole("figure")).toHaveTextContent("* Server 3, nothing to line it up on");
     fireEvent.focus(slider());
-    expect(says()).toMatch(
-      /^Server 1, \d events? between 0 min and \+1 min|^Server 1, 3 events between 0 min/,
-    );
+    expect(says()).toBe("Server 1, 3 events between 0 min and +5 min");
+    // Nobody counted its events at these times: no column of zeros.
+    expect(screen.getByRole("table")).not.toHaveTextContent("Server 3");
+    expect(screen.getByRole("figure")).toHaveTextContent("Shared event: 0 min");
+    key("ArrowDown");
+    key("ArrowDown");
+    expect(tooltip()).toHaveTextContent(/^Server 3, nothing to line it up on$/);
   });
 
   it("draws 50,000 events as a few paths, and places them quickly", () => {
@@ -100,7 +105,7 @@ describe("EventStrip", () => {
     const change = vi.fn();
     render(strip({ markers: [{ at: at("10:30"), label: "Deploy" }], onValueChange: change }));
     expect(all("marker")).toHaveLength(1);
-    expect(screen.getByRole("figure")).toHaveTextContent("Deploy: 10:30");
+    expect(screen.getByRole("figure")).toHaveTextContent("Deploy: 10:30 AM");
     await user.tab();
     await user.keyboard("{Enter}");
     expect(change).toHaveBeenLastCalledWith("a");
@@ -170,12 +175,13 @@ describe("EventStrip", () => {
   const DAY = 86_400_000;
 
   it.each([
-    [30_000, /^00:00:00$/],
-    [3_600_000, /^00:00$/],
-    [3 * DAY, /Jan 1/],
-  ])("writes times as finely as a line of %i ms needs", (span, first) => {
+    [30_000, "12:00:00 AMJan 1", "12:00:30 AM"],
+    [3_600_000, "12:00 AMJan 1", "1:00 AM"],
+    [3 * DAY, "12:00 AMJan 1", "12:00 AMJan 4"],
+    [90 * DAY, "Jan 11970", "Apr 1"],
+  ])("writes times as finely as a line of %i ms needs, and their day once", (span, first, last) => {
     render(one([0, span]));
-    expect(ticks()[0]).toMatch(first);
+    expect([ticks()[0], ticks()[2]]).toEqual([first, last]);
   });
 
   it.each([
@@ -193,9 +199,9 @@ describe("EventStrip", () => {
     render(strip());
     fireEvent.focus(slider());
     key("End");
-    expect(says()).toBe("Server 1, 1 event between 10:40 and 10:45");
+    expect(says()).toContain("10:40 AM and 10:45 AM");
     key("ArrowLeft");
-    expect(says()).toBe("Server 1, 3 events between 10:00 and 10:05");
+    expect(says()).toContain("10:00 AM and 10:05 AM");
     key("PageUp");
     expect(says()).toContain("Server 1, 1 event");
     key("ArrowUp");
@@ -212,9 +218,7 @@ describe("EventStrip", () => {
     key("ArrowDown");
     const rowsWith = (name: string) => Array.from(all("row"), (r) => r.hasAttribute(name));
     expect(rowsWith("data-active")).toEqual([false, true, false]);
-    expect(document.querySelector("[data-slot*=tooltip]")).toHaveTextContent(
-      "Server 210:001 event",
-    );
+    expect(tooltip()).toHaveTextContent("Server 210:00 AM – 10:05 AM1 event");
     rerender(strip({ value: "c" }));
     expect(rowsWith("data-picked")).toEqual([false, false, true]);
     expect(Array.from(all("name"), (r) => r.hasAttribute("data-picked"))).toEqual([
@@ -260,6 +264,90 @@ describe("EventStrip", () => {
     screen.getByRole("button", { name: "Select Server 2" }).focus();
     rerender(strip({ onValueChange: () => {}, rows: [] }));
     expect(screen.getByText("No data")).toHaveFocus();
+  });
+
+  const first = () => {
+    fireEvent.focus(slider());
+    return says();
+  };
+
+  it("counts by the hours and days of the time zone, also when the clocks change", () => {
+    const timeZone = "Asia/Kolkata"; // Half an hour off the hours of UTC.
+    const { unmount } = render(
+      one(["2026-05-04T00:10", "2026-05-04T23:50"], {
+        from: "2026-05-04",
+        to: "2026-05-04T23:59",
+        timeZone,
+      }),
+    );
+    expect(first()).toBe("A, 1 event between 12:00 AM and 1:00 AM");
+    unmount();
+    // Berlin: 25 October 2026 has 25 hours, and the hour from two to three twice.
+    const berlin = render(
+      one(["2026-10-25T00:30Z", "2026-10-25T01:30Z"], {
+        from: "2026-10-25",
+        to: "2026-10-25T23:59",
+        timeZone: "Europe/Berlin",
+      }),
+    );
+    expect(first()).toBe("A, 1 event between 2:00 AM GMT+2 and 2:00 AM GMT+1");
+    berlin.unmount();
+    render(
+      one(["2026-10-25T12:00Z"], {
+        from: "2026-10-10",
+        to: "2026-11-01",
+        timeZone: "Europe/Berlin",
+      }),
+    );
+    expect(first()).toBe("A, 1 event between Oct 25, 2026 and Oct 26, 2026");
+  });
+
+  it("speaks of no time beyond the ends of the line, and never of one between two alike", () => {
+    const { rerender } = render(one([at("10:02:10"), at("10:58:40")]));
+    expect(first()).toBe("A, 1 event between 10:02 AM and 10:05 AM");
+    key("End");
+    expect(says()).toBe("A, 1 event between 10:55 AM and 10:58 AM");
+    rerender(one([at("10:00"), at("10:55:40")]));
+    key("End");
+    expect(says()).toBe("A, 1 event between 10:55:00 AM and 10:55:40 AM");
+    rerender(one([1, 5]));
+    key("Home");
+    expect(says()).toMatch(/between 12:00:00\.001 AM and 12:00:00\.00[2-5] AM$/);
+  });
+
+  it("says the day once where a stretch lies in one, on a line of several", () => {
+    render(one([at("10:00"), "2026-05-06T10:00Z"]));
+    expect(first()).toBe("A, 1 event between May 4, 2026, 10:00 AM and 12:00 PM");
+  });
+
+  it("writes how many there are in the language of the reader", () => {
+    const { rerender } = render(one(Array.from({ length: 5000 }, (_, i) => i)));
+    expect(screen.getByRole("figure")).toHaveAccessibleDescription("5,000 events in 1 row.");
+    rerender(one([1, 1, 1, 9000], { locale: "ar-EG" }));
+    expect(screen.getByRole("table")).toHaveTextContent("٣");
+  });
+
+  it("tells a line without events from one without data", () => {
+    const { rerender } = render(strip({ rows: rows.map((row) => ({ ...row, events: [] })) }));
+    expect(all("row")).toHaveLength(3);
+    expect(first()).toBe("Server 1, no events");
+    expect(tooltip()).toHaveTextContent(/^Server 1, no events$/);
+    expect(screen.queryByText("No data")).toBeNull();
+    rerender(strip({ rows: rows.map((row) => ({ ...row, events: [] })), to: undefined }));
+    expect(screen.getByText("No data")).toBeInTheDocument();
+  });
+
+  it("begins at the picked row", () => {
+    render(strip({ defaultValue: "b", onValueChange: () => {} }));
+    expect(first()).toContain("Server 2");
+  });
+
+  it("draws one, a few and many by height and width, all of them in full colour", () => {
+    render(one([0, 100, 100, 200, 200, 200, 200, 200]));
+    const strokes = Array.from(all("stroke"));
+    const tops = strokes.map((s) => Number(/M\d+ ([\d.]+)V1/.exec(s.getAttribute("d") ?? "")?.[1]));
+    expect(tops).toEqual([0.4, 0.2, 0]);
+    for (const stroke of strokes) expect(stroke).not.toHaveAttribute("stroke-opacity");
   });
 
   it("has no axe violations", async () => {
