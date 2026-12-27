@@ -1,8 +1,4 @@
 // biome-ignore-all lint/suspicious/noArrayIndexKey: the parts of a text never change places
-"use client";
-
-// It isn't written for the browser alone, but a page would send a long text in parts, and then its notes would be
-// counted before the last of them is there.
 import {
   AnchorHeading,
   Blockquote,
