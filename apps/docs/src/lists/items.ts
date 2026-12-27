@@ -1958,18 +1958,51 @@ import textareaItem from "../content/items/textarea.ts";
 import textureItem from "../content/items/texture.ts";
 import textureTilesItem from "../content/items/texture-tiles.ts";
 import themeItem from "../content/items/theme.ts";
+import themeArcadeItem from "../content/items/theme-arcade.ts";
+import themeBlossomItem from "../content/items/theme-blossom.ts";
+import themeBlueItem from "../content/items/theme-blue.ts";
+import themeCitrusItem from "../content/items/theme-citrus.ts";
+import themeCivicItem from "../content/items/theme-civic.ts";
+import themeClinicItem from "../content/items/theme-clinic.ts";
+import themeDenimItem from "../content/items/theme-denim.ts";
 import themeDeriveItem from "../content/items/theme-derive.ts";
+import themeDesertItem from "../content/items/theme-desert.ts";
+import themeDuskItem from "../content/items/theme-dusk.ts";
+import themeEmeraldItem from "../content/items/theme-emerald.ts";
+import themeEspressoItem from "../content/items/theme-espresso.ts";
 import themeExportItem from "../content/items/theme-export.ts";
+import themeFlamingoItem from "../content/items/theme-flamingo.ts";
 import themeForestItem from "../content/items/theme-forest.ts";
+import themeGlacierItem from "../content/items/theme-glacier.ts";
+import themeHarborItem from "../content/items/theme-harbor.ts";
 import themeIconItem from "../content/items/theme-icon.ts";
 import themeInkItem from "../content/items/theme-ink.ts";
+import themeLavenderItem from "../content/items/theme-lavender.ts";
+import themeManuscriptItem from "../content/items/theme-manuscript.ts";
+import themeMatchaItem from "../content/items/theme-matcha.ts";
+import themeMidnightItem from "../content/items/theme-midnight.ts";
+import themeMintItem from "../content/items/theme-mint.ts";
+import themeNeonItem from "../content/items/theme-neon.ts";
+import themeNewsprintItem from "../content/items/theme-newsprint.ts";
+import themeOrangeItem from "../content/items/theme-orange.ts";
+import themePolarLightsItem from "../content/items/theme-polar-lights.ts";
+import themePorcelainItem from "../content/items/theme-porcelain.ts";
+import themePosterItem from "../content/items/theme-poster.ts";
 import themeProviderItem from "../content/items/theme-provider.ts";
+import themeRedItem from "../content/items/theme-red.ts";
+import themeRisoItem from "../content/items/theme-riso.ts";
+import themeRoseItem from "../content/items/theme-rose.ts";
 import themeScopeItem from "../content/items/theme-scope.ts";
 import themeScopeContextItem from "../content/items/theme-scope-context.ts";
 import themeScriptItem from "../content/items/theme-script.ts";
 import themeSettingsItem from "../content/items/theme-settings.ts";
+import themeSlateItem from "../content/items/theme-slate.ts";
+import themeStoneItem from "../content/items/theme-stone.ts";
 import themeTealItem from "../content/items/theme-teal.ts";
+import themeTerminalItem from "../content/items/theme-terminal.ts";
 import themeToggleItem from "../content/items/theme-toggle.ts";
+import themeVelvetItem from "../content/items/theme-velvet.ts";
+import themeVioletItem from "../content/items/theme-violet.ts";
 import thinkingIndicatorItem from "../content/items/thinking-indicator.ts";
 import tidyTextItem from "../content/items/tidy-text.ts";
 import tileMapItem from "../content/items/tile-map.ts";
@@ -3198,26 +3231,59 @@ export const items = listOf(
   returnRequestItem,
   shopCampaignItem,
   tableBookingItem,
+  themeArcadeItem,
+  themeBlossomItem,
+  themeBlueItem,
   presetBrandItem,
+  themeCitrusItem,
+  themeCivicItem,
   modeSignalsItem,
+  themeClinicItem,
   presetRadiusItem,
+  themeDenimItem,
   presetDensityItem,
   presetShadowItem,
+  themeDesertItem,
+  themeDuskItem,
+  themeEmeraldItem,
+  themeEspressoItem,
   presetFieldItem,
+  themeFlamingoItem,
   presetFocusItem,
   themeForestItem,
   effectGlassItem,
+  themeGlacierItem,
   themeItem,
   effectGradientsItem,
   presetGrayItem,
+  themeHarborItem,
   themeInkItem,
+  themeLavenderItem,
   effectLinesItem,
+  themeManuscriptItem,
+  themeMatchaItem,
+  themeMidnightItem,
+  themeMintItem,
   modeContrastItem,
   presetMotionItem,
+  themeNeonItem,
+  themeNewsprintItem,
   presetNightItem,
+  themeOrangeItem,
+  themePolarLightsItem,
+  themePorcelainItem,
+  themePosterItem,
+  themeRedItem,
+  themeRoseItem,
   effectShadowsItem,
+  themeSlateItem,
+  themeStoneItem,
   themeTealItem,
+  themeTerminalItem,
   presetTextItem,
+  themeRisoItem,
+  themeVelvetItem,
+  themeVioletItem,
   fontAbeezeeItem,
   fontAbhayaLibreItem,
   fontAbrilFatfaceItem,

@@ -12416,6 +12416,27 @@
       ]
     },
     {
+      "name": "theme-arcade",
+      "type": "registry:theme",
+      "title": "Arcade",
+      "description": "Violet floor, yellow coins and not one round corner.",
+      "files": []
+    },
+    {
+      "name": "theme-blossom",
+      "type": "registry:theme",
+      "title": "Blossom",
+      "description": "Pale petals on a brown branch, light as April.",
+      "files": []
+    },
+    {
+      "name": "theme-blue",
+      "type": "registry:theme",
+      "title": "Blue",
+      "description": "A clear, friendly blue on white that suits nearly any product.",
+      "files": []
+    },
+    {
       "name": "preset-brand",
       "type": "registry:item",
       "title": "Brand colour presets",
@@ -12426,6 +12447,20 @@
           "type": "registry:file"
         }
       ]
+    },
+    {
+      "name": "theme-citrus",
+      "type": "registry:theme",
+      "title": "Citrus",
+      "description": "Lemon page, lime button, grapefruit on the side.",
+      "files": []
+    },
+    {
+      "name": "theme-civic",
+      "type": "registry:theme",
+      "title": "Civic",
+      "description": "For public services: square, plain and blue, with nothing to puzzle over.",
+      "files": []
     },
     {
       "name": "mode-signals",
@@ -12440,6 +12475,13 @@
       ]
     },
     {
+      "name": "theme-clinic",
+      "type": "registry:theme",
+      "title": "Clinic",
+      "description": "White, aqua and round edges: clean, legible and unalarming.",
+      "files": []
+    },
+    {
       "name": "preset-radius",
       "type": "registry:item",
       "title": "Corner presets",
@@ -12450,6 +12492,13 @@
           "type": "registry:file"
         }
       ]
+    },
+    {
+      "name": "theme-denim",
+      "type": "registry:theme",
+      "title": "Denim",
+      "description": "Washed indigo with orange stitching.",
+      "files": []
     },
     {
       "name": "preset-density",
@@ -12476,6 +12525,34 @@
       ]
     },
     {
+      "name": "theme-desert",
+      "type": "registry:theme",
+      "title": "Desert",
+      "description": "Sand underfoot, baked earth and one cool shadow.",
+      "files": []
+    },
+    {
+      "name": "theme-dusk",
+      "type": "registry:theme",
+      "title": "Dusk",
+      "description": "The half hour after sunset: mauve by day, apricot by night.",
+      "files": []
+    },
+    {
+      "name": "theme-emerald",
+      "type": "registry:theme",
+      "title": "Emerald",
+      "description": "A deep, trustworthy green with a clean white page.",
+      "files": []
+    },
+    {
+      "name": "theme-espresso",
+      "type": "registry:theme",
+      "title": "Espresso",
+      "description": "Roasted browns under a line of crema.",
+      "files": []
+    },
+    {
       "name": "preset-field",
       "type": "registry:item",
       "title": "Field presets",
@@ -12486,6 +12563,13 @@
           "type": "registry:file"
         }
       ]
+    },
+    {
+      "name": "theme-flamingo",
+      "type": "registry:theme",
+      "title": "Flamingo",
+      "description": "Hot pink, hard black and plenty of white: fashion, not sugar.",
+      "files": []
     },
     {
       "name": "preset-focus",
@@ -12519,6 +12603,13 @@
       ]
     },
     {
+      "name": "theme-glacier",
+      "type": "registry:theme",
+      "title": "Glacier",
+      "description": "Ice blue over petrol depths, with edges as sharp as cracks.",
+      "files": []
+    },
+    {
       "name": "theme",
       "type": "registry:theme",
       "title": "Glowyx theme",
@@ -12550,10 +12641,24 @@
       ]
     },
     {
+      "name": "theme-harbor",
+      "type": "registry:theme",
+      "title": "Harbour",
+      "description": "Navy by day, sailcloth on navy by night.",
+      "files": []
+    },
+    {
       "name": "theme-ink",
       "type": "registry:theme",
       "title": "Ink",
       "description": "Black on white and nothing else; colour is left to the content.",
+      "files": []
+    },
+    {
+      "name": "theme-lavender",
+      "type": "registry:theme",
+      "title": "Lavender",
+      "description": "Greyed purple fields and sage; soft, dry and unhurried.",
       "files": []
     },
     {
@@ -12567,6 +12672,34 @@
           "type": "registry:file"
         }
       ]
+    },
+    {
+      "name": "theme-manuscript",
+      "type": "registry:theme",
+      "title": "Manuscript",
+      "description": "Cream paper, sepia ink and oxblood for long, slow reading.",
+      "files": []
+    },
+    {
+      "name": "theme-matcha",
+      "type": "registry:theme",
+      "title": "Matcha",
+      "description": "Powdered green tea, rice paper and a lot of calm.",
+      "files": []
+    },
+    {
+      "name": "theme-midnight",
+      "type": "registry:theme",
+      "title": "Midnight",
+      "description": "Indigo by day, and by night a moon-yellow button on a dark sky.",
+      "files": []
+    },
+    {
+      "name": "theme-mint",
+      "type": "registry:theme",
+      "title": "Mint and Cocoa",
+      "description": "Cool mint beside dark chocolate.",
+      "files": []
     },
     {
       "name": "mode-contrast",
@@ -12593,6 +12726,20 @@
       ]
     },
     {
+      "name": "theme-neon",
+      "type": "registry:theme",
+      "title": "Neon",
+      "description": "Magenta and cyan tubes, brightest on black.",
+      "files": []
+    },
+    {
+      "name": "theme-newsprint",
+      "type": "registry:theme",
+      "title": "Newsprint",
+      "description": "Paper, black ink and one red, set without a single round corner.",
+      "files": []
+    },
+    {
       "name": "preset-night",
       "type": "registry:item",
       "title": "Night presets",
@@ -12603,6 +12750,48 @@
           "type": "registry:file"
         }
       ]
+    },
+    {
+      "name": "theme-orange",
+      "type": "registry:theme",
+      "title": "Orange",
+      "description": "Warm orange with near-black text: lively, never shouting.",
+      "files": []
+    },
+    {
+      "name": "theme-polar-lights",
+      "type": "registry:theme",
+      "title": "Polar Lights",
+      "description": "Violet by day, and by night green curtains over a blue-black sky.",
+      "files": []
+    },
+    {
+      "name": "theme-porcelain",
+      "type": "registry:theme",
+      "title": "Porcelain",
+      "description": "White glaze painted in a single cobalt.",
+      "files": []
+    },
+    {
+      "name": "theme-poster",
+      "type": "registry:theme",
+      "title": "Poster",
+      "description": "Flat primaries without a round corner: blue by day, yellow on black by night.",
+      "files": []
+    },
+    {
+      "name": "theme-red",
+      "type": "registry:theme",
+      "title": "Red",
+      "description": "A confident red with neutral greys around it.",
+      "files": []
+    },
+    {
+      "name": "theme-rose",
+      "type": "registry:theme",
+      "title": "Rose",
+      "description": "Rose on a faint blush, with a soft shadow and round corners.",
+      "files": []
     },
     {
       "name": "effect-shadows",
@@ -12617,10 +12806,31 @@
       ]
     },
     {
+      "name": "theme-slate",
+      "type": "registry:theme",
+      "title": "Slate",
+      "description": "Cool grey and steel blue for tools people keep open all day.",
+      "files": []
+    },
+    {
+      "name": "theme-stone",
+      "type": "registry:theme",
+      "title": "Stone",
+      "description": "Undyed greys with a warm cast; quiet company for photographs.",
+      "files": []
+    },
+    {
       "name": "theme-teal",
       "type": "registry:theme",
       "title": "Teal",
       "description": "Teal on frost: fresh, calm and a little technical.",
+      "files": []
+    },
+    {
+      "name": "theme-terminal",
+      "type": "registry:theme",
+      "title": "Terminal Green",
+      "description": "Phosphor green on black glass; by day, the green of old listing paper.",
       "files": []
     },
     {
@@ -12634,6 +12844,27 @@
           "type": "registry:file"
         }
       ]
+    },
+    {
+      "name": "theme-riso",
+      "type": "registry:theme",
+      "title": "Two Inks",
+      "description": "Pink and blue, as if a page were printed with two inks.",
+      "files": []
+    },
+    {
+      "name": "theme-velvet",
+      "type": "registry:theme",
+      "title": "Velvet",
+      "description": "Burgundy by day, and by night a thread of gold on it.",
+      "files": []
+    },
+    {
+      "name": "theme-violet",
+      "type": "registry:theme",
+      "title": "Violet",
+      "description": "Violet on a breath of lilac, with rose as its second light.",
+      "files": []
     },
     {
       "name": "font-abeezee",

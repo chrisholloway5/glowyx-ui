@@ -7,7 +7,7 @@
     "fonts": 532,
     "variables": 1269,
     "hooks": 173,
-    "themes": 4,
+    "themes": 37,
     "kits": 0
   },
   "pieces": {
@@ -184,9 +184,42 @@
       "shop": "Online Shop | A shop for up to a few thousand articles, from the shelf to the thank-you page."
     },
     "themes": {
+      "theme-arcade": "Arcade | Violet floor, yellow coins and not one round corner.",
+      "theme-blossom": "Blossom | Pale petals on a brown branch, light as April.",
+      "theme-blue": "Blue | A clear, friendly blue on white that suits nearly any product.",
+      "theme-citrus": "Citrus | Lemon page, lime button, grapefruit on the side.",
+      "theme-civic": "Civic | For public services: square, plain and blue, with nothing to puzzle over.",
+      "theme-clinic": "Clinic | White, aqua and round edges: clean, legible and unalarming.",
+      "theme-denim": "Denim | Washed indigo with orange stitching.",
+      "theme-desert": "Desert | Sand underfoot, baked earth and one cool shadow.",
+      "theme-dusk": "Dusk | The half hour after sunset: mauve by day, apricot by night.",
+      "theme-emerald": "Emerald | A deep, trustworthy green with a clean white page.",
+      "theme-espresso": "Espresso | Roasted browns under a line of crema.",
+      "theme-flamingo": "Flamingo | Hot pink, hard black and plenty of white: fashion, not sugar.",
       "theme-forest": "Forest | Fir green, bark and a patch of low sun.",
+      "theme-glacier": "Glacier | Ice blue over petrol depths, with edges as sharp as cracks.",
+      "theme-harbor": "Harbour | Navy by day, sailcloth on navy by night.",
       "theme-ink": "Ink | Black on white and nothing else; colour is left to the content.",
-      "theme-teal": "Teal | Teal on frost: fresh, calm and a little technical."
+      "theme-lavender": "Lavender | Greyed purple fields and sage; soft, dry and unhurried.",
+      "theme-manuscript": "Manuscript | Cream paper, sepia ink and oxblood for long, slow reading.",
+      "theme-matcha": "Matcha | Powdered green tea, rice paper and a lot of calm.",
+      "theme-midnight": "Midnight | Indigo by day, and by night a moon-yellow button on a dark sky.",
+      "theme-mint": "Mint and Cocoa | Cool mint beside dark chocolate.",
+      "theme-neon": "Neon | Magenta and cyan tubes, brightest on black.",
+      "theme-newsprint": "Newsprint | Paper, black ink and one red, set without a single round corner.",
+      "theme-orange": "Orange | Warm orange with near-black text: lively, never shouting.",
+      "theme-polar-lights": "Polar Lights | Violet by day, and by night green curtains over a blue-black sky.",
+      "theme-porcelain": "Porcelain | White glaze painted in a single cobalt.",
+      "theme-poster": "Poster | Flat primaries without a round corner: blue by day, yellow on black by night.",
+      "theme-red": "Red | A confident red with neutral greys around it.",
+      "theme-rose": "Rose | Rose on a faint blush, with a soft shadow and round corners.",
+      "theme-slate": "Slate | Cool grey and steel blue for tools people keep open all day.",
+      "theme-stone": "Stone | Undyed greys with a warm cast; quiet company for photographs.",
+      "theme-teal": "Teal | Teal on frost: fresh, calm and a little technical.",
+      "theme-terminal": "Terminal Green | Phosphor green on black glass; by day, the green of old listing paper.",
+      "theme-riso": "Two Inks | Pink and blue, as if a page were printed with two inks.",
+      "theme-velvet": "Velvet | Burgundy by day, and by night a thread of gold on it.",
+      "theme-violet": "Violet | Violet on a breath of lilac, with rose as its second light."
     }
   }
 }

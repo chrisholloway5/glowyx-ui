@@ -29,7 +29,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Website sections](#website-sections) (87) ·
 [App sections](#app-sections) (53) ·
 [Shop sections](#shop-sections) (20) ·
-[Themes and styles](#themes-and-styles) (20) ·
+[Themes and styles](#themes-and-styles) (53) ·
 [Typography](#typography) (24) ·
 [Fonts and pairings](#fonts-and-pairings) (586) ·
 [Hooks](#hooks) (173)
@@ -1016,26 +1016,59 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 | Name | What it is |
 |---|---|
+| [Arcade](https://glowyx-ui.com/docs/themes/theme-arcade/) | Violet floor, yellow coins and not one round corner. |
+| [Blossom](https://glowyx-ui.com/docs/themes/theme-blossom/) | Pale petals on a brown branch, light as April. |
+| [Blue](https://glowyx-ui.com/docs/themes/theme-blue/) | A clear, friendly blue on white that suits nearly any product. |
 | [Brand colour presets](https://glowyx-ui.com/docs/themes/preset-brand/) | Eighteen colours for buttons, links and focus, over any theme and any grey. |
+| [Citrus](https://glowyx-ui.com/docs/themes/theme-citrus/) | Lemon page, lime button, grapefruit on the side. |
+| [Civic](https://glowyx-ui.com/docs/themes/theme-civic/) | For public services: square, plain and blue, with nothing to puzzle over. |
 | [Clear signals mode](https://glowyx-ui.com/docs/themes/mode-signals/) | Status colours over any theme that people who confuse red and green can tell apart. |
+| [Clinic](https://glowyx-ui.com/docs/themes/theme-clinic/) | White, aqua and round edges: clean, legible and unalarming. |
 | [Corner presets](https://glowyx-ui.com/docs/themes/preset-radius/) | Seven corner styles, from square to pill, for a page or a part of it. |
+| [Denim](https://glowyx-ui.com/docs/themes/theme-denim/) | Washed indigo with orange stitching. |
 | [Density presets](https://glowyx-ui.com/docs/themes/preset-density/) | Four densities that change heights and gaps, never the reading size. |
 | [Depth presets](https://glowyx-ui.com/docs/themes/preset-shadow/) | Six kinds of depth: flat, line, quiet, soft, deep and hard. |
+| [Desert](https://glowyx-ui.com/docs/themes/theme-desert/) | Sand underfoot, baked earth and one cool shadow. |
+| [Dusk](https://glowyx-ui.com/docs/themes/theme-dusk/) | The half hour after sunset: mauve by day, apricot by night. |
+| [Emerald](https://glowyx-ui.com/docs/themes/theme-emerald/) | A deep, trustworthy green with a clean white page. |
+| [Espresso](https://glowyx-ui.com/docs/themes/theme-espresso/) | Roasted browns under a line of crema. |
 | [Field presets](https://glowyx-ui.com/docs/themes/preset-field/) | Four looks for everything people type and pick in: outline, filled, underline, plain. |
+| [Flamingo](https://glowyx-ui.com/docs/themes/theme-flamingo/) | Hot pink, hard black and plenty of white: fashion, not sugar. |
 | [Focus presets](https://glowyx-ui.com/docs/themes/preset-focus/) | Five focus styles that are all strong enough to find at a glance. |
 | [Forest](https://glowyx-ui.com/docs/themes/theme-forest/) | Fir green, bark and a patch of low sun. |
 | [Frosted surfaces](https://glowyx-ui.com/docs/themes/effect-glass/) | Twelve see-through surfaces as classes, on which words stay readable whatever is behind. |
+| [Glacier](https://glowyx-ui.com/docs/themes/theme-glacier/) | Ice blue over petrol depths, with edges as sharp as cracks. |
 | [Glowyx theme](https://glowyx-ui.com/docs/themes/theme/) | The default Glowyx UI colours and radius for light and dark mode, including the success, warning, info, glow and chart tokens. |
 | [Gradients](https://glowyx-ui.com/docs/themes/effect-gradients/) | Seventy-two gradients as classes, each with the text colour that reads on it. |
 | [Grey presets](https://glowyx-ui.com/docs/themes/preset-gray/) | Six casts for the greys of a page: neutral, cool, violet, green, sand or clay. |
+| [Harbour](https://glowyx-ui.com/docs/themes/theme-harbor/) | Navy by day, sailcloth on navy by night. |
 | [Ink](https://glowyx-ui.com/docs/themes/theme-ink/) | Black on white and nothing else; colour is left to the content. |
+| [Lavender](https://glowyx-ui.com/docs/themes/theme-lavender/) | Greyed purple fields and sage; soft, dry and unhurried. |
 | [Lines and edges](https://glowyx-ui.com/docs/themes/effect-lines/) | Fourteen edges for boxes and six dividers as classes. |
+| [Manuscript](https://glowyx-ui.com/docs/themes/theme-manuscript/) | Cream paper, sepia ink and oxblood for long, slow reading. |
+| [Matcha](https://glowyx-ui.com/docs/themes/theme-matcha/) | Powdered green tea, rice paper and a lot of calm. |
+| [Midnight](https://glowyx-ui.com/docs/themes/theme-midnight/) | Indigo by day, and by night a moon-yellow button on a dark sky. |
+| [Mint and Cocoa](https://glowyx-ui.com/docs/themes/theme-mint/) | Cool mint beside dark chocolate. |
 | [More contrast mode](https://glowyx-ui.com/docs/themes/mode-contrast/) | Lifts any theme to 7:1 text and clear edges when somebody asks for it. |
 | [Motion presets](https://glowyx-ui.com/docs/themes/preset-motion/) | Five temperaments, from no movement at all to springy. |
+| [Neon](https://glowyx-ui.com/docs/themes/theme-neon/) | Magenta and cyan tubes, brightest on black. |
+| [Newsprint](https://glowyx-ui.com/docs/themes/theme-newsprint/) | Paper, black ink and one red, set without a single round corner. |
 | [Night presets](https://glowyx-ui.com/docs/themes/preset-night/) | Two other darks for any theme: dimmed for long hours, true black for OLED screens. |
+| [Orange](https://glowyx-ui.com/docs/themes/theme-orange/) | Warm orange with near-black text: lively, never shouting. |
+| [Polar Lights](https://glowyx-ui.com/docs/themes/theme-polar-lights/) | Violet by day, and by night green curtains over a blue-black sky. |
+| [Porcelain](https://glowyx-ui.com/docs/themes/theme-porcelain/) | White glaze painted in a single cobalt. |
+| [Poster](https://glowyx-ui.com/docs/themes/theme-poster/) | Flat primaries without a round corner: blue by day, yellow on black by night. |
+| [Red](https://glowyx-ui.com/docs/themes/theme-red/) | A confident red with neutral greys around it. |
+| [Rose](https://glowyx-ui.com/docs/themes/theme-rose/) | Rose on a faint blush, with a soft shadow and round corners. |
 | [Shadows](https://glowyx-ui.com/docs/themes/effect-shadows/) | Forty-eight shadows as classes, in eight characters and six heights. |
+| [Slate](https://glowyx-ui.com/docs/themes/theme-slate/) | Cool grey and steel blue for tools people keep open all day. |
+| [Stone](https://glowyx-ui.com/docs/themes/theme-stone/) | Undyed greys with a warm cast; quiet company for photographs. |
 | [Teal](https://glowyx-ui.com/docs/themes/theme-teal/) | Teal on frost: fresh, calm and a little technical. |
+| [Terminal Green](https://glowyx-ui.com/docs/themes/theme-terminal/) | Phosphor green on black glass; by day, the green of old listing paper. |
 | [Text size presets](https://glowyx-ui.com/docs/themes/preset-text/) | Four text sizes for a page or a part of it, on top of what the browser is set to. |
+| [Two Inks](https://glowyx-ui.com/docs/themes/theme-riso/) | Pink and blue, as if a page were printed with two inks. |
+| [Velvet](https://glowyx-ui.com/docs/themes/theme-velvet/) | Burgundy by day, and by night a thread of gold on it. |
+| [Violet](https://glowyx-ui.com/docs/themes/theme-violet/) | Violet on a breath of lilac, with rose as its second light. |
 
 ## Typography
 
