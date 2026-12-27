@@ -5,7 +5,7 @@ import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
-import { DryRun, type DryRunOwnProps, type DryRunPlan } from "./dry-run.js";
+import { DryRun, type DryRunOwnProps, type DryRunPlan, type PlannedChange } from "./dry-run.js";
 
 const plan = (counts: Partial<DryRunPlan["counts"]>, n = 3): DryRunPlan => ({
   counts: { add: 0, change: 0, remove: 0, skip: 0, ...counts },
@@ -60,6 +60,7 @@ describe("DryRun", () => {
     expect(rows).toBeLessThan(60);
     // One list, not a list in each of its items.
     expect(screen.getAllByRole("list")).toHaveLength(1);
+    expect(container.querySelector("li li")).toBeNull();
   });
 
   it("opens the guard at the limit and not one below", () => {
@@ -82,6 +83,7 @@ describe("DryRun", () => {
     const onRun = vi.fn();
     const user = userEvent.setup();
     render(view({ plan: plan({ remove: 1200 }), stopAt: { remove: 10 }, onRun }));
+    expect(screen.queryByRole("alert")).toBeNull();
     await user.click(screen.getByRole("button", { name: "Run it" }));
     expect(onRun).not.toHaveBeenCalled();
     expect(screen.getByRole("alert")).toHaveTextContent("Type 1,200 in the field to go on");
@@ -182,6 +184,116 @@ describe("DryRun", () => {
     expect(screen.queryByRole("button", { name: "Run it" })).toBeNull();
   });
 
+  it("says it once: on the line for whoever is there", async () => {
+    vi.useFakeTimers();
+    onTestFinished(() => void vi.useRealTimers());
+    const { rerender } = render(view({}));
+    const button = screen.getByRole("button", { name: "Run it" });
+    button.focus();
+    fireEvent.click(button);
+    await act(() => vi.advanceTimersByTimeAsync(300));
+    expect(screen.getByText("Started")).toHaveFocus();
+    rerender(view({ labels: { ran: "On its way" } }));
+    screen.getByText("On its way").blur();
+    rerender(view({}));
+    await act(() => vi.advanceTimersByTimeAsync(300));
+    expect(announced()).toBe("");
+  });
+
+  it("says nothing as it begins, nor a second time with other words", async () => {
+    vi.useFakeTimers();
+    onTestFinished(() => void vi.useRealTimers());
+    let end = () => {};
+    const onRun = () => new Promise<void>((done) => (end = done));
+    const { rerender } = render(view({ onRun }));
+    fireEvent.click(screen.getByRole("button", { name: "Run it" }));
+    await act(() => vi.advanceTimersByTimeAsync(300));
+    expect(announced()).toBe("");
+    await act(async () => end());
+    await act(() => vi.advanceTimersByTimeAsync(300));
+    expect(announced()).toBe("Started");
+    rerender(view({ labels: { ran: "On its way" } }));
+    await act(() => vi.advanceTimersByTimeAsync(300));
+    expect(announced()).not.toBe("On its way");
+    rerender(view({ plan: plan({ add: 5 }) }));
+    await act(() => vi.advanceTimersByTimeAsync(300));
+    expect(announced()).toBe("Adds 5");
+    rerender(view({ plan: plan({ add: 5 }), labels: { summary: () => "Other words" } }));
+    await act(() => vi.advanceTimersByTimeAsync(300));
+    expect(announced()).not.toBe("Other words");
+  });
+
+  it("keeps its own form from the one around it, and the number as it is while it runs", async () => {
+    const outer = vi.fn();
+    const onRun = vi.fn(() => new Promise(() => {}));
+    render(<div onSubmit={outer}>{view({ stopAt: { remove: 1 }, onRun })}</div>);
+    const field = screen.getByRole("textbox");
+    expect(field).not.toHaveAttribute("readonly");
+    await userEvent.type(field, "2");
+    const form = field.closest("form") as HTMLFormElement;
+    // `false` says that the browser is kept from sending it.
+    expect(fireEvent.submit(form)).toBe(false);
+    expect(onRun).toHaveBeenCalledTimes(1);
+    expect(outer).not.toHaveBeenCalled();
+    expect(field).toHaveAttribute("readonly");
+  });
+
+  it("works it out again, and says when that is refused", async () => {
+    const onPlanAgain = vi
+      .fn<() => Promise<void>>()
+      .mockRejectedValueOnce(new Error("Too often."))
+      .mockReturnValueOnce(new Promise(() => {}));
+    const { rerender } = render(view({ status: "outdated", onPlanAgain }));
+    fireEvent.click(screen.getByRole("button", { name: "Work it out again" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Too often.");
+    fireEvent.click(screen.getByRole("button", { name: "Work it out again" }));
+    expect(onPlanAgain).toHaveBeenCalledTimes(2);
+    // The refusal is of the try before.
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(screen.getByRole("button", { name: /Work it out again/ })).toHaveAttribute(
+      "aria-busy",
+      "true",
+    );
+    rerender(view({ status: "outdated" }));
+    expect(screen.queryByRole("button", { name: /Work it out again/ })).toBeNull();
+  });
+
+  it("shows all again when the kind that was chosen has gone", async () => {
+    const { container, rerender } = render(view({ plan: plan({ add: 1, change: 1, remove: 2 }) }));
+    expect(container.firstElementChild).toHaveAttribute("data-state", "ready");
+    await userEvent.click(screen.getByRole("radio", { name: "Add 1" }));
+    rerender(view({ plan: plan({ change: 1, remove: 2 }), stopAt: { remove: 2 } }));
+    expect(screen.getByRole("radio", { name: "All" })).toBeChecked();
+    expect(screen.getAllByRole("listitem")).toHaveLength(3);
+    expect(container.firstElementChild).toHaveAttribute("data-state", "over");
+  });
+
+  it("keeps the focus also when nothing is left to say", async () => {
+    const at = (more: boolean) =>
+      view({
+        plan: { ...plan({ add: 5 }), more },
+        onRun: () => Promise.reject(new Error("Refused.")),
+        onLoadMore: () => {},
+      });
+    const { container, rerender } = render(at(true));
+    fireEvent.click(screen.getByRole("button", { name: "Run it" }));
+    await screen.findByRole("alert");
+    screen.getByRole("button", { name: "Show more" }).focus();
+    rerender(at(false));
+    expect(container.firstElementChild).toHaveFocus();
+  });
+
+  it("writes under a record what changes and why, and nothing where nothing is given", () => {
+    const { counts, items } = plan({ remove: 3 });
+    const [first, second, third] = items as [PlannedChange, PlannedChange, PlannedChange];
+    const told = [first, { ...second, detail: "Price" }, { ...third, reason: "Locked" }];
+    render(view({ plan: { counts, items: told } }));
+    const under = screen
+      .getAllByRole("listitem")
+      .map((row) => row.querySelector("[data-slot=item-description]")?.textContent);
+    expect(under).toEqual([undefined, "Price", "Locked"]);
+  });
+
   it("says that it has started to somebody whose focus is elsewhere", async () => {
     render(view({}));
     fireEvent.click(screen.getByRole("button", { name: "Run it" }));
@@ -245,6 +357,36 @@ describe("DryRun", () => {
     rerender(view({ plan: plan({ skip: 2 }) }));
     await waitFor(() => expect(announced()).toBe("Nothing to do: no record would change"));
   });
+
+  it("shows of a plan what there is to see of it, and no more", () => {
+    const { container, rerender } = render(view({ plan: { ...plan({ skip: 3 }), more: true } }));
+    // One kind needs no choice, and without a handler there is no button for more.
+    expect(screen.queryByRole("radio")).toBeNull();
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(screen.getByText("Leaves out 3")).toBeInTheDocument();
+    expect(screen.getAllByText("Nothing to do: no record would change")).toHaveLength(1);
+    rerender(view({}));
+    expect(screen.queryByText("Nothing to do: no record would change")).toBeNull();
+    for (const status of ["planning", "error"] as const) {
+      rerender(view({ status }));
+      expect(screen.queryByRole("list")).toBeNull();
+      expect(container.querySelector("[data-slot=dry-run-summary]")).toBeNull();
+    }
+    rerender(view({ status: "outdated" }));
+    expect(screen.getByRole("list")).toBeInTheDocument();
+    rerender(view({ plan: plan({ add: 1 }, 0) }));
+    expect(screen.queryByRole("list")).toBeNull();
+  });
+
+  it.each([undefined, "a text", new Error("")])(
+    "has its own words for a refusal without any",
+    async (error) => {
+      const { container } = render(view({ onRun: () => Promise.reject(error) }));
+      fireEvent.click(screen.getByRole("button", { name: "Run it" }));
+      expect(await screen.findByRole("alert")).toHaveTextContent("That didn’t work. Try again.");
+      expect(container.querySelector("[data-slot=dry-run-line]")).toBeNull();
+    },
+  );
 
   it("has a heading of the level it is given", () => {
     render(view({ title: "Import", headingLevel: 2 }));

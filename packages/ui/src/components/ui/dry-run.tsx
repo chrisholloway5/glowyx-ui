@@ -142,6 +142,7 @@ export type DryRunProps = DryRunOwnProps &
   Omit<PartProps<"div">, keyof DryRunOwnProps | "children">;
 
 const kinds: readonly PlannedChangeKind[] = ["add", "change", "remove", "skip"];
+const none: DryRunPlan["counts"] = { add: 0, change: 0, remove: 0, skip: 0 };
 const icons = { add: PlusIcon, change: PencilIcon, remove: Trash2Icon, skip: BanIcon };
 
 const sizes = { sm: "gap-2 p-3 text-sm", md: "gap-3 p-4 text-sm", lg: "gap-4 p-6 text-base" };
@@ -270,34 +271,26 @@ export const DryRun = forwardRef<HTMLElement, DryRunProps>(function DryRun(
     // Of another plan, which came meanwhile, nothing has run.
     setKept((last) => (last.at === at ? { ...last, run: "done" } : last));
   }, options);
-  const again = useAsyncAction(async (_, _at: number) => onPlanAgain?.(), options);
-  const more = useAsyncAction(async (_, _at: number) => onLoadMore?.(), options);
+  const again = useAsyncAction<unknown, [number]>(async () => onPlanAgain?.(), options);
+  const more = useAsyncAction<unknown, [number]>(async () => onLoadMore?.(), options);
   const start = (action: { run: (at: number) => unknown }) => {
     setFailure(null);
     action.run(kept.at);
   };
 
-  const present = plan ? kinds.filter((kind) => plan.counts[kind] > 0) : [];
+  const counts = plan?.counts ?? none;
+  const present = kinds.filter((kind) => counts[kind] > 0);
   const nothing = present.every((kind) => kind === "skip");
   const held = plan ? holdOf(plan, { stopAt, total, expected }, text, say) : null;
   const state =
     status !== "ready" ? status : !plan ? "planning" : nothing ? "empty" : held ? "over" : "ready";
   const summary = say.summary(
-    present.map((kind) => ({
-      kind,
-      count: plan?.counts[kind] ?? 0,
-      text: text(plan?.counts[kind] ?? 0),
-    })),
+    present.map((kind) => ({ kind, count: counts[kind], text: text(counts[kind]) })),
   );
   const shown = present.includes(filter as PlannedChangeKind) ? filter : "all";
-  const items = plan?.items.filter((item) => shown === "all" || item.kind === shown) ?? [];
-
-  const count = plan
-    ? (shown === "all" ? present : [shown as PlannedChangeKind]).reduce(
-        (sum, kind) => sum + plan.counts[kind],
-        0,
-      )
-    : 0;
+  const isShown = (kind: PlannedChangeKind) => shown === "all" || kind === shown;
+  const items = (plan?.items ?? []).filter(({ kind }) => isShown(kind));
+  const count = present.filter(isShown).reduce((sum, kind) => sum + counts[kind], 0);
 
   // Never to the button that runs it: whoever presses Enter again and again on "Show more" would run it.
   useFocusHandover(root, kept, () => planButton.current ?? line.current ?? root.current);
@@ -417,7 +410,7 @@ export const DryRun = forwardRef<HTMLElement, DryRunProps>(function DryRun(
                   {present.map((kind) => (
                     <ChoiceChip key={kind} value={kind}>
                       <span data-slot="dry-run-chip" suppressHydrationWarning>
-                        {`${say.kind(kind)} ${text(plan.counts[kind])}`}
+                        {`${say.kind(kind)} ${text(counts[kind])}`}
                       </span>
                     </ChoiceChip>
                   ))}
