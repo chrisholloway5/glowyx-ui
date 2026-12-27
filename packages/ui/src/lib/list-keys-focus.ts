@@ -272,13 +272,14 @@ export function settleList<Id extends string>(
   }
   if (!list) return;
   const stop = current !== null && ids.includes(current) ? current : (ids[0] as Id);
+  // Asked first: a control that is taken out of the Tab order is no stop any more.
+  const place = isDrawn && !isLost ? placeOf(list, focused, column !== null) : null;
   arrange(list, stop, column);
   if (held.wanted !== null) {
     if (focusRow(list, held.wanted, held.wantedColumn)) held.wanted = null;
     return;
   }
   if (!held.isInside) return;
-  const place = isDrawn && !isLost ? placeOf(list, focused, column !== null) : null;
   // Its owner has made another row current. Somebody in a field stays there.
   if (isLost || (place?.isStop && place.id !== stop)) {
     const wasTyping = isLost && held.isTyping;

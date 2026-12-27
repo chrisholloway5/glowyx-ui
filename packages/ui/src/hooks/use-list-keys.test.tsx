@@ -548,6 +548,32 @@ describe("useListKeys", () => {
     expect(at()).toBe(note);
   });
 
+  it("follows its owner from checkbox to checkbox", () => {
+    const view = draw(<Mail current="b" />);
+    go("b", "pick");
+    view.rerender(<Mail current="d" />);
+    expect(at()).toBe(screen.getByRole("checkbox", { name: "Pick d" }));
+    expect(stops()).toBe(1);
+  });
+
+  it("does the same in a shadow root", () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    const root = host.attachShadow({ mode: "open" });
+    const inside = () => ({ container: root.appendChild(document.createElement("div")) });
+    const view = render(<Mail current="b" />, inside());
+    const row = () => root.activeElement?.closest("[data-list-row]")?.getAttribute("data-list-row");
+    act(() => keys.focus());
+    expect(row()).toBe("b");
+    view.rerender(<Mail current="d" />);
+    expect(row()).toBe("d");
+    view.unmount();
+    render(<Mail defaultCurrent="b" />, inside());
+    act(() => keys.focus());
+    act(() => setIds(["a", "c"]));
+    expect(row()).toBe("c");
+    host.remove();
+  });
+
   it("can be told to go to a row, also before the list is drawn", () => {
     const view = draw(<Mail hidden />);
     act(() => keys.focus("d"));
