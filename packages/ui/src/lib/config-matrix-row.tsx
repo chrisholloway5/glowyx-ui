@@ -94,7 +94,7 @@ export const Row = memo(function Row({
       className="@max-xl:mb-2 @max-xl:block @max-xl:rounded-lg @max-xl:border @max-xl:border-border @max-xl:py-1"
     >
       <th role="rowheader" scope="row" data-slot="config-matrix-key" className={cellClasses}>
-        <bdi dir="ltr" className="break-all font-mono font-medium">
+        <bdi data-slot="config-matrix-name" dir="ltr" className="break-all font-mono font-medium">
           {setting.key}
         </bdi>
         {setting.description && (
@@ -152,11 +152,15 @@ export const Row = memo(function Row({
             <span data-slot="config-matrix-line" className="flex items-start justify-between gap-1">
               <span data-slot="config-matrix-shown" className="min-w-0">
                 {value === undefined ? null : value === null ? (
-                  <span className="text-muted-foreground italic">{words.notSet}</span>
+                  <span data-slot="config-matrix-unset" className="text-muted-foreground italic">
+                    {words.notSet}
+                  </span>
                 ) : setting.secret ? (
                   words.set
                 ) : value === "" ? (
-                  <span className="text-muted-foreground italic">{words.empty}</span>
+                  <span data-slot="config-matrix-empty" className="text-muted-foreground italic">
+                    {words.empty}
+                  </span>
                 ) : (
                   <Value text={value} words={words} />
                 )}
