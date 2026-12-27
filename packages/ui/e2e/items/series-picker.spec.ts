@@ -65,3 +65,26 @@ test("an option that can't be chosen looks so in forced colours", async ({ page 
   );
   expect(await ink("Series 4")).not.toBe(await ink("Series 3"));
 });
+
+test("the option that the search names stays in the page when the mouse scrolls away", async ({
+  page,
+}) => {
+  await open(page);
+  await page.getByRole("button", { name: "Series: 1 chosen" }).click();
+  const search = page.getByRole("combobox", { name: "Find a series" });
+  await expect(search).toBeFocused();
+  for (let i = 0; i < 3; i++) await page.keyboard.press("PageDown");
+  const active = page.getByRole("option", { name: "Series 31", exact: true });
+  await expect(active).toBeInViewport();
+  const list = page.getByRole("listbox", { name: "Series" });
+  await list.evaluate((box) => box.scrollTo(0, 9000));
+  await expect(page.getByRole("option", { name: "Series 285", exact: true })).toBeAttached();
+  await expect(active).toHaveCount(1);
+  await expect(search).toHaveAttribute(
+    "aria-activedescendant",
+    (await active.getAttribute("id")) ?? "",
+  );
+  // The keys go on from there, and bring the list back.
+  await page.keyboard.press("ArrowDown");
+  await expect(page.getByRole("option", { name: "Series 32", exact: true })).toBeInViewport();
+});

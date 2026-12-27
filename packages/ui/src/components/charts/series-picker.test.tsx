@@ -1,4 +1,12 @@
-import { act, fireEvent, render, renderHook, screen, within } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  renderHook,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, type Ref } from "react";
 import { hydrateRoot } from "react-dom/client";
@@ -171,6 +179,63 @@ describe("SeriesPicker", () => {
     box.remove();
   });
 
+  it("keeps its keys from the page and from a form around it", () => {
+    render(picker());
+    expect(search()).toHaveAttribute("aria-autocomplete", "list");
+    // false: the page doesn't scroll, and a form isn't sent.
+    for (const key of ["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Enter"]) {
+      expect(type(key)).toBe(false);
+    }
+    for (const key of ["ArrowLeft", "Home", "a"]) expect(type(key)).toBe(true);
+    const outside = vi.fn();
+    document.addEventListener("keydown", outside);
+    fireEvent.change(search(), { target: { value: "os" } });
+    expect(type("Escape")).toBe(false);
+    expect(search()).toHaveValue("");
+    expect(outside).not.toHaveBeenCalled();
+    // The next one is for what stands around it, such as its popup.
+    expect(type("Escape")).toBe(true);
+    expect(outside).toHaveBeenCalledTimes(1);
+    document.removeEventListener("keydown", outside);
+  });
+
+  it("goes on with the keys from the option that was pressed", () => {
+    render(picker());
+    fireEvent.click(option(/Gothenburg/));
+    type("ArrowDown");
+    type("Enter");
+    expect(change).toHaveBeenLastCalledWith(["go", "ma"]);
+  });
+
+  it("finds a series that has no group", () => {
+    render(
+      picker({
+        series: [
+          { id: "a", label: "Alpha" },
+          { id: "b", label: "Beta" },
+        ],
+      }),
+    );
+    fireEvent.change(search(), { target: { value: "bet" } });
+    expect(screen.getAllByRole("option")).toEqual([option(/Beta/)]);
+    fireEvent.change(search(), { target: { value: "  " } });
+    expect(screen.getAllByRole("option")).toHaveLength(2);
+    // Only the picker itself: no group without a name.
+    expect(screen.getAllByRole("group")).toHaveLength(1);
+  });
+
+  it("says when nothing is found, in the region that was there before", () => {
+    vi.useFakeTimers();
+    render(picker());
+    const region = screen.getByRole("status");
+    fireEvent.change(search(), { target: { value: "zzz" } });
+    act(() => vi.advanceTimersByTime(1000));
+    expect(screen.getAllByRole("status")).toEqual([region]);
+    expect(region).toHaveTextContent("Nothing found");
+    expect(screen.queryAllByRole("option")).toEqual([]);
+    vi.useRealTimers();
+  });
+
   it("finds by name or group, without accents, and empties the search with Escape", async () => {
     render(picker());
     await userEvent.type(search(), "malmo");
@@ -224,6 +289,11 @@ describe("SeriesPicker", () => {
     unmount();
     render(picker());
     expect(screen.queryByRole("button", { name: "Back to the first choice" })).toBeNull();
+  });
+
+  it("begins with start when nothing else is given", () => {
+    render(picker({ start: ["os"] }));
+    expect(chips()).toEqual(["os"]);
   });
 
   it("keeps the colour of a series while others come and go", () => {
@@ -309,6 +379,11 @@ describe("SeriesPicker", () => {
     expect(search()).toBeEnabled();
     expect(search()).toHaveAttribute("aria-disabled", "true");
     expect(search()).toHaveAttribute("readonly");
+    for (const one of screen.getAllByRole("option")) {
+      expect(one).toHaveAttribute("aria-disabled", "true");
+      // Not for the limit, so it isn't given as the reason.
+      expect(one).not.toHaveAccessibleDescription();
+    }
     rerender(picker({ disabled: true, value: ["se", "go"], onRestChange: vi.fn(), start: ["os"] }));
     fireEvent.click(option(/Oslo/));
     type("Enter", { shiftKey: true });
@@ -324,6 +399,19 @@ describe("SeriesPicker", () => {
     expect(await screen.findByRole("dialog", { name: "Series" })).toBeInTheDocument();
     await userEvent.keyboard("{Escape}");
     expect(hover).toHaveBeenLastCalledWith(null);
+  });
+
+  it("keeps the focus on its button when it is switched off while its popup is open", async () => {
+    const { rerender } = render(picker({ variant: "popover" }));
+    await userEvent.click(screen.getByRole("button", { name: "Series: 0 chosen" }));
+    await waitFor(() => expect(document.activeElement).toBe(search()));
+    rerender(picker({ variant: "popover", disabled: true }));
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    const button = screen.getByRole("button", { name: "Series: 0 chosen" });
+    expect(document.activeElement).toBe(button);
+    await userEvent.click(button);
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 
   it("renders on a server and has no axe violations", async () => {

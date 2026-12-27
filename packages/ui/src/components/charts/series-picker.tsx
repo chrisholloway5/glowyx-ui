@@ -163,8 +163,8 @@ function Panel({
   const byId = new Map(series.map((item) => [item.id, item]));
   const chosen = value.flatMap((key) => byId.get(key) ?? []);
   const full = chosen.length >= max;
-  const found = series.filter(
-    (item) => !query.trim() || matchScore(item.label, query, item.group ? [item.group] : []),
+  const found = series.filter((item) =>
+    matchScore(item.label, query, item.group ? [item.group] : []),
   );
   const rows = seriesRows(found);
   const options = rows.flatMap((row) => row.item ?? []);
@@ -182,11 +182,20 @@ function Panel({
   useFocusHandover(root, ids, () => input.current);
   useEarlyText(input, (field) => setQuery(field.value));
   // Once it is so: the app may have refused a press, or changed the choice itself.
-  const said = useRef(ids);
+  const now = value.join();
+  const said = useRef(now);
   useEffect(() => {
-    if (said.current === ids) return;
-    said.current = ids;
+    if (said.current === now) return;
+    said.current = now;
     announce(words.button(chosen.length, number.format(chosen.length)));
+  });
+
+  const news = query && found.length === 0 ? words.empty : "";
+  const told = useRef("");
+  useEffect(() => {
+    if (told.current === news) return;
+    told.current = news;
+    announce(news);
   });
 
   /** Goes to an option, or with null back to the first, and lights its line in the chart. */
@@ -379,7 +388,7 @@ function Panel({
         />
       </div>
       {found.length === 0 ? (
-        <p data-slot="series-picker-empty" role="status" className="m-0 text-muted-foreground">
+        <p data-slot="series-picker-empty" className="m-0 text-muted-foreground">
           {words.empty}
         </p>
       ) : null}
@@ -460,7 +469,14 @@ const Picker = forwardRef<HTMLElement, SeriesPickerProps>(function SeriesPicker(
           <Popover onOpenChange={(open) => open || onHover?.(null)}>
             <PopoverTrigger
               disabled={disabled}
-              render={<Button variant="outline" size={size === "sm" ? "sm" : "default"} />}
+              // The focus comes back to it, also when the app has switched it off meanwhile.
+              render={
+                <Button
+                  variant="outline"
+                  size={size === "sm" ? "sm" : "default"}
+                  focusableWhenDisabled
+                />
+              }
             >
               <span data-slot="series-picker-count" suppressHydrationWarning>
                 {words.button(count, new Intl.NumberFormat(locale).format(count))}
