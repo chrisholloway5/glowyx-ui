@@ -23,8 +23,8 @@ export default function UseAppUpdateCheck() {
   };
 
   return (
-    <div className="flex w-full max-w-md items-center justify-between gap-4 rounded-lg border border-border bg-card p-4 text-card-foreground">
-      <div className="flex flex-col gap-1">
+    <div className="flex w-full max-w-md flex-wrap items-center gap-4 rounded-lg border border-border bg-card p-4 text-card-foreground">
+      <div className="flex flex-1 basis-48 flex-col gap-1">
         <p className="font-medium text-sm">Northfield Library 4.2</p>
         <p role="status" className="min-h-5 text-muted-foreground text-sm">
           {status === "none" ? words[answer] : "A new version is ready."}
