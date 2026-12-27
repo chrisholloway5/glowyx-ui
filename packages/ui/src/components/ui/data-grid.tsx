@@ -242,7 +242,7 @@ function DataGridRender<Row>(props: DataGridProps<Row>, ref: ForwardedRef<HTMLEl
     pageRows: box.page,
     onReveal: reveal,
     // Called in events alone, when the hook below has given it.
-    onEdit: (cell, firstKey) => writing.start(cell, firstKey),
+    onEdit: (cell, firstKey) => writing.type(cell, firstKey),
   });
   const { active, range } = cells;
   useIsomorphicLayoutEffect(() => store.set({ rows, columns, active, range }));

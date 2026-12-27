@@ -665,20 +665,70 @@ describe("DataGrid's rows while they change", () => {
     expect(marked()).toEqual(["1:2"]);
   });
 
-  it("goes on at the same place when the row with the focus is deleted, also in the middle of an edit", async () => {
+  it("goes on at the same place when the row with the focus is deleted", async () => {
     const user = userEvent.setup();
     render(<Sheet />);
     goTo(1, 3);
-    await user.keyboard("a");
     act(() => put((rows) => rows.filter(({ id }) => id !== "elm")));
-    expect(field()).toBeNull();
-    expect(asked).not.toHaveBeenCalled();
     expect(cell(1, 3)).toHaveFocus();
     await user.keyboard("{Delete}b{Enter}");
     expect(asked.mock.lastCall?.[0][0]).toMatchObject({ id: "ash", value: "b" });
     goTo(2, 3);
     act(() => put((rows) => rows.slice(0, 1)));
     expect(cell(0, 3)).toHaveFocus();
+  });
+});
+
+describe("DataGrid when a cell goes from under somebody who writes in it", () => {
+  it("keeps the rest of the word out of the row that moves up", async () => {
+    const now = vi.spyOn(performance, "now").mockReturnValue(0);
+    const user = userEvent.setup();
+    render(<Sheet />);
+    goTo(1, 3);
+    await user.keyboard("Thr");
+    act(() => put((rows) => rows.filter(({ id }) => id !== "elm")));
+    expect(field()).toBeNull();
+    expect(cell(1, 3)).toHaveFocus();
+    now.mockReturnValue(900);
+    await user.keyboard("ee{Backspace}{Enter}");
+    now.mockReturnValue(1800);
+    await user.keyboard("x");
+    expect(field()).toBeNull();
+    expect(asked).not.toHaveBeenCalled();
+    await waitFor(() => expect(said()).toBe("The cell you wrote in is gone"));
+    // After a rest it is a new word.
+    now.mockReturnValue(2900);
+    await user.keyboard("b{Enter}");
+    expect(asked.mock.lastCall?.[0][0]).toMatchObject({ id: "ash", value: "b" });
+    now.mockRestore();
+  });
+
+  it("writes at once where somebody goes themselves, and after a double click", async () => {
+    const user = userEvent.setup();
+    render(<Sheet />);
+    goTo(1, 3);
+    await user.keyboard("T");
+    act(() => put((rows) => rows.filter(({ id }) => id !== "elm")));
+    fireEvent.doubleClick(cell(1, 3));
+    expect(field()).toHaveFocus();
+    await user.keyboard("{Escape}{ArrowUp}n{Enter}");
+    expect(asked.mock.lastCall?.[0][0]).toMatchObject({ id: "oak", value: "n" });
+  });
+
+  it("ends the edit of a cell that is locked, and leaves the keys to the others", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<Sheet />);
+    goTo(0, 1);
+    await user.keyboard("7");
+    rerender(<Sheet editable={({ id }) => id !== "oak"} />);
+    expect(field()).toBeNull();
+    expect(cell(0, 1)).toHaveFocus();
+    await waitFor(() => expect(said()).toBe("This cell can't be changed"));
+    goTo(1, 1);
+    await user.keyboard("{Delete}");
+    expect(asked.mock.calls).toEqual([
+      [[{ id: "elm", column: "price", value: null, before: 480.5 }]],
+    ]);
   });
 });
 

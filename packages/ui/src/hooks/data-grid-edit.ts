@@ -38,10 +38,14 @@ export interface GridEditOptions<Row> {
   count: (value: number) => string;
   words: {
     fixed: string;
+    gone: string;
     overwritten: (value: string) => string;
     emptied: (count: string, skipped: string | undefined) => string;
   };
 }
+
+/** How long the hands rest before a letter is a new word, in milliseconds. */
+const REST = 1000;
 
 /** What an emptied cell holds. */
 const emptyOf = (value: unknown) =>
@@ -74,11 +78,30 @@ export function useGridEdit<Row>(options: GridEditOptions<Row>) {
     return true;
   };
 
-  // Its row or its column is gone.
+  /**
+   * The cell that got the focus when the one somebody wrote in went from under them. The rest of the word isn't meant
+   * for it.
+   */
+  const spill = useRef({ at: null as CellPosition | null, until: 0 });
+  const isSpill = ({ row, column }: CellPosition): boolean => {
+    const { at, until } = spill.current;
+    const now = performance.now();
+    if (at?.row !== row || at.column !== column || now > until) return false;
+    // Until the hands rest for a moment, or somebody goes elsewhere.
+    spill.current.until = now + REST;
+    return true;
+  };
+
+  // Its row or its column is gone, or it was locked.
   useIsomorphicLayoutEffect(() => {
-    const { edit } = store.getState();
-    if (edit && !placeOf(edit)) store.set({ edit: null });
-  }, [rows, columns]);
+    const { edit, active } = store.getState();
+    if (!edit) return;
+    const cell = placeOf(edit);
+    if (cell && canEdit(rows[cell.row] as Row, columns[cell.column] as DataColumn<Row>)) return;
+    store.set({ edit: null });
+    spill.current = { at: active, until: performance.now() + REST };
+    say(cell ? words.fixed : words.gone);
+  }, [rows, columns, canEdit]);
 
   /** The next cell in the row that can be changed, or in the rows after it. */
   const nextFree = ({ row, column }: CellPosition, by: 1 | -1): CellPosition | null => {
@@ -133,6 +156,11 @@ export function useGridEdit<Row>(options: GridEditOptions<Row>) {
 
   return {
     start,
+    /** The same for a key pressed on a cell. */
+    type(cell: CellPosition, firstKey?: string) {
+      if (!isSpill(cell)) start(cell, firstKey);
+    },
+    isSpill,
     commit,
     cancel: useStableCallback(() => {
       const { edit } = store.getState();

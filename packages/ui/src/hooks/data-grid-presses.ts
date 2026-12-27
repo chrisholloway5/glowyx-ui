@@ -42,7 +42,8 @@ export function useGridPresses<Row>({
       ) {
         event.preventDefault();
         const { active, range } = grid.getState();
-        if (active) writing.empty(range ?? { start: active, end: active });
+        if (active && !writing.isSpill(active))
+          writing.empty(range ?? { start: active, end: active });
       }
       for (const feature of features) {
         if (!event.defaultPrevented) feature.onKeyDown?.(event, grid);

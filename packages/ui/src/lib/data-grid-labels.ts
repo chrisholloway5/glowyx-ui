@@ -9,6 +9,8 @@ export interface DataGridLabels
   marked: (rows: string, columns: string) => string;
   /** Said aloud when somebody wants to write in a fixed cell. Default "This cell can't be changed". */
   fixed: string;
+  /** Said aloud when a row goes while somebody writes in it. Default "The cell you wrote in is gone". */
+  gone: string;
   /** Said aloud after Delete: "12 cells emptied, 2 can't be changed". `skipped` is missing when there are none. */
   emptied: (count: string, skipped: string | undefined) => string;
   /**
@@ -35,6 +37,7 @@ export const dataGridLabels: DataGridLabels = {
   marked: (rows, columns) =>
     `${some(rows, "row", "rows")} by ${some(columns, "column", "columns")} marked`,
   fixed: "This cell can't be changed",
+  gone: "The cell you wrote in is gone",
   emptied: (count, skipped) =>
     `${some(count, "cell", "cells")} emptied${skipped ? `, ${skipped} can't be changed` : ""}`,
   misread: (kind) =>
