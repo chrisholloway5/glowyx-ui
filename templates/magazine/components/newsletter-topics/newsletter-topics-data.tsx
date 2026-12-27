@@ -1,6 +1,7 @@
+import { Link } from "glowyx-ui";
 import type { ReactNode } from "react";
 import { paper } from "@/content/paper";
-import { isPretend } from "@/lib/server";
+import { isPretend, sampleMail } from "@/lib/server";
 
 /** What people read. */
 export const text = {
@@ -35,7 +36,15 @@ export const labels = {
   failed: "That didn’t work, and your address is still here. Try once more.",
   /** When a link in a mail has to be pressed first. */
   confirm: (email: ReactNode): ReactNode => (
-    <>Now press the link that we have just sent to {email}.</>
+    <>
+      Now press the link that we have just sent to {email}.
+      {isPretend && (
+        <>
+          {" "}
+          <Link href={sampleMail}>Here is the mail</Link> that would come.
+        </>
+      )}
+    </>
   ),
   /** When nothing more has to be done, or the address was on the list already. */
   done: (email: ReactNode): ReactNode => <>From now on they go to {email}.</>,

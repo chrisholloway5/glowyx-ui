@@ -38,7 +38,7 @@ export const pages = {
   letters: page(
     "/letters",
     "Letters by mail",
-    "Five letters, one address. See what your month would be like, choose, and end each of them with one press.",
+    "Several letters, one address. See what your month would be like, choose, and end each of them with one press.",
   ),
   confirm: page(
     "/letters/confirm",

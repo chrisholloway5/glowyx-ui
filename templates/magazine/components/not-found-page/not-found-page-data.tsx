@@ -41,7 +41,7 @@ export const popular: readonly PageLink[] = [
   {
     title: "Letters by mail",
     href: addressOf("/letters"),
-    description: "Five letters, one address",
+    description: "Several letters, one address",
   },
   { title: "Who makes it", href: addressOf("/about"), description: "And how to tell us something" },
 ];
