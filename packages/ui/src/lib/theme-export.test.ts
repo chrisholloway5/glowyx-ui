@@ -467,6 +467,8 @@ describe("parseTheme", () => {
         ":root{--a:1;".repeat(long),
         `:root{${Array.from({ length: long }, (_, at) => `--a${at}:var(--a${at + 1});`).join("")}}`,
         `:root{--a:${"var(--a)".repeat(60)};--ring:var(--a)}`,
+        // Each name takes a long value along, and many times.
+        `:root{--a:${"1".repeat(5 * long)};${tokenNames.map((name) => `${name}:${"var(--a)".repeat(55)};`).join("")}}`,
         `${'{"a":'.repeat(5000)}1${"}".repeat(5000)}`,
         `{"a":${"[".repeat(long)}`,
       ];

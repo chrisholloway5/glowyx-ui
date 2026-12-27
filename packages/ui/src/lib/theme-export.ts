@@ -490,7 +490,9 @@ function resolved(value: string, raw: Raw, mode: Mode): string {
       // What a theme's own source goes before, in the stylesheet of this library.
       .replace(/^var\(--glowyx-(?:light|dark)-[\w-]+,\s?([\s\S]*)\)$/, "$1")
       .replace(/var\( ?--([\w-]+) ?\)/g, (whole, name: string) => {
-        return (mode === "dark" ? raw.dark.get(name) : undefined) ?? raw.light.get(name) ?? whole;
+        const found = (mode === "dark" ? raw.dark.get(name) : undefined) ?? raw.light.get(name);
+        // What is too long for a value isn't made longer still.
+        return found !== undefined && found.length <= LONGEST ? found : whole;
       });
   return now;
 }

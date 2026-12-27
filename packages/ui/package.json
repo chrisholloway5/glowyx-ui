@@ -1340,6 +1340,10 @@
       "types": "./dist/components/charts/funnel-chart.d.ts",
       "default": "./dist/components/charts/funnel-chart.js"
     },
+    "./gantt-scale": {
+      "types": "./dist/lib/gantt-scale.d.ts",
+      "default": "./dist/lib/gantt-scale.js"
+    },
     "./generated-image": {
       "types": "./dist/components/ui/generated-image.d.ts",
       "default": "./dist/components/ui/generated-image.js"
@@ -2031,6 +2035,10 @@
     "./pareto-chart": {
       "types": "./dist/components/charts/pareto-chart.d.ts",
       "default": "./dist/components/charts/pareto-chart.js"
+    },
+    "./parse-ansi": {
+      "types": "./dist/lib/parse-ansi.d.ts",
+      "default": "./dist/lib/parse-ansi.js"
     },
     "./part-context": {
       "types": "./dist/hooks/part-context.d.ts",
@@ -3047,6 +3055,14 @@
     "./texture": {
       "types": "./dist/components/effects/texture.d.ts",
       "default": "./dist/components/effects/texture.js"
+    },
+    "./theme-derive": {
+      "types": "./dist/lib/theme-derive.d.ts",
+      "default": "./dist/lib/theme-derive.js"
+    },
+    "./theme-export": {
+      "types": "./dist/lib/theme-export.d.ts",
+      "default": "./dist/lib/theme-export.js"
     },
     "./theme-icon": {
       "types": "./dist/components/icons/theme-icon.d.ts",

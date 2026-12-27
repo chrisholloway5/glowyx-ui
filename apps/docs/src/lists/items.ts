@@ -1097,6 +1097,7 @@ import formatUsageItem from "../content/items/format-usage.ts";
 import freeShippingMeterItem from "../content/items/free-shipping-meter.ts";
 import funnelChartItem from "../content/items/funnel-chart.ts";
 import funnelChartStepsItem from "../content/items/funnel-chart-steps.ts";
+import ganttScaleItem from "../content/items/gantt-scale.ts";
 import generatedImageItem from "../content/items/generated-image.ts";
 import generatedLabelItem from "../content/items/generated-label.ts";
 import geoProjectionItem from "../content/items/geo-projection.ts";
@@ -1359,6 +1360,7 @@ import panelTrendItem from "../content/items/panel-trend.ts";
 import parameterListItem from "../content/items/parameter-list.ts";
 import parcelStateIconItem from "../content/items/parcel-state-icon.ts";
 import paretoChartItem from "../content/items/pareto-chart.ts";
+import parseAnsiItem from "../content/items/parse-ansi.ts";
 import partContextItem from "../content/items/part-context.ts";
 import partialJsonItem from "../content/items/partial-json.ts";
 import particleFieldItem from "../content/items/particle-field.ts";
@@ -1756,6 +1758,8 @@ import textareaItem from "../content/items/textarea.ts";
 import textureItem from "../content/items/texture.ts";
 import textureTilesItem from "../content/items/texture-tiles.ts";
 import themeItem from "../content/items/theme.ts";
+import themeDeriveItem from "../content/items/theme-derive.ts";
+import themeExportItem from "../content/items/theme-export.ts";
 import themeIconItem from "../content/items/theme-icon.ts";
 import themeProviderItem from "../content/items/theme-provider.ts";
 import themeScopeItem from "../content/items/theme-scope.ts";
@@ -3749,6 +3753,7 @@ export const items = listOf(
   formValueItem,
   formatUsageItem,
   funnelChartStepsItem,
+  ganttScaleItem,
   geoProjectionItem,
   globeLandItem,
   glowItem,
@@ -3843,6 +3848,7 @@ export const items = listOf(
   pageLookItem,
   paginationRangeItem,
   panelSizesItem,
+  parseAnsiItem,
   partialJsonItem,
   particleFieldItem,
   partitionLayoutItem,
@@ -3974,6 +3980,8 @@ export const items = listOf(
   textPiecesItem,
   textRectsItem,
   textureTilesItem,
+  themeDeriveItem,
+  themeExportItem,
   themeScopeContextItem,
   themeScriptItem,
   themeSettingsItem,
