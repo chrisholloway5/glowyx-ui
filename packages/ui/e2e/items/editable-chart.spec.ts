@@ -29,7 +29,8 @@ test("a drag that strays sideways moves one handle, on an axis that stands still
   const { x, y } = await spot(page, "Line", "Apr");
   await page.mouse.move(x, y);
   await page.mouse.down();
-  await page.mouse.move(x - 200, y - 400, { steps: 6 });
+  // Up to the edge of the window. Playwright's Firefox ends a drag that leaves it.
+  await page.mouse.move(x - 200, 1, { steps: 6 });
   await expect(slider(page, "Line", "Apr")).toHaveAttribute(
     "aria-valuetext",
     before.at(-1) as string,

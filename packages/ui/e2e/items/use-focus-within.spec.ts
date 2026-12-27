@@ -47,8 +47,11 @@ test("tells the keyboard's focus from a press", async ({ page }) => {
   await open(page, "Page");
   const visible = expect(page.getByTestId("visible"));
   await page.getByRole("button", { name: "Save" }).click();
+  await visible.toHaveText("false");
+  // Not past the frame before it: Playwright's WebKit doesn't go back into one after a press.
+  await page.getByRole("button", { name: "Remove" }).focus();
   await page.keyboard.press("Shift+Tab");
-  await page.keyboard.press("Shift+Tab");
+  await expect(page.getByRole("combobox")).toBeFocused();
   await visible.toHaveText("true");
   await page.getByTestId("text").click();
   await visible.toHaveText("false");

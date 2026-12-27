@@ -78,6 +78,11 @@ test.describe("on a phone", () => {
     await open(page, "Pile");
     await page.getByRole("button", { name: "Show three" }).tap();
     await expect.poll(() => peeks(page, true)).toEqual([8, 16]);
+    // Playwright's Firefox sends what a mouse would say in the same breath as the finger. A phone waits, and the page is
+    // laid out by then.
+    await page.evaluate(() => {
+      addEventListener("touchend", () => document.body.getBoundingClientRect());
+    });
     await toasts(page).first().locator("[data-slot=toast-title]").tap();
     await expect.poll(async () => (await peeks(page, true))[0]).toBeGreaterThan(40);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
