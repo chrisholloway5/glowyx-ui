@@ -1,9 +1,16 @@
 // The browser's own pictures of the page, which jsdom has none of.
-import { StrictMode, useRef, useState } from "react";
+import { StrictMode, startTransition, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { useViewTransition } from "../../src/hooks/use-view-transition.js";
 
 const later = () => new Promise((resolve) => setTimeout(resolve, 60));
+
+/** A page of many parts, which React draws a few at a time when nothing presses. */
+function Slow() {
+  const until = performance.now() + 4;
+  while (performance.now() < until);
+  return null;
+}
 
 function Page() {
   const { transition, running } = useViewTransition();
@@ -44,6 +51,13 @@ function Page() {
       >
         Break
       </button>
+      {/* As a router does: with low priority, and without a promise. */}
+      <button type="button" onClick={() => go(() => startTransition(() => setIsLarge(true)))}>
+        Route
+      </button>
+      <button type="button" onClick={() => go(() => go(() => setIsLarge(true)))}>
+        Nest
+      </button>
       <button type="button" onClick={() => setPresses(presses + 1)}>
         Count
       </button>
@@ -54,6 +68,7 @@ function Page() {
         data-testid="picture"
         style={{ width: size, height: size, background: "teal" }}
       />
+      {isLarge && Array.from({ length: 15 }, (_, part) => <Slow key={part} />)}
       <output>{`${ends.join(" ")} ${running} ${presses}`.trim()}</output>
     </div>
   );

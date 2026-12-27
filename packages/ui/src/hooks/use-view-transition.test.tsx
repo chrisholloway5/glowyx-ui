@@ -1,5 +1,5 @@
 import { act, render, screen } from "@testing-library/react";
-import { StrictMode, useState } from "react";
+import { StrictMode, startTransition, useEffect, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setReducedMotion } from "../../test/observers.js";
@@ -235,8 +235,8 @@ describe("useViewTransition", () => {
     const first = start(() => steps.push("first"), { names });
     // The first change is still to come, and has to be there before the second begins.
     const second = start(() => steps.push("second"), { names });
-    expect(steps).toEqual(["first"]);
     await act(async () => {});
+    expect(steps).toEqual(["first"]);
     expect(first).toHaveBeenCalledWith("skipped");
     expect(view.running).toBe(true);
     expect(nameOf(box)).toBe("photo");
@@ -322,6 +322,86 @@ describe("useViewTransition", () => {
     const late = start(async () => show("list"));
     await end(1);
     expect(late).toHaveBeenCalledWith("finished");
+  });
+
+  it("takes a change that itself asks for a run, as two parts of an app that each move their own", async () => {
+    render(<Page />);
+    const inner = vi.fn(() => show("detail"));
+    let second: Promise<ViewTransitionResult> | undefined;
+    const change = vi.fn(() => {
+      second = view.transition(inner);
+    });
+    const first = start(change);
+    await frame();
+    await end(1);
+    expect(change).toHaveBeenCalledTimes(1);
+    expect(inner).toHaveBeenCalledTimes(1);
+    expect(runs).toHaveLength(2);
+    expect(first).toHaveBeenCalledWith("skipped");
+    await expect(second).resolves.toBe("finished");
+    expect(screen.getByText("detail rests")).toBeInTheDocument();
+  });
+
+  it("takes two calls out of effects, where React can't draw at once", async () => {
+    const said = vi.spyOn(console, "error").mockImplementation(() => {});
+    const steps: string[] = [];
+    function Follower({ at }: { at: string }) {
+      const { transition } = useViewTransition();
+      useEffect(() => {
+        transition(() => {
+          show(at);
+          steps.push(at);
+        });
+      }, [at, transition]);
+      return null;
+    }
+    const { rerender } = render(<Page />);
+    const both = (at: string) => (
+      <>
+        <Page />
+        <Follower at={at} />
+      </>
+    );
+    rerender(both("one"));
+    rerender(both("two"));
+    await act(async () => {});
+    await end(0);
+    await end(1);
+    expect(steps).toEqual(["one", "two"]);
+    expect(screen.getByText("two rests")).toBeInTheDocument();
+    expect(said).not.toHaveBeenCalled();
+  });
+
+  it("takes any text as a name, such as an id that begins with a digit", async () => {
+    render(<Page />);
+    const box = document.createElement("div");
+    start(() => {}, { names: { "7/b": box } });
+    expect(nameOf(box)).toBe(CSS.escape("7/b"));
+    await end();
+    expect(nameOf(box)).toBe("");
+  });
+
+  it("leaves nothing on an element that got two names", async () => {
+    render(<Page />);
+    const box = document.createElement("div");
+    start(() => {}, { names: { cover: box, title: box } });
+    await end();
+    expect(nameOf(box)).toBe("");
+  });
+
+  it("waits for what is set with low priority, as routers do", async () => {
+    render(<Page />);
+    start(async () => {
+      await Promise.resolve();
+      startTransition(() => show("detail"));
+    });
+    let shown = "";
+    await act(async () => {
+      runs[0]?.frame().then(() => {
+        shown = document.body.textContent ?? "";
+      });
+    });
+    expect(shown).toContain("detail");
   });
 
   it("rests on a server", () => {

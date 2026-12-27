@@ -6,7 +6,7 @@ const options: PropDocs<ViewTransitionOptions> = {
   names: {
     type: "Record<string, Element | null | (() => Element | null)>",
     description:
-      "Gives elements a `view-transition-name` for this one run, so that the browser moves them by themselves. A function is asked twice: before the change for the old element, and after it for the new one.",
+      "Gives elements a `view-transition-name` for this one run, so that the browser moves them by themselves. A function is asked twice: before the change for the old element, and after it for the new one. Any text will do, such as an id; in your CSS it stands as `CSS.escape` writes it.",
   },
   types: {
     type: "readonly string[]",
@@ -92,9 +92,16 @@ export default {
     {
       id: "async",
       title: "A change that has to load something",
-      text: "The page stands still, as a picture, from the call until `update` is through, and a browser gives up after some seconds. So load first and call `transition` with what came. For a router, return the promise that ends when the new page is there. What is set inside `startTransition` may be drawn later than the picture is taken.",
+      text: "The page stands still, as a picture, from the call until `update` is through, and a browser gives up after some seconds. So load first and call `transition` with what came.",
       code: `const album = await fetchAlbum(id);
 await transition(() => setAlbum(album));`,
+    },
+    {
+      id: "router",
+      title: "With a router",
+      text: "Call its navigation inside, and return its promise if it gives one. Routers let React draw the new page with low priority, and the picture waits for that: up to half a second with a promise, a tenth without. A page that is still loading by then comes in without moving. When your router has view transitions of its own, take only one of the two.",
+      code: `const navigate = useNavigate();
+<Button onClick={() => transition(() => navigate("/albums/7"))}>Open</Button>`,
     },
     {
       id: "without",

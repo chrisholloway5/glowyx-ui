@@ -78,6 +78,28 @@ test("waits for a change that takes its time", { tag: "@engines" }, async ({ pag
   await expect(page.getByTestId("picture")).toHaveCSS("width", "200px");
 });
 
+test("waits for what a router draws in its own time", { tag: "@engines" }, async ({ page }) => {
+  await still(page);
+  await press(page, "Route");
+  await expect.poll(() => parts(page)).toContain("::view-transition-new(photo)");
+  // It grows to the size that the picture has on the new page.
+  const width = await page.evaluate(() => {
+    for (const one of document.getAnimations()) one.currentTime = 59_990;
+    return Number.parseFloat(
+      getComputedStyle(document.documentElement, "::view-transition-group(photo)").width,
+    );
+  });
+  expect(width).toBeGreaterThan(190);
+});
+
+test("takes a run that another one asks for", { tag: "@engines" }, async ({ page }) => {
+  await quick(page);
+  await press(page, "Nest");
+  await expect(page.locator("output")).toHaveText("finished skipped false 0");
+  await expect(page.getByTestId("picture")).toHaveCSS("width", "200px");
+  expect(await nameOf(page)).toBe("");
+});
+
 test("takes two in one go, and an error", { tag: "@engines" }, async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));

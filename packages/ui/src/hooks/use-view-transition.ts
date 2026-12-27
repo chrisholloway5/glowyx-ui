@@ -1,6 +1,6 @@
 "use client";
 
-import { useReducer, useRef } from "react";
+import { startTransition, useReducer, useRef } from "react";
 import { flushSync } from "react-dom";
 import { useIsomorphicLayoutEffect } from "./use-isomorphic-layout-effect.js";
 import { useMotionScope } from "./use-motion-scope.js";
@@ -51,14 +51,17 @@ function giveNames(names: ViewTransitionOptions["names"] = {}): () => void {
     if (!element) return undefined;
     const { style } = element;
     const before = style.viewTransitionName;
-    style.viewTransitionName = name;
+    // An id that begins with a digit or has a colon is no name in CSS as it stands.
+    style.viewTransitionName = CSS.escape(name);
+    const given = style.viewTransitionName;
     return () => {
-      if (style.viewTransitionName === name) style.viewTransitionName = before;
+      if (style.viewTransitionName === given) style.viewTransitionName = before;
     };
   });
   return () => {
-    // Once: a newer run may have given the same name to the same element.
-    for (const one of undo.splice(0)) one?.();
+    // Once: a newer run may have given the same name to the same element. And the last one first, as an
+    // element may have got two.
+    for (const one of undo.splice(0).reverse()) one?.();
   };
 }
 
@@ -100,13 +103,16 @@ export function useViewTransition(): UseViewTransitionReturn {
     };
   }, [drawing]);
 
-  /** Waits until React has drawn all that was set before. Not for ever: a test may hold React back. */
-  const drawn = () =>
+  /**
+   * Waits until React has drawn all that was set before, also what a router sets with low priority: that is
+   * drawn together. Not for ever, as something in it may still be loading.
+   */
+  const drawn = (longest: number) =>
     new Promise<void>((resolve) => {
       const { here, tell } = waiting.current;
-      setTimeout(resolve, here ? 100 : 0);
+      setTimeout(resolve, here ? longest : 100);
       tell.push(resolve);
-      draw();
+      startTransition(() => draw());
     });
 
   const transition = useStableCallback(
@@ -114,25 +120,28 @@ export function useViewTransition(): UseViewTransitionReturn {
       update: () => unknown,
       { names, types }: ViewTransitionOptions = {},
     ): Promise<ViewTransitionResult> => {
-      let made: Promise<void> | undefined;
-      const make = async () => {
-        const answer = flushSync(update);
-        if (typeof (answer as PromiseLike<unknown> | undefined)?.then !== "function") return;
-        await answer;
-        await drawn();
-      };
-      if (
+      const isStill =
         reduced ||
         paused ||
         typeof document.startViewTransition !== "function" ||
-        document.visibilityState === "hidden"
-      ) {
+        document.visibilityState === "hidden";
+      let made: Promise<void> | undefined;
+      const make = async () => {
+        const answer = flushSync(update);
+        const takesTime = typeof (answer as PromiseLike<unknown> | undefined)?.then === "function";
+        if (takesTime) await answer;
+        if (takesTime || !isStill) await drawn(takesTime ? 500 : 100);
+      };
+      if (isStill) {
         // As late as with a browser that moves it, which also lets an effect ask for it.
         await null;
         await make();
         return "skipped";
       }
 
+      // React can't draw at once in an effect, nor in the change of the run before, which may have asked for
+      // this one.
+      if (latest) await null;
       // The run before ends here. If its change is still to come, it is made now, so that this one
       // begins with the page as it should be.
       latest?.make().catch(() => {});
