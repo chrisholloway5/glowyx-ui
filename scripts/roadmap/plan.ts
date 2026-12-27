@@ -252,7 +252,7 @@ const minorAfter = (version: string) => {
 
 /**
  * The version that comes after this one: the first later one that the plan has something for, such as
- * 0.3.1 after 0.3.0, and the next minor one where it has nothing.
+ * 1.0.1 after 0.3.0, and the next minor one where it has nothing.
  */
 export function versionAfter(library: Files, version: string): string {
   const { pieces, templates, variables } = readPlan(library);
@@ -263,7 +263,7 @@ export function versionAfter(library: Files, version: string): string {
   return planned ?? minorAfter(version);
 }
 
-/** A version between two minor ones, such as 0.3.1. */
+/** A version between two minor ones, such as 1.0.1. */
 export const isSmall = (version: string) => !version.endsWith(".0");
 
 /** What there is of a list, with its place in it. */
@@ -281,7 +281,7 @@ const templateWords = (own: Readonly<Record<string, Template>>) =>
 /**
  * Every piece that isn't out, with where it stands. What waits for the next version comes in that one,
  * whatever the plan says: made early, it comes early. So does what is built and waits for a look. What a
- * version that is out didn't get goes on to the next. A small version, such as 0.3.1, takes what is ready
+ * version that is out didn't get goes on to the next. A small version, such as 1.0.1, takes what is ready
  * too, but what is only being made stays with the version that it is planned for.
  */
 export function piecesOf(

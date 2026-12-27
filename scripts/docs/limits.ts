@@ -461,8 +461,8 @@ const later: readonly { title: string; files: RegExp; most: number; together?: t
 
 /**
  * For one address: GitHub Pages takes 1 GB, and its deploy gives up after ten minutes. With 834 MB that took
- * 5 to 27 seconds. With the data grid it has 885, and 940 leave room for the last pieces of 0.3.1. That isn't
- * for good: before 0.4.0 the site gets a second address (docs/addresses.md) or fewer files for each piece.
+ * 5 to 27 seconds. With the data grid it has 885, and 940 leave room for the last pieces of 1.0.1. That isn't
+ * for good: before 1.1.0 the site gets a second address (docs/addresses.md) or fewer files for each piece.
  *
  * The fonts are more than 500 typefaces, each in all its scripts. What a page of a live template may weigh on
  * its way to a reader is held in the tests of all templates (packages/ui/e2e/templates).

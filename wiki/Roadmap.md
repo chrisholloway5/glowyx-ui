@@ -20,10 +20,10 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.3.1: apps for companies, with rights, approvals, logs and a data grid](#031-apps-for-companies-with-rights-approvals-logs-and-a-data-grid) | finished, not released yet | 149 finished |
-| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 976 to come |
-| [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 768 to come |
-| [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 641 to come |
+| [1.0.1: apps for companies, with rights, approvals, logs and a data grid](#101-apps-for-companies-with-rights-approvals-logs-and-a-data-grid) | finished, not released yet | 149 finished |
+| [1.1.0: boards, data grids, effects and colour themes](#110-boards-data-grids-effects-and-colour-themes) | planned | 976 to come |
+| [1.2.0: maps, networks and 4,000 React components](#120-maps-networks-and-4000-react-components) | planned | 768 to come |
+| [1.3.0: 6,000 React components](#130-6000-react-components) | planned | 641 to come |
 | [0.3.0: from 416 components to 669](#030-from-416-components-to-669) | **out, the newest** |  |
 | [0.2.2: fixes](#022-fixes) | out |  |
 | [0.2.1: fixes](#021-fixes) | out |  |
@@ -32,20 +32,20 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 ## The goals
 
-| | Released | Finished for 0.3.1 | Being made | Together | Goal | Version | Finished in all |
+| | Released | Finished for 1.0.1 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
-| **React components**, with sections and pages to copy | 817 | +76 | 0 | **893** | 6,000 or more | 0.6.0 | 14 % `■□□□□□□□□□` |
-| **Whole templates**: a finished website or app to start from | 8 | +2 | 0 | **10** | 30 or more | 0.6.0 | 33 % `■■■□□□□□□□` |
-| **Icons**, each counted once, though every one comes in five styles | 7,085 | 0 | 0 | **7,085** | 30,000 or more | 0.6.0 | 23 % `■■□□□□□□□□` |
-| **Fonts**, without the pairings | 532 | 0 | 0 | **532** | 1,500 or more | 0.6.0 | 35 % `■■■□□□□□□□` |
-| **CSS variables**: settings for colours, sizes and corners | 1,269 | 0 | 0 | **1,269** | 6,000 or more | 0.6.0 | 21 % `■■□□□□□□□□` |
-| **A Figma kit** for designers | 0 | 0 | +1 | **1** | 1 | 0.4.0 | 0 % `▨▨▨▨▨▨▨▨▨▨` |
-| **Themes**: ready-made looks | 1 | +3 | 0 | **4** | 180 or more | 0.6.0 | 2 % `□□□□□□□□□□` |
-| **Hooks**: small helpers for developers | 105 | +68 | 0 | **173** | 600 or more | 0.6.0 | 28 % `■■□□□□□□□□` |
+| **React components**, with sections and pages to copy | 817 | +76 | 0 | **893** | 6,000 or more | 1.3.0 | 14 % `■□□□□□□□□□` |
+| **Whole templates**: a finished website or app to start from | 8 | +2 | 0 | **10** | 30 or more | 1.3.0 | 33 % `■■■□□□□□□□` |
+| **Icons**, each counted once, though every one comes in five styles | 7,085 | 0 | 0 | **7,085** | 30,000 or more | 1.3.0 | 23 % `■■□□□□□□□□` |
+| **Fonts**, without the pairings | 532 | 0 | 0 | **532** | 1,500 or more | 1.3.0 | 35 % `■■■□□□□□□□` |
+| **CSS variables**: settings for colours, sizes and corners | 1,269 | 0 | 0 | **1,269** | 6,000 or more | 1.3.0 | 21 % `■■□□□□□□□□` |
+| **A Figma kit** for designers | 0 | 0 | +1 | **1** | 1 | 1.1.0 | 0 % `▨▨▨▨▨▨▨▨▨▨` |
+| **Themes**: ready-made looks | 1 | +3 | 0 | **4** | 180 or more | 1.3.0 | 2 % `□□□□□□□□□□` |
+| **Hooks**: small helpers for developers | 105 | +68 | 0 | **173** | 600 or more | 1.3.0 | 28 % `■■□□□□□□□□` |
 
 On 26 December 2026 every goal was made three times as high as before. The earlier ones, such as 2,000 React components, are now steps on the way:
 
-| | 0.3.0, out | 0.4.0 | 0.5.0 | 0.6.0 |
+| | 0.3.0, out | 1.1.0 | 1.2.0 | 1.3.0 |
 |:---|---:|---:|---:|---:|
 | React components | 817 | 2,000 | 4,000 | 6,000 |
 | Whole templates | 8 | 18 | 24 | 30 |
@@ -55,9 +55,9 @@ On 26 December 2026 every goal was made three times as high as before. The earli
 | Themes | 1 | 40 | 110 | 180 |
 | Hooks | 105 | 250 | 430 | 600 |
 
-The React components by group, each with a goal of its own for 0.6.0:
+The React components by group, each with a goal of its own for 1.3.0:
 
-| Group | Released | Finished for 0.3.1 | Planned by name | Still without a name | Goal | Finished in all |
+| Group | Released | Finished for 1.0.1 | Planned by name | Still without a name | Goal | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|
 | Forms and inputs | 87 | +14 | 183 | 276 | 560 | 18 % `■□□□□□□□□□` |
 | Dates and times | 45 | +1 | 43 | 101 | 190 | 24 % `■■□□□□□□□□` |
@@ -82,7 +82,7 @@ The React components by group, each with a goal of its own for 0.6.0:
 | **Together** | 817 | +76 | 2,271 | 3,196 | 6,360 | 14 % `■□□□□□□□□□` |
 
 - **Released** is what the newest version has.
-- **Finished for 0.3.1** is new and checked, and waits for that version. You can't install it yet.
+- **Finished for 1.0.1** is new and checked, and waits for that version. You can't install it yet.
 - **Being made** is begun, built or drawn, and not checked. Some of it won't pass, or will be made anew. [Which steps it lacks](#started-not-finished) stands below.
 - **Together** is all three.
 - **Finished in all** holds what is released or finished against the goal. Each full square is a tenth of it, and each striped one a tenth that is being made.
@@ -95,7 +95,7 @@ The React components by group, each with a goal of its own for 0.6.0:
 
 A library gets better by other things too. If a group above runs out of good ideas, its goal gets smaller, and the time goes into this list. We never fill a number with near copies.
 
-| | Out now | 0.4.0 | 0.5.0 | 0.6.0 |
+| | Out now | 1.1.0 | 1.2.0 | 1.3.0 |
 |:---|---:|---:|---:|---:|
 | **Which one do I take?** A page for each job, such as "choose one of many", with the components for it side by side | 0 | 40 | 80 | 120 |
 | **Recipes** that join several components to something real, such as an upload that can pause | 0 | 30 | 75 | 150 |
@@ -109,12 +109,12 @@ A library gets better by other things too. If a group above runs out of good ide
 
 And these, which are there once:
 
-- [ ] For 0.4.0: a command that says whether a component you copied has been mended since, and shows what changed.
-- [ ] For 0.4.0: the whole catalogue as data, with the props, variables and examples of every component in one file, for editors and other tools.
-- [ ] For 0.4.0: one provider that gives all components their words, so that a language is set in a single place.
-- [ ] For 0.5.0: themes from and into the common file format for design tokens.
-- [ ] For 0.5.0: the docs of a version as one file to take along.
-- [ ] For 0.6.0: pictures of every component before and after a change, so that we see when a look moves by mistake.
+- [ ] For 1.1.0: a command that says whether a component you copied has been mended since, and shows what changed.
+- [ ] For 1.1.0: the whole catalogue as data, with the props, variables and examples of every component in one file, for editors and other tools.
+- [ ] For 1.1.0: one provider that gives all components their words, so that a language is set in a single place.
+- [ ] For 1.2.0: themes from and into the common file format for design tokens.
+- [ ] For 1.2.0: the docs of a version as one file to take along.
+- [ ] For 1.3.0: pictures of every component before and after a change, so that we see when a look moves by mistake.
 
 ### What large companies need
 
@@ -122,53 +122,53 @@ Glowyx UI should be good enough for the most demanding teams: a bank, a hospital
 
 **Heavy work with a lot of data:**
 
-- [x] A data grid for 100,000 rows and more, with fixed columns, ranges of cells, editing, and copying to and from a spreadsheet: Data Grid, in 0.3.1.
-- [ ] For 0.4.0: rows in it that the server sends part by part, groups of rows, and undo for rows that were added or deleted.
-- [ ] For 0.4.0: plans over time, with Gantt, Resource Scheduler and boards, by mouse, touch and keyboard.
-- [x] A trial run before a change to many records, and afterwards a list of what went through and what didn't: Dry Run and Bulk Result, in 0.3.1.
-- [ ] For 0.5.0: a sheet with formulas, a pivot table, a form builder, a viewer for documents, and an import that finds the mistakes in ten thousand rows before anything is saved.
-- [ ] For 0.6.0: a canvas for workflows, and dashboards that people arrange themselves.
-- [ ] With each version from 0.4.0 on: how fast it is, measured the same way every time and written down in the docs. What got slower is mended before the version goes out.
+- [x] A data grid for 100,000 rows and more, with fixed columns, ranges of cells, editing, and copying to and from a spreadsheet: Data Grid, in 1.0.1.
+- [ ] For 1.1.0: rows in it that the server sends part by part, groups of rows, and undo for rows that were added or deleted.
+- [ ] For 1.1.0: plans over time, with Gantt, Resource Scheduler and boards, by mouse, touch and keyboard.
+- [x] A trial run before a change to many records, and afterwards a list of what went through and what didn't: Dry Run and Bulk Result, in 1.0.1.
+- [ ] For 1.2.0: a sheet with formulas, a pivot table, a form builder, a viewer for documents, and an import that finds the mistakes in ten thousand rows before anything is saved.
+- [ ] For 1.3.0: a canvas for workflows, and dashboards that people arrange themselves.
+- [ ] With each version from 1.1.0 on: how fast it is, measured the same way every time and written down in the docs. What got slower is mended before the version goes out.
 
 **Many companies, roles and rules in one app:**
 
-- [ ] For 0.4.0: screens for sign-in through the company, people and groups from its directory, roles with a table of rights, and somebody who acts for somebody else, with a clear sign of it.
-- [x] A log of who did what, and approvals by two people: Log Viewer, Audit Entry, Approval Chain and Two Person Release, in 0.3.1.
-- [ ] For 0.4.0: reviews of who still needs access, and how long data is kept.
-- [x] What happens when two people change the same thing: who is on this record, what the other one changed, and which of the two stays. Record Viewers, Field in Use, Changed Since Last Visit and Save Clash, in 0.3.1.
+- [ ] For 1.1.0: screens for sign-in through the company, people and groups from its directory, roles with a table of rights, and somebody who acts for somebody else, with a clear sign of it.
+- [x] A log of who did what, and approvals by two people: Log Viewer, Audit Entry, Approval Chain and Two Person Release, in 1.0.1.
+- [ ] For 1.1.0: reviews of who still needs access, and how long data is kept.
+- [x] What happens when two people change the same thing: who is on this record, what the other one changed, and which of the two stays. Record Viewers, Field in Use, Changed Since Last Visit and Save Clash, in 1.0.1.
 - [x] Names for all of these pieces, and for what else such apps need: 210 pieces, found by going through twenty kinds of them screen by screen.
 
-**Whole templates for companies:** Customer Management, Identity and Access, Staff Portal and System Monitoring [for 0.4.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.4.0.md#whole-templates). Purchasing, Warehouse, Insurance Claims and Public Services [for 0.5.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.5.0.md#whole-templates). Health Care and Banking [for 0.6.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.6.0.md#whole-templates). Each has sample data and shows where your server comes in.
+**Whole templates for companies:** Customer Management, Identity and Access, Staff Portal and System Monitoring [for 1.1.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/1.1.0.md#whole-templates). Purchasing, Warehouse, Insurance Claims and Public Services [for 1.2.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/1.2.0.md#whole-templates). Health Care and Banking [for 1.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/1.3.0.md#whole-templates). Each has sample data and shows where your server comes in.
 
 **Proof that a buyer can check:**
 
 - [x] Signed packages that show from which commit they were built.
 - [x] No tracking, and nothing is sent by itself.
 - [x] A guide to a Content Security Policy.
-- [ ] For 0.4.0: every component tried in a browser under a strict policy, and a list of those that need an exception.
-- [ ] For 0.4.0: a list of everything that is in the package, with its licences, in a common format (an SBOM), beside each release.
-- [ ] For 0.4.0: the licences of all icons and fonts in the same list, not only those of code.
-- [ ] For 0.4.0: a page with ready answers to the usual questions about security, so that a buyer needn't write to us for them.
-- [ ] For 0.4.0: a table of the versions of React, Next.js, TypeScript and the browsers that each release was tried with, and how much of the code the tests reach.
-- [ ] For 0.4.0: a plan for the next twelve months that also says what we won't do.
-- [ ] Before 0.5.0: [trials with real screen readers and phones](#without-a-version-yet). Without them, the next step is worth little.
-- [ ] For 0.5.0: a report on accessibility for each criterion of WCAG 2.2, in the form that public bodies ask for: EN 301 549 in Europe, Section 508 in the United States. It says what we tested and how, what we didn't, and what is left to your app.
-- [ ] For 0.5.0: warnings about weaknesses in a form that a machine can read.
+- [ ] For 1.1.0: every component tried in a browser under a strict policy, and a list of those that need an exception.
+- [ ] For 1.1.0: a list of everything that is in the package, with its licences, in a common format (an SBOM), beside each release.
+- [ ] For 1.1.0: the licences of all icons and fonts in the same list, not only those of code.
+- [ ] For 1.1.0: a page with ready answers to the usual questions about security, so that a buyer needn't write to us for them.
+- [ ] For 1.1.0: a table of the versions of React, Next.js, TypeScript and the browsers that each release was tried with, and how much of the code the tests reach.
+- [ ] For 1.1.0: a plan for the next twelve months that also says what we won't do.
+- [ ] Before 1.2.0: [trials with real screen readers and phones](#without-a-version-yet). Without them, the next step is worth little.
+- [ ] For 1.2.0: a report on accessibility for each criterion of WCAG 2.2, in the form that public bodies ask for: EN 301 549 in Europe, Section 508 in the United States. It says what we tested and how, what we didn't, and what is left to your app.
+- [ ] For 1.2.0: warnings about weaknesses in a form that a machine can read.
 
 **Calm for years:**
 
-- [ ] For 0.4.0: what may change in which version, and how long an old name goes on working.
-- [ ] For 0.4.0: when a name or a prop changes, a command that changes it in your code.
-- [ ] For 0.5.0: two versions on one page, for companies whose app is built by several teams, tried in a browser.
-- [ ] For 0.5.0: a guide to installing it without the internet, or from a company's own registry.
+- [ ] For 1.1.0: what may change in which version, and how long an old name goes on working.
+- [ ] For 1.1.0: when a name or a prop changes, a command that changes it in your code.
+- [ ] For 1.2.0: two versions on one page, for companies whose app is built by several teams, tried in a browser.
+- [ ] For 1.2.0: a guide to installing it without the internet, or from a company's own registry.
 - [ ] For 1.0: which versions get fixes, and for how long. We promise it only when we can keep it.
 
 **Every brand and every country:**
 
-- [ ] For 0.4.0: three densities for the whole app, from roomy to compact, for people who work in it all day.
-- [ ] For 0.5.0: several brands in one app, each with its own theme, and their contrast checked.
-- [ ] For 0.5.0: a theme with very strong contrast.
-- [ ] For 0.6.0: calendars other than the Gregorian one, such as the Islamic, the Buddhist and the Japanese.
+- [ ] For 1.1.0: three densities for the whole app, from roomy to compact, for people who work in it all day.
+- [ ] For 1.2.0: several brands in one app, each with its own theme, and their contrast checked.
+- [ ] For 1.2.0: a theme with very strong contrast.
+- [ ] For 1.3.0: calendars other than the Gregorian one, such as the Islamic, the Buddhist and the Japanese.
 
 ### More ways to use it
 
@@ -176,33 +176,33 @@ We went through about sixty kits for the web and for phones, and asked what peop
 
 **For every look:**
 
-- [ ] For 0.4.0: families of colours, each in twelve steps, and each step with a job, such as a quiet background, a border, a button or text on top of it. By day and by night, solid and see-through.
-- [ ] For 0.5.0: the same colours stronger on screens that can show them.
-- [ ] For 0.5.0: the look for pages without React: classes for plain HTML, such as buttons, fields, cards and tables.
-- [ ] For 0.5.0: every component without its look, for teams that bring their own. The keys, the focus and the names for a screen reader stay.
-- [ ] For 0.5.0: a theme that is changed in Figma arrives in your code by itself, as a change for you to look at.
+- [ ] For 1.1.0: families of colours, each in twelve steps, and each step with a job, such as a quiet background, a border, a button or text on top of it. By day and by night, solid and see-through.
+- [ ] For 1.2.0: the same colours stronger on screens that can show them.
+- [ ] For 1.2.0: the look for pages without React: classes for plain HTML, such as buttons, fields, cards and tables.
+- [ ] For 1.2.0: every component without its look, for teams that bring their own. The keys, the focus and the names for a screen reader stay.
+- [ ] For 1.2.0: a theme that is changed in Figma arrives in your code by itself, as a change for you to look at.
 
 **For every app:**
 
-- [ ] For 0.4.0: sizes, words and other props set once for the whole app or a part of it.
-- [ ] For 0.4.0: each inner part of a component can be reached with props and classes of your own, and its page in the docs shows which part is which when you point at it.
-- [ ] For 0.4.0: switches that turn on a coming change early, for one part of an app or for all of it, so that a new version brings no surprise.
-- [ ] For 0.5.0: charts as pictures that a server makes, for e-mails and reports.
-- [ ] For 0.5.0: one small interface between your server and our tables, forms and pages, with ready ones for the usual kinds of servers. With it come undo after saving, rights, changes that others make at the same time, and a list of what was deleted.
-- [ ] For 0.5.0: a command that looks at a sample of your data and writes the first table, form and page for it, as code for you to change.
-- [ ] For 0.5.0: every component tried inside a frame, in a shadow root and in a second window.
-- [ ] For 0.6.0: a board on our website on which you put our screens together into an app, look at it on your phone, and take the code along.
+- [ ] For 1.1.0: sizes, words and other props set once for the whole app or a part of it.
+- [ ] For 1.1.0: each inner part of a component can be reached with props and classes of your own, and its page in the docs shows which part is which when you point at it.
+- [ ] For 1.1.0: switches that turn on a coming change early, for one part of an app or for all of it, so that a new version brings no surprise.
+- [ ] For 1.2.0: charts as pictures that a server makes, for e-mails and reports.
+- [ ] For 1.2.0: one small interface between your server and our tables, forms and pages, with ready ones for the usual kinds of servers. With it come undo after saving, rights, changes that others make at the same time, and a list of what was deleted.
+- [ ] For 1.2.0: a command that looks at a sample of your data and writes the first table, form and page for it, as code for you to change.
+- [ ] For 1.2.0: every component tried inside a frame, in a shadow root and in a second window.
+- [ ] For 1.3.0: a board on our website on which you put our screens together into an app, look at it on your phone, and take the code along.
 
 **For everybody who learns it:**
 
-- [ ] For 0.4.0: a hundred short answers to "How do I …?".
-- [ ] For 0.4.0: guides to Storybook, Vitest and Jest.
-- [ ] For 0.4.0: how far each component was tested, on its own page: by scripts, by keys, with a screen reader and on a real phone, each with its date.
-- [ ] For 0.4.0: a guide to words: errors, buttons and empty pages in plain English.
-- [ ] For 0.5.0: what each component does, step by step and with the expected result, taken from our tests, and a button that plays the steps on the page. The forty that are used most come first.
-- [ ] For 0.5.0: guides to charts: which one answers which question, and how scales and colours mislead.
-- [ ] For 0.5.0: rules for your linter that find a missing name or an old prop while you type.
-- [ ] For 0.6.0: a page with what others have built for it, and a start for an extension of your own.
+- [ ] For 1.1.0: a hundred short answers to "How do I …?".
+- [ ] For 1.1.0: guides to Storybook, Vitest and Jest.
+- [ ] For 1.1.0: how far each component was tested, on its own page: by scripts, by keys, with a screen reader and on a real phone, each with its date.
+- [ ] For 1.1.0: a guide to words: errors, buttons and empty pages in plain English.
+- [ ] For 1.2.0: what each component does, step by step and with the expected result, taken from our tests, and a button that plays the steps on the page. The forty that are used most come first.
+- [ ] For 1.2.0: guides to charts: which one answers which question, and how scales and colours mislead.
+- [ ] For 1.2.0: rules for your linter that find a missing name or an old prop while you type.
+- [ ] For 1.3.0: a page with what others have built for it, and a start for an extension of your own.
 
 ### iPhone and iPad
 
@@ -210,26 +210,26 @@ The components work in Safari's engine and on a screen as small as a phone's, an
 
 **On the web, in Safari and from the home screen:**
 
-- [ ] For 0.4.0: a theme for phones, with large titles, rounded groups and see-through bars. The look is our own, with the font of the device.
-- [ ] For 0.4.0: seven more components, such as a title that moves into the bar while one scrolls, a lock with a code, a strip of tools over the keyboard, and a pill that shows what runs now. Action sheets, wheels to turn, swipes on rows, tabs at the foot and sheets that stop at several heights are there already.
-- [ ] For 0.4.0: a trial on a real iPhone and a real iPad: with VoiceOver, with the largest text, with the keyboard over a field, and with a swipe from the edge.
-- [ ] For 0.4.0: a guide to an app on the home screen: its icon, the first picture, the bar at the top, the room around the notch, and work without a network.
-- [ ] For 0.5.0: 24 more whole screens for phones, such as a player, a calendar, tickets and cards, a journey as it happens, and a visit to a customer.
-- [ ] For 0.5.0: a layout for phones that fold, with buttons and words kept clear of the crease.
-- [ ] For 0.5.0: a whole template of an app for phones, Trip Companion: a journey with friends in fourteen pages, with the plan, a map, tickets and shared costs, also without a network.
+- [ ] For 1.1.0: a theme for phones, with large titles, rounded groups and see-through bars. The look is our own, with the font of the device.
+- [ ] For 1.1.0: seven more components, such as a title that moves into the bar while one scrolls, a lock with a code, a strip of tools over the keyboard, and a pill that shows what runs now. Action sheets, wheels to turn, swipes on rows, tabs at the foot and sheets that stop at several heights are there already.
+- [ ] For 1.1.0: a trial on a real iPhone and a real iPad: with VoiceOver, with the largest text, with the keyboard over a field, and with a swipe from the edge.
+- [ ] For 1.1.0: a guide to an app on the home screen: its icon, the first picture, the bar at the top, the room around the notch, and work without a network.
+- [ ] For 1.2.0: 24 more whole screens for phones, such as a player, a calendar, tickets and cards, a journey as it happens, and a visit to a customer.
+- [ ] For 1.2.0: a layout for phones that fold, with buttons and words kept clear of the crease.
+- [ ] For 1.2.0: a whole template of an app for phones, Trip Companion: a journey with friends in fourteen pages, with the plan, a map, tickets and shared costs, also without a network.
 
 **In apps from the App Store:**
 
-- [ ] For 0.5.0: a starter that puts an app with our components into the App Store, tried in the iPhone simulator.
+- [ ] For 1.2.0: a starter that puts an app with our components into the App Store, tried in the iPhone simulator.
 - [x] The thirty components for a trial with React Native are chosen, in the order in which they are tried: Button, Text, Input and Field come first.
-- [ ] For 0.5.0: that trial, in a package of its own, with the same names, props and themes as here. Every component is built and tested on an iPhone simulator.
+- [ ] For 1.2.0: that trial, in a package of its own, with the same names, props and themes as here. Every component is built and tested on an iPhone simulator.
 - [ ] After the trial we decide how many follow, and the number stands here.
 
 ## Finished and waiting
 
 Checked, and brought together on [a branch of its own](https://github.com/chrisholloway5/glowyx-ui/tree/pieces). `npm install glowyx-ui` doesn't have it yet.
 
-**149 pieces wait for 0.3.1.** [The page on 0.3.1](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.1.md) says of each what it is.
+**149 pieces wait for 1.0.1.** [The page on 1.0.1](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/1.0.1.md) says of each what it is.
 
 <details>
 <summary>Components: 54</summary>
@@ -291,15 +291,15 @@ Accounts and Billing, Online Shop
 
 | What | For | Steps done |
 |:---|:---|:---|
-| [From 2,000 to 6,000 React components](#from-2000-to-6000-react-components) | 0.4.0 | 5 of 12 |
-| [Icons: from 1,245 to 30,000](#icons-from-1245-to-30000) | 0.4.0 | 8 of 11 |
-| [The Figma kit](#the-figma-kit) | 0.4.0 | 8 of 10 |
+| [From 2,000 to 6,000 React components](#from-2000-to-6000-react-components) | 1.1.0 | 5 of 12 |
+| [Icons: from 1,245 to 30,000](#icons-from-1245-to-30000) | 1.1.0 | 8 of 11 |
+| [The Figma kit](#the-figma-kit) | 1.1.0 | 8 of 10 |
 
 A tick in this part means that the step is done. The whole is checked when it has all of its ticks. A step that turns up later is added here, and the branches change every day, so what they hold may not work yet.
 
 ### From 2,000 to 6,000 React components
 
-For 0.4.0. The goals have grown threefold, and these steps make room for them. Until they are done, the numbers for 0.5.0 and 0.6.0 are what we aim at, and no promise.
+For 1.1.0. The goals have grown threefold, and these steps make room for them. Until they are done, the numbers for 1.2.0 and 1.3.0 are what we aim at, and no promise.
 
 **The names:**
 
@@ -308,7 +308,7 @@ For 0.4.0. The goals have grown threefold, and these steps make room for them. U
 - [x] Names for 574 more pieces and for the sixteen templates that had none, each with one sentence, and each held against the whole list, so that nothing comes twice.
 - [x] The same for 488 charts, effects, animated icons, hooks and sections for websites, shops and bookings.
 - [x] A look through about fifty more kits for the web and for phones: 23 names, a template for a phone app, and [ideas that are worth more than single components](#more-ways-to-use-it).
-- [ ] Names for what 0.5.0 still lacks, and then 0.6.0.
+- [ ] Names for what 1.2.0 still lacks, and then 1.3.0.
 - [ ] A look at the goals that may be too high for honest pieces. In nine groups the good ideas ran out before the goal did, layout, navigation, text effects and background effects among them. The same thing in another size or colour doesn't count as a new one. Where the names run out, the goal gets smaller on this page, and the time goes into [other things](#more-than-components).
 
 **The room:**
@@ -323,7 +323,7 @@ For 0.4.0. The goals have grown threefold, and these steps make room for them. U
 
 ### Icons: from 1,245 to 30,000
 
-For 0.4.0 come 14,000 or more, and all of them for 0.6.0. 0.3.0 brought 7,085. [The page on the icons](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/icons.md) has the numbers of each category, and the names of those that are still to be drawn and have one. The list was made for 10,000, so most of the other 20,000 still need a name.
+For 1.1.0 come 14,000 or more, and all of them for 1.3.0. 0.3.0 brought 7,085. [The page on the icons](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/icons.md) has the numbers of each category, and the names of those that are still to be drawn and have one. The list was made for 10,000, so most of the other 20,000 still need a name.
 
 - [x] More than 7,000 icons are drawn, in the same five styles. Many belong to one of 311 families: a file, a calendar or a person with all the marks that apps need.
 - [x] A check that finds two that look alike, and parts that can't be seen.
@@ -339,7 +339,7 @@ For 0.4.0 come 14,000 or more, and all of them for 0.6.0. 0.3.0 brought 7,085. [
 
 ### The Figma kit
 
-For 0.4.0. Its plugin came with 0.3.0, among the files of that release. It is made and checked as far as that goes without Figma, and [the steps to draw and publish the kit](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/figma-kit.md) are written. What is left needs Figma itself.
+For 1.1.0. Its plugin came with 0.3.0, among the files of that release. It is made and checked as far as that goes without Figma, and [the steps to draw and publish the kit](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/figma-kit.md) are written. What is left needs Figma itself.
 
 - [x] A script that reads the components in a browser and writes down their boxes, colours, sizes and variants.
 - [x] A plugin that draws the kit from it: colours, sizes and corners as variables for light and dark, styles for text and shadows, the icons, and the components with their states.
@@ -379,7 +379,7 @@ This needs no version.
 
 ### Faults that we know
 
-They are meant for 0.4.0 where nothing else is said.
+They are meant for 1.1.0 where nothing else is said.
 
 In components that are out:
 
@@ -438,7 +438,7 @@ The tests run on a computer, in Firefox and in the engines of Chrome and Safari.
 
 Nothing in this part is released yet. A tick means that it is finished and waits for its version. The rest is still to do.
 
-### 0.3.1: apps for companies, with rights, approvals, logs and a data grid
+### 1.0.1: apps for companies, with rights, approvals, logs and a data grid
 
 **Goal:** what apps for companies need, where many people work on the same records and not all of them may do everything. With it come the two whole templates and the pages for settings that 0.3.0 lacked, and repairs.
 
@@ -457,7 +457,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 - [x] **Less script, and less work for the browser:** a bundler leaves out the parts of our files that an app doesn't use, Mobile Nav fetches its drawer later, and a menu opens without the whole page being styled again, in apps with Tailwind CSS too.
 - [x] **Repairs:** among them words that were lost when somebody typed before a page from a server had woken up, forms that an old error held back, and parts that ran out of a phone with large text. The changelog names each. What is still open stands under [Faults that we know](#faults-that-we-know).
 
-**By name:** 149 finished. [The page on 0.3.1](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.1.md) names all of them and says of each what it is. With all of these, there are 893 React components.
+**By name:** 149 finished. [The page on 1.0.1](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/1.0.1.md) names all of them and says of each what it is. With all of these, there are 893 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -472,7 +472,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 #### Step by step
 
 - [x] Online Shop, and Accounts and Billing, which need the pages to sign in.
-- [x] In an app with Tailwind CSS, a menu, a dialog or a message opens without the whole page being styled again: 22 elements in place of 522 on a test page. The other slow rules are for [0.4.0](#040-boards-data-grids-effects-and-colour-themes).
+- [x] In an app with Tailwind CSS, a menu, a dialog or a message opens without the whole page being styled again: 22 elements in place of 522 on a test page. The other slow rules are for [1.1.0](#110-boards-data-grids-effects-and-colour-themes).
 - [x] Mobile Nav and Navbar fetch their drawer once the page stands, or with the first press.
 
 #### Before it can go out
@@ -482,7 +482,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 **Ready so far, and not released yet: 76 more React components, 2 more whole templates, 68 more hooks and 3 more themes.** Until it is out, `npm install glowyx-ui` gives you 0.3.0.
 
-| In 0.3.1 | In all | New | What they are |
+| In 1.0.1 | In all | New | What they are |
 |:---|---:|---:|:---|
 | [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 733 | 64 | Each with a live preview, its code, its props and accessibility notes |
 | The same in every variant, size and state | 30,396 | 423 | Every combination that you can ask for with props |
@@ -506,9 +506,9 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 </details>
 
-### 0.4.0: boards, data grids, effects and colour themes
+### 1.1.0: boards, data grids, effects and colour themes
 
-**Goal:** 2,000 or more React components, 18 whole templates, 14,000 or more icons, 800 or more fonts, 2,500 or more CSS variables, 40 or more themes and 250 or more hooks. The 2,000 React components were planned for 0.6.0 before.
+**Goal:** 2,000 or more React components, 18 whole templates, 14,000 or more icons, 800 or more fonts, 2,500 or more CSS variables, 40 or more themes and 250 or more hooks. The 2,000 React components were planned for 1.3.0 before.
 
 - [ ] **Eight more whole templates:** Event, Course, Help Desk, Project Tool, Customer Management, Identity and Access, Staff Portal and System Monitoring.
 - [ ] **About 180 more sections and pages:** front pages for different trades, dashboards for money, sales, people and projects, mail and chat apps, and pages for tickets and bookings.
@@ -523,7 +523,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 - [ ] **More hooks, 250 or more in all,** each for a job that people otherwise solve by hand.
 - [ ] **Repairs:** the [faults that we know](#faults-that-we-know).
 
-**By name:** 976 to come. [The page on 0.4.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,832 React components.
+**By name:** 976 to come. [The page on 1.1.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/1.1.0.md) names all of them and says of each what it is. With all of these, there are 1,832 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -538,7 +538,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 | For developers | 0 | 0 | 18 |
 | Themes and styles | 0 | 0 | 11 |
 
-Still to come in 0.4.0:
+Still to come in 1.1.0:
 
 <details>
 <summary>Components: 426</summary>
@@ -663,7 +663,7 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 - [ ] A command that writes one with only the components you name, in the order of the whole one.
 - [ ] A test that holds the two against each other, and a guide.
 
-**The stylesheet, for apps with Tailwind CSS:** a menu opens without the whole page being styled again since 0.3.1.
+**The stylesheet, for apps with Tailwind CSS:** a menu opens without the whole page being styled again since 1.0.1.
 
 - [ ] The other rules that make a browser look at much of a page, in Sidenote, Button Group, Table, Data Table Toolbar, App Shell and Sidebar.
 
@@ -680,7 +680,7 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 - [ ] The docs weighed again: one website can hold 1 GB.
 - [ ] A last run of the Figma kit, the changelog, every check green, and npm.
 
-### 0.5.0: maps, networks and 4,000 React components
+### 1.2.0: maps, networks and 4,000 React components
 
 **Goal:** 4,000 or more React components, 24 whole templates, 22,000 or more icons, 1,150 or more fonts, 4,200 or more CSS variables, 110 or more themes and 430 or more hooks.
 
@@ -695,7 +695,7 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 - [ ] **About 70 more themes,** and a builder that makes one from a few choices.
 - [ ] **About 350 more fonts and 180 more hooks.**
 
-**By name:** 768 to come. [The page on 0.5.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 2,554 React components.
+**By name:** 768 to come. [The page on 1.2.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/1.2.0.md) names all of them and says of each what it is. With all of these, there are 2,554 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -710,7 +710,7 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 | For developers | 0 | 0 | 1 |
 | Themes and styles | 0 | 0 | 35 |
 
-Still to come in 0.5.0:
+Still to come in 1.2.0:
 
 <details>
 <summary>Components: 230</summary>
@@ -824,7 +824,7 @@ Charity, Insurance Claims, Podcast, Public Services, Purchasing, Trip Companion,
 - [ ] Each new drawing has had its look, and the package with 22,000 icons is measured in an app.
 - [ ] A last run of the Figma kit, the changelog, every check green, and npm.
 
-### 0.6.0: 6,000 React components
+### 1.3.0: 6,000 React components
 
 **Goal:** 6,000 or more React components, 30 whole templates, 30,000 or more icons, 1,500 or more fonts, 6,000 or more CSS variables, 180 or more themes and 600 or more hooks.
 
@@ -836,7 +836,7 @@ Charity, Insurance Claims, Podcast, Public Services, Purchasing, Trip Companion,
 - [ ] **Six more whole templates:** Health Care, Banking, Hotel, Marketplace, Community and Smart Home.
 - [ ] **About 8,000 more icons, 350 more fonts, 170 more hooks and 70 more themes.**
 
-**By name:** 641 to come. [The page on 0.6.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.6.0.md) names all of them and says of each what it is. With all of these, there are 3,164 React components.
+**By name:** 641 to come. [The page on 1.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/1.3.0.md) names all of them and says of each what it is. With all of these, there are 3,164 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -851,7 +851,7 @@ Charity, Insurance Claims, Podcast, Public Services, Purchasing, Trip Companion,
 | For developers | 0 | 0 | 2 |
 | Themes and styles | 0 | 0 | 20 |
 
-Still to come in 0.6.0:
+Still to come in 1.3.0:
 
 <details>
 <summary>Components: 193</summary>
@@ -980,7 +980,7 @@ The [changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/u
 
 ### 0.3.0: from 416 components to 669
 
-- **Eight whole templates:** Software Product, Portfolio, Documentation, Restaurant, Admin Panel, AI Chat, Magazine and Agency. Each is a finished website or app with 6 to 11 pages, to start with one command or to download. Ten were planned: Online Shop, and Accounts and Billing are in [0.3.1](#031-apps-for-companies-with-rights-approvals-logs-and-a-data-grid), so that nobody had to wait for the eight.
+- **Eight whole templates:** Software Product, Portfolio, Documentation, Restaurant, Admin Panel, AI Chat, Magazine and Agency. Each is a finished website or app with 6 to 11 pages, to start with one command or to download. Ten were planned: Online Shop, and Accounts and Billing are in [1.0.1](#101-apps-for-companies-with-rights-approvals-logs-and-a-data-grid), so that nobody had to wait for the eight.
 - **More than 140 sections and pages to copy:** for websites, such as menus, prices and questions; for apps, such as sign-in, settings and dashboards; and for shops, such as product, cart and checkout.
 - **A Figma kit,** made from the components themselves: the colours, sizes and corners as variables for light and dark, the text and shadow styles, the icons, and the components with their variants.
 - **500 or more fonts,** also for more of the world's scripts, with more pairings that go well together.

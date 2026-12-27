@@ -83,7 +83,7 @@ Five minutes are enough:
    The code is free for non-commercial use. Some of the small drawings inside the components are from Lucide (lucide.dev, ISC licence).
    ```
 
-   **Don't publish it as it is.** Figma puts every free file under the licence CC BY 4.0: anybody may then use it for anything, commercial work too. That goes against the [licence of Glowyx UI](../LICENSE) from 0.3.1 on. The owner decides first whether the kit may be an exception.
+   **Don't publish it as it is.** Figma puts every free file under the licence CC BY 4.0: anybody may then use it for anything, commercial work too. That goes against the [licence of Glowyx UI](../LICENSE) from 1.0.1 on. The owner decides first whether the kit may be an exception.
 
 3. Read it through and press **Publish**. Everybody can see the file from then on.
 4. If the icons have a file of their own, publish it the same way, as `Glowyx UI icons`. Put the address of each file into the description of the other.

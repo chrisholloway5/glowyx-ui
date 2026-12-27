@@ -2,12 +2,12 @@
 
 ## Supported versions
 
-Until 1.0, only the **latest published 0.x version** gets security fixes.
+Only the **latest published version** gets security fixes.
 
 | Version | Supported |
 |---------|-----------|
-| latest 0.x | ✅ |
-| older 0.x | ❌ |
+| the latest | ✅ |
+| older ones | ❌ |
 
 ## Reporting a vulnerability
 

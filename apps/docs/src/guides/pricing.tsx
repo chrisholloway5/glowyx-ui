@@ -109,7 +109,7 @@ export const guide: Guide = {
       content: (
         <P>
           They came out under the MIT licence, and they keep it: what you built with one of them may
-          stay as it is. The licence here holds from version 0.3.1 on. Fonts, the drawings from
+          stay as it is. The licence here holds from version 1.0.1 on. Fonts, the drawings from
           Lucide and other people's work keep the licences they came with.
         </P>
       ),

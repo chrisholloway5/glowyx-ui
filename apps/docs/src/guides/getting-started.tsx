@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { movedSections } from "../content/moved.ts";
-import { npmVersion } from "../content/on-npm.ts";
 import { nameRegistry } from "../content/recipes.ts";
 import { shadcnFiles } from "../content/shadcn-files.ts";
 import { REGISTRY_URL } from "../content/site.ts";
@@ -28,13 +27,6 @@ function ThemeWeight() {
   const size = prebuiltSize();
   return size ? `: ${size} gzipped` : null;
 }
-
-/** The versions that come after npm's: the first may break something, the second never. */
-function versionsAfter(version: string) {
-  const [major = 0, minor = 0, patch = 0] = version.split(".").map(Number);
-  return { minor: `${major}.${minor + 1}.0`, patch: `${major}.${minor}.${patch + 1}` };
-}
-const next = versionsAfter(npmVersion());
 
 /** What an app adds to the theme that it starts with: another one of ours, or a preset. */
 const theme = items.find(({ id, kind }) => kind === "theme" && /^(?:theme|preset)-/.test(id));
@@ -453,9 +445,9 @@ export const guide: Guide = {
         <>
           <SubHeading id="versions">Versions</SubHeading>
           <P>
-            Until 1.0, names and props may change in a minor version, such as {next.minor}. A patch,
-            such as {next.patch}, never breaks anything. The <A href="/changelog/">changelog</A>{" "}
-            lists every change and what to do about it.
+            From 1.0.1 on, names and props keep working within one first number: what breaks
+            something waits for 2.0.0. The <A href="/changelog/">changelog</A> lists every change
+            and what to do about it.
           </P>
           <P>
             These docs follow the newest version. If you stay on an older one, open it in the

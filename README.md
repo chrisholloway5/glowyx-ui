@@ -288,7 +288,7 @@ Whole templates, many more components, icons and fonts, and a Figma kit. The [Ro
 
 ## Versions
 
-Until 1.0, names and props may change in a minor version, such as 0.3.0. The [changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) lists every change and what to do about it. Patch versions, such as 0.2.1, never break anything, and `npm update` takes only those. To move to a new minor version, run `npm install glowyx-ui@latest`.
+From 1.0.1 on, names and props keep working within one first number: what breaks something waits for 2.0.0. New pieces come in versions such as 1.1.0, and `npm update` takes those too. The [changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) lists every change. If you come from a 0.x version, run `npm install glowyx-ui@latest`: `npm update` doesn't go that far.
 
 ## Contributing
 
@@ -303,7 +303,7 @@ If Glowyx UI is useful to you, a star helps other developers find it.
 
 ## Licence
 
-[PolyForm Noncommercial 1.0.0](LICENSE), from version 0.3.1 on. You may use, change and share Glowyx UI for anything that isn't commercial: to learn, for a hobby, and in schools, charities, public research and government.
+[PolyForm Noncommercial 1.0.0](LICENSE), from version 1.0.1 on. You may use, change and share Glowyx UI for anything that isn't commercial: to learn, for a hobby, and in schools, charities, public research and government.
 
 **Commercial use needs a licence of its own**, also inside a company and in work for a client: [licence and prices](https://glowyx-ui.com/docs/pricing/).
 

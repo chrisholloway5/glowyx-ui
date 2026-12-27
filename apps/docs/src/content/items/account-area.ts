@@ -15,7 +15,7 @@ export default {
     "team members",
     "auth flow",
   ],
-  since: "0.3.1",
+  since: "1.0.1",
   pages: [
     {
       path: "/",

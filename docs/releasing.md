@@ -59,7 +59,7 @@ The last command works out the next version from the notes in `.changeset/`. Wit
 - its pieces in `scripts/release/released.json`, from which the next version counts what is new. Nobody edits that list by hand.
 - its day in `scripts/release/days.json`, for [the changelog on the site](https://glowyx-ui.com/changelog/) and its feed. If people get the version on another day, write that one.
 
-If the version isn't the one you expect, look at the notes: one `minor` makes 0.1.0 into 0.2.0, and `patch` alone makes it 0.1.1. A small version that the plan has new things for, such as 0.3.1, needs every note to say `patch`, those of its new pieces too. Before 1.0 no note may say `major`, because that makes 1.0.0. To start again, run `git restore .`, correct the note and repeat the command.
+If the version isn't the one you expect, look at the notes: one `minor` makes 0.1.0 into 0.2.0, and `patch` alone makes it 0.1.1. A small version that the plan has new things for, such as 1.0.1, needs every note to say `patch`, those of its new pieces too. No note may say `major` unless 2.0.0 is meant. To start again, run `git restore .`, correct the note and repeat the command.
 
 If it stops with "0.2.0 has entries without a tick", the plan in `ROADMAP.md` doesn't fit what you release. Run `git restore .`, tick what is in the version, move the rest to a later one, commit that, and repeat the command.
 
@@ -132,7 +132,7 @@ npm view glowyx-ui version   # 0.2.0
 
 ## The roadmap between two releases
 
-People write the text of [ROADMAP.md](../ROADMAP.md), and `npm run sync` writes the numbers and the names between its marks, and the pages in [docs/roadmap](roadmap/0.4.0.md). They come from these files:
+People write the text of [ROADMAP.md](../ROADMAP.md), and `npm run sync` writes the numbers and the names between its marks, and the pages in [docs/roadmap](roadmap/1.1.0.md). They come from these files:
 
 | File | What it says | Who writes it |
 |---|---|---|
@@ -156,7 +156,7 @@ node scripts/roadmap/count.ts --built fonts-500 --built icons-10000 --begun figm
 npm run sync
 ```
 
-The next version is the first one above the last release that `plan.json` has something for, such as 0.3.1 after 0.3.0, and the next minor one where it has nothing. Its section ends with the two `sync:next` marks. When a small version is planned after the last release, move them there.
+The next version is the first one above the last release that `plan.json` has something for, such as 1.0.1 after 0.3.0, and the next minor one where it has nothing. Its section ends with the two `sync:next` marks. When a small version is planned after the last release, move them there.
 
 The ticks are set by hand: a point gets one when all of it is finished. A release stops while its version has points without one. The steps under **Step by step** and **Before it can go out** don't stop it, and the page doesn't count them as points.
 
