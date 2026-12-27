@@ -11,6 +11,24 @@ const place = cn(
   "@4xl/section:[--door-x:calc(50%+var(--facts)/2)] @4xl/section:[--door-y:50%]",
 );
 
+/** From the door to where the map ends for the eye on each side: at its edge, or at the card that lies on it. */
+const room = cn(
+  "[--door:50cqw] [--card:0px] @4xl/section:[--door:calc(50cqw+var(--facts)/2)] @4xl/section:[--card:calc(var(--facts)+1.5rem)]",
+  "[--room-left:calc(var(--door)-var(--card))] [--room-right:calc(100cqw-var(--door))]",
+  "rtl:[--room-left:calc(100cqw-var(--door))] rtl:[--room-right:calc(var(--door)-var(--card))]",
+);
+
+/**
+ * The size of a name on the map, in units of the drawing: none where the edge or the card would cut it in two. A
+ * letter counts as 0.65 of its height, which is more than one takes on average, also in a wide font.
+ */
+function nameSize(text: string, fromDoor: number) {
+  const half = (text.length * 11 * 0.65) / 2;
+  const left = `var(--room-left) - ${(half - fromDoor) / 10}rem`;
+  const right = `var(--room-right) - ${(half + fromDoor) / 10}rem`;
+  return `clamp(0px, 999 * min(${left}, ${right}), 11px)`;
+}
+
 export interface ContactMapPlanProps {
   plan: StreetPlan;
   /** What it shows, in a sentence. */
@@ -45,7 +63,7 @@ export function ContactMapPlan({ plan, label, title, description, note }: Contac
   );
   return (
     <div
-      className={cn("absolute inset-0 overflow-hidden", place)}
+      className={cn("@container/map absolute inset-0 overflow-hidden", place)}
       style={
         {
           "--plan-width": `${width / 10}rem`,
@@ -60,6 +78,7 @@ export function ContactMapPlan({ plan, label, title, description, note }: Contac
           "absolute top-[calc(var(--door-y)-var(--from-top)*var(--plan-height))] h-(--plan-height) w-(--plan-width)",
           // A map isn't turned round for a language that is written from right to left, but the card changes sides.
           "start-[calc(var(--door-x)-var(--from-start)*var(--plan-width))] [--from-start:var(--from-left)] rtl:[--from-start:calc(1-var(--from-left))]",
+          room,
         )}
       >
         {picture ? (
@@ -101,14 +120,15 @@ export function ContactMapPlan({ plan, label, title, description, note }: Contac
           <svg
             aria-hidden="true"
             viewBox={`0 0 ${width} ${height}`}
-            className="pointer-events-none absolute inset-0 size-full fill-muted-foreground text-[11px] forced-colors:fill-[CanvasText]"
+            className="pointer-events-none absolute inset-0 size-full fill-muted-foreground forced-colors:fill-[CanvasText]"
           >
-            {names.map(({ text, x, y, turn = 0 }) => (
+            {names.map(({ text, x: nameX, y: nameY, turn = 0 }) => (
               <text
-                key={`${text} ${x} ${y}`}
-                transform={`translate(${x} ${y}) rotate(${turn})`}
+                key={`${text} ${nameX} ${nameY}`}
+                transform={`translate(${nameX} ${nameY}) rotate(${turn})`}
                 textAnchor="middle"
                 dominantBaseline="central"
+                style={{ fontSize: nameSize(text, nameX - x) }}
               >
                 {text}
               </text>
