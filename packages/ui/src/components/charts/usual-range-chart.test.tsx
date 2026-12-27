@@ -68,6 +68,13 @@ describe("usualRange", () => {
     });
   });
 
+  it("takes a smoothing that is no number as none, and a day that is none as the 1st of January", () => {
+    expect(on(usualRange(may, { smooth: Number.NaN }), "-05-03")?.now).toBe(24);
+    for (const yearStart of ["13-40", "7-1", "soon"]) {
+      expect(usualRange(may, { yearStart })[0]?.day).toBe("2024-01-01");
+    }
+  });
+
   it("makes no band of fewer than five years", () => {
     const rows = usualRange(
       years(2021, 2024, (year) => year),
