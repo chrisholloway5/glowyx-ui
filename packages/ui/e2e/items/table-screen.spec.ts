@@ -121,6 +121,34 @@ test("on a small phone each row is a card, and nothing is wider than the screen"
   await expect.poll(wider).toBe(0);
 });
 
+test("no button above the list lies over another, however wide the page is", async ({ page }) => {
+  await openPiece(page, show);
+  for (const width of [320, 390, 600, 800, 1280]) {
+    await page.setViewportSize({ width, height: 700 });
+    await expect(page.getByRole("button", { name: /^Columns/ })).toBeVisible();
+    const over = () =>
+      page.locator("[data-slot=data-table-toolbar]").evaluate((toolbar) => {
+        // The button that empties the search lies in its field.
+        const all = [
+          ...toolbar.querySelectorAll("button:not([data-slot=search-field-clear]),input"),
+        ]
+          .map((element) => ({ element, at: element.getBoundingClientRect() }))
+          .filter(({ at }) => at.width > 1 && at.left > -9999);
+        return all.flatMap(({ element, at }, place) =>
+          all
+            .slice(place + 1)
+            .filter(
+              ({ at: other }) =>
+                Math.min(at.right, other.right) - Math.max(at.left, other.left) > 1 &&
+                Math.min(at.bottom, other.bottom) - Math.max(at.top, other.top) > 1,
+            )
+            .map((other) => `${element.textContent} over ${other.element.textContent}`),
+        );
+      });
+    await expect.poll(over, `at ${width} px`).toEqual([]);
+  }
+});
+
 test("on paper stands the list without its buttons", async ({ page }) => {
   await openPiece(page, show);
   await page.emulateMedia({ media: "print" });

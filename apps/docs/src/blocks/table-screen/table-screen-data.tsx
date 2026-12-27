@@ -149,7 +149,7 @@ export const labels = {
   // The tools
   list: "List of deliveries",
   search: "Search deliveries",
-  searchHint: "Number, customer, place",
+  searchHint: "Number or name",
   clearSearch: "Empty the search",
   refresh: "Load again",
   refreshed: "The list is up to date",

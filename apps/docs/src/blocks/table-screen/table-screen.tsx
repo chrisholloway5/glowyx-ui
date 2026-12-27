@@ -392,7 +392,7 @@ export function TableScreen({
             label={labels.search}
             placeholder={labels.searchHint}
             clearLabel={labels.clearSearch}
-            className="@xl/data-table-toolbar:max-w-60 @xl/data-table-toolbar:basis-48"
+            className="@max-xl/data-table-toolbar:basis-32 @xl/data-table-toolbar:max-w-60 @xl/data-table-toolbar:basis-48"
           />
           <DataTableFilters
             table={table}
@@ -401,7 +401,8 @@ export function TableScreen({
             label={labels.filters.filters}
             locale={locale}
             // Beside the search and the buttons where there is room for all, and else on a line of its own.
-            className="w-auto min-w-0 @5xl/data-table-toolbar:flex-1 @xl/data-table-toolbar:@max-5xl/data-table-toolbar:order-last @xl/data-table-toolbar:@max-5xl/data-table-toolbar:basis-full"
+            // On a phone one button beside the search. It has a width, since what is in it gives it none.
+            className="w-auto min-w-0 @max-xl/data-table-toolbar:w-34 @max-xl/data-table-toolbar:shrink-0 @max-xl/data-table-toolbar:[&>button]:w-full @5xl/data-table-toolbar:flex-1 @xl/data-table-toolbar:@max-5xl/data-table-toolbar:order-last @xl/data-table-toolbar:@max-5xl/data-table-toolbar:basis-full"
           />
           <div className="ms-auto flex flex-wrap items-center gap-2">
             <DataTableRefresh
