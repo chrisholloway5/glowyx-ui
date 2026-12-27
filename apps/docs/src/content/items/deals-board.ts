@@ -18,25 +18,28 @@ export default {
   ],
   makeItYours: [
     {
-      text: "Pass `stages`, `deals` and `actions`. A stage may ask for a day, an amount or a reason before a deal moves there. `move` and `close` answer `{ ok: false, message }` to refuse, and the card goes back.",
+      text: "Pass `stages`, `deals` and `actions`. A stage may ask for a day, an amount or a reason before a deal moves there, with a `question` in words of its own. `move` and `close` answer `{ ok: false, message }` to refuse, and the card goes back.",
       code: `const actions = {
   move: ({ id, to, answer }) => post(\`/api/deals/\${id}/stage\`, { to, answer }),
   close: ({ id, as, reason }) => post(\`/api/deals/\${id}/close\`, { as, reason }),
 };`,
     },
     {
-      text: "Pass `rates` for deals in other currencies: what one unit of each is worth in the board's, and the day of the rate. Without a rate a deal is shown apart and isn't in the sums.",
+      text: "Pass `rates` for deals in other currencies: what one unit of each is worth in the board's, and the day of the rate. Without a rate a deal is shown apart and isn't in the sums, and the expected sum says so. Leave `amount` out while nobody knows it.",
     },
     {
-      text: "The board keeps a move until `deals` says something else. Pass your new list when your server has answered. When somebody else changes a deal that is being asked about, the question closes and the page says so.",
+      text: "The board keeps a move until `deals` says something else. Pass your new list when your server has answered. When somebody else changes a deal that is being asked about, the question closes and the page says so. After 30 seconds without an answer it says that nobody knows.",
+    },
+    {
+      text: "A deal with an `href` leads to its own page. Deals whose stage isn't among `stages` stand in a column of their own, so that none gets lost.",
     },
     {
       text: "Deals stand in each column by the day of their next step, so there is no order by hand. The search and the owner stand in the address.",
     },
   ],
   keyboard: [
-    { keys: "Enter or Space", action: "On a card's handle picks it up, as in the Kanban." },
-    { keys: "← →", action: "Move a picked up card to another stage." },
+    { keys: "Alt + ← →", action: "On a card's handle: moves the deal to the stage beside it." },
+    { keys: "Enter or Space", action: "On a card's handle: opens a menu of the other stages." },
     { keys: "Escape", action: "In the question at a card: puts the deal back." },
   ],
   accessibility:

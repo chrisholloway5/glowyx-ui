@@ -8,13 +8,18 @@ export interface DealStage {
   chance: number;
   /** What moving a deal here asks for. */
   asks?: "day" | "amount" | "reason" | undefined;
+  /** The question in words of its own: "Starts on". */
+  question?: string | undefined;
 }
 
 export interface Deal {
   id: string;
   company: string;
+  /** The page of the deal. */
+  href?: string | undefined;
   owner: string;
-  amount: number;
+  /** Leave it out while nobody knows it. */
+  amount?: number | undefined;
   /** Default: the board's. */
   currency?: string | undefined;
   stage: string;
@@ -35,7 +40,7 @@ export interface DealRates {
 }
 
 export interface DealActions {
-  /** Moves a deal to a stage. `answer` is what the stage asks for: a day, an amount or a reason. */
+  /** Moves a deal to a stage. `answer` is what the stage asks for: a day as "2026-05-04", an amount as "1250.50", or a reason. */
   move: (move: {
     id: string;
     to: string;
@@ -103,32 +108,15 @@ export const deals: readonly Deal[] = [
 
 export const rates: DealRates = { day: "2026-05-01", values: { USD: 0.92 } };
 
-export const boardLabels: KanbanLabels = {
+/** The board has more words than these, for what this section doesn't use. */
+export const boardLabels = {
   handle: (item) => `Move ${item}`,
-  up: "Move up",
-  down: "Move down",
-  earlier: "Move earlier",
-  later: "Move later",
-  toStart: "Move to the start",
-  toEnd: "Move to the end",
   toGroup: (group) => `Move to ${group}`,
-  moved: ({ item, group }) => `${item} moved${group ? ` to ${group}` : ""}`,
   interrupted: (card) => `The board has changed, so ${card} was not moved`,
   nowhere: "There is no other place for it",
   empty: "No deals",
-  count: (count) => `${count}`,
-  loading: "Loading deals",
   columns: "Columns",
-  otherLane: "Other",
-  collapse: (column) => `Collapse ${column}`,
-  expand: (column) => `Expand ${column}`,
-  add: "Add a deal",
-  addTo: (column) => `Add a deal to ${column}`,
-  save: "Add",
-  cancel: "Cancel",
-  added: (added) => `Added: ${added}`,
-  failed: "That couldn’t be added.",
-};
+} satisfies Partial<KanbanLabels>;
 
 export const labels = {
   board: "Deals by stage",
@@ -142,6 +130,10 @@ export const labels = {
   line: (amount: string, chance: string, sum: string) => `${amount} × ${chance} = ${sum}`,
   converted: (day: string) => `Other currencies with the rate of ${day}.`,
   apart: (sum: string) => `+ ${sum} not converted`,
+  without: (count: number, written: string) =>
+    count === 1 ? "without 1 deal that has no rate" : `without ${written} deals that have no rate`,
+  noAmount: "No amount yet",
+  otherStage: "Other stage",
   deals: (count: number, written: string) => (count === 1 ? "1 deal" : `${written} deals`),
   quiet: (days: number, written: string) =>
     days === 1 ? "Quiet for 1 day" : `Quiet for ${written} days`,
@@ -153,10 +145,12 @@ export const labels = {
   lost: "Lost",
   asks: {
     day: "Day of signing",
-    amount: "Amount of the offer",
-    reason: "Why was it lost?",
+    amount: (currency: string) => `Amount of the offer in ${currency}`,
+    reason: "Why does it go there?",
+    lost: "Why was it lost?",
   },
   missing: "Fill this in.",
+  wrongAmount: "Write an amount above 0.",
   send: "Save",
   cancel: "Cancel",
   moved: (company: string, stage: string) => `${company} moved to ${stage}`,
@@ -164,6 +158,7 @@ export const labels = {
   refused: (company: string, why: string) => `${company} stays where it was: ${why}`,
   elsewhere: (company: string) => `${company} was changed by somebody else meanwhile.`,
   failed: "That didn’t work. Try again.",
+  noAnswer: (company: string) => `No answer yet about ${company}: nobody knows whether it arrived.`,
   dismiss: "Dismiss",
   none: "No deals match.",
   sampleNote: "This is a sample: nothing was sent. Pass actions.",

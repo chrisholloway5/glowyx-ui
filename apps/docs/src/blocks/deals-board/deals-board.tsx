@@ -22,9 +22,11 @@ import {
   Popover,
   PopoverContent,
   PopoverTrigger,
+  parseDecimal,
   SearchField,
   sumMoney,
   Textarea,
+  toWallTime,
   useAddressState,
   useAnnounce,
   useNow,
@@ -63,6 +65,10 @@ import {
 import { sampleActions } from "./deals-board-sample";
 
 const DAY = 86_400_000;
+/** After so long without an answer the page says that nobody knows. */
+const PATIENCE = 30_000;
+/** Holds the deals whose stage isn't among `stages`. */
+const OTHER = "(other)";
 
 export interface DealsBoardProps extends Omit<ComponentPropsWithoutRef<"section">, "title"> {
   title?: ReactNode;
@@ -90,12 +96,18 @@ export interface DealsBoardProps extends Omit<ComponentPropsWithoutRef<"section"
 interface Change {
   /** The stage and the closing that the app said when it was made. */
   from: string;
+  /** An earlier one that is sent, and that the app may show first. */
+  before?: Change | undefined;
+  company: string;
   to: string;
-  closed?: "won" | "lost" | undefined;
-  /** Whether it still waits for what its stage asks, or is sent. */
-  phase: "asking" | "sent";
-  /** Which kind of answer is asked for. */
-  asks?: "day" | "amount" | "reason" | undefined;
+  closing?: "won" | "lost" | undefined;
+  /** The amount that was asked for. */
+  amount?: number | undefined;
+  /** It waits for what its stage asks, is sent, or your server has said yes. */
+  phase: "asking" | "sent" | "answered";
+  asks?: "day" | "amount" | "reason" | "lost" | undefined;
+  /** Where the focus is when it comes back. */
+  via: "menu" | "handle";
   seq: number;
 }
 
@@ -105,6 +117,20 @@ interface Refusal {
 }
 
 const stateOf = (deal: Deal) => `${deal.stage} ${deal.closed ?? ""}`;
+/** What the app says once it shows the change. */
+const goalOf = ({ to, closing }: Change) => `${to} ${closing ?? ""}`;
+/** Whether the app still says what it said before, or shows an earlier change of ours. */
+const isOnItsWay = ({ from, before }: Change, state: string): boolean =>
+  state === from || (!!before && (state === goalOf(before) || isOnItsWay(before, state)));
+/** The chain without the change that was refused. */
+const without = (change: Change | undefined, seq: number): Change | undefined =>
+  change?.seq === seq
+    ? change.before
+    : change && { ...change, before: without(change.before, seq) };
+const answered = (change: Change | undefined, seq: number): Change | undefined =>
+  change?.seq === seq
+    ? { ...change, phase: "answered" }
+    : change && { ...change, before: answered(change.before, seq) };
 
 /** Sales chances by stage with sums, what is expected and which have gone quiet. */
 export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function DealsBoard(
@@ -114,7 +140,7 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
     deals = ourDeals,
     quietAfter = 14,
     currency = ourCurrency,
-    rates = ourRates,
+    rates: ownRates,
     actions,
     prefix,
     now: ownNow,
@@ -147,16 +173,15 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
   const money = (amount: number | string, of = currency) =>
     formatMoney(amount, { locale, currency: of, trimZeros: true });
   const isSample = deals === ourDeals;
+  // Nobody's own deals are converted with the rate of a sample.
+  const rates = ownRates ?? (isSample ? ourRates : undefined);
   const now = useNow({
     every: "hour",
     now: ownNow ?? (isSample ? ourNow : undefined),
     paused: isSample,
   });
   // The day where the company is, as "2026-05-04".
-  const today =
-    now === null
-      ? ""
-      : new Intl.DateTimeFormat("en-CA-u-nu-latn", { timeZone, dateStyle: "short" }).format(now);
+  const today = now === null ? "" : toWallTime(now, timeZone).slice(0, 10);
 
   // ---- What is changed and not yet shown by the app.
 
@@ -174,11 +199,20 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
   const [sampled, setSampled] = useState(false);
   const { announce, region } = useAnnounce();
 
-  // A change holds while the app says what it said when it was made.
+  /** Sent long ago, and nobody has answered: the companies, by the number of the change. */
+  const [unanswered, setUnanswered] = useState<Readonly<Record<number, string>>>({});
+
+  /** Whether the app may still come to show it. If not, the app's word holds. */
+  const isPending = (change: Change, deal: Deal | undefined) => {
+    if (!deal) return false;
+    if (change.phase === "answered" && stateOf(deal) === goalOf(change)) return false;
+    return isOnItsWay(change, stateOf(deal));
+  };
   const shown = deals.map((deal) => {
     const change = changes[deal.id];
-    if (!change || change.from !== stateOf(deal)) return deal;
-    return { ...deal, stage: change.to, closed: change.closed ?? deal.closed };
+    if (!change || !isPending(change, deal)) return deal;
+    const closed = change.phase === "asking" ? undefined : change.closing;
+    return { ...deal, stage: change.to, closed, amount: change.amount ?? deal.amount };
   });
 
   // ---- Filters.
@@ -191,18 +225,22 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
     new Intl.Collator(locale).compare,
   );
   const owner = owners.includes(asked.owner) ? asked.owner : "";
-  const query = asked.q.trim().toLocaleLowerCase(locale);
+  // "cafe" finds "Café".
+  const plain = (words: string) =>
+    words.trim().normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase(locale);
+  const query = plain(asked.q);
   const open = shown.filter(
     (deal) =>
       !deal.closed &&
       (!owner || deal.owner === owner) &&
-      (!query || deal.company.toLocaleLowerCase(locale).includes(query)),
+      (!query || plain(deal.company).includes(query)),
   );
 
   // ---- Sums.
 
+  const isKnown = (deal: Deal): deal is Deal & { amount: number } => Number.isFinite(deal.amount);
   /** The amount in the board's currency, or null where no rate is known. */
-  const inOurs = (deal: Deal): string | null => {
+  const inOurs = (deal: Deal & { amount: number }): string | null => {
     if (!deal.currency || deal.currency === currency) return String(deal.amount);
     const rate = rates?.values[deal.currency];
     return rate === undefined ? null : multiplyMoney(deal.amount, rate, currency);
@@ -212,7 +250,7 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
   const sumsOf = (all: readonly Deal[]) => {
     const known: string[] = [];
     const apart = new Map<string, number[]>();
-    for (const deal of all) {
+    for (const deal of all.filter(isKnown)) {
       const value = inOurs(deal);
       if (value !== null) known.push(value);
       else {
@@ -225,12 +263,13 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
       apart: [...apart].map(([other, amounts]) =>
         labels.apart(money(sumMoney(amounts, other), other)),
       ),
-      converted: all.some(
-        (deal) => !!deal.currency && deal.currency !== currency && inOurs(deal) !== null,
-      ),
+      missing: [...apart.values()].flat().length,
+      converted: all
+        .filter(isKnown)
+        .some((deal) => !!deal.currency && deal.currency !== currency && inOurs(deal) !== null),
     };
   };
-  const expectedLines = open.flatMap((deal) => {
+  const expectedLines = open.filter(isKnown).flatMap((deal) => {
     const value = inOurs(deal);
     return value === null
       ? []
@@ -247,93 +286,113 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
   // ---- Moving.
 
   const stageLabel = (stage: string) => stages.find((one) => one.id === stage)?.label ?? stage;
-  const companyOf = (dealId: string) => deals.find((deal) => deal.id === dealId)?.company ?? dealId;
-  /** The deal whose menu gets the focus when it has been drawn. */
-  const focusNext = useRef<string | null>(null);
+  const root = useRef<HTMLElement | null>(null);
+  const status = useRef<HTMLParagraphElement>(null);
+  const cardOf = (dealId: string) =>
+    root.current
+      ?.querySelector(`[data-card="${CSS.escape(dealId)}"]`)
+      ?.closest<HTMLElement>("[data-slot=kanban-item]");
+  /** The deal that gets the focus when it has been drawn. */
+  const focusNext = useRef<{ id: string; via: Change["via"] } | null>(null);
   /** Whether an entry of a menu was chosen: the focus then doesn't go back to the menu's button. */
   const chose = useRef(false);
 
-  const send = useStableCallback(async (dealId: string, seq: number, answer?: string) => {
-    const change = changesNow.current[dealId];
-    if (!change) return;
+  const send = useStableCallback(async (dealId: string, change: Change, answer?: string) => {
+    const { seq, company, closing, to } = change;
     const server = actions ?? sampleActions;
     let why = "";
+    const patience = setTimeout(() => {
+      setUnanswered((all) => ({ ...all, [seq]: company }));
+      announce(labels.noAnswer(company));
+    }, PATIENCE);
     try {
-      const result = change.closed
-        ? await server.close({ id: dealId, as: change.closed, reason: answer })
-        : await server.move({ id: dealId, to: change.to, answer });
+      const result = closing
+        ? await server.close({ id: dealId, as: closing, reason: answer })
+        : await server.move({ id: dealId, to, answer });
       if (result && !result.ok) why = result.message ?? labels.failed;
       else if (!actions) setSampled(true);
     } catch {
       why = labels.failed;
     }
+    clearTimeout(patience);
+    setUnanswered(({ [seq]: _, ...rest }) => rest);
+    const latest = changesNow.current[dealId];
+    set(dealId, (why ? without : answered)(latest, seq));
     // An older answer takes nothing back that came after it.
-    if (!why || changesNow.current[dealId]?.seq !== seq) return;
-    update((now) => delete now[dealId]);
-    const message = labels.refused(companyOf(dealId), why);
+    if (!why || latest?.seq !== seq) return;
+    const { activeElement } = document;
+    // The number of the deals had the focus only because the card was gone.
+    if (activeElement === status.current || cardOf(dealId)?.contains(activeElement)) {
+      focusNext.current = { id: dealId, via: change.via };
+    }
+    const message = labels.refused(company, why);
     setRefusals((list) => [
       ...list.filter((one) => one.id !== dealId),
       { id: dealId, text: message },
     ]);
     announce(message);
   });
-
-  const begin = (deal: Deal, change: Omit<Change, "from" | "seq">, answer?: string) => {
-    const source = deals.find((one) => one.id === deal.id);
-    if (!source) return;
-    const seq = ++count.current;
+  const set = (dealId: string, change: Change | undefined) =>
     update((all) => {
-      all[deal.id] = { ...change, from: stateOf(source), seq };
+      if (change) all[dealId] = change;
+      else delete all[dealId];
     });
-    setNotice("");
-    setRefusals((list) => list.filter((one) => one.id !== deal.id));
-    focusNext.current = deal.id;
-    chose.current = true;
+
+  const go = (deal: Deal, change: Change, answer?: string) => {
+    focusNext.current = { id: deal.id, via: change.via };
+    set(deal.id, change);
     if (change.phase === "asking") return;
     announce(
-      change.closed
-        ? labels.closed(deal.company, change.closed)
+      change.closing
+        ? labels.closed(deal.company, change.closing)
         : labels.moved(deal.company, stageLabel(change.to)),
     );
-    void send(deal.id, seq, answer);
+    void send(deal.id, change, answer);
+  };
+  const begin = (deal: Deal, change: Pick<Change, "to" | "closing" | "asks" | "via">) => {
+    const source = deals.find((one) => one.id === deal.id);
+    if (!source) return;
+    const latest = changesNow.current[deal.id];
+    setNotice("");
+    setRefusals((list) => list.filter((one) => one.id !== deal.id));
+    chose.current = true;
+    go(deal, {
+      ...change,
+      from: stateOf(source),
+      before: latest?.phase === "asking" ? latest.before : latest,
+      company: deal.company,
+      phase: change.asks ? "asking" : "sent",
+      seq: ++count.current,
+    });
   };
 
-  const moveTo = (dealId: string, to: string) => {
+  const moveTo = (dealId: string, to: string, via: Change["via"]) => {
     const deal = shown.find((one) => one.id === dealId);
     const stage = stages.find((one) => one.id === to);
-    if (!deal || !stage || deal.stage === to) return;
-    begin(deal, { to, asks: stage.asks, phase: stage.asks ? "asking" : "sent" });
+    if (!deal || deal.closed || !stage || deal.stage === to) return;
+    const change = changesNow.current[dealId];
+    const home = change?.before?.to ?? deals.find((one) => one.id === dealId)?.stage;
+    // Taken back from the stage that asks, it is only where it was.
+    if (change?.phase === "asking" && home === to) cancel(dealId, via);
+    else begin(deal, { to, asks: stage.asks, via });
   };
-  const closeAs = (deal: Deal, as: "won" | "lost") =>
+  const closeAs = (deal: Deal, closing: "won" | "lost") =>
     begin(deal, {
       to: deal.stage,
-      closed: as === "won" ? "won" : undefined,
-      ...(as === "lost" ? { asks: "reason" as const, phase: "asking" } : { phase: "sent" }),
+      closing,
+      asks: closing === "lost" ? "lost" : undefined,
+      via: "menu",
     });
-
-  /** Closing as lost is kept apart from a stage that asks for a reason. */
-  const [losing, setLosing] = useState<ReadonlySet<string>>(new Set());
-
   const submit = (deal: Deal, answer: string) => {
     const change = changesNow.current[deal.id];
     if (change?.phase !== "asking") return;
-    const isLost = losing.has(deal.id);
-    setLosing((all) => new Set([...all].filter((one) => one !== deal.id)));
-    update((now) => {
-      now[deal.id] = { ...change, phase: "sent", closed: isLost ? "lost" : undefined };
-    });
-    focusNext.current = deal.id;
-    announce(
-      isLost
-        ? labels.closed(deal.company, "lost")
-        : labels.moved(deal.company, stageLabel(change.to)),
-    );
-    void send(deal.id, change.seq, answer);
+    const amount = change.asks === "amount" ? Number(answer) : undefined;
+    go(deal, { ...change, phase: "sent", amount }, answer);
   };
-  const cancel = (dealId: string) => {
-    update((now) => delete now[dealId]);
-    setLosing((all) => new Set([...all].filter((one) => one !== dealId)));
-    focusNext.current = dealId;
+  const cancel = (dealId: string, via?: Change["via"]) => {
+    const change = changesNow.current[dealId];
+    focusNext.current = { id: dealId, via: via ?? change?.via ?? "menu" };
+    set(dealId, change?.before);
   };
 
   // Somebody else changes a deal while its question is open: the question is about something that is gone.
@@ -341,58 +400,70 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
   useEffect(() => {
     for (const [dealId, change] of Object.entries(changesNow.current)) {
       const deal = deals.find((one) => one.id === dealId);
-      if (deal && change.from === stateOf(deal)) continue;
-      update((now) => delete now[dealId]);
+      if (isPending(change, deal)) continue;
+      set(dealId, undefined);
       if (change.phase !== "asking") continue;
-      setLosing((all) => new Set([...all].filter((one) => one !== dealId)));
-      const why = labels.elsewhere(deal?.company ?? dealId);
+      const why = labels.elsewhere(deal?.company ?? change.company);
       setNotice(why);
       announce(why);
-      focusNext.current = dealId;
     }
   });
 
   // ---- The focus.
 
-  const root = useRef<HTMLElement | null>(null);
-  const status = useRef<HTMLParagraphElement>(null);
-  const inside = useRef(false);
+  /** What has the focus here, and at which deal. */
+  const focused = useRef<{ element: Element; id: string; via: Change["via"] } | null>(null);
   useLayoutEffect(() => {
     const wanted = focusNext.current;
-    const { activeElement, body } = document;
-    const isLost = !activeElement || activeElement === body;
-    if (!wanted) {
-      if (inside.current && isLost) status.current?.focus();
-      return;
-    }
-    if (!isLost && !root.current?.contains(activeElement)) {
-      focusNext.current = null;
-      return;
-    }
     focusNext.current = null;
-    const card = root.current?.querySelector<HTMLElement>(`[data-card="${CSS.escape(wanted)}"]`);
-    const field = card?.querySelector<HTMLElement>(
-      "[data-slot=deals-board-ask] :is(input,textarea)",
-    );
-    (field ?? card?.querySelector<HTMLElement>("[data-deal-menu]") ?? status.current)?.focus();
+    const { activeElement, body } = document;
+    const isNowhere = !activeElement || activeElement === body;
+    const isLost = isNowhere && !!focused.current && !focused.current.element.isConnected;
+    // A card that somebody else has moved is drawn anew in its new column.
+    const next = wanted ?? (isLost ? focused.current : null);
+    if (!next) return;
+    const card = cardOf(next.id);
+    const target =
+      card?.querySelector<HTMLElement>("[data-slot=deals-board-ask] :is(input,textarea)") ??
+      card?.querySelector<HTMLElement>(
+        next.via === "handle" ? "[data-slot=kanban-handle]" : "[data-deal-menu]",
+      );
+    (target ?? status.current)?.focus();
   });
 
   // ---- The board.
 
   // On a narrow screen the board shows one stage at a time by itself.
   const columns = stages.map((stage) => ({ id: stage.id, label: stage.label }));
+  const isStage = (id: string) => stages.some((stage) => stage.id === id);
+  if (!open.every((deal) => isStage(deal.stage))) {
+    columns.push({ id: OTHER, label: labels.otherStage });
+  }
   const ordered = [...open].sort((a, b) =>
     (a.next?.day ?? "9999").localeCompare(b.next?.day ?? "9999"),
   );
-  const cards = ordered.map((deal) => ({ id: deal.id, column: deal.stage, deal }));
+  const cards = ordered.map((deal) => ({
+    id: deal.id,
+    column: isStage(deal.stage) ? deal.stage : OTHER,
+    deal,
+  }));
   const focusIn = (event: FocusEvent<HTMLElement>) => {
     onFocus?.(event);
-    inside.current = true;
+    const { target } = event;
+    focused.current = {
+      element: target,
+      id: target.closest<HTMLElement>("[data-slot=kanban-item]")?.dataset.motionKey ?? "",
+      via: target.closest("[data-slot=kanban-handle]") ? "handle" : "menu",
+    };
   };
   const focusOut = (event: FocusEvent<HTMLElement>) => {
     onBlur?.(event);
-    const next = event.relatedTarget as Element | null;
-    if (next) inside.current = !!root.current?.contains(next);
+    const left = event.target;
+    // A press beside it lets the focus go. One that was taken away had no say.
+    queueMicrotask(() => {
+      if (focused.current?.element !== left || document.activeElement === left) return;
+      if (left.isConnected) focused.current = null;
+    });
   };
   const titleId = `${id}title`;
 
@@ -421,7 +492,17 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
             suppressHydrationWarning
             render={<Button variant="outline" className="h-auto whitespace-normal" />}
           >
-            {labels.expected(expected)}
+            <span>
+              {labels.expected(expected)}
+              {all.missing > 0 && (
+                <>
+                  {" "}
+                  <span className="block font-normal text-xs">
+                    {labels.without(all.missing, written.format(all.missing))}
+                  </span>
+                </>
+              )}
+            </span>
           </PopoverTrigger>
           <PopoverContent aria-label={labels.expectedTitle}>
             <div className="flex min-w-0 flex-col gap-2 text-sm tabular-nums wrap-anywhere">
@@ -483,17 +564,23 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
           </Button>
         </div>
       )}
-      {refusals.map((refusal) => (
-        <div key={refusal.id} role="alert" className="flex flex-wrap items-center gap-2 text-sm">
-          <span>{refusal.text}</span>
+      {refusals.map((refusal, at) => (
+        <div key={refusal.id} className="flex flex-wrap items-center gap-2 text-sm">
+          <span id={`${id}refusal-${at}`}>{refusal.text}</span>
           <Button
             size="sm"
             variant="ghost"
+            aria-describedby={`${id}refusal-${at}`}
             onClick={() => setRefusals((list) => list.filter((one) => one !== refusal))}
           >
             {labels.dismiss}
           </Button>
         </div>
+      ))}
+      {Object.entries(unanswered).map(([seq, company]) => (
+        <p key={seq} className="text-sm">
+          {labels.noAnswer(company)}
+        </p>
       ))}
       {sampled && !actions && <p className="text-muted-foreground text-sm">{labels.sampleNote}</p>}
       <Kanban
@@ -504,13 +591,19 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
         getCardLabel={(card) => card.deal.company}
         headingLevel={(headingLevel + 1) as 3 | 4}
         columnWidth="minmax(14rem, 1fr)"
-        labels={boardLabels}
-        onMove={(move: KanbanMove<(typeof cards)[number]>) => moveTo(move.card.id, move.to.column)}
+        sorted
+        canMove={(_, to) => to.column !== OTHER}
+        // The section tells of a move itself, once it is more than a question.
+        labels={{ ...boardLabels, moved: () => "" }}
+        onMove={(move: KanbanMove<(typeof cards)[number]>) =>
+          moveTo(move.card.id, move.to.column, "handle")
+        }
       >
         {(column, inColumn) => {
           const stageDeals = inColumn.map((card) => (card as (typeof cards)[number]).deal);
           const sums = sumsOf(stageDeals);
-          const sumId = `${id}sum-${column.id}`;
+          // By its place: an id of yours may have a blank in it.
+          const sumId = `${id}sum-${columns.findIndex((one) => one.id === column.id)}`;
           return (
             <KanbanColumn value={column.id} aria-describedby={sumId}>
               <KanbanColumnHeader count={null} />
@@ -537,12 +630,15 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
                     <KanbanCard
                       key={deal.id}
                       value={deal.id}
+                      href={deal.href}
                       title={<bdi data-deal={deal.id}>{deal.company}</bdi>}
                     >
                       {/* The menu and the question are drawn inside the card, under its title. */}
                       <div data-card={deal.id} className="flex min-w-0 flex-col gap-1.5 text-sm">
                         <p suppressHydrationWarning className="tabular-nums">
-                          {money(deal.amount, deal.currency ?? currency)}
+                          {isKnown(deal)
+                            ? money(deal.amount, deal.currency ?? currency)
+                            : labels.noAmount}
                         </p>
                         <p className="text-muted-foreground text-xs">
                           <bdi suppressHydrationWarning>
@@ -560,8 +656,16 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
                         )}
                         {isAsking ? (
                           <Ask
-                            kind={losing.has(deal.id) ? "reason" : (change.asks ?? "reason")}
+                            key={change.seq}
+                            kind={change.asks ?? "reason"}
+                            question={
+                              change.asks === "lost"
+                                ? undefined
+                                : stages.find((stage) => stage.id === change.to)?.question
+                            }
+                            currency={deal.currency ?? currency}
                             labels={labels}
+                            locale={locale}
                             onSubmit={(answer) => submit(deal, answer)}
                             onCancel={() => cancel(deal.id)}
                           />
@@ -590,18 +694,13 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
                                 .map((stage) => (
                                   <MenuItem
                                     key={stage.id}
-                                    onClick={() => moveTo(deal.id, stage.id)}
+                                    onClick={() => moveTo(deal.id, stage.id, "menu")}
                                   >
                                     {labels.moveTo(stage.label)}
                                   </MenuItem>
                                 ))}
                               <MenuItem onClick={() => closeAs(deal, "won")}>{labels.won}</MenuItem>
-                              <MenuItem
-                                onClick={() => {
-                                  setLosing((all) => new Set([...all, deal.id]));
-                                  closeAs(deal, "lost");
-                                }}
-                              >
+                              <MenuItem onClick={() => closeAs(deal, "lost")}>
                                 {labels.lost}
                               </MenuItem>
                             </MenuContent>
@@ -624,23 +723,31 @@ export const DealsBoard = forwardRef<HTMLElement, DealsBoardProps>(function Deal
 /** The one thing that a move asks for, at the card. */
 function Ask({
   kind,
+  question,
+  currency,
   labels,
+  locale,
   onSubmit,
   onCancel,
 }: {
-  kind: "day" | "amount" | "reason";
+  kind: "day" | "amount" | "reason" | "lost";
+  question: string | undefined;
+  currency: string;
   labels: typeof ourLabels;
+  locale: string;
   onSubmit: (answer: string) => void;
   onCancel: () => void;
 }) {
   const id = useId();
   const [value, setValue] = useState("");
-  const [isMissing, setMissing] = useState(false);
+  const [wrong, setWrong] = useState("");
   const send = (event: FormEvent) => {
     event.preventDefault();
-    const answer = value.trim();
-    const isWrong = kind === "amount" ? !(Number(answer) > 0) : answer === "";
-    if (isWrong) setMissing(true);
+    const typed = value.trim();
+    // As it is written there: "1.250,50" in German.
+    const answer = kind === "amount" ? (parseDecimal(typed, locale) ?? "") : typed;
+    if (!typed) setWrong(labels.missing);
+    else if (kind === "amount" && !(Number(answer) > 0)) setWrong(labels.wrongAmount);
     else onSubmit(answer);
   };
   // What is typed here is no command for the board.
@@ -654,13 +761,13 @@ function Ask({
   const field = {
     id,
     value,
-    "aria-invalid": isMissing || undefined,
-    "aria-describedby": isMissing ? `${id}error` : undefined,
+    "aria-invalid": !!wrong || undefined,
+    "aria-describedby": wrong ? `${id}error` : undefined,
     onKeyDown: keys,
   };
   const type = (next: string) => {
     setValue(next);
-    setMissing(false);
+    setWrong("");
   };
   return (
     <form
@@ -671,9 +778,9 @@ function Ask({
       onPointerDown={(event) => event.stopPropagation()}
     >
       <label htmlFor={id} className="text-xs">
-        {labels.asks[kind]}
+        {question ?? (kind === "amount" ? labels.asks.amount(currency) : labels.asks[kind])}
       </label>
-      {kind === "reason" ? (
+      {kind === "reason" || kind === "lost" ? (
         <Textarea {...field} rows={2} onValueChange={type} />
       ) : (
         <Input
@@ -683,9 +790,9 @@ function Ask({
           onValueChange={type}
         />
       )}
-      {isMissing && (
+      {wrong && (
         <p id={`${id}error`} className="text-destructive text-xs">
-          {labels.missing}
+          {wrong}
         </p>
       )}
       <div className="flex flex-wrap gap-2">

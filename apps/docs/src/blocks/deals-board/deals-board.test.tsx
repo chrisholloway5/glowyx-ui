@@ -62,6 +62,15 @@ const answer = (value: string) => {
   fireEvent.change(field, { target: { value } });
   fireEvent.click(within(ask()).getByRole("button", { name: "Save" }));
 };
+/** The same from the menu of the card's handle, which belongs to the board. */
+const chooseAtHandle = async (company: string, entry: string) => {
+  fireEvent.click(screen.getByRole("button", { name: `Move ${company}` }));
+  await passTime(50);
+  fireEvent.click(screen.getByRole("menuitem", { name: entry }));
+  await passTime(200);
+};
+const said = () =>
+  [...document.querySelectorAll("[data-slot=announcer]")].map((one) => one.textContent).join("");
 const menuOf = (company: string) => screen.getByRole("button", { name: `Actions for ${company}` });
 
 describe("DealsBoard", () => {
@@ -114,7 +123,7 @@ describe("DealsBoard", () => {
     });
     expect(column("First talk").textContent).toContain("€90");
     expect(column("First talk").textContent).toContain("+ £50 not converted");
-    fireEvent.click(screen.getByRole("button", { name: "Expected €9" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Expected €9 / }));
     await passTime(100);
     const text = screen.getByRole("dialog").textContent;
     expect(text).toContain("Other currencies with the rate of May 1.");
@@ -173,8 +182,10 @@ describe("DealsBoard", () => {
   it("sends the answer, and says when it is missing", async () => {
     const { server } = draw();
     await choose("Alpha", "Move to Offer");
-    answer("nothing");
+    answer(" ");
     expect(screen.getByText("Fill this in.")).toBeTruthy();
+    answer("nothing");
+    expect(screen.getByText("Write an amount above 0.")).toBeTruthy();
     expect(server.move).not.toHaveBeenCalled();
     answer("12.5");
     expect(server.move).toHaveBeenCalledWith({ id: "1", to: "offer", answer: "12.5" });
@@ -209,11 +220,9 @@ describe("DealsBoard", () => {
     server.move.mockResolvedValueOnce({ ok: false, message: "Closed quarter." });
     await choose("Gamma", "Move to First talk");
     expect(companies("Offer")).toEqual(["Gamma"]);
-    expect(screen.getByRole("alert").textContent).toContain(
-      "Gamma stays where it was: Closed quarter.",
-    );
-    fireEvent.click(within(screen.getByRole("alert")).getByRole("button", { name: "Dismiss" }));
-    expect(screen.queryByRole("alert")).toBeNull();
+    const why = "Gamma stays where it was: Closed quarter.";
+    fireEvent.click(screen.getByRole("button", { name: "Dismiss", description: why }));
+    expect(screen.queryByRole("button", { name: "Dismiss" })).toBeNull();
   });
 
   it("says that it didn't work for a thrown error", async () => {
@@ -221,7 +230,7 @@ describe("DealsBoard", () => {
     server.close.mockRejectedValueOnce(undefined);
     await choose("Beta", "Won");
     expect(companies("First talk")).toContain("Beta");
-    expect(screen.getByRole("alert").textContent).toContain("That didn’t work.");
+    expect(screen.getByText("Beta stays where it was: That didn’t work. Try again.")).toBeTruthy();
   });
 
   it("lets an older refusal take nothing back that came after it", async () => {
@@ -233,7 +242,7 @@ describe("DealsBoard", () => {
     answer("2026-05-20");
     await act(async () => slow.resolve({ ok: false, message: "No." }));
     expect(companies("Agreed")).toContain("Gamma");
-    expect(screen.queryByRole("alert")).toBeNull();
+    expect(screen.queryByText(/stays where it was/)).toBeNull();
   });
 
   it("takes the app's word once it says something else", async () => {
@@ -263,6 +272,189 @@ describe("DealsBoard", () => {
     act(() => menuOf("Beta").focus());
     again({ deals: [some[0] as data.Deal, { ...(some[1] as data.Deal), closed: "won" }] });
     expect(document.activeElement?.textContent).toBe("1 deal");
+  });
+
+  it("converts nothing with the rate of the sample", () => {
+    draw({ deals: [deal("1", "Alpha", { amount: 100, currency: "USD" })] });
+    expect(column("First talk").textContent).toContain("+ $100 not converted");
+    expect(column("First talk").textContent).not.toContain("€92");
+  });
+
+  it("says at the expected sum that a deal is missing from it", () => {
+    draw({ deals: [some[2] as data.Deal, deal("1", "Alpha", { currency: "USD" })] });
+    expect(
+      screen.getByRole("button", { name: "Expected €12 without 1 deal that has no rate" }),
+    ).toBeTruthy();
+  });
+
+  it("takes a deal whose amount nobody knows yet", () => {
+    draw({ deals: [deal("1", "Alpha", { amount: undefined }), deal("2", "Beta")] });
+    expect(column("First talk").textContent).toContain("2 deals · €100");
+    expect(screen.getByText("No amount yet")).toBeTruthy();
+  });
+
+  it("shows the deals of a stage that it doesn't know, and moves none there", async () => {
+    draw({ deals: [...some, deal("4", "Delta", { stage: "gone" })] });
+    expect(companies("Other stage")).toEqual(["Delta"]);
+    fireEvent.click(screen.getByRole("button", { name: "Move Alpha" }));
+    await passTime(50);
+    expect(screen.getAllByRole("menuitem").map((entry) => entry.textContent)).toEqual([
+      "Move to Offer",
+      "Move to Agreed",
+    ]);
+  });
+
+  it("describes each stage, also one with a blank in its id", () => {
+    draw({
+      stages: [{ id: "first talk", label: "First talk", chance: 0.1 }],
+      deals: [deal("1", "Alpha", { stage: "first talk" })],
+    });
+    const described = column("First talk").getAttribute("aria-describedby") ?? "";
+    expect(document.getElementById(described)?.textContent).toBe("1 deal · €100");
+  });
+
+  it("finds a company without its accents, and leads to the record", () => {
+    draw({ deals: [deal("1", "Café Öst", { href: "/deals/1" }), deal("2", "Beta")] });
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "cafe ost" } });
+    expect(companies("First talk")).toEqual(["Café Öst"]);
+    expect(screen.getByRole("link", { name: "Café Öst" }).getAttribute("href")).toBe("/deals/1");
+  });
+
+  it("reads an amount as it is written there, names its currency and shows it at once", async () => {
+    const { server } = draw({
+      locale: "de-DE",
+      deals: [deal("1", "Alpha", { currency: "USD" })],
+      rates: { day: "2026-05-01", values: { USD: 0.5 } },
+    });
+    await choose("Alpha", "Move to Offer");
+    expect(screen.getByRole("textbox", { name: "Amount of the offer in USD" })).toBeTruthy();
+    answer("1.250,5");
+    expect(server.move).toHaveBeenCalledWith({ id: "1", to: "offer", answer: "1250.5" });
+    const shown = column("Offer").textContent?.replace(/\s/g, " ");
+    expect(shown).toContain("1.250,50 $");
+    expect(shown).toContain("625,25 €");
+  });
+
+  it("asks in the words of the stage, and for a loss in others", async () => {
+    draw({
+      stages: [
+        ...data.stages.slice(0, 2),
+        { id: "agreed", label: "Agreed", chance: 0.8, asks: "day", question: "Starts on" },
+        { id: "rest", label: "On hold", chance: 0.1, asks: "reason" },
+      ],
+    });
+    await choose("Alpha", "Move to On hold");
+    expect(screen.getByRole("textbox", { name: "Why does it go there?" })).toBeTruthy();
+    await choose("Beta", "Move to Agreed");
+    expect(screen.getByLabelText("Starts on")).toBeTruthy();
+  });
+
+  it("closes nothing as lost that was dragged on from that question", async () => {
+    const { server } = draw();
+    await choose("Alpha", "Lost");
+    expect(screen.getByRole("textbox", { name: "Why was it lost?" })).toBeTruthy();
+    await chooseAtHandle("Alpha", "Move to Agreed");
+    answer("2026-05-20");
+    expect(server.close).not.toHaveBeenCalled();
+    expect(server.move).toHaveBeenCalledWith({ id: "1", to: "agreed", answer: "2026-05-20" });
+  });
+
+  it("asks nothing for a deal that goes back to where it was", async () => {
+    const { server } = draw();
+    await choose("Gamma", "Move to Agreed");
+    await chooseAtHandle("Gamma", "Move to Offer");
+    expect(ask()).toBeNull();
+    expect(companies("Offer")).toEqual(["Gamma"]);
+    expect(server.move).not.toHaveBeenCalled();
+  });
+
+  it("takes its own earlier move for nobody else's", async () => {
+    const { again, server } = draw();
+    await choose("Gamma", "Move to First talk");
+    await choose("Gamma", "Move to Agreed");
+    again({ deals: [...some.slice(0, 2), { ...(some[2] as data.Deal), stage: "lead" }] });
+    await passTime(600);
+    expect(screen.queryByText("Gamma was changed by somebody else meanwhile.")).toBeNull();
+    answer("2026-05-20");
+    expect(server.move).toHaveBeenLastCalledWith({ id: "3", to: "agreed", answer: "2026-05-20" });
+    expect(companies("Agreed")).toEqual(["Gamma"]);
+  });
+
+  it("puts a deal back to where its last move has brought it, and not before that", async () => {
+    draw();
+    await choose("Gamma", "Move to First talk");
+    await choose("Gamma", "Move to Agreed");
+    fireEvent.click(within(ask()).getByRole("button", { name: "Cancel" }));
+    expect(companies("First talk")).toContain("Gamma");
+  });
+
+  it("lets go of a move once the app shows it", async () => {
+    const { again } = draw();
+    const at = (stage: string) => [...some.slice(0, 2), { ...(some[2] as data.Deal), stage }];
+    await choose("Gamma", "Move to First talk");
+    again({ deals: at("lead") });
+    // Somebody else puts it back to the stage that it was in before.
+    again({ deals: at("offer") });
+    expect(companies("Offer")).toEqual(["Gamma"]);
+  });
+
+  it("brings the focus back with a refused one, and takes it from nobody else", async () => {
+    const { server } = draw();
+    const [first, second, third] = [later(), later(), later()];
+    server.move.mockReturnValueOnce(first.promise).mockReturnValueOnce(second.promise);
+    server.close.mockReturnValueOnce(third.promise);
+    await choose("Gamma", "Move to First talk");
+    await act(async () => first.resolve({ ok: false }));
+    expect(companies("Offer")).toEqual(["Gamma"]);
+    expect(document.activeElement).toBe(menuOf("Gamma"));
+    await choose("Gamma", "Move to First talk");
+    act(() => menuOf("Beta").focus());
+    await act(async () => second.resolve({ ok: false }));
+    expect(document.activeElement).toBe(menuOf("Beta"));
+    // Closed, it had left the board, and the focus had gone to the number of the deals.
+    await choose("Beta", "Won");
+    await act(async () => third.resolve({ ok: false }));
+    expect(document.activeElement).toBe(menuOf("Beta"));
+  });
+
+  it("takes no focus from somebody who has pressed beside it", async () => {
+    const { again } = draw();
+    act(() => menuOf("Beta").focus());
+    await act(async () => menuOf("Beta").blur());
+    again({ deals: some.slice(0, 1) });
+    expect(document.activeElement).toBe(document.body);
+  });
+
+  it("tells a move once, and only when it is made", async () => {
+    draw();
+    await chooseAtHandle("Gamma", "Move to Agreed");
+    await passTime(700);
+    expect(said()).toBe("");
+    answer("2026-05-20");
+    await passTime(700);
+    expect(said()).toBe("Gamma moved to Agreed");
+  });
+
+  it("names the company of a refused one that is gone by then", async () => {
+    const { server, again } = draw();
+    const slow = later();
+    server.move.mockReturnValueOnce(slow.promise);
+    await choose("Gamma", "Move to First talk");
+    again({ deals: some.slice(0, 2) });
+    await act(async () => slow.resolve({ ok: false, message: "It was deleted." }));
+    expect(screen.queryByText(/^3 stays/)).toBeNull();
+  });
+
+  it("says when no answer comes, until one does", async () => {
+    const { server } = draw();
+    const slow = later();
+    server.move.mockReturnValueOnce(slow.promise);
+    await choose("Gamma", "Move to First talk");
+    await passTime(31_000);
+    const words = "No answer yet about Gamma: nobody knows whether it arrived.";
+    expect(screen.getByText(words, { selector: "p" })).toBeTruthy();
+    await act(async () => slow.resolve({ ok: true }));
+    expect(screen.queryByText(words, { selector: "p" })).toBeNull();
   });
 
   it("says that the sample sent nothing", async () => {
