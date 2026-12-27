@@ -1,4 +1,5 @@
 import { expect, type Locator, test } from "@playwright/test";
+import { onReact18 } from "../react.ts";
 import { itemPage, testEffectPage } from "./page.js";
 
 const { open } = itemPage("split-text");
@@ -249,10 +250,13 @@ test("leaves the page's own layers in their order when it is mounted later", {
   await page.getByRole("button", { name: "Show it" }).click();
   const word = page.locator("[data-split-text-word]").first();
   await expect(word).toHaveCSS("text-decoration-line", "underline");
-  // React 19 puts our CSS in front of the app's, so the layers that it names come first.
-  expect(await page.evaluate(() => document.head.querySelector("style")?.dataset.href)).toBe(
-    "glowyx-split-text",
-  );
+  // React 19 puts our CSS in front of the app's, so the layers that it names come first. React 18 leaves it
+  // where the words are, behind the app's.
+  if (!onReact18) {
+    expect(await page.evaluate(() => document.head.querySelector("style")?.dataset.href)).toBe(
+      "glowyx-split-text",
+    );
+  }
   expect(await colours()).toEqual(own);
 });
 
