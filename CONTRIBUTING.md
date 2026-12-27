@@ -143,4 +143,4 @@ Please **don't** open a public issue. See [SECURITY.md](SECURITY.md).
 
 Glowyx UI is under the [PolyForm Noncommercial License](LICENSE), and [commercial licences](https://glowyx-ui.com/docs/pricing/) are sold beside it.
 
-By contributing, you confirm that the work is your own, and you give the owner of the project, chrisholloway5, the lasting right to use it, to change it and to publish it under this licence and any other, commercial ones included, without payment. You keep the copyright in your work.
+By contributing, you confirm that the work is your own, and you give Progressive Robot Ltd, which owns the project, the lasting right to use it, to change it and to publish it under this licence and any other, commercial ones included, without payment. You keep the copyright in your work.
