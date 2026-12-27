@@ -1,14 +1,15 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
-import { Heading } from "./heading.js";
+import { Heading, type HeadingProps } from "./heading.js";
 import {
   HeadingEyebrow,
   HeadingGroup,
   type HeadingGroupProps,
   HeadingLead,
+  type HeadingLeadProps,
 } from "./heading-group.js";
 
 const Prices = (props: HeadingGroupProps) => (
@@ -20,6 +21,11 @@ const Prices = (props: HeadingGroupProps) => (
 );
 const group = () => screen.getByTestId("group");
 const lead = () => screen.getByText("No fee for a seat.");
+
+// Components of a user's own that draw a part and pass on what they are given. The group cannot know
+// them, so the size and the level they choose stand.
+const MyHeading = (props: HeadingProps) => <Heading level={3} {...props} />;
+const MyLead = (props: HeadingLeadProps) => <HeadingLead size="body-sm" {...props} />;
 
 describe("HeadingGroup", () => {
   it("is an hgroup with one heading and paragraphs", async () => {
@@ -55,6 +61,35 @@ describe("HeadingGroup", () => {
     expect(screen.getByRole("heading", { level: 3 })).toHaveAttribute("data-size", "title-lg");
     expect(screen.getByText("Small")).toHaveAttribute("data-size", "body-sm");
     expect(screen.getByTestId("other").outerHTML).toBe('<p data-testid="other">Other</p>');
+  });
+
+  it("leaves a component of its own that draws a Heading and a HeadingLead alone", () => {
+    render(
+      <>
+        <div data-testid="outside">
+          <MyHeading>One price</MyHeading>
+          <MyLead>No fee for a seat.</MyLead>
+        </div>
+        <HeadingGroup data-testid="group" size="lg">
+          <MyHeading>One price</MyHeading>
+          <MyLead>No fee for a seat.</MyLead>
+        </HeadingGroup>
+      </>,
+    );
+    const outside = within(screen.getByTestId("outside"));
+    const inside = within(group());
+    const heading = inside.getByRole("heading", { level: 3 });
+    // The group's size reaches the parts that stand in it, and no further.
+    expect(inside.getAllByRole("heading")).toHaveLength(1);
+    expect(heading).toHaveAttribute("data-size", "title-md");
+    expect(heading.getAttribute("data-size")).toBe(
+      outside.getByRole("heading").getAttribute("data-size"),
+    );
+    const text = inside.getByText("No fee for a seat.");
+    expect(text).toHaveAttribute("data-size", "body-sm");
+    expect(text.getAttribute("data-size")).toBe(
+      outside.getByText("No fee for a seat.").getAttribute("data-size"),
+    );
   });
 
   it("gives refs, classes and attributes on, and renders on a server", () => {
