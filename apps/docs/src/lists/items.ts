@@ -52,6 +52,7 @@ import animatedPeopleItem from "../content/items/animated-people.ts";
 import animatedTransfersItem from "../content/items/animated-transfers.ts";
 import animatedUnderlineItem from "../content/items/animated-underline.ts";
 import animatedWeatherItem from "../content/items/animated-weather.ts";
+import announcementLineItem from "../content/items/announcement-line.ts";
 import answerCallsItem from "../content/items/answer-calls.ts";
 import answerFeedbackItem from "../content/items/answer-feedback.ts";
 import apiReferencePageItem from "../content/items/api-reference-page.ts";
@@ -452,6 +453,7 @@ import featuresProjectsItem from "../content/items/features-projects.ts";
 import featuresRowsItem from "../content/items/features-rows.ts";
 import featuresServicesItem from "../content/items/features-services.ts";
 import featuresSplitItem from "../content/items/features-split.ts";
+import featuresStripItem from "../content/items/features-strip.ts";
 import featuresTabsItem from "../content/items/features-tabs.ts";
 import feedItem from "../content/items/feed.ts";
 import feedXmlItem from "../content/items/feed-xml.ts";
@@ -1626,6 +1628,7 @@ import siteFooterDocsItem from "../content/items/site-footer-docs.ts";
 import siteFooterEmailItem from "../content/items/site-footer-email.ts";
 import siteFooterNewsletterItem from "../content/items/site-footer-newsletter.ts";
 import siteFooterPublicationItem from "../content/items/site-footer-publication.ts";
+import siteFooterShopItem from "../content/items/site-footer-shop.ts";
 import siteFooterSimpleItem from "../content/items/site-footer-simple.ts";
 import siteFooterWordmarkItem from "../content/items/site-footer-wordmark.ts";
 import siteHeaderDocsItem from "../content/items/site-header-docs.ts";
@@ -1636,6 +1639,7 @@ import siteHeaderMenusItem from "../content/items/site-header-menus.ts";
 import siteHeaderOnePageItem from "../content/items/site-header-one-page.ts";
 import siteHeaderOverHeroItem from "../content/items/site-header-over-hero.ts";
 import siteHeaderPublicationItem from "../content/items/site-header-publication.ts";
+import siteHeaderShopItem from "../content/items/site-header-shop.ts";
 import siteHeaderSimpleItem from "../content/items/site-header-simple.ts";
 import sitePageItem from "../content/items/site-page.ts";
 import sizeGuideItem from "../content/items/size-guide.ts";
@@ -2670,6 +2674,7 @@ export const items = listOf(
   portfolioItem,
   restaurantItem,
   softwareSiteItem,
+  announcementLineItem,
   apiReferencePageItem,
   articleHeaderItem,
   articleAuthorItem,
@@ -2705,6 +2710,7 @@ export const items = listOf(
   featuresTabsItem,
   featuresProjectsItem,
   featuresServicesItem,
+  featuresStripItem,
   siteHeaderFloatingItem,
   siteFooterEmailItem,
   siteFooterWordmarkItem,
@@ -2735,6 +2741,8 @@ export const items = listOf(
   siteHeaderPublicationItem,
   questionsAccordionItem,
   questionsSplitItem,
+  siteFooterShopItem,
+  siteHeaderShopItem,
   siteFooterSimpleItem,
   siteHeaderSimpleItem,
   testimonialSingleItem,

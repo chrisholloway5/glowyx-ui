@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 802,
+    "components": 806,
     "templates": 6,
     "icons": 7085,
     "fonts": 532,
@@ -310,6 +310,7 @@
       "hero-statement": "Statement Hero | One sentence as large as the page, with small pictures between its words."
     },
     "sections-frames": {
+      "announcement-line": "Announcement Line | One sentence and one link above the site's header, which can be closed for good.",
       "site-footer-directory": "Directory Footer | A site map for a large site: many groups set like an index, and a field to find a page.",
       "site-footer-docs": "Documentation Footer | Where to read on, whether the page helped, who can mend it, and how old its text is.",
       "site-header-docs": "Documentation Header | Search first, the version people read and its parts, and a way out of a version that is old.",
@@ -325,6 +326,8 @@
       "site-footer-app": "Product Footer | A slim row under a web app: how the service is, what version is running, help, and light or dark.",
       "site-footer-publication": "Publication Footer | The newest pieces first, then the letter, the subjects and who answers for it all.",
       "site-header-publication": "Publication Header | The name large at first, then the sections, and a slim bar once the name has gone.",
+      "site-footer-shop": "Shop Footer | The end of a shop: delivery, returns, ways to pay and help, answered on the spot.",
+      "site-header-shop": "Shop Header | A wide search, the account and the cart, with the departments in a row beneath.",
       "site-footer-simple": "Simple Footer | One line: whose site it is, the few links the law wants, and where else to look.",
       "site-header-simple": "Simple Site Header | Logo, a handful of links and two buttons in one row, with a sheet on a phone.",
       "site-footer-columns": "Site Footer with Columns | Your pages in four named columns, with logo, a line of text and the legal row.",
@@ -341,6 +344,7 @@
       "features-tabs": "Features in Tabs | Switch between a few features; each shows its own picture and points.",
       "features-projects": "Features: Selected Work | Finished projects as large pictures with name, year and kind, to filter by kind.",
       "features-services": "Features: Services List | What a business offers, one wide row each with a price from and a link.",
+      "features-strip": "Features: Strip of Promises | Three to five short promises in one line, such as delivery, returns and help.",
       "steps-timeline": "How It Works: Down the Page | The steps of something long, one below the other, each with its share of the whole time.",
       "steps-row": "Steps in a Row | Three to five numbered steps on one line, each with the time that it takes."
     },

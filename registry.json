@@ -7726,6 +7726,22 @@
       ]
     },
     {
+      "name": "announcement-line",
+      "type": "registry:block",
+      "title": "Announcement Line",
+      "description": "One sentence and one link above the site's header, which can be closed for good.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/announcement-line/announcement-line.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/announcement-line/announcement-line-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "api-reference-page",
       "type": "registry:block",
       "title": "API Reference Page",
@@ -8466,6 +8482,22 @@
       ]
     },
     {
+      "name": "features-strip",
+      "type": "registry:block",
+      "title": "Features: Strip of Promises",
+      "description": "Three to five short promises in one line, such as delivery, returns and help.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/features-strip/features-strip.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/features-strip/features-strip-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "site-header-floating",
       "type": "registry:block",
       "title": "Floating Site Header",
@@ -9029,6 +9061,58 @@
         },
         {
           "path": "apps/docs/src/blocks/questions-split/questions-split-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "site-footer-shop",
+      "type": "registry:block",
+      "title": "Shop Footer",
+      "description": "The end of a shop: delivery, returns, ways to pay and help, answered on the spot.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/site-footer-shop/site-footer-shop.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-footer-shop/site-footer-shop-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-footer-shop/site-footer-shop-hours.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "site-header-shop",
+      "type": "registry:block",
+      "title": "Shop Header",
+      "description": "A wide search, the account and the cart, with the departments in a row beneath.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/site-header-shop/site-header-shop.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-header-shop/site-header-shop-cart.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-header-shop/site-header-shop-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-header-shop/site-header-shop-frame.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-header-shop/site-header-shop-search.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-header-shop/site-header-shop-suggest.tsx",
           "type": "registry:component"
         }
       ]

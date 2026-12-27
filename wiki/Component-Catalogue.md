@@ -26,7 +26,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Chat and AI](#chat-and-ai) (45) ·
 [Commerce](#commerce) (62) ·
 [Templates](#templates) (6) ·
-[Website sections](#website-sections) (82) ·
+[Website sections](#website-sections) (86) ·
 [App sections](#app-sections) (38) ·
 [Shop sections](#shop-sections) (16) ·
 [Themes and styles](#themes-and-styles) (17) ·
@@ -770,6 +770,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 | Name | What it is |
 |---|---|
+| [Announcement Line](https://glowyx-ui.com/docs/blocks/announcement-line/) | One sentence and one link above the site's header, which can be closed for good. |
 | [API Reference Page](https://glowyx-ui.com/docs/blocks/api-reference-page/) | Every call of an interface: what goes in, what comes back, and the code beside it. |
 | [Article Opening](https://glowyx-ui.com/docs/blocks/article-header/) | Topic, title, summary, byline and picture: the top of an article in four layouts. |
 | [Article: About the Author](https://glowyx-ui.com/docs/blocks/article-author/) | Who wrote this: a face, a few lines, their website and what else they wrote. |
@@ -805,6 +806,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Features in Tabs](https://glowyx-ui.com/docs/blocks/features-tabs/) | Switch between a few features; each shows its own picture and points. |
 | [Features: Selected Work](https://glowyx-ui.com/docs/blocks/features-projects/) | Finished projects as large pictures with name, year and kind, to filter by kind. |
 | [Features: Services List](https://glowyx-ui.com/docs/blocks/features-services/) | What a business offers, one wide row each with a price from and a link. |
+| [Features: Strip of Promises](https://glowyx-ui.com/docs/blocks/features-strip/) | Three to five short promises in one line, such as delivery, returns and help. |
 | [Floating Site Header](https://glowyx-ui.com/docs/blocks/site-header-floating/) | A pill above the page that draws together as people scroll, and unrolls on a phone. |
 | [Footer with Email Address](https://glowyx-ui.com/docs/blocks/site-footer-email/) | The end of a page as one address, as large as it fits, to write to or to copy. |
 | [Footer with Large Name](https://glowyx-ui.com/docs/blocks/site-footer-wordmark/) | The name as wide as the page at the very end, with a few links above it. |
@@ -835,6 +837,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Publication Header](https://glowyx-ui.com/docs/blocks/site-header-publication/) | The name large at first, then the sections, and a slim bar once the name has gone. |
 | [Questions in One Column](https://glowyx-ui.com/docs/blocks/questions-accordion/) | Six to ten common questions in a centred column, each opening to its answer. |
 | [Questions with a Person](https://glowyx-ui.com/docs/blocks/questions-split/) | Questions at one side, and at the other the title and somebody to ask, who stays in view. |
+| [Shop Footer](https://glowyx-ui.com/docs/blocks/site-footer-shop/) | The end of a shop: delivery, returns, ways to pay and help, answered on the spot. |
+| [Shop Header](https://glowyx-ui.com/docs/blocks/site-header-shop/) | A wide search, the account and the cart, with the departments in a row beneath. |
 | [Simple Footer](https://glowyx-ui.com/docs/blocks/site-footer-simple/) | One line: whose site it is, the few links the law wants, and where else to look. |
 | [Simple Site Header](https://glowyx-ui.com/docs/blocks/site-header-simple/) | Logo, a handful of links and two buttons in one row, with a sheet on a phone. |
 | [Single Testimonial](https://glowyx-ui.com/docs/blocks/testimonial-single/) | One strong quote alone, large, with the person and their company. |

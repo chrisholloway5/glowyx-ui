@@ -18,6 +18,10 @@ export const blocks = {
     import("../blocks/analytics-dashboard/analytics-dashboard.tsx").then((file) => ({
       default: file.AnalyticsDashboard,
     })),
+  "announcement-line": () =>
+    import("../blocks/announcement-line/announcement-line.tsx").then((file) => ({
+      default: file.AnnouncementLine,
+    })),
   "api-reference-page": () =>
     import("../blocks/api-reference-page/api-reference-page.tsx").then((file) => ({
       default: file.ApiReferencePage,
@@ -153,6 +157,10 @@ export const blocks = {
   "features-split": () =>
     import("../blocks/features-split/features-split.tsx").then((file) => ({
       default: file.FeaturesSplit,
+    })),
+  "features-strip": () =>
+    import("../blocks/features-strip/features-strip.tsx").then((file) => ({
+      default: file.FeaturesStrip,
     })),
   "features-tabs": () =>
     import("../blocks/features-tabs/features-tabs.tsx").then((file) => ({
@@ -388,6 +396,10 @@ export const blocks = {
     import("../blocks/site-footer-publication/site-footer-publication.tsx").then((file) => ({
       default: file.SiteFooterPublication,
     })),
+  "site-footer-shop": () =>
+    import("../blocks/site-footer-shop/site-footer-shop.tsx").then((file) => ({
+      default: file.SiteFooterShop,
+    })),
   "site-footer-simple": () =>
     import("../blocks/site-footer-simple/site-footer-simple.tsx").then((file) => ({
       default: file.SiteFooterSimple,
@@ -427,6 +439,10 @@ export const blocks = {
   "site-header-publication": () =>
     import("../blocks/site-header-publication/site-header-publication.tsx").then((file) => ({
       default: file.SiteHeaderPublication,
+    })),
+  "site-header-shop": () =>
+    import("../blocks/site-header-shop/site-header-shop.tsx").then((file) => ({
+      default: file.SiteHeaderShop,
     })),
   "site-header-simple": () =>
     import("../blocks/site-header-simple/site-header-simple.tsx").then((file) => ({

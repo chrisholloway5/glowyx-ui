@@ -140,8 +140,9 @@ export const exceptions: Readonly<
   },
   "/blocks/site-header-shop/": {
     script: 345 * kB,
-    html: 235 * kB,
-    why: "A search that answers while people type, a panel for each of seven departments, and all of them again in a sheet for a phone. Their 35 links are there without scripts, and three fifths of its HTML are the class names of those.",
+    html: 270 * kB,
+    gz: 27 * kB,
+    why: "A search that answers while people type, a panel for each of seven departments, and all of them again in a sheet for a phone. The panels' 35 links are in the HTML for search engines, and their class names are a third of it, which gzip makes small. The pictures in the sheet are drawn, and lighter as photos.",
   },
   "/blocks/product-list/": {
     script: 455 * kB,
