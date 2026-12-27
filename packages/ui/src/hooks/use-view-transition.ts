@@ -130,9 +130,10 @@ export function useViewTransition(): UseViewTransitionReturn {
         await new Promise<void>((resolve) => {
           const now = waiting.current;
           // Not for ever, as something may never come. And without this component nothing tells of it.
-          setTimeout(resolve, takesTime && now.here ? 500 : 100);
-          // The second one is for what was set later.
-          if (now.here) page.then(() => (now.here ? drawn(ask) : undefined)).then(resolve);
+          setTimeout(resolve, now.here ? 500 : 100);
+          // What was set only later has a drawing of its own.
+          if (now.here)
+            page.then(() => (takesTime && now.here ? drawn(ask) : undefined)).then(resolve);
         });
       };
       if (isStill) {

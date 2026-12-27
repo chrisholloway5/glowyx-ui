@@ -99,7 +99,7 @@ await transition(() => setAlbum(album));`,
     {
       id: "router",
       title: "With a router",
-      text: "Call its navigation inside, and return its promise if it gives one. Routers let React draw the new page with low priority, and the picture waits for that: up to half a second with a promise, a tenth without. A page that is still loading by then comes in without moving, and so may one whose code or data React only asks for as it draws it: let the promise wait for those too. When your router has view transitions of its own, take only one of the two.",
+      text: "Call its navigation inside, and return its promise if it gives one. Routers let React draw the new page with low priority, and the picture waits for that, but no longer than half a second. A page that is still loading by then comes in without moving, and so may one whose code or data React only asks for as it draws it: let the promise wait for those too. When your router has view transitions of its own, take only one of the two.",
       code: `const navigate = useNavigate();
 <Button onClick={() => transition(() => navigate("/albums/7"))}>Open</Button>`,
     },

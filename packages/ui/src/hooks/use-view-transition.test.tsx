@@ -149,11 +149,12 @@ beforeEach(() => {
 });
 
 afterEach(async () => {
+  vi.useRealTimers();
+  loading = undefined;
   // The hook keeps the newest run of the page, so none may stay open.
   for (const run of runs) await act(async () => run.end());
   Reflect.deleteProperty(document, "startViewTransition");
   setReducedMotion(false);
-  vi.useRealTimers();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
@@ -439,11 +440,11 @@ describe("useViewTransition", () => {
   const pass = (time: number) => act(() => vi.advanceTimersByTimeAsync(time));
 
   it.each([
-    ["half a second with a promise", async () => show("detail"), 500],
-    ["a tenth without", () => show("detail"), 100],
+    ["with a promise", async () => show("detail")],
+    ["without one", () => show("detail")],
   ])(
-    "waits for a page that is still loading, but no longer than %s",
-    async (_, change, longest) => {
+    "waits for a page that is still loading, but no longer than half a second, %s",
+    async (_, change) => {
       vi.useFakeTimers();
       for (const comes of [true, false]) {
         runs = [];
@@ -457,7 +458,7 @@ describe("useViewTransition", () => {
         const { unmount } = render(<Router />);
         start(change);
         const taken = await picture();
-        await pass(longest - 1);
+        await pass(499);
         expect(taken).not.toHaveBeenCalled();
         if (comes) await act(async () => arrive());
         else await pass(1);
